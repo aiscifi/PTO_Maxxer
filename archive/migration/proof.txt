@@ -1,0 +1,6 @@
+pto-decisions.md: 1458 content lines, 1458 found in the new files, 0 missing
+STATE.md: 808 content lines, 808 found in the new files, 0 missing
+workbook: 118 rows -> backlog.tsv (66 backlog, 52 closed); 117 notes, 117 found whole in decisions/, 0 missing
+decision files: 118 per row, 4 general; rows with a migrated decisions section: 44
+docs: 18 files from 18 STATE sections
+PROBLEMS: 0
