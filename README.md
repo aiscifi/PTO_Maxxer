@@ -54,7 +54,7 @@ judge whether an entry is well written or whether the code is right. That is sti
 
 ## Session procedure
 
-**Open.** The folder must be attached to the chat. Git needs delete permission in it (one prompt).
+**Open.** The folder must be attached to the chat. Run every command in the shell on Lief's computer (`$HOME/mnt/PTO_Maxxer`), never in the cloud workspace, which is a different disk. Git needs delete permission in it (one prompt).
 Then `python3 tools/pto orient`, then `STATE.md`. Read a `decisions/` file only for the row under
 discussion. If git reports a stale `.git/index.lock`, a previous session was interrupted: remove it.
 
