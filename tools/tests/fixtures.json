@@ -1,0 +1,30 @@
+{
+  "_about": "Settled card sets for the suggestion engine. Source of every figure: decisions/PTO-110.md, the v0.3.l entry (chat 13). A card set is the days-off figure of each card in page order. Change a figure here only in a commit that cites the row whose decision changed it.",
+  "calendar": {
+    "year": 2027,
+    "leadIn": -1,
+    "leadOut": 6,
+    "maxGap": 7,
+    "maxSpan": 16,
+    "holidays": {
+      "New Year's Day": "01/01", "Martin Luther King Jr. Day": "01/18", "Washington's Birthday": "02/15",
+      "Memorial Day": "05/31", "Juneteenth (observed)": "06/18", "Independence Day (observed)": "07/05",
+      "Labor Day": "09/06", "Columbus Day": "10/11", "Veterans Day": "11/11", "Thanksgiving": "11/25",
+      "Christmas (observed)": "12/24"
+    }
+  },
+  "cases": [
+    { "name": "Sat/Sun MLK",      "off": ["Sat", "Sun"], "holiday": "01/18", "cards": [4, 9, 10, 16],
+      "pto": { "16": ["01/11", "01/12", "01/13", "01/14", "01/15", "01/19", "01/20", "01/21", "01/22"] } },
+    { "name": "Wed/Sun MLK",      "off": ["Wed", "Sun"], "holiday": "01/18", "cards": [4, 8, 12, 15],
+      "pto": { "15": ["01/11", "01/12", "01/14", "01/15", "01/16", "01/19", "01/21", "01/22", "01/23"] } },
+    { "name": "Sat/Sun New Year", "off": ["Sat", "Sun"], "holiday": "01/01", "cards": [10] },
+    { "name": "Wed/Sat New Year", "off": ["Wed", "Sat"], "holiday": "01/01", "cards": [6, 9, 16] },
+    { "name": "Sat/Sun 06/11",    "off": ["Sat", "Sun"], "reminder": "06/11", "cards": [3, 9, 10, 16] },
+    { "name": "Wed/Sun 06/11",    "off": ["Wed", "Sun"], "reminder": "06/11", "cards": [3, 5, 12, 15] }
+  ],
+  "totals": [
+    { "name": "Sat/Sun, all Federal holidays", "off": ["Sat", "Sun"], "groups": 11, "cards": 41 },
+    { "name": "Wed/Sat, all Federal holidays", "off": ["Wed", "Sat"], "groups": 11, "cards": 43 }
+  ]
+}
