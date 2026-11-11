@@ -38,11 +38,29 @@ button, input, select { font: inherit; color: inherit; }
 
 /* ---- masthead ---- */
 .mast { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 14px 28px; align-items: center; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
-.mast-tools { justify-self: end; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } /* theme toggle; the time-period selector joins it at 0.8 */
+.mast-tools { justify-self: end; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; align-items: center; width: 100%; } /* theme toggle; the time-period selector joins it at 0.8 */
 .tbtn { border: 1px solid var(--line); background: var(--surface); border-radius: var(--r); padding: 5px 7px; cursor: pointer; display: inline-flex; align-items: center; color: var(--muted); }
 .tbtn:hover { border-color: var(--ink); color: var(--ink); }
 .tbtn .i { width: 16px; height: 16px; }
-@media (max-width: 900px) { .mast { grid-template-columns: minmax(0, 1fr); } .mast-tools:empty { display: none; } .mast-tools { justify-self: start; } }
+/* PTO-009: scenario tabs. The segmented look is the holiday-package control's; the swap buttons are Clear all's. */
+/* The row shrinks before it wraps: 80px a tab is the floor, 98px the resting width. Below that the two buttons and the theme toggle drop to a second line. */
+.scn { display: flex; flex: 1 1 240px; max-width: 294px; min-width: 0; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.scn .scb { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; flex: 1 1 0; min-width: 0; padding: 4px 6px; border: none; border-left: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer; text-align: left; }
+.scn .scb[hidden] { display: none; }
+.scn .scb:first-child { border-left: none; }
+.scn .scb:hover { color: var(--ink); background: var(--bg); }
+.scn .scb[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+.scn .scb[aria-pressed="true"] .sn { cursor: text; }
+.scn .scb:focus-visible { outline-offset: -2px; }
+.scn .sn { max-width: 100%; font-size: 12px; font-weight: 700; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.scn .ss { max-width: 100%; font-size: 10px; line-height: 1.25; font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.scn .scb.tgt { color: var(--ink); box-shadow: inset 0 0 0 2px var(--focus); }
+.scn .sname { flex: 1 1 0; width: 0; min-width: 0; padding: 4px 6px; font-size: 12px; font-weight: 700; border: 1px solid var(--focus); background: var(--surface); }
+.tbtn.swap { display: inline-grid; padding: 5px 7px; white-space: nowrap; font-size: 12px; font-weight: 600; } .tbtn.swap > span { grid-area: 1 / 1; text-align: center; }
+.tbtn.swap .sw-b, .tbtn.swap[data-arm] .sw-a { visibility: hidden; } .tbtn.swap[data-arm] .sw-b { visibility: visible; }
+.tbtn.swap[data-arm] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+#scn-reset[data-arm] { background: var(--warn); border-color: var(--warn); }
+@media (max-width: 900px) { .mast { grid-template-columns: minmax(0, 1fr); } .mast-tools:empty { display: none; } .mast-tools { justify-self: start; justify-content: flex-start; } }
 .mast h1 { font-size: clamp(26px, 3.4vw, 40px); font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
 .mast p { margin: 6px 0 0; color: var(--muted); max-width: 56ch; font-size: 13px; }
 .meter { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; }
@@ -471,7 +489,7 @@ textarea.copytext { width: 100%; min-height: 110px; margin-top: 6px; font-family
   <header class="mast">
     <h1 id="title">PTO Planner</h1>
     <div class="meter" id="meter" role="group" aria-label="PTO balance"></div>
-    <div class="mast-tools" id="mast-tools"><button class="tbtn" id="theme" type="button"><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg></button></div>
+    <div class="mast-tools" id="mast-tools"><div class="scn" id="scn" role="group" aria-label="Scenarios"></div><button class="tbtn swap" id="scn-copy" type="button" title="Copy this scenario into another one"><span class="sw-a">Copy to…</span><span class="sw-b" aria-hidden="true">Cancel</span></button><button class="tbtn swap" id="scn-reset" type="button" title="Put this scenario back to the defaults"><span class="sw-a">Reset</span><span class="sw-b" aria-hidden="true">Confirm</span></button><button class="tbtn" id="theme" type="button"><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg></button></div>
   </header>
 
   <div class="desk">
@@ -539,7 +557,8 @@ textarea.copytext { width: 100%; min-height: 110px; margin-top: 6px; font-family
         </div>
       </div>
       <div class="year" id="year"></div>
-      <p class="sources">Dates come from the calendarr.com <a href="https://www.calendarr.com/united-states/observances-2027/" target="_blank" rel="noopener">2027</a> and <a href="https://www.calendarr.com/united-states/observances-2028/" target="_blank" rel="noopener">2028</a> lists, the <a href="https://www.un.org/en/observances/list-days-weeks" target="_blank" rel="noopener">UN list of international days</a> (days calendarr lacks are tagged UN) and a short set of religious and cultural dates calendarr lacks (tagged added; Hindu dates are approximate). Holidays abroad and state or provincial holidays come from the open-source date-holidays dataset; the UK uses England's list, and Washington's Native American Heritage Day was added by hand. Observance months come from Wikipedia's <a href="https://en.wikipedia.org/wiki/List_of_month-long_observances" target="_blank" rel="noopener">list of month-long observances</a> and its list of US presidential proclamations. Sporting events come from league and NCAA announcements; dates marked projected are not yet announced. Astronomical events come from IMO, NAOJ and timeanddate.com eclipse lists; supermoons use the 90%-of-perigee rule. Same-day duplicates are merged into one entry; search still finds the other names. Categories were assigned by keyword and then reviewed by hand; a few days may still be misfiled. Nothing is saved: reloading the page resets everything.</p>
+      <p class="sources">Dates come from the calendarr.com <a href="https://www.calendarr.com/united-states/observances-2027/" target="_blank" rel="noopener">2027</a> and <a href="https://www.calendarr.com/united-states/observances-2028/" target="_blank" rel="noopener">2028</a> lists, the <a href="https://www.un.org/en/observances/list-days-weeks" target="_blank" rel="noopener">UN list of international days</a> (days calendarr lacks are tagged UN) and a short set of religious and cultural dates calendarr lacks (tagged added; Hindu dates are approximate). Holidays abroad and state or provincial holidays come from the open-source date-holidays dataset; the UK uses England's list, and Washington's Native American Heritage Day was added by hand. Observance months come from Wikipedia's <a href="https://en.wikipedia.org/wiki/List_of_month-long_observances" target="_blank" rel="noopener">list of month-long observances</a> and its list of US presidential proclamations. Sporting events come from league and NCAA announcements; dates marked projected are not yet announced. Astronomical events come from IMO, NAOJ and timeanddate.com eclipse lists; supermoons use the 90%-of-perigee rule. Same-day duplicates are merged into one entry; search still finds the other names. Categories were assigned by keyword and then reviewed by hand; a few days may still be misfiled.</p>
+      <p class="sources" id="keepnote"></p>
     </main>
 
     <div class="gutter" id="g-right" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize the right column. Arrow keys adjust, double-click resets."></div>

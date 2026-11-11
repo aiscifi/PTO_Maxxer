@@ -1,6 +1,6 @@
 /*DATA*/
 // All data (days, categories, bank holidays, defaults) comes from META / PATHS / EV, generated from build/source tables.
-// Nothing is saved: every load starts from the defaults.
+// PTO-009: three scenarios and the theme are kept in this browser's localStorage. Nothing leaves the browser.
 // Several years in a row (META.years); day numbers count from Jan 1 of the first. Lead-in day before, lead-out days after: view only.
 const YEARS = META.years, YEAR = YEARS[0], YLAST = YEARS[YEARS.length - 1];
 const D0 = new Date(YEAR, 0, 1);
@@ -109,7 +109,7 @@ const themed = url => /^https:\/\/[a-z]+\.(m\.)?wikipedia\.org\//.test(url) ? ur
 const aLink = (l, text) => `<a href="${esc(themed(l.url))}" target="_blank" rel="noopener noreferrer" title="${esc(l.label)}">${text}</a>`;
 const FED_LINK = LINKS["*bank"]?.[0];   // the Federal Reserve schedule, linked from each year title in the holiday list
 
-// ---------- state (in memory only) ----------
+// ---------- state (the scenario on screen; kept by the scenarios section at the end) ----------
 const S = {
   weekOff: DAYNAMES.map(d => META.defaults.weekOff.includes(d)),
   bank: Object.fromEntries(BANK.map(h => [h.id, h.def])),
@@ -898,5 +898,167 @@ function ptoChanged() { computeSugs(); refreshYear(); renderDetail(); renderSugs
 function baseChanged() { ptoChanged(); }   // computeSugs now runs inside ptoChanged: personal anchors depend on the PTO set
 function filtersChanged() { selLimit = SEL_PAGE; refreshYear(); renderDetail(); renderSelList(); }
 
+// ---------- scenarios (PTO-009) ----------
+// Three scenarios, drawn as tabs in the header. Each is a whole plan: PTO days per year, the weekly
+// schedule, the holiday rows, the PTO days, break names, reminders and the picks in PTO Maxxer.
+// There is no save step and no restore step. What is on screen IS the current scenario and is
+// written to this browser's localStorage after every change; switching tabs writes the one being
+// left and draws the other, so nothing is ever loaded on top of unsaved work. The only action that
+// overwrites another scenario is "Copy to", which takes two deliberate clicks.
+// Column widths, open panels and the calendar categories are form, not substance, and are not part
+// of a scenario. The theme is kept once, for the page. The storage key carries the calendar's
+// years, and so does the stored object, so a later year window starts clean instead of misreading
+// day numbers saved under this one.
+const SCN_KEY = "pto-planner.scenarios.v1." + YEARS.join("-");
+const SCN_NAMES = ["Plan A", "Plan B", "Plan C"];
+const SCN = { cur: 0, arm: false, last: "", list: SCN_NAMES.map(() => ({ name: null, data: null, sum: null })) };
+const SCN_BTN = [];
+let SCN_DEFAULT = "";
+const scnName = k => SCN.list[k].name || SCN_NAMES[k];
+function snapshot() {
+  return { years: YEARS.slice(), weekOff: S.weekOff.map(Boolean),
+    bank: Object.fromEntries(BANK.map(h => [h.id, !!S.bank[h.id]])),
+    grant: Object.fromEntries(YEARS.map(y => [y, S.bal[y].grant])),
+    pto: [...PTO].sort((a, b) => a - b),
+    pers: PERS.map(p => ({ id: p.id, m: p.m, d: p.d, name: p.name, named: !!p.named, mode: p.mode })),
+    brk: [...BRKNAME].map(([k, r]) => [k, { name: r.name, days: (r.days || []).slice(), user: !!r.user, pers: !!r.pers }]),
+    pick: [...SUGPICK] };
+}
+// Draw a stored scenario, or the defaults when it holds nothing. Everything read from storage is
+// checked on the way in: a damaged entry costs that entry, never the page.
+function applyScenario(d) {
+  const def = JSON.parse(SCN_DEFAULT), arr = v => Array.isArray(v) ? v : [], obj = v => v && typeof v === "object" ? v : {};
+  d = obj(d || def);
+  const wk = Array.isArray(d.weekOff) ? d.weekOff : def.weekOff, bank = obj(d.bank), grant = obj(d.grant);
+  for (const p of PERS) unplace(p); PERS.length = 0;       // reminders live inside the day lists, so they leave first
+  S.weekOff = DAYNAMES.map((_, k) => !!wk[k]);
+  for (const h of BANK) S.bank[h.id] = h.id in bank ? !!bank[h.id] : def.bank[h.id];
+  for (const y of YEARS) { const g = parseInt(grant[y], 10); S.bal[y].grant = g >= 0 ? g : def.grant[y]; }
+  PTO.clear(); for (const i of arr(d.pto)) if (Number.isInteger(i) && inRange(i)) PTO.add(i);
+  for (const r of arr(d.pers)) {
+    if (!r || !persValid(mmdd(r.m, r.d)) || PERS.some(p => p.m === r.m && p.d === r.d)) continue;
+    const p = { id: +r.id || ++persSeq, m: r.m, d: r.d, name: String(r.name || $("pers-form").dataset.default), named: !!r.named,
+      mode: MODES.includes(r.mode) ? r.mode : MODES[0], ev: [] };
+    persSeq = Math.max(persSeq, p.id); place(p); PERS.push(p);
+  }
+  PERS.sort((a, b) => a.m - b.m || a.d - b.d);
+  BRKNAME.clear(); for (const e of arr(d.brk)) if (Array.isArray(e) && e[1] && typeof e[1].name === "string")
+    BRKNAME.set(e[0], { name: e[1].name, days: arr(e[1].days).slice(), user: !!e[1].user, pers: !!e[1].pers });
+  SUGPICK.clear(); for (const e of arr(d.pick)) if (Array.isArray(e)) SUGPICK.set(String(e[0]), String(e[1]));
+  selDay = null; curBreak = null; candDays = new Set(); disarmClear(); $("reqtext").hidden = true;
+  prune(); $("grant").value = S.bal[YEAR].grant; renderSchedule(); ptoChanged(); filtersChanged();
+}
+const scnSerial = () => JSON.stringify({ v: 1, years: YEARS, cur: SCN.cur, theme: ROOT.dataset.theme || null, list: SCN.list });
+// The one line at the foot of the page that says what is kept (Lief, chat 13: a disclaimer, never
+// an interruption). It changes only if this browser refuses storage, because then it would be untrue.
+function scnNote(kept) {
+  $("keepnote").textContent = kept
+    ? "Your three scenarios and the theme are kept in this browser only. Nothing is sent anywhere."
+    : "This browser is not keeping your scenarios, so they last only until this page is closed. Nothing is sent anywhere.";
+}
+function scnWrite() {
+  const out = scnSerial(); if (out === SCN.last) return; SCN.last = out;
+  try { localStorage.setItem(SCN_KEY, out); scnNote(true); } catch (e) { scnNote(false); }
+}
+// Fold what is on screen into the current scenario, then write. A scenario identical to the
+// defaults is stored as nothing at all, which is what "Empty" on its tab means.
+function scnKeep() {
+  const L = SCN.list[SCN.cur], d = snapshot(), empty = JSON.stringify(d) === SCN_DEFAULT;
+  L.data = empty ? null : d;
+  L.sum = empty ? null : { pto: PTO.size, off: segments().reduce((s, x) => s + (x.b - x.a + 1), 0) };
+  scnWrite(); paintTabs();
+}
+function scnLoad() {
+  let raw = null, o = null;
+  try { raw = localStorage.getItem(SCN_KEY); scnNote(true); } catch (e) { scnNote(false); }
+  try { o = raw && JSON.parse(raw); } catch (e) { o = null; }
+  if (!o || o.v !== 1 || !Array.isArray(o.list)) return;
+  SCN.list.forEach((L, k) => { const s = o.list[k]; if (!s || typeof s !== "object") return;
+    L.name = typeof s.name === "string" && s.name.trim() ? s.name.trim().slice(0, 16) : null;
+    L.data = s.data && typeof s.data === "object" ? s.data : null;
+    L.sum = L.data && s.sum && Number.isInteger(s.sum.pto) && Number.isInteger(s.sum.off) ? { pto: s.sum.pto, off: s.sum.off } : null; });
+  SCN.cur = [0, 1, 2].includes(o.cur) ? o.cur : 0;
+  if (o.theme === "dark" || o.theme === "light") { ROOT.dataset.theme = o.theme; paintTheme(); }
+}
+// The tabs are built once and repainted in place, so a repaint never takes focus or a half-typed name.
+function paintTabs() {
+  SCN_BTN.forEach((b, k) => {
+    const L = SCN.list[k], on = k === SCN.cur, tgt = SCN.arm && !on;
+    const sub = tgt ? (L.data ? "Replace" : "Copy here") : !L.data ? "Empty" : L.sum ? `${L.sum.pto} PTO · ${L.sum.off} off` : "Saved";
+    const tip = tgt ? `Copy ${scnName(SCN.cur)} into ${scnName(k)}${L.data ? ", replacing what it holds" : ""}`
+      : on ? `${scnName(k)}, showing now. Click to rename` : `Show ${scnName(k)}`;
+    b.children[0].textContent = scnName(k); b.children[1].textContent = sub;
+    b.setAttribute("aria-pressed", on); b.classList.toggle("tgt", tgt);
+    b.title = tip; b.setAttribute("aria-label", `${tip}. ${sub}`);
+  });
+}
+function scnShow(k) {
+  if (k === SCN.cur) return;
+  scnKeep(); SCN.cur = k;
+  try { applyScenario(SCN.list[k].data); } catch (e) { applyScenario(null); }
+  scnKeep();
+}
+function scnArm(on) {
+  SCN.arm = on; const c = $("scn-copy");
+  if (on) { c.dataset.arm = 1; c.setAttribute("aria-label", "Cancel copying this scenario"); }
+  else { delete c.dataset.arm; c.removeAttribute("aria-label"); }
+  paintTabs();
+}
+function scnCopyTo(k) {
+  scnKeep(); const A = SCN.list[SCN.cur], from = scnName(SCN.cur);
+  SCN.list[k].data = A.data ? JSON.parse(JSON.stringify(A.data)) : null;
+  SCN.list[k].sum = A.sum ? { pto: A.sum.pto, off: A.sum.off } : null;
+  scnArm(false); scnShow(k); toast(`Copied ${from} into ${scnName(k)}.`);
+}
+// Renaming is the break card's affordance (PTO-004 decision 4): click the name, type, Enter or
+// click away to keep, Escape to cancel, clear it to get the default name back.
+function scnRename(k) {
+  const b = SCN_BTN[k], inp = document.createElement("input");
+  inp.type = "text"; inp.className = "sname"; inp.value = scnName(k); inp.maxLength = 16;
+  inp.setAttribute("aria-label", "Name this scenario");
+  b.hidden = true; b.before(inp); inp.focus(); inp.select();
+  let settled = false;
+  const done = keep => {
+    if (settled) return; settled = true;
+    if (keep) SCN.list[k].name = inp.value.trim() || null;
+    inp.remove(); b.hidden = false; scnKeep();
+  };
+  inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); done(true); b.focus(); } else if (e.key === "Escape") { e.preventDefault(); done(false); b.focus(); } });
+  inp.addEventListener("blur", () => done(true));
+}
+const disarmReset = () => { const r = $("scn-reset"); if (!r.dataset.arm) return; delete r.dataset.arm; r.removeAttribute("aria-label"); clearTimeout(r.t); };
+$("scn").addEventListener("click", ev => {
+  const b = ev.target.closest(".scb"); if (!b) return; const k = +b.dataset.k;
+  if (SCN.arm) { if (k !== SCN.cur) scnCopyTo(k); else scnArm(false); return; }
+  if (k === SCN.cur) scnRename(k); else scnShow(k);
+});
+$("scn-copy").addEventListener("click", ev => { ev.stopPropagation(); disarmReset(); disarmClear(); scnArm(!SCN.arm); });
+// Reset uses the Clear all pattern: the button asks once, and a second press does it.
+$("scn-reset").addEventListener("click", ev => {
+  ev.stopPropagation(); scnArm(false); disarmClear();
+  const r = $("scn-reset");
+  if (r.dataset.arm) { disarmReset(); SCN.list[SCN.cur].data = null; applyScenario(null); scnKeep(); toast(`${scnName(SCN.cur)} is back to the defaults.`); }
+  else { r.dataset.arm = 1; r.setAttribute("aria-label", `Confirm resetting ${scnName(SCN.cur)} to the defaults`); clearTimeout(r.t); r.t = setTimeout(disarmReset, 6000); }
+});
+document.addEventListener("click", ev => { disarmReset(); if (SCN.arm && !ev.target.closest("#scn")) scnArm(false); });
+document.addEventListener("keydown", ev => { if (ev.key === "Escape") { disarmReset(); if (SCN.arm) scnArm(false); } });
+// Every change to a scenario starts with something the user did, so rather than hook each of the
+// thirty-odd places state changes, anything the user does schedules a keep. The listeners sit in the
+// capture phase, so a handler that stops propagation cannot hide a change from them.
+let scnT = 0;
+const scnSoon = () => { clearTimeout(scnT); scnT = setTimeout(scnKeep, 150); };
+for (const t of ["click", "input", "change", "keydown", "focusout"]) document.addEventListener(t, scnSoon, true);
+window.addEventListener("pagehide", scnKeep);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") scnKeep(); });
+function scnInit() {
+  SCN_DEFAULT = JSON.stringify(snapshot());               // taken before anything stored is drawn
+  SCN_NAMES.forEach((_, k) => { const b = document.createElement("button"); b.type = "button"; b.className = "scb"; b.dataset.k = k;
+    b.innerHTML = `<span class="sn"></span><span class="ss"></span>`; SCN_BTN.push(b); $("scn").appendChild(b); });
+  scnLoad();
+  if (SCN.list[SCN.cur].data) { try { applyScenario(SCN.list[SCN.cur].data); } catch (e) { applyScenario(null); } }
+  SCN.last = scnSerial(); paintTabs();
+}
+
 prune(); buildYear(); buildPkg(); renderSchedule(); renderPersonal(); renderTree(); computeSugs(); ptoChanged(); renderSelList();
+scnInit();
 
