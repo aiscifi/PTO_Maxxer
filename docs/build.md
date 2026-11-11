@@ -17,7 +17,9 @@ world.json; `… node scripts/regional.js` → regional.json (npm i date-holiday
 ### The two verification harnesses (chat 12) — neither needs the real data
 Both are quick to rebuild and are the reason v0.3.j could be verified without the 411 KB block.
 
-1. **Engine harness (Node).** `script.js` carries the suggestion engine between the markers
+1. **Engine harness (Node).** *Since chat 15 this is `tools/tests/run` (PTO-111), run by the
+   pre-commit hook; fixtures in `tools/tests/fixtures.json`. The description below is how it works.*
+   `script.js` carries the suggestion engine between the markers
    `// >>> ENGINE` and `// <<< ENGINE`. The harness slices that text out, `eval`s it inside a closure
    that defines `isWork`, `regOff`, `inRange`, `isPast`, `runAround`, `range`, `MINI`, `MAXI`,
    `NDAYS` and `S` (now `{ maxGap, maxSpan }`) over a hand-built 2027 calendar with the eleven Federal
