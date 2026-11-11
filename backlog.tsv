@@ -1,5 +1,5 @@
 ID	Category	Version	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note
-PTO-009	Planner	0.3	Open	backlog	Save this scenario (~3 browser slots)	Medium	Medium	C3	Only exception to nothing-persists; needs privacy note.
+PTO-009	Planner	0.3	Done	backlog	Save this scenario (~3 browser slots)	Medium	Medium	C3	Only exception to nothing-persists; needs privacy note.
 PTO-100	UX	0.3	Done	backlog	Swap Personal Reminders and PTO Maxxer in the left pane	Medium	Low	NEW52	Added by Lief, chat 11: "Implement now: Swap the position of Personal Reminders and PTO Maxxer." WHY IT IS MORE THAN A PREFERENCE: PTO-088 set Maxxer-before-Reminders in chat 15, when reminders had...
 PTO-101	Planner	0.3	Done	backlog	PTO Inputs placeholder panel	Medium	Low	NEW53	Added by Lief, chat 11: "Implement a placeholder section for the PTO Calculator and change its title to PTO inputs (or similar)." A seventh left-pane panel titled PTO Inputs, positioned directly af...
 PTO-103	UX	0.3	Done	backlog	Two tallies in PTO Maxxer, one per year	Medium	Low	NEW55	Added by Lief, chat 11: "Tally: Show two tallies: 2027 and 2028." Replaces the single cross-year figure shipped in v0.3.f.
