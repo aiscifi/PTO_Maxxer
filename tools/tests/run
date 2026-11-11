@@ -1,0 +1,6 @@
+#!/bin/sh
+# PTO-111: the engine regression test. The pre-commit hook runs this before every commit and
+# refuses the commit if it fails. Settled card sets are in tools/tests/fixtures.json.
+top="$(cd "$(dirname "$0")/../.." && pwd)"
+command -v node >/dev/null 2>&1 || { echo "tools/tests/run: node is not installed, the engine test cannot run" >&2; exit 1; }
+exec node "$top/tools/tests/engine.js" "${PTO_SCRIPT:-$top/build/page/script.js}" "$top/tools/tests/fixtures.json"
