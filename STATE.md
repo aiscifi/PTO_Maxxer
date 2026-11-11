@@ -29,9 +29,9 @@ Rows, statuses and the current version are **not** restated here: run `python3 t
    `assemble.py` was read in chat 15 (four lines, two substitutions) but not written to disk.
 4. **`import:` commits are still open** for gap 3 and can only add files. Once the tables and scripts
    are in, run `git tag baseline` and they close for good.
-5. **PTO-009 has not been looked at by Lief.** Published as v0.3.m in chat 15 after a 30-check
-   headless run and screenshots. Inside the Claude artifact viewer, browser storage is less dependable
-   than on an ordinary site and can come back empty; the page says so at its foot if storage is refused.
+5. **Lief tested v0.3.m on 11/11: "All functions operational and tested."** His review produced five
+   rows, PTO-112 to PTO-116, logged with no action taken. Inside the Claude artifact viewer, browser
+   storage is less dependable than on an ordinary site and can come back empty.
 6. **The engine test covers the engine only.** `tools/tests/run` (PTO-111) checks eight settled
    figures on every commit. The headless page test written for PTO-009 ran in the cloud workspace and
    was not kept; the hook cannot run it, because Lief's computer has no Chrome for it to drive.
@@ -45,11 +45,16 @@ Rows, statuses and the current version are **not** restated here: run `python3 t
 
 ## Next steps
 
-1. Lief reviews v0.3.m: the scenario tabs, Copy to, Reset, and a reload. Dark theme first.
-2. Lief moves the tables and scripts into `build/source` and `build/scripts` (planned for the morning
-   of 11/11). Then: commit as `import:`, `git tag baseline`, and try a real `./build.sh` against
-   `build/work/data2.js`.
-3. Then 0.3 closes: `python3 tools/pto close-version 0.3`. Lief's plan is all code on this drive under
-   git before 0.4 starts.
-4. Look at the v0.3.m PTO Maxxer cards on screen (MLK should read 4 / 9 / 10 / 16) — carried over
-   from chat 13, still not done by a person.
+1. **The PTO Maxxer review (Lief, 11/11).** He found two more wrong card sets (PTO-115, PTO-116) and
+   does not trust that these are the last: "This needs a thorough approach and dedicated attention
+   ... to get to a point of 100% confidence." A dedicated chat. Before any rule changes: confirm the
+   schedule in both rows (his figures match Wed/Sun, he wrote Mon/Wed) and how he counts a span (his
+   counts are one less than the page's inclusive count). Then the approach is to stop testing chosen
+   cases: write down the rules a correct card set must obey, and check every schedule against every
+   anchor in the harness, so a violation is found by the machine rather than by Lief.
+2. Lief moves the tables and scripts into `build/source` and `build/scripts`. Then: commit as
+   `import:`, `git tag baseline`, and try a real `./build.sh` against `build/work/data2.js`.
+3. 0.3 is open again: PTO-115 and PTO-116 are filed against it. Then `python3 tools/pto close-version 0.3`.
+   Lief's plan is all code on this drive under git before 0.4 starts.
+4. Git delete permission lapses during a long session (twice in chat 15). If a commit prints
+   "unable to unlink", request it again, then remove `.git/*.lock` and `.git/objects/*/tmp_obj_*`.
