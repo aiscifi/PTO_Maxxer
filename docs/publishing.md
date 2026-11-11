@@ -1,6 +1,18 @@
 <!-- Migrated verbatim from STATE.md as it stood at the close of chat 13, 2026-11-10. -->
 
-## Publishing — the chat-12 route, and the one trap in it
+## Publishing — since chat 15: build on disk, publish the file
+
+1. In `build/`, assemble (`assemble.py`'s two substitutions) into `out/pto-planner.html` (ignored by git).
+2. `device_stage_files` that one file into the cloud workspace, copy it to `index.html` in an empty folder.
+3. `get_artifact` for the live version id, `list_files`, then `publish_files(slug, base_version,
+   files=[{as: "index.html", path}], label)`.
+4. `list_files` again: the sha256 it reports must equal `sha256sum out/pto-planner.html`. That is the
+   proof the live page is the committed code. Then `tools/pto tag <label> --artifact <version id>`.
+
+No page text passes through the chat, so the escape trap below does not apply. The headless test
+(playwright and Chrome) also runs in the cloud workspace, not on Lief's computer, from the same staged file.
+
+## The chat-12 route (edit_version), kept for small fixes, and the one trap in it
 
 ```
 mcp__claude-artifacts__edit_version(slug, base_version, label, edits=[{old_text, new_text}, ...])

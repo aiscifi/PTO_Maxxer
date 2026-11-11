@@ -9,8 +9,10 @@ Rows, statuses and the current version are **not** restated here: run `python3 t
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.3.l**, version id `1794367055-4bf5`. The next publish label is **v0.3.m**.
-- How to publish to the artifact: `docs/publishing.md`.
+- Live version: **v0.3.m**, version id `1794375641-0805`, sha256 `61c9663d...c7257f4`, tagged `v0.3.m`.
+  The next publish label is **v0.3.n**.
+- v0.3.l is tagged on the import commit; the artifact reported the same sha256 as the saved file.
+- How to publish to the artifact: `docs/publishing.md` (the publish-the-file route, new in chat 15).
 
 ## Known gaps — read before doing page work
 
@@ -27,11 +29,12 @@ Rows, statuses and the current version are **not** restated here: run `python3 t
    `assemble.py` was read in chat 15 (four lines, two substitutions) but not written to disk.
 4. **`import:` commits are still open** for gap 3 and can only add files. Once the tables and scripts
    are in, run `git tag baseline` and they close for good.
-5. **The saved file carries no version label.** That it is v0.3.l rests on Lief having saved the live
-   artifact, and on the engine in it reproducing every v0.3.l figure in `decisions/PTO-110.md`.
+5. **PTO-009 has not been looked at by Lief.** Published as v0.3.m in chat 15 after a 30-check
+   headless run and screenshots. Inside the Claude artifact viewer, browser storage is less dependable
+   than on an ordinary site and can come back empty; the page says so at its foot if storage is refused.
 6. **The engine test covers the engine only.** `tools/tests/run` (PTO-111) checks eight settled
-   figures on every commit. The headless page smoke test in `docs/build.md` is still manual and has
-   not been rebuilt here.
+   figures on every commit. The headless page test written for PTO-009 ran in the cloud workspace and
+   was not kept; the hook cannot run it, because Lief's computer has no Chrome for it to drive.
 7. **No copy off this machine.** The repository is in `Downloads` on one computer. A private GitHub
    remote (PTO-044) is the fix; whether this environment can push is untested.
 8. **`docs/` is verbatim from the chat-13 STATE.md.** Where a line there conflicts with `README.md`
@@ -42,9 +45,11 @@ Rows, statuses and the current version are **not** restated here: run `python3 t
 
 ## Next steps
 
-1. PTO-009: one question is still open before coding — what the third press of a save button does.
-   See `decisions/PTO-009.md`. Not started; chat 15 stopped here as instructed.
-2. Land the tables and scripts (gap 3), then `git tag baseline` and `tools/pto tag v0.3.l`.
-3. Then 0.3 closes: `python3 tools/pto close-version 0.3`.
-4. Look at the v0.3.l PTO Maxxer cards on screen (MLK should read 4 / 9 / 10 / 16) — carried over
-   from chat 13, still not done.
+1. Lief reviews v0.3.m: the scenario tabs, Copy to, Reset, and a reload. Dark theme first.
+2. Lief moves the tables and scripts into `build/source` and `build/scripts` (planned for the morning
+   of 11/11). Then: commit as `import:`, `git tag baseline`, and try a real `./build.sh` against
+   `build/work/data2.js`.
+3. Then 0.3 closes: `python3 tools/pto close-version 0.3`. Lief's plan is all code on this drive under
+   git before 0.4 starts.
+4. Look at the v0.3.m PTO Maxxer cards on screen (MLK should read 4 / 9 / 10 / 16) — carried over
+   from chat 13, still not done by a person.
