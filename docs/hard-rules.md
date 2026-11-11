@@ -3,8 +3,9 @@
 ## Hard rules from Lief
 - **All data lives in tables** (`build/source/*.tsv|txt|json`). **Seven exceptions exist** — see
   *Page-code data debt*. Add or change data by editing a table wherever a build is affordable.
-- **Nothing persists.** Every page load resets to the defaults. The theme choice (PTO-024) resets too,
-  until PTO-009 lands.
+- **Nothing leaves the browser.** (Was "Nothing persists" until v0.3.m.) PTO-009 keeps three scenarios
+  and the theme in the browser's localStorage and a reload comes back to them. Column widths, open
+  panels and the calendar categories still reset. Nothing is sent anywhere.
 - **Direction (chat 3):** pause adding features until the core PTO functions are finalized. Remove
   nothing already built unless Lief asks. **Get Lief's go-ahead before starting work.**
 - **Calendar-display scope is a future feature (chat 5):** the month grids' observance layer is future

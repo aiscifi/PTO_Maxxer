@@ -11,7 +11,11 @@
   ≤560px: short labels PTO / Avail / Used / Left.
 - **Light/dark toggle (PTO-024, v0.3.a):** a sun/moon button in `#mast-tools` setting `data-theme` on
   `<html>`. **The icon shows the theme in force, not the action.** With no explicit choice the page
-  follows the device, and a device change is picked up live. Resets on reload.
+  follows the device, and a device change is picked up live. Kept in the browser since v0.3.m (PTO-009).
+- **Scenario tabs (PTO-009, v0.3.m):** in `#mast-tools`, left of the theme toggle: three tabs in the
+  holiday-package segmented style, each with its name and figures, then **Copy to...** and **Reset**.
+  The tabs shrink from 98px to 80px each before anything wraps; below about 1300px the two buttons and
+  the toggle drop to a second line and the header is about 17px taller. Detail: `decisions/PTO-009.md`.
 - **All panel titles are left justified, in both panes** (PTO-076, PTO-105). 18px in the left pane.
   Centred panel titles are gone from the page entirely.
 - **Collapsed panels are vertically centred, 15px above and below the title.**
