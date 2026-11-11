@@ -1,0 +1,9 @@
+Import of the live page at v0.3.l, chat 15, 2026-11-10
+saved file   PTO Planner.html           533776 bytes  sha256 3fa5c88cdc98fb0f55d82b2dc7d897e61ab48e9044d51f9fe32177092d74faa6
+template     build/page/template.html    55358 bytes  sha256 a599114280ae6fb8aeaefefcba9f17e843158d4b9137e4d7b732c7f806635de0
+script       build/page/script.js        66644 bytes  sha256 5028574b982c88b40ea2e6c7f08b376e04daa58d3f6c86af8af5560b0e2435dc
+data block   build/work/data2.js        411792 bytes  sha256 a1f6f7de0e2e118363204ea5860c34d971ca5786f477b1ea138fe3365194b956
+reassembled  template.replace(/*SCRIPT*/, script).replace(/*DATA*/, data)
+              533776 bytes  sha256 3fa5c88cdc98fb0f55d82b2dc7d897e61ab48e9044d51f9fe32177092d74faa6
+byte-identical to the saved file: True
+split points: template = lines 1-569 + marker + line 1474; data = lines 570-572, no final newline; script = marker + lines 573-1473
