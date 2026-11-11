@@ -1,0 +1,21 @@
+<!-- Migrated verbatim from STATE.md as it stood at the close of chat 13, 2026-11-10. -->
+
+## Page-code data debt — seven exceptions
+The rule is that all data lives in `build/source/*`. Seven exceptions sit in `page/script.js`, each
+added because a table could not be rebuilt in a page-code-only session:
+
+| # | what | row | added |
+|---|---|---|---|
+| 1 | `DROP_TAIL` — occasion names that lose their trailing word | PTO-066 | chat 11 (first numbering) |
+| 2 | `BANK_ICON` — holiday-to-icon map | PTO-085 | chat 15 (first numbering) |
+| 3 | `EXTRA_DEF` — five computed employer holidays | PTO-053 | chat 10 (s2) |
+| 4 | `PKGS` — the four package day-sets | PTO-053 | chat 10 (s2) |
+| 5 | bridge override — `settings.tsv` says 5, page code uses 7 | PTO-096 | chat 10 (s2) |
+| 6 | the gap limit's use as the suggestion cost ceiling | PTO-096 | chat 10 (s2) |
+| 7 | `maxSpan` — the 16-day span ceiling on the two-week move | PTO-110 | chat 13 |
+
+**Chat 17 said a third should be resisted; four more arrived in one session. Chat 11 declined a
+seventh and chat 12 declined an eighth** — the named-move set is structure, not tuned data, and the
+marginal-gain threshold is a plain `> 1`, not a constant. **Chat 13 then took the seventh**, with its
+reason recorded rather than argued away: "about two weeks" is a human unit and has no structural
+expression, so `maxSpan` is a tuned number like `maxGap` and sits beside it. All seven migrate at 0.7.

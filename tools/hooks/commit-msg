@@ -1,0 +1,3 @@
+#!/bin/sh
+# Refuses a commit whose subject or contents break the record rules. See README.md.
+exec python3 "$(git rev-parse --show-toplevel)/tools/pto" verify-commit "$1"

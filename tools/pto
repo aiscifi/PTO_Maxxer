@@ -1,0 +1,657 @@
+#!/usr/bin/env python3
+"""pto - deterministic bookkeeping for the PTO Planner repository.
+
+Standard library only. Every change to the record goes through this script,
+and the git hooks in tools/hooks refuse a commit that breaks its rules.
+
+  pto orient                      what a new session needs to know, in one screen
+  pto check                       validate the record; exit 1 on any fault
+  pto new --cat C --ver V --item "..." [--use U] [--effort E] [--note N]
+  pto set PTO-009 status=Done [version=0.4] [item="..."] [note="..."] ...
+  pto log PTO-009 "entry title" [--body TEXT | body on stdin]
+  pto close-version 0.3           move that version's finished rows to the closed tab
+  pto session 14                  record the current chat number in STATE.md
+  pto report [--since TAG]        write out/pto-planner-backlog.xlsx; list changes
+  pto tag v0.3.m [--artifact ID]  tag a publish (clean tree and a passing check required)
+  pto install                     point git at tools/hooks and set repo config
+  pto verify-commit MSGFILE       used by the commit-msg hook
+"""
+import argparse
+import datetime
+import os
+import re
+import subprocess
+import sys
+import zipfile
+from xml.sax.saxutils import escape
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BACKLOG = os.path.join(ROOT, "backlog.tsv")
+DEC = os.path.join(ROOT, "decisions")
+STATE = os.path.join(ROOT, "STATE.md")
+OUT = os.path.join(ROOT, "out", "pto-planner-backlog.xlsx")
+
+COLS = ["ID", "Category", "Version", "Status", "Tab", "Item",
+        "Usefulness", "Effort", "Legacy ID", "Note"]
+CATS = ["UX", "Planner", "Calendar", "Export", "Release", "Maintenance", "Research"]
+STATUSES = ["Open", "In progress", "Done", "Rejected", "Merged"]
+FINISHED = ["Done", "Rejected", "Merged"]
+TABS = ["backlog", "closed"]
+NOTE_MAX = 200
+ID_PAT = r"PTO-(?:\d{3}|X\d{2})"
+ID_RE = re.compile("^" + ID_PAT + "$")
+VER_RE = re.compile(r"^(\d+\.\d+|-)$")
+TAG_RE = re.compile(r"^v\d+\.\d+\.[a-z0-9]+$")
+SUBJECT_RE = re.compile(
+    r"^(?P<ids>" + ID_PAT + r"(?:," + ID_PAT + r")*) "
+    r"(?P<type>add|update|remove|record): \S.*$")
+CODE_PREFIX = "build/"
+
+
+def die(msg):
+    sys.stderr.write("pto: " + msg + "\n")
+    sys.exit(1)
+
+
+def git(*args, check=True):
+    r = subprocess.run(["git", "-C", ROOT] + list(args),
+                       capture_output=True, text=True)
+    if check and r.returncode != 0:
+        die("git %s failed: %s" % (" ".join(args), r.stderr.strip()))
+    return r.stdout
+
+
+# ---------------------------------------------------------------- the table
+
+def parse_rows(text):
+    lines = text.split("\n")
+    if lines and lines[-1] == "":
+        lines.pop()
+    if not lines:
+        return [], ["backlog.tsv is empty"]
+    errs = []
+    if lines[0].split("\t") != COLS:
+        errs.append("backlog.tsv header must be exactly: " + " | ".join(COLS))
+        return [], errs
+    rows = []
+    for n, line in enumerate(lines[1:], start=2):
+        parts = line.split("\t")
+        if len(parts) != len(COLS):
+            errs.append("line %d: %d fields, expected %d" % (n, len(parts), len(COLS)))
+            continue
+        rows.append(dict(zip(COLS, parts)))
+    return rows, errs
+
+
+def load():
+    if not os.path.exists(BACKLOG):
+        die("backlog.tsv not found")
+    with open(BACKLOG, encoding="utf-8", newline="") as f:
+        rows, errs = parse_rows(f.read())
+    if errs:
+        die("; ".join(errs))
+    return rows
+
+
+def ver_key(v):
+    """Version order; '-' (never scheduled) sorts last."""
+    if v == "-":
+        return (999, 0)
+    major, minor = v.split(".")
+    return (int(major), int(minor))
+
+
+def sort_key(r):
+    major, minor = ver_key(r["Version"])
+    num = r["ID"][4:]
+    return (TABS.index(r["Tab"]), major, minor,
+            1 if num.startswith("X") else 0, num)
+
+
+def save(rows):
+    rows = sorted(rows, key=sort_key)
+    with open(BACKLOG, "w", encoding="utf-8", newline="") as f:
+        f.write("\t".join(COLS) + "\n")
+        for r in rows:
+            f.write("\t".join(r[c] for c in COLS) + "\n")
+
+
+def dec_path(pid):
+    return os.path.join(DEC, pid + ".md")
+
+
+def h1(r):
+    return "# %s — %s" % (r["ID"], r["Item"])
+
+
+def clean(value, field):
+    if "\t" in value or "\n" in value or "\r" in value:
+        die("%s may not contain a tab or a line break" % field)
+    try:
+        value.encode("ascii")
+    except UnicodeEncodeError:
+        die("%s must be plain ASCII (use - for a dash, -> for an arrow)" % field)
+    return value.strip()
+
+
+def find(rows, pid):
+    for r in rows:
+        if r["ID"] == pid:
+            return r
+    die("no such row: " + pid)
+
+
+# ---------------------------------------------------------------- check
+
+def check_errors(rows=None):
+    errs = []
+    if rows is None:
+        if not os.path.exists(BACKLOG):
+            return ["backlog.tsv not found"]
+        with open(BACKLOG, encoding="utf-8", newline="") as f:
+            rows, errs = parse_rows(f.read())
+        if errs:
+            return errs
+    seen = set()
+    for r in rows:
+        pid = r["ID"]
+        where = pid or "(blank ID)"
+        if not ID_RE.match(pid):
+            errs.append("%s: ID is not PTO-NNN" % where)
+        if pid in seen:
+            errs.append("%s: duplicate ID" % where)
+        seen.add(pid)
+        if r["Category"] not in CATS:
+            errs.append("%s: Category '%s' not in %s" % (where, r["Category"], CATS))
+        if r["Status"] not in STATUSES:
+            errs.append("%s: Status '%s' not in %s" % (where, r["Status"], STATUSES))
+        if r["Tab"] not in TABS:
+            errs.append("%s: Tab '%s' not in %s" % (where, r["Tab"], TABS))
+        if not VER_RE.match(r["Version"]):
+            errs.append("%s: Version '%s' is not N.N (or - for never scheduled)" % (where, r["Version"]))
+        if not r["Item"]:
+            errs.append("%s: Item is empty" % where)
+        if len(r["Note"]) > NOTE_MAX:
+            errs.append("%s: Note is %d chars, limit %d - detail belongs in decisions/%s.md"
+                        % (where, len(r["Note"]), NOTE_MAX, pid))
+        if r["Tab"] == "closed" and r["Status"] not in FINISHED:
+            errs.append("%s: on the closed tab with Status %s" % (where, r["Status"]))
+        for c in COLS:
+            try:
+                r[c].encode("ascii")
+            except UnicodeEncodeError:
+                errs.append("%s: %s is not plain ASCII" % (where, c))
+        p = dec_path(pid)
+        if not os.path.exists(p):
+            errs.append("%s: decisions/%s.md is missing" % (where, pid))
+        else:
+            with open(p, encoding="utf-8") as f:
+                first = f.readline().rstrip("\n")
+            if first != h1(r):
+                errs.append("%s: first line of decisions/%s.md must be '%s'" % (where, pid, h1(r)))
+    if not errs:
+        if [r["ID"] for r in rows] != [r["ID"] for r in sorted(rows, key=sort_key)]:
+            errs.append("backlog.tsv is not in order (tab, version, ID) - run any pto write command")
+    if os.path.isdir(DEC):
+        for name in sorted(os.listdir(DEC)):
+            if name.startswith("PTO-") and name.endswith(".md") and name[:-3] not in seen:
+                errs.append("decisions/%s has no row in backlog.tsv" % name)
+    return errs
+
+
+def cmd_check(a):
+    errs = check_errors()
+    if errs:
+        for e in errs:
+            print("FAIL  " + e)
+        print("%d fault(s)" % len(errs))
+        sys.exit(1)
+    rows = load()
+    print("OK  %d rows, %d decision files, record is consistent" % (len(rows), len(rows)))
+
+
+# ---------------------------------------------------------------- writes
+
+def today():
+    try:
+        from zoneinfo import ZoneInfo
+        return datetime.datetime.now(ZoneInfo("America/Los_Angeles")).date().isoformat()
+    except Exception:
+        return (datetime.datetime.utcnow() - datetime.timedelta(hours=8)).date().isoformat()
+
+
+def chat_number():
+    if os.path.exists(STATE):
+        with open(STATE, encoding="utf-8") as f:
+            m = re.search(r"^Chat: (\d+)\s*$", f.read(), re.M)
+        if m:
+            return m.group(1)
+    return None
+
+
+def cmd_new(a):
+    rows = load()
+    nums = [int(r["ID"][4:]) for r in rows if r["ID"][4:].isdigit()]
+    pid = "PTO-%03d" % (max(nums) + 1 if nums else 1)
+    if a.cat not in CATS:
+        die("--cat must be one of %s" % CATS)
+    if not VER_RE.match(a.ver):
+        die("--ver must look like 0.4")
+    r = {"ID": pid, "Category": a.cat, "Version": a.ver, "Status": "Open",
+         "Tab": "backlog", "Item": clean(a.item, "item"),
+         "Usefulness": clean(a.use, "usefulness"), "Effort": clean(a.effort, "effort"),
+         "Legacy ID": "", "Note": clean(a.note, "note")}
+    if not r["Item"]:
+        die("--item is empty")
+    rows.append(r)
+    save(rows)
+    os.makedirs(DEC, exist_ok=True)
+    with open(dec_path(pid), "w", encoding="utf-8") as f:
+        f.write(h1(r) + "\n")
+    print(pid)
+
+
+FIELDS = {"category": "Category", "version": "Version", "status": "Status",
+          "tab": "Tab", "item": "Item", "usefulness": "Usefulness",
+          "effort": "Effort", "note": "Note"}
+
+
+def cmd_set(a):
+    rows = load()
+    r = find(rows, a.id)
+    old_h1 = h1(r)
+    for pair in a.pairs:
+        if "=" not in pair:
+            die("expected field=value, got '%s'" % pair)
+        k, v = pair.split("=", 1)
+        if k not in FIELDS:
+            die("unknown field '%s' (allowed: %s)" % (k, ", ".join(FIELDS)))
+        r[FIELDS[k]] = clean(v, k)
+    if r["Status"] not in FINISHED and r["Tab"] == "closed":
+        r["Tab"] = "backlog"
+    save(rows)
+    if h1(r) != old_h1:
+        with open(dec_path(a.id), encoding="utf-8") as f:
+            body = f.read().split("\n")
+        body[0] = h1(r)
+        with open(dec_path(a.id), "w", encoding="utf-8") as f:
+            f.write("\n".join(body))
+    errs = check_errors()
+    if errs:
+        die("change written but the record now fails check:\n  " + "\n  ".join(errs))
+    print("%s: %s" % (a.id, ", ".join(a.pairs)))
+
+
+def cmd_log(a):
+    rows = load()
+    find(rows, a.id)
+    body = a.body if a.body is not None else sys.stdin.read()
+    body = body.strip("\n")
+    if not body.strip():
+        die("the entry body is empty")
+    chat = chat_number()
+    stamp = today() + (" (chat %s)" % chat if chat else "")
+    with open(dec_path(a.id), encoding="utf-8") as f:
+        cur = f.read().rstrip("\n")
+    with open(dec_path(a.id), "w", encoding="utf-8") as f:
+        f.write("%s\n\n### %s — %s\n\n%s\n" % (cur, stamp, a.title.strip(), body))
+    print("%s: entry added" % a.id)
+
+
+def cmd_close_version(a):
+    rows = load()
+    mine = [r for r in rows if r["Version"] == a.version]
+    if not mine:
+        die("no rows at version " + a.version)
+    still = [r["ID"] for r in mine if r["Status"] not in FINISHED]
+    if still:
+        die("version %s still has unfinished rows: %s" % (a.version, ", ".join(still)))
+    moved = [r for r in mine if r["Tab"] != "closed"]
+    for r in moved:
+        r["Tab"] = "closed"
+    save(rows)
+    print("version %s closed: %d row(s) moved to the closed tab" % (a.version, len(moved)))
+
+
+def cmd_session(a):
+    if not os.path.exists(STATE):
+        die("STATE.md not found")
+    with open(STATE, encoding="utf-8") as f:
+        text = f.read()
+    if not re.search(r"^Chat: \d+\s*$", text, re.M):
+        die("STATE.md has no 'Chat: N' line")
+    text = re.sub(r"^Chat: \d+\s*$", "Chat: %d" % a.number, text, count=1, flags=re.M)
+    with open(STATE, "w", encoding="utf-8") as f:
+        f.write(text)
+    print("chat %d" % a.number)
+
+
+# ---------------------------------------------------------------- reading
+
+def current_version(rows):
+    live = [r for r in rows if r["Tab"] == "backlog" and r["Status"] not in FINISHED]
+    if not live:
+        return None
+    return min(live, key=sort_key)["Version"]
+
+
+def latest_tag():
+    out = git("describe", "--tags", "--abbrev=0", check=False).strip()
+    return out or None
+
+
+def changes(since=None):
+    """Feature history from commit subjects: (date, publish, id, type, subject)."""
+    rng = [since + "..HEAD"] if since else []
+    out = git("log", "--reverse", "--date=short", "--pretty=%H%x09%ad%x09%s", *rng, check=False)
+    res = []
+    for line in out.splitlines():
+        sha, date, subj = line.split("\t", 2)
+        m = SUBJECT_RE.match(subj)
+        if not m:
+            continue
+        pub = git("describe", "--tags", "--contains", sha, check=False).strip()
+        pub = re.split(r"[~^]", pub)[0] if pub else "unpublished"
+        text = subj.split(": ", 1)[1]
+        for pid in m.group("ids").split(","):
+            res.append((date, pub, pid, m.group("type"), text))
+    return res
+
+
+def cmd_orient(a):
+    rows = load()
+    cur = current_version(rows)
+    errs = check_errors()
+    tag = latest_tag()
+    dirty = [l for l in git("status", "--porcelain", check=False).splitlines() if l]
+    print("PTO Planner - chat %s" % (chat_number() or "?"))
+    print("record: %s" % ("consistent" if not errs else "%d FAULT(S) - run pto check" % len(errs)))
+    print("last publish tag: %s" % (tag or "none"))
+    print("working tree: %s" % ("clean" if not dirty else "%d uncommitted path(s)" % len(dirty)))
+    for l in dirty[:15]:
+        print("   " + l)
+    opened = [r for r in rows if r["Status"] not in FINISHED]
+    print("rows: %d total, %d open, %d on the closed tab"
+          % (len(rows), len(opened), len([r for r in rows if r["Tab"] == "closed"])))
+    print("current version: %s" % (cur or "none"))
+    for r in rows:
+        if r["Version"] == cur and r["Tab"] == "backlog":
+            print("   %-8s %-11s %-8s %s" % (r["ID"], r["Status"], r["Category"], r["Item"]))
+    nxt = sorted({r["Version"] for r in opened if r["Version"] != cur},
+                 key=ver_key)
+    for v in nxt[:2]:
+        print("next, %s:" % v)
+        for r in opened:
+            if r["Version"] == v:
+                print("   %-8s %-11s %-8s %s" % (r["ID"], r["Status"], r["Category"], r["Item"]))
+    print("recent commits:")
+    for l in git("log", "-8", "--date=short", "--pretty=   %ad %s", check=False).splitlines():
+        print(l)
+    print("then read: STATE.md; decisions/<ID>.md only for the row under discussion")
+
+
+# ---------------------------------------------------------------- xlsx
+
+def col_letter(i):
+    s = ""
+    i += 1
+    while i:
+        i, rem = divmod(i - 1, 26)
+        s = chr(65 + rem) + s
+    return s
+
+
+def sheet_xml(header, data, widths):
+    out = ['<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',
+           '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">',
+           '<sheetViews><sheetView workbookViewId="0">'
+           '<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/>'
+           '</sheetView></sheetViews>', "<cols>"]
+    for i, w in enumerate(widths, start=1):
+        out.append('<col min="%d" max="%d" width="%d" customWidth="1"/>' % (i, i, w))
+    out.append("</cols><sheetData>")
+    for rn, row in enumerate([header] + data, start=1):
+        style = 1 if rn == 1 else 2
+        cells = []
+        for ci, val in enumerate(row):
+            cells.append('<c r="%s%d" t="inlineStr" s="%d"><is><t xml:space="preserve">%s</t></is></c>'
+                         % (col_letter(ci), rn, style, escape(str(val))))
+        out.append('<row r="%d">%s</row>' % (rn, "".join(cells)))
+    out.append("</sheetData>")
+    if header:
+        out.append('<autoFilter ref="A1:%s%d"/>' % (col_letter(len(header) - 1), len(data) + 1))
+    out.append("</worksheet>")
+    return "".join(out)
+
+
+def write_xlsx(path, sheets):
+    """sheets: list of (name, header, rows, widths). Byte-identical for identical input."""
+    files = {}
+    files["[Content_Types].xml"] = (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+        '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+        '<Default Extension="xml" ContentType="application/xml"/>'
+        '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'
+        '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'
+        + "".join('<Override PartName="/xl/worksheets/sheet%d.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' % i
+                  for i in range(1, len(sheets) + 1))
+        + "</Types>")
+    files["_rels/.rels"] = (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+        '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>'
+        "</Relationships>")
+    files["xl/workbook.xml"] = (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '
+        'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'
+        + "".join('<sheet name="%s" sheetId="%d" r:id="rId%d"/>' % (escape(s[0]), i, i)
+                  for i, s in enumerate(sheets, start=1))
+        + "</sheets></workbook>")
+    files["xl/_rels/workbook.xml.rels"] = (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+        + "".join('<Relationship Id="rId%d" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet%d.xml"/>' % (i, i)
+                  for i in range(1, len(sheets) + 1))
+        + '<Relationship Id="rId%d" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' % (len(sheets) + 1)
+        + "</Relationships>")
+    files["xl/styles.xml"] = (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+        '<fonts count="2"><font><sz val="11"/><name val="Calibri"/></font>'
+        '<font><b/><sz val="11"/><name val="Calibri"/></font></fonts>'
+        '<fills count="2"><fill><patternFill patternType="none"/></fill>'
+        '<fill><patternFill patternType="gray125"/></fill></fills>'
+        '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>'
+        '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
+        '<cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'
+        '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>'
+        '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1">'
+        '<alignment vertical="top" wrapText="1"/></xf></cellXfs>'
+        "</styleSheet>")
+    for i, (name, header, data, widths) in enumerate(sheets, start=1):
+        files["xl/worksheets/sheet%d.xml" % i] = sheet_xml(header, data, widths)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+        for name in files:
+            info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            z.writestr(info, files[name].encode("utf-8"))
+
+
+def cmd_report(a):
+    rows = load()
+    errs = check_errors()
+    if errs:
+        die("the record fails check; fix it before reporting:\n  " + "\n  ".join(errs))
+    head = ["ID", "Category", "Version", "Status", "Item", "Usefulness", "Effort",
+            "Note", "Detail", "Legacy ID"]
+    widths = [10, 12, 9, 12, 62, 12, 10, 70, 24, 10]
+
+    def line(r):
+        return [r["ID"], r["Category"], r["Version"], r["Status"], r["Item"], r["Usefulness"],
+                r["Effort"], r["Note"], "decisions/%s.md" % r["ID"], r["Legacy ID"]]
+    ch = changes()
+    cur = current_version(rows)
+    info = [["PTO Planner backlog - generated by tools/pto report. Do not edit; edits are not read back."],
+            ["Generated %s, chat %s. Current version: %s. Last publish tag: %s."
+             % (today(), chat_number() or "?", cur or "none", latest_tag() or "none")],
+            ["The record is backlog.tsv plus decisions/<ID>.md in the repository; this workbook is a view of it."],
+            ["Backlog tab: current work, sorted by version then ID. Finished rows stay here until their version closes."],
+            ["Closed tab: rows moved when their version closed, or rejected and merged rows."],
+            ["Changes tab: every feature commit, oldest first. Type is add, update, remove or record."],
+            ["Detail column: the file holding the options considered, the decision, and what was rejected."]]
+    sheets = [
+        ("Backlog", head, [line(r) for r in rows if r["Tab"] == "backlog"], widths),
+        ("Closed", head, [line(r) for r in rows if r["Tab"] == "closed"], widths),
+        ("Changes", ["Date", "Publish", "ID", "Type", "Change"],
+         [list(c) for c in ch], [12, 12, 10, 9, 90]),
+        ("How to read", ["About this workbook"], info, [120]),
+    ]
+    write_xlsx(OUT, sheets)
+    print("wrote out/pto-planner-backlog.xlsx: %d backlog, %d closed, %d change(s)"
+          % (len(sheets[0][2]), len(sheets[1][2]), len(ch)))
+    if a.since:
+        print("changes since %s:" % a.since)
+        for date, pub, pid, typ, text in changes(a.since):
+            print("   %s %-11s %-8s %-7s %s" % (date, pub, pid, typ, text))
+
+
+# ---------------------------------------------------------------- git gates
+
+def cmd_tag(a):
+    if not TAG_RE.match(a.label):
+        die("a publish tag looks like v0.3.m")
+    errs = check_errors()
+    if errs:
+        die("the record fails check:\n  " + "\n  ".join(errs))
+    if git("status", "--porcelain").strip():
+        die("the working tree is not clean; commit first")
+    if git("tag", "-l", a.label).strip():
+        die("tag %s already exists" % a.label)
+    msg = a.label + ("\nartifact: " + a.artifact if a.artifact else "")
+    git("tag", "-a", a.label, "-m", msg)
+    print("tagged " + a.label)
+
+
+def cmd_install(a):
+    git("config", "core.hooksPath", "tools/hooks")
+    git("config", "core.autocrlf", "false")
+    git("config", "core.filemode", "false")
+    print("hooks installed (core.hooksPath = tools/hooks)")
+
+
+def staged_rows(ref):
+    r = subprocess.run(["git", "-C", ROOT, "show", ref + ":backlog.tsv"],
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        return {}
+    rows, _ = parse_rows(r.stdout)
+    return {x["ID"]: x for x in rows}
+
+
+def cmd_verify_commit(a):
+    with open(a.msgfile, encoding="utf-8") as f:
+        lines = [l for l in f.read().split("\n") if not l.startswith("#")]
+    subject = lines[0].strip() if lines else ""
+    staged = [p for p in git("diff", "--cached", "--name-only").splitlines() if p]
+    code = [p for p in staged if p.startswith(CODE_PREFIX)]
+    record = [p for p in staged if p == "backlog.tsv" or re.match(r"^decisions/" + ID_PAT + r"\.md$", p)]
+    problems = []
+
+    if subject.startswith("import: "):
+        if git("tag", "-l", "baseline").strip():
+            problems.append("'import:' commits are closed - the baseline tag exists")
+        for l in git("diff", "--cached", "--name-status").splitlines():
+            if l and not l.startswith("A"):
+                problems.append("an import commit may only add files: " + l.replace("\t", " "))
+    elif subject.startswith("chore: ") and len(subject) > 7:
+        if code:
+            problems.append("a chore commit may not change build/ (%s) - cite a PTO ID" % code[0])
+        if record:
+            problems.append("a chore commit may not change the record (%s) - cite a PTO ID" % record[0])
+    else:
+        m = SUBJECT_RE.match(subject)
+        if not m:
+            problems.append("subject must be 'PTO-NNN[,PTO-NNN] add|update|remove|record: text' "
+                            "or 'chore: text'")
+        else:
+            ids = m.group("ids").split(",")
+            typ = m.group("type")
+            new = staged_rows("")
+            old = staged_rows("HEAD")
+            for pid in ids:
+                if pid not in new:
+                    problems.append("%s is not a row in backlog.tsv - run pto new first" % pid)
+                    continue
+                dec = "decisions/%s.md" % pid in staged
+                if typ == "record":
+                    if not dec and new.get(pid) == old.get(pid):
+                        problems.append("%s: a record commit must change its row or decisions/%s.md"
+                                        % (pid, pid))
+                elif not dec:
+                    problems.append("%s: a feature commit must carry its reasoning - "
+                                    "decisions/%s.md is not in this commit (pto log %s ...)"
+                                    % (pid, pid, pid))
+            if typ == "record" and code:
+                problems.append("a record commit may not change build/ - use add, update or remove")
+            if typ != "record" and not code:
+                problems.append("an %s commit must change something under build/ - "
+                                "use 'record' for a record-only change" % typ)
+            for p in record:
+                if p.startswith("decisions/") and p[10:-3] not in ids:
+                    problems.append("%s is changed but %s is not cited in the subject" % (p, p[10:-3]))
+    if problems:
+        sys.stderr.write("commit refused:\n")
+        for p in problems:
+            sys.stderr.write("  - " + p + "\n")
+        sys.exit(1)
+
+
+def main():
+    ap = argparse.ArgumentParser(prog="pto", description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("orient").set_defaults(fn=cmd_orient)
+    sub.add_parser("check").set_defaults(fn=cmd_check)
+    p = sub.add_parser("new")
+    p.add_argument("--cat", required=True)
+    p.add_argument("--ver", required=True)
+    p.add_argument("--item", required=True)
+    p.add_argument("--use", default="")
+    p.add_argument("--effort", default="")
+    p.add_argument("--note", default="")
+    p.set_defaults(fn=cmd_new)
+    p = sub.add_parser("set")
+    p.add_argument("id")
+    p.add_argument("pairs", nargs="+")
+    p.set_defaults(fn=cmd_set)
+    p = sub.add_parser("log")
+    p.add_argument("id")
+    p.add_argument("title")
+    p.add_argument("--body")
+    p.set_defaults(fn=cmd_log)
+    p = sub.add_parser("close-version")
+    p.add_argument("version")
+    p.set_defaults(fn=cmd_close_version)
+    p = sub.add_parser("session")
+    p.add_argument("number", type=int)
+    p.set_defaults(fn=cmd_session)
+    p = sub.add_parser("report")
+    p.add_argument("--since")
+    p.set_defaults(fn=cmd_report)
+    p = sub.add_parser("tag")
+    p.add_argument("label")
+    p.add_argument("--artifact")
+    p.set_defaults(fn=cmd_tag)
+    sub.add_parser("install").set_defaults(fn=cmd_install)
+    p = sub.add_parser("verify-commit")
+    p.add_argument("msgfile")
+    p.set_defaults(fn=cmd_verify_commit)
+    a = ap.parse_args()
+    a.fn(a)
+
+
+if __name__ == "__main__":
+    main()

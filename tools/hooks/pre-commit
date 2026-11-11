@@ -1,0 +1,7 @@
+#!/bin/sh
+# Refuses a commit while the record is inconsistent or a regression test fails.
+top="$(git rev-parse --show-toplevel)"
+python3 "$top/tools/pto" check >/dev/null || { python3 "$top/tools/pto" check; exit 1; }
+if [ -f "$top/tools/tests/run" ]; then
+  sh "$top/tools/tests/run" || { echo "commit refused: tools/tests/run failed" >&2; exit 1; }
+fi
