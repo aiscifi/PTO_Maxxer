@@ -1,6 +1,6 @@
 ID	Category	Version	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note
 PTO-012	Planner	0.4	Open	backlog	Work-schedule types (9/80, 4x10, rotations, teachers)	Medium	High	C5	Design pass first; 2-3 configurable patterns.
-PTO-044	Release	0.4	In progress	backlog	GitHub repo + license + rollover README	Med-High	Medium	R9	How the project survives a gap.
+PTO-044	Release	0.4	Done	backlog	GitHub repo + license + rollover README	Med-High	Medium	R9	How the project survives a gap.
 PTO-057	Planner	0.4	Merged	backlog	Evaluate what the Available box means across real PTO accrual models	High	Medium	NEW9	Added by Lief, chat 8, replacing Claude proposed 0.2 removal of the box - Lief reversed that: the box STAYS in the display for now.
 PTO-095	Planner	0.4	Open	backlog	PTO Inputs panel (Basic and Advanced) - was PTO Calculator	High	High	NEW47	Added by Lief, chat 10 (session 2), MERGING PTO-011, PTO-054, PTO-057 and PTO-058 into one piece of work and supplying the specification.
 PTO-097	UX	0.4	Open	backlog	Personal Reminder rows as blocks	Low-Med	Low-Med	NEW49	Raised by Lief, chat 10 (session 2): "Consider making the Personal Reminder a block - similar to the PTO Maxxer blocks - for consistent UX." Reminder entries are currently a dense table-like list -...
