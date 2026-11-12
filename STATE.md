@@ -77,8 +77,12 @@ Data items that were pinned in chats but never added to the tables are still to 
 1. (done in chat 16: the PTO Maxxer review became the v0.3.o rule set above. The sweep-tool method was not built.)
 2. (done in chat 16.) Next for the data side: decide whether `build/work/data2.js` stays tracked now that
    `./build.sh` reproduces it, and catch up the pinned data items.
-3. (done in chat 17: 0.3 closed.) 0.4 is the current version; no 0.4 row has been started.
-   The next publish label is still v0.3.q until Lief names the first 0.4 label.
+3. (done in chat 17: 0.3 closed.) 0.4 is the current version. **Lief's order of work for 0.4:** PTO-044
+   (GitHub) first, then PTO-120, then PTO-117 (PTO-102 merged in), PTO-012, PTO-095. PTO-097 is still in 0.4,
+   unplaced in that order. PTO-113 and PTO-114 moved to 0.8; PTO-112 closed (Rejected: current controls suffice).
+   **The next publish label starts at v0.4** (v0.4.a assumed; the v0.3.q line above is superseded).
+   PTO-044 status: this shell reaches github.com (read works); no GitHub account is linked to Claude and
+   no credential is on this machine, so push is not yet possible. Route awaiting Lief's choice.
 4. 0.4 rows from his v0.3.m review, no action taken: PTO-112 (carry base data into a fresh scenario),
    PTO-113 (scenario tabs polish), PTO-114 (mobile). PTO-114 has no defect list yet.
 5. Git delete permission lapses during a long session. If a commit prints "unable to unlink", request
