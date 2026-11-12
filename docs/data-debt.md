@@ -8,7 +8,7 @@ added because a table could not be rebuilt in a page-code-only session:
 |---|---|---|---|
 | 1 | `DROP_TAIL` — occasion names that lose their trailing word | PTO-066 | chat 11 (first numbering) |
 | 2 | `BANK_ICON` — holiday-to-icon map | PTO-085 | chat 15 (first numbering) |
-| 3 | `EXTRA_DEF` — five computed employer holidays | PTO-053 | chat 10 (s2) |
+| 3 | `EXTRA_DEF` — three computed employer holidays (five until PTO-120) | PTO-053 | chat 10 (s2) |
 | 4 | `PKGS` — the four package day-sets | PTO-053 | chat 10 (s2) |
 | 5 | bridge override — `settings.tsv` says 5, page code uses 7 | PTO-096 | chat 10 (s2) |
 | 6 | the gap limit's use as the suggestion cost ceiling | PTO-096 | chat 10 (s2) |

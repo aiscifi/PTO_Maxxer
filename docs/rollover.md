@@ -39,7 +39,7 @@ Alike every year, no edit: `months.tsv`, `un_days.txt`, and all classification t
 Also year-tied, outside the tables:
 - `build/page/template.html` carries two links to calendarr's observances pages, one per year
   (search for `observances-20`). Edit them by hand.
-- `build/page/script.js` computes five employer holidays (`EXTRA_DEF`) and the package day-sets
+- `build/page/script.js` computes three employer holidays (`EXTRA_DEF`) and the package day-sets
   (`PKGS`) from rules, for every year in the window. No edit, but check them on the built page.
 
 ## Generated files
