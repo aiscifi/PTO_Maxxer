@@ -1,7 +1,8 @@
 # PTO Planner — how this repository is managed
 
 This repository is the single home of the project: page code, source tables, the backlog and
-every decision. It replaced the claude.ai project docs in chat 14 (11/10/2026). Git is the memory;
+every decision. It replaced the claude.ai project docs in chat 14 (11/10/2026). The page code followed in chat 15; the
+source tables and build scripts are the one part still only in the project (see `STATE.md`). Git is the memory;
 no fact about the project should exist only in a chat.
 
 ## The record
