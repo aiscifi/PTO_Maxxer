@@ -8,8 +8,8 @@ Rows, statuses and the current version are **not** restated here: run `python3 t
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.3.p**, version id `1794491239-0cf7`, sha256 `7a1b95fc...095b91a`, tagged `v0.3.p`.
-  The next publish label is **v0.3.q**. (v0.3.o was `1794459748-19d0`, v0.3.n `1794447039-b1a2`.)
+- Live version: **v0.4.a**, version id `1794494934-f6c9`, sha256 `d8b060d8...c514aaa8`, tagged `v0.4.a`.
+  The next publish label is **v0.4.b**. (v0.3.p was `1794491239-0cf7`, v0.3.o `1794459748-19d0`.)
 - v0.3.l is tagged on the import commit; the artifact reported the same sha256 as the saved file.
 - How to publish to the artifact: `docs/publishing.md` (the publish-the-file route, new in chat 15).
 
@@ -79,14 +79,15 @@ Data items that were pinned in chats but never added to the tables are still to 
 3. (done in chat 17: 0.3 closed.) 0.4 is the current version. **Lief's order of work for 0.4:** PTO-044
    (GitHub) first, then PTO-120, then PTO-117 (PTO-102 merged in), PTO-012, PTO-095. PTO-097 is still in 0.4,
    unplaced in that order. PTO-113 and PTO-114 moved to 0.8; PTO-112 closed (Rejected: current controls suffice).
-   **The next publish label starts at v0.4** (v0.4.a assumed; the v0.3.q line above is superseded).
    **PTO-044 is Done (chat 17): remote, MIT `LICENSE`, `docs/rollover.md`.** `origin` is the private repo
    github.com/aiscifi/PTO_Maxxer. A fine-grained token is in `.git/github-token.txt`, read by a credential
    helper in `.git/config`; never print it. If a push fails with "Invalid username or token" the token has
    expired: Lief makes a new one and overwrites that file. **Publish and close now end with**
    `git push origin main --tags`, then `git status -sb` must show no "ahead".
    `docs/rollover.md` was written from the scripts, not from a run; dropping the first year is UNTESTED.
-   **Next in Lief's order: PTO-120**, then PTO-117, PTO-012, PTO-095.
+   **v0.4.a is PTO-120** (Good Friday and Easter Sunday out of the employer holiday list; a page-code
+   change in `EXTRA_DEF`, not a table change). In progress until Lief has looked; then set it Done.
+   **Next in Lief's order: PTO-117** (read `decisions/PTO-102.md` too), then PTO-012, PTO-095.
 4. 0.4 rows from his v0.3.m review, no action taken: PTO-112 (carry base data into a fresh scenario),
    PTO-113 (scenario tabs polish), PTO-114 (mobile). PTO-114 has no defect list yet.
 5. Git delete permission lapses during a long session. If a commit prints "unable to unlink", request
