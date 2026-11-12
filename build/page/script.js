@@ -489,6 +489,11 @@ function movesFor(A) {
   if (back[0]) mv.push(["The days before", core.concat(back[0])]);
   if (fwd[0]) mv.push(["The days after", core.concat(fwd[0])]);
   if (back[0] && fwd[0]) mv.push(["Before and after", core.concat(back[0], fwd[0])]);
+  // PTO-115: a forward-only week. Where the first run after a holiday block is a LONE workday,
+  // "The days after" buys only that day, and every larger move also reaches backward, so a break
+  // that STARTS on the holiday was unreachable (Wed/Sun MLK: Jan 17 to Jan 24, 8 days off for 4).
+  // An addition only: no existing move changes. Holiday blocks only, not workday anchors.
+  if (A.block && fwd[0] && fwd[0].length === 1 && fwd[1]) mv.push(["The week after", core.concat(fwd[0], fwd[1])]);
   { let best = null;                                   // the largest combination of whole runs inside the gap limit
     for (let j = 0; j <= back.length; j++) for (let n = 0; n <= fwd.length; n++) {
       const days = core.concat(...back.slice(0, j), ...fwd.slice(0, n)).sort((a, b) => a - b);

@@ -1,5 +1,5 @@
 {
-  "_about": "Settled card sets for the suggestion engine. Source of every figure: decisions/PTO-110.md, the v0.3.l entry (chat 13). A card set is the days-off figure of each card in page order. Change a figure here only in a commit that cites the row whose decision changed it.",
+  "_about": "Settled card sets for the suggestion engine. Source of every figure: decisions/PTO-110.md, the v0.3.l entry (chat 13); Wed/Sun MLK and the Wed/Sat total changed by PTO-115 (chat 16). A card set is the days-off figure of each card in page order. Change a figure here only in a commit that cites the row whose decision changed it.",
   "calendar": {
     "year": 2027,
     "leadIn": -1,
@@ -16,7 +16,7 @@
   "cases": [
     { "name": "Sat/Sun MLK",      "off": ["Sat", "Sun"], "holiday": "01/18", "cards": [4, 9, 10, 16],
       "pto": { "16": ["01/11", "01/12", "01/13", "01/14", "01/15", "01/19", "01/20", "01/21", "01/22"] } },
-    { "name": "Wed/Sun MLK",      "off": ["Wed", "Sun"], "holiday": "01/18", "cards": [4, 8, 12, 15],
+    { "name": "Wed/Sun MLK",      "off": ["Wed", "Sun"], "holiday": "01/18", "cards": [4, 8, 8, 12, 15],
       "pto": { "15": ["01/11", "01/12", "01/14", "01/15", "01/16", "01/19", "01/21", "01/22", "01/23"] } },
     { "name": "Sat/Sun New Year", "off": ["Sat", "Sun"], "holiday": "01/01", "cards": [10] },
     { "name": "Wed/Sat New Year", "off": ["Wed", "Sat"], "holiday": "01/01", "cards": [6, 9, 16] },
@@ -25,6 +25,6 @@
   ],
   "totals": [
     { "name": "Sat/Sun, all Federal holidays", "off": ["Sat", "Sun"], "groups": 11, "cards": 41 },
-    { "name": "Wed/Sat, all Federal holidays", "off": ["Wed", "Sat"], "groups": 11, "cards": 43 }
+    { "name": "Wed/Sat, all Federal holidays", "off": ["Wed", "Sat"], "groups": 11, "cards": 45 }
   ]
 }
