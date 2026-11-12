@@ -67,7 +67,12 @@ project docs are dead copies and should be treated as such.
    engine. A new named move, "The week after", offered only where the anchor touches a holiday
    (`A.hol`, set in `computeSugs`). Wed/Sun MLK is now 4 / 8 / 8 / 12 / 15. The rule also adds cards he
    has not seen (Wed/Sun New Year's 6 for 3; other schedules): the list is in `decisions/PTO-115.md`.
-   PTO-115 stays In progress until Lief has looked at v0.3.n; then set it Done.
+   Lief confirmed it on v0.3.n; PTO-115 is Done. 0.3 now waits only on PTO-116.
+   PTO-117 (0.4) is Lief's card-UX concept: recommendation in the middle, > and >> to add future blocks, the
+   same on the left for past blocks. He kept the card format; the calendar-driven idea was set aside.
+   NOT LOGGED, awaiting his word: Sat/Sun with a reminder taken as PTO on Tue Aug 10 offers 6 / 9 / 16 and
+   no 4-day card (Aug 7 to Aug 10, adding Mon Aug 9). Cause: a workday anchor's core always runs FORWARD to
+   the next day off; there is no move that reaches BACK to the previous one. Claude recommended a new row.
    PTO-116 is untouched. Found while reading the engine, NOT yet recorded in PTO-116: Nov 7 to Nov 21 is
    one run back and three forward, which the even-growth test (`|j - n| <= 1`) appears to reject, so the
    chat-15 line "both satisfy even growth as coded" looks wrong. Verify in the harness first.
