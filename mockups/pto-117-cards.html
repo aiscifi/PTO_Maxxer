@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PTO-117 card mockups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Tokens copied from the planner (build/page/template.html) so the cards read as they would in the page. */
+:root {
+  --bg: #F2F4F7; --surface: #FFFFFF; --ink: #131A2B; --muted: #5A6377; --line: #D7DCE5;
+  --off: #D9DFE9; --off-hatch: #C9D0DC; --pto: #131A2B; --pto-ink: #FFFFFF; --streak: #1E7B4E;
+  --focus: #2F5DA8; --c-legal: #41689C; --legal-ink: #FFFFFF; --span: #DDF0E5;
+  --f-display: "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  --f-data: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --r: 6px;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #0E121A; --surface: #161C27; --ink: #E7EBF3; --muted: #9AA3B6; --line: #2A3344;
+  --off: #252E3F; --off-hatch: #2F3A4F; --pto: #E7EBF3; --pto-ink: #0E121A; --streak: #52CF8E;
+  --focus: #7FA7EE; --c-legal: #8DB0E6; --legal-ink: #0E121A; --span: #173526; color-scheme: dark } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 14px; line-height: 1.45; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 18px 16px 48px; }
+h1, h2, h3 { font-family: var(--f-display); margin: 0; text-wrap: balance; }
+h1 { font-size: 22px; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.mast { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: end; justify-content: space-between; padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
+.mast p { margin: 4px 0 0; color: var(--muted); max-width: 70ch; }
+.ctl { display: flex; flex-wrap: wrap; gap: 10px 16px; }
+.ctl > div { display: flex; flex-direction: column; gap: 3px; }
+.ctl .cap { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.seg button { border: 0; border-left: 1px solid var(--line); background: var(--surface); color: var(--muted); padding: 5px 12px; cursor: pointer; font-weight: 600; font-size: 13px; }
+.seg button:first-child { border-left: 0; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+.engine { margin: 14px 0 0; font-size: 12px; color: var(--muted); }
+.engine b { color: var(--ink); font-weight: 600; }
+.engine .fig { font-family: var(--f-data); }
+.cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; align-items: start; }
+@media (max-width: 980px) { .cols { grid-template-columns: 1fr; } }
+.prop { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; min-width: 0; }
+.prop h2 { font-size: 17px; }
+.prop .what { margin: 2px 0 12px; color: var(--muted); font-size: 12.5px; min-height: 3.6em; }
+.stack { display: flex; flex-direction: column; gap: 6px; }
+.tier { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin: 6px 0 -2px; }
+.tier:first-child { margin-top: 0; }
+
+/* The break card: arrows | centre | arrows */
+.bc { display: flex; align-items: stretch; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); overflow: hidden; }
+.bc.pin { border-color: var(--streak); box-shadow: inset 0 0 0 1px var(--streak); }
+.bc button { border: 0; background: transparent; cursor: pointer; }
+.bc .ar { flex: 0 0 34px; min-height: 44px; font-family: var(--f-data); font-weight: 600; font-size: 13px; color: var(--muted); border-right: 1px solid var(--line); }
+.bc .ar.r { border-right: 0; border-left: 1px solid var(--line); }
+.bc .ar:hover:not(:disabled), .bc .ar.hot { background: var(--bg); color: var(--ink); }
+.bc .ar:disabled { opacity: .3; cursor: default; }
+.bc .mid { flex: 1 1 auto; min-width: 0; padding: 7px 10px; text-align: center; }
+.bc .mid:hover, .bc .mid.hot { background: var(--bg); }
+.bc .l1 { display: block; font-family: var(--f-data); font-weight: 700; font-size: 14px; color: var(--streak); }
+.bc .l2 { display: block; font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bc .l3 { display: block; font-size: 12px; color: var(--muted); }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.pill { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 4px 11px; font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer; }
+.pill:hover, .pill.hot { border-color: var(--ink); color: var(--ink); }
+.pill.pin { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+
+/* Mini calendar */
+.cal { margin-top: 14px; }
+.cal .state { font-size: 12px; color: var(--muted); min-height: 1.5em; margin-bottom: 4px; }
+.cal .state b { color: var(--ink); }
+.grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+.dow { font-size: 10px; font-weight: 600; color: var(--muted); text-align: center; }
+.day { position: relative; height: 38px; border: 1px solid var(--line); border-radius: 3px; background: var(--surface); padding: 2px 4px; font-family: var(--f-data); font-size: 11px; }
+.day .m { color: var(--muted); font-size: 9px; }
+.day.off { background: repeating-linear-gradient(135deg, var(--off) 0 4px, var(--off-hatch) 4px 5px); border-color: var(--off-hatch); }
+.day.hol { background: var(--c-legal); border-color: var(--c-legal); color: var(--legal-ink); }
+.day.hol .m { color: var(--legal-ink); }
+.day.span { box-shadow: 0 0 0 2px var(--streak); z-index: 1; }
+.day.span:not(.off):not(.hol):not(.pto) { background: var(--span); }
+.day.pto { background: var(--pto); border-color: var(--pto); color: var(--pto-ink); }
+.day.pto::after { content: "PTO"; position: absolute; right: 3px; bottom: 2px; font-size: 8px; font-weight: 600; letter-spacing: .05em; }
+.day.hol::after { content: "HOL"; position: absolute; right: 3px; bottom: 2px; font-size: 8px; font-weight: 600; letter-spacing: .05em; }
+
+.reach { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+.reach b { color: var(--ink); }
+.reach ul { margin: 4px 0 0; padding-left: 18px; }
+.reach .fig { font-family: var(--f-data); }
+.notes { margin-top: 18px; font-size: 12.5px; color: var(--muted); max-width: 90ch; }
+.notes li { margin-bottom: 3px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 12px; font-size: 12px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.legend i { width: 14px; height: 14px; border-radius: 3px; border: 1px solid var(--line); display: inline-block; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="mast">
+    <div>
+      <h1>PTO-117: three break-card proposals</h1>
+      <p>A mockup for review, separate from the planner. The figures and dates are what the planner's engine (v0.4.a) offers today for each case. Hover a card, arrow or pill to preview it on that column's calendar; click or tap to pin it.</p>
+    </div>
+    <div class="ctl">
+      <div><span class="cap">Weekly days off</span><div class="seg" id="seg-off"></div></div>
+      <div><span class="cap">Holiday</span><div class="seg" id="seg-hol"></div></div>
+    </div>
+  </div>
+  <p class="engine" id="engine"></p>
+  <div class="cols">
+    <section class="prop" id="pA"><h2>Proposal A</h2><p class="what">One card per break size. A single arrow each side shows the same-size break shifted into the past or the future.</p><div class="stack"></div><div class="cal"></div><div class="reach"></div></section>
+    <section class="prop" id="pB"><h2>Proposal B</h2><p class="what">One card, the smallest break. &lt; and &gt; show the next larger break extending that way; &lt;&lt; and &gt;&gt; show the one after that.</p><div class="stack"></div><div class="cal"></div><div class="reach"></div></section>
+    <section class="prop" id="pC"><h2>Proposal C</h2><p class="what">One card, the smallest break, with a pill per break size. A pill swaps the card to that size.</p><div class="stack"></div><div class="cal"></div><div class="reach"></div></section>
+  </div>
+  <div class="legend">
+    <span><i style="background:repeating-linear-gradient(135deg,var(--off) 0 4px,var(--off-hatch) 4px 5px)"></i>weekly day off</span>
+    <span><i style="background:var(--c-legal);border-color:var(--c-legal)"></i>holiday</span>
+    <span><i style="background:var(--pto);border-color:var(--pto)"></i>PTO day to request</span>
+    <span><i style="box-shadow:0 0 0 2px var(--streak)"></i>the break</span>
+  </div>
+  <ul class="notes">
+    <li><b>Sizes.</b> Quick is up to 6 days off, Week 7 to 10, Week Plus 11 to 13, 2 Weeks 14 or more. These cut-offs are the mockup's, chosen so the four example cases sort the way you described; they are not in the engine.</li>
+    <li><b>A, which version sits in the middle.</b> With three same-size breaks the middle one by date is the card. With two there is no middle, so the card is the one the engine lists first and the other is on one arrow.</li>
+    <li><b>B, "extending that way".</b> Read strictly: the break keeps its other edge and grows in one direction only. A break that grows both ways cannot be reached by one arrow, and is listed under the column.</li>
+    <li><b>C.</b> A pill shows one break per size (the same one A puts in the middle). Same-size alternatives are listed under the column.</li>
+    <li>The PTO dates are not printed on any card, as specified. They appear only on the calendar.</li>
+  </ul>
+</div>
+<script>
+// Engine output, captured with tools/tests/engine.js against build/page/script.js at v0.4.a (2027).
+// [daysOff, engine move name, start, end, PTO dates]
+const DATA = {
+  "Wed/Sun|MLK Day": { hol: ["01/18"], cards: [
+    [4, "The days after", "01/17", "01/20", "01/19"],
+    [8, "The days before", "01/13", "01/20", "01/14,01/15,01/16,01/19"],
+    [8, "The week after", "01/17", "01/24", "01/19,01/21,01/22,01/23"],
+    [12, "The longest break", "01/13", "01/24", "01/14,01/15,01/16,01/19,01/21,01/22,01/23"],
+    [15, "This week and next", "01/17", "01/31", "01/19,01/21,01/22,01/23,01/25,01/26,01/28,01/29,01/30"],
+    [15, "About two weeks", "01/10", "01/24", "01/11,01/12,01/14,01/15,01/16,01/19,01/21,01/22,01/23"],
+    [15, "About two weeks", "01/13", "01/27", "01/14,01/15,01/16,01/19,01/21,01/22,01/23,01/25,01/26"]] },
+  "Sat/Sun|MLK Day": { hol: ["01/18"], cards: [
+    [9, "The days after", "01/16", "01/24", "01/19,01/20,01/21,01/22"],
+    [10, "The days before", "01/09", "01/18", "01/11,01/12,01/13,01/14,01/15"],
+    [16, "Before and after", "01/09", "01/24", "01/11,01/12,01/13,01/14,01/15,01/19,01/20,01/21,01/22"]] },
+  "Wed/Sun|Veterans Day": { hol: ["11/11"], cards: [
+    [5, "The days before", "11/07", "11/11", "11/08,11/09"],
+    [5, "The days after", "11/10", "11/14", "11/12,11/13"],
+    [8, "Before and after", "11/07", "11/14", "11/08,11/09,11/12,11/13"],
+    [12, "The longest break", "11/10", "11/21", "11/12,11/13,11/15,11/16,11/18,11/19,11/20"],
+    [15, "This week and next", "11/07", "11/21", "11/08,11/09,11/12,11/13,11/15,11/16,11/18,11/19,11/20"],
+    [15, "About two weeks", "11/03", "11/17", "11/04,11/05,11/06,11/08,11/09,11/12,11/13,11/15,11/16"]] },
+  "Sat/Sun|Veterans Day": { hol: ["11/11"], cards: [
+    [4, "The days after", "11/11", "11/14", "11/12"],
+    [9, "The days before", "11/06", "11/14", "11/08,11/09,11/10,11/12"],
+    [11, "The week after", "11/11", "11/21", "11/12,11/15,11/16,11/17,11/18,11/19"],
+    [16, "This week and next", "11/06", "11/21", "11/08,11/09,11/10,11/12,11/15,11/16,11/17,11/18,11/19"]] }
+};
+const OFFS = ["Wed/Sun", "Sat/Sun"], HOLS = ["MLK Day", "Veterans Day"];
+const Y = 2027, DAY = 864e5, DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const ix = md => { const [m, d] = md.split("/").map(Number); return Math.round((Date.UTC(Y, m - 1, d) - Date.UTC(Y, 0, 1)) / DAY); };
+const dt = i => new Date(Date.UTC(Y, 0, 1) + i * DAY);
+const fmt = i => { const t = dt(i); return DOW[t.getUTCDay()] + " " + MON[t.getUTCMonth()] + " " + t.getUTCDate(); };
+const TIERS = ["Quick", "Week", "Week Plus", "2 Weeks"];
+const tierOf = t => t <= 6 ? 0 : t <= 10 ? 1 : t <= 13 ? 2 : 3;
+const $ = (s, r = document) => r.querySelector(s);
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+let cur = { off: OFFS[0], hol: HOLS[0] };
+
+function load() {
+  const d = DATA[cur.off + "|" + cur.hol];
+  const cards = d.cards.map((c, n) => ({ n, t: c[0], mv: c[1], s: ix(c[2]), e: ix(c[3]), pto: c[4].split(",").map(ix), tier: tierOf(c[0]) }));
+  // tiers: variants by date; the centre is the middle of three, else the engine's first
+  const tiers = TIERS.map((name, k) => {
+    const v = cards.filter(c => c.tier === k).sort((a, b) => a.s - b.s || a.e - b.e);
+    if (!v.length) return null;
+    const mid = v.length >= 3 ? v[Math.floor(v.length / 2)] : v.reduce((a, b) => a.n < b.n ? a : b);
+    const p = v.indexOf(mid);
+    return { name, v, mid, left: v[p - 1] || null, right: v[p + 1] || null };
+  }).filter(Boolean);
+  const base = cards.reduce((a, b) => (b.t < a.t ? b : a));
+  const bySize = (a, b) => a.t - b.t;
+  const past = cards.filter(c => c !== base && c.e === base.e && c.s < base.s).sort(bySize);
+  const fut = cards.filter(c => c !== base && c.s === base.s && c.e > base.e).sort(bySize);
+  return { d, cards, tiers, base, past, fut, hol: d.hol.map(ix), offDow: cur.off.split("/").map(x => DOW.indexOf(x)) };
+}
+
+function lines(c) {
+  return `<span class="l1">${c.t} days off</span><span class="l2">${fmt(c.s)} – ${fmt(c.e)}</span><span class="l3">${c.pto.length} PTO day${c.pto.length === 1 ? "" : "s"}</span>`;
+}
+
+// One column: a calendar plus hover/pin state. show(card) paints; zones call hover/leave/pin.
+function column(root, W) {
+  const stack = $(".stack", root), calBox = $(".cal", root);
+  stack.innerHTML = ""; calBox.innerHTML = "";
+  const lo0 = Math.min(...W.cards.map(c => c.s)) - 2, hi0 = Math.max(...W.cards.map(c => c.e)) + 2;
+  const lo = lo0 - dt(lo0).getUTCDay(), hi = hi0 + (6 - dt(hi0).getUTCDay());
+  const state = el("div", "state"), grid = el("div", "grid");
+  ["S", "M", "T", "W", "T", "F", "S"].forEach(x => grid.appendChild(el("div", "dow", x)));
+  const cells = new Map();
+  for (let i = lo; i <= hi; i++) {
+    const t = dt(i), c = el("div", "day", `${t.getUTCDate()}${t.getUTCDate() === 1 || i === lo ? ` <span class="m">${MON[t.getUTCMonth()]}</span>` : ""}`);
+    if (W.hol.includes(i)) c.classList.add("hol"); else if (W.offDow.includes(t.getUTCDay())) c.classList.add("off");
+    cells.set(i, c); grid.appendChild(c);
+  }
+  calBox.append(state, grid);
+  let pinned = null, onChange = () => {};
+  const paint = (c, how) => {
+    cells.forEach((cell, i) => { cell.classList.toggle("span", !!c && i >= c.s && i <= c.e); cell.classList.toggle("pto", !!c && c.pto.includes(i)); });
+    state.innerHTML = c ? `<b>${how}:</b> ${c.t} days off, ${fmt(c.s)} – ${fmt(c.e)}, ${c.pto.length} PTO` : "Nothing selected. Hover or tap a card.";
+    onChange(c);
+  };
+  const api = {
+    stack,
+    hover: c => paint(c, "Preview"),
+    leave: () => paint(pinned, "Pinned"),
+    pin: c => { pinned = pinned === c ? null : c; paint(pinned, "Pinned"); api.afterPin(pinned); },
+    get pinned() { return pinned; },
+    afterPin: () => {},
+    set onChange(f) { onChange = f; },
+  };
+  paint(null);
+  return api;
+}
+function zone(btn, col, card) {
+  if (!card) { btn.disabled = true; return btn; }
+  btn.addEventListener("mouseenter", () => { btn.classList.add("hot"); col.hover(card); });
+  btn.addEventListener("mouseleave", () => { btn.classList.remove("hot"); col.leave(); });
+  btn.addEventListener("focus", () => col.hover(card));
+  btn.addEventListener("blur", () => col.leave());
+  btn.addEventListener("click", () => col.pin(card));
+  return btn;
+}
+function reach(root, W, got, why) {
+  const miss = W.cards.filter(c => !got.includes(c));
+  $(".reach", root).innerHTML = `<b>Reaches <span class="fig">${W.cards.length - miss.length}</span> of the <span class="fig">${W.cards.length}</span> breaks the engine offers.</b>` +
+    (miss.length ? ` ${why}<ul>${miss.map(c => `<li><span class="fig">${c.t}</span> days off, ${fmt(c.s)} – ${fmt(c.e)}, ${c.pto.length} PTO</li>`).join("")}</ul>` : "");
+}
+
+function renderA(W) {
+  const root = $("#pA"), col = column(root, W), boxes = [];
+  for (const T of W.tiers) {
+    col.stack.appendChild(el("div", "tier", T.name));
+    const bc = el("div", "bc"), mid = el("button", "mid", lines(T.mid));
+    mid.type = "button";
+    const L = el("button", "ar", "&lt;"), R = el("button", "ar r", "&gt;"); L.type = R.type = "button";
+    L.setAttribute("aria-label", T.name + ": earlier version"); R.setAttribute("aria-label", T.name + ": later version");
+    bc.append(zone(L, col, T.left), zone(mid, col, T.mid), zone(R, col, T.right));
+    col.stack.appendChild(bc); boxes.push({ bc, mid, T });
+  }
+  col.onChange = c => boxes.forEach(b => { const mine = c && b.T.v.includes(c); b.mid.innerHTML = lines(mine ? c : (b.T.v.includes(col.pinned) ? col.pinned : b.T.mid)); });
+  col.afterPin = p => boxes.forEach(b => b.bc.classList.toggle("pin", !!p && b.T.v.includes(p)));
+  reach(root, W, W.tiers.flatMap(T => [T.left, T.mid, T.right].filter(Boolean)), "Not reachable with one arrow each side:");
+}
+function renderB(W) {
+  const root = $("#pB"), col = column(root, W);
+  const bc = el("div", "bc"), mid = el("button", "mid", lines(W.base)); mid.type = "button";
+  const mk = (txt, cls, card, label) => { const b = el("button", cls, txt); b.type = "button"; b.setAttribute("aria-label", label); return zone(b, col, card); };
+  bc.append(mk("&lt;&lt;", "ar", W.past[1], "Two steps earlier"), mk("&lt;", "ar", W.past[0], "One step earlier"), zone(mid, col, W.base),
+            mk("&gt;", "ar r", W.fut[0], "One step later"), mk("&gt;&gt;", "ar r", W.fut[1], "Two steps later"));
+  col.stack.appendChild(bc);
+  col.onChange = c => { mid.innerHTML = lines(c || col.pinned || W.base); };
+  col.afterPin = p => bc.classList.toggle("pin", !!p);
+  reach(root, W, [W.base, ...W.past.slice(0, 2), ...W.fut.slice(0, 2)], "Not reachable by growing one way from the smallest break:");
+}
+function renderC(W) {
+  const root = $("#pC"), col = column(root, W);
+  const bc = el("div", "bc"), mid = el("button", "mid", lines(W.base)); mid.type = "button";
+  bc.append(zone(mid, col, W.base)); col.stack.appendChild(bc);
+  const pills = el("div", "pills"), list = [];
+  for (const T of W.tiers) { const p = el("button", "pill", esc(T.name)); p.type = "button"; pills.appendChild(zone(p, col, T.mid)); list.push({ p, T }); }
+  col.stack.appendChild(pills);
+  col.onChange = c => { mid.innerHTML = lines(c || col.pinned || W.base); };
+  col.afterPin = p => { bc.classList.toggle("pin", !!p); list.forEach(x => x.p.classList.toggle("pin", !!p && x.T.mid === p)); };
+  reach(root, W, [W.base, ...W.tiers.map(T => T.mid)], "Same-size alternatives with no pill:");
+}
+
+function render() {
+  const W = load();
+  $("#engine").innerHTML = `<b>What the planner shows today for ${esc(cur.off)} off, ${esc(cur.hol)}:</b> ${W.cards.length} cards, <span class="fig">${W.cards.map(c => c.t).join(" / ")}</span> days off.`;
+  renderA(W); renderB(W); renderC(W);
+}
+function seg(id, opts, key) {
+  const box = $(id);
+  opts.forEach(o => { const b = el("button", "", esc(o)); b.type = "button"; b.setAttribute("aria-pressed", String(cur[key] === o));
+    b.addEventListener("click", () => { cur[key] = o; [...box.children].forEach(x => x.setAttribute("aria-pressed", String(x === b))); render(); }); box.appendChild(b); });
+}
+seg("#seg-off", OFFS, "off"); seg("#seg-hol", HOLS, "hol"); render();
+</script>
+</body>
+</html>
