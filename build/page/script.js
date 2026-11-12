@@ -33,21 +33,13 @@ const TREE = {}; PATHS.forEach(p => { const [t, a, b] = p.split("/"); TREE[t] = 
 const LEAVES_OF = t => TREE[t] ? [...TREE[t].leaves, ...Object.values(TREE[t].subs).flat()] : [];
 const BANK = META.bank;
 // PTO-053: employer holiday packages. Five of the six are subsets of bank_holidays.tsv, but Extended
-// needs five days the table does not carry. They are computed here rather than added to the table,
+// needs three days the table does not carry (five until PTO-120). They are computed here rather than added to the table,
 // under Lief's chat-10 build fork: data needed at 0.3 ships in page code and is logged for the 0.7
 // rebuild alongside DROP_TAIL and BANK_ICON. Computed, not hard-coded, so later years need no edit.
-const easterOf = y => {                                   // anonymous Gregorian computus
-  const a = y % 19, b = Math.floor(y / 100), c = y % 100;
-  const d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
-  const g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30;
-  const i2 = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i2 - h - k) % 7;
-  const m = Math.floor((a + 11 * h + 22 * l) / 451);
-  return [Math.floor((h + l - 7 * m + 114) / 31) - 1, ((h + l - 7 * m + 114) % 31) + 1];
-};
+// PTO-120 (chat 17): Good Friday and Easter Sunday were removed from this list at Lief's instruction,
+// and the Easter computus with them. Three computed days remain.
 const nthDow = (y, mo, dow, n) => dayIndex(y, mo, 1) + ((dow - new Date(y, mo, 1).getDay() + 7) % 7) + 7 * (n - 1);
 const EXTRA_DEF = [
-  ["gf",  "Good Friday",            y => { const [m, d] = easterOf(y); return dayIndex(y, m, d - 2); }],
-  ["es",  "Easter Sunday",          y => { const [m, d] = easterOf(y); return dayIndex(y, m, d); }],
   ["dat", "Day after Thanksgiving", y => nthDow(y, 10, 4, 4) + 1],
   ["ce",  "Christmas Eve",          y => dayIndex(y, 11, 24)],
   ["nye", "New Year's Eve",         y => dayIndex(y, 11, 31)],
@@ -69,7 +61,7 @@ const PKGS = [
   { k: "fed",  name: "Federal",   set: FED11, opm: true },                 // the default (Lief, chat 10)
   { k: "bank", name: "Bank",      set: FED11 },
   { k: "ess",  name: "Essential", set: ["ny", "mem", "ind", "lab", "thx", "xmas"] },
-  { k: "all",  name: "All",       set: [...FED11, "gf", "es", "dat", "ce", "nye"], force: ALL_FORCE, every: true },
+  { k: "all",  name: "All",       set: [...FED11, "dat", "ce", "nye"], force: ALL_FORCE, every: true },
 ];
 const PKG_MATCH = ["fed", "bank", "ess", "all"];
 // The table carries two kinds of Observed row and they are not interchangeable. One is the Fed's own
@@ -580,7 +572,7 @@ function movesFor(A) {
 function computeSugs() {
   const anchors = [], groups = new Map();
   // Holiday groups are keyed by OFF-BLOCK, not by holiday, so two checked holidays in one block
-  // (Good Friday with Easter, Thanksgiving with the day after) are one group with a joined label
+  // (Thanksgiving with the day after) are one group with a joined label
   // rather than two groups offering the same cards.
   const seenBlock = new Set();
   // PTO-115: does an off-block hold a checked holiday? Decides whether "The week after" is offered.
