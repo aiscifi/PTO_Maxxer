@@ -13,6 +13,8 @@ no fact about the project should exist only in a chat.
 | `decisions/PTO-NNN.md` | the why for that row: options, decision, what was rejected. Dated entries, newest last | `tools/pto log`, or an edit for a correction |
 | `decisions/_general/` | reasoning that belongs to no single row | edit |
 | `docs/` | reference: layout, behavior, UX invariants, build, publishing, release notes | edit |
+| `docs/rollover.md` | how to move the page to a new year. Read this first after a long gap | edit |
+| `LICENSE` | MIT | - |
 | `STATE.md` | one page: live artifact ids, known gaps, next steps | edit, at session close |
 | `out/pto-planner-backlog.xlsx` | Lief's readable view. Generated, not tracked, never edited | `tools/pto report` |
 | `archive/` | the three documents as they stood at the close of chat 13, and the migration proof | never |
@@ -52,6 +54,12 @@ Hooks in `tools/hooks` refuse a commit that breaks any of these. They are not ad
 
 The hooks guarantee that a record exists, is consistent, and travels with the code. They cannot
 judge whether an entry is well written or whether the code is right. That is still review.
+
+## Remote
+
+A private copy is at `github.com/aiscifi/PTO_Maxxer` (`origin`, branch `main`). The shell pushes with a
+fine-grained token kept in `.git/github-token.txt`; it is never printed and never committed. If a push
+fails with "Invalid username or token", the token has expired: Lief creates a new one and overwrites that file.
 
 ## Session procedure
 
