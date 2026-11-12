@@ -8,8 +8,8 @@ Rows, statuses and the current version are **not** restated here: run `python3 t
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.3.o**, version id `1794459748-19d0`, sha256 `a08dc884...c841d33`, tagged `v0.3.o`.
-  The next publish label is **v0.3.p**. (v0.3.n was `1794447039-b1a2`, v0.3.m `1794375641-0805`.)
+- Live version: **v0.3.p**, version id `1794491239-0cf7`, sha256 `7a1b95fc...095b91a`, tagged `v0.3.p`.
+  The next publish label is **v0.3.q**. (v0.3.o was `1794459748-19d0`, v0.3.n `1794447039-b1a2`.)
 - v0.3.l is tagged on the import commit; the artifact reported the same sha256 as the saved file.
 - How to publish to the artifact: `docs/publishing.md` (the publish-the-file route, new in chat 15).
 
@@ -59,20 +59,24 @@ Data items that were pinned in chats but never added to the tables are still to 
    NOT LOGGED, awaiting his word: Sat/Sun with a reminder taken as PTO on Tue Aug 10 offers 6 / 9 / 16 and
    no 4-day card (Aug 7 to Aug 10, adding Mon Aug 9). Cause: a workday anchor's core always runs FORWARD to
    the next day off; there is no move that reaches BACK to the previous one. Claude recommended a new row.
-   **v0.3.o (chat 16) rewrote the card rules, PTO-116 and PTO-118, both In progress until Lief reviews:**
-   no "Add a day" (a PTO day that connects nothing is not a card); NO STRANDING (a card grows to take a
-   lone workday beside it; the dangle filter and its exemptions are gone); two fortnight cards, one per
-   starting weekday; a PTO day already taken is a day off like a holiday (core is the anchor day alone).
-   Results, consequences shown to Lief, and how to undo (tag v0.3.n) are in `decisions/PTO-116.md` and
-   `decisions/PTO-118.md`. ASSUMPTION to confirm: his "Implement it" was read as covering the PTO-116 rule
-   set as well as PTO-118. Heaviest consequence: Sat/Sun loses the 4-for-1 long-weekend card on 8 holidays.
-   When he confirms: set both Done, then `python3 tools/pto close-version 0.3`.
+   **v0.3.o rewrote the card rules (PTO-116, PTO-118); Lief tested and confirmed them; both are Done.**
+   No "Add a day" (a PTO day that connects nothing is not a card); NO STRANDING (a card grows to take a
+   lone workday beside it); two centred fortnight cards, one per starting weekday; a PTO day already
+   taken is a day off like a holiday. Details: `decisions/PTO-116.md`, `decisions/PTO-118.md`.
+   **v0.3.p added PTO-119, "This week and next"** (Wed/Sun: Aug 15 to Aug 29 for PTO Tue Aug 17; May 9 to
+   May 23 for a reminder on Wed May 12). In progress until Lief has looked. Two readings to confirm with
+   him: he wrote "Wed/Sat" and the dates only fit Wed/Sun; and the week boundary on a schedule without
+   Sunday off is "the first weekly day off counting from Sunday", which is Claude's choice.
+   **To close 0.3:** Lief confirms PTO-119, set it Done, `python3 tools/pto close-version 0.3`.
+   Most groups now show three two-week cards and up to 8 cards; PTO-117 is where that gets addressed.
+   New rows from Lief, logged only: remove Good Friday and Easter Sunday from the Holiday list (0.4);
+   consider a single-month calendar (0.8). Run `pto orient` for their IDs.
    PTO-117 (0.4) is his card-UX concept: recommendation in the middle, > and >> to add future blocks, the
    same on the left for past blocks. PTO-044 (GitHub remote) is in 0.4.
 1. (done in chat 16: the PTO Maxxer review became the v0.3.o rule set above. The sweep-tool method was not built.)
 2. (done in chat 16.) Next for the data side: decide whether `build/work/data2.js` stays tracked now that
    `./build.sh` reproduces it, and catch up the pinned data items.
-3. 0.3 stays open until PTO-116 and PTO-118 are Done; then `python3 tools/pto close-version 0.3`.
+3. 0.3 stays open until PTO-119 is Done; then `python3 tools/pto close-version 0.3`.
    Lief's plan is all code on this drive under git before 0.4 starts.
 4. 0.4 rows from his v0.3.m review, no action taken: PTO-112 (carry base data into a fresh scenario),
    PTO-113 (scenario tabs polish), PTO-114 (mobile). PTO-114 has no defect list yet.
