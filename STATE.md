@@ -1,7 +1,6 @@
 # STATE — PTO Planner
 
-Chat: 15
-
+Chat: 16
 One page, maintained by Claude at session close. Procedure and rules are in `README.md`.
 Rows, statuses and the current version are **not** restated here: run `python3 tools/pto orient`.
 
@@ -63,6 +62,16 @@ project docs are dead copies and should be treated as such.
    clean). Its contents were not read or changed.
 
 ## Next steps
+
+0. **Chat 16 coded PTO-115 and did nothing else** (Lief: "only an addition. Take no other action").
+   Commit `868fe95`: a new named move, "The week after", in `build/page/script.js`; fixtures updated
+   (Wed/Sun MLK 4 / 8 / 8 / 12 / 15; Wed/Sat total 45). **Not published: the live page is still v0.3.m.**
+   PTO-115 is In progress until Lief sees it in v0.3.n. The rule also adds cards he has not seen, on
+   Wed/Sun New Year's (6 for 3, Jan 1 to Jan 6) and on other schedules: the list is in `decisions/PTO-115.md`.
+   PTO-116 is untouched. Found while reading the engine, NOT yet recorded in PTO-116: the Nov 7 to Nov 21
+   span is one run back and three forward, which the even-growth test (`|j - n| <= 1`) appears to reject,
+   so the chat-15 line "both satisfy even growth as coded" looks wrong. Verify in the harness first.
+   Rules B and C and the sweep method proposed in chat 16 were not approved or rejected.
 
 Lief chooses which of 1 and 2 the next chat is. Each wants a chat to itself.
 
