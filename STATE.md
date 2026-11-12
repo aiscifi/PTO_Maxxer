@@ -1,6 +1,6 @@
 # STATE — PTO Planner
 
-Chat: 16
+Chat: 17
 One page, maintained by Claude at session close. Procedure and rules are in `README.md`.
 Rows, statuses and the current version are **not** restated here: run `python3 tools/pto orient`.
 
@@ -67,7 +67,8 @@ Data items that were pinned in chats but never added to the tables are still to 
    May 23 for a reminder on Wed May 12). In progress until Lief has looked. Two readings to confirm with
    him: he wrote "Wed/Sat" and the dates only fit Wed/Sun; and the week boundary on a schedule without
    Sunday off is "the first weekly day off counting from Sunday", which is Claude's choice.
-   **To close 0.3:** Lief confirms PTO-119, set it Done, `python3 tools/pto close-version 0.3`.
+   **0.3 is closed (chat 17, 11/12):** Lief wrote "v0.3.p is correct"; PTO-119 is Done and
+   `pto close-version 0.3` moved 14 rows to the closed tab. The two readings above were not discussed separately.
    Most groups now show three two-week cards and up to 8 cards; PTO-117 is where that gets addressed.
    New rows from Lief, logged only: remove Good Friday and Easter Sunday from the Holiday list (0.4);
    consider a single-month calendar (0.8). Run `pto orient` for their IDs.
@@ -76,8 +77,8 @@ Data items that were pinned in chats but never added to the tables are still to 
 1. (done in chat 16: the PTO Maxxer review became the v0.3.o rule set above. The sweep-tool method was not built.)
 2. (done in chat 16.) Next for the data side: decide whether `build/work/data2.js` stays tracked now that
    `./build.sh` reproduces it, and catch up the pinned data items.
-3. 0.3 stays open until PTO-119 is Done; then `python3 tools/pto close-version 0.3`.
-   Lief's plan is all code on this drive under git before 0.4 starts.
+3. (done in chat 17: 0.3 closed.) 0.4 is the current version; no 0.4 row has been started.
+   The next publish label is still v0.3.q until Lief names the first 0.4 label.
 4. 0.4 rows from his v0.3.m review, no action taken: PTO-112 (carry base data into a fresh scenario),
    PTO-113 (scenario tabs polish), PTO-114 (mobile). PTO-114 has no defect list yet.
 5. Git delete permission lapses during a long session. If a commit prints "unable to unlink", request
