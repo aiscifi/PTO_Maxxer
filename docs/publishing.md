@@ -3,7 +3,9 @@
 ## Publishing — since chat 15: build on disk, publish the file
 
 1. In `build/`, assemble (`assemble.py`'s two substitutions) into `out/pto-planner.html` (ignored by git).
-2. `device_stage_files` that one file into the cloud workspace, copy it to `index.html` in an empty folder.
+2. `device_stage_files` that one file into the cloud workspace, copy it to `index.html` in an empty folder
+   under `/home/claude` (chat 16: `publish_files` refuses a path under `/tmp`). The assemble step is an inline
+   `template.replace('/*SCRIPT*/', script).replace('/*DATA*/', data)`; `assemble.py` is not in the repository.
 3. `get_artifact` for the live version id, `list_files`, then `publish_files(slug, base_version,
    files=[{as: "index.html", path}], label)`.
 4. `list_files` again: the sha256 it reports must equal `sha256sum out/pto-planner.html`. That is the

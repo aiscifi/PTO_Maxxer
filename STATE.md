@@ -8,8 +8,8 @@ Rows, statuses and the current version are **not** restated here: run `python3 t
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.3.m**, version id `1794375641-0805`, sha256 `61c9663d...c7257f4`, tagged `v0.3.m`.
-  The next publish label is **v0.3.n**.
+- Live version: **v0.3.n**, version id `1794447039-b1a2`, sha256 `5395a29c...7d47abe`, tagged `v0.3.n`.
+  The next publish label is **v0.3.o**. (v0.3.m was `1794375641-0805`.)
 - v0.3.l is tagged on the import commit; the artifact reported the same sha256 as the saved file.
 - How to publish to the artifact: `docs/publishing.md` (the publish-the-file route, new in chat 15).
 
@@ -63,18 +63,22 @@ project docs are dead copies and should be treated as such.
 
 ## Next steps
 
-0. **Chat 16 coded PTO-115 and did nothing else** (Lief: "only an addition. Take no other action").
-   Commit `868fe95`: a new named move, "The week after", in `build/page/script.js`; fixtures updated
-   (Wed/Sun MLK 4 / 8 / 8 / 12 / 15; Wed/Sat total 45). **Not published: the live page is still v0.3.m.**
-   PTO-115 is In progress until Lief sees it in v0.3.n. The rule also adds cards he has not seen, on
-   Wed/Sun New Year's (6 for 3, Jan 1 to Jan 6) and on other schedules: the list is in `decisions/PTO-115.md`.
-   PTO-116 is untouched. Found while reading the engine, NOT yet recorded in PTO-116: the Nov 7 to Nov 21
-   span is one run back and three forward, which the even-growth test (`|j - n| <= 1`) appears to reject,
-   so the chat-15 line "both satisfy even growth as coded" looks wrong. Verify in the harness first.
-   Rules B and C and the sweep method proposed in chat 16 were not approved or rejected.
-
-Lief chooses which of 1 and 2 the next chat is. Each wants a chat to itself.
-
+0. **Chat 16 implemented and published PTO-115 as v0.3.n** and, at Lief's instruction, nothing else in the
+   engine. A new named move, "The week after", offered only where the anchor touches a holiday
+   (`A.hol`, set in `computeSugs`). Wed/Sun MLK is now 4 / 8 / 8 / 12 / 15. The rule also adds cards he
+   has not seen (Wed/Sun New Year's 6 for 3; other schedules): the list is in `decisions/PTO-115.md`.
+   PTO-115 stays In progress until Lief has looked at v0.3.n; then set it Done.
+   PTO-116 is untouched. Found while reading the engine, NOT yet recorded in PTO-116: Nov 7 to Nov 21 is
+   one run back and three forward, which the even-growth test (`|j - n| <= 1`) appears to reject, so the
+   chat-15 line "both satisfy even growth as coded" looks wrong. Verify in the harness first.
+   Rules B and C and the sweep method proposed in chat 16 were neither approved nor rejected.
+   PTO-044 (GitHub remote) moved to 0.4.
+   **Import route, tested in chat 16:** `project_read` returned `build/source/world.json` (about 30 KB)
+   INLINE, about 20k tokens. The "large docs go to a file" hope is false at that size. Proposed to Lief
+   instead: (a) try the claude.ai account data export, whose `projects.json` appears to carry project docs
+   (sources conflict; costs no tokens to try); (b) failing that, read only the scripts and hand-kept tables
+   and REGENERATE world.json, regional.json and astro.json with their scripts; either way the proof is a
+   real `./build.sh` reproducing `build/work/data2.js`. Awaiting his choice.
 1. **The PTO Maxxer review.** Lief found two more wrong card sets and does not trust that they are the
    last; he wants "100% confidence that it will offer the correct option for any scenario". Both rows
    are now unambiguous - read `decisions/PTO-115.md` and `decisions/PTO-116.md` first:
