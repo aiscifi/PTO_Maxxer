@@ -14,6 +14,28 @@ Rows, statuses and the current version are **not** restated here: run `python3 t
 - v0.3.l is tagged on the import commit; the artifact reported the same sha256 as the saved file.
 - How to publish to the artifact: `docs/publishing.md` (the publish-the-file route, new in chat 15).
 
+## Where the move to disk stands (asked by Lief, 11/11)
+
+**On this drive, under git:** the whole record (`backlog.tsv`, 124 `decisions/` files, `docs/`, this
+file), the tooling and hooks (`tools/`), the page code (`build/page/template.html`, `script.js`), the
+published data block (`build/work/data2.js`), the engine test, and tags `v0.3.l` and `v0.3.m`.
+Everything needed to change the page, test it and publish it is here. Chat 15 did all three from disk.
+
+**Still only in the claude.ai project:** `build/build.sh`, the 9 files in `build/scripts/` and the
+roughly 33 in `build/source/`. They are needed only to regenerate the data block from the tables
+(a real `./build.sh`, the 0.7 bucket). Nothing in 0.3 or 0.4 page work depends on them.
+
+**How they get here.** No bulk download from the project page is documented (searched 11/11), so the
+route is Claude reading each file with `project_read` and writing it to disk: 150-250k tokens, a chat
+of its own. Lief has agreed to that route and said not to do it yet. The chat-15 line telling him to
+"put the tables in build/source" assumed he had a way to fetch them; he does not, and that was
+Claude's error. To try first in that chat: `project_read` writes a LARGE doc to a file instead of
+returning it inline, which would cost no context for the big tables - untested.
+
+**Not migrating:** `build/page/` in the project (older than the repo), `build/backlog/` (replaced by
+`tools/pto`), `claude/` (already in `archive/chat13`). After the import and `git tag baseline`, the
+project docs are dead copies and should be treated as such.
+
 ## Known gaps — read before doing page work
 
 1. **The page code is in; the tables and build scripts are not.** `build/page/template.html`,
@@ -23,10 +45,7 @@ Rows, statuses and the current version are **not** restated here: run `python3 t
 2. **`build/work/data2.js` is a build product held as source for now.** It is the 411 KB data block
    as published at v0.3.l, one of three lines about 395 KB long. Never print it. Once the tables and
    scripts land and a real `./build.sh` reproduces it, decide whether it stays tracked.
-3. **The source tables and build scripts** (`build/source/`, `build/scripts/`, about 40 files) still
-   live only in the claude.ai project. They are needed only for a real `./build.sh`, which is the
-   0.7 bucket. They need a dedicated chat, or a download from the project page if one is available.
-   `assemble.py` was read in chat 15 (four lines, two substitutions) but not written to disk.
+3. **The source tables and build scripts are not here yet.** See the section above.
 4. **`import:` commits are still open** for gap 3 and can only add files. Once the tables and scripts
    are in, run `git tag baseline` and they close for good.
 5. **Lief tested v0.3.m on 11/11: "All functions operational and tested."** His review produced five
@@ -45,16 +64,23 @@ Rows, statuses and the current version are **not** restated here: run `python3 t
 
 ## Next steps
 
-1. **The PTO Maxxer review (Lief, 11/11).** He found two more wrong card sets (PTO-115, PTO-116) and
-   does not trust that these are the last: "This needs a thorough approach and dedicated attention
-   ... to get to a point of 100% confidence." A dedicated chat. Before any rule changes: confirm the
-   schedule in both rows (his figures match Wed/Sun, he wrote Mon/Wed) and how he counts a span (his
-   counts are one less than the page's inclusive count). Then the approach is to stop testing chosen
-   cases: write down the rules a correct card set must obey, and check every schedule against every
-   anchor in the harness, so a violation is found by the machine rather than by Lief.
-2. Lief moves the tables and scripts into `build/source` and `build/scripts`. Then: commit as
-   `import:`, `git tag baseline`, and try a real `./build.sh` against `build/work/data2.js`.
-3. 0.3 is open again: PTO-115 and PTO-116 are filed against it. Then `python3 tools/pto close-version 0.3`.
+Lief chooses which of 1 and 2 the next chat is. Each wants a chat to itself.
+
+1. **The PTO Maxxer review.** Lief found two more wrong card sets and does not trust that they are the
+   last; he wants "100% confidence that it will offer the correct option for any scenario". Both rows
+   are now unambiguous - read `decisions/PTO-115.md` and `decisions/PTO-116.md` first:
+   - Schedule in both: **Wed and Sun off**. Spans are counted inclusively, as the page does.
+   - PTO-115, MLK: add **8 days off for 4 PTO, Jan 17 to Jan 24**. True of every Monday holiday.
+   - PTO-116, Veterans Day: target **5 / 5 / 8 / 12 / 15, the 15 at Nov 7 to Nov 21** (9 PTO). No 3.
+   Proposed method, not yet approved by Lief: stop patching cases. He states the rules a correct card
+   set must obey; the harness checks every weekly schedule against every holiday and a reminder on
+   every day; he rules on violations by pattern; each ruling becomes a fixture. Both rows change
+   settled behaviour, so `tools/tests/fixtures.json` changes in the commit that cites them.
+2. **Import the tables and scripts** (section above), commit as `import:`, `git tag baseline`, then
+   try a real `./build.sh` and compare its output with `build/work/data2.js`.
+3. 0.3 stays open until PTO-115 and PTO-116 are Done; then `python3 tools/pto close-version 0.3`.
    Lief's plan is all code on this drive under git before 0.4 starts.
-4. Git delete permission lapses during a long session (twice in chat 15). If a commit prints
-   "unable to unlink", request it again, then remove `.git/*.lock` and `.git/objects/*/tmp_obj_*`.
+4. 0.4 rows from his v0.3.m review, no action taken: PTO-112 (carry base data into a fresh scenario),
+   PTO-113 (scenario tabs polish), PTO-114 (mobile). PTO-114 has no defect list yet.
+5. Git delete permission lapses during a long session. If a commit prints "unable to unlink", request
+   it again, then remove `.git/*.lock` and `.git/objects/*/tmp_obj_*`.
