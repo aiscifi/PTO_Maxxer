@@ -63,9 +63,10 @@ discussion. If git reports a stale `.git/index.lock`, a previous session was int
 Commit each finished piece as it lands; do not accumulate.
 
 **Publish.** Build, verify, publish to the artifact, commit, then `pto tag <label> --artifact <id>`.
+Then `git push origin main --tags`.
 
 **Close.** Everything committed, `pto check` passes, `pto report` regenerates the workbook,
-`STATE.md` next steps updated, working tree clean.
+`STATE.md` next steps updated, working tree clean. Then `git push origin main --tags`; `git status -sb` shows no "ahead".
 
 ## Commands
 
