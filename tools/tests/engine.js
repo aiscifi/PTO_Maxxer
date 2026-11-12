@@ -37,10 +37,12 @@ function world(off) {
     engine + "\nreturn { movesFor, runFwd };")(isWork, regOff, inRange, isPast, runAround, range, MINI, MAXI, NDAYS, S);
   // PTO-115: `hol` says the anchor touches a holiday, as computeSugs() sets it.
   const holAt = k => { if (!regOff(k)) return false; const [lo, hi] = runAround(k, regOff); for (let d = lo; d <= hi; d++) if (H.has(d)) return true; return false; };
-  const holiday = i => { const [lo, hi] = runAround(i, regOff); return { lo, list: E.movesFor({ block: [lo, hi], core: [], keep: null, hol: true }) }; };
+  // PTO-119: the week boundary, as computeSugs() sets it: the first weekly day off counting from Sunday.
+  const wk = Math.min(...offDow), wkStart = i => { let k = i; while (dowOf(k) !== wk) k--; return k; };
+  const holiday = i => { const [lo, hi] = runAround(i, regOff); return { lo, list: E.movesFor({ block: [lo, hi], core: [], keep: null, hol: true, wkStart: wkStart(lo) }) }; };
   const reminder = i => {
-    if (!isWork(i)) { const [lo, hi] = runAround(i, regOff); return E.movesFor({ block: [lo, hi], core: [], keep: null, hol: holAt(i) }); }
-    return E.movesFor({ block: null, core: [i], keep: i, hol: holAt(i - 1) || holAt(E.runFwd(i) + 1) });
+    if (!isWork(i)) { const [lo, hi] = runAround(i, regOff); return E.movesFor({ block: [lo, hi], core: [], keep: null, hol: holAt(i), wkStart: wkStart(lo) }); }
+    return E.movesFor({ block: null, core: [i], keep: i, hol: holAt(i - 1) || holAt(E.runFwd(i) + 1), wkStart: wkStart(i) });
   };
   return { holiday, reminder };
 }
