@@ -1,18 +1,4 @@
 ID	Category	Version	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note
-PTO-009	Planner	0.3	Done	backlog	Save this scenario (~3 browser slots)	Medium	Medium	C3	Only exception to nothing-persists; needs privacy note.
-PTO-100	UX	0.3	Done	backlog	Swap Personal Reminders and PTO Maxxer in the left pane	Medium	Low	NEW52	Added by Lief, chat 11: "Implement now: Swap the position of Personal Reminders and PTO Maxxer." WHY IT IS MORE THAN A PREFERENCE: PTO-088 set Maxxer-before-Reminders in chat 15, when reminders had...
-PTO-101	Planner	0.3	Done	backlog	PTO Inputs placeholder panel	Medium	Low	NEW53	Added by Lief, chat 11: "Implement a placeholder section for the PTO Calculator and change its title to PTO inputs (or similar)." A seventh left-pane panel titled PTO Inputs, positioned directly af...
-PTO-103	UX	0.3	Done	backlog	Two tallies in PTO Maxxer, one per year	Medium	Low	NEW55	Added by Lief, chat 11: "Tally: Show two tallies: 2027 and 2028." Replaces the single cross-year figure shipped in v0.3.f.
-PTO-104	Planner	0.3	Done	backlog	One holiday grouping engine	High	Med-High	NEW56	Chat 11: there were two suggestion searches and only one had ever been fixed, which is why no 7-day option existed under Wed/Sat and an inefficient 4-day MLK option did.
-PTO-105	UX	0.3	Done	backlog	Right-pane panel titles left justified	Low	Low	NEW57	Added by Lief, chat 11: "Right-pane centering: Left justify the titles." Closes the split flagged in chat 10 (session 2), when PTO-076 left-justified the six left-pane titles and their subheads but...
-PTO-107	Planner	0.3	Done	backlog	Generate named moves instead of filtering a cost ladder	High	Medium	NEW59	Chat 11: replace the cost ladder with a small set of NAMED MOVES - add a day, this day, the days before, the days after, before and after, the longest break.
-PTO-109	Planner	0.3	Done	backlog	A reminder PTO cascade stopped firing when group keys changed	Medium	Low	NEW61	Found by Claude, chat 12 while rebuilding the suggestion engine.
-PTO-110	Planner	0.3	Done	backlog	A two-week break option; dangle rule restored	High	Medium	NEW62	Chat 13, Lief: offer a ~2 week break option. v0.3.k removed the PTO-cost ceiling from the named moves and added a span-bounded sixth move. v0.3.l removed marginal gain and restored the chat-10 dang...
-PTO-111	Maintenance	0.3	Done	backlog	Engine regression test wired into the pre-commit hook	High	Low-Med		Settled card sets as fixtures; refuses a commit that changes them. See docs/build.md.
-PTO-115	Planner	0.3	Done	backlog	PTO Maxxer: a forward-only week card on Monday holidays (MLK Jan 17 to Jan 24)	High	Medium		Lief 11/11: Wed/Sun off. Wanted: 8 days off for 4 PTO, Jan 17 to Jan 24. Rule not chosen.
-PTO-116	Planner	0.3	Done	backlog	PTO Maxxer: Veterans Day drops the 3-day card and centres the two-week card (Nov 7 to Nov 21)	High	Medium		Lief 11/11: Wed/Sun off. Wanted: 5 / 5 / 8 / 12 / 15 with the 15 at Nov 7 to Nov 21. Rules not chosen.
-PTO-118	Planner	0.3	Done	backlog	PTO Maxxer: a PTO day already taken is a day off, treated like a holiday (Sat/Sun, Tue Aug 10 gets Aug 7 to Aug 10)	High	Low		Lief, chat 16
-PTO-119	Planner	0.3	In progress	backlog	PTO Maxxer: a 'this week and next' two-week card (Wed/Sun: Aug 15 to Aug 29 for PTO Tue Aug 17)	High	Low		Lief, chat 16
 PTO-012	Planner	0.4	Open	backlog	Work-schedule types (9/80, 4x10, rotations, teachers)	Medium	High	C5	Design pass first; 2-3 configurable patterns.
 PTO-044	Release	0.4	Open	backlog	GitHub repo + license + rollover README	Med-High	Medium	R9	How the project survives a gap.
 PTO-057	Planner	0.4	Merged	backlog	Evaluate what the Available box means across real PTO accrual models	High	Medium	NEW9	Added by Lief, chat 8, replacing Claude proposed 0.2 removal of the box - Lief reversed that: the box STAYS in the display for now.
@@ -109,6 +95,7 @@ PTO-085	Calendar	0.2	Done	closed	Iconography for the Federal holidays			NEW37	Ad
 PTO-087	UX	0.2	Done	closed	Remove all tooltips			NEW39	Added by Lief, chat 15: 'Remove all tooltips.
 PTO-088	UX	0.2	Done	closed	Left pane order and the PTO Maxxer rename			NEW40	Added by Lief, chat 15.
 PTO-089	UX	0.2	Done	closed	Remove the PTO Maxxer group summary; tighten cards to their titles			NEW41	Added by Lief, chat 16: 'Since there are only two options - and they are mutually exclusive - in each month, adding the summary is redundant (and potentially confusing).
+PTO-009	Planner	0.3	Done	closed	Save this scenario (~3 browser slots)	Medium	Medium	C3	Only exception to nothing-persists; needs privacy note.
 PTO-010	Planner	0.3	Merged	closed	Personal dates: bridges + request mention + reminders			C12	Differentiator none of the four competitors have.
 PTO-024	UX	0.3	Done	closed	Manual toggle for dark / light mode			NEW2	Added by Lief, chat 6.
 PTO-053	Planner	0.3	Done	closed	Employer-observed-holiday checklist layered over the Fed K.8 set			NEW5	Harvested from ptomaximizer (PTO-051, chat 7).
@@ -118,6 +105,19 @@ PTO-093	UX	0.3	Done	closed	Break card format in PTO Requests			NEW45	Raised by L
 PTO-094	Planner	0.3	Rejected	closed	Unreproduced: a second PTO request for one date			NEW46	Reported by Lief, chat 10 (session 2): 'There was a scenario in which I was able to add a second PTO request for the same date using only the personal reminders and/or PTO Maxxer, but I am unable t...
 PTO-096	Planner	0.3	Done	closed	Filtering the PTO Maxxer suggestion ladder			NEW48	Raised by Lief, chat 10 (session 2) after reviewing the reminder-anchored ladder shipped in v0.3.f, which offered up to two cards per PTO cost and so 10 to 12 cards for one reminder.
 PTO-098	UX	0.3	Done	closed	Should PTO Maxxer lead with days off rather than PTO cost			NEW50	Raised by Lief, chat 10 (session 2): 'I think that the PTO Maxxer display should lead with the # of consecutive days off, and then the budget of PTO days to yield that result.
+PTO-100	UX	0.3	Done	closed	Swap Personal Reminders and PTO Maxxer in the left pane	Medium	Low	NEW52	Added by Lief, chat 11: "Implement now: Swap the position of Personal Reminders and PTO Maxxer." WHY IT IS MORE THAN A PREFERENCE: PTO-088 set Maxxer-before-Reminders in chat 15, when reminders had...
+PTO-101	Planner	0.3	Done	closed	PTO Inputs placeholder panel	Medium	Low	NEW53	Added by Lief, chat 11: "Implement a placeholder section for the PTO Calculator and change its title to PTO inputs (or similar)." A seventh left-pane panel titled PTO Inputs, positioned directly af...
+PTO-103	UX	0.3	Done	closed	Two tallies in PTO Maxxer, one per year	Medium	Low	NEW55	Added by Lief, chat 11: "Tally: Show two tallies: 2027 and 2028." Replaces the single cross-year figure shipped in v0.3.f.
+PTO-104	Planner	0.3	Done	closed	One holiday grouping engine	High	Med-High	NEW56	Chat 11: there were two suggestion searches and only one had ever been fixed, which is why no 7-day option existed under Wed/Sat and an inefficient 4-day MLK option did.
+PTO-105	UX	0.3	Done	closed	Right-pane panel titles left justified	Low	Low	NEW57	Added by Lief, chat 11: "Right-pane centering: Left justify the titles." Closes the split flagged in chat 10 (session 2), when PTO-076 left-justified the six left-pane titles and their subheads but...
+PTO-107	Planner	0.3	Done	closed	Generate named moves instead of filtering a cost ladder	High	Medium	NEW59	Chat 11: replace the cost ladder with a small set of NAMED MOVES - add a day, this day, the days before, the days after, before and after, the longest break.
+PTO-109	Planner	0.3	Done	closed	A reminder PTO cascade stopped firing when group keys changed	Medium	Low	NEW61	Found by Claude, chat 12 while rebuilding the suggestion engine.
+PTO-110	Planner	0.3	Done	closed	A two-week break option; dangle rule restored	High	Medium	NEW62	Chat 13, Lief: offer a ~2 week break option. v0.3.k removed the PTO-cost ceiling from the named moves and added a span-bounded sixth move. v0.3.l removed marginal gain and restored the chat-10 dang...
+PTO-111	Maintenance	0.3	Done	closed	Engine regression test wired into the pre-commit hook	High	Low-Med		Settled card sets as fixtures; refuses a commit that changes them. See docs/build.md.
+PTO-115	Planner	0.3	Done	closed	PTO Maxxer: a forward-only week card on Monday holidays (MLK Jan 17 to Jan 24)	High	Medium		Lief 11/11: Wed/Sun off. Wanted: 8 days off for 4 PTO, Jan 17 to Jan 24. Rule not chosen.
+PTO-116	Planner	0.3	Done	closed	PTO Maxxer: Veterans Day drops the 3-day card and centres the two-week card (Nov 7 to Nov 21)	High	Medium		Lief 11/11: Wed/Sun off. Wanted: 5 / 5 / 8 / 12 / 15 with the 15 at Nov 7 to Nov 21. Rules not chosen.
+PTO-118	Planner	0.3	Done	closed	PTO Maxxer: a PTO day already taken is a day off, treated like a holiday (Sat/Sun, Tue Aug 10 gets Aug 7 to Aug 10)	High	Low		Lief, chat 16
+PTO-119	Planner	0.3	Done	closed	PTO Maxxer: a 'this week and next' two-week card (Wed/Sun: Aug 15 to Aug 29 for PTO Tue Aug 17)	High	Low		Lief, chat 16
 PTO-X07	Planner	0.3	Rejected	closed	Personal dates: optional mention in the request text			C12b2	Was part (b) of PTO-010.
 PTO-X08	Planner	0.3	Rejected	closed	Personal dates: reminders N weeks ahead to submit the request			C12c	Was part (c) of PTO-010.
 PTO-011	Planner	0.4	Merged	closed	Pre-booked days / company closures			C2	Moved to 0.3 by Lief, chat 6: Available is wrong without it and 1.0 is the public launch.
