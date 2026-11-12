@@ -15,6 +15,7 @@ no fact about the project should exist only in a chat.
 | `docs/` | reference: layout, behavior, UX invariants, build, publishing, release notes | edit |
 | `docs/rollover.md` | how to move the page to a new year. Read this first after a long gap | edit |
 | `LICENSE` | MIT | - |
+| `mockups/` | standalone design mockups for review; never part of the page or the build | edit |
 | `STATE.md` | one page: live artifact ids, known gaps, next steps | edit, at session close |
 | `out/pto-planner-backlog.xlsx` | Lief's readable view. Generated, not tracked, never edited | `tools/pto report` |
 | `archive/` | the three documents as they stood at the close of chat 13, and the migration proof | never |

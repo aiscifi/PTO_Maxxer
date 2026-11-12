@@ -86,8 +86,12 @@ Data items that were pinned in chats but never added to the tables are still to 
    `git push origin main --tags`, then `git status -sb` must show no "ahead".
    `docs/rollover.md` was written from the scripts, not from a run; dropping the first year is UNTESTED.
    **v0.4.a is PTO-120** (Good Friday and Easter Sunday out of the employer holiday list; a page-code
-   change in `EXTRA_DEF`, not a table change). In progress until Lief has looked; then set it Done.
-   **Next in Lief's order: PTO-117** (read `decisions/PTO-102.md` too), then PTO-012, PTO-095.
+   change in `EXTRA_DEF`, not a table change).
+   PTO-120 is Done (Lief, on v0.4.a).
+   **PTO-117 is In progress, waiting on Lief's choice between proposals A, B and C.** The mockup is
+   `mockups/pto-117-cards.html`, its own private artifact https://claude.ai/artifact/VbCfHLKuNmJaVzEkpbHVQP
+   (slug `e7865b3d-7e92-4505-bd93-41387f16de7c`); it is not the planner and never touches `build/`.
+   Read the last two entries of `decisions/PTO-117.md` before anything else. Then PTO-012, PTO-095.
 4. 0.4 rows from his v0.3.m review, no action taken: PTO-112 (carry base data into a fresh scenario),
    PTO-113 (scenario tabs polish), PTO-114 (mobile). PTO-114 has no defect list yet.
 5. Git delete permission lapses during a long session. If a commit prints "unable to unlink", request
