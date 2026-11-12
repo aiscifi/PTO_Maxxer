@@ -492,8 +492,10 @@ function movesFor(A) {
   // PTO-115: a forward-only week. Where the first run after a holiday block is a LONE workday,
   // "The days after" buys only that day, and every larger move also reaches backward, so a break
   // that STARTS on the holiday was unreachable (Wed/Sun MLK: Jan 17 to Jan 24, 8 days off for 4).
-  // An addition only: no existing move changes. Holiday blocks only, not workday anchors.
-  if (A.block && fwd[0] && fwd[0].length === 1 && fwd[1]) mv.push(["The week after", core.concat(fwd[0], fwd[1])]);
+  // An addition only: no existing move changes. Offered where the anchor touches a HOLIDAY (A.hol):
+  // a holiday block, a reminder on a day off inside one, or a reminder taken as PTO whose own run
+  // meets one (Lief, chat 16). A reminder on an ordinary weekend does not get it.
+  if (A.hol && fwd[0] && fwd[0].length === 1 && fwd[1]) mv.push(["The week after", core.concat(fwd[0], fwd[1])]);
   { let best = null;                                   // the largest combination of whole runs inside the gap limit
     for (let j = 0; j <= back.length; j++) for (let n = 0; n <= fwd.length; n++) {
       const days = core.concat(...back.slice(0, j), ...fwd.slice(0, n)).sort((a, b) => a - b);
@@ -563,12 +565,15 @@ function computeSugs() {
   // (Good Friday with Easter, Thanksgiving with the day after) are one group with a joined label
   // rather than two groups offering the same cards.
   const seenBlock = new Set();
+  // PTO-115: does an off-block hold a checked holiday? Decides whether "The week after" is offered.
+  const HOLS = new Set(BANK.filter(h => S.bank[h.id]).map(h => h.i));
+  const holAt = k => { if (!regOff(k)) return false; const [lo, hi] = runAround(k, regOff); for (let d = lo; d <= hi; d++) if (HOLS.has(d)) return true; return false; };
   for (const h of BANK) {
     if (!S.bank[h.id] || h.i < MINI || h.i > MAXI) continue;
     const [lo, hi] = runAround(h.i, regOff);
     if (seenBlock.has(lo)) continue; seenBlock.add(lo);
     const names = [...new Set(BANK.filter(x => S.bank[x.id] && x.i >= lo && x.i <= hi).map(x => BANK_BY_ID[x.of].name))];
-    anchors.push({ gkey: "h:" + lo, label: names.join(" + "), block: [lo, hi], core: [], keep: null });
+    anchors.push({ gkey: "h:" + lo, label: names.join(" + "), block: [lo, hi], core: [], keep: null, hol: true });
   }
   // PTO-010(a): a reminder is an anchor in its own right, so the bridges around a birthday sit in
   // PTO Maxxer beside the holiday ones. A reminder on a regular day off cannot itself be PTO --
@@ -578,9 +583,9 @@ function computeSugs() {
     if (!inRange(i) || isPast(i)) continue;
     const gkey = "p:" + p.id + ":" + i;                 // per occurrence: a recurring reminder is one group per year
     if (isWork(i)) { if (!PTO.has(i)) continue;         // a workday anchor must itself be PTO
-      anchors.push({ gkey, label: `${p.name} · ${short(i)}`, block: null, core: range(i, runFwd(i)), keep: i }); }
+      anchors.push({ gkey, label: `${p.name} · ${short(i)}`, block: null, core: range(i, runFwd(i)), keep: i, hol: holAt(i - 1) || holAt(runFwd(i) + 1) }); }
     else { const [lo, hi] = runAround(i, regOff);
-      anchors.push({ gkey, label: `${p.name} · ${short(i)} (day off)`, block: [lo, hi], core: [], keep: null }); }
+      anchors.push({ gkey, label: `${p.name} · ${short(i)} (day off)`, block: [lo, hi], core: [], keep: null, hol: holAt(i) }); }
   // group labels above join the name and the date with a middot: \u00b7
   }
   for (const A of anchors) { const list = movesFor(A); if (list.length) groups.set(A.gkey, { key: A.gkey, label: A.label, list }); }
