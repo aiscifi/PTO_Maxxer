@@ -30,3 +30,5 @@ faster than implementing the stated fix, every time it has come up.
 **Three process changes Lief asked for, in force from chat 11:** render two or three variants in one
 image for any new visual element; state the reading taken when an instruction has more than one;
 screenshot every visual change before presenting it. The durable half is PTO-108.
+
+- **"Implement" means publish** (Lief, chat 16, 11/11/2026): "When I say implement - I always mean publish, unless otherwise stated." Code, commit, publish, tag.
