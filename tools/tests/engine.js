@@ -35,10 +35,12 @@ function world(off) {
   // eval in a function scope does not leak const, so the engine returns what the test needs
   const E = new Function("isWork", "regOff", "inRange", "isPast", "runAround", "range", "MINI", "MAXI", "NDAYS", "S",
     engine + "\nreturn { movesFor, runFwd };")(isWork, regOff, inRange, isPast, runAround, range, MINI, MAXI, NDAYS, S);
-  const holiday = i => { const [lo, hi] = runAround(i, regOff); return { lo, list: E.movesFor({ block: [lo, hi], core: [], keep: null }) }; };
+  // PTO-115: `hol` says the anchor touches a holiday, as computeSugs() sets it.
+  const holAt = k => { if (!regOff(k)) return false; const [lo, hi] = runAround(k, regOff); for (let d = lo; d <= hi; d++) if (H.has(d)) return true; return false; };
+  const holiday = i => { const [lo, hi] = runAround(i, regOff); return { lo, list: E.movesFor({ block: [lo, hi], core: [], keep: null, hol: true }) }; };
   const reminder = i => {
-    if (!isWork(i)) { const [lo, hi] = runAround(i, regOff); return E.movesFor({ block: [lo, hi], core: [], keep: null }); }
-    return E.movesFor({ block: null, core: range(i, E.runFwd(i)), keep: i });
+    if (!isWork(i)) { const [lo, hi] = runAround(i, regOff); return E.movesFor({ block: [lo, hi], core: [], keep: null, hol: holAt(i) }); }
+    return E.movesFor({ block: null, core: range(i, E.runFwd(i)), keep: i, hol: holAt(i - 1) || holAt(E.runFwd(i) + 1) });
   };
   return { holiday, reminder };
 }
