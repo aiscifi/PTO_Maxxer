@@ -13,40 +13,26 @@ Rows, statuses and the current version are **not** restated here: run `python3 t
 - v0.3.l is tagged on the import commit; the artifact reported the same sha256 as the saved file.
 - How to publish to the artifact: `docs/publishing.md` (the publish-the-file route, new in chat 15).
 
-## Where the move to disk stands (asked by Lief, 11/11)
+## The move to disk is finished (chat 16, 11/11)
 
-**On this drive, under git:** the whole record (`backlog.tsv`, 124 `decisions/` files, `docs/`, this
-file), the tooling and hooks (`tools/`), the page code (`build/page/template.html`, `script.js`), the
-published data block (`build/work/data2.js`), the engine test, and tags `v0.3.l` and `v0.3.m`.
-Everything needed to change the page, test it and publish it is here. Chat 15 did all three from disk.
-
-**Still only in the claude.ai project:** `build/build.sh`, the 9 files in `build/scripts/` and the
-roughly 33 in `build/source/`. They are needed only to regenerate the data block from the tables
-(a real `./build.sh`, the 0.7 bucket). Nothing in 0.3 or 0.4 page work depends on them.
-
-**How they get here.** No bulk download from the project page is documented (searched 11/11), so the
-route is Claude reading each file with `project_read` and writing it to disk: 150-250k tokens, a chat
-of its own. Lief has agreed to that route and said not to do it yet. The chat-15 line telling him to
-"put the tables in build/source" assumed he had a way to fetch them; he does not, and that was
-Claude's error. To try first in that chat: `project_read` writes a LARGE doc to a file instead of
-returning it inline, which would cost no context for the big tables - untested.
-
-**Not migrating:** `build/page/` in the project (older than the repo), `build/backlog/` (replaced by
-`tools/pto`), `claude/` (already in `archive/chat13`). After the import and `git tag baseline`, the
-project docs are dead copies and should be treated as such.
+Everything is on this drive under git: record, tooling, page code, `build/build.sh`, 9 files in
+`build/scripts/`, 29 in `build/source/`. The scripts and tables came from Lief's claude.ai account data
+export (`projects-000.zip`, ignored by git; it holds his other projects too and can be deleted), written
+byte for byte from `projects/01a1b27f-...json`. No content passed through a chat.
+**Proof:** a real `./build.sh` in a scratch copy reproduced `build/work/data2.js` exactly
+(sha256 `a1f6f7de...194b956`). `git tag baseline` is set, so `import:` commits are closed for good.
+The claude.ai project docs are now dead copies. `build.sh` does `rm -rf work` and writes
+`build/pto-planner.html`: run it in a scratch copy, or expect `build/work/` to be rebuilt in place.
+Data items that were pinned in chats but never added to the tables are still to be caught up.
 
 ## Known gaps — read before doing page work
 
-1. **The page code is in; the tables and build scripts are not.** `build/page/template.html`,
-   `build/page/script.js` and `build/work/data2.js` were split from the saved live page in chat 15
-   and reassemble byte-identically (`archive/v0.3.l/proof.txt`). Feature commits are now possible.
-   `build/page/PATCH-v0.3.k.md` is retired: it was never imported and the script is already at v0.3.l.
+1. **Page code, tables and build scripts are all in** (see above). `build/page/PATCH-v0.3.k.md` is retired.
 2. **`build/work/data2.js` is a build product held as source for now.** It is the 411 KB data block
    as published at v0.3.l, one of three lines about 395 KB long. Never print it. Once the tables and
    scripts land and a real `./build.sh` reproduces it, decide whether it stays tracked.
-3. **The source tables and build scripts are not here yet.** See the section above.
-4. **`import:` commits are still open** for gap 3 and can only add files. Once the tables and scripts
-   are in, run `git tag baseline` and they close for good.
+3. (closed in chat 16: tables and scripts imported.)
+4. (closed in chat 16: `baseline` is tagged; `import:` commits are refused.)
 5. **Lief tested v0.3.m on 11/11: "All functions operational and tested."** His review produced five
    rows, PTO-112 to PTO-116, logged with no action taken. Inside the Claude artifact viewer, browser
    storage is less dependable than on an ordinary site and can come back empty.
@@ -78,12 +64,10 @@ project docs are dead copies and should be treated as such.
    chat-15 line "both satisfy even growth as coded" looks wrong. Verify in the harness first.
    Rules B and C and the sweep method proposed in chat 16 were neither approved nor rejected.
    PTO-044 (GitHub remote) moved to 0.4.
-   **Import route, tested in chat 16:** `project_read` returned `build/source/world.json` (about 30 KB)
-   INLINE, about 20k tokens. The "large docs go to a file" hope is false at that size. Proposed to Lief
-   instead: (a) try the claude.ai account data export, whose `projects.json` appears to carry project docs
-   (sources conflict; costs no tokens to try); (b) failing that, read only the scripts and hand-kept tables
-   and REGENERATE world.json, regional.json and astro.json with their scripts; either way the proof is a
-   real `./build.sh` reproducing `build/work/data2.js`. Awaiting his choice.
+   MEASURED, chat 16: in 75 of 231 holiday groups (21 two-day schedules x 11 holidays) the cheapest card
+   dangles. Dropping it by rule would strip the entry option widely, and in some groups the next card costs
+   7 PTO. Claude's advice to Lief: keep dangling 1-PTO cards; hide a 1-PTO card only when another 1-PTO card
+   on the same anchor buys more. Awaiting his ruling on PTO-116.
 1. **The PTO Maxxer review.** Lief found two more wrong card sets and does not trust that they are the
    last; he wants "100% confidence that it will offer the correct option for any scenario". Both rows
    are now unambiguous - read `decisions/PTO-115.md` and `decisions/PTO-116.md` first:
@@ -94,8 +78,8 @@ project docs are dead copies and should be treated as such.
    set must obey; the harness checks every weekly schedule against every holiday and a reminder on
    every day; he rules on violations by pattern; each ruling becomes a fixture. Both rows change
    settled behaviour, so `tools/tests/fixtures.json` changes in the commit that cites them.
-2. **Import the tables and scripts** (section above), commit as `import:`, `git tag baseline`, then
-   try a real `./build.sh` and compare its output with `build/work/data2.js`.
+2. (done in chat 16.) Next for the data side: decide whether `build/work/data2.js` stays tracked now that
+   `./build.sh` reproduces it, and catch up the pinned data items.
 3. 0.3 stays open until PTO-115 and PTO-116 are Done; then `python3 tools/pto close-version 0.3`.
    Lief's plan is all code on this drive under git before 0.4 starts.
 4. 0.4 rows from his v0.3.m review, no action taken: PTO-112 (carry base data into a fresh scenario),
