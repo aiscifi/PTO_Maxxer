@@ -40,7 +40,7 @@ function world(off) {
   const holiday = i => { const [lo, hi] = runAround(i, regOff); return { lo, list: E.movesFor({ block: [lo, hi], core: [], keep: null, hol: true }) }; };
   const reminder = i => {
     if (!isWork(i)) { const [lo, hi] = runAround(i, regOff); return E.movesFor({ block: [lo, hi], core: [], keep: null, hol: holAt(i) }); }
-    return E.movesFor({ block: null, core: range(i, E.runFwd(i)), keep: i, hol: holAt(i - 1) || holAt(E.runFwd(i) + 1) });
+    return E.movesFor({ block: null, core: [i], keep: i, hol: holAt(i - 1) || holAt(E.runFwd(i) + 1) });
   };
   return { holiday, reminder };
 }
