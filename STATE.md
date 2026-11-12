@@ -8,8 +8,8 @@ Rows, statuses and the current version are **not** restated here: run `python3 t
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.3.n**, version id `1794447039-b1a2`, sha256 `5395a29c...7d47abe`, tagged `v0.3.n`.
-  The next publish label is **v0.3.o**. (v0.3.m was `1794375641-0805`.)
+- Live version: **v0.3.o**, version id `1794459748-19d0`, sha256 `a08dc884...c841d33`, tagged `v0.3.o`.
+  The next publish label is **v0.3.p**. (v0.3.n was `1794447039-b1a2`, v0.3.m `1794375641-0805`.)
 - v0.3.l is tagged on the import commit; the artifact reported the same sha256 as the saved file.
 - How to publish to the artifact: `docs/publishing.md` (the publish-the-file route, new in chat 15).
 
@@ -59,28 +59,20 @@ Data items that were pinned in chats but never added to the tables are still to 
    NOT LOGGED, awaiting his word: Sat/Sun with a reminder taken as PTO on Tue Aug 10 offers 6 / 9 / 16 and
    no 4-day card (Aug 7 to Aug 10, adding Mon Aug 9). Cause: a workday anchor's core always runs FORWARD to
    the next day off; there is no move that reaches BACK to the previous one. Claude recommended a new row.
-   PTO-116 is untouched. Found while reading the engine, NOT yet recorded in PTO-116: Nov 7 to Nov 21 is
-   one run back and three forward, which the even-growth test (`|j - n| <= 1`) appears to reject, so the
-   chat-15 line "both satisfy even growth as coded" looks wrong. Verify in the harness first.
-   Rules B and C and the sweep method proposed in chat 16 were neither approved nor rejected.
-   PTO-044 (GitHub remote) moved to 0.4.
-   MEASURED, chat 16: in 75 of 231 holiday groups (21 two-day schedules x 11 holidays) the cheapest card
-   dangles. Dropping it by rule would strip the entry option widely, and in some groups the next card costs
-   7 PTO. Claude's advice to Lief: keep dangling 1-PTO cards; hide a 1-PTO card only when another 1-PTO card
-   on the same anchor buys more. Awaiting his ruling on PTO-116.
-1. **The PTO Maxxer review.** Lief found two more wrong card sets and does not trust that they are the
-   last; he wants "100% confidence that it will offer the correct option for any scenario". Both rows
-   are now unambiguous - read `decisions/PTO-115.md` and `decisions/PTO-116.md` first:
-   - Schedule in both: **Wed and Sun off**. Spans are counted inclusively, as the page does.
-   - PTO-115, MLK: add **8 days off for 4 PTO, Jan 17 to Jan 24**. True of every Monday holiday.
-   - PTO-116, Veterans Day: target **5 / 5 / 8 / 12 / 15, the 15 at Nov 7 to Nov 21** (9 PTO). No 3.
-   Proposed method, not yet approved by Lief: stop patching cases. He states the rules a correct card
-   set must obey; the harness checks every weekly schedule against every holiday and a reminder on
-   every day; he rules on violations by pattern; each ruling becomes a fixture. Both rows change
-   settled behaviour, so `tools/tests/fixtures.json` changes in the commit that cites them.
+   **v0.3.o (chat 16) rewrote the card rules, PTO-116 and PTO-118, both In progress until Lief reviews:**
+   no "Add a day" (a PTO day that connects nothing is not a card); NO STRANDING (a card grows to take a
+   lone workday beside it; the dangle filter and its exemptions are gone); two fortnight cards, one per
+   starting weekday; a PTO day already taken is a day off like a holiday (core is the anchor day alone).
+   Results, consequences shown to Lief, and how to undo (tag v0.3.n) are in `decisions/PTO-116.md` and
+   `decisions/PTO-118.md`. ASSUMPTION to confirm: his "Implement it" was read as covering the PTO-116 rule
+   set as well as PTO-118. Heaviest consequence: Sat/Sun loses the 4-for-1 long-weekend card on 8 holidays.
+   When he confirms: set both Done, then `python3 tools/pto close-version 0.3`.
+   PTO-117 (0.4) is his card-UX concept: recommendation in the middle, > and >> to add future blocks, the
+   same on the left for past blocks. PTO-044 (GitHub remote) is in 0.4.
+1. (done in chat 16: the PTO Maxxer review became the v0.3.o rule set above. The sweep-tool method was not built.)
 2. (done in chat 16.) Next for the data side: decide whether `build/work/data2.js` stays tracked now that
    `./build.sh` reproduces it, and catch up the pinned data items.
-3. 0.3 stays open until PTO-115 and PTO-116 are Done; then `python3 tools/pto close-version 0.3`.
+3. 0.3 stays open until PTO-116 and PTO-118 are Done; then `python3 tools/pto close-version 0.3`.
    Lief's plan is all code on this drive under git before 0.4 starts.
 4. 0.4 rows from his v0.3.m review, no action taken: PTO-112 (carry base data into a fresh scenario),
    PTO-113 (scenario tabs polish), PTO-114 (mobile). PTO-114 has no defect list yet.
