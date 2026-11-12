@@ -509,6 +509,12 @@ function movesFor(A) {
   // bounded by SPAN instead, and grows EVENLY either side of the anchor: maximising raw span alone
   // drifts one-sided and returned a fortnight that did not touch the holiday it was anchored to.
   // The even-growth test is skipped where one side has no runs at all, or New Year's would starve.
+  // PTO-119 (Lief, chat 16): "the current week, plus the following week". A.wkStart is the last
+  // week boundary on or before the anchor -- the first weekly day off counting from Sunday -- and
+  // the card is every workday in the fifteen days from there. Unlike the centred fortnights below it
+  // always runs forward from the anchor's own week (Wed/Sun, PTO Tue Aug 17: Aug 15 to Aug 29).
+  if (A.wkStart != null) { const d = []; for (let k = A.wkStart; k <= A.wkStart + 14; k++) if (isWork(k)) d.push(k);
+    if (d.length) mv.push(["This week and next", d]); }
   // PTO-116, NO STRANDING: a card never leaves a LONE workday between itself and the next day off.
   // Where it would, it grows to take that day (and repeats). This replaces the dangle filter: the
   // Wed/Sun Veterans Day 3-day card becomes the 5-day card and is shown once.
@@ -561,7 +567,7 @@ function movesFor(A) {
   // for by name. The two EXTRAS are different: "Add a day" and "The longest break" exist only to
   // fill a gap, so one goes when a named move costs no more and buys strictly more -- the 1-PTO
   // Wednesday before Thanksgiving (2 days off) against the 1-PTO Friday after it (4 days off).
-  const EXTRA = new Set(["The longest break", "About two weeks"]);
+  const EXTRA = new Set(["The longest break", "About two weeks", "This week and next"]);
   const named = out.filter(s => !EXTRA.has(s.move));
   for (let i = out.length - 1; i >= 0; i--) if (EXTRA.has(out[i].move)
     && named.some(m => m.days.length <= out[i].days.length && m.total >= out[i].total)) out.splice(i, 1);
@@ -579,13 +585,16 @@ function computeSugs() {
   const seenBlock = new Set();
   // PTO-115: does an off-block hold a checked holiday? Decides whether "The week after" is offered.
   const HOLS = new Set(BANK.filter(h => S.bank[h.id]).map(h => h.i));
+  // PTO-119: the week boundary is the first weekly day off counting from Sunday; wkStart(i) is the last one on or before i.
+  let wk = -1; for (let d = 6; d >= 0; d--) if (S.weekOff[d]) wk = d;
+  const wkStart = i => { if (wk < 0) return null; let k = i; while (dowOf(k) !== wk) k--; return k; };
   const holAt = k => { if (!regOff(k)) return false; const [lo, hi] = runAround(k, regOff); for (let d = lo; d <= hi; d++) if (HOLS.has(d)) return true; return false; };
   for (const h of BANK) {
     if (!S.bank[h.id] || h.i < MINI || h.i > MAXI) continue;
     const [lo, hi] = runAround(h.i, regOff);
     if (seenBlock.has(lo)) continue; seenBlock.add(lo);
     const names = [...new Set(BANK.filter(x => S.bank[x.id] && x.i >= lo && x.i <= hi).map(x => BANK_BY_ID[x.of].name))];
-    anchors.push({ gkey: "h:" + lo, label: names.join(" + "), block: [lo, hi], core: [], keep: null, hol: true });
+    anchors.push({ gkey: "h:" + lo, label: names.join(" + "), block: [lo, hi], core: [], keep: null, hol: true, wkStart: wkStart(lo) });
   }
   // PTO-010(a): a reminder is an anchor in its own right, so the bridges around a birthday sit in
   // PTO Maxxer beside the holiday ones. A reminder on a regular day off cannot itself be PTO --
@@ -595,9 +604,9 @@ function computeSugs() {
     if (!inRange(i) || isPast(i)) continue;
     const gkey = "p:" + p.id + ":" + i;                 // per occurrence: a recurring reminder is one group per year
     if (isWork(i)) { if (!PTO.has(i)) continue;         // a workday anchor must itself be PTO
-      anchors.push({ gkey, label: `${p.name} · ${short(i)}`, block: null, core: [i], keep: i, hol: holAt(i - 1) || holAt(runFwd(i) + 1) }); }
+      anchors.push({ gkey, label: `${p.name} · ${short(i)}`, block: null, core: [i], keep: i, hol: holAt(i - 1) || holAt(runFwd(i) + 1), wkStart: wkStart(i) }); }
     else { const [lo, hi] = runAround(i, regOff);
-      anchors.push({ gkey, label: `${p.name} · ${short(i)} (day off)`, block: [lo, hi], core: [], keep: null, hol: holAt(i) }); }
+      anchors.push({ gkey, label: `${p.name} · ${short(i)} (day off)`, block: [lo, hi], core: [], keep: null, hol: holAt(i), wkStart: wkStart(lo) }); }
   // group labels above join the name and the date with a middot: \u00b7
   }
   for (const A of anchors) { const list = movesFor(A); if (list.length) groups.set(A.gkey, { key: A.gkey, label: A.label, list }); }
