@@ -4,10 +4,8 @@ PTO-044	Release	0.4	Open	backlog	GitHub repo + license + rollover README	Med-Hig
 PTO-057	Planner	0.4	Merged	backlog	Evaluate what the Available box means across real PTO accrual models	High	Medium	NEW9	Added by Lief, chat 8, replacing Claude proposed 0.2 removal of the box - Lief reversed that: the box STAYS in the display for now.
 PTO-095	Planner	0.4	Open	backlog	PTO Inputs panel (Basic and Advanced) - was PTO Calculator	High	High	NEW47	Added by Lief, chat 10 (session 2), MERGING PTO-011, PTO-054, PTO-057 and PTO-058 into one piece of work and supplying the specification.
 PTO-097	UX	0.4	Open	backlog	Personal Reminder rows as blocks	Low-Med	Low-Med	NEW49	Raised by Lief, chat 10 (session 2): "Consider making the Personal Reminder a block - similar to the PTO Maxxer blocks - for consistent UX." Reminder entries are currently a dense table-like list -...
-PTO-102	UX	0.4	Open	backlog	The days-off figure and dates inside a break card	Low-Med	Low-Med	NEW54	Added by Lief, chat 11: "Add to 0.4: Consider removing or creating a more efficient display of the # of days off and dates inside the PTO requests blocks." TRACKING ONLY - nothing decided, no form...
-PTO-112	Planner	0.4	Open	backlog	Carry base data into a fresh scenario (PTO days, schedule, holidays, reminders)	Medium	Low-Med		Lief, v0.3.m review. Consider only; not decided.
-PTO-113	UX	0.4	Open	backlog	Scenario tabs polish: keep Copy to and Reset? Button format and position; rename affordance	Medium	Low-Med		Lief, v0.3.m review. Three open questions.
-PTO-114	UX	0.4	Open	backlog	Polish the page on all mobile screens	High	High		Lief used v0.3.m on an iPhone: much work to do. No list of defects yet.
+PTO-102	UX	0.4	Merged	backlog	The days-off figure and dates inside a break card	Low-Med	Low-Med	NEW54	Added by Lief, chat 11: "Add to 0.4: Consider removing or creating a more efficient display of the # of days off and dates inside the PTO requests blocks." TRACKING ONLY - nothing decided, no form...
+PTO-112	Planner	0.4	Rejected	backlog	Carry base data into a fresh scenario (PTO days, schedule, holidays, reminders)	Medium	Low-Med		Lief, v0.3.m review. Consider only; not decided.
 PTO-117	UX	0.4	Open	backlog	PTO Maxxer card UX review: one card per anchor, extend back or forward from the card	High	Medium		Lief's concept, chat 16
 PTO-120	Calendar	0.4	Open	backlog	Remove Good Friday and Easter Sunday from the Holiday list				Lief, chat 16
 PTO-013	Planner	0.5	Open	backlog	Best uses year toggle (2027 / 2028 / Both)	Medium	Low	C6	Filter only
@@ -30,6 +28,8 @@ PTO-055	Planner	0.8	Open	backlog	"Reset balance annually" toggle as a cheap carr
 PTO-082	UX	0.8	Open	backlog	Keeping Expand/Collapse anchored under the pointer	Low-Med	Low	NEW34	Raised by Lief, chat 14: "Is there a good UX strategy to keep the mouse click for Expand/Collapse anchored?" TWO SEPARATE CAUSES, measured. (a) The label swaps between "Expand calendar" and "Collap...
 PTO-084	UX	0.8	Open	backlog	Revisit the calendar toolbar as a whole	Medium	Medium	NEW36	Added by Lief, chat 15: "It is good enough, but create a 0.8 action to revisit the toolbar UX." Filed at 0.8 because that is where the header work already sits (PTO-020, time-period selector) and w...
 PTO-092	Planner	0.8	Open	backlog	Left-pane section for entering specific PTO dates	Medium	Medium	NEW44	Added by Lief, chat 17: "Create a new section in the Left Pane that the user can enter their PTO days.
+PTO-113	UX	0.8	Open	backlog	Scenario tabs polish: keep Copy to and Reset? Button format and position; rename affordance	Medium	Low-Med		Lief, v0.3.m review. Three open questions.
+PTO-114	UX	0.8	Open	backlog	Polish the page on all mobile screens	High	High		Lief used v0.3.m on an iPhone: much work to do. No list of defects yet.
 PTO-121	UX	0.8	Open	backlog	Consider a single-month calendar display instead of two months side by side				Lief, chat 16
 PTO-023	UX	0.9	Open	backlog	Full accessibility review	High	Medium	UX5	WCAG 2.1 AA pass over the whole page.
 PTO-025	Release	0.9	Open	backlog	Privacy policy + contact and other footer sections	High (for public release)	Low-Med	R13	All at the bottom of the page.
