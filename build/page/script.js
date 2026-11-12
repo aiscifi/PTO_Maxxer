@@ -475,8 +475,8 @@ function spanOf(days) {
 }
 // The named moves for one anchor. A FREE anchor (a holiday off-block, or a reminder landing on a
 // day off) carries `block`; a WORKDAY anchor (a reminder the user has turned into a PTO day)
-// carries `core`, the anchor plus the rest of its own run going forward, because the span has to
-// reach the next day off. `back`/`fwd` are the whole workday runs outward from there, in order.
+// carries `core`, which since PTO-118 is the anchor day alone: a PTO day already taken is a day
+// off like a holiday, so cards build outward from it either way instead of first running forward. `back`/`fwd` are the whole workday runs outward from there, in order.
 function movesFor(A) {
   const core = A.core, back = [], fwd = [];
   let k = (A.block ? A.block[0] : core[0]) - 1;
@@ -484,7 +484,7 @@ function movesFor(A) {
   k = (A.block ? A.block[1] : core[core.length - 1]) + 1;
   for (let n = 0; n < 6; n++) { const r = runBeyond(k, 1); if (!r) break; fwd.push(r); k = r[r.length - 1] + 1; }
   const mv = [];
-  if (A.block && back[0]) mv.push(["Add a day", [back[0][back[0].length - 1]]]);
+  // PTO-116: "Add a day" is gone. A single PTO day that joins the anchor to nothing is not a card.
   if (core.length) mv.push(["This day", core]);
   if (back[0]) mv.push(["The days before", core.concat(back[0])]);
   if (fwd[0]) mv.push(["The days after", core.concat(fwd[0])]);
@@ -509,26 +509,48 @@ function movesFor(A) {
   // bounded by SPAN instead, and grows EVENLY either side of the anchor: maximising raw span alone
   // drifts one-sided and returned a fortnight that did not touch the holiday it was anchored to.
   // The even-growth test is skipped where one side has no runs at all, or New Year's would starve.
-  { let best = null;
+  // PTO-116, NO STRANDING: a card never leaves a LONE workday between itself and the next day off.
+  // Where it would, it grows to take that day (and repeats). This replaces the dangle filter: the
+  // Wed/Sun Veterans Day 3-day card becomes the 5-day card and is shown once.
+  const outRun = (i, step) => { let n = 0, k = i; while (k >= MINI && k <= MAXI && isWork(k)) { n++; k += step; } return n; };
+  const absorb = d => { const days = d.slice(); for (;;) { const [lo, hi] = spanOf(days);
+    if (outRun(lo - 1, -1) === 1) { days.unshift(lo - 1); continue; }
+    if (outRun(hi + 1, 1) === 1) { days.push(hi + 1); continue; }
+    return days; } };
+  // PTO-116, TWO WEEKS: one card per weekday a fortnight can start on (so Wed/Sun offers a Sunday-
+  // to-Sunday and a Wednesday-to-Wednesday break), each the most centred on the anchor, a tie going
+  // to the later one. Where no span reaches a fortnight, the old even-growth choice is the fallback.
+  { const aLo = A.block ? A.block[0] : core[0], aHi = A.block ? A.block[1] : core[core.length - 1], cands = [];
     for (let j = 0; j <= back.length; j++) for (let n = 0; n <= fwd.length; n++) {
-      if (back.length && fwd.length && Math.abs(j - n) > 1) continue;
-      const days = core.concat(...back.slice(0, j), ...fwd.slice(0, n)).sort((a, b) => a - b);
-      if (!days.length) continue;
-      const [lo, hi] = spanOf(days), total = hi - lo + 1;
+      const raw = core.concat(...back.slice(0, j), ...fwd.slice(0, n)).sort((a, b) => a - b);
+      if (!raw.length) continue;
+      const days = absorb(raw), [lo, hi] = spanOf(days), total = hi - lo + 1;
       if (total > S.maxSpan) continue;
-      if (!best || total > best.total || (total === best.total && days.length < best.days.length)) best = { days, total };
+      cands.push({ days, total, lo, skew: Math.abs((aLo - lo) - (hi - aHi)), even: !(back.length && fwd.length && Math.abs(j - n) > 1) });
     }
-    if (best) mv.push(["About two weeks", best.days]); }
+    const two = cands.filter(c => c.total >= S.maxSpan - 1);
+    if (two.length) {
+      const by = new Map();
+      for (const c of two) { const k = ((c.lo % 7) + 7) % 7, b = by.get(k);
+        if (!b || c.skew < b.skew || (c.skew === b.skew && c.lo > b.lo)) by.set(k, c); }
+      for (const c of by.values()) mv.push(["About two weeks", c.days]);
+    } else {
+      let best = null;
+      for (const c of cands) if (c.even && (!best || c.total > best.total || (c.total === best.total && c.days.length < best.days.length))) best = c;
+      if (best) mv.push(["About two weeks", best.days]);
+    } }
   const out = [], seen = new Set();
   for (const [move, raw] of mv) {
-    const days = [...new Set(raw)].sort((a, b) => a - b);
+    let days = [...new Set(raw)].sort((a, b) => a - b);
+    if (!days.length || !days.every(isWork)) continue;
+    days = absorb(days);
     // No PTO-cost ceiling here (PTO-110). It silently discarded "Before and after" wherever it cost
     // more than the gap limit -- 9 PTO on a Sat/Sun MLK -- which contradicts the rule that a named
     // move is never dropped. The named moves are bounded by the runs that exist; only the extras
     // need a ceiling, and the two-week move carries its own in S.maxSpan.
     if (!days.length || !days.every(isWork)) continue;
     const [lo, hi] = spanOf(days), total = hi - lo + 1;
-    if (!regOff(hi)) continue;                         // every option ends on a day off (Lief, chat 11)
+    if (!regOff(hi) && hi !== A.keep) continue;        // every option ends on a day off (chat 11); a PTO day already taken counts (PTO-118)
     if (total <= days.length || isPast(days[0])) continue;   // PTO-005
     const key = days.join(","); if (seen.has(key)) continue; seen.add(key);
     out.push({ move, days, key, total, ratio: total / days.length, keep: A.keep, start: lo, end: hi });
@@ -539,24 +561,14 @@ function movesFor(A) {
   // for by name. The two EXTRAS are different: "Add a day" and "The longest break" exist only to
   // fill a gap, so one goes when a named move costs no more and buys strictly more -- the 1-PTO
   // Wednesday before Thanksgiving (2 days off) against the 1-PTO Friday after it (4 days off).
-  const EXTRA = new Set(["Add a day", "The longest break", "About two weeks"]);
+  const EXTRA = new Set(["The longest break", "About two weeks"]);
   const named = out.filter(s => !EXTRA.has(s.move));
   for (let i = out.length - 1; i >= 0; i--) if (EXTRA.has(out[i].move)
     && named.some(m => m.days.length <= out[i].days.length && m.total >= out[i].total)) out.splice(i, 1);
-  // THE DANGLE RULE (PTO-096, Lief's chat-10 ruling; restored here after chat 12 retired it on the
-  // claim that whole-run buying had made it structural -- it had not). A DANGLE is a LONE workday
-  // between the span and the next day off: one more PTO day would buy two or more extra days, so the
-  // card reads as a near miss. It is a STRUCTURAL test, not an arithmetic one -- it measures the
-  // unbought run at each end of the span rather than comparing prices -- which is why it separates
-  // two moves that are algebraically identical. Sat/Sun MLK keeps "the week before" (5 PTO, 10 days
-  // off) because the run after it is four workdays, not one; Wed/Sun 06/11 drops its 4-PTO card
-  // because exactly one unbought workday sits between it and the Wednesday off.
-  // The cheapest move and the largest break are always kept, so the entry option and the maximum
-  // can never disappear.
-  const biggest = out.reduce((a, b) => !a || b.total > a.total ? b : a, null);
-  const outRun = (i, step) => { let n = 0, k = i; while (k >= MINI && k <= MAXI && isWork(k)) { n++; k += step; } return n; };
-  const dangles = s => outRun(s.start - 1, -1) === 1 || outRun(s.end + 1, 1) === 1;
-  return out.filter((s, i) => i === 0 || s === biggest || !dangles(s));
+  // PTO-116 (Lief, chat 16) retired the dangle FILTER and its two exemptions. A card that would
+  // strand a lone workday is no longer dropped: absorb() above has already grown it to take that
+  // day, so the entry option and the maximum cannot disappear and nothing here needs filtering.
+  return out;
 }
 // <<< ENGINE
 function computeSugs() {
@@ -583,7 +595,7 @@ function computeSugs() {
     if (!inRange(i) || isPast(i)) continue;
     const gkey = "p:" + p.id + ":" + i;                 // per occurrence: a recurring reminder is one group per year
     if (isWork(i)) { if (!PTO.has(i)) continue;         // a workday anchor must itself be PTO
-      anchors.push({ gkey, label: `${p.name} · ${short(i)}`, block: null, core: range(i, runFwd(i)), keep: i, hol: holAt(i - 1) || holAt(runFwd(i) + 1) }); }
+      anchors.push({ gkey, label: `${p.name} · ${short(i)}`, block: null, core: [i], keep: i, hol: holAt(i - 1) || holAt(runFwd(i) + 1) }); }
     else { const [lo, hi] = runAround(i, regOff);
       anchors.push({ gkey, label: `${p.name} · ${short(i)} (day off)`, block: [lo, hi], core: [], keep: null, hol: holAt(i) }); }
   // group labels above join the name and the date with a middot: \u00b7
