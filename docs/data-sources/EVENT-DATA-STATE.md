@@ -12,6 +12,8 @@ Specific to this thread:
 - Names and dates only are taken from any source. No descriptions are copied. Aggregators are
   finding aids and link targets, never the attesting source.
 - Recommendations are evaluated before work starts: propose first and build on Lief's word.
+- Unattended fetching (Lief, chat 25): fetch only URLs returned by a search, linked from a fetched page, or
+  pasted by Lief. If a fetch is denied, prompts or times out, record the entry as unread and carry on.
 
 ## Next session starts here
 
