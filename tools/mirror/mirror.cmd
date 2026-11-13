@@ -1,6 +1,6 @@
 @echo off
 rem Keeps Lief's offline copy (this folder) level with GitHub. See README.md, "The offline mirror".
-rem   mirror.cmd install   create the hourly Windows task and run one visible fetch (sign in once if asked)
+rem   mirror.cmd install   (or a double-click) create the hourly Windows task and run one visible fetch (sign in once if asked)
 rem   mirror.cmd pull      what the task runs: fast-forward only, never prompts, never overwrites local edits
 rem   mirror.cmd remove    delete the task
 setlocal
@@ -13,6 +13,7 @@ set "GIT="
 for /f "delims=" %%G in ('where git 2^>nul') do if not defined GIT set "GIT=%%G"
 if not defined GIT for /f "delims=" %%D in ('dir /b /ad /o-n "%LOCALAPPDATA%\GitHubDesktop\app-*" 2^>nul') do if not defined GIT if exist "%LOCALAPPDATA%\GitHubDesktop\%%D\resources\app\git\cmd\git.exe" set "GIT=%LOCALAPPDATA%\GitHubDesktop\%%D\resources\app\git\cmd\git.exe"
 
+if "%~1"=="" goto install
 if /i "%~1"=="install" goto install
 if /i "%~1"=="remove" goto remove
 if /i "%~1"=="pull" goto pull
@@ -42,7 +43,9 @@ schtasks /Create /F /TN "%TASK%" /SC HOURLY /TR "wscript.exe \"%~dp0hidden.vbs\"
 if errorlevel 1 (>> "%LOG%" echo TASK: FAILED) else (>> "%LOG%" echo TASK: OK)
 schtasks /Query /TN "%TASK%" /FO LIST >> "%LOG%" 2>&1
 type "%LOG%"
-timeout /t 8
+echo.
+echo Done. This window can be closed.
+pause
 exit /b 0
 
 :remove

@@ -76,7 +76,7 @@ not a git tag. The tags up to `v0.4.g` still exist on Lief's disk and are all in
 `Downloads\PTO_Maxxer` is kept level by a Windows scheduled task, "PTO_Maxxer mirror pull", which runs
 `tools/mirror/mirror.cmd pull` every hour through `hidden.vbs` (no window). It fast-forwards only, never
 prompts, and writes its last result to `out\mirror.log` on that disk. A session never touches the mirror.
-Set up once with `tools\mirror\mirror.cmd install`; `mirror.cmd remove` deletes the task.
+Set up once by double-clicking `tools\mirror\mirror.cmd`; `mirror.cmd remove` deletes the task.
 
 ## Session procedure
 
