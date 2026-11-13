@@ -17,10 +17,13 @@ Specific to this thread:
 
 ## Next session starts here
 
-The registry second pass is closed (chat 24, four batches). `reuse-assessment.md` in this folder answers
-what the licenses allow. Next is phase 2: propose the per-entry schema and tier rubric, using the
-Schema watch list below, then a 50-row pilot on calendarr entries for Lief's review. Start it in a
-fresh chat. Before the pilot, Lief's answers to the three open questions in `reuse-assessment.md` help.
+Lief reopened the registry second pass in chat 25: it is not closed and phase 2 does not start yet. His
+theory, that aggregators originated few of the days, was tested on 150 random calendarr names and held:
+none traced to calendarr, about 9% carry a rights claim or paid registration, and 36% have no traceable
+originator. Results and caveats: `origin-test/README.md`. Waiting on Lief: what to do with the result
+(run the origin search over all 4,484 names, default-visible days first; how to treat unknown-origin
+days; whether to exclude or ask for the claimed-rights days). Still to do for the claimed-rights screen:
+the founded-day lists of National Day Calendar, National Today and National Day Archives.
 
 How fetching works (chat 24): a URL taken from the registry file needs Lief's approval and times out if
 he is away. A URL returned by a search, linked from a fetched page, or pasted into the chat by Lief does
@@ -33,8 +36,8 @@ Agents share one search allowance per turn; three agents at 30 searches each ran
 |---|---|---|
 | 0 | count entries per source | Done. Figures in `decisions/PTO-122.md` |
 | 0.5 | scout about 100 sites | Done. `site-registry.tsv`, 345 rows after the chat 24 country pass |
-| 1 | license and terms audit | Second pass done, chat 24. Same file, now 351 rows; 319 read, 32 not |
-| 2 | schema, tier rubric, 50-row pilot on calendarr entries | Next. Ends in Lief's review |
+| 1 | license and terms audit | Second pass reopened by Lief, chat 25. 351 rows; 319 read, 32 not. Origin test run |
+| 2 | schema, tier rubric, 50-row pilot on calendarr entries | Held until Lief closes phase 1 |
 | 3 | bulk sourcing, default-visible days first | Not started |
 | 4 | country registry (PTO-123), US first | Not started |
 | 5 | category review (PTO-017, PTO-018) on the cleaned set | Not started |
