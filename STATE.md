@@ -8,8 +8,9 @@ Rows, statuses and the current version are **not** restated here: run `python3 t
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.4.a**, version id `1794494934-f6c9`, sha256 `d8b060d8...c514aaa8`, tagged `v0.4.a`.
-  The next publish label is **v0.4.b**. (v0.3.p was `1794491239-0cf7`, v0.3.o `1794459748-19d0`.)
+- Live version: **v0.4.b**, version id `1794533563-371e`, sha256 `8d33c9e1...8603ec2e`, tagged `v0.4.b`.
+  The next publish label is **v0.4.c**. `v0.4.a` (`1794494934-f6c9`, the last page with the named-move cards) is the
+  fallback tag. (v0.3.p was `1794491239-0cf7`, v0.3.o `1794459748-19d0`.)
 - v0.3.l is tagged on the import commit; the artifact reported the same sha256 as the saved file.
 - How to publish to the artifact: `docs/publishing.md` (the publish-the-file route, new in chat 15).
 
@@ -48,16 +49,23 @@ Data items that were pinned in chats but never added to the tables are still to 
 
 ## Next steps
 
-**Chat 18 starts here: implement PTO-117 directly in the page. No further mockup.**
-The specification is the LAST entry of `decisions/PTO-117.md` ("SPECIFICATION for chat 18"). Read that entry
-and nothing earlier in the file unless a question sends you back. In short: one card per anchor, three pips
-each side, an additive two-sided ladder that replaces the named-move engine, the first paid step pre-selected.
-It is an engine change and Lief has acknowledged that.
-1. Engine first: the ladder generator between the `// >>> ENGINE` markers plus rewritten
-   `tools/tests/fixtures.json` from the acceptance cases in the specification. No interface change yet.
-   The acceptance dates were worked out by hand; if the code disagrees, stop and show Lief.
-2. Then the pips card, published as **v0.4.b** for his review. `v0.4.a` is the fallback tag.
-3. Seven defaults in the specification are Claude's and unconfirmed: build them, list them as assumptions.
+**PTO-117 is built and published as v0.4.b (chat 18). It is In progress, waiting on Lief's review of the real page.**
+Both stages are committed: the ladder engine (`ladderFor`, `breakAt` between the ENGINE markers) with rewritten
+`tools/tests/fixtures.json`, and the pips card (`renderSugs`, `sugCard`). The generator reproduced every hand-worked
+acceptance date with no difference. What Lief has to rule on, all recorded in the last two entries of
+`decisions/PTO-117.md`:
+1. The seven defaults from the specification, built as written.
+2. Seven further choices Claude made while building, (a) to (g) in the stage 2 entry. The ones most likely to draw a
+   ruling: an over-balance pip is dimmed but still works (PTO-058); an ordinary PTO day on the calendar gets no card;
+   2027 Christmas and 2028 New Year's Day rest on the same break.
+3. The third rung on Sat/Sun. The specification listed two rungs a side for Sat/Sun and three for Wed/Sun; the rule
+   as written gives Sat/Sun a third (MLK right to Feb 7; Veterans Day left from Oct 23, right to Dec 5). Built as the
+   rule gives them and flagged in the fixtures under `_third_rung`. If Lief wants Sat/Sun held at two, that needs a
+   rule he states (a span limit per side would do it), then a fixture change in a commit citing PTO-117.
+When he confirms, set PTO-117 Done. If he asks for changes, the next label is v0.4.c.
+The page test used in chat 18 (playwright, cloud workspace, the staged `out/pto-planner.html`) was not kept; the
+assemble step is two string substitutions, template `/*SCRIPT*/` then script `/*DATA*/`, and reproduces the live sha256.
+The tag `v0.4.b` sits on the STATE.md commit after the card commit; `build/` is identical in both.
 `mockups/` (two files, private artifact https://claude.ai/artifact/VbCfHLKuNmJaVzEkpbHVQP, slug
 `e7865b3d-7e92-4505-bd93-41387f16de7c`) predates the ladder model and is history only.
 
@@ -69,7 +77,7 @@ PTO-117. PTO-113 and PTO-114 moved to 0.8. PTO-112 Rejected (current controls su
 **GitHub.** `origin` is the private repo github.com/aiscifi/PTO_Maxxer. A fine-grained token is in
 `.git/github-token.txt`, read by a credential helper in `.git/config`; never print it. Publish and close end
 with `git push origin main --tags`, then `git status -sb` must show no "ahead".
-**Push from this shell worked until about 16:00 on 11/12 and has been refused since** with 403 "Cowork
+**Push from this shell worked until about 16:00 on 11/12 and has been refused since, chat 18 included,** with 403 "Cowork
 blocked this request: only git clone, git fetch ... not git push". That is the environment, not the token
 (an expired token says "Invalid username or token"; then Lief makes a new one and overwrites the file).
 Try the push every time. If refused, tell Lief the "ahead" count and he clicks Push origin in GitHub
