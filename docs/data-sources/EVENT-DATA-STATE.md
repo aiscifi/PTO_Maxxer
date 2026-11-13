@@ -1,4 +1,4 @@
-# STATE - 0.7 event data thread (PTO-122, PTO-123)
+# EVENT DATA STATE - 0.7 event data thread (PTO-122, PTO-123)
 
 A parallel thread to the main page work. It has its own state file so the two never edit the same
 page. The root `STATE.md` carries one pointer line to this file and nothing else about this work.
