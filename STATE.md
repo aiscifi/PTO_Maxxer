@@ -8,8 +8,9 @@ Rows, statuses and the current version are **not** restated here: run `python3 t
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.4.f**, version id `1794544468-a314`, sha256 `be79894e...06d4c643`, tagged `v0.4.f`.
-  The next publish label is **v0.4.g**. Earlier cards: `v0.4.e` (`1794543777-7738`, approved by Lief), `v0.4.d`
+- Live version: **v0.4.g**, version id `1794587254-fec1`, sha256 `9d194f67...80f0e64b` (checked against the
+  artifact and a fresh build in chat 20). The next publish label is **v0.4.h**. Every publish with its commit
+  and version id is in `publishes.tsv`. Earlier: `v0.4.f` (`1794544468-a314`, PTO-117 as confirmed), `v0.4.e` (`1794543777-7738`, approved by Lief), `v0.4.d`
   (`1794541667-9997`), `v0.4.c` (`1794540188-cecd`, bars), `v0.4.b` (`1794533563-371e`, dots); `v0.4.a`
   (`1794494934-f6c9`, the last page with the named-move cards) is the fallback tag.
   (v0.3.p was `1794491239-0cf7`, v0.3.o `1794459748-19d0`.)
@@ -71,9 +72,10 @@ assemble step is two string substitutions, template `/*SCRIPT*/` then script `/*
 `mockups/` (two files, private artifact https://claude.ai/artifact/VbCfHLKuNmJaVzEkpbHVQP, slug
 `e7865b3d-7e92-4505-bd93-41387f16de7c`) predates the ladder model and is history only.
 
-**Chat 19 starts here. 0.4 in Lief's order (set at the close of chat 18): PTO-097 first, then PTO-012, then PTO-095.**
-PTO-097 (Personal Reminder rows as blocks) has no settled design: read `decisions/PTO-097.md`, propose, and wait for
-Lief's word before building. The next publish label is v0.4.g. Chat 18 ran five publish rounds on one row; Lief reviews
+**Chat 21 starts here. 0.4 in Lief's order (set at the close of chat 18): PTO-097 first, then PTO-012, then PTO-095.**
+PTO-097 (Personal Reminder rows as blocks) was built in chat 19 to Lief's own layout and is live as v0.4.g,
+**awaiting his review**; see `decisions/PTO-097.md`. Chat 20 changed no page code (it moved the record to GitHub).
+The next publish label is v0.4.h. Chat 18 ran five publish rounds on one row; Lief reviews
 on the real page, so publish early and expect rounds. Done in chat 17: 0.3 closed; PTO-044 (remote, MIT
 `LICENSE`, `docs/rollover.md`); PTO-120 (v0.4.a, a page-code change in `EXTRA_DEF`). PTO-102 merged into
 PTO-117. PTO-113 and PTO-114 moved to 0.8. PTO-112 Rejected (current controls suffice).
