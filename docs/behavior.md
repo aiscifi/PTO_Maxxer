@@ -21,8 +21,9 @@
   Gregorian computus, Day after Thanksgiving as the fourth Thursday + 1, Christmas Eve, New Year's Eve.
   **An extra day is not created where a table row already holds that date** — Dec 24 2027 and Dec 31
   2027 carry Saturday alternates, so All ticks those instead. See PTO-099.
-- **PTO Maxxer since v0.4.b (PTO-117): one pips card per anchor, driven by an additive two-sided ladder.**
-  Three pips, the break (days off / first day - last day / PTO days), three pips. The entries in this file on
+- **PTO Maxxer since v0.4.b (PTO-117): one card per anchor, driven by an additive two-sided ladder.**
+  Three bars, the break (days off / first day - last day / PTO days), three bars (dots in v0.4.b, bars since
+  v0.4.c: fill means taken, a tap takes). The entries in this file on
   named moves, the bridge limit of 7, the 16-day ceiling and the card's two text lines describe v0.3 and are
   superseded. The model, the card rules and the build notes are in `decisions/PTO-117.md`; the settled ladders
   are in `tools/tests/fixtures.json`. Still true below: one taken break per group, held in `SUGPICK`; the
