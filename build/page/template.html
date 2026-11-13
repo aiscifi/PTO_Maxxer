@@ -397,10 +397,10 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 /* personal dates: one at a time; ring + dot on the calendar */
 .padd { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px; margin-top: 2px; }
 .pdate { position: relative; display: inline-flex; }
-#pers-go { position: absolute; right: 1px; top: 1px; bottom: 1px; width: 22px; border: none; background: none; color: var(--muted); opacity: .45; font-size: 14px; line-height: 1; cursor: pointer; border-radius: 0 3px 3px 0; padding: 0; }
+#pers-go { position: absolute; right: 1px; top: 1px; bottom: 1px; width: 28px; border: none; background: none; color: var(--muted); opacity: .45; font-size: 17px; line-height: 1; cursor: pointer; border-radius: 0 3px 3px 0; padding: 0; }
 #pers-go.ready { color: var(--c-personal); opacity: 1; font-weight: 700; }
-.padd input { min-width: 0; padding: 5px 6px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); font-size: 12.5px; }
-#pers-date { width: calc(5ch + 34px); padding-right: 24px; font-family: var(--f-data); font-size: 13px; letter-spacing: .02em; }
+.padd input { min-width: 0; padding: 9px 9px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); font-size: 15px; }   /* PTO-097: both fields larger for easier input */
+#pers-date { width: calc(5ch + 46px); padding-right: 30px; font-family: var(--f-data); font-size: 15px; letter-spacing: .02em; }
 #pers-date[aria-invalid="true"] { border-color: var(--warn); }
 .perr { font-size: 12px; color: var(--warn); margin: 4px 0 0; min-height: 0; }
 .perr:empty { display: none; }
@@ -418,15 +418,25 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .plist .ptoadd:hover:not(:disabled) { border-color: var(--ink); color: var(--ink); }
 .plist .ptoadd.on { background: var(--pto); border-color: var(--pto); color: var(--pto-ink); }
 .plist .ptoadd:disabled { opacity: .35; cursor: not-allowed; }
-.plist { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; }
-.plist li { display: grid; grid-template-columns: 9px 44px minmax(0, 1fr) auto auto 22px; gap: 8px; align-items: center; font-size: 13px; padding: 2px 0; border-top: 1px solid var(--line); }
-.plist li:first-child { border-top: none; }
-.plist .sw { width: 9px; height: 9px; border-radius: 50%; --c: var(--c-personal); }
-.plist .pd { border: none; background: none; padding: 0; text-align: left; font-family: var(--f-data); font-size: 11.5px; color: var(--muted); cursor: pointer; }
-.plist .pd:hover { color: var(--focus); text-decoration: underline; }
-.plist .pn { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* PTO-097 (Lief, chat 19): one box per reminder. Line 1 = date, name, remove. Line 2 = the pills:
+   PTO, Recurring, Clear. The box borrows the PTO Maxxer card's shell; the pink edge is the old swatch.
+   The box is not a button (it holds five controls); the date and the name both jump to the day. */
+.plist { list-style: none; margin: 8px 0 0; padding: 0 4px 0 0; display: flex; flex-direction: column; gap: 6px; max-height: 326px; overflow-y: auto; scrollbar-gutter: stable; }
+.plist li { flex: 0 0 auto; display: flex; flex-direction: column; gap: 6px; padding: 6px 6px 7px 8px; font-size: 13px; border: 1px solid var(--line); border-left: 3px solid var(--c-personal); border-radius: 4px; background: var(--surface); }
+.plist li:hover { border-color: var(--ink); border-left-color: var(--c-personal); }
+.plist .pl1 { display: grid; grid-template-columns: auto minmax(0, 1fr) 22px; gap: 8px; align-items: center; }
+.plist .pl2 { display: flex; gap: 6px; align-items: center; }
+.plist .pd, .plist .pn { border: none; background: none; padding: 0; text-align: left; cursor: pointer; color: inherit; }
+.plist .pd { font-family: var(--f-data); font-size: 12.5px; color: var(--muted); }
+.plist .pn { font-family: inherit; font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.plist .pd:hover, .plist .pn:hover { color: var(--focus); text-decoration: underline; }
 .plist .x { border: none; background: none; color: var(--muted); font-size: 16px; line-height: 1; cursor: pointer; border-radius: 4px; padding: 2px 0; }
 .plist .x:hover { background: var(--off); color: var(--ink); }
+/* Clear puts both pills back to rest. With nothing to clear it is drawn quiet, not disabled. */
+.plist .clr { border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-family: var(--f-data); font-size: 10.5px; font-weight: 600; border-radius: 999px; padding: 1px 7px; cursor: pointer; white-space: nowrap; min-width: 6ch; text-align: center; }
+.plist .clr:hover { border-color: var(--ink); color: var(--ink); }
+.plist .clr.idle { opacity: .45; cursor: default; }
+.plist .clr.idle:hover { border-color: var(--line); color: var(--muted); }
 .day.pers { box-shadow: inset 0 0 0 2px var(--c-personal); }
 /* a personal date keeps its pink inset ring; the amber outline means "selected". Two rings, two meanings, two colours. */
 .day.pers.str { box-shadow: inset 0 -4px 0 var(--streak), inset 0 0 0 2px var(--c-personal); }
