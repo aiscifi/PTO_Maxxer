@@ -202,31 +202,36 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .pht { flex: 1 1 auto; }
 .sughead { font-family: var(--f-body); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--c-legal); margin: 12px 0 0; }
 .sughead + .sug { margin-top: -3px; }   /* the card sits up against its holiday title */
-/* PTO-117: the pips card. Three pips, the break, three pips. The card is a group, not a button: the
-   centre takes the break and each pip is its own control. A pip is a 10px dot in a target the full
-   height of the card; the targets widen on a touch layout. */
+/* PTO-117: the break card. Three bars, the break, three bars. The card is a group, not a button: the
+   centre takes the break and each bar is its own control. v0.4.b drew the steps as 10px dots, which
+   read as radio buttons and hid the fact that the whole column was the target. Since v0.4.c a step IS
+   its column: a bar the height of the card, filling outward from the centre like a level meter.
+   Filled = PTO taken; outlined in green = the break on offer; grey outline = a step not taken. */
 .sug { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: stretch; width: 100%; padding: 0 3px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); }
 .sug:hover { border-color: var(--ink); }
 .sug.on { border-color: var(--streak); box-shadow: inset 3px 0 0 var(--streak);
   background: color-mix(in srgb, var(--streak) 16%, var(--surface)); }   /* filled: the user chose this one */
 .sugc { display: flex; flex-direction: column; align-items: center; gap: 1px; min-width: 0; padding: 7px 2px; border: none; background: none; text-align: center; cursor: pointer; border-radius: 4px; }
-.sugc .ratio { font-family: var(--f-data); font-size: 13px; font-weight: 700; color: var(--streak); }   /* PTO-098: the days-off figure leads the card */
+.sugc .ratio { font-family: var(--f-data); font-size: 13px; font-weight: 700; color: var(--streak); white-space: nowrap; }   /* PTO-098: the days-off figure leads the card */
 .sugc .when { font-size: 13px; font-weight: 600; white-space: nowrap; }
 .sugc .cost { font-size: 12px; color: var(--muted); }
 .sug.on .when { font-weight: 700; }
 .sug.on .cost, .sug.on .ratio { color: var(--ink); }
 .sug.pv .when, .sug.pv .cost { font-style: italic; }   /* a previewed step, not yet set */
 .pips { display: flex; align-items: stretch; }
-.pip { width: 24px; padding: 0; border: none; background: none; display: grid; place-items: center; cursor: pointer; border-radius: 4px; }
-.pip::before { content: ""; box-sizing: border-box; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--muted); }
+.pip { width: 20px; padding: 6px 3px; border: none; background: none; display: flex; align-items: stretch; justify-content: center; cursor: pointer; border-radius: 4px; }
+.pip::before { content: ""; box-sizing: border-box; flex: 1 1 auto; border-radius: 3px; border: 1.5px solid color-mix(in srgb, var(--muted) 50%, var(--line)); background: var(--bg); }
 .pip:hover::before { border-color: var(--ink); }
+.pip.offer::before { border-color: var(--streak); background: transparent; }
 .pip.lit::before { background: var(--streak); border-color: var(--streak); }
 .pip.pv::before { border-color: var(--streak); background: color-mix(in srgb, var(--streak) 40%, transparent); }
-.pip.dim:not(.lit)::before { opacity: .4; }   /* more than the balance covers; still a control (PTO-058) */
+.pip.dim:not(.lit)::before { opacity: .45; }   /* more than the balance covers; still a control (PTO-058) */
 .pip.none { cursor: default; }
-.pip.none::before { width: 4px; height: 4px; border: none; background: var(--line); }   /* no step exists here: the edge of the calendar */
+.pip.none::before { flex: 0 0 2px; border: none; border-radius: 1px; background: var(--line); opacity: .6; }   /* no step exists here: the edge of the calendar */
+.sug.over .pip.offer::before { border-color: var(--warn); }
 .sug.on.over .pip.lit::before { background: var(--warn); border-color: var(--warn); }
-@media (max-width: 900px), (pointer: coarse) { .pip { width: 34px; min-height: 48px; } }
+@media (pointer: coarse) { .pip { width: 26px; min-height: 52px; } }   /* touch beside a 320px pane: wider, but the dates must still fit */
+@media (max-width: 900px) { .pip { width: 32px; padding: 6px 5px; min-height: 52px; } }
 /* Over budget: the same filled language as a chosen card, in the warning colour rather than green.
    Fill still means "the user chose this"; the colour says the balance will not cover it. */
 .sug.over:not(.on) { border-color: color-mix(in srgb, var(--warn) 55%, transparent); }
