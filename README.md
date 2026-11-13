@@ -14,6 +14,7 @@ no fact about the project should exist only in a chat.
 | `decisions/_general/` | reasoning that belongs to no single row | edit |
 | `docs/` | reference: layout, behavior, UX invariants, build, publishing, release notes | edit |
 | `docs/rollover.md` | how to move the page to a new year. Read this first after a long gap | edit |
+| `publishes.tsv` | one line per publish: label, commit, artifact version id, date. Replaces git tags | `tools/pto tag` only |
 | `LICENSE` | MIT | - |
 | `mockups/` | standalone design mockups for review; never part of the page or the build | edit |
 | `STATE.md` | one page: live artifact ids, known gaps, next steps | edit, at session close |
@@ -48,34 +49,48 @@ Hooks in `tools/hooks` refuse a commit that breaks any of these. They are not ad
 - **Features added, updated or removed** between any two points: `tools/pto report --since v0.3.l`,
   or the Changes tab of the workbook. It is read from history, not from anyone's memory.
 - **Why**, for any row: `decisions/PTO-NNN.md`, and `git log -- decisions/PTO-NNN.md` for how it moved.
-- **Rollback and diff:** every publish is a tag (`tools/pto tag v0.3.m`).
-- **A session cannot lose work** that was committed; the working tree is on Lief's disk.
+- **Rollback and diff:** every publish is a line in `publishes.tsv` naming its commit (`tools/pto tag v0.3.m`);
+  `git checkout <that commit>` restores it.
+- **A session cannot lose work** that was committed and pushed; GitHub holds it.
 
 ## What it does not buy
 
 The hooks guarantee that a record exists, is consistent, and travels with the code. They cannot
 judge whether an entry is well written or whether the code is right. That is still review.
 
-## Remote
+## Where the repository lives (since chat 20, 11/13/2026)
 
-A private copy is at `github.com/aiscifi/PTO_Maxxer` (`origin`, branch `main`). The shell pushes with a
-fine-grained token kept in `.git/github-token.txt`; it is never printed and never committed. If a push
-fails with "Invalid username or token", the token has expired: Lief creates a new one and overwrites that file.
+**GitHub is the record:** `github.com/aiscifi/PTO_Maxxer`, private, branch `main`. Each session works in
+a fresh clone in Claude's cloud workspace and pushes through the GitHub link on Lief's Claude account.
+Nothing runs on Lief's computer, so no folder is attached and no delete permission is asked for.
+`Downloads\PTO_Maxxer` on his disk is a mirror: he pulls in GitHub Desktop when he wants it current.
+It is never the source; if he edits there, he pushes before the next session.
+
+The cloud clone does not outlive the session. **A commit that is not pushed is lost.**
+
+Tags cannot be pushed from the cloud workspace (HTTP 403), so a publish is a line in `publishes.tsv`,
+not a git tag. The tags up to `v0.4.g` still exist on Lief's disk and are all in the ledger.
 
 ## Session procedure
 
-**Open.** The folder must be attached to the chat. Run every command in the shell on Lief's computer (`$HOME/mnt/PTO_Maxxer`), never in the cloud workspace, which is a different disk. Git needs delete permission in it (one prompt).
-Then `python3 tools/pto orient`, then `STATE.md`. Read a `decisions/` file only for the row under
-discussion. If git reports a stale `.git/index.lock`, a previous session was interrupted: remove it.
+**Open.** No questions and no prompts; if Lief is away the session still starts.
+1. `add_repo` owner `aiscifi`, repo `PTO_Maxxer`, access `push`.
+2. `git clone https://github.com/aiscifi/pto_maxxer /home/claude/pto_maxxer` (full history, not shallow;
+   `pto report` reads all of it), then `register_repo_root`.
+3. `python3 tools/pto install`, and set `user.name Lief`, `user.email lief@pto-maxxer.invalid`.
+4. `python3 tools/pto orient`, then `STATE.md`. Read a `decisions/` file only for the row under discussion.
+If step 1 or 2 is refused, stop and tell Lief; do not fall back to the project docs or to his disk.
 
 **Work.** New row: `pto new`. Decision or reversal: `pto log`. Status or version: `pto set`.
-Commit each finished piece as it lands; do not accumulate.
+Commit each finished piece as it lands, and **push after every commit**: `git push origin main`.
 
-**Publish.** Build, verify, publish to the artifact, commit, then `pto tag <label> --artifact <id>`.
-Then `git push origin main --tags`.
+**Publish.** `cd build && bash build.sh` writes `build/pto-planner.html` (untracked; remove it and
+`git checkout build/work` afterwards). Verify, publish to the artifact per `docs/publishing.md`, commit,
+then `pto tag <label> --artifact <id>`, which writes the ledger line and commits it. Push.
 
-**Close.** Everything committed, `pto check` passes, `pto report` regenerates the workbook,
-`STATE.md` next steps updated, working tree clean. Then `git push origin main --tags`; `git status -sb` shows no "ahead".
+**Close.** Everything committed, `pto check` passes, `STATE.md` next steps updated, working tree clean,
+pushed; `git status -sb` shows no "ahead". `pto report` regenerates the workbook: send that file to Lief
+in the chat, because `out/` is not on his disk any more.
 
 ## Commands
 
@@ -89,7 +104,7 @@ python3 tools/pto close-version 0.3
 python3 tools/pto session 15
 python3 tools/pto report [--since v0.3.l]
 python3 tools/pto tag v0.3.m --artifact <version id>
-python3 tools/pto install        # once per clone
+python3 tools/pto install        # once per clone, so at every session open
 ```
 
 Fields: Category is UX, Planner, Calendar, Export, Release, Maintenance or Research. Status is

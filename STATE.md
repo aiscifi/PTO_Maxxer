@@ -1,6 +1,6 @@
 # STATE — PTO Planner
 
-Chat: 19
+Chat: 20
 One page, maintained by Claude at session close. Procedure and rules are in `README.md`.
 Rows, statuses and the current version are **not** restated here: run `python3 tools/pto orient`.
 
@@ -18,12 +18,12 @@ Rows, statuses and the current version are **not** restated here: run `python3 t
 
 ## The move to disk is finished (chat 16, 11/11)
 
-Everything is on this drive under git: record, tooling, page code, `build/build.sh`, 9 files in
+Everything is in the repository: record, tooling, page code, `build/build.sh`, 9 files in
 `build/scripts/`, 29 in `build/source/`. The scripts and tables came from Lief's claude.ai account data
 export (`projects-000.zip`, ignored by git; it holds his other projects too and can be deleted), written
 byte for byte from `projects/01a1b27f-...json`. No content passed through a chat.
 **Proof:** a real `./build.sh` in a scratch copy reproduced `build/work/data2.js` exactly
-(sha256 `a1f6f7de...194b956`). `git tag baseline` is set, so `import:` commits are closed for good.
+(sha256 `a1f6f7de...194b956`). `baseline` is recorded in `publishes.tsv`, so `import:` commits are closed for good.
 The claude.ai project docs are now dead copies. `build.sh` does `rm -rf work` and writes
 `build/pto-planner.html`: run it in a scratch copy, or expect `build/work/` to be rebuilt in place.
 Data items that were pinned in chats but never added to the tables are still to be caught up.
@@ -41,7 +41,8 @@ Data items that were pinned in chats but never added to the tables are still to 
    storage is less dependable than on an ordinary site and can come back empty.
 6. **The engine test covers the engine only.** `tools/tests/run` (PTO-111) checks eight settled
    figures on every commit. The headless page test written for PTO-009 ran in the cloud workspace and
-   was not kept; the hook cannot run it, because Lief's computer has no Chrome for it to drive.
+   was not kept; the hook did not run it while the repository was on Lief's computer. Since chat 20 the session runs in the
+   cloud workspace, where playwright and Chrome are, so it could be rebuilt and kept under `tools/tests`.
 7. (closed in chat 17: private GitHub remote, pushed from this shell. See Next steps 3.)
 8. **`docs/` is verbatim from the chat-13 STATE.md.** Where a line there conflicts with `README.md`
    (the old opening procedure, "do not regenerate the workbook", the four-files rule), `README.md`
@@ -77,18 +78,14 @@ on the real page, so publish early and expect rounds. Done in chat 17: 0.3 close
 `LICENSE`, `docs/rollover.md`); PTO-120 (v0.4.a, a page-code change in `EXTRA_DEF`). PTO-102 merged into
 PTO-117. PTO-113 and PTO-114 moved to 0.8. PTO-112 Rejected (current controls suffice).
 
-**GitHub.** `origin` is the private repo github.com/aiscifi/PTO_Maxxer. A fine-grained token is in
-`.git/github-token.txt`, read by a credential helper in `.git/config`; never print it. Publish and close end
-with `git push origin main --tags`, then `git status -sb` must show no "ahead".
-**Push from this shell worked until about 16:00 on 11/12 and has been refused since, chat 18 included (Lief pushed from GitHub Desktop without trouble; the block appears to be a sandbox rule on uploads),** with 403 "Cowork
-blocked this request: only git clone, git fetch ... not git push". That is the environment, not the token
-(an expired token says "Invalid username or token"; then Lief makes a new one and overwrites the file).
-Try the push every time. If refused, tell Lief the "ahead" count and he clicks Push origin in GitHub
-Desktop. GitHub Desktop does not push tags, so after a publish also tell him the tag is local only.
+**GitHub is the record since chat 20 (11/13).** Open, publish and close are in `README.md`. Proved in
+chat 20: a cloud clone builds `pto-planner.html` and `data2.js` byte for byte (sha256 equal to Lief's
+disk), the hooks and the engine test run there, and `git push origin main` is accepted. A tag push is
+refused with 403, which is why publishes moved to `publishes.tsv`.
+The fine-grained token in `.git/github-token.txt` on Lief's disk is no longer used; he can revoke it.
 
 **Standing notes**
-- Git delete permission lapses during a long session. If a commit prints "unable to unlink", request it
-  again, then remove `.git/*.lock`, `.git/objects/maintenance.lock` and `.git/objects/*/tmp_obj_*`.
+- Untested until chat 21: that `add_repo` at session open raises no prompt when Lief is away.
 - `docs/rollover.md` was written from the scripts, not from a run; dropping the first year is UNTESTED.
 - Data side, still open: decide whether `build/work/data2.js` stays tracked now that `./build.sh`
   reproduces it, and catch up the pinned data items.
