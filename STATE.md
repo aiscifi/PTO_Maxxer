@@ -82,7 +82,10 @@ Data items that were pinned in chats but never added to the tables are still to 
    **PTO-044 is Done (chat 17): remote, MIT `LICENSE`, `docs/rollover.md`.** `origin` is the private repo
    github.com/aiscifi/PTO_Maxxer. A fine-grained token is in `.git/github-token.txt`, read by a credential
    helper in `.git/config`; never print it. If a push fails with "Invalid username or token" the token has
-   expired: Lief makes a new one and overwrites that file. **Publish and close now end with**
+   expired: Lief makes a new one and overwrites that file. **Push was refused late in chat 17** (about 16:05 on 11/12) after working all morning: the
+   proxy answered 403 'Cowork blocked this request: only git clone, git fetch ... not git push'. That is the
+   environment, not the token. Try the push each session; if it is refused, tell Lief the count from
+   `git status -sb` and he clicks Push origin in GitHub Desktop (which does not push tags). **Publish and close end with**
    `git push origin main --tags`, then `git status -sb` must show no "ahead".
    `docs/rollover.md` was written from the scripts, not from a run; dropping the first year is UNTESTED.
    **v0.4.a is PTO-120** (Good Friday and Easter Sunday out of the employer holiday list; a page-code
