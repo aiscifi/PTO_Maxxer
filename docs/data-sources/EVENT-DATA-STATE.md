@@ -15,11 +15,19 @@ Specific to this thread:
 
 ## Next session starts here
 
-Phase 2: propose the per-entry schema and the tier rubric, then source a 50-row pilot drawn from the
-calendarr entries (a spread across celeb, aware, usobs, relig and un), and stop for Lief's review.
-Deliver the pilot as a table under this folder plus a readable spreadsheet sent in the chat.
-Learned in chat 20: agents share one search allowance per turn (it ran out at about 200 searches across five agents), and
-an agent may only fetch a URL that a search returned; plan second passes as smaller, separate turns.
+Registry second pass, approved by Lief in chat 24 ahead of phase 2. Four batches, one turn each:
+1. English observance batch, National Day Calendar, Chase's - done in chat 24 (36 rows moved to verified).
+2. The remaining unverified rows outside that batch (39 at the start of chat 24).
+3. Countries: Belgium, Denmark, Arabic-language, Hindi; thicken Korea, China, Norway, Iceland, Italy,
+   Mexico, Brazil; official URLs for NO, DK, FI, IS, MX, BR.
+4. Financial calendars and sports, plus the Federal Reserve and NYSE holiday schedules.
+Then `reuse-assessment.md` in this folder: what the licenses found allow for a non-commercial, public page.
+Then phase 2.
+
+How fetching works (chat 24): a URL taken from the registry file needs Lief's approval in the chat and
+times out if he is away; a URL returned by a search does not. Small aggregator sites are mostly not
+returned by search, so their rows stay N until Lief is present to approve direct fetches (list below).
+Agents share one search allowance per turn; three agents at 30 searches each ran without running out.
 
 ## Where things stand
 
@@ -27,7 +35,7 @@ an agent may only fetch a URL that a search returned; plan second passes as smal
 |---|---|---|
 | 0 | count entries per source | Done. Figures in `decisions/PTO-122.md` |
 | 0.5 | scout about 100 sites | Done, first pass. `site-registry.tsv`, 281 rows, 212 domains |
-| 1 | license and terms audit | Done, first pass. Same file; 183 rows read, 98 not |
+| 1 | license and terms audit | Second pass under way. Same file; 219 rows read, 62 not |
 | 2 | schema, tier rubric, 50-row pilot on calendarr entries | Next. Ends in Lief's review |
 | 3 | bulk sourcing, default-visible days first | Not started |
 | 4 | country registry (PTO-123), US first | Not started |
@@ -43,14 +51,24 @@ calendarr, which cites no source for any day.
   Y means the page was fetched and read; N is a lead only.
 - `README.md` - column meanings and caveats for the registry.
 
-## Gaps in the registry, for a second pass
+## Gaps in the registry
 
-- The english-observance-sites batch (59 rows) is unverified throughout: page fetches were refused.
-- National Day Calendar and Chase's Calendar of Events are from prior knowledge only.
-- Not covered: Belgium, Denmark, Arabic-language, Hindi. Thin: Korea, China, Norway, Iceland, Italy,
-  Mexico, Brazil. No official URL located for NO, DK, FI, IS, MX, BR.
-- Not reached: financial calendars (ECB, Bank of England, IRS), tennis, golf, NBA, NHL.
-- License pages not read for several official sites; listed per row in `notes`.
+- Batch 1 leftovers, need a direct fetch with Lief present: National Day Archives, awareness-days.co.uk,
+  Wellcat, Foodimentary, Holiday Insights, Brownielocks, Holidays and Observances, Holidays Calendar,
+  AnydayGuide, Cute Calendar, Days.to, What National Day Is It, holidaycalendar.io, Calendar Of The Day,
+  days.fead.co, CharityVillage, HolidayAPI terms, tina-rt/international-day, seven Wikipedia list pages.
+- Chase's Calendar of Events: no publisher page found; a library copy is the way to read it.
+- Batches 2 to 4 above are not started.
+
+## Schema watch (from the second pass; feeds phase 2)
+
+Nothing found so far breaks the proposed fields; three additions are candidates:
+- date_status (confirmed, calculated, provisional): awarenessdays.com and HolidayDB both carry it.
+- span and rule: sources mix days, weeks, months and cross-month campaigns, and many dates are rules
+  (nth weekday, Easter-relative, lunar or sighting-based). An entry needs start, end and a rule, not one date.
+- attribution: permissive official sources still set conditions (CC BY 3.0 AU, Irish PSI, canada.ca
+  non-commercial terms), so the license field needs the required credit line beside it.
+Also: origin should be able to say "paid registration" (National Day Calendar, National Day Archives).
 
 ## Proposed, not yet approved by Lief
 
@@ -64,7 +82,8 @@ calendarr, which cites no source for any day.
 
 - date-holidays data is CC BY-SA 3.0, so attribution and share-alike already apply to the world and
   regional rows the page ships. What license the project gives its own data file is undecided.
-- Whether to run the registry second pass before or after the phase 2 pilot. Claude recommends after.
+- Canada (canada.ca) and South Africa (gov.za) allow copying for non-commercial use only. Whether a
+  donation button makes the page commercial in their sense is his call, and worth asking them.
 
 ## Ingest checklist for the 0.7 session (grows as phases land)
 
