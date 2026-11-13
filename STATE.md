@@ -3,7 +3,7 @@
 One page, maintained by Claude at the close of each main-thread session. Procedure and the two-thread
 rules are in `README.md`; style is in `docs/working-agreement.md`. Rows, statuses and the current
 version are not restated here: run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/13/2026 (chat 23; PTO-097 closed at v0.4.i; PTO-012 first round live as v0.4.j).
+Last updated: 11/13/2026 (chat 23; PTO-097 closed at v0.4.i; PTO-012 first rounds live as v0.4.k).
 
 **The 0.7 event data thread (PTO-122, PTO-123) runs in parallel: `docs/data-sources/EVENT-DATA-STATE.md`.
 Not restated here.**
@@ -12,8 +12,8 @@ Not restated here.**
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.4.j**, version id `1794611183-3db9`, sha256 `01bd3976...b0b5a9a5c` (checked against
-  the artifact in chat 23). The next publish label is **v0.4.k**.
+- Live version: **v0.4.k**, version id `1794613375-11e2`, sha256 `cd5ea1e3...51bbf6b8` (checked against
+  the artifact in chat 23). The next publish label is **v0.4.l**.
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
 - How to publish: `docs/publishing.md`.
@@ -23,10 +23,11 @@ Not restated here.**
 0.4 in Lief's order: **PTO-012, then PTO-095.** Do not start PTO-095 until he says so. PTO-097 is Done (chat 23).
 
 **PTO-012** (work-schedule types) is In progress. Whole-day schedules only; hours are for Version 2. Live
-as v0.4.j, **awaiting Lief's review**: Weekly and 9/80 pills, a second week row, a swap control. Agreed
+as v0.4.k, **awaiting Lief's review** (he paused before commenting on the rest of v0.4.j): Weekly and
+9/80 pills, a second week row, a swap control, and the no-strand change (a workday the schedule itself
+leaves alone is not stranded), which fixed year-long cards on Mon/Wed/Fri. Agreed
 and still to build, in order: 2-2-3, 4/4 and 48/96 pills (a stored cycle and a first day on, ringed in
-gold, moved by clicking a day); 24/48, which needs the no-strand rule switched off when the schedule's
-own pattern has single-workday runs (ruled); Mandated days off, an expanding section in Your Schedule
+gold, moved by clicking a day); 24/48 (the no-strand change it needed is done); Mandated days off, an expanding section in Your Schedule
 with Teacher, Manufacturer and Custom. The agreed look is `mockups/pto-012-schedules.html`; the detail
 is in `decisions/PTO-012.md`.
 
