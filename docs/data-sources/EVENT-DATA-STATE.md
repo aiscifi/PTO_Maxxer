@@ -15,14 +15,10 @@ Specific to this thread:
 
 ## Next session starts here
 
-Registry second pass, approved by Lief in chat 24 ahead of phase 2. Four batches, one turn each:
-1. English observance batch, National Day Calendar, Chase's - done in chat 24 (58 rows moved to verified).
-2. The other unverified rows - done in chat 24 (14 more read; 9 failed at the site, listed under Gaps).
-3. Countries - done in chat 24: 70 rows added (batch country-pass-2) for NO, DK, FI, IS, BE, MX, BR, IT,
-   Arabic-language (AE, SA, EG), IN, KR, CN, HK, TW. Thin spots listed under Gaps.
-4. Financial calendars and sports, plus the Federal Reserve and NYSE holiday schedules.
-Then `reuse-assessment.md` in this folder: what the licenses found allow for a non-commercial, public page.
-Then phase 2.
+The registry second pass is closed (chat 24, four batches). `reuse-assessment.md` in this folder answers
+what the licenses allow. Next is phase 2: propose the per-entry schema and tier rubric, using the
+Schema watch list below, then a 50-row pilot on calendarr entries for Lief's review. Start it in a
+fresh chat. Before the pilot, Lief's answers to the three open questions in `reuse-assessment.md` help.
 
 How fetching works (chat 24): a URL taken from the registry file needs Lief's approval and times out if
 he is away. A URL returned by a search, linked from a fetched page, or pasted into the chat by Lief does
@@ -35,7 +31,7 @@ Agents share one search allowance per turn; three agents at 30 searches each ran
 |---|---|---|
 | 0 | count entries per source | Done. Figures in `decisions/PTO-122.md` |
 | 0.5 | scout about 100 sites | Done. `site-registry.tsv`, 345 rows after the chat 24 country pass |
-| 1 | license and terms audit | Second pass under way. Same file, now 345 rows; 313 read, 32 not |
+| 1 | license and terms audit | Second pass done, chat 24. Same file, now 351 rows; 319 read, 32 not |
 | 2 | schema, tier rubric, 50-row pilot on calendarr entries | Next. Ends in Lief's review |
 | 3 | bulk sourcing, default-visible days first | Not started |
 | 4 | country registry (PTO-123), US first | Not started |
@@ -50,6 +46,7 @@ calendarr, which cites no source for any day.
 - `site-registry.tsv` - every site, dataset and official body looked at, with its terms. `verified`
   Y means the page was fetched and read; N is a lead only.
 - `README.md` - column meanings and caveats for the registry.
+- `reuse-assessment.md` - what the licenses found allow for a non-commercial public page.
 
 ## Gaps in the registry
 
@@ -65,7 +62,8 @@ calendarr, which cites no source for any day.
   dopt.gov.in or gov.cn; belgium.be CC0 rests on a search title (captcha); no Egyptian government page;
   KOGL type for law.go.kr and the KASI dataset unconfirmed; Mexico LFT art. 74 full text unread; no
   official consolidated list of observance days for IN or CN; Arabic and Hindi unofficial-day sites weak.
-- Batch 4 above is not started; 6 no-URL rows remain (financial, sports and four standing gaps).
+- Batch 4 read the Federal Reserve, NYSE, ECB TARGET, IRS, NBA and PGA Tour pages. Not reached: Nasdaq,
+  Bank of England, the four tennis Grand Slams, the NHL, and each golf major's own organizer page.
 
 ## Schema watch (from the second pass; feeds phase 2)
 
