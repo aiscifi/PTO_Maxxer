@@ -94,10 +94,12 @@ default, carry on, and list the assumptions in the closing message and in `STATE
 is still his: when a row needs one, write the question into `STATE.md`, publish what can be shown, and
 move to the next row in his order. If nothing can proceed without him, close the session cleanly and say so.
 
-**Web pages.** Fetching a page from a website Lief has not approved raises a prompt and stalls the
-session, in Auto mode too (seen 11/13 on `web-holidays.com`). Use web search results and sites already
-approved. If a source can only be read by fetching a new site, do not fetch it: write the URL and what
-it was wanted for under "Sources awaiting approval" in `STATE.md`, carry on without it, and say so at close.
+**Web pages.** Research across many sites is normal and needs no approval: fetch any URL that a web
+search returned, that a fetched page links to, or that Lief gave. What raises a prompt, in Auto mode
+too, is a URL Claude wrote itself, from memory or by editing the path of one it had seen (11/13:
+`web-holidays.com/about-web-holidays/bibliography`). Never fetch such a URL. Reach the page by searching
+for it or by fetching the page that links to it. If it cannot be reached that way, carry on without it
+and name it at close.
 
 **Work.** New row: `pto new`. Decision or reversal: `pto log`. Status or version: `pto set`.
 Commit each finished piece as it lands, and **push after every commit**: `git push origin main`.
