@@ -3,7 +3,7 @@
 One page, maintained by Claude at the close of each main-thread session. Procedure and the two-thread
 rules are in `README.md`; style is in `docs/working-agreement.md`. Rows, statuses and the current
 version are not restated here: run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/13/2026 (chat 23; PTO-097 review round published as v0.4.h).
+Last updated: 11/13/2026 (chat 23; PTO-097 closed at v0.4.i).
 
 **The 0.7 event data thread (PTO-122, PTO-123) runs in parallel: `docs/data-sources/EVENT-DATA-STATE.md`.
 Not restated here.**
@@ -12,20 +12,15 @@ Not restated here.**
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.4.h**, version id `1794598133-3b6c`, sha256 `d3d95f30...e186fad1a` (checked against
-  the artifact in chat 23). The next publish label is **v0.4.i**.
+- Live version: **v0.4.i**, version id `1794599770-36ef`, sha256 `fb8c8440...ff2493bea` (checked against
+  the artifact in chat 23). The next publish label is **v0.4.j**.
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
 - How to publish: `docs/publishing.md`.
 
 ## Next steps
 
-0.4 in Lief's order: **PTO-097, then PTO-012, then PTO-095.** Do not start PTO-012 or PTO-095 until he says so.
-
-**PTO-097** (Personal Reminder rows as blocks) is In progress. Lief reviewed v0.4.g in chat 23; his four
-comments and the dropped five-box cap are live as v0.4.h, **awaiting his review**. The larger pills are
-there for visual evaluation and may be reverted. Still open: the PTO pill overlaps the reminder's PTO
-Maxxer card; the date is still gray beside the name. Detail in `decisions/PTO-097.md`.
+0.4 in Lief's order: **PTO-012, then PTO-095.** Do not start either until he says so. PTO-097 is Done (chat 23).
 
 Lief wants the PTO Maxxer list's cap and inner scroll dropped too, as its own row; not yet filed (PTO-106
 covers inner scrolls in the left pane at 0.5).
