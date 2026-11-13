@@ -17,7 +17,7 @@ Specific to this thread:
 
 Registry second pass, approved by Lief in chat 24 ahead of phase 2. Four batches, one turn each:
 1. English observance batch, National Day Calendar, Chase's - done in chat 24 (58 rows moved to verified).
-2. The remaining unverified rows outside that batch (39 at the start of chat 24).
+2. The other unverified rows - done in chat 24 (14 more read; 9 failed at the site, listed under Gaps).
 3. Countries: Belgium, Denmark, Arabic-language, Hindi; thicken Korea, China, Norway, Iceland, Italy,
    Mexico, Brazil; official URLs for NO, DK, FI, IS, MX, BR.
 4. Financial calendars and sports, plus the Federal Reserve and NYSE holiday schedules.
@@ -26,7 +26,7 @@ Then phase 2.
 
 How fetching works (chat 24): a URL taken from the registry file needs Lief's approval and times out if
 he is away. A URL returned by a search, linked from a fetched page, or pasted into the chat by Lief does
-not. So for each batch: print the URL list, Lief pastes it back with "fetch these", then fetch.
+not, mostly: a few linked pages still prompted (loc.gov/legal). So for each batch: print the URL list, Lief pastes it back with "fetch these", then fetch.
 Agents share one search allowance per turn; three agents at 30 searches each ran without running out.
 
 ## Where things stand
@@ -35,7 +35,7 @@ Agents share one search allowance per turn; three agents at 30 searches each ran
 |---|---|---|
 | 0 | count entries per source | Done. Figures in `decisions/PTO-122.md` |
 | 0.5 | scout about 100 sites | Done, first pass. `site-registry.tsv`, 281 rows, 212 domains |
-| 1 | license and terms audit | Second pass under way. Same file; 241 rows read, 40 not |
+| 1 | license and terms audit | Second pass under way. Same file; 255 rows read, 26 not |
 | 2 | schema, tier rubric, 50-row pilot on calendarr entries | Next. Ends in Lief's review |
 | 3 | bulk sourcing, default-visible days first | Not started |
 | 4 | country registry (PTO-123), US first | Not started |
@@ -56,7 +56,12 @@ calendarr, which cites no source for any day.
 - Batch 1 leftovers: Foodimentary and the Cute Calendar imprint disallow automated fetching; Days.to and
   the National Day Calendar terms page fail at the site; the Hallmark holiday article came back garbled.
 - Chase's Calendar of Events: no publisher page found; a library copy is the way to read it.
-- Batches 2 to 4 above are not started.
+- Batch 2 failures at the site, not fixable by approval: congress.gov and giornata-mondiale.it (robots);
+  UNRIC Italia, DagjeWeg, dallyeok.com (client errors); the French school-calendar dataset (server error);
+  calendrier.api.gouv.fr (script-rendered); data.govt.nz (bot protection); the Bundestag PDF (gone).
+  Lief opening a page and pasting its text is the only way to read these.
+- New Zealand has no machine-readable public-holiday feed; MBIE has declined to make one.
+- Batches 3 and 4 above are not started; 12 no-URL rows belong to them.
 
 ## Schema watch (from the second pass; feeds phase 2)
 
@@ -64,6 +69,8 @@ Nothing found so far breaks the proposed fields; three additions are candidates:
 - date_status (confirmed, calculated, provisional): awarenessdays.com and HolidayDB both carry it.
 - span and rule: sources mix days, weeks, months and cross-month campaigns, and many dates are rules
   (nth weekday, Easter-relative, lunar or sighting-based). An entry needs start, end and a rule, not one date.
+- multi-jurisdiction: one observance with a different date rule per state or country (Arbor Day).
+- sundown start: Baha'i, Jewish and Islamic days begin the evening before; Islamic dates are estimates.
 - attribution: permissive official sources still set conditions (CC BY 3.0 AU, Irish PSI, canada.ca
   non-commercial terms), so the license field needs the required credit line beside it.
 Also: origin should be able to say "paid registration" (National Day Calendar, National Day Archives at
