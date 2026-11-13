@@ -70,8 +70,10 @@ assemble step is two string substitutions, template `/*SCRIPT*/` then script `/*
 `mockups/` (two files, private artifact https://claude.ai/artifact/VbCfHLKuNmJaVzEkpbHVQP, slug
 `e7865b3d-7e92-4505-bd93-41387f16de7c`) predates the ladder model and is history only.
 
-**0.4 after PTO-117, in Lief's order:** PTO-012, then PTO-095. PTO-097 (reminder rows as blocks) is in 0.4 but
-unplaced; Claude suggested doing it with the card work. Done in chat 17: 0.3 closed; PTO-044 (remote, MIT
+**Chat 19 starts here. 0.4 in Lief's order (set at the close of chat 18): PTO-097 first, then PTO-012, then PTO-095.**
+PTO-097 (Personal Reminder rows as blocks) has no settled design: read `decisions/PTO-097.md`, propose, and wait for
+Lief's word before building. The next publish label is v0.4.g. Chat 18 ran five publish rounds on one row; Lief reviews
+on the real page, so publish early and expect rounds. Done in chat 17: 0.3 closed; PTO-044 (remote, MIT
 `LICENSE`, `docs/rollover.md`); PTO-120 (v0.4.a, a page-code change in `EXTRA_DEF`). PTO-102 merged into
 PTO-117. PTO-113 and PTO-114 moved to 0.8. PTO-112 Rejected (current controls suffice).
 
