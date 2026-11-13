@@ -202,16 +202,14 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .pht { flex: 1 1 auto; }
 .sughead { font-family: var(--f-body); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--c-legal); margin: 12px 0 0; }
 .sughead + .sug { margin-top: -3px; }   /* the card sits up against its holiday title */
-/* PTO-117: the break card. Three bars, the break, three bars. The card is a group, not a button: the
-   centre takes the break and each bar is its own control. v0.4.b drew the steps as 10px dots, which
-   read as radio buttons and hid the fact that the whole column was the target. Since v0.4.c a step IS
-   its column: a bar the height of the card, filling outward from the centre like a level meter.
-   Filled = PTO taken; outlined in green = the break on offer; grey outline = a step not taken. */
-.sug { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: stretch; width: 100%; padding: 0 3px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); }
+/* PTO-117: the break card. Three steps, the break, three steps. The card is a group, not a button: the
+   centre takes the break and each step is its own control. Dots in v0.4.b, bars in v0.4.c, chevrons since
+   v0.4.d (below). Filled = PTO taken; outlined = the break on offer; grey = a step not taken. */
+.sug { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: stretch; width: 100%; padding: 0 3px; flex: 0 0 auto; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); }
 .sug:hover { border-color: var(--ink); }
-.sug.on { border-color: var(--streak); box-shadow: inset 3px 0 0 var(--streak);
-  background: color-mix(in srgb, var(--streak) 16%, var(--surface)); }   /* filled: the user chose this one */
-.sugc { display: flex; flex-direction: column; align-items: center; gap: 1px; min-width: 0; padding: 7px 2px; border: none; background: none; text-align: center; cursor: pointer; border-radius: 4px; }
+.sug.on { border-color: var(--streak); }
+.sug.on .sugc { background: color-mix(in srgb, var(--streak) 20%, var(--surface)); }   /* taken: the centre tints and joins the filled chevrons into one band */
+.sugc { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-width: 0; margin: 3px 0; padding: 4px 2px; border: none; background: none; text-align: center; cursor: pointer; border-radius: 0; }
 .sugc .ratio { font-family: var(--f-data); font-size: 13px; font-weight: 700; color: var(--streak); white-space: nowrap; }   /* PTO-098: the days-off figure leads the card */
 .sugc .when { font-size: 13px; font-weight: 600; white-space: nowrap; }
 .sugc .cost { font-size: 12px; color: var(--muted); }
@@ -219,25 +217,40 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .sug.on .cost, .sug.on .ratio { color: var(--ink); }
 .sug.pv .when, .sug.pv .cost { font-style: italic; }   /* a previewed step, not yet set */
 .pips { display: flex; align-items: stretch; }
-.pip { width: 20px; padding: 6px 3px; border: none; background: none; display: flex; align-items: stretch; justify-content: center; cursor: pointer; border-radius: 4px; }
-.pip::before { content: ""; box-sizing: border-box; flex: 1 1 auto; border-radius: 3px; border: 1.5px solid color-mix(in srgb, var(--muted) 50%, var(--line)); background: var(--bg); }
-.pip:hover::before { border-color: var(--ink); }
-.pip.offer::before { border-color: var(--streak); background: transparent; }
-.pip.lit::before { background: var(--streak); border-color: var(--streak); }
-.pip.pv::before { border-color: var(--streak); background: color-mix(in srgb, var(--streak) 40%, transparent); }
-.pip.dim:not(.lit)::before { opacity: .45; }   /* more than the balance covers; still a control (PTO-058) */
+/* v0.4.d (Lief, chat 18): the bars were thin and still asked for precision, so a step is now a CHEVRON
+   that fills its column and interlocks with its neighbours, pointing the way the break grows. The
+   innermost one is flat against the centre, so filled steps and a taken centre read as one band. The
+   shape is a clip-path on ::before; an outline (the break on offer) is ::after, the same shape inset. */
+.pips { --w: 24px; --n: 7px; --lap: 5px; }
+.pip { position: relative; width: var(--w); margin-left: calc(-1 * var(--lap)); padding: 0; border: none; background: none; cursor: pointer; }
+.pips .pip:first-child { margin-left: 0; }
+.pip::before, .pip::after { content: ""; position: absolute; inset: 3px 0;
+  clip-path: polygon(0 0, calc(100% - var(--n)) 0, 100% 50%, calc(100% - var(--n)) 100%, 0 100%, var(--n) 50%); }
+.pip[data-n="1"]::before, .pip[data-n="1"]::after { clip-path: polygon(0 0, calc(100% - var(--n)) 0, 100% 50%, calc(100% - var(--n)) 100%, 0 100%); }
+.pip[data-side="L"]::before, .pip[data-side="L"]::after { transform: scaleX(-1); }
+.pip::before { background: var(--off); }
+.pip::after { display: none; }
+.pip:hover::before { background: color-mix(in srgb, var(--muted) 45%, var(--off)); }
+.pip.offer::before { background: var(--streak); }
+.pip.offer::after { display: block; inset: 5px 3px 5px 2px; background: var(--surface); }
+.pip.lit::before, .pip.lit:hover::before { background: var(--streak); }
+.pip.pv::before, .pip.pv:hover::before { background: color-mix(in srgb, var(--streak) 50%, var(--surface)); }
+.pip.dim:not(.lit)::before { opacity: .5; }   /* more than the balance covers; still a control (PTO-058) */
 .pip.none { cursor: default; }
-.pip.none::before { flex: 0 0 2px; border: none; border-radius: 1px; background: var(--line); opacity: .6; }   /* no step exists here: the edge of the calendar */
-.sug.over .pip.offer::before { border-color: var(--warn); }
-.sug.on.over .pip.lit::before { background: var(--warn); border-color: var(--warn); }
-@media (pointer: coarse) { .pip { width: 26px; min-height: 52px; } }   /* touch beside a 320px pane: wider, but the dates must still fit */
-@media (max-width: 900px) { .pip { width: 32px; padding: 6px 5px; min-height: 52px; } }
+.pip.none::before, .pip.none:hover::before { background: var(--off); opacity: .3; }   /* no step exists here: the edge of the calendar */
+.sug.over .pip.offer::before { background: var(--warn); }
+.sug.on.over .pip.lit::before { background: var(--warn); }
+@media (pointer: coarse) { .pips { --w: 28px; } .pip { min-height: 52px; } }   /* touch beside a 320px pane: wider, but the dates must still fit */
+@media (max-width: 900px) { .pips { --w: 36px; --n: 9px; } .pip { min-height: 52px; } }
+/* One caption for the whole panel, over the two strips: both sides add, and they add together. */
+.sugcap { display: flex; justify-content: space-between; gap: 8px; margin: 8px 4px 0 0; padding: 0 4px; font-size: 11px; font-weight: 600; color: var(--muted); scrollbar-gutter: stable; }
+.sugcap + .sugs { margin-top: 4px; }
 /* Over budget: the same filled language as a chosen card, in the warning colour rather than green.
    Fill still means "the user chose this"; the colour says the balance will not cover it. */
 .sug.over:not(.on) { border-color: color-mix(in srgb, var(--warn) 55%, transparent); }
 .sug.over:not(.on) .ratio { color: var(--warn); }
-.sug.on.over { border-color: var(--warn); box-shadow: inset 3px 0 0 var(--warn);
-  background: color-mix(in srgb, var(--warn) 16%, var(--surface)); }
+.sug.on.over { border-color: var(--warn); }
+.sug.on.over .sugc { background: color-mix(in srgb, var(--warn) 18%, var(--surface)); }
 .sug.on.over .ratio { color: var(--warn); }
 
 /* category tree: checkbox rows at every level */
@@ -544,6 +557,7 @@ textarea.copytext { width: 100%; min-height: 110px; margin-top: 6px; font-family
 
       <details class="panel" id="p-sug">
         <summary><h2 class="ph"><span class="pht"><span id="h-sug">PTO Maxxer</span><small id="sug-count"></small></span></h2></summary>
+        <p class="sugcap"><span>‹ add days before</span><span>add days after ›</span></p>
         <div class="sugs" id="sugs"></div>
       </details>
 
