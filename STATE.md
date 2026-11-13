@@ -8,10 +8,11 @@ Rows, statuses and the current version are **not** restated here: run `python3 t
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.4.e**, version id `1794543777-7738`, sha256 `ab94553c...8304ec56`, tagged `v0.4.e`.
-  The next publish label is **v0.4.f**. Earlier cards: `v0.4.d` (`1794541667-9997`, first chevrons), `v0.4.c`
-  (`1794540188-cecd`, bars), `v0.4.b` (`1794533563-371e`, dots); `v0.4.a` (`1794494934-f6c9`, the last page with the
-  named-move cards) is the fallback tag. (v0.3.p was `1794491239-0cf7`, v0.3.o `1794459748-19d0`.)
+- Live version: **v0.4.f**, version id `1794544468-a314`, sha256 `be79894e...06d4c643`, tagged `v0.4.f`.
+  The next publish label is **v0.4.g**. Earlier cards: `v0.4.e` (`1794543777-7738`, approved by Lief), `v0.4.d`
+  (`1794541667-9997`), `v0.4.c` (`1794540188-cecd`, bars), `v0.4.b` (`1794533563-371e`, dots); `v0.4.a`
+  (`1794494934-f6c9`, the last page with the named-move cards) is the fallback tag.
+  (v0.3.p was `1794491239-0cf7`, v0.3.o `1794459748-19d0`.)
 - v0.3.l is tagged on the import commit; the artifact reported the same sha256 as the saved file.
 - How to publish to the artifact: `docs/publishing.md` (the publish-the-file route, new in chat 15).
 
@@ -50,23 +51,21 @@ Data items that were pinned in chats but never added to the tables are still to 
 
 ## Next steps
 
-**PTO-117 is built and published as v0.4.e (chat 18). It is In progress, waiting on Lief's review of the real page.**
+**PTO-117 is built and published as v0.4.f (chat 18). It is In progress, waiting on Lief's word on v0.4.f.**
 The ladder engine (`ladderFor`, `breakAt` between the ENGINE markers, fixtures rewritten) reproduced every hand-worked
-acceptance date. The card took four rounds with Lief in chat 18: dots (v0.4.b); bars, FILL MEANS TAKEN, a tap takes
-(v0.4.c); interlocking chevrons joined to a tinted centre, no year on the date line (v0.4.d); and v0.4.e: the click
-area is the chevron's own shape, chevrons 30px wide and taller, the left panel's default width 356px (was 320), a
-hover state and a 2px gap for the centre, no italics, and the panel caption removed again. The only card state is
-`SUGPICK`. Every entry is in `decisions/PTO-117.md`; the last one holds Lief's rulings.
-SETTLED by Lief in chat 18: the third rung on Sat/Sun; no card for an ordinary PTO day; keyboard focus previews; old
-engine picks dropped from the card with their days kept; the Christmas / New Year's duplicate; defaults 1, 3 and 5.
-STILL OPEN:
-1. Over-balance steps are dimmed but still work (PTO-058). Lief asked for more detail; Claude gave it in chat with
-   v0.4.e and no ruling has come back.
-2. Default 7. Lief ruled 'A scenario should save step positions'. Claude's reading: it already does, because a step
-   position exists only on a taken break and that is saved as its PTO days. If he means that a card with nothing
-   taken should remember a position, that is new behaviour and needs a description from him.
-3. His standing concern: whether it is evident that both sides can be used together. The caption did not help.
-When he confirms, set PTO-117 Done. If he asks for changes, the next label is v0.4.f.
+acceptance date. The card took five rounds with Lief in chat 18 (dots, bars, chevrons, chevrons clickable by shape,
+then colours); every round is an entry in `decisions/PTO-117.md`. As it stands: one card per anchor; three interlocking
+30px chevrons a side, clickable by their shape; FILL MEANS TAKEN; a tap takes; the outermost filled chevron steps down
+and stepping below the first paid step gives the break back; the centre takes or gives back; centre and chevrons share
+one colour language (half tint on hover, solid when taken); nothing is drawn as set on an untaken card; no year on the
+date line; left panel default width 356px. The only card state is `SUGPICK`.
+SETTLED by Lief in chat 18: v0.4.e as a whole ('All changes approved'); the third rung on Sat/Sun; over-balance steps
+(nothing stops you); no card for an ordinary PTO day; keyboard focus previews; old engine picks dropped from the card
+with their days kept; the Christmas / New Year's duplicate; defaults 1, 3, 5 and 7 (7 on Claude's reading that the
+saved PTO days are the step positions).
+ONE THING HE HAS NOT SEEN RULED: in v0.4.f, on an untaken card, a tap on a chevron takes the break up to that chevron
+and nothing on the other side (the outlined offer it used to add to is gone). Reported to him with v0.4.f.
+When he confirms v0.4.f, set PTO-117 Done. If he asks for changes, the next label is v0.4.g.
 The page test used in chat 18 (playwright, cloud workspace, the staged `out/pto-planner.html`) was not kept; the
 assemble step is two string substitutions, template `/*SCRIPT*/` then script `/*DATA*/`, and reproduces the live sha256.
 `mockups/` (two files, private artifact https://claude.ai/artifact/VbCfHLKuNmJaVzEkpbHVQP, slug
