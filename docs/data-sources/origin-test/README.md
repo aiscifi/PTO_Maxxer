@@ -23,7 +23,7 @@ Files: `sample.tsv` (the draw), `results.tsv` (one row per name), `wellcat.txt` 
 - Rights claimed or paid registration: 14 of 150 (9%). Wellcat 5, paid registry 6 (National Day Calendar where
   named), one registry-originated day, one individual copyright claim (Pay a Compliment Day), one trademark
   with licensing fees (Make the First Move Day). At 150 names the true share is likely between 5% and 15%.
-- Best evidence: primary 40, Wikipedia or independent reference 32, aggregator pages only 43, none 24, unread 11.
+- Best evidence: primary 40, Wikipedia or independent reference 32, aggregator pages only 42, none 25, unread 11.
   So about half the names have no attestation better than an aggregator.
 - Wellcat screen: 76 of its 85 days are in the list, 66 by exact name, 10 under a variant.
 - Several unknowns look like aggregator filler, relabels or garbled copies of real days; see the notes column.
