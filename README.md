@@ -88,6 +88,12 @@ Set up once by double-clicking `tools\mirror\mirror.cmd`; `mirror.cmd remove` de
 4. `python3 tools/pto orient`, then `STATE.md`. Read a `decisions/` file only for the row under discussion.
 If step 1 or 2 is refused, stop and tell Lief; do not fall back to the project docs or to his disk.
 
+**No step waits on Lief.** He may start a session and leave. Never ask a question at open or in the
+middle of a task, and never request a permission the procedure does not need: take the most reversible
+default, carry on, and list the assumptions in the closing message and in `STATE.md`. A design ruling
+is still his: when a row needs one, write the question into `STATE.md`, publish what can be shown, and
+move to the next row in his order. If nothing can proceed without him, close the session cleanly and say so.
+
 **Work.** New row: `pto new`. Decision or reversal: `pto log`. Status or version: `pto set`.
 Commit each finished piece as it lands, and **push after every commit**: `git push origin main`.
 
