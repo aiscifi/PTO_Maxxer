@@ -1,11 +1,10 @@
 {
-  "_about": "Settled card sets for the suggestion engine. Source of every figure: decisions/PTO-110.md, the v0.3.l entry (chat 13); Wed/Sun MLK and the Wed/Sat total changed by PTO-115 (chat 16); rewritten by PTO-116 and PTO-118 (chat 16): no connects-nothing cards, no stranding, two fortnight cards, a PTO day is a day off; PTO-119 added This week and next. A card set is the days-off figure of each card in page order. Change a figure here only in a commit that cites the row whose decision changed it.",
+  "_about": "Settled ladders for the suggestion engine (PTO-117, the additive two-sided ladder). Rewritten in chat 18 from the acceptance cases in decisions/PTO-117.md, the entry 'SPECIFICATION for chat 18'; the card sets of PTO-110, PTO-115, PTO-116 and PTO-119 that stood here before are void. core is first day-last day of the anchor's block after no-stranding; left lists the first day of each left rung and right the last day of each right rung, nearest first; rest is the break the card shows untouched; breaks are combinations of a left level l and a right level r (0 is the core's own edge). A case with 'source: specification' was worked out by hand by Lief and Claude in chat 17. A case with 'source: engine' was produced by the code in chat 18 and is held only so a later change is noticed. Change a figure here only in a commit that cites the row whose decision changed it.",
+  "_third_rung": "The specification lists two rungs a side for the two Sat/Sun cases and three for the two Wed/Sun cases. Its rule (up to three steps a side) gives Sat/Sun a third rung where the calendar allows one: MLK right 02/07, Veterans Day left 10/23 and right 12/05. Those three dates are from the engine, not from the hand-worked list, and are reported to Lief at v0.4.b.",
   "calendar": {
     "year": 2027,
     "leadIn": -1,
     "leadOut": 6,
-    "maxGap": 7,
-    "maxSpan": 16,
     "holidays": {
       "New Year's Day": "01/01", "Martin Luther King Jr. Day": "01/18", "Washington's Birthday": "02/15",
       "Memorial Day": "05/31", "Juneteenth (observed)": "06/18", "Independence Day (observed)": "07/05",
@@ -14,24 +13,45 @@
     }
   },
   "cases": [
-    { "name": "Sat/Sun MLK",      "off": ["Sat", "Sun"], "holiday": "01/18", "cards": [9, 10, 16],
-      "pto": { "16": ["01/11", "01/12", "01/13", "01/14", "01/15", "01/19", "01/20", "01/21", "01/22"] } },
-    { "name": "Wed/Sun MLK",      "off": ["Wed", "Sun"], "holiday": "01/18", "cards": [4, 8, 8, 12, 15, 15, 15],
-      "pto": { "15": ["01/19", "01/21", "01/22", "01/23", "01/25", "01/26", "01/28", "01/29", "01/30"] } },
-    { "name": "Sat/Sun New Year", "off": ["Sat", "Sun"], "holiday": "01/01", "cards": [10] },
-    { "name": "Wed/Sat New Year", "off": ["Wed", "Sat"], "holiday": "01/01", "cards": [6, 9, 13] },
-    { "name": "Sat/Sun 06/11",    "off": ["Sat", "Sun"], "reminder": "06/11", "cards": [3, 9, 10, 16] },
-    { "name": "Wed/Sun 06/11",    "off": ["Wed", "Sun"], "reminder": "06/11", "cards": [5, 12, 15, 15] },
-    { "name": "Wed/Sun Veterans Day", "off": ["Wed", "Sun"], "holiday": "11/11", "cards": [5, 5, 8, 12, 15, 15] },
-    { "name": "Sat/Sun 08/10",    "off": ["Sat", "Sun"], "reminder": "08/10", "cards": [4, 9, 11, 16, 16],
-      "pto": { "4": ["08/09", "08/10"] } },
-    { "name": "Wed/Sun 08/17",    "off": ["Wed", "Sun"], "reminder": "08/17", "cards": [4, 8, 11, 15, 15, 15],
-      "pto": { "15": ["08/16", "08/17", "08/19", "08/20", "08/21", "08/23", "08/24", "08/26", "08/27", "08/28"] } },
-    { "name": "Wed/Sun 05/12",    "off": ["Wed", "Sun"], "reminder": "05/12", "cards": [4, 5, 8, 11, 15, 15, 15],
-      "pto": { "15": ["05/10", "05/11", "05/13", "05/14", "05/15", "05/17", "05/18", "05/20", "05/21", "05/22"] } }
+    { "name": "Sat/Sun MLK", "source": "specification", "off": ["Sat", "Sun"], "holiday": "01/18",
+      "core": "01/16-01/18", "left": ["01/09", "01/01"], "right": ["01/24", "01/31", "02/07"],
+      "rest": { "l": 0, "r": 1, "span": "01/16-01/24", "total": 9, "pto": 4 },
+      "breaks": [ { "l": 1, "r": 0, "span": "01/09-01/18" }, { "l": 2, "r": 0, "span": "01/01-01/18" },
+                  { "l": 0, "r": 2, "span": "01/16-01/31" }, { "l": 1, "r": 1, "span": "01/09-01/24" } ] },
+    { "name": "Wed/Sun MLK", "source": "specification", "off": ["Wed", "Sun"], "holiday": "01/18",
+      "core": "01/17-01/20", "corePto": ["01/19"], "left": ["01/13", "01/10", "01/06"], "right": ["01/24", "01/27", "01/31"],
+      "rest": { "l": 0, "r": 0, "span": "01/17-01/20", "total": 4, "pto": 1 },
+      "breaks": [ { "l": 1, "r": 0, "span": "01/13-01/20" }, { "l": 2, "r": 0, "span": "01/10-01/20" }, { "l": 3, "r": 0, "span": "01/06-01/20" },
+                  { "l": 0, "r": 1, "span": "01/17-01/24" }, { "l": 0, "r": 2, "span": "01/17-01/27" }, { "l": 0, "r": 3, "span": "01/17-01/31" },
+                  { "l": 1, "r": 1, "span": "01/13-01/24" }, { "l": 1, "r": 2, "span": "01/13-01/27" } ] },
+    { "name": "Wed/Sun Veterans Day", "source": "specification", "off": ["Wed", "Sun"], "holiday": "11/11",
+      "core": "11/10-11/11", "left": ["11/07", "11/03", "10/31"], "right": ["11/14", "11/17", "11/21"],
+      "rest": { "l": 0, "r": 1, "span": "11/10-11/14", "total": 5, "pto": 2 },
+      "breaks": [ { "l": 1, "r": 0, "span": "11/07-11/11", "pto": 2 }, { "l": 2, "r": 0, "span": "11/03-11/11" },
+                  { "l": 1, "r": 1, "span": "11/07-11/14" }, { "l": 3, "r": 1, "span": "10/31-11/14" },
+                  { "l": 0, "r": 2, "span": "11/10-11/17" }, { "l": 0, "r": 3, "span": "11/10-11/21" },
+                  { "l": 0, "r": 4, "span": "no such step" } ] },
+    { "name": "Sat/Sun Veterans Day", "source": "specification", "off": ["Sat", "Sun"], "holiday": "11/11",
+      "core": "11/11-11/14", "corePto": ["11/12"], "left": ["11/06", "10/30", "10/23"], "right": ["11/21", "11/28", "12/05"],
+      "rest": { "l": 0, "r": 0, "span": "11/11-11/14", "total": 4, "pto": 1 },
+      "breaks": [ { "l": 1, "r": 0, "span": "11/06-11/14" }, { "l": 2, "r": 0, "span": "10/30-11/14" },
+                  { "l": 0, "r": 1, "span": "11/11-11/21" }, { "l": 0, "r": 2, "span": "11/11-11/28" }, { "l": 1, "r": 1, "span": "11/06-11/21" } ] },
+    { "name": "Sat/Sun New Year", "source": "engine", "off": ["Sat", "Sun"], "holiday": "01/01",
+      "core": "01/01-01/03", "left": [], "right": ["01/10", "01/18", "01/24"],
+      "rest": { "l": 0, "r": 1, "span": "01/01-01/10", "total": 10, "pto": 5 } },
+    { "name": "Sat/Sun Christmas", "source": "engine", "off": ["Sat", "Sun"], "holiday": "12/24",
+      "core": "12/24-12/26", "left": ["12/18", "12/11", "12/04"], "right": ["01/02"],
+      "rest": { "l": 1, "r": 0, "span": "12/18-12/26", "total": 9, "pto": 4 } },
+    { "name": "Sat/Sun 08/10 taken as PTO", "source": "engine", "off": ["Sat", "Sun"], "reminder": "08/10",
+      "core": "08/07-08/10", "corePto": ["08/09", "08/10"], "left": ["07/31", "07/24", "07/17"], "right": ["08/15", "08/22", "08/29"],
+      "rest": { "l": 0, "r": 0, "span": "08/07-08/10", "total": 4, "pto": 2 } },
+    { "name": "Wed/Sun 08/17 taken as PTO", "source": "engine", "off": ["Wed", "Sun"], "reminder": "08/17",
+      "core": "08/15-08/18", "corePto": ["08/16", "08/17"], "left": ["08/11", "08/08", "08/04"], "right": ["08/22", "08/25", "08/29"],
+      "rest": { "l": 0, "r": 0, "span": "08/15-08/18", "total": 4, "pto": 2 } }
   ],
-  "totals": [
-    { "name": "Sat/Sun, all Federal holidays", "off": ["Sat", "Sun"], "groups": 11, "cards": 33 },
-    { "name": "Wed/Sat, all Federal holidays", "off": ["Wed", "Sat"], "groups": 11, "cards": 59 }
+  "rules": [
+    { "name": "Sat/Sun, all Federal holidays", "off": ["Sat", "Sun"], "groups": 11 },
+    { "name": "Wed/Sun, all Federal holidays", "off": ["Wed", "Sun"], "groups": 11 },
+    { "name": "Wed/Sat, all Federal holidays", "off": ["Wed", "Sat"], "groups": 11 }
   ]
 }
