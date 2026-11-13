@@ -1,8 +1,11 @@
-// PTO-111: engine regression test. Usage: node engine.js <script.js> <fixtures.json>
+// PTO-111, rewritten for PTO-117: engine regression test. Usage: node engine.js <script.js> <fixtures.json>
 // Slices the suggestion engine out of the page script between its two markers, runs it over a
-// hand-built calendar (no page, no data block) and compares the cards with the settled sets.
-// The anchors are built the way computeSugs() builds them: a holiday is a FREE anchor on its
-// off-block; a reminder on a workday is a WORKDAY anchor whose core runs to the next day off.
+// hand-built calendar (no page, no data block) and compares each anchor's LADDER with the settled
+// one: the core, the rungs each side, the break at rest, and named combinations of the two sides.
+// The anchors are built the way computeSugs() builds them: a holiday, or a reminder on a day off,
+// is a FREE anchor on its off-block; a reminder taken as PTO on a workday anchors on that day.
+// It then checks, for every Federal holiday on every schedule in the fixtures, the rules that hold
+// for any ladder: the sides add, nothing is removed, and no break strands a lone workday.
 "use strict";
 const fs = require("fs");
 const [scriptPath, fixPath] = process.argv.slice(2);
@@ -25,7 +28,7 @@ const HOL = Object.values(C.holidays).map(idx).sort((x, y) => x - y);
 
 function world(off) {
   const offDow = off.map(d => DOW.indexOf(d)), H = new Set(HOL);
-  const MINI = C.leadIn, MAXI = NDAYS + C.leadOut - 1, S = { maxGap: C.maxGap, maxSpan: C.maxSpan };
+  const MINI = C.leadIn, MAXI = NDAYS + C.leadOut - 1;
   const dowOf = i => new Date(D0 + i * DAY).getUTCDay();
   const regOff = i => offDow.includes(dowOf(i)) || H.has(i);
   const inRange = i => i >= 0 && i < NDAYS, isPast = () => false;
@@ -33,48 +36,65 @@ function world(off) {
   const range = (x, y) => Array.from({ length: y - x + 1 }, (_, k) => x + k);
   const runAround = (i, f) => { let p = i, q = i; while (p - 1 >= MINI && f(p - 1)) p--; while (q + 1 <= MAXI && f(q + 1)) q++; return [p, q]; };
   // eval in a function scope does not leak const, so the engine returns what the test needs
-  const E = new Function("isWork", "regOff", "inRange", "isPast", "runAround", "range", "MINI", "MAXI", "NDAYS", "S",
-    engine + "\nreturn { movesFor, runFwd };")(isWork, regOff, inRange, isPast, runAround, range, MINI, MAXI, NDAYS, S);
-  // PTO-115: `hol` says the anchor touches a holiday, as computeSugs() sets it.
-  const holAt = k => { if (!regOff(k)) return false; const [lo, hi] = runAround(k, regOff); for (let d = lo; d <= hi; d++) if (H.has(d)) return true; return false; };
-  // PTO-119: the week boundary, as computeSugs() sets it: the first weekly day off counting from Sunday.
-  const wk = Math.min(...offDow), wkStart = i => { let k = i; while (dowOf(k) !== wk) k--; return k; };
-  const holiday = i => { const [lo, hi] = runAround(i, regOff); return { lo, list: E.movesFor({ block: [lo, hi], core: [], keep: null, hol: true, wkStart: wkStart(lo) }) }; };
-  const reminder = i => {
-    if (!isWork(i)) { const [lo, hi] = runAround(i, regOff); return E.movesFor({ block: [lo, hi], core: [], keep: null, hol: holAt(i), wkStart: wkStart(lo) }); }
-    return E.movesFor({ block: null, core: [i], keep: i, hol: holAt(i - 1) || holAt(E.runFwd(i) + 1), wkStart: wkStart(i) });
-  };
-  return { holiday, reminder };
+  const E = new Function("isWork", "regOff", "inRange", "isPast", "runAround", "range", "MINI", "MAXI", "NDAYS",
+    engine + "\nreturn { ladderFor, breakAt };")(isWork, regOff, inRange, isPast, runAround, range, MINI, MAXI, NDAYS);
+  const free = i => E.ladderFor({ block: runAround(i, regOff), keep: null });
+  const holiday = free, reminder = i => isWork(i) ? E.ladderFor({ block: null, keep: i }) : free(i);
+  return { holiday, reminder, breakAt: E.breakAt, isWork };
 }
 
 const fails = [];
 let n = 0;
-const show = list => list.map(s => `${s.total} days off for ${s.days.length} PTO (${s.move}, ${md(s.start)}-${md(s.end)})`).join("\n        ");
+const span = x => `${md(x.start)}-${md(x.end)}`;
+const same = (name, what, got, want) => { if (String(got) !== String(want)) fails.push(`${name}: ${what} is settled as ${want}; the engine gives ${got}`); };
 for (const c of FX.cases) {
   n++;
-  let list;
-  try { const W = world(c.off); list = c.holiday ? W.holiday(idx(c.holiday)).list : W.reminder(idx(c.reminder)); }
-  catch (e) { fails.push(`${c.name}: the engine threw: ${e.message}`); continue; }
-  const got = list.map(s => s.total);
-  if (got.join(" / ") !== c.cards.join(" / ")) {
-    fails.push(`${c.name}: settled ${c.cards.join(" / ")}, engine gives ${got.join(" / ") || "no cards"}\n        ${show(list)}`);
-    continue;
-  }
-  for (const [total, want] of Object.entries(c.pto || {})) {
-    const card = list.find(s => s.total === Number(total)), have = card.days.map(md);
-    if (have.join(",") !== want.join(",")) fails.push(`${c.name}: the ${total}-day card should take ${want.join(", ")}; engine takes ${have.join(", ")}`);
-  }
+  try {
+    const W = world(c.off), lad = c.holiday ? W.holiday(idx(c.holiday)) : W.reminder(idx(c.reminder));
+    same(c.name, "the core", `${md(lad.core.lo)}-${md(lad.core.hi)}`, c.core);
+    same(c.name, "the core's PTO days", lad.core.days.map(md).join(",") || "none", (c.corePto || []).join(",") || "none");
+    same(c.name, "the left rungs (first day)", lad.L.map(x => md(x.edge)).join(",") || "none", c.left.join(",") || "none");
+    same(c.name, "the right rungs (last day)", lad.R.map(x => md(x.edge)).join(",") || "none", c.right.join(",") || "none");
+    const at = (l, r) => (l <= lad.L.length && r <= lad.R.length) ? W.breakAt(lad, l, r) : null;
+    const line = x => x ? `${span(x)}, ${x.total} days off, ${x.days.length} PTO` : "no such step";
+    if (!lad.rest) fails.push(`${c.name}: the engine gives no break at rest`);
+    else { same(c.name, "the level at rest", `L${lad.rest[0]} R${lad.rest[1]}`, `L${c.rest.l} R${c.rest.r}`);
+      same(c.name, "the break at rest", line(at(...lad.rest)), `${c.rest.span}, ${c.rest.total} days off, ${c.rest.pto} PTO`); }
+    for (const k of c.breaks || []) { const x = at(k.l, k.r);
+      same(c.name, `L${k.l} R${k.r}`, x ? span(x) : "no such step", k.span);
+      if (x && k.total != null) same(c.name, `L${k.l} R${k.r} days off`, x.total, k.total);
+      if (x && k.pto != null) same(c.name, `L${k.l} R${k.r} PTO`, x.days.length, k.pto); }
+  } catch (e) { fails.push(`${c.name}: the engine threw: ${e.message}`); }
 }
-for (const t of FX.totals) {
+// The rules every ladder obeys, over every Federal holiday on each schedule.
+for (const t of FX.rules) {
   n++;
   try {
-    const W = world(t.off), seen = new Set(); let groups = 0, cards = 0;
-    for (const h of HOL) { const g = W.holiday(h); if (seen.has(g.lo)) continue; seen.add(g.lo); if (g.list.length) { groups++; cards += g.list.length; } }
-    if (groups !== t.groups || cards !== t.cards) fails.push(`${t.name}: settled ${t.groups} groups / ${t.cards} cards, engine gives ${groups} / ${cards}`);
+    const W = world(t.off), seen = new Set(); let groups = 0;
+    for (const h of HOL) {
+      const lad = W.holiday(h); if (seen.has(lad.core.lo)) continue; seen.add(lad.core.lo);
+      const who = `${t.name}, ${md(h)}`;
+      if (lad.rest) groups++;
+      if (lad.L.length > 3 || lad.R.length > 3) fails.push(`${who}: more than three steps on a side`);
+      if (lad.rest && !W.breakAt(lad, ...lad.rest).days.length) fails.push(`${who}: the break at rest costs no PTO`);
+      for (let l = 0; l <= lad.L.length; l++) for (let r = 0; r <= lad.R.length; r++) {
+        const x = W.breakAt(lad, l, r), tag = `${who} L${l} R${r} (${span(x)})`;
+        if (x.start !== W.breakAt(lad, l, 0).start || x.end !== W.breakAt(lad, 0, r).end) fails.push(`${tag}: the sides do not add`);
+        if (l && x.start >= W.breakAt(lad, l - 1, r).start) fails.push(`${tag}: a left step did not move the first day back`);
+        if (r && x.end <= W.breakAt(lad, l, r - 1).end) fails.push(`${tag}: a right step did not move the last day forward`);
+        if (!x.days.every(W.isWork)) fails.push(`${tag}: a PTO day falls on a day off`);
+        let w = 0; for (let k = x.start; k <= x.end; k++) if (W.isWork(k)) w++;
+        if (w !== x.days.length) fails.push(`${tag}: ${w} workdays inside the break but ${x.days.length} PTO days`);
+        if (W.isWork(x.start - 1) && !W.isWork(x.start - 2)) fails.push(`${tag}: strands ${md(x.start - 1)}`);
+        if (W.isWork(x.end + 1) && !W.isWork(x.end + 2)) fails.push(`${tag}: strands ${md(x.end + 1)}`);
+        if (W.isWork(x.end)) fails.push(`${tag}: ends on a workday`);
+      }
+    }
+    if (groups !== t.groups) fails.push(`${t.name}: settled ${t.groups} anchors with a card, the engine gives ${groups}`);
   } catch (e) { fails.push(`${t.name}: the engine threw: ${e.message}`); }
 }
 if (fails.length) {
-  console.error(`engine test: ${fails.length} of ${n} settled cases changed`);
+  console.error(`engine test: ${fails.length} difference(s) in ${n} settled cases`);
   for (const f of fails) console.error("  - " + f);
   process.exit(1);
 }
