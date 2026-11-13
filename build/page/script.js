@@ -594,6 +594,7 @@ function sugCard(G, B, lv) {
     const need = b.days.filter(k => !PTO.has(k)).length;
     const freed = on ? shown.days.filter(k => k !== shown.keep && !b.days.includes(k) && yearOf(k) === sy).length : 0;
     return { need, left, sy, over: on && shown.key === b.key ? left < 0 : need > left + freed }; };
+  const noYear = i => short(i).replace(/,? \d{4}$/, "");   // v0.4.d: the card sits under its year heading, and the year ran into the steps
   const say = b => `${short(b.start)} – ${short(b.end)}, ${plural(b.total, "day")} off, ${plural(b.days.length, "PTO day")}`;
   const mid = document.createElement("button"); mid.type = "button"; mid.className = "sugc";
   // The three lines are made once and only their text changes: replacing them while a press is in
@@ -616,7 +617,7 @@ function sugCard(G, B, lv) {
   function paint(pv) {
     const b = pv ? breakAt(lad, ...withSide(pv.side, pv.n)) : shown, c = cost(b);
     card.className = "sug" + (on ? " on" : "") + (c.over ? " over" : "") + (pv && b.key !== shown.key ? " pv" : "");
-    tTotal.textContent = `${plural(b.total, "day")} off`; tWhen.textContent = `${short(b.start)} – ${short(b.end)}`; tCost.textContent = plural(b.days.length, "PTO day");
+    tTotal.textContent = `${plural(b.total, "day")} off`; tWhen.textContent = `${noYear(b.start)} – ${noYear(b.end)}`; tCost.textContent = plural(b.days.length, "PTO day");
     mid.setAttribute("aria-pressed", on);
     mid.title = c.over ? (on ? `${plural(-c.left, "PTO day")} over your ${c.sy} balance` : `Uses ${plural(c.need, "PTO day")}; ${plural(Math.max(0, c.left), "day")} left in ${c.sy}`)
                        : (on ? "Give this break back" : "Take this break");
