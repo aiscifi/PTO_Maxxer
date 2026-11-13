@@ -575,8 +575,8 @@ function renderSugs() {
 // v0.4.b drew the steps as dots. Lief, chat 18: dots read as radio buttons, drew the pointer to
 // the dot rather than its column, and setting one did not take the PTO. Since v0.4.c a step is a
 // BAR the full height of the card, filling outward from the centre like a level meter, and:
-//   FILL MEANS TAKEN. A filled bar is PTO on the calendar. With nothing taken, the break on offer
-//     (the first paid step) is drawn as an outline.
+//   FILL MEANS TAKEN. A filled step is PTO on the calendar. With nothing taken, nothing is filled
+//     (v0.4.c-e outlined the break on offer; removed in v0.4.f).
 //   A TAP TAKES. Tapping a bar takes the break at that level, with the other side as it stands;
 //     while a break is taken, tapping another bar changes it. Tapping the outermost filled bar
 //     steps that side down one, and stepping below the first paid step gives the break back.
@@ -588,7 +588,11 @@ function sugCard(G, B, lv) {
   const of = G.key, lad = G.lad;
   const card = document.createElement("div"); card.setAttribute("role", "group"); card.setAttribute("aria-label", G.label);
   const on = SUGPICK.has(of), shown = breakAt(lad, ...lv);
-  const withSide = (side, n) => side === "L" ? [n, lv[1]] : [lv[0], n];
+  // v0.4.f: with nothing taken no chevron is drawn as set (the outlined "offer" of v0.4.c-e read as a
+  // bug), so the chevrons count from the core: a tap lights the chevrons up to the one tapped, and
+  // nothing on the other side. The centre still shows, and takes, the break at rest.
+  const base = on ? lv : [0, 0];
+  const withSide = (side, n) => side === "L" ? [n, base[1]] : [base[0], n];
   // What the year's balance makes of a break, crediting the days a taken break would hand back.
   const cost = b => { const sy = yearOf(b.days[0]), left = B[sy]?.left ?? 0;
     const need = b.days.filter(k => !PTO.has(k)).length;
@@ -612,7 +616,7 @@ function sugCard(G, B, lv) {
     return g; };
   // The level a tap on this bar leads to. Nothing taken: that bar's level. Taken: the same, except
   // that the outermost filled bar steps its side down one. A result with no PTO days is "give back".
-  const aim = (side, n) => { const at = side === "L" ? lv[0] : lv[1]; return withSide(side, on && n === at ? n - 1 : n); };
+  const aim = (side, n) => { const at = side === "L" ? base[0] : base[1]; return withSide(side, on && n === at ? n - 1 : n); };
   const drop = () => shown.days.forEach(k => { if (k !== shown.keep) PTO.delete(k); });   // a reminder's own day anchors its group and stays; keep is null on a holiday group
   function paint(pv) {
     const b = pv ? breakAt(lad, ...withSide(pv.side, pv.n)) : shown, c = cost(b);
@@ -622,8 +626,8 @@ function sugCard(G, B, lv) {
     mid.title = c.over ? (on ? `${plural(-c.left, "PTO day")} over your ${c.sy} balance` : `Uses ${plural(c.need, "PTO day")}; ${plural(Math.max(0, c.left), "day")} left in ${c.sy}`)
                        : (on ? "Give this break back" : "Take this break");
     for (const { p, side, n } of pips) {
-      const at = side === "L" ? lv[0] : lv[1], x = breakAt(lad, ...withSide(side, n)), cx = cost(x), t = breakAt(lad, ...aim(side, n));
-      p.className = "pip" + (n <= at ? (on ? " lit" : " offer") : "") + (pv && pv.side === side && n <= pv.n && n > at ? " pv" : "") + (cx.over ? " dim" : "");
+      const at = side === "L" ? base[0] : base[1], x = breakAt(lad, ...withSide(side, n)), cx = cost(x), t = breakAt(lad, ...aim(side, n));
+      p.className = "pip" + (n <= at ? " lit" : "") + (pv && pv.side === side && n <= pv.n && n > at ? " pv" : "") + (cx.over ? " dim" : "");
       p.setAttribute("aria-pressed", on && n <= at);
       p.setAttribute("aria-label", `${plural(n, "step")} ${side === "L" ? "before" : "after"}: ${say(x)}`);
       p.title = !on ? `Take ${say(x)}` + (cx.over ? `. More than the ${plural(Math.max(0, cx.left), "PTO day")} left in ${cx.sy}` : "")

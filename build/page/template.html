@@ -208,16 +208,19 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .sug { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: stretch; width: 100%; padding: 0 3px; flex: 0 0 auto; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); }
 .sug:hover { border-color: var(--ink); }
 .sug.on { border-color: var(--streak); }
-.sug.on .sugc { background: color-mix(in srgb, var(--streak) 20%, var(--surface)); }   /* taken: the centre tints and joins the filled chevrons into one band */
+/* v0.4.f (Lief): the centre speaks the chevrons' colours. Hover = the half tint a hovered chevron shows;
+   taken = the same solid colour as the filled chevrons, so one or more steps and the centre are one colour. */
+.sug.on .sugc { background: var(--streak); color: var(--pto-ink); }
 .sugc { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-width: 0; min-height: 82px; margin: 3px 2px; padding: 4px 2px; border: none; background: none; text-align: center; cursor: pointer; border-radius: 3px; }   /* the 2px either side keeps the centre a distinct control (v0.4.e) */
-.sugc:hover { background: var(--off); }   /* v0.4.e: the centre answers the pointer as a chevron does */
-.sug.on .sugc:hover { background: color-mix(in srgb, var(--streak) 34%, var(--surface)); }
-.sug.on.over .sugc:hover { background: color-mix(in srgb, var(--warn) 30%, var(--surface)); }
+.sugc:hover { background: color-mix(in srgb, var(--streak) 50%, var(--surface)); }   /* v0.4.e: the centre answers the pointer as a chevron does */
+.sugc:hover .ratio, .sugc:hover .cost { color: var(--ink); }
+.sug.on .sugc:hover { background: color-mix(in srgb, var(--streak) 78%, var(--ink)); }
+.sug.on.over .sugc:hover { background: color-mix(in srgb, var(--warn) 78%, var(--ink)); }
 .sugc .ratio { font-family: var(--f-data); font-size: 13px; font-weight: 700; color: var(--streak); white-space: nowrap; }   /* PTO-098: the days-off figure leads the card */
 .sugc .when { font-size: 13px; font-weight: 600; white-space: nowrap; }
 .sugc .cost { font-size: 12px; color: var(--muted); }
 .sug.on .when { font-weight: 700; }
-.sug.on .cost, .sug.on .ratio { color: var(--ink); }
+.sug.on .sugc .cost, .sug.on .sugc .ratio, .sug.on .sugc:hover .cost, .sug.on .sugc:hover .ratio { color: var(--pto-ink); }
 .pips { display: flex; align-items: stretch; }
 /* v0.4.d (Lief, chat 18): the bars were thin and still asked for precision, so a step is now a CHEVRON
    that fills its column and interlocks with its neighbours, pointing the way the break grows.
@@ -237,17 +240,14 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .pip::after { display: none; inset: 2px 4px 2px 2px; background: var(--fill);
   clip-path: polygon(0 0, calc(100% - var(--n)) 0, 100% 50%, calc(100% - var(--n)) 100%, 0 100%, var(--n) 50%); }
 .pip[data-n="1"]::after { clip-path: polygon(0 0, calc(100% - var(--n)) 0, 100% 50%, calc(100% - var(--n)) 100%, 0 100%); }
-.pip:hover { --fill: color-mix(in srgb, var(--muted) 45%, var(--off)); }
-.pip.offer { --fill: var(--surface); --edge: var(--streak); }
-.pip.offer:hover { --fill: color-mix(in srgb, var(--streak) 22%, var(--surface)); }
-.pip.offer::after, .pip:focus-visible::after { display: block; }
+.pip:hover { --fill: color-mix(in srgb, var(--streak) 50%, var(--surface)); }
+.pip:focus-visible::after { display: block; }
 .pip.pv, .pip.pv:hover { --fill: color-mix(in srgb, var(--streak) 50%, var(--surface)); }
 .pip.lit, .pip.lit:hover { --fill: var(--streak); }
 .pip.lit:hover { --fill: color-mix(in srgb, var(--streak) 78%, var(--ink)); }
 .pip:focus-visible { outline: none; --edge: var(--focus); }   /* the outline would be clipped away with the shape */
 .pip.dim:not(.lit)::before, .pip.dim:not(.lit)::after { opacity: .5; }   /* more than the balance covers; still a control (PTO-058) */
 .pip.none { cursor: default; --fill: var(--off); opacity: .3; }   /* no step exists here: the edge of the calendar */
-.sug.over .pip.offer { --edge: var(--warn); }
 .sug.on.over .pip.lit { --fill: var(--warn); }
 @media (pointer: coarse) { .pip { min-height: 56px; } }
 @media (max-width: 900px) { .pips { --w: 38px; --n: 10px; } .pip { min-height: 56px; } }
@@ -256,8 +256,9 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .sug.over:not(.on) { border-color: color-mix(in srgb, var(--warn) 55%, transparent); }
 .sug.over:not(.on) .ratio { color: var(--warn); }
 .sug.on.over { border-color: var(--warn); }
-.sug.on.over .sugc { background: color-mix(in srgb, var(--warn) 18%, var(--surface)); }
-.sug.on.over .ratio { color: var(--warn); }
+.sug.on.over .sugc { background: var(--warn); }
+.sug.on.over .sugc .ratio { color: var(--pto-ink); }   /* on the solid warning colour since v0.4.f */
+.sug.over:not(.on) .sugc:hover .ratio { color: var(--ink); }
 
 /* category tree: checkbox rows at every level */
 .tree { display: flex; flex-direction: column; gap: 1px; margin-top: 8px; }
