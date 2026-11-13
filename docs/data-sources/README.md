@@ -10,7 +10,7 @@ terms_url, evidence, originator_signals, value, notes, verified.
 
 - `verified` is Y only where the page was fetched and read in that pass. N means search results or
   prior knowledge only; treat an N row as a lead, not a finding.
-- `batch` english-observance-sites was N throughout after the first pass; the second pass read 34 of its 59.
+- `batch` english-observance-sites was N throughout after the first pass; the second pass read 55 of its 59.
 - Read the file by splitting each line on tabs; quote characters in a field are literal.
 - `license_or_terms` on US-federal rows reading "public domain (17 USC 105)" is a characterization;
   those pages do not state a license themselves.
