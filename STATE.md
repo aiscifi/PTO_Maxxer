@@ -86,6 +86,8 @@ disk), the hooks and the engine test run there, and `git push origin main` is ac
 refused with 403, which is why publishes moved to `publishes.tsv`.
 The fine-grained token in `.git/github-token.txt` on Lief's disk is no longer used; he can revoke it.
 
+**Sources awaiting approval** (see `README.md`, "Web pages"): none.
+
 **Standing notes**
 - Untested until chat 21: that `add_repo` at session open raises no prompt when Lief is away.
 - `docs/rollover.md` was written from the scripts, not from a run; dropping the first year is UNTESTED.

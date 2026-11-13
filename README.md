@@ -94,6 +94,11 @@ default, carry on, and list the assumptions in the closing message and in `STATE
 is still his: when a row needs one, write the question into `STATE.md`, publish what can be shown, and
 move to the next row in his order. If nothing can proceed without him, close the session cleanly and say so.
 
+**Web pages.** Fetching a page from a website Lief has not approved raises a prompt and stalls the
+session, in Auto mode too (seen 11/13 on `web-holidays.com`). Use web search results and sites already
+approved. If a source can only be read by fetching a new site, do not fetch it: write the URL and what
+it was wanted for under "Sources awaiting approval" in `STATE.md`, carry on without it, and say so at close.
+
 **Work.** New row: `pto new`. Decision or reversal: `pto log`. Status or version: `pto set`.
 Commit each finished piece as it lands, and **push after every commit**: `git push origin main`.
 
