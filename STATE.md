@@ -1,6 +1,6 @@
 # STATE — PTO Planner
 
-Chat: 18
+Chat: 19
 One page, maintained by Claude at session close. Procedure and rules are in `README.md`.
 Rows, statuses and the current version are **not** restated here: run `python3 tools/pto orient`.
 
