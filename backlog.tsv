@@ -21,6 +21,8 @@ PTO-019	UX	0.7	Open	backlog	Open colour questions (Religious dots; green holiday
 PTO-067	Planner	0.7	Open	backlog	Which anchor names a break when a break holds more than one	Medium	Low-Med	NEW19	Raised by Lief, chat 11 (first numbering), explicitly for review rather than build.
 PTO-090	Calendar	0.7	Open	backlog	Review the Federal holiday iconography	Low-Med	Low-Med	NEW42	Added by Lief, chat 16.
 PTO-099	Calendar	0.7	Open	backlog	Christmas Eve and New Year Eve label collisions	Low	Low	NEW51	Found by Claude, chat 10 (session 2), while removing the duplicate row Lief reported on December 24. bank_holidays.tsv already carries a Saturday-alternate row on Dec 24 2027 (Christmas Day observe...
+PTO-122	Calendar	0.7	Open	backlog	Event provenance: source link, license and authority tier for every calendar entry	High	High		Added by Lief, chat 20. Umbrella for the 0.7 data effort: re-source every entry independently of calendarr.
+PTO-123	Calendar	0.7	Open	backlog	Country-by-country holiday and observance registry	Medium	High		Added by Lief, chat 20. One country at a time, official sources first, marked complete in a registry.
 PTO-020	Planner	0.8	Open	backlog	Time-period selector + 2028 header + period PTO calculator	High	High	C1	Three parts, one feature.
 PTO-021	Planner	0.8	Open	backlog	Strategy presets (long weekend / week / extended)	Medium	Medium	C7	Re-ranks existing candidates.
 PTO-022	Planner	0.8	Open	backlog	Auto-plan button	Med-High	Medium	C8	Competitor parity; candidates stay the default
