@@ -3,7 +3,8 @@
 `site-registry.tsv` is the scouting record for the 0.7 data effort: every website, dataset and official
 body looked at as a possible source for calendar entries, with what its terms say about reuse.
 First pass: chat 20, 11/13/2026 (phases 0.5 and 1). 281 rows, 212 distinct domains.
-Second pass: chat 24, 11/13/2026, batch 1 of 4; rows it touched carry "Second pass" in `notes`.
+Second pass: chat 24, 11/13/2026, batches 1 to 3 of 4; rows it touched carry "Second pass" in `notes`.
+Batch 3 added 70 country rows (`batch` country-pass-2), read by agents and not re-checked by Claude.
 
 Columns: batch, site, url, segment, language, country_scope, operator, type, license_or_terms,
 terms_url, evidence, originator_signals, value, notes, verified.
