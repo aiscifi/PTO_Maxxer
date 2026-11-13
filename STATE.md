@@ -51,7 +51,7 @@ Data items that were pinned in chats but never added to the tables are still to 
 
 ## Next steps
 
-**PTO-117 is built and published as v0.4.f (chat 18). It is In progress, waiting on Lief's word on v0.4.f.**
+**PTO-117 is Done: built in chat 18, live as v0.4.f, confirmed by Lief ('All changes and behaviors approved').**
 The ladder engine (`ladderFor`, `breakAt` between the ENGINE markers, fixtures rewritten) reproduced every hand-worked
 acceptance date. The card took five rounds with Lief in chat 18 (dots, bars, chevrons, chevrons clickable by shape,
 then colours); every round is an entry in `decisions/PTO-117.md`. As it stands: one card per anchor; three interlocking
@@ -63,9 +63,8 @@ SETTLED by Lief in chat 18: v0.4.e as a whole ('All changes approved'); the thir
 (nothing stops you); no card for an ordinary PTO day; keyboard focus previews; old engine picks dropped from the card
 with their days kept; the Christmas / New Year's duplicate; defaults 1, 3, 5 and 7 (7 on Claude's reading that the
 saved PTO days are the step positions).
-ONE THING HE HAS NOT SEEN RULED: in v0.4.f, on an untaken card, a tap on a chevron takes the break up to that chevron
-and nothing on the other side (the outlined offer it used to add to is gone). Reported to him with v0.4.f.
-When he confirms v0.4.f, set PTO-117 Done. If he asks for changes, the next label is v0.4.g.
+Also approved with v0.4.f: on an untaken card, a first tap on a chevron takes the break up to that chevron and
+nothing on the other side. Nothing in PTO-117 is open.
 The page test used in chat 18 (playwright, cloud workspace, the staged `out/pto-planner.html`) was not kept; the
 assemble step is two string substitutions, template `/*SCRIPT*/` then script `/*DATA*/`, and reproduces the live sha256.
 `mockups/` (two files, private artifact https://claude.ai/artifact/VbCfHLKuNmJaVzEkpbHVQP, slug
