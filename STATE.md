@@ -48,56 +48,41 @@ Data items that were pinned in chats but never added to the tables are still to 
 
 ## Next steps
 
-0. **Chat 16 implemented and published PTO-115 as v0.3.n** and, at Lief's instruction, nothing else in the
-   engine. A new named move, "The week after", offered only where the anchor touches a holiday
-   (`A.hol`, set in `computeSugs`). Wed/Sun MLK is now 4 / 8 / 8 / 12 / 15. The rule also adds cards he
-   has not seen (Wed/Sun New Year's 6 for 3; other schedules): the list is in `decisions/PTO-115.md`.
-   Lief confirmed it on v0.3.n; PTO-115 is Done. 0.3 now waits only on PTO-116.
-   PTO-117 (0.4) is Lief's card-UX concept: recommendation in the middle, > and >> to add future blocks, the
-   same on the left for past blocks. He kept the card format; the calendar-driven idea was set aside.
-   NOT LOGGED, awaiting his word: Sat/Sun with a reminder taken as PTO on Tue Aug 10 offers 6 / 9 / 16 and
-   no 4-day card (Aug 7 to Aug 10, adding Mon Aug 9). Cause: a workday anchor's core always runs FORWARD to
-   the next day off; there is no move that reaches BACK to the previous one. Claude recommended a new row.
-   **v0.3.o rewrote the card rules (PTO-116, PTO-118); Lief tested and confirmed them; both are Done.**
-   No "Add a day" (a PTO day that connects nothing is not a card); NO STRANDING (a card grows to take a
-   lone workday beside it); two centred fortnight cards, one per starting weekday; a PTO day already
-   taken is a day off like a holiday. Details: `decisions/PTO-116.md`, `decisions/PTO-118.md`.
-   **v0.3.p added PTO-119, "This week and next"** (Wed/Sun: Aug 15 to Aug 29 for PTO Tue Aug 17; May 9 to
-   May 23 for a reminder on Wed May 12). In progress until Lief has looked. Two readings to confirm with
-   him: he wrote "Wed/Sat" and the dates only fit Wed/Sun; and the week boundary on a schedule without
-   Sunday off is "the first weekly day off counting from Sunday", which is Claude's choice.
-   **0.3 is closed (chat 17, 11/12):** Lief wrote "v0.3.p is correct"; PTO-119 is Done and
-   `pto close-version 0.3` moved 14 rows to the closed tab. The two readings above were not discussed separately.
-   Most groups now show three two-week cards and up to 8 cards; PTO-117 is where that gets addressed.
-   New rows from Lief, logged only: remove Good Friday and Easter Sunday from the Holiday list (0.4);
-   consider a single-month calendar (0.8). Run `pto orient` for their IDs.
-   PTO-117 (0.4) is his card-UX concept: recommendation in the middle, > and >> to add future blocks, the
-   same on the left for past blocks. PTO-044 (GitHub remote) is in 0.4.
-1. (done in chat 16: the PTO Maxxer review became the v0.3.o rule set above. The sweep-tool method was not built.)
-2. (done in chat 16.) Next for the data side: decide whether `build/work/data2.js` stays tracked now that
-   `./build.sh` reproduces it, and catch up the pinned data items.
-3. (done in chat 17: 0.3 closed.) 0.4 is the current version. **Lief's order of work for 0.4:** PTO-044
-   (GitHub) first, then PTO-120, then PTO-117 (PTO-102 merged in), PTO-012, PTO-095. PTO-097 is still in 0.4,
-   unplaced in that order. PTO-113 and PTO-114 moved to 0.8; PTO-112 closed (Rejected: current controls suffice).
-   **PTO-044 is Done (chat 17): remote, MIT `LICENSE`, `docs/rollover.md`.** `origin` is the private repo
-   github.com/aiscifi/PTO_Maxxer. A fine-grained token is in `.git/github-token.txt`, read by a credential
-   helper in `.git/config`; never print it. If a push fails with "Invalid username or token" the token has
-   expired: Lief makes a new one and overwrites that file. **Push was refused late in chat 17** (about 16:05 on 11/12) after working all morning: the
-   proxy answered 403 'Cowork blocked this request: only git clone, git fetch ... not git push'. That is the
-   environment, not the token. Try the push each session; if it is refused, tell Lief the count from
-   `git status -sb` and he clicks Push origin in GitHub Desktop (which does not push tags). **Publish and close end with**
-   `git push origin main --tags`, then `git status -sb` must show no "ahead".
-   `docs/rollover.md` was written from the scripts, not from a run; dropping the first year is UNTESTED.
-   **v0.4.a is PTO-120** (Good Friday and Easter Sunday out of the employer holiday list; a page-code
-   change in `EXTRA_DEF`, not a table change).
-   PTO-120 is Done (Lief, on v0.4.a).
-   **PTO-117 is In progress. Lief chose Proposal B** (one card, arrows each side) and asked for it tuned to
-   reach every break. The tuned mockup, `mockups/pto-117-b-tuned.html`, is live on the artifact below: three
-   arrows a side reach 244 of 244 engine breaks. Waiting on his review of it; nothing is in the page yet.
-   The earlier A/B/C comparison is `mockups/pto-117-cards.html`, its own private artifact https://claude.ai/artifact/VbCfHLKuNmJaVzEkpbHVQP
-   (slug `e7865b3d-7e92-4505-bd93-41387f16de7c`); it is not the planner and never touches `build/`.
-   Read the last two entries of `decisions/PTO-117.md` before anything else. Then PTO-012, PTO-095.
-4. 0.4 rows from his v0.3.m review, no action taken: PTO-112 (carry base data into a fresh scenario),
-   PTO-113 (scenario tabs polish), PTO-114 (mobile). PTO-114 has no defect list yet.
-5. Git delete permission lapses during a long session. If a commit prints "unable to unlink", request
-   it again, then remove `.git/*.lock` and `.git/objects/*/tmp_obj_*`.
+**Chat 18 starts here: implement PTO-117 directly in the page. No further mockup.**
+The specification is the LAST entry of `decisions/PTO-117.md` ("SPECIFICATION for chat 18"). Read that entry
+and nothing earlier in the file unless a question sends you back. In short: one card per anchor, three pips
+each side, an additive two-sided ladder that replaces the named-move engine, the first paid step pre-selected.
+It is an engine change and Lief has acknowledged that.
+1. Engine first: the ladder generator between the `// >>> ENGINE` markers plus rewritten
+   `tools/tests/fixtures.json` from the acceptance cases in the specification. No interface change yet.
+   The acceptance dates were worked out by hand; if the code disagrees, stop and show Lief.
+2. Then the pips card, published as **v0.4.b** for his review. `v0.4.a` is the fallback tag.
+3. Seven defaults in the specification are Claude's and unconfirmed: build them, list them as assumptions.
+`mockups/` (two files, private artifact https://claude.ai/artifact/VbCfHLKuNmJaVzEkpbHVQP, slug
+`e7865b3d-7e92-4505-bd93-41387f16de7c`) predates the ladder model and is history only.
+
+**0.4 after PTO-117, in Lief's order:** PTO-012, then PTO-095. PTO-097 (reminder rows as blocks) is in 0.4 but
+unplaced; Claude suggested doing it with the card work. Done in chat 17: 0.3 closed; PTO-044 (remote, MIT
+`LICENSE`, `docs/rollover.md`); PTO-120 (v0.4.a, a page-code change in `EXTRA_DEF`). PTO-102 merged into
+PTO-117. PTO-113 and PTO-114 moved to 0.8. PTO-112 Rejected (current controls suffice).
+
+**GitHub.** `origin` is the private repo github.com/aiscifi/PTO_Maxxer. A fine-grained token is in
+`.git/github-token.txt`, read by a credential helper in `.git/config`; never print it. Publish and close end
+with `git push origin main --tags`, then `git status -sb` must show no "ahead".
+**Push from this shell worked until about 16:00 on 11/12 and has been refused since** with 403 "Cowork
+blocked this request: only git clone, git fetch ... not git push". That is the environment, not the token
+(an expired token says "Invalid username or token"; then Lief makes a new one and overwrites the file).
+Try the push every time. If refused, tell Lief the "ahead" count and he clicks Push origin in GitHub
+Desktop. GitHub Desktop does not push tags, so after a publish also tell him the tag is local only.
+
+**Standing notes**
+- Git delete permission lapses during a long session. If a commit prints "unable to unlink", request it
+  again, then remove `.git/*.lock`, `.git/objects/maintenance.lock` and `.git/objects/*/tmp_obj_*`.
+- `docs/rollover.md` was written from the scripts, not from a run; dropping the first year is UNTESTED.
+- Data side, still open: decide whether `build/work/data2.js` stays tracked now that `./build.sh`
+  reproduces it, and catch up the pinned data items.
+- PTO-119 was confirmed as a whole ("v0.3.p is correct"); its two readings (Wed/Sun for his "Wed/Sat";
+  the week boundary on schedules without Sunday off) were never discussed separately. PTO-117 replaces
+  that card, so they matter only if the old engine is ever restored.
+- The mockup assembly and publish route is `docs/publishing.md`; the headless page test runs in the
+  cloud workspace from the staged file (playwright and Chrome are there, not on Lief's computer).
