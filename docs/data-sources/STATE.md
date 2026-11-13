@@ -16,6 +16,19 @@ Maintained by Claude at the close of each data-thread session. Last updated: cha
 - Names and dates only are taken from any source. No descriptions are copied. Aggregators are
   finding aids and link targets, never the attesting source.
 
+## Next session starts here
+
+Phase 2: propose the per-entry schema and the tier rubric, then source a 50-row pilot drawn from the
+calendarr entries (a spread across celeb, aware, usobs, relig and un), and stop for Lief's review.
+Deliver the pilot as a table under this folder plus a readable spreadsheet sent in the chat.
+Lief's standing rule for this thread: recommendations are evaluated before work starts, so propose
+first and build on his word. Normal chat iteration applies; the no-prompt rule is about permissions.
+
+Learned in chat 20: `add_repo` with push access was refused until Lief typed the instruction, so the
+first message of a data-thread chat should carry 'Attach aiscifi/PTO_Maxxer with push access'.
+Agents share one search allowance per turn (it ran out at about 200 searches across five agents), and
+an agent may only fetch a URL that a search returned; plan second passes as smaller, separate turns.
+
 ## Where things stand
 
 | phase | what | status |
