@@ -88,8 +88,10 @@ Data items that were pinned in chats but never added to the tables are still to 
    **v0.4.a is PTO-120** (Good Friday and Easter Sunday out of the employer holiday list; a page-code
    change in `EXTRA_DEF`, not a table change).
    PTO-120 is Done (Lief, on v0.4.a).
-   **PTO-117 is In progress, waiting on Lief's choice between proposals A, B and C.** The mockup is
-   `mockups/pto-117-cards.html`, its own private artifact https://claude.ai/artifact/VbCfHLKuNmJaVzEkpbHVQP
+   **PTO-117 is In progress. Lief chose Proposal B** (one card, arrows each side) and asked for it tuned to
+   reach every break. The tuned mockup, `mockups/pto-117-b-tuned.html`, is live on the artifact below: three
+   arrows a side reach 244 of 244 engine breaks. Waiting on his review of it; nothing is in the page yet.
+   The earlier A/B/C comparison is `mockups/pto-117-cards.html`, its own private artifact https://claude.ai/artifact/VbCfHLKuNmJaVzEkpbHVQP
    (slug `e7865b3d-7e92-4505-bd93-41387f16de7c`); it is not the planner and never touches `build/`.
    Read the last two entries of `decisions/PTO-117.md` before anything else. Then PTO-012, PTO-095.
 4. 0.4 rows from his v0.3.m review, no action taken: PTO-112 (carry base data into a fresh scenario),

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PTO-117 Proposal B, tuned</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Tokens copied from the planner (build/page/template.html) so the cards read as they would in the page. */
+:root {
+  --bg: #F2F4F7; --surface: #FFFFFF; --ink: #131A2B; --muted: #5A6377; --line: #D7DCE5;
+  --off: #D9DFE9; --off-hatch: #C9D0DC; --pto: #131A2B; --pto-ink: #FFFFFF; --streak: #1E7B4E;
+  --focus: #2F5DA8; --c-legal: #41689C; --legal-ink: #FFFFFF; --span: #DDF0E5;
+  --f-display: "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  --f-data: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --r: 6px;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #0E121A; --surface: #161C27; --ink: #E7EBF3; --muted: #9AA3B6; --line: #2A3344;
+  --off: #252E3F; --off-hatch: #2F3A4F; --pto: #E7EBF3; --pto-ink: #0E121A; --streak: #52CF8E;
+  --focus: #7FA7EE; --c-legal: #8DB0E6; --legal-ink: #0E121A; --span: #173526; color-scheme: dark } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 14px; line-height: 1.45; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 18px 16px 48px; }
+h1, h2, h3 { font-family: var(--f-display); margin: 0; text-wrap: balance; }
+h1 { font-size: 22px; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.mast { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: end; justify-content: space-between; padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
+.mast p { margin: 4px 0 0; color: var(--muted); max-width: 70ch; }
+.ctl { display: flex; flex-wrap: wrap; gap: 10px 16px; }
+.ctl > div { display: flex; flex-direction: column; gap: 3px; }
+.ctl .cap { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.seg button { border: 0; border-left: 1px solid var(--line); background: var(--surface); color: var(--muted); padding: 5px 12px; cursor: pointer; font-weight: 600; font-size: 13px; }
+.seg button:first-child { border-left: 0; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+.engine { margin: 14px 0 0; font-size: 12px; color: var(--muted); }
+.engine b { color: var(--ink); font-weight: 600; }
+.engine .fig { font-family: var(--f-data); }
+.cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; align-items: start; }
+@media (max-width: 980px) { .cols { grid-template-columns: 1fr; } }
+.prop { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; min-width: 0; }
+.prop h2 { font-size: 17px; }
+.prop .what { margin: 2px 0 12px; color: var(--muted); font-size: 12.5px; min-height: 3.6em; }
+.stack { display: flex; flex-direction: column; gap: 6px; }
+.tier { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin: 6px 0 -2px; }
+.tier:first-child { margin-top: 0; }
+
+/* The break card: arrows | centre | arrows */
+.bc { display: flex; align-items: stretch; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); overflow: hidden; }
+.bc.pin { border-color: var(--streak); box-shadow: inset 0 0 0 1px var(--streak); }
+.bc button { border: 0; background: transparent; cursor: pointer; }
+.bc .ar { flex: 0 0 34px; min-height: 44px; font-family: var(--f-data); font-weight: 600; font-size: 13px; color: var(--muted); border-right: 1px solid var(--line); }
+.bc .ar.r { border-right: 0; border-left: 1px solid var(--line); }
+.bc .ar:hover:not(:disabled), .bc .ar.hot { background: var(--bg); color: var(--ink); }
+.bc .ar:disabled { opacity: .3; cursor: default; }
+.bc .mid { flex: 1 1 auto; min-width: 0; padding: 7px 10px; text-align: center; }
+.bc .mid:hover, .bc .mid.hot { background: var(--bg); }
+.bc .l1 { display: block; font-family: var(--f-data); font-weight: 700; font-size: 14px; color: var(--streak); }
+.bc .l2 { display: block; font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bc .l3 { display: block; font-size: 12px; color: var(--muted); }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.pill { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 4px 11px; font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer; }
+.pill:hover, .pill.hot { border-color: var(--ink); color: var(--ink); }
+.pill.pin { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+
+/* Mini calendar */
+.cal { margin-top: 14px; }
+.cal .state { font-size: 12px; color: var(--muted); min-height: 1.5em; margin-bottom: 4px; }
+.cal .state b { color: var(--ink); }
+.grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+.dow { font-size: 10px; font-weight: 600; color: var(--muted); text-align: center; }
+.day { position: relative; height: 38px; border: 1px solid var(--line); border-radius: 3px; background: var(--surface); padding: 2px 4px; font-family: var(--f-data); font-size: 11px; }
+.day .m { color: var(--muted); font-size: 9px; }
+.day.off { background: repeating-linear-gradient(135deg, var(--off) 0 4px, var(--off-hatch) 4px 5px); border-color: var(--off-hatch); }
+.day.hol { background: var(--c-legal); border-color: var(--c-legal); color: var(--legal-ink); }
+.day.hol .m { color: var(--legal-ink); }
+.day.span { box-shadow: 0 0 0 2px var(--streak); z-index: 1; }
+.day.span:not(.off):not(.hol):not(.pto) { background: var(--span); }
+.day.pto { background: var(--pto); border-color: var(--pto); color: var(--pto-ink); }
+.day.pto::after { content: "PTO"; position: absolute; right: 3px; bottom: 2px; font-size: 8px; font-weight: 600; letter-spacing: .05em; }
+.day.hol::after { content: "HOL"; position: absolute; right: 3px; bottom: 2px; font-size: 8px; font-weight: 600; letter-spacing: .05em; }
+
+.reach { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+.reach b { color: var(--ink); }
+.reach ul { margin: 4px 0 0; padding-left: 18px; }
+.reach .fig { font-family: var(--f-data); }
+.notes { margin-top: 18px; font-size: 12.5px; color: var(--muted); max-width: 90ch; }
+.notes li { margin-bottom: 3px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 12px; font-size: 12px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.legend i { width: 14px; height: 14px; border-radius: 3px; border: 1px solid var(--line); display: inline-block; }
+
+.cols.two { grid-template-columns: minmax(0, 420px) minmax(0, 1fr); }
+@media (max-width: 980px) { .cols.two { grid-template-columns: 1fr; } }
+.pane { max-width: 340px; }
+.prop .what { min-height: 0; }
+.bc .ar { flex: 0 0 30px; font-size: 11px; letter-spacing: -.08em; padding: 0; }
+.bc .ar.pin, .bc .mid.pin { background: var(--span); color: var(--ink); }
+.bc .l2 { white-space: normal; }
+.seg.wrapseg { flex-wrap: wrap; } .seg.wrapseg button { border-top: 0; }
+.map { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.map th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; padding: 4px 8px; border-bottom: 1px solid var(--line); }
+.map td { padding: 6px 8px; border-bottom: 1px solid var(--line); cursor: pointer; }
+.map tr.ctr td { font-weight: 700; }
+.map tr.hot td, .map tbody tr:hover td { background: var(--bg); }
+.map tr.pin td { background: var(--span); }
+.fig { font-family: var(--f-data); }
+.seg { flex-wrap: wrap; align-self: flex-start; max-width: 100%; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="mast">
+    <div>
+      <h1>PTO-117: Proposal B, tuned</h1>
+      <p>One card per holiday, the smallest break, with up to three arrows each side. A mockup for review, separate from the planner; figures and dates are the planner engine's own (v0.4.a, 2027). Hover an arrow to preview, click or tap to pin.</p>
+    </div>
+    <div class="ctl">
+      <div><span class="cap">Weekly days off</span><div class="seg" id="seg-off"></div></div>
+      <div><span class="cap">Arrows per side</span><div class="seg" id="seg-slots"></div></div>
+    </div>
+  </div>
+  <div class="ctl" style="margin-top:12px"><div><span class="cap">Holiday</span><div class="seg wrapseg" id="seg-hol"></div></div></div>
+  <p class="engine" id="engine"></p>
+  <div class="cols two">
+    <section class="prop" id="pB">
+      <h2>The card, at left-pane width</h2>
+      <p class="what">&lt; earlier, &gt; later. Each step out is the next larger break on that side.</p>
+      <div class="pane"><div class="stack"></div></div>
+      <div class="cal"></div>
+    </section>
+    <section class="prop">
+      <h2>What each arrow shows</h2>
+      <p class="what">Hover or tap a row to preview it too. "Not reachable" lists any break the arrows leave out.</p>
+      <table class="map" id="map"></table>
+      <div class="reach" id="reach"></div>
+    </section>
+  </div>
+  <div class="legend">
+    <span><i style="background:repeating-linear-gradient(135deg,var(--off) 0 4px,var(--off-hatch) 4px 5px)"></i>weekly day off</span>
+    <span><i style="background:var(--c-legal);border-color:var(--c-legal)"></i>holiday</span>
+    <span><i style="background:var(--pto);border-color:var(--pto)"></i>PTO day to request</span>
+    <span><i style="box-shadow:0 0 0 2px var(--streak)"></i>the break</span>
+  </div>
+  <ul class="notes">
+    <li><b>The rule.</b> The centre card is the smallest break. Every larger break goes to the side it leans toward: how far it reaches before the centre card's first day, against how far it reaches past its last day. A break that leans equally goes to the side with fewer. Each side runs smallest first, moving outward.</li>
+    <li><b>When a side is full</b> and the other has room, the most evenly balanced break moves across. When two breaks tie for smallest, the centre is the one that leaves the fewest breaks out.</li>
+    <li><b>Coverage, all 11 Federal holidays on 5 schedules (55 cards, 244 breaks):</b> <span class="fig" id="cov"></span></li>
+    <li><b>Marked rows.</b> A row marked with a dagger sits on a side it does not actually extend toward; the rule put it there to keep it reachable. These are the places the arrows may read oddly.</li>
+  </ul>
+</div>
+<script>
+// Engine output for every Federal holiday on five schedules, captured with tools/tests/engine.js at v0.4.a.
+const DATA = {"Sat/Sun|New Year's Day":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[10,"The days after","01/01","01/10","01/04,01/05,01/06,01/07,01/08"]]},"Sat/Sun|Martin Luther King Jr. Day":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[9,"The days after","01/16","01/24","01/19,01/20,01/21,01/22"],[10,"The days before","01/09","01/18","01/11,01/12,01/13,01/14,01/15"],[16,"Before and after","01/09","01/24","01/11,01/12,01/13,01/14,01/15,01/19,01/20,01/21,01/22"]]},"Sat/Sun|Washington's Birthday":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[9,"The days after","02/13","02/21","02/16,02/17,02/18,02/19"],[10,"The days before","02/06","02/15","02/08,02/09,02/10,02/11,02/12"],[16,"Before and after","02/06","02/21","02/08,02/09,02/10,02/11,02/12,02/16,02/17,02/18,02/19"]]},"Sat/Sun|Memorial Day":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[9,"The days after","05/29","06/06","06/01,06/02,06/03,06/04"],[10,"The days before","05/22","05/31","05/24,05/25,05/26,05/27,05/28"],[16,"Before and after","05/22","06/06","05/24,05/25,05/26,05/27,05/28,06/01,06/02,06/03,06/04"]]},"Sat/Sun|Juneteenth (observed)":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[9,"The days before","06/12","06/20","06/14,06/15,06/16,06/17"],[10,"The days after","06/18","06/27","06/21,06/22,06/23,06/24,06/25"],[16,"Before and after","06/12","06/27","06/14,06/15,06/16,06/17,06/21,06/22,06/23,06/24,06/25"]]},"Sat/Sun|Independence Day (observed)":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[9,"The days after","07/03","07/11","07/06,07/07,07/08,07/09"],[10,"The days before","06/26","07/05","06/28,06/29,06/30,07/01,07/02"],[16,"Before and after","06/26","07/11","06/28,06/29,06/30,07/01,07/02,07/06,07/07,07/08,07/09"]]},"Sat/Sun|Labor Day":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[9,"The days after","09/04","09/12","09/07,09/08,09/09,09/10"],[10,"The days before","08/28","09/06","08/30,08/31,09/01,09/02,09/03"],[16,"Before and after","08/28","09/12","08/30,08/31,09/01,09/02,09/03,09/07,09/08,09/09,09/10"]]},"Sat/Sun|Columbus Day":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[9,"The days after","10/09","10/17","10/12,10/13,10/14,10/15"],[10,"The days before","10/02","10/11","10/04,10/05,10/06,10/07,10/08"],[16,"Before and after","10/02","10/17","10/04,10/05,10/06,10/07,10/08,10/12,10/13,10/14,10/15"]]},"Sat/Sun|Veterans Day":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[4,"The days after","11/11","11/14","11/12"],[9,"The days before","11/06","11/14","11/08,11/09,11/10,11/12"],[11,"The week after","11/11","11/21","11/12,11/15,11/16,11/17,11/18,11/19"],[16,"This week and next","11/06","11/21","11/08,11/09,11/10,11/12,11/15,11/16,11/17,11/18,11/19"]]},"Sat/Sun|Thanksgiving":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[4,"The days after","11/25","11/28","11/26"],[9,"The days before","11/20","11/28","11/22,11/23,11/24,11/26"],[11,"The week after","11/25","12/05","11/26,11/29,11/30,12/01,12/02,12/03"],[16,"This week and next","11/20","12/05","11/22,11/23,11/24,11/26,11/29,11/30,12/01,12/02,12/03"]]},"Sat/Sun|Christmas (observed)":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[9,"The days before","12/18","12/26","12/20,12/21,12/22,12/23"],[10,"The days after","12/24","01/02","12/27,12/28,12/29,12/30,12/31"],[16,"Before and after","12/18","01/02","12/20,12/21,12/22,12/23,12/27,12/28,12/29,12/30,12/31"]]},"Wed/Sun|New Year's Day":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[3,"The days after","01/01","01/03","01/02"],[6,"The week after","01/01","01/06","01/02,01/04,01/05"],[10,"The longest break","01/01","01/10","01/02,01/04,01/05,01/07,01/08,01/09"],[13,"About two weeks","01/01","01/13","01/02,01/04,01/05,01/07,01/08,01/09,01/11,01/12"]]},"Wed/Sun|Martin Luther King Jr. Day":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[4,"The days after","01/17","01/20","01/19"],[8,"The days before","01/13","01/20","01/14,01/15,01/16,01/19"],[8,"The week after","01/17","01/24","01/19,01/21,01/22,01/23"],[12,"The longest break","01/13","01/24","01/14,01/15,01/16,01/19,01/21,01/22,01/23"],[15,"This week and next","01/17","01/31","01/19,01/21,01/22,01/23,01/25,01/26,01/28,01/29,01/30"],[15,"About two weeks","01/10","01/24","01/11,01/12,01/14,01/15,01/16,01/19,01/21,01/22,01/23"],[15,"About two weeks","01/13","01/27","01/14,01/15,01/16,01/19,01/21,01/22,01/23,01/25,01/26"]]},"Wed/Sun|Washington's Birthday":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[4,"The days after","02/14","02/17","02/16"],[8,"The days before","02/10","02/17","02/11,02/12,02/13,02/16"],[8,"The week after","02/14","02/21","02/16,02/18,02/19,02/20"],[12,"The longest break","02/10","02/21","02/11,02/12,02/13,02/16,02/18,02/19,02/20"],[15,"This week and next","02/14","02/28","02/16,02/18,02/19,02/20,02/22,02/23,02/25,02/26,02/27"],[15,"About two weeks","02/07","02/21","02/08,02/09,02/11,02/12,02/13,02/16,02/18,02/19,02/20"],[15,"About two weeks","02/10","02/24","02/11,02/12,02/13,02/16,02/18,02/19,02/20,02/22,02/23"]]},"Wed/Sun|Memorial Day":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[4,"The days after","05/30","06/02","06/01"],[8,"The days before","05/26","06/02","05/27,05/28,05/29,06/01"],[8,"The week after","05/30","06/06","06/01,06/03,06/04,06/05"],[12,"The longest break","05/26","06/06","05/27,05/28,05/29,06/01,06/03,06/04,06/05"],[15,"This week and next","05/30","06/13","06/01,06/03,06/04,06/05,06/07,06/08,06/10,06/11,06/12"],[15,"About two weeks","05/23","06/06","05/24,05/25,05/27,05/28,05/29,06/01,06/03,06/04,06/05"],[15,"About two weeks","05/26","06/09","05/27,05/28,05/29,06/01,06/03,06/04,06/05,06/07,06/08"]]},"Wed/Sun|Juneteenth (observed)":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[5,"The days before","06/16","06/20","06/17,06/19"],[8,"The week after","06/16","06/23","06/17,06/19,06/21,06/22"],[12,"The longest break","06/16","06/27","06/17,06/19,06/21,06/22,06/24,06/25,06/26"],[15,"This week and next","06/13","06/27","06/14,06/15,06/17,06/19,06/21,06/22,06/24,06/25,06/26"],[15,"About two weeks","06/09","06/23","06/10,06/11,06/12,06/14,06/15,06/17,06/19,06/21,06/22"]]},"Wed/Sun|Independence Day (observed)":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[4,"The days after","07/04","07/07","07/06"],[8,"The days before","06/30","07/07","07/01,07/02,07/03,07/06"],[8,"The week after","07/04","07/11","07/06,07/08,07/09,07/10"],[12,"The longest break","06/30","07/11","07/01,07/02,07/03,07/06,07/08,07/09,07/10"],[15,"This week and next","07/04","07/18","07/06,07/08,07/09,07/10,07/12,07/13,07/15,07/16,07/17"],[15,"About two weeks","06/27","07/11","06/28,06/29,07/01,07/02,07/03,07/06,07/08,07/09,07/10"],[15,"About two weeks","06/30","07/14","07/01,07/02,07/03,07/06,07/08,07/09,07/10,07/12,07/13"]]},"Wed/Sun|Labor Day":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[4,"The days after","09/05","09/08","09/07"],[8,"The days before","09/01","09/08","09/02,09/03,09/04,09/07"],[8,"The week after","09/05","09/12","09/07,09/09,09/10,09/11"],[12,"The longest break","09/01","09/12","09/02,09/03,09/04,09/07,09/09,09/10,09/11"],[15,"This week and next","09/05","09/19","09/07,09/09,09/10,09/11,09/13,09/14,09/16,09/17,09/18"],[15,"About two weeks","08/29","09/12","08/30,08/31,09/02,09/03,09/04,09/07,09/09,09/10,09/11"],[15,"About two weeks","09/01","09/15","09/02,09/03,09/04,09/07,09/09,09/10,09/11,09/13,09/14"]]},"Wed/Sun|Columbus Day":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[4,"The days after","10/10","10/13","10/12"],[8,"The days before","10/06","10/13","10/07,10/08,10/09,10/12"],[8,"The week after","10/10","10/17","10/12,10/14,10/15,10/16"],[12,"The longest break","10/06","10/17","10/07,10/08,10/09,10/12,10/14,10/15,10/16"],[15,"This week and next","10/10","10/24","10/12,10/14,10/15,10/16,10/18,10/19,10/21,10/22,10/23"],[15,"About two weeks","10/03","10/17","10/04,10/05,10/07,10/08,10/09,10/12,10/14,10/15,10/16"],[15,"About two weeks","10/06","10/20","10/07,10/08,10/09,10/12,10/14,10/15,10/16,10/18,10/19"]]},"Wed/Sun|Veterans Day":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[5,"The days before","11/07","11/11","11/08,11/09"],[5,"The days after","11/10","11/14","11/12,11/13"],[8,"Before and after","11/07","11/14","11/08,11/09,11/12,11/13"],[12,"The longest break","11/10","11/21","11/12,11/13,11/15,11/16,11/18,11/19,11/20"],[15,"This week and next","11/07","11/21","11/08,11/09,11/12,11/13,11/15,11/16,11/18,11/19,11/20"],[15,"About two weeks","11/03","11/17","11/04,11/05,11/06,11/08,11/09,11/12,11/13,11/15,11/16"]]},"Wed/Sun|Thanksgiving":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[5,"The days before","11/21","11/25","11/22,11/23"],[5,"The days after","11/24","11/28","11/26,11/27"],[8,"Before and after","11/21","11/28","11/22,11/23,11/26,11/27"],[12,"The longest break","11/24","12/05","11/26,11/27,11/29,11/30,12/02,12/03,12/04"],[15,"This week and next","11/21","12/05","11/22,11/23,11/26,11/27,11/29,11/30,12/02,12/03,12/04"],[15,"About two weeks","11/17","12/01","11/18,11/19,11/20,11/22,11/23,11/26,11/27,11/29,11/30"]]},"Wed/Sun|Christmas (observed)":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[5,"The days before","12/22","12/26","12/23,12/25"],[8,"The week after","12/22","12/29","12/23,12/25,12/27,12/28"],[12,"The longest break","12/15","12/26","12/16,12/17,12/18,12/20,12/21,12/23,12/25"],[15,"About two weeks","12/15","12/29","12/16,12/17,12/18,12/20,12/21,12/23,12/25,12/27,12/28"],[15,"About two weeks","12/12","12/26","12/13,12/14,12/16,12/17,12/18,12/20,12/21,12/23,12/25"]]},"Wed/Sat|New Year's Day":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[6,"The days after","01/01","01/06","01/03,01/04,01/05"],[9,"The longest break","01/01","01/09","01/03,01/04,01/05,01/07,01/08"],[13,"This week and next","01/01","01/13","01/03,01/04,01/05,01/07,01/08,01/10,01/11,01/12"]]},"Wed/Sat|Martin Luther King Jr. Day":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[5,"The days before","01/16","01/20","01/17,01/19"],[8,"The week after","01/16","01/23","01/17,01/19,01/21,01/22"],[12,"The longest break","01/16","01/27","01/17,01/19,01/21,01/22,01/24,01/25,01/26"],[15,"This week and next","01/13","01/27","01/14,01/15,01/17,01/19,01/21,01/22,01/24,01/25,01/26"],[15,"About two weeks","01/09","01/23","01/10,01/11,01/12,01/14,01/15,01/17,01/19,01/21,01/22"]]},"Wed/Sat|Washington's Birthday":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[5,"The days before","02/13","02/17","02/14,02/16"],[8,"The week after","02/13","02/20","02/14,02/16,02/18,02/19"],[12,"The longest break","02/13","02/24","02/14,02/16,02/18,02/19,02/21,02/22,02/23"],[15,"This week and next","02/10","02/24","02/11,02/12,02/14,02/16,02/18,02/19,02/21,02/22,02/23"],[15,"About two weeks","02/06","02/20","02/07,02/08,02/09,02/11,02/12,02/14,02/16,02/18,02/19"]]},"Wed/Sat|Memorial Day":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[5,"The days before","05/29","06/02","05/30,06/01"],[8,"The week after","05/29","06/05","05/30,06/01,06/03,06/04"],[12,"The longest break","05/29","06/09","05/30,06/01,06/03,06/04,06/06,06/07,06/08"],[15,"This week and next","05/26","06/09","05/27,05/28,05/30,06/01,06/03,06/04,06/06,06/07,06/08"],[15,"About two weeks","05/22","06/05","05/23,05/24,05/25,05/27,05/28,05/30,06/01,06/03,06/04"]]},"Wed/Sat|Juneteenth (observed)":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[4,"The days before","06/16","06/19","06/17"],[8,"The days after","06/16","06/23","06/17,06/20,06/21,06/22"],[12,"The longest break","06/12","06/23","06/13,06/14,06/15,06/17,06/20,06/21,06/22"],[15,"This week and next","06/16","06/30","06/17,06/20,06/21,06/22,06/24,06/25,06/27,06/28,06/29"],[15,"About two weeks","06/09","06/23","06/10,06/11,06/13,06/14,06/15,06/17,06/20,06/21,06/22"],[15,"About two weeks","06/12","06/26","06/13,06/14,06/15,06/17,06/20,06/21,06/22,06/24,06/25"]]},"Wed/Sat|Independence Day (observed)":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[5,"The days before","07/03","07/07","07/04,07/06"],[8,"The week after","07/03","07/10","07/04,07/06,07/08,07/09"],[12,"The longest break","07/03","07/14","07/04,07/06,07/08,07/09,07/11,07/12,07/13"],[15,"This week and next","06/30","07/14","07/01,07/02,07/04,07/06,07/08,07/09,07/11,07/12,07/13"],[15,"About two weeks","06/26","07/10","06/27,06/28,06/29,07/01,07/02,07/04,07/06,07/08,07/09"]]},"Wed/Sat|Labor Day":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[5,"The days before","09/04","09/08","09/05,09/07"],[8,"The week after","09/04","09/11","09/05,09/07,09/09,09/10"],[12,"The longest break","09/04","09/15","09/05,09/07,09/09,09/10,09/12,09/13,09/14"],[15,"This week and next","09/01","09/15","09/02,09/03,09/05,09/07,09/09,09/10,09/12,09/13,09/14"],[15,"About two weeks","08/28","09/11","08/29,08/30,08/31,09/02,09/03,09/05,09/07,09/09,09/10"]]},"Wed/Sat|Columbus Day":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[5,"The days before","10/09","10/13","10/10,10/12"],[8,"The week after","10/09","10/16","10/10,10/12,10/14,10/15"],[12,"The longest break","10/09","10/20","10/10,10/12,10/14,10/15,10/17,10/18,10/19"],[15,"This week and next","10/06","10/20","10/07,10/08,10/10,10/12,10/14,10/15,10/17,10/18,10/19"],[15,"About two weeks","10/02","10/16","10/03,10/04,10/05,10/07,10/08,10/10,10/12,10/14,10/15"]]},"Wed/Sat|Veterans Day":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[4,"The days after","11/10","11/13","11/12"],[8,"The days before","11/06","11/13","11/07,11/08,11/09,11/12"],[8,"The week after","11/10","11/17","11/12,11/14,11/15,11/16"],[12,"The longest break","11/06","11/17","11/07,11/08,11/09,11/12,11/14,11/15,11/16"],[15,"About two weeks","11/06","11/20","11/07,11/08,11/09,11/12,11/14,11/15,11/16,11/18,11/19"],[15,"About two weeks","11/03","11/17","11/04,11/05,11/07,11/08,11/09,11/12,11/14,11/15,11/16"],[18,"This week and next","11/10","11/27","11/12,11/14,11/15,11/16,11/18,11/19,11/21,11/22,11/23,11/26"]]},"Wed/Sat|Thanksgiving":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[4,"The days after","11/24","11/27","11/26"],[8,"The days before","11/20","11/27","11/21,11/22,11/23,11/26"],[8,"The week after","11/24","12/01","11/26,11/28,11/29,11/30"],[12,"The longest break","11/20","12/01","11/21,11/22,11/23,11/26,11/28,11/29,11/30"],[15,"This week and next","11/24","12/08","11/26,11/28,11/29,11/30,12/02,12/03,12/05,12/06,12/07"],[15,"About two weeks","11/17","12/01","11/18,11/19,11/21,11/22,11/23,11/26,11/28,11/29,11/30"],[15,"About two weeks","11/20","12/04","11/21,11/22,11/23,11/26,11/28,11/29,11/30,12/02,12/03"]]},"Wed/Sat|Christmas (observed)":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[4,"The days before","12/22","12/25","12/23"],[8,"The days after","12/22","12/29","12/23,12/26,12/27,12/28"],[11,"This week and next","12/22","01/01","12/23,12/26,12/27,12/28,12/30,12/31"],[12,"The longest break","12/18","12/29","12/19,12/20,12/21,12/23,12/26,12/27,12/28"],[15,"About two weeks","12/18","01/01","12/19,12/20,12/21,12/23,12/26,12/27,12/28,12/30,12/31"],[15,"About two weeks","12/15","12/29","12/16,12/17,12/19,12/20,12/21,12/23,12/26,12/27,12/28"]]},"Fri/Sat|New Year's Day":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[9,"The days after","01/01","01/09","01/03,01/04,01/05,01/06,01/07"],[18,"This week and next","01/01","01/18","01/03,01/04,01/05,01/06,01/07,01/10,01/11,01/12,01/13,01/14,01/17"]]},"Fri/Sat|Martin Luther King Jr. Day":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[4,"The days before","01/15","01/18","01/17"],[9,"The days after","01/15","01/23","01/17,01/19,01/20,01/21"],[11,"The longest break","01/08","01/18","01/10,01/11,01/12,01/13,01/14,01/17"],[16,"This week and next","01/15","01/30","01/17,01/19,01/20,01/21,01/24,01/25,01/26,01/27,01/28"],[16,"About two weeks","01/08","01/23","01/10,01/11,01/12,01/13,01/14,01/17,01/19,01/20,01/21"]]},"Fri/Sat|Washington's Birthday":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[4,"The days before","02/12","02/15","02/14"],[9,"The days after","02/12","02/20","02/14,02/16,02/17,02/18"],[11,"The longest break","02/05","02/15","02/07,02/08,02/09,02/10,02/11,02/14"],[16,"This week and next","02/12","02/27","02/14,02/16,02/17,02/18,02/21,02/22,02/23,02/24,02/25"],[16,"About two weeks","02/05","02/20","02/07,02/08,02/09,02/10,02/11,02/14,02/16,02/17,02/18"]]},"Fri/Sat|Memorial Day":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[4,"The days before","05/28","05/31","05/30"],[9,"The days after","05/28","06/05","05/30,06/01,06/02,06/03"],[11,"The longest break","05/21","05/31","05/23,05/24,05/25,05/26,05/27,05/30"],[16,"This week and next","05/28","06/12","05/30,06/01,06/02,06/03,06/06,06/07,06/08,06/09,06/10"],[16,"About two weeks","05/21","06/05","05/23,05/24,05/25,05/26,05/27,05/30,06/01,06/02,06/03"]]},"Fri/Sat|Juneteenth (observed)":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[9,"The days before","06/11","06/19","06/13,06/14,06/15,06/16,06/17"],[9,"The days after","06/18","06/26","06/20,06/21,06/22,06/23,06/24"],[16,"Before and after","06/11","06/26","06/13,06/14,06/15,06/16,06/17,06/20,06/21,06/22,06/23,06/24"],[18,"This week and next","06/18","07/05","06/20,06/21,06/22,06/23,06/24,06/27,06/28,06/29,06/30,07/01,07/04"]]},"Fri/Sat|Independence Day (observed)":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[4,"The days before","07/02","07/05","07/04"],[9,"The days after","07/02","07/10","07/04,07/06,07/07,07/08"],[11,"The longest break","06/25","07/05","06/27,06/28,06/29,06/30,07/01,07/04"],[16,"This week and next","07/02","07/17","07/04,07/06,07/07,07/08,07/11,07/12,07/13,07/14,07/15"],[16,"About two weeks","06/25","07/10","06/27,06/28,06/29,06/30,07/01,07/04,07/06,07/07,07/08"]]},"Fri/Sat|Labor Day":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[4,"The days before","09/03","09/06","09/05"],[9,"The days after","09/03","09/11","09/05,09/07,09/08,09/09"],[11,"The longest break","08/27","09/06","08/29,08/30,08/31,09/01,09/02,09/05"],[16,"This week and next","09/03","09/18","09/05,09/07,09/08,09/09,09/12,09/13,09/14,09/15,09/16"],[16,"About two weeks","08/27","09/11","08/29,08/30,08/31,09/01,09/02,09/05,09/07,09/08,09/09"]]},"Fri/Sat|Columbus Day":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[4,"The days before","10/08","10/11","10/10"],[9,"The days after","10/08","10/16","10/10,10/12,10/13,10/14"],[11,"The longest break","10/01","10/11","10/03,10/04,10/05,10/06,10/07,10/10"],[16,"This week and next","10/08","10/23","10/10,10/12,10/13,10/14,10/17,10/18,10/19,10/20,10/21"],[16,"About two weeks","10/01","10/16","10/03,10/04,10/05,10/06,10/07,10/10,10/12,10/13,10/14"]]},"Fri/Sat|Veterans Day":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[9,"The days before","11/05","11/13","11/07,11/08,11/09,11/10"],[10,"The days after","11/11","11/20","11/14,11/15,11/16,11/17,11/18"],[16,"Before and after","11/05","11/20","11/07,11/08,11/09,11/10,11/14,11/15,11/16,11/17,11/18"]]},"Fri/Sat|Thanksgiving":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[9,"The days before","11/19","11/27","11/21,11/22,11/23,11/24"],[10,"The days after","11/25","12/04","11/28,11/29,11/30,12/01,12/02"],[16,"Before and after","11/19","12/04","11/21,11/22,11/23,11/24,11/28,11/29,11/30,12/01,12/02"]]},"Fri/Sat|Christmas (observed)":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[9,"The days before","12/17","12/25","12/19,12/20,12/21,12/22,12/23"],[9,"The days after","12/24","01/01","12/26,12/27,12/28,12/29,12/30"],[16,"Before and after","12/17","01/01","12/19,12/20,12/21,12/22,12/23,12/26,12/27,12/28,12/29,12/30"]]},"Sun/Mon|New Year's Day":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[4,"The days after","01/01","01/04","01/02"],[11,"The week after","01/01","01/11","01/02,01/05,01/06,01/07,01/08,01/09"]]},"Sun/Mon|Martin Luther King Jr. Day":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[9,"The days before","01/10","01/18","01/12,01/13,01/14,01/15,01/16"],[9,"The days after","01/17","01/25","01/19,01/20,01/21,01/22,01/23"],[16,"Before and after","01/10","01/25","01/12,01/13,01/14,01/15,01/16,01/19,01/20,01/21,01/22,01/23"]]},"Sun/Mon|Washington's Birthday":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[9,"The days before","02/07","02/15","02/09,02/10,02/11,02/12,02/13"],[9,"The days after","02/14","02/22","02/16,02/17,02/18,02/19,02/20"],[16,"Before and after","02/07","02/22","02/09,02/10,02/11,02/12,02/13,02/16,02/17,02/18,02/19,02/20"]]},"Sun/Mon|Memorial Day":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[9,"The days before","05/23","05/31","05/25,05/26,05/27,05/28,05/29"],[9,"The days after","05/30","06/07","06/01,06/02,06/03,06/04,06/05"],[16,"Before and after","05/23","06/07","05/25,05/26,05/27,05/28,05/29,06/01,06/02,06/03,06/04,06/05"]]},"Sun/Mon|Juneteenth (observed)":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[4,"The days after","06/18","06/21","06/19"],[9,"The days before","06/13","06/21","06/15,06/16,06/17,06/19"],[11,"The week after","06/18","06/28","06/19,06/22,06/23,06/24,06/25,06/26"],[16,"This week and next","06/13","06/28","06/15,06/16,06/17,06/19,06/22,06/23,06/24,06/25,06/26"]]},"Sun/Mon|Independence Day (observed)":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[9,"The days before","06/27","07/05","06/29,06/30,07/01,07/02,07/03"],[9,"The days after","07/04","07/12","07/06,07/07,07/08,07/09,07/10"],[16,"Before and after","06/27","07/12","06/29,06/30,07/01,07/02,07/03,07/06,07/07,07/08,07/09,07/10"]]},"Sun/Mon|Labor Day":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[9,"The days before","08/29","09/06","08/31,09/01,09/02,09/03,09/04"],[9,"The days after","09/05","09/13","09/07,09/08,09/09,09/10,09/11"],[16,"Before and after","08/29","09/13","08/31,09/01,09/02,09/03,09/04,09/07,09/08,09/09,09/10,09/11"]]},"Sun/Mon|Columbus Day":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[9,"The days before","10/03","10/11","10/05,10/06,10/07,10/08,10/09"],[9,"The days after","10/10","10/18","10/12,10/13,10/14,10/15,10/16"],[16,"Before and after","10/03","10/18","10/05,10/06,10/07,10/08,10/09,10/12,10/13,10/14,10/15,10/16"]]},"Sun/Mon|Veterans Day":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[5,"The days before","11/07","11/11","11/09,11/10"],[5,"The days after","11/11","11/15","11/12,11/13"],[9,"Before and after","11/07","11/15","11/09,11/10,11/12,11/13"],[12,"The longest break","11/11","11/22","11/12,11/13,11/16,11/17,11/18,11/19,11/20"],[15,"About two weeks","11/11","11/25","11/12,11/13,11/16,11/17,11/18,11/19,11/20,11/23,11/24"],[16,"This week and next","11/07","11/22","11/09,11/10,11/12,11/13,11/16,11/17,11/18,11/19,11/20"]]},"Sun/Mon|Thanksgiving":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[5,"The days before","11/21","11/25","11/23,11/24"],[5,"The days after","11/25","11/29","11/26,11/27"],[9,"Before and after","11/21","11/29","11/23,11/24,11/26,11/27"],[12,"The longest break","11/25","12/06","11/26,11/27,11/30,12/01,12/02,12/03,12/04"],[15,"About two weeks","11/11","11/25","11/12,11/13,11/16,11/17,11/18,11/19,11/20,11/23,11/24"],[16,"This week and next","11/21","12/06","11/23,11/24,11/26,11/27,11/30,12/01,12/02,12/03,12/04"]]},"Sun/Mon|Christmas (observed)":{"hol":["01/01","01/18","02/15","05/31","06/18","07/05","09/06","10/11","11/11","11/25","12/24"],"cards":[[4,"The days after","12/24","12/27","12/25"],[9,"The days before","12/19","12/27","12/21,12/22,12/23,12/25"],[16,"About two weeks","12/12","12/27","12/14,12/15,12/16,12/17,12/18,12/21,12/22,12/23,12/25"]]}};
+// Proposal B layout: one centre card (the smallest break) and up to `slots` arrows each side.
+// A larger break goes to the side it leans toward: how far it reaches before the centre card's first
+// day, against how far it reaches past its last day. Each side runs smallest first, outward from the card.
+function layoutB(cards, slots) {
+  const minT = Math.min(...cards.map(c => c.t));
+  let best = null;
+  for (const base of cards.filter(c => c.t === minT)) {
+    const L = [], R = [], ties = []; let moved = 0;
+    for (const c of cards) { if (c === base) continue;
+      c._pe = base.s - c.s; c._fe = c.e - base.e; const lean = c._pe - c._fe;
+      (lean > 0 ? L : lean < 0 ? R : ties).push(c); }
+    for (const c of ties) (L.length <= R.length ? L : R).push(c);
+    const shift = (from, to) => { while (from.length > slots && to.length < slots) {
+      const c = from.reduce((a, b) => Math.abs(b._pe - b._fe) < Math.abs(a._pe - a._fe) ? b : a);
+      from.splice(from.indexOf(c), 1); to.push(c); moved++; } };
+    shift(L, R); shift(R, L);
+    L.sort((a, b) => a.t - b.t || a._pe - b._pe || a.n - b.n); R.sort((a, b) => a.t - b.t || a._fe - b._fe || a.n - b.n);
+    const res = { base, left: L.slice(0, slots), right: R.slice(0, slots), miss: [...L.slice(slots), ...R.slice(slots)], moved };
+    res.odd = res.left.filter(c => c._pe <= 0).length + res.right.filter(c => c._fe <= 0).length;
+    if (!best || res.miss.length < best.miss.length || (res.miss.length === best.miss.length && res.odd + res.moved < best.odd + best.moved)) best = res;
+  }
+  return best;
+}
+const OFFS = ["Sat/Sun", "Wed/Sun", "Wed/Sat", "Fri/Sat", "Sun/Mon"];
+const HOLS = [...new Set(Object.keys(DATA).map(k => k.split("|")[1]))];
+const SHORT = n => n.replace("Martin Luther King Jr. Day", "MLK Day").replace(" (observed)", "").replace("Washington's Birthday", "Presidents Day");
+const Y = 2027, DAY = 864e5, DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const ix = md => { const [m, d] = md.split("/").map(Number); return Math.round((Date.UTC(Y, m - 1, d) - Date.UTC(Y, 0, 1)) / DAY); };
+const dt = i => new Date(Date.UTC(Y, 0, 1) + i * DAY);
+const fmt = i => { const t = dt(i); return DOW[t.getUTCDay()] + " " + MON[t.getUTCMonth()] + " " + t.getUTCDate(); };
+const $ = (s, r = document) => r.querySelector(s);
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const cardsOf = k => DATA[k].cards.map((c, n) => ({ n, t: c[0], s: ix(c[2]), e: ix(c[3]), pto: c[4].split(",").map(ix) }));
+let cur = { off: "Wed/Sun", hol: HOLS[1], slots: 3 };
+
+function lines(c) {
+  return `<span class="l1">${c.t} days off</span><span class="l2">${fmt(c.s)} – ${fmt(c.e)}</span><span class="l3">${c.pto.length} PTO day${c.pto.length === 1 ? "" : "s"}</span>`;
+}
+function render() {
+  const key = cur.off + "|" + cur.hol, d = DATA[key], cards = cardsOf(key);
+  const stack = $("#pB .stack"), calBox = $("#pB .cal"), map = $("#map");
+  stack.innerHTML = ""; calBox.innerHTML = ""; map.innerHTML = "";
+  $("#engine").innerHTML = `<b>What the planner shows today for ${esc(cur.off)} off, ${esc(SHORT(cur.hol))}:</b> ${cards.length} card${cards.length === 1 ? "" : "s"}, <span class="fig">${cards.map(c => c.t).join(" / ")}</span> days off.`;
+  if (!cards.length) { stack.textContent = "The engine offers no break here."; $("#reach").innerHTML = ""; return; }
+  const W = layoutB(cards, cur.slots), hol = d.hol.map(ix), offDow = cur.off.split("/").map(x => DOW.indexOf(x));
+  // calendar
+  const lo0 = Math.min(...cards.map(c => c.s)) - 2, hi0 = Math.max(...cards.map(c => c.e)) + 2;
+  const lo = lo0 - dt(lo0).getUTCDay(), hi = hi0 + (6 - dt(hi0).getUTCDay());
+  const state = el("div", "state"), grid = el("div", "grid"), cells = new Map();
+  ["S", "M", "T", "W", "T", "F", "S"].forEach(x => grid.appendChild(el("div", "dow", x)));
+  for (let i = lo; i <= hi; i++) { const t = dt(i), c = el("div", "day", `${t.getUTCDate()}${t.getUTCDate() === 1 || i === lo ? ` <span class="m">${MON[t.getUTCMonth()]}</span>` : ""}`);
+    if (hol.includes(i)) c.classList.add("hol"); else if (offDow.includes(t.getUTCDay())) c.classList.add("off"); cells.set(i, c); grid.appendChild(c); }
+  calBox.append(state, grid);
+  // card
+  const bc = el("div", "bc"), mid = el("button", "mid"); mid.type = "button";
+  let pinned = null; const zones = [];
+  const paint = (c, how) => {
+    const show = c || pinned;
+    cells.forEach((cell, i) => { cell.classList.toggle("span", !!show && i >= show.s && i <= show.e); cell.classList.toggle("pto", !!show && show.pto.includes(i)); });
+    state.innerHTML = show ? `<b>${c ? how : "Pinned"}:</b> ${show.t} days off, ${fmt(show.s)} – ${fmt(show.e)}, ${show.pto.length} PTO` : "Nothing selected. Hover or tap the card or an arrow.";
+    mid.innerHTML = lines(show || W.base);
+    zones.forEach(z => { z.b.classList.toggle("hot", z.c === c && !!c); z.b.classList.toggle("pin", z.c === pinned); if (z.row) { z.row.classList.toggle("hot", z.c === c && !!c); z.row.classList.toggle("pin", z.c === pinned); } });
+    bc.classList.toggle("pin", !!pinned);
+  };
+  const wire = (node, c) => { node.addEventListener("mouseenter", () => paint(c, "Preview")); node.addEventListener("mouseleave", () => paint(null));
+    node.addEventListener("focus", () => paint(c, "Preview")); node.addEventListener("blur", () => paint(null));
+    node.addEventListener("click", () => { pinned = pinned === c ? null : c; paint(null); }); };
+  const sym = (ch, k) => esc(ch.repeat(k));
+  const arrow = (side, k) => { const c = (side === "L" ? W.left : W.right)[k - 1], b = el("button", "ar" + (side === "R" ? " r" : ""), sym(side === "L" ? "<" : ">", k));
+    b.type = "button"; b.setAttribute("aria-label", `${k} step${k > 1 ? "s" : ""} ${side === "L" ? "earlier" : "later"}`);
+    if (!c) b.disabled = true; else { wire(b, c); zones.push({ b, c, side, k }); } return b; };
+  for (let k = cur.slots; k >= 1; k--) bc.appendChild(arrow("L", k));
+  wire(mid, W.base); zones.push({ b: mid, c: W.base, side: "C", k: 0 }); bc.appendChild(mid);
+  for (let k = 1; k <= cur.slots; k++) bc.appendChild(arrow("R", k));
+  stack.appendChild(bc);
+  // map table
+  map.innerHTML = "<thead><tr><th>Arrow</th><th>Days off</th><th>From – to</th><th>PTO</th></tr></thead>";
+  const tb = el("tbody"); map.appendChild(tb);
+  const order = [...zones.filter(z => z.side === "L").sort((a, b) => b.k - a.k), ...zones.filter(z => z.side === "C"), ...zones.filter(z => z.side === "R").sort((a, b) => a.k - b.k)];
+  for (const z of order) { const c = z.c, odd = (z.side === "L" && c._pe <= 0) || (z.side === "R" && c._fe <= 0);
+    const tr = el("tr", z.side === "C" ? "ctr" : "", `<td class="fig">${z.side === "C" ? "card" : sym(z.side === "L" ? "<" : ">", z.k)}${odd ? " †" : ""}</td><td class="fig">${c.t}</td><td>${fmt(c.s)} – ${fmt(c.e)}</td><td class="fig">${c.pto.length}</td>`);
+    tr.tabIndex = 0; wire(tr, c); z.row = tr; tb.appendChild(tr); }
+  $("#reach").innerHTML = `<b>Reaches <span class="fig">${cards.length - W.miss.length}</span> of the <span class="fig">${cards.length}</span> breaks the engine offers here.</b>` +
+    (W.miss.length ? ` Not reachable:<ul>${W.miss.map(c => `<li><span class="fig">${c.t}</span> days off, ${fmt(c.s)} – ${fmt(c.e)}, ${c.pto.length} PTO</li>`).join("")}</ul>` : "");
+  paint(null);
+}
+function coverage() {
+  const run = slots => { let tot = 0, got = 0, full = 0, n = 0; for (const k of Object.keys(DATA)) { const c = cardsOf(k); if (!c.length) continue; const r = layoutB(c, slots); n++; tot += c.length; got += c.length - r.miss.length; if (!r.miss.length) full++; } return `${got} of ${tot} breaks, ${full} of ${n} cards complete`; };
+  $("#cov").textContent = `three arrows: ${run(3)}. Two arrows: ${run(2)}.`;
+}
+function seg(id, opts, key, label) {
+  const box = $(id);
+  opts.forEach(o => { const b = el("button", "", esc(label ? label(o) : o)); b.type = "button"; b.setAttribute("aria-pressed", String(cur[key] === o));
+    b.addEventListener("click", () => { cur[key] = o; [...box.children].forEach(x => x.setAttribute("aria-pressed", String(x === b))); render(); }); box.appendChild(b); });
+}
+seg("#seg-off", OFFS, "off"); seg("#seg-hol", HOLS, "hol", SHORT); seg("#seg-slots", [2, 3], "slots", String); coverage(); render();
+</script>
+</body>
+</html>
