@@ -287,7 +287,7 @@ function persPtoBtn(p) {
 function renderPersonal() {
   $("pers-list").innerHTML = PERS.map(p => { const idle = !persDirty(p), clr = idle ? "Nothing to clear" : "Clear: PTO off, and back to " + YEAR + " only";
     return `<li><div class="pl1"><button type="button" class="pd" data-id="${p.id}" title="Show on the calendar">${mmdd(p.m, p.d)}</button><button type="button" class="pn" data-id="${p.id}" title="${esc(p.name)}">${esc(p.name)}</button><button type="button" class="x" data-id="${p.id}" aria-label="Remove ${esc(p.name)}" title="Remove">×</button></div>`
-      + `<div class="pl2">${persPtoBtn(p)}<button type="button" class="rep${p.mode === "off" ? "" : " yr"}" data-id="${p.id}" aria-label="${esc(modeAria(p.mode))}. Change" title="Click to change">${modeLabel(p.mode)}</button><button type="button" class="clr${idle ? " idle" : ""}" data-id="${p.id}" title="${esc(clr)}" aria-label="${esc(clr)}">Clear</button></div></li>`; }).join("");
+      + `<div class="pl2">${persPtoBtn(p)}<button type="button" class="rep${p.mode === "off" ? "" : " yr"}" data-id="${p.id}" aria-label="${esc(modeAria(p.mode))}. Change" title="Click to change">${modeLabel(p.mode)}</button><button type="button" class="clr" data-id="${p.id}" title="${esc(clr)}" aria-label="${esc(clr)}">Clear</button></div></li>`; }).join("");
   const ok = !!persValid($("pers-date").value); $("pers-go").classList.toggle("ready", ok);
 }
 const persErr = (msg, el) => { $("pers-err").textContent = msg; if (el) { el.setAttribute("aria-invalid", "true"); el.focus(); } };
