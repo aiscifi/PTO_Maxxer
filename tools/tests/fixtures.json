@@ -52,6 +52,7 @@
   "rules": [
     { "name": "Sat/Sun, all Federal holidays", "off": ["Sat", "Sun"], "groups": 11 },
     { "name": "Wed/Sun, all Federal holidays", "off": ["Wed", "Sun"], "groups": 11 },
-    { "name": "Wed/Sat, all Federal holidays", "off": ["Wed", "Sat"], "groups": 11 }
+    { "name": "Wed/Sat, all Federal holidays", "off": ["Wed", "Sat"], "groups": 11 },
+    { "name": "9/80 (Sat/Sun, and Fri every other week), all Federal holidays", "off": ["Sat", "Sun"], "off2": ["Fri", "Sat", "Sun"], "groups": 11 }
   ]
 }

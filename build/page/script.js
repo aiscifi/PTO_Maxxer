@@ -104,6 +104,7 @@ const FED_LINK = LINKS["*bank"]?.[0];   // the Federal Reserve schedule, linked 
 // ---------- state (the scenario on screen; kept by the scenarios section at the end) ----------
 const S = {
   weekOff: DAYNAMES.map(d => META.defaults.weekOff.includes(d)),
+  week2: null,   // PTO-012: null on a weekly schedule; on a two-week one, the days off of the odd weeks (weekOff holds the even weeks)
   bank: Object.fromEntries(BANK.map(h => [h.id, h.def])),
   // per year: PTO days. The header shows the first year only (how later years show is not decided yet).
   bal: Object.fromEntries(YEARS.map(y => [y, { grant: META.defaults.grant }])),
@@ -123,7 +124,12 @@ const srcTag = e => (e.top === "world" || e.top === "region" ? ` <span class="sr
 
 // ---------- day status ----------
 const bankAt = i => BANK.find(h => h.i === i && S.bank[h.id]);
-const regOff = i => S.weekOff[dowOf(i)] || !!bankAt(i);
+// PTO-012: weeks are counted from the Sunday on or before the first day, so a two-week schedule keeps its place across years.
+const WEEK0 = dowOf(0);
+const weekPar = i => ((Math.floor((i + WEEK0) / 7) % 2) + 2) % 2;
+const patFor = par => S.week2 && par ? S.week2 : S.weekOff;
+const schedOff = i => patFor(weekPar(i))[dowOf(i)];
+const regOff = i => schedOff(i) || !!bankAt(i);
 const isOff = i => regOff(i) || PTO.has(i);
 const inRange = i => i >= 0 && i < NDAYS;
 // PTO-005: once the first year starts, days before today are view only.
@@ -177,16 +183,34 @@ function buildPkg() {
     Object.assign(S.bank, pkgMap(pk)); prune(); renderSchedule(); baseChanged(); });
   Object.assign(S.bank, pkgMap(PKGS[0]));   // Federal is the default schedule
 }
+// PTO-012: Your Schedule. Weekly shows one row. 9/80 shows two: the top row is always the week
+// that holds today, the bottom row the week after, and the pattern repeats every two weeks.
+function schedChanged() { prune(); renderSchedule(); baseChanged(); }
+function pickSched(k) {
+  const now = weekPar(TODAY_I), cur = patFor(now).slice();
+  if (k === "week") { S.weekOff = cur; S.week2 = null; }
+  else if (!S.week2) { const other = cur.slice(); other[5] = true;      // 9/80: every other Friday off, starting next week
+    if (now) { S.weekOff = other; S.week2 = cur; } else { S.weekOff = cur; S.week2 = other; } }
+  schedChanged();
+}
 function renderSchedule() {
-  const el = $("week"); el.innerHTML = "";
+  const now = weekPar(TODAY_I), two = !!S.week2;
   // US week progression, matching the month grids' S M T W T F S header.
   // PTO-077 tracks making the week start follow the user's geography.
-  [0,1,2,3,4,5,6].forEach(d => {
-    const b = document.createElement("button"); b.type = "button"; b.id = "wk-" + d; b.textContent = DSH[d];
-    b.setAttribute("aria-pressed", !!S.weekOff[d]); b.setAttribute("aria-label", `${DSH[d]}: ${S.weekOff[d] ? "day off" : "workday"}`);
-    b.addEventListener("click", () => { S.weekOff[d] = !S.weekOff[d]; prune(); renderSchedule(); baseChanged(); });
-    el.appendChild(b);
+  [["week", now], ["week2", 1 - now]].forEach(([id, par], r) => {
+    const el = $(id), pat = patFor(par); el.innerHTML = "";
+    [0,1,2,3,4,5,6].forEach(d => {
+      const b = document.createElement("button"); b.type = "button"; b.id = (r ? "wk2-" : "wk-") + d; b.textContent = DSH[d];
+      b.setAttribute("aria-pressed", !!pat[d]);
+      b.setAttribute("aria-label", `${two ? (r ? "Next week, " : "This week, ") : ""}${DSH[d]}: ${pat[d] ? "day off" : "workday"}`);
+      b.addEventListener("click", () => { pat[d] = !pat[d]; schedChanged(); });
+      el.appendChild(b);
+    });
   });
+  // The second week keeps its space when it is not in use, so nothing below it moves.
+  $("week2").style.visibility = two ? "" : "hidden"; $("week2").inert = !two;
+  $("sp-week").setAttribute("aria-pressed", !two); $("sp-980").setAttribute("aria-pressed", two);
+  $("swapwk").style.visibility = two ? "" : "hidden"; $("swapwk").inert = !two;
   const lg = $("legal"); lg.innerHTML = ""; let lastY = null;
   for (const h of BANK) {
     const y = yearOf(BANK_BY_ID[h.of].i); if (!YEARS.includes(y)) continue;   // lead-out holidays stay on, unlisted
@@ -434,7 +458,7 @@ function renderDetail() {
   if (selDay === null) { el.innerHTML = ""; return; }   // no stale day once nothing is selected
   const i = selDay, bk = bankAt(i), tags = [];
   if (bk) tags.push(`<span class="tag legal">${holKind(bk)}</span>`);
-  else if (S.weekOff[dowOf(i)]) tags.push(`<span class="tag">Regular day off</span>`);
+  else if (schedOff(i)) tags.push(`<span class="tag">Regular day off</span>`);
   if (!regOff(i)) tags.push(`<span class="tag">${viewOnly(i) ? "View only" : "Workday"}</span>`);
   const all = at(i).filter(e => !e.bank || S.bank[e.bank]);
   const vis = all.filter(visible), hid = all.filter(e => !visible(e));
@@ -939,7 +963,7 @@ const SCN_BTN = [];
 let SCN_DEFAULT = "";
 const scnName = k => SCN.list[k].name || SCN_NAMES[k];
 function snapshot() {
-  return { years: YEARS.slice(), weekOff: S.weekOff.map(Boolean),
+  return { years: YEARS.slice(), weekOff: S.weekOff.map(Boolean), week2: S.week2 ? S.week2.map(Boolean) : null,
     bank: Object.fromEntries(BANK.map(h => [h.id, !!S.bank[h.id]])),
     grant: Object.fromEntries(YEARS.map(y => [y, S.bal[y].grant])),
     pto: [...PTO].sort((a, b) => a - b),
@@ -955,6 +979,7 @@ function applyScenario(d) {
   const wk = Array.isArray(d.weekOff) ? d.weekOff : def.weekOff, bank = obj(d.bank), grant = obj(d.grant);
   for (const p of PERS) unplace(p); PERS.length = 0;       // reminders live inside the day lists, so they leave first
   S.weekOff = DAYNAMES.map((_, k) => !!wk[k]);
+  S.week2 = Array.isArray(d.week2) && d.week2.length === 7 ? d.week2.map(Boolean) : null;
   for (const h of BANK) S.bank[h.id] = h.id in bank ? !!bank[h.id] : def.bank[h.id];
   for (const y of YEARS) { const g = parseInt(grant[y], 10); S.bal[y].grant = g >= 0 ? g : def.grant[y]; }
   PTO.clear(); for (const i of arr(d.pto)) if (Number.isInteger(i) && inRange(i)) PTO.add(i);
@@ -1082,6 +1107,9 @@ function scnInit() {
   SCN.last = scnSerial(); paintTabs();
 }
 
+$("sp-week").addEventListener("click", () => pickSched("week"));
+$("sp-980").addEventListener("click", () => pickSched("980"));
+$("swapwk").addEventListener("click", () => { if (S.week2) { [S.weekOff, S.week2] = [S.week2, S.weekOff]; schedChanged(); } });
 prune(); buildYear(); buildPkg(); renderSchedule(); renderPersonal(); renderTree(); computeSugs(); ptoChanged(); renderSelList();
 scnInit();
 
