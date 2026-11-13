@@ -9,10 +9,6 @@ world.json; `… node scripts/regional.js` → regional.json (npm i date-holiday
   `dedup.py`), `assemble.py`.
 - `assemble.py` in full: `template.html` with `/*SCRIPT*/` → `script.js`, then `/*DATA*/` →
   `work/data2.js`. Two string substitutions.
-- **v.13 was the last build by a real `./build.sh` run** (chat 6). Everything since has been page-code
-  edits published straight to the artifact.
-- **Writing files back is cheap:** `project_write` with `local_path` uploads without putting the
-  contents in context.
 
 ### The two verification harnesses (chat 12) — neither needs the real data
 Both are quick to rebuild and are the reason v0.3.j could be verified without the 411 KB block.

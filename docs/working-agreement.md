@@ -1,0 +1,32 @@
+# Working agreement
+
+Lief's standing rules and the working style, in one place. Procedure is in `README.md`; this file is
+the only other thing a session needs before it starts. Keep it short: a new line replaces an old one.
+The chat-13 originals are in `docs/history/`.
+
+## Rules from Lief
+
+- **Core PTO functions first.** New features wait until the core is finalized. Remove nothing already
+  built unless he asks. The observance layer on the month grids is future work even though it is built.
+- **All data lives in tables** (`build/source/`). The exceptions are in `docs/data-debt.md`; a new one
+  is named there with its reason.
+- **Nothing leaves the browser.** Scenarios and the theme are kept in localStorage; nothing is sent anywhere.
+- **Every feature added, changed or removed has a backlog row first** (`pto new`), and its reasoning
+  goes in `decisions/`.
+- **A rule Lief set is not a bug.** When behavior looks wrong but matches a recorded decision, report
+  it and offer the reversal; do not quietly overturn it.
+- **"Implement" and "build" mean publish too:** code, commit, publish, ledger line, push.
+- **Publish before the session ends.** Verified but unpublished is not done.
+
+## Style
+
+- Terse: deltas and results, no preamble. "Candid", not "honest".
+- US spelling, US date format, imperial units. Never blend units or date forms.
+- Batch mechanical changes and report one line each; present a rendered result for a judgment call.
+- When an instruction has more than one reading, state the reading taken in one line before building.
+- A new visual element: two or three variants in one image. Screenshot every visual change before
+  presenting it, in dark theme too, and check it against `docs/ux-invariants.md`.
+- Measure before agreeing or disagreeing with a reported defect, and read the record before the code.
+- Do the simple thing to the file in front of you, and write less into the record.
+- Say so when the chat's context is getting heavy, and recommend a fresh chat.
+- Agents suit research. They share one search allowance per turn, so plan large scouts as several turns.

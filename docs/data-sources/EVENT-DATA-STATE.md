@@ -1,32 +1,24 @@
 # EVENT DATA STATE - 0.7 event data thread (PTO-122, PTO-123)
 
-A parallel thread to the main page work. It has its own state file so the two never edit the same
-page. The root `STATE.md` carries one pointer line to this file and nothing else about this work.
-Maintained by Claude at the close of each data-thread session. Last updated: chat 20, 11/13/2026.
+The data thread's one page. The root `STATE.md` belongs to the main thread and carries one pointer line
+to this file. Maintained by Claude at the close of each data-thread session. Last updated: 11/13/2026.
 
 ## Rules of this thread
 
-- Open the usual way (`README.md`), then read this file instead of the root `STATE.md` next steps.
-- Pull before every commit; push immediately after.
-- Touch only `docs/data-sources/`, `decisions/PTO-122.md` and `decisions/PTO-123.md`.
-- Never touch `build/`, the root `STATE.md` or `README.md`. Nothing from this thread enters
-  `build/source/` until the 0.7 ingest (see the checklist at the foot).
-- New backlog rows are rare: pull, `pto new`, commit and push in one step, so two threads cannot
-  mint the same ID.
+Procedure, what this thread owns, pull-and-push and the permissions-versus-decisions rule are in
+`README.md` (Two threads, Session procedure). Read this file in place of the root `STATE.md`.
+Specific to this thread:
+
 - Names and dates only are taken from any source. No descriptions are copied. Aggregators are
   finding aids and link targets, never the attesting source.
+- Recommendations are evaluated before work starts: propose first and build on Lief's word.
 
 ## Next session starts here
 
 Phase 2: propose the per-entry schema and the tier rubric, then source a 50-row pilot drawn from the
 calendarr entries (a spread across celeb, aware, usobs, relig and un), and stop for Lief's review.
 Deliver the pilot as a table under this folder plus a readable spreadsheet sent in the chat.
-Lief's standing rule for this thread: recommendations are evaluated before work starts, so propose
-first and build on his word. Normal chat iteration applies; the no-prompt rule is about permissions.
-
-Learned in chat 20: `add_repo` with push access was refused until Lief typed the instruction, so the
-first message of a data-thread chat should carry 'Attach aiscifi/PTO_Maxxer with push access'.
-Agents share one search allowance per turn (it ran out at about 200 searches across five agents), and
+Learned in chat 20: agents share one search allowance per turn (it ran out at about 200 searches across five agents), and
 an agent may only fetch a URL that a search returned; plan second passes as smaller, separate turns.
 
 ## Where things stand
