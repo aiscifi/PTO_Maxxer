@@ -16,7 +16,7 @@ Specific to this thread:
 ## Next session starts here
 
 Registry second pass, approved by Lief in chat 24 ahead of phase 2. Four batches, one turn each:
-1. English observance batch, National Day Calendar, Chase's - done in chat 24 (36 rows moved to verified).
+1. English observance batch, National Day Calendar, Chase's - done in chat 24 (58 rows moved to verified).
 2. The remaining unverified rows outside that batch (39 at the start of chat 24).
 3. Countries: Belgium, Denmark, Arabic-language, Hindi; thicken Korea, China, Norway, Iceland, Italy,
    Mexico, Brazil; official URLs for NO, DK, FI, IS, MX, BR.
@@ -24,9 +24,9 @@ Registry second pass, approved by Lief in chat 24 ahead of phase 2. Four batches
 Then `reuse-assessment.md` in this folder: what the licenses found allow for a non-commercial, public page.
 Then phase 2.
 
-How fetching works (chat 24): a URL taken from the registry file needs Lief's approval in the chat and
-times out if he is away; a URL returned by a search does not. Small aggregator sites are mostly not
-returned by search, so their rows stay N until Lief is present to approve direct fetches (list below).
+How fetching works (chat 24): a URL taken from the registry file needs Lief's approval and times out if
+he is away. A URL returned by a search, linked from a fetched page, or pasted into the chat by Lief does
+not. So for each batch: print the URL list, Lief pastes it back with "fetch these", then fetch.
 Agents share one search allowance per turn; three agents at 30 searches each ran without running out.
 
 ## Where things stand
@@ -35,7 +35,7 @@ Agents share one search allowance per turn; three agents at 30 searches each ran
 |---|---|---|
 | 0 | count entries per source | Done. Figures in `decisions/PTO-122.md` |
 | 0.5 | scout about 100 sites | Done, first pass. `site-registry.tsv`, 281 rows, 212 domains |
-| 1 | license and terms audit | Second pass under way. Same file; 219 rows read, 62 not |
+| 1 | license and terms audit | Second pass under way. Same file; 241 rows read, 40 not |
 | 2 | schema, tier rubric, 50-row pilot on calendarr entries | Next. Ends in Lief's review |
 | 3 | bulk sourcing, default-visible days first | Not started |
 | 4 | country registry (PTO-123), US first | Not started |
@@ -53,10 +53,8 @@ calendarr, which cites no source for any day.
 
 ## Gaps in the registry
 
-- Batch 1 leftovers, need a direct fetch with Lief present: National Day Archives, awareness-days.co.uk,
-  Wellcat, Foodimentary, Holiday Insights, Brownielocks, Holidays and Observances, Holidays Calendar,
-  AnydayGuide, Cute Calendar, Days.to, What National Day Is It, holidaycalendar.io, Calendar Of The Day,
-  days.fead.co, CharityVillage, HolidayAPI terms, tina-rt/international-day, seven Wikipedia list pages.
+- Batch 1 leftovers: Foodimentary and the Cute Calendar imprint disallow automated fetching; Days.to and
+  the National Day Calendar terms page fail at the site; the Hallmark holiday article came back garbled.
 - Chase's Calendar of Events: no publisher page found; a library copy is the way to read it.
 - Batches 2 to 4 above are not started.
 
@@ -68,7 +66,9 @@ Nothing found so far breaks the proposed fields; three additions are candidates:
   (nth weekday, Easter-relative, lunar or sighting-based). An entry needs start, end and a rule, not one date.
 - attribution: permissive official sources still set conditions (CC BY 3.0 AU, Irish PSI, canada.ca
   non-commercial terms), so the license field needs the required credit line beside it.
-Also: origin should be able to say "paid registration" (National Day Calendar, National Day Archives).
+Also: origin should be able to say "paid registration" (National Day Calendar, National Day Archives at
+$995 to $2,495, holidaycalendar.io). holidaycalendar.io sorts entries into mandate, institution or brand,
+and cultural emergence, which is a workable value list for origin.
 
 ## Proposed, not yet approved by Lief
 
@@ -79,6 +79,9 @@ Also: origin should be able to say "paid registration" (National Day Calendar, N
 - The country registry as status columns on `countries.tsv`.
 
 ## Open questions for Lief
+
+- Wellcat (Thomas and Ruth Roy) claims copyright over its 80-plus holidays and gives a contact email:
+  the first clear candidate for a permission request, if he wants those days.
 
 - date-holidays data is CC BY-SA 3.0, so attribution and share-alike already apply to the world and
   regional rows the page ships. What license the project gives its own data file is undecided.
