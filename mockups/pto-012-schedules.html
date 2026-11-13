@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>PTO-012 mockup: Your Schedule modes</title>
-<!-- PTO-012, chat 23. A standalone mockup for review. Never part of the page or the build. Add ?light to see the light theme. -->
+<!-- PTO-012, chat 23. Version 2 (Lief: always two weeks, pills fill the days, mandated days off below). A standalone mockup for review. Never part of the page or the build. Add ?light to see the light theme. -->
 <style>
 :root {
   --bg: #F2F4F7; --surface: #FFFFFF; --ink: #131A2B; --muted: #5A6377; --line: #D7DCE5;
@@ -57,47 +57,32 @@ h2 { font-family: var(--f-display); font-size: 18px; margin: 0; }
 .hol { font-size: 13px; margin-top: 8px; display: grid; gap: 5px; } .hol label { display: flex; gap: 8px; align-items: center; color: var(--muted); }
 .hol .bx { width: 14px; height: 14px; border: 1px solid var(--line); border-radius: 3px; display: inline-block; } .hol .bx.c { background: var(--c-legal); border-color: var(--c-legal); }
 .hol label.c { color: var(--ink); }
+.disc { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13px; font-weight: 600; display: flex; gap: 8px; }
+.disc span { margin-left: auto; font-weight: 400; color: var(--muted); font-size: 12px; }
+.hint { font-size: 11.5px; color: var(--muted); margin: 8px 0 -4px; }
 </style></head><body>
 <script>document.documentElement.dataset.theme = location.search.includes("light") ? "light" : "dark";</script>
 <div class="grid">
-
-<div><p class="cap">A. 1 week (today's panel + the mode row)</p>
-<div class="panel"><h2>Your Schedule</h2><p class="pnote">Select the days you don't work</p>
-<div class="pkgs"><span class="on">1 week</span><span>2 weeks</span><span>Rotation</span><span>Teacher</span></div>
-<div class="week"><button aria-pressed="true">S</button><button aria-pressed="false">M</button><button aria-pressed="false">T</button><button aria-pressed="false">W</button><button aria-pressed="false">T</button><button aria-pressed="false">F</button><button aria-pressed="true">S</button></div>
-</div></div>
-
-<div><p class="cap">B. 2 weeks (shown as a 9/80)</p>
-<div class="panel"><h2>Your Schedule</h2><p class="pnote">Select the days you don't work, for two weeks. The pattern repeats.</p>
-<div class="pkgs"><span>1 week</span><span class="on">2 weeks</span><span>Rotation</span><span>Teacher</span></div>
-<p class="wl"><span><b>This week</b> &nbsp;Nov 8 - 14</span></p>
-<div class="week"><button aria-pressed="true">S</button><button aria-pressed="false">M</button><button aria-pressed="false">T</button><button aria-pressed="false">W</button><button aria-pressed="false">T</button><button aria-pressed="false">F</button><button aria-pressed="true">S</button></div>
-<p class="wl"><span><b>Next week</b> &nbsp;Nov 15 - 21</span><span class="swap">Swap weeks</span></p>
-<div class="week"><button aria-pressed="true">S</button><button aria-pressed="false">M</button><button aria-pressed="false">T</button><button aria-pressed="false">W</button><button aria-pressed="false">T</button><button aria-pressed="true">F</button><button aria-pressed="true">S</button></div>
-</div></div>
-
-<div><p class="cap">C. Rotation (shown as 4 on, 4 off) + holidays set to None</p>
-<div class="panel"><h2>Your Schedule</h2><p class="pnote">A repeating run of days on and days off</p>
-<div class="pkgs"><span>1 week</span><span>2 weeks</span><span class="on">Rotation</span><span>Teacher</span></div>
-<div class="chips"><span class="chip on">4 on, 4 off</span><span class="chip">24/48</span><span class="chip">48/96</span></div>
-<div class="rot">Work <span class="num">4</span> then off <span class="num">4</span></div>
-<div class="rot">A first day on <span class="dt">11/16</span></div>
-<p class="wl"><span><b>Your next 16 days</b></span></p>
-<div class="strip"><i class="">16</i><i class="">17</i><i class="">18</i><i class="">19</i><i class="o">20</i><i class="o">21</i><i class="o">22</i><i class="o">23</i><i class="">24</i><i class="">25</i><i class="">26</i><i class="">27</i><i class="o">28</i><i class="o">29</i><i class="o">30</i><i class="o">1</i></div>
-</div>
-<div class="panel"><h2>Employer Holidays</h2><p class="pnote">Tick the holidays you know you get off</p>
-<div class="pkgs"><span>Federal</span><span>Bank</span><span>Essential</span><span>All</span><span class="on">None</span></div>
-<div class="hol"><label><span class="bx"></span>New Year's Day</label><label><span class="bx"></span>Memorial Day</label><label class="c"><span class="bx c"></span>Thanksgiving</label><label class="c"><span class="bx c"></span>Christmas Day</label><label><span class="bx"></span>...</label></div>
-</div></div>
-
-<div><p class="cap">D. Teacher</p>
-<div class="panel"><h2>Your Schedule</h2><p class="pnote">A school week, plus breaks that cost no PTO. Edit the dates to match your district.</p>
-<div class="pkgs"><span>1 week</span><span>2 weeks</span><span>Rotation</span><span class="on">Teacher</span></div>
-<div class="week"><button aria-pressed="true">S</button><button aria-pressed="false">M</button><button aria-pressed="false">T</button><button aria-pressed="false">W</button><button aria-pressed="false">T</button><button aria-pressed="false">F</button><button aria-pressed="true">S</button></div>
+<div><p class="cap">A. Default (Mon-Fri)</p><div class="panel"><h2>Your Schedule</h2><p class="pnote">Select the days you don't work</p>
+<p class="wl" style="margin-top:2px"><span><b>This week</b> &nbsp;Nov 8 - 14</span></p><div class="week"><button aria-pressed="true">S</button><button aria-pressed="false">M</button><button aria-pressed="false">T</button><button aria-pressed="false">W</button><button aria-pressed="false">T</button><button aria-pressed="false">F</button><button aria-pressed="true">S</button></div>
+<p class="wl"><span><b>Next week</b> &nbsp;Nov 15 - 21</span><span class="swap">&#10003; Same as this week</span></p><div class="week"><button aria-pressed="true">S</button><button aria-pressed="false">M</button><button aria-pressed="false">T</button><button aria-pressed="false">W</button><button aria-pressed="false">T</button><button aria-pressed="false">F</button><button aria-pressed="true">S</button></div>
+<div class="chips"><span class="chip">4 on, 4 off</span><span class="chip">24/48</span><span class="chip">48/96</span></div><p class="disc">&#9656; Mandated days off <span>none</span></p></div></div>
+<div><p class="cap">B. Two different weeks (a 9/80)</p><div class="panel"><h2>Your Schedule</h2><p class="pnote">Select the days you don't work</p>
+<p class="wl" style="margin-top:2px"><span><b>This week</b> &nbsp;Nov 8 - 14</span></p><div class="week"><button aria-pressed="true">S</button><button aria-pressed="false">M</button><button aria-pressed="false">T</button><button aria-pressed="false">W</button><button aria-pressed="false">T</button><button aria-pressed="false">F</button><button aria-pressed="true">S</button></div>
+<p class="wl"><span><b>Next week</b> &nbsp;Nov 15 - 21</span><span class="swap">Swap weeks</span></p><div class="week"><button aria-pressed="true">S</button><button aria-pressed="false">M</button><button aria-pressed="false">T</button><button aria-pressed="false">W</button><button aria-pressed="false">T</button><button aria-pressed="true">F</button><button aria-pressed="true">S</button></div>
+<div class="chips"><span class="chip">4 on, 4 off</span><span class="chip">24/48</span><span class="chip">48/96</span></div><p class="disc">&#9656; Mandated days off <span>none</span></p></div></div>
+<div><p class="cap">C. 4 on, 4 off picked (tomorrow, Sat 11/14, is the first day on)</p><div class="panel"><h2>Your Schedule</h2><p class="pnote">Select the days you don't work</p>
+<p class="wl" style="margin-top:2px"><span><b>This week</b> &nbsp;Nov 8 - 14</span></p><div class="week"><button aria-pressed="false">S</button><button aria-pressed="false">M</button><button aria-pressed="true">T</button><button aria-pressed="true">W</button><button aria-pressed="true">T</button><button aria-pressed="true">F</button><button aria-pressed="false" style="outline:2px solid var(--sel);outline-offset:1px">S</button></div>
+<p class="wl"><span><b>Next week</b> &nbsp;Nov 15 - 21</span></p><div class="week"><button aria-pressed="false">S</button><button aria-pressed="false">M</button><button aria-pressed="false">T</button><button aria-pressed="true">W</button><button aria-pressed="true">T</button><button aria-pressed="true">F</button><button aria-pressed="true">S</button></div>
+<p class="hint">The pill filled these days. Click any day to make it your first day on.</p><div class="chips"><span class="chip on">4 on, 4 off</span><span class="chip">24/48</span><span class="chip">48/96</span></div><p class="disc">&#9656; Mandated days off <span>none</span></p></div></div>
+<div><p class="cap">D. Mandated days off opened, Teacher picked</p><div class="panel"><h2>Your Schedule</h2><p class="pnote">Select the days you don't work</p>
+<p class="wl" style="margin-top:2px"><span><b>This week</b> &nbsp;Nov 8 - 14</span></p><div class="week"><button aria-pressed="true">S</button><button aria-pressed="false">M</button><button aria-pressed="false">T</button><button aria-pressed="false">W</button><button aria-pressed="false">T</button><button aria-pressed="false">F</button><button aria-pressed="true">S</button></div>
+<p class="wl"><span><b>Next week</b> &nbsp;Nov 15 - 21</span><span class="swap">&#10003; Same as this week</span></p><div class="week"><button aria-pressed="true">S</button><button aria-pressed="false">M</button><button aria-pressed="false">T</button><button aria-pressed="false">W</button><button aria-pressed="false">T</button><button aria-pressed="false">F</button><button aria-pressed="true">S</button></div>
+<div class="chips"><span class="chip">4 on, 4 off</span><span class="chip">24/48</span><span class="chip">48/96</span></div><p class="disc">&#9662; Mandated days off <span>3 breaks</span></p>
+<p class="pnote" style="margin:4px 0 0">Days your employer closes. They cost no PTO.</p>
+<div class="chips"><span class="chip on">Teacher</span><span class="chip">Manufacturer</span><span class="chip">Custom</span></div>
 <div class="brk"><span>Spring break</span><span class="dt">03/15</span><span>to</span><span class="dt">03/19</span><span class="x">&times;</span></div>
 <div class="brk"><span>Summer</span><span class="dt">06/15</span><span>to</span><span class="dt">08/15</span><span class="x">&times;</span></div>
 <div class="brk"><span>Winter break</span><span class="dt">12/24</span><span>to</span><span class="dt">01/01</span><span class="x">&times;</span></div>
-<p class="add">+ Add a break</p>
-</div></div>
-
+<p class="add">+ Add a break</p></div></div>
 </div></body></html>
