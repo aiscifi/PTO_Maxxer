@@ -5,7 +5,8 @@
 // The anchors are built the way computeSugs() builds them: a holiday, or a reminder on a day off,
 // is a FREE anchor on its off-block; a reminder taken as PTO on a workday anchors on that day.
 // It then checks, for every Federal holiday on every schedule in the fixtures, the rules that hold
-// for any ladder: the sides add, nothing is removed, and no break strands a lone workday.
+// for any ladder: the sides add, nothing is removed, no break strands a lone workday (one the schedule
+// itself leaves alone is not stranded, PTO-012), and no break runs past 60 days.
 "use strict";
 const fs = require("fs");
 const [scriptPath, fixPath] = process.argv.slice(2);
@@ -33,17 +34,19 @@ function world(off, off2) {
   const MINI = C.leadIn, MAXI = NDAYS + C.leadOut - 1;
   const dowOf = i => new Date(D0 + i * DAY).getUTCDay();
   const W0 = new Date(D0).getUTCDay(), par = i => ((Math.floor((i + W0) / 7) % 2) + 2) % 2;
-  const regOff = i => (par(i) ? off2Dow : offDow).includes(dowOf(i)) || H.has(i);
+  const schedOff = i => (par(i) ? off2Dow : offDow).includes(dowOf(i));
+  const regOff = i => schedOff(i) || H.has(i);
+  const loneBySched = i => !schedOff(i) && schedOff(i - 1) && schedOff(i + 1);
   const inRange = i => i >= 0 && i < NDAYS, isPast = () => false;
   const isWork = i => inRange(i) && !isPast(i) && !regOff(i);
   const range = (x, y) => Array.from({ length: y - x + 1 }, (_, k) => x + k);
   const runAround = (i, f) => { let p = i, q = i; while (p - 1 >= MINI && f(p - 1)) p--; while (q + 1 <= MAXI && f(q + 1)) q++; return [p, q]; };
   // eval in a function scope does not leak const, so the engine returns what the test needs
-  const E = new Function("isWork", "regOff", "inRange", "isPast", "runAround", "range", "MINI", "MAXI", "NDAYS",
-    engine + "\nreturn { ladderFor, breakAt };")(isWork, regOff, inRange, isPast, runAround, range, MINI, MAXI, NDAYS);
+  const E = new Function("isWork", "regOff", "inRange", "isPast", "runAround", "range", "MINI", "MAXI", "NDAYS", "loneBySched",
+    engine + "\nreturn { ladderFor, breakAt };")(isWork, regOff, inRange, isPast, runAround, range, MINI, MAXI, NDAYS, loneBySched);
   const free = i => E.ladderFor({ block: runAround(i, regOff), keep: null });
   const holiday = free, reminder = i => isWork(i) ? E.ladderFor({ block: null, keep: i }) : free(i);
-  return { holiday, reminder, breakAt: E.breakAt, isWork };
+  return { holiday, reminder, breakAt: E.breakAt, isWork, loneBySched };
 }
 
 const fails = [];
@@ -88,8 +91,9 @@ for (const t of FX.rules) {
         if (!x.days.every(W.isWork)) fails.push(`${tag}: a PTO day falls on a day off`);
         let w = 0; for (let k = x.start; k <= x.end; k++) if (W.isWork(k)) w++;
         if (w !== x.days.length) fails.push(`${tag}: ${w} workdays inside the break but ${x.days.length} PTO days`);
-        if (W.isWork(x.start - 1) && !W.isWork(x.start - 2)) fails.push(`${tag}: strands ${md(x.start - 1)}`);
-        if (W.isWork(x.end + 1) && !W.isWork(x.end + 2)) fails.push(`${tag}: strands ${md(x.end + 1)}`);
+        if (W.isWork(x.start - 1) && !W.isWork(x.start - 2) && !W.loneBySched(x.start - 1)) fails.push(`${tag}: strands ${md(x.start - 1)}`);
+        if (W.isWork(x.end + 1) && !W.isWork(x.end + 2) && !W.loneBySched(x.end + 1)) fails.push(`${tag}: strands ${md(x.end + 1)}`);
+        if (x.total > 60) fails.push(`${tag}: runs ${x.total} days`);
         if (W.isWork(x.end)) fails.push(`${tag}: ends on a workday`);
       }
     }

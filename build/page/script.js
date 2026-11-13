@@ -130,6 +130,9 @@ const weekPar = i => ((Math.floor((i + WEEK0) / 7) % 2) + 2) % 2;
 const patFor = par => S.week2 && par ? S.week2 : S.weekOff;
 const schedOff = i => patFor(weekPar(i))[dowOf(i)];
 const regOff = i => schedOff(i) || !!bankAt(i);
+// PTO-012: a workday the schedule itself leaves alone between two of its own days off (every workday
+// on Mon/Wed/Fri or a 24/48). Holidays play no part: a day a holiday isolates is not one of these.
+const loneBySched = i => !schedOff(i) && schedOff(i - 1) && schedOff(i + 1);
 const isOff = i => regOff(i) || PTO.has(i);
 const inRange = i => i >= 0 && i < NDAYS;
 // PTO-005: once the first year starts, days before today are view only.
@@ -487,11 +490,14 @@ const runBack = i => { let a = i; while (isWork(a - 1)) a--; return a; };
 //         moves the edge to the far end of the next block of days off.
 // NO STRANDING (PTO-116) applies to the core and to every rung: an edge never rests beside a LONE
 // workday; it takes that day and the block beyond it, and repeats.
+// PTO-012 (Lief, chat 23): a workday the schedule itself leaves alone is not stranded -- it is that
+// schedule's ordinary shift -- so an edge may rest beside it. Without this, a schedule made of single
+// workdays (Mon/Wed/Fri, a 24/48) walked every card to the ends of the year.
 // The break at (l, r) runs from L[l].lo to R[r].hi and costs core + L[l] + R[r]. Level 0 is the
 // core's own edge. The sides combine, and adding on one side never removes days on the other.
 const LADDER_STEPS = 3;
 function ladderFor(A) {
-  const lone = (i, step) => isWork(i) && !isWork(i + step);
+  const lone = (i, step) => isWork(i) && !isWork(i + step) && !loneBySched(i);
   const offBack = i => { while (i - 1 >= MINI && regOff(i - 1)) i--; return i; };
   const offFwd = i => { while (i + 1 <= MAXI && regOff(i + 1)) i++; return i; };
   // Grow one edge past every lone workday beside it. `days` collects the PTO days this takes.
