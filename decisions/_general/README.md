@@ -3,11 +3,11 @@
 # PTO Planner — decision record
 
 One section per backlog ID, for items that need iteration rather than a single line.
-The worksheet (`claude/pto-planner-backlog.xlsx`) stays the index and the status of record;
-this file carries the options considered, what was chosen, and what was rejected and why.
+`backlog.tsv` is the index and the status of record;
+`decisions/PTO-NNN.md` carries the options considered, what was chosen, and what was rejected and why.
 
 Convention: newest entry last within a section, each dated and attributed.
-Nothing is recorded here that is not also reflected on the worksheet.
+Nothing is recorded here that is not also a row in `backlog.tsv`.
 
 **Chat numbering, corrected 2026-11-10.** Earlier entries in this file count up to "chat 17".
 Lief: *"The last chat was 9. This chat is 10."* The historic labels are left exactly as written so

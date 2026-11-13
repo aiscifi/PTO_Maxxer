@@ -17,7 +17,9 @@ no fact about the project should exist only in a chat.
 | `publishes.tsv` | one line per publish: label, commit, artifact version id, date. Replaces git tags | `tools/pto tag` only |
 | `LICENSE` | MIT | - |
 | `mockups/` | standalone design mockups for review; never part of the page or the build | edit |
-| `STATE.md` | one page: live artifact ids, known gaps, next steps | edit, at session close |
+| `STATE.md` | main thread, one page: live artifact ids, open gaps, next steps | edit, at session close |
+| `docs/data-sources/EVENT-DATA-STATE.md` | data thread, one page: phase status, next steps | edit, at session close |
+| `docs/working-agreement.md` | Lief's standing rules and the working style. Short; read it once per session | edit |
 | `out/pto-planner-backlog.xlsx` | Lief's readable view. Generated, not tracked, never edited | `tools/pto report` |
 | `archive/` | the three documents as they stood at the close of chat 13, and the migration proof | never |
 
@@ -63,8 +65,7 @@ judge whether an entry is well written or whether the code is right. That is sti
 **GitHub is the record:** `github.com/aiscifi/PTO_Maxxer`, private, branch `main`. Each session works in
 a fresh clone in Claude's cloud workspace and pushes through the GitHub link on Lief's Claude account.
 Nothing runs on Lief's computer, so no folder is attached and no delete permission is asked for.
-`Downloads\PTO_Maxxer` on his disk is a mirror: he pulls in GitHub Desktop when he wants it current.
-It is never the source; if he edits there, he pushes before the next session.
+`Downloads\PTO_Maxxer` on his disk is a read-only mirror (next section). It is never the source.
 
 The cloud clone does not outlive the session. **A commit that is not pushed is lost.**
 
@@ -78,32 +79,54 @@ not a git tag. The tags up to `v0.4.g` still exist on Lief's disk and are all in
 prompts, and writes its last result to `out\mirror.log` on that disk. A session never touches the mirror.
 Set up once by double-clicking `tools\mirror\mirror.cmd`; `mirror.cmd remove` deletes the task.
 
+## Two threads
+
+Two chat streams work in this repository at the same time, each from its own clone.
+
+| | main thread | data thread |
+|---|---|---|
+| work | the page, v0.4 onward | 0.7 event data (PTO-122, PTO-123) |
+| state file | `STATE.md` | `docs/data-sources/EVENT-DATA-STATE.md` |
+| owns | `build/`, `tools/`, `mockups/`, `publishes.tsv`, `README.md`, `docs/` outside `data-sources/`, every `decisions/` file not listed at right | `docs/data-sources/`, `decisions/PTO-122.md`, `decisions/PTO-123.md` |
+| shared | `backlog.tsv`, through `tools/pto` only | the same |
+
+- **A thread edits only what it owns**, and reads anything.
+- **Pull before every commit, push right after:** `git pull --rebase origin main`, commit, `git push origin main`.
+  If a push is refused, pull with rebase and push again; never force.
+- **A new row is one step:** pull, `pto new`, commit, push, so two threads cannot mint the same ID.
+- **Only the main thread builds and publishes.** Nothing from the data thread enters `build/` until the
+  0.7 ingest, which is a main-thread session working from the checklist in the data thread's state file.
+
 ## Session procedure
 
-**Open.** No questions and no prompts; if Lief is away the session still starts.
+**Open.** The first message of a chat carries "Attach aiscifi/PTO_Maxxer with push access" and names the
+thread; `add_repo` has been refused without that line.
 1. `add_repo` owner `aiscifi`, repo `PTO_Maxxer`, access `push`.
 2. `git clone https://github.com/aiscifi/pto_maxxer /home/claude/pto_maxxer` (full history, not shallow;
    `pto report` reads all of it), then `register_repo_root`.
 3. `python3 tools/pto install`, and set `user.name Lief`, `user.email lief@pto-maxxer.invalid`.
-4. `python3 tools/pto orient`, then `STATE.md`. Read a `decisions/` file only for the row under discussion.
+4. `python3 tools/pto orient`, then your thread's state file and `docs/working-agreement.md`.
+   Read a `decisions/` file only for the row under discussion.
 If step 1 or 2 is refused, stop and tell Lief; do not fall back to the project docs or to his disk.
 
-**No step waits on Lief.** He may start a session and leave. Never ask a question at open or in the
-middle of a task, and never request a permission the procedure does not need: take the most reversible
-default, carry on, and list the assumptions in the closing message and in `STATE.md`. A design ruling
-is still his: when a row needs one, write the question into `STATE.md`, publish what can be shown, and
-move to the next row in his order. If nothing can proceed without him, close the session cleanly and say so.
+**Permissions never wait on Lief; decisions do.** Never ask him for a folder, a permission or a
+procedural confirmation, at open or mid-task: take the most reversible default, carry on, and list the
+assumptions in the closing message. Design, scope and anything he said to hold are his: propose, and
+build on his word. In a chat he is attending that is ordinary back-and-forth. If he is away, write the
+question into the thread's state file, publish what can be shown, and move to the next row in his
+order; if nothing can proceed without him, close the session cleanly and say so.
 
 **Work.** New row: `pto new`. Decision or reversal: `pto log`. Status or version: `pto set`.
-Commit each finished piece as it lands, and **push after every commit**: `git push origin main`.
+Commit each finished piece as it lands; pull before and push after, as above.
 
-**Publish.** `cd build && bash build.sh` writes `build/pto-planner.html` (untracked; remove it and
+**Publish** (main thread). `cd build && bash build.sh` writes `build/pto-planner.html` (untracked; remove it and
 `git checkout build/work` afterwards). Verify, publish to the artifact per `docs/publishing.md`, commit,
 then `pto tag <label> --artifact <id>`, which writes the ledger line and commits it. Push.
+"Build" and "implement" from Lief mean all of that. List the assumptions made with each publish.
 
-**Close.** Everything committed, `pto check` passes, `STATE.md` next steps updated, working tree clean,
-pushed; `git status -sb` shows no "ahead". `pto report` regenerates the workbook: send that file to Lief
-in the chat, because `out/` is not on his disk any more.
+**Close.** Everything committed, `pto check` passes, the thread's state file updated, working tree clean,
+pushed; `git status -sb` shows no "ahead". If a backlog row changed in the session, `pto report`
+regenerates the workbook: send that file to Lief in the chat, because `out/` is not tracked.
 
 ## Commands
 
@@ -114,7 +137,6 @@ python3 tools/pto new --cat UX --ver 0.4 --item "One line" [--use Medium] [--eff
 python3 tools/pto set PTO-009 status=Done
 python3 tools/pto log PTO-009 "Entry title" --body "What was decided and why"
 python3 tools/pto close-version 0.3
-python3 tools/pto session 15
 python3 tools/pto report [--since v0.3.l]
 python3 tools/pto tag v0.3.m --artifact <version id>
 python3 tools/pto install        # once per clone, so at every session open
