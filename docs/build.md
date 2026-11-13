@@ -22,7 +22,7 @@ Both are quick to rebuild and are the reason v0.3.j could be verified without th
    `script.js` carries the suggestion engine between the markers
    `// >>> ENGINE` and `// <<< ENGINE`. The harness slices that text out, `eval`s it inside a closure
    that defines `isWork`, `regOff`, `inRange`, `isPast`, `runAround`, `range`, `MINI`, `MAXI`,
-   `NDAYS` and `S` (now `{ maxGap, maxSpan }`) over a hand-built 2027 calendar with the eleven Federal
+   `NDAYS` (no `S` since PTO-117; it returns `ladderFor` and `breakAt`) over a hand-built 2027 calendar with the eleven Federal
    (OPM) holidays, then
    prints the cards for each settled scenario. **Keep the markers.** Note `eval` in a function scope
    does not leak `const`, so return the functions you need from the closure.

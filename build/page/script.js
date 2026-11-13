@@ -523,20 +523,17 @@ function computeSugs() {
       anchors.push({ gkey, label: `${p.name} · ${short(i)} (day off)`, block: [lo, hi], keep: null }); }
   // group labels above join the name and the date with a middot: \u00b7
   }
-  // PTO-117, stage 1: the ladder drives the existing cards until the pips card replaces them. A
-  // group lists the break at rest and each single-side step, cheapest first.
-  for (const A of anchors) { const lad = ladderFor(A); if (!lad.rest) continue;
-    const seen = new Set(), list = [];
-    const add = (l, r) => { const b = breakAt(lad, l, r); if (b.days.length && !seen.has(b.key)) { seen.add(b.key); list.push(b); } };
-    add(...lad.rest); lad.L.forEach((_, n) => add(n + 1, 0)); lad.R.forEach((_, n) => add(0, n + 1));
-    list.sort((x, y) => x.days.length - y.days.length || x.total - y.total);
-    groups.set(A.gkey, { key: A.gkey, label: A.label, lad, list }); }
-  SUGS = [...groups.values()].sort((x, y) => Math.min(...x.list.map(s => s.start)) - Math.min(...y.list.map(s => s.start)));
+  for (const A of anchors) { const lad = ladderFor(A); if (lad.rest) groups.set(A.gkey, { key: A.gkey, label: A.label, lad }); }
+  SUGS = [...groups.values()].sort((x, y) => x.lad.core.lo - y.lad.core.lo);
 }
-// PTO-080: one active suggestion per group. The pick is held explicitly rather than derived from
-// the calendar, because a shorter option nested inside a longer one would otherwise light up with
-// it. The calendar stays authoritative: if the picked days stop being PTO, the pick is dropped.
-const SUGPICK = new Map();
+// PTO-080, restated for PTO-117: one taken break per group. SUGPICK holds it as its PTO days,
+// joined, and is what a scenario saves. The calendar stays authoritative: if those days stop being
+// PTO, the pick is dropped. SUGLEVEL is where each card's pips stand, [left, right]; it is view state,
+// never saved, and a card with nothing taken starts at rest; SUGSIG remembers the ladder those pips
+// were set on. sugFocus puts the keyboard back on a
+// pip after a redraw.
+const SUGPICK = new Map(), SUGLEVEL = new Map(), SUGSIG = new Map();
+let sugFocus = null, sugQuiet = null;   // sugQuiet: the pip just tapped shows the result, not a preview, until the pointer leaves it
 function renderSugs() {
   const el = $("sugs"); el.innerHTML = "";
   // PTO-103 (Lief, chat 11): one tally per year, always visible, drawn as the masthead balance row
@@ -552,59 +549,120 @@ function renderSugs() {
     }).join(""); }
   // until v0.3.i this line read year, separator, figure, with the separator written as \u00b7
   const B = balance(); let lastY = null;
+  { const live = new Set(SUGS.map(G => G.key));          // a card that is gone takes its pips with it
+    for (const k of [...SUGSIG.keys()]) if (!live.has(k)) { SUGSIG.delete(k); SUGLEVEL.delete(k); } }
   if (!SUGS.length) { el.innerHTML = `<p class="note">No bridges next to your holidays at this setting.</p>`; return; }
   for (const G of SUGS) {
-    const of = G.key, list = G.list, y = yearOf(list[0].days[0]);     // grouped under the year the PTO days fall in
+    const of = G.key, lad = G.lad, y = yearOf(breakAt(lad, ...lad.rest).days[0]);     // grouped under the year the PTO days fall in
     if (y !== lastY) { const yh = document.createElement("h4"); yh.className = "sugyear"; yh.textContent = y; el.appendChild(yh); lastY = y; }
     const hd = document.createElement("h3"); hd.className = "sughead";
     hd.textContent = G.label; el.appendChild(hd);   // no tally: the right panel carries the totals
-
-    const picked = list.find(x => x.key === SUGPICK.get(of));
-    if (picked && !picked.days.every(k => PTO.has(k))) SUGPICK.delete(of);   // changed on the calendar
-    for (const s of list) {
-      const on = SUGPICK.get(of) === s.key, need = s.days.filter(k => !PTO.has(k)).length, n = s.days.length;
-      // PTO-078: no Add/Remove button -- the whole card toggles the suggestion.
-      const sy = yearOf(s.days[0]), left = B[sy]?.left ?? 0;
-      // Switching within a group drops the current pick first, so those days are not spent twice.
-      // Without this an alternative that would bring the year back under budget still showed red.
-      const cur = list.find(x => x.key === SUGPICK.get(of));
-      const freed = cur && cur.key !== s.key
-        ? cur.days.filter(k => k !== cur.keep && PTO.has(k) && !s.days.includes(k) && yearOf(k) === sy).length : 0;
-      // PTO-058 is explicit that nothing may be blocked, and a disabled card is a blocked selection
-      // with no explanation beyond a tooltip. Over-allocation is now shown instead: the card can be
-      // picked, and a pick that puts the year over budget shades red rather than green.
-      const over = on ? left < 0 : need > left + freed;
-      const d = document.createElement("button"); d.type = "button";
-      d.className = "sug" + (on ? " on" : "") + (over ? " over" : "");
-      if (over) d.title = on ? `${plural(-left, "PTO day")} over your ${sy} balance`
-                             : `Uses ${plural(need, "PTO day")}; ${plural(Math.max(0, left), "day")} left in ${sy}`;
-      d.setAttribute("aria-pressed", on);
-      const take = n === 1 ? short(s.days[0]) : `${short(s.days[0])} – ${short(s.days[n-1])}`;
-      // PTO-098: the result leads, the cost follows. Lief: "that is how folks would think about
-      // the process of conceptualizing what the value of the tool provides." Deliberately the
-      // opposite order to the PTO Requests break card (PTO-093), because that pane answers a
-      // different question -- what have I spent, rather than what could I get.
-      d.innerHTML = `<span class="t"><span class="ratio">${plural(s.total, "day")} off</span> · ${short(s.start)} – ${short(s.end)}</span>`
-                  + `<span class="s">${plural(n, "PTO day")}: ${take}</span>`;
-      d.addEventListener("mouseenter", () => { candDays = new Set(s.days); refreshYear(); });
-      d.addEventListener("mouseleave", () => { candDays = new Set(); refreshYear(); });
-      // PTO-080: the cards in a group are alternatives, so only one can be active. Switching drops the
-      // previous one's days first, which stops a nested shorter option lighting up with a longer one.
-      d.addEventListener("click", () => {
-        // a reminder's own day is what anchors its group, so unpicking a bridge never takes it away
-        const drop = x => x.days.forEach(k => { if (k !== x.keep) PTO.delete(k); });   // keep is null on a holiday or day-off group: all days return
-        if (on) { drop(s); SUGPICK.delete(of); }
-        else {
-          const prev = list.find(x => x.key === SUGPICK.get(of));
-          if (prev) drop(prev);                                // swap, not add: the group holds one choice
-          s.days.forEach(k => PTO.add(k)); SUGPICK.set(of, s.key);
-        }
-        ptoChanged();
-        CELLS.get(s.days[0])?.scrollIntoView({ block: "center", behavior: "smooth" });   // centre the week it starts in, as a break click does
-      });
-      el.appendChild(d);
+    // Where the pips stand. A break taken from this card decides it: the pick is stored as its PTO
+    // days (SUGPICK), never as pip positions, and the levels are read back from those days. A pick
+    // whose days are no longer all PTO was changed on the calendar and is dropped, as is a pick
+    // saved by the named-move engine that no step of the ladder reproduces; the days themselves stay.
+    let cur = null; const pk = SUGPICK.get(of);
+    if (pk != null) {
+      for (let l = 0; l <= lad.L.length && !cur; l++) for (let r = 0; r <= lad.R.length; r++) {
+        const x = breakAt(lad, l, r); if (x.key === pk && x.days.every(k => PTO.has(k))) { cur = x; break; } }
+      if (!cur) SUGPICK.delete(of);
+    }
+    // Pips left standing from another schedule or holiday list would point at different breaks, so a
+    // card whose ladder has changed goes back to rest.
+    const sig = [lad.core.lo, lad.core.hi, ...lad.L.map(x => x.edge), "|", ...lad.R.map(x => x.edge)].join(",");
+    if (SUGSIG.get(of) !== sig) { SUGSIG.set(of, sig); SUGLEVEL.delete(of); }
+    let lv = cur ? [cur.l, cur.r] : SUGLEVEL.get(of);
+    if (!lv || lv[0] > lad.L.length || lv[1] > lad.R.length || !breakAt(lad, lv[0], lv[1]).days.length) lv = lad.rest.slice();
+    SUGLEVEL.set(of, lv);
+    el.appendChild(sugCard(G, B));
+  }
+  if (sugFocus) { const [g, side, n] = sugFocus; sugFocus = null;
+    const p = [...el.querySelectorAll(".pip")].find(p => p.dataset.g === g && p.dataset.side === side && p.dataset.n === n);
+    if (p) { if (sugQuiet) sugQuiet[3] = p; p.focus(); } }
+}
+// PTO-117: THE PIPS CARD. One card per anchor: three pips, the break, three pips. The centre
+// reads days off / first day - last day / PTO days, one item a line, and no PTO dates (PTO-102).
+// A pip is one step of the ladder on its side, counted outward from the centre; the lit pips are
+// the steps taken. Tapping a pip sets that side to its level; tapping the lit outermost pip steps
+// that side down one; the last paid step cannot be cleared, so the card never shows 0 PTO.
+// Hovering or focusing a pip previews its level, with the other side as it stands, in the centre
+// and on the calendar. Clicking the centre takes the break shown, or gives it back; while a break
+// is taken, a pip changes it at once. Nothing is blocked (PTO-058): a step the year's balance
+// cannot cover is dimmed and says why, and can still be taken.
+function sugCard(G, B) {
+  const of = G.key, lad = G.lad;
+  const card = document.createElement("div"); card.setAttribute("role", "group"); card.setAttribute("aria-label", G.label);
+  const lv = () => SUGLEVEL.get(of), shown = () => breakAt(lad, ...lv()), taken = () => SUGPICK.has(of);
+  const withSide = (side, n) => { const [l, r] = lv(); return side === "L" ? [n, r] : [l, n]; };
+  // What the year's balance makes of a break, crediting the days a taken break would hand back.
+  const cost = b => { const sy = yearOf(b.days[0]), left = B[sy]?.left ?? 0, cur = taken() ? shown() : null;
+    const need = b.days.filter(k => !PTO.has(k)).length;
+    const freed = cur ? cur.days.filter(k => k !== cur.keep && !b.days.includes(k) && yearOf(k) === sy).length : 0;
+    return { need, left, sy, over: cur && cur.key === b.key ? left < 0 : need > left + freed }; };
+  const say = b => `${short(b.start)} – ${short(b.end)}, ${plural(b.total, "day")} off, ${plural(b.days.length, "PTO day")}`;
+  const mid = document.createElement("button"); mid.type = "button"; mid.className = "sugc";
+  // The three lines are made once and only their text changes: replacing them while a press is in
+  // progress (a pip's blur repaints the card) would take the click's target away and lose the click.
+  const line = cls => { const e = document.createElement("span"); e.className = cls; mid.appendChild(e); return e; };
+  const tTotal = line("ratio"), tWhen = line("when"), tCost = line("cost");
+  const pips = [];
+  const group = side => { const g = document.createElement("span"); g.className = "pips";
+    for (const n of side === "L" ? [3, 2, 1] : [1, 2, 3]) {
+      const p = document.createElement("button"); p.type = "button"; p.className = "pip";
+      p.dataset.g = of; p.dataset.side = side; p.dataset.n = n;
+      if (n > lad[side].length) { p.classList.add("none"); p.disabled = true; p.setAttribute("aria-hidden", "true"); }
+      else pips.push({ p, side, n });
+      g.appendChild(p); }
+    return g; };
+  // The level a tap on this pip leads to, or null where it would clear the last paid step.
+  const aim = (side, n) => { const at = side === "L" ? lv()[0] : lv()[1], t = withSide(side, n === at ? n - 1 : n);
+    return breakAt(lad, ...t).days.length ? t : null; };
+  function paint(pv) {
+    const [l, r] = lv(), b = pv ? breakAt(lad, ...withSide(pv.side, pv.n)) : shown(), on = taken(), c = cost(b);
+    card.className = "sug" + (on ? " on" : "") + (c.over ? " over" : "") + (pv && b.key !== shown().key ? " pv" : "");
+    tTotal.textContent = `${plural(b.total, "day")} off`; tWhen.textContent = `${short(b.start)} – ${short(b.end)}`; tCost.textContent = plural(b.days.length, "PTO day");
+    mid.setAttribute("aria-pressed", on);
+    mid.title = c.over ? (on ? `${plural(-c.left, "PTO day")} over your ${c.sy} balance` : `Uses ${plural(c.need, "PTO day")}; ${plural(Math.max(0, c.left), "day")} left in ${c.sy}`)
+                       : (on ? "Give this break back" : "Take this break");
+    for (const { p, side, n } of pips) {
+      const at = side === "L" ? l : r, x = breakAt(lad, ...withSide(side, n)), dim = cost(x).over, t = aim(side, n);
+      p.className = "pip" + (n <= at ? " lit" : "") + (pv && pv.side === side && n <= pv.n && n > at ? " pv" : "") + (dim ? " dim" : "");
+      p.setAttribute("aria-pressed", n <= at);
+      const where = side === "L" ? "before" : "after";
+      p.setAttribute("aria-label", `${plural(n, "step")} ${where}: ${say(x)}`);
+      p.title = !t ? "The first paid step stays" : n === at ? `Step back to ${say(breakAt(lad, ...t))}`
+              : say(x) + (dim ? `. More than the ${plural(Math.max(0, cost(x).left), "PTO day")} left in ${cost(x).sy}` : "");
     }
   }
+  const cand = b => { candDays = new Set(b ? b.days : []); refreshYear(); };
+  const wire = () => { for (const { p, side, n } of pips) {
+    const quiet = () => sugQuiet && sugQuiet[0] === of && sugQuiet[1] === side && sugQuiet[2] === n;
+    const pv = { side, n }, enter = () => { if (quiet()) return; paint(pv); cand(breakAt(lad, ...withSide(side, n))); }, leave = () => { if (!p.isConnected) return; if (sugQuiet && sugQuiet[3] === p) sugQuiet = null; paint(); cand(null); };   // a pip removed by a redraw says nothing
+    p.addEventListener("mouseenter", enter); p.addEventListener("focus", () => { if (p.matches(":focus-visible")) enter(); });   // keyboard focus previews; a click's focus does not
+    p.addEventListener("mouseleave", leave); p.addEventListener("blur", leave);
+    p.addEventListener("click", () => {
+      const t = aim(side, n); if (!t) return;
+      sugQuiet = [of, side, n, p];                       // [3] is the live element; a redraw hands it on
+      const nb = breakAt(lad, ...t);
+      if (taken()) {                                     // a taken break follows its pips at once
+        const cur = shown(); cur.days.forEach(k => { if (k !== cur.keep) PTO.delete(k); });
+        nb.days.forEach(k => PTO.add(k)); SUGPICK.set(of, nb.key); SUGLEVEL.set(of, t);
+        candDays = new Set(); sugFocus = [of, side, String(n)]; sugQuiet[3] = null; ptoChanged();   // this element is about to be redrawn
+      } else { SUGLEVEL.set(of, t); paint(); cand(nb); }
+    }); } };
+  mid.addEventListener("mouseenter", () => cand(shown()));
+  mid.addEventListener("mouseleave", () => cand(null));
+  // PTO-078: no Add/Remove button -- the centre of the card toggles the break.
+  mid.addEventListener("click", () => {
+    const s = shown();
+    // a reminder's own day is what anchors its group, so giving a break back never takes it away
+    if (taken()) { s.days.forEach(k => { if (k !== s.keep) PTO.delete(k); }); SUGPICK.delete(of); }   // keep is null on a holiday or day-off group: all days return
+    else { s.days.forEach(k => PTO.add(k)); SUGPICK.set(of, s.key); }
+    candDays = new Set(); ptoChanged();
+    CELLS.get(s.days[0])?.scrollIntoView({ block: "center", behavior: "smooth" });   // centre the week it starts in, as a break click does
+  });
+  card.append(group("L"), mid, group("R")); wire(); paint();
+  return card;
 }
 
 // ---------- PTO segments + request ----------
@@ -734,7 +792,7 @@ const disarmClear = () => { const c = $("clear"); if (!c.dataset.arm) return; de
 $("clear").addEventListener("click", ev => {
   ev.stopPropagation();
   const c = $("clear");
-  if (c.dataset.arm) { PTO.clear(); BRKNAME.clear(); SUGPICK.clear(); selDay = null; curBreak = null; disarmClear(); ptoChanged(); toast("All PTO cleared."); }
+  if (c.dataset.arm) { PTO.clear(); BRKNAME.clear(); SUGPICK.clear(); SUGLEVEL.clear(); selDay = null; curBreak = null; disarmClear(); ptoChanged(); toast("All PTO cleared."); }
   else { c.dataset.arm = 1; c.setAttribute("aria-label", "Confirm clearing all PTO"); toast("Click Confirm to clear all PTO, or anywhere else to cancel."); clearTimeout(c.t); c.t = setTimeout(disarmClear, 6000); }
 });
 // backing out: Escape, or a click anywhere else
@@ -896,7 +954,7 @@ function applyScenario(d) {
   PERS.sort((a, b) => a.m - b.m || a.d - b.d);
   BRKNAME.clear(); for (const e of arr(d.brk)) if (Array.isArray(e) && e[1] && typeof e[1].name === "string")
     BRKNAME.set(e[0], { name: e[1].name, days: arr(e[1].days).slice(), user: !!e[1].user, pers: !!e[1].pers });
-  SUGPICK.clear(); for (const e of arr(d.pick)) if (Array.isArray(e)) SUGPICK.set(String(e[0]), String(e[1]));
+  SUGPICK.clear(); SUGLEVEL.clear(); for (const e of arr(d.pick)) if (Array.isArray(e)) SUGPICK.set(String(e[0]), String(e[1]));
   selDay = null; curBreak = null; candDays = new Set(); disarmClear(); $("reqtext").hidden = true;
   prune(); $("grant").value = S.bal[YEAR].grant; renderSchedule(); ptoChanged(); filtersChanged();
 }
