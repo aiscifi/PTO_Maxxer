@@ -166,6 +166,16 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
                     linear-gradient(to bottom right, transparent calc(50% - 1px), var(--xc) calc(50% - 1px), var(--xc) calc(50% + 1px), transparent calc(50% + 1px));
   background-repeat: no-repeat; background-position: center;
   background-size: calc(100% - 16px) calc(100% - 10px); }   /* arms stop short of the border */
+/* PTO-012: the second week, the schedule pills and the swap control. Six pill columns are laid
+   out now so the pills still to come (2-2-3, 4/4, 24/48, 48/96) take their place without moving these. */
+.week.week2 { margin-top: 6px; }
+.snote { display: flex; justify-content: space-between; align-items: center; min-height: 24px; }
+.swapwk { border: 1px solid var(--ink); background: var(--surface); color: var(--ink); border-radius: 4px; width: 28px; height: 24px; padding: 0; font-size: 14px; line-height: 1; cursor: pointer; }
+.swapwk:hover { background: var(--bg); }
+.spills { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1fr 1fr 1fr; gap: 5px; margin-top: 10px; }   /* Weekly is the longest label */
+.spills button { border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-family: var(--f-data); font-size: 11px; font-weight: 600; border-radius: 999px; padding: 4px 0; cursor: pointer; white-space: nowrap; min-width: 0; }
+.spills button:hover { border-color: var(--ink); color: var(--ink); }
+.spills button[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); }
 /* PTO-053: a segmented control rather than a select -- one row, four segments, the choice readable
    without opening anything. Real radios underneath, so arrow keys and screen readers work. */
 .pkgs { display: flex; margin: 8px 0 2px; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
@@ -546,8 +556,13 @@ textarea.copytext { width: 100%; min-height: 110px; margin-top: 6px; font-family
     <aside class="left">
       <details class="panel" id="p-sched" open>
         <summary><h2 class="ph"><span class="pht"><span id="h-sched">Your Schedule</span></span></h2></summary>
-        <p class="pnote">Select the days you don't work</p>
+        <p class="pnote snote"><span>Select only your days off</span><button type="button" class="swapwk" id="swapwk" title="Swap the two weeks" aria-label="Swap the two weeks">&#8645;</button></p>
         <div class="week" id="week"></div>
+        <div class="week week2" id="week2"></div>
+        <div class="spills" id="spills" role="group" aria-label="Schedule type">
+          <button type="button" id="sp-week" title="The same days off every week">Weekly</button>
+          <button type="button" id="sp-980" title="Two weeks that repeat: every other Friday off">9/80</button>
+        </div>
       </details>
 
       <details class="panel" id="p-inputs">

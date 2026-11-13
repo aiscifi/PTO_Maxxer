@@ -26,11 +26,14 @@ const md = i => { const t = new Date(D0 + i * DAY); return String(t.getUTCMonth(
 const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const HOL = Object.values(C.holidays).map(idx).sort((x, y) => x - y);
 
-function world(off) {
-  const offDow = off.map(d => DOW.indexOf(d)), H = new Set(HOL);
+// PTO-012: off2, when given, is the days off of every other week (a two-week schedule such as a 9/80).
+// Weeks are counted from the Sunday on or before January 1, as the page counts them.
+function world(off, off2) {
+  const offDow = off.map(d => DOW.indexOf(d)), off2Dow = (off2 || off).map(d => DOW.indexOf(d)), H = new Set(HOL);
   const MINI = C.leadIn, MAXI = NDAYS + C.leadOut - 1;
   const dowOf = i => new Date(D0 + i * DAY).getUTCDay();
-  const regOff = i => offDow.includes(dowOf(i)) || H.has(i);
+  const W0 = new Date(D0).getUTCDay(), par = i => ((Math.floor((i + W0) / 7) % 2) + 2) % 2;
+  const regOff = i => (par(i) ? off2Dow : offDow).includes(dowOf(i)) || H.has(i);
   const inRange = i => i >= 0 && i < NDAYS, isPast = () => false;
   const isWork = i => inRange(i) && !isPast(i) && !regOff(i);
   const range = (x, y) => Array.from({ length: y - x + 1 }, (_, k) => x + k);
@@ -70,7 +73,7 @@ for (const c of FX.cases) {
 for (const t of FX.rules) {
   n++;
   try {
-    const W = world(t.off), seen = new Set(); let groups = 0;
+    const W = world(t.off, t.off2), seen = new Set(); let groups = 0;
     for (const h of HOL) {
       const lad = W.holiday(h); if (seen.has(lad.core.lo)) continue; seen.add(lad.core.lo);
       const who = `${t.name}, ${md(h)}`;
