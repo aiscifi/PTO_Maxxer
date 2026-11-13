@@ -18,8 +18,8 @@ Specific to this thread:
 Registry second pass, approved by Lief in chat 24 ahead of phase 2. Four batches, one turn each:
 1. English observance batch, National Day Calendar, Chase's - done in chat 24 (58 rows moved to verified).
 2. The other unverified rows - done in chat 24 (14 more read; 9 failed at the site, listed under Gaps).
-3. Countries: Belgium, Denmark, Arabic-language, Hindi; thicken Korea, China, Norway, Iceland, Italy,
-   Mexico, Brazil; official URLs for NO, DK, FI, IS, MX, BR.
+3. Countries - done in chat 24: 70 rows added (batch country-pass-2) for NO, DK, FI, IS, BE, MX, BR, IT,
+   Arabic-language (AE, SA, EG), IN, KR, CN, HK, TW. Thin spots listed under Gaps.
 4. Financial calendars and sports, plus the Federal Reserve and NYSE holiday schedules.
 Then `reuse-assessment.md` in this folder: what the licenses found allow for a non-commercial, public page.
 Then phase 2.
@@ -34,8 +34,8 @@ Agents share one search allowance per turn; three agents at 30 searches each ran
 | phase | what | status |
 |---|---|---|
 | 0 | count entries per source | Done. Figures in `decisions/PTO-122.md` |
-| 0.5 | scout about 100 sites | Done, first pass. `site-registry.tsv`, 281 rows, 212 domains |
-| 1 | license and terms audit | Second pass under way. Same file; 255 rows read, 26 not |
+| 0.5 | scout about 100 sites | Done. `site-registry.tsv`, 345 rows after the chat 24 country pass |
+| 1 | license and terms audit | Second pass under way. Same file, now 345 rows; 313 read, 32 not |
 | 2 | schema, tier rubric, 50-row pilot on calendarr entries | Next. Ends in Lief's review |
 | 3 | bulk sourcing, default-visible days first | Not started |
 | 4 | country registry (PTO-123), US first | Not started |
@@ -61,7 +61,11 @@ calendarr, which cites no source for any day.
   calendrier.api.gouv.fr (script-rendered); data.govt.nz (bot protection); the Bundestag PDF (gone).
   Lief opening a page and pasting its text is the only way to read these.
 - New Zealand has no machine-readable public-holiday feed; MBIE has declined to make one.
-- Batches 3 and 4 above are not started; 12 no-URL rows belong to them.
+- Batch 3 thin spots: no reuse terms read for lovdata.no, regjeringen.no, retsinformation.dk, althingi.is,
+  dopt.gov.in or gov.cn; belgium.be CC0 rests on a search title (captcha); no Egyptian government page;
+  KOGL type for law.go.kr and the KASI dataset unconfirmed; Mexico LFT art. 74 full text unread; no
+  official consolidated list of observance days for IN or CN; Arabic and Hindi unofficial-day sites weak.
+- Batch 4 above is not started; 6 no-URL rows remain (financial, sports and four standing gaps).
 
 ## Schema watch (from the second pass; feeds phase 2)
 
@@ -71,6 +75,14 @@ Nothing found so far breaks the proposed fields; three additions are candidates:
   (nth weekday, Easter-relative, lunar or sighting-based). An entry needs start, end and a rule, not one date.
 - multi-jurisdiction: one observance with a different date rule per state or country (Arbor Day).
 - sundown start: Baha'i, Jewish and Islamic days begin the evening before; Islamic dates are estimates.
+- holiday class: countries split days off into classes the page must not flatten - statutory holiday,
+  optional or restricted holiday (India), ponto facultativo and bridge days (Brazil), half-days with an
+  hour (Brazil, Iceland, China), flag days (Nordics), community days that are not legal holidays (Belgium).
+- adjusted working weekends: China, Taiwan and Korea publish make-up workdays; they are per-year explicit
+  dates announced weeks ahead and cannot be computed.
+- announced dates: UAE, Saudi and Egyptian Islamic holidays are fixed in the Hijri calendar and confirmed
+  by sighting or Cabinet decision a day or so ahead; store the rule plus a provisional Gregorian date.
+- several legal citations per day (Brazil) and once-in-six-years days (Mexico, October 1).
 - attribution: permissive official sources still set conditions (CC BY 3.0 AU, Irish PSI, canada.ca
   non-commercial terms), so the license field needs the required credit line beside it.
 Also: origin should be able to say "paid registration" (National Day Calendar, National Day Archives at
