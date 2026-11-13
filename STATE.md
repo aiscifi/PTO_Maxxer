@@ -4,6 +4,8 @@ Chat: 20
 One page, maintained by Claude at session close. Procedure and rules are in `README.md`.
 Rows, statuses and the current version are **not** restated here: run `python3 tools/pto orient`.
 
+**0.7 event data thread (PTO-122, PTO-123), run in parallel: see `docs/data-sources/STATE.md`. Not restated here.**
+
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
