@@ -3,7 +3,7 @@
 One page, maintained by Claude at the close of each main-thread session. Procedure and the two-thread
 rules are in `README.md`; style is in `docs/working-agreement.md`. Rows, statuses and the current
 version are not restated here: run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/13/2026 (chat 26; PTO-012 Done; PTO-126 and PTO-127 live as v0.4.s, awaiting review).
+Last updated: 11/13/2026 (chat 26 closed; PTO-012, PTO-126 and PTO-127 Done; v0.4.s live and approved).
 
 **The 0.7 event data thread (PTO-122, PTO-123) runs in parallel: `docs/data-sources/EVENT-DATA-STATE.md`.
 Not restated here.**
@@ -24,14 +24,14 @@ Not restated here.**
 
 **PTO-012** (work-schedule types) is Done at v0.4.r (Lief, chat 26). Hourly schedules are for Version 2.
 
-**PTO-126** and **PTO-127** (0.4, added by Lief in chat 26) are built and live as v0.4.s, awaiting his
-review: two months side by side from a 1400px window up (PTO Requests gives up width, to 260px); the left
-pane stops narrowing at 324px, where a break card's centre equals a chevron block. Set each Done on his
-word.
+**PTO-126** and **PTO-127** (0.4, added by Lief in chat 26) are Done at v0.4.s: two months side by side
+from a 1400px window up; the left pane stops narrowing at 324px.
 
-**PTO-095** (PTO Inputs panel, Basic and Advanced) is the last 0.4 row in his order. He asked what it is
-in chat 26 and was told; it has open questions (rounding, as-of date) in `decisions/PTO-095.md` to settle
-before any build. Not started; wait for his word.
+**Next: PTO-095** (PTO Inputs panel, Basic and Advanced), the last open 0.4 row. Lief starts it in a new
+chat. Read `decisions/PTO-095.md` first: three open questions (where rounding happens, what Available is
+as of, what the request text cites), none to be answered mid-build, and one overlap to put to him -
+Advanced mode's 'known company closures' is now largely Mandated days off. Nothing is built beyond the
+empty placeholder panel. Design and questions first; build on his word.
 
 New at 0.8 in chat 26: PTO-124 (review the PTO Maxxer cap and inner scroll), PTO-125 (mark the year break
 in the calendar view).
