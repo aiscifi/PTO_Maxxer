@@ -10,3 +10,5 @@ default_carryover	0
 default_bridge	5
 default_week_off	Sat,Sun
 supermoon_pct	90
+# PTO-012: a holiday or reminder inside a mandated break makes a PTO Maxxer card only while the block of days off it sits in is no longer than this.
+mandated_card_max_days	28

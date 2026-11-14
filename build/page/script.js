@@ -230,13 +230,16 @@ const mandPreset = k => META.mandated.filter(m => m.set === k).map(m => ({ name:
 // throw that away asks for a second click first, as Clear all does (Lief, chat 26).
 const mandChanged = () => { const M = S.mand; if (!M.k) return false;
   return M.k === "custom" ? M.list.length > 1 || M.list.some(r => r.a || r.b || r.name !== "Break") : JSON.stringify(M.list) !== JSON.stringify(mandPreset(M.k)); };
-const disarmMand = () => { for (const k of ["teacher", "manu", "custom"]) { const b = $("mp-" + k); if (!b.dataset.arm) continue; delete b.dataset.arm; b.removeAttribute("aria-label"); clearTimeout(b.t); $("toast").textContent = ""; } };
+const disarmMand = () => { for (const k of ["teacher", "manu", "custom"]) { const b = $("mp-" + k); if (!b.dataset.arm) continue; delete b.dataset.arm; b.removeAttribute("aria-label"); clearTimeout(b.t); mandNote(false); } };
+// The section's own note line carries the prompt, so nothing moves and it is read where the click was.
+const MAND_NOTE = "Days your employer closes. They cost no PTO.";
+const mandNote = on => { const n = $("mand-note"); n.textContent = on ? "Click Confirm to discard your changes." : MAND_NOTE; n.classList.toggle("warn", on); };
 function mandClick(k, ev) {
   ev.stopPropagation();
   const b = $("mp-" + k);
   if (b.dataset.arm || !mandChanged()) { disarmMand(); pickMand(k); return; }
   disarmMand(); disarmClear();
-  b.dataset.arm = 1; b.setAttribute("aria-label", "Confirm replacing your breaks"); toast("Click Confirm to discard your changes to these breaks, or anywhere else to cancel."); b.t = setTimeout(disarmMand, 6000);
+  b.dataset.arm = 1; b.setAttribute("aria-label", "Confirm replacing your breaks"); mandNote(true); b.t = setTimeout(disarmMand, 6000);
 }
 function pickMand(k) {
   if (S.mand.k === k) S.mand = { k: null, list: [] };
@@ -638,8 +641,10 @@ function computeSugs() {
   const seenBlock = new Set();
   for (const h of BANK) {
     if (!S.bank[h.id] || h.i < MINI || h.i > MAXI) continue;
-    if (MAND.has(h.i)) continue;                       // PTO-012: a day inside a mandated break anchors no card (Lief, chat 26)
     const [lo, hi] = runAround(h.i, regOff);
+    // PTO-012: a day inside a mandated break anchors no card once the block it sits in is a long one
+    // (a holiday in a summer off); in a short one (a plant's shutdown week) the card still extends it.
+    if (MAND.has(h.i) && hi - lo + 1 > META.defaults.mandCard) continue;
     if (seenBlock.has(lo)) continue; seenBlock.add(lo);
     const names = [...new Set(BANK.filter(x => S.bank[x.id] && x.i >= lo && x.i <= hi).map(x => BANK_BY_ID[x.of].name))];
     anchors.push({ gkey: "h:" + lo, label: names.join(" + "), block: [lo, hi], keep: null });
@@ -649,7 +654,8 @@ function computeSugs() {
   // prune() would delete it and it buys no extra time off -- but it still anchors a break, and such
   // a group has no anchor day of its own, so every day in a pick is the user's to take back.
   for (const p of PERS) for (const [i] of p.ev) {
-    if (!inRange(i) || isPast(i) || MAND.has(i)) continue;   // PTO-012: nor does a reminder inside a mandated break
+    if (!inRange(i) || isPast(i)) continue;
+    if (MAND.has(i)) { const [lo, hi] = runAround(i, regOff); if (hi - lo + 1 > META.defaults.mandCard) continue; }   // PTO-012: as for a holiday
     const gkey = "p:" + p.id + ":" + i;                 // per occurrence: a recurring reminder is one group per year
     if (isWork(i)) { if (!PTO.has(i)) continue;         // a workday anchor must itself be PTO
       anchors.push({ gkey, label: `${p.name} · ${short(i)}`, block: null, keep: i }); }

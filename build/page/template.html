@@ -187,7 +187,7 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .mand[open] > summary::before { content: "\25BE"; }
 .mand > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .mcount { margin-left: auto; font-family: var(--f-data); font-size: 11px; font-weight: 500; color: var(--muted); }
-.mand .pnote { margin: 6px 0 0; }
+.mand .pnote { margin: 6px 0 0; } .mand .pnote.warn { color: var(--warn); font-weight: 600; }
 .mpills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin-top: 8px; }
 .mpills button { border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-family: var(--f-data); font-size: 11px; font-weight: 600; border-radius: 999px; padding: 4px 0; cursor: pointer; white-space: nowrap; min-width: 0; }
 .mpills button:hover, .mpills button[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); }
@@ -596,7 +596,7 @@ textarea.copytext { width: 100%; min-height: 110px; margin-top: 6px; font-family
         </div>
         <details class="mand" id="mand">
           <summary><span class="mlab">Mandated days off</span><span class="mcount" id="mand-n">none</span></summary>
-          <p class="pnote">Days your employer closes. They cost no PTO.</p>
+          <p class="pnote" id="mand-note" role="status">Days your employer closes. They cost no PTO.</p>
           <div class="mpills" role="group" aria-label="Mandated days off">
             <button type="button" class="swap" id="mp-teacher" title="Fill in a school year's breaks, then edit the dates"><span class="sw-a">Teacher</span><span class="sw-b" aria-hidden="true">Confirm</span></button>
             <button type="button" class="swap" id="mp-manu" title="Fill in plant shutdowns, then edit the dates"><span class="sw-a">Manufacturer</span><span class="sw-b" aria-hidden="true">Confirm</span></button>
