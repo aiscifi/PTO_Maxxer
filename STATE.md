@@ -3,7 +3,7 @@
 One page, maintained by Claude at the close of each main-thread session. Procedure and the two-thread
 rules are in `README.md`; style is in `docs/working-agreement.md`. Rows, statuses and the current
 version are not restated here: run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/13/2026 (chat 23; PTO-097 closed at v0.4.i; PTO-012 first rounds live as v0.4.l).
+Last updated: 11/13/2026 (chat 26; PTO-012 rotation pills live as v0.4.m).
 
 **The 0.7 event data thread (PTO-122, PTO-123) runs in parallel: `docs/data-sources/EVENT-DATA-STATE.md`.
 Not restated here.**
@@ -12,8 +12,8 @@ Not restated here.**
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.4.l**, version id `1794615483-bf80`, sha256 `2c317607...98519932` (checked against
-  the artifact in chat 23). The next publish label is **v0.4.m**.
+- Live version: **v0.4.m**, version id `1794617082-4584`, sha256 `19821422...5a61aa23` (checked against
+  the artifact in chat 26). The next publish label is **v0.4.n**.
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
 - How to publish: `docs/publishing.md`.
@@ -23,18 +23,16 @@ Not restated here.**
 0.4 in Lief's order: **PTO-012, then PTO-095.** Do not start PTO-095 until he says so. PTO-097 is Done (chat 23).
 
 **PTO-012** (work-schedule types) is In progress. Whole-day schedules only; hours are for Version 2. Approved
-by Lief through v0.4.k: Weekly and 9/80 pills, the second week row, the swap control, and the no-strand
-change (a workday the schedule itself leaves alone is not stranded). Live as v0.4.l: later chevron
-steps buy at least two workdays (Lief: 'Keep v0.4.l'), and a Default button in Your Schedule (built at
-his request, not yet commented on). **Next: build the 2-2-3, 4/4 and 48/96 pills** - he has agreed the
-order but has not yet said 'go' for this round. Agreed
-and still to build, in order: 2-2-3, 4/4 and 48/96 pills (a stored cycle and a first day on, ringed in
-gold, moved by clicking a day); 24/48 (the no-strand change it needed is done); Mandated days off, an expanding section in Your Schedule
-with Teacher, Manufacturer and Custom. The agreed look is `mockups/pto-012-schedules.html`; the detail
-is in `decisions/PTO-012.md`.
+by Lief: Weekly and 9/80 pills, the second week row, the swap control, the no-strand change, the v0.4.l
+rung rule, and the Reset button (was Default; renamed in chat 26). Live as v0.4.m and awaiting his review:
+the 2-2-3, 4/4 and 48/96 pills (a stored rotation and a first day on, ringed in gold, moved by clicking a
+day). The assumptions put to him are in the chat 26 entry of `decisions/PTO-012.md`. **Still to build, in
+order, each on his word:** 24/48 (the no-strand change it needed is done; its pill column is kept empty);
+Mandated days off, an expanding section in Your Schedule with Teacher, Manufacturer and Custom. The agreed
+look is `mockups/pto-012-schedules.html`.
 
-Lief wants the PTO Maxxer list's cap and inner scroll dropped too, as its own row; not yet filed (PTO-106
-covers inner scrolls in the left pane at 0.5).
+The PTO Maxxer list's cap and inner scroll: filed as PTO-124 at 0.8, a review (PTO-106 covers inner
+scrolls in the left pane at 0.5).
 
 Lief reviews on the real page, so publish early and expect rounds; PTO-117 took five.
 
