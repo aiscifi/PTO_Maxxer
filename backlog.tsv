@@ -1,5 +1,5 @@
 ID	Category	Version	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note
-PTO-012	Planner	0.4	In progress	backlog	Work-schedule types (9/80, 4x10, rotations, teachers)	Medium	High	C5	Design pass first; 2-3 configurable patterns.
+PTO-012	Planner	0.4	Done	backlog	Work-schedule types (9/80, 4x10, rotations, teachers)	Medium	High	C5	Design pass first; 2-3 configurable patterns.
 PTO-044	Release	0.4	Done	backlog	GitHub repo + license + rollover README	Med-High	Medium	R9	How the project survives a gap.
 PTO-057	Planner	0.4	Merged	backlog	Evaluate what the Available box means across real PTO accrual models	High	Medium	NEW9	Added by Lief, chat 8, replacing Claude proposed 0.2 removal of the box - Lief reversed that: the box STAYS in the display for now.
 PTO-095	Planner	0.4	Open	backlog	PTO Inputs panel (Basic and Advanced) - was PTO Calculator	High	High	NEW47	Added by Lief, chat 10 (session 2), MERGING PTO-011, PTO-054, PTO-057 and PTO-058 into one piece of work and supplying the specification.
@@ -8,6 +8,8 @@ PTO-102	UX	0.4	Merged	backlog	The days-off figure and dates inside a break card	
 PTO-112	Planner	0.4	Rejected	backlog	Carry base data into a fresh scenario (PTO days, schedule, holidays, reminders)	Medium	Low-Med		Lief, v0.3.m review. Consider only; not decided.
 PTO-117	UX	0.4	Done	backlog	PTO Maxxer card UX review: one card per anchor, extend back or forward from the card	High	Medium		Lief's concept, chat 16
 PTO-120	Calendar	0.4	Done	backlog	Remove Good Friday and Easter Sunday from the Holiday list				Lief, chat 16
+PTO-126	UX	0.4	Open	backlog	Open with two months side by side on a wide screen: PTO Requests gives up width	High	Low		Lief, chat 26: 'Always open the window to a two month side-by-side view on a high-resolution screen. This likely means compressing the width of the PTO Requests screen a bit more.'
+PTO-127	UX	0.4	Open	backlog	Left pane cannot be dragged narrower than leaves a break card's centre as wide as a chevron block	Medium	Low		Lief, chat 26: 'a minimum amount of the center card must be visible (say the same as each of the chevron blocks that contain the three chevrons) and the adjustment must not continue past that point.'
 PTO-013	Planner	0.5	Open	backlog	Best uses year toggle (2027 / 2028 / Both)	Medium	Low	C6	Filter only
 PTO-014	Calendar	0.5	Open	backlog	Density / heat shading in browse mode	Low	Medium	S6	Proposed chat 2, deferred
 PTO-106	UX	0.5	Open	backlog	Avoid a scroll inside a scroll in the left pane	Medium	Low-Med	NEW58	Added by Lief, chat 11: "Review UX of PTO Maxxer to determine if it is possible to avoid a scroll in scroll implementation." THREE PANELS DO THIS, not one: PTO Maxxer (.sugs, max-height 520px), Emp...
