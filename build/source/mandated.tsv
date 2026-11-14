@@ -1,0 +1,8 @@
+# PTO-012: the breaks a Mandated days off pill fills in. Days the employer closes; they cost no PTO and repeat every year.
+# set: the pill (teacher, manu). from / to: mm/dd, inclusive; a range may run over the new year. The user edits them on the page.
+set	name	from	to
+teacher	Spring break	03/15	03/19
+teacher	Summer	06/15	08/15
+teacher	Winter break	12/24	01/01
+manu	Summer shutdown	07/01	07/14
+manu	Winter shutdown	12/24	01/01

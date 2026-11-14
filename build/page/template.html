@@ -179,7 +179,26 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .spills button { border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-family: var(--f-data); font-size: 11px; font-weight: 600; border-radius: 999px; padding: 4px 0; cursor: pointer; white-space: nowrap; min-width: 0; }
 .spills button:hover { border-color: var(--ink); color: var(--ink); }
 .spills button[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); }
-#sp-4896 { grid-column: 6; }   /* the fifth column is kept for 24/48 */
+/* PTO-012: Mandated days off, an expanding section under the pills. */
+.mand { margin-top: 10px; }
+.mand > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--ink); padding: 2px 0; border-radius: 4px; }
+.mand > summary::-webkit-details-marker { display: none; }
+.mand > summary::before { content: "\25B8"; color: var(--muted); width: 10px; }
+.mand[open] > summary::before { content: "\25BE"; }
+.mand > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.mcount { margin-left: auto; font-family: var(--f-data); font-size: 11px; font-weight: 500; color: var(--muted); }
+.mand .pnote { margin: 6px 0 0; }
+.mpills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin-top: 8px; }
+.mpills button { border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-family: var(--f-data); font-size: 11px; font-weight: 600; border-radius: 999px; padding: 4px 0; cursor: pointer; white-space: nowrap; min-width: 0; }
+.mpills button:hover, .mpills button[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); }
+.mrow { display: flex; align-items: center; gap: 5px; margin-top: 6px; font-size: 11px; color: var(--muted); }
+.mrow input { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 4px; padding: 4px 6px; font-size: 12px; min-width: 0; }
+.mrow .mname { flex: 1 1 0; }
+.mrow .mdate { flex: 0 0 auto; width: calc(5ch + 16px); font-family: var(--f-data); text-align: center; }
+.mrow input[aria-invalid="true"] { border-color: var(--warn); }
+.mdel { border: none; background: none; color: var(--muted); font-size: 15px; line-height: 1; padding: 2px 4px; cursor: pointer; }
+.mdel:hover { color: var(--ink); }
+.madd { border: none; background: none; color: var(--focus); font-size: 12px; padding: 0; margin-top: 8px; cursor: pointer; }
 .week button.first { outline: 2px solid var(--sel); outline-offset: 1px; }   /* the first day on of a rotation */
 /* PTO-053: a segmented control rather than a select -- one row, four segments, the choice readable
    without opening anything. Real radios underneath, so arrow keys and screen readers work. */
@@ -569,8 +588,20 @@ textarea.copytext { width: 100%; min-height: 110px; margin-top: 6px; font-family
           <button type="button" id="sp-980" title="Two weeks that repeat: every other Friday off">9/80</button>
           <button type="button" id="sp-223" title="Two weeks that repeat: 2 on, 2 off, 3 on, 2 off, 2 on, 3 off">2-2-3</button>
           <button type="button" id="sp-44" title="4 days on, then 4 days off">4/4</button>
+          <button type="button" id="sp-2448" title="24 hours on, 48 off: 1 day on, then 2 days off">24/48</button>
           <button type="button" id="sp-4896" title="48 hours on, 96 off: 2 days on, then 4 days off">48/96</button>
         </div>
+        <details class="mand" id="mand">
+          <summary><span class="mlab">Mandated days off</span><span class="mcount" id="mand-n">none</span></summary>
+          <p class="pnote">Days your employer closes. They cost no PTO.</p>
+          <div class="mpills" role="group" aria-label="Mandated days off">
+            <button type="button" id="mp-teacher" title="Fill in a school year's breaks, then edit the dates">Teacher</button>
+            <button type="button" id="mp-manu" title="Fill in plant shutdowns, then edit the dates">Manufacturer</button>
+            <button type="button" id="mp-custom" title="Your own list of breaks">Custom</button>
+          </div>
+          <div id="mand-list"></div>
+          <button type="button" class="madd" id="mand-add">+ Add a break</button>
+        </details>
       </details>
 
       <details class="panel" id="p-inputs">
