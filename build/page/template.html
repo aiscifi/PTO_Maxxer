@@ -172,6 +172,9 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .snote { display: flex; justify-content: space-between; align-items: center; min-height: 24px; }
 .swapwk { border: 1px solid var(--ink); background: var(--surface); color: var(--ink); border-radius: 4px; width: 28px; height: 24px; padding: 0; font-size: 14px; line-height: 1; cursor: pointer; }
 .swapwk:hover { background: var(--bg); }
+.sctl { display: flex; align-items: center; gap: 6px; }
+.sdef { border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-family: var(--f-data); font-size: 11px; font-weight: 600; border-radius: 999px; padding: 3px 10px; cursor: pointer; }
+.sdef:hover { border-color: var(--ink); color: var(--ink); }
 .spills { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1fr 1fr 1fr; gap: 5px; margin-top: 10px; }   /* Weekly is the longest label */
 .spills button { border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-family: var(--f-data); font-size: 11px; font-weight: 600; border-radius: 999px; padding: 4px 0; cursor: pointer; white-space: nowrap; min-width: 0; }
 .spills button:hover { border-color: var(--ink); color: var(--ink); }
@@ -556,7 +559,7 @@ textarea.copytext { width: 100%; min-height: 110px; margin-top: 6px; font-family
     <aside class="left">
       <details class="panel" id="p-sched" open>
         <summary><h2 class="ph"><span class="pht"><span id="h-sched">Your Schedule</span></span></h2></summary>
-        <p class="pnote snote"><span>Select only your days off</span><button type="button" class="swapwk" id="swapwk" title="Swap the two weeks" aria-label="Swap the two weeks">&#8645;</button></p>
+        <p class="pnote snote"><span>Select only your days off</span><span class="sctl"><button type="button" class="swapwk" id="swapwk" title="Swap the two weeks" aria-label="Swap the two weeks">&#8645;</button><button type="button" class="sdef" id="sdef" title="Put Your Schedule back to the schedule the page opens with">Default</button></span></p>
         <div class="week" id="week"></div>
         <div class="week week2" id="week2"></div>
         <div class="spills" id="spills" role="group" aria-label="Schedule type">
