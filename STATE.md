@@ -3,7 +3,7 @@
 One page, maintained by Claude at the close of each main-thread session. Procedure and the two-thread
 rules are in `README.md`; style is in `docs/working-agreement.md`. Rows, statuses and the current
 version are not restated here: run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/13/2026 (chat 26; PTO-012 fully built, live as v0.4.r, awaiting review).
+Last updated: 11/13/2026 (chat 26; PTO-012 Done; PTO-126 and PTO-127 live as v0.4.s, awaiting review).
 
 **The 0.7 event data thread (PTO-122, PTO-123) runs in parallel: `docs/data-sources/EVENT-DATA-STATE.md`.
 Not restated here.**
@@ -12,8 +12,8 @@ Not restated here.**
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.4.r**, version id `1794628727-83b0`, sha256 `c7c39f0c...6c059f7f` (checked against
-  the artifact in chat 26). The next publish label is **v0.4.s**.
+- Live version: **v0.4.s**, version id `1794629289-d9cb`, sha256 `54a22909...24ca5c83` (checked against
+  the artifact in chat 26). The next publish label is **v0.4.t**.
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
 - How to publish: `docs/publishing.md`.
@@ -22,13 +22,16 @@ Not restated here.**
 
 0.4 in Lief's order: **PTO-012, then PTO-095.** Do not start PTO-095 until he says so. PTO-097 is Done (chat 23).
 
-**PTO-012** (work-schedule types) is In progress and fully built. Whole-day schedules only; hours are for
-Version 2. Approved by Lief through v0.4.q: all six pills, the swap control, Reset, the no-strand and rung
-rules, Mandated days off (dated breaks with years; presets in `build/source/mandated.tsv`), the Teacher
-and Manufacturer dates, the confirm click and its prompt in the section. Live as v0.4.r and awaiting his
-review, built to his ruling: a mandated break longer than a week (`mandated_long_days` in settings.tsv)
-is a wall - no break counts it, no PTO Maxxer card crosses it, a day inside it anchors no card; a week or
-less is ordinary days off. Nothing is open. When he approves, set PTO-012 Done; PTO-095 is next.
+**PTO-012** (work-schedule types) is Done at v0.4.r (Lief, chat 26). Hourly schedules are for Version 2.
+
+**PTO-126** and **PTO-127** (0.4, added by Lief in chat 26) are built and live as v0.4.s, awaiting his
+review: two months side by side from a 1400px window up (PTO Requests gives up width, to 260px); the left
+pane stops narrowing at 324px, where a break card's centre equals a chevron block. Set each Done on his
+word.
+
+**PTO-095** (PTO Inputs panel, Basic and Advanced) is the last 0.4 row in his order. He asked what it is
+in chat 26 and was told; it has open questions (rounding, as-of date) in `decisions/PTO-095.md` to settle
+before any build. Not started; wait for his word.
 
 New at 0.8 in chat 26: PTO-124 (review the PTO Maxxer cap and inner scroll), PTO-125 (mark the year break
 in the calendar view).
