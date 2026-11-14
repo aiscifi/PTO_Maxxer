@@ -58,6 +58,26 @@
   "Select the days you don't work", left justified. Days off are drawn with faded text and a soft X
   from two linear-gradients, arms stopping short of the border; the border is identical to a workday's
   (PTO-002 / PTO-059).
+- **Your Schedule since v0.4.r (PTO-012, Done; whole-day schedules only, hours are for Version 2).**
+  Subheader "Select only your days off", with a **Reset** button that restores the schedule the page
+  loads with. Six pills in one row: **Weekly** · **9/80** · **2-2-3** · **4/4** · **24/48** · **48/96**.
+  - Weekly and 9/80 are the day toggles: one week row, or two rows (the top is always the week that
+    holds today) with a swap control. The last four are **rotations**: a stored cycle and one first day
+    on. Picking one takes tomorrow as the first day on; it is ringed in gold; clicking any day in the two
+    rows makes that day the first day on. A shift is the calendar day it starts on (24/48 is 1 on, 2 off;
+    48/96 is 2 on, 4 off). Weekly or 9/80 puts the weeks back as they were left.
+  - **Mandated days off**, an expanding section under the pills: days the employer closes, costing no
+    PTO. Pills **Teacher**, **Manufacturer**, **Custom**; each break is a row (name, first day, last day,
+    as mm/dd/yy). Teacher and Manufacturer fill in dated breaks from `build/source/mandated.tsv`, whose
+    header holds Lief's rules for the dates. Custom starts an empty list. A second click on the chosen
+    pill clears the list. A first day after the last day is refused. Once the list differs from what its
+    pill filled in, a pill asks for a **Confirm** click, prompted in the section's own note line.
+  - **A mandated break longer than a week is a wall** (`mandated_long_days` in settings.tsv, 7): no
+    break counts its days, no PTO Maxxer step reaches into or across it, and a holiday or reminder
+    inside it anchors no card. A break of a week or less is ordinary days off. These are rules; the
+    page code names no holiday, pill or break.
+  - On schedules whose own pattern has single workdays, a lone workday is not stranded, and the second
+    and third chevron steps buy at least two workdays.
 - **Personal Reminders (PTO-060):** visible line *"Reminders only. Click PTO to add that day to your
   request."* Row order is swatch · date · name · **PTO pill · Recurring pill** · remove.
 - **Personal Reminders — the PTO pill (PTO-091).** Acts on **every** occurrence the reminder resolves
