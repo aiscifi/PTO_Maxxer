@@ -24,8 +24,10 @@ Not restated here.**
 
 **PTO-012** (work-schedule types) is In progress. Whole-day schedules only; hours are for Version 2. Approved
 by Lief through v0.4.k: Weekly and 9/80 pills, the second week row, the swap control, and the no-strand
-change (a workday the schedule itself leaves alone is not stranded). Live as v0.4.l, **awaiting his
-review**: later chevron steps buy at least two workdays, and a Default button in Your Schedule. Agreed
+change (a workday the schedule itself leaves alone is not stranded). Live as v0.4.l: later chevron
+steps buy at least two workdays (Lief: 'Keep v0.4.l'), and a Default button in Your Schedule (built at
+his request, not yet commented on). **Next: build the 2-2-3, 4/4 and 48/96 pills** - he has agreed the
+order but has not yet said 'go' for this round. Agreed
 and still to build, in order: 2-2-3, 4/4 and 48/96 pills (a stored cycle and a first day on, ringed in
 gold, moved by clicking a day); 24/48 (the no-strand change it needed is done); Mandated days off, an expanding section in Your Schedule
 with Teacher, Manufacturer and Custom. The agreed look is `mockups/pto-012-schedules.html`; the detail
