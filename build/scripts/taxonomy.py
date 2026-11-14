@@ -58,7 +58,7 @@ meta = {
     'years': YEARS,
     'leadIn': {'i': doy(SET['lead_in_date']), 'name': SET['lead_in_name']},
     'leadOut': int(SET['lead_out_days']),
-    'defaults': {'grant': int(SET['default_grant']), 'carry': int(SET['default_carryover']), 'bridge': int(SET['default_bridge']),
+    'defaults': {'grant': int(SET['default_grant']), 'carry': int(SET['default_carryover']), 'bridge': int(SET['default_bridge']), 'mandCard': int(SET['mandated_card_max_days']),
                  'weekOff': SET['default_week_off'].split(',')},
     'bank': [{'id': b['id'], 'i': doy(b['date']), 'name': b['name'], 'def': b['default'] == 'on', 'obs': bool(b['observed_of'])}
              for b in BANK],
