@@ -3,7 +3,7 @@
 One page, maintained by Claude at the close of each main-thread session. Procedure and the two-thread
 rules are in `README.md`; style is in `docs/working-agreement.md`. Rows, statuses and the current
 version are not restated here: run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/13/2026 (chat 26; PTO-012 fully built, live as v0.4.n, awaiting review).
+Last updated: 11/13/2026 (chat 26; PTO-012 fully built, live as v0.4.o, awaiting review).
 
 **The 0.7 event data thread (PTO-122, PTO-123) runs in parallel: `docs/data-sources/EVENT-DATA-STATE.md`.
 Not restated here.**
@@ -12,8 +12,8 @@ Not restated here.**
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.4.n**, version id `1794617728-fcdb`, sha256 `1095a73b...521296aa` (checked against
-  the artifact in chat 26). The next publish label is **v0.4.o**.
+- Live version: **v0.4.o**, version id `1794620194-f14c`, sha256 `41b856e9...415313c4` (checked against
+  the artifact in chat 26). The next publish label is **v0.4.p**.
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
 - How to publish: `docs/publishing.md`.
@@ -23,12 +23,12 @@ Not restated here.**
 0.4 in Lief's order: **PTO-012, then PTO-095.** Do not start PTO-095 until he says so. PTO-097 is Done (chat 23).
 
 **PTO-012** (work-schedule types) is In progress and fully built. Whole-day schedules only; hours are for
-Version 2. Approved by Lief through v0.4.m: all six pills' design, Weekly, 9/80, 2-2-3, 4/4, 48/96, the
-swap control, Reset, the no-strand and rung rules. Live as v0.4.n and awaiting his review: the 24/48 pill
-and Mandated days off (Teacher, Manufacturer, Custom; presets in `build/source/mandated.tsv`). Put to him,
-in the chat 26 entry of `decisions/PTO-012.md`: the Manufacturer dates are Claude's; with Teacher the
-Juneteenth + Independence Day card is the whole summer (65 days off for 1 PTO). When he approves, set
-PTO-012 Done; expect rounds first.
+Version 2. Approved by Lief through v0.4.n: all six pills (Weekly, 9/80, 2-2-3, 4/4, 24/48, 48/96), the
+swap control, Reset, the no-strand and rung rules, the Manufacturer dates, and Mandated days off apart
+from the five points he raised. Live as v0.4.o and awaiting his review: those five points (a second click
+clears, Custom starts an empty list, a first day after the last is refused, dated breaks with years,
+Teacher breaks Monday to Friday; presets in `build/source/mandated.tsv`). The assumptions put to him are
+in the last chat 26 entry of `decisions/PTO-012.md`. When he approves, set PTO-012 Done.
 
 Lief (chat 26) wants the header and scenarios UX revisited: PTO-113 at 0.8, which now also holds the two
 Reset buttons.
