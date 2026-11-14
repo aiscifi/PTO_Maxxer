@@ -1017,10 +1017,18 @@ $("drawer-close").addEventListener("click", closeDrawer);
 document.addEventListener("keydown", ev => { if (ev.key === "Escape" && document.body.classList.contains("drawer")) closeDrawer(); });
 
 // ---------- adjustable column widths (gutters; in memory only, double-click resets) ----------
-const ROOT = document.documentElement, LIM = { "--lw": [240, 520], "--rw": [260, 560] }, MIN_CENTER = 420;
-const widthOf = v => parseFloat(getComputedStyle(ROOT).getPropertyValue(v)) || 0;
+const ROOT = document.documentElement, LIM = { "--lw": [324, 520], "--rw": [260, 560] }, MIN_CENTER = 420;
+// The width a column has now, measured: --rw is a clamp() by default (PTO-126), which has no number to read.
+const widthOf = v => document.querySelector(v === "--lw" ? ".left" : ".right").getBoundingClientRect().width;
+// PTO-127: the left pane stops narrowing where a break card's centre would be narrower than one of its
+// chevron blocks. Measured from a card on screen; LIM's 324 is the same point when none is showing.
+function leftMin() {
+  const c = document.querySelector(".sug .sugc"), p = document.querySelector(".sug .pips");
+  const cw = c ? c.getBoundingClientRect().width : 0, pw = p ? p.getBoundingClientRect().width : 0;
+  return cw && pw ? Math.ceil(widthOf("--lw") - (cw - pw)) : LIM["--lw"][0];
+}
 function setWidth(v, px) {
-  const [lo, hi] = LIM[v], other = v === "--lw" ? (window.innerWidth > 1320 ? widthOf("--rw") : 0) : widthOf("--lw");
+  const hi = LIM[v][1], lo = v === "--lw" ? leftMin() : LIM[v][0], other = v === "--lw" ? (window.innerWidth > 1320 ? widthOf("--rw") : 0) : widthOf("--lw");
   const room = window.innerWidth - other - MIN_CENTER - 80;
   ROOT.style.setProperty(v, Math.round(Math.max(lo, Math.min(hi, room, px))) + "px");
 }
