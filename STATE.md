@@ -3,7 +3,7 @@
 One page, maintained by Claude at the close of each main-thread session. Procedure and the two-thread
 rules are in `README.md`; style is in `docs/working-agreement.md`. Rows, statuses and the current
 version are not restated here: run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/13/2026 (chat 26; PTO-012 fully built, live as v0.4.q, awaiting review).
+Last updated: 11/13/2026 (chat 26; PTO-012 fully built, live as v0.4.r, awaiting review).
 
 **The 0.7 event data thread (PTO-122, PTO-123) runs in parallel: `docs/data-sources/EVENT-DATA-STATE.md`.
 Not restated here.**
@@ -12,8 +12,8 @@ Not restated here.**
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.4.q**, version id `1794627896-4d6e`, sha256 `2bb26558...813ffdb1` (checked against
-  the artifact in chat 26). The next publish label is **v0.4.r**.
+- Live version: **v0.4.r**, version id `1794628727-83b0`, sha256 `c7c39f0c...6c059f7f` (checked against
+  the artifact in chat 26). The next publish label is **v0.4.s**.
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
 - How to publish: `docs/publishing.md`.
@@ -23,14 +23,12 @@ Not restated here.**
 0.4 in Lief's order: **PTO-012, then PTO-095.** Do not start PTO-095 until he says so. PTO-097 is Done (chat 23).
 
 **PTO-012** (work-schedule types) is In progress and fully built. Whole-day schedules only; hours are for
-Version 2. Approved by Lief through v0.4.p: all six pills, the swap control, Reset, the no-strand and rung
+Version 2. Approved by Lief through v0.4.q: all six pills, the swap control, Reset, the no-strand and rung
 rules, Mandated days off (dated breaks with years; presets in `build/source/mandated.tsv`), the Teacher
-dates, and the confirm click on a pill when the breaks were changed. Live as v0.4.q and awaiting his
-review: Manufacturer shutdowns of one week by his rule; a holiday or reminder inside a mandated break
-makes no card only when its block of days off is longer than 28 days (`mandated_card_max_days` in
-settings.tsv; the 28 is Claude's); the confirm prompt in the section's own note line. **Open, his to
-rule:** whether mandated days count in a break's consecutive days off (they do today; Claude advised
-keeping that). When he approves and rules, set PTO-012 Done.
+and Manufacturer dates, the confirm click and its prompt in the section. Live as v0.4.r and awaiting his
+review, built to his ruling: a mandated break longer than a week (`mandated_long_days` in settings.tsv)
+is a wall - no break counts it, no PTO Maxxer card crosses it, a day inside it anchors no card; a week or
+less is ordinary days off. Nothing is open. When he approves, set PTO-012 Done; PTO-095 is next.
 
 New at 0.8 in chat 26: PTO-124 (review the PTO Maxxer cap and inner scroll), PTO-125 (mark the year break
 in the calendar view).
