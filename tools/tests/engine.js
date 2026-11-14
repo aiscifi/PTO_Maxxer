@@ -30,17 +30,19 @@ const HOL = Object.values(C.holidays).map(idx).sort((x, y) => x - y);
 // PTO-012: off2, when given, is the days off of every other week (a two-week schedule such as a 9/80).
 // Weeks are counted from the Sunday on or before January 1, as the page counts them.
 // cycle, when given, is a rotation counted from a first day on (1 is a day off); first is that day.
-function world(off, off2, cycle, first) {
+// long, when given, is a long mandated break [from, to]: days off that no break may hold or cross.
+function world(off, off2, cycle, first, long) {
   const offDow = (off || []).map(d => DOW.indexOf(d)), off2Dow = (off2 || off || []).map(d => DOW.indexOf(d)), H = new Set(HOL);
   const MINI = C.leadIn, MAXI = NDAYS + C.leadOut - 1;
   const dowOf = i => new Date(D0 + i * DAY).getUTCDay();
   const W0 = new Date(D0).getUTCDay(), par = i => ((Math.floor((i + W0) / 7) % 2) + 2) % 2;
   const c0 = cycle ? idx(first) : 0, cyc = i => cycle[((i - c0) % cycle.length + cycle.length) % cycle.length];
   const schedOff = i => cycle ? !!cyc(i) : (par(i) ? off2Dow : offDow).includes(dowOf(i));
-  const regOff = i => schedOff(i) || H.has(i);
+  const L0 = long ? idx(long[0]) : 1, L1 = long ? idx(long[1]) : 0, inLong = i => i >= L0 && i <= L1;
+  const regOff = i => (schedOff(i) || H.has(i)) && !inLong(i);
   const loneBySched = i => !schedOff(i) && schedOff(i - 1) && schedOff(i + 1);
   const inRange = i => i >= 0 && i < NDAYS, isPast = () => false;
-  const isWork = i => inRange(i) && !isPast(i) && !regOff(i);
+  const isWork = i => inRange(i) && !isPast(i) && !regOff(i) && !inLong(i);
   const range = (x, y) => Array.from({ length: y - x + 1 }, (_, k) => x + k);
   const runAround = (i, f) => { let p = i, q = i; while (p - 1 >= MINI && f(p - 1)) p--; while (q + 1 <= MAXI && f(q + 1)) q++; return [p, q]; };
   // eval in a function scope does not leak const, so the engine returns what the test needs
@@ -48,7 +50,7 @@ function world(off, off2, cycle, first) {
     engine + "\nreturn { ladderFor, breakAt };")(isWork, regOff, inRange, isPast, runAround, range, MINI, MAXI, NDAYS, loneBySched);
   const free = i => E.ladderFor({ block: runAround(i, regOff), keep: null });
   const holiday = free, reminder = i => isWork(i) ? E.ladderFor({ block: null, keep: i }) : free(i);
-  return { holiday, reminder, breakAt: E.breakAt, isWork, loneBySched };
+  return { holiday, reminder, breakAt: E.breakAt, isWork, loneBySched, inLong };
 }
 
 const fails = [];
@@ -78,8 +80,9 @@ for (const c of FX.cases) {
 for (const t of FX.rules) {
   n++;
   try {
-    const W = world(t.off, t.off2, t.cycle, t.first), seen = new Set(); let groups = 0;
+    const W = world(t.off, t.off2, t.cycle, t.first, t.long), seen = new Set(); let groups = 0;
     for (const h of HOL) {
+      if (W.inLong(h)) continue;                          // a holiday inside a long mandated break anchors no card
       const lad = W.holiday(h); if (seen.has(lad.core.lo)) continue; seen.add(lad.core.lo);
       const who = `${t.name}, ${md(h)}`;
       if (lad.rest) groups++;
@@ -96,7 +99,8 @@ for (const t of FX.rules) {
         if (W.isWork(x.start - 1) && !W.isWork(x.start - 2) && !W.loneBySched(x.start - 1)) fails.push(`${tag}: strands ${md(x.start - 1)}`);
         if (W.isWork(x.end + 1) && !W.isWork(x.end + 2) && !W.loneBySched(x.end + 1)) fails.push(`${tag}: strands ${md(x.end + 1)}`);
         if (x.total > 60) fails.push(`${tag}: runs ${x.total} days`);
-        if (W.isWork(x.end)) fails.push(`${tag}: ends on a workday`);
+        if (W.isWork(x.end) && !W.inLong(x.end + 1)) fails.push(`${tag}: ends on a workday`);
+        for (let k = x.start; k <= x.end; k++) if (W.inLong(k)) { fails.push(`${tag}: holds a day of a long mandated break`); break; }
       }
     }
     if (groups !== t.groups) fails.push(`${t.name}: settled ${t.groups} anchors with a card, the engine gives ${groups}`);

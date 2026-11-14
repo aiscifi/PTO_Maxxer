@@ -64,6 +64,8 @@
     { "name": "2-2-3 from Mon 01/04, all Federal holidays", "cycle": [0,0,1,1,0,0,0,1,1,0,0,1,1,1], "first": "01/04", "groups": 11 },
     { "name": "4 on 4 off from 01/02, all Federal holidays", "cycle": [0,0,0,0,1,1,1,1], "first": "01/02", "groups": 11 },
     { "name": "24/48 (1 on 2 off, every workday alone) from 01/02, all Federal holidays", "cycle": [0,1,1], "first": "01/02", "groups": 11 },
-    { "name": "48/96 (2 on 4 off) from 01/02, all Federal holidays", "cycle": [0,0,1,1,1,1], "first": "01/02", "groups": 11 }
+    { "name": "48/96 (2 on 4 off) from 01/02, all Federal holidays", "cycle": [0,0,1,1,1,1], "first": "01/02", "groups": 11 },
+    { "name": "Sat/Sun with a long mandated break 06/14 to 08/13 (Juneteenth and July 4 inside it), all Federal holidays", "off": ["Sun", "Sat"], "long": ["06/14", "08/13"], "groups": 9 },
+    { "name": "Sat/Sun with a long mandated break that starts mid-week, 06/16 to 08/13", "off": ["Sun", "Sat"], "long": ["06/16", "08/13"], "groups": 9 }
   ]
 }
