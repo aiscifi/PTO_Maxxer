@@ -189,6 +189,7 @@ function buildPkg() {
 // PTO-012: Your Schedule. Weekly shows one row. 9/80 shows two: the top row is always the week
 // that holds today, the bottom row the week after, and the pattern repeats every two weeks.
 function schedChanged() { prune(); renderSchedule(); baseChanged(); }
+function schedDefault() { S.weekOff = DAYNAMES.map(d => META.defaults.weekOff.includes(d)); S.week2 = null; schedChanged(); }
 function pickSched(k) {
   const now = weekPar(TODAY_I), cur = patFor(now).slice();
   if (k === "week") { S.weekOff = cur; S.week2 = null; }
@@ -487,7 +488,8 @@ const runBack = i => { let a = i; while (isWork(a - 1)) a--; return a; };
 //   core  the anchor's block of days off -- weekly days off, checked holidays, and for a reminder
 //         taken as PTO the day itself (A.keep, a day off since PTO-118) -- grown by no-stranding.
 //   L, R  up to three rungs a side. A rung buys the whole run of workdays beyond that edge and
-//         moves the edge to the far end of the next block of days off.
+//         moves the edge to the far end of the next block of days off. The second and third rungs
+//         buy a further run when the first is a single workday (PTO-012).
 // NO STRANDING (PTO-116) applies to the core and to every rung: an edge never rests beside a LONE
 // workday; it takes that day and the block beyond it, and repeats.
 // PTO-012 (Lief, chat 23): a workday the schedule itself leaves alone is not stranded -- it is that
@@ -510,9 +512,14 @@ function ladderFor(A) {
     const out = []; let e = step < 0 ? lo : hi, cum = [];
     for (let n = 0; n < LADDER_STEPS; n++) {
       if (!isWork(e + step)) break;                       // the year's edge, or the past
-      const run = step < 0 ? range(runBack(e - 1), e - 1) : range(e + 1, runFwd(e + 1));
-      cum = cum.concat(run);
-      e = step < 0 ? offBack(run[0]) : offFwd(run[run.length - 1]);
+      let got = 0;
+      const buy = () => { const run = step < 0 ? range(runBack(e - 1), e - 1) : range(e + 1, runFwd(e + 1));
+        cum = cum.concat(run); got += run.length;
+        e = step < 0 ? offBack(run[0]) : offFwd(run[run.length - 1]); };
+      buy();
+      // PTO-012 (Lief, chat 23): past the first rung, a rung buys at least two workdays. On a schedule
+      // of single workdays one run is one day, and three rungs a side reached barely ten days.
+      if (n) while (got < 2 && regOff(e) && isWork(e + step)) buy();
       if (step > 0 && !regOff(e)) break;                  // every break ends on a day off (chat 11)
       e = settle(e, step, cum);
       if (step > 0 && !regOff(e)) break;
@@ -1115,6 +1122,7 @@ function scnInit() {
 
 $("sp-week").addEventListener("click", () => pickSched("week"));
 $("sp-980").addEventListener("click", () => pickSched("980"));
+$("sdef").addEventListener("click", schedDefault);
 $("swapwk").addEventListener("click", () => { if (S.week2) { [S.weekOff, S.week2] = [S.week2, S.weekOff]; schedChanged(); } });
 prune(); buildYear(); buildPkg(); renderSchedule(); renderPersonal(); renderTree(); computeSugs(); ptoChanged(); renderSelList();
 scnInit();
