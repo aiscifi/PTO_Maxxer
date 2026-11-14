@@ -179,6 +179,8 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .spills button { border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-family: var(--f-data); font-size: 11px; font-weight: 600; border-radius: 999px; padding: 4px 0; cursor: pointer; white-space: nowrap; min-width: 0; }
 .spills button:hover { border-color: var(--ink); color: var(--ink); }
 .spills button[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); }
+#sp-4896 { grid-column: 6; }   /* the fifth column is kept for 24/48 */
+.week button.first { outline: 2px solid var(--sel); outline-offset: 1px; }   /* the first day on of a rotation */
 /* PTO-053: a segmented control rather than a select -- one row, four segments, the choice readable
    without opening anything. Real radios underneath, so arrow keys and screen readers work. */
 .pkgs { display: flex; margin: 8px 0 2px; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
@@ -559,12 +561,15 @@ textarea.copytext { width: 100%; min-height: 110px; margin-top: 6px; font-family
     <aside class="left">
       <details class="panel" id="p-sched" open>
         <summary><h2 class="ph"><span class="pht"><span id="h-sched">Your Schedule</span></span></h2></summary>
-        <p class="pnote snote"><span>Select only your days off</span><span class="sctl"><button type="button" class="swapwk" id="swapwk" title="Swap the two weeks" aria-label="Swap the two weeks">&#8645;</button><button type="button" class="sdef" id="sdef" title="Put Your Schedule back to the schedule the page opens with">Default</button></span></p>
+        <p class="pnote snote"><span id="snote-t">Select only your days off</span><span class="sctl"><button type="button" class="swapwk" id="swapwk" title="Swap the two weeks" aria-label="Swap the two weeks">&#8645;</button><button type="button" class="sdef" id="sdef" title="Put Your Schedule back to the schedule the page opens with">Reset</button></span></p>
         <div class="week" id="week"></div>
         <div class="week week2" id="week2"></div>
         <div class="spills" id="spills" role="group" aria-label="Schedule type">
           <button type="button" id="sp-week" title="The same days off every week">Weekly</button>
           <button type="button" id="sp-980" title="Two weeks that repeat: every other Friday off">9/80</button>
+          <button type="button" id="sp-223" title="Two weeks that repeat: 2 on, 2 off, 3 on, 2 off, 2 on, 3 off">2-2-3</button>
+          <button type="button" id="sp-44" title="4 days on, then 4 days off">4/4</button>
+          <button type="button" id="sp-4896" title="48 hours on, 96 off: 2 days on, then 4 days off">48/96</button>
         </div>
       </details>
 
