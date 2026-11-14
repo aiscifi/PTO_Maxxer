@@ -30,6 +30,7 @@ not make the outcome certain. Correct this file the first time a rollover is act
 | `sports.tsv` | major sporting events; mark `projected` where no official date exists | each league or event's site |
 | `sky.tsv` | meteor showers and US-visible eclipses | file header names the sources used |
 | `world.json`, `regional.json`, `astro.json` | generated, not typed: see "Generated files" | scripts |
+| `mandated.tsv` | the breaks the Teacher and Manufacturer pills fill in, one row per break per year (PTO-012). Teacher breaks run Monday to Friday | Lief, chat 26; no outside source |
 
 Alike every year, no edit: `months.tsv`, `un_days.txt`, and all classification tables
 (`names.tsv`, `rules.tsv`, `patterns.tsv`, `first_names.txt`, `categories.tsv`, `icons.tsv`,

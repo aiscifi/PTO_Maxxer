@@ -105,7 +105,7 @@ const FED_LINK = LINKS["*bank"]?.[0];   // the Federal Reserve schedule, linked 
 const S = {
   weekOff: DAYNAMES.map(d => META.defaults.weekOff.includes(d)),
   week2: null,   // PTO-012: null on a weekly schedule; on a two-week one, the days off of the odd weeks (weekOff holds the even weeks)
-  mand: { k: null, list: [] },   // PTO-012: Mandated days off. k is the pill (teacher, manu, custom) or null; list holds { name, a, b }, a and b as mm/dd or ""
+  mand: { k: null, list: [] },   // PTO-012: Mandated days off. k is the pill (teacher, manu, custom) or null; list holds { name, a, b }, a and b as yyyy-mm-dd or ""
   rot: null,     // PTO-012: null, or a rotation { k: a key of ROT, start: the day number of a first day on }; while set it replaces the weeks
   bank: Object.fromEntries(BANK.map(h => [h.id, h.def])),
   // per year: PTO days. The header shows the first year only (how later years show is not decided yet).
@@ -136,16 +136,19 @@ const patFor = par => S.week2 && par ? S.week2 : S.weekOff;
 const ROT = { "223": [0,0,1,1,0,0,0,1,1,0,0,1,1,1], "44": [0,0,0,0,1,1,1,1], "2448": [0,1,1], "4896": [0,0,1,1,1,1] };
 const rotAt = i => { const c = ROT[S.rot.k]; return ((i - S.rot.start) % c.length + c.length) % c.length; };
 const schedOff = i => S.rot ? !!ROT[S.rot.k][rotAt(i)] : patFor(weekPar(i))[dowOf(i)];
-// PTO-012: Mandated days off -- date ranges the employer closes, every year, costing no PTO. MAND maps
-// each such day to its break's name and is rebuilt whenever the list changes. A range whose end is
-// before its start runs over the new year, so the year before the first is walked too.
+// PTO-012: Mandated days off -- dated ranges the employer closes, costing no PTO. MAND maps each such
+// day to its break's name and is rebuilt whenever the list changes. Dates are typed and shown as
+// mm/dd/yy and held as yyyy-mm-dd; a break needs both, with the first day on or before the last.
+const mandIdx = v => { const r = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ""); if (!r) return null;
+  const t = new Date(+r[1], +r[2] - 1, +r[3]); return t.getMonth() === +r[2] - 1 && +r[1] >= YEAR - 1 && +r[1] <= YLAST + 1 ? dayIndex(+r[1], +r[2] - 1, +r[3]) : null; };
+const mandParse = v => { const r = /^(\d{1,2})\/(\d{1,2})\/(\d{2}|\d{4})$/.exec(v); if (!r) return null;
+  const iso = `${r[3].length === 2 ? 2000 + +r[3] : +r[3]}-${r[1].padStart(2, "0")}-${r[2].padStart(2, "0")}`; return mandIdx(iso) === null ? null : iso; };
+const mandShow = v => v ? `${v.slice(5, 7)}/${v.slice(8, 10)}/${v.slice(2, 4)}` : "";
+const mandOk = r => { const a = mandIdx(r.a), b = mandIdx(r.b); return a !== null && b !== null && a <= b; };
 const MAND = new Map();
 function mandBuild() {
   MAND.clear();
-  for (const r of S.mand.list) { const a = persValid(r.a), b = persValid(r.b); if (!a || !b) continue;
-    const wrap = b.m < a.m || (b.m === a.m && b.d < a.d) ? 1 : 0;
-    for (let y = YEAR - 1; y <= YLAST; y++) { const lo = dayIndex(y, a.m - 1, a.d), hi = dayIndex(y + wrap, b.m - 1, b.d);
-      for (let i = lo; i <= hi; i++) if (!MAND.has(i)) MAND.set(i, r.name); } }
+  for (const r of S.mand.list) if (mandOk(r)) for (let i = mandIdx(r.a), hi = mandIdx(r.b); i <= hi; i++) if (!MAND.has(i)) MAND.set(i, r.name);
 }
 const regOff = i => schedOff(i) || !!bankAt(i) || MAND.has(i);
 // PTO-012: a workday the schedule itself leaves alone between two of its own days off (every workday
@@ -218,35 +221,41 @@ function pickSched(k) {
     if (now) { S.weekOff = other; S.week2 = cur; } else { S.weekOff = cur; S.week2 = other; } }
   schedChanged();
 }
-// PTO-012: Mandated days off. A Teacher or Manufacturer pill fills in its breaks from mandated.tsv,
-// and pressing it again puts them back; the user then edits them, and the pill stays as chosen.
-// Custom keeps what is there. Taking the last break away leaves no pill chosen.
+// PTO-012: Mandated days off. A Teacher or Manufacturer pill fills in its breaks from mandated.tsv;
+// the user then edits them, and the pill stays as chosen. Custom starts an empty list of the user's
+// own. Pressing the chosen pill again clears the list (Lief, chat 26), as does removing the last break.
+let mandFocus = false;
 function pickMand(k) {
-  if (k === "custom") { S.mand.k = k; if (!S.mand.list.length) S.mand.list.push({ name: "Break", a: "", b: "" }); }
+  if (S.mand.k === k) S.mand = { k: null, list: [] };
+  else if (k === "custom") { S.mand = { k, list: [{ name: "Break", a: "", b: "" }] }; mandFocus = true; }
   else S.mand = { k, list: META.mandated.filter(m => m.set === k).map(m => ({ name: m.name, a: m.a, b: m.b })) };
   schedChanged();
 }
 function renderMand() {
-  const M = S.mand, el = $("mand-list"), n = M.list.filter(r => persValid(r.a) && persValid(r.b)).length; el.innerHTML = "";
+  const M = S.mand, el = $("mand-list"), n = M.list.filter(mandOk).length; el.innerHTML = "";
   $("mand-n").textContent = n ? `${n} break${n > 1 ? "s" : ""}` : "none";
   for (const k of ["teacher", "manu", "custom"]) $("mp-" + k).setAttribute("aria-pressed", M.k === k);
   M.list.forEach((r, x) => {
     const row = document.createElement("div"); row.className = "mrow";
-    const field = (key, label, cls) => { const inp = document.createElement("input"); inp.type = "text"; inp.className = cls; inp.value = r[key]; inp.setAttribute("aria-label", label);
-      if (key !== "name") { inp.maxLength = 5; inp.placeholder = "mm/dd"; inp.inputMode = "numeric"; } else inp.maxLength = 24;
+    const field = (key, label, cls) => { const inp = document.createElement("input"); inp.type = "text"; inp.className = cls; inp.setAttribute("aria-label", label);
+      if (key === "name") { inp.maxLength = 24; inp.value = r.name; } else { inp.maxLength = 10; inp.placeholder = "mm/dd/yy"; inp.inputMode = "numeric"; inp.value = mandShow(r[key]); }
       inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); inp.blur(); } });
       inp.addEventListener("change", () => { const v = inp.value.trim();
         if (key === "name") r.name = v || "Break";
-        else if (v && !persValid(v)) { inp.setAttribute("aria-invalid", "true"); return; }   // left as typed and not applied
-        else r[key] = v;
+        else { // Not a date, or a first day after the last day: outlined, left as typed and not applied.
+          const iso = v ? mandParse(v) : "", other = mandIdx(key === "a" ? r.b : r.a), me = iso ? mandIdx(iso) : null;
+          const bad = iso === null || (me !== null && other !== null && (key === "a" ? me > other : me < other));
+          if (bad) { inp.setAttribute("aria-invalid", "true"); inp.title = iso === null ? "Enter a date as mm/dd/yy" : "The first day must be on or before the last day"; return; }
+          r[key] = iso; }
         schedChanged(); });
       return inp; };
     const to = document.createElement("span"); to.textContent = "to";
     const del = document.createElement("button"); del.type = "button"; del.className = "mdel"; del.textContent = "\u00d7"; del.title = "Remove this break"; del.setAttribute("aria-label", `Remove ${r.name}`);
     del.addEventListener("click", () => { M.list.splice(x, 1); if (!M.list.length) M.k = null; schedChanged(); });
-    row.append(field("name", "Name of the break", "mname"), field("a", `${r.name}: first day, mm/dd`, "mdate"), to, field("b", `${r.name}: last day, mm/dd`, "mdate"), del);
+    row.append(field("name", "Name of the break", "mname"), field("a", `${r.name}: first day, mm/dd/yy`, "mdate"), to, field("b", `${r.name}: last day, mm/dd/yy`, "mdate"), del);
     el.appendChild(row);
   });
+  if (mandFocus) { mandFocus = false; el.lastChild?.querySelector(".mdate")?.focus(); }
 }
 function renderSchedule() {
   renderMand();
@@ -1058,7 +1067,7 @@ function applyScenario(d) {
   S.weekOff = DAYNAMES.map((_, k) => !!wk[k]);
   S.week2 = Array.isArray(d.week2) && d.week2.length === 7 ? d.week2.map(Boolean) : null;
   S.rot = d.rot && Object.hasOwn(ROT, d.rot.k) && Number.isInteger(d.rot.start) ? { k: d.rot.k, start: d.rot.start } : null;
-  const md = obj(d.mand), day = v => typeof v === "string" && persValid(v) ? v : "";
+  const md = obj(d.mand), day = v => typeof v === "string" && mandIdx(v) !== null ? v : "";
   S.mand = { k: ["teacher", "manu", "custom"].includes(md.k) ? md.k : null,
     list: arr(md.list).slice(0, 12).filter(r => r && typeof r === "object").map(r => ({ name: String(r.name || "Break").slice(0, 24), a: day(r.a), b: day(r.b) })) };
   if (!S.mand.list.length) S.mand.k = null;
@@ -1194,7 +1203,7 @@ $("sp-week").addEventListener("click", () => pickSched("week"));
 $("sp-980").addEventListener("click", () => pickSched("980"));
 for (const k in ROT) $("sp-" + k).addEventListener("click", () => pickSched(k));
 for (const k of ["teacher", "manu", "custom"]) $("mp-" + k).addEventListener("click", () => pickMand(k));
-$("mand-add").addEventListener("click", () => { if (S.mand.list.length < 12) { S.mand.list.push({ name: "Break", a: "", b: "" }); S.mand.k ||= "custom"; schedChanged(); $("mand-list").lastChild?.querySelector(".mdate")?.focus(); } });
+$("mand-add").addEventListener("click", () => { if (S.mand.list.length < 12) { S.mand.list.push({ name: "Break", a: "", b: "" }); S.mand.k ||= "custom"; mandFocus = true; schedChanged(); } });
 $("sdef").addEventListener("click", schedDefault);
 $("swapwk").addEventListener("click", () => { if (S.week2) { [S.weekOff, S.week2] = [S.week2, S.weekOff]; schedChanged(); } });
 prune(); buildYear(); buildPkg(); renderSchedule(); renderPersonal(); renderTree(); computeSugs(); ptoChanged(); renderSelList();
