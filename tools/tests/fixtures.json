@@ -63,6 +63,7 @@
     { "name": "Tue/Thu, all Federal holidays", "off": ["Sun", "Mon", "Wed", "Fri", "Sat"], "groups": 11 },
     { "name": "2-2-3 from Mon 01/04, all Federal holidays", "cycle": [0,0,1,1,0,0,0,1,1,0,0,1,1,1], "first": "01/04", "groups": 11 },
     { "name": "4 on 4 off from 01/02, all Federal holidays", "cycle": [0,0,0,0,1,1,1,1], "first": "01/02", "groups": 11 },
+    { "name": "24/48 (1 on 2 off, every workday alone) from 01/02, all Federal holidays", "cycle": [0,1,1], "first": "01/02", "groups": 11 },
     { "name": "48/96 (2 on 4 off) from 01/02, all Federal holidays", "cycle": [0,0,1,1,1,1], "first": "01/02", "groups": 11 }
   ]
 }
