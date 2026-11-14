@@ -145,12 +145,21 @@ const mandParse = v => { const r = /^(\d{1,2})\/(\d{1,2})\/(\d{2}|\d{4})$/.exec(
   const iso = `${r[3].length === 2 ? 2000 + +r[3] : +r[3]}-${r[1].padStart(2, "0")}-${r[2].padStart(2, "0")}`; return mandIdx(iso) === null ? null : iso; };
 const mandShow = v => v ? `${v.slice(5, 7)}/${v.slice(8, 10)}/${v.slice(2, 4)}` : "";
 const mandOk = r => { const a = mandIdx(r.a), b = mandIdx(r.b); return a !== null && b !== null && a <= b; };
-const MAND = new Map();
+// A LONG mandated break -- an unbroken run of mandated days longer than the setting mandated_long_days
+// (a week) -- is a wall (Lief, chat 26): its days are days off, but no break counts them, no PTO Maxxer
+// card reaches into or across one, and a holiday or reminder inside one anchors no card. A short one
+// (a shutdown week, a spring break) is ordinary days off. MANDLONG holds the days of the long ones.
+const MAND = new Map(), MANDLONG = new Set();
 function mandBuild() {
-  MAND.clear();
+  MAND.clear(); MANDLONG.clear();
   for (const r of S.mand.list) if (mandOk(r)) for (let i = mandIdx(r.a), hi = mandIdx(r.b); i <= hi; i++) if (!MAND.has(i)) MAND.set(i, r.name);
+  for (const i of MAND.keys()) { if (MAND.has(i - 1)) continue; let j = i; while (MAND.has(j + 1)) j++;
+    if (j - i + 1 > META.defaults.mandLong) for (let k = i; k <= j; k++) MANDLONG.add(k); }
 }
-const regOff = i => schedOff(i) || !!bankAt(i) || MAND.has(i);
+// dayOff: not a workday, whatever the reason. regOff: a day off that a break can hold and count --
+// every day off but those of a long mandated break. Breaks, streaks and the engine read regOff.
+const dayOff = i => schedOff(i) || !!bankAt(i) || MAND.has(i);
+const regOff = i => dayOff(i) && !MANDLONG.has(i);
 // PTO-012: a workday the schedule itself leaves alone between two of its own days off (every workday
 // on Mon/Wed/Fri or a 24/48). Holidays play no part: a day a holiday isolates is not one of these.
 const loneBySched = i => !schedOff(i) && schedOff(i - 1) && schedOff(i + 1);
@@ -159,12 +168,12 @@ const inRange = i => i >= 0 && i < NDAYS;
 // PTO-005: once the first year starts, days before today are view only.
 const TODAY_I = (() => { const n = new Date(); return dayIndex(n.getFullYear(), n.getMonth(), n.getDate()); })();
 const isPast = i => i < TODAY_I;
-const isWork = i => inRange(i) && !isPast(i) && !regOff(i);
+const isWork = i => inRange(i) && !isPast(i) && !dayOff(i);
 const MINI = META.leadIn.i, MAXI = NDAYS + LEADOUT - 1;
 const viewOnly = i => !inRange(i) || isPast(i);
 function runAround(i, offFn) { let a = i, b = i; while (a - 1 >= MINI && offFn(a - 1)) a--; while (b + 1 <= MAXI && offFn(b + 1)) b++; return [a, b]; }
 const streakAround = i => runAround(i, isOff);
-function prune() { for (const i of [...PTO]) if (!inRange(i) || regOff(i)) PTO.delete(i); }
+function prune() { for (const i of [...PTO]) if (!inRange(i) || dayOff(i)) PTO.delete(i); }
 const visible = e => e.bank ? !!S.bank[e.bank] : e.pers ? true : SEL.has(e.path);
 
 // ---------- masthead ----------
@@ -511,7 +520,7 @@ function refreshYear() {
   }
   for (const [i, btn] of CELLS) {
     const bk = bankAt(i), cls = ["day"];
-    if (bk) cls.push("legal"); else if (regOff(i)) cls.push("off");
+    if (bk) cls.push("legal"); else if (dayOff(i)) cls.push("off");
     if (PTO.has(i)) cls.push("pto"); if (inStreak.has(i)) cls.push("str"); if (streakFirst.has(i)) cls.push("first");
     if (at(i).some(e => e.pers)) cls.push("pers");
     if (candDays.has(i)) cls.push("cand"); if (selDay === i) cls.push("sel"); if (viewOnly(i)) cls.push("ctx");
@@ -521,7 +530,7 @@ function refreshYear() {
     btn._ics.innerHTML = [...new Set(ev.map(iconFor).filter(Boolean))].slice(0, 2).map(svgIcon).join("");
     btn.children[2].innerHTML = tops.slice(0, 5).map(t => `<i style="--c:var(${TOPC[t]})"></i>`).join("");
     btn.children[3].textContent = streakFirst.has(i) ? streakFirst.get(i) + "d" : "";
-    const state = PTO.has(i) ? "PTO" : bk ? holKind(bk) : regOff(i) ? "day off" : "workday";
+    const state = PTO.has(i) ? "PTO" : bk ? holKind(bk) : dayOff(i) ? "day off" : "workday";
     btn.setAttribute("aria-label", `${fmt(i, true)}, ${state}${ev.length ? `, ${ev.length} on calendar` : ""}`);
     btn.setAttribute("aria-pressed", PTO.has(i));
     btn.title = `${fmt(i, true)}${ev.length ? "\n" + ev.slice(0, 6).map(e => "• " + e.n).join("\n") + (ev.length > 6 ? `\n+${ev.length - 6} more` : "") : ""}`;
@@ -550,7 +559,7 @@ function renderDetail() {
   if (bk) tags.push(`<span class="tag legal">${holKind(bk)}</span>`);
   else if (schedOff(i)) tags.push(`<span class="tag">Regular day off</span>`);
   else if (MAND.has(i)) tags.push(`<span class="tag">Mandated day off \u00b7 ${esc(MAND.get(i))}</span>`);
-  if (!regOff(i)) tags.push(`<span class="tag">${viewOnly(i) ? "View only" : "Workday"}</span>`);
+  if (!dayOff(i)) tags.push(`<span class="tag">${viewOnly(i) ? "View only" : "Workday"}</span>`);
   const all = at(i).filter(e => !e.bank || S.bank[e.bank]);
   const vis = all.filter(visible), hid = all.filter(e => !visible(e));
   // One link per item: the name itself (links.tsv). Opens in a new tab.
@@ -589,6 +598,9 @@ function ladderFor(A) {
   const lone = (i, step) => isWork(i) && !isWork(i + step) && !loneBySched(i);
   const offBack = i => { while (i - 1 >= MINI && regOff(i - 1)) i--; return i; };
   const offFwd = i => { while (i + 1 <= MAXI && regOff(i + 1)) i++; return i; };
+  // PTO-012: a wall is a day that is neither a workday nor a day off a break can hold -- a day of a
+  // long mandated break. No step crosses one; a break may end on a workday that stands against one.
+  const wall = i => inRange(i) && !isPast(i) && !isWork(i) && !regOff(i);
   // Grow one edge past every lone workday beside it. `days` collects the PTO days this takes.
   const settle = (e, step, days) => { while (lone(e + step, step)) { e += step; days.push(e); e = step < 0 ? offBack(e) : offFwd(e); } return e; };
   const days = A.keep != null ? [A.keep] : [];
@@ -607,9 +619,9 @@ function ladderFor(A) {
       // PTO-012 (Lief, chat 23): past the first rung, a rung buys at least two workdays. On a schedule
       // of single workdays one run is one day, and three rungs a side reached barely ten days.
       if (n) while (got < 2 && regOff(e) && isWork(e + step)) buy();
-      if (step > 0 && !regOff(e)) break;                  // every break ends on a day off (chat 11)
+      if (step > 0 && !regOff(e) && !wall(e + 1)) break;  // every break ends on a day off (chat 11), or against a wall
       e = settle(e, step, cum);
-      if (step > 0 && !regOff(e)) break;
+      if (step > 0 && !regOff(e) && !wall(e + 1)) break;
       out.push({ edge: e, days: cum.slice().sort((x, y) => x - y) });
     }
     return out;
@@ -641,10 +653,8 @@ function computeSugs() {
   const seenBlock = new Set();
   for (const h of BANK) {
     if (!S.bank[h.id] || h.i < MINI || h.i > MAXI) continue;
+    if (MANDLONG.has(h.i)) continue;                   // PTO-012: a day inside a long mandated break anchors no card
     const [lo, hi] = runAround(h.i, regOff);
-    // PTO-012: a day inside a mandated break anchors no card once the block it sits in is a long one
-    // (a holiday in a summer off); in a short one (a plant's shutdown week) the card still extends it.
-    if (MAND.has(h.i) && hi - lo + 1 > META.defaults.mandCard) continue;
     if (seenBlock.has(lo)) continue; seenBlock.add(lo);
     const names = [...new Set(BANK.filter(x => S.bank[x.id] && x.i >= lo && x.i <= hi).map(x => BANK_BY_ID[x.of].name))];
     anchors.push({ gkey: "h:" + lo, label: names.join(" + "), block: [lo, hi], keep: null });
@@ -654,8 +664,7 @@ function computeSugs() {
   // prune() would delete it and it buys no extra time off -- but it still anchors a break, and such
   // a group has no anchor day of its own, so every day in a pick is the user's to take back.
   for (const p of PERS) for (const [i] of p.ev) {
-    if (!inRange(i) || isPast(i)) continue;
-    if (MAND.has(i)) { const [lo, hi] = runAround(i, regOff); if (hi - lo + 1 > META.defaults.mandCard) continue; }   // PTO-012: as for a holiday
+    if (!inRange(i) || isPast(i) || MANDLONG.has(i)) continue;   // PTO-012: as for a holiday
     const gkey = "p:" + p.id + ":" + i;                 // per occurrence: a recurring reminder is one group per year
     if (isWork(i)) { if (!PTO.has(i)) continue;         // a workday anchor must itself be PTO
       anchors.push({ gkey, label: `${p.name} · ${short(i)}`, block: null, keep: i }); }
