@@ -49,4 +49,7 @@
   grids, and a full-width "2028" line between Dec 2027 and Jan 2028.
 - **Right:** **PTO Requests** (summary, break cards, Copy request, Print (PDF), Clear all) → **Day
   details**, a collapsible panel **open by default** (chat 10 session 2 — reversing PTO-004 decision 7).
-- Adjustable column widths (240–520px left, 260–560px right); Expand calendar drawer — unchanged.
+- Adjustable column widths (324–520px left, 260–560px right); Expand calendar drawer — unchanged.
+  Since v0.4.s: the left pane stops at 324px, where a break card's centre equals one chevron block
+  (PTO-127); the right pane's default width is a clamp, 260–330px, giving up width so two months open
+  side by side from a 1400px window up (PTO-126). Left default 356px. Double-click a gutter to reset.

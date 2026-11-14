@@ -84,7 +84,7 @@ is coded, and none of them mid-build:**
   one number with no as-of date. "Today" and "end of year" differ by most of the entitlement in January.
 - **PTO-008 assumption (b).** Whether the request text's X reads Available or the grant.
 
-Also at 0.4: PTO-012 (work-schedule types), PTO-097 (Personal Reminder rows as blocks) and PTO-102
+Also at 0.4 (all closed by chat 26; PTO-012 Done at v0.4.r - see docs/behavior.md): PTO-012 (work-schedule types), PTO-097 (Personal Reminder rows as blocks) and PTO-102
 (break card content). **PTO-097 and PTO-102 are the same question about two sets of blocks** and should
 settle in one pass — and PTO-100 has moved the two panels concerned next to each other.
 
@@ -105,7 +105,7 @@ pattern inventory, checked before drawing anything new) and **PTO-019**, the col
    needs a one-line privacy note.
 4. **Holidays by Country / State / Region** (PTO-037, 2.0) — held because non-US use is non-trivial.
    **PTO-053 has shipped most of the US side of the related PTO-086.**
-5. **Work-schedule types** (PTO-012, 0.4) — compressed/flexible (9/80, 4×10), teachers, rotations.
+5. **Work-schedule types** (PTO-012, 0.4) — **Done at v0.4.r, chat 26.** As first written: compressed/flexible (9/80, 4×10), teachers, rotations.
    Likely 2–3 configurable patterns. Needs a design pass. **The named-move engine handles scattered
    days off natively**, which removes most of the suggestion-quality risk from this row and leaves it
    as a schedule-entry problem.
