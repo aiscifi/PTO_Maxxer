@@ -105,6 +105,7 @@ const FED_LINK = LINKS["*bank"]?.[0];   // the Federal Reserve schedule, linked 
 const S = {
   weekOff: DAYNAMES.map(d => META.defaults.weekOff.includes(d)),
   week2: null,   // PTO-012: null on a weekly schedule; on a two-week one, the days off of the odd weeks (weekOff holds the even weeks)
+  rot: null,     // PTO-012: null, or a rotation { k: a key of ROT, start: the day number of a first day on }; while set it replaces the weeks
   bank: Object.fromEntries(BANK.map(h => [h.id, h.def])),
   // per year: PTO days. The header shows the first year only (how later years show is not decided yet).
   bal: Object.fromEntries(YEARS.map(y => [y, { grant: META.defaults.grant }])),
@@ -128,7 +129,11 @@ const bankAt = i => BANK.find(h => h.i === i && S.bank[h.id]);
 const WEEK0 = dowOf(0);
 const weekPar = i => ((Math.floor((i + WEEK0) / 7) % 2) + 2) % 2;
 const patFor = par => S.week2 && par ? S.week2 : S.weekOff;
-const schedOff = i => patFor(weekPar(i))[dowOf(i)];
+// PTO-012: the rotations. Each is one cycle counted from a first day on; 1 is a day off. They are the
+// definition of the pill, not tuned data. A shift is the calendar day it starts on (48/96: 2 on, 4 off).
+const ROT = { "223": [0,0,1,1,0,0,0,1,1,0,0,1,1,1], "44": [0,0,0,0,1,1,1,1], "4896": [0,0,1,1,1,1] };
+const rotAt = i => { const c = ROT[S.rot.k]; return ((i - S.rot.start) % c.length + c.length) % c.length; };
+const schedOff = i => S.rot ? !!ROT[S.rot.k][rotAt(i)] : patFor(weekPar(i))[dowOf(i)];
 const regOff = i => schedOff(i) || !!bankAt(i);
 // PTO-012: a workday the schedule itself leaves alone between two of its own days off (every workday
 // on Mon/Wed/Fri or a 24/48). Holidays play no part: a day a holiday isolates is not one of these.
@@ -189,8 +194,11 @@ function buildPkg() {
 // PTO-012: Your Schedule. Weekly shows one row. 9/80 shows two: the top row is always the week
 // that holds today, the bottom row the week after, and the pattern repeats every two weeks.
 function schedChanged() { prune(); renderSchedule(); baseChanged(); }
-function schedDefault() { S.weekOff = DAYNAMES.map(d => META.defaults.weekOff.includes(d)); S.week2 = null; schedChanged(); }
+function schedDefault() { S.weekOff = DAYNAMES.map(d => META.defaults.weekOff.includes(d)); S.week2 = null; S.rot = null; schedChanged(); }
 function pickSched(k) {
+  // A rotation starts with tomorrow as the first day on; a first day on already chosen is kept from pill to pill.
+  if (ROT[k]) { S.rot = { k, start: S.rot ? S.rot.start : TODAY_I + 1 }; schedChanged(); return; }
+  S.rot = null;                                          // the weeks underneath are as they were left
   const now = weekPar(TODAY_I), cur = patFor(now).slice();
   if (k === "week") { S.weekOff = cur; S.week2 = null; }
   else if (!S.week2) { const other = cur.slice(); other[5] = true;      // 9/80: every other Friday off, starting next week
@@ -198,23 +206,32 @@ function pickSched(k) {
   schedChanged();
 }
 function renderSchedule() {
-  const now = weekPar(TODAY_I), two = !!S.week2;
+  const now = weekPar(TODAY_I), rot = S.rot, two = !!S.week2 || !!rot;
+  // On a rotation the rows show the next two weeks of it, and a click moves the first day on. The gold
+  // ring is the first day on that was chosen, or the first start of a cycle once that has left the rows.
+  const sun0 = TODAY_I - dowOf(TODAY_I);
+  let ring = null;
+  if (rot) { if (rot.start >= sun0 && rot.start < sun0 + 14) ring = rot.start; else for (let i = sun0; i < sun0 + 14 && ring === null; i++) if (!rotAt(i)) ring = i; }
+  $("snote-t").textContent = rot ? "Select your first day on" : "Select only your days off";
   // US week progression, matching the month grids' S M T W T F S header.
   // PTO-077 tracks making the week start follow the user's geography.
   [["week", now], ["week2", 1 - now]].forEach(([id, par], r) => {
     const el = $(id), pat = patFor(par); el.innerHTML = "";
     [0,1,2,3,4,5,6].forEach(d => {
       const b = document.createElement("button"); b.type = "button"; b.id = (r ? "wk2-" : "wk-") + d; b.textContent = DSH[d];
-      b.setAttribute("aria-pressed", !!pat[d]);
-      b.setAttribute("aria-label", `${two ? (r ? "Next week, " : "This week, ") : ""}${DSH[d]}: ${pat[d] ? "day off" : "workday"}`);
-      b.addEventListener("click", () => { pat[d] = !pat[d]; schedChanged(); });
+      const i = sun0 + r * 7 + d, off = rot ? schedOff(i) : !!pat[d];
+      b.setAttribute("aria-pressed", off);
+      b.setAttribute("aria-label", `${two ? (r ? "Next week, " : "This week, ") : ""}${DSH[d]}: ${off ? "day off" : "workday"}${i === ring ? ", first day on" : ""}`);
+      if (rot) { b.classList.toggle("first", i === ring); b.title = i === ring ? "First day on" : "Make this the first day on"; }
+      b.addEventListener("click", () => { if (S.rot) S.rot.start = i; else pat[d] = !pat[d]; schedChanged(); });
       el.appendChild(b);
     });
   });
   // The second week keeps its space when it is not in use, so nothing below it moves.
   $("week2").style.visibility = two ? "" : "hidden"; $("week2").inert = !two;
-  $("sp-week").setAttribute("aria-pressed", !two); $("sp-980").setAttribute("aria-pressed", two);
-  $("swapwk").style.visibility = two ? "" : "hidden"; $("swapwk").inert = !two;
+  $("sp-week").setAttribute("aria-pressed", !two); $("sp-980").setAttribute("aria-pressed", two && !rot);
+  for (const k in ROT) $("sp-" + k).setAttribute("aria-pressed", !!rot && rot.k === k);
+  $("swapwk").style.visibility = two && !rot ? "" : "hidden"; $("swapwk").inert = !two || !!rot;
   const lg = $("legal"); lg.innerHTML = ""; let lastY = null;
   for (const h of BANK) {
     const y = yearOf(BANK_BY_ID[h.of].i); if (!YEARS.includes(y)) continue;   // lead-out holidays stay on, unlisted
@@ -977,6 +994,7 @@ let SCN_DEFAULT = "";
 const scnName = k => SCN.list[k].name || SCN_NAMES[k];
 function snapshot() {
   return { years: YEARS.slice(), weekOff: S.weekOff.map(Boolean), week2: S.week2 ? S.week2.map(Boolean) : null,
+    rot: S.rot ? { k: S.rot.k, start: S.rot.start } : null,
     bank: Object.fromEntries(BANK.map(h => [h.id, !!S.bank[h.id]])),
     grant: Object.fromEntries(YEARS.map(y => [y, S.bal[y].grant])),
     pto: [...PTO].sort((a, b) => a - b),
@@ -993,6 +1011,7 @@ function applyScenario(d) {
   for (const p of PERS) unplace(p); PERS.length = 0;       // reminders live inside the day lists, so they leave first
   S.weekOff = DAYNAMES.map((_, k) => !!wk[k]);
   S.week2 = Array.isArray(d.week2) && d.week2.length === 7 ? d.week2.map(Boolean) : null;
+  S.rot = d.rot && Object.hasOwn(ROT, d.rot.k) && Number.isInteger(d.rot.start) ? { k: d.rot.k, start: d.rot.start } : null;
   for (const h of BANK) S.bank[h.id] = h.id in bank ? !!bank[h.id] : def.bank[h.id];
   for (const y of YEARS) { const g = parseInt(grant[y], 10); S.bal[y].grant = g >= 0 ? g : def.grant[y]; }
   PTO.clear(); for (const i of arr(d.pto)) if (Number.isInteger(i) && inRange(i)) PTO.add(i);
@@ -1122,6 +1141,7 @@ function scnInit() {
 
 $("sp-week").addEventListener("click", () => pickSched("week"));
 $("sp-980").addEventListener("click", () => pickSched("980"));
+for (const k in ROT) $("sp-" + k).addEventListener("click", () => pickSched(k));
 $("sdef").addEventListener("click", schedDefault);
 $("swapwk").addEventListener("click", () => { if (S.week2) { [S.weekOff, S.week2] = [S.week2, S.weekOff]; schedChanged(); } });
 prune(); buildYear(); buildPkg(); renderSchedule(); renderPersonal(); renderTree(); computeSugs(); ptoChanged(); renderSelList();

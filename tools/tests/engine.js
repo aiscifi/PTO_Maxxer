@@ -29,12 +29,14 @@ const HOL = Object.values(C.holidays).map(idx).sort((x, y) => x - y);
 
 // PTO-012: off2, when given, is the days off of every other week (a two-week schedule such as a 9/80).
 // Weeks are counted from the Sunday on or before January 1, as the page counts them.
-function world(off, off2) {
-  const offDow = off.map(d => DOW.indexOf(d)), off2Dow = (off2 || off).map(d => DOW.indexOf(d)), H = new Set(HOL);
+// cycle, when given, is a rotation counted from a first day on (1 is a day off); first is that day.
+function world(off, off2, cycle, first) {
+  const offDow = (off || []).map(d => DOW.indexOf(d)), off2Dow = (off2 || off || []).map(d => DOW.indexOf(d)), H = new Set(HOL);
   const MINI = C.leadIn, MAXI = NDAYS + C.leadOut - 1;
   const dowOf = i => new Date(D0 + i * DAY).getUTCDay();
   const W0 = new Date(D0).getUTCDay(), par = i => ((Math.floor((i + W0) / 7) % 2) + 2) % 2;
-  const schedOff = i => (par(i) ? off2Dow : offDow).includes(dowOf(i));
+  const c0 = cycle ? idx(first) : 0, cyc = i => cycle[((i - c0) % cycle.length + cycle.length) % cycle.length];
+  const schedOff = i => cycle ? !!cyc(i) : (par(i) ? off2Dow : offDow).includes(dowOf(i));
   const regOff = i => schedOff(i) || H.has(i);
   const loneBySched = i => !schedOff(i) && schedOff(i - 1) && schedOff(i + 1);
   const inRange = i => i >= 0 && i < NDAYS, isPast = () => false;
@@ -76,7 +78,7 @@ for (const c of FX.cases) {
 for (const t of FX.rules) {
   n++;
   try {
-    const W = world(t.off, t.off2), seen = new Set(); let groups = 0;
+    const W = world(t.off, t.off2, t.cycle, t.first), seen = new Set(); let groups = 0;
     for (const h of HOL) {
       const lad = W.holiday(h); if (seen.has(lad.core.lo)) continue; seen.add(lad.core.lo);
       const who = `${t.name}, ${md(h)}`;
