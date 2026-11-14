@@ -225,10 +225,23 @@ function pickSched(k) {
 // the user then edits them, and the pill stays as chosen. Custom starts an empty list of the user's
 // own. Pressing the chosen pill again clears the list (Lief, chat 26), as does removing the last break.
 let mandFocus = false;
+const mandPreset = k => META.mandated.filter(m => m.set === k).map(m => ({ name: m.name, a: m.a, b: m.b }));
+// The list is the user's own work once it differs from what its pill filled in; a pill that would
+// throw that away asks for a second click first, as Clear all does (Lief, chat 26).
+const mandChanged = () => { const M = S.mand; if (!M.k) return false;
+  return M.k === "custom" ? M.list.length > 1 || M.list.some(r => r.a || r.b || r.name !== "Break") : JSON.stringify(M.list) !== JSON.stringify(mandPreset(M.k)); };
+const disarmMand = () => { for (const k of ["teacher", "manu", "custom"]) { const b = $("mp-" + k); if (!b.dataset.arm) continue; delete b.dataset.arm; b.removeAttribute("aria-label"); clearTimeout(b.t); $("toast").textContent = ""; } };
+function mandClick(k, ev) {
+  ev.stopPropagation();
+  const b = $("mp-" + k);
+  if (b.dataset.arm || !mandChanged()) { disarmMand(); pickMand(k); return; }
+  disarmMand(); disarmClear();
+  b.dataset.arm = 1; b.setAttribute("aria-label", "Confirm replacing your breaks"); toast("Click Confirm to discard your changes to these breaks, or anywhere else to cancel."); b.t = setTimeout(disarmMand, 6000);
+}
 function pickMand(k) {
   if (S.mand.k === k) S.mand = { k: null, list: [] };
   else if (k === "custom") { S.mand = { k, list: [{ name: "Break", a: "", b: "" }] }; mandFocus = true; }
-  else S.mand = { k, list: META.mandated.filter(m => m.set === k).map(m => ({ name: m.name, a: m.a, b: m.b })) };
+  else S.mand = { k, list: mandPreset(k) };
   schedChanged();
 }
 function renderMand() {
@@ -625,6 +638,7 @@ function computeSugs() {
   const seenBlock = new Set();
   for (const h of BANK) {
     if (!S.bank[h.id] || h.i < MINI || h.i > MAXI) continue;
+    if (MAND.has(h.i)) continue;                       // PTO-012: a day inside a mandated break anchors no card (Lief, chat 26)
     const [lo, hi] = runAround(h.i, regOff);
     if (seenBlock.has(lo)) continue; seenBlock.add(lo);
     const names = [...new Set(BANK.filter(x => S.bank[x.id] && x.i >= lo && x.i <= hi).map(x => BANK_BY_ID[x.of].name))];
@@ -635,7 +649,7 @@ function computeSugs() {
   // prune() would delete it and it buys no extra time off -- but it still anchors a break, and such
   // a group has no anchor day of its own, so every day in a pick is the user's to take back.
   for (const p of PERS) for (const [i] of p.ev) {
-    if (!inRange(i) || isPast(i)) continue;
+    if (!inRange(i) || isPast(i) || MAND.has(i)) continue;   // PTO-012: nor does a reminder inside a mandated break
     const gkey = "p:" + p.id + ":" + i;                 // per occurrence: a recurring reminder is one group per year
     if (isWork(i)) { if (!PTO.has(i)) continue;         // a workday anchor must itself be PTO
       anchors.push({ gkey, label: `${p.name} · ${short(i)}`, block: null, keep: i }); }
@@ -918,7 +932,7 @@ $("clear").addEventListener("click", ev => {
 });
 // backing out: Escape, or a click anywhere else
 document.addEventListener("click", disarmClear);
-document.addEventListener("keydown", ev => { if (ev.key === "Escape") disarmClear(); });
+document.addEventListener("keydown", ev => { if (ev.key === "Escape") { disarmClear(); disarmMand(); } });
 let dl = null;
 // The Claude viewer needs its downloads capability; on the open web a Blob + <a download> does the same job.
 (async () => { try { dl = await window.claude?.use?.("downloads"); } catch (e) { dl = null; } renderBlocks(); })();
@@ -1202,7 +1216,8 @@ function scnInit() {
 $("sp-week").addEventListener("click", () => pickSched("week"));
 $("sp-980").addEventListener("click", () => pickSched("980"));
 for (const k in ROT) $("sp-" + k).addEventListener("click", () => pickSched(k));
-for (const k of ["teacher", "manu", "custom"]) $("mp-" + k).addEventListener("click", () => pickMand(k));
+for (const k of ["teacher", "manu", "custom"]) $("mp-" + k).addEventListener("click", ev => mandClick(k, ev));
+document.addEventListener("click", disarmMand);
 $("mand-add").addEventListener("click", () => { if (S.mand.list.length < 12) { S.mand.list.push({ name: "Break", a: "", b: "" }); S.mand.k ||= "custom"; mandFocus = true; schedChanged(); } });
 $("sdef").addEventListener("click", schedDefault);
 $("swapwk").addEventListener("click", () => { if (S.week2) { [S.weekOff, S.week2] = [S.week2, S.weekOff]; schedChanged(); } });

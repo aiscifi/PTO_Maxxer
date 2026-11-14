@@ -1,13 +1,13 @@
 # PTO-012: the breaks a Mandated days off pill fills in. Days the employer closes; they cost no PTO.
 # set: the pill (teacher, manu). from / to: dates, inclusive, one row per break per year. The user edits them on the page.
-# Teacher breaks run Monday to Friday, except the winter break (Lief, chat 26). A new year needs its own rows: docs/rollover.md.
+# Teacher breaks run Monday to Friday; the winter break is the workdays between Christmas and New Year's Day (Lief, chat 26). A new year needs its own rows: docs/rollover.md.
 set	name	from	to
 teacher	Spring break	2027-03-15	2027-03-19
 teacher	Summer	2027-06-14	2027-08-13
-teacher	Winter break	2027-12-24	2028-01-01
+teacher	Winter break	2027-12-27	2027-12-31
 teacher	Spring break	2028-03-13	2028-03-17
 teacher	Summer	2028-06-12	2028-08-18
-teacher	Winter break	2028-12-24	2029-01-01
+teacher	Winter break	2028-12-26	2028-12-29
 manu	Summer shutdown	2027-07-01	2027-07-14
 manu	Winter shutdown	2027-12-24	2028-01-01
 manu	Summer shutdown	2028-07-01	2028-07-14
