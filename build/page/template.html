@@ -191,10 +191,10 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .mpills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin-top: 8px; }
 .mpills button { border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-family: var(--f-data); font-size: 11px; font-weight: 600; border-radius: 999px; padding: 4px 0; cursor: pointer; white-space: nowrap; min-width: 0; }
 .mpills button:hover, .mpills button[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); }
-.mrow { display: flex; align-items: center; gap: 5px; margin-top: 6px; font-size: 11px; color: var(--muted); }
+.mrow { display: flex; align-items: center; gap: 4px; margin-top: 6px; font-size: 11px; color: var(--muted); }
 .mrow input { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 4px; padding: 4px 6px; font-size: 12px; min-width: 0; }
-.mrow .mname { flex: 1 1 0; }
-.mrow .mdate { flex: 0 0 auto; width: calc(5ch + 16px); font-family: var(--f-data); text-align: center; }
+.mrow .mname { flex: 1 1 0; padding: 4px 5px; }
+.mrow .mdate { flex: 0 0 auto; width: calc(8ch + 8px); padding: 4px 2px; font-family: var(--f-data); text-align: center; }
 .mrow input[aria-invalid="true"] { border-color: var(--warn); }
 .mdel { border: none; background: none; color: var(--muted); font-size: 15px; line-height: 1; padding: 2px 4px; cursor: pointer; }
 .mdel:hover { color: var(--ink); }
@@ -597,7 +597,7 @@ textarea.copytext { width: 100%; min-height: 110px; margin-top: 6px; font-family
           <div class="mpills" role="group" aria-label="Mandated days off">
             <button type="button" id="mp-teacher" title="Fill in a school year's breaks, then edit the dates">Teacher</button>
             <button type="button" id="mp-manu" title="Fill in plant shutdowns, then edit the dates">Manufacturer</button>
-            <button type="button" id="mp-custom" title="Your own list of breaks">Custom</button>
+            <button type="button" id="mp-custom" title="Start your own list of breaks">Custom</button>
           </div>
           <div id="mand-list"></div>
           <button type="button" class="madd" id="mand-add">+ Add a break</button>
