@@ -33,6 +33,7 @@ PTO-092	Planner	0.8	Open	backlog	Left-pane section for entering specific PTO dat
 PTO-113	UX	0.8	Open	backlog	Scenario tabs polish: keep Copy to and Reset? Button format and position; rename affordance	Medium	Low-Med		Lief, v0.3.m review. Three open questions.
 PTO-114	UX	0.8	Open	backlog	Polish the page on all mobile screens	High	High		Lief used v0.3.m on an iPhone: much work to do. No list of defects yet.
 PTO-121	UX	0.8	Open	backlog	Consider a single-month calendar display instead of two months side by side				Lief, chat 16
+PTO-124	UX	0.8	Open	backlog	Review dropping the PTO Maxxer list's cap and inner scroll	Medium	Low		Lief, chat 26: review at 0.7 or 0.8. He wants the cap and inner scroll gone; PTO-106 covers left-pane inner scrolls at 0.5
 PTO-023	UX	0.9	Open	backlog	Full accessibility review	High	Medium	UX5	WCAG 2.1 AA pass over the whole page.
 PTO-025	Release	0.9	Open	backlog	Privacy policy + contact and other footer sections	High (for public release)	Low-Med	R13	All at the bottom of the page.
 PTO-052	Release	0.9	Open	backlog	Rename the tool to ptomaxxer or ptomaxxing (TBD on domain availability)	Medium	Low	NEW4	Added by Lief, chat 6.
