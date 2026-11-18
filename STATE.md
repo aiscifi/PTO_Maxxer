@@ -3,7 +3,7 @@
 One page, maintained by Claude at the close of each main-thread session. Procedure and the two-thread
 rules are in `README.md`; style is in `docs/working-agreement.md`. Rows, statuses and the current
 version are not restated here: run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/18/2026 (chat 27 open; v0.4.w live, awaiting Lief's review).
+Last updated: 11/18/2026 (chat 27 open; v0.4.x live; Lief approved everything through v0.4.w).
 
 **The 0.7 event data thread (PTO-122, PTO-123) runs in parallel: `docs/data-sources/EVENT-DATA-STATE.md`.
 Not restated here.**
@@ -12,8 +12,8 @@ Not restated here.**
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.4.w**, version id `1795016589-3334`, sha256 `b4f4e123...48de851f0` (checked against
-  the artifact in chat 27). The next publish label is **v0.4.x**.
+- Live version: **v0.4.x**, version id `1795017449-9d89`, sha256 `8e4cf558...613829e7` (checked against
+  the artifact in chat 27). The next publish label is **v0.4.y**.
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
 - How to publish: `docs/publishing.md`.
@@ -34,12 +34,12 @@ paydays move back off weekends and Federal holidays; a Starting payday row, ente
 bi-weekly and read-only otherwise), paydays on the calendar in both modes as a band across the middle
 of the day ('N left' / 'N short') with a gold money bag by the date, the ahead-of-accrual flag, the
 accrued request sentence; header is three boxes.
-**Waiting on Lief:** his review of v0.4.w. Then, in his order: Advanced mode (pre-booked PTO: counts
+Lief approved everything through v0.4.w. v0.4.x adds a red 'N PTO days ahead of accrual' line to the
+break cards that hold such days; not yet seen by him. Next, in his order: Advanced mode (pre-booked PTO: counts
 against the balance, drawn distinctly, left out of the request text, survives Clear all), accrual
 caps, mid-year start dates.
 
-**PTO-130** (Mandated days off: Custom first, always with entry fields) is Done at v0.4.v, not yet
-confirmed by Lief.
+**PTO-130** (Mandated days off: Custom first, always with entry fields) is Done at v0.4.v, approved.
 
 New in chat 27: PTO-128 (0.8, left pane as a guided flow), PTO-129 (0.8, pay and accrual defaults by
 schedule type), PTO-131 (0.8, join the stripe across connected days off).
