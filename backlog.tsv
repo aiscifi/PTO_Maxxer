@@ -1,6 +1,7 @@
 ID	Category	Version	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note
 PTO-106	UX	0.5	Open	backlog	Avoid a scroll inside a scroll in the left pane	Medium	Low-Med	NEW58	Added by Lief, chat 11: "Review UX of PTO Maxxer to determine if it is possible to avoid a scroll in scroll implementation." THREE PANELS DO THIS, not one: PTO Maxxer (.sugs, max-height 520px), Emp...
-PTO-108	UX	0.5	In progress	backlog	A pattern inventory for the page, checked before drawing anything new	Medium	Low	NEW60	docs/patterns.md written chat 28; awaiting Lief's review
+PTO-108	UX	0.5	Done	backlog	A pattern inventory for the page, checked before drawing anything new	Medium	Low	NEW60	docs/patterns.md; approved by Lief, chat 28
+PTO-135	UX	0.5	Open	backlog	Collapsible left and right panes: a chevron on each boundary line; replaces Expand calendar	Medium	Medium		Lief, chat 28. Version is Claude's placement, beside PTO-106; relates to PTO-082 and PTO-084
 PTO-015	Planner	0.6	Open	backlog	Efficiency display (x ratio + totals)	High	Low	C9	Math already computed.
 PTO-016	Planner	0.6	Open	backlog	Merged multi-holiday breaks	Medium	Medium	C10	Mainly Christmas + New Year
 PTO-006	UX	0.7	Open	backlog	Rework "Days in your selection" presentation	Medium	Low-Med	S3	Chat 2: built but disliked, "for further iteration".
@@ -12,7 +13,7 @@ PTO-090	Calendar	0.7	Open	backlog	Review the Federal holiday iconography	Low-Med
 PTO-099	Calendar	0.7	Open	backlog	Christmas Eve and New Year Eve label collisions	Low	Low	NEW51	Found by Claude, chat 10 (session 2), while removing the duplicate row Lief reported on December 24. bank_holidays.tsv already carries a Saturday-alternate row on Dec 24 2027 (Christmas Day observe...
 PTO-122	Calendar	0.7	Open	backlog	Event provenance: source link, license and authority tier for every calendar entry	High	High		Added by Lief, chat 20. Umbrella for the 0.7 data effort: re-source every entry independently of calendarr.
 PTO-123	Calendar	0.7	Open	backlog	Country-by-country holiday and observance registry	Medium	High		Added by Lief, chat 20. One country at a time, official sources first, marked complete in a registry.
-PTO-013	Planner	0.8	Open	backlog	Best uses year toggle (2027 / 2028 / Both)	Medium	Low	C6	Co-requisite of PTO-020 (window that starts today): the toggle lists whatever years the window holds
+PTO-013	Planner	0.8	Open	backlog	Year toggle on PTO Maxxer and Employer Holidays (2027 / 2028; later a rolling window)	Medium	Low	C6	Co-requisite of PTO-020 (window that starts today): the toggle lists whatever years the window holds
 PTO-014	Calendar	0.8	Open	backlog	Density / heat shading in browse mode	Low	Medium	S6	Proposed chat 2, deferred
 PTO-020	Planner	0.8	Open	backlog	Time-period selector + 2028 header + period PTO calculator	High	High	C1	Three parts, one feature.
 PTO-021	Planner	0.8	Open	backlog	Strategy presets (long weekend / week / extended)	Medium	Medium	C7	Re-ranks existing candidates.
