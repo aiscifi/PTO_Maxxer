@@ -3,7 +3,7 @@
 One page, maintained by Claude at the close of each main-thread session. Procedure and the two-thread
 rules are in `README.md`; style is in `docs/working-agreement.md`. Rows, statuses and the current
 version are not restated here: run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/18/2026 (chat 27 open; v0.4.v live, awaiting Lief's pick of a payday display).
+Last updated: 11/18/2026 (chat 27 open; v0.4.w live, awaiting Lief's review).
 
 **The 0.7 event data thread (PTO-122, PTO-123) runs in parallel: `docs/data-sources/EVENT-DATA-STATE.md`.
 Not restated here.**
@@ -12,8 +12,8 @@ Not restated here.**
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.4.v**, version id `1795015825-94bc`, sha256 `75bc15d9...19327f8d` (checked against
-  the artifact in chat 27). The next publish label is **v0.4.w**.
+- Live version: **v0.4.w**, version id `1795016589-3334`, sha256 `b4f4e123...48de851f0` (checked against
+  the artifact in chat 27). The next publish label is **v0.4.x**.
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
 - How to publish: `docs/publishing.md`.
@@ -30,14 +30,13 @@ from a 1400px window up; the left pane stops narrowing at 324px.
 **PTO-095** (PTO Inputs panel) is In progress; every ruling is in `decisions/PTO-095.md`. Live at v0.4.v:
 Granted and Accrued, per-year ledgers (Days per year defaults to the year before; Carryover always
 shown, 0 until entered), pay cycle pills (semi-monthly first and the default; semi-monthly and monthly
-paydays move back off weekends and Federal holidays), payday chips in both modes, the ahead-of-accrual
-flag, the accrued request sentence; header is three boxes.
-**Waiting on Lief:** (1) the payday display: the colored chip confuses; he leans to option B and was
-shown B1 (two-line band across the middle, PAYDAY over '3 left') and B2 (one-line band, PAY by the
-date); build his pick, keeping the cell bottom for the consecutive-days display. (2) Whether to rename
-'First payday' to 'Next payday' and show it read-only for semi-monthly and monthly (recommended).
-Then, in his order: Advanced mode (pre-booked PTO: counts against the balance, drawn distinctly, left
-out of the request text, survives Clear all), accrual caps, mid-year start dates.
+paydays move back off weekends and Federal holidays; a Starting payday row, entered for weekly and
+bi-weekly and read-only otherwise), paydays on the calendar in both modes as a band across the middle
+of the day ('N left' / 'N short') with a gold money bag by the date, the ahead-of-accrual flag, the
+accrued request sentence; header is three boxes.
+**Waiting on Lief:** his review of v0.4.w. Then, in his order: Advanced mode (pre-booked PTO: counts
+against the balance, drawn distinctly, left out of the request text, survives Clear all), accrual
+caps, mid-year start dates.
 
 **PTO-130** (Mandated days off: Custom first, always with entry fields) is Done at v0.4.v, not yet
 confirmed by Lief.
