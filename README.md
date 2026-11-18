@@ -19,6 +19,7 @@ no fact about the project should exist only in a chat.
 | `mockups/` | standalone design mockups for review; never part of the page or the build | edit |
 | `STATE.md` | main thread, one page: live artifact ids, open gaps, next steps | edit, at session close |
 | `docs/data-sources/EVENT-DATA-STATE.md` | data thread, one page: phase status, next steps | edit, at session close |
+| `docs/patterns.md` | the controls the page already uses; checked before drawing anything new (PTO-108) | edit, when the page changes under it |
 | `docs/working-agreement.md` | Lief's standing rules and the working style. Short; read it once per session | edit |
 | `out/pto-planner-backlog.xlsx` | Lief's readable view. Generated, not tracked, never edited | `tools/pto report` |
 | `archive/` | the three documents as they stood at the close of chat 13, and the migration proof | never |
