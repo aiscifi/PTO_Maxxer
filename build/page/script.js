@@ -986,7 +986,7 @@ function renderBlocks() {
   if (curBreak !== null && !bl.some(x => x.a === curBreak)) curBreak = null;
   const offDays = bl.reduce((s, x) => s + (x.b - x.a + 1), 0);
   const stat = (n, w, cap) => `<span class="st"><span class="n">${n}</span><span class="l">${n === 1 ? w : w + "s"}${cap || ""}</span></span>`;
-  const B2 = balance(), over = YEARS.filter(y => B2[y].left < 0), nAhead = accrual().ahead.size;
+  const B2 = balance(), over = YEARS.filter(y => B2[y].left < 0), AH = accrual().ahead, nAhead = AH.size;
   sum.innerHTML = bl.length
     ? stat(PTO.size, "PTO day") + stat(offDays, "day", " off") + stat(bl.length, "Break")
       + (over.length ? `<span class="sub warn">${over.map(y => `${plural(-B2[y].left, "PTO day")} over your ${y} balance`).join(" \u00b7 ")}</span>` : "")
@@ -1008,7 +1008,8 @@ function renderBlocks() {
     const go = document.createElement("button"); go.type = "button"; go.className = "bgo";
     // Lief, chat 10: cost first, then what it buys, then the span. "1 PTO day" beside "2 days off"
     // read as a contradiction until the arrow made the two causal.
-    go.innerHTML = `<span class="o">${plural(x.p.length, "PTO day")} \u2192 ${plural(x.b - x.a + 1, "day")} off</span><span class="d">${x.a === x.b ? short(x.a) : `${short(x.a)} to ${short(x.b)}`}</span>`;
+    const nA = x.p.filter(k => AH.has(k)).length;   // PTO-095: the card that holds the days ahead of accrual says so
+    go.innerHTML = `<span class="o">${plural(x.p.length, "PTO day")} \u2192 ${plural(x.b - x.a + 1, "day")} off</span><span class="d">${x.a === x.b ? short(x.a) : `${short(x.a)} to ${short(x.b)}`}</span>${nA ? `<span class="w">${plural(nA, "PTO day")} ahead of accrual</span>` : ""}`;
     go.addEventListener("click", () => { curBreak = x.a; selDay = x.p[0]; candDays = new Set(x.p); refreshYear(); renderDetail(); renderBlocks();
       CELLS.get(x.a)?.scrollIntoView({ block: "center", behavior: "smooth" });   // centre the week the break starts in
       setTimeout(() => { candDays = new Set(); refreshYear(); }, 1600); });
