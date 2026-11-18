@@ -483,13 +483,10 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 /* PTO-095: the PTO Inputs panel, and paydays on the calendar */
 .pin-mode { grid-template-columns: 1fr 1fr; margin-top: 2px; }
 .pin-cad { grid-template-columns: 1.5fr 1.15fr 1fr 1fr; margin-top: 12px; }
-.pin-sw { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink); margin: 0 0 8px; cursor: pointer; }
-.pin-grid.noco .pc { visibility: hidden; }
 .pin-grid { display: grid; grid-template-columns: auto 1fr 1fr; gap: 4px 10px; align-items: center; }
 .pin-h { font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; }
 .pin-y { font-family: var(--f-data); font-weight: 600; font-size: 13px; color: var(--muted); }
 .pin-grid input { width: 100%; min-width: 0; border: 2px solid var(--entry-line); background: var(--entry); color: var(--ink); border-radius: 4px; padding: 3px 6px; font-family: var(--f-data); font-size: 16px; font-weight: 600; }
-.pin-grid input.auto, .pin-pay input.auto { font-style: italic; color: var(--muted); }
 .pin-n { font-size: 10.5px; color: var(--muted); align-self: start; margin: -2px 0 4px; }
 .pin-pay { gap: 8px; font-size: 12px; margin-top: 8px; }
 .mrow[hidden] { display: none; }
@@ -638,14 +635,13 @@ textarea.copytext { width: 100%; min-height: 110px; margin-top: 6px; font-family
           <button type="button" id="pin-accrued" title="Your days build up each payday">Accrued</button>
         </div>
         <p class="pnote" id="pin-note"></p>
-        <label class="pin-sw"><input type="checkbox" id="pin-co"> Carryover: unused days move to the next year</label>
         <div class="pin-grid" id="pin-grid"></div>
         <div id="pin-acc">
           <div class="spills pin-cad" role="group" aria-label="How often you are paid">
-            <button type="button" id="pc-semi" title="Paid on the 15th and the last day of each month">Semi-monthly</button>
+            <button type="button" id="pc-semi" title="Paid on the 15th and the last day of each month, or the business day before a weekend or Federal holiday">Semi-monthly</button>
             <button type="button" id="pc-biweekly" title="Paid every two weeks">Bi-weekly</button>
             <button type="button" id="pc-weekly" title="Paid every week">Weekly</button>
-            <button type="button" id="pc-monthly" title="Paid on the last day of each month">Monthly</button>
+            <button type="button" id="pc-monthly" title="Paid on the last day of each month, or the business day before a weekend or Federal holiday">Monthly</button>
           </div>
           <label class="mrow pin-pay" id="pin-payrow">First payday <input type="text" class="mdate" id="pin-pay" maxlength="10" placeholder="mm/dd/yy" inputmode="numeric" autocomplete="off"></label>
           <div class="pnote pin-out" id="pin-out"></div>
