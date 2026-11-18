@@ -45,6 +45,22 @@
   `min-width: 4.5ch`, `padding: 2px 8px`, 15px mono, tabular figures — 41px for one or two digits,
   45px for `-12` or `100`, 87px for the pair at the default 320px column. **Always visible.** These
   report the **balance**, so they cannot shift the list, which is the distinction PTO-089 drew.
+- **PTO Inputs (PTO-095, v0.4.t to v0.4.x).** Granted or Accrued. Each year keeps its own ledger:
+  Days per year (the first year from `settings.tsv`, a later year the same as the year before, with a
+  note saying so) and Carryover (Starting balance when accrued), 0 until entered. Available is
+  carryover plus days, rounded once, in `balance()`, to the nearest whole day. Nothing names a year.
+  Pay cycle: Semi-monthly (default; the 15th and the last day), Bi-weekly, Weekly, Monthly.
+  Semi-monthly and monthly paydays move back to the business day before a weekend or Federal holiday
+  and show a read-only Starting payday; weekly and bi-weekly take one (default the first Friday).
+- **Paydays on the calendar (PTO-095).** In both modes a payday carries a gold money bag by the date
+  and a band across the middle of the day reading 'N left', or 'N short' in red: the header's
+  Remaining as of that day. When accrued, a year's days are spread evenly over its paydays. On a
+  compact day the bag takes the place of the event icons and of the PTO label; the expanded calendar
+  shows all of them.
+- **Ahead of accrual (PTO-095).** Accrued only. A PTO day that takes the rounded balance below zero
+  gets a red outline; PTO Requests counts them in the summary and on each break card that holds
+  them. The request sentence reads 'I accrue N days of PTO in YYYY' and claims nothing on hand.
+- **Mandated days off opens on Custom with one blank row (PTO-130);** it is never empty.
 - **Over-allocation is shown, never blocked (PTO-058).** Nothing is disabled. An over-budget card is
   red-outlined and fills red when picked; Remaining stays red when negative; PTO Requests carries a
   red line and a red hairline; the reminder pill's `title` warns. **Switching within a group accounts

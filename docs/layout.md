@@ -27,7 +27,7 @@
   as that pass's test. The Observed-row explanation is stated nowhere in the UI and **chat 11 ruled
   that it stays that way**: *"Rely on the row labels — no UI change — no disclaimer needed since every
   item is selectable."*
-- **Your Schedule starts open; the others are collapsed (PTO-074).** Their contents still render at
+- **Your Schedule and PTO Inputs start open; the others are collapsed (PTO-074, amended by PTO-095).** Their contents still render at
   load, so opening one is instant. The one open panel is the first-run cue, which Lief has confirmed
   is the intended direction for PTO-056 — guidance through the left pane, never an overlay.
 - **Panel headings carry no open/close mark at all (PTO-076).** The whole summary is the control and
