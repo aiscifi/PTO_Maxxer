@@ -3,7 +3,7 @@
 One page, maintained by Claude at the close of each main-thread session. Procedure and the two-thread
 rules are in `README.md`; style is in `docs/working-agreement.md`. Rows, statuses and the current
 version are not restated here: run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/18/2026 (chat 27 open; v0.4.x live; Lief approved everything through v0.4.w).
+Last updated: 11/18/2026 (chat 27; 0.4 closed by Lief; v0.4.x live; 0.5 is current).
 
 **The 0.7 event data thread (PTO-122, PTO-123) runs in parallel: `docs/data-sources/EVENT-DATA-STATE.md`.
 Not restated here.**
@@ -20,31 +20,17 @@ Not restated here.**
 
 ## Next steps
 
-0.4 in Lief's order: **PTO-012, then PTO-095.** Do not start PTO-095 until he says so. PTO-097 is Done (chat 23).
+**0.4 is closed** (Lief, chat 27). PTO-095 (PTO Inputs panel) is Done at v0.4.x: Granted and Accrued,
+per-year ledgers, pay cycles, paydays on the calendar, the ahead-of-accrual flags. Its rulings are in
+`decisions/PTO-095.md`. PTO-130 (Mandated days off opens on Custom with a blank row) is Done too.
 
-**PTO-012** (work-schedule types) is Done at v0.4.r (Lief, chat 26). Hourly schedules are for Version 2.
+**0.5 is current:** PTO-013 (Best uses year toggle), PTO-014 (density shading), PTO-106 (scroll inside
+a scroll in the left pane), PTO-108 (pattern inventory). Lief was shown the list in chat 27 and has
+not set an order. Do not start one until he does.
 
-**PTO-126** and **PTO-127** (0.4, added by Lief in chat 26) are Done at v0.4.s: two months side by side
-from a 1400px window up; the left pane stops narrowing at 324px.
-
-**PTO-095** (PTO Inputs panel) is In progress; every ruling is in `decisions/PTO-095.md`. Live at v0.4.v:
-Granted and Accrued, per-year ledgers (Days per year defaults to the year before; Carryover always
-shown, 0 until entered), pay cycle pills (semi-monthly first and the default; semi-monthly and monthly
-paydays move back off weekends and Federal holidays; a Starting payday row, entered for weekly and
-bi-weekly and read-only otherwise), paydays on the calendar in both modes as a band across the middle
-of the day ('N left' / 'N short') with a gold money bag by the date, the ahead-of-accrual flag, the
-accrued request sentence; header is three boxes.
-Lief approved everything through v0.4.w. v0.4.x adds a red 'N PTO days ahead of accrual' line to the
-break cards that hold such days; not yet seen by him. Mid-year start dates and pre-booked PTO left
-this row for PTO-132 (0.8, beside PTO-020), and accrual caps for PTO-133 (0.8). Nothing is left to
-build under PTO-095. It is the only 0.4 row not Done: it needs Lief's approval of v0.4.x, then his
-word to mark it Done and to close 0.4 (`pto close-version 0.4`).
-
-**PTO-130** (Mandated days off: Custom first, always with entry fields) is Done at v0.4.v, approved.
-
-New in chat 27: PTO-128 (0.8, left pane as a guided flow), PTO-129 (0.8, pay and accrual defaults by
-schedule type), PTO-131 (0.8, join the stripe across connected days off), PTO-132 (0.8, mid-year start with pre-booked
-PTO), PTO-133 (0.8, accrual cap).
+New at 0.8 in chat 27: PTO-128 (left pane as a guided flow), PTO-129 (pay and accrual defaults by
+schedule type), PTO-131 (join the stripe across connected days off), PTO-132 (mid-year start with
+pre-booked PTO, beside PTO-020), PTO-133 (accrual cap).
 
 New at 0.8 in chat 26: PTO-124 (review the PTO Maxxer cap and inner scroll), PTO-125 (mark the year break
 in the calendar view).
