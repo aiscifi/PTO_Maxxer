@@ -285,9 +285,11 @@ function renderInputs() {
     if (r.note) r.note.textContent = src;
   }
   for (const c of PAYCAD) $("pc-" + c).setAttribute("aria-pressed", S.pin.cad === c);
-  $("pin-payrow").hidden = S.pin.cad === "monthly" || S.pin.cad === "semi"; $("pin-out").hidden = !acc;
+  const fixed = S.pin.cad === "monthly" || S.pin.cad === "semi"; $("pin-out").hidden = !acc;   // the pay cycle sets these paydays, so the date is shown and not entered
   const pi = $("pin-pay");
-  if (act !== pi) { pi.value = idxShow(payAnchor()); pi.removeAttribute("aria-invalid"); pi.title = S.pin.pay ? "Entered by you. Clear the box to go back to the first Friday of the year." : "The first Friday of the year. Type your own first payday to change it."; }
+  pi.readOnly = fixed; pi.tabIndex = fixed ? -1 : 0;
+  if (act !== pi || fixed) { pi.value = idxShow(fixed ? payDays(YEAR)[0] : payAnchor()); pi.removeAttribute("aria-invalid");
+    pi.title = fixed ? "Set by the pay cycle" : S.pin.pay ? "Entered by you. Clear the box to go back to the first Friday of the year." : "The first Friday of the year. Type any one of your paydays to change it."; }
   $("pin-out").innerHTML = YEARS.map(y => { const n = payDays(y).length, g = balIn(y, "grant");
     return `<div>${y}: ${numShow(n ? g / n : 0)} days on each of ${n} paydays, ${R0(balIn(y, "carry") + g)} by 12/31/${String(y).slice(2)}</div>`; }).join("");
 }
@@ -599,7 +601,7 @@ function buildYear() {
 }
 function cell(i, num) {
   const btn = document.createElement("button"); btn.type = "button"; btn.dataset.i = i;
-  btn.innerHTML = `<span class="top">${num}<span class="ics"></span></span><span class="lbl"></span><span class="dots"></span><span class="badge"></span><span class="pchip"></span>`;
+  btn.innerHTML = `<span class="top">${num}<span class="pbag">${svgIcon("moneybag")}</span><span class="ics"></span></span><span class="lbl"></span><span class="dots"></span><span class="badge"></span><span class="pchip"></span>`;
   btn._ics = btn.querySelector(".ics"); CELLS.set(i, btn); return btn;
 }
 function refreshYear() {
@@ -613,7 +615,7 @@ function refreshYear() {
   for (const [i, btn] of CELLS) {
     const bk = bankAt(i), cls = ["day"], pd = AC.pay.get(i), pv = pd ? pd.v : undefined, ah = AC.ahead.has(i);
     if (pd) cls.push("pay"); if (ah) cls.push("ahead");
-    btn.children[4].textContent = pd ? pv : ""; btn.children[4].className = "pchip" + (!pd ? "" : pv > 0 ? " g" : pv < 0 ? " r" : " y");
+    btn.children[4].textContent = !pd ? "" : pv < 0 ? `${-pv} short` : `${pv} left`; btn.children[4].className = "pchip" + (pd && pv < 0 ? " r" : "");
     const acNote = (ah ? "\nPTO ahead of accrual" : "") + (pd ? `\nPayday: ${plural(pv, "day")} left (${numShow(pd.got)} ${AC.acc ? "accrued" : "available"}, ${pd.used} used)` : "");
     if (bk) cls.push("legal"); else if (dayOff(i)) cls.push("off");
     if (PTO.has(i)) cls.push("pto"); if (inStreak.has(i)) cls.push("str"); if (streakFirst.has(i)) cls.push("first");
