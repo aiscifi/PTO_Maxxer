@@ -3,7 +3,7 @@
 One page, maintained by Claude at the close of each main-thread session. Procedure and the two-thread
 rules are in `README.md`; style is in `docs/working-agreement.md`. Rows, statuses and the current
 version are not restated here: run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/18/2026 (chat 28 open; v0.4.x live; 0.5 is current: PTO-108 awaiting approval, PTO-106 awaiting a choice).
+Last updated: 11/18/2026 (chat 28 open; v0.4.x live; 0.5 is current: PTO-106 ruled, PTO-135 new, neither built).
 
 **The 0.7 event data thread (PTO-122, PTO-123) runs in parallel: `docs/data-sources/EVENT-DATA-STATE.md`.
 Not restated here.**
@@ -24,12 +24,14 @@ Not restated here.**
 per-year ledgers, pay cycles, paydays on the calendar, the ahead-of-accrual flags. Its rulings are in
 `decisions/PTO-095.md`. PTO-130 (Mandated days off opens on Custom with a blank row) is Done too.
 
-**0.5 is current, two rows** (chat 28): PTO-108 (pattern inventory) is written as `docs/patterns.md` and is
-In progress until Lief approves it; he was sent a contact sheet. PTO-106 (scroll inside a scroll, with
-PTO-124 merged in) has three mockups in front of him: A one scroller, B show more, C one panel at a
-time; measurements and Claude's recommendation (B) are in `decisions/PTO-106.md`. **Build nothing on
-PTO-106 until he picks.** The mockup script was not kept; it injected CSS and a few lines of JS into the
-built page with playwright.
+**0.5 is current, two open rows** (chat 28). PTO-108 (pattern inventory, `docs/patterns.md`) is Done.
+PTO-106 (scroll inside a scroll, PTO-124 merged in): Lief ruled after three mockups. The left pane gets a
+toggle, Inputs / PTO Maxxer / Events; with the year toggles of PTO-013 that removes the inner scrolls;
+where a list is still too long, the column is the one scroller. Options B and C are not taken.
+PTO-135 (new): collapsible left and right panes, a chevron on each boundary line, replacing Expand
+calendar. **Neither is built. Both wait on his word;** the open questions are in their decisions files.
+Measured for PTO-106 at a 900px column, caps off: Inputs group 2.0 screens (1.4 with one year of
+holidays), PTO Maxxer 3.4 (1.8 with one year), Events 10.5.
 
 Moved by Lief in chat 28: PTO-013 (year toggle) to 0.8 as a co-requisite of PTO-020; PTO-014 (density
 shading) to 0.8. New: PTO-134 (compact style guide, 0.9), which starts from the divergences in
