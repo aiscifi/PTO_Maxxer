@@ -1,6 +1,6 @@
 ID	Category	Version	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note
 PTO-106	UX	0.5	Open	backlog	Avoid a scroll inside a scroll in the left pane	Medium	Low-Med	NEW58	Added by Lief, chat 11: "Review UX of PTO Maxxer to determine if it is possible to avoid a scroll in scroll implementation." THREE PANELS DO THIS, not one: PTO Maxxer (.sugs, max-height 520px), Emp...
-PTO-108	UX	0.5	Open	backlog	A pattern inventory for the page, checked before drawing anything new	Medium	Low	NEW60	Added chat 11, from Lief: "Claude proposes very unusual UX (e.g., the 2027/2028 labels).
+PTO-108	UX	0.5	In progress	backlog	A pattern inventory for the page, checked before drawing anything new	Medium	Low	NEW60	docs/patterns.md written chat 28; awaiting Lief's review
 PTO-015	Planner	0.6	Open	backlog	Efficiency display (x ratio + totals)	High	Low	C9	Math already computed.
 PTO-016	Planner	0.6	Open	backlog	Merged multi-holiday breaks	Medium	Medium	C10	Mainly Christmas + New Year
 PTO-006	UX	0.7	Open	backlog	Rework "Days in your selection" presentation	Medium	Low-Med	S3	Chat 2: built but disliked, "for further iteration".

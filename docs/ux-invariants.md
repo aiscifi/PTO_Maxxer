@@ -49,8 +49,8 @@ should not grow into one.
     invisible in the numbers. Measurement answers a question you already thought to ask. A picture
     answers the ones you did not. Screenshot every visual change before presenting it.
 21. **Reuse the page's own vocabulary before inventing.** The tally was drawn as a label inside a box
-    when the masthead had been carrying a label above a box since 0.1. PTO-108 is the inventory;
-    until it exists, look at an existing panel before drawing a new control. **Chat 12 did, and the
+    when the masthead had been carrying a label above a box since 0.1. The inventory is `docs/patterns.md`
+    (PTO-108, chat 28): find the element there before drawing a new control. **Chat 12 did, and the
     box needed one round rather than three.**
 22. **A rule that fires one scenario at a time is the wrong rule.** Three corrections to the
     suggestion ladder were each absorbed as another filter, and each one surprised a case that had
