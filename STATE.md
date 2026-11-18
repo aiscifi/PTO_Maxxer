@@ -3,7 +3,7 @@
 One page, maintained by Claude at the close of each main-thread session. Procedure and the two-thread
 rules are in `README.md`; style is in `docs/working-agreement.md`. Rows, statuses and the current
 version are not restated here: run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/13/2026 (chat 26 closed; PTO-012, PTO-126 and PTO-127 Done; v0.4.s live and approved).
+Last updated: 11/18/2026 (chat 27 open; PTO-095 Basic mode and payday chips live at v0.4.t, awaiting Lief's review).
 
 **The 0.7 event data thread (PTO-122, PTO-123) runs in parallel: `docs/data-sources/EVENT-DATA-STATE.md`.
 Not restated here.**
@@ -12,8 +12,8 @@ Not restated here.**
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.4.s**, version id `1794629289-d9cb`, sha256 `54a22909...24ca5c83` (checked against
-  the artifact in chat 26). The next publish label is **v0.4.t**.
+- Live version: **v0.4.t**, version id `1795010776-997e`, sha256 `fb1c1f4e...28269397` (checked against
+  the artifact in chat 27). The next publish label is **v0.4.u**.
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
 - How to publish: `docs/publishing.md`.
@@ -27,11 +27,15 @@ Not restated here.**
 **PTO-126** and **PTO-127** (0.4, added by Lief in chat 26) are Done at v0.4.s: two months side by side
 from a 1400px window up; the left pane stops narrowing at 324px.
 
-**Next: PTO-095** (PTO Inputs panel, Basic and Advanced), the last open 0.4 row. Lief starts it in a new
-chat. Read `decisions/PTO-095.md` first: three open questions (where rounding happens, what Available is
-as of, what the request text cites), none to be answered mid-build, and one overlap to put to him -
-Advanced mode's 'known company closures' is now largely Mandated days off. Nothing is built beyond the
-empty placeholder panel. Design and questions first; build on his word.
+**PTO-095** (PTO Inputs panel) is In progress. Lief ruled on all eleven design questions in chat 27 and
+said 'Implement A' (payday chips). v0.4.t holds Basic mode: Granted and Accrued, per-year ledgers whose
+defaults come from the year before, payday balance chips, the ahead-of-accrual flag and summary line,
+the accrued request sentence; the header is three boxes and the panel opens at load. Awaiting his
+review of v0.4.t; expect rounds. Then, in his order: Advanced mode (pre-booked PTO: counts against the
+balance, drawn distinctly, left out of the request text, survives Clear all), then accrual caps,
+mid-year start dates and semi-monthly pay. All of it is in `decisions/PTO-095.md`.
+
+New at 0.8 in chat 27: PTO-128 (left pane as a guided flow).
 
 New at 0.8 in chat 26: PTO-124 (review the PTO Maxxer cap and inner scroll), PTO-125 (mark the year break
 in the calendar view).
