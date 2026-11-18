@@ -36,14 +36,15 @@ of the day ('N left' / 'N short') with a gold money bag by the date, the ahead-o
 accrued request sentence; header is three boxes.
 Lief approved everything through v0.4.w. v0.4.x adds a red 'N PTO days ahead of accrual' line to the
 break cards that hold such days; not yet seen by him. Mid-year start dates and pre-booked PTO left
-this row for PTO-132 (0.8, beside PTO-020). What remains for 0.4 is accrual caps: described to Lief in
-chat 27, not yet ordered. When that is settled PTO-095 can close, and 0.4 with it.
+this row for PTO-132 (0.8, beside PTO-020), and accrual caps for PTO-133 (0.8). Nothing is left to
+build under PTO-095. It is the only 0.4 row not Done: it needs Lief's approval of v0.4.x, then his
+word to mark it Done and to close 0.4 (`pto close-version 0.4`).
 
 **PTO-130** (Mandated days off: Custom first, always with entry fields) is Done at v0.4.v, approved.
 
 New in chat 27: PTO-128 (0.8, left pane as a guided flow), PTO-129 (0.8, pay and accrual defaults by
 schedule type), PTO-131 (0.8, join the stripe across connected days off), PTO-132 (0.8, mid-year start with pre-booked
-PTO).
+PTO), PTO-133 (0.8, accrual cap).
 
 New at 0.8 in chat 26: PTO-124 (review the PTO Maxxer cap and inner scroll), PTO-125 (mark the year break
 in the calendar view).
