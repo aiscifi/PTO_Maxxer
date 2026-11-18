@@ -162,8 +162,8 @@
 
   Thank you,
   ```
-  Multi-year selections get one balance sentence per year. **Where the X comes from — the Available
-  box rather than the grant — is settled with PTO-095.** PDF named `pto-request-<years>.pdf`.
+  Multi-year selections get one balance sentence per year. The X is Available. In Accrued mode (PTO-095)
+  the sentence reads 'I accrue N days of PTO in YYYY' and makes no claim about days on hand. PDF named `pto-request-<years>.pdf`.
 - **Past dates (PTO-005):** `TODAY_I` is computed at load; `viewOnly()` and `isWork()` exclude past
   days, so past cells render with the lead-in treatment and cannot be clicked. `prune()` keeps a past
   day the user already picked. Entirely inert until 1 Jan 2027.

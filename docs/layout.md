@@ -4,11 +4,10 @@
 - **Header** (fixed on screens ≥901px): three-part grid — title "PTO Planner" · balance centered ·
   `#mast-tools` on the right, which holds the light/dark toggle (PTO-024) and is still the reserved
   slot for the time-period selector (PTO-020) and possibly Expand (PTO-082). Three claimants.
-  Balance is one row of four boxes: **PTO days** (entry) · **Available** · Selected · Remaining, for
-  2027 only. **Available still equals PTO days; PTO-095 is where it acquires a meaning, and PTO-095
-  also moves the PTO-days entry out of the header into the PTO Inputs panel.** 2028's balance is
-  surfaced in PTO-103's second tally, which is a partial answer to PTO-020's 2028-header third.
-  ≤560px: short labels PTO / Avail / Used / Left.
+  Balance is one row of three boxes: **Available** · Selected · Remaining, for the first year
+  (PTO-095, v0.4.t: the PTO-days entry moved to the PTO Inputs panel, which is open at load). Later
+  years show in PTO-103's tallies.
+  ≤560px: short labels Avail / Used / Left.
 - **Light/dark toggle (PTO-024, v0.3.a):** a sun/moon button in `#mast-tools` setting `data-theme` on
   `<html>`. **The icon shows the theme in force, not the action.** With no explicit choice the page
   follows the device, and a device change is picked up live. Kept in the browser since v0.3.m (PTO-009).
