@@ -6,7 +6,7 @@ lead_in_date	2026-12-31
 lead_in_name	New Year's Eve 2026
 lead_out_days	6
 default_grant	10
-default_carryover	0
+default_carryover	5
 default_bridge	5
 default_week_off	Sat,Sun
 supermoon_pct	90
