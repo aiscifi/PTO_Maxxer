@@ -108,8 +108,10 @@ const S = {
   mand: { k: null, list: [] },   // PTO-012: Mandated days off. k is the pill (teacher, manu, custom) or null; list holds { name, a, b }, a and b as yyyy-mm-dd or ""
   rot: null,     // PTO-012: null, or a rotation { k: a key of ROT, start: the day number of a first day on }; while set it replaces the weeks
   bank: Object.fromEntries(BANK.map(h => [h.id, h.def])),
-  // per year: PTO days. The header shows the first year only (how later years show is not decided yet).
-  bal: Object.fromEntries(YEARS.map(y => [y, { grant: META.defaults.grant }])),
+  // PTO-095: each year keeps its own ledger: days for the year and an opening carryover. null is "not entered" (see balIn).
+  bal: Object.fromEntries(YEARS.map(y => [y, { grant: null, carry: null }])),
+  // PTO-095: granted (all on January 1) or accrued (each payday). cad is weekly, biweekly or monthly; pay is a first payday as yyyy-mm-dd, or null for the first Friday.
+  pin: { mode: "granted", cad: "biweekly", pay: null },
 };
 const PTO = new Set(), OPEN = new Set();
 const SEL = new Set(TOP.filter(t => t.def).flatMap(t => LEAVES_OF(t.id)));
@@ -176,32 +178,119 @@ const streakAround = i => runAround(i, isOff);
 function prune() { for (const i of [...PTO]) if (!inRange(i) || dayOff(i)) PTO.delete(i); }
 const visible = e => e.bank ? !!S.bank[e.bank] : e.pers ? true : SEL.has(e.path);
 
-// ---------- masthead ----------
-// One row: PTO days · Available · Selected · Remaining, for the first year. Available = PTO days for now (kept for later use). Each year keeps its own count (no carryover).
+// ---------- balance and masthead (PTO-095) ----------
+// Each year keeps its own ledger. A value that was not entered falls back: the first year to the
+// settings table, a later year to the year before it (the same days per year; for the carryover,
+// whatever that year has left, never below zero). Nothing here names a year, so a longer window
+// needs no change. Values may be fractional and are rounded once, here, to the nearest whole day.
+const R0 = v => Math.round(v + 1e-9) || 0;
 const usedIn = y => [...PTO].filter(i => yearOf(i) === y).length;
+function balIn(y, k) {
+  const v = S.bal[y][k]; if (v !== null) return v;
+  const x = YEARS.indexOf(y); if (!x) return META.defaults[k];
+  const p = YEARS[x - 1];
+  return k === "grant" ? balIn(p, "grant") : Math.max(0, balIn(p, "carry") + balIn(p, "grant") - usedIn(p));
+}
 function balance() {
   const out = {};
-  for (const y of YEARS) { const avail = S.bal[y].grant || 0, used = usedIn(y); out[y] = { avail, used, left: avail - used }; }
+  for (const y of YEARS) { const avail = R0(balIn(y, "carry") + balIn(y, "grant")), used = usedIn(y); out[y] = { avail, used, left: avail - used }; }
   return out;
 }
 const leftIn = y => balance()[y].left;
+// Accrued mode. A year's days are spread evenly over that year's paydays, so the year ends on the
+// figure entered. Weekly and bi-weekly paydays run on from one first payday across every year;
+// monthly accrues on the last day of each month.
+const payAnchor = () => { const i = S.pin.pay ? mandIdx(S.pin.pay) : null; return i === null ? nthDow(YEAR, 0, 5, 1) : i; };
+function payDays(y) {
+  const a = dayIndex(y, 0, 1), b = dayIndex(y + 1, 0, 1), out = [];
+  if (S.pin.cad === "monthly") { for (let m = 0; m < 12; m++) out.push(dayIndex(y, m + 1, 0)); return out; }
+  const st = S.pin.cad === "weekly" ? 7 : 14, p = payAnchor();
+  for (let i = p + Math.ceil((a - p) / st) * st; i < b; i += st) out.push(i);
+  return out;
+}
+// null when granted. Otherwise pay: payday -> the balance forecast for the end of that day, and
+// ahead: the PTO days that take the balance below zero on the day they are taken.
+function accrual() {
+  if (S.pin.mode !== "accrued") return null;
+  const pay = new Map(), ahead = new Set();
+  for (const y of YEARS) {
+    const days = new Set(payDays(y)), n = days.size, g = balIn(y, "grant"), c = balIn(y, "carry");
+    let k = 0, u = 0;
+    for (let i = dayIndex(y, 0, 1), b = dayIndex(y + 1, 0, 1); i < b; i++) {
+      const p = days.has(i); if (p) k++;
+      const t = PTO.has(i); if (t) u++;
+      const v = R0(c + (n ? g * k / n : 0) - u);
+      if (t && v < 0) ahead.add(i);
+      if (p) pay.set(i, v);
+    }
+  }
+  return { pay, ahead };
+}
 function buildMeter() {
-  const y = YEAR;
-  $("meter").innerHTML = `<span class="mh" data-s="PTO">PTO days</span><span class="mh" data-s="Avail">Available</span><span class="mh" data-s="Used">Selected</span><span class="mh" data-s="Left">Remaining</span>`
-    + `<label class="cell entry"><input id="grant" type="number" min="0" max="365" step="1" inputmode="numeric" aria-label="PTO days for ${y}"></label><span class="cell"><span class="v" id="avail"></span></span><span class="cell"><span class="v" id="used"></span></span><span class="cell big"><span class="v" id="left"></span></span>`;
-  const inp = $("grant"); inp.value = S.bal[y].grant;
-  inp.addEventListener("input", () => { const v = parseInt(inp.value, 10); S.bal[y].grant = isNaN(v) ? 0 : Math.max(0, v); renderMeter(); renderSugs(); });
-  inp.addEventListener("blur", () => { if (inp.value === "") inp.value = S.bal[y].grant; });
-  // any click or tab into the box selects what is there, so typing replaces it instead of inserting
-  inp.addEventListener("focus", () => inp.select());
-  inp.addEventListener("mouseup", e => e.preventDefault());
+  $("meter").innerHTML = `<span class="mh" data-s="Avail">Available</span><span class="mh" data-s="Used">Selected</span><span class="mh" data-s="Left">Remaining</span>`
+    + `<span class="cell"><span class="v" id="avail"></span></span><span class="cell"><span class="v" id="used"></span></span><span class="cell big"><span class="v" id="left"></span></span>`;
 }
 function renderMeter() {
   const B = balance(), b = B[YEAR];
   $("avail").textContent = b.avail; $("used").textContent = b.used; $("left").textContent = b.left; $("left").classList.toggle("over", b.left < 0);
-  $("meter").title = `PTO for ${YEAR}`;
+  $("meter").title = `PTO for ${YEAR}. Set your days in PTO Inputs.`;
 }
 buildMeter();
+
+// ---------- PTO Inputs panel (PTO-095) ----------
+const PIN_IN = [];   // one per entry box: { y, k, x, inp, note }
+const numShow = v => String(Math.round(v * 100) / 100);
+const idxShow = i => { const d = dateOf(i); return `${String(d.getMonth() + 1).padStart(2, "0")}/${String(d.getDate()).padStart(2, "0")}/${String(d.getFullYear()).slice(2)}`; };
+function buildInputs() {
+  const g = $("pin-grid"); g.innerHTML = `<span></span><span class="pin-h">Days per year</span><span class="pin-h" id="pin-ch"></span>`;
+  YEARS.forEach((y, x) => {
+    const yl = document.createElement("span"); yl.className = "pin-y"; yl.textContent = y; g.appendChild(yl);
+    const row = [];
+    for (const k of ["grant", "carry"]) {
+      const inp = document.createElement("input"); inp.type = "text"; inp.inputMode = "decimal"; inp.maxLength = 6; inp.autocomplete = "off";
+      // an empty box is "not entered", which puts the default back
+      inp.addEventListener("input", () => { const t = inp.value.trim(), v = parseFloat(t); S.bal[y][k] = t === "" || isNaN(v) ? null : Math.min(366, Math.max(0, v)); ptoChanged(); });
+      inp.addEventListener("keydown", e => { if (e.key === "Enter") inp.blur(); });
+      inp.addEventListener("blur", () => renderInputs());
+      inp.addEventListener("focus", () => inp.select()); inp.addEventListener("mouseup", e => e.preventDefault());
+      g.appendChild(inp); const r = { y, k, x, inp, note: null }; PIN_IN.push(r); row.push(r);
+    }
+    if (x) { g.appendChild(document.createElement("span")); for (const r of row) { r.note = document.createElement("span"); r.note.className = "pin-n"; g.appendChild(r.note); } }
+  });
+  for (const m of ["granted", "accrued"]) $("pin-" + m).addEventListener("click", () => { S.pin.mode = m; ptoChanged(); });
+  for (const c of ["weekly", "biweekly", "monthly"]) $("pc-" + c).addEventListener("click", () => { S.pin.cad = c; ptoChanged(); });
+  const pi = $("pin-pay");
+  pi.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); pi.blur(); } });
+  pi.addEventListener("change", () => { const v = pi.value.trim(), iso = v ? mandParse(v) : "";
+    if (iso === null) { pi.setAttribute("aria-invalid", "true"); pi.title = "Enter a date as mm/dd/yy"; return; }
+    S.pin.pay = iso || null; pi.removeAttribute("aria-invalid"); pi.title = ""; ptoChanged(); });
+  pi.addEventListener("blur", () => { if (!pi.hasAttribute("aria-invalid")) renderInputs(); });
+}
+function renderInputs() {
+  const acc = S.pin.mode === "accrued", act = document.activeElement;
+  $("pin-granted").setAttribute("aria-pressed", !acc); $("pin-accrued").setAttribute("aria-pressed", acc);
+  $("pin-note").textContent = acc ? "Your days build up each payday. Paydays on the calendar show the balance forecast for that day." : "All of a year's days are yours on January 1.";
+  $("pin-ch").textContent = acc ? "Starting balance" : "Carryover";
+  for (const r of PIN_IN) {
+    const own = S.bal[r.y][r.k] !== null, p = YEARS[r.x - 1], what = r.k === "grant" ? "Days per year" : acc ? "Starting balance" : "Carryover";
+    if (act !== r.inp) r.inp.value = numShow(balIn(r.y, r.k));
+    r.inp.classList.toggle("auto", !own && r.x > 0);
+    const src = !r.x ? "" : own ? "entered by you" : r.k === "grant" ? `same as ${p}` : `from ${p} Remaining`;
+    r.inp.setAttribute("aria-label", `${what} for ${r.y}${src ? ", " + src : ""}`);
+    r.inp.title = !r.x ? `${what} for ${r.y}`
+      : own ? `Entered by you. Clear the box to go back to ${r.k === "grant" ? `the same as ${p}` : `what ${p} has left`}.`
+      : r.k === "grant" ? `The same as ${p}. Type to change it.` : `What ${p} has left, never below 0. It follows your ${p} selections. Type to change it.`;
+    if (r.note) r.note.textContent = src;
+  }
+  $("pin-acc").hidden = !acc; $("lg-pay").hidden = !acc;
+  if (!acc) return;
+  for (const c of ["weekly", "biweekly", "monthly"]) $("pc-" + c).setAttribute("aria-pressed", S.pin.cad === c);
+  $("pin-payrow").hidden = S.pin.cad === "monthly";
+  const pi = $("pin-pay");
+  if (act !== pi) { pi.value = idxShow(payAnchor()); pi.classList.toggle("auto", !S.pin.pay); pi.removeAttribute("aria-invalid"); pi.title = S.pin.pay ? "Entered by you. Clear the box to go back to the first Friday of the year." : "The first Friday of the year. Type your own first payday to change it."; }
+  $("pin-out").innerHTML = YEARS.map(y => { const n = payDays(y).length, g = balIn(y, "grant");
+    return `<div>${y}: ${numShow(n ? g / n : 0)} days on each of ${n} paydays, ${R0(balIn(y, "carry") + g)} by 12/31/${String(y).slice(2)}</div>`; }).join("");
+}
 
 // ---------- schedule + bank holidays ----------
 function pkgOf() { for (const k of PKG_MATCH) { const m = pkgMap(PKGS.find(x => x.k === k)); if (BANK.every(h => !!S.bank[h.id] === m[h.id])) return k; } return ""; }
@@ -508,7 +597,7 @@ function buildYear() {
 }
 function cell(i, num) {
   const btn = document.createElement("button"); btn.type = "button"; btn.dataset.i = i;
-  btn.innerHTML = `<span class="top">${num}<span class="ics"></span></span><span class="lbl"></span><span class="dots"></span><span class="badge"></span>`;
+  btn.innerHTML = `<span class="top">${num}<span class="ics"></span></span><span class="lbl"></span><span class="dots"></span><span class="badge"></span><span class="pchip"></span>`;
   btn._ics = btn.querySelector(".ics"); CELLS.set(i, btn); return btn;
 }
 function refreshYear() {
@@ -518,8 +607,12 @@ function refreshYear() {
       if (len >= 3) { for (let k = a; k <= b; k++) inStreak.add(k); streakFirst.set(a, len); }
       i = b + 1; } else i++;
   }
+  const AC = accrual();   // PTO-095: paydays and the PTO days ahead of accrual; null when granted
   for (const [i, btn] of CELLS) {
-    const bk = bankAt(i), cls = ["day"];
+    const bk = bankAt(i), cls = ["day"], pv = AC ? AC.pay.get(i) : undefined, ah = !!AC && AC.ahead.has(i);
+    if (pv !== undefined) cls.push("pay"); if (ah) cls.push("ahead");
+    btn.children[4].textContent = pv === undefined ? "" : pv; btn.children[4].className = "pchip" + (pv === undefined ? "" : pv > 0 ? " g" : pv < 0 ? " r" : " y");
+    const acNote = (ah ? "\nPTO ahead of accrual" : "") + (pv !== undefined ? `\nPayday: ${plural(pv, "day")} forecast` : "");
     if (bk) cls.push("legal"); else if (dayOff(i)) cls.push("off");
     if (PTO.has(i)) cls.push("pto"); if (inStreak.has(i)) cls.push("str"); if (streakFirst.has(i)) cls.push("first");
     if (at(i).some(e => e.pers)) cls.push("pers");
@@ -531,9 +624,9 @@ function refreshYear() {
     btn.children[2].innerHTML = tops.slice(0, 5).map(t => `<i style="--c:var(${TOPC[t]})"></i>`).join("");
     btn.children[3].textContent = streakFirst.has(i) ? streakFirst.get(i) + "d" : "";
     const state = PTO.has(i) ? "PTO" : bk ? holKind(bk) : dayOff(i) ? "day off" : "workday";
-    btn.setAttribute("aria-label", `${fmt(i, true)}, ${state}${ev.length ? `, ${ev.length} on calendar` : ""}`);
+    btn.setAttribute("aria-label", `${fmt(i, true)}, ${state}${ev.length ? `, ${ev.length} on calendar` : ""}${acNote.replace(/\n/g, ", ")}`);
     btn.setAttribute("aria-pressed", PTO.has(i));
-    btn.title = `${fmt(i, true)}${ev.length ? "\n" + ev.slice(0, 6).map(e => "• " + e.n).join("\n") + (ev.length > 6 ? `\n+${ev.length - 6} more` : "") : ""}`;
+    btn.title = `${fmt(i, true)}${acNote}${ev.length ? "\n" + ev.slice(0, 6).map(e => "• " + e.n).join("\n") + (ev.length > 6 ? `\n+${ev.length - 6} more` : "") : ""}`;
   }
   MONTHS.forEach((M, x) => { let n = 0; for (let d = 0; d < M.len; d++) if (PTO.has(M.start + d)) n++; $("mm" + x).textContent = n ? `${n} PTO` : ""; });
   let vis = 0; for (const day of BYDAY) for (const e of day) if (!e.bank && visible(e)) vis++;
@@ -889,12 +982,13 @@ function renderBlocks() {
   if (curBreak !== null && !bl.some(x => x.a === curBreak)) curBreak = null;
   const offDays = bl.reduce((s, x) => s + (x.b - x.a + 1), 0);
   const stat = (n, w, cap) => `<span class="st"><span class="n">${n}</span><span class="l">${n === 1 ? w : w + "s"}${cap || ""}</span></span>`;
-  const B2 = balance(), over = YEARS.filter(y => B2[y].left < 0);
+  const B2 = balance(), over = YEARS.filter(y => B2[y].left < 0), nAhead = accrual()?.ahead.size || 0;
   sum.innerHTML = bl.length
     ? stat(PTO.size, "PTO day") + stat(offDays, "day", " off") + stat(bl.length, "Break")
       + (over.length ? `<span class="sub warn">${over.map(y => `${plural(-B2[y].left, "PTO day")} over your ${y} balance`).join(" \u00b7 ")}</span>` : "")
+      + (nAhead ? `<span class="sub warn">${plural(nAhead, "PTO day")} ${nAhead === 1 ? "is" : "are"} ahead of accrual</span>` : "")
     : `<span class="sub">Pick workdays on the calendar or add a bridge from PTO Maxxer. Your totals show here.</span>`;
-  sum.classList.toggle("over", over.length > 0);
+  sum.classList.toggle("over", over.length > 0 || nAhead > 0);
   el.innerHTML = "";
   for (const x of bl) {
     const card = document.createElement("div"); card.className = "brk" + (x.a === curBreak ? " cur" : "");
@@ -927,7 +1021,10 @@ function requestLines() {
   const lines = ["I am requesting the following PTO days:", ""];
   for (const i of days) lines.push(`* ${reqDay(i)}`);
   lines.push("");
-  if (yrs.length > 1) for (const y of yrs) lines.push(`For ${y} I should have ${plural(B[y].avail, "day")} of PTO available, and this request is for ${plural(usedIn(y), "PTO day")}.`);
+  // PTO-095: on an accrued balance the sentence states the year's accrual and makes no claim about days on hand.
+  if (S.pin.mode === "accrued") { if (yrs.length > 1) for (const y of yrs) lines.push(`In ${y} I accrue ${plural(R0(balIn(y, "grant")), "day")} of PTO, and this request is for ${plural(usedIn(y), "PTO day")}.`);
+    else lines.push(`I accrue ${plural(R0(balIn(yrs[0], "grant")), "day")} of PTO in ${yrs[0]}, and this request is for ${plural(PTO.size, "PTO day")}.`); }
+  else if (yrs.length > 1) for (const y of yrs) lines.push(`For ${y} I should have ${plural(B[y].avail, "day")} of PTO available, and this request is for ${plural(usedIn(y), "PTO day")}.`);
   else lines.push(`I should have ${plural(B[yrs[0]].avail, "day")} of PTO available, and this request is for ${plural(PTO.size, "PTO day")}.`);
   lines.push("", "Thank you,");
   return lines;
@@ -1062,7 +1159,7 @@ MQ.addEventListener?.("change", () => { if (!ROOT.dataset.theme) paintTheme(); }
 paintTheme();
 
 // ---------- wiring ----------
-function ptoChanged() { computeSugs(); refreshYear(); renderDetail(); renderSugs(); renderBlocks(); renderMeter(); renderPersonal(); }
+function ptoChanged() { computeSugs(); refreshYear(); renderDetail(); renderSugs(); renderBlocks(); renderMeter(); renderPersonal(); renderInputs(); }
 function baseChanged() { ptoChanged(); }   // computeSugs now runs inside ptoChanged: personal anchors depend on the PTO set
 function filtersChanged() { selLimit = SEL_PAGE; refreshYear(); renderDetail(); renderSelList(); }
 
@@ -1088,7 +1185,8 @@ function snapshot() {
     rot: S.rot ? { k: S.rot.k, start: S.rot.start } : null,
     mand: { k: S.mand.k, list: S.mand.list.map(r => ({ name: r.name, a: r.a, b: r.b })) },
     bank: Object.fromEntries(BANK.map(h => [h.id, !!S.bank[h.id]])),
-    grant: Object.fromEntries(YEARS.map(y => [y, S.bal[y].grant])),
+    grant: Object.fromEntries(YEARS.map(y => [y, S.bal[y].grant])), carry: Object.fromEntries(YEARS.map(y => [y, S.bal[y].carry])),
+    pin: { mode: S.pin.mode, cad: S.pin.cad, pay: S.pin.pay },
     pto: [...PTO].sort((a, b) => a - b),
     pers: PERS.map(p => ({ id: p.id, m: p.m, d: p.d, name: p.name, named: !!p.named, mode: p.mode })),
     brk: [...BRKNAME].map(([k, r]) => [k, { name: r.name, days: (r.days || []).slice(), user: !!r.user, pers: !!r.pers }]),
@@ -1110,7 +1208,14 @@ function applyScenario(d) {
   if (!S.mand.list.length) S.mand.k = null;
   mandBuild();
   for (const h of BANK) S.bank[h.id] = h.id in bank ? !!bank[h.id] : def.bank[h.id];
-  for (const y of YEARS) { const g = parseInt(grant[y], 10); S.bal[y].grant = g >= 0 ? g : def.grant[y]; }
+  // PTO-095. A scenario kept before the PTO Inputs panel has no pin: its whole-day grants are read as
+  // entered, except a first year on the default and a later year equal to the one before, which are "not entered".
+  const carry = obj(d.carry), pn = obj(d.pin), num = v => typeof v === "number" && v >= 0 && v <= 366 ? v : null;
+  if (d.pin) for (const y of YEARS) S.bal[y] = { grant: num(grant[y]), carry: num(carry[y]) };
+  else { const gs = YEARS.map(y => { const g = parseInt(grant[y], 10); return g >= 0 ? g : null; });
+    YEARS.forEach((y, x) => { S.bal[y] = { grant: gs[x] === (x ? gs[x - 1] : META.defaults.grant) ? null : gs[x], carry: null }; }); }
+  S.pin = { mode: pn.mode === "accrued" ? "accrued" : "granted", cad: ["weekly", "biweekly", "monthly"].includes(pn.cad) ? pn.cad : "biweekly",
+    pay: typeof pn.pay === "string" && mandIdx(pn.pay) !== null ? pn.pay : null };
   PTO.clear(); for (const i of arr(d.pto)) if (Number.isInteger(i) && inRange(i)) PTO.add(i);
   for (const r of arr(d.pers)) {
     if (!r || !persValid(mmdd(r.m, r.d)) || PERS.some(p => p.m === r.m && p.d === r.d)) continue;
@@ -1123,7 +1228,7 @@ function applyScenario(d) {
     BRKNAME.set(e[0], { name: e[1].name, days: arr(e[1].days).slice(), user: !!e[1].user, pers: !!e[1].pers });
   SUGPICK.clear(); for (const e of arr(d.pick)) if (Array.isArray(e)) SUGPICK.set(String(e[0]), String(e[1]));
   selDay = null; curBreak = null; candDays = new Set(); disarmClear(); $("reqtext").hidden = true;
-  prune(); $("grant").value = S.bal[YEAR].grant; renderSchedule(); ptoChanged(); filtersChanged();
+  prune(); renderSchedule(); ptoChanged(); filtersChanged();
 }
 const scnSerial = () => JSON.stringify({ v: 1, years: YEARS, cur: SCN.cur, theme: ROOT.dataset.theme || null, list: SCN.list });
 // The one line at the foot of the page that says what is kept (Lief, chat 13: a disclaimer, never
@@ -1244,6 +1349,6 @@ document.addEventListener("click", disarmMand);
 $("mand-add").addEventListener("click", () => { if (S.mand.list.length < 12) { S.mand.list.push({ name: "Break", a: "", b: "" }); S.mand.k ||= "custom"; mandFocus = true; schedChanged(); } });
 $("sdef").addEventListener("click", schedDefault);
 $("swapwk").addEventListener("click", () => { if (S.week2) { [S.weekOff, S.week2] = [S.week2, S.weekOff]; schedChanged(); } });
-prune(); buildYear(); buildPkg(); renderSchedule(); renderPersonal(); renderTree(); computeSugs(); ptoChanged(); renderSelList();
+prune(); buildYear(); buildPkg(); buildInputs(); renderSchedule(); renderPersonal(); renderTree(); computeSugs(); ptoChanged(); renderSelList();
 scnInit();
 
