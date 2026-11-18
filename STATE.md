@@ -3,7 +3,7 @@
 One page, maintained by Claude at the close of each main-thread session. Procedure and the two-thread
 rules are in `README.md`; style is in `docs/working-agreement.md`. Rows, statuses and the current
 version are not restated here: run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/18/2026 (chat 27; 0.4 closed by Lief; v0.4.x live; 0.5 is current).
+Last updated: 11/18/2026 (chat 27 closed; 0.4 closed by Lief; v0.4.x live; 0.5 is current).
 
 **The 0.7 event data thread (PTO-122, PTO-123) runs in parallel: `docs/data-sources/EVENT-DATA-STATE.md`.
 Not restated here.**
