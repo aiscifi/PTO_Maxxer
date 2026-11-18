@@ -482,7 +482,9 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .lg.pers { background: var(--surface); border: 2px solid var(--c-personal); }
 /* PTO-095: the PTO Inputs panel, and paydays on the calendar */
 .pin-mode { grid-template-columns: 1fr 1fr; margin-top: 2px; }
-.pin-cad { grid-template-columns: 1fr 1fr 1fr; margin-top: 12px; }
+.pin-cad { grid-template-columns: 1.5fr 1.15fr 1fr 1fr; margin-top: 12px; }
+.pin-sw { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink); margin: 0 0 8px; cursor: pointer; }
+.pin-grid.noco .pc { visibility: hidden; }
 .pin-grid { display: grid; grid-template-columns: auto 1fr 1fr; gap: 4px 10px; align-items: center; }
 .pin-h { font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; }
 .pin-y { font-family: var(--f-data); font-weight: 600; font-size: 13px; color: var(--muted); }
@@ -490,7 +492,7 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .pin-grid input.auto, .pin-pay input.auto { font-style: italic; color: var(--muted); }
 .pin-n { font-size: 10.5px; color: var(--muted); align-self: start; margin: -2px 0 4px; }
 .pin-pay { gap: 8px; font-size: 12px; margin-top: 8px; }
-.mrow[hidden], .legend span[hidden] { display: none; }
+.mrow[hidden] { display: none; }
 .pin-out { margin: 8px 0 0; }
 #pin-note { margin-top: 8px; }
 .pchip { display: none; position: absolute; right: 3px; bottom: 4px; font-family: var(--f-data); font-size: 10px; font-weight: 700; line-height: 1; padding: 2px 4px; border-radius: 8px; color: var(--surface); }
@@ -620,9 +622,9 @@ textarea.copytext { width: 100%; min-height: 110px; margin-top: 6px; font-family
           <summary><span class="mlab">Mandated days off</span><span class="mcount" id="mand-n">none</span></summary>
           <p class="pnote" id="mand-note" role="status">Days your employer closes. They cost no PTO.</p>
           <div class="mpills" role="group" aria-label="Mandated days off">
+            <button type="button" class="swap" id="mp-custom" title="Start your own list of breaks"><span class="sw-a">Custom</span><span class="sw-b" aria-hidden="true">Confirm</span></button>
             <button type="button" class="swap" id="mp-teacher" title="Fill in a school year's breaks, then edit the dates"><span class="sw-a">Teacher</span><span class="sw-b" aria-hidden="true">Confirm</span></button>
             <button type="button" class="swap" id="mp-manu" title="Fill in plant shutdowns, then edit the dates"><span class="sw-a">Manufacturer</span><span class="sw-b" aria-hidden="true">Confirm</span></button>
-            <button type="button" class="swap" id="mp-custom" title="Start your own list of breaks"><span class="sw-a">Custom</span><span class="sw-b" aria-hidden="true">Confirm</span></button>
           </div>
           <div id="mand-list"></div>
           <button type="button" class="madd" id="mand-add">+ Add a break</button>
@@ -636,12 +638,14 @@ textarea.copytext { width: 100%; min-height: 110px; margin-top: 6px; font-family
           <button type="button" id="pin-accrued" title="Your days build up each payday">Accrued</button>
         </div>
         <p class="pnote" id="pin-note"></p>
+        <label class="pin-sw"><input type="checkbox" id="pin-co"> Carryover: unused days move to the next year</label>
         <div class="pin-grid" id="pin-grid"></div>
-        <div id="pin-acc" hidden>
+        <div id="pin-acc">
           <div class="spills pin-cad" role="group" aria-label="How often you are paid">
-            <button type="button" id="pc-weekly">Weekly</button>
-            <button type="button" id="pc-biweekly">Bi-weekly</button>
-            <button type="button" id="pc-monthly" title="Accrues on the last day of each month">Monthly</button>
+            <button type="button" id="pc-semi" title="Paid on the 15th and the last day of each month">Semi-monthly</button>
+            <button type="button" id="pc-biweekly" title="Paid every two weeks">Bi-weekly</button>
+            <button type="button" id="pc-weekly" title="Paid every week">Weekly</button>
+            <button type="button" id="pc-monthly" title="Paid on the last day of each month">Monthly</button>
           </div>
           <label class="mrow pin-pay" id="pin-payrow">First payday <input type="text" class="mdate" id="pin-pay" maxlength="10" placeholder="mm/dd/yy" inputmode="numeric" autocomplete="off"></label>
           <div class="pnote pin-out" id="pin-out"></div>
@@ -692,7 +696,7 @@ textarea.copytext { width: 100%; min-height: 110px; margin-top: 6px; font-family
           <span><i class="lg legal"></i>Federal holiday</span>
           <span><i class="lg str"></i>Break</span>
           <span><i class="lg pers"></i>Reminders</span>
-          <span id="lg-pay" hidden><i class="lg pay"></i>Payday balance</span>
+          <span id="lg-pay"><i class="lg pay"></i>Payday: PTO left</span>
         </div>
         <button class="btn expand" id="expand" type="button" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg><span>Expand calendar</span></button>
         <div class="search">

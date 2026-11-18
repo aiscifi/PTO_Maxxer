@@ -110,8 +110,9 @@ const S = {
   bank: Object.fromEntries(BANK.map(h => [h.id, h.def])),
   // PTO-095: each year keeps its own ledger: days for the year and an opening carryover. null is "not entered" (see balIn).
   bal: Object.fromEntries(YEARS.map(y => [y, { grant: null, carry: null }])),
-  // PTO-095: granted (all on January 1) or accrued (each payday). cad is weekly, biweekly or monthly; pay is a first payday as yyyy-mm-dd, or null for the first Friday.
-  pin: { mode: "granted", cad: "biweekly", pay: null },
+  // PTO-095: granted (all on January 1) or accrued (each payday). cad is semi (the 15th and the last day of the month), biweekly, weekly or monthly; pay is a first payday as yyyy-mm-dd, or null for the first Friday.
+  // co is the Carryover switch: off, no year carries anything in (use it or lose it).
+  pin: { mode: "granted", cad: "semi", pay: null, co: false },
 };
 const PTO = new Set(), OPEN = new Set();
 const SEL = new Set(TOP.filter(t => t.def).flatMap(t => LEAVES_OF(t.id)));
@@ -181,15 +182,17 @@ const visible = e => e.bank ? !!S.bank[e.bank] : e.pers ? true : SEL.has(e.path)
 // ---------- balance and masthead (PTO-095) ----------
 // Each year keeps its own ledger. A value that was not entered falls back: the first year to the
 // settings table, a later year to the year before it (the same days per year; for the carryover,
-// whatever that year has left, never below zero). Nothing here names a year, so a longer window
+// whatever that year has left, from zero up to the settings table's carryover). With the Carryover
+// switch off every year's carryover is zero. Nothing here names a year, so a longer window
 // needs no change. Values may be fractional and are rounded once, here, to the nearest whole day.
 const R0 = v => Math.round(v + 1e-9) || 0;
 const usedIn = y => [...PTO].filter(i => yearOf(i) === y).length;
 function balIn(y, k) {
+  if (k === "carry" && !S.pin.co) return 0;
   const v = S.bal[y][k]; if (v !== null) return v;
   const x = YEARS.indexOf(y); if (!x) return META.defaults[k];
   const p = YEARS[x - 1];
-  return k === "grant" ? balIn(p, "grant") : Math.max(0, balIn(p, "carry") + balIn(p, "grant") - usedIn(p));
+  return k === "grant" ? balIn(p, "grant") : Math.min(META.defaults.carry, Math.max(0, balIn(p, "carry") + balIn(p, "grant") - usedIn(p)));
 }
 function balance() {
   const out = {};
@@ -197,34 +200,34 @@ function balance() {
   return out;
 }
 const leftIn = y => balance()[y].left;
-// Accrued mode. A year's days are spread evenly over that year's paydays, so the year ends on the
-// figure entered. Weekly and bi-weekly paydays run on from one first payday across every year;
-// monthly accrues on the last day of each month.
+// Paydays. Semi-monthly is the 15th and the last day of each month, monthly the last day; weekly and
+// bi-weekly run on from one first payday across every year. When accrued, a year's days are spread
+// evenly over that year's paydays, so the year ends on the figure entered.
 const payAnchor = () => { const i = S.pin.pay ? mandIdx(S.pin.pay) : null; return i === null ? nthDow(YEAR, 0, 5, 1) : i; };
 function payDays(y) {
   const a = dayIndex(y, 0, 1), b = dayIndex(y + 1, 0, 1), out = [];
-  if (S.pin.cad === "monthly") { for (let m = 0; m < 12; m++) out.push(dayIndex(y, m + 1, 0)); return out; }
+  if (S.pin.cad === "monthly" || S.pin.cad === "semi") { for (let m = 0; m < 12; m++) { if (S.pin.cad === "semi") out.push(dayIndex(y, m, 15)); out.push(dayIndex(y, m + 1, 0)); } return out; }
   const st = S.pin.cad === "weekly" ? 7 : 14, p = payAnchor();
   for (let i = p + Math.ceil((a - p) / st) * st; i < b; i += st) out.push(i);
   return out;
 }
-// null when granted. Otherwise pay: payday -> the balance forecast for the end of that day, and
-// ahead: the PTO days that take the balance below zero on the day they are taken.
+// pay: payday -> { v: the balance forecast for the end of that day, got: the days in hand by then,
+// used }. When granted the whole year is in hand from January 1. ahead: when accrued, the PTO days
+// that take the balance below zero on the day they are taken. v is the header's Remaining as of that day.
 function accrual() {
-  if (S.pin.mode !== "accrued") return null;
-  const pay = new Map(), ahead = new Set();
+  const pay = new Map(), ahead = new Set(), acc = S.pin.mode === "accrued";
   for (const y of YEARS) {
     const days = new Set(payDays(y)), n = days.size, g = balIn(y, "grant"), c = balIn(y, "carry");
     let k = 0, u = 0;
     for (let i = dayIndex(y, 0, 1), b = dayIndex(y + 1, 0, 1); i < b; i++) {
       const p = days.has(i); if (p) k++;
       const t = PTO.has(i); if (t) u++;
-      const v = R0(c + (n ? g * k / n : 0) - u);
-      if (t && v < 0) ahead.add(i);
-      if (p) pay.set(i, v);
+      const got = c + (acc ? (n ? g * k / n : 0) : g), v = R0(got - u);
+      if (acc && t && v < 0) ahead.add(i);
+      if (p) pay.set(i, { v, got, used: u });
     }
   }
-  return { pay, ahead };
+  return { pay, ahead, acc };
 }
 function buildMeter() {
   $("meter").innerHTML = `<span class="mh" data-s="Avail">Available</span><span class="mh" data-s="Used">Selected</span><span class="mh" data-s="Left">Remaining</span>`
@@ -238,11 +241,12 @@ function renderMeter() {
 buildMeter();
 
 // ---------- PTO Inputs panel (PTO-095) ----------
+const PAYCAD = ["semi", "biweekly", "weekly", "monthly"];
 const PIN_IN = [];   // one per entry box: { y, k, x, inp, note }
 const numShow = v => String(Math.round(v * 100) / 100);
 const idxShow = i => { const d = dateOf(i); return `${String(d.getMonth() + 1).padStart(2, "0")}/${String(d.getDate()).padStart(2, "0")}/${String(d.getFullYear()).slice(2)}`; };
 function buildInputs() {
-  const g = $("pin-grid"); g.innerHTML = `<span></span><span class="pin-h">Days per year</span><span class="pin-h" id="pin-ch"></span>`;
+  const g = $("pin-grid"); g.innerHTML = `<span></span><span class="pin-h">Days per year</span><span class="pin-h pc" id="pin-ch"></span>`;
   YEARS.forEach((y, x) => {
     const yl = document.createElement("span"); yl.className = "pin-y"; yl.textContent = y; g.appendChild(yl);
     const row = [];
@@ -253,12 +257,14 @@ function buildInputs() {
       inp.addEventListener("keydown", e => { if (e.key === "Enter") inp.blur(); });
       inp.addEventListener("blur", () => renderInputs());
       inp.addEventListener("focus", () => inp.select()); inp.addEventListener("mouseup", e => e.preventDefault());
+      if (k === "carry") inp.className = "pc";
       g.appendChild(inp); const r = { y, k, x, inp, note: null }; PIN_IN.push(r); row.push(r);
     }
-    if (x) { g.appendChild(document.createElement("span")); for (const r of row) { r.note = document.createElement("span"); r.note.className = "pin-n"; g.appendChild(r.note); } }
+    if (x) { g.appendChild(document.createElement("span")); for (const r of row) { r.note = document.createElement("span"); r.note.className = "pin-n" + (r.k === "carry" ? " pc" : ""); g.appendChild(r.note); } }
   });
   for (const m of ["granted", "accrued"]) $("pin-" + m).addEventListener("click", () => { S.pin.mode = m; ptoChanged(); });
-  for (const c of ["weekly", "biweekly", "monthly"]) $("pc-" + c).addEventListener("click", () => { S.pin.cad = c; ptoChanged(); });
+  for (const c of PAYCAD) $("pc-" + c).addEventListener("click", () => { S.pin.cad = c; ptoChanged(); });
+  $("pin-co").addEventListener("change", () => { S.pin.co = $("pin-co").checked; ptoChanged(); });
   const pi = $("pin-pay");
   pi.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); pi.blur(); } });
   pi.addEventListener("change", () => { const v = pi.value.trim(), iso = v ? mandParse(v) : "";
@@ -269,23 +275,22 @@ function buildInputs() {
 function renderInputs() {
   const acc = S.pin.mode === "accrued", act = document.activeElement;
   $("pin-granted").setAttribute("aria-pressed", !acc); $("pin-accrued").setAttribute("aria-pressed", acc);
-  $("pin-note").textContent = acc ? "Your days build up each payday. Paydays on the calendar show the balance forecast for that day." : "All of a year's days are yours on January 1.";
+  $("pin-note").textContent = (acc ? "Your days build up each payday." : "All of a year's days are yours on January 1.") + " Paydays on the calendar show the days you have left on that day.";
+  $("pin-co").checked = S.pin.co; $("pin-grid").classList.toggle("noco", !S.pin.co);
   $("pin-ch").textContent = acc ? "Starting balance" : "Carryover";
   for (const r of PIN_IN) {
     const own = S.bal[r.y][r.k] !== null, p = YEARS[r.x - 1], what = r.k === "grant" ? "Days per year" : acc ? "Starting balance" : "Carryover";
     if (act !== r.inp) r.inp.value = numShow(balIn(r.y, r.k));
     r.inp.classList.toggle("auto", !own && r.x > 0);
-    const src = !r.x ? "" : own ? "entered by you" : r.k === "grant" ? `same as ${p}` : `from ${p} Remaining`;
+    const src = !r.x ? "" : own ? "entered by you" : r.k === "grant" ? `same as ${p}` : `from ${p} Remaining, up to ${META.defaults.carry}`;
     r.inp.setAttribute("aria-label", `${what} for ${r.y}${src ? ", " + src : ""}`);
     r.inp.title = !r.x ? `${what} for ${r.y}`
       : own ? `Entered by you. Clear the box to go back to ${r.k === "grant" ? `the same as ${p}` : `what ${p} has left`}.`
-      : r.k === "grant" ? `The same as ${p}. Type to change it.` : `What ${p} has left, never below 0. It follows your ${p} selections. Type to change it.`;
+      : r.k === "grant" ? `The same as ${p}. Type to change it.` : `What ${p} has left, from 0 up to ${META.defaults.carry}. It follows your ${p} selections. Type to change it.`;
     if (r.note) r.note.textContent = src;
   }
-  $("pin-acc").hidden = !acc; $("lg-pay").hidden = !acc;
-  if (!acc) return;
-  for (const c of ["weekly", "biweekly", "monthly"]) $("pc-" + c).setAttribute("aria-pressed", S.pin.cad === c);
-  $("pin-payrow").hidden = S.pin.cad === "monthly";
+  for (const c of PAYCAD) $("pc-" + c).setAttribute("aria-pressed", S.pin.cad === c);
+  $("pin-payrow").hidden = S.pin.cad === "monthly" || S.pin.cad === "semi"; $("pin-out").hidden = !acc;
   const pi = $("pin-pay");
   if (act !== pi) { pi.value = idxShow(payAnchor()); pi.classList.toggle("auto", !S.pin.pay); pi.removeAttribute("aria-invalid"); pi.title = S.pin.pay ? "Entered by you. Clear the box to go back to the first Friday of the year." : "The first Friday of the year. Type your own first payday to change it."; }
   $("pin-out").innerHTML = YEARS.map(y => { const n = payDays(y).length, g = balIn(y, "grant");
@@ -348,7 +353,7 @@ function pickMand(k) {
 function renderMand() {
   const M = S.mand, el = $("mand-list"), n = M.list.filter(mandOk).length; el.innerHTML = "";
   $("mand-n").textContent = n ? `${n} break${n > 1 ? "s" : ""}` : "none";
-  for (const k of ["teacher", "manu", "custom"]) $("mp-" + k).setAttribute("aria-pressed", M.k === k);
+  for (const k of ["teacher", "manu", "custom"]) $("mp-" + k).setAttribute("aria-pressed", (M.k || "custom") === k);   // PTO-130: Custom is the pill in force until a preset is picked
   M.list.forEach((r, x) => {
     const row = document.createElement("div"); row.className = "mrow";
     const field = (key, label, cls) => { const inp = document.createElement("input"); inp.type = "text"; inp.className = cls; inp.setAttribute("aria-label", label);
@@ -607,12 +612,12 @@ function refreshYear() {
       if (len >= 3) { for (let k = a; k <= b; k++) inStreak.add(k); streakFirst.set(a, len); }
       i = b + 1; } else i++;
   }
-  const AC = accrual();   // PTO-095: paydays and the PTO days ahead of accrual; null when granted
+  const AC = accrual();   // PTO-095: paydays, and when accrued the PTO days ahead of accrual
   for (const [i, btn] of CELLS) {
-    const bk = bankAt(i), cls = ["day"], pv = AC ? AC.pay.get(i) : undefined, ah = !!AC && AC.ahead.has(i);
-    if (pv !== undefined) cls.push("pay"); if (ah) cls.push("ahead");
-    btn.children[4].textContent = pv === undefined ? "" : pv; btn.children[4].className = "pchip" + (pv === undefined ? "" : pv > 0 ? " g" : pv < 0 ? " r" : " y");
-    const acNote = (ah ? "\nPTO ahead of accrual" : "") + (pv !== undefined ? `\nPayday: ${plural(pv, "day")} forecast` : "");
+    const bk = bankAt(i), cls = ["day"], pd = AC.pay.get(i), pv = pd ? pd.v : undefined, ah = AC.ahead.has(i);
+    if (pd) cls.push("pay"); if (ah) cls.push("ahead");
+    btn.children[4].textContent = pd ? pv : ""; btn.children[4].className = "pchip" + (!pd ? "" : pv > 0 ? " g" : pv < 0 ? " r" : " y");
+    const acNote = (ah ? "\nPTO ahead of accrual" : "") + (pd ? `\nPayday: ${plural(pv, "day")} left (${numShow(pd.got)} ${AC.acc ? "accrued" : "available"}, ${pd.used} used)` : "");
     if (bk) cls.push("legal"); else if (dayOff(i)) cls.push("off");
     if (PTO.has(i)) cls.push("pto"); if (inStreak.has(i)) cls.push("str"); if (streakFirst.has(i)) cls.push("first");
     if (at(i).some(e => e.pers)) cls.push("pers");
@@ -982,7 +987,7 @@ function renderBlocks() {
   if (curBreak !== null && !bl.some(x => x.a === curBreak)) curBreak = null;
   const offDays = bl.reduce((s, x) => s + (x.b - x.a + 1), 0);
   const stat = (n, w, cap) => `<span class="st"><span class="n">${n}</span><span class="l">${n === 1 ? w : w + "s"}${cap || ""}</span></span>`;
-  const B2 = balance(), over = YEARS.filter(y => B2[y].left < 0), nAhead = accrual()?.ahead.size || 0;
+  const B2 = balance(), over = YEARS.filter(y => B2[y].left < 0), nAhead = accrual().ahead.size;
   sum.innerHTML = bl.length
     ? stat(PTO.size, "PTO day") + stat(offDays, "day", " off") + stat(bl.length, "Break")
       + (over.length ? `<span class="sub warn">${over.map(y => `${plural(-B2[y].left, "PTO day")} over your ${y} balance`).join(" \u00b7 ")}</span>` : "")
@@ -1186,7 +1191,7 @@ function snapshot() {
     mand: { k: S.mand.k, list: S.mand.list.map(r => ({ name: r.name, a: r.a, b: r.b })) },
     bank: Object.fromEntries(BANK.map(h => [h.id, !!S.bank[h.id]])),
     grant: Object.fromEntries(YEARS.map(y => [y, S.bal[y].grant])), carry: Object.fromEntries(YEARS.map(y => [y, S.bal[y].carry])),
-    pin: { mode: S.pin.mode, cad: S.pin.cad, pay: S.pin.pay },
+    pin: { mode: S.pin.mode, cad: S.pin.cad, pay: S.pin.pay, co: S.pin.co },
     pto: [...PTO].sort((a, b) => a - b),
     pers: PERS.map(p => ({ id: p.id, m: p.m, d: p.d, name: p.name, named: !!p.named, mode: p.mode })),
     brk: [...BRKNAME].map(([k, r]) => [k, { name: r.name, days: (r.days || []).slice(), user: !!r.user, pers: !!r.pers }]),
@@ -1214,7 +1219,7 @@ function applyScenario(d) {
   if (d.pin) for (const y of YEARS) S.bal[y] = { grant: num(grant[y]), carry: num(carry[y]) };
   else { const gs = YEARS.map(y => { const g = parseInt(grant[y], 10); return g >= 0 ? g : null; });
     YEARS.forEach((y, x) => { S.bal[y] = { grant: gs[x] === (x ? gs[x - 1] : META.defaults.grant) ? null : gs[x], carry: null }; }); }
-  S.pin = { mode: pn.mode === "accrued" ? "accrued" : "granted", cad: ["weekly", "biweekly", "monthly"].includes(pn.cad) ? pn.cad : "biweekly",
+  S.pin = { mode: pn.mode === "accrued" ? "accrued" : "granted", cad: PAYCAD.includes(pn.cad) ? pn.cad : "semi", co: !!pn.co,
     pay: typeof pn.pay === "string" && mandIdx(pn.pay) !== null ? pn.pay : null };
   PTO.clear(); for (const i of arr(d.pto)) if (Number.isInteger(i) && inRange(i)) PTO.add(i);
   for (const r of arr(d.pers)) {
