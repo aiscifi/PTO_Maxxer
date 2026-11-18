@@ -3,7 +3,7 @@
 One page, maintained by Claude at the close of each main-thread session. Procedure and the two-thread
 rules are in `README.md`; style is in `docs/working-agreement.md`. Rows, statuses and the current
 version are not restated here: run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/18/2026 (chat 27 closed; 0.4 closed by Lief; v0.4.x live; 0.5 is current).
+Last updated: 11/18/2026 (chat 28 open; v0.4.x live; 0.5 is current: PTO-108 awaiting approval, PTO-106 awaiting a choice).
 
 **The 0.7 event data thread (PTO-122, PTO-123) runs in parallel: `docs/data-sources/EVENT-DATA-STATE.md`.
 Not restated here.**
@@ -24,16 +24,22 @@ Not restated here.**
 per-year ledgers, pay cycles, paydays on the calendar, the ahead-of-accrual flags. Its rulings are in
 `decisions/PTO-095.md`. PTO-130 (Mandated days off opens on Custom with a blank row) is Done too.
 
-**0.5 is current:** PTO-013 (Best uses year toggle), PTO-014 (density shading), PTO-106 (scroll inside
-a scroll in the left pane), PTO-108 (pattern inventory). Lief was shown the list in chat 27 and has
-not set an order. Do not start one until he does.
+**0.5 is current, two rows** (chat 28): PTO-108 (pattern inventory) is written as `docs/patterns.md` and is
+In progress until Lief approves it; he was sent a contact sheet. PTO-106 (scroll inside a scroll, with
+PTO-124 merged in) has three mockups in front of him: A one scroller, B show more, C one panel at a
+time; measurements and Claude's recommendation (B) are in `decisions/PTO-106.md`. **Build nothing on
+PTO-106 until he picks.** The mockup script was not kept; it injected CSS and a few lines of JS into the
+built page with playwright.
+
+Moved by Lief in chat 28: PTO-013 (year toggle) to 0.8 as a co-requisite of PTO-020; PTO-014 (density
+shading) to 0.8. New: PTO-134 (compact style guide, 0.9), which starts from the divergences in
+`docs/patterns.md`.
 
 New at 0.8 in chat 27: PTO-128 (left pane as a guided flow), PTO-129 (pay and accrual defaults by
 schedule type), PTO-131 (join the stripe across connected days off), PTO-132 (mid-year start with
 pre-booked PTO, beside PTO-020), PTO-133 (accrual cap).
 
-New at 0.8 in chat 26: PTO-124 (review the PTO Maxxer cap and inner scroll), PTO-125 (mark the year break
-in the calendar view).
+New at 0.8 in chat 26: PTO-125 (mark the year break in the calendar view). PTO-124 is merged into PTO-106.
 
 Lief (chat 26) wants the header and scenarios UX revisited: PTO-113 at 0.8, which now also holds the two
 Reset buttons.
