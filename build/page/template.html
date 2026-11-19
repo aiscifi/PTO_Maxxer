@@ -178,9 +178,9 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .sdef { border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-family: var(--f-data); font-size: 11px; font-weight: 600; border-radius: 999px; padding: 3px 10px; cursor: pointer; }
 .sdef:hover { border-color: var(--ink); color: var(--ink); }
 .spills { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1fr 1fr 1fr; gap: 5px; margin-top: 10px; }   /* Weekly is the longest label */
-.spills button { border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-family: var(--f-data); font-size: 11px; font-weight: 600; border-radius: 999px; padding: 4px 0; cursor: pointer; white-space: nowrap; min-width: 0; }
-.spills button:hover { border-color: var(--ink); color: var(--ink); }
-.spills button[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); }
+.spills button, .ypills button { border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-family: var(--f-data); font-size: 11px; font-weight: 600; border-radius: 999px; padding: 4px 0; cursor: pointer; white-space: nowrap; min-width: 0; }
+.spills button:hover, .ypills button:hover { border-color: var(--ink); color: var(--ink); }
+.spills button[aria-pressed="true"], .ypills button[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); }
 /* PTO-012: Mandated days off, an expanding section under the pills. */
 .mand { margin-top: 10px; }
 .mand > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--ink); padding: 2px 0; border-radius: 4px; }
@@ -325,6 +325,41 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .sel-list .sw { width: 9px; height: 9px; border-radius: 50%; }
 .sel-list .leaf { display: block; font-size: 11px; color: var(--muted); }
 .sel-list .more-btn { display: block; text-align: center; color: var(--focus); font-weight: 600; font-size: 12px; margin-top: 6px; }
+
+/* ---- PTO-106 (Lief, chat 28): no scroll inside a scroll in the left pane ----
+   The pane shows one of three groups at a time (tabs: Inputs / PTO Maxxer / Events), and Employer
+   Holidays and PTO Maxxer each list the years picked on their year pills (pattern 12, the choice
+   pill; here more than one may be on). With that the three inner caps go on wide screens, and a
+   list that is still longer than the pane scrolls with the pane: one scroller. Below 901px nothing
+   changes: no tabs, every panel stacked, the caps stay (mobile is PTO-114).
+   The year pills are one row of equal columns, one per year of the window, set from YEARS. */
+.ltabs { display: none; }
+.ypills { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 5px; margin-top: 8px; }
+@media (min-width: 901px) {
+  .ltabs { display: grid; grid-template-columns: repeat(3, 1fr); flex: none; position: sticky; top: 0; z-index: 3; background: var(--bg); border-bottom: 2px solid var(--line); }
+  .ltabs button { border: none; border-bottom: 2px solid transparent; margin-bottom: -2px; background: none; padding: 6px 4px 8px; font-family: var(--f-display); font-size: 15px; font-weight: 700; color: var(--muted); cursor: pointer; white-space: nowrap; }
+  .ltabs button:hover { color: var(--ink); }
+  .ltabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+  .ltabs button:focus-visible { outline-offset: -2px; }
+  .left[data-tab="inputs"] > .panel:not([data-g="inputs"]), .left[data-tab="maxxer"] > .panel:not([data-g="maxxer"]), .left[data-tab="events"] > .panel:not([data-g="events"]) { display: none; }
+  #legal, .sugs, .sel-list { max-height: none; overflow: visible; padding-right: 0; }
+  .sel-list h4 { top: 37px; }   /* under the tabs, which are the pane's sticky head now */
+  /* The scroll bars are 6px, and the side panes show theirs only while the pointer is in the pane
+     (Lief, chat 28: the bar need not show, and the browser's own is too wide; a cut-off list says
+     there is more). Chrome, Edge and Safari take the ::-webkit rules; a browser without them
+     (Firefox) takes its own thin bar. Setting scrollbar-width where ::-webkit exists would switch
+     the 6px rules off, hence the two @supports blocks. */
+  @supports selector(::-webkit-scrollbar) {
+    .left::-webkit-scrollbar, .main::-webkit-scrollbar, .right::-webkit-scrollbar, .center::-webkit-scrollbar { width: 6px; }
+    .left::-webkit-scrollbar-track, .main::-webkit-scrollbar-track, .right::-webkit-scrollbar-track, .center::-webkit-scrollbar-track { background: transparent; }
+    .main::-webkit-scrollbar-thumb, .center::-webkit-scrollbar-thumb, .left:hover::-webkit-scrollbar-thumb, .right:hover::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--muted) 55%, transparent); border-radius: 3px; }
+    .left::-webkit-scrollbar-thumb, .right::-webkit-scrollbar-thumb { background: transparent; border-radius: 3px; }
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    .left, .main, .right, .center { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--muted) 55%, transparent) transparent; }
+    .left:not(:hover), .right:not(:hover) { scrollbar-color: transparent transparent; }
+  }
+}
 
 /* ---- calendar ---- */
 .toolbar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
@@ -609,8 +644,13 @@ textarea.copytext { width: 100%; min-height: 110px; margin-top: 6px; font-family
   </header>
 
   <div class="desk">
-    <aside class="left">
-      <details class="panel" id="p-sched" open>
+    <aside class="left" id="lpane" data-tab="inputs">
+      <div class="ltabs" id="ltabs" role="tablist" aria-label="Left pane">
+        <button type="button" role="tab" data-t="inputs" aria-selected="true">Inputs</button>
+        <button type="button" role="tab" data-t="maxxer" aria-selected="false" tabindex="-1">PTO Maxxer</button>
+        <button type="button" role="tab" data-t="events" aria-selected="false" tabindex="-1">Events</button>
+      </div>
+      <details class="panel" data-g="inputs" id="p-sched" open>
         <summary><h2 class="ph"><span class="pht"><span id="h-sched">Your Schedule</span></span></h2></summary>
         <p class="pnote snote"><span id="snote-t">Select only your days off</span><span class="sctl"><button type="button" class="swapwk" id="swapwk" title="Swap the two weeks" aria-label="Swap the two weeks">&#8645;</button><button type="button" class="sdef" id="sdef" title="Put Your Schedule back to the schedule the page opens with">Reset</button></span></p>
         <div class="week" id="week"></div>
@@ -636,7 +676,7 @@ textarea.copytext { width: 100%; min-height: 110px; margin-top: 6px; font-family
         </details>
       </details>
 
-      <details class="panel" id="p-inputs" open>
+      <details class="panel" data-g="inputs" id="p-inputs" open>
         <summary><h2 class="ph"><span class="pht"><span id="h-inputs">PTO Inputs</span></span></h2></summary>
         <div class="spills pin-mode" role="group" aria-label="How you get your PTO">
           <button type="button" id="pin-granted" title="All of a year's days are yours on January 1">Granted</button>
@@ -656,13 +696,14 @@ textarea.copytext { width: 100%; min-height: 110px; margin-top: 6px; font-family
         </div>
       </details>
 
-      <details class="panel" id="p-legal">
+      <details class="panel" data-g="inputs" id="p-legal">
         <summary><h2 class="ph"><span class="pht"><span id="h-legal">Employer Holidays</span></span></h2></summary>
+        <div class="ypills" id="yp-legal" role="group" aria-label="Years listed"></div>
         <div class="pkgs" id="hpkg" role="group" aria-label="Employer holiday package"></div>
         <div class="legal" id="legal"></div>
       </details>
 
-      <details class="panel" id="p-pers">
+      <details class="panel" data-g="inputs" id="p-pers">
         <summary><h2 class="ph"><span class="pht"><span id="h-pers">Personal Reminders</span></span></h2></summary>
         <p class="pnote">Reminders only. Click PTO to add to calendar.</p>
         <form class="padd" id="pers-form" data-default="Personal reminder" autocomplete="off">
@@ -673,17 +714,18 @@ textarea.copytext { width: 100%; min-height: 110px; margin-top: 6px; font-family
         <ul class="plist" id="pers-list"></ul>
       </details>
 
-      <details class="panel" id="p-sug">
+      <details class="panel" data-g="maxxer" id="p-sug">
         <summary><h2 class="ph"><span class="pht"><span id="h-sug">PTO Maxxer</span><small id="sug-count"></small></span></h2></summary>
+        <div class="ypills" id="yp-sug" role="group" aria-label="Years listed"></div>
         <div class="sugs" id="sugs"></div>
       </details>
 
-      <details class="panel" id="p-cats">
+      <details class="panel" data-g="events" id="p-cats">
         <summary><h2 class="ph"><span class="pht"><span id="h-cats">Show on calendar</span><small id="vis-count"></small></span></h2></summary>
         <div class="tree" id="tree"></div>
       </details>
 
-      <details class="panel" id="p-sel">
+      <details class="panel" data-g="events" id="p-sel">
         <summary><h2 class="ph"><span class="pht"><span id="h-sel">Days in your selection</span><small id="sel-count"></small></span></h2></summary>
         <div class="sel-list" id="sel-list"></div>
       </details>

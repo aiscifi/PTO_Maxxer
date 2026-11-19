@@ -1,5 +1,5 @@
 ID	Category	Version	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note
-PTO-106	UX	0.5	Open	backlog	Avoid a scroll inside a scroll in the left pane	Medium	Low-Med	NEW58	Added by Lief, chat 11: "Review UX of PTO Maxxer to determine if it is possible to avoid a scroll in scroll implementation." THREE PANELS DO THIS, not one: PTO Maxxer (.sugs, max-height 520px), Emp...
+PTO-106	UX	0.5	In progress	backlog	Avoid a scroll inside a scroll in the left pane	Medium	Low-Med	NEW58	Built at v0.4.y: left-pane tabs, year pills, caps removed; awaiting Lief's review
 PTO-108	UX	0.5	Done	backlog	A pattern inventory for the page, checked before drawing anything new	Medium	Low	NEW60	docs/patterns.md; approved by Lief, chat 28
 PTO-135	UX	0.5	Open	backlog	Collapsible left and right panes: a chevron on each boundary line; replaces Expand calendar	Medium	Medium		Lief, chat 28. Version is Claude's placement, beside PTO-106; relates to PTO-082 and PTO-084
 PTO-015	Planner	0.6	Open	backlog	Efficiency display (x ratio + totals)	High	Low	C9	Math already computed.

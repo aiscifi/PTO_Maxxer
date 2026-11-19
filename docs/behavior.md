@@ -45,6 +45,12 @@
   `min-width: 4.5ch`, `padding: 2px 8px`, 15px mono, tabular figures — 41px for one or two digits,
   45px for `-12` or `100`, 87px for the pair at the default 320px column. **Always visible.** These
   report the **balance**, so they cannot shift the list, which is the distinction PTO-089 drew.
+- **Year pills (PTO-106, v0.4.y).** Employer Holidays and PTO Maxxer each carry one pill per year of
+  the window, directly under the title, in equal columns. A list shows the years whose pills are on;
+  it opens on the first year; more than one may be on; the last one on cannot be switched off. The two
+  panels filter independently. It is a view only: a holiday's tick and a taken break are kept while
+  their year is not listed, and nothing about it is saved in a scenario. Built from `YEARS`, so a
+  longer window gets more pills (PTO-013 carries the rolling-window version).
 - **PTO Inputs (PTO-095, v0.4.t to v0.4.x).** Granted or Accrued. Each year keeps its own ledger:
   Days per year (the first year from `settings.tsv`, a later year the same as the year before, with a
   note saying so) and Carryover (Starting balance when accrued), 0 until entered. Available is
