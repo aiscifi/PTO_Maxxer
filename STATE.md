@@ -3,7 +3,7 @@
 One page, maintained by Claude at the close of each main-thread session. Procedure and the two-thread
 rules are in `README.md`; style is in `docs/working-agreement.md`. Rows, statuses and the current
 version are not restated here: run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/19/2026 (chat 29: 0.6 reprioritized by Lief, 12 rows; 0.6, 0.7, 0.8 orders approved; 0.5 rows on the closed tab; v0.5.c live; nothing built yet).
+Last updated: 11/19/2026 (chat 29: 0.6 reprioritized, orders approved, 0.5 closed; PTO-067 built; v0.6.a live).
 
 **The 0.7 event data thread (PTO-122, PTO-123) runs in parallel: `docs/data-sources/EVENT-DATA-STATE.md`.
 Not restated here.**
@@ -12,8 +12,8 @@ Not restated here.**
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.5.c**, version id `1795106112-1ab4`, sha256 `e48f9acf...68a7fc06` (checked against
-  `list_files` after the publish, chat 28). The next publish label is **v0.6.a** (labels carry the backlog version being worked). Labels carry the backlog
+- Live version: **v0.6.a**, version id `1795112247-95a4`, sha256 `6cb5cf26...8fa28e88` (checked against
+  `list_files` after the publish, chat 29). The next publish label is **v0.6.b** (labels carry the backlog version being worked). Labels carry the backlog
   version being worked (Lief, chat 28); v0.4.y and v0.5.a are the same page.
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
@@ -37,25 +37,25 @@ All four are open to another round in 0.8, with the pane and header rework (PTO-
 pattern, keep to "The selected look" and "The scale", add a new pattern in the same commit. Ten
 divergences are still listed there for PTO-134 (compact style guide, 0.9).
 
-**0.6 is the function version, 12 rows, one version, order set by Lief (chat 29); he expects 2-3 chats.**
-0.7 is event cleanup and 0.8 is polish. Order of work:
-1. PTO-016 (merged multi-holiday breaks, mainly Christmas + New Year), with PTO-099 (Dec 24 / Dec 31 labels) as a rider
-2. PTO-067 (which anchor names a break; a small precedence table, may need re-keying after the 0.7 ingest)
-3. PTO-015 (efficiency display: the MARGINAL multiplier per PTO-104, and plan totals)
-4. PTO-020 with PTO-013 (window that starts today; rebuilds the header). Unchecked: whether the tables
-   carry late-2026 holiday and event rows
-5. PTO-132 with PTO-092 (mid-year start, pre-booked PTO; the two are likely one row)
-6. PTO-133 (accrual cap)
-7. PTO-129 (pay and accrual defaults by schedule type)
-8. PTO-022 with PTO-021 (auto-plan, presets as its input), last
+**0.6 is the function version, one version, order set by Lief (chat 29); he expects 2-3 chats.**
+0.7 is event cleanup and 0.8 is polish. The order of work for all three is the Order column of
+`backlog.tsv` (`pto set PTO-NNN order=N`), shown by `pto orient` and the workbook; approved by Lief.
 
-Items 1 to 3 touch the PTO Maxxer engine: run `tools/tests/run` and read the PTO Maxxer section of
-`docs/behavior.md` first. Publish labels will be `v0.6.a`, `v0.6.b`, ...
+Done in chat 29: PTO-067 at v0.6.a (a break is named for every Employer Holiday and Important day it
+holds, else its month; `build/source/important.tsv` seeds Easter and the Jewish leaf as a test case).
+PTO-016 and PTO-099 are Rejected by Lief; PTO-055 and PTO-121 are Merged.
 
-Order for later versions, approved by Lief (chat 29). The order of work is the Order column of
-`backlog.tsv` (`pto set PTO-NNN order=N`), shown by `pto orient` and the workbook. 0.7: the ingest, PTO-017 + PTO-018, PTO-006, PTO-090,
-PTO-019. 0.8: PTO-113, PTO-084, PTO-128, PTO-125, PTO-131, PTO-014, PTO-114 (mobile, last; holds PTO-121).
-PTO-055 is merged into PTO-095.
+Next in 0.6, in order: PTO-015 (efficiency display: the MARGINAL multiplier per PTO-104, and plan
+totals; engine work, so run `tools/tests/run` and read the PTO Maxxer section of `docs/behavior.md`);
+PTO-137 with PTO-138 (two request texts, HR and explanatory, and an in-page preview of both; the
+explanatory one carries the PTO-067 titles); PTO-020 with PTO-013 (window that starts today; rebuilds
+the header; unchecked: whether the tables carry late-2026 holiday and event rows); PTO-132 with PTO-092
+(likely one row); PTO-133; PTO-129; PTO-022 with PTO-021 last (they may draw on the Employer and
+Important designations).
+
+Open with Lief: the Important default set holds one tradition plus Easter and shows for every user;
+it needs his ruling before a public release (PTO-139, 0.7, gives the user the control). For the data
+thread: Yom Kippur 2027 sits on Oct 10 in the data; the day itself is Oct 11.
 
 Page test for the left pane: the pane is `#lpane` (not `#left`, which is the masthead's Remaining figure);
 tabs `#ltabs [data-t=inputs|maxxer|events]`; pane handles `#ph-left`, `#ph-right` (`body.lc`, `body.rc`, `body.xp`); year pills `#yp-legal button`, `#yp-sug button`. Headless
