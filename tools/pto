@@ -32,7 +32,7 @@ OUT = os.path.join(ROOT, "out", "pto-planner-backlog.xlsx")
 LEDGER = os.path.join(ROOT, "publishes.tsv")
 LEDGER_HEAD = "label\tcommit\tartifact\tdate"
 
-COLS = ["ID", "Category", "Version", "Status", "Tab", "Item",
+COLS = ["ID", "Category", "Version", "Order", "Status", "Tab", "Item",
         "Usefulness", "Effort", "Legacy ID", "Note"]
 CATS = ["UX", "Planner", "Calendar", "Export", "Release", "Maintenance", "Research"]
 STATUSES = ["Open", "In progress", "Done", "Rejected", "Merged"]
@@ -105,7 +105,9 @@ def ver_key(v):
 def sort_key(r):
     major, minor = ver_key(r["Version"])
     num = r["ID"][4:]
-    return (TABS.index(r["Tab"]), major, minor,
+    # Order is Lief's order of work inside a version; rows without one follow, by ID.
+    order = int(r["Order"]) if r["Order"].isdigit() else 9999
+    return (TABS.index(r["Tab"]), major, minor, order,
             1 if num.startswith("X") else 0, num)
 
 
@@ -192,7 +194,7 @@ def check_errors(rows=None):
                 errs.append("%s: first line of decisions/%s.md must be '%s'" % (where, pid, h1(r)))
     if not errs:
         if [r["ID"] for r in rows] != [r["ID"] for r in sorted(rows, key=sort_key)]:
-            errs.append("backlog.tsv is not in order (tab, version, ID) - run any pto write command")
+            errs.append("backlog.tsv is not in order (tab, version, order, ID) - run any pto write command")
     if os.path.isdir(DEC):
         for name in sorted(os.listdir(DEC)):
             if name.startswith("PTO-") and name.endswith(".md") and name[:-3] not in seen:
@@ -229,7 +231,7 @@ def cmd_new(a):
         die("--cat must be one of %s" % CATS)
     if not VER_RE.match(a.ver):
         die("--ver must look like 0.4")
-    r = {"ID": pid, "Category": a.cat, "Version": a.ver, "Status": "Open",
+    r = {"ID": pid, "Category": a.cat, "Version": a.ver, "Order": "", "Status": "Open",
          "Tab": "backlog", "Item": clean(a.item, "item"),
          "Usefulness": clean(a.use, "usefulness"), "Effort": clean(a.effort, "effort"),
          "Legacy ID": "", "Note": clean(a.note, "note")}
@@ -243,7 +245,7 @@ def cmd_new(a):
     print(pid)
 
 
-FIELDS = {"category": "Category", "version": "Version", "status": "Status",
+FIELDS = {"category": "Category", "version": "Version", "order": "Order", "status": "Status",
           "tab": "Tab", "item": "Item", "usefulness": "Usefulness",
           "effort": "Effort", "note": "Note"}
 
@@ -259,6 +261,8 @@ def cmd_set(a):
         if k not in FIELDS:
             die("unknown field '%s' (allowed: %s)" % (k, ", ".join(FIELDS)))
         r[FIELDS[k]] = clean(v, k)
+        if k == "order" and r["Order"] and not r["Order"].isdigit():
+            die("order must be a whole number, or empty to clear it")
     if r["Status"] not in FINISHED and r["Tab"] == "closed":
         r["Tab"] = "backlog"
     save(rows)
@@ -494,12 +498,12 @@ def cmd_report(a):
     errs = check_errors()
     if errs:
         die("the record fails check; fix it before reporting:\n  " + "\n  ".join(errs))
-    head = ["ID", "Category", "Version", "Status", "Item", "Usefulness", "Effort",
+    head = ["ID", "Category", "Version", "Order", "Status", "Item", "Usefulness", "Effort",
             "Note", "Detail", "Legacy ID"]
-    widths = [10, 12, 9, 12, 62, 12, 10, 70, 24, 10]
+    widths = [10, 12, 9, 7, 12, 62, 12, 10, 70, 24, 10]
 
     def line(r):
-        return [r["ID"], r["Category"], r["Version"], r["Status"], r["Item"], r["Usefulness"],
+        return [r["ID"], r["Category"], r["Version"], r["Order"], r["Status"], r["Item"], r["Usefulness"],
                 r["Effort"], r["Note"], "decisions/%s.md" % r["ID"], r["Legacy ID"]]
     ch = changes()
     cur = current_version(rows)
@@ -507,7 +511,7 @@ def cmd_report(a):
             ["Generated %s. Current version: %s. Last publish: %s."
              % (today(), cur or "none", latest_tag() or "none")],
             ["The record is backlog.tsv plus decisions/<ID>.md in the repository; this workbook is a view of it."],
-            ["Backlog tab: current work, sorted by version then ID. Finished rows stay here until their version closes."],
+            ["Backlog tab: current work, sorted by version, then Lief's order of work (Order), then ID. Finished rows stay here until their version closes."],
             ["Closed tab: rows moved when their version closed, or rejected and merged rows."],
             ["Changes tab: every feature commit, oldest first. Type is add, update, remove or record."],
             ["Detail column: the file holding the options considered, the decision, and what was rejected."]]

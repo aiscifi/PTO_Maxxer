@@ -9,7 +9,7 @@ no fact about the project should exist only in a chat.
 
 | file | holds | changed by |
 |---|---|---|
-| `backlog.tsv` | one line per feature row: ID, category, version, status, tab, item, short note | `tools/pto` only, never by hand |
+| `backlog.tsv` | one line per feature row: ID, category, version, order of work, status, tab, item, short note | `tools/pto` only, never by hand |
 | `decisions/PTO-NNN.md` | the why for that row: options, decision, what was rejected. Dated entries, newest last | `tools/pto log`, or an edit for a correction |
 | `decisions/_general/` | reasoning that belongs to no single row | edit |
 | `docs/` | reference: layout, behavior, UX invariants, build, publishing, release notes | edit |
@@ -150,5 +150,7 @@ python3 tools/pto install        # once per clone, so at every session open
 
 Fields: Category is UX, Planner, Calendar, Export, Release, Maintenance or Research. Status is
 Open, In progress, Done, Rejected or Merged. Version is N.N, or `-` for a row never scheduled.
+Order is Lief's order of work inside a version (`pto set PTO-016 order=1`; `order=` clears it); rows sort by it,
+then by ID.
 Tab is `backlog` or `closed`; finished rows stay on `backlog` until `pto close-version` moves them
 (the batch rule). IDs are permanent and never reused.
