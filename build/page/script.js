@@ -406,6 +406,7 @@ function renderSchedule() {
   const lg = $("legal"); lg.innerHTML = ""; let lastY = null;
   for (const h of BANK) {
     const y = yearOf(BANK_BY_ID[h.of].i); if (!YEARS.includes(y)) continue;   // lead-out holidays stay on, unlisted
+    if (!YF.legal.has(y)) continue;   // PTO-106: only the years picked on the pills are listed; the rest stay as set
     if (y !== lastY) { const t = document.createElement("h4"); t.className = "lyear"; t.textContent = `${y} Calendar`; lg.appendChild(t); lastY = y; }
     const l = document.createElement("label");
     l.innerHTML = `<input type="checkbox" id="bk-${h.id}" ${S.bank[h.id] ? "checked" : ""}><span>${esc(bankLabel(h))}</span><span class="d">${noYear(h.i)}${yearOf(h.i) !== y ? ", " + yearOf(h.i) : ""}</span>`;
@@ -413,6 +414,38 @@ function renderSchedule() {
     lg.appendChild(l);
   }
   syncPkg();
+}
+
+// ---------- PTO-106: year pills (Employer Holidays, PTO Maxxer) and the left-pane tabs ----------
+// YF is what each list shows, by year. It is a view, like an open panel: in memory only, not part of
+// a scenario. It opens on the first year of the window; the last pill on cannot be switched off, so
+// a list is never empty for want of a year. Built from YEARS, so a longer window gets more pills.
+const YF = { legal: new Set([YEAR]), sug: new Set([YEAR]) };
+function buildYearPills() {
+  for (const [id, k, redraw] of [["yp-legal", "legal", () => renderSchedule()], ["yp-sug", "sug", () => renderSugs()]]) {
+    const box = $(id), paint = () => [...box.children].forEach(b => b.setAttribute("aria-pressed", YF[k].has(+b.dataset.y)));
+    for (const y of YEARS) { const b = document.createElement("button"); b.type = "button"; b.dataset.y = y; b.textContent = y;
+      b.addEventListener("click", () => { const s = YF[k]; if (!s.has(y)) s.add(y); else if (s.size > 1) s.delete(y); else return; paint(); redraw(); });
+      box.appendChild(b); }
+    paint();
+  }
+}
+// One group of panels at a time on wide screens (the CSS reads data-tab; below 901px it ignores it).
+// A group's main panel opens the first time its tab is shown, so a tab never opens on a closed title.
+// Each tab keeps its own place in the pane.
+{ const LEFT = $("lpane"), TABS = [...$("ltabs").children], FIRST = { maxxer: "p-sug", events: "p-cats" }, top = {};
+  const setTab = (t, focus) => {
+    const from = LEFT.dataset.tab; if (from === t) return;
+    top[from] = LEFT.scrollTop; LEFT.dataset.tab = t;
+    TABS.forEach(b => { const on = b.dataset.t === t; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
+    if (FIRST[t]) { $(FIRST[t]).open = true; delete FIRST[t]; }
+    LEFT.scrollTop = top[t] || 0;
+  };
+  TABS.forEach((b, x) => {
+    b.addEventListener("click", () => setTab(b.dataset.t));
+    b.addEventListener("keydown", ev => { const d = { ArrowLeft: -1, ArrowRight: 1 }[ev.key]; if (!d) return;
+      ev.preventDefault(); setTab(TABS[(x + d + TABS.length) % TABS.length].dataset.t, true); });
+  });
 }
 
 // ---------- category tree: checkbox rows at every level; only the arrow opens and closes ----------
@@ -794,8 +827,11 @@ function renderSugs() {
   // until v0.3.i this line read year, separator, figure, with the separator written as \u00b7
   const B = balance(); let lastY = null;
   if (!SUGS.length) { el.innerHTML = `<p class="note">No bridges next to your holidays at this setting.</p>`; return; }
+  let nListed = 0;
   for (const G of SUGS) {
     const of = G.key, lad = G.lad, y = yearOf(breakAt(lad, ...lad.rest).days[0]);     // grouped under the year the PTO days fall in
+    if (!YF.sug.has(y)) continue;   // PTO-106: only the years picked on the pills; a card not listed keeps what it holds
+    nListed++;
     if (y !== lastY) { const yh = document.createElement("h4"); yh.className = "sugyear"; yh.textContent = y; el.appendChild(yh); lastY = y; }
     const hd = document.createElement("h3"); hd.className = "sughead";
     hd.textContent = G.label; el.appendChild(hd);   // no tally: the right panel carries the totals
@@ -812,6 +848,7 @@ function renderSugs() {
     }
     el.appendChild(sugCard(G, B, cur ? [cur.l, cur.r] : lad.rest.slice()));
   }
+  if (!nListed) el.innerHTML = `<p class="note">No bridges next to your holidays in ${[...YF.sug].sort().join(" or ")} at this setting.</p>`;
   if (sugFocus) { const [g, side, n] = sugFocus; sugFocus = null;
     const p = [...el.querySelectorAll(".pip")].find(p => p.dataset.g === g && p.dataset.side === side && p.dataset.n === n);
     if (p) { if (sugQuiet) sugQuiet[3] = p; p.focus(); } }
@@ -1354,6 +1391,6 @@ document.addEventListener("click", disarmMand);
 $("mand-add").addEventListener("click", () => { if (S.mand.list.length < 12) { S.mand.list.push({ name: "Break", a: "", b: "" }); S.mand.k ||= "custom"; mandFocus = true; schedChanged(); } });
 $("sdef").addEventListener("click", schedDefault);
 $("swapwk").addEventListener("click", () => { if (S.week2) { [S.weekOff, S.week2] = [S.week2, S.weekOff]; schedChanged(); } });
-prune(); buildYear(); buildPkg(); buildInputs(); renderSchedule(); renderPersonal(); renderTree(); computeSugs(); ptoChanged(); renderSelList();
+prune(); buildYear(); buildPkg(); buildInputs(); buildYearPills(); renderSchedule(); renderPersonal(); renderTree(); computeSugs(); ptoChanged(); renderSelList();
 scnInit();
 
