@@ -22,16 +22,16 @@ from "Divergences" at the foot of this file. Correct a row when the page changes
 | 8 | Summary line | Two or three large figures with their labels and one line under | plain, over | PTO Requests | `.sumline` |
 | 9 | Legend | Key to the calendar marks | - | Calendar toolbar | `.legend`, `.lg` |
 | 10 | Boundary line | The edge of a pane: always drawn, drag to resize | rest (line color), hover and drag (blue) | Between the three columns | `.gutter` |
-| 38 | Pane handle | Collapse a pane and bring it back. A small upright tab on the boundary line at its vertical centre; the chevron points the way the pane will move (v0.5.b, PTO-135) | open, collapsed (chevron reversed); hover = ink | Left and right boundary lines | `.phandle` |
+| 38 | Pane handle | Collapse a pane and bring it back. A small upright tab on the boundary line at its vertical centre; the chevron points the way the pane will move (v0.5.b, PTO-135) | open, collapsed (chevron reversed); hover = ink. While the right pane shows as a drawer its handle rides the drawer's edge and shuts it (v0.5.c) | Left and right boundary lines | `.phandle` |
 
 ## Choosing
 
 | # | Pattern | Use when | States | Where | Class |
 |---|---|---|---|---|---|
 | 37 | Tabs | Switch a whole pane between groups of panels. Added v0.5.a at Lief's direction ("tabs, not pills"); a segmented control changes what one panel lists, tabs change which panels show | selected = ink text and a 2px ink underline; others muted | Left pane: Inputs / PTO Maxxer / Events (>=901px) | `.ltabs` |
-| 11 | Segmented control | One of a few, all visible, the choice changes what the panel lists | selected = ink fill | Employer Holidays packages (real radios); scenario tabs (two lines, renames in place) | `.pkgs`, `.scn` |
-| 12 | Choice pill | One of a set of presets or modes; on the year pills more than one may be on | selected = ink border and text, no fill | Schedule type; Granted / Accrued; pay cycle; year pills in Employer Holidays and PTO Maxxer (v0.5.a) | `.spills button`, `.ypills button` |
-| 13 | Preset pill with confirm | A preset that would overwrite what the user typed | rest, selected, armed (red, reads "Confirm") | Mandated days off: Custom, Teacher, Manufacturer | `.mpills button.swap` |
+| 11 | Segmented control | One of a few, all visible, the choice changes what the panel lists | selected = the selected look (see below) | Employer Holidays packages (real radios); scenario tabs (two lines, renames in place) | `.pkgs`, `.scn` |
+| 12 | Choice pill | One of a set of presets or modes; on the year pills more than one may be on | selected = the selected look (see below); hover = 1px ink outline, no fill | Schedule type; Granted / Accrued; pay cycle; year pills in Employer Holidays and PTO Maxxer (v0.5.a) | `.spills button`, `.ypills button` |
+| 13 | Preset pill with confirm | A preset that would overwrite what the user typed | rest, selected (the selected look), armed (red, reads "Confirm") | Mandated days off: Custom, Teacher, Manufacturer | `.mpills button.swap` |
 | 14 | Cycling pill | One control that steps through three or more states | every state looks set; a year is tinted pink | Reminder: Recurring / year | `.plist .rep` |
 | 15 | Toggle pill | On or off | on = the PTO fill | Reminder: PTO | `.plist .ptoadd` |
 | 16 | Day toggle | A weekday that is on or off | off = crossed out; first day of a rotation = amber outline | Your Schedule week rows | `.week button` |
@@ -41,7 +41,7 @@ from "Divergences" at the foot of this file. Correct a row when the page changes
 
 | # | Pattern | Use when | States | Where | Class |
 |---|---|---|---|---|---|
-| 18 | Button | An action on the plan or the calendar | plain, primary (ink fill), disabled | Copy request, Print (PDF), Close panel | `.btn` |
+| 18 | Button | An action on the plan or the calendar | plain, primary (ink fill), disabled | Copy request, Print (PDF) | `.btn` |
 | 19 | Tool button | A page-level tool in the masthead | rest, hover | Theme toggle, Copy to..., Reset | `.tbtn` |
 | 20 | Confirm click | An action that destroys work. The label swaps to "Confirm" in place and the button keeps its width | rest, armed (red) | Clear all; scenario Reset; Mandated pills. Copy to... arms in ink: it picks a target, it does not destroy | `.swap`, `[data-arm]` |
 | 21 | Action pill | A small reset beside the thing it resets | rest, hover | Your Schedule Reset; reminder Clear | `.sdef`, `.plist .clr` |
@@ -91,6 +91,20 @@ One cell, many marks. Each mark has one meaning and one place (UX invariant 3).
 
 The bottom of the cell is reserved for the break marks. The middle is the payday band.
 
+## The selected look (PTO-136, v0.5.c)
+
+One look for anything chosen from a set, pill or segment: **the tinted fill `--pick`, an ink outline two
+pixels strong, ink text in bold.** Hover is a one-pixel ink outline with no fill. A tab is a place, not a
+choice from a set, and keeps its underline. Two exceptions carry a color with its own meaning: the
+reminder's PTO pill (the PTO fill) and an armed Confirm (red).
+
+## The scale (PTO-136, v0.5.c)
+
+- **Type, 8 sizes:** 10, 11, 12, 13, 15 (body), 18, 24, 30px. The calendar day keeps its own small sizes
+  (8, 8.5, 9, 9.5px) until the accessibility review, PTO-023.
+- **Radii, 4:** 4px controls, fields and cards; 6px (`--r`) panels and boxes; full pill; circle.
+- **Pills, 1 size:** 11px data font, weight 600, 4px above and below.
+
 ## Tokens in use
 
 Colors are all named tokens in `:root`, light and dark: `--ink`, `--muted`, `--line`, `--surface`,
@@ -100,31 +114,22 @@ Three fonts: display (Familjen Grotesk), body (Public Sans), data (IBM Plex Mono
 
 ## Divergences (measured 11/18/2026; input to PTO-134)
 
-Recorded, not fixed. Each is a candidate for the style guide to settle.
+Recorded, not fixed. PTO-136 (v0.5.c) settled the first four of the original list: font sizes, radii,
+pill sizes and the selected look. What is left:
 
-1. **19 fixed font sizes**, plus the fluid page title. By count of rules: 12px (23), 13px (15),
-   11px (13), 10.5px (7), 10px (6), 11.5px (6), 15px (6), 14px (4), 9.5px (3), 12.5px (3), 16px (3),
-   17px (3), 18px (3), 30px (3), 8px (2), 13.5px (2), 24px (2), 8.5px (1), 9px (1). Seven sizes sit
-   within 10px to 13px in half-pixel steps. Four are under 10px, mostly on the calendar day.
-2. **Six corner radii:** 4px (20 rules), 6px as `--r` (9), full pill (7), 3px (7), circle (3), 2px (1).
-   Panels and masthead boxes use 6px; cards and fields use 4px; 3px has no stated role.
-3. **Pills come in three sizes** for the same job: 11px (schedule, pay cycle, Mandated, Reset),
-   10.5px (reminder pills as defined), 12.5px (reminder pills as shown, overridden in the box).
-4. **Selected looks different by control:** a segmented control fills with ink; a choice pill only
-   darkens its border; a toggle pill fills. A choice pill's selected state is its hover state.
-5. **Two entry looks:** yellow with a 2px border for balance figures, white with a 1px border for
+1. **Two entry looks:** yellow with a 2px border for balance figures, white with a 1px border for
    everything else. The rule (yellow = a number that drives the balance) is unwritten until now.
-6. **Three year headings** (row 6) in three sizes and two fonts.
-7. **Small uppercase labels** in four sizes: 11px, 10.5px, 10px and 9.5px; one of them in the holiday blue.
+2. **Three year headings** (row 6) in three sizes and two fonts.
+3. **Small uppercase labels** in three sizes (11px, 10px, and 11px in the holiday blue).
    Letter spacing is .08em in all but the tag (.06em).
-8. **Open/close marks:** a panel has none (Lief, chat 15); the Mandated sub-section and the category
+4. **Open/close marks:** a panel has none (Lief, chat 15); the Mandated sub-section and the category
    tree each have one, drawn differently.
-9. **Three remove marks** at 15px, 16px and 15px, with three hover treatments.
-10. **Button borders:** `.btn` is 1.5px ink; every other control is 1px in the line color.
-11. **The confirm click is written three times** (`.tbtn.swap`, `.btn.swap`, `.mpills button.swap`).
-    Same behavior; one definition would do.
-12. **Two identical chips:** `.src` and `.links .k`.
-13. **One color outside the tokens:** `#FF8A80`, the over-budget figure on the ink box. It appears to exist because
+5. **Three remove marks** with three hover treatments.
+6. **Button borders:** `.btn` is 1.5px ink; every other control is 1px in the line color.
+7. **The confirm click is written three times** (`.tbtn.swap`, `.btn.swap`, `.mpills button.swap`).
+   Same behavior; one definition would do.
+8. **Two identical chips:** `.src` and `.links .k`.
+9. **One color outside the tokens:** `#FF8A80`, the over-budget figure on the ink box. It appears to exist because
     `--warn` is too dark to read on the ink box in the light theme.
-14. **`--warn` carries two meanings** (over budget, and destructive confirm). Already recorded as UX
+10. **`--warn` carries two meanings** (over budget, and destructive confirm). Already recorded as UX
     invariant 3's standing exception, held for PTO-019.

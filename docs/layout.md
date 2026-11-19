@@ -62,7 +62,8 @@
   memory only. **Either pane collapsed puts the calendar in its large format (`body.xp`)**, which is
   what the Expand calendar button used to do for both at once; the button is gone. The month at the top
   of the calendar stays at the top across the change. With the right pane collapsed, a click on a day
-  opens PTO Requests and Day details as the side drawer (Close panel or Escape shuts it). 901-1320px:
+  opens PTO Requests and Day details as the side drawer; its handle rides the drawer's edge and shuts it,
+  as does Escape (v0.5.c; the Close panel button is gone). 901-1320px:
   the right pane sits under the calendar and has no boundary, so only the left collapses. <=900px: no
   boundaries, nothing collapses. Both panes open at load, two months side by side from about 1410px.
   Since v0.4.s: the left pane stops at 324px, where a break card's centre equals one chevron block

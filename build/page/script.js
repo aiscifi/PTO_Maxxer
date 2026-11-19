@@ -1156,20 +1156,21 @@ function paintPanes() {
   if (was !== now) { const sc = [document.querySelector(".main"), document.querySelector(".center")].find(e => getComputedStyle(e).overflowY === "auto");
     const edge = document.querySelector(".toolbar").getBoundingClientRect().bottom;
     if (sc && sc.scrollTop > 4) keep = MONTHS.map((_, k) => $("m" + k)).find(m => m && m.getBoundingClientRect().bottom > edge + 20) || null; }
-  B.toggle("xp", now); if (!rc) closeDrawer();
-  for (const [id, off, side, flip] of [["ph-left", lc, "left", !lc], ["ph-right", rc, "right", rc]]) { const b = $(id);
-    b.setAttribute("aria-expanded", !off); b.setAttribute("aria-label", (off ? "Expand" : "Collapse") + " the " + side + " pane");
+  B.toggle("xp", now); if (!rc) B.remove("drawer");
+  const dr = B.contains("drawer");   // the right pane, collapsed, is showing as a drawer: its handle shuts it
+  for (const [id, off, side, flip] of [["ph-left", lc, "left", !lc], ["ph-right", rc && !dr, "right", rc && !dr]]) { const b = $(id);
+    b.setAttribute("aria-expanded", !off); b.setAttribute("aria-label", (off ? "Expand" : id === "ph-right" && dr ? "Close" : "Collapse") + " the " + side + " pane");
     b.title = (off ? "Show" : "Hide") + " the " + side + " pane"; b.classList.toggle("flip", flip); }
   if (keep) keep.scrollIntoView({ block: "start" });
 }
 for (const [id, cls] of [["ph-left", "lc"], ["ph-right", "rc"]]) { const b = $(id);
-  b.addEventListener("click", () => { document.body.classList.toggle(cls); paintPanes(); });
+  b.addEventListener("click", () => { if (cls === "rc" && document.body.classList.contains("drawer")) return closeDrawer();   // the open drawer is shut, the pane stays collapsed
+    document.body.classList.toggle(cls); paintPanes(); });
   for (const e of ["pointerdown", "dblclick", "keydown"]) b.addEventListener(e, ev => ev.stopPropagation());   // the handle sits in the resize gutter
 }
 WIDE.forEach(m => m.addEventListener("change", paintPanes));
-function openDrawer() { document.body.classList.add("drawer"); }
-function closeDrawer() { document.body.classList.remove("drawer"); }
-$("drawer-close").addEventListener("click", closeDrawer);
+function openDrawer() { if (!document.body.classList.contains("drawer")) { document.body.classList.add("drawer"); paintPanes(); } }
+function closeDrawer() { if (document.body.classList.contains("drawer")) { document.body.classList.remove("drawer"); paintPanes(); } }
 document.addEventListener("keydown", ev => { if (ev.key === "Escape" && document.body.classList.contains("drawer")) closeDrawer(); });
 
 // ---------- adjustable column widths (gutters; in memory only, double-click resets) ----------

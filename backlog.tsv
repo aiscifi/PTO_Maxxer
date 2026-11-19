@@ -1,8 +1,8 @@
 ID	Category	Version	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note
 PTO-106	UX	0.5	Done	backlog	Avoid a scroll inside a scroll in the left pane	Medium	Low-Med	NEW58	Left-pane tabs, year pills, caps removed, 6px scroll bars; approved by Lief, chat 28 (v0.5.a)
 PTO-108	UX	0.5	Done	backlog	A pattern inventory for the page, checked before drawing anything new	Medium	Low	NEW60	docs/patterns.md; approved by Lief, chat 28
-PTO-135	UX	0.5	In progress	backlog	Collapsible left and right panes: a chevron on each boundary line; replaces Expand calendar	Medium	Medium		Built at v0.5.b; awaiting Lief's review
-PTO-136	UX	0.5	Open	backlog	Consistency pass: one type scale, one set of radii, one pill size, one selected look across tabs, pills and segmented controls	Medium	Medium		Lief, chat 28: approved at 0.5, build after PTO-135; the selected-state evaluation is folded in
+PTO-135	UX	0.5	Done	backlog	Collapsible left and right panes: a chevron on each boundary line; replaces Expand calendar	Medium	Medium		Collapsible panes with boundary handles; approved by Lief chat 28 (v0.5.b); drawer shut by the handle from v0.5.c
+PTO-136	UX	0.5	In progress	backlog	Consistency pass: one type scale, one set of radii, one pill size, one selected look across tabs, pills and segmented controls	Medium	Medium		Built at v0.5.c (option C, the scale, radii, one pill size); awaiting Lief's review
 PTO-015	Planner	0.6	Open	backlog	Efficiency display (x ratio + totals)	High	Low	C9	Math already computed.
 PTO-016	Planner	0.6	Open	backlog	Merged multi-holiday breaks	Medium	Medium	C10	Mainly Christmas + New Year
 PTO-006	UX	0.7	Open	backlog	Rework "Days in your selection" presentation	Medium	Low-Med	S3	Chat 2: built but disliked, "for further iteration".
@@ -20,7 +20,7 @@ PTO-020	Planner	0.8	Open	backlog	Time-period selector + 2028 header + period PTO
 PTO-021	Planner	0.8	Open	backlog	Strategy presets (long weekend / week / extended)	Medium	Medium	C7	Re-ranks existing candidates.
 PTO-022	Planner	0.8	Open	backlog	Auto-plan button	Med-High	Medium	C8	Competitor parity; candidates stay the default
 PTO-055	Planner	0.8	Open	backlog	"Reset balance annually" toggle as a cheap carryover primitive	Medium	Low	NEW7	Harvested from ptomaximizer (PTO-051, chat 7) - it is their entire carryover model.
-PTO-082	UX	0.8	Open	backlog	Keeping Expand/Collapse anchored under the pointer	Low-Med	Low	NEW34	Raised by Lief, chat 14: "Is there a good UX strategy to keep the mouse click for Expand/Collapse anchored?" TWO SEPARATE CAUSES, measured. (a) The label swaps between "Expand calendar" and "Collap...
+PTO-082	UX	0.8	Merged	backlog	Keeping Expand/Collapse anchored under the pointer	Low-Med	Low	NEW34	Merged into PTO-135 by Lief, chat 28: the Expand button is gone
 PTO-084	UX	0.8	Open	backlog	Revisit the calendar toolbar as a whole	Medium	Medium	NEW36	Added by Lief, chat 15: "It is good enough, but create a 0.8 action to revisit the toolbar UX." Filed at 0.8 because that is where the header work already sits (PTO-020, time-period selector) and w...
 PTO-092	Planner	0.8	Open	backlog	Left-pane section for entering specific PTO dates	Medium	Medium	NEW44	Added by Lief, chat 17: "Create a new section in the Left Pane that the user can enter their PTO days.
 PTO-113	UX	0.8	Open	backlog	Scenario tabs polish: keep Copy to and Reset? Button format and position; rename affordance	Medium	Low-Med		Lief, v0.3.m review. Three open questions.
