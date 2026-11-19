@@ -1,8 +1,8 @@
 ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note
-PTO-016	Planner	0.6	1	Open	backlog	Merged multi-holiday breaks	Medium	Medium	C10	Mainly Christmas + New Year
-PTO-099	Calendar	0.6	2	Open	backlog	Christmas Eve and New Year Eve label collisions	Low	Low	NEW51	Found by Claude, chat 10 (session 2), while removing the duplicate row Lief reported on December 24. bank_holidays.tsv already carries a Saturday-alternate row on Dec 24 2027 (Christmas Day observe...
-PTO-067	Planner	0.6	3	Open	backlog	Which anchor names a break when a break holds more than one	Medium	Low-Med	NEW19	Raised by Lief, chat 11 (first numbering), explicitly for review rather than build.
-PTO-015	Planner	0.6	4	Open	backlog	Efficiency display (x ratio + totals)	High	Low	C9	Math already computed.
+PTO-067	Planner	0.6	1	Open	backlog	Which anchor names a break when a break holds more than one	Medium	Low-Med	NEW19	Raised by Lief, chat 11 (first numbering), explicitly for review rather than build.
+PTO-015	Planner	0.6	2	Open	backlog	Efficiency display (x ratio + totals)	High	Low	C9	Math already computed.
+PTO-137	Export	0.6	3	Open	backlog	Two text versions of the PTO request: the HR request as today, and an explanatory version for the user	Medium	Low		Lief, chat 29. The explanatory version carries the holidays, full dates, PTO used and so on
+PTO-138	Export	0.6	4	Open	backlog	Preview both text versions in the page, without copy, paste or print	Medium	Low		Lief, chat 29. Download and email are 2.0
 PTO-020	Planner	0.6	5	Open	backlog	Time-period selector + 2028 header + period PTO calculator	High	High	C1	Three parts, one feature.
 PTO-013	Planner	0.6	6	Open	backlog	Year pills follow the window: rolling 12-month periods once the window starts today	Medium	Low	C6	2027 / 2028 pills built under PTO-106 at v0.4.y; this row keeps the rolling-window part, with PTO-020
 PTO-132	Planner	0.6	7	Open	backlog	Start the plan mid-year from a current balance; pre-booked PTO goes with it	High	Medium		Added by Lief, chat 27. Split from PTO-095; pairs with PTO-020.
@@ -11,13 +11,16 @@ PTO-133	Planner	0.6	9	Open	backlog	Accrual cap: a maximum balance where accrual 
 PTO-129	Planner	0.6	10	Open	backlog	Default pay period and PTO accrual by work schedule type (a teacher differs from a weekly schedule)	Medium	Medium		Added by Lief, chat 27.
 PTO-022	Planner	0.6	11	Open	backlog	Auto-plan button	Med-High	Medium	C8	Competitor parity; candidates stay the default
 PTO-021	Planner	0.6	12	Open	backlog	Strategy presets (long weekend / week / extended)	Medium	Medium	C7	Re-ranks existing candidates.
+PTO-016	Planner	0.6		Rejected	backlog	Merged multi-holiday breaks	Medium	Medium	C10	Rejected by Lief, chat 29: the cards are functional as-is and stay independent
+PTO-099	Calendar	0.6		Rejected	backlog	Christmas Eve and New Year Eve label collisions	Low	Low	NEW51	Rejected by Lief, chat 29: both readings are correct as stated; nobody will perceive it year to year
 PTO-122	Calendar	0.7	1	Open	backlog	Event provenance: source link, license and authority tier for every calendar entry	High	High		Added by Lief, chat 20. Umbrella for the 0.7 data effort: re-source every entry independently of calendarr.
 PTO-123	Calendar	0.7	2	Open	backlog	Country-by-country holiday and observance registry	Medium	High		Added by Lief, chat 20. One country at a time, official sources first, marked complete in a registry.
-PTO-017	Calendar	0.7	3	Open	backlog	Category review by Lief	Low now	Low (your time)	C17	Includes the bucket cleanups
-PTO-018	Calendar	0.7	4	Open	backlog	Split oversized novelty leaf; clean advocacy bucket	Low	Medium	S7	Do together with the category review
-PTO-006	UX	0.7	5	Open	backlog	Rework "Days in your selection" presentation	Medium	Low-Med	S3	Chat 2: built but disliked, "for further iteration".
-PTO-090	Calendar	0.7	6	Open	backlog	Review the Federal holiday iconography	Low-Med	Low-Med	NEW42	Added by Lief, chat 16.
-PTO-019	UX	0.7	7	Open	backlog	Open colour questions (Religious dots; green holidays vs break marker)	Low	Low	S8	Deferred in chat 3; you said keep colours as is.
+PTO-139	Calendar	0.7	3	Open	backlog	Event attribute: Company Holiday, Important Holiday or Event; mark a whole category Important at once	High	Medium		Lief, chat 29. For example Religious -> Jewish. PTO-067 reads it; a default set is seeded there
+PTO-017	Calendar	0.7	4	Open	backlog	Category review by Lief	Low now	Low (your time)	C17	Includes the bucket cleanups
+PTO-018	Calendar	0.7	5	Open	backlog	Split oversized novelty leaf; clean advocacy bucket	Low	Medium	S7	Do together with the category review
+PTO-006	UX	0.7	6	Open	backlog	Rework "Days in your selection" presentation	Medium	Low-Med	S3	Chat 2: built but disliked, "for further iteration".
+PTO-090	Calendar	0.7	7	Open	backlog	Review the Federal holiday iconography	Low-Med	Low-Med	NEW42	Added by Lief, chat 16.
+PTO-019	UX	0.7	8	Open	backlog	Open colour questions (Religious dots; green holidays vs break marker)	Low	Low	S8	Deferred in chat 3; you said keep colours as is.
 PTO-113	UX	0.8	1	Open	backlog	Scenario tabs polish: keep Copy to and Reset? Button format and position; rename affordance	Medium	Low-Med		Lief, v0.3.m review. Three open questions.
 PTO-084	UX	0.8	2	Open	backlog	Revisit the calendar toolbar as a whole	Medium	Medium	NEW36	Added by Lief, chat 15: "It is good enough, but create a 0.8 action to revisit the toolbar UX." Filed at 0.8 because that is where the header work already sits (PTO-020, time-period selector) and w...
 PTO-128	UX	0.8	3	Open	backlog	Left pane as a guided flow: how the block loads, its purpose, titles as clickable pills, step numbers	Medium	Medium		Added by Lief, chat 27.
