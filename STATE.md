@@ -13,7 +13,7 @@ Not restated here.**
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
 - Live version: **v0.4.y**, version id `1795098327-6eff`, sha256 `bdebafab...07efadd7` (checked against
-  `list_files` after the publish, chat 28).
+  `list_files` after the publish, chat 28). The next publish label is **v0.4.z**.
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
 - How to publish: `docs/publishing.md`.
