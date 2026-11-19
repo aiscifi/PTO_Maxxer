@@ -40,7 +40,7 @@ divergences are still listed there for PTO-134 (compact style guide, 0.9).
 **0.6 is next, two rows, no order set by Lief:** PTO-015 (efficiency display: the multiplier and
 plan-level totals; its notes say to show the MARGINAL gain, per PTO-104, not a total ratio) and PTO-016
 (merged multi-holiday breaks, mainly Christmas + New Year). Both touch the PTO Maxxer engine: run
-`tools/tests/run` and read `docs/suggester.md` first. Publish labels will be `v0.6.a`, `v0.6.b`, ...
+`tools/tests/run` and read the PTO Maxxer section of `docs/behavior.md` first. Publish labels will be `v0.6.a`, `v0.6.b`, ...
 
 Page test for the left pane: the pane is `#lpane` (not `#left`, which is the masthead's Remaining figure);
 tabs `#ltabs [data-t=inputs|maxxer|events]`; pane handles `#ph-left`, `#ph-right` (`body.lc`, `body.rc`, `body.xp`); year pills `#yp-legal button`, `#yp-sug button`. Headless
