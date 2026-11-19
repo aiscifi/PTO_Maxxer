@@ -108,6 +108,10 @@ thread; `add_repo` has been refused without that line.
 3. `python3 tools/pto install`, and set `user.name Lief`, `user.email lief@pto-maxxer.invalid`.
 4. `python3 tools/pto orient`, then your thread's state file and `docs/working-agreement.md`.
    Read a `decisions/` file only for the row under discussion.
+5. **Before drawing or restyling anything on the page, read `docs/patterns.md`.** A new control, label,
+   list or layout reuses a pattern listed there and follows its "The selected look" and "The scale"
+   sections (sizes, radii, pill size). If none fits, say why in the row's `decisions/` file and add the
+   new pattern to `docs/patterns.md` in the same commit. A mockup follows the same rule as a build.
 If step 1 or 2 is refused, stop and tell Lief; do not fall back to the project docs or to his disk.
 
 **Permissions never wait on Lief; decisions do.** Never ask him for a folder, a permission or a
