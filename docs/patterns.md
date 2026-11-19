@@ -27,9 +27,9 @@ from "Divergences" at the foot of this file. Correct a row when the page changes
 
 | # | Pattern | Use when | States | Where | Class |
 |---|---|---|---|---|---|
-| 37 | Tabs | Switch a whole pane between groups of panels. Added v0.4.y at Lief's direction ("tabs, not pills"); a segmented control changes what one panel lists, tabs change which panels show | selected = ink text and a 2px ink underline; others muted | Left pane: Inputs / PTO Maxxer / Events (>=901px) | `.ltabs` |
+| 37 | Tabs | Switch a whole pane between groups of panels. Added v0.5.a at Lief's direction ("tabs, not pills"); a segmented control changes what one panel lists, tabs change which panels show | selected = ink text and a 2px ink underline; others muted | Left pane: Inputs / PTO Maxxer / Events (>=901px) | `.ltabs` |
 | 11 | Segmented control | One of a few, all visible, the choice changes what the panel lists | selected = ink fill | Employer Holidays packages (real radios); scenario tabs (two lines, renames in place) | `.pkgs`, `.scn` |
-| 12 | Choice pill | One of a set of presets or modes; on the year pills more than one may be on | selected = ink border and text, no fill | Schedule type; Granted / Accrued; pay cycle; year pills in Employer Holidays and PTO Maxxer (v0.4.y) | `.spills button`, `.ypills button` |
+| 12 | Choice pill | One of a set of presets or modes; on the year pills more than one may be on | selected = ink border and text, no fill | Schedule type; Granted / Accrued; pay cycle; year pills in Employer Holidays and PTO Maxxer (v0.5.a) | `.spills button`, `.ypills button` |
 | 13 | Preset pill with confirm | A preset that would overwrite what the user typed | rest, selected, armed (red, reads "Confirm") | Mandated days off: Custom, Teacher, Manufacturer | `.mpills button.swap` |
 | 14 | Cycling pill | One control that steps through three or more states | every state looks set; a year is tinted pink | Reminder: Recurring / year | `.plist .rep` |
 | 15 | Toggle pill | On or off | on = the PTO fill | Reminder: PTO | `.plist .ptoadd` |

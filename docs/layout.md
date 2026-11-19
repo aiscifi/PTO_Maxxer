@@ -41,7 +41,7 @@
   calendar → Days in your selection. All are `<details class="panel">` + `<summary>`.
   **The swap is not only a preference:** PTO-010(a) made a reminder an *anchor* for suggestions, so
   Personal Reminders is an input to PTO Maxxer and was sitting downstream of its own consumer.
-- **Left pane tabs (PTO-106, v0.4.y), screens >=901px:** Inputs (Your Schedule, PTO Inputs, Employer
+- **Left pane tabs (PTO-106, v0.5.a), screens >=901px:** Inputs (Your Schedule, PTO Inputs, Employer
   Holidays, Personal Reminders) / PTO Maxxer / Events (Show on calendar, Days in your selection). One
   group shows at a time; the strip is sticky at the top of the pane; each tab keeps its own scroll
   position; a group's main panel opens the first time its tab is shown. In memory only. No list in the
