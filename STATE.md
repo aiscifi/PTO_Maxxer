@@ -3,7 +3,7 @@
 One page, maintained by Claude at the close of each main-thread session. Procedure and the two-thread
 rules are in `README.md`; style is in `docs/working-agreement.md`. Rows, statuses and the current
 version are not restated here: run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/18/2026 (chat 28 open; v0.4.x live; 0.5 is current: PTO-106 ruled, PTO-135 new, neither built).
+Last updated: 11/19/2026 (chat 28 open; v0.4.y live; PTO-106 built and awaiting review; PTO-135 and PTO-136 not built).
 
 **The 0.7 event data thread (PTO-122, PTO-123) runs in parallel: `docs/data-sources/EVENT-DATA-STATE.md`.
 Not restated here.**
@@ -12,8 +12,8 @@ Not restated here.**
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.4.x**, version id `1795017449-9d89`, sha256 `8e4cf558...613829e7` (checked against
-  the artifact in chat 27). The next publish label is **v0.4.y**.
+- Live version: **v0.4.y**, version id `1795098327-6eff`, sha256 `bdebafab...07efadd7` (checked against
+  `list_files` after the publish, chat 28).
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
 - How to publish: `docs/publishing.md`.
@@ -24,16 +24,22 @@ Not restated here.**
 per-year ledgers, pay cycles, paydays on the calendar, the ahead-of-accrual flags. Its rulings are in
 `decisions/PTO-095.md`. PTO-130 (Mandated days off opens on Custom with a blank row) is Done too.
 
-**0.5 is current, two open rows** (chat 28). PTO-108 (pattern inventory, `docs/patterns.md`) is Done.
-PTO-106 (scroll inside a scroll, PTO-124 merged in): Lief ruled after three mockups. The left pane gets a
-toggle, Inputs / PTO Maxxer / Events; with the year toggles of PTO-013 that removes the inner scrolls;
-where a list is still too long, the column is the one scroller. Options B and C are not taken.
-PTO-135 (new): collapsible left and right panes, a chevron on each boundary line, replacing Expand
-calendar. **Neither is built. Both wait on his word;** the open questions are in their decisions files.
-Measured for PTO-106 at a 900px column, caps off: Inputs group 2.0 screens (1.4 with one year of
-holidays), PTO Maxxer 3.4 (1.8 with one year), Events 10.5.
+**0.5 is current** (chat 28). Live is **v0.4.y**.
+- PTO-106 (scroll inside a scroll): **built at v0.4.y, In progress until Lief reviews it.** Left-pane tabs
+  (Inputs / PTO Maxxer / Events), year pills on Employer Holidays and PTO Maxxer, the three caps removed
+  above 900px, 6px scroll bars that show on the side panes only under the pointer. Claude's choices are
+  listed in `decisions/PTO-106.md`; expect a round on them.
+- PTO-135 (collapsible panes replacing Expand calendar): ruled, **not built, no word to build yet**. Both
+  panes open by default with two months; either or both closed gives the large-cell calendar.
+- PTO-136 (new; consistency pass on type sizes, radii, pill sizes, selected looks): filed at 0.5 on
+  Claude's recommendation; Lief asked 0.5 or 0.8 and has not answered. Not built.
+- PTO-108 is Done (`docs/patterns.md`).
+Page test for the left pane: the pane is `#lpane` (not `#left`, which is the masthead's Remaining figure);
+tabs `#ltabs [data-t=inputs|maxxer|events]`; year pills `#yp-legal button`, `#yp-sug button`. Headless
+Chrome hides scroll bars unless launched with `ignore_default_args=["--hide-scrollbars"]`.
 
-Moved by Lief in chat 28: PTO-013 (year toggle) to 0.8 as a co-requisite of PTO-020; PTO-014 (density
+Moved by Lief in chat 28: PTO-013 to 0.8 as a co-requisite of PTO-020 (its 2027 / 2028 pills were then built
+under PTO-106; the row keeps the rolling-window part); PTO-014 (density
 shading) to 0.8. New: PTO-134 (compact style guide, 0.9), which starts from the divergences in
 `docs/patterns.md`.
 
