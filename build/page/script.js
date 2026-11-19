@@ -962,7 +962,7 @@ function segments() {
   return out;
 }
 const runShort = r => r[0] === r[1] ? short(r[0]) : `${short(r[0])} – ${short(r[1])}`;
-// PTO-004: a break is named after the observance it is anchored to, with a month fallback. Renaming is offered, never forced.
+// PTO-004, PTO-067: a break is named after the Employer Holidays and Important days it holds, with a month fallback. Renaming is offered, never forced.
 // A break's title is settled the first time the break is seen and then frozen, so adding a personal
 // reminder later never rewrites a title already on screen. A break that grows or shrinks keeps its
 // title (matched by any shared PTO day); a break that is removed loses it, and a fresh one re-derives.
@@ -974,10 +974,19 @@ let curBreak = null;                                        // the break to outl
 const DROP_TAIL = new Set(["Thanksgiving Day", "Christmas Day", "New Year's Day", "Easter Sunday", "Halloween Day"]);
 const occName = n => DROP_TAIL.has(n) ? n.replace(/\s+\w+$/, "") : n;
 const holShort = n => /Martin Luther King/.test(n) ? "MLK" : occName(n.replace(/^Birthday of /, ""));
-function anchorOf(x) {
-  for (let k = x.a; k <= x.b; k++) { const h = bankAt(k); if (h) return holShort(BANK_BY_ID[h.of].name); }
-  for (let k = x.a; k <= x.b; k++) { const e = at(k).find(e => e.path === "common/Popular days"); if (e) return occName(e.n); }   // Popular days only: moon phases and novelty days are not anchors
-  return null;
+// PTO-067 (Lief, chat 29): a break is named for every Employer Holiday and every Important day it holds, in date
+// order, each once. Popular days no longer name a break. The Important set is a table (important.tsv) until
+// PTO-139 makes it an attribute the user sets.
+const IMP_N = new Set(META.important.names), IMP_L = new Set(META.important.leaves);
+const isImportant = e => !e.bank && !e.pers && (IMP_N.has(e.n) || IMP_L.has(e.path));
+const impName = n => occName(n.replace(/\s*\(.*\)\s*$/, "").replace(/\s+begins$/, ""));   // "Hanukkah begins (first candle at sundown 12/24)" -> "Hanukkah"
+function anchorsOf(x) {
+  const out = [], add = n => { if (!out.includes(n)) out.push(n); };
+  for (let k = x.a; k <= x.b; k++) {
+    const h = bankAt(k); if (h) add(holShort(BANK_BY_ID[h.of].name));
+    for (const e of at(k)) if (isImportant(e)) add(impName(e.n));
+  }
+  return out;
 }
 // PTO-062: a personal reminder on one of the break's own PTO days names the break, ahead of any observance.
 function persNameIn(x) {
@@ -985,7 +994,7 @@ function persNameIn(x) {
   return null;
 }
 // "weekend" and "week" are both retired: days off vary by schedule, so every span is a break.
-const obsTitle = x => { const a = anchorOf(x); return `${a || MNAMES[dateOf(x.a).getMonth()]} Break`; };
+const obsTitle = x => { const a = anchorsOf(x); return `${a.length ? a.join(" + ") : MNAMES[dateOf(x.a).getMonth()]} Break`; };
 // A break only takes its name from a personal reminder at the moment it first appears.
 const newTitle = x => { const pn = persNameIn(x); return pn ? { name: pn, pers: true } : { name: obsTitle(x), pers: false }; };
 function syncTitles(bl) {

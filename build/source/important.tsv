@@ -1,0 +1,8 @@
+# PTO-067: the days that name a break beside the Employer Holidays (Lief, chat 29). A break's title lists every
+# Employer Holiday and every Important day it holds, in date order; a break that holds none shows its month.
+# kind: name (one event, by its exact name) or leaf (every event in one category leaf, by its path).
+# This is the default set and a test case: Easter, and the Jewish holidays. PTO-139 (0.7) makes Important an
+# attribute of the event data and lets the user set it, a whole category at once.
+kind	value
+name	Easter Sunday
+leaf	relig/Jewish

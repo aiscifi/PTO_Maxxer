@@ -1,5 +1,5 @@
 ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note
-PTO-067	Planner	0.6	1	Open	backlog	Which anchor names a break when a break holds more than one	Medium	Low-Med	NEW19	Raised by Lief, chat 11 (first numbering), explicitly for review rather than build.
+PTO-067	Planner	0.6	1	Done	backlog	Which anchor names a break when a break holds more than one	Medium	Low-Med	NEW19	Employer and Important holidays name a break, all of them; else the month (v0.6.a). Lief, chat 29
 PTO-015	Planner	0.6	2	Open	backlog	Efficiency display (x ratio + totals)	High	Low	C9	Math already computed.
 PTO-137	Export	0.6	3	Open	backlog	Two text versions of the PTO request: the HR request as today, and an explanatory version for the user	Medium	Low		Lief, chat 29. The explanatory version carries the holidays, full dates, PTO used and so on
 PTO-138	Export	0.6	4	Open	backlog	Preview both text versions in the page, without copy, paste or print	Medium	Low		Lief, chat 29. Download and email are 2.0

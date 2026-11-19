@@ -67,6 +67,8 @@ meta = {
     'links': [{'key': l['key'], 'label': l['label'], 'url': l['url'], 'kind': l['kind']} for l in tsv('links.tsv')],
     'icons': [{'match': i['match'], 'text': i['text'], 'icon': i['icon']} for i in tsv('icons.tsv')],
     'mandated': [{'set': m['set'], 'name': m['name'], 'a': m['from'], 'b': m['to']} for m in tsv('mandated.tsv')],
+    'important': {'names': [r['value'] for r in tsv('important.tsv') if r['kind'] == 'name'],
+                  'leaves': [r['value'] for r in tsv('important.tsv') if r['kind'] == 'leaf']},
 }
 for b in meta['bank']:
     b['of'] = next((r['observed_of'] for r in BANK if r['id'] == b['id']), '') or b['id']
