@@ -45,7 +45,7 @@
   `min-width: 4.5ch`, `padding: 2px 8px`, 15px mono, tabular figures — 41px for one or two digits,
   45px for `-12` or `100`, 87px for the pair at the default 320px column. **Always visible.** These
   report the **balance**, so they cannot shift the list, which is the distinction PTO-089 drew.
-- **Year pills (PTO-106, v0.4.y).** Employer Holidays and PTO Maxxer each carry one pill per year of
+- **Year pills (PTO-106, v0.5.a).** Employer Holidays and PTO Maxxer each carry one pill per year of
   the window, directly under the title, in equal columns. A list shows the years whose pills are on;
   it opens on the first year; more than one may be on; the last one on cannot be switched off. The two
   panels filter independently. It is a view only: a holiday's tick and a taken break are kept while

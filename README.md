@@ -123,6 +123,7 @@ Commit each finished piece as it lands; pull before and push after, as above.
 **Publish** (main thread). `cd build && bash build.sh` writes `build/pto-planner.html` (untracked; remove it and
 `git checkout build/work` afterwards). Verify, publish to the artifact per `docs/publishing.md`, commit,
 then `pto tag <label> --artifact <id>`, which writes the ledger line and commits it. Push.
+The label carries the backlog version being worked: work on 0.5 rows publishes as `v0.5.a`, `v0.5.b`, ... (Lief, chat 28).
 "Build" and "implement" from Lief mean all of that. List the assumptions made with each publish.
 
 **Close.** Everything committed, `pto check` passes, the thread's state file updated, working tree clean,
