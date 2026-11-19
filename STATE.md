@@ -3,7 +3,7 @@
 One page, maintained by Claude at the close of each main-thread session. Procedure and the two-thread
 rules are in `README.md`; style is in `docs/working-agreement.md`. Rows, statuses and the current
 version are not restated here: run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/19/2026 (chat 28 open; v0.5.b live; PTO-135 built and awaiting review; PTO-136 awaiting Lief's pick of a selected look).
+Last updated: 11/19/2026 (chat 28 open; v0.5.c live; PTO-136 built and awaiting review; it is the last open 0.5 row).
 
 **The 0.7 event data thread (PTO-122, PTO-123) runs in parallel: `docs/data-sources/EVENT-DATA-STATE.md`.
 Not restated here.**
@@ -12,8 +12,8 @@ Not restated here.**
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.5.b**, version id `1795100469-5f68`, sha256 `aa122cec...c9dddf05` (checked against
-  `list_files` after the publish, chat 28). The next publish label is **v0.5.c**. Labels carry the backlog
+- Live version: **v0.5.c**, version id `1795106112-1ab4`, sha256 `e48f9acf...68a7fc06` (checked against
+  `list_files` after the publish, chat 28). The next publish label is **v0.5.d**. Labels carry the backlog
   version being worked (Lief, chat 28); v0.4.y and v0.5.a are the same page.
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
@@ -25,14 +25,14 @@ Not restated here.**
 per-year ledgers, pay cycles, paydays on the calendar, the ahead-of-accrual flags. Its rulings are in
 `decisions/PTO-095.md`. PTO-130 (Mandated days off opens on Custom with a blank row) is Done too.
 
-**0.5 is current** (chat 28). Live is **v0.5.b**.
-- PTO-106 is Done (left-pane tabs, year pills, caps removed, 6px scroll bars; approved at v0.5.a).
-- PTO-135 (collapsible panes; Expand calendar removed): **built at v0.5.b, In progress until Lief reviews
-  it.** Claude's choices are in `decisions/PTO-135.md`. PTO-082 has no subject left; closing it is his call.
-- PTO-136 (consistency pass: type scale, radii, pill size, and one selected look across tabs, pills and
-  segmented controls): approved at 0.5, to be built after PTO-135. Lief wants a selected pill FILLED.
-  Claude showed selected-state variants and a proposed scale in chat 28; **build on his pick.**
-- PTO-108 is Done (`docs/patterns.md`).
+**0.5 is current** (chat 28). Live is **v0.5.c**. One row is open at 0.5: PTO-136.
+- PTO-136 (consistency pass): **built at v0.5.c, In progress until Lief reviews it.** Option C selected
+  look (token `--pick`), 8 type sizes (body is 15px now), 4 radii, one pill size. The rules are written
+  into `docs/patterns.md` ("The selected look", "The scale"); any new control follows them. Ten
+  divergences remain there for PTO-134.
+- Done in chat 28: PTO-108 (`docs/patterns.md`), PTO-106 (left-pane tabs, year pills, caps removed, 6px
+  scroll bars), PTO-135 (collapsible panes; Expand calendar and Close panel both gone; the right handle
+  shuts the drawer). PTO-082 is merged into PTO-135.
 Page test for the left pane: the pane is `#lpane` (not `#left`, which is the masthead's Remaining figure);
 tabs `#ltabs [data-t=inputs|maxxer|events]`; pane handles `#ph-left`, `#ph-right` (`body.lc`, `body.rc`, `body.xp`); year pills `#yp-legal button`, `#yp-sug button`. Headless
 Chrome hides scroll bars unless launched with `ignore_default_args=["--hide-scrollbars"]`.
