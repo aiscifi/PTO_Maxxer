@@ -3,36 +3,36 @@ PTO-106	UX	0.5	Done	backlog	Avoid a scroll inside a scroll in the left pane	Medi
 PTO-108	UX	0.5	Done	backlog	A pattern inventory for the page, checked before drawing anything new	Medium	Low	NEW60	docs/patterns.md; approved by Lief, chat 28
 PTO-135	UX	0.5	Done	backlog	Collapsible left and right panes: a chevron on each boundary line; replaces Expand calendar	Medium	Medium		Collapsible panes with boundary handles; approved by Lief chat 28 (v0.5.b); drawer shut by the handle from v0.5.c
 PTO-136	UX	0.5	Done	backlog	Consistency pass: one type scale, one set of radii, one pill size, one selected look across tabs, pills and segmented controls	Medium	Medium		One selected look (option C), 8 type sizes, 4 radii, one pill size; approved by Lief chat 28 (v0.5.c), open to iteration in 0.8
+PTO-013	Planner	0.6	Open	backlog	Year pills follow the window: rolling 12-month periods once the window starts today	Medium	Low	C6	2027 / 2028 pills built under PTO-106 at v0.4.y; this row keeps the rolling-window part, with PTO-020
 PTO-015	Planner	0.6	Open	backlog	Efficiency display (x ratio + totals)	High	Low	C9	Math already computed.
 PTO-016	Planner	0.6	Open	backlog	Merged multi-holiday breaks	Medium	Medium	C10	Mainly Christmas + New Year
+PTO-020	Planner	0.6	Open	backlog	Time-period selector + 2028 header + period PTO calculator	High	High	C1	Three parts, one feature.
+PTO-021	Planner	0.6	Open	backlog	Strategy presets (long weekend / week / extended)	Medium	Medium	C7	Re-ranks existing candidates.
+PTO-022	Planner	0.6	Open	backlog	Auto-plan button	Med-High	Medium	C8	Competitor parity; candidates stay the default
+PTO-067	Planner	0.6	Open	backlog	Which anchor names a break when a break holds more than one	Medium	Low-Med	NEW19	Raised by Lief, chat 11 (first numbering), explicitly for review rather than build.
+PTO-092	Planner	0.6	Open	backlog	Left-pane section for entering specific PTO dates	Medium	Medium	NEW44	Added by Lief, chat 17: "Create a new section in the Left Pane that the user can enter their PTO days.
+PTO-099	Calendar	0.6	Open	backlog	Christmas Eve and New Year Eve label collisions	Low	Low	NEW51	Found by Claude, chat 10 (session 2), while removing the duplicate row Lief reported on December 24. bank_holidays.tsv already carries a Saturday-alternate row on Dec 24 2027 (Christmas Day observe...
+PTO-129	Planner	0.6	Open	backlog	Default pay period and PTO accrual by work schedule type (a teacher differs from a weekly schedule)	Medium	Medium		Added by Lief, chat 27.
+PTO-132	Planner	0.6	Open	backlog	Start the plan mid-year from a current balance; pre-booked PTO goes with it	High	Medium		Added by Lief, chat 27. Split from PTO-095; pairs with PTO-020.
+PTO-133	Planner	0.6	Open	backlog	Accrual cap: a maximum balance where accrual stops; how to show and integrate it	Medium	Medium		Added by Lief, chat 27. Split from PTO-095.
 PTO-006	UX	0.7	Open	backlog	Rework "Days in your selection" presentation	Medium	Low-Med	S3	Chat 2: built but disliked, "for further iteration".
 PTO-017	Calendar	0.7	Open	backlog	Category review by Lief	Low now	Low (your time)	C17	Includes the bucket cleanups
 PTO-018	Calendar	0.7	Open	backlog	Split oversized novelty leaf; clean advocacy bucket	Low	Medium	S7	Do together with the category review
 PTO-019	UX	0.7	Open	backlog	Open colour questions (Religious dots; green holidays vs break marker)	Low	Low	S8	Deferred in chat 3; you said keep colours as is.
-PTO-067	Planner	0.7	Open	backlog	Which anchor names a break when a break holds more than one	Medium	Low-Med	NEW19	Raised by Lief, chat 11 (first numbering), explicitly for review rather than build.
 PTO-090	Calendar	0.7	Open	backlog	Review the Federal holiday iconography	Low-Med	Low-Med	NEW42	Added by Lief, chat 16.
-PTO-099	Calendar	0.7	Open	backlog	Christmas Eve and New Year Eve label collisions	Low	Low	NEW51	Found by Claude, chat 10 (session 2), while removing the duplicate row Lief reported on December 24. bank_holidays.tsv already carries a Saturday-alternate row on Dec 24 2027 (Christmas Day observe...
 PTO-122	Calendar	0.7	Open	backlog	Event provenance: source link, license and authority tier for every calendar entry	High	High		Added by Lief, chat 20. Umbrella for the 0.7 data effort: re-source every entry independently of calendarr.
 PTO-123	Calendar	0.7	Open	backlog	Country-by-country holiday and observance registry	Medium	High		Added by Lief, chat 20. One country at a time, official sources first, marked complete in a registry.
-PTO-013	Planner	0.8	Open	backlog	Year pills follow the window: rolling 12-month periods once the window starts today	Medium	Low	C6	2027 / 2028 pills built under PTO-106 at v0.4.y; this row keeps the rolling-window part, with PTO-020
 PTO-014	Calendar	0.8	Open	backlog	Density / heat shading in browse mode	Low	Medium	S6	Proposed chat 2, deferred
-PTO-020	Planner	0.8	Open	backlog	Time-period selector + 2028 header + period PTO calculator	High	High	C1	Three parts, one feature.
-PTO-021	Planner	0.8	Open	backlog	Strategy presets (long weekend / week / extended)	Medium	Medium	C7	Re-ranks existing candidates.
-PTO-022	Planner	0.8	Open	backlog	Auto-plan button	Med-High	Medium	C8	Competitor parity; candidates stay the default
-PTO-055	Planner	0.8	Open	backlog	"Reset balance annually" toggle as a cheap carryover primitive	Medium	Low	NEW7	Harvested from ptomaximizer (PTO-051, chat 7) - it is their entire carryover model.
+PTO-055	Planner	0.8	Merged	backlog	"Reset balance annually" toggle as a cheap carryover primitive	Medium	Low	NEW7	Merged into PTO-095 by Lief, chat 29: carryover is always open, 0 by default
 PTO-082	UX	0.8	Merged	backlog	Keeping Expand/Collapse anchored under the pointer	Low-Med	Low	NEW34	Merged into PTO-135 by Lief, chat 28: the Expand button is gone
 PTO-084	UX	0.8	Open	backlog	Revisit the calendar toolbar as a whole	Medium	Medium	NEW36	Added by Lief, chat 15: "It is good enough, but create a 0.8 action to revisit the toolbar UX." Filed at 0.8 because that is where the header work already sits (PTO-020, time-period selector) and w...
-PTO-092	Planner	0.8	Open	backlog	Left-pane section for entering specific PTO dates	Medium	Medium	NEW44	Added by Lief, chat 17: "Create a new section in the Left Pane that the user can enter their PTO days.
 PTO-113	UX	0.8	Open	backlog	Scenario tabs polish: keep Copy to and Reset? Button format and position; rename affordance	Medium	Low-Med		Lief, v0.3.m review. Three open questions.
 PTO-114	UX	0.8	Open	backlog	Polish the page on all mobile screens	High	High		Lief used v0.3.m on an iPhone: much work to do. No list of defects yet.
-PTO-121	UX	0.8	Open	backlog	Consider a single-month calendar display instead of two months side by side				Lief, chat 16
+PTO-121	UX	0.8	Merged	backlog	Consider a single-month calendar display instead of two months side by side				Merged into PTO-114 by Lief, chat 29: considered there as the phone layout
 PTO-124	UX	0.8	Merged	backlog	Review dropping the PTO Maxxer list's cap and inner scroll	Medium	Low		Merged into PTO-106 by Lief, chat 28
 PTO-125	UX	0.8	Open	backlog	Mark the year break in the calendar view so a fast scroll does not pass it unnoticed	Medium	Low		Lief, chat 26: 'a scroll pause or some other kind of artifact'; he scrolled quickly and found himself in 2028 inadvertently. 0.7 or 0.8
 PTO-128	UX	0.8	Open	backlog	Left pane as a guided flow: how the block loads, its purpose, titles as clickable pills, step numbers	Medium	Medium		Added by Lief, chat 27.
-PTO-129	Planner	0.8	Open	backlog	Default pay period and PTO accrual by work schedule type (a teacher differs from a weekly schedule)	Medium	Medium		Added by Lief, chat 27.
 PTO-131	UX	0.8	Open	backlog	Join the stripe under calendar days across connected days off so a break reads as one run	Medium	Low		Added by Lief, chat 27.
-PTO-132	Planner	0.8	Open	backlog	Start the plan mid-year from a current balance; pre-booked PTO goes with it	High	Medium		Added by Lief, chat 27. Split from PTO-095; pairs with PTO-020.
-PTO-133	Planner	0.8	Open	backlog	Accrual cap: a maximum balance where accrual stops; how to show and integrate it	Medium	Medium		Added by Lief, chat 27. Split from PTO-095.
 PTO-023	UX	0.9	Open	backlog	Full accessibility review	High	Medium	UX5	WCAG 2.1 AA pass over the whole page.
 PTO-025	Release	0.9	Open	backlog	Privacy policy + contact and other footer sections	High (for public release)	Low-Med	R13	All at the bottom of the page.
 PTO-052	Release	0.9	Open	backlog	Rename the tool to ptomaxxer or ptomaxxing (TBD on domain availability)	Medium	Low	NEW4	Added by Lief, chat 6.
