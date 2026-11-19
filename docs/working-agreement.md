@@ -24,7 +24,8 @@ The chat-13 originals are in `docs/history/`.
 - US spelling, US date format, imperial units. Never blend units or date forms.
 - Batch mechanical changes and report one line each; present a rendered result for a judgment call.
 - When an instruction has more than one reading, state the reading taken in one line before building.
-- A new visual element: reuse a row of `docs/patterns.md` or say why none fits. Two or three variants in one image. Screenshot every visual change before
+- A new visual element, mockup or build: start from `docs/patterns.md`. Reuse a pattern there and keep to its selected look and its
+  scale (8 type sizes, 4 radii, one pill size); if none fits, say why and add the pattern in the same commit. Two or three variants in one image. Screenshot every visual change before
   presenting it, in dark theme too, and check it against `docs/ux-invariants.md`.
 - Measure before agreeing or disagreeing with a reported defect, and read the record before the code.
 - Do the simple thing to the file in front of you, and write less into the record.

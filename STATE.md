@@ -3,7 +3,7 @@
 One page, maintained by Claude at the close of each main-thread session. Procedure and the two-thread
 rules are in `README.md`; style is in `docs/working-agreement.md`. Rows, statuses and the current
 version are not restated here: run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/19/2026 (chat 28 open; v0.5.c live; PTO-136 built and awaiting review; it is the last open 0.5 row).
+Last updated: 11/19/2026 (chat 28 closed; 0.5 closed by Lief; v0.5.c live; 0.6 is next).
 
 **The 0.7 event data thread (PTO-122, PTO-123) runs in parallel: `docs/data-sources/EVENT-DATA-STATE.md`.
 Not restated here.**
@@ -13,7 +13,7 @@ Not restated here.**
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
 - Live version: **v0.5.c**, version id `1795106112-1ab4`, sha256 `e48f9acf...68a7fc06` (checked against
-  `list_files` after the publish, chat 28). The next publish label is **v0.5.d**. Labels carry the backlog
+  `list_files` after the publish, chat 28). The next publish label is **v0.6.a** (labels carry the backlog version being worked). Labels carry the backlog
   version being worked (Lief, chat 28); v0.4.y and v0.5.a are the same page.
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
@@ -25,14 +25,23 @@ Not restated here.**
 per-year ledgers, pay cycles, paydays on the calendar, the ahead-of-accrual flags. Its rulings are in
 `decisions/PTO-095.md`. PTO-130 (Mandated days off opens on Custom with a blank row) is Done too.
 
-**0.5 is current** (chat 28). Live is **v0.5.c**. One row is open at 0.5: PTO-136.
-- PTO-136 (consistency pass): **built at v0.5.c, In progress until Lief reviews it.** Option C selected
-  look (token `--pick`), 8 type sizes (body is 15px now), 4 radii, one pill size. The rules are written
-  into `docs/patterns.md` ("The selected look", "The scale"); any new control follows them. Ten
-  divergences remain there for PTO-134.
-- Done in chat 28: PTO-108 (`docs/patterns.md`), PTO-106 (left-pane tabs, year pills, caps removed, 6px
-  scroll bars), PTO-135 (collapsible panes; Expand calendar and Close panel both gone; the right handle
-  shuts the drawer). PTO-082 is merged into PTO-135.
+**0.5 is closed** (Lief, chat 28: "All approved subject to iteration in v0.8"). Live is **v0.5.c**.
+Done in chat 28: PTO-108 (`docs/patterns.md`, the pattern inventory), PTO-106 (left-pane tabs Inputs /
+PTO Maxxer / Events, year pills on Employer Holidays and PTO Maxxer, inner caps removed, 6px scroll
+bars), PTO-135 (collapsible panes with a chevron handle on each boundary; Expand calendar and Close
+panel are gone; the right handle shuts the drawer), PTO-136 (option C selected look with token `--pick`,
+8 type sizes with body at 15px, 4 radii, one pill size). PTO-082 and PTO-124 are merged away.
+All four are open to another round in 0.8, with the pane and header rework (PTO-113, PTO-128).
+
+**Any new visual work starts from `docs/patterns.md`** (README "Session procedure" step 5): reuse a
+pattern, keep to "The selected look" and "The scale", add a new pattern in the same commit. Ten
+divergences are still listed there for PTO-134 (compact style guide, 0.9).
+
+**0.6 is next, two rows, no order set by Lief:** PTO-015 (efficiency display: the multiplier and
+plan-level totals; its notes say to show the MARGINAL gain, per PTO-104, not a total ratio) and PTO-016
+(merged multi-holiday breaks, mainly Christmas + New Year). Both touch the PTO Maxxer engine: run
+`tools/tests/run` and read `docs/suggester.md` first. Publish labels will be `v0.6.a`, `v0.6.b`, ...
+
 Page test for the left pane: the pane is `#lpane` (not `#left`, which is the masthead's Remaining figure);
 tabs `#ltabs [data-t=inputs|maxxer|events]`; pane handles `#ph-left`, `#ph-right` (`body.lc`, `body.rc`, `body.xp`); year pills `#yp-legal button`, `#yp-sug button`. Headless
 Chrome hides scroll bars unless launched with `ignore_default_args=["--hide-scrollbars"]`.
