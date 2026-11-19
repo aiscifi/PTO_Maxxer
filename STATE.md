@@ -3,7 +3,7 @@
 One page, maintained by Claude at the close of each main-thread session. Procedure and the two-thread
 rules are in `README.md`; style is in `docs/working-agreement.md`. Rows, statuses and the current
 version are not restated here: run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/19/2026 (chat 29: 0.6 reprioritized by Lief, 12 rows, order set; v0.5.c live; nothing built yet).
+Last updated: 11/19/2026 (chat 29: 0.6 reprioritized by Lief, 12 rows; 0.6, 0.7, 0.8 orders approved; 0.5 rows on the closed tab; v0.5.c live; nothing built yet).
 
 **The 0.7 event data thread (PTO-122, PTO-123) runs in parallel: `docs/data-sources/EVENT-DATA-STATE.md`.
 Not restated here.**
@@ -52,7 +52,8 @@ divergences are still listed there for PTO-134 (compact style guide, 0.9).
 Items 1 to 3 touch the PTO Maxxer engine: run `tools/tests/run` and read the PTO Maxxer section of
 `docs/behavior.md` first. Publish labels will be `v0.6.a`, `v0.6.b`, ...
 
-Proposed, not ruled, order for later versions. 0.7: the ingest, PTO-017 + PTO-018, PTO-006, PTO-090,
+Order for later versions, approved by Lief (chat 29). The order of work is the Order column of
+`backlog.tsv` (`pto set PTO-NNN order=N`), shown by `pto orient` and the workbook. 0.7: the ingest, PTO-017 + PTO-018, PTO-006, PTO-090,
 PTO-019. 0.8: PTO-113, PTO-084, PTO-128, PTO-125, PTO-131, PTO-014, PTO-114 (mobile, last; holds PTO-121).
 PTO-055 is merged into PTO-095.
 
