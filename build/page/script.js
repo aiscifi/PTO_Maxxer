@@ -677,7 +677,7 @@ $("year").addEventListener("click", ev => {
   curBreak = isOff(i) && segments().some(x => x.a === ra) ? ra : null;
   if (isWork(i) || PTO.has(i)) { ptoChanged(); $("blocks").querySelector(".brk.cur")?.scrollIntoView({ block: "nearest" }); }
   else { refreshYear(); renderDetail(); renderBlocks(); }
-  if (document.body.classList.contains("xp")) openDrawer();
+  if (document.body.classList.contains("rc")) openDrawer();
 });
 
 // ---------- detail ----------
@@ -1142,16 +1142,33 @@ $("results").addEventListener("click", ev => { const b = ev.target.closest("butt
 document.addEventListener("click", ev => { if (!ev.target.closest(".search")) $("results").hidden = true; });
 $("q").addEventListener("keydown", ev => { if (ev.key === "Escape") $("results").hidden = true; });
 
-// ---------- expand calendar: hides both side columns; Your PTO and Day details open as a drawer ----------
-const XP_LABEL = { false: ["expand", "Expand calendar"], true: ["collapse", "Collapse calendar"] };
-function setExpanded(on) {
-  document.body.classList.toggle("xp", on); if (!on) closeDrawer();
-  const b = $("expand"), [ic, tx] = XP_LABEL[on]; b.setAttribute("aria-pressed", on);
-  b.querySelector("use").setAttribute("href", "#i-" + ic); b.querySelector("span").textContent = tx;
+// ---------- PTO-135: collapsible panes; the large-format calendar; the drawer ----------
+// Each boundary line carries a chevron handle. body.lc / body.rc say which pane is collapsed, in memory
+// only. The large format (body.xp) is on whenever a collapsed pane is actually out of the way: the
+// left one from 901px, the right one from 1321px, where it is a column of its own (below that it sits
+// under the calendar and has no boundary). The month at the top of the calendar stays at the top
+// across the change. With the right pane collapsed, a click on a day opens it as a drawer.
+const WIDE = [matchMedia("(min-width: 901px)"), matchMedia("(min-width: 1321px)")];
+function paintPanes() {
+  const B = document.body.classList, lc = B.contains("lc"), rc = B.contains("rc");
+  const was = B.contains("xp"), now = (lc && WIDE[0].matches) || (rc && WIDE[1].matches);
+  let keep = null;
+  if (was !== now) { const sc = [document.querySelector(".main"), document.querySelector(".center")].find(e => getComputedStyle(e).overflowY === "auto");
+    const edge = document.querySelector(".toolbar").getBoundingClientRect().bottom;
+    if (sc && sc.scrollTop > 4) keep = MONTHS.map((_, k) => $("m" + k)).find(m => m && m.getBoundingClientRect().bottom > edge + 20) || null; }
+  B.toggle("xp", now); if (!rc) closeDrawer();
+  for (const [id, off, side, flip] of [["ph-left", lc, "left", !lc], ["ph-right", rc, "right", rc]]) { const b = $(id);
+    b.setAttribute("aria-expanded", !off); b.setAttribute("aria-label", (off ? "Expand" : "Collapse") + " the " + side + " pane");
+    b.title = (off ? "Show" : "Hide") + " the " + side + " pane"; b.classList.toggle("flip", flip); }
+  if (keep) keep.scrollIntoView({ block: "start" });
 }
+for (const [id, cls] of [["ph-left", "lc"], ["ph-right", "rc"]]) { const b = $(id);
+  b.addEventListener("click", () => { document.body.classList.toggle(cls); paintPanes(); });
+  for (const e of ["pointerdown", "dblclick", "keydown"]) b.addEventListener(e, ev => ev.stopPropagation());   // the handle sits in the resize gutter
+}
+WIDE.forEach(m => m.addEventListener("change", paintPanes));
 function openDrawer() { document.body.classList.add("drawer"); }
 function closeDrawer() { document.body.classList.remove("drawer"); }
-$("expand").addEventListener("click", () => setExpanded(!document.body.classList.contains("xp")));
 $("drawer-close").addEventListener("click", closeDrawer);
 document.addEventListener("keydown", ev => { if (ev.key === "Escape" && document.body.classList.contains("drawer")) closeDrawer(); });
 
@@ -1173,14 +1190,16 @@ function setWidth(v, px) {
 }
 for (const [id, v, dir] of [["g-left", "--lw", 1], ["g-right", "--rw", -1]]) {
   const g = $(id);
+  const shut = () => document.body.classList.contains(v === "--lw" ? "lc" : "rc");   // PTO-135: a collapsed pane has no width to drag
   g.addEventListener("pointerdown", ev => {
+    if (shut()) return;
     ev.preventDefault(); g.setPointerCapture(ev.pointerId); g.classList.add("drag");
     const x0 = ev.clientX, w0 = widthOf(v);
     const mv = e => setWidth(v, w0 + dir * (e.clientX - x0));
     const up = () => { g.classList.remove("drag"); g.removeEventListener("pointermove", mv); g.removeEventListener("pointerup", up); g.removeEventListener("pointercancel", up); };
     g.addEventListener("pointermove", mv); g.addEventListener("pointerup", up); g.addEventListener("pointercancel", up);
   });
-  g.addEventListener("keydown", ev => { const k = { ArrowLeft: -16, ArrowRight: 16 }[ev.key]; if (k) { ev.preventDefault(); setWidth(v, widthOf(v) + dir * k); } });
+  g.addEventListener("keydown", ev => { const k = { ArrowLeft: -16, ArrowRight: 16 }[ev.key]; if (k && !shut()) { ev.preventDefault(); setWidth(v, widthOf(v) + dir * k); } });
   g.addEventListener("dblclick", () => ROOT.style.removeProperty(v));
 }
 

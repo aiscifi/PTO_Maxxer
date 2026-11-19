@@ -106,16 +106,26 @@ button, input, select { font: inherit; color: inherit; }
    wherever the screen has room for it (from about 1410px wide). 1150px is everything else on the row. */
 :root { --lw: 356px; --rw: clamp(260px, calc(100vw - 1150px), 330px); }   /* --lw was 320px until v0.4.e: the break card's 30px chevrons need the room */
 .desk { display: grid; column-gap: 6px; row-gap: 20px; margin-top: 18px; align-items: start;
-  grid-template-columns: var(--lw) 10px minmax(0, 1fr) 10px var(--rw); grid-template-areas: "left g1 main g2 right"; }
+  --lcol: var(--lw); --rcol: var(--rw);   /* PTO-135: a collapsed pane's column is 0 */
+  grid-template-columns: var(--lcol) 10px minmax(0, 1fr) 10px var(--rcol); grid-template-areas: "left g1 main g2 right"; }
 .center { display: contents; }
 .left { grid-area: left; } .main { grid-area: main; } .right { grid-area: right; } #g-left { grid-area: g1; } #g-right { grid-area: g2; }
 .left, .right { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .main { min-width: 0; }
 .gutter { align-self: stretch; cursor: col-resize; border-radius: 4px; position: relative; touch-action: none; }
-.gutter::after { content: ""; position: absolute; top: 0; bottom: 0; left: 4px; width: 2px; border-radius: 2px; background: var(--line); opacity: 0; transition: opacity .15s; }
-.gutter:hover::after, .gutter:focus-visible::after, .gutter.drag::after { opacity: 1; background: var(--focus); }
+/* PTO-135 (Lief, chat 28): each pane has its own boundary line, always drawn, with a chevron handle
+   at its vertical centre that collapses the pane; collapsed, the chevron points the other way and
+   brings it back. The line is still the drag-to-resize gutter. This replaced the Expand calendar
+   button: with either pane collapsed the calendar is in its large format (body.xp). */
+.gutter::after { content: ""; position: absolute; top: 0; bottom: 0; left: 4px; width: 2px; border-radius: 2px; background: var(--line); transition: background .15s; }
+.gutter:hover::after, .gutter:focus-visible::after, .gutter.drag::after { background: var(--focus); }
+.phandle { position: absolute; z-index: 16; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 16px; height: 48px; padding: 0; display: grid; place-items: center;
+  border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--muted); cursor: pointer; }
+.phandle:hover { border-color: var(--ink); color: var(--ink); }
+.phandle svg { width: 8px; height: 12px; display: block; }
+.phandle.flip svg { transform: scaleX(-1); }
 .drawer-close { display: none; align-self: flex-end; }
-@media (max-width: 1320px) { .desk { grid-template-columns: var(--lw) 10px minmax(0, 1fr); grid-template-areas: "left g1 center"; }
+@media (max-width: 1320px) { .desk { grid-template-columns: var(--lcol) 10px minmax(0, 1fr); grid-template-areas: "left g1 center"; }
   .center { display: flex; flex-direction: column; gap: 20px; grid-area: center; min-width: 0; } #g-right { display: none; } }
 @media (max-width: 900px) { .desk { grid-template-columns: minmax(0, 1fr); grid-template-areas: "center" "left"; } .gutter { display: none; } }
 /* Wide screens: header stays put and each column scrolls independently */
@@ -386,7 +396,8 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .results .empty { padding: 10px; color: var(--muted); font-size: 13px; }
 
 .year { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 14px; }
-.month { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 10px 10px 12px; container-type: inline-size; min-width: 0; }
+.month { scroll-margin-top: 64px;   /* PTO-135: clears the pinned toolbar when a month is brought to the top */
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 10px 10px 12px; container-type: inline-size; min-width: 0; }
 .month h3 { font-size: 16px; font-weight: 700; display: flex; justify-content: space-between; align-items: baseline; margin: 0 2px 8px; gap: 8px; }
 .month h3 .mm { font-family: var(--f-data); font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: .04em; }
 .dow, .grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
@@ -436,14 +447,14 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .day.legal .top { color: var(--legal-ink); }
 .evs .i { width: 12px; height: 12px; color: var(--c-common); margin-right: 3px; }
 
-/* expanded calendar: rails hidden, larger cells show names; Your PTO and Day details open as a side drawer */
-.expand { display: none; align-items: center; justify-content: center; gap: 6px; min-width: 150px; }   /* fixed width: the label swaps between Expand and Collapse, so the button must not move under the pointer */
-@media (min-width: 901px) { .expand { display: inline-flex; } }
+/* Large-format calendar: larger cells show names. On (body.xp) whenever a pane is collapsed (PTO-135);
+   until v0.5.a it was the Expand calendar button, which hid both panes at once. With the right pane
+   collapsed, clicking a day still opens PTO Requests and Day details as a side drawer, as Expand did. */
 @media (min-width: 901px) {
-  body.xp .left, body.xp .gutter { display: none; }
-  body.xp .desk { grid-template-columns: minmax(0, 1fr); grid-template-areas: "center"; }
-  body.xp .center { display: block; grid-area: center; overflow-y: auto; overscroll-behavior: contain; padding-bottom: 32px; min-height: 0; height: 100%; }
-  body.xp .main { overflow: visible; padding-bottom: 0; }
+  body.lc .desk { --lcol: 0px; } body.lc .left { display: none; } body.lc #g-left { cursor: default; }
+}
+@media (min-width: 1321px) { body.rc .desk { --rcol: 0px; } body.rc #g-right { cursor: default; } }
+@media (min-width: 901px) {
   body.xp .year { grid-template-columns: repeat(auto-fill, minmax(min(100%, 620px), 1fr)); }
   body.xp .day, body.xp .empty-day { aspect-ratio: auto; min-height: 96px; justify-content: flex-start; gap: 3px; }
   body.xp .day .dots { margin-top: auto; }
@@ -454,11 +465,13 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
   body.xp .lbl .ln + .ln { -webkit-line-clamp: 1; }
   body.xp .lbl .more { font-weight: 700; font-size: 10px; color: var(--focus); }
   body.xp .day.legal .lbl .more, body.xp .day.pto .lbl .more { color: inherit; }
-  body.xp .right { position: fixed; z-index: 40; top: 0; right: 0; bottom: 0; width: min(390px, 92vw); overflow-y: auto;
+}
+@media (min-width: 1321px) {
+  body.rc .right { position: fixed; z-index: 40; top: 0; right: 0; bottom: 0; width: min(390px, 92vw); overflow-y: auto;
     padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 24px 16px;
-    background: var(--bg); box-shadow: -12px 0 32px rgba(0,0,0,.18); transform: translateX(105%); transition: transform .2s; }
-  body.xp.drawer .right { transform: none; }
-  body.xp .drawer-close { display: inline-flex; }
+    background: var(--bg); box-shadow: -12px 0 32px rgba(0,0,0,.18); transform: translateX(105%); visibility: hidden; transition: transform .2s, visibility 0s .2s; }
+  body.rc.drawer .right { transform: none; visibility: visible; transition: transform .2s, visibility 0s; }
+  body.rc .drawer-close { display: inline-flex; }
 }
 
 /* links in Day details */
@@ -623,6 +636,7 @@ textarea.copytext { width: 100%; min-height: 110px; margin-top: 6px; font-family
 <symbol id="i-scroll" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d="M4 2.5h8.5v9.5a2 2 0 0 1-2 2H3.5a1.5 1.5 0 0 1 0-3H10"/><path d="M6.5 5.5h4M6.5 8h4"/></g></symbol>
 <symbol id="i-gift" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><rect x="2" y="6" width="12" height="3" rx=".6"/><path d="M3.2 9v5h9.6V9M8 6v8M8 6C6.5 3 4 3 4.6 4.8 5 6 8 6 8 6zM8 6c1.5-3 4-3 3.4-1.2C11 6 8 6 8 6z"/></g></symbol>
 <symbol id="i-candle" viewBox="0 0 16 16"><rect x="5.5" y="7" width="5" height="7.5" rx=".8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.5c1.4 1.7 1.6 3 0 4.2-1.6-1.2-1.4-2.5 0-4.2z" fill="currentColor"/></symbol>
+<symbol id="i-chev" viewBox="0 0 8 12"><path d="M2 1.5 6.5 6 2 10.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-expand" viewBox="0 0 16 16"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-collapse" viewBox="0 0 16 16"><path d="M6 2v4H2M14 6h-4V2M10 14v-4h4M2 10h4v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-dove" viewBox="0 0 16 16"><path d="M15 2.2c-2.1.1-3.7.9-4.9 2.2H6.3C3.9 4.4 2 6.3 2 8.7c0 1.5.8 2.8 2 3.6v2.1h2.1v-1.5h3.3c2.6 0 4.3-1.9 4.3-4.6 0-1 .2-1.9.6-2.7.3-.6.7-1.1 1.2-1.6z" fill="currentColor"/><circle cx="11.6" cy="6.1" r=".75" fill="var(--c-legal)"/></symbol>
@@ -731,7 +745,7 @@ textarea.copytext { width: 100%; min-height: 110px; margin-top: 6px; font-family
       </details>
 
     </aside>
-    <div class="gutter" id="g-left" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize the left column. Arrow keys adjust, double-click resets."></div>
+    <div class="gutter" id="g-left" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize the left column. Arrow keys adjust, double-click resets."><button class="phandle flip" id="ph-left" type="button" aria-expanded="true" aria-controls="lpane" aria-label="Collapse the left pane"><svg aria-hidden="true"><use href="#i-chev"/></svg></button></div>
 
     <div class="center">
     <main class="main">
@@ -744,7 +758,6 @@ textarea.copytext { width: 100%; min-height: 110px; margin-top: 6px; font-family
           <span><i class="lg pers"></i>Reminders</span>
           <span id="lg-pay"><span class="pbag"><svg class="i" aria-hidden="true"><use href="#i-moneybag"/></svg></span>Payday</span>
         </div>
-        <button class="btn expand" id="expand" type="button" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg><span>Expand calendar</span></button>
         <div class="search">
           <input id="q" type="search" placeholder="Find a day: pizza, Diwali, Japan…" aria-label="Search all days" autocomplete="off">
           <div class="results" id="results" hidden></div>
@@ -755,8 +768,8 @@ textarea.copytext { width: 100%; min-height: 110px; margin-top: 6px; font-family
       <p class="sources" id="keepnote"></p>
     </main>
 
-    <div class="gutter" id="g-right" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize the right column. Arrow keys adjust, double-click resets."></div>
-    <aside class="right">
+    <div class="gutter" id="g-right" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize the right column. Arrow keys adjust, double-click resets."><button class="phandle" id="ph-right" type="button" aria-expanded="true" aria-controls="rpane" aria-label="Collapse the right pane"><svg aria-hidden="true"><use href="#i-chev"/></svg></button></div>
+    <aside class="right" id="rpane">
       <button class="btn drawer-close" id="drawer-close" type="button">Close panel</button>
       <section class="panel" aria-labelledby="h-pto">
         <h2 id="h-pto">PTO Requests</h2>

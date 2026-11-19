@@ -48,14 +48,23 @@
   pane has a cap or a scroll of its own: the pane is the one scroller. Scroll bars are 6px, and the
   side panes show theirs only while the pointer is in the pane. **<=900px: no tabs, all seven panels
   stacked, the three caps kept** (mobile is PTO-114).
-- **Centre:** legend + Expand + search in a toolbar pinned to the top of the column above 901px
+- **Centre:** legend + search (Expand left the toolbar at v0.5.b, PTO-135) in a toolbar pinned to the top of the column above 901px
   (PTO-071), on one row with a 1px bottom border; legend left justified, reading **Day off · PTO ·
   Federal holiday · Break · Reminders** (PTO-083). **The "Federal holiday" swatch is only sometimes
   accurate** — employer-only days take the same slate fill. Noted for PTO-084 at 0.8. Then 24 month
   grids, and a full-width "2028" line between Dec 2027 and Jan 2028.
 - **Right:** **PTO Requests** (summary, break cards, Copy request, Print (PDF), Clear all) → **Day
   details**, a collapsible panel **open by default** (chat 10 session 2 — reversing PTO-004 decision 7).
-- Adjustable column widths (324–520px left, 260–560px right); Expand calendar drawer — unchanged.
+- Adjustable column widths (324–520px left, 260–560px right).
+- **Collapsible panes (PTO-135, v0.5.b).** Each boundary line (the resize gutter) is always drawn and
+  carries a chevron handle at its vertical centre: `#ph-left`, `#ph-right`. A click collapses the pane
+  (`body.lc`, `body.rc`; the pane's grid column becomes 0) and the chevron turns to bring it back. In
+  memory only. **Either pane collapsed puts the calendar in its large format (`body.xp`)**, which is
+  what the Expand calendar button used to do for both at once; the button is gone. The month at the top
+  of the calendar stays at the top across the change. With the right pane collapsed, a click on a day
+  opens PTO Requests and Day details as the side drawer (Close panel or Escape shuts it). 901-1320px:
+  the right pane sits under the calendar and has no boundary, so only the left collapses. <=900px: no
+  boundaries, nothing collapses. Both panes open at load, two months side by side from about 1410px.
   Since v0.4.s: the left pane stops at 324px, where a break card's centre equals one chevron block
   (PTO-127); the right pane's default width is a clamp, 260–330px, giving up width so two months open
   side by side from a 1400px window up (PTO-126). Left default 356px. Double-click a gutter to reset.

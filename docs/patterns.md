@@ -21,7 +21,8 @@ from "Divergences" at the foot of this file. Correct a row when the page changes
 | 7 | Group heading | A small uppercase title over a group of rows | - | PTO Maxxer holiday name; Days in your selection; Day details links; weekday row | `.sughead`, `.sel-list h4`, `.links h4`, `.dow` |
 | 8 | Summary line | Two or three large figures with their labels and one line under | plain, over | PTO Requests | `.sumline` |
 | 9 | Legend | Key to the calendar marks | - | Calendar toolbar | `.legend`, `.lg` |
-| 10 | Column gutter | Drag to resize a pane | rest, hover, drag | Between the three columns | `.gutter` |
+| 10 | Boundary line | The edge of a pane: always drawn, drag to resize | rest (line color), hover and drag (blue) | Between the three columns | `.gutter` |
+| 38 | Pane handle | Collapse a pane and bring it back. A small upright tab on the boundary line at its vertical centre; the chevron points the way the pane will move (v0.5.b, PTO-135) | open, collapsed (chevron reversed); hover = ink | Left and right boundary lines | `.phandle` |
 
 ## Choosing
 
@@ -40,7 +41,7 @@ from "Divergences" at the foot of this file. Correct a row when the page changes
 
 | # | Pattern | Use when | States | Where | Class |
 |---|---|---|---|---|---|
-| 18 | Button | An action on the plan or the calendar | plain, primary (ink fill), disabled | Copy request, Print (PDF), Expand calendar, Close panel | `.btn` |
+| 18 | Button | An action on the plan or the calendar | plain, primary (ink fill), disabled | Copy request, Print (PDF), Close panel | `.btn` |
 | 19 | Tool button | A page-level tool in the masthead | rest, hover | Theme toggle, Copy to..., Reset | `.tbtn` |
 | 20 | Confirm click | An action that destroys work. The label swaps to "Confirm" in place and the button keeps its width | rest, armed (red) | Clear all; scenario Reset; Mandated pills. Copy to... arms in ink: it picks a target, it does not destroy | `.swap`, `[data-arm]` |
 | 21 | Action pill | A small reset beside the thing it resets | rest, hover | Your Schedule Reset; reminder Clear | `.sdef`, `.plist .clr` |

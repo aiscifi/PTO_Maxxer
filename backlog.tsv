@@ -1,7 +1,7 @@
 ID	Category	Version	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note
 PTO-106	UX	0.5	Done	backlog	Avoid a scroll inside a scroll in the left pane	Medium	Low-Med	NEW58	Left-pane tabs, year pills, caps removed, 6px scroll bars; approved by Lief, chat 28 (v0.5.a)
 PTO-108	UX	0.5	Done	backlog	A pattern inventory for the page, checked before drawing anything new	Medium	Low	NEW60	docs/patterns.md; approved by Lief, chat 28
-PTO-135	UX	0.5	Open	backlog	Collapsible left and right panes: a chevron on each boundary line; replaces Expand calendar	Medium	Medium		Lief, chat 28. Version is Claude's placement, beside PTO-106; relates to PTO-082 and PTO-084
+PTO-135	UX	0.5	In progress	backlog	Collapsible left and right panes: a chevron on each boundary line; replaces Expand calendar	Medium	Medium		Built at v0.5.b; awaiting Lief's review
 PTO-136	UX	0.5	Open	backlog	Consistency pass: one type scale, one set of radii, one pill size, one selected look	Medium	Medium		Lief, chat 28, from the divergences in docs/patterns.md. Version is Claude's recommendation; he asked 0.5 or 0.8
 PTO-015	Planner	0.6	Open	backlog	Efficiency display (x ratio + totals)	High	Low	C9	Math already computed.
 PTO-016	Planner	0.6	Open	backlog	Merged multi-holiday breaks	Medium	Medium	C10	Mainly Christmas + New Year
