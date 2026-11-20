@@ -112,6 +112,8 @@ const S = {
   bal: Object.fromEntries(YEARS.map(y => [y, { grant: null, carry: null }])),
   // PTO-095: granted (all on January 1) or accrued (each payday). cad is semi (the 15th and the last day of the month), biweekly, weekly or monthly; pay is a first payday as yyyy-mm-dd, or null for the first Friday.
   pin: { mode: "granted", cad: "semi", pay: null },
+  // PTO-020, PTO-132: where the plan starts. d is null (New Year: the whole first year) or a date as yyyy-mm-dd; bal is the balance on that date, null while not entered.
+  start: { d: null, bal: null },
 };
 const PTO = new Set(), OPEN = new Set();
 const SEL = new Set(TOP.filter(t => t.def).flatMap(t => LEAVES_OF(t.id)));
@@ -169,13 +171,15 @@ const isOff = i => regOff(i) || PTO.has(i);
 const inRange = i => i >= 0 && i < NDAYS;
 // PTO-005: once the first year starts, days before today are view only.
 const TODAY_I = (() => { const n = new Date(); return dayIndex(n.getFullYear(), n.getMonth(), n.getDate()); })();
-const isPast = i => i < TODAY_I;
+// PTO-020: a plan that starts on a date treats every day before it the same way. ST is that day's number, or null.
+let ST = null;
+const isPast = i => i < TODAY_I || (ST !== null && i < ST);
 const isWork = i => inRange(i) && !isPast(i) && !dayOff(i);
 const MINI = META.leadIn.i, MAXI = NDAYS + LEADOUT - 1;
 const viewOnly = i => !inRange(i) || isPast(i);
 function runAround(i, offFn) { let a = i, b = i; while (a - 1 >= MINI && offFn(a - 1)) a--; while (b + 1 <= MAXI && offFn(b + 1)) b++; return [a, b]; }
 const streakAround = i => runAround(i, isOff);
-function prune() { for (const i of [...PTO]) if (!inRange(i) || dayOff(i)) PTO.delete(i); }
+function prune() { for (const i of [...PTO]) if (!inRange(i) || dayOff(i) || (ST !== null && i < ST)) PTO.delete(i); }
 const visible = e => e.bank ? !!S.bank[e.bank] : e.pers ? true : SEL.has(e.path);
 
 // ---------- balance and masthead (PTO-095) ----------
@@ -193,9 +197,21 @@ function balIn(y, k) {
 }
 function balance() {
   const out = {};
-  for (const y of YEARS) { const avail = R0(balIn(y, "carry") + balIn(y, "grant")), used = usedIn(y); out[y] = { avail, used, left: avail - used }; }
+  const ys = startYear();
+  for (const y of YEARS) { const used = usedIn(y);
+    const avail = ys !== null && y < ys ? 0 : y === ys ? R0(startBal() + (S.pin.mode === "accrued" ? startRate() * payDays(y).filter(p => p > ST).length : 0)) : R0(balIn(y, "carry") + balIn(y, "grant"));
+    out[y] = { avail, used, left: avail - used }; }
   return out;
 }
+// PTO-132: the start year runs from a balance on the start date. Granted, that balance is the year's Available.
+// Accrued, each payday after the start adds the usual amount (days per year over the year's paydays). While no
+// balance is entered it is estimated: what the page would have reached by that date with no PTO taken.
+const startYear = () => ST === null ? null : yearOf(ST);
+const startRate = () => { const y = startYear(), n = payDays(y).length; return n ? balIn(y, "grant") / n : 0; };
+const startEst = () => { const y = startYear(); return balIn(y, "carry") + (S.pin.mode === "accrued" ? startRate() * payDays(y).filter(p => p <= ST).length : balIn(y, "grant")); };
+const startBal = () => S.start.bal !== null ? S.start.bal : startEst();
+const planYear = () => ST === null ? YEAR : startYear();   // the year the masthead reports
+const liveYears = () => YEARS.filter(y => ST === null || y >= startYear());
 const leftIn = y => balance()[y].left;
 // Paydays. Semi-monthly is the 15th and the last day of each month, monthly the last day; one that
 // lands on a weekend or a Federal holiday is paid on the business day before it. Weekly and
@@ -216,13 +232,14 @@ function payDays(y) {
 // that take the balance below zero on the day they are taken. v is the header's Remaining as of that day.
 function accrual() {
   const pay = new Map(), ahead = new Set(), acc = S.pin.mode === "accrued";
-  for (const y of YEARS) {
-    const days = new Set(payDays(y)), n = days.size, g = balIn(y, "grant"), c = balIn(y, "carry");
+  const ys = startYear();
+  for (const y of liveYears()) {
+    const days = new Set(payDays(y)), n = days.size, g = balIn(y, "grant"), from = y === ys, c = from ? startBal() : balIn(y, "carry");
     let k = 0, u = 0;
-    for (let i = dayIndex(y, 0, 1), b = dayIndex(y + 1, 0, 1); i < b; i++) {
-      const p = days.has(i); if (p) k++;
+    for (let i = from ? ST : dayIndex(y, 0, 1), b = dayIndex(y + 1, 0, 1); i < b; i++) {
+      const p = days.has(i) && !(from && i === ST); if (p) k++;   // a payday on the start date is already in the balance
       const t = PTO.has(i); if (t) u++;
-      const got = c + (acc ? (n ? g * k / n : 0) : g), v = R0(got - u);
+      const got = c + (acc ? (n ? g * k / n : 0) : from ? 0 : g), v = R0(got - u);
       if (acc && t && v < 0) ahead.add(i);
       if (p) pay.set(i, { v, got, used: u });
     }
@@ -234,9 +251,9 @@ function buildMeter() {
     + `<span class="cell"><span class="v" id="avail"></span></span><span class="cell"><span class="v" id="used"></span></span><span class="cell big"><span class="v" id="left"></span></span>`;
 }
 function renderMeter() {
-  const B = balance(), b = B[YEAR];
+  const B = balance(), py = planYear(), b = B[py];
   $("avail").textContent = b.avail; $("used").textContent = b.used; $("left").textContent = b.left; $("left").classList.toggle("over", b.left < 0);
-  $("meter").title = `PTO for ${YEAR}. Set your days in PTO Inputs.`;
+  $("meter").title = `PTO for ${py}${ST === null ? "" : ", from " + idxShow(ST)}. Set your days in PTO Inputs.`;
 }
 buildMeter();
 
@@ -264,6 +281,11 @@ function buildInputs() {
   });
   for (const m of ["granted", "accrued"]) $("pin-" + m).addEventListener("click", () => { S.pin.mode = m; ptoChanged(); });
   for (const c of PAYCAD) $("pc-" + c).addEventListener("click", () => { S.pin.cad = c; ptoChanged(); });
+  const sb = $("pin-startbal");
+  sb.addEventListener("input", () => { const t = sb.value.trim(), v = parseFloat(t); S.start.bal = t === "" || isNaN(v) ? null : Math.min(366, Math.max(0, v)); ptoChanged(); });
+  sb.addEventListener("keydown", e => { if (e.key === "Enter") sb.blur(); });
+  sb.addEventListener("blur", () => renderInputs());
+  sb.addEventListener("focus", () => sb.select()); sb.addEventListener("mouseup", e => e.preventDefault());
   const pi = $("pin-pay");
   pi.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); pi.blur(); } });
   pi.addEventListener("change", () => { const v = pi.value.trim(), iso = v ? mandParse(v) : "";
@@ -272,12 +294,21 @@ function buildInputs() {
   pi.addEventListener("blur", () => { if (!pi.hasAttribute("aria-invalid")) renderInputs(); });
 }
 function renderInputs() {
-  const acc = S.pin.mode === "accrued", act = document.activeElement;
+  const acc = S.pin.mode === "accrued", act = document.activeElement, ys = startYear();
+  $("pin-startrow").hidden = $("pin-startn").hidden = ys === null;
+  if (ys !== null) { const sb = $("pin-startbal"), own = S.start.bal !== null;
+    $("pin-startl").textContent = `Balance on ${idxShow(ST)}`; if (act !== sb) sb.value = numShow(startBal());
+    sb.title = own ? "Entered by you. Clear the box to go back to the estimate." : "An estimate. Type the PTO balance you have on that date.";
+    $("pin-startn").textContent = (own ? "" : "Estimated. Type the balance you have on that date. ") + (acc ? `It replaces ${ys}'s starting balance; paydays after it add to it.` : `It replaces ${ys}'s days and carryover.`); }
   $("pin-granted").setAttribute("aria-pressed", !acc); $("pin-accrued").setAttribute("aria-pressed", acc);
   $("pin-note").textContent = (acc ? "Your days build up each payday." : "All of a year's days are yours on January 1.") + " Paydays on the calendar show the days you have left on that day.";
   $("pin-ch").textContent = acc ? "Starting balance" : "Carryover";
   for (const r of PIN_IN) {
     const own = S.bal[r.y][r.k] !== null, p = YEARS[r.x - 1], what = r.k === "grant" ? "Days per year" : acc ? "Starting balance" : "Carryover";
+    // PTO-132: the balance on the start date stands in for the start year's carryover and, when granted, its days; a year before the start has no part
+    const dead = ys !== null && (r.y < ys || (r.y === ys && (r.k === "carry" || !acc)));
+    r.inp.disabled = dead;
+    if (dead) { r.inp.value = ""; r.inp.title = r.y < ys ? `${r.y} is before your starting date` : `Covered by your balance on ${idxShow(ST)}`; r.inp.setAttribute("aria-label", r.inp.title); if (r.note) r.note.textContent = ""; continue; }
     if (act !== r.inp) r.inp.value = numShow(balIn(r.y, r.k));
     const src = !r.x ? "" : own ? "entered by you" : r.k === "grant" ? `same as ${p}` : "";
     r.inp.setAttribute("aria-label", `${what} for ${r.y}${src ? ", " + src : ""}`);
@@ -288,10 +319,11 @@ function renderInputs() {
   const fixed = S.pin.cad === "monthly" || S.pin.cad === "semi"; $("pin-out").hidden = !acc;   // the pay cycle sets these paydays, so the date is shown and not entered
   const pi = $("pin-pay");
   pi.readOnly = fixed; pi.tabIndex = fixed ? -1 : 0;
-  if (act !== pi || fixed) { pi.value = idxShow(fixed ? payDays(YEAR)[0] : payAnchor()); pi.removeAttribute("aria-invalid");
+  if (act !== pi || fixed) { pi.value = idxShow(fixed ? (payDays(planYear()).find(p => ST === null || p > ST) ?? payDays(planYear())[0]) : payAnchor()); pi.removeAttribute("aria-invalid");
     pi.title = fixed ? "Set by the pay cycle" : S.pin.pay ? "Entered by you. Clear the box to go back to the first Friday of the year." : "The first Friday of the year. Type any one of your paydays to change it."; }
-  $("pin-out").innerHTML = YEARS.map(y => { const n = payDays(y).length, g = balIn(y, "grant");
-    return `<div>${y}: ${numShow(n ? g / n : 0)} days on each of ${n} paydays, ${R0(balIn(y, "carry") + g)} by 12/31/${String(y).slice(2)}</div>`; }).join("");
+  const BA = balance();
+  $("pin-out").innerHTML = liveYears().map(y => { const n = payDays(y).length, g = balIn(y, "grant"), left = y === ys ? payDays(y).filter(p => p > ST).length : n;
+    return `<div>${y}: ${numShow(n ? g / n : 0)} days on each of ${left} ${y === ys ? "remaining " : ""}paydays, ${BA[y].avail} by 12/31/${String(y).slice(2)}</div>`; }).join("");
 }
 
 // ---------- schedule + bank holidays ----------
@@ -407,6 +439,7 @@ function renderSchedule() {
   for (const h of BANK) {
     const y = yearOf(BANK_BY_ID[h.of].i); if (!YEARS.includes(y)) continue;   // lead-out holidays stay on, unlisted
     if (!YF.legal.has(y)) continue;   // PTO-106: only the years picked on the pills are listed; the rest stay as set
+    if (ST !== null && h.i < ST) continue;   // PTO-020: nothing is listed before the starting date
     if (y !== lastY) { const t = document.createElement("h4"); t.className = "lyear"; t.textContent = `${y} Calendar`; lg.appendChild(t); lastY = y; }
     const l = document.createElement("label");
     l.innerHTML = `<input type="checkbox" id="bk-${h.id}" ${S.bank[h.id] ? "checked" : ""}><span>${esc(bankLabel(h))}</span><span class="d">${noYear(h.i)}${yearOf(h.i) !== y ? ", " + yearOf(h.i) : ""}</span>`;
@@ -427,9 +460,10 @@ function buildYearPills() {
     for (const y of YEARS) { const b = document.createElement("button"); b.type = "button"; b.dataset.y = y; b.textContent = y;
       b.addEventListener("click", () => { const s = YF[k]; if (!s.has(y)) s.add(y); else if (s.size > 1) s.delete(y); else return; paint(); redraw(); });
       box.appendChild(b); }
-    paint();
+    paint(); YP.push(() => { [...box.children].forEach(b => { b.hidden = !liveYears().includes(+b.dataset.y); }); paint(); });
   }
 }
+const YP = [], paintYearPills = () => YP.forEach(f => f());
 // One group of panels at a time on wide screens (the CSS reads data-tab; below 901px it ignores it).
 // A group's main panel opens the first time its tab is shown, so a tab never opens on a closed title.
 // Each tab keeps its own place in the pane.
@@ -1304,6 +1338,41 @@ $("theme").addEventListener("click", () => { ROOT.dataset.theme = isDark() ? "li
 MQ.addEventListener?.("change", () => { if (!ROOT.dataset.theme) paintTheme(); });   // still following the device
 paintTheme();
 
+// ---------- PTO-020: Starting Date panel ----------
+// New Year is the page as it always was. Specific Date holds a date; Today stamps the current one. The date is
+// kept with the plan, so a plan opened a week later still starts where it did (Lief, chat 30). The tables begin
+// on January 1 of the first year, so an earlier date, today included, becomes that day and the note says so.
+const startIdx = v => { const i = mandIdx(v); return i !== null && inRange(i) ? i : null; };
+const isoOf = i => { const d = dateOf(i); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+let startEarly = false;   // the last stamp was moved up to the first day of the calendar
+function startSync() { ST = S.start.d ? startIdx(S.start.d) : null; if (ST === null) { S.start.d = null; S.start.bal = null; } }
+function startSet(iso, early) {
+  S.start.d = iso; S.start.bal = null; startEarly = !!early; startSync();
+  if (ST === null) for (const k in YF) { YF[k].clear(); YF[k].add(YEAR); }   // back to New Year: the lists open on the first year again
+  startYears(); prune(); renderStart(); renderSchedule(); baseChanged();
+}
+// the year pills never keep a year that lies wholly before the start
+function startYears() { const live = liveYears(); for (const k in YF) { for (const y of [...YF[k]]) if (!live.includes(y)) YF[k].delete(y); if (!YF[k].size) YF[k].add(live[0]); } paintYearPills(); }
+const startToday = () => { const t = Math.min(Math.max(TODAY_I, 0), NDAYS - 1); startSet(isoOf(t), t !== TODAY_I); };
+function renderStart() {
+  const on = ST !== null, inp = $("st-in");
+  $("st-ny").setAttribute("aria-pressed", !on); $("st-date").setAttribute("aria-pressed", on); $("st-row").hidden = !on;
+  if (document.activeElement !== inp) { inp.value = on ? idxShow(ST) : ""; inp.removeAttribute("aria-invalid"); }
+  $("st-note").textContent = !on ? `Your plan covers all of ${YEARS.join(" and ")}.`
+    : (startEarly ? `The calendar begins ${idxShow(0)}, so that is the earliest start. ` : "") + "Nothing before this date can be planned. Enter your balance on it in PTO Inputs.";
+  MONTHS.forEach((M, x) => { const m = $("m" + x); if (m) m.style.display = on && M.start + M.len - 1 < ST ? "none" : ""; });
+  for (const y of YEARS) { const yb = $("y" + y); if (yb) yb.style.display = on && yearOf(ST) >= y ? "none" : ""; }
+}
+$("st-ny").addEventListener("click", () => { if (ST !== null) startSet(null); });
+$("st-date").addEventListener("click", () => { if (ST === null) startToday(); });
+$("st-today").addEventListener("click", startToday);
+{ const inp = $("st-in");
+  inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); inp.blur(); } });
+  inp.addEventListener("change", () => { const v = inp.value.trim(), iso = v ? mandParse(v) : null;
+    if (!iso || startIdx(iso) === null) { inp.setAttribute("aria-invalid", "true"); inp.title = `Enter a date from ${idxShow(0)} to ${idxShow(NDAYS - 1)}, as mm/dd/yy`; return; }
+    inp.removeAttribute("aria-invalid"); inp.title = ""; startSet(iso); });
+  inp.addEventListener("blur", () => { if (!inp.hasAttribute("aria-invalid")) renderStart(); }); }
+
 // ---------- wiring ----------
 function ptoChanged() { computeSugs(); refreshYear(); renderDetail(); renderSugs(); renderBlocks(); renderMeter(); renderPersonal(); renderInputs(); }
 function baseChanged() { ptoChanged(); }   // computeSugs now runs inside ptoChanged: personal anchors depend on the PTO set
@@ -1333,6 +1402,7 @@ function snapshot() {
     bank: Object.fromEntries(BANK.map(h => [h.id, !!S.bank[h.id]])),
     grant: Object.fromEntries(YEARS.map(y => [y, S.bal[y].grant])), carry: Object.fromEntries(YEARS.map(y => [y, S.bal[y].carry])),
     pin: { mode: S.pin.mode, cad: S.pin.cad, pay: S.pin.pay },
+    start: { d: S.start.d, bal: S.start.bal },
     pto: [...PTO].sort((a, b) => a - b),
     pers: PERS.map(p => ({ id: p.id, m: p.m, d: p.d, name: p.name, named: !!p.named, mode: p.mode })),
     brk: [...BRKNAME].map(([k, r]) => [k, { name: r.name, days: (r.days || []).slice(), user: !!r.user, pers: !!r.pers }]),
@@ -1362,6 +1432,7 @@ function applyScenario(d) {
     YEARS.forEach((y, x) => { S.bal[y] = { grant: gs[x] === (x ? gs[x - 1] : META.defaults.grant) ? null : gs[x], carry: null }; }); }
   S.pin = { mode: pn.mode === "accrued" ? "accrued" : "granted", cad: PAYCAD.includes(pn.cad) ? pn.cad : "semi",
     pay: typeof pn.pay === "string" && mandIdx(pn.pay) !== null ? pn.pay : null };
+  const sd = obj(d.start); S.start = { d: typeof sd.d === "string" && startIdx(sd.d) !== null ? sd.d : null, bal: null }; S.start.bal = S.start.d ? num(sd.bal) : null; startSync();
   PTO.clear(); for (const i of arr(d.pto)) if (Number.isInteger(i) && inRange(i)) PTO.add(i);
   for (const r of arr(d.pers)) {
     if (!r || !persValid(mmdd(r.m, r.d)) || PERS.some(p => p.m === r.m && p.d === r.d)) continue;
@@ -1374,7 +1445,7 @@ function applyScenario(d) {
     BRKNAME.set(e[0], { name: e[1].name, days: arr(e[1].days).slice(), user: !!e[1].user, pers: !!e[1].pers });
   SUGPICK.clear(); for (const e of arr(d.pick)) if (Array.isArray(e)) SUGPICK.set(String(e[0]), String(e[1]));
   selDay = null; curBreak = null; candDays = new Set(); disarmClear();
-  prune(); renderSchedule(); ptoChanged(); filtersChanged();
+  startYears(); prune(); renderStart(); renderSchedule(); ptoChanged(); filtersChanged();
 }
 const scnSerial = () => JSON.stringify({ v: 1, years: YEARS, cur: SCN.cur, theme: ROOT.dataset.theme || null, list: SCN.list });
 // The one line at the foot of the page that says what is kept (Lief, chat 13: a disclaimer, never
@@ -1495,7 +1566,7 @@ document.addEventListener("click", disarmMand);
 $("mand-add").addEventListener("click", () => { if (S.mand.list.length < 12) { S.mand.list.push({ name: "Break", a: "", b: "" }); S.mand.k ||= "custom"; mandFocus = true; schedChanged(); } });
 $("sdef").addEventListener("click", schedDefault);
 $("swapwk").addEventListener("click", () => { if (S.week2) { [S.weekOff, S.week2] = [S.week2, S.weekOff]; schedChanged(); } });
-prune(); buildYear(); buildPkg(); buildInputs(); buildYearPills(); renderSchedule(); renderPersonal(); renderTree(); computeSugs(); ptoChanged(); renderSelList();
+prune(); buildYear(); buildPkg(); buildInputs(); buildYearPills(); renderStart(); renderSchedule(); renderPersonal(); renderTree(); computeSugs(); ptoChanged(); renderSelList();
 scnInit();
 
 // ---------- PTO-145: state report ----------
