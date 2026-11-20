@@ -137,3 +137,5 @@ pill sizes and the selected look. What is left:
     invariant 3's standing exception, held for PTO-019.
 
 v0.6.r (PTO-151): leave/shutdown days carry the pre-approved calendar mark in violet (`--leave`, `.day.leave`, `.lg.leave`), and the leave card's left edge matches. The legend spreads its items across the toolbar. Search heads the Events tab (`.left > .search`); the page's notes are the Sources and Notes panel there (`#p-notes`). Masthead tool buttons stand as tall as the plan boxes.
+
+v0.6.u (PTO-129, PTO-148): PTO Inputs, Accrued: one accrual rate box per year (`#pin-rates`, row 4's small entry box) over a one-line payday count. A PTO Maxxer card that counts pre-approved days carries a fourth, small line (`.sugc .pnote2`).

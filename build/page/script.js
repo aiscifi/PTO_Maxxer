@@ -166,7 +166,12 @@ function mandBuild() {
 // dayOff: not a workday, whatever the reason. regOff: a day off that a break can hold and count --
 // every day off but those of a long mandated break. Breaks, streaks and the engine read regOff.
 const dayOff = i => schedOff(i) || !!bankAt(i) || MAND.has(i);
-const regOff = i => dayOff(i) && !MANDLONG.has(i);
+// PTO-148: pre-approved PTO up to the same length is a day off a break can hold too, so PTO Maxxer builds to and
+// across it; a longer run stays a wall, as a long leave does. PREOK holds the days of the short runs; a run is
+// measured first day to last, the days off inside it included.
+const PREOK = new Set();
+function preBuild() { PREOK.clear(); for (const r of preRuns()) if (r.b - r.a + 1 <= META.defaults.mandLong) r.days.forEach(k => PREOK.add(k)); }
+const regOff = i => (dayOff(i) && !MANDLONG.has(i)) || PREOK.has(i);
 // PTO-012: a workday the schedule itself leaves alone between two of its own days off (every workday
 // on Mon/Wed/Fri or a 24/48). Holidays play no part: a day a holiday isolates is not one of these.
 const loneBySched = i => !schedOff(i) && schedOff(i - 1) && schedOff(i + 1);
@@ -312,19 +317,22 @@ function buildInputs() {
     if (iso === null) { pi.setAttribute("aria-invalid", "true"); pi.title = "Enter a date as mm/dd/yy"; return; }
     S.pin.pay = iso || null; pi.removeAttribute("aria-invalid"); pi.title = ""; ptoChanged(); });
   pi.addEventListener("blur", () => { if (!pi.hasAttribute("aria-invalid")) renderInputs(); });
-  // PTO-129: the accrual rate is the user's to set (Lief, chat 31). The box shows the rate the days figures give.
-  // Typing one rewrites those figures, a year's paydays times the rate, the same rate for every year; it holds no
-  // state of its own, so the next figure typed above simply takes over.
-  const ri = $("pin-rate");
-  ri.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); ri.blur(); } });
-  ri.addEventListener("focus", () => ri.select()); ri.addEventListener("mouseup", e => e.preventDefault());
-  ri.addEventListener("change", () => { const v = ri.value.trim(), r = Number(v), ys = startYear();
-    if (!v) { ri.removeAttribute("aria-invalid"); renderInputs(); return; }
-    if (!(r >= 0) || liveYears().some(y => r * payDays(y).length > 366)) { ri.setAttribute("aria-invalid", "true"); ri.title = "Enter the days you earn on each payday, such as 0.42"; return; }
-    const fit = x => Math.round(x * 100) / 100;
-    for (const y of liveYears()) { if (y === ys) S.start.per = fit(r * startPays()); else S.bal[y].grant = fit(r * payDays(y).length); }
-    ri.removeAttribute("aria-invalid"); ptoChanged(); });
-  ri.addEventListener("blur", () => { if (!ri.hasAttribute("aria-invalid")) renderInputs(); });
+  // PTO-129: the accrual rate is the user's to set (Lief, chat 31), one box per year so a later year can earn more.
+  // A box shows the rate its year's days figure gives. Typing one rewrites that figure, the year's paydays times
+  // the rate; it holds no state of its own, so the next figure typed above simply takes over, and a year with no
+  // figure of its own still follows the year before.
+  for (const y of YEARS) {
+    const lab = document.createElement("label"), ri = document.createElement("input"); lab.id = "pin-ratel" + y; lab.append(String(y), ri);
+    ri.type = "text"; ri.className = "mdate"; ri.id = "pin-rate" + y; ri.maxLength = 6; ri.inputMode = "decimal"; ri.autocomplete = "off"; $("pin-rates").appendChild(lab);
+    ri.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); ri.blur(); } });
+    ri.addEventListener("focus", () => ri.select()); ri.addEventListener("mouseup", e => e.preventDefault());
+    ri.addEventListener("change", () => { const v = ri.value.trim(), r = Number(v), from = y === startYear(), n = from ? startPays() : payDays(y).length;
+      if (!v) { ri.removeAttribute("aria-invalid"); renderInputs(); return; }
+      if (!(r >= 0) || r * n > 366) { ri.setAttribute("aria-invalid", "true"); ri.title = "Enter the days you earn on each payday, such as 0.42"; return; }
+      const d = Math.round(r * n * 100) / 100; if (from) S.start.per = d; else S.bal[y].grant = d;
+      ri.removeAttribute("aria-invalid"); ptoChanged(); });
+    ri.addEventListener("blur", () => { if (!ri.hasAttribute("aria-invalid")) renderInputs(); });
+  }
 }
 function renderInputs() {
   const acc = S.pin.mode === "accrued", act = document.activeElement, ys = startYear();
@@ -359,13 +367,12 @@ function renderInputs() {
   pi.readOnly = fixed; pi.tabIndex = fixed ? -1 : 0;
   if (act !== pi || fixed) { pi.value = idxShow(fixed ? (payDays(planYear()).find(p => ST === null || p > ST) ?? payDays(planYear())[0]) : payAnchor()); pi.removeAttribute("aria-invalid");
     pi.title = fixed ? "Set by the pay cycle" : S.pin.pay ? "Entered by you. Clear the box to go back to the first Friday of the year." : "The first Friday of the year. Type any one of your paydays to change it."; }
-  const BA = balance();
   const rate = y => { const from = y === ys, n = from ? startPays() : payDays(y).length, g = from ? startPer() : balIn(y, "grant"); return n ? g / n : 0; };
-  const ri = $("pin-rate"), live = liveYears(); $("pin-raterow").hidden = !acc;
-  if (act !== ri) { ri.value = String(Math.round(rate(live[0]) * 1000) / 1000); ri.removeAttribute("aria-invalid");
-    ri.title = "Days earned on each payday, worked out from the days above. Type your own rate to set them."; ri.setAttribute("aria-label", "Accrual rate, days on each payday"); }
-  $("pin-out").innerHTML = live.map(y => { const n = y === ys ? startPays() : payDays(y).length, odd = Math.abs(rate(y) - rate(live[0])) >= .005;
-    return `<div>${y}: ${n} ${y === ys ? "remaining " : ""}paydays${odd ? ` at ${numShow(rate(y))}` : ""}, ${BA[y].avail + BA[y].pre} by 12/31/${String(y).slice(2)}</div>`; }).join("");
+  const live = liveYears(); $("pin-raterow").hidden = !acc;
+  for (const y of YEARS) { const ri = $("pin-rate" + y); $("pin-ratel" + y).hidden = !live.includes(y); if (act === ri) continue;
+    ri.value = String(Math.round(rate(y) * 1000) / 1000); ri.removeAttribute("aria-invalid"); ri.setAttribute("aria-label", `Accrual rate for ${y}, days on each payday`);
+    ri.title = `Days earned on each payday in ${y}, worked out from the days above. Type your own rate to set them.`; }
+  $("pin-out").textContent = live.map(y => `${y}: ${y === ys ? startPays() + " remaining" : payDays(y).length} paydays`).join(" \u00b7 ");
 }
 
 // ---------- schedule + bank holidays ----------
@@ -944,6 +951,14 @@ function computeSugs() {
     const names = [...new Set(BANK.filter(x => S.bank[x.id] && x.i >= lo && x.i <= hi).map(x => BANK_BY_ID[x.of].name))];
     anchors.push({ gkey: "h:" + lo, label: names.join(" + "), block: [lo, hi], keep: null });
   }
+  // PTO-148 (Lief, chat 31): leave/shutdown and pre-approved PTO of up to mandated_long_days anchor a card of their
+  // own, unless a holiday in the same block already does.
+  for (const r of [...S.mand.list.filter(mandOk).map(r => ({ a: mandIdx(r.a), b: mandIdx(r.b), name: r.name })), ...preRuns().map(r => ({ a: r.a, b: r.b, name: preName(r) }))]) {
+    if (r.b - r.a + 1 > META.defaults.mandLong || r.a < MINI || r.b > MAXI || isPast(r.b) || !regOff(r.a)) continue;
+    const [lo, hi] = runAround(r.a, regOff);
+    if (seenBlock.has(lo)) continue; seenBlock.add(lo);
+    anchors.push({ gkey: "s:" + lo, label: `${r.name} \u00b7 ${short(r.a)}`, block: [lo, hi], keep: null });
+  }
   // PTO-010(a): a reminder is an anchor in its own right, so the bridges around a birthday sit in
   // PTO Maxxer beside the holiday ones. A reminder on a regular day off cannot itself be PTO --
   // prune() would delete it and it buys no extra time off -- but it still anchors a break, and such
@@ -1045,7 +1060,7 @@ function sugCard(G, B, lv) {
   // The three lines are made once and only their text changes: replacing them while a press is in
   // progress (a bar's blur repaints the card) would take the click's target away and lose the click.
   const line = cls => { const e = document.createElement("span"); e.className = cls; mid.appendChild(e); return e; };
-  const tTotal = line("ratio"), tWhen = line("when"), tCost = line("cost");
+  const tTotal = line("ratio"), tWhen = line("when"), tCost = line("cost"), tPre = line("pnote2");   // PTO-148: a card that counts pre-approved days says so
   const pips = [];
   const group = side => { const g = document.createElement("span"); g.className = "pips";
     for (const n of side === "L" ? [3, 2, 1] : [1, 2, 3]) {
@@ -1063,6 +1078,7 @@ function sugCard(G, B, lv) {
     const b = pv ? breakAt(lad, ...withSide(pv.side, pv.n)) : shown, c = cost(b);
     card.className = "sug" + (on ? " on" : "") + (c.over ? " over" : "") + (pv && b.key !== shown.key ? " pv" : "");
     tTotal.textContent = `${plural(b.total, "day")} off`; tWhen.textContent = `${noYear(b.start)} – ${noYear(b.end)}`; tCost.textContent = plural(b.days.length, "PTO day") + (b.days.length ? " \u00b7 " + mult(b.total, b.days.length) : "");
+    { let nP = 0; for (let k = b.start; k <= b.end; k++) if (PRE.has(k)) nP++; tPre.textContent = nP ? `includes ${plural(nP, "pre-approved day")}` : ""; }
     mid.setAttribute("aria-pressed", on);
     mid.title = c.over ? (on ? `${plural(-c.left, "PTO day")} over your ${c.sy} balance` : `Uses ${plural(c.need, "PTO day")}; ${plural(Math.max(0, c.left), "day")} left in ${c.sy}`)
                        : (on ? "Give this break back" : "Take this break");
@@ -1557,7 +1573,7 @@ $("pre-form").addEventListener("submit", ev => {
 for (const k of ["pre-a", "pre-b"]) { maskOn($(k)); $(k).addEventListener("input", () => { if ($("pre-err").textContent) preErr(""); }); }
 
 // ---------- wiring ----------
-function ptoChanged() { computeSugs(); refreshYear(); renderDetail(); renderSugs(); renderPre(); renderBlocks(); renderMeter(); renderPersonal(); renderInputs(); }
+function ptoChanged() { preBuild(); computeSugs(); refreshYear(); renderDetail(); renderSugs(); renderPre(); renderBlocks(); renderMeter(); renderPersonal(); renderInputs(); }
 function baseChanged() { ptoChanged(); }   // computeSugs now runs inside ptoChanged: personal anchors depend on the PTO set
 function filtersChanged() { selLimit = SEL_PAGE; refreshYear(); renderDetail(); renderSelList(); }
 
