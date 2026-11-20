@@ -1,0 +1,7 @@
+# PTO-067: the days that name a break beside the Employer Holidays (Lief, chat 29). A break's title lists every
+# Employer Holiday and every Important day it holds, in date order; a break that holds none shows its month.
+# kind: name (one event, by its exact name) or leaf (every event in one category leaf, by its path).
+# EMPTY ON PURPOSE (Lief, chat 29): the test with Easter Sunday and the leaf relig/Jewish worked and was
+# reverted, because it named breaks for days the calendar did not show. Until PTO-139 (0.7) makes Important
+# an attribute the user sets, only Employer Holidays and personal reminders name a break.
+kind	value

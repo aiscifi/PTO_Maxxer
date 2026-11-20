@@ -230,6 +230,10 @@ function startScaled(y) {
 }
 const planYear = () => ST === null ? YEAR : startYear();   // the year the masthead reports
 const liveYears = () => YEARS.filter(y => ST === null || y >= startYear());
+// PTO-020 step 3: a start year that does not begin on January 1 says so wherever the year is named.
+const startPart = y => ST !== null && y === startYear() && ST !== dayIndex(y, 0, 1);
+const startLong = () => { const d = dateOf(ST); return `${MNAMES[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`; };
+const yearFrom = y => { if (!startPart(y)) return ""; const d = dateOf(ST); return `, from ${MSH[d.getMonth()]} ${d.getDate()}`; };
 const leftIn = y => balance()[y].left;
 // Paydays. Semi-monthly is the 15th and the last day of each month, monthly the last day; one that
 // lands on a weekend or a Federal holiday is paid on the business day before it. Weekly and
@@ -460,7 +464,7 @@ function renderSchedule() {
   for (const h of BANK) {
     const y = yearOf(BANK_BY_ID[h.of].i); if (!YEARS.includes(y)) continue;   // lead-out holidays stay on, unlisted
     if (!YF.legal.has(y)) continue;   // PTO-106: only the years picked on the pills are listed; the rest stay as set
-    if (y !== lastY) { const t = document.createElement("h4"); t.className = "lyear"; t.textContent = `${y} Calendar`; lg.appendChild(t); lastY = y; }
+    if (y !== lastY) { const t = document.createElement("h4"); t.className = "lyear"; t.textContent = `${y} Calendar${yearFrom(y)}`; lg.appendChild(t); lastY = y; }
     const l = document.createElement("label");
     const gone = ST !== null && h.i < ST; if (gone) l.className = "before";   // PTO-020: listed, greyed and not for changing before the starting date
     l.innerHTML = `<input type="checkbox" id="bk-${h.id}" ${S.bank[h.id] ? "checked" : ""}${gone ? " disabled" : ""}><span>${esc(bankLabel(h))}</span><span class="d">${noYear(h.i)}${yearOf(h.i) !== y ? ", " + yearOf(h.i) : ""}</span>`;
@@ -915,7 +919,7 @@ function renderSugs() {
   // selection would not be. Chat 12: the boxes are sized for two digits and a sign, and the words
   // "left" and "over" are gone -- the sign carries that, which is also what PTO-023 asks for.
   { const B0 = balance(), c = $("sug-count"); c.className = "tals";
-    c.innerHTML = YEARS.map(y => { const l = B0[y].left;
+    c.innerHTML = liveYears().map(y => { const l = B0[y].left;
       return `<span class="tal"><span class="ty">${y}</span><span class="tb ${l < 0 ? "bad" : "ok"}">${l}</span></span>`;
     }).join(""); }
   // until v0.3.i this line read year, separator, figure, with the separator written as \u00b7
@@ -926,7 +930,7 @@ function renderSugs() {
     const of = G.key, lad = G.lad, y = yearOf(breakAt(lad, ...lad.rest).days[0]);     // grouped under the year the PTO days fall in
     if (!YF.sug.has(y)) continue;   // PTO-106: only the years picked on the pills; a card not listed keeps what it holds
     nListed++;
-    if (y !== lastY) { const yh = document.createElement("h4"); yh.className = "sugyear"; yh.textContent = y; el.appendChild(yh); lastY = y; }
+    if (y !== lastY) { const yh = document.createElement("h4"); yh.className = "sugyear"; yh.textContent = y + yearFrom(y); el.appendChild(yh); lastY = y; }
     const hd = document.createElement("h3"); hd.className = "sughead";
     hd.textContent = G.label; el.appendChild(hd);   // no tally: the right panel carries the totals
     // Where the bars stand. A taken break decides it: the pick is stored as its PTO days (SUGPICK),
@@ -1172,10 +1176,15 @@ function requestLines() {
   for (const i of days) lines.push(reqDay(i));   // no bullet mark: Lief, chat 30
   lines.push("");
   // PTO-095: on an accrued balance the sentence states the year's accrual and makes no claim about days on hand.
-  if (S.pin.mode === "accrued") { if (yrs.length > 1) for (const y of yrs) lines.push(`In ${y} I accrue ${plural(R0(balIn(y, "grant")), "day")} of PTO, and this request is for ${plural(usedIn(y), "PTO day")}.`);
-    else lines.push(`I accrue ${plural(R0(balIn(yrs[0], "grant")), "day")} of PTO in ${yrs[0]}, and this request is for ${plural(PTO.size, "PTO day")}.`); }
-  else if (yrs.length > 1) for (const y of yrs) lines.push(`For ${y} I should have ${plural(B[y].avail, "day")} of PTO available, and this request is for ${plural(usedIn(y), "PTO day")}.`);
-  else lines.push(`I should have ${plural(B[yrs[0]].avail, "day")} of PTO available, and this request is for ${plural(PTO.size, "PTO day")}.`);
+  // PTO-020 step 3: a start year that begins part way says from when, and on an accrued balance gives the two figures
+  // that year runs on (the balance on the start date and the days still to come). Pre-existing days are not listed
+  // (PTO-132), but a year that holds some says so in a sentence of its own, since Available is already net of them.
+  const one = yrs.length === 1, acc = S.pin.mode === "accrued";
+  for (const y of yrs) { const part = startPart(y), n = plural(one ? PTO.size : usedIn(y), "PTO day");
+    if (acc && part) lines.push(`${one ? "" : `In ${y}, from`}${one ? "From" : ""} ${startLong()}${one ? "" : ","} I have ${plural(R0(startBal()), "day")} of PTO and accrue ${R0(startPer())} more${one ? " in " + y : ""}, and this request is for ${n}.`);
+    else if (acc) lines.push(one ? `I accrue ${plural(R0(balIn(y, "grant")), "day")} of PTO in ${y}, and this request is for ${n}.` : `In ${y} I accrue ${plural(R0(balIn(y, "grant")), "day")} of PTO, and this request is for ${n}.`);
+    else lines.push(`${one ? (part ? `From ${startLong()} I` : "I") : `For ${y}${part ? `, from ${startLong()},` : ""} I`} should have ${plural(B[y].avail, "day")} of PTO available, and this request is for ${n}.`);
+    if (B[y].pre) lines.push(`This is in addition to ${plural(B[y].pre, "pre-existing PTO day")} in ${y}.`); }
   lines.push("", "Thank you,");
   return lines;
 }
@@ -1191,12 +1200,18 @@ function planLines() {
   const B = balance(), AH = accrual().ahead, acc = S.pin.mode === "accrued", off = bl.reduce((n, x) => n + (x.b - x.a + 1), 0);
   const lines = ["My PTO plan", "", `${plural(PTO.size, "PTO day")}: ${plural(off, "day")} off in ${plural(bl.length, "break")} (${multTxt(off, PTO.size)} per PTO day)`];
   for (const y of YEARS.filter(y => usedIn(y))) {
-    const over = B[y].left < 0 ? `${plural(-B[y].left, "PTO day")} over your ${y} balance` : "";
-    lines.push(acc ? `${y} PTO: ${R0(balIn(y, "grant"))} accrued over the year, ${B[y].used} used in this plan${over ? ", " + over : ""}`
-      : `${y} PTO: ${B[y].avail} available, ${B[y].used} used in this plan, ${over || B[y].left + " remaining"}`);
+    const over = B[y].left < 0 ? `${plural(-B[y].left, "PTO day")} over your ${y} balance` : "", part = startPart(y);
+    const head = `${y} PTO${part ? ", from " + startLong() : ""}`, pre = B[y].pre ? `, ${B[y].pre} pre-existing` : "";
+    lines.push(acc ? `${head}: ${part ? `${R0(startBal())} on hand, ${R0(startPer())} still to accrue` : `${R0(balIn(y, "grant"))} accrued over the year`}, ${B[y].used} used in this plan${pre}${over ? ", " + over : ""}`
+      : `${head}: ${B[y].avail} available${B[y].pre ? ` (after ${plural(B[y].pre, "pre-existing PTO day")})` : ""}, ${B[y].used} used in this plan, ${over || B[y].left + " remaining"}`);
   }
   lines.push("");
+  // PTO-020 step 3: pre-existing time off that touches no break is listed in date order among the breaks; a run
+  // inside a break is already named there, day by day.
+  const alone = preRuns().filter(r => !bl.some(x => r.days.some(k => k >= x.a && k <= x.b)));
+  const preOut = r => lines.push(preName(r), r.a === r.b ? fullDay(r.a) : `${fullDay(r.a)} to ${fullDay(r.b)}`, `${plural(r.days.length, "day")}, pre-existing: not part of this request`, "");
   for (const x of bl) {
+    while (alone.length && alone[0].a < x.a) preOut(alone.shift());
     const n = x.b - x.a + 1;
     lines.push(brkTitle(x), x.a === x.b ? fullDay(x.a) : `${fullDay(x.a)} to ${fullDay(x.b)}`, `${plural(x.p.length, "PTO day")} -> ${plural(n, "day")} off (${multTxt(n, x.p.length)})`);
     for (let k = x.a; k <= x.b; k++) { const h = bankAt(k); if (h) lines.push(`${bankLabel(h)}: ${fullDay(k)}`); }
@@ -1208,6 +1223,7 @@ function planLines() {
     if (nA) lines.push(`${plural(nA, "PTO day")} ${nA === 1 ? "is" : "are"} ahead of accrual`);
     lines.push("");
   }
+  alone.forEach(preOut);
   // one list of every PTO day at the foot, in the HR request's own form (Lief, chat 30)
   lines.push("PTO days:", "");
   for (const i of [...PTO].sort((a, b) => a - b)) lines.push(reqDay(i));
