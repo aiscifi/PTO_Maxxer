@@ -3,7 +3,7 @@
 One page, maintained by Claude at the close of each main-thread session. Procedure and the two-thread
 rules are in `README.md`; style is in `docs/working-agreement.md`. Rows, statuses and the current
 version are not restated here: run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/20/2026 (chat 31, in progress: PTO-129 revised to a rate per year and PTO-148 built, both at v0.6.u and awaiting Lief's review; then PTO-021 and PTO-022).
+Last updated: 11/20/2026 (close of chat 31; everything through v0.6.u reviewed and approved by Lief. Chat 32 is PTO-022 and PTO-021 only).
 
 **The 0.7 event data thread (PTO-122, PTO-123) runs in parallel: `docs/data-sources/EVENT-DATA-STATE.md`.
 Not restated here.**
@@ -71,7 +71,7 @@ a PDF where the viewer swallows the print dialog). PTO-132 at v0.6.n, PTO-092 me
 - Step 2: pre-existing PTO (`PRE`, `PRENAME`, `#pre-form`, `#pre-a`, `#pre-b`, `#pre-list`, `#preblocks`, `.day.pre`, `--pre`
   teal). First day and optional Last day, every mode, nothing before the start, six months at most. It comes off Available, stays
   out of the HR request and the totals, has thin grey cards with editable titles under the breaks, and survives the PTO Requests
-  Reset. A break that counts one among its days off says so. PTO Maxxer builds no card across one (PTO-148).
+  Reset. A break that counts one among its days off says so. PTO Maxxer built no card across one until PTO-148 (v0.6.u).
 - Step 3 (v0.6.p, approved): a part start year says so in the list headings (`yearFrom`) and in both request texts (`startPart`, `startLong`); the HR
   request adds one sentence for a year holding pre-approved days. PTO-020 and PTO-013 are Done.
 - mm/dd/yy fields share one mask (`maskOn`): slashes typed for you, caret kept, overwrite in a full field. A calendar day click
@@ -84,15 +84,21 @@ a PDF where the viewer swallows the print dialog). PTO-132 at v0.6.n, PTO-092 me
 `YF.sug`). Starting Date is titled Calendar View (ids still `p-start`, `h-start`). Search and the notes live in the Events tab. Leave/shutdown days
 are violet (`--leave`). Lesson: test what is drawn (width, computed display), not the `hidden` attribute.
 
-**PTO-129 (accrual rate) and PTO-148 (PTO Maxxer builds on Special PTO): built at v0.6.u, In progress until Lief reviews them.** PTO-129: one rate box
-per year, `#pin-rate<year>`, Accrued only; typing a rate rewrites that year's days and keeps no state. PTO-148: `PREOK` (rebuilt by `preBuild` at the top
-of `ptoChanged`) makes a pre-approved run of up to mandated_long_days (7) a day off for `regOff`; longer is a wall. Short leave entries and short
+**PTO-129 (accrual rate) and PTO-148 (PTO Maxxer builds on Special PTO): Done (v0.6.u, approved).** PTO-129: one rate box per year,
+`#pin-rate<year>`, Accrued only; typing a rate rewrites that year's days and keeps no state. PTO-148: `PREOK` (rebuilt by `preBuild` at the top of
+`ptoChanged`) makes a pre-approved run of up to mandated_long_days (7) a day off for `regOff`; longer is a wall. Short leave entries and short
 pre-approved runs anchor card groups in `computeSugs` (gkey `s:`); a card counting pre-approved days says so (`.pnote2`). The ENGINE block is unchanged.
-**Next: PTO-021 and PTO-022 ('significant updates').** PTO-133 is Rejected: the tool helps people spend PTO, not conserve it.
+PTO-133 is Rejected: the tool helps people spend PTO, not conserve it. PTO-152 is new at 0.8 (a collapsed section shows its configuration).
 
-Older order line, superseded where it differs: Then PTO-133; PTO-129; PTO-022 with PTO-021 last. PTO-148 is unordered. New at 2.0: PTO-147, PTO-150. New at 0.8: PTO-146.
+**Chat 32: PTO-022 (Auto-plan) and PTO-021 (strategy presets), design then build, nothing else.** Lief calls them significant updates and core
+functions for comparable tools. They are the last open rows of 0.6. Start by reading `decisions/PTO-022.md`, `decisions/PTO-021.md` and
+`docs/competitors.md`, and give Lief a design to decide on before building. What is already settled and bears on the design: the cards stay as
+they are and independent (PTO-016 rejected); Auto-plan should be able to draw on the PTO-067 variables (Employer Holidays now, Important days from
+0.7); changes are rules, never holiday-specific; the tool exists to help people spend PTO; a break never strands a lone workday; long leave and long
+pre-approved PTO are walls; each year has its own balance, and on Accrued its own rate and ahead-of-accrual flags; plans are per scenario (A, B, C).
+Auto-plan would fill `PTO` by taking card positions (`SUGS`, `breakAt`, `SUGPICK`), so the engine block may not need to change.
 
-**PTO-145 (open, not reproduced):** the right pane and the masthead tools right of Plan A went dead for Lief three times until a
+**PTO-145 (open, not reproduced; moved to 0.9 for re-review by Lief, chat 31):** the right pane and the masthead tools right of Plan A went dead for Lief three times until a
 refresh. Ctrl+Alt+D on the page writes a state report to the bottom left and the clipboard; ask him for it when it recurs. Lead and
 what was tried are in `decisions/PTO-145.md`. Remove the report code when the row closes.
 
