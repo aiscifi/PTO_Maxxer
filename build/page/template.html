@@ -503,7 +503,7 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 /* personal dates: one at a time; ring + dot on the calendar */
 .padd { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px; margin-top: 2px; }
 .pdate { position: relative; display: inline-flex; }
-#pers-go { position: absolute; right: 1px; top: 1px; bottom: 1px; width: 28px; border: none; background: none; color: var(--muted); opacity: .45; font-size: 18px; line-height: 1; cursor: pointer; border-radius: 0 4px 4px 0; padding: 0; }
+#pers-go, #pre-go { position: absolute; right: 1px; top: 1px; bottom: 1px; width: 28px; border: none; background: none; color: var(--muted); opacity: .45; font-size: 18px; line-height: 1; cursor: pointer; border-radius: 0 4px 4px 0; padding: 0; }
 #pers-go.ready { color: var(--c-personal); opacity: 1; font-weight: 700; }
 .padd input { min-width: 0; padding: 9px 9px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); font-size: 15px; }   /* PTO-097: both fields larger for easier input */
 #pers-date { width: calc(5ch + 46px); padding-right: 30px; font-family: var(--f-data); font-size: 15px; letter-spacing: .02em; }
@@ -552,10 +552,24 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .pin-mode { grid-template-columns: 1fr 1fr; margin-top: 2px; }
 /* PTO-020, PTO-132: the Starting Date panel, and the balance on that date in PTO Inputs */
 .start-mode { grid-template-columns: 1fr 1fr; margin-top: 2px; }
-.start-row { display: flex; align-items: stretch; justify-content: flex-start; gap: 8px; margin-top: 8px; } .start-row .mrow { margin-top: 0; }
-.start-row .btn { flex: none; padding: 0 12px; font-size: 13px; }   /* beside the field it fills, and as tall (Lief, chat 30) */
+.start-row { display: flex; align-items: center; gap: 8px; margin-top: 14px; }   /* clear of the two pills above (Lief, chat 30) */
 .start-row[hidden] { display: none; }
-.start-row .mrow { font-size: 13px; gap: 8px; } .start-row .mrow .mdate { width: calc(8ch + 22px); padding: 9px 9px; font-size: 15px; }   /* the Personal Reminders field's size (Lief, chat 30) */
+.start-l { font-size: 13px; color: var(--muted); }
+/* the date field with its Today mark attached, the Personal Reminders field's make (Lief, chat 30) */
+#st-in { width: calc(8ch + 56px); padding: 9px 38px 9px 9px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--ink); font-family: var(--f-data); font-size: 15px; letter-spacing: .02em; }
+#st-in[aria-invalid="true"] { border-color: var(--warn); }
+#st-today { position: absolute; right: 1px; top: 1px; bottom: 1px; width: 32px; display: grid; place-items: center; border: none; border-left: 1px solid var(--line); background: none; color: var(--muted); cursor: pointer; border-radius: 0 3px 3px 0; padding: 0; }
+#st-today:hover { color: var(--ink); background: var(--bg); }
+/* PTO-132: pre-existing PTO, entered under the starting date */
+.pre-h { margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--line); }
+.pre-add { grid-template-columns: minmax(0, 1fr); } .pre-add .pdate { display: flex; }
+#pre-in { width: 100%; padding-right: 30px; font-family: var(--f-data); letter-spacing: .02em; }
+#pre-in[aria-invalid="true"] { border-color: var(--warn); }
+.prelist li { flex-direction: row; align-items: center; justify-content: space-between; border-left-color: var(--pto); font-family: var(--f-data); font-size: 12px; }
+.lg.pre { background: color-mix(in srgb, var(--pto) 14%, var(--surface)); border: 2px solid var(--pto); }
+.day.pre { background: color-mix(in srgb, var(--pto) 14%, var(--surface)); border: 2px solid var(--pto); }
+.day.pre::after { content: "PTO"; position: absolute; right: 3px; top: 3px; font-family: var(--f-data); font-size: 8px; font-weight: 600; letter-spacing: .06em; color: var(--ink); opacity: .85; }
+.day.pre .top { padding-right: 22px; } body:not(.xp) .day.pre.pay::after { content: none; } body:not(.xp) .day.pre.pay .top { padding-right: 0; }
 .month.before > h3, .month.before > .dow { opacity: .45; }   /* a month wholly before the starting date */
 .legal label.before { opacity: .45; cursor: default; }
 .pin-grid input:disabled { background: transparent; border-color: var(--line); color: var(--muted); }
@@ -726,9 +740,16 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
           <button type="button" id="st-date" title="Plan from a date you choose">Specific Date</button>
         </div>
         <div class="start-row" id="st-row" hidden>
-          <label class="mrow">Start on <input type="text" class="mdate" id="st-in" maxlength="10" placeholder="mm/dd/yy" inputmode="numeric" autocomplete="off"></label>
-          <button type="button" class="btn" id="st-today" title="Put today's date in the box">Use today</button>
+          <span class="start-l">Start on</span>
+          <span class="pdate"><input type="text" id="st-in" maxlength="10" placeholder="mm/dd/yy" inputmode="numeric" autocomplete="off" aria-label="Start date, mm/dd/yy"><button type="button" id="st-today" title="Use today's date" aria-label="Use today's date"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5 1.5v3M11 1.5v3"/><circle cx="8" cy="10.2" r="1.7" fill="currentColor" stroke="none"/></svg></button></span>
         </div>
+        <div class="pin-h pre-h">Pre-existing PTO</div>
+        <p class="pnote">Days already approved. They count against your balance and stay out of the HR request.</p>
+        <form class="padd pre-add" id="pre-form" autocomplete="off">
+          <span class="pdate"><input type="text" id="pre-in" maxlength="24" placeholder="mm/dd/yy, or a range" aria-label="A date as mm/dd/yy, or a range such as 06/21/27-06/25/27" aria-describedby="pre-err"><button type="submit" id="pre-go" tabindex="-1" aria-label="Add" title="Press Enter to add">⏎</button></span>
+        </form>
+        <p class="perr" id="pre-err" role="status"></p>
+        <ul class="plist prelist" id="pre-list"></ul>
       </details>
       <details class="panel" data-g="inputs" id="p-sched" open>
         <summary><h2 class="ph"><span class="pht"><span id="h-sched">Your Schedule</span></span></h2></summary>
@@ -820,6 +841,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <div class="legend" aria-label="Legend">
           <span><i class="lg off"></i>Day off</span>
           <span><i class="lg pto"></i>PTO</span>
+          <span><i class="lg pre"></i>Pre-existing</span>
           <span><i class="lg legal"></i>Holiday</span>
           <span><i class="lg str"></i>Break</span>
           <span><i class="lg pers"></i>Reminders</span>
