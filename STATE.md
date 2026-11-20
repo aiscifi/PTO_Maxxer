@@ -3,7 +3,7 @@
 One page, maintained by Claude at the close of each main-thread session. Procedure and the two-thread
 rules are in `README.md`; style is in `docs/working-agreement.md`. Rows, statuses and the current
 version are not restated here: run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/19/2026 (chat 29: 0.6 reprioritized, orders approved, 0.5 closed; PTO-067, 140, 015, 141, 142, 143 built; v0.6.d live).
+Last updated: 11/19/2026 (chat 29 closed: 0.6 reprioritized, orders approved, 0.5 closed; PTO-067, 140, 015, 141, 142, 143 built and approved by Lief; v0.6.d live; chat 30 starts at PTO-137).
 
 **The 0.7 event data thread (PTO-122, PTO-123) runs in parallel: `docs/data-sources/EVENT-DATA-STATE.md`.
 Not restated here.**
@@ -54,7 +54,9 @@ At v0.6.d: PTO-143 (Day details lists the other categories in full, astronomical
 fun last), the search box shortened, and the holiday tag reads "Holiday". PTO-144 is new in 0.8 (header
 and PTO Requests need 2027 / 2028 values; UX to be determined).
 
-Next in 0.6, in order: PTO-137 with PTO-138 (two request texts, HR and explanatory, and an in-page
+Lief approved everything through v0.6.d and all its assumptions at the close of chat 29.
+
+**Chat 30 starts here.** Next in 0.6, in order: PTO-137 with PTO-138 (two request texts, HR and explanatory, and an in-page
 preview of both; the explanatory one carries the break titles and the multiplier, the HR one does not);
 PTO-020 with PTO-013 (window that starts today; unchecked: whether the tables carry late-2026 rows);
 PTO-132 with PTO-092; PTO-133; PTO-129; PTO-022 with PTO-021 last.
