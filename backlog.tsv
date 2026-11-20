@@ -8,7 +8,8 @@ PTO-137	Export	0.6	6	Done	backlog	Two text versions of the PTO request: the HR r
 PTO-138	Export	0.6	7	Done	backlog	Preview both text versions in the page, without copy, paste or print	Medium	Low		Lief, chat 29. Download and email are 2.0
 PTO-020	Planner	0.6	8	In progress	backlog	Time-period selector + 2028 header + period PTO calculator	High	High	C1	Three parts, one feature.
 PTO-013	Planner	0.6	9	Open	backlog	Year pills follow the window: rolling 12-month periods once the window starts today	Medium	Low	C6	2027 / 2028 pills built under PTO-106 at v0.4.y; this row keeps the rolling-window part, with PTO-020
-PTO-132	Planner	0.6	10	In progress	backlog	Start the plan mid-year from a current balance; pre-booked PTO goes with it	High	Medium		Added by Lief, chat 27. Split from PTO-095; pairs with PTO-020.
+PTO-132	Planner	0.6	10	Done	backlog	Start the plan mid-year from a current balance; pre-booked PTO goes with it	High	Medium		Added by Lief, chat 27. Split from PTO-095; pairs with PTO-020.
+PTO-149	Planner	0.6	10	Open	backlog	Special PTO section: Mandated/leave and Pre-existing under pills; both as greyed cards in line in PTO Requests and My plan, mirrored with their entries	High	High		Lief, chat 30. Titles to review. Takes over the pre-existing work from PTO-132
 PTO-092	Planner	0.6	11	Merged	backlog	Left-pane section for entering specific PTO dates	Medium	Medium	NEW44	Added by Lief, chat 17: "Create a new section in the Left Pane that the user can enter their PTO days.
 PTO-133	Planner	0.6	12	Open	backlog	Accrual cap: a maximum balance where accrual stops; how to show and integrate it	Medium	Medium		Added by Lief, chat 27. Split from PTO-095.
 PTO-129	Planner	0.6	13	Open	backlog	Default pay period and PTO accrual by work schedule type (a teacher differs from a weekly schedule)	Medium	Medium		Added by Lief, chat 27.
@@ -70,6 +71,7 @@ PTO-065	Export	2.0		Open	backlog	Date format in Copy/PDF output follows the user
 PTO-077	Planner	2.0		Open	backlog	Week start follows the user geography	Low-Med	Low-Med	NEW29	Added by Lief, chat 13 alongside PTO-075: the Sunday-first week is a US convention, and most of Europe and much of Asia start on Monday.
 PTO-086	Planner	2.0		Open	backlog	Multi-holiday-calendar selector	High	High	NEW38	Added by Lief, chat 15, generalising PTO-079: "my employer should not be a factor in building this tool.
 PTO-147	Planner	2.0		Open	backlog	Evaluate: truncate a full-year plan into another plan at a specific date, carrying its PTO over as pre-existing	Low	High		Lief, chat 30. May never be used: effort/reward evaluation first
+PTO-150	Export	2.0		Open	backlog	My plan PDF as a formatted plan with boxes and drawings	Medium	High		Lief, chat 30
 PTO-048	Planner	3.0		Open	backlog	Accrual timeline	Medium	Medium	C13d	Depends on whether PTO accrues per pay period.
 PTO-049	Release	3.0		Open	backlog	Additional languages	Low	High	C15	US bank niche
 PTO-050	Planner	3.0		Open	backlog	Hours-based PTO planner (was half-day PTO)	Medium	High	S1	Excluded as an assumption in chat 1, never revisited.

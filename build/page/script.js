@@ -409,7 +409,7 @@ function renderMand() {
   M.list.forEach((r, x) => {
     const row = document.createElement("div"); row.className = "mrow";
     const field = (key, label, cls) => { const inp = document.createElement("input"); inp.type = "text"; inp.className = cls; inp.setAttribute("aria-label", label);
-      if (key === "name") { inp.maxLength = 24; inp.value = r.name; } else { inp.maxLength = 10; inp.placeholder = "mm/dd/yy"; inp.inputMode = "numeric"; inp.value = mandShow(r[key]); }
+      if (key === "name") { inp.maxLength = 24; inp.value = r.name; } else { inp.maxLength = 10; inp.placeholder = "mm/dd/yy"; inp.inputMode = "numeric"; inp.value = mandShow(r[key]); maskOn(inp); }   // the slashes go in as you type, as in the pre-existing fields (Lief, chat 30)
       inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); inp.blur(); } });
       inp.addEventListener("change", () => { const v = inp.value.trim();
         if (key === "name") r.name = v || "Break";
