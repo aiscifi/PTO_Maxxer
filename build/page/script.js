@@ -369,7 +369,7 @@ function buildPkg() {
 // PTO-130: a selected pill always has entry fields. With no rows left, that is Custom and one blank row.
 function mandNorm() { if (!S.mand.list.length) S.mand = { k: "custom", list: [{ name: "Break", a: "", b: "" }] }; }
 function schedChanged() { mandNorm(); mandBuild(); prune(); renderSchedule(); baseChanged(); }
-function schedDefault() { S.weekOff = DAYNAMES.map(d => META.defaults.weekOff.includes(d)); S.week2 = null; S.rot = null; S.mand = { k: null, list: [] }; schedChanged(); }
+function schedDefault() { S.weekOff = DAYNAMES.map(d => META.defaults.weekOff.includes(d)); S.week2 = null; S.rot = null; schedChanged(); }   // PTO-149: Leave/Shutdown lives in Special PTO now and is not this Reset's to clear
 function pickSched(k) {
   // A rotation starts with tomorrow as the first day on; a first day on already chosen is kept from pill to pill.
   if (ROT[k]) { S.rot = { k, start: S.rot ? S.rot.start : TODAY_I + 1 }; schedChanged(); return; }
@@ -391,7 +391,7 @@ const mandChanged = () => { const M = S.mand; if (!M.k) return false;
   return M.k === "custom" ? M.list.length > 1 || M.list.some(r => r.a || r.b || r.name !== "Break") : JSON.stringify(M.list) !== JSON.stringify(mandPreset(M.k)); };
 const disarmMand = () => { for (const k of ["teacher", "manu", "custom"]) { const b = $("mp-" + k); if (!b.dataset.arm) continue; delete b.dataset.arm; b.removeAttribute("aria-label"); clearTimeout(b.t); mandNote(false); } };
 // The section's own note line carries the prompt, so nothing moves and it is read where the click was.
-const MAND_NOTE = "Days your employer closes. They cost no PTO.";
+const MAND_NOTE = "Leave, or days your employer closes. They cost no PTO.";
 const mandNote = on => { const n = $("mand-note"); n.textContent = on ? "Click Confirm to discard your changes." : MAND_NOTE; n.classList.toggle("warn", on); };
 function mandClick(k, ev) {
   ev.stopPropagation();
@@ -406,9 +406,49 @@ function pickMand(k) {
   else S.mand = { k, list: mandPreset(k) };
   schedChanged();
 }
+// ---------- PTO-149: Special PTO ----------
+// One panel, two pills: Pre-approved (PTO-132's entry) and Leave/Shutdown (PTO-012's). Which block shows is a view,
+// like an open panel: in memory only. In PTO Requests both kinds are thin greyed cards in date order among the
+// breaks. A card and its entry are drawn from the same data (PRE and PRENAME; S.mand.list), so renaming or removing
+// either one changes the other.
+let SX = "pre";
+function sxPaint() {
+  const n = { pre: preRuns().length, mand: S.mand.list.filter(mandOk).length }, lab = { pre: "Pre-approved", mand: "Leave/Shutdown" };
+  for (const k of ["pre", "mand"]) { const b = $("sx-" + k); b.textContent = lab[k] + (n[k] ? ` \u00b7 ${n[k]}` : ""); b.setAttribute("aria-pressed", SX === k); }
+  $("sx-pre-box").hidden = SX !== "pre"; $("mand").hidden = SX !== "mand";
+}
+for (const k of ["pre", "mand"]) $("sx-" + k).addEventListener("click", ev => { ev.stopPropagation(); SX = k; disarmMand(); sxPaint(); });
+const spanTxt = (a, b) => { const md = i => { const d = dateOf(i); return `${MSH[d.getMonth()]} ${d.getDate()}`; };
+  return a === b ? `${DSH[dowOf(a)]}, ${md(a)}, ${yearOf(a)}` : `${md(a)}${yearOf(a) !== yearOf(b) ? ", " + yearOf(a) : ""} \u2013 ${md(b)}, ${yearOf(b)}`; };
+// o: { a (first day, for the order and the calendar), title, count, span, cls, max, rename(v), drop() }
+function specialCard(o) {
+  const card = document.createElement("div"), head = document.createElement("div"), ti = document.createElement("button"), pc = document.createElement("span"), go = document.createElement("button"), x = document.createElement("button");
+  card.className = "brk pre" + (o.cls ? " " + o.cls : ""); head.className = "bh"; ti.type = "button"; ti.className = "bt"; ti.textContent = o.title; ti.title = "Click to rename";
+  ti.addEventListener("click", () => {
+    const inp = document.createElement("input"); inp.type = "text"; inp.className = "bname"; inp.value = ti.textContent; inp.maxLength = o.max; inp.setAttribute("aria-label", "Name this time off");
+    ti.replaceWith(inp); inp.focus(); inp.select(); let settled = false;
+    const done = keep => { if (settled) return; settled = true; if (keep) o.rename(inp.value.trim()); else renderBlocks(); };
+    inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); done(true); } else if (e.key === "Escape") { e.preventDefault(); done(false); } });
+    inp.addEventListener("blur", () => done(true)); });
+  pc.className = "pc"; pc.textContent = `\u2013 ${o.count}`;
+  x.type = "button"; x.className = "bx"; x.textContent = "\u00d7"; x.title = "Remove"; x.setAttribute("aria-label", `Remove ${o.title}, ${o.span}`); x.addEventListener("click", o.drop);
+  head.append(ti, pc, x);
+  go.type = "button"; go.className = "bgo"; go.title = "Show on the calendar"; go.innerHTML = `<span class="d">${esc(o.span)}</span>`;
+  go.addEventListener("click", () => { selDay = o.a; refreshYear(); renderDetail(); CELLS.get(o.a)?.scrollIntoView({ block: "center", behavior: "smooth" }); });
+  card.append(head, go); return card;
+}
+function specialCards() {
+  const out = [];
+  for (const r of preRuns()) out.push({ a: r.a, title: preName(r), count: plural(r.days.length, "day"), span: spanTxt(r.a, r.b), max: 40,
+    rename: v => { if (v && v !== PRE_T) PRENAME.set(r.a, v); else PRENAME.delete(r.a); ptoChanged(); }, drop: () => { r.days.forEach(k => PRE.delete(k)); ptoChanged(); } });
+  S.mand.list.forEach((r, x) => { if (!mandOk(r)) return; const a = mandIdx(r.a), b = mandIdx(r.b);
+    out.push({ a, title: r.name, count: plural(b - a + 1, "day"), span: spanTxt(a, b), cls: "mand", max: 24,
+      rename: v => { r.name = v || "Break"; schedChanged(); }, drop: () => { S.mand.list.splice(x, 1); if (!S.mand.list.length) S.mand.k = null; schedChanged(); } }); });
+  return out;
+}
 function renderMand() {
   const M = S.mand, el = $("mand-list"), n = M.list.filter(mandOk).length; el.innerHTML = "";
-  $("mand-n").textContent = n ? `${n} break${n > 1 ? "s" : ""}` : "none";
+  sxPaint();
   for (const k of ["teacher", "manu", "custom"]) $("mp-" + k).setAttribute("aria-pressed", (M.k || "custom") === k);   // PTO-130: Custom is the pill in force until a preset is picked
   M.list.forEach((r, x) => {
     const row = document.createElement("div"); row.className = "mrow";
@@ -753,7 +793,7 @@ function refreshYear() {
     btn._ics.innerHTML = [...new Set(ev.map(iconFor).filter(Boolean))].slice(0, 2).map(svgIcon).join("");
     btn.children[2].innerHTML = tops.slice(0, 5).map(t => `<i style="--c:var(${TOPC[t]})"></i>`).join("");
     btn.children[3].textContent = streakFirst.has(i) ? streakFirst.get(i) + "d" : "";
-    const state = PTO.has(i) ? "PTO" : PRE.has(i) ? "pre-existing PTO" : bk ? holKind(bk) : dayOff(i) ? "day off" : "workday";
+    const state = PTO.has(i) ? "PTO" : PRE.has(i) ? "pre-approved PTO" : bk ? holKind(bk) : dayOff(i) ? "day off" : "workday";
     btn.setAttribute("aria-label", `${fmt(i, true)}, ${state}${ev.length ? `, ${ev.length} on calendar` : ""}${acNote.replace(/\n/g, ", ")}`);
     btn.setAttribute("aria-pressed", PTO.has(i));
     btn.title = `${fmt(i, true)}${acNote}${ev.length ? "\n" + ev.slice(0, 6).map(e => "• " + e.n).join("\n") + (ev.length > 6 ? `\n+${ev.length - 6} more` : "") : ""}`;
@@ -782,8 +822,8 @@ function renderDetail() {
   const i = selDay, bk = bankAt(i), tags = [];
   if (bk) tags.push(`<span class="tag legal">${holKind(bk)}</span>`);
   else if (schedOff(i)) tags.push(`<span class="tag">Regular day off</span>`);
-  else if (MAND.has(i)) tags.push(`<span class="tag">Mandated day off \u00b7 ${esc(MAND.get(i))}</span>`);
-  if (PRE.has(i)) tags.push(`<span class="tag">Pre-existing PTO</span>`);
+  else if (MAND.has(i)) tags.push(`<span class="tag">Leave/Shutdown \u00b7 ${esc(MAND.get(i))}</span>`);
+  if (PRE.has(i)) tags.push(`<span class="tag">Pre-approved PTO</span>`);
   else if (!dayOff(i)) tags.push(`<span class="tag">${viewOnly(i) ? "View only" : "Workday"}</span>`);
   const all = at(i).filter(e => !e.bank || S.bank[e.bank]);
   // PTO-143 (Lief, chat 29): the days in categories not shown on the calendar are listed in full, no click, with
@@ -1142,6 +1182,7 @@ function renderBlocks() {
     : `<span class="sub">Pick workdays on the calendar or add a bridge from PTO Maxxer. Your totals show here.</span>`;
   sum.classList.toggle("over", over.length > 0 || nAhead > 0);
   el.innerHTML = "";
+  const cards = specialCards().map(o => [o.a, 1, specialCard(o)]);   // PTO-149: breaks and special cards in one list by first day; a break leads on a tie
   for (const x of bl) {
     const card = document.createElement("div"); card.className = "brk" + (x.a === curBreak ? " cur" : "");
     const head = document.createElement("div"); head.className = "bh";
@@ -1158,12 +1199,13 @@ function renderBlocks() {
     // read as a contradiction until the arrow made the two causal.
     const nA = x.p.filter(k => AH.has(k)).length;   // PTO-095: the card that holds the days ahead of accrual says so
     let nP = 0; for (let k = x.a; k <= x.b; k++) if (PRE.has(k)) nP++;   // PTO-132: and the one that counts pre-existing days among its days off says that
-    go.innerHTML = `<span class="o">${plural(x.p.length, "PTO day")} \u2192 ${plural(x.b - x.a + 1, "day")} off \u00b7 ${mult(x.b - x.a + 1, x.p.length)}</span><span class="d">${x.a === x.b ? short(x.a) : `${short(x.a)} to ${short(x.b)}`}</span>${nP ? `<span class="pn">includes ${plural(nP, "pre-existing day")}</span>` : ""}${nA ? `<span class="w">${plural(nA, "PTO day")} ahead of accrual</span>` : ""}`;
+    go.innerHTML = `<span class="o">${plural(x.p.length, "PTO day")} \u2192 ${plural(x.b - x.a + 1, "day")} off \u00b7 ${mult(x.b - x.a + 1, x.p.length)}</span><span class="d">${x.a === x.b ? short(x.a) : `${short(x.a)} to ${short(x.b)}`}</span>${nP ? `<span class="pn">includes ${plural(nP, "pre-approved day")}</span>` : ""}${nA ? `<span class="w">${plural(nA, "PTO day")} ahead of accrual</span>` : ""}`;
     go.addEventListener("click", () => { curBreak = x.a; selDay = x.p[0]; candDays = new Set(x.p); refreshYear(); renderDetail(); renderBlocks();
       CELLS.get(x.a)?.scrollIntoView({ block: "center", behavior: "smooth" });   // centre the week the break starts in
       setTimeout(() => { candDays = new Set(); refreshYear(); }, 1600); });
-    card.append(head, go); el.appendChild(card);
+    card.append(head, go); cards.push([x.a, 0, card]);
   }
+  cards.sort((p, q) => p[0] - q[0] || p[1] - q[1]).forEach(c => el.appendChild(c[2]));
   for (const id of ["view", "clear"]) $(id).disabled = !bl.length;
 }
 const DFULL = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
@@ -1184,7 +1226,7 @@ function requestLines() {
     if (acc && part) lines.push(`${one ? "" : `In ${y}, from`}${one ? "From" : ""} ${startLong()}${one ? "" : ","} I have ${plural(R0(startBal()), "day")} of PTO and accrue ${R0(startPer())} more${one ? " in " + y : ""}, and this request is for ${n}.`);
     else if (acc) lines.push(one ? `I accrue ${plural(R0(balIn(y, "grant")), "day")} of PTO in ${y}, and this request is for ${n}.` : `In ${y} I accrue ${plural(R0(balIn(y, "grant")), "day")} of PTO, and this request is for ${n}.`);
     else lines.push(`${one ? (part ? `From ${startLong()} I` : "I") : `For ${y}${part ? `, from ${startLong()},` : ""} I`} should have ${plural(B[y].avail, "day")} of PTO available, and this request is for ${n}.`);
-    if (B[y].pre) lines.push(`This is in addition to ${plural(B[y].pre, "pre-existing PTO day")} in ${y}.`); }
+    if (B[y].pre) lines.push(`This is in addition to ${plural(B[y].pre, "pre-approved PTO day")} in ${y}.`); }
   lines.push("", "Thank you,");
   return lines;
 }
@@ -1201,15 +1243,17 @@ function planLines() {
   const lines = ["My PTO plan", "", `${plural(PTO.size, "PTO day")}: ${plural(off, "day")} off in ${plural(bl.length, "break")} (${multTxt(off, PTO.size)} per PTO day)`];
   for (const y of YEARS.filter(y => usedIn(y))) {
     const over = B[y].left < 0 ? `${plural(-B[y].left, "PTO day")} over your ${y} balance` : "", part = startPart(y);
-    const head = `${y} PTO${part ? ", from " + startLong() : ""}`, pre = B[y].pre ? `, ${B[y].pre} pre-existing` : "";
+    const head = `${y} PTO${part ? ", from " + startLong() : ""}`, pre = B[y].pre ? `, ${B[y].pre} pre-approved` : "";
     lines.push(acc ? `${head}: ${part ? `${R0(startBal())} on hand, ${R0(startPer())} still to accrue` : `${R0(balIn(y, "grant"))} accrued over the year`}, ${B[y].used} used in this plan${pre}${over ? ", " + over : ""}`
-      : `${head}: ${B[y].avail} available${B[y].pre ? ` (after ${plural(B[y].pre, "pre-existing PTO day")})` : ""}, ${B[y].used} used in this plan, ${over || B[y].left + " remaining"}`);
+      : `${head}: ${B[y].avail} available${B[y].pre ? ` (after ${plural(B[y].pre, "pre-approved PTO day")})` : ""}, ${B[y].used} used in this plan, ${over || B[y].left + " remaining"}`);
   }
   lines.push("");
-  // PTO-020 step 3: pre-existing time off that touches no break is listed in date order among the breaks; a run
-  // inside a break is already named there, day by day.
-  const alone = preRuns().filter(r => !bl.some(x => r.days.some(k => k >= x.a && k <= x.b)));
-  const preOut = r => lines.push(preName(r), r.a === r.b ? fullDay(r.a) : `${fullDay(r.a)} to ${fullDay(r.b)}`, `${plural(r.days.length, "day")}, pre-existing: not part of this request`, "");
+  // PTO-020 step 3, PTO-149: pre-approved PTO and leave/shutdown that touch no break are listed in date order among
+  // the breaks; one inside a break is already named there.
+  const out = x => !bl.some(q => x.a <= q.b && x.b >= q.a);
+  const alone = [...preRuns().filter(out).map(r => ({ a: r.a, b: r.b, t: preName(r), l: `${plural(r.days.length, "day")}, pre-approved: not part of this request` })),
+    ...S.mand.list.filter(mandOk).map(r => ({ a: mandIdx(r.a), b: mandIdx(r.b), t: r.name })).filter(out).map(r => ({ ...r, l: `${plural(r.b - r.a + 1, "day")} off, leave/shutdown: no PTO used` }))].sort((p, q) => p.a - q.a);
+  const preOut = r => lines.push(r.t, r.a === r.b ? fullDay(r.a) : `${fullDay(r.a)} to ${fullDay(r.b)}`, r.l, "");
   for (const x of bl) {
     while (alone.length && alone[0].a < x.a) preOut(alone.shift());
     const n = x.b - x.a + 1;
@@ -1421,7 +1465,7 @@ function startAsk(iso, early) {
   const i = iso ? startIdx(iso) : null, n = i === null ? 0 : [...PTO].filter(k => k < i).length, m = i === null ? 0 : [...PRE].filter(k => k < i).length, typed = S.start.bal !== null || S.start.per !== null;
   if (iso === S.start.d) { startUnask(); return; }
   if (!n && !m && !typed) { startPend = null; return startSet(iso, early); }
-  const gone = [n ? plural(n, "PTO day") : "", m ? plural(m, "pre-existing day") : ""].filter(Boolean).join(" and ");
+  const gone = [n ? plural(n, "PTO day") : "", m ? plural(m, "pre-approved day") : ""].filter(Boolean).join(" and ");
   startPend = { iso, early, t: Date.now() };
   $("st-askt").textContent = (i === null ? "Full Year" : `Starting ${idxShow(i)}`) + [gone ? ` removes ${gone} before it` : "", typed ? ` clears the PTO figures you typed` : ""].filter(Boolean).join(" and") + ".";
   renderStart();
@@ -1456,7 +1500,7 @@ $("st-today").addEventListener("click", ev => { ev.stopPropagation(); startToday
 // Typed as a date or a range (06/21/27-06/25/27), in every mode. Only workdays are kept; nothing before the
 // starting date is taken, but a day already past on the real calendar is, because it did use the balance. A day
 // that was picked as PTO becomes pre-existing. The list shows runs: days joined across the days off between them.
-const PRE_T = "Pre-existing PTO", preName = r => PRENAME.get(r.a) || PRE_T;
+const PRE_T = "Pre-approved PTO", preName = r => PRENAME.get(r.a) || PRE_T;
 const preErr = (m, el) => { $("pre-err").textContent = m; for (const k of ["pre-a", "pre-b"]) $(k).removeAttribute("aria-invalid"); if (m) (el || $("pre-a")).setAttribute("aria-invalid", "true"); };
 function preRuns() {
   const out = [];
@@ -1466,29 +1510,16 @@ function preRuns() {
   return out;
 }
 function renderPre() {
-  const ul = $("pre-list"), box = $("preblocks"), runs = preRuns(); ul.innerHTML = ""; box.innerHTML = ""; $("preh").hidden = !runs.length;
+  const ul = $("pre-list"), runs = preRuns(); ul.innerHTML = "";
   for (const k of [...PRENAME.keys()]) if (!runs.some(r => r.a === k)) PRENAME.delete(k);   // a title goes with its run
-  const md = i => { const d = dateOf(i); return `${MSH[d.getMonth()]} ${d.getDate()}`; };
   for (const r of runs) {
-    const span = r.a === r.b ? `${DSH[dowOf(r.a)]}, ${md(r.a)}, ${yearOf(r.a)}` : `${md(r.a)} \u2013 ${md(r.b)}, ${yearOf(r.b)}`, n = r.days.length;
-    const drop = () => { r.days.forEach(k => PRE.delete(k)); ptoChanged(); };
-    const rm = (cls, what) => { const x = document.createElement("button"); x.type = "button"; x.className = cls; x.textContent = "\u00d7"; x.title = "Remove"; x.setAttribute("aria-label", `Remove ${what}`); x.addEventListener("click", drop); return x; };
-    const li = document.createElement("li"), t = document.createElement("span"); t.textContent = span + (n > 1 ? ` \u00b7 ${n} days` : "");
-    li.append(t, rm("x", t.textContent)); ul.appendChild(li);
-    // the same run as a card in PTO Requests: thin, greyed, two lines, removable, its title editable, outside every total
-    const card = document.createElement("div"), head = document.createElement("div"), ti = document.createElement("button"), pc = document.createElement("span"), go = document.createElement("button");
-    card.className = "brk pre"; head.className = "bh"; ti.type = "button"; ti.className = "bt"; ti.textContent = preName(r); ti.title = "Click to rename";
-    ti.addEventListener("click", () => {
-      const inp = document.createElement("input"); inp.type = "text"; inp.className = "bname"; inp.value = ti.textContent; inp.maxLength = 40; inp.setAttribute("aria-label", "Name this time off");
-      ti.replaceWith(inp); inp.focus(); inp.select(); let settled = false;
-      const done = keep => { if (settled) return; settled = true; if (keep) { const v = inp.value.trim(); if (v && v !== PRE_T) PRENAME.set(r.a, v); else PRENAME.delete(r.a); } renderPre(); };
-      inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); done(true); } else if (e.key === "Escape") { e.preventDefault(); done(false); } });
-      inp.addEventListener("blur", () => done(true)); });
-    pc.className = "pc"; pc.textContent = `\u2013 ${plural(n, "day")}`; head.append(ti, pc, rm("bx", `${preName(r)}, ${span}`));
-    go.type = "button"; go.className = "bgo"; go.title = "Show on the calendar"; go.innerHTML = `<span class="d">${esc(span)}</span>`;
-    go.addEventListener("click", () => { selDay = r.a; refreshYear(); renderDetail(); CELLS.get(r.a)?.scrollIntoView({ block: "center", behavior: "smooth" }); });
-    card.append(head, go); box.appendChild(card);
+    const li = document.createElement("li"), t = document.createElement("span"), x = document.createElement("button"), n = r.days.length;
+    t.textContent = spanTxt(r.a, r.b) + (n > 1 ? ` \u00b7 ${n} days` : "") + (PRENAME.has(r.a) ? ` \u00b7 ${PRENAME.get(r.a)}` : "");
+    x.type = "button"; x.className = "x"; x.textContent = "\u00d7"; x.title = "Remove"; x.setAttribute("aria-label", `Remove ${t.textContent}`);
+    x.addEventListener("click", () => { r.days.forEach(k => PRE.delete(k)); ptoChanged(); });
+    li.append(t, x); ul.appendChild(li);
   }
+  sxPaint();
 }
 $("pre-form").addEventListener("submit", ev => {
   ev.preventDefault();
@@ -1509,7 +1540,7 @@ $("pre-form").addEventListener("submit", ev => {
 for (const k of ["pre-a", "pre-b"]) { maskOn($(k)); $(k).addEventListener("input", () => { if ($("pre-err").textContent) preErr(""); }); }
 
 // ---------- wiring ----------
-function ptoChanged() { computeSugs(); refreshYear(); renderDetail(); renderSugs(); renderBlocks(); renderMeter(); renderPersonal(); renderInputs(); renderPre(); }
+function ptoChanged() { computeSugs(); refreshYear(); renderDetail(); renderSugs(); renderPre(); renderBlocks(); renderMeter(); renderPersonal(); renderInputs(); }
 function baseChanged() { ptoChanged(); }   // computeSugs now runs inside ptoChanged: personal anchors depend on the PTO set
 function filtersChanged() { selLimit = SEL_PAGE; refreshYear(); renderDetail(); renderSelList(); }
 

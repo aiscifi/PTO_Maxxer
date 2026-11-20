@@ -1,0 +1,24 @@
+# Countries for "Public holidays abroad" (date-holidays codes). subdivision: optional region code to use instead of the national list.
+# exclude: regex of holiday names to leave out (e.g. partial-day holidays).
+code	name	region	subdivision	exclude
+CA	Canada	Americas		
+GB	United Kingdom	Western Europe	ENG	
+IE	Ireland	Western Europe		
+FR	France	Western Europe		
+BE	Belgium	Western Europe		
+NL	Netherlands	Western Europe		
+DE	Germany	Western Europe		
+CH	Switzerland	Western Europe		
+IT	Italy	Southern Europe		
+ES	Spain	Southern Europe		
+SE	Sweden	Nordic & Central Europe		
+NO	Norway	Nordic & Central Europe		
+DK	Denmark	Nordic & Central Europe		
+FI	Finland	Nordic & Central Europe		
+IS	Iceland	Nordic & Central Europe		
+PL	Poland	Nordic & Central Europe		
+AU	Australia	Asia-Pacific		
+CN	China	Asia-Pacific		Women|Youth|Children|Army
+JP	Japan	Asia-Pacific		
+NZ	New Zealand	Asia-Pacific		
+KR	South Korea	Asia-Pacific		

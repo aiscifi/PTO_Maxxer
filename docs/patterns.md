@@ -16,7 +16,7 @@ from "Divergences" at the foot of this file. Correct a row when the page changes
 | 2 | Panel subhead | One muted line that says what the block is for | plain, warning | Your Schedule, PTO Inputs, Mandated days off, Personal Reminders | `.pnote` (`.warn`) |
 | 3 | Title count | A count that belongs to the whole panel | - | Show on calendar ("170 shown"), Days in your selection | `.ph small` |
 | 4 | Label over box | A named figure. Small uppercase label ABOVE a bordered box, figure alone inside | plain, total (ink fill), over (red figure) | Masthead balance row; PTO Maxxer per-year tallies (miniature); PTO Inputs column heads | `.mh` + `.cell`; `.ty` + `.tb`; `.pin-h` |
-| 5 | Sub-section | A part of a panel that opens on its own | open, closed, with a mark and a count at right | Mandated days off | `details.mand`, `.mcount` |
+| 5 | Sub-section | A part of a panel that opens on its own | open, closed, with a mark and a count at right | Unused since v0.6.q: Mandated days off became the Leave/Shutdown block of Special PTO, reached by a pill (PTO-149) | `details.mand`, `.mcount` |
 | 6 | Year heading | A list or grid that runs across years | - | Calendar (30px, rule after); PTO Maxxer (18px, rule above); Employer Holidays (14px mono, rule above) | `.ybreak`, `.sugyear`, `.lyear` |
 | 7 | Group heading | A small uppercase title over a group of rows | - | PTO Maxxer holiday name; Days in your selection; Day details links; weekday row | `.sughead`, `.sel-list h4`, `.links h4`, `.dow` |
 | 8 | Summary line | Two or three large figures with their labels and one line under | plain, over | PTO Requests | `.sumline` |
@@ -31,8 +31,8 @@ from "Divergences" at the foot of this file. Correct a row when the page changes
 |---|---|---|---|---|---|
 | 37 | Tabs | Switch a whole pane between groups of panels. Added v0.5.a at Lief's direction ("tabs, not pills"); a segmented control changes what one panel lists, tabs change which panels show | selected = ink text and a 2px ink underline; others muted | Left pane: Inputs / PTO Maxxer / Events (>=901px) | `.ltabs` |
 | 11 | Segmented control | One of a few, all visible, the choice changes what the panel lists | selected = the selected look (see below) | Employer Holidays packages (real radios); scenario tabs (two lines, renames in place) | `.pkgs`, `.scn` |
-| 12 | Choice pill | One of a set of presets or modes; on the year pills more than one may be on | selected = the selected look (see below); hover = 1px ink outline, no fill | Schedule type; Granted / Accrued; pay cycle; year pills in Employer Holidays and PTO Maxxer (v0.5.a); Full Year / Specific Date in Starting Date (v0.6.i) | `.spills button`, `.ypills button` |
-| 13 | Preset pill with confirm | A preset that would overwrite what the user typed | rest, selected (the selected look), armed (red, reads "Confirm") | Mandated days off: Custom, Teacher, Manufacturer | `.mpills button.swap` |
+| 12 | Choice pill | One of a set of presets or modes; on the year pills more than one may be on | selected = the selected look (see below); hover = 1px ink outline, no fill | Schedule type; Granted / Accrued; pay cycle; year pills in Employer Holidays and PTO Maxxer (v0.5.a); Full Year / Specific Date in Starting Date (v0.6.i); Pre-approved / Leave/Shutdown in Special PTO, each with its count, choosing which entry block the panel shows (v0.6.q) | `.spills button`, `.ypills button` |
+| 13 | Preset pill with confirm | A preset that would overwrite what the user typed | rest, selected (the selected look), armed (red, reads "Confirm") | Special PTO, Leave/Shutdown: Custom, Teacher, Manufacturer, under a small uppercase label (row 4's `.pin-h`, "Template") so the row does not read as part of the pills over it (v0.6.q) | `.mpills button.swap` |
 | 14 | Cycling pill | One control that steps through three or more states | every state looks set; a year is tinted pink | Reminder: Recurring / year | `.plist .rep` |
 | 15 | Toggle pill | On or off | on = the PTO fill | Reminder: PTO | `.plist .ptoadd` |
 | 16 | Day toggle | A weekday that is on or off | off = crossed out; first day of a rotation = amber outline | Your Schedule week rows | `.week button` |
@@ -65,8 +65,8 @@ from "Divergences" at the foot of this file. Correct a row when the page changes
 | # | Pattern | Use when | States | Where | Class |
 |---|---|---|---|---|---|
 | 30 | Step card | An offer that grows by steps on either side | on offer (outline), taken (green fill), over budget (red), step beyond balance (dimmed), no step (faint) | PTO Maxxer | `.sug`, `.sugc`, `.pip` |
-| 31 | Item box | One user-made item with its own controls. The card shell with a colored left edge | rest, hover | Personal Reminders; Pre-existing PTO, one row per run of days with a teal left edge (v0.6.m) | `.plist li`, `.prelist li` |
-| 32 | Break card | A result the user can rename and remove | rest, current (blue), with a warning line; pre-existing (thin, greyed, dashed border, teal left edge; two lines: an editable title with its day count, then the dates), listed under its own small heading and outside the totals (v0.6.n) | PTO Requests | `.brk`, `.brk.pre` |
+| 31 | Item box | One user-made item with its own controls. The card shell with a colored left edge | rest, hover | Personal Reminders; Pre-approved PTO in Special PTO, one row per run of days with a teal left edge (v0.6.m) | `.plist li`, `.prelist li` |
+| 32 | Break card | A result the user can rename and remove | rest, current (blue), with a warning line; special (thin, greyed, dashed border; two lines: an editable title with its day count, then the dates; teal left edge for pre-approved PTO, grey for leave/shutdown), in date order among the breaks and outside the totals; card and entry mirror each other (v0.6.q, PTO-149) | PTO Requests | `.brk`, `.brk.pre`, `.brk.pre.mand` |
 | 33 | Swatch row | Date, category swatch, name; click goes to the day | rest, current | Days in your selection, search results, Day details events | `.sel-list button`, `.results button`, `.evs li`, `.sw` |
 | 34 | Tag | A status word on a day | holiday (blue), PTO (ink), break (green outline) | Day details | `.tag` |
 | 35 | Source chip | A tiny boxed code beside a name | - | Day details | `.src`, `.links .k` |
@@ -81,7 +81,7 @@ One cell, many marks. Each mark has one meaning and one place (UX invariant 3).
 | Hatched fill | Day off on the schedule | `.day.off` |
 | Blue fill | Employer holiday | `.day.legal` |
 | Ink fill, "PTO" top right | PTO day | `.day.pto` |
-| Teal outline and teal tint (`--pre`, a colour no other mark uses), "PTO" top right | Pre-existing PTO: already approved, not part of the request (v0.6.m) | `.day.pre` |
+| Teal outline and teal tint (`--pre`, a colour no other mark uses), "PTO" top right | Pre-approved PTO ("Pre-existing" until v0.6.q): already approved, not part of the request (v0.6.m) | `.day.pre` |
 | Green stripe, bottom edge | Part of a break | `.day.str` |
 | Green badge, bottom left ("3d") | First day of a break, with its length | `.badge` |
 | Dashed green outline | A break on offer, under the pointer | `.day.cand` |
