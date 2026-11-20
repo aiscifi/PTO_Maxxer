@@ -1,0 +1,12 @@
+# Top-level categories, in display order. color: CSS token defined in page/template.html. default: on = checked on load.
+id	name	color	default	hint
+common	Common calendar days	--c-common	on	
+usobs	US observances & history	--c-usobs	off	
+region	State & provincial holidays	--c-region	off	US states and Canadian provinces, beyond the federal list. States with nothing extra (Oregon, Kansas, Michigan) are omitted. From the date-holidays dataset, which may be incomplete.
+sport	Sporting events	--c-sport	off	Major championships. Dates marked projected are not yet announced and sit on the usual pattern.
+relig	Religious & cultural	--c-relig	off	
+aware	Awareness & remembrance	--c-aware	off	Health, rights, safety and remembrance days. None of these are days off.
+un	UN international days	--c-un	off	
+celeb	Fun & novelty days	--c-celeb	off	Food, hobby, appreciation and just-for-fun days. None of these are days off.
+months	Observance months	--c-months	off	
+world	Public holidays abroad	--c-world	off	National public holidays. The UK uses England's list; Canada shows its five nationwide holidays.

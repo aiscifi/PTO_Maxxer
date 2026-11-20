@@ -552,6 +552,9 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .pin-mode { grid-template-columns: 1fr 1fr; margin-top: 2px; }
 /* PTO-020, PTO-132: the Starting Date panel, and the balance on that date in PTO Inputs */
 .start-mode { grid-template-columns: 1fr 1fr; margin-top: 2px; }
+/* PTO-149: Special PTO. Two pills choose which entry block shows; the template pills under Leave/Shutdown carry a label so the two rows do not read as one control */
+.sx-mode { grid-template-columns: 1fr 1fr; margin-top: 2px; } #sx-pre-box[hidden], #mand[hidden] { display: none; } #sx-pre-box > .pnote { margin: 10px 0 8px; } #mand > .pnote { margin: 10px 0 0; } .sx-lab { margin-top: 10px; } .sx-lab + .mpills { margin-top: 4px; }
+.brk.pre.mand { border-left-color: var(--muted); }
 .start-row { display: flex; align-items: center; gap: 8px; margin-top: 14px; }   /* clear of the two pills above (Lief, chat 30) */
 .start-row[hidden] { display: none; }
 .start-l { font-size: 13px; color: var(--muted); }
@@ -561,7 +564,6 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 #st-today { position: absolute; right: 1px; top: 1px; bottom: 1px; width: 32px; display: grid; place-items: center; border: none; border-left: 1px solid var(--line); background: none; color: var(--muted); cursor: pointer; border-radius: 0 3px 3px 0; padding: 0; }
 #st-today:hover { color: var(--ink); background: var(--bg); }
 /* PTO-132: pre-existing PTO, entered under the starting date */
-.pre-h { margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--line); }
 .pre-add { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .pre-add .pdate { display: flex; }
 .pre-f { display: flex; flex-direction: column; gap: 3px; min-width: 0; } .pre-f i { font-style: normal; font-weight: 400; text-transform: none; letter-spacing: 0; }
 #pre-a, #pre-b { width: 100%; min-width: 0; padding: 9px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--ink); font-family: var(--f-data); font-size: 15px; letter-spacing: .02em; } #pre-b { padding-right: 30px; }
@@ -570,7 +572,7 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .start-ask { display: flex; align-items: center; gap: 8px; margin-top: 8px; } .start-ask[hidden] { display: none; }
 .start-ask span { flex: 1 1 auto; font-size: 12px; font-weight: 600; color: var(--warn); }
 .start-ask .btn { flex: none; background: var(--warn); border-color: var(--warn); color: var(--surface); }
-/* pre-existing PTO in PTO Requests: its own cards under the breaks, outside the totals */
+/* until v0.6.p pre-existing PTO had its own heading under the breaks */
 .preh { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; margin-top: 14px; } .preh i { font-style: normal; font-weight: 400; text-transform: none; letter-spacing: 0; }
 /* thin, greyed, two lines: title and count, then the dates (Lief, chat 30) */
 .brk.pre { border-style: dashed; border-left: 3px solid var(--pre); padding: 3px 8px 4px; background: transparent; color: var(--muted); }
@@ -759,14 +761,6 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
           <span class="pdate"><input type="text" id="st-in" maxlength="10" placeholder="mm/dd/yy" inputmode="numeric" autocomplete="off" aria-label="Start date, mm/dd/yy"><button type="button" id="st-today" title="Use today's date" aria-label="Use today's date"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5 1.5v3M11 1.5v3"/><circle cx="8" cy="10.2" r="1.7" fill="currentColor" stroke="none"/></svg></button></span>
         </div>
         <div class="start-ask" id="st-ask" hidden><span id="st-askt" role="status"></span><button type="button" class="btn" id="st-ok">Confirm</button></div>
-        <div class="pin-h pre-h">Pre-existing PTO</div>
-        <p class="pnote">Days already approved. They count against your balance and stay out of the HR request.</p>
-        <form class="pre-add" id="pre-form" autocomplete="off">
-          <label class="pre-f"><span class="pin-h">First day</span><input type="text" id="pre-a" inputmode="numeric" maxlength="10" placeholder="mm/dd/yy" aria-describedby="pre-err" title="A single day, or the first day of a range. Only workdays are kept: non-workdays and holidays are skipped."></label>
-          <label class="pre-f"><span class="pin-h">Last day <i>(optional)</i></span><span class="pdate"><input type="text" id="pre-b" inputmode="numeric" maxlength="10" placeholder="mm/dd/yy" aria-describedby="pre-err" title="Leave empty for a single day"><button type="submit" id="pre-go" tabindex="-1" aria-label="Add" title="Press Enter to add">⏎</button></span></label>
-        </form>
-        <p class="perr" id="pre-err" role="status"></p>
-        <ul class="plist prelist" id="pre-list"></ul>
       </details>
       <details class="panel" data-g="inputs" id="p-sched" open>
         <summary><h2 class="ph"><span class="pht"><span id="h-sched">Your Schedule</span></span></h2></summary>
@@ -781,17 +775,6 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
           <button type="button" id="sp-2448" title="24 hours on, 48 off: 1 day on, then 2 days off">24/48</button>
           <button type="button" id="sp-4896" title="48 hours on, 96 off: 2 days on, then 4 days off">48/96</button>
         </div>
-        <details class="mand" id="mand">
-          <summary><span class="mlab">Mandated days off</span><span class="mcount" id="mand-n">none</span></summary>
-          <p class="pnote" id="mand-note" role="status">Days your employer closes. They cost no PTO.</p>
-          <div class="mpills" role="group" aria-label="Mandated days off">
-            <button type="button" class="swap" id="mp-custom" title="Start your own list of breaks"><span class="sw-a">Custom</span><span class="sw-b" aria-hidden="true">Confirm</span></button>
-            <button type="button" class="swap" id="mp-teacher" title="Fill in a school year's breaks, then edit the dates"><span class="sw-a">Teacher</span><span class="sw-b" aria-hidden="true">Confirm</span></button>
-            <button type="button" class="swap" id="mp-manu" title="Fill in plant shutdowns, then edit the dates"><span class="sw-a">Manufacturer</span><span class="sw-b" aria-hidden="true">Confirm</span></button>
-          </div>
-          <div id="mand-list"></div>
-          <button type="button" class="madd" id="mand-add">+ Add a break</button>
-        </details>
       </details>
 
       <details class="panel" data-g="inputs" id="p-inputs">
@@ -812,6 +795,34 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
           </div>
           <label class="mrow pin-pay" id="pin-payrow">Starting payday <input type="text" class="mdate" id="pin-pay" maxlength="10" placeholder="mm/dd/yy" inputmode="numeric" autocomplete="off"></label>
           <div class="pnote pin-out" id="pin-out"></div>
+        </div>
+      </details>
+      <details class="panel" data-g="inputs" id="p-special">
+        <summary><h2 class="ph"><span class="pht"><span id="h-special">Special PTO</span></span></h2></summary>
+        <p class="pnote">Time off that is already set. It shows greyed in PTO Requests and My plan, and stays out of the HR request.</p>
+        <div class="spills sx-mode" role="group" aria-label="Kind of time off">
+          <button type="button" id="sx-pre" title="PTO days that are already approved">Pre-approved</button>
+          <button type="button" id="sx-mand" title="Leave, or days your employer closes">Leave/Shutdown</button>
+        </div>
+        <div id="sx-pre-box">
+          <p class="pnote">PTO days already approved. They count against your balance.</p>
+          <form class="pre-add" id="pre-form" autocomplete="off">
+            <label class="pre-f"><span class="pin-h">First day</span><input type="text" id="pre-a" inputmode="numeric" maxlength="10" placeholder="mm/dd/yy" aria-describedby="pre-err" title="A single day, or the first day of a range. Only workdays are kept: non-workdays and holidays are skipped."></label>
+            <label class="pre-f"><span class="pin-h">Last day <i>(optional)</i></span><span class="pdate"><input type="text" id="pre-b" inputmode="numeric" maxlength="10" placeholder="mm/dd/yy" aria-describedby="pre-err" title="Leave empty for a single day"><button type="submit" id="pre-go" tabindex="-1" aria-label="Add" title="Press Enter to add">&#9166;</button></span></label>
+          </form>
+          <p class="perr" id="pre-err" role="status"></p>
+          <ul class="plist prelist" id="pre-list"></ul>
+        </div>
+        <div class="mand" id="mand" hidden>
+          <p class="pnote" id="mand-note" role="status">Leave, or days your employer closes. They cost no PTO.</p>
+          <div class="pin-h sx-lab">Template</div>
+          <div class="mpills" role="group" aria-label="Leave/Shutdown template">
+            <button type="button" class="swap" id="mp-custom" title="Start your own list of breaks"><span class="sw-a">Custom</span><span class="sw-b" aria-hidden="true">Confirm</span></button>
+            <button type="button" class="swap" id="mp-teacher" title="Fill in a school year's breaks, then edit the dates"><span class="sw-a">Teacher</span><span class="sw-b" aria-hidden="true">Confirm</span></button>
+            <button type="button" class="swap" id="mp-manu" title="Fill in plant shutdowns, then edit the dates"><span class="sw-a">Manufacturer</span><span class="sw-b" aria-hidden="true">Confirm</span></button>
+          </div>
+          <div id="mand-list"></div>
+          <button type="button" class="madd" id="mand-add">+ Add a break</button>
         </div>
       </details>
 
@@ -858,7 +869,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <div class="legend" aria-label="Legend">
           <span><i class="lg off"></i>Day off</span>
           <span><i class="lg pto"></i>PTO</span>
-          <span><i class="lg pre"></i>Pre-existing</span>
+          <span><i class="lg pre"></i>Pre-approved</span>
           <span><i class="lg legal"></i>Holiday</span>
           <span><i class="lg str"></i>Break</span>
           <span><i class="lg pers"></i>Reminders</span>
@@ -889,8 +900,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <div class="toast" id="toast" role="status"></div>
         <div class="sumline" id="sumline"></div>
         <div class="blocks" id="blocks"></div>
-        <div class="preh" id="preh" hidden>Pre-existing PTO <i>· not counted in the totals</i></div>
-        <div class="blocks" id="preblocks"></div>
+
       </section>
       <details class="panel" id="p-detail" open>
         <summary><h2 class="ph"><span class="pht"><span id="h-detail">Day details</span></span></h2></summary>
