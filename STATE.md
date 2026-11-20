@@ -3,7 +3,7 @@
 One page, maintained by Claude at the close of each main-thread session. Procedure and the two-thread
 rules are in `README.md`; style is in `docs/working-agreement.md`. Rows, statuses and the current
 version are not restated here: run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/20/2026 (chat 30: PTO-137 and PTO-138 built, v0.6.j live; Starting Date step 1 of 3 built and reviewed once; PTO-145 open). Before that (chat 29 closed: 0.6 reprioritized, orders approved, 0.5 closed; PTO-067, 140, 015, 141, 142, 143 built and approved by Lief; v0.6.d live; chat 30 starts at PTO-137).
+Last updated: 11/20/2026 (chat 30: PTO-137 and PTO-138 built, v0.6.k live; Starting Date step 1 of 3 built and reviewed twice; PTO-145 open). Before that (chat 29 closed: 0.6 reprioritized, orders approved, 0.5 closed; PTO-067, 140, 015, 141, 142, 143 built and approved by Lief; v0.6.d live; chat 30 starts at PTO-137).
 
 **The 0.7 event data thread (PTO-122, PTO-123) runs in parallel: `docs/data-sources/EVENT-DATA-STATE.md`.
 Not restated here.**
@@ -12,8 +12,8 @@ Not restated here.**
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.6.j**, version id `1795194720-6b51`, sha256 `9d9ed72b...990cb622` (checked against
-  `list_files` after the publish, chat 30). The next publish label is **v0.6.k** (labels carry the backlog version being worked). Labels carry the backlog
+- Live version: **v0.6.k**, version id `1795195549-9c9f`, sha256 `c3c304ae...31049a01` (checked against
+  `list_files` after the publish, chat 30). The next publish label is **v0.6.l** (labels carry the backlog version being worked). Labels carry the backlog
   version being worked (Lief, chat 28); v0.4.y and v0.5.a are the same page.
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
@@ -59,9 +59,9 @@ Lief approved everything through v0.6.d and all its assumptions at the close of 
 Done in chat 30, at v0.6.h, approved by Lief after three review rounds: PTO-137 with PTO-138 (My plan text beside the HR request; View opens a
 window, `#reqwin`, with both texts, Copy and Print; View `#view` and Reset `#clear` sit above the summary; Print falls back
 to a PDF where the viewer swallows the print dialog). **Starting Date (PTO-020, 132, 013; 092 merged into 132), design approved by Lief in chat 30, three steps.** Step 1 is live at
-v0.6.j after one review round, awaiting his review: the Starting Date panel (`#p-start`: `#st-ny`, `#st-date`, `#st-in`, `#st-today`),
-`S.start` ({d, bal, per}), `ST`; the start year's row in PTO Inputs is headed by the date and holds Days in period and Current
-balance; months and Employer Holidays before the start are greyed; the header shows a group per year (`#mg2027`, PTO-144, whose
+v0.6.k after two review rounds, awaiting his review: the Starting Date panel (`#p-start`: `#st-ny`, `#st-date`, `#st-in`, `#st-today`),
+`S.start` ({d, bal, per}), `ST`; the start year's row in PTO Inputs is headed by the date and holds Future PTO days and Starting
+balance (typed future days work out the next year's days, `startScaled`); the pills read Full Year / Specific Date; months and Employer Holidays before the start are greyed; the header shows a group per year (`#mg2027`, PTO-144, whose
 PTO Requests half is still open). Step 2: pre-existing
 PTO entry (typed date rows like Personal Reminders, every mode, nothing before the start; counts against the balance, drawn
 distinctly, out of the HR request, survives the PTO Requests Reset). Step 3: header, year headings ('2027, from Jun 15') and
