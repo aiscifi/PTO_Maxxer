@@ -56,7 +56,7 @@ from "Divergences" at the foot of this file. Correct a row when the page changes
 | # | Pattern | Use when | States | Where | Class |
 |---|---|---|---|---|---|
 | 26 | Number entry | A figure of the user's that drives the balance | yellow fill, 2px amber border; focus ring on the box | PTO Inputs days and carryover; with a starting date the start year's row is headed by the date and holds Future PTO days and Starting balance (v0.6.k). A box for a year before the start is disabled: no fill, line border | `.pin-grid input` (`.cell.entry` in the masthead is the same look, now unused for entry) |
-| 27 | Text entry | A date or a name | white, 1px border; invalid = red border | Reminder date and name; Mandated rows; Starting payday; Starting Date's "Start on" (the reminder field's size, with a calendar mark attached at its right edge that fills in today, v0.6.l); the Pre-existing PTO field, a date or a range (v0.6.l); search | `.padd input`, `.mrow input`, `.search input` |
+| 27 | Text entry | A date or a name | white, 1px border; invalid = red border | Reminder date and name; Mandated rows; Starting payday; Starting Date's "Start on" (the reminder field's size, with a calendar mark attached at its right edge that fills in today, v0.6.l); Pre-existing PTO's First day and Last day (optional), each with a small uppercase label over it; mm/dd/yy fields put the slashes in as you type (v0.6.m); search | `.padd input`, `.mrow input`, `.search input` |
 | 28 | Derived value | A value the page worked out, shown where an entry would be | no border, muted; a small note says where it came from | Starting payday on semi-monthly and monthly; "same as 2027" | `input[readonly]`, `.pin-n` |
 | 29 | Search with results | Find a day by name | list opens under the field | Calendar toolbar | `.search`, `.results` |
 
@@ -65,8 +65,8 @@ from "Divergences" at the foot of this file. Correct a row when the page changes
 | # | Pattern | Use when | States | Where | Class |
 |---|---|---|---|---|---|
 | 30 | Step card | An offer that grows by steps on either side | on offer (outline), taken (green fill), over budget (red), step beyond balance (dimmed), no step (faint) | PTO Maxxer | `.sug`, `.sugc`, `.pip` |
-| 31 | Item box | One user-made item with its own controls. The card shell with a colored left edge | rest, hover | Personal Reminders; Pre-existing PTO, one row per run of days with an ink left edge (v0.6.l) | `.plist li`, `.prelist li` |
-| 32 | Break card | A result the user can rename and remove | rest, current (blue), with a warning line | PTO Requests | `.brk` |
+| 31 | Item box | One user-made item with its own controls. The card shell with a colored left edge | rest, hover | Personal Reminders; Pre-existing PTO, one row per run of days with a teal left edge (v0.6.m) | `.plist li`, `.prelist li` |
+| 32 | Break card | A result the user can rename and remove | rest, current (blue), with a warning line; pre-existing (dashed border, teal left edge, no rename), listed under its own small heading and outside the totals (v0.6.m) | PTO Requests | `.brk`, `.brk.pre` |
 | 33 | Swatch row | Date, category swatch, name; click goes to the day | rest, current | Days in your selection, search results, Day details events | `.sel-list button`, `.results button`, `.evs li`, `.sw` |
 | 34 | Tag | A status word on a day | holiday (blue), PTO (ink), break (green outline) | Day details | `.tag` |
 | 35 | Source chip | A tiny boxed code beside a name | - | Day details | `.src`, `.links .k` |
@@ -81,7 +81,7 @@ One cell, many marks. Each mark has one meaning and one place (UX invariant 3).
 | Hatched fill | Day off on the schedule | `.day.off` |
 | Blue fill | Employer holiday | `.day.legal` |
 | Ink fill, "PTO" top right | PTO day | `.day.pto` |
-| Ink outline, pale ink tint, "PTO" top right | Pre-existing PTO: already approved, not part of the request (v0.6.l) | `.day.pre` |
+| Teal outline and teal tint (`--pre`, a colour no other mark uses), "PTO" top right | Pre-existing PTO: already approved, not part of the request (v0.6.m) | `.day.pre` |
 | Green stripe, bottom edge | Part of a break | `.day.str` |
 | Green badge, bottom left ("3d") | First day of a break, with its length | `.badge` |
 | Dashed green outline | A break on offer, under the pointer | `.day.cand` |
