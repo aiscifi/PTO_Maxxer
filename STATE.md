@@ -3,7 +3,7 @@
 One page, maintained by Claude at the close of each main-thread session. Procedure and the two-thread
 rules are in `README.md`; style is in `docs/working-agreement.md`. Rows, statuses and the current
 version are not restated here: run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/20/2026 (chat 30: PTO-137 and PTO-138 built, v0.6.m live; Starting Date steps 1 and 2 of 3 built, step 2 reviewed once; PTO-145 open). Before that (chat 29 closed: 0.6 reprioritized, orders approved, 0.5 closed; PTO-067, 140, 015, 141, 142, 143 built and approved by Lief; v0.6.d live; chat 30 starts at PTO-137).
+Last updated: 11/20/2026 (chat 30: PTO-137 and PTO-138 built, v0.6.n live; Starting Date steps 1 and 2 of 3 built, step 2 reviewed twice; PTO-145 open). Before that (chat 29 closed: 0.6 reprioritized, orders approved, 0.5 closed; PTO-067, 140, 015, 141, 142, 143 built and approved by Lief; v0.6.d live; chat 30 starts at PTO-137).
 
 **The 0.7 event data thread (PTO-122, PTO-123) runs in parallel: `docs/data-sources/EVENT-DATA-STATE.md`.
 Not restated here.**
@@ -12,8 +12,8 @@ Not restated here.**
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.6.m**, version id `1795198136-2e14`, sha256 `9eb8f174...df93be30` (checked against
-  `list_files` after the publish, chat 30). The next publish label is **v0.6.n** (labels carry the backlog version being worked). Labels carry the backlog
+- Live version: **v0.6.n**, version id `1795199667-d6ec`, sha256 `6d88c277...5d167279` (checked against
+  `list_files` after the publish, chat 30). The next publish label is **v0.6.o** (labels carry the backlog version being worked). Labels carry the backlog
   version being worked (Lief, chat 28); v0.4.y and v0.5.a are the same page.
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
@@ -66,8 +66,10 @@ PTO Requests half is still open). Step 2 is live at v0.6.m after one review roun
 PTO (`PRE`, `#pre-form`, `#pre-a`, `#pre-b`, `#pre-list`, `#preblocks`, `.day.pre`, `--pre` teal; First day and optional Last day,
 every mode, nothing before the start, six months at most; off Available, out of the HR request and the totals, own cards in PTO
 Requests, survives the PTO Requests Reset; PTO Maxxer builds no card across one, PTO-148). A start change that would lose
-something asks for a Confirm click (`startAsk`, `#st-ask`). A calendar day click no longer switches the right tab. One reading
-put to Lief: a planned break touching a pre-existing day still counts it among its days off. Step 3: header, year headings ('2027, from Jun 15') and
+something asks for a Confirm click (`startAsk`, `#st-ask`). A calendar day click no longer switches the right tab. Lief confirmed: a planned
+break touching a pre-existing day counts it among its days off and says so on its card. Pre-existing cards are thin, greyed, two
+lines, titles editable (`PRENAME`). **Awaiting Lief's decisions (analysis given, nothing built):** move the pre-existing entry
+to PTO Inputs; rename it 'Pre-existing Leave'; Mandated days off as identical cards in PTO Requests, in My plan only. Step 3: header, year headings ('2027, from Jun 15') and
 both request texts; then PTO-013 closes. The tables hold no 2026 rows, so Today stamps 01/01/27 until then. After that: PTO-133; PTO-129; PTO-022 with PTO-021 last.
 
 **PTO-145 (open, not reproduced):** the right pane and the masthead tools right of Plan A went dead for Lief three times until a
