@@ -3,7 +3,7 @@
 One page, maintained by Claude at the close of each main-thread session. Procedure and the two-thread
 rules are in `README.md`; style is in `docs/working-agreement.md`. Rows, statuses and the current
 version are not restated here: run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/19/2026 (chat 29: 0.6 reprioritized, orders approved, 0.5 closed; PTO-067 built; v0.6.a live).
+Last updated: 11/19/2026 (chat 29: 0.6 reprioritized, orders approved, 0.5 closed; PTO-067 and PTO-140 built; v0.6.b live).
 
 **The 0.7 event data thread (PTO-122, PTO-123) runs in parallel: `docs/data-sources/EVENT-DATA-STATE.md`.
 Not restated here.**
@@ -12,8 +12,8 @@ Not restated here.**
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.6.a**, version id `1795112247-95a4`, sha256 `6cb5cf26...8fa28e88` (checked against
-  `list_files` after the publish, chat 29). The next publish label is **v0.6.b** (labels carry the backlog version being worked). Labels carry the backlog
+- Live version: **v0.6.b**, version id `1795146987-5fe6`, sha256 `13f8fedb...b289c77` (checked against
+  `list_files` after the publish, chat 29). The next publish label is **v0.6.c** (labels carry the backlog version being worked). Labels carry the backlog
   version being worked (Lief, chat 28); v0.4.y and v0.5.a are the same page.
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
@@ -41,21 +41,19 @@ divergences are still listed there for PTO-134 (compact style guide, 0.9).
 0.7 is event cleanup and 0.8 is polish. The order of work for all three is the Order column of
 `backlog.tsv` (`pto set PTO-NNN order=N`), shown by `pto orient` and the workbook; approved by Lief.
 
-Done in chat 29: PTO-067 at v0.6.a (a break is named for every Employer Holiday and Important day it
-holds, else its month; `build/source/important.tsv` seeds Easter and the Jewish leaf as a test case).
-PTO-016 and PTO-099 are Rejected by Lief; PTO-055 and PTO-121 are Merged.
+Done in chat 29: PTO-067 (a break is named for every Employer Holiday it holds, else its month; the
+Important set in `build/source/important.tsv` was tested with Easter and the Jewish leaf, then emptied
+at v0.6.b by Lief's decision; PTO-139 in 0.7 is the permanent fix) and PTO-140 (PTO Inputs collapsed at
+load). PTO-016 and PTO-099 are Rejected by Lief; PTO-055 and PTO-121 are Merged.
 
-Next in 0.6, in order: PTO-015 (efficiency display: the MARGINAL multiplier per PTO-104, and plan
-totals; engine work, so run `tools/tests/run` and read the PTO Maxxer section of `docs/behavior.md`);
-PTO-137 with PTO-138 (two request texts, HR and explanatory, and an in-page preview of both; the
-explanatory one carries the PTO-067 titles); PTO-020 with PTO-013 (window that starts today; rebuilds
-the header; unchecked: whether the tables carry late-2026 holiday and event rows); PTO-132 with PTO-092
-(likely one row); PTO-133; PTO-129; PTO-022 with PTO-021 last (they may draw on the Employer and
-Important designations).
+Next in 0.6, in order: PTO-142 (center pane separator line to match the left pane's); PTO-141 (right
+pane tabs for Day details; show Lief the design first); PTO-015 (efficiency display; the concept was
+described to him in chat 29 and awaits his decisions); PTO-137 with PTO-138 (two request texts and an
+in-page preview); PTO-020 with PTO-013 (window that starts today; unchecked: whether the tables carry
+late-2026 rows); PTO-132 with PTO-092; PTO-133; PTO-129; PTO-022 with PTO-021 last.
 
-Open with Lief: the Important default set holds one tradition plus Easter and shows for every user;
-it needs his ruling before a public release (PTO-139, 0.7, gives the user the control). For the data
-thread: Yom Kippur 2027 sits on Oct 10 in the data; the day itself is Oct 11.
+Lief says "Decisions", not "Rulings". For the data thread: Yom Kippur 2027 sits on Oct 10 in the data;
+the day itself is Oct 11.
 
 Page test for the left pane: the pane is `#lpane` (not `#left`, which is the masthead's Remaining figure);
 tabs `#ltabs [data-t=inputs|maxxer|events]`; pane handles `#ph-left`, `#ph-right` (`body.lc`, `body.rc`, `body.xp`); year pills `#yp-legal button`, `#yp-sug button`. Headless
