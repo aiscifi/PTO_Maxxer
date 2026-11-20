@@ -3,7 +3,7 @@
 One page, maintained by Claude at the close of each main-thread session. Procedure and the two-thread
 rules are in `README.md`; style is in `docs/working-agreement.md`. Rows, statuses and the current
 version are not restated here: run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/20/2026 (chat 30: PTO-137 and PTO-138 built, v0.6.l live; Starting Date steps 1 and 2 of 3 built; PTO-145 open). Before that (chat 29 closed: 0.6 reprioritized, orders approved, 0.5 closed; PTO-067, 140, 015, 141, 142, 143 built and approved by Lief; v0.6.d live; chat 30 starts at PTO-137).
+Last updated: 11/20/2026 (chat 30: PTO-137 and PTO-138 built, v0.6.m live; Starting Date steps 1 and 2 of 3 built, step 2 reviewed once; PTO-145 open). Before that (chat 29 closed: 0.6 reprioritized, orders approved, 0.5 closed; PTO-067, 140, 015, 141, 142, 143 built and approved by Lief; v0.6.d live; chat 30 starts at PTO-137).
 
 **The 0.7 event data thread (PTO-122, PTO-123) runs in parallel: `docs/data-sources/EVENT-DATA-STATE.md`.
 Not restated here.**
@@ -12,8 +12,8 @@ Not restated here.**
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.6.l**, version id `1795196529-206b`, sha256 `5d481fc2...22de1d46` (checked against
-  `list_files` after the publish, chat 30). The next publish label is **v0.6.m** (labels carry the backlog version being worked). Labels carry the backlog
+- Live version: **v0.6.m**, version id `1795198136-2e14`, sha256 `9eb8f174...df93be30` (checked against
+  `list_files` after the publish, chat 30). The next publish label is **v0.6.n** (labels carry the backlog version being worked). Labels carry the backlog
   version being worked (Lief, chat 28); v0.4.y and v0.5.a are the same page.
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
@@ -62,10 +62,12 @@ to a PDF where the viewer swallows the print dialog). **Starting Date (PTO-020, 
 v0.6.l after three review rounds (step 1 approved but for the today mark and the Carryover heading, both changed at v0.6.l): the Starting Date panel (`#p-start`: `#st-ny`, `#st-date`, `#st-in`, `#st-today`),
 `S.start` ({d, bal, per}), `ST`; the start year's row in PTO Inputs is headed by the date and holds Future PTO days and Starting
 balance (typed future days work out the next year's days, `startScaled`); the pills read Full Year / Specific Date; months and Employer Holidays before the start are greyed; the header shows a group per year (`#mg2027`, PTO-144, whose
-PTO Requests half is still open). Step 2 is live at v0.6.l, awaiting his review: pre-existing
-PTO (`PRE`, `#pre-form`, `#pre-in`, `#pre-list`, `.day.pre`; a date or a range, every mode, nothing before the start; off
-Available, drawn as an ink outline, out of the HR request, survives the PTO Requests Reset; PTO Maxxer builds no card across one).
-Open question put to Lief: scale the next year's days by calendar days instead of paydays, so every pay cycle gives the same figure. Step 3: header, year headings ('2027, from Jun 15') and
+PTO Requests half is still open). Step 2 is live at v0.6.m after one review round, awaiting his review: pre-existing
+PTO (`PRE`, `#pre-form`, `#pre-a`, `#pre-b`, `#pre-list`, `#preblocks`, `.day.pre`, `--pre` teal; First day and optional Last day,
+every mode, nothing before the start, six months at most; off Available, out of the HR request and the totals, own cards in PTO
+Requests, survives the PTO Requests Reset; PTO Maxxer builds no card across one, PTO-148). A start change that would lose
+something asks for a Confirm click (`startAsk`, `#st-ask`). A calendar day click no longer switches the right tab. One reading
+put to Lief: a planned break touching a pre-existing day still counts it among its days off. Step 3: header, year headings ('2027, from Jun 15') and
 both request texts; then PTO-013 closes. The tables hold no 2026 rows, so Today stamps 01/01/27 until then. After that: PTO-133; PTO-129; PTO-022 with PTO-021 last.
 
 **PTO-145 (open, not reproduced):** the right pane and the masthead tools right of Plan A went dead for Lief three times until a
