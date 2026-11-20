@@ -12,8 +12,8 @@ Not restated here.**
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.6.r**, version id `1795211206-5777`, sha256 `daf087d2...cb6b5ac87` (checked against
-  `list_files` after the publish, chat 31). The next publish label is **v0.6.s** (labels carry the backlog version being worked). Labels carry the backlog
+- Live version: **v0.6.s**, version id `1795212050-a042`, sha256 `b5ba88d1...35b3487c1` (checked against
+  `list_files` after the publish, chat 31). The next publish label is **v0.6.t** (labels carry the backlog version being worked). Labels carry the backlog
   version being worked (Lief, chat 28); v0.4.y and v0.5.a are the same page.
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
@@ -80,7 +80,7 @@ a PDF where the viewer swallows the print dialog). PTO-132 at v0.6.n, PTO-092 me
 **PTO-149, Special PTO: Done (v0.6.q, approved).** Panel `#p-special` after PTO Inputs; pills `#sx-pre` and `#sx-mand`, view state `SX`. 'Pre-approved' and
 'Leave/Shutdown' are the user's words; the code names PRE and MAND are unchanged. PTO Requests is one list (`specialCards`, `specialCard`).
 
-**PTO-151, tune-ups: built at v0.6.r, In progress until Lief reviews it.** The page opens on the PTO Maxxer tab with both years on; a year off there
+**PTO-151, tune-ups: all approved at v0.6.r but item 3 (header follows the PTO Maxxer year pills), fixed at v0.6.s and awaiting his check.** Lesson: test what is drawn (width, computed display), not the `hidden` attribute. The page opens on the PTO Maxxer tab with both years on; a year off there
 leaves the masthead (`renderMeter` reads `YF.sug`). Starting Date is titled Calendar View (ids still `p-start`, `h-start`). Search and the notes moved
 to the Events tab (`.left > .search`, `#p-notes`). Leave/shutdown days are marked in violet (`--leave`, `.day.leave`). Assumptions awaiting his word
 are in `decisions/PTO-151.md`.
