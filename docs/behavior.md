@@ -124,7 +124,8 @@
 - **Break titles (PTO-067, v0.6.a; Lief, chat 29).** A break is named for every Employer Holiday and every
   Important day it holds, in date order, joined with ` + ` (`Juneteenth + Independence Day Break`); a break
   that holds none shows its month (`October Break`). Popular days no longer name a break. The Important
-  set is `build/source/important.tsv` (Easter Sunday and the Jewish leaf, a test case) until PTO-139. The
+  set is `build/source/important.tsv`, empty since v0.6.b (the test with Easter and the Jewish leaf was
+  reverted), so only Employer Holidays and personal reminders name a break until PTO-139. The
   title wraps. What follows on reminders and renames still holds. An occasion keeps its own name; only an explicit short list — Thanksgiving Day,
   Christmas Day, New Year's Day, Easter Sunday — loses its trailing word, and MLK keeps its own
   shortening (PTO-066). **Every span is a "Break", capitalised.** A personal reminder on one of a

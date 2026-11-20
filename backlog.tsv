@@ -1,17 +1,19 @@
 ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note
-PTO-067	Planner	0.6	1	Done	backlog	Which anchor names a break when a break holds more than one	Medium	Low-Med	NEW19	Employer and Important holidays name a break, all of them; else the month (v0.6.a). Lief, chat 29
-PTO-140	UX	0.6	2	Open	backlog	PTO Inputs collapsed by default, now that the left pane is tab driven	Low	Low		Lief, chat 29. Reverses 'open at load' (PTO-095, chat 27)
-PTO-015	Planner	0.6	3	Open	backlog	Efficiency display (x ratio + totals)	High	Low	C9	Math already computed.
-PTO-137	Export	0.6	4	Open	backlog	Two text versions of the PTO request: the HR request as today, and an explanatory version for the user	Medium	Low		Lief, chat 29. The explanatory version carries the holidays, full dates, PTO used and so on
-PTO-138	Export	0.6	5	Open	backlog	Preview both text versions in the page, without copy, paste or print	Medium	Low		Lief, chat 29. Download and email are 2.0
-PTO-020	Planner	0.6	6	Open	backlog	Time-period selector + 2028 header + period PTO calculator	High	High	C1	Three parts, one feature.
-PTO-013	Planner	0.6	7	Open	backlog	Year pills follow the window: rolling 12-month periods once the window starts today	Medium	Low	C6	2027 / 2028 pills built under PTO-106 at v0.4.y; this row keeps the rolling-window part, with PTO-020
-PTO-132	Planner	0.6	8	Open	backlog	Start the plan mid-year from a current balance; pre-booked PTO goes with it	High	Medium		Added by Lief, chat 27. Split from PTO-095; pairs with PTO-020.
-PTO-092	Planner	0.6	9	Open	backlog	Left-pane section for entering specific PTO dates	Medium	Medium	NEW44	Added by Lief, chat 17: "Create a new section in the Left Pane that the user can enter their PTO days.
-PTO-133	Planner	0.6	10	Open	backlog	Accrual cap: a maximum balance where accrual stops; how to show and integrate it	Medium	Medium		Added by Lief, chat 27. Split from PTO-095.
-PTO-129	Planner	0.6	11	Open	backlog	Default pay period and PTO accrual by work schedule type (a teacher differs from a weekly schedule)	Medium	Medium		Added by Lief, chat 27.
-PTO-022	Planner	0.6	12	Open	backlog	Auto-plan button	Med-High	Medium	C8	Competitor parity; candidates stay the default
-PTO-021	Planner	0.6	13	Open	backlog	Strategy presets (long weekend / week / extended)	Medium	Medium	C7	Re-ranks existing candidates.
+PTO-067	Planner	0.6	1	Done	backlog	Which anchor names a break when a break holds more than one	Medium	Low-Med	NEW19	Employer Holidays name a break, all of them; else the month. Important set empty until PTO-139 (v0.6.b). Lief, chat 29
+PTO-140	UX	0.6	2	Done	backlog	PTO Inputs collapsed by default, now that the left pane is tab driven	Low	Low		PTO Inputs collapsed at load (v0.6.b). Lief, chat 29
+PTO-142	UX	0.6	3	Open	backlog	Center pane: the line between the legend/search and the calendar matches the left pane's line under its tabs	Low	Low		Lief, chat 29
+PTO-141	UX	0.6	4	Open	backlog	Tab structure for the right pane, to display the Day details	Medium	Medium		Lief, chat 29. Design to be shown to him before it is built
+PTO-015	Planner	0.6	5	Open	backlog	Efficiency display (x ratio + totals)	High	Low	C9	Math already computed.
+PTO-137	Export	0.6	6	Open	backlog	Two text versions of the PTO request: the HR request as today, and an explanatory version for the user	Medium	Low		Lief, chat 29. The explanatory version carries the holidays, full dates, PTO used and so on
+PTO-138	Export	0.6	7	Open	backlog	Preview both text versions in the page, without copy, paste or print	Medium	Low		Lief, chat 29. Download and email are 2.0
+PTO-020	Planner	0.6	8	Open	backlog	Time-period selector + 2028 header + period PTO calculator	High	High	C1	Three parts, one feature.
+PTO-013	Planner	0.6	9	Open	backlog	Year pills follow the window: rolling 12-month periods once the window starts today	Medium	Low	C6	2027 / 2028 pills built under PTO-106 at v0.4.y; this row keeps the rolling-window part, with PTO-020
+PTO-132	Planner	0.6	10	Open	backlog	Start the plan mid-year from a current balance; pre-booked PTO goes with it	High	Medium		Added by Lief, chat 27. Split from PTO-095; pairs with PTO-020.
+PTO-092	Planner	0.6	11	Open	backlog	Left-pane section for entering specific PTO dates	Medium	Medium	NEW44	Added by Lief, chat 17: "Create a new section in the Left Pane that the user can enter their PTO days.
+PTO-133	Planner	0.6	12	Open	backlog	Accrual cap: a maximum balance where accrual stops; how to show and integrate it	Medium	Medium		Added by Lief, chat 27. Split from PTO-095.
+PTO-129	Planner	0.6	13	Open	backlog	Default pay period and PTO accrual by work schedule type (a teacher differs from a weekly schedule)	Medium	Medium		Added by Lief, chat 27.
+PTO-022	Planner	0.6	14	Open	backlog	Auto-plan button	Med-High	Medium	C8	Competitor parity; candidates stay the default
+PTO-021	Planner	0.6	15	Open	backlog	Strategy presets (long weekend / week / extended)	Medium	Medium	C7	Re-ranks existing candidates.
 PTO-016	Planner	0.6		Rejected	backlog	Merged multi-holiday breaks	Medium	Medium	C10	Rejected by Lief, chat 29: the cards are functional as-is and stay independent
 PTO-099	Calendar	0.6		Rejected	backlog	Christmas Eve and New Year Eve label collisions	Low	Low	NEW51	Rejected by Lief, chat 29: both readings are correct as stated; nobody will perceive it year to year
 PTO-122	Calendar	0.7	1	Open	backlog	Event provenance: source link, license and authority tier for every calendar entry	High	High		Added by Lief, chat 20. Umbrella for the 0.7 data effort: re-source every entry independently of calendarr.
