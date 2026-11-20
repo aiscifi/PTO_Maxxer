@@ -82,7 +82,7 @@ button, input, select { font: inherit; color: inherit; }
 /* PTO-144: one group per year, spread evenly between the title and the scenario tabs */
 @media (min-width: 1200px) { .mast-tools { flex-wrap: nowrap; } .mast-tools > * { flex: none; } .mast-tools > .scn { flex: 0 0 270px; } }   /* one row of tools, so the two groups have the room between */
 .meter { display: flex; flex-wrap: wrap; justify-content: space-evenly; align-items: stretch; gap: 8px 18px; }
-.mgrp { display: grid; grid-template-columns: repeat(3, minmax(58px, auto)); gap: 4px 12px; align-items: stretch; }
+.mgrp { display: grid; grid-template-columns: repeat(3, minmax(58px, auto)); gap: 4px 12px; align-items: stretch; } .mgrp[hidden] { display: none; }   /* PTO-151: the grid rule above was overriding the hidden attribute, so a year switched off stayed in view */
 .mgrp .myr { grid-column: 1 / -1; font-family: var(--f-data); font-size: 13px; font-weight: 600; color: var(--ink); text-align: center; border-bottom: 1px solid var(--line); padding-bottom: 2px; }
 .meter .mh { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; align-self: end; text-align: center; }
 .meter .my { font-family: var(--f-data); font-weight: 600; font-size: 13px; color: var(--muted); align-self: center; padding-right: 4px; }
