@@ -118,7 +118,7 @@ const S = {
 const PTO = new Set(), OPEN = new Set();
 // PTO-132: pre-existing PTO, days already approved. They are days off and draw on the balance, but they are not part of
 // the request: no click changes them, the PTO Requests Reset leaves them, and the HR text never lists them.
-const PRE = new Set();
+const PRE = new Set(), PRENAME = new Map();   // PRENAME: a run's own title, keyed by its first day; none means "Pre-existing PTO"
 const SEL = new Set(TOP.filter(t => t.def).flatMap(t => LEAVES_OF(t.id)));
 
 // ---------- events by day (offset 1 for the lead-in day before Jan 1) ----------
@@ -567,10 +567,26 @@ function place(p) { p.ev = occur(p).map(i => { const e = { n: p.name, path: "per
   const day = at(i); let k = 0; while (k < day.length && day[k].bank) k++; day.splice(k, 0, e); return [i, e]; }); }
 function unplace(p) { for (const [i, e] of p.ev) { const day = at(i); day.splice(day.indexOf(e), 1); } p.ev = []; }
 // Typing: digits become mm/dd as you go ("312" → 03/12, "1/5" → 01/05); backspace removes the slash too.
-// mm/dd/yy as it is typed: digits only, the slashes put in for the typist
-function maskMDY(raw, deleting) { const d = raw.replace(/\D/g, "").slice(0, 6), n = d.length;
+// mm/dd/yy as it is typed: digits only, the slashes put in for the typist. The caret stays where the typist put
+// it (it used to jump to the end on every keystroke, so an edit in the middle landed on the year), and in a full
+// field a digit typed in the middle replaces the one after the caret instead of being refused (Lief, chat 30).
+function maskMDY(raw, deleting) { let d = raw.replace(/\D/g, ""); if (d.length >= 8) d = d.slice(0, 4) + d.slice(6, 8); d = d.slice(0, 6); const n = d.length;
   return d.slice(0, 2) + (n > 2 || (!deleting && n === 2) ? "/" : "") + d.slice(2, 4) + (n > 4 || (!deleting && n === 4) ? "/" : "") + d.slice(4); }
-const maskOn = el => el.addEventListener("input", ev => { const v = maskMDY(el.value, (ev.inputType || "").startsWith("delete")); if (v !== el.value) el.value = v; });
+function maskOn(el) {
+  el.addEventListener("beforeinput", ev => {
+    if (ev.inputType !== "insertText" || !/^\d$/.test(ev.data || "") || el.selectionStart !== el.selectionEnd) return;
+    if (el.value.replace(/\D/g, "").length < 6) return;
+    let p = el.selectionStart; if (el.value[p] === "/") p++;
+    if (p >= el.value.length) ev.preventDefault(); else el.setSelectionRange(p, p + 1);   // overwrite the next digit
+  });
+  el.addEventListener("input", ev => {
+    const del = (ev.inputType || "").startsWith("delete"), at = el.selectionStart ?? el.value.length, before = el.value.slice(0, at).replace(/\D/g, "").length;
+    const v = maskMDY(el.value, del); if (v !== el.value) el.value = v;
+    let p = 0, seen = 0; while (p < v.length && seen < before) { if (/\d/.test(v[p])) seen++; p++; }
+    if (!del && v[p] === "/") p++;   // step over the slash just passed
+    try { el.setSelectionRange(p, p); } catch (e) {}
+  });
+}
 function maskDate(raw, deleting) {
   const s = raw.replace(/[^\d/]/g, ""), slash = s.indexOf("/"); let m, d;
   if (slash >= 0) { m = s.slice(0, slash).replace(/\D/g, ""); d = s.slice(slash + 1).replace(/\D/g, ""); if (m.length === 1) m = "0" + m; }
@@ -1137,7 +1153,8 @@ function renderBlocks() {
     // Lief, chat 10: cost first, then what it buys, then the span. "1 PTO day" beside "2 days off"
     // read as a contradiction until the arrow made the two causal.
     const nA = x.p.filter(k => AH.has(k)).length;   // PTO-095: the card that holds the days ahead of accrual says so
-    go.innerHTML = `<span class="o">${plural(x.p.length, "PTO day")} \u2192 ${plural(x.b - x.a + 1, "day")} off \u00b7 ${mult(x.b - x.a + 1, x.p.length)}</span><span class="d">${x.a === x.b ? short(x.a) : `${short(x.a)} to ${short(x.b)}`}</span>${nA ? `<span class="w">${plural(nA, "PTO day")} ahead of accrual</span>` : ""}`;
+    let nP = 0; for (let k = x.a; k <= x.b; k++) if (PRE.has(k)) nP++;   // PTO-132: and the one that counts pre-existing days among its days off says that
+    go.innerHTML = `<span class="o">${plural(x.p.length, "PTO day")} \u2192 ${plural(x.b - x.a + 1, "day")} off \u00b7 ${mult(x.b - x.a + 1, x.p.length)}</span><span class="d">${x.a === x.b ? short(x.a) : `${short(x.a)} to ${short(x.b)}`}</span>${nP ? `<span class="pn">includes ${plural(nP, "pre-existing day")}</span>` : ""}${nA ? `<span class="w">${plural(nA, "PTO day")} ahead of accrual</span>` : ""}`;
     go.addEventListener("click", () => { curBreak = x.a; selDay = x.p[0]; candDays = new Set(x.p); refreshYear(); renderDetail(); renderBlocks();
       CELLS.get(x.a)?.scrollIntoView({ block: "center", behavior: "smooth" });   // centre the week the break starts in
       setTimeout(() => { candDays = new Set(); refreshYear(); }, 1600); });
@@ -1186,7 +1203,7 @@ function planLines() {
     for (let k = x.a; k <= x.b; k++) for (const e of at(k)) if (e.pers) lines.push(`${e.n}: ${fullDay(k)}`);
     for (let k = x.a; k <= x.b; k++) { if (!MAND.has(k)) continue; let j = k; while (j < x.b && MAND.has(j + 1) && MAND.get(j + 1) === MAND.get(k)) j++;
       lines.push(`${MAND.get(k)}: ${k === j ? fullDay(k) : `${fullDay(k)} to ${fullDay(j)}`}`); k = j; }
-    for (let k = x.a; k <= x.b; k++) if (PRE.has(k)) lines.push(`Pre-existing PTO: ${fullDay(k)}`);
+    for (let k = x.a; k <= x.b; k++) if (PRE.has(k)) lines.push(`${preName(preRuns().find(r => r.days.includes(k)))}: ${fullDay(k)}`);
     const nA = x.p.filter(k => AH.has(k)).length;
     if (nA) lines.push(`${plural(nA, "PTO day")} ${nA === 1 ? "is" : "are"} ahead of accrual`);
     lines.push("");
@@ -1423,6 +1440,7 @@ $("st-today").addEventListener("click", ev => { ev.stopPropagation(); startToday
 // Typed as a date or a range (06/21/27-06/25/27), in every mode. Only workdays are kept; nothing before the
 // starting date is taken, but a day already past on the real calendar is, because it did use the balance. A day
 // that was picked as PTO becomes pre-existing. The list shows runs: days joined across the days off between them.
+const PRE_T = "Pre-existing PTO", preName = r => PRENAME.get(r.a) || PRE_T;
 const preErr = (m, el) => { $("pre-err").textContent = m; for (const k of ["pre-a", "pre-b"]) $(k).removeAttribute("aria-invalid"); if (m) (el || $("pre-a")).setAttribute("aria-invalid", "true"); };
 function preRuns() {
   const out = [];
@@ -1433,6 +1451,7 @@ function preRuns() {
 }
 function renderPre() {
   const ul = $("pre-list"), box = $("preblocks"), runs = preRuns(); ul.innerHTML = ""; box.innerHTML = ""; $("preh").hidden = !runs.length;
+  for (const k of [...PRENAME.keys()]) if (!runs.some(r => r.a === k)) PRENAME.delete(k);   // a title goes with its run
   const md = i => { const d = dateOf(i); return `${MSH[d.getMonth()]} ${d.getDate()}`; };
   for (const r of runs) {
     const span = r.a === r.b ? `${DSH[dowOf(r.a)]}, ${md(r.a)}, ${yearOf(r.a)}` : `${md(r.a)} \u2013 ${md(r.b)}, ${yearOf(r.b)}`, n = r.days.length;
@@ -1440,10 +1459,17 @@ function renderPre() {
     const rm = (cls, what) => { const x = document.createElement("button"); x.type = "button"; x.className = cls; x.textContent = "\u00d7"; x.title = "Remove"; x.setAttribute("aria-label", `Remove ${what}`); x.addEventListener("click", drop); return x; };
     const li = document.createElement("li"), t = document.createElement("span"); t.textContent = span + (n > 1 ? ` \u00b7 ${n} days` : "");
     li.append(t, rm("x", t.textContent)); ul.appendChild(li);
-    // the same run as a card in PTO Requests: marked, removable, and outside every total
-    const card = document.createElement("div"), head = document.createElement("div"), ti = document.createElement("span"), go = document.createElement("button");
-    card.className = "brk pre"; head.className = "bh"; ti.className = "bt"; ti.textContent = "Pre-existing PTO"; head.append(ti, rm("bx", `pre-existing PTO, ${span}`));
-    go.type = "button"; go.className = "bgo"; go.innerHTML = `<span class="o">${plural(n, "day")} already approved</span><span class="d">${esc(span)}</span>`;
+    // the same run as a card in PTO Requests: thin, greyed, two lines, removable, its title editable, outside every total
+    const card = document.createElement("div"), head = document.createElement("div"), ti = document.createElement("button"), pc = document.createElement("span"), go = document.createElement("button");
+    card.className = "brk pre"; head.className = "bh"; ti.type = "button"; ti.className = "bt"; ti.textContent = preName(r); ti.title = "Click to rename";
+    ti.addEventListener("click", () => {
+      const inp = document.createElement("input"); inp.type = "text"; inp.className = "bname"; inp.value = ti.textContent; inp.maxLength = 40; inp.setAttribute("aria-label", "Name this time off");
+      ti.replaceWith(inp); inp.focus(); inp.select(); let settled = false;
+      const done = keep => { if (settled) return; settled = true; if (keep) { const v = inp.value.trim(); if (v && v !== PRE_T) PRENAME.set(r.a, v); else PRENAME.delete(r.a); } renderPre(); };
+      inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); done(true); } else if (e.key === "Escape") { e.preventDefault(); done(false); } });
+      inp.addEventListener("blur", () => done(true)); });
+    pc.className = "pc"; pc.textContent = `\u2013 ${plural(n, "day")}`; head.append(ti, pc, rm("bx", `${preName(r)}, ${span}`));
+    go.type = "button"; go.className = "bgo"; go.title = "Show on the calendar"; go.innerHTML = `<span class="d">${esc(span)}</span>`;
     go.addEventListener("click", () => { selDay = r.a; refreshYear(); renderDetail(); CELLS.get(r.a)?.scrollIntoView({ block: "center", behavior: "smooth" }); });
     card.append(head, go); box.appendChild(card);
   }
@@ -1496,7 +1522,7 @@ function snapshot() {
     grant: Object.fromEntries(YEARS.map(y => [y, S.bal[y].grant])), carry: Object.fromEntries(YEARS.map(y => [y, S.bal[y].carry])),
     pin: { mode: S.pin.mode, cad: S.pin.cad, pay: S.pin.pay },
     start: { d: S.start.d, bal: S.start.bal, per: S.start.per },
-    pre: [...PRE].sort((a, b) => a - b),
+    pre: [...PRE].sort((a, b) => a - b), prename: [...PRENAME],
     pto: [...PTO].sort((a, b) => a - b),
     pers: PERS.map(p => ({ id: p.id, m: p.m, d: p.d, name: p.name, named: !!p.named, mode: p.mode })),
     brk: [...BRKNAME].map(([k, r]) => [k, { name: r.name, days: (r.days || []).slice(), user: !!r.user, pers: !!r.pers }]),
@@ -1528,6 +1554,7 @@ function applyScenario(d) {
     pay: typeof pn.pay === "string" && mandIdx(pn.pay) !== null ? pn.pay : null };
   const sd = obj(d.start); S.start = { d: typeof sd.d === "string" && startIdx(sd.d) !== null ? sd.d : null, bal: null, per: null }; if (S.start.d) { S.start.bal = num(sd.bal); S.start.per = num(sd.per); } startSync();
   PRE.clear(); for (const i of arr(d.pre)) if (Number.isInteger(i) && inRange(i)) PRE.add(i);
+  PRENAME.clear(); for (const e of arr(d.prename)) if (Array.isArray(e) && Number.isInteger(e[0]) && typeof e[1] === "string") PRENAME.set(e[0], e[1].slice(0, 40));
   PTO.clear(); for (const i of arr(d.pto)) if (Number.isInteger(i) && inRange(i) && !PRE.has(i)) PTO.add(i);
   for (const r of arr(d.pers)) {
     if (!r || !persValid(mmdd(r.m, r.d)) || PERS.some(p => p.m === r.m && p.d === r.d)) continue;
