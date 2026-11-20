@@ -1,9 +1,9 @@
 ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note
 PTO-067	Planner	0.6	1	Done	backlog	Which anchor names a break when a break holds more than one	Medium	Low-Med	NEW19	Employer Holidays name a break, all of them; else the month. Important set empty until PTO-139 (v0.6.b). Lief, chat 29
 PTO-140	UX	0.6	2	Done	backlog	PTO Inputs collapsed by default, now that the left pane is tab driven	Low	Low		PTO Inputs collapsed at load (v0.6.b). Lief, chat 29
-PTO-142	UX	0.6	3	Open	backlog	Center pane: the line between the legend/search and the calendar matches the left pane's line under its tabs	Low	Low		Lief, chat 29
-PTO-141	UX	0.6	4	Open	backlog	Tab structure for the right pane, to display the Day details	Medium	Medium		Lief, chat 29. Design to be shown to him before it is built
-PTO-015	Planner	0.6	5	Open	backlog	Efficiency display (x ratio + totals)	High	Low	C9	Math already computed.
+PTO-142	UX	0.6	3	Done	backlog	Center pane: the line between the legend/search and the calendar matches the left pane's line under its tabs	Low	Low		One 2px line level across the three panes; legend reads Holiday (v0.6.c). Lief, chat 29
+PTO-141	UX	0.6	4	Done	backlog	Tab structure for the right pane, to display the Day details	Medium	Medium		Two tabs, PTO Requests and Day details (v0.6.c). Lief, chat 29
+PTO-015	Planner	0.6	5	Done	backlog	Efficiency display (x ratio + totals)	High	Low	C9	Multiplier on the Maxxer card, break card and summary (v0.6.c); the user's text is PTO-137. Lief, chat 29
 PTO-137	Export	0.6	6	Open	backlog	Two text versions of the PTO request: the HR request as today, and an explanatory version for the user	Medium	Low		Lief, chat 29. The explanatory version carries the holidays, full dates, PTO used and so on
 PTO-138	Export	0.6	7	Open	backlog	Preview both text versions in the page, without copy, paste or print	Medium	Low		Lief, chat 29. Download and email are 2.0
 PTO-020	Planner	0.6	8	Open	backlog	Time-period selector + 2028 header + period PTO calculator	High	High	C1	Three parts, one feature.

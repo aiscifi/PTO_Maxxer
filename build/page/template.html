@@ -15,6 +15,7 @@
   --f-body: "Public Sans", "Segoe UI", system-ui, sans-serif;
   --f-data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --r: 6px;
+  --bar: 50px;   /* PTO-142: the height of the bar at the top of each pane (side-pane tabs, calendar toolbar) */
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #0E121A; --surface: #161C27; --ink: #E7EBF3; --muted: #9AA3B6; --line: #2A3344;
@@ -351,8 +352,15 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .ltabs { display: none; }
 .ypills { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 5px; margin-top: 8px; }
 @media (min-width: 901px) {
-  .ltabs { display: grid; grid-template-columns: repeat(3, 1fr); flex: none; position: sticky; top: 0; z-index: 3; background: var(--bg); border-bottom: 2px solid var(--line); }
-  .ltabs button { border: none; border-bottom: 2px solid transparent; margin-bottom: -2px; background: none; padding: 6px 4px 8px; font-family: var(--f-display); font-size: 15px; font-weight: 700; color: var(--muted); cursor: pointer; white-space: nowrap; }
+  /* PTO-142: the tabs of both side panes and the calendar's toolbar are one bar: the same height (--bar) and the same 2px line under it, so the line runs level across the three panes. */
+  .ltabs { display: grid; grid-template-columns: repeat(3, 1fr); flex: none; position: sticky; top: 0; z-index: 3; background: var(--bg); border-bottom: 2px solid var(--line); box-sizing: border-box; min-height: var(--bar); }
+  /* PTO-141: the right pane's two tabs, PTO Requests and Day details. The tab names the panel, so the panel's own title is not repeated. */
+  .rtabs { grid-template-columns: repeat(2, 1fr); }
+  .right[data-tab="req"] > #p-detail, .right[data-tab="detail"] > #p-req { display: none; }
+  .right > #p-req > h2, .right > #p-detail > summary { display: none; }
+  .right > #p-req > .sumline { margin-top: 0; }
+  .detail:empty::before { content: "Select a day on the calendar to see its details."; font-size: 13px; color: var(--muted); }
+  .ltabs button { border: none; border-bottom: 2px solid transparent; margin-bottom: -2px; background: none; padding: 6px 4px 8px; font-family: var(--f-display); font-size: 15px; font-weight: 700; color: var(--muted); cursor: pointer; white-space: nowrap; }   /* the buttons fill the bar, so the selected tab's underline sits on the line */
   .ltabs button:hover { color: var(--ink); }
   .ltabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
   .ltabs button:focus-visible { outline-offset: -2px; }
@@ -382,7 +390,7 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
    Wide layout only -- below 901px the page scrolls as one and a sticky bar would eat phone screen. */
 @media (min-width: 901px) {
   .toolbar { position: sticky; top: 0; z-index: 15; background: var(--bg); margin-bottom: 12px;
-    padding: 4px 0 9px; border-bottom: 1px solid var(--line); box-shadow: 0 8px 10px -9px rgba(0,0,0,.3); }
+    padding: 4px 0 6px; border-bottom: 2px solid var(--line); box-sizing: border-box; min-height: var(--bar); }   /* PTO-142: the left pane's line, no shadow */
 }
 .legend { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 4px 12px; font-size: 12px; color: var(--muted); flex: 1 1 auto; min-width: 0; }
 /* Left justified (Lief, chat 15). PTO-084 revisits the whole toolbar at 0.8. */
@@ -761,7 +769,7 @@ textarea.copytext { width: 100%; min-height: 110px; margin-top: 6px; font-family
         <div class="legend" aria-label="Legend">
           <span><i class="lg off"></i>Day off</span>
           <span><i class="lg pto"></i>PTO</span>
-          <span><i class="lg legal"></i>Federal holiday</span>
+          <span><i class="lg legal"></i>Holiday</span>
           <span><i class="lg str"></i>Break</span>
           <span><i class="lg pers"></i>Reminders</span>
           <span id="lg-pay"><span class="pbag"><svg class="i" aria-hidden="true"><use href="#i-moneybag"/></svg></span>Payday</span>
@@ -777,8 +785,12 @@ textarea.copytext { width: 100%; min-height: 110px; margin-top: 6px; font-family
     </main>
 
     <div class="gutter" id="g-right" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize the right column. Arrow keys adjust, double-click resets."><button class="phandle" id="ph-right" type="button" aria-expanded="true" aria-controls="rpane" aria-label="Collapse the right pane"><svg aria-hidden="true"><use href="#i-chev"/></svg></button></div>
-    <aside class="right" id="rpane">
-      <section class="panel" aria-labelledby="h-pto">
+    <aside class="right" id="rpane" data-tab="req">
+      <div class="ltabs rtabs" id="rtabs" role="tablist" aria-label="Right pane">
+        <button type="button" role="tab" data-t="req" aria-selected="true">PTO Requests</button>
+        <button type="button" role="tab" data-t="detail" aria-selected="false" tabindex="-1">Day details</button>
+      </div>
+      <section class="panel" id="p-req" aria-labelledby="h-pto">
         <h2 id="h-pto">PTO Requests</h2>
         <div class="sumline" id="sumline"></div>
         <div class="blocks" id="blocks"></div>
