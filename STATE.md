@@ -3,7 +3,7 @@
 One page, maintained by Claude at the close of each main-thread session. Procedure and the two-thread
 rules are in `README.md`; style is in `docs/working-agreement.md`. Rows, statuses and the current
 version are not restated here: run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/20/2026 (chat 31, in progress: Starting Date step 3 built and approved at v0.6.p, PTO-020 and PTO-013 Done; PTO-149 Special PTO built at v0.6.q, awaiting Lief's review).
+Last updated: 11/20/2026 (chat 31, in progress: PTO-020, PTO-013 and PTO-149 Done; PTO-151 tune-ups built at v0.6.r, awaiting Lief's review; PTO-133 next).
 
 **The 0.7 event data thread (PTO-122, PTO-123) runs in parallel: `docs/data-sources/EVENT-DATA-STATE.md`.
 Not restated here.**
@@ -12,8 +12,8 @@ Not restated here.**
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.6.q**, version id `1795206618-0f9d`, sha256 `283a72f0...6ee81760` (checked against
-  `list_files` after the publish, chat 31). The next publish label is **v0.6.r** (labels carry the backlog version being worked). Labels carry the backlog
+- Live version: **v0.6.r**, version id `1795211206-5777`, sha256 `daf087d2...cb6b5ac87` (checked against
+  `list_files` after the publish, chat 31). The next publish label is **v0.6.s** (labels carry the backlog version being worked). Labels carry the backlog
   version being worked (Lief, chat 28); v0.4.y and v0.5.a are the same page.
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
@@ -77,11 +77,13 @@ a PDF where the viewer swallows the print dialog). PTO-132 at v0.6.n, PTO-092 me
 - mm/dd/yy fields share one mask (`maskOn`): slashes typed for you, caret kept, overwrite in a full field. A calendar day click
   no longer switches the right tab.
 
-**PTO-149, Special PTO: built at v0.6.q on Lief's decisions, In progress until he reviews it.** Panel `#p-special` after PTO Inputs, closed at
-load; pills `#sx-pre` (Pre-approved, first) and `#sx-mand` (Leave/Shutdown), view state `SX`; blocks `#sx-pre-box` and `#mand`. 'Pre-existing' is now
-'Pre-approved' and 'Mandated' is 'Leave/Shutdown' everywhere the user reads (code names PRE and MAND are unchanged). PTO Requests is one list
-(`specialCards`, `specialCard`, `.brk.pre`, `.brk.pre.mand`); `#preh` and `#preblocks` are gone. Your Schedule's Reset no longer clears Leave/Shutdown.
-Assumptions awaiting his word are in `decisions/PTO-149.md`.
+**PTO-149, Special PTO: Done (v0.6.q, approved).** Panel `#p-special` after PTO Inputs; pills `#sx-pre` and `#sx-mand`, view state `SX`. 'Pre-approved' and
+'Leave/Shutdown' are the user's words; the code names PRE and MAND are unchanged. PTO Requests is one list (`specialCards`, `specialCard`).
+
+**PTO-151, tune-ups: built at v0.6.r, In progress until Lief reviews it.** The page opens on the PTO Maxxer tab with both years on; a year off there
+leaves the masthead (`renderMeter` reads `YF.sug`). Starting Date is titled Calendar View (ids still `p-start`, `h-start`). Search and the notes moved
+to the Events tab (`.left > .search`, `#p-notes`). Leave/shutdown days are marked in violet (`--leave`, `.day.leave`). Assumptions awaiting his word
+are in `decisions/PTO-151.md`.
 Then PTO-133; PTO-129; PTO-022 with PTO-021 last. PTO-148 is unordered. New at 2.0: PTO-147, PTO-150. New at 0.8: PTO-146.
 
 **PTO-145 (open, not reproduced):** the right pane and the masthead tools right of Plan A went dead for Lief three times until a
