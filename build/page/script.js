@@ -1083,7 +1083,7 @@ function renderBlocks() {
       setTimeout(() => { candDays = new Set(); refreshYear(); }, 1600); });
     card.append(head, go); el.appendChild(card);
   }
-  for (const id of ["copy", "clear", "pdf"]) $(id).disabled = !bl.length;
+  for (const id of ["view", "clear"]) $(id).disabled = !bl.length;
 }
 const DFULL = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 const reqDay = i => { const d = dateOf(i); return `${MSH[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()} (${DFULL[d.getDay()]})`; };
@@ -1102,11 +1102,53 @@ function requestLines() {
   lines.push("", "Thank you,");
   return lines;
 }
-const toast = m => { $("toast").textContent = m; clearTimeout(toast.t); toast.t = setTimeout(() => $("toast").textContent = "", 4000); };
-$("copy").addEventListener("click", () => {
-  const txt = requestLines().join("\n"), ta = $("reqtext");
-  const fallback = () => { ta.hidden = false; ta.value = txt; ta.select(); toast("Select the text below and copy it."); };
-  try { navigator.clipboard.writeText(txt).then(() => toast("Copied. Paste it into your request."), fallback); } catch (e) { fallback(); }
+const toast = m => { ($("reqwin").open ? reqMsg : toast0)(m); };
+const toast0 = m => { $("toast").textContent = m; clearTimeout(toast.t); toast.t = setTimeout(() => $("toast").textContent = "", 4000); };
+// PTO-137: the second text, for the person planning. Each break with its title, full dates, what it costs and
+// buys, the holidays, reminders and mandated days inside it, and every PTO day on its own line; then one balance
+// line per year. Plain ASCII ("->", "2.3x") so it survives a paste anywhere and the PDF fallback's built-in font.
+const fullDay = i => { const d = dateOf(i); return `${DFULL[d.getDay()]}, ${MNAMES[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`; };
+const multTxt = (off, pto) => mult(off, pto).replace("×", "x");
+function planLines() {
+  const bl = segments(); if (!bl.length) return [];
+  const B = balance(), AH = accrual().ahead, acc = S.pin.mode === "accrued", off = bl.reduce((n, x) => n + (x.b - x.a + 1), 0);
+  const lines = ["My PTO plan", "", `${plural(PTO.size, "PTO day")} -> ${plural(off, "day")} off in ${plural(bl.length, "break")} (${multTxt(off, PTO.size)} per PTO day)`, ""];
+  for (const x of bl) {
+    const n = x.b - x.a + 1;
+    lines.push(brkTitle(x), x.a === x.b ? fullDay(x.a) : `${fullDay(x.a)} to ${fullDay(x.b)}`, `${plural(x.p.length, "PTO day")} -> ${plural(n, "day")} off (${multTxt(n, x.p.length)})`);
+    for (let k = x.a; k <= x.b; k++) { const h = bankAt(k); if (h) lines.push(`Holiday: ${fullDay(k)} (${bankLabel(h)})`); }
+    for (let k = x.a; k <= x.b; k++) for (const e of at(k)) if (e.pers) lines.push(`Reminder: ${fullDay(k)} (${e.n})`);
+    for (let k = x.a; k <= x.b; k++) { if (!MAND.has(k)) continue; let j = k; while (j < x.b && MAND.has(j + 1) && MAND.get(j + 1) === MAND.get(k)) j++;
+      lines.push(`Mandated: ${k === j ? fullDay(k) : `${fullDay(k)} to ${fullDay(j)}`} (${MAND.get(k)})`); k = j; }
+    x.p.forEach((k, q) => lines.push(`${q ? "     " : "PTO: "}${fullDay(k)}`));
+    const nA = x.p.filter(k => AH.has(k)).length;
+    if (nA) lines.push(`${plural(nA, "PTO day")} ${nA === 1 ? "is" : "are"} ahead of accrual`);
+    lines.push("");
+  }
+  for (const y of YEARS.filter(y => usedIn(y))) {
+    const over = B[y].left < 0 ? `${plural(-B[y].left, "PTO day")} over your ${y} balance` : "";
+    lines.push(acc ? `${y} PTO: ${R0(balIn(y, "grant"))} accrued over the year, ${B[y].used} used in this plan${over ? ", " + over : ""}`
+      : `${y} PTO: ${B[y].avail} available, ${B[y].used} used in this plan, ${over || B[y].left + " remaining"}`);
+  }
+  return lines;
+}
+// PTO-138: View opens a window with both texts. Copy puts both on the clipboard under their headings; Print opens
+// the print dialog with only the two texts on the page. Where the viewer swallows window.print() (the Claude
+// artifact frame does: no beforeprint fires), Print saves a PDF of both instead.
+const bothLines = () => ["HR REQUEST", "", ...requestLines(), "", "", "MY PLAN", "", ...planLines().slice(2)];
+const reqMsg = m => { const e = $("req-msg"); e.textContent = m; clearTimeout(reqMsg.t); reqMsg.t = setTimeout(() => e.textContent = "", 5000); };
+$("view").addEventListener("click", ev => {
+  ev.stopPropagation(); disarmClear();
+  $("req-hr").textContent = requestLines().join("\n"); $("req-me").textContent = planLines().join("\n"); $("req-msg").textContent = "";
+  const w = $("reqwin"); if (w.showModal) w.showModal(); else w.setAttribute("open", "");
+});
+const closeReq = () => { const w = $("reqwin"); if (w.close) w.close(); else w.removeAttribute("open"); };
+$("reqwin-x").addEventListener("click", closeReq);
+$("reqwin").addEventListener("click", ev => { if (ev.target === $("reqwin")) closeReq(); });   // a click on the backdrop
+$("req-copy").addEventListener("click", () => {
+  const txt = bothLines().join("\n");
+  const fallback = () => { const r = document.createRange(); r.selectNodeContents($("reqwin-b")); const g = getSelection(); g.removeAllRanges(); g.addRange(r); reqMsg("Both texts are selected. Press Ctrl+C (or Cmd+C) to copy."); };
+  try { navigator.clipboard.writeText(txt).then(() => reqMsg("Copied both texts."), fallback); } catch (e) { fallback(); }
 });
 const disarmClear = () => { const c = $("clear"); if (!c.dataset.arm) return; delete c.dataset.arm; c.removeAttribute("aria-label"); clearTimeout(c.t); $("toast").textContent = ""; };
 $("clear").addEventListener("click", ev => {
@@ -1132,7 +1174,7 @@ async function offer(filename, data, done, type = "application/pdf") {
     catch (e) { if (e && e.code === "declined") { toast("Download cancelled."); return; } }
   }
   try { blobSave(filename, data, type); toast(done); }
-  catch (e) { toast("Download isn't available here. Use Copy request."); }
+  catch (e) { toast("Download isn't available here. Use Copy."); }
 }
 // Print: the viewer blocks the print dialog, so build a PDF the viewer can save and print.
 let jspdf = null;
@@ -1141,23 +1183,30 @@ function loadPdfLib() {
   return jspdf || (jspdf = new Promise((ok, no) => { const s = document.createElement("script");
     s.src = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"; s.onload = () => ok(window.jspdf); s.onerror = () => { jspdf = null; no(); }; document.head.appendChild(s); }));
 }
-$("pdf").addEventListener("click", async () => {
-  const b = $("pdf"); b.disabled = true; b.textContent = "Preparing…";
+async function printPdf() {
   try {
     const { jsPDF } = await loadPdfLib(), doc = new jsPDF({ unit: "pt", format: "letter" });
-    const lines = requestLines(); let y = 72;
+    const heads = new Set(["HR REQUEST", "MY PLAN"]); let y = 72, n = 0;
     doc.setFontSize(11);
-    lines.forEach((l, n) => {
+    for (const l of bothLines()) {
+      if (l === "MY PLAN") { doc.addPage(); y = 72; }
       if (y > 720) { doc.addPage(); y = 72; }
-      doc.setFont("helvetica", n === 0 ? "bold" : "normal");
-      if (l) doc.text(l, l.startsWith("* ") ? 90 : 72, y); y += l ? 16 : 10;
-    });
-    const pdf = doc.output("arraybuffer");
-    await offer(`pto-request-${[...new Set([...PTO].map(yearOf))].sort().join("-")}.pdf`, pdf, "PDF saved. Open it to print.");
-  } catch (e) { toast("Couldn't build the PDF here. Use Copy request."); }
-  b.disabled = !PTO.size; b.textContent = "Print (PDF)";
+      doc.setFont("helvetica", heads.has(l) ? "bold" : "normal");
+      if (l) doc.text(l.replace(/^     /, "         "), l.startsWith("* ") ? 90 : 72, y); y += l ? 16 : 10; n++;
+    }
+    await offer(`pto-request-${[...new Set([...PTO].map(yearOf))].sort().join("-")}.pdf`, doc.output("arraybuffer"), "The print dialog isn't available here, so a PDF was saved. Open it to print.");
+  } catch (e) { reqMsg("Couldn't print here. Use Copy."); }
+}
+$("req-print").addEventListener("click", async () => {
+  const b = $("req-print"); let fired = false; const mark = () => { fired = true; };
+  window.addEventListener("beforeprint", mark, { once: true });
+  document.body.classList.add("printreq");
+  try { window.print(); } catch (e) {}
+  await new Promise(r => setTimeout(r, 400));
+  window.removeEventListener("beforeprint", mark); document.body.classList.remove("printreq");
+  if (fired) return;
+  b.disabled = true; b.textContent = "Preparing…"; await printPdf(); b.disabled = false; b.textContent = "Print";
 });
-
 // ---------- search ----------
 const ALL = []; BYDAY.forEach((day, k) => day.forEach(e => ALL.push({ i: k - OFF, e, k: (e.n + " " + (e.al || []).join(" ") + " " + (e.top === "world" || e.top === "region" ? leafName(e.path) : "")).toLowerCase() })));
 $("q").addEventListener("input", () => {
@@ -1320,7 +1369,7 @@ function applyScenario(d) {
   BRKNAME.clear(); for (const e of arr(d.brk)) if (Array.isArray(e) && e[1] && typeof e[1].name === "string")
     BRKNAME.set(e[0], { name: e[1].name, days: arr(e[1].days).slice(), user: !!e[1].user, pers: !!e[1].pers });
   SUGPICK.clear(); for (const e of arr(d.pick)) if (Array.isArray(e)) SUGPICK.set(String(e[0]), String(e[1]));
-  selDay = null; curBreak = null; candDays = new Set(); disarmClear(); $("reqtext").hidden = true;
+  selDay = null; curBreak = null; candDays = new Set(); disarmClear();
   prune(); renderSchedule(); ptoChanged(); filtersChanged();
 }
 const scnSerial = () => JSON.stringify({ v: 1, years: YEARS, cur: SCN.cur, theme: ROOT.dataset.theme || null, list: SCN.list });

@@ -4,8 +4,8 @@ PTO-140	UX	0.6	2	Done	backlog	PTO Inputs collapsed by default, now that the left
 PTO-142	UX	0.6	3	Done	backlog	Center pane: the line between the legend/search and the calendar matches the left pane's line under its tabs	Low	Low		One 2px line level across the three panes; legend reads Holiday (v0.6.c). Lief, chat 29
 PTO-141	UX	0.6	4	Done	backlog	Tab structure for the right pane, to display the Day details	Medium	Medium		Two tabs, PTO Requests and Day details (v0.6.c). Lief, chat 29
 PTO-015	Planner	0.6	5	Done	backlog	Efficiency display (x ratio + totals)	High	Low	C9	Multiplier on the Maxxer card, break card and summary (v0.6.c); the user's text is PTO-137. Lief, chat 29
-PTO-137	Export	0.6	6	Open	backlog	Two text versions of the PTO request: the HR request as today, and an explanatory version for the user	Medium	Low		Lief, chat 29. The explanatory version carries the holidays, full dates, PTO used and so on
-PTO-138	Export	0.6	7	Open	backlog	Preview both text versions in the page, without copy, paste or print	Medium	Low		Lief, chat 29. Download and email are 2.0
+PTO-137	Export	0.6	6	Done	backlog	Two text versions of the PTO request: the HR request as today, and an explanatory version for the user	Medium	Low		Lief, chat 29. The explanatory version carries the holidays, full dates, PTO used and so on
+PTO-138	Export	0.6	7	Done	backlog	Preview both text versions in the page, without copy, paste or print	Medium	Low		Lief, chat 29. Download and email are 2.0
 PTO-020	Planner	0.6	8	Open	backlog	Time-period selector + 2028 header + period PTO calculator	High	High	C1	Three parts, one feature.
 PTO-013	Planner	0.6	9	Open	backlog	Year pills follow the window: rolling 12-month periods once the window starts today	Medium	Low	C6	2027 / 2028 pills built under PTO-106 at v0.4.y; this row keeps the rolling-window part, with PTO-020
 PTO-132	Planner	0.6	10	Open	backlog	Start the plan mid-year from a current balance; pre-booked PTO goes with it	High	Medium		Added by Lief, chat 27. Split from PTO-095; pairs with PTO-020.

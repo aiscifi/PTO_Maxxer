@@ -358,7 +358,7 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
   .rtabs { grid-template-columns: repeat(2, 1fr); }
   .right[data-tab="req"] > #p-detail, .right[data-tab="detail"] > #p-req { display: none; }
   .right > #p-req > h2, .right > #p-detail > summary { display: none; }
-  .right > #p-req > .sumline { margin-top: 0; }
+  .right > #p-req > .actions { margin-top: 0; }
   .detail:empty::before { content: "Select a day on the calendar to see its details."; font-size: 13px; color: var(--muted); }
   .ltabs button { border: none; border-bottom: 2px solid transparent; margin-bottom: -2px; background: none; padding: 6px 4px 8px; font-family: var(--f-display); font-size: 15px; font-weight: 700; color: var(--muted); cursor: pointer; white-space: nowrap; }   /* the buttons fill the bar, so the selected tab's underline sits on the line */
   .ltabs button:hover { color: var(--ink); }
@@ -601,7 +601,29 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .btn.swap .sw-b, .btn.swap[data-arm] .sw-a { visibility: hidden; } .btn.swap[data-arm] .sw-b { visibility: visible; }
 .btn.swap[data-arm] { background: var(--warn); border-color: var(--warn); color: var(--surface); }
 .toast { font-size: 12px; color: var(--streak); min-height: 1.2em; margin-top: 4px; }
-textarea.copytext { width: 100%; min-height: 110px; margin-top: 6px; font-family: var(--f-data); font-size: 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); padding: 8px; }
+/* PTO-137, PTO-138: the request window. Both texts side by side, each in the data font; Copy and Print at the foot. */
+.win { width: min(920px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 0; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--ink); box-shadow: 0 12px 40px rgba(0, 0, 0, .35); }
+.win::backdrop { background: rgba(0, 0, 0, .45); }
+.win[open] { display: flex; flex-direction: column; }
+.win-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 2px solid var(--line); }
+.win-h h2 { font-size: 18px; }
+.win-x { border: none; background: none; color: var(--muted); font-size: 18px; line-height: 1; padding: 2px 6px; border-radius: 4px; cursor: pointer; } .win-x:hover { color: var(--ink); background: var(--bg); }
+.win-b { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 14px 16px; overflow: auto; min-height: 0; }
+.win-b h3 { font-family: var(--f-body); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 4px; }
+.win-b pre { margin: 0; padding: 10px 12px; border-radius: 4px; background: var(--bg); font-family: var(--f-data); font-size: 12px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
+.win-f { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 10px 16px 12px; border-top: 1px solid var(--line); }
+.win-f .toast { margin: 0 0 0 6px; flex: 1 1 200px; }
+@media (max-width: 700px) { .win-b { grid-template-columns: 1fr; } }
+@media print {
+  body.printreq > *:not(#reqwin) { display: none !important; }
+  body.printreq { background: #fff; }
+  body.printreq #reqwin { position: static; display: block; margin: 0; width: auto; max-height: none; border: none; box-shadow: none; background: #fff; color: #000; }
+  body.printreq .win-h, body.printreq .win-f { display: none; }
+  body.printreq .win-b { display: block; overflow: visible; padding: 0; }
+  body.printreq .win-b section + section { margin-top: 28px; }
+  body.printreq .win-b h3 { color: #000; font-size: 12px; }
+  body.printreq .win-b pre { background: none; padding: 0; font-size: 11pt; color: #000; }
+}
 .detail h3 { font-size: 18px; }
 .status { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0 4px; }
 .tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--line); }
@@ -793,15 +815,13 @@ textarea.copytext { width: 100%; min-height: 110px; margin-top: 6px; font-family
       </div>
       <section class="panel" id="p-req" aria-labelledby="h-pto">
         <h2 id="h-pto">PTO Requests</h2>
-        <div class="sumline" id="sumline"></div>
-        <div class="blocks" id="blocks"></div>
         <div class="actions">
-          <button class="btn primary" id="copy" type="button">Copy request</button>
-          <button class="btn" id="pdf" type="button">Print (PDF)</button>
-          <button class="btn swap" id="clear" type="button"><span class="sw-a">Clear all</span><span class="sw-b" aria-hidden="true">Confirm</span></button>
+          <button class="btn primary" id="view" type="button" title="See the request text: the HR request and your plan">View</button>
+          <button class="btn swap" id="clear" type="button" title="Clear all PTO from this scenario"><span class="sw-a">Reset</span><span class="sw-b" aria-hidden="true">Confirm</span></button>
         </div>
         <div class="toast" id="toast" role="status"></div>
-        <textarea class="copytext" id="reqtext" readonly aria-label="Request text" hidden></textarea>
+        <div class="sumline" id="sumline"></div>
+        <div class="blocks" id="blocks"></div>
       </section>
       <details class="panel" id="p-detail" open>
         <summary><h2 class="ph"><span class="pht"><span id="h-detail">Day details</span></span></h2></summary>
@@ -812,5 +832,17 @@ textarea.copytext { width: 100%; min-height: 110px; margin-top: 6px; font-family
   </div>
 </div>
 
+<dialog class="win" id="reqwin" aria-labelledby="reqwin-h">
+  <div class="win-h"><h2 id="reqwin-h">PTO request</h2><button class="win-x" id="reqwin-x" type="button" aria-label="Close">×</button></div>
+  <div class="win-b" id="reqwin-b">
+    <section><h3>HR request</h3><pre id="req-hr"></pre></section>
+    <section><h3>My plan</h3><pre id="req-me"></pre></section>
+  </div>
+  <div class="win-f">
+    <button class="btn primary" id="req-copy" type="button">Copy</button>
+    <button class="btn" id="req-print" type="button">Print</button>
+    <div class="toast" id="req-msg" role="status"></div>
+  </div>
+</dialog>
 <script>
 /*SCRIPT*/</script>
