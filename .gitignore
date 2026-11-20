@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 Claude outputs/
 projects-*.zip
+build/work/*
+!build/work/data2.js
