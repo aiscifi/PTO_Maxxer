@@ -1108,6 +1108,7 @@ const toast0 = m => { $("toast").textContent = m; clearTimeout(toast.t); toast.t
 // buys, the holidays, reminders and mandated days inside it, and every PTO day on its own line; then one balance
 // line per year. Plain ASCII ("->", "2.3x") so it survives a paste anywhere and the PDF fallback's built-in font.
 const fullDay = i => { const d = dateOf(i); return `${DFULL[d.getDay()]}, ${MNAMES[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`; };
+const dateOnly = i => { const d = dateOf(i); return `${MNAMES[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`; };
 const multTxt = (off, pto) => mult(off, pto).replace("×", "x");
 function planLines() {
   const bl = segments(); if (!bl.length) return [];
@@ -1117,10 +1118,10 @@ function planLines() {
     const n = x.b - x.a + 1;
     lines.push(brkTitle(x), x.a === x.b ? fullDay(x.a) : `${fullDay(x.a)} to ${fullDay(x.b)}`, `${plural(x.p.length, "PTO day")} -> ${plural(n, "day")} off (${multTxt(n, x.p.length)})`);
     for (let k = x.a; k <= x.b; k++) { const h = bankAt(k); if (h) lines.push(`Holiday: ${fullDay(k)} (${bankLabel(h)})`); }
-    for (let k = x.a; k <= x.b; k++) for (const e of at(k)) if (e.pers) lines.push(`Reminder: ${fullDay(k)} (${e.n})`);
+    for (let k = x.a; k <= x.b; k++) for (const e of at(k)) if (e.pers) lines.push(`${e.n}: ${dateOnly(k)}`);
     for (let k = x.a; k <= x.b; k++) { if (!MAND.has(k)) continue; let j = k; while (j < x.b && MAND.has(j + 1) && MAND.get(j + 1) === MAND.get(k)) j++;
       lines.push(`Mandated: ${k === j ? fullDay(k) : `${fullDay(k)} to ${fullDay(j)}`} (${MAND.get(k)})`); k = j; }
-    x.p.forEach((k, q) => lines.push(`${q ? "     " : "PTO: "}${fullDay(k)}`));
+    for (const k of x.p) lines.push(`PTO: ${fullDay(k)}`);   // the label on every line: the window is in a proportional font, so an indent would not line up
     const nA = x.p.filter(k => AH.has(k)).length;
     if (nA) lines.push(`${plural(nA, "PTO day")} ${nA === 1 ? "is" : "are"} ahead of accrual`);
     lines.push("");
@@ -1192,7 +1193,7 @@ async function printPdf() {
       if (l === "MY PLAN") { doc.addPage(); y = 72; }
       if (y > 720) { doc.addPage(); y = 72; }
       doc.setFont("helvetica", heads.has(l) ? "bold" : "normal");
-      if (l) doc.text(l.replace(/^     /, "         "), l.startsWith("* ") ? 90 : 72, y); y += l ? 16 : 10; n++;
+      if (l) doc.text(l, l.startsWith("* ") ? 90 : 72, y); y += l ? 16 : 10; n++;
     }
     await offer(`pto-request-${[...new Set([...PTO].map(yearOf))].sort().join("-")}.pdf`, doc.output("arraybuffer"), "The print dialog isn't available here, so a PDF was saved. Open it to print.");
   } catch (e) { reqMsg("Couldn't print here. Use Copy."); }
