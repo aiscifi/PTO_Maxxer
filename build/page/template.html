@@ -572,7 +572,12 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .start-ask .btn { flex: none; background: var(--warn); border-color: var(--warn); color: var(--surface); }
 /* pre-existing PTO in PTO Requests: its own cards under the breaks, outside the totals */
 .preh { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; margin-top: 14px; } .preh i { font-style: normal; font-weight: 400; text-transform: none; letter-spacing: 0; }
-.brk.pre { border-style: dashed; border-left: 3px solid var(--pre); } .brk.pre .bt { cursor: default; } .brk.pre .bt:hover { background: none; }
+/* thin, greyed, two lines: title and count, then the dates (Lief, chat 30) */
+.brk.pre { border-style: dashed; border-left: 3px solid var(--pre); padding: 3px 8px 4px; background: transparent; color: var(--muted); }
+.brk.pre .bt { flex: 0 1 auto; font-size: 12px; font-weight: 600; color: var(--muted); } .brk.pre .bname { font-size: 12px; }
+.brk.pre .pc { flex: 1 1 auto; font-family: var(--f-data); font-size: 11px; white-space: nowrap; }
+.brk.pre .bgo { padding: 0; } .brk.pre .d { font-size: 11px; margin: 0; }
+.brk .pn { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); }
 .prelist li { flex-direction: row; align-items: center; justify-content: space-between; border-left-color: var(--pre); font-family: var(--f-data); font-size: 12px; }
 /* its own colour, a teal no other mark uses, bright enough to read at a glance in both themes (Lief, chat 30) */
 .lg.pre { background: color-mix(in srgb, var(--pre) 38%, var(--surface)); border: 2px solid var(--pre); }
@@ -751,14 +756,14 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         </div>
         <div class="start-row" id="st-row" hidden>
           <span class="start-l">Start on</span>
-          <span class="pdate"><input type="text" id="st-in" maxlength="8" placeholder="mm/dd/yy" inputmode="numeric" autocomplete="off" aria-label="Start date, mm/dd/yy"><button type="button" id="st-today" title="Use today's date" aria-label="Use today's date"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5 1.5v3M11 1.5v3"/><circle cx="8" cy="10.2" r="1.7" fill="currentColor" stroke="none"/></svg></button></span>
+          <span class="pdate"><input type="text" id="st-in" maxlength="10" placeholder="mm/dd/yy" inputmode="numeric" autocomplete="off" aria-label="Start date, mm/dd/yy"><button type="button" id="st-today" title="Use today's date" aria-label="Use today's date"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5 1.5v3M11 1.5v3"/><circle cx="8" cy="10.2" r="1.7" fill="currentColor" stroke="none"/></svg></button></span>
         </div>
         <div class="start-ask" id="st-ask" hidden><span id="st-askt" role="status"></span><button type="button" class="btn" id="st-ok">Confirm</button></div>
         <div class="pin-h pre-h">Pre-existing PTO</div>
         <p class="pnote">Days already approved. They count against your balance and stay out of the HR request.</p>
         <form class="pre-add" id="pre-form" autocomplete="off">
-          <label class="pre-f"><span class="pin-h">First day</span><input type="text" id="pre-a" inputmode="numeric" maxlength="8" placeholder="mm/dd/yy" aria-describedby="pre-err" title="A single day, or the first day of a range. Only workdays are kept: non-workdays and holidays are skipped."></label>
-          <label class="pre-f"><span class="pin-h">Last day <i>(optional)</i></span><span class="pdate"><input type="text" id="pre-b" inputmode="numeric" maxlength="8" placeholder="mm/dd/yy" aria-describedby="pre-err" title="Leave empty for a single day"><button type="submit" id="pre-go" tabindex="-1" aria-label="Add" title="Press Enter to add">⏎</button></span></label>
+          <label class="pre-f"><span class="pin-h">First day</span><input type="text" id="pre-a" inputmode="numeric" maxlength="10" placeholder="mm/dd/yy" aria-describedby="pre-err" title="A single day, or the first day of a range. Only workdays are kept: non-workdays and holidays are skipped."></label>
+          <label class="pre-f"><span class="pin-h">Last day <i>(optional)</i></span><span class="pdate"><input type="text" id="pre-b" inputmode="numeric" maxlength="10" placeholder="mm/dd/yy" aria-describedby="pre-err" title="Leave empty for a single day"><button type="submit" id="pre-go" tabindex="-1" aria-label="Add" title="Press Enter to add">⏎</button></span></label>
         </form>
         <p class="perr" id="pre-err" role="status"></p>
         <ul class="plist prelist" id="pre-list"></ul>
