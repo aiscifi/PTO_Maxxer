@@ -8,7 +8,7 @@
 :root {
   --bg: #F2F4F7; --surface: #FFFFFF; --ink: #131A2B; --muted: #5A6377; --line: #D7DCE5;
   --off: #D9DFE9; --off-hatch: #C9D0DC; --entry: #FFF6D6; --entry-line: #C99A06;
-  --pto: #131A2B; --pto-ink: #FFFFFF; --streak: #1E7B4E; --warn: #B4231B; --focus: #2F5DA8; --sel: #C99A06;
+  --pto: #131A2B; --pto-ink: #FFFFFF; --pre: #0B7A75; --streak: #1E7B4E; --warn: #B4231B; --focus: #2F5DA8; --sel: #C99A06;
   --c-legal: #41689C; --legal-ink: #FFFFFF; --c-personal: #C2366F; --c-usobs: #2F5DA8; --c-relig: #7A4FB5; --c-un: #0A88B5; --c-celeb: #C26A12;
   --c-months: #6F7890; --c-common: #4A3F8F; --c-world: #1B7F7A; --c-aware: #A33A5B; --c-region: #8A6A00; --c-sport: #A0522D;
   --f-display: "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif;
@@ -20,13 +20,13 @@
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #0E121A; --surface: #161C27; --ink: #E7EBF3; --muted: #9AA3B6; --line: #2A3344;
   --off: #252E3F; --off-hatch: #2F3A4F; --entry: #2E2711; --entry-line: #E2B52C;
-  --pto: #E7EBF3; --pto-ink: #0E121A; --streak: #52CF8E; --warn: #FF6B5E; --focus: #7FA7EE; --sel: #E2B52C;
+  --pto: #E7EBF3; --pto-ink: #0E121A; --pre: #4FD1C5; --streak: #52CF8E; --warn: #FF6B5E; --focus: #7FA7EE; --sel: #E2B52C;
   --c-legal: #8DB0E6; --legal-ink: #0E121A; --c-personal: #F07BA6; --c-usobs: #6E9BEA; --c-relig: #AE8BE6; --c-un: #3BBDE6; --c-celeb: #F0A04B;
   --c-months: #98A1B4; --c-common: #A79BEA; --c-world: #43C2BB; --c-aware: #E78AA8; --c-region: #E2B93B; --c-sport: #E39A6E; color-scheme: dark } }
 :root[data-theme="dark"] {
   --bg: #0E121A; --surface: #161C27; --ink: #E7EBF3; --muted: #9AA3B6; --line: #2A3344;
   --off: #252E3F; --off-hatch: #2F3A4F; --entry: #2E2711; --entry-line: #E2B52C;
-  --pto: #E7EBF3; --pto-ink: #0E121A; --streak: #52CF8E; --warn: #FF6B5E; --focus: #7FA7EE; --sel: #E2B52C;
+  --pto: #E7EBF3; --pto-ink: #0E121A; --pre: #4FD1C5; --streak: #52CF8E; --warn: #FF6B5E; --focus: #7FA7EE; --sel: #E2B52C;
   --c-legal: #8DB0E6; --legal-ink: #0E121A; --c-personal: #F07BA6; --c-usobs: #6E9BEA; --c-relig: #AE8BE6; --c-un: #3BBDE6; --c-celeb: #F0A04B;
   --c-months: #98A1B4; --c-common: #A79BEA; --c-world: #43C2BB; --c-aware: #E78AA8; --c-region: #E2B93B; --c-sport: #E39A6E; color-scheme: dark }
 
@@ -562,12 +562,22 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 #st-today:hover { color: var(--ink); background: var(--bg); }
 /* PTO-132: pre-existing PTO, entered under the starting date */
 .pre-h { margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--line); }
-.pre-add { grid-template-columns: minmax(0, 1fr); } .pre-add .pdate { display: flex; }
-#pre-in { width: 100%; padding-right: 30px; font-family: var(--f-data); letter-spacing: .02em; }
-#pre-in[aria-invalid="true"] { border-color: var(--warn); }
-.prelist li { flex-direction: row; align-items: center; justify-content: space-between; border-left-color: var(--pto); font-family: var(--f-data); font-size: 12px; }
-.lg.pre { background: color-mix(in srgb, var(--pto) 14%, var(--surface)); border: 2px solid var(--pto); }
-.day.pre { background: color-mix(in srgb, var(--pto) 14%, var(--surface)); border: 2px solid var(--pto); }
+.pre-add { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .pre-add .pdate { display: flex; }
+.pre-f { display: flex; flex-direction: column; gap: 3px; min-width: 0; } .pre-f i { font-style: normal; font-weight: 400; text-transform: none; letter-spacing: 0; }
+#pre-a, #pre-b { width: 100%; min-width: 0; padding: 9px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--ink); font-family: var(--f-data); font-size: 15px; letter-spacing: .02em; } #pre-b { padding-right: 30px; }
+#pre-a[aria-invalid="true"], #pre-b[aria-invalid="true"] { border-color: var(--warn); }
+/* a change of starting date that would remove something waits for a second click */
+.start-ask { display: flex; align-items: center; gap: 8px; margin-top: 8px; } .start-ask[hidden] { display: none; }
+.start-ask span { flex: 1 1 auto; font-size: 12px; font-weight: 600; color: var(--warn); }
+.start-ask .btn { flex: none; background: var(--warn); border-color: var(--warn); color: var(--surface); }
+/* pre-existing PTO in PTO Requests: its own cards under the breaks, outside the totals */
+.preh { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; margin-top: 14px; } .preh i { font-style: normal; font-weight: 400; text-transform: none; letter-spacing: 0; }
+.brk.pre { border-style: dashed; border-left: 3px solid var(--pre); } .brk.pre .bt { cursor: default; } .brk.pre .bt:hover { background: none; }
+.prelist li { flex-direction: row; align-items: center; justify-content: space-between; border-left-color: var(--pre); font-family: var(--f-data); font-size: 12px; }
+/* its own colour, a teal no other mark uses, bright enough to read at a glance in both themes (Lief, chat 30) */
+.lg.pre { background: color-mix(in srgb, var(--pre) 38%, var(--surface)); border: 2px solid var(--pre); }
+.day.pre { background: color-mix(in srgb, var(--pre) 38%, var(--surface)); border: 2px solid var(--pre); }
+.day.pre .n { color: var(--ink); }
 .day.pre::after { content: "PTO"; position: absolute; right: 3px; top: 3px; font-family: var(--f-data); font-size: 8px; font-weight: 600; letter-spacing: .06em; color: var(--ink); opacity: .85; }
 .day.pre .top { padding-right: 22px; } body:not(.xp) .day.pre.pay::after { content: none; } body:not(.xp) .day.pre.pay .top { padding-right: 0; }
 .month.before > h3, .month.before > .dow { opacity: .45; }   /* a month wholly before the starting date */
@@ -741,12 +751,14 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         </div>
         <div class="start-row" id="st-row" hidden>
           <span class="start-l">Start on</span>
-          <span class="pdate"><input type="text" id="st-in" maxlength="10" placeholder="mm/dd/yy" inputmode="numeric" autocomplete="off" aria-label="Start date, mm/dd/yy"><button type="button" id="st-today" title="Use today's date" aria-label="Use today's date"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5 1.5v3M11 1.5v3"/><circle cx="8" cy="10.2" r="1.7" fill="currentColor" stroke="none"/></svg></button></span>
+          <span class="pdate"><input type="text" id="st-in" maxlength="8" placeholder="mm/dd/yy" inputmode="numeric" autocomplete="off" aria-label="Start date, mm/dd/yy"><button type="button" id="st-today" title="Use today's date" aria-label="Use today's date"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5 1.5v3M11 1.5v3"/><circle cx="8" cy="10.2" r="1.7" fill="currentColor" stroke="none"/></svg></button></span>
         </div>
+        <div class="start-ask" id="st-ask" hidden><span id="st-askt" role="status"></span><button type="button" class="btn" id="st-ok">Confirm</button></div>
         <div class="pin-h pre-h">Pre-existing PTO</div>
         <p class="pnote">Days already approved. They count against your balance and stay out of the HR request.</p>
-        <form class="padd pre-add" id="pre-form" autocomplete="off">
-          <span class="pdate"><input type="text" id="pre-in" maxlength="24" placeholder="mm/dd/yy, or a range" aria-label="A date as mm/dd/yy, or a range such as 06/21/27-06/25/27" aria-describedby="pre-err"><button type="submit" id="pre-go" tabindex="-1" aria-label="Add" title="Press Enter to add">⏎</button></span>
+        <form class="pre-add" id="pre-form" autocomplete="off">
+          <label class="pre-f"><span class="pin-h">First day</span><input type="text" id="pre-a" inputmode="numeric" maxlength="8" placeholder="mm/dd/yy" aria-describedby="pre-err" title="A single day, or the first day of a range. Only workdays are kept: non-workdays and holidays are skipped."></label>
+          <label class="pre-f"><span class="pin-h">Last day <i>(optional)</i></span><span class="pdate"><input type="text" id="pre-b" inputmode="numeric" maxlength="8" placeholder="mm/dd/yy" aria-describedby="pre-err" title="Leave empty for a single day"><button type="submit" id="pre-go" tabindex="-1" aria-label="Add" title="Press Enter to add">⏎</button></span></label>
         </form>
         <p class="perr" id="pre-err" role="status"></p>
         <ul class="plist prelist" id="pre-list"></ul>
@@ -872,6 +884,8 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <div class="toast" id="toast" role="status"></div>
         <div class="sumline" id="sumline"></div>
         <div class="blocks" id="blocks"></div>
+        <div class="preh" id="preh" hidden>Pre-existing PTO <i>· not counted in the totals</i></div>
+        <div class="blocks" id="preblocks"></div>
       </section>
       <details class="panel" id="p-detail" open>
         <summary><h2 class="ph"><span class="pht"><span id="h-detail">Day details</span></span></h2></summary>

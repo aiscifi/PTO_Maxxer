@@ -221,10 +221,11 @@ const startVal = k => S.start[k] !== null ? S.start[k] : startEst(k);
 const startBal = () => startVal("bal"), startPer = () => startVal("per");
 // Lief, chat 30: once the days still to come are typed for the start year, the next year's days follow from them
 // until it is given its own: the same rate over a whole year, to the nearest whole day. The part of the year left
-// is counted in paydays when accrued and in calendar days when granted; a start on January 1 copies the figure.
+// is counted in calendar days whatever the pay cycle, so every cycle gives the same figure (counting paydays gave
+// 8 on bi-weekly and 9 on the rest for the same entry); a start on January 1 copies the figure.
 function startScaled(y) {
   if (y !== startYear() || S.start.per === null) return null;
-  const acc = S.pin.mode === "accrued", all = acc ? payDays(y).length : dayIndex(y + 1, 0, 1) - dayIndex(y, 0, 1), left = acc ? startPays() : dayIndex(y + 1, 0, 1) - ST;
+  const end = dayIndex(y + 1, 0, 1), all = end - dayIndex(y, 0, 1), left = end - ST;
   return left > 0 ? Math.min(366, R0(S.start.per * all / left)) : null;
 }
 const planYear = () => ST === null ? YEAR : startYear();   // the year the masthead reports
@@ -566,6 +567,10 @@ function place(p) { p.ev = occur(p).map(i => { const e = { n: p.name, path: "per
   const day = at(i); let k = 0; while (k < day.length && day[k].bank) k++; day.splice(k, 0, e); return [i, e]; }); }
 function unplace(p) { for (const [i, e] of p.ev) { const day = at(i); day.splice(day.indexOf(e), 1); } p.ev = []; }
 // Typing: digits become mm/dd as you go ("312" → 03/12, "1/5" → 01/05); backspace removes the slash too.
+// mm/dd/yy as it is typed: digits only, the slashes put in for the typist
+function maskMDY(raw, deleting) { const d = raw.replace(/\D/g, "").slice(0, 6), n = d.length;
+  return d.slice(0, 2) + (n > 2 || (!deleting && n === 2) ? "/" : "") + d.slice(2, 4) + (n > 4 || (!deleting && n === 4) ? "/" : "") + d.slice(4); }
+const maskOn = el => el.addEventListener("input", ev => { const v = maskMDY(el.value, (ev.inputType || "").startsWith("delete")); if (v !== el.value) el.value = v; });
 function maskDate(raw, deleting) {
   const s = raw.replace(/[^\d/]/g, ""), slash = s.indexOf("/"); let m, d;
   if (slash >= 0) { m = s.slice(0, slash).replace(/\D/g, ""); d = s.slice(slash + 1).replace(/\D/g, ""); if (m.length === 1) m = "0" + m; }
@@ -744,7 +749,7 @@ $("year").addEventListener("click", ev => {
   const [ra] = streakAround(i);                                    // outline the break this day now sits in, if any
   curBreak = isOff(i) && segments().some(x => x.a === ra) ? ra : null;
   if (isWork(i) || PTO.has(i)) { ptoChanged(); $("blocks").querySelector(".brk.cur")?.scrollIntoView({ block: "nearest" }); }
-  else { refreshYear(); renderDetail(); renderBlocks(); setRTab("detail"); }
+  else { refreshYear(); renderDetail(); renderBlocks(); }   // the right tab stays where it is (Lief, chat 30); Day details is one click away
   if (document.body.classList.contains("rc")) openDrawer();
 });
 
@@ -1375,32 +1380,50 @@ function startSet(iso, early) {
 }
 // the year pills never keep a year that lies wholly before the start
 function startYears() { const live = liveYears(); for (const k in YF) { for (const y of [...YF[k]]) if (!live.includes(y)) YF[k].delete(y); if (!YF[k].size) YF[k].add(live[0]); } paintYearPills(); }
-const startToday = () => { const t = Math.min(Math.max(TODAY_I, 0), NDAYS - 1); startSet(isoOf(t), t !== TODAY_I); };
+const startToday = () => { const t = Math.min(Math.max(TODAY_I, 0), NDAYS - 1); startAsk(isoOf(t), t !== TODAY_I); };
+// Lief, chat 30: a new starting date removes the PTO picked before it and clears the typed figures, so when
+// there is something to lose the change waits for a Confirm click; a click anywhere else drops it.
+let startPend = null;
+function startAsk(iso, early) {
+  const i = iso ? startIdx(iso) : null, n = i === null ? 0 : [...PTO].filter(k => k < i).length, m = i === null ? 0 : [...PRE].filter(k => k < i).length, typed = S.start.bal !== null || S.start.per !== null;
+  if (iso === S.start.d) { startUnask(); return; }
+  if (!n && !m && !typed) { startPend = null; return startSet(iso, early); }
+  const gone = [n ? plural(n, "PTO day") : "", m ? plural(m, "pre-existing day") : ""].filter(Boolean).join(" and ");
+  startPend = { iso, early, t: Date.now() };
+  $("st-askt").textContent = (i === null ? "Full Year" : `Starting ${idxShow(i)}`) + [gone ? ` removes ${gone} before it` : "", typed ? ` clears the PTO figures you typed` : ""].filter(Boolean).join(" and") + ".";
+  renderStart();
+}
+function startUnask() { if (!startPend) return; startPend = null; renderStart(); }
+$("st-ok").addEventListener("click", ev => { ev.stopPropagation(); const p = startPend; startPend = null; if (p) startSet(p.iso, p.early); });
+document.addEventListener("click", ev => { if (startPend && Date.now() - startPend.t > 400 && !ev.target.closest("#st-ask")) startUnask(); });   // not the click that left the date field
 function renderStart() {
   const on = ST !== null, inp = $("st-in");
   $("st-ny").setAttribute("aria-pressed", !on); $("st-date").setAttribute("aria-pressed", on); $("st-row").hidden = !on;
-  if (document.activeElement !== inp) { inp.value = on ? idxShow(ST) : ""; inp.removeAttribute("aria-invalid"); }
+  $("st-ask").hidden = !startPend;
+  if (startPend && startPend.iso) inp.value = idxShow(startIdx(startPend.iso));   // the date being asked about stays in the box
+  else if (document.activeElement !== inp) { inp.value = on ? idxShow(ST) : ""; inp.removeAttribute("aria-invalid"); }
   $("st-note").textContent = !on ? `Your plan covers all of ${YEARS.join(" and ")}.`
     : (startEarly ? `The calendar begins ${idxShow(0)}, so that is the earliest start. ` : "") + "Nothing before this date can be planned. Enter your balance on it in PTO Inputs.";
   MONTHS.forEach((M, x) => $("m" + x)?.classList.toggle("before", on && M.start + M.len - 1 < ST));   // shown, greyed (Lief, chat 30)
 }
 // The calendar opens on the starting date: its month is brought to the top of the view.
 function startShow() { if (ST === null) return; const x = MONTHS.findIndex(M => ST >= M.start && ST < M.start + M.len); $("m" + x)?.scrollIntoView({ block: "start" }); }
-$("st-ny").addEventListener("click", () => { if (ST !== null) startSet(null); });
-$("st-date").addEventListener("click", () => { if (ST === null) startToday(); });
-$("st-today").addEventListener("click", startToday);
+$("st-ny").addEventListener("click", ev => { ev.stopPropagation(); if (ST !== null) startAsk(null); });
+$("st-date").addEventListener("click", ev => { ev.stopPropagation(); if (ST === null) startToday(); });
+$("st-today").addEventListener("click", ev => { ev.stopPropagation(); startToday(); });
 { const inp = $("st-in");
   inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); inp.blur(); } });
   inp.addEventListener("change", () => { const v = inp.value.trim(), iso = v ? mandParse(v) : null;
     if (!iso || startIdx(iso) === null) { inp.setAttribute("aria-invalid", "true"); inp.title = `Enter a date from ${idxShow(0)} to ${idxShow(NDAYS - 1)}, as mm/dd/yy`; return; }
-    inp.removeAttribute("aria-invalid"); inp.title = ""; startSet(iso); });
+    inp.removeAttribute("aria-invalid"); inp.title = ""; startAsk(iso); });
+  maskOn(inp);
   inp.addEventListener("blur", () => { if (!inp.hasAttribute("aria-invalid")) renderStart(); }); }
 
 // ---------- PTO-132: pre-existing PTO ----------
 // Typed as a date or a range (06/21/27-06/25/27), in every mode. Only workdays are kept; nothing before the
 // starting date is taken, but a day already past on the real calendar is, because it did use the balance. A day
 // that was picked as PTO becomes pre-existing. The list shows runs: days joined across the days off between them.
-const preErr = m => { $("pre-err").textContent = m; if (m) $("pre-in").setAttribute("aria-invalid", "true"); else $("pre-in").removeAttribute("aria-invalid"); };
+const preErr = (m, el) => { $("pre-err").textContent = m; for (const k of ["pre-a", "pre-b"]) $(k).removeAttribute("aria-invalid"); if (m) (el || $("pre-a")).setAttribute("aria-invalid", "true"); };
 function preRuns() {
   const out = [];
   for (const k of [...PRE].sort((a, b) => a - b)) { const r = out[out.length - 1];
@@ -1409,32 +1432,39 @@ function preRuns() {
   return out;
 }
 function renderPre() {
-  const ul = $("pre-list"); ul.innerHTML = "";
-  for (const r of preRuns()) {
-    const li = document.createElement("li"), x = document.createElement("button"), t = document.createElement("span");
-    const md = i => { const d = dateOf(i); return `${MSH[d.getMonth()]} ${d.getDate()}`; };
-    t.textContent = (r.a === r.b ? `${DSH[dowOf(r.a)]}, ${md(r.a)}, ${yearOf(r.a)}` : `${md(r.a)} – ${md(r.b)}, ${yearOf(r.b)}`) + (r.days.length > 1 ? ` · ${r.days.length} days` : "");
-    x.type = "button"; x.className = "x"; x.textContent = "×"; x.setAttribute("aria-label", `Remove ${t.textContent}`); x.title = "Remove";
-    x.addEventListener("click", () => { r.days.forEach(k => PRE.delete(k)); ptoChanged(); });
-    li.append(t, x); ul.appendChild(li);
+  const ul = $("pre-list"), box = $("preblocks"), runs = preRuns(); ul.innerHTML = ""; box.innerHTML = ""; $("preh").hidden = !runs.length;
+  const md = i => { const d = dateOf(i); return `${MSH[d.getMonth()]} ${d.getDate()}`; };
+  for (const r of runs) {
+    const span = r.a === r.b ? `${DSH[dowOf(r.a)]}, ${md(r.a)}, ${yearOf(r.a)}` : `${md(r.a)} \u2013 ${md(r.b)}, ${yearOf(r.b)}`, n = r.days.length;
+    const drop = () => { r.days.forEach(k => PRE.delete(k)); ptoChanged(); };
+    const rm = (cls, what) => { const x = document.createElement("button"); x.type = "button"; x.className = cls; x.textContent = "\u00d7"; x.title = "Remove"; x.setAttribute("aria-label", `Remove ${what}`); x.addEventListener("click", drop); return x; };
+    const li = document.createElement("li"), t = document.createElement("span"); t.textContent = span + (n > 1 ? ` \u00b7 ${n} days` : "");
+    li.append(t, rm("x", t.textContent)); ul.appendChild(li);
+    // the same run as a card in PTO Requests: marked, removable, and outside every total
+    const card = document.createElement("div"), head = document.createElement("div"), ti = document.createElement("span"), go = document.createElement("button");
+    card.className = "brk pre"; head.className = "bh"; ti.className = "bt"; ti.textContent = "Pre-existing PTO"; head.append(ti, rm("bx", `pre-existing PTO, ${span}`));
+    go.type = "button"; go.className = "bgo"; go.innerHTML = `<span class="o">${plural(n, "day")} already approved</span><span class="d">${esc(span)}</span>`;
+    go.addEventListener("click", () => { selDay = r.a; refreshYear(); renderDetail(); CELLS.get(r.a)?.scrollIntoView({ block: "center", behavior: "smooth" }); });
+    card.append(head, go); box.appendChild(card);
   }
 }
 $("pre-form").addEventListener("submit", ev => {
   ev.preventDefault();
-  const v = $("pre-in").value.trim(); if (!v) { preErr(""); return; }
-  const parts = v.split(/\s*(?:-|–|\bto\b)\s*/i), a = mandParse(parts[0] || ""), b = parts.length > 1 ? mandParse(parts[1] || "") : a;
-  if (parts.length > 2 || !a || !b) return preErr("Enter a date as mm/dd/yy, or a range such as 06/21/27-06/25/27.");
+  const A = $("pre-a"), Bx = $("pre-b"), va = A.value.trim(), vb = Bx.value.trim(); if (!va && !vb) { preErr(""); return; }
+  const a = mandParse(va), b = vb ? mandParse(vb) : a;
+  if (!a) return preErr("Enter the first day as mm/dd/yy.", A);
+  if (!b) return preErr("Enter the last day as mm/dd/yy, or leave it empty for a single day.", Bx);
   const ia = startIdx(a), ib = startIdx(b);
-  if (ia === null || ib === null) return preErr(`The calendar runs ${idxShow(0)} to ${idxShow(NDAYS - 1)}.`);
-  if (ib < ia) return preErr("The range ends before it starts.");
-  if (ST !== null && ia < ST) return preErr(`Nothing before your starting date, ${idxShow(ST)}.`);
-  if (ib - ia > 92) return preErr("A range can cover three months at most.");
+  if (ia === null || ib === null) return preErr(`The calendar runs ${idxShow(0)} to ${idxShow(NDAYS - 1)}.`, ia === null ? A : Bx);
+  if (ib < ia) return preErr("The last day is before the first.", Bx);
+  if (ST !== null && ia < ST) return preErr(`Nothing before your starting date, ${idxShow(ST)}.`, A);
+  if (ib - ia > 184) return preErr("A range can cover six months at most.", Bx);
   const days = []; for (let k = ia; k <= ib; k++) if (!dayOff(k) && !PRE.has(k)) days.push(k);
-  if (!days.length) return preErr(ia === ib && PRE.has(ia) ? "That day is already entered." : "No workdays there: already days off, or already entered.");
-  days.forEach(k => { PRE.add(k); PTO.delete(k); }); $("pre-in").value = ""; preErr(""); ptoChanged();
+  if (!days.length) return preErr(ia === ib && PRE.has(ia) ? "That day is already entered." : "No workdays there: non-workdays, holidays, or days already entered.", A);
+  days.forEach(k => { PRE.add(k); PTO.delete(k); }); A.value = ""; Bx.value = ""; preErr(""); ptoChanged();
   CELLS.get(days[0])?.scrollIntoView({ block: "center", behavior: "smooth" });
 });
-$("pre-in").addEventListener("input", () => { if ($("pre-err").textContent) preErr(""); });
+for (const k of ["pre-a", "pre-b"]) { maskOn($(k)); $(k).addEventListener("input", () => { if ($("pre-err").textContent) preErr(""); }); }
 
 // ---------- wiring ----------
 function ptoChanged() { computeSugs(); refreshYear(); renderDetail(); renderSugs(); renderBlocks(); renderMeter(); renderPersonal(); renderInputs(); renderPre(); }
