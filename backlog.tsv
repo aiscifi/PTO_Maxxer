@@ -11,13 +11,13 @@ PTO-013	Planner	0.6	9	Done	backlog	Year pills follow the window: rolling 12-mont
 PTO-132	Planner	0.6	10	Done	backlog	Start the plan mid-year from a current balance; pre-booked PTO goes with it	High	Medium		Added by Lief, chat 27. Split from PTO-095; pairs with PTO-020.
 PTO-149	Planner	0.6	10	Done	backlog	Special PTO section: Mandated/leave and Pre-existing under pills; both as greyed cards in line in PTO Requests and My plan, mirrored with their entries	High	High		Lief, chat 30. Titles to review. Takes over the pre-existing work from PTO-132
 PTO-133	Planner	0.6	12	Rejected	backlog	Accrual cap: a maximum balance where accrual stops; how to show and integrate it	Medium	Medium		Added by Lief, chat 27. Split from PTO-095.
-PTO-129	Planner	0.6	13	In progress	backlog	Accrual rate per payday as a box the user can set in PTO Inputs (was: defaults by work schedule type)	Medium	Medium		Added by Lief, chat 27.
+PTO-129	Planner	0.6	13	Done	backlog	Accrual rate per payday as a box the user can set in PTO Inputs (was: defaults by work schedule type)	Medium	Medium		Added by Lief, chat 27.
 PTO-022	Planner	0.6	14	Open	backlog	Auto-plan button	Med-High	Medium	C8	Competitor parity; candidates stay the default
 PTO-021	Planner	0.6	15	Open	backlog	Strategy presets (long weekend / week / extended)	Medium	Medium	C7	Re-ranks existing candidates.
 PTO-016	Planner	0.6		Rejected	backlog	Merged multi-holiday breaks	Medium	Medium	C10	Rejected by Lief, chat 29: the cards are functional as-is and stay independent
 PTO-099	Calendar	0.6		Rejected	backlog	Christmas Eve and New Year Eve label collisions	Low	Low	NEW51	Rejected by Lief, chat 29: both readings are correct as stated; nobody will perceive it year to year
 PTO-143	Calendar	0.6		Done	backlog	Day details: the days in other categories listed in full, no click; astronomical and religious above the fun days	Medium	Low		Other categories listed in full, astronomical and religious first, fun last (v0.6.d). Lief, chat 29
-PTO-148	Planner	0.6		In progress	backlog	PTO Maxxer builds on pre-existing PTO days	Medium	Medium		Lief, chat 30: log the candidate. Today no card is built across a pre-existing day
+PTO-148	Planner	0.6		Done	backlog	PTO Maxxer builds on pre-existing PTO days	Medium	Medium		Lief, chat 30: log the candidate. Today no card is built across a pre-existing day
 PTO-151	UX	0.6		Done	backlog	Tune-ups before PTO-133: Calendar View title, PTO Maxxer as the opening tab with both years on, header follows the year pills, notes and search move to Events, Leave/Shutdown in the legend, legend spacing, larger Copy to and Reset	Medium	Low		Lief, chat 31
 PTO-122	Calendar	0.7	1	Open	backlog	Event provenance: source link, license and authority tier for every calendar entry	High	High		Added by Lief, chat 20. Umbrella for the 0.7 data effort: re-source every entry independently of calendarr.
 PTO-123	Calendar	0.7	2	Open	backlog	Country-by-country holiday and observance registry	Medium	High		Added by Lief, chat 20. One country at a time, official sources first, marked complete in a registry.
@@ -40,6 +40,7 @@ PTO-082	UX	0.8		Merged	backlog	Keeping Expand/Collapse anchored under the pointe
 PTO-121	UX	0.8		Merged	backlog	Consider a single-month calendar display instead of two months side by side				Merged into PTO-114 by Lief, chat 29: considered there as the phone layout
 PTO-124	UX	0.8		Merged	backlog	Review dropping the PTO Maxxer list's cap and inner scroll	Medium	Low		Merged into PTO-106 by Lief, chat 28
 PTO-146	UX	0.8		Open	backlog	Personal Reminders: an in-field date selector for the reminder date	Medium	Low		Lief, chat 30: consider it
+PTO-152	UX	0.8		Open	backlog	Each collapsed left-pane section shows its configuration on its title line, as PTO Maxxer shows the PTO days left	Medium	Medium		Lief, chat 31
 PTO-023	UX	0.9		Open	backlog	Full accessibility review	High	Medium	UX5	WCAG 2.1 AA pass over the whole page.
 PTO-025	Release	0.9		Open	backlog	Privacy policy + contact and other footer sections	High (for public release)	Low-Med	R13	All at the bottom of the page.
 PTO-052	Release	0.9		Open	backlog	Rename the tool to ptomaxxer or ptomaxxing (TBD on domain availability)	Medium	Low	NEW4	Added by Lief, chat 6.
