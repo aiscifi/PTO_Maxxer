@@ -593,7 +593,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .brk .bgo { display: block; width: 100%; text-align: left; border: none; background: none; padding: 3px 0 0; cursor: pointer; }
 .brk .o { display: block; font-family: var(--f-data); font-size: 13px; font-weight: 600; }
 .brk .d { display: block; font-size: 12px; color: var(--muted); margin-top: 1px; }
-.actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+.actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; } #p-req > .actions > .btn { flex: 1 1 0; }
 .btn { border: 1.5px solid var(--ink); background: var(--surface); border-radius: 4px; padding: 6px 10px; font-weight: 700; font-size: 13px; cursor: pointer; }
 .btn.primary { background: var(--ink); color: var(--surface); }
 .btn:disabled { opacity: .4; cursor: not-allowed; }
@@ -610,7 +610,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .win-x { border: none; background: none; color: var(--muted); font-size: 18px; line-height: 1; padding: 2px 6px; border-radius: 4px; cursor: pointer; } .win-x:hover { color: var(--ink); background: var(--bg); }
 .win-b { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 14px 16px; overflow: auto; min-height: 0; }
 .win-b h3 { font-family: var(--f-body); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 4px; }
-.win-b pre { margin: 0; padding: 10px 12px; border-radius: 4px; background: var(--bg); font-family: var(--f-data); font-size: 12px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
+.win-b pre { margin: 0; padding: 10px 12px; border-radius: 4px; background: var(--bg); font-family: Arial, Calibri, Helvetica, sans-serif; font-size: 13px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
 .win-f { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 10px 16px 12px; border-top: 1px solid var(--line); }
 .win-f .toast { margin: 0 0 0 6px; flex: 1 1 200px; }
 @media (max-width: 700px) { .win-b { grid-template-columns: 1fr; } }
@@ -816,7 +816,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
       <section class="panel" id="p-req" aria-labelledby="h-pto">
         <h2 id="h-pto">PTO Requests</h2>
         <div class="actions">
-          <button class="btn primary" id="view" type="button" title="See the request text: the HR request and your plan">View</button>
+          <button class="btn" id="view" type="button" title="See the request text: the HR request and your plan">View</button>
           <button class="btn swap" id="clear" type="button" title="Clear all PTO from this scenario"><span class="sw-a">Reset</span><span class="sw-b" aria-hidden="true">Confirm</span></button>
         </div>
         <div class="toast" id="toast" role="status"></div>
@@ -833,13 +833,13 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 </div>
 
 <dialog class="win" id="reqwin" aria-labelledby="reqwin-h">
-  <div class="win-h"><h2 id="reqwin-h">PTO request</h2><button class="win-x" id="reqwin-x" type="button" aria-label="Close">×</button></div>
+  <div class="win-h"><h2 id="reqwin-h">PTO Text</h2><button class="win-x" id="reqwin-x" type="button" aria-label="Close">×</button></div>
   <div class="win-b" id="reqwin-b">
     <section><h3>HR request</h3><pre id="req-hr"></pre></section>
     <section><h3>My plan</h3><pre id="req-me"></pre></section>
   </div>
   <div class="win-f">
-    <button class="btn primary" id="req-copy" type="button">Copy</button>
+    <button class="btn" id="req-copy" type="button">Copy</button>
     <button class="btn" id="req-print" type="button">Print</button>
     <div class="toast" id="req-msg" role="status"></div>
   </div>
