@@ -448,6 +448,20 @@ function buildYearPills() {
   });
 }
 
+// PTO-141: the right pane's two tabs. A click that selects a day without changing PTO (a day off, a holiday, a
+// search result, a row of Days in your selection) shows Day details; a click that adds or removes a PTO day
+// leaves the tab alone, so the requests stay in view while they are built.
+const RPANE = $("rpane"), RTABS = [...$("rtabs").children];
+function setRTab(t, focus) {
+  RPANE.dataset.tab = t; if (t === "detail") $("p-detail").open = true;
+  RTABS.forEach(b => { const on = b.dataset.t === t; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
+}
+RTABS.forEach((b, x) => {
+  b.addEventListener("click", () => setRTab(b.dataset.t));
+  b.addEventListener("keydown", ev => { const d = { ArrowLeft: -1, ArrowRight: 1 }[ev.key]; if (!d) return;
+    ev.preventDefault(); setRTab(RTABS[(x + d + RTABS.length) % RTABS.length].dataset.t, true); });
+});
+
 // ---------- category tree: checkbox rows at every level; only the arrow opens and closes ----------
 function triState(input, leaves) { const on = leaves.filter(p => SEL.has(p)).length; input.checked = on > 0 && on === leaves.length; input.indeterminate = on > 0 && on < leaves.length; }
 function setLeaves(leaves, on) { leaves.forEach(p => on ? SEL.add(p) : SEL.delete(p)); }
@@ -586,7 +600,7 @@ $("pers-list").addEventListener("click", ev => {
     if (wasOn) persWork(p).forEach(i => PTO.add(i));         // and a gained one arrives already requested
     ptoChanged(); filtersChanged();
     $("pers-list").querySelector(`.rep[data-id="${p.id}"]`)?.focus(); return; }
-  selDay = p.ev[0][0]; refreshYear(); renderDetail(); CELLS.get(selDay)?.scrollIntoView({ block: "center", behavior: "smooth" });
+  selDay = p.ev[0][0]; refreshYear(); renderDetail(); setRTab("detail"); CELLS.get(selDay)?.scrollIntoView({ block: "center", behavior: "smooth" });
 });
 
 // ---------- days in your selection (list of everything shown on the calendar) ----------
@@ -608,7 +622,7 @@ function renderSelList() {
 $("sel-list").addEventListener("click", ev => {
   if (ev.target.closest("#sel-more")) { selLimit += SEL_PAGE; renderSelList(); return; }
   const b = ev.target.closest("button[data-i]"); if (!b) return;
-  selDay = +b.dataset.i; refreshYear(); renderDetail(); renderSelList(); CELLS.get(selDay)?.scrollIntoView({ block: "center", behavior: "smooth" });
+  selDay = +b.dataset.i; refreshYear(); renderDetail(); renderSelList(); setRTab("detail"); CELLS.get(selDay)?.scrollIntoView({ block: "center", behavior: "smooth" });
 });
 
 // ---------- calendar (built once, refreshed in place) ----------
@@ -676,7 +690,7 @@ $("year").addEventListener("click", ev => {
   const [ra] = streakAround(i);                                    // outline the break this day now sits in, if any
   curBreak = isOff(i) && segments().some(x => x.a === ra) ? ra : null;
   if (isWork(i) || PTO.has(i)) { ptoChanged(); $("blocks").querySelector(".brk.cur")?.scrollIntoView({ block: "nearest" }); }
-  else { refreshYear(); renderDetail(); renderBlocks(); }
+  else { refreshYear(); renderDetail(); renderBlocks(); setRTab("detail"); }
   if (document.body.classList.contains("rc")) openDrawer();
 });
 
@@ -867,6 +881,9 @@ function renderSugs() {
 // Hovering or focusing a bar previews its level in the centre and on the calendar and spends
 // nothing. Nothing is blocked (PTO-058): a step the year's balance cannot cover is dimmed and says
 // why, and can still be taken.
+// PTO-015 (Lief, chat 29): days off per PTO day, plain division, as a reference figure. Shown on the PTO Maxxer
+// card, the break card and the PTO Requests summary; it will go in the user's text (PTO-137), never the HR request.
+const mult = (off, pto) => pto ? (off / pto).toFixed(1).replace(/\.0$/, "") + "\u00d7" : "";
 function sugCard(G, B, lv) {
   const of = G.key, lad = G.lad;
   const card = document.createElement("div"); card.setAttribute("role", "group"); card.setAttribute("aria-label", G.label);
@@ -904,7 +921,7 @@ function sugCard(G, B, lv) {
   function paint(pv) {
     const b = pv ? breakAt(lad, ...withSide(pv.side, pv.n)) : shown, c = cost(b);
     card.className = "sug" + (on ? " on" : "") + (c.over ? " over" : "") + (pv && b.key !== shown.key ? " pv" : "");
-    tTotal.textContent = `${plural(b.total, "day")} off`; tWhen.textContent = `${noYear(b.start)} – ${noYear(b.end)}`; tCost.textContent = plural(b.days.length, "PTO day");
+    tTotal.textContent = `${plural(b.total, "day")} off`; tWhen.textContent = `${noYear(b.start)} – ${noYear(b.end)}`; tCost.textContent = plural(b.days.length, "PTO day") + (b.days.length ? " \u00b7 " + mult(b.total, b.days.length) : "");
     mid.setAttribute("aria-pressed", on);
     mid.title = c.over ? (on ? `${plural(-c.left, "PTO day")} over your ${c.sy} balance` : `Uses ${plural(c.need, "PTO day")}; ${plural(Math.max(0, c.left), "day")} left in ${c.sy}`)
                        : (on ? "Give this break back" : "Take this break");
@@ -1035,6 +1052,7 @@ function renderBlocks() {
   const B2 = balance(), over = YEARS.filter(y => B2[y].left < 0), AH = accrual().ahead, nAhead = AH.size;
   sum.innerHTML = bl.length
     ? stat(PTO.size, "PTO day") + stat(offDays, "day", " off") + stat(bl.length, "Break")
+      + `<span class="st" title="Days off per PTO day"><span class="n">${mult(offDays, PTO.size)}</span><span class="l">per PTO day</span></span>`
       + (over.length ? `<span class="sub warn">${over.map(y => `${plural(-B2[y].left, "PTO day")} over your ${y} balance`).join(" \u00b7 ")}</span>` : "")
       + (nAhead ? `<span class="sub warn">${plural(nAhead, "PTO day")} ${nAhead === 1 ? "is" : "are"} ahead of accrual</span>` : "")
     : `<span class="sub">Pick workdays on the calendar or add a bridge from PTO Maxxer. Your totals show here.</span>`;
@@ -1055,7 +1073,7 @@ function renderBlocks() {
     // Lief, chat 10: cost first, then what it buys, then the span. "1 PTO day" beside "2 days off"
     // read as a contradiction until the arrow made the two causal.
     const nA = x.p.filter(k => AH.has(k)).length;   // PTO-095: the card that holds the days ahead of accrual says so
-    go.innerHTML = `<span class="o">${plural(x.p.length, "PTO day")} \u2192 ${plural(x.b - x.a + 1, "day")} off</span><span class="d">${x.a === x.b ? short(x.a) : `${short(x.a)} to ${short(x.b)}`}</span>${nA ? `<span class="w">${plural(nA, "PTO day")} ahead of accrual</span>` : ""}`;
+    go.innerHTML = `<span class="o">${plural(x.p.length, "PTO day")} \u2192 ${plural(x.b - x.a + 1, "day")} off \u00b7 ${mult(x.b - x.a + 1, x.p.length)}</span><span class="d">${x.a === x.b ? short(x.a) : `${short(x.a)} to ${short(x.b)}`}</span>${nA ? `<span class="w">${plural(nA, "PTO day")} ahead of accrual</span>` : ""}`;
     go.addEventListener("click", () => { curBreak = x.a; selDay = x.p[0]; candDays = new Set(x.p); refreshYear(); renderDetail(); renderBlocks();
       CELLS.get(x.a)?.scrollIntoView({ block: "center", behavior: "smooth" });   // centre the week the break starts in
       setTimeout(() => { candDays = new Set(); refreshYear(); }, 1600); });
@@ -1147,7 +1165,7 @@ $("q").addEventListener("input", () => {
     : `<div class="empty">No days match “${esc(v)}”.</div>`;
   r.hidden = false;
 });
-$("results").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; selDay = +b.dataset.i; $("results").hidden = true; refreshYear(); renderDetail(); CELLS.get(selDay)?.scrollIntoView({ block: "center", behavior: "smooth" }); });
+$("results").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; selDay = +b.dataset.i; $("results").hidden = true; refreshYear(); renderDetail(); setRTab("detail"); CELLS.get(selDay)?.scrollIntoView({ block: "center", behavior: "smooth" }); });
 document.addEventListener("click", ev => { if (!ev.target.closest(".search")) $("results").hidden = true; });
 $("q").addEventListener("keydown", ev => { if (ev.key === "Escape") $("results").hidden = true; });
 
