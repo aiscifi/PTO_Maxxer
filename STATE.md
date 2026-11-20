@@ -56,7 +56,7 @@ and PTO Requests need 2027 / 2028 values; UX to be determined).
 
 Lief approved everything through v0.6.d and all its assumptions at the close of chat 29.
 
-Done in chat 30, at v0.6.h after three review rounds (HR text approved; window titled 'PTO Summary'), awaiting Lief's review: PTO-137 with PTO-138 (My plan text beside the HR request; View opens a
+Done in chat 30, at v0.6.h, approved by Lief after three review rounds: PTO-137 with PTO-138 (My plan text beside the HR request; View opens a
 window, `#reqwin`, with both texts, Copy and Print; View `#view` and Reset `#clear` sit above the summary; Print falls back
 to a PDF where the viewer swallows the print dialog). Next in 0.6, in order: PTO-020 with PTO-013 (window that starts today; unchecked: whether the tables carry late-2026 rows);
 PTO-132 with PTO-092; PTO-133; PTO-129; PTO-022 with PTO-021 last.
