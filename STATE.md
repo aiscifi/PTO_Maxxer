@@ -3,7 +3,7 @@
 One page, maintained by Claude at the close of each main-thread session. Procedure and the two-thread
 rules are in `README.md`; style is in `docs/working-agreement.md`. Rows, statuses and the current
 version are not restated here: run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/20/2026 (chat 31, in progress: PTO-151 Done, PTO-133 Rejected, PTO-145 moved to 0.9; PTO-129 accrual rate box built at v0.6.t, awaiting Lief's review; then PTO-148, then PTO-021 and PTO-022).
+Last updated: 11/20/2026 (chat 31, in progress: PTO-129 revised to a rate per year and PTO-148 built, both at v0.6.u and awaiting Lief's review; then PTO-021 and PTO-022).
 
 **The 0.7 event data thread (PTO-122, PTO-123) runs in parallel: `docs/data-sources/EVENT-DATA-STATE.md`.
 Not restated here.**
@@ -12,8 +12,8 @@ Not restated here.**
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.6.t**, version id `1795213225-b456`, sha256 `9eae40c8...0e625178f` (checked against
-  `list_files` after the publish, chat 31). The next publish label is **v0.6.u** (labels carry the backlog version being worked). Labels carry the backlog
+- Live version: **v0.6.u**, version id `1795214019-8c33`, sha256 `7dcf30f4...86c948de2c55bd1` (checked against
+  `list_files` after the publish, chat 31). The next publish label is **v0.6.v** (labels carry the backlog version being worked). Labels carry the backlog
   version being worked (Lief, chat 28); v0.4.y and v0.5.a are the same page.
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
@@ -84,9 +84,11 @@ a PDF where the viewer swallows the print dialog). PTO-132 at v0.6.n, PTO-092 me
 `YF.sug`). Starting Date is titled Calendar View (ids still `p-start`, `h-start`). Search and the notes live in the Events tab. Leave/shutdown days
 are violet (`--leave`). Lesson: test what is drawn (width, computed display), not the `hidden` attribute.
 
-**PTO-129: rescoped by Lief to an accrual rate box, built at v0.6.t, In progress until he reviews it.** `#pin-rate` in PTO Inputs (Accrued only) shows
-days over paydays; typing a rate rewrites the days figures and keeps no state. **Lief's order from here: PTO-148 (PTO Maxxer builds on pre-approved
-days), then PTO-021 and PTO-022 ('significant updates').** PTO-133 is Rejected: the tool helps people spend PTO, not conserve it.
+**PTO-129 (accrual rate) and PTO-148 (PTO Maxxer builds on Special PTO): built at v0.6.u, In progress until Lief reviews them.** PTO-129: one rate box
+per year, `#pin-rate<year>`, Accrued only; typing a rate rewrites that year's days and keeps no state. PTO-148: `PREOK` (rebuilt by `preBuild` at the top
+of `ptoChanged`) makes a pre-approved run of up to mandated_long_days (7) a day off for `regOff`; longer is a wall. Short leave entries and short
+pre-approved runs anchor card groups in `computeSugs` (gkey `s:`); a card counting pre-approved days says so (`.pnote2`). The ENGINE block is unchanged.
+**Next: PTO-021 and PTO-022 ('significant updates').** PTO-133 is Rejected: the tool helps people spend PTO, not conserve it.
 
 Older order line, superseded where it differs: Then PTO-133; PTO-129; PTO-022 with PTO-021 last. PTO-148 is unordered. New at 2.0: PTO-147, PTO-150. New at 0.8: PTO-146.
 
