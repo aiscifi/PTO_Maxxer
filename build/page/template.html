@@ -546,11 +546,17 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .lg.pers { background: var(--surface); border: 2px solid var(--c-personal); }
 /* PTO-095: the PTO Inputs panel, and paydays on the calendar */
 .pin-mode { grid-template-columns: 1fr 1fr; margin-top: 2px; }
+/* PTO-020, PTO-132: the Starting Date panel, and the balance on that date in PTO Inputs */
+.start-mode { grid-template-columns: 1fr 1fr; margin-top: 2px; }
+.start-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; } .start-row .mrow { margin-top: 6px; }
+.pin-start { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; align-items: center; margin-bottom: 2px; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; }
+.pin-start[hidden], .start-row[hidden] { display: none; }
+.pin-grid input:disabled { background: transparent; border-color: var(--line); color: var(--muted); }
 .pin-cad { grid-template-columns: 1.5fr 1.15fr 1fr 1fr; margin-top: 12px; }
 .pin-grid { display: grid; grid-template-columns: auto 1fr 1fr; gap: 4px 10px; align-items: center; }
 .pin-h { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; }
 .pin-y { font-family: var(--f-data); font-weight: 600; font-size: 13px; color: var(--muted); }
-.pin-grid input { width: 100%; min-width: 0; border: 2px solid var(--entry-line); background: var(--entry); color: var(--ink); border-radius: 4px; padding: 3px 6px; font-family: var(--f-data); font-size: 15px; font-weight: 600; }
+.pin-grid input, .pin-start input { width: 100%; min-width: 0; border: 2px solid var(--entry-line); background: var(--entry); color: var(--ink); border-radius: 4px; padding: 3px 6px; font-family: var(--f-data); font-size: 15px; font-weight: 600; }
 .pin-n { font-size: 11px; color: var(--muted); align-self: start; margin: -2px 0 4px; }
 .pin-pay { gap: 8px; font-size: 12px; margin-top: 8px; }
 .mrow[hidden] { display: none; }
@@ -705,6 +711,18 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <button type="button" role="tab" data-t="maxxer" aria-selected="false" tabindex="-1">PTO Maxxer</button>
         <button type="button" role="tab" data-t="events" aria-selected="false" tabindex="-1">Events</button>
       </div>
+      <details class="panel" data-g="inputs" id="p-start" open>
+        <summary><h2 class="ph"><span class="pht"><span id="h-start">Starting Date</span></span></h2></summary>
+        <p class="pnote" id="st-note"></p>
+        <div class="spills start-mode" role="group" aria-label="Where the plan starts">
+          <button type="button" id="st-ny" title="Plan the whole of the first year">New Year</button>
+          <button type="button" id="st-date" title="Plan from a date you choose">Specific Date</button>
+        </div>
+        <div class="start-row" id="st-row" hidden>
+          <label class="mrow">Start on <input type="text" class="mdate" id="st-in" maxlength="10" placeholder="mm/dd/yy" inputmode="numeric" autocomplete="off"></label>
+          <button type="button" class="sdef" id="st-today" title="Start from today's date">Today</button>
+        </div>
+      </details>
       <details class="panel" data-g="inputs" id="p-sched" open>
         <summary><h2 class="ph"><span class="pht"><span id="h-sched">Your Schedule</span></span></h2></summary>
         <p class="pnote snote"><span id="snote-t">Select only your days off</span><span class="sctl"><button type="button" class="swapwk" id="swapwk" title="Swap the two weeks" aria-label="Swap the two weeks">&#8645;</button><button type="button" class="sdef" id="sdef" title="Put Your Schedule back to the schedule the page opens with">Reset</button></span></p>
@@ -738,6 +756,8 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
           <button type="button" id="pin-accrued" title="Your days build up each payday">Accrued</button>
         </div>
         <p class="pnote" id="pin-note"></p>
+        <label class="pin-start" id="pin-startrow" hidden><span id="pin-startl"></span><input type="text" id="pin-startbal" inputmode="decimal" maxlength="6" autocomplete="off"></label>
+        <p class="pnote" id="pin-startn" hidden></p>
         <div class="pin-grid" id="pin-grid"></div>
         <div id="pin-acc">
           <div class="spills pin-cad" role="group" aria-label="How often you are paid">

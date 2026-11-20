@@ -31,7 +31,7 @@ from "Divergences" at the foot of this file. Correct a row when the page changes
 |---|---|---|---|---|---|
 | 37 | Tabs | Switch a whole pane between groups of panels. Added v0.5.a at Lief's direction ("tabs, not pills"); a segmented control changes what one panel lists, tabs change which panels show | selected = ink text and a 2px ink underline; others muted | Left pane: Inputs / PTO Maxxer / Events (>=901px) | `.ltabs` |
 | 11 | Segmented control | One of a few, all visible, the choice changes what the panel lists | selected = the selected look (see below) | Employer Holidays packages (real radios); scenario tabs (two lines, renames in place) | `.pkgs`, `.scn` |
-| 12 | Choice pill | One of a set of presets or modes; on the year pills more than one may be on | selected = the selected look (see below); hover = 1px ink outline, no fill | Schedule type; Granted / Accrued; pay cycle; year pills in Employer Holidays and PTO Maxxer (v0.5.a) | `.spills button`, `.ypills button` |
+| 12 | Choice pill | One of a set of presets or modes; on the year pills more than one may be on | selected = the selected look (see below); hover = 1px ink outline, no fill | Schedule type; Granted / Accrued; pay cycle; year pills in Employer Holidays and PTO Maxxer (v0.5.a); New Year / Specific Date in Starting Date (v0.6.i) | `.spills button`, `.ypills button` |
 | 13 | Preset pill with confirm | A preset that would overwrite what the user typed | rest, selected (the selected look), armed (red, reads "Confirm") | Mandated days off: Custom, Teacher, Manufacturer | `.mpills button.swap` |
 | 14 | Cycling pill | One control that steps through three or more states | every state looks set; a year is tinted pink | Reminder: Recurring / year | `.plist .rep` |
 | 15 | Toggle pill | On or off | on = the PTO fill | Reminder: PTO | `.plist .ptoadd` |
@@ -45,7 +45,7 @@ from "Divergences" at the foot of this file. Correct a row when the page changes
 | 18 | Button | An action on the plan or the calendar | plain, disabled. The primary (ink fill) look is unused since v0.6.f: it read as selected | View and Reset at the top of PTO Requests, sharing the pane's width evenly; Copy and Print in the request window | `.btn` |
 | 19 | Tool button | A page-level tool in the masthead | rest, hover | Theme toggle, Copy to..., Reset | `.tbtn` |
 | 20 | Confirm click | An action that destroys work. The label swaps to "Confirm" in place and the button keeps its width | rest, armed (red) | PTO Requests Reset ("Clear all" until v0.6.e); scenario Reset; Mandated pills. Copy to... arms in ink: it picks a target, it does not destroy | `.swap`, `[data-arm]` |
-| 21 | Action pill | A small reset beside the thing it resets | rest, hover | Your Schedule Reset; reminder Clear | `.sdef`, `.plist .clr` |
+| 21 | Action pill | A small reset beside the thing it resets | rest, hover | Your Schedule Reset; reminder Clear; Starting Date's Today, which stamps the date field beside it (v0.6.i) | `.sdef`, `.plist .clr` |
 | 22 | Icon button | One glyph, one action | rest, hover | Swap the two weeks | `.swapwk` |
 | 23 | Text button | A low-weight action in link color | - | "+ Add a break"; "Show N more" | `.madd`, `.more-btn` |
 | 24 | Remove mark | Delete one row or card | rest, hover | Mandated row, reminder box, break card | `.mdel`, `.plist .x`, `.brk .bx` |
@@ -55,8 +55,8 @@ from "Divergences" at the foot of this file. Correct a row when the page changes
 
 | # | Pattern | Use when | States | Where | Class |
 |---|---|---|---|---|---|
-| 26 | Number entry | A figure of the user's that drives the balance | yellow fill, 2px amber border; focus ring on the box | PTO Inputs days and carryover | `.pin-grid input` (`.cell.entry` in the masthead is the same look, now unused for entry) |
-| 27 | Text entry | A date or a name | white, 1px border; invalid = red border | Reminder date and name; Mandated rows; Starting payday; search | `.padd input`, `.mrow input`, `.search input` |
+| 26 | Number entry | A figure of the user's that drives the balance | yellow fill, 2px amber border; focus ring on the box | PTO Inputs days and carryover; the "Balance on [date]" row above them, label left and box right (v0.6.i). A box the start date makes moot is disabled: no fill, line border | `.pin-grid input` (`.cell.entry` in the masthead is the same look, now unused for entry) |
+| 27 | Text entry | A date or a name | white, 1px border; invalid = red border | Reminder date and name; Mandated rows; Starting payday; Starting Date's "Start on"; search | `.padd input`, `.mrow input`, `.search input` |
 | 28 | Derived value | A value the page worked out, shown where an entry would be | no border, muted; a small note says where it came from | Starting payday on semi-monthly and monthly; "same as 2027" | `input[readonly]`, `.pin-n` |
 | 29 | Search with results | Find a day by name | list opens under the field | Calendar toolbar | `.search`, `.results` |
 
