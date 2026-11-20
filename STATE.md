@@ -3,7 +3,7 @@
 One page, maintained by Claude at the close of each main-thread session. Procedure and the two-thread
 rules are in `README.md`; style is in `docs/working-agreement.md`. Rows, statuses and the current
 version are not restated here: run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/20/2026 (chat 30: PTO-137 and PTO-138 built, v0.6.n live; Starting Date steps 1 and 2 of 3 built, step 2 reviewed twice; PTO-145 open). Before that (chat 29 closed: 0.6 reprioritized, orders approved, 0.5 closed; PTO-067, 140, 015, 141, 142, 143 built and approved by Lief; v0.6.d live; chat 30 starts at PTO-137).
+Last updated: 11/20/2026 (chat 30 closed: PTO-137, 138 and 132 built and approved; Starting Date steps 1 and 2 built, step 3 open; Special PTO designed, not built; v0.6.o live; chat 31 starts at step 3, then PTO-149).
 
 **The 0.7 event data thread (PTO-122, PTO-123) runs in parallel: `docs/data-sources/EVENT-DATA-STATE.md`.
 Not restated here.**
@@ -12,8 +12,8 @@ Not restated here.**
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.6.n**, version id `1795199667-d6ec`, sha256 `6d88c277...5d167279` (checked against
-  `list_files` after the publish, chat 30). The next publish label is **v0.6.o** (labels carry the backlog version being worked). Labels carry the backlog
+- Live version: **v0.6.o**, version id `1795205286-2269`, sha256 `677cf92c...e6266215` (checked against
+  `list_files` after the publish, chat 30). The next publish label is **v0.6.p** (labels carry the backlog version being worked). Labels carry the backlog
   version being worked (Lief, chat 28); v0.4.y and v0.5.a are the same page.
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
@@ -56,21 +56,32 @@ and PTO Requests need 2027 / 2028 values; UX to be determined).
 
 Lief approved everything through v0.6.d and all its assumptions at the close of chat 29.
 
-Done in chat 30, at v0.6.h, approved by Lief after three review rounds: PTO-137 with PTO-138 (My plan text beside the HR request; View opens a
-window, `#reqwin`, with both texts, Copy and Print; View `#view` and Reset `#clear` sit above the summary; Print falls back
-to a PDF where the viewer swallows the print dialog). **Starting Date (PTO-020, 132, 013; 092 merged into 132), design approved by Lief in chat 30, three steps.** Step 1 is live at
-v0.6.l after three review rounds (step 1 approved but for the today mark and the Carryover heading, both changed at v0.6.l): the Starting Date panel (`#p-start`: `#st-ny`, `#st-date`, `#st-in`, `#st-today`),
-`S.start` ({d, bal, per}), `ST`; the start year's row in PTO Inputs is headed by the date and holds Future PTO days and Starting
-balance (typed future days work out the next year's days, `startScaled`); the pills read Full Year / Specific Date; months and Employer Holidays before the start are greyed; the header shows a group per year (`#mg2027`, PTO-144, whose
-PTO Requests half is still open). Step 2 is live at v0.6.m after one review round, awaiting his review: pre-existing
-PTO (`PRE`, `#pre-form`, `#pre-a`, `#pre-b`, `#pre-list`, `#preblocks`, `.day.pre`, `--pre` teal; First day and optional Last day,
-every mode, nothing before the start, six months at most; off Available, out of the HR request and the totals, own cards in PTO
-Requests, survives the PTO Requests Reset; PTO Maxxer builds no card across one, PTO-148). A start change that would lose
-something asks for a Confirm click (`startAsk`, `#st-ask`). A calendar day click no longer switches the right tab. Lief confirmed: a planned
-break touching a pre-existing day counts it among its days off and says so on its card. Pre-existing cards are thin, greyed, two
-lines, titles editable (`PRENAME`). **Awaiting Lief's decisions (analysis given, nothing built):** move the pre-existing entry
-to PTO Inputs; rename it 'Pre-existing Leave'; Mandated days off as identical cards in PTO Requests, in My plan only. Step 3: header, year headings ('2027, from Jun 15') and
-both request texts; then PTO-013 closes. The tables hold no 2026 rows, so Today stamps 01/01/27 until then. After that: PTO-133; PTO-129; PTO-022 with PTO-021 last.
+**Chat 30, all of it reviewed by Lief on the live page through v0.6.n.**
+
+Done and approved: PTO-137 with PTO-138 at v0.6.h (My plan text beside the HR request; View opens a window, `#reqwin`,
+titled PTO Summary, with both texts, Copy and Print; View `#view` and Reset `#clear` sit above the summary; Print falls back to
+a PDF where the viewer swallows the print dialog). PTO-132 at v0.6.n, PTO-092 merged into it.
+
+**Starting Date (PTO-020, PTO-013), design approved in chat 30, three steps; steps 1 and 2 are built and approved.**
+- Step 1: the Starting Date panel (`#p-start`: `#st-ny` Full Year, `#st-date` Specific Date, `#st-in`, `#st-today` calendar mark);
+  `S.start` ({d, bal, per}), `ST`. With a date set, the start year's row in PTO Inputs is headed by the date and holds Future PTO
+  days and Carryover; typed future days work out the next year's days by calendar days (`startScaled`). Months and Employer
+  Holidays before the start are greyed; the calendar opens on the start month. A change that would lose something asks for a
+  Confirm click (`startAsk`, `#st-ask`). The header shows a group per year (`#mg2027`; PTO-144, whose PTO Requests half is open).
+- Step 2: pre-existing PTO (`PRE`, `PRENAME`, `#pre-form`, `#pre-a`, `#pre-b`, `#pre-list`, `#preblocks`, `.day.pre`, `--pre`
+  teal). First day and optional Last day, every mode, nothing before the start, six months at most. It comes off Available, stays
+  out of the HR request and the totals, has thin grey cards with editable titles under the breaks, and survives the PTO Requests
+  Reset. A break that counts one among its days off says so. PTO Maxxer builds no card across one (PTO-148).
+- **Step 3, next: year headings ('2027, from Jun 15') in the lists, and both request texts caught up; then PTO-013 and PTO-020
+  close.** The tables hold no 2026 rows, so Today stamps 01/01/27 until then.
+- mm/dd/yy fields share one mask (`maskOn`): slashes typed for you, caret kept, overwrite in a full field. A calendar day click
+  no longer switches the right tab.
+
+**After step 3: PTO-149, Special PTO (designed by Lief, not built; read `decisions/PTO-149.md` first).** A new left-pane section
+holding Mandated/leave and Pre-existing under selectable pills (both titles to be reviewed); both shown as greyed cards in line
+with the breaks in PTO Requests and in My plan; removing or renaming a card and its entry mirror each other. Open for Lief at
+build time: the two titles, the pill labels, and whether pre-existing keeps coming off the balance (it does today).
+Then PTO-133; PTO-129; PTO-022 with PTO-021 last. PTO-148 is unordered. New at 2.0: PTO-147, PTO-150. New at 0.8: PTO-146.
 
 **PTO-145 (open, not reproduced):** the right pane and the masthead tools right of Plan A went dead for Lief three times until a
 refresh. Ctrl+Alt+D on the page writes a state report to the bottom left and the clipboard; ask him for it when it recurs. Lead and
