@@ -1092,7 +1092,7 @@ function requestLines() {
   const days = [...PTO].sort((a, b) => a - b); if (!days.length) return [];
   const B = balance(), yrs = YEARS.filter(y => usedIn(y));
   const lines = ["I am requesting the following PTO days:", ""];
-  for (const i of days) lines.push(`* ${reqDay(i)}`);
+  for (const i of days) lines.push(reqDay(i));   // no bullet mark: Lief, chat 30
   lines.push("");
   // PTO-095: on an accrued balance the sentence states the year's accrual and makes no claim about days on hand.
   if (S.pin.mode === "accrued") { if (yrs.length > 1) for (const y of yrs) lines.push(`In ${y} I accrue ${plural(R0(balIn(y, "grant")), "day")} of PTO, and this request is for ${plural(usedIn(y), "PTO day")}.`);
@@ -1113,7 +1113,13 @@ const multTxt = (off, pto) => mult(off, pto).replace("×", "x");
 function planLines() {
   const bl = segments(); if (!bl.length) return [];
   const B = balance(), AH = accrual().ahead, acc = S.pin.mode === "accrued", off = bl.reduce((n, x) => n + (x.b - x.a + 1), 0);
-  const lines = ["My PTO plan", "", `${plural(PTO.size, "PTO day")} -> ${plural(off, "day")} off in ${plural(bl.length, "break")} (${multTxt(off, PTO.size)} per PTO day)`, ""];
+  const lines = ["My PTO plan", "", `${plural(PTO.size, "PTO day")} -> ${plural(off, "day")} off in ${plural(bl.length, "break")} (${multTxt(off, PTO.size)} per PTO day)`];
+  for (const y of YEARS.filter(y => usedIn(y))) {
+    const over = B[y].left < 0 ? `${plural(-B[y].left, "PTO day")} over your ${y} balance` : "";
+    lines.push(acc ? `${y} PTO: ${R0(balIn(y, "grant"))} accrued over the year, ${B[y].used} used in this plan${over ? ", " + over : ""}`
+      : `${y} PTO: ${B[y].avail} available, ${B[y].used} used in this plan, ${over || B[y].left + " remaining"}`);
+  }
+  lines.push("");
   for (const x of bl) {
     const n = x.b - x.a + 1;
     lines.push(brkTitle(x), x.a === x.b ? fullDay(x.a) : `${fullDay(x.a)} to ${fullDay(x.b)}`, `${plural(x.p.length, "PTO day")} -> ${plural(n, "day")} off (${multTxt(n, x.p.length)})`);
@@ -1121,16 +1127,13 @@ function planLines() {
     for (let k = x.a; k <= x.b; k++) for (const e of at(k)) if (e.pers) lines.push(`${e.n}: ${dateOnly(k)}`);
     for (let k = x.a; k <= x.b; k++) { if (!MAND.has(k)) continue; let j = k; while (j < x.b && MAND.has(j + 1) && MAND.get(j + 1) === MAND.get(k)) j++;
       lines.push(`Mandated: ${k === j ? fullDay(k) : `${fullDay(k)} to ${fullDay(j)}`} (${MAND.get(k)})`); k = j; }
-    for (const k of x.p) lines.push(`PTO: ${fullDay(k)}`);   // the label on every line: the window is in a proportional font, so an indent would not line up
     const nA = x.p.filter(k => AH.has(k)).length;
     if (nA) lines.push(`${plural(nA, "PTO day")} ${nA === 1 ? "is" : "are"} ahead of accrual`);
     lines.push("");
   }
-  for (const y of YEARS.filter(y => usedIn(y))) {
-    const over = B[y].left < 0 ? `${plural(-B[y].left, "PTO day")} over your ${y} balance` : "";
-    lines.push(acc ? `${y} PTO: ${R0(balIn(y, "grant"))} accrued over the year, ${B[y].used} used in this plan${over ? ", " + over : ""}`
-      : `${y} PTO: ${B[y].avail} available, ${B[y].used} used in this plan, ${over || B[y].left + " remaining"}`);
-  }
+  // one list of every PTO day at the foot, in the HR request's own form (Lief, chat 30)
+  lines.push("PTO days:", "");
+  for (const i of [...PTO].sort((a, b) => a - b)) lines.push(reqDay(i));
   return lines;
 }
 // PTO-138: View opens a window with both texts. Copy puts both on the clipboard under their headings; Print opens
@@ -1144,6 +1147,7 @@ $("view").addEventListener("click", ev => {
   const w = $("reqwin"); if (w.showModal) w.showModal(); else w.setAttribute("open", "");
 });
 const closeReq = () => { const w = $("reqwin"); if (w.close) w.close(); else w.removeAttribute("open"); };
+for (const id of ["view", "clear", "req-copy", "req-print"]) $(id).addEventListener("click", ev => { if (ev.detail) ev.currentTarget.blur(); }, true);   // a pointer click leaves no focus ring behind: the blue outline read as selected. Keyboard focus is untouched
 $("reqwin-x").addEventListener("click", closeReq);
 $("reqwin").addEventListener("click", ev => { if (ev.target === $("reqwin")) closeReq(); });   // a click on the backdrop
 $("req-copy").addEventListener("click", () => {
@@ -1193,7 +1197,7 @@ async function printPdf() {
       if (l === "MY PLAN") { doc.addPage(); y = 72; }
       if (y > 720) { doc.addPage(); y = 72; }
       doc.setFont("helvetica", heads.has(l) ? "bold" : "normal");
-      if (l) doc.text(l, l.startsWith("* ") ? 90 : 72, y); y += l ? 16 : 10; n++;
+      if (l) doc.text(l, 72, y); y += l ? 16 : 10; n++;
     }
     await offer(`pto-request-${[...new Set([...PTO].map(yearOf))].sort().join("-")}.pdf`, doc.output("arraybuffer"), "The print dialog isn't available here, so a PDF was saved. Open it to print.");
   } catch (e) { reqMsg("Couldn't print here. Use Copy."); }
