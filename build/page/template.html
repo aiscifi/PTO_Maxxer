@@ -803,6 +803,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
             <button type="button" id="pc-monthly" title="Paid on the last day of each month, or the business day before a weekend or Federal holiday">Monthly</button>
           </div>
           <label class="mrow pin-pay" id="pin-payrow">Starting payday <input type="text" class="mdate" id="pin-pay" maxlength="10" placeholder="mm/dd/yy" inputmode="numeric" autocomplete="off"></label>
+          <label class="mrow pin-pay" id="pin-raterow" hidden>Accrual rate <input type="text" class="mdate" id="pin-rate" maxlength="6" inputmode="decimal" autocomplete="off"> <span>on each payday</span></label>
           <div class="pnote pin-out" id="pin-out"></div>
         </div>
       </details>

@@ -312,6 +312,19 @@ function buildInputs() {
     if (iso === null) { pi.setAttribute("aria-invalid", "true"); pi.title = "Enter a date as mm/dd/yy"; return; }
     S.pin.pay = iso || null; pi.removeAttribute("aria-invalid"); pi.title = ""; ptoChanged(); });
   pi.addEventListener("blur", () => { if (!pi.hasAttribute("aria-invalid")) renderInputs(); });
+  // PTO-129: the accrual rate is the user's to set (Lief, chat 31). The box shows the rate the days figures give.
+  // Typing one rewrites those figures, a year's paydays times the rate, the same rate for every year; it holds no
+  // state of its own, so the next figure typed above simply takes over.
+  const ri = $("pin-rate");
+  ri.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); ri.blur(); } });
+  ri.addEventListener("focus", () => ri.select()); ri.addEventListener("mouseup", e => e.preventDefault());
+  ri.addEventListener("change", () => { const v = ri.value.trim(), r = Number(v), ys = startYear();
+    if (!v) { ri.removeAttribute("aria-invalid"); renderInputs(); return; }
+    if (!(r >= 0) || liveYears().some(y => r * payDays(y).length > 366)) { ri.setAttribute("aria-invalid", "true"); ri.title = "Enter the days you earn on each payday, such as 0.42"; return; }
+    const fit = x => Math.round(x * 100) / 100;
+    for (const y of liveYears()) { if (y === ys) S.start.per = fit(r * startPays()); else S.bal[y].grant = fit(r * payDays(y).length); }
+    ri.removeAttribute("aria-invalid"); ptoChanged(); });
+  ri.addEventListener("blur", () => { if (!ri.hasAttribute("aria-invalid")) renderInputs(); });
 }
 function renderInputs() {
   const acc = S.pin.mode === "accrued", act = document.activeElement, ys = startYear();
@@ -347,8 +360,12 @@ function renderInputs() {
   if (act !== pi || fixed) { pi.value = idxShow(fixed ? (payDays(planYear()).find(p => ST === null || p > ST) ?? payDays(planYear())[0]) : payAnchor()); pi.removeAttribute("aria-invalid");
     pi.title = fixed ? "Set by the pay cycle" : S.pin.pay ? "Entered by you. Clear the box to go back to the first Friday of the year." : "The first Friday of the year. Type any one of your paydays to change it."; }
   const BA = balance();
-  $("pin-out").innerHTML = liveYears().map(y => { const from = y === ys, n = from ? startPays() : payDays(y).length, g = from ? startPer() : balIn(y, "grant"), left = n;
-    return `<div>${y}: ${numShow(n ? g / n : 0)} days on each of ${left} ${y === ys ? "remaining " : ""}paydays, ${BA[y].avail + BA[y].pre} by 12/31/${String(y).slice(2)}</div>`; }).join("");
+  const rate = y => { const from = y === ys, n = from ? startPays() : payDays(y).length, g = from ? startPer() : balIn(y, "grant"); return n ? g / n : 0; };
+  const ri = $("pin-rate"), live = liveYears(); $("pin-raterow").hidden = !acc;
+  if (act !== ri) { ri.value = String(Math.round(rate(live[0]) * 1000) / 1000); ri.removeAttribute("aria-invalid");
+    ri.title = "Days earned on each payday, worked out from the days above. Type your own rate to set them."; ri.setAttribute("aria-label", "Accrual rate, days on each payday"); }
+  $("pin-out").innerHTML = live.map(y => { const n = y === ys ? startPays() : payDays(y).length, odd = Math.abs(rate(y) - rate(live[0])) >= .005;
+    return `<div>${y}: ${n} ${y === ys ? "remaining " : ""}paydays${odd ? ` at ${numShow(rate(y))}` : ""}, ${BA[y].avail + BA[y].pre} by 12/31/${String(y).slice(2)}</div>`; }).join("");
 }
 
 // ---------- schedule + bank holidays ----------

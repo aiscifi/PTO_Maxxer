@@ -10,17 +10,15 @@ PTO-020	Planner	0.6	8	Done	backlog	Time-period selector + 2028 header + period P
 PTO-013	Planner	0.6	9	Done	backlog	Year pills follow the window: rolling 12-month periods once the window starts today	Medium	Low	C6	2027 / 2028 pills built under PTO-106 at v0.4.y; this row keeps the rolling-window part, with PTO-020
 PTO-132	Planner	0.6	10	Done	backlog	Start the plan mid-year from a current balance; pre-booked PTO goes with it	High	Medium		Added by Lief, chat 27. Split from PTO-095; pairs with PTO-020.
 PTO-149	Planner	0.6	10	Done	backlog	Special PTO section: Mandated/leave and Pre-existing under pills; both as greyed cards in line in PTO Requests and My plan, mirrored with their entries	High	High		Lief, chat 30. Titles to review. Takes over the pre-existing work from PTO-132
-PTO-092	Planner	0.6	11	Merged	backlog	Left-pane section for entering specific PTO dates	Medium	Medium	NEW44	Added by Lief, chat 17: "Create a new section in the Left Pane that the user can enter their PTO days.
-PTO-133	Planner	0.6	12	Open	backlog	Accrual cap: a maximum balance where accrual stops; how to show and integrate it	Medium	Medium		Added by Lief, chat 27. Split from PTO-095.
-PTO-129	Planner	0.6	13	Open	backlog	Default pay period and PTO accrual by work schedule type (a teacher differs from a weekly schedule)	Medium	Medium		Added by Lief, chat 27.
+PTO-133	Planner	0.6	12	Rejected	backlog	Accrual cap: a maximum balance where accrual stops; how to show and integrate it	Medium	Medium		Added by Lief, chat 27. Split from PTO-095.
+PTO-129	Planner	0.6	13	In progress	backlog	Accrual rate per payday as a box the user can set in PTO Inputs (was: defaults by work schedule type)	Medium	Medium		Added by Lief, chat 27.
 PTO-022	Planner	0.6	14	Open	backlog	Auto-plan button	Med-High	Medium	C8	Competitor parity; candidates stay the default
 PTO-021	Planner	0.6	15	Open	backlog	Strategy presets (long weekend / week / extended)	Medium	Medium	C7	Re-ranks existing candidates.
 PTO-016	Planner	0.6		Rejected	backlog	Merged multi-holiday breaks	Medium	Medium	C10	Rejected by Lief, chat 29: the cards are functional as-is and stay independent
 PTO-099	Calendar	0.6		Rejected	backlog	Christmas Eve and New Year Eve label collisions	Low	Low	NEW51	Rejected by Lief, chat 29: both readings are correct as stated; nobody will perceive it year to year
 PTO-143	Calendar	0.6		Done	backlog	Day details: the days in other categories listed in full, no click; astronomical and religious above the fun days	Medium	Low		Other categories listed in full, astronomical and religious first, fun last (v0.6.d). Lief, chat 29
-PTO-145	Maintenance	0.6		Open	backlog	Right pane and masthead tools stop responding until the page is refreshed (not reproduced)	High	Medium		Lief, chat 30. Ctrl+Alt+D writes a state report to paste back
 PTO-148	Planner	0.6		Open	backlog	PTO Maxxer builds on pre-existing PTO days	Medium	Medium		Lief, chat 30: log the candidate. Today no card is built across a pre-existing day
-PTO-151	UX	0.6		In progress	backlog	Tune-ups before PTO-133: Calendar View title, PTO Maxxer as the opening tab with both years on, header follows the year pills, notes and search move to Events, Leave/Shutdown in the legend, legend spacing, larger Copy to and Reset	Medium	Low		Lief, chat 31
+PTO-151	UX	0.6		Done	backlog	Tune-ups before PTO-133: Calendar View title, PTO Maxxer as the opening tab with both years on, header follows the year pills, notes and search move to Events, Leave/Shutdown in the legend, legend spacing, larger Copy to and Reset	Medium	Low		Lief, chat 31
 PTO-122	Calendar	0.7	1	Open	backlog	Event provenance: source link, license and authority tier for every calendar entry	High	High		Added by Lief, chat 20. Umbrella for the 0.7 data effort: re-source every entry independently of calendarr.
 PTO-123	Calendar	0.7	2	Open	backlog	Country-by-country holiday and observance registry	Medium	High		Added by Lief, chat 20. One country at a time, official sources first, marked complete in a registry.
 PTO-139	Calendar	0.7	3	Open	backlog	Event attribute: Company Holiday, Important Holiday or Event; mark a whole category Important at once	High	Medium		Lief, chat 29. For example Religious -> Jewish. PTO-067 reads it; a default set is seeded there
@@ -47,6 +45,7 @@ PTO-025	Release	0.9		Open	backlog	Privacy policy + contact and other footer sect
 PTO-052	Release	0.9		Open	backlog	Rename the tool to ptomaxxer or ptomaxxing (TBD on domain availability)	Medium	Low	NEW4	Added by Lief, chat 6.
 PTO-056	UX	0.9		Open	backlog	Optional guided first-run path over the dense grid	Low-Med	Medium	NEW8	Harvested from ptomaximizer (PTO-051, chat 7).
 PTO-134	UX	0.9		Open	backlog	Compact style guide: color tokens, type scale, spacing and radii, terminology, brand	Medium	Medium		Lief, chat 28. Grows out of docs/patterns.md (PTO-108); before the 1.0 release rows, beside PTO-023
+PTO-145	Maintenance	0.9		Open	backlog	Right pane and masthead tools stop responding until the page is refreshed (not reproduced)	High	Medium		Lief, chat 30. Ctrl+Alt+D writes a state report to paste back
 PTO-026	Release	1.0		Open	backlog	Data provenance (calendarr terms, DATA-SOURCES.md)	High	Low	R8	Legal gate on any public repo
 PTO-027	Release	1.0		Open	backlog	Employer-schedule disclaimer line	Medium	Low	R11	Covers the Friday-alternate ambiguity.
 PTO-028	Release	1.0		Open	backlog	Head metadata (lang, description, OG, canonical)	High if published	Low	C19	Blocks indexing
@@ -152,6 +151,7 @@ PTO-106	UX	0.5		Done	closed	Avoid a scroll inside a scroll in the left pane	Medi
 PTO-108	UX	0.5		Done	closed	A pattern inventory for the page, checked before drawing anything new	Medium	Low	NEW60	docs/patterns.md; approved by Lief, chat 28
 PTO-135	UX	0.5		Done	closed	Collapsible left and right panes: a chevron on each boundary line; replaces Expand calendar	Medium	Medium		Collapsible panes with boundary handles; approved by Lief chat 28 (v0.5.b); drawer shut by the handle from v0.5.c
 PTO-136	UX	0.5		Done	closed	Consistency pass: one type scale, one set of radii, one pill size, one selected look across tabs, pills and segmented controls	Medium	Medium		One selected look (option C), 8 type sizes, 4 radii, one pill size; approved by Lief chat 28 (v0.5.c), open to iteration in 0.8
+PTO-092	Planner	0.6	11	Merged	closed	Left-pane section for entering specific PTO dates	Medium	Medium	NEW44	Added by Lief, chat 17: "Create a new section in the Left Pane that the user can enter their PTO days.
 PTO-X01	Planner	-		Rejected	closed	Import personal dates from Google Contacts / Calendar			C12b	Lief, chat 6.
 PTO-X02	Export	-		Rejected	closed	CSV download of the request			C14b	Lief, chat 6.
 PTO-X03	Release	-		Rejected	closed	Usefulness test with 3-5 coworkers			R12	Lief, chat 6
