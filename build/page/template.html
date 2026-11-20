@@ -8,7 +8,7 @@
 :root {
   --bg: #F2F4F7; --surface: #FFFFFF; --ink: #131A2B; --muted: #5A6377; --line: #D7DCE5;
   --off: #D9DFE9; --off-hatch: #C9D0DC; --entry: #FFF6D6; --entry-line: #C99A06;
-  --pto: #131A2B; --pto-ink: #FFFFFF; --pre: #0B7A75; --streak: #1E7B4E; --warn: #B4231B; --focus: #2F5DA8; --sel: #C99A06;
+  --pto: #131A2B; --pto-ink: #FFFFFF; --pre: #0B7A75; --leave: #6B46C1; --streak: #1E7B4E; --warn: #B4231B; --focus: #2F5DA8; --sel: #C99A06;
   --c-legal: #41689C; --legal-ink: #FFFFFF; --c-personal: #C2366F; --c-usobs: #2F5DA8; --c-relig: #7A4FB5; --c-un: #0A88B5; --c-celeb: #C26A12;
   --c-months: #6F7890; --c-common: #4A3F8F; --c-world: #1B7F7A; --c-aware: #A33A5B; --c-region: #8A6A00; --c-sport: #A0522D;
   --f-display: "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif;
@@ -20,13 +20,13 @@
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #0E121A; --surface: #161C27; --ink: #E7EBF3; --muted: #9AA3B6; --line: #2A3344;
   --off: #252E3F; --off-hatch: #2F3A4F; --entry: #2E2711; --entry-line: #E2B52C;
-  --pto: #E7EBF3; --pto-ink: #0E121A; --pre: #4FD1C5; --streak: #52CF8E; --warn: #FF6B5E; --focus: #7FA7EE; --sel: #E2B52C;
+  --pto: #E7EBF3; --pto-ink: #0E121A; --pre: #4FD1C5; --leave: #B9A2FF; --streak: #52CF8E; --warn: #FF6B5E; --focus: #7FA7EE; --sel: #E2B52C;
   --c-legal: #8DB0E6; --legal-ink: #0E121A; --c-personal: #F07BA6; --c-usobs: #6E9BEA; --c-relig: #AE8BE6; --c-un: #3BBDE6; --c-celeb: #F0A04B;
   --c-months: #98A1B4; --c-common: #A79BEA; --c-world: #43C2BB; --c-aware: #E78AA8; --c-region: #E2B93B; --c-sport: #E39A6E; color-scheme: dark } }
 :root[data-theme="dark"] {
   --bg: #0E121A; --surface: #161C27; --ink: #E7EBF3; --muted: #9AA3B6; --line: #2A3344;
   --off: #252E3F; --off-hatch: #2F3A4F; --entry: #2E2711; --entry-line: #E2B52C;
-  --pto: #E7EBF3; --pto-ink: #0E121A; --pre: #4FD1C5; --streak: #52CF8E; --warn: #FF6B5E; --focus: #7FA7EE; --sel: #E2B52C;
+  --pto: #E7EBF3; --pto-ink: #0E121A; --pre: #4FD1C5; --leave: #B9A2FF; --streak: #52CF8E; --warn: #FF6B5E; --focus: #7FA7EE; --sel: #E2B52C;
   --c-legal: #8DB0E6; --legal-ink: #0E121A; --c-personal: #F07BA6; --c-usobs: #6E9BEA; --c-relig: #AE8BE6; --c-un: #3BBDE6; --c-celeb: #F0A04B;
   --c-months: #98A1B4; --c-common: #A79BEA; --c-world: #43C2BB; --c-aware: #E78AA8; --c-region: #E2B93B; --c-sport: #E39A6E; color-scheme: dark }
 
@@ -396,7 +396,7 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
   .toolbar { position: sticky; top: 0; z-index: 15; background: var(--bg); margin-bottom: 12px;
     padding: 4px 0; border-bottom: 2px solid var(--line); box-sizing: border-box; min-height: var(--bar); }   /* PTO-142: the left pane's line, no shadow */
 }
-.legend { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 4px 12px; font-size: 12px; color: var(--muted); flex: 1 1 auto; min-width: 0; }
+.legend { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-size: 12px; color: var(--muted); flex: 1 1 auto; min-width: 0; }
 /* Left justified (Lief, chat 15). PTO-084 revisits the whole toolbar at 0.8. */
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .lg { width: 14px; height: 14px; border-radius: 4px; display: inline-block; border: 1px solid var(--line); }
@@ -554,7 +554,16 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .start-mode { grid-template-columns: 1fr 1fr; margin-top: 2px; }
 /* PTO-149: Special PTO. Two pills choose which entry block shows; the template pills under Leave/Shutdown carry a label so the two rows do not read as one control */
 .sx-mode { grid-template-columns: 1fr 1fr; margin-top: 2px; } #sx-pre-box[hidden], #mand[hidden] { display: none; } #sx-pre-box > .pnote { margin: 10px 0 8px; } #mand > .pnote { margin: 10px 0 0; } .sx-lab { margin-top: 10px; } .sx-lab + .mpills { margin-top: 4px; }
-.brk.pre.mand { border-left-color: var(--muted); }
+.brk.pre.mand { border-left-color: var(--leave); }
+/* PTO-151: leave/shutdown days carry the pre-approved mark in a violet of their own; the card's edge matches */
+.lg.leave, .day.leave { background: color-mix(in srgb, var(--leave) 30%, var(--surface)); border: 2px solid var(--leave); } .day.leave .n { color: var(--ink); }
+/* PTO-151: search heads the Events tab; the page's notes are a panel there */
+.left > .search { flex: none; max-width: none; } .left > .search input { padding: 8px 10px; }
+@media (min-width: 901px) { .left:not([data-tab="events"]) > .search { display: none; } }
+.panel .sources { margin-top: 8px; max-width: none; }
+/* PTO-151: Copy to, Reset and the theme button stand as tall as the plan boxes, with more room between */
+.mast-tools { align-items: stretch; gap: 10px; } .mast-tools .tbtn { align-items: center; } .mast-tools .tbtn.swap { padding: 5px 14px; font-size: 13px; align-items: center; } #theme { padding: 5px 10px; }
+@media (max-width: 1399px) { .mast-tools { gap: 6px; } .mast-tools .tbtn.swap { padding: 5px 7px; font-size: 12px; } #theme { padding: 5px 7px; } }   /* no room to spare here: the height still matches, the width stays as it was */
 .start-row { display: flex; align-items: center; gap: 8px; margin-top: 14px; }   /* clear of the two pills above (Lief, chat 30) */
 .start-row[hidden] { display: none; }
 .start-l { font-size: 13px; color: var(--muted); }
@@ -743,14 +752,14 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
   </header>
 
   <div class="desk">
-    <aside class="left" id="lpane" data-tab="inputs">
+    <aside class="left" id="lpane" data-tab="maxxer">
       <div class="ltabs" id="ltabs" role="tablist" aria-label="Left pane">
-        <button type="button" role="tab" data-t="inputs" aria-selected="true">Inputs</button>
-        <button type="button" role="tab" data-t="maxxer" aria-selected="false" tabindex="-1">PTO Maxxer</button>
+        <button type="button" role="tab" data-t="inputs" aria-selected="false" tabindex="-1">Inputs</button>
+        <button type="button" role="tab" data-t="maxxer" aria-selected="true">PTO Maxxer</button>
         <button type="button" role="tab" data-t="events" aria-selected="false" tabindex="-1">Events</button>
       </div>
       <details class="panel" data-g="inputs" id="p-start" open>
-        <summary><h2 class="ph"><span class="pht"><span id="h-start">Starting Date</span></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht"><span id="h-start">Calendar View</span></span></h2></summary>
         <p class="pnote" id="st-note"></p>
         <div class="spills start-mode" role="group" aria-label="Where the plan starts">
           <button type="button" id="st-ny" title="Plan the whole of the first year">Full Year</button>
@@ -844,12 +853,16 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <ul class="plist" id="pers-list"></ul>
       </details>
 
-      <details class="panel" data-g="maxxer" id="p-sug">
+      <details class="panel" data-g="maxxer" id="p-sug" open>
         <summary><h2 class="ph"><span class="pht"><span id="h-sug">PTO Maxxer</span><small id="sug-count"></small></span></h2></summary>
         <div class="ypills" id="yp-sug" role="group" aria-label="Years listed"></div>
         <div class="sugs" id="sugs"></div>
       </details>
 
+      <div class="search" data-g="events">
+        <input id="q" type="search" placeholder="Find a day: pizza, Diwali, Japan…" aria-label="Search all days" autocomplete="off">
+        <div class="results" id="results" hidden></div>
+      </div>
       <details class="panel" data-g="events" id="p-cats">
         <summary><h2 class="ph"><span class="pht"><span id="h-cats">Show on calendar</span><small id="vis-count"></small></span></h2></summary>
         <div class="tree" id="tree"></div>
@@ -858,6 +871,11 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
       <details class="panel" data-g="events" id="p-sel">
         <summary><h2 class="ph"><span class="pht"><span id="h-sel">Days in your selection</span><small id="sel-count"></small></span></h2></summary>
         <div class="sel-list" id="sel-list"></div>
+      </details>
+      <details class="panel" data-g="events" id="p-notes">
+        <summary><h2 class="ph"><span class="pht"><span id="h-notes">Sources and Notes</span></span></h2></summary>
+        <p class="sources">Dates come from the calendarr.com <a href="https://www.calendarr.com/united-states/observances-2027/" target="_blank" rel="noopener">2027</a> and <a href="https://www.calendarr.com/united-states/observances-2028/" target="_blank" rel="noopener">2028</a> lists, the <a href="https://www.un.org/en/observances/list-days-weeks" target="_blank" rel="noopener">UN list of international days</a> (days calendarr lacks are tagged UN) and a short set of religious and cultural dates calendarr lacks (tagged added; Hindu dates are approximate). Holidays abroad and state or provincial holidays come from the open-source date-holidays dataset; the UK uses England's list, and Washington's Native American Heritage Day was added by hand. Observance months come from Wikipedia's <a href="https://en.wikipedia.org/wiki/List_of_month-long_observances" target="_blank" rel="noopener">list of month-long observances</a> and its list of US presidential proclamations. Sporting events come from league and NCAA announcements; dates marked projected are not yet announced. Astronomical events come from IMO, NAOJ and timeanddate.com eclipse lists; supermoons use the 90%-of-perigee rule. Same-day duplicates are merged into one entry; search still finds the other names. Categories were assigned by keyword and then reviewed by hand; a few days may still be misfiled.</p>
+        <p class="sources" id="keepnote"></p>
       </details>
 
     </aside>
@@ -870,19 +888,14 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
           <span><i class="lg off"></i>Day off</span>
           <span><i class="lg pto"></i>PTO</span>
           <span><i class="lg pre"></i>Pre-approved</span>
+          <span><i class="lg leave"></i>Leave/Shutdown</span>
           <span><i class="lg legal"></i>Holiday</span>
           <span><i class="lg str"></i>Break</span>
           <span><i class="lg pers"></i>Reminders</span>
           <span id="lg-pay"><span class="pbag"><svg class="i" aria-hidden="true"><use href="#i-moneybag"/></svg></span>Payday</span>
         </div>
-        <div class="search">
-          <input id="q" type="search" placeholder="Find a day: pizza, Diwali, Japan…" aria-label="Search all days" autocomplete="off">
-          <div class="results" id="results" hidden></div>
-        </div>
       </div>
       <div class="year" id="year"></div>
-      <p class="sources">Dates come from the calendarr.com <a href="https://www.calendarr.com/united-states/observances-2027/" target="_blank" rel="noopener">2027</a> and <a href="https://www.calendarr.com/united-states/observances-2028/" target="_blank" rel="noopener">2028</a> lists, the <a href="https://www.un.org/en/observances/list-days-weeks" target="_blank" rel="noopener">UN list of international days</a> (days calendarr lacks are tagged UN) and a short set of religious and cultural dates calendarr lacks (tagged added; Hindu dates are approximate). Holidays abroad and state or provincial holidays come from the open-source date-holidays dataset; the UK uses England's list, and Washington's Native American Heritage Day was added by hand. Observance months come from Wikipedia's <a href="https://en.wikipedia.org/wiki/List_of_month-long_observances" target="_blank" rel="noopener">list of month-long observances</a> and its list of US presidential proclamations. Sporting events come from league and NCAA announcements; dates marked projected are not yet announced. Astronomical events come from IMO, NAOJ and timeanddate.com eclipse lists; supermoons use the 90%-of-perigee rule. Same-day duplicates are merged into one entry; search still finds the other names. Categories were assigned by keyword and then reviewed by hand; a few days may still be misfiled.</p>
-      <p class="sources" id="keepnote"></p>
     </main>
 
     <div class="gutter" id="g-right" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize the right column. Arrow keys adjust, double-click resets."><button class="phandle" id="ph-right" type="button" aria-expanded="true" aria-controls="rpane" aria-label="Collapse the right pane"><svg aria-hidden="true"><use href="#i-chev"/></svg></button></div>

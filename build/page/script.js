@@ -274,7 +274,7 @@ function buildMeter() {
 }
 function renderMeter() {
   const B = balance(), live = liveYears();
-  for (const y of YEARS) { const b = B[y]; $("mg" + y).hidden = !live.includes(y); $("myr" + y).textContent = y;
+  for (const y of YEARS) { const b = B[y]; $("mg" + y).hidden = !live.includes(y) || !YF.sug.has(y); $("myr" + y).textContent = y;
     $("mg" + y).title = `PTO for ${y}${y === startYear() ? ", from " + idxShow(ST) : ""}. Set your days in PTO Inputs.`;
     $("avail" + y).textContent = b.avail; $("used" + y).textContent = b.used; $("left" + y).textContent = b.left; $("left" + y).classList.toggle("over", b.left < 0); }
 }
@@ -518,9 +518,9 @@ function renderSchedule() {
 // YF is what each list shows, by year. It is a view, like an open panel: in memory only, not part of
 // a scenario. It opens on the first year of the window; the last pill on cannot be switched off, so
 // a list is never empty for want of a year. Built from YEARS, so a longer window gets more pills.
-const YF = { legal: new Set([YEAR]), sug: new Set([YEAR]) };
+const YF = { legal: new Set([YEAR]), sug: new Set(YEARS) };   // PTO-151: PTO Maxxer opens with every year on, and the masthead shows the years its pills show
 function buildYearPills() {
-  for (const [id, k, redraw] of [["yp-legal", "legal", () => renderSchedule()], ["yp-sug", "sug", () => renderSugs()]]) {
+  for (const [id, k, redraw] of [["yp-legal", "legal", () => renderSchedule()], ["yp-sug", "sug", () => { renderSugs(); renderMeter(); }]]) {
     const box = $(id), paint = () => [...box.children].forEach(b => b.setAttribute("aria-pressed", YF[k].has(+b.dataset.y)));
     for (const y of YEARS) { const b = document.createElement("button"); b.type = "button"; b.dataset.y = y; b.textContent = y;
       b.addEventListener("click", () => { const s = YF[k]; if (!s.has(y)) s.add(y); else if (s.size > 1) s.delete(y); else return; paint(); redraw(); });
@@ -532,7 +532,7 @@ const YP = [], paintYearPills = () => YP.forEach(f => f());
 // One group of panels at a time on wide screens (the CSS reads data-tab; below 901px it ignores it).
 // A group's main panel opens the first time its tab is shown, so a tab never opens on a closed title.
 // Each tab keeps its own place in the pane.
-{ const LEFT = $("lpane"), TABS = [...$("ltabs").children], FIRST = { maxxer: "p-sug", events: "p-cats" }, top = {};
+{ const LEFT = $("lpane"), TABS = [...$("ltabs").children], FIRST = { events: "p-cats" }, top = {};
   const setTab = (t, focus) => {
     const from = LEFT.dataset.tab; if (from === t) return;
     top[from] = LEFT.scrollTop; LEFT.dataset.tab = t;
@@ -783,7 +783,7 @@ function refreshYear() {
     if (pd) cls.push("pay"); if (ah) cls.push("ahead");
     btn.children[4].textContent = !pd ? "" : pv < 0 ? `${-pv} short` : `${pv} left`; btn.children[4].className = "pchip" + (pd && pv < 0 ? " r" : "");
     const acNote = (ah ? "\nPTO ahead of accrual" : "") + (pd ? `\nPayday: ${plural(pv, "day")} left (${numShow(pd.got)} ${AC.acc ? "accrued" : "available"}, ${pd.used} used)` : "");
-    if (bk) cls.push("legal"); else if (dayOff(i)) cls.push("off");
+    if (bk) cls.push("legal"); else if (dayOff(i)) cls.push("off"); if (!bk && MAND.has(i)) cls.push("leave");
     if (PTO.has(i)) cls.push("pto"); if (PRE.has(i)) cls.push("pre"); if (inStreak.has(i)) cls.push("str"); if (streakFirst.has(i)) cls.push("first");
     if (at(i).some(e => e.pers)) cls.push("pers");
     if (candDays.has(i)) cls.push("cand"); if (selDay === i) cls.push("sel"); if (viewOnly(i)) cls.push("ctx");
@@ -793,7 +793,7 @@ function refreshYear() {
     btn._ics.innerHTML = [...new Set(ev.map(iconFor).filter(Boolean))].slice(0, 2).map(svgIcon).join("");
     btn.children[2].innerHTML = tops.slice(0, 5).map(t => `<i style="--c:var(${TOPC[t]})"></i>`).join("");
     btn.children[3].textContent = streakFirst.has(i) ? streakFirst.get(i) + "d" : "";
-    const state = PTO.has(i) ? "PTO" : PRE.has(i) ? "pre-approved PTO" : bk ? holKind(bk) : dayOff(i) ? "day off" : "workday";
+    const state = PTO.has(i) ? "PTO" : PRE.has(i) ? "pre-approved PTO" : bk ? holKind(bk) : MAND.has(i) ? "leave or shutdown" : dayOff(i) ? "day off" : "workday";
     btn.setAttribute("aria-label", `${fmt(i, true)}, ${state}${ev.length ? `, ${ev.length} on calendar` : ""}${acNote.replace(/\n/g, ", ")}`);
     btn.setAttribute("aria-pressed", PTO.has(i));
     btn.title = `${fmt(i, true)}${acNote}${ev.length ? "\n" + ev.slice(0, 6).map(e => "• " + e.n).join("\n") + (ev.length > 6 ? `\n+${ev.length - 6} more` : "") : ""}`;
@@ -1452,7 +1452,7 @@ let startEarly = false;   // the last stamp was moved up to the first day of the
 function startSync() { ST = S.start.d ? startIdx(S.start.d) : null; if (ST === null) { S.start.d = null; S.start.bal = null; S.start.per = null; } }
 function startSet(iso, early) {
   S.start.d = iso; S.start.bal = null; S.start.per = null; startEarly = !!early; startSync();
-  if (ST === null) for (const k in YF) { YF[k].clear(); YF[k].add(YEAR); }   // back to New Year: the lists open on the first year again
+  if (ST === null) { for (const k in YF) { YF[k].clear(); YF[k].add(YEAR); } YEARS.forEach(y => YF.sug.add(y)); }   // back to New Year: the lists open on the first year again
   startYears(); prune(); renderStart(); renderSchedule(); baseChanged(); startShow();
 }
 // the year pills never keep a year that lies wholly before the start
