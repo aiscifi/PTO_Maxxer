@@ -3,7 +3,7 @@
 One page, maintained by Claude at the close of each main-thread session. Procedure and the two-thread
 rules are in `README.md`; style is in `docs/working-agreement.md`. Rows, statuses and the current
 version are not restated here: run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/20/2026 (chat 30 closed: PTO-137, 138 and 132 built and approved; Starting Date steps 1 and 2 built, step 3 open; Special PTO designed, not built; v0.6.o live; chat 31 starts at step 3, then PTO-149).
+Last updated: 11/20/2026 (chat 31, in progress: Starting Date step 3 built and approved at v0.6.p, PTO-020 and PTO-013 Done; PTO-149 Special PTO built at v0.6.q, awaiting Lief's review).
 
 **The 0.7 event data thread (PTO-122, PTO-123) runs in parallel: `docs/data-sources/EVENT-DATA-STATE.md`.
 Not restated here.**
@@ -12,8 +12,8 @@ Not restated here.**
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.6.o**, version id `1795205286-2269`, sha256 `677cf92c...e6266215` (checked against
-  `list_files` after the publish, chat 30). The next publish label is **v0.6.p** (labels carry the backlog version being worked). Labels carry the backlog
+- Live version: **v0.6.q**, version id `1795206618-0f9d`, sha256 `283a72f0...6ee81760` (checked against
+  `list_files` after the publish, chat 31). The next publish label is **v0.6.r** (labels carry the backlog version being worked). Labels carry the backlog
   version being worked (Lief, chat 28); v0.4.y and v0.5.a are the same page.
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
@@ -72,15 +72,16 @@ a PDF where the viewer swallows the print dialog). PTO-132 at v0.6.n, PTO-092 me
   teal). First day and optional Last day, every mode, nothing before the start, six months at most. It comes off Available, stays
   out of the HR request and the totals, has thin grey cards with editable titles under the breaks, and survives the PTO Requests
   Reset. A break that counts one among its days off says so. PTO Maxxer builds no card across one (PTO-148).
-- **Step 3, next: year headings ('2027, from Jun 15') in the lists, and both request texts caught up; then PTO-013 and PTO-020
-  close.** The tables hold no 2026 rows, so Today stamps 01/01/27 until then.
+- Step 3 (v0.6.p, approved): a part start year says so in the list headings (`yearFrom`) and in both request texts (`startPart`, `startLong`); the HR
+  request adds one sentence for a year holding pre-approved days. PTO-020 and PTO-013 are Done.
 - mm/dd/yy fields share one mask (`maskOn`): slashes typed for you, caret kept, overwrite in a full field. A calendar day click
   no longer switches the right tab.
 
-**After step 3: PTO-149, Special PTO (designed by Lief, not built; read `decisions/PTO-149.md` first).** A new left-pane section
-holding Mandated/leave and Pre-existing under selectable pills (both titles to be reviewed); both shown as greyed cards in line
-with the breaks in PTO Requests and in My plan; removing or renaming a card and its entry mirror each other. Open for Lief at
-build time: the two titles, the pill labels, and whether pre-existing keeps coming off the balance (it does today).
+**PTO-149, Special PTO: built at v0.6.q on Lief's decisions, In progress until he reviews it.** Panel `#p-special` after PTO Inputs, closed at
+load; pills `#sx-pre` (Pre-approved, first) and `#sx-mand` (Leave/Shutdown), view state `SX`; blocks `#sx-pre-box` and `#mand`. 'Pre-existing' is now
+'Pre-approved' and 'Mandated' is 'Leave/Shutdown' everywhere the user reads (code names PRE and MAND are unchanged). PTO Requests is one list
+(`specialCards`, `specialCard`, `.brk.pre`, `.brk.pre.mand`); `#preh` and `#preblocks` are gone. Your Schedule's Reset no longer clears Leave/Shutdown.
+Assumptions awaiting his word are in `decisions/PTO-149.md`.
 Then PTO-133; PTO-129; PTO-022 with PTO-021 last. PTO-148 is unordered. New at 2.0: PTO-147, PTO-150. New at 0.8: PTO-146.
 
 **PTO-145 (open, not reproduced):** the right pane and the masthead tools right of Plan A went dead for Lief three times until a
