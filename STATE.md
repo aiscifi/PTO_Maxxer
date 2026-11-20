@@ -3,7 +3,7 @@
 One page, maintained by Claude at the close of each main-thread session. Procedure and the two-thread
 rules are in `README.md`; style is in `docs/working-agreement.md`. Rows, statuses and the current
 version are not restated here: run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/19/2026 (chat 29: 0.6 reprioritized, orders approved, 0.5 closed; PTO-067 and PTO-140 built; v0.6.b live).
+Last updated: 11/19/2026 (chat 29: 0.6 reprioritized, orders approved, 0.5 closed; PTO-067, 140, 015, 141, 142 built; v0.6.c live).
 
 **The 0.7 event data thread (PTO-122, PTO-123) runs in parallel: `docs/data-sources/EVENT-DATA-STATE.md`.
 Not restated here.**
@@ -12,8 +12,8 @@ Not restated here.**
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.6.b**, version id `1795146987-5fe6`, sha256 `13f8fedb...b289c77` (checked against
-  `list_files` after the publish, chat 29). The next publish label is **v0.6.c** (labels carry the backlog version being worked). Labels carry the backlog
+- Live version: **v0.6.c**, version id `1795148252-f19e`, sha256 `7eee696e...53d98ed0` (checked against
+  `list_files` after the publish, chat 29). The next publish label is **v0.6.d** (labels carry the backlog version being worked). Labels carry the backlog
   version being worked (Lief, chat 28); v0.4.y and v0.5.a are the same page.
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
@@ -46,11 +46,14 @@ Important set in `build/source/important.tsv` was tested with Easter and the Jew
 at v0.6.b by Lief's decision; PTO-139 in 0.7 is the permanent fix) and PTO-140 (PTO Inputs collapsed at
 load). PTO-016 and PTO-099 are Rejected by Lief; PTO-055 and PTO-121 are Merged.
 
-Next in 0.6, in order: PTO-142 (center pane separator line to match the left pane's); PTO-141 (right
-pane tabs for Day details; show Lief the design first); PTO-015 (efficiency display; the concept was
-described to him in chat 29 and awaits his decisions); PTO-137 with PTO-138 (two request texts and an
-in-page preview); PTO-020 with PTO-013 (window that starts today; unchecked: whether the tables carry
-late-2026 rows); PTO-132 with PTO-092; PTO-133; PTO-129; PTO-022 with PTO-021 last.
+Also done in chat 29, at v0.6.c: PTO-015 (days off per PTO day on the PTO Maxxer card, the break card
+and the summary), PTO-141 (right pane tabs: PTO Requests, Day details) and PTO-142 (one 2px line level
+across the three panes, `--bar`; legend reads "Holiday").
+
+Next in 0.6, in order: PTO-137 with PTO-138 (two request texts, HR and explanatory, and an in-page
+preview of both; the explanatory one carries the break titles and the multiplier, the HR one does not);
+PTO-020 with PTO-013 (window that starts today; unchecked: whether the tables carry late-2026 rows);
+PTO-132 with PTO-092; PTO-133; PTO-129; PTO-022 with PTO-021 last.
 
 Lief says "Decisions", not "Rulings". For the data thread: Yom Kippur 2027 sits on Oct 10 in the data;
 the day itself is Oct 11.
