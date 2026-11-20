@@ -3,7 +3,7 @@
 One page, maintained by Claude at the close of each main-thread session. Procedure and the two-thread
 rules are in `README.md`; style is in `docs/working-agreement.md`. Rows, statuses and the current
 version are not restated here: run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/20/2026 (chat 30: PTO-137 and PTO-138 built, v0.6.f live). Before that (chat 29 closed: 0.6 reprioritized, orders approved, 0.5 closed; PTO-067, 140, 015, 141, 142, 143 built and approved by Lief; v0.6.d live; chat 30 starts at PTO-137).
+Last updated: 11/20/2026 (chat 30: PTO-137 and PTO-138 built, v0.6.g live). Before that (chat 29 closed: 0.6 reprioritized, orders approved, 0.5 closed; PTO-067, 140, 015, 141, 142, 143 built and approved by Lief; v0.6.d live; chat 30 starts at PTO-137).
 
 **The 0.7 event data thread (PTO-122, PTO-123) runs in parallel: `docs/data-sources/EVENT-DATA-STATE.md`.
 Not restated here.**
@@ -12,8 +12,8 @@ Not restated here.**
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.6.f**, version id `1795180896-7d72`, sha256 `ea49a78c...3f14438a` (checked against
-  `list_files` after the publish, chat 30). The next publish label is **v0.6.g** (labels carry the backlog version being worked). Labels carry the backlog
+- Live version: **v0.6.g**, version id `1795181875-1bff`, sha256 `6ed62fa3...2b46302b` (checked against
+  `list_files` after the publish, chat 30). The next publish label is **v0.6.h** (labels carry the backlog version being worked). Labels carry the backlog
   version being worked (Lief, chat 28); v0.4.y and v0.5.a are the same page.
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
@@ -56,7 +56,7 @@ and PTO Requests need 2027 / 2028 values; UX to be determined).
 
 Lief approved everything through v0.6.d and all its assumptions at the close of chat 29.
 
-Done in chat 30, at v0.6.f after one review round (window title 'PTO Text' is provisional; Lief asked for alternatives), awaiting Lief's review: PTO-137 with PTO-138 (My plan text beside the HR request; View opens a
+Done in chat 30, at v0.6.g after two review rounds (window title 'PTO Text' is provisional; Lief asked for alternatives), awaiting Lief's review: PTO-137 with PTO-138 (My plan text beside the HR request; View opens a
 window, `#reqwin`, with both texts, Copy and Print; View `#view` and Reset `#clear` sit above the summary; Print falls back
 to a PDF where the viewer swallows the print dialog). Next in 0.6, in order: PTO-020 with PTO-013 (window that starts today; unchecked: whether the tables carry late-2026 rows);
 PTO-132 with PTO-092; PTO-133; PTO-129; PTO-022 with PTO-021 last.
