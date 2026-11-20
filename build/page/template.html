@@ -552,7 +552,8 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .pin-mode { grid-template-columns: 1fr 1fr; margin-top: 2px; }
 /* PTO-020, PTO-132: the Starting Date panel, and the balance on that date in PTO Inputs */
 .start-mode { grid-template-columns: 1fr 1fr; margin-top: 2px; }
-.start-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; } .start-row .mrow { margin-top: 6px; }
+.start-row { display: flex; align-items: stretch; justify-content: flex-start; gap: 8px; margin-top: 8px; } .start-row .mrow { margin-top: 0; }
+.start-row .btn { flex: none; padding: 0 12px; font-size: 13px; }   /* beside the field it fills, and as tall (Lief, chat 30) */
 .start-row[hidden] { display: none; }
 .start-row .mrow { font-size: 13px; gap: 8px; } .start-row .mrow .mdate { width: calc(8ch + 22px); padding: 9px 9px; font-size: 15px; }   /* the Personal Reminders field's size (Lief, chat 30) */
 .month.before > h3, .month.before > .dow { opacity: .45; }   /* a month wholly before the starting date */
@@ -721,12 +722,12 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <summary><h2 class="ph"><span class="pht"><span id="h-start">Starting Date</span></span></h2></summary>
         <p class="pnote" id="st-note"></p>
         <div class="spills start-mode" role="group" aria-label="Where the plan starts">
-          <button type="button" id="st-ny" title="Plan the whole of the first year">New Year</button>
+          <button type="button" id="st-ny" title="Plan the whole of the first year">Full Year</button>
           <button type="button" id="st-date" title="Plan from a date you choose">Specific Date</button>
         </div>
         <div class="start-row" id="st-row" hidden>
           <label class="mrow">Start on <input type="text" class="mdate" id="st-in" maxlength="10" placeholder="mm/dd/yy" inputmode="numeric" autocomplete="off"></label>
-          <button type="button" class="sdef" id="st-today" title="Start from today's date">Today</button>
+          <button type="button" class="btn" id="st-today" title="Put today's date in the box">Use today</button>
         </div>
       </details>
       <details class="panel" data-g="inputs" id="p-sched" open>

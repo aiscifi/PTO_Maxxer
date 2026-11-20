@@ -193,6 +193,7 @@ const usedIn = y => [...PTO].filter(i => yearOf(i) === y).length;
 function balIn(y, k) {
   const v = S.bal[y][k]; if (v !== null) return v;
   const x = YEARS.indexOf(y);
+  if (k === "grant" && x && startScaled(YEARS[x - 1]) !== null) return startScaled(YEARS[x - 1]);
   return k === "carry" || !x ? META.defaults[k] : balIn(YEARS[x - 1], "grant");
 }
 function balance() {
@@ -214,6 +215,14 @@ const startEst = k => { const y = startYear(), n = payDays(y).length, g = balIn(
   return k === "per" ? later : balIn(y, "carry") + g - later; };
 const startVal = k => S.start[k] !== null ? S.start[k] : startEst(k);
 const startBal = () => startVal("bal"), startPer = () => startVal("per");
+// Lief, chat 30: once the days still to come are typed for the start year, the next year's days follow from them
+// until it is given its own: the same rate over a whole year, to the nearest whole day. The part of the year left
+// is counted in paydays when accrued and in calendar days when granted; a start on January 1 copies the figure.
+function startScaled(y) {
+  if (y !== startYear() || S.start.per === null) return null;
+  const acc = S.pin.mode === "accrued", all = acc ? payDays(y).length : dayIndex(y + 1, 0, 1) - dayIndex(y, 0, 1), left = acc ? startPays() : dayIndex(y + 1, 0, 1) - ST;
+  return left > 0 ? Math.min(366, R0(S.start.per * all / left)) : null;
+}
 const planYear = () => ST === null ? YEAR : startYear();   // the year the masthead reports
 const liveYears = () => YEARS.filter(y => ST === null || y >= startYear());
 const leftIn = y => balance()[y].left;
@@ -298,27 +307,28 @@ function buildInputs() {
 function renderInputs() {
   const acc = S.pin.mode === "accrued", act = document.activeElement, ys = startYear();
   $("pin-startn").hidden = ys === null;
-  if (ys !== null) { const est = ["bal", "per"].filter(k => S.start[k] === null).map(k => k === "bal" ? "current balance" : "days in period");
-    $("pin-startn").textContent = `From ${idxShow(ST)}: your current balance, and the days still to come before ${ys} ends.` + (est.length ? ` Estimated: ${est.join(" and ")}. Type your own.` : ""); }
-  $("pin-gh").textContent = ys === null ? "Days per year" : "Days in period";
+  if (ys !== null) { const est = ["per", "bal"].filter(k => S.start[k] === null).map(k => k === "bal" ? "starting balance" : "future PTO days");
+    $("pin-startn").textContent = `From ${idxShow(ST)}: the PTO days still to come before ${ys} ends, and the balance you start with.` + (est.length ? ` Estimated: ${est.join(" and ")}. Type your own.` : ""); }
+  $("pin-gh").textContent = ys === null ? "Days per year" : "Future PTO days";
   for (const y of YEARS) $("pin-y" + y).textContent = y === ys ? idxShow(ST) : y;
   $("pin-granted").setAttribute("aria-pressed", !acc); $("pin-accrued").setAttribute("aria-pressed", acc);
   $("pin-note").textContent = (acc ? "Your days build up each payday." : "All of a year's days are yours on January 1.") + " Paydays on the calendar show the days you have left on that day.";
-  $("pin-ch").textContent = ys !== null ? "Current balance" : acc ? "Starting balance" : "Carryover";
+  $("pin-ch").textContent = ys !== null || acc ? "Starting balance" : "Carryover";
   for (const r of PIN_IN) {
     const own = S.bal[r.y][r.k] !== null, p = YEARS[r.x - 1], what = r.k === "grant" ? "Days per year" : acc ? "Starting balance" : "Carryover";
     // PTO-132: a year before the start has no part; the start year's row holds the period's two figures
     const dead = ys !== null && r.y < ys; r.inp.disabled = dead;
     if (dead) { r.inp.value = ""; r.inp.title = `${r.y} is before your starting date`; r.inp.setAttribute("aria-label", r.inp.title); if (r.note) r.note.textContent = ""; continue; }
-    if (r.y === ys) { const sk = r.k === "grant" ? "per" : "bal", lbl = (sk === "per" ? "Days still to come in the period" : "Current balance") + ` from ${idxShow(ST)}`;
+    if (r.y === ys) { const sk = r.k === "grant" ? "per" : "bal", lbl = (sk === "per" ? "Future PTO days" : "Starting balance") + ` from ${idxShow(ST)}`;
       if (act !== r.inp) r.inp.value = numShow(startVal(sk));
       r.inp.setAttribute("aria-label", lbl + (S.start[sk] === null ? ", estimated" : ", entered by you"));
       r.inp.title = S.start[sk] === null ? `${lbl}. An estimate: type your own.` : `${lbl}. Entered by you. Clear the box to go back to the estimate.`;
       if (r.note) r.note.textContent = ""; continue; }
     if (act !== r.inp) r.inp.value = numShow(balIn(r.y, r.k));
-    const src = !r.x ? "" : own ? "entered by you" : r.k === "grant" ? `same as ${p}` : "";
+    const scaled = !own && r.k === "grant" && r.x && startScaled(p) !== null;   // worked out from the start year's future days
+    const src = !r.x ? "" : own ? "entered by you" : scaled ? `from ${idxShow(ST)}'s rate` : r.k === "grant" ? `same as ${p}` : "";
     r.inp.setAttribute("aria-label", `${what} for ${r.y}${src ? ", " + src : ""}`);
-    r.inp.title = !r.x || r.k === "carry" ? `${what} for ${r.y}` : own ? `Entered by you. Clear the box to go back to the same as ${p}.` : `The same as ${p}. Type to change it.`;
+    r.inp.title = !r.x || r.k === "carry" ? `${what} for ${r.y}` : own ? `Entered by you. Clear the box to go back to the ${startScaled(p) !== null ? "figure worked out from " + idxShow(ST) : "same as " + p}.` : scaled ? `Worked out from the future PTO days from ${idxShow(ST)}, as a full year. Type to change it.` : `The same as ${p}. Type to change it.`;
     if (r.note) r.note.textContent = src;
   }
   for (const c of PAYCAD) $("pc-" + c).setAttribute("aria-pressed", S.pin.cad === c);
@@ -1345,7 +1355,7 @@ MQ.addEventListener?.("change", () => { if (!ROOT.dataset.theme) paintTheme(); }
 paintTheme();
 
 // ---------- PTO-020: Starting Date panel ----------
-// New Year is the page as it always was. Specific Date holds a date; Today stamps the current one. The date is
+// Full Year ("New Year" until v0.6.k) is the page as it always was. Specific Date holds a date; Today stamps the current one. The date is
 // kept with the plan, so a plan opened a week later still starts where it did (Lief, chat 30). The tables begin
 // on January 1 of the first year, so an earlier date, today included, becomes that day and the note says so.
 const startIdx = v => { const i = mandIdx(v); return i !== null && inRange(i) ? i : null; };
