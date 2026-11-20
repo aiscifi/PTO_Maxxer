@@ -1108,12 +1108,11 @@ const toast0 = m => { $("toast").textContent = m; clearTimeout(toast.t); toast.t
 // buys, the holidays, reminders and mandated days inside it, and every PTO day on its own line; then one balance
 // line per year. Plain ASCII ("->", "2.3x") so it survives a paste anywhere and the PDF fallback's built-in font.
 const fullDay = i => { const d = dateOf(i); return `${DFULL[d.getDay()]}, ${MNAMES[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`; };
-const dateOnly = i => { const d = dateOf(i); return `${MNAMES[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`; };
 const multTxt = (off, pto) => mult(off, pto).replace("×", "x");
 function planLines() {
   const bl = segments(); if (!bl.length) return [];
   const B = balance(), AH = accrual().ahead, acc = S.pin.mode === "accrued", off = bl.reduce((n, x) => n + (x.b - x.a + 1), 0);
-  const lines = ["My PTO plan", "", `${plural(PTO.size, "PTO day")} -> ${plural(off, "day")} off in ${plural(bl.length, "break")} (${multTxt(off, PTO.size)} per PTO day)`];
+  const lines = ["My PTO plan", "", `${plural(PTO.size, "PTO day")}: ${plural(off, "day")} off in ${plural(bl.length, "break")} (${multTxt(off, PTO.size)} per PTO day)`];
   for (const y of YEARS.filter(y => usedIn(y))) {
     const over = B[y].left < 0 ? `${plural(-B[y].left, "PTO day")} over your ${y} balance` : "";
     lines.push(acc ? `${y} PTO: ${R0(balIn(y, "grant"))} accrued over the year, ${B[y].used} used in this plan${over ? ", " + over : ""}`
@@ -1123,10 +1122,10 @@ function planLines() {
   for (const x of bl) {
     const n = x.b - x.a + 1;
     lines.push(brkTitle(x), x.a === x.b ? fullDay(x.a) : `${fullDay(x.a)} to ${fullDay(x.b)}`, `${plural(x.p.length, "PTO day")} -> ${plural(n, "day")} off (${multTxt(n, x.p.length)})`);
-    for (let k = x.a; k <= x.b; k++) { const h = bankAt(k); if (h) lines.push(`Holiday: ${fullDay(k)} (${bankLabel(h)})`); }
-    for (let k = x.a; k <= x.b; k++) for (const e of at(k)) if (e.pers) lines.push(`${e.n}: ${dateOnly(k)}`);
+    for (let k = x.a; k <= x.b; k++) { const h = bankAt(k); if (h) lines.push(`${bankLabel(h)}: ${fullDay(k)}`); }
+    for (let k = x.a; k <= x.b; k++) for (const e of at(k)) if (e.pers) lines.push(`${e.n}: ${fullDay(k)}`);
     for (let k = x.a; k <= x.b; k++) { if (!MAND.has(k)) continue; let j = k; while (j < x.b && MAND.has(j + 1) && MAND.get(j + 1) === MAND.get(k)) j++;
-      lines.push(`Mandated: ${k === j ? fullDay(k) : `${fullDay(k)} to ${fullDay(j)}`} (${MAND.get(k)})`); k = j; }
+      lines.push(`${MAND.get(k)}: ${k === j ? fullDay(k) : `${fullDay(k)} to ${fullDay(j)}`}`); k = j; }
     const nA = x.p.filter(k => AH.has(k)).length;
     if (nA) lines.push(`${plural(nA, "PTO day")} ${nA === 1 ? "is" : "are"} ahead of accrual`);
     lines.push("");
@@ -1499,3 +1498,28 @@ $("swapwk").addEventListener("click", () => { if (S.week2) { [S.weekOff, S.week2
 prune(); buildYear(); buildPkg(); buildInputs(); buildYearPills(); renderSchedule(); renderPersonal(); renderTree(); computeSugs(); ptoChanged(); renderSelList();
 scnInit();
 
+// ---------- PTO-145: state report ----------
+// Lief, chat 30: three times the right pane and the masthead tools stopped answering clicks until a refresh, and
+// it could not be reproduced. Ctrl+Alt+D (the keyboard and the left side keep working) writes what the page can
+// see about itself into a box at the bottom left and onto the clipboard: for each control that went dead, what
+// lies on top of it. Press it again, or Escape, to close the box. Remove this with the row.
+function diagReport() {
+  const d = el => el ? `${el.tagName.toLowerCase()}${el.id ? "#" + el.id : ""}${typeof el.className === "string" && el.className ? "." + el.className.trim().split(/\s+/).join(".") : ""}` : "nothing";
+  const out = [`PTO Planner state report, ${new Date().toLocaleString("en-US")}`, `window ${innerWidth} x ${innerHeight}, zoom ${Math.round(devicePixelRatio * 100) / 100}, body class "${document.body.className}", right tab ${document.querySelector(".right").dataset.tab || "-"}`,
+    `focus on ${d(document.activeElement)}; request window ${$("reqwin").open ? "open" : "closed"}; inert: ${[...document.querySelectorAll("[inert]")].map(d).join(", ") || "none"}; scenario ${SCN.cur}${SCN.arm ? " (copy armed)" : ""}`];
+  for (const sel of ["#scn > :nth-child(2)", "#scn-copy", "#scn-reset", "#theme", "#rtabs [data-t=req]", "#rtabs [data-t=detail]", "#view", "#clear", "#ph-right", "#ltabs [data-t=inputs]"]) {
+    const e = document.querySelector(sel); if (!e) { out.push(`${sel}: not on the page`); continue; }
+    const r = e.getBoundingClientRect(), c = getComputedStyle(e), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const stack = document.elementsFromPoint(x, y), top = stack[0], ok = top && (top === e || e.contains(top));
+    out.push(`${sel}: ${ok ? "clear" : "COVERED by " + stack.slice(0, stack.indexOf(e) < 0 ? 4 : stack.indexOf(e)).map(q => `${d(q)} [${getComputedStyle(q).position}, z ${getComputedStyle(q).zIndex}]`).join(" > ")} at ${Math.round(x)},${Math.round(y)}, ${Math.round(r.width)}x${Math.round(r.height)}${e.disabled ? ", disabled" : ""}${c.pointerEvents !== "auto" ? ", pointer-events " + c.pointerEvents : ""}${c.visibility !== "visible" ? ", " + c.visibility : ""}`);
+  }
+  return out.join("\n");
+}
+document.addEventListener("keydown", ev => {
+  const box = $("diag");
+  if (ev.key === "Escape" && !box.hidden) { box.hidden = true; return; }
+  if (!(ev.ctrlKey && ev.altKey && ev.code === "KeyD")) return;
+  ev.preventDefault(); if (!box.hidden) { box.hidden = true; return; }
+  const txt = diagReport(); box.textContent = txt + "\n\nCopied if the browser allowed it; otherwise select this text and copy it. Ctrl+Alt+D or Escape closes this box."; box.hidden = false;
+  try { navigator.clipboard.writeText(txt).catch(() => {}); } catch (e) {}
+}, true);

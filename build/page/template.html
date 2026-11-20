@@ -614,6 +614,8 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .win-f { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 10px 16px 12px; border-top: 1px solid var(--line); }
 .win-f .toast { margin: 0 0 0 6px; flex: 1 1 200px; }
 @media (max-width: 700px) { .win-b { grid-template-columns: 1fr; } }
+/* PTO-145: the state report, a debugging aid opened with Ctrl+Alt+D. Bottom left, because the left side keeps working when the right does not. */
+#diag { position: fixed; z-index: 200; left: 12px; bottom: 12px; width: min(560px, calc(100vw - 24px)); max-height: 60vh; overflow: auto; padding: 10px 12px; border: 2px solid var(--ink); border-radius: var(--r); background: var(--surface); color: var(--ink); font-family: var(--f-data); font-size: 11px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; box-shadow: 0 12px 40px rgba(0, 0, 0, .35); }
 @media print {
   body.printreq > *:not(#reqwin) { display: none !important; }
   body.printreq { background: #fff; }
@@ -832,8 +834,9 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
   </div>
 </div>
 
+<div id="diag" hidden></div>
 <dialog class="win" id="reqwin" aria-labelledby="reqwin-h">
-  <div class="win-h"><h2 id="reqwin-h">PTO Text</h2><button class="win-x" id="reqwin-x" type="button" aria-label="Close">×</button></div>
+  <div class="win-h"><h2 id="reqwin-h">PTO Summary</h2><button class="win-x" id="reqwin-x" type="button" aria-label="Close">×</button></div>
   <div class="win-b" id="reqwin-b">
     <section><h3>HR request</h3><pre id="req-hr"></pre></section>
     <section><h3>My plan</h3><pre id="req-me"></pre></section>
