@@ -121,6 +121,10 @@
 - **`var(--warn)` carries two meanings** — the Clear-all confirm state and over-allocation. **Chat 11
   ruled: no change now.** The clean fix is a second token, which is a palette decision; it waits for
   PTO-019's colour pass at 0.7. Mitigating fact: over-allocation is not colour-only.
+- **Day details lists every day (PTO-143, v0.6.d; Lief, chat 29).** The days in categories not shown on the
+  calendar follow the shown ones under "N more in other categories", in full with no click. Order there:
+  astronomical (the leaves in `SKY`), then Religious & cultural, then the other categories in table
+  order, Fun & novelty last. The holiday tag reads "Holiday" for every holiday, as the legend does.
 - **Multiplier (PTO-015, v0.6.c; Lief, chat 29).** Days off divided by PTO days, one decimal, `2.5×`, a
   reference figure only. On the PTO Maxxer card's cost line, the break card's first line and the PTO
   Requests summary (`per PTO day`). It goes in the user's text (PTO-137), never in the HR request.
@@ -128,7 +132,8 @@
   screens only. A click that selects a day without changing PTO shows Day details; a click that adds or
   removes a PTO day leaves the tab alone. The tab names the panel, so the panel titles are hidden.
 - **One bar across the three panes (PTO-142, v0.6.c).** Both sets of tabs and the calendar toolbar share
-  `--bar` (50px) and a 2px line, so the line runs level. A legend that wraps makes the toolbar taller.
+  `--bar` (50px) and a 2px line, so the line runs level. The search box is 32px tall (v0.6.d), 8px clear
+  of the bar's edges. A legend that wraps makes the toolbar taller.
   The legend reads "Holiday", not "Federal holiday".
 - **Break titles (PTO-067, v0.6.a; Lief, chat 29).** A break is named for every Employer Holiday and every
   Important day it holds, in date order, joined with ` + ` (`Juneteenth + Independence Day Break`); a break

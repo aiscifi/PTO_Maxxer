@@ -390,7 +390,7 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
    Wide layout only -- below 901px the page scrolls as one and a sticky bar would eat phone screen. */
 @media (min-width: 901px) {
   .toolbar { position: sticky; top: 0; z-index: 15; background: var(--bg); margin-bottom: 12px;
-    padding: 4px 0 6px; border-bottom: 2px solid var(--line); box-sizing: border-box; min-height: var(--bar); }   /* PTO-142: the left pane's line, no shadow */
+    padding: 4px 0; border-bottom: 2px solid var(--line); box-sizing: border-box; min-height: var(--bar); }   /* PTO-142: the left pane's line, no shadow */
 }
 .legend { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 4px 12px; font-size: 12px; color: var(--muted); flex: 1 1 auto; min-width: 0; }
 /* Left justified (Lief, chat 15). PTO-084 revisits the whole toolbar at 0.8. */
@@ -401,7 +401,7 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .lg.pto { background: var(--pto); border-color: var(--pto); }
 .lg.str { background: var(--surface); border-bottom: 3px solid var(--streak); }
 .search { position: relative; flex: 1 1 240px; max-width: 380px; }
-.search input { width: 100%; padding: 7px 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
+.search input { width: 100%; padding: 4px 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
 .results { position: absolute; z-index: 20; top: calc(100% + 4px); left: 0; right: 0; max-height: 320px; overflow: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 8px 24px rgba(0,0,0,.14); }
 .results button { display: grid; grid-template-columns: 52px 10px 1fr; gap: 8px; align-items: center; width: 100%; text-align: left; padding: 6px 10px; border: none; background: none; cursor: pointer; font-size: 13px; }
 .results button:hover, .results button:focus-visible { background: var(--bg); }
@@ -608,6 +608,7 @@ textarea.copytext { width: 100%; min-height: 110px; margin-top: 6px; font-family
 .tag.legal { background: var(--c-legal); border-color: var(--c-legal); color: var(--legal-ink); }
 .tag.pto { background: var(--pto); border-color: var(--pto); color: var(--pto-ink); }
 .tag.str { border-color: var(--streak); color: var(--streak); }
+.more-h { margin: 12px 0 0; font-family: var(--f-body); font-size: 12px; font-weight: 600; color: var(--muted); }
 .evs { margin: 6px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 3px; }
 .evs li { display: grid; grid-template-columns: 10px 1fr; gap: 8px; align-items: baseline; font-size: 13px; }
 .evs li .sw { width: 9px; height: 9px; border-radius: 50%; }

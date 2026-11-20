@@ -16,6 +16,7 @@ PTO-022	Planner	0.6	14	Open	backlog	Auto-plan button	Med-High	Medium	C8	Competit
 PTO-021	Planner	0.6	15	Open	backlog	Strategy presets (long weekend / week / extended)	Medium	Medium	C7	Re-ranks existing candidates.
 PTO-016	Planner	0.6		Rejected	backlog	Merged multi-holiday breaks	Medium	Medium	C10	Rejected by Lief, chat 29: the cards are functional as-is and stay independent
 PTO-099	Calendar	0.6		Rejected	backlog	Christmas Eve and New Year Eve label collisions	Low	Low	NEW51	Rejected by Lief, chat 29: both readings are correct as stated; nobody will perceive it year to year
+PTO-143	Calendar	0.6		Done	backlog	Day details: the days in other categories listed in full, no click; astronomical and religious above the fun days	Medium	Low		Other categories listed in full, astronomical and religious first, fun last (v0.6.d). Lief, chat 29
 PTO-122	Calendar	0.7	1	Open	backlog	Event provenance: source link, license and authority tier for every calendar entry	High	High		Added by Lief, chat 20. Umbrella for the 0.7 data effort: re-source every entry independently of calendarr.
 PTO-123	Calendar	0.7	2	Open	backlog	Country-by-country holiday and observance registry	Medium	High		Added by Lief, chat 20. One country at a time, official sources first, marked complete in a registry.
 PTO-139	Calendar	0.7	3	Open	backlog	Event attribute: Company Holiday, Important Holiday or Event; mark a whole category Important at once	High	Medium		Lief, chat 29. For example Religious -> Jewish. PTO-067 reads it; a default set is seeded there
@@ -25,12 +26,13 @@ PTO-006	UX	0.7	6	Open	backlog	Rework "Days in your selection" presentation	Mediu
 PTO-090	Calendar	0.7	7	Open	backlog	Review the Federal holiday iconography	Low-Med	Low-Med	NEW42	Added by Lief, chat 16.
 PTO-019	UX	0.7	8	Open	backlog	Open colour questions (Religious dots; green holidays vs break marker)	Low	Low	S8	Deferred in chat 3; you said keep colours as is.
 PTO-113	UX	0.8	1	Open	backlog	Scenario tabs polish: keep Copy to and Reset? Button format and position; rename affordance	Medium	Low-Med		Lief, v0.3.m review. Three open questions.
-PTO-084	UX	0.8	2	Open	backlog	Revisit the calendar toolbar as a whole	Medium	Medium	NEW36	Added by Lief, chat 15: "It is good enough, but create a 0.8 action to revisit the toolbar UX." Filed at 0.8 because that is where the header work already sits (PTO-020, time-period selector) and w...
-PTO-128	UX	0.8	3	Open	backlog	Left pane as a guided flow: how the block loads, its purpose, titles as clickable pills, step numbers	Medium	Medium		Added by Lief, chat 27.
-PTO-125	UX	0.8	4	Open	backlog	Mark the year break in the calendar view so a fast scroll does not pass it unnoticed	Medium	Low		Lief, chat 26: 'a scroll pause or some other kind of artifact'; he scrolled quickly and found himself in 2028 inadvertently. 0.7 or 0.8
-PTO-131	UX	0.8	5	Open	backlog	Join the stripe under calendar days across connected days off so a break reads as one run	Medium	Low		Added by Lief, chat 27.
-PTO-014	Calendar	0.8	6	Open	backlog	Density / heat shading in browse mode	Low	Medium	S6	Proposed chat 2, deferred
-PTO-114	UX	0.8	7	Open	backlog	Polish the page on all mobile screens	High	High		Lief used v0.3.m on an iPhone: much work to do. No list of defects yet.
+PTO-144	UX	0.8	2	Open	backlog	Header display and PTO Requests need 2027 / 2028 values	Medium	Medium		Lief, chat 29. UX to be determined
+PTO-084	UX	0.8	3	Open	backlog	Revisit the calendar toolbar as a whole	Medium	Medium	NEW36	Added by Lief, chat 15: "It is good enough, but create a 0.8 action to revisit the toolbar UX." Filed at 0.8 because that is where the header work already sits (PTO-020, time-period selector) and w...
+PTO-128	UX	0.8	4	Open	backlog	Left pane as a guided flow: how the block loads, its purpose, titles as clickable pills, step numbers	Medium	Medium		Added by Lief, chat 27.
+PTO-125	UX	0.8	5	Open	backlog	Mark the year break in the calendar view so a fast scroll does not pass it unnoticed	Medium	Low		Lief, chat 26: 'a scroll pause or some other kind of artifact'; he scrolled quickly and found himself in 2028 inadvertently. 0.7 or 0.8
+PTO-131	UX	0.8	6	Open	backlog	Join the stripe under calendar days across connected days off so a break reads as one run	Medium	Low		Added by Lief, chat 27.
+PTO-014	Calendar	0.8	7	Open	backlog	Density / heat shading in browse mode	Low	Medium	S6	Proposed chat 2, deferred
+PTO-114	UX	0.8	8	Open	backlog	Polish the page on all mobile screens	High	High		Lief used v0.3.m on an iPhone: much work to do. No list of defects yet.
 PTO-055	Planner	0.8		Merged	backlog	"Reset balance annually" toggle as a cheap carryover primitive	Medium	Low	NEW7	Merged into PTO-095 by Lief, chat 29: carryover is always open, 0 by default
 PTO-082	UX	0.8		Merged	backlog	Keeping Expand/Collapse anchored under the pointer	Low-Med	Low	NEW34	Merged into PTO-135 by Lief, chat 28: the Expand button is gone
 PTO-121	UX	0.8		Merged	backlog	Consider a single-month calendar display instead of two months side by side				Merged into PTO-114 by Lief, chat 29: considered there as the phone layout

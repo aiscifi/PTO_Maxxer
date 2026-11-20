@@ -75,7 +75,7 @@ const pkgMap = pk => Object.fromEntries(BANK.map(h => {
   if (h.obs) return [h.id, !!h.def || !!pk.opm];
   return [h.id, !(pk.opm && OPM_MOVED.has(h.id))];
 }));
-const holKind = h => FED11.includes(baseId(h)) ? "Federal holiday" : "Employer holiday";
+const holKind = h => "Holiday";   // Lief, chat 29: the legend and Day details both say "Holiday"; Federal and Employer are no longer told apart here
 const bankLabel = h => h.obs ? `${h.name} (observed)` : h.name;
 const SRC = META.src;
 const DAYNAMES = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
@@ -696,6 +696,7 @@ $("year").addEventListener("click", ev => {
 
 // ---------- detail ----------
 // PTO-004: what this day IS, and nothing about the plan — the PTO and break pills restated the break list.
+const SKY = new Set(["relig/Astronomical events", "common/Moon phases", "common/Seasons & clock changes"]);   // the astronomical leaves, for the order of Day details
 function renderDetail() {
   const el = $("detail");
   if (selDay === null) { el.innerHTML = ""; return; }   // no stale day once nothing is selected
@@ -705,12 +706,15 @@ function renderDetail() {
   else if (MAND.has(i)) tags.push(`<span class="tag">Mandated day off \u00b7 ${esc(MAND.get(i))}</span>`);
   if (!dayOff(i)) tags.push(`<span class="tag">${viewOnly(i) ? "View only" : "Workday"}</span>`);
   const all = at(i).filter(e => !e.bank || S.bank[e.bank]);
-  const vis = all.filter(visible), hid = all.filter(e => !visible(e));
+  // PTO-143 (Lief, chat 29): the days in categories not shown on the calendar are listed in full, no click, with
+  // the astronomical and religious ones first and Fun & novelty last; the other categories keep their order.
+  const rank = e => SKY.has(e.path) ? 0 : e.top === "relig" ? 1 : e.top === "celeb" ? 99 : 2 + TOP.findIndex(t => t.id === e.top);
+  const vis = all.filter(visible), hid = all.filter(e => !visible(e)).map((e, x) => [rank(e), x, e]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(r => r[2]);
   // One link per item: the name itself (links.tsv). Opens in a new tab.
   const li = e => { const ic = iconFor(e), l = linkOf(e); return `<li${e.al ? ` title="Also listed as: ${esc(e.al.join("; "))}"` : ""}><span class="sw" style="--c:var(${TOPC[e.top]})"></span><span>${ic ? svgIcon(ic) : ""}${l ? aLink(l, esc(e.n)) : esc(e.n)}${srcTag(e)}</span></li>`; };
   el.innerHTML = `<h3>${fmt(i, true)}</h3><div class="status">${tags.join("")}</div>
     ${vis.length ? `<ul class="evs">${vis.map(li).join("")}</ul>` : ""}
-    ${hid.length ? `<details class="more"><summary>${hid.length} more in other categories</summary><ul class="evs">${hid.map(li).join("")}</ul></details>` : ""}`;
+    ${hid.length ? `<h4 class="more-h">${hid.length} more in other categories</h4><ul class="evs">${hid.map(li).join("")}</ul>` : ""}`;
 }
 
 // ---------- suggestions: ONE engine (PTO-104), an ADDITIVE TWO-SIDED LADDER (PTO-117) ----------
