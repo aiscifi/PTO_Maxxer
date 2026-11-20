@@ -55,8 +55,8 @@ from "Divergences" at the foot of this file. Correct a row when the page changes
 
 | # | Pattern | Use when | States | Where | Class |
 |---|---|---|---|---|---|
-| 26 | Number entry | A figure of the user's that drives the balance | yellow fill, 2px amber border; focus ring on the box | PTO Inputs days and carryover; the "Balance on [date]" row above them, label left and box right (v0.6.i). A box the start date makes moot is disabled: no fill, line border | `.pin-grid input` (`.cell.entry` in the masthead is the same look, now unused for entry) |
-| 27 | Text entry | A date or a name | white, 1px border; invalid = red border | Reminder date and name; Mandated rows; Starting payday; Starting Date's "Start on"; search | `.padd input`, `.mrow input`, `.search input` |
+| 26 | Number entry | A figure of the user's that drives the balance | yellow fill, 2px amber border; focus ring on the box | PTO Inputs days and carryover; with a starting date the start year's row is headed by the date and holds Days in period and Current balance (v0.6.j). A box for a year before the start is disabled: no fill, line border | `.pin-grid input` (`.cell.entry` in the masthead is the same look, now unused for entry) |
+| 27 | Text entry | A date or a name | white, 1px border; invalid = red border | Reminder date and name; Mandated rows; Starting payday; Starting Date's "Start on" (the reminder field's size, v0.6.j); search | `.padd input`, `.mrow input`, `.search input` |
 | 28 | Derived value | A value the page worked out, shown where an entry would be | no border, muted; a small note says where it came from | Starting payday on semi-monthly and monthly; "same as 2027" | `input[readonly]`, `.pin-n` |
 | 29 | Search with results | Find a day by name | list opens under the field | Calendar toolbar | `.search`, `.results` |
 

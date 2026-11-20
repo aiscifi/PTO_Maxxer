@@ -27,7 +27,7 @@ PTO-006	UX	0.7	6	Open	backlog	Rework "Days in your selection" presentation	Mediu
 PTO-090	Calendar	0.7	7	Open	backlog	Review the Federal holiday iconography	Low-Med	Low-Med	NEW42	Added by Lief, chat 16.
 PTO-019	UX	0.7	8	Open	backlog	Open colour questions (Religious dots; green holidays vs break marker)	Low	Low	S8	Deferred in chat 3; you said keep colours as is.
 PTO-113	UX	0.8	1	Open	backlog	Scenario tabs polish: keep Copy to and Reset? Button format and position; rename affordance	Medium	Low-Med		Lief, v0.3.m review. Three open questions.
-PTO-144	UX	0.8	2	Open	backlog	Header display and PTO Requests need 2027 / 2028 values	Medium	Medium		Lief, chat 29. UX to be determined
+PTO-144	UX	0.8	2	In progress	backlog	Header display and PTO Requests need 2027 / 2028 values	Medium	Medium		Lief, chat 29. UX to be determined
 PTO-084	UX	0.8	3	Open	backlog	Revisit the calendar toolbar as a whole	Medium	Medium	NEW36	Added by Lief, chat 15: "It is good enough, but create a 0.8 action to revisit the toolbar UX." Filed at 0.8 because that is where the header work already sits (PTO-020, time-period selector) and w...
 PTO-128	UX	0.8	4	Open	backlog	Left pane as a guided flow: how the block loads, its purpose, titles as clickable pills, step numbers	Medium	Medium		Added by Lief, chat 27.
 PTO-125	UX	0.8	5	Open	backlog	Mark the year break in the calendar view so a fast scroll does not pass it unnoticed	Medium	Low		Lief, chat 26: 'a scroll pause or some other kind of artifact'; he scrolled quickly and found himself in 2028 inadvertently. 0.7 or 0.8
