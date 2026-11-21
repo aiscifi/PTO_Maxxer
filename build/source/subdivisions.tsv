@@ -1,4 +1,4 @@
-# US states and Canadian provinces for "State & provincial holidays". group: the subcategory shown on the page.
+# US states and Canadian provinces: the place names for event tags (PTO-155). group: the old page subcategory, unused since v0.7.b; - = not fetched by regional.js.
 country	code	name	group
 US	CT	Connecticut	US · Northeast
 US	ME	Maine	US · Northeast
@@ -64,3 +64,4 @@ CA	PE	Prince Edward Island	Canada · Atlantic
 CA	QC	Quebec	Canada · Central
 CA	SK	Saskatchewan	Canada · West
 CA	YT	Yukon	Canada · North
+US	VI	U.S. Virgin Islands	-

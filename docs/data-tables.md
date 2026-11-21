@@ -17,3 +17,15 @@
 
 **Note (still open): `build/source/sports.tsv` is in the project's doc index but was not among the 40
 paths chat 6's procedure named, and no chat since has fetched it. Confirm before any `./build.sh`.**
+
+## Event structure (PTO-155, v0.7.b, chat 34)
+- `events.tsv`: one row per event as the sources give it, with a permanent id. Written by the build (`scripts/events.py`);
+  it appends and never renumbers. Never edited by hand. `key` (top category, country, name) is what a re-import matches on.
+- `curation.tsv`: Lief's decisions as rows (merge, move, rescope, rename, drop, tag, date), applied in order after the sources
+  are read. The only place an event is changed by hand. Its header says how each action reads.
+- Place tags and dates are computed each build. After curation the build writes all three tables for reading to
+  `build/work/final_events.tsv`, `final_places.tsv`, `final_dates.tsv` (not tracked).
+- State and provincial rows fold by name inside a country: one event, a tag per state (`day_off` yes or optional, an
+  optional city), and a place on a date only where states differ. Abroad rows stay one event per country until that review.
+- `subdivisions.tsv` names the places; `short_names.tsv` holds the break-title short forms (was `DROP_TAIL`).
+- Page data: `PATHS`, `PLACES`, `EVT` (one row per event), `DT` (one row per date); `EV` is gone.

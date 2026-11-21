@@ -2,7 +2,6 @@
 id	name	color	default	hint
 common	Common calendar days	--c-common	on	
 usobs	US observances & history	--c-usobs	off	
-region	State & provincial holidays	--c-region	off	US states and Canadian provinces, beyond the federal list. States with nothing extra (Oregon, Kansas, Michigan) are omitted. From the date-holidays dataset, which may be incomplete.
 sport	Sporting events	--c-sport	off	Major championships. Dates marked projected are not yet announced and sit on the usual pattern.
 relig	Religious & cultural	--c-relig	off	
 aware	Awareness & remembrance	--c-aware	off	Health, rights, safety and remembrance days. None of these are days off.
