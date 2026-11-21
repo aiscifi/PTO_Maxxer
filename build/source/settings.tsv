@@ -23,12 +23,14 @@ auto_band_long	3,5
 auto_band_week	6,11
 auto_band_ext	12,0
 # PTO-155 (chat 34): the event structure. home_country: its tag on an event makes the event national; national_tops: sections whose events are
-# read as national. place_lists: lists that show an event's states beside its name. tier_list_N: the list every event of tier N is also in
+# read as national. place_lists: lists that show an event's states beside its name. tier_from_N: the source category whose events are read as tier N; tier_list_N: the list every event of tier N is also in
 # (tier 1 shown by default, 2 notable, 3 the rest). count_buckets: the upper bounds of the count ranges shown in Show on calendar.
 home_country	US
 home_country_name	United States
 national_tops	usobs
 place_lists	usobs/State & local
 tier_list_1	common/Popular days
-tier_list_2	common/More popular days
-count_buckets	100,250,500,1000,2500
+tier_list_2	common/Popular days
+tier_from_1	common/Popular days
+tier_from_2	common/More popular days
+count_buckets	100,500,1000,2500

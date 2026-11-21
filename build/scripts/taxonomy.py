@@ -54,7 +54,8 @@ rows, merged, dropped = merge(rows, [(doy(b['date']), b['name']) for b in BANK])
 print('dedup: merged', merged, 'dropped as Federal Reserve duplicates', dropped)
 # PTO-155: events, place tags and dates; then Lief's decisions (curation.tsv)
 events.CFG.update(home=SET['home_country'], national_tops=SET['national_tops'].split(','), place_lists=SET['place_lists'].split('|'),
-                  tier_lists={int(k[10:]): v for k, v in SET.items() if k.startswith('tier_list_')})
+                  tier_lists={int(k[10:]): v for k, v in SET.items() if k.startswith('tier_list_')},
+                  tier_from={v: int(k[10:]) for k, v in SET.items() if k.startswith('tier_from_')})
 E = events.identify(rows, OPT, {c['name']: c['code'] for c in COUNTRY.values()})
 for e in E.values(): e.srcid = SRC[e.src]; e.key_cat = e.cat
 B = events.assign_ids(E)
@@ -74,7 +75,7 @@ meta = {
                  'weekOff': SET['default_week_off'].split(',')},
     'auto': {'gap': int(SET['auto_gap_days']), 'gapW': float(SET['auto_gap_weight']), 'summer': [int(m) for m in SET['auto_summer_months'].split(',')], 'summerPct': int(SET['auto_summer_pct']),
              'bands': {k: [int(v) for v in SET['auto_band_' + k].split(',')] for k in ('long', 'week', 'ext')}},
-    'bank': [{'id': b['id'], 'i': doy(b['date']), 'name': b['name'], 'def': b['default'] == 'on', 'obs': bool(b['observed_of'])}
+    'bank': [{'id': b['id'], 'i': doy(b['date']), 'name': b['name'], 'def': b['default'] == 'on', 'obs': bool(b['observed_of']), **({'al': b['aliases']} if b.get('aliases') else {})}
              for b in BANK],
     'cats': [{'id': c['id'], 'name': c['name'], 'c': c['color'], 'def': c['default'] == 'on', 'hint': c['hint']} for c in tsv('categories.tsv')],
     'src': [{'id': s['id'], 'label': s['label'], 'tag': s['tag']} for s in tsv('sources.tsv')],

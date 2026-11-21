@@ -38,3 +38,5 @@ paths chat 6's procedure named, and no chat since has fetched it. Confirm before
 - Legal standing lives on the place tag (`day_off`), not on the event: Good Friday is national and a day off in nine states.
 - `settings.tsv` holds `home_country`, `national_tops`, `place_lists`, `tier_list_1`, `tier_list_2`, `count_buckets`.
 - Federal holidays are still `bank_holidays.tsv` and not events; they join the structure at PTO-139.
+- v0.7.e: `tier_from_N` in `settings.tsv` says which source category is read as tier N; `tier_list_1` and `tier_list_2` are both
+  Popular days. `bank_holidays.tsv` has an `aliases` column.

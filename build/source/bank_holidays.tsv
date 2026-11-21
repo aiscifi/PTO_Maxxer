@@ -1,15 +1,16 @@
 # US Federal Reserve holidays (Fed K.8 schedule, checked 2026-11-07). observed_of: id of the holiday this row is the observed alternate for.
 # default: on/off = checked when the page loads. Rule: a Sunday holiday is observed Monday (on); a Saturday holiday is not moved to Friday (off).
+# aliases: other names the day is found and listed by (PTO-155, chat 34), |-separated.
 # Rows after the last page year are view-only lead-out days.
-id	date	name	default	observed_of
+id	date	name	default	observed_of	aliases
 ny	2027-01-01	New Year's Day	on	
 mlk	2027-01-18	Martin Luther King Jr. Day	on	
 pres	2027-02-15	Presidents' Day	on	
 mem	2027-05-31	Memorial Day	on	
 jun	2027-06-19	Juneteenth	on	
 jun-o	2027-06-18	Juneteenth	off	jun
-ind	2027-07-04	Independence Day	on	
-ind-o	2027-07-05	Independence Day	on	ind
+ind	2027-07-04	Independence Day	on		Fourth of July
+ind-o	2027-07-05	Independence Day	on	ind	Fourth of July
 lab	2027-09-06	Labor Day	on	
 ipd	2027-10-11	Indigenous Peoples' Day	on	
 vet	2027-11-11	Veterans Day	on	
@@ -22,7 +23,7 @@ mlk28	2028-01-17	Martin Luther King Jr. Day	on
 pres28	2028-02-21	Presidents' Day	on	
 mem28	2028-05-29	Memorial Day	on	
 jun28	2028-06-19	Juneteenth	on	
-ind28	2028-07-04	Independence Day	on	
+ind28	2028-07-04	Independence Day	on		Fourth of July
 lab28	2028-09-04	Labor Day	on	
 ipd28	2028-10-09	Indigenous Peoples' Day	on	
 vet28	2028-11-11	Veterans Day	on	
