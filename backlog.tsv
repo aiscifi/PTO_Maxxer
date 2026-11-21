@@ -10,6 +10,9 @@ PTO-006	UX	0.7	8	Open	backlog	Rework "Days in your selection" presentation	Mediu
 PTO-090	Calendar	0.7	9	Open	backlog	Review the Federal holiday iconography	Low-Med	Low-Med	NEW42	Added by Lief, chat 16.
 PTO-122	Calendar	0.7	10	Open	backlog	Event provenance, last in 0.7: origin search over the whole list, unknown-origin and claimed-rights days, full license review	High	High		Added by Lief, chat 20. Umbrella for the 0.7 data effort: re-source every entry independently of calendarr.
 PTO-162	Calendar	0.7		Open	backlog	Sporting events: identify more major events and set their tier (major ones join Popular days)	Medium	Low		Asked by Lief, chat 34. Super Bowl set to tier 2 at v0.7.e; the Preakness is not major
+PTO-163	Calendar	0.7		Open	backlog	Event tagging pass: tier definitions, tiers 1 and 2, day-off markers, homes and lists	High	High		Lief, chat 34. Opens chat 35; his items are verbatim in STATE.md
+PTO-164	UX	0.7		Open	backlog	US Holidays row in Show on calendar: de-selectable; decide whether it lists every federal holiday	Medium	Low		Lief, chat 34. Not built
+PTO-165	UX	0.7		Open	backlog	Days in your selection: a visual cue for an event's tier	Medium	Low		Lief, chat 34. Not built
 PTO-113	UX	0.8	1	Open	backlog	Scenario tabs polish: keep Copy to and Reset? Button format and position; rename affordance	Medium	Low-Med		Lief, v0.3.m review. Three open questions.
 PTO-144	UX	0.8	2	In progress	backlog	Header display and PTO Requests need 2027 / 2028 values	Medium	Medium		Lief, chat 29. UX to be determined
 PTO-084	UX	0.8	3	Open	backlog	Revisit the calendar toolbar as a whole	Medium	Medium	NEW36	Added by Lief, chat 15: "It is good enough, but create a 0.8 action to revisit the toolbar UX." Filed at 0.8 because that is where the header work already sits (PTO-020, time-period selector) and w...

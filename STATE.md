@@ -3,14 +3,14 @@
 The one state file, maintained by Claude at the close of each session. Procedure is in `README.md`;
 style is in `docs/working-agreement.md`. Rows, statuses and the current version are not restated here:
 run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/21/2026 (chat 34: event structure built, the event as anchor; v0.7.e live).
+Last updated: 11/21/2026 (chat 34: event structure built, the event as anchor; v0.7.f live; chat 34 closed).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.7.e**, version id `1795295513-6adb`, sha256 `588f6fb2...2ab07e6f9d854` (checked against
-  `list_files` after the publish, chat 34). The next publish label is **v0.7.f**; Lief, chat 32: past .z a label takes a suffix (v0.6.z.1) (labels carry the backlog version being worked). Labels carry the backlog
+- Live version: **v0.7.f**, version id `VERSIONID`, sha256 `649d8a98...038bd730e59c4a69` (checked against
+  `list_files` after the publish, chat 34). The next publish label is **v0.7.g**; Lief, chat 32: past .z a label takes a suffix (v0.6.z.1) (labels carry the backlog version being worked). Labels carry the backlog
   version being worked (Lief, chat 28); v0.4.y and v0.5.a are the same page.
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
@@ -19,8 +19,8 @@ Last updated: 11/21/2026 (chat 34: event structure built, the event as anchor; v
 ## 0.7: event data and event cleanup (current)
 
 Order and scope decided by Lief in chat 33 (11/21/2026); the Order column holds it. Reference: `docs/data-sources/`.
-Live is **v0.7.e** (chat 34): the event structure is built (PTO-155). `events.tsv` holds 4,853 events with permanent
-ids, `curation.tsv` holds Lief's decisions (122 rows), place tags and dates are computed each build, and the page reads
+Live is **v0.7.f** (chat 34): the event structure is built (PTO-155). `events.tsv` holds 4,853 events with permanent
+ids, `curation.tsv` holds Lief's decisions (124 rows), place tags and dates are computed each build, and the page reads
 `EVT` and `DT`. How it works: `docs/data-tables.md`; names in the page: `docs/page-notes.md`. A change to any event is a
 new row in `curation.tsv`, never an edit to a source or to `events.tsv`.
 
@@ -33,8 +33,44 @@ government. A review decision is now one of: home (`move`), `list`, `tier`, `tag
 **v0.7.e (chat 34):** one Popular days list (tiers 1 and 2 stay distinct in the data), a fixed US Holidays row in Show on
 calendar, Days in your selection in two lines with year pills, count upper bounds, Shopping & commerce folded into Family &
 seasonal, a Parades & events list under Sporting events. PTO-162 holds the sporting tiers (candidates await Lief).
-**Next, recommended to Lief:** a tagging pass in its own chat: tier 1 and 2 for the notable days, day-off markers from the
-state statutes (PTO-157), then the Religious review. Tier 3 is the default, so about 300 events need a decision, not 4,800.
+**v0.7.f (close of chat 34):** tallies in the title's type; K-9 Veterans Day and USMC Day merged into their twins.
+
+### Chat 35 opens here: Lief's items, verbatim, none built
+
+Answer the questions and comment first, propose, and build only on his word. Rows: PTO-163 (tagging pass and tier
+definitions), PTO-164 (US Holidays row), PTO-165 (tier cue), PTO-162 (sports; it is the item he asks to confirm), and
+PTO-155 for the category moves and the Macy's parade (curation rows; the parade is a new event, so it goes in `added.tsv`).
+
+* US Holidays: Make this item de-selectable for now as it impedes my evaluation of events.
+* Confirm there is an item to find the missing major sports items.
+* Move the events in Family & Seasonal to Popular. Make them Tier 2 or 3.
+* I think the US Holidays row should show every Federal Holiday - not just those switched on, but can be convinced otherwise. Comment.
+* Rephrase the Tier 1, 2, and 3 items for consistency. Ensure they can map using "rules" to the database template defined.
+* Confirm there are 3 categories of events in addition to the US Holidays?
+* Tier 1 = "Much" of the US celebrates these days as an annual custom - regardless of origin (religion, politics, sports, etc.). Examples: Easter, Mother's Day, Father's Day, Election Day, Superbowl
+* Tier 2 = "Known national celebrations" that have transcended individual origins. Examples: Valentine's Day, Halloween
+* Tier 3 = "Known but not celebrated everywhere". Examples: Boss' Day, Tax Day, April Fool's Day, St. Patrick's Day, Cinco de Mayo, Mardi Gras, Grandparent's Day.
+* Borderline Examples: Good Friday, Kwanzaa, many others
+
+New:
+
+* Create a visual cue or difference between the Tiers events events in Days in your Selection.
+* Move Schwenkfelder Thanksgiving (never heard of it until now) to Religious -> Other Cultural
+* Move Sweetest Day to Fun & Novelty -> People & Appreciation
+* Move the Rose Parade and Mummers to Fun & Novelty -> Arts & Entertainment
+* Add the Macy's Thanksgiving Day parade to Arts & Entertainment. It is, as expected, held on  Thanksgiving Day.
+* Remove Parades & events from Sports.
+
+**The tagging process (PTO-163), as described to Lief in chat 34.** The structure is built; tier 3 with no tags is the
+default, so about 300 of the 4,800 events need a decision. Three passes: (1) tier 1 and 2, roughly 60 to 80 notable days
+including the major religious holidays: judgment, Claude proposes a list and Lief approves it, not for a smaller model;
+(2) day-off markers from the state statutes (PTO-157): mechanical lookups against official sources, suited to a smaller
+model with a spot check; (3) homes and lists, which fall out of the category reviews. His tier definitions above replace
+the working ones (1 shown by default, 2 notable, 3 the rest) once rephrased; note his examples put Mother's Day and the
+Super Bowl in tier 1 and Tax Day, Mardi Gras and Grandparents' Day in tier 3, which differs from today's data.
+
+**Lesson from chat 34:** before telling Lief two entries are one event, search the other names for the day (K-9 / K9,
+USMC / Marine Corps). Near-duplicate names in one category on one day are the next pre-screen for every category.
 
 **Carried to later rows:** break naming by tier, the Important control, the default tier 1 set and federal holidays as
 events (PTO-139); per-event selection for state holidays (PTO-159); icons and links by event id (PTO-090). 16 Popular
@@ -70,7 +106,7 @@ Aggregators are finding aids and link targets, never the attesting source. Unatt
 chat 25): fetch only URLs returned by a search, linked from a fetched page, or pasted by Lief; if a
 fetch is denied, prompts or times out, record the entry as unread and carry on.
 
-**Waiting on Lief:** his review of v0.7.e; his word on the sporting tier-2 candidates (PTO-162) and on the tagging pass.
+**Waiting on Lief:** nothing. Chat 35 opens with his recorded items above.
 
 ## The page
 
