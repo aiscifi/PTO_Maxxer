@@ -70,6 +70,7 @@ from "Divergences" at the foot of this file. Correct a row when the page changes
 | 33 | Swatch row | Date, category swatch, name; click goes to the day | rest, current | Days in your selection, search results, Day details events | `.sel-list button`, `.results button`, `.evs li`, `.sw` |
 | 34 | Tag | A status word on a day | holiday (blue), PTO (ink), break (green outline) | Day details | `.tag` |
 | 35 | Source chip | A tiny boxed code beside a name; a list of states or provinces wraps (`.src.pl`, PTO-155) | - | Day details | `.src`, `.links .k` |
+| 35a | Count range | A category's size as a range (0–100 ... >2,500), never the number; the exact count is on Days in your selection (Lief, chat 34) | - | Show on calendar | `.node .cnt`, `countRange` |
 | 36 | Status line | The result of an action, or an error | green, red | PTO Requests toast; the request window's foot; reminder error; Mandated warning | `.toast`, `.perr`, `.pnote.warn` |
 
 ## The calendar day

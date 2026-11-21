@@ -89,7 +89,7 @@ const BANK_ICON = { ny: "star", mlk: "dove", pres: "column", mem: "wreath", jun:
                     ind: "flag", lab: "briefcase", ipd: "feather", vet: "medal", thx: "leaf", xmas: "tree" };
 const bankIconOf = id => BANK_ICON[String(BANK_BY_ID[id]?.of ?? "").replace(/\d+$/, "")] || null;
 const iconFor = e => e.bank ? bankIconOf(e.bank)
-  : e.top !== "common" ? null : ICON_EXACT.get(e.n) || ICON_PREFIX.find(r => e.n.startsWith(r.text))?.icon || null;
+  : e.top !== "common" && !(e.tier < 3) ? null : ICON_EXACT.get(e.n) || ICON_PREFIX.find(r => e.n.startsWith(r.text))?.icon || null;
 const svgIcon = id => `<svg class="i" aria-hidden="true"><use href="#i-${id}"/></svg>`;
 // Links in Day details (links.tsv: key = holiday id, "*bank" = every Federal Reserve holiday)
 const LINKS = {}; for (const l of META.links) (LINKS[l.key] = LINKS[l.key] || []).push(l);
@@ -127,23 +127,36 @@ const SEL = new Set(TOP.filter(t => t.def).flatMap(t => LEAVES_OF(t.id)));
 // ---------- events by day (offset 1 for the lead-in day before Jan 1) ----------
 const OFF = 1, BYDAY = Array.from({ length: NDAYS + OFF + LEADOUT }, () => []);
 const at = i => BYDAY[i + OFF] || [];
-// PTO-155: EVT is one row per event [id, name, path, popular, source, aliases, scope, place tags]; DT is one row per date
-// [day, event, places that keep this date (0 = all of the event's), substitute day]. A place tag is [place, day off (1 yes,
-// 2 optional), city]. The label names states and provinces in full (Lief, chat 34: no postal codes; a city where one is set):
-// on a state event (scope 2) every tag, on any other event only a date that some places alone keep.
-const placeLabel = (v, dpl) => {
-  const tags = (v[7] || []).filter(t => dpl ? dpl.includes(t[0]) : v[6] === 2); if (!tags.length) return "";
+// PTO-155: EVT is one row per event [id, name, home category, tier, source, aliases, scope, place tags, other lists]; DT is one
+// row per date [day, event, states that alone keep this date, substitute day, states that keep the event's own date].
+// A place tag is [place, day off (1 yes, 2 optional), city]. An event is the anchor: it is in its home category and in every
+// other list it carries, shows when any of them is checked, and is one entry per date, so it is drawn and counted once
+// (Lief, chat 34). `path` is the first of its lists that is checked, in category order, else its home: an event reads as a
+// member of the list that is showing it. Labels name states and provinces in full (no postal codes; a city where one is
+// set): `pl` always shows (a state event, or a date only some states keep); `plS` shows while a place list it is in is checked.
+const PLACE_LISTS = new Set(META.placeLists), TOP_RANK = Object.fromEntries(TOP.map((t, k) => [t.id, k]));
+const placeLabel = (v, only) => {
+  const tags = (v[7] || []).filter(t => PLACES[t[0]][0].includes("-") && (!only || only.includes(t[0]))); if (!tags.length) return "";
   const names = k => tags.filter(t => (t[1] === 2) === k).map(t => t[2] || PLACES[t[0]][1]).sort((a, b) => a.localeCompare(b)).join(", ");
   const yes = names(false), opt = names(true);
   return yes + (yes && opt ? "; " : "") + (opt ? opt + " (not statutory)" : "");
 };
-for (const [i, ei, dpl, sub] of DT) { const v = EVT[ei], path = PATHS[v[2]];
-  at(i).push({ id: v[0], n: sub ? v[1] + " (substitute day)" : v[1], path, top: topOf(path), p: v[3], src: SRC[v[4]], al: v[5] ? v[5].split("|") : null, pl: placeLabel(v, dpl) }); }
+class Ent { get path() { for (const p of this.ps) if (SEL.has(p)) return p; return this.home; } get top() { return topOf(this.path); } }
+for (const [i, ei, dpl, sub, soft] of DT) { const v = EVT[ei], home = PATHS[v[2]];
+  const ps = [home, ...(v[8] || []).map(k => PATHS[k])].map((p, k) => [TOP_RANK[topOf(p)], k, p]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);
+  const pl = dpl ? placeLabel(v, dpl) : v[6] === 2 ? placeLabel(v) : "";
+  at(i).push(Object.assign(new Ent(), { id: v[0], n: sub ? v[1] + " (substitute day)" : v[1], home, ps, tier: v[3], src: SRC[v[4]], al: v[5] ? v[5].split("|") : null,
+    pl, plS: pl ? "" : placeLabel(v, soft || null) })); }
 for (const h of BANK) at(h.i).unshift({ n: bankLabel(h), path: "bank", top: "bank", p: 1, src: { tag: "" }, bank: h.id });
 at(META.leadIn.i).push({ n: META.leadIn.name, path: "common/Popular days", top: "common", p: 1, src: SRC[0] });
-const COUNT = {}; for (const day of BYDAY) for (const e of day) COUNT[e.path] = (COUNT[e.path] || 0) + 1;
-const countOf = paths => paths.reduce((s, p) => s + (COUNT[p] || 0), 0);
-const placeOf = e => e.pl || (e.top === "world" ? leafName(e.path) : "");
+// Counts are of distinct entries: an event in two of the lists counts once. Show on calendar shows a range, not the number
+// (count_buckets in settings.tsv; Lief, chat 34); Days in your selection shows the exact count.
+const CNT = new Map();
+const countOf = paths => { const k = paths.join("|"); if (!CNT.has(k)) { const s = new Set(paths); let n = 0;
+  for (const day of BYDAY) for (const e of day) if (!e.bank && !e.pers && (e.ps || [e.path]).some(p => s.has(p))) n++; CNT.set(k, n); } return CNT.get(k); };
+const countRange = n => { const B = META.buckets, k = B.findIndex(b => n <= b), f = x => x.toLocaleString();
+  return k < 0 ? ">" + f(B[B.length - 1]) : f(k ? B[k - 1] : 0) + "\u2013" + f(B[k]); };
+const placeOf = e => e.pl || (e.plS && e.ps.some(p => PLACE_LISTS.has(p) && SEL.has(p)) ? e.plS : "") || (e.top === "world" ? leafName(e.path) : "");
 const srcTag = e => (placeOf(e) ? ` <span class="src${placeOf(e).includes(",") ? " pl" : ""}">${esc(placeOf(e))}</span>` : "") + (e.src && e.src.tag ? ` <span class="src">${esc(e.src.tag)}</span>` : "");
 
 // ---------- day status ----------
@@ -203,7 +216,7 @@ const viewOnly = i => !inRange(i) || isPast(i);
 function runAround(i, offFn) { let a = i, b = i; while (a - 1 >= MINI && offFn(a - 1)) a--; while (b + 1 <= MAXI && offFn(b + 1)) b++; return [a, b]; }
 const streakAround = i => runAround(i, isOff);
 function prune() { for (const set of [PTO, PRE]) for (const i of [...set]) if (!inRange(i) || dayOff(i) || (ST !== null && i < ST)) set.delete(i); for (const i of PRE) PTO.delete(i); }
-const visible = e => e.bank ? !!S.bank[e.bank] : e.pers ? true : SEL.has(e.path);
+const visible = e => e.bank ? !!S.bank[e.bank] : e.pers ? true : e.ps ? e.ps.some(p => SEL.has(p)) : SEL.has(e.path);
 
 // ---------- balance and masthead (PTO-095) ----------
 // Each year keeps its own ledger. A value that was not entered falls back: the first year to the
@@ -609,7 +622,7 @@ function treeRow(level, key, label, leaves, color, expandable) {
   const r = document.createElement("div"); r.className = "node l" + level; r.style.setProperty("--c", `var(${color})`);
   const id = level === 0 ? "cat-" + key : idOf(key);
   r.innerHTML = (expandable ? `<button type="button" class="exp" aria-expanded="${OPEN.has(key)}" aria-label="${OPEN.has(key) ? "Hide" : "Show"} ${esc(label)}"></button>` : `<span class="exp-sp"></span>`)
-    + `<input type="checkbox" id="${id}"><label class="nm" for="${id}">${esc(label)}</label><span class="cnt">${countOf(leaves).toLocaleString()}</span>`;
+    + `<input type="checkbox" id="${id}"><label class="nm" for="${id}">${esc(label)}</label><span class="cnt">${countRange(countOf(leaves))}</span>`;
   const cb = r.querySelector("input"); triState(cb, leaves);
   cb.addEventListener("change", () => { setLeaves(leaves, cb.checked); renderTree(); filtersChanged(); });
   if (expandable) r.querySelector(".exp").addEventListener("click", () => { OPEN.has(key) ? OPEN.delete(key) : OPEN.add(key); renderTree(); });
@@ -1552,7 +1565,7 @@ $("req-print").addEventListener("click", async () => {
   b.disabled = true; b.textContent = "Preparing…"; await printPdf(); b.disabled = false; b.textContent = "Print";
 });
 // ---------- search ----------
-const ALL = []; BYDAY.forEach((day, k) => day.forEach(e => ALL.push({ i: k - OFF, e, k: (e.n + " " + (e.al || []).join(" ") + " " + placeOf(e)).toLowerCase() })));
+const ALL = []; BYDAY.forEach((day, k) => day.forEach(e => ALL.push({ i: k - OFF, e, k: (e.n + " " + (e.al || []).join(" ") + " " + (e.pl || e.plS || placeOf(e))).toLowerCase() })));
 $("q").addEventListener("input", () => {
   const v = $("q").value.trim().toLowerCase(), r = $("results");
   if (v.length < 2) { r.hidden = true; return; }

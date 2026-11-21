@@ -29,3 +29,12 @@ paths chat 6's procedure named, and no chat since has fetched it. Confirm before
   optional city), and a place on a date only where states differ. Abroad rows stay one event per country until that review.
 - `subdivisions.tsv` names the places; `short_names.tsv` holds the break-title short forms (was `DROP_TAIL`).
 - Page data: `PATHS`, `PLACES`, `EVT` (one row per event), `DT` (one row per date); `EV` is gone.
+
+### Since v0.7.d (chat 34): the event is the anchor
+- An event record carries: one home `category`, other `lists` (curation `list` rows, plus the list of its tier), `tier` (1 shown by
+  default, 2 notable, 3 the rest; replaces the popular flag), `type` (a topic class that gates nothing: observance, religious, novelty,
+  sport, month, sky), and its place tags. `scope` is computed from the tags and never stored: a `US` tag is national (curation
+  `rescope national` adds it), only states is state, another country is abroad, no tag is general.
+- Legal standing lives on the place tag (`day_off`), not on the event: Good Friday is national and a day off in nine states.
+- `settings.tsv` holds `home_country`, `national_tops`, `place_lists`, `tier_list_1`, `tier_list_2`, `count_buckets`.
+- Federal holidays are still `bank_holidays.tsv` and not events; they join the structure at PTO-139.
