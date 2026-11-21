@@ -1139,7 +1139,8 @@ function sugCard(G, B, lv) {
 // year when the PTO days cross into one (else y1 = y0, c1 = 0). budget: year -> days. o.gap, o.gapW: two picks whose
 // days off stand closer than gap days lose up to gapW of score. o.ok(c, before): may c be taken when `before` days
 // are already picked in its first year (the accrual rule); absent, always. Two picks keep two workdays between them,
-// so they stay two breaks and strand nothing. Dynamic programme in date order: the state is the last pick and the
+// so they stay two breaks and strand nothing. The gap preference never takes more than half a pick's score, so a
+// near break is still worth taking when the days are there. Dynamic programme in date order: the state is the last pick and the
 // days used in the year its PTO ends in. Returns the picks in date order.
 function autoSolve(cands, budget, o) {
   const C = cands.slice().sort((p, q) => p.a - q.a || p.b - q.b), T = C.map(() => new Map());
@@ -1155,7 +1156,7 @@ function autoSolve(cands, budget, o) {
     put(0, c.v, null);
     for (let j = 0; j < i; j++) { const p = C[j]; if (c.a < p.b + 3) continue;
       const lastY = p.c1 ? p.y1 : p.y0;
-      for (const [u, st] of T[j]) put(c.y0 === lastY ? u : 0, st.s + c.v - pen(c.a - p.b - 1), [j, u]); }
+      for (const [u, st] of T[j]) put(c.y0 === lastY ? u : 0, st.s + c.v - Math.min(pen(c.a - p.b - 1), c.v / 2), [j, u]); }
     for (const [u, st] of T[i]) if (!best || st.s > best.s + 1e-9) best = { s: st.s, i, u };
   });
   const out = []; for (let at = best && [best.i, best.u]; at; at = T[at[0]].get(at[1]).from) out.unshift(C[at[0]]);
@@ -1203,22 +1204,38 @@ function autoPlan() {
   for (const y of YEARS) budget[y] = live.includes(y) && YF.sug.has(y) ? Math.max(0, Math.min(B[y].left, A.n ?? Infinity)) : 0;
   const own = persDaySet(), hand = [...PTO].filter(k => !own.has(k)), fixed = segments().filter(x => x.p.some(k => !own.has(k)));
   const cands = [];
+  // One break on offer: its first and last day off, its PTO days, and the card position it is (none for the extra day).
+  const offer = (start, end, all, g, key) => {
+    const days = all.filter(k => !PTO.has(k)), total = end - start + 1;
+    if (!days.length || total < lo || (hi && total > hi)) return false;
+    if (hand.some(k => k >= start - 2 && k <= end + 2)) return false;            // it would join a break of yours, or leave one workday beside it
+    const y0 = yearOf(days[0]), y1 = yearOf(days[days.length - 1]), c0 = days.filter(k => yearOf(k) === y0).length;
+    if (!budget[y0] || (y1 !== y0 && !budget[y1])) return false;
+    let v = total, near = 0; const mid = dateOf((start + end) >> 1).getMonth() + 1;
+    if (A.summer && M.summer.includes(mid)) v *= M.summerPct / 100;
+    if (A.spread) for (const x of fixed) { const d = x.b < start ? start - x.b - 1 : x.a - end - 1; if (d < M.gap) near += M.gapW * (1 - Math.max(0, d) / M.gap); }
+    v -= Math.min(near, v / 2);
+    for (let k = start; k <= end; k++) if (own.has(k)) { v += 0.01; break; }     // a tie goes to the break that holds a reminder
+    cands.push({ a: start, b: end, v, y0, c0, y1, c1: days.length - c0, days, g, key, total });
+    return true;
+  };
   for (const G of SUGS) {
     const lad = G.lad; if (SUGPICK.has(G.key) || !YF.sug.has(yearOf(breakAt(lad, ...lad.rest).days[0]))) continue;
-    for (let l = 0; l <= lad.L.length; l++) for (let r = 0; r <= lad.R.length; r++) {
-      const b = breakAt(lad, l, r), days = b.days.filter(k => !PTO.has(k));
-      if (!days.length || b.total < lo || (hi && b.total > hi)) continue;
-      if (hand.some(k => k >= b.start - 2 && k <= b.end + 2)) continue;          // it would join a break of yours, or leave one workday beside it
-      const y0 = yearOf(days[0]), y1 = yearOf(days[days.length - 1]), c0 = days.filter(k => yearOf(k) === y0).length;
-      let v = b.total; const mid = dateOf((b.start + b.end) >> 1).getMonth() + 1;
-      if (A.summer && M.summer.includes(mid)) v *= M.summerPct / 100;
-      if (A.spread) for (const x of fixed) { const d = x.b < b.start ? b.start - x.b - 1 : x.a - b.end - 1; if (d < M.gap) v -= M.gapW * (1 - Math.max(0, d) / M.gap); }
-      for (let k = b.start; k <= b.end; k++) if (own.has(k)) { v += 0.01; break; }   // a tie goes to the break that holds a reminder
-      cands.push({ a: b.start, b: b.end, v, y0, c0, y1, c1: days.length - c0, days, g: G.key, key: b.key, total: b.total });
+    for (let l = 0; l <= lad.L.length; l++) for (let r = 0; r <= lad.R.length; r++) { const b = breakAt(lad, l, r); offer(b.start, b.end, b.days, G.key, b.key); }
+    // Lief, chat 32: Long weekends alone was too thin, because most holidays already make a free block and the first
+    // card step buys every workday up to the next days off. On this strategy only, Auto-plan may also take ONE workday
+    // beside the card's own block of days off: the day after it, or the day before when the day after cannot be had.
+    // The rule names no weekday, so it holds on any schedule. It is offered only where at least two workdays (or a
+    // workday the schedule itself leaves alone) remain beyond it, so nothing is stranded; where the run is one day the
+    // card's own first step is already that break. It is not a card position, so the card stays at rest.
+    if (A.k === "long") for (const step of [1, -1]) {
+      const w = (step > 0 ? lad.core.hi : lad.core.lo) + step;
+      if (!isWork(w) || PTO.has(w) || !isWork(w + step) || !(isWork(w + 2 * step) || loneBySched(w + step))) continue;
+      if (offer(Math.min(lad.core.lo, w), Math.max(lad.core.hi, w), lad.core.days.concat(w).sort((p, q) => p - q), null, null)) break;
     }
   }
   const picks = autoSolve(cands, budget, { gap: M.gap, gapW: A.spread ? M.gapW : 0, ok: autoRoom() });
-  for (const c of picks) { c.days.forEach(k => { PTO.add(k); AUTO.add(k); }); SUGPICK.set(c.g, c.key); }
+  for (const c of picks) { c.days.forEach(k => { PTO.add(k); AUTO.add(k); }); if (c.g) SUGPICK.set(c.g, c.key); }
   const nP = picks.reduce((s, c) => s + c.days.length, 0), nO = picks.reduce((s, c) => s + c.total, 0), name = AUTO_K.find(x => x[0] === A.k)[1];
   const left = YEARS.filter(y => budget[y] > 0).map(y => [y, budget[y] - picks.reduce((s, c) => s + c.days.filter(k => yearOf(k) === y).length, 0)]).filter(e => e[1] > 0);
   autoSay = picks.length

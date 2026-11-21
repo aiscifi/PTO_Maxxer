@@ -101,7 +101,7 @@ Auto-plan would fill `PTO` by taking card positions (`SUGS`, `breakAt`, `SUGPICK
 **Chat 32, built at v0.6.v, not yet reviewed:** Auto-plan (`#auto` under `#yp-sug`: `#au-strat`, `#au-time`, `#au-n`, `#au-go`, `#au-msg`, `#au-undo`).
 `S.auto` ({k, spread, summer, n}) and `AUTO` (the days it placed) are saved per plan. `autoSolve` sits between the AUTOPLAN markers and is tested by
 `tools/tests/autoplan.js`; `autoPlan`, `autoRoom` (accrual), `autoSync` (a break changed by hand becomes the user's). Weights and bands are in
-`settings.tsv` (`auto_*`, `META.auto`). Held by Lief for after testing: a long-weekend rule (the strategy finds 1 or 2 breaks a year on Mon-Fri).
+`settings.tsv` (`auto_*`, `META.auto`). v0.6.w adds the long-weekend rule (Lief: the strategy was too thin): on Long weekends only, one workday beside a card's own block, forward first; not a card position, so the card stays at rest.
 Raised by him and not built: favoring one of Thanksgiving, Christmas, New Year; a carryover use-by date (03/31). Decisions are in `decisions/PTO-022.md` and `PTO-021.md`.
 
 **PTO-145 (open, not reproduced; moved to 0.9 for re-review by Lief, chat 31):** the right pane and the masthead tools right of Plan A went dead for Lief three times until a
