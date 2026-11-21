@@ -12,3 +12,13 @@ default_week_off	Sat,Sun
 supermoon_pct	90
 # PTO-012: an unbroken run of mandated days longer than this many days is a long break: no break counts it, no PTO Maxxer card crosses it, and a day inside it anchors no card.
 mandated_long_days	7
+# PTO-022: Auto-plan's soft timing preferences. Two picked breaks closer than auto_gap_days cost up to auto_gap_weight days off of score, less the farther apart they are.
+auto_gap_days	60
+auto_gap_weight	6
+# PTO-021: with Favor summer on, a break whose middle day falls in auto_summer_months scores auto_summer_pct percent of its days off.
+auto_summer_months	6,7,8
+auto_summer_pct	150
+# PTO-021: strategy bands by days off in the break (first and last length; 0 is no limit). Balanced takes any length.
+auto_band_long	3,5
+auto_band_week	6,11
+auto_band_ext	12,0

@@ -610,6 +610,16 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .pin-out { margin: 8px 0 0; }
 /* PTO-129: one accrual rate box per year */
 .pin-rates { flex-wrap: wrap; } .pin-rates[hidden] { display: none; } .pin-rates .prt { flex: 1 0 100%; } .pin-rates .prb { display: flex; gap: 14px; } .pin-rates label { display: inline-flex; align-items: center; gap: 6px; font-family: var(--f-data); } .pin-rates label[hidden] { display: none; }
+/* PTO-022, PTO-021: Auto-plan, under the year pills. Label over pills (rows 4 and 12), a text entry (27), a button (18), a status line (36), a text button (23). */
+.auto { margin-top: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.auto .pin-h { margin-top: 8px; } .auto .ypills { margin-top: 4px; }
+.auto .au4 { grid-auto-flow: row; grid-template-columns: 1fr 1.45fr .8fr 1fr; }
+.aurow { display: flex; align-items: flex-end; gap: 8px; margin-top: 2px; }
+.aun { flex: 1 1 0; min-width: 0; display: block; } .aun input { display: block; width: 100%; margin-top: 4px; padding: 6px 9px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); font-size: 13px; }
+.aurow .btn { flex: 1 1 0; }
+.auto .toast:empty { display: none; } .auto .madd { display: block; } .auto .madd[hidden] { display: none; }
+.tag.auto { border-color: currentColor; font-size: 10px; padding: 0 6px; } .tag.auto:empty { display: none; }
+.sugc .tag.auto { margin-top: 2px; } .brk .tag.auto { flex: none; color: var(--streak); }
 .sugc .pnote2 { font-size: 11px; color: var(--muted); } .sugc .pnote2:empty { display: none; } .sug.on .sugc .pnote2 { color: var(--pto-ink); }
 #pin-note { margin-top: 8px; }
 .pchip { display: none; position: absolute; left: 0; right: 0; top: 17px; font-family: var(--f-data); font-size: 8.5px; font-weight: 700; line-height: 1.25; text-align: center; white-space: nowrap; background: color-mix(in srgb, var(--pto) 14%, var(--surface)); color: var(--ink); }
@@ -860,6 +870,18 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
       <details class="panel" data-g="maxxer" id="p-sug" open>
         <summary><h2 class="ph"><span class="pht"><span id="h-sug">PTO Maxxer</span><small id="sug-count"></small></span></h2></summary>
         <div class="ypills" id="yp-sug" role="group" aria-label="Years listed"></div>
+        <div class="auto" id="auto" role="group" aria-label="Auto-plan">
+          <div class="pin-h">Strategy</div>
+          <div class="ypills au4" id="au-strat" role="group" aria-label="Strategy"></div>
+          <div class="pin-h">Timing</div>
+          <div class="ypills" id="au-time" role="group" aria-label="Timing preferences"></div>
+          <div class="aurow">
+            <label class="aun"><span class="pin-h">Days per year</span><input id="au-n" type="text" inputmode="numeric" autocomplete="off" placeholder="All" aria-label="PTO days for Auto-plan to place in each year; empty places all that are left"></label>
+            <button class="btn" type="button" id="au-go" title="Fill this plan from the cards below, around anything you placed yourself">Auto-plan</button>
+          </div>
+          <p class="toast" id="au-msg" role="status"></p>
+          <button class="madd" type="button" id="au-undo" hidden>Remove Auto-plan's days</button>
+        </div>
         <div class="sugs" id="sugs"></div>
       </details>
 

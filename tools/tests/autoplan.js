@@ -1,0 +1,37 @@
+// PTO-022: the Auto-plan choice, run alone. Usage: node autoplan.js <script.js>
+// Slices autoSolve out of the page script between its two markers and checks it on hand-built candidates:
+// the budget of each year holds, picks keep two workdays apart, the best total wins, the gap preference moves a
+// tie and never forbids, a pick that crosses the year is charged to both years, and the ok() rule is obeyed.
+"use strict";
+const fs = require("fs");
+const src = fs.readFileSync(process.argv[2], "utf8");
+const OPEN = "// >>> AUTOPLAN", CLOSE = "// <<< AUTOPLAN", a = src.indexOf(OPEN), b = src.indexOf(CLOSE);
+if (a < 0 || b < a) { console.error("autoplan test: the AUTOPLAN markers are missing"); process.exit(1); }
+const autoSolve = new Function(src.slice(a, b) + "\nreturn autoSolve;")();
+const c = (a, b, cost, y, more) => Object.assign({ a, b, v: b - a + 1, y0: y || 1, c0: cost, y1: y || 1, c1: 0 }, more);
+const fails = [], span = p => p.map(x => `${x.a}-${x.b}`).join(" ") || "none";
+const same = (name, got, want) => { if (span(got) !== want) fails.push(`${name}: settled as ${want}; the solver gives ${span(got)}`); };
+const NO = { gap: 60, gapW: 0 }, SP = { gap: 60, gapW: 6 };
+// 9 days for 4, 4 days for 1 (twice), 18 days for 10
+const SET = [c(10, 18, 4), c(100, 103, 1), c(114, 117, 1), c(200, 217, 10), c(300, 308, 4)];
+same("budget 10 takes the four cheap breaks", autoSolve(SET, { 1: 10 }, NO), "10-18 100-103 114-117 300-308");
+same("budget 1 takes one long weekend, the earlier on a tie", autoSolve(SET, { 1: 1 }, NO), "100-103");
+same("budget 0 takes nothing", autoSolve(SET, { 1: 0 }, NO), "none");
+same("no candidates", autoSolve([], { 1: 10 }, NO), "none");
+same("two breaks one workday apart are never both taken", autoSolve([c(10, 13, 1), c(15, 18, 1)], { 1: 5 }, NO), "10-13");
+same("two workdays apart is enough", autoSolve([c(10, 13, 1), c(16, 19, 1)], { 1: 5 }, NO), "10-13 16-19");
+same("overlapping positions of one card: the best one", autoSolve([c(10, 13, 1), c(10, 18, 4), c(3, 18, 9)], { 1: 5 }, NO), "10-18");
+// the gap preference: three equal weeks, budget for two; spread picks the far pair, and still takes a near break when it is all there is
+const W = [c(10, 18, 4), c(31, 39, 4), c(200, 208, 4)];
+same("spread prefers the pair farther apart", autoSolve(W, { 1: 8 }, SP), "10-18 200-208");
+same("without spread the tie goes to the earlier pair", autoSolve(W, { 1: 8 }, NO), "10-18 31-39");
+same("spread forbids nothing", autoSolve(W.slice(0, 2), { 1: 8 }, SP), "10-18 31-39");
+// a pick across the year end costs 3 in year 1 and 2 in year 2
+const X = [c(100, 108, 4), c(360, 369, 3, 1, { y1: 2, c1: 2 }), c(400, 408, 4, 2)];
+same("cross-year pick charged to both years", autoSolve(X, { 1: 7, 2: 6 }, NO), "100-108 360-369 400-408");
+same("cross-year pick refused when the second year is short", autoSolve(X, { 1: 7, 2: 1 }, NO), "100-108");
+same("second year budget counts what the cross-year pick used", autoSolve(X, { 1: 7, 2: 5 }, NO), "100-108 360-369");
+same("ok() refuses a pick, and 18 days off for 10 then beats 17 for 6", autoSolve(SET, { 1: 10 }, { gap: 60, gapW: 0, ok: (k, before) => k.a !== 10 }), "200-217");
+same("ok() sees the days already used", autoSolve(SET, { 1: 10 }, { gap: 60, gapW: 0, ok: (k, before) => before + k.c0 <= 5 }), "10-18 100-103");
+if (fails.length) { console.error(`autoplan test: ${fails.length} FAILED`); fails.forEach(f => console.error("  " + f)); process.exit(1); }
+console.log("autoplan test: 15 settled cases pass");

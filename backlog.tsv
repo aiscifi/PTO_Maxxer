@@ -12,8 +12,8 @@ PTO-132	Planner	0.6	10	Done	backlog	Start the plan mid-year from a current balan
 PTO-149	Planner	0.6	10	Done	backlog	Special PTO section: Mandated/leave and Pre-existing under pills; both as greyed cards in line in PTO Requests and My plan, mirrored with their entries	High	High		Lief, chat 30. Titles to review. Takes over the pre-existing work from PTO-132
 PTO-133	Planner	0.6	12	Rejected	backlog	Accrual cap: a maximum balance where accrual stops; how to show and integrate it	Medium	Medium		Added by Lief, chat 27. Split from PTO-095.
 PTO-129	Planner	0.6	13	Done	backlog	Accrual rate per payday as a box the user can set in PTO Inputs (was: defaults by work schedule type)	Medium	Medium		Added by Lief, chat 27.
-PTO-022	Planner	0.6	14	Open	backlog	Auto-plan button	Med-High	Medium	C8	Competitor parity; candidates stay the default
-PTO-021	Planner	0.6	15	Open	backlog	Strategy presets (long weekend / week / extended)	Medium	Medium	C7	Re-ranks existing candidates.
+PTO-022	Planner	0.6	14	In progress	backlog	Auto-plan button	Med-High	Medium	C8	Competitor parity; candidates stay the default
+PTO-021	Planner	0.6	15	In progress	backlog	Strategy presets (long weekend / week / extended)	Medium	Medium	C7	Re-ranks existing candidates.
 PTO-016	Planner	0.6		Rejected	backlog	Merged multi-holiday breaks	Medium	Medium	C10	Rejected by Lief, chat 29: the cards are functional as-is and stay independent
 PTO-099	Calendar	0.6		Rejected	backlog	Christmas Eve and New Year Eve label collisions	Low	Low	NEW51	Rejected by Lief, chat 29: both readings are correct as stated; nobody will perceive it year to year
 PTO-143	Calendar	0.6		Done	backlog	Day details: the days in other categories listed in full, no click; astronomical and religious above the fun days	Medium	Low		Other categories listed in full, astronomical and religious first, fun last (v0.6.d). Lief, chat 29
