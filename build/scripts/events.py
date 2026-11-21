@@ -15,7 +15,7 @@ SCOPES = ['general', 'national', 'state', 'abroad']
 OFF = {'': 0, 'yes': 1, 'optional': 2}
 TYPE_TOP = {'relig': 'religious', 'celeb': 'novelty', 'sport': 'sport', 'months': 'month'}   # a topic class; it gates nothing
 SKY = ('common/Moon phases', 'common/Seasons & clock changes')
-CFG = {}          # from settings.tsv, set by taxonomy.py: home (country), national_tops, place_lists, tier_lists {tier: list path}
+CFG = {}          # from settings.tsv, set by taxonomy.py: home (country), national_tops, place_lists, tier_from {source category: tier}, tier_lists {tier: list path}
 subs = lambda e: {p for p in e.places if '-' in p}           # the states and provinces among an event's place tags
 
 class Ev:
@@ -24,7 +24,7 @@ class Ev:
         s.al, s.places, s.dates, s.names, s.lists = [], {}, {}, Counter(), []   # places: code -> [off, city]; dates: doy -> [set|None, as]
         top = cat.split('/')[0]
         s.type = 'sky' if cat in SKY else TYPE_TOP.get(top, 'observance')
-        s.tier = next((t for t, p in CFG['tier_lists'].items() if p == cat), 3)       # 1 shown by default, 2 notable, 3 the rest
+        s.tier = CFG['tier_from'].get(cat, 3)       # 1 shown by default, 2 notable, 3 the rest
         if top in CFG['national_tops'] and cat not in CFG['place_lists']: s.places[CFG['home']] = ['', '']   # a national day: tagged with the country
     @property
     def scope(s):                                            # computed from the place tags, never stored (PTO-155, chat 34)

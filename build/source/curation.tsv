@@ -107,3 +107,21 @@ n	action	event	name	to	value	decided	note
 98	list	E03864	Election Day (state & local elections)	usobs/State & local		Lief, chat 34	also in State & local: a state keeps it as a day off or observes it
 99	list	E03863	Election Day (presidential election)	usobs/State & local		Lief, chat 34	also in State & local: a state keeps it as a day off or observes it
 100	list	E04085	Primary Election Day	usobs/State & local		Lief, chat 34	also in State & local: a state keeps it as a day off or observes it
+101	move	E03854	Boss's Day	common/Popular days		Lief, chat 34	Popular and More popular days are one list, Popular days
+102	move	E03855	Boxing Day	common/Popular days		Lief, chat 34	Popular and More popular days are one list, Popular days
+103	move	E03861	Earth Day	common/Popular days		Lief, chat 34	Popular and More popular days are one list, Popular days
+104	move	E03885	Groundhog Day	common/Popular days		Lief, chat 34	Popular and More popular days are one list, Popular days
+105	move	E03890	Mother's Day	usobs/Family & seasonal		Lief, chat 34	shown in Family & seasonal; still a Popular day by its tier
+106	rescope	E03890	Mother's Day	national		Lief, chat 34	the US date
+107	move	E03865	Father's Day	usobs/Family & seasonal		Lief, chat 34	shown in Family & seasonal; still a Popular day by its tier
+108	rescope	E03865	Father's Day	national		Lief, chat 34	the US date
+109	move	E03884	Grandparents' Day	usobs/Family & seasonal		Lief, chat 34	shown in Family & seasonal; still a Popular day by its tier
+110	rescope	E03884	Grandparents' Day	national		Lief, chat 34	the US date
+111	move	cat:usobs/Shopping & commerce		usobs/Family & seasonal		Lief, chat 34	Shopping & commerce consolidated into Family & seasonal
+112	move	cat:usobs/Sports & events		sport/Parades & events		Lief, chat 34	Sports & events moved to Sporting events
+113	move	E04085	Primary Election Day	usobs/State & local		Lief, chat 34	state primary election days belong in State & local, not Civic & government
+114	drop	E04525	Fourth of July			Lief, chat 34	not a Family & seasonal day: it is the federal holiday Independence Day, which now carries the name as an alias
+115	merge	E04592	U.S. Air Force Day	E04489		Lief, chat 34	listed twice on 09/18
+116	merge	E04601	Veterans of Foreign Wars (VFW) Day	E04599		Lief, chat 34	listed twice on 09/29
+117	tier	E04277	Super Bowl LXI (Inglewood, CA)	2		Lief, chat 34	a major US event: in Popular days
+118	tier	E04278	Super Bowl LXII (Atlanta)	2		Lief, chat 34	as the row above

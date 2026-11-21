@@ -147,7 +147,7 @@ for (const [i, ei, dpl, sub, soft] of DT) { const v = EVT[ei], home = PATHS[v[2]
   const pl = dpl ? placeLabel(v, dpl) : v[6] === 2 ? placeLabel(v) : "";
   at(i).push(Object.assign(new Ent(), { id: v[0], n: sub ? v[1] + " (substitute day)" : v[1], home, ps, tier: v[3], src: SRC[v[4]], al: v[5] ? v[5].split("|") : null,
     pl, plS: pl ? "" : placeLabel(v, soft || null) })); }
-for (const h of BANK) at(h.i).unshift({ n: bankLabel(h), path: "bank", top: "bank", p: 1, src: { tag: "" }, bank: h.id });
+for (const h of BANK) at(h.i).unshift({ n: bankLabel(h), path: "bank", top: "bank", p: 1, src: { tag: "" }, bank: h.id, al: h.al ? h.al.split("|") : null });
 at(META.leadIn.i).push({ n: META.leadIn.name, path: "common/Popular days", top: "common", p: 1, src: SRC[0] });
 // Counts are of distinct entries: an event in two of the lists counts once. Show on calendar shows a range, not the number
 // (count_buckets in settings.tsv; Lief, chat 34); Days in your selection shows the exact count.
@@ -155,7 +155,7 @@ const CNT = new Map();
 const countOf = paths => { const k = paths.join("|"); if (!CNT.has(k)) { const s = new Set(paths); let n = 0;
   for (const day of BYDAY) for (const e of day) if (!e.bank && !e.pers && (e.ps || [e.path]).some(p => s.has(p))) n++; CNT.set(k, n); } return CNT.get(k); };
 const countRange = n => { const B = META.buckets, k = B.findIndex(b => n <= b), f = x => x.toLocaleString();
-  return k < 0 ? ">" + f(B[B.length - 1]) : f(k ? B[k - 1] : 0) + "\u2013" + f(B[k]); };
+  return k < 0 ? ">" + f(B[B.length - 1]) : "\u2264" + f(B[k]); };
 const placeOf = e => e.pl || (e.plS && e.ps.some(p => PLACE_LISTS.has(p) && SEL.has(p)) ? e.plS : "") || (e.top === "world" ? leafName(e.path) : "");
 const srcTag = e => (placeOf(e) ? ` <span class="src${placeOf(e).includes(",") ? " pl" : ""}">${esc(placeOf(e))}</span>` : "") + (e.src && e.src.tag ? ` <span class="src">${esc(e.src.tag)}</span>` : "");
 
@@ -571,9 +571,9 @@ function renderSchedule() {
 // YF is what each list shows, by year. It is a view, like an open panel: in memory only, not part of
 // a scenario. It opens on the first year of the window; the last pill on cannot be switched off, so
 // a list is never empty for want of a year. Built from YEARS, so a longer window gets more pills.
-const YF = { legal: new Set([YEAR]), sug: new Set(YEARS) };   // PTO-151: PTO Maxxer opens with every year on, and the masthead shows the years its pills show
+const YF = { legal: new Set([YEAR]), sug: new Set(YEARS), sel: new Set(YEARS) };   // sel: Days in your selection, every year on (Lief, chat 34)   // PTO-151: PTO Maxxer opens with every year on, and the masthead shows the years its pills show
 function buildYearPills() {
-  for (const [id, k, redraw] of [["yp-legal", "legal", () => renderSchedule()], ["yp-sug", "sug", () => { renderSugs(); renderMeter(); }]]) {
+  for (const [id, k, redraw] of [["yp-legal", "legal", () => renderSchedule()], ["yp-sug", "sug", () => { renderSugs(); renderMeter(); }], ["yp-sel", "sel", () => { selLimit = SEL_PAGE; renderSelList(); }]]) {
     const box = $(id), paint = () => [...box.children].forEach(b => b.setAttribute("aria-pressed", YF[k].has(+b.dataset.y)));
     for (const y of YEARS) { const b = document.createElement("button"); b.type = "button"; b.dataset.y = y; b.textContent = y;
       b.addEventListener("click", () => { const s = YF[k]; if (!s.has(y)) s.add(y); else if (s.size > 1) s.delete(y); else return; paint(); redraw(); });
@@ -630,6 +630,11 @@ function treeRow(level, key, label, leaves, color, expandable) {
 }
 function renderTree() {
   const el = $("tree"); el.innerHTML = "";
+  { // US Holidays: the Employer Holidays that are on. For reference only: always shown, so the box is checked and cannot be changed (Lief, chat 34).
+    const r = document.createElement("div"); r.className = "node l0 fixed"; r.style.setProperty("--c", `var(${TOPC.bank})`);
+    let n = 0; for (const day of BYDAY) for (const e of day) if (e.bank && visible(e)) n++;
+    r.innerHTML = `<span class="exp-sp"></span><input type="checkbox" id="cat-us-hol" checked disabled title="Set in Employer Holidays, on the Inputs tab"><label class="nm" for="cat-us-hol">${US_HOL}</label><span class="cnt">${countRange(n)}</span>`;
+    el.appendChild(r); }
   for (const t of TOP) {
     const node = TREE[t.id]; if (!node) continue;
     el.appendChild(treeRow(0, t.id, t.name, LEAVES_OF(t.id), t.c, true));
@@ -776,17 +781,19 @@ $("pers-list").addEventListener("click", ev => {
 });
 
 // ---------- days in your selection (list of everything shown on the calendar) ----------
-const SEL_PAGE = 300; let selLimit = SEL_PAGE;
+const SEL_PAGE = 300, US_HOL = "US Holidays"; let selLimit = SEL_PAGE;
 function renderSelList() {
   const el = $("sel-list"), rows = [];
-  for (let k = 0; k < BYDAY.length; k++) for (const e of BYDAY[k]) if (!e.bank && visible(e)) rows.push([k - OFF, e]);
+  // US Holidays (the Employer Holidays that are on) are listed too; a day before or after the window counts with its nearest year.
+  const yr = i => Math.min(Math.max(yearOf(i), YEARS[0]), YEARS[YEARS.length - 1]);
+  for (let k = 0; k < BYDAY.length; k++) if (YF.sel.has(yr(k - OFF))) for (const e of BYDAY[k]) if (!e.pers && visible(e)) rows.push([k - OFF, e]);
   $("sel-count").textContent = rows.length ? rows.length.toLocaleString() + " days" : "";
   if (!rows.length) { el.innerHTML = `<p class="note">Check a category under Show on calendar to list its days here.</p>`; return; }
   let html = "", lastM = null;
   for (const [i, e] of rows.slice(0, selLimit)) {
     const d = dateOf(i), mk = d.getFullYear() * 12 + d.getMonth();
     if (mk !== lastM) { html += `<h4>${MNAMES[d.getMonth()]} ${d.getFullYear()}</h4>`; lastM = mk; }
-    html += `<button type="button" data-i="${i}" class="${selDay === i ? "cur" : ""}"><span class="dt">${short(i)}</span><span class="sw" style="--c:var(${TOPC[e.top]})"></span><span class="tx">${esc(e.n)}${srcTag(e)}<span class="leaf">${esc(e.path.split("/").slice(1).join(" › "))}</span></span></button>`;
+    html += `<button type="button" data-i="${i}" class="${selDay === i ? "cur" : ""}"><span class="sw" style="--c:var(${TOPC[e.top]})"></span><span class="tx">${esc(e.n)}${srcTag(e)}</span><span class="l2"><span class="dt">${short(i)}</span><span class="leaf">${esc(e.bank ? US_HOL : e.path.split("/").slice(1).join(" › "))}</span></span></button>`;
   }
   if (rows.length > selLimit) html += `<button type="button" class="more-btn" id="sel-more">Show ${Math.min(SEL_PAGE, rows.length - selLimit)} more of ${(rows.length - selLimit).toLocaleString()}</button>`;
   el.innerHTML = html;
@@ -852,7 +859,7 @@ function refreshYear() {
     btn.title = `${fmt(i, true)}${acNote}${ev.length ? "\n" + ev.slice(0, 6).map(e => "• " + e.n).join("\n") + (ev.length > 6 ? `\n+${ev.length - 6} more` : "") : ""}`;
   }
   MONTHS.forEach((M, x) => { let n = 0; for (let d = 0; d < M.len; d++) if (PTO.has(M.start + d)) n++; $("mm" + x).textContent = n ? `${n} PTO` : ""; });
-  let vis = 0; for (const day of BYDAY) for (const e of day) if (!e.bank && visible(e)) vis++;
+  let vis = 0; for (const day of BYDAY) for (const e of day) if (!e.pers && visible(e)) vis++;
   $("vis-count").textContent = vis ? vis.toLocaleString() + " shown" : "";
 }
 $("year").addEventListener("click", ev => {
@@ -1667,7 +1674,7 @@ let startEarly = false;   // the last stamp was moved up to the first day of the
 function startSync() { ST = S.start.d ? startIdx(S.start.d) : null; if (ST === null) { S.start.d = null; S.start.bal = null; S.start.per = null; } }
 function startSet(iso, early) {
   S.start.d = iso; S.start.bal = null; S.start.per = null; startEarly = !!early; startSync();
-  if (ST === null) { for (const k in YF) { YF[k].clear(); YF[k].add(YEAR); } YEARS.forEach(y => YF.sug.add(y)); }   // back to New Year: the lists open on the first year again
+  if (ST === null) { for (const k in YF) { YF[k].clear(); YF[k].add(YEAR); } YEARS.forEach(y => { YF.sug.add(y); YF.sel.add(y); }); }   // back to New Year: the lists open on the first year again
   startYears(); prune(); renderStart(); renderSchedule(); baseChanged(); startShow();
 }
 // the year pills never keep a year that lies wholly before the start

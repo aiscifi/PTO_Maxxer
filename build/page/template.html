@@ -339,11 +339,14 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 /* days in your selection */
 .sel-list { margin-top: 8px; max-height: 480px; overflow-y: auto; display: flex; flex-direction: column; scrollbar-gutter: stable; }
 .sel-list h4 { font-family: var(--f-body); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 8px 0 2px; position: sticky; top: 0; background: var(--surface); padding: 2px 0; z-index: 1; }
-.sel-list button { display: grid; grid-template-columns: 48px 10px minmax(0, 1fr); gap: 8px; align-items: baseline; text-align: left; border: none; background: none; padding: 4px; border-radius: 4px; cursor: pointer; font-size: 13px; }
+.sel-list button { display: grid; grid-template-columns: 10px minmax(0, 1fr); gap: 2px 8px; align-items: baseline; text-align: left; border: none; background: none; padding: 4px; border-radius: 4px; cursor: pointer; font-size: 13px; }
 .sel-list button:hover, .sel-list button.cur { background: var(--bg); }
 .sel-list .dt { font-family: var(--f-data); font-size: 12px; color: var(--muted); }
 .sel-list .sw { width: 9px; height: 9px; border-radius: 50%; }
-.sel-list .leaf { display: block; font-size: 11px; color: var(--muted); }
+.sel-list .l2 { grid-column: 2; display: flex; gap: 8px; align-items: baseline; min-width: 0; }   /* line 2: date, then category (Lief, chat 34) */
+.sel-list .leaf { font-size: 11px; color: var(--muted); }
+#vis-count, #sel-count { margin-left: auto; }   /* the tally sits at the right of the title */
+.node.fixed .nm { cursor: default; } .node.fixed input { opacity: 1; }
 .sel-list .more-btn { display: block; text-align: center; color: var(--focus); font-weight: 600; font-size: 12px; margin-top: 6px; }
 
 /* ---- PTO-106 (Lief, chat 28): no scroll inside a scroll in the left pane ----
@@ -896,6 +899,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 
       <details class="panel" data-g="events" id="p-sel">
         <summary><h2 class="ph"><span class="pht"><span id="h-sel">Days in your selection</span><small id="sel-count"></small></span></h2></summary>
+        <div class="ypills" id="yp-sel" role="group" aria-label="Years listed"></div>
         <div class="sel-list" id="sel-list"></div>
       </details>
       <details class="panel" data-g="events" id="p-notes">

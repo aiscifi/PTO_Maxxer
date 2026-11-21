@@ -126,3 +126,8 @@ range shown in Show on calendar (`META.buckets`). `plS` is the state label shown
 is in is checked; `pl` always shows. Icons: `iconFor` takes tier 1 and 2 as well as the Common section. Break naming still reads
 `important.tsv` (empty) and not the tier: that waits for PTO-139. Page checks used: `visible` entries by day, old page against new,
 by default (must be identical) and with every list checked.
+
+**v0.7.e (chat 34).** `renderTree` starts with the fixed US Holidays row (`.node.fixed`, `#cat-us-hol`, checked and disabled).
+Days in your selection lists visible federal holidays too (`US_HOL` is their category text), is filtered by `YF.sel` (pills in
+`#yp-sel`), and a row is `.sw`, `.tx`, then `.l2` holding `.dt` and `.leaf`. `countRange` prints an upper bound. A federal
+holiday can carry `al` from the `aliases` column of `bank_holidays.tsv`.
