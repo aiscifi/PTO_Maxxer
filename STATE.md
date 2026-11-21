@@ -3,14 +3,14 @@
 The one state file, maintained by Claude at the close of each session. Procedure is in `README.md`;
 style is in `docs/working-agreement.md`. Rows, statuses and the current version are not restated here:
 run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/21/2026 (chat 33: two threads retired, one state file; 0.7 order and scope decided by Lief, nothing built).
+Last updated: 11/21/2026 (close of chat 33: one state file; 0.7 order set; event structure approved; v0.7.a live).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.6.x**, version id `1795224470-dca5`, sha256 `88676a3a...2eb1cba6bfe403659e66d` (checked against
-  `list_files` after the publish, chat 32). The next publish label is **v0.7.a**; Lief, chat 32: past .z a label takes a suffix (v0.6.z.1) (labels carry the backlog version being worked). Labels carry the backlog
+- Live version: **v0.7.a**, version id `1795282768-85ea`, sha256 `52911751...2327bcb006fa` (checked against
+  `list_files` after the publish, chat 33). The next publish label is **v0.7.b**; Lief, chat 32: past .z a label takes a suffix (v0.6.z.1) (labels carry the backlog version being worked). Labels carry the backlog
   version being worked (Lief, chat 28); v0.4.y and v0.5.a are the same page.
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
@@ -18,41 +18,48 @@ Last updated: 11/21/2026 (chat 33: two threads retired, one state file; 0.7 orde
 
 ## 0.7: event data and event cleanup (current)
 
-Order and scope decided by Lief in chat 33 (11/21/2026); the Order column holds it. Nothing is built yet
-and nothing from the data work has entered `build/`: the page still ships the calendarr list as it was
-(8,726 of 10,015 rows, 4,484 distinct names, no source cited). Reference: `docs/data-sources/`.
+Order and scope decided by Lief in chat 33 (11/21/2026); the Order column holds it. Reference: `docs/data-sources/`.
+Live is **v0.7.a**: Yom Kippur on the day in both years, Susan B. Anthony Day restored for 2027, Wellcat's 76
+days removed (9,867 event rows, was 10,015). Everything else in the page data is as it was.
 
-1. **PTO-155, event fields.** One workbook for Lief: a 200-event sample across all categories, one event per
-   line, one column per field (`docs/data-sources/schema-proposal.md`, plus PTO-139's attribute), with
-   Decision and Comment columns for him; and a second sheet with all 166 category paths and one sample
-   event each (PTO-017, PTO-018). He returns the file; Claude reads it for patterns, iterates, then updates
-   every event table. Also under this row: Yom Kippur 2027 to Oct 11, Hanukkah's span, `DROP_TAIL` to a table.
-2. **PTO-017 with PTO-018,** on the category sheet, applied in the same roll-out.
-3. **PTO-139,** built once the fields land; `EXTRA_DEF` and `PKGS` move to tables with it. Open from
-   chat 29, reviewed on the sample: whether an Important day names a break only while its category is
+**Next: build the event structure (PTO-155). Approved by Lief, not started.** The cause it fixes: a row is a
+day, a name and a category path, the place sits in the path, and nothing identifies an event, so one event in
+N states is N rows and one event in two categories is two. Four tables, all in `decisions/PTO-155.md`:
+Events (permanent id, name, aliases, one home category, type, scope), Place tags (many per event, with a
+day-off marker), Dates (event, year, date, optional place), Curation (Lief's decisions as rows, applied after
+the sources are read, so a re-import cannot undo a review). First curation rows are his decisions on State &
+provincial and State & local, listed in that file. Propose the table layouts and the page-data shape before
+building; the page must behave the same apart from those decisions.
+
+Then, in order:
+1. **Category reviews** (PTO-017, PTO-018): Claude pre-screens a category (same name in several paths,
+   near-duplicate names on a day, a missing year, national and state overlap, eve-dated Jewish holidays),
+   Lief reads it, decisions become curation rows. Order: Abroad, Religious, Common, US observances, Sports,
+   Months, UN, Awareness, then Fun & novelty by rule. State & provincial and State & local are done.
+2. **PTO-157,** legal holidays and statehood days for every state and DC, from the statutes; Patriots' Day check.
+3. **PTO-139,** the Company / Important / Event attribute on the Events table; `EXTRA_DEF` and `PKGS` move to
+   tables with it. Open from chat 29: whether an Important day names a break only while its category is
    shown; the default Important set. `important.tsv` and `META.important` are in place and empty.
-4. **PTO-156,** attribution list by source in Sources and Notes, with a small UX review.
-5. **PTO-006,** then 6. **PTO-090** (sixteen holidays, five with no icon; `BANK_ICON` to `icons.tsv`):
-   Lief reviews both after the tables and categories are cleaned.
-7. **PTO-122, last:** origin search over the whole list, unknown-origin days, the claimed-rights screen
-   beyond Wellcat (National Day Calendar, National Today, National Day Archives; nationaldaycalendar.com
-   refuses fetches, so Lief pasting its page is the way in), full license review. Until it runs, every
-   event now in the tables is assumed used. Model for the search: a 50-name Haiku trial against
-   `origin-test/results.tsv` first; about 90 batches of 50 for the whole list.
+4. **PTO-159,** evaluate asking the user's state so state day-off holidays reach Employer Holidays or PTO Maxxer.
+5. **PTO-156,** attribution list by source in Sources and Notes, with a small UX review.
+6. **PTO-006** (now also: group by month or place; one search result per event), then **PTO-090** (sixteen
+   holidays, five with no icon; `BANK_ICON` to `icons.tsv`): Lief reviews both after the cleanup.
+7. **PTO-122, last:** origin search over the whole list, unknown-origin days, the claimed-rights screen beyond
+   Wellcat, full license review. Lief, chat 33: provenance is 'likely a non-issue - or a very, very thin
+   issue'; function first. Until it runs, every event in the tables is assumed used.
 
-**Decided in chat 33.** Phase 1 closed. Wellcat's 76 days are excluded (`origin-test/wellcat-screen.tsv`;
-not yet removed from the tables). Data file license CC BY-SA 4.0; non-commercial sources are link targets
-only. No chat search for pinned data items. PTO-123 moved to 2.0 as "Non-US countries"; PTO-019 to 0.8.
+**Decided in chat 33.** Phase 1 closed. Data file license CC BY-SA 4.0; non-commercial sources are link
+targets only. No chat search for pinned data items. PTO-123 moved to 2.0 as "Non-US countries"; PTO-019 to
+0.8; PTO-158 (state election days) new at 2.0. The 200-event sample workbook is retired; `tools/sample_workbook.py`
+is kept for its category sheet. Hanukkah stays one 'begins' entry until the Dates table gives it a span.
+`DROP_TAIL` moves to a table with PTO-155.
 
 **Rules that carry over.** Names and dates only are taken from any source; no descriptions are copied.
 Aggregators are finding aids and link targets, never the attesting source. Unattended fetching (Lief,
 chat 25): fetch only URLs returned by a search, linked from a fetched page, or pasted by Lief; if a
 fetch is denied, prompts or times out, record the entry as unread and carry on.
 
-**Waiting on Lief:** the PTO-155 workbook, `pto-event-review.xlsx`, sent to him in chat 33 (11/21/2026) for
-review; he uploads it back with the gold columns filled. `python3 tools/sample_workbook.py` rebuilds the same
-file (seeded). Lief, chat 33: provenance is not a concern for now, function first; the sample's origin columns
-are filled only where chat 25 already searched.
+**Waiting on Lief:** nothing. The structure build opens the next chat.
 
 ## Earlier versions and page notes
 
