@@ -89,7 +89,11 @@ def curate(B, year_doy, path='curation.tsv'):
         for e in sel:
             if act == 'move': e.cat = to
             elif act == 'rescope': e.scope = to
-            elif act == 'rename': old = e.name; e.name = to; e.alias(old); e.al = [a for a in e.al if a.lower() != to.lower()]
+            elif act == 'rename':                             # the old name stays as an alias unless value says alias=no
+                old = e.name; e.name = to
+                if val.get('alias') != 'no': e.alias(old)
+                e.al = [a for a in e.al if a.lower() != to.lower()]
+            elif act == 'undate': e.dates.pop(year_doy(to))   # to: YYYY-MM-DD, one date the event no longer keeps
             elif act == 'drop': del B[e.id]
             elif act == 'tag': e.places[to] = [val.get('day_off', ''), val.get('city', '')]
             elif act == 'date':                               # to: YYYY-MM-DD, the event's own date that year

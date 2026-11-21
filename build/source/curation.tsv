@@ -2,7 +2,7 @@
 # so a re-import cannot undo a review. Add rows at the end; a reversal is a new row or a removed one, with its reason in decisions/.
 # action: merge (event joins the event in `to`; its name becomes an alias, its places and dates carry over), move (to: category path),
 #   rescope (to: general, national, state, abroad), rename (to: new name), drop, tag (to: place code; value: day_off=yes|optional, city=),
-#   date (to: YYYY-MM-DD, the event's own date that year).
+#   date (to: YYYY-MM-DD, the event's own date that year), undate (to: YYYY-MM-DD, a date the event no longer keeps). rename value alias=no: the old name is not kept.
 # event: an id from events.tsv, or cat:<category> for every event the sources read into that category. name: for reading; the build checks it.
 n	action	event	name	to	value	decided	note
 1	move	cat:region/US		usobs/State & local		Lief, chat 33	State & provincial keeps no subcategories; US events go to State & local with state tags
@@ -41,9 +41,9 @@ n	action	event	name	to	value	decided	note
 34	merge	E04091	Town Meeting Day	E04600		Lief, chat 33	listed twice
 35	merge	E04584	Statehood Day in Arizona	E04498		Lief, chat 33	listed twice
 36	merge	E04059	Boxing Day	E04065		Lief, chat 34	South Carolina: one entry with Texas
-37	move	E04067	Election Day	usobs/State election days		Lief, chat 33	state election days get their own category
-38	move	E04073	General Election Day	usobs/State election days		Lief, chat 33	state election days get their own category
-39	move	E04085	Primary Election Day	usobs/State election days		Lief, chat 33	state election days get their own category
+37	move	E04067	Election Day	usobs/Civic & government		Lief, chat 34	state election days: no subcategory of their own; Civic & government (was a leaf of its own at v0.7.b)
+38	move	E04073	General Election Day	usobs/Civic & government		Lief, chat 34	state election days: no subcategory of their own; Civic & government (was a leaf of its own at v0.7.b)
+39	move	E04085	Primary Election Day	usobs/Civic & government		Lief, chat 34	state election days: no subcategory of their own; Civic & government (was a leaf of its own at v0.7.b)
 40	drop	E04063	Confederate Memorial Day			Lief, chat 34	rule: no celebration rooted in slavery or the Confederacy
 41	drop	E04513	Confederate Memorial Day			Lief, chat 34	rule: no celebration rooted in slavery or the Confederacy
 42	drop	E04075	Jefferson Davis' birthday			Lief, chat 34	rule: no celebration rooted in slavery or the Confederacy
@@ -67,3 +67,6 @@ n	action	event	name	to	value	decided	note
 60	tag	E04589	Texas Independence Day	US-TX		Lief, chat 33	
 61	tag	E04598	V.I. Emancipation Day	US-VI		Lief, chat 33	
 62	rename	E04564	Native American Day (CA and NV)	Native American Day		Lief, chat 34	the states are tags now
+63	undate	E04088	State Holiday	2027-04-26		Lief, chat 34	Georgia's 04/26 State Holiday is the renamed Confederate Memorial Day; rule: no celebration rooted in slavery or the Confederacy. The day after Thanksgiving stays
+64	undate	E04088	State Holiday	2028-04-24		Lief, chat 34	as row 63
+65	rename	E04570	Paczki Day (Shrove Tuesday, Fat Tuesday)	Fat Tuesday (Shrove Tuesday, Paczki Day)	alias=no	Lief, chat 34	almost nobody in the US knows it as Paczki Day or Shrove Tuesday
