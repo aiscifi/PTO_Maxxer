@@ -131,3 +131,11 @@ by default (must be identical) and with every list checked.
 Days in your selection lists visible federal holidays too (`US_HOL` is their category text), is filtered by `YF.sel` (pills in
 `#yp-sel`), and a row is `.sw`, `.tx`, then `.l2` holding `.dt` and `.leaf`. `countRange` prints an upper bound. A federal
 holiday can carry `al` from the `aliases` column of `bank_holidays.tsv`.
+
+**v0.7.g (chat 35, PTO-163, PTO-164).** Tiers are 0 to 4 (`docs/data-tables.md`); `iconFor` takes tiers 1 to 3. The US Holidays row is
+an ordinary checkbox (`#cat-us-hol`, state `US_ON`, in memory like `SEL`, not saved with a plan). `bankShown(id)`: one of the eleven
+federal holidays (`FED11`) on its own date always; an observed alternate or a non-federal employer day (dat, ce, nye) only while on
+in Employer Holidays. `visible` for a holiday is `US_ON && bankShown`; Day details and search read `bankShown`. Shading, `bankAt`, break
+names and PTO Maxxer still read `S.bank` only. Page checks used: visible entries by day, old page against new (every difference
+traced to a curation row or to a federal holiday's own date); Memorial Day switched off stays labeled and is a workday; the row
+unchecked leaves 0 holiday entries and the shading in place.
