@@ -114,8 +114,11 @@ const S = {
   pin: { mode: "granted", cad: "semi", pay: null },
   // PTO-020, PTO-132: where the plan starts. d is null (New Year: the whole first year) or a date as yyyy-mm-dd; bal is the balance on that date, null while not entered.
   start: { d: null, bal: null, per: null },   // per: the days still to come in the start period, null while not entered
+  // PTO-021, PTO-022: how Auto-plan chooses. k is the strategy (bal, long, week, ext); spread and summer are the two timing preferences; n is the PTO days to plan in each year, null for all that are left.
+  auto: { k: "bal", spread: true, summer: false, n: null },
 };
 const PTO = new Set(), OPEN = new Set();
+const AUTO = new Set();   // PTO-022: the PTO days Auto-plan placed and nobody has changed since; always a subset of PTO
 // PTO-132: pre-existing PTO, days already approved. They are days off and draw on the balance, but they are not part of
 // the request: no click changes them, the PTO Requests Reset leaves them, and the HR text never lists them.
 const PRE = new Set(), PRENAME = new Map();   // PRENAME: a run's own title, keyed by its first day; none means "Pre-existing PTO"
@@ -1060,7 +1063,7 @@ function sugCard(G, B, lv) {
   // The three lines are made once and only their text changes: replacing them while a press is in
   // progress (a bar's blur repaints the card) would take the click's target away and lose the click.
   const line = cls => { const e = document.createElement("span"); e.className = cls; mid.appendChild(e); return e; };
-  const tTotal = line("ratio"), tWhen = line("when"), tCost = line("cost"), tPre = line("pnote2");   // PTO-148: a card that counts pre-approved days says so
+  const tTotal = line("ratio"), tWhen = line("when"), tCost = line("cost"), tPre = line("pnote2"), tAuto = line("tag auto");   // PTO-022: a break Auto-plan placed says so   // PTO-148: a card that counts pre-approved days says so
   const pips = [];
   const group = side => { const g = document.createElement("span"); g.className = "pips";
     for (const n of side === "L" ? [3, 2, 1] : [1, 2, 3]) {
@@ -1080,7 +1083,8 @@ function sugCard(G, B, lv) {
     tTotal.textContent = `${plural(b.total, "day")} off`; tWhen.textContent = `${noYear(b.start)} – ${noYear(b.end)}`; tCost.textContent = plural(b.days.length, "PTO day") + (b.days.length ? " \u00b7 " + mult(b.total, b.days.length) : "");
     { let nP = 0; for (let k = b.start; k <= b.end; k++) if (PRE.has(k)) nP++; tPre.textContent = nP ? `includes ${plural(nP, "pre-approved day")}` : ""; }
     mid.setAttribute("aria-pressed", on);
-    mid.title = c.over ? (on ? `${plural(-c.left, "PTO day")} over your ${c.sy} balance` : `Uses ${plural(c.need, "PTO day")}; ${plural(Math.max(0, c.left), "day")} left in ${c.sy}`)
+    tAuto.textContent = on && b.key === shown.key && autoBreak(shown.days) ? "Auto" : "";
+    mid.title = tAuto.textContent ? "Placed by Auto-plan. Click to give this break back" : c.over ? (on ? `${plural(-c.left, "PTO day")} over your ${c.sy} balance` : `Uses ${plural(c.need, "PTO day")}; ${plural(Math.max(0, c.left), "day")} left in ${c.sy}`)
                        : (on ? "Give this break back" : "Take this break");
     for (const { p, side, n } of pips) {
       const at = side === "L" ? base[0] : base[1], x = breakAt(lad, ...withSide(side, n)), cx = cost(x), t = breakAt(lad, ...aim(side, n));
@@ -1121,6 +1125,125 @@ function sugCard(G, B, lv) {
   });
   card.append(gL, mid, gR); paint();
   return card;
+}
+
+// ---------- Auto-plan (PTO-022) and its strategies (PTO-021) ----------
+// Auto-plan takes card positions, as a tap would: it chooses at most one position from each card listed so that the
+// days off add up to the most the balance buys, inside the strategy's band of break lengths. The cards and the ENGINE
+// block are unchanged. Lief, chat 32: it keeps hand-placed and pre-approved days and plans around them; a rerun
+// replaces only what the last run placed; on Accrued it places nothing ahead of accrual; the timing preferences are
+// soft (they move the score, they forbid nothing); "long weekends" has no rule of its own beyond its band.
+// >>> AUTOPLAN
+// The choice itself, with no page in it (tools/tests/autoplan.js runs it alone). cands: { a, b, v, y0, c0, y1, c1 } --
+// first and last day off, score, the year of the first PTO day and the days it costs there, and the same for a second
+// year when the PTO days cross into one (else y1 = y0, c1 = 0). budget: year -> days. o.gap, o.gapW: two picks whose
+// days off stand closer than gap days lose up to gapW of score. o.ok(c, before): may c be taken when `before` days
+// are already picked in its first year (the accrual rule); absent, always. Two picks keep two workdays between them,
+// so they stay two breaks and strand nothing. Dynamic programme in date order: the state is the last pick and the
+// days used in the year its PTO ends in. Returns the picks in date order.
+function autoSolve(cands, budget, o) {
+  const C = cands.slice().sort((p, q) => p.a - q.a || p.b - q.b), T = C.map(() => new Map());
+  const pen = d => o.gapW && d < o.gap ? o.gapW * (1 - d / o.gap) : 0;
+  let best = null;
+  C.forEach((c, i) => {
+    const put = (before, score, from) => {
+      if (before + c.c0 > (budget[c.y0] || 0) || (c.c1 && c.c1 > (budget[c.y1] || 0))) return;
+      if (o.ok && !o.ok(c, before)) return;
+      const u = c.c1 ? c.c1 : before + c.c0, had = T[i].get(u);
+      if (!had || score > had.s + 1e-9) T[i].set(u, { s: score, from });
+    };
+    put(0, c.v, null);
+    for (let j = 0; j < i; j++) { const p = C[j]; if (c.a < p.b + 3) continue;
+      const lastY = p.c1 ? p.y1 : p.y0;
+      for (const [u, st] of T[j]) put(c.y0 === lastY ? u : 0, st.s + c.v - pen(c.a - p.b - 1), [j, u]); }
+    for (const [u, st] of T[i]) if (!best || st.s > best.s + 1e-9) best = { s: st.s, i, u };
+  });
+  const out = []; for (let at = best && [best.i, best.u]; at; at = T[at[0]].get(at[1]).from) out.unshift(C[at[0]]);
+  return out;
+}
+// <<< AUTOPLAN
+const AUTO_K = [["bal", "Balanced", "Any length: the most days off for your PTO"], ["long", "Long weekends", ""], ["week", "Weeks", ""], ["ext", "Extended", ""]];
+const autoBand = k => k === "bal" ? [1, 0] : META.auto.bands[k];
+const persDaySet = () => new Set(PERS.flatMap(p => p.ev.map(([i]) => i)));
+// A day stays Auto-plan's while it is PTO and its break is all Auto-plan's. Change a break by hand and it becomes
+// yours: the next run plans around it. A reminder's own PTO day is nobody's, since Auto-plan builds on it and never places it.
+function autoSync() {
+  for (const i of [...AUTO]) if (!PTO.has(i)) AUTO.delete(i);
+  if (!AUTO.size) return;
+  const own = persDaySet();
+  for (const x of segments()) if (x.p.some(k => AUTO.has(k)) && !x.p.every(k => AUTO.has(k) || own.has(k))) x.p.forEach(k => AUTO.delete(k));
+}
+const autoBreak = days => days.some(k => AUTO.has(k));
+function autoDrop() {
+  for (const i of AUTO) PTO.delete(i); AUTO.clear();
+  for (const [g, key] of [...SUGPICK]) if (!key.split(",").every(k => PTO.has(+k))) SUGPICK.delete(g);
+}
+// On Accrued: what each day has in hand and has used before Auto-plan adds anything, and for each day the least
+// room any later hand-placed day of its year has. A pick must leave every day it takes, and every such later day, at zero or above.
+function autoRoom() {
+  if (S.pin.mode !== "accrued") return null;
+  const ys = startYear(), room = new Map(), after = new Map();
+  for (const y of liveYears()) {
+    const from = y === ys, days = new Set(payDays(y)), n = from ? startPays() : days.size, g = from ? startPer() : balIn(y, "grant"), c = from ? startBal() : balIn(y, "carry");
+    const a = from ? ST : dayIndex(y, 0, 1), b = dayIndex(y + 1, 0, 1); let k = 0, u = 0;
+    for (let i = a; i < b; i++) { if (days.has(i) && !(from && i === ST)) k++; if (PTO.has(i) || PRE.has(i)) u++;
+      room.set(i, c + (n ? g * k / n : 0) - u); }
+    let m = Infinity; for (let i = b - 1; i >= a; i--) { after.set(i, m); if (PTO.has(i) && R0(room.get(i)) >= 0) m = Math.min(m, room.get(i)); }
+  }
+  return (c, before) => { const seen = {};
+    for (const d of c.days) { const y = yearOf(d), n = seen[y] = (seen[y] ?? (y === c.y0 ? before : 0)) + 1;
+      if (R0(room.get(d) - n) < 0) return false; }
+    for (const y in seen) { const last = c.days.filter(d => yearOf(d) === +y).pop(); if (R0(after.get(last) - seen[y]) < 0) return false; }
+    return true; };
+}
+let autoSay = "";
+function autoPlan() {
+  autoDrop(); preBuild(); computeSugs();
+  const A = S.auto, M = META.auto, B = balance(), live = liveYears(), [lo, hi] = autoBand(A.k), budget = {};
+  for (const y of YEARS) budget[y] = live.includes(y) && YF.sug.has(y) ? Math.max(0, Math.min(B[y].left, A.n ?? Infinity)) : 0;
+  const own = persDaySet(), hand = [...PTO].filter(k => !own.has(k)), fixed = segments().filter(x => x.p.some(k => !own.has(k)));
+  const cands = [];
+  for (const G of SUGS) {
+    const lad = G.lad; if (SUGPICK.has(G.key) || !YF.sug.has(yearOf(breakAt(lad, ...lad.rest).days[0]))) continue;
+    for (let l = 0; l <= lad.L.length; l++) for (let r = 0; r <= lad.R.length; r++) {
+      const b = breakAt(lad, l, r), days = b.days.filter(k => !PTO.has(k));
+      if (!days.length || b.total < lo || (hi && b.total > hi)) continue;
+      if (hand.some(k => k >= b.start - 2 && k <= b.end + 2)) continue;          // it would join a break of yours, or leave one workday beside it
+      const y0 = yearOf(days[0]), y1 = yearOf(days[days.length - 1]), c0 = days.filter(k => yearOf(k) === y0).length;
+      let v = b.total; const mid = dateOf((b.start + b.end) >> 1).getMonth() + 1;
+      if (A.summer && M.summer.includes(mid)) v *= M.summerPct / 100;
+      if (A.spread) for (const x of fixed) { const d = x.b < b.start ? b.start - x.b - 1 : x.a - b.end - 1; if (d < M.gap) v -= M.gapW * (1 - Math.max(0, d) / M.gap); }
+      for (let k = b.start; k <= b.end; k++) if (own.has(k)) { v += 0.01; break; }   // a tie goes to the break that holds a reminder
+      cands.push({ a: b.start, b: b.end, v, y0, c0, y1, c1: days.length - c0, days, g: G.key, key: b.key, total: b.total });
+    }
+  }
+  const picks = autoSolve(cands, budget, { gap: M.gap, gapW: A.spread ? M.gapW : 0, ok: autoRoom() });
+  for (const c of picks) { c.days.forEach(k => { PTO.add(k); AUTO.add(k); }); SUGPICK.set(c.g, c.key); }
+  const nP = picks.reduce((s, c) => s + c.days.length, 0), nO = picks.reduce((s, c) => s + c.total, 0), name = AUTO_K.find(x => x[0] === A.k)[1];
+  const left = YEARS.filter(y => budget[y] > 0).map(y => [y, budget[y] - picks.reduce((s, c) => s + c.days.filter(k => yearOf(k) === y).length, 0)]).filter(e => e[1] > 0);
+  autoSay = picks.length
+    ? `${name}: ${plural(picks.length, "break")}, ${plural(nO, "day")} off for ${plural(nP, "PTO day")}.` + (left.length ? ` Not placed: ${left.map(([y, n]) => `${n} in ${y}`).join(", ")}.` : "")
+    : YEARS.some(y => budget[y] > 0) ? `${name}: no break of that length fits the days you have.` : "No PTO days are left to plan in the years shown.";
+  selDay = null; curBreak = null; candDays = new Set(); ptoChanged();
+  if (picks.length) CELLS.get(picks[0].days[0])?.scrollIntoView({ block: "center", behavior: "smooth" });
+}
+function buildAuto() {
+  const st = $("au-strat"), tm = $("au-time"), n = $("au-n");
+  for (const [k, label] of AUTO_K) { const b = document.createElement("button"); b.type = "button"; b.dataset.k = k; b.textContent = label;
+    const [lo, hi] = autoBand(k); b.title = k === "bal" ? "Breaks of any length: the most days off for your PTO" : hi ? `Breaks of ${lo} to ${hi} days off` : `Breaks of ${lo} days off or more`;
+    b.addEventListener("click", () => { S.auto.k = k; renderAuto(); scnKeep(); }); st.appendChild(b); }
+  for (const [k, label, tip] of [["spread", "Spread out", `Prefers breaks at least ${META.auto.gap} days apart. A preference, not a limit`], ["summer", "Favor summer", "Prefers breaks in June, July and August. A preference, not a limit"]]) {
+    const b = document.createElement("button"); b.type = "button"; b.dataset.k = k; b.textContent = label; b.title = tip;
+    b.addEventListener("click", () => { S.auto[k] = !S.auto[k]; renderAuto(); scnKeep(); }); tm.appendChild(b); }
+  n.addEventListener("input", () => { const d = n.value.replace(/\D/g, "").slice(0, 3); n.value = d; S.auto.n = d === "" ? null : +d; scnKeep(); });
+  $("au-go").addEventListener("click", autoPlan);
+  $("au-undo").addEventListener("click", () => { autoDrop(); autoSay = "Auto-plan's days were removed."; ptoChanged(); });
+}
+function renderAuto() {
+  for (const b of $("au-strat").children) b.setAttribute("aria-pressed", b.dataset.k === S.auto.k);
+  for (const b of $("au-time").children) b.setAttribute("aria-pressed", !!S.auto[b.dataset.k]);
+  const n = $("au-n"), v = S.auto.n === null ? "" : String(S.auto.n); if (n.value !== v) n.value = v;
+  $("au-undo").hidden = !AUTO.size; $("au-msg").textContent = autoSay; autoSay = "";
 }
 
 // ---------- PTO segments + request ----------
@@ -1226,7 +1349,8 @@ function renderBlocks() {
     del.type = "button"; del.className = "bx"; del.textContent = "\u00d7";
     del.title = "Remove this break"; del.setAttribute("aria-label", `Remove ${brkTitle(x)}, ${plural(x.p.length, "PTO day")}`);
     del.addEventListener("click", () => { x.p.forEach(k => PTO.delete(k)); BRKNAME.delete(x.a); if (curBreak === x.a) curBreak = null; ptoChanged(); });
-    head.append(t, del);
+    if (autoBreak(x.p)) { const g = document.createElement("span"); g.className = "tag auto"; g.textContent = "Auto"; g.title = "Placed by Auto-plan. Change it and it becomes yours"; head.append(t, g, del); }
+    else head.append(t, del);
     const go = document.createElement("button"); go.type = "button"; go.className = "bgo";
     // Lief, chat 10: cost first, then what it buys, then the span. "1 PTO day" beside "2 days off"
     // read as a contradiction until the arrow made the two causal.
@@ -1573,7 +1697,7 @@ $("pre-form").addEventListener("submit", ev => {
 for (const k of ["pre-a", "pre-b"]) { maskOn($(k)); $(k).addEventListener("input", () => { if ($("pre-err").textContent) preErr(""); }); }
 
 // ---------- wiring ----------
-function ptoChanged() { preBuild(); computeSugs(); refreshYear(); renderDetail(); renderSugs(); renderPre(); renderBlocks(); renderMeter(); renderPersonal(); renderInputs(); }
+function ptoChanged() { preBuild(); autoSync(); renderAuto(); computeSugs(); refreshYear(); renderDetail(); renderSugs(); renderPre(); renderBlocks(); renderMeter(); renderPersonal(); renderInputs(); }
 function baseChanged() { ptoChanged(); }   // computeSugs now runs inside ptoChanged: personal anchors depend on the PTO set
 function filtersChanged() { selLimit = SEL_PAGE; refreshYear(); renderDetail(); renderSelList(); }
 
@@ -1606,7 +1730,8 @@ function snapshot() {
     pto: [...PTO].sort((a, b) => a - b),
     pers: PERS.map(p => ({ id: p.id, m: p.m, d: p.d, name: p.name, named: !!p.named, mode: p.mode })),
     brk: [...BRKNAME].map(([k, r]) => [k, { name: r.name, days: (r.days || []).slice(), user: !!r.user, pers: !!r.pers }]),
-    pick: [...SUGPICK] };
+    pick: [...SUGPICK],
+    auto: { k: S.auto.k, spread: S.auto.spread, summer: S.auto.summer, n: S.auto.n }, autod: [...AUTO].sort((a, b) => a - b) };
 }
 // Draw a stored scenario, or the defaults when it holds nothing. Everything read from storage is
 // checked on the way in: a damaged entry costs that entry, never the page.
@@ -1636,6 +1761,8 @@ function applyScenario(d) {
   PRE.clear(); for (const i of arr(d.pre)) if (Number.isInteger(i) && inRange(i)) PRE.add(i);
   PRENAME.clear(); for (const e of arr(d.prename)) if (Array.isArray(e) && Number.isInteger(e[0]) && typeof e[1] === "string") PRENAME.set(e[0], e[1].slice(0, 40));
   PTO.clear(); for (const i of arr(d.pto)) if (Number.isInteger(i) && inRange(i) && !PRE.has(i)) PTO.add(i);
+  AUTO.clear(); for (const i of arr(d.autod)) if (PTO.has(i)) AUTO.add(i);
+  { const a = obj(d.auto); S.auto = { k: AUTO_K.some(x => x[0] === a.k) ? a.k : "bal", spread: a.spread !== false, summer: a.summer === true, n: Number.isInteger(a.n) && a.n >= 0 && a.n <= 366 ? a.n : null }; }
   for (const r of arr(d.pers)) {
     if (!r || !persValid(mmdd(r.m, r.d)) || PERS.some(p => p.m === r.m && p.d === r.d)) continue;
     const p = { id: +r.id || ++persSeq, m: r.m, d: r.d, name: String(r.name || $("pers-form").dataset.default), named: !!r.named,
@@ -1768,7 +1895,7 @@ document.addEventListener("click", disarmMand);
 $("mand-add").addEventListener("click", () => { if (S.mand.list.length < 12) { S.mand.list.push({ name: "Break", a: "", b: "" }); S.mand.k ||= "custom"; mandFocus = true; schedChanged(); } });
 $("sdef").addEventListener("click", schedDefault);
 $("swapwk").addEventListener("click", () => { if (S.week2) { [S.weekOff, S.week2] = [S.week2, S.weekOff]; schedChanged(); } });
-prune(); buildYear(); buildPkg(); buildInputs(); buildYearPills(); renderStart(); renderSchedule(); renderPersonal(); renderTree(); computeSugs(); ptoChanged(); renderSelList();
+prune(); buildYear(); buildPkg(); buildInputs(); buildYearPills(); buildAuto(); renderStart(); renderSchedule(); renderPersonal(); renderTree(); computeSugs(); ptoChanged(); renderSelList();
 scnInit();
 
 // ---------- PTO-145: state report ----------
