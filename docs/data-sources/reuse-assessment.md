@@ -1,7 +1,7 @@
 # Reuse assessment - can the page use this data? (PTO-122)
 
 Written at the close of chat 24, 11/13/2026; revised at the close of chat 25, 11/21/2026, after the origin
-test. It rests on `site-registry.tsv` (351 rows, 319 read) and `origin-test/` (150 names). It records what sources say about reuse and what follows for a free, public,
+test, and at the open of chat 33, 11/21/2026, when the data thread was merged into the one thread. It rests on `site-registry.tsv` (351 rows, 319 read) and `origin-test/` (150 names). It records what sources say about reuse and what follows for a free, public,
 non-commercial page. It is not legal advice, and Claude is not a lawyer.
 
 ## Short answer
@@ -94,13 +94,16 @@ quality: some appear invented or garbled by aggregators, and nothing attests the
 
 ## Open questions for Lief
 
-1. Does a donation button make the page commercial for the group D sources? Their terms do not say.
+The list of record for what waits on Lief is the root `STATE.md` ("Waiting on Lief", six items). The
+five below are the reasoning behind its items 3, 4 and 6; the number in brackets is the STATE.md item.
+
+1. [6] Does a donation button make the page commercial for the group D sources? Their terms do not say.
    The cautious course is to use D sources only as link targets for facts attested elsewhere, or to ask
    Canada and South Africa, who both give a contact for permission.
-2. License for the data file. CC BY-SA 4.0 appears to be the simplest fit, since it accepts the
+2. [6] License for the data file. CC BY-SA 4.0 appears to be the simplest fit, since it accepts the
    CC BY-SA 3.0 material already shipped; ODbL data (OpenHolidays) would then be kept out or kept in a
    separate file. The code stays MIT.
-3. Permission requests worth sending: Wellcat for its days; the UN if a UN-days list is wanted as a list.
-4. Claimed-rights days in general: exclude, or ask. The list is Wellcat's 76 plus whatever a full origin
+3. [4] Permission requests worth sending: Wellcat for its days; the UN if a UN-days list is wanted as a list.
+4. [4] Claimed-rights days in general: exclude, or ask. The list is Wellcat's 76 plus whatever a full origin
    run and the three registries' founded-day lists turn up.
-5. Unknown-origin days: ship flagged as unattested, hold, or drop those that look invented.
+5. [3] Unknown-origin days: ship flagged as unattested, hold, or drop those that look invented.

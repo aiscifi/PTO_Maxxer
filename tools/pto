@@ -400,7 +400,7 @@ def cmd_orient(a):
     print("recent commits:")
     for l in git("log", "-8", "--date=short", "--pretty=   %ad %s", check=False).splitlines():
         print(l)
-    print("then read: your thread's state file (README.md, Two threads); decisions/<ID>.md only for the row under discussion")
+    print("then read: STATE.md and docs/working-agreement.md; decisions/<ID>.md only for the row under discussion")
 
 
 # ---------------------------------------------------------------- xlsx

@@ -17,8 +17,8 @@ no fact about the project should exist only in a chat.
 | `publishes.tsv` | one line per publish: label, commit, artifact version id, date. Replaces git tags | `tools/pto tag` only |
 | `LICENSE` | MIT | - |
 | `mockups/` | standalone design mockups for review; never part of the page or the build | edit |
-| `STATE.md` | main thread, one page: live artifact ids, open gaps, next steps | edit, at session close |
-| `docs/data-sources/EVENT-DATA-STATE.md` | data thread, one page: phase status, next steps | edit, at session close |
+| `STATE.md` | the one state file: live artifact ids, where the current version stands, what waits on Lief, open gaps | edit, at session close |
+| `docs/data-sources/` | reference for the 0.7 event data (PTO-122, PTO-123): site registry, reuse assessment, origin test | edit |
 | `docs/patterns.md` | the controls the page already uses; checked before drawing anything new (PTO-108) | edit, when the page changes under it |
 | `docs/working-agreement.md` | Lief's standing rules and the working style. Short; read it once per session | edit |
 | `out/pto-planner-backlog.xlsx` | Lief's readable view. Generated, not tracked, never edited | `tools/pto report` |
@@ -80,33 +80,25 @@ not a git tag. The tags up to `v0.4.g` still exist on Lief's disk and are all in
 prompts, and writes its last result to `out\mirror.log` on that disk. A session never touches the mirror.
 Set up once by double-clicking `tools\mirror\mirror.cmd`; `mirror.cmd remove` deletes the task.
 
-## Two threads
+## One thread (since chat 33, 11/21/2026)
 
-Two chat streams work in this repository at the same time, each from its own clone.
+One chat stream works in this repository, with one `README.md` and one `STATE.md`. The parallel data
+thread and its own state file (chats 20 to 25) are retired; what it produced is in `docs/data-sources/`
+and `decisions/PTO-122.md`.
 
-| | main thread | data thread |
-|---|---|---|
-| work | the page, v0.4 onward | 0.7 event data (PTO-122, PTO-123) |
-| state file | `STATE.md` | `docs/data-sources/EVENT-DATA-STATE.md` |
-| owns | `build/`, `tools/`, `mockups/`, `publishes.tsv`, `README.md`, `docs/` outside `data-sources/`, every `decisions/` file not listed at right | `docs/data-sources/`, `decisions/PTO-122.md`, `decisions/PTO-123.md` |
-| shared | `backlog.tsv`, through `tools/pto` only | the same |
-
-- **A thread edits only what it owns**, and reads anything.
 - **Pull before every commit, push right after:** `git pull --rebase origin main`, commit, `git push origin main`.
   If a push is refused, pull with rebase and push again; never force.
-- **A new row is one step:** pull, `pto new`, commit, push, so two threads cannot mint the same ID.
-- **Only the main thread builds and publishes.** Nothing from the data thread enters `build/` until the
-  0.7 ingest, which is a main-thread session working from the checklist in the data thread's state file.
+- **A new row is one step:** pull, `pto new`, commit, push.
 
 ## Session procedure
 
-**Open.** The first message of a chat carries "Attach aiscifi/PTO_Maxxer with push access" and names the
-thread; `add_repo` has been refused without that line.
+**Open.** The first message of a chat carries "Attach aiscifi/PTO_Maxxer with push access";
+`add_repo` has been refused without that line.
 1. `add_repo` owner `aiscifi`, repo `PTO_Maxxer`, access `push`.
 2. `git clone https://github.com/aiscifi/pto_maxxer /home/claude/pto_maxxer` (full history, not shallow;
    `pto report` reads all of it), then `register_repo_root`.
 3. `python3 tools/pto install`, and set `user.name Lief`, `user.email lief@pto-maxxer.invalid`.
-4. `python3 tools/pto orient`, then your thread's state file and `docs/working-agreement.md`.
+4. `python3 tools/pto orient`, then `STATE.md` and `docs/working-agreement.md`.
    Read a `decisions/` file only for the row under discussion.
 5. **Before drawing or restyling anything on the page, read `docs/patterns.md`.** A new control, label,
    list or layout reuses a pattern listed there and follows its "The selected look" and "The scale"
@@ -118,19 +110,19 @@ If step 1 or 2 is refused, stop and tell Lief; do not fall back to the project d
 procedural confirmation, at open or mid-task: take the most reversible default, carry on, and list the
 assumptions in the closing message. Design, scope and anything he said to hold are his: propose, and
 build on his word. In a chat he is attending that is ordinary back-and-forth. If he is away, write the
-question into the thread's state file, publish what can be shown, and move to the next row in his
+question into `STATE.md`, publish what can be shown, and move to the next row in his
 order; if nothing can proceed without him, close the session cleanly and say so.
 
 **Work.** New row: `pto new`. Decision or reversal: `pto log`. Status or version: `pto set`.
 Commit each finished piece as it lands; pull before and push after, as above.
 
-**Publish** (main thread). `cd build && bash build.sh` writes `build/pto-planner.html` (untracked; remove it and
+**Publish.** `cd build && bash build.sh` writes `build/pto-planner.html` (untracked; remove it and
 `git checkout build/work` afterwards). Verify, publish to the artifact per `docs/publishing.md`, commit,
 then `pto tag <label> --artifact <id>`, which writes the ledger line and commits it. Push.
 The label carries the backlog version being worked: work on 0.5 rows publishes as `v0.5.a`, `v0.5.b`, ... (Lief, chat 28).
 "Build" and "implement" from Lief mean all of that. List the assumptions made with each publish.
 
-**Close.** Everything committed, `pto check` passes, the thread's state file updated, working tree clean,
+**Close.** Everything committed, `pto check` passes, `STATE.md` updated, working tree clean,
 pushed; `git status -sb` shows no "ahead". If a backlog row changed in the session, `pto report`
 regenerates the workbook: send that file to Lief in the chat, because `out/` is not tracked.
 
