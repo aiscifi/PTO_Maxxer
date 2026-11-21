@@ -3,14 +3,14 @@
 The one state file, maintained by Claude at the close of each session. Procedure is in `README.md`;
 style is in `docs/working-agreement.md`. Rows, statuses and the current version are not restated here:
 run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/21/2026 (chat 34: event structure built, the event as anchor; v0.7.d live).
+Last updated: 11/21/2026 (chat 34: event structure built, the event as anchor; v0.7.e live).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.7.d**, version id `1795291159-5ec1`, sha256 `9a0827e2...dab19bb11998` (checked against
-  `list_files` after the publish, chat 34). The next publish label is **v0.7.e**; Lief, chat 32: past .z a label takes a suffix (v0.6.z.1) (labels carry the backlog version being worked). Labels carry the backlog
+- Live version: **v0.7.e**, version id `1795295513-6adb`, sha256 `588f6fb2...2ab07e6f9d854` (checked against
+  `list_files` after the publish, chat 34). The next publish label is **v0.7.f**; Lief, chat 32: past .z a label takes a suffix (v0.6.z.1) (labels carry the backlog version being worked). Labels carry the backlog
   version being worked (Lief, chat 28); v0.4.y and v0.5.a are the same page.
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
@@ -19,8 +19,8 @@ Last updated: 11/21/2026 (chat 34: event structure built, the event as anchor; v
 ## 0.7: event data and event cleanup (current)
 
 Order and scope decided by Lief in chat 33 (11/21/2026); the Order column holds it. Reference: `docs/data-sources/`.
-Live is **v0.7.d** (chat 34): the event structure is built (PTO-155). `events.tsv` holds 4,853 events with permanent
-ids, `curation.tsv` holds Lief's decisions (100 rows), place tags and dates are computed each build, and the page reads
+Live is **v0.7.e** (chat 34): the event structure is built (PTO-155). `events.tsv` holds 4,853 events with permanent
+ids, `curation.tsv` holds Lief's decisions (122 rows), place tags and dates are computed each build, and the page reads
 `EVT` and `DT`. How it works: `docs/data-tables.md`; names in the page: `docs/page-notes.md`. A change to any event is a
 new row in `curation.tsv`, never an edit to a source or to `events.tsv`.
 
@@ -30,17 +30,23 @@ lists is checked and is drawn and counted once. Show on calendar shows count ran
 State & provincial is gone: US events are in State & local, Canada under Public holidays abroad, election days in Civic &
 government. A review decision is now one of: home (`move`), `list`, `tier`, `tag`, `merge`, `rename`, `drop`, `date`.
 
+**v0.7.e (chat 34):** one Popular days list (tiers 1 and 2 stay distinct in the data), a fixed US Holidays row in Show on
+calendar, Days in your selection in two lines with year pills, count upper bounds, Shopping & commerce folded into Family &
+seasonal, a Parades & events list under Sporting events. PTO-162 holds the sporting tiers (candidates await Lief).
+**Next, recommended to Lief:** a tagging pass in its own chat: tier 1 and 2 for the notable days, day-off markers from the
+state statutes (PTO-157), then the Religious review. Tier 3 is the default, so about 300 events need a decision, not 4,800.
+
 **Carried to later rows:** break naming by tier, the Important control, the default tier 1 set and federal holidays as
 events (PTO-139); per-event selection for state holidays (PTO-159); icons and links by event id (PTO-090). 16 Popular
 days still have Common as their home; hand-added State & local tags have no day-off marker until PTO-157. PTO-161 (search
-bar): only the focus ring was found and fixed; the overflow Lief reported was not reproduced, a screenshot is needed if it persists.
+bar) is held for the 0.9 bug review: neither Lief nor Claude can reproduce it.
 
 Then, in order:
 1. **Category reviews** (PTO-017, PTO-018): Claude pre-screens a category (same name in several paths,
    near-duplicate names on a day, a missing year, national and state overlap, eve-dated Jewish holidays),
    Lief reads it, decisions become curation rows. Order: Religious, Common, US observances, Sports,
-   Months, UN, Awareness, then Fun & novelty by rule. Abroad (the 19 countries already on the page) is deferred
-   toward 2.0 on Lief's word in chat 34. State & provincial and State & local are done.
+   Months, UN, Awareness, then Fun & novelty by rule. The Abroad review (the 19 countries already on the page)
+   moved to PTO-123 and PTO-160 (2.0) on Lief's word in chat 34. State & provincial and State & local are done.
 2. **PTO-157,** legal holidays and statehood days for every state and DC, from the statutes; Patriots' Day check.
 3. **PTO-139,** the Company / Important / Event attribute on the Events table; `EXTRA_DEF` and `PKGS` move to
    tables with it. Open from chat 29: whether an Important day names a break only while its category is
@@ -64,7 +70,7 @@ Aggregators are finding aids and link targets, never the attesting source. Unatt
 chat 25): fetch only URLs returned by a search, linked from a fetched page, or pasted by Lief; if a
 fetch is denied, prompts or times out, record the entry as unread and carry on.
 
-**Waiting on Lief:** his review of v0.7.d; then the Religious category review.
+**Waiting on Lief:** his review of v0.7.e; his word on the sporting tier-2 candidates (PTO-162) and on the tagging pass.
 
 ## The page
 
