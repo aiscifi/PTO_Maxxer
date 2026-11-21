@@ -25,8 +25,10 @@ same("overlapping positions of one card: the best one", autoSolve([c(10, 13, 1),
 const W = [c(10, 18, 4), c(31, 39, 4), c(200, 208, 4)];
 same("spread prefers the pair farther apart", autoSolve(W, { 1: 8 }, SP), "10-18 200-208");
 same("without spread the tie goes to the earlier pair", autoSolve(W, { 1: 8 }, NO), "10-18 31-39");
-{ const ten = autoSolve(Array.from({ length: 10 }, (_, k) => c(10 + 21 * k, 13 + 21 * k, 1)), { 1: 10 }, SP).length;
-  if (ten !== 10) fails.push(`spread never costs more than half a pick: ten long weekends three weeks apart should all be taken; the solver takes ${ten}`); }
+{ const ten = autoSolve(Array.from({ length: 10 }, (_, k) => c(10 + 21 * k, 13 + 21 * k, 1, 1, { v: 1004 })), { 1: 10 }, SP).length;
+  if (ten !== 10) fails.push(`with a sum per PTO day in the score, ten long weekends three weeks apart should all be taken whatever the gap preference; the solver takes ${ten}`); }
+{ const few = autoSolve(Array.from({ length: 10 }, (_, k) => c(10 + 7 * k, 12 + 7 * k, 1, 1, { v: 1003 })).concat([c(200, 202, 1, 1, { v: 1003 }), c(300, 302, 1, 1, { v: 1003 })]), { 1: 3 }, SP);
+  same("three days among weekly long weekends: no cluster, each pick at least the gap from the last", few, "10-12 73-75 200-202"); }
 same("spread forbids nothing", autoSolve(W.slice(0, 2), { 1: 8 }, SP), "10-18 31-39");
 // a pick across the year end costs 3 in year 1 and 2 in year 2
 const X = [c(100, 108, 4), c(360, 369, 3, 1, { y1: 2, c1: 2 }), c(400, 408, 4, 2)];
@@ -36,4 +38,4 @@ same("second year budget counts what the cross-year pick used", autoSolve(X, { 1
 same("ok() refuses a pick, and 18 days off for 10 then beats 17 for 6", autoSolve(SET, { 1: 10 }, { gap: 60, gapW: 0, ok: (k, before) => k.a !== 10 }), "200-217");
 same("ok() sees the days already used", autoSolve(SET, { 1: 10 }, { gap: 60, gapW: 0, ok: (k, before) => before + k.c0 <= 5 }), "10-18 100-103");
 if (fails.length) { console.error(`autoplan test: ${fails.length} FAILED`); fails.forEach(f => console.error("  " + f)); process.exit(1); }
-console.log("autoplan test: 16 settled cases pass");
+console.log("autoplan test: 17 settled cases pass");

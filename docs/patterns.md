@@ -141,3 +141,6 @@ v0.6.r (PTO-151): leave/shutdown days carry the pre-approved calendar mark in vi
 v0.6.u (PTO-129, PTO-148): PTO Inputs, Accrued: one accrual rate box per year (`#pin-rates`, row 4's small entry box) over a one-line payday count. A PTO Maxxer card that counts pre-approved days carries a fourth, small line (`.sugc .pnote2`).
 
 v0.6.v (PTO-022, PTO-021): Auto-plan sits under the PTO Maxxer year pills (`#auto`) and adds no pattern: small uppercase labels (row 4's `.pin-h`) over choice pills (row 12; Strategy is one of four, Timing is two that toggle), a text entry (row 27, `#au-n`) beside a button (row 18, `#au-go`), a status line (row 36, `#au-msg`) and a text button (row 23, `#au-undo`). A break Auto-plan placed carries the Tag (row 34) reading "Auto", outlined in the text color at 10px: on the step card's centre and in the break card's title row (`.tag.auto`).
+
+v0.6.x (PTO-022, PTO-021, PTO-153): the Timing pills are gone from `#auto`; the entry is labelled Days to Use/Year. The step card (row 30) has a further state: taken with no bar lit, when a break on the calendar covers the card's days off but is not one of its steps; the centre shows that break and gives it back, a bar swaps it for that step. The masthead's Available and Selected include pre-approved days.
+
