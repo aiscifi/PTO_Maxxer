@@ -89,7 +89,7 @@ const BANK_ICON = { ny: "star", mlk: "dove", pres: "column", mem: "wreath", jun:
                     ind: "flag", lab: "briefcase", ipd: "feather", vet: "medal", thx: "leaf", xmas: "tree" };
 const bankIconOf = id => BANK_ICON[String(BANK_BY_ID[id]?.of ?? "").replace(/\d+$/, "")] || null;
 const iconFor = e => e.bank ? bankIconOf(e.bank)
-  : e.top !== "common" && !(e.tier < 3) ? null : ICON_EXACT.get(e.n) || ICON_PREFIX.find(r => e.n.startsWith(r.text))?.icon || null;
+  : e.top !== "common" && !(e.tier < 4) ? null : ICON_EXACT.get(e.n) || ICON_PREFIX.find(r => e.n.startsWith(r.text))?.icon || null;
 const svgIcon = id => `<svg class="i" aria-hidden="true"><use href="#i-${id}"/></svg>`;
 // Links in Day details (links.tsv: key = holiday id, "*bank" = every Federal Reserve holiday)
 const LINKS = {}; for (const l of META.links) (LINKS[l.key] = LINKS[l.key] || []).push(l);
@@ -147,7 +147,7 @@ for (const [i, ei, dpl, sub, soft] of DT) { const v = EVT[ei], home = PATHS[v[2]
   const pl = dpl ? placeLabel(v, dpl) : v[6] === 2 ? placeLabel(v) : "";
   at(i).push(Object.assign(new Ent(), { id: v[0], n: sub ? v[1] + " (substitute day)" : v[1], home, ps, tier: v[3], src: SRC[v[4]], al: v[5] ? v[5].split("|") : null,
     pl, plS: pl ? "" : placeLabel(v, soft || null) })); }
-for (const h of BANK) at(h.i).unshift({ n: bankLabel(h), path: "bank", top: "bank", p: 1, src: { tag: "" }, bank: h.id, al: h.al ? h.al.split("|") : null });
+for (const h of BANK) at(h.i).unshift({ n: bankLabel(h), path: "bank", top: "bank", p: 1, tier: 0, src: { tag: "" }, bank: h.id, al: h.al ? h.al.split("|") : null });
 at(META.leadIn.i).push({ n: META.leadIn.name, path: "common/Popular days", top: "common", p: 1, src: SRC[0] });
 // Counts are of distinct entries: an event in two of the lists counts once. Show on calendar shows a range, not the number
 // (count_buckets in settings.tsv; Lief, chat 34); Days in your selection shows the exact count.
@@ -216,7 +216,12 @@ const viewOnly = i => !inRange(i) || isPast(i);
 function runAround(i, offFn) { let a = i, b = i; while (a - 1 >= MINI && offFn(a - 1)) a--; while (b + 1 <= MAXI && offFn(b + 1)) b++; return [a, b]; }
 const streakAround = i => runAround(i, isOff);
 function prune() { for (const set of [PTO, PRE]) for (const i of [...set]) if (!inRange(i) || dayOff(i) || (ST !== null && i < ST)) set.delete(i); for (const i of PRE) PTO.delete(i); }
-const visible = e => e.bank ? !!S.bank[e.bank] : e.pers ? true : e.ps ? e.ps.some(p => SEL.has(p)) : SEL.has(e.path);
+// PTO-164: the US Holidays row shows every federal holiday on its own date, on or off in Employer Holidays (a holiday the
+// employer does not give is a labeled day, not a day off). An observed alternate, and an employer day that is not a federal
+// holiday (Day after Thanksgiving, Christmas Eve, New Year's Eve), shows only while it is on in Employer Holidays.
+let US_ON = true;
+const bankShown = id => { const h = BANK_BY_ID[id]; return (!h.obs && FED11.includes(h.id.replace(/\d+$/, ""))) || !!S.bank[id]; };
+const visible = e => e.bank ? US_ON && bankShown(e.bank) : e.pers ? true : e.ps ? e.ps.some(p => SEL.has(p)) : SEL.has(e.path);
 
 // ---------- balance and masthead (PTO-095) ----------
 // Each year keeps its own ledger. A value that was not entered falls back: the first year to the
@@ -630,10 +635,13 @@ function treeRow(level, key, label, leaves, color, expandable) {
 }
 function renderTree() {
   const el = $("tree"); el.innerHTML = "";
-  { // US Holidays: the Employer Holidays that are on. For reference only: always shown, so the box is checked and cannot be changed (Lief, chat 34).
-    const r = document.createElement("div"); r.className = "node l0 fixed"; r.style.setProperty("--c", `var(${TOPC.bank})`);
-    let n = 0; for (const day of BYDAY) for (const e of day) if (e.bank && visible(e)) n++;
-    r.innerHTML = `<span class="exp-sp"></span><input type="checkbox" id="cat-us-hol" checked disabled title="Set in Employer Holidays, on the Inputs tab"><label class="nm" for="cat-us-hol">${US_HOL}</label><span class="cnt">${countRange(n)}</span>`;
+  { // US Holidays (PTO-164): every federal holiday. An ordinary row: unchecked, they leave the calendar labels and Days in your
+    // selection; Employer Holidays, the day-off shading and PTO Maxxer do not read it. Not saved with a plan, like the lists below.
+    const r = document.createElement("div"); r.className = "node l0"; r.style.setProperty("--c", `var(${TOPC.bank})`);
+    let n = 0; for (const day of BYDAY) for (const e of day) if (e.bank && bankShown(e.bank)) n++;
+    r.innerHTML = `<span class="exp-sp"></span><input type="checkbox" id="cat-us-hol" title="Every federal holiday. Days off are set in Employer Holidays, on the Inputs tab"><label class="nm" for="cat-us-hol">${US_HOL}</label><span class="cnt">${countRange(n)}</span>`;
+    const cb = r.querySelector("input"); cb.checked = US_ON;
+    cb.addEventListener("change", () => { US_ON = cb.checked; renderTree(); filtersChanged(); });
     el.appendChild(r); }
   for (const t of TOP) {
     const node = TREE[t.id]; if (!node) continue;
@@ -784,7 +792,7 @@ $("pers-list").addEventListener("click", ev => {
 const SEL_PAGE = 300, US_HOL = "US Holidays"; let selLimit = SEL_PAGE;
 function renderSelList() {
   const el = $("sel-list"), rows = [];
-  // US Holidays (the Employer Holidays that are on) are listed too; a day before or after the window counts with its nearest year.
+  // US Holidays (every federal holiday, PTO-164) are listed too; a day before or after the window counts with its nearest year.
   const yr = i => Math.min(Math.max(yearOf(i), YEARS[0]), YEARS[YEARS.length - 1]);
   for (let k = 0; k < BYDAY.length; k++) if (YF.sel.has(yr(k - OFF))) for (const e of BYDAY[k]) if (!e.pers && visible(e)) rows.push([k - OFF, e]);
   $("sel-count").textContent = rows.length ? rows.length.toLocaleString() + " days" : "";
@@ -885,7 +893,7 @@ function renderDetail() {
   else if (MAND.has(i)) tags.push(`<span class="tag">Leave/Shutdown \u00b7 ${esc(MAND.get(i))}</span>`);
   if (PRE.has(i)) tags.push(`<span class="tag">Pre-approved PTO</span>`);
   else if (!dayOff(i)) tags.push(`<span class="tag">${viewOnly(i) ? "View only" : "Workday"}</span>`);
-  const all = at(i).filter(e => !e.bank || S.bank[e.bank]);
+  const all = at(i).filter(e => !e.bank || bankShown(e.bank));
   // PTO-143 (Lief, chat 29): the days in categories not shown on the calendar are listed in full, no click, with
   // the astronomical and religious ones first and Fun & novelty last; the other categories keep their order.
   const rank = e => SKY.has(e.path) ? 0 : e.top === "relig" ? 1 : e.top === "celeb" ? 99 : 2 + TOP.findIndex(t => t.id === e.top);
@@ -1577,7 +1585,7 @@ $("q").addEventListener("input", () => {
   const v = $("q").value.trim().toLowerCase(), r = $("results");
   if (v.length < 2) { r.hidden = true; return; }
   const pool = PERS.flatMap(p => p.ev.map(([i, e]) => ({ i, e, k: p.name.toLowerCase() }))).concat(ALL);
-  const hits = pool.filter(x => x.k.includes(v) && !(x.e.bank && !S.bank[x.e.bank])).slice(0, 60);
+  const hits = pool.filter(x => x.k.includes(v) && !(x.e.bank && !bankShown(x.e.bank))).slice(0, 60);
   r.innerHTML = hits.length ? hits.map(h => `<button type="button" data-i="${h.i}"><span class="dt">${short(h.i)}</span><span class="sw" style="--c:var(${TOPC[h.e.top]})"></span><span>${esc(h.e.n)}${srcTag(h.e)}</span></button>`).join("")
     : `<div class="empty">No days match “${esc(v)}”.</div>`;
   r.hidden = false;

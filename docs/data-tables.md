@@ -38,5 +38,11 @@ paths chat 6's procedure named, and no chat since has fetched it. Confirm before
 - Legal standing lives on the place tag (`day_off`), not on the event: Good Friday is national and a day off in nine states.
 - `settings.tsv` holds `home_country`, `national_tops`, `place_lists`, `tier_list_1`, `tier_list_2`, `count_buckets`.
 - Federal holidays are still `bank_holidays.tsv` and not events; they join the structure at PTO-139.
+- **Tiers since v0.7.g (PTO-163, Lief, chat 35).** 0 federal holidays (the US Holidays row; `bank_holidays.tsv`, not events until PTO-139,
+  so no curation row may set it; the page gives a federal entry `tier: 0`). 1 known nationally, most households take part. 2 known
+  nationally, many take part by choice. 3 known nationally, some take part (a region, community or workplace) or the day is only
+  noted. 4 not widely known: the default (`tier_default`). Rules, in order: would most US adults know the name without explanation
+  (no: 4); observed mainly by a region, community or workplace, or only noted (yes: 3); do most households take part (yes: 1, else 2).
+  Tiers 1 to 3 are all listed in Popular days (`tier_list_1..3`). This replaces "1 shown by default, 2 notable, 3 the rest" above.
 - v0.7.e: `tier_from_N` in `settings.tsv` says which source category is read as tier N; `tier_list_1` and `tier_list_2` are both
   Popular days. `bank_holidays.tsv` has an `aliases` column.

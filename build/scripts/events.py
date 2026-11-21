@@ -15,7 +15,7 @@ SCOPES = ['general', 'national', 'state', 'abroad']
 OFF = {'': 0, 'yes': 1, 'optional': 2}
 TYPE_TOP = {'relig': 'religious', 'celeb': 'novelty', 'sport': 'sport', 'months': 'month'}   # a topic class; it gates nothing
 SKY = ('common/Moon phases', 'common/Seasons & clock changes')
-CFG = {}          # from settings.tsv, set by taxonomy.py: home (country), national_tops, place_lists, tier_from {source category: tier}, tier_lists {tier: list path}
+CFG = {}          # from settings.tsv, set by taxonomy.py: home (country), national_tops, place_lists, tier_from {source category: tier}, tier_default, tier_lists {tier: list path}
 subs = lambda e: {p for p in e.places if '-' in p}           # the states and provinces among an event's place tags
 
 class Ev:
@@ -24,7 +24,7 @@ class Ev:
         s.al, s.places, s.dates, s.names, s.lists = [], {}, {}, Counter(), []   # places: code -> [off, city]; dates: doy -> [set|None, as]
         top = cat.split('/')[0]
         s.type = 'sky' if cat in SKY else TYPE_TOP.get(top, 'observance')
-        s.tier = CFG['tier_from'].get(cat, 3)       # 1 shown by default, 2 notable, 3 the rest
+        s.tier = CFG['tier_from'].get(cat, CFG['tier_default'])   # 1 most take part, 2 many, 3 some or only noted, 4 not widely known (0: federal holidays, PTO-139)
         if top in CFG['national_tops'] and cat not in CFG['place_lists']: s.places[CFG['home']] = ['', '']   # a national day: tagged with the country
     @property
     def scope(s):                                            # computed from the place tags, never stored (PTO-155, chat 34)
@@ -98,7 +98,9 @@ def curate(B, year_doy, path='curation.tsv'):
             elif act == 'rescope':                            # national: tagged with the home country; anything else: not
                 if to == 'national': e.places.setdefault(CFG['home'], ['', ''])
                 else: e.places.pop(CFG['home'], None)
-            elif act == 'tier': e.tier = int(to)
+            elif act == 'tier':
+                if to not in ('1', '2', '3', '4'): raise SystemExit(f'curation row {n}: tier is 1 to 4 (0 is the federal holidays, PTO-139)')
+                e.tier = int(to)
             elif act == 'list':
                 if to != e.cat and to not in e.lists: e.lists.append(to)
             elif act == 'rename':                             # the old name stays as an alias unless value says alias=no

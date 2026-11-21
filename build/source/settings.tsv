@@ -31,6 +31,8 @@ national_tops	usobs
 place_lists	usobs/State & local
 tier_list_1	common/Popular days
 tier_list_2	common/Popular days
+tier_list_3	common/Popular days
 tier_from_1	common/Popular days
 tier_from_2	common/More popular days
+tier_default	4
 count_buckets	100,500,1000,2500
