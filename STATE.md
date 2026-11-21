@@ -1,12 +1,10 @@
-# STATE — PTO Planner (main thread)
+# STATE — PTO Planner
 
-One page, maintained by Claude at the close of each main-thread session. Procedure and the two-thread
-rules are in `README.md`; style is in `docs/working-agreement.md`. Rows, statuses and the current
-version are not restated here: run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/20/2026 (close of chat 32; 0.6 is closed, everything through v0.6.x reviewed and approved by Lief. Chat 33 opens 0.7).
-
-**The 0.7 event data thread (PTO-122, PTO-123) runs in parallel: `docs/data-sources/EVENT-DATA-STATE.md`.
-Not restated here.**
+The one state file, maintained by Claude at the close of each session. Procedure is in `README.md`;
+style is in `docs/working-agreement.md`. Rows, statuses and the current version are not restated here:
+run `python3 tools/pto orient`. History is in git, not in this file.
+Last updated: 11/21/2026 (chat 33 open: 0.6 closed and 0.7 current; the two threads are retired and
+`docs/data-sources/EVENT-DATA-STATE.md` is merged into this file and removed).
 
 ## The live page
 
@@ -19,7 +17,60 @@ Not restated here.**
   the named-move cards and is the fallback.
 - How to publish: `docs/publishing.md`.
 
-## Next steps
+## 0.7: event data and event cleanup (current)
+
+Rows, in the Order column: PTO-122, PTO-123, PTO-139, PTO-017, PTO-018, PTO-006, PTO-090, PTO-019.
+Lief decides the order and scope: propose, do not build. Reference for the data work is in
+`docs/data-sources/` (`README.md` there lists the files, how fetching works and the registry gaps);
+the reasoning is in `decisions/PTO-122.md`.
+
+Nothing from the data work has entered `build/`. The page still ships the calendarr list as it was:
+8,726 of 10,015 rows, 4,484 distinct names (4,361 after the page's dedup), no source cited for any day.
+
+| phase | what | status |
+|---|---|---|
+| 0 | count entries per source | Done. Figures in `decisions/PTO-122.md` |
+| 0.5 | scout about 100 sites | Done. `site-registry.tsv`, 351 rows |
+| 1 | license and terms audit | Open. Lief reopened the second pass in chat 25 and has not closed it. 319 rows read, 32 not. Origin test run |
+| 2 | schema, tier rubric, 50-row pilot on calendarr entries | Held until Lief closes phase 1 |
+| 3 | bulk sourcing, default-visible days first | Not started |
+| 4 | country registry (PTO-123), US first | Not started |
+| 5 | category review (PTO-017, PTO-018) on the cleaned set | Not started |
+| 6 | display strategy (PTO-006) | Not started |
+
+**Rules that carry over.** Names and dates only are taken from any source; no descriptions are copied.
+Aggregators are finding aids and link targets, never the attesting source. Unattended fetching (Lief,
+chat 25): fetch only URLs returned by a search, linked from a fetched page, or pasted by Lief; if a
+fetch is denied, prompts or times out, record the entry as unread and carry on.
+
+**Waiting on Lief.** The reasoning for 3, 4 and 6 is in `docs/data-sources/reuse-assessment.md`.
+1. Close phase 1, or say what else it needs.
+2. Run the origin search over the whole list? About 90 agent batches of 50 for 4,484 names; the 317
+   marked names first would be about 7. Lief finds the session model overweight for it. Proposed:
+   Sonnet, or Haiku after one 50-name trial compared with `origin-test/results.tsv`.
+3. Unknown-origin days (36% of the sample): ship flagged as unattested, hold, or drop the ones that look invented.
+4. Claimed-rights days: exclude, or ask permission. Wellcat is the clear case (76 of its 85 days are in
+   the list) and gives a contact address.
+5. The per-entry fields, tiers and entry-model additions in `docs/data-sources/schema-proposal.md`, all still
+   proposed. PTO-139's attribute goes into the same tables, so the two are designed together.
+6. License for the project's own data file (CC BY-SA 4.0 proposed); whether a donation button makes the
+   page commercial for the non-commercial sources.
+
+**Still to do, no decision needed.**
+- Claimed-rights screen beyond Wellcat: the founded-day lists of National Day Calendar, National Today
+  and National Day Archives. nationaldaycalendar.com refused every fetch in chat 25 (7 of 7), so Lief
+  opening the page and pasting its text is the likely way in.
+- `origin-test/results.tsv` is agent output, checked only in total. Spot-check before relying on a row.
+- Data defect: Yom Kippur 2027 sits on Oct 10 in the data; the day is Oct 11. Hanukkah is one day in the data.
+- Open gap 6 below: data items pinned in chats but never added to the tables.
+- For PTO-139: `build/source/important.tsv` and `META.important` are in place and empty, and `anchorsOf`
+  reads them. Undecided since chat 29: whether an Important day names a break only while its category is
+  shown on the calendar; and the default Important set needs a decision before a public release.
+- For PTO-090: the review covers sixteen holidays (five have no icon) and moves `BANK_ICON` into
+  `icons.tsv`. `docs/data-debt.md` says its page-code exceptions migrate at 0.7.
+- For PTO-019: `--warn` carries two meanings (the Reset confirm and over-allocation).
+
+## Earlier versions and page notes
 
 **0.4 is closed** (Lief, chat 27). PTO-095 (PTO Inputs panel) is Done at v0.4.x: Granted and Accrued,
 per-year ledgers, pay cycles, paydays on the calendar, the ahead-of-accrual flags. Its rulings are in
@@ -90,11 +141,8 @@ are violet (`--leave`). Lesson: test what is drawn (width, computed display), no
 pre-approved runs anchor card groups in `computeSugs` (gkey `s:`); a card counting pre-approved days says so (`.pnote2`). The ENGINE block is unchanged.
 PTO-133 is Rejected: the tool helps people spend PTO, not conserve it. PTO-152 is new at 0.8 (a collapsed section shows its configuration).
 
-**0.6 is closed** (Lief, chat 32; `pto close-version 0.6`, 21 rows to the closed tab). Live is **v0.6.x**. **0.7 is next: event cleanup.** Its main-thread
-rows, in Lief's order: PTO-139 (Company Holiday / Important Holiday / Event attribute, and marking a whole category Important; it is also the permanent fix for
-which days name a break and anchor a card, and Auto-plan picks Important days up through the cards with no change of its own), PTO-017, PTO-018, PTO-006,
-PTO-090, PTO-019. PTO-122 and PTO-123 are the data thread's; its state file says nothing is ready to ingest yet, so check it before planning an ingest.
-Lief decides the order and scope at the open of chat 33: propose, do not build.
+**0.6 is closed** (Lief, chat 32; `pto close-version 0.6`, 21 rows to the closed tab). Live is **v0.6.x**. Auto-plan picks Important days up through the
+cards with no change of its own once PTO-139 lands.
 
 **Chat 32, Auto-plan (PTO-022, PTO-021) and PTO-153: Done at v0.6.x, approved and closed by Lief.** `#auto` under `#yp-sug`: `#au-strat`, `#au-n`
 (Days to Use/Year), `#au-go`, `#au-msg`, `#au-undo`. `S.auto` ({k, n}) and `AUTO` (the days it placed) are saved per plan. `autoSolve` sits between the
@@ -110,8 +158,7 @@ routes, the cards the more personal one). Known and unruled: Extended and Weeks 
 refresh. Ctrl+Alt+D on the page writes a state report to the bottom left and the clipboard; ask him for it when it recurs. Lead and
 what was tried are in `decisions/PTO-145.md`. Remove the report code when the row closes.
 
-Lief says "Decisions", not "Rulings". For the data thread: Yom Kippur 2027 sits on Oct 10 in the data;
-the day itself is Oct 11.
+Lief says "Decisions", not "Rulings".
 
 Page test for the left pane: the pane is `#lpane` (not `#left`, which is the masthead's Remaining figure);
 tabs `#ltabs [data-t=inputs|maxxer|events]`; pane handles `#ph-left`, `#ph-right` (`body.lc`, `body.rc`, `body.xp`); year pills `#yp-legal button`, `#yp-sug button`. Headless
@@ -147,7 +194,8 @@ Lief reviews on the real page, so publish early and expect rounds; PTO-117 took 
 4. **Inside the Claude artifact viewer, browser storage is less dependable** than on an ordinary site
    and can come back empty.
 5. **`docs/rollover.md` was written from the scripts, not from a run;** dropping the first year is untested.
-6. **Data items pinned in chats but never added to the tables** are still to be caught up. That is 0.7 work.
+6. **Data items pinned in chats but never added to the tables** are still to be caught up. That is 0.7 work;
+   no list of them exists, so the catch-up starts by searching the chats.
 7. PTO-119's two readings (Wed/Sun for his "Wed/Sat"; the week boundary on schedules without Sunday
    off) were never discussed separately. PTO-117 replaced that card, so they matter only if the old
    engine is restored.
