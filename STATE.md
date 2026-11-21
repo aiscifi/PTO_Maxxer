@@ -49,7 +49,10 @@ Aggregators are finding aids and link targets, never the attesting source. Unatt
 chat 25): fetch only URLs returned by a search, linked from a fetched page, or pasted by Lief; if a
 fetch is denied, prompts or times out, record the entry as unread and carry on.
 
-**Waiting on Lief:** his word to produce the PTO-155 workbook.
+**Waiting on Lief:** the PTO-155 workbook, `pto-event-review.xlsx`, sent to him in chat 33 (11/21/2026) for
+review; he uploads it back with the gold columns filled. `python3 tools/sample_workbook.py` rebuilds the same
+file (seeded). Lief, chat 33: provenance is not a concern for now, function first; the sample's origin columns
+are filled only where chat 25 already searched.
 
 ## Earlier versions and page notes
 
