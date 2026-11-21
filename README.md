@@ -19,6 +19,7 @@ no fact about the project should exist only in a chat.
 | `mockups/` | standalone design mockups for review; never part of the page or the build | edit |
 | `STATE.md` | the one state file: live artifact ids, where the current version stands, what waits on Lief, open gaps | edit, at session close |
 | `docs/data-sources/` | reference for the 0.7 event data (PTO-122, PTO-123): site registry, reuse assessment, origin test | edit |
+| `docs/page-notes.md` | what each version built, with the names in the code and the page-test notes; read before changing or testing the page | edit, when a build adds names |
 | `docs/patterns.md` | the controls the page already uses; checked before drawing anything new (PTO-108) | edit, when the page changes under it |
 | `docs/working-agreement.md` | Lief's standing rules and the working style. Short; read it once per session | edit |
 | `out/pto-planner-backlog.xlsx` | Lief's readable view. Generated, not tracked, never edited | `tools/pto report` |
@@ -98,8 +99,10 @@ and `decisions/PTO-122.md`.
 2. `git clone https://github.com/aiscifi/pto_maxxer /home/claude/pto_maxxer` (full history, not shallow;
    `pto report` reads all of it), then `register_repo_root`.
 3. `python3 tools/pto install`, and set `user.name Lief`, `user.email lief@pto-maxxer.invalid`.
-4. `python3 tools/pto orient`, then `STATE.md` and `docs/working-agreement.md`.
-   Read a `decisions/` file only for the row under discussion.
+4. `python3 tools/pto orient`, then `STATE.md` and `docs/working-agreement.md`. That is the whole open.
+   Read a `decisions/` file only for the row under discussion, and `docs/page-notes.md` only before changing
+   or testing the page. Do not read the claude.ai project's memory file for this project at open (about 43 KB,
+   chat 33): it repeats decisions this repository already holds, and the repository is the record.
 5. **Before drawing or restyling anything on the page, read `docs/patterns.md`.** A new control, label,
    list or layout reuses a pattern listed there and follows its "The selected look" and "The scale"
    sections (sizes, radii, pill size). If none fits, say why in the row's `decisions/` file and add the
