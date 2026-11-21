@@ -69,7 +69,7 @@ from "Divergences" at the foot of this file. Correct a row when the page changes
 | 32 | Break card | A result the user can rename and remove | rest, current (blue), with a warning line; special (thin, greyed, dashed border; two lines: an editable title with its day count, then the dates; teal left edge for pre-approved PTO, grey for leave/shutdown), in date order among the breaks and outside the totals; card and entry mirror each other (v0.6.q, PTO-149) | PTO Requests | `.brk`, `.brk.pre`, `.brk.pre.mand` |
 | 33 | Swatch row | Date, category swatch, name; click goes to the day | rest, current | Days in your selection, search results, Day details events | `.sel-list button`, `.results button`, `.evs li`, `.sw` |
 | 34 | Tag | A status word on a day | holiday (blue), PTO (ink), break (green outline) | Day details | `.tag` |
-| 35 | Source chip | A tiny boxed code beside a name | - | Day details | `.src`, `.links .k` |
+| 35 | Source chip | A tiny boxed code beside a name; a list of states or provinces wraps (`.src.pl`, PTO-155) | - | Day details | `.src`, `.links .k` |
 | 36 | Status line | The result of an action, or an error | green, red | PTO Requests toast; the request window's foot; reminder error; Mandated warning | `.toast`, `.perr`, `.pnote.warn` |
 
 ## The calendar day

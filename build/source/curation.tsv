@@ -1,0 +1,69 @@
+# PTO-155: Lief's decisions on the event data, one per row, applied top to bottom after the sources are read (scripts/events.py),
+# so a re-import cannot undo a review. Add rows at the end; a reversal is a new row or a removed one, with its reason in decisions/.
+# action: merge (event joins the event in `to`; its name becomes an alias, its places and dates carry over), move (to: category path),
+#   rescope (to: general, national, state, abroad), rename (to: new name), drop, tag (to: place code; value: day_off=yes|optional, city=),
+#   date (to: YYYY-MM-DD, the event's own date that year).
+# event: an id from events.tsv, or cat:<category> for every event the sources read into that category. name: for reading; the build checks it.
+n	action	event	name	to	value	decided	note
+1	move	cat:region/US		usobs/State & local		Lief, chat 33	State & provincial keeps no subcategories; US events go to State & local with state tags
+2	move	cat:region/CA		world/Americas/Canada		Lief, chat 33	all Canada to Public holidays abroad, Americas, Canada, with province tags
+3	merge	E04080	Mardi Gras	E03889		Lief, chat 33	national, not state
+4	rescope	E03889	Mardi Gras	national		Lief, chat 33	
+5	tag	E03889	Mardi Gras	US-LA	day_off=yes;city=New Orleans	Lief, chat 34	a city where really specific
+6	merge	E04077	Lincoln's Birthday	E04543		Lief, chat 33	national, not state; Indiana keeps it the day after Thanksgiving
+7	merge	E04078	Lincoln's Day	E04543		Lief, chat 34	West Virginia, the day after Thanksgiving; same observance as Indiana
+8	merge	E04074	Good Friday	E03883		Lief, chat 33	national, not state
+9	rescope	E03883	Good Friday	national		Lief, chat 33	
+10	merge	E04064	César Chávez Day	E02076		Lief, chat 34	National Farm Workers Day is the name, Cesar Chavez Day the alias
+11	merge	E04516	César Chávez Day	E02076		Lief, chat 34	
+12	move	E02076	National Farm Workers Day	usobs/Civil rights & heritage		Lief, chat 34	where Cesar Chavez Day sat
+13	rescope	E02076	National Farm Workers Day	national		Lief, chat 33	
+14	merge	E04057	Arbor Day	E04497		Lief, chat 33	national, not state
+15	merge	E04079	Malcolm X Day	E04545		Lief, chat 33	national, not state
+16	date	E04545	Malcolm X Day	2027-05-19		Lief, chat 34	05/19 both years, the Illinois date; the 05/21/2027 copy goes
+17	merge	E04071	Flag Day	E03867		Lief, chat 33	national, not state
+18	rescope	E03867	Flag Day	national		Lief, chat 33	
+19	merge	E00449	Susan B. Anthony's Birthday	E04090		Lief, chat 34	absorbs Susan B. Anthony's Birthday
+20	move	E04090	Susan B. Anthony Day	usobs/Civil rights & heritage		Lief, chat 34	
+21	rescope	E04090	Susan B. Anthony Day	national		Lief, chat 33	
+22	merge	E04068	Emancipation Day	E04521		Lief, chat 34	national; the District of Columbia keeps it as a day off
+23	merge	E04056	Alaska Day	E04492		Lief, chat 33	listed twice
+24	merge	E04060	Bunker Hill Day	E04506		Lief, chat 33	listed twice
+25	merge	E04061	Casimir Pulaski Day	E04508		Lief, chat 33	listed twice
+26	merge	E04069	Evacuation Day	E04523		Lief, chat 33	listed twice
+27	merge	E04524	Evacuation Day in Boston	E04523		Lief, chat 33	listed twice
+28	merge	E04076	Kamehameha Day	E04538		Lief, chat 33	listed twice
+29	merge	E04082	Nevada Day	E04568		Lief, chat 33	listed twice
+30	merge	E04083	Patriots' Day	E04571		Lief, chat 33	listed twice
+31	merge	E04084	Pioneer Day	E04573		Lief, chat 33	listed twice
+32	merge	E04086	Prince Jonah Kuhio Kalanianaole Day	E04576		Lief, chat 33	listed twice
+33	merge	E04089	Statehood Day	E04533		Lief, chat 33	listed twice
+34	merge	E04091	Town Meeting Day	E04600		Lief, chat 33	listed twice
+35	merge	E04584	Statehood Day in Arizona	E04498		Lief, chat 33	listed twice
+36	merge	E04059	Boxing Day	E04065		Lief, chat 34	South Carolina: one entry with Texas
+37	move	E04067	Election Day	usobs/State election days		Lief, chat 33	state election days get their own category
+38	move	E04073	General Election Day	usobs/State election days		Lief, chat 33	state election days get their own category
+39	move	E04085	Primary Election Day	usobs/State election days		Lief, chat 33	state election days get their own category
+40	drop	E04063	Confederate Memorial Day			Lief, chat 34	rule: no celebration rooted in slavery or the Confederacy
+41	drop	E04513	Confederate Memorial Day			Lief, chat 34	rule: no celebration rooted in slavery or the Confederacy
+42	drop	E04075	Jefferson Davis' birthday			Lief, chat 34	rule: no celebration rooted in slavery or the Confederacy
+43	drop	E01324	Jefferson Davis' Birthday			Lief, chat 34	rule: no celebration rooted in slavery or the Confederacy
+44	drop	E03387	Robert E. Lee's Birthday			Lief, chat 34	rule: no celebration rooted in slavery or the Confederacy
+45	drop	E03930	Confederate History Month			Lief, chat 34	rule: no celebration rooted in slavery or the Confederacy
+46	drop	E04561	National Lei Day			Lief, chat 34	11/11 is listed by aggregators only; Lei Day is 05/01 by Hawaii statute (HRS 8-13)
+47	tag	E04491	Alamo Day	US-TX		Lief, chat 33	
+48	tag	E04498	Arizona Statehood Day	US-AZ		Lief, chat 33	
+49	tag	E04507	California Admission Day	US-CA		Lief, chat 33	
+50	tag	E04520	Dyngus Day	US-NY	city=Buffalo	Lief, chat 33	verified chat 34: Buffalo, South Bend and Cleveland hold the large celebrations
+51	tag	E04520	Dyngus Day	US-IN	city=South Bend	Lief, chat 33	verified chat 34: Buffalo, South Bend and Cleveland hold the large celebrations
+52	tag	E04520	Dyngus Day	US-OH	city=Cleveland	Lief, chat 33	verified chat 34: Buffalo, South Bend and Cleveland hold the large celebrations
+53	tag	E04532	Hawaii Flag day	US-HI		Lief, chat 33	
+54	tag	E04541	Lei Day	US-HI		Lief, chat 33	
+55	tag	E04564	Native American Day (CA and NV)	US-CA		Lief, chat 33	
+56	tag	E04564	Native American Day (CA and NV)	US-NV		Lief, chat 33	
+57	tag	E04578	Rhode Island Independence Day	US-RI		Lief, chat 33	
+58	tag	E04585	Statehood Day in Kentucky	US-KY		Lief, chat 33	
+59	tag	E04586	Statehood Day in Tennessee	US-TN		Lief, chat 33	
+60	tag	E04589	Texas Independence Day	US-TX		Lief, chat 33	
+61	tag	E04598	V.I. Emancipation Day	US-VI		Lief, chat 33	
+62	rename	E04564	Native American Day (CA and NV)	Native American Day		Lief, chat 34	the states are tags now

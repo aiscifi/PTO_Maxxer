@@ -8,7 +8,7 @@ const years = tsv('settings.tsv').find(r => r.key === 'years').value.split(',').
 const FED = new Set(tsv('bank_holidays.tsv').map(r => r.date));
 const KEEP = t => t === 'public' || t === 'optional' || t === 'bank';
 const out = [];
-const subs = tsv('subdivisions.tsv');
+const subs = tsv('subdivisions.tsv').filter(s => s.group !== '-');
 for (const year of years) for (const cc of [...new Set(subs.map(s => s.country))]) {
   const natl = new Set(new H(cc, { languages: ['en'] }).getHolidays(year, 'en').map(h => h.date.slice(0, 10) + '|' + h.name));
   for (const s of subs.filter(x => x.country === cc)) {

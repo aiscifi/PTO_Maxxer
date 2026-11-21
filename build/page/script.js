@@ -1,5 +1,5 @@
 /*DATA*/
-// All data (days, categories, bank holidays, defaults) comes from META / PATHS / EV, generated from build/source tables.
+// All data (days, categories, bank holidays, defaults) comes from META / PATHS / PLACES / EVT / DT, generated from build/source tables.
 // PTO-009: three scenarios and the theme are kept in this browser's localStorage. Nothing leaves the browser.
 // Several years in a row (META.years); day numbers count from Jan 1 of the first. Lead-in day before, lead-out days after: view only.
 const YEARS = META.years, YEAR = YEARS[0], YLAST = YEARS[YEARS.length - 1];
@@ -127,12 +127,24 @@ const SEL = new Set(TOP.filter(t => t.def).flatMap(t => LEAVES_OF(t.id)));
 // ---------- events by day (offset 1 for the lead-in day before Jan 1) ----------
 const OFF = 1, BYDAY = Array.from({ length: NDAYS + OFF + LEADOUT }, () => []);
 const at = i => BYDAY[i + OFF] || [];
-for (const [i, n, pi, p, s, al] of EV) { const path = PATHS[pi]; at(i).push({ n, path, top: topOf(path), p, src: SRC[s], al: al ? al.split("|") : null }); }
+// PTO-155: EVT is one row per event [id, name, path, popular, source, aliases, scope, place tags]; DT is one row per date
+// [day, event, places that keep this date (0 = all of the event's), substitute day]. A place tag is [place, day off (1 yes,
+// 2 optional), city]. The label names states and provinces in full (Lief, chat 34: no postal codes; a city where one is set):
+// on a state event (scope 2) every tag, on any other event only a date that some places alone keep.
+const placeLabel = (v, dpl) => {
+  const tags = (v[7] || []).filter(t => dpl ? dpl.includes(t[0]) : v[6] === 2); if (!tags.length) return "";
+  const names = k => tags.filter(t => (t[1] === 2) === k).map(t => t[2] || PLACES[t[0]][1]).sort((a, b) => a.localeCompare(b)).join(", ");
+  const yes = names(false), opt = names(true);
+  return yes + (yes && opt ? "; " : "") + (opt ? opt + " (not statutory)" : "");
+};
+for (const [i, ei, dpl, sub] of DT) { const v = EVT[ei], path = PATHS[v[2]];
+  at(i).push({ id: v[0], n: sub ? v[1] + " (substitute day)" : v[1], path, top: topOf(path), p: v[3], src: SRC[v[4]], al: v[5] ? v[5].split("|") : null, pl: placeLabel(v, dpl) }); }
 for (const h of BANK) at(h.i).unshift({ n: bankLabel(h), path: "bank", top: "bank", p: 1, src: { tag: "" }, bank: h.id });
 at(META.leadIn.i).push({ n: META.leadIn.name, path: "common/Popular days", top: "common", p: 1, src: SRC[0] });
 const COUNT = {}; for (const day of BYDAY) for (const e of day) COUNT[e.path] = (COUNT[e.path] || 0) + 1;
 const countOf = paths => paths.reduce((s, p) => s + (COUNT[p] || 0), 0);
-const srcTag = e => (e.top === "world" || e.top === "region" ? ` <span class="src">${esc(leafName(e.path))}</span>` : "") + (e.src && e.src.tag ? ` <span class="src">${esc(e.src.tag)}</span>` : "");
+const placeOf = e => e.pl || (e.top === "world" ? leafName(e.path) : "");
+const srcTag = e => (placeOf(e) ? ` <span class="src${placeOf(e).includes(",") ? " pl" : ""}">${esc(placeOf(e))}</span>` : "") + (e.src && e.src.tag ? ` <span class="src">${esc(e.src.tag)}</span>` : "");
 
 // ---------- day status ----------
 const bankAt = i => BANK.find(h => h.i === i && S.bank[h.id]);
@@ -1301,9 +1313,8 @@ const BRKNAME = new Map();                                  // first day off -> 
 let curBreak = null;                                        // the break to outline in PTO Requests
 // An occasion keeps its own name. Only the few that are conventionally said without the trailing
 // word lose it, so we get "Thanksgiving break" but "Mother's Day break" and "Memorial Day break".
-// This is display copy, not calendar data; see pto-decisions.md PTO-066 on moving it to a table.
-const DROP_TAIL = new Set(["Thanksgiving Day", "Christmas Day", "New Year's Day", "Easter Sunday", "Halloween Day"]);
-const occName = n => DROP_TAIL.has(n) ? n.replace(/\s+\w+$/, "") : n;
+// The list is build/source/short_names.tsv.
+const occName = n => META.short[n] || n;                   // short_names.tsv (was DROP_TAIL in this file until PTO-155)
 const holShort = n => /Martin Luther King/.test(n) ? "MLK" : occName(n.replace(/^Birthday of /, ""));
 // PTO-067 (Lief, chat 29): a break is named for every Employer Holiday and every Important day it holds, in date
 // order, each once. Popular days no longer name a break. The Important set is a table (important.tsv) until
@@ -1541,7 +1552,7 @@ $("req-print").addEventListener("click", async () => {
   b.disabled = true; b.textContent = "Preparing…"; await printPdf(); b.disabled = false; b.textContent = "Print";
 });
 // ---------- search ----------
-const ALL = []; BYDAY.forEach((day, k) => day.forEach(e => ALL.push({ i: k - OFF, e, k: (e.n + " " + (e.al || []).join(" ") + " " + (e.top === "world" || e.top === "region" ? leafName(e.path) : "")).toLowerCase() })));
+const ALL = []; BYDAY.forEach((day, k) => day.forEach(e => ALL.push({ i: k - OFF, e, k: (e.n + " " + (e.al || []).join(" ") + " " + placeOf(e)).toLowerCase() })));
 $("q").addEventListener("input", () => {
   const v = $("q").value.trim().toLowerCase(), r = $("results");
   if (v.length < 2) { r.hidden = true; return; }

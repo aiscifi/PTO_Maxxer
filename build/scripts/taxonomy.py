@@ -9,6 +9,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from tables import tsv, items, settings
 from rules import Rules
 from dedup import merge
+import events
 
 SET = settings()
 D = json.load(open('caldata.json'))
@@ -41,19 +42,28 @@ for e in D['entries']:
 for w in D['world']:
     c = COUNTRY[w['c']]
     rows.append([doy(w['d']), w['n'], f"world/{c['region']}/{c['name']}", 1, SRC.index('world')])
+OPT = set()
 for r in D['regional']:
     s = SUBDIV[(r['c'], r['s'])]
-    rows.append([doy(r['d']), r['n'] + (' (not statutory)' if r['opt'] else ''), f"region/{s['group']}/{s['name']}", 1,
-                 SRC.index('added' if r.get('added') else 'regional')])
+    row = [doy(r['d']), r['n'], f"region/{r['c']}/{r['c']}-{r['s']}", 1, SRC.index('added' if r.get('added') else 'regional')]
+    if r['opt']: OPT.add(tuple(row[:3]))               # not statutory: the optional day-off marker on the place tag (PTO-155)
+    rows.append(row)
 
 BANK = tsv('bank_holidays.tsv')
 rows, merged, dropped = merge(rows, [(doy(b['date']), b['name']) for b in BANK])
 print('dedup: merged', merged, 'dropped as Federal Reserve duplicates', dropped)
-paths = sorted({r[2] for r in rows})
-cnt = Counter(r[2] for r in rows)
+# PTO-155: events, place tags and dates; then Lief's decisions (curation.tsv)
+E = events.identify(rows, OPT, {c['name']: c['code'] for c in COUNTRY.values()})
+for e in E.values(): e.srcid = SRC[e.src]; e.key_cat = e.cat
+B = events.assign_ids(E)
+iso = lambda d: (base + datetime.timedelta(days=d)).isoformat()
+year_doy = lambda y: (doy(f'{y}-01-01'), doy(f'{y + 1}-01-01')) if isinstance(y, int) else doy(y)
+for n, act, k in events.curate(B, year_doy): print(f'curation {n}: {act} x{k}')
+place_name = lambda p: SUBDIV[tuple(p.split('-'))]['name'] if '-' in p else COUNTRY[p]['name']
+paths, places, evt, dt, live = events.page_data(B, place_name, SRC.index)
+events.write_tables(live, iso)
+cnt = Counter(paths[evt[r[1]][2]] for r in dt)
 for p in paths: print(f'{cnt[p]:5d}  {p}')
-P = {p: i for i, p in enumerate(paths)}
-out = sorted([[r[0], r[1], P[r[2]], r[3], r[4]] + (['|'.join(r[5])] if r[5] else []) for r in rows], key=lambda x: (x[0], x[2], x[1]))
 meta = {
     'years': YEARS,
     'leadIn': {'i': doy(SET['lead_in_date']), 'name': SET['lead_in_name']},
@@ -71,11 +81,12 @@ meta = {
     'mandated': [{'set': m['set'], 'name': m['name'], 'a': m['from'], 'b': m['to']} for m in tsv('mandated.tsv')],
     'important': {'names': [r['value'] for r in tsv('important.tsv') if r['kind'] == 'name'],
                   'leaves': [r['value'] for r in tsv('important.tsv') if r['kind'] == 'leaf']},
+    'short': {r['name']: r['short'] for r in tsv('short_names.tsv')},
 }
 for b in meta['bank']:
     b['of'] = next((r['observed_of'] for r in BANK if r['id'] == b['id']), '') or b['id']
-js = ('const PATHS=' + json.dumps(paths, ensure_ascii=False) + ';\nconst EV=' + json.dumps(out, ensure_ascii=False, separators=(',', ':'))
-      + ';\nconst META=' + json.dumps(meta, ensure_ascii=False) + ';')
+dump = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
+js = ('const PATHS=' + json.dumps(paths, ensure_ascii=False) + ';\nconst PLACES=' + dump(places) + ';\nconst EVT=' + dump(evt)
+      + ';\nconst DT=' + dump(dt) + ';\nconst META=' + json.dumps(meta, ensure_ascii=False) + ';')
 open('data2.js', 'w').write(js)
-json.dump([[r[1], r[2]] for r in rows], open('review.json', 'w'), ensure_ascii=False)
-print(len(js), len(out))
+print(len(js), len(evt), len(dt))

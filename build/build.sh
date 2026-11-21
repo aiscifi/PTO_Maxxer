@@ -5,4 +5,5 @@
 set -e
 rm -rf work && mkdir work && cp source/* work/
 (cd work && python3 ../scripts/build.py > /dev/null && python3 ../scripts/taxonomy.py | tail -1)
+cp work/events.tsv source/events.tsv   # PTO-155: the id registry is kept
 python3 scripts/assemble.py

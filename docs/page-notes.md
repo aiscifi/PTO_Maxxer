@@ -112,3 +112,9 @@ Lief (chat 26) wants the header and scenarios UX revisited: PTO-113 at 0.8, whic
 Reset buttons.
 
 Lief reviews on the real page, so publish early and expect rounds; PTO-117 took five.
+
+**0.7, v0.7.b (chat 34, PTO-155).** The page reads `EVT` and `DT` in one loop near `BYDAY`; a day entry now carries `id` and
+`pl` (the place label, state and province names in full, built by `placeLabel`). `placeOf(e)` is the label or, for Public
+holidays abroad, the country leaf; `srcTag` and the search key use it. A label with a comma takes `.src.pl` so it wraps.
+`occName` reads `META.short`. The `region` category is gone. Before/after check used for this build: decode both data
+blocks to (day, name, category, popular, source, aliases) and diff; every difference must trace to a `curation.tsv` row.

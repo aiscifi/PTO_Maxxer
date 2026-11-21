@@ -1,0 +1,8 @@
+# PTO-155 (was DROP_TAIL in the page code, PTO-066): occasions said without their trailing word, so a break reads
+# "Thanksgiving break" but "Memorial Day break". Display copy for break titles; an exact name and its short form.
+name	short
+Thanksgiving Day	Thanksgiving
+Christmas Day	Christmas
+New Year's Day	New Year's
+Easter Sunday	Easter
+Halloween Day	Halloween

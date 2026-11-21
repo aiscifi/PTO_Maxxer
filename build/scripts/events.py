@@ -1,0 +1,149 @@
+"""PTO-155: the event structure. Turns the merged day rows into four tables and the page data.
+  Events   one row per event, with a permanent id (events.tsv keeps the ids; the build only ever appends).
+  Places   event + place (US-MA, CA-ON, DE), with the day-off marker (yes / optional / blank) and an optional city.
+  Dates    event + day, with the places that keep that date when they differ, and a 'substitute' mark.
+  Curation Lief's decisions as rows (curation.tsv), applied after the sources are read, so a re-import cannot undo one.
+Identity: a key of top category, country and name. Place sections fold by name inside a country (region) or stay
+per country (world, until the Abroad review). No data lives in this file."""
+import sys, os
+from collections import Counter
+sys.path.insert(0, os.path.dirname(__file__))
+from tables import tsv
+
+SUB, NOT_STAT = ' (substitute day)', ' (not statutory)'
+SCOPES = ['general', 'national', 'state', 'abroad']
+OFF = {'': 0, 'yes': 1, 'optional': 2}
+TYPE_TOP = {'world': 'holiday', 'region': 'holiday', 'relig': 'religious', 'sport': 'sport', 'months': 'month'}
+SKY = ('common/Moon phases', 'common/Seasons & clock changes')
+
+class Ev:
+    def __init__(s, key, name, cat, src):
+        s.key, s.name, s.cat, s.src = key, name, cat, src
+        s.pop, s.al, s.places, s.dates, s.names = 0, [], {}, {}, Counter()   # places: code -> [off, city]; dates: doy -> [set|None, as]
+        top = cat.split('/')[0]
+        s.type = 'sky' if cat in SKY else TYPE_TOP.get(top, 'observance')
+        s.scope = 'abroad' if top == 'world' else 'state' if top == 'region' or cat == 'usobs/State & local' else 'national' if top == 'usobs' else 'general'
+    def alias(s, n):
+        if n and n.lower() != s.name.lower() and n not in s.al: s.al.append(n)
+
+def identify(rows, opt, country_code):
+    """rows: [doy, name, path, popular, src, aliases]. opt: {(doy, name, path)} of optional (not statutory) region rows."""
+    E = {}
+    for doy, name, path, pop, src, al in rows:
+        parts = path.split('/'); top = parts[0]; place = None; as_ = ''
+        if top == 'region':                                  # region/<country>/<country>-<subdivision>
+            if name.endswith(SUB): name, as_ = name[:-len(SUB)], 'substitute'
+            key, cat, place = f'region|{parts[1]}|{name.lower()}', f'region/{parts[1]}', parts[2]
+        elif top == 'world':
+            place = country_code[parts[2]]; key, cat = f'world|{place}|{name}', path
+        else:
+            key, cat = f'{top}||{name}', path
+        e = E.get(key) or E.setdefault(key, Ev(key, name, cat, src))
+        if e.cat != cat: raise SystemExit(f'events: {name!r} is read into two categories of one section: {e.cat} and {cat}')
+        e.names[name] += 1; e.pop = max(e.pop, pop)
+        for a in al: e.alias(a)
+        d = e.dates.setdefault(doy, [set() if place else None, as_])
+        if place:
+            d[0].add(place)
+            o = 'optional' if (doy, name + (SUB if as_ else ''), path) in opt else 'yes'
+            cur = e.places.get(place)
+            e.places[place] = [o if cur is None or cur[0] == o else 'yes', '']
+    for e in E.values():
+        if e.cat.startswith('region/'): e.name = sorted(e.names.items(), key=lambda t: (-t[1], t[0]))[0][0]
+        for d in e.dates.values():
+            if d[0] is not None and d[0] == set(e.places): d[0] = None      # None: every place the event is tagged with
+    return E
+
+def assign_ids(E, path='events.tsv'):
+    """Permanent ids. A key already in events.tsv keeps its id; a new key takes the next number; nothing is reused."""
+    old = tsv(path) if os.path.exists(path) else []
+    ids = {r['key']: r['id'] for r in old}
+    nxt = max([int(i[1:]) for i in ids.values()] or [0]) + 1
+    for k in sorted(E):
+        if k not in ids: ids[k] = f'E{nxt:05d}'; nxt += 1
+    for k, e in E.items(): e.id = ids[k]
+    gone = {r['key']: r for r in old if r['key'] not in E}
+    head = ['id', 'key', 'name', 'category', 'type', 'scope', 'popular', 'source', 'aliases', 'live']
+    lines = {e.id: [e.id, e.key, e.name, e.cat, e.type, e.scope, str(e.pop), e.srcid, '|'.join(e.al), 'yes'] for e in E.values()}
+    for k, r in gone.items(): lines[r['id']] = [r.get(h, '') for h in head[:-1]] + ['no']
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write('# PTO-155: one row per event as the sources give it, before curation.tsv is applied. Written by the build (scripts/events.py).\n'
+                '# id is permanent: the build appends and never renumbers or reuses. key is what a re-import is matched on. live no: the sources\n'
+                '# no longer carry it. Never edit by hand: a change to an event is a row in curation.tsv.\n')
+        f.write('\t'.join(head) + '\n')
+        for i in sorted(lines): f.write('\t'.join(lines[i]) + '\n')
+    return {e.id: e for e in E.values()}
+
+def curate(B, year_doy, path='curation.tsv'):
+    """Apply Lief's decisions in order. event: an id, or cat:<category prefix> for every event read into it."""
+    done = []
+    def get(i, n):
+        if i not in B: raise SystemExit(f'curation row {n}: no event {i} (dropped or merged by an earlier row?)')
+        return B[i]
+    for r in tsv(path):
+        n, act, to = r['n'], r['action'], r['to']
+        val = dict(x.split('=', 1) for x in r['value'].split(';') if x)
+        sel = [e for e in B.values() if e.key_cat.startswith(r['event'][4:])] if r['event'].startswith('cat:') else [get(r['event'], n)]
+        if not r['event'].startswith('cat:') and r['name'] and sel[0].name != r['name'] and r['name'] not in sel[0].al:
+            raise SystemExit(f"curation row {n}: {r['event']} is {sel[0].name!r}, the row says {r['name']!r}")
+        for e in sel:
+            if act == 'move': e.cat = to
+            elif act == 'rescope': e.scope = to
+            elif act == 'rename': old = e.name; e.name = to; e.alias(old); e.al = [a for a in e.al if a.lower() != to.lower()]
+            elif act == 'drop': del B[e.id]
+            elif act == 'tag': e.places[to] = [val.get('day_off', ''), val.get('city', '')]
+            elif act == 'date':                               # to: YYYY-MM-DD, the event's own date that year
+                y = int(to[:4]); lo, hi = year_doy(y)
+                for d in [d for d, v in e.dates.items() if lo <= d < hi and v[0] is None]: del e.dates[d]
+                e.dates[year_doy(to)] = [None, '']
+            elif act == 'merge':
+                b = get(to, n)
+                if b.places and b.scope == 'state':          # a state event's own dates stay its own places only
+                    for d, v in b.dates.items():
+                        if v[0] is None and d not in e.dates: v[0] = set(b.places)
+                for d, v in e.dates.items():
+                    pl = v[0] if v[0] is not None else (set(e.places) or None)
+                    if d in b.dates:
+                        if b.dates[d][0] is not None: b.dates[d][0] = None if pl is None else b.dates[d][0] | pl
+                    else: b.dates[d] = [pl, v[1]]
+                for p, t in e.places.items():
+                    if p not in b.places or (t[0] == 'yes' and b.places[p][0] != 'yes'): b.places[p] = [t[0], b.places.get(p, t)[1] or t[1]]
+                b.alias(e.name)
+                for a in e.al: b.alias(a)
+                b.pop = max(b.pop, e.pop); del B[e.id]
+            else: raise SystemExit(f'curation row {n}: unknown action {act!r}')
+        done.append((n, act, len(sel)))
+    for e in B.values():
+        for v in e.dates.values():
+            if v[0] is not None and v[0] == set(e.places) and e.scope == 'state': v[0] = None
+    return done
+
+def page_data(B, place_name, src_index):
+    """PATHS, PLACES, EVT (one row per event), DT (one row per date), in the page's day order."""
+    live = [e for e in B.values() if e.dates]
+    paths = sorted({e.cat for e in live}); P = {p: i for i, p in enumerate(paths)}
+    used = sorted({p for e in live for p in e.places}); PL = {p: i for i, p in enumerate(used)}
+    live.sort(key=lambda e: e.id); X = {e.id: i for i, e in enumerate(live)}
+    evt = []
+    for e in live:
+        row = [int(e.id[1:]), e.name, P[e.cat], e.pop, src_index(e.srcid), '|'.join(e.al), SCOPES.index(e.scope)]
+        if e.places: row.append([[PL[p], OFF[t[0]]] + ([t[1]] if t[1] else []) for p, t in sorted(e.places.items())])
+        evt.append(row)
+    dt = []
+    for e in live:
+        for d, v in e.dates.items():
+            row = [d, X[e.id]]
+            if v[0] is not None or v[1]: row.append(sorted(PL[p] for p in v[0]) if v[0] is not None else 0)
+            if v[1]: row.append(1)
+            dt.append((d, P[e.cat], e.name, row))
+    dt.sort(key=lambda t: t[:3])
+    return paths, [[p, place_name(p)] for p in used], evt, [t[3] for t in dt], live
+
+def write_tables(live, iso):
+    """The three tables after curation, for reading (build/work, not tracked)."""
+    w = lambda name, head, rows: open(name, 'w', encoding='utf-8').write('\n'.join('\t'.join(map(str, r)) for r in [head] + rows) + '\n')
+    w('final_events.tsv', ['id', 'name', 'aliases', 'category', 'type', 'scope', 'popular', 'source'],
+      [[e.id, e.name, '|'.join(e.al), e.cat, e.type, e.scope, e.pop, e.srcid] for e in live])
+    w('final_places.tsv', ['event', 'name', 'place', 'day_off', 'city'], [[e.id, e.name, p, t[0], t[1]] for e in live for p, t in sorted(e.places.items())])
+    w('final_dates.tsv', ['event', 'name', 'year', 'date', 'end', 'place', 'as'],
+      [[e.id, e.name, iso(d)[:4], iso(d), '', ','.join(sorted(v[0])) if v[0] is not None else '', v[1]] for e in live for d, v in sorted(e.dates.items())])
