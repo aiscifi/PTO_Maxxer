@@ -55,10 +55,11 @@ PTO-047	Export	2.0		Open	backlog	Share image of the plan	Low-Med	Medium	S10	Vaca
 PTO-065	Export	2.0		Open	backlog	Date format in Copy/PDF output follows the user geography	Medium	Low-Med	NEW17	Added by Lief, chat 10 as a future item.
 PTO-077	Planner	2.0		Open	backlog	Week start follows the user geography	Low-Med	Low-Med	NEW29	Added by Lief, chat 13 alongside PTO-075: the Sunday-first week is a US convention, and most of Europe and much of Asia start on Monday.
 PTO-086	Planner	2.0		Open	backlog	Multi-holiday-calendar selector	High	High	NEW38	Added by Lief, chat 15, generalising PTO-079: "my employer should not be a factor in building this tool.
-PTO-123	Calendar	2.0		Open	backlog	Non-US countries: holiday and observance registry, country by country	Medium	High		Added by Lief, chat 20. One country at a time, official sources first, marked complete in a registry.
+PTO-123	Calendar	2.0		Open	backlog	Non-US countries, part 1: Canada and Mexico (Greenland, as Denmark, perhaps here: TBD)	Medium	High		Added by Lief, chat 20. One country at a time, official sources first, marked complete in a registry.
 PTO-147	Planner	2.0		Open	backlog	Evaluate: truncate a full-year plan into another plan at a specific date, carrying its PTO over as pre-existing	Low	High		Lief, chat 30. May never be used: effort/reward evaluation first
 PTO-150	Export	2.0		Open	backlog	My plan PDF as a formatted plan with boxes and drawings	Medium	High		Lief, chat 30
 PTO-158	Calendar	2.0		Open	backlog	Identify all state-specific election days	Low	Medium		Lief, chat 33. State election days move to their own category.
+PTO-160	Calendar	2.0		Open	backlog	Non-US countries, part 2: outside North America, country by country	Medium	High		Split from PTO-123 by Lief, chat 34
 PTO-048	Planner	3.0		Open	backlog	Accrual timeline	Medium	Medium	C13d	Depends on whether PTO accrues per pay period.
 PTO-049	Release	3.0		Open	backlog	Additional languages	Low	High	C15	US bank niche
 PTO-050	Planner	3.0		Open	backlog	Hours-based PTO planner (was half-day PTO)	Medium	High	S1	Excluded as an assumption in chat 1, never revisited.
