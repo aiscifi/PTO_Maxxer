@@ -9,7 +9,7 @@ Last updated: 11/21/2026 (chat 34: event structure built, the event as anchor; v
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.7.f**, version id `VERSIONID`, sha256 `649d8a98...038bd730e59c4a69` (checked against
+- Live version: **v0.7.f**, version id `1795298056-94e4`, sha256 `649d8a98...038bd730e59c4a69` (checked against
   `list_files` after the publish, chat 34). The next publish label is **v0.7.g**; Lief, chat 32: past .z a label takes a suffix (v0.6.z.1) (labels carry the backlog version being worked). Labels carry the backlog
   version being worked (Lief, chat 28); v0.4.y and v0.5.a are the same page.
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
