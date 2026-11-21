@@ -1,5 +1,5 @@
 ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note
-PTO-155	Calendar	0.7	1	Open	backlog	Event structure: permanent event ids, place tags, dates and a curation table; then category-by-category review with a pre-screen	High	High		Lief, chat 33. Replaces the 200-sample review. Carries the known data defects too.
+PTO-155	Calendar	0.7	1	In progress	backlog	Event structure: permanent event ids, place tags, dates and a curation table; then category-by-category review with a pre-screen	High	High		Lief, chat 33. Replaces the 200-sample review. Carries the known data defects too.
 PTO-017	Calendar	0.7	2	Open	backlog	Category review by Lief	Low now	Low (your time)	C17	Includes the bucket cleanups
 PTO-018	Calendar	0.7	3	Open	backlog	Split oversized novelty leaf; clean advocacy bucket	Low	Medium	S7	Do together with the category review
 PTO-157	Calendar	0.7	4	Open	backlog	State list: legal holidays and statehood days for every US state and DC, from each state's statute	Medium	Medium		Lief, chat 33: the State & local list is thin. Includes the Patriots' Day check.
