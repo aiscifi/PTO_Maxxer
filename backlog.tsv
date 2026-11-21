@@ -1,25 +1,4 @@
 ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note
-PTO-067	Planner	0.6	1	Done	backlog	Which anchor names a break when a break holds more than one	Medium	Low-Med	NEW19	Employer Holidays name a break, all of them; else the month. Important set empty until PTO-139 (v0.6.b). Lief, chat 29
-PTO-140	UX	0.6	2	Done	backlog	PTO Inputs collapsed by default, now that the left pane is tab driven	Low	Low		PTO Inputs collapsed at load (v0.6.b). Lief, chat 29
-PTO-142	UX	0.6	3	Done	backlog	Center pane: the line between the legend/search and the calendar matches the left pane's line under its tabs	Low	Low		One 2px line level across the three panes; legend reads Holiday (v0.6.c). Lief, chat 29
-PTO-141	UX	0.6	4	Done	backlog	Tab structure for the right pane, to display the Day details	Medium	Medium		Two tabs, PTO Requests and Day details (v0.6.c). Lief, chat 29
-PTO-015	Planner	0.6	5	Done	backlog	Efficiency display (x ratio + totals)	High	Low	C9	Multiplier on the Maxxer card, break card and summary (v0.6.c); the user's text is PTO-137. Lief, chat 29
-PTO-137	Export	0.6	6	Done	backlog	Two text versions of the PTO request: the HR request as today, and an explanatory version for the user	Medium	Low		Lief, chat 29. The explanatory version carries the holidays, full dates, PTO used and so on
-PTO-138	Export	0.6	7	Done	backlog	Preview both text versions in the page, without copy, paste or print	Medium	Low		Lief, chat 29. Download and email are 2.0
-PTO-020	Planner	0.6	8	Done	backlog	Time-period selector + 2028 header + period PTO calculator	High	High	C1	Three parts, one feature.
-PTO-013	Planner	0.6	9	Done	backlog	Year pills follow the window: rolling 12-month periods once the window starts today	Medium	Low	C6	2027 / 2028 pills built under PTO-106 at v0.4.y; this row keeps the rolling-window part, with PTO-020
-PTO-132	Planner	0.6	10	Done	backlog	Start the plan mid-year from a current balance; pre-booked PTO goes with it	High	Medium		Added by Lief, chat 27. Split from PTO-095; pairs with PTO-020.
-PTO-149	Planner	0.6	10	Done	backlog	Special PTO section: Mandated/leave and Pre-existing under pills; both as greyed cards in line in PTO Requests and My plan, mirrored with their entries	High	High		Lief, chat 30. Titles to review. Takes over the pre-existing work from PTO-132
-PTO-133	Planner	0.6	12	Rejected	backlog	Accrual cap: a maximum balance where accrual stops; how to show and integrate it	Medium	Medium		Added by Lief, chat 27. Split from PTO-095.
-PTO-129	Planner	0.6	13	Done	backlog	Accrual rate per payday as a box the user can set in PTO Inputs (was: defaults by work schedule type)	Medium	Medium		Added by Lief, chat 27.
-PTO-022	Planner	0.6	14	Done	backlog	Auto-plan button	Med-High	Medium	C8	Competitor parity; candidates stay the default
-PTO-021	Planner	0.6	15	Done	backlog	Strategy presets (long weekend / week / extended)	Medium	Medium	C7	Re-ranks existing candidates.
-PTO-016	Planner	0.6		Rejected	backlog	Merged multi-holiday breaks	Medium	Medium	C10	Rejected by Lief, chat 29: the cards are functional as-is and stay independent
-PTO-099	Calendar	0.6		Rejected	backlog	Christmas Eve and New Year Eve label collisions	Low	Low	NEW51	Rejected by Lief, chat 29: both readings are correct as stated; nobody will perceive it year to year
-PTO-143	Calendar	0.6		Done	backlog	Day details: the days in other categories listed in full, no click; astronomical and religious above the fun days	Medium	Low		Other categories listed in full, astronomical and religious first, fun last (v0.6.d). Lief, chat 29
-PTO-148	Planner	0.6		Done	backlog	PTO Maxxer builds on pre-existing PTO days	Medium	Medium		Lief, chat 30: log the candidate. Today no card is built across a pre-existing day
-PTO-151	UX	0.6		Done	backlog	Tune-ups before PTO-133: Calendar View title, PTO Maxxer as the opening tab with both years on, header follows the year pills, notes and search move to Events, Leave/Shutdown in the legend, legend spacing, larger Copy to and Reset	Medium	Low		Lief, chat 31
-PTO-153	UX	0.6		In progress	backlog	Header counts pre-approved PTO: Available matches PTO Inputs and Selected includes the pre-approved days				Lief, chat 32
 PTO-122	Calendar	0.7	1	Open	backlog	Event provenance: source link, license and authority tier for every calendar entry	High	High		Added by Lief, chat 20. Umbrella for the 0.7 data effort: re-source every entry independently of calendarr.
 PTO-123	Calendar	0.7	2	Open	backlog	Country-by-country holiday and observance registry	Medium	High		Added by Lief, chat 20. One country at a time, official sources first, marked complete in a registry.
 PTO-139	Calendar	0.7	3	Open	backlog	Event attribute: Company Holiday, Important Holiday or Event; mark a whole category Important at once	High	Medium		Lief, chat 29. For example Religious -> Jewish. PTO-067 reads it; a default set is seeded there
@@ -154,7 +133,28 @@ PTO-106	UX	0.5		Done	closed	Avoid a scroll inside a scroll in the left pane	Medi
 PTO-108	UX	0.5		Done	closed	A pattern inventory for the page, checked before drawing anything new	Medium	Low	NEW60	docs/patterns.md; approved by Lief, chat 28
 PTO-135	UX	0.5		Done	closed	Collapsible left and right panes: a chevron on each boundary line; replaces Expand calendar	Medium	Medium		Collapsible panes with boundary handles; approved by Lief chat 28 (v0.5.b); drawer shut by the handle from v0.5.c
 PTO-136	UX	0.5		Done	closed	Consistency pass: one type scale, one set of radii, one pill size, one selected look across tabs, pills and segmented controls	Medium	Medium		One selected look (option C), 8 type sizes, 4 radii, one pill size; approved by Lief chat 28 (v0.5.c), open to iteration in 0.8
+PTO-067	Planner	0.6	1	Done	closed	Which anchor names a break when a break holds more than one	Medium	Low-Med	NEW19	Employer Holidays name a break, all of them; else the month. Important set empty until PTO-139 (v0.6.b). Lief, chat 29
+PTO-140	UX	0.6	2	Done	closed	PTO Inputs collapsed by default, now that the left pane is tab driven	Low	Low		PTO Inputs collapsed at load (v0.6.b). Lief, chat 29
+PTO-142	UX	0.6	3	Done	closed	Center pane: the line between the legend/search and the calendar matches the left pane's line under its tabs	Low	Low		One 2px line level across the three panes; legend reads Holiday (v0.6.c). Lief, chat 29
+PTO-141	UX	0.6	4	Done	closed	Tab structure for the right pane, to display the Day details	Medium	Medium		Two tabs, PTO Requests and Day details (v0.6.c). Lief, chat 29
+PTO-015	Planner	0.6	5	Done	closed	Efficiency display (x ratio + totals)	High	Low	C9	Multiplier on the Maxxer card, break card and summary (v0.6.c); the user's text is PTO-137. Lief, chat 29
+PTO-137	Export	0.6	6	Done	closed	Two text versions of the PTO request: the HR request as today, and an explanatory version for the user	Medium	Low		Lief, chat 29. The explanatory version carries the holidays, full dates, PTO used and so on
+PTO-138	Export	0.6	7	Done	closed	Preview both text versions in the page, without copy, paste or print	Medium	Low		Lief, chat 29. Download and email are 2.0
+PTO-020	Planner	0.6	8	Done	closed	Time-period selector + 2028 header + period PTO calculator	High	High	C1	Three parts, one feature.
+PTO-013	Planner	0.6	9	Done	closed	Year pills follow the window: rolling 12-month periods once the window starts today	Medium	Low	C6	2027 / 2028 pills built under PTO-106 at v0.4.y; this row keeps the rolling-window part, with PTO-020
+PTO-132	Planner	0.6	10	Done	closed	Start the plan mid-year from a current balance; pre-booked PTO goes with it	High	Medium		Added by Lief, chat 27. Split from PTO-095; pairs with PTO-020.
+PTO-149	Planner	0.6	10	Done	closed	Special PTO section: Mandated/leave and Pre-existing under pills; both as greyed cards in line in PTO Requests and My plan, mirrored with their entries	High	High		Lief, chat 30. Titles to review. Takes over the pre-existing work from PTO-132
 PTO-092	Planner	0.6	11	Merged	closed	Left-pane section for entering specific PTO dates	Medium	Medium	NEW44	Added by Lief, chat 17: "Create a new section in the Left Pane that the user can enter their PTO days.
+PTO-133	Planner	0.6	12	Rejected	closed	Accrual cap: a maximum balance where accrual stops; how to show and integrate it	Medium	Medium		Added by Lief, chat 27. Split from PTO-095.
+PTO-129	Planner	0.6	13	Done	closed	Accrual rate per payday as a box the user can set in PTO Inputs (was: defaults by work schedule type)	Medium	Medium		Added by Lief, chat 27.
+PTO-022	Planner	0.6	14	Done	closed	Auto-plan button	Med-High	Medium	C8	Competitor parity; candidates stay the default
+PTO-021	Planner	0.6	15	Done	closed	Strategy presets (long weekend / week / extended)	Medium	Medium	C7	Re-ranks existing candidates.
+PTO-016	Planner	0.6		Rejected	closed	Merged multi-holiday breaks	Medium	Medium	C10	Rejected by Lief, chat 29: the cards are functional as-is and stay independent
+PTO-099	Calendar	0.6		Rejected	closed	Christmas Eve and New Year Eve label collisions	Low	Low	NEW51	Rejected by Lief, chat 29: both readings are correct as stated; nobody will perceive it year to year
+PTO-143	Calendar	0.6		Done	closed	Day details: the days in other categories listed in full, no click; astronomical and religious above the fun days	Medium	Low		Other categories listed in full, astronomical and religious first, fun last (v0.6.d). Lief, chat 29
+PTO-148	Planner	0.6		Done	closed	PTO Maxxer builds on pre-existing PTO days	Medium	Medium		Lief, chat 30: log the candidate. Today no card is built across a pre-existing day
+PTO-151	UX	0.6		Done	closed	Tune-ups before PTO-133: Calendar View title, PTO Maxxer as the opening tab with both years on, header follows the year pills, notes and search move to Events, Leave/Shutdown in the legend, legend spacing, larger Copy to and Reset	Medium	Low		Lief, chat 31
+PTO-153	UX	0.6		Done	closed	Header counts pre-approved PTO: Available matches PTO Inputs and Selected includes the pre-approved days				Lief, chat 32
 PTO-X01	Planner	-		Rejected	closed	Import personal dates from Google Contacts / Calendar			C12b	Lief, chat 6.
 PTO-X02	Export	-		Rejected	closed	CSV download of the request			C14b	Lief, chat 6.
 PTO-X03	Release	-		Rejected	closed	Usefulness test with 3-5 coworkers			R12	Lief, chat 6

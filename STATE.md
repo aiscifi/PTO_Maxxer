@@ -3,7 +3,7 @@
 One page, maintained by Claude at the close of each main-thread session. Procedure and the two-thread
 rules are in `README.md`; style is in `docs/working-agreement.md`. Rows, statuses and the current
 version are not restated here: run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/20/2026 (chat 32, in progress: v0.6.x is live and awaits Lief's review; PTO-022 and PTO-021 are Done, closed by Lief; PTO-153 is In progress).
+Last updated: 11/20/2026 (close of chat 32; 0.6 is closed, everything through v0.6.x reviewed and approved by Lief. Chat 33 opens 0.7).
 
 **The 0.7 event data thread (PTO-122, PTO-123) runs in parallel: `docs/data-sources/EVENT-DATA-STATE.md`.
 Not restated here.**
@@ -13,7 +13,7 @@ Not restated here.**
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
 - Live version: **v0.6.x**, version id `1795224470-dca5`, sha256 `88676a3a...2eb1cba6bfe403659e66d` (checked against
-  `list_files` after the publish, chat 32). The next publish label is **v0.6.y**; Lief, chat 32: past v0.6.z the label takes a suffix (v0.6.z.1) (labels carry the backlog version being worked). Labels carry the backlog
+  `list_files` after the publish, chat 32). The next publish label is **v0.7.a**; Lief, chat 32: past .z a label takes a suffix (v0.6.z.1) (labels carry the backlog version being worked). Labels carry the backlog
   version being worked (Lief, chat 28); v0.4.y and v0.5.a are the same page.
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
@@ -90,22 +90,21 @@ are violet (`--leave`). Lesson: test what is drawn (width, computed display), no
 pre-approved runs anchor card groups in `computeSugs` (gkey `s:`); a card counting pre-approved days says so (`.pnote2`). The ENGINE block is unchanged.
 PTO-133 is Rejected: the tool helps people spend PTO, not conserve it. PTO-152 is new at 0.8 (a collapsed section shows its configuration).
 
-**Chat 32: PTO-022 (Auto-plan) and PTO-021 (strategy presets), design then build, nothing else.** Lief calls them significant updates and core
-functions for comparable tools. They are the last open rows of 0.6. Start by reading `decisions/PTO-022.md`, `decisions/PTO-021.md` and
-`docs/competitors.md`, and give Lief a design to decide on before building. What is already settled and bears on the design: the cards stay as
-they are and independent (PTO-016 rejected); Auto-plan should be able to draw on the PTO-067 variables (Employer Holidays now, Important days from
-0.7); changes are rules, never holiday-specific; the tool exists to help people spend PTO; a break never strands a lone workday; long leave and long
-pre-approved PTO are walls; each year has its own balance, and on Accrued its own rate and ahead-of-accrual flags; plans are per scenario (A, B, C).
-Auto-plan would fill `PTO` by taking card positions (`SUGS`, `breakAt`, `SUGPICK`), so the engine block may not need to change.
+**0.6 is closed** (Lief, chat 32; `pto close-version 0.6`, 21 rows to the closed tab). Live is **v0.6.x**. **0.7 is next: event cleanup.** Its main-thread
+rows, in Lief's order: PTO-139 (Company Holiday / Important Holiday / Event attribute, and marking a whole category Important; it is also the permanent fix for
+which days name a break and anchor a card, and Auto-plan picks Important days up through the cards with no change of its own), PTO-017, PTO-018, PTO-006,
+PTO-090, PTO-019. PTO-122 and PTO-123 are the data thread's; its state file says nothing is ready to ingest yet, so check it before planning an ingest.
+Lief decides the order and scope at the open of chat 33: propose, do not build.
 
-**Chat 32, Auto-plan (PTO-022, PTO-021) and PTO-153, built through v0.6.x; v0.6.x not yet reviewed.** `#auto` under `#yp-sug`: `#au-strat`, `#au-n`
+**Chat 32, Auto-plan (PTO-022, PTO-021) and PTO-153: Done at v0.6.x, approved and closed by Lief.** `#auto` under `#yp-sug`: `#au-strat`, `#au-n`
 (Days to Use/Year), `#au-go`, `#au-msg`, `#au-undo`. `S.auto` ({k, n}) and `AUTO` (the days it placed) are saved per plan. `autoSolve` sits between the
 AUTOPLAN markers and is tested by `tools/tests/autoplan.js`; `autoPlan` builds the offers (every card position, and a long weekend beside every block of
 days off) and scores them in three tiers (`AUTO_USE`, `AUTO_BAND`, days off less the gap preference); `autoRoom` is the accrual rule, which wins over using
 every day; `autoSync` makes a break changed by hand the user's. Gap weights and bands are in `settings.tsv` (`auto_*`, `META.auto`). Since v0.6.x a
 PTO Maxxer card is taken whenever a break with PTO covers its block (`renderSugs`: `cur` for a ladder step, `seg` for any other break), and the masthead
 counts pre-approved days in Available and Selected (PTO-153). Raised by Lief and not built: favoring one of Thanksgiving, Christmas, New Year; a
-carryover use-by date (03/31). Known and unruled: Extended and Weeks fall in January when breaks tie, since a tie goes to the earlier.
+carryover use-by date (03/31). PTO-154 is new at 0.8 (Auto-plan as its own section, collapsed by default; Lief sees it and the cards as equal
+routes, the cards the more personal one). Known and unruled: Extended and Weeks fall in January when breaks tie, since a tie goes to the earlier.
 
 **PTO-145 (open, not reproduced; moved to 0.9 for re-review by Lief, chat 31):** the right pane and the masthead tools right of Plan A went dead for Lief three times until a
 refresh. Ctrl+Alt+D on the page writes a state report to the bottom left and the clipboard; ask him for it when it recurs. Lead and
