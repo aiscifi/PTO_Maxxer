@@ -107,6 +107,7 @@ def curate(B, year_doy, path='curation.tsv'):
                 old = e.name; e.name = to
                 if val.get('alias') != 'no': e.alias(old)
                 e.al = [a for a in e.al if a.lower() != to.lower()]
+            elif act == 'unalias': e.al = [] if to == '*' else [a for a in e.al if a != to]
             elif act == 'undate': e.dates.pop(year_doy(to))   # to: YYYY-MM-DD, one date the event no longer keeps
             elif act == 'drop': del B[e.id]
             elif act == 'tag': e.places[to] = [val.get('day_off', ''), val.get('city', '')]

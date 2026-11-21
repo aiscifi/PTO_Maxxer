@@ -139,3 +139,8 @@ in Employer Holidays. `visible` for a holiday is `US_ON && bankShown`; Day detai
 names and PTO Maxxer still read `S.bank` only. Page checks used: visible entries by day, old page against new (every difference
 traced to a curation row or to a federal holiday's own date); Memorial Day switched off stays labeled and is a workday; the row
 unchecked leaves 0 holiday entries and the shading in place.
+
+**v0.7.h (chat 35, PTO-165, PTO-155, PTO-163).** A row of Days in your selection takes class `t0` to `t4` and its name sits in `.en`,
+which carries the tier cue (CSS beside `.sel-list .leaf`). The lead-in day has `tier: 1`. Common calendar days has two leaves, Popular
+days and Seasons; `SKY` in the page is Astronomical events and Seasons. Curation has an `unalias` action. The Mardi Gras icon rule is a
+prefix match, since the event is now named Mardi Gras (Fat Tuesday).

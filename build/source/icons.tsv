@@ -15,7 +15,7 @@ exact	Easter Sunday	egg
 exact	Good Friday	cross
 exact	Palm Sunday	palm
 exact	Ash Wednesday	cross
-exact	Mardi Gras	mask
+prefix	Mardi Gras	mask
 exact	Mother's Day	flower
 exact	Father's Day	tie
 exact	Grandparents' Day	people
