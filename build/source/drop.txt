@@ -8,3 +8,82 @@ start of hispanic heritage month (until october 15)
 summer solstice
 super bowl sunday
 winter solstice
+# Wellcat Holidays days, excluded by Lief (chat 33, PTO-122): the originator claims copyright and trademark over them. List: docs/data-sources/origin-test/wellcat-screen.tsv
+a room of one’s own day
+answer your cat's questions day
+as young as you feel day
+bad poetry day
+bathtub party day
+be bald and be free day
+bifocals at the monitor liberation day
+blah blah blah day
+blasé day
+brutus day
+cat herders day
+cliche day
+cook something bold and pungent day
+crackers over the keyboard day
+cranky co-workers day
+curling is cool day
+day of judgment
+dear diary day
+dimpled chad day
+embrace your geekness day
+evaluate your life day
+falling needles family fest day
+fish tank floorshow night
+for pete's sake day
+forgive mom and dad day
+get a different name day
+gruntled workers day
+happy mew year for cats day
+haunted refrigerator night
+hoodie hoo day
+hot enough for ya day
+hug an australian day
+humbug day
+i need a patch for that day
+international panic day
+lips appreciation day
+love litigating lawyers day
+make up your own holiday day
+married to a scorpio support day
+memento mori "remember you die" day
+more herbs, less salt day
+move hollywood & broadway to lebanon pa day
+name your pc day
+national barbie and barney backlash day
+barbie and barney backlash day
+national be a dork day
+national eat what you want day
+national have a bad day day
+national inane answering message day
+national let it go day
+let it go day
+national no housework day
+national sneak some zucchini onto your neighbor's porch day
+national stay at home because you're well day
+national stay out of the sun day
+no homework day
+no socks day
+particularly preposterous packaging day
+pet owners independence day
+pick a pathologist pal day
+quirky country music song titles day
+race your mouse around the icons day
+satisfied staying single day
+send an electronic greeting card day
+show and tell at work day
+slugs return from capistrano day
+snowplow mailbox hockey day
+take your houseplant for a walk day
+take your webmaster to lunch day
+tick tock day
+time's up day
+trading cards for grown-ups day
+true confessions day
+walk on your wild side day
+wave all your fingers at your neighbor day
+what if cats and dogs had opposable thumbs day
+who shall i be day
+wonderful weirdos day
