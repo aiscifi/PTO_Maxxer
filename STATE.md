@@ -3,8 +3,7 @@
 The one state file, maintained by Claude at the close of each session. Procedure is in `README.md`;
 style is in `docs/working-agreement.md`. Rows, statuses and the current version are not restated here:
 run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/21/2026 (chat 33 open: 0.6 closed and 0.7 current; the two threads are retired and
-`docs/data-sources/EVENT-DATA-STATE.md` is merged into this file and removed).
+Last updated: 11/21/2026 (chat 33: two threads retired, one state file; 0.7 order and scope decided by Lief, nothing built).
 
 ## The live page
 
@@ -19,56 +18,38 @@ Last updated: 11/21/2026 (chat 33 open: 0.6 closed and 0.7 current; the two thre
 
 ## 0.7: event data and event cleanup (current)
 
-Rows, in the Order column: PTO-122, PTO-123, PTO-139, PTO-017, PTO-018, PTO-006, PTO-090, PTO-019.
-Lief decides the order and scope: propose, do not build. Reference for the data work is in
-`docs/data-sources/` (`README.md` there lists the files, how fetching works and the registry gaps);
-the reasoning is in `decisions/PTO-122.md`.
+Order and scope decided by Lief in chat 33 (11/21/2026); the Order column holds it. Nothing is built yet
+and nothing from the data work has entered `build/`: the page still ships the calendarr list as it was
+(8,726 of 10,015 rows, 4,484 distinct names, no source cited). Reference: `docs/data-sources/`.
 
-Nothing from the data work has entered `build/`. The page still ships the calendarr list as it was:
-8,726 of 10,015 rows, 4,484 distinct names (4,361 after the page's dedup), no source cited for any day.
+1. **PTO-155, event fields.** One workbook for Lief: a 200-event sample across all categories, one event per
+   line, one column per field (`docs/data-sources/schema-proposal.md`, plus PTO-139's attribute), with
+   Decision and Comment columns for him; and a second sheet with all 166 category paths and one sample
+   event each (PTO-017, PTO-018). He returns the file; Claude reads it for patterns, iterates, then updates
+   every event table. Also under this row: Yom Kippur 2027 to Oct 11, Hanukkah's span, `DROP_TAIL` to a table.
+2. **PTO-017 with PTO-018,** on the category sheet, applied in the same roll-out.
+3. **PTO-139,** built once the fields land; `EXTRA_DEF` and `PKGS` move to tables with it. Open from
+   chat 29, reviewed on the sample: whether an Important day names a break only while its category is
+   shown; the default Important set. `important.tsv` and `META.important` are in place and empty.
+4. **PTO-156,** attribution list by source in Sources and Notes, with a small UX review.
+5. **PTO-006,** then 6. **PTO-090** (sixteen holidays, five with no icon; `BANK_ICON` to `icons.tsv`):
+   Lief reviews both after the tables and categories are cleaned.
+7. **PTO-122, last:** origin search over the whole list, unknown-origin days, the claimed-rights screen
+   beyond Wellcat (National Day Calendar, National Today, National Day Archives; nationaldaycalendar.com
+   refuses fetches, so Lief pasting its page is the way in), full license review. Until it runs, every
+   event now in the tables is assumed used. Model for the search: a 50-name Haiku trial against
+   `origin-test/results.tsv` first; about 90 batches of 50 for the whole list.
 
-| phase | what | status |
-|---|---|---|
-| 0 | count entries per source | Done. Figures in `decisions/PTO-122.md` |
-| 0.5 | scout about 100 sites | Done. `site-registry.tsv`, 351 rows |
-| 1 | license and terms audit | Open. Lief reopened the second pass in chat 25 and has not closed it. 319 rows read, 32 not. Origin test run |
-| 2 | schema, tier rubric, 50-row pilot on calendarr entries | Held until Lief closes phase 1 |
-| 3 | bulk sourcing, default-visible days first | Not started |
-| 4 | country registry (PTO-123), US first | Not started |
-| 5 | category review (PTO-017, PTO-018) on the cleaned set | Not started |
-| 6 | display strategy (PTO-006) | Not started |
+**Decided in chat 33.** Phase 1 closed. Wellcat's 76 days are excluded (`origin-test/wellcat-screen.tsv`;
+not yet removed from the tables). Data file license CC BY-SA 4.0; non-commercial sources are link targets
+only. No chat search for pinned data items. PTO-123 moved to 2.0 as "Non-US countries"; PTO-019 to 0.8.
 
 **Rules that carry over.** Names and dates only are taken from any source; no descriptions are copied.
 Aggregators are finding aids and link targets, never the attesting source. Unattended fetching (Lief,
 chat 25): fetch only URLs returned by a search, linked from a fetched page, or pasted by Lief; if a
 fetch is denied, prompts or times out, record the entry as unread and carry on.
 
-**Waiting on Lief.** The reasoning for 3, 4 and 6 is in `docs/data-sources/reuse-assessment.md`.
-1. Close phase 1, or say what else it needs.
-2. Run the origin search over the whole list? About 90 agent batches of 50 for 4,484 names; the 317
-   marked names first would be about 7. Lief finds the session model overweight for it. Proposed:
-   Sonnet, or Haiku after one 50-name trial compared with `origin-test/results.tsv`.
-3. Unknown-origin days (36% of the sample): ship flagged as unattested, hold, or drop the ones that look invented.
-4. Claimed-rights days: exclude, or ask permission. Wellcat is the clear case (76 of its 85 days are in
-   the list) and gives a contact address.
-5. The per-entry fields, tiers and entry-model additions in `docs/data-sources/schema-proposal.md`, all still
-   proposed. PTO-139's attribute goes into the same tables, so the two are designed together.
-6. License for the project's own data file (CC BY-SA 4.0 proposed); whether a donation button makes the
-   page commercial for the non-commercial sources.
-
-**Still to do, no decision needed.**
-- Claimed-rights screen beyond Wellcat: the founded-day lists of National Day Calendar, National Today
-  and National Day Archives. nationaldaycalendar.com refused every fetch in chat 25 (7 of 7), so Lief
-  opening the page and pasting its text is the likely way in.
-- `origin-test/results.tsv` is agent output, checked only in total. Spot-check before relying on a row.
-- Data defect: Yom Kippur 2027 sits on Oct 10 in the data; the day is Oct 11. Hanukkah is one day in the data.
-- Open gap 6 below: data items pinned in chats but never added to the tables.
-- For PTO-139: `build/source/important.tsv` and `META.important` are in place and empty, and `anchorsOf`
-  reads them. Undecided since chat 29: whether an Important day names a break only while its category is
-  shown on the calendar; and the default Important set needs a decision before a public release.
-- For PTO-090: the review covers sixteen holidays (five have no icon) and moves `BANK_ICON` into
-  `icons.tsv`. `docs/data-debt.md` says its page-code exceptions migrate at 0.7.
-- For PTO-019: `--warn` carries two meanings (the Reset confirm and over-allocation).
+**Waiting on Lief:** his word to produce the PTO-155 workbook.
 
 ## Earlier versions and page notes
 
@@ -194,8 +175,7 @@ Lief reviews on the real page, so publish early and expect rounds; PTO-117 took 
 4. **Inside the Claude artifact viewer, browser storage is less dependable** than on an ordinary site
    and can come back empty.
 5. **`docs/rollover.md` was written from the scripts, not from a run;** dropping the first year is untested.
-6. **Data items pinned in chats but never added to the tables** are still to be caught up. That is 0.7 work;
-   no list of them exists, so the catch-up starts by searching the chats.
+6. Closed by Lief, chat 33: no catch-up of data items pinned in chats.
 7. PTO-119's two readings (Wed/Sun for his "Wed/Sat"; the week boundary on schedules without Sunday
    off) were never discussed separately. PTO-117 replaced that card, so they matter only if the old
    engine is restored.
