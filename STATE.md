@@ -3,7 +3,7 @@
 One page, maintained by Claude at the close of each main-thread session. Procedure and the two-thread
 rules are in `README.md`; style is in `docs/working-agreement.md`. Rows, statuses and the current
 version are not restated here: run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/20/2026 (chat 32, in progress: v0.6.w is live and awaits Lief's review; PTO-022 and PTO-021 are In progress).
+Last updated: 11/20/2026 (chat 32, in progress: v0.6.x is live and awaits Lief's review; PTO-022, PTO-021 and PTO-153 are In progress).
 
 **The 0.7 event data thread (PTO-122, PTO-123) runs in parallel: `docs/data-sources/EVENT-DATA-STATE.md`.
 Not restated here.**
@@ -12,8 +12,8 @@ Not restated here.**
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.6.w**, version id `1795221588-6754`, sha256 `4702fdff...bd538a5bbbffe4b6fabd2` (checked against
-  `list_files` after the publish, chat 32). The next publish label is **v0.6.x**; Lief, chat 32: past v0.6.z the label takes a suffix (v0.6.z.1) (labels carry the backlog version being worked). Labels carry the backlog
+- Live version: **v0.6.x**, version id `1795224470-dca5`, sha256 `88676a3a...2eb1cba6bfe403659e66d` (checked against
+  `list_files` after the publish, chat 32). The next publish label is **v0.6.y**; Lief, chat 32: past v0.6.z the label takes a suffix (v0.6.z.1) (labels carry the backlog version being worked). Labels carry the backlog
   version being worked (Lief, chat 28); v0.4.y and v0.5.a are the same page.
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
