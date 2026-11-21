@@ -3,7 +3,7 @@
 One page, maintained by Claude at the close of each main-thread session. Procedure and the two-thread
 rules are in `README.md`; style is in `docs/working-agreement.md`. Rows, statuses and the current
 version are not restated here: run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/20/2026 (chat 32, in progress: v0.6.v is live and awaits Lief's review; PTO-022 and PTO-021 are In progress).
+Last updated: 11/20/2026 (chat 32, in progress: v0.6.w is live and awaits Lief's review; PTO-022 and PTO-021 are In progress).
 
 **The 0.7 event data thread (PTO-122, PTO-123) runs in parallel: `docs/data-sources/EVENT-DATA-STATE.md`.
 Not restated here.**
@@ -12,8 +12,8 @@ Not restated here.**
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.6.v**, version id `1795219242-2948`, sha256 `3074b785...f32526c7069dbbe379` (checked against
-  `list_files` after the publish, chat 32). The next publish label is **v0.6.w**; Lief, chat 32: past v0.6.z the label takes a suffix (v0.6.z.1) (labels carry the backlog version being worked). Labels carry the backlog
+- Live version: **v0.6.w**, version id `1795221588-6754`, sha256 `4702fdff...bd538a5bbbffe4b6fabd2` (checked against
+  `list_files` after the publish, chat 32). The next publish label is **v0.6.x**; Lief, chat 32: past v0.6.z the label takes a suffix (v0.6.z.1) (labels carry the backlog version being worked). Labels carry the backlog
   version being worked (Lief, chat 28); v0.4.y and v0.5.a are the same page.
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
@@ -98,7 +98,7 @@ they are and independent (PTO-016 rejected); Auto-plan should be able to draw on
 pre-approved PTO are walls; each year has its own balance, and on Accrued its own rate and ahead-of-accrual flags; plans are per scenario (A, B, C).
 Auto-plan would fill `PTO` by taking card positions (`SUGS`, `breakAt`, `SUGPICK`), so the engine block may not need to change.
 
-**Chat 32, built at v0.6.v, not yet reviewed:** Auto-plan (`#auto` under `#yp-sug`: `#au-strat`, `#au-time`, `#au-n`, `#au-go`, `#au-msg`, `#au-undo`).
+**Chat 32, built at v0.6.v and v0.6.w, not yet reviewed:** Auto-plan (`#auto` under `#yp-sug`: `#au-strat`, `#au-time`, `#au-n`, `#au-go`, `#au-msg`, `#au-undo`).
 `S.auto` ({k, spread, summer, n}) and `AUTO` (the days it placed) are saved per plan. `autoSolve` sits between the AUTOPLAN markers and is tested by
 `tools/tests/autoplan.js`; `autoPlan`, `autoRoom` (accrual), `autoSync` (a break changed by hand becomes the user's). Weights and bands are in
 `settings.tsv` (`auto_*`, `META.auto`). v0.6.w adds the long-weekend rule (Lief: the strategy was too thin): on Long weekends only, one workday beside a card's own block, forward first; not a card position, so the card stays at rest.
