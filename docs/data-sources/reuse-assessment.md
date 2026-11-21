@@ -1,7 +1,7 @@
 # Reuse assessment - can the page use this data? (PTO-122)
 
-Written at the close of the registry second pass, chat 24, 11/13/2026. It rests on `site-registry.tsv`
-(351 rows, 319 read). It records what sources say about reuse and what follows for a free, public,
+Written at the close of chat 24, 11/13/2026; revised at the close of chat 25, 11/21/2026, after the origin
+test. It rests on `site-registry.tsv` (351 rows, 319 read) and `origin-test/` (150 names). It records what sources say about reuse and what follows for a free, public,
 non-commercial page. It is not legal advice, and Claude is not a lawyer.
 
 ## Short answer
@@ -21,7 +21,7 @@ calendarr, which grants nothing and attests nothing, so most entries have yet to
 | D | non-commercial only | canada.ca, gov.za, un.org (personal use, and it bars derived compilations) | cite as the attesting source and link; copy no text; see open question 1 |
 | E | no derivatives | gov.br (CC BY-ND 3.0) | take the fact, cite the legal act, do not adapt the page |
 | F | all rights reserved or reuse barred | every observance aggregator read, every API vendor, NYSE, NBA, PGA Tour, u.ae, IslamicFinder | finding aid and link target only; never the attesting source for a compiled list |
-| G | rights claimed over the days themselves | Wellcat (80-plus days, copyright and trademark claimed), Finnish name days (licensed catalogue, upheld in court), paid registries (National Day Calendar, National Day Archives, National Today, holidaycalendar.io) | ask permission, or leave out |
+| G | rights claimed over the days themselves | Wellcat (85 days, copyright and trademark claimed), Finnish name days (licensed catalogue, upheld in court), paid registries (National Day Calendar, National Day Archives, National Today, holidaycalendar.io) | ask permission, or leave out |
 
 ## The four exposures, and what answers each
 
@@ -50,6 +50,48 @@ tournament names can be stated as facts but not used as branding.
 - Dates set by announcement (Islamic holidays, China's working weekends, exchange calendars) need a
   confirmed flag and a read date.
 
+## What chat 25 added: who originated the days
+
+Lief's position: aggregators originated few or none of the days, a list aggregator has no special claim,
+governments cannot copyright, non-profits want to disseminate, and a free page is one more aggregator
+unless a day is specifically copyrighted, in which case exclude it or ask.
+
+The test supports the first part. Of 150 random calendarr names, none traced to calendarr; 90 traced to
+a government, non-profit, individual, brand or tradition; 6 to a registry (5 Wellcat, 1 National Day
+Calendar); 54 to nobody findable. Details and caveats: `origin-test/README.md`.
+
+Where the position appears thin:
+
+- A day is probably not copyrightable at all. A name, a date and the idea of observing it are a short
+  phrase, a fact and an idea. A claim such as Wellcat's likely reaches its descriptions and its trademark,
+  not the day. So asking permission is a courtesy and a risk reducer more than a legal need, and "has a
+  copyright origin" is the wrong test for an entry. The useful test is whether the originator asserts
+  anything: copyright, trademark, licensing fees or paid registration.
+- An aggregator has no claim on an entry but may have one on its list: the selection and arrangement,
+  its terms of use, and in the EU the database right. Taking 8,726 rows from one site is what those cover.
+- No money charged is not a defense. It matters only for the group D non-commercial licenses.
+- Governments not holding copyright is true of the US federal government only. Most others hold it and
+  license openly, usually with credit.
+- A search engine's "origins of" answer often draws on the aggregators. It suggests an outside origin;
+  it does not attest one.
+
+So origin matters mainly for two things: showing the day is real, and making each entry independent of
+one compiler's list. Both point to the same work as before, entry-by-entry attestation.
+
+Group G, refined by the test. Rights claimed or paid registration appeared on 14 of 150 names (9%; likely
+5% to 15% of the list):
+
+| claim | found | handling |
+|---|---|---|
+| Wellcat copyright and trademark | 5 in the sample; 76 of its 85 days are in the list | exclude or ask; contact address on its page |
+| an individual's copyright claim | 1 (Pay a Compliment Day) | name and date as fact; link to the founder |
+| trademark with licensing fees | 1 (Make the First Move Day) | state the name as fact; no branding, no "official" |
+| paid registry listing | 6, National Day Calendar where named | not evidence of origin; attest from the brand or founder |
+| created by a registry | 1 (National Connecticut Day) | finding aid only; exclude or attest elsewhere |
+
+Unknown-origin days (36%) carry little copyright exposure on a name and a date. Their problem is
+quality: some appear invented or garbled by aggregators, and nothing attests them.
+
 ## Open questions for Lief
 
 1. Does a donation button make the page commercial for the group D sources? Their terms do not say.
@@ -59,3 +101,6 @@ tournament names can be stated as facts but not used as branding.
    CC BY-SA 3.0 material already shipped; ODbL data (OpenHolidays) would then be kept out or kept in a
    separate file. The code stays MIT.
 3. Permission requests worth sending: Wellcat for its days; the UN if a UN-days list is wanted as a list.
+4. Claimed-rights days in general: exclude, or ask. The list is Wellcat's 76 plus whatever a full origin
+   run and the three registries' founded-day lists turn up.
+5. Unknown-origin days: ship flagged as unattested, hold, or drop those that look invented.
