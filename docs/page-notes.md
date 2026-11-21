@@ -118,3 +118,11 @@ Lief reviews on the real page, so publish early and expect rounds; PTO-117 took 
 holidays abroad, the country leaf; `srcTag` and the search key use it. A label with a comma takes `.src.pl` so it wraps.
 `occName` reads `META.short`. The `region` category is gone. Before/after check used for this build: decode both data
 blocks to (day, name, category, popular, source, aliases) and diff; every difference must trace to a `curation.tsv` row.
+
+**v0.7.d (chat 34, PTO-155, PTO-161).** A day entry is an `Ent`: `home`, `ps` (home and other lists, in category order), `tier`,
+and getters `path` and `top` that return the first checked list, else the home, so every older call site still reads `e.path` and
+`e.top`. `visible` is true when any list is checked. `countOf` counts distinct entries and `countRange` turns the number into the
+range shown in Show on calendar (`META.buckets`). `plS` is the state label shown while a place list (`META.placeLists`) the event
+is in is checked; `pl` always shows. Icons: `iconFor` takes tier 1 and 2 as well as the Common section. Break naming still reads
+`important.tsv` (empty) and not the tier: that waits for PTO-139. Page checks used: `visible` entries by day, old page against new,
+by default (must be identical) and with every list checked.

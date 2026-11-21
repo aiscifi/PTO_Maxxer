@@ -3,6 +3,8 @@
 # action: merge (event joins the event in `to`; its name becomes an alias, its places and dates carry over), move (to: category path),
 #   rescope (to: general, national, state, abroad), rename (to: new name), drop, tag (to: place code; value: day_off=yes|optional, city=),
 #   date (to: YYYY-MM-DD, the event's own date that year), undate (to: YYYY-MM-DD, a date the event no longer keeps). rename value alias=no: the old name is not kept.
+#   tier (to: 1 shown by default, 2 notable, 3 the rest), list (to: a category the event is also listed in; its home stays `category`).
+#   rescope national tags the event with the home country; scope itself is computed from the place tags.
 # event: an id from events.tsv, or cat:<category> for every event the sources read into that category. name: for reading; the build checks it.
 n	action	event	name	to	value	decided	note
 1	move	cat:region/US		usobs/State & local		Lief, chat 33	State & provincial keeps no subcategories; US events go to State & local with state tags
@@ -70,3 +72,38 @@ n	action	event	name	to	value	decided	note
 63	undate	E04088	State Holiday	2027-04-26		Lief, chat 34	Georgia's 04/26 State Holiday is the renamed Confederate Memorial Day; rule: no celebration rooted in slavery or the Confederacy. The day after Thanksgiving stays
 64	undate	E04088	State Holiday	2028-04-24		Lief, chat 34	as row 63
 65	rename	E04570	Paczki Day (Shrove Tuesday, Fat Tuesday)	Fat Tuesday (Shrove Tuesday, Paczki Day)	alias=no	Lief, chat 34	almost nobody in the US knows it as Paczki Day or Shrove Tuesday
+66	move	E03852	Ash Wednesday	relig/Christian		Lief, chat 34	home is the topic; Popular days is the tier list
+67	move	E03862	Easter Sunday	relig/Christian		Lief, chat 34	home is the topic; Popular days is the tier list
+68	move	E03883	Good Friday	relig/Christian		Lief, chat 34	home is the topic; Popular days is the tier list
+69	move	E03893	Palm Sunday	relig/Christian		Lief, chat 34	home is the topic; Popular days is the tier list
+70	move	E03887	Kwanzaa	relig/Other cultural & interfaith		Lief, chat 34	home is the topic; Popular days is the tier list
+71	move	E03889	Mardi Gras	usobs/Family & seasonal		Lief, chat 34	home is the topic; Popular days is the tier list
+72	move	E03851	Armed Forces Day	usobs/Military & patriotic		Lief, chat 34	home is the topic; Popular days is the tier list
+73	move	E03894	Patriot Day	usobs/Military & patriotic		Lief, chat 34	home is the topic; Popular days is the tier list
+74	move	E03895	Pearl Harbor Remembrance Day	usobs/Military & patriotic		Lief, chat 34	home is the topic; Popular days is the tier list
+75	move	E03858	Constitution Day	usobs/Civic & government		Lief, chat 34	home is the topic; Popular days is the tier list
+76	move	E03867	Flag Day	usobs/Civic & government		Lief, chat 34	home is the topic; Popular days is the tier list
+77	move	E03899	Tax Day	usobs/Civic & government		Lief, chat 34	home is the topic; Popular days is the tier list
+78	move	E03863	Election Day (presidential election)	usobs/Civic & government		Lief, chat 34	home is the topic; Popular days is the tier list
+79	move	E03864	Election Day (state & local elections)	usobs/Civic & government		Lief, chat 34	home is the topic; Popular days is the tier list
+80	rescope	E03851	Armed Forces Day	national		Lief, chat 34	a US national day, now homed in US observances
+81	rescope	E03894	Patriot Day	national		Lief, chat 34	a US national day, now homed in US observances
+82	rescope	E03895	Pearl Harbor Remembrance Day	national		Lief, chat 34	a US national day, now homed in US observances
+83	rescope	E03858	Constitution Day	national		Lief, chat 34	a US national day, now homed in US observances
+84	rescope	E03899	Tax Day	national		Lief, chat 34	a US national day, now homed in US observances
+85	rescope	E03863	Election Day (presidential election)	national		Lief, chat 34	a US national day, now homed in US observances
+86	rescope	E03864	Election Day (state & local elections)	national		Lief, chat 34	a US national day, now homed in US observances
+87	merge	E04067	Election Day	E03864		Lief, chat 34	the same day; the five states that keep it as a day off become tags
+88	merge	E04073	General Election Day	E03863		Lief, chat 34	the same day; Hawaii keeps it as a day off
+89	list	E03889	Mardi Gras	usobs/State & local		Lief, chat 34	also in State & local: a state keeps it as a day off or observes it
+90	list	E04543	Lincoln's Birthday	usobs/State & local		Lief, chat 34	also in State & local: a state keeps it as a day off or observes it
+91	list	E03883	Good Friday	usobs/State & local		Lief, chat 34	also in State & local: a state keeps it as a day off or observes it
+92	list	E02076	National Farm Workers Day	usobs/State & local		Lief, chat 34	also in State & local: a state keeps it as a day off or observes it
+93	list	E04497	Arbor Day	usobs/State & local		Lief, chat 34	also in State & local: a state keeps it as a day off or observes it
+94	list	E04545	Malcolm X Day	usobs/State & local		Lief, chat 34	also in State & local: a state keeps it as a day off or observes it
+95	list	E03867	Flag Day	usobs/State & local		Lief, chat 34	also in State & local: a state keeps it as a day off or observes it
+96	list	E04090	Susan B. Anthony Day	usobs/State & local		Lief, chat 34	also in State & local: a state keeps it as a day off or observes it
+97	list	E04521	Emancipation Day	usobs/State & local		Lief, chat 34	also in State & local: a state keeps it as a day off or observes it
+98	list	E03864	Election Day (state & local elections)	usobs/State & local		Lief, chat 34	also in State & local: a state keeps it as a day off or observes it
+99	list	E03863	Election Day (presidential election)	usobs/State & local		Lief, chat 34	also in State & local: a state keeps it as a day off or observes it
+100	list	E04085	Primary Election Day	usobs/State & local		Lief, chat 34	also in State & local: a state keeps it as a day off or observes it

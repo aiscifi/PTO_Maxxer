@@ -53,16 +53,18 @@ BANK = tsv('bank_holidays.tsv')
 rows, merged, dropped = merge(rows, [(doy(b['date']), b['name']) for b in BANK])
 print('dedup: merged', merged, 'dropped as Federal Reserve duplicates', dropped)
 # PTO-155: events, place tags and dates; then Lief's decisions (curation.tsv)
+events.CFG.update(home=SET['home_country'], national_tops=SET['national_tops'].split(','), place_lists=SET['place_lists'].split('|'),
+                  tier_lists={int(k[10:]): v for k, v in SET.items() if k.startswith('tier_list_')})
 E = events.identify(rows, OPT, {c['name']: c['code'] for c in COUNTRY.values()})
 for e in E.values(): e.srcid = SRC[e.src]; e.key_cat = e.cat
 B = events.assign_ids(E)
 iso = lambda d: (base + datetime.timedelta(days=d)).isoformat()
 year_doy = lambda y: (doy(f'{y}-01-01'), doy(f'{y + 1}-01-01')) if isinstance(y, int) else doy(y)
 for n, act, k in events.curate(B, year_doy): print(f'curation {n}: {act} x{k}')
-place_name = lambda p: SUBDIV[tuple(p.split('-'))]['name'] if '-' in p else COUNTRY[p]['name']
-paths, places, evt, dt, live = events.page_data(B, place_name, SRC.index)
+place_name = lambda p: SUBDIV[tuple(p.split('-'))]['name'] if '-' in p else SET['home_country_name'] if p == SET['home_country'] else COUNTRY[p]['name']
+paths, places, evt, dt, live = events.page_data(B, place_name, SRC.index, lambda d: (base + datetime.timedelta(days=d)).year)
 events.write_tables(live, iso)
-cnt = Counter(paths[evt[r[1]][2]] for r in dt)
+cnt = Counter(paths[evt[r[1]][2]] for r in dt)   # by home category
 for p in paths: print(f'{cnt[p]:5d}  {p}')
 meta = {
     'years': YEARS,
@@ -82,6 +84,8 @@ meta = {
     'important': {'names': [r['value'] for r in tsv('important.tsv') if r['kind'] == 'name'],
                   'leaves': [r['value'] for r in tsv('important.tsv') if r['kind'] == 'leaf']},
     'short': {r['name']: r['short'] for r in tsv('short_names.tsv')},
+    'placeLists': SET['place_lists'].split('|'),
+    'buckets': [int(x) for x in SET['count_buckets'].split(',')],
 }
 for b in meta['bank']:
     b['of'] = next((r['observed_of'] for r in BANK if r['id'] == b['id']), '') or b['id']
