@@ -148,7 +148,7 @@ for (const [i, ei, dpl, sub, soft] of DT) { const v = EVT[ei], home = PATHS[v[2]
   at(i).push(Object.assign(new Ent(), { id: v[0], n: sub ? v[1] + " (substitute day)" : v[1], home, ps, tier: v[3], src: SRC[v[4]], al: v[5] ? v[5].split("|") : null,
     pl, plS: pl ? "" : placeLabel(v, soft || null) })); }
 for (const h of BANK) at(h.i).unshift({ n: bankLabel(h), path: "bank", top: "bank", p: 1, tier: 0, src: { tag: "" }, bank: h.id, al: h.al ? h.al.split("|") : null });
-at(META.leadIn.i).push({ n: META.leadIn.name, path: "common/Popular days", top: "common", p: 1, src: SRC[0] });
+at(META.leadIn.i).push({ n: META.leadIn.name, path: "common/Popular days", top: "common", p: 1, tier: 1, src: SRC[0] });
 // Counts are of distinct entries: an event in two of the lists counts once. Show on calendar shows a range, not the number
 // (count_buckets in settings.tsv; Lief, chat 34); Days in your selection shows the exact count.
 const CNT = new Map();
@@ -801,7 +801,7 @@ function renderSelList() {
   for (const [i, e] of rows.slice(0, selLimit)) {
     const d = dateOf(i), mk = d.getFullYear() * 12 + d.getMonth();
     if (mk !== lastM) { html += `<h4>${MNAMES[d.getMonth()]} ${d.getFullYear()}</h4>`; lastM = mk; }
-    html += `<button type="button" data-i="${i}" class="${selDay === i ? "cur" : ""}"><span class="sw" style="--c:var(${TOPC[e.top]})"></span><span class="tx">${esc(e.n)}${srcTag(e)}</span><span class="l2"><span class="dt">${short(i)}</span><span class="leaf">${esc(e.bank ? US_HOL : e.path.split("/").slice(1).join(" › "))}</span></span></button>`;
+    html += `<button type="button" data-i="${i}" class="t${e.tier ?? 4}${selDay === i ? " cur" : ""}"><span class="sw" style="--c:var(${TOPC[e.top]})"></span><span class="tx"><span class="en">${esc(e.n)}</span>${srcTag(e)}</span><span class="l2"><span class="dt">${short(i)}</span><span class="leaf">${esc(e.bank ? US_HOL : e.path.split("/").slice(1).join(" › "))}</span></span></button>`;
   }
   if (rows.length > selLimit) html += `<button type="button" class="more-btn" id="sel-more">Show ${Math.min(SEL_PAGE, rows.length - selLimit)} more of ${(rows.length - selLimit).toLocaleString()}</button>`;
   el.innerHTML = html;
@@ -883,7 +883,7 @@ $("year").addEventListener("click", ev => {
 
 // ---------- detail ----------
 // PTO-004: what this day IS, and nothing about the plan — the PTO and break pills restated the break list.
-const SKY = new Set(["relig/Astronomical events", "common/Moon phases", "common/Seasons & clock changes"]);   // the astronomical leaves, for the order of Day details
+const SKY = new Set(["relig/Astronomical events", "common/Seasons"]);   // the astronomical leaves, for the order of Day details
 function renderDetail() {
   const el = $("detail");
   if (selDay === null) { el.innerHTML = ""; return; }   // no stale day once nothing is selected
