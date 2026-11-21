@@ -873,10 +873,8 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <div class="auto" id="auto" role="group" aria-label="Auto-plan">
           <div class="pin-h">Strategy</div>
           <div class="ypills au4" id="au-strat" role="group" aria-label="Strategy"></div>
-          <div class="pin-h">Timing</div>
-          <div class="ypills" id="au-time" role="group" aria-label="Timing preferences"></div>
           <div class="aurow">
-            <label class="aun"><span class="pin-h">Days per year</span><input id="au-n" type="text" inputmode="numeric" autocomplete="off" placeholder="All" aria-label="PTO days for Auto-plan to place in each year; empty places all that are left"></label>
+            <label class="aun"><span class="pin-h">Days to Use/Year</span><input id="au-n" type="text" inputmode="numeric" autocomplete="off" placeholder="All" aria-label="PTO days for Auto-plan to use in each year; empty uses all that are left"></label>
             <button class="btn" type="button" id="au-go" title="Fill this plan from the cards below, around anything you placed yourself">Auto-plan</button>
           </div>
           <p class="toast" id="au-msg" role="status"></p>
