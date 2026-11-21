@@ -3,14 +3,14 @@
 The one state file, maintained by Claude at the close of each session. Procedure is in `README.md`;
 style is in `docs/working-agreement.md`. Rows, statuses and the current version are not restated here:
 run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/21/2026 (chat 34: event structure built, v0.7.b live).
+Last updated: 11/21/2026 (chat 34: event structure built; v0.7.c live).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.7.b**, version id `1795286898-1c4f`, sha256 `7c01a636...b039d0d35eb8` (checked against
-  `list_files` after the publish, chat 34). The next publish label is **v0.7.c**; Lief, chat 32: past .z a label takes a suffix (v0.6.z.1) (labels carry the backlog version being worked). Labels carry the backlog
+- Live version: **v0.7.c**, version id `1795289166-b6a3`, sha256 `8a313f2d...9a8b8d067d` (checked against
+  `list_files` after the publish, chat 34). The next publish label is **v0.7.d**; Lief, chat 32: past .z a label takes a suffix (v0.6.z.1) (labels carry the backlog version being worked). Labels carry the backlog
   version being worked (Lief, chat 28); v0.4.y and v0.5.a are the same page.
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
@@ -19,16 +19,17 @@ Last updated: 11/21/2026 (chat 34: event structure built, v0.7.b live).
 ## 0.7: event data and event cleanup (current)
 
 Order and scope decided by Lief in chat 33 (11/21/2026); the Order column holds it. Reference: `docs/data-sources/`.
-Live is **v0.7.b** (chat 34): the event structure is built (PTO-155). `events.tsv` holds 4,853 events with permanent
-ids, `curation.tsv` holds Lief's decisions (62 rows), place tags and dates are computed each build, and the page reads
+Live is **v0.7.c** (chat 34): the event structure is built (PTO-155). `events.tsv` holds 4,853 events with permanent
+ids, `curation.tsv` holds Lief's decisions (65 rows), place tags and dates are computed each build, and the page reads
 `EVT` and `DT`. How it works: `docs/data-tables.md`; names in the page: `docs/page-notes.md`. State & provincial is gone:
-US events are in State & local with state tags, Canada is under Public holidays abroad, state election days have a leaf.
+US events are in State & local with state tags, Canada is under Public holidays abroad, state election days are in Civic & government.
 A change to any event is a new row in `curation.tsv`, never an edit to a source or to `events.tsv`.
 
-**Open from chat 34, for Lief:** (1) Georgia's 04/26 "State Holiday" is the renamed Confederate Memorial Day; kept on his
-word, but his rule (no celebration rooted in slavery or the Confederacy) may reach it. (2) Hand-added State & local tags
-have no day-off marker until PTO-157. (3) Canada's provincial lists are long in Day details now that names are in full.
-(4) His attribute classes are normalized in `decisions/PTO-139.md`, not built.
+**Open from chat 34, waiting on Lief:** Claude's comment on (a) events in several lists and (b) his attribute classes
+against the structure. Proposed, not built: lists mostly derived (home category; place lists from tags; Popular from a
+tier that replaces the popular flag and Important), a `US` tag on national events so scope is computed, and at PTO-139
+the federal holidays becoming events. His three rules for lists are in `decisions/PTO-155.md`. Build on his word, before
+the category reviews. PTO-123 is split: PTO-123 Canada and Mexico, PTO-160 outside North America.
 
 Then, in order:
 1. **Category reviews** (PTO-017, PTO-018): Claude pre-screens a category (same name in several paths,
@@ -58,7 +59,7 @@ Aggregators are finding aids and link targets, never the attesting source. Unatt
 chat 25): fetch only URLs returned by a search, linked from a fetched page, or pasted by Lief; if a
 fetch is denied, prompts or times out, record the entry as unread and carry on.
 
-**Waiting on Lief:** the four open points above; the category reviews are next, Abroad first.
+**Waiting on Lief:** his word on the lists and attribute proposal above; then the category reviews, Abroad first.
 
 ## The page
 
