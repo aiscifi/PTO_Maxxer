@@ -86,6 +86,9 @@ meta = {
                   'leaves': [r['value'] for r in tsv('important.tsv') if r['kind'] == 'leaf']},
     'short': {r['name']: r['short'] for r in tsv('short_names.tsv')},
     'placeLists': SET['place_lists'].split('|'),
+    'extra': [{'k': r['id'], 'name': r['name'], 'rule': [r['rule'].split()[0]] + [int(x) for x in r['rule'].split()[1:]]} for r in tsv('employer_days.tsv')],   # PTO-170
+    'pkgs': [{'k': r['id'], 'name': r['name'], 'set': r['days'].split(','), **({'opm': True} if r['opm'] == 'yes' else {}), **({'every': True} if r['every'] == 'yes' else {})} for r in tsv('packages.tsv')],
+    'tiers': {int(k[10:]): v for k, v in SET.items() if k.startswith('tier_name_')},   # PTO-172
     'buckets': [int(x) for x in SET['count_buckets'].split(',')],
 }
 for b in meta['bank']:

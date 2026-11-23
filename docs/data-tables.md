@@ -49,3 +49,5 @@ paths chat 6's procedure named, and no chat since has fetched it. Confirm before
 - **Titles since v0.7.k.** Paths in the source tables keep '&'; the page shows 'and' (respelled once, in `taxonomy.py`). Write rows with '&'.
 - v0.7.e: `tier_from_N` in `settings.tsv` says which source category is read as tier N; `tier_list_1` and `tier_list_2` are both
   Popular days. `bank_holidays.tsv` has an `aliases` column.
+
+- **Tiers renumbered at v0.7.n (PTO-172, Lief, chat 36).** 1 Official / Employer (federal holidays), 2 Major, 3 Important, 4 Common, 5 All others (the default). Every tier number above this line is the old numbering, one lower. Names: `tier_name_N` in `settings.tsv`.

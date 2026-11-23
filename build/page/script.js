@@ -39,11 +39,9 @@ const BANK = META.bank;
 // PTO-120 (chat 17): Good Friday and Easter Sunday were removed from this list at Lief's instruction,
 // and the Easter computus with them. Three computed days remain.
 const nthDow = (y, mo, dow, n) => dayIndex(y, mo, 1) + ((dow - new Date(y, mo, 1).getDay() + 7) % 7) + 7 * (n - 1);
-const EXTRA_DEF = [
-  ["dat", "Day after Thanksgiving", y => nthDow(y, 10, 4, 4) + 1],
-  ["ce",  "Christmas Eve",          y => dayIndex(y, 11, 24)],
-  ["nye", "New Year's Eve",         y => dayIndex(y, 11, 31)],
-];
+// PTO-170: the days and their rules are employer_days.tsv; this reads a rule, it holds no holiday.
+const EXTRA_RULE = { nth: (y, mo, dow, n, plus) => nthDow(y, mo - 1, dow, n) + plus, date: (y, mo, d) => dayIndex(y, mo - 1, d) };
+const EXTRA_DEF = META.extra.map(x => [x.k, x.name, y => EXTRA_RULE[x.rule[0]](y, ...x.rule.slice(1))]);
 // A table row may already sit on one of these dates -- Dec 24 2027 is both Christmas Eve and the
 // Saturday alternate for Christmas. Two rows on one day read as a duplicate, so the extra day is not
 // added there; the All package ticks the row that already exists instead.
@@ -56,14 +54,10 @@ for (const y of YEARS) for (const [k, name, f] of EXTRA_DEF) {
 }
 BANK.sort((a, b) => a.i - b.i || (a.obs ? 1 : 0) - (b.obs ? 1 : 0));   // plain date order, even where an observed date precedes its own holiday
 const baseId = h => String(h.of).replace(/\d+$/, "");
-const FED11 = ["ny", "mlk", "pres", "mem", "jun", "ind", "lab", "ipd", "vet", "thx", "xmas"];
-const PKGS = [
-  { k: "fed",  name: "Federal",   set: FED11, opm: true },                 // the default (Lief, chat 10)
-  { k: "bank", name: "Bank",      set: FED11 },
-  { k: "ess",  name: "Essential", set: ["ny", "mem", "ind", "lab", "thx", "xmas"] },
-  { k: "all",  name: "All",       set: [...FED11, "dat", "ce", "nye"], force: ALL_FORCE, every: true },
-];
-const PKG_MATCH = ["fed", "bank", "ess", "all"];
+// PTO-170: the schedules are packages.tsv. The eleven federal holidays are the Federal schedule's days.
+const PKGS = META.pkgs.map(p => p.every ? { ...p, force: ALL_FORCE } : p);
+const FED11 = PKGS.find(p => p.k === "fed").set;
+const PKG_MATCH = PKGS.map(p => p.k);
 // The table carries two kinds of Observed row and they are not interchangeable. One is the Fed's own
 // Sunday-to-Monday observance, on by default and part of every schedule. The other is the Saturday-to-
 // Friday alternate, off by default, which is exactly the OPM rule -- so OPM ticks it and unticks the
@@ -89,7 +83,7 @@ const BANK_ICON = { ny: "star", mlk: "dove", pres: "column", mem: "wreath", jun:
                     ind: "flag", lab: "briefcase", ipd: "feather", vet: "medal", thx: "leaf", xmas: "tree" };
 const bankIconOf = id => BANK_ICON[String(BANK_BY_ID[id]?.of ?? "").replace(/\d+$/, "")] || null;
 const iconFor = e => e.bank ? bankIconOf(e.bank)
-  : e.top !== "common" && !(e.tier < 4) ? null : ICON_EXACT.get(e.n) || ICON_PREFIX.find(r => e.n.startsWith(r.text))?.icon || null;
+  : e.top !== "common" && !(e.tier < 5) ? null : ICON_EXACT.get(e.n) || ICON_PREFIX.find(r => e.n.startsWith(r.text))?.icon || null;
 const svgIcon = id => `<svg class="i" aria-hidden="true"><use href="#i-${id}"/></svg>`;
 // Links in Day details (links.tsv: key = holiday id, "*bank" = every Federal Reserve holiday)
 const LINKS = {}; for (const l of META.links) (LINKS[l.key] = LINKS[l.key] || []).push(l);
@@ -147,8 +141,8 @@ for (const [i, ei, dpl, sub, soft] of DT) { const v = EVT[ei], home = PATHS[v[2]
   const pl = dpl ? placeLabel(v, dpl) : v[6] === 2 ? placeLabel(v) : "";
   at(i).push(Object.assign(new Ent(), { id: v[0], n: sub ? v[1] + " (substitute day)" : v[1], home, ps, tier: v[3], src: SRC[v[4]], al: v[5] ? v[5].split("|") : null,
     pl, plS: pl ? "" : placeLabel(v, soft || null), solemn: !!v[9] })); }
-for (const h of BANK) at(h.i).unshift({ n: bankLabel(h), path: "bank", top: "bank", p: 1, tier: 0, src: { tag: "" }, bank: h.id, al: h.al ? h.al.split("|") : null, solemn: !!h.sol });
-at(META.leadIn.i).push({ n: META.leadIn.name, path: "common/Popular days", top: "common", p: 1, tier: 1, src: SRC[0] });
+for (const h of BANK) at(h.i).unshift({ n: bankLabel(h), path: "bank", top: "bank", p: 1, tier: 1, src: { tag: "" }, bank: h.id, al: h.al ? h.al.split("|") : null, solemn: !!h.sol });
+at(META.leadIn.i).push({ n: META.leadIn.name, path: "common/Popular days", top: "common", p: 1, tier: 2, src: SRC[0] });
 // Counts are of distinct entries: an event in two of the lists counts once. Show on calendar shows a range, not the number
 // (count_buckets in settings.tsv; Lief, chat 34); Days in your selection shows the exact count.
 const CNT = new Map();
@@ -806,7 +800,7 @@ function renderSelList() {
   for (const [i, e] of rows.slice(0, selLimit)) {
     const d = dateOf(i), mk = d.getFullYear() * 12 + d.getMonth();
     if (mk !== lastM) { html += `<h4>${MNAMES[d.getMonth()]} ${d.getFullYear()}</h4>`; lastM = mk; }
-    html += `<button type="button" data-i="${i}" class="t${e.tier ?? 4}${selDay === i ? " cur" : ""}"><span class="sw" style="--c:var(${TOPC[e.top]})"></span><span class="tx"><span class="tl"><span class="en">${esc(e.n)}</span>${chipTag(e)}</span><span class="ri">${iconFor(e) ? svgIcon(iconFor(e)) : ""}${solTag(e)}</span></span><span class="l2"><span class="dt">${short(i)}</span><span class="leaf">${esc(e.bank ? US_HOL : e.path.split("/").slice(1).join(" › "))}</span></span></button>`;
+    html += `<button type="button" data-i="${i}" class="t${e.tier ?? 5}${selDay === i ? " cur" : ""}"><span class="sw" style="--c:var(${TOPC[e.top]})"></span><span class="tx"><span class="tl"><span class="en">${esc(e.n)}</span>${chipTag(e)}</span><span class="ri">${iconFor(e) ? svgIcon(iconFor(e)) : ""}${solTag(e)}</span></span><span class="l2"><span class="dt">${short(i)}</span><span class="leaf">${esc(e.bank ? US_HOL : e.path.split("/").slice(1).join(" › "))}</span></span></button>`;
   }
   if (rows.length > selLimit) html += `<button type="button" class="more-btn" id="sel-more">Show ${Math.min(SEL_PAGE, rows.length - selLimit)} more of ${(rows.length - selLimit).toLocaleString()}</button>`;
   el.innerHTML = html;
