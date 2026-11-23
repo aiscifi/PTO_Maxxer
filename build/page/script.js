@@ -135,11 +135,15 @@ const placeLabel = (v, only) => {
   const yes = names(false), opt = names(true);
   return yes + (yes && opt ? "; " : "") + (opt ? opt + " (not statutory)" : "");
 };
-class Ent { get path() { for (const p of this.ps) if (SEL.has(p)) return p; return this.home; } get top() { return topOf(this.path); } }
+// PTO-139 (Lief, chat 36): PIN holds the subcategories the user set to Major events. Every event listed in one reads as
+// Major (tier 2) while the pin is on, and as its own tier again when it is off. Nothing changes list: the pin moves no event
+// into or out of a category. Kept with the plan (snapshot().major).
+const PIN = new Set(), T_MAJOR = 2, T_NAMES = 3;   // T_NAMES: tiers 1 to 3 (Official / Employer, Major, Important) name a break
+class Ent { get tier() { return PIN.size && this.ps.some(p => PIN.has(p)) ? Math.min(this.t0, T_MAJOR) : this.t0; } get path() { for (const p of this.ps) if (SEL.has(p)) return p; return this.home; } get top() { return topOf(this.path); } }
 for (const [i, ei, dpl, sub, soft] of DT) { const v = EVT[ei], home = PATHS[v[2]];
   const ps = [home, ...(v[8] || []).map(k => PATHS[k])].map((p, k) => [TOP_RANK[topOf(p)], k, p]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);
   const pl = dpl ? placeLabel(v, dpl) : v[6] === 2 ? placeLabel(v) : "";
-  at(i).push(Object.assign(new Ent(), { id: v[0], n: sub ? v[1] + " (substitute day)" : v[1], home, ps, tier: v[3], src: SRC[v[4]], al: v[5] ? v[5].split("|") : null,
+  at(i).push(Object.assign(new Ent(), { id: v[0], n: sub ? v[1] + " (substitute day)" : v[1], home, ps, t0: v[3], src: SRC[v[4]], al: v[5] ? v[5].split("|") : null,
     pl, plS: pl ? "" : placeLabel(v, soft || null), solemn: !!v[9] })); }
 for (const h of BANK) at(h.i).unshift({ n: bankLabel(h), path: "bank", top: "bank", p: 1, tier: 1, src: { tag: "" }, bank: h.id, al: h.al ? h.al.split("|") : null, solemn: !!h.sol });
 at(META.leadIn.i).push({ n: META.leadIn.name, path: "common/Popular days", top: "common", p: 1, tier: 2, src: SRC[0] });
@@ -618,15 +622,26 @@ RTABS.forEach((b, x) => {
 // ---------- category tree: checkbox rows at every level; only the arrow opens and closes ----------
 function triState(input, leaves) { const on = leaves.filter(p => SEL.has(p)).length; input.checked = on > 0 && on === leaves.length; input.indeterminate = on > 0 && on < leaves.length; }
 function setLeaves(leaves, on) { leaves.forEach(p => on ? SEL.add(p) : SEL.delete(p)); }
+const ALL_LEAVES = new Set(TOP.flatMap(t => LEAVES_OF(t.id)));
 const idOf = key => "cat-" + key.replace(/[^a-z0-9]+/gi, "-").toLowerCase();
 function treeRow(level, key, label, leaves, color, expandable) {
   const r = document.createElement("div"); r.className = "node l" + level; r.style.setProperty("--c", `var(${color})`);
   const id = level === 0 ? "cat-" + key : idOf(key);
-  r.innerHTML = (expandable ? `<button type="button" class="exp" aria-expanded="${OPEN.has(key)}" aria-label="${OPEN.has(key) ? "Hide" : "Show"} ${esc(label)}"></button>` : `<span class="exp-sp"></span>`)
+  if (!expandable) {   // PTO-139: a subcategory has two pills and no checkbox. On calendar is the old checkbox; Major events is the pin
+    const p = leaves[0]; r.classList.add("leaf");
+    r.innerHTML = `<span class="exp-sp"></span><span class="nm">${esc(label)}</span><span class="cnt">${countRange(countOf(leaves))}</span>`
+      + `<span class="lp" role="group" aria-label="${esc(label)}"><button type="button" id="${id}" aria-pressed="${SEL.has(p)}">On calendar</button>`
+      + `<button type="button" class="mj" aria-pressed="${PIN.has(p)}" title="Treat every day in ${esc(label)} as a major event">Major events</button></span>`;
+    const [oc, mj] = r.querySelectorAll(".lp button");
+    oc.addEventListener("click", () => { setLeaves(leaves, !SEL.has(p)); renderTree(); filtersChanged(); });
+    mj.addEventListener("click", () => { PIN.has(p) ? PIN.delete(p) : PIN.add(p); renderTree(); filtersChanged(); scnKeep(); });
+    return r;
+  }
+  r.innerHTML = `<button type="button" class="exp" aria-expanded="${OPEN.has(key)}" aria-label="${OPEN.has(key) ? "Hide" : "Show"} ${esc(label)}"></button>`
     + `<input type="checkbox" id="${id}"><label class="nm" for="${id}">${esc(label)}</label><span class="cnt">${countRange(countOf(leaves))}</span>`;
   const cb = r.querySelector("input"); triState(cb, leaves);
   cb.addEventListener("change", () => { setLeaves(leaves, cb.checked); renderTree(); filtersChanged(); });
-  if (expandable) r.querySelector(".exp").addEventListener("click", () => { OPEN.has(key) ? OPEN.delete(key) : OPEN.add(key); renderTree(); });
+  r.querySelector(".exp").addEventListener("click", () => { OPEN.has(key) ? OPEN.delete(key) : OPEN.add(key); renderTree(); });
   return r;
 }
 function renderTree() {
@@ -1343,17 +1358,17 @@ let curBreak = null;                                        // the break to outl
 // The list is build/source/short_names.tsv.
 const occName = n => META.short[n] || n;                   // short_names.tsv (was DROP_TAIL in this file until PTO-155)
 const holShort = n => /Martin Luther King/.test(n) ? "MLK" : occName(n.replace(/^Birthday of /, ""));
-// PTO-067 (Lief, chat 29): a break is named for every Employer Holiday and every Important day it holds, in date
-// order, each once. Popular days no longer name a break. The Important set is a table (important.tsv) until
-// PTO-139 makes it an attribute the user sets.
-const IMP_N = new Set(META.important.names), IMP_L = new Set(META.important.leaves);
-const isImportant = e => !e.bank && !e.pers && (IMP_N.has(e.n) || IMP_L.has(e.path));
+// PTO-139 (Lief, chat 36), replacing PTO-067's Important set: a break is named for the days it holds that are on the calendar and
+// are tier 1 to 3 (Official / Employer, Major, Important), in date order, each once; within a day by tier. An Employer Holiday that
+// is a day off always counts; a federal holiday that is only labeled counts while the US Holidays row shows it. An event names a
+// break only while it is shown on the calendar (the chat 29 anomaly).
 const impName = n => occName(n.replace(/\s*\(.*\)\s*$/, "").replace(/\s+begins$/, ""));   // "Hanukkah begins (first candle at sundown 12/24)" -> "Hanukkah"
 function anchorsOf(x) {
   const out = [], add = n => { if (!out.includes(n)) out.push(n); };
   for (let k = x.a; k <= x.b; k++) {
     const h = bankAt(k); if (h) add(holShort(BANK_BY_ID[h.of].name));
-    for (const e of at(k)) if (isImportant(e)) add(impName(e.n));
+    for (const e of at(k).filter(e => !e.pers && e.tier <= T_NAMES && visible(e)).sort((a, b) => a.tier - b.tier))
+      add(e.bank ? holShort(BANK_BY_ID[BANK_BY_ID[e.bank].of].name) : impName(e.n));
   }
   return out;
 }
@@ -1771,7 +1786,7 @@ for (const k of ["pre-a", "pre-b"]) { maskOn($(k)); $(k).addEventListener("input
 // ---------- wiring ----------
 function ptoChanged() { preBuild(); autoSync(); renderAuto(); computeSugs(); refreshYear(); renderDetail(); renderSugs(); renderPre(); renderBlocks(); renderMeter(); renderPersonal(); renderInputs(); }
 function baseChanged() { ptoChanged(); }   // computeSugs now runs inside ptoChanged: personal anchors depend on the PTO set
-function filtersChanged() { selLimit = SEL_PAGE; refreshYear(); renderDetail(); renderSelList(); }
+function filtersChanged() { selLimit = SEL_PAGE; refreshYear(); renderDetail(); renderSelList(); renderBlocks(); }   // renderBlocks: a break is named from what is shown (PTO-139)
 
 // ---------- scenarios (PTO-009) ----------
 // Three scenarios, drawn as tabs in the header. Each is a whole plan: PTO days per year, the weekly
@@ -1799,6 +1814,7 @@ function snapshot() {
     pin: { mode: S.pin.mode, cad: S.pin.cad, pay: S.pin.pay },
     start: { d: S.start.d, bal: S.start.bal, per: S.start.per },
     pre: [...PRE].sort((a, b) => a - b), prename: [...PRENAME],
+    major: [...PIN].sort(),
     pto: [...PTO].sort((a, b) => a - b),
     pers: PERS.map(p => ({ id: p.id, m: p.m, d: p.d, name: p.name, named: !!p.named, mode: p.mode })),
     brk: [...BRKNAME].map(([k, r]) => [k, { name: r.name, days: (r.days || []).slice(), user: !!r.user, pers: !!r.pers }]),
@@ -1830,6 +1846,7 @@ function applyScenario(d) {
   S.pin = { mode: pn.mode === "accrued" ? "accrued" : "granted", cad: PAYCAD.includes(pn.cad) ? pn.cad : "semi",
     pay: typeof pn.pay === "string" && mandIdx(pn.pay) !== null ? pn.pay : null };
   const sd = obj(d.start); S.start = { d: typeof sd.d === "string" && startIdx(sd.d) !== null ? sd.d : null, bal: null, per: null }; if (S.start.d) { S.start.bal = num(sd.bal); S.start.per = num(sd.per); } startSync();
+  PIN.clear(); for (const p of arr(d.major)) if (typeof p === "string" && ALL_LEAVES.has(p)) PIN.add(p);
   PRE.clear(); for (const i of arr(d.pre)) if (Number.isInteger(i) && inRange(i)) PRE.add(i);
   PRENAME.clear(); for (const e of arr(d.prename)) if (Array.isArray(e) && Number.isInteger(e[0]) && typeof e[1] === "string") PRENAME.set(e[0], e[1].slice(0, 40));
   PTO.clear(); for (const i of arr(d.pto)) if (Number.isInteger(i) && inRange(i) && !PRE.has(i)) PTO.add(i);

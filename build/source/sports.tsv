@@ -51,8 +51,8 @@ date	name	sport	status	source
 2027-01-31	Australian Open (tennis) final day	Tennis	confirmed	https://www.melbournepark.com.au/event/australian-open-2027/
 2027-07-11	Wimbledon final day	Tennis	confirmed	https://www.lta.org.uk/fan-zone/wimbledon-championships/news/preview-player-list-draw-order-of-play-scores-and-how-to-watch
 2027-09-12	U.S. Open (tennis) final day	Tennis	confirmed	https://www.wtatennis.com/tournaments/905/us-open/2027
-2027-04-19	Boston Marathon	Running and other	confirmed	https://www.endurancesportswire.com/2027-boston-marathon-presented-by-bank-of-america-registration-update/
-2027-10-10	Chicago Marathon	Running and other	confirmed	https://marathonhandbook.com/chicago-marathon-2027-registration/
+2027-04-19	Boston Marathon	Running & other	confirmed	https://www.endurancesportswire.com/2027-boston-marathon-presented-by-bank-of-america-registration-update/
+2027-10-10	Chicago Marathon	Running & other	confirmed	https://marathonhandbook.com/chicago-marathon-2027-registration/
 2027-07-02	Tour de France begins	Cycling	confirmed	https://www.cyclingweekly.com/racing/tour-de-france-2027-route-revealed
 2027-07-25	Tour de France ends	Cycling	confirmed	https://www.cyclingweekly.com/racing/tour-de-france-2027-route-revealed
 2028-06-24	Tour de France begins	Cycling	confirmed	https://www.cyclingnews.com/pro-cycling/racing/tour-de-france-2028-to-shift-to-june-start-with-champagne-on-the-menu-in-home-grand-depart/
@@ -62,3 +62,33 @@ date	name	sport	status	source
 2027-06-05	UEFA Champions League final	Soccer	confirmed	https://www.uefa.com/uefachampionsleague/news/029d-1eb2d5faf53c-d67c9fed04fa-1000--2027-uefa-champions-league-final-estadio-metropolitano
 2028-06-09	UEFA Euro 2028 begins (Cardiff)	Soccer	confirmed	https://www.uefa.com/euro2028/news/029f-1f2f36424d97-2486810a0d57-1000--euro-2028-tournament-schedule-confirmed-when-and-where-are-the-fixtures/
 2028-07-09	UEFA Euro 2028 final (London)	Soccer	confirmed	https://www.uefa.com/euro2028/news/029f-1f2f36424d97-2486810a0d57-1000--euro-2028-tournament-schedule-confirmed-when-and-where-are-the-fixtures/
+2027-03-07	Tokyo Marathon	Running & other	confirmed	https://www.marathon.tokyo/en/about/outline/
+2027-04-24	London Marathon	Running & other	confirmed	https://www.worldmarathonmajors.com/content-hub/tcs-london-marathon-will-expand-into-a-two-day-event-in-2027
+2027-04-25	London Marathon	Running & other	confirmed	https://www.worldmarathonmajors.com/content-hub/tcs-london-marathon-will-expand-into-a-two-day-event-in-2027
+2027-05-23	Cape Town Marathon	Running & other	confirmed	https://capetownmarathon.com/FAQ/
+2027-08-29	Sydney Marathon	Running & other	confirmed	https://www.tcssydneymarathon.com/marathon
+2027-09-26	Berlin Marathon	Running & other	confirmed	https://www.visitberlin.de/en/event/generali-berlin-marathon-2027
+2027-09-10	World Athletics Championships begin (Beijing)	Running & other	confirmed	https://worldathletics.org/competitions/world-athletics-championships/beijing27/news/press-releases/wch-beijing-27-timetable
+2027-09-19	World Athletics Championships end (Beijing)	Running & other	confirmed	https://worldathletics.org/competitions/world-athletics-championships/beijing27/news/press-releases/wch-beijing-27-timetable
+2028-03-03	World Athletics Indoor Championships begin (Bhubaneswar)	Running & other	confirmed	https://athleticsweekly.com/news/meetings/world-indoor-champs-go-to-odisha-in-2028-and-astana-in-2030-1040010398/
+2028-03-05	World Athletics Indoor Championships end (Bhubaneswar)	Running & other	confirmed	https://athleticsweekly.com/news/meetings/world-indoor-champs-go-to-odisha-in-2028-and-astana-in-2030-1040010398/
+2027-06-18	NCAA Men's College World Series begins	Baseball	confirmed	https://www.sportbusy.com/events/ncaa-mens-college-world-series-2027/
+2027-06-06	French Open (Roland-Garros) final day	Tennis	confirmed	https://www.lta.org.uk/fan-zone/grand-slam/roland-garros/news/2027/what-is-the-schedule/
+2027-05-08	Giro d'Italia begins	Cycling	confirmed	https://www.cyclingweekly.com/racing/giro-ditalia/giro-d-italia-2027-route-to-feature-mortirolo-gavia-and-zoncolan-but-also-two-time-trials
+2027-05-30	Giro d'Italia ends	Cycling	confirmed	https://www.cyclingweekly.com/racing/giro-ditalia/giro-d-italia-2027-route-to-feature-mortirolo-gavia-and-zoncolan-but-also-two-time-trials
+2027-09-04	Vuelta a España begins	Cycling	confirmed	https://www.cyclingnews.com/pro-cycling/racing/vuelta-a-espana-grand-depart-returns-to-home-soil-with-start-in-galicia-in-2027/
+2027-09-26	Vuelta a España ends	Cycling	confirmed	https://www.cyclingnews.com/pro-cycling/racing/vuelta-a-espana-grand-depart-returns-to-home-soil-with-start-in-galicia-in-2027/
+2027-08-24	UCI Road World Championships begin	Cycling	confirmed	https://www.uci.org/pressrelease/the-uci-unveils-the-outline-of-the-2027-uci-cycling-world-championships-in/1ffrMyNyZgFcoJzAmCFygg
+2027-09-05	UCI Road World Championships end	Cycling	confirmed	https://www.uci.org/pressrelease/the-uci-unveils-the-outline-of-the-2027-uci-cycling-world-championships-in/1ffrMyNyZgFcoJzAmCFygg
+2028-10-22	UCI Road World Championships begin	Cycling	confirmed	https://www.domestiquecycling.com/en/news/2028-worlds-pushed-back-due-to-abu-dhabi-heat/
+2028-10-29	UCI Road World Championships end	Cycling	confirmed	https://www.domestiquecycling.com/en/news/2028-worlds-pushed-back-due-to-abu-dhabi-heat/
+2027-06-06	Monaco Grand Prix	Motorsport	confirmed	https://www.formula1.com/en/racing/2027/monaco.html
+2027-05-31	Isle of Man TT begins	Motorsport	confirmed	https://www.crash.net/rr/news/1095661/1/2027-isle-man-tt-dates-confirmed-provisional-2028-dates-revealed
+2027-06-12	Isle of Man TT ends	Motorsport	confirmed	https://www.crash.net/rr/news/1095661/1/2027-isle-man-tt-dates-confirmed-provisional-2028-dates-revealed
+2027-01-09	Dakar Rally begins	Motorsport	confirmed	https://racer.com/2026/10/30/dakar-rally-set-for-portugal-to-morocco-route-in-2027
+2027-01-23	Dakar Rally ends	Motorsport	confirmed	https://racer.com/2026/10/30/dakar-rally-set-for-portugal-to-morocco-route-in-2027
+2027-06-12	24 Hours of Le Mans begins	Motorsport	confirmed	https://www.24h-lemans.com/en/news/95th-24-hours-of-le-mans-see-you-on-9-13-june-2027-60819
+2030-02-01	Winter Olympics open (French Alps)	Olympics	confirmed	https://olympics.com/en/news/olympic-winter-games-french-alps-2030-top-facts-you-need-to-know-about-the-host
+2030-02-17	Winter Olympics close (French Alps)	Olympics	confirmed	https://olympics.com/en/news/olympic-winter-games-french-alps-2030-top-facts-you-need-to-know-about-the-host
+2028-05-27	MLS Cup (projected; date TBD)	Soccer	projected	MLS: playoffs and MLS Cup in late May 2028 under the new calendar; no date set (mlssoccer.com/news/mls-to-align-calendar-with-top-leagues-around-the-world)
+2027-10-09	Ironman World Championship (projected; date TBD)	Running & other	projected	Pattern: second Saturday of October, Kona; 2027 date not announced

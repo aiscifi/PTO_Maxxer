@@ -3,7 +3,7 @@ PTO-155	Calendar	0.7	1	In progress	backlog	Event structure: permanent event ids,
 PTO-017	Calendar	0.7	2	Open	backlog	Category review by Lief	Low now	Low (your time)	C17	Includes the bucket cleanups, PTO-018 and the homes and lists pass of PTO-163 (Lief, chat 36)
 PTO-018	Calendar	0.7	3	Merged	backlog	Split oversized novelty leaf; clean advocacy bucket	Low	Medium	S7	Merged into PTO-017 by Lief, chat 36
 PTO-157	Calendar	0.7	4	Open	backlog	State list: legal holidays and statehood days for every US state and DC, from each state's statute	Medium	Medium		Lief, chat 33: the State & local list is thin. Includes the Patriots' Day check.
-PTO-139	Calendar	0.7	5	Open	backlog	Break naming by tier, and a user pin of a whole subcategory to a tier	High	Medium		Rescoped by Lief, chat 36. Tiers 0 to 2 name a break; pin sits in Show on calendar, kept with the plan
+PTO-139	Calendar	0.7	5	In progress	backlog	Break naming by tier, and a user pin of a whole subcategory to a tier	High	Medium		Rescoped by Lief, chat 36. Tiers 0 to 2 name a break; pin sits in Show on calendar, kept with the plan
 PTO-159	Planner	0.7	6	Open	backlog	Evaluate asking the user's state, so state day-off holidays can join Employer Holidays, build a PTO Maxxer card, or both	High	Medium		Lief, chat 33. Rests on the day-off marker on a place tag (PTO-155).
 PTO-156	UX	0.7	7	Open	backlog	Attribution list by source in Sources and Notes on the Events tab, with its own small UX review	Medium	Low		Lief, chat 33. A list of sources, not of events; opening it must not make a long scroll.
 PTO-006	UX	0.7	8	Open	backlog	Rework "Days in your selection" presentation	Medium	Low-Med	S3	Chat 2: built but disliked. Also: group by month or place; one search result per event; the tier cue (PTO-171)

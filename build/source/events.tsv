@@ -4858,8 +4858,8 @@ E04853	world|SE|Pentecost	Pentecost	world/Nordic & Central Europe/Sweden	observa
 E04854	celeb||Macy's Thanksgiving Day Parade	Macy's Thanksgiving Day Parade	celeb/Arts & entertainment/Film, TV & pop culture	novelty	general	5	added		yes
 E04855	sport||Army-Navy Game	Army-Navy Game	sport/Football	sport	general	5	sports		yes
 E04856	sport||Australian Open (tennis) final day	Australian Open (tennis) final day	sport/Tennis	sport	general	5	sports		yes
-E04857	sport||Boston Marathon	Boston Marathon	sport/Running and other	sport	general	5	sports		yes
-E04858	sport||Chicago Marathon	Chicago Marathon	sport/Running and other	sport	general	5	sports		yes
+E04857	sport||Boston Marathon	Boston Marathon	sport/Running & other	sport	general	5	sports		yes
+E04858	sport||Chicago Marathon	Chicago Marathon	sport/Running & other	sport	general	5	sports		yes
 E04859	sport||College Football Playoff National Championship	College Football Playoff National Championship	sport/Football	sport	general	5	sports		yes
 E04860	sport||Daytona 500	Daytona 500	sport/Motorsport	sport	general	5	sports		yes
 E04861	sport||Indianapolis 500	Indianapolis 500	sport/Motorsport	sport	general	5	sports		yes
@@ -4882,3 +4882,30 @@ E04877	sport||UEFA Champions League final	UEFA Champions League final	sport/Socc
 E04878	sport||UEFA Euro 2028 begins (Cardiff)	UEFA Euro 2028 begins (Cardiff)	sport/Soccer	sport	general	5	sports		yes
 E04879	sport||UEFA Euro 2028 final (London)	UEFA Euro 2028 final (London)	sport/Soccer	sport	general	5	sports		yes
 E04880	sport||Wimbledon final day	Wimbledon final day	sport/Tennis	sport	general	5	sports		yes
+E04881	sport||24 Hours of Le Mans begins	24 Hours of Le Mans begins	sport/Motorsport	sport	general	5	sports		yes
+E04882	sport||Berlin Marathon	Berlin Marathon	sport/Running & other	sport	general	5	sports		yes
+E04883	sport||Cape Town Marathon	Cape Town Marathon	sport/Running & other	sport	general	5	sports		yes
+E04884	sport||Dakar Rally begins	Dakar Rally begins	sport/Motorsport	sport	general	5	sports		yes
+E04885	sport||Dakar Rally ends	Dakar Rally ends	sport/Motorsport	sport	general	5	sports		yes
+E04886	sport||French Open (Roland-Garros) final day	French Open (Roland-Garros) final day	sport/Tennis	sport	general	5	sports		yes
+E04887	sport||Giro d'Italia begins	Giro d'Italia begins	sport/Cycling	sport	general	5	sports		yes
+E04888	sport||Giro d'Italia ends	Giro d'Italia ends	sport/Cycling	sport	general	5	sports		yes
+E04889	sport||Ironman World Championship (projected; date TBD)	Ironman World Championship (projected; date TBD)	sport/Running & other	sport	general	5	sports		yes
+E04890	sport||Isle of Man TT begins	Isle of Man TT begins	sport/Motorsport	sport	general	5	sports		yes
+E04891	sport||Isle of Man TT ends	Isle of Man TT ends	sport/Motorsport	sport	general	5	sports		yes
+E04892	sport||London Marathon	London Marathon	sport/Running & other	sport	general	5	sports		yes
+E04893	sport||MLS Cup (projected; date TBD)	MLS Cup (projected; date TBD)	sport/Soccer	sport	general	5	sports		yes
+E04894	sport||Monaco Grand Prix	Monaco Grand Prix	sport/Motorsport	sport	general	5	sports		yes
+E04895	sport||NCAA Men's College World Series begins	NCAA Men's College World Series begins	sport/Baseball	sport	general	5	sports		yes
+E04896	sport||Sydney Marathon	Sydney Marathon	sport/Running & other	sport	general	5	sports		yes
+E04897	sport||Tokyo Marathon	Tokyo Marathon	sport/Running & other	sport	general	5	sports		yes
+E04898	sport||UCI Road World Championships begin	UCI Road World Championships begin	sport/Cycling	sport	general	5	sports		yes
+E04899	sport||UCI Road World Championships end	UCI Road World Championships end	sport/Cycling	sport	general	5	sports		yes
+E04900	sport||Vuelta a España begins	Vuelta a España begins	sport/Cycling	sport	general	5	sports		yes
+E04901	sport||Vuelta a España ends	Vuelta a España ends	sport/Cycling	sport	general	5	sports		yes
+E04902	sport||Winter Olympics close (French Alps)	Winter Olympics close (French Alps)	sport/Olympics	sport	general	5	sports		yes
+E04903	sport||Winter Olympics open (French Alps)	Winter Olympics open (French Alps)	sport/Olympics	sport	general	5	sports		yes
+E04904	sport||World Athletics Championships begin (Beijing)	World Athletics Championships begin (Beijing)	sport/Running & other	sport	general	5	sports		yes
+E04905	sport||World Athletics Championships end (Beijing)	World Athletics Championships end (Beijing)	sport/Running & other	sport	general	5	sports		yes
+E04906	sport||World Athletics Indoor Championships begin (Bhubaneswar)	World Athletics Indoor Championships begin (Bhubaneswar)	sport/Running & other	sport	general	5	sports		yes
+E04907	sport||World Athletics Indoor Championships end (Bhubaneswar)	World Athletics Indoor Championships end (Bhubaneswar)	sport/Running & other	sport	general	5	sports		yes
