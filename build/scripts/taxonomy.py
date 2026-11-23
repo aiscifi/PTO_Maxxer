@@ -75,7 +75,7 @@ meta = {
                  'weekOff': SET['default_week_off'].split(',')},
     'auto': {'gap': int(SET['auto_gap_days']), 'gapW': float(SET['auto_gap_weight']), 'summer': [int(m) for m in SET['auto_summer_months'].split(',')], 'summerPct': int(SET['auto_summer_pct']),
              'bands': {k: [int(v) for v in SET['auto_band_' + k].split(',')] for k in ('long', 'week', 'ext')}},
-    'bank': [{'id': b['id'], 'i': doy(b['date']), 'name': b['name'], 'def': b['default'] == 'on', 'obs': bool(b['observed_of']), **({'al': b['aliases']} if b.get('aliases') else {})}
+    'bank': [{'id': b['id'], 'i': doy(b['date']), 'name': b['name'], 'def': b['default'] == 'on', 'obs': bool(b['observed_of']), **({'al': b['aliases']} if b.get('aliases') else {}), **({'sol': 1} if 'solemn' in (b.get('marks') or '') else {})}
              for b in BANK],
     'cats': [{'id': c['id'], 'name': c['name'], 'c': c['color'], 'def': c['default'] == 'on', 'hint': c['hint']} for c in tsv('categories.tsv')],
     'src': [{'id': s['id'], 'label': s['label'], 'tag': s['tag']} for s in tsv('sources.tsv')],

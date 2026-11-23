@@ -247,3 +247,33 @@ n	action	event	name	to	value	decided	note
 237	mark	E04252	Yom Kippur	solemn		Lief, chat 35	his decision 11/22
 238	merge	E04110	Chinese New Year (Spring Festival)	E04164		Lief, chat 35	researched 11/22: one event; his title is Lunar New Year
 239	undate	E04164	Lunar New Year	2027-02-07		Lief, chat 35	the 2027 date is 02/06 (Farmers' Almanac, travelchinaguide, chinahighlights, officeholidays agree); 02/07 was the error
+240	move	E03868	Full moon (Beaver)	common/Seasons and Sky		Lief, chat 36	full moons to Seasons and Sky
+241	tier	E03868	Full moon (Beaver)	4		Lief, chat 36	out of Popular days with the move, so untiered (Claude's reading)
+242	move	E03869	Full moon (Blue)	common/Seasons and Sky		Lief, chat 36	full moons to Seasons and Sky
+243	tier	E03869	Full moon (Blue)	4		Lief, chat 36	out of Popular days with the move, so untiered (Claude's reading)
+244	move	E03870	Full moon (Buck)	common/Seasons and Sky		Lief, chat 36	full moons to Seasons and Sky
+245	tier	E03870	Full moon (Buck)	4		Lief, chat 36	out of Popular days with the move, so untiered (Claude's reading)
+246	move	E03871	Full moon (Cold)	common/Seasons and Sky		Lief, chat 36	full moons to Seasons and Sky
+247	tier	E03871	Full moon (Cold)	4		Lief, chat 36	out of Popular days with the move, so untiered (Claude's reading)
+248	move	E03872	Full moon (Flower)	common/Seasons and Sky		Lief, chat 36	full moons to Seasons and Sky
+249	tier	E03872	Full moon (Flower)	4		Lief, chat 36	out of Popular days with the move, so untiered (Claude's reading)
+250	move	E03873	Full moon (Harvest)	common/Seasons and Sky		Lief, chat 36	full moons to Seasons and Sky
+251	tier	E03873	Full moon (Harvest)	4		Lief, chat 36	out of Popular days with the move, so untiered (Claude's reading)
+252	move	E03874	Full moon (Hunter's)	common/Seasons and Sky		Lief, chat 36	full moons to Seasons and Sky
+253	tier	E03874	Full moon (Hunter's)	4		Lief, chat 36	out of Popular days with the move, so untiered (Claude's reading)
+254	move	E03875	Full moon (Pink & Super)	common/Seasons and Sky		Lief, chat 36	full moons to Seasons and Sky
+255	tier	E03875	Full moon (Pink & Super)	4		Lief, chat 36	out of Popular days with the move, so untiered (Claude's reading)
+256	move	E03876	Full moon (Pink)	common/Seasons and Sky		Lief, chat 36	full moons to Seasons and Sky
+257	tier	E03876	Full moon (Pink)	4		Lief, chat 36	out of Popular days with the move, so untiered (Claude's reading)
+258	move	E03877	Full moon (Snow & Super)	common/Seasons and Sky		Lief, chat 36	full moons to Seasons and Sky
+259	tier	E03877	Full moon (Snow & Super)	4		Lief, chat 36	out of Popular days with the move, so untiered (Claude's reading)
+260	move	E03878	Full moon (Strawberry)	common/Seasons and Sky		Lief, chat 36	full moons to Seasons and Sky
+261	tier	E03878	Full moon (Strawberry)	4		Lief, chat 36	out of Popular days with the move, so untiered (Claude's reading)
+262	move	E03879	Full moon (Sturgeon)	common/Seasons and Sky		Lief, chat 36	full moons to Seasons and Sky
+263	tier	E03879	Full moon (Sturgeon)	4		Lief, chat 36	out of Popular days with the move, so untiered (Claude's reading)
+264	move	E03880	Full moon (Wolf & Super)	common/Seasons and Sky		Lief, chat 36	full moons to Seasons and Sky
+265	tier	E03880	Full moon (Wolf & Super)	4		Lief, chat 36	out of Popular days with the move, so untiered (Claude's reading)
+266	move	E03881	Full moon (Worm & Super)	common/Seasons and Sky		Lief, chat 36	full moons to Seasons and Sky
+267	tier	E03881	Full moon (Worm & Super)	4		Lief, chat 36	out of Popular days with the move, so untiered (Claude's reading)
+268	move	E03882	Full moon (Worm)	common/Seasons and Sky		Lief, chat 36	full moons to Seasons and Sky
+269	tier	E03882	Full moon (Worm)	4		Lief, chat 36	out of Popular days with the move, so untiered (Claude's reading)

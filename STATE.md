@@ -3,14 +3,14 @@
 The one state file, maintained by Claude at the close of each session. Procedure is in `README.md`;
 style is in `docs/working-agreement.md`. Rows, statuses and the current version are not restated here:
 run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/22/2026 (chat 36: PTO-166 closed unrun, tiers approved, PTO-164 and PTO-165 closed; v0.7.k live).
+Last updated: 11/22/2026 (chat 36: v0.7.l live; PTO-163 to PTO-166 and PTO-018 closed).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.7.k**, version id `1795398330-103c`, sha256 `85918da6...cd83d01641fb386f` (checked against
-  `list_files` after the publish, chat 35). The next publish label is **v0.7.l**; Lief, chat 32: past .z a label takes a suffix (v0.6.z.1) (labels carry the backlog version being worked). Labels carry the backlog
+- Live version: **v0.7.l**, version id `1795400627-8e33`, sha256 `2f70baa1...d3c43f0158` (checked against
+  `list_files` after the publish, chat 36). The next publish label is **v0.7.m**; Lief, chat 32: past .z a label takes a suffix (v0.6.z.1) (labels carry the backlog version being worked). Labels carry the backlog
   version being worked (Lief, chat 28); v0.4.y and v0.5.a are the same page.
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
@@ -59,14 +59,17 @@ icons right-justified at 14px in Days in your selection. v0.7.j approved; PTO-16
 
 ### Chat 36 opens here
 
-1. **PTO-166 closed unrun (Lief, chat 36, 11/22/2026).** He approved the tiers 0 to 3 as recorded; PTO-164 and PTO-165 closed.
-   PTO-163 stays open for passes 2 and 3.
+1. **Chat 36 (11/22/2026), v0.7.l.** PTO-166 closed unrun; tiers 0 to 3 approved as recorded; PTO-164, PTO-165 and PTO-163 Done;
+   PTO-018 and the homes and lists pass merged into PTO-017. Built: Memorial Day solemn (a `marks` column in `bank_holidays.tsv`),
+   full moons to Seasons and Sky at tier 4, Days in your selection opens on 2027 only (PTO-169). Awaiting his review of v0.7.l.
+   Answered, not built: PTO-139 reduced to a tier pin by subcategory (his reading; Claude's comment in the chat), and an agent
+   process for PTO-157 and PTO-162.
 2. **Then the sports candidates (PTO-162)**, deferred from chat 35: a second tier for sporting events (Super Bowl major,
    Preakness not) and one event per competition.
 3. Owed later, by his word: a review of every event. PTO-090 now also carries calendar icons for the seven tier 2 religious
    and cultural days. PTO-168 (v0.9) is the scroll bar that cannot be grabbed.
 
-**The tagging process (PTO-163).** Three passes: (1) tiers 1 to 3, judgment, Claude proposes and Lief approves; (2) day-off markers
+**The tagging process (PTO-163, Done).** Three passes: (1) tiers 1 to 3, judgment, Claude proposes and Lief approves; (2) day-off markers
 from the state statutes (PTO-157), mechanical, suited to a smaller model with a spot check; (3) homes and lists, from the category reviews.
 
 **Lesson from chat 34:** before telling Lief two entries are one event, search the other names for the day (K-9 / K9,
@@ -106,7 +109,7 @@ Aggregators are finding aids and link targets, never the attesting source. Unatt
 chat 25): fetch only URLs returned by a search, linked from a fetched page, or pasted by Lief; if a
 fetch is denied, prompts or times out, record the entry as unread and carry on.
 
-**Waiting on Lief:** nothing. Next in his order: the sports candidates (PTO-162).
+**Waiting on Lief:** review of v0.7.l; his word on PTO-139's scope and on the agent process for PTO-157 and PTO-162.
 
 ## The page
 
