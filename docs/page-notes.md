@@ -186,3 +186,5 @@ Essential; cards at load (Easter, Mother's Day added); Football pinned.
 **v0.7.q (chat 37, PTO-162).** Data only: 54 rows added to `sports.tsv`, eight new subcategories. Page check used: 159 sport entries by subcategory, all tier 5 but the Super Bowl; 208 visible at load, unchanged; no page errors.
 
 **v0.7.r (chat 37).** A federal entry outside the Employer Holidays set is tier 2 (getter), and the event-anchor loop in `computeSugs` takes it (`e.bank && e.tier === 1` is the only bank case skipped). `sports.tsv` has a third status, `reported`. Caveat line added under Sources and Notes. Page checks used: Essential set, MLK day as PTO gives the card 'MLK · Jan 18' and 'MLK Break'; 174 sport entries; 208 visible at load.
+
+**v0.7.s (chat 37, PTO-162).** Data only: 83 rows added to `sports.tsv` (75 projected). Page check used: sport entries by year, projected count, 208 visible at load, duplicate scan by name and year (the two London Marathon rows in 2027 are its two days).
