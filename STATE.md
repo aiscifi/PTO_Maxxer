@@ -3,14 +3,14 @@
 The one state file, maintained by Claude at the close of each session. Procedure is in `README.md`;
 style is in `docs/working-agreement.md`. Rows, statuses and the current version are not restated here:
 run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/23/2026 (chat 37 closed: v0.7.t live).
+Last updated: 11/23/2026 (chat 38 open: v0.7.u live).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.7.t**, version id `1795468598-060e`, sha256 `83b2c177...09e87b82d8` (checked against
-  `list_files` after the publish, chat 37). The next publish label is **v0.7.u**; past .z a label takes a suffix (v0.6.z.1).
+- Live version: **v0.7.u**, version id `1795473468-50ae`, sha256 `063cc3a0...6feeaa15c8` (checked against
+  `list_files` after the publish, chat 38). The next publish label is **v0.7.v**; past .z a label takes a suffix (v0.6.z.1).
   Labels carry the backlog version being worked (Lief, chat 28).
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
@@ -72,13 +72,11 @@ Employer Holidays set is Major, caveat line in Sources and Notes. His review is 
 rows with no checkbox or pill; Popular Calendar Days as a pointer list; Spiritual; Seasons and Sky as a category; one naming rule
 for cards and breaks; US More sports (`regions.tsv`). v0.7.s before it added 83 projected and found sports dates.
 
-**Chat 38 opens here** (Lief, close of chat 37, 11/23/2026), in order:
-   a. His UI changes to v0.7.t. He reviewed it and will bring them; none are recorded yet. Comment first, build on his word.
-   b. Popular Calendar Days rows grouped by month, as the Popular list was before v0.7.t (they are alphabetical now). PTO-175.
-   c. Sports dates to check against the organizer pages (PTO-162): the Preakness rows fall on Sundays (05/23/2027, 05/28/2028)
-      and the 2028 Belmont is 06/03, a week before the pattern date. Both rows came with the calendarr data, not `sports.tsv`.
-   d. Still open: African Games left out (sources conflict). PTO-173 and PTO-157 held on his word.
-   e. He cannot answer a permission prompt raised by an agent Claude starts: tell agents to work from search results, not fetches.
+**Chat 38 (11/23/2026), v0.7.u.** Built on his opening message: Popular Calendar Days rows by month (PTO-175); Preakness rows
+checked and kept, 2028 Belmont moved to a projected 06/10, African Games added 08/27 to 09/10/2027 as reported (PTO-162; reasons in
+`decisions/PTO-162.md`). Next: his UI changes to v0.7.t, which he lists in the chat; comment first, build on his word.
+PTO-173 and PTO-157 stay held. He cannot answer a permission prompt raised by an agent Claude starts: tell agents to work from
+search results, not fetches.
 
 1. **Chat 36 (11/22/2026), v0.7.l.** PTO-166 closed unrun; tiers 0 to 3 approved as recorded; PTO-164, PTO-165 and PTO-163 Done;
    PTO-018 and the homes and lists pass merged into PTO-017. Built: Memorial Day solemn (a `marks` column in `bank_holidays.tsv`),
@@ -134,7 +132,7 @@ Aggregators are finding aids and link targets, never the attesting source. Unatt
 chat 25): fetch only URLs returned by a search, linked from a fetched page, or pasted by Lief; if a
 fetch is denied, prompts or times out, record the entry as unread and carry on.
 
-**Waiting on Lief:** the four items under "Chat 37" above.
+**Waiting on Lief:** his UI changes to v0.7.t (chat 38).
 
 ## The page
 
