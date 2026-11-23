@@ -144,3 +144,7 @@ unchecked leaves 0 holiday entries and the shading in place.
 which carries the tier cue (CSS beside `.sel-list .leaf`). The lead-in day has `tier: 1`. Common calendar days has two leaves, Popular
 days and Seasons; `SKY` in the page is Astronomical events and Seasons. Curation has an `unalias` action. The Mardi Gras icon rule is a
 prefix match, since the event is now named Mardi Gras (Fat Tuesday).
+
+**v0.7.i (chat 35, PTO-163, PTO-165, PTO-155).** `EVT` has a tenth field, solemn; `srcTag` adds a `solemn` chip wherever an event's
+chips are drawn. A federal row in Days in your selection (`button.t0`) has an inset outline as well as the bold underlined name.
+The second leaf of Common calendar days is Seasons and Sky (`SKY` in the page).

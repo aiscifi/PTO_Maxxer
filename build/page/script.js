@@ -127,7 +127,7 @@ const SEL = new Set(TOP.filter(t => t.def).flatMap(t => LEAVES_OF(t.id)));
 // ---------- events by day (offset 1 for the lead-in day before Jan 1) ----------
 const OFF = 1, BYDAY = Array.from({ length: NDAYS + OFF + LEADOUT }, () => []);
 const at = i => BYDAY[i + OFF] || [];
-// PTO-155: EVT is one row per event [id, name, home category, tier, source, aliases, scope, place tags, other lists]; DT is one
+// PTO-155: EVT is one row per event [id, name, home category, tier, source, aliases, scope, place tags, other lists, solemn]; DT is one
 // row per date [day, event, states that alone keep this date, substitute day, states that keep the event's own date].
 // A place tag is [place, day off (1 yes, 2 optional), city]. An event is the anchor: it is in its home category and in every
 // other list it carries, shows when any of them is checked, and is one entry per date, so it is drawn and counted once
@@ -146,7 +146,7 @@ for (const [i, ei, dpl, sub, soft] of DT) { const v = EVT[ei], home = PATHS[v[2]
   const ps = [home, ...(v[8] || []).map(k => PATHS[k])].map((p, k) => [TOP_RANK[topOf(p)], k, p]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);
   const pl = dpl ? placeLabel(v, dpl) : v[6] === 2 ? placeLabel(v) : "";
   at(i).push(Object.assign(new Ent(), { id: v[0], n: sub ? v[1] + " (substitute day)" : v[1], home, ps, tier: v[3], src: SRC[v[4]], al: v[5] ? v[5].split("|") : null,
-    pl, plS: pl ? "" : placeLabel(v, soft || null) })); }
+    pl, plS: pl ? "" : placeLabel(v, soft || null), solemn: !!v[9] })); }
 for (const h of BANK) at(h.i).unshift({ n: bankLabel(h), path: "bank", top: "bank", p: 1, tier: 0, src: { tag: "" }, bank: h.id, al: h.al ? h.al.split("|") : null });
 at(META.leadIn.i).push({ n: META.leadIn.name, path: "common/Popular days", top: "common", p: 1, tier: 1, src: SRC[0] });
 // Counts are of distinct entries: an event in two of the lists counts once. Show on calendar shows a range, not the number
@@ -157,7 +157,7 @@ const countOf = paths => { const k = paths.join("|"); if (!CNT.has(k)) { const s
 const countRange = n => { const B = META.buckets, k = B.findIndex(b => n <= b), f = x => x.toLocaleString();
   return k < 0 ? ">" + f(B[B.length - 1]) : "\u2264" + f(B[k]); };
 const placeOf = e => e.pl || (e.plS && e.ps.some(p => PLACE_LISTS.has(p) && SEL.has(p)) ? e.plS : "") || (e.top === "world" ? leafName(e.path) : "");
-const srcTag = e => (placeOf(e) ? ` <span class="src${placeOf(e).includes(",") ? " pl" : ""}">${esc(placeOf(e))}</span>` : "") + (e.src && e.src.tag ? ` <span class="src">${esc(e.src.tag)}</span>` : "");
+const srcTag = e => (placeOf(e) ? ` <span class="src${placeOf(e).includes(",") ? " pl" : ""}">${esc(placeOf(e))}</span>` : "") + (e.src && e.src.tag ? ` <span class="src">${esc(e.src.tag)}</span>` : "") + (e.solemn ? ` <span class="src">solemn</span>` : "");
 
 // ---------- day status ----------
 const bankAt = i => BANK.find(h => h.i === i && S.bank[h.id]);
@@ -883,7 +883,7 @@ $("year").addEventListener("click", ev => {
 
 // ---------- detail ----------
 // PTO-004: what this day IS, and nothing about the plan — the PTO and break pills restated the break list.
-const SKY = new Set(["relig/Astronomical events", "common/Seasons"]);   // the astronomical leaves, for the order of Day details
+const SKY = new Set(["relig/Astronomical events", "common/Seasons and Sky"]);   // the astronomical leaves, for the order of Day details
 function renderDetail() {
   const el = $("detail");
   if (selDay === null) { el.innerHTML = ""; return; }   // no stale day once nothing is selected

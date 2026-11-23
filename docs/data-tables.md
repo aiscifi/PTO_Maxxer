@@ -44,5 +44,7 @@ paths chat 6's procedure named, and no chat since has fetched it. Confirm before
   noted. 4 not widely known: the default (`tier_default`). Rules, in order: would most US adults know the name without explanation
   (no: 4); observed mainly by a region, community or workplace, or only noted (yes: 3); do most households take part (yes: 1, else 2).
   Tiers 1 to 3 are all listed in Popular days (`tier_list_1..3`). This replaces "1 shown by default, 2 notable, 3 the rest" above.
+- **Marks since v0.7.i (PTO-163).** An event may carry the mark `solemn` (curation `mark`): a day of remembrance or mourning. It says
+  nothing of the tier, which measures taking part. `final_events.tsv` has a `marks` column; the page shows a `solemn` chip.
 - v0.7.e: `tier_from_N` in `settings.tsv` says which source category is read as tier N; `tier_list_1` and `tier_list_2` are both
   Popular days. `bank_holidays.tsv` has an `aliases` column.
