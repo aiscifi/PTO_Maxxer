@@ -3,14 +3,14 @@
 The one state file, maintained by Claude at the close of each session. Procedure is in `README.md`;
 style is in `docs/working-agreement.md`. Rows, statuses and the current version are not restated here:
 run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/23/2026 (chat 37: v0.7.q live).
+Last updated: 11/23/2026 (chat 37: v0.7.r live).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.7.q**, version id `1795448076-7b1b`, sha256 `782b0260...d859f2127` (checked against
-  `list_files` after the publish, chat 37). The next publish label is **v0.7.r**; past .z a label takes a suffix (v0.6.z.1).
+- Live version: **v0.7.r**, version id `1795462985-113b`, sha256 `ed648c3a...ab9900a39430` (checked against
+  `list_files` after the publish, chat 37). The next publish label is **v0.7.s**; past .z a label takes a suffix (v0.6.z.1).
   Labels carry the backlog version being worked (Lief, chat 28).
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
@@ -64,17 +64,19 @@ rule and names a break; names come from the highest tier present, one or two sho
 Employer Holidays set reads Important; icons follow the default tier; every sport event is tier 5 except the Super Bowl (tier 3,
 football icon). Tier benefits: `docs/data-tables.md`.
 
-**Waiting on Lief:**
-   a. `mockups/pto-139-rotate.png`: A his row rotation, B box and star as two targets with a parent Reset, C the per-event star
-      (PTO-174) and locked rows. Nothing of the control is built; the v0.7.n two-pill rows are still live. Promotion limits and the
-      revert are built with whichever he picks.
-   b. Sports round two (PTO-162), v0.7.p and v0.7.q: 68 rows added from three Haiku agents (159 sport entries; new subcategories
-      Cricket, Netball, Sailing, Multi-sport games, Aquatics, Winter sports, Handball, Snooker & darts, Volleyball). Held for his
-      word, all listed in `decisions/PTO-162.md`: Miami and United States Grands Prix, Formula 1 opener and finale, Breeders' Cup,
-      AFC Asian Cup, World Snooker final, AFL Grand Final, six 2028 dates found on third-party pages only. Also his to judge:
-      whether one- and two-event subcategories should stand or fold into Running and other.
-   c. Readings to confirm: the US Holidays checkbox still hides every federal label; a no-name break keeps its start month only.
-   d. PTO-173 and PTO-157 held on his word.
+**v0.7.r (his review of v0.7.o to v0.7.q):** held sports dates admitted (status `reported`), a federal holiday outside the
+Employer Holidays set is Major, caveat line in Sources and Notes. His review is recorded in `decisions/PTO-172.md`, `PTO-139.md`,
+`PTO-162.md`, and two new rows: PTO-175 (Popular Calendar Days as shortcuts, Spiritual, Seasons and Sky) and PTO-176 (regional tag).
+
+**Waiting on Lief** (Claude commented in chat 37; none built):
+   a. Tier model: remove tier 3, icons as an attribute; Claude proposed tier = state (Official, Major, On calendar, Off).
+   b. PTO-139 control: he wants strict click-through, no checkbox or star, weight as the cue; reset at subcategory level.
+   c. PTO-175: sequenced after a. and b.; Claude's proposed homes and default states are in the chat 37 reply.
+   d. One naming rule for cards and breaks (top two by tier, then date).
+   e. PTO-176: comment given; nothing built.
+   f. A Sonnet agent was estimating 2028 and not-announced sports dates (`/home/claude/sports_r2/projected.tsv`, that session only);
+      rerun it if `sports.tsv` holds no such rows.
+   g. PTO-173 and PTO-157 held on his word.
 
 1. **Chat 36 (11/22/2026), v0.7.l.** PTO-166 closed unrun; tiers 0 to 3 approved as recorded; PTO-164, PTO-165 and PTO-163 Done;
    PTO-018 and the homes and lists pass merged into PTO-017. Built: Memorial Day solemn (a `marks` column in `bank_holidays.tsv`),
