@@ -180,3 +180,5 @@ highest tier present; `obsTitle` shows one or two names and `monthSpan(x)` for t
 a PTO workday, `e:b<block start>` on a day off; skipped where a holiday anchors the block). `iconFor` reads `t0`, so a pin gives no icon.
 `#i-football`. Page checks used: visible entries old against new (only the two Super Bowl rows differ); titles on Federal, All and
 Essential; cards at load (Easter, Mother's Day added); Football pinned.
+
+**v0.7.p (chat 37, PTO-162).** Data only: 14 rows added to `sports.tsv` and one projected row confirmed; new subcategory Cricket. Page check used: every new row listed with its day, home and tier (all 5); no page errors.
