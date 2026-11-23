@@ -3,7 +3,7 @@
 The one state file, maintained by Claude at the close of each session. Procedure is in `README.md`;
 style is in `docs/working-agreement.md`. Rows, statuses and the current version are not restated here:
 run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/23/2026 (chat 37: v0.7.t live).
+Last updated: 11/23/2026 (chat 37 closed: v0.7.t live).
 
 ## The live page
 
@@ -72,10 +72,13 @@ Employer Holidays set is Major, caveat line in Sources and Notes. His review is 
 rows with no checkbox or pill; Popular Calendar Days as a pointer list; Spiritual; Seasons and Sky as a category; one naming rule
 for cards and breaks; US More sports (`regions.tsv`). v0.7.s before it added 83 projected and found sports dates.
 
-**Waiting on Lief:** his review of v0.7.t. Claude's readings to confirm are in the chat 37 reply and in `decisions/PTO-139.md`,
-`PTO-175.md`. Open for his eye: the Preakness rows fall on Sundays and the 2028 Belmont is a week before the pattern date; African
-Games left out (sources conflict). Agents he cannot answer permission prompts for: tell them not to fetch. PTO-173 and PTO-157
-held on his word. PTO-090 (icon review) and PTO-006 follow.
+**Chat 38 opens here** (Lief, close of chat 37, 11/23/2026), in order:
+   a. His UI changes to v0.7.t. He reviewed it and will bring them; none are recorded yet. Comment first, build on his word.
+   b. Popular Calendar Days rows grouped by month, as the Popular list was before v0.7.t (they are alphabetical now). PTO-175.
+   c. Sports dates to check against the organizer pages (PTO-162): the Preakness rows fall on Sundays (05/23/2027, 05/28/2028)
+      and the 2028 Belmont is 06/03, a week before the pattern date. Both rows came with the calendarr data, not `sports.tsv`.
+   d. Still open: African Games left out (sources conflict). PTO-173 and PTO-157 held on his word.
+   e. He cannot answer a permission prompt raised by an agent Claude starts: tell agents to work from search results, not fetches.
 
 1. **Chat 36 (11/22/2026), v0.7.l.** PTO-166 closed unrun; tiers 0 to 3 approved as recorded; PTO-164, PTO-165 and PTO-163 Done;
    PTO-018 and the homes and lists pass merged into PTO-017. Built: Memorial Day solemn (a `marks` column in `bank_holidays.tsv`),
