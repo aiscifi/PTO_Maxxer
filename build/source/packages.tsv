@@ -1,0 +1,8 @@
+# PTO-170: the Employer Holidays schedules, in the order shown (PKGS in the page until v0.7.n). The first is the default (Lief, chat 10).
+# days: ids from bank_holidays.tsv (year suffix dropped) and employer_days.tsv. opm yes: a Saturday holiday is taken the Friday before.
+# every yes: ticks every row, Saturday alternates included. The fed row's days are the eleven federal holidays the US Holidays row always shows.
+id	name	days	opm	every
+fed	Federal	ny,mlk,pres,mem,jun,ind,lab,ipd,vet,thx,xmas	yes	
+bank	Bank	ny,mlk,pres,mem,jun,ind,lab,ipd,vet,thx,xmas		
+ess	Essential	ny,mem,ind,lab,thx,xmas		
+all	All	ny,mlk,pres,mem,jun,ind,lab,ipd,vet,thx,xmas,dat,ce,nye		yes
