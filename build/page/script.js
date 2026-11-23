@@ -158,7 +158,10 @@ const EV_OF = new Map(), BY_ID = new Map();
 for (const day of BYDAY) for (const e of day) if (e instanceof Ent && !BY_ID.has(e.id)) { BY_ID.set(e.id, e); for (const p of e.ps) { if (!EV_OF.has(p)) EV_OF.set(p, []); EV_OF.get(p).push(e); } }
 // Popular Calendar Days (PTO-175): every event that loads On or Major, one row per name (the 15 full moons are one row).
 const popKey = n => n.replace(/\s*\(.*$/, "").replace(/ [LXVI]{2,}$/, "");
-const POP = new Map(); for (const e of BY_ID.values()) if (e.t0 < T_OFF) { const k = popKey(e.n); if (!POP.has(k)) POP.set(k, []); POP.get(k).push(e); }
+// Rows run by month, then day, of each row's first date (Lief, chat 38); POP_MD holds that month * 100 + day.
+const POP = new Map(), POP_MD = new Map();
+BYDAY.forEach((day, j) => { for (const e of day) if (e instanceof Ent && BY_ID.get(e.id) === e && e.t0 < T_OFF) { const k = popKey(e.n);
+  if (!POP.has(k)) { POP.set(k, []); const d = dateOf(j - OFF); POP_MD.set(k, d.getMonth() * 100 + d.getDate()); } POP.get(k).push(e); } });
 const NO_MAJOR = new Set(META.noMajorTops), canMajor = p => !NO_MAJOR.has(topOf(p)) && (EV_OF.get(p) || []).length <= META.majorMax;
 // Counts are of distinct entries: an event in two of the lists counts once. Show on calendar shows a range, not the number
 // (count_buckets in settings.tsv; Lief, chat 34); Days in your selection shows the exact count.
@@ -677,7 +680,9 @@ function renderTree() {
       title: st.on ? "Click to take every popular day off the calendar" : "Click to put the popular days back",
       onStep: () => { if (st.on) all.forEach(e => EVS.set(e.id, T_OFF)); else resetEvs(all); treeDone(); },
       reset: changed(all) ? () => { resetEvs(all); treeDone(); } : null }));
-    if (OPEN.has("popular")) for (const k of [...POP.keys()].sort((a, b) => a.localeCompare(b))) { const evs = POP.get(k), s1 = stateOf(evs), major = !NO_MAJOR.has(topOf(evs[0].home));
+    let lastM = -1;
+    if (OPEN.has("popular")) for (const k of [...POP.keys()].sort((a, b) => POP_MD.get(a) - POP_MD.get(b) || a.localeCompare(b))) { const evs = POP.get(k), s1 = stateOf(evs), major = !NO_MAJOR.has(topOf(evs[0].home));
+      const m = Math.floor(POP_MD.get(k) / 100); if (m !== lastM) { const h = document.createElement("h4"); h.className = "tree-mo"; h.textContent = MNAMES[m]; el.appendChild(h); lastM = m; }
       el.appendChild(stRow(1, k, s1, TOPC[topOf(evs[0].home)], { title: `${ST_WORD[s1.k]} \u00b7 ${leafName(evs[0].home)}. Click to change`,
         onStep: () => { const v = s1.k === "off" || s1.k === "mixed" ? T_ON : s1.k === "on" && major ? T_MAJOR : T_OFF; evs.forEach(e => EVS.set(e.id, v)); treeDone(); } })); }
   }

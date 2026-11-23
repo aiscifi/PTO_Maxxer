@@ -197,3 +197,8 @@ event; `POP` is the Popular Calendar Days rows. The tree is `stRow` (one button 
 holiday card label follows it. Day details rows (`li.step`) step one event. Page checks used (`t3.py` in the session): 106 entries at
 load (the 208 before, less the new and quarter moons); Christian row Off, On, Major, Off and Reset; Seasons and Sky two states;
 Popular header off and back; Football Major gives Super Bowl cards and they clear; Day details steps the Super Bowl; no page errors.
+
+**v0.7.u (chat 38, PTO-175, PTO-162).** `POP_MD` holds each Popular Calendar Days row's first date as month * 100 + day; the rows sort by it under
+`h4.tree-mo` month headings (the 15 full moons are one row, under January). Data: 2028 Belmont is the projected row on 06/10; African Games
+begin and end rows. Page check used (`t.py` in the session, against a build of v0.7.t): 41 Popular rows and 105 shown entries, both unchanged;
+row order by month; Preakness, Belmont and African Games dates; no page errors; light and dark screenshots.
