@@ -3,14 +3,14 @@
 The one state file, maintained by Claude at the close of each session. Procedure is in `README.md`;
 style is in `docs/working-agreement.md`. Rows, statuses and the current version are not restated here:
 run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/22/2026 (chat 35: tiers 0 to 4, US Holidays row, category moves; v0.7.i live; chat 35 open).
+Last updated: 11/22/2026 (chat 35: tiers 0 to 4, US Holidays row, category moves; v0.7.j live; chat 35 open).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.7.i**, version id `1795395223-1fc4`, sha256 `89ae6f56...d286b36939d6858a` (checked against
-  `list_files` after the publish, chat 35). The next publish label is **v0.7.j**; Lief, chat 32: past .z a label takes a suffix (v0.6.z.1) (labels carry the backlog version being worked). Labels carry the backlog
+- Live version: **v0.7.j**, version id `1795397197-fb36`, sha256 `36e1953d...f6bc4e55457b6af7` (checked against
+  `list_files` after the publish, chat 35). The next publish label is **v0.7.k**; Lief, chat 32: past .z a label takes a suffix (v0.6.z.1) (labels carry the backlog version being worked). Labels carry the backlog
   version being worked (Lief, chat 28); v0.4.y and v0.5.a are the same page.
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
@@ -49,10 +49,12 @@ quarter moons in the Seasons leaf, full moons and clock changes in Popular days 
 at tier 2; `solemn` mark on Patriot Day and Pearl Harbor Remembrance Day; federal rows outlined in Days in your selection; the
 leaf is Seasons and Sky.
 
-**Waiting on Lief:** his review of v0.7.i; which other days are solemn (candidates: Good Friday, Ash Wednesday, Yom Kippur,
-Memorial Day, which is a federal row and needs its own means); Lunar New Year 02/07/2027 against Chinese New Year 02/06/2027.
-**Next, in his order:** PTO-166 (one participation search per tier 1 to 3 event), then the sports candidates (PTO-162).
-Ultimately a review of every event (his word).
+**v0.7.j (11/22):** solemn is a ribbon icon (five days carry it); calendar icons follow the name in Days in your selection;
+Show on calendar's count is the list's count; Payday tag in Day details; Lunar New Year one event on 02/06/2027.
+
+**Waiting on Lief:** his review of v0.7.j; whether '&' becomes 'and' in every category name; whether the ribbon also goes on
+the calendar cell. **Next, in his order:** PTO-166 (one participation search per tier 1 to 3 event), then the sports
+candidates (PTO-162). Ultimately a review of every event (his word).
 
 **The tagging process (PTO-163).** Three passes: (1) tiers 1 to 3, judgment, Claude proposes and Lief approves; (2) day-off markers
 from the state statutes (PTO-157), mechanical, suited to a smaller model with a spot check; (3) homes and lists, from the category reviews.
