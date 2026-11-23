@@ -158,3 +158,7 @@ when `accrual().pay` has the day.
 and the important leaves as it writes the page data; every source table keeps '&' in its paths, so curation and settings rows are
 written with '&' as before. In Days in your selection the title line is a flex row: `.tl` (name and chips) and `.ri` (icon, ribbon)
 at the right; `srcTag` is `chipTag` plus `solTag`.
+
+**v0.7.l (chat 36, PTO-163, PTO-155, PTO-169).** `bank_holidays.tsv` has a `marks` column; `solemn` there becomes `sol` on the `META.bank`
+row and `solemn` on the federal page entry, so `solTag` draws the ribbon for Memorial Day. `YF.sel` starts as `[YEAR]`. Full moons are
+tier 4 in Seasons and Sky. Page checks used: pills at load, the ribbon in the Memorial Day row, no `.sol` outside the lists.

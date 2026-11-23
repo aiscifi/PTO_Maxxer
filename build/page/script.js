@@ -147,7 +147,7 @@ for (const [i, ei, dpl, sub, soft] of DT) { const v = EVT[ei], home = PATHS[v[2]
   const pl = dpl ? placeLabel(v, dpl) : v[6] === 2 ? placeLabel(v) : "";
   at(i).push(Object.assign(new Ent(), { id: v[0], n: sub ? v[1] + " (substitute day)" : v[1], home, ps, tier: v[3], src: SRC[v[4]], al: v[5] ? v[5].split("|") : null,
     pl, plS: pl ? "" : placeLabel(v, soft || null), solemn: !!v[9] })); }
-for (const h of BANK) at(h.i).unshift({ n: bankLabel(h), path: "bank", top: "bank", p: 1, tier: 0, src: { tag: "" }, bank: h.id, al: h.al ? h.al.split("|") : null });
+for (const h of BANK) at(h.i).unshift({ n: bankLabel(h), path: "bank", top: "bank", p: 1, tier: 0, src: { tag: "" }, bank: h.id, al: h.al ? h.al.split("|") : null, solemn: !!h.sol });
 at(META.leadIn.i).push({ n: META.leadIn.name, path: "common/Popular days", top: "common", p: 1, tier: 1, src: SRC[0] });
 // Counts are of distinct entries: an event in two of the lists counts once. Show on calendar shows a range, not the number
 // (count_buckets in settings.tsv; Lief, chat 34); Days in your selection shows the exact count.
@@ -578,7 +578,7 @@ function renderSchedule() {
 // YF is what each list shows, by year. It is a view, like an open panel: in memory only, not part of
 // a scenario. It opens on the first year of the window; the last pill on cannot be switched off, so
 // a list is never empty for want of a year. Built from YEARS, so a longer window gets more pills.
-const YF = { legal: new Set([YEAR]), sug: new Set(YEARS), sel: new Set(YEARS) };   // sel: Days in your selection, every year on (Lief, chat 34)   // PTO-151: PTO Maxxer opens with every year on, and the masthead shows the years its pills show
+const YF = { legal: new Set([YEAR]), sug: new Set(YEARS), sel: new Set([YEAR]) };   // sel: Days in your selection opens on the first year only (PTO-169, Lief, chat 36)   // PTO-151: PTO Maxxer opens with every year on, and the masthead shows the years its pills show
 function buildYearPills() {
   for (const [id, k, redraw] of [["yp-legal", "legal", () => renderSchedule()], ["yp-sug", "sug", () => { renderSugs(); renderMeter(); }], ["yp-sel", "sel", () => { selLimit = SEL_PAGE; renderSelList(); }]]) {
     const box = $(id), paint = () => [...box.children].forEach(b => b.setAttribute("aria-pressed", YF[k].has(+b.dataset.y)));
@@ -1687,7 +1687,7 @@ let startEarly = false;   // the last stamp was moved up to the first day of the
 function startSync() { ST = S.start.d ? startIdx(S.start.d) : null; if (ST === null) { S.start.d = null; S.start.bal = null; S.start.per = null; } }
 function startSet(iso, early) {
   S.start.d = iso; S.start.bal = null; S.start.per = null; startEarly = !!early; startSync();
-  if (ST === null) { for (const k in YF) { YF[k].clear(); YF[k].add(YEAR); } YEARS.forEach(y => { YF.sug.add(y); YF.sel.add(y); }); }   // back to New Year: the lists open on the first year again
+  if (ST === null) { for (const k in YF) { YF[k].clear(); YF[k].add(YEAR); } YEARS.forEach(y => YF.sug.add(y)); }   // back to New Year: the lists open on the first year again
   startYears(); prune(); renderStart(); renderSchedule(); baseChanged(); startShow();
 }
 // the year pills never keep a year that lies wholly before the start
