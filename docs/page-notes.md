@@ -182,3 +182,5 @@ a PTO workday, `e:b<block start>` on a day off; skipped where a holiday anchors 
 Essential; cards at load (Easter, Mother's Day added); Football pinned.
 
 **v0.7.p (chat 37, PTO-162).** Data only: 14 rows added to `sports.tsv` and one projected row confirmed; new subcategory Cricket. Page check used: every new row listed with its day, home and tier (all 5); no page errors.
+
+**v0.7.q (chat 37, PTO-162).** Data only: 54 rows added to `sports.tsv`, eight new subcategories. Page check used: 159 sport entries by subcategory, all tier 5 but the Super Bowl; 208 visible at load, unchanged; no page errors.
