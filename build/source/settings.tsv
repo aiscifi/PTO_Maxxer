@@ -29,16 +29,13 @@ home_country	US
 home_country_name	United States
 national_tops	usobs
 place_lists	usobs/State & local
-tier_list_2	common/Popular days
-tier_list_3	common/Popular days
-tier_list_4	common/Popular days
 tier_from_2	common/Popular days
 tier_from_3	common/More popular days
-tier_default	5
-tier_unlisted	sport
+tier_default	4
 tier_name_1	Official
 tier_name_2	Major
-tier_name_3	Important
-tier_name_4	Common
-tier_name_5	All others
+tier_name_3	On calendar
+tier_name_4	Off
 count_buckets	100,500,1000,2500
+no_major_tops	months,sky
+major_max	100

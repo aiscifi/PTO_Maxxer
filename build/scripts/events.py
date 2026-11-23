@@ -25,7 +25,7 @@ class Ev:
         s.al, s.places, s.dates, s.names, s.lists = [], {}, {}, Counter(), []   # places: code -> [off, city]; dates: doy -> [set|None, as]
         top = cat.split('/')[0]
         s.type = 'sky' if cat in SKY else TYPE_TOP.get(top, 'observance')
-        s.tier = CFG['tier_from'].get(cat, CFG['tier_default'])   # PTO-172: 2 Major, 3 Important, 4 Common, 5 All others (1: Official, the federal and employer holidays)
+        s.tier = CFG['tier_from'].get(cat, CFG['tier_default'])   # PTO-172, chat 37: 2 Major, 3 On calendar, 4 Off (1: Official, the federal and employer holidays)
         if top in CFG['national_tops'] and cat not in CFG['place_lists']: s.places[CFG['home']] = ['', '']   # a national day: tagged with the country
     @property
     def scope(s):                                            # computed from the place tags, never stored (PTO-155, chat 34)
@@ -100,7 +100,7 @@ def curate(B, year_doy, path='curation.tsv'):
                 if to == 'national': e.places.setdefault(CFG['home'], ['', ''])
                 else: e.places.pop(CFG['home'], None)
             elif act == 'tier':
-                if to not in ('2', '3', '4', '5'): raise SystemExit(f'curation row {n}: tier is 2 to 5 (1 is the federal holidays, PTO-172)')
+                if to not in ('2', '3', '4'): raise SystemExit(f'curation row {n}: tier is 2 Major, 3 On calendar or 4 Off (1 is Official, from Employer Holidays; chat 37)')
                 e.tier = int(to)
             elif act == 'list':
                 if to != e.cat and to not in e.lists: e.lists.append(to)

@@ -188,3 +188,12 @@ Essential; cards at load (Easter, Mother's Day added); Football pinned.
 **v0.7.r (chat 37).** A federal entry outside the Employer Holidays set is tier 2 (getter), and the event-anchor loop in `computeSugs` takes it (`e.bank && e.tier === 1` is the only bank case skipped). `sports.tsv` has a third status, `reported`. Caveat line added under Sources and Notes. Page checks used: Essential set, MLK day as PTO gives the card 'MLK · Jan 18' and 'MLK Break'; 174 sport entries; 208 visible at load.
 
 **v0.7.s (chat 37, PTO-162).** Data only: 83 rows added to `sports.tsv` (75 projected). Page check used: sport entries by year, projected count, 208 visible at load, duplicate scan by name and year (the two London Marathon rows in 2027 are its two days).
+
+**v0.7.t (chat 37, PTO-172, PTO-139, PTO-174, PTO-175, PTO-176).** `SEL` and `PIN` are gone. `LEAF` (subcategory clicks) and `EVS`
+(event clicks) hold states; `Ent.tier` resolves them over `t0`; `visible` is `tier < T_OFF`. `EV_OF` and `BY_ID` index one entry per
+event; `POP` is the Popular Calendar Days rows. The tree is `stRow` (one button per row, class `s-off|on|major|mixed|official`);
+`treeRow` for categories, a category with one list is one row. `filtersChanged` now recomputes the cards. A plan saves
+`cal: { leaf, ev }` and still reads the old `major` list. `anchorsOf` returns names ranked by tier then date with `.many`; the
+holiday card label follows it. Day details rows (`li.step`) step one event. Page checks used (`t3.py` in the session): 106 entries at
+load (the 208 before, less the new and quarter moons); Christian row Off, On, Major, Off and Reset; Seasons and Sky two states;
+Popular header off and back; Football Major gives Super Bowl cards and they clear; Day details steps the Super Bowl; no page errors.

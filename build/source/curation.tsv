@@ -134,34 +134,34 @@ n	action	event	name	to	value	decided	note
 124	tier	E03886	Halloween	3		Lief, chat 35	his tier 2 example
 125	tier	E03896	Saint Patrick's Day	3		Lief, chat 35	his decision: tier 2
 126	tier	E03883	Good Friday	3		Lief, chat 35	tier 2 for now, pending the borderline review
-127	tier	E03850	April Fool's Day	4		Lief, chat 35	his tier 3 example
-128	tier	E03857	Cinco de Mayo	4		Lief, chat 35	his tier 3 example
-129	tier	E03899	Tax Day	4		Lief, chat 35	his tier 3 example
-130	tier	E03889	Mardi Gras	4		Lief, chat 35	his tier 3 example
-131	tier	E03854	Boss's Day	4		Lief, chat 35	his tier 3 example
-132	tier	E03884	Grandparents' Day	4		Lief, chat 35	his tier 3 example
-133	tier	E03861	Earth Day	4		Lief, chat 35	Claude's call, approved pending the borderline review
-134	tier	E03885	Groundhog Day	4		Lief, chat 35	Claude's call, approved pending the borderline review
-135	tier	E03894	Patriot Day	4		Lief, chat 35	Claude's call, approved pending the borderline review
-136	tier	E03895	Pearl Harbor Remembrance Day	4		Lief, chat 35	Claude's call, approved pending the borderline review
-137	tier	E03867	Flag Day	4		Lief, chat 35	Claude's call, approved pending the borderline review
-138	tier	E03851	Armed Forces Day	4		Lief, chat 35	Claude's call, approved pending the borderline review
-139	tier	E03852	Ash Wednesday	4		Lief, chat 35	Claude's call, approved pending the borderline review
-140	tier	E03893	Palm Sunday	4		Lief, chat 35	Claude's call, approved pending the borderline review
-141	tier	E03887	Kwanzaa	4		Lief, chat 35	Claude's call, approved pending the borderline review
-142	tier	E03849	Administrative Professionals Day	4		Lief, chat 35	Claude's call, approved pending the borderline review
-143	tier	E03858	Constitution Day	5		Lief, chat 35	untiered: Claude's call, approved pending the borderline review
-144	tier	E03855	Boxing Day	5		Lief, chat 35	untiered: Claude's call, approved
+127	tier	E03850	April Fool's Day	3		Lief, chat 35	his tier 3 example
+128	tier	E03857	Cinco de Mayo	3		Lief, chat 35	his tier 3 example
+129	tier	E03899	Tax Day	3		Lief, chat 35	his tier 3 example
+130	tier	E03889	Mardi Gras	3		Lief, chat 35	his tier 3 example
+131	tier	E03854	Boss's Day	3		Lief, chat 35	his tier 3 example
+132	tier	E03884	Grandparents' Day	3		Lief, chat 35	his tier 3 example
+133	tier	E03861	Earth Day	3		Lief, chat 35	Claude's call, approved pending the borderline review
+134	tier	E03885	Groundhog Day	3		Lief, chat 35	Claude's call, approved pending the borderline review
+135	tier	E03894	Patriot Day	3		Lief, chat 35	Claude's call, approved pending the borderline review
+136	tier	E03895	Pearl Harbor Remembrance Day	3		Lief, chat 35	Claude's call, approved pending the borderline review
+137	tier	E03867	Flag Day	3		Lief, chat 35	Claude's call, approved pending the borderline review
+138	tier	E03851	Armed Forces Day	3		Lief, chat 35	Claude's call, approved pending the borderline review
+139	tier	E03852	Ash Wednesday	3		Lief, chat 35	Claude's call, approved pending the borderline review
+140	tier	E03893	Palm Sunday	3		Lief, chat 35	Claude's call, approved pending the borderline review
+141	tier	E03887	Kwanzaa	3		Lief, chat 35	Claude's call, approved pending the borderline review
+142	tier	E03849	Administrative Professionals Day	3		Lief, chat 35	Claude's call, approved pending the borderline review
+143	tier	E03858	Constitution Day	4		Lief, chat 35	untiered: Claude's call, approved pending the borderline review
+144	tier	E03855	Boxing Day	4		Lief, chat 35	untiered: Claude's call, approved
 145	merge	E03855	Boxing Day	E04031		Lief, chat 35	untiered, so it leaves Popular days and joins the Canada holiday of the same day
-146	tier	E03900	Thanksgiving (Canada)	5		Lief, chat 35	untiered: Claude's call, approved
+146	tier	E03900	Thanksgiving (Canada)	4		Lief, chat 35	untiered: Claude's call, approved
 147	merge	E03900	Thanksgiving (Canada)	E04054		Lief, chat 35	untiered, so it leaves Popular days and joins the Canada holiday of the same day
 148	tier	E04505	Black Friday	3		Lief, chat 35	Family & seasonal to Popular: approved tier
-149	tier	E04515	Cyber Monday	4		Lief, chat 35	Family & seasonal to Popular: approved tier
-150	tier	E04529	Giving Tuesday	4		Lief, chat 35	Family & seasonal to Popular: approved tier
-151	tier	E04582	Small Business Saturday	4		Lief, chat 35	Family & seasonal to Popular: approved tier
-152	tier	E04497	Arbor Day	4		Lief, chat 35	Family & seasonal to Popular: approved tier
-153	tier	E04549	May Day	4		Lief, chat 35	Family & seasonal to Popular: approved tier
-154	tier	E04570	Fat Tuesday (Shrove Tuesday, Paczki Day)	4		Lief, chat 35	Family & seasonal to Popular: approved tier
+149	tier	E04515	Cyber Monday	3		Lief, chat 35	Family & seasonal to Popular: approved tier
+150	tier	E04529	Giving Tuesday	3		Lief, chat 35	Family & seasonal to Popular: approved tier
+151	tier	E04582	Small Business Saturday	3		Lief, chat 35	Family & seasonal to Popular: approved tier
+152	tier	E04497	Arbor Day	3		Lief, chat 35	Family & seasonal to Popular: approved tier
+153	tier	E04549	May Day	3		Lief, chat 35	Family & seasonal to Popular: approved tier
+154	tier	E04570	Fat Tuesday (Shrove Tuesday, Paczki Day)	3		Lief, chat 35	Family & seasonal to Popular: approved tier
 155	move	E03865	Father's Day	common/Popular days		Lief, chat 35	Family & seasonal moved to Popular days
 156	move	E03884	Grandparents' Day	common/Popular days		Lief, chat 35	Family & seasonal moved to Popular days
 157	move	E03889	Mardi Gras	common/Popular days		Lief, chat 35	Family & seasonal moved to Popular days
@@ -177,14 +177,14 @@ n	action	event	name	to	value	decided	note
 167	move	E04588	Sweetest Day	celeb/People & appreciation/Love & romance		Lief, chat 35	his move: Fun & novelty, People & appreciation
 168	move	E04551	Mummer's Parade	celeb/Arts & entertainment/Film, TV & pop culture		Lief, chat 35	his move: Arts & entertainment, existing leaf; Parades & events leaves Sports
 169	move	E04590	Tournament of Roses Parade	celeb/Arts & entertainment/Film, TV & pop culture		Lief, chat 35	his move: Arts & entertainment, existing leaf; Parades & events leaves Sports
-170	tier	E04505	Black Friday	4		Lief, chat 35	his decision after v0.7.g
-171	tier	E04582	Small Business Saturday	5		Lief, chat 35	his decision after v0.7.g: untiered
+170	tier	E04505	Black Friday	3		Lief, chat 35	his decision after v0.7.g
+171	tier	E04582	Small Business Saturday	4		Lief, chat 35	his decision after v0.7.g: untiered
 172	move	E04582	Small Business Saturday	celeb/Home & lifestyle/Money & shopping		Lief, chat 35	untiered, so it leaves Popular days; the home is Claude's choice, Family & seasonal being gone
-173	tier	E04529	Giving Tuesday	5		Lief, chat 35	his decision after v0.7.g: untiered
+173	tier	E04529	Giving Tuesday	4		Lief, chat 35	his decision after v0.7.g: untiered
 174	move	E04529	Giving Tuesday	aware/Causes & giving		Lief, chat 35	untiered, so it leaves Popular days; the home is Claude's choice, Family & seasonal being gone
-175	tier	E04497	Arbor Day	5		Lief, chat 35	his decision after v0.7.g: untiered
+175	tier	E04497	Arbor Day	4		Lief, chat 35	his decision after v0.7.g: untiered
 176	move	E04497	Arbor Day	celeb/Animals & nature/Plants, weather & outdoors		Lief, chat 35	untiered, so it leaves Popular days; the home is Claude's choice, Family & seasonal being gone
-177	tier	E04549	May Day	5		Lief, chat 35	his decision after v0.7.g: untiered
+177	tier	E04549	May Day	4		Lief, chat 35	his decision after v0.7.g: untiered
 178	move	E04549	May Day	celeb/Home & lifestyle/Holidays & seasons		Lief, chat 35	untiered, so it leaves Popular days; the home is Claude's choice, Family & seasonal being gone
 179	merge	E04570	Fat Tuesday (Shrove Tuesday, Paczki Day)	E03889		Lief, chat 35	his decision: Mardi Gras and Fat Tuesday are one event
 180	rename	E03889	Mardi Gras	Mardi Gras (Fat Tuesday)	alias=no	Lief, chat 35	his title; Mardi Gras is the well known name
@@ -192,46 +192,46 @@ n	action	event	name	to	value	decided	note
 182	move	cat:common/Moon phases		common/Seasons and Sky		Lief, chat 35	new and quarter moons join the Seasons leaf, titled Seasons and Sky on his word 11/22; the full moons move on in the rows below
 183	move	cat:common/Seasons & clock changes		common/Seasons and Sky		Lief, chat 35	Seasons & clock changes renamed Seasons, then Seasons and Sky (his title, 11/22)
 184	move	E03868	Full moon (Beaver)	common/Popular days		Lief, chat 35	full moons to Popular days
-185	tier	E03868	Full moon (Beaver)	4		Lief, chat 35	in Popular days, so tiered: known nationally, only noted (Claude's reading, for the tier review)
+185	tier	E03868	Full moon (Beaver)	3		Lief, chat 35	in Popular days, so tiered: known nationally, only noted (Claude's reading, for the tier review)
 186	move	E03869	Full moon (Blue)	common/Popular days		Lief, chat 35	full moons to Popular days
-187	tier	E03869	Full moon (Blue)	4		Lief, chat 35	in Popular days, so tiered: known nationally, only noted (Claude's reading, for the tier review)
+187	tier	E03869	Full moon (Blue)	3		Lief, chat 35	in Popular days, so tiered: known nationally, only noted (Claude's reading, for the tier review)
 188	move	E03870	Full moon (Buck)	common/Popular days		Lief, chat 35	full moons to Popular days
-189	tier	E03870	Full moon (Buck)	4		Lief, chat 35	in Popular days, so tiered: known nationally, only noted (Claude's reading, for the tier review)
+189	tier	E03870	Full moon (Buck)	3		Lief, chat 35	in Popular days, so tiered: known nationally, only noted (Claude's reading, for the tier review)
 190	move	E03871	Full moon (Cold)	common/Popular days		Lief, chat 35	full moons to Popular days
-191	tier	E03871	Full moon (Cold)	4		Lief, chat 35	in Popular days, so tiered: known nationally, only noted (Claude's reading, for the tier review)
+191	tier	E03871	Full moon (Cold)	3		Lief, chat 35	in Popular days, so tiered: known nationally, only noted (Claude's reading, for the tier review)
 192	move	E03872	Full moon (Flower)	common/Popular days		Lief, chat 35	full moons to Popular days
-193	tier	E03872	Full moon (Flower)	4		Lief, chat 35	in Popular days, so tiered: known nationally, only noted (Claude's reading, for the tier review)
+193	tier	E03872	Full moon (Flower)	3		Lief, chat 35	in Popular days, so tiered: known nationally, only noted (Claude's reading, for the tier review)
 194	move	E03873	Full moon (Harvest)	common/Popular days		Lief, chat 35	full moons to Popular days
-195	tier	E03873	Full moon (Harvest)	4		Lief, chat 35	in Popular days, so tiered: known nationally, only noted (Claude's reading, for the tier review)
+195	tier	E03873	Full moon (Harvest)	3		Lief, chat 35	in Popular days, so tiered: known nationally, only noted (Claude's reading, for the tier review)
 196	move	E03874	Full moon (Hunter's)	common/Popular days		Lief, chat 35	full moons to Popular days
-197	tier	E03874	Full moon (Hunter's)	4		Lief, chat 35	in Popular days, so tiered: known nationally, only noted (Claude's reading, for the tier review)
+197	tier	E03874	Full moon (Hunter's)	3		Lief, chat 35	in Popular days, so tiered: known nationally, only noted (Claude's reading, for the tier review)
 198	move	E03875	Full moon (Pink & Super)	common/Popular days		Lief, chat 35	full moons to Popular days
-199	tier	E03875	Full moon (Pink & Super)	4		Lief, chat 35	in Popular days, so tiered: known nationally, only noted (Claude's reading, for the tier review)
+199	tier	E03875	Full moon (Pink & Super)	3		Lief, chat 35	in Popular days, so tiered: known nationally, only noted (Claude's reading, for the tier review)
 200	move	E03876	Full moon (Pink)	common/Popular days		Lief, chat 35	full moons to Popular days
-201	tier	E03876	Full moon (Pink)	4		Lief, chat 35	in Popular days, so tiered: known nationally, only noted (Claude's reading, for the tier review)
+201	tier	E03876	Full moon (Pink)	3		Lief, chat 35	in Popular days, so tiered: known nationally, only noted (Claude's reading, for the tier review)
 202	move	E03877	Full moon (Snow & Super)	common/Popular days		Lief, chat 35	full moons to Popular days
-203	tier	E03877	Full moon (Snow & Super)	4		Lief, chat 35	in Popular days, so tiered: known nationally, only noted (Claude's reading, for the tier review)
+203	tier	E03877	Full moon (Snow & Super)	3		Lief, chat 35	in Popular days, so tiered: known nationally, only noted (Claude's reading, for the tier review)
 204	move	E03878	Full moon (Strawberry)	common/Popular days		Lief, chat 35	full moons to Popular days
-205	tier	E03878	Full moon (Strawberry)	4		Lief, chat 35	in Popular days, so tiered: known nationally, only noted (Claude's reading, for the tier review)
+205	tier	E03878	Full moon (Strawberry)	3		Lief, chat 35	in Popular days, so tiered: known nationally, only noted (Claude's reading, for the tier review)
 206	move	E03879	Full moon (Sturgeon)	common/Popular days		Lief, chat 35	full moons to Popular days
-207	tier	E03879	Full moon (Sturgeon)	4		Lief, chat 35	in Popular days, so tiered: known nationally, only noted (Claude's reading, for the tier review)
+207	tier	E03879	Full moon (Sturgeon)	3		Lief, chat 35	in Popular days, so tiered: known nationally, only noted (Claude's reading, for the tier review)
 208	move	E03880	Full moon (Wolf & Super)	common/Popular days		Lief, chat 35	full moons to Popular days
-209	tier	E03880	Full moon (Wolf & Super)	4		Lief, chat 35	in Popular days, so tiered: known nationally, only noted (Claude's reading, for the tier review)
+209	tier	E03880	Full moon (Wolf & Super)	3		Lief, chat 35	in Popular days, so tiered: known nationally, only noted (Claude's reading, for the tier review)
 210	move	E03881	Full moon (Worm & Super)	common/Popular days		Lief, chat 35	full moons to Popular days
-211	tier	E03881	Full moon (Worm & Super)	4		Lief, chat 35	in Popular days, so tiered: known nationally, only noted (Claude's reading, for the tier review)
+211	tier	E03881	Full moon (Worm & Super)	3		Lief, chat 35	in Popular days, so tiered: known nationally, only noted (Claude's reading, for the tier review)
 212	move	E03882	Full moon (Worm)	common/Popular days		Lief, chat 35	full moons to Popular days
-213	tier	E03882	Full moon (Worm)	4		Lief, chat 35	in Popular days, so tiered: known nationally, only noted (Claude's reading, for the tier review)
+213	tier	E03882	Full moon (Worm)	3		Lief, chat 35	in Popular days, so tiered: known nationally, only noted (Claude's reading, for the tier review)
 214	move	E03860	Daylight Saving Time Starts	common/Popular days		Lief, chat 35	clock changes to Popular days
-215	tier	E03860	Daylight Saving Time Starts	4		Lief, chat 35	in Popular days, so tiered: known nationally, only noted (Claude's reading, for the tier review)
+215	tier	E03860	Daylight Saving Time Starts	3		Lief, chat 35	in Popular days, so tiered: known nationally, only noted (Claude's reading, for the tier review)
 216	move	E03859	Daylight Saving Time Ends	common/Popular days		Lief, chat 35	clock changes to Popular days
-217	tier	E03859	Daylight Saving Time Ends	4		Lief, chat 35	in Popular days, so tiered: known nationally, only noted (Claude's reading, for the tier review)
+217	tier	E03859	Daylight Saving Time Ends	3		Lief, chat 35	in Popular days, so tiered: known nationally, only noted (Claude's reading, for the tier review)
 218	tier	E03860	Daylight Saving Time Starts	3		Lief, chat 35	tier review: his decision
 219	tier	E03859	Daylight Saving Time Ends	3		Lief, chat 35	tier review: his decision
 220	tier	E03887	Kwanzaa	3		Lief, chat 35	tier review: his decision
-221	tier	E03864	Election Day (state & local elections)	4		Lief, chat 35	tier review: recommendation approved; the presidential one stays 1
-222	tier	E03883	Good Friday	4		Lief, chat 35	tier review: recommendation approved
-223	tier	E03893	Palm Sunday	5		Lief, chat 35	tier review: recommendation approved
-224	tier	E03851	Armed Forces Day	5		Lief, chat 35	tier review: recommendation approved
+221	tier	E03864	Election Day (state & local elections)	3		Lief, chat 35	tier review: recommendation approved; the presidential one stays 1
+222	tier	E03883	Good Friday	3		Lief, chat 35	tier review: recommendation approved
+223	tier	E03893	Palm Sunday	4		Lief, chat 35	tier review: recommendation approved
+224	tier	E03851	Armed Forces Day	4		Lief, chat 35	tier review: recommendation approved
 225	tier	E04141	Hanukkah begins (first candle at sundown 12/24)	3		Lief, chat 35	his decision: the untiered days listed are all tier 2
 226	tier	E04140	Hanukkah begins (first candle at sundown 12/12)	3		Lief, chat 35	his decision: the untiered days listed are all tier 2
 227	tier	E04198	Passover	3		Lief, chat 35	his decision: the untiered days listed are all tier 2
@@ -248,35 +248,35 @@ n	action	event	name	to	value	decided	note
 238	merge	E04110	Chinese New Year (Spring Festival)	E04164		Lief, chat 35	researched 11/22: one event; his title is Lunar New Year
 239	undate	E04164	Lunar New Year	2027-02-07		Lief, chat 35	the 2027 date is 02/06 (Farmers' Almanac, travelchinaguide, chinahighlights, officeholidays agree); 02/07 was the error
 240	move	E03868	Full moon (Beaver)	common/Seasons and Sky		Lief, chat 36	full moons to Seasons and Sky
-241	tier	E03868	Full moon (Beaver)	5		Lief, chat 36	out of Popular days with the move, so untiered (Claude's reading)
+241	tier	E03868	Full moon (Beaver)	4		Lief, chat 36	out of Popular days with the move, so untiered (Claude's reading)
 242	move	E03869	Full moon (Blue)	common/Seasons and Sky		Lief, chat 36	full moons to Seasons and Sky
-243	tier	E03869	Full moon (Blue)	5		Lief, chat 36	out of Popular days with the move, so untiered (Claude's reading)
+243	tier	E03869	Full moon (Blue)	4		Lief, chat 36	out of Popular days with the move, so untiered (Claude's reading)
 244	move	E03870	Full moon (Buck)	common/Seasons and Sky		Lief, chat 36	full moons to Seasons and Sky
-245	tier	E03870	Full moon (Buck)	5		Lief, chat 36	out of Popular days with the move, so untiered (Claude's reading)
+245	tier	E03870	Full moon (Buck)	4		Lief, chat 36	out of Popular days with the move, so untiered (Claude's reading)
 246	move	E03871	Full moon (Cold)	common/Seasons and Sky		Lief, chat 36	full moons to Seasons and Sky
-247	tier	E03871	Full moon (Cold)	5		Lief, chat 36	out of Popular days with the move, so untiered (Claude's reading)
+247	tier	E03871	Full moon (Cold)	4		Lief, chat 36	out of Popular days with the move, so untiered (Claude's reading)
 248	move	E03872	Full moon (Flower)	common/Seasons and Sky		Lief, chat 36	full moons to Seasons and Sky
-249	tier	E03872	Full moon (Flower)	5		Lief, chat 36	out of Popular days with the move, so untiered (Claude's reading)
+249	tier	E03872	Full moon (Flower)	4		Lief, chat 36	out of Popular days with the move, so untiered (Claude's reading)
 250	move	E03873	Full moon (Harvest)	common/Seasons and Sky		Lief, chat 36	full moons to Seasons and Sky
-251	tier	E03873	Full moon (Harvest)	5		Lief, chat 36	out of Popular days with the move, so untiered (Claude's reading)
+251	tier	E03873	Full moon (Harvest)	4		Lief, chat 36	out of Popular days with the move, so untiered (Claude's reading)
 252	move	E03874	Full moon (Hunter's)	common/Seasons and Sky		Lief, chat 36	full moons to Seasons and Sky
-253	tier	E03874	Full moon (Hunter's)	5		Lief, chat 36	out of Popular days with the move, so untiered (Claude's reading)
+253	tier	E03874	Full moon (Hunter's)	4		Lief, chat 36	out of Popular days with the move, so untiered (Claude's reading)
 254	move	E03875	Full moon (Pink & Super)	common/Seasons and Sky		Lief, chat 36	full moons to Seasons and Sky
-255	tier	E03875	Full moon (Pink & Super)	5		Lief, chat 36	out of Popular days with the move, so untiered (Claude's reading)
+255	tier	E03875	Full moon (Pink & Super)	4		Lief, chat 36	out of Popular days with the move, so untiered (Claude's reading)
 256	move	E03876	Full moon (Pink)	common/Seasons and Sky		Lief, chat 36	full moons to Seasons and Sky
-257	tier	E03876	Full moon (Pink)	5		Lief, chat 36	out of Popular days with the move, so untiered (Claude's reading)
+257	tier	E03876	Full moon (Pink)	4		Lief, chat 36	out of Popular days with the move, so untiered (Claude's reading)
 258	move	E03877	Full moon (Snow & Super)	common/Seasons and Sky		Lief, chat 36	full moons to Seasons and Sky
-259	tier	E03877	Full moon (Snow & Super)	5		Lief, chat 36	out of Popular days with the move, so untiered (Claude's reading)
+259	tier	E03877	Full moon (Snow & Super)	4		Lief, chat 36	out of Popular days with the move, so untiered (Claude's reading)
 260	move	E03878	Full moon (Strawberry)	common/Seasons and Sky		Lief, chat 36	full moons to Seasons and Sky
-261	tier	E03878	Full moon (Strawberry)	5		Lief, chat 36	out of Popular days with the move, so untiered (Claude's reading)
+261	tier	E03878	Full moon (Strawberry)	4		Lief, chat 36	out of Popular days with the move, so untiered (Claude's reading)
 262	move	E03879	Full moon (Sturgeon)	common/Seasons and Sky		Lief, chat 36	full moons to Seasons and Sky
-263	tier	E03879	Full moon (Sturgeon)	5		Lief, chat 36	out of Popular days with the move, so untiered (Claude's reading)
+263	tier	E03879	Full moon (Sturgeon)	4		Lief, chat 36	out of Popular days with the move, so untiered (Claude's reading)
 264	move	E03880	Full moon (Wolf & Super)	common/Seasons and Sky		Lief, chat 36	full moons to Seasons and Sky
-265	tier	E03880	Full moon (Wolf & Super)	5		Lief, chat 36	out of Popular days with the move, so untiered (Claude's reading)
+265	tier	E03880	Full moon (Wolf & Super)	4		Lief, chat 36	out of Popular days with the move, so untiered (Claude's reading)
 266	move	E03881	Full moon (Worm & Super)	common/Seasons and Sky		Lief, chat 36	full moons to Seasons and Sky
-267	tier	E03881	Full moon (Worm & Super)	5		Lief, chat 36	out of Popular days with the move, so untiered (Claude's reading)
+267	tier	E03881	Full moon (Worm & Super)	4		Lief, chat 36	out of Popular days with the move, so untiered (Claude's reading)
 268	move	E03882	Full moon (Worm)	common/Seasons and Sky		Lief, chat 36	full moons to Seasons and Sky
-269	tier	E03882	Full moon (Worm)	5		Lief, chat 36	out of Popular days with the move, so untiered (Claude's reading)
+269	tier	E03882	Full moon (Worm)	4		Lief, chat 36	out of Popular days with the move, so untiered (Claude's reading)
 270	undate	E04270	Preakness Stakes	2027-05-15		Lief, chat 36	PTO-162: the 2027 race moved to Sunday 05/23 (Maryland Jockey Club, 08/05/2026; CBS Sports); 05/15 was the old pattern
 271	undate	E04270	Preakness Stakes	2028-05-20		Lief, chat 36	PTO-162: from 2028 the race is the Sunday of Memorial Day weekend (NBC, 08/2026)
 272	date	E04270	Preakness Stakes	2028-05-28		Lief, chat 36	PTO-162: Sunday of Memorial Day weekend 2028
@@ -284,11 +284,71 @@ n	action	event	name	to	value	decided	note
 274	drop	E04261	NCAA Men's Final Four semifinals (Las Vegas)			Lief, chat 36	PTO-162: remove semi-finals from the list
 275	drop	E04264	NCAA Women's Final Four semifinals (Columbus)			Lief, chat 36	PTO-162: remove semi-finals from the list
 276	drop	E04265	NCAA Women's Final Four semifinals (Indianapolis)			Lief, chat 36	PTO-162: remove semi-finals from the list
-277	tier	cat:sport		4		Lief, chat 36	PTO-162: no sports event names a card, so every one is Common (his tier 3, tier 4 since PTO-172); covers events added later too
+277	tier	cat:sport		3		Lief, chat 36	PTO-162: no sports event names a card, so every one is Common (his tier 3, tier 4 since PTO-172); covers events added later too
 278	tier	E04277	Super Bowl LXI (Inglewood, CA)	2		Lief, chat 36	PTO-162: the one exception, Major
 279	tier	E04278	Super Bowl LXII (Atlanta)	2		Lief, chat 36	PTO-162: the one exception, Major
-280	list	E04277	Super Bowl LXI (Inglewood, CA)	common/Popular days		Lief, chat 34	PTO-162: stays in Popular days now that a sporting event's tier lists nothing
-281	list	E04278	Super Bowl LXII (Atlanta)	common/Popular days		Lief, chat 34	PTO-162: as the row above
-282	tier	cat:sport		5		Lief, chat 37	PTO-162: every sport event defaults to All others (tier 5); supersedes row 277
+282	tier	cat:sport		4		Lief, chat 37	PTO-162: every sport event defaults to All others (tier 5); supersedes row 277
 283	tier	E04277	Super Bowl LXI (Inglewood, CA)	3		Lief, chat 37	PTO-162: Important; no default card, can be promoted
 284	tier	E04278	Super Bowl LXII (Atlanta)	3		Lief, chat 37	PTO-162: as the row above
+285	move	cat:common/Moon phases		sky/Seasons and Sky		Lief, chat 37	PTO-175: Seasons and Sky is its own category, one list
+286	move	cat:common/Seasons & clock changes		sky/Seasons and Sky		Lief, chat 37	PTO-175
+287	move	cat:relig/Astronomical events		sky/Seasons and Sky		Lief, chat 37	PTO-175: Astronomical events collapsed into Seasons and Sky
+288	move	E03853	Autumnal equinox	sky/Seasons and Sky		Lief, chat 37	PTO-175
+289	tier	E03853	Autumnal equinox	3		Lief, chat 37	PTO-175: on the calendar by default
+290	move	E03868	Full moon (Beaver)	sky/Seasons and Sky		Lief, chat 37	PTO-175
+291	tier	E03868	Full moon (Beaver)	3		Lief, chat 37	PTO-175: on the calendar by default
+292	move	E03869	Full moon (Blue)	sky/Seasons and Sky		Lief, chat 37	PTO-175
+293	tier	E03869	Full moon (Blue)	3		Lief, chat 37	PTO-175: on the calendar by default
+294	move	E03870	Full moon (Buck)	sky/Seasons and Sky		Lief, chat 37	PTO-175
+295	tier	E03870	Full moon (Buck)	3		Lief, chat 37	PTO-175: on the calendar by default
+296	move	E03871	Full moon (Cold)	sky/Seasons and Sky		Lief, chat 37	PTO-175
+297	tier	E03871	Full moon (Cold)	3		Lief, chat 37	PTO-175: on the calendar by default
+298	move	E03872	Full moon (Flower)	sky/Seasons and Sky		Lief, chat 37	PTO-175
+299	tier	E03872	Full moon (Flower)	3		Lief, chat 37	PTO-175: on the calendar by default
+300	move	E03873	Full moon (Harvest)	sky/Seasons and Sky		Lief, chat 37	PTO-175
+301	tier	E03873	Full moon (Harvest)	3		Lief, chat 37	PTO-175: on the calendar by default
+302	move	E03874	Full moon (Hunter's)	sky/Seasons and Sky		Lief, chat 37	PTO-175
+303	tier	E03874	Full moon (Hunter's)	3		Lief, chat 37	PTO-175: on the calendar by default
+304	move	E03875	Full moon (Pink & Super)	sky/Seasons and Sky		Lief, chat 37	PTO-175
+305	tier	E03875	Full moon (Pink & Super)	3		Lief, chat 37	PTO-175: on the calendar by default
+306	move	E03876	Full moon (Pink)	sky/Seasons and Sky		Lief, chat 37	PTO-175
+307	tier	E03876	Full moon (Pink)	3		Lief, chat 37	PTO-175: on the calendar by default
+308	move	E03877	Full moon (Snow & Super)	sky/Seasons and Sky		Lief, chat 37	PTO-175
+309	tier	E03877	Full moon (Snow & Super)	3		Lief, chat 37	PTO-175: on the calendar by default
+310	move	E03878	Full moon (Strawberry)	sky/Seasons and Sky		Lief, chat 37	PTO-175
+311	tier	E03878	Full moon (Strawberry)	3		Lief, chat 37	PTO-175: on the calendar by default
+312	move	E03879	Full moon (Sturgeon)	sky/Seasons and Sky		Lief, chat 37	PTO-175
+313	tier	E03879	Full moon (Sturgeon)	3		Lief, chat 37	PTO-175: on the calendar by default
+314	move	E03880	Full moon (Wolf & Super)	sky/Seasons and Sky		Lief, chat 37	PTO-175
+315	tier	E03880	Full moon (Wolf & Super)	3		Lief, chat 37	PTO-175: on the calendar by default
+316	move	E03881	Full moon (Worm & Super)	sky/Seasons and Sky		Lief, chat 37	PTO-175
+317	tier	E03881	Full moon (Worm & Super)	3		Lief, chat 37	PTO-175: on the calendar by default
+318	move	E03882	Full moon (Worm)	sky/Seasons and Sky		Lief, chat 37	PTO-175
+319	tier	E03882	Full moon (Worm)	3		Lief, chat 37	PTO-175: on the calendar by default
+320	move	E03897	Spring equinox	sky/Seasons and Sky		Lief, chat 37	PTO-175
+321	tier	E03897	Spring equinox	3		Lief, chat 37	PTO-175: on the calendar by default
+322	move	E03898	Summer solstice	sky/Seasons and Sky		Lief, chat 37	PTO-175
+323	tier	E03898	Summer solstice	3		Lief, chat 37	PTO-175: on the calendar by default
+324	move	E03902	Winter solstice	sky/Seasons and Sky		Lief, chat 37	PTO-175
+325	tier	E03902	Winter solstice	3		Lief, chat 37	PTO-175: on the calendar by default
+326	move	E03859	Daylight Saving Time Ends	sky/Seasons and Sky		Lief, chat 37	PTO-175: listed with an icon, never a card
+327	move	E03860	Daylight Saving Time Starts	sky/Seasons and Sky		Lief, chat 37	PTO-175: listed with an icon, never a card
+328	move	E03849	Administrative Professionals Day	celeb/People & appreciation/Jobs & professions		Lief, chat 37	PTO-175: home for a Popular Calendar Days shortcut
+329	move	E03854	Boss's Day	celeb/People & appreciation/Jobs & professions		Lief, chat 37	PTO-175: home for a Popular Calendar Days shortcut
+330	move	E03850	April Fool's Day	usobs/Cultural celebrations		Lief, chat 37	PTO-175: home for a Popular Calendar Days shortcut
+331	move	E03856	Christmas Eve	relig/Christian		Lief, chat 37	PTO-175: home for a Popular Calendar Days shortcut
+332	move	E03857	Cinco de Mayo	usobs/Cultural celebrations		Lief, chat 37	PTO-175: home for a Popular Calendar Days shortcut
+333	move	E03865	Father's Day	usobs/Cultural celebrations		Lief, chat 37	PTO-175: home for a Popular Calendar Days shortcut
+334	move	E03884	Grandparents' Day	usobs/Cultural celebrations		Lief, chat 37	PTO-175: home for a Popular Calendar Days shortcut
+335	move	E03885	Groundhog Day	usobs/Cultural celebrations		Lief, chat 37	PTO-175: home for a Popular Calendar Days shortcut
+336	move	E03886	Halloween	usobs/Cultural celebrations		Lief, chat 37	PTO-175: home for a Popular Calendar Days shortcut
+337	move	E03889	Mardi Gras (Fat Tuesday)	usobs/Cultural celebrations		Lief, chat 37	PTO-175: home for a Popular Calendar Days shortcut
+338	move	E03890	Mother's Day	usobs/Cultural celebrations		Lief, chat 37	PTO-175: home for a Popular Calendar Days shortcut
+339	move	E03891	New Year's Eve	usobs/Cultural celebrations		Lief, chat 37	PTO-175: home for a Popular Calendar Days shortcut
+340	move	E03896	Saint Patrick's Day	usobs/Cultural celebrations		Lief, chat 37	PTO-175: home for a Popular Calendar Days shortcut
+341	move	E03901	Valentine's Day	usobs/Cultural celebrations		Lief, chat 37	PTO-175: home for a Popular Calendar Days shortcut
+342	move	E03887	Kwanzaa	usobs/Cultural celebrations		Lief, chat 37	PTO-175: home for a Popular Calendar Days shortcut
+343	move	E04164	Lunar New Year	usobs/Cultural celebrations		Lief, chat 37	PTO-175: home for a Popular Calendar Days shortcut
+344	move	E03861	Earth Day	celeb/Animals & nature/Plants, weather & outdoors		Lief, chat 37	PTO-175: home for a Popular Calendar Days shortcut
+345	move	E04505	Black Friday	celeb/Home & lifestyle/Money & shopping		Lief, chat 37	PTO-175: home for a Popular Calendar Days shortcut
+346	move	E04515	Cyber Monday	celeb/Home & lifestyle/Money & shopping		Lief, chat 37	PTO-175: home for a Popular Calendar Days shortcut

@@ -1,0 +1,13 @@
+# PTO-176 (Lief, chat 37): where a sport subcategory sits, by region. place: own = its own subcategory; more = folded into "More sports".
+# Only the US column is built (v0.7). v2.0 adds regions, default tiers by region, and a place finer than a country (Ironman: Kona, Hawaii).
+subcategory	region	place
+Netball	US	more
+Handball	US	more
+Snooker & darts	US	more
+Sailing	US	more
+Aquatics	US	more
+Volleyball	US	more
+Australian football	US	more
+Rugby	US	more
+Cricket	US	more
+Gymnastics	US	more
