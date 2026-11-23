@@ -77,8 +77,9 @@ for m in tsv('months.tsv'):
             entries.append({'d': dt, 'n': o.get('new_name') or m['name'], 'c': 'months', 'p': 1 if m['tier'].startswith('Federally') else 0,
                             's': 'months', 'path': f"months/{m['tier']}/{m['theme']}"})
 entries = [e for e in entries if not (e['s'] == 'calendarr' and e['n'] in month_names)]
+MORE = {r['subcategory'] for r in tsv('regions.tsv') if r['region'] == 'US' and r['place'] == 'more'}   # PTO-176: US placement only
 for x in tsv('sports.tsv'):
-    entries.append({'d': x['date'], 'n': x['name'], 'c': 'sport', 'p': 1, 's': 'sports', 'path': f"sport/{x['sport']}"})
+    entries.append({'d': x['date'], 'n': x['name'], 'c': 'sport', 'p': 1, 's': 'sports', 'path': 'sport/More sports' if x['sport'] in MORE else f"sport/{x['sport']}"})
 for x in tsv('sky.tsv'):
     entries.append({'d': x['date'], 'n': x['name'], 'c': 'relig', 'p': 1, 's': 'sky', 'path': x['category']})
 

@@ -90,6 +90,7 @@ meta = {
     'pkgs': [{'k': r['id'], 'name': r['name'], 'set': r['days'].split(','), **({'opm': True} if r['opm'] == 'yes' else {}), **({'every': True} if r['every'] == 'yes' else {})} for r in tsv('packages.tsv')],
     'tiers': {int(k[10:]): v for k, v in SET.items() if k.startswith('tier_name_')},   # PTO-172
     'buckets': [int(x) for x in SET['count_buckets'].split(',')],
+    'noMajorTops': SET['no_major_tops'].split(','), 'majorMax': int(SET['major_max']),   # PTO-139, chat 37
 }
 for b in meta['bank']:
     b['of'] = next((r['observed_of'] for r in BANK if r['id'] == b['id']), '') or b['id']
