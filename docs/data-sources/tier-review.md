@@ -2,7 +2,8 @@
 
 Written in chat 35 (11/21/2026) from v0.7.h for Lief's confirmation. Now is the tier in the data; Rec. is Claude's recommendation
 under the rules in `docs/data-tables.md`. Figures are the NRF / Prosper 'plan to celebrate' surveys, 2025 to 2026, where one exists.
-Nothing here is applied until Lief decides; his decisions become `curation.tsv` rows.
+**Decided 11/22/2026 and applied at v0.7.i:** the clock changes are tier 2, Kwanzaa is tier 2, every other recommendation approved;
+Hanukkah, Passover, Rosh Hashanah, Yom Kippur, Eid al-Fitr, Diwali and Lunar New Year are tier 2. The table below is as proposed.
 
 | # | Event | 2027 | Now | Rec. | Basis |
 |---|---|---|---|---|---|

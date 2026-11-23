@@ -2,7 +2,7 @@
 # so a re-import cannot undo a review. Add rows at the end; a reversal is a new row or a removed one, with its reason in decisions/.
 # action: merge (event joins the event in `to`; its name becomes an alias, its places and dates carry over), move (to: category path),
 #   rescope (to: general, national, state, abroad), rename (to: new name), drop, tag (to: place code; value: day_off=yes|optional, city=),
-#   date (to: YYYY-MM-DD, the event's own date that year), unalias (to: one alias, or * for all of them), undate (to: YYYY-MM-DD, a date the event no longer keeps). rename value alias=no: the old name is not kept.
+#   date (to: YYYY-MM-DD, the event's own date that year), unalias (to: one alias, or * for all of them), mark (to: solemn; a day of remembrance or mourning, shown with a solemn chip; says nothing of the tier), undate (to: YYYY-MM-DD, a date the event no longer keeps). rename value alias=no: the old name is not kept.
 #   tier (to: 1 known nationally, most households take part; 2 known nationally, many take part by choice; 3 known nationally, some take part or the day is only noted;
 #   4 not widely known, the default; 0 is the federal holidays, which are not events until PTO-139, so no row may set it), list (to: a category the event is also listed in; its home stays `category`).
 #   rescope national tags the event with the home country; scope itself is computed from the place tags.
@@ -189,8 +189,8 @@ n	action	event	name	to	value	decided	note
 179	merge	E04570	Fat Tuesday (Shrove Tuesday, Paczki Day)	E03889		Lief, chat 35	his decision: Mardi Gras and Fat Tuesday are one event
 180	rename	E03889	Mardi Gras	Mardi Gras (Fat Tuesday)	alias=no	Lief, chat 35	his title; Mardi Gras is the well known name
 181	unalias	E03889	Mardi Gras (Fat Tuesday)	*		Lief, chat 35	his decision: all other names deprecated
-182	move	cat:common/Moon phases		common/Seasons		Lief, chat 35	new and quarter moons join Seasons; the full moons move on in the rows below
-183	move	cat:common/Seasons & clock changes		common/Seasons		Lief, chat 35	Seasons & clock changes renamed Seasons
+182	move	cat:common/Moon phases		common/Seasons and Sky		Lief, chat 35	new and quarter moons join the Seasons leaf, titled Seasons and Sky on his word 11/22; the full moons move on in the rows below
+183	move	cat:common/Seasons & clock changes		common/Seasons and Sky		Lief, chat 35	Seasons & clock changes renamed Seasons, then Seasons and Sky (his title, 11/22)
 184	move	E03868	Full moon (Beaver)	common/Popular days		Lief, chat 35	full moons to Popular days
 185	tier	E03868	Full moon (Beaver)	3		Lief, chat 35	in Popular days, so tiered: known nationally, only noted (Claude's reading, for the tier review)
 186	move	E03869	Full moon (Blue)	common/Popular days		Lief, chat 35	full moons to Popular days
@@ -225,3 +225,20 @@ n	action	event	name	to	value	decided	note
 215	tier	E03860	Daylight Saving Time Starts	3		Lief, chat 35	in Popular days, so tiered: known nationally, only noted (Claude's reading, for the tier review)
 216	move	E03859	Daylight Saving Time Ends	common/Popular days		Lief, chat 35	clock changes to Popular days
 217	tier	E03859	Daylight Saving Time Ends	3		Lief, chat 35	in Popular days, so tiered: known nationally, only noted (Claude's reading, for the tier review)
+218	tier	E03860	Daylight Saving Time Starts	2		Lief, chat 35	tier review: his decision
+219	tier	E03859	Daylight Saving Time Ends	2		Lief, chat 35	tier review: his decision
+220	tier	E03887	Kwanzaa	2		Lief, chat 35	tier review: his decision
+221	tier	E03864	Election Day (state & local elections)	3		Lief, chat 35	tier review: recommendation approved; the presidential one stays 1
+222	tier	E03883	Good Friday	3		Lief, chat 35	tier review: recommendation approved
+223	tier	E03893	Palm Sunday	4		Lief, chat 35	tier review: recommendation approved
+224	tier	E03851	Armed Forces Day	4		Lief, chat 35	tier review: recommendation approved
+225	tier	E04141	Hanukkah begins (first candle at sundown 12/24)	2		Lief, chat 35	his decision: the untiered days listed are all tier 2
+226	tier	E04140	Hanukkah begins (first candle at sundown 12/12)	2		Lief, chat 35	his decision: the untiered days listed are all tier 2
+227	tier	E04198	Passover	2		Lief, chat 35	his decision: the untiered days listed are all tier 2
+228	tier	E04210	Rosh Hashanah	2		Lief, chat 35	his decision: the untiered days listed are all tier 2
+229	tier	E04252	Yom Kippur	2		Lief, chat 35	his decision: the untiered days listed are all tier 2
+230	tier	E04119	Eid al-Fitr	2		Lief, chat 35	his decision: the untiered days listed are all tier 2
+231	tier	E04116	Diwali	2		Lief, chat 35	his decision: the untiered days listed are all tier 2
+232	tier	E04164	Lunar New Year	2		Lief, chat 35	his decision: the untiered days listed are all tier 2
+233	mark	E03894	Patriot Day	solemn		Lief, chat 35	his decision: a solemn marker, so the tier need not carry weight
+234	mark	E03895	Pearl Harbor Remembrance Day	solemn		Lief, chat 35	his decision: a solemn marker

@@ -21,6 +21,7 @@ subs = lambda e: {p for p in e.places if '-' in p}           # the states and pr
 class Ev:
     def __init__(s, key, name, cat, src):
         s.key, s.name, s.cat, s.src = key, name, cat, src
+        s.marks = set()                                      # behavior marks set by curation: solemn
         s.al, s.places, s.dates, s.names, s.lists = [], {}, {}, Counter(), []   # places: code -> [off, city]; dates: doy -> [set|None, as]
         top = cat.split('/')[0]
         s.type = 'sky' if cat in SKY else TYPE_TOP.get(top, 'observance')
@@ -107,6 +108,9 @@ def curate(B, year_doy, path='curation.tsv'):
                 old = e.name; e.name = to
                 if val.get('alias') != 'no': e.alias(old)
                 e.al = [a for a in e.al if a.lower() != to.lower()]
+            elif act == 'mark':
+                if to != 'solemn': raise SystemExit(f'curation row {n}: the only mark is solemn')
+                e.marks.add(to)
             elif act == 'unalias': e.al = [] if to == '*' else [a for a in e.al if a != to]
             elif act == 'undate': e.dates.pop(year_doy(to))   # to: YYYY-MM-DD, one date the event no longer keeps
             elif act == 'drop': del B[e.id]
@@ -151,7 +155,7 @@ def page_data(B, place_name, src_index, year_of):
     evt = []
     for e in live:
         row = [int(e.id[1:]), e.name, P[e.cat], e.tier, src_index(e.srcid), '|'.join(e.al), SCOPES.index(e.scope),
-               [[PL[p], OFF[t[0]]] + ([t[1]] if t[1] else []) for p, t in sorted(e.places.items())] or 0, [P[l] for l in e.all_lists] or 0]
+               [[PL[p], OFF[t[0]]] + ([t[1]] if t[1] else []) for p, t in sorted(e.places.items())] or 0, [P[l] for l in e.all_lists] or 0, int('solemn' in e.marks)]
         while len(row) > 7 and row[-1] == 0: row.pop()
         evt.append(row)
     dt = []
@@ -170,8 +174,8 @@ def page_data(B, place_name, src_index, year_of):
 def write_tables(live, iso):
     """The three tables after curation, for reading (build/work, not tracked)."""
     w = lambda name, head, rows: open(name, 'w', encoding='utf-8').write('\n'.join('\t'.join(map(str, r)) for r in [head] + rows) + '\n')
-    w('final_events.tsv', ['id', 'name', 'aliases', 'category', 'lists', 'type', 'scope', 'tier', 'source'],
-      [[e.id, e.name, '|'.join(e.al), e.cat, '|'.join(e.all_lists), e.type, e.scope, e.tier, e.srcid] for e in live])
+    w('final_events.tsv', ['id', 'name', 'aliases', 'category', 'lists', 'type', 'scope', 'tier', 'source', 'marks'],
+      [[e.id, e.name, '|'.join(e.al), e.cat, '|'.join(e.all_lists), e.type, e.scope, e.tier, e.srcid, '|'.join(sorted(e.marks))] for e in live])
     w('final_places.tsv', ['event', 'name', 'place', 'day_off', 'city'], [[e.id, e.name, p, t[0], t[1]] for e in live for p, t in sorted(e.places.items())])
     w('final_dates.tsv', ['event', 'name', 'year', 'date', 'end', 'place', 'as'],
       [[e.id, e.name, iso(d)[:4], iso(d), '', ','.join(sorted(v[0])) if v[0] is not None else '', v[1]] for e in live for d, v in sorted(e.dates.items())])

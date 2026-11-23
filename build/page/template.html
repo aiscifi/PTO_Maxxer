@@ -345,8 +345,9 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .sel-list .sw { width: 9px; height: 9px; border-radius: 50%; }
 .sel-list .l2 { grid-column: 2; display: flex; gap: 8px; align-items: baseline; min-width: 0; }   /* line 2: date, then category (Lief, chat 34) */
 .sel-list .leaf { font-size: 11px; color: var(--muted); }
-/* PTO-165 (Lief, chat 35): the tier reads from the name. Federal (0) and tier 1 bold, tier 1 underlined too; tier 2 semibold; tier 3 regular; untiered muted. */
-.sel-list .t0 .en, .sel-list .t1 .en { font-weight: 700; } .sel-list .t1 .en { text-decoration: underline; text-underline-offset: 2px; }
+/* PTO-165 (Lief, chat 35): the tier reads from the name. Federal (0) and tier 1 bold and underlined, a federal row outlined too (Lief, 11/22: more recognizable than tier 1); tier 2 semibold; tier 3 regular; untiered muted. */
+.sel-list .t0 .en, .sel-list .t1 .en { font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.sel-list button.t0 { box-shadow: inset 0 0 0 1px var(--muted); }
 .sel-list .t2 .en { font-weight: 600; } .sel-list .t4 .en { color: var(--muted); }
 #vis-count, #sel-count { margin-left: auto; font: inherit; color: inherit; }   /* the tally sits at the right of the title, in the title's own type (Lief, chat 34) */
 .sel-list .more-btn { display: block; text-align: center; color: var(--focus); font-weight: 600; font-size: 12px; margin-top: 6px; }
