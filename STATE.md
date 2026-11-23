@@ -3,7 +3,7 @@
 The one state file, maintained by Claude at the close of each session. Procedure is in `README.md`;
 style is in `docs/working-agreement.md`. Rows, statuses and the current version are not restated here:
 run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/22/2026 (chat 35: tiers 0 to 4, US Holidays row, category moves; v0.7.k live; chat 35 closed).
+Last updated: 11/22/2026 (chat 36: PTO-166 closed unrun, tiers approved, PTO-164 and PTO-165 closed; v0.7.k live).
 
 ## The live page
 
@@ -59,13 +59,8 @@ icons right-justified at 14px in Days in your selection. v0.7.j approved; PTO-16
 
 ### Chat 36 opens here
 
-1. **PTO-166 first** (his word). One search per tier 1 to 3 event for the share of Americans who take part. He approved the
-   approach; the proposed setup, which he has not yet confirmed in so many words, is three Haiku subagents of about ten events
-   each, in parallel (he asked for subagents on the least capable model to limit context burn). Each returns one line per event:
-   share, survey year, source name and URL, the survey's question wording, or "none found". Skip the 15 full moons and the 2
-   clock changes; about 8 events already have NRF / Prosper figures (`decisions/PTO-163.md`). Claude re-checks only figures
-   that would move a tier, adds the shares to `docs/data-sources/tier-review.md`, and lists the events whose figure disagrees
-   with their tier. Tier changes are Lief's decisions.
+1. **PTO-166 closed unrun (Lief, chat 36, 11/22/2026).** He approved the tiers 0 to 3 as recorded; PTO-164 and PTO-165 closed.
+   PTO-163 stays open for passes 2 and 3.
 2. **Then the sports candidates (PTO-162)**, deferred from chat 35: a second tier for sporting events (Super Bowl major,
    Preakness not) and one event per competition.
 3. Owed later, by his word: a review of every event. PTO-090 now also carries calendar icons for the seven tier 2 religious
@@ -111,7 +106,7 @@ Aggregators are finding aids and link targets, never the attesting source. Unatt
 chat 25): fetch only URLs returned by a search, linked from a fetched page, or pasted by Lief; if a
 fetch is denied, prompts or times out, record the entry as unread and carry on.
 
-**Waiting on Lief:** nothing. Chat 36 opens with PTO-166, above.
+**Waiting on Lief:** nothing. Next in his order: the sports candidates (PTO-162).
 
 ## The page
 
