@@ -51,3 +51,4 @@ paths chat 6's procedure named, and no chat since has fetched it. Confirm before
   Popular days. `bank_holidays.tsv` has an `aliases` column.
 
 - **Tiers renumbered at v0.7.n (PTO-172, Lief, chat 36).** 1 Official / Employer (federal holidays), 2 Major, 3 Important, 4 Common, 5 All others (the default). Every tier number above this line is the old numbering, one lower. Names: `tier_name_N` in `settings.tsv`.
+- **Tier benefits (PTO-172, Lief, chat 37).** 1 Official: in Employer Holidays, card, names a break, icon. 2 Major: card (as a Personal Reminder anchors one), names a break, icon. 3 Important: icon. 4 Common: keeps an icon where one exists. 5 All others: the default; every sport event except the Super Bowl (tier 3). Showing is by category, not tier. An icon follows the default tier, never a promotion. A federal holiday outside the user's Employer Holidays set reads as tier 3.

@@ -36,7 +36,7 @@ tier_from_2	common/Popular days
 tier_from_3	common/More popular days
 tier_default	5
 tier_unlisted	sport
-tier_name_1	Official / Employer
+tier_name_1	Official
 tier_name_2	Major
 tier_name_3	Important
 tier_name_4	Common

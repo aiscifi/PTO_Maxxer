@@ -173,3 +173,10 @@ shown entries at `tier <= T_NAMES`; `filtersChanged` calls `renderBlocks`. A lea
 two buttons (On calendar carries the old checkbox id; `.mj` is the pin). Page checks used: all entries against v0.7.m (tier one
 higher, nothing else) before the data changed; BANK and every schedule map identical; titles with Popular days on, off, and
 Football pinned; 105 rows at load.
+
+**v0.7.o (chat 37, PTO-172, PTO-139, PTO-162).** `T_NAMES` is 2: tiers 1 and 2 name a break and anchor a card. `anchorsOf` keeps only the
+highest tier present; `obsTitle` shows one or two names and `monthSpan(x)` for three or more. A federal page entry's `tier` is a getter:
+1 while the holiday or its observed alternate is on in Employer Holidays, else 3. `computeSugs` adds event anchors (`gkey` `e:<day>` on
+a PTO workday, `e:b<block start>` on a day off; skipped where a holiday anchors the block). `iconFor` reads `t0`, so a pin gives no icon.
+`#i-football`. Page checks used: visible entries old against new (only the two Super Bowl rows differ); titles on Federal, All and
+Essential; cards at load (Easter, Mother's Day added); Football pinned.
