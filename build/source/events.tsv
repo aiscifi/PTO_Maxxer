@@ -4268,7 +4268,7 @@ E04263	sport||NCAA Men's championship game (Las Vegas)	NCAA Men's championship g
 E04264	sport||NCAA Women's Final Four semifinals (Columbus)	NCAA Women's Final Four semifinals (Columbus)	sport/Basketball	sport	general	5	sports		yes
 E04265	sport||NCAA Women's Final Four semifinals (Indianapolis)	NCAA Women's Final Four semifinals (Indianapolis)	sport/Basketball	sport	general	5	sports		yes
 E04266	sport||NCAA Women's championship game (Indianapolis)	NCAA Women's championship game (Indianapolis)	sport/Basketball	sport	general	5	sports		yes
-E04267	sport||NCAA Women's championship game (projected)	NCAA Women's championship game (projected)	sport/Basketball	sport	general	5	sports		yes
+E04267	sport||NCAA Women's championship game (projected)	NCAA Women's championship game (projected)	sport/Basketball	sport	general	5	sports		no
 E04268	sport||New York City Marathon	New York City Marathon	sport/Running & other	sport	general	5	calendarr		yes
 E04269	sport||PWHL Walter Cup Final begins (projected; date TBD)	PWHL Walter Cup Final begins (projected; date TBD)	sport/Hockey	sport	general	5	sports		yes
 E04270	sport||Preakness Stakes	Preakness Stakes	sport/Horse racing	sport	general	5	calendarr		yes
@@ -4909,3 +4909,16 @@ E04904	sport||World Athletics Championships begin (Beijing)	World Athletics Cham
 E04905	sport||World Athletics Championships end (Beijing)	World Athletics Championships end (Beijing)	sport/Running & other	sport	general	5	sports		yes
 E04906	sport||World Athletics Indoor Championships begin (Bhubaneswar)	World Athletics Indoor Championships begin (Bhubaneswar)	sport/Running & other	sport	general	5	sports		yes
 E04907	sport||World Athletics Indoor Championships end (Bhubaneswar)	World Athletics Indoor Championships end (Bhubaneswar)	sport/Running & other	sport	general	5	sports		yes
+E04908	sport||Coca-Cola 600	Coca-Cola 600	sport/Motorsport	sport	general	5	sports		yes
+E04909	sport||ICC Men's T20 World Cup begins	ICC Men's T20 World Cup begins	sport/Cricket	sport	general	5	sports		yes
+E04910	sport||ICC Men's T20 World Cup ends	ICC Men's T20 World Cup ends	sport/Cricket	sport	general	5	sports		yes
+E04911	sport||Las Vegas Grand Prix	Las Vegas Grand Prix	sport/Motorsport	sport	general	5	sports		yes
+E04912	sport||NASCAR Cup Series Championship (Homestead-Miami)	NASCAR Cup Series Championship (Homestead-Miami)	sport/Motorsport	sport	general	5	sports		yes
+E04913	sport||NCAA Women's College World Series begins (Oklahoma City)	NCAA Women's College World Series begins (Oklahoma City)	sport/Baseball	sport	general	5	sports		yes
+E04914	sport||NCAA Women's championship game (Columbus)	NCAA Women's championship game (Columbus)	sport/Basketball	sport	general	5	sports		yes
+E04915	sport||NHL All-Star Game (Long Island)	NHL All-Star Game (Long Island)	sport/Hockey	sport	general	5	sports		yes
+E04916	sport||NHL Stadium Series (Dallas)	NHL Stadium Series (Dallas)	sport/Hockey	sport	general	5	sports		yes
+E04917	sport||NWSL Championship	NWSL Championship	sport/Soccer	sport	general	5	sports		yes
+E04918	sport||Solheim Cup final day	Solheim Cup final day	sport/Golf	sport	general	5	sports		yes
+E04919	sport||The Players Championship final round	The Players Championship final round	sport/Golf	sport	general	5	sports		yes
+E04920	sport||U.S. Women's Open final round	U.S. Women's Open final round	sport/Golf	sport	general	5	sports		yes
