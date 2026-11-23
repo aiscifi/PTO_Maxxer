@@ -3,7 +3,7 @@ PTO-155	Calendar	0.7	1	In progress	backlog	Event structure: permanent event ids,
 PTO-017	Calendar	0.7	2	Open	backlog	Category review by Lief	Low now	Low (your time)	C17	Includes the bucket cleanups, PTO-018 and the homes and lists pass of PTO-163 (Lief, chat 36)
 PTO-018	Calendar	0.7	3	Merged	backlog	Split oversized novelty leaf; clean advocacy bucket	Low	Medium	S7	Merged into PTO-017 by Lief, chat 36
 PTO-157	Calendar	0.7	4	Open	backlog	State list: legal holidays and statehood days for every US state and DC, from each state's statute	Medium	Medium		Lief, chat 33: the State & local list is thin. Includes the Patriots' Day check.
-PTO-139	Calendar	0.7	5	Open	backlog	Event attribute: Company Holiday, Important Holiday or Event; mark a whole category Important at once	High	Medium		Lief, chat 29. For example Religious -> Jewish. PTO-067 reads it; a default set is seeded there
+PTO-139	Calendar	0.7	5	Open	backlog	Break naming by tier, and a user pin of a whole subcategory to a tier	High	Medium		Rescoped by Lief, chat 36. Tiers 0 to 2 name a break; pin sits in Show on calendar, kept with the plan
 PTO-159	Planner	0.7	6	Open	backlog	Evaluate asking the user's state, so state day-off holidays can join Employer Holidays, build a PTO Maxxer card, or both	High	Medium		Lief, chat 33. Rests on the day-off marker on a place tag (PTO-155).
 PTO-156	UX	0.7	7	Open	backlog	Attribution list by source in Sources and Notes on the Events tab, with its own small UX review	Medium	Low		Lief, chat 33. A list of sources, not of events; opening it must not make a long scroll.
 PTO-006	UX	0.7	8	Open	backlog	Rework "Days in your selection" presentation	Medium	Low-Med	S3	Chat 2: built but disliked, "for further iteration".
@@ -16,6 +16,8 @@ PTO-165	UX	0.7		Done	backlog	Days in your selection: a visual cue for an event's
 PTO-166	Research	0.7		Rejected	backlog	Participation data per tier 1 to 3 event: one search each for the share of Americans who take part		Medium		Closed unrun by Lief, chat 36: tiers 0 to 3 approved as recorded
 PTO-167	UX	0.7		Done	backlog	Paydays noted in Day details		Small		Lief, chat 35 (11/22); built at v0.7.j
 PTO-169	UX	0.7		Done	backlog	Days in your selection opens with only the 2027 pill selected	Medium	Low		Lief, chat 36. Built v0.7.l
+PTO-170	Maintenance	0.7		Open	backlog	Move EXTRA_DEF and PKGS from page code to source tables	Low	Low		Split from PTO-139 by Lief, chat 36
+PTO-172	Calendar	0.7		Open	backlog	Renumber tiers 0 to 4 as 1 to 5 and give each its title	Medium	Low		Lief, chat 36. Titles: Official / Employer, Major, Important, Common, All others
 PTO-113	UX	0.8	1	Open	backlog	Scenario tabs polish: keep Copy to and Reset? Button format and position; rename affordance	Medium	Low-Med		Lief, v0.3.m review. Three open questions.
 PTO-144	UX	0.8	2	In progress	backlog	Header display and PTO Requests need 2027 / 2028 values	Medium	Medium		Lief, chat 29. UX to be determined
 PTO-084	UX	0.8	3	Open	backlog	Revisit the calendar toolbar as a whole	Medium	Medium	NEW36	Added by Lief, chat 15: "It is good enough, but create a 0.8 action to revisit the toolbar UX." Filed at 0.8 because that is where the header work already sits (PTO-020, time-period selector) and w...
@@ -32,6 +34,7 @@ PTO-124	UX	0.8		Merged	backlog	Review dropping the PTO Maxxer list's cap and inn
 PTO-146	UX	0.8		Open	backlog	Personal Reminders: an in-field date selector for the reminder date	Medium	Low		Lief, chat 30: consider it
 PTO-152	UX	0.8		Open	backlog	Each collapsed left-pane section shows its configuration on its title line, as PTO Maxxer shows the PTO days left	Medium	Medium		Lief, chat 31
 PTO-154	UX	0.8		Open	backlog	Auto-plan as its own section in the PTO Maxxer pane, collapsed by default				Lief, chat 32: for simplicity and efficiency
+PTO-171	UX	0.8		Open	backlog	Days in your selection: review and improve the visual difference between tiers	Medium	Low		Lief, chat 36: not satisfied with the tier cue
 PTO-023	UX	0.9		Open	backlog	Full accessibility review	High	Medium	UX5	WCAG 2.1 AA pass over the whole page.
 PTO-025	Release	0.9		Open	backlog	Privacy policy + contact and other footer sections	High (for public release)	Low-Med	R13	All at the bottom of the page.
 PTO-052	Release	0.9		Open	backlog	Rename the tool to ptomaxxer or ptomaxxing (TBD on domain availability)	Medium	Low	NEW4	Added by Lief, chat 6.
