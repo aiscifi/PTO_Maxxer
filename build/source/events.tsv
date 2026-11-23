@@ -4922,3 +4922,57 @@ E04917	sport||NWSL Championship	NWSL Championship	sport/Soccer	sport	general	5	s
 E04918	sport||Solheim Cup final day	Solheim Cup final day	sport/Golf	sport	general	5	sports		yes
 E04919	sport||The Players Championship final round	The Players Championship final round	sport/Golf	sport	general	5	sports		yes
 E04920	sport||U.S. Women's Open final round	U.S. Women's Open final round	sport/Golf	sport	general	5	sports		yes
+E04921	sport||150th Anniversary Test final day (Melbourne)	150th Anniversary Test final day (Melbourne)	sport/Cricket	sport	general	5	sports		yes
+E04922	sport||AIG Women's Open final round	AIG Women's Open final round	sport/Golf	sport	general	5	sports		yes
+E04923	sport||Africa Cup of Nations begins	Africa Cup of Nations begins	sport/Soccer	sport	general	5	sports		yes
+E04924	sport||Africa Cup of Nations final	Africa Cup of Nations final	sport/Soccer	sport	general	5	sports		yes
+E04925	sport||America's Cup Match begins (Naples)	America's Cup Match begins (Naples)	sport/Sailing	sport	general	5	sports		yes
+E04926	sport||Bathurst 1000	Bathurst 1000	sport/Motorsport	sport	general	5	sports		yes
+E04927	sport||Comrades Marathon (Durban)	Comrades Marathon (Durban)	sport/Running & other	sport	general	5	sports		yes
+E04928	sport||Copa Libertadores final	Copa Libertadores final	sport/Soccer	sport	general	5	sports		yes
+E04929	sport||FA Cup Final (London)	FA Cup Final (London)	sport/Soccer	sport	general	5	sports		yes
+E04930	sport||FIBA Basketball World Cup begins (Qatar)	FIBA Basketball World Cup begins (Qatar)	sport/Basketball	sport	general	5	sports		yes
+E04931	sport||FIBA Basketball World Cup ends (Qatar)	FIBA Basketball World Cup ends (Qatar)	sport/Basketball	sport	general	5	sports		yes
+E04932	sport||FIS Alpine World Ski Championships begin (Crans-Montana)	FIS Alpine World Ski Championships begin (Crans-Montana)	sport/Winter sports	sport	general	5	sports		yes
+E04933	sport||FIS Alpine World Ski Championships end (Crans-Montana)	FIS Alpine World Ski Championships end (Crans-Montana)	sport/Winter sports	sport	general	5	sports		yes
+E04934	sport||FIS Nordic World Ski Championships begin (Falun)	FIS Nordic World Ski Championships begin (Falun)	sport/Winter sports	sport	general	5	sports		yes
+E04935	sport||FIS Nordic World Ski Championships end (Falun)	FIS Nordic World Ski Championships end (Falun)	sport/Winter sports	sport	general	5	sports		yes
+E04936	sport||FIVB Women's Volleyball World Cup begins (USA and Canada)	FIVB Women's Volleyball World Cup begins (USA and Canada)	sport/Volleyball	sport	general	5	sports		yes
+E04937	sport||FIVB Women's Volleyball World Cup ends (USA and Canada)	FIVB Women's Volleyball World Cup ends (USA and Canada)	sport/Volleyball	sport	general	5	sports		yes
+E04938	sport||Grand National (Aintree)	Grand National (Aintree)	sport/Horse racing	sport	general	5	sports		yes
+E04939	sport||ICC Men's Cricket World Cup begins	ICC Men's Cricket World Cup begins	sport/Cricket	sport	general	5	sports		yes
+E04940	sport||ICC Men's Cricket World Cup final (Johannesburg)	ICC Men's Cricket World Cup final (Johannesburg)	sport/Cricket	sport	general	5	sports		yes
+E04941	sport||IIHF Men's World Championship begins (Germany)	IIHF Men's World Championship begins (Germany)	sport/Winter sports	sport	general	5	sports		yes
+E04942	sport||IIHF Men's World Championship final day (Germany)	IIHF Men's World Championship final day (Germany)	sport/Winter sports	sport	general	5	sports		yes
+E04943	sport||Iditarod begins (Anchorage)	Iditarod begins (Anchorage)	sport/Winter sports	sport	general	5	sports		yes
+E04944	sport||Invictus Games begin (Birmingham)	Invictus Games begin (Birmingham)	sport/Multi-sport games	sport	general	5	sports		yes
+E04945	sport||Invictus Games end (Birmingham)	Invictus Games end (Birmingham)	sport/Multi-sport games	sport	general	5	sports		yes
+E04946	sport||Laver Cup final day (Los Angeles)	Laver Cup final day (Los Angeles)	sport/Tennis	sport	general	5	sports		yes
+E04947	sport||MotoGP season opener (Thailand)	MotoGP season opener (Thailand)	sport/Motorsport	sport	general	5	sports		yes
+E04948	sport||Netball World Cup begins (Sydney)	Netball World Cup begins (Sydney)	sport/Netball	sport	general	5	sports		yes
+E04949	sport||Netball World Cup ends (Sydney)	Netball World Cup ends (Sydney)	sport/Netball	sport	general	5	sports		yes
+E04950	sport||PDC World Darts Championship final (London)	PDC World Darts Championship final (London)	sport/Snooker & darts	sport	general	5	sports		yes
+E04951	sport||Pan American Games begin (Lima)	Pan American Games begin (Lima)	sport/Multi-sport games	sport	general	5	sports		yes
+E04952	sport||Pan American Games end (Lima)	Pan American Games end (Lima)	sport/Multi-sport games	sport	general	5	sports		yes
+E04953	sport||Royal Ascot begins	Royal Ascot begins	sport/Horse racing	sport	general	5	sports		yes
+E04954	sport||Royal Ascot ends	Royal Ascot ends	sport/Horse racing	sport	general	5	sports		yes
+E04955	sport||SEA Games begin (Malaysia)	SEA Games begin (Malaysia)	sport/Multi-sport games	sport	general	5	sports		yes
+E04956	sport||SEA Games end (Malaysia)	SEA Games end (Malaysia)	sport/Multi-sport games	sport	general	5	sports		yes
+E04957	sport||Six Nations begins	Six Nations begins	sport/Rugby	sport	general	5	sports		yes
+E04958	sport||Six Nations ends	Six Nations ends	sport/Rugby	sport	general	5	sports		yes
+E04959	sport||Special Olympics World Summer Games begin (Santiago)	Special Olympics World Summer Games begin (Santiago)	sport/Multi-sport games	sport	general	5	sports		yes
+E04960	sport||Special Olympics World Summer Games end (Santiago)	Special Olympics World Summer Games end (Santiago)	sport/Multi-sport games	sport	general	5	sports		yes
+E04961	sport||The Ashes begins (Nottingham)	The Ashes begins (Nottingham)	sport/Cricket	sport	general	5	sports		yes
+E04962	sport||The Ashes ends (London)	The Ashes ends (London)	sport/Cricket	sport	general	5	sports		yes
+E04963	sport||UEFA Europa League final (Frankfurt)	UEFA Europa League final (Frankfurt)	sport/Soccer	sport	general	5	sports		yes
+E04964	sport||Women's PGA Championship final round	Women's PGA Championship final round	sport/Golf	sport	general	5	sports		yes
+E04965	sport||Women's Six Nations begins	Women's Six Nations begins	sport/Rugby	sport	general	5	sports		yes
+E04966	sport||Women's Six Nations ends	Women's Six Nations ends	sport/Rugby	sport	general	5	sports		yes
+E04967	sport||World Aquatics Championships begin (Budapest)	World Aquatics Championships begin (Budapest)	sport/Aquatics	sport	general	5	sports		yes
+E04968	sport||World Aquatics Championships end (Budapest)	World Aquatics Championships end (Budapest)	sport/Aquatics	sport	general	5	sports		yes
+E04969	sport||World Figure Skating Championships begin (Tampere)	World Figure Skating Championships begin (Tampere)	sport/Winter sports	sport	general	5	sports		yes
+E04970	sport||World Figure Skating Championships end (Tampere)	World Figure Skating Championships end (Tampere)	sport/Winter sports	sport	general	5	sports		yes
+E04971	sport||World Men's Handball Championship begins (Germany)	World Men's Handball Championship begins (Germany)	sport/Handball	sport	general	5	sports		yes
+E04972	sport||World Men's Handball Championship final (Germany)	World Men's Handball Championship final (Germany)	sport/Handball	sport	general	5	sports		yes
+E04973	sport||World University Games begin (South Korea)	World University Games begin (South Korea)	sport/Multi-sport games	sport	general	5	sports		yes
+E04974	sport||World University Games end (South Korea)	World University Games end (South Korea)	sport/Multi-sport games	sport	general	5	sports		yes
