@@ -157,7 +157,9 @@ const countOf = paths => { const k = paths.join("|"); if (!CNT.has(k)) { const s
 const countRange = n => { const B = META.buckets, k = B.findIndex(b => n <= b), f = x => x.toLocaleString();
   return k < 0 ? ">" + f(B[B.length - 1]) : "\u2264" + f(B[k]); };
 const placeOf = e => e.pl || (e.plS && e.ps.some(p => PLACE_LISTS.has(p) && SEL.has(p)) ? e.plS : "") || (e.top === "world" ? leafName(e.path) : "");
-const srcTag = e => (placeOf(e) ? ` <span class="src${placeOf(e).includes(",") ? " pl" : ""}">${esc(placeOf(e))}</span>` : "") + (e.src && e.src.tag ? ` <span class="src">${esc(e.src.tag)}</span>` : "") + (e.solemn ? ` <span class="sol" role="img" aria-label="Solemn day" title="A solemn day">${svgIcon("ribbon")}</span>` : "");
+const solTag = e => e.solemn ? ` <span class="sol" role="img" aria-label="Solemn day" title="A solemn day">${svgIcon("ribbon")}</span>` : "";
+const chipTag = e => (placeOf(e) ? ` <span class="src${placeOf(e).includes(",") ? " pl" : ""}">${esc(placeOf(e))}</span>` : "") + (e.src && e.src.tag ? ` <span class="src">${esc(e.src.tag)}</span>` : "");
+const srcTag = e => chipTag(e) + solTag(e);
 
 // ---------- day status ----------
 const bankAt = i => BANK.find(h => h.i === i && S.bank[h.id]);
@@ -804,7 +806,7 @@ function renderSelList() {
   for (const [i, e] of rows.slice(0, selLimit)) {
     const d = dateOf(i), mk = d.getFullYear() * 12 + d.getMonth();
     if (mk !== lastM) { html += `<h4>${MNAMES[d.getMonth()]} ${d.getFullYear()}</h4>`; lastM = mk; }
-    html += `<button type="button" data-i="${i}" class="t${e.tier ?? 4}${selDay === i ? " cur" : ""}"><span class="sw" style="--c:var(${TOPC[e.top]})"></span><span class="tx"><span class="en">${esc(e.n)}</span>${iconFor(e) ? " " + svgIcon(iconFor(e)) : ""}${srcTag(e)}</span><span class="l2"><span class="dt">${short(i)}</span><span class="leaf">${esc(e.bank ? US_HOL : e.path.split("/").slice(1).join(" › "))}</span></span></button>`;
+    html += `<button type="button" data-i="${i}" class="t${e.tier ?? 4}${selDay === i ? " cur" : ""}"><span class="sw" style="--c:var(${TOPC[e.top]})"></span><span class="tx"><span class="tl"><span class="en">${esc(e.n)}</span>${chipTag(e)}</span><span class="ri">${iconFor(e) ? svgIcon(iconFor(e)) : ""}${solTag(e)}</span></span><span class="l2"><span class="dt">${short(i)}</span><span class="leaf">${esc(e.bank ? US_HOL : e.path.split("/").slice(1).join(" › "))}</span></span></button>`;
   }
   if (rows.length > selLimit) html += `<button type="button" class="more-btn" id="sel-more">Show ${Math.min(SEL_PAGE, rows.length - selLimit)} more of ${(rows.length - selLimit).toLocaleString()}</button>`;
   el.innerHTML = html;

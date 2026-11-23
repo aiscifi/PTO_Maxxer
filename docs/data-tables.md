@@ -46,5 +46,6 @@ paths chat 6's procedure named, and no chat since has fetched it. Confirm before
   Tiers 1 to 3 are all listed in Popular days (`tier_list_1..3`). This replaces "1 shown by default, 2 notable, 3 the rest" above.
 - **Marks since v0.7.i (PTO-163).** An event may carry the mark `solemn` (curation `mark`): a day of remembrance or mourning. It says
   nothing of the tier, which measures taking part. `final_events.tsv` has a `marks` column; the page shows a ribbon icon after the name (v0.7.j; a chip at v0.7.i).
+- **Titles since v0.7.k.** Paths in the source tables keep '&'; the page shows 'and' (respelled once, in `taxonomy.py`). Write rows with '&'.
 - v0.7.e: `tier_from_N` in `settings.tsv` says which source category is read as tier N; `tier_list_1` and `tier_list_2` are both
   Popular days. `bank_holidays.tsv` has an `aliases` column.

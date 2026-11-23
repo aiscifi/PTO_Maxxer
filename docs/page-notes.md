@@ -153,3 +153,8 @@ The second leaf of Common calendar days is Seasons and Sky (`SKY` in the page).
 A row of Days in your selection shows `iconFor(e)` after the name. `selRows()` is the one count: it fills Show on calendar's
 "N shown" and the list's "N days", so both follow the list's year pills; `refreshYear` calls it. Day details adds a `.tag.pay`
 when `accrual().pay` has the day.
+
+**v0.7.k (chat 35).** Category titles read "and": `taxonomy.py` respells ' & ' as ' and ' in `PATHS`, the category names, `placeLists`
+and the important leaves as it writes the page data; every source table keeps '&' in its paths, so curation and settings rows are
+written with '&' as before. In Days in your selection the title line is a flex row: `.tl` (name and chips) and `.ri` (icon, ribbon)
+at the right; `srcTag` is `chipTag` plus `solTag`.

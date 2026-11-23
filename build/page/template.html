@@ -348,7 +348,8 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 /* PTO-165 (Lief, chat 35): the tier reads from the name. Federal (0) and tier 1 bold and underlined, a federal row outlined too (Lief, 11/22: more recognizable than tier 1); tier 2 semibold; tier 3 regular; untiered muted. */
 .sel-list .t0 .en, .sel-list .t1 .en { font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
 .sel-list button.t0 { box-shadow: inset 0 0 0 1px var(--muted); }
-.sel-list .tx .i { width: 12px; height: 12px; color: var(--muted); } .sol { color: var(--ink); } .sol .i { width: 12px; height: 12px; color: var(--ink) !important; margin: 0 0 0 3px !important; }
+.sel-list .tx { display: flex; gap: 8px; align-items: baseline; min-width: 0; } .sel-list .tl { flex: 1; min-width: 0; } .sel-list .ri { flex: none; white-space: nowrap; }   /* icons at the right of the title line (Lief, 11/22) */
+.sel-list .tx .i { width: 14px; height: 14px; color: var(--muted); } .sel-list .ri .sol .i { width: 14px; height: 14px; } .sol { color: var(--ink); } .sol .i { width: 12px; height: 12px; color: var(--ink) !important; margin: 0 0 0 3px !important; }
 .tag.pay .i { width: 11px; height: 11px; color: var(--sel); vertical-align: -1px; }
 .sel-list .t2 .en { font-weight: 600; } .sel-list .t4 .en { color: var(--muted); }
 #vis-count, #sel-count { margin-left: auto; font: inherit; color: inherit; }   /* the tally sits at the right of the title, in the title's own type (Lief, chat 34) */
