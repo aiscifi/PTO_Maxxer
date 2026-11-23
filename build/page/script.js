@@ -145,7 +145,7 @@ for (const [i, ei, dpl, sub, soft] of DT) { const v = EVT[ei], home = PATHS[v[2]
   const pl = dpl ? placeLabel(v, dpl) : v[6] === 2 ? placeLabel(v) : "";
   at(i).push(Object.assign(new Ent(), { id: v[0], n: sub ? v[1] + " (substitute day)" : v[1], home, ps, t0: v[3], src: SRC[v[4]], al: v[5] ? v[5].split("|") : null,
     pl, plS: pl ? "" : placeLabel(v, soft || null), solemn: !!v[9] })); }
-for (const h of BANK) at(h.i).unshift({ n: bankLabel(h), path: "bank", top: "bank", p: 1, get tier() { const of = BANK_BY_ID[this.bank].of; return BANK.some(x => x.of === of && S.bank[x.id]) ? 1 : 3; }, src: { tag: "" }, bank: h.id, al: h.al ? h.al.split("|") : null, solemn: !!h.sol });
+for (const h of BANK) at(h.i).unshift({ n: bankLabel(h), path: "bank", top: "bank", p: 1, get tier() { const of = BANK_BY_ID[this.bank].of; return BANK.some(x => x.of === of && S.bank[x.id]) ? 1 : 2; }   /* outside the set: Major (Lief, chat 37) */, src: { tag: "" }, bank: h.id, al: h.al ? h.al.split("|") : null, solemn: !!h.sol });
 at(META.leadIn.i).push({ n: META.leadIn.name, path: "common/Popular days", top: "common", p: 1, tier: 2, src: SRC[0] });
 // Counts are of distinct entries: an event in two of the lists counts once. Show on calendar shows a range, not the number
 // (count_buckets in settings.tsv; Lief, chat 34); Days in your selection shows the exact count.
@@ -650,7 +650,7 @@ function renderTree() {
     // selection; Employer Holidays, the day-off shading and PTO Maxxer do not read it. Not saved with a plan, like the lists below.
     const r = document.createElement("div"); r.className = "node l0"; r.style.setProperty("--c", `var(${TOPC.bank})`);
     let n = 0; for (const day of BYDAY) for (const e of day) if (e.bank && bankShown(e.bank)) n++;
-    r.innerHTML = `<span class="exp-sp"></span><input type="checkbox" id="cat-us-hol" title="Federal holidays. Those in your Employer Holidays set are Official days off; the others are shown as Important"><label class="nm" for="cat-us-hol">${US_HOL}</label><span class="cnt">${countRange(n)}</span>`;
+    r.innerHTML = `<span class="exp-sp"></span><input type="checkbox" id="cat-us-hol" title="Federal holidays. Those in your Employer Holidays set are Official days off; the others are shown as Major"><label class="nm" for="cat-us-hol">${US_HOL}</label><span class="cnt">${countRange(n)}</span>`;
     const cb = r.querySelector("input"); cb.checked = US_ON;
     cb.addEventListener("change", () => { US_ON = cb.checked; renderTree(); filtersChanged(); });
     el.appendChild(r); }
@@ -1034,8 +1034,8 @@ function computeSugs() {
   // by its block (unless a holiday already anchors that block), on a workday only once that day is PTO.
   { const blocks = new Map();
     for (let i = MINI; i <= MAXI; i++) for (const e of at(i)) {
-      if (e.bank || e.pers || !(e.tier <= T_MAJOR) || !visible(e) || !inRange(i) || isPast(i) || MANDLONG.has(i)) continue;
-      const nm = impName(e.n);
+      if ((e.bank && e.tier === 1) || e.pers || !(e.tier <= T_MAJOR) || !visible(e) || !inRange(i) || isPast(i) || MANDLONG.has(i)) continue;
+      const nm = e.bank ? holShort(BANK_BY_ID[BANK_BY_ID[e.bank].of].name) : impName(e.n);
       if (isWork(i)) { if (PTO.has(i)) anchors.push({ gkey: "e:" + i, label: `${nm} \u00b7 ${short(i)}`, block: null, keep: i }); continue; }
       const [lo, hi] = runAround(i, regOff); if (seenBlock.has(lo)) continue;
       const b = blocks.get(lo) || { lo, hi, names: [] }; if (!b.names.includes(nm)) b.names.push(nm); blocks.set(lo, b); }
