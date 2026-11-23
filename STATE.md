@@ -3,14 +3,14 @@
 The one state file, maintained by Claude at the close of each session. Procedure is in `README.md`;
 style is in `docs/working-agreement.md`. Rows, statuses and the current version are not restated here:
 run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/23/2026 (chat 37: v0.7.s live).
+Last updated: 11/23/2026 (chat 37: v0.7.t live).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.7.s**, version id `1795463468-2501`, sha256 `532d5c58...63abb8f6cb24` (checked against
-  `list_files` after the publish, chat 37). The next publish label is **v0.7.t**; past .z a label takes a suffix (v0.6.z.1).
+- Live version: **v0.7.t**, version id `1795468598-060e`, sha256 `83b2c177...09e87b82d8` (checked against
+  `list_files` after the publish, chat 37). The next publish label is **v0.7.u**; past .z a label takes a suffix (v0.6.z.1).
   Labels carry the backlog version being worked (Lief, chat 28).
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
@@ -68,15 +68,14 @@ football icon). Tier benefits: `docs/data-tables.md`.
 Employer Holidays set is Major, caveat line in Sources and Notes. His review is recorded in `decisions/PTO-172.md`, `PTO-139.md`,
 `PTO-162.md`, and two new rows: PTO-175 (Popular Calendar Days as shortcuts, Spiritual, Seasons and Sky) and PTO-176 (regional tag).
 
-**Waiting on Lief** (Claude commented in chat 37; none built):
-   a. Tier model: remove tier 3, icons as an attribute; Claude proposed tier = state (Official, Major, On calendar, Off).
-   b. PTO-139 control: he wants strict click-through, no checkbox or star, weight as the cue; reset at subcategory level.
-   c. PTO-175: sequenced after a. and b.; Claude's proposed homes and default states are in the chat 37 reply.
-   d. One naming rule for cards and breaks (top two by tier, then date).
-   e. PTO-176: comment given; nothing built.
-   f. Sports (PTO-162), v0.7.s: 83 projected and found dates ingested; 257 sport entries, 87 projected. For his eye: the
-      Preakness rows fall on Sundays and the 2028 Belmont is a week before the pattern date; African Games left out (sources conflict).
-   g. PTO-173 and PTO-157 held on his word.
+**v0.7.t (his "Build it"):** four states (Official, Major, On calendar, Off; `docs/tiers.md` tables every behavior); click-through
+rows with no checkbox or pill; Popular Calendar Days as a pointer list; Spiritual; Seasons and Sky as a category; one naming rule
+for cards and breaks; US More sports (`regions.tsv`). v0.7.s before it added 83 projected and found sports dates.
+
+**Waiting on Lief:** his review of v0.7.t. Claude's readings to confirm are in the chat 37 reply and in `decisions/PTO-139.md`,
+`PTO-175.md`. Open for his eye: the Preakness rows fall on Sundays and the 2028 Belmont is a week before the pattern date; African
+Games left out (sources conflict). Agents he cannot answer permission prompts for: tell them not to fetch. PTO-173 and PTO-157
+held on his word. PTO-090 (icon review) and PTO-006 follow.
 
 1. **Chat 36 (11/22/2026), v0.7.l.** PTO-166 closed unrun; tiers 0 to 3 approved as recorded; PTO-164, PTO-165 and PTO-163 Done;
    PTO-018 and the homes and lists pass merged into PTO-017. Built: Memorial Day solemn (a `marks` column in `bank_holidays.tsv`),
