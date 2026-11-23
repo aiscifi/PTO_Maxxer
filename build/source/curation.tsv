@@ -289,3 +289,6 @@ n	action	event	name	to	value	decided	note
 279	tier	E04278	Super Bowl LXII (Atlanta)	2		Lief, chat 36	PTO-162: the one exception, Major
 280	list	E04277	Super Bowl LXI (Inglewood, CA)	common/Popular days		Lief, chat 34	PTO-162: stays in Popular days now that a sporting event's tier lists nothing
 281	list	E04278	Super Bowl LXII (Atlanta)	common/Popular days		Lief, chat 34	PTO-162: as the row above
+282	tier	cat:sport		5		Lief, chat 37	PTO-162: every sport event defaults to All others (tier 5); supersedes row 277
+283	tier	E04277	Super Bowl LXI (Inglewood, CA)	3		Lief, chat 37	PTO-162: Important; no default card, can be promoted
+284	tier	E04278	Super Bowl LXII (Atlanta)	3		Lief, chat 37	PTO-162: as the row above

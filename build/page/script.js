@@ -83,7 +83,7 @@ const BANK_ICON = { ny: "star", mlk: "dove", pres: "column", mem: "wreath", jun:
                     ind: "flag", lab: "briefcase", ipd: "feather", vet: "medal", thx: "leaf", xmas: "tree" };
 const bankIconOf = id => BANK_ICON[String(BANK_BY_ID[id]?.of ?? "").replace(/\d+$/, "")] || null;
 const iconFor = e => e.bank ? bankIconOf(e.bank)
-  : e.top !== "common" && !(e.tier < 5) ? null : ICON_EXACT.get(e.n) || ICON_PREFIX.find(r => e.n.startsWith(r.text))?.icon || null;
+  : e.top !== "common" && !((e.t0 ?? e.tier) < 5) ? null : ICON_EXACT.get(e.n) || ICON_PREFIX.find(r => e.n.startsWith(r.text))?.icon || null;
 const svgIcon = id => `<svg class="i" aria-hidden="true"><use href="#i-${id}"/></svg>`;
 // Links in Day details (links.tsv: key = holiday id, "*bank" = every Federal Reserve holiday)
 const LINKS = {}; for (const l of META.links) (LINKS[l.key] = LINKS[l.key] || []).push(l);
@@ -138,14 +138,14 @@ const placeLabel = (v, only) => {
 // PTO-139 (Lief, chat 36): PIN holds the subcategories the user set to Major events. Every event listed in one reads as
 // Major (tier 2) while the pin is on, and as its own tier again when it is off. Nothing changes list: the pin moves no event
 // into or out of a category. Kept with the plan (snapshot().major).
-const PIN = new Set(), T_MAJOR = 2, T_NAMES = 3;   // T_NAMES: tiers 1 to 3 (Official / Employer, Major, Important) name a break
+const PIN = new Set(), T_MAJOR = 2, T_NAMES = 2;   // T_NAMES: tiers 1 and 2 (Official, Major) name a break and anchor a PTO Maxxer card (PTO-172, chat 37)
 class Ent { get tier() { return PIN.size && this.ps.some(p => PIN.has(p)) ? Math.min(this.t0, T_MAJOR) : this.t0; } get path() { for (const p of this.ps) if (SEL.has(p)) return p; return this.home; } get top() { return topOf(this.path); } }
 for (const [i, ei, dpl, sub, soft] of DT) { const v = EVT[ei], home = PATHS[v[2]];
   const ps = [home, ...(v[8] || []).map(k => PATHS[k])].map((p, k) => [TOP_RANK[topOf(p)], k, p]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);
   const pl = dpl ? placeLabel(v, dpl) : v[6] === 2 ? placeLabel(v) : "";
   at(i).push(Object.assign(new Ent(), { id: v[0], n: sub ? v[1] + " (substitute day)" : v[1], home, ps, t0: v[3], src: SRC[v[4]], al: v[5] ? v[5].split("|") : null,
     pl, plS: pl ? "" : placeLabel(v, soft || null), solemn: !!v[9] })); }
-for (const h of BANK) at(h.i).unshift({ n: bankLabel(h), path: "bank", top: "bank", p: 1, tier: 1, src: { tag: "" }, bank: h.id, al: h.al ? h.al.split("|") : null, solemn: !!h.sol });
+for (const h of BANK) at(h.i).unshift({ n: bankLabel(h), path: "bank", top: "bank", p: 1, get tier() { const of = BANK_BY_ID[this.bank].of; return BANK.some(x => x.of === of && S.bank[x.id]) ? 1 : 3; }, src: { tag: "" }, bank: h.id, al: h.al ? h.al.split("|") : null, solemn: !!h.sol });
 at(META.leadIn.i).push({ n: META.leadIn.name, path: "common/Popular days", top: "common", p: 1, tier: 2, src: SRC[0] });
 // Counts are of distinct entries: an event in two of the lists counts once. Show on calendar shows a range, not the number
 // (count_buckets in settings.tsv; Lief, chat 34); Days in your selection shows the exact count.
@@ -650,7 +650,7 @@ function renderTree() {
     // selection; Employer Holidays, the day-off shading and PTO Maxxer do not read it. Not saved with a plan, like the lists below.
     const r = document.createElement("div"); r.className = "node l0"; r.style.setProperty("--c", `var(${TOPC.bank})`);
     let n = 0; for (const day of BYDAY) for (const e of day) if (e.bank && bankShown(e.bank)) n++;
-    r.innerHTML = `<span class="exp-sp"></span><input type="checkbox" id="cat-us-hol" title="Every federal holiday. Days off are set in Employer Holidays, on the Inputs tab"><label class="nm" for="cat-us-hol">${US_HOL}</label><span class="cnt">${countRange(n)}</span>`;
+    r.innerHTML = `<span class="exp-sp"></span><input type="checkbox" id="cat-us-hol" title="Federal holidays. Those in your Employer Holidays set are Official days off; the others are shown as Important"><label class="nm" for="cat-us-hol">${US_HOL}</label><span class="cnt">${countRange(n)}</span>`;
     const cb = r.querySelector("input"); cb.checked = US_ON;
     cb.addEventListener("change", () => { US_ON = cb.checked; renderTree(); filtersChanged(); });
     el.appendChild(r); }
@@ -1030,6 +1030,16 @@ function computeSugs() {
       anchors.push({ gkey, label: `${p.name} · ${short(i)} (day off)`, block: [lo, hi], keep: null }); }
   // group labels above join the name and the date with a middot: \u00b7
   }
+  // PTO-172 (Lief, chat 37): a Major event shown on the calendar anchors a card as a reminder does: on a regular day off
+  // by its block (unless a holiday already anchors that block), on a workday only once that day is PTO.
+  { const blocks = new Map();
+    for (let i = MINI; i <= MAXI; i++) for (const e of at(i)) {
+      if (e.bank || e.pers || !(e.tier <= T_MAJOR) || !visible(e) || !inRange(i) || isPast(i) || MANDLONG.has(i)) continue;
+      const nm = impName(e.n);
+      if (isWork(i)) { if (PTO.has(i)) anchors.push({ gkey: "e:" + i, label: `${nm} \u00b7 ${short(i)}`, block: null, keep: i }); continue; }
+      const [lo, hi] = runAround(i, regOff); if (seenBlock.has(lo)) continue;
+      const b = blocks.get(lo) || { lo, hi, names: [] }; if (!b.names.includes(nm)) b.names.push(nm); blocks.set(lo, b); }
+    for (const b of blocks.values()) anchors.push({ gkey: "e:b" + b.lo, label: b.names.join(" + "), block: [b.lo, b.hi], keep: null }); }
   for (const A of anchors) { const lad = ladderFor(A); if (lad.rest) groups.set(A.gkey, { key: A.gkey, label: A.label, lad }); }
   SUGS = [...groups.values()].sort((x, y) => x.lad.core.lo - y.lad.core.lo);
 }
@@ -1359,17 +1369,20 @@ let curBreak = null;                                        // the break to outl
 const occName = n => META.short[n] || n;                   // short_names.tsv (was DROP_TAIL in this file until PTO-155)
 const holShort = n => /Martin Luther King/.test(n) ? "MLK" : occName(n.replace(/^Birthday of /, ""));
 // PTO-139 (Lief, chat 36), replacing PTO-067's Important set: a break is named for the days it holds that are on the calendar and
-// are tier 1 to 3 (Official / Employer, Major, Important), in date order, each once; within a day by tier. An Employer Holiday that
+// are tier 1 or 2 (Official, Major; chat 37), in date order, each once; within a day by tier. An Employer Holiday that
 // is a day off always counts; a federal holiday that is only labeled counts while the US Holidays row shows it. An event names a
 // break only while it is shown on the calendar (the chat 29 anomaly).
 const impName = n => occName(n.replace(/\s*\(.*\)\s*$/, "").replace(/\s+begins$/, ""));   // "Hanukkah begins (first candle at sundown 12/24)" -> "Hanukkah"
 function anchorsOf(x) {
-  const out = [], add = n => { if (!out.includes(n)) out.push(n); };
+  const got = [];
   for (let k = x.a; k <= x.b; k++) {
-    const h = bankAt(k); if (h) add(holShort(BANK_BY_ID[h.of].name));
-    for (const e of at(k).filter(e => !e.pers && e.tier <= T_NAMES && visible(e)).sort((a, b) => a.tier - b.tier))
-      add(e.bank ? holShort(BANK_BY_ID[BANK_BY_ID[e.bank].of].name) : impName(e.n));
+    const h = bankAt(k); if (h) got.push([1, holShort(BANK_BY_ID[h.of].name)]);
+    for (const e of at(k)) if (!e.pers && e.tier <= T_NAMES && visible(e))
+      got.push([e.tier, e.bank ? holShort(BANK_BY_ID[BANK_BY_ID[e.bank].of].name) : impName(e.n)]);
   }
+  // chat 37: only the highest tier present names the break
+  const top = Math.min(...got.map(g => g[0])), out = [];
+  for (const [t, n] of got) if (t === top && !out.includes(n)) out.push(n);
   return out;
 }
 // PTO-062: a personal reminder on one of the break's own PTO days names the break, ahead of any observance.
@@ -1378,7 +1391,9 @@ function persNameIn(x) {
   return null;
 }
 // "weekend" and "week" are both retired: days off vary by schedule, so every span is a break.
-const obsTitle = x => { const a = anchorsOf(x); return `${a.length ? a.join(" + ") : MNAMES[dateOf(x.a).getMonth()]} Break`; };
+// One or two names are shown; three or more give way to the month, or both months when the break crosses one (Lief, chat 37).
+const monthSpan = x => { const a = MNAMES[dateOf(x.a).getMonth()], b = MNAMES[dateOf(x.b).getMonth()]; return a === b ? a : `${a}-${b}`; };
+const obsTitle = x => { const a = anchorsOf(x); return `${!a.length ? MNAMES[dateOf(x.a).getMonth()] : a.length > 2 ? monthSpan(x) : a.join(" + ")} Break`; };
 // A break only takes its name from a personal reminder at the moment it first appears.
 const newTitle = x => { const pn = persNameIn(x); return pn ? { name: pn, pers: true } : { name: obsTitle(x), pers: false }; };
 function syncTitles(bl) {
