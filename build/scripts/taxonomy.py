@@ -91,7 +91,12 @@ meta = {
 for b in meta['bank']:
     b['of'] = next((r['observed_of'] for r in BANK if r['id'] == b['id']), '') or b['id']
 dump = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
-js = ('const PATHS=' + json.dumps(paths, ensure_ascii=False) + ';\nconst PLACES=' + dump(places) + ';\nconst EVT=' + dump(evt)
+# Lief, chat 35 (11/22): every section and subsection title reads 'and', not '&'. The source tables keep '&' in their paths
+# (rules, curation, settings, the registry); the titles are respelled here, once, as the page data is written.
+ttl = lambda s: s.replace(' & ', ' and ')
+for c in meta['cats']: c['name'] = ttl(c['name'])
+meta['placeLists'] = [ttl(p) for p in meta['placeLists']]; meta['important']['leaves'] = [ttl(p) for p in meta['important']['leaves']]
+js = ('const PATHS=' + json.dumps([ttl(p) for p in paths], ensure_ascii=False) + ';\nconst PLACES=' + dump(places) + ';\nconst EVT=' + dump(evt)
       + ';\nconst DT=' + dump(dt) + ';\nconst META=' + json.dumps(meta, ensure_ascii=False) + ';')
 open('data2.js', 'w').write(js)
 print(len(js), len(evt), len(dt))
