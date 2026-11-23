@@ -3,14 +3,14 @@
 The one state file, maintained by Claude at the close of each session. Procedure is in `README.md`;
 style is in `docs/working-agreement.md`. Rows, statuses and the current version are not restated here:
 run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/23/2026 (chat 37: v0.7.r live).
+Last updated: 11/23/2026 (chat 37: v0.7.s live).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.7.r**, version id `1795462985-113b`, sha256 `ed648c3a...ab9900a39430` (checked against
-  `list_files` after the publish, chat 37). The next publish label is **v0.7.s**; past .z a label takes a suffix (v0.6.z.1).
+- Live version: **v0.7.s**, version id `1795463468-2501`, sha256 `532d5c58...63abb8f6cb24` (checked against
+  `list_files` after the publish, chat 37). The next publish label is **v0.7.t**; past .z a label takes a suffix (v0.6.z.1).
   Labels carry the backlog version being worked (Lief, chat 28).
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
@@ -74,8 +74,8 @@ Employer Holidays set is Major, caveat line in Sources and Notes. His review is 
    c. PTO-175: sequenced after a. and b.; Claude's proposed homes and default states are in the chat 37 reply.
    d. One naming rule for cards and breaks (top two by tier, then date).
    e. PTO-176: comment given; nothing built.
-   f. A Sonnet agent was estimating 2028 and not-announced sports dates (`/home/claude/sports_r2/projected.tsv`, that session only);
-      rerun it if `sports.tsv` holds no such rows.
+   f. Sports (PTO-162), v0.7.s: 83 projected and found dates ingested; 257 sport entries, 87 projected. For his eye: the
+      Preakness rows fall on Sundays and the 2028 Belmont is a week before the pattern date; African Games left out (sources conflict).
    g. PTO-173 and PTO-157 held on his word.
 
 1. **Chat 36 (11/22/2026), v0.7.l.** PTO-166 closed unrun; tiers 0 to 3 approved as recorded; PTO-164, PTO-165 and PTO-163 Done;
