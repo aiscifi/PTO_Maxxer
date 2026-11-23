@@ -19,6 +19,7 @@ PTO-169	UX	0.7		Done	backlog	Days in your selection opens with only the 2027 pil
 PTO-170	Maintenance	0.7		Done	backlog	Move EXTRA_DEF and PKGS from page code to source tables	Low	Low		Split from PTO-139 by Lief, chat 36
 PTO-172	Calendar	0.7		Done	backlog	Renumber tiers 0 to 4 as 1 to 5 and give each its title	Medium	Low		Lief, chat 36. Titles: Official / Employer, Major, Important, Common, All others
 PTO-173	Calendar	0.7		Open	backlog	Iconography for each subcategory, enabling promotion from Tier 4 to Tier 3	Medium	Medium		Lief, chat 36 close
+PTO-174	Calendar	0.7		Open	backlog	Assign a tier to a single event from Days in your selection	Medium	Medium		Lief, chat 37; a fan builds a break from one event
 PTO-113	UX	0.8	1	Open	backlog	Scenario tabs polish: keep Copy to and Reset? Button format and position; rename affordance	Medium	Low-Med		Lief, v0.3.m review. Three open questions.
 PTO-144	UX	0.8	2	In progress	backlog	Header display and PTO Requests need 2027 / 2028 values	Medium	Medium		Lief, chat 29. UX to be determined
 PTO-084	UX	0.8	3	Open	backlog	Revisit the calendar toolbar as a whole	Medium	Medium	NEW36	Added by Lief, chat 15: "It is good enough, but create a 0.8 action to revisit the toolbar UX." Filed at 0.8 because that is where the header work already sits (PTO-020, time-period selector) and w...
