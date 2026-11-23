@@ -176,3 +176,86 @@ date	name	sport	status	source
 2028-01-01	Rose Bowl Game	Football	reported	pasadenanow.com (local news; chat 37 agent)
 2028-05-29	Isle of Man TT begins	Motorsport	reported	crash.net (provisional dates; chat 37 agent)
 2028-06-10	Isle of Man TT ends	Motorsport	reported	crash.net (provisional dates; chat 37 agent)
+2027-01-22	X Games Aspen (projected; date TBD)	Winter sports	projected	Pattern: last full weekend of January, Fri-Sun; start date
+2027-02-09	NFL Pro Bowl Games (projected; date TBD)	Football	projected	Pattern: Tuesday of Super Bowl week (Super Bowl LXI Feb 14); weak
+2027-04-10	NCAA Men's Frozen Four championship game (projected; date TBD)	Hockey	projected	Pattern: second Saturday of April
+2027-04-30	Kentucky Oaks (projected; date TBD)	Horse racing	projected	Pattern: Friday before Kentucky Derby
+2027-05-29	MLS Cup (projected; date TBD)	Soccer	projected	Pattern: Saturday ending Feb-May 2027 sprint season; weak
+2027-05-29	UEFA Women's Champions League final (projected; date TBD)	Soccer	projected	Pattern: UEFA window May 28-30; Saturday (https://en.wikipedia.org/wiki/2027_UEFA_Women%27s_Champions_League_final)
+2027-07-16	X Games summer (projected; date TBD)	Running & other	projected	Pattern: mid-July Fri-Sun weekend; start date; weak
+2027-07-18	America's Cup Match ends (Naples)	Sailing	reported	https://www.sailingscuttlebutt.com/2026/01/21/dates-confirmed-for-38th-americas-cup/
+2027-07-28	MLS All-Star Game (projected; date TBD)	Soccer	projected	Pattern: last Wednesday of July; schedule not announced; weak
+2027-08-28	Travers Stakes (projected; date TBD)	Horse racing	projected	Pattern: last Saturday of August
+2027-09-09	NFL Kickoff Game (projected; date TBD)	Football	projected	Pattern: Thursday after Labor Day
+2027-09-10	FIVB Men's Volleyball World Championship (Poland) begin	Volleyball	reported	https://en.wikipedia.org/wiki/2027_FIVB_Men%27s_Volleyball_World_Championship
+2027-09-26	FIVB Men's Volleyball World Championship (Poland) end	Volleyball	reported	https://en.wikipedia.org/wiki/2027_FIVB_Men%27s_Volleyball_World_Championship
+2027-09-29	World Artistic Gymnastics Championships (Chengdu) begin	Gymnastics	reported	https://allsportdb.com/Events/2027-World-Artistic-Gymnastics-Championships-16129
+2027-10-08	World Artistic Gymnastics Championships (Chengdu) end	Gymnastics	reported	https://allsportdb.com/Events/2027-World-Artistic-Gymnastics-Championships-16129
+2027-11-02	Melbourne Cup (projected; date TBD)	Horse racing	projected	Pattern: first Tuesday in November
+2027-11-06	WTA Finals final day (projected; date TBD)	Tennis	projected	Pattern: Saturday ~Nov 1-8 (2025 Nov 8); weak
+2027-11-21	ATP Finals final day (projected; date TBD)	Tennis	projected	Pattern: third Sunday of November (Turin through 2027); weak
+2027-11-28	Davis Cup Finals final day (projected; date TBD)	Tennis	projected	Pattern: Sunday after ATP Finals; weak
+2028-01-03	PDC World Darts Championship final (projected; date TBD)	Snooker & darts	projected	Pattern: final held Jan 1-3 (Jan 3 in 2024-2027)
+2028-01-08	Dakar Rally begins (projected; date TBD)	Motorsport	projected	Pattern: second Saturday of January (as 2027)
+2028-01-22	Dakar Rally ends (projected; date TBD)	Motorsport	projected	Pattern: two weeks after start (Saturday)
+2028-01-30	Australian Open final day (projected; date TBD)	Tennis	projected	Pattern: final Sunday of January; Jan 30
+2028-02-04	Six Nations begins (projected; date TBD)	Rugby	projected	Pattern: first Friday of February
+2028-02-05	NHL All-Star Game (projected; date TBD)	Hockey	projected	Pattern: first Saturday of February
+2028-02-19	NHL Stadium Series (projected; date TBD)	Hockey	projected	Pattern: third Saturday of February (as 2027)
+2028-02-20	Daytona 500 (projected; date TBD)	Motorsport	projected	Pattern: third Sunday of February
+2028-02-20	NBA All-Star Game (projected; date TBD)	Basketball	projected	Pattern: third Sunday of February; Miami host, date not announced
+2028-03-04	Iditarod begins (projected; date TBD)	Winter sports	projected	Pattern: first Saturday in March
+2028-03-05	MotoGP season opener (projected; date TBD)	Motorsport	projected	Pattern: first Sunday of March (as 2026-27)
+2028-03-05	Tokyo Marathon (projected; date TBD)	Running & other	projected	Pattern: first Sunday in March
+2028-03-11	Six Nations ends (projected; date TBD)	Rugby	projected	Pattern: five rounds over six weekends, start + 36 days
+2028-03-22	World Figure Skating Championships begin (projected; date TBD)	Winter sports	projected	Pattern: Beijing 28 dates not fixed; late-March Wed-Sun pattern
+2028-03-23	MLB Opening Day (projected; date TBD)	Baseball	projected	Pattern: Thursday of last full week of March
+2028-03-26	World Figure Skating Championships end (projected; date TBD)	Winter sports	projected	Pattern: Beijing 28 dates not fixed; late-March Wed-Sun pattern
+2028-04-08	Grand National (projected; date TBD)	Horse racing	projected	Pattern: Saturday in early April when Easter is Apr 16 (cf. 2022)
+2028-04-08	Women's Six Nations begins (projected; date TBD)	Rugby	projected	Pattern: second Saturday of April (as 2026-27)
+2028-04-27	NFL Draft begins (projected; date TBD)	Football	projected	Pattern: last Thursday of April
+2028-05-05	Kentucky Oaks (projected; date TBD)	Horse racing	projected	Pattern: Friday before Kentucky Derby
+2028-05-06	Giro d'Italia begins (projected; date TBD)	Cycling	projected	Pattern: Saturday near May 8 (as 2026-27)
+2028-05-07	Miami Grand Prix (projected; date TBD)	Motorsport	projected	Pattern: first Sunday of May; F1 2028 calendar not out; weak
+2028-05-12	IIHF Men's World Championship begins (France)	Winter sports	confirmed	https://www.iihf.com/en/news/61381/worlds_2028_let_s_meet_in_paris_and_lyon_(1)
+2028-05-13	Women's Six Nations ends (projected; date TBD)	Rugby	projected	Pattern: five weekends after start
+2028-05-20	FA Cup Final (projected; date TBD)	Soccer	projected	Pattern: Saturday a week before UCL final, after Premier League ends
+2028-05-21	Cape Town Marathon (projected; date TBD)	Running & other	projected	Pattern: same Sunday as 2027 (364 days later)
+2028-05-24	UEFA Europa League final (projected; date TBD)	Soccer	projected	Pattern: Wednesday three days before UCL final
+2028-05-27	UEFA Champions League final	Soccer	reported	https://en.wikipedia.org/wiki/2028_UEFA_Champions_League_final
+2028-05-28	Coca-Cola 600 (projected; date TBD)	Motorsport	projected	Pattern: Sunday of Memorial Day weekend
+2028-05-28	Giro d'Italia ends (projected; date TBD)	Cycling	projected	Pattern: three weeks after start (Sunday)
+2028-05-28	IIHF Men's World Championship final day (France)	Winter sports	confirmed	https://www.iihf.com/en/news/61381/worlds_2028_let_s_meet_in_paris_and_lyon_(1)
+2028-05-28	Indianapolis 500 (projected; date TBD)	Motorsport	projected	Pattern: Sunday of Memorial Day weekend
+2028-06-01	NCAA Women's College World Series begins (projected; date TBD)	Baseball	projected	Pattern: first Thursday of June
+2028-06-04	Monaco Grand Prix (projected; date TBD)	Motorsport	projected	Pattern: first Sunday of June (as 2026-27); F1 2028 calendar not yet out
+2028-06-10	24 Hours of Le Mans begins (projected; date TBD)	Motorsport	projected	Pattern: second weekend of June, Saturday start
+2028-06-11	French Open final day (projected; date TBD)	Tennis	projected	Pattern: Sunday five weeks before Wimbledon final
+2028-06-11	Comrades Marathon (projected; date TBD)	Running & other	projected	Pattern: second Sunday in June
+2028-06-16	NCAA Men's College World Series begins (projected; date TBD)	Baseball	projected	Pattern: third Friday of June
+2028-06-20	Royal Ascot begins (projected; date TBD)	Horse racing	projected	Pattern: Tuesday falling Jun 14-20
+2028-06-24	Royal Ascot ends (projected; date TBD)	Horse racing	projected	Pattern: Saturday after Tuesday start
+2028-06-25	Women's PGA Championship final round (projected; date TBD)	Golf	projected	Pattern: last full-week Sunday in June
+2028-07-11	MLB All-Star Game (projected; date TBD)	Baseball	projected	Pattern: reported plan to move earlier for LA28 (https://dodgerblue.com/potential-mlb-all-star-game-changes-accommodate-summer-olympics-los-angeles/2026/07/27/)
+2028-07-16	Wimbledon final day (projected; date TBD)	Tennis	projected	Pattern: Wimbledon Jul 3-16; Olympic tennis starts 3 days later (https://tennisnow.com/2028-olympic-tennis-begins-three-days-after-wimbledon-mens-final-everything-you-need-to-know-about-the-schedule/)
+2028-08-06	AIG Women's Open final round (projected; date TBD)	Golf	projected	Pattern: first Sunday of August; Olympics end Jul 30
+2028-08-16	Little League World Series begins (projected; date TBD)	Baseball	projected	Pattern: Wednesday mid-August (third Wednesday)
+2028-08-26	Travers Stakes (projected; date TBD)	Horse racing	projected	Pattern: last Saturday of August
+2028-08-27	Sydney Marathon (projected; date TBD)	Running & other	projected	Pattern: last Sunday of August
+2028-09-02	Vuelta a España begins (projected; date TBD)	Cycling	projected	Pattern: Saturday near Sep 4 (as 2027)
+2028-09-07	NFL Kickoff Game (projected; date TBD)	Football	projected	Pattern: Thursday after Labor Day (Sep 4)
+2028-09-10	U.S. Open final day (projected; date TBD)	Tennis	projected	Pattern: Sunday ending two-week event starting Monday before Labor Day week
+2028-09-24	Berlin Marathon (projected; date TBD)	Running & other	projected	Pattern: last Sunday of September
+2028-09-24	Laver Cup final day (projected; date TBD)	Tennis	projected	Pattern: last Sunday in September
+2028-09-24	Vuelta a España ends (projected; date TBD)	Cycling	projected	Pattern: three weeks after start (Sunday)
+2028-10-08	Bathurst 1000 (projected; date TBD)	Motorsport	projected	Pattern: second Sunday of October
+2028-10-14	Ironman World Championship (projected; date TBD)	Running & other	projected	Pattern: second Saturday of October (Kona)
+2028-10-22	United States Grand Prix (projected; date TBD)	Motorsport	projected	Pattern: Sunday around Oct 20-25 (Austin); weak
+2028-11-04	Breeders' Cup final day (projected; date TBD)	Horse racing	projected	Pattern: first Saturday of November; weak
+2028-11-07	Melbourne Cup (projected; date TBD)	Horse racing	projected	Pattern: first Tuesday in November
+2028-11-12	NASCAR Cup Series Championship (projected; date TBD)	Motorsport	projected	Pattern: second Sunday of November, after Election Day week; weak
+2028-11-18	Las Vegas Grand Prix (projected; date TBD)	Motorsport	projected	Pattern: Saturday of third weekend in November (364 days after 2027)
+2028-11-18	NWSL Championship (projected; date TBD)	Soccer	projected	Pattern: 364 days after 2027 date
+2028-11-19	ATP Finals final day (projected; date TBD)	Tennis	projected	Pattern: third Sunday of November; host after 2027 not known
+2028-11-25	Copa Libertadores final (projected; date TBD)	Soccer	projected	Pattern: 364 days after 2027 date, last Saturday in Nov
+2028-12-09	Army-Navy Game (projected; date TBD)	Football	projected	Pattern: second Saturday of December (2020-26 pattern)

@@ -4985,3 +4985,82 @@ E04980	sport||Formula 1 season opener (Bahrain Grand Prix)	Formula 1 season open
 E04981	sport||Miami Grand Prix	Miami Grand Prix	sport/Motorsport	sport	general	5	sports		yes
 E04982	sport||United States Grand Prix (Austin)	United States Grand Prix (Austin)	sport/Motorsport	sport	general	5	sports		yes
 E04983	sport||World Snooker Championship final (Sheffield)	World Snooker Championship final (Sheffield)	sport/Snooker & darts	sport	general	5	sports		yes
+E04984	sport||24 Hours of Le Mans begins (projected; date TBD)	24 Hours of Le Mans begins (projected; date TBD)	sport/Motorsport	sport	general	5	sports		yes
+E04985	sport||AIG Women's Open final round (projected; date TBD)	AIG Women's Open final round (projected; date TBD)	sport/Golf	sport	general	5	sports		yes
+E04986	sport||ATP Finals final day (projected; date TBD)	ATP Finals final day (projected; date TBD)	sport/Tennis	sport	general	5	sports		yes
+E04987	sport||America's Cup Match ends (Naples)	America's Cup Match ends (Naples)	sport/Sailing	sport	general	5	sports		yes
+E04988	sport||Army-Navy Game (projected; date TBD)	Army-Navy Game (projected; date TBD)	sport/Football	sport	general	5	sports		yes
+E04989	sport||Australian Open final day (projected; date TBD)	Australian Open final day (projected; date TBD)	sport/Tennis	sport	general	5	sports		yes
+E04990	sport||Bathurst 1000 (projected; date TBD)	Bathurst 1000 (projected; date TBD)	sport/Motorsport	sport	general	5	sports		yes
+E04991	sport||Belmont Stakes (projected; date TBD)	Belmont Stakes (projected; date TBD)	sport/Horse racing	sport	general	5	sports		no
+E04992	sport||Berlin Marathon (projected; date TBD)	Berlin Marathon (projected; date TBD)	sport/Running & other	sport	general	5	sports		yes
+E04993	sport||Breeders' Cup final day (projected; date TBD)	Breeders' Cup final day (projected; date TBD)	sport/Horse racing	sport	general	5	sports		yes
+E04994	sport||Cape Town Marathon (projected; date TBD)	Cape Town Marathon (projected; date TBD)	sport/Running & other	sport	general	5	sports		yes
+E04995	sport||Coca-Cola 600 (projected; date TBD)	Coca-Cola 600 (projected; date TBD)	sport/Motorsport	sport	general	5	sports		yes
+E04996	sport||Comrades Marathon (projected; date TBD)	Comrades Marathon (projected; date TBD)	sport/Running & other	sport	general	5	sports		yes
+E04997	sport||Copa Libertadores final (projected; date TBD)	Copa Libertadores final (projected; date TBD)	sport/Soccer	sport	general	5	sports		yes
+E04998	sport||Dakar Rally begins (projected; date TBD)	Dakar Rally begins (projected; date TBD)	sport/Motorsport	sport	general	5	sports		yes
+E04999	sport||Dakar Rally ends (projected; date TBD)	Dakar Rally ends (projected; date TBD)	sport/Motorsport	sport	general	5	sports		yes
+E05000	sport||Davis Cup Finals final day (projected; date TBD)	Davis Cup Finals final day (projected; date TBD)	sport/Tennis	sport	general	5	sports		yes
+E05001	sport||Daytona 500 (projected; date TBD)	Daytona 500 (projected; date TBD)	sport/Motorsport	sport	general	5	sports		yes
+E05002	sport||FA Cup Final (projected; date TBD)	FA Cup Final (projected; date TBD)	sport/Soccer	sport	general	5	sports		yes
+E05003	sport||FIVB Men's Volleyball World Championship (Poland) begin	FIVB Men's Volleyball World Championship (Poland) begin	sport/Volleyball	sport	general	5	sports		yes
+E05004	sport||FIVB Men's Volleyball World Championship (Poland) end	FIVB Men's Volleyball World Championship (Poland) end	sport/Volleyball	sport	general	5	sports		yes
+E05005	sport||French Open final day (projected; date TBD)	French Open final day (projected; date TBD)	sport/Tennis	sport	general	5	sports		yes
+E05006	sport||Giro d'Italia begins (projected; date TBD)	Giro d'Italia begins (projected; date TBD)	sport/Cycling	sport	general	5	sports		yes
+E05007	sport||Giro d'Italia ends (projected; date TBD)	Giro d'Italia ends (projected; date TBD)	sport/Cycling	sport	general	5	sports		yes
+E05008	sport||Grand National (projected; date TBD)	Grand National (projected; date TBD)	sport/Horse racing	sport	general	5	sports		yes
+E05009	sport||IIHF Men's World Championship begins (France)	IIHF Men's World Championship begins (France)	sport/Winter sports	sport	general	5	sports		yes
+E05010	sport||IIHF Men's World Championship final day (France)	IIHF Men's World Championship final day (France)	sport/Winter sports	sport	general	5	sports		yes
+E05011	sport||Iditarod begins (projected; date TBD)	Iditarod begins (projected; date TBD)	sport/Winter sports	sport	general	5	sports		yes
+E05012	sport||Indianapolis 500 (projected; date TBD)	Indianapolis 500 (projected; date TBD)	sport/Motorsport	sport	general	5	sports		yes
+E05013	sport||Kentucky Derby (projected; date TBD)	Kentucky Derby (projected; date TBD)	sport/Horse racing	sport	general	5	sports		no
+E05014	sport||Kentucky Oaks (projected; date TBD)	Kentucky Oaks (projected; date TBD)	sport/Horse racing	sport	general	5	sports		yes
+E05015	sport||Las Vegas Grand Prix (projected; date TBD)	Las Vegas Grand Prix (projected; date TBD)	sport/Motorsport	sport	general	5	sports		yes
+E05016	sport||Laver Cup final day (projected; date TBD)	Laver Cup final day (projected; date TBD)	sport/Tennis	sport	general	5	sports		yes
+E05017	sport||Little League World Series begins (projected; date TBD)	Little League World Series begins (projected; date TBD)	sport/Baseball	sport	general	5	sports		yes
+E05018	sport||MLB All-Star Game (projected; date TBD)	MLB All-Star Game (projected; date TBD)	sport/Baseball	sport	general	5	sports		yes
+E05019	sport||MLB Opening Day (projected; date TBD)	MLB Opening Day (projected; date TBD)	sport/Baseball	sport	general	5	sports		yes
+E05020	sport||MLS All-Star Game (projected; date TBD)	MLS All-Star Game (projected; date TBD)	sport/Soccer	sport	general	5	sports		yes
+E05021	sport||Melbourne Cup (projected; date TBD)	Melbourne Cup (projected; date TBD)	sport/Horse racing	sport	general	5	sports		yes
+E05022	sport||Miami Grand Prix (projected; date TBD)	Miami Grand Prix (projected; date TBD)	sport/Motorsport	sport	general	5	sports		yes
+E05023	sport||Monaco Grand Prix (projected; date TBD)	Monaco Grand Prix (projected; date TBD)	sport/Motorsport	sport	general	5	sports		yes
+E05024	sport||MotoGP season opener (projected; date TBD)	MotoGP season opener (projected; date TBD)	sport/Motorsport	sport	general	5	sports		yes
+E05025	sport||NASCAR Cup Series Championship (projected; date TBD)	NASCAR Cup Series Championship (projected; date TBD)	sport/Motorsport	sport	general	5	sports		yes
+E05026	sport||NBA All-Star Game (projected; date TBD)	NBA All-Star Game (projected; date TBD)	sport/Basketball	sport	general	5	sports		yes
+E05027	sport||NCAA Men's College World Series begins (projected; date TBD)	NCAA Men's College World Series begins (projected; date TBD)	sport/Baseball	sport	general	5	sports		yes
+E05028	sport||NCAA Men's Frozen Four championship game (projected; date TBD)	NCAA Men's Frozen Four championship game (projected; date TBD)	sport/Hockey	sport	general	5	sports		yes
+E05029	sport||NCAA Women's College World Series begins (projected; date TBD)	NCAA Women's College World Series begins (projected; date TBD)	sport/Baseball	sport	general	5	sports		yes
+E05030	sport||NFL Draft begins (projected; date TBD)	NFL Draft begins (projected; date TBD)	sport/Football	sport	general	5	sports		yes
+E05031	sport||NFL Kickoff Game (projected; date TBD)	NFL Kickoff Game (projected; date TBD)	sport/Football	sport	general	5	sports		yes
+E05032	sport||NFL Pro Bowl Games (projected; date TBD)	NFL Pro Bowl Games (projected; date TBD)	sport/Football	sport	general	5	sports		yes
+E05033	sport||NHL All-Star Game (projected; date TBD)	NHL All-Star Game (projected; date TBD)	sport/Hockey	sport	general	5	sports		yes
+E05034	sport||NHL Stadium Series (projected; date TBD)	NHL Stadium Series (projected; date TBD)	sport/Hockey	sport	general	5	sports		yes
+E05035	sport||NWSL Championship (projected; date TBD)	NWSL Championship (projected; date TBD)	sport/Soccer	sport	general	5	sports		yes
+E05036	sport||New York City Marathon (projected; date TBD)	New York City Marathon (projected; date TBD)	sport/Running & other	sport	general	5	sports		no
+E05037	sport||PDC World Darts Championship final (projected; date TBD)	PDC World Darts Championship final (projected; date TBD)	sport/Snooker & darts	sport	general	5	sports		yes
+E05038	sport||Preakness Stakes (projected; date TBD)	Preakness Stakes (projected; date TBD)	sport/Horse racing	sport	general	5	sports		no
+E05039	sport||Royal Ascot begins (projected; date TBD)	Royal Ascot begins (projected; date TBD)	sport/Horse racing	sport	general	5	sports		yes
+E05040	sport||Royal Ascot ends (projected; date TBD)	Royal Ascot ends (projected; date TBD)	sport/Horse racing	sport	general	5	sports		yes
+E05041	sport||Six Nations begins (projected; date TBD)	Six Nations begins (projected; date TBD)	sport/Rugby	sport	general	5	sports		yes
+E05042	sport||Six Nations ends (projected; date TBD)	Six Nations ends (projected; date TBD)	sport/Rugby	sport	general	5	sports		yes
+E05043	sport||Sydney Marathon (projected; date TBD)	Sydney Marathon (projected; date TBD)	sport/Running & other	sport	general	5	sports		yes
+E05044	sport||Tokyo Marathon (projected; date TBD)	Tokyo Marathon (projected; date TBD)	sport/Running & other	sport	general	5	sports		yes
+E05045	sport||Travers Stakes (projected; date TBD)	Travers Stakes (projected; date TBD)	sport/Horse racing	sport	general	5	sports		yes
+E05046	sport||U.S. Open final day (projected; date TBD)	U.S. Open final day (projected; date TBD)	sport/Tennis	sport	general	5	sports		yes
+E05047	sport||UEFA Europa League final (projected; date TBD)	UEFA Europa League final (projected; date TBD)	sport/Soccer	sport	general	5	sports		yes
+E05048	sport||UEFA Women's Champions League final (projected; date TBD)	UEFA Women's Champions League final (projected; date TBD)	sport/Soccer	sport	general	5	sports		yes
+E05049	sport||United States Grand Prix (projected; date TBD)	United States Grand Prix (projected; date TBD)	sport/Motorsport	sport	general	5	sports		yes
+E05050	sport||Vuelta a España begins (projected; date TBD)	Vuelta a España begins (projected; date TBD)	sport/Cycling	sport	general	5	sports		yes
+E05051	sport||Vuelta a España ends (projected; date TBD)	Vuelta a España ends (projected; date TBD)	sport/Cycling	sport	general	5	sports		yes
+E05052	sport||WTA Finals final day (projected; date TBD)	WTA Finals final day (projected; date TBD)	sport/Tennis	sport	general	5	sports		yes
+E05053	sport||Wimbledon final day (projected; date TBD)	Wimbledon final day (projected; date TBD)	sport/Tennis	sport	general	5	sports		yes
+E05054	sport||Women's PGA Championship final round (projected; date TBD)	Women's PGA Championship final round (projected; date TBD)	sport/Golf	sport	general	5	sports		yes
+E05055	sport||Women's Six Nations begins (projected; date TBD)	Women's Six Nations begins (projected; date TBD)	sport/Rugby	sport	general	5	sports		yes
+E05056	sport||Women's Six Nations ends (projected; date TBD)	Women's Six Nations ends (projected; date TBD)	sport/Rugby	sport	general	5	sports		yes
+E05057	sport||World Artistic Gymnastics Championships (Chengdu) begin	World Artistic Gymnastics Championships (Chengdu) begin	sport/Gymnastics	sport	general	5	sports		yes
+E05058	sport||World Artistic Gymnastics Championships (Chengdu) end	World Artistic Gymnastics Championships (Chengdu) end	sport/Gymnastics	sport	general	5	sports		yes
+E05059	sport||World Figure Skating Championships begin (projected; date TBD)	World Figure Skating Championships begin (projected; date TBD)	sport/Winter sports	sport	general	5	sports		yes
+E05060	sport||World Figure Skating Championships end (projected; date TBD)	World Figure Skating Championships end (projected; date TBD)	sport/Winter sports	sport	general	5	sports		yes
+E05061	sport||X Games Aspen (projected; date TBD)	X Games Aspen (projected; date TBD)	sport/Winter sports	sport	general	5	sports		yes
+E05062	sport||X Games summer (projected; date TBD)	X Games summer (projected; date TBD)	sport/Running & other	sport	general	5	sports		yes
