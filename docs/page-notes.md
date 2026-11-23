@@ -165,3 +165,11 @@ tier 4 in Seasons and Sky. Page checks used: pills at load, the ribbon in the Me
 
 **v0.7.m (chat 36, PTO-162).** Data only: 35 rows in `sports.tsv`, curation 270 to 272. No page code changed. Page check used: every
 `top === "sport"` entry listed with its date, list and tier; 105 rows at load, as before.
+
+**v0.7.n (chat 36, PTO-172, PTO-170, PTO-139, PTO-162).** Tiers are 1 to 5 (`META.tiers` has the names; row classes `t1` to `t5`).
+`META.extra` and `META.pkgs` replace the literals behind `EXTRA_DEF`, `PKGS`, `FED11`. `PIN` (Set of leaf paths, saved as
+`snapshot().major`) and the `Ent.tier` getter over the stored `t0`: a pinned list reads as `T_MAJOR`. `anchorsOf` names a break from
+shown entries at `tier <= T_NAMES`; `filtersChanged` calls `renderBlocks`. A leaf row in the tree is `.node.leaf` with `.lp` holding
+two buttons (On calendar carries the old checkbox id; `.mj` is the pin). Page checks used: all entries against v0.7.m (tier one
+higher, nothing else) before the data changed; BANK and every schedule map identical; titles with Popular days on, off, and
+Football pinned; 105 rows at load.

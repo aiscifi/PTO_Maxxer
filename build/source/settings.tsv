@@ -24,7 +24,7 @@ auto_band_week	6,11
 auto_band_ext	12,0
 # PTO-155 (chat 34): the event structure. home_country: its tag on an event makes the event national; national_tops: sections whose events are
 # read as national. place_lists: lists that show an event's states beside its name. tier_from_N: the source category whose events are read as tier N; tier_list_N: the list every event of tier N is also in
-# (PTO-172, Lief, chat 36: tiers are 1 to 5, named by tier_name_N; 1 is the federal and employer holidays, 5 the default). count_buckets: the upper bounds of the count ranges shown in Show on calendar.
+# (PTO-172, Lief, chat 36: tiers are 1 to 5, named by tier_name_N; 1 is the federal and employer holidays, 5 the default). tier_unlisted: top categories whose events are not put in their tier's list; one that belongs there has a curation list row (the Super Bowl). count_buckets: the upper bounds of the count ranges shown in Show on calendar.
 home_country	US
 home_country_name	United States
 national_tops	usobs
@@ -35,6 +35,7 @@ tier_list_4	common/Popular days
 tier_from_2	common/Popular days
 tier_from_3	common/More popular days
 tier_default	5
+tier_unlisted	sport
 tier_name_1	Official / Employer
 tier_name_2	Major
 tier_name_3	Important

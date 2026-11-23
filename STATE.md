@@ -3,15 +3,15 @@
 The one state file, maintained by Claude at the close of each session. Procedure is in `README.md`;
 style is in `docs/working-agreement.md`. Rows, statuses and the current version are not restated here:
 run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/22/2026 (chat 36: v0.7.l live; PTO-163 to PTO-166 and PTO-018 closed).
+Last updated: 11/22/2026 (chat 36: v0.7.n live).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.7.m**, version id `1795402752-5370`, sha256 `3015fd77...6d352d513ac9` (checked against
-  `list_files` after the publish, chat 36). The next publish label is **v0.7.n**; Lief, chat 32: past .z a label takes a suffix (v0.6.z.1) (labels carry the backlog version being worked). Labels carry the backlog
-  version being worked (Lief, chat 28); v0.4.y and v0.5.a are the same page.
+- Live version: **v0.7.n**, version id `1795406521-a3f4`, sha256 `98ffd439...756b5ad64276` (checked against
+  `list_files` after the publish, chat 36). The next publish label is **v0.7.o**; past .z a label takes a suffix (v0.6.z.1).
+  Labels carry the backlog version being worked (Lief, chat 28).
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
 - How to publish: `docs/publishing.md`.
@@ -64,11 +64,12 @@ icons right-justified at 14px in Days in your selection. v0.7.j approved; PTO-16
    full moons to Seasons and Sky at tier 4, Days in your selection opens on 2027 only (PTO-169). Awaiting his review of v0.7.l.
    Answered, not built: PTO-139 reduced to a tier pin by subcategory (his reading; Claude's comment in the chat), and an agent
    process for PTO-157 and PTO-162.
-2. **PTO-162 (v0.7.m, chat 36):** 26 sporting events added from two Haiku agents' searches, all untiered. Proposed tiers and the
-   Super Bowl merge are in `decisions/PTO-162.md`, awaiting Lief. **PTO-157 is held** until he has evaluated these results.
-   Also opened in chat 36: PTO-170 (EXTRA_DEF / PKGS to tables), PTO-171 (tier cue review, 0.8), PTO-172 (tiers renumbered 1 to 5,
-   titled Official / Employer, Major, Important, Common, All others). PTO-139's pin mockup is `mockups/pto-139-pin.png`;
-   Claude recommends variant B.
+2. **v0.7.n (chat 36).** Tiers are 1 to 5: Official / Employer, Major, Important, Common, All others (PTO-172, Done; every tier
+   number written before this line is one lower). EXTRA_DEF and PKGS are tables (PTO-170, Done). PTO-171 merged into PTO-006.
+   PTO-139: breaks are named by tier 1 to 3 of what is shown; subcategory rows have On calendar and Major events pills.
+   PTO-162: 91 sporting entries, all Common and kept out of Popular days by `tier_unlisted` (Super Bowl Major, listed by row).
+   **PTO-157 is held** on Lief's word. For his review: the two-line subcategory rows, the clock changes and long December
+   titles under the naming rule, the two projected sports rows, Super Bowl as one event.
 3. Owed later, by his word: a review of every event. PTO-090 now also carries calendar icons for the seven tier 2 religious
    and cultural days. PTO-168 (v0.9) is the scroll bar that cannot be grabbed.
 
@@ -112,7 +113,7 @@ Aggregators are finding aids and link targets, never the attesting source. Unatt
 chat 25): fetch only URLs returned by a search, linked from a fetched page, or pasted by Lief; if a
 fetch is denied, prompts or times out, record the entry as unread and carry on.
 
-**Waiting on Lief:** review of v0.7.l and v0.7.m; the sports tiers (PTO-162); the pin variant (PTO-139); go-ahead for PTO-157, PTO-170, PTO-172.
+**Waiting on Lief:** review of v0.7.n (items above); go-ahead for PTO-157.
 
 ## The page
 

@@ -145,3 +145,5 @@ v0.6.v (PTO-022, PTO-021): Auto-plan sits under the PTO Maxxer year pills (`#aut
 
 v0.6.x (PTO-022, PTO-021, PTO-153): the Timing pills are gone from `#auto`; the entry is labelled Days to Use/Year. The step card (row 30) has a further state: taken with no bar lit, when a break on the calendar covers the card's days off but is not one of its steps; the centre shows that break and gives it back, a bar swaps it for that step. The masthead's Available and Selected include pre-approved days.
 
+
+v0.7.n (PTO-139): a subcategory row in the Show on calendar tree has no checkbox. Its name and count range sit on one line and two choice pills (row 12, the selected look) on a second: On calendar, and Major events (the pin). Parent rows keep the checkbox row (row 17).

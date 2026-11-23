@@ -280,3 +280,12 @@ n	action	event	name	to	value	decided	note
 270	undate	E04270	Preakness Stakes	2027-05-15		Lief, chat 36	PTO-162: the 2027 race moved to Sunday 05/23 (Maryland Jockey Club, 08/05/2026; CBS Sports); 05/15 was the old pattern
 271	undate	E04270	Preakness Stakes	2028-05-20		Lief, chat 36	PTO-162: from 2028 the race is the Sunday of Memorial Day weekend (NBC, 08/2026)
 272	date	E04270	Preakness Stakes	2028-05-28		Lief, chat 36	PTO-162: Sunday of Memorial Day weekend 2028
+273	drop	E04260	NCAA Men's Final Four semifinals (Detroit)			Lief, chat 36	PTO-162: remove semi-finals from the list
+274	drop	E04261	NCAA Men's Final Four semifinals (Las Vegas)			Lief, chat 36	PTO-162: remove semi-finals from the list
+275	drop	E04264	NCAA Women's Final Four semifinals (Columbus)			Lief, chat 36	PTO-162: remove semi-finals from the list
+276	drop	E04265	NCAA Women's Final Four semifinals (Indianapolis)			Lief, chat 36	PTO-162: remove semi-finals from the list
+277	tier	cat:sport		4		Lief, chat 36	PTO-162: no sports event names a card, so every one is Common (his tier 3, tier 4 since PTO-172); covers events added later too
+278	tier	E04277	Super Bowl LXI (Inglewood, CA)	2		Lief, chat 36	PTO-162: the one exception, Major
+279	tier	E04278	Super Bowl LXII (Atlanta)	2		Lief, chat 36	PTO-162: the one exception, Major
+280	list	E04277	Super Bowl LXI (Inglewood, CA)	common/Popular days		Lief, chat 34	PTO-162: stays in Popular days now that a sporting event's tier lists nothing
+281	list	E04278	Super Bowl LXII (Atlanta)	common/Popular days		Lief, chat 34	PTO-162: as the row above
