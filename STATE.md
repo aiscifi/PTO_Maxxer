@@ -3,14 +3,14 @@
 The one state file, maintained by Claude at the close of each session. Procedure is in `README.md`;
 style is in `docs/working-agreement.md`. Rows, statuses and the current version are not restated here:
 run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/23/2026 (chat 37: v0.7.p live).
+Last updated: 11/23/2026 (chat 37: v0.7.q live).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.7.p**, version id `1795447922-a74b`, sha256 `b04145e3...571aa318f6` (checked against
-  `list_files` after the publish, chat 37). The next publish label is **v0.7.q**; past .z a label takes a suffix (v0.6.z.1).
+- Live version: **v0.7.q**, version id `1795448076-7b1b`, sha256 `782b0260...d859f2127` (checked against
+  `list_files` after the publish, chat 37). The next publish label is **v0.7.r**; past .z a label takes a suffix (v0.6.z.1).
   Labels carry the backlog version being worked (Lief, chat 28).
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
@@ -59,7 +59,7 @@ icons right-justified at 14px in Days in your selection. v0.7.j approved; PTO-16
 
 ### Chat 36 opens here
 
-**Chat 37 (11/23/2026), v0.7.o live.** Built on his decisions: Tier 1 is Official; a Major event anchors a card by the reminder
+**Chat 37 (11/23/2026), v0.7.o to v0.7.q.** Built on his decisions: Tier 1 is Official; a Major event anchors a card by the reminder
 rule and names a break; names come from the highest tier present, one or two shown, else the month; a federal holiday outside the
 Employer Holidays set reads Important; icons follow the default tier; every sport event is tier 5 except the Super Bowl (tier 3,
 football icon). Tier benefits: `docs/data-tables.md`.
@@ -68,11 +68,11 @@ football icon). Tier benefits: `docs/data-tables.md`.
    a. `mockups/pto-139-rotate.png`: A his row rotation, B box and star as two targets with a parent Reset, C the per-event star
       (PTO-174) and locked rows. Nothing of the control is built; the v0.7.n two-pill rows are still live. Promotion limits and the
       revert are built with whichever he picks.
-   b. Sports round two (PTO-162), v0.7.p: 14 rows added from the US fixtures 2027 and 2028 editions agents (Cricket is a new
-      subcategory). Held for his word, in `decisions/PTO-162.md`: Miami and United States Grands Prix (provisional), Breeders' Cup
-      (pending approval), six 2028 dates found on third-party pages only. The new-categories agent (cricket, netball, sailing,
-      multi-sport games and others) had not reported; its file would be `/home/claude/sports_r2/newcats.tsv` in that session only,
-      so rerun it if nothing was ingested.
+   b. Sports round two (PTO-162), v0.7.p and v0.7.q: 68 rows added from three Haiku agents (159 sport entries; new subcategories
+      Cricket, Netball, Sailing, Multi-sport games, Aquatics, Winter sports, Handball, Snooker & darts, Volleyball). Held for his
+      word, all listed in `decisions/PTO-162.md`: Miami and United States Grands Prix, Formula 1 opener and finale, Breeders' Cup,
+      AFC Asian Cup, World Snooker final, AFL Grand Final, six 2028 dates found on third-party pages only. Also his to judge:
+      whether one- and two-event subcategories should stand or fold into Running and other.
    c. Readings to confirm: the US Holidays checkbox still hides every federal label; a no-name break keeps its start month only.
    d. PTO-173 and PTO-157 held on his word.
 
