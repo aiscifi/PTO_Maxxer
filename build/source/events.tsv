@@ -4992,7 +4992,7 @@ E04987	sport||America's Cup Match ends (Naples)	America's Cup Match ends (Naples
 E04988	sport||Army-Navy Game (projected; date TBD)	Army-Navy Game (projected; date TBD)	sport/Football	sport	general	4	sports		yes
 E04989	sport||Australian Open final day (projected; date TBD)	Australian Open final day (projected; date TBD)	sport/Tennis	sport	general	4	sports		yes
 E04990	sport||Bathurst 1000 (projected; date TBD)	Bathurst 1000 (projected; date TBD)	sport/Motorsport	sport	general	4	sports		yes
-E04991	sport||Belmont Stakes (projected; date TBD)	Belmont Stakes (projected; date TBD)	sport/Horse racing	sport	general	5	sports		no
+E04991	sport||Belmont Stakes (projected; date TBD)	Belmont Stakes (projected; date TBD)	sport/Horse racing	sport	general	4	sports		yes
 E04992	sport||Berlin Marathon (projected; date TBD)	Berlin Marathon (projected; date TBD)	sport/Running & other	sport	general	4	sports		yes
 E04993	sport||Breeders' Cup final day (projected; date TBD)	Breeders' Cup final day (projected; date TBD)	sport/Horse racing	sport	general	4	sports		yes
 E04994	sport||Cape Town Marathon (projected; date TBD)	Cape Town Marathon (projected; date TBD)	sport/Running & other	sport	general	4	sports		yes
@@ -5064,3 +5064,5 @@ E05059	sport||World Figure Skating Championships begin (projected; date TBD)	Wor
 E05060	sport||World Figure Skating Championships end (projected; date TBD)	World Figure Skating Championships end (projected; date TBD)	sport/Winter sports	sport	general	4	sports		yes
 E05061	sport||X Games Aspen (projected; date TBD)	X Games Aspen (projected; date TBD)	sport/Winter sports	sport	general	4	sports		yes
 E05062	sport||X Games summer (projected; date TBD)	X Games summer (projected; date TBD)	sport/Running & other	sport	general	4	sports		yes
+E05063	sport||African Games begin (Cairo)	African Games begin (Cairo)	sport/Multi-sport games	sport	general	4	sports		yes
+E05064	sport||African Games end (Cairo)	African Games end (Cairo)	sport/Multi-sport games	sport	general	4	sports		yes

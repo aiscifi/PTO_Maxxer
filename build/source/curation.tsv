@@ -352,3 +352,4 @@ n	action	event	name	to	value	decided	note
 344	move	E03861	Earth Day	celeb/Animals & nature/Plants, weather & outdoors		Lief, chat 37	PTO-175: home for a Popular Calendar Days shortcut
 345	move	E04505	Black Friday	celeb/Home & lifestyle/Money & shopping		Lief, chat 37	PTO-175: home for a Popular Calendar Days shortcut
 346	move	E04515	Cyber Monday	celeb/Home & lifestyle/Money & shopping		Lief, chat 37	PTO-175: home for a Popular Calendar Days shortcut
+347	undate	E04255	Belmont Stakes	2028-06-03		Lief, chat 38	PTO-162: 06/03 is calendarr's first-Saturday-in-June rule, six days after the 05/28/2028 Preakness; no 2028 date is announced, so the year is carried by the projected row in sports.tsv (06/10)
