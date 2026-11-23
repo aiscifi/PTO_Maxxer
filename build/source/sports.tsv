@@ -1,4 +1,4 @@
-# Major sporting events. status: confirmed = official date; projected = official date not yet announced, placed on the usual pattern (name says so).
+# Major sporting events. status: confirmed = official date; projected = official date not yet announced, placed on the usual pattern (name says so). reported = a date published by a third party or still provisional, admitted by Lief (chat 37).
 # sport becomes the subcategory under "Sporting events". Calendarr sports days are moved here in names.tsv; calendarr's "Super Bowl Sunday" is dropped (drop.txt) for the rows below.
 date	name	sport	status	source
 2027-02-14	Super Bowl LXI (Inglewood, CA)	Football	confirmed	NFL: SoFi Stadium, Feb 14, 2027
@@ -160,3 +160,19 @@ date	name	sport	status	source
 2027-08-01	AIG Women's Open final round	Golf	confirmed	https://www.skysports.com/golf/news/12040/13563739/golf-majors-in-2027-schedule-dates-venues-for-the-open-us-open-ryder-cup-and-more
 2027-09-26	Laver Cup final day (Los Angeles)	Tennis	confirmed	https://www.atptour.com/en/news/laver-cup-2027-los-angeles
 2027-06-13	Comrades Marathon (Durban)	Running & other	confirmed	https://www.timeout.com/durban/news/comrades-marathon-2027-launch-081726
+2027-05-02	Miami Grand Prix	Motorsport	reported	https://www.silverstone.co.uk/news/f1-2027-calendar-full-list-venues-key-dates (calendar labeled provisional)
+2027-10-24	United States Grand Prix (Austin)	Motorsport	reported	https://www.silverstone.co.uk/news/f1-2027-calendar-full-list-venues-key-dates (calendar labeled provisional)
+2027-10-30	Breeders' Cup final day (Belmont Park)	Horse racing	reported	https://www.nyra.com/belmont/news/belmont-park-to-host-2027-breeders-cup-world-championships (pending state approval)
+2027-12-23	AFC Asian Cup begins (Saudi Arabia)	Soccer	reported	https://kuwaittimes.com/article/53907/sports/afc-approves-new-dates-for-asian-cup-saudi-arabia-2027/ (pending FIFA approval)
+2028-01-21	AFC Asian Cup final (Saudi Arabia)	Soccer	reported	https://kuwaittimes.com/article/53907/sports/afc-approves-new-dates-for-asian-cup-saudi-arabia-2027/ (pending FIFA approval)
+2027-05-03	World Snooker Championship final (Sheffield)	Snooker & darts	reported	https://snookerhq.com/2026/05/19/2026-27-snooker-season-calendar/ (calendar marked provisional)
+2027-10-02	AFL Grand Final (Melbourne)	Australian football	reported	https://www.afl.com.au/news/1589266/dates-for-2027-afl-season-confirmed-afl-makes-call-on-opening-round-grand-final-to-be-played-on-october-3-in-2027 (body says Saturday 10/02; headline 10/03)
+2027-03-14	Formula 1 season opener (Bahrain Grand Prix)	Motorsport	reported	https://www.planetf1.com/news/f1-2027-calendar-schedule-race-dates (third-party; called uncertain)
+2027-12-12	Formula 1 season finale (Abu Dhabi Grand Prix)	Motorsport	reported	https://www.planetf1.com/news/f1-2027-calendar-schedule-race-dates (third-party; called uncertain)
+2028-05-21	PGA Championship final round	Golf	reported	golfcompendium.com (third-party page; chat 37 agent)
+2028-06-04	U.S. Women's Open final round	Golf	reported	golfcompendium.com (third-party page; chat 37 agent)
+2028-04-17	Boston Marathon	Running & other	reported	therunningchannel.com (third-party page; chat 37 agent)
+2028-04-23	London Marathon	Running & other	reported	outside.so (third-party page; chat 37 agent)
+2028-01-01	Rose Bowl Game	Football	reported	pasadenanow.com (local news; chat 37 agent)
+2028-05-29	Isle of Man TT begins	Motorsport	reported	crash.net (provisional dates; chat 37 agent)
+2028-06-10	Isle of Man TT ends	Motorsport	reported	crash.net (provisional dates; chat 37 agent)
