@@ -3,7 +3,7 @@
 The one state file, maintained by Claude at the close of each session. Procedure is in `README.md`;
 style is in `docs/working-agreement.md`. Rows, statuses and the current version are not restated here:
 run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/22/2026 (chat 36: v0.7.n live).
+Last updated: 11/22/2026 (chat 36 closed 11/23/2026: v0.7.n live).
 
 ## The live page
 
@@ -59,6 +59,18 @@ icons right-justified at 14px in Days in your selection. v0.7.j approved; PTO-16
 
 ### Chat 36 opens here
 
+**Chat 37 opens here (Lief, 11/23/2026). Nothing below was answered or built in chat 36, by his instruction. First actions, in order:**
+
+   a. PTO-172: rename Tier 1 to "Official"; analyze and comment on his proposed tier benefits (which tier is in Employer
+      Holidays, has a PTO Maxxer card, has an icon, is shown) before building.
+   b. PTO-139: comment on (1) a PTO Maxxer card for any subcategory marked Major, or on a PTO click inside one; (2) replacing the
+      pills with a click on the subcategory that rotates On calendar, Major events, Unchecked; (3) which subcategories may be
+      promoted to Tier 1 or 2; (4) consolidating three or more names within three days into a month-named break; (5) parent-row
+      pills that override subcategories; (6) US Holidays mirroring the PTO Inputs sets (Federal, Bank, Essential, All).
+   c. PTO-162: Super Bowl to Tier 3, in Popular days and in Sports - Football; row stays open for another round of major events.
+   d. PTO-173 (new): iconography for each subcategory, enabling promotion from Tier 4 to Tier 3.
+   e. PTO-157 remains held. His full words are in the decision files of PTO-139, PTO-172, PTO-162, PTO-173.
+
 1. **Chat 36 (11/22/2026), v0.7.l.** PTO-166 closed unrun; tiers 0 to 3 approved as recorded; PTO-164, PTO-165 and PTO-163 Done;
    PTO-018 and the homes and lists pass merged into PTO-017. Built: Memorial Day solemn (a `marks` column in `bank_holidays.tsv`),
    full moons to Seasons and Sky at tier 4, Days in your selection opens on 2027 only (PTO-169). Awaiting his review of v0.7.l.
@@ -113,7 +125,7 @@ Aggregators are finding aids and link targets, never the attesting source. Unatt
 chat 25): fetch only URLs returned by a search, linked from a fetched page, or pasted by Lief; if a
 fetch is denied, prompts or times out, record the entry as unread and carry on.
 
-**Waiting on Lief:** review of v0.7.n (items above); go-ahead for PTO-157.
+**Waiting on Lief:** nothing; chat 37 opens with the items above.
 
 ## The page
 
