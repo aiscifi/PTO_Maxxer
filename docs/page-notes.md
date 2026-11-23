@@ -148,3 +148,8 @@ prefix match, since the event is now named Mardi Gras (Fat Tuesday).
 **v0.7.i (chat 35, PTO-163, PTO-165, PTO-155).** `EVT` has a tenth field, solemn; `srcTag` adds a `solemn` chip wherever an event's
 chips are drawn. A federal row in Days in your selection (`button.t0`) has an inset outline as well as the bold underlined name.
 The second leaf of Common calendar days is Seasons and Sky (`SKY` in the page).
+
+**v0.7.j (chat 35).** The solemn mark is the `#i-ribbon` symbol in a `.sol` span (labelled for screen readers), drawn by `srcTag`.
+A row of Days in your selection shows `iconFor(e)` after the name. `selRows()` is the one count: it fills Show on calendar's
+"N shown" and the list's "N days", so both follow the list's year pills; `refreshYear` calls it. Day details adds a `.tag.pay`
+when `accrual().pay` has the day.

@@ -157,7 +157,7 @@ const countOf = paths => { const k = paths.join("|"); if (!CNT.has(k)) { const s
 const countRange = n => { const B = META.buckets, k = B.findIndex(b => n <= b), f = x => x.toLocaleString();
   return k < 0 ? ">" + f(B[B.length - 1]) : "\u2264" + f(B[k]); };
 const placeOf = e => e.pl || (e.plS && e.ps.some(p => PLACE_LISTS.has(p) && SEL.has(p)) ? e.plS : "") || (e.top === "world" ? leafName(e.path) : "");
-const srcTag = e => (placeOf(e) ? ` <span class="src${placeOf(e).includes(",") ? " pl" : ""}">${esc(placeOf(e))}</span>` : "") + (e.src && e.src.tag ? ` <span class="src">${esc(e.src.tag)}</span>` : "") + (e.solemn ? ` <span class="src">solemn</span>` : "");
+const srcTag = e => (placeOf(e) ? ` <span class="src${placeOf(e).includes(",") ? " pl" : ""}">${esc(placeOf(e))}</span>` : "") + (e.src && e.src.tag ? ` <span class="src">${esc(e.src.tag)}</span>` : "") + (e.solemn ? ` <span class="sol" role="img" aria-label="Solemn day" title="A solemn day">${svgIcon("ribbon")}</span>` : "");
 
 // ---------- day status ----------
 const bankAt = i => BANK.find(h => h.i === i && S.bank[h.id]);
@@ -790,18 +790,21 @@ $("pers-list").addEventListener("click", ev => {
 
 // ---------- days in your selection (list of everything shown on the calendar) ----------
 const SEL_PAGE = 300, US_HOL = "US Holidays"; let selLimit = SEL_PAGE;
-function renderSelList() {
-  const el = $("sel-list"), rows = [];
-  // US Holidays (every federal holiday, PTO-164) are listed too; a day before or after the window counts with its nearest year.
-  const yr = i => Math.min(Math.max(yearOf(i), YEARS[0]), YEARS[YEARS.length - 1]);
+// The rows of the list: everything shown, in the years its pills have on. US Holidays (every federal holiday, PTO-164) are
+// listed too; a day before or after the window counts with its nearest year. Show on calendar's count is this same figure
+// (Lief, 11/22), so the two always agree and both follow the year pills.
+function selRows() { const rows = [], yr = i => Math.min(Math.max(yearOf(i), YEARS[0]), YEARS[YEARS.length - 1]);
   for (let k = 0; k < BYDAY.length; k++) if (YF.sel.has(yr(k - OFF))) for (const e of BYDAY[k]) if (!e.pers && visible(e)) rows.push([k - OFF, e]);
+  $("vis-count").textContent = rows.length ? rows.length.toLocaleString() + " shown" : ""; return rows; }
+function renderSelList() {
+  const el = $("sel-list"), rows = selRows();
   $("sel-count").textContent = rows.length ? rows.length.toLocaleString() + " days" : "";
   if (!rows.length) { el.innerHTML = `<p class="note">Check a category under Show on calendar to list its days here.</p>`; return; }
   let html = "", lastM = null;
   for (const [i, e] of rows.slice(0, selLimit)) {
     const d = dateOf(i), mk = d.getFullYear() * 12 + d.getMonth();
     if (mk !== lastM) { html += `<h4>${MNAMES[d.getMonth()]} ${d.getFullYear()}</h4>`; lastM = mk; }
-    html += `<button type="button" data-i="${i}" class="t${e.tier ?? 4}${selDay === i ? " cur" : ""}"><span class="sw" style="--c:var(${TOPC[e.top]})"></span><span class="tx"><span class="en">${esc(e.n)}</span>${srcTag(e)}</span><span class="l2"><span class="dt">${short(i)}</span><span class="leaf">${esc(e.bank ? US_HOL : e.path.split("/").slice(1).join(" › "))}</span></span></button>`;
+    html += `<button type="button" data-i="${i}" class="t${e.tier ?? 4}${selDay === i ? " cur" : ""}"><span class="sw" style="--c:var(${TOPC[e.top]})"></span><span class="tx"><span class="en">${esc(e.n)}</span>${iconFor(e) ? " " + svgIcon(iconFor(e)) : ""}${srcTag(e)}</span><span class="l2"><span class="dt">${short(i)}</span><span class="leaf">${esc(e.bank ? US_HOL : e.path.split("/").slice(1).join(" › "))}</span></span></button>`;
   }
   if (rows.length > selLimit) html += `<button type="button" class="more-btn" id="sel-more">Show ${Math.min(SEL_PAGE, rows.length - selLimit)} more of ${(rows.length - selLimit).toLocaleString()}</button>`;
   el.innerHTML = html;
@@ -867,8 +870,7 @@ function refreshYear() {
     btn.title = `${fmt(i, true)}${acNote}${ev.length ? "\n" + ev.slice(0, 6).map(e => "• " + e.n).join("\n") + (ev.length > 6 ? `\n+${ev.length - 6} more` : "") : ""}`;
   }
   MONTHS.forEach((M, x) => { let n = 0; for (let d = 0; d < M.len; d++) if (PTO.has(M.start + d)) n++; $("mm" + x).textContent = n ? `${n} PTO` : ""; });
-  let vis = 0; for (const day of BYDAY) for (const e of day) if (!e.pers && visible(e)) vis++;
-  $("vis-count").textContent = vis ? vis.toLocaleString() + " shown" : "";
+  selRows();
 }
 $("year").addEventListener("click", ev => {
   const b = ev.target.closest(".day"); if (!b) return;
@@ -893,6 +895,7 @@ function renderDetail() {
   else if (MAND.has(i)) tags.push(`<span class="tag">Leave/Shutdown \u00b7 ${esc(MAND.get(i))}</span>`);
   if (PRE.has(i)) tags.push(`<span class="tag">Pre-approved PTO</span>`);
   else if (!dayOff(i)) tags.push(`<span class="tag">${viewOnly(i) ? "View only" : "Workday"}</span>`);
+  if (accrual().pay.has(i)) tags.push(`<span class="tag pay">${svgIcon("moneybag")} Payday</span>`);   // Lief, 11/22
   const all = at(i).filter(e => !e.bank || bankShown(e.bank));
   // PTO-143 (Lief, chat 29): the days in categories not shown on the calendar are listed in full, no click, with
   // the astronomical and religious ones first and Fun & novelty last; the other categories keep their order.

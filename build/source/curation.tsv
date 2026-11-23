@@ -2,7 +2,7 @@
 # so a re-import cannot undo a review. Add rows at the end; a reversal is a new row or a removed one, with its reason in decisions/.
 # action: merge (event joins the event in `to`; its name becomes an alias, its places and dates carry over), move (to: category path),
 #   rescope (to: general, national, state, abroad), rename (to: new name), drop, tag (to: place code; value: day_off=yes|optional, city=),
-#   date (to: YYYY-MM-DD, the event's own date that year), unalias (to: one alias, or * for all of them), mark (to: solemn; a day of remembrance or mourning, shown with a solemn chip; says nothing of the tier), undate (to: YYYY-MM-DD, a date the event no longer keeps). rename value alias=no: the old name is not kept.
+#   date (to: YYYY-MM-DD, the event's own date that year), unalias (to: one alias, or * for all of them), mark (to: solemn; a day of remembrance or mourning, shown with a ribbon icon after the name; says nothing of the tier), undate (to: YYYY-MM-DD, a date the event no longer keeps). rename value alias=no: the old name is not kept.
 #   tier (to: 1 known nationally, most households take part; 2 known nationally, many take part by choice; 3 known nationally, some take part or the day is only noted;
 #   4 not widely known, the default; 0 is the federal holidays, which are not events until PTO-139, so no row may set it), list (to: a category the event is also listed in; its home stays `category`).
 #   rescope national tags the event with the home country; scope itself is computed from the place tags.
@@ -242,3 +242,8 @@ n	action	event	name	to	value	decided	note
 232	tier	E04164	Lunar New Year	2		Lief, chat 35	his decision: the untiered days listed are all tier 2
 233	mark	E03894	Patriot Day	solemn		Lief, chat 35	his decision: a solemn marker, so the tier need not carry weight
 234	mark	E03895	Pearl Harbor Remembrance Day	solemn		Lief, chat 35	his decision: a solemn marker
+235	mark	E03883	Good Friday	solemn		Lief, chat 35	his decision 11/22
+236	mark	E03852	Ash Wednesday	solemn		Lief, chat 35	his decision 11/22
+237	mark	E04252	Yom Kippur	solemn		Lief, chat 35	his decision 11/22
+238	merge	E04110	Chinese New Year (Spring Festival)	E04164		Lief, chat 35	researched 11/22: one event; his title is Lunar New Year
+239	undate	E04164	Lunar New Year	2027-02-07		Lief, chat 35	the 2027 date is 02/06 (Farmers' Almanac, travelchinaguide, chinahighlights, officeholidays agree); 02/07 was the error
