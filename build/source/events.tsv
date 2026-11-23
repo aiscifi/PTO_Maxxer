@@ -4856,3 +4856,29 @@ E04851	world|SE|National Day	National Day	world/Nordic & Central Europe/Sweden	o
 E04852	world|SE|New Year's Day	New Year's Day	world/Nordic & Central Europe/Sweden	observance	abroad	4	world		yes
 E04853	world|SE|Pentecost	Pentecost	world/Nordic & Central Europe/Sweden	observance	abroad	4	world		yes
 E04854	celeb||Macy's Thanksgiving Day Parade	Macy's Thanksgiving Day Parade	celeb/Arts & entertainment/Film, TV & pop culture	novelty	general	4	added		yes
+E04855	sport||Army-Navy Game	Army-Navy Game	sport/Football	sport	general	4	sports		yes
+E04856	sport||Australian Open (tennis) final day	Australian Open (tennis) final day	sport/Tennis	sport	general	4	sports		yes
+E04857	sport||Boston Marathon	Boston Marathon	sport/Running and other	sport	general	4	sports		yes
+E04858	sport||Chicago Marathon	Chicago Marathon	sport/Running and other	sport	general	4	sports		yes
+E04859	sport||College Football Playoff National Championship	College Football Playoff National Championship	sport/Football	sport	general	4	sports		yes
+E04860	sport||Daytona 500	Daytona 500	sport/Motorsport	sport	general	4	sports		yes
+E04861	sport||Indianapolis 500	Indianapolis 500	sport/Motorsport	sport	general	4	sports		yes
+E04862	sport||Little League World Series begins	Little League World Series begins	sport/Baseball	sport	general	4	sports		yes
+E04863	sport||MLB All-Star Game	MLB All-Star Game	sport/Baseball	sport	general	4	sports		yes
+E04864	sport||MLB Opening Day	MLB Opening Day	sport/Baseball	sport	general	4	sports		yes
+E04865	sport||Masters Tournament final round	Masters Tournament final round	sport/Golf	sport	general	4	sports		yes
+E04866	sport||NBA All-Star Game	NBA All-Star Game	sport/Basketball	sport	general	4	sports		yes
+E04867	sport||NFL Draft begins	NFL Draft begins	sport/Football	sport	general	4	sports		yes
+E04868	sport||PGA Championship final round	PGA Championship final round	sport/Golf	sport	general	4	sports		yes
+E04869	sport||Rugby World Cup begins (Australia)	Rugby World Cup begins (Australia)	sport/Rugby	sport	general	4	sports		yes
+E04870	sport||Rugby World Cup final (Sydney)	Rugby World Cup final (Sydney)	sport/Rugby	sport	general	4	sports		yes
+E04871	sport||Ryder Cup final day	Ryder Cup final day	sport/Golf	sport	general	4	sports		yes
+E04872	sport||The Open Championship final round	The Open Championship final round	sport/Golf	sport	general	4	sports		yes
+E04873	sport||Tour de France begins	Tour de France begins	sport/Cycling	sport	general	4	sports		yes
+E04874	sport||Tour de France ends	Tour de France ends	sport/Cycling	sport	general	4	sports		yes
+E04875	sport||U.S. Open (golf) final round	U.S. Open (golf) final round	sport/Golf	sport	general	4	sports		yes
+E04876	sport||U.S. Open (tennis) final day	U.S. Open (tennis) final day	sport/Tennis	sport	general	4	sports		yes
+E04877	sport||UEFA Champions League final	UEFA Champions League final	sport/Soccer	sport	general	4	sports		yes
+E04878	sport||UEFA Euro 2028 begins (Cardiff)	UEFA Euro 2028 begins (Cardiff)	sport/Soccer	sport	general	4	sports		yes
+E04879	sport||UEFA Euro 2028 final (London)	UEFA Euro 2028 final (London)	sport/Soccer	sport	general	4	sports		yes
+E04880	sport||Wimbledon final day	Wimbledon final day	sport/Tennis	sport	general	4	sports		yes

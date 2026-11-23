@@ -277,3 +277,6 @@ n	action	event	name	to	value	decided	note
 267	tier	E03881	Full moon (Worm & Super)	4		Lief, chat 36	out of Popular days with the move, so untiered (Claude's reading)
 268	move	E03882	Full moon (Worm)	common/Seasons and Sky		Lief, chat 36	full moons to Seasons and Sky
 269	tier	E03882	Full moon (Worm)	4		Lief, chat 36	out of Popular days with the move, so untiered (Claude's reading)
+270	undate	E04270	Preakness Stakes	2027-05-15		Lief, chat 36	PTO-162: the 2027 race moved to Sunday 05/23 (Maryland Jockey Club, 08/05/2026; CBS Sports); 05/15 was the old pattern
+271	undate	E04270	Preakness Stakes	2028-05-20		Lief, chat 36	PTO-162: from 2028 the race is the Sunday of Memorial Day weekend (NBC, 08/2026)
+272	date	E04270	Preakness Stakes	2028-05-28		Lief, chat 36	PTO-162: Sunday of Memorial Day weekend 2028

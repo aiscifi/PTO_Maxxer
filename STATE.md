@@ -9,8 +9,8 @@ Last updated: 11/22/2026 (chat 36: v0.7.l live; PTO-163 to PTO-166 and PTO-018 c
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.7.l**, version id `1795400627-8e33`, sha256 `2f70baa1...d3c43f0158` (checked against
-  `list_files` after the publish, chat 36). The next publish label is **v0.7.m**; Lief, chat 32: past .z a label takes a suffix (v0.6.z.1) (labels carry the backlog version being worked). Labels carry the backlog
+- Live version: **v0.7.m**, version id `1795402752-5370`, sha256 `3015fd77...6d352d513ac9` (checked against
+  `list_files` after the publish, chat 36). The next publish label is **v0.7.n**; Lief, chat 32: past .z a label takes a suffix (v0.6.z.1) (labels carry the backlog version being worked). Labels carry the backlog
   version being worked (Lief, chat 28); v0.4.y and v0.5.a are the same page.
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
@@ -64,8 +64,11 @@ icons right-justified at 14px in Days in your selection. v0.7.j approved; PTO-16
    full moons to Seasons and Sky at tier 4, Days in your selection opens on 2027 only (PTO-169). Awaiting his review of v0.7.l.
    Answered, not built: PTO-139 reduced to a tier pin by subcategory (his reading; Claude's comment in the chat), and an agent
    process for PTO-157 and PTO-162.
-2. **Then the sports candidates (PTO-162)**, deferred from chat 35: a second tier for sporting events (Super Bowl major,
-   Preakness not) and one event per competition.
+2. **PTO-162 (v0.7.m, chat 36):** 26 sporting events added from two Haiku agents' searches, all untiered. Proposed tiers and the
+   Super Bowl merge are in `decisions/PTO-162.md`, awaiting Lief. **PTO-157 is held** until he has evaluated these results.
+   Also opened in chat 36: PTO-170 (EXTRA_DEF / PKGS to tables), PTO-171 (tier cue review, 0.8), PTO-172 (tiers renumbered 1 to 5,
+   titled Official / Employer, Major, Important, Common, All others). PTO-139's pin mockup is `mockups/pto-139-pin.png`;
+   Claude recommends variant B.
 3. Owed later, by his word: a review of every event. PTO-090 now also carries calendar icons for the seven tier 2 religious
    and cultural days. PTO-168 (v0.9) is the scroll bar that cannot be grabbed.
 
@@ -109,7 +112,7 @@ Aggregators are finding aids and link targets, never the attesting source. Unatt
 chat 25): fetch only URLs returned by a search, linked from a fetched page, or pasted by Lief; if a
 fetch is denied, prompts or times out, record the entry as unread and carry on.
 
-**Waiting on Lief:** review of v0.7.l; his word on PTO-139's scope and on the agent process for PTO-157 and PTO-162.
+**Waiting on Lief:** review of v0.7.l and v0.7.m; the sports tiers (PTO-162); the pin variant (PTO-139); go-ahead for PTO-157, PTO-170, PTO-172.
 
 ## The page
 
