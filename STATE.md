@@ -3,14 +3,14 @@
 The one state file, maintained by Claude at the close of each session. Procedure is in `README.md`;
 style is in `docs/working-agreement.md`. Rows, statuses and the current version are not restated here:
 run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/22/2026 (chat 36 closed 11/23/2026: v0.7.n live).
+Last updated: 11/23/2026 (chat 37: v0.7.o live).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.7.n**, version id `1795406521-a3f4`, sha256 `98ffd439...756b5ad64276` (checked against
-  `list_files` after the publish, chat 36). The next publish label is **v0.7.o**; past .z a label takes a suffix (v0.6.z.1).
+- Live version: **v0.7.o**, version id `1795447581-0b69`, sha256 `dc5cc5e2...1d40b697dd` (checked against
+  `list_files` after the publish, chat 37). The next publish label is **v0.7.p**; past .z a label takes a suffix (v0.6.z.1).
   Labels carry the backlog version being worked (Lief, chat 28).
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
@@ -59,17 +59,20 @@ icons right-justified at 14px in Days in your selection. v0.7.j approved; PTO-16
 
 ### Chat 36 opens here
 
-**Chat 37 opens here (Lief, 11/23/2026). Nothing below was answered or built in chat 36, by his instruction. First actions, in order:**
+**Chat 37 (11/23/2026), v0.7.o live.** Built on his decisions: Tier 1 is Official; a Major event anchors a card by the reminder
+rule and names a break; names come from the highest tier present, one or two shown, else the month; a federal holiday outside the
+Employer Holidays set reads Important; icons follow the default tier; every sport event is tier 5 except the Super Bowl (tier 3,
+football icon). Tier benefits: `docs/data-tables.md`.
 
-   a. PTO-172: rename Tier 1 to "Official"; analyze and comment on his proposed tier benefits (which tier is in Employer
-      Holidays, has a PTO Maxxer card, has an icon, is shown) before building.
-   b. PTO-139: comment on (1) a PTO Maxxer card for any subcategory marked Major, or on a PTO click inside one; (2) replacing the
-      pills with a click on the subcategory that rotates On calendar, Major events, Unchecked; (3) which subcategories may be
-      promoted to Tier 1 or 2; (4) consolidating three or more names within three days into a month-named break; (5) parent-row
-      pills that override subcategories; (6) US Holidays mirroring the PTO Inputs sets (Federal, Bank, Essential, All).
-   c. PTO-162: Super Bowl to Tier 3, in Popular days and in Sports - Football; row stays open for another round of major events.
-   d. PTO-173 (new): iconography for each subcategory, enabling promotion from Tier 4 to Tier 3.
-   e. PTO-157 remains held. His full words are in the decision files of PTO-139, PTO-172, PTO-162, PTO-173.
+**Waiting on Lief:**
+   a. `mockups/pto-139-rotate.png`: A his row rotation, B box and star as two targets with a parent Reset, C the per-event star
+      (PTO-174) and locked rows. Nothing of the control is built; the v0.7.n two-pill rows are still live. Promotion limits and the
+      revert are built with whichever he picks.
+   b. Sports round two (PTO-162): three Haiku agents ran. 2028 editions returned 5 admitted rows and 6 third-party ones for his word
+      (in `decisions/PTO-162.md`); the US fixtures 2027 and new-categories agents had not reported when this was written (one was
+      waiting on a WebFetch permission prompt). Nothing from round two is in `sports.tsv` yet; it publishes as v0.7.p.
+   c. Readings to confirm: the US Holidays checkbox still hides every federal label; a no-name break keeps its start month only.
+   d. PTO-173 and PTO-157 held on his word.
 
 1. **Chat 36 (11/22/2026), v0.7.l.** PTO-166 closed unrun; tiers 0 to 3 approved as recorded; PTO-164, PTO-165 and PTO-163 Done;
    PTO-018 and the homes and lists pass merged into PTO-017. Built: Memorial Day solemn (a `marks` column in `bank_holidays.tsv`),
@@ -125,7 +128,7 @@ Aggregators are finding aids and link targets, never the attesting source. Unatt
 chat 25): fetch only URLs returned by a search, linked from a fetched page, or pasted by Lief; if a
 fetch is denied, prompts or times out, record the entry as unread and carry on.
 
-**Waiting on Lief:** nothing; chat 37 opens with the items above.
+**Waiting on Lief:** the four items under "Chat 37" above.
 
 ## The page
 
