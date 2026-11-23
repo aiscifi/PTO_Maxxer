@@ -3,7 +3,7 @@
 The one state file, maintained by Claude at the close of each session. Procedure is in `README.md`;
 style is in `docs/working-agreement.md`. Rows, statuses and the current version are not restated here:
 run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/22/2026 (chat 35: tiers 0 to 4, US Holidays row, category moves; v0.7.k live; chat 35 open).
+Last updated: 11/22/2026 (chat 35: tiers 0 to 4, US Holidays row, category moves; v0.7.k live; chat 35 closed).
 
 ## The live page
 
@@ -55,9 +55,21 @@ Show on calendar's count is the list's count; Payday tag in Day details; Lunar N
 **v0.7.k (11/22):** every category title reads "and" (respelled as the page data is written; source paths keep "&");
 icons right-justified at 14px in Days in your selection. v0.7.j approved; PTO-167 closed.
 
-**Waiting on Lief:** his review of v0.7.k; his word on running PTO-166 in subagents on a smaller model (proposed: three Haiku
-subagents, about ten events each, one line per event, Claude spot-checks). Nothing of PTO-166 is run.
-**Next chat, by his word:** the sports candidates (PTO-162). Ultimately a review of every event.
+**Chat 35 closed 11/22/2026.** v0.7.g to v0.7.k all approved by Lief. PTO-167 closed. Nothing waits on him.
+
+### Chat 36 opens here
+
+1. **PTO-166 first** (his word). One search per tier 1 to 3 event for the share of Americans who take part. He approved the
+   approach; the proposed setup, which he has not yet confirmed in so many words, is three Haiku subagents of about ten events
+   each, in parallel (he asked for subagents on the least capable model to limit context burn). Each returns one line per event:
+   share, survey year, source name and URL, the survey's question wording, or "none found". Skip the 15 full moons and the 2
+   clock changes; about 8 events already have NRF / Prosper figures (`decisions/PTO-163.md`). Claude re-checks only figures
+   that would move a tier, adds the shares to `docs/data-sources/tier-review.md`, and lists the events whose figure disagrees
+   with their tier. Tier changes are Lief's decisions.
+2. **Then the sports candidates (PTO-162)**, deferred from chat 35: a second tier for sporting events (Super Bowl major,
+   Preakness not) and one event per competition.
+3. Owed later, by his word: a review of every event. PTO-090 now also carries calendar icons for the seven tier 2 religious
+   and cultural days. PTO-168 (v0.9) is the scroll bar that cannot be grabbed.
 
 **The tagging process (PTO-163).** Three passes: (1) tiers 1 to 3, judgment, Claude proposes and Lief approves; (2) day-off markers
 from the state statutes (PTO-157), mechanical, suited to a smaller model with a spot check; (3) homes and lists, from the category reviews.
@@ -99,7 +111,7 @@ Aggregators are finding aids and link targets, never the attesting source. Unatt
 chat 25): fetch only URLs returned by a search, linked from a fetched page, or pasted by Lief; if a
 fetch is denied, prompts or times out, record the entry as unread and carry on.
 
-**Waiting on Lief:** see the chat 35 section above.
+**Waiting on Lief:** nothing. Chat 36 opens with PTO-166, above.
 
 ## The page
 
