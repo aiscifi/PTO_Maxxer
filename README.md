@@ -123,6 +123,7 @@ Commit each finished piece as it lands; pull before and push after, as above.
 `git checkout build/work` afterwards). Verify, publish to the artifact per `docs/publishing.md`, commit,
 then `pto tag <label> --artifact <id>`, which writes the ledger line and commits it. Push.
 The label carries the backlog version being worked: work on 0.5 rows publishes as `v0.5.a`, `v0.5.b`, ... (Lief, chat 28).
+After `.z` the count is written as a number: the 27th publish of 0.7 is `v0.7.27`, then `v0.7.28` (Lief, chat 38; never `.aa` or `.z.1`).
 "Build" and "implement" from Lief mean all of that. List the assumptions made with each publish.
 
 **Close.** Everything committed, `pto check` passes, `STATE.md` updated, working tree clean,

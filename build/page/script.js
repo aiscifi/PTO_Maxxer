@@ -650,7 +650,11 @@ function catRow(level, key, label, color, lit, onReset, all) {
   r.innerHTML = `<button type="button" class="st" id="${level === 0 ? "cat-" + key : idOf(key)}" aria-expanded="${open}" title="${open ? "Click to close" : "Click to list what it holds"}">${level === 0 ? `<span class="sw"></span>` : ""}<span class="nm">${esc(label)}</span></button>`
     + (open && all ? `<button type="button" class="clr all" title="${all.on ? "Take everything under " + esc(label) + " off the calendar" : "Put everything under " + esc(label) + " on the calendar"}">${all.on ? "None" : "All"}</button>` : "")
     + (open ? `<button type="button" class="clr rst" title="Put everything under ${esc(label)} back as it loads">Reset</button>` : "");
-  r.querySelector(".st").addEventListener("click", () => { LASTROW = key; if (open) { OPEN.delete(key); PGL.delete(key); if (key === "sel") KEEP.clear(); } else OPEN.add(key); renderTree(); });
+  // One row open per level (Lief, chat 38): opening a row closes its siblings and everything under them.
+  r.querySelector(".st").addEventListener("click", () => { LASTROW = key; const par = k => k.includes("/") ? k.slice(0, k.lastIndexOf("/")) : "";
+    const shut = k => { for (const o of [...OPEN]) if (o === k || o.startsWith(k + "/")) { OPEN.delete(o); PGL.delete(o); if (o === "sel") KEEP.clear(); } };
+    if (open) shut(key); else { for (const o of [...OPEN]) if (par(o) === par(key)) shut(o); OPEN.add(key); }
+    renderTree(); document.getElementById(r.querySelector(".st").id)?.scrollIntoView({ block: "nearest" }); });
   if (open) r.querySelector(".rst").addEventListener("click", () => { LASTROW = key; onReset(); });
   if (open && all) r.querySelector(".all").addEventListener("click", () => { LASTROW = key; all.run(!all.on); treeDone(); });
   return r;
@@ -676,7 +680,7 @@ function evList(el, level, key, rows, empty) {
     const d = dateOf(i), mk = d.getFullYear() * 12 + d.getMonth(), t = visible(e) ? e.tier ?? 3 : T_OFF;
     if (mk !== lastM) { html += `<h4>${MNAMES[d.getMonth()]} ${d.getFullYear()}</h4>`; lastM = mk; }
     const cur = selDay === i && CUR === keyOf(e);
-    html += `<button type="button" data-i="${i}" data-k="${keyOf(e)}" class="t${t}${cur ? " cur" : ""}" title="${ST_WORD(t)}. ${cur ? "Click to change" : "Click to show this day; click again to change"}"><span class="sw" style="--c:var(${TOPC[e.top]})"></span><span class="tx"><span class="tl"><span class="en">${esc(e.n)}</span>${chipTag(e)}</span><span class="ri">${iconFor(e) ? svgIcon(iconFor(e)) : ""}${solTag(e)}</span></span><span class="l2"><span class="dt">${short(i)}</span><span class="leaf">${esc(e.top === "bank" ? US_HOL : e.path.split("/").slice(1).join(" › "))}</span></span></button>`;
+    html += `<button type="button" data-i="${i}" data-k="${keyOf(e)}" class="t${t}${cur ? " cur" : ""}" title="${ST_WORD(t)}. ${cur ? "Click to change" : "Click to show this day; click again to change"}"><span class="sw" style="--c:var(${TOPC[e.top]})"></span><span class="tx"><span class="tl"><span class="en">${esc(e.n)}</span>${chipTag(e)}</span><span class="ri">${iconFor(e) ? svgIcon(iconFor(e)) : ""}${solTag(e)}</span></span><span class="l2"><span class="dt">${short(i)}</span><span class="leaf">${esc(e.top === "bank" ? US_HOL : e.path.split("/").slice(1).join(" › "))}</span>${cur ? `<span class="chg">${ST_WORD(t)} ↻</span>` : ""}</span></button>`;
   }
   if (!rows.length) html = `<p class="note">${empty || "Nothing in the years selected."}</p>`;
   if (rows.length > lim) html += `<button type="button" class="more-btn">Show ${Math.min(SEL_PAGE, rows.length - lim)} more of ${(rows.length - lim).toLocaleString()}</button>`;
