@@ -9,6 +9,7 @@ PTO-156	UX	0.7	7	Open	backlog	Attribution list by source in Sources and Notes on
 PTO-006	UX	0.7	8	Open	backlog	Rework "Days in your selection" presentation	Medium	Low-Med	S3	Chat 2: built but disliked. Also: group by month or place; one search result per event; the tier cue (PTO-171)
 PTO-090	Calendar	0.7	9	Open	backlog	Review the Federal holiday iconography	Low-Med	Low-Med	NEW42	Added by Lief, chat 16.
 PTO-122	Calendar	0.7	10	Open	backlog	Event provenance, last in 0.7: origin search over the whole list, unknown-origin and claimed-rights days, full license review	High	High		Added by Lief, chat 20. Umbrella for the 0.7 data effort: re-source every entry independently of calendarr.
+PTO-154	UX	0.7		In progress	backlog	Auto-plan as its own section in the PTO Maxxer pane, collapsed by default				Lief, chat 32: for simplicity and efficiency
 PTO-162	Calendar	0.7		Done	backlog	Sporting events: identify more major events and set their tier (major ones join Popular days)	Medium	Low		Asked by Lief, chat 34. Super Bowl set to tier 2 at v0.7.e; the Preakness is not major
 PTO-163	Calendar	0.7		Done	backlog	Event tagging pass: tier definitions, tiers 1 and 2, day-off markers, homes and lists	High	High		Lief, chat 34. Opens chat 35; his items are verbatim in STATE.md
 PTO-164	UX	0.7		Done	backlog	US Holidays row in Show on calendar: de-selectable; decide whether it lists every federal holiday	Medium	Low		Lief, chat 34. Built v0.7.g; closed chat 36
@@ -39,7 +40,6 @@ PTO-121	UX	0.8		Merged	backlog	Consider a single-month calendar display instead 
 PTO-124	UX	0.8		Merged	backlog	Review dropping the PTO Maxxer list's cap and inner scroll	Medium	Low		Merged into PTO-106 by Lief, chat 28
 PTO-146	UX	0.8		Open	backlog	Personal Reminders: an in-field date selector for the reminder date	Medium	Low		Lief, chat 30: consider it
 PTO-152	UX	0.8		Open	backlog	Each collapsed left-pane section shows its configuration on its title line, as PTO Maxxer shows the PTO days left	Medium	Medium		Lief, chat 31
-PTO-154	UX	0.8		Open	backlog	Auto-plan as its own section in the PTO Maxxer pane, collapsed by default				Lief, chat 32: for simplicity and efficiency
 PTO-171	UX	0.8		Merged	backlog	Days in your selection: review and improve the visual difference between tiers	Medium	Low		Merged into PTO-006 by Lief, chat 36
 PTO-023	UX	0.9		Open	backlog	Full accessibility review	High	Medium	UX5	WCAG 2.1 AA pass over the whole page.
 PTO-025	Release	0.9		Open	backlog	Privacy policy + contact and other footer sections	High (for public release)	Low-Med	R13	All at the bottom of the page.
