@@ -671,10 +671,16 @@ const setEv = (e, v) => v === e.t0 ? EVS.delete(e.id) : EVS.set(e.id, v);
 // Reset) takes back only the days that step added. MAJPTO: day -> event id, saved with the plan.
 const MAJPTO = new Map(), DAYS_OF = new Map();
 BYDAY.forEach((day, k) => { for (const e of day) if (e instanceof Ent) { if (!DAYS_OF.has(e.id)) DAYS_OF.set(e.id, []); DAYS_OF.get(e.id).push(k - OFF); } });
-function stepEv(e) { const t = e.tier, major = !NO_MAJOR.has(topOf(e.home)), v = t >= T_OFF ? T_ON : t === T_ON && major ? T_MAJOR : T_OFF;
+// days(i): which of the event's dates may take PTO -- the years the Events pills show, or the one day open in Day details.
+function stepEv(e, days) { const t = e.tier, major = !NO_MAJOR.has(topOf(e.home)), v = t >= T_OFF ? T_ON : t === T_ON && major ? T_MAJOR : T_OFF;
   setEv(e, v);
-  if (v === T_MAJOR) for (const i of DAYS_OF.get(e.id) || []) if (inRange(i) && !isPast(i) && isWork(i) && !PTO.has(i) && !PRE.has(i)) { PTO.add(i); MAJPTO.set(i, e.id); }
+  if (v === T_MAJOR) for (const i of DAYS_OF.get(e.id) || []) if (days(i) && inRange(i) && !isPast(i) && isWork(i) && !PTO.has(i) && !PRE.has(i)) { PTO.add(i); MAJPTO.set(i, e.id); }
   return v; }
+// The other direction (Lief, chat 38): when the PTO a promotion placed is given back -- on the calendar, from its card, or by
+// Reset in PTO Requests -- and none of it is left, the event steps down from On Planner to On Calendar.
+function majDemote() { const lost = new Set(); for (const [i, id] of [...MAJPTO]) if (!PTO.has(i)) { MAJPTO.delete(i); lost.add(id); }
+  let n = 0; for (const id of lost) { if ([...MAJPTO.values()].includes(id)) continue; const e = BY_ID.get(id); if (e && e.tier === T_MAJOR) { setEv(e, T_ON); n++; } }
+  if (n) renderTree(); }
 function majSync() { let n = 0; for (const [i, id] of [...MAJPTO]) { const e = BY_ID.get(id); if (e && e.tier === T_MAJOR && PTO.has(i)) continue; MAJPTO.delete(i); if (PTO.has(i)) { PTO.delete(i); n++; } } return n; }
 // All puts what is Off on the calendar and leaves a Major event Major; None takes everything off.
 const allOf = evs => ({ on: evs.length > 0 && evs.every(e => e.tier < T_OFF), run: on => { for (const e of evs) if (on ? e.tier >= T_OFF : e.tier < T_OFF) setEv(e, on ? T_ON : T_OFF); } });
@@ -692,7 +698,7 @@ function evList(el, level, key, rows, empty) {
   box.innerHTML = html; el.appendChild(box);
 }
 function stepKey(k) {
-  if (k[0] === "e") return stepEv(BY_ID.get(+k.slice(1))) >= T_OFF;
+  if (k[0] === "e") return stepEv(BY_ID.get(+k.slice(1)), i => inYears(i + OFF)) >= T_OFF;
   const id = k.slice(1); if (k[0] === "x") { US_HID.has(id) ? US_HID.delete(id) : US_HID.add(id); return US_HID.has(id); }
   // Official -> Off -> On Planner (a federal holiday on its own date only) -> Official. The observed alternate goes with its holiday.
   const h = BANK_BY_ID[id], grp = BANK.filter(x => x.of === h.of), st = bankState(id), fed = PKG0();
@@ -984,7 +990,7 @@ function renderDetail() {
     ${hid.length ? `<h4 class="more-h">${hid.length} more, not on the calendar</h4><ul class="evs">${hid.map(li).join("")}</ul>` : ""}`;
   // PTO-174 (Lief, chat 37): a click on an event's row steps that one event: Off, On calendar, Major, Off. The name is still a link.
   el.querySelectorAll("li.step").forEach(n => n.addEventListener("click", ev => { if (ev.target.closest("a")) return;
-    stepEv(BY_ID.get(+n.dataset.ev)); treeDone(); }));
+    stepEv(BY_ID.get(+n.dataset.ev), i => i === selDay); treeDone(); }));
 }
 
 // ---------- suggestions: ONE engine (PTO-104), an ADDITIVE TWO-SIDED LADDER (PTO-117) ----------
@@ -1053,7 +1059,7 @@ function ladderFor(A) {
   else if (L[0] && R[0]) rest = L[0].days.length < R[0].days.length ? [1, 0] : [0, 1];
   else if (R[0]) rest = [0, 1];
   else if (L[0]) rest = [1, 0];
-  return { core, L, R, rest, keep: A.keep };
+  return { core, L, R, rest, keep: A.keep, ev: !!A.ev };   // ev: an event's own PTO day is the break; the card shows it taken and its centre gives it back
 }
 // The break a ladder gives at left level l and right level r.
 function breakAt(lad, l, r) {
@@ -1108,7 +1114,7 @@ function computeSugs() {
     for (let i = MINI; i <= MAXI; i++) for (const e of at(i)) {
       if ((e.bank && e.tier === 1) || e.pers || !(e.tier <= T_MAJOR) || !visible(e) || !inRange(i) || isPast(i) || MANDLONG.has(i)) continue;
       const nm = e.bank ? holShort(BANK_BY_ID[BANK_BY_ID[e.bank].of].name) : impName(e.n);
-      if (isWork(i)) { if (PTO.has(i)) anchors.push({ gkey: "e:" + i, label: `${nm} \u00b7 ${short(i)}`, block: null, keep: i }); continue; }
+      if (isWork(i)) { if (PTO.has(i)) anchors.push({ gkey: "e:" + i, label: `${nm} \u00b7 ${short(i)}`, block: null, keep: i, ev: true }); continue; }
       const [lo, hi] = runAround(i, regOff); if (seenBlock.has(lo)) continue;
       const b = blocks.get(lo) || { lo, hi, names: [] }; if (!b.names.includes(nm)) b.names.push(nm); blocks.set(lo, b); }
     for (const b of blocks.values()) anchors.push({ gkey: "e:b" + b.lo, label: b.names.join(" + "), block: [b.lo, b.hi], keep: null }); }
@@ -1156,7 +1162,7 @@ function renderSugs() {
     // (seg) with no bar lit, the centre gives it back and a bar swaps it for that step. SUGPICK follows what is found.
     let cur = null, seg = null;
     { const x = SEGS.find(x => x.a <= lad.core.hi && x.b >= lad.core.lo);
-      if (x && x.p.some(k => k !== lad.keep)) { const key = x.p.join(",");
+      if (x && (lad.ev || x.p.some(k => k !== lad.keep))) { const key = x.p.join(",");
         for (let l = 0; l <= lad.L.length && !cur; l++) for (let r = 0; r <= lad.R.length; r++) { const b = breakAt(lad, l, r); if (b.key === key) { cur = b; break; } }
         if (!cur) seg = { l: 0, r: 0, days: x.p.slice(), key, start: x.a, end: x.b, total: x.b - x.a + 1, keep: lad.keep }; }
       if (cur) SUGPICK.set(of, cur.key); else SUGPICK.delete(of); }
@@ -1217,7 +1223,7 @@ function sugCard(G, B, lv, on, seg) {
   // The level a tap on this bar leads to. Nothing taken: that bar's level. Taken: the same, except
   // that the outermost filled bar steps its side down one. A result with no PTO days is "give back".
   const aim = (side, n) => { const at = side === "L" ? base[0] : base[1]; return withSide(side, on && n === at ? n - 1 : n); };
-  const drop = () => shown.days.forEach(k => { if (k !== shown.keep) PTO.delete(k); });   // a reminder's own day anchors its group and stays; keep is null on a holiday group
+  const drop = () => shown.days.forEach(k => { if (k !== shown.keep || lad.ev) PTO.delete(k); });   // a reminder's own day anchors its group and stays; keep is null on a holiday group
   function paint(pv) {
     const b = pv ? breakAt(lad, ...withSide(pv.side, pv.n)) : shown, c = cost(b);
     card.className = "sug" + (on ? " on" : "") + (c.over ? " over" : "") + (pv && b.key !== shown.key ? " pv" : "");
@@ -1872,7 +1878,7 @@ $("pre-form").addEventListener("submit", ev => {
 for (const k of ["pre-a", "pre-b"]) { maskOn($(k)); $(k).addEventListener("input", () => { if ($("pre-err").textContent) preErr(""); }); }
 
 // ---------- wiring ----------
-function ptoChanged() { preBuild(); autoSync(); renderAuto(); computeSugs(); refreshYear(); renderDetail(); renderSugs(); renderPre(); renderBlocks(); renderMeter(); renderPersonal(); renderInputs(); }
+function ptoChanged() { majDemote(); preBuild(); autoSync(); renderAuto(); computeSugs(); refreshYear(); renderDetail(); renderSugs(); renderPre(); renderBlocks(); renderMeter(); renderPersonal(); renderInputs(); }
 function baseChanged() { ptoChanged(); }   // computeSugs now runs inside ptoChanged: personal anchors depend on the PTO set
 function filtersChanged() { computeSugs(); refreshYear(); renderDetail(); renderTree(); renderSugs(); renderBlocks(); }   // renderBlocks: a break is named from what is shown (PTO-139)
 

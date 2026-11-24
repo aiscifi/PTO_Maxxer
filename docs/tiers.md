@@ -42,3 +42,8 @@ On Calendar, and Off (not on the calendar). The record and the code keep "Major"
 **Major and PTO (Lief, chat 38, v0.7.x).** Stepping an event to Major requests PTO on each of its dates that is a workday (in the
 window, not past, not pre-approved). Leaving Major by a step, None or Reset takes back only the days that step added (`MAJPTO`,
 saved with the plan as `cal.mp`). Cards and break names then follow the one naming rule.
+
+**Event, card and PTO are linked (Lief, chat 38, v0.7.30).** A step to Major requests PTO only on the event's dates in the years
+the Events pills show (from Day details: the day that is open). The card of a Major event on a workday shows as taken, and its
+centre gives the day back. When the PTO a promotion placed is given back by any route (the card, the calendar, Reset in PTO
+Requests) and none of it is left, the event steps down to On Calendar.
