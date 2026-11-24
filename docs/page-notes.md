@@ -226,3 +226,9 @@ event's workdays and records them in `MAJPTO`; `majSync()` in `treeDone` clears 
 names are one line (ellipsis). The count is a bare number. Page checks (`t4.py` in the session): Ash Wednesday to Major adds PTO on
 02/10/2027 and 03/01/2028 and a card each; Off and Reset clear them; a Major Super Bowl names the Presidents' Day card and the
 PTO Requests break; More sports last; Day details rows 21px high; no page errors.
+
+**v0.7.y (chat 38, PTO-177).** The marked item row carries `.chg`, a chip with its state word and a cycle mark, the hint that the
+next click steps it. `catRow` keeps one row open per level: opening a row shuts its siblings and their children, then scrolls the
+row into view. The US fold of small sports is `sport/More Sports ...` (`build.py`). Page checks (`t5.py` in the session): opening
+Sporting events closes Popular; Golf closes Football; the chip reads "Off" then "On Calendar"; 35 events under More Sports ...;
+no page errors.

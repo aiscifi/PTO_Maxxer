@@ -345,7 +345,8 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .sel-list .dt { font-family: var(--f-data); font-size: 12px; color: var(--muted); }
 .sel-list .sw { width: 9px; height: 9px; border-radius: 50%; }
 .sel-list .l2 { grid-column: 2; display: flex; gap: 8px; align-items: baseline; min-width: 0; }   /* line 2: date, then category (Lief, chat 34) */
-.sel-list .leaf { font-size: 11px; color: var(--muted); }
+.sel-list .leaf { font-size: 11px; color: var(--muted); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sel-list .chg { margin-left: auto; flex: none; font-family: var(--f-data); font-size: 11px; font-weight: 600; color: var(--ink); border: 1px solid var(--ink); border-radius: 999px; padding: 0 7px; background: var(--surface); }   /* the marked row: its state, and the hint that the next click changes it (Lief, chat 38) */
 /* PTO-165 (Lief, chat 35): the tier reads from the name. Federal (0) and tier 1 bold and underlined, a federal row outlined too (Lief, 11/22: more recognizable than tier 1); tier 2 semibold; tier 3 regular; untiered muted. */
 .sel-list .t1 .en { font-weight: 700; }   /* no underline: it read as a link (Lief, chat 38) */ .sel-list .t2 .en { font-weight: 700; }
 .sel-list button.t1 { box-shadow: inset 0 0 0 1px var(--muted); }
