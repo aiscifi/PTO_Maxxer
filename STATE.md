@@ -3,14 +3,14 @@
 The one state file, maintained by Claude at the close of each session. Procedure is in `README.md`;
 style is in `docs/working-agreement.md`. Rows, statuses and the current version are not restated here:
 run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/23/2026 (chat 38 open: v0.7.u live).
+Last updated: 11/23/2026 (chat 38 open: v0.7.v live).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.7.u**, version id `1795473468-50ae`, sha256 `063cc3a0...6feeaa15c8` (checked against
-  `list_files` after the publish, chat 38). The next publish label is **v0.7.v**; past .z a label takes a suffix (v0.6.z.1).
+- Live version: **v0.7.v**, version id `1795479221-18c7`, sha256 `19ea6821...6a6989aa` (checked against
+  `list_files` after the publish, chat 38). The next publish label is **v0.7.w**; past .z a label takes a suffix (v0.6.z.1).
   Labels carry the backlog version being worked (Lief, chat 28).
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
@@ -74,7 +74,10 @@ for cards and breaks; US More sports (`regions.tsv`). v0.7.s before it added 83 
 
 **Chat 38 (11/23/2026), v0.7.u.** Built on his opening message: Popular Calendar Days rows by month (PTO-175); Preakness rows
 checked and kept, 2028 Belmont moved to a projected 06/10, African Games added 08/27 to 09/10/2027 as reported (PTO-162; reasons in
-`decisions/PTO-162.md`). Next: his UI changes to v0.7.t, which he lists in the chat; comment first, build on his word.
+`decisions/PTO-162.md`). He approved it all.
+**v0.7.v (his UX notes, PTO-177):** Show on calendar reworked: Days in your selection is its first row, rows open on a click and hold
+no state, events step in the selection style, one count, year pills. PTO-174, PTO-139, PTO-162 and PTO-175 closed on his word.
+For his review: the consequences listed in `decisions/PTO-177.md` (no one-click switch for a whole category is the main one).
 PTO-173 and PTO-157 stay held. He cannot answer a permission prompt raised by an agent Claude starts: tell agents to work from
 search results, not fetches.
 
@@ -132,7 +135,7 @@ Aggregators are finding aids and link targets, never the attesting source. Unatt
 chat 25): fetch only URLs returned by a search, linked from a fetched page, or pasted by Lief; if a
 fetch is denied, prompts or times out, record the entry as unread and carry on.
 
-**Waiting on Lief:** his UI changes to v0.7.t (chat 38).
+**Waiting on Lief:** his review of v0.7.v.
 
 ## The page
 
