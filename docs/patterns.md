@@ -18,7 +18,7 @@ from "Divergences" at the foot of this file. Correct a row when the page changes
 | 4 | Label over box | A named figure. Small uppercase label ABOVE a bordered box, figure alone inside | plain, total (ink fill), over (red figure) | Masthead balance row; PTO Maxxer per-year tallies (miniature); PTO Inputs column heads | `.mh` + `.cell`; `.ty` + `.tb`; `.pin-h` |
 | 5 | Sub-section | A part of a panel that opens on its own | open, closed, with a mark and a count at right | Unused since v0.6.q: Mandated days off became the Leave/Shutdown block of Special PTO, reached by a pill (PTO-149) | `details.mand`, `.mcount` |
 | 6 | Year heading | A list or grid that runs across years | - | Calendar (30px, rule after); PTO Maxxer (18px, rule above); Employer Holidays (14px mono, rule above) | `.ybreak`, `.sugyear`, `.lyear` |
-| 7 | Group heading | A small uppercase title over a group of rows | - | PTO Maxxer holiday name; Days in your selection; Day details links; weekday row; months of Popular Calendar Days (v0.7.u) | `.sughead`, `.sel-list h4`, `.links h4`, `.dow`, `.tree-mo` |
+| 7 | Group heading | A small uppercase title over a group of rows | - | PTO Maxxer holiday name; Days in your selection; Day details links; weekday row; months in every Show on calendar list (v0.7.v) | `.sughead`, `.sel-list h4`, `.links h4`, `.dow` |
 | 8 | Summary line | Two or three large figures with their labels and one line under | plain, over | PTO Requests | `.sumline` |
 | 9 | Legend | Key to the calendar marks | - | Calendar toolbar | `.legend`, `.lg` |
 | 10 | Boundary line | The edge of a pane: always drawn, drag to resize | rest (line color), hover and drag (blue) | Between the three columns | `.gutter` |
@@ -36,7 +36,7 @@ from "Divergences" at the foot of this file. Correct a row when the page changes
 | 14 | Cycling pill | One control that steps through three or more states | every state looks set; a year is tinted pink | Reminder: Recurring / year | `.plist .rep` |
 | 15 | Toggle pill | On or off | on = the PTO fill | Reminder: PTO | `.plist .ptoadd` |
 | 16 | Day toggle | A weekday that is on or off | off = crossed out; first day of a rotation = amber outline | Your Schedule week rows | `.week button` |
-| 17 | Checkbox row | A long list of things to include | checked, unchecked | Employer Holidays (box, name, date); Show on calendar tree (expander, box, swatch, name, count) | `.legal label`, `.node` |
+| 17 | Checkbox row | A long list of things to include | checked, unchecked | Employer Holidays (box, name, date). Show on calendar left this pattern at v0.7.v: its rows open on a click (`.node`: swatch at the top level only, name, Reset at the right while open) and the days under a row use the Days in your selection row (`.sel-list.in-tree`), which steps the event | `.legal label` |
 
 ## Acting
 

@@ -319,34 +319,28 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .sug.on.over .sugc .ratio { color: var(--pto-ink); }   /* on the solid warning colour since v0.4.f */
 .sug.over:not(.on) .sugc:hover .ratio { color: var(--ink); }
 
-/* category tree: checkbox rows at every level */
+/* Show on calendar (PTO-177): a row opens on a click; Reset holds its place at the right so nothing moves */
 .tree { display: flex; flex-direction: column; gap: 1px; margin-top: 8px; }
-.node { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto auto; gap: 8px; align-items: center; padding: 1px 4px 1px 2px; border-radius: 4px; }
-.node .st { display: grid; grid-template-columns: 10px minmax(0, 1fr); gap: 8px; align-items: center; text-align: left; border: 1px solid transparent; background: none; color: var(--ink); font: inherit; border-radius: 999px; padding: 3px 10px 3px 6px; cursor: pointer; min-width: 0; }
+.node { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 1px 4px 1px 0; border-radius: 4px; min-height: 28px; }
+.node .st { display: flex; gap: 8px; align-items: center; text-align: left; border: 1px solid transparent; background: none; color: var(--ink); font: inherit; border-radius: 999px; padding: 3px 10px 3px 6px; cursor: pointer; min-width: 0; }
 .node .st:hover { border-color: var(--ink); }
 .node .sw { width: 10px; height: 10px; border-radius: 50%; border: 1.500px solid var(--c); background: var(--c); }
-.node .nm { font-size: 13px; font-weight: 400; overflow: hidden; text-overflow: ellipsis; }
+.node .nm { font-size: 13px; font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .node.s-off .sw { background: none; border-color: var(--muted); } .node.s-off .nm { color: var(--muted); }
-.node.s-major .st { background: var(--pick); border-color: var(--line); } .node.s-major .nm { font-weight: 700; }
-.node.s-official .nm { font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
-.node.l1 { padding-left: 22px; } .node.l2 { padding-left: 44px; }
-.node .cnt { font-family: var(--f-data); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; grid-column: 4; }
-.node .clr { grid-column: 3; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-family: var(--f-data); font-size: 11px; font-weight: 600; border-radius: 999px; padding: 1px 7px; cursor: pointer; }
+.node.l1 { padding-left: 18px; } .node.l2 { padding-left: 36px; }
+.node .clr { grid-column: 2; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-family: var(--f-data); font-size: 11px; font-weight: 600; border-radius: 999px; padding: 1px 7px; cursor: pointer; }
 .node .clr:hover { border-color: var(--ink); color: var(--ink); }
-.tree-hint { padding-left: 50px; margin: 0 0 4px; }
-.tree-mo { font-family: var(--f-body); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 6px 0 2px; padding-left: 52px; }   /* group heading (patterns row 7) over a month of Popular Calendar Days */
+.tree-hint { padding-left: 24px; margin: 0 0 4px; }
 .sw { width: 12px; height: 12px; border-radius: 4px; background: var(--c); display: inline-block; flex: none; }
-.exp, .exp-sp { width: 22px; height: 22px; }
-.exp { border: none; background: none; border-radius: 4px; cursor: pointer; font-size: 10px; line-height: 1; color: var(--muted); display: grid; place-items: center; padding: 0; }
-.exp:hover { background: var(--off); color: var(--ink); }
-.exp::before { content: "▶"; transition: transform .15s; }
-.exp[aria-expanded="true"]::before { transform: rotate(90deg); }
 
 /* days in your selection */
 .sel-list { margin-top: 8px; max-height: 480px; overflow-y: auto; display: flex; flex-direction: column; scrollbar-gutter: stable; }
 .sel-list h4 { font-family: var(--f-body); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 8px 0 2px; position: sticky; top: 0; background: var(--surface); padding: 2px 0; z-index: 1; }
 .sel-list button { display: grid; grid-template-columns: 10px minmax(0, 1fr); gap: 2px 8px; align-items: baseline; text-align: left; border: none; background: none; padding: 4px; border-radius: 4px; cursor: pointer; font-size: 13px; }
 .sel-list button:hover, .sel-list button.cur { background: var(--bg); }
+.sel-list.in-tree { max-height: none; overflow: visible; margin: 0 0 6px; padding-left: 6px; } .sel-list.in-tree.l1 { padding-left: 24px; } .sel-list.in-tree.l2 { padding-left: 42px; }
+.sel-list.in-tree h4 { position: static; margin: 6px 0 2px; } .sel-list.in-tree .note { margin: 2px 0; }
+.sel-list .t4 .en, .sel-list .t4 .dt { color: var(--muted); } .sel-list .t4 .sw { background: none; border: 1.500px solid var(--muted); } .sel-list .t4 .i { opacity: .45; }   /* Off: faint */
 .sel-list .dt { font-family: var(--f-data); font-size: 12px; color: var(--muted); }
 .sel-list .sw { width: 9px; height: 9px; border-radius: 50%; }
 .sel-list .l2 { grid-column: 2; display: flex; gap: 8px; align-items: baseline; min-width: 0; }   /* line 2: date, then category (Lief, chat 34) */
@@ -358,7 +352,7 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .sel-list .tx .i { width: 14px; height: 14px; color: var(--muted); } .sel-list .ri .sol .i { width: 14px; height: 14px; } .sol { color: var(--ink); } .sol .i { width: 12px; height: 12px; color: var(--ink) !important; margin: 0 0 0 3px !important; }
 .tag.pay .i { width: 11px; height: 11px; color: var(--sel); vertical-align: -1px; }
 
-#vis-count, #sel-count { margin-left: auto; font: inherit; color: inherit; }   /* the tally sits at the right of the title, in the title's own type (Lief, chat 34) */
+#vis-count { margin-left: auto; font: inherit; color: inherit; }   /* the tally sits at the right of the title, in the title's own type (Lief, chat 34) */
 .sel-list .more-btn { display: block; text-align: center; color: var(--focus); font-weight: 600; font-size: 12px; margin-top: 6px; }
 
 /* ---- PTO-106 (Lief, chat 28): no scroll inside a scroll in the left pane ----
@@ -911,14 +905,10 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
       </div>
       <details class="panel" data-g="events" id="p-cats">
         <summary><h2 class="ph"><span class="pht"><span id="h-cats">Show on calendar</span><small id="vis-count"></small></span></h2></summary>
+        <div class="ypills" id="yp-sel" role="group" aria-label="Years listed"></div>
         <div class="tree" id="tree"></div>
       </details>
 
-      <details class="panel" data-g="events" id="p-sel">
-        <summary><h2 class="ph"><span class="pht"><span id="h-sel">Days in your selection</span><small id="sel-count"></small></span></h2></summary>
-        <div class="ypills" id="yp-sel" role="group" aria-label="Years listed"></div>
-        <div class="sel-list" id="sel-list"></div>
-      </details>
       <details class="panel" data-g="events" id="p-notes">
         <summary><h2 class="ph"><span class="pht"><span id="h-notes">Sources and Notes</span></span></h2></summary>
         <p class="sources">Dates come from the calendarr.com <a href="https://www.calendarr.com/united-states/observances-2027/" target="_blank" rel="noopener">2027</a> and <a href="https://www.calendarr.com/united-states/observances-2028/" target="_blank" rel="noopener">2028</a> lists, the <a href="https://www.un.org/en/observances/list-days-weeks" target="_blank" rel="noopener">UN list of international days</a> (days calendarr lacks are tagged UN) and a short set of religious and cultural dates calendarr lacks (tagged added; Hindu dates are approximate). Holidays abroad and state or provincial holidays come from the open-source date-holidays dataset; the UK uses England's list, and Washington's Native American Heritage Day was added by hand. Observance months come from Wikipedia's <a href="https://en.wikipedia.org/wiki/List_of_month-long_observances" target="_blank" rel="noopener">list of month-long observances</a> and its list of US presidential proclamations. Sporting events come from league and NCAA announcements; dates marked projected are not yet announced. Astronomical events come from IMO, NAOJ and timeanddate.com eclipse lists; supermoons use the 90%-of-perigee rule. Same-day duplicates are merged into one entry; search still finds the other names. Categories were assigned by keyword and then reviewed by hand; a few days may still be misfiled.</p>

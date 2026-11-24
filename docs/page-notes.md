@@ -202,3 +202,13 @@ Popular header off and back; Football Major gives Super Bowl cards and they clea
 `h4.tree-mo` month headings (the 15 full moons are one row, under January). Data: 2028 Belmont is the projected row on 06/10; African Games
 begin and end rows. Page check used (`t.py` in the session, against a build of v0.7.t): 41 Popular rows and 105 shown entries, both unchanged;
 row order by month; Preakness, Belmont and African Games dates; no page errors; light and dark screenshots.
+
+**v0.7.v (chat 38, PTO-177).** The Days in your selection panel is gone; `#yp-sel` and the count (`#vis-count`) sit in Show on calendar.
+`catRow` draws a category or subcategory row (click toggles `OPEN`; Reset while open); `evList` draws the days under it in a
+`.sel-list.in-tree` box (`data-key`), 100 at a time (`PGL`); `rowsOf(test)` gathers `[day, entry]` in the years of `YF.sel`; `stepKey`
+steps one row (`e<id>` an event, `b<bank id>` a federal holiday, `xin` the lead-in day). `US_HID` replaces `US_ON`. `KEEP` holds rows
+stepped Off inside Days in your selection until it closes. `LEAF` stays empty: `restore` turns a saved subcategory state into event
+states. `POP` is a plain list. Gone: `stRow`, `treeRow`, `stateOf`, `stepLeaves`, `setLeaf`, `countOf`, `countRange`, `canMajor`, `POP_MD`,
+`renderSelList`. Page checks used (`t2.py` in the session): 68 shown at load on 2027; twelve top rows; US Holidays list with
+12/31/2026 first and 01/01/2029 under 2028; lead-in Off and Reset; Football lists 7 in 2027 and a click raises the count;
+everything Off leaves nothing shown; Seasons and Sky Reset restores 25 full moons; no page errors; light, dark and 420px.
