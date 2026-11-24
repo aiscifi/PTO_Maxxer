@@ -707,37 +707,42 @@ const usReset = () => { US_HID.clear(); Object.assign(S.bank, PKG0()); bankSync(
 const usNone = () => { for (const h of BANK) { S.bank[h.id] = false; US_HID.add(h.id); } US_HID.add("in"); bankSync(); };
 // The fixed header of the Events tab: each piece sticks just under the one above it.
 function fixTops() { let top = getComputedStyle($("ltabs")).position === "sticky" ? $("ltabs").offsetHeight : 0;
-  for (const n of [document.querySelector('.left > .search[data-g="events"]'), document.querySelector("#p-cats > summary"), $("tree-fix")]) { if (!n || !n.offsetHeight) continue; n.style.top = top + "px"; top += n.offsetHeight; } }
+  for (const n of [document.querySelector('.left > .search[data-g="events"]'), document.querySelector("#p-cats > summary"), $("tree-fix")]) { if (!n || !n.offsetHeight) continue; n.style.top = top + "px"; top += n.offsetHeight; }
+  // An open category row, and the open subcategory under it, hold their place below the divider while their list scrolls, so
+  // they cannot read as members of Events Shown (Lief, chat 38). One row per level is open, so at most three stack.
+  for (const lv of [0, 1, 2]) { const n = document.querySelector(`#tree .node.open.l${lv}`); if (!n) continue; n.style.top = top + "px"; top += n.offsetHeight; } }
 addEventListener("resize", fixTops); $("p-cats").addEventListener("toggle", fixTops);
 function renderTree() {
   const el = $("tree"), fx = $("tree-top"); el.innerHTML = ""; fx.innerHTML = "";
-  const leafRows = (level, p, label, color, key = p) => { const evs = EV_OF.get(p) || [];
-    el.appendChild(catRow(level, key, label, color, evs.some(e => e.tier < T_OFF), () => { resetEvs(evs); treeDone(); }, allOf(evs)));
-    if (OPEN.has(key)) evList(el, level, key, rowsOf(e => e instanceof Ent && e.ps.includes(p))); };
+  // An open row and everything under it sit in one .sec box: the row sticks only while that box is on screen.
+  const add = (par, key, row) => { if (!OPEN.has(key)) { par.appendChild(row); return null; } const sec = document.createElement("div"); sec.className = "sec"; row.classList.add("open"); sec.appendChild(row); par.appendChild(sec); return sec; };
+  const leafRows = (par, level, p, label, color, key = p) => { const evs = EV_OF.get(p) || [];
+    const sec = add(par, key, catRow(level, key, label, color, evs.some(e => e.tier < T_OFF), () => { resetEvs(evs); treeDone(); }, allOf(evs)));
+    if (sec) evList(sec, level, key, rowsOf(e => e instanceof Ent && e.ps.includes(p))); };
   const shown = selRows();
   fx.appendChild(catRow(0, "sel", "Events Shown", "--ink", shown.length > 0, () => { EVS.clear(); LEAF.clear(); KEEP.clear(); usReset(); treeDone(); },
     { on: true, noAll: true, run: () => { KEEP.clear(); for (const e of BY_ID.values()) if (e.tier < T_OFF) setEv(e, T_OFF); usNone(); } }));   // no All: it would put every event on
   if (OPEN.has("sel")) evList(el, 0, "sel", KEEP.size ? rowsOf(e => visible(e) || KEEP.has(keyOf(e))) : shown, "Nothing is on the calendar in the years selected. Open a category below and click a day to add it.");
   { const hr = document.createElement("div"); hr.className = "tree-rule"; fx.appendChild(hr); }   // Events Shown is a summary of the rows below, not one of them
   const us = rowsOf(usRow);
-  el.appendChild(catRow(0, "us-hol", US_HOL, TOPC.bank, us.some(r => visible(r[1])), () => { usReset(); treeDone(); },
+  let sec = add(el, "us-hol", catRow(0, "us-hol", US_HOL, TOPC.bank, us.some(r => visible(r[1])), () => { usReset(); treeDone(); },
     { on: us.every(r => visible(r[1])), run: on => { if (!on) return usNone(); US_HID.clear(); const f = PKG0(); for (const h of BANK) if (f[h.id]) S.bank[h.id] = true; bankSync(); } }));
-  if (OPEN.has("us-hol")) evList(el, 0, "us-hol", us);
-  el.appendChild(catRow(0, "popular", "Popular Calendar Days", "--c-common", POP.some(e => e.tier < T_OFF), () => { resetEvs(POP); treeDone(); }, allOf(POP)));
-  if (OPEN.has("popular")) evList(el, 0, "popular", rowsOf(e => e instanceof Ent && e.t0 < T_OFF));
+  if (sec) evList(sec, 0, "us-hol", us);
+  sec = add(el, "popular", catRow(0, "popular", "Popular Calendar Days", "--c-common", POP.some(e => e.tier < T_OFF), () => { resetEvs(POP); treeDone(); }, allOf(POP)));
+  if (sec) evList(sec, 0, "popular", rowsOf(e => e instanceof Ent && e.t0 < T_OFF));
   for (const t of TOP) {
     const node = TREE[t.id]; if (!node) continue;
     const lv = LEAVES_OF(t.id);
-    if (lv.length === 1) { leafRows(0, lv[0], t.name, t.c, t.id); continue; }   // one list: the row opens straight onto its days
+    if (lv.length === 1) { leafRows(el, 0, lv[0], t.name, t.c, t.id); continue; }   // one list: the row opens straight onto its days
     const evs = evsOf(lv);
-    el.appendChild(catRow(0, t.id, t.name, t.c, evs.some(e => e.tier < T_OFF), () => { resetEvs(evs); treeDone(); }, allOf(evs)));
-    if (!OPEN.has(t.id)) continue;
-    if (t.hint) { const h = document.createElement("div"); h.className = "hint tree-hint"; h.textContent = t.hint; el.appendChild(h); }
-    for (const p of [...node.leaves].sort(byLeaf)) leafRows(1, p, leafName(p), null);
+    const top = add(el, t.id, catRow(0, t.id, t.name, t.c, evs.some(e => e.tier < T_OFF), () => { resetEvs(evs); treeDone(); }, allOf(evs)));
+    if (!top) continue;
+    if (t.hint) { const h = document.createElement("div"); h.className = "hint tree-hint"; h.textContent = t.hint; top.appendChild(h); }
+    for (const p of [...node.leaves].sort(byLeaf)) leafRows(top, 1, p, leafName(p), null);
     for (const s of Object.keys(node.subs).sort((a, b) => a.localeCompare(b))) {
       const key = t.id + "/" + s, sl = node.subs[s], se = evsOf(sl);
-      el.appendChild(catRow(1, key, s, null, se.some(e => e.tier < T_OFF), () => { resetEvs(se); treeDone(); }, allOf(se)));
-      if (OPEN.has(key)) for (const p of [...sl].sort(byLeaf)) leafRows(2, p, leafName(p), null);
+      const sub = add(top, key, catRow(1, key, s, null, se.some(e => e.tier < T_OFF), () => { resetEvs(se); treeDone(); }, allOf(se)));
+      if (sub) for (const p of [...sl].sort(byLeaf)) leafRows(sub, 2, p, leafName(p), null);
     }
   }
   fixTops();
