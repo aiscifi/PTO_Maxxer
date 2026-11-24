@@ -10,9 +10,9 @@ its tier. Numbers are the values in `events.tsv`, `curation.tsv` and the page (`
 | Calendar: day-off shading | Yes | No | No | No |
 | Calendar: name and icon in the cell | Yes | Yes | Yes | No |
 | Counts as a day off (streaks, balance, engine) | Yes | No | No | No |
-| Days in your selection | Listed, bold and underlined | Listed, bold | Listed, regular | Not listed |
+| Days in your selection | Listed, bold | Listed, bold | Listed, regular | Not listed |
 | Day details | Main list, "Official" | Main list, "Major" | Main list, "On calendar" | Under "more, not on the calendar", "Off" |
-| Show on calendar event row look | Bold, underlined, outlined | Bold | Regular | Faint, hollow swatch |
+| Show on calendar event row look | Bold, outlined (no underline, v0.7.w: it read as a link) | Bold | Regular | Faint, hollow swatch |
 | PTO Maxxer card | One for its block of days off | On a regular day off: one for its block, unless a holiday already anchors it. On a workday: only once that day is PTO | None | None |
 | Names a card and a break | Yes, first | Yes, after Official | No | No |
 | Auto-plan | Builds on its card | Builds on its card when one exists | Not used | Not used |
@@ -25,7 +25,9 @@ Rules that sit beside the table:
 1. **Names.** Rank by tier, then date; the first two are shown ("Juneteenth + Father's Day"). Three or more Official names give
    the month. A break with no Official or Major day takes its start month.
 2. **Clicks (PTO-177, chat 38).** Only an event holds a state. It steps Off, On calendar, Major, Off (Off, On where Major is not
-   allowed) from any list in Show on calendar and from Day details. A category or subcategory row only opens and closes; it reads
+   allowed) from any list in Show on calendar and from Day details. In a list the first click marks the row (day into view, Day
+   details shown); a click on the marked row steps it (v0.7.w). An open row also carries All / None: All puts what is Off on the
+   calendar and leaves Major alone; None takes everything off. A category or subcategory row only opens and closes; it reads
    regular while anything under it is on and faint when nothing is. While open it carries Reset, which returns what it holds to
    its defaults. A plan saved with a subcategory state is read into event states.
 3. **US Holidays.** Each federal holiday steps shown and Off (the label only; it never changes days off). The day before the

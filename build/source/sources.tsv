@@ -2,7 +2,7 @@
 id	label	tag
 calendarr	calendarr.com 2027 list	
 UN	UN list of international days	UN
-added	Added by hand	added
+added	Added by hand	
 world	date-holidays (national)	
 regional	date-holidays (state/province)	
 astro	Computed (ephem, Pacific time)	
