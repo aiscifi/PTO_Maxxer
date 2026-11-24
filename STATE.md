@@ -3,14 +3,14 @@
 The one state file, maintained by Claude at the close of each session. Procedure is in `README.md`;
 style is in `docs/working-agreement.md`. Rows, statuses and the current version are not restated here:
 run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/24/2026 (chat 38 closed: v0.7.31 live).
+Last updated: 11/24/2026 (chat 39 open: v0.7.32 live).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.7.31**, version id `1795530270-042c`, sha256 `de6d8bd6...931d342062` (checked against
-  `list_files` after the publish, chat 38). The next publish label is **v0.7.32**: after `.z` a label is the count of publishes in that version (Lief, chat 38).
+- Live version: **v0.7.32**, version id `1795533156-f397`, sha256 `98df79eb...6125d9a2` (checked against
+  `list_files` after the publish, chat 39). The next publish label is **v0.7.33**: after `.z` a label is the count of publishes in that version (Lief, chat 38).
   Labels carry the backlog version being worked (Lief, chat 28).
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
@@ -40,7 +40,15 @@ edit to a source or to `events.tsv`. A subcategory name comes from its source (`
 **Chat 38 closed 11/24/2026.** v0.7.u to v0.7.31 all confirmed by Lief. Closed on his word: PTO-139, PTO-162, PTO-174, PTO-175,
 PTO-177. Nothing waits on him.
 
-### Chat 39 opens here
+### Chat 39 (open)
+
+**v0.7.32 (PTO-178), built to test; awaits his review.** The row title is the pill: first click opens, further clicks step All, None,
+Reset, and the last step closes; a row holding his own selections gets one more step that brings them back. No All on Events
+Shown or US Holidays. Reset on US Holidays returns the set made in Inputs. He is concerned that a second click no longer closes
+a row; reversion is one commit (`git revert` of the PTO-178 add). Assumed, for him to confirm: no All on US Holidays; status
+words All and None read from the row, on open rows only.
+
+### Chat 39 opened here
 
 No item is owed to him. He said in chat 38 he will review, within 0.7, whether the long lists need sub-subcategories. Left
 as he confirmed it, in case he returns to them: personal reminder cards keep their own rule (the reminder's PTO day stays when
