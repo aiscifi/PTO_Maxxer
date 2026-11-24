@@ -262,3 +262,8 @@ workday anchor carries `ev`, so the ladder (`lad.ev`) lets the card read taken o
 Page checks (`t9.py` in the session), his sequence: None on Events Shown, National Patriots' Day (Canada) to On Planner gives
 PTO on 05/24/2027 only, one card, taken; the card's centre clears the PTO and the event reads On Calendar; clearing all PTO
 does the same; no page errors.
+
+**v0.7.31 (chat 38, PTO-177).** `MAJHELD` (saved as `cal.mh`): workdays whose PTO was given back from an event card's centre.
+Such a day keeps its anchor in `computeSugs`, is skipped by `majDemote` and `majSync`, and leaves the set once it is PTO again.
+Page checks: centre click clears the PTO and the PTO Requests card, the card stays untaken and the event On Planner; a second
+click retakes; Reset in PTO Requests steps the event down; stepping a held event Off clears everything; no page errors.
