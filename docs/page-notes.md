@@ -267,3 +267,13 @@ does the same; no page errors.
 Such a day keeps its anchor in `computeSugs`, is skipped by `majDemote` and `majSync`, and leaves the set once it is PTO again.
 Page checks: centre click clears the PTO and the PTO Requests card, the card stays untaken and the event On Planner; a second
 click retakes; Reset in PTO Requests steps the event down; stepping a held event Off clears everything; no page errors.
+
+**v0.7.32 (chat 39, PTO-178).** The row pill (`.clr`) is gone: `catRow`'s title button `.st` is the pill. `CYC` holds, per open row,
+`{ i, snap }` (the step last taken and `takeSnap`'s copy of EVS, S.bank, US_HID, MAJPTO, MAJHELD); `plan()` gives the next step
+(All passed over when everything is on; `Mine`, the remembered selections, added when `snap.custom`); the last step calls `shut`.
+`putSnap` restores a row's scope (`sc`: `evs`, `bank`). `BULK` marks a title step; `setEv` outside it, `stepKey` and the Inputs
+handlers clear `CYC`. `.stw` is the status word and mark in the open title. `INBANK` is Employer Holidays as last set in Inputs
+(`cal.ib`); `usReset` returns it. US Holidays has no All. Page checks (`t178.py` in the session): Football 68, All 74, None 67,
+Reset and close 68; with one event stepped by hand 69, All 74, None 67, Reset 68 (stays open), remembered 69 and close; Sporting
+events All 221; US Holidays None unticks 12, Reset returns the set chosen in Inputs; Events Shown None 0; no page errors; light,
+dark and 420px.
