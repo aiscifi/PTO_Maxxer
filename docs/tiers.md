@@ -26,15 +26,15 @@ Rules that sit beside the table:
    the month. A break with no Official or Major day takes its start month.
 2. **Clicks (PTO-177, chat 38).** Only an event holds a state. It steps Off, On calendar, Major, Off (Off, On where Major is not
    allowed) from any list in Show on calendar and from Day details. In a list the first click marks the row (day into view, Day
-   details shown); a click on the marked row steps it (v0.7.w). An open row also carries All / None: All puts what is Off on the
-   calendar and leaves Major alone; None takes everything off. A category or subcategory row only opens and closes; it reads
+   details shown); a click on the marked row steps it (v0.7.w). An open row carries one pill that clicks through All, None, Reset (v0.7.28): it does what it reads, then reads the next.
+   All puts what is Off on the calendar and leaves Major alone; None takes everything off. A category or subcategory row only opens and closes; it reads
    regular while anything under it is on and faint when nothing is. While open it carries Reset, which returns what it holds to
    its defaults. A plan saved with a subcategory state is read into event states.
-3. **US Holidays.** Each federal holiday steps shown and Off (the label only; it never changes days off). The day before the
-   window and New Year's Day after it are listed with the nearest year.
-4. **Popular Calendar Days.** A pointer list, not a category: every event that loads On or Major, one row per name. Each event
-   lives in a category below it.
-5. **Personal Reminders** are not tiered: always shown, and they anchor a card by the rule Major uses.
+3. **US Holidays (two-way since v0.7.28, Lief, chat 38).** A federal holiday steps Official (on in Employer Holidays: a day
+   off), Off (unlabeled, a workday), On Planner (labeled, a workday), Official. Events and Inputs show the same thing: a step,
+   None, All or Reset in Events changes Employer Holidays and so the PTO Maxxer cards; a tick in Inputs changes the row in
+   Events. Reset returns Employer Holidays to the Federal set. An observed alternate follows its holiday. The day before the
+   window is label only.
 
 **Words on the page (Lief, chat 38, v0.7.x).** Day details and the list hover text name the four states Official, On Planner (Major),
 On Calendar, and Off (not on the calendar). The record and the code keep "Major".
