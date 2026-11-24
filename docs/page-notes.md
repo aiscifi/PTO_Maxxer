@@ -212,3 +212,10 @@ states. `POP` is a plain list. Gone: `stRow`, `treeRow`, `stateOf`, `stepLeaves`
 `renderSelList`. Page checks used (`t2.py` in the session): 68 shown at load on 2027; twelve top rows; US Holidays list with
 12/31/2026 first and 01/01/2029 under 2028; lead-in Off and Reset; Football lists 7 in 2027 and a click raises the count;
 everything Off leaves nothing shown; Seasons and Sky Reset restores 25 full moons; no page errors; light, dark and 420px.
+
+**v0.7.w (chat 38, PTO-177).** `catRow` takes `all` (`allOf(evs)`: the All / None pill, `.clr.all`; Reset is `.clr.rst`). `LASTROW` gives
+the last row clicked `.node.last` (outline). `CUR` is the marked item row: the tree click handler marks first (Day details tab, day
+centered) and steps only the marked row. `placeOf` no longer shows `plS`. First row titled "Events Selected for Display". The
+`added` source tag is blank in `sources.tsv`. Page checks (`t3.py` in the session): two-step click; All 74, None 67, Reset 68 on
+Football; outline on the last row; the two renames; no `added` tags; a Major Super Bowl joins the Presidents' Day card name and
+a Major workday event gets its card once the day is PTO; no page errors.
