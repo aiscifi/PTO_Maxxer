@@ -256,3 +256,9 @@ as On Planner; Football pill reads All, None, Reset, All with counts 74, 67, 68;
 `.node.open`, sticky, and `fixTops` stacks the open rows of levels 0 to 2 under the fixed block. z-index: search 6, fixed block 4,
 open rows 3 / 2 / 1 so a deeper row leaves beneath its parent. Page checks: three levels open hold at 347 / 376 / 405 px while
 the list scrolls; at the end of a section its row leaves under the parent row; 420px wide holds the same stack; no page errors.
+
+**v0.7.30 (chat 38, PTO-177).** `stepEv(e, days)` takes the day filter; `majDemote()` runs first in `ptoChanged`; an event's
+workday anchor carries `ev`, so the ladder (`lad.ev`) lets the card read taken on its own PTO day and `drop()` removes that day.
+Page checks (`t9.py` in the session), his sequence: None on Events Shown, National Patriots' Day (Canada) to On Planner gives
+PTO on 05/24/2027 only, one card, taken; the card's centre clears the PTO and the event reads On Calendar; clearing all PTO
+does the same; no page errors.
