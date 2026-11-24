@@ -277,3 +277,12 @@ handlers clear `CYC`. `.stw` is the status word and mark in the open title. `INB
 Reset and close 68; with one event stepped by hand 69, All 74, None 67, Reset 68 (stays open), remembered 69 and close; Sporting
 events All 221; US Holidays None unticks 12, Reset returns the set chosen in Inputs; Events Shown None 0; no page errors; light,
 dark and 420px.
+
+**v0.7.33 (chat 39, PTO-178, PTO-179, PTO-154).** v0.7.32's title steps are reversed: `.st` opens and closes; the row pill `.clr` is back
+and reads the row's state (`Default`, `All`, `None`, `Custom`), each click stepping to the next. `CYC` holds `{ mode, snap, ids, bank }`
+per row and outlives a close; `cycDrop(e)` (from `setEv` outside `BULK`, `stepKey`, the Inputs handlers) removes the entries that cover
+a change by hand; a pill step removes the entries of rows sharing its events. `.stw` is gone. PTO Maxxer: `SUGSHUT` holds folded
+years, `.sugyear button` toggles; `#auto` is a `details` with a `summary.sugyear`. Page checks (`t33.py` in the session): Football
+Default 68, All 74, None 67, Default 68; one event by hand reads Custom 69, then Default, All, None, Custom 69; memory survives a
+step on Baseball; Sporting events Custom returns 75 after Default 68, All 221, None 67; US Holidays None unticks 12; folding 2027
+leaves 13 of 27 cards and Auto-plan still runs; no page errors; light and dark.

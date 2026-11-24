@@ -105,6 +105,13 @@ button, input, select { font: inherit; color: inherit; }
 .lyear:first-child { border-top: none; margin-top: 0; padding-top: 0; }
 .sugyear { font-family: var(--f-display); font-size: 18px; margin: 10px 0 0; padding-top: 6px; border-top: 2px solid var(--line); }
 .sugyear:first-child { border-top: none; margin-top: 0; padding-top: 0; }
+/* PTO-179, PTO-154: a year's cards and Auto-plan fold away on a click of their heading; no open/close mark, as the panels */
+.sugyear button { all: unset; display: flex; align-items: baseline; gap: 8px; width: 100%; cursor: pointer; border-radius: 4px; }
+.sugyear button:focus-visible, .auto > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.sugyear.shut span, .auto:not([open]) > summary { color: var(--muted); }
+.sugyear small { font-family: var(--f-data); font-size: 11px; font-weight: 600; color: var(--muted); }
+.auto > summary { cursor: pointer; list-style: none; } .auto > summary::-webkit-details-marker { display: none; }
+.auto > summary.sugyear { border-top: 2px solid var(--line); margin-top: 10px; padding-top: 6px; }
 
 /* ---- three-column desk; column widths are adjustable with the gutters (in memory only) ---- */
 /* PTO-126: PTO Requests gives up width, down to 260px, so the calendar opens two months side by side
@@ -329,11 +336,9 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .node.s-off .sw { background: none; border-color: var(--muted); } .node.s-off .nm { color: var(--muted); }
 .node.l1 { padding-left: 18px; } .node.l2 { padding-left: 36px; }
 .node.last .st { border-color: var(--ink); }   /* the row last clicked: a breadcrumb back */
-/* PTO-178: an open row's title is the pill -- the selected look -- and reads what the row holds; the mark says a click steps it */
-.node.open .st { background: var(--pick); box-shadow: inset 0 0 0 2px var(--ink); }
-.node.open .nm, .node.open.s-off .nm { font-weight: 700; color: var(--ink); }
-.node .st { width: 100%; }
-.node .stw { margin-left: auto; flex: none; min-width: 7ch; text-align: right; white-space: nowrap; font-family: var(--f-data); font-size: 11px; font-weight: 600; color: var(--ink); }
+/* PTO-178: the pill at the right of an open row reads the row's state and steps it (a cycling pill, patterns row 14); its width is held */
+.node .clr { border: 1px solid var(--ink); background: var(--surface); color: var(--ink); font-family: var(--f-data); font-size: 11px; font-weight: 600; border-radius: 999px; padding: 1px 7px; cursor: pointer; min-width: 9ch; text-align: center; }
+.node .clr:hover { background: var(--pick); }
 .sec { display: flex; flex-direction: column; gap: 1px; }
 .node.open { position: sticky; z-index: 3; background: var(--surface); } .node.open.l1 { z-index: 2; } .node.open.l2 { z-index: 1; }   /* a deeper row leaves beneath its parent */   /* top set by fixTops */
 .tree-rule { border-top: 1px solid var(--line); margin: 5px 0 0; }
@@ -637,7 +642,7 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 /* PTO-129: one accrual rate box per year */
 .pin-rates { flex-wrap: wrap; } .pin-rates[hidden] { display: none; } .pin-rates .prt { flex: 1 0 100%; } .pin-rates .prb { display: flex; gap: 14px; } .pin-rates label { display: inline-flex; align-items: center; gap: 6px; font-family: var(--f-data); } .pin-rates label[hidden] { display: none; }
 /* PTO-022, PTO-021: Auto-plan, under the year pills. Label over pills (rows 4 and 12), a text entry (27), a button (18), a status line (36), a text button (23). */
-.auto { margin-top: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.auto { padding-bottom: 10px; border-bottom: 1px solid var(--line); }
 .auto .pin-h { margin-top: 8px; } .auto .ypills { margin-top: 4px; }
 .auto .au4 { grid-auto-flow: row; grid-template-columns: 1fr 1.45fr .8fr 1fr; }
 .aurow { display: flex; align-items: flex-end; gap: 8px; margin-top: 2px; }
@@ -903,7 +908,8 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
       <details class="panel" data-g="maxxer" id="p-sug" open>
         <summary><h2 class="ph"><span class="pht"><span id="h-sug">PTO Maxxer</span><small id="sug-count"></small></span></h2></summary>
         <div class="ypills" id="yp-sug" role="group" aria-label="Years listed"></div>
-        <div class="auto" id="auto" role="group" aria-label="Auto-plan">
+        <details class="auto" id="auto" open>
+          <summary class="sugyear" title="Click to show or hide Auto-plan">Auto-plan</summary>
           <div class="pin-h">Strategy</div>
           <div class="ypills au4" id="au-strat" role="group" aria-label="Strategy"></div>
           <div class="aurow">
@@ -912,7 +918,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
           </div>
           <p class="toast" id="au-msg" role="status"></p>
           <button class="madd" type="button" id="au-undo" hidden>Remove Auto-plan's days</button>
-        </div>
+        </details>
         <div class="sugs" id="sugs"></div>
       </details>
 
