@@ -603,7 +603,7 @@ const YP = [], paintYearPills = () => YP.forEach(f => f());
     top[from] = LEFT.scrollTop; LEFT.dataset.tab = t;
     TABS.forEach(b => { const on = b.dataset.t === t; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
     if (FIRST[t]) { $(FIRST[t]).open = true; delete FIRST[t]; }
-    LEFT.scrollTop = top[t] || 0;
+    fixTops(); LEFT.scrollTop = top[t] || 0;
   };
   TABS.forEach((b, x) => {
     b.addEventListener("click", () => setTab(b.dataset.t));
@@ -690,17 +690,21 @@ function stepKey(k) {
   if (k[0] === "e") return stepEv(BY_ID.get(+k.slice(1))) >= T_OFF;
   const id = k.slice(1); US_HID.has(id) ? US_HID.delete(id) : US_HID.add(id); return US_HID.has(id);
 }
+// The fixed header of the Events tab: each piece sticks just under the one above it.
+function fixTops() { let top = getComputedStyle($("ltabs")).position === "sticky" ? $("ltabs").offsetHeight : 0;
+  for (const n of [document.querySelector('.left > .search[data-g="events"]'), document.querySelector("#p-cats > summary"), $("tree-fix")]) { if (!n || !n.offsetHeight) continue; n.style.top = top + "px"; top += n.offsetHeight; } }
+addEventListener("resize", fixTops); $("p-cats").addEventListener("toggle", fixTops);
 function renderTree() {
-  const el = $("tree"); el.innerHTML = "";
+  const el = $("tree"), fx = $("tree-top"); el.innerHTML = ""; fx.innerHTML = "";
   const leafRows = (level, p, label, color, key = p) => { const evs = EV_OF.get(p) || [];
     el.appendChild(catRow(level, key, label, color, evs.some(e => e.tier < T_OFF), () => { resetEvs(evs); treeDone(); }, allOf(evs)));
     if (OPEN.has(key)) evList(el, level, key, rowsOf(e => e instanceof Ent && e.ps.includes(p))); };
   const shown = selRows();
-  el.appendChild(catRow(0, "sel", "Events Shown", "--ink", shown.length > 0, () => { EVS.clear(); LEAF.clear(); US_HID.clear(); KEEP.clear(); treeDone(); },
+  fx.appendChild(catRow(0, "sel", "Events Shown", "--ink", shown.length > 0, () => { EVS.clear(); LEAF.clear(); US_HID.clear(); KEEP.clear(); treeDone(); },
     shown.length ? { on: true, run: () => { KEEP.clear(); for (const e of BY_ID.values()) if (e.tier < T_OFF) setEv(e, T_OFF); for (const k of US_KEYS()) US_HID.add(k); } } : null));   // None only: All would put every event on
   if (OPEN.has("sel")) { const h = document.createElement("div"); h.className = "hint tree-hint"; h.textContent = "All calendar items shown"; el.appendChild(h); }
   if (OPEN.has("sel")) evList(el, 0, "sel", KEEP.size ? rowsOf(e => visible(e) || KEEP.has(keyOf(e))) : shown, "Nothing is on the calendar in the years selected. Open a category below and click a day to add it.");
-  { const hr = document.createElement("div"); hr.className = "tree-rule"; el.appendChild(hr); }   // Events Shown is a summary of the rows below, not one of them
+  { const hr = document.createElement("div"); hr.className = "tree-rule"; fx.appendChild(hr); }   // Events Shown is a summary of the rows below, not one of them
   const us = rowsOf(usRow);
   el.appendChild(catRow(0, "us-hol", US_HOL, TOPC.bank, us.some(r => visible(r[1])), () => { US_HID.clear(); treeDone(); },
     { on: !US_HID.size, run: on => { US_HID.clear(); if (!on) for (const k of US_KEYS()) US_HID.add(k); } }));
@@ -722,6 +726,7 @@ function renderTree() {
       if (OPEN.has(key)) for (const p of [...sl].sort(byLeaf)) leafRows(2, p, leafName(p), null);
     }
   }
+  fixTops();
 }
 // The first click on a day in any list marks it, brings it into view on the calendar and shows Day details; a click on the
 // marked row steps it (Lief, chat 38).

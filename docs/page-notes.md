@@ -237,3 +237,9 @@ no page errors.
 below; open, it carries the hint "All calendar items shown". Data: `Running & Athletics` (was `Running & other`); X Games summer
 is `Action sports`, folded into More Sports ... by `regions.tsv`. Page checks: hint and rule present; chip gone after Reset;
 19 events under Running and Athletics; no page errors.
+
+**v0.7.27 (chat 38, PTO-177).** Fixed header of the Events tab: the search bar, `#p-cats > summary`, and `#tree-fix` (year pills,
+`#tree-top` with the Events Shown row and the divider) are `position: sticky`; `fixTops()` stacks their `top` values under the tab
+bar (run from `renderTree`, the tab switch, resize and the panel toggle). Lists, the Events Shown list included, are in `#tree`
+and scroll beneath. Page checks: at scrollTop 900 and 1500 the four pieces hold at 182/236/277 px; search results open above
+them; dark; 420px wide (page scroll) holds the same stack; no page errors.
