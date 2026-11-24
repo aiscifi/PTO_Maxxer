@@ -232,3 +232,8 @@ next click steps it. `catRow` keeps one row open per level: opening a row shuts 
 row into view. The US fold of small sports is `sport/More Sports ...` (`build.py`). Page checks (`t5.py` in the session): opening
 Sporting events closes Popular; Golf closes Football; the chip reads "Off" then "On Calendar"; 35 events under More Sports ...;
 no page errors.
+
+**v0.7.z (chat 38, PTO-177).** Reset clears `CUR` (the chip). `.tree-rule` divides Events Shown (and its open list) from the rows
+below; open, it carries the hint "All calendar items shown". Data: `Running & Athletics` (was `Running & other`); X Games summer
+is `Action sports`, folded into More Sports ... by `regions.tsv`. Page checks: hint and rule present; chip gone after Reset;
+19 events under Running and Athletics; no page errors.

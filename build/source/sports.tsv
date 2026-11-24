@@ -51,8 +51,8 @@ date	name	sport	status	source
 2027-01-31	Australian Open (tennis) final day	Tennis	confirmed	https://www.melbournepark.com.au/event/australian-open-2027/
 2027-07-11	Wimbledon final day	Tennis	confirmed	https://www.lta.org.uk/fan-zone/wimbledon-championships/news/preview-player-list-draw-order-of-play-scores-and-how-to-watch
 2027-09-12	U.S. Open (tennis) final day	Tennis	confirmed	https://www.wtatennis.com/tournaments/905/us-open/2027
-2027-04-19	Boston Marathon	Running & other	confirmed	https://www.endurancesportswire.com/2027-boston-marathon-presented-by-bank-of-america-registration-update/
-2027-10-10	Chicago Marathon	Running & other	confirmed	https://marathonhandbook.com/chicago-marathon-2027-registration/
+2027-04-19	Boston Marathon	Running & Athletics	confirmed	https://www.endurancesportswire.com/2027-boston-marathon-presented-by-bank-of-america-registration-update/
+2027-10-10	Chicago Marathon	Running & Athletics	confirmed	https://marathonhandbook.com/chicago-marathon-2027-registration/
 2027-07-02	Tour de France begins	Cycling	confirmed	https://www.cyclingweekly.com/racing/tour-de-france-2027-route-revealed
 2027-07-25	Tour de France ends	Cycling	confirmed	https://www.cyclingweekly.com/racing/tour-de-france-2027-route-revealed
 2028-06-24	Tour de France begins	Cycling	confirmed	https://www.cyclingnews.com/pro-cycling/racing/tour-de-france-2028-to-shift-to-june-start-with-champagne-on-the-menu-in-home-grand-depart/
@@ -62,16 +62,16 @@ date	name	sport	status	source
 2027-06-05	UEFA Champions League final	Soccer	confirmed	https://www.uefa.com/uefachampionsleague/news/029d-1eb2d5faf53c-d67c9fed04fa-1000--2027-uefa-champions-league-final-estadio-metropolitano
 2028-06-09	UEFA Euro 2028 begins (Cardiff)	Soccer	confirmed	https://www.uefa.com/euro2028/news/029f-1f2f36424d97-2486810a0d57-1000--euro-2028-tournament-schedule-confirmed-when-and-where-are-the-fixtures/
 2028-07-09	UEFA Euro 2028 final (London)	Soccer	confirmed	https://www.uefa.com/euro2028/news/029f-1f2f36424d97-2486810a0d57-1000--euro-2028-tournament-schedule-confirmed-when-and-where-are-the-fixtures/
-2027-03-07	Tokyo Marathon	Running & other	confirmed	https://www.marathon.tokyo/en/about/outline/
-2027-04-24	London Marathon	Running & other	confirmed	https://www.worldmarathonmajors.com/content-hub/tcs-london-marathon-will-expand-into-a-two-day-event-in-2027
-2027-04-25	London Marathon	Running & other	confirmed	https://www.worldmarathonmajors.com/content-hub/tcs-london-marathon-will-expand-into-a-two-day-event-in-2027
-2027-05-23	Cape Town Marathon	Running & other	confirmed	https://capetownmarathon.com/FAQ/
-2027-08-29	Sydney Marathon	Running & other	confirmed	https://www.tcssydneymarathon.com/marathon
-2027-09-26	Berlin Marathon	Running & other	confirmed	https://www.visitberlin.de/en/event/generali-berlin-marathon-2027
-2027-09-10	World Athletics Championships begin (Beijing)	Running & other	confirmed	https://worldathletics.org/competitions/world-athletics-championships/beijing27/news/press-releases/wch-beijing-27-timetable
-2027-09-19	World Athletics Championships end (Beijing)	Running & other	confirmed	https://worldathletics.org/competitions/world-athletics-championships/beijing27/news/press-releases/wch-beijing-27-timetable
-2028-03-03	World Athletics Indoor Championships begin (Bhubaneswar)	Running & other	confirmed	https://athleticsweekly.com/news/meetings/world-indoor-champs-go-to-odisha-in-2028-and-astana-in-2030-1040010398/
-2028-03-05	World Athletics Indoor Championships end (Bhubaneswar)	Running & other	confirmed	https://athleticsweekly.com/news/meetings/world-indoor-champs-go-to-odisha-in-2028-and-astana-in-2030-1040010398/
+2027-03-07	Tokyo Marathon	Running & Athletics	confirmed	https://www.marathon.tokyo/en/about/outline/
+2027-04-24	London Marathon	Running & Athletics	confirmed	https://www.worldmarathonmajors.com/content-hub/tcs-london-marathon-will-expand-into-a-two-day-event-in-2027
+2027-04-25	London Marathon	Running & Athletics	confirmed	https://www.worldmarathonmajors.com/content-hub/tcs-london-marathon-will-expand-into-a-two-day-event-in-2027
+2027-05-23	Cape Town Marathon	Running & Athletics	confirmed	https://capetownmarathon.com/FAQ/
+2027-08-29	Sydney Marathon	Running & Athletics	confirmed	https://www.tcssydneymarathon.com/marathon
+2027-09-26	Berlin Marathon	Running & Athletics	confirmed	https://www.visitberlin.de/en/event/generali-berlin-marathon-2027
+2027-09-10	World Athletics Championships begin (Beijing)	Running & Athletics	confirmed	https://worldathletics.org/competitions/world-athletics-championships/beijing27/news/press-releases/wch-beijing-27-timetable
+2027-09-19	World Athletics Championships end (Beijing)	Running & Athletics	confirmed	https://worldathletics.org/competitions/world-athletics-championships/beijing27/news/press-releases/wch-beijing-27-timetable
+2028-03-03	World Athletics Indoor Championships begin (Bhubaneswar)	Running & Athletics	confirmed	https://athleticsweekly.com/news/meetings/world-indoor-champs-go-to-odisha-in-2028-and-astana-in-2030-1040010398/
+2028-03-05	World Athletics Indoor Championships end (Bhubaneswar)	Running & Athletics	confirmed	https://athleticsweekly.com/news/meetings/world-indoor-champs-go-to-odisha-in-2028-and-astana-in-2030-1040010398/
 2027-06-18	NCAA Men's College World Series begins	Baseball	confirmed	https://www.sportbusy.com/events/ncaa-mens-college-world-series-2027/
 2027-06-06	French Open (Roland-Garros) final day	Tennis	confirmed	https://www.lta.org.uk/fan-zone/grand-slam/roland-garros/news/2027/what-is-the-schedule/
 2027-05-08	Giro d'Italia begins	Cycling	confirmed	https://www.cyclingweekly.com/racing/giro-ditalia/giro-d-italia-2027-route-to-feature-mortirolo-gavia-and-zoncolan-but-also-two-time-trials
@@ -91,7 +91,7 @@ date	name	sport	status	source
 2030-02-01	Winter Olympics open (French Alps)	Olympics	confirmed	https://olympics.com/en/news/olympic-winter-games-french-alps-2030-top-facts-you-need-to-know-about-the-host
 2030-02-17	Winter Olympics close (French Alps)	Olympics	confirmed	https://olympics.com/en/news/olympic-winter-games-french-alps-2030-top-facts-you-need-to-know-about-the-host
 2028-05-27	MLS Cup (projected; date TBD)	Soccer	projected	MLS: playoffs and MLS Cup in late May 2028 under the new calendar; no date set (mlssoccer.com/news/mls-to-align-calendar-with-top-leagues-around-the-world)
-2027-10-09	Ironman World Championship (projected; date TBD)	Running & other	projected	Pattern: second Saturday of October, Kona; 2027 date not announced
+2027-10-09	Ironman World Championship (projected; date TBD)	Running & Athletics	projected	Pattern: second Saturday of October, Kona; 2027 date not announced
 2027-02-06	NHL All-Star Game (Long Island)	Hockey	confirmed	https://www.nhl.com/news/nhl-unveils-new-format-for-2027-all-star-weekend
 2027-02-20	NHL Stadium Series (Dallas)	Hockey	confirmed	https://www.nhl.com/news/vegas-will-face-dallas-at-2027-nhl-stadium-series-att-stadium
 2027-03-14	The Players Championship final round	Golf	confirmed	https://www.pgatour.com/article/news/latest/2026/08/26/pga-tour-announces-2027-schedule-through-tour-championship
@@ -103,7 +103,7 @@ date	name	sport	status	source
 2027-11-20	Las Vegas Grand Prix	Motorsport	confirmed	https://www.formula1.com/en/racing/2027/las-vegas
 2028-06-18	U.S. Open (golf) final round	Golf	confirmed	https://www.usopen.com/u-s--open-future-sites.mobile.html
 2028-09-10	Solheim Cup final day	Golf	confirmed	https://www.firstcallgolf.com/industry-news/release/2025-10-01/official-dates-unveiled-for-2028-solheim-cup
-2028-10-08	Chicago Marathon	Running & other	confirmed	https://www.chicagomarathon.com/runners/runner-information/future-event-dates/
+2028-10-08	Chicago Marathon	Running & Athletics	confirmed	https://www.chicagomarathon.com/runners/runner-information/future-event-dates/
 2028-10-12	ICC Men's T20 World Cup begins	Cricket	confirmed	https://www.icc-cricket.com/media-releases/icc-unveils-global-events-roadmap-and-qualification-pathways
 2028-11-12	ICC Men's T20 World Cup ends	Cricket	confirmed	https://www.icc-cricket.com/media-releases/icc-unveils-global-events-roadmap-and-qualification-pathways
 2027-10-02	ICC Men's Cricket World Cup begins	Cricket	confirmed	https://www.icc-cricket.com/tournaments/cricketworldcup/news/fixture-schedule-announced-for-icc-men-s-cricket-world-cup-2027
@@ -159,7 +159,7 @@ date	name	sport	status	source
 2027-06-27	Women's PGA Championship final round	Golf	confirmed	https://www.skysports.com/golf/news/12040/13563739/golf-majors-in-2027-schedule-dates-venues-for-the-open-us-open-ryder-cup-and-more
 2027-08-01	AIG Women's Open final round	Golf	confirmed	https://www.skysports.com/golf/news/12040/13563739/golf-majors-in-2027-schedule-dates-venues-for-the-open-us-open-ryder-cup-and-more
 2027-09-26	Laver Cup final day (Los Angeles)	Tennis	confirmed	https://www.atptour.com/en/news/laver-cup-2027-los-angeles
-2027-06-13	Comrades Marathon (Durban)	Running & other	confirmed	https://www.timeout.com/durban/news/comrades-marathon-2027-launch-081726
+2027-06-13	Comrades Marathon (Durban)	Running & Athletics	confirmed	https://www.timeout.com/durban/news/comrades-marathon-2027-launch-081726
 2027-05-02	Miami Grand Prix	Motorsport	reported	https://www.silverstone.co.uk/news/f1-2027-calendar-full-list-venues-key-dates (calendar labeled provisional)
 2027-10-24	United States Grand Prix (Austin)	Motorsport	reported	https://www.silverstone.co.uk/news/f1-2027-calendar-full-list-venues-key-dates (calendar labeled provisional)
 2027-10-30	Breeders' Cup final day (Belmont Park)	Horse racing	reported	https://www.nyra.com/belmont/news/belmont-park-to-host-2027-breeders-cup-world-championships (pending state approval)
@@ -171,8 +171,8 @@ date	name	sport	status	source
 2027-12-12	Formula 1 season finale (Abu Dhabi Grand Prix)	Motorsport	reported	https://www.planetf1.com/news/f1-2027-calendar-schedule-race-dates (third-party; called uncertain)
 2028-05-21	PGA Championship final round	Golf	reported	golfcompendium.com (third-party page; chat 37 agent)
 2028-06-04	U.S. Women's Open final round	Golf	reported	golfcompendium.com (third-party page; chat 37 agent)
-2028-04-17	Boston Marathon	Running & other	reported	therunningchannel.com (third-party page; chat 37 agent)
-2028-04-23	London Marathon	Running & other	reported	outside.so (third-party page; chat 37 agent)
+2028-04-17	Boston Marathon	Running & Athletics	reported	therunningchannel.com (third-party page; chat 37 agent)
+2028-04-23	London Marathon	Running & Athletics	reported	outside.so (third-party page; chat 37 agent)
 2028-01-01	Rose Bowl Game	Football	reported	pasadenanow.com (local news; chat 37 agent)
 2028-05-29	Isle of Man TT begins	Motorsport	reported	crash.net (provisional dates; chat 37 agent)
 2028-06-10	Isle of Man TT ends	Motorsport	reported	crash.net (provisional dates; chat 37 agent)
@@ -182,7 +182,7 @@ date	name	sport	status	source
 2027-04-30	Kentucky Oaks (projected; date TBD)	Horse racing	projected	Pattern: Friday before Kentucky Derby
 2027-05-29	MLS Cup (projected; date TBD)	Soccer	projected	Pattern: Saturday ending Feb-May 2027 sprint season; weak
 2027-05-29	UEFA Women's Champions League final (projected; date TBD)	Soccer	projected	Pattern: UEFA window May 28-30; Saturday (https://en.wikipedia.org/wiki/2027_UEFA_Women%27s_Champions_League_final)
-2027-07-16	X Games summer (projected; date TBD)	Running & other	projected	Pattern: mid-July Fri-Sun weekend; start date; weak
+2027-07-16	X Games summer (projected; date TBD)	Action sports	projected	Pattern: mid-July Fri-Sun weekend; start date; weak
 2027-07-18	America's Cup Match ends (Naples)	Sailing	reported	https://www.sailingscuttlebutt.com/2026/01/21/dates-confirmed-for-38th-americas-cup/
 2027-07-28	MLS All-Star Game (projected; date TBD)	Soccer	projected	Pattern: last Wednesday of July; schedule not announced; weak
 2027-08-28	Travers Stakes (projected; date TBD)	Horse racing	projected	Pattern: last Saturday of August
@@ -206,7 +206,7 @@ date	name	sport	status	source
 2028-02-20	NBA All-Star Game (projected; date TBD)	Basketball	projected	Pattern: third Sunday of February; Miami host, date not announced
 2028-03-04	Iditarod begins (projected; date TBD)	Winter sports	projected	Pattern: first Saturday in March
 2028-03-05	MotoGP season opener (projected; date TBD)	Motorsport	projected	Pattern: first Sunday of March (as 2026-27)
-2028-03-05	Tokyo Marathon (projected; date TBD)	Running & other	projected	Pattern: first Sunday in March
+2028-03-05	Tokyo Marathon (projected; date TBD)	Running & Athletics	projected	Pattern: first Sunday in March
 2028-03-11	Six Nations ends (projected; date TBD)	Rugby	projected	Pattern: five rounds over six weekends, start + 36 days
 2028-03-22	World Figure Skating Championships begin (projected; date TBD)	Winter sports	projected	Pattern: Beijing 28 dates not fixed; late-March Wed-Sun pattern
 2028-03-23	MLB Opening Day (projected; date TBD)	Baseball	projected	Pattern: Thursday of last full week of March
@@ -220,7 +220,7 @@ date	name	sport	status	source
 2028-05-12	IIHF Men's World Championship begins (France)	Winter sports	confirmed	https://www.iihf.com/en/news/61381/worlds_2028_let_s_meet_in_paris_and_lyon_(1)
 2028-05-13	Women's Six Nations ends (projected; date TBD)	Rugby	projected	Pattern: five weekends after start
 2028-05-20	FA Cup Final (projected; date TBD)	Soccer	projected	Pattern: Saturday a week before UCL final, after Premier League ends
-2028-05-21	Cape Town Marathon (projected; date TBD)	Running & other	projected	Pattern: same Sunday as 2027 (364 days later)
+2028-05-21	Cape Town Marathon (projected; date TBD)	Running & Athletics	projected	Pattern: same Sunday as 2027 (364 days later)
 2028-05-24	UEFA Europa League final (projected; date TBD)	Soccer	projected	Pattern: Wednesday three days before UCL final
 2028-05-27	UEFA Champions League final	Soccer	reported	https://en.wikipedia.org/wiki/2028_UEFA_Champions_League_final
 2028-05-28	Coca-Cola 600 (projected; date TBD)	Motorsport	projected	Pattern: Sunday of Memorial Day weekend
@@ -231,7 +231,7 @@ date	name	sport	status	source
 2028-06-04	Monaco Grand Prix (projected; date TBD)	Motorsport	projected	Pattern: first Sunday of June (as 2026-27); F1 2028 calendar not yet out
 2028-06-10	24 Hours of Le Mans begins (projected; date TBD)	Motorsport	projected	Pattern: second weekend of June, Saturday start
 2028-06-11	French Open final day (projected; date TBD)	Tennis	projected	Pattern: Sunday five weeks before Wimbledon final
-2028-06-11	Comrades Marathon (projected; date TBD)	Running & other	projected	Pattern: second Sunday in June
+2028-06-11	Comrades Marathon (projected; date TBD)	Running & Athletics	projected	Pattern: second Sunday in June
 2028-06-16	NCAA Men's College World Series begins (projected; date TBD)	Baseball	projected	Pattern: third Friday of June
 2028-06-20	Royal Ascot begins (projected; date TBD)	Horse racing	projected	Pattern: Tuesday falling Jun 14-20
 2028-06-24	Royal Ascot ends (projected; date TBD)	Horse racing	projected	Pattern: Saturday after Tuesday start
@@ -241,15 +241,15 @@ date	name	sport	status	source
 2028-08-06	AIG Women's Open final round (projected; date TBD)	Golf	projected	Pattern: first Sunday of August; Olympics end Jul 30
 2028-08-16	Little League World Series begins (projected; date TBD)	Baseball	projected	Pattern: Wednesday mid-August (third Wednesday)
 2028-08-26	Travers Stakes (projected; date TBD)	Horse racing	projected	Pattern: last Saturday of August
-2028-08-27	Sydney Marathon (projected; date TBD)	Running & other	projected	Pattern: last Sunday of August
+2028-08-27	Sydney Marathon (projected; date TBD)	Running & Athletics	projected	Pattern: last Sunday of August
 2028-09-02	Vuelta a España begins (projected; date TBD)	Cycling	projected	Pattern: Saturday near Sep 4 (as 2027)
 2028-09-07	NFL Kickoff Game (projected; date TBD)	Football	projected	Pattern: Thursday after Labor Day (Sep 4)
 2028-09-10	U.S. Open final day (projected; date TBD)	Tennis	projected	Pattern: Sunday ending two-week event starting Monday before Labor Day week
-2028-09-24	Berlin Marathon (projected; date TBD)	Running & other	projected	Pattern: last Sunday of September
+2028-09-24	Berlin Marathon (projected; date TBD)	Running & Athletics	projected	Pattern: last Sunday of September
 2028-09-24	Laver Cup final day (projected; date TBD)	Tennis	projected	Pattern: last Sunday in September
 2028-09-24	Vuelta a España ends (projected; date TBD)	Cycling	projected	Pattern: three weeks after start (Sunday)
 2028-10-08	Bathurst 1000 (projected; date TBD)	Motorsport	projected	Pattern: second Sunday of October
-2028-10-14	Ironman World Championship (projected; date TBD)	Running & other	projected	Pattern: second Saturday of October (Kona)
+2028-10-14	Ironman World Championship (projected; date TBD)	Running & Athletics	projected	Pattern: second Saturday of October (Kona)
 2028-10-22	United States Grand Prix (projected; date TBD)	Motorsport	projected	Pattern: Sunday around Oct 20-25 (Austin); weak
 2028-11-04	Breeders' Cup final day (projected; date TBD)	Horse racing	projected	Pattern: first Saturday of November; weak
 2028-11-07	Melbourne Cup (projected; date TBD)	Horse racing	projected	Pattern: first Tuesday in November
