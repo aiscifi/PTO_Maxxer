@@ -3,14 +3,14 @@
 The one state file, maintained by Claude at the close of each session. Procedure is in `README.md`;
 style is in `docs/working-agreement.md`. Rows, statuses and the current version are not restated here:
 run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/24/2026 (chat 38 open: v0.7.29 live).
+Last updated: 11/24/2026 (chat 38 open: v0.7.30 live).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.7.29**, version id `1795528757-1c9e`, sha256 `874dfe15...c4b19ebc4c` (checked against
-  `list_files` after the publish, chat 38). The next publish label is **v0.7.30** (numbers after .z; Lief, chat 38); past .z a label takes a suffix (v0.6.z.1).
+- Live version: **v0.7.30**, version id `1795529623-c3df`, sha256 `6114abeb...64a517b14e` (checked against
+  `list_files` after the publish, chat 38). The next publish label is **v0.7.31** (numbers after .z; Lief, chat 38); past .z a label takes a suffix (v0.6.z.1).
   Labels carry the backlog version being worked (Lief, chat 28).
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
@@ -85,7 +85,8 @@ On Calendar; Events Shown; bare count; More sports last. 'Reset' stays.
 **v0.7.27:** fixed header in the Events tab (search bar, title and count, year pills, Events Shown, divider).
 **v0.7.28:** one click-through pill (All, None, Reset); a federal holiday's state is shared by Events and Employer Holidays;
 the Events Shown hint is gone.
-**v0.7.29:** open category and subcategory rows hold their place under the Events Shown divider. Nothing open with him.
+**v0.7.29:** open category and subcategory rows hold their place under the Events Shown divider.
+**v0.7.30:** an On Planner event, its card and its PTO are linked both ways (three anomalies he reported). Nothing open with him.
 PTO-173 and PTO-157 stay held. He cannot answer a permission prompt raised by an agent Claude starts: tell agents to work from
 search results, not fetches.
 
@@ -143,7 +144,7 @@ Aggregators are finding aids and link targets, never the attesting source. Unatt
 chat 25): fetch only URLs returned by a search, linked from a fetched page, or pasted by Lief; if a
 fetch is denied, prompts or times out, record the entry as unread and carry on.
 
-**Waiting on Lief:** his review of v0.7.29.
+**Waiting on Lief:** his review of v0.7.30.
 
 ## The page
 
