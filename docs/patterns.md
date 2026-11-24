@@ -147,3 +147,5 @@ v0.6.x (PTO-022, PTO-021, PTO-153): the Timing pills are gone from `#auto`; the 
 
 
 v0.7.n (PTO-139): a subcategory row in the Show on calendar tree has no checkbox. Its name and count range sit on one line and two choice pills (row 12, the selected look) on a second: On calendar, and Major events (the pin). Parent rows keep the checkbox row (row 17).
+
+v0.7.32 (PTO-178): an open row in the Show on calendar tree is a cycling pill (row 14) in the selected look: the title itself steps All, None, Reset, then the remembered selections, and closes on the last step. Its status word sits at the right of the pill in the pill type (11px data font, 600) with the second-click mark; the separate row pill is gone (`.node.open .st`, `.stw`).

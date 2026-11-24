@@ -226,6 +226,7 @@ function prune() { for (const set of [PTO, PRE]) for (const i of [...set]) if (!
 // PTO-164: the US Holidays row shows every federal holiday on its own date, on or off in Employer Holidays (a holiday the
 // employer does not give is a labeled day, not a day off). An observed alternate, and an employer day that is not a federal
 // holiday (Day after Thanksgiving, Christmas Eve, New Year's Eve), shows only while it is on in Employer Holidays.
+const INBANK = {};   // PTO-178: Employer Holidays as last set in Inputs; Reset in Events returns it (Lief, chat 39)
 const US_HID = new Set();   // US Holidays rows switched off: a holiday id, or "in" / "out" for the two days outside the window. A view, not saved.
 const bankShown = id => { const h = BANK_BY_ID[id]; return (!h.obs && FED11.includes(h.id.replace(/\d+$/, ""))) || !!S.bank[id]; };
 // A federal holiday has three states (Lief, chat 38): Official (on in Employer Holidays: a day off), On Planner (labeled, a
@@ -429,8 +430,8 @@ function buildPkg() {
   const s = $("hpkg");
   s.innerHTML = PKGS.map(pk => `<input type="radio" name="hpkg" id="pk-${pk.k}" value="${pk.k}"><label for="pk-${pk.k}">${esc(pk.name)}</label>`).join("");
   s.addEventListener("change", ev => { const pk = PKGS.find(x => x.k === ev.target.value); if (!pk) return;
-    Object.assign(S.bank, pkgMap(pk)); US_HID.clear(); prune(); renderSchedule(); baseChanged(); renderTree(); });
-  Object.assign(S.bank, pkgMap(PKGS[0]));   // Federal is the default schedule
+    Object.assign(S.bank, pkgMap(pk)); Object.assign(INBANK, S.bank); CYC.clear(); US_HID.clear(); prune(); renderSchedule(); baseChanged(); renderTree(); });
+  Object.assign(S.bank, pkgMap(PKGS[0])); Object.assign(INBANK, S.bank);   // Federal is the default schedule
 }
 // PTO-012: Your Schedule. Weekly shows one row. 9/80 shows two: the top row is always the week
 // that holds today, the bottom row the week after, and the pattern repeats every two weeks.
@@ -576,7 +577,7 @@ function renderSchedule() {
     const l = document.createElement("label");
     const gone = ST !== null && h.i < ST; if (gone) l.className = "before";   // PTO-020: listed, greyed and not for changing before the starting date
     l.innerHTML = `<input type="checkbox" id="bk-${h.id}" ${S.bank[h.id] ? "checked" : ""}${gone ? " disabled" : ""}><span>${esc(bankLabel(h))}</span><span class="d">${noYear(h.i)}${yearOf(h.i) !== y ? ", " + yearOf(h.i) : ""}</span>`;
-    l.querySelector("input").addEventListener("change", ev => { S.bank[h.id] = ev.target.checked; if (ev.target.checked) US_HID.delete(h.id); prune(); syncPkg(); baseChanged(); renderTree(); });
+    l.querySelector("input").addEventListener("change", ev => { S.bank[h.id] = INBANK[h.id] = ev.target.checked; CYC.clear(); if (ev.target.checked) US_HID.delete(h.id); prune(); syncPkg(); baseChanged(); renderTree(); });
     lg.appendChild(l);
   }
   syncPkg();
@@ -646,27 +647,48 @@ function rowsOf(test) { const rows = []; for (let k = 0; k < BYDAY.length; k++) 
 const usRow = e => (e.bank && (bankShown(e.bank) || US_HID.has(e.bank))) || !!e.edge;   // a holiday stepped Off stays listed, faint
 // The count in the title: everything shown in the years the pills have on.
 function selRows() { const rows = rowsOf(visible); $("vis-count").textContent = rows.length.toLocaleString(); $("vis-count").title = rows.length.toLocaleString() + " shown on the calendar in the years selected"; return rows; }
-// all: { on: everything under the row is on, run(on) } gives the All / None pill; null leaves it out.
-const CYC = new Map();   // row key -> what its pill reads now
-let LASTROW = null, CUR = null;   // LASTROW: the row last clicked keeps an outline, a breadcrumb back. CUR: the item row that is marked; a click on it steps it
-function catRow(level, key, label, color, lit, onReset, all) {
+// PTO-178 (Lief, chat 39): the row's title is the pill. The first click opens the row; each further click takes the next step
+// -- All, None, Reset -- and the last step closes it. A row that held the user's own selections when its steps began gets one
+// more step, which brings them back, so a full pass ends where it started. The pill reads what the row holds.
+// all: { on: everything under the row is on, noAll: no All step, run(on) }; null leaves only Reset.
+// sc: what the row covers -- { evs, bank: the US Holidays too, rst: the Reset tooltip }.
+const CYC = new Map();   // open row key -> { i: the step last taken, snap }. One title steps at a time; a change by hand clears it
+let BULK = false, LASTROW = null, CUR = null;   // LASTROW: the row last clicked keeps an outline, a breadcrumb back. CUR: the item row that is marked; a click on it steps it
+const takeSnap = sc => ({ ev: new Map(EVS), bank: { ...S.bank }, uh: new Set(US_HID), mp: new Map(MAJPTO), mh: new Set(MAJHELD),
+  custom: sc.evs.some(e => EVS.has(e.id)) || (!!sc.bank && (US_HID.size > 0 || BANK.some(h => !!S.bank[h.id] !== !!INBANK[h.id]))) });
+function putSnap(sc, s) { const ids = new Set();
+  for (const e of sc.evs) { ids.add(e.id); s.ev.has(e.id) ? EVS.set(e.id, s.ev.get(e.id)) : EVS.delete(e.id); }
+  // An event that was On Planner takes back the PTO its promotion placed (or its held card).
+  for (const [i, id] of s.mp) if (ids.has(id) && BY_ID.get(id)?.tier === T_MAJOR) { MAJPTO.set(i, id); if (s.mh.has(i)) MAJHELD.add(i); else if (!PRE.has(i)) PTO.add(i); }
+  if (sc.bank) { for (const h of BANK) S.bank[h.id] = !!s.bank[h.id]; US_HID.clear(); for (const k of s.uh) US_HID.add(k); bankSync(); } }
+function catRow(level, key, label, color, lit, onReset, all, sc) {
   const r = document.createElement("div"), open = OPEN.has(key); r.className = `node l${level}${lit ? "" : " s-off"}${LASTROW === key ? " last" : ""}`; if (color) r.style.setProperty("--c", `var(${color})`);
-  const acts = !all ? ["Reset"] : all.noAll ? ["None", "Reset"] : ["All", "None", "Reset"], act = acts.includes(CYC.get(key)) ? CYC.get(key) : all && (all.on || all.noAll) ? "None" : acts[0];
-  r.innerHTML = `<button type="button" class="st" id="${level === 0 ? "cat-" + key : idOf(key)}" aria-expanded="${open}" title="${open ? "Click to close" : "Click to list what it holds"}">${level === 0 ? `<span class="sw"></span>` : ""}<span class="nm">${esc(label)}</span></button>`
-    + (open ? `<button type="button" class="clr" data-act="${act}" title="${act === "All" ? "Put everything under " + esc(label) + " on the calendar" : act === "None" ? "Take everything under " + esc(label) + " off the calendar" : "Put everything under " + esc(label) + " back as it loads"}. Click again for the next choice">${act}</button>` : "");
+  const acts = !all ? ["Reset"] : all.noAll ? ["None", "Reset"] : ["All", "None", "Reset"];
+  // The step the next click takes: All is passed over when everything is on already, and a first None when nothing is.
+  const plan = () => { const c = CYC.get(key) || { i: -1, snap: takeSnap(sc) }, steps = c.snap.custom ? [...acts, "Mine"] : acts; let n = c.i + 1;
+    if (steps[n] === "All" && all.on) n++; if (c.i < 0 && steps[n] === "None" && !lit) n++; return { c, steps, n }; };
+  let word = "", tip = "Click to list what it holds";
+  if (open) { const { c, steps, n } = plan(), last = n === steps.length - 1, nm = esc(label);
+    word = c.i >= 0 ? steps[c.i] : all && !all.noAll && all.on ? "All" : !lit ? "None" : "";
+    tip = "Click again to " + (steps[n] === "All" ? `put everything under ${nm} on the calendar` : steps[n] === "None" ? `take everything under ${nm} off the calendar`
+      : steps[n] === "Reset" ? (sc.rst || `put everything under ${nm} back as it loads`) : `bring back your own selections under ${nm}`) + (last ? ", and close" : ""); }
+  r.innerHTML = `<button type="button" class="st" id="${level === 0 ? "cat-" + key : idOf(key)}" aria-expanded="${open}" title="${tip}">${level === 0 ? `<span class="sw"></span>` : ""}<span class="nm">${esc(label)}</span>${open ? `<span class="stw">${word} ↻</span>` : ""}</button>`;
   // One row open per level (Lief, chat 38): opening a row closes its siblings and everything under them.
   r.querySelector(".st").addEventListener("click", () => { LASTROW = key; const par = k => k.includes("/") ? k.slice(0, k.lastIndexOf("/")) : "";
     const shut = k => { for (const o of [...OPEN]) if (o === k || o.startsWith(k + "/")) { OPEN.delete(o); PGL.delete(o); CYC.delete(o); if (o === "sel") KEEP.clear(); } };
-    if (open) shut(key); else { for (const o of [...OPEN]) if (par(o) === par(key)) shut(o); OPEN.add(key); }
-    renderTree(); document.getElementById(r.querySelector(".st").id)?.scrollIntoView({ block: "nearest" }); });
-  // One pill that clicks through All, None, Reset (Lief, chat 38): it does what it reads, then reads the next choice.
-  if (open) r.querySelector(".clr").addEventListener("click", () => { LASTROW = key;
-    if (act === "Reset") { CUR = null; CYC.delete(key); onReset(); return; }   // Reset also clears the marked row's chip; the pill starts over
-    CYC.set(key, acts[(acts.indexOf(act) + 1) % acts.length]); all.run(act === "All"); treeDone(); });
+    if (!open) { for (const o of [...OPEN]) if (par(o) === par(key)) shut(o); OPEN.add(key); renderTree(); document.getElementById(r.querySelector(".st").id)?.scrollIntoView({ block: "nearest" }); return; }
+    const { c, steps, n } = plan(), act = steps[n];
+    CYC.clear(); if (n === steps.length - 1) shut(key); else { c.i = n; CYC.set(key, c); }
+    BULK = true;
+    try { if (act === "Reset") { CUR = null; onReset(); }   // Reset also clears the marked row's chip
+      else if (act === "Mine") { CUR = null; putSnap(sc, c.snap); treeDone(); }
+      else { all.run(act === "All"); treeDone(); } }
+    finally { BULK = false; } });
   return r;
 }
 const ST_WORD = t => t === 1 ? "Official" : t === T_MAJOR ? "On Planner" : t === T_ON ? "On Calendar" : "Off";   // the four states, his words (Lief, chat 38)
-const setEv = (e, v) => v === e.t0 ? EVS.delete(e.id) : EVS.set(e.id, v);
+const setEv = (e, v) => { if (!BULK) CYC.clear(); v === e.t0 ? EVS.delete(e.id) : EVS.set(e.id, v); };   // a change by hand starts every title's steps over
+
 // Lief, chat 38: stepping an event to Major requests PTO on each of its dates that is a workday; leaving Major (a step, None,
 // Reset) takes back only the days that step added. MAJPTO: day -> event id, saved with the plan.
 const MAJPTO = new Map(), MAJHELD = new Set(), DAYS_OF = new Map();
@@ -700,7 +722,7 @@ function evList(el, level, key, rows, empty) {
   if (rows.length > lim) html += `<button type="button" class="more-btn">Show ${Math.min(SEL_PAGE, rows.length - lim)} more of ${(rows.length - lim).toLocaleString()}</button>`;
   box.innerHTML = html; el.appendChild(box);
 }
-function stepKey(k) {
+function stepKey(k) { CYC.clear();
   if (k[0] === "e") return stepEv(BY_ID.get(+k.slice(1)), i => inYears(i + OFF)) >= T_OFF;
   const id = k.slice(1); if (k[0] === "x") { US_HID.has(id) ? US_HID.delete(id) : US_HID.add(id); return US_HID.has(id); }
   // Official -> Off -> On Planner (a federal holiday on its own date only) -> Official. The observed alternate goes with its holiday.
@@ -712,7 +734,7 @@ function stepKey(k) {
 }
 const PKG0 = () => pkgMap(PKGS[0]);   // Federal, the set the page loads with
 function bankSync() { prune(); renderSchedule(); syncPkg(); }   // Employer Holidays follows a change made in Events
-const usReset = () => { US_HID.clear(); Object.assign(S.bank, PKG0()); bankSync(); };
+const usReset = () => { US_HID.clear(); for (const h of BANK) S.bank[h.id] = !!INBANK[h.id]; bankSync(); };   // back to the set made in Inputs (Lief, chat 39)
 const usNone = () => { for (const h of BANK) { S.bank[h.id] = false; US_HID.add(h.id); } US_HID.add("in"); bankSync(); };
 // The fixed header of the Events tab: each piece sticks just under the one above it.
 function fixTops() { let top = getComputedStyle($("ltabs")).position === "sticky" ? $("ltabs").offsetHeight : 0;
@@ -726,31 +748,31 @@ function renderTree() {
   // An open row and everything under it sit in one .sec box: the row sticks only while that box is on screen.
   const add = (par, key, row) => { if (!OPEN.has(key)) { par.appendChild(row); return null; } const sec = document.createElement("div"); sec.className = "sec"; row.classList.add("open"); sec.appendChild(row); par.appendChild(sec); return sec; };
   const leafRows = (par, level, p, label, color, key = p) => { const evs = EV_OF.get(p) || [];
-    const sec = add(par, key, catRow(level, key, label, color, evs.some(e => e.tier < T_OFF), () => { resetEvs(evs); treeDone(); }, allOf(evs)));
+    const sec = add(par, key, catRow(level, key, label, color, evs.some(e => e.tier < T_OFF), () => { resetEvs(evs); treeDone(); }, allOf(evs), { evs }));
     if (sec) evList(sec, level, key, rowsOf(e => e instanceof Ent && e.ps.includes(p))); };
   const shown = selRows();
   fx.appendChild(catRow(0, "sel", "Events Shown", "--ink", shown.length > 0, () => { EVS.clear(); LEAF.clear(); KEEP.clear(); usReset(); treeDone(); },
-    { on: true, noAll: true, run: () => { KEEP.clear(); for (const e of BY_ID.values()) if (e.tier < T_OFF) setEv(e, T_OFF); usNone(); } }));   // no All: it would put every event on
+    { on: true, noAll: true, run: () => { KEEP.clear(); for (const e of BY_ID.values()) if (e.tier < T_OFF) setEv(e, T_OFF); usNone(); } }, { evs: [...BY_ID.values()], bank: true }));   // no All: it would put every event on
   if (OPEN.has("sel")) evList(el, 0, "sel", KEEP.size ? rowsOf(e => visible(e) || KEEP.has(keyOf(e))) : shown, "Nothing is on the calendar in the years selected. Open a category below and click a day to add it.");
   { const hr = document.createElement("div"); hr.className = "tree-rule"; fx.appendChild(hr); }   // Events Shown is a summary of the rows below, not one of them
   const us = rowsOf(usRow);
   let sec = add(el, "us-hol", catRow(0, "us-hol", US_HOL, TOPC.bank, us.some(r => visible(r[1])), () => { usReset(); treeDone(); },
-    { on: us.every(r => visible(r[1])), run: on => { if (!on) return usNone(); US_HID.clear(); const f = PKG0(); for (const h of BANK) if (f[h.id]) S.bank[h.id] = true; bankSync(); } }));
+    { on: false, noAll: true, run: usNone }, { evs: [], bank: true, rst: "put the US Holidays back to the set made in Employer Holidays" }));   // no All: it would change Employer Holidays (PTO-178)
   if (sec) evList(sec, 0, "us-hol", us);
-  sec = add(el, "popular", catRow(0, "popular", "Popular Calendar Days", "--c-common", POP.some(e => e.tier < T_OFF), () => { resetEvs(POP); treeDone(); }, allOf(POP)));
+  sec = add(el, "popular", catRow(0, "popular", "Popular Calendar Days", "--c-common", POP.some(e => e.tier < T_OFF), () => { resetEvs(POP); treeDone(); }, allOf(POP), { evs: POP }));
   if (sec) evList(sec, 0, "popular", rowsOf(e => e instanceof Ent && e.t0 < T_OFF));
   for (const t of TOP) {
     const node = TREE[t.id]; if (!node) continue;
     const lv = LEAVES_OF(t.id);
     if (lv.length === 1) { leafRows(el, 0, lv[0], t.name, t.c, t.id); continue; }   // one list: the row opens straight onto its days
     const evs = evsOf(lv);
-    const top = add(el, t.id, catRow(0, t.id, t.name, t.c, evs.some(e => e.tier < T_OFF), () => { resetEvs(evs); treeDone(); }, allOf(evs)));
+    const top = add(el, t.id, catRow(0, t.id, t.name, t.c, evs.some(e => e.tier < T_OFF), () => { resetEvs(evs); treeDone(); }, allOf(evs), { evs }));
     if (!top) continue;
     if (t.hint) { const h = document.createElement("div"); h.className = "hint tree-hint"; h.textContent = t.hint; top.appendChild(h); }
     for (const p of [...node.leaves].sort(byLeaf)) leafRows(top, 1, p, leafName(p), null);
     for (const s of Object.keys(node.subs).sort((a, b) => a.localeCompare(b))) {
       const key = t.id + "/" + s, sl = node.subs[s], se = evsOf(sl);
-      const sub = add(top, key, catRow(1, key, s, null, se.some(e => e.tier < T_OFF), () => { resetEvs(se); treeDone(); }, allOf(se)));
+      const sub = add(top, key, catRow(1, key, s, null, se.some(e => e.tier < T_OFF), () => { resetEvs(se); treeDone(); }, allOf(se), { evs: se }));
       if (sub) for (const p of [...sl].sort(byLeaf)) leafRows(sub, 2, p, leafName(p), null);
     }
   }
@@ -1911,7 +1933,7 @@ function snapshot() {
     pin: { mode: S.pin.mode, cad: S.pin.cad, pay: S.pin.pay },
     start: { d: S.start.d, bal: S.start.bal, per: S.start.per },
     pre: [...PRE].sort((a, b) => a - b), prename: [...PRENAME],
-    cal: { leaf: [...LEAF], ev: [...EVS], mp: [...MAJPTO], uh: [...US_HID], mh: [...MAJHELD] },
+    cal: { leaf: [...LEAF], ev: [...EVS], mp: [...MAJPTO], uh: [...US_HID], mh: [...MAJHELD], ib: BANK.filter(h => INBANK[h.id]).map(h => h.id) },
     pto: [...PTO].sort((a, b) => a - b),
     pers: PERS.map(p => ({ id: p.id, m: p.m, d: p.d, name: p.name, named: !!p.named, mode: p.mode })),
     brk: [...BRKNAME].map(([k, r]) => [k, { name: r.name, days: (r.days || []).slice(), user: !!r.user, pers: !!r.pers }]),
@@ -1948,6 +1970,7 @@ function applyScenario(d) {
   for (const r of arr(cal.leaf)) if (Array.isArray(r) && ALL_LEAVES.has(r[0]) && okT(r[1])) LEAF.set(r[0], r[1]);
   for (const r of arr(cal.ev)) if (Array.isArray(r) && BY_ID.has(r[0]) && okT(r[1])) EVS.set(r[0], r[1]);
   US_HID.clear(); for (const k of arr(cal.uh)) if (k === "in" || BANK_BY_ID[k]) US_HID.add(k);
+  CYC.clear(); for (const h of BANK) INBANK[h.id] = Array.isArray(cal.ib) ? cal.ib.includes(h.id) : !!S.bank[h.id];   // a plan kept before PTO-178: the set as saved
   MAJHELD.clear(); for (const i of arr(cal.mh)) if (Number.isInteger(i)) MAJHELD.add(i);
   MAJPTO.clear(); for (const r of arr(cal.mp)) if (Array.isArray(r) && Number.isInteger(r[0]) && BY_ID.has(r[1])) MAJPTO.set(r[0], r[1]);
   if (LEAF.size) { const was = [...BY_ID.values()].map(e => [e, e.tier]); LEAF.clear(); for (const [e, t] of was) t === e.t0 ? EVS.delete(e.id) : EVS.set(e.id, t); }   // PTO-177: a subcategory no longer holds a state
