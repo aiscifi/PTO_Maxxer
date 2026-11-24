@@ -35,3 +35,10 @@ Rules that sit beside the table:
 4. **Popular Calendar Days.** A pointer list, not a category: every event that loads On or Major, one row per name. Each event
    lives in a category below it.
 5. **Personal Reminders** are not tiered: always shown, and they anchor a card by the rule Major uses.
+
+**Words on the page (Lief, chat 38, v0.7.x).** Day details and the list hover text name the four states Official, On Planner (Major),
+On Calendar, and Off (not on the calendar). The record and the code keep "Major".
+
+**Major and PTO (Lief, chat 38, v0.7.x).** Stepping an event to Major requests PTO on each of its dates that is a workday (in the
+window, not past, not pre-approved). Leaving Major by a step, None or Reset takes back only the days that step added (`MAJPTO`,
+saved with the plan as `cal.mp`). Cards and break names then follow the one naming rule.
