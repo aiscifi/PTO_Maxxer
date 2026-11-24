@@ -3,14 +3,14 @@
 The one state file, maintained by Claude at the close of each session. Procedure is in `README.md`;
 style is in `docs/working-agreement.md`. Rows, statuses and the current version are not restated here:
 run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/23/2026 (chat 38 open: v0.7.x live).
+Last updated: 11/23/2026 (chat 38 open: v0.7.y live).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.7.x**, version id `1795491784-7356`, sha256 `2df4998b...ae28cd9dad` (checked against
-  `list_files` after the publish, chat 38). The next publish label is **v0.7.y**; past .z a label takes a suffix (v0.6.z.1).
+- Live version: **v0.7.y**, version id `1795493078-5465`, sha256 `e1fcc0e2...2d96c63bed` (checked against
+  `list_files` after the publish, chat 38). The next publish label is **v0.7.z**, then **v0.7.27** (numbers after .z; Lief, chat 38); past .z a label takes a suffix (v0.6.z.1).
   Labels carry the backlog version being worked (Lief, chat 28).
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
@@ -80,8 +80,9 @@ no state, events step in the selection style, one count, year pills. PTO-174, PT
 **v0.7.w:** his review of v0.7.v built (All / None pill, mark-then-step clicks, breadcrumb outline, renames, tags).
 **v0.7.x:** a step to Major requests PTO on the event's workdays and leaving Major clears it; state words Official, On Planner,
 On Calendar; Events Shown; bare count; More sports last. 'Reset' stays.
-Open with him: a hint for the second click (Claude proposed a state chip with a cycle mark on the marked row); closing other rows
-when one opens (Claude recommended it); the publish-label scheme after v0.7.z (numbers, v0.7.27; he ruled out .aa).
+**v0.7.y:** hint chip on the marked row, one row open per level, "More Sports ...".
+Open with him (Claude proposed, nothing built): a hint that Events Shown is a summary of the other rows; "Running and other"
+renamed "Running and Athletics", with X Games moved to More Sports ...
 PTO-173 and PTO-157 stay held. He cannot answer a permission prompt raised by an agent Claude starts: tell agents to work from
 search results, not fetches.
 
@@ -139,7 +140,7 @@ Aggregators are finding aids and link targets, never the attesting source. Unatt
 chat 25): fetch only URLs returned by a search, linked from a fetched page, or pasted by Lief; if a
 fetch is denied, prompts or times out, record the entry as unread and carry on.
 
-**Waiting on Lief:** his review of v0.7.x and the three open points.
+**Waiting on Lief:** his review of v0.7.y and the two proposals.
 
 ## The page
 
