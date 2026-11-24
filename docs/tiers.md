@@ -44,6 +44,7 @@ window, not past, not pre-approved). Leaving Major by a step, None or Reset take
 saved with the plan as `cal.mp`). Cards and break names then follow the one naming rule.
 
 **Event, card and PTO are linked (Lief, chat 38, v0.7.30).** A step to Major requests PTO only on the event's dates in the years
-the Events pills show (from Day details: the day that is open). The card of a Major event on a workday shows as taken, and its
-centre gives the day back. When the PTO a promotion placed is given back by any route (the card, the calendar, Reset in PTO
+the Events pills show (from Day details: the day that is open). The card of a Major event on a workday shows as taken. Its centre
+gives the PTO back and nothing else (v0.7.31): the PTO Requests card goes, the PTO Maxxer card stays, untaken, and the event stays
+On Planner; a second click takes it again. When the PTO a promotion placed is given back another way (the calendar, Reset in PTO
 Requests) and none of it is left, the event steps down to On Calendar.
