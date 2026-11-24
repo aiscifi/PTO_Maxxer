@@ -111,7 +111,7 @@ const S = {
   // PTO-021, PTO-022: how Auto-plan chooses. k is the strategy (bal, long, week, ext); n is the PTO days to use in each year, null for all that are left.
   auto: { k: "bal", n: null },
 };
-const PTO = new Set(), OPEN = new Set(["popular"]);
+const PTO = new Set(), OPEN = new Set();
 const AUTO = new Set();   // PTO-022: the PTO days Auto-plan placed and nobody has changed since; always a subset of PTO
 // PTO-132: pre-existing PTO, days already approved. They are days off and draw on the balance, but they are not part of
 // the request: no click changes them, the PTO Requests Reset leaves them, and the HR text never lists them.
@@ -152,25 +152,17 @@ for (const [i, ei, dpl, sub, soft] of DT) { const v = EVT[ei], home = PATHS[v[2]
   at(i).push(Object.assign(new Ent(), { id: v[0], n: sub ? v[1] + " (substitute day)" : v[1], home, ps, t0: v[3], src: SRC[v[4]], al: v[5] ? v[5].split("|") : null,
     pl, plS: pl ? "" : placeLabel(v, soft || null), solemn: !!v[9] })); }
 for (const h of BANK) at(h.i).unshift({ n: bankLabel(h), path: "bank", top: "bank", p: 1, get tier() { const of = BANK_BY_ID[this.bank].of; return BANK.some(x => x.of === of && S.bank[x.id]) ? 1 : 2; }   /* outside the set: Major (Lief, chat 37) */, src: { tag: "" }, bank: h.id, al: h.al ? h.al.split("|") : null, solemn: !!h.sol });
-at(META.leadIn.i).push({ n: META.leadIn.name, path: "usobs/Cultural celebrations", top: "usobs", p: 1, tier: 2, src: SRC[0] });
+// The day before the window and New Year's Day after it belong to the US Holidays list of the nearest year (Lief, chat 38).
+at(META.leadIn.i).push({ n: META.leadIn.name, path: "bank", top: "bank", p: 1, edge: "in", get tier() { return US_HID.has("in") ? T_OFF : 2; }, src: { tag: "" } });
+if (LEADOUT > 0 && !at(NDAYS).some(e => e.bank)) at(NDAYS).unshift({ n: "New Year's Day", path: "bank", top: "bank", p: 1, edge: "out", get tier() { return US_HID.has("out") ? T_OFF : 2; }, src: { tag: "" } });
 // One representative entry per event, by list and by id: the tree reads states from these.
 const EV_OF = new Map(), BY_ID = new Map();
 for (const day of BYDAY) for (const e of day) if (e instanceof Ent && !BY_ID.has(e.id)) { BY_ID.set(e.id, e); for (const p of e.ps) { if (!EV_OF.has(p)) EV_OF.set(p, []); EV_OF.get(p).push(e); } }
-// Popular Calendar Days (PTO-175): every event that loads On or Major, one row per name (the 15 full moons are one row).
-const popKey = n => n.replace(/\s*\(.*$/, "").replace(/ [LXVI]{2,}$/, "");
-// Rows run by month, then day, of each row's first date (Lief, chat 38); POP_MD holds that month * 100 + day.
-const POP = new Map(), POP_MD = new Map();
-BYDAY.forEach((day, j) => { for (const e of day) if (e instanceof Ent && BY_ID.get(e.id) === e && e.t0 < T_OFF) { const k = popKey(e.n);
-  if (!POP.has(k)) { POP.set(k, []); const d = dateOf(j - OFF); POP_MD.set(k, d.getMonth() * 100 + d.getDate()); } POP.get(k).push(e); } });
-const NO_MAJOR = new Set(META.noMajorTops), canMajor = p => !NO_MAJOR.has(topOf(p)) && (EV_OF.get(p) || []).length <= META.majorMax;
-// Counts are of distinct entries: an event in two of the lists counts once. Show on calendar shows a range, not the number
-// (count_buckets in settings.tsv; Lief, chat 34); Days in your selection shows the exact count.
-const CNT = new Map();
-const countOf = paths => { const k = paths.join("|"); if (!CNT.has(k)) { const s = new Set(paths); let n = 0;
-  for (const day of BYDAY) for (const e of day) if (!e.bank && !e.pers && (e.ps || [e.path]).some(p => s.has(p))) n++; CNT.set(k, n); } return CNT.get(k); };
-const countRange = n => { const B = META.buckets, k = B.findIndex(b => n <= b), f = x => x.toLocaleString();
-  return k < 0 ? ">" + f(B[B.length - 1]) : "\u2264" + f(B[k]); };
-const placeOf = e => e.pl || (e.plS && e.ps.some(p => PLACE_LISTS.has(p) && leafOn(p)) ? e.plS : "") || (e.top === "world" ? leafName(e.path) : "");
+// Popular Calendar Days (PTO-175): every event that loads On or Major. A list of pointers; each event lives in a category below.
+const POP = [...BY_ID.values()].filter(e => e.t0 < T_OFF);
+const NO_MAJOR = new Set(META.noMajorTops);
+// A place label that shows only once the user has put the event on the calendar from a place list (State and local).
+const placeOf = e => e.pl || (e.plS && EVS.get(e.id) < T_OFF && e.ps.some(p => PLACE_LISTS.has(p)) ? e.plS : "") || (e.top === "world" ? leafName(e.path) : "");
 const solTag = e => e.solemn ? ` <span class="sol" role="img" aria-label="Solemn day" title="A solemn day">${svgIcon("ribbon")}</span>` : "";
 const chipTag = e => (placeOf(e) ? ` <span class="src${placeOf(e).includes(",") ? " pl" : ""}">${esc(placeOf(e))}</span>` : "") + (e.src && e.src.tag ? ` <span class="src">${esc(e.src.tag)}</span>` : "");
 const srcTag = e => chipTag(e) + solTag(e);
@@ -235,9 +227,9 @@ function prune() { for (const set of [PTO, PRE]) for (const i of [...set]) if (!
 // PTO-164: the US Holidays row shows every federal holiday on its own date, on or off in Employer Holidays (a holiday the
 // employer does not give is a labeled day, not a day off). An observed alternate, and an employer day that is not a federal
 // holiday (Day after Thanksgiving, Christmas Eve, New Year's Eve), shows only while it is on in Employer Holidays.
-let US_ON = true;
+const US_HID = new Set();   // US Holidays rows switched off: a holiday id, or "in" / "out" for the two days outside the window. A view, not saved.
 const bankShown = id => { const h = BANK_BY_ID[id]; return (!h.obs && FED11.includes(h.id.replace(/\d+$/, ""))) || !!S.bank[id]; };
-const visible = e => e.bank ? US_ON && bankShown(e.bank) : e.pers ? true : e.tier < T_OFF;
+const visible = e => e.bank ? !US_HID.has(e.bank) && bankShown(e.bank) : e.pers ? true : e.tier < T_OFF;
 
 // ---------- balance and masthead (PTO-095) ----------
 // Each year keeps its own ledger. A value that was not entered falls back: the first year to the
@@ -594,7 +586,7 @@ function renderSchedule() {
 // a list is never empty for want of a year. Built from YEARS, so a longer window gets more pills.
 const YF = { legal: new Set([YEAR]), sug: new Set(YEARS), sel: new Set([YEAR]) };   // sel: Days in your selection opens on the first year only (PTO-169, Lief, chat 36)   // PTO-151: PTO Maxxer opens with every year on, and the masthead shows the years its pills show
 function buildYearPills() {
-  for (const [id, k, redraw] of [["yp-legal", "legal", () => renderSchedule()], ["yp-sug", "sug", () => { renderSugs(); renderMeter(); }], ["yp-sel", "sel", () => { selLimit = SEL_PAGE; renderSelList(); }]]) {
+  for (const [id, k, redraw] of [["yp-legal", "legal", () => renderSchedule()], ["yp-sug", "sug", () => { renderSugs(); renderMeter(); }], ["yp-sel", "sel", () => { PGL.clear(); KEEP.clear(); renderTree(); }]]) {
     const box = $(id), paint = () => [...box.children].forEach(b => b.setAttribute("aria-pressed", YF[k].has(+b.dataset.y)));
     for (const y of YEARS) { const b = document.createElement("button"); b.type = "button"; b.dataset.y = y; b.textContent = y;
       b.addEventListener("click", () => { const s = YF[k]; if (!s.has(y)) s.add(y); else if (s.size > 1) s.delete(y); else return; paint(); redraw(); });
@@ -635,72 +627,84 @@ RTABS.forEach((b, x) => {
     ev.preventDefault(); setRTab(RTABS[(x + d + RTABS.length) % RTABS.length].dataset.t, true); });
 });
 
-// ---------- category tree (PTO-139, Lief, chat 37): no checkbox, no pill. The row is the one target and a click steps its
-// state: Off (faint, hollow swatch), On calendar (regular, filled swatch), Major (bold, shaded pill), Off. Only the arrow opens.
+// ---------- Show on calendar (PTO-177, Lief, chat 38). A category or subcategory row opens and closes on a click and never
+// changes a state; while open it carries Reset. The events under it are listed in the Days in your selection style, and a click
+// on one steps that event: Off (faint), On calendar (regular), Major (bold), Off. A federal holiday steps shown and Off.
+// The first row, Days in your selection, lists everything shown. The year pills filter every list and the count in the title.
 const ALL_LEAVES = new Set(TOP.flatMap(t => LEAVES_OF(t.id)));
 const idOf = key => "cat-" + key.replace(/[^a-z0-9]+/gi, "-").toLowerCase();
-const stateOf = evs => { let on = 0, mj = 0; for (const e of evs) { const t = e.tier; if (t < T_OFF) on++; if (t <= T_MAJOR) mj++; }
-  return { n: evs.length, on, mj, k: !on ? "off" : mj === evs.length ? "major" : on === evs.length ? "on" : "mixed" }; };
 const evsOf = leaves => leaves.length === 1 ? EV_OF.get(leaves[0]) || [] : [...new Set(leaves.flatMap(p => EV_OF.get(p) || []))];
-const changed = evs => evs.some(e => e.tier !== e.t0);
-function setLeaf(p, v) { for (const e of EV_OF.get(p) || []) EVS.delete(e.id); LEAF.set(p, v); }
-function resetEvs(evs, leaves) { for (const e of evs) EVS.delete(e.id); for (const p of leaves || []) LEAF.delete(p); }
-function stepLeaves(leaves, k, major) { const v = k === "off" || k === "mixed" ? T_ON : k === "on" && major ? T_MAJOR : T_OFF; leaves.forEach(p => setLeaf(p, v)); }
-const treeDone = () => { renderTree(); filtersChanged(); scnKeep(); };
-const ST_WORD = { off: "Off", on: "On calendar", major: "Major", mixed: "Some on" };
-function stRow(level, label, st, color, opts) {   // opts: key (expandable), id, onStep, reset, cnt, title
-  const r = document.createElement("div"); r.className = `node l${level} s-${st.k}`; r.style.setProperty("--c", `var(${color})`);
-  const exp = opts.key ? `<button type="button" class="exp" aria-expanded="${OPEN.has(opts.key)}" aria-label="${OPEN.has(opts.key) ? "Hide" : "Show"} ${esc(label)}"></button>` : `<span class="exp-sp"></span>`;
-  r.innerHTML = exp + `<button type="button" class="st"${opts.id ? ` id="${opts.id}"` : ""} title="${esc(opts.title || ST_WORD[st.k] + ". Click to change")}" aria-label="${esc(label)}: ${ST_WORD[st.k]}"><span class="sw"></span><span class="nm">${esc(label)}</span></button>`
-    + (opts.reset ? `<button type="button" class="clr">Reset</button>` : "") + `<span class="cnt">${st.k === "mixed" ? `${st.on} of ${st.n}` : opts.cnt ?? ""}</span>`;
-  r.querySelector(".st").addEventListener("click", opts.onStep);
-  if (opts.reset) r.querySelector(".clr").addEventListener("click", opts.reset);
-  if (opts.key) r.querySelector(".exp").addEventListener("click", () => { OPEN.has(opts.key) ? OPEN.delete(opts.key) : OPEN.add(opts.key); renderTree(); });
+function resetEvs(evs) { for (const e of evs) EVS.delete(e.id); }
+const treeDone = () => { filtersChanged(); scnKeep(); };
+const SEL_PAGE = 100, US_HOL = "US Holidays", PGL = new Map(), KEEP = new Set();   // KEEP: rows stepped Off in Days in your selection stay, faint, until it closes
+const keyOf = e => e instanceof Ent ? "e" + e.id : e.bank ? "b" + e.bank : e.edge ? "x" + e.edge : null;
+const inYears = k => YF.sel.has(Math.min(Math.max(yearOf(k - OFF), YEARS[0]), YEARS[YEARS.length - 1]));   // a day outside the window counts with its nearest year
+function rowsOf(test) { const rows = []; for (let k = 0; k < BYDAY.length; k++) if (inYears(k)) for (const e of BYDAY[k]) if (!e.pers && test(e)) rows.push([k - OFF, e]); return rows; }
+const usRow = e => (e.bank && bankShown(e.bank)) || !!e.edge;
+// The count in the title: everything shown in the years the pills have on.
+function selRows() { const rows = rowsOf(visible); $("vis-count").textContent = rows.length.toLocaleString() + " shown"; return rows; }
+function catRow(level, key, label, color, lit, onReset) {
+  const r = document.createElement("div"), open = OPEN.has(key); r.className = `node l${level}${lit ? "" : " s-off"}`; if (color) r.style.setProperty("--c", `var(${color})`);
+  r.innerHTML = `<button type="button" class="st" id="${level === 0 ? "cat-" + key : idOf(key)}" aria-expanded="${open}" title="${open ? "Click to close" : "Click to list what it holds"}">${level === 0 ? `<span class="sw"></span>` : ""}<span class="nm">${esc(label)}</span></button>`
+    + (open ? `<button type="button" class="clr" title="Put everything under ${esc(label)} back as it loads">Reset</button>` : "");
+  r.querySelector(".st").addEventListener("click", () => { if (open) { OPEN.delete(key); PGL.delete(key); if (key === "sel") KEEP.clear(); } else OPEN.add(key); renderTree(); });
+  if (open) r.querySelector(".clr").addEventListener("click", onReset);
   return r;
 }
-function treeRow(level, key, label, leaves, color, expandable) {
-  const evs = evsOf(leaves), st = stateOf(evs), major = !expandable && canMajor(leaves[0]);
-  return stRow(level, label, st, color, { key: expandable ? key : null, id: level === 0 ? "cat-" + key : idOf(key), cnt: countRange(countOf(leaves)),
-    title: `${ST_WORD[st.k]}. Click for ${st.k === "off" || st.k === "mixed" ? "On calendar" : st.k === "on" && major ? "Major" : "Off"}`,
-    onStep: () => { stepLeaves(leaves, st.k, major); treeDone(); },
-    reset: level === 0 && changed(evs) ? () => { resetEvs(evs, leaves); treeDone(); } : null });
+function evList(el, level, key, rows, empty) {
+  const box = document.createElement("div"); box.className = `sel-list in-tree l${level}`; box.dataset.key = key;
+  const lim = PGL.get(key) || SEL_PAGE; let html = "", lastM = null;
+  for (const [i, e] of rows.slice(0, lim)) {
+    const d = dateOf(i), mk = d.getFullYear() * 12 + d.getMonth(), t = visible(e) ? e.tier ?? 3 : T_OFF;
+    if (mk !== lastM) { html += `<h4>${MNAMES[d.getMonth()]} ${d.getFullYear()}</h4>`; lastM = mk; }
+    html += `<button type="button" data-i="${i}" data-k="${keyOf(e)}" class="t${t}${selDay === i ? " cur" : ""}" title="${t === 1 ? "Official" : t === T_MAJOR ? "Major" : t === T_ON ? "On calendar" : "Off"}. Click to change"><span class="sw" style="--c:var(${TOPC[e.top]})"></span><span class="tx"><span class="tl"><span class="en">${esc(e.n)}</span>${chipTag(e)}</span><span class="ri">${iconFor(e) ? svgIcon(iconFor(e)) : ""}${solTag(e)}</span></span><span class="l2"><span class="dt">${short(i)}</span><span class="leaf">${esc(e.top === "bank" ? US_HOL : e.path.split("/").slice(1).join(" › "))}</span></span></button>`;
+  }
+  if (!rows.length) html = `<p class="note">${empty || "Nothing in the years selected."}</p>`;
+  if (rows.length > lim) html += `<button type="button" class="more-btn">Show ${Math.min(SEL_PAGE, rows.length - lim)} more of ${(rows.length - lim).toLocaleString()}</button>`;
+  box.innerHTML = html; el.appendChild(box);
+}
+function stepKey(k) {
+  if (k[0] === "e") { const e = BY_ID.get(+k.slice(1)), t = e.tier, major = !NO_MAJOR.has(topOf(e.home)), v = t >= T_OFF ? T_ON : t === T_ON && major ? T_MAJOR : T_OFF;
+    v === e.t0 ? EVS.delete(e.id) : EVS.set(e.id, v); return v >= T_OFF; }
+  const id = k.slice(1); US_HID.has(id) ? US_HID.delete(id) : US_HID.add(id); return US_HID.has(id);
 }
 function renderTree() {
   const el = $("tree"); el.innerHTML = "";
-  { // US Holidays (PTO-164): every federal holiday. An ordinary row: unchecked, they leave the calendar labels and Days in your
-    // selection; Employer Holidays, the day-off shading and PTO Maxxer do not read it. Not saved with a plan, like the lists below.
-    const r = document.createElement("div"); r.className = "node l0"; r.style.setProperty("--c", `var(${TOPC.bank})`);
-    let n = 0; for (const day of BYDAY) for (const e of day) if (e.bank && bankShown(e.bank)) n++;
-    el.appendChild(stRow(0, US_HOL, { k: US_ON ? "official" : "off" }, TOPC.bank, { id: "cat-us-hol", cnt: countRange(n),
-      title: "Federal holidays. Those in your Employer Holidays set are Official days off; the others are Major. Click to show or hide the labels",
-      onStep: () => { US_ON = !US_ON; renderTree(); filtersChanged(); } })); }
-  { // Popular Calendar Days (PTO-175): shortcuts to the events that load On or Major; each belongs to a category below.
-    const all = [...POP.values()].flat(), st = stateOf(all);
-    el.appendChild(stRow(0, "Popular Calendar Days", st, "--c-common", { key: "popular", id: "cat-popular", cnt: `${POP.size}`,
-      title: st.on ? "Click to take every popular day off the calendar" : "Click to put the popular days back",
-      onStep: () => { if (st.on) all.forEach(e => EVS.set(e.id, T_OFF)); else resetEvs(all); treeDone(); },
-      reset: changed(all) ? () => { resetEvs(all); treeDone(); } : null }));
-    let lastM = -1;
-    if (OPEN.has("popular")) for (const k of [...POP.keys()].sort((a, b) => POP_MD.get(a) - POP_MD.get(b) || a.localeCompare(b))) { const evs = POP.get(k), s1 = stateOf(evs), major = !NO_MAJOR.has(topOf(evs[0].home));
-      const m = Math.floor(POP_MD.get(k) / 100); if (m !== lastM) { const h = document.createElement("h4"); h.className = "tree-mo"; h.textContent = MNAMES[m]; el.appendChild(h); lastM = m; }
-      el.appendChild(stRow(1, k, s1, TOPC[topOf(evs[0].home)], { title: `${ST_WORD[s1.k]} \u00b7 ${leafName(evs[0].home)}. Click to change`,
-        onStep: () => { const v = s1.k === "off" || s1.k === "mixed" ? T_ON : s1.k === "on" && major ? T_MAJOR : T_OFF; evs.forEach(e => EVS.set(e.id, v)); treeDone(); } })); }
-  }
+  const leafRows = (level, p, label, color, key = p) => { const evs = EV_OF.get(p) || [];
+    el.appendChild(catRow(level, key, label, color, evs.some(e => e.tier < T_OFF), () => { resetEvs(evs); treeDone(); }));
+    if (OPEN.has(key)) evList(el, level, key, rowsOf(e => e instanceof Ent && e.ps.includes(p))); };
+  const shown = selRows();
+  el.appendChild(catRow(0, "sel", "Days in your selection", "--ink", shown.length > 0, () => { EVS.clear(); LEAF.clear(); US_HID.clear(); KEEP.clear(); treeDone(); }));
+  if (OPEN.has("sel")) evList(el, 0, "sel", KEEP.size ? rowsOf(e => visible(e) || KEEP.has(keyOf(e))) : shown, "Nothing is on the calendar in the years selected. Open a category below and click a day to add it.");
+  const us = rowsOf(usRow);
+  el.appendChild(catRow(0, "us-hol", US_HOL, TOPC.bank, us.some(r => visible(r[1])), () => { US_HID.clear(); treeDone(); }));
+  if (OPEN.has("us-hol")) evList(el, 0, "us-hol", us);
+  el.appendChild(catRow(0, "popular", "Popular Calendar Days", "--c-common", POP.some(e => e.tier < T_OFF), () => { resetEvs(POP); treeDone(); }));
+  if (OPEN.has("popular")) evList(el, 0, "popular", rowsOf(e => e instanceof Ent && e.t0 < T_OFF));
   for (const t of TOP) {
     const node = TREE[t.id]; if (!node) continue;
     const lv = LEAVES_OF(t.id);
-    if (lv.length === 1) { el.appendChild(treeRow(0, t.id, t.name, lv, t.c, false)); continue; }   // one list: one row, no arrow
-    el.appendChild(treeRow(0, t.id, t.name, lv, t.c, true));
+    if (lv.length === 1) { leafRows(0, lv[0], t.name, t.c, t.id); continue; }   // one list: the row opens straight onto its days
+    const evs = evsOf(lv);
+    el.appendChild(catRow(0, t.id, t.name, t.c, evs.some(e => e.tier < T_OFF), () => { resetEvs(evs); treeDone(); }));
     if (!OPEN.has(t.id)) continue;
     if (t.hint) { const h = document.createElement("div"); h.className = "hint tree-hint"; h.textContent = t.hint; el.appendChild(h); }
-    for (const p of [...node.leaves].sort((a, b) => leafName(a).localeCompare(leafName(b)))) el.appendChild(treeRow(1, p, leafName(p), [p], t.c, false));
+    for (const p of [...node.leaves].sort((a, b) => leafName(a).localeCompare(leafName(b)))) leafRows(1, p, leafName(p), null);
     for (const s of Object.keys(node.subs).sort((a, b) => a.localeCompare(b))) {
-      const key = t.id + "/" + s, sl = node.subs[s];
-      el.appendChild(treeRow(1, key, s, sl, t.c, true));
-      if (OPEN.has(key)) for (const p of [...sl].sort((a, b) => leafName(a).localeCompare(leafName(b)))) el.appendChild(treeRow(2, p, leafName(p), [p], t.c, false));
+      const key = t.id + "/" + s, sl = node.subs[s], se = evsOf(sl);
+      el.appendChild(catRow(1, key, s, null, se.some(e => e.tier < T_OFF), () => { resetEvs(se); treeDone(); }));
+      if (OPEN.has(key)) for (const p of [...sl].sort((a, b) => leafName(a).localeCompare(leafName(b)))) leafRows(2, p, leafName(p), null);
     }
   }
 }
+// A click on a day in any list steps it, marks the day and brings it into view on the calendar; the right pane keeps its tab.
+$("tree").addEventListener("click", ev => {
+  const box = ev.target.closest(".sel-list"); if (!box) return;
+  if (ev.target.closest(".more-btn")) { PGL.set(box.dataset.key, (PGL.get(box.dataset.key) || SEL_PAGE) + SEL_PAGE); renderTree(); return; }
+  const b = ev.target.closest("button[data-i]"); if (!b) return;
+  const off = stepKey(b.dataset.k); if (box.dataset.key === "sel") off ? KEEP.add(b.dataset.k) : KEEP.delete(b.dataset.k);
+  selDay = +b.dataset.i; treeDone(); CELLS.get(selDay)?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+});
 
 // ---------- personal dates (in memory only). One per month/day; yearly by default, or one chosen year. ----------
 const PERS = []; let persSeq = 0;
@@ -831,33 +835,6 @@ $("pers-list").addEventListener("click", ev => {
     ptoChanged(); filtersChanged();
     $("pers-list").querySelector(`.rep[data-id="${p.id}"]`)?.focus(); return; }
   selDay = p.ev[0][0]; refreshYear(); renderDetail(); setRTab("detail"); CELLS.get(selDay)?.scrollIntoView({ block: "center", behavior: "smooth" });
-});
-
-// ---------- days in your selection (list of everything shown on the calendar) ----------
-const SEL_PAGE = 300, US_HOL = "US Holidays"; let selLimit = SEL_PAGE;
-// The rows of the list: everything shown, in the years its pills have on. US Holidays (every federal holiday, PTO-164) are
-// listed too; a day before or after the window counts with its nearest year. Show on calendar's count is this same figure
-// (Lief, 11/22), so the two always agree and both follow the year pills.
-function selRows() { const rows = [], yr = i => Math.min(Math.max(yearOf(i), YEARS[0]), YEARS[YEARS.length - 1]);
-  for (let k = 0; k < BYDAY.length; k++) if (YF.sel.has(yr(k - OFF))) for (const e of BYDAY[k]) if (!e.pers && visible(e)) rows.push([k - OFF, e]);
-  $("vis-count").textContent = rows.length ? rows.length.toLocaleString() + " shown" : ""; return rows; }
-function renderSelList() {
-  const el = $("sel-list"), rows = selRows();
-  $("sel-count").textContent = rows.length ? rows.length.toLocaleString() + " days" : "";
-  if (!rows.length) { el.innerHTML = `<p class="note">Check a category under Show on calendar to list its days here.</p>`; return; }
-  let html = "", lastM = null;
-  for (const [i, e] of rows.slice(0, selLimit)) {
-    const d = dateOf(i), mk = d.getFullYear() * 12 + d.getMonth();
-    if (mk !== lastM) { html += `<h4>${MNAMES[d.getMonth()]} ${d.getFullYear()}</h4>`; lastM = mk; }
-    html += `<button type="button" data-i="${i}" class="t${e.tier ?? 5}${selDay === i ? " cur" : ""}"><span class="sw" style="--c:var(${TOPC[e.top]})"></span><span class="tx"><span class="tl"><span class="en">${esc(e.n)}</span>${chipTag(e)}</span><span class="ri">${iconFor(e) ? svgIcon(iconFor(e)) : ""}${solTag(e)}</span></span><span class="l2"><span class="dt">${short(i)}</span><span class="leaf">${esc(e.bank ? US_HOL : e.path.split("/").slice(1).join(" › "))}</span></span></button>`;
-  }
-  if (rows.length > selLimit) html += `<button type="button" class="more-btn" id="sel-more">Show ${Math.min(SEL_PAGE, rows.length - selLimit)} more of ${(rows.length - selLimit).toLocaleString()}</button>`;
-  el.innerHTML = html;
-}
-$("sel-list").addEventListener("click", ev => {
-  if (ev.target.closest("#sel-more")) { selLimit += SEL_PAGE; renderSelList(); return; }
-  const b = ev.target.closest("button[data-i]"); if (!b) return;
-  selDay = +b.dataset.i; refreshYear(); renderDetail(); renderSelList(); setRTab("detail"); CELLS.get(selDay)?.scrollIntoView({ block: "center", behavior: "smooth" });
 });
 
 // ---------- calendar (built once, refreshed in place) ----------
@@ -1846,7 +1823,7 @@ for (const k of ["pre-a", "pre-b"]) { maskOn($(k)); $(k).addEventListener("input
 // ---------- wiring ----------
 function ptoChanged() { preBuild(); autoSync(); renderAuto(); computeSugs(); refreshYear(); renderDetail(); renderSugs(); renderPre(); renderBlocks(); renderMeter(); renderPersonal(); renderInputs(); }
 function baseChanged() { ptoChanged(); }   // computeSugs now runs inside ptoChanged: personal anchors depend on the PTO set
-function filtersChanged() { selLimit = SEL_PAGE; computeSugs(); refreshYear(); renderDetail(); renderSelList(); renderSugs(); renderBlocks(); }   // renderBlocks: a break is named from what is shown (PTO-139)
+function filtersChanged() { computeSugs(); refreshYear(); renderDetail(); renderTree(); renderSugs(); renderBlocks(); }   // renderBlocks: a break is named from what is shown (PTO-139)
 
 // ---------- scenarios (PTO-009) ----------
 // Three scenarios, drawn as tabs in the header. Each is a whole plan: PTO days per year, the weekly
@@ -1910,6 +1887,7 @@ function applyScenario(d) {
   for (const p of arr(d.major)) if (typeof p === "string" && ALL_LEAVES.has(p)) LEAF.set(p, T_MAJOR);   // plans saved before chat 37
   for (const r of arr(cal.leaf)) if (Array.isArray(r) && ALL_LEAVES.has(r[0]) && okT(r[1])) LEAF.set(r[0], r[1]);
   for (const r of arr(cal.ev)) if (Array.isArray(r) && BY_ID.has(r[0]) && okT(r[1])) EVS.set(r[0], r[1]);
+  if (LEAF.size) { const was = [...BY_ID.values()].map(e => [e, e.tier]); LEAF.clear(); for (const [e, t] of was) t === e.t0 ? EVS.delete(e.id) : EVS.set(e.id, t); }   // PTO-177: a subcategory no longer holds a state
   PRE.clear(); for (const i of arr(d.pre)) if (Number.isInteger(i) && inRange(i)) PRE.add(i);
   PRENAME.clear(); for (const e of arr(d.prename)) if (Array.isArray(e) && Number.isInteger(e[0]) && typeof e[1] === "string") PRENAME.set(e[0], e[1].slice(0, 40));
   PTO.clear(); for (const i of arr(d.pto)) if (Number.isInteger(i) && inRange(i) && !PRE.has(i)) PTO.add(i);
@@ -2047,7 +2025,7 @@ document.addEventListener("click", disarmMand);
 $("mand-add").addEventListener("click", () => { if (S.mand.list.length < 12) { S.mand.list.push({ name: "Break", a: "", b: "" }); S.mand.k ||= "custom"; mandFocus = true; schedChanged(); } });
 $("sdef").addEventListener("click", schedDefault);
 $("swapwk").addEventListener("click", () => { if (S.week2) { [S.weekOff, S.week2] = [S.week2, S.weekOff]; schedChanged(); } });
-prune(); buildYear(); buildPkg(); buildInputs(); buildYearPills(); buildAuto(); renderStart(); renderSchedule(); renderPersonal(); renderTree(); computeSugs(); ptoChanged(); renderSelList();
+prune(); buildYear(); buildPkg(); buildInputs(); buildYearPills(); buildAuto(); renderStart(); renderSchedule(); renderPersonal(); renderTree(); computeSugs(); ptoChanged();
 scnInit();
 
 // ---------- PTO-145: state report ----------
