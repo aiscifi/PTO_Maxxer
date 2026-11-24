@@ -4269,7 +4269,7 @@ E04264	sport||NCAA Women's Final Four semifinals (Columbus)	NCAA Women's Final F
 E04265	sport||NCAA Women's Final Four semifinals (Indianapolis)	NCAA Women's Final Four semifinals (Indianapolis)	sport/Basketball	sport	general	4	sports		yes
 E04266	sport||NCAA Women's championship game (Indianapolis)	NCAA Women's championship game (Indianapolis)	sport/Basketball	sport	general	4	sports		yes
 E04267	sport||NCAA Women's championship game (projected)	NCAA Women's championship game (projected)	sport/Basketball	sport	general	5	sports		no
-E04268	sport||New York City Marathon	New York City Marathon	sport/Running & other	sport	general	4	calendarr		yes
+E04268	sport||New York City Marathon	New York City Marathon	sport/Running & Athletics	sport	general	4	calendarr		yes
 E04269	sport||PWHL Walter Cup Final begins (projected; date TBD)	PWHL Walter Cup Final begins (projected; date TBD)	sport/Hockey	sport	general	4	sports		yes
 E04270	sport||Preakness Stakes	Preakness Stakes	sport/Horse racing	sport	general	4	calendarr		yes
 E04271	sport||Rose Bowl Game	Rose Bowl Game	sport/Football	sport	general	4	calendarr		yes
@@ -4858,8 +4858,8 @@ E04853	world|SE|Pentecost	Pentecost	world/Nordic & Central Europe/Sweden	observa
 E04854	celeb||Macy's Thanksgiving Day Parade	Macy's Thanksgiving Day Parade	celeb/Arts & entertainment/Film, TV & pop culture	novelty	general	4	added		yes
 E04855	sport||Army-Navy Game	Army-Navy Game	sport/Football	sport	general	4	sports		yes
 E04856	sport||Australian Open (tennis) final day	Australian Open (tennis) final day	sport/Tennis	sport	general	4	sports		yes
-E04857	sport||Boston Marathon	Boston Marathon	sport/Running & other	sport	general	4	sports		yes
-E04858	sport||Chicago Marathon	Chicago Marathon	sport/Running & other	sport	general	4	sports		yes
+E04857	sport||Boston Marathon	Boston Marathon	sport/Running & Athletics	sport	general	4	sports		yes
+E04858	sport||Chicago Marathon	Chicago Marathon	sport/Running & Athletics	sport	general	4	sports		yes
 E04859	sport||College Football Playoff National Championship	College Football Playoff National Championship	sport/Football	sport	general	4	sports		yes
 E04860	sport||Daytona 500	Daytona 500	sport/Motorsport	sport	general	4	sports		yes
 E04861	sport||Indianapolis 500	Indianapolis 500	sport/Motorsport	sport	general	4	sports		yes
@@ -4883,32 +4883,32 @@ E04878	sport||UEFA Euro 2028 begins (Cardiff)	UEFA Euro 2028 begins (Cardiff)	sp
 E04879	sport||UEFA Euro 2028 final (London)	UEFA Euro 2028 final (London)	sport/Soccer	sport	general	4	sports		yes
 E04880	sport||Wimbledon final day	Wimbledon final day	sport/Tennis	sport	general	4	sports		yes
 E04881	sport||24 Hours of Le Mans begins	24 Hours of Le Mans begins	sport/Motorsport	sport	general	4	sports		yes
-E04882	sport||Berlin Marathon	Berlin Marathon	sport/Running & other	sport	general	4	sports		yes
-E04883	sport||Cape Town Marathon	Cape Town Marathon	sport/Running & other	sport	general	4	sports		yes
+E04882	sport||Berlin Marathon	Berlin Marathon	sport/Running & Athletics	sport	general	4	sports		yes
+E04883	sport||Cape Town Marathon	Cape Town Marathon	sport/Running & Athletics	sport	general	4	sports		yes
 E04884	sport||Dakar Rally begins	Dakar Rally begins	sport/Motorsport	sport	general	4	sports		yes
 E04885	sport||Dakar Rally ends	Dakar Rally ends	sport/Motorsport	sport	general	4	sports		yes
 E04886	sport||French Open (Roland-Garros) final day	French Open (Roland-Garros) final day	sport/Tennis	sport	general	4	sports		yes
 E04887	sport||Giro d'Italia begins	Giro d'Italia begins	sport/Cycling	sport	general	4	sports		yes
 E04888	sport||Giro d'Italia ends	Giro d'Italia ends	sport/Cycling	sport	general	4	sports		yes
-E04889	sport||Ironman World Championship (projected; date TBD)	Ironman World Championship (projected; date TBD)	sport/Running & other	sport	general	4	sports		yes
+E04889	sport||Ironman World Championship (projected; date TBD)	Ironman World Championship (projected; date TBD)	sport/Running & Athletics	sport	general	4	sports		yes
 E04890	sport||Isle of Man TT begins	Isle of Man TT begins	sport/Motorsport	sport	general	4	sports		yes
 E04891	sport||Isle of Man TT ends	Isle of Man TT ends	sport/Motorsport	sport	general	4	sports		yes
-E04892	sport||London Marathon	London Marathon	sport/Running & other	sport	general	4	sports		yes
+E04892	sport||London Marathon	London Marathon	sport/Running & Athletics	sport	general	4	sports		yes
 E04893	sport||MLS Cup (projected; date TBD)	MLS Cup (projected; date TBD)	sport/Soccer	sport	general	4	sports		yes
 E04894	sport||Monaco Grand Prix	Monaco Grand Prix	sport/Motorsport	sport	general	4	sports		yes
 E04895	sport||NCAA Men's College World Series begins	NCAA Men's College World Series begins	sport/Baseball	sport	general	4	sports		yes
-E04896	sport||Sydney Marathon	Sydney Marathon	sport/Running & other	sport	general	4	sports		yes
-E04897	sport||Tokyo Marathon	Tokyo Marathon	sport/Running & other	sport	general	4	sports		yes
+E04896	sport||Sydney Marathon	Sydney Marathon	sport/Running & Athletics	sport	general	4	sports		yes
+E04897	sport||Tokyo Marathon	Tokyo Marathon	sport/Running & Athletics	sport	general	4	sports		yes
 E04898	sport||UCI Road World Championships begin	UCI Road World Championships begin	sport/Cycling	sport	general	4	sports		yes
 E04899	sport||UCI Road World Championships end	UCI Road World Championships end	sport/Cycling	sport	general	4	sports		yes
 E04900	sport||Vuelta a España begins	Vuelta a España begins	sport/Cycling	sport	general	4	sports		yes
 E04901	sport||Vuelta a España ends	Vuelta a España ends	sport/Cycling	sport	general	4	sports		yes
 E04902	sport||Winter Olympics close (French Alps)	Winter Olympics close (French Alps)	sport/Olympics	sport	general	4	sports		yes
 E04903	sport||Winter Olympics open (French Alps)	Winter Olympics open (French Alps)	sport/Olympics	sport	general	4	sports		yes
-E04904	sport||World Athletics Championships begin (Beijing)	World Athletics Championships begin (Beijing)	sport/Running & other	sport	general	4	sports		yes
-E04905	sport||World Athletics Championships end (Beijing)	World Athletics Championships end (Beijing)	sport/Running & other	sport	general	4	sports		yes
-E04906	sport||World Athletics Indoor Championships begin (Bhubaneswar)	World Athletics Indoor Championships begin (Bhubaneswar)	sport/Running & other	sport	general	4	sports		yes
-E04907	sport||World Athletics Indoor Championships end (Bhubaneswar)	World Athletics Indoor Championships end (Bhubaneswar)	sport/Running & other	sport	general	4	sports		yes
+E04904	sport||World Athletics Championships begin (Beijing)	World Athletics Championships begin (Beijing)	sport/Running & Athletics	sport	general	4	sports		yes
+E04905	sport||World Athletics Championships end (Beijing)	World Athletics Championships end (Beijing)	sport/Running & Athletics	sport	general	4	sports		yes
+E04906	sport||World Athletics Indoor Championships begin (Bhubaneswar)	World Athletics Indoor Championships begin (Bhubaneswar)	sport/Running & Athletics	sport	general	4	sports		yes
+E04907	sport||World Athletics Indoor Championships end (Bhubaneswar)	World Athletics Indoor Championships end (Bhubaneswar)	sport/Running & Athletics	sport	general	4	sports		yes
 E04908	sport||Coca-Cola 600	Coca-Cola 600	sport/Motorsport	sport	general	4	sports		yes
 E04909	sport||ICC Men's T20 World Cup begins	ICC Men's T20 World Cup begins	sport/More Sports ...	sport	general	4	sports		yes
 E04910	sport||ICC Men's T20 World Cup ends	ICC Men's T20 World Cup ends	sport/More Sports ...	sport	general	4	sports		yes
@@ -4928,7 +4928,7 @@ E04923	sport||Africa Cup of Nations begins	Africa Cup of Nations begins	sport/So
 E04924	sport||Africa Cup of Nations final	Africa Cup of Nations final	sport/Soccer	sport	general	4	sports		yes
 E04925	sport||America's Cup Match begins (Naples)	America's Cup Match begins (Naples)	sport/More Sports ...	sport	general	4	sports		yes
 E04926	sport||Bathurst 1000	Bathurst 1000	sport/Motorsport	sport	general	4	sports		yes
-E04927	sport||Comrades Marathon (Durban)	Comrades Marathon (Durban)	sport/Running & other	sport	general	4	sports		yes
+E04927	sport||Comrades Marathon (Durban)	Comrades Marathon (Durban)	sport/Running & Athletics	sport	general	4	sports		yes
 E04928	sport||Copa Libertadores final	Copa Libertadores final	sport/Soccer	sport	general	4	sports		yes
 E04929	sport||FA Cup Final (London)	FA Cup Final (London)	sport/Soccer	sport	general	4	sports		yes
 E04930	sport||FIBA Basketball World Cup begins (Qatar)	FIBA Basketball World Cup begins (Qatar)	sport/Basketball	sport	general	4	sports		yes
@@ -4993,11 +4993,11 @@ E04988	sport||Army-Navy Game (projected; date TBD)	Army-Navy Game (projected; da
 E04989	sport||Australian Open final day (projected; date TBD)	Australian Open final day (projected; date TBD)	sport/Tennis	sport	general	4	sports		yes
 E04990	sport||Bathurst 1000 (projected; date TBD)	Bathurst 1000 (projected; date TBD)	sport/Motorsport	sport	general	4	sports		yes
 E04991	sport||Belmont Stakes (projected; date TBD)	Belmont Stakes (projected; date TBD)	sport/Horse racing	sport	general	4	sports		yes
-E04992	sport||Berlin Marathon (projected; date TBD)	Berlin Marathon (projected; date TBD)	sport/Running & other	sport	general	4	sports		yes
+E04992	sport||Berlin Marathon (projected; date TBD)	Berlin Marathon (projected; date TBD)	sport/Running & Athletics	sport	general	4	sports		yes
 E04993	sport||Breeders' Cup final day (projected; date TBD)	Breeders' Cup final day (projected; date TBD)	sport/Horse racing	sport	general	4	sports		yes
-E04994	sport||Cape Town Marathon (projected; date TBD)	Cape Town Marathon (projected; date TBD)	sport/Running & other	sport	general	4	sports		yes
+E04994	sport||Cape Town Marathon (projected; date TBD)	Cape Town Marathon (projected; date TBD)	sport/Running & Athletics	sport	general	4	sports		yes
 E04995	sport||Coca-Cola 600 (projected; date TBD)	Coca-Cola 600 (projected; date TBD)	sport/Motorsport	sport	general	4	sports		yes
-E04996	sport||Comrades Marathon (projected; date TBD)	Comrades Marathon (projected; date TBD)	sport/Running & other	sport	general	4	sports		yes
+E04996	sport||Comrades Marathon (projected; date TBD)	Comrades Marathon (projected; date TBD)	sport/Running & Athletics	sport	general	4	sports		yes
 E04997	sport||Copa Libertadores final (projected; date TBD)	Copa Libertadores final (projected; date TBD)	sport/Soccer	sport	general	4	sports		yes
 E04998	sport||Dakar Rally begins (projected; date TBD)	Dakar Rally begins (projected; date TBD)	sport/Motorsport	sport	general	4	sports		yes
 E04999	sport||Dakar Rally ends (projected; date TBD)	Dakar Rally ends (projected; date TBD)	sport/Motorsport	sport	general	4	sports		yes
@@ -5044,8 +5044,8 @@ E05039	sport||Royal Ascot begins (projected; date TBD)	Royal Ascot begins (proje
 E05040	sport||Royal Ascot ends (projected; date TBD)	Royal Ascot ends (projected; date TBD)	sport/Horse racing	sport	general	4	sports		yes
 E05041	sport||Six Nations begins (projected; date TBD)	Six Nations begins (projected; date TBD)	sport/More Sports ...	sport	general	4	sports		yes
 E05042	sport||Six Nations ends (projected; date TBD)	Six Nations ends (projected; date TBD)	sport/More Sports ...	sport	general	4	sports		yes
-E05043	sport||Sydney Marathon (projected; date TBD)	Sydney Marathon (projected; date TBD)	sport/Running & other	sport	general	4	sports		yes
-E05044	sport||Tokyo Marathon (projected; date TBD)	Tokyo Marathon (projected; date TBD)	sport/Running & other	sport	general	4	sports		yes
+E05043	sport||Sydney Marathon (projected; date TBD)	Sydney Marathon (projected; date TBD)	sport/Running & Athletics	sport	general	4	sports		yes
+E05044	sport||Tokyo Marathon (projected; date TBD)	Tokyo Marathon (projected; date TBD)	sport/Running & Athletics	sport	general	4	sports		yes
 E05045	sport||Travers Stakes (projected; date TBD)	Travers Stakes (projected; date TBD)	sport/Horse racing	sport	general	4	sports		yes
 E05046	sport||U.S. Open final day (projected; date TBD)	U.S. Open final day (projected; date TBD)	sport/Tennis	sport	general	4	sports		yes
 E05047	sport||UEFA Europa League final (projected; date TBD)	UEFA Europa League final (projected; date TBD)	sport/Soccer	sport	general	4	sports		yes
@@ -5063,6 +5063,6 @@ E05058	sport||World Artistic Gymnastics Championships (Chengdu) end	World Artist
 E05059	sport||World Figure Skating Championships begin (projected; date TBD)	World Figure Skating Championships begin (projected; date TBD)	sport/Winter sports	sport	general	4	sports		yes
 E05060	sport||World Figure Skating Championships end (projected; date TBD)	World Figure Skating Championships end (projected; date TBD)	sport/Winter sports	sport	general	4	sports		yes
 E05061	sport||X Games Aspen (projected; date TBD)	X Games Aspen (projected; date TBD)	sport/Winter sports	sport	general	4	sports		yes
-E05062	sport||X Games summer (projected; date TBD)	X Games summer (projected; date TBD)	sport/Running & other	sport	general	4	sports		yes
+E05062	sport||X Games summer (projected; date TBD)	X Games summer (projected; date TBD)	sport/More Sports ...	sport	general	4	sports		yes
 E05063	sport||African Games begin (Cairo)	African Games begin (Cairo)	sport/Multi-sport games	sport	general	4	sports		yes
 E05064	sport||African Games end (Cairo)	African Games end (Cairo)	sport/Multi-sport games	sport	general	4	sports		yes

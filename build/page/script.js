@@ -655,7 +655,7 @@ function catRow(level, key, label, color, lit, onReset, all) {
     const shut = k => { for (const o of [...OPEN]) if (o === k || o.startsWith(k + "/")) { OPEN.delete(o); PGL.delete(o); if (o === "sel") KEEP.clear(); } };
     if (open) shut(key); else { for (const o of [...OPEN]) if (par(o) === par(key)) shut(o); OPEN.add(key); }
     renderTree(); document.getElementById(r.querySelector(".st").id)?.scrollIntoView({ block: "nearest" }); });
-  if (open) r.querySelector(".rst").addEventListener("click", () => { LASTROW = key; onReset(); });
+  if (open) r.querySelector(".rst").addEventListener("click", () => { LASTROW = key; CUR = null; onReset(); });   // Reset also clears the marked row's chip (Lief, chat 38)
   if (open && all) r.querySelector(".all").addEventListener("click", () => { LASTROW = key; all.run(!all.on); treeDone(); });
   return r;
 }
@@ -698,7 +698,9 @@ function renderTree() {
   const shown = selRows();
   el.appendChild(catRow(0, "sel", "Events Shown", "--ink", shown.length > 0, () => { EVS.clear(); LEAF.clear(); US_HID.clear(); KEEP.clear(); treeDone(); },
     shown.length ? { on: true, run: () => { KEEP.clear(); for (const e of BY_ID.values()) if (e.tier < T_OFF) setEv(e, T_OFF); for (const k of US_KEYS()) US_HID.add(k); } } : null));   // None only: All would put every event on
+  if (OPEN.has("sel")) { const h = document.createElement("div"); h.className = "hint tree-hint"; h.textContent = "All calendar items shown"; el.appendChild(h); }
   if (OPEN.has("sel")) evList(el, 0, "sel", KEEP.size ? rowsOf(e => visible(e) || KEEP.has(keyOf(e))) : shown, "Nothing is on the calendar in the years selected. Open a category below and click a day to add it.");
+  { const hr = document.createElement("div"); hr.className = "tree-rule"; el.appendChild(hr); }   // Events Shown is a summary of the rows below, not one of them
   const us = rowsOf(usRow);
   el.appendChild(catRow(0, "us-hol", US_HOL, TOPC.bank, us.some(r => visible(r[1])), () => { US_HID.clear(); treeDone(); },
     { on: !US_HID.size, run: on => { US_HID.clear(); if (!on) for (const k of US_KEYS()) US_HID.add(k); } }));
