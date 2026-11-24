@@ -583,7 +583,7 @@ function renderSchedule() {
 // YF is what each list shows, by year. It is a view, like an open panel: in memory only, not part of
 // a scenario. It opens on the first year of the window; the last pill on cannot be switched off, so
 // a list is never empty for want of a year. Built from YEARS, so a longer window gets more pills.
-const YF = { legal: new Set([YEAR]), sug: new Set(YEARS), sel: new Set([YEAR]) };   // sel: Events Selected for Display opens on the first year only (PTO-169, Lief, chat 36)   // PTO-151: PTO Maxxer opens with every year on, and the masthead shows the years its pills show
+const YF = { legal: new Set([YEAR]), sug: new Set(YEARS), sel: new Set([YEAR]) };   // sel: Events Shown opens on the first year only (PTO-169, Lief, chat 36)   // PTO-151: PTO Maxxer opens with every year on, and the masthead shows the years its pills show
 function buildYearPills() {
   for (const [id, k, redraw] of [["yp-legal", "legal", () => renderSchedule()], ["yp-sug", "sug", () => { renderSugs(); renderMeter(); }], ["yp-sel", "sel", () => { PGL.clear(); KEEP.clear(); renderTree(); }]]) {
     const box = $(id), paint = () => [...box.children].forEach(b => b.setAttribute("aria-pressed", YF[k].has(+b.dataset.y)));
@@ -630,18 +630,19 @@ RTABS.forEach((b, x) => {
 // changes a state; while open it carries Reset. The events under it are listed in the Days in your selection style, and a click
 // on one steps that event: Off (faint), On calendar (regular), Major (bold), Off. A federal holiday steps shown and Off.
 // The first row, Days in your selection, lists everything shown. The year pills filter every list and the count in the title.
+const byLeaf = (a, b) => /^More\b/.test(leafName(a)) - /^More\b/.test(leafName(b)) || leafName(a).localeCompare(leafName(b));   // a "More ..." subcategory closes its list
 const ALL_LEAVES = new Set(TOP.flatMap(t => LEAVES_OF(t.id)));
 const idOf = key => "cat-" + key.replace(/[^a-z0-9]+/gi, "-").toLowerCase();
 const evsOf = leaves => leaves.length === 1 ? EV_OF.get(leaves[0]) || [] : [...new Set(leaves.flatMap(p => EV_OF.get(p) || []))];
 function resetEvs(evs) { for (const e of evs) EVS.delete(e.id); }
-const treeDone = () => { filtersChanged(); scnKeep(); };
+const treeDone = () => { majSync(); renderTree(); ptoChanged(); scnKeep(); };   // ptoChanged: a step to or from Major can add or clear a PTO day
 const SEL_PAGE = 100, US_HOL = "US Holidays", PGL = new Map(), KEEP = new Set();   // KEEP: rows stepped Off in Days in your selection stay, faint, until it closes
 const keyOf = e => e instanceof Ent ? "e" + e.id : e.bank ? "b" + e.bank : e.edge ? "x" + e.edge : null;
 const inYears = k => YF.sel.has(Math.min(Math.max(yearOf(k - OFF), YEARS[0]), YEARS[YEARS.length - 1]));   // a day outside the window counts with its nearest year
 function rowsOf(test) { const rows = []; for (let k = 0; k < BYDAY.length; k++) if (inYears(k)) for (const e of BYDAY[k]) if (!e.pers && test(e)) rows.push([k - OFF, e]); return rows; }
 const usRow = e => (e.bank && bankShown(e.bank)) || !!e.edge;
 // The count in the title: everything shown in the years the pills have on.
-function selRows() { const rows = rowsOf(visible); $("vis-count").textContent = rows.length.toLocaleString() + " shown"; return rows; }
+function selRows() { const rows = rowsOf(visible); $("vis-count").textContent = rows.length.toLocaleString(); $("vis-count").title = rows.length.toLocaleString() + " shown on the calendar in the years selected"; return rows; }
 // all: { on: everything under the row is on, run(on) } gives the All / None pill; null leaves it out.
 let LASTROW = null, CUR = null;   // LASTROW: the row last clicked keeps an outline, a breadcrumb back. CUR: the item row that is marked; a click on it steps it
 function catRow(level, key, label, color, lit, onReset, all) {
@@ -654,7 +655,17 @@ function catRow(level, key, label, color, lit, onReset, all) {
   if (open && all) r.querySelector(".all").addEventListener("click", () => { LASTROW = key; all.run(!all.on); treeDone(); });
   return r;
 }
+const ST_WORD = t => t === 1 ? "Official" : t === T_MAJOR ? "On Planner" : t === T_ON ? "On Calendar" : "Off";   // the four states, his words (Lief, chat 38)
 const setEv = (e, v) => v === e.t0 ? EVS.delete(e.id) : EVS.set(e.id, v);
+// Lief, chat 38: stepping an event to Major requests PTO on each of its dates that is a workday; leaving Major (a step, None,
+// Reset) takes back only the days that step added. MAJPTO: day -> event id, saved with the plan.
+const MAJPTO = new Map(), DAYS_OF = new Map();
+BYDAY.forEach((day, k) => { for (const e of day) if (e instanceof Ent) { if (!DAYS_OF.has(e.id)) DAYS_OF.set(e.id, []); DAYS_OF.get(e.id).push(k - OFF); } });
+function stepEv(e) { const t = e.tier, major = !NO_MAJOR.has(topOf(e.home)), v = t >= T_OFF ? T_ON : t === T_ON && major ? T_MAJOR : T_OFF;
+  setEv(e, v);
+  if (v === T_MAJOR) for (const i of DAYS_OF.get(e.id) || []) if (inRange(i) && !isPast(i) && isWork(i) && !PTO.has(i) && !PRE.has(i)) { PTO.add(i); MAJPTO.set(i, e.id); }
+  return v; }
+function majSync() { let n = 0; for (const [i, id] of [...MAJPTO]) { const e = BY_ID.get(id); if (e && e.tier === T_MAJOR && PTO.has(i)) continue; MAJPTO.delete(i); if (PTO.has(i)) { PTO.delete(i); n++; } } return n; }
 // All puts what is Off on the calendar and leaves a Major event Major; None takes everything off.
 const allOf = evs => ({ on: evs.length > 0 && evs.every(e => e.tier < T_OFF), run: on => { for (const e of evs) if (on ? e.tier >= T_OFF : e.tier < T_OFF) setEv(e, on ? T_ON : T_OFF); } });
 const US_KEYS = () => [...BANK.map(h => h.id), "in"];
@@ -665,15 +676,14 @@ function evList(el, level, key, rows, empty) {
     const d = dateOf(i), mk = d.getFullYear() * 12 + d.getMonth(), t = visible(e) ? e.tier ?? 3 : T_OFF;
     if (mk !== lastM) { html += `<h4>${MNAMES[d.getMonth()]} ${d.getFullYear()}</h4>`; lastM = mk; }
     const cur = selDay === i && CUR === keyOf(e);
-    html += `<button type="button" data-i="${i}" data-k="${keyOf(e)}" class="t${t}${cur ? " cur" : ""}" title="${t === 1 ? "Official" : t === T_MAJOR ? "Major" : t === T_ON ? "On calendar" : "Off"}. ${cur ? "Click to change" : "Click to show this day; click again to change"}"><span class="sw" style="--c:var(${TOPC[e.top]})"></span><span class="tx"><span class="tl"><span class="en">${esc(e.n)}</span>${chipTag(e)}</span><span class="ri">${iconFor(e) ? svgIcon(iconFor(e)) : ""}${solTag(e)}</span></span><span class="l2"><span class="dt">${short(i)}</span><span class="leaf">${esc(e.top === "bank" ? US_HOL : e.path.split("/").slice(1).join(" › "))}</span></span></button>`;
+    html += `<button type="button" data-i="${i}" data-k="${keyOf(e)}" class="t${t}${cur ? " cur" : ""}" title="${ST_WORD(t)}. ${cur ? "Click to change" : "Click to show this day; click again to change"}"><span class="sw" style="--c:var(${TOPC[e.top]})"></span><span class="tx"><span class="tl"><span class="en">${esc(e.n)}</span>${chipTag(e)}</span><span class="ri">${iconFor(e) ? svgIcon(iconFor(e)) : ""}${solTag(e)}</span></span><span class="l2"><span class="dt">${short(i)}</span><span class="leaf">${esc(e.top === "bank" ? US_HOL : e.path.split("/").slice(1).join(" › "))}</span></span></button>`;
   }
   if (!rows.length) html = `<p class="note">${empty || "Nothing in the years selected."}</p>`;
   if (rows.length > lim) html += `<button type="button" class="more-btn">Show ${Math.min(SEL_PAGE, rows.length - lim)} more of ${(rows.length - lim).toLocaleString()}</button>`;
   box.innerHTML = html; el.appendChild(box);
 }
 function stepKey(k) {
-  if (k[0] === "e") { const e = BY_ID.get(+k.slice(1)), t = e.tier, major = !NO_MAJOR.has(topOf(e.home)), v = t >= T_OFF ? T_ON : t === T_ON && major ? T_MAJOR : T_OFF;
-    setEv(e, v); return v >= T_OFF; }
+  if (k[0] === "e") return stepEv(BY_ID.get(+k.slice(1))) >= T_OFF;
   const id = k.slice(1); US_HID.has(id) ? US_HID.delete(id) : US_HID.add(id); return US_HID.has(id);
 }
 function renderTree() {
@@ -682,7 +692,7 @@ function renderTree() {
     el.appendChild(catRow(level, key, label, color, evs.some(e => e.tier < T_OFF), () => { resetEvs(evs); treeDone(); }, allOf(evs)));
     if (OPEN.has(key)) evList(el, level, key, rowsOf(e => e instanceof Ent && e.ps.includes(p))); };
   const shown = selRows();
-  el.appendChild(catRow(0, "sel", "Events Selected for Display", "--ink", shown.length > 0, () => { EVS.clear(); LEAF.clear(); US_HID.clear(); KEEP.clear(); treeDone(); },
+  el.appendChild(catRow(0, "sel", "Events Shown", "--ink", shown.length > 0, () => { EVS.clear(); LEAF.clear(); US_HID.clear(); KEEP.clear(); treeDone(); },
     shown.length ? { on: true, run: () => { KEEP.clear(); for (const e of BY_ID.values()) if (e.tier < T_OFF) setEv(e, T_OFF); for (const k of US_KEYS()) US_HID.add(k); } } : null));   // None only: All would put every event on
   if (OPEN.has("sel")) evList(el, 0, "sel", KEEP.size ? rowsOf(e => visible(e) || KEEP.has(keyOf(e))) : shown, "Nothing is on the calendar in the years selected. Open a category below and click a day to add it.");
   const us = rowsOf(usRow);
@@ -699,11 +709,11 @@ function renderTree() {
     el.appendChild(catRow(0, t.id, t.name, t.c, evs.some(e => e.tier < T_OFF), () => { resetEvs(evs); treeDone(); }, allOf(evs)));
     if (!OPEN.has(t.id)) continue;
     if (t.hint) { const h = document.createElement("div"); h.className = "hint tree-hint"; h.textContent = t.hint; el.appendChild(h); }
-    for (const p of [...node.leaves].sort((a, b) => leafName(a).localeCompare(leafName(b)))) leafRows(1, p, leafName(p), null);
+    for (const p of [...node.leaves].sort(byLeaf)) leafRows(1, p, leafName(p), null);
     for (const s of Object.keys(node.subs).sort((a, b) => a.localeCompare(b))) {
       const key = t.id + "/" + s, sl = node.subs[s], se = evsOf(sl);
       el.appendChild(catRow(1, key, s, null, se.some(e => e.tier < T_OFF), () => { resetEvs(se); treeDone(); }, allOf(se)));
-      if (OPEN.has(key)) for (const p of [...sl].sort((a, b) => leafName(a).localeCompare(leafName(b)))) leafRows(2, p, leafName(p), null);
+      if (OPEN.has(key)) for (const p of [...sl].sort(byLeaf)) leafRows(2, p, leafName(p), null);
     }
   }
 }
@@ -936,7 +946,7 @@ function renderDetail() {
   const rank = e => SKY.has(e.path) ? 0 : e.top === "relig" ? 1 : e.top === "celeb" ? 99 : 2 + TOP.findIndex(t => t.id === e.top);
   const vis = all.filter(visible), hid = all.filter(e => !visible(e)).map((e, x) => [rank(e), x, e]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(r => r[2]);
   // One link per item: the name itself (links.tsv). Opens in a new tab.
-  const stw = e => e.tier === 1 ? "Official" : e.tier === T_MAJOR ? "Major" : e.tier === T_ON ? "On calendar" : "Off";
+  const stw = e => ST_WORD(visible(e) ? e.tier ?? T_ON : T_OFF);
   const li = (e, x) => { const ic = iconFor(e), l = linkOf(e), can = e instanceof Ent;
     return `<li class="t${e.tier ?? 3}${can ? " step" : ""}"${can ? ` data-ev="${e.id}"` : ""}${e.al ? ` title="Also listed as: ${esc(e.al.join("; "))}"` : ""}><span class="sw" style="--c:var(${TOPC[e.top]})"></span><span class="en">${ic ? svgIcon(ic) : ""}${l ? aLink(l, esc(e.n)) : esc(e.n)}${srcTag(e)}</span>${e.pers ? "" : `<span class="stw">${stw(e)}</span>`}</li>`; };
   el.innerHTML = `<h3>${fmt(i, true)}</h3><div class="status">${tags.join("")}</div>
@@ -944,8 +954,7 @@ function renderDetail() {
     ${hid.length ? `<h4 class="more-h">${hid.length} more, not on the calendar</h4><ul class="evs">${hid.map(li).join("")}</ul>` : ""}`;
   // PTO-174 (Lief, chat 37): a click on an event's row steps that one event: Off, On calendar, Major, Off. The name is still a link.
   el.querySelectorAll("li.step").forEach(n => n.addEventListener("click", ev => { if (ev.target.closest("a")) return;
-    const e = BY_ID.get(+n.dataset.ev), t = e.tier, major = !NO_MAJOR.has(topOf(e.home));
-    EVS.set(e.id, t >= T_OFF ? T_ON : t === T_ON && major ? T_MAJOR : T_OFF); treeDone(); }));
+    stepEv(BY_ID.get(+n.dataset.ev)); treeDone(); }));
 }
 
 // ---------- suggestions: ONE engine (PTO-104), an ADDITIVE TWO-SIDED LADDER (PTO-117) ----------
@@ -1863,7 +1872,7 @@ function snapshot() {
     pin: { mode: S.pin.mode, cad: S.pin.cad, pay: S.pin.pay },
     start: { d: S.start.d, bal: S.start.bal, per: S.start.per },
     pre: [...PRE].sort((a, b) => a - b), prename: [...PRENAME],
-    cal: { leaf: [...LEAF], ev: [...EVS] },
+    cal: { leaf: [...LEAF], ev: [...EVS], mp: [...MAJPTO] },
     pto: [...PTO].sort((a, b) => a - b),
     pers: PERS.map(p => ({ id: p.id, m: p.m, d: p.d, name: p.name, named: !!p.named, mode: p.mode })),
     brk: [...BRKNAME].map(([k, r]) => [k, { name: r.name, days: (r.days || []).slice(), user: !!r.user, pers: !!r.pers }]),
@@ -1899,6 +1908,7 @@ function applyScenario(d) {
   for (const p of arr(d.major)) if (typeof p === "string" && ALL_LEAVES.has(p)) LEAF.set(p, T_MAJOR);   // plans saved before chat 37
   for (const r of arr(cal.leaf)) if (Array.isArray(r) && ALL_LEAVES.has(r[0]) && okT(r[1])) LEAF.set(r[0], r[1]);
   for (const r of arr(cal.ev)) if (Array.isArray(r) && BY_ID.has(r[0]) && okT(r[1])) EVS.set(r[0], r[1]);
+  MAJPTO.clear(); for (const r of arr(cal.mp)) if (Array.isArray(r) && Number.isInteger(r[0]) && BY_ID.has(r[1])) MAJPTO.set(r[0], r[1]);
   if (LEAF.size) { const was = [...BY_ID.values()].map(e => [e, e.tier]); LEAF.clear(); for (const [e, t] of was) t === e.t0 ? EVS.delete(e.id) : EVS.set(e.id, t); }   // PTO-177: a subcategory no longer holds a state
   PRE.clear(); for (const i of arr(d.pre)) if (Number.isInteger(i) && inRange(i)) PRE.add(i);
   PRENAME.clear(); for (const e of arr(d.prename)) if (Array.isArray(e) && Number.isInteger(e[0]) && typeof e[1] === "string") PRENAME.set(e[0], e[1].slice(0, 40));

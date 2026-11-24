@@ -219,3 +219,10 @@ centered) and steps only the marked row. `placeOf` no longer shows `plS`. First 
 `added` source tag is blank in `sources.tsv`. Page checks (`t3.py` in the session): two-step click; All 74, None 67, Reset 68 on
 Football; outline on the last row; the two renames; no `added` tags; a Major Super Bowl joins the Presidents' Day card name and
 a Major workday event gets its card once the day is PTO; no page errors.
+
+**v0.7.x (chat 38, PTO-177).** `stepEv(e)` is the one place an event steps (lists and Day details); to Major it adds PTO on the
+event's workdays and records them in `MAJPTO`; `majSync()` in `treeDone` clears those days when the event is no longer Major.
+`treeDone` now ends in `ptoChanged`. `ST_WORD` holds the state words. `byLeaf` sorts a "More ..." subcategory last. Day details
+names are one line (ellipsis). The count is a bare number. Page checks (`t4.py` in the session): Ash Wednesday to Major adds PTO on
+02/10/2027 and 03/01/2028 and a card each; Off and Reset clear them; a Major Super Bowl names the Presidents' Day card and the
+PTO Requests break; More sports last; Day details rows 21px high; no page errors.
