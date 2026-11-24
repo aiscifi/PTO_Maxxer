@@ -3,14 +3,14 @@
 The one state file, maintained by Claude at the close of each session. Procedure is in `README.md`;
 style is in `docs/working-agreement.md`. Rows, statuses and the current version are not restated here:
 run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/24/2026 (chat 39 open: v0.7.32 live).
+Last updated: 11/24/2026 (chat 39 open: v0.7.33 live).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.7.32**, version id `1795533156-f397`, sha256 `98df79eb...6125d9a2` (checked against
-  `list_files` after the publish, chat 39). The next publish label is **v0.7.33**: after `.z` a label is the count of publishes in that version (Lief, chat 38).
+- Live version: **v0.7.33**, version id `1795544096-8f79`, sha256 `9282c2c7...fc46ffe4` (checked against
+  `list_files` after the publish, chat 39). The next publish label is **v0.7.34**: after `.z` a label is the count of publishes in that version (Lief, chat 38).
   Labels carry the backlog version being worked (Lief, chat 28).
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
@@ -42,11 +42,14 @@ PTO-177. Nothing waits on him.
 
 ### Chat 39 (open)
 
-**v0.7.32 (PTO-178), built to test; awaits his review.** The row title is the pill: first click opens, further clicks step All, None,
-Reset, and the last step closes; a row holding his own selections gets one more step that brings them back. No All on Events
-Shown or US Holidays. Reset on US Holidays returns the set made in Inputs. He is concerned that a second click no longer closes
-a row; reversion is one commit (`git revert` of the PTO-178 add). Assumed, for him to confirm: no All on US Holidays; status
-words All and None read from the row, on open rows only.
+**v0.7.33 awaits his review.** PTO-178: he tested v0.7.32's stepping title and reversed it. Row titles open and close; an open row
+carries a pill reading Default, All, None or Custom, stepped by a click; a change by hand makes the row Custom and the Custom step
+brings those selections back (memory only). No All on Events Shown or US Holidays; Default on US Holidays is the Inputs set.
+PTO-179: the PTO Maxxer year headings fold their cards. PTO-154: Auto-plan sits under a divider and folds, open by default.
+Assumed, for him to confirm: the pill shows on open rows only; Auto-plan open by default.
+
+**Not reproduced, waiting on him (PTO-145):** right pane dead until a calendar click (twice on v0.7.32), and a PTO Maxxer card
+click opening the collapsed right pane over the calendar. Asked for: the Ctrl+Alt+D report while it is dead, and his window width.
 
 ### Chat 39 opened here
 
