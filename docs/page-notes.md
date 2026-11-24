@@ -251,3 +251,8 @@ package handlers clear `US_HID` and call `renderTree`. `US_HID` is saved with th
 Page checks (`t7.py` in the session): MLK Day steps Off (box unticked, card gone), On Planner, Official (box ticked); None on US
 Holidays unticks all 12 and leaves 8 cards, all from Major events; Reset restores 12 and 27; unticking in Inputs shows the row
 as On Planner; Football pill reads All, None, Reset, All with counts 74, 67, 68; no page errors.
+
+**v0.7.29 (chat 38, PTO-177).** An open row and everything under it sit in a `.sec` box (`add` in `renderTree`); the row is
+`.node.open`, sticky, and `fixTops` stacks the open rows of levels 0 to 2 under the fixed block. z-index: search 6, fixed block 4,
+open rows 3 / 2 / 1 so a deeper row leaves beneath its parent. Page checks: three levels open hold at 347 / 376 / 405 px while
+the list scrolls; at the end of a section its row leaves under the parent row; 420px wide holds the same stack; no page errors.
