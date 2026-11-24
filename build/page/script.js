@@ -430,7 +430,7 @@ function buildPkg() {
   const s = $("hpkg");
   s.innerHTML = PKGS.map(pk => `<input type="radio" name="hpkg" id="pk-${pk.k}" value="${pk.k}"><label for="pk-${pk.k}">${esc(pk.name)}</label>`).join("");
   s.addEventListener("change", ev => { const pk = PKGS.find(x => x.k === ev.target.value); if (!pk) return;
-    Object.assign(S.bank, pkgMap(pk)); Object.assign(INBANK, S.bank); CYC.clear(); US_HID.clear(); prune(); renderSchedule(); baseChanged(); renderTree(); });
+    Object.assign(S.bank, pkgMap(pk)); Object.assign(INBANK, S.bank); cycDrop(null); US_HID.clear(); prune(); renderSchedule(); baseChanged(); renderTree(); });
   Object.assign(S.bank, pkgMap(PKGS[0])); Object.assign(INBANK, S.bank);   // Federal is the default schedule
 }
 // PTO-012: Your Schedule. Weekly shows one row. 9/80 shows two: the top row is always the week
@@ -577,7 +577,7 @@ function renderSchedule() {
     const l = document.createElement("label");
     const gone = ST !== null && h.i < ST; if (gone) l.className = "before";   // PTO-020: listed, greyed and not for changing before the starting date
     l.innerHTML = `<input type="checkbox" id="bk-${h.id}" ${S.bank[h.id] ? "checked" : ""}${gone ? " disabled" : ""}><span>${esc(bankLabel(h))}</span><span class="d">${noYear(h.i)}${yearOf(h.i) !== y ? ", " + yearOf(h.i) : ""}</span>`;
-    l.querySelector("input").addEventListener("change", ev => { S.bank[h.id] = INBANK[h.id] = ev.target.checked; CYC.clear(); if (ev.target.checked) US_HID.delete(h.id); prune(); syncPkg(); baseChanged(); renderTree(); });
+    l.querySelector("input").addEventListener("change", ev => { S.bank[h.id] = INBANK[h.id] = ev.target.checked; cycDrop(null); if (ev.target.checked) US_HID.delete(h.id); prune(); syncPkg(); baseChanged(); renderTree(); });
     lg.appendChild(l);
   }
   syncPkg();
@@ -647,15 +647,17 @@ function rowsOf(test) { const rows = []; for (let k = 0; k < BYDAY.length; k++) 
 const usRow = e => (e.bank && (bankShown(e.bank) || US_HID.has(e.bank))) || !!e.edge;   // a holiday stepped Off stays listed, faint
 // The count in the title: everything shown in the years the pills have on.
 function selRows() { const rows = rowsOf(visible); $("vis-count").textContent = rows.length.toLocaleString(); $("vis-count").title = rows.length.toLocaleString() + " shown on the calendar in the years selected"; return rows; }
-// PTO-178 (Lief, chat 39): the row's title is the pill. The first click opens the row; each further click takes the next step
-// -- All, None, Reset -- and the last step closes it. A row that held the user's own selections when its steps began gets one
-// more step, which brings them back, so a full pass ends where it started. The pill reads what the row holds.
-// all: { on: everything under the row is on, noAll: no All step, run(on) }; null leaves only Reset.
-// sc: what the row covers -- { evs, bank: the US Holidays too, rst: the Reset tooltip }.
-const CYC = new Map();   // open row key -> { i: the step last taken, snap }. One title steps at a time; a change by hand clears it
+// PTO-178 (Lief, chat 39, after testing v0.7.32): a row's title only opens and closes it. An open row carries one pill at the
+// right that reads the row's state -- Default, All, None, Custom -- and a click steps to the next. A change by hand under the
+// row makes it Custom; stepping away from Custom keeps those selections, and the Custom step brings them back.
+// all: { on: everything under the row is on, noAll: no All step, run(on) }; null leaves Default (and Custom) only.
+// sc: what the row covers -- { evs, bank: the US Holidays too, def: the Default tooltip }.
+const CYC = new Map();   // row key -> { mode: what the pill set, snap: the Custom selections it left, ids, bank }. In memory only
 let BULK = false, LASTROW = null, CUR = null;   // LASTROW: the row last clicked keeps an outline, a breadcrumb back. CUR: the item row that is marked; a click on it steps it
-const takeSnap = sc => ({ ev: new Map(EVS), bank: { ...S.bank }, uh: new Set(US_HID), mp: new Map(MAJPTO), mh: new Set(MAJHELD),
-  custom: sc.evs.some(e => EVS.has(e.id)) || (!!sc.bank && (US_HID.size > 0 || BANK.some(h => !!S.bank[h.id] !== !!INBANK[h.id]))) });
+// A change by hand ends what a pill set on every row that covers it: those rows read Custom (or whatever they now hold).
+const cycDrop = e => { for (const [k, c] of CYC) if (e ? c.ids.has(e.id) : c.bank) CYC.delete(k); };
+const isCustom = sc => sc.evs.some(e => EVS.has(e.id)) || (!!sc.bank && (US_HID.size > 0 || BANK.some(h => !!S.bank[h.id] !== !!INBANK[h.id])));
+const takeSnap = () => ({ ev: new Map(EVS), bank: { ...S.bank }, uh: new Set(US_HID), mp: new Map(MAJPTO), mh: new Set(MAJHELD) });
 function putSnap(sc, s) { const ids = new Set();
   for (const e of sc.evs) { ids.add(e.id); s.ev.has(e.id) ? EVS.set(e.id, s.ev.get(e.id)) : EVS.delete(e.id); }
   // An event that was On Planner takes back the PTO its promotion placed (or its held card).
@@ -663,31 +665,29 @@ function putSnap(sc, s) { const ids = new Set();
   if (sc.bank) { for (const h of BANK) S.bank[h.id] = !!s.bank[h.id]; US_HID.clear(); for (const k of s.uh) US_HID.add(k); bankSync(); } }
 function catRow(level, key, label, color, lit, onReset, all, sc) {
   const r = document.createElement("div"), open = OPEN.has(key); r.className = `node l${level}${lit ? "" : " s-off"}${LASTROW === key ? " last" : ""}`; if (color) r.style.setProperty("--c", `var(${color})`);
-  const acts = !all ? ["Reset"] : all.noAll ? ["None", "Reset"] : ["All", "None", "Reset"];
-  // The step the next click takes: All is passed over when everything is on already, and a first None when nothing is.
-  const plan = () => { const c = CYC.get(key) || { i: -1, snap: takeSnap(sc) }, steps = c.snap.custom ? [...acts, "Mine"] : acts; let n = c.i + 1;
-    if (steps[n] === "All" && all.on) n++; if (c.i < 0 && steps[n] === "None" && !lit) n++; return { c, steps, n }; };
-  let word = "", tip = "Click to list what it holds";
-  if (open) { const { c, steps, n } = plan(), last = n === steps.length - 1, nm = esc(label);
-    word = c.i >= 0 ? steps[c.i] : all && !all.noAll && all.on ? "All" : !lit ? "None" : "";
-    tip = "Click again to " + (steps[n] === "All" ? `put everything under ${nm} on the calendar` : steps[n] === "None" ? `take everything under ${nm} off the calendar`
-      : steps[n] === "Reset" ? (sc.rst || `put everything under ${nm} back as it loads`) : `bring back your own selections under ${nm}`) + (last ? ", and close" : ""); }
-  r.innerHTML = `<button type="button" class="st" id="${level === 0 ? "cat-" + key : idOf(key)}" aria-expanded="${open}" title="${tip}">${level === 0 ? `<span class="sw"></span>` : ""}<span class="nm">${esc(label)}</span>${open ? `<span class="stw">${word} ↻</span>` : ""}</button>`;
+  const c = CYC.get(key), mode = c ? c.mode : !isCustom(sc) ? "Default" : all && !all.noAll && all.on ? "All" : !lit ? "None" : "Custom";
+  const steps = ["Default", ...(!all ? [] : all.noAll ? ["None"] : ["All", "None"]), ...(mode === "Custom" || (c && c.snap) ? ["Custom"] : [])], next = steps[(steps.indexOf(mode) + 1) % steps.length], nm = esc(label);
+  const tip = `${mode === "Default" ? "As it loads" : mode === "All" ? "Everything on the calendar" : mode === "None" ? "Nothing on the calendar" : "Your own selections"}. Click for ${next}: `
+    + (next === "All" ? `everything under ${nm} on the calendar` : next === "None" ? `everything under ${nm} off the calendar` : next === "Default" ? (sc.def || `everything under ${nm} back as it loads`) : `your own selections under ${nm} again`);
+  r.innerHTML = `<button type="button" class="st" id="${level === 0 ? "cat-" + key : idOf(key)}" aria-expanded="${open}" title="${open ? "Click to close" : "Click to list what it holds"}">${level === 0 ? `<span class="sw"></span>` : ""}<span class="nm">${esc(label)}</span></button>`
+    + (open ? `<button type="button" class="clr" data-act="${mode}" title="${tip}">${mode}</button>` : "");
   // One row open per level (Lief, chat 38): opening a row closes its siblings and everything under them.
   r.querySelector(".st").addEventListener("click", () => { LASTROW = key; const par = k => k.includes("/") ? k.slice(0, k.lastIndexOf("/")) : "";
-    const shut = k => { for (const o of [...OPEN]) if (o === k || o.startsWith(k + "/")) { OPEN.delete(o); PGL.delete(o); CYC.delete(o); if (o === "sel") KEEP.clear(); } };
-    if (!open) { for (const o of [...OPEN]) if (par(o) === par(key)) shut(o); OPEN.add(key); renderTree(); document.getElementById(r.querySelector(".st").id)?.scrollIntoView({ block: "nearest" }); return; }
-    const { c, steps, n } = plan(), act = steps[n];
-    CYC.clear(); if (n === steps.length - 1) shut(key); else { c.i = n; CYC.set(key, c); }
+    const shut = k => { for (const o of [...OPEN]) if (o === k || o.startsWith(k + "/")) { OPEN.delete(o); PGL.delete(o); if (o === "sel") KEEP.clear(); } };
+    if (open) shut(key); else { for (const o of [...OPEN]) if (par(o) === par(key)) shut(o); OPEN.add(key); }
+    renderTree(); document.getElementById(r.querySelector(".st").id)?.scrollIntoView({ block: "nearest" }); });
+  if (open) r.querySelector(".clr").addEventListener("click", () => { LASTROW = key; CUR = null;   // a pill step also clears the marked row's chip
+    const ids = new Set(sc.evs.map(e => e.id)), snap = mode === "Custom" ? takeSnap() : c && c.snap;
+    // Rows that share an event with this one (a parent, a subcategory, Popular Calendar Days, Events Shown) lose what their pill set.
+    for (const [k, o] of [...CYC]) if (k !== key && ((sc.bank && o.bank) || [...o.ids].some(id => ids.has(id)))) CYC.delete(k);
+    CYC.set(key, { mode: next, snap, ids, bank: !!sc.bank });
     BULK = true;
-    try { if (act === "Reset") { CUR = null; onReset(); }   // Reset also clears the marked row's chip
-      else if (act === "Mine") { CUR = null; putSnap(sc, c.snap); treeDone(); }
-      else { all.run(act === "All"); treeDone(); } }
+    try { if (next === "Default") onReset(); else if (next === "Custom") { putSnap(sc, snap); treeDone(); } else { all.run(next === "All"); treeDone(); } }
     finally { BULK = false; } });
   return r;
 }
 const ST_WORD = t => t === 1 ? "Official" : t === T_MAJOR ? "On Planner" : t === T_ON ? "On Calendar" : "Off";   // the four states, his words (Lief, chat 38)
-const setEv = (e, v) => { if (!BULK) CYC.clear(); v === e.t0 ? EVS.delete(e.id) : EVS.set(e.id, v); };   // a change by hand starts every title's steps over
+const setEv = (e, v) => { if (!BULK) cycDrop(e); v === e.t0 ? EVS.delete(e.id) : EVS.set(e.id, v); };   // a change by hand: see cycDrop
 
 // Lief, chat 38: stepping an event to Major requests PTO on each of its dates that is a workday; leaving Major (a step, None,
 // Reset) takes back only the days that step added. MAJPTO: day -> event id, saved with the plan.
@@ -722,7 +722,7 @@ function evList(el, level, key, rows, empty) {
   if (rows.length > lim) html += `<button type="button" class="more-btn">Show ${Math.min(SEL_PAGE, rows.length - lim)} more of ${(rows.length - lim).toLocaleString()}</button>`;
   box.innerHTML = html; el.appendChild(box);
 }
-function stepKey(k) { CYC.clear();
+function stepKey(k) { if (k[0] !== "e") cycDrop(null);
   if (k[0] === "e") return stepEv(BY_ID.get(+k.slice(1)), i => inYears(i + OFF)) >= T_OFF;
   const id = k.slice(1); if (k[0] === "x") { US_HID.has(id) ? US_HID.delete(id) : US_HID.add(id); return US_HID.has(id); }
   // Official -> Off -> On Planner (a federal holiday on its own date only) -> Official. The observed alternate goes with its holiday.
@@ -757,7 +757,7 @@ function renderTree() {
   { const hr = document.createElement("div"); hr.className = "tree-rule"; fx.appendChild(hr); }   // Events Shown is a summary of the rows below, not one of them
   const us = rowsOf(usRow);
   let sec = add(el, "us-hol", catRow(0, "us-hol", US_HOL, TOPC.bank, us.some(r => visible(r[1])), () => { usReset(); treeDone(); },
-    { on: false, noAll: true, run: usNone }, { evs: [], bank: true, rst: "put the US Holidays back to the set made in Employer Holidays" }));   // no All: it would change Employer Holidays (PTO-178)
+    { on: false, noAll: true, run: usNone }, { evs: [], bank: true, def: "the US Holidays back to the set made in Employer Holidays" }));   // no All: it would change Employer Holidays (PTO-178)
   if (sec) evList(sec, 0, "us-hol", us);
   sec = add(el, "popular", catRow(0, "popular", "Popular Calendar Days", "--c-common", POP.some(e => e.tier < T_OFF), () => { resetEvs(POP); treeDone(); }, allOf(POP), { evs: POP }));
   if (sec) evList(sec, 0, "popular", rowsOf(e => e instanceof Ent && e.t0 < T_OFF));
@@ -1152,6 +1152,7 @@ function computeSugs() {
 // sugFocus puts the keyboard back on a bar after a redraw; sugQuiet is explained where it is set.
 const SUGPICK = new Map();
 let sugFocus = null, sugQuiet = null;
+const SUGSHUT = new Set();   // PTO-179: years whose cards are folded away in PTO Maxxer; in memory only
 function renderSugs() {
   const el = $("sugs"); el.innerHTML = "";
   // PTO-103 (Lief, chat 11): one tally per year, always visible, drawn as the masthead balance row
@@ -1173,7 +1174,12 @@ function renderSugs() {
     const of = G.key, lad = G.lad, y = yearOf(breakAt(lad, ...lad.rest).days[0]);     // grouped under the year the PTO days fall in
     if (!YF.sug.has(y)) continue;   // PTO-106: only the years picked on the pills; a card not listed keeps what it holds
     nListed++;
-    if (y !== lastY) { const yh = document.createElement("h4"); yh.className = "sugyear"; yh.textContent = y + yearFrom(y); el.appendChild(yh); lastY = y; }
+    if (y !== lastY) { const n = SUGS.filter(g => yearOf(breakAt(g.lad, ...g.lad.rest).days[0]) === y).length, shut = SUGSHUT.has(y);   // PTO-179: the year heading opens and closes its cards
+      const yh = document.createElement("h4"); yh.className = "sugyear" + (shut ? " shut" : "");
+      yh.innerHTML = `<button type="button" aria-expanded="${!shut}" title="${shut ? "Click to list" : "Click to hide"} the ${y} cards"><span>${y + yearFrom(y)}</span>${shut ? `<small>${n} card${n === 1 ? "" : "s"}</small>` : ""}</button>`;
+      yh.firstChild.addEventListener("click", () => { SUGSHUT.has(y) ? SUGSHUT.delete(y) : SUGSHUT.add(y); renderSugs(); });
+      el.appendChild(yh); lastY = y; }
+    if (SUGSHUT.has(y)) continue;
     const hd = document.createElement("h3"); hd.className = "sughead";
     hd.textContent = G.label; el.appendChild(hd);   // no tally: the right panel carries the totals
     // Where the bars stand. A taken break decides it: the pick is stored as its PTO days (SUGPICK),
