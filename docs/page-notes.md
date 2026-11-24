@@ -243,3 +243,11 @@ is `Action sports`, folded into More Sports ... by `regions.tsv`. Page checks: h
 bar (run from `renderTree`, the tab switch, resize and the panel toggle). Lists, the Events Shown list included, are in `#tree`
 and scroll beneath. Page checks: at scrollTop 900 and 1500 the four pieces hold at 182/236/277 px; search results open above
 them; dark; 420px wide (page scroll) holds the same stack; no page errors.
+
+**v0.7.28 (chat 38, PTO-177).** `catRow` has one pill (`.clr`, `data-act`); `CYC` holds what each open row's pill reads.
+`bankState(id)` gives a federal holiday's state (1 Official, 2 On Planner, 4 Off) from `S.bank` and `US_HID`; `stepKey` steps it and
+calls `bankSync()` (prune, renderSchedule, syncPkg); `usReset` / `usNone` serve the pills. The Employer Holidays checkbox and
+package handlers clear `US_HID` and call `renderTree`. `US_HID` is saved with the plan (`cal.uh`). The Events Shown hint is gone.
+Page checks (`t7.py` in the session): MLK Day steps Off (box unticked, card gone), On Planner, Official (box ticked); None on US
+Holidays unticks all 12 and leaves 8 cards, all from Major events; Reset restores 12 and 27; unticking in Inputs shows the row
+as On Planner; Football pill reads All, None, Reset, All with counts 74, 67, 68; no page errors.
