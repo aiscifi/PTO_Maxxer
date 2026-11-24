@@ -3,14 +3,14 @@
 The one state file, maintained by Claude at the close of each session. Procedure is in `README.md`;
 style is in `docs/working-agreement.md`. Rows, statuses and the current version are not restated here:
 run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/23/2026 (chat 38 open: v0.7.z live).
+Last updated: 11/23/2026 (chat 38 open: v0.7.27 live).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.7.z**, version id `1795493870-e3c3`, sha256 `45e92965...9c9f7fc13e` (checked against
-  `list_files` after the publish, chat 38). The next publish label is **v0.7.27** (numbers after .z; Lief, chat 38); past .z a label takes a suffix (v0.6.z.1).
+- Live version: **v0.7.27**, version id `1795494454-1726`, sha256 `598f9ae0...da6615cd0b` (checked against
+  `list_files` after the publish, chat 38). The next publish label is **v0.7.28** (numbers after .z; Lief, chat 38); past .z a label takes a suffix (v0.6.z.1).
   Labels carry the backlog version being worked (Lief, chat 28).
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
@@ -82,8 +82,8 @@ no state, events step in the selection style, one count, year pills. PTO-174, PT
 On Calendar; Events Shown; bare count; More sports last. 'Reset' stays.
 **v0.7.y:** hint chip on the marked row, one row open per level, "More Sports ...".
 **v0.7.z:** Reset clears the chip; divider and hint on Events Shown; Running and Athletics; X Games summer in More Sports ...
-Open with him: keeping the title, year pills, Events Shown and the divider fixed while the rows scroll (Claude commented in
-favor, with the row's own list scrolling and a check at phone width; nothing built).
+**v0.7.27:** fixed header in the Events tab (search bar, title and count, year pills, Events Shown, divider).
+Nothing open with him from this round.
 PTO-173 and PTO-157 stay held. He cannot answer a permission prompt raised by an agent Claude starts: tell agents to work from
 search results, not fetches.
 
@@ -141,7 +141,7 @@ Aggregators are finding aids and link targets, never the attesting source. Unatt
 chat 25): fetch only URLs returned by a search, linked from a fetched page, or pasted by Lief; if a
 fetch is denied, prompts or times out, record the entry as unread and carry on.
 
-**Waiting on Lief:** his review of v0.7.z and his word on the fixed header.
+**Waiting on Lief:** his review of v0.7.27.
 
 ## The page
 
