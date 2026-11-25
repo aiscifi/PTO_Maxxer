@@ -300,3 +300,8 @@ awkward title pill was the row's hover / last-clicked outline around 18px text w
 title, pill, count at x 41-135, 191-267, 323-349, all 13px; 2027 shows 69, both years 138; 27 PTO Maxxer cards; no `.hint` under
 any category; no page errors; light and dark.
 
+
+**v0.7.36 (chat 40, PTO-181).** `CURD` is the day `CUR` was marked on. In `renderDetail` the event with `keyOf(e) === CUR` on
+that day gets `li.cur` (`.evs li.cur`: `--bg` fill, 1px ink inset outline); the tree click handler scrolls it into view. Page
+checks (`t.py` in the session): an Off Golf row marked gives one `li.cur` in Day details, kept through a step to On Calendar,
+gone on another day's click and on a pill step; `.day.sel` present; no page errors; light and dark.

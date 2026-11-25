@@ -737,6 +737,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .evs { margin: 6px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 3px; }
 .evs li { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; gap: 8px; align-items: baseline; font-size: 13px; border-radius: 4px; padding: 1px 4px; }
 .evs li.step { cursor: pointer; } .evs li.step:hover { background: var(--bg); }
+.evs li.cur, .evs li.cur:hover { background: var(--bg); box-shadow: inset 0 0 0 1px var(--ink); }   /* PTO-181: the event marked in an Events list, the outline of the last row clicked */
 .evs li.t4 .sw { background: none !important; box-shadow: inset 0 0 0 1.500px var(--muted); } .evs li.t2 .en { font-weight: 700; } .evs li.t1 .en { font-weight: 700; }
 .evs li .en { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }   /* one line per item: the name gives way to the state word (Lief, chat 38) */
 .evs .stw { font-family: var(--f-data); font-size: 11px; color: var(--muted); white-space: nowrap; }
