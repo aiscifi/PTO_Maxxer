@@ -81,10 +81,10 @@ PTO-150	Export	2.0		Open	backlog	My plan PDF as a formatted plan with boxes and 
 PTO-158	Calendar	2.0		Open	backlog	Identify all state-specific election days	Low	Medium		Lief, chat 33. State election days move to their own category.
 PTO-160	Calendar	2.0		Open	backlog	Non-US countries, part 2: outside North America, country by country	Medium	High		Split from PTO-123 by Lief, chat 34
 PTO-176	Calendar	2.0		Open	backlog	Regional tag on events and subcategories; tiers and sport subcategories by country	Medium	High		Lief, chat 37; comment before implementing
+PTO-182	Calendar	2.0		Open	backlog	Day details: a link in the name for more events, and a short summary of the marked day shown between the item and the not-on-calendar list	Medium	High		Lief, chat 40; version not set; text only where no copyright issue
 PTO-048	Planner	3.0		Open	backlog	Accrual timeline	Medium	Medium	C13d	Depends on whether PTO accrues per pay period.
 PTO-049	Release	3.0		Open	backlog	Additional languages	Low	High	C15	US bank niche
 PTO-050	Planner	3.0		Open	backlog	Hours-based PTO planner (was half-day PTO)	Medium	High	S1	Excluded as an assumption in chat 1, never revisited.
-PTO-182	Calendar	-		Open	backlog	Day details: a link in the name for more events, and a short summary of the marked day shown between the item and the not-on-calendar list	Medium	High		Lief, chat 40; version not set; text only where no copyright issue
 PTO-001	UX	0.2		Done	closed	Collapsible left-panel sections			UX1	Chat 7: built.
 PTO-002	UX	0.2		Done	closed	Make Your schedule days-off items more visible			UX2	Chat 7: built. aria-pressed buttons now get a 135deg hatch (--off/--off-hatch), --muted border, full --ink text and a 2px line-through.
 PTO-003	UX	0.2		Done	closed	Personal dates placeholder -> "B-day/Anniv (optional)"			UX3	Chat 7: built.
