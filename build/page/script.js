@@ -654,7 +654,7 @@ function selRows() { const rows = rowsOf(visible); VC.textContent = rows.length.
 // all: { on: everything under the row is on, noAll: no All step, run(on) }; null leaves Default (and Custom) only.
 // sc: what the row covers -- { evs, bank: the US Holidays too, def: the Default tooltip }.
 const CYC = new Map();   // row key -> { mode: what the pill set, snap: the Custom selections it left, ids, bank }. In memory only
-let BULK = false, LASTROW = null, CUR = null;   // LASTROW: the row last clicked keeps an outline, a breadcrumb back. CUR: the item row that is marked; a click on it steps it
+let BULK = false, LASTROW = null, CUR = null, CURD = null;   // CURD: the day CUR was marked on (PTO-181)   // LASTROW: the row last clicked keeps an outline, a breadcrumb back. CUR: the item row that is marked; a click on it steps it
 // A change by hand ends what a pill set on every row that covers it: those rows read Custom (or whatever they now hold).
 const cycDrop = e => { for (const [k, c] of CYC) if (e ? c.ids.has(e.id) : c.bank) CYC.delete(k); };
 const isCustom = sc => sc.evs.some(e => EVS.has(e.id)) || (!!sc.bank && (US_HID.size > 0 || BANK.some(h => !!S.bank[h.id] !== !!INBANK[h.id])));
@@ -788,7 +788,8 @@ $("tree").addEventListener("click", ev => {
   const b = ev.target.closest("button[data-i]"); if (!b) return;
   const i = +b.dataset.i, k = b.dataset.k;
   if (selDay === i && CUR === k) { const off = stepKey(k); if (box.dataset.key === "sel") off ? KEEP.add(k) : KEEP.delete(k); treeDone(); return; }
-  selDay = i; CUR = k; refreshYear(); renderDetail(); renderTree(); setRTab("detail"); CELLS.get(i)?.scrollIntoView({ block: "center", behavior: "smooth" });
+  selDay = i; CUR = k; CURD = i; refreshYear(); renderDetail(); renderTree(); setRTab("detail"); CELLS.get(i)?.scrollIntoView({ block: "center", behavior: "smooth" });
+  $("detail").querySelector("li.cur")?.scrollIntoView({ block: "nearest" });   // PTO-181: the marked event shows in Day details
 });
 
 // ---------- personal dates (in memory only). One per month/day; yearly by default, or one chosen year. ----------
@@ -1010,8 +1011,8 @@ function renderDetail() {
   const vis = all.filter(visible), hid = all.filter(e => !visible(e)).map((e, x) => [rank(e), x, e]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(r => r[2]);
   // One link per item: the name itself (links.tsv). Opens in a new tab.
   const stw = e => ST_WORD(visible(e) ? e.tier ?? T_ON : T_OFF);
-  const li = (e, x) => { const ic = iconFor(e), l = linkOf(e), can = e instanceof Ent;
-    return `<li class="t${e.tier ?? 3}${can ? " step" : ""}"${can ? ` data-ev="${e.id}"` : ""}${e.al ? ` title="Also listed as: ${esc(e.al.join("; "))}"` : ""}><span class="sw" style="--c:var(${TOPC[e.top]})"></span><span class="en">${ic ? svgIcon(ic) : ""}${l ? aLink(l, esc(e.n)) : esc(e.n)}${srcTag(e)}</span>${e.pers ? "" : `<span class="stw">${stw(e)}</span>`}</li>`; };
+  const li = (e, x) => { const ic = iconFor(e), l = linkOf(e), can = e instanceof Ent, mk = CUR !== null && CURD === i && keyOf(e) === CUR;   // PTO-181: the row marked in an Events list
+    return `<li class="t${e.tier ?? 3}${can ? " step" : ""}${mk ? " cur" : ""}"${can ? ` data-ev="${e.id}"` : ""}${e.al ? ` title="Also listed as: ${esc(e.al.join("; "))}"` : ""}><span class="sw" style="--c:var(${TOPC[e.top]})"></span><span class="en">${ic ? svgIcon(ic) : ""}${l ? aLink(l, esc(e.n)) : esc(e.n)}${srcTag(e)}</span>${e.pers ? "" : `<span class="stw">${stw(e)}</span>`}</li>`; };
   el.innerHTML = `<h3>${fmt(i, true)}</h3><div class="status">${tags.join("")}</div>
     ${vis.length ? `<ul class="evs">${vis.map(li).join("")}</ul>` : ""}
     ${hid.length ? `<h4 class="more-h">${hid.length} more, not on the calendar</h4><ul class="evs">${hid.map(li).join("")}</ul>` : ""}`;
