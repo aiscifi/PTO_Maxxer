@@ -286,3 +286,11 @@ years, `.sugyear button` toggles; `#auto` is a `details` with a `summary.sugyear
 Default 68, All 74, None 67, Default 68; one event by hand reads Custom 69, then Default, All, None, Custom 69; memory survives a
 step on Baseball; Sporting events Custom returns 75 after Default 68, All 221, None 67; US Holidays None unticks 12; folding 2027
 leaves 13 of 27 cards and Auto-plan still runs; no page errors; light and dark.
+
+**v0.7.34 (chat 39, PTO-180, PTO-178, PTO-162).** `#p-cats` has a hidden summary; the Events Shown row (`.node.sel-row`, flex,
+space-between) is the header: title and `#vis-count` in the panel-title type, the pill always drawn (`sc.always`). `VC` is the one
+count element; `selRows` writes it and `renderTree` re-places it. `.tree-fix` carries the top padding the summary had; `fixTops` no
+longer counts a summary. `t.hint` is not rendered. `.node .clr` is 13px, 3px 10px. Page checks (`t34.py`): 2027 shows 69, 2028
+only 69 (was 66), both 138; title, pill and count at x 41-165, 209-285, 329-349 in a 390px pane; the closed row's pill steps
+None 0 and back 69; no page errors; light and dark.
+

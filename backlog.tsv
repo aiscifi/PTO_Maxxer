@@ -24,7 +24,8 @@ PTO-174	Calendar	0.7		Done	backlog	Assign a tier to a single event from Days in 
 PTO-175	Calendar	0.7		Done	backlog	Popular Calendar Days as shortcuts; Spiritual; Seasons and Sky category	High	High		Lief, chat 37 review of v0.7.o
 PTO-177	UX	0.7		Done	backlog	Show on calendar rework: Days in your selection as its first row, rows that open on a click, events in the selection style	High	High		Lief, chat 38 UX notes
 PTO-178	UX	0.7		Open	backlog	Show on calendar: the row title is the pill; clicks step All, None, Reset, then the remembered selections, and close				Lief chat 39; built to test, reversion possible
-PTO-179	UX	0.7		In progress	backlog	PTO Maxxer pane: the 2027 and 2028 lists collapse on a click of their year heading				Lief chat 39
+PTO-179	UX	0.7		Done	backlog	PTO Maxxer pane: the 2027 and 2028 lists collapse on a click of their year heading				Lief chat 39
+PTO-180	UX	0.7		Open	backlog	Events tab: no Show on calendar header; the Events Shown row carries its pill and the count; category explainer text removed				Lief chat 39
 PTO-113	UX	0.8	1	Open	backlog	Scenario tabs polish: keep Copy to and Reset? Button format and position; rename affordance	Medium	Low-Med		Lief, v0.3.m review. Three open questions.
 PTO-144	UX	0.8	2	In progress	backlog	Header display and PTO Requests need 2027 / 2028 values	Medium	Medium		Lief, chat 29. UX to be determined
 PTO-084	UX	0.8	3	Open	backlog	Revisit the calendar toolbar as a whole	Medium	Medium	NEW36	Added by Lief, chat 15: "It is good enough, but create a 0.8 action to revisit the toolbar UX." Filed at 0.8 because that is where the header work already sits (PTO-020, time-period selector) and w...
