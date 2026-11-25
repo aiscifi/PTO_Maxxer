@@ -31,7 +31,6 @@ PTO-183	UX	0.7		Open	backlog	Search: a result opens its category in the Events l
 PTO-184	UX	0.7		Open	backlog	Header: Days and Carryover as inputs mirrored with PTO Inputs, four boxes a year in fixed positions; PTO Maxxer title totals removed	High	Medium		Lief, chat 40
 PTO-185	Calendar	0.7		Open	backlog	State and local: the membership rule, a multi-state tag above two states, and a filter by state (multi-select)	Medium	Medium		Lief, chat 40; built with PTO-157, which stays held for it
 PTO-186	UX	0.7		Open	backlog	Events lists: the month heading reads like an Off row in a short list	Low	Low		Lief, chat 40; options A, B, C proposed, mockup offered, no decision yet
-PTO-187	UX	0.7		Open	backlog	A control that limits the calendar to one year	Medium	Low		Lief, chat 40: none exists; year pills in Calendar View proposed, no decision yet
 PTO-113	UX	0.8	1	Open	backlog	Scenario tabs polish: keep Copy to and Reset? Button format and position; rename affordance	Medium	Low-Med		Lief, v0.3.m review. Three open questions.
 PTO-144	UX	0.8	2	In progress	backlog	Header display and PTO Requests need 2027 / 2028 values	Medium	Medium		Lief, chat 29. UX to be determined
 PTO-084	UX	0.8	3	Open	backlog	Revisit the calendar toolbar as a whole	Medium	Medium	NEW36	Added by Lief, chat 15: "It is good enough, but create a 0.8 action to revisit the toolbar UX." Filed at 0.8 because that is where the header work already sits (PTO-020, time-period selector) and w...
@@ -48,6 +47,8 @@ PTO-124	UX	0.8		Merged	backlog	Review dropping the PTO Maxxer list's cap and inn
 PTO-146	UX	0.8		Open	backlog	Personal Reminders: an in-field date selector for the reminder date	Medium	Low		Lief, chat 30: consider it
 PTO-152	UX	0.8		Open	backlog	Each collapsed left-pane section shows its configuration on its title line, as PTO Maxxer shows the PTO days left	Medium	Medium		Lief, chat 31
 PTO-171	UX	0.8		Merged	backlog	Days in your selection: review and improve the visual difference between tiers	Medium	Low		Merged into PTO-006 by Lief, chat 36
+PTO-187	UX	0.8		Open	backlog	Review one site-wide 2027 / 2028 filter in place of the year pills in separate sections; it would also limit the calendar to one year	Medium	Low		Lief, chat 40: none exists; year pills in Calendar View proposed, no decision yet
+PTO-188	UX	0.8		Open	backlog	Header: revisit the Available figure, removed for the Days and Carryover inputs at v0.7.37	Medium	Low		Lief, chat 40
 PTO-023	UX	0.9		Open	backlog	Full accessibility review	High	Medium	UX5	WCAG 2.1 AA pass over the whole page.
 PTO-025	Release	0.9		Open	backlog	Privacy policy + contact and other footer sections	High (for public release)	Low-Med	R13	All at the bottom of the page.
 PTO-052	Release	0.9		Open	backlog	Rename the tool to ptomaxxer or ptomaxxing (TBD on domain availability)	Medium	Low	NEW4	Added by Lief, chat 6.
