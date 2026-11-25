@@ -358,3 +358,6 @@ n	action	event	name	to	value	decided	note
 350	tier	E04280	MLB World Series - Game 1 (Projected)	2		Lief, chat 39	PTO-162: Major, 2027 and 2028
 351	tier	E04274	Summer Olympics open (Los Angeles)	2		Lief, chat 39	PTO-162: Major; the 2028 Olympics
 352	tier	E04273	Summer Olympics close (Los Angeles)	2		Lief, chat 39	PTO-162: Major; the 2028 Olympics
+353	tier	E04280	MLB World Series - Game 1 (Projected)	3		Lief, chat 39	PTO-162: On calendar, level with the Super Bowl; supersedes row 350
+354	tier	E04274	Summer Olympics open (Los Angeles)	3		Lief, chat 39	PTO-162: as the row above; supersedes row 351
+355	tier	E04273	Summer Olympics close (Los Angeles)	3		Lief, chat 39	PTO-162: as the row above; supersedes row 352
