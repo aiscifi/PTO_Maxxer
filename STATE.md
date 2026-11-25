@@ -3,7 +3,7 @@
 The one state file, maintained by Claude at the close of each session. Procedure is in `README.md`;
 style is in `docs/working-agreement.md`. Rows, statuses and the current version are not restated here:
 run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/24/2026 (chat 39 open: v0.7.35 live).
+Last updated: 11/24/2026 (chat 39 closed: v0.7.35 live).
 
 ## The live page
 
@@ -22,41 +22,37 @@ Reference: `docs/data-sources/`, `docs/data-tables.md` (the event tables), `docs
 `docs/page-notes.md` (names in the page, version by version). A change to any event is a new row in `curation.tsv`, never an
 edit to a source or to `events.tsv`. A subcategory name comes from its source (`sports.tsv` for sports, `names.tsv` paths).
 
-**Where the page stands (v0.7.31, close of chat 38).**
+**Where the page stands (v0.7.35, close of chat 39).**
 - **States.** An event is Official, Major (the page says "On Planner"), On Calendar or Off. Only events hold a state.
-- **Show on calendar (PTO-177, built v0.7.v to v0.7.31).** Fixed header: search bar, title with one count, 2027 / 2028 pills,
-  the Events Shown row, a divider. Below it, category and subcategory rows open on a click, one per level, and hold their
-  place while their list scrolls. An open row carries one pill that clicks through All, None, Reset. Days are listed in
-  two-line rows by month; the first click marks a row (day into view, Day details), a click on the marked row steps it, and
-  the marked row shows a chip with its state.
-- **US Holidays and Employer Holidays share one state** (v0.7.28): Official, Off, On Planner. Reset returns the Federal set.
+- **Events tab (PTO-177, PTO-178, PTO-180).** Fixed header: search bar, the title line Events (folds the panel), 2027 / 2028
+  pills, the Current List row (was Events Shown: title, pill, count, all 13px, spaced evenly, no dot, pill always shown), a
+  divider. Below it, category and subcategory rows open and close on a click of the title, one per level, and hold their place
+  while their list scrolls. An open row carries a pill that reads Default, All, None or Custom and steps on a click; a change by
+  hand makes the row Custom, and the Custom step restores those selections (session memory, not saved). No All on Current List
+  or US Holidays. No explainer text under any category. Days are listed in two-line rows by month; the first click marks a row,
+  a click on the marked row steps it, and the marked row shows a chip with its state.
+- **US Holidays and Employer Holidays share one state** (v0.7.28): Official, Off, On Planner. Default returns the set last made
+  in Inputs (`INBANK`, v0.7.32).
 - **Major, card and PTO are linked** (v0.7.x, v0.7.30, v0.7.31): a step to Major requests PTO on the event's workdays in the
   years the pills show; the card reads taken; the card's centre gives back only the PTO; Reset in PTO Requests or the
   calendar steps the event down to On Calendar.
-- **Data in chat 38:** 2028 Belmont projected 06/10; African Games 08/27 to 09/10/2027 (reported); "Election Day - President";
-  "MLB World Series - Game 1 (Projected)"; "Running and Athletics"; "More Sports ..." (last, holds X Games summer); the
-  `added` tag and the state day-off labels on national days are not shown.
+- **PTO Maxxer pane (PTO-179, PTO-154).** A year heading folds its cards; Auto-plan sits under a dividing line and an Auto-plan
+  heading that folds it, open by default. Neither fold is saved.
+- **Data in chat 39:** MLB World Series Game 1 (10/22/2027, 10/20/2028, projected) and the Summer Olympics open and close
+  (07/14 and 07/30/2028) are tier 3, On Calendar, level with the Super Bowl (curation rows 353-355 over 350-352).
 
-**Chat 38 closed 11/24/2026.** v0.7.u to v0.7.31 all confirmed by Lief. Closed on his word: PTO-139, PTO-162, PTO-174, PTO-175,
-PTO-177. Nothing waits on him.
+**Chat 39 closed 11/24/2026.** v0.7.32 to v0.7.35 all confirmed by Lief. v0.7.32's stepping row title was tried and reversed on
+his testing (a click-through on a menu row is unexpected). Closed on his word: PTO-154, PTO-178, PTO-179, PTO-180. PTO-145 stays
+open until 0.9 or until he collects more data: twice in chat 39 the right pane went dead until a calendar click, and a PTO
+Maxxer card click opened the collapsed right pane over the calendar; neither reproduced headless. If it recurs, ask for the
+Ctrl+Alt+D report taken while it is dead and his window width.
 
-### Chat 39 (open)
+### Chat 40 opens here
 
-**v0.7.35 awaits his review.** Validated so far: PTO-178 state pill and its size, PTO-179 folding years, PTO-154 Auto-plan divider,
-fold and open by default (both Done). PTO-180 after his rethink of v0.7.34: the Events panel has a title line, Events, that folds
-it; the row under the year pills is Current List (was Events Shown), its title, always-shown pill and count all at the pill's
-13px, spaced evenly, no dot; no explainer text under any category. PTO-162: World Series Game 1 (2027, 2028) and the 2028
-Olympics open and close are tier 3, On calendar, level with the Super Bowl.
-For him to confirm: the name Current List; the count on that row, not the title line.
-
-**Not reproduced, waiting on him (PTO-145):** right pane dead until a calendar click (twice on v0.7.32), and a PTO Maxxer card
-click opening the collapsed right pane over the calendar. Asked for: the Ctrl+Alt+D report while it is dead, and his window width.
-
-### Chat 39 opened here
-
-No item is owed to him. He said in chat 38 he will review, within 0.7, whether the long lists need sub-subcategories. Left
-as he confirmed it, in case he returns to them: personal reminder cards keep their own rule (the reminder's PTO day stays when
-its card is given back); Reset in PTO Requests and un-clicking the day still step a promoted event down.
+No item is owed to him. He said in chat 38 he will review, within 0.7, whether the long lists need sub-subcategories. Category
+reviews (PTO-017) are next in the 0.7 order, starting with the Spiritual pre-screen; not started. Left as he confirmed it, in
+case he returns to them: personal reminder cards keep their own rule (the reminder's PTO day stays when its card is given
+back); Reset in PTO Requests and un-clicking the day still step a promoted event down.
 
 **Held on his word:** PTO-173 (subcategory iconography) and PTO-157 (state holidays). PTO-176 (regional tag) is 2.0.
 **He cannot answer a permission prompt raised by an agent Claude starts:** tell agents to work from search results, not fetches.

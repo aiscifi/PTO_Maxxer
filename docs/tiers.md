@@ -18,7 +18,7 @@ its tier. Numbers are the values in `events.tsv`, `curation.tsv` and the page (`
 | Auto-plan | Builds on its card | Builds on its card when one exists | Not used | Not used |
 | Search | Found | Found | Found | Found |
 | Saved with a plan | Employer Holidays rows | The user's clicks | The user's clicks | The user's clicks |
-| Reset | Inputs tab | Category Reset returns it to its default | Same | Same |
+| Reset | Inputs tab | The row pill's Default step returns it to its default | Same | Same |
 
 Rules that sit beside the table:
 
@@ -26,14 +26,14 @@ Rules that sit beside the table:
    the month. A break with no Official or Major day takes its start month.
 2. **Clicks (PTO-177, chat 38).** Only an event holds a state. It steps Off, On calendar, Major, Off (Off, On where Major is not
    allowed) from any list in Show on calendar and from Day details. In a list the first click marks the row (day into view, Day
-   details shown); a click on the marked row steps it (v0.7.w). An open row carries one pill that clicks through All, None, Reset (v0.7.28): it does what it reads, then reads the next.
+   details shown); a click on the marked row steps it (v0.7.w). An open row carries one pill that reads the row's state, Default, All, None or Custom, and a click steps to the next (v0.7.33). A change by hand under a row makes it Custom; stepping away keeps those selections for the session and the Custom step restores them. The Current List row (was Events Shown) shows its pill open or closed (v0.7.35).
    All puts what is Off on the calendar and leaves Major alone; None takes everything off. A category or subcategory row only opens and closes; it reads
-   regular while anything under it is on and faint when nothing is. While open it carries Reset, which returns what it holds to
+   regular while anything under it is on and faint when nothing is. While open it carries the state pill, whose Default step returns what it holds to
    its defaults. A plan saved with a subcategory state is read into event states.
 3. **US Holidays (two-way since v0.7.28, Lief, chat 38).** A federal holiday steps Official (on in Employer Holidays: a day
    off), Off (unlabeled, a workday), On Planner (labeled, a workday), Official. Events and Inputs show the same thing: a step,
-   None, All or Reset in Events changes Employer Holidays and so the PTO Maxxer cards; a tick in Inputs changes the row in
-   Events. Reset returns Employer Holidays to the Federal set. An observed alternate follows its holiday. The day before the
+   None or Default in Events changes Employer Holidays and so the PTO Maxxer cards; a tick in Inputs changes the row in
+   Events. Default returns Employer Holidays to the set last made in Inputs (v0.7.32); the US Holidays and Current List rows have no All. An observed alternate follows its holiday. The day before the
    window is label only.
 
 **Words on the page (Lief, chat 38, v0.7.x).** Day details and the list hover text name the four states Official, On Planner (Major),
