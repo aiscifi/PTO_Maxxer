@@ -77,7 +77,7 @@ n	action	event	name	to	value	decided	note
 67	move	E03862	Easter Sunday	relig/Christian		Lief, chat 34	home is the topic; Popular days is the tier list
 68	move	E03883	Good Friday	relig/Christian		Lief, chat 34	home is the topic; Popular days is the tier list
 69	move	E03893	Palm Sunday	relig/Christian		Lief, chat 34	home is the topic; Popular days is the tier list
-70	move	E03887	Kwanzaa	relig/Other cultural & interfaith		Lief, chat 34	home is the topic; Popular days is the tier list
+70	move	E03887	Kwanzaa	relig/Other & interfaith		Lief, chat 34	home is the topic; Popular days is the tier list
 71	move	E03889	Mardi Gras	usobs/Family & seasonal		Lief, chat 34	home is the topic; Popular days is the tier list
 72	move	E03851	Armed Forces Day	usobs/Military & patriotic		Lief, chat 34	home is the topic; Popular days is the tier list
 73	move	E03894	Patriot Day	usobs/Military & patriotic		Lief, chat 34	home is the topic; Popular days is the tier list
@@ -173,7 +173,7 @@ n	action	event	name	to	value	decided	note
 163	move	E04549	May Day	common/Popular days		Lief, chat 35	Family & seasonal moved to Popular days
 164	move	E04570	Fat Tuesday (Shrove Tuesday, Paczki Day)	common/Popular days		Lief, chat 35	Family & seasonal moved to Popular days
 165	move	E04582	Small Business Saturday	common/Popular days		Lief, chat 35	Family & seasonal moved to Popular days
-166	move	E04580	Schwenkfelder Thanksgiving	relig/Other cultural & interfaith		Lief, chat 35	his move
+166	move	E04580	Schwenkfelder Thanksgiving	relig/Other & interfaith		Lief, chat 35	his move
 167	move	E04588	Sweetest Day	celeb/People & appreciation/Love & romance		Lief, chat 35	his move: Fun & novelty, People & appreciation
 168	move	E04551	Mummer's Parade	celeb/Arts & entertainment/Film, TV & pop culture		Lief, chat 35	his move: Arts & entertainment, existing leaf; Parades & events leaves Sports
 169	move	E04590	Tournament of Roses Parade	celeb/Arts & entertainment/Film, TV & pop culture		Lief, chat 35	his move: Arts & entertainment, existing leaf; Parades & events leaves Sports
@@ -361,3 +361,12 @@ n	action	event	name	to	value	decided	note
 353	tier	E04280	MLB World Series - Game 1 (Projected)	3		Lief, chat 39	PTO-162: On calendar, level with the Super Bowl; supersedes row 350
 354	tier	E04274	Summer Olympics open (Los Angeles)	3		Lief, chat 39	PTO-162: as the row above; supersedes row 351
 355	tier	E04273	Summer Olympics close (Los Angeles)	3		Lief, chat 39	PTO-162: as the row above; supersedes row 352
+356	move	E04175	Mid-Autumn Festival	usobs/Cultural celebrations		Lief, chat 40	PTO-017: Other and interfaith review; with Lunar New Year and Kwanzaa: a cultural festival, not a faith's day
+357	move	E04150	International Day of Nowruz	usobs/Cultural celebrations		Lief, chat 40	PTO-017: Other and interfaith review; a cultural new year, as Lunar New Year
+358	move	E04151	International Martisor	relig/Pagan & folk		Lief, chat 40	PTO-017: Other and interfaith review; a spring folk custom
+359	move	E04186	Old New Year's Day	celeb/Places & history/Anniversaries & history		Lief, chat 40	PTO-017: Other and interfaith review; a calendar-history day, not a faith's
+360	move	E04242	Universal Day of Culture	aware/Causes & giving		Lief, chat 40	PTO-017: Other and interfaith review; protection of cultural heritage: a cause
+361	move	E04149	International Day Commemorating the Victims of Acts of Violence Based on Religion or Belief	aware/Rights, identity & advocacy		Lief, chat 40	PTO-017: Other and interfaith review; a UN remembrance and rights day
+362	move	E04134	Festivus	celeb/Just for fun/Quirky & offbeat		Lief, chat 40	PTO-017: Other and interfaith review; a secular parody holiday
+363	move	E04246	West Indian Day Parade	celeb/Arts & entertainment/Film, TV & pop culture		Lief, chat 40	PTO-017: Other and interfaith review; with the other parades (Macy's)
+364	list	E04251	World Religion Day	aware/Rights, identity & advocacy		Lief, chat 40	PTO-017: Other and interfaith review; stays in Other and interfaith, also listed here (Lief: moved or copied)

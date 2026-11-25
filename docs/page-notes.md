@@ -314,3 +314,9 @@ Page checks (`t37.py` in the session): header 15 / 3 typed in the header show in
 an emptied box returns 10; a year off leaves the other at x 269 or 615; one header line at 1280, 1400, 1500 and 1920px; search lists
 one row on 2027, two with years on both; a result opens Fun and novelty / Books, learning and science / Books, words and school with
 the row marked; Christmas opens US Holidays; no page errors; light, dark and 420px.
+
+**v0.7.38 (chat 40, PTO-139, PTO-017).** `majLive(id)` answers for an event id or a holiday id written `"b" + id`; `bankDay(id)` is the
+holiday's day. `stepKey` adds the PTO day on a holiday's step from Off to On Planner; `majSync`, `putSnap` and the plan loader accept
+the string id; `majDemote` leaves a holiday On Planner. Data: `relig/Other & interfaith`, curation rows 356-364. Page checks
+(`t38.py`): MLK Official, Off, On Planner adds 01/18 and the card reads MLK Break 2 PTO days, Official takes it back; un-click and
+Reset leave it On Planner; unticking a holiday in Inputs adds no PTO; 570 day-off events promoted, none got PTO; no page errors.
