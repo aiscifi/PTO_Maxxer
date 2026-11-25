@@ -82,18 +82,24 @@ button, input, select { font: inherit; color: inherit; }
 /* PTO-144: one group per year, spread evenly between the title and the scenario tabs */
 @media (min-width: 1200px) { .mast-tools { flex-wrap: nowrap; } .mast-tools > * { flex: none; } .mast-tools > .scn { flex: 0 0 270px; } }   /* one row of tools, so the two groups have the room between */
 .meter { display: flex; flex-wrap: wrap; justify-content: space-evenly; align-items: stretch; gap: 8px 18px; }
-.mgrp { display: grid; grid-template-columns: repeat(3, minmax(58px, auto)); gap: 4px 12px; align-items: stretch; } .mgrp[hidden] { display: none; }   /* PTO-151: the grid rule above was overriding the hidden attribute, so a year switched off stayed in view */
+.mgrp { display: grid; grid-template-columns: repeat(4, minmax(58px, auto)); gap: 4px 12px; align-items: stretch; } .mgrp.gone { visibility: hidden; }   /* PTO-184: four boxes; a year switched off keeps its place */
+   /* PTO-151: the grid rule above was overriding the hidden attribute, so a year switched off stayed in view */
 .mgrp .myr { grid-column: 1 / -1; font-family: var(--f-data); font-size: 13px; font-weight: 600; color: var(--ink); text-align: center; border-bottom: 1px solid var(--line); padding-bottom: 2px; }
 .meter .mh { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; align-self: end; text-align: center; }
 .meter .my { font-family: var(--f-data); font-weight: 600; font-size: 13px; color: var(--muted); align-self: center; padding-right: 4px; }
 .meter .cell { padding: 3px 10px; }
 .meter .cell .v, .meter .cell.entry input { font-size: 24px; text-align: center; }
-.meter .cell.entry input { width: 100%; } /* fill the box so the centred value lines up with the others */
+.meter .cell.entry { border-width: 1px; padding: 2px 6px; align-items: center; } .meter .cell.entry input { width: 4ch; color: var(--ink); } .meter .cell.entry input:disabled { color: var(--muted); }   /* PTO-184: Days and Carryover are typed here too */
+@media (max-width: 1499px) and (min-width: 561px) {   /* PTO-184: eight boxes on one line down to 1280px: short labels, tighter boxes */
+  .meter { gap: 8px 12px; } .mgrp { grid-template-columns: repeat(4, minmax(46px, auto)); gap: 4px 6px; }
+  .meter .mh { font-size: 0; } .meter .mh::after { content: attr(data-s); font-size: 10px; }
+  .meter .cell { padding: 3px 6px; } .meter .cell.entry { padding: 2px 5px; } .meter .cell .v, .meter .cell.entry input { font-size: 20px; }
+}
 .cell.entry input.auto { color: var(--muted); font-style: italic; }
 .day.ctx.legal { background: var(--c-legal); border-color: var(--c-legal); opacity: .7; }
 @media (max-width: 560px) {
-  .meter { width: 100%; } .mgrp { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px 6px; flex: 1 1 0; }
-  .meter .cell { padding: 2px 5px; } .meter .cell .v, .meter .cell.entry input { font-size: 18px; width: 100%; }
+  .meter { width: 100%; } .mgrp { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px 6px; flex: 1 1 0; }
+  .meter .cell { padding: 2px 5px; } .meter .cell .v { font-size: 18px; width: 100%; } .meter .cell.entry input { font-size: 18px; width: 100%; min-width: 0; }
   .meter .mh { font-size: 0; } .meter .mh::after { content: attr(data-s); font-size: 10px; }
   .meter .my { font-size: 11px; } .op { font-size: 13px; }
 }
@@ -362,7 +368,7 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .sel-list button { display: grid; grid-template-columns: 10px minmax(0, 1fr); gap: 2px 8px; align-items: baseline; text-align: left; border: none; background: none; padding: 4px; border-radius: 4px; cursor: pointer; font-size: 13px; }
 .sel-list button:hover, .sel-list button.cur { background: var(--bg); }
 .sel-list.in-tree { max-height: none; overflow: visible; margin: 0 0 6px; padding-left: 6px; } .sel-list.in-tree.l1 { padding-left: 24px; } .sel-list.in-tree.l2 { padding-left: 42px; }
-.sel-list.in-tree h4 { position: static; margin: 6px 0 2px; } .sel-list.in-tree .note { margin: 2px 0; }
+.sel-list.in-tree h4 { position: static; z-index: auto; margin: 6px 0 2px; }   /* z-index auto: as a flex item the heading painted over the third pinned row (found at PTO-183) */ .sel-list.in-tree .note { margin: 2px 0; }
 .sel-list .t4 .en, .sel-list .t4 .dt { color: var(--muted); } .sel-list .t4 .sw { background: none; border: 1.500px solid var(--muted); } .sel-list .t4 .i { opacity: .45; }   /* Off: faint */
 .sel-list .dt { font-family: var(--f-data); font-size: 12px; color: var(--muted); }
 .sel-list .sw { width: 9px; height: 9px; border-radius: 50%; }
@@ -443,6 +449,7 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .results { position: absolute; z-index: 20; top: calc(100% + 4px); left: 0; right: 0; max-height: 320px; overflow: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 8px 24px rgba(0,0,0,.14); }
 .results button { display: grid; grid-template-columns: 52px 10px 1fr; gap: 8px; align-items: center; width: 100%; text-align: left; padding: 6px 10px; border: none; background: none; cursor: pointer; font-size: 13px; }
 .results button:hover, .results button:focus-visible { background: var(--bg); }
+.results.yr button { grid-template-columns: 92px 10px 1fr; }   /* PTO-183: room for the year */
 .results .dt { font-family: var(--f-data); font-size: 12px; color: var(--muted); }
 .results .empty { padding: 10px; color: var(--muted); font-size: 13px; }
 
