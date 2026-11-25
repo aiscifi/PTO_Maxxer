@@ -53,8 +53,10 @@ Ctrl+Alt+D report taken while it is dead and his window width.
 - v0.7.37 (PTO-183, PTO-184): a search result opens its category; search follows the Events year pills; the header has Days and
   Carryover inputs mirrored with PTO Inputs, four boxes a year in fixed places; PTO Maxxer title totals removed. Waits on his review.
 - Kept on his word: a Major event on a day off gets a card and no PTO request (PTO-139).
-- **Waiting on Lief:** PTO-186 (month headings: A, B or C; mockup offered), PTO-187 (calendar limited to one year: pills in
-  Calendar View proposed), and whether he still wants the read-only audit of the PTO Requests card controls against Events.
+- v0.7.37 approved in full by Lief. PTO-188 (0.8): revisit the header's Available figure. PTO-187 is now 0.8: one site-wide year filter.
+- Audit of the PTO Requests card controls is in `decisions/PTO-139.md` (last entry): consistent, with two differences that come
+  from recorded decisions (card centre versus card x; On Planner on a US holiday versus on an event). Offered to him, no decision.
+- **Waiting on Lief:** PTO-186 (month headings): mockups in `mockups/pto-186-month-headings-*.png`, his choice of A, B or C.
 - PTO-185 (State and local rule, multi-state tag, state filter) is decided, not built; PTO-157 stays held and is saved for it.
 
 ### Chat 40 opened here
