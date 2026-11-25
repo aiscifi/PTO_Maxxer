@@ -3,14 +3,14 @@
 The one state file, maintained by Claude at the close of each session. Procedure is in `README.md`;
 style is in `docs/working-agreement.md`. Rows, statuses and the current version are not restated here:
 run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/24/2026 (chat 39 closed: v0.7.35 live).
+Last updated: 11/24/2026 (chat 40 open: v0.7.36 live).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.7.35**, version id `1795570135-c5ee`, sha256 `d416bf64...563fe5ca` (checked against
-  `list_files` after the publish, chat 39). The next publish label is **v0.7.36**: after `.z` a label is the count of publishes in that version (Lief, chat 38).
+- Live version: **v0.7.36**, version id `1795576593-6a47`, sha256 `e3199c5b...dbe24f631` (checked against
+  `list_files` after the publish, chat 40). The next publish label is **v0.7.37**: after `.z` a label is the count of publishes in that version (Lief, chat 38).
   Labels carry the backlog version being worked (Lief, chat 28).
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
@@ -47,7 +47,12 @@ open until 0.9 or until he collects more data: twice in chat 39 the right pane w
 Maxxer card click opened the collapsed right pane over the calendar; neither reproduced headless. If it recurs, ask for the
 Ctrl+Alt+D report taken while it is dead and his window width.
 
-### Chat 40 opens here
+### Chat 40 (open)
+
+v0.7.36 (PTO-181): the event marked in an Events list is outlined in Day details. Waits on his review. PTO-182 (links in the name
+for more events; summary text between the item and the not-on-the-calendar list) is recorded with no version: ask him.
+
+### Chat 40 opened here
 
 No item is owed to him. He said in chat 38 he will review, within 0.7, whether the long lists need sub-subcategories. Category
 reviews (PTO-017) are next in the 0.7 order, starting with the Spiritual pre-screen; not started. Left as he confirmed it, in
