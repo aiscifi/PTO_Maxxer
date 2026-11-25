@@ -318,14 +318,14 @@ function accrual() {
   return { pay, ahead, acc };
 }
 function buildMeter() {
-  $("meter").innerHTML = YEARS.map(y => `<div class="mgrp" id="mg${y}"><span class="myr" id="myr${y}"></span><span class="mh" data-s="Avail">Available</span><span class="mh" data-s="Used">Selected</span><span class="mh" data-s="Left">Remaining</span>`
-    + `<span class="cell"><span class="v" id="avail${y}"></span></span><span class="cell"><span class="v" id="used${y}"></span></span><span class="cell big"><span class="v" id="left${y}"></span></span></div>`).join("");
+  $("meter").innerHTML = YEARS.map(y => `<div class="mgrp" id="mg${y}"><span class="myr" id="myr${y}"></span><span class="mh" data-s="Days" id="mhg${y}">Days</span><span class="mh" data-s="Carry" id="mhc${y}">Carryover</span><span class="mh" data-s="Used">Selected</span><span class="mh" data-s="Left">Remaining</span>`
+    + `<span class="cell entry" id="mcg${y}"></span><span class="cell entry" id="mcc${y}"></span><span class="cell"><span class="v" id="used${y}"></span></span><span class="cell big"><span class="v" id="left${y}"></span></span></div>`).join("");
 }
 function renderMeter() {
   const B = balance(), live = liveYears();
-  for (const y of YEARS) { const b = B[y]; $("mg" + y).hidden = !live.includes(y) || !YF.sug.has(y); $("myr" + y).textContent = y;
-    $("mg" + y).title = `PTO for ${y}${y === startYear() ? ", from " + idxShow(ST) : ""}. Set your days in PTO Inputs.`;
-    $("avail" + y).textContent = b.avail + b.pre; $("used" + y).textContent = b.used + b.pre;   // PTO-153: pre-approved days are in both, so Available is the figure PTO Inputs gives
+  for (const y of YEARS) { const b = B[y]; $("mg" + y).classList.toggle("gone", !live.includes(y) || !YF.sug.has(y)); $("myr" + y).textContent = y;   // PTO-184: a year switched off keeps its place, so the other does not move
+    $("myr" + y).title = `PTO for ${y}${y === startYear() ? ", from " + idxShow(ST) : ""}. Days and Carryover are the PTO Inputs boxes: type in either place.`;
+    $("used" + y).textContent = b.used + b.pre;   // PTO-153: pre-approved days count as selected
     $("used" + y).parentNode.title = b.pre ? `${plural(b.used, "day")} in this request and ${plural(b.pre, "pre-approved day")}` : ""; $("left" + y).textContent = b.left; $("left" + y).classList.toggle("over", b.left < 0); }
 }
 buildMeter();
@@ -340,7 +340,7 @@ function buildInputs() {
   YEARS.forEach((y, x) => {
     const yl = document.createElement("span"); yl.className = "pin-y"; yl.id = "pin-y" + y; yl.textContent = y; g.appendChild(yl);
     const row = [];
-    for (const k of ["grant", "carry"]) {
+    for (const k of ["grant", "carry"]) for (const hd of [false, true]) {   // PTO-184: each figure has a second box in the header; both are in PIN_IN, so they mirror
       const inp = document.createElement("input"); inp.type = "text"; inp.inputMode = "decimal"; inp.maxLength = 6; inp.autocomplete = "off";
       // an empty box is "not entered", which puts the default back
       // PTO-132: on the start year's row the two boxes hold the period's figures, not the year's
@@ -349,6 +349,7 @@ function buildInputs() {
       inp.addEventListener("keydown", e => { if (e.key === "Enter") inp.blur(); });
       inp.addEventListener("blur", () => renderInputs());
       inp.addEventListener("focus", () => inp.select()); inp.addEventListener("mouseup", e => e.preventDefault());
+      if (hd) { $((k === "grant" ? "mcg" : "mcc") + y).appendChild(inp); PIN_IN.push({ y, k, x, inp, note: null, hd }); continue; }
       if (k === "carry") inp.className = "pc";
       g.appendChild(inp); const r = { y, k, x, inp, note: null }; PIN_IN.push(r); row.push(r);
     }
@@ -388,6 +389,7 @@ function renderInputs() {
   for (const y of YEARS) $("pin-y" + y).textContent = y === ys ? idxShow(ST) : y;
   $("pin-granted").setAttribute("aria-pressed", !acc); $("pin-accrued").setAttribute("aria-pressed", acc);
   $("pin-note").textContent = (acc ? "Your days build up each payday." : "All of a year's days are yours on January 1.") + " Paydays on the calendar show the days you have left on that day.";
+  for (const y of YEARS) { $("mhc" + y).textContent = acc && ys === null ? "Balance" : "Carryover"; $("mhc" + y).dataset.s = acc && ys === null ? "Bal" : "Carry"; }
   $("pin-ch").textContent = acc && ys === null ? "Starting balance" : "Carryover";   // Carryover whenever a starting date is set (Lief, chat 30)
   for (const r of PIN_IN) {
     const own = S.bal[r.y][r.k] !== null, p = YEARS[r.x - 1], what = r.k === "grant" ? "Days per year" : acc ? "Starting balance" : "Carryover";
@@ -1165,10 +1167,7 @@ function renderSugs() {
   // showed 9. A figure that reports a BALANCE is worth stating at load; one that reported the
   // selection would not be. Chat 12: the boxes are sized for two digits and a sign, and the words
   // "left" and "over" are gone -- the sign carries that, which is also what PTO-023 asks for.
-  { const B0 = balance(), c = $("sug-count"); c.className = "tals";
-    c.innerHTML = liveYears().map(y => { const l = B0[y].left;
-      return `<span class="tal"><span class="ty">${y}</span><span class="tb ${l < 0 ? "bad" : "ok"}">${l}</span></span>`;
-    }).join(""); }
+  $("sug-count").innerHTML = "";   // PTO-184 (Lief, chat 40): the header carries each year's totals
   // until v0.3.i this line read year, separator, figure, with the separator written as \u00b7
   const B = balance(), SEGS = segments(); let lastY = null;
   if (!SUGS.length) { el.innerHTML = `<p class="note">No bridges next to your holidays at this setting.</p>`; return; }
@@ -1727,12 +1726,30 @@ $("q").addEventListener("input", () => {
   const v = $("q").value.trim().toLowerCase(), r = $("results");
   if (v.length < 2) { r.hidden = true; return; }
   const pool = PERS.flatMap(p => p.ev.map(([i, e]) => ({ i, e, k: p.name.toLowerCase() }))).concat(ALL);
-  const hits = pool.filter(x => x.k.includes(v) && !(x.e.bank && !bankShown(x.e.bank))).slice(0, 60);
-  r.innerHTML = hits.length ? hits.map(h => `<button type="button" data-i="${h.i}"><span class="dt">${short(h.i)}</span><span class="sw" style="--c:var(${TOPC[h.e.top]})"></span><span>${esc(h.e.n)}${srcTag(h.e)}</span></button>`).join("")
+  // PTO-183: results follow the Events year pills, and name the year on every row when more than one is on
+  const hits = pool.filter(x => x.k.includes(v) && inYears(x.i + OFF) && !(x.e.bank && !bankShown(x.e.bank))).slice(0, 60), yr = YF.sel.size > 1; HITS = hits; r.classList.toggle("yr", yr);
+  r.innerHTML = hits.length ? hits.map((h, x) => `<button type="button" data-i="${h.i}" data-x="${x}"><span class="dt">${(yr ? fmt(h.i, true) : noYear(h.i)).replace(/^\w+, /, "")}</span><span class="sw" style="--c:var(${TOPC[h.e.top]})"></span><span>${esc(h.e.n)}${srcTag(h.e)}</span></button>`).join("")
     : `<div class="empty">No days match “${esc(v)}”.</div>`;
   r.hidden = false;
 });
-$("results").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; selDay = +b.dataset.i; $("results").hidden = true; refreshYear(); renderDetail(); setRTab("detail"); CELLS.get(selDay)?.scrollIntoView({ block: "center", behavior: "smooth" }); });
+let HITS = [];
+// PTO-183 (Lief, chat 40): a result opens the event's own category and subcategory, marks its row there and in Day details.
+function openTo(i, e) {
+  const k = keyOf(e); if (!k) return;   // a personal reminder has no list
+  let leaf, test;
+  if (k[0] !== "e") { leaf = "us-hol"; test = usRow; OPEN.clear(); OPEN.add(leaf); }
+  else { const p = e.ps.includes(e.path) ? e.path : e.ps[0], t = p.split("/")[0], node = TREE[t]; if (!node) return;
+    OPEN.clear(); OPEN.add(t);
+    if (LEAVES_OF(t).length > 1) { const s = Object.keys(node.subs).find(s => node.subs[s].includes(p)); if (s) OPEN.add(t + "/" + s); OPEN.add(p); }
+    leaf = LEAVES_OF(t).length > 1 ? p : t; test = x => x instanceof Ent && x.ps.includes(p); }
+  PGL.clear(); KEEP.clear();
+  const at = rowsOf(test).findIndex(r => r[0] === i && r[1] === e); if (at >= SEL_PAGE) PGL.set(leaf, (Math.floor(at / SEL_PAGE) + 1) * SEL_PAGE);
+  CUR = k; CURD = i; LASTROW = leaf;
+}
+$("results").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; selDay = +b.dataset.i; $("results").hidden = true;
+  const h = HITS[+b.dataset.x]; if (h) openTo(h.i, h.e);
+  refreshYear(); renderDetail(); renderTree(); setRTab("detail"); CELLS.get(selDay)?.scrollIntoView({ block: "center", behavior: "smooth" });
+  $("tree").querySelector("button.cur")?.scrollIntoView({ block: "center" }); $("detail").querySelector("li.cur")?.scrollIntoView({ block: "nearest" }); });
 document.addEventListener("click", ev => { if (!ev.target.closest(".search")) $("results").hidden = true; });
 $("q").addEventListener("keydown", ev => { if (ev.key === "Escape") $("results").hidden = true; });
 

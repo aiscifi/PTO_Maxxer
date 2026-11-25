@@ -305,3 +305,12 @@ any category; no page errors; light and dark.
 that day gets `li.cur` (`.evs li.cur`: `--bg` fill, 1px ink inset outline); the tree click handler scrolls it into view. Page
 checks (`t.py` in the session): an Off Golf row marked gives one `li.cur` in Day details, kept through a step to On Calendar,
 gone on another day's click and on a pill step; `.day.sel` present; no page errors; light and dark.
+
+**v0.7.37 (chat 40, PTO-183, PTO-184).** Search: `HITS` holds the results shown; `openTo(i, e)` opens the event's home rows (`OPEN`,
+`PGL`), sets `CUR`, `CURD`, `LASTROW`; results are filtered by `inYears` and `.results.yr` widens the date column when both years are
+on. Header: `.mgrp` has four boxes, `#mcg<year>` and `#mcc<year>` (`.cell.entry`) hold inputs that are `PIN_IN` records with `hd`;
+`#mhc<year>` is the Carryover label; `.mgrp.gone` hides a year in place; `#avail<year>` is gone; `#sug-count` is left empty.
+Page checks (`t37.py` in the session): header 15 / 3 typed in the header show in PTO Inputs and 20 typed there shows in the header;
+an emptied box returns 10; a year off leaves the other at x 269 or 615; one header line at 1280, 1400, 1500 and 1920px; search lists
+one row on 2027, two with years on both; a result opens Fun and novelty / Books, learning and science / Books, words and school with
+the row marked; Christmas opens US Holidays; no page errors; light, dark and 420px.
