@@ -338,20 +338,20 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .node.last .st { border-color: var(--ink); }   /* the row last clicked: a breadcrumb back */
 /* PTO-178: the pill at the right of an open row reads the row's state and steps it (a cycling pill, patterns row 14); its width is held */
 .node .clr { border: 1px solid var(--ink); background: var(--surface); color: var(--ink); font-family: var(--f-data); font-size: 13px; font-weight: 600; line-height: inherit; border-radius: 999px; padding: 3px 10px; cursor: pointer; min-width: 9ch; text-align: center; }   /* the size of the row's own pill (Lief, chat 39) */
-/* PTO-180: Events Shown stands in for the panel header: title and count in the panel-title type, the pill between them */
+/* PTO-180: the Current List row -- title, pill and count spaced evenly, all in the pill's size; no dot */
 .node.sel-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.node.sel-row .st { flex: none; padding-left: 0; } .node.sel-row .nm, #vis-count { font-family: var(--f-display); font-size: 18px; font-weight: 700; color: var(--ink); }
-.node.sel-row.s-off .nm { color: var(--muted); }
+.node.sel-row .st { flex: none; padding: 3px 10px; }
+#vis-count { font-family: var(--f-data); font-size: 13px; font-weight: 600; color: var(--ink); padding-right: 10px; }
 .node .clr:hover { background: var(--pick); }
 .sec { display: flex; flex-direction: column; gap: 1px; }
 .node.open { position: sticky; z-index: 3; background: var(--surface); } .node.open.l1 { z-index: 2; } .node.open.l2 { z-index: 1; }   /* a deeper row leaves beneath its parent */   /* top set by fixTops */
 .tree-rule { border-top: 1px solid var(--line); margin: 5px 0 0; }
-/* Fixed header of the Events tab (Lief, chat 38): the search bar, the title with its count, the year pills, Events Shown and its
+/* Fixed header of the Events tab (Lief, chat 38): the search bar, the title with its count, the year pills, Current List and its
    divider stay in view; every list scrolls beneath. script.js (fixTops) sets each `top` from the heights above it. */
-.left > .search[data-g="events"], .tree-fix { position: sticky; z-index: 4; }
+.left > .search[data-g="events"], #p-cats > summary, .tree-fix { position: sticky; z-index: 4; }
 .left > .search[data-g="events"] { z-index: 6; background: var(--bg); padding-bottom: 14px; margin-bottom: -14px; }
-.tree-fix { background: var(--surface); padding-top: 14px; margin-top: -14px; }
-.tree-fix > .ypills { margin-top: 0; }
+#p-cats > summary, .tree-fix { background: var(--surface); }
+#p-cats > summary { padding-top: 14px; margin-top: -14px; }
 .tree-fix #tree-top { margin-top: 8px; } #tree { margin-top: 4px; }
 .tree-hint { padding-left: 24px; margin: 0 0 4px; }
 .sw { width: 12px; height: 12px; border-radius: 4px; background: var(--c); display: inline-block; flex: none; }
@@ -930,8 +930,8 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <input id="q" type="search" placeholder="Find a day: pizza, Diwali, Japan…" aria-label="Search all days" autocomplete="off">
         <div class="results" id="results" hidden></div>
       </div>
-      <details class="panel" data-g="events" id="p-cats" aria-label="Show on calendar">
-        <summary hidden>Show on calendar</summary>
+      <details class="panel" data-g="events" id="p-cats">
+        <summary><h2 class="ph"><span class="pht"><span id="h-cats">Events</span></span></h2></summary>
         <div class="tree-fix" id="tree-fix">
           <div class="ypills" id="yp-sel" role="group" aria-label="Years listed"></div>
           <div class="tree" id="tree-top"></div>

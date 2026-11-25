@@ -294,3 +294,9 @@ longer counts a summary. `t.hint` is not rendered. `.node .clr` is 13px, 3px 10p
 only 69 (was 66), both 138; title, pill and count at x 41-165, 209-285, 329-349 in a 390px pane; the closed row's pill steps
 None 0 and back 69; no page errors; light and dark.
 
+**v0.7.35 (chat 39, PTO-180, PTO-162).** The `#p-cats` summary is back, titled Events, and folds the panel; `fixTops` counts it again.
+The `sel` row is labelled Current List (key unchanged); `.node.sel-row .st`, the pill and `#vis-count` are all 13px. v0.7.34's
+awkward title pill was the row's hover / last-clicked outline around 18px text with no left padding. Page checks (`t35.py`):
+title, pill, count at x 41-135, 191-267, 323-349, all 13px; 2027 shows 69, both years 138; 27 PTO Maxxer cards; no `.hint` under
+any category; no page errors; light and dark.
+

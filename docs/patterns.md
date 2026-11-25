@@ -150,5 +150,4 @@ v0.7.n (PTO-139): a subcategory row in the Show on calendar tree has no checkbox
 
 v0.7.33 (PTO-178): an open row in the Show on calendar tree carries a cycling pill (row 14) at its right that reads the row's state: Default, All, None, Custom (`.node .clr`, ink outline, width held). The title only opens and closes (v0.7.32's stepping title was reversed). PTO Maxxer (PTO-179, PTO-154): a year heading and the Auto-plan heading fold what is under them on a click of the whole line, with no open/close mark, as the panels; folded, the heading is muted (`.sugyear button`, `details.auto`).
 
-v0.7.34 (PTO-180): the Events tab has no panel header. The Events Shown row stands in for it: title and count in the panel-title type (18px display, 700), the state pill between them, the three spaced evenly, no dot. The state pill on every row is the size of the row's own pill (13px, 3px 10px).
-
+v0.7.35 (PTO-180): the Events panel has a title line (Events) that folds it. Under the year pills, the Current List row carries its title, the state pill (always shown) and the count, spaced evenly, all at the pill's 13px, with no dot. The state pill on every row is the size of the row's own pill (13px, 3px 10px). (v0.7.34 had no title line and an 18px row; reversed.)

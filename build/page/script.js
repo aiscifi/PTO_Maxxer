@@ -587,7 +587,7 @@ function renderSchedule() {
 // YF is what each list shows, by year. It is a view, like an open panel: in memory only, not part of
 // a scenario. It opens on the first year of the window; the last pill on cannot be switched off, so
 // a list is never empty for want of a year. Built from YEARS, so a longer window gets more pills.
-const YF = { legal: new Set([YEAR]), sug: new Set(YEARS), sel: new Set([YEAR]) };   // sel: Events Shown opens on the first year only (PTO-169, Lief, chat 36)   // PTO-151: PTO Maxxer opens with every year on, and the masthead shows the years its pills show
+const YF = { legal: new Set([YEAR]), sug: new Set(YEARS), sel: new Set([YEAR]) };   // sel: Current List opens on the first year only (PTO-169, Lief, chat 36)   // PTO-151: PTO Maxxer opens with every year on, and the masthead shows the years its pills show
 function buildYearPills() {
   for (const [id, k, redraw] of [["yp-legal", "legal", () => renderSchedule()], ["yp-sug", "sug", () => { renderSugs(); renderMeter(); }], ["yp-sel", "sel", () => { PGL.clear(); KEEP.clear(); renderTree(); }]]) {
     const box = $(id), paint = () => [...box.children].forEach(b => b.setAttribute("aria-pressed", YF[k].has(+b.dataset.y)));
@@ -646,7 +646,7 @@ const inYears = k => YF.sel.has(Math.min(Math.max(yearOf(k - OFF), YEARS[0]), YE
 function rowsOf(test) { const rows = []; for (let k = 0; k < BYDAY.length; k++) if (inYears(k)) for (const e of BYDAY[k]) if (!e.pers && test(e)) rows.push([k - OFF, e]); return rows; }
 const usRow = e => (e.bank && (bankShown(e.bank) || US_HID.has(e.bank))) || !!e.edge;   // a holiday stepped Off stays listed, faint
 // The count in the title: everything shown in the years the pills have on.
-const VC = document.createElement("span"); VC.id = "vis-count";   // PTO-180: the count sits at the right of the Events Shown row, which renderTree rebuilds
+const VC = document.createElement("span"); VC.id = "vis-count";   // PTO-180: the count sits at the right of the Current List row, which renderTree rebuilds
 function selRows() { const rows = rowsOf(visible); VC.textContent = rows.length.toLocaleString(); VC.title = rows.length.toLocaleString() + " shown on the calendar in the years selected"; return rows; }
 // PTO-178 (Lief, chat 39, after testing v0.7.32): a row's title only opens and closes it. An open row carries one pill at the
 // right that reads the row's state -- Default, All, None, Custom -- and a click steps to the next. A change by hand under the
@@ -679,7 +679,7 @@ function catRow(level, key, label, color, lit, onReset, all, sc) {
     renderTree(); document.getElementById(r.querySelector(".st").id)?.scrollIntoView({ block: "nearest" }); });
   if (open || sc.always) r.querySelector(".clr").addEventListener("click", () => { LASTROW = key; CUR = null;   // a pill step also clears the marked row's chip
     const ids = new Set(sc.evs.map(e => e.id)), snap = mode === "Custom" ? takeSnap() : c && c.snap;
-    // Rows that share an event with this one (a parent, a subcategory, Popular Calendar Days, Events Shown) lose what their pill set.
+    // Rows that share an event with this one (a parent, a subcategory, Popular Calendar Days, Current List) lose what their pill set.
     for (const [k, o] of [...CYC]) if (k !== key && ((sc.bank && o.bank) || [...o.ids].some(id => ids.has(id)))) CYC.delete(k);
     CYC.set(key, { mode: next, snap, ids, bank: !!sc.bank });
     BULK = true;
@@ -739,9 +739,9 @@ const usReset = () => { US_HID.clear(); for (const h of BANK) S.bank[h.id] = !!I
 const usNone = () => { for (const h of BANK) { S.bank[h.id] = false; US_HID.add(h.id); } US_HID.add("in"); bankSync(); };
 // The fixed header of the Events tab: each piece sticks just under the one above it.
 function fixTops() { let top = getComputedStyle($("ltabs")).position === "sticky" ? $("ltabs").offsetHeight : 0;
-  for (const n of [document.querySelector('.left > .search[data-g="events"]'), $("tree-fix")]) { if (!n || !n.offsetHeight) continue; n.style.top = top + "px"; top += n.offsetHeight; }
+  for (const n of [document.querySelector('.left > .search[data-g="events"]'), document.querySelector("#p-cats > summary"), $("tree-fix")]) { if (!n || !n.offsetHeight) continue; n.style.top = top + "px"; top += n.offsetHeight; }
   // An open category row, and the open subcategory under it, hold their place below the divider while their list scrolls, so
-  // they cannot read as members of Events Shown (Lief, chat 38). One row per level is open, so at most three stack.
+  // they cannot read as members of Current List (Lief, chat 38). One row per level is open, so at most three stack.
   for (const lv of [0, 1, 2]) { const n = document.querySelector(`#tree .node.open.l${lv}`); if (!n) continue; n.style.top = top + "px"; top += n.offsetHeight; } }
 addEventListener("resize", fixTops); $("p-cats").addEventListener("toggle", fixTops);
 function renderTree() {
@@ -753,11 +753,11 @@ function renderTree() {
     if (sec) evList(sec, level, key, rowsOf(e => e instanceof Ent && e.ps.includes(p))); };
   const shown = selRows();
   // PTO-180 (Lief, chat 39): this row stands in for the panel header -- title, pill (always shown) and the count, spaced evenly; no dot.
-  const selRow = catRow(0, "sel", "Events Shown", "--ink", shown.length > 0, () => { EVS.clear(); LEAF.clear(); KEEP.clear(); usReset(); treeDone(); },
+  const selRow = catRow(0, "sel", "Current List", "--ink", shown.length > 0, () => { EVS.clear(); LEAF.clear(); KEEP.clear(); usReset(); treeDone(); },
     { on: true, noAll: true, run: () => { KEEP.clear(); for (const e of BY_ID.values()) if (e.tier < T_OFF) setEv(e, T_OFF); usNone(); } }, { evs: [...BY_ID.values()], bank: true, always: true });   // no All: it would put every event on
   selRow.classList.add("sel-row"); selRow.querySelector(".sw")?.remove(); selRow.appendChild(VC); fx.appendChild(selRow);
   if (OPEN.has("sel")) evList(el, 0, "sel", KEEP.size ? rowsOf(e => visible(e) || KEEP.has(keyOf(e))) : shown, "Nothing is on the calendar in the years selected. Open a category below and click a day to add it.");
-  { const hr = document.createElement("div"); hr.className = "tree-rule"; fx.appendChild(hr); }   // Events Shown is a summary of the rows below, not one of them
+  { const hr = document.createElement("div"); hr.className = "tree-rule"; fx.appendChild(hr); }   // Current List is a summary of the rows below, not one of them
   const us = rowsOf(usRow);
   let sec = add(el, "us-hol", catRow(0, "us-hol", US_HOL, TOPC.bank, us.some(r => visible(r[1])), () => { usReset(); treeDone(); },
     { on: false, noAll: true, run: usNone }, { evs: [], bank: true, def: "the US Holidays back to the set made in Employer Holidays" }));   // no All: it would change Employer Holidays (PTO-178)
