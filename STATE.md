@@ -3,14 +3,14 @@
 The one state file, maintained by Claude at the close of each session. Procedure is in `README.md`;
 style is in `docs/working-agreement.md`. Rows, statuses and the current version are not restated here:
 run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/24/2026 (chat 39 open: v0.7.34 live).
+Last updated: 11/24/2026 (chat 39 open: v0.7.35 live).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.7.34**, version id `1795566749-8ca1`, sha256 `3c671fe5...bb8b2224` (checked against
-  `list_files` after the publish, chat 39). The next publish label is **v0.7.35**: after `.z` a label is the count of publishes in that version (Lief, chat 38).
+- Live version: **v0.7.35**, version id `1795570135-c5ee`, sha256 `d416bf64...563fe5ca` (checked against
+  `list_files` after the publish, chat 39). The next publish label is **v0.7.36**: after `.z` a label is the count of publishes in that version (Lief, chat 38).
   Labels carry the backlog version being worked (Lief, chat 28).
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
@@ -42,12 +42,12 @@ PTO-177. Nothing waits on him.
 
 ### Chat 39 (open)
 
-**v0.7.34 awaits his review.** He validated v0.7.33 (PTO-178 state pill, PTO-179 folding years, the Auto-plan dividing line).
-Built on his word: PTO-180, no Show on calendar header; the Events Shown row is the header (title, always-shown pill, count,
-spaced evenly, no dot); explainer text under Sporting events and Fun and Novelty Days removed; the state pill is the size of
-the row pill. PTO-162: MLB World Series Game 1 (2027, 2028) and the 2028 Olympics open and close are tier 2, Major.
-For him to confirm: "Tier 2" was read as Major, so these outrank the Super Bowl (tier 3); both Olympics days were set;
-Auto-plan open by default (PTO-154, still In progress).
+**v0.7.35 awaits his review.** Validated so far: PTO-178 state pill and its size, PTO-179 folding years, PTO-154 Auto-plan divider,
+fold and open by default (both Done). PTO-180 after his rethink of v0.7.34: the Events panel has a title line, Events, that folds
+it; the row under the year pills is Current List (was Events Shown), its title, always-shown pill and count all at the pill's
+13px, spaced evenly, no dot; no explainer text under any category. PTO-162: World Series Game 1 (2027, 2028) and the 2028
+Olympics open and close are tier 3, On calendar, level with the Super Bowl.
+For him to confirm: the name Current List; the count on that row, not the title line.
 
 **Not reproduced, waiting on him (PTO-145):** right pane dead until a calendar click (twice on v0.7.32), and a PTO Maxxer card
 click opening the collapsed right pane over the calendar. Asked for: the Ctrl+Alt+D report while it is dead, and his window width.
