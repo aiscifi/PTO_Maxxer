@@ -3,14 +3,14 @@
 The one state file, maintained by Claude at the close of each session. Procedure is in `README.md`;
 style is in `docs/working-agreement.md`. Rows, statuses and the current version are not restated here:
 run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/24/2026 (chat 40 open: v0.7.36 live).
+Last updated: 11/25/2026 (chat 40 open: v0.7.37 live).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.7.36**, version id `1795576593-6a47`, sha256 `e3199c5b...dbe24f631` (checked against
-  `list_files` after the publish, chat 40). The next publish label is **v0.7.37**: after `.z` a label is the count of publishes in that version (Lief, chat 38).
+- Live version: **v0.7.37**, version id `1795621065-f5ea`, sha256 `05207388...fd52e0f67a` (checked against
+  `list_files` after the publish, chat 40). The next publish label is **v0.7.38**: after `.z` a label is the count of publishes in that version (Lief, chat 38).
   Labels carry the backlog version being worked (Lief, chat 28).
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
@@ -49,8 +49,13 @@ Ctrl+Alt+D report taken while it is dead and his window width.
 
 ### Chat 40 (open)
 
-v0.7.36 (PTO-181): the event marked in an Events list is outlined in Day details. Waits on his review. PTO-182 (links in the name
-for more events; summary text between the item and the not-on-the-calendar list) is recorded with no version: ask him.
+- v0.7.36 (PTO-181): the event marked in an Events list is outlined in Day details. PTO-182 (links, summary text) is 2.0.
+- v0.7.37 (PTO-183, PTO-184): a search result opens its category; search follows the Events year pills; the header has Days and
+  Carryover inputs mirrored with PTO Inputs, four boxes a year in fixed places; PTO Maxxer title totals removed. Waits on his review.
+- Kept on his word: a Major event on a day off gets a card and no PTO request (PTO-139).
+- **Waiting on Lief:** PTO-186 (month headings: A, B or C; mockup offered), PTO-187 (calendar limited to one year: pills in
+  Calendar View proposed), and whether he still wants the read-only audit of the PTO Requests card controls against Events.
+- PTO-185 (State and local rule, multi-state tag, state filter) is decided, not built; PTO-157 stays held and is saved for it.
 
 ### Chat 40 opened here
 
