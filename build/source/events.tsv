@@ -4111,7 +4111,7 @@ E04106	relig||Beltane	Beltane	relig/Pagan & folk	religious	general	4	calendarr		
 E04107	relig||Bodhi Day	Bodhi Day	relig/Buddhist	religious	general	4	calendarr		yes
 E04108	relig||Buddha Day (Vesak)	Buddha Day (Vesak)	relig/Buddhist	religious	general	4	calendarr		yes
 E04109	relig||Candlemas Day	Candlemas Day	relig/Christian	religious	general	4	calendarr		yes
-E04110	relig||Chinese New Year (Spring Festival)	Chinese New Year (Spring Festival)	relig/Other cultural & interfaith	religious	general	4	added		yes
+E04110	relig||Chinese New Year (Spring Festival)	Chinese New Year (Spring Festival)	relig/Other & interfaith	religious	general	4	added		yes
 E04111	relig||Corpus Christi	Corpus Christi	relig/Christian	religious	general	4	calendarr		yes
 E04112	relig||Day of Arafah	Day of Arafah	relig/Islamic	religious	general	4	calendarr		yes
 E04113	relig||Day of the Dead	Day of the Dead	relig/Christian	religious	general	4	calendarr		yes
@@ -4135,7 +4135,7 @@ E04130	relig||Feast of the Annunciation	Feast of the Annunciation	relig/Christia
 E04131	relig||Feast of the Assumption	Feast of the Assumption	relig/Christian	religious	general	4	calendarr		yes
 E04132	relig||Feast of the Immaculate Conception	Feast of the Immaculate Conception	relig/Christian	religious	general	4	calendarr		yes
 E04133	relig||Festival of Ridvan	Festival of Ridvan	relig/Bahá'í	religious	general	4	calendarr		yes
-E04134	relig||Festivus	Festivus	relig/Other cultural & interfaith	religious	general	4	calendarr		yes
+E04134	relig||Festivus	Festivus	relig/Other & interfaith	religious	general	4	calendarr		yes
 E04135	relig||First Day of Ramadan	First Day of Ramadan	relig/Islamic	religious	general	4	calendarr		yes
 E04136	relig||First-Foot Day	First-Foot Day	relig/Pagan & folk	religious	general	4	calendarr		yes
 E04137	relig||Ganesh Chaturthi	Ganesh Chaturthi	relig/Hindu & Sikh	religious	general	4	calendarr		yes
@@ -4148,11 +4148,11 @@ E04143	relig||Holi	Holi	relig/Hindu & Sikh	religious	general	4	calendarr		yes
 E04144	relig||Holy Innocents Day	Holy Innocents Day	relig/Christian	religious	general	4	calendarr		yes
 E04145	relig||Holy Saturday	Holy Saturday	relig/Christian	religious	general	4	calendarr		yes
 E04146	relig||Holy Thursday	Holy Thursday	relig/Christian	religious	general	4	calendarr		yes
-E04147	relig||HumanLight	HumanLight	relig/Other cultural & interfaith	religious	general	4	calendarr		yes
+E04147	relig||HumanLight	HumanLight	relig/Other & interfaith	religious	general	4	calendarr		yes
 E04148	relig||Imbolc	Imbolc	relig/Pagan & folk	religious	general	4	calendarr		yes
-E04149	relig||International Day Commemorating the Victims of Acts of Violence Based on Religion or Belief	International Day Commemorating the Victims of Acts of Violence Based on Religion or Belief	relig/Other cultural & interfaith	religious	general	4	calendarr		yes
-E04150	relig||International Day of Nowruz	International Day of Nowruz	relig/Other cultural & interfaith	religious	general	4	calendarr		yes
-E04151	relig||International Martisor	International Martisor	relig/Other cultural & interfaith	religious	general	4	calendarr		yes
+E04149	relig||International Day Commemorating the Victims of Acts of Violence Based on Religion or Belief	International Day Commemorating the Victims of Acts of Violence Based on Religion or Belief	relig/Other & interfaith	religious	general	4	calendarr		yes
+E04150	relig||International Day of Nowruz	International Day of Nowruz	relig/Other & interfaith	religious	general	4	calendarr		yes
+E04151	relig||International Martisor	International Martisor	relig/Other & interfaith	religious	general	4	calendarr		yes
 E04152	relig||International St. Johns Day	International St. Johns Day	relig/Christian	religious	general	4	calendarr		yes
 E04153	relig||Islamic New Year	Islamic New Year	relig/Islamic	religious	general	4	calendarr		yes
 E04154	relig||Janmashtami	Janmashtami	relig/Hindu & Sikh	religious	general	4	calendarr		yes
@@ -4165,7 +4165,7 @@ E04160	relig||Las Posadas	Las Posadas	relig/Christian	religious	general	4	calend
 E04161	relig||Last Day of Ramadan	Last Day of Ramadan	relig/Islamic	religious	general	4	calendarr		yes
 E04162	relig||Leonid meteor shower peak (night of Nov 16–17)	Leonid meteor shower peak (night of Nov 16–17)	relig/Astronomical events	religious	general	4	sky		yes
 E04163	relig||Leonid meteor shower peak (night of Nov 17–18)	Leonid meteor shower peak (night of Nov 17–18)	relig/Astronomical events	religious	general	4	sky		yes
-E04164	relig||Lunar New Year	Lunar New Year	relig/Other cultural & interfaith	religious	general	4	calendarr		yes
+E04164	relig||Lunar New Year	Lunar New Year	relig/Other & interfaith	religious	general	4	calendarr		yes
 E04165	relig||Lyrid meteor shower peak (night of Apr 21–22)	Lyrid meteor shower peak (night of Apr 21–22)	relig/Astronomical events	religious	general	4	sky		yes
 E04166	relig||Lyrid meteor shower peak (night of Apr 22–23)	Lyrid meteor shower peak (night of Apr 22–23)	relig/Astronomical events	religious	general	4	sky		yes
 E04167	relig||Mabon	Mabon	relig/Pagan & folk	religious	general	4	calendarr		yes
@@ -4176,7 +4176,7 @@ E04171	relig||Mars at opposition (brightest of the year)	Mars at opposition (bri
 E04172	relig||Martyrdom of the Bab	Martyrdom of the Bab	relig/Bahá'í	religious	general	4	calendarr		yes
 E04173	relig||Maundy Thursday	Maundy Thursday	relig/Christian	religious	general	4	calendarr		yes
 E04174	relig||Mawlid an-Nabi (Eid-e-Milad an-Nabi)	Mawlid an-Nabi (Eid-e-Milad an-Nabi)	relig/Islamic	religious	general	4	calendarr		yes
-E04175	relig||Mid-Autumn Festival	Mid-Autumn Festival	relig/Other cultural & interfaith	religious	general	4	added		yes
+E04175	relig||Mid-Autumn Festival	Mid-Autumn Festival	relig/Other & interfaith	religious	general	4	added		yes
 E04176	relig||Midsummer	Midsummer	relig/Pagan & folk	religious	general	4	calendarr		yes
 E04177	relig||Mothering Sunday (UK)	Mothering Sunday (UK)	relig/Christian	religious	general	4	added		yes
 E04178	relig||Muharram	Muharram	relig/Islamic	religious	general	4	calendarr		yes
@@ -4187,7 +4187,7 @@ E04182	relig||National Day of Praise and Worship	National Day of Praise and Wors
 E04183	relig||National Guadalupe Day	National Guadalupe Day	relig/Christian	religious	general	4	calendarr		yes
 E04184	relig||National Prayer Day	National Prayer Day	relig/Christian	religious	general	4	calendarr		yes
 E04185	relig||Navratri begins (approx.)	Navratri begins (approx.)	relig/Hindu & Sikh	religious	general	4	added		yes
-E04186	relig||Old New Year's Day	Old New Year's Day	relig/Other cultural & interfaith	religious	general	4	calendarr		yes
+E04186	relig||Old New Year's Day	Old New Year's Day	relig/Other & interfaith	religious	general	4	calendarr		yes
 E04187	relig||Orionid meteor shower peak (night of Oct 20–21)	Orionid meteor shower peak (night of Oct 20–21)	relig/Astronomical events	religious	general	4	sky		yes
 E04188	relig||Orionid meteor shower peak (night of Oct 21–22)	Orionid meteor shower peak (night of Oct 21–22)	relig/Astronomical events	religious	general	4	sky		yes
 E04189	relig||Orthodox Christmas	Orthodox Christmas	relig/Christian	religious	general	4	calendarr		yes
@@ -4243,16 +4243,16 @@ E04238	relig||Total solar eclipse (Australia and New Zealand; not the US)	Total 
 E04239	relig||Total solar eclipse (Spain, North Africa, Egypt; not the mainland US)	Total solar eclipse (Spain, North Africa, Egypt; not the mainland US)	relig/Astronomical events	religious	general	4	sky		yes
 E04240	relig||Trinity Sunday	Trinity Sunday	relig/Christian	religious	general	4	calendarr		yes
 E04241	relig||Tu Bishvat	Tu Bishvat	relig/Jewish	religious	general	4	calendarr		yes
-E04242	relig||Universal Day of Culture	Universal Day of Culture	relig/Other cultural & interfaith	religious	general	4	calendarr		yes
+E04242	relig||Universal Day of Culture	Universal Day of Culture	relig/Other & interfaith	religious	general	4	calendarr		yes
 E04243	relig||Vigil of Assumption Day	Vigil of Assumption Day	relig/Christian	religious	general	4	calendarr		yes
 E04244	relig||Vijaya Dashami	Vijaya Dashami	relig/Hindu & Sikh	religious	general	4	calendarr		yes
 E04245	relig||Walpurgis Night	Walpurgis Night	relig/Pagan & folk	religious	general	4	calendarr		yes
-E04246	relig||West Indian Day Parade	West Indian Day Parade	relig/Other cultural & interfaith	religious	general	4	calendarr		yes
+E04246	relig||West Indian Day Parade	West Indian Day Parade	relig/Other & interfaith	religious	general	4	calendarr		yes
 E04247	relig||Whit Monday	Whit Monday	relig/Christian	religious	general	4	calendarr		yes
-E04248	relig||White Lotus Day	White Lotus Day	relig/Other cultural & interfaith	religious	general	4	calendarr		yes
+E04248	relig||White Lotus Day	White Lotus Day	relig/Other & interfaith	religious	general	4	calendarr		yes
 E04249	relig||World Day of Metta	World Day of Metta	relig/Buddhist	religious	general	4	calendarr		yes
-E04250	relig||World Interfaith Harmony Week	World Interfaith Harmony Week	relig/Other cultural & interfaith	religious	general	4	calendarr		yes
-E04251	relig||World Religion Day	World Religion Day	relig/Other cultural & interfaith	religious	general	4	calendarr		yes
+E04250	relig||World Interfaith Harmony Week	World Interfaith Harmony Week	relig/Other & interfaith	religious	general	4	calendarr		yes
+E04251	relig||World Religion Day	World Religion Day	relig/Other & interfaith	religious	general	4	calendarr		yes
 E04252	relig||Yom Kippur	Yom Kippur	relig/Jewish	religious	general	4	calendarr		yes
 E04253	relig||Yom Yerushalayim	Yom Yerushalayim	relig/Jewish	religious	general	4	calendarr		yes
 E04254	relig||Yule	Yule	relig/Pagan & folk	religious	general	4	calendarr		yes

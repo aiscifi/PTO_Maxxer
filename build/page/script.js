@@ -665,7 +665,8 @@ function putSnap(sc, s) { const ids = new Set();
   for (const e of sc.evs) { ids.add(e.id); s.ev.has(e.id) ? EVS.set(e.id, s.ev.get(e.id)) : EVS.delete(e.id); }
   // An event that was On Planner takes back the PTO its promotion placed (or its held card).
   for (const [i, id] of s.mp) if (ids.has(id) && BY_ID.get(id)?.tier === T_MAJOR) { MAJPTO.set(i, id); if (s.mh.has(i)) MAJHELD.add(i); else if (!PRE.has(i)) PTO.add(i); }
-  if (sc.bank) { for (const h of BANK) S.bank[h.id] = !!s.bank[h.id]; US_HID.clear(); for (const k of s.uh) US_HID.add(k); bankSync(); } }
+  if (sc.bank) { for (const h of BANK) S.bank[h.id] = !!s.bank[h.id]; US_HID.clear(); for (const k of s.uh) US_HID.add(k); bankSync();
+    for (const [i, id] of s.mp) if (typeof id === "string" && majLive(id) && isWork(i)) { MAJPTO.set(i, id); if (s.mh.has(i)) MAJHELD.add(i); else if (!PRE.has(i)) PTO.add(i); } } }
 function catRow(level, key, label, color, lit, onReset, all, sc) {
   const r = document.createElement("div"), open = OPEN.has(key); r.className = `node l${level}${lit ? "" : " s-off"}${LASTROW === key ? " last" : ""}`; if (color) r.style.setProperty("--c", `var(${color})`);
   const c = CYC.get(key), mode = c ? c.mode : !isCustom(sc) ? "Default" : all && !all.noAll && all.on ? "All" : !lit ? "None" : "Custom";
@@ -695,6 +696,9 @@ const setEv = (e, v) => { if (!BULK) cycDrop(e); v === e.t0 ? EVS.delete(e.id) :
 // Lief, chat 38: stepping an event to Major requests PTO on each of its dates that is a workday; leaving Major (a step, None,
 // Reset) takes back only the days that step added. MAJPTO: day -> event id, saved with the plan.
 const MAJPTO = new Map(), MAJHELD = new Set(), DAYS_OF = new Map();
+// PTO-139 (Lief, chat 40): a US holiday stepped to On Planner in Events asks for its day too. Its MAJPTO id is "b" + the holiday id.
+const majLive = id => typeof id === "string" ? !!BANK_BY_ID[id.slice(1)] && bankState(id.slice(1)) === 2 : BY_ID.get(id)?.tier === T_MAJOR;
+const bankDay = id => { for (let k = 0; k < BYDAY.length; k++) if (BYDAY[k].some(e => e.bank === id)) return k - OFF; return null; };
 BYDAY.forEach((day, k) => { for (const e of day) if (e instanceof Ent) { if (!DAYS_OF.has(e.id)) DAYS_OF.set(e.id, []); DAYS_OF.get(e.id).push(k - OFF); } });
 // days(i): which of the event's dates may take PTO -- the years the Events pills show, or the one day open in Day details.
 function stepEv(e, days) { const t = e.tier, major = !NO_MAJOR.has(topOf(e.home)), v = t >= T_OFF ? T_ON : t === T_ON && major ? T_MAJOR : T_OFF;
@@ -707,9 +711,9 @@ function stepEv(e, days) { const t = e.tier, major = !NO_MAJOR.has(topOf(e.home)
 // event stays On Planner; MAJHELD holds such days so the card keeps its anchor.
 function majDemote() { const lost = new Set(); for (const i of [...MAJHELD]) if (PTO.has(i)) MAJHELD.delete(i);
   for (const [i, id] of [...MAJPTO]) if (!PTO.has(i) && !MAJHELD.has(i)) { MAJPTO.delete(i); lost.add(id); }
-  let n = 0; for (const id of lost) { if ([...MAJPTO.values()].includes(id)) continue; const e = BY_ID.get(id); if (e && e.tier === T_MAJOR) { setEv(e, T_ON); n++; } }
+  let n = 0; for (const id of lost) { if ([...MAJPTO.values()].includes(id) || typeof id === "string") continue; const e = BY_ID.get(id); /* a holiday (string id) has no On Calendar step: it stays On Planner, a labelled workday */ if (e && e.tier === T_MAJOR) { setEv(e, T_ON); n++; } }
   if (n) renderTree(); }
-function majSync() { let n = 0; for (const [i, id] of [...MAJPTO]) { const e = BY_ID.get(id); if (e && e.tier === T_MAJOR && (PTO.has(i) || MAJHELD.has(i))) continue; MAJPTO.delete(i); MAJHELD.delete(i); if (PTO.has(i)) { PTO.delete(i); n++; } } return n; }
+function majSync() { let n = 0; for (const [i, id] of [...MAJPTO]) { if (majLive(id) && (PTO.has(i) || MAJHELD.has(i))) continue; MAJPTO.delete(i); MAJHELD.delete(i); if (PTO.has(i)) { PTO.delete(i); n++; } } return n; }
 // All puts what is Off on the calendar and leaves a Major event Major; None takes everything off.
 const allOf = evs => ({ on: evs.length > 0 && evs.every(e => e.tier < T_OFF), run: on => { for (const e of evs) if (on ? e.tier >= T_OFF : e.tier < T_OFF) setEv(e, on ? T_ON : T_OFF); } });
 function evList(el, level, key, rows, empty) {
@@ -731,7 +735,8 @@ function stepKey(k) { if (k[0] !== "e") cycDrop(null);
   // Official -> Off -> On Planner (a federal holiday on its own date only) -> Official. The observed alternate goes with its holiday.
   const h = BANK_BY_ID[id], grp = BANK.filter(x => x.of === h.of), st = bankState(id), fed = PKG0();
   if (st === 1) for (const x of grp) { S.bank[x.id] = false; US_HID.add(x.id); }
-  else if (st === 4 && !h.obs && FED11.includes(h.id.replace(/\d+$/, ""))) US_HID.delete(id);
+  else if (st === 4 && !h.obs && FED11.includes(h.id.replace(/\d+$/, ""))) { US_HID.delete(id);
+    const i = bankDay(id); if (i !== null && inYears(i + OFF) && inRange(i) && !isPast(i) && isWork(i) && !PTO.has(i) && !PRE.has(i)) { PTO.add(i); MAJPTO.set(i, "b" + id); } }   // as an event does on its step to Major
   else for (const x of grp) { US_HID.delete(x.id); if (x.id === id || fed[x.id]) S.bank[x.id] = true; }
   bankSync(); return bankState(id) === 4;
 }
@@ -1998,7 +2003,7 @@ function applyScenario(d) {
   US_HID.clear(); for (const k of arr(cal.uh)) if (k === "in" || BANK_BY_ID[k]) US_HID.add(k);
   CYC.clear(); for (const h of BANK) INBANK[h.id] = Array.isArray(cal.ib) ? cal.ib.includes(h.id) : !!S.bank[h.id];   // a plan kept before PTO-178: the set as saved
   MAJHELD.clear(); for (const i of arr(cal.mh)) if (Number.isInteger(i)) MAJHELD.add(i);
-  MAJPTO.clear(); for (const r of arr(cal.mp)) if (Array.isArray(r) && Number.isInteger(r[0]) && BY_ID.has(r[1])) MAJPTO.set(r[0], r[1]);
+  MAJPTO.clear(); for (const r of arr(cal.mp)) if (Array.isArray(r) && Number.isInteger(r[0]) && (BY_ID.has(r[1]) || (typeof r[1] === "string" && BANK_BY_ID[r[1].slice(1)]))) MAJPTO.set(r[0], r[1]);
   if (LEAF.size) { const was = [...BY_ID.values()].map(e => [e, e.tier]); LEAF.clear(); for (const [e, t] of was) t === e.t0 ? EVS.delete(e.id) : EVS.set(e.id, t); }   // PTO-177: a subcategory no longer holds a state
   PRE.clear(); for (const i of arr(d.pre)) if (Number.isInteger(i) && inRange(i)) PRE.add(i);
   PRENAME.clear(); for (const e of arr(d.prename)) if (Array.isArray(e) && Number.isInteger(e[0]) && typeof e[1] === "string") PRENAME.set(e[0], e[1].slice(0, 40));
