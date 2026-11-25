@@ -3,14 +3,14 @@
 The one state file, maintained by Claude at the close of each session. Procedure is in `README.md`;
 style is in `docs/working-agreement.md`. Rows, statuses and the current version are not restated here:
 run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/25/2026 (chat 40 open: v0.7.37 live).
+Last updated: 11/25/2026 (chat 40 open: v0.7.38 live).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.7.37**, version id `1795621065-f5ea`, sha256 `05207388...fd52e0f67a` (checked against
-  `list_files` after the publish, chat 40). The next publish label is **v0.7.38**: after `.z` a label is the count of publishes in that version (Lief, chat 38).
+- Live version: **v0.7.38**, version id `1795626270-dd91`, sha256 `3e82517b...c51163da` (checked against
+  `list_files` after the publish, chat 40). The next publish label is **v0.7.39**: after `.z` a label is the count of publishes in that version (Lief, chat 38).
   Labels carry the backlog version being worked (Lief, chat 28).
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
@@ -54,9 +54,14 @@ Ctrl+Alt+D report taken while it is dead and his window width.
   Carryover inputs mirrored with PTO Inputs, four boxes a year in fixed places; PTO Maxxer title totals removed. Waits on his review.
 - Kept on his word: a Major event on a day off gets a card and no PTO request (PTO-139).
 - v0.7.37 approved in full by Lief. PTO-188 (0.8): revisit the header's Available figure. PTO-187 is now 0.8: one site-wide year filter.
-- Audit of the PTO Requests card controls is in `decisions/PTO-139.md` (last entry): consistent, with two differences that come
-  from recorded decisions (card centre versus card x; On Planner on a US holiday versus on an event). Offered to him, no decision.
-- **Waiting on Lief:** PTO-186 (month headings): mockups in `mockups/pto-186-month-headings-*.png`, his choice of A, B or C.
+- Audit of the PTO Requests card controls: approved by Lief; difference 1 (card centre versus x) left as is.
+- v0.7.38: a US holiday stepped to On Planner in Events requests PTO on its day (PTO-139); Other and interfaith renamed and its
+  thirteen events placed (PTO-017, curation rows 356-364). Waits on his review.
+- **Waiting on Lief:** (1) PTO-186: `mockups/pto-186-month-headings-*.png` (A, B, C) and `mockups/pto-186-single-line-*.png`
+  (one line a row: date then name, or name then date). (2) Spiritual counts (Christian 70, others 5 to 15): trim Christian or add
+  lesser-known days elsewhere; recommended adding, by a small agent from search results. (3) His idea of listing what is On
+  Calendar first in a subcategory, under a thin rule: recommended, regrouping only when the list is opened; mockup offered.
+- Not started: the Spiritual pre-screen proper (PTO-017) and the list-length count for his sub-subcategory review.
 - PTO-185 (State and local rule, multi-state tag, state filter) is decided, not built; PTO-157 stays held and is saved for it.
 
 ### Chat 40 opened here
