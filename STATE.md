@@ -3,14 +3,14 @@
 The one state file, maintained by Claude at the close of each session. Procedure is in `README.md`;
 style is in `docs/working-agreement.md`. Rows, statuses and the current version are not restated here:
 run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/25/2026 (chat 40 closed: v0.7.41 live).
+Last updated: 11/25/2026 (chat 41: v0.7.42 live).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.7.41**, version id `1795656334-b06a`, sha256 `cbc410e0...8cdb4bc2` (checked against
-  `list_files` after the publish, chat 40). The next publish label is **v0.7.42**: after `.z` a label is the count of publishes in that version (Lief, chat 38).
+- Live version: **v0.7.42**, version id `1795658006-479d`, sha256 `55ab372e...083a2b8455` (checked against
+  `list_files` after the publish, chat 41). The next publish label is **v0.7.43**: after `.z` a label is the count of publishes in that version (Lief, chat 38).
   Labels carry the backlog version being worked (Lief, chat 28).
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
@@ -47,22 +47,25 @@ open until 0.9 or until he collects more data: twice in chat 39 the right pane w
 Maxxer card click opened the collapsed right pane over the calendar; neither reproduced headless. If it recurs, ask for the
 Ctrl+Alt+D report taken while it is dead and his window width.
 
-### Chat 41 opens here
+### Chat 41 (11/25/2026)
 
-a. **PTO-190 is the first build, on his approval:** Official as a state any event can take. His four decisions are the last entry
-   of `decisions/PTO-190.md`: first day only for multi-day events; an Official event appears in Employer Holidays on the Inputs tab
-   (and demoting an Official US holiday removes it from there, while it stays in US Holidays in Events); no pill may set Official;
-   sports and the no-card categories may reach it. Every event and US holiday would step Off, On Calendar, On Planner, Official.
-   Unticking a holiday in Inputs changes nothing else. He said: record, do not implement.
-b. **Owed review:** v0.7.41 (chip reads Maxxer / Cal, one size, against the icons; 35 Spiritual observances; dates corrected to
-   USC, curation rows 365-405). Not yet confirmed by him.
-c. **Reported, his decision:** eight Jewish holidays are dated on the eve (Passover, Rosh Hashanah, Shavuot, Shemini Atzeret,
-   Sukkot, Tisha B'Av, Tu Bishvat, Yom Yerushalayim), the rest on the day. Recommended: the daytime date, as hebcal gives it.
-d. **Decided, not built:** PTO-185 (State and local rule, multi-state tag, state filter), with PTO-157 held and saved for it.
-e. **Not started:** the Spiritual pre-screen proper and the remaining category reviews (PTO-017); the list-length count for his
-   review of whether long lists need sub-subcategories.
-f. On hold: PTO-173, PTO-157. PTO-145 open until 0.9 or more data. 0.8: PTO-187 (one site-wide year filter), PTO-188 (the header's
-   Available figure). 2.0: PTO-182 (links and summary text in Day details).
+Lief approved every v0.7.41 item and the eve-dated recommendation. Published **v0.7.42**:
+- **PTO-190 built** (In progress until he reviews): every event steps Off, On Calendar, On Planner, Official, Off; a federal holiday
+  steps the same way and gains On Calendar (`US_CAL`). An Official event's first day is a day off, shaded as a holiday, anchors a
+  card, names a break and is listed in Employer Holidays. `docs/tiers.md` has the rule; `docs/page-notes.md` the names.
+- **PTO-017:** eight Jewish holidays moved from the eve to the day (curation rows 406-421), checked against the day-dated rows.
+
+**Owed review, v0.7.42.** The readings taken, listed in `decisions/PTO-190.md` (last entry): multi-day means consecutive dates, so a
+recurring event is Official on each occurrence; Official holds in both years whatever the pills show; unticking an Official event in
+Employer Holidays steps it to On Planner with no PTO; None takes Official off, All and Default never set it; hand-placed PTO on the
+day returns when the event leaves Official; later days of a multi-day event read Official but are workdays; the list chip is 84px
+(was 74) so "Official" is not cut. Consequence to tell him: a full click-through now passes Official, which briefly makes the day
+a day off.
+
+**Next, in his order:** d. PTO-185 (State and local rule, multi-state tag, state filter) is decided, not built; PTO-157 is saved for
+it. e. Not started: the Spiritual pre-screen proper and the remaining category reviews (PTO-017); the list-length count for his
+review of whether long lists need sub-subcategories. f. On hold: PTO-173, PTO-157. PTO-145 open until 0.9 or more data. 0.8:
+PTO-187, PTO-188. 2.0: PTO-182.
 
 What chat 40 published, all approved except v0.7.41: v0.7.36 (PTO-181, the marked event outlined in Day details); v0.7.37
 (PTO-183 search opens the event's category and follows the year pills; PTO-184 header Days and Carryover inputs, four boxes a year
