@@ -345,3 +345,14 @@ steps 4, 3, 2, 1, 4; a month 4, 3, 4; date and title both Public Sans 13px, rows
 Official on a day inside a taken card returns PTO, card, break name and balance as they were (two unused `pick` entries remain);
 New moon to On Planner from the list asks for 10 PTO days in 2027; no page errors.
 
+**v0.7.44 (chat 41, PTO-193, PTO-192, PTO-191, PTO-180).** `computeSugs` sets `SUGHELD`, the workdays promoted events hold as their own
+PTO day, and hands it to every anchor as `A.held`. In `ladderFor` such a day (other than the card's own `keep`) is a day off: `isW`,
+`rOff`, `rFwd`, `rBack` are the local forms; with no `A.held` the ladder is as before, so the fixtures stand. `renderSugs` matches a
+card against its segment's PTO days less `SUGHELD` (`xp`), so the centre and a bar swap leave another card's day alone.
+`persDaySet` includes `MAJPTO` days, so Auto-plan builds on a promoted event instead of planning around it. The row pill `.clr` ends
+in `span.cy` (the cycle arrow). `#vis-count` sits before the pill in `.sel-row`. `.sel-list .dt`, `.results .dt` and `#legal .d` take
+the title's font and color. Page checks (`t4.js`): World Day of War Orphans promoted, New Year's bars buy 01/04-01/05 then
+01/07-01/08; the centre gives those back, 01/06 and its card stay, by card and by calendar; Auto-plan takes 01/04, 01/05, 01/07, 01/08
+around it; date and title computed styles equal on On and Off rows and in Employer Holidays; Current List row reads title, count, pill
+with the pill's right edge at 349 like the rows below; no page errors; 22 engine and 17 Auto-plan cases pass.
+

@@ -690,7 +690,7 @@ function catRow(level, key, label, color, lit, onReset, all, sc) {
   const tip = `${mode === "Default" ? "As it loads" : mode === "All" ? "Everything on the calendar" : mode === "None" ? "Nothing on the calendar" : "Your own selections"}. Click for ${next}: `
     + (next === "All" ? `everything under ${nm} on the calendar` : next === "None" ? `everything under ${nm} off the calendar` : next === "Default" ? (sc.def || `everything under ${nm} back as it loads`) : `your own selections under ${nm} again`);
   r.innerHTML = `<button type="button" class="st" id="${level === 0 ? "cat-" + key : idOf(key)}" aria-expanded="${open}" title="${open ? "Click to close" : "Click to list what it holds"}">${level === 0 ? `<span class="sw"></span>` : ""}<span class="nm">${esc(label)}</span></button>`
-    + (open || sc.always ? `<button type="button" class="clr" data-act="${mode}" title="${tip}">${mode}</button>` : "");
+    + (open || sc.always ? `<button type="button" class="clr" data-act="${mode}" title="${tip}">${mode} <span class="cy" aria-hidden="true">\u21bb</span></button>` : "");
   // One row open per level (Lief, chat 38): opening a row closes its siblings and everything under them.
   r.querySelector(".st").addEventListener("click", () => { LASTROW = key; const par = k => k.includes("/") ? k.slice(0, k.lastIndexOf("/")) : "";
     const shut = k => { for (const o of [...OPEN]) if (o === k || o.startsWith(k + "/")) { OPEN.delete(o); PGL.delete(o); if (o === "sel") KEEP.clear(); } };
@@ -803,7 +803,7 @@ function renderTree() {
   // PTO-180 (Lief, chat 39): this row stands in for the panel header -- title, pill (always shown) and the count, spaced evenly; no dot.
   const selRow = catRow(0, "sel", "Current List", "--ink", shown.length > 0, () => { EVS.clear(); LEAF.clear(); KEEP.clear(); usReset(); treeDone(); },
     { on: true, noAll: true, run: () => { KEEP.clear(); for (const e of BY_ID.values()) if (e.tier < T_OFF) setEv(e, T_OFF); usNone(); } }, { evs: [...BY_ID.values()], bank: true, always: true });   // no All: it would put every event on
-  selRow.classList.add("sel-row"); selRow.querySelector(".sw")?.remove(); selRow.appendChild(VC); fx.appendChild(selRow);
+  selRow.classList.add("sel-row"); selRow.querySelector(".sw")?.remove(); selRow.insertBefore(VC, selRow.querySelector(".clr")); fx.appendChild(selRow);   // title, count, pill (Lief, chat 41)
   if (OPEN.has("sel")) evList(el, 0, "sel", KEEP.size ? rowsOf(e => visible(e) || KEEP.has(keyOf(e))) : shown, "Nothing is on the calendar in the years selected. Open a category below and click a day to add it.");
   { const hr = document.createElement("div"); hr.className = "tree-rule"; fx.appendChild(hr); }   // Current List is a summary of the rows below, not one of them
   const us = rowsOf(usRow);
@@ -1076,6 +1076,7 @@ function renderDetail() {
 // every other break behind three steps on each side of it. The named moves, the 16-day ceiling of
 // PTO-110 and the bridge limit are gone; the no-stranding rule of PTO-116 stays.
 let SUGS = [];
+let SUGHELD = new Set();   // PTO-193: the workdays promoted events hold as their own PTO day; another card neither buys nor gives back such a day
 // >>> ENGINE
 const runFwd = i => { let b = i; while (isWork(b + 1)) b++; return b; };
 const runBack = i => { let a = i; while (isWork(a - 1)) a--; return a; };
@@ -1095,12 +1096,17 @@ const runBack = i => { let a = i; while (isWork(a - 1)) a--; return a; };
 // core's own edge. The sides combine, and adding on one side never removes days on the other.
 const LADDER_STEPS = 3;
 function ladderFor(A) {
-  const lone = (i, step) => isWork(i) && !isWork(i + step) && !loneBySched(i);
-  const offBack = i => { while (i - 1 >= MINI && regOff(i - 1)) i--; return i; };
-  const offFwd = i => { while (i + 1 <= MAXI && regOff(i + 1)) i++; return i; };
+  // PTO-193 (Lief, chat 41): a workday another card holds as its own PTO day (a promoted event's day, A.held) is a day off to
+  // this card. A rung stops at it, as at a holiday, and never buys it; so giving this card back leaves that day alone.
+  const held = i => !!A.held && i !== A.keep && A.held.has(i);
+  const isW = i => isWork(i) && !held(i), rOff = i => regOff(i) || held(i);
+  const rFwd = i => { let b = i; while (isW(b + 1)) b++; return b; }, rBack = i => { let a = i; while (isW(a - 1)) a--; return a; };
+  const lone = (i, step) => isW(i) && !isW(i + step) && !loneBySched(i);
+  const offBack = i => { while (i - 1 >= MINI && rOff(i - 1)) i--; return i; };
+  const offFwd = i => { while (i + 1 <= MAXI && rOff(i + 1)) i++; return i; };
   // PTO-012: a wall is a day that is neither a workday nor a day off a break can hold -- a day of a
   // long mandated break. No step crosses one; a break may end on a workday that stands against one.
-  const wall = i => inRange(i) && !isPast(i) && !isWork(i) && !regOff(i);
+  const wall = i => inRange(i) && !isPast(i) && !isW(i) && !rOff(i);
   // Grow one edge past every lone workday beside it. `days` collects the PTO days this takes.
   const settle = (e, step, days) => { while (lone(e + step, step)) { e += step; days.push(e); e = step < 0 ? offBack(e) : offFwd(e); } return e; };
   const days = A.keep != null ? [A.keep] : [];
@@ -1110,18 +1116,18 @@ function ladderFor(A) {
   const side = step => {
     const out = []; let e = step < 0 ? lo : hi, cum = [];
     for (let n = 0; n < LADDER_STEPS; n++) {
-      if (!isWork(e + step)) break;                       // the year's edge, or the past
+      if (!isW(e + step)) break;                       // the year's edge, or the past
       let got = 0;
-      const buy = () => { const run = step < 0 ? range(runBack(e - 1), e - 1) : range(e + 1, runFwd(e + 1));
+      const buy = () => { const run = step < 0 ? range(rBack(e - 1), e - 1) : range(e + 1, rFwd(e + 1));
         cum = cum.concat(run); got += run.length;
         e = step < 0 ? offBack(run[0]) : offFwd(run[run.length - 1]); };
       buy();
       // PTO-012 (Lief, chat 23): past the first rung, a rung buys at least two workdays. On a schedule
       // of single workdays one run is one day, and three rungs a side reached barely ten days.
-      if (n) while (got < 2 && regOff(e) && isWork(e + step)) buy();
-      if (step > 0 && !regOff(e) && !wall(e + 1)) break;  // every break ends on a day off (chat 11), or against a wall
+      if (n) while (got < 2 && rOff(e) && isW(e + step)) buy();
+      if (step > 0 && !rOff(e) && !wall(e + 1)) break;  // every break ends on a day off (chat 11), or against a wall
       e = settle(e, step, cum);
-      if (step > 0 && !regOff(e) && !wall(e + 1)) break;
+      if (step > 0 && !rOff(e) && !wall(e + 1)) break;
       out.push({ edge: e, days: cum.slice().sort((x, y) => x - y) });
     }
     return out;
@@ -1195,6 +1201,7 @@ function computeSugs() {
       const [lo, hi] = runAround(i, regOff); if (seenBlock.has(lo)) continue;
       const b = blocks.get(lo) || { lo, hi, names: [] }; if (!b.names.includes(nm)) b.names.push(nm); blocks.set(lo, b); }
     for (const b of blocks.values()) anchors.push({ gkey: "e:b" + b.lo, label: b.names.join(" + "), block: [b.lo, b.hi], keep: null }); }
+  { const held = new Set(anchors.filter(a => a.ev && PTO.has(a.keep)).map(a => a.keep)); SUGHELD = held; if (held.size) for (const A of anchors) A.held = held; }   // PTO-193
   for (const A of anchors) { const lad = ladderFor(A); if (lad.rest) groups.set(A.gkey, { key: A.gkey, label: A.label, lad }); }
   SUGS = [...groups.values()].sort((x, y) => x.lad.core.lo - y.lad.core.lo);
 }
@@ -1242,9 +1249,10 @@ function renderSugs() {
     // (seg) with no bar lit, the centre gives it back and a bar swaps it for that step. SUGPICK follows what is found.
     let cur = null, seg = null;
     { const x = SEGS.find(x => x.a <= lad.core.hi && x.b >= lad.core.lo);
-      if (x && (lad.ev || x.p.some(k => k !== lad.keep))) { const key = x.p.join(",");
+      const xp = x ? x.p.filter(k => !SUGHELD.has(k) || k === lad.keep) : [];   // PTO-193: less the days other cards hold
+      if (x && xp.length && (lad.ev || xp.some(k => k !== lad.keep))) { const key = xp.join(",");
         for (let l = 0; l <= lad.L.length && !cur; l++) for (let r = 0; r <= lad.R.length; r++) { const b = breakAt(lad, l, r); if (b.key === key) { cur = b; break; } }
-        if (!cur) seg = { l: 0, r: 0, days: x.p.slice(), key, start: x.a, end: x.b, total: x.b - x.a + 1, keep: lad.keep }; }
+        if (!cur) seg = { l: 0, r: 0, days: xp.slice(), key, start: x.a, end: x.b, total: x.b - x.a + 1, keep: lad.keep }; }
       if (cur) SUGPICK.set(of, cur.key); else SUGPICK.delete(of); }
     el.appendChild(sugCard(G, B, cur ? [cur.l, cur.r] : lad.rest.slice(), !!(cur || seg), seg));
   }
@@ -1399,7 +1407,7 @@ function autoSolve(cands, budget, o) {
 // <<< AUTOPLAN
 const AUTO_K = [["bal", "Balanced", "Any length: the most days off for your PTO"], ["long", "Long weekends", ""], ["week", "Weeks", ""], ["ext", "Extended", ""]];
 const autoBand = k => k === "bal" ? [1, 0] : META.auto.bands[k];
-const persDaySet = () => new Set(PERS.flatMap(p => p.ev.map(([i]) => i)));
+const persDaySet = () => new Set([...PERS.flatMap(p => p.ev.map(([i]) => i)), ...MAJPTO.keys()]);   // PTO-193: the PTO day a promotion placed is built on like a reminder's, not planned around
 // A day stays Auto-plan's while it is PTO and its break is all Auto-plan's. Change a break by hand and it becomes
 // yours: the next run plans around it. A reminder's own PTO day is nobody's, since Auto-plan builds on it and never places it.
 function autoSync() {
