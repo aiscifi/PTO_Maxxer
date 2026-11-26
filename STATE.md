@@ -3,14 +3,14 @@
 The one state file, maintained by Claude at the close of each session. Procedure is in `README.md`;
 style is in `docs/working-agreement.md`. Rows, statuses and the current version are not restated here:
 run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/25/2026 (chat 41: v0.7.43 live).
+Last updated: 11/26/2026 (chat 41: v0.7.44 live).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.7.43**, version id `1795659929-6245`, sha256 `31936483...c1e522f83e` (checked against
-  `list_files` after the publish, chat 41). The next publish label is **v0.7.44**: after `.z` a label is the count of publishes in that version (Lief, chat 38).
+- Live version: **v0.7.44**, version id `1795710676-7650`, sha256 `30b99cf4...714f6bbbf99f62` (checked against
+  `list_files` after the publish, chat 41). The next publish label is **v0.7.45**: after `.z` a label is the count of publishes in that version (Lief, chat 38).
   Labels carry the backlog version being worked (Lief, chat 28).
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
@@ -58,9 +58,15 @@ Lief approved every v0.7.41 item and the eve-dated recommendation. Published **v
 **v0.7.42 reviewed by Lief:** validated, all seven readings approved. **v0.7.43** built his changes: Seasons and Sky events take On
 Planner and Official (reverses chat 37); Observance months stop at On Calendar; PTO-191, list and search dates in the title's font.
 
-**Owed review, v0.7.43.** Reported with it, his decision: New moon and the two quarter moons are each one event with about 12 dates a
-year, so one step to On Planner from a list asks for PTO on every workday among them (10 days in 2027). Offered: leave it, or limit
-a recurring event's request to the day marked. Reading taken on PTO-191: Events lists and search results only.
+**v0.7.43 reviewed by Lief (11/26):** confirmed; a recurring event's click promotes or demotes every instance (decided, as built).
+**v0.7.44** built from that review: PTO-193 (a promoted event's PTO day is a block edge to other cards; clearing a holiday card
+leaves the event's day and card; Auto-plan builds on a promoted event), PTO-192 first step (cycle arrow on every row pill), PTO-191
+(dates take the title's font and color, Employer Holidays too), PTO-180 (Current List reads title, count, pill).
+
+**Owed review, v0.7.44.** His decisions wanted: (1) extend the PTO-193 rule to a reminder's own PTO day (recommended, one rule;
+not built, it changes settled reminder behavior); (2) PTO-192, whether the arrow is enough and whether the last-clicked outline on
+a category row reads as an empty pill; (3) the date color now equals the title's, the reading taken of "not the same". Consequence
+told: a holiday card reaching across a promoted day shows its PTO count without that day.
 
 **Next, in his order:** d. PTO-185 (State and local rule, multi-state tag, state filter) is decided, not built; PTO-157 is saved for
 it. e. Not started: the Spiritual pre-screen proper and the remaining category reviews (PTO-017); the list-length count for his
