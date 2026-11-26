@@ -3,7 +3,7 @@
 The one state file, maintained by Claude at the close of each session. Procedure is in `README.md`;
 style is in `docs/working-agreement.md`. Rows, statuses and the current version are not restated here:
 run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/25/2026 (chat 40 open: v0.7.41 live).
+Last updated: 11/25/2026 (chat 40 closed: v0.7.41 live).
 
 ## The live page
 
@@ -47,26 +47,32 @@ open until 0.9 or until he collects more data: twice in chat 39 the right pane w
 Maxxer card click opened the collapsed right pane over the calendar; neither reproduced headless. If it recurs, ask for the
 Ctrl+Alt+D report taken while it is dead and his window width.
 
-### Chat 40 (open)
+### Chat 41 opens here
 
-- v0.7.36 (PTO-181): the event marked in an Events list is outlined in Day details. PTO-182 (links, summary text) is 2.0.
-- v0.7.37 (PTO-183, PTO-184): a search result opens its category; search follows the Events year pills; the header has Days and
-  Carryover inputs mirrored with PTO Inputs, four boxes a year in fixed places; PTO Maxxer title totals removed. Waits on his review.
-- Kept on his word: a Major event on a day off gets a card and no PTO request (PTO-139).
-- v0.7.37 approved in full by Lief. PTO-188 (0.8): revisit the header's Available figure. PTO-187 is now 0.8: one site-wide year filter.
-- Audit of the PTO Requests card controls: approved by Lief; difference 1 (card centre versus x) left as is.
-- v0.7.38: a US holiday stepped to On Planner in Events requests PTO on its day (PTO-139); Other and interfaith renamed and its
-  thirteen events placed (PTO-017, curation rows 356-364). Waits on his review.
-- v0.7.39 and v0.7.40 approved by Lief. v0.7.41: the chip reads Maxxer / Cal, one size, against the icons (PTO-186); 35 more
-  Spiritual observances (Jewish from hebcal, Hindu / Buddhist / Jain from USC, pagan from his list) and the differing dates
-  corrected to USC, curation rows 365-405 (PTO-017). Waits on his review.
-- **PTO-190, the next build, best in a fresh chat:** Official as a state any event can take (an employer's paid day off). The
-  proposal and its open points are in `decisions/PTO-190.md`; he has not answered them. Unticking a holiday in Inputs: no change.
-- **Reported, his decision:** eight Jewish holidays are dated on the eve, the rest on the day (list in `decisions/PTO-017.md`).
-- A Sonnet agent given search-only rules returned nothing (titles without dates); the main session's fetches worked. Agents need
-  the page fetches, which need his approval in the main session first.
-- Not started: the Spiritual pre-screen proper (PTO-017) and the list-length count for his sub-subcategory review.
-- PTO-185 (State and local rule, multi-state tag, state filter) is decided, not built; PTO-157 stays held and is saved for it.
+a. **PTO-190 is the first build, on his approval:** Official as a state any event can take. His four decisions are the last entry
+   of `decisions/PTO-190.md`: first day only for multi-day events; an Official event appears in Employer Holidays on the Inputs tab
+   (and demoting an Official US holiday removes it from there, while it stays in US Holidays in Events); no pill may set Official;
+   sports and the no-card categories may reach it. Every event and US holiday would step Off, On Calendar, On Planner, Official.
+   Unticking a holiday in Inputs changes nothing else. He said: record, do not implement.
+b. **Owed review:** v0.7.41 (chip reads Maxxer / Cal, one size, against the icons; 35 Spiritual observances; dates corrected to
+   USC, curation rows 365-405). Not yet confirmed by him.
+c. **Reported, his decision:** eight Jewish holidays are dated on the eve (Passover, Rosh Hashanah, Shavuot, Shemini Atzeret,
+   Sukkot, Tisha B'Av, Tu Bishvat, Yom Yerushalayim), the rest on the day. Recommended: the daytime date, as hebcal gives it.
+d. **Decided, not built:** PTO-185 (State and local rule, multi-state tag, state filter), with PTO-157 held and saved for it.
+e. **Not started:** the Spiritual pre-screen proper and the remaining category reviews (PTO-017); the list-length count for his
+   review of whether long lists need sub-subcategories.
+f. On hold: PTO-173, PTO-157. PTO-145 open until 0.9 or more data. 0.8: PTO-187 (one site-wide year filter), PTO-188 (the header's
+   Available figure). 2.0: PTO-182 (links and summary text in Day details).
+
+What chat 40 published, all approved except v0.7.41: v0.7.36 (PTO-181, the marked event outlined in Day details); v0.7.37
+(PTO-183 search opens the event's category and follows the year pills; PTO-184 header Days and Carryover inputs, four boxes a year
+in fixed places, PTO Maxxer totals removed); v0.7.38 (PTO-139, a US holiday's On Planner step requests PTO; Other and interfaith
+renamed and placed); v0.7.39 (PTO-186 one-line rows, date then name, no month headings; PTO-189 what is on the calendar listed
+first); v0.7.40 and v0.7.41 (PTO-017 Spiritual additions, 61 events in all, from the USC holy days calendars, hebcal and his
+pagan list). Kept on his word: a Major event on a day off gets a card and no PTO request; card centre versus card x stay different.
+
+Working note: a Sonnet agent held to search results returned nothing (titles without dates). Page fetches from the main session
+worked once he authorized them in the chat; a fetch of a URL that came from another fetch needs his approval.
 
 ### Chat 40 opened here
 
