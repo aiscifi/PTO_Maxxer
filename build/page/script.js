@@ -716,14 +716,23 @@ function majDemote() { const lost = new Set(); for (const i of [...MAJHELD]) if 
 function majSync() { let n = 0; for (const [i, id] of [...MAJPTO]) { if (majLive(id) && (PTO.has(i) || MAJHELD.has(i))) continue; MAJPTO.delete(i); MAJHELD.delete(i); if (PTO.has(i)) { PTO.delete(i); n++; } } return n; }
 // All puts what is Off on the calendar and leaves a Major event Major; None takes everything off.
 const allOf = evs => ({ on: evs.length > 0 && evs.every(e => e.tier < T_OFF), run: on => { for (const e of evs) if (on ? e.tier >= T_OFF : e.tier < T_OFF) setEv(e, on ? T_ON : T_OFF); } });
-function evList(el, level, key, rows, empty) {
+// PTO-186, PTO-189 (Lief, chat 40): one line a row, date then name, no dot, no category, no month headings; and what is on the
+// calendar comes first, above a thin rule. TOPSET holds that first group as it stood when the list was opened, so a row does not
+// jump when its state changes (ux-invariants 4); it is rebuilt the next time the list opens. Current List ("sel") is all on.
+const TOPSET = new Map();
+function topFirst(key, rows) { if (key === "sel") return [rows, 0];
+  if (!TOPSET.has(key)) TOPSET.set(key, new Set(rows.filter(r => (visible(r[1]) ? r[1].tier ?? 3 : T_OFF) < T_OFF).map(r => keyOf(r[1]))));
+  const top = TOPSET.get(key), a = rows.filter(r => top.has(keyOf(r[1]))), b = rows.filter(r => !top.has(keyOf(r[1])));
+  return [a.concat(b), a.length && b.length ? a.length : 0]; }
+function evList(el, level, key, rows0, empty) {
   const box = document.createElement("div"); box.className = `sel-list in-tree l${level}`; box.dataset.key = key;
-  const lim = PGL.get(key) || SEL_PAGE; let html = "", lastM = null;
+  const lim = PGL.get(key) || SEL_PAGE, [rows, cut] = topFirst(key, rows0); let html = "", x = 0;
+  if (rows.some(r => yearOf(r[0] + OFF) !== YEAR)) box.classList.add("yr");
   for (const [i, e] of rows.slice(0, lim)) {
-    const d = dateOf(i), mk = d.getFullYear() * 12 + d.getMonth(), t = visible(e) ? e.tier ?? 3 : T_OFF;
-    if (mk !== lastM) { html += `<h4>${MNAMES[d.getMonth()]} ${d.getFullYear()}</h4>`; lastM = mk; }
+    const t = visible(e) ? e.tier ?? 3 : T_OFF, cat = e.top === "bank" ? US_HOL : e.path.split("/").slice(1).join(" \u203a ");
+    if (cut && x++ === cut) html += `<hr class="cut">`;
     const cur = selDay === i && CUR === keyOf(e);
-    html += `<button type="button" data-i="${i}" data-k="${keyOf(e)}" class="t${t}${cur ? " cur" : ""}" title="${ST_WORD(t)}. ${cur ? "Click to change" : "Click to show this day; click again to change"}"><span class="sw" style="--c:var(${TOPC[e.top]})"></span><span class="tx"><span class="tl"><span class="en">${esc(e.n)}</span>${chipTag(e)}</span><span class="ri">${iconFor(e) ? svgIcon(iconFor(e)) : ""}${solTag(e)}</span></span><span class="l2"><span class="dt">${short(i)}</span><span class="leaf">${esc(e.top === "bank" ? US_HOL : e.path.split("/").slice(1).join(" › "))}</span>${cur ? `<span class="chg">${ST_WORD(t)} ↻</span>` : ""}</span></button>`;
+    html += `<button type="button" data-i="${i}" data-k="${keyOf(e)}" class="t${t}${cur ? " cur" : ""}" title="${esc(e.n)}. ${ST_WORD(t)}${cat ? ". " + esc(cat) : ""}. ${cur ? "Click to change" : "Click to show this day; click again to change"}"><span class="dt">${short(i)}</span><span class="en">${esc(e.n)}</span>${chipTag(e)}${cur ? `<span class="chg">${ST_WORD(t)} \u21bb</span>` : ""}<span class="ri">${iconFor(e) ? svgIcon(iconFor(e)) : ""}${solTag(e)}</span></button>`;
   }
   if (!rows.length) html = `<p class="note">${empty || "Nothing in the years selected."}</p>`;
   if (rows.length > lim) html += `<button type="button" class="more-btn">Show ${Math.min(SEL_PAGE, rows.length - lim)} more of ${(rows.length - lim).toLocaleString()}</button>`;
@@ -752,6 +761,7 @@ function fixTops() { let top = getComputedStyle($("ltabs")).position === "sticky
   for (const lv of [0, 1, 2]) { const n = document.querySelector(`#tree .node.open.l${lv}`); if (!n) continue; n.style.top = top + "px"; top += n.offsetHeight; } }
 addEventListener("resize", fixTops); $("p-cats").addEventListener("toggle", fixTops);
 function renderTree() {
+  for (const k of [...TOPSET.keys()]) if (!OPEN.has(k)) TOPSET.delete(k);   // a closed list regroups when it opens again
   const el = $("tree"), fx = $("tree-top"); el.innerHTML = ""; fx.innerHTML = "";
   // An open row and everything under it sit in one .sec box: the row sticks only while that box is on screen.
   const add = (par, key, row) => { if (!OPEN.has(key)) { par.appendChild(row); return null; } const sec = document.createElement("div"); sec.className = "sec"; row.classList.add("open"); sec.appendChild(row); par.appendChild(sec); return sec; };
@@ -1748,7 +1758,7 @@ function openTo(i, e) {
     if (LEAVES_OF(t).length > 1) { const s = Object.keys(node.subs).find(s => node.subs[s].includes(p)); if (s) OPEN.add(t + "/" + s); OPEN.add(p); }
     leaf = LEAVES_OF(t).length > 1 ? p : t; test = x => x instanceof Ent && x.ps.includes(p); }
   PGL.clear(); KEEP.clear();
-  const at = rowsOf(test).findIndex(r => r[0] === i && r[1] === e); if (at >= SEL_PAGE) PGL.set(leaf, (Math.floor(at / SEL_PAGE) + 1) * SEL_PAGE);
+  TOPSET.delete(leaf); const at = topFirst(leaf, rowsOf(test))[0].findIndex(r => r[0] === i && r[1] === e); if (at >= SEL_PAGE) PGL.set(leaf, (Math.floor(at / SEL_PAGE) + 1) * SEL_PAGE);
   CUR = k; CURD = i; LASTROW = leaf;
 }
 $("results").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; selDay = +b.dataset.i; $("results").hidden = true;
