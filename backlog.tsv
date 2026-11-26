@@ -32,6 +32,7 @@ PTO-184	UX	0.7		Open	backlog	Header: Days and Carryover as inputs mirrored with 
 PTO-185	Calendar	0.7		Open	backlog	State and local: the membership rule, a multi-state tag above two states, and a filter by state (multi-select)	Medium	Medium		Lief, chat 40; built with PTO-157, which stays held for it
 PTO-186	UX	0.7		Open	backlog	Events lists: the month heading reads like an Off row in a short list	Low	Low		Lief, chat 40; options A, B, C proposed, mockup offered, no decision yet
 PTO-189	UX	0.7		Open	backlog	Events lists: what is on the calendar is listed first, above a thin rule, then the rest in date order	Medium	Low		Lief, chat 40
+PTO-190	Planner	0.7		Open	backlog	Official as a state any event can take: an employer's paid day off that is not a US holiday	High	High		Lief, chat 40; proposal given, not built
 PTO-113	UX	0.8	1	Open	backlog	Scenario tabs polish: keep Copy to and Reset? Button format and position; rename affordance	Medium	Low-Med		Lief, v0.3.m review. Three open questions.
 PTO-144	UX	0.8	2	In progress	backlog	Header display and PTO Requests need 2027 / 2028 values	Medium	Medium		Lief, chat 29. UX to be determined
 PTO-084	UX	0.8	3	Open	backlog	Revisit the calendar toolbar as a whole	Medium	Medium	NEW36	Added by Lief, chat 15: "It is good enough, but create a 0.8 action to revisit the toolbar UX." Filed at 0.8 because that is where the header work already sits (PTO-020, time-period selector) and w...

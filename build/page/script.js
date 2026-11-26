@@ -719,6 +719,7 @@ const allOf = evs => ({ on: evs.length > 0 && evs.every(e => e.tier < T_OFF), ru
 // PTO-186, PTO-189 (Lief, chat 40): one line a row, date then name, no dot, no category, no month headings; and what is on the
 // calendar comes first, above a thin rule. TOPSET holds that first group as it stood when the list was opened, so a row does not
 // jump when its state changes (ux-invariants 4); it is rebuilt the next time the list opens. Current List ("sel") is all on.
+const CHIP_WORD = { [T_MAJOR]: "Maxxer", [T_ON]: "Cal" };   // Lief, chat 40: short words in the chip, which keeps one size
 const TOPSET = new Map();
 function topFirst(key, rows) { if (key === "sel") return [rows, 0];
   if (!TOPSET.has(key)) TOPSET.set(key, new Set(rows.filter(r => (visible(r[1]) ? r[1].tier ?? 3 : T_OFF) < T_OFF).map(r => keyOf(r[1]))));
@@ -732,7 +733,7 @@ function evList(el, level, key, rows0, empty) {
     const t = visible(e) ? e.tier ?? 3 : T_OFF, cat = e.top === "bank" ? US_HOL : e.path.split("/").slice(1).join(" \u203a ");
     if (cut && x++ === cut) html += `<hr class="cut">`;
     const cur = selDay === i && CUR === keyOf(e);
-    html += `<button type="button" data-i="${i}" data-k="${keyOf(e)}" class="t${t}${cur ? " cur" : ""}" title="${esc(e.n)}. ${ST_WORD(t)}${cat ? ". " + esc(cat) : ""}. ${cur ? "Click to change" : "Click to show this day; click again to change"}"><span class="dt">${short(i)}</span><span class="en">${esc(e.n)}</span>${chipTag(e)}${cur ? `<span class="chg">${ST_WORD(t)} \u21bb</span>` : ""}<span class="ri">${iconFor(e) ? svgIcon(iconFor(e)) : ""}${solTag(e)}</span></button>`;
+    html += `<button type="button" data-i="${i}" data-k="${keyOf(e)}" class="t${t}${cur ? " cur" : ""}" title="${esc(e.n)}. ${ST_WORD(t)}${cat ? ". " + esc(cat) : ""}. ${cur ? "Click to change" : "Click to show this day; click again to change"}"><span class="dt">${short(i)}</span><span class="en">${esc(e.n)}</span>${chipTag(e)}${cur ? `<span class="chg">${CHIP_WORD[t] || ST_WORD(t)} \u21bb</span>` : ""}<span class="ri">${iconFor(e) ? svgIcon(iconFor(e)) : ""}${solTag(e)}</span></button>`;
   }
   if (!rows.length) html = `<p class="note">${empty || "Nothing in the years selected."}</p>`;
   if (rows.length > lim) html += `<button type="button" class="more-btn">Show ${Math.min(SEL_PAGE, rows.length - lim)} more of ${(rows.length - lim).toLocaleString()}</button>`;
