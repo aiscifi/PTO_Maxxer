@@ -37,5 +37,5 @@ tier_name_2	Major
 tier_name_3	On calendar
 tier_name_4	Off
 count_buckets	100,500,1000,2500
-no_major_tops	months,sky
+no_major_tops	months
 major_max	100

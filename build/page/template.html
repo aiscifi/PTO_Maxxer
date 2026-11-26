@@ -376,7 +376,7 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .sel-list.in-tree hr.cut { border: 0; border-top: 1px solid var(--line); margin: 5px 4px; width: auto; align-self: stretch; }
 .sel-list.in-tree h4 { position: static; z-index: auto; margin: 6px 0 2px; }   /* z-index auto: as a flex item the heading painted over the third pinned row (found at PTO-183) */ .sel-list.in-tree .note { margin: 2px 0; }
 .sel-list .t4 .en, .sel-list .t4 .dt { color: var(--muted); } .sel-list .t4 .sw { background: none; border: 1.500px solid var(--muted); } .sel-list .t4 .i { opacity: .45; }   /* Off: faint */
-.sel-list .dt { font-family: var(--f-data); font-size: 12px; color: var(--muted); }
+.sel-list .dt { color: var(--muted); }   /* the date in the font of the title (PTO-191, Lief, chat 41) */
 .sel-list .sw { width: 9px; height: 9px; border-radius: 50%; }
 .sel-list .l2 { grid-column: 2; display: flex; gap: 8px; align-items: baseline; min-width: 0; }   /* line 2: date, then category (Lief, chat 34) */
 .sel-list .leaf { font-size: 11px; color: var(--muted); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -456,7 +456,7 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .results button { display: grid; grid-template-columns: 52px 10px 1fr; gap: 8px; align-items: center; width: 100%; text-align: left; padding: 6px 10px; border: none; background: none; cursor: pointer; font-size: 13px; }
 .results button:hover, .results button:focus-visible { background: var(--bg); }
 .results.yr button { grid-template-columns: 92px 10px 1fr; }   /* PTO-183: room for the year */
-.results .dt { font-family: var(--f-data); font-size: 12px; color: var(--muted); }
+.results .dt { color: var(--muted); }   /* PTO-191 */
 .results .empty { padding: 10px; color: var(--muted); font-size: 13px; }
 
 .year { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 14px; }
