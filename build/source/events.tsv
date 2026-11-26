@@ -5066,3 +5066,29 @@ E05061	sport||X Games Aspen (projected; date TBD)	X Games Aspen (projected; date
 E05062	sport||X Games summer (projected; date TBD)	X Games summer (projected; date TBD)	sport/More Sports ...	sport	general	4	sports		yes
 E05063	sport||African Games begin (Cairo)	African Games begin (Cairo)	sport/Multi-sport games	sport	general	4	sports		yes
 E05064	sport||African Games end (Cairo)	African Games end (Cairo)	sport/Multi-sport games	sport	general	4	sports		yes
+E05065	relig||Arba'een	Arba'een	relig/Islamic	religious	general	4	added		yes
+E05066	relig||Ascension of 'Abdu'l-Bahá	Ascension of 'Abdu'l-Bahá	relig/Bahá'í	religious	general	4	added		yes
+E05067	relig||Ayyám-i-Há begins	Ayyám-i-Há begins	relig/Bahá'í	religious	general	4	added		yes
+E05068	relig||Bandi Chhor Divas	Bandi Chhor Divas	relig/Hindu & Sikh	religious	general	4	added		yes
+E05069	relig||Birth of Bahá'u'lláh	Birth of Bahá'u'lláh	relig/Bahá'í	religious	general	4	added		yes
+E05070	relig||Birth of Imam Ali	Birth of Imam Ali	relig/Islamic	religious	general	4	added		yes
+E05071	relig||Birth of the Báb	Birth of the Báb	relig/Bahá'í	religious	general	4	added		yes
+E05072	relig||Day of the Covenant	Day of the Covenant	relig/Bahá'í	religious	general	4	added		yes
+E05073	relig||Eid al-Ghadir	Eid al-Ghadir	relig/Islamic	religious	general	4	added		yes
+E05074	relig||Guru Gobind Singh Gurpurab	Guru Gobind Singh Gurpurab	relig/Hindu & Sikh	religious	general	4	added		yes
+E05075	relig||Guru Nanak Gurpurab	Guru Nanak Gurpurab	relig/Hindu & Sikh	religious	general	4	added		yes
+E05076	relig||Guru Tegh Bahadur Martyrdom Day	Guru Tegh Bahadur Martyrdom Day	relig/Hindu & Sikh	religious	general	4	added		yes
+E05077	relig||Hola Mohalla	Hola Mohalla	relig/Hindu & Sikh	religious	general	4	added		yes
+E05078	relig||Installation of the Guru Granth Sahib	Installation of the Guru Granth Sahib	relig/Hindu & Sikh	religious	general	4	added		yes
+E05079	relig||Isra and Mi'raj (Laylat al-Mi'raj)	Isra and Mi'raj (Laylat al-Mi'raj)	relig/Islamic	religious	general	4	added		yes
+E05080	relig||Khordad Sal	Khordad Sal	relig/Other & interfaith	religious	general	4	added		yes
+E05081	relig||Laylat al-Qadr (Night of Power)	Laylat al-Qadr (Night of Power)	relig/Islamic	religious	general	4	added		yes
+E05082	relig||Maghi	Maghi	relig/Hindu & Sikh	religious	general	4	added		yes
+E05083	relig||Martyrdom of Guru Arjan	Martyrdom of Guru Arjan	relig/Hindu & Sikh	religious	general	4	added		yes
+E05084	relig||Martyrdom of Imam Ali	Martyrdom of Imam Ali	relig/Islamic	religious	general	4	added		yes
+E05085	relig||Mid-Sha'ban (Laylat al-Bara'ah)	Mid-Sha'ban (Laylat al-Bara'ah)	relig/Islamic	religious	general	4	added		yes
+E05086	relig||Naw-Rúz (Bahá'í New Year)	Naw-Rúz (Bahá'í New Year)	relig/Bahá'í	religious	general	4	added		yes
+E05087	relig||Nineteen-Day Fast begins	Nineteen-Day Fast begins	relig/Bahá'í	religious	general	4	added		yes
+E05088	relig||Ninth Day of Ridván	Ninth Day of Ridván	relig/Bahá'í	religious	general	4	added		yes
+E05089	relig||Vaisakhi	Vaisakhi	relig/Hindu & Sikh	religious	general	4	added		yes
+E05090	relig||Zartosht No-Diso	Zartosht No-Diso	relig/Other & interfaith	religious	general	4	added		yes
