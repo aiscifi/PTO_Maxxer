@@ -320,3 +320,9 @@ holiday's day. `stepKey` adds the PTO day on a holiday's step from Off to On Pla
 the string id; `majDemote` leaves a holiday On Planner. Data: `relig/Other & interfaith`, curation rows 356-364. Page checks
 (`t38.py`): MLK Official, Off, On Planner adds 01/18 and the card reads MLK Break 2 PTO days, Official takes it back; un-click and
 Reset leave it On Planner; unticking a holiday in Inputs adds no PTO; 570 day-off events promoted, none got PTO; no page errors.
+
+**v0.7.39 (chat 40, PTO-186, PTO-189).** `evList` writes one-line rows (`.dt`, `.en`, tags, `.chg`, `.ri`) and no `h4`; `.sel-list.in-tree.yr`
+widens the date when a 2028 row is present. `topFirst(key, rows)` orders a list by `TOPSET` (the keys on the calendar when the list
+opened) and returns where the `hr.cut` goes; `renderTree` drops `TOPSET` entries of closed rows; `openTo` uses the same order for
+its page. Page checks (`t39.py`): Jewish lists 4 on, rule, 10 off; every row 25px; no h4; a stepped row stays put and moves up on
+reopen; search opens and marks Tu Bishvat; Current List has no rule; no page errors; light and dark.
