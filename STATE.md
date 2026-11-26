@@ -3,14 +3,14 @@
 The one state file, maintained by Claude at the close of each session. Procedure is in `README.md`;
 style is in `docs/working-agreement.md`. Rows, statuses and the current version are not restated here:
 run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/25/2026 (chat 40 open: v0.7.38 live).
+Last updated: 11/25/2026 (chat 40 open: v0.7.40 live).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.7.38**, version id `1795626270-dd91`, sha256 `3e82517b...c51163da` (checked against
-  `list_files` after the publish, chat 40). The next publish label is **v0.7.39**: after `.z` a label is the count of publishes in that version (Lief, chat 38).
+- Live version: **v0.7.40**, version id `1795651957-86fc`, sha256 `c12b4d10...9185e78d` (checked against
+  `list_files` after the publish, chat 40). The next publish label is **v0.7.41**: after `.z` a label is the count of publishes in that version (Lief, chat 38).
   Labels carry the backlog version being worked (Lief, chat 28).
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
@@ -57,10 +57,15 @@ Ctrl+Alt+D report taken while it is dead and his window width.
 - Audit of the PTO Requests card controls: approved by Lief; difference 1 (card centre versus x) left as is.
 - v0.7.38: a US holiday stepped to On Planner in Events requests PTO on its day (PTO-139); Other and interfaith renamed and its
   thirteen events placed (PTO-017, curation rows 356-364). Waits on his review.
-- **Waiting on Lief:** (1) PTO-186: `mockups/pto-186-month-headings-*.png` (A, B, C) and `mockups/pto-186-single-line-*.png`
-  (one line a row: date then name, or name then date). (2) Spiritual counts (Christian 70, others 5 to 15): trim Christian or add
-  lesser-known days elsewhere; recommended adding, by a small agent from search results. (3) His idea of listing what is On
-  Calendar first in a subcategory, under a thin rule: recommended, regrouping only when the list is opened; mockup offered.
+- v0.7.38 approved by Lief. v0.7.39 (PTO-186, PTO-189): Events rows on one line, date then name, no month headings; what is on
+  the calendar listed first above a thin rule (fixed when the list opens). v0.7.40 (PTO-017): 26 Baha'i, Islamic, Sikh and
+  Zoroastrian observances from the USC holy days calendars. Both wait on his review.
+- **Spiritual additions are half done.** Not added: Hindu, Buddhist, Pagan and folk, Jain (the four USC pages
+  `orsl.usc.edu/life/{hindu,buddhist,pagan-wicca,jain}-holy-days-calendar/` needed a fetch approval nobody answered) and the Jewish
+  minor days (source hebcal.com; a Hebrew-calendar library would also do). The Sonnet agent failed: no dates in search titles.
+- **Existing Spiritual dates that differ from USC, not changed, his decision:** listed in the last entry of `decisions/PTO-017.md`.
+- **Waiting on Lief, comment given, no decision:** unticking a holiday in Employer Holidays (should it request PTO; Essential
+  drops 8 weekday holidays over the two years), and where a holiday goes when its PTO is given back.
 - Not started: the Spiritual pre-screen proper (PTO-017) and the list-length count for his sub-subcategory review.
 - PTO-185 (State and local rule, multi-state tag, state filter) is decided, not built; PTO-157 stays held and is saved for it.
 
