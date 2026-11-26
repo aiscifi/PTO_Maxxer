@@ -411,3 +411,19 @@ n	action	event	name	to	value	decided	note
 403	merge	E04178	Muharram	E04153		Lief, chat 40	PTO-017: the same day as Islamic New Year
 404	undate	E04153	Islamic New Year	2027-06-05		Lief, chat 40	PTO-017: the merged Muharram row carried the old date
 405	undate	E04153	Islamic New Year	2028-05-24		Lief, chat 40	PTO-017: as row 404
+406	date	E04241	Tu Bishvat	2027-01-23		Lief, chat 41	PTO-017: was dated on the eve; the daytime date, as hebcal gives it (Lief: approved, chat 41)
+407	date	E04241	Tu Bishvat	2028-02-12		Lief, chat 41	PTO-017: was dated on the eve; the daytime date, as hebcal gives it (Lief: approved, chat 41)
+408	date	E04198	Passover	2027-04-22		Lief, chat 41	PTO-017: was dated on the eve; the daytime date, as hebcal gives it (Lief: approved, chat 41)
+409	date	E04198	Passover	2028-04-11		Lief, chat 41	PTO-017: was dated on the eve; the daytime date, as hebcal gives it (Lief: approved, chat 41)
+410	date	E04253	Yom Yerushalayim	2027-06-04		Lief, chat 41	PTO-017: was dated on the eve; the daytime date, as hebcal gives it (Lief: approved, chat 41)
+411	date	E04253	Yom Yerushalayim	2028-05-24		Lief, chat 41	PTO-017: was dated on the eve; the daytime date, as hebcal gives it (Lief: approved, chat 41)
+412	date	E04216	Shavuot	2027-06-11		Lief, chat 41	PTO-017: was dated on the eve; the daytime date, as hebcal gives it (Lief: approved, chat 41)
+413	date	E04216	Shavuot	2028-05-31		Lief, chat 41	PTO-017: was dated on the eve; the daytime date, as hebcal gives it (Lief: approved, chat 41)
+414	date	E04236	Tisha B'Av	2027-08-12		Lief, chat 41	PTO-017: was dated on the eve; the daytime date, as hebcal gives it (Lief: approved, chat 41)
+415	date	E04236	Tisha B'Av	2028-08-01		Lief, chat 41	PTO-017: was dated on the eve; the daytime date, as hebcal gives it (Lief: approved, chat 41)
+416	date	E04210	Rosh Hashanah	2027-10-02		Lief, chat 41	PTO-017: was dated on the eve; the daytime date, as hebcal gives it (Lief: approved, chat 41)
+417	date	E04210	Rosh Hashanah	2028-09-21		Lief, chat 41	PTO-017: was dated on the eve; the daytime date, as hebcal gives it (Lief: approved, chat 41)
+418	date	E04232	Sukkot	2027-10-16		Lief, chat 41	PTO-017: was dated on the eve; the daytime date, as hebcal gives it (Lief: approved, chat 41)
+419	date	E04232	Sukkot	2028-10-05		Lief, chat 41	PTO-017: was dated on the eve; the daytime date, as hebcal gives it (Lief: approved, chat 41)
+420	date	E04217	Shemini Atzeret	2027-10-23		Lief, chat 41	PTO-017: was dated on the eve; the daytime date, as hebcal gives it (Lief: approved, chat 41)
+421	date	E04217	Shemini Atzeret	2028-10-12		Lief, chat 41	PTO-017: was dated on the eve; the daytime date, as hebcal gives it (Lief: approved, chat 41)

@@ -326,3 +326,15 @@ widens the date when a 2028 row is present. `topFirst(key, rows)` orders a list 
 opened) and returns where the `hr.cut` goes; `renderTree` drops `TOPSET` entries of closed rows; `openTo` uses the same order for
 its page. Page checks (`t39.py`): Jewish lists 4 on, rule, 10 off; every row 25px; no h4; a stepped row stays put and moves up on
 reopen; search opens and marks Tu Bishvat; Current List has no rule; no page errors; light and dark.
+
+**v0.7.42 (chat 41, PTO-190, PTO-017).** `T_OFFICIAL` 1 may sit in `EVS`. `OFFEV` (day -> event) is rebuilt by `offBuild()` at the top of
+`treeDone` and, quietly, in `applyScenario`; `firstDays(id)` gives the first day of each run of an event's dates; `dayOff` reads `OFFEV`
+and `holAt(i)` is the holiday or Official event of a day (cell class `legal`, the Holiday tag). `OFFKEPT` holds hand-placed PTO displaced
+by an Official day. `stepEv` steps Off, On Calendar, On Planner, Official, Off. `US_CAL` (saved as `cal.uc`) holds federal holidays at On
+Calendar; `bankState` returns 3 for them and `stepKey` steps a holiday Off, On Calendar, On Planner, Official. `renderSchedule` lists the
+`OFFEV` days in `#legal` as `label.offev` with a ticked box `#bk-e<id>-<day>`; `computeSugs` anchors a card on each. The list chip `.chg` is
+84px (was 74: "Official" was cut). Data: curation rows 406-421 re-date eight Jewish holidays from the eve to the day. Page checks
+(`t190.js`, `t190b.js` in the session): Passover Off, Cal, Maxxer (04/22 PTO), Official (day off, PTO back, card and Employer Holidays row
+in both years), Off; hand PTO returns; untick gives On Planner, no PTO; a month event goes Cal to Official; MLK 1, 4, 3, 2 (PTO), 1; All
+sets nothing Official, None clears it; a plan restores both; no page errors; light and dark.
+
