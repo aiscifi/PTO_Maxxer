@@ -3,14 +3,14 @@
 The one state file, maintained by Claude at the close of each session. Procedure is in `README.md`;
 style is in `docs/working-agreement.md`. Rows, statuses and the current version are not restated here:
 run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/25/2026 (chat 41: v0.7.42 live).
+Last updated: 11/25/2026 (chat 41: v0.7.43 live).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.7.42**, version id `1795658006-479d`, sha256 `55ab372e...083a2b8455` (checked against
-  `list_files` after the publish, chat 41). The next publish label is **v0.7.43**: after `.z` a label is the count of publishes in that version (Lief, chat 38).
+- Live version: **v0.7.43**, version id `1795659929-6245`, sha256 `31936483...c1e522f83e` (checked against
+  `list_files` after the publish, chat 41). The next publish label is **v0.7.44**: after `.z` a label is the count of publishes in that version (Lief, chat 38).
   Labels carry the backlog version being worked (Lief, chat 28).
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
@@ -55,12 +55,12 @@ Lief approved every v0.7.41 item and the eve-dated recommendation. Published **v
   card, names a break and is listed in Employer Holidays. `docs/tiers.md` has the rule; `docs/page-notes.md` the names.
 - **PTO-017:** eight Jewish holidays moved from the eve to the day (curation rows 406-421), checked against the day-dated rows.
 
-**Owed review, v0.7.42.** The readings taken, listed in `decisions/PTO-190.md` (last entry): multi-day means consecutive dates, so a
-recurring event is Official on each occurrence; Official holds in both years whatever the pills show; unticking an Official event in
-Employer Holidays steps it to On Planner with no PTO; None takes Official off, All and Default never set it; hand-placed PTO on the
-day returns when the event leaves Official; later days of a multi-day event read Official but are workdays; the list chip is 84px
-(was 74) so "Official" is not cut. Consequence to tell him: a full click-through now passes Official, which briefly makes the day
-a day off.
+**v0.7.42 reviewed by Lief:** validated, all seven readings approved. **v0.7.43** built his changes: Seasons and Sky events take On
+Planner and Official (reverses chat 37); Observance months stop at On Calendar; PTO-191, list and search dates in the title's font.
+
+**Owed review, v0.7.43.** Reported with it, his decision: New moon and the two quarter moons are each one event with about 12 dates a
+year, so one step to On Planner from a list asks for PTO on every workday among them (10 days in 2027). Offered: leave it, or limit
+a recurring event's request to the day marked. Reading taken on PTO-191: Events lists and search results only.
 
 **Next, in his order:** d. PTO-185 (State and local rule, multi-state tag, state filter) is decided, not built; PTO-157 is saved for
 it. e. Not started: the Spiritual pre-screen proper and the remaining category reviews (PTO-017); the list-length count for his
