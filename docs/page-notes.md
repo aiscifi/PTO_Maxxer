@@ -338,3 +338,10 @@ Calendar; `bankState` returns 3 for them and `stepKey` steps a holiday Off, On C
 in both years), Off; hand PTO returns; untick gives On Planner, no PTO; a month event goes Cal to Official; MLK 1, 4, 3, 2 (PTO), 1; All
 sets nothing Official, None clears it; a plan restores both; no page errors; light and dark.
 
+**v0.7.43 (chat 41, PTO-190, PTO-191).** `no_major_tops` in `settings.tsv` is `months` only: a Seasons and Sky event steps through On
+Planner and Official like any other; an Observance month steps Off, On Calendar, Off, and the plan loader drops a saved 1 or 2 for one.
+`.sel-list .dt` and `.results .dt` inherit the row's font (13px, was 12px `--f-data`). Page checks (`t2.js`, `t3.js`): a meteor shower
+steps 4, 3, 2, 1, 4; a month 4, 3, 4; date and title both Public Sans 13px, rows 25px, dates fit with 2028 on; a click-through past
+Official on a day inside a taken card returns PTO, card, break name and balance as they were (two unused `pick` entries remain);
+New moon to On Planner from the list asks for 10 PTO days in 2027; no page errors.
+

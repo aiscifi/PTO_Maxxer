@@ -728,8 +728,8 @@ function offBuild(quiet) { const was = new Set(OFFEV.keys()); OFFEV.clear();
   prune();
   for (const i of [...OFFKEPT]) if (!OFFEV.has(i)) { OFFKEPT.delete(i); if (isWork(i)) PTO.add(i); }
   renderSchedule(); }
-// The steps (PTO-190): Off, On Calendar, On Planner, Official, Off; a list with no On Planner goes from On Calendar to Official.
-function stepEv(e, days) { const t = e.tier, major = !NO_MAJOR.has(topOf(e.home)), v = t >= T_OFF ? T_ON : t === T_ON ? (major ? T_MAJOR : T_OFFICIAL) : t === T_MAJOR ? T_OFFICIAL : T_OFF;
+// The steps (PTO-190): Off, On Calendar, On Planner, Official, Off. Observance months stop at On Calendar: no card, no Official (Lief, chat 41).
+function stepEv(e, days) { const t = e.tier, major = !NO_MAJOR.has(topOf(e.home)), v = t >= T_OFF ? T_ON : t === T_ON ? (major ? T_MAJOR : T_OFF) : t === T_MAJOR ? T_OFFICIAL : T_OFF;
   setEv(e, v);
   if (v === T_MAJOR) for (const i of DAYS_OF.get(e.id) || []) if (days(i) && inRange(i) && !isPast(i) && isWork(i) && !PTO.has(i) && !PRE.has(i)) { PTO.add(i); MAJPTO.set(i, e.id); }
   return v; }
@@ -2041,7 +2041,7 @@ function applyScenario(d) {
   LEAF.clear(); EVS.clear(); const okT = v => v === T_MAJOR || v === T_ON || v === T_OFF, cal = obj(d.cal);
   for (const p of arr(d.major)) if (typeof p === "string" && ALL_LEAVES.has(p)) LEAF.set(p, T_MAJOR);   // plans saved before chat 37
   for (const r of arr(cal.leaf)) if (Array.isArray(r) && ALL_LEAVES.has(r[0]) && okT(r[1])) LEAF.set(r[0], r[1]);
-  for (const r of arr(cal.ev)) if (Array.isArray(r) && BY_ID.has(r[0]) && (okT(r[1]) || r[1] === T_OFFICIAL)) EVS.set(r[0], r[1]);
+  for (const r of arr(cal.ev)) if (Array.isArray(r) && BY_ID.has(r[0]) && (okT(r[1]) || r[1] === T_OFFICIAL) && (r[1] > T_MAJOR || !NO_MAJOR.has(topOf(BY_ID.get(r[0]).home)))) EVS.set(r[0], r[1]);
   US_HID.clear(); for (const k of arr(cal.uh)) if (k === "in" || BANK_BY_ID[k]) US_HID.add(k);
   US_CAL.clear(); for (const k of arr(cal.uc)) if (BANK_BY_ID[k] && !US_HID.has(k)) US_CAL.add(k);
   CYC.clear(); for (const h of BANK) INBANK[h.id] = Array.isArray(cal.ib) ? cal.ib.includes(h.id) : !!S.bank[h.id];   // a plan kept before PTO-178: the set as saved
