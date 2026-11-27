@@ -36,6 +36,7 @@ PTO-190	Planner	0.7		In progress	backlog	Official as a state any event can take:
 PTO-191	UX	0.7		In progress	backlog	Events lists and search results: the date of an event in the font of its title		Low		Lief, chat 41
 PTO-192	UX	0.7		In progress	backlog	Pill UX: a click-through pill always carries an icon; a selected pill is filled		Low		Lief, chat 41
 PTO-193	Planner	0.7		In progress	backlog	A promoted event's PTO day is a block edge to other cards; Auto-plan builds on its card		Medium		Lief, chat 41
+PTO-195	Planner	0.7		Open	backlog	One rule for who holds each PTO day, and a behavior matrix test in place of spot checks		High		Lief, chat 41; proposal owed
 PTO-113	UX	0.8	1	Open	backlog	Scenario tabs polish: keep Copy to and Reset? Button format and position; rename affordance	Medium	Low-Med		Lief, v0.3.m review. Three open questions.
 PTO-144	UX	0.8	2	In progress	backlog	Header display and PTO Requests need 2027 / 2028 values	Medium	Medium		Lief, chat 29. UX to be determined
 PTO-084	UX	0.8	3	Open	backlog	Revisit the calendar toolbar as a whole	Medium	Medium	NEW36	Added by Lief, chat 15: "It is good enough, but create a 0.8 action to revisit the toolbar UX." Filed at 0.8 because that is where the header work already sits (PTO-020, time-period selector) and w...
@@ -93,6 +94,7 @@ PTO-158	Calendar	2.0		Open	backlog	Identify all state-specific election days	Low
 PTO-160	Calendar	2.0		Open	backlog	Non-US countries, part 2: outside North America, country by country	Medium	High		Split from PTO-123 by Lief, chat 34
 PTO-176	Calendar	2.0		Open	backlog	Regional tag on events and subcategories; tiers and sport subcategories by country	Medium	High		Lief, chat 37; comment before implementing
 PTO-182	Calendar	2.0		Open	backlog	Day details: a link in the name for more events, and a short summary of the marked day shown between the item and the not-on-calendar list	Medium	High		Lief, chat 40; version not set; text only where no copyright issue
+PTO-194	UX	2.0		Open	backlog	Personal Reminders label: predictive typing for Birthday and Anniversary		Low		Lief, chat 41
 PTO-048	Planner	3.0		Open	backlog	Accrual timeline	Medium	Medium	C13d	Depends on whether PTO accrues per pay period.
 PTO-049	Release	3.0		Open	backlog	Additional languages	Low	High	C15	US bank niche
 PTO-050	Planner	3.0		Open	backlog	Hours-based PTO planner (was half-day PTO)	Medium	High	S1	Excluded as an assumption in chat 1, never revisited.
