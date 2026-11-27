@@ -3,14 +3,14 @@
 The one state file, maintained by Claude at the close of each session. Procedure is in `README.md`;
 style is in `docs/working-agreement.md`. Rows, statuses and the current version are not restated here:
 run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/26/2026 (chat 41: v0.7.45 live).
+Last updated: 11/26/2026 (chat 41 closed: v0.7.46 live).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.7.45**, version id `1795743050-536f`, sha256 `d7dbde73...46ce1532b10` (checked against
-  `list_files` after the publish, chat 41). The next publish label is **v0.7.46**: after `.z` a label is the count of publishes in that version (Lief, chat 38).
+- Live version: **v0.7.46**, version id `1795745459-12f3`, sha256 `00d6d784...b46d01ba5ffd` (checked against
+  `list_files` after the publish, chat 41 close). The next publish label is **v0.7.47**: after `.z` a label is the count of publishes in that version (Lief, chat 38).
   Labels carry the backlog version being worked (Lief, chat 28).
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
@@ -47,40 +47,40 @@ open until 0.9 or until he collects more data: twice in chat 39 the right pane w
 Maxxer card click opened the collapsed right pane over the calendar; neither reproduced headless. If it recurs, ask for the
 Ctrl+Alt+D report taken while it is dead and his window width.
 
-### Chat 41 (11/25/2026)
+### Chat 42 opens here
 
-Lief approved every v0.7.41 item and the eve-dated recommendation. Published **v0.7.42**:
-- **PTO-190 built** (In progress until he reviews): every event steps Off, On Calendar, On Planner, Official, Off; a federal holiday
-  steps the same way and gains On Calendar (`US_CAL`). An Official event's first day is a day off, shaded as a holiday, anchors a
-  card, names a break and is listed in Employer Holidays. `docs/tiers.md` has the rule; `docs/page-notes.md` the names.
-- **PTO-017:** eight Jewish holidays moved from the eve to the day (curation rows 406-421), checked against the day-dated rows.
+Chat 41 (11/25-11/26/2026) published v0.7.42 to v0.7.46. Lief validated all of it through v0.7.45; **v0.7.46 is not yet reviewed**
+(selectable pills take the Default pill's border on every year pill; the Events row's Default pill is the width of the 2028 pill).
 
-**v0.7.42 reviewed by Lief:** validated, all seven readings approved. **v0.7.43** built his changes: Seasons and Sky events take On
-Planner and Official (reverses chat 37); Observance months stop at On Calendar; PTO-191, list and search dates in the title's font.
+**a. PTO-195 first: the holder model and the matrix test.** Lief asked for a systemic review in place of spot fixes and said to
+record the proposal for action in chat 42. `decisions/PTO-195.md` holds the proposal and the table. He has **not** yet decided
+the one thing it turns on: it replaces the chat 32 rule "the calendar decides, whoever placed the days" (a hand-made break that is
+not exactly a card step would no longer light the card). Put that to him, then build on his word. Reviewed with it, none to be
+implemented before he says so:
+- PTO-197: two cards sharing one break show different PTO counts (New Year's 2, War Orphans 3, both 6 days off).
+- PTO-198: three connected cards show 9 / 10 / 9 PTO days for 01/01-01/18 (his screenshot, described in the row).
+- PTO-199: Auto-plan ignores a break joining a holiday card and a promoted event; it should find 01/07 and 01/08.
+- PTO-196: Long weekends redefined as the most contiguous days off using up to two PTO days.
+- Extended: he reviews it in chat 42. His run (11/08-11/12 and five single days) was not reproduced; ask for the Auto-plan
+  message line, the Days value and the year pills when he sees it.
+- Reminders: card centre on when the reminder's day is PTO; Weeks does not find a reminder with PTO.
+The test case throughout: World Day of War Orphans, Wed 01/06/2027, promoted to On Planner, beside New Year's.
 
-**v0.7.43 reviewed by Lief (11/26):** confirmed; a recurring event's click promotes or demotes every instance (decided, as built).
-**v0.7.44** built from that review: PTO-193 (a promoted event's PTO day is a block edge to other cards; clearing a holiday card
-leaves the event's day and card; Auto-plan builds on a promoted event), PTO-192 first step (cycle arrow on every row pill), PTO-191
-(dates take the title's font and color, Employer Holidays too), PTO-180 (Current List reads title, count, pill).
+**b. PTO-200:** a PTO Maxxer card for Leif Erikson Day with no PTO day (his unique exception) and a calendar icon; three candidates
+as mockups first (Viking helmet with horns, axe, longship). 10/09/2027 is a Saturday; 10/09/2028 is Columbus Day.
 
-**v0.7.44 reviewed by Lief (11/26):** card fixes and date font validated. **v0.7.45** built: the Events count pill ("70 Events",
-PTO-180), Leif Erikson Day on by default, the long-weekend stranding fix (PTO-193), a fuller Ctrl+Alt+D report (PTO-145).
+**c. Built in chat 41, in `docs/tiers.md` and `docs/page-notes.md`:** PTO-190 (Official for any event; a US holiday gains On
+Calendar; Seasons and Sky takes cards; Observance months stop at On Calendar; a recurring event's click moves every instance),
+PTO-193 (a promoted event's PTO day is a block edge to other cards; Auto-plan builds on it), PTO-191 (dates as titles), PTO-180
+(the "70 Events" pill), PTO-192 (cycle arrow on row pills, pill borders), eight Jewish holidays re-dated, Leif Erikson Day on by
+default. PTO-190 to PTO-193 are In progress: close them on his word.
 
-**Owed, his decisions (nothing built):**
-- **PTO-195, the holder model.** His comment: behaviors are managed by exceptions; he wants a systemic review. Proposal in
-  `decisions/PTO-195.md`: one holder per PTO day, card rules stated against holders, a matrix test on every commit. It would
-  settle together: hand PTO on 01/06 as a block edge (he expects 01/04-01/05, then 01/07-01/08), reminders under the PTO-193 rule,
-  a reminder's card centre on when its day is PTO (and what the centre click then does), Weeks not finding a reminder with PTO.
-  It restates the chat 32 rule "the calendar decides", so it waits for his word.
-- **Extended, not reproduced.** His run gave 11/08-11/12 and five single days; from defaults with the event promoted the page
-  gives 01/01-01/18. Asked for the Auto-plan message line and the Days and year-pill settings when he sees it again.
-- **PTO-145.** The cover is a bare absolute div the page does not make (viewer layer or a browser extension). Asked for the
-  new report the next time it happens.
+**d. Still waiting, in his order:** PTO-185 (State and local rule, multi-state tag, state filter) decided, not built; PTO-157 saved
+for it. Not started: the Spiritual pre-screen proper and the remaining category reviews (PTO-017); the list-length count for his
+sub-subcategory review. On hold: PTO-173, PTO-157. 0.8: PTO-187, PTO-188. 2.0: PTO-182, PTO-194.
 
-**Next, in his order:** d. PTO-185 (State and local rule, multi-state tag, state filter) is decided, not built; PTO-157 is saved for
-it. e. Not started: the Spiritual pre-screen proper and the remaining category reviews (PTO-017); the list-length count for his
-review of whether long lists need sub-subcategories. f. On hold: PTO-173, PTO-157. PTO-145 open until 0.9 or more data. 0.8:
-PTO-187, PTO-188. 2.0: PTO-182.
+**e. PTO-145:** his report shows the dead controls under a bare absolute div the page does not make (the viewer's layer or a browser
+extension). Ctrl+Alt+D now describes that element; ask for the new report when it recurs.
 
 What chat 40 published, all approved except v0.7.41: v0.7.36 (PTO-181, the marked event outlined in Day details); v0.7.37
 (PTO-183 search opens the event's category and follows the year pills; PTO-184 header Days and Carryover inputs, four boxes a year
