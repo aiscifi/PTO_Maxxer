@@ -2,6 +2,10 @@
 
 The single source for how PTO days, PTO Maxxer cards, events, reminders and Auto-plan act on one another.
 Written in chat 42 (11/26/2026) from the page as it stands at v0.7.46 and from the decisions already on record.
+**Notice, 11/27/2026: sections 1 to 8 are to be rewritten to the Maxxer Day model (one card per break), decided by Lief in chat 43 after
+P1 failed on v0.7.47. The model is `decisions/PTO-195.md`, entry of 11/27/2026 (M1 to M9, open points O1 to O4). Until the rewrite this
+file describes what v0.7.47 does, not what is wanted.**
+
 **Status: built at v0.7.47 (chat 43, 11/26/2026), on the defaults of section 9 (Lief, chat 42: build on the defaults, subject to
 iteration, testing and confirmation).** The page is tested against this file by `tools/tests/page.js`; where the page and this
 file disagree, this file wins or is corrected in the same commit. Section 11 lists what the build settled that this file had
