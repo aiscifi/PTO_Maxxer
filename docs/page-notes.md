@@ -356,3 +356,10 @@ the title's font and color. Page checks (`t4.js`): World Day of War Orphans prom
 around it; date and title computed styles equal on On and Off rows and in Employer Holidays; Current List row reads title, count, pill
 with the pill's right edge at 349 like the rows below; no page errors; 22 engine and 17 Auto-plan cases pass.
 
+**v0.7.45 (chat 41, PTO-180, PTO-193, PTO-145, PTO-017).** The first Events row's title is `"<n> Events"` (the count of `shown`); `#vis-count`
+is no longer placed. `.node.sel-row` is a two-column grid like `.ypills`, its `.st` a pill 26px high in the year pill's type, filled
+on `aria-expanded="true"`; its `.clr` has `margin-right: 4px` to keep the right edge of the row pills below. `free` in `autoPlan` does not
+count a PTO day two days on as a workday left over. `diagReport` adds the covering element's box, parent, attributes, style and
+markup. Curation row 422 sets Leif Erikson Day to tier 3. Page checks (`t7.js`): pill 41-195 like the 2027 pill, 26px, outlined then
+filled; 70 Events; no stranded workday over 60 Auto-plan runs; the report describes an injected cover; no page errors.
+

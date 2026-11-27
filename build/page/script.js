@@ -801,9 +801,9 @@ function renderTree() {
     if (sec) evList(sec, level, key, rowsOf(e => e instanceof Ent && e.ps.includes(p))); };
   const shown = selRows();
   // PTO-180 (Lief, chat 39): this row stands in for the panel header -- title, pill (always shown) and the count, spaced evenly; no dot.
-  const selRow = catRow(0, "sel", "Current List", "--ink", shown.length > 0, () => { EVS.clear(); LEAF.clear(); KEEP.clear(); usReset(); treeDone(); },
+  const selRow = catRow(0, "sel", `${shown.length.toLocaleString()} ${shown.length === 1 ? "Event" : "Events"}`, "--ink", shown.length > 0, () => { EVS.clear(); LEAF.clear(); KEEP.clear(); usReset(); treeDone(); },
     { on: true, noAll: true, run: () => { KEEP.clear(); for (const e of BY_ID.values()) if (e.tier < T_OFF) setEv(e, T_OFF); usNone(); } }, { evs: [...BY_ID.values()], bank: true, always: true });   // no All: it would put every event on
-  selRow.classList.add("sel-row"); selRow.querySelector(".sw")?.remove(); selRow.insertBefore(VC, selRow.querySelector(".clr")); fx.appendChild(selRow);   // title, count, pill (Lief, chat 41)
+  selRow.classList.add("sel-row"); selRow.querySelector(".sw")?.remove(); selRow.querySelector(".st").title = "The events shown on the calendar in the years selected. " + selRow.querySelector(".st").title; fx.appendChild(selRow);   // the title is the count, "70 Events", a pill the size of the 2027 pill above it (Lief, chat 41)
   if (OPEN.has("sel")) evList(el, 0, "sel", KEEP.size ? rowsOf(e => visible(e) || KEEP.has(keyOf(e))) : shown, "Nothing is on the calendar in the years selected. Open a category below and click a day to add it.");
   { const hr = document.createElement("div"); hr.className = "tree-rule"; fx.appendChild(hr); }   // Current List is a summary of the rows below, not one of them
   const us = rowsOf(usRow);
@@ -1473,7 +1473,7 @@ function autoPlan() {
   // The long weekend: each block of days off, with the workday after it, or the one before when the one after cannot be
   // had. Offered only where two workdays (or a workday the schedule itself leaves alone) remain beyond it and no lone
   // workday stands on the block's other side, so nothing is stranded. Where the run is one day a card step is that break.
-  const free = (w, step) => isWork(w) && !PTO.has(w) && isWork(w + step) && (isWork(w + 2 * step) || loneBySched(w + step));
+  const free = (w, step) => isWork(w) && !PTO.has(w) && isWork(w + step) && ((isWork(w + 2 * step) && !PTO.has(w + 2 * step)) || PTO.has(w + step) || loneBySched(w + step));   // PTO-193: a PTO day two on would leave the workday between alone
   const lone = (i, step) => isWork(i) && !isWork(i + step) && !loneBySched(i);
   for (let i = 0; i < NDAYS; i++) {
     if (!regOff(i) || isPast(i)) continue;
@@ -2210,7 +2210,7 @@ function diagReport() {
     const e = document.querySelector(sel); if (!e) { out.push(`${sel}: not on the page`); continue; }
     const r = e.getBoundingClientRect(), c = getComputedStyle(e), x = r.left + r.width / 2, y = r.top + r.height / 2;
     const stack = document.elementsFromPoint(x, y), top = stack[0], ok = top && (top === e || e.contains(top));
-    out.push(`${sel}: ${ok ? "clear" : "COVERED by " + stack.slice(0, stack.indexOf(e) < 0 ? 4 : stack.indexOf(e)).map(q => `${d(q)} [${getComputedStyle(q).position}, z ${getComputedStyle(q).zIndex}]`).join(" > ")} at ${Math.round(x)},${Math.round(y)}, ${Math.round(r.width)}x${Math.round(r.height)}${e.disabled ? ", disabled" : ""}${c.pointerEvents !== "auto" ? ", pointer-events " + c.pointerEvents : ""}${c.visibility !== "visible" ? ", " + c.visibility : ""}`);
+    out.push(`${sel}: ${ok ? "clear" : "COVERED by " + stack.slice(0, stack.indexOf(e) < 0 ? 4 : stack.indexOf(e)).map(q => `${d(q)} [${getComputedStyle(q).position}, z ${getComputedStyle(q).zIndex}]`).join(" > ")} at ${Math.round(x)},${Math.round(y)}, ${Math.round(r.width)}x${Math.round(r.height)}${ok ? "" : (() => { const q = top, b = q.getBoundingClientRect(), root = q.getRootNode(); return ` | top element: ${Math.round(b.left)},${Math.round(b.top)} ${Math.round(b.width)}x${Math.round(b.height)}, parent ${d(q.parentElement)}, in ${root === document ? "page" : "shadow root of " + d(root.host)}, attrs [${[...q.attributes].map(a => a.name).join(" ")}], style "${(q.getAttribute("style") || "").slice(0, 160)}", html ${q.outerHTML.replace(/\s+/g, " ").slice(0, 200)}`; })()}${e.disabled ? ", disabled" : ""}${c.pointerEvents !== "auto" ? ", pointer-events " + c.pointerEvents : ""}${c.visibility !== "visible" ? ", " + c.visibility : ""}`);
   }
   return out.join("\n");
 }
