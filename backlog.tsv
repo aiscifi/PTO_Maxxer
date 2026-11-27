@@ -1,13 +1,18 @@
 ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note
-PTO-155	Calendar	0.7	1	In progress	backlog	Event structure: permanent event ids, place tags, dates and a curation table; then category-by-category review with a pre-screen	High	High		Lief, chat 33. Replaces the 200-sample review. Carries the known data defects too.
-PTO-017	Calendar	0.7	2	Open	backlog	Category review by Lief	Low now	Low (your time)	C17	Includes the bucket cleanups, PTO-018 and the homes and lists pass of PTO-163 (Lief, chat 36)
+PTO-195	Planner	0.7	1	In progress	backlog	One rule for who holds each PTO day, and a behavior matrix test in place of spot checks		High		Lief, chat 41; proposal owed
+PTO-196	Planner	0.7	1	Open	backlog	Long weekends redefined: the most contiguous days off using up to two PTO days		Medium		Lief, chat 41
+PTO-197	Planner	0.7	1	Open	backlog	Two cards sharing one break show different PTO counts		Medium		Lief, chat 41
+PTO-198	Planner	0.7	1	Open	backlog	PTO counts differ across three connected cards (New Year's, promoted event, MLK)		Medium		Lief, chat 41
+PTO-199	Planner	0.7	1	Open	backlog	Auto-plan ignores a break that joins a holiday card and a promoted event		Medium		Lief, chat 41
+PTO-200	Calendar	0.7	2	Open	backlog	Leif Erikson Day: a PTO Maxxer card with no PTO day, and a calendar icon		Medium		Lief, chat 41
 PTO-018	Calendar	0.7	3	Merged	backlog	Split oversized novelty leaf; clean advocacy bucket	Low	Medium	S7	Merged into PTO-017 by Lief, chat 36
-PTO-157	Calendar	0.7	4	Open	backlog	State list: legal holidays and statehood days for every US state and DC, from each state's statute	Medium	Medium		Lief, chat 33: the State & local list is thin. Includes the Patriots' Day check.
+PTO-185	Calendar	0.7	3	Open	backlog	State and local: the membership rule, a multi-state tag above two states, and a filter by state (multi-select)	Medium	Medium		Lief, chat 40; built with PTO-157, which stays held for it
+PTO-017	Calendar	0.7	4	Open	backlog	Category review by Lief	Low now	Low (your time)	C17	Includes the bucket cleanups, PTO-018 and the homes and lists pass of PTO-163 (Lief, chat 36)
+PTO-155	Calendar	0.7	4	In progress	backlog	Event structure: permanent event ids, place tags, dates and a curation table; then category-by-category review with a pre-screen	High	High		Lief, chat 33. Replaces the 200-sample review. Carries the known data defects too.
 PTO-139	Calendar	0.7	5	Done	backlog	Break naming by tier, and a user pin of a whole subcategory to a tier	High	Medium		Rescoped by Lief, chat 36. Tiers 0 to 2 name a break; pin sits in Show on calendar, kept with the plan
+PTO-157	Calendar	0.7	5	Open	backlog	State list: legal holidays and statehood days for every US state and DC, from each state's statute	Medium	Medium		Lief, chat 33: the State & local list is thin. Includes the Patriots' Day check.
 PTO-159	Planner	0.7	6	Open	backlog	Evaluate asking the user's state, so state day-off holidays can join Employer Holidays, build a PTO Maxxer card, or both	High	Medium		Lief, chat 33. Rests on the day-off marker on a place tag (PTO-155).
-PTO-156	UX	0.7	7	Open	backlog	Attribution list by source in Sources and Notes on the Events tab, with its own small UX review	Medium	Low		Lief, chat 33. A list of sources, not of events; opening it must not make a long scroll.
-PTO-006	UX	0.7	8	Open	backlog	Rework "Days in your selection" presentation	Medium	Low-Med	S3	Chat 2: built but disliked. Also: group by month or place; one search result per event; the tier cue (PTO-171)
-PTO-090	Calendar	0.7	9	Open	backlog	Review the Federal holiday iconography	Low-Med	Low-Med	NEW42	Added by Lief, chat 16.
+PTO-090	Calendar	0.7	7	Open	backlog	Review the Federal holiday iconography	Low-Med	Low-Med	NEW42	Added by Lief, chat 16.
 PTO-122	Calendar	0.7	10	Open	backlog	Event provenance, last in 0.7: origin search over the whole list, unknown-origin and claimed-rights days, full license review	High	High		Added by Lief, chat 20. Umbrella for the 0.7 data effort: re-source every entry independently of calendarr.
 PTO-154	UX	0.7		Done	backlog	Auto-plan as its own section in the PTO Maxxer pane, collapsed by default				Lief, chat 32: for simplicity and efficiency
 PTO-162	Calendar	0.7		Done	backlog	Sporting events: identify more major events and set their tier (major ones join Popular days)	Medium	Low		Asked by Lief, chat 34. Super Bowl set to tier 2 at v0.7.e; the Preakness is not major
@@ -26,22 +31,14 @@ PTO-177	UX	0.7		Done	backlog	Show on calendar rework: Days in your selection as 
 PTO-178	UX	0.7		Done	backlog	Show on calendar: the row title is the pill; clicks step All, None, Reset, then the remembered selections, and close				Lief chat 39; built to test, reversion possible
 PTO-179	UX	0.7		Done	backlog	PTO Maxxer pane: the 2027 and 2028 lists collapse on a click of their year heading				Lief chat 39
 PTO-180	UX	0.7		Done	backlog	Events tab: no Show on calendar header; the Events Shown row carries its pill and the count; category explainer text removed				Lief chat 39
-PTO-181	UX	0.7		Open	backlog	Day details: the event marked in an Events list is outlined in Day details and scrolled into view	Medium	Low		Lief, chat 40: a first click on an Off item showed nothing
-PTO-183	UX	0.7		Open	backlog	Search: a result opens its category in the Events lists and marks the row; results follow the Events year pills	Medium	Low		Lief, chat 40
-PTO-184	UX	0.7		Open	backlog	Header: Days and Carryover as inputs mirrored with PTO Inputs, four boxes a year in fixed positions; PTO Maxxer title totals removed	High	Medium		Lief, chat 40
-PTO-185	Calendar	0.7		Open	backlog	State and local: the membership rule, a multi-state tag above two states, and a filter by state (multi-select)	Medium	Medium		Lief, chat 40; built with PTO-157, which stays held for it
-PTO-186	UX	0.7		Open	backlog	Events lists: the month heading reads like an Off row in a short list	Low	Low		Lief, chat 40; options A, B, C proposed, mockup offered, no decision yet
-PTO-189	UX	0.7		Open	backlog	Events lists: what is on the calendar is listed first, above a thin rule, then the rest in date order	Medium	Low		Lief, chat 40
+PTO-181	UX	0.7		Done	backlog	Day details: the event marked in an Events list is outlined in Day details and scrolled into view	Medium	Low		Lief, chat 40: a first click on an Off item showed nothing
+PTO-183	UX	0.7		Done	backlog	Search: a result opens its category in the Events lists and marks the row; results follow the Events year pills	Medium	Low		Lief, chat 40
+PTO-184	UX	0.7		Done	backlog	Header: Days and Carryover as inputs mirrored with PTO Inputs, four boxes a year in fixed positions; PTO Maxxer title totals removed	High	Medium		Lief, chat 40
+PTO-186	UX	0.7		Done	backlog	Events lists: the month heading reads like an Off row in a short list	Low	Low		Lief, chat 40; options A, B, C proposed, mockup offered, no decision yet
+PTO-189	UX	0.7		Done	backlog	Events lists: what is on the calendar is listed first, above a thin rule, then the rest in date order	Medium	Low		Lief, chat 40
 PTO-190	Planner	0.7		In progress	backlog	Official as a state any event can take: an employer's paid day off that is not a US holiday	High	High		Lief, chat 40; proposal given, not built
-PTO-191	UX	0.7		In progress	backlog	Events lists and search results: the date of an event in the font of its title		Low		Lief, chat 41
-PTO-192	UX	0.7		In progress	backlog	Pill UX: a click-through pill always carries an icon; a selected pill is filled		Low		Lief, chat 41
+PTO-191	UX	0.7		Done	backlog	Events lists and search results: the date of an event in the font of its title		Low		Lief, chat 41
 PTO-193	Planner	0.7		In progress	backlog	A promoted event's PTO day is a block edge to other cards; Auto-plan builds on its card		Medium		Lief, chat 41
-PTO-195	Planner	0.7		Open	backlog	One rule for who holds each PTO day, and a behavior matrix test in place of spot checks		High		Lief, chat 41; proposal owed
-PTO-196	Planner	0.7		Open	backlog	Long weekends redefined: the most contiguous days off using up to two PTO days		Medium		Lief, chat 41
-PTO-197	Planner	0.7		Open	backlog	Two cards sharing one break show different PTO counts		Medium		Lief, chat 41
-PTO-198	Planner	0.7		Open	backlog	PTO counts differ across three connected cards (New Year's, promoted event, MLK)		Medium		Lief, chat 41
-PTO-199	Planner	0.7		Open	backlog	Auto-plan ignores a break that joins a holiday card and a promoted event		Medium		Lief, chat 41
-PTO-200	Calendar	0.7		Open	backlog	Leif Erikson Day: a PTO Maxxer card with no PTO day, and a calendar icon		Medium		Lief, chat 41
 PTO-113	UX	0.8	1	Open	backlog	Scenario tabs polish: keep Copy to and Reset? Button format and position; rename affordance	Medium	Low-Med		Lief, v0.3.m review. Three open questions.
 PTO-144	UX	0.8	2	In progress	backlog	Header display and PTO Requests need 2027 / 2028 values	Medium	Medium		Lief, chat 29. UX to be determined
 PTO-084	UX	0.8	3	Open	backlog	Revisit the calendar toolbar as a whole	Medium	Medium	NEW36	Added by Lief, chat 15: "It is good enough, but create a 0.8 action to revisit the toolbar UX." Filed at 0.8 because that is where the header work already sits (PTO-020, time-period selector) and w...
@@ -49,6 +46,8 @@ PTO-128	UX	0.8	4	Open	backlog	Left pane as a guided flow: how the block loads, i
 PTO-125	UX	0.8	5	Open	backlog	Mark the year break in the calendar view so a fast scroll does not pass it unnoticed	Medium	Low		Lief, chat 26: 'a scroll pause or some other kind of artifact'; he scrolled quickly and found himself in 2028 inadvertently. 0.7 or 0.8
 PTO-131	UX	0.8	6	Open	backlog	Join the stripe under calendar days across connected days off so a break reads as one run	Medium	Low		Added by Lief, chat 27.
 PTO-014	Calendar	0.8	7	Open	backlog	Density / heat shading in browse mode	Low	Medium	S6	Proposed chat 2, deferred
+PTO-156	UX	0.8	7	Open	backlog	Attribution list by source in Sources and Notes on the Events tab, with its own small UX review	Medium	Low		Lief, chat 33. A list of sources, not of events; opening it must not make a long scroll.
+PTO-006	UX	0.8	8	Open	backlog	Rework "Days in your selection" presentation	Medium	Low-Med	S3	Chat 2: built but disliked. Also: group by month or place; one search result per event; the tier cue (PTO-171)
 PTO-114	UX	0.8	8	Open	backlog	Polish the page on all mobile screens	High	High		Lief used v0.3.m on an iPhone: much work to do. No list of defects yet.
 PTO-019	UX	0.8		Open	backlog	Open colour questions (Religious dots; green holidays vs break marker)	Low	Low	S8	Deferred in chat 3; you said keep colours as is.
 PTO-055	Planner	0.8		Merged	backlog	"Reset balance annually" toggle as a cheap carryover primitive	Medium	Low	NEW7	Merged into PTO-095 by Lief, chat 29: carryover is always open, 0 by default
@@ -60,6 +59,7 @@ PTO-152	UX	0.8		Open	backlog	Each collapsed left-pane section shows its configur
 PTO-171	UX	0.8		Merged	backlog	Days in your selection: review and improve the visual difference between tiers	Medium	Low		Merged into PTO-006 by Lief, chat 36
 PTO-187	UX	0.8		Open	backlog	Review one site-wide 2027 / 2028 filter in place of the year pills in separate sections; it would also limit the calendar to one year	Medium	Low		Lief, chat 40: none exists; year pills in Calendar View proposed, no decision yet
 PTO-188	UX	0.8		Open	backlog	Header: revisit the Available figure, removed for the Days and Carryover inputs at v0.7.37	Medium	Low		Lief, chat 40
+PTO-192	UX	0.8		In progress	backlog	Pill UX: a click-through pill always carries an icon; a selected pill is filled		Low		Lief, chat 41
 PTO-023	UX	0.9		Open	backlog	Full accessibility review	High	Medium	UX5	WCAG 2.1 AA pass over the whole page.
 PTO-025	Release	0.9		Open	backlog	Privacy policy + contact and other footer sections	High (for public release)	Low-Med	R13	All at the bottom of the page.
 PTO-052	Release	0.9		Open	backlog	Rename the tool to ptomaxxer or ptomaxxing (TBD on domain availability)	Medium	Low	NEW4	Added by Lief, chat 6.
