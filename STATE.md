@@ -14,8 +14,8 @@ Last updated: 11/26/2026 (chat 42, admin and review: no publish; v0.7.46 is live
 
 ## Where to read how the page behaves
 
-- `docs/pto-rules.md`: PTO days, holders, cards, Auto-plan, and the test that checks them (PTO-195). **Proposed, not built.**
-- `docs/tiers.md`: the four event states (Official, On Planner, On Calendar, Off) and what each shows. Built.
+- `docs/pto-rules.md`: the one behavior file. Section 0, the four event states and what each shows, is built. Sections 1 to 8
+  (holders, cards, Auto-plan, the test; PTO-195) are decided and **not built**.
 - `docs/page-notes.md`: names in the code, version by version. Read before changing or testing the page.
 - `docs/patterns.md`: read before drawing anything.
 - Event data: a change to any event is a new row in `curation.tsv`, never an edit to a source or to `events.tsv`.
@@ -30,8 +30,8 @@ Last updated: 11/26/2026 (chat 42, admin and review: no publish; v0.7.46 is live
 
 ## Next chat opens here
 
-**a. PTO-195, with PTO-196 to PTO-199.** Get his word on `docs/pto-rules.md` section 9 (D1 to D6, six changes to built
-behavior; D1 replaces the chat 32 rule "the calendar decides, whoever placed the days"). Then one unattended build:
+**a. PTO-195, with PTO-196 to PTO-199: build it.** Lief, chat 42: "build on the defaults" (section 9, D1 to D6), subject to
+iteration, testing and confirmation. No further word is needed to start. Then one unattended build:
 the holder record in place of `MAJPTO`, `MAJHELD`, `AUTO`, `SUGPICK`, `SUGHELD`; the headless page test of section 8 kept in
 `tools/tests` and run by the hook; the nine pinned cases; one publish at the end. PTO-193 closes with it.
 Extended: his run (11/08-11/12 and five single days) was never reproduced; if it recurs after the build, ask for the
@@ -74,5 +74,3 @@ viewer's layer or a browser extension; ask for a new Ctrl+Alt+D report if it rec
    correct one when it is next touched. `behavior.md` and `open-items.md` were deprecated to `docs/history/` in chat 42.
 4. Inside the Claude artifact viewer, browser storage is less dependable than on an ordinary site.
 5. `docs/rollover.md` was written from the scripts, not from a run; dropping the first year is untested.
-6. README step 4 tells a session not to read the project memory files at open. Lief questioned that in chat 42 and asked
-   for detail before it stays; unchanged until he decides.
