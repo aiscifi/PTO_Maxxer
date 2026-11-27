@@ -365,3 +365,24 @@ filled; 70 Events; no stranded workday over 60 Auto-plan runs; the report descri
 
 **v0.7.46 (chat 41, PTO-192).** `.ypills button` and `.node.sel-row .st` have `border-color: var(--ink)` at rest; `.node.sel-row .clr`
 stretches over the second column (200-353, the 2028 pill). Checked light and dark; no page errors.
+
+**v0.7.47 (chat 43, PTO-195, PTO-196 to PTO-199, PTO-193).** The holder record of `docs/pto-rules.md`. `HOLD` (day -> `{ k, id, a, by, prev }`;
+`k` is `h` Hand, `c` Card with `id` the card key, `e` Event with `id` the event id or `"b" + holiday id`, `r` Reminder, `a` Auto; `a` the
+Auto tag on a card day; `by: "h"` a hand-made break the card adopted; `prev` the holder a promotion took over) and `GIVEN` (an anchor day
+given back from its card's centre) replace `MAJPTO`, `MAJHELD`, `AUTO`, `SUGPICK`, `SUGHELD`, `persDaySet`, `majDemote`, `majSync`. `PTO` is
+still the set every reader asks; `put` / `unput` are the only writers with a holder; `prune` drops the holder of a day that became a day
+off; `OFFKEPT` is a Map of the holder kept under an Official day. `holdSync()` is first in `ptoChanged` and settles everything: I1,
+`evSync` (H4), reminder days and `GIVEN` that lost their anchor, un-adopt, `computeSugs`, card days that are no step pass to Hand,
+`adopt()` (H5), `autoSync()` (K4). `filtersChanged` is `ptoChanged` plus `renderTree`. `anchorTake(i, k, id)` is H3 (stepEv, stepKey, the
+reminder's PTO button, a new reminder on a PTO day); `claimOf(i)` is the anchor a calendar click on a workday takes the day for;
+`unclick(i)` is K2 to K6 (calendar, Reset, a PTO Requests card's x); `evLost(id)` steps an event (or a US holiday, into `US_CAL`) down
+when its last day is clicked away and sets `TREE_DIRTY`; `persLet(p, i)` is H4 for a reminder. Cards: `computeSugs` gives each anchor
+`A.held = heldFor(key)` (C1) and keeps `A` on the group; a workday anchor exists only while the day is that anchor's own or in `GIVEN`;
+`stepOf(lad, days)` finds the step a set of days is; `cardDays(key)`; `renderSugs` passes the break the card's block sits in (`x`) and
+`sugCard(G, B, lv, on, x, atStep)` shows it (`fig`, C5), with `take` (C2), `drop` (C4) and `BACK` (the break a centre gave back, in
+memory). Auto-plan: `autoDrop` removes Auto-tagged days; `autoPlan` offers every step at or beyond where a card stands, and the long
+weekend `lw` (A5); `AUTO_ON` is the builds-on preference; `AUTOUNDO`, `holdSig`, `holdLoad`, `autoUndo`; `AUTOCANDS` is the last run's
+offers (read by the test). A plan saves `hold` and `given` (`holdRows`, `givenRows`) and no longer `pick`, `autod`, `cal.mp`, `cal.mh`;
+the loader still reads those four from an older plan. The page test is `tools/tests/page.js` (`--named`, `--only <text>`, `--full`);
+its helpers are `T.*` in `tools/tests/page-lib.js`: read that file before writing a page check by hand. Page checks: 14 named cases,
+the full matrix, and every bar and centre of all 27 cards from a clean plan against v0.7.46 (the same PTO days in all 180).

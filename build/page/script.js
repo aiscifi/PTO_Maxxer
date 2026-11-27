@@ -112,7 +112,31 @@ const S = {
   auto: { k: "bal", n: null },
 };
 const PTO = new Set(), OPEN = new Set();
-const AUTO = new Set();   // PTO-022: the PTO days Auto-plan placed and nobody has changed since; always a subset of PTO
+// PTO-195 (docs/pto-rules.md, sections 2 and 3): every PTO day has exactly one holder, recorded when the day is placed. It replaces
+// the lists MAJPTO, MAJHELD, AUTO, SUGPICK and SUGHELD. HOLD: day -> { k, id, a, by, prev }.
+//   k "h" Hand      a click on the calendar
+//   k "c" Card      id is the card's key. a: Auto-plan placed it (the Auto tag). by "h": hand-made days the card adopted (H5)
+//   k "e" Event     id is the event's id, or "b" + a US holiday's id: the day a step to On Planner asked for
+//   k "r" Reminder  id is the reminder's id: its own day taken as PTO
+//   k "a" Auto      an Auto-plan long weekend that is no card's step
+// prev: the holder a promotion took the day from (H3); a demotion gives the day back to it (H4).
+// GIVEN: an Event or Reminder day given back from its card's centre (C4): not PTO, the card stays, untaken.
+// BACK: what a card held when its centre gave it back, so a second click takes the same break again (I4). In memory only.
+// PTO stays the set every reader asks; put and unput are the only ways a day enters or leaves it with a holder, and holdSync()
+// (first thing in ptoChanged) makes the two agree after anything else.
+const HOLD = new Map(), GIVEN = new Map(), BACK = new Map();
+const put = (i, h) => { PTO.add(i); HOLD.set(i, h); GIVEN.delete(i); };
+const unput = i => { PTO.delete(i); HOLD.delete(i); };
+const isAnchor = i => { const h = HOLD.get(i); return !!h && (h.k === "e" || h.k === "r"); };
+const autoTag = i => { const h = HOLD.get(i); return !!h && (h.k === "a" || (h.k === "c" && !!h.a)); };
+const untag = i => { const h = HOLD.get(i); if (!h) return; if (h.k === "a") HOLD.set(i, { k: "h" }); else if (h.k === "c" && h.a) HOLD.set(i, { k: "c", id: h.id, by: h.by }); };
+const cardDays = g => { const out = []; for (const [i, h] of HOLD) if (h.k === "c" && h.id === g) out.push(i); return out.sort((a, b) => a - b); };
+const plain = h => h && h.k !== "e" && h.k !== "r" ? { k: h.k, id: h.id, a: h.a, by: h.by } : null;   // a holder fit to be remembered as prev
+// To one card, every PTO day it does not hold is an edge (C1). less: days to leave out as well (the hand days tried in H5).
+const heldFor = (g, less) => { const s = new Set(); for (const [i, h] of HOLD) if (!(h.k === "c" && h.id === g) && !(less && less.has(i))) s.add(i); return s; };
+// One row per holder, in date order: what a plan saves, what Undo keeps, and how two states are compared.
+const holdRows = () => [...HOLD].sort((a, b) => a[0] - b[0]).map(([i, h]) => [i, h.k, h.id ?? null, h.a ? 1 : 0, h.by || null, h.prev ? [h.prev.k, h.prev.id ?? null, h.prev.a ? 1 : 0] : null]);
+const givenRows = () => [...GIVEN].sort((a, b) => a[0] - b[0]).map(([i, g]) => [i, g.k, g.id, g.prev ? [g.prev.k, g.prev.id ?? null, g.prev.a ? 1 : 0] : null]);
 // PTO-132: pre-existing PTO, days already approved. They are days off and draw on the balance, but they are not part of
 // the request: no click changes them, the PTO Requests Reset leaves them, and the HR text never lists them.
 const PRE = new Set(), PRENAME = new Map();   // PRENAME: a run's own title, keyed by its first day; none means "Pre-existing PTO"
@@ -123,9 +147,9 @@ const PRE = new Set(), PRENAME = new Map();   // PRENAME: a run's own title, key
 const LEAF = new Map(), EVS = new Map(), T_ON = 3, T_OFF = 4;
 // PTO-190 (Lief, chat 40): Official is a state any event can take -- an employer's paid day off that is not a US holiday. EVS holds 1
 // for it. OFFEV: day -> the event that is Official there, on the first day of each run of its dates only (a multi-day event gives
-// one day; Special PTO covers more). Such a day is a day off, as a holiday that is on in Employer Holidays is. OFFKEPT: PTO placed
+// one day; Special PTO covers more). Such a day is a day off, as a holiday that is on in Employer Holidays is. OFFKEPT: the holder of PTO placed
 // by hand on such a day, put back when the event leaves Official. US_CAL: the federal holidays at On Calendar (labelled workdays).
-const T_OFFICIAL = 1, OFFEV = new Map(), OFFKEPT = new Set(), US_CAL = new Set();
+const T_OFFICIAL = 1, OFFEV = new Map(), OFFKEPT = new Map(), US_CAL = new Set();
 const leafOn = p => LEAF.get(p) < T_OFF;
 
 // ---------- events by day (offset 1 for the lead-in day before Jan 1) ----------
@@ -228,7 +252,7 @@ const MINI = META.leadIn.i, MAXI = NDAYS + LEADOUT - 1;
 const viewOnly = i => !inRange(i) || isPast(i);
 function runAround(i, offFn) { let a = i, b = i; while (a - 1 >= MINI && offFn(a - 1)) a--; while (b + 1 <= MAXI && offFn(b + 1)) b++; return [a, b]; }
 const streakAround = i => runAround(i, isOff);
-function prune() { for (const set of [PTO, PRE]) for (const i of [...set]) if (!inRange(i) || dayOff(i) || (ST !== null && i < ST)) set.delete(i); for (const i of PRE) PTO.delete(i); }
+function prune() { for (const set of [PTO, PRE]) for (const i of [...set]) if (!inRange(i) || dayOff(i) || (ST !== null && i < ST)) set.delete(i); for (const i of PRE) PTO.delete(i); for (const i of [...HOLD.keys()]) if (!PTO.has(i)) HOLD.delete(i); }   // H6: a day that becomes a day off stops being PTO and has no holder
 // PTO-164: the US Holidays row shows every federal holiday on its own date, on or off in Employer Holidays (a holiday the
 // employer does not give is a labeled day, not a day off). An observed alternate, and an employer day that is not a federal
 // holiday (Day after Thanksgiving, Christmas Eve, New Year's Eve), shows only while it is on in Employer Holidays.
@@ -657,7 +681,7 @@ const ALL_LEAVES = new Set(TOP.flatMap(t => LEAVES_OF(t.id)));
 const idOf = key => "cat-" + key.replace(/[^a-z0-9]+/gi, "-").toLowerCase();
 const evsOf = leaves => leaves.length === 1 ? EV_OF.get(leaves[0]) || [] : [...new Set(leaves.flatMap(p => EV_OF.get(p) || []))];
 function resetEvs(evs) { for (const e of evs) EVS.delete(e.id); }
-const treeDone = () => { offBuild(); majSync(); renderTree(); ptoChanged(); scnKeep(); };   // ptoChanged: a step to or from Major can add or clear a PTO day
+const treeDone = () => { offBuild(); evSync(); renderTree(); ptoChanged(); scnKeep(); };   // ptoChanged: a step to or from Major can add or clear a PTO day
 const SEL_PAGE = 100, US_HOL = "US Holidays", PGL = new Map(), KEEP = new Set();   // KEEP: rows stepped Off in Days in your selection stay, faint, until it closes
 const keyOf = e => e instanceof Ent ? "e" + e.id : e.bank ? "b" + e.bank : e.edge ? "x" + e.edge : null;
 const inYears = k => YF.sel.has(Math.min(Math.max(yearOf(k - OFF), YEARS[0]), YEARS[YEARS.length - 1]));   // a day outside the window counts with its nearest year
@@ -676,13 +700,16 @@ let BULK = false, LASTROW = null, CUR = null, CURD = null;   // CURD: the day CU
 // A change by hand ends what a pill set on every row that covers it: those rows read Custom (or whatever they now hold).
 const cycDrop = e => { for (const [k, c] of CYC) if (e ? c.ids.has(e.id) : c.bank) CYC.delete(k); };
 const isCustom = sc => sc.evs.some(e => EVS.has(e.id)) || (!!sc.bank && (US_HID.size > 0 || US_CAL.size > 0 || BANK.some(h => !!S.bank[h.id] !== !!INBANK[h.id])));
-const takeSnap = () => ({ ev: new Map(EVS), bank: { ...S.bank }, uh: new Set(US_HID), uc: new Set(US_CAL), mp: new Map(MAJPTO), mh: new Set(MAJHELD) });
+const takeSnap = () => ({ ev: new Map(EVS), bank: { ...S.bank }, uh: new Set(US_HID), uc: new Set(US_CAL),
+  he: [...HOLD].filter(x => x[1].k === "e").map(([i, h]) => [i, h.id, h.prev || null]), gv: [...GIVEN].filter(x => x[1].k === "e").map(([i, g]) => [i, g.id, g.prev || null]) });
 function putSnap(sc, s) { const ids = new Set();
   for (const e of sc.evs) { ids.add(e.id); s.ev.has(e.id) ? EVS.set(e.id, s.ev.get(e.id)) : EVS.delete(e.id); }
-  // An event that was On Planner takes back the PTO its promotion placed (or its held card).
-  for (const [i, id] of s.mp) if (ids.has(id) && BY_ID.get(id)?.tier === T_MAJOR) { MAJPTO.set(i, id); if (s.mh.has(i)) MAJHELD.add(i); else if (!PRE.has(i)) PTO.add(i); }
+  // An event that is On Planner again takes back the PTO day its promotion held (or its card, given back from the centre).
+  const back = ok => { for (const [i, id, prev] of s.he) if (ok(id) && majLive(id) && isWork(i) && !isAnchor(i)) put(i, { k: "e", id, prev: plain(HOLD.get(i)) || prev });
+    for (const [i, id, prev] of s.gv) if (ok(id) && majLive(id) && isWork(i) && !PTO.has(i)) GIVEN.set(i, { k: "e", id, prev }); };
+  back(id => ids.has(id));
   if (sc.bank) { for (const h of BANK) S.bank[h.id] = !!s.bank[h.id]; US_HID.clear(); for (const k of s.uh) US_HID.add(k); US_CAL.clear(); for (const k of s.uc) US_CAL.add(k); bankSync();
-    for (const [i, id] of s.mp) if (typeof id === "string" && majLive(id) && isWork(i)) { MAJPTO.set(i, id); if (s.mh.has(i)) MAJHELD.add(i); else if (!PRE.has(i)) PTO.add(i); } } }
+    back(id => typeof id === "string"); } }
 function catRow(level, key, label, color, lit, onReset, all, sc) {
   const r = document.createElement("div"), open = OPEN.has(key); r.className = `node l${level}${lit ? "" : " s-off"}${LASTROW === key ? " last" : ""}`; if (color) r.style.setProperty("--c", `var(${color})`);
   const c = CYC.get(key), mode = c ? c.mode : !isCustom(sc) ? "Default" : all && !all.noAll && all.on ? "All" : !lit ? "None" : "Custom";
@@ -710,9 +737,9 @@ const ST_WORD = t => t === 1 ? "Official" : t === T_MAJOR ? "On Planner" : t ===
 const setEv = (e, v) => { if (!BULK) cycDrop(e); v === e.t0 ? EVS.delete(e.id) : EVS.set(e.id, v); };   // a change by hand: see cycDrop
 
 // Lief, chat 38: stepping an event to Major requests PTO on each of its dates that is a workday; leaving Major (a step, None,
-// Reset) takes back only the days that step added. MAJPTO: day -> event id, saved with the plan.
-const MAJPTO = new Map(), MAJHELD = new Set(), DAYS_OF = new Map();
-// PTO-139 (Lief, chat 40): a US holiday stepped to On Planner in Events asks for its day too. Its MAJPTO id is "b" + the holiday id.
+// Reset) lets those days go. Since PTO-195 the event holds those days (HOLD, k "e"); rules H3, H4, E1 to E5 in docs/pto-rules.md.
+const DAYS_OF = new Map();
+// PTO-139 (Lief, chat 40): a US holiday stepped to On Planner in Events asks for its day too. Its holder id is "b" + the holiday id.
 const majLive = id => typeof id === "string" ? !!BANK_BY_ID[id.slice(1)] && bankState(id.slice(1)) === 2 : BY_ID.get(id)?.tier === T_MAJOR;
 const bankDay = id => { for (let k = 0; k < BYDAY.length; k++) if (BYDAY[k].some(e => e.bank === id)) return k - OFF; return null; };
 BYDAY.forEach((day, k) => { for (const e of day) if (e instanceof Ent) { if (!DAYS_OF.has(e.id)) DAYS_OF.set(e.id, []); DAYS_OF.get(e.id).push(k - OFF); } });
@@ -723,25 +750,39 @@ const firstDays = id => (DAYS_OF.get(id) || []).filter((d, x, a) => !a.includes(
 function offBuild(quiet) { const was = new Set(OFFEV.keys()); OFFEV.clear();
   for (const [id, v] of EVS) if (v === T_OFFICIAL) for (const i of firstDays(id)) if (!OFFEV.has(i)) OFFEV.set(i, BY_ID.get(id));
   if (quiet) { OFFKEPT.clear(); return; }
-  let ch = was.size !== OFFEV.size; for (const i of OFFEV.keys()) if (!was.has(i)) { ch = true; if (PTO.has(i) && !MAJPTO.has(i)) OFFKEPT.add(i); }
+  // H6: the holder of a day that becomes a paid day off is kept (for the event's own day: the holder its promotion took over), and comes back.
+  let ch = was.size !== OFFEV.size; for (const i of OFFEV.keys()) if (!was.has(i)) { ch = true; const h = HOLD.get(i), keep = h && (h.k === "e" && h.id === OFFEV.get(i).id ? h.prev : h); if (keep) OFFKEPT.set(i, keep); }
   if (!ch) return;
   prune();
-  for (const i of [...OFFKEPT]) if (!OFFEV.has(i)) { OFFKEPT.delete(i); if (isWork(i)) PTO.add(i); }
+  for (const [i, h] of [...OFFKEPT]) if (!OFFEV.has(i)) { OFFKEPT.delete(i); if (isWork(i) && !PTO.has(i)) put(i, h); }
   renderSchedule(); }
+// H3: an event stepped to On Planner, or a reminder whose day is taken, holds that day whoever held it; the earlier holder is
+// remembered. A day given back from the card's centre comes back with what it remembered.
+function anchorTake(i, k, id) { if (!inRange(i) || isPast(i) || !isWork(i) || isAnchor(i)) return; const g = GIVEN.get(i);
+  put(i, { k, id, prev: plain(HOLD.get(i)) || (g && g.k === k && g.id === id ? g.prev : null) || null }); }
 // The steps (PTO-190): Off, On Calendar, On Planner, Official, Off. Observance months stop at On Calendar: no card, no Official (Lief, chat 41).
 function stepEv(e, days) { const t = e.tier, major = !NO_MAJOR.has(topOf(e.home)), v = t >= T_OFF ? T_ON : t === T_ON ? (major ? T_MAJOR : T_OFF) : t === T_MAJOR ? T_OFFICIAL : T_OFF;
   setEv(e, v);
-  if (v === T_MAJOR) for (const i of DAYS_OF.get(e.id) || []) if (days(i) && inRange(i) && !isPast(i) && isWork(i) && !PTO.has(i) && !PRE.has(i)) { PTO.add(i); MAJPTO.set(i, e.id); }
+  if (v === T_MAJOR) for (const i of DAYS_OF.get(e.id) || []) if (days(i)) anchorTake(i, "e", e.id);   // E1
   return v; }
-// The other direction (Lief, chat 38): when the PTO a promotion placed is given back -- on the calendar, from its card, or by
-// Reset in PTO Requests -- and none of it is left, the event steps down from On Planner to On Calendar.
-// Not from the card, though (Lief, chat 38): its centre gives the PTO back and nothing else. The card stays, untaken, and the
-// event stays On Planner; MAJHELD holds such days so the card keeps its anchor.
-function majDemote() { const lost = new Set(); for (const i of [...MAJHELD]) if (PTO.has(i)) MAJHELD.delete(i);
-  for (const [i, id] of [...MAJPTO]) if (!PTO.has(i) && !MAJHELD.has(i)) { MAJPTO.delete(i); lost.add(id); }
-  let n = 0; for (const id of lost) { if ([...MAJPTO.values()].includes(id) || typeof id === "string") continue; const e = BY_ID.get(id); /* a holiday (string id) has no On Calendar step: it stays On Planner, a labelled workday */ if (e && e.tier === T_MAJOR) { setEv(e, T_ON); n++; } }
-  if (n) renderTree(); }
-function majSync() { let n = 0; for (const [i, id] of [...MAJPTO]) { if (majLive(id) && (PTO.has(i) || MAJHELD.has(i))) continue; MAJPTO.delete(i); MAJHELD.delete(i); if (PTO.has(i)) { PTO.delete(i); n++; } } return n; }
+// H4, E3: an event that is no longer On Planner lets its days go, each back to the holder it remembered or out of the plan.
+function evSync() { let n = 0;
+  for (const [i, h] of [...HOLD]) if (h.k === "e" && !majLive(h.id)) { n++; if (h.prev) HOLD.set(i, h.prev); else unput(i); }
+  for (const [i, g] of [...GIVEN]) if (g.k === "e" && !majLive(g.id)) GIVEN.delete(i);
+  return n; }
+// K5 (Lief, chat 38): when the PTO day of an On Planner event is clicked away on the calendar, or cleared by Reset or a PTO
+// Requests card, and the event holds no other day, it steps down to On Calendar. Not from its card's centre (C4): that gives
+// the day back and nothing else. E5: a US holiday at On Planner does the same (US_CAL).
+let TREE_DIRTY = false;
+function evLost(id) { for (const h of HOLD.values()) if (h.k === "e" && h.id === id) return; for (const g of GIVEN.values()) if (g.k === "e" && g.id === id) return;
+  if (typeof id === "string") { const b = id.slice(1); if (BANK_BY_ID[b] && bankState(b) === 2) { cycDrop(null); US_CAL.add(b); TREE_DIRTY = true; } }
+  else { const e = BY_ID.get(id); if (e && e.tier === T_MAJOR) { setEv(e, T_ON); TREE_DIRTY = true; } } }
+// K2 to K6: one PTO day clicked away. K4: an Auto-tagged day takes the tag off the rest of its break (a break changed by hand is
+// the user's). K3 and K6 need nothing here: holdSync settles what the card still holds, and a reminder's card goes with its day.
+function unclick(i) { if (!PTO.has(i)) return; const h = HOLD.get(i);
+  if (autoTag(i)) { const [a, b] = streakAround(i); for (let k = a; k <= b; k++) untag(k); }
+  unput(i); GIVEN.delete(i);
+  if (h && h.k === "e") evLost(h.id); }
 // All puts what is Off on the calendar and leaves a Major event Major; None takes everything off.
 const allOf = evs => ({ on: evs.length > 0 && evs.every(e => e.tier < T_OFF), run: on => { for (const e of evs) if (on ? e.tier >= T_OFF : e.tier < T_OFF) setEv(e, on ? T_ON : T_OFF); } });
 // PTO-186, PTO-189 (Lief, chat 40): one line a row, date then name, no dot, no category, no month headings; and what is on the
@@ -776,7 +817,7 @@ function stepKey(k) { if (k[0] !== "e") cycDrop(null);
   if (st === 1) for (const x of grp) { S.bank[x.id] = false; US_HID.add(x.id); US_CAL.delete(x.id); }
   else if (st === 4 && !h.obs && FED11.includes(h.id.replace(/\d+$/, ""))) { US_HID.delete(id); US_CAL.add(id); }   // On Calendar: labelled, a workday, no PTO
   else if (st === T_ON) { US_CAL.delete(id);
-    const i = bankDay(id); if (i !== null && inYears(i + OFF) && inRange(i) && !isPast(i) && isWork(i) && !PTO.has(i) && !PRE.has(i)) { PTO.add(i); MAJPTO.set(i, "b" + id); } }   // as an event does on its step to Major
+    const i = bankDay(id); if (i !== null && inYears(i + OFF)) anchorTake(i, "e", "b" + id); }   // as an event does on its step to Major
   else for (const x of grp) { US_HID.delete(x.id); US_CAL.delete(x.id); if (x.id === id || fed[x.id]) S.bank[x.id] = true; }
   bankSync(); return bankState(id) === 4;
 }
@@ -893,17 +934,15 @@ function maskDate(raw, deleting) {
 // rather than silently doing nothing. Clicking an active control removes those days again.
 const persDays = p => p.ev.map(([i]) => i);
 const persWork = p => persDays(p).filter(isWork);
-const persOn = p => { const w = persWork(p); return w.length > 0 && w.every(i => PTO.has(i)); };
+const persOn = p => { const w = persWork(p); return w.length > 0 && w.every(i => { const h = HOLD.get(i); return !!h && h.k === "r" && h.id === p.id; }); };   // its own days, held by it
 // PTO-097: Clear has something to do when either pill is off its resting state.
 const persDirty = p => p.mode !== MODES[0] || persDays(p).some(i => PTO.has(i));
-// A reminder's PTO days, and any bridge taken from its own group, live and die with the anchor
-// (Lief, chat 10). Groups are keyed per OCCURRENCE -- "p:<id>:<day>" -- so a recurring reminder has
-// one group per year; this drops every one of them.
-function dropPersPicks(p) {
-  for (const [k, v] of [...SUGPICK]) if (k.startsWith("p:" + p.id + ":")) {
-    v.split(",").forEach(x => PTO.delete(+x)); SUGPICK.delete(k);
-  }
-}
+// A reminder's PTO days, and any bridge taken from its own card, live and die with the anchor
+// (Lief, chat 10). Cards are keyed per OCCURRENCE -- "p:<id>:<day>" -- so a recurring reminder has
+// one card per year; this drops what every one of them holds.
+function dropPersPicks(p) { for (const [i, h] of [...HOLD]) if (h.k === "c" && h.id.startsWith("p:" + p.id + ":")) unput(i); }
+// H4 for a reminder: its day goes back to the holder it remembered, or out of the plan.
+function persLet(p, i) { GIVEN.delete(i); const h = HOLD.get(i); if (!h || h.k !== "r" || h.id !== p.id) return; if (h.prev) HOLD.set(i, h.prev); else unput(i); }
 function persPtoBtn(p) {
   const occ = persDays(p), w = persWork(p), on = persOn(p);
   let tip;
@@ -931,7 +970,7 @@ $("pers-form").addEventListener("submit", ev => {
   if (PERS.some(p => p.m === v.m && p.d === v.d)) return persErr(`${mmdd(v.m, v.d)} is already in your list.`, d);
   const typed = nm.value.trim();
   const p = { id: ++persSeq, m: v.m, d: v.d, name: typed || $("pers-form").dataset.default, named: !!typed, mode: MODES[0], ev: [] };
-  place(p); PERS.push(p); PERS.sort((a, b) => a.m - b.m || a.d - b.d);
+  place(p); PERS.push(p); for (const [i] of p.ev) if (PTO.has(i)) anchorTake(i, "r", p.id);   /* H3: a day already PTO is the reminder's now, and remembers who held it */ PERS.sort((a, b) => a.m - b.m || a.d - b.d);
   d.removeAttribute("aria-invalid"); $("pers-err").textContent = ""; d.value = ""; nm.value = "";
   renderPersonal(); filtersChanged(); d.focus();          // not selDay: the day keeps its pink ring and gains no blue outline
   CELLS.get(p.ev[0][0])?.scrollIntoView({ block: "center", behavior: "smooth" });   // centre it, as clicking a break does
@@ -941,7 +980,7 @@ $("pers-list").addEventListener("click", ev => {
   // Lief, chat 10: a PTO day created from a reminder should not outlive the reminder.
   if (b.classList.contains("x")) {
     dropPersPicks(p);                                            // and any bridge taken from its own group
-    for (const [i] of p.ev) PTO.delete(i);
+    for (const [i] of p.ev) persLet(p, i);
     unplace(p); PERS.splice(PERS.indexOf(p), 1); ptoChanged(); filtersChanged(); return; }
   if (b.classList.contains("ptoadd")) { const w = persWork(p); if (!w.length) return;
     const on = persOn(p);
@@ -949,7 +988,7 @@ $("pers-list").addEventListener("click", ev => {
     // switching the anchor off takes it with it. Leaving those days behind read as a stray request
     // (Lief, chat 10); cascading matches what deleting the reminder already does, and needs no prompt.
     if (on) dropPersPicks(p);
-    w.forEach(i => on ? PTO.delete(i) : PTO.add(i));
+    w.forEach(i => on ? persLet(p, i) : anchorTake(i, "r", p.id));
     selDay = w[0];                                          // the highlighted day moves to the reminder
     ptoChanged(); $("pers-list").querySelector(`.ptoadd[data-id="${p.id}"]`)?.focus();
     CELLS.get(w[0])?.scrollIntoView({ block: "center", behavior: "smooth" }); return; }
@@ -957,15 +996,15 @@ $("pers-list").addEventListener("click", ev => {
   // It gives back what switching PTO off gives back (the days and any bridge from its own group); the
   // reminder itself stays.
   if (b.classList.contains("clr")) { if (!persDirty(p)) return;
-    dropPersPicks(p); for (const [i] of p.ev) PTO.delete(i);
+    dropPersPicks(p); for (const [i] of p.ev) persLet(p, i);
     unplace(p); p.mode = MODES[0]; place(p);
     ptoChanged(); filtersChanged();
     $("pers-list").querySelector(`.clr[data-id="${p.id}"]`)?.focus(); return; }
   if (b.classList.contains("rep")) { const was = p.ev.map(([i]) => i), wasOn = persOn(p);
     unplace(p); p.mode = MODES[(MODES.indexOf(p.mode) + 1) % MODES.length]; place(p);
     const now = new Set(p.ev.map(([i]) => i));
-    was.forEach(i => { if (!now.has(i)) PTO.delete(i); });   // a dropped occurrence takes its PTO day with it
-    if (wasOn) persWork(p).forEach(i => PTO.add(i));         // and a gained one arrives already requested
+    was.forEach(i => { if (!now.has(i)) persLet(p, i); });   // a dropped occurrence takes its PTO day with it
+    if (wasOn) persWork(p).forEach(i => anchorTake(i, "r", p.id));         // and a gained one arrives already requested
     ptoChanged(); filtersChanged();
     $("pers-list").querySelector(`.rep[data-id="${p.id}"]`)?.focus(); return; }
   selDay = p.ev[0][0]; refreshYear(); renderDetail(); setRTab("detail"); CELLS.get(selDay)?.scrollIntoView({ block: "center", behavior: "smooth" });
@@ -1031,7 +1070,7 @@ function refreshYear() {
 $("year").addEventListener("click", ev => {
   const b = ev.target.closest(".day"); if (!b) return;
   const i = +b.dataset.i; selDay = i;
-  if (isWork(i)) { PTO.has(i) ? PTO.delete(i) : PTO.add(i); }
+  if (isWork(i)) { if (PTO.has(i)) unclick(i); else { const g = GIVEN.get(i), c = g || claimOf(i); put(i, c ? { k: c.k, id: c.id, prev: c.prev || null } : { k: "h" }); } }   // K1 to K6. H3: a click on the workday of a reminder or an On Planner event takes that anchor's own day (also when its card's centre had given it back)
   const [ra] = streakAround(i);                                    // outline the break this day now sits in, if any
   curBreak = isOff(i) && segments().some(x => x.a === ra) ? ra : null;
   if (isWork(i) || PTO.has(i)) { ptoChanged(); $("blocks").querySelector(".brk.cur")?.scrollIntoView({ block: "nearest" }); }
@@ -1076,7 +1115,6 @@ function renderDetail() {
 // every other break behind three steps on each side of it. The named moves, the 16-day ceiling of
 // PTO-110 and the bridge limit are gone; the no-stranding rule of PTO-116 stays.
 let SUGS = [];
-let SUGHELD = new Set();   // PTO-193: the workdays promoted events hold as their own PTO day; another card neither buys nor gives back such a day
 // >>> ENGINE
 const runFwd = i => { let b = i; while (isWork(b + 1)) b++; return b; };
 const runBack = i => { let a = i; while (isWork(a - 1)) a--; return a; };
@@ -1185,7 +1223,7 @@ function computeSugs() {
   for (const p of PERS) for (const [i] of p.ev) {
     if (!inRange(i) || isPast(i) || MANDLONG.has(i)) continue;   // PTO-012: as for a holiday
     const gkey = "p:" + p.id + ":" + i;                 // per occurrence: a recurring reminder is one group per year
-    if (isWork(i)) { if (!PTO.has(i)) continue;         // a workday anchor must itself be PTO
+    if (isWork(i)) { const h = HOLD.get(i); if (!(h && h.k === "r" && h.id === p.id) && !GIVEN.has(i)) continue;         // a workday anchor is the reminder's own PTO day (HOLD), or was given back from its card's centre (C4, C7)
       anchors.push({ gkey, label: `${p.name} · ${short(i)}`, block: null, keep: i }); }
     else { const [lo, hi] = runAround(i, regOff);
       anchors.push({ gkey, label: `${p.name} · ${short(i)} (day off)`, block: [lo, hi], keep: null }); }
@@ -1197,19 +1235,52 @@ function computeSugs() {
     for (let i = MINI; i <= MAXI; i++) for (const e of at(i)) {
       if ((e.bank && e.tier === 1) || e.pers || !(e.tier <= T_MAJOR) || !visible(e) || !inRange(i) || isPast(i) || MANDLONG.has(i)) continue;
       const nm = e.bank ? holShort(BANK_BY_ID[BANK_BY_ID[e.bank].of].name) : impName(e.n);
-      if (isWork(i)) { if (PTO.has(i) || MAJHELD.has(i)) anchors.push({ gkey: "e:" + i, label: `${nm} \u00b7 ${short(i)}`, block: null, keep: i, ev: true }); continue; }
+      if (isWork(i)) { const id = e.bank ? "b" + e.bank : e.id, h = HOLD.get(i), g = GIVEN.get(i); if ((h && h.k === "e" && h.id === id) || (g && g.k === "e" && g.id === id)) anchors.push({ gkey: "e:" + i, label: `${nm} \u00b7 ${short(i)}`, block: null, keep: i, ev: true }); continue; }
       const [lo, hi] = runAround(i, regOff); if (seenBlock.has(lo)) continue;
       const b = blocks.get(lo) || { lo, hi, names: [] }; if (!b.names.includes(nm)) b.names.push(nm); blocks.set(lo, b); }
     for (const b of blocks.values()) anchors.push({ gkey: "e:b" + b.lo, label: b.names.join(" + "), block: [b.lo, b.hi], keep: null }); }
-  { const held = new Set(anchors.filter(a => a.ev && PTO.has(a.keep)).map(a => a.keep)); SUGHELD = held; if (held.size) for (const A of anchors) A.held = held; }   // PTO-193
-  for (const A of anchors) { const lad = ladderFor(A); if (lad.rest) groups.set(A.gkey, { key: A.gkey, label: A.label, lad }); }
+  // C1 (PTO-195, generalising PTO-193): to a card, every PTO day it does not hold is an edge, a day off. A rung stops at it
+  // and never buys it; the next rung continues on the far side.
+  for (const A of anchors) { A.held = heldFor(A.gkey); const lad = ladderFor(A); if (lad.rest) groups.set(A.gkey, { key: A.gkey, label: A.label, lad, A }); }
   SUGS = [...groups.values()].sort((x, y) => x.lad.core.lo - y.lad.core.lo);
 }
-// PTO-080, restated for PTO-117: one taken break per group. SUGPICK holds it as its PTO days,
-// joined, and is what a scenario saves. The calendar stays authoritative: if those days stop being
-// PTO, the pick is dropped. There is no other card state: a card with nothing taken stands at rest.
-// sugFocus puts the keyboard back on a bar after a redraw; sugQuiet is explained where it is set.
-const SUGPICK = new Map();
+// PTO-195: THE HOLDERS SETTLED. Run first after any change (ptoChanged). It makes PTO and HOLD agree (I1), lets go what an
+// event or reminder no longer anchors (H4), builds
+// the cards, hands to Hand what a card holds that is no longer one of its steps (K3), lets a card adopt a hand-made break that
+// equals one of its steps (H5), and takes the Auto tag off a break that holds a hand-placed day (K4). Adoption is worked out
+// afresh each time from the hand-made days, so the order they were clicked in does not matter (I12).
+const stepOf = (lad, days) => { const key = days.join(",");
+  for (let l = 0; l <= lad.L.length; l++) for (let r = 0; r <= lad.R.length; r++) { const b = breakAt(lad, l, r); if (b.days.filter(k => k !== lad.keep).join(",") === key) return b; }
+  return null; };
+const remAt = i => { for (const e of at(i)) if (e.pers) return e.pers; return null; };
+const claimOf = i => { const r = remAt(i); if (r !== null) return { k: "r", id: r };
+  for (const e of at(i)) { const id = e.bank ? "b" + e.bank : e instanceof Ent ? e.id : null; if (id !== null && majLive(id)) return { k: "e", id }; }
+  return null; };
+function adopt() { let n = 0; const has = new Set(); for (const h of HOLD.values()) if (h.k === "c") has.add(h.id);
+  for (const x of segments()) { const H = x.p.filter(k => HOLD.get(k).k === "h"); if (!H.length) continue; const less = new Set(H);
+    for (const G of SUGS) { const A = G.A; if (has.has(G.key)) continue;
+      const lo = A.block ? A.block[0] : A.keep, hi = A.block ? A.block[1] : A.keep; if (lo < x.a || hi > x.b) continue;   // the break covers the card's block
+      if (A.keep != null && !PTO.has(A.keep)) continue;                                                                    // given back from its centre: at rest
+      if (!stepOf(ladderFor({ ...A, held: heldFor(G.key, less) }), H)) continue;
+      for (const k of H) HOLD.set(k, { k: "c", id: G.key, by: "h" }); has.add(G.key); n++; break; } }
+  return n; }
+function autoSync() { let n = 0; for (const x of segments()) if (x.p.some(k => HOLD.get(k).k === "h") && x.p.some(autoTag)) for (const k of x.p) if (autoTag(k)) { untag(k); n++; } return n; }
+function holdSync() {
+  for (const i of [...HOLD.keys()]) if (!PTO.has(i)) HOLD.delete(i);
+  for (const i of PTO) if (!HOLD.has(i)) HOLD.set(i, { k: "h" });
+  evSync();
+  for (const [i, h] of [...HOLD]) if (h.k === "r" && remAt(i) !== h.id) { if (h.prev) HOLD.set(i, h.prev); else unput(i); }
+  for (const [i, g] of [...GIVEN]) if (PTO.has(i) || !isWork(i) || (g.k === "r" ? remAt(i) !== g.id : !majLive(g.id))) GIVEN.delete(i);
+  for (const [i, h] of [...HOLD]) if (h.k === "c" && h.by === "h") HOLD.set(i, { k: "h" });
+  computeSugs();
+  { const live = new Map(SUGS.map(G => [G.key, G])), by = new Map(); let ch = false;
+    for (const [i, h] of HOLD) if (h.k === "c") { if (!by.has(h.id)) by.set(h.id, []); by.get(h.id).push(i); }
+    for (const [g, days] of by) { const G = live.get(g); if (G && stepOf(G.lad, days.sort((a, b) => a - b))) continue; for (const i of days) HOLD.set(i, { k: "h" }); ch = true; }
+    if (ch) computeSugs(); }
+  if (adopt()) computeSugs();
+  if (autoSync() && adopt()) computeSugs();
+  for (const g of [...BACK.keys()]) if (!SUGS.some(G => G.key === g)) BACK.delete(g);
+}
 let sugFocus = null, sugQuiet = null;
 const SUGSHUT = new Set();   // PTO-179: years whose cards are folded away in PTO Maxxer; in memory only
 function renderSugs() {
@@ -1238,23 +1309,13 @@ function renderSugs() {
     if (SUGSHUT.has(y)) continue;
     const hd = document.createElement("h3"); hd.className = "sughead";
     hd.textContent = G.label; el.appendChild(hd);   // no tally: the right panel carries the totals
-    // Where the bars stand. A taken break decides it: the pick is stored as its PTO days (SUGPICK),
-    // never as bar positions, and the levels are read back from those days. A pick whose days are no
-    // longer all PTO was changed on the calendar and is dropped, as is a pick saved by the named-move
-    // engine that no step of the ladder reproduces; the days themselves stay. With nothing taken the
-    // card stands at rest.
-    // Lief, chat 32 (v0.6.x): the calendar decides, whoever placed the days. A card is taken whenever a break that
-    // holds PTO covers its block of days off: by hand on the calendar, from a card, or by Auto-plan. If the break's
-    // PTO days are exactly a step of the ladder the bars stand there; otherwise the card shows the break as it is
-    // (seg) with no bar lit, the centre gives it back and a bar swaps it for that step. SUGPICK follows what is found.
-    let cur = null, seg = null;
-    { const x = SEGS.find(x => x.a <= lad.core.hi && x.b >= lad.core.lo);
-      const xp = x ? x.p.filter(k => !SUGHELD.has(k) || k === lad.keep) : [];   // PTO-193: less the days other cards hold
-      if (x && xp.length && (lad.ev || xp.some(k => k !== lad.keep))) { const key = xp.join(",");
-        for (let l = 0; l <= lad.L.length && !cur; l++) for (let r = 0; r <= lad.R.length; r++) { const b = breakAt(lad, l, r); if (b.key === key) { cur = b; break; } }
-        if (!cur) seg = { l: 0, r: 0, days: xp.slice(), key, start: x.a, end: x.b, total: x.b - x.a + 1, keep: lad.keep }; }
-      if (cur) SUGPICK.set(of, cur.key); else SUGPICK.delete(of); }
-    el.appendChild(sugCard(G, B, cur ? [cur.l, cur.r] : lad.rest.slice(), !!(cur || seg), seg));
+    // Where the bars stand (PTO-195, C3; it replaces the chat 32 rule that any break with PTO over the block lit the card).
+    // A card is taken by what it holds: its days are always one of its steps (holdSync), and the bars stand there. An Event
+    // or Reminder card is also taken while its anchor day is PTO. No other break lights a card. x is the break its block
+    // sits in, whoever holds the days: the card shows that break's figures (C5).
+    const held = cardDays(of), anc = lad.keep != null && PTO.has(lad.keep), on = held.length > 0 || anc;
+    const cur = on ? stepOf(lad, held) : null, at0 = G.A.block ? G.A.block[0] : lad.keep, x = SEGS.find(x => x.a <= at0 && x.b >= at0) || null;
+    el.appendChild(sugCard(G, B, cur ? [cur.l, cur.r] : on ? [0, 0] : lad.rest.slice(), on, x, !!cur));
   }
   if (!nListed) el.innerHTML = `<p class="note">No bridges next to your holidays in ${[...YF.sug].sort().join(" or ")} at this setting.</p>`;
   if (sugFocus) { const [g, side, n] = sugFocus; sugFocus = null;
@@ -1278,22 +1339,28 @@ function renderSugs() {
 // PTO-015 (Lief, chat 29): days off per PTO day, plain division, as a reference figure. Shown on the PTO Maxxer
 // card, the break card and the PTO Requests summary; it will go in the user's text (PTO-137), never the HR request.
 const mult = (off, pto) => pto ? (off / pto).toFixed(1).replace(/\.0$/, "") + "\u00d7" : "";
-function sugCard(G, B, lv, on, seg) {
-  const of = G.key, lad = G.lad;
+function sugCard(G, B, lv, on, x, atStep) {
+  const of = G.key, lad = G.lad, held = cardDays(of), mine = new Set(held), anc = lad.keep != null && PTO.has(lad.keep);
   const card = document.createElement("div"); card.setAttribute("role", "group"); card.setAttribute("aria-label", G.label);
-  const shown = seg || breakAt(lad, ...lv);
+  const shown = breakAt(lad, ...lv);
   // v0.4.f: with nothing taken no chevron is drawn as set (the outlined "offer" of v0.4.c-e read as a
   // bug), so the chevrons count from the core: a tap lights the chevrons up to the one tapped, and
   // nothing on the other side. The centre still shows, and takes, the break at rest.
-  const base = on && !seg ? lv : [0, 0];
+  const base = on && atStep ? lv : [0, 0];
   const withSide = (side, n) => side === "L" ? [n, base[1]] : [base[0], n];
-  // What the year's balance makes of a break, crediting the days a taken break would hand back.
+  // C5: the figures are the whole break, whoever holds its PTO days. fig(b): the break as it would stand with this card at
+  // step b -- its first and last day off, and every PTO day in it. now: the break the card's block sits in today.
+  const fig = b => { const add = new Set(b.days), gone = k => mine.has(k) && !add.has(k), off = k => add.has(k) || (isOff(k) && !gone(k)); let a = b.start, z = b.end;
+    while (a - 1 >= MINI && off(a - 1)) a--; while (z + 1 <= MAXI && off(z + 1)) z++;
+    let n = 0; for (let k = a; k <= z; k++) if (add.has(k) || (PTO.has(k) && !gone(k))) n++; return { a, z, total: z - a + 1, n }; };
+  const now = x ? { a: x.a, z: x.b, total: x.b - x.a + 1, n: x.p.length } : null;
+  // What the year's balance makes of a step: only the days it would add (C6), crediting the days a swap hands back.
   const cost = b => { const sy = yearOf(b.days[0]), left = B[sy]?.left ?? 0;
     const need = b.days.filter(k => !PTO.has(k)).length;
-    const freed = on ? shown.days.filter(k => k !== shown.keep && !b.days.includes(k) && yearOf(k) === sy).length : 0;
-    return { need, left, sy, over: on && shown.key === b.key ? left < 0 : need > left + freed }; };
+    const freed = held.filter(k => !b.days.includes(k) && yearOf(k) === sy).length;
+    return { need, left, sy, over: on && atStep && shown.key === b.key ? left < 0 : need > left + freed }; };
   const noYear = i => short(i).replace(/,? \d{4}$/, "");   // v0.4.d: the card sits under its year heading, and the year ran into the steps
-  const say = b => `${short(b.start)} – ${short(b.end)}, ${plural(b.total, "day")} off, ${plural(b.days.length, "PTO day")}`;
+  const say = b => { const f = fig(b); return `${short(f.a)} – ${short(f.z)}, ${plural(f.total, "day")} off, ${plural(f.n, "PTO day")}`; };
   const mid = document.createElement("button"); mid.type = "button"; mid.className = "sugc";
   // The three lines are made once and only their text changes: replacing them while a press is in
   // progress (a bar's blur repaints the card) would take the click's target away and lose the click.
@@ -1311,23 +1378,33 @@ function sugCard(G, B, lv, on, seg) {
   // The level a tap on this bar leads to. Nothing taken: that bar's level. Taken: the same, except
   // that the outermost filled bar steps its side down one. A result with no PTO days is "give back".
   const aim = (side, n) => { const at = side === "L" ? base[0] : base[1]; return withSide(side, on && n === at ? n - 1 : n); };
-  const drop = () => { if (lad.ev && shown.keep != null) MAJHELD.add(shown.keep); shown.days.forEach(k => { if (k !== shown.keep || lad.ev) PTO.delete(k); }); };   // a reminder's own day anchors its group and stays; keep is null on a holiday group
+  // C2, C4: a card buys only workdays and holds what it buys; a step down or a swap releases only days this card holds. The
+  // anchor day of an Event or Reminder card is that anchor's, not the card's: a step that needs it takes it back as the anchor's.
+  const take = b => { const want = new Set(b.days);
+    for (const k of held) if (!want.has(k)) unput(k);
+    for (const k of b.days) { if (k !== lad.keep) put(k, { k: "c", id: of }); else if (!PTO.has(k)) { const g = GIVEN.get(k) || claimOf(k); put(k, g ? { k: g.k, id: g.id, prev: g.prev || null } : { k: "h" }); } } };
+  // The centre gives back what the card holds and, on an Event or Reminder card, the anchor day too: the card stays, untaken,
+  // and the event stays On Planner (GIVEN). BACK remembers the break so the next click takes it again (I4).
+  const drop = () => { BACK.set(of, held.concat(anc ? [lad.keep] : []).sort((a, b) => a - b).join(","));
+    held.forEach(unput);
+    if (anc) { const h = HOLD.get(lad.keep); unput(lad.keep); if (h && (h.k === "e" || h.k === "r")) GIVEN.set(lad.keep, { k: h.k, id: h.id, prev: h.prev || null }); } };
   function paint(pv) {
-    const b = pv ? breakAt(lad, ...withSide(pv.side, pv.n)) : shown, c = cost(b);
-    card.className = "sug" + (on ? " on" : "") + (c.over ? " over" : "") + (pv && b.key !== shown.key ? " pv" : "");
-    tTotal.textContent = `${plural(b.total, "day")} off`; tWhen.textContent = `${noYear(b.start)} – ${noYear(b.end)}`; tCost.textContent = plural(b.days.length, "PTO day") + (b.days.length ? " \u00b7 " + mult(b.total, b.days.length) : "");
-    { let nP = 0; for (let k = b.start; k <= b.end; k++) if (PRE.has(k)) nP++; tPre.textContent = nP ? `includes ${plural(nP, "pre-approved day")}` : ""; }
+    const b = pv ? breakAt(lad, ...withSide(pv.side, pv.n)) : shown, c = cost(b), prev = !!pv && b.key !== shown.key;
+    const f = pv ? fig(b) : now || fig(shown);   // at rest in a break someone else made, the card still reads that break (C5)
+    card.className = "sug" + (on ? " on" : "") + (c.over ? " over" : "") + (prev ? " pv" : "");
+    tTotal.textContent = `${plural(f.total, "day")} off`; tWhen.textContent = `${noYear(f.a)} – ${noYear(f.z)}`; tCost.textContent = plural(f.n, "PTO day") + (f.n ? " \u00b7 " + mult(f.total, f.n) : "");
+    { let nP = 0; for (let k = f.a; k <= f.z; k++) if (PRE.has(k)) nP++; tPre.textContent = nP ? `includes ${plural(nP, "pre-approved day")}` : ""; }
     mid.setAttribute("aria-pressed", on);
-    tAuto.textContent = on && b.key === shown.key && autoBreak(shown.days) ? "Auto" : "";
+    tAuto.textContent = on && !prev && held.some(autoTag) ? "Auto" : "";
     mid.title = tAuto.textContent ? "Placed by Auto-plan. Click to give this break back" : c.over ? (on ? `${plural(-c.left, "PTO day")} over your ${c.sy} balance` : `Uses ${plural(c.need, "PTO day")}; ${plural(Math.max(0, c.left), "day")} left in ${c.sy}`)
-                       : (on ? "Give this break back" : "Take this break");
+                       : (on ? "Give this break back" : `Take ${say(shown)}`);
     for (const { p, side, n } of pips) {
       const at = side === "L" ? base[0] : base[1], x = breakAt(lad, ...withSide(side, n)), cx = cost(x), t = breakAt(lad, ...aim(side, n));
-      p.className = "pip" + (n <= at ? " lit" : "") + (pv && pv.side === side && n <= pv.n && n > at ? " pv" : "") + (cx.over ? " dim" : "");
-      p.setAttribute("aria-pressed", on && n <= at);
+      p.className = "pip" + (on && atStep && n <= at ? " lit" : "") + (pv && pv.side === side && n <= pv.n && n > at ? " pv" : "") + (cx.over ? " dim" : "");
+      p.setAttribute("aria-pressed", on && atStep && n <= at);
       p.setAttribute("aria-label", `${plural(n, "step")} ${side === "L" ? "before" : "after"}: ${say(x)}`);
       p.title = !on ? `Take ${say(x)}` + (cx.over ? `. More than the ${plural(Math.max(0, cx.left), "PTO day")} left in ${cx.sy}` : "")
-              : n === at ? (t.days.length ? `Step back to ${say(t)}` : "Give this break back")
+              : atStep && n === at ? (t.days.length ? `Step back to ${say(t)}` : "Give this break back")
               : say(x) + (cx.over ? `. More than the ${plural(Math.max(0, cx.left), "PTO day")} left in ${cx.sy}` : "");
     }
   }
@@ -1341,9 +1418,9 @@ function sugCard(G, B, lv, on, seg) {
     p.addEventListener("mouseleave", leave); p.addEventListener("blur", leave);
     p.addEventListener("click", () => {
       const nb = breakAt(lad, ...aim(side, n));
-      if (on) drop();                                    // swap, not add: the group holds one break
-      if (nb.days.length) { nb.days.forEach(k => PTO.add(k)); SUGPICK.set(of, nb.key); }
-      else SUGPICK.delete(of);                           // stepped below the first paid step: given back
+      if (nb.days.length) take(nb);                      // swap, not add: the card holds one break
+      else held.forEach(unput);                          // stepped below the first paid step: given back
+      BACK.delete(of);
       // The card is about to be redrawn. sugQuiet keeps the bar just tapped showing the result, not
       // a preview, until the pointer leaves it; [3] is the live element, handed on by the redraw.
       candDays = new Set(); sugFocus = [of, side, String(n)]; sugQuiet = [of, side, n, null]; ptoChanged();
@@ -1353,24 +1430,28 @@ function sugCard(G, B, lv, on, seg) {
   mid.addEventListener("mouseleave", () => cand(null));
   // PTO-078: no Add/Remove button -- the centre of the card toggles the break.
   mid.addEventListener("click", () => {
-    if (on) { drop(); SUGPICK.delete(of); }
-    else { shown.days.forEach(k => PTO.add(k)); SUGPICK.set(of, shown.key); }
+    let nb = shown;
+    if (on) drop();
+    else { const bk = BACK.get(of);                      // the break this centre gave back, if the ladder still has it
+      if (bk) for (let l = 0; l <= lad.L.length; l++) for (let r = 0; r <= lad.R.length; r++) { const b = breakAt(lad, l, r); if (b.key === bk && b.days.every(k => !PTO.has(k) || mine.has(k))) nb = b; }
+      take(nb); BACK.delete(of); }
     candDays = new Set(); ptoChanged();
-    CELLS.get(shown.days[0])?.scrollIntoView({ block: "center", behavior: "smooth" });   // centre the week it starts in, as a break click does
+    CELLS.get(nb.days[0])?.scrollIntoView({ block: "center", behavior: "smooth" });   // centre the week it starts in, as a break click does
   });
   card.append(gL, mid, gR); paint();
   return card;
 }
 
 // ---------- Auto-plan (PTO-022) and its strategies (PTO-021) ----------
-// Auto-plan fills the plan the way a person would: it takes card positions, and where the cards run out, single
-// workdays beside a block of days off. The cards and the ENGINE block are unchanged. Lief, chat 32:
-//   - It keeps hand-placed and pre-approved days and plans around them; a rerun replaces only what the last run placed.
+// Auto-plan fills the plan the way a person would: it takes card positions, and where the cards run out, long weekends
+// beside a block of days off. The ENGINE block is unchanged. Rules A1 to A9 in docs/pto-rules.md (PTO-195):
+//   - A run first removes every Auto-tagged day, then plans. It never moves or removes any other day; Undo puts the page back.
+//   - It BUILDS ON an Event or Reminder day, pre-approved days and any card already taken (that card's further chevrons).
+//     It PLANS AROUND days placed by hand: nothing is offered that would join a break holding one or leave one workday beside it.
 //   - EVERY DAY IS USED (v0.6.x), unless Days to Use/Year says fewer. So the strategy's band is a preference, not a
 //     filter: days go to breaks of the strategy's length first, and to other breaks only when none of that length fits.
-//   - A LONG WEEKEND IS ANY BLOCK OF THE SCHEDULE'S DAYS OFF PLUS ONE WORKDAY BESIDE IT (v0.6.x; v0.6.w had it beside
-//     holiday blocks only). It names no weekday, so it holds on every schedule, and it never runs out, which is what
-//     lets every day be used. On Long weekends it is in the band; on the other strategies it takes the days left over.
+//   - A LONG WEEKEND (PTO-196, Lief, chat 41) is the most contiguous days off that up to two PTO days can make beside a block
+//     of days off, on either side or one each side. It names no weekday, so it holds on every schedule.
 //   - On Accrued nothing is placed ahead of accrual, and that rule wins over using every day; the result line says so.
 //   - Breaks are spread out by default (v0.6.x; a pill until then): two picks closer than auto_gap_days lose score.
 //     It is a preference between plans that use the same days and never costs a PTO day.
@@ -1407,20 +1488,19 @@ function autoSolve(cands, budget, o) {
 // <<< AUTOPLAN
 const AUTO_K = [["bal", "Balanced", "Any length: the most days off for your PTO"], ["long", "Long weekends", ""], ["week", "Weeks", ""], ["ext", "Extended", ""]];
 const autoBand = k => k === "bal" ? [1, 0] : META.auto.bands[k];
-const persDaySet = () => new Set([...PERS.flatMap(p => p.ev.map(([i]) => i)), ...MAJPTO.keys()]);   // PTO-193: the PTO day a promotion placed is built on like a reminder's, not planned around
-// A day stays Auto-plan's while it is PTO and its break is all Auto-plan's. Change a break by hand and it becomes
-// yours: the next run plans around it. A reminder's own PTO day is nobody's, since Auto-plan builds on it and never places it.
-function autoSync() {
-  for (const i of [...AUTO]) if (!PTO.has(i)) AUTO.delete(i);
-  if (!AUTO.size) return;
-  const own = persDaySet();
-  for (const x of segments()) if (x.p.some(k => AUTO.has(k)) && !x.p.every(k => AUTO.has(k) || own.has(k))) x.p.forEach(k => AUTO.delete(k));
-}
-const autoBreak = days => days.some(k => AUTO.has(k));
-function autoDrop() {
-  for (const i of AUTO) PTO.delete(i); AUTO.clear();
-  for (const [g, key] of [...SUGPICK]) if (!key.split(",").every(k => PTO.has(+k))) SUGPICK.delete(g);
-}
+const autoBreak = days => days.some(autoTag);
+// A1: every Auto-tagged day goes: a long weekend Auto holds, and a card step Auto-plan took. What the user took stays.
+function autoDrop() { for (const i of [...HOLD.keys()]) if (autoTag(i)) unput(i); }
+// I8: Undo ("Remove Auto-plan's days") puts back the holders as they stood before the last run, while nothing has changed
+// since, and removes every day that is still Auto-tagged: the page is as it was before Auto-plan placed anything.
+let AUTOUNDO = null, AUTOCANDS = [];
+const holdSig = () => JSON.stringify([holdRows(), givenRows()]);
+function holdLoad(rows, given) { PTO.clear(); HOLD.clear(); GIVEN.clear();
+  const one = r => ({ k: r[0], id: r[1] ?? undefined, a: !!r[2] });
+  for (const r of rows) if (isWork(r[0])) put(r[0], { k: r[1], id: r[2] ?? undefined, a: !!r[3], by: r[4] || undefined, prev: r[5] ? one(r[5]) : null });
+  for (const r of given) if (isWork(r[0]) && !PTO.has(r[0])) GIVEN.set(r[0], { k: r[1], id: r[2], prev: r[3] ? one(r[3]) : null }); }
+function autoUndo() { if (AUTOUNDO && AUTOUNDO.sig === holdSig()) holdLoad(AUTOUNDO.rows, AUTOUNDO.given); autoDrop();
+  AUTOUNDO = null; autoSay = "Auto-plan's days were removed."; ptoChanged(); }
 // On Accrued: what each day has in hand and has used before Auto-plan adds anything, and for each day the least
 // room any later hand-placed day of its year has. A pick must leave every day it takes, and every such later day, at zero or above.
 function autoRoom() {
@@ -1440,20 +1520,26 @@ function autoRoom() {
     return true; };
 }
 let autoSay = "";
-// Three things decide a plan, in this order, and the sums keep them in order: the PTO days it uses (AUTO_USE each); the
-// PTO days it spends on breaks of the strategy's length (AUTO_BAND each); then its days off, less the gap preference.
-const AUTO_USE = 1e5, AUTO_BAND = 1e3;
+// Four things decide a plan, in this order, and the sums keep them in order: the PTO days it uses (AUTO_USE each); the breaks
+// it builds on an Event or Reminder day (AUTO_ON each, A2); the PTO days it spends on breaks of the strategy's length
+// (AUTO_BAND each); then its days off, less the gap preference.
+const AUTO_USE = 1e5, AUTO_ON = 5e4, AUTO_BAND = 1e3;
 function autoPlan() {
-  autoDrop(); preBuild(); computeSugs();
+  const was = { rows: holdRows(), given: givenRows() };
+  autoDrop(); preBuild(); holdSync();
   const A = S.auto, M = META.auto, B = balance(), live = liveYears(), [lo, hi] = autoBand(A.k), budget = {};
   for (const y of YEARS) budget[y] = live.includes(y) && YF.sug.has(y) ? Math.max(0, Math.min(B[y].left, A.n ?? Infinity)) : 0;
-  const own = persDaySet(), hand = [...PTO].filter(k => !own.has(k)), fixed = segments().filter(x => x.p.some(k => !own.has(k)));
+  const hand = [...HOLD].filter(x => x[1].k === "h").map(x => x[0]), fixed = segments().filter(x => x.p.some(k => !isAnchor(k)));
   const cands = [], seen = new Set();
-  // One break on offer: its first and last day off, its PTO days, and the card position it is (none for a long weekend).
-  const offer = (start, end, all, g, key) => {
-    const days = all.filter(k => !PTO.has(k)), total = end - start + 1, id = days.join(",");
-    if (!days.length || seen.has(id)) return;
-    if (hand.some(k => k >= start - 2 && k <= end + 2)) return;                  // it would join a break of yours, or leave one workday beside it
+  // One break on offer: the PTO days it adds, and the card whose step it is (none for a long weekend). Its first and last day
+  // off are those of the whole break it makes, whoever holds the other PTO days in it.
+  const offer = (days, g, key) => {
+    const id = days.join(","); if (!days.length || seen.has(id)) return;
+    const add = new Set(days), off = k => add.has(k) || isOff(k); let start = days[0], end = days[days.length - 1];
+    while (start - 1 >= MINI && off(start - 1)) start--; while (end + 1 <= MAXI && off(end + 1)) end++;
+    const total = end - start + 1;
+    if (hand.some(k => k >= start - 2 && k <= end + 2)) return;                  // A3: it would join a break holding a day of yours, or leave one workday beside it
+    let on = false; for (let k = start; k <= end; k++) { if (!PTO.has(k)) continue; if (isAnchor(k)) on = true; else if (!g) return; }   // a long weekend joins no card's break
     const y0 = yearOf(days[0]), y1 = yearOf(days[days.length - 1]), c0 = days.filter(k => yearOf(k) === y0).length;
     if (!budget[y0] || (y1 !== y0 && !budget[y1])) return;
     seen.add(id);
@@ -1461,31 +1547,42 @@ function autoPlan() {
     // Balanced stays a mix and long weekends take only the days the cards leave over.
     const inBand = A.k === "bal" ? !!g : total >= lo && (!hi || total <= hi);
     let w = total, near = 0;
-    for (const x of fixed) { const d = x.b < start ? start - x.b - 1 : x.a - end - 1; if (d < M.gap) near += M.gapW * (1 - Math.max(0, d) / M.gap); }
+    for (const x of fixed) { if (x.a <= end && x.b >= start) continue; const d = x.b < start ? start - x.b - 1 : x.a - end - 1; if (d < M.gap) near += M.gapW * (1 - Math.max(0, d) / M.gap); }
     w -= near;
-    for (let k = start; k <= end; k++) if (own.has(k)) { w += 0.01; break; }     // a tie goes to the break that holds a reminder
-    cands.push({ a: start, b: end, v: w + (AUTO_USE + (inBand ? AUTO_BAND : 0)) * days.length, y0, c0, y1, c1: days.length - c0, days, g, key, total });
+    cands.push({ a: start, b: end, v: w + (AUTO_USE + (inBand ? AUTO_BAND : 0)) * days.length + (on ? AUTO_ON : 0), y0, c0, y1, c1: days.length - c0, days, g, key, total });
   };
+  // A2: every step of every card that is at rest; of a card already taken, the steps at or beyond where it stands.
   for (const G of SUGS) {
     const lad = G.lad; if (!YF.sug.has(yearOf(breakAt(lad, ...lad.rest).days[0]))) continue;
-    for (let l = 0; l <= lad.L.length; l++) for (let r = 0; r <= lad.R.length; r++) { const b = breakAt(lad, l, r); offer(b.start, b.end, b.days, G.key, b.key); }
+    if (lad.keep != null && !PTO.has(lad.keep)) continue;                        // its anchor was given back from the centre: not Auto-plan's to take
+    const held = cardDays(G.key), at = held.length ? stepOf(lad, held) : null;
+    for (let l = at ? at.l : 0; l <= lad.L.length; l++) for (let r = at ? at.r : 0; r <= lad.R.length; r++) { const b = breakAt(lad, l, r); offer(b.days.filter(k => !PTO.has(k)), G.key, b.key); }
   }
-  // The long weekend: each block of days off, with the workday after it, or the one before when the one after cannot be
-  // had. Offered only where two workdays (or a workday the schedule itself leaves alone) remain beyond it and no lone
-  // workday stands on the block's other side, so nothing is stranded. Where the run is one day a card step is that break.
-  const free = (w, step) => isWork(w) && !PTO.has(w) && isWork(w + step) && ((isWork(w + 2 * step) && !PTO.has(w + 2 * step)) || PTO.has(w + step) || loneBySched(w + step));   // PTO-193: a PTO day two on would leave the workday between alone
-  const lone = (i, step) => isWork(i) && !isWork(i + step) && !loneBySched(i);
+  // A5, the long weekend (PTO-196): for each block of days off -- with any Event, Reminder or pre-approved day that already
+  // stands against it -- the most contiguous days off that up to two PTO days can make: one or two before, one or two after,
+  // or one each side. Fewer PTO days wins a tie, then the earlier date. Nothing is offered that strands a workday (C9). Where
+  // the winner costs two days the best one-day long weekend is offered as well, so an odd day left over can still be used (A6).
+  const freeW = w => isWork(w) && !PTO.has(w);
+  const lw = (i, b) => { const out = [];
+    for (const [nb, na] of [[0, 1], [1, 0], [1, 1], [0, 2], [2, 0]]) {
+      const days = [...range(i - nb, i - 1), ...range(b + 1, b + na)]; if (!days.every(freeW)) continue;
+      const add = new Set(days), off = k => add.has(k) || isOff(k); let s = days[0], e = days[days.length - 1];
+      while (s - 1 >= MINI && off(s - 1)) s--; while (e + 1 <= MAXI && off(e + 1)) e++;
+      if ([[s - 1, -1], [e + 1, 1]].some(([w, st]) => freeW(w) && !freeW(w + st) && !loneBySched(w))) continue;   // one workday left alone
+      out.push({ days, n: days.length, total: e - s + 1, s }); }
+    return out.sort((p, q) => q.total - p.total || p.n - q.n || p.s - q.s || p.days[0] - q.days[0]); };
   for (let i = 0; i < NDAYS; i++) {
-    if (!regOff(i) || isPast(i)) continue;
-    let b = i; while (b + 1 < NDAYS && regOff(b + 1)) b++;
-    if (!(i > 0 && regOff(i - 1))) {
-      if (free(b + 1, 1) && !lone(i - 1, -1)) offer(i, b + 1, [b + 1], null, null);
-      else if (free(i - 1, -1) && !lone(b + 1, 1)) offer(i - 1, b, [i - 1], null, null);
-    }
+    if (!isOff(i) || isPast(i)) continue;
+    let b = i; while (b + 1 < NDAYS && isOff(b + 1)) b++;
+    if (!(i > 0 && isOff(i - 1))) { const opts = lw(i, b);
+      if (opts.length) { offer(opts[0].days, null, null); if (opts[0].n > 1) { const one = opts.find(o => o.n === 1); if (one) offer(one.days, null, null); } } }
     i = b;
   }
+  AUTOCANDS = cands;
   const picks = autoSolve(cands, budget, { gap: M.gap, gapW: M.gapW, ok: autoRoom() });
-  for (const c of picks) { c.days.forEach(k => { PTO.add(k); AUTO.add(k); }); }
+  // A4: a card step is held by that card, with the Auto tag; a long weekend is held by Auto.
+  for (const c of picks) { if (c.g) for (const k of cardDays(c.g)) { const h = HOLD.get(k); if (h.by) HOLD.set(k, { k: "c", id: c.g, a: h.a }); }   // a break the card adopted is the card's from here
+    c.days.forEach(k => put(k, c.g ? { k: "c", id: c.g, a: true } : { k: "a" })); }
   const nP = picks.reduce((s, c) => s + c.days.length, 0), nO = picks.reduce((s, c) => s + c.total, 0), name = AUTO_K.find(x => x[0] === A.k)[1];
   const left = YEARS.filter(y => budget[y] > 0).map(y => [y, budget[y] - picks.reduce((s, c) => s + c.days.filter(k => yearOf(k) === y).length, 0)]).filter(e => e[1] > 0);
   const why = S.pin.mode === "accrued" ? "they would be ahead of accrual" : "no room is left beside your own breaks";
@@ -1493,6 +1590,7 @@ function autoPlan() {
     ? `${name}: ${plural(picks.length, "break")}, ${plural(nO, "day")} off for ${plural(nP, "PTO day")}.` + (left.length ? ` Not placed: ${left.map(([y, n]) => `${n} in ${y}`).join(", ")} (${why}).` : "")
     : YEARS.some(y => budget[y] > 0) ? `${name}: nothing could be placed (${why}).` : "No PTO days are left to use in the years shown.";
   selDay = null; curBreak = null; candDays = new Set(); ptoChanged();
+  AUTOUNDO = { rows: was.rows, given: was.given, sig: holdSig() };
   if (picks.length) CELLS.get(picks[0].days[0])?.scrollIntoView({ block: "center", behavior: "smooth" });
 }
 function buildAuto() {
@@ -1502,12 +1600,12 @@ function buildAuto() {
     b.addEventListener("click", () => { S.auto.k = k; renderAuto(); scnKeep(); }); st.appendChild(b); }
   n.addEventListener("input", () => { const d = n.value.replace(/\D/g, "").slice(0, 3); n.value = d; S.auto.n = d === "" ? null : +d; scnKeep(); });
   $("au-go").addEventListener("click", autoPlan);
-  $("au-undo").addEventListener("click", () => { autoDrop(); autoSay = "Auto-plan's days were removed."; ptoChanged(); });
+  $("au-undo").addEventListener("click", autoUndo);
 }
 function renderAuto() {
   for (const b of $("au-strat").children) b.setAttribute("aria-pressed", b.dataset.k === S.auto.k);
   const n = $("au-n"), v = S.auto.n === null ? "" : String(S.auto.n); if (n.value !== v) n.value = v;
-  $("au-undo").hidden = !AUTO.size; $("au-msg").textContent = autoSay; autoSay = "";
+  $("au-undo").hidden = !AUTOUNDO && ![...HOLD.keys()].some(autoTag); $("au-msg").textContent = autoSay; autoSay = "";
 }
 
 // ---------- PTO segments + request ----------
@@ -1617,7 +1715,7 @@ function renderBlocks() {
     const del = document.createElement("button");
     del.type = "button"; del.className = "bx"; del.textContent = "\u00d7";
     del.title = "Remove this break"; del.setAttribute("aria-label", `Remove ${brkTitle(x)}, ${plural(x.p.length, "PTO day")}`);
-    del.addEventListener("click", () => { x.p.forEach(k => PTO.delete(k)); BRKNAME.delete(x.a); if (curBreak === x.a) curBreak = null; ptoChanged(); });
+    del.addEventListener("click", () => { x.p.forEach(unclick);   /* K8 */ BRKNAME.delete(x.a); if (curBreak === x.a) curBreak = null; ptoChanged(); });
     if (autoBreak(x.p)) { const g = document.createElement("span"); g.className = "tag auto"; g.textContent = "Auto"; g.title = "Placed by Auto-plan. Change it and it becomes yours"; head.append(t, g, del); }
     else head.append(t, del);
     const go = document.createElement("button"); go.type = "button"; go.className = "bgo";
@@ -1722,7 +1820,7 @@ const disarmClear = () => { const c = $("clear"); if (!c.dataset.arm) return; de
 $("clear").addEventListener("click", ev => {
   ev.stopPropagation();
   const c = $("clear");
-  if (c.dataset.arm) { PTO.clear(); BRKNAME.clear(); SUGPICK.clear(); selDay = null; curBreak = null; disarmClear(); ptoChanged(); toast("All PTO cleared."); }
+  if (c.dataset.arm) { [...PTO].forEach(unclick); BRKNAME.clear(); BACK.clear();   /* K7: every PTO day is cleared as if clicked */ selDay = null; curBreak = null; disarmClear(); ptoChanged(); toast("All PTO cleared."); }
   else { c.dataset.arm = 1; c.setAttribute("aria-label", "Confirm clearing all PTO"); toast("Click Confirm to clear all PTO, or anywhere else to cancel."); clearTimeout(c.t); c.t = setTimeout(disarmClear, 6000); }
 });
 // backing out: Escape, or a click anywhere else
@@ -1978,15 +2076,15 @@ $("pre-form").addEventListener("submit", ev => {
   if (ib - ia > 184) return preErr("A range can cover six months at most.", Bx);
   const days = []; for (let k = ia; k <= ib; k++) if (!dayOff(k) && !PRE.has(k)) days.push(k);
   if (!days.length) return preErr(ia === ib && PRE.has(ia) ? "That day is already entered." : "No workdays there: non-workdays, holidays, or days already entered.", A);
-  days.forEach(k => { PRE.add(k); PTO.delete(k); }); A.value = ""; Bx.value = ""; preErr(""); ptoChanged();
+  days.forEach(k => { PRE.add(k); unput(k); }); A.value = ""; Bx.value = ""; preErr(""); ptoChanged();
   CELLS.get(days[0])?.scrollIntoView({ block: "center", behavior: "smooth" });
 });
 for (const k of ["pre-a", "pre-b"]) { maskOn($(k)); $(k).addEventListener("input", () => { if ($("pre-err").textContent) preErr(""); }); }
 
 // ---------- wiring ----------
-function ptoChanged() { majDemote(); preBuild(); autoSync(); renderAuto(); computeSugs(); refreshYear(); renderDetail(); renderSugs(); renderPre(); renderBlocks(); renderMeter(); renderPersonal(); renderInputs(); }
-function baseChanged() { ptoChanged(); }   // computeSugs now runs inside ptoChanged: personal anchors depend on the PTO set
-function filtersChanged() { computeSugs(); refreshYear(); renderDetail(); renderTree(); renderSugs(); renderBlocks(); }   // renderBlocks: a break is named from what is shown (PTO-139)
+function ptoChanged() { preBuild(); holdSync(); if (TREE_DIRTY) { TREE_DIRTY = false; renderTree(); } renderAuto(); refreshYear(); renderDetail(); renderSugs(); renderPre(); renderBlocks(); renderMeter(); renderPersonal(); renderInputs(); }
+function baseChanged() { ptoChanged(); }   // the cards are built inside ptoChanged (holdSync): personal anchors depend on the PTO set
+function filtersChanged() { ptoChanged(); renderTree(); }   // what is shown decides the anchors, so the holders are settled again; renderBlocks: a break is named from what is shown (PTO-139)
 
 // ---------- scenarios (PTO-009) ----------
 // Three scenarios, drawn as tabs in the header. Each is a whole plan: PTO days per year, the weekly
@@ -2014,12 +2112,12 @@ function snapshot() {
     pin: { mode: S.pin.mode, cad: S.pin.cad, pay: S.pin.pay },
     start: { d: S.start.d, bal: S.start.bal, per: S.start.per },
     pre: [...PRE].sort((a, b) => a - b), prename: [...PRENAME],
-    cal: { leaf: [...LEAF], ev: [...EVS], mp: [...MAJPTO], uh: [...US_HID], uc: [...US_CAL], mh: [...MAJHELD], ib: BANK.filter(h => INBANK[h.id]).map(h => h.id) },
+    cal: { leaf: [...LEAF], ev: [...EVS], uh: [...US_HID], uc: [...US_CAL], ib: BANK.filter(h => INBANK[h.id]).map(h => h.id) },
     pto: [...PTO].sort((a, b) => a - b),
     pers: PERS.map(p => ({ id: p.id, m: p.m, d: p.d, name: p.name, named: !!p.named, mode: p.mode })),
     brk: [...BRKNAME].map(([k, r]) => [k, { name: r.name, days: (r.days || []).slice(), user: !!r.user, pers: !!r.pers }]),
-    pick: [...SUGPICK],
-    auto: { k: S.auto.k, n: S.auto.n }, autod: [...AUTO].sort((a, b) => a - b) };
+    hold: holdRows(), given: givenRows(),   // PTO-195: who holds each PTO day; replaces pick, autod, cal.mp and cal.mh
+    auto: { k: S.auto.k, n: S.auto.n } };
 }
 // Draw a stored scenario, or the defaults when it holds nothing. Everything read from storage is
 // checked on the way in: a damaged entry costs that entry, never the page.
@@ -2053,14 +2151,27 @@ function applyScenario(d) {
   US_HID.clear(); for (const k of arr(cal.uh)) if (k === "in" || BANK_BY_ID[k]) US_HID.add(k);
   US_CAL.clear(); for (const k of arr(cal.uc)) if (BANK_BY_ID[k] && !US_HID.has(k)) US_CAL.add(k);
   CYC.clear(); for (const h of BANK) INBANK[h.id] = Array.isArray(cal.ib) ? cal.ib.includes(h.id) : !!S.bank[h.id];   // a plan kept before PTO-178: the set as saved
-  MAJHELD.clear(); for (const i of arr(cal.mh)) if (Number.isInteger(i)) MAJHELD.add(i);
-  MAJPTO.clear(); for (const r of arr(cal.mp)) if (Array.isArray(r) && Number.isInteger(r[0]) && (BY_ID.has(r[1]) || (typeof r[1] === "string" && BANK_BY_ID[r[1].slice(1)]))) MAJPTO.set(r[0], r[1]);
   if (LEAF.size) { const was = [...BY_ID.values()].map(e => [e, e.tier]); LEAF.clear(); for (const [e, t] of was) t === e.t0 ? EVS.delete(e.id) : EVS.set(e.id, t); }   // PTO-177: a subcategory no longer holds a state
   offBuild(true);   // PTO-190: the days the Official events make days off
   PRE.clear(); for (const i of arr(d.pre)) if (Number.isInteger(i) && inRange(i)) PRE.add(i);
   PRENAME.clear(); for (const e of arr(d.prename)) if (Array.isArray(e) && Number.isInteger(e[0]) && typeof e[1] === "string") PRENAME.set(e[0], e[1].slice(0, 40));
-  PTO.clear(); for (const i of arr(d.pto)) if (Number.isInteger(i) && inRange(i) && !PRE.has(i)) PTO.add(i);
-  AUTO.clear(); for (const i of arr(d.autod)) if (PTO.has(i)) AUTO.add(i);
+  // PTO-195: the holders. A plan kept before it has no `hold`: its days are read from pto, cal.mp (promoted events), cal.mh
+  // (given back), autod (Auto-plan's) and pick (card positions); holdSync then settles whatever no longer fits.
+  PTO.clear(); HOLD.clear(); GIVEN.clear(); let legacy = false;
+  { const okE = id => BY_ID.has(id) || (typeof id === "string" && !!BANK_BY_ID[id.slice(1)]), okD = i => Number.isInteger(i) && inRange(i) && !PRE.has(i);
+    const okH = (k, id) => k === "h" || k === "a" || (k === "c" && typeof id === "string") || (k === "e" && okE(id)) || (k === "r" && Number.isInteger(id));
+    const pv = r => Array.isArray(r) && (r[0] === "h" || r[0] === "a" || (r[0] === "c" && typeof r[1] === "string")) ? { k: r[0], id: r[1] ?? undefined, a: !!r[2] } : null;
+    if (Array.isArray(d.hold)) {
+      for (const r of d.hold) if (Array.isArray(r) && okD(r[0]) && okH(r[1], r[2])) put(r[0], { k: r[1], id: r[2] ?? undefined, a: !!r[3], by: r[4] === "h" ? "h" : undefined, prev: pv(r[5]) });
+      for (const r of arr(d.given)) if (Array.isArray(r) && okD(r[0]) && !PTO.has(r[0]) && (r[1] === "e" ? okE(r[2]) : r[1] === "r" && Number.isInteger(r[2]))) GIVEN.set(r[0], { k: r[1], id: r[2], prev: pv(r[3]) });
+    } else {
+      legacy = true; for (const i of arr(d.pto)) if (okD(i)) put(i, { k: "h" });
+      const mh = new Set(arr(cal.mh));
+      for (const r of arr(cal.mp)) if (Array.isArray(r) && okD(r[0]) && okE(r[1])) { if (PTO.has(r[0])) HOLD.set(r[0], { k: "e", id: r[1], prev: null }); else if (mh.has(r[0])) GIVEN.set(r[0], { k: "e", id: r[1], prev: null }); }
+      for (const i of arr(d.autod)) if (HOLD.get(i)?.k === "h") HOLD.set(i, { k: "a" });
+      for (const e of arr(d.pick)) if (Array.isArray(e)) { const g = String(e[0]), own = /^(?:p:\d+:|e:)(\d+)$/.exec(g);
+        for (const s of String(e[1]).split(",")) { const i = +s, h = HOLD.get(i); if (h && (h.k === "h" || h.k === "a") && !(own && +own[1] === i)) HOLD.set(i, { k: "c", id: g, a: h.k === "a" }); } }
+    } }
   { const a = obj(d.auto); S.auto = { k: AUTO_K.some(x => x[0] === a.k) ? a.k : "bal", n: Number.isInteger(a.n) && a.n >= 0 && a.n <= 366 ? a.n : null }; }
   for (const r of arr(d.pers)) {
     if (!r || !persValid(mmdd(r.m, r.d)) || PERS.some(p => p.m === r.m && p.d === r.d)) continue;
@@ -2069,9 +2180,10 @@ function applyScenario(d) {
     persSeq = Math.max(persSeq, p.id); place(p); PERS.push(p);
   }
   PERS.sort((a, b) => a.m - b.m || a.d - b.d);
+  if (legacy) for (const [i, h] of [...HOLD]) if (h.k === "h") { const c = claimOf(i); if (c) HOLD.set(i, { k: c.k, id: c.id, prev: null }); }   // before PTO-195 any PTO on a reminder's or an On Planner event's workday was its anchor
   BRKNAME.clear(); for (const e of arr(d.brk)) if (Array.isArray(e) && e[1] && typeof e[1].name === "string")
     BRKNAME.set(e[0], { name: e[1].name, days: arr(e[1].days).slice(), user: !!e[1].user, pers: !!e[1].pers });
-  SUGPICK.clear(); for (const e of arr(d.pick)) if (Array.isArray(e)) SUGPICK.set(String(e[0]), String(e[1]));
+  BACK.clear(); AUTOUNDO = null;
   selDay = null; curBreak = null; candDays = new Set(); disarmClear();
   startYears(); prune(); renderStart(); renderSchedule(); ptoChanged(); filtersChanged(); requestAnimationFrame(startShow);
 }
@@ -2194,7 +2306,7 @@ document.addEventListener("click", disarmMand);
 $("mand-add").addEventListener("click", () => { if (S.mand.list.length < 12) { S.mand.list.push({ name: "Break", a: "", b: "" }); S.mand.k ||= "custom"; mandFocus = true; schedChanged(); } });
 $("sdef").addEventListener("click", schedDefault);
 $("swapwk").addEventListener("click", () => { if (S.week2) { [S.weekOff, S.week2] = [S.week2, S.weekOff]; schedChanged(); } });
-prune(); buildYear(); buildPkg(); buildInputs(); buildYearPills(); buildAuto(); renderStart(); renderSchedule(); renderPersonal(); renderTree(); computeSugs(); ptoChanged();
+prune(); buildYear(); buildPkg(); buildInputs(); buildYearPills(); buildAuto(); renderStart(); renderSchedule(); renderPersonal(); renderTree(); ptoChanged();
 scnInit();
 
 // ---------- PTO-145: state report ----------

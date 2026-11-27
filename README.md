@@ -45,7 +45,10 @@ Hooks in `tools/hooks` refuse a commit that breaks any of these. They are not ad
 5. **Every cited ID must already be a row.** `pto new` comes first.
 6. **The record must pass `pto check`** — unique IDs, allowed categories and statuses, a decisions
    file for every row whose first line matches the row, plain ASCII, sorted.
-7. **If `tools/tests/run` exists it must pass.**
+7. **If `tools/tests/run` exists it must pass.** It runs the engine and Auto-plan tests on every commit, and the headless
+   page test (`tools/tests/page.js`, PTO-195) when the commit changes `build/page/`, `build/source/`, `build/scripts/` or `tools/tests/`. The page
+   test needs node, playwright and Chrome, which the cloud workspace has. `tools/tests/run --full` runs the whole matrix
+   (about an hour): run it before a publish that changes behavior.
 
 `git commit --no-verify` bypasses all of this and is never used.
 
