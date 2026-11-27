@@ -2,9 +2,10 @@
 
 The single source for how PTO days, PTO Maxxer cards, events, reminders and Auto-plan act on one another.
 Written in chat 42 (11/26/2026) from the page as it stands at v0.7.46 and from the decisions already on record.
-**Status: section 0 is built. Sections 1 to 8 are decided (Lief, chat 42: build on the defaults of section 9, subject to
-iteration, testing and confirmation) and not yet built.** The page is rebuilt to this file and tested against it; where the
-page and this file disagree after that build, this file wins or is corrected in the same commit.
+**Status: built at v0.7.47 (chat 43, 11/26/2026), on the defaults of section 9 (Lief, chat 42: build on the defaults, subject to
+iteration, testing and confirmation).** The page is tested against this file by `tools/tests/page.js`; where the page and this
+file disagree, this file wins or is corrected in the same commit. Section 11 lists what the build settled that this file had
+left open, each for his review.
 
 Lief reviews this file for direction, not case by case (chat 42). The cases are generated and checked by the
 test in section 8, not read by a person. Section 9 lists the six points where this file changes a behavior he
@@ -12,7 +13,8 @@ has seen or settled; everything else restates what is already built and approved
 
 Section 0 holds the event states and everything each one shows (moved here whole from the former `docs/tiers.md`, which this file
 replaces). The card ladder (which days each chevron reaches) is the engine tested by `tools/tests/engine.js` and is not
-changed by this file, except for rule C1.
+changed by this file, except for rule C1. In the page the holder record is `HOLD`, with `GIVEN` for a day given back from a
+card's centre; `holdSync()` settles the rules after every change. Names are in `docs/page-notes.md`, v0.7.47.
 
 ## 0. Event states (built and approved, chats 37 to 41)
 
@@ -29,7 +31,7 @@ its tier. Numbers are the values in `events.tsv`, `curation.tsv` and the page (`
 | Days in your selection | Listed, bold | Listed, bold | Listed, regular | Not listed |
 | Day details | Main list, "Official" | Main list, "Major" | Main list, "On calendar" | Under "more, not on the calendar", "Off" |
 | Show on calendar event row look | Bold, outlined (no underline, v0.7.w: it read as a link) | Bold | Regular | Faint, hollow swatch |
-| PTO Maxxer card | One for its block of days off | On a regular day off: one for its block, unless a holiday already anchors it. On a workday: only once that day is PTO | None | None |
+| PTO Maxxer card | One for its block of days off | On a regular day off: one for its block, unless a holiday already anchors it. On a workday: only while that day is its own PTO day (H3), or was given back from the card's centre | None | None |
 | Names a card and a break | Yes, first | Yes, after Official | No | No |
 | Auto-plan | Builds on its card | Builds on its card when one exists | Not used | Not used |
 | Search | Found | Found | Found | Found |
@@ -80,15 +82,15 @@ Past days and days before the Starting Date are outside every rule: nothing is p
 
 ## 2. Who holds a PTO day
 
-Every PTO day has exactly one holder, recorded when the day is placed. This one record replaces the page's
-separate lists (`MAJPTO`, `MAJHELD`, `AUTO`, `SUGPICK`, `SUGHELD`, and the reminder-day special case).
+Every PTO day has exactly one holder, recorded when the day is placed. This one record replaced the page's
+separate lists (`MAJPTO`, `MAJHELD`, `AUTO`, `SUGPICK`, `SUGHELD`, and the reminder-day special case) at v0.7.47.
 
 | Holder | The day was placed by | Auto tag |
 |---|---|---|
 | Hand | A click on the calendar | never |
 | Card (a named card) | A chevron or the centre of that PTO Maxxer card; or Auto-plan taking a step of that card | yes, when Auto-plan placed it |
-| Event (a named event) | Stepping the event, or a US holiday, to On Planner | never |
-| Reminder (a named reminder) | The reminder's own day taken as PTO | never |
+| Event (a named event) | Stepping the event, or a US holiday, to On Planner; or a calendar click on the workday of an event that is On Planner | never |
+| Reminder (a named reminder) | The reminder's own day taken as PTO: its PTO button, or a calendar click on its workday | never |
 | Auto | An Auto-plan long weekend that is no card's step | always |
 
 Anchor holders are Event and Reminder: the day is the reason its card exists.
@@ -99,10 +101,10 @@ Anchor holders are Event and Reminder: the day is the reason its card exists.
 |---|---|
 | H1 | One holder per PTO day. A day that stops being PTO has no holder. |
 | H2 | A holder changes only by H3, H4, H5 or A4. |
-| H3 | **Promotion takes the day over.** Stepping an event to On Planner, or taking a reminder's day, makes that day Event or Reminder held even if Hand, a Card or Auto held it. The earlier holder is remembered. |
+| H3 | **Promotion takes the day over.** Stepping an event to On Planner, or taking a reminder's day, makes that day Event or Reminder held even if Hand, a Card or Auto held it. The earlier holder is remembered. A card or Auto-plan that buys a run across the workday of a reminder not taken, or of an event that is On Planner without its day, holds that day itself: nothing is promoted by being bought through. |
 | H4 | **Demotion returns it.** When the event or reminder lets the day go by a step in the Events lists, the day returns to the remembered holder if there was one, and otherwise stops being PTO. |
-| H5 | **Adoption.** After any change, if the Hand days in one break are exactly a step of a card whose block that break covers, and that card holds nothing, the card takes those days as its holder. The bars then stand at that step. |
-| H6 | A day that becomes a day off (kind 1 to 5) stops being PTO. PTO placed by hand on a day an event later makes Official comes back as Hand when the event leaves Official (as built, v0.7.42). |
+| H5 | **Adoption.** After any change, if the Hand days in one break are exactly a step of a card whose block that break covers, and that card holds nothing, the card takes those days as its holder. The bars then stand at that step. Adoption is worked out afresh after every change from the hand-made days, so the order of the clicks does not matter; cards are tried in date order and the first that fits takes the break. The days become the card's own for good once one of its chevrons is clicked or Auto-plan builds on it. |
+| H6 | A day that becomes a day off (kind 1 to 5) stops being PTO. The holder of a day an event later makes Official is kept and comes back when the event leaves Official (as built for hand days, v0.7.42; every holder since v0.7.47). |
 
 ## 4. Card rules
 
@@ -110,9 +112,9 @@ Anchor holders are Event and Reminder: the day is the reason its card exists.
 |---|---|
 | C1 | **Edges.** To a card, every day off and every PTO day it does not hold is an edge. A chevron stops at an edge and never buys it; the next chevron continues on the far side. |
 | C2 | A card buys only workdays. The days it buys are held by that card. |
-| C3 | **Taken.** A card reads as taken when it holds at least one day; an Event or Reminder card also when its anchor day is PTO. No other break lights a card. |
-| C4 | **Giving back.** The centre, or stepping a chevron down, releases only days that card holds. On an Event or Reminder card the centre also gives back the anchor day; the card stays, untaken, and the event stays On Planner. A second click takes it again. |
-| C5 | **Figures.** A card shows the whole break its block sits in: first and last day off, total days off, every PTO day in it whoever holds it, and the ratio of the two. Every card in one break shows the same figures. |
+| C3 | **Taken.** A card reads as taken when it holds at least one day; an Event or Reminder card also when its anchor day is PTO. No other break lights a card. What a card holds is always one of its steps: when a change leaves it holding days that are no step (K3, a new edge inside its run), those days pass to Hand and the card is at rest; H5 may then adopt them. |
+| C4 | **Giving back.** The centre, or stepping a chevron down, releases only days that card holds. On an Event or Reminder card the centre also gives back the anchor day; the card stays, untaken, and the event stays On Planner. A second click takes the same break again. |
+| C5 | **Figures.** A card shows the whole break its block sits in: first and last day off, total days off, every PTO day in it whoever holds it, and the ratio of the two. Every card in one break shows the same figures, taken or not. A card whose block is in no break shows the whole break its first paid step would make; a chevron under the pointer shows the whole break that step would make. |
 | C6 | The balance warning on a chevron counts only the days that chevron would add. |
 | C7 | **Which cards exist** (as built): one per block of days off that holds a holiday or Official day; one per short Leave/Shutdown or Pre-approved run with no holiday in its block; one per reminder (on a day off: its block; on a workday: only while its day is PTO or was given back from its centre); one per On Planner event on the same terms as a reminder. No card inside a long Leave/Shutdown. |
 | C8 | **Names** (as built): Official names first, then On Planner, by date; the first two; three or more Official give the month. |
@@ -126,8 +128,8 @@ Anchor holders are Event and Reminder: the day is the reason its card exists.
 | K2 | Click a Hand day | It stops being PTO. |
 | K3 | Click a Card day | It stops being PTO. If what the card still holds is one of its steps, the bars stand there; if not, the rest pass to Hand and the card is at rest. |
 | K4 | Click an Auto-tagged day | It stops being PTO. The rest of that break loses its Auto tag (as built: a break changed by hand is the user's). |
-| K5 | Click an Event day | It stops being PTO and the event steps down to On Calendar (as built). The card goes with it. |
-| K6 | Click a Reminder day | It stops being PTO. The reminder's card goes, as a workday reminder without PTO has none (as built). |
+| K5 | Click an Event day | It stops being PTO and the event steps down to On Calendar (as built). The card goes with it; what the card held passes to Hand. A US holiday does the same (E5; until v0.7.46 it stayed On Planner). |
+| K6 | Click a Reminder day | It stops being PTO. The reminder's card goes, as a workday reminder without PTO has none (as built); what the card held passes to Hand. The reminder's own PTO button, Clear and removal take the card's days with the day (Lief, chat 10, unchanged). |
 | K7 | Reset in PTO Requests | Every PTO day is cleared as if clicked: K2 to K6 apply to each. Pre-approved and Leave/Shutdown stay. |
 | K8 | Remove one PTO Requests card | The PTO days of that break are cleared as if clicked. |
 
@@ -145,11 +147,11 @@ Anchor holders are Event and Reminder: the day is the reason its card exists.
 
 | # | Rule |
 |---|---|
-| A1 | A run first removes every Auto-tagged day, then plans. It never moves or removes any other day. Undo restores the state before the run. |
-| A2 | **What it builds on.** Event and Reminder days, Pre-approved days, and any card that is already taken: it may take that card's further chevrons. |
+| A1 | A run first removes every Auto-tagged day, then plans. It never moves or removes any other day. Undo ("Remove Auto-plan's days") removes every Auto-tagged day: the page is as it was before Auto-plan placed anything. |
+| A2 | **What it builds on.** Event and Reminder days, Pre-approved days, and any card that is already taken: it may take that card's further chevrons. Among plans that use the same number of days, one that places a break on an Event or Reminder day is preferred, ahead of the strategy's own length (P8). |
 | A3 | **What it plans around.** Hand days: it offers nothing that would join a break holding a Hand day or leave one workday beside it. |
 | A4 | A card step it takes is held by that card with the Auto tag; a long weekend that is no card's step is held by Auto. |
-| A5 | **Long weekend** (PTO-196): for a block of days off, the most contiguous days off that up to two PTO days can make, on either side or one each side. Fewer PTO days wins a tie, then the earlier date. |
+| A5 | **Long weekend** (PTO-196): for a block of days off, the most contiguous days off that up to two PTO days can make, on either side or one each side. Fewer PTO days wins a tie, then the earlier date (so an ordinary weekend takes the Thursday and Friday before it). Where that costs two days the best one-day long weekend of the block is on offer too, so an odd day left over is still used (A6). An Event, Reminder or pre-approved day against the block counts as part of it; a long weekend never joins a break a card holds. |
 | A6 | Every available day in the years shown is used, up to Days to Use/Year, unless A3, C9 or accrual prevents it; the message line says how many were not placed and why (as built). |
 | A7 | On Accrued, nothing is placed ahead of accrual (as built). |
 | A8 | The four strategies differ only in which break lengths they prefer (`settings.tsv`). All four see the same offers. |
@@ -157,13 +159,26 @@ Anchor holders are Event and Reminder: the day is the reason its card exists.
 
 ## 8. The test (replaces spot checks)
 
-Kept in `tools/tests` and run on every commit. It drives the real page headless. Cases are generated, not listed.
+`tools/tests/page.js`, with its harness `tools/tests/page-lib.js`. It drives the real page in headless Chrome through the page's own
+controls (calendar cells, card bars and centres, Day details rows, the reminder form, Auto-plan's buttons, Reset), with the clock
+held at 11/26/2026 so every day of the window stays in the future. Cases are generated, not listed.
 
-**Generated from:**
-- Schedule: Mon-Fri, 4x10, 9/80, 2-2-3.
-- Block: a holiday on each weekday; two holidays in one week; a holiday at a year boundary.
-- A second holder (none, Hand, Event, Reminder, Auto, Pre-approved, another card) on each workday within five workdays of the block.
-- Action: every chevron; centre on and off; a calendar click on every held day; Reset; every event step; each Auto-plan strategy, twice; Undo; save and reload.
+- **On a commit** that changes the page, the source tables or the tests, `tools/tests/run` runs the named cases and one setup in every 31 of the
+  matrix (about two minutes). A commit that changes neither runs the engine and Auto-plan tests only.
+- **`tools/tests/run --full`** runs the named cases and the whole matrix (about an hour). Run it before a publish that changes
+  how PTO days, cards, events, reminders or Auto-plan behave.
+
+**Generated from** (1,540 setups; the 385 where the holiday falls on the schedule's own day off do not apply, which leaves the
+year boundary to Mon-Fri):
+- Schedule: Mon-Fri, 4x10 (Fri to Sun off), 9/80, 2-2-3.
+- Block: an employer holiday (an event stepped to Official) on each weekday of the week of 03/08/2027; two in that week (Tuesday and
+  Thursday); one on 12/31/2027, a block across the year boundary. Employer Holidays are all unticked so the block stands alone.
+- A second holder: none; Hand, Event, Reminder, Auto and Pre-approved on each of the five workdays either side of the block;
+  another card (a reminder's card one or two runs of workdays away, on either side, bought back toward the block).
+- Action: every chevron, the centre off and on again, the same chevron again (a step down); the centre from rest and back; a
+  calendar click, and the click that puts it back, on every day another holder has and on the first, middle and last day of each
+  card; Reset; a PTO Requests card removed; every event step on the second holder's day; each Auto-plan strategy, twice, then each
+  after the others, then Undo; save and reload; the second holder and two hand days in every order, then a chevron.
 
 **Checked after every action:**
 
@@ -171,16 +186,20 @@ Kept in `tools/tests` and run on every commit. It drives the real page headless.
 |---|---|
 | I1 | Every PTO day has exactly one holder; no holder without a PTO day. |
 | I2 | No PTO on a day off, a past day or a day outside the window. |
-| I3 | A card action changes only days that card holds or buys. |
-| I4 | Give back, then take again: the page is as it was. |
-| I5 | All cards in one break show the same days off, PTO days and ratio, equal to a direct count on the calendar. |
+| I3 | A card action adds or removes only days that card holds or buys (on an Event or Reminder card, its anchor day too). A holder may change name without a day changing (H5). |
+| I4 | Give back from the centre, then take again: the page is as it was. |
+| I5 | All cards in one break show the same days off, PTO days and ratio, equal to a direct count on the calendar as drawn. |
 | I6 | Header Selected equals PTO plus Pre-approved for the year; PTO Requests cards hold every PTO day exactly once. |
 | I7 | No card step and no Auto-plan result strands a single workday (C9). |
-| I8 | An Auto-plan run leaves every untagged day as it was; Undo restores the page. |
-| I9 | Two Auto-plan runs in a row give the same plan; so does a run after any other strategy. |
-| I10 | Save and reload returns every holder. |
-| I11 | An On Planner event on a workday has its day PTO, or was given back from its card's centre; never neither. |
-| I12 | **Order does not matter.** The same choices made in a different order end in the same days, holders, cards and figures. |
+| I8 | An Auto-plan run leaves every untagged day as it was; Undo leaves the page as it was before Auto-plan. |
+| I9 | Two Auto-plan runs in a row give the same plan; so does a run after any other strategy, and a run after a reload. |
+| I10 | Save and reload returns every holder (also through the browser's own storage and a real reload). |
+| I11 | A workday a step to On Planner asked for (E1) is the event's PTO day, or was given back from its card's centre; never neither. An event that loads On Planner, a US holiday unticked in Inputs, and a date in a year the Events pills did not show had no day asked for. |
+| I12 | **Order does not matter** for choices that name days: hand clicks, an event stepped to On Planner, a reminder's day, a pre-approved day. Made in any order they end in the same days, holders, cards and figures, and still do when a chevron follows. A chevron names a step, which depends on the edges in place when it is clicked, and an Auto tag goes for good when a hand day joins its break (K4): those are history, not choices. |
+
+Named cases beside the pinned ones: a plan kept by v0.7.46 loads with every holder; a reminder made recurring, one year only, cleared
+and removed; a US holiday through its four states; the Current List pill's Default, None and Custom; an event stepped past Official
+inside a taken card.
 
 **Pinned cases** (his reports; each must hold by name):
 
@@ -196,11 +215,14 @@ Kept in `tools/tests` and run on every commit. It drives the real page headless.
 | P8 | Any strategy with a reminder day taken | The plan builds on it (Weeks included) |
 | P9 | The existing 22 engine and 17 Auto-plan cases | Unchanged, apart from PTO-196 |
 
-## 9. Where this file changes what is built
+P6 is checked two ways: by the New Year's card's three chevrons, and by Extended run from P5. P7 and P8 are checked on what each
+strategy places from the defaults (10 days a year), not only on what it could place.
 
-Recommended defaults. Each is one line to reverse.
+## 9. Where this file changed what was built
 
-| # | Today | This file | Why |
+The six defaults, all built at v0.7.47. Each is one line to reverse.
+
+| # | Until v0.7.46 | This file | Why |
 |---|---|---|---|
 | D1 | Chat 32: any break with PTO over a card's block lights the card, whoever placed it | C3 and H5: a card is taken by what it holds; a hand-made break lights it only when it equals a step | One rule for edges (P1 to P3) needs days to have owners; a break that fits no step has no bar to show |
 | D2 | A card counts the break's PTO less days other cards hold (2 against 3) | C5: every card in a break shows the same whole-break figures | His reading in PTO-197; the figure describes the time off, not the bookkeeping |
@@ -214,3 +236,21 @@ Recommended defaults. Each is one line to reverse.
 The Extended result he saw (11/08-11/12 and five single days) was not reproduced. A9 and I9 are aimed at it;
 if it recurs after the build, the Auto-plan message line, the Days value and the year pills are the evidence needed.
 PTO-200 (a card with no PTO day) is its own exception and is recorded when it is built.
+
+## 11. Settled in the build (chat 43), for his review
+
+Points this file had left open, or where the build found a consequence. Each is recorded in `decisions/PTO-195.md`.
+
+| # | Point | What was built |
+|---|---|---|
+| S1 | A card or Auto-plan buys a run across the workday of an event that is On Planner without its day (it loads so, or it is a US holiday unticked in Inputs), or of a reminder not taken | The buyer holds the day (H3). Until v0.7.46 any PTO on such a day made the event's card and an edge to the buyer. A calendar click on the day still takes it as the anchor's own |
+| S2 | A US holiday whose On Planner day is clicked away | It steps down to On Calendar like any event (K5, E5). Until v0.7.46 it stayed On Planner |
+| S3 | A card left holding days that are no step, for example when a reminder's day between two of its runs is given back | The days stay PTO and pass to Hand; the card is at rest until they fit a step again (C3) |
+| S4 | The figures of a card at rest | The whole break its first paid step would make, counting PTO days others hold (C5). The New Year's card reads 18 days off, 10 PTO days while the MLK card holds 01/11 to 01/15 |
+| S5 | "Builds on" in Auto-plan | A plan that places a break on an Event or Reminder day wins over one that does not, among plans using the same number of days (A2); every strategy then takes it (P7, P8) |
+| S6 | Ties in the long weekend | Two days before an ordinary weekend (Thursday and Friday), by "the earlier date" (A5). One line to make it one day each side |
+| S7 | Undo | Removes every Auto-tagged day; with two runs in a row it does not go back to the first run's plan (A1) |
+| S8 | A reminder's card when the reminder is switched off, cleared or removed | Its days go with it (Lief, chat 10, kept). An event stepped down leaves its card's days as Hand days |
+| S9 | The test on every commit | The full matrix takes about an hour, so a commit runs a sample and the whole runs before a publish (section 8) |
+| S10 | I11 and I12 | Narrowed to what can hold: see their rows in section 8 |
+
