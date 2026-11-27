@@ -37,6 +37,11 @@ PTO-191	UX	0.7		In progress	backlog	Events lists and search results: the date of
 PTO-192	UX	0.7		In progress	backlog	Pill UX: a click-through pill always carries an icon; a selected pill is filled		Low		Lief, chat 41
 PTO-193	Planner	0.7		In progress	backlog	A promoted event's PTO day is a block edge to other cards; Auto-plan builds on its card		Medium		Lief, chat 41
 PTO-195	Planner	0.7		Open	backlog	One rule for who holds each PTO day, and a behavior matrix test in place of spot checks		High		Lief, chat 41; proposal owed
+PTO-196	Planner	0.7		Open	backlog	Long weekends redefined: the most contiguous days off using up to two PTO days		Medium		Lief, chat 41
+PTO-197	Planner	0.7		Open	backlog	Two cards sharing one break show different PTO counts		Medium		Lief, chat 41
+PTO-198	Planner	0.7		Open	backlog	PTO counts differ across three connected cards (New Year's, promoted event, MLK)		Medium		Lief, chat 41
+PTO-199	Planner	0.7		Open	backlog	Auto-plan ignores a break that joins a holiday card and a promoted event		Medium		Lief, chat 41
+PTO-200	Calendar	0.7		Open	backlog	Leif Erikson Day: a PTO Maxxer card with no PTO day, and a calendar icon		Medium		Lief, chat 41
 PTO-113	UX	0.8	1	Open	backlog	Scenario tabs polish: keep Copy to and Reset? Button format and position; rename affordance	Medium	Low-Med		Lief, v0.3.m review. Three open questions.
 PTO-144	UX	0.8	2	In progress	backlog	Header display and PTO Requests need 2027 / 2028 values	Medium	Medium		Lief, chat 29. UX to be determined
 PTO-084	UX	0.8	3	Open	backlog	Revisit the calendar toolbar as a whole	Medium	Medium	NEW36	Added by Lief, chat 15: "It is good enough, but create a 0.8 action to revisit the toolbar UX." Filed at 0.8 because that is where the header work already sits (PTO-020, time-period selector) and w...
