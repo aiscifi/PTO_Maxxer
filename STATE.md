@@ -3,14 +3,14 @@
 The one state file, maintained by Claude at the close of each session. Procedure is in `README.md`;
 style is in `docs/working-agreement.md`. Rows, statuses and the current version are not restated here:
 run `python3 tools/pto orient`. History is in git, not in this file.
-Last updated: 11/26/2026 (chat 41: v0.7.44 live).
+Last updated: 11/26/2026 (chat 41: v0.7.45 live).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.7.44**, version id `1795710676-7650`, sha256 `30b99cf4...714f6bbbf99f62` (checked against
-  `list_files` after the publish, chat 41). The next publish label is **v0.7.45**: after `.z` a label is the count of publishes in that version (Lief, chat 38).
+- Live version: **v0.7.45**, version id `1795743050-536f`, sha256 `d7dbde73...46ce1532b10` (checked against
+  `list_files` after the publish, chat 41). The next publish label is **v0.7.46**: after `.z` a label is the count of publishes in that version (Lief, chat 38).
   Labels carry the backlog version being worked (Lief, chat 28).
 - Every publish, with its commit and version id, is in `publishes.tsv`. `v0.4.a` is the last page with
   the named-move cards and is the fallback.
@@ -63,10 +63,19 @@ Planner and Official (reverses chat 37); Observance months stop at On Calendar; 
 leaves the event's day and card; Auto-plan builds on a promoted event), PTO-192 first step (cycle arrow on every row pill), PTO-191
 (dates take the title's font and color, Employer Holidays too), PTO-180 (Current List reads title, count, pill).
 
-**Owed review, v0.7.44.** His decisions wanted: (1) extend the PTO-193 rule to a reminder's own PTO day (recommended, one rule;
-not built, it changes settled reminder behavior); (2) PTO-192, whether the arrow is enough and whether the last-clicked outline on
-a category row reads as an empty pill; (3) the date color now equals the title's, the reading taken of "not the same". Consequence
-told: a holiday card reaching across a promoted day shows its PTO count without that day.
+**v0.7.44 reviewed by Lief (11/26):** card fixes and date font validated. **v0.7.45** built: the Events count pill ("70 Events",
+PTO-180), Leif Erikson Day on by default, the long-weekend stranding fix (PTO-193), a fuller Ctrl+Alt+D report (PTO-145).
+
+**Owed, his decisions (nothing built):**
+- **PTO-195, the holder model.** His comment: behaviors are managed by exceptions; he wants a systemic review. Proposal in
+  `decisions/PTO-195.md`: one holder per PTO day, card rules stated against holders, a matrix test on every commit. It would
+  settle together: hand PTO on 01/06 as a block edge (he expects 01/04-01/05, then 01/07-01/08), reminders under the PTO-193 rule,
+  a reminder's card centre on when its day is PTO (and what the centre click then does), Weeks not finding a reminder with PTO.
+  It restates the chat 32 rule "the calendar decides", so it waits for his word.
+- **Extended, not reproduced.** His run gave 11/08-11/12 and five single days; from defaults with the event promoted the page
+  gives 01/01-01/18. Asked for the Auto-plan message line and the Days and year-pill settings when he sees it again.
+- **PTO-145.** The cover is a bare absolute div the page does not make (viewer layer or a browser extension). Asked for the
+  new report the next time it happens.
 
 **Next, in his order:** d. PTO-185 (State and local rule, multi-state tag, state filter) is decided, not built; PTO-157 is saved for
 it. e. Not started: the Spiritual pre-screen proper and the remaining category reviews (PTO-017); the list-length count for his
