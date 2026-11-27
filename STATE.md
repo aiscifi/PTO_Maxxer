@@ -3,7 +3,7 @@
 The one state file, maintained by Claude at the close of each session. Procedure is in `README.md`;
 style is in `docs/working-agreement.md`. Rows, statuses and the current version are not restated here:
 run `python3 tools/pto orient`. History is in git and in `decisions/`, not in this file.
-Last updated: 11/26/2026 (chat 43: PTO-195 with PTO-196 to PTO-199 built and published as v0.7.47).
+Last updated: 11/27/2026 (chat 43: v0.7.47 published 11/26; Lief's test of 11/27 fails P1, PTO-193 reopened, nothing fixed yet).
 
 ## The live page
 
@@ -29,12 +29,14 @@ Last updated: 11/26/2026 (chat 43: PTO-195 with PTO-196 to PTO-199 built and pub
 
 ## Next chat opens here
 
-**a. His review of v0.7.47 (PTO-195, PTO-196 to PTO-199).** Built unattended in chat 43 on the defaults D1 to D6; the nine pinned
-cases hold and the page test passes. The rows stay In progress until he has seen the page. Bring him section 11 of
-`docs/pto-rules.md` (S1 to S10), in particular: S4 (a card at rest reads the whole break its step would make), S6 (a long weekend
-before an ordinary weekend is Thursday and Friday; Long weekends from defaults is now 12 breaks, 52 days off for 20 PTO days, was
-20 and 78), S1 and S2 (changes to what v0.7.44 and v0.7.38 did). A change to behavior is a change to the rules file, the code and
-the test in one commit, and `tools/tests/run --full` before the publish.
+**a. P1 fails on v0.7.47 (Lief's test, 11/27/2026). PTO-193 is reopened; PTO-195 to PTO-199 stay In progress.** His three
+sequences and the three causes are in `decisions/PTO-193.md` (entry of 11/27/2026): (1) a card's centre takes the break it last
+gave back, not the break it shows; (2) an anchor day given back from its card's centre sends another card's days to Hand;
+(3) a given-back anchor day can be bought by another card, which removes the anchor's card. The page test held all three as
+expected, so the fix is to the rules file, the code and the test together, and the test must gain his sequences as written.
+Nothing is fixed until he approves the proposal made in chat 43. No Auto-plan algorithm change until P1 to P9 are resolved:
+his Auto-plan comments are PTO-201 (record only). PTO-202: the 2028 calendar stays with its pill deselected (not traced).
+The ten points of `docs/pto-rules.md` section 11 still await his review.
 Extended: his run (11/08-11/12 and five single days) was never reproduced; if it recurs, ask for the Auto-plan message line, the
 Days value and the year pills.
 
