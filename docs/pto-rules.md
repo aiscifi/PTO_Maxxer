@@ -10,7 +10,7 @@ Lief reviews this file for direction, not case by case (chat 42). The cases are 
 test in section 8, not read by a person. Section 9 lists the six points where this file changes a behavior he
 has seen or settled; everything else restates what is already built and approved.
 
-Section 0 holds the event states and everything each one shows (moved here whole from `docs/pto-rules.md`, which this file
+Section 0 holds the event states and everything each one shows (moved here whole from the former `docs/tiers.md`, which this file
 replaces). The card ladder (which days each chevron reaches) is the engine tested by `tools/tests/engine.js` and is not
 changed by this file, except for rule C1.
 
