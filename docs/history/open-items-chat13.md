@@ -1,3 +1,5 @@
+<!-- Deprecated in chat 42 (11/26/2026, Lief). Dates from chat 13; kept as history only. Current behavior: docs/tiers.md, docs/pto-rules.md, docs/page-notes.md. Open work: backlog.tsv. -->
+
 <!-- Migrated verbatim from STATE.md as it stood at the close of chat 13, 2026-11-10. -->
 
 ## Open items
