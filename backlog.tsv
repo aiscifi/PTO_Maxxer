@@ -1,9 +1,9 @@
 ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note
-PTO-195	Planner	0.7	1	In progress	backlog	One rule for who holds each PTO day, and a behavior matrix test in place of spot checks		High		Built v0.7.47 from docs/pto-rules.md; page test in tools/tests. Section 11 of the rules file lists 10 points for Lief's review
-PTO-196	Planner	0.7	1	In progress	backlog	Long weekends redefined: the most contiguous days off using up to two PTO days		Medium		Built v0.7.47 (rule A5). Long weekends default plan: 12 breaks, 52 days off (was 20, 78). For Lief's review
-PTO-197	Planner	0.7	1	In progress	backlog	Two cards sharing one break show different PTO counts		Medium		Built v0.7.47 (rule C5, pinned case P5). For Lief's review
-PTO-198	Planner	0.7	1	In progress	backlog	PTO counts differ across three connected cards (New Year's, promoted event, MLK)		Medium		Built v0.7.47 (rule C5, pinned case P6). For Lief's review
-PTO-199	Planner	0.7	1	In progress	backlog	Auto-plan ignores a break that joins a holiday card and a promoted event		Medium		Built v0.7.47 (rules A2, A3, pinned case P7). For Lief's review
+PTO-195	Planner	0.7	1	In progress	backlog	One rule for who holds each PTO day, and a behavior matrix test in place of spot checks		High		v0.7.47 fails P1. Superseded by the Maxxer Day model (Lief, 11/27/2026, decisions/PTO-195.md): one card per break. Decided, not built; rules and cases next chat
+PTO-196	Planner	0.7	1	In progress	backlog	Long weekends redefined: the most contiguous days off using up to two PTO days		Medium		Built v0.7.47; not reviewed. Auto-plan waits until the Maxxer Day model is final (PTO-195, PTO-201)
+PTO-197	Planner	0.7	1	In progress	backlog	Two cards sharing one break show different PTO counts		Medium		Built v0.7.47; not reviewed. Cannot arise under the Maxxer Day model (one card per break, PTO-195)
+PTO-198	Planner	0.7	1	In progress	backlog	PTO counts differ across three connected cards (New Year's, promoted event, MLK)		Medium		Built v0.7.47; not reviewed. Cannot arise under the Maxxer Day model (one card per break, PTO-195)
+PTO-199	Planner	0.7	1	In progress	backlog	Auto-plan ignores a break that joins a holiday card and a promoted event		Medium		Built v0.7.47; not reviewed. Auto-plan to build on Maxxer Days incl. hand days (PTO-195 M9), after the card functions are final
 PTO-200	Calendar	0.7	2	Open	backlog	Leif Erikson Day: a PTO Maxxer card with no PTO day, and a calendar icon		Medium		Lief, chat 41
 PTO-018	Calendar	0.7	3	Merged	backlog	Split oversized novelty leaf; clean advocacy bucket	Low	Medium	S7	Merged into PTO-017 by Lief, chat 36
 PTO-185	Calendar	0.7	3	Open	backlog	State and local: the membership rule, a multi-state tag above two states, and a filter by state (multi-select)	Medium	Medium		Lief, chat 40; built with PTO-157, which stays held for it
@@ -38,7 +38,7 @@ PTO-186	UX	0.7		Done	backlog	Events lists: the month heading reads like an Off r
 PTO-189	UX	0.7		Done	backlog	Events lists: what is on the calendar is listed first, above a thin rule, then the rest in date order	Medium	Low		Lief, chat 40
 PTO-190	Planner	0.7		In progress	backlog	Official as a state any event can take: an employer's paid day off that is not a US holiday	High	High		Lief, chat 40; proposal given, not built
 PTO-191	UX	0.7		Done	backlog	Events lists and search results: the date of an event in the font of its title		Low		Lief, chat 41
-PTO-193	Planner	0.7		In progress	backlog	A promoted event's PTO day is a block edge to other cards; Auto-plan builds on its card		Medium		Reopened by Lief 11/27/2026: P1 fails on v0.7.47 in three sequences. Not done until every condition is satisfied
+PTO-193	Planner	0.7		In progress	backlog	A promoted event's PTO day is a block edge to other cards; Auto-plan builds on its card		Medium		Reopened 11/27/2026: P1 fails on v0.7.47. To be met by the Maxxer Day model (PTO-195). Not done until every condition is satisfied
 PTO-201	Planner	0.7		Open	backlog	Auto-plan: Lief's review of what each strategy selects (two scenarios, holiday priority order)		Large		Lief, chat 43. Record only: no algorithm change until P1 to P9 are resolved and each comment is analyzed for impact
 PTO-202	Calendar	0.7		Open	backlog	The 2028 calendar stays on screen with the 2028 pill in the calendar view deselected		Small		Lief, chat 43, on v0.7.47. Not yet reproduced or traced
 PTO-113	UX	0.8	1	Open	backlog	Scenario tabs polish: keep Copy to and Reset? Button format and position; rename affordance	Medium	Low-Med		Lief, v0.3.m review. Three open questions.
