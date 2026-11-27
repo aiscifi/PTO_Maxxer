@@ -12,7 +12,9 @@ no fact about the project should exist only in a chat.
 | `backlog.tsv` | one line per feature row: ID, category, version, order of work, status, tab, item, short note | `tools/pto` only, never by hand |
 | `decisions/PTO-NNN.md` | the why for that row: options, decision, what was rejected. Dated entries, newest last | `tools/pto log`, or an edit for a correction |
 | `decisions/_general/` | reasoning that belongs to no single row | edit |
-| `docs/` | reference: layout, behavior, UX invariants, build, publishing, release notes | edit |
+| `docs/` | reference: layout, UX invariants, build, publishing, release notes | edit |
+| `docs/pto-rules.md` | the one source for how PTO days, cards, events, reminders and Auto-plan act on one another (PTO-195); read before changing any of them | edit, with the code it governs |
+| `docs/tiers.md` | the four event states and what each shows | edit, with the code it governs |
 | `docs/rollover.md` | how to move the page to a new year. Read this first after a long gap | edit |
 | `publishes.tsv` | one line per publish: label, commit, artifact version id, date. Replaces git tags | `tools/pto tag` only |
 | `LICENSE` | MIT | - |
