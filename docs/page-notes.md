@@ -363,3 +363,5 @@ count a PTO day two days on as a workday left over. `diagReport` adds the coveri
 markup. Curation row 422 sets Leif Erikson Day to tier 3. Page checks (`t7.js`): pill 41-195 like the 2027 pill, 26px, outlined then
 filled; 70 Events; no stranded workday over 60 Auto-plan runs; the report describes an injected cover; no page errors.
 
+**v0.7.46 (chat 41, PTO-192).** `.ypills button` and `.node.sel-row .st` have `border-color: var(--ink)` at rest; `.node.sel-row .clr`
+stretches over the second column (200-353, the 2028 pill). Checked light and dark; no page errors.
