@@ -13,8 +13,7 @@ no fact about the project should exist only in a chat.
 | `decisions/PTO-NNN.md` | the why for that row: options, decision, what was rejected. Dated entries, newest last | `tools/pto log`, or an edit for a correction |
 | `decisions/_general/` | reasoning that belongs to no single row | edit |
 | `docs/` | reference: layout, UX invariants, build, publishing, release notes | edit |
-| `docs/pto-rules.md` | the one source for how PTO days, cards, events, reminders and Auto-plan act on one another (PTO-195); read before changing any of them | edit, with the code it governs |
-| `docs/tiers.md` | the four event states and what each shows | edit, with the code it governs |
+| `docs/pto-rules.md` | the one source for behavior: the four event states and what each shows, and how PTO days, cards, events, reminders and Auto-plan act on one another (PTO-172, PTO-195); read before changing any of them | edit, with the code it governs |
 | `docs/rollover.md` | how to move the page to a new year. Read this first after a long gap | edit |
 | `publishes.tsv` | one line per publish: label, commit, artifact version id, date. Replaces git tags | `tools/pto tag` only |
 | `LICENSE` | MIT | - |
@@ -103,8 +102,9 @@ and `decisions/PTO-122.md`.
 3. `python3 tools/pto install`, and set `user.name Lief`, `user.email lief@pto-maxxer.invalid`.
 4. `python3 tools/pto orient`, then `STATE.md` and `docs/working-agreement.md`. That is the whole open.
    Read a `decisions/` file only for the row under discussion, and `docs/page-notes.md` only before changing
-   or testing the page. Do not read the claude.ai project's memory file for this project at open (about 43 KB,
-   chat 33): it repeats decisions this repository already holds, and the repository is the record.
+   or testing the page. Project memory (Lief, chat 42): the two project memory files are a short summary of his standing direction and a pointer to
+   this repository; read them at open. They are not a decision log. Where memory and the repository differ, the repository
+   wins, and the memory line is corrected. A decision made in a chat is committed here in that chat.
 5. **Before drawing or restyling anything on the page, read `docs/patterns.md`.** A new control, label,
    list or layout reuses a pattern listed there and follows its "The selected look" and "The scale"
    sections (sizes, radii, pill size). If none fits, say why in the row's `decisions/` file and add the

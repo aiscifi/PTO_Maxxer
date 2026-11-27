@@ -1,17 +1,66 @@
-# PTO rules: who holds each PTO day (PTO-195)
+# PTO rules: event states, and who holds each PTO day (PTO-172, PTO-195)
 
 The single source for how PTO days, PTO Maxxer cards, events, reminders and Auto-plan act on one another.
 Written in chat 42 (11/26/2026) from the page as it stands at v0.7.46 and from the decisions already on record.
-**Status: proposed. Nothing here is built.** The page is rebuilt to this file and tested against it; where the
+**Status: section 0 is built. Sections 1 to 8 are decided (Lief, chat 42: build on the defaults of section 9, subject to
+iteration, testing and confirmation) and not yet built.** The page is rebuilt to this file and tested against it; where the
 page and this file disagree after that build, this file wins or is corrected in the same commit.
 
 Lief reviews this file for direction, not case by case (chat 42). The cases are generated and checked by the
 test in section 8, not read by a person. Section 9 lists the six points where this file changes a behavior he
 has seen or settled; everything else restates what is already built and approved.
 
-Event states (Official, On Planner, On Calendar, Off) and what each shows are in `docs/tiers.md` and are not
-repeated here. The card ladder (which days each chevron reaches) is the engine tested by `tools/tests/engine.js`
-and is not changed by this file, except for rule C1.
+Section 0 holds the event states and everything each one shows (moved here whole from `docs/pto-rules.md`, which this file
+replaces). The card ladder (which days each chevron reaches) is the engine tested by `tools/tests/engine.js` and is not
+changed by this file, except for rule C1.
+
+## 0. Event states (built and approved, chats 37 to 41)
+
+A tier is the state of an event for this user. There are four. An icon and the solemn mark are attributes of the event, not of
+its tier. Numbers are the values in `events.tsv`, `curation.tsv` and the page (`T_MAJOR` 2, `T_ON` 3, `T_OFF` 4).
+
+| Behavior | 1 Official | 2 Major | 3 On calendar | 4 Off |
+|---|---|---|---|---|
+| How an event gets it | A US holiday: in Employer Holidays (PTO Inputs set, or a row switched on). Any event: the user steps it there (PTO-190) | Loads so (six events), or the user clicks it or its subcategory; a federal holiday outside the Employer Holidays set | Loads so (the Popular Calendar Days), or the user clicks it | The default for every other event |
+| User can set it by click | Yes, on the event, never by a row pill and not in Observance months (PTO-190) | Yes, on the event, except in Observance months (Seasons and Sky allowed since v0.7.43) | Yes | Yes |
+| Calendar: day-off shading | Yes | No | No | No |
+| Calendar: name and icon in the cell | Yes | Yes | Yes | No |
+| Counts as a day off (streaks, balance, engine) | Yes | No | No | No |
+| Days in your selection | Listed, bold | Listed, bold | Listed, regular | Not listed |
+| Day details | Main list, "Official" | Main list, "Major" | Main list, "On calendar" | Under "more, not on the calendar", "Off" |
+| Show on calendar event row look | Bold, outlined (no underline, v0.7.w: it read as a link) | Bold | Regular | Faint, hollow swatch |
+| PTO Maxxer card | One for its block of days off | On a regular day off: one for its block, unless a holiday already anchors it. On a workday: only once that day is PTO | None | None |
+| Names a card and a break | Yes, first | Yes, after Official | No | No |
+| Auto-plan | Builds on its card | Builds on its card when one exists | Not used | Not used |
+| Search | Found | Found | Found | Found |
+| Saved with a plan | Employer Holidays rows; an event's click | The user's clicks | The user's clicks | The user's clicks |
+| Reset | Inputs tab | The row pill's Default step returns it to its default | Same | Same |
+
+Rules that sit beside the table:
+
+1. **Names.** Rank by tier, then date; the first two are shown ("Juneteenth + Father's Day"). Three or more Official names give
+   the month. A break with no Official or Major day takes its start month.
+2. **Clicks (PTO-177, chat 38).** Only an event holds a state. It steps Off, On calendar, Major, Official, Off (Off, On calendar, Off in Observance months: no card, no Official; Lief, chat 41) from any list in Show on calendar and from Day details. In a list the first click marks the row (day into view, Day
+   details shown); a click on the marked row steps it (v0.7.w). An open row carries one pill that reads the row's state, Default, All, None or Custom, and a click steps to the next (v0.7.33). A change by hand under a row makes it Custom; stepping away keeps those selections for the session and the Custom step restores them. The Current List row (was Events Shown) shows its pill open or closed (v0.7.35).
+   All puts what is Off on the calendar and leaves Major alone; None takes everything off. A category or subcategory row only opens and closes; it reads
+   regular while anything under it is on and faint when nothing is. While open it carries the state pill, whose Default step returns what it holds to
+   its defaults. A plan saved with a subcategory state is read into event states.
+3. **US Holidays (two-way since v0.7.28, Lief, chat 38).** A federal holiday steps Official (on in Employer Holidays: a day
+   off), Off (unlabeled, a workday), On Calendar (labeled, a workday, no card; `US_CAL`, v0.7.42), On Planner (labeled, a workday, its PTO day requested), Official. Events and Inputs show the same thing: a step,
+   None or Default in Events changes Employer Holidays and so the PTO Maxxer cards; a tick in Inputs changes the row in
+   Events. Default returns Employer Holidays to the set last made in Inputs (v0.7.32); the US Holidays and Current List rows have no All. An observed alternate follows its holiday. The day before the
+   window is label only.
+
+**Words on the page (Lief, chat 38, v0.7.x).** Day details and the list hover text name the four states Official, On Planner (Major),
+On Calendar, and Off (not on the calendar). The record and the code keep "Major".
+
+**Official for any event (PTO-190; Lief, chat 40; built v0.7.42).** An event stepped to Official is an employer's paid day off: its
+day is a day off (shaded as a holiday, no PTO, counted in streaks and by the engine), it anchors a PTO Maxxer card and names a break
+with the holidays, and it is listed in Employer Holidays on the Inputs tab in date order. Only the first day of each run of its dates
+is the day off (`OFFEV`); Special PTO covers more. Unticking its row in Employer Holidays steps it down to On Planner with no PTO and the row goes. No row pill sets Official: All leaves it alone, None takes it off, Default
+returns the event to how it loads. PTO placed by hand on the day comes back when the event leaves Official (`OFFKEPT`, session memory).
+
+How a step to or from On Planner moves PTO days is in sections 3 to 6 (H3, H4, C4, K5, E1 to E5), which restate what was built in v0.7.30, v0.7.31 and v0.7.44.
 
 ## 1. What a day is
 
