@@ -3,18 +3,18 @@
 The one state file, maintained by Claude at the close of each session. Procedure is in `README.md`;
 style is in `docs/working-agreement.md`. Rows, statuses and the current version are not restated here:
 run `python3 tools/pto orient`. History is in git and in `decisions/`, not in this file.
-Last updated: 11/27/2026 (close of chat 43: v0.7.47 live and failing P1; the Maxxer Day model decided and recorded, not built).
+Last updated: 11/27/2026 (chat 44: v0.7.48 live, the Maxxer Day model built; not yet tested by Lief).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.7.47**, version id `1795756376-959f`. The next publish label is **v0.7.48**.
+- Live version: **v0.7.48**, version id `1795822141-40b7`. The next publish label is **v0.7.49**.
 - Every publish is in `publishes.tsv`. How to publish: `docs/publishing.md`. `v0.4.a` is the fallback page.
 
 ## Where to read how the page behaves
 
-- `docs/pto-rules.md`: the one behavior file. It describes v0.7.47; sections 1 to 8 are to be rewritten to the Maxxer Day model (item a). Section 11 (S1 to S10) is overtaken by that model.
+- `docs/pto-rules.md`: the one behavior file. It is the Maxxer Day model (one card per break) and describes v0.7.48. Section 8 is the cases, click by click; section 9 is what changed and the nine readings Claude took (R1 to R9).
 - `docs/page-notes.md`: names in the code, version by version. Read before changing or testing the page.
 - `docs/patterns.md`: read before drawing anything.
 - Event data: a change to any event is a new row in `curation.tsv`, never an edit to a source or to `events.tsv`.
@@ -29,20 +29,16 @@ Last updated: 11/27/2026 (close of chat 43: v0.7.47 live and failing P1; the Max
 
 ## Next chat opens here
 
-**a. Write the Maxxer Day model as rules and cases, for Lief to read before any code.** v0.7.47 is live and fails P1 (his test,
-11/27/2026; `decisions/PTO-193.md`). He replaced the holder-per-card rules with a simpler model: one card per break. It is
-recorded in `decisions/PTO-195.md`, entry of 11/27/2026: M1 to M9 are his decisions, O1 to O4 are open points with Claude's
-defaults that he has not confirmed. Do, in this order:
-1. Rewrite `docs/pto-rules.md` sections 1 to 8 to M1 to M9. Put O1 to O4 in as defaults, flagged.
-2. Rewrite P1 to P9 as click-by-click steps with the expected result of each click, starting from his three sequences in
-   `decisions/PTO-193.md` as he wrote them. He reads both before anything is built; he asked not to be shown them in chat 43.
-3. Check that the chevron ladder is unchanged (the 22 engine cases) before relying on it.
-4. Build only on his approval: the card section and `tools/tests/page.js` are replaced; the test takes its expectations from
-   the cases he read, not from the page. `tools/tests/run --full` before the publish.
-The lesson of chat 43: the page test passed because it held Claude's reading of the rules as the expected result. A case he has
-not read is not evidence.
-**Not until the card functions are final:** any Auto-plan algorithm change. His Auto-plan review is PTO-201 (record only);
-M9 (Auto-plan builds on Maxxer Days, hand days included) is decided and waits with it.
+**a. Lief tests v0.7.48.** The Maxxer Day model is built and live (chat 44): rules and cases in `docs/pto-rules.md`, his chat 44
+answers on O1 to O4 in `decisions/PTO-195.md`. His three sequences of 11/27/2026 are cases P1, P2 and P3. He has not tested it and
+read none of the rules file before the build ("I will read nothing further. This needs to be built now."). What he reports is
+checked against section 8 first: a result that matches a case there is a rule to revisit with him, not a bug. The readings R1 to R9
+(section 9) are Claude's and unconfirmed. Tests at the publish: the 17 cases, the browser-storage reload and the full sweep
+(816 setups that apply, 151,276 checks) pass; the 22 engine and 17 Auto-plan cases pass unchanged; each strategy's default plan
+is the same days as v0.7.47.
+Do not put settled points to him again: read `decisions/PTO-195.md` (chats 43 and 44) before asking anything about cards.
+The lesson of chat 43 stands: a case he has not read is not evidence. He has not read these.
+**Not until the card functions are final:** any Auto-plan algorithm change. His Auto-plan review is PTO-201 (record only).
 **PTO-202:** the 2028 calendar stays on screen with its pill deselected; not traced, and no pill in the code hides a calendar year.
 
 **b. PTO-200:** a PTO Maxxer card for Leif Erikson Day with no PTO day (his unique exception) and a calendar icon; three
@@ -76,8 +72,9 @@ viewer's layer or a browser extension; ask for a new Ctrl+Alt+D report if it rec
 ## Open gaps
 
 1. The page test (`tools/tests/page.js`) covers PTO days, cards, events, reminders and Auto-plan. Nothing tests the Events lists'
-   look, the Inputs panel, accrual, the request texts or the layout. The commit hook runs a sample of the matrix; the whole
-   matrix is `tools/tests/run --full`, about an hour on the cloud workspace's two cores.
+   look, the Inputs panel, accrual, the request texts or the layout. The commit hook runs the cases and a sample of the sweep
+   (about a minute); the whole sweep is `tools/tests/run --full`, about 27 minutes. Lief stopped a session over that wait (chat 44):
+   start it in the background and report, do not sit on it.
 2. `build/work/data2.js` is a build product held as source (very long lines: never print it). `build.sh` does
    `rm -rf work`: run it as `README.md` says and restore `build/work`. The tracked copy is the data of v0.7.35 and no publish
    uses it; the page test builds its own data from `build/source`, as `build.sh` does.
