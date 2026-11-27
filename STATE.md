@@ -3,7 +3,7 @@
 The one state file, maintained by Claude at the close of each session. Procedure is in `README.md`;
 style is in `docs/working-agreement.md`. Rows, statuses and the current version are not restated here:
 run `python3 tools/pto orient`. History is in git and in `decisions/`, not in this file.
-Last updated: 11/27/2026 (chat 43: v0.7.47 published 11/26; Lief's test of 11/27 fails P1, PTO-193 reopened, nothing fixed yet).
+Last updated: 11/27/2026 (close of chat 43: v0.7.47 live and failing P1; the Maxxer Day model decided and recorded, not built).
 
 ## The live page
 
@@ -14,7 +14,7 @@ Last updated: 11/27/2026 (chat 43: v0.7.47 published 11/26; Lief's test of 11/27
 
 ## Where to read how the page behaves
 
-- `docs/pto-rules.md`: the one behavior file, built in full at v0.7.47. Section 11 lists ten points the build settled, for his review.
+- `docs/pto-rules.md`: the one behavior file. It describes v0.7.47; sections 1 to 8 are to be rewritten to the Maxxer Day model (item a). Section 11 (S1 to S10) is overtaken by that model.
 - `docs/page-notes.md`: names in the code, version by version. Read before changing or testing the page.
 - `docs/patterns.md`: read before drawing anything.
 - Event data: a change to any event is a new row in `curation.tsv`, never an edit to a source or to `events.tsv`.
@@ -29,16 +29,21 @@ Last updated: 11/27/2026 (chat 43: v0.7.47 published 11/26; Lief's test of 11/27
 
 ## Next chat opens here
 
-**a. P1 fails on v0.7.47 (Lief's test, 11/27/2026). PTO-193 is reopened; PTO-195 to PTO-199 stay In progress.** His three
-sequences and the three causes are in `decisions/PTO-193.md` (entry of 11/27/2026): (1) a card's centre takes the break it last
-gave back, not the break it shows; (2) an anchor day given back from its card's centre sends another card's days to Hand;
-(3) a given-back anchor day can be bought by another card, which removes the anchor's card. The page test held all three as
-expected, so the fix is to the rules file, the code and the test together, and the test must gain his sequences as written.
-Nothing is fixed until he approves the proposal made in chat 43. No Auto-plan algorithm change until P1 to P9 are resolved:
-his Auto-plan comments are PTO-201 (record only). PTO-202: the 2028 calendar stays with its pill deselected (not traced).
-The ten points of `docs/pto-rules.md` section 11 still await his review.
-Extended: his run (11/08-11/12 and five single days) was never reproduced; if it recurs, ask for the Auto-plan message line, the
-Days value and the year pills.
+**a. Write the Maxxer Day model as rules and cases, for Lief to read before any code.** v0.7.47 is live and fails P1 (his test,
+11/27/2026; `decisions/PTO-193.md`). He replaced the holder-per-card rules with a simpler model: one card per break. It is
+recorded in `decisions/PTO-195.md`, entry of 11/27/2026: M1 to M9 are his decisions, O1 to O4 are open points with Claude's
+defaults that he has not confirmed. Do, in this order:
+1. Rewrite `docs/pto-rules.md` sections 1 to 8 to M1 to M9. Put O1 to O4 in as defaults, flagged.
+2. Rewrite P1 to P9 as click-by-click steps with the expected result of each click, starting from his three sequences in
+   `decisions/PTO-193.md` as he wrote them. He reads both before anything is built; he asked not to be shown them in chat 43.
+3. Check that the chevron ladder is unchanged (the 22 engine cases) before relying on it.
+4. Build only on his approval: the card section and `tools/tests/page.js` are replaced; the test takes its expectations from
+   the cases he read, not from the page. `tools/tests/run --full` before the publish.
+The lesson of chat 43: the page test passed because it held Claude's reading of the rules as the expected result. A case he has
+not read is not evidence.
+**Not until the card functions are final:** any Auto-plan algorithm change. His Auto-plan review is PTO-201 (record only);
+M9 (Auto-plan builds on Maxxer Days, hand days included) is decided and waits with it.
+**PTO-202:** the 2028 calendar stays on screen with its pill deselected; not traced, and no pill in the code hides a calendar year.
 
 **b. PTO-200:** a PTO Maxxer card for Leif Erikson Day with no PTO day (his unique exception) and a calendar icon; three
 candidates as mockups first (Viking helmet with horns, axe, longship). 10/09/2027 is a Saturday; 10/09/2028 is Columbus Day.
