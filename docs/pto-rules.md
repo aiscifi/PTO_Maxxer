@@ -97,7 +97,7 @@ Past days and days before the Starting Date are outside every rule: nothing is p
 |---|---|
 | C1 | **The centre is the card's own value** (M4): everything from the first day off of its first anchor to the last day off of its last anchor, joining days included (O3). An anchor's days off are the anchor and the regular days off that touch it. The PTO days inside the centre are the centre's. |
 | C2 | **A holiday card with nothing bought reads its block with 0 PTO days** ("3 days off, 0 PTO days"), centre selected, no chevron lit. No centre and no first chevron is ever taken for the user. |
-| C3 | **Chevrons count outward from the two ends of the centre**, up to three a side. A chevron buys the whole run of workdays beyond the edge and rests on the far end of the next days off. It does not rest beside a single workday: it buys that day too. The second and third chevron buy at least two workdays. This is the ladder as built (`tools/tests/engine.js`); the one change is that a single workday beside a holiday is now the first chevron, not part of the centre. |
+| C3 | **Chevrons count outward from the two ends of the centre**, up to three a side. A chevron buys the whole run of workdays beyond the edge and rests on the far end of the next days off. It does not rest beside a single workday: it buys that day too. The second and third chevron buy at least two workdays. This is the ladder as built (`tools/tests/engine.js`). The one change: a single workday beside the centre is no longer part of the centre. It is the first chevron of its side, and every other chevron of the card takes it too, so none leaves it alone. |
 | C4 | **Stops** (M2). A chevron never buys a day off or a PTO day of another card. It stops there, and the next chevron continues on the far side. When a chevron reaches another card the two breaks are one, so the two cards are one card (D7) and its chevrons count from the new ends. |
 | C5 | **Lit.** The chevrons of a side are lit as far as the card holds PTO days beyond the centre on that side. A chevron that holds fewer days than its full step is lit and reads the days it holds (M7): it is never partly lit and never folded into the centre. |
 | C6 | **Figures.** A card reads its whole break: days off, first and last day, PTO days, days off per PTO day. A card at rest reads the break its centre would make. A chevron under the pointer reads the break that click would make. The balance warning on a chevron counts only the days that chevron would add. |
@@ -216,7 +216,7 @@ Also, from the start with the event On Planner (clicks 1 and 2): **the New Year'
 | 3 | That card's centre | No PTO days. The PTO box is off. The reminder still shows on 01/06. New Year's card reads 3 days off, 0 PTO days. The Birthday card is listed, at rest. |
 | 4 | The Birthday card's centre | PTO: 01/06 only. The PTO box is on. |
 | 5 | New Year's card, first forward chevron; then that card's first forward chevron | As after 2. |
-| 6 | Calendar, 01/06 | PTO: 01/04, 01/05, 01/07, 01/08. The PTO box is off. The Birthday card stays, at rest. New Year's card reads 5 days off, Jan 1 - Jan 5, 2 PTO days, 2.5x; first forward chevron lit. A new card reads 4 days off, Jan 7 - Jan 10, 2 PTO days, 2x. |
+| 6 | Calendar, 01/06 | PTO: 01/04, 01/05, 01/07, 01/08. The PTO box is off. The Birthday card stays, at rest (it reads the break its centre would make, C6). New Year's card reads 5 days off, Jan 1 - Jan 5, 2 PTO days, 2.5x; first forward chevron lit. A new card reads 4 days off, Jan 7 - Jan 10, 2 PTO days, 2x. |
 
 Also (M8), from step 0 with the reminder at rest: **the New Year's card's first forward chevron** buys the whole week, 01/04 to
 01/08. 01/06 is the reminder's day: the PTO box is on. One card reads 10 days off, Jan 1 - Jan 10, 5 PTO days, 2x; first forward
@@ -256,6 +256,7 @@ and the reminder's day is unchanged.
 
 The 22 engine cases and the 17 Auto-plan cases pass unchanged: the ladder itself is not changed. The page asks the ladder for a
 centre with nothing bought (C2), so a single workday beside a holiday is the first chevron and no longer part of the centre.
+From the defaults, each of the four strategies places the same days as v0.7.47 (measured at v0.7.48).
 
 ### More cases
 
@@ -275,7 +276,7 @@ centre with nothing bought (C2), so a single workday beside a holiday is the fir
 03/08/2027, and a second thing on each of the five workdays either side of it (nothing; a Hand day; an On Planner event; a
 reminder taken; a reminder at rest; a Pre-approved day): every chevron, the centre off and each part's centre on, the outermost
 lit chevron again, a calendar click on every PTO day and the click back, Reset, a PTO Requests card removed, each Auto-plan
-strategy twice and Undo, save and reload. I1 to I9 are checked after every action. A commit runs the cases and a sample of the
+strategy twice and Undo, save and reload. That is 1,020 setups. I1 to I9 are checked after every action. A commit runs the cases and a sample of the
 sweep; `tools/tests/run --full` runs all of it before a publish.
 
 ## 9. What changed from v0.7.47, and the readings taken
@@ -299,7 +300,7 @@ remembered (H3, H4): PTO placed by hand before a promotion is released with the 
 | R6 | A US holiday at On Planner with no PTO reads On Calendar, as an event does (E7). |
 | R7 | The Auto-plan preference of v0.7.47 for a break on an Event or Reminder day now covers a break holding any Maxxer Day (U2). |
 | R8 | Clicking the outermost lit chevron steps it down even when it is shorter than its full step (A2). |
-| R9 | The ladder keeps three chevrons a side. Where a single workday sits beside a holiday it is now the first chevron (C3), so that side reaches one run less than in v0.7.47. |
+| R9 | The ladder keeps three chevrons a side. Where a single workday sits beside the centre it is now the first chevron of its side (C3), so that side reaches one run less than in v0.7.47. A chevron on the other side takes that workday with it, as the centre did until v0.7.47. |
 
 ## 10. Not covered here
 

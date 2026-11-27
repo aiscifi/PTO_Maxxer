@@ -1,4 +1,4 @@
-// PTO-195: the headless page harness shared by tools/tests/page.js. It assembles the page the way build/build.sh does
+// PTO-195: the headless page harness of tools/tests/page.js. It assembles the page the way build/build.sh does
 // (template + script + the data block built from build/source), serves it to headless Chrome on a made-up origin so localStorage works,
 // freezes the clock at 11/26/2026 so every day of 2027 and 2028 stays in the future whatever day the test runs on, and
 // installs T: helpers that act on the page through its own controls (calendar cells, card bars, Day details rows, the
@@ -47,12 +47,15 @@ function install() {
   T.pip = (g, side, n) => { const p = T.pipEl(g, side, n); if (!p) return false; p.click(); return true; };
   T.cardEl = g => { const p = [...document.querySelectorAll("#sugs .pip")].find(p => p.dataset.g === g); return p ? p.closest(".sug") : null; };
   T.centre = g => { const c = T.cardEl(g); if (!c) return false; c.querySelector(".sugc").click(); return true; };
-  // What a card reads: its figures, whether its centre is on, how many bars are lit each side, the Auto tag.
-  T.read = g => { const c = T.cardEl(g); if (!c) return null; const q = s => c.querySelector(s).textContent, num = s => +(/\d+/.exec(s) || [NaN])[0];
+  // What a card reads: its three lines, whether its centre is selected, whether it is at rest, how many chevrons are lit each side, the Auto tag.
+  T.read = g => { const c = T.cardEl(g); if (!c) return null; const q = s => c.querySelector(s).textContent, num = s => +(/\d+/.exec(s) || [NaN])[0], G = SUGS.find(G => G.key === g);
     const lit = side => [...c.querySelectorAll(".pip.lit")].filter(p => p.dataset.side === side).length;
-    return { key: g, on: c.querySelector(".sugc").getAttribute("aria-pressed") === "true", off: num(q(".ratio")), when: q(".when"), pto: num(q(".cost")), ratio: (/[\d.]+(?=×)/.exec(q(".cost")) || [""])[0], L: lit("L"), R: lit("R"), auto: q(".tag.auto") === "Auto" }; };
+    return { key: g, on: c.querySelector(".sugc").getAttribute("aria-pressed") === "true", rest: !!(G && G.rest), off: num(q(".ratio")), when: q(".when").replace("–", "-"), pto: num(q(".cost")), ratio: (/[\d.]+(?=×)/.exec(q(".cost")) || [""])[0], L: lit("L"), R: lit("R"), auto: q(".tag.auto") === "Auto" }; };
   T.cards = () => SUGS.map(G => G.key).filter(g => T.cardEl(g));
-  T.cardAt = i => SUGS.filter(G => G.lad.core.lo <= i && G.lad.core.hi >= i).map(G => G.key);
+  // The card of day i: the active card whose break holds it, else the card at rest whose own day it is.
+  T.card = i => { const G = SUGS.find(G => !G.rest && G.a <= i && G.b >= i) || SUGS.find(G => G.rest && G.own.includes(i)); return G ? G.key : null; };
+  T.rd = i => { const g = T.card(i); return g ? T.read(g) : null; };
+  T.cardAt = i => { const g = T.card(i); return g ? [g] : []; };
   T.ev = name => [...BY_ID.values()].find(e => e.n === name) || [...BY_ID.values()].find(e => e.n.startsWith(name));
   // One step of an event from its Day details row, the way a user clicks it.
   T.stepAt = (id, i) => { selDay = i; renderDetail(); const li = document.querySelector(`#detail li.step[data-ev="${id}"]`); if (!li) return false; li.click(); return true; };
@@ -75,37 +78,48 @@ function install() {
   T.holiday = (id, on) => { const box = document.getElementById("bk-" + id); if (box.checked !== on) box.click(); };
   T.save = () => JSON.parse(JSON.stringify(snapshot()));
   T.load = d => applyScenario(d);
-  // The plan as the page holds it: days and holders, what was given back, and what every card reads.
-  T.state = () => ({ pto: [...PTO].sort((a, b) => a - b), hold: holdRows().map(r => [r[0], r[1], r[2], r[3]]), given: givenRows().map(r => [r[0], r[1], r[2]]),
+  // Reads used by the cases. Each case checks the page against docs/pto-rules.md, section 8, as written there.
+  T.pto = () => [...PTO].sort((a, b) => a - b).map(i => T.md(i).slice(0, 5)).join(" ");
+  T.selected = y => +$("used" + (y || YEAR)).textContent;
+  T.requests = () => [...document.querySelectorAll("#blocks .brk .o")].map(o => +/\d+/.exec(o.textContent)[0]);
+  // The word Day details shows for an event on day i (On Planner, On Calendar, Official, Off).
+  T.word = (id, i) => { const was = selDay; selDay = i; renderDetail(); const li = document.querySelector(`#detail li.step[data-ev="${id}"] .stw`); const w = li ? li.textContent : null; selDay = was; renderDetail(); return w; };
+  // is(F, tag, i, want): the card of day i reads what the case says. want: { off, when, pto, ratio, on, rest, L, R }, any subset; null: no card.
+  T.is = (F, tag, i, want) => { const r = T.rd(i);
+    if (want === null) { if (r) F.push(`${tag}: there is a card for ${T.md(i)} and there should be none (it reads ${JSON.stringify(r)})`); return; }
+    if (!r) { F.push(`${tag}: no card for ${T.md(i)}`); return; }
+    for (const k in want) if (String(r[k]) !== String(want[k])) F.push(`${tag}: the card of ${T.md(i)} reads ${k} ${r[k]}; the case says ${want[k]}`); };
+  T.eq = (F, tag, got, want) => { if (String(got) !== String(want)) F.push(`${tag}: ${got}; the case says ${want}`); };
+  // The plan as the page holds it: days and kinds, the Hand days at rest, and what every card reads.
+  T.state = () => ({ pto: [...PTO].sort((a, b) => a - b), hold: holdRows(), rest: restRows(),
     cards: T.cards().map(T.read), tiers: [...EVS].sort((a, b) => a[0] - b[0]), cal: [...US_CAL].sort(), bank: BANK.filter(h => S.bank[h.id]).map(h => h.id) });
   T.sig = () => JSON.stringify(T.state());
-  T.full = () => JSON.stringify([holdRows(), givenRows(), [...EVS].sort((a, b) => a[0] - b[0]), [...US_CAL].sort()]);
+  T.full = () => JSON.stringify([holdRows(), restRows(), [...EVS].sort((a, b) => a[0] - b[0]), [...US_CAL].sort()]);
   T.holder = i => { const h = HOLD.get(i); return h ? h.k + (h.id != null ? ":" + h.id : "") + (h.a ? "+auto" : "") : null; };
   // The calendar as drawn: a day off or a PTO day, read from the cell's classes.
   const cls = i => CELLS.get(i)?.classList, drawnOff = i => { const c = cls(i); return !!c && (c.contains("off") || c.contains("legal") || c.contains("pto") || c.contains("pre")); };
   T.drawnBreak = i => { let a = i, b = i; while (drawnOff(a - 1)) a--; while (drawnOff(b + 1)) b++; let n = 0; for (let k = a; k <= b; k++) if (cls(k).contains("pto")) n++; return { a, b, total: b - a + 1, pto: n }; };
-  // I1, I2, I5, I6 and the rule that a card's days are one of its steps. Returns what is broken, as text.
-  T.inv = () => { const bad = [];
-    for (const i of PTO) { if (!HOLD.has(i)) bad.push(`I1: ${T.md(i)} is PTO with no holder`); if (!isWork(i)) bad.push(`I2: PTO on ${T.md(i)}, which is not a workday in the window`); if (!cls(i).contains("pto")) bad.push(`${T.md(i)} is PTO but not drawn so`); }
-    for (const i of HOLD.keys()) if (!PTO.has(i)) bad.push(`I1: ${T.md(i)} has a holder and is not PTO`);
-    for (const [i] of CELLS) if (cls(i).contains("pto") && !PTO.has(i)) bad.push(`${T.md(i)} is drawn as PTO and is not`);
-    for (const [i, g] of GIVEN) if (PTO.has(i)) bad.push(`${T.md(i)} is both PTO and given back`);
-    const byCard = new Map(); for (const [i, h] of HOLD) if (h.k === "c") { if (!byCard.has(h.id)) byCard.set(h.id, []); byCard.get(h.id).push(i); }
-    for (const [g, days] of byCard) { const G = SUGS.find(G => G.key === g); if (!G) bad.push(`card ${g} holds days and does not exist`); else if (!stepOf(G.lad, days.sort((a, b) => a - b))) bad.push(`card ${g} holds ${days.map(T.md)} which is none of its steps`); }
-    // I5: every card whose block sits in a break reads that break, counted on the calendar as drawn.
-    for (const G of SUGS) { const r = T.read(G.key); if (!r) continue; const i = G.lad.keep != null ? G.lad.keep : G.A.block[0], d = T.drawnBreak(i);
-      if (!drawnOff(i) || !d.pto) continue;
-      const ratio = (d.total / d.pto).toFixed(1).replace(/\.0$/, "");
-      if (r.off !== d.total || r.pto !== d.pto || r.ratio !== ratio) bad.push(`I5: card ${G.label} reads ${r.off} days off, ${r.pto} PTO, ${r.ratio}x; the calendar shows ${d.total}, ${d.pto}, ${ratio}x`);
-      if (r.on !== (cardDays(G.key).length > 0 || (G.lad.keep != null && PTO.has(G.lad.keep)))) bad.push(`C3: card ${G.label} reads ${r.on ? "taken" : "not taken"} against what it holds`); }
-    // I6: the header and PTO Requests.
-    for (const y of YEARS) { const n = [...PTO, ...PRE].filter(i => yearOf(i) === y).length; if (+$("used" + y).textContent !== n) bad.push(`I6: header Selected ${y} reads ${$("used" + y).textContent}; PTO plus pre-approved is ${n}`); }
-    { let n = 0; for (const o of document.querySelectorAll("#blocks .brk .o")) n += +/\d+/.exec(o.textContent)[0]; if (n !== PTO.size) bad.push(`I6: PTO Requests cards hold ${n} PTO days; the plan has ${PTO.size}`); }
+  // I1 to I6 of docs/pto-rules.md, section 8. Returns what is broken, as text.
+  T.inv = () => { const bad = [], shown = G => YF.sug.has(cardYear(G));
+    for (const i of PTO) { if (!isWork(i)) bad.push(`I1: PTO on ${T.md(i)}, which is not a workday in the window`); if (!cls(i).contains("pto")) bad.push(`I1: ${T.md(i)} is PTO but not drawn so`); }
+    for (const [i] of CELLS) if (cls(i).contains("pto") && !PTO.has(i)) bad.push(`I1: ${T.md(i)} is drawn as PTO and is not`);
+    for (const i of PTO) { const n = SUGS.filter(G => !G.rest && G.a <= i && G.b >= i); if (n.length !== 1) bad.push(`I2: ${T.md(i)} is in ${n.length} cards`); else if (shown(n[0]) && !SUGSHUT.has(cardYear(n[0])) && !T.cardEl(n[0].key)) bad.push(`I2: the card of ${T.md(i)} is not listed`); }
+    { const seen = new Set(); for (const G of SUGS) { if (G.rest) continue; if (seen.has(G.a)) bad.push(`I2: two cards for the break that starts ${T.md(G.a)}`); seen.add(G.a); } }
+    for (const G of SUGS) { const r = T.read(G.key); if (!r) continue;
+      if (G.rest) { if (r.on) bad.push(`I4: the card at rest ${G.label} has its centre selected`); for (const k of G.own) if (PTO.has(k)) bad.push(`I4: the card at rest ${G.label} has PTO on ${T.md(k)}`); continue; }
+      if (!r.on) bad.push(`I3: the centre of ${G.label} is not selected`);
+      if (!G.p.length) { if (r.pto !== 0) bad.push(`I3: ${G.label} holds no PTO day and reads ${r.pto}`); continue; }
+      const d = T.drawnBreak(G.p[0]), ratio = (d.total / d.pto).toFixed(1).replace(/\.0$/, "");
+      if (r.off !== d.total || r.pto !== d.pto || r.ratio !== ratio) bad.push(`I3: card ${G.label} reads ${r.off} days off, ${r.pto} PTO, ${r.ratio}x; the calendar shows ${d.total}, ${d.pto}, ${ratio}x`); }
+    for (const y of YEARS) { const n = [...PTO, ...PRE].filter(i => yearOf(i) === y).length; if (+$("used" + y).textContent !== n) bad.push(`I5: header Selected ${y} reads ${$("used" + y).textContent}; PTO plus pre-approved is ${n}`); }
+    { let n = 0; for (const o of document.querySelectorAll("#blocks .brk .o")) n += +/\d+/.exec(o.textContent)[0]; if (n !== PTO.size) bad.push(`I5: PTO Requests cards hold ${n} PTO days; the plan has ${PTO.size}`); }
+    for (const p of PERS) { const w = p.ev.map(e => e[0]).filter(i => isWork(i)), b = document.querySelector(`#pers-list .ptoadd[data-id="${p.id}"]`); if (!b || !w.length) continue;
+      const box = b.getAttribute("aria-pressed") === "true", all = w.every(i => PTO.has(i)); if (box !== all) bad.push(`I6: the PTO box of ${p.name} is ${box ? "on" : "off"} and its workdays are ${all ? "" : "not "}PTO`); }
     return bad; };
-  // I7: no workday left alone beside a break that holds a card's or Auto-plan's days.
+  // I7: no workday left alone beside a break that holds chevron days or Auto-plan's days.
   // less: days already left alone before the action under test (a setup made by hand may strand one itself).
   T.stranded = less => { const bad = [], free = w => isWork(w) && !PTO.has(w); less = less || new Set();
-    for (const x of segments()) { if (!x.p.some(k => { const h = HOLD.get(k); return h.k === "c" || h.k === "a"; })) continue;
+    for (const x of segments()) { if (!x.p.some(k => { const h = HOLD.get(k); return h.k === "c" || h.a; })) continue;
       for (const [w, st] of [[x.a - 1, -1], [x.b + 1, 1]]) if (free(w) && !free(w + st) && !loneBySched(w) && !less.has(w)) bad.push(`I7: ${T.md(w)} is left alone beside the break ${T.md(x.a)}-${T.md(x.b)}`); }
     return bad; };
   T.alone = () => { const s = new Set(), free = w => isWork(w) && !PTO.has(w); for (const x of segments()) for (const [w, st] of [[x.a - 1, -1], [x.b + 1, 1]]) if (free(w) && !free(w + st) && !loneBySched(w)) s.add(w); return s; };
