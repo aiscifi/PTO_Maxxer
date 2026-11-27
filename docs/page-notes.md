@@ -386,3 +386,22 @@ offers (read by the test). A plan saves `hold` and `given` (`holdRows`, `givenRo
 the loader still reads those four from an older plan. The page test is `tools/tests/page.js` (`--named`, `--only <text>`, `--full`);
 its helpers are `T.*` in `tools/tests/page-lib.js`: read that file before writing a page check by hand. Page checks: 14 named cases,
 the full matrix, and every bar and centre of all 27 cards from a clean plan against v0.7.46 (the same PTO days in all 180).
+
+**v0.7.48 (chat 44, PTO-195, PTO-193).** The Maxxer Day model of `docs/pto-rules.md`: one card per break. `HOLD` is now day -> `{ k, id, a }`:
+`k` is `h` Hand, `e` Event, `r` Reminder (the three Maxxer Days) or `c` a chevron day; `a` is the Auto tag. No day belongs to a card:
+`GIVEN`, `BACK`, `prev`, `by`, the card id on a `c` day, `cardDays`, `heldFor`, `stepOf`, `adopt`, `autoSync`, `dropPersPicks` are gone. `REST` is
+the set of Hand days released by a centre (the Hand cards at rest), saved with the plan as `rest`. `holdSync()` settles everything: `evSync`
+(E4), `claimOf(i)` names a PTO day `e` or `r` by what the day carries (D2), `REST` is pruned (D9), a `c` day in a break with no anchor
+becomes `h` (D6), then `computeSugs()` and the card names (`cardName`, from `syncTitles`, D8). `anchorDays()` is the days off that anchor a
+card; `cOff` is a day a card's break can hold; `offBlock(d)` the regular days off touching a day. `SUGS` is the cards: `{ key, lo, hi`
+(the centre)`, a, b` (the break)`, day, p` (its PTO days)`, own, L, R` (PTO days beyond the centre)`, lv` (lit chevrons a side)`, lad, rest,
+label }`; keys are `k:<first day of the centre>`, and at rest `p:<reminder>:<day>`, `e:<day>`, `r:<first day>`. `ladderFor` takes
+`A.bare`: the centre with nothing bought; the lone workdays the core would take are the first rung of their side and are in every rung.
+`litLevel`, `cardYear`. `sugCard(G, B)`: `want(side, n)` is the days a click adds and releases, `fig` the break it would make. The centre
+of a card with PTO releases the break and puts its Hand days in `REST`; at rest it takes `G.own`. `evAtRest(id)`, `liveDays`, `dispTier(e)`:
+an On Planner event with no PTO on its workdays reads On Calendar in Day details and the Events lists; `stepEv` and `stepKey` take its
+day on the next step. `persOn` is PTO on the reminder's workdays; `persLet` releases its own day. Auto-plan: offers are the chevrons of
+every card not at rest from `G.lv` outward; a long weekend is placed as `h` with `a`; nothing is planned around Hand days. A plan saves
+`hold` (four fields) and `rest`; the loader reads v0.7.47 rows (`a` becomes `h` with the tag; `given` is not read). The page test is
+rewritten from section 8 of the rules: `T.card(i)`, `T.rd`, `T.is`, `T.eq`, `T.pto`, `T.word`, `T.requests`, `T.selected` in `page-lib.js`. Page
+checks: 17 cases and the browser-storage reload, the sweep of 1,020 setups (`--full`), each strategy's default plan equal to v0.7.47.
