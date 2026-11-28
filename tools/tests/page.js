@@ -147,6 +147,16 @@ const CASES = {
     eq("joined, the MLK card: back chevrons", T.pipsN(T.card(mlk), "L"), 0); eq("joined, the MLK card: forward chevrons", T.pipsN(T.card(mlk), "R") > 0, true); inv("joined");
     T.centre(B); eq("the Birthday card's centre, PTO", T.pto(), ""); eq("then, the MLK card", T.head(T.card(mlk)), "MLK Break"); is("then", w, { on: false, rest: true }); eq("then, the Birthday card's title", /^Birthday Break/.test(T.head(B)), true); inv("then");
     return F; },
+  "N12 (C3) a chevron takes days on its own side only (Lief's sequence of 11/28/2026)": () => {
+    const D = x => d(x + "/2027"), says = (i, side) => T.pipSays(T.card(D(i)), side, 1), go = () => { T.reset(); for (const x of ["01/05", "01/06", "01/08", "01/11", "01/13", "01/14"]) T.click(D(x)); };
+    go(); eq("cards", T.cards().filter(g => g[0] === "h").length, 3);
+    eq("01/05-01/06 back", says("01/05", "L"), "Take Jan 1 - Jan 6, 6 days off, 3 PTO days"); eq("01/05-01/06 forward", says("01/05", "R"), "Take Jan 5 - Jan 11, 7 days off, 5 PTO days");
+    eq("01/08+01/11 back", says("01/08", "L"), "Take Jan 5 - Jan 11, 7 days off, 5 PTO days"); eq("01/08+01/11 forward", says("01/08", "R"), "Take Jan 8 - Jan 14, 7 days off, 5 PTO days");
+    eq("01/13-01/14 back", says("01/13", "L"), "Take Jan 8 - Jan 14, 7 days off, 5 PTO days"); eq("01/13-01/14 forward", says("01/13", "R"), "Take Jan 13 - Jan 18, 6 days off, 3 PTO days");
+    T.pip(T.card(D("01/05")), "L", 1); eq("back chevron, PTO", T.pto(), "01/04 01/05 01/06 01/08 01/11 01/13 01/14"); inv("back");
+    go(); T.pip(T.card(D("01/05")), "R", 1); eq("forward chevron, PTO", T.pto(), "01/05 01/06 01/07 01/08 01/11 01/13 01/14"); inv("forward");
+    go(); T.pip(T.card(D("01/13")), "R", 1); eq("the last card's forward chevron, PTO", T.pto(), "01/05 01/06 01/08 01/11 01/13 01/14 01/15"); inv("last");
+    return F; },
   "N9 a plan saved by v0.7.47 loads": () => {
     T.reset(); promote(); const old = T.save(), a = d("01/04/2027"), b = d("01/05/2027"), h = d("02/03/2027"), au = d("03/11/2027"), au2 = d("03/12/2027"), g = d("02/10/2027");
     const R = T.remind(g, "Given"), pers = T.save().pers; old.pers = pers; delete old.rest;
