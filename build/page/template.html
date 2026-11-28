@@ -303,7 +303,7 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
    --edge, where set, is an outline round it (the break on offer, keyboard focus), drawn by showing
    ::after, the same shape inset. The left strip is the right strip mirrored. */
 .pips { --w: 30px; --n: 8px; --lap: 5px; }
-.pip { --fill: var(--off); position: relative; width: var(--w); margin: 3px 0 3px calc(-1 * var(--lap)); padding: 0; border: none; background: none; cursor: pointer;
+.pip { --fill: color-mix(in srgb, var(--streak) 20%, var(--surface)); position: relative; width: var(--w); margin: 3px 0 3px calc(-1 * var(--lap)); padding: 0; border: none; background: none; cursor: pointer;
   clip-path: polygon(0 0, calc(100% - var(--n)) 0, 100% 50%, calc(100% - var(--n)) 100%, 0 100%, var(--n) 50%); }
 .pips .pip:first-child { margin-left: 0; }
 .pip[data-n="1"] { clip-path: polygon(0 0, calc(100% - var(--n)) 0, 100% 50%, calc(100% - var(--n)) 100%, 0 100%); }
@@ -319,7 +319,10 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .pip.lit, .pip.lit:hover { --fill: var(--streak); }
 .pip.lit:hover { --fill: color-mix(in srgb, var(--streak) 78%, var(--ink)); }
 .pip:focus-visible { outline: none; --edge: var(--focus); }   /* the outline would be clipped away with the shape */
-.pip.dim:not(.lit)::before, .pip.dim:not(.lit)::after { opacity: .5; }   /* more than the balance covers; still a control (PTO-058) */
+/* PTO-203: three looks. Available: a light tint of the card's green (the base). More than the balance covers: a light tint of the
+   warning colour; still a control (PTO-058). No step here: faint gray (.none, below). */
+.pip.dim:not(.lit) { --fill: color-mix(in srgb, var(--warn) 22%, var(--surface)); }
+.pip.dim:not(.lit):hover, .pip.dim.pv:not(.lit) { --fill: color-mix(in srgb, var(--warn) 50%, var(--surface)); }
 .pip.none { cursor: default; --fill: var(--off); opacity: .3; }   /* no step exists here: the edge of the calendar */
 .sug.on.over .pip.lit { --fill: var(--warn); }
 @media (pointer: coarse) { .pip { min-height: 56px; } }
@@ -329,6 +332,7 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .sug.over:not(.on) { border-color: color-mix(in srgb, var(--warn) 55%, transparent); }
 .sug.over:not(.on) .ratio { color: var(--warn); }
 .sug.on.over { border-color: var(--warn); }
+.sug.on.short:not(.over) { border-color: color-mix(in srgb, var(--warn) 55%, transparent); }   /* PTO-203: untaken, and every first chevron is beyond the balance */
 .sug.on.over .sugc { background: var(--warn); }
 .sug.on.over .sugc .ratio { color: var(--pto-ink); }   /* on the solid warning colour since v0.4.f */
 .sug.over:not(.on) .sugc:hover .ratio { color: var(--ink); }
