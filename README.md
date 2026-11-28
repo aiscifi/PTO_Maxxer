@@ -19,6 +19,9 @@ no fact about the project should exist only in a chat.
 | `LICENSE` | MIT | - |
 | `mockups/` | standalone design mockups for review; never part of the page or the build | edit |
 | `STATE.md` | the one state file: live artifact ids, where the current version stands, what waits on Lief, open gaps | edit, at session close |
+| `CLAUDE.md` | the session procedure: open, what to read when, work, who decides. Loaded by itself in every session (chat 46) | edit |
+| `.claude/skills/` | `pto-publish` and `pto-close`: the publish and close steps | edit |
+| `tools/publish-prep` | builds the page for a publish with its label written in, and prints the sha256 to prove it | edit |
 | `docs/data-sources/` | reference for the 0.7 event data (PTO-122, PTO-123): site registry, reuse assessment, origin test | edit |
 | `docs/page-notes.md` | what each version built, with the names in the code and the page-test notes; read before changing or testing the page | edit, when a build adds names |
 | `docs/patterns.md` | the controls the page already uses; checked before drawing anything new (PTO-108) | edit, when the page changes under it |
@@ -98,43 +101,9 @@ and `decisions/PTO-122.md`.
 
 ## Session procedure
 
-**Open.** The first message of a chat carries "Attach aiscifi/PTO_Maxxer with push access";
-`add_repo` has been refused without that line.
-1. `add_repo` owner `aiscifi`, repo `PTO_Maxxer`, access `push`.
-2. `git clone https://github.com/aiscifi/pto_maxxer /home/claude/pto_maxxer` (full history, not shallow;
-   `pto report` reads all of it), then `register_repo_root`.
-3. `python3 tools/pto install`, and set `user.name Lief`, `user.email lief@pto-maxxer.invalid`.
-4. `python3 tools/pto orient`, then `STATE.md` and `docs/working-agreement.md`. That is the whole open.
-   Read a `decisions/` file only for the row under discussion, and `docs/page-notes.md` only before changing
-   or testing the page. Project memory (Lief, chat 42): the two project memory files are a short summary of his standing direction and a pointer to
-   this repository; read them at open. They are not a decision log. Where memory and the repository differ, the repository
-   wins, and the memory line is corrected. A decision made in a chat is committed here in that chat.
-5. **Before drawing or restyling anything on the page, read `docs/patterns.md`.** A new control, label,
-   list or layout reuses a pattern listed there and follows its "The selected look" and "The scale"
-   sections (sizes, radii, pill size). If none fits, say why in the row's `decisions/` file and add the
-   new pattern to `docs/patterns.md` in the same commit. A mockup follows the same rule as a build.
-If step 1 or 2 is refused, stop and tell Lief; do not fall back to the project docs or to his disk.
-
-**Permissions never wait on Lief; decisions do.** Never ask him for a folder, a permission or a
-procedural confirmation, at open or mid-task: take the most reversible default, carry on, and list the
-assumptions in the closing message. Design, scope and anything he said to hold are his: propose, and
-build on his word. In a chat he is attending that is ordinary back-and-forth. If he is away, write the
-question into `STATE.md`, publish what can be shown, and move to the next row in his
-order; if nothing can proceed without him, close the session cleanly and say so.
-
-**Work.** New row: `pto new`. Decision or reversal: `pto log`. Status or version: `pto set`.
-Commit each finished piece as it lands; pull before and push after, as above.
-
-**Publish.** `cd build && bash build.sh` writes `build/pto-planner.html` (untracked; remove it and
-`git checkout build/work` afterwards). Verify, publish to the artifact per `docs/publishing.md`, commit,
-then `pto tag <label> --artifact <id>`, which writes the ledger line and commits it. Push.
-The label carries the backlog version being worked: work on 0.5 rows publishes as `v0.5.a`, `v0.5.b`, ... (Lief, chat 28).
-After `.z` the count is written as a number: the 27th publish of 0.7 is `v0.7.27`, then `v0.7.28` (Lief, chat 38; never `.aa` or `.z.1`).
-"Build" and "implement" from Lief mean all of that. List the assumptions made with each publish.
-
-**Close.** Everything committed, `pto check` passes, `STATE.md` updated, working tree clean,
-pushed; `git status -sb` shows no "ahead". If a backlog row changed in the session, `pto report`
-regenerates the workbook: send that file to Lief in the chat, because `out/` is not tracked.
+The procedure is in `CLAUDE.md`, which loads by itself when the clone is registered (`register_repo_root`); read it by hand
+if it did not load. Publishing and closing are the skills `pto-publish` and `pto-close` in `.claude/skills/`. The first
+message of a chat carries "Attach aiscifi/PTO_Maxxer with push access"; `add_repo` has been refused without that line.
 
 ## Commands
 

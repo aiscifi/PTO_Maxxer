@@ -1,0 +1,25 @@
+#!/bin/sh
+# Builds the page for a publish. Usage: tools/publish-prep <label>     e.g. tools/publish-prep v0.7.56
+# It refuses a dirty tree or a label already in publishes.tsv, builds with the label written into the page (PTO-205),
+# copies the file to $PTO_OUT/index.html (default /home/claude/pto_publish: outside the clone, and publish_files refuses /tmp),
+# removes the build product, restores build/work, and prints the sha256 that list_files must report after the publish.
+# The steps around it are in .claude/skills/pto-publish/SKILL.md.
+set -e
+label="$1"
+case "$label" in v[0-9]*.[0-9]*.[0-9a-z]*) ;; *) echo "usage: tools/publish-prep <label>, e.g. v0.7.56" >&2; exit 1 ;; esac
+top="$(cd "$(dirname "$0")/.." && pwd)"
+out="${PTO_OUT:-/home/claude/pto_publish}"
+case "$out" in ""|/|"$top"|"$top"/*) echo "publish-prep: PTO_OUT must be a folder outside the clone" >&2; exit 1 ;; esac
+if cut -f1 "$top/publishes.tsv" | grep -qx "$label"; then echo "publish-prep: $label is already in publishes.tsv" >&2; exit 1; fi
+if [ -n "$(git -C "$top" status --porcelain)" ]; then echo "publish-prep: the working tree is not clean; commit first" >&2; exit 1; fi
+(cd "$top/build" && PTO_LABEL="$label" bash build.sh)
+grep -q "BUILD_RAW = \"$label\"" "$top/build/pto-planner.html" || { echo "publish-prep: the label is not in the built page" >&2; exit 1; }
+rm -rf "$out" && mkdir -p "$out" && cp "$top/build/pto-planner.html" "$out/index.html"
+rm -f "$top/build/pto-planner.html"
+git -C "$top" checkout -- build/work
+left="$(git -C "$top" status --porcelain)"
+if [ -n "$left" ]; then echo "publish-prep: the build changed tracked files (new event ids?). Commit them, then run this again:" >&2; echo "$left" >&2; exit 1; fi
+echo "label   $label"
+echo "commit  $(git -C "$top" rev-parse HEAD)"
+echo "file    $out/index.html"
+echo "sha256  $(sha256sum "$out/index.html" | cut -d' ' -f1)"

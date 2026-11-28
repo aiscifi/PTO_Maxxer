@@ -17,6 +17,9 @@ The chat-13 originals are in `docs/history/`.
   it and offer the reversal; do not quietly overturn it.
 - **"Implement" and "build" mean publish too:** code, commit, publish, ledger line, push.
 - **Publish before the session ends.** Verified but unpublished is not done.
+- **Testing is incremental, with a periodic in-depth review** (Lief, chats 45 and 46). No generated sweep on a change, before
+  a publish or in any automation: "too heavy for this simple app". Run it only when he asks.
+- **Auto-plan is tuned or rebuilt after the core functions are final** (Lief, chat 46). No Auto-plan change before then.
 
 ## Style
 
@@ -28,6 +31,9 @@ The chat-13 originals are in `docs/history/`.
   scale (8 type sizes, 4 radii, one pill size); if none fits, say why and add the pattern in the same commit. Two or three variants in one image. Screenshot every visual change before
   presenting it, in dark theme too, and check it against `docs/ux-invariants.md`.
 - Measure before agreeing or disagreeing with a reported defect, and read the record before the code.
+- A settled point is not put to him again: read the row's `decisions/` file before asking anything about it.
+- What he reports about the cards is checked against `docs/pto-rules.md`, section 8, first: a result that matches a case
+  there is a rule to revisit, not a bug. A control he says cannot be clicked is tried with real mouse clicks and hover.
 - Do the simple thing to the file in front of you, and write less into the record.
 - Say so when the chat's context is getting heavy, and recommend a fresh chat.
 - Agents suit research. They share one search allowance per turn, so plan large scouts as several turns.

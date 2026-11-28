@@ -1,0 +1,27 @@
+---
+name: pto-publish
+description: Publish the PTO Maxxer page to its Claude artifact and record the publish in the ledger. Use when Lief says build, implement or publish, once the code is committed.
+---
+# Publish the page
+
+The label carries the backlog version being worked (Lief, chats 28 and 38): `v0.7.56`, then `v0.7.57`. A new version starts at
+`.a` and runs to `.z` (`v0.8.a` ... `v0.8.z`), then counts as a number (`v0.8.27`). Never `.aa` or `.z.1`. `STATE.md` names the
+next label.
+
+1. Everything is committed and the working tree is clean. A feature commit carries `build/` and its `decisions/PTO-NNN.md`.
+2. `tools/publish-prep <label>`. It builds with the label written into the page, writes `/home/claude/pto_publish/index.html`,
+   restores the tree and prints the sha256. If it stops because the build changed tracked files (new event ids), commit them
+   and run it again.
+3. A visual change is screenshotted from that file in light and in dark before it is published, and checked against
+   `docs/ux-invariants.md`.
+4. `get_artifact` with the slug in `STATE.md`: note the live version id and the `read` value. `list_files`. Then
+   `publish_files(slug, base_version, files=[{as: "index.html", path: "/home/claude/pto_publish/index.html"}], label)`,
+   with `shared_live` when `read` is not `owner`.
+5. `list_files` again: its sha256 for `index.html` must equal the one from step 2. That is the proof the live page is the
+   committed code.
+6. `python3 tools/pto tag <label> --artifact <new version id>` writes the ledger line in `publishes.tsv` and commits it.
+   `git push origin main`.
+7. Tell Lief the label, what changed in one line each, and the assumptions made.
+
+No page text passes through the chat. Git tags cannot be pushed from the cloud workspace (HTTP 403), so `publishes.tsv` is the
+ledger; `git checkout <its commit>` restores any publish. `v0.4.a` is the fallback page.
