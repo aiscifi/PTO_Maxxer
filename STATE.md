@@ -72,7 +72,7 @@ viewer's layer or a browser extension; ask for a new Ctrl+Alt+D report if it rec
 ## Open gaps
 
 1. The page test (`tools/tests/page.js`) covers PTO days, cards, events, reminders and Auto-plan. Nothing tests the Events lists'
-   look, the Inputs panel, accrual, the request texts or the layout. The commit hook runs the cases and a sample of the sweep
+   look, the Inputs panel, accrual, the request texts or the layout. The commit hook runs the named cases
    only (seconds). The sweep (`tools/tests/run --page`, `--full`, or `page.js --step N`) is run by hand, when Lief asks: he stopped it in
    chats 44 and 45.
 2. `build/work/data2.js` is a build product held as source (very long lines: never print it). `build.sh` does
