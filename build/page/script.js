@@ -1187,11 +1187,13 @@ function breakAt(lad, l, r) {
   return { l, r, days, key: days.join(","), start, end, total: end - start + 1, keep: lad.keep };
 }
 // <<< ENGINE
-// PTO-195, the Maxxer Day model (docs/pto-rules.md, sections 2 to 4): ONE CARD PER BREAK.
-// A break is a run of days off a card can hold (cOff). A card's anchors are the holidays, Official days, short leave and
-// pre-approved runs, reminders and On Planner events on a regular day off, and the Maxxer Days (every PTO day that is not a
-// chevron day) in it. Its centre runs from the first day off of its first anchor to the last day off of its last (C1); its
-// chevrons count outward from there (C3) and stop at every day off and every PTO day of another card (C4).
+// PTO-195, the Maxxer Day model (docs/pto-rules.md, sections 2 to 4): ONE CARD PER ANCHOR, and the cards of one break are
+// MIRRORS (Lief, chat 45, v0.7.49). A break is a run of days off a card can hold (cOff). Its anchors are the holidays, Official
+// days, short leave and pre-approved runs, reminders and On Planner events on a regular day off, and the Maxxer Days (every PTO
+// day that is not a chevron day) in it. Each anchor keeps its own card (a block of days off is one anchor, and so is a run of
+// Hand days); every card of a break reads the same name, figures, chevrons and centre. The centre runs from the first day off of
+// the break's first anchor to the last day off of its last (C1); the chevrons count outward from there (C3) and END at the first
+// stop: the next holiday, Official day, leave or pre-approved run, or PTO day of another break (C4). None is offered past it.
 // A card AT REST (D4) has no PTO: a reminder or an On Planner event on a workday with no PTO, or Hand days released by a
 // centre (REST). Nothing else is remembered: the cards are worked out afresh from the calendar after every change.
 const remAt = i => { for (const e of at(i)) if (e.pers) return e.pers; return null; };
@@ -1212,18 +1214,50 @@ function anchorDays() { const s = new Set();
 // How far a side is lit (C5): the first chevron whose days cover what the card holds beyond the centre on that side.
 const litLevel = (rungs, days) => { if (!days.length) return 0; for (let n = 0; n < rungs.length; n++) if (days.every(k => rungs[n].days.includes(k))) return n + 1; return rungs.length; };
 const cardYear = G => Math.min(Math.max(yearOf(G.day), YEARS[0]), YEARS[YEARS.length - 1]);
+// C4 (Lief, chat 45): the ladder as the card shows it. A side ends with the chevron that reaches the first stop; no chevron
+// buys a day at or beyond a stop. Auto-plan keeps the whole ladder (BRKS): a chevron's reach is no matter of its (Lief, chat 45).
+function stopLad(lad, c, anc, held) {
+  const stop = (i, st) => { for (i += st; i >= MINI && i <= MAXI; i += st) { if (isPast(i)) return null; if (anc.has(i) || held.has(i)) return i; if (!isWork(i) && !regOff(i)) return null; } return null; };
+  const sL = stop(c.lo, -1), sR = stop(c.hi, 1), keep = k => (sL === null || k > sL) && (sR === null || k < sR);
+  const side = (rungs, s, from, st) => { const need = [], o = []; if (s !== null) for (let k = from + st; k !== s; k += st) if (isWork(k)) need.push(k);
+    if (s !== null && !need.length) return o;
+    for (const r of rungs) { const d = r.days.filter(keep); if (!d.length || (o.length && d.length === o[o.length - 1].days.length)) continue;
+      o.push({ edge: r.edge, days: d }); if (s !== null && need.every(k => d.includes(k))) break; }
+    return o; };
+  return { core: lad.core, L: side(lad.L, sL, c.lo, -1), R: side(lad.R, sR, c.hi, 1), rest: null, keep: null, ev: false, stop: [sL, sR] };
+}
+// The anchors of one break, each a card (chat 45): a block of days off that holds an anchor day; a reminder's PTO day; an On
+// Planner event's PTO day; a run of Hand days with nothing but plain days off between them. u.rel is what the card's centre
+// releases (A3): its own Maxxer Days and the chevron days on either side of it as far as the next anchor.
+function unitsOf(c, anc) {
+  const us = [], owner = new Map(); let hand = null;
+  for (const d of c.ds) {
+    if (owner.has(d)) continue;
+    if (anc.has(d)) { const [lo, hi] = offBlock(d), u = { key: "k:" + lo, f: lo, l: hi, day: d, own: [] }; for (let k = lo; k <= hi; k++) owner.set(k, u); us.push(u); continue; }
+    const h = HOLD.get(d);
+    if (h.k === "h") { let near = !!hand; if (hand) for (let k = hand.l + 1; k < d; k++) if (!regOff(k) || owner.has(k)) { near = false; break; }
+      if (near) { hand.own.push(d); hand.l = d; owner.set(d, hand); continue; }
+      us.push(hand = { key: "h:" + d, f: d, l: d, day: d, own: [d] }); owner.set(d, hand); continue; }
+    const u = { key: h.k === "r" ? "p:" + h.id + ":" + d : "e:" + d, f: d, l: d, day: d, own: [d] }; owner.set(d, u); us.push(u);
+  }
+  for (const u of us) { const r = u.own.slice(), scan = (k, st) => { for (; k >= c.a && k <= c.b; k += st) { const o = owner.get(k); if (o) { if (o !== u) return; continue; } if (PTO.has(k)) r.push(k); } };
+    scan(u.f - 1, -1); scan(u.l + 1, 1); u.rel = r.sort((x, y) => x - y); }
+  return us;
+}
+let BRKS = [];   // one entry per break with its whole ladder: what Auto-plan builds on (U2), as in v0.7.48
 function computeSugs() {
-  const out = [], days = anchorDays(); for (const [i, h] of HOLD) if (h.k !== "c") days.add(i);
-  const brk = new Map();
-  for (const d of [...days].sort((x, y) => x - y)) { const [a, b] = runAround(d, cOff), [lo, hi] = offBlock(d), c = brk.get(a) || { a, b, lo, hi, day: d };
-    c.lo = Math.min(c.lo, lo); c.hi = Math.max(c.hi, hi); brk.set(a, c); }
+  const out = [], anc = anchorDays(), days = new Set(anc); for (const [i, h] of HOLD) if (h.k !== "c") days.add(i);
+  const brk = new Map(); BRKS = [];
+  for (const d of [...days].sort((x, y) => x - y)) { const [a, b] = runAround(d, cOff), [lo, hi] = offBlock(d), c = brk.get(a) || { a, b, lo, hi, day: d, ds: [] };
+    c.lo = Math.min(c.lo, lo); c.hi = Math.max(c.hi, hi); c.ds.push(d); brk.set(a, c); }
   const all = [...PTO];
   for (const c of brk.values()) {
     const p = all.filter(k => k >= c.a && k <= c.b).sort((x, y) => x - y), held = new Set(all.filter(k => k < c.a || k > c.b));
-    const lad = ladderFor({ block: [c.lo, c.hi], keep: null, held, bare: true });
-    if (!p.length && !lad.L.length && !lad.R.length) continue;   // nothing to show: the past, or the edge of the calendar
-    const L = p.filter(k => k < c.lo), R = p.filter(k => k > c.hi);
-    out.push({ key: "k:" + c.lo, lo: c.lo, hi: c.hi, a: c.a, b: c.b, day: c.day, p, own: p.filter(k => k >= c.lo && k <= c.hi), L, R, lv: [litLevel(lad.L, L), litLevel(lad.R, R)], lad, rest: false });
+    const ladA = ladderFor({ block: [c.lo, c.hi], keep: null, held, bare: true });
+    if (!p.length && !ladA.L.length && !ladA.R.length) continue;   // nothing to show: the past, or the edge of the calendar
+    const L = p.filter(k => k < c.lo), R = p.filter(k => k > c.hi), lad = stopLad(ladA, c, anc, held), lv = [litLevel(lad.L, L), litLevel(lad.R, R)];
+    BRKS.push({ key: "k:" + c.lo, day: c.day, lad: ladA, lv: [litLevel(ladA.L, L), litLevel(ladA.R, R)] });
+    for (const u of unitsOf(c, anc)) out.push({ key: u.key, at: u.f, to: u.l, lo: c.lo, hi: c.hi, a: c.a, b: c.b, day: u.day, p, own: u.own, rel: u.rel, L, R, lv, lad, rest: false });
   }
   // D4: the cards at rest. One per reminder day and per On Planner event day with no PTO, and one per run of Hand days at rest.
   const rest = new Map(), free = i => inRange(i) && !isPast(i) && !MANDLONG.has(i) && isWork(i) && !PTO.has(i);
@@ -1233,9 +1267,9 @@ function computeSugs() {
   for (const i of [...REST].sort((x, y) => x - y)) { if (!free(i) || rest.has(i)) continue;
     let near = !!run; if (run) for (let k = run.own[run.own.length - 1] + 1; k < i; k++) if (!regOff(k)) { near = false; break; }
     if (near) run.own.push(i); else units.push(run = { key: "r:" + i, own: [i] }); }
-  for (const u of units) { const lo = offBlock(u.own[0])[0], hi = offBlock(u.own[u.own.length - 1])[1], lad = ladderFor({ block: [lo, hi], keep: null, held: new Set(all), bare: true });
-    out.push({ key: u.key, lo, hi, a: lad.core.lo, b: lad.core.hi, day: u.own[0], p: [], own: u.own, L: [], R: [], lv: [0, 0], lad, rest: true }); }
-  SUGS = out.sort((x, y) => x.lo - y.lo || x.rest - y.rest || x.day - y.day);
+  for (const u of units) { const lo = offBlock(u.own[0])[0], hi = offBlock(u.own[u.own.length - 1])[1], c = { lo, hi }, held = new Set(all), lad = stopLad(ladderFor({ block: [lo, hi], keep: null, held, bare: true }), c, anc, held);
+    out.push({ key: u.key, at: lo, to: hi, lo, hi, a: lad.core.lo, b: lad.core.hi, day: u.own[0], p: [], own: u.own, rel: [], L: [], R: [], lv: [0, 0], lad, rest: true }); }
+  SUGS = out.sort((x, y) => x.at - y.at || x.rest - y.rest || x.day - y.day);
 }
 // D8: a card has the name of its break in PTO Requests; with no PTO days it is named by the same rule. A card at rest adds its date.
 function cardName(G, segs) {
@@ -1290,9 +1324,10 @@ function renderSugs() {
 // day / PTO days. Rules in docs/pto-rules.md, section 4:
 //   A1  a chevron that is not lit takes every chevron up to it on its side; on a card at rest, the centre's own days too.
 //   A2  the outermost lit chevron steps its side down one.
-//   A3  the centre of a card with PTO days releases every PTO day in the break; Hand days go to rest (REST).
+//   A3  the centre of a card with PTO days releases that card's own days (G.rel): its Maxxer Days and the chevron days on
+//       either side of it as far as the next anchor. Hand days go to rest (REST). The other cards of the break keep theirs.
 //   A4  the centre of a card at rest takes its own days and nothing else.
-//   A5  the centre of a holiday card with no PTO days does nothing.
+//   A5  the centre of a holiday card with no days of its own to release does nothing.
 // Hovering or focusing a chevron previews it in the centre and on the calendar and spends nothing. Nothing is blocked
 // (PTO-058): a step the year's balance cannot cover is dimmed and says why, and can still be taken.
 // PTO-015 (Lief, chat 29): days off per PTO day, plain division, as a reference figure.
@@ -1302,7 +1337,8 @@ function sugCard(G, B) {
   const card = document.createElement("div"); card.setAttribute("role", "group"); card.setAttribute("aria-label", G.label);
   const lvl = side => side === "L" ? lv[0] : lv[1], rung = (side, n) => n ? lad[side][n - 1].days : [];
   // What a side at level n means: the days to add (on a card at rest, the centre's own days too) and the days to release.
-  const want = (side, n) => { const w = new Set(rung(side, n)); return { add: [...(G.rest ? G.own : []), ...w].filter(k => !PTO.has(k)).sort((x, y) => x - y), gone: held[side].filter(k => !w.has(k)) }; };
+  // down: a step down (A2) only releases; it never takes a day (v0.7.49: a rung can name a lone workday the card does not hold).
+  const want = (side, n, down) => { const w = new Set(rung(side, n)); return { add: down ? [] : [...(G.rest ? G.own : []), ...w].filter(k => !PTO.has(k)).sort((x, y) => x - y), gone: held[side].filter(k => !w.has(k)) }; };
   // C6: the whole break as it would stand: its first and last day off, and every PTO day in it.
   const fig = (add, gone) => { const A = new Set(add), X = new Set(gone), off = k => A.has(k) || (cOff(k) && !X.has(k)); let a = G.lo, z = G.hi;
     while (a - 1 >= MINI && off(a - 1)) a--; while (z + 1 <= MAXI && off(z + 1)) z++;
@@ -1335,9 +1371,9 @@ function sugCard(G, B) {
     { let nP = 0; for (let k = f.a; k <= f.z; k++) if (PRE.has(k)) nP++; tPre.textContent = nP ? `includes ${plural(nP, "pre-approved day")}` : ""; }
     mid.setAttribute("aria-pressed", on);
     tAuto.textContent = on && !prev && G.p.some(autoTag) ? "Auto" : "";
-    mid.title = G.rest ? `Take ${say(now)}` : !has ? "No PTO days in this break" : tAuto.textContent ? "Placed by Auto-plan. Click to give this break back" : overNow ? `${plural(-(B[yearOf(G.p[0])]?.left ?? 0), "PTO day")} over your ${yearOf(G.p[0])} balance` : "Give this break back";
+    mid.title = G.rest ? `Take ${say(now)}` : !has ? "No PTO days in this break" : !G.rel.length ? "This card holds no PTO days of its own" : tAuto.textContent ? "Placed by Auto-plan. Click to give this break back" : overNow ? `${plural(-(B[yearOf(G.p[0])]?.left ?? 0), "PTO day")} over your ${yearOf(G.p[0])} balance` : "Give this break back";
     for (const { p, side, n } of pips) {
-      const x = want(side, n), cx = cost(x), fx = fig(x.add, x.gone), lit = on && n <= lvl(side), t = want(side, aim(side, n));
+      const x = want(side, n), cx = cost(x), fx = fig(x.add, x.gone), lit = on && n <= lvl(side), t = want(side, aim(side, n), aim(side, n) !== n);
       p.className = "pip" + (lit ? " lit" : "") + (pv && pv.side === side && n <= pv.n && n > lvl(side) ? " pv" : "") + (cx.over ? " dim" : "");
       p.setAttribute("aria-pressed", lit);
       p.setAttribute("aria-label", `${plural(n, "step")} ${side === "L" ? "before" : "after"}: ${say(fx)}`);
@@ -1353,19 +1389,19 @@ function sugCard(G, B) {
     p.addEventListener("mouseenter", enter); p.addEventListener("focus", () => { if (p.matches(":focus-visible")) enter(); });   // keyboard focus previews; a click's focus does not
     p.addEventListener("mouseleave", leave); p.addEventListener("blur", leave);
     p.addEventListener("click", () => {
-      const w = want(side, aim(side, n));
+      const w = want(side, aim(side, n), aim(side, n) !== n);
       w.gone.forEach(unput);
-      for (const k of w.add) put(k, claimOf(k) || (G.rest && G.own.includes(k) ? { k: "h" } : { k: "c" }));   // D2: a day that carries a reminder or an On Planner event is that Maxxer Day
+      for (const k of w.add) put(k, claimOf(k) || ((G.rest && G.own.includes(k)) || REST.has(k) ? { k: "h" } : { k: "c" }));   // D2: a day that carries a reminder or an On Planner event is that Maxxer Day. D5, A6: a Hand day at rest is a Hand day again, so its card stays
       // The card is about to be redrawn. sugQuiet keeps the chevron just tapped showing the result, not a preview, until
       // the pointer leaves it; [3] is the live element, handed on by the redraw.
       candDays = new Set(); sugFocus = [of, side, String(n)]; sugQuiet = [of, side, n, null]; ptoChanged();
       if (!has && w.add.length) CELLS.get(w.add[0])?.scrollIntoView({ block: "center", behavior: "smooth" });   // a fresh take centres the week it starts in
     }); }
-  mid.addEventListener("mouseenter", () => cand(G.rest ? G.own : G.p));
+  mid.addEventListener("mouseenter", () => cand(G.rest ? G.own : G.rel));
   mid.addEventListener("mouseleave", () => cand(null));
   mid.addEventListener("click", () => {
     if (G.rest) { for (const k of G.own) if (isWork(k) && !PTO.has(k)) put(k, claimOf(k) || { k: "h" }); }                 // A4
-    else if (has) { for (const k of G.p) { const h = HOLD.get(k); unput(k); if (h && h.k === "h") REST.add(k); } }        // A3
+    else if (G.rel.length) { for (const k of G.rel) { const h = HOLD.get(k); unput(k); if (h && h.k === "h") REST.add(k); } }   // A3
     else return;                                                                                                              // A5
     candDays = new Set(); ptoChanged();
     CELLS.get(G.day)?.scrollIntoView({ block: "center", behavior: "smooth" });
@@ -1483,7 +1519,7 @@ function autoPlan() {
   };
   // U2 (M9): the chevrons of every card that is not at rest, from where the card stands outward. Hand days are Maxxer Days:
   // Auto-plan builds on them. U3: a card at rest is not used.
-  for (const G of SUGS) { if (G.rest || !YF.sug.has(cardYear(G))) continue; const lad = G.lad;
+  for (const G of BRKS) { if (!YF.sug.has(cardYear(G))) continue; const lad = G.lad;
     for (let l = G.lv[0]; l <= lad.L.length; l++) for (let r = G.lv[1]; r <= lad.R.length; r++) offer([...(l ? lad.L[l - 1].days : []), ...(r ? lad.R[r - 1].days : [])].filter(k => !PTO.has(k)).sort((x, y) => x - y), G.key, G.key + ":" + l + ":" + r); }
   // U5, the long weekend (PTO-196): for each block of days off -- with any Event, Reminder or pre-approved day that already
   // stands against it -- the most contiguous days off that up to two PTO days can make: one or two before, one or two after,

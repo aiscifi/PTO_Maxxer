@@ -405,3 +405,13 @@ every card not at rest from `G.lv` outward; a long weekend is placed as `h` with
 `hold` (four fields) and `rest`; the loader reads v0.7.47 rows (`a` becomes `h` with the tag; `given` is not read). The page test is
 rewritten from section 8 of the rules: `T.card(i)`, `T.rd`, `T.is`, `T.eq`, `T.pto`, `T.word`, `T.requests`, `T.selected` in `page-lib.js`. Page
 checks: 17 cases and the browser-storage reload, the sweep of 1,020 setups (`--full`), each strategy's default plan equal to v0.7.47.
+
+**v0.7.49 (chat 45, PTO-195).** Mirrors and stops. `computeSugs` now makes one card per anchor: `unitsOf(c, anc)` splits a break into
+its anchors (`k:<block lo>` a block of days off, `p:<reminder>:<day>`, `e:<day>`, `h:<first day>` a run of Hand days; the same keys
+the cards at rest use, but `r:` for Hand days at rest) and gives each `rel`, what its centre releases. Every card of a break carries
+the break's `lo, hi, a, b, p, L, R, lv, lad`; `at`, `to` are the anchor's own first and last day (the sort key), `own` its Maxxer Days.
+`stopLad(lad, c, anc, held)` is the ladder as shown: each side cut at the first stop (`lad.stop` is `[back, forward]`, null for none).
+`BRKS` is one entry per break with the whole ladder and its lit levels: Auto-plan reads `BRKS`, not `SUGS`, and is unchanged.
+`want(side, n, down)`: a step down adds nothing. The chevron click makes a `REST` day a Hand day again. Tests: `T.card(i)` is the card
+whose own anchor holds day i; `T.mirrors`, `T.all`, `T.head`, `T.pipsN`, `T.pipSays`, `T.ids`, `T.kept` (A6). 19 cases (N10 added).
+

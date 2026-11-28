@@ -15,7 +15,9 @@ case "$1" in
   --full) exec node "$top/tools/tests/page.js" --full --script "$script" ;;
   --page) exec node "$top/tools/tests/page.js" --script "$script" ;;
 esac
+# Lief, chat 45 (11/27/2026): while the card functions are being iterated a commit runs the named cases only (seconds).
+# The sweep is run by hand (--page for a sample, --full for all of it) when he asks for it, not on each change.
 if git -C "$top" diff --cached --name-only 2>/dev/null | grep -qE '^(build/page/|build/source/|build/scripts/|tools/tests/)'; then
-  exec node "$top/tools/tests/page.js" --script "$script"
+  exec node "$top/tools/tests/page.js" --named --script "$script"
 fi
 exit 0
