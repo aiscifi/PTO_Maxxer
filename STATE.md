@@ -2,27 +2,31 @@
 
 The one state file, rewritten by Claude at the close of each session (skill `pto-close`). Procedure: `CLAUDE.md`. What each file
 is: `README.md`. Standing rules and style: `docs/working-agreement.md`. Rows and statuses: `python3 tools/pto orient`.
-Last updated: 11/28/2026 (close of chat 46: project review; v0.7.56 live, PTO-205).
+Last updated: 11/28/2026 (chat 47, after the publish of v0.7.57: cards never merge, PTO-209).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.7.56**, version id `1795895650-7e59`. The next publish label is **v0.7.57**.
+- Live version: **v0.7.57**, version id `1795900184-a6fe`. The next publish label is **v0.7.58**.
 - The page shows its label under its title. Every publish is in `publishes.tsv`. `v0.4.a` is the fallback page.
 
-## Chat 46
+## Chat 47
 
-A project review at Lief's request, then two of its items built on his order. The findings and his word on each proposal are
-in `decisions/_general/review-chat46.md`.
-
-- **v0.7.56 (PTO-205, his to judge, not yet tested by him):** the build label under the title, the PTO Requests empty text
-  ("extend a break in PTO Maxxer", Claude's wording), dead code and stale comments removed. No behavior changed.
-- **Session files:** `CLAUDE.md` loaded by itself and both skills were listed, seen in chat 46 after `register_repo_root`.
-  `docs/pto-rules.md` holds current rules only; its history is in `decisions/PTO-195.md`. Project memory was condensed.
-- **Decided by Lief** (in `docs/working-agreement.md`): incremental testing with a periodic in-depth review, no sweep in any
-  automation; Auto-plan is tuned or rebuilt after the core functions are final.
-- **Not ordered** (he asked for details only): the card model as a pure module, and acceptance runs in his own browser.
+- **v0.7.57 (PTO-209, his to judge, not yet tested by him):** Lief's model, replacing the mirrors. Cards never merge: every
+  anchor keeps its card, a card holds only its own days, a chevron stops beside another card, and the cards of one break sit
+  in a tinted band (his choice, look C) that carries the break's title and figures. A centre releases a card's chevron days
+  (and a reminder's or event's own day); a day picked on the calendar is released on the calendar only; no card leaves the
+  pane by a click in it. Rules: `docs/pto-rules.md` sections 2 to 4 and 8.
+- **Claude's readings, none answered by him** (R16 to R23, section 9): two Hand cards joined by chevron days stay two cards;
+  a card's count includes a holiday's days it touches; a card at rest is still not a stop (making it one is simpler); a
+  chevron day keeps the side it was bought from; Reset and a request's x still clear calendar days.
+- **PTO-205 accepted** on his word ("I will accept that the functionality has not materially changed"). The build label moves
+  to a menu item when the page is a live website.
+- **New 0.8 rows:** PTO-206 (a single day reads one date), PTO-207 (chevron preview under the selected-day outline), PTO-208
+  (hovering a PTO Maxxer card highlights its PTO request).
+- From chat 46, still so: incremental testing, no sweep in any automation; Auto-plan after the core functions are final;
+  not ordered: the card model as a pure module, acceptance runs in his own browser.
 
 ## The course (Lief, chat 42)
 
@@ -33,9 +37,9 @@ in `decisions/_general/review-chat46.md`.
 
 ## Next chat opens here
 
-**a. The card functions.** On v0.7.55: "All items validated, some minor iteration expected." Rounds stay short: he reports a
+**a. The card functions.** v0.7.57 is the new model and waits on his test. Rounds stay short: he reports a
 click sequence; Claude reproduces it with real mouse clicks, checks it against `docs/pto-rules.md` section 8, states the rule
-and what would change, and builds on his word. The readings of Claude's likeliest to come back are R10 to R13 (section 9).
+and what would change, and builds on his word. The readings of Claude's likeliest to come back are R16 to R23 (section 9).
 PTO-202 (the 2028 calendar stays on screen, pill deselected) is not traced; PTO-204 (0.8, "do not build") would replace it.
 
 **b. PTO-200:** a PTO Maxxer card for Leif Erikson Day with no PTO day and a calendar icon; three candidates as mockups first
@@ -50,7 +54,7 @@ event, search the other names for the day. Also owed: the list-length count for 
 
 **e. Then, his order:** PTO-159, PTO-090, and PTO-122 last (provenance; "likely a non-issue", function first).
 
-**Waiting on his word to close:** PTO-195 to PTO-199, PTO-203, PTO-205, PTO-190 (validated through v0.7.45), PTO-155.
+**Waiting on his word to close:** PTO-195 to PTO-199, PTO-203, PTO-209, PTO-190 (validated through v0.7.45), PTO-155.
 **On hold:** PTO-173, PTO-157. **Not before the card functions are final:** any Auto-plan change (PTO-201 is his review).
 **0.8 (UI/UX):** v0.7.46 is unreviewed (pill borders, Default pill width; PTO-192). The rest is in `pto orient`.
 **0.9:** PTO-145 (dead right pane: the LastPass root covered it; a `pointer-events: none` guard is live since v0.7.54; "I will
@@ -69,7 +73,7 @@ report if the bug is encountered again", so do not ask), PTO-161, PTO-168.
 
 1. The page test covers PTO days, cards, events, reminders and Auto-plan; nothing tests the Events lists' look, the Inputs
    panel, accrual, the request texts or the layout. The sweep script was only partly kept up with v0.7.49 to v0.7.55, and its
-   lines edited at v0.7.56 were syntax-checked only: expect to repair it before trusting it. Run it only when Lief asks.
+   lines edited at v0.7.56 and v0.7.57 were syntax-checked only: expect to repair it before trusting it. Run it only when Lief asks.
 2. `build/work/data2.js` is a build product held as source (very long lines: never print it); the tracked copy is the data of
    v0.7.35 and no publish uses it. `tools/publish-prep` restores it after a build.
 3. `docs/layout.md`, `public-release.md`, `build.md`, `data-tables.md`, `what-it-is.md` and `competitors.md` date from chat 13;
