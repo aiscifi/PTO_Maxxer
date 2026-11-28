@@ -42,6 +42,7 @@ PTO-193	Planner	0.7		In progress	backlog	A promoted event's PTO day is a block e
 PTO-201	Planner	0.7		Open	backlog	Auto-plan: Lief's review of what each strategy selects (two scenarios, holiday priority order)		Large		Lief, chat 43. Record only: no algorithm change until P1 to P9 are resolved and each comment is analyzed for impact
 PTO-202	Calendar	0.7		Open	backlog	The 2028 calendar stays on screen with the 2028 pill in the calendar view deselected		Small		Lief, chat 43, on v0.7.47. Not yet reproduced or traced
 PTO-203	UX	0.7		Done	backlog	PTO Maxxer: distinct chevron looks (available, over balance, unavailable) and the over-balance outline without hover		Low		Lief, chat 45
+PTO-205	Maintenance	0.7		Done	backlog	Hygiene: the build label on the page, the PTO Requests empty text, dead code and stale comments	Low	Low		chat 46 review, item 4
 PTO-113	UX	0.8	1	Open	backlog	Scenario tabs polish: keep Copy to and Reset? Button format and position; rename affordance	Medium	Low-Med		Lief, v0.3.m review. Three open questions.
 PTO-144	UX	0.8	2	In progress	backlog	Header display and PTO Requests need 2027 / 2028 values	Medium	Medium		Lief, chat 29. UX to be determined
 PTO-084	UX	0.8	3	Open	backlog	Revisit the calendar toolbar as a whole	Medium	Medium	NEW36	Added by Lief, chat 15: "It is good enough, but create a 0.8 action to revisit the toolbar UX." Filed at 0.8 because that is where the header work already sits (PTO-020, time-period selector) and w...
