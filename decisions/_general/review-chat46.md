@@ -27,8 +27,8 @@ ordered. Nothing here is a decision about the page unless it says so.
 5. Code: one 205 KB script, little dead code. Cards and Auto-plan run on different ladders (`stopLad` against `BRKS`), so
    Auto-plan can place days no chevron click can make.
 6. For an open website: the built file has no doctype, charset, viewport or `lang`, and it calls Google Fonts on load and
-   cdnjs (jsPDF) on export. Inside the artifact viewer, `window.print` and page-started downloads are refused by the frame:
-   the print and PDF buttons are to be checked there.
+   cdnjs (jsPDF) on export. Inside the artifact viewer the frame is said to refuse `window.print` (the artifact guide); the
+   artifact declares a downloads capability. Neither the print nor the PDF button was checked there.
 7. Most of chats 20 to 41 went to the event catalog. Whether its long tail ships in v1 is open, with provenance (PTO-122).
 
 ## Lief's answers (chat 46)
