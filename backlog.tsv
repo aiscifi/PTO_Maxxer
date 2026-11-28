@@ -65,6 +65,9 @@ PTO-187	UX	0.8		Open	backlog	Review one site-wide 2027 / 2028 filter in place of
 PTO-188	UX	0.8		Open	backlog	Header: revisit the Available figure, removed for the Days and Carryover inputs at v0.7.37	Medium	Low		Lief, chat 40
 PTO-192	UX	0.8		In progress	backlog	Pill UX: a click-through pill always carries an icon; a selected pill is filled		Low		Lief, chat 41
 PTO-204	UX	0.8		Open	backlog	Header: the 2027 and 2028 titles become pills that switch the year's controls across the whole app; every other year pill is removed		Medium		Lief, chat 45. Recorded, not to be built yet
+PTO-206	UX	0.8		Open	backlog	PTO Maxxer card: a single day reads one date (Jan 6), not a range (Jan 6 - Jan 6)				Lief, chat 47
+PTO-207	UX	0.8		Open	backlog	Calendar: the green dotted chevron preview is obscured by the yellow outline of a selected day				Lief, chat 47
+PTO-208	UX	0.8		Open	backlog	Hovering a PTO Maxxer card highlights its PTO Requests card, where one exists				Lief, chat 47
 PTO-023	UX	0.9		Open	backlog	Full accessibility review	High	Medium	UX5	WCAG 2.1 AA pass over the whole page.
 PTO-025	Release	0.9		Open	backlog	Privacy policy + contact and other footer sections	High (for public release)	Low-Med	R13	All at the bottom of the page.
 PTO-052	Release	0.9		Open	backlog	Rename the tool to ptomaxxer or ptomaxxing (TBD on domain availability)	Medium	Low	NEW4	Added by Lief, chat 6.
