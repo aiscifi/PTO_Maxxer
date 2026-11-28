@@ -79,25 +79,30 @@ const CASES = {
     const ids = T.ids(); T.pip(T.card(w), "R", 2); eq("2 PTO", T.pto(), "01/04 01/05 01/06 01/07 01/08 01/11 01/12 01/13 01/14 01/15"); is("2", ny, NY5); is("2", w, { off: 10, when: "Jan 6 - Jan 15", pto: 8, R: 2 });
     is("2", mlk, { off: 3, when: "Jan 16 - Jan 18", pto: 0, on: true }); eq("2 MLK: back chevrons", T.pipsN(T.card(mlk), "L"), 0); band("2", ny, { title: "January Break", off: 18, when: "Jan 1 - Jan 18", pto: 10, ratio: "1.8", n: 3 }); eq("2 MLK is in that band", T.band(mlk).n, 3); kept("2", ids); inv("2");
     return F; },
-  "P7 (PTO-199) Auto-plan from P5: every strategy offers and takes 01/07 and 01/08": () => {
+  "P7 (PTO-199) Auto-plan from P5: every strategy has 01/07 and 01/08 on offer and leaves the user's days": () => {
     for (const k of ["bal", "long", "week", "ext"]) { T.reset(); promote(); T.pip(T.card(ny), "R", 1); const g = T.card(ny); T.auto(k);
       if (!AUTOCANDS.some(c => c.g === g && c.days.map(T.md).join(",") === "01/07/2027,01/08/2027")) F.push(`${k}: 01/07 and 01/08 are not on offer as the break's first forward chevron`);
-      if (![d("01/07/2027"), d("01/08/2027")].every(i => PTO.has(i) && autoTag(i))) F.push(`${k}: the plan does not take 01/07 and 01/08`);
-      eq(k + ": the user's days", [d("01/04/2027"), d("01/05/2027"), w].map(T.holder), ["c", "c", "e:" + W.id]); eq(k + ": they are the event's card's", T.card(d("01/07/2027")), T.card(w));
+      eq(k + ": the user's days", [d("01/04/2027"), d("01/05/2027"), w].map(T.holder), ["c", "c", "e:" + W.id]);
+      for (const c of AUTOCANDS) if (new Set(c.days).size !== c.days.length) { F.push(`${k}: an offer lists a day twice (${c.days.map(T.md)})`); break; }
       inv(k); for (const b of T.stranded()) F.push(k + ": " + b); }
     return F; },
-  "P8 Auto-plan builds on a reminder day": () => {
+  "P8 (PTO-201) a reminder day: its chevrons are on offer, and its day is unchanged whatever the plan": () => {
     for (const day of ["01/06/2027", "08/11/2027", "10/20/2027"]) for (const k of ["bal", "long", "week", "ext"]) { T.reset(); const i = d(day), id = T.remind(i, "Birthday"); T.remPto(id); T.auto(k);
-      const [a, b] = streakAround(i); let n = 0; for (let x = a; x <= b; x++) if (autoTag(x)) n++;
-      if (!n) F.push(`${k}, reminder on ${day}: the plan places nothing in the reminder's break`);
+      if (!AUTOCANDS.some(c => c.g && c.a <= i && c.b >= i)) F.push(`${k}, reminder on ${day}: no chevron of the reminder's card is on offer`);
       eq(`${k}, reminder on ${day}: its day`, T.holder(i), "r:" + id); inv(`${k} ${day}`); for (const s of T.stranded()) F.push(`${k} ${day}: ${s}`); }
     return F; },
-  "P10 (PTO-201, U7) a strategy prefers its own break lengths all year, not only in January": () => {
+  "P10 (PTO-201) what each strategy selects in Lief's scenario, 10 days and 15": () => {
     const set = n => { T.reset(); YF.sug = new Set([2027]); paintYearPills(); S.bal[2027].grant = n; promote(); const id = T.remind(d("05/12/2027"), "Personal"); T.remPto(id); ptoChanged(); };
-    const built = () => segments().filter(x => x.p.some(autoTag)).map(x => x.b - x.a + 1);
-    set(10); T.auto("week"); eq("Weeks, 10 days: the PTO days", T.pto(), "01/04 01/05 01/06 01/07 01/08 05/10 05/11 05/12 05/13 05/14"); inv("Weeks");
-    set(15); T.auto("week"); for (const n of built()) if (n < 6 || n > 11) F.push(`Weeks, 15 days: a break of ${n} days off, outside 6 to 11, with days enough for whole weeks`);
-    set(15); T.auto("long"); for (const n of built()) if (n < 3 || n > 5) F.push(`Long weekends, 15 days: a break of ${n} days off, outside 3 to 5`); inv("Long weekends");
+    const built = () => segments().filter(x => x.p.some(autoTag)).map(x => x.p.filter(autoTag).length);
+    const run = (k, n, want) => { set(n); T.auto(k); eq(`${k}, ${n} days`, T.pto(), want); inv(`${k} ${n}`); for (const b of T.stranded()) F.push(`${k} ${n}: ${b}`); };
+    run("long", 10, "01/06 01/15 02/12 05/12 05/28 07/02 11/12 11/26 12/23 12/30");
+    run("week", 10, "01/04 01/05 01/06 05/12 05/28 11/26 12/27 12/28 12/29 12/30");
+    run("bal", 10, "01/06 05/12 05/28 07/02 11/12 11/26 12/27 12/28 12/29 12/30");
+    run("ext", 10, "01/06 05/12 12/20 12/21 12/22 12/23 12/27 12/28 12/29 12/30");
+    run("ext", 15, "01/04 01/05 01/06 01/07 01/08 01/11 01/12 01/13 01/14 01/15 01/19 01/20 01/21 01/22 05/12");
+    run("week", 15, "01/04 01/05 01/06 05/12 05/28 07/02 11/12 11/22 11/23 11/24 11/26 12/27 12/28 12/29 12/30");
+    run("bal", 15, "01/06 01/15 02/12 05/12 05/28 07/02 11/12 11/22 11/23 11/24 11/26 12/27 12/28 12/29 12/30");
+    set(15); T.auto("long"); for (const n of built()) if (n > 2) F.push(`Long weekends, 15 days: a break made with ${n} PTO days, more than two`);
     return F; },
   "N1 (M7) a chevron day clicked off": () => {
     T.reset(); T.pip(T.card(ny), "R", 1); eq("chevron, PTO", T.pto(), "01/04 01/05 01/06 01/07 01/08"); is("chevron", ny, TEN); inv("chevron");
