@@ -1622,17 +1622,17 @@ function persNameIn(x) {
 // One or two names are shown; three or more give way to the month, or both months when the break crosses one (Lief, chat 37).
 const monthSpan = x => { const a = MNAMES[dateOf(x.a).getMonth()], b = MNAMES[dateOf(x.b).getMonth()]; return a === b ? a : `${a}-${b}`; };
 const obsTitle = x => { const a = anchorsOf(x); return `${!a.length ? MNAMES[dateOf(x.a).getMonth()] : a.many ? monthSpan(x) : a.slice(0, 2).join(" + ")} Break`; };
-// D8 (Lief, chat 45, v0.7.50): ONE name for a run, on its cards and in PTO Requests. A holiday is primary, the first in the run
-// if there are several (an Employer Holiday or an event at Official). With no holiday it is the name of the first Maxxer card in
-// the run: a reminder's name, an On Planner event's name, or for Hand days the month. A run that merges or splits is renamed.
+// D8 (Lief, chat 45, v0.7.51): the name of a run, on its cards and in PTO Requests. Its names are its holidays first (an Employer
+// Holiday or an event at Official), then its Maxxer cards that have a name (a reminder, an On Planner event), each in date order
+// and once. One name: that name. Two: both ("New Year's + Birthday"). Three or more: the month. None (Hand days): the month.
+// A run that merges or splits is named again.
 function runTitle(x) {
-  for (let k = x.a; k <= x.b; k++) { const h = bankAt(k); if (h) return holShort(BANK_BY_ID[h.of].name) + " Break";
-    for (const e of at(k)) if (!e.pers && e.tier === 1 && visible(e)) return (e.bank ? holShort(BANK_BY_ID[BANK_BY_ID[e.bank].of].name) : impName(e.n)) + " Break"; }
-  for (let k = x.a; k <= x.b; k++) {
-    for (const e of at(k)) if (e.pers) { const p = PERS.find(q => q.id === e.pers); if (p) return p.named ? `${p.name} Break` : "Personal Reminder Break"; }
-    for (const e of at(k)) if (!e.pers && e.tier <= T_NAMES && visible(e)) return (e.bank ? holShort(BANK_BY_ID[BANK_BY_ID[e.bank].of].name) : impName(e.n)) + " Break";
-    const h = HOLD.get(k); if (h && h.k === "h") return MNAMES[dateOf(k).getMonth()] + " Break"; }
-  return MNAMES[dateOf(x.a).getMonth()] + " Break"; }
+  const hol = [], oth = [], add = (l, n) => { if (!hol.includes(n) && !oth.includes(n)) l.push(n); };
+  for (let k = x.a; k <= x.b; k++) { const h = bankAt(k); if (h) add(hol, holShort(BANK_BY_ID[h.of].name));
+    for (const e of at(k)) { if (e.pers) { const p = PERS.find(q => q.id === e.pers); if (p) add(oth, p.named ? p.name : "Personal Reminder"); }
+      else if (e.tier <= T_NAMES && visible(e)) add(e.tier === 1 ? hol : oth, e.bank ? holShort(BANK_BY_ID[BANK_BY_ID[e.bank].of].name) : impName(e.n)); } }
+  const names = [...hol, ...oth];
+  return (names.length > 2 ? monthSpan(x) : names.length ? names.join(" + ") : MNAMES[dateOf(x.a).getMonth()]) + " Break"; }
 const newTitle = x => ({ name: runTitle(x), pers: false });
 function syncTitles(bl) {
   const keep = new Map(), used = new Set();

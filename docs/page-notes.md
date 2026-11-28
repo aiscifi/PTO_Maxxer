@@ -419,3 +419,4 @@ whose own anchor holds day i; `T.mirrors`, `T.all`, `T.head`, `T.pipsN`, `T.pipS
 **v0.7.50 (chat 45, PTO-195).** `runTitle(x)`: the one name of a run (first holiday, else first Maxxer card); `newTitle`, `syncTitles`,
 `brkTitle` and `cardName` use it, and `rec.pers` is no longer kept. `G.sides` `{ L, R }`: which sides a card's chevrons are drawn on (C7).
 `obsTitle`, `anchorsOf` and `persNameIn` are no longer called for titles. Tests: `nyR1` clicks the run's last card; N11 added (20 cases).
+**v0.7.51 (chat 45, PTO-195).** `runTitle(x)`: holidays first, then named Maxxer cards; one name, two joined by " + ", three or more the month (`monthSpan`).
