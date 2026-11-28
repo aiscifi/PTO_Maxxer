@@ -9,7 +9,7 @@ Last updated: 11/28/2026 (close of chat 46: project review; v0.7.56 live).
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
 - Live version: **v0.7.56**, version id `1795895650-7e59`. The next publish label is **v0.7.57**.
-- The page shows its label under the title since v0.7.56. Every publish is in `publishes.tsv`. `v0.4.a` is the fallback page.
+- The page shows its label under its title. Every publish is in `publishes.tsv`. `v0.4.a` is the fallback page.
 
 ## Chat 46
 
@@ -21,10 +21,9 @@ of its items built on his order:
 - **Session files:** `CLAUDE.md` is the procedure and loads by itself; `pto-publish` and `pto-close` are skills;
   `tools/publish-prep <label>` builds for a publish. `docs/pto-rules.md` holds current rules only; its history is in
   `decisions/PTO-195.md`. Project memory was condensed to standing direction.
-- **Decided by Lief:** no sweep in any automation, incremental testing with a periodic in-depth review; Auto-plan is tuned or
-  rebuilt after the core functions are final. Both are in `docs/working-agreement.md`.
-- **Not ordered:** the card model as a pure module with a fast test, and acceptance runs in his own browser. He asked for
-  details only.
+- **Decided by Lief** (in `docs/working-agreement.md`): incremental testing with a periodic in-depth review, no sweep in any
+  automation; Auto-plan is tuned or rebuilt after the core functions are final.
+- **Not ordered** (he asked for details only): the card model as a pure module, and acceptance runs in his own browser.
 
 ## The course (Lief, chat 42)
 
@@ -38,8 +37,7 @@ of its items built on his order:
 **a. The card functions.** On v0.7.55: "All items validated, some minor iteration expected." Rounds stay short: he reports a
 click sequence; Claude reproduces it with real mouse clicks, checks it against `docs/pto-rules.md` section 8, states the rule
 and what would change, and builds on his word. The readings of Claude's likeliest to come back are R10 to R13 (section 9).
-PTO-202 (the 2028 calendar stays on screen with its pill deselected) is not traced; PTO-204 (0.8, "do not build") would
-replace it.
+PTO-202 (the 2028 calendar stays on screen, pill deselected) is not traced; PTO-204 (0.8, "do not build") would replace it.
 
 **b. PTO-200:** a PTO Maxxer card for Leif Erikson Day with no PTO day and a calendar icon; three candidates as mockups first
 (Viking helmet with horns, axe, longship). 10/09/2027 is a Saturday; 10/09/2028 is Columbus Day.
@@ -77,7 +75,7 @@ report if the bug is encountered again", so do not ask), PTO-161, PTO-168.
    v0.7.35 and no publish uses it. `tools/publish-prep` restores it after a build.
 3. `docs/layout.md`, `public-release.md`, `build.md`, `data-tables.md`, `what-it-is.md` and `competitors.md` date from chat 13;
    correct one when it is next touched.
-4. Inside the Claude artifact viewer, browser storage is less dependable than on an ordinary site, and the frame refuses
-   `window.print` and page-started downloads: the print and PDF buttons have not been checked there.
+4. Inside the Claude artifact viewer, browser storage is less dependable than on an ordinary site. The artifact guide says
+   the frame refuses `window.print`; the print and PDF buttons have not been checked there.
 5. `docs/rollover.md` was written from the scripts, not from a run; dropping the first year is untested.
 6. Whether a session lists the two skills by itself is not yet seen (written in chat 46); `CLAUDE.md` names their files.
