@@ -1,9 +1,10 @@
 # PTO rules: event states, Maxxer Days and cards (PTO-172, PTO-195)
 
 The single source for how PTO days, PTO Maxxer cards, events, reminders and Auto-plan act on one another.
-**This file is the Maxxer Day model: one card per break.** Lief decided it in chat 43 (11/27/2026) after P1 failed on v0.7.47, and
-settled its open points in chat 44 (11/27/2026). The decisions are `decisions/PTO-195.md`, entries of 11/27/2026 (M1 to M9, and the
-chat 44 answers). It replaces the holder-per-card rules this file held until v0.7.47 (H1 to H6, C1 to C9, D1 to D6, S1 to S10).
+**This file is the Maxxer Day model: every anchor has a card, and the cards of one break are mirrors.** Lief decided the model in
+chat 43 (11/27/2026) after P1 failed on v0.7.47, settled its open points in chat 44, and after testing v0.7.48 in chat 45 changed two
+things (v0.7.49): chevrons end at the first stop (C4), and no card is hidden when breaks join (D3, D7). The decisions are
+`decisions/PTO-195.md`, entries of 11/27/2026 (M1 to M9, the chat 44 answers, and chat 45). It replaces the holder-per-card rules this file held until v0.7.47 (H1 to H6, C1 to C9, D1 to D6, S1 to S10).
 
 The page is tested against this file by `tools/tests/page.js`. The test takes its expected results from the cases in section 8 as
 written here, never from what the page does. Where the page and this file disagree, this file wins or is corrected in the same commit.
@@ -26,7 +27,7 @@ its tier. Numbers are the values in `events.tsv`, `curation.tsv` and the page (`
 | Days in your selection | Listed, bold | Listed, bold | Listed, regular | Not listed |
 | Day details | Main list, "Official" | Main list, "Major" | Main list, "On calendar" | Under "more, not on the calendar", "Off" |
 | Show on calendar event row look | Bold, outlined (no underline, v0.7.w: it read as a link) | Bold | Regular | Faint, hollow swatch |
-| PTO Maxxer card | In the card of its break | On a regular day off: in the card of its break. On a workday: always; active while the day is PTO, at rest while it is not (section 2, D4) | None | None |
+| PTO Maxxer card | In the card of its block of days off | On a regular day off: in the card of its block of days off. On a workday: always; active while the day is PTO, at rest while it is not (section 2, D4) | None | None |
 | Names a card and a break | Yes, first | Yes, after Official | No | No |
 | Auto-plan | Builds on its card | Builds on its card while the card is active | Not used | Not used |
 | Search | Found | Found | Found | Found |
@@ -83,22 +84,22 @@ Past days and days before the Starting Date are outside every rule: nothing is p
 |---|---|
 | D1 | **A PTO day is a Maxxer Day or a chevron day.** A Maxxer Day is a PTO day that is a Reminder day (it carries a reminder), an Event day (it carries an event that is On Planner), or a Hand day (clicked on the calendar, or placed by Auto-plan as a long weekend). A chevron day is a workday a chevron bought. |
 | D2 | **PTO on a reminder's or an On Planner event's workday is that Maxxer Day however it got there** (M8): a calendar click, the reminder's PTO button, a step in Day details or Events, a chevron of any card, Auto-plan. |
-| D3 | **A break is a run of days off in a row. One card per break** that holds a holiday, an Official day, a short Leave/Shutdown or Pre-approved run, a reminder or On Planner event on a regular day off, or a PTO day. Each of those is an **anchor** of the card, except a chevron day. No other break has a card. No card inside a long Leave/Shutdown. |
+| D3 | **A break is a run of days off in a row. Every anchor in it has its own card** (Lief, chat 45). An **anchor** is: a block of regular days off that holds a holiday, an Official day, a short Leave/Shutdown or Pre-approved run, or a reminder or On Planner event on a regular day off (one card for the block); a Reminder day; an Event day; a run of Hand days with only plain days off between them. A chevron day is no anchor. A break with no anchor has no card. No card inside a long Leave/Shutdown. |
 | D4 | **A card at rest** has no PTO reserved. There are three kinds, each its own card: a reminder on a workday with no PTO; an On Planner event on a workday with no PTO (section 0); and Hand days released by a card's centre (one card per run). A card at rest marks nothing on the calendar, has no PTO request, is not a stop to any chevron, and is not used by Auto-plan. |
-| D5 | **PTO landing on the day of a card at rest makes that card active** (D2 for reminders and events; the same for Hand days at rest), and it joins the break's card. |
+| D5 | **PTO landing on the day of a card at rest makes that card active** (D2 for reminders and events; a Hand day at rest that a chevron buys across is a Hand day again), and it is a card of that break. |
 | D6 | **A chevron day cut off from every anchor becomes a Hand day** (M7), so it has a card. |
-| D7 | **Every PTO day is in exactly one card.** Cards merge when their breaks join and split when a break splits; nothing is remembered about either. |
-| D8 | **Names.** A card with PTO days has the name of its break in PTO Requests. A card with none is named by the same rule (Official names first, then On Planner, by date; the first two; three or more Official give the month; none gives the month). A card at rest adds its date. |
+| D7 | **The cards of one break are mirrors** (Lief, chat 45): each reads the same name, days off, dates, PTO days and ratio, shows the same chevrons, and has its centre selected. A chevron clicked on any of them acts on the break. No card is hidden when breaks join, and when a break splits each card reads its own break again. Nothing is remembered about either. Every PTO day is in one break, and every Maxxer Day is the own day of exactly one card. |
+| D8 | **Names.** A card with PTO days has the name of its break in PTO Requests (up to two names; every mirror carries it). A card with none is named by the same rule (Official names first, then On Planner, by date; the first two; three or more Official give the month; none gives the month). A card at rest adds its date. |
 | D9 | A Hand card at rest is the one thing the page remembers. It is saved with the plan. It goes when its days are taken (D5), when Reset in PTO Requests is used, and when a day of it becomes a day off. |
 
 ## 3. The centre and the chevrons
 
 | # | Rule |
 |---|---|
-| C1 | **The centre is the card's own value** (M4): everything from the first day off of its first anchor to the last day off of its last anchor, joining days included (O3). An anchor's days off are the anchor and the regular days off that touch it. The PTO days inside the centre are the centre's. |
+| C1 | **The centre is the break's own value** (M4): everything from the first day off of its first anchor to the last day off of its last anchor, joining days included (O3). It is the same on every card of the break. An anchor's days off are the anchor and the regular days off that touch it. The PTO days inside the centre are the centre's. |
 | C2 | **A holiday card with nothing bought reads its block with 0 PTO days** ("3 days off, 0 PTO days"), centre selected, no chevron lit. No centre and no first chevron is ever taken for the user. |
 | C3 | **Chevrons count outward from the two ends of the centre**, up to three a side. A chevron buys the whole run of workdays beyond the edge and rests on the far end of the next days off. It does not rest beside a single workday: it buys that day too. The second and third chevron buy at least two workdays. This is the ladder as built (`tools/tests/engine.js`). The one change: a single workday beside the centre is no longer part of the centre. It is the first chevron of its side, and every other chevron of the card takes it too, so none leaves it alone. |
-| C4 | **Stops** (M2). A chevron never buys a day off or a PTO day of another card. It stops there, and the next chevron continues on the far side. When a chevron reaches another card the two breaks are one, so the two cards are one card (D7) and its chevrons count from the new ends. |
+| C4 | **Stops** (M2; Lief, chat 45). A stop is the next holiday, Official day, Leave/Shutdown or Pre-approved run, anchor on a regular day off, or PTO day of another break, back or forward. **A side offers chevrons only as far as the first stop, and none past it**: the chevron that reaches the stop is the last of its side, and no chevron buys a day at or beyond a stop ("there is no crossing a Maxxer Day at this time"). A plain run of regular days off is not a stop: it is where one chevron ends and the next begins, as before. When a chevron reaches a stop the two breaks are one; their cards are mirrors (D7) and the chevrons count from the new ends. A card at rest is not a stop (D4). |
 | C5 | **Lit.** The chevrons of a side are lit as far as the card holds PTO days beyond the centre on that side. A chevron that holds fewer days than its full step is lit and reads the days it holds (M7): it is never partly lit and never folded into the centre. |
 | C6 | **Figures.** A card reads its whole break: days off, first and last day, PTO days, days off per PTO day. A card at rest reads the break its centre would make. A chevron under the pointer reads the break that click would make. The balance warning on a chevron counts only the days that chevron would add. |
 
@@ -107,11 +108,11 @@ Past days and days before the Starting Date are outside every rule: nothing is p
 | # | Click | Result |
 |---|---|---|
 | A1 | A chevron that is not lit | The card takes every chevron up to that one on that side, as chevron days. The other side stays as it is. On a card at rest the centre's own days are taken too ("clicking a chevron will always activate a center and relative chevrons"). |
-| A2 | The outermost lit chevron of a side | That side steps down one chevron; its days are released. |
-| A3 | The centre of a card that has PTO days | Every PTO day in the break is released (M5). The parts then show as their own cards: a holiday at 0 PTO days, a reminder at rest, an event at rest (it reads On Calendar), Hand days at rest. Chevron days and joining days are released and are not remembered. |
+| A2 | The outermost lit chevron of a side | That side steps down one chevron; its days are released. A step down never takes a day. |
+| A3 | The centre of a card in a break that has PTO days | **Only that card's own days are released** (Lief, chat 45): its Maxxer Days, and the chevron days on either side of it as far as the next anchor of the break (joining days are on a side of both cards they join, so either centre releases them). The other cards of the break keep their days and read the break that is left. The card clicked stays: a holiday at its own figures, a reminder at rest, an event at rest (it reads On Calendar), Hand days at rest. A card alone in its break releases every PTO day of it (M5). |
 | A4 | The centre of a card at rest | Its own days are taken, and nothing else ("clicking a center will never activate a chevron"). |
-| A5 | The centre of a holiday card with 0 PTO days | Nothing. A holiday is never unselected, here or on the calendar. |
-| A6 | Any click in this pane | No card is removed from the pane by a click in it. A card leaves only by the calendar, PTO Requests, Day details, the Events tab or Inputs. |
+| A5 | The centre of a holiday card with no chevron days of its own | Nothing. A holiday is never unselected, here or on the calendar. |
+| A6 | Any click in this pane | **No card is removed from the pane by a click in it**, a chevron that joins two breaks included (Lief, chats 44 and 45). A card leaves only by the calendar, PTO Requests, Day details, the Events tab or Inputs. |
 
 ## 5. Clicks on the calendar and in PTO Requests
 
@@ -168,12 +169,12 @@ the card of Fri 01/01/2027 to Sun 01/03/2027. Dates are 2027.
 | # | Invariant |
 |---|---|
 | I1 | No PTO on a day off, a past day or a day outside the window. The calendar draws exactly the PTO days. |
-| I2 | Every PTO day is in exactly one card, and every break that has a PTO day has exactly one card (D7). |
+| I2 | Every PTO day is in a break that has a card, every Maxxer Day is the own day of exactly one card, and the cards of one break are mirrors: one name, one set of figures, the same chevrons (D7). After every click in the PTO Maxxer pane, every card that was listed is still listed (A6). |
 | I3 | Every card with PTO days reads its break as a direct count on the calendar as drawn: days off, PTO days, ratio. Its centre is selected. |
 | I4 | A card at rest has no PTO on its days and its centre is not selected (D4). |
 | I5 | Header Selected equals PTO plus Pre-approved for the year. PTO Requests cards hold every PTO day exactly once. |
 | I6 | A reminder's PTO box is on exactly when its workdays are PTO. An event on a workday reads On Planner exactly when it is On Planner and its day is PTO (E5). |
-| I7 | No chevron click and no Auto-plan result leaves a single workday alone beside the break it made (C3). |
+| I7 | No chevron click and no Auto-plan result leaves a single workday alone beside the break it made (C3). One exception (C4): a chevron ends at a stop, so a single workday on the far side of the stop it reached is left to the joined cards, whose first chevron it is. |
 | I8 | An Auto-plan run leaves every untagged day as it was; Undo leaves the page as it was; two runs in a row give the same plan. |
 | I9 | Save and reload returns the page as it was, Hand cards at rest included (D9). |
 
@@ -183,68 +184,68 @@ the card of Fri 01/01/2027 to Sun 01/03/2027. Dates are 2027.
 |---|---|---|
 | 0 | Start | New Year's card reads 3 days off, Jan 1 - Jan 3, 0 PTO days; centre selected; no chevron lit. No card for 01/06. |
 | 1 | Day details of 01/06: World Day of War Orphans, once | It reads On Calendar. No PTO, no card. |
-| 2 | The same row again | It reads On Planner. 01/06 is PTO. Selected 1. PTO Requests: one card, 1 PTO day. A new card reads 1 day off, Jan 6 - Jan 6, 1 PTO day, centre selected. New Year's card as at 0. |
-| 3 | New Year's card, first forward chevron | PTO: 01/04, 01/05, 01/06. One card reads 6 days off, Jan 1 - Jan 6, 3 PTO days, 2x; centre selected; no chevron lit. No separate card for 01/06. |
-| 4 | That card, first forward chevron | PTO: 01/04 to 01/08. The card reads 10 days off, Jan 1 - Jan 10, 5 PTO days, 2x; first forward chevron lit. PTO Requests: one card, 5 PTO days. |
-| 5 | That card's centre | No PTO days. Selected 0. PTO Requests empty. New Year's card as at 0. The event's card is listed, at rest, reading 1 day off, Jan 6 - Jan 6, 1 PTO day. Day details reads On Calendar for the event. |
-| 6 | The event card's centre | PTO: 01/06 only. The event reads On Planner. As after 2. |
-| 7 | Calendar, 01/06 | No PTO days. The event reads On Calendar. Its card is gone. |
-| 8 | Calendar, 01/06 | PTO: 01/06, a Hand day with a card. The event still reads On Calendar. |
-
-Also, from the start with the event On Planner (clicks 1 and 2): **the New Year's card's second forward chevron** takes 01/04,
-01/05, 01/07 and 01/08 in one click, and the page is as after 4.
+| 2 | The same row again | It reads On Planner. 01/06 is PTO. Selected 1. PTO Requests: one card, 1 PTO day. A new card reads 1 day off, Jan 6 - Jan 6, 1 PTO day, centre selected. New Year's card as at 0, and it offers one forward chevron: Jan 1 - Jan 6, 6 days off, 3 PTO days. |
+| 3 | New Year's card, first forward chevron | PTO: 01/04, 01/05, 01/06. Two cards, the New Year's card and the event's card, both listed, each reads 6 days off, Jan 1 - Jan 6, 3 PTO days, 2x; centre selected; no chevron lit; one name. |
+| 4 | The event's card, first forward chevron | PTO: 01/04 to 01/08. Both cards read 10 days off, Jan 1 - Jan 10, 5 PTO days, 2x; first forward chevron lit. PTO Requests: one card, 5 PTO days. |
+| 5 | The New Year's card's centre | Its own days go: 01/04, 01/05. PTO: 01/06, 01/07, 01/08. New Year's card as at 0. The event's card reads 5 days off, Jan 6 - Jan 10, 3 PTO days, 1.7x; first forward chevron lit. The event reads On Planner. |
+| 6 | The event's card's centre | No PTO days. Selected 0. PTO Requests empty. The event's card is listed, at rest, reading 1 day off, Jan 6 - Jan 6, 1 PTO day. Day details reads On Calendar for the event. |
+| 7 | The event's card's centre | PTO: 01/06 only. The event reads On Planner. As after 2. |
+| 8 | Calendar, 01/06 | No PTO days. The event reads On Calendar. Its card is gone. |
+| 9 | Calendar, 01/06 | PTO: 01/06, a Hand day with a card. The event still reads On Calendar. |
 
 ### P2 (PTO-195). A day clicked on the calendar, Wed 01/06 (Lief's sequence 1)
 
 | # | Click | Expected |
 |---|---|---|
-| 1 | Calendar, 01/06 | 01/06 is PTO. Selected 1. PTO Requests: one card, 1 PTO day. A new card reads 1 day off, Jan 6 - Jan 6, 1 PTO day, centre selected. New Year's card reads 3 days off, 0 PTO days. |
-| 2 | New Year's card, second forward chevron | PTO: 01/04 to 01/08. One card reads 10 days off, Jan 1 - Jan 10, 5 PTO days, 2x; centre selected; first forward chevron lit. |
-| 3 | That card's centre | No PTO days. New Year's card reads 3 days off, 0 PTO days. The 01/06 card is listed, at rest, reading 1 day off, Jan 6 - Jan 6, 1 PTO day. |
-| 4 | The 01/06 card's centre | PTO: 01/06 only: the days the card showed, nothing more. Its centre is selected. |
-| 5 | New Year's card, first forward chevron | PTO: 01/04, 01/05, 01/06. One card reads 6 days off, Jan 1 - Jan 6, 3 PTO days, 2x; no chevron lit. |
-| 6 | That card, first forward chevron | As after 2. |
+| 1 | Calendar, 01/06 | 01/06 is PTO. Selected 1. PTO Requests: one card, 1 PTO day. A new card reads 1 day off, Jan 6 - Jan 6, 1 PTO day, centre selected. New Year's card reads 3 days off, 0 PTO days, and offers one forward chevron. |
+| 2 | New Year's card, first forward chevron | PTO: 01/04, 01/05, 01/06. Two cards, each reads 6 days off, Jan 1 - Jan 6, 3 PTO days, 2x; no chevron lit. |
+| 3 | New Year's card, first forward chevron | PTO: 01/04 to 01/08. Both cards read 10 days off, Jan 1 - Jan 10, 5 PTO days, 2x; first forward chevron lit. |
+| 4 | The 01/06 card's centre | Its own days go: 01/06, and the chevron days on both its sides (01/04, 01/05, 01/07, 01/08). No PTO days. New Year's card reads 3 days off, 0 PTO days. The 01/06 card is listed, at rest, reading 1 day off, Jan 6 - Jan 6, 1 PTO day. |
+| 5 | The 01/06 card's centre | PTO: 01/06 only: the days the card showed, nothing more. Its centre is selected. |
+| 6 | New Year's card, first forward chevron, twice | As after 3. |
 | 7 | Calendar, 01/06 | PTO: 01/04, 01/05, 01/07, 01/08. No card for 01/06, active or at rest. New Year's card reads 5 days off, Jan 1 - Jan 5, 2 PTO days, 2.5x; first forward chevron lit. A new card reads 4 days off, Jan 7 - Jan 10, 2 PTO days, 2x; centre selected. |
 
-### P3 (PTO-195). A reminder on Wed 01/06 (Lief's sequence 2)
+### P3 (PTO-195). A reminder on Wed 01/06 (Lief's sequence 2, and his test of v0.7.48)
 
 | # | Click | Expected |
 |---|---|---|
 | 0 | Inputs: add the reminder Birthday on 01/06 | No PTO. The reminder shows on 01/06. Its card is listed, at rest, reading 1 day off, Jan 6 - Jan 6, 1 PTO day. Its PTO box is off. |
-| 1 | Calendar, 01/06 | 01/06 is PTO. The PTO box is on. PTO Requests: one card, 1 PTO day. The Birthday card's centre is selected. |
-| 2 | New Year's card, second forward chevron | PTO: 01/04 to 01/08. One card reads 10 days off, Jan 1 - Jan 10, 5 PTO days, 2x; first forward chevron lit. |
-| 3 | That card's centre | No PTO days. The PTO box is off. The reminder still shows on 01/06. New Year's card reads 3 days off, 0 PTO days. The Birthday card is listed, at rest. |
-| 4 | The Birthday card's centre | PTO: 01/06 only. The PTO box is on. |
-| 5 | New Year's card, first forward chevron; then that card's first forward chevron | As after 2. |
-| 6 | Calendar, 01/06 | PTO: 01/04, 01/05, 01/07, 01/08. The PTO box is off. The Birthday card stays, at rest (it reads the break its centre would make, C6). New Year's card reads 5 days off, Jan 1 - Jan 5, 2 PTO days, 2.5x; first forward chevron lit. A new card reads 4 days off, Jan 7 - Jan 10, 2 PTO days, 2x. |
+| 1 | Calendar, 01/06 | 01/06 is PTO. The PTO box is on. PTO Requests: one card, 1 PTO day. The Birthday card's centre is selected. The New Year's card offers one forward chevron: Jan 1 - Jan 6, 6 days off, 3 PTO days. |
+| 2 | New Year's card, first forward chevron | PTO: 01/04, 01/05, 01/06. The Birthday card is still listed. Both cards read 6 days off, Jan 1 - Jan 6, 3 PTO days, 2x; one name. |
+| 3 | New Year's card, first forward chevron | PTO: 01/04 to 01/08. Both cards read 10 days off, Jan 1 - Jan 10, 5 PTO days, 2x; first forward chevron lit. |
+| 4 | The New Year's card's centre | PTO: 01/06, 01/07, 01/08. The PTO box is on. New Year's card reads 3 days off, 0 PTO days. The Birthday card reads 5 days off, Jan 6 - Jan 10, 3 PTO days, 1.7x. |
+| 5 | The Birthday card's centre | No PTO days. The PTO box is off. The reminder still shows on 01/06. The Birthday card is listed, at rest. |
+| 6 | The Birthday card's centre | PTO: 01/06 only. The PTO box is on. |
+| 7 | New Year's card, first forward chevron, twice | As after 3. |
+| 8 | Calendar, 01/06 | PTO: 01/04, 01/05, 01/07, 01/08. The PTO box is off. The Birthday card stays, at rest (it reads the break its centre would make, C6). New Year's card reads 5 days off, Jan 1 - Jan 5, 2 PTO days, 2.5x; first forward chevron lit. A new card reads 4 days off, Jan 7 - Jan 10, 2 PTO days, 2x. |
 
 Also (M8), from step 0 with the reminder at rest: **the New Year's card's first forward chevron** buys the whole week, 01/04 to
-01/08. 01/06 is the reminder's day: the PTO box is on. One card reads 10 days off, Jan 1 - Jan 10, 5 PTO days, 2x; first forward
-chevron lit (01/07, 01/08).
+01/08 (a card at rest is not a stop). 01/06 is the reminder's day: the PTO box is on. Both cards read 10 days off, Jan 1 - Jan 10,
+5 PTO days, 2x; first forward chevron lit (01/07, 01/08).
 
-### P4 (PTO-193). The centre of a joined card
+### P4 (PTO-193). The centre of each card of a joined break
 
-From P1 after click 3 (6 days off, 3 PTO days): the card's centre releases 01/04, 01/05 and 01/06. The New Year's card reads 3
-days off, 0 PTO days. The event's card stays, at rest, and the event reads On Calendar. The event card's centre then takes 01/06
-only. This replaces the v0.7.47 expectation that 01/06 stays.
+From P1 after click 3 (6 days off, 3 PTO days). **The event's card's centre** releases 01/06 and the joining days 01/04 and 01/05:
+no PTO days, the New Year's card reads 3 days off, 0 PTO days, the event's card stays, at rest, and the event reads On Calendar.
+The event's card's centre then takes 01/06 only. **The New Year's card's centre**, from the same start, releases 01/04 and 01/05
+only: 01/06 stays, the event's card reads 1 day off, 1 PTO day, and the event reads On Planner. A second click on the New Year's
+card's centre does nothing (A5).
 
 ### P5 (PTO-197). One break, one set of figures
 
-P1 after click 3: there is one card for 01/01 to 01/06 and it reads 6 days off, 3 PTO days, 2x. Two cards with different counts
-cannot occur.
+P1 after click 3: the two cards of 01/01 to 01/06 each read 6 days off, 3 PTO days, 2x. Cards of one break with different counts
+cannot occur (I2).
 
 ### P6 (PTO-198). New Year's, the event and MLK joined
 
 | # | Click | Expected |
 |---|---|---|
-| 1 | P1 through click 4 | 10 days off, 5 PTO days; first forward chevron lit. The MLK card reads 3 days off, Jan 16 - Jan 18, 0 PTO days. |
-| 2 | That card, second forward chevron | PTO: 01/04 to 01/08 and 01/11 to 01/15. One card reads 18 days off, Jan 1 - Jan 18, 10 PTO days, 1.8x; no chevron lit. No separate MLK card. |
-
-Also: with the event On Planner, the New Year's card's third forward chevron reaches the same page in one click.
+| 1 | P1 through click 4 | Both cards: 10 days off, 5 PTO days; first forward chevron lit; two forward chevrons, the second reaching MLK Day, and no third. The MLK card reads 3 days off, Jan 16 - Jan 18, 0 PTO days. |
+| 2 | New Year's card, second forward chevron | PTO: 01/04 to 01/08 and 01/11 to 01/15. Three cards (New Year's, the event, MLK Day), each reads 18 days off, Jan 1 - Jan 18, 10 PTO days, 1.8x; no chevron lit. |
 
 ### P7 (PTO-199). Auto-plan from P5
 
-From P1 after click 3, each of the four strategies has 01/07 and 01/08 on offer as that card's first forward chevron, and takes
+From P1 after click 3, each of the four strategies has 01/07 and 01/08 on offer as that break's first forward chevron, and takes
 them. 01/04, 01/05 and 01/06 are unchanged.
 
 ### P8. Auto-plan builds on a reminder day
@@ -265,17 +266,18 @@ From the defaults, each of the four strategies places the same days as v0.7.47 (
 | N1 (M7) A chevron day clicked off | New Year's first forward chevron; calendar 01/06 | First: 10 days off, Jan 1 - Jan 10, 5 PTO days, 2x; first forward chevron lit. Then: only 01/06 is released; New Year's reads 5 days off, Jan 1 - Jan 5, 2 PTO days, 2.5x, first forward chevron lit; a new card reads 4 days off, Jan 7 - Jan 10, 2 PTO days, 2x. Then New Year's first forward chevron (the outermost lit) releases 01/04 and 01/05. |
 | N2 (D9) A Hand card at rest | Calendar 01/06; its card's centre; reload; calendar 01/06; calendar 01/06 | After the centre: no PTO, the card at rest. After the reload: still listed at rest. After the first calendar click: PTO, card active. After the second: no PTO, no card. |
 | N3 (D9) Reset | Calendar 01/06; its card's centre; calendar 02/03; Reset in PTO Requests | No PTO days and no Hand card, active or at rest. |
-| N4 (C4) A card at rest is not a stop | Calendar 01/06; its card's centre; New Year's first forward chevron | The chevron buys 01/04 to 01/08. One card reads 10 days off, 5 PTO days, 2x. |
+| N4 (C4, D5) A card at rest is not a stop | Calendar 01/06; its card's centre; New Year's first forward chevron | The chevron buys 01/04 to 01/08. 01/06 is a Hand day again and its card stays (A6). Both cards read 10 days off, 5 PTO days, 2x. |
 | N5 (E3, E5) Holiday and its tick box | World Day of War Orphans to On Planner, then to Holiday; untick its line in Employer Holidays | At Holiday: 01/06 is a day off, no PTO, no PTO request, a ticked line in Employer Holidays, a card reading 1 day off, 0 PTO days. Unticked: 01/06 is a workday, no PTO, the event reads On Calendar, its card is at rest. |
 | N6 (E5) Events that load On Planner | Start | Each event that loads On Planner on a workday of 2027 has a card at rest, uses no PTO day and reads On Calendar. Selected 0. |
 | N7 (E7) A US holiday | MLK Day stepped in Events: Off, On Calendar, On Planner; its card's centre; calendar 01/18 twice | On Planner: 01/18 is PTO with a card. Centre: no PTO, card at rest. Calendar: PTO again, card active; then released, the holiday reads On Calendar, no card. |
-| N8 (E8) A reminder removed | Reminder on 01/06 taken; New Year's second forward chevron; remove the reminder in Inputs | 01/06 is released. 01/04 and 01/05 stay as the New Year's card's chevron; 01/07 and 01/08 are a card of their own. |
+| N8 (E8) A reminder removed | Reminder on 01/06 taken; New Year's first forward chevron, twice; remove the reminder in Inputs | 01/06 is released. 01/04 and 01/05 stay as the New Year's card's chevron; 01/07 and 01/08 are a card of their own. |
+| N10 (C4) Chevrons end at the first stop | Start; then a reminder on 01/06 taken; then the Birthday card's first forward chevron | Start: the New Year's card offers two forward chevrons, the second Jan 1 - Jan 18, 18 days off, 10 PTO days (it reaches MLK Day), and no third. With the reminder: New Year's offers one forward chevron; the Birthday card one back and two forward, the second Jan 6 - Jan 18, 13 days off, 8 PTO days. After the Birthday chevron (PTO 01/06 to 01/08) New Year's still offers one. |
 | N9 A plan saved by v0.7.47 | Load a v0.7.47 plan with a card's days, an event's day, a hand day and an Auto long weekend | Every PTO day loads. A day that was given back from a card's centre loads as a card at rest. |
 
 **The generated sweep.** For each schedule (Mon-Fri, 4x10, 9/80, 2-2-3), an employer holiday on each weekday of the week of
 03/08/2027, and a second thing on each of the five workdays either side of it (nothing; a Hand day; an On Planner event; a
 reminder taken; a reminder at rest; a Pre-approved day): every chevron, the centre off and each part's centre on, the outermost
-lit chevron again, a calendar click on every PTO day and the click back, Reset, a PTO Requests card removed, each Auto-plan
+lit chevron again (after each chevron: the centre of every card of the break in turn, each releasing its own days and no other, and no card leaving the pane), a calendar click on every PTO day and the click back, Reset, a PTO Requests card removed, each Auto-plan
 strategy twice and Undo, save and reload. That is 1,020 setups. I1 to I9 are checked after every action. A commit runs the cases and a sample of the
 sweep; `tools/tests/run --full` runs all of it before a publish.
 
@@ -287,6 +289,12 @@ around Hand days (D5, A3 of v0.7.47); a reminder on a workday with no PTO having
 
 **Removed:** holders per card, adoption (H5), the remembered break (BACK), the given-back record (GIVEN), the holder a promotion
 remembered (H3, H4): PTO placed by hand before a promotion is released with the event's day when the event steps down.
+
+**Changed at v0.7.49 (Lief, chat 45, on his test of v0.7.48):** chevrons end at the first stop and none is offered past it (C4;
+the clause "the next chevron continues on the far side" was Claude's and is gone); every anchor keeps its card and the cards of a
+break are mirrors (D3, D7, A6; this reverses M3's hidden cards and "one card per break"); a centre releases only its own card's
+days (A3). Auto-plan is not changed and builds on the whole ladder of each break exactly as in v0.7.48 ("auto-plan should never be
+impacted by a chevron placement"); from the defaults and from three Maxxer Days each strategy places the same days as v0.7.48.
 
 **Readings Claude took where the decisions were silent. Each is one line to reverse:**
 
@@ -301,6 +309,12 @@ remembered (H3, H4): PTO placed by hand before a promotion is released with the 
 | R7 | The Auto-plan preference of v0.7.47 for a break on an Event or Reminder day now covers a break holding any Maxxer Day (U2). |
 | R8 | Clicking the outermost lit chevron steps it down even when it is shorter than its full step (A2). |
 | R9 | The ladder keeps three chevrons a side. Where a single workday sits beside the centre it is now the first chevron of its side (C3), so that side reaches one run less than in v0.7.47. A chevron on the other side takes that workday with it, as the centre did until v0.7.47. |
+
+| R10 | "The first stop is the next Maxxer day (holiday or other) or non-working day" (Lief, chat 45): a chevron ends at the next non-working day or Maxxer Day, as the ladder already did; a side's ladder ends at the first holiday or Maxxer Day. A plain weekend ends one chevron and is not the end of the side, so New Year's still reaches MLK Day in two chevrons. |
+| R11 | "A center click on either mirror releases only the break of the card that is center clicked" (Lief, chat 45): a card's own days are its Maxxer Days and the chevron days on its two sides up to the next anchor (A3). Joining days lie on a side of both cards, so either centre releases them. |
+| R12 | A regular day off that holds an anchor (a reminder or an On Planner event on a weekend) has a card, so it is a stop (M2: "any block that has its own card"). |
+| R13 | A chevron ends at a stop even where that leaves a single workday on the far side of the stop (I7's exception); until v0.7.48 the chevron took that day. A step down never takes a day (A2). |
+| R14 | A Hand day at rest that a chevron buys across is a Hand day again, so its card stays (D5, A6). Auto-plan placing a day there is unchanged: the day is Auto-plan's chevron day. |
 
 ## 10. Not covered here
 
