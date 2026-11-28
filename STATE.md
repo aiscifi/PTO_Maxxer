@@ -3,7 +3,7 @@
 The one state file, maintained by Claude at the close of each session. Procedure is in `README.md`;
 style is in `docs/working-agreement.md`. Rows, statuses and the current version are not restated here:
 run `python3 tools/pto orient`. History is in git and in `decisions/`, not in this file.
-Last updated: 11/28/2026 (chat 45: v0.7.55 live; Lief passed v0.7.50 and the v0.7.51 titles; v0.7.52 a chevron's lost preview; v0.7.53 chevron looks and the over-balance outline, PTO-203).
+Last updated: 11/28/2026 (close of chat 45: v0.7.55 live; eight publishes, v0.7.49 to v0.7.55, each on a finding from Lief's own test).
 
 ## The live page
 
@@ -14,7 +14,7 @@ Last updated: 11/28/2026 (chat 45: v0.7.55 live; Lief passed v0.7.50 and the v0.
 
 ## Where to read how the page behaves
 
-- `docs/pto-rules.md`: the one behavior file. It is the Maxxer Day model (every anchor has a card; the cards of a break are mirrors; chevrons end at the first stop) and describes v0.7.51. Section 8 is the cases, click by click; section 9 is what changed and the readings Claude took (R1 to R15).
+- `docs/pto-rules.md`: the one behavior file. It is the Maxxer Day model (every anchor has a card; the cards of a break are mirrors; chevrons end at the first stop) and describes v0.7.55. Section 8 is the cases, click by click; section 9 is what changed and the readings Claude took (R1 to R15).
 - `docs/page-notes.md`: names in the code, version by version. Read before changing or testing the page.
 - `docs/patterns.md`: read before drawing anything.
 - Event data: a change to any event is a new row in `curation.tsv`, never an edit to a source or to `events.tsv`.
@@ -29,17 +29,41 @@ Last updated: 11/28/2026 (chat 45: v0.7.55 live; Lief passed v0.7.50 and the v0.
 
 ## Next chat opens here
 
-**a. Lief tests v0.7.55** (chat 45, in progress; v0.7.55: a chevron takes days on its own side only (R9 reversed); PTO-204 (year pills in the header) is recorded for 0.8, not to be built until he says; v0.7.54 (11/28): Hand days name a run by their month, a Hand card's centre removes the card (no Hand card at rest), and the PTO-145 guard; v0.7.53 was PTO-203: v0.7.53 is PTO-203, his to judge on the page: green tint available, red tint beyond the balance, gray unavailable, faint red outline without hover; v0.7.52 fixes a chevron left without its hover preview after a join; a report of a control that "cannot be clicked" is checked with real mouse clicks, as m5 was, not only through the harness; he tested v0.7.50 (one title per run, D8; outside chevrons only, C7) and passed all items; v0.7.51 is his title correction: one name, two joined, three or more the month; he opened with two findings on v0.7.48 and said "let's start with these two").
-Both matched section 8, so both were rule changes, recorded in `decisions/PTO-195.md` (chat 45) and built: chevrons end at the first
-stop and none is offered past it; every anchor keeps its card and the cards of a break are mirrors; a centre releases only its own
-card's days. Readings R10 to R14 (section 9) are Claude's and unconfirmed; R11 (joining days are released by either centre) and R13
-(a single workday may be left beyond a stop) are the ones most likely to come back.
-What he reports is checked against section 8 first: a result that matches a case there is a rule to revisit with him, not a bug.
-Do not put settled points to him again: read `decisions/PTO-195.md` (chats 43 to 45) before asking anything about cards.
-**Testing (Lief, chat 45):** no sweep and no Auto-plan testing on each change; "more iteration and less time burning". A commit runs
-the 20 named cases only. The sweep was not run on v0.7.49 to v0.7.55, and its script has not been run since C7 (expect to adjust it). Run it only when he asks.
-**Not until the card functions are final:** any Auto-plan algorithm change. His Auto-plan review is PTO-201 (record only).
-**PTO-202:** the 2028 calendar stays on screen with its pill deselected; not traced, and no pill in the code hides a calendar year.
+**a. Lief tests v0.7.55 and continues his findings on the card functions.** Chat 45 ran as short rounds: he reports a click
+sequence, Claude reproduces it in headless Chrome, checks it against `docs/pto-rules.md` section 8 and `decisions/PTO-195.md`,
+states what the rule is and what would change, and builds on his word. Keep to that. He passed v0.7.50 ("all items tested
+successfully"), the v0.7.51 titles, and each step of his v0.7.53 sequence; v0.7.54 and v0.7.55 are not yet tested by him.
+
+The model as it stands (all in the rules file; decisions in `decisions/PTO-195.md`, chat 45 entries):
+- Every anchor has its own card; the cards of a run are mirrors in title, figures and centre (D3, D7).
+- A side offers chevrons only as far as the first stop, a holiday or a Maxxer Day (C4). Only the outside chevrons of a run are
+  active: back on its first card, forward on its last (C7). A chevron takes days on its own side only (C3, v0.7.55).
+- A centre releases only its own card's days: its Maxxer Days and the chevron days on either side up to the next anchor (A3).
+  A reminder's or an event's card then stays, at rest; a Hand card leaves the pane, and there is no Hand card at rest (v0.7.54).
+- Titles: holidays first, then reminders, On Planner events and runs of Hand days (their month); one name alone, two joined,
+  three or more the month; renamed on every merge and split; a title typed in PTO Requests stays (D8).
+- PTO-203 (v0.7.53, his to judge): chevrons green tint if available, red tint if beyond the balance, gray if unavailable; a faint
+  red outline without hover on an untaken card whose first chevrons are all beyond the balance.
+
+Unconfirmed readings of Claude's, the likeliest to come back (section 9): R10 (a plain weekend ends a chevron, not the side),
+R11 (joining days are released by either centre; he called MLK's centre clearing the days before it "probably correct"), R12 (an
+anchor on a weekend is a stop), R13 (a single workday may be left beyond a stop).
+
+How to work with him here:
+- What he reports is checked against section 8 first: a result that matches a case there is a rule to revisit, not a bug.
+- Do not put settled points to him again: read `decisions/PTO-195.md` (chats 43 to 45) before asking anything about cards.
+- A control he says "cannot be clicked" is checked with real mouse clicks and hover (playwright locators), not only through
+  the `T` helpers: the v0.7.52 fault showed only that way.
+- **Testing (Lief, chat 45):** "Running 1000s of test cases is not the right approach for each incremental change at this time.
+  Running an auto-plan test is also premature. More iteration and less time burning." A commit runs the 21 named cases only
+  (12 seconds). He stopped the sweep twice. It was not run on v0.7.49 to v0.7.55, and its script was only partly kept up with
+  those changes: expect to repair it before trusting it. Run it only when he asks.
+- **Not until the card functions are final:** any Auto-plan change. Auto-plan reads the whole ladder of each break (`BRKS`), as in
+  v0.7.48, and is untouched by the chevron rules above. His Auto-plan review is PTO-201 (record only).
+
+**PTO-202:** the 2028 calendar stays on screen with its pill deselected; not traced. PTO-204 would replace it.
+**PTO-204 (0.8, recorded only, "do not build"):** the 2027 and 2028 titles in the header become pills that switch the year's
+controls across the whole app; every other year pill is removed.
 
 **b. PTO-200:** a PTO Maxxer card for Leif Erikson Day with no PTO day (his unique exception) and a calendar icon; three
 candidates as mockups first (Viking helmet with horns, axe, longship). 10/09/2027 is a Saturday; 10/09/2028 is Columbus Day.
@@ -53,12 +77,13 @@ one event, search the other names for the day. Also owed: the list-length count 
 
 **e. Then, his order:** PTO-159, PTO-090, and PTO-122 last (provenance; "likely a non-issue", function first).
 
-**Waiting on his word to close:** PTO-195 to PTO-199 (item a), PTO-190 (validated through v0.7.45), PTO-155.
+**Waiting on his word to close:** PTO-195 to PTO-199 (item a), PTO-203 (built, his to judge), PTO-190 (validated through v0.7.45), PTO-155.
 **On hold:** PTO-173, PTO-157.
 **0.8 (UI/UX):** v0.7.46 is unreviewed (pill borders, Default pill width; PTO-192). PTO-006, PTO-156, PTO-187, PTO-188 and
 the rest are in `pto orient`.
 **0.9:** PTO-145 (dead right pane: his chat 45 report names the covering element, `body > div[data-lastpass-root]`, the LastPass
-extension's root; Lief will not keep LastPass off; a `pointer-events: none` guard on that root is live since v0.7.54 and cannot be tested from here: it is confirmed only by the fault not returning; he will report if it does), PTO-161, PTO-168.
+extension's root; he will not keep LastPass off; a `pointer-events: none` guard on that root is live since v0.7.54 and cannot be
+tested from here; "I will report if the bug is encountered again", so do not ask), PTO-161, PTO-168.
 
 ## Rules that carry over
 
