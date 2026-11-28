@@ -159,15 +159,15 @@ Reminder day outranked everything but the days used.
 | U4 | A chevron it takes is a chevron day with the Auto tag, and belongs to the card on its side (D6). A long weekend that is no card's chevron is a pair of Hand days with the Auto tag, and so has a card. |
 | U5 | **Long weekend** (PTO-196): for a block of days off, the most days off in a row that up to two PTO days can make, on either side or one each side. Fewer PTO days wins a tie, then the earlier date. Where that costs two days the best one-day long weekend is on offer too. A long weekend is never offered against a break that has a card: that card's chevrons are the offer there. |
 | U6 | Every available day in the years shown is used, up to Days to Use/Year, unless no-stranding or accrual prevents it; the message line says how many were not placed and why. On Accrued, nothing is placed ahead of accrual. |
-| U7 | **The strategies** (`settings.tsv`). Long weekends: breaks made with one or two PTO days, whatever their length. Weeks: breaks of 6 to 11 days off. Extended: the longest single break the days can make, capped at three full weeks (23 days off; Lief, chat 48, v0.7.61), with fewer PTO days, then U8's holiday order, then the earlier, on a tie; then long weekends with what is left. Balanced: weeks with about half the days of each year (half, rounded to a multiple of 4), then long weekends with the rest. The result depends only on what is on the page when Run is clicked. |
+| U7 | **The strategies** (`settings.tsv`). Long weekends: breaks made with one or two PTO days, whatever their length. Weeks: breaks of 7 to 11 days off (7 since v0.7.62: a week holds every weekday on any schedule). Extended (Lief, chat 48, v0.7.62: "buy in 3 week increments, then 2 weeks, then 1 week"): in each year as many three-week breaks as the days allow, then two-week, then one-week, then long weekends with what is left; a break's size is the whole Monday-to-Friday weeks inside it, none is longer than 23 days off (v0.7.61), and within a size the break that costs the fewest PTO days is taken, then the most days off. Balanced: weeks with about half the days of each year (half, rounded to a multiple of 4), then long weekends with the rest. The result depends only on what is on the page when Run is clicked. |
 | U8 | **What decides between plans, in order:** the PTO days used; the breaks of the strategy's shape, counted by break and not by PTO day; the days off added (a break's length, less the breaks with PTO it joins); the holiday order: Christmas and Thanksgiving, then Veterans Day and Memorial Day, then the 4th of July and New Year's Day, then Presidents Day and MLK Day, then Juneteenth and Indigenous Peoples Day (a break of the strategy's shape counts twice here); a break built on an Event or Reminder day (U2); then the spread of the breaks over the year. |
 | U9 | An offer never lists a day twice: a day both a back and a forward step reach is one PTO day. |
-| U10 | **Time balance** (Lief, chat 48, v0.7.61; first raised in chat 32, PTO-021: "avoid taking everything inside about two months"). In Weeks and Balanced, two week-length breaks closer than 60 days lose score, more the closer they stand, whatever lies between them: with a week in November or December the next falls earlier in the year. It ranks after days off and before the holiday order. The spread of U8 is squared, so a break with no holiday goes to the widest gap in the year and not to the first weekend that fits. |
+| U11 | **What is on offer** (Lief, chat 48, v0.7.62). Each card's own chevrons, as the pane shows them, and the whole-break ladder for a break that runs through more than one card. Before, only the whole-break ladder was read, and where a workday stood alone beside a holiday (a Tuesday-off schedule and a Thursday holiday) the Friday could not be bought by itself. |
+| U10 | **Time balance** (Lief, chat 48, v0.7.61; first raised in chat 32, PTO-021: "avoid taking everything inside about two months"). In Weeks and Balanced, two week-length breaks closer than 60 days lose score, more the closer they stand, whatever lies between them: with a week in November or December the next falls earlier in the year. Between week-length breaks it outranks days off, up to three (v0.7.62; under v0.7.61 it ranked after days off, and on a Tuesday-off schedule two 11-day weeks stood side by side in November); for every other break spread stays the last tie-break. The spread of U8 is squared, so a break with no holiday goes to the widest gap in the year and not to the first weekend that fits. |
 
 ### P7 (PTO-199). Auto-plan from P5
 
-From P1 after click 3, each of the four strategies has 01/07 and 01/08 on offer as the event's card's first forward chevron:
-Auto-plan still reads the break as a whole. Whether it takes them is U8's (until v0.7.59 every strategy took them). 01/04, 01/05
+From P1 after click 3, each of the four strategies has 01/07 and 01/08 on offer as the event's card's first forward chevron (U11). Whether it takes them is U8's (until v0.7.59 every strategy took them). 01/04, 01/05
 and 01/06 are unchanged, and no offer lists a day twice (U9).
 
 ### P8 (PTO-201). A reminder day
@@ -178,11 +178,15 @@ reminder's day is unchanged. Until v0.7.59 every strategy placed a day in the re
 ### P10 (PTO-201). What each strategy selects in Lief's scenario
 
 2027 only, War Orphans On Planner, a reminder taken as PTO on 05/12. The selections are those of the build of v0.7.60 from U7 and
-U8 and U10 (v0.7.61), shown to Lief in chat 48; a change to one is a change of rule. 10 days: Long weekends 01/15, 02/12, 05/28, 07/02, 11/12,
-11/26, 12/23, 12/30. Weeks 01/04, 01/05, 05/28, 11/26, 12/27 to 12/30. Balanced 05/28, 07/02, 11/12, 11/26, 12/27 to 12/30.
-Extended 12/20 to 12/23 and 12/27 to 12/30. 15 days: Extended 11/08 to 11/26 (13 days, 11/06 to 11/28). Weeks 01/04, 01/05,
-06/01 to 06/04, 07/02, 11/12, 11/26, 12/27 to 12/30. Balanced 01/15, 02/12, 06/01 to 06/04, 07/02, 11/12, 11/26, 12/27 to 12/30.
+U8, U10 and U11 (v0.7.62), shown to Lief in chat 48; a change to one is a change of rule. 10 days: Long weekends 01/15, 02/12, 05/28,
+07/02, 11/12, 11/26, 12/23, 12/30. Weeks 06/01 to 06/04, 12/27 to 12/30. Balanced 05/28, 07/02, 11/12, 11/26, 12/27 to 12/30.
+Extended 12/20 to 12/23 and 12/27 to 12/30. 15 days: Extended 11/08 to 11/26 (13 days, 11/06 to 11/28). Weeks 01/04 to 01/08,
+06/01 to 06/04, 12/27 to 12/30, 11/26. Balanced 01/15, 02/12, 06/01 to 06/04, 07/02, 11/12, 11/26, 12/27 to 12/30.
 Long weekends: the eleven holiday weekends, then 04/09 and 08/06; no break made with more than two PTO days.
+
+Tuesday a day off, default otherwise, 2027, 15 days (his test of v0.7.61): 11/12 and 11/26 are each on offer alone and Long weekends
+takes both; Weeks builds five weeks of 9, 9, 9, 9 and 10 days off; Balanced's weeks are 01/01 to 01/10 and 11/20 to 11/30; Extended
+builds one three-week break (23 off for 10), one week (10 for 3) and two long weekends. No workday is left alone that was not alone before.
 
 ### P9. The engine and Auto-plan cases
 
