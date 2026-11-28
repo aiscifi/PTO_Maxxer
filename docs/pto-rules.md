@@ -36,8 +36,9 @@ its tier. Numbers are the values in `events.tsv`, `curation.tsv` and the page (`
 
 Rules that sit beside the table:
 
-1. **Names.** Rank by tier, then date; the first two are shown ("Juneteenth + Father's Day"). Three or more Official names give
-   the month. A break with no Official or Major day takes its start month.
+1. **Names (Lief, chat 45, v0.7.50; it replaces "rank by tier, the first two shown").** A run has one name. A holiday is primary:
+   the first holiday in the run (an Employer Holiday or an event at Official). With no holiday it is the name of the first Maxxer
+   card in the run: a reminder's name, an On Planner event's name, or for Hand days the month. See D8.
 2. **Clicks (PTO-177, chat 38).** Only an event holds a state. It steps Off, On calendar, Major, Official, Off (Off, On calendar, Off in Observance months: no card, no Official; Lief, chat 41) from any list in Show on calendar and from Day details. In a list the first click marks the row (day into view, Day
    details shown); a click on the marked row steps it (v0.7.w). An open row carries one pill that reads the row's state, Default, All, None or Custom, and a click steps to the next (v0.7.33). A change by hand under a row makes it Custom; stepping away keeps those selections for the session and the Custom step restores them. The Current List row (was Events Shown) shows its pill open or closed (v0.7.35).
    All puts what is Off on the calendar and leaves Major alone; None takes everything off. A category or subcategory row only opens and closes; it reads
@@ -88,8 +89,8 @@ Past days and days before the Starting Date are outside every rule: nothing is p
 | D4 | **A card at rest** has no PTO reserved. There are three kinds, each its own card: a reminder on a workday with no PTO; an On Planner event on a workday with no PTO (section 0); and Hand days released by a card's centre (one card per run). A card at rest marks nothing on the calendar, has no PTO request, is not a stop to any chevron, and is not used by Auto-plan. |
 | D5 | **PTO landing on the day of a card at rest makes that card active** (D2 for reminders and events; a Hand day at rest that a chevron buys across is a Hand day again), and it is a card of that break. |
 | D6 | **A chevron day cut off from every anchor becomes a Hand day** (M7), so it has a card. |
-| D7 | **The cards of one break are mirrors** (Lief, chat 45): each reads the same name, days off, dates, PTO days and ratio, shows the same chevrons, and has its centre selected. A chevron clicked on any of them acts on the break. No card is hidden when breaks join, and when a break splits each card reads its own break again. Nothing is remembered about either. Every PTO day is in one break, and every Maxxer Day is the own day of exactly one card. |
-| D8 | **Names.** A card with PTO days has the name of its break in PTO Requests (up to two names; every mirror carries it). A card with none is named by the same rule (Official names first, then On Planner, by date; the first two; three or more Official give the month; none gives the month). A card at rest adds its date. |
+| D7 | **The cards of one break are mirrors** (Lief, chat 45): each reads the same name, days off, dates, PTO days and ratio, and has its centre selected. Their chevrons are not mirrored (C7). No card is hidden when breaks join, and when a break splits each card reads its own break again. Nothing is remembered about either. Every PTO day is in one break, and every Maxxer Day is the own day of exactly one card. |
+| D8 | **Names** (section 0, rule 1). A run has one name, on every card of it and in PTO Requests: its first holiday, else its first Maxxer card. When runs merge or split each is named again ("the title should be updated to reflect the merged break"). A name the user typed in PTO Requests stays. A card at rest is named for the break its centre would make, and adds its date. |
 | D9 | A Hand card at rest is the one thing the page remembers. It is saved with the plan. It goes when its days are taken (D5), when Reset in PTO Requests is used, and when a day of it becomes a day off. |
 
 ## 3. The centre and the chevrons
@@ -101,6 +102,7 @@ Past days and days before the Starting Date are outside every rule: nothing is p
 | C3 | **Chevrons count outward from the two ends of the centre**, up to three a side. A chevron buys the whole run of workdays beyond the edge and rests on the far end of the next days off. It does not rest beside a single workday: it buys that day too. The second and third chevron buy at least two workdays. This is the ladder as built (`tools/tests/engine.js`). The one change: a single workday beside the centre is no longer part of the centre. It is the first chevron of its side, and every other chevron of the card takes it too, so none leaves it alone. |
 | C4 | **Stops** (M2; Lief, chat 45). A stop is the next holiday, Official day, Leave/Shutdown or Pre-approved run, anchor on a regular day off, or PTO day of another break, back or forward. **A side offers chevrons only as far as the first stop, and none past it**: the chevron that reaches the stop is the last of its side, and no chevron buys a day at or beyond a stop ("there is no crossing a Maxxer Day at this time"). A plain run of regular days off is not a stop: it is where one chevron ends and the next begins, as before. When a chevron reaches a stop the two breaks are one; their cards are mirrors (D7) and the chevrons count from the new ends. A card at rest is not a stop (D4). |
 | C5 | **Lit.** The chevrons of a side are lit as far as the card holds PTO days beyond the centre on that side. A chevron that holds fewer days than its full step is lit and reads the days it holds (M7): it is never partly lit and never folded into the centre. |
+| C7 | **Only the outside chevrons of a run are active** (Lief, chat 45, v0.7.50). In a run with more than one card the first card offers the back chevrons and no forward ones, the last card the forward chevrons and no back ones, and a card between them none. A card alone in its run offers both sides. The chevrons bought to join the cards are part of the centre (C1): a joined run is shortened by a centre or on the calendar, not by a chevron. |
 | C6 | **Figures.** A card reads its whole break: days off, first and last day, PTO days, days off per PTO day. A card at rest reads the break its centre would make. A chevron under the pointer reads the break that click would make. The balance warning on a chevron counts only the days that chevron would add. |
 
 ## 4. Clicks in the PTO Maxxer pane
@@ -169,7 +171,7 @@ the card of Fri 01/01/2027 to Sun 01/03/2027. Dates are 2027.
 | # | Invariant |
 |---|---|
 | I1 | No PTO on a day off, a past day or a day outside the window. The calendar draws exactly the PTO days. |
-| I2 | Every PTO day is in a break that has a card, every Maxxer Day is the own day of exactly one card, and the cards of one break are mirrors: one name, one set of figures, the same chevrons (D7). After every click in the PTO Maxxer pane, every card that was listed is still listed (A6). |
+| I2 | Every PTO day is in a break that has a card, every Maxxer Day is the own day of exactly one card, and the cards of one break are mirrors: one name and one set of figures (D7), with back chevrons on the first card only and forward chevrons on the last only (C7). After every click in the PTO Maxxer pane, every card that was listed is still listed (A6). |
 | I3 | Every card with PTO days reads its break as a direct count on the calendar as drawn: days off, PTO days, ratio. Its centre is selected. |
 | I4 | A card at rest has no PTO on its days and its centre is not selected (D4). |
 | I5 | Header Selected equals PTO plus Pre-approved for the year. PTO Requests cards hold every PTO day exactly once. |
@@ -272,6 +274,7 @@ From the defaults, each of the four strategies places the same days as v0.7.47 (
 | N7 (E7) A US holiday | MLK Day stepped in Events: Off, On Calendar, On Planner; its card's centre; calendar 01/18 twice | On Planner: 01/18 is PTO with a card. Centre: no PTO, card at rest. Calendar: PTO again, card active; then released, the holiday reads On Calendar, no card. |
 | N8 (E8) A reminder removed | Reminder on 01/06 taken; New Year's first forward chevron, twice; remove the reminder in Inputs | 01/06 is released. 01/04 and 01/05 stay as the New Year's card's chevron; 01/07 and 01/08 are a card of their own. |
 | N10 (C4) Chevrons end at the first stop | Start; then a reminder on 01/06 taken; then the Birthday card's first forward chevron | Start: the New Year's card offers two forward chevrons, the second Jan 1 - Jan 18, 18 days off, 10 PTO days (it reaches MLK Day), and no third. With the reminder: New Year's offers one forward chevron; the Birthday card one back and two forward, the second Jan 6 - Jan 18, 13 days off, 8 PTO days. After the Birthday chevron (PTO 01/06 to 01/08) New Year's still offers one. |
+| N11 (D8, C7) A reminder's break extended to MLK Day | Reminder Birthday on 01/06 taken; the Birthday card's second forward chevron; the Birthday card's centre | Before: the card is titled Birthday Break. Joined: PTO 01/06 to 01/08 and 01/11 to 01/15; two cards, both titled MLK Break, each 13 days off, Jan 6 - Jan 18, 8 PTO days; no card is titled Birthday Break; the Birthday card offers its back chevron and no forward one, the MLK card forward chevrons and no back one. Centre: no PTO days; the MLK card reads MLK Break; the Birthday card is at rest, titled Birthday Break with its date. |
 | N9 A plan saved by v0.7.47 | Load a v0.7.47 plan with a card's days, an event's day, a hand day and an Auto long weekend | Every PTO day loads. A day that was given back from a card's centre loads as a card at rest. |
 
 **The generated sweep.** For each schedule (Mon-Fri, 4x10, 9/80, 2-2-3), an employer holiday on each weekday of the week of
@@ -296,6 +299,12 @@ break are mirrors (D3, D7, A6; this reverses M3's hidden cards and "one card per
 days (A3). Auto-plan is not changed and builds on the whole ladder of each break exactly as in v0.7.48 ("auto-plan should never be
 impacted by a chevron placement"); from the defaults and from three Maxxer Days each strategy places the same days as v0.7.48.
 
+**Changed at v0.7.50 (Lief, chat 45, on his test of v0.7.49):** a run has one name, its first holiday or else its first Maxxer
+card, on its cards and in PTO Requests, renamed as runs merge and split (D8); only the outside chevrons of a run are active (C7).
+In the cases of section 8 "the New Year's card's first forward chevron" on a joined run is the forward chevron of the run's last
+card, and the joined runs of P1 to P6 are titled New Year's Break. His "phantom second Birthday card" was the MLK card under the
+old title rule.
+
 **Readings Claude took where the decisions were silent. Each is one line to reverse:**
 
 | # | Reading |
@@ -315,6 +324,8 @@ impacted by a chevron placement"); from the defaults and from three Maxxer Days 
 | R12 | A regular day off that holds an anchor (a reminder or an On Planner event on a weekend) has a card, so it is a stop (M2: "any block that has its own card"). |
 | R13 | A chevron ends at a stop even where that leaves a single workday on the far side of the stop (I7's exception); until v0.7.48 the chevron took that day. A step down never takes a day (A2). |
 | R14 | A Hand day at rest that a chevron buys across is a Hand day again, so its card stays (D5, A6). Auto-plan placing a day there is unchanged: the day is Auto-plan's chevron day. |
+
+| R15 | A run of three or more holidays is named for its first holiday (until v0.7.49 the month). A reminder no longer names a run that holds a holiday, and a reminder at rest beside a holiday's days off is titled for that holiday with its date. |
 
 ## 10. Not covered here
 
