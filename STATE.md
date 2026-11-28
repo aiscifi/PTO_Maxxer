@@ -13,7 +13,7 @@ Last updated: 11/28/2026 (chat 47, after the publish of v0.7.58: cards never mer
 
 ## Chat 47
 
-- **v0.7.57, then v0.7.58 (PTO-209, his to judge; he tested v0.7.57: "Very close"):** Lief's model, replacing the mirrors. Cards never merge: every
+- **v0.7.57, then v0.7.58 (PTO-209, Done: final on his word; he tested v0.7.57: "Very close"):** Lief's model, replacing the mirrors. Cards never merge: every
   anchor keeps its card, a card holds only its own days, a chevron stops beside another card, and the cards of one break sit
   in a tinted band (his choice, look C) that carries the break's title and figures. v0.7.58, on his two findings: a centre
   releases every PTO day of its card, a calendar card's included, and that card then leaves the pane; a card counts only
@@ -37,7 +37,8 @@ Last updated: 11/28/2026 (chat 47, after the publish of v0.7.58: cards never mer
 
 ## Next chat opens here
 
-**a. The card functions.** v0.7.58 is the new model and waits on his test. Rounds stay short: he reports a
+**a. The card functions are final** on v0.7.58 (Lief, chat 47: "Subject to future unknown anomaly discoveries, this is final").
+An anomaly he reports is handled as before: Rounds stay short: he reports a
 click sequence; Claude reproduces it with real mouse clicks, checks it against `docs/pto-rules.md` section 8, states the rule
 and what would change, and builds on his word. The readings of Claude's likeliest to come back are R16 to R23 (section 9).
 PTO-202 (the 2028 calendar stays on screen, pill deselected) is not traced; PTO-204 (0.8, "do not build") would replace it.
@@ -54,7 +55,7 @@ event, search the other names for the day. Also owed: the list-length count for 
 
 **e. Then, his order:** PTO-159, PTO-090, and PTO-122 last (provenance; "likely a non-issue", function first).
 
-**Waiting on his word to close:** PTO-195 to PTO-199, PTO-203, PTO-209, PTO-190 (validated through v0.7.45), PTO-155.
+**Waiting on his word to close:** PTO-195 to PTO-199, PTO-203, PTO-190 (validated through v0.7.45), PTO-155.
 **On hold:** PTO-173, PTO-157. **Not before the card functions are final:** any Auto-plan change (PTO-201 is his review).
 **0.8 (UI/UX):** v0.7.46 is unreviewed (pill borders, Default pill width; PTO-192). The rest is in `pto orient`.
 **0.9:** PTO-145 (dead right pane: the LastPass root covered it; a `pointer-events: none` guard is live since v0.7.54; "I will
