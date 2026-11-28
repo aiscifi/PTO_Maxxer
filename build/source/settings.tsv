@@ -12,13 +12,20 @@ default_week_off	Sat,Sun
 supermoon_pct	90
 # PTO-012: an unbroken run of mandated days longer than this many days is a long break: no break counts it, no PTO Maxxer card crosses it, and a day inside it anchors no card.
 mandated_long_days	7
-# PTO-022: Auto-plan's soft timing preferences. Two picked breaks closer than auto_gap_days cost up to auto_gap_weight days off of score, less the farther apart they are.
+# PTO-022, PTO-201: Auto-plan's spread preference. Two picked breaks closer than auto_gap_days lose score, less the farther apart they are. Since v0.7.60 it is the last
+# tie-break (after days used, the strategy's shape, days off, the holiday order and a break built on the user's own day); auto_gap_weight is kept and no longer read.
 auto_gap_days	60
 auto_gap_weight	6
 # PTO-021: unused since v0.6.x (Lief removed the Favor summer pill); kept for a later season preference. With it on, a break whose middle day falls in auto_summer_months scores auto_summer_pct percent of its days off.
 auto_summer_months	6,7,8
 auto_summer_pct	150
-# PTO-021: strategy bands by days off in the break (first and last length; 0 is no limit). Balanced takes any length.
+# PTO-201 (Lief, chat 48). auto_holiday_order: the holidays a tie between equal plans goes to, first group first (ids of bank_holidays.tsv without the year).
+# auto_long_pto: a long weekend is a break Auto-plan makes with this many PTO days or fewer, whatever its length (PTO-196). auto_bal_week_pto: Balanced puts
+# about half the days in weeks: half the days, rounded to a multiple of this (the PTO days of a week beside a holiday).
+auto_holiday_order	xmas,thx;vet,mem;ind,ny;pres,mlk;jun,ipd
+auto_long_pto	2
+auto_bal_week_pto	4
+# PTO-021: strategy bands by days off in the break (first and last length; 0 is no limit). auto_band_long is not read since v0.7.60 (auto_long_pto).
 auto_band_long	3,5
 auto_band_week	6,11
 auto_band_ext	12,0

@@ -1488,8 +1488,7 @@ function autoSolve(cands, budget, o) {
   return out;
 }
 // <<< AUTOPLAN
-const AUTO_K = [["bal", "Balanced", "Any length: the most days off for your PTO"], ["long", "Long weekends", ""], ["week", "Weeks", ""], ["ext", "Extended", ""]];
-const autoBand = k => k === "bal" ? [1, 0] : META.auto.bands[k];
+const AUTO_K = [["bal", "Balanced", "About half your days in weeks, the rest in long weekends"], ["long", "Long weekends", ""], ["week", "Weeks", ""], ["ext", "Extended", ""]];
 const autoBreak = days => days.some(autoTag);
 // U1: every Auto-tagged day goes: a long weekend, and a chevron Auto-plan took. What the user took stays.
 function autoDrop() { for (const i of [...HOLD.keys()]) if (autoTag(i)) unput(i); }
@@ -1520,20 +1519,26 @@ function autoRoom() {
     return true; };
 }
 let autoSay = "";
-// Four things decide a plan, in this order, and the sums keep them in order: the PTO days it uses (AUTO_USE each); the breaks
-// it builds on an Event or Reminder day (AUTO_ON each, A2); the PTO days it spends on breaks of the strategy's length
-// (AUTO_BAND each); then its days off, less the gap preference.
-const AUTO_USE = 1e5, AUTO_ON = 5e4, AUTO_BAND = 1e3;
+// What decides a plan, in this order (PTO-201, Lief, chat 48), and the sums keep the order: the PTO days it uses (AUTO_USE each);
+// the breaks of the strategy's shape (AUTO_SHAPE a break, not a PTO day: a costly break earns no more than a cheap one); the days
+// off it adds (AUTO_OFF each: a break's length, less the breaks with PTO it joins, so the total is his days off per PTO day);
+// the holiday order of settings.tsv (AUTO_HOL times the holiday's place from the end, a break, and twice that for a break of the
+// strategy's shape, so a week goes to Christmas or Thanksgiving before a long weekend does); a break built on an Event or Reminder day
+// (AUTO_ON); then the spread preference (AUTO_GAP at most, a close pair). AUTO_MUST holds a break chosen in a first pass.
+// Shapes: Long weekends, a break made with auto_long_pto days or fewer; Weeks, the week band of days off. Extended takes the
+// longest single break the days can make, then long weekends. Balanced takes weeks with about half the days, then long weekends.
+const AUTO_USE = 1e8, AUTO_SHAPE = 1e6, AUTO_OFF = 1e3, AUTO_HOL = 5, AUTO_ON = 0.5, AUTO_GAP = 0.03, AUTO_MUST = 1e11;
 function autoPlan() {
   const was = { rows: holdRows() };
   autoDrop(); preBuild(); holdSync();
-  const A = S.auto, M = META.auto, B = balance(), live = liveYears(), [lo, hi] = autoBand(A.k), budget = {};
+  const A = S.auto, M = META.auto, B = balance(), live = liveYears(), [wlo, whi] = M.bands.week, budget = {};
   for (const y of YEARS) budget[y] = live.includes(y) && YF.sug.has(y) ? Math.max(0, Math.min(B[y].left, A.n ?? Infinity)) : 0;
-  const fixed = segments().filter(x => x.p.some(k => !isAnchor(k)));
-  const cands = [], seen = new Set();
+  const segs = segments(), fixed = segs.filter(x => x.p.some(k => !isAnchor(k)));
+  const cands = [], seen = new Set(), holRank = {}; M.hol.forEach((grp, r) => grp.forEach(id => { holRank[id] = M.hol.length - r; }));
   // One break on offer: the PTO days it adds, and the card whose step it is (none for a long weekend). Its first and last day
   // off are those of the whole break it makes, whoever holds the other PTO days in it.
   const offer = (days, g, key, glo) => {
+    days = [...new Set(days)];   // a day both a back and a forward step reach is one PTO day (v0.7.60)
     const id = days.join(","); if (!days.length || seen.has(id)) return;
     const add = new Set(days), off = k => add.has(k) || isOff(k); let start = days[0], end = days[days.length - 1];
     while (start - 1 >= MINI && off(start - 1)) start--; while (end + 1 <= MAXI && off(end + 1)) end++;
@@ -1542,13 +1547,11 @@ function autoPlan() {
     const y0 = yearOf(days[0]), y1 = yearOf(days[days.length - 1]), c0 = days.filter(k => yearOf(k) === y0).length;
     if (!budget[y0] || (y1 !== y0 && !budget[y1])) return;
     seen.add(id);
-    // In the band: a break of the strategy's length. On Balanced every card position is, and a long weekend is not, so
-    // Balanced stays a mix and long weekends take only the days the cards leave over.
-    const inBand = A.k === "bal" ? !!g : total >= lo && (!hi || total <= hi);
-    let w = total, near = 0;
-    for (const x of fixed) { if (x.a <= end && x.b >= start) continue; const d = x.b < start ? start - x.b - 1 : x.a - end - 1; if (d < M.gap) near += M.gapW * (1 - Math.max(0, d) / M.gap); }
-    w -= near;
-    cands.push({ a: start, b: end, v: w + (AUTO_USE + (inBand ? AUTO_BAND : 0)) * days.length + (on ? AUTO_ON : 0), y0, c0, y1, c1: days.length - c0, days, g, key, total, lo: glo });   // glo: the card's first day (the chevron side, U4); lo and hi here are the strategy's band
+    let gain = total, hol = 0, near = 0;
+    for (const x of segs) if (x.a <= end && x.b >= start) gain -= x.b - x.a + 1;
+    for (let k = start; k <= end; k++) { const h = bankAt(k); if (h) hol = Math.max(hol, holRank[String(h.of ?? h.id).replace(/\d+$/, "")] || 0); }
+    for (const x of fixed) { if (x.a <= end && x.b >= start) continue; const d = x.b < start ? start - x.b - 1 : x.a - end - 1; if (d < M.gap) near += AUTO_GAP * (1 - Math.max(0, d) / M.gap); }
+    cands.push({ a: start, b: end, v: 0, y0, c0, y1, c1: days.length - c0, days, g, key, total, lo: glo, gain, hol, on, near });   // glo: the card's first day (the chevron side, U4)
   };
   // U2 (M9): the chevrons of every card that is not at rest, from where the card stands outward. Hand days are Maxxer Days:
   // Auto-plan builds on them. U3: a card at rest is not used.
@@ -1575,7 +1578,20 @@ function autoPlan() {
     i = b;
   }
   AUTOCANDS = cands;
-  const picks = autoSolve(cands, budget, { gap: M.gap, gapW: M.gapW, ok: autoRoom() });
+  const ok = autoRoom(), isLong = c => c.days.length <= M.longPto, isWeek = c => c.total >= wlo && (!whi || c.total <= whi);
+  const solve = (list, bud, shape, must) => { for (const c of list) c.v = AUTO_USE * c.days.length + (shape(c) ? AUTO_SHAPE : 0) + AUTO_OFF * c.gain + AUTO_HOL * c.hol * (shape(c) ? 2 : 1) + (c.on ? AUTO_ON : 0) - c.near + (must && must.includes(c) ? AUTO_MUST : 0);
+    return autoSolve(list, bud, { gap: M.gap, gapW: AUTO_GAP, ok }); };
+  let picks;
+  if (A.k === "long") picks = solve(cands, budget, isLong);
+  else if (A.k === "week") picks = solve(cands, budget, isWeek);
+  else if (A.k === "ext") {   // the longest single break the days can make; fewer PTO days, then the holiday order, then the earlier, on a tie
+    const can = c => c.total >= M.bands.ext[0] && c.c0 <= budget[c.y0] && (!c.c1 || c.c1 <= budget[c.y1]) && (!ok || ok(c, 0));
+    const top = cands.filter(can).sort((p, q) => q.total - p.total || p.days.length - q.days.length || q.hol - p.hol || q.on - p.on || p.a - q.a)[0];
+    picks = solve(cands, budget, isLong, top ? [top] : []);
+  } else {   // Balanced: weeks with about half the days of each year, then long weekends with the rest
+    const half = {}; for (const y of YEARS) half[y] = Math.min(budget[y], Math.round(budget[y] / 2 / M.balWeek) * M.balWeek);
+    picks = solve(cands, budget, isLong, solve(cands.filter(isWeek), half, isWeek));
+  }
   // U4: a chevron Auto-plan takes is chevron days with the Auto tag; a long weekend is Hand days with the Auto tag, and so has a card.
   for (const c of picks) c.days.forEach(k => put(k, c.g ? { k: "c", a: true, s: k < c.lo ? "L" : "R" } : { k: "h", a: true }));
   const nP = picks.reduce((s, c) => s + c.days.length, 0), nO = picks.reduce((s, c) => s + c.total, 0), name = AUTO_K.find(x => x[0] === A.k)[1];
@@ -1591,7 +1607,8 @@ function autoPlan() {
 function buildAuto() {
   const st = $("au-strat"), n = $("au-n");
   for (const [k, label] of AUTO_K) { const b = document.createElement("button"); b.type = "button"; b.dataset.k = k; b.textContent = label;
-    const [lo, hi] = autoBand(k); b.title = k === "bal" ? "Breaks of any length: the most days off for your PTO" : (hi ? `Prefers breaks of ${lo} to ${hi} days off` : `Prefers breaks of ${lo} days off or more`) + "; days left over go to long weekends";
+    const M = META.auto, [lo, hi] = M.bands.week; b.title = k === "bal" ? "About half your days in weeks, the rest in long weekends" : k === "long" ? `Breaks made with ${M.longPto === 1 ? "one PTO day" : "one to " + M.longPto + " PTO days"}, at the holidays first`
+      : k === "week" ? `Prefers breaks of ${lo} to ${hi} days off; days left over go to long weekends` : "The longest break your days can make; days left over go to long weekends";
     b.addEventListener("click", () => { S.auto.k = k; renderAuto(); scnKeep(); }); st.appendChild(b); }
   n.addEventListener("input", () => { const d = n.value.replace(/\D/g, "").slice(0, 3); n.value = d; S.auto.n = d === "" ? null : +d; scnKeep(); });
   $("au-go").addEventListener("click", autoPlan);
