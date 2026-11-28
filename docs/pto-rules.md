@@ -36,9 +36,9 @@ its tier. Numbers are the values in `events.tsv`, `curation.tsv` and the page (`
 
 Rules that sit beside the table:
 
-1. **Names (Lief, chat 45, v0.7.50; it replaces "rank by tier, the first two shown").** A run has one name. A holiday is primary:
-   the first holiday in the run (an Employer Holiday or an event at Official). With no holiday it is the name of the first Maxxer
-   card in the run: a reminder's name, an On Planner event's name, or for Hand days the month. See D8.
+1. **Names (Lief, chat 45, v0.7.51).** A run's names are its holidays first (an Employer Holiday or an event at Official), then
+   its Maxxer cards that have a name (a reminder, an On Planner event), each in date order and once. One name: that name. Two:
+   both ("New Year's + Birthday"). Three or more: the month. None (Hand days only): the month. See D8.
 2. **Clicks (PTO-177, chat 38).** Only an event holds a state. It steps Off, On calendar, Major, Official, Off (Off, On calendar, Off in Observance months: no card, no Official; Lief, chat 41) from any list in Show on calendar and from Day details. In a list the first click marks the row (day into view, Day
    details shown); a click on the marked row steps it (v0.7.w). An open row carries one pill that reads the row's state, Default, All, None or Custom, and a click steps to the next (v0.7.33). A change by hand under a row makes it Custom; stepping away keeps those selections for the session and the Custom step restores them. The Current List row (was Events Shown) shows its pill open or closed (v0.7.35).
    All puts what is Off on the calendar and leaves Major alone; None takes everything off. A category or subcategory row only opens and closes; it reads
@@ -90,7 +90,7 @@ Past days and days before the Starting Date are outside every rule: nothing is p
 | D5 | **PTO landing on the day of a card at rest makes that card active** (D2 for reminders and events; a Hand day at rest that a chevron buys across is a Hand day again), and it is a card of that break. |
 | D6 | **A chevron day cut off from every anchor becomes a Hand day** (M7), so it has a card. |
 | D7 | **The cards of one break are mirrors** (Lief, chat 45): each reads the same name, days off, dates, PTO days and ratio, and has its centre selected. Their chevrons are not mirrored (C7). No card is hidden when breaks join, and when a break splits each card reads its own break again. Nothing is remembered about either. Every PTO day is in one break, and every Maxxer Day is the own day of exactly one card. |
-| D8 | **Names** (section 0, rule 1). A run has one name, on every card of it and in PTO Requests: its first holiday, else its first Maxxer card. When runs merge or split each is named again ("the title should be updated to reflect the merged break"). A name the user typed in PTO Requests stays. A card at rest is named for the break its centre would make, and adds its date. |
+| D8 | **Names** (section 0, rule 1). A run has one title, on every card of it and in PTO Requests, and when runs merge or split each is named again ("the title should be updated to reflect the merged break"). A holiday is primary, so it comes first. A name the user typed in PTO Requests stays. A card at rest is named for the break its centre would make, and adds its date. |
 | D9 | A Hand card at rest is the one thing the page remembers. It is saved with the plan. It goes when its days are taken (D5), when Reset in PTO Requests is used, and when a day of it becomes a day off. |
 
 ## 3. The centre and the chevrons
@@ -274,7 +274,7 @@ From the defaults, each of the four strategies places the same days as v0.7.47 (
 | N7 (E7) A US holiday | MLK Day stepped in Events: Off, On Calendar, On Planner; its card's centre; calendar 01/18 twice | On Planner: 01/18 is PTO with a card. Centre: no PTO, card at rest. Calendar: PTO again, card active; then released, the holiday reads On Calendar, no card. |
 | N8 (E8) A reminder removed | Reminder on 01/06 taken; New Year's first forward chevron, twice; remove the reminder in Inputs | 01/06 is released. 01/04 and 01/05 stay as the New Year's card's chevron; 01/07 and 01/08 are a card of their own. |
 | N10 (C4) Chevrons end at the first stop | Start; then a reminder on 01/06 taken; then the Birthday card's first forward chevron | Start: the New Year's card offers two forward chevrons, the second Jan 1 - Jan 18, 18 days off, 10 PTO days (it reaches MLK Day), and no third. With the reminder: New Year's offers one forward chevron; the Birthday card one back and two forward, the second Jan 6 - Jan 18, 13 days off, 8 PTO days. After the Birthday chevron (PTO 01/06 to 01/08) New Year's still offers one. |
-| N11 (D8, C7) A reminder's break extended to MLK Day | Reminder Birthday on 01/06 taken; the Birthday card's second forward chevron; the Birthday card's centre | Before: the card is titled Birthday Break. Joined: PTO 01/06 to 01/08 and 01/11 to 01/15; two cards, both titled MLK Break, each 13 days off, Jan 6 - Jan 18, 8 PTO days; no card is titled Birthday Break; the Birthday card offers its back chevron and no forward one, the MLK card forward chevrons and no back one. Centre: no PTO days; the MLK card reads MLK Break; the Birthday card is at rest, titled Birthday Break with its date. |
+| N11 (D8, C7) A reminder's break extended to MLK Day | Reminder Birthday on 01/06 taken; the Birthday card's second forward chevron; the Birthday card's centre | Before: the card is titled Birthday Break. Joined: PTO 01/06 to 01/08 and 01/11 to 01/15; two cards, both titled MLK + Birthday Break, each 13 days off, Jan 6 - Jan 18, 8 PTO days; no card is titled Birthday Break; the Birthday card offers its back chevron and no forward one, the MLK card forward chevrons and no back one. Centre: no PTO days; the MLK card reads MLK Break; the Birthday card is at rest, titled Birthday Break with its date. |
 | N9 A plan saved by v0.7.47 | Load a v0.7.47 plan with a card's days, an event's day, a hand day and an Auto long weekend | Every PTO day loads. A day that was given back from a card's centre loads as a card at rest. |
 
 **The generated sweep.** For each schedule (Mon-Fri, 4x10, 9/80, 2-2-3), an employer holiday on each weekday of the week of
@@ -302,7 +302,7 @@ impacted by a chevron placement"); from the defaults and from three Maxxer Days 
 **Changed at v0.7.50 (Lief, chat 45, on his test of v0.7.49):** a run has one name, its first holiday or else its first Maxxer
 card, on its cards and in PTO Requests, renamed as runs merge and split (D8); only the outside chevrons of a run are active (C7).
 In the cases of section 8 "the New Year's card's first forward chevron" on a joined run is the forward chevron of the run's last
-card, and the joined runs of P1 to P6 are titled New Year's Break. His "phantom second Birthday card" was the MLK card under the
+card, and (v0.7.51, his correction of R15) a run is titled by one name, two names joined, or the month for three or more: P3's joined run reads New Year's + Birthday Break and P6's three cards read January Break. His "phantom second Birthday card" was the MLK card under the
 old title rule.
 
 **Readings Claude took where the decisions were silent. Each is one line to reverse:**
@@ -325,7 +325,7 @@ old title rule.
 | R13 | A chevron ends at a stop even where that leaves a single workday on the far side of the stop (I7's exception); until v0.7.48 the chevron took that day. A step down never takes a day (A2). |
 | R14 | A Hand day at rest that a chevron buys across is a Hand day again, so its card stays (D5, A6). Auto-plan placing a day there is unchanged: the day is Auto-plan's chevron day. |
 
-| R15 | A run of three or more holidays is named for its first holiday (until v0.7.49 the month). A reminder no longer names a run that holds a holiday, and a reminder at rest beside a holiday's days off is titled for that holiday with its date. |
+| R15 | In a title the holidays come first, then the named Maxxer cards, each group in date order ("Christmas + Christmas Eve"). Hand days add no name. A reminder at rest beside a holiday's days off reads both names with its date (Lief agreed, chat 45). |
 
 ## 10. Not covered here
 
