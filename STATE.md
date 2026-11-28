@@ -2,7 +2,7 @@
 
 The one state file, rewritten by Claude at the close of each session (skill `pto-close`). Procedure: `CLAUDE.md`. What each file
 is: `README.md`. Standing rules and style: `docs/working-agreement.md`. Rows and statuses: `python3 tools/pto orient`.
-Last updated: 11/28/2026 (close of chat 46: project review; v0.7.56 live).
+Last updated: 11/28/2026 (close of chat 46: project review; v0.7.56 live, PTO-205).
 
 ## The live page
 
@@ -13,14 +13,13 @@ Last updated: 11/28/2026 (close of chat 46: project review; v0.7.56 live).
 
 ## Chat 46
 
-A project review at Lief's request (`decisions/_general/review-chat46.md`: findings, and his word on each proposal), then two
-of its items built on his order:
+A project review at Lief's request, then two of its items built on his order. The findings and his word on each proposal are
+in `decisions/_general/review-chat46.md`.
 
-- **v0.7.56 (PTO-205, his to judge):** the build label under the title, the PTO Requests empty text ("extend a break in PTO
-  Maxxer", Claude's wording), dead code and stale comments removed. No behavior of PTO days, cards, events or Auto-plan changed.
-- **Session files:** `CLAUDE.md` is the procedure and loads by itself; `pto-publish` and `pto-close` are skills;
-  `tools/publish-prep <label>` builds for a publish. `docs/pto-rules.md` holds current rules only; its history is in
-  `decisions/PTO-195.md`. Project memory was condensed to standing direction.
+- **v0.7.56 (PTO-205, his to judge, not yet tested by him):** the build label under the title, the PTO Requests empty text
+  ("extend a break in PTO Maxxer", Claude's wording), dead code and stale comments removed. No behavior changed.
+- **Session files:** `CLAUDE.md` loaded by itself and both skills were listed, seen in chat 46 after `register_repo_root`.
+  `docs/pto-rules.md` holds current rules only; its history is in `decisions/PTO-195.md`. Project memory was condensed.
 - **Decided by Lief** (in `docs/working-agreement.md`): incremental testing with a periodic in-depth review, no sweep in any
   automation; Auto-plan is tuned or rebuilt after the core functions are final.
 - **Not ordered** (he asked for details only): the card model as a pure module, and acceptance runs in his own browser.
@@ -78,4 +77,3 @@ report if the bug is encountered again", so do not ask), PTO-161, PTO-168.
 4. Inside the Claude artifact viewer, browser storage is less dependable than on an ordinary site. The artifact guide says
    the frame refuses `window.print`; the print and PDF buttons have not been checked there.
 5. `docs/rollover.md` was written from the scripts, not from a run; dropping the first year is untested.
-6. Whether a session lists the two skills by itself is not yet seen (written in chat 46); `CLAUDE.md` names their files.
