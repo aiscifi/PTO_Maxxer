@@ -64,6 +64,8 @@ button, input, select { font: inherit; color: inherit; }
 @media (max-width: 900px) { .mast { grid-template-columns: minmax(0, 1fr); } .mast-tools:empty { display: none; } .mast-tools { justify-self: start; justify-content: flex-start; } }
 .mast h1 { font-size: clamp(26px, 3.4vw, 40px); font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
 .mast p { margin: 6px 0 0; color: var(--muted); max-width: 56ch; font-size: 13px; }
+.ver { display: block; margin-top: 4px; font: 500 10px/1 var(--f-data); letter-spacing: .04em; color: var(--muted); }   /* PTO-205: the build label under the title */
+@media print { .ver { display: none; } }
 .meter { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; }
 .cell { display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 8px 14px; border-radius: var(--r); background: var(--surface); border: 1px solid var(--line); min-width: 0; }
 .cell .k, .cell label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
@@ -830,7 +832,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 </defs></svg>
 <div class="wrap">
   <header class="mast">
-    <h1 id="title">PTO Planner</h1>
+    <div class="brand"><h1 id="title">PTO Planner</h1><span class="ver" id="ver"></span></div>
     <div class="meter" id="meter" role="group" aria-label="PTO balance"></div>
     <div class="mast-tools" id="mast-tools"><div class="scn" id="scn" role="group" aria-label="Scenarios"></div><button class="tbtn swap" id="scn-copy" type="button" title="Copy this scenario into another one"><span class="sw-a">Copy to…</span><span class="sw-b" aria-hidden="true">Cancel</span></button><button class="tbtn swap" id="scn-reset" type="button" title="Put this scenario back to the defaults"><span class="sw-a">Reset</span><span class="sw-b" aria-hidden="true">Confirm</span></button><button class="tbtn" id="theme" type="button"><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg></button></div>
   </header>

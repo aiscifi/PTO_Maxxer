@@ -6,7 +6,8 @@
 //      number to change here.
 //   2. the generated sweep: schedule x holiday weekday x second thing x position, every action on it, and the invariants
 //      I1 to I9 after each action.
-// A commit runs the cases and one setup in every QUICK_STEP of the sweep; --full runs all of it and is run before a publish.
+// A commit runs the cases only (--named, seconds). The sweep is run by hand, only when Lief asks (chats 45 and 46): no flag runs the cases and
+// one setup in every QUICK_STEP; --full runs all of it.
 "use strict";
 const { open } = require("./page-lib.js");
 const args = process.argv.slice(2), FULL = args.includes("--full"), only = args.includes("--only") ? args[args.indexOf("--only") + 1] : null;
@@ -94,7 +95,7 @@ const CASES = {
     T.pip(T.card(ny), "R", 1); eq("outermost lit chevron, PTO", T.pto(), "01/07 01/08"); is("outermost lit chevron", ny, NY0); inv("outermost lit chevron");
     return F; },
   "N2 (A3) a Hand card's centre releases its days and the card goes": () => {
-    T.reset(); T.click(w); T.centre(T.card(w)); eq("centre, PTO", T.pto(), ""); is("centre", w, null); eq("centre, nothing at rest", REST.size, 0); inv("centre");
+    T.reset(); T.click(w); T.centre(T.card(w)); eq("centre, PTO", T.pto(), ""); is("centre", w, null); eq("centre, nothing at rest", T.handRest(), 0); inv("centre");
     T.load(T.save()); is("reload", w, null); inv("reload");
     T.click(w); eq("calendar, PTO", T.pto(), "01/06"); is("calendar", w, ONE); inv("calendar");
     return F; },
@@ -207,12 +208,12 @@ function runSpec(spec) {
       for (const x of T.alone()) if ((st0[0] !== null && x < st0[0]) || (st0[1] !== null && x > st0[1])) far.add(x);   // C4: a chevron ends at a stop, so a lone workday beyond the stop is the joined card's first chevron, not this click's
       N++; for (const b of T.stranded(far)) F.push(`${tag}: ${b}`);
       ck([...before].every(i => after.has(i)) && after.size > before.size, `${tag}: A1, the chevron released a day or bought nothing`);
-      ck([...after].filter(i => !before.has(i)).every(i => !REST.has(i)), `${tag}: a day it bought is still at rest`);
+      ck([...after].filter(i => !before.has(i)).every(i => !SUGS.some(G => G.rest && G.own.includes(i))), `${tag}: a day it bought is still at rest`);
       const G = SUGS.find(G => G.key === A()), inBreak = [...after].filter(i => i >= G.a && i <= G.b), hands = inBreak.filter(i => HOLD.get(i).k === "h");
       const S1 = T.save(), mir = T.mirrors(h0);
       for (const g of mir) { T.load(S1); const G1 = SUGS.find(G => G.key === g), rel = G1.rel.slice(), ids1 = T.ids().filter(k => k !== g.replace(/^h:/, "H:")), t2 = `${tag}, centre of ${g}`; T.centre(g); inv(t2); T.kept(F, t2, ids1);   // A6: a Hand card leaves by its own centre
         ck(rel.every(i => !PTO.has(i)) && [...after].filter(i => !rel.includes(i)).every(i => PTO.has(i)), `${t2}: A3, it must release its own days and no other`);
-        ck(REST.size === 0, `${t2}: A3, a Hand day was kept at rest`); }
+        ck(T.handRest() === 0, `${t2}: A3, a Hand day was kept at rest`); }
       T.load(S1); for (const g of mir) T.centre(g); inv(tag + ", every centre"); ck(inBreak.every(i => !PTO.has(i)), `${tag}, every centre: PTO days of the break are left`); ck(!!A() && !!T.cardEl(A()), `${tag}, every centre: A6, the holiday's card is gone`);
       for (const G2 of SUGS.filter(G => G.rest && G.own.some(i => inBreak.includes(i)))) { const b4 = ptoSet(); T.centre(G2.key); const now = ptoSet(); inv(tag + ", a part's centre");
         ck(G2.own.every(i => now.has(i)) && [...now].every(i => b4.has(i) || G2.own.includes(i)), `${tag}, a part's centre: A4, it must take its own days and nothing else`); }
@@ -227,12 +228,12 @@ function runSpec(spec) {
     // c. a calendar click on every PTO day (K2 to K5), and the click back (K1)
     T.load(C); for (const i of [...PTO].sort((a, b) => a - b)) { T.load(C); const h = HOLD.get(i), tag = `click ${T.md(i)} (${T.holder(i)})`, before = ptoSet();
       T.click(i); before.delete(i); ck(mds(ptoSet()) === mds(before), `${tag}: the click changed other days; PTO is ${mds(ptoSet())}`); inv(tag);
-      if (h.k === "h") ck(!REST.has(i) && !SUGS.some(G => G.rest && G.own.includes(i)), `${tag}: K2, a Hand day clicked off is kept at rest`);
+      if (h.k === "h") ck(!SUGS.some(G => G.rest && G.own.includes(i)), `${tag}: K2, a Hand day clicked off is kept at rest`);
       if (h.k === "e") ck(BY_ID.get(h.id).tier === 3 && !SUGS.some(G => G.rest && G.own.includes(i)), `${tag}: K4, the event did not step down to On Calendar, or its card stayed`);
       if (h.k === "r") ck(!T.remOn(h.id) && SUGS.some(G => G.rest && G.own.includes(i)), `${tag}: K3, the PTO box is still on, or the reminder's card did not stay at rest`);
       T.click(i); ck(PTO.has(i), `${tag}: the second click did not make the day PTO again`); inv(tag + ", clicked again"); }
     // d. Reset (K7), and one PTO Requests card removed (K8)
-    T.load(C); if (PTO.size) { const pre = [...PRE].join(","); T.clear(); ck(PTO.size === 0 && REST.size === 0 && [...PRE].join(",") === pre, "K7: Reset left PTO days or Hand cards at rest, or changed pre-approved days"); inv("Reset"); }
+    T.load(C); if (PTO.size) { const pre = [...PRE].join(","); T.clear(); ck(PTO.size === 0 && T.handRest() === 0 && [...PRE].join(",") === pre, "K7: Reset left PTO days or Hand cards at rest, or changed pre-approved days"); inv("Reset"); }
     T.load(C); { const x = segments()[0]; if (x) { const rest = [...PTO].filter(k => !x.p.includes(k)); document.querySelector("#blocks .brk .bx").click(); ck(mds(ptoSet()) === mds(rest), "K8: removing a PTO Requests card changed other days"); inv("K8"); } }
     // e. Auto-plan: each strategy from the setup (I7, I8), twice, then Undo
     { T.load(B0); const sigU = sig(), base = mds(ptoSet());

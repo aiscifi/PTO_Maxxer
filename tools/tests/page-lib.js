@@ -107,11 +107,12 @@ function install() {
     if (!r) { F.push(`${tag}: no card for ${T.md(i)}`); return; }
     for (const k in want) if (String(r[k]) !== String(want[k])) F.push(`${tag}: the card of ${T.md(i)} reads ${k} ${r[k]}; the case says ${want[k]}`); };
   T.eq = (F, tag, got, want) => { if (String(got) !== String(want)) F.push(`${tag}: ${got}; the case says ${want}`); };
-  // The plan as the page holds it: days and kinds, the Hand days at rest, and what every card reads.
-  T.state = () => ({ pto: [...PTO].sort((a, b) => a - b), hold: holdRows(), rest: restRows(),
+  // The plan as the page holds it: days and kinds, and what every card reads.
+  T.state = () => ({ pto: [...PTO].sort((a, b) => a - b), hold: holdRows(),
     cards: T.cards().map(T.read), tiers: [...EVS].sort((a, b) => a[0] - b[0]), cal: [...US_CAL].sort(), bank: BANK.filter(h => S.bank[h.id]).map(h => h.id) });
   T.sig = () => JSON.stringify(T.state());
-  T.full = () => JSON.stringify([holdRows(), restRows(), [...EVS].sort((a, b) => a[0] - b[0]), [...US_CAL].sort()]);
+  T.full = () => JSON.stringify([holdRows(), [...EVS].sort((a, b) => a[0] - b[0]), [...US_CAL].sort()]);
+  T.handRest = () => SUGS.filter(G => G.rest && !/^[pe]:/.test(G.key)).length;   // D4: there is no Hand card at rest; a card at rest is a reminder's (p:) or an event's (e:)
   T.holder = i => { const h = HOLD.get(i); return h ? h.k + (h.id != null ? ":" + h.id : "") + (h.a ? "+auto" : "") : null; };
   // The calendar as drawn: a day off or a PTO day, read from the cell's classes.
   const cls = i => CELLS.get(i)?.classList, drawnOff = i => { const c = cls(i); return !!c && (c.contains("off") || c.contains("legal") || c.contains("pto") || c.contains("pre")); };

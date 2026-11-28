@@ -2,6 +2,8 @@
 // All data (days, categories, bank holidays, defaults) comes from META / PATHS / PLACES / EVT / DT, generated from build/source tables.
 // PTO-009: three scenarios and the theme are kept in this browser's localStorage. Nothing leaves the browser.
 // Several years in a row (META.years); day numbers count from Jan 1 of the first. Lead-in day before, lead-out days after: view only.
+// PTO-205: the publish label, written in by build/scripts/assemble.py from PTO_LABEL (tools/publish-prep). A build without one, the page test included, reads "dev".
+const BUILD_RAW = "/*LABEL*/", BUILD = BUILD_RAW[0] === "/" ? "dev" : BUILD_RAW;
 const YEARS = META.years, YEAR = YEARS[0], YLAST = YEARS[YEARS.length - 1];
 const D0 = new Date(YEAR, 0, 1);
 const NDAYS = Math.round((new Date(YLAST + 1, 0, 1) - D0) / 864e5), LEADOUT = META.leadOut;
@@ -93,7 +95,6 @@ const linkOf = e => (e.bank ? LINKS[BANK_BY_ID[e.bank].of] : LINKS[e.n])?.[0];
 const wikiTheme = () => { const t = document.documentElement.dataset.theme; return t === "dark" ? 1 : t === "light" ? 0 : 2; };
 const themed = url => /^https:\/\/[a-z]+\.(m\.)?wikipedia\.org\//.test(url) ? url + (url.includes("?") ? "&" : "?") + `vectornightmode=${wikiTheme()}&minervanightmode=${wikiTheme()}` : url;
 const aLink = (l, text) => `<a href="${esc(themed(l.url))}" target="_blank" rel="noopener noreferrer" title="${esc(l.label)}">${text}</a>`;
-const FED_LINK = LINKS["*bank"]?.[0];   // the Federal Reserve schedule, linked from each year title in the holiday list
 
 // ---------- state (the scenario on screen; kept by the scenarios section at the end) ----------
 const S = {
@@ -119,10 +120,9 @@ const PTO = new Set(), OPEN = new Set();
 //   k "c" chevron   a workday a chevron bought
 // a: Auto-plan placed it (the Auto tag). "e" and "r" are read from what the day carries after every change (D2, holdSync), so
 // no day is owned by a card and nothing is remembered about who placed it.
-// REST: Hand days released by a card's centre (D4, D9). Not PTO; their card stays, at rest. Saved with the plan.
 // PTO stays the set every reader asks; put and unput are the only ways a day enters or leaves it.
-const HOLD = new Map(), REST = new Set();
-const put = (i, h) => { PTO.add(i); HOLD.set(i, h); REST.delete(i); };
+const HOLD = new Map();
+const put = (i, h) => { PTO.add(i); HOLD.set(i, h); };
 const unput = i => { PTO.delete(i); HOLD.delete(i); };
 const isAnchor = i => { const h = HOLD.get(i); return !!h && (h.k === "e" || h.k === "r"); };
 const isMax = i => { const h = HOLD.get(i); return !!h && h.k !== "c"; };
@@ -130,7 +130,6 @@ const autoTag = i => { const h = HOLD.get(i); return !!h && !!h.a; };
 const untag = i => { const h = HOLD.get(i); if (h && h.a) HOLD.set(i, { k: h.k, id: h.id }); };
 // One row per PTO day, in date order: what a plan saves, what Undo keeps, and how two states are compared.
 const holdRows = () => [...HOLD].sort((a, b) => a[0] - b[0]).map(([i, h]) => [i, h.k, h.id ?? null, h.a ? 1 : 0]);
-const restRows = () => [...REST].sort((a, b) => a - b);
 // PTO-132: pre-existing PTO, days already approved. They are days off and draw on the balance, but they are not part of
 // the request: no click changes them, the PTO Requests Reset leaves them, and the HR text never lists them.
 const PRE = new Set(), PRENAME = new Map();   // PRENAME: a run's own title, keyed by its first day; none means "Pre-existing PTO"
@@ -156,7 +155,7 @@ const at = i => BYDAY[i + OFF] || [];
 // (Lief, chat 34). `path` is the first of its lists that is checked, in category order, else its home: an event reads as a
 // member of the list that is showing it. Labels name states and provinces in full (no postal codes; a city where one is
 // set): `pl` always shows (a state event, or a date only some states keep); `plS` shows while a place list it is in is checked.
-const PLACE_LISTS = new Set(META.placeLists), TOP_RANK = Object.fromEntries(TOP.map((t, k) => [t.id, k]));
+const TOP_RANK = Object.fromEntries(TOP.map((t, k) => [t.id, k]));
 const placeLabel = (v, only) => {
   const tags = (v[7] || []).filter(t => PLACES[t[0]][0].includes("-") && (!only || only.includes(t[0]))); if (!tags.length) return "";
   const names = k => tags.filter(t => (t[1] === 2) === k).map(t => t[2] || PLACES[t[0]][1]).sort((a, b) => a.localeCompare(b)).join(", ");
@@ -307,7 +306,6 @@ const liveYears = () => YEARS.filter(y => ST === null || y >= startYear());
 const startPart = y => ST !== null && y === startYear() && ST !== dayIndex(y, 0, 1);
 const startLong = () => { const d = dateOf(ST); return `${MNAMES[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`; };
 const yearFrom = y => { if (!startPart(y)) return ""; const d = dateOf(ST); return `, from ${MSH[d.getMonth()]} ${d.getDate()}`; };
-const leftIn = y => balance()[y].left;
 // Paydays. Semi-monthly is the 15th and the last day of each month, monthly the last day; one that
 // lands on a weekend or a Federal holiday is paid on the business day before it. Weekly and
 // bi-weekly run on from one first payday across every year. When accrued, a year's days are spread
@@ -542,7 +540,7 @@ function specialCards() {
   return out;
 }
 function renderMand() {
-  const M = S.mand, el = $("mand-list"), n = M.list.filter(mandOk).length; el.innerHTML = "";
+  const M = S.mand, el = $("mand-list"); el.innerHTML = "";
   sxPaint();
   for (const k of ["teacher", "manu", "custom"]) $("mp-" + k).setAttribute("aria-pressed", (M.k || "custom") === k);   // PTO-130: Custom is the pill in force until a preset is picked
   M.list.forEach((r, x) => {
@@ -1107,8 +1105,6 @@ function renderDetail() {
 // PTO-110 and the bridge limit are gone; the no-stranding rule of PTO-116 stays.
 let SUGS = [];
 // >>> ENGINE
-const runFwd = i => { let b = i; while (isWork(b + 1)) b++; return b; };
-const runBack = i => { let a = i; while (isWork(a - 1)) a--; return a; };
 // PTO-117: THE ADDITIVE TWO-SIDED LADDER. It replaces the named-move generator (PTO-107, PTO-110,
 // PTO-115, PTO-119 and the card set of PTO-116). One anchor gives one ladder:
 //   core  the anchor's block of days off -- weekly days off, checked holidays, and for a reminder
@@ -1194,8 +1190,8 @@ function breakAt(lad, l, r) {
 // Hand days); every card of a break reads the same name, figures, chevrons and centre. The centre runs from the first day off of
 // the break's first anchor to the last day off of its last (C1); the chevrons count outward from there (C3) and END at the first
 // stop: the next holiday, Official day, leave or pre-approved run, or PTO day of another break (C4). None is offered past it.
-// A card AT REST (D4) has no PTO: a reminder or an On Planner event on a workday with no PTO, or Hand days released by a
-// centre (REST). Nothing else is remembered: the cards are worked out afresh from the calendar after every change.
+// A card AT REST (D4) has no PTO: a reminder or an On Planner event on a workday with no PTO. There is no Hand card at rest.
+// Nothing is remembered: the cards are worked out afresh from the calendar after every change.
 const remAt = i => { for (const e of at(i)) if (e.pers) return e.pers; return null; };
 const claimOf = i => { const r = remAt(i); if (r !== null) return { k: "r", id: r };
   for (const e of at(i)) { const id = e.bank ? "b" + e.bank : e instanceof Ent ? e.id : null; if (id !== null && majLive(id) && visible(e)) return { k: "e", id }; }
@@ -1261,14 +1257,11 @@ function computeSugs() {
     const us = unitsOf(c, anc);   // C7 (Lief, chat 45, v0.7.50): only the outside chevrons of a run are active: the back side on its first card, the forward side on its last
     for (const [n, u] of us.entries()) out.push({ sides: { L: n === 0, R: n === us.length - 1 }, key: u.key, at: u.f, to: u.l, lo: c.lo, hi: c.hi, a: c.a, b: c.b, day: u.day, p, own: u.own, rel: u.rel, L, R, lv, lad, rest: false });
   }
-  // D4: the cards at rest. One per reminder day and per On Planner event day with no PTO, and one per run of Hand days at rest.
+  // D4: the cards at rest. One per reminder day and per On Planner event day with no PTO.
   const rest = new Map(), free = i => inRange(i) && !isPast(i) && !MANDLONG.has(i) && isWork(i) && !PTO.has(i);
   for (const p of PERS) for (const [i] of p.ev) if (free(i)) rest.set(i, "p:" + p.id + ":" + i);
   for (let i = MINI; i <= MAXI; i++) if (free(i) && !rest.has(i)) { const c = claimOf(i); if (c && c.k === "e") rest.set(i, "e:" + i); }
-  const units = [...rest].map(([i, key]) => ({ key, own: [i] })); let run = null;
-  for (const i of [...REST].sort((x, y) => x - y)) { if (!free(i) || rest.has(i)) continue;
-    let near = !!run; if (run) for (let k = run.own[run.own.length - 1] + 1; k < i; k++) if (!regOff(k)) { near = false; break; }
-    if (near) run.own.push(i); else units.push(run = { key: "r:" + i, own: [i] }); }
+  const units = [...rest].map(([i, key]) => ({ key, own: [i] }));
   for (const u of units) { const lo = offBlock(u.own[0])[0], hi = offBlock(u.own[u.own.length - 1])[1], c = { lo, hi }, held = new Set(all), lad = stopLad(ladderFor({ block: [lo, hi], keep: null, held, bare: true }), c, anc, held);
     out.push({ sides: { L: true, R: true }, key: u.key, at: lo, to: hi, lo, hi, a: lad.core.lo, b: lad.core.hi, day: u.own[0], p: [], own: u.own, rel: [], L: [], R: [], lv: [0, 0], lad, rest: true }); }
   SUGS = out.sort((x, y) => x.at - y.at || x.rest - y.rest || x.day - y.day);
@@ -1279,15 +1272,14 @@ function cardName(G, segs) {
   const s = G.p.length ? segs.find(s => s.p.includes(G.p[0])) : null;
   return s ? brkTitle(s) : runTitle({ a: G.lo, b: G.hi, p: [] }); }
 // THE DAYS SETTLED. Run first after any change (ptoChanged). It makes PTO and HOLD agree, lets go the day of an event that is
-// no longer On Planner (E4), names each Maxxer Day by what its day carries (D2), drops what a card at rest can no longer
-// hold (D9), turns a chevron day cut off from every anchor into a Hand day (D6), and builds the cards.
+// no longer On Planner (E4), names each Maxxer Day by what its day carries (D2),
+// turns a chevron day cut off from every anchor into a Hand day (D6), and builds the cards.
 function holdSync() {
   for (const i of [...HOLD.keys()]) if (!PTO.has(i)) HOLD.delete(i);
   evSync();
   for (const i of PTO) { const h = HOLD.get(i), c = claimOf(i);
     if (c) { if (!h || h.k !== c.k || h.id !== c.id) HOLD.set(i, { k: c.k, id: c.id, a: !!(h && h.a) }); }
     else if (!h || h.k === "e" || h.k === "r") HOLD.set(i, { k: "h", a: !!(h && h.a) }); }
-  for (const i of [...REST]) if (PTO.has(i) || !isWork(i) || claimOf(i)) REST.delete(i);
   { const anc = anchorDays(), seen = new Map();
     for (const [i, h] of [...HOLD]) { if (h.k !== "c") continue; const [a, b] = runAround(i, cOff); let ok = seen.get(a);
       if (ok === undefined) { ok = false; for (let k = a; k <= b && !ok; k++) ok = anc.has(k) || (PTO.has(k) && HOLD.get(k).k !== "c"); seen.set(a, ok); }
@@ -1398,7 +1390,7 @@ function sugCard(G, B) {
     p.addEventListener("click", () => {
       const w = want(side, aim(side, n), aim(side, n) !== n);
       w.gone.forEach(unput);
-      for (const k of w.add) put(k, claimOf(k) || ((G.rest && G.own.includes(k)) || REST.has(k) ? { k: "h" } : { k: "c" }));   // D2: a day that carries a reminder or an On Planner event is that Maxxer Day. D5, A6: a Hand day at rest is a Hand day again, so its card stays
+      for (const k of w.add) put(k, claimOf(k) || (G.rest && G.own.includes(k) ? { k: "h" } : { k: "c" }));   // D2: a day that carries a reminder or an On Planner event is that Maxxer Day
       // The card is about to be redrawn. sugQuiet keeps the chevron just tapped showing the result, not a preview, until
       // the pointer leaves it; [3] is the live element, handed on by the redraw.
       candDays = new Set(); sugFocus = [of, side, String(n)]; sugQuiet = [of, side, n, null]; ptoChanged();
@@ -1408,7 +1400,7 @@ function sugCard(G, B) {
   mid.addEventListener("mouseleave", () => cand(null));
   mid.addEventListener("click", () => {
     if (G.rest) { for (const k of G.own) if (isWork(k) && !PTO.has(k)) put(k, claimOf(k) || { k: "h" }); }                 // A4
-    else if (G.rel.length) G.rel.forEach(unput);   // A3. v0.7.54 (Lief, chat 45): a Hand card's centre releases its days and the card goes, as a calendar click on them does; nothing is kept at rest (REST stays empty)
+    else if (G.rel.length) G.rel.forEach(unput);   // A3. v0.7.54 (Lief, chat 45): a Hand card's centre releases its days and the card goes, as a calendar click on them does; nothing is kept at rest
     else return;                                                                                                              // A5
     candDays = new Set(); sugQuiet = null; ptoChanged();
     CELLS.get(G.day)?.scrollIntoView({ block: "center", behavior: "smooth" });
@@ -1469,11 +1461,10 @@ function autoDrop() { for (const i of [...HOLD.keys()]) if (autoTag(i)) unput(i)
 // I8: Undo ("Remove Auto-plan's days") puts back the days as they stood before the last run, while nothing has changed
 // since, and removes every day that is still Auto-tagged: the page is as it was before Auto-plan placed anything.
 let AUTOUNDO = null, AUTOCANDS = [];
-const holdSig = () => JSON.stringify([holdRows(), restRows()]);
-function holdLoad(rows, rest) { PTO.clear(); HOLD.clear(); REST.clear();
-  for (const r of rows) if (isWork(r[0])) put(r[0], { k: r[1], id: r[2] ?? undefined, a: !!r[3] });
-  void rest; }   // v0.7.54: Hand days at rest in a plan saved by v0.7.48 to v0.7.53 are dropped
-function autoUndo() { if (AUTOUNDO && AUTOUNDO.sig === holdSig()) holdLoad(AUTOUNDO.rows, AUTOUNDO.rest); autoDrop();
+const holdSig = () => JSON.stringify(holdRows());
+function holdLoad(rows) { PTO.clear(); HOLD.clear();
+  for (const r of rows) if (isWork(r[0])) put(r[0], { k: r[1], id: r[2] ?? undefined, a: !!r[3] }); }
+function autoUndo() { if (AUTOUNDO && AUTOUNDO.sig === holdSig()) holdLoad(AUTOUNDO.rows); autoDrop();
   AUTOUNDO = null; autoSay = "Auto-plan's days were removed."; ptoChanged(); }
 // On Accrued: what each day has in hand and has used before Auto-plan adds anything, and for each day the least
 // room any later hand-placed day of its year has. A pick must leave every day it takes, and every such later day, at zero or above.
@@ -1499,7 +1490,7 @@ let autoSay = "";
 // (AUTO_BAND each); then its days off, less the gap preference.
 const AUTO_USE = 1e5, AUTO_ON = 5e4, AUTO_BAND = 1e3;
 function autoPlan() {
-  const was = { rows: holdRows(), rest: restRows() };
+  const was = { rows: holdRows() };
   autoDrop(); preBuild(); holdSync();
   const A = S.auto, M = META.auto, B = balance(), live = liveYears(), [lo, hi] = autoBand(A.k), budget = {};
   for (const y of YEARS) budget[y] = live.includes(y) && YF.sug.has(y) ? Math.max(0, Math.min(B[y].left, A.n ?? Infinity)) : 0;
@@ -1559,7 +1550,7 @@ function autoPlan() {
     ? `${name}: ${plural(picks.length, "break")}, ${plural(nO, "day")} off for ${plural(nP, "PTO day")}.` + (left.length ? ` Not placed: ${left.map(([y, n]) => `${n} in ${y}`).join(", ")} (${why}).` : "")
     : YEARS.some(y => budget[y] > 0) ? `${name}: nothing could be placed (${why}).` : "No PTO days are left to use in the years shown.";
   selDay = null; curBreak = null; candDays = new Set(); ptoChanged();
-  AUTOUNDO = { rows: was.rows, rest: was.rest, sig: holdSig() };
+  AUTOUNDO = { rows: was.rows, sig: holdSig() };
   if (picks.length) CELLS.get(picks[0].days[0])?.scrollIntoView({ block: "center", behavior: "smooth" });
 }
 function buildAuto() {
@@ -1589,7 +1580,6 @@ function segments() {
   }
   return out;
 }
-const runShort = r => r[0] === r[1] ? short(r[0]) : `${short(r[0])} – ${short(r[1])}`;
 // PTO-004, PTO-067: a break is named after the Employer Holidays and Important days it holds, with a month fallback. Renaming is offered, never forced.
 // A break's title is settled the first time the break is seen and then frozen, so adding a personal
 // reminder later never rewrites a title already on screen. A break that grows or shrinks keeps its
@@ -1606,28 +1596,9 @@ const holShort = n => /Martin Luther King/.test(n) ? "MLK" : occName(n.replace(/
 // is a day off always counts; a federal holiday that is only labeled counts while the US Holidays row shows it. An event names a
 // break only while it is shown on the calendar (the chat 29 anomaly).
 const impName = n => occName(n.replace(/\s*\(.*\)\s*$/, "").replace(/\s+begins$/, ""));   // "Hanukkah begins (first candle at sundown 12/24)" -> "Hanukkah"
-function anchorsOf(x) {
-  const got = [];
-  for (let k = x.a; k <= x.b; k++) {
-    const h = bankAt(k); if (h) got.push([1, holShort(BANK_BY_ID[h.of].name)]);
-    for (const e of at(k)) if (!e.pers && e.tier <= T_NAMES && visible(e))
-      got.push([e.tier, e.bank ? holShort(BANK_BY_ID[BANK_BY_ID[e.bank].of].name) : impName(e.n)]);
-  }
-  // One rule for cards and breaks (Lief, chat 37): rank by tier, then date; the first two are shown. `many`: three or
-  // more share the top tier, so the month names the break instead.
-  const top = Math.min(...got.map(g => g[0])), out = [], seen = new Set(); let nTop = 0;
-  for (const t of [1, 2]) for (const [gt, n] of got) if (gt === t && !seen.has(n)) { seen.add(n); out.push(n); if (t === top) nTop++; }
-  out.many = nTop > 2; return out;
-}
-// PTO-062: a personal reminder on one of the break's own PTO days names the break, ahead of any observance.
-function persNameIn(x) {
-  for (const k of x.p) for (const e of at(k)) if (e.pers) { const p = PERS.find(q => q.id === e.pers); if (p) return p.named ? `${p.name} Break` : "Personal Reminder Break"; }
-  return null;
-}
 // "weekend" and "week" are both retired: days off vary by schedule, so every span is a break.
 // One or two names are shown; three or more give way to the month, or both months when the break crosses one (Lief, chat 37).
 const monthSpan = x => { const a = MNAMES[dateOf(x.a).getMonth()], b = MNAMES[dateOf(x.b).getMonth()]; return a === b ? a : `${a}-${b}`; };
-const obsTitle = x => { const a = anchorsOf(x); return `${!a.length ? MNAMES[dateOf(x.a).getMonth()] : a.many ? monthSpan(x) : a.slice(0, 2).join(" + ")} Break`; };
 // D8 (Lief, chat 45, v0.7.51): the name of a run, on its cards and in PTO Requests. Its names are its holidays first (an Employer
 // Holiday or an event at Official), then its Maxxer cards that have a name (a reminder, an On Planner event), each in date order
 // and once; a run of Hand days is a name too, its month (v0.7.54). One name: that name. Two: both ("New Year's + Birthday",
@@ -1684,7 +1655,7 @@ function renderBlocks() {
       + `<span class="st" title="Days off per PTO day"><span class="n">${mult(offDays, PTO.size)}</span><span class="l">per PTO day</span></span>`
       + (over.length ? `<span class="sub warn">${over.map(y => `${plural(-B2[y].left, "PTO day")} over your ${y} balance`).join(" \u00b7 ")}</span>` : "")
       + (nAhead ? `<span class="sub warn">${plural(nAhead, "PTO day")} ${nAhead === 1 ? "is" : "are"} ahead of accrual</span>` : "")
-    : `<span class="sub">Pick workdays on the calendar or add a bridge from PTO Maxxer. Your totals show here.</span>`;
+    : `<span class="sub">Pick workdays on the calendar or extend a break in PTO Maxxer. Your totals show here.</span>`;
   sum.classList.toggle("over", over.length > 0 || nAhead > 0);
   el.innerHTML = "";
   const cards = specialCards().map(o => [o.a, 1, specialCard(o)]);   // PTO-149: breaks and special cards in one list by first day; a break leads on a tie
@@ -1802,7 +1773,7 @@ const disarmClear = () => { const c = $("clear"); if (!c.dataset.arm) return; de
 $("clear").addEventListener("click", ev => {
   ev.stopPropagation();
   const c = $("clear");
-  if (c.dataset.arm) { [...PTO].forEach(unclick); BRKNAME.clear(); REST.clear();   /* K7: every PTO day is cleared as if clicked */ selDay = null; curBreak = null; disarmClear(); ptoChanged(); toast("All PTO cleared."); }
+  if (c.dataset.arm) { [...PTO].forEach(unclick); BRKNAME.clear();   /* K7: every PTO day is cleared as if clicked */ selDay = null; curBreak = null; disarmClear(); ptoChanged(); toast("All PTO cleared."); }
   else { c.dataset.arm = 1; c.setAttribute("aria-label", "Confirm clearing all PTO"); toast("Click Confirm to clear all PTO, or anywhere else to cancel."); clearTimeout(c.t); c.t = setTimeout(disarmClear, 6000); }
 });
 // backing out: Escape, or a click anywhere else
@@ -1834,13 +1805,13 @@ function loadPdfLib() {
 async function printPdf() {
   try {
     const { jsPDF } = await loadPdfLib(), doc = new jsPDF({ unit: "pt", format: "letter" });
-    const heads = new Set(["HR REQUEST", "MY PLAN"]); let y = 72, n = 0;
+    const heads = new Set(["HR REQUEST", "MY PLAN"]); let y = 72;
     doc.setFontSize(11);
     for (const l of bothLines()) {
       if (l === "MY PLAN") { doc.addPage(); y = 72; }
       if (y > 720) { doc.addPage(); y = 72; }
       doc.setFont("helvetica", heads.has(l) ? "bold" : "normal");
-      if (l) doc.text(l, 72, y); y += l ? 16 : 10; n++;
+      if (l) doc.text(l, 72, y); y += l ? 16 : 10;
     }
     await offer(`pto-request-${[...new Set([...PTO].map(yearOf))].sort().join("-")}.pdf`, doc.output("arraybuffer"), "The print dialog isn't available here, so a PDF was saved. Open it to print.");
   } catch (e) { reqMsg("Couldn't print here. Use Copy."); }
@@ -2064,6 +2035,7 @@ $("pre-form").addEventListener("submit", ev => {
 for (const k of ["pre-a", "pre-b"]) { maskOn($(k)); $(k).addEventListener("input", () => { if ($("pre-err").textContent) preErr(""); }); }
 
 // ---------- wiring ----------
+$("ver").textContent = BUILD;   // PTO-205
 function ptoChanged() { preBuild(); holdSync(); if (TREE_DIRTY) { TREE_DIRTY = false; renderTree(); } renderAuto(); refreshYear(); renderDetail(); renderSugs(); renderPre(); renderBlocks(); renderMeter(); renderPersonal(); renderInputs(); }
 function baseChanged() { ptoChanged(); }   // the cards are built inside ptoChanged (holdSync): personal anchors depend on the PTO set
 function filtersChanged() { ptoChanged(); renderTree(); }   // what is shown decides the anchors, so the holders are settled again; renderBlocks: a break is named from what is shown (PTO-139)
@@ -2098,7 +2070,7 @@ function snapshot() {
     pto: [...PTO].sort((a, b) => a - b),
     pers: PERS.map(p => ({ id: p.id, m: p.m, d: p.d, name: p.name, named: !!p.named, mode: p.mode })),
     brk: [...BRKNAME].map(([k, r]) => [k, { name: r.name, days: (r.days || []).slice(), user: !!r.user, pers: !!r.pers }]),
-    hold: holdRows(), rest: restRows(),   // PTO-195: each PTO day and its kind; the Hand days at rest
+    hold: holdRows(),   // PTO-195: each PTO day and its kind
     auto: { k: S.auto.k, n: S.auto.n } };
 }
 // Draw a stored scenario, or the defaults when it holds nothing. Everything read from storage is
@@ -2141,7 +2113,7 @@ function applyScenario(d) {
   // ignored (k "a" was an Auto-plan long weekend: a Hand day with the Auto tag now). `given` is no longer read: a day given
   // back from a card's centre is a card at rest by what its day carries. A plan kept before v0.7.47 has no `hold`: its days
   // are read from pto, cal.mp, autod and pick. holdSync then settles whatever no longer fits.
-  PTO.clear(); HOLD.clear(); REST.clear();
+  PTO.clear(); HOLD.clear();
   { const okE = id => BY_ID.has(id) || (typeof id === "string" && !!BANK_BY_ID[id.slice(1)]), okD = i => Number.isInteger(i) && inRange(i) && !PRE.has(i);
     if (Array.isArray(d.hold)) {
       for (const r of d.hold) { if (!Array.isArray(r) || !okD(r[0])) continue; const k = r[1], a = !!r[3];
@@ -2298,7 +2270,7 @@ scnInit();
 // lies on top of it. Press it again, or Escape, to close the box. Remove this with the row.
 function diagReport() {
   const d = el => el ? `${el.tagName.toLowerCase()}${el.id ? "#" + el.id : ""}${typeof el.className === "string" && el.className ? "." + el.className.trim().split(/\s+/).join(".") : ""}` : "nothing";
-  const out = [`PTO Planner state report, ${new Date().toLocaleString("en-US")}`, `window ${innerWidth} x ${innerHeight}, zoom ${Math.round(devicePixelRatio * 100) / 100}, body class "${document.body.className}", right tab ${document.querySelector(".right").dataset.tab || "-"}`,
+  const out = [`PTO Planner ${BUILD} state report, ${new Date().toLocaleString("en-US")}`, `window ${innerWidth} x ${innerHeight}, zoom ${Math.round(devicePixelRatio * 100) / 100}, body class "${document.body.className}", right tab ${document.querySelector(".right").dataset.tab || "-"}`,
     `focus on ${d(document.activeElement)}; request window ${$("reqwin").open ? "open" : "closed"}; inert: ${[...document.querySelectorAll("[inert]")].map(d).join(", ") || "none"}; scenario ${SCN.cur}${SCN.arm ? " (copy armed)" : ""}`];
   for (const sel of ["#scn > :nth-child(2)", "#scn-copy", "#scn-reset", "#theme", "#rtabs [data-t=req]", "#rtabs [data-t=detail]", "#view", "#clear", "#ph-right", "#ltabs [data-t=inputs]"]) {
     const e = document.querySelector(sel); if (!e) { out.push(`${sel}: not on the page`); continue; }

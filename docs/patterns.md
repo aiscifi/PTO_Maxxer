@@ -24,6 +24,7 @@ from "Divergences" at the foot of this file. Correct a row when the page changes
 | 10 | Boundary line | The edge of a pane: always drawn, drag to resize | rest (line color), hover and drag (blue) | Between the three columns | `.gutter` |
 | 38 | Pane handle | Collapse a pane and bring it back. A small upright tab on the boundary line at its vertical centre; the chevron points the way the pane will move (v0.5.b, PTO-135) | open, collapsed (chevron reversed); hover = ink. While the right pane shows as a drawer its handle rides the drawer's edge and shuts it (v0.5.c) | Left and right boundary lines | `.phandle` |
 | 39 | Window | Something to read and take away that does not belong in a pane. A modal over a dimmed page: title row with a close mark and the 2px line under it, a body that scrolls, a foot with buttons (row 18) and a status line (row 36). Closes on the mark, Escape or a click outside. Small uppercase headings (row 7) over text in Arial at 13px, since it is text to paste elsewhere, not page data (v0.6.f, PTO-138) | open, closed | The request window: HR request and My plan side by side, stacked under 700px | `dialog.win`, `.win-h`, `.win-b`, `.win-f` |
+| 40 | Build label | Which publish is on screen. One muted line in the data font at 10px under the page title; no control, hidden in print (v0.7.56, PTO-205) | - | Masthead, under the title | `.ver` in `.brand` |
 
 ## Choosing
 

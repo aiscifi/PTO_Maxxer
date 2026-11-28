@@ -3,9 +3,10 @@
 #   PTO-111  engine.js: the card ladder against the settled card sets in tools/tests/fixtures.json
 #   PTO-022  autoplan.js: the Auto-plan choice
 #   PTO-195  page.js: the page itself in headless Chrome, against docs/pto-rules.md (pinned cases, generated matrix, invariants)
-# The page test takes a minute or two, so a commit runs it only when it changes the page or the tests.
-#   tools/tests/run --page   the page test as a commit runs it (the named cases and a sample of the matrix)
-#   tools/tests/run --full   the named cases and the whole matrix, about an hour; run before a publish that changes page behavior
+# A commit that changes the page, its data or the tests runs the named cases of the page test (seconds). Nothing else runs on a commit.
+# The generated sweep is not part of a commit, a publish or any automation (Lief, chats 45 and 46): run it only when he asks.
+#   tools/tests/run --page   the named cases and a sample of the sweep
+#   tools/tests/run --full   the named cases and the whole sweep, about an hour
 top="$(cd "$(dirname "$0")/../.." && pwd)"
 command -v node >/dev/null 2>&1 || { echo "tools/tests/run: node is not installed, the tests cannot run" >&2; exit 1; }
 script="${PTO_SCRIPT:-$top/build/page/script.js}"
