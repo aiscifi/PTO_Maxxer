@@ -1367,7 +1367,11 @@ function sugCard(G, B) {
   const overNow = has && (B[yearOf(G.p[0])]?.left ?? 0) < 0;
   function paint(pv) {
     const w = pv ? want(pv.side, pv.n) : null, f = w ? fig(w.add, w.gone) : now, c = w ? cost(w) : null, prev = !!w && (w.add.length > 0 || w.gone.length > 0);
-    card.className = "sug" + (on ? " on" : " rest") + ((c ? c.over : overNow) ? " over" : "") + (prev ? " pv" : "");
+    // PTO-203: without a hover, a card at rest whose own days cost more than the year has left is outlined (over), and so is an
+    // untaken card when every first chevron it offers costs more than is left (short).
+    const firsts = pips.filter(x => x.n === 1).map(x => cost(want(x.side, 1))), short = !w && on && !has && firsts.length > 0 && firsts.every(x => x.over);
+    const restOver = G.rest && cost({ add: G.own.filter(k => !PTO.has(k)), gone: [] }).over;
+    card.className = "sug" + (on ? " on" : " rest") + ((c ? c.over : overNow || restOver) ? " over" : "") + (short ? " short" : "") + (prev ? " pv" : "");
     tTotal.textContent = `${plural(f.total, "day")} off`; tWhen.textContent = `${noYear(f.a)} – ${noYear(f.z)}`; tCost.textContent = plural(f.n, "PTO day") + (f.n ? " · " + mult(f.total, f.n) : "");
     { let nP = 0; for (let k = f.a; k <= f.z; k++) if (PRE.has(k)) nP++; tPre.textContent = nP ? `includes ${plural(nP, "pre-approved day")}` : ""; }
     mid.setAttribute("aria-pressed", on);
