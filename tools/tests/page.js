@@ -139,7 +139,7 @@ const CASES = {
     T.reset(); const id = T.remind(w, "Birthday"); T.remPto(id); const B = "p:" + id + ":" + w; eq("start, title", T.head(B), "Birthday Break");
     T.pip(B, "R", 2); eq("PTO", T.pto(), "01/06 01/07 01/08 01/11 01/12 01/13 01/14 01/15"); all("joined", w, 2, { off: 13, when: "Jan 6 - Jan 18", pto: 8, on: true });
     eq("joined, titles", T.mirrors(w).map(T.head).join(" / "), "MLK + Birthday Break / MLK + Birthday Break"); eq("joined, cards titled Birthday Break", T.cards().filter(g => T.head(g) === "Birthday Break").length, 0);
-    eq("joined, the Birthday card: back chevrons", T.pipsN(B, "L"), 1); eq("joined, the Birthday card: forward chevrons", T.pipsN(B, "R"), 0);
+    eq("joined, no chevron is left muted (v0.7.52)", sugQuiet, null); eq("joined, the Birthday card: back chevrons", T.pipsN(B, "L"), 1); eq("joined, the Birthday card: forward chevrons", T.pipsN(B, "R"), 0);
     eq("joined, the MLK card: back chevrons", T.pipsN(T.card(mlk), "L"), 0); eq("joined, the MLK card: forward chevrons", T.pipsN(T.card(mlk), "R") > 0, true); inv("joined");
     T.centre(B); eq("the Birthday card's centre, PTO", T.pto(), ""); eq("then, the MLK card", T.head(T.card(mlk)), "MLK Break"); is("then", w, { on: false, rest: true }); eq("then, the Birthday card's title", /^Birthday Break/.test(T.head(B)), true); inv("then");
     return F; },

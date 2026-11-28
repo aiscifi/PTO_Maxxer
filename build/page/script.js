@@ -1319,7 +1319,7 @@ function renderSugs() {
   if (!nListed) el.innerHTML = `<p class="note">No bridges next to your holidays in ${[...YF.sug].sort().join(" or ")} at this setting.</p>`;
   if (sugFocus) { const [g, side, n] = sugFocus; sugFocus = null;
     const p = [...el.querySelectorAll(".pip")].find(p => p.dataset.g === g && p.dataset.side === side && p.dataset.n === n);
-    if (p) { if (sugQuiet) sugQuiet[3] = p; p.focus(); } }
+    if (p && !p.disabled) { if (sugQuiet) sugQuiet[3] = p; p.focus(); } else sugQuiet = null; }   // v0.7.52: the chevron clicked is gone after the redraw (C7), so nothing is left to keep quiet
 }
 // THE BREAK CARD (PTO-117, PTO-195). Three chevrons, the centre, three chevrons. The centre reads days off / first day - last
 // day / PTO days. Rules in docs/pto-rules.md, section 4:
@@ -1404,7 +1404,7 @@ function sugCard(G, B) {
     if (G.rest) { for (const k of G.own) if (isWork(k) && !PTO.has(k)) put(k, claimOf(k) || { k: "h" }); }                 // A4
     else if (G.rel.length) { for (const k of G.rel) { const h = HOLD.get(k); unput(k); if (h && h.k === "h") REST.add(k); } }   // A3
     else return;                                                                                                              // A5
-    candDays = new Set(); ptoChanged();
+    candDays = new Set(); sugQuiet = null; ptoChanged();
     CELLS.get(G.day)?.scrollIntoView({ block: "center", behavior: "smooth" });
   });
   card.append(gL, mid, gR); paint();
