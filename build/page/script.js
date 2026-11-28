@@ -1257,7 +1257,8 @@ function computeSugs() {
     if (!p.length && !ladA.L.length && !ladA.R.length) continue;   // nothing to show: the past, or the edge of the calendar
     const L = p.filter(k => k < c.lo), R = p.filter(k => k > c.hi), lad = stopLad(ladA, c, anc, held), lv = [litLevel(lad.L, L), litLevel(lad.R, R)];
     BRKS.push({ key: "k:" + c.lo, day: c.day, lad: ladA, lv: [litLevel(ladA.L, L), litLevel(ladA.R, R)] });
-    for (const u of unitsOf(c, anc)) out.push({ key: u.key, at: u.f, to: u.l, lo: c.lo, hi: c.hi, a: c.a, b: c.b, day: u.day, p, own: u.own, rel: u.rel, L, R, lv, lad, rest: false });
+    const us = unitsOf(c, anc);   // C7 (Lief, chat 45, v0.7.50): only the outside chevrons of a run are active: the back side on its first card, the forward side on its last
+    for (const [n, u] of us.entries()) out.push({ sides: { L: n === 0, R: n === us.length - 1 }, key: u.key, at: u.f, to: u.l, lo: c.lo, hi: c.hi, a: c.a, b: c.b, day: u.day, p, own: u.own, rel: u.rel, L, R, lv, lad, rest: false });
   }
   // D4: the cards at rest. One per reminder day and per On Planner event day with no PTO, and one per run of Hand days at rest.
   const rest = new Map(), free = i => inRange(i) && !isPast(i) && !MANDLONG.has(i) && isWork(i) && !PTO.has(i);
@@ -1268,14 +1269,14 @@ function computeSugs() {
     let near = !!run; if (run) for (let k = run.own[run.own.length - 1] + 1; k < i; k++) if (!regOff(k)) { near = false; break; }
     if (near) run.own.push(i); else units.push(run = { key: "r:" + i, own: [i] }); }
   for (const u of units) { const lo = offBlock(u.own[0])[0], hi = offBlock(u.own[u.own.length - 1])[1], c = { lo, hi }, held = new Set(all), lad = stopLad(ladderFor({ block: [lo, hi], keep: null, held, bare: true }), c, anc, held);
-    out.push({ key: u.key, at: lo, to: hi, lo, hi, a: lad.core.lo, b: lad.core.hi, day: u.own[0], p: [], own: u.own, rel: [], L: [], R: [], lv: [0, 0], lad, rest: true }); }
+    out.push({ sides: { L: true, R: true }, key: u.key, at: lo, to: hi, lo, hi, a: lad.core.lo, b: lad.core.hi, day: u.own[0], p: [], own: u.own, rel: [], L: [], R: [], lv: [0, 0], lad, rest: true }); }
   SUGS = out.sort((x, y) => x.at - y.at || x.rest - y.rest || x.day - y.day);
 }
 // D8: a card has the name of its break in PTO Requests; with no PTO days it is named by the same rule. A card at rest adds its date.
 function cardName(G, segs) {
   if (G.rest) return newTitle({ a: G.lo, b: G.hi, p: G.own }).name + " · " + short(G.own[0]);
   const s = G.p.length ? segs.find(s => s.p.includes(G.p[0])) : null;
-  return s ? brkTitle(s) : obsTitle({ a: G.lo, b: G.hi, p: [] }); }
+  return s ? brkTitle(s) : runTitle({ a: G.lo, b: G.hi, p: [] }); }
 // THE DAYS SETTLED. Run first after any change (ptoChanged). It makes PTO and HOLD agree, lets go the day of an event that is
 // no longer On Planner (E4), names each Maxxer Day by what its day carries (D2), drops what a card at rest can no longer
 // hold (D9), turns a chevron day cut off from every anchor into a Hand day (D6), and builds the cards.
@@ -1358,7 +1359,7 @@ function sugCard(G, B) {
     for (const n of side === "L" ? [3, 2, 1] : [1, 2, 3]) {
       const p = document.createElement("button"); p.type = "button"; p.className = "pip";
       p.dataset.g = of; p.dataset.side = side; p.dataset.n = n;
-      if (n > lad[side].length) { p.classList.add("none"); p.disabled = true; p.setAttribute("aria-hidden", "true"); }
+      if (n > lad[side].length || !G.sides[side]) { p.classList.add("none"); p.disabled = true; p.setAttribute("aria-hidden", "true"); }
       else pips.push({ p, side, n });
       g.appendChild(p); }
     return g; };
@@ -1621,8 +1622,18 @@ function persNameIn(x) {
 // One or two names are shown; three or more give way to the month, or both months when the break crosses one (Lief, chat 37).
 const monthSpan = x => { const a = MNAMES[dateOf(x.a).getMonth()], b = MNAMES[dateOf(x.b).getMonth()]; return a === b ? a : `${a}-${b}`; };
 const obsTitle = x => { const a = anchorsOf(x); return `${!a.length ? MNAMES[dateOf(x.a).getMonth()] : a.many ? monthSpan(x) : a.slice(0, 2).join(" + ")} Break`; };
-// A break only takes its name from a personal reminder at the moment it first appears.
-const newTitle = x => { const pn = persNameIn(x); return pn ? { name: pn, pers: true } : { name: obsTitle(x), pers: false }; };
+// D8 (Lief, chat 45, v0.7.50): ONE name for a run, on its cards and in PTO Requests. A holiday is primary, the first in the run
+// if there are several (an Employer Holiday or an event at Official). With no holiday it is the name of the first Maxxer card in
+// the run: a reminder's name, an On Planner event's name, or for Hand days the month. A run that merges or splits is renamed.
+function runTitle(x) {
+  for (let k = x.a; k <= x.b; k++) { const h = bankAt(k); if (h) return holShort(BANK_BY_ID[h.of].name) + " Break";
+    for (const e of at(k)) if (!e.pers && e.tier === 1 && visible(e)) return (e.bank ? holShort(BANK_BY_ID[BANK_BY_ID[e.bank].of].name) : impName(e.n)) + " Break"; }
+  for (let k = x.a; k <= x.b; k++) {
+    for (const e of at(k)) if (e.pers) { const p = PERS.find(q => q.id === e.pers); if (p) return p.named ? `${p.name} Break` : "Personal Reminder Break"; }
+    for (const e of at(k)) if (!e.pers && e.tier <= T_NAMES && visible(e)) return (e.bank ? holShort(BANK_BY_ID[BANK_BY_ID[e.bank].of].name) : impName(e.n)) + " Break";
+    const h = HOLD.get(k); if (h && h.k === "h") return MNAMES[dateOf(k).getMonth()] + " Break"; }
+  return MNAMES[dateOf(x.a).getMonth()] + " Break"; }
+const newTitle = x => ({ name: runTitle(x), pers: false });
 function syncTitles(bl) {
   const keep = new Map(), used = new Set();
   for (const x of bl) {
@@ -1630,13 +1641,13 @@ function syncTitles(bl) {
     if (rec && used.has(rec)) rec = null;
     // a break that grew or shrank is the same break: match it by any shared PTO day
     if (!rec) for (const [k, r] of BRKNAME) { if (used.has(r) || k === x.a) continue; if (r.days.some(d => x.p.includes(d))) { rec = r; break; } }
-    if (!rec) rec = newTitle(x);                             // brand new: a reminder on it may name it
-    else if (!rec.user && !rec.pers) rec.name = obsTitle(x);  // already on screen: follows the observance, never a late reminder
+    if (!rec) rec = newTitle(x);
+    else if (!rec.user) { rec.name = runTitle(x); rec.pers = false; }   // v0.7.50: every run is renamed as it merges or splits; only a name the user typed stays
     used.add(rec); rec.days = x.p.slice(); keep.set(x.a, rec);
   }
   BRKNAME.clear(); for (const [k, v] of keep) BRKNAME.set(k, v);
 }
-const brkTitle = x => BRKNAME.get(x.a)?.name ?? obsTitle(x);
+const brkTitle = x => BRKNAME.get(x.a)?.name ?? runTitle(x);
 function startRename(btn, x) {
   const inp = document.createElement("input");
   inp.type = "text"; inp.className = "bname"; inp.value = btn.textContent; inp.maxLength = 40;

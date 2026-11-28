@@ -3,18 +3,18 @@
 The one state file, maintained by Claude at the close of each session. Procedure is in `README.md`;
 style is in `docs/working-agreement.md`. Rows, statuses and the current version are not restated here:
 run `python3 tools/pto orient`. History is in git and in `decisions/`, not in this file.
-Last updated: 11/27/2026 (chat 45: v0.7.49 live, mirrors and stops; Lief is testing, more findings expected).
+Last updated: 11/27/2026 (chat 45: v0.7.50 live, mirrors, stops, one title per run, outside chevrons only; Lief is testing).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.7.49**, version id `1795825136-c5d0`. The next publish label is **v0.7.50**.
+- Live version: **v0.7.50**, version id `1795826479-b640`. The next publish label is **v0.7.51**.
 - Every publish is in `publishes.tsv`. How to publish: `docs/publishing.md`. `v0.4.a` is the fallback page.
 
 ## Where to read how the page behaves
 
-- `docs/pto-rules.md`: the one behavior file. It is the Maxxer Day model (every anchor has a card; the cards of a break are mirrors; chevrons end at the first stop) and describes v0.7.49. Section 8 is the cases, click by click; section 9 is what changed and the readings Claude took (R1 to R14).
+- `docs/pto-rules.md`: the one behavior file. It is the Maxxer Day model (every anchor has a card; the cards of a break are mirrors; chevrons end at the first stop) and describes v0.7.50. Section 8 is the cases, click by click; section 9 is what changed and the readings Claude took (R1 to R15).
 - `docs/page-notes.md`: names in the code, version by version. Read before changing or testing the page.
 - `docs/patterns.md`: read before drawing anything.
 - Event data: a change to any event is a new row in `curation.tsv`, never an edit to a source or to `events.tsv`.
@@ -29,7 +29,7 @@ Last updated: 11/27/2026 (chat 45: v0.7.49 live, mirrors and stops; Lief is test
 
 ## Next chat opens here
 
-**a. Lief tests v0.7.49** (chat 45, in progress; he opened with two findings on v0.7.48 and said "let's start with these two").
+**a. Lief tests v0.7.50** (chat 45, in progress; v0.7.50 added one title per run (D8) and outside chevrons only (C7) from his test of v0.7.49; he opened with two findings on v0.7.48 and said "let's start with these two").
 Both matched section 8, so both were rule changes, recorded in `decisions/PTO-195.md` (chat 45) and built: chevrons end at the first
 stop and none is offered past it; every anchor keeps its card and the cards of a break are mirrors; a centre releases only its own
 card's days. Readings R10 to R14 (section 9) are Claude's and unconfirmed; R11 (joining days are released by either centre) and R13
@@ -37,7 +37,7 @@ card's days. Readings R10 to R14 (section 9) are Claude's and unconfirmed; R11 (
 What he reports is checked against section 8 first: a result that matches a case there is a rule to revisit with him, not a bug.
 Do not put settled points to him again: read `decisions/PTO-195.md` (chats 43 to 45) before asking anything about cards.
 **Testing (Lief, chat 45):** no sweep and no Auto-plan testing on each change; "more iteration and less time burning". A commit runs
-the 19 named cases only. The sweep was not run on v0.7.49 (one sample of 27 setups passed mid-build). Run it only when he asks.
+the 20 named cases only. The sweep was not run on v0.7.49 or v0.7.50, and its script has not been run since C7 (expect to adjust it). Run it only when he asks.
 **Not until the card functions are final:** any Auto-plan algorithm change. His Auto-plan review is PTO-201 (record only).
 **PTO-202:** the 2028 calendar stays on screen with its pill deselected; not traced, and no pill in the code hides a calendar year.
 

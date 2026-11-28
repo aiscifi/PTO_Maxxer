@@ -67,7 +67,10 @@ function install() {
   // all(F, tag, i, n, want): the break that holds day i has n cards, each reads want, and all carry one name (mirrors).
   T.all = (F, tag, i, n, want) => { const ks = T.mirrors(i); if (ks.length !== n) F.push(`${tag}: the break of ${T.md(i)} has ${ks.length} cards; the case says ${n}`);
     const names = new Set(ks.map(T.head)); if (names.size > 1) F.push(`${tag}: the cards of one break carry different names: ${[...names].join(" / ")}`);
-    for (const g of ks) { const r = T.read(g); if (!r) { F.push(`${tag}: the card ${g} is not listed`); continue; } for (const k in want) if (String(r[k]) !== String(want[k])) F.push(`${tag}: the card ${g} reads ${k} ${r[k]}; the case says ${want[k]}`); } };
+    for (const [x, g] of ks.entries()) { const r = T.read(g); if (!r) { F.push(`${tag}: the card ${g} is not listed`); continue; }
+      for (const k in want) { if ((k === "L" && x > 0) || (k === "R" && x < ks.length - 1)) continue; if (String(r[k]) !== String(want[k])) F.push(`${tag}: the card ${g} reads ${k} ${r[k]}; the case says ${want[k]}`); }
+      if (x > 0 && T.pipsN(g, "L")) F.push(`${tag}: C7, the card ${g} is not the first of its run and offers back chevrons`);
+      if (x < ks.length - 1 && T.pipsN(g, "R")) F.push(`${tag}: C7, the card ${g} is not the last of its run and offers forward chevrons`); } };
   T.rd = i => { const g = T.card(i); return g ? T.read(g) : null; };
   T.cardAt = i => { const g = T.card(i); return g ? [g] : []; };
   T.ev = name => [...BY_ID.values()].find(e => e.n === name) || [...BY_ID.values()].find(e => e.n.startsWith(name));
@@ -119,7 +122,7 @@ function install() {
     for (const [i] of CELLS) if (cls(i).contains("pto") && !PTO.has(i)) bad.push(`I1: ${T.md(i)} is drawn as PTO and is not`);
     for (const i of PTO) { const n = SUGS.filter(G => !G.rest && G.a <= i && G.b >= i); if (!n.length) bad.push(`I2: ${T.md(i)} is in no card`); for (const G of n) if (shown(G) && !SUGSHUT.has(cardYear(G)) && !T.cardEl(G.key)) bad.push(`I2: a card of ${T.md(i)} is not listed`);
       const h = HOLD.get(i); if (h.k !== "c" && n.filter(G => G.own.includes(i)).length !== 1) bad.push(`I2: the Maxxer Day ${T.md(i)} is the own day of ${n.filter(G => G.own.includes(i)).length} cards`); }
-    { const by = new Map(), keys = new Set(); for (const G of SUGS) { if (keys.has(G.key)) bad.push(`I2: two cards with the key ${G.key}`); keys.add(G.key); if (G.rest) continue; const r = T.read(G.key); if (!r) continue; const sig = [T.head(G.key), r.off, r.when, r.pto, r.ratio, r.on, r.L, r.R, T.pipsN(G.key, "L"), T.pipsN(G.key, "R")].join("|"), was = by.get(G.a);
+    { const by = new Map(), keys = new Set(); for (const G of SUGS) { if (keys.has(G.key)) bad.push(`I2: two cards with the key ${G.key}`); keys.add(G.key); if (G.rest) continue; const r = T.read(G.key); if (!r) continue; const sig = [T.head(G.key), r.off, r.when, r.pto, r.ratio, r.on].join("|"), was = by.get(G.a);
         if (was !== undefined && was !== sig) bad.push(`I2: the cards of the break that starts ${T.md(G.a)} are not mirrors: ${was} against ${sig}`); by.set(G.a, sig); } }
     for (const G of SUGS) { const r = T.read(G.key); if (!r) continue;
       if (G.rest) { if (r.on) bad.push(`I4: the card at rest ${G.label} has its centre selected`); for (const k of G.own) if (PTO.has(k)) bad.push(`I4: the card at rest ${G.label} has PTO on ${T.md(k)}`); continue; }
