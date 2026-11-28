@@ -1533,7 +1533,7 @@ function autoPlan() {
   const cands = [], seen = new Set();
   // One break on offer: the PTO days it adds, and the card whose step it is (none for a long weekend). Its first and last day
   // off are those of the whole break it makes, whoever holds the other PTO days in it.
-  const offer = (days, g, key, lo) => {
+  const offer = (days, g, key, glo) => {
     const id = days.join(","); if (!days.length || seen.has(id)) return;
     const add = new Set(days), off = k => add.has(k) || isOff(k); let start = days[0], end = days[days.length - 1];
     while (start - 1 >= MINI && off(start - 1)) start--; while (end + 1 <= MAXI && off(end + 1)) end++;
@@ -1548,7 +1548,7 @@ function autoPlan() {
     let w = total, near = 0;
     for (const x of fixed) { if (x.a <= end && x.b >= start) continue; const d = x.b < start ? start - x.b - 1 : x.a - end - 1; if (d < M.gap) near += M.gapW * (1 - Math.max(0, d) / M.gap); }
     w -= near;
-    cands.push({ a: start, b: end, v: w + (AUTO_USE + (inBand ? AUTO_BAND : 0)) * days.length + (on ? AUTO_ON : 0), y0, c0, y1, c1: days.length - c0, days, g, key, total, lo });
+    cands.push({ a: start, b: end, v: w + (AUTO_USE + (inBand ? AUTO_BAND : 0)) * days.length + (on ? AUTO_ON : 0), y0, c0, y1, c1: days.length - c0, days, g, key, total, lo: glo });   // glo: the card's first day (the chevron side, U4); lo and hi here are the strategy's band
   };
   // U2 (M9): the chevrons of every card that is not at rest, from where the card stands outward. Hand days are Maxxer Days:
   // Auto-plan builds on them. U3: a card at rest is not used.

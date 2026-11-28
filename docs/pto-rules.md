@@ -258,6 +258,12 @@ them: Auto-plan still reads the break as a whole, and a day it takes goes to the
 With a reminder taken as PTO on 01/06, on 08/11 or on 10/20, every strategy places at least one day in the reminder's break,
 and the reminder's day is unchanged.
 
+### P10 (PTO-201). A strategy prefers its own lengths all year
+
+2027 only, War Orphans On Planner, a reminder taken as PTO on 05/12. With 10 days, Weeks takes 01/04, 01/05, 01/07, 01/08 and
+05/10, 05/11, 05/13, 05/14 (two weeks; Lief, chat 43: the optimal set). With 15 days, every break Weeks builds is 6 to 11 days
+off and every break Long weekends builds is 3 to 5 (U7). Found broken on v0.7.57 and v0.7.58, fixed at v0.7.59.
+
 ### P9. The engine and Auto-plan cases
 
 The 22 engine cases and the 17 Auto-plan cases pass unchanged: the ladder itself is not changed. The page asks the ladder for a

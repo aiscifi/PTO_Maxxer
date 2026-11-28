@@ -138,7 +138,9 @@ function install() {
       let a = Math.min(G.at, ...G.p), z = Math.max(G.to, ...G.p); { let k = a - 1; while (plain(k) && !theirs(k)) k--; if (!theirs(k)) a = k + 1; } while (plain(z + 1) && !theirs(z + 1)) z++;
       const ratio = G.p.length ? ((z - a + 1) / G.p.length).toFixed(1).replace(/\.0$/, "") : r.ratio;
       if (r.off !== z - a + 1 || r.pto !== G.p.length || r.ratio !== ratio) bad.push(`I3: card ${G.label} reads ${r.off} days off, ${r.pto} PTO, ${r.ratio}x; the days it holds are ${z - a + 1}, ${G.p.length}, ${ratio}x`); }
-    for (const b of document.querySelectorAll("#sugs .sugrun")) { const rs = [...b.querySelectorAll(".pip[data-n='1'][data-side='L']")].map(p => T.read(p.dataset.g)), r = T.band(SUGS.find(G => G.key === b.querySelector(".pip").dataset.g).at);
+    // A break that crosses the year end is boxed once under each year's heading, each box with the break's figures: its cards are summed across both boxes (chat 48).
+    for (const b of document.querySelectorAll("#sugs .sugrun")) { const G0 = SUGS.find(G => G.key === b.querySelector(".pip").dataset.g), all = SUGS.filter(G => !G.rest && G.a === G0.a); if (all.some(G => !T.cardEl(G.key))) continue;
+      const rs = all.map(G => T.read(G.key)), r = T.band(G0.at);
       const off = rs.reduce((s, x) => s + x.off, 0), pto = rs.reduce((s, x) => s + x.pto, 0); if (off !== r.off || pto !== r.pto) bad.push(`I3: the cards of the band ${r.title} add up to ${off} days off and ${pto} PTO days; the band reads ${r.off} and ${r.pto}`); }
     for (const y of YEARS) { const n = [...PTO, ...PRE].filter(i => yearOf(i) === y).length; if (+$("used" + y).textContent !== n) bad.push(`I5: header Selected ${y} reads ${$("used" + y).textContent}; PTO plus pre-approved is ${n}`); }
     { let n = 0; for (const o of document.querySelectorAll("#blocks .brk .o")) n += +/\d+/.exec(o.textContent)[0]; if (n !== PTO.size) bad.push(`I5: PTO Requests cards hold ${n} PTO days; the plan has ${PTO.size}`); }
