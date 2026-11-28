@@ -277,6 +277,13 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .pht { flex: 1 1 auto; }
 .sughead { font-family: var(--f-body); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--c-legal); margin: 12px 0 0; }
 .sughead + .sug { margin-top: -3px; }   /* the card sits up against its holiday title */
+/* PTO-209 (Lief, chat 47): the cards of one break sit in a tinted band, under the break's title and its figures (patterns row 41) */
+.sugrun { margin: 12px -6px 0; padding: 6px 6px 8px; border-radius: var(--r); background: color-mix(in srgb, var(--streak) 12%, var(--surface)); }
+.sugrun .sughead:first-of-type { margin-top: 8px; }
+.runh { display: flex; flex-direction: column; gap: 1px; }
+.runh b { font-family: var(--f-body); font-size: 13px; font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
+.runh span { font-family: var(--f-body); font-size: 12px; color: var(--muted); }
+.runh span i { font-style: normal; font-weight: 700; color: var(--streak); }
 /* PTO-117: the break card. Three steps, the break, three steps. The card is a group, not a button: the
    centre takes the break and each step is its own control. Dots in v0.4.b, bars in v0.4.c, chevrons since
    v0.4.d (below). Filled = PTO taken; outlined = the break on offer; grey = a step not taken. */
