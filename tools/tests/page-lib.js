@@ -131,10 +131,15 @@ function install() {
     for (const G of SUGS) { const r = T.read(G.key); if (!r) continue;
       if (G.rest) { if (r.on) bad.push(`I4: the card at rest ${G.label} has its centre selected`); for (const k of G.own) if (PTO.has(k)) bad.push(`I4: the card at rest ${G.label} has PTO on ${T.md(k)}`); continue; }
       if (!r.on) bad.push(`I3: the centre of ${G.label} is not selected`);
-      // C6: a direct count of what the card's own days make: days off as drawn, with another card's PTO day read as a workday
-      const mine = new Set(G.p), off = k => { const c = cls(k); return !!c && (c.contains("pto") ? mine.has(k) : c.contains("off") || c.contains("legal") || c.contains("pre")); }; let a = G.at, z = G.to; while (off(a - 1)) a--; while (off(z + 1)) z++;
+      // C6: a direct count of the days the card holds, from the calendar as drawn: its anchor and its PTO days, the plain days off after them up
+      // to the next card, and the plain days off before them when no card stands there
+      const mine = new Set(G.p), c = k => cls(k), plain = k => { const x = c(k); return !!x && !x.contains("pto") && (x.contains("off") || x.contains("legal") || x.contains("pre")); };
+      const others = SUGS.filter(H => !H.rest && H !== G), theirs = k => others.some(H => H.p.includes(k) || (H.key[0] === "k" && k >= H.at && k <= H.to));
+      let a = Math.min(G.at, ...G.p), z = Math.max(G.to, ...G.p); { let k = a - 1; while (plain(k) && !theirs(k)) k--; if (!theirs(k)) a = k + 1; } while (plain(z + 1) && !theirs(z + 1)) z++;
       const ratio = G.p.length ? ((z - a + 1) / G.p.length).toFixed(1).replace(/\.0$/, "") : r.ratio;
-      if (r.off !== z - a + 1 || r.pto !== G.p.length || r.ratio !== ratio) bad.push(`I3: card ${G.label} reads ${r.off} days off, ${r.pto} PTO, ${r.ratio}x; its own days make ${z - a + 1}, ${G.p.length}, ${ratio}x`); }
+      if (r.off !== z - a + 1 || r.pto !== G.p.length || r.ratio !== ratio) bad.push(`I3: card ${G.label} reads ${r.off} days off, ${r.pto} PTO, ${r.ratio}x; the days it holds are ${z - a + 1}, ${G.p.length}, ${ratio}x`); }
+    for (const b of document.querySelectorAll("#sugs .sugrun")) { const rs = [...b.querySelectorAll(".pip[data-n='1'][data-side='L']")].map(p => T.read(p.dataset.g)), r = T.band(SUGS.find(G => G.key === b.querySelector(".pip").dataset.g).at);
+      const off = rs.reduce((s, x) => s + x.off, 0), pto = rs.reduce((s, x) => s + x.pto, 0); if (off !== r.off || pto !== r.pto) bad.push(`I3: the cards of the band ${r.title} add up to ${off} days off and ${pto} PTO days; the band reads ${r.off} and ${r.pto}`); }
     for (const y of YEARS) { const n = [...PTO, ...PRE].filter(i => yearOf(i) === y).length; if (+$("used" + y).textContent !== n) bad.push(`I5: header Selected ${y} reads ${$("used" + y).textContent}; PTO plus pre-approved is ${n}`); }
     { let n = 0; for (const o of document.querySelectorAll("#blocks .brk .o")) n += +/\d+/.exec(o.textContent)[0]; if (n !== PTO.size) bad.push(`I5: PTO Requests cards hold ${n} PTO days; the plan has ${PTO.size}`); }
     for (const p of PERS) { const w = p.ev.map(e => e[0]).filter(i => isWork(i)), b = document.querySelector(`#pers-list .ptoadd[data-id="${p.id}"]`); if (!b || !w.length) continue;
