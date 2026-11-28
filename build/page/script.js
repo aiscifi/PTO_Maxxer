@@ -1326,7 +1326,8 @@ function renderSugs() {
 //   A1  a chevron that is not lit takes every chevron up to it on its side; on a card at rest, the centre's own days too.
 //   A2  the outermost lit chevron steps its side down one.
 //   A3  the centre of a card with PTO days releases that card's own days (G.rel): its Maxxer Days and the chevron days on
-//       either side of it as far as the next anchor. Hand days go to rest (REST). The other cards of the break keep theirs.
+//       either side of it as far as the next anchor. A Hand card then has no days and leaves the pane (v0.7.54); a reminder's
+//       or an event's card stays, at rest. The other cards of the break keep theirs.
 //   A4  the centre of a card at rest takes its own days and nothing else.
 //   A5  the centre of a holiday card with no days of its own to release does nothing.
 // Hovering or focusing a chevron previews it in the centre and on the calendar and spends nothing. Nothing is blocked
@@ -1406,7 +1407,7 @@ function sugCard(G, B) {
   mid.addEventListener("mouseleave", () => cand(null));
   mid.addEventListener("click", () => {
     if (G.rest) { for (const k of G.own) if (isWork(k) && !PTO.has(k)) put(k, claimOf(k) || { k: "h" }); }                 // A4
-    else if (G.rel.length) { for (const k of G.rel) { const h = HOLD.get(k); unput(k); if (h && h.k === "h") REST.add(k); } }   // A3
+    else if (G.rel.length) G.rel.forEach(unput);   // A3. v0.7.54 (Lief, chat 45): a Hand card's centre releases its days and the card goes, as a calendar click on them does; nothing is kept at rest (REST stays empty)
     else return;                                                                                                              // A5
     candDays = new Set(); sugQuiet = null; ptoChanged();
     CELLS.get(G.day)?.scrollIntoView({ block: "center", behavior: "smooth" });
@@ -1470,7 +1471,7 @@ let AUTOUNDO = null, AUTOCANDS = [];
 const holdSig = () => JSON.stringify([holdRows(), restRows()]);
 function holdLoad(rows, rest) { PTO.clear(); HOLD.clear(); REST.clear();
   for (const r of rows) if (isWork(r[0])) put(r[0], { k: r[1], id: r[2] ?? undefined, a: !!r[3] });
-  for (const i of rest) if (isWork(i) && !PTO.has(i)) REST.add(i); }
+  void rest; }   // v0.7.54: Hand days at rest in a plan saved by v0.7.48 to v0.7.53 are dropped
 function autoUndo() { if (AUTOUNDO && AUTOUNDO.sig === holdSig()) holdLoad(AUTOUNDO.rows, AUTOUNDO.rest); autoDrop();
   AUTOUNDO = null; autoSay = "Auto-plan's days were removed."; ptoChanged(); }
 // On Accrued: what each day has in hand and has used before Auto-plan adds anything, and for each day the least
@@ -1628,13 +1629,16 @@ const monthSpan = x => { const a = MNAMES[dateOf(x.a).getMonth()], b = MNAMES[da
 const obsTitle = x => { const a = anchorsOf(x); return `${!a.length ? MNAMES[dateOf(x.a).getMonth()] : a.many ? monthSpan(x) : a.slice(0, 2).join(" + ")} Break`; };
 // D8 (Lief, chat 45, v0.7.51): the name of a run, on its cards and in PTO Requests. Its names are its holidays first (an Employer
 // Holiday or an event at Official), then its Maxxer cards that have a name (a reminder, an On Planner event), each in date order
-// and once. One name: that name. Two: both ("New Year's + Birthday"). Three or more: the month. None (Hand days): the month.
+// and once; a run of Hand days is a name too, its month (v0.7.54). One name: that name. Two: both ("New Year's + Birthday",
+// "New Year's + January"). Three or more: the month.
 // A run that merges or splits is named again.
 function runTitle(x) {
-  const hol = [], oth = [], add = (l, n) => { if (!hol.includes(n) && !oth.includes(n)) l.push(n); };
+  const hol = [], oth = [], add = (l, n) => { if (!hol.includes(n) && !oth.includes(n)) l.push(n); }; let hand = null;
   for (let k = x.a; k <= x.b; k++) { const h = bankAt(k); if (h) add(hol, holShort(BANK_BY_ID[h.of].name));
     for (const e of at(k)) { if (e.pers) { const p = PERS.find(q => q.id === e.pers); if (p) add(oth, p.named ? p.name : "Personal Reminder"); }
-      else if (e.tier <= T_NAMES && visible(e)) add(e.tier === 1 ? hol : oth, e.bank ? holShort(BANK_BY_ID[BANK_BY_ID[e.bank].of].name) : impName(e.n)); } }
+      else if (e.tier <= T_NAMES && visible(e)) add(e.tier === 1 ? hol : oth, e.bank ? holShort(BANK_BY_ID[BANK_BY_ID[e.bank].of].name) : impName(e.n)); }
+    const hd = HOLD.get(k); if (hd && hd.k === "h") { let near = hand !== null; if (near) for (let j = hand + 1; j < k; j++) if (!regOff(j)) { near = false; break; }   // v0.7.54: a run of Hand days is a name too, the month of its first day
+      if (!near) add(oth, MNAMES[dateOf(k).getMonth()]); hand = k; } }
   const names = [...hol, ...oth];
   return (names.length > 2 ? monthSpan(x) : names.length ? names.join(" + ") : MNAMES[dateOf(x.a).getMonth()]) + " Break"; }
 const newTitle = x => ({ name: runTitle(x), pers: false });
@@ -2142,7 +2146,7 @@ function applyScenario(d) {
       for (const r of d.hold) { if (!Array.isArray(r) || !okD(r[0])) continue; const k = r[1], a = !!r[3];
         if (k === "h" || k === "a") put(r[0], { k: "h", a: a || k === "a" }); else if (k === "c") put(r[0], { k: "c", a });
         else if ((k === "e" && okE(r[2])) || (k === "r" && Number.isInteger(r[2]))) put(r[0], { k, id: r[2], a }); }
-      for (const i of arr(d.rest)) if (okD(i) && !PTO.has(i)) REST.add(i);
+      // v0.7.54: d.rest (Hand days at rest, v0.7.48 to v0.7.53) is no longer read
     } else {
       for (const i of arr(d.pto)) if (okD(i)) put(i, { k: "h" });
       for (const r of arr(cal.mp)) if (Array.isArray(r) && okD(r[0]) && okE(r[1]) && PTO.has(r[0])) HOLD.set(r[0], { k: "e", id: r[1] });

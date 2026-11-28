@@ -294,6 +294,10 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .sugc .cost { font-size: 12px; color: var(--muted); }
 .sug.on .when { font-weight: 700; }
 .sug.on .sugc .cost, .sug.on .sugc .ratio, .sug.on .sugc:hover .cost, .sug.on .sugc:hover .ratio { color: var(--pto-ink); }
+/* PTO-145 (v0.7.54): the LastPass browser extension adds a root to the page (body > div[data-lastpass-root]); its layer has been
+   found lying over the right pane and taking the clicks (Lief's Ctrl+Alt+D report, 11/27/2026). The page has no sign-in fields,
+   so that layer takes no clicks here. pointer-events is inherited, so it reaches inside the extension's shadow tree too. */
+div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !important; }
 .pips { display: flex; align-items: stretch; }
 /* v0.4.d (Lief, chat 18): the bars were thin and still asked for precision, so a step is now a CHEVRON
    that fills its column and interlocks with its neighbours, pointing the way the break grows.
