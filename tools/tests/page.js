@@ -39,10 +39,10 @@ const CASES = {
     return F; },
   "P2 (PTO-195) a day clicked on the calendar, Wed 01/06 (Lief's sequence 1)": () => {
     T.reset(); T.click(w); eq("1 PTO", T.pto(), "01/06"); eq("1 Selected", T.selected(), 1); eq("1 PTO Requests", T.requests(), "1"); is("1", w, ONE); is("1", ny, NY0); eq("1 forward chevrons of the New Year's card", T.pipsN(T.card(ny), "R"), 1); inv("1");
-    let ids = T.ids(); nyR1(); eq("2 PTO", T.pto(), "01/04 01/05 01/06"); all("2", ny, 2, SIX); kept("2", ids); inv("2");
+    let ids = T.ids(); nyR1(); eq("2 PTO", T.pto(), "01/04 01/05 01/06"); all("2", ny, 2, SIX); eq("2 titles", T.mirrors(ny).map(T.head).join(" / "), "New Year's + January Break / New Year's + January Break"); kept("2", ids); inv("2");
     ids = T.ids(); nyR1(); eq("3 PTO", T.pto(), "01/04 01/05 01/06 01/07 01/08"); all("3", ny, 2, TEN); kept("3", ids); inv("3");
-    ids = T.ids(); T.centre(T.card(w)); eq("4 PTO", T.pto(), ""); is("4", ny, NY0); is("4", w, ATREST); kept("4", ids); inv("4");
-    T.centre(T.card(w)); eq("5 PTO", T.pto(), "01/06"); is("5", w, ONE); inv("5");
+    T.centre(T.card(w)); eq("4 PTO", T.pto(), ""); is("4", ny, NY0); is("4", w, null); eq("4 PTO Requests", T.requests(), ""); inv("4");
+    T.click(w); eq("5 PTO", T.pto(), "01/06"); is("5", w, ONE); inv("5");
     nyR1(); nyR1(); eq("6 PTO", T.pto(), "01/04 01/05 01/06 01/07 01/08"); all("6", ny, 2, TEN); inv("6");
     T.click(w); eq("7 PTO", T.pto(), "01/04 01/05 01/07 01/08"); is("7", w, null); eq("7 cards at rest for 01/06", SUGS.filter(G => G.rest && G.own.includes(w)).length, 0); is("7", ny, NY5); is("7", d("01/07/2027"), FOUR); inv("7");
     return F; },
@@ -93,17 +93,21 @@ const CASES = {
     T.click(w); eq("click, PTO", T.pto(), "01/04 01/05 01/07 01/08"); is("click", ny, NY5); is("click", d("01/07/2027"), FOUR); is("click", w, null); inv("click");
     T.pip(T.card(ny), "R", 1); eq("outermost lit chevron, PTO", T.pto(), "01/07 01/08"); is("outermost lit chevron", ny, NY0); inv("outermost lit chevron");
     return F; },
-  "N2 (D9) a Hand card at rest: kept across a save and reload, removed by the calendar": () => {
-    T.reset(); T.click(w); T.centre(T.card(w)); eq("centre, PTO", T.pto(), ""); is("centre", w, ATREST); inv("centre");
-    T.load(T.save()); is("reload", w, ATREST); inv("reload");
+  "N2 (A3) a Hand card's centre releases its days and the card goes": () => {
+    T.reset(); T.click(w); T.centre(T.card(w)); eq("centre, PTO", T.pto(), ""); is("centre", w, null); eq("centre, nothing at rest", REST.size, 0); inv("centre");
+    T.load(T.save()); is("reload", w, null); inv("reload");
     T.click(w); eq("calendar, PTO", T.pto(), "01/06"); is("calendar", w, ONE); inv("calendar");
-    T.click(w); eq("calendar again, PTO", T.pto(), ""); is("calendar again", w, null); inv("calendar again");
     return F; },
-  "N3 (D9) Reset clears Hand cards at rest": () => {
+  "N3 (K7) Reset clears every PTO day and its card": () => {
     T.reset(); T.click(w); T.centre(T.card(w)); T.click(d("02/03/2027")); T.clear(); eq("PTO", T.pto(), ""); is("", w, null); is("", d("02/03/2027"), null); inv("");
     return F; },
-  "N4 (C4) a card at rest is not a stop": () => {
-    T.reset(); T.click(w); T.centre(T.card(w)); const ids = T.ids(); nyR1(); eq("PTO", T.pto(), "01/04 01/05 01/06 01/07 01/08"); all("", ny, 2, { off: 10, pto: 5, ratio: "2", on: true }); eq("01/06 is a Hand day again (D5)", T.holder(w), "h"); kept("", ids); inv("");
+  "N4 (D8) Hand days and the title of a run (Lief's sequence of 11/28/2026)": () => {
+    const D = x => d(x + "/2027"); T.reset(); T.click(D("01/05")); eq("01/05", T.head(T.card(D("01/05"))), "January Break"); T.click(D("01/07")); eq("01/07, cards", T.cards().filter(g => g[0] === "h").length, 2);
+    T.click(D("01/06")); eq("01/06, one card", T.cards().filter(g => g[0] === "h").length, 1); eq("01/06, PTO Requests", T.requests(), "3");
+    T.click(D("01/04")); all("01/04", ny, 2, { off: 7, when: "Jan 1 - Jan 7", pto: 4, on: true }); eq("01/04, titles", T.mirrors(ny).map(T.head).join(" / "), "New Year's + January Break / New Year's + January Break"); inv("01/04");
+    const h = T.card(D("01/05")); T.pip(h, "R", 2); all("to MLK", ny, 3, { off: 18, when: "Jan 1 - Jan 18", pto: 10, on: true }); eq("to MLK, titles (three names give the month)", [...new Set(T.mirrors(ny).map(T.head))].join(" / "), "January Break"); inv("to MLK");
+    const S = T.save(); T.centre(T.card(mlk)); eq("MLK's centre, PTO", T.pto(), "01/04 01/05 01/06 01/07"); eq("MLK's centre, MLK title", T.head(T.card(mlk)), "MLK Break"); inv("MLK's centre");
+    T.load(S); T.centre(T.card(D("01/05"))); eq("the Hand card's centre, PTO", T.pto(), ""); eq("the Hand card's centre, PTO Requests", T.requests(), ""); eq("the Hand card is gone", T.cards().filter(g => g[0] === "h" || g[0] === "r").length, 0); is("then New Year's", ny, NY0); eq("then MLK", T.head(T.card(mlk)), "MLK Break"); inv("the Hand card's centre");
     return F; },
   "N5 (E3, E5) Holiday, and its tick box in Employer Holidays": () => {
     T.reset(); promote(); T.stepAt(W.id, w); eq("Holiday, Day details", T.word(W.id, w), "Official"); eq("Holiday, a day off", dayOff(w), true); eq("Holiday, PTO", T.pto(), ""); eq("Holiday, PTO Requests", T.requests(), "");
@@ -196,9 +200,9 @@ function runSpec(spec) {
       ck([...after].filter(i => !before.has(i)).every(i => !REST.has(i)), `${tag}: a day it bought is still at rest`);
       const G = SUGS.find(G => G.key === A()), inBreak = [...after].filter(i => i >= G.a && i <= G.b), hands = inBreak.filter(i => HOLD.get(i).k === "h");
       const S1 = T.save(), mir = T.mirrors(h0);
-      for (const g of mir) { T.load(S1); const G1 = SUGS.find(G => G.key === g), rel = G1.rel.slice(), ids1 = T.ids(), t2 = `${tag}, centre of ${g}`; T.centre(g); inv(t2); T.kept(F, t2, ids1);
+      for (const g of mir) { T.load(S1); const G1 = SUGS.find(G => G.key === g), rel = G1.rel.slice(), ids1 = T.ids().filter(k => k !== g.replace(/^h:/, "H:")), t2 = `${tag}, centre of ${g}`; T.centre(g); inv(t2); T.kept(F, t2, ids1);   // A6: a Hand card leaves by its own centre
         ck(rel.every(i => !PTO.has(i)) && [...after].filter(i => !rel.includes(i)).every(i => PTO.has(i)), `${t2}: A3, it must release its own days and no other`);
-        ck(rel.filter(i => hands.includes(i)).every(i => REST.has(i)), `${t2}: A3, a Hand day did not go to rest`); }
+        ck(REST.size === 0, `${t2}: A3, a Hand day was kept at rest`); }
       T.load(S1); for (const g of mir) T.centre(g); inv(tag + ", every centre"); ck(inBreak.every(i => !PTO.has(i)), `${tag}, every centre: PTO days of the break are left`); ck(!!A() && !!T.cardEl(A()), `${tag}, every centre: A6, the holiday's card is gone`);
       for (const G2 of SUGS.filter(G => G.rest && G.own.some(i => inBreak.includes(i)))) { const b4 = ptoSet(); T.centre(G2.key); const now = ptoSet(); inv(tag + ", a part's centre");
         ck(G2.own.every(i => now.has(i)) && [...now].every(i => b4.has(i) || G2.own.includes(i)), `${tag}, a part's centre: A4, it must take its own days and nothing else`); }
