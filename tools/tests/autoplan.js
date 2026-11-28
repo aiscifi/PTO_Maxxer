@@ -37,5 +37,9 @@ same("cross-year pick refused when the second year is short", autoSolve(X, { 1: 
 same("second year budget counts what the cross-year pick used", autoSolve(X, { 1: 7, 2: 5 }, NO), "100-108 360-369");
 same("ok() refuses a pick, and 18 days off for 10 then beats 17 for 6", autoSolve(SET, { 1: 10 }, { gap: 60, gapW: 0, ok: (k, before) => k.a !== 10 }), "200-217");
 same("ok() sees the days already used", autoSolve(SET, { 1: 10 }, { gap: 60, gapW: 0, ok: (k, before) => before + k.c0 <= 5 }), "10-18 100-103");
+// time balance (v0.7.61): two picks that pass o.wk and stand closer than the gap lose score, whatever is picked between them
+{ const wk = k => k.v >= 9, B = [c(100, 108, 4), c(120, 123, 1), c(140, 148, 4), c(300, 308, 4)];
+  same("without time balance the tie goes to the earlier weeks", autoSolve(B, { 1: 9 }, NO), "100-108 120-123 140-148");
+  same("time balance moves the second week away, across a long weekend", autoSolve(B, { 1: 9 }, { gap: 60, gapW: 0, wk, wkW: 3 }), "100-108 120-123 300-308"); }
 if (fails.length) { console.error(`autoplan test: ${fails.length} FAILED`); fails.forEach(f => console.error("  " + f)); process.exit(1); }
-console.log("autoplan test: 17 settled cases pass");
+console.log("autoplan test: 19 settled cases pass");

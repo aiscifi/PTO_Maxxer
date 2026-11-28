@@ -26,9 +26,10 @@ auto_holiday_order	xmas,thx;vet,mem;ind,ny;pres,mlk;jun,ipd
 auto_long_pto	2
 auto_bal_week_pto	4
 # PTO-021: strategy bands by days off in the break (first and last length; 0 is no limit). auto_band_long is not read since v0.7.60 (auto_long_pto).
+# auto_band_ext ends at 23 since v0.7.61 (Lief, chat 48: Extended is capped at three full weeks, a Saturday to the Sunday three weeks on).
 auto_band_long	3,5
 auto_band_week	6,11
-auto_band_ext	12,0
+auto_band_ext	12,23
 # PTO-155 (chat 34): the event structure. home_country: its tag on an event makes the event national; national_tops: sections whose events are
 # read as national. place_lists: lists that show an event's states beside its name. tier_from_N: the source category whose events are read as tier N; tier_list_N: the list every event of tier N is also in
 # (PTO-172, Lief, chat 36: tiers are 1 to 5, named by tier_name_N; 1 is the federal and employer holidays, 5 the default). tier_unlisted: top categories whose events are not put in their tier's list; one that belongs there has a curation list row (the Super Bowl). count_buckets: the upper bounds of the count ranges shown in Show on calendar.
