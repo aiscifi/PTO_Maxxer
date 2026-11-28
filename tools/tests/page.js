@@ -80,8 +80,8 @@ const CASES = {
     is("2", mlk, { off: 3, when: "Jan 16 - Jan 18", pto: 0, on: true }); eq("2 MLK: back chevrons", T.pipsN(T.card(mlk), "L"), 0); band("2", ny, { title: "January Break", off: 18, when: "Jan 1 - Jan 18", pto: 10, ratio: "1.8", n: 3 }); eq("2 MLK is in that band", T.band(mlk).n, 3); kept("2", ids); inv("2");
     return F; },
   "P7 (PTO-199) Auto-plan from P5: every strategy has 01/07 and 01/08 on offer and leaves the user's days": () => {
-    for (const k of ["bal", "long", "week", "ext"]) { T.reset(); promote(); T.pip(T.card(ny), "R", 1); const g = T.card(ny); T.auto(k);
-      if (!AUTOCANDS.some(c => c.g === g && c.days.map(T.md).join(",") === "01/07/2027,01/08/2027")) F.push(`${k}: 01/07 and 01/08 are not on offer as the break's first forward chevron`);
+    for (const k of ["bal", "long", "week", "ext"]) { T.reset(); promote(); T.pip(T.card(ny), "R", 1); const g = T.card(w); T.auto(k);
+      if (!AUTOCANDS.some(c => c.g === g && c.days.map(T.md).join(",") === "01/07/2027,01/08/2027")) F.push(`${k}: 01/07 and 01/08 are not on offer as the first forward chevron of the event's card`);
       eq(k + ": the user's days", [d("01/04/2027"), d("01/05/2027"), w].map(T.holder), ["c", "c", "e:" + W.id]);
       for (const c of AUTOCANDS) if (new Set(c.days).size !== c.days.length) { F.push(`${k}: an offer lists a day twice (${c.days.map(T.md)})`); break; }
       inv(k); for (const b of T.stranded()) F.push(k + ": " + b); }
@@ -96,14 +96,21 @@ const CASES = {
     const built = () => segments().filter(x => x.p.some(autoTag)).map(x => x.p.filter(autoTag).length);
     const run = (k, n, want) => { set(n); T.auto(k); eq(`${k}, ${n} days`, T.pto(), want); inv(`${k} ${n}`); for (const b of T.stranded()) F.push(`${k} ${n}: ${b}`); };
     run("long", 10, "01/06 01/15 02/12 05/12 05/28 07/02 11/12 11/26 12/23 12/30");
-    run("week", 10, "01/04 01/05 01/06 05/12 05/28 11/26 12/27 12/28 12/29 12/30");
+    run("week", 10, "01/06 05/12 06/01 06/02 06/03 06/04 12/27 12/28 12/29 12/30");
     run("bal", 10, "01/06 05/12 05/28 07/02 11/12 11/26 12/27 12/28 12/29 12/30");
     run("ext", 10, "01/06 05/12 12/20 12/21 12/22 12/23 12/27 12/28 12/29 12/30");
     run("ext", 15, "01/06 05/12 11/08 11/09 11/10 11/12 11/15 11/16 11/17 11/18 11/19 11/22 11/23 11/24 11/26");
-    run("week", 15, "01/04 01/05 01/06 05/12 06/01 06/02 06/03 06/04 07/02 11/12 11/26 12/27 12/28 12/29 12/30");
+    run("week", 15, "01/04 01/05 01/06 01/07 01/08 05/12 06/01 06/02 06/03 06/04 11/26 12/27 12/28 12/29 12/30");
     run("bal", 15, "01/06 01/15 02/12 05/12 06/01 06/02 06/03 06/04 07/02 11/12 11/26 12/27 12/28 12/29 12/30");
     run("long", 15, "01/06 01/15 02/12 04/09 05/12 05/28 06/17 07/02 08/06 09/03 10/08 11/12 11/26 12/23 12/30");
     for (const n of built()) if (n > 2) F.push(`Long weekends, 15 days: a break made with ${n} PTO days, more than two`);
+    // Tuesday a day off (Lief, chat 48): the Friday after a Thursday holiday is on offer alone, as its card shows it (U11); a week is 7 days or more
+    const tue = (k, n) => { T.reset(); YF.sug = new Set([2027]); paintYearPills(); T.weekOff(["Sat", "Sun", "Tue"]); S.bal[2027].grant = n; ptoChanged(); const lone = new Set(); for (let i = MINI + 1; i < MAXI; i++) if (isWork(i) && !isWork(i - 1) && !isWork(i + 1)) lone.add(i);   // alone before the run: the Wednesday between a Tuesday off and a Thursday holiday
+      T.auto(k); inv(`Tuesday off, ${k} ${n}`); for (const b of T.stranded(lone)) F.push(`Tuesday off, ${k} ${n}: ${b}`); };
+    tue("long", 15); for (const day of ["11/12/2027", "11/26/2027"]) { if (!AUTOCANDS.some(c => c.days.length === 1 && c.days[0] === d(day))) F.push(`Tuesday off: ${day} is not on offer by itself`); if (!autoTag(d(day))) F.push(`Tuesday off, Long weekends, 15 days: ${day} is not taken`); }
+    tue("week", 15); eq("Tuesday off, Weeks, 15 days: the days off of each break", segments().map(x => x.b - x.a + 1).join(" "), "9 9 9 9 10");
+    tue("bal", 15); eq("Tuesday off, Balanced, 15 days: its weeks", segments().filter(x => x.p.length > 2).map(x => T.md(x.a).slice(0, 5) + "-" + T.md(x.b).slice(0, 5)).join(" "), "01/01-01/10 11/20-11/30");
+    tue("ext", 15); eq("Tuesday off, Extended, 15 days: three weeks, one week, two long weekends", segments().map(x => `${x.b - x.a + 1}/${x.p.length}`).sort().join(" "), "10/3 23/10 5/1 5/1");
     return F; },
   "N1 (M7) a chevron day clicked off": () => {
     T.reset(); T.pip(T.card(ny), "R", 1); eq("chevron, PTO", T.pto(), "01/04 01/05 01/06 01/07 01/08"); is("chevron", ny, TEN); inv("chevron");

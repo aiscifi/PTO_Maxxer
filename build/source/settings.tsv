@@ -28,7 +28,10 @@ auto_bal_week_pto	4
 # PTO-021: strategy bands by days off in the break (first and last length; 0 is no limit). auto_band_long is not read since v0.7.60 (auto_long_pto).
 # auto_band_ext ends at 23 since v0.7.61 (Lief, chat 48: Extended is capped at three full weeks, a Saturday to the Sunday three weeks on).
 auto_band_long	3,5
-auto_band_week	6,11
+# v0.7.62 (Lief, chat 48): a week is 7 days off or more, so it holds every weekday on any schedule (it was 6). auto_ext_weeks: Extended buys breaks of this many
+# whole Monday-to-Friday weeks first, then one fewer, down to one.
+auto_ext_weeks	3
+auto_band_week	7,11
 auto_band_ext	12,23
 # PTO-155 (chat 34): the event structure. home_country: its tag on an event makes the event national; national_tops: sections whose events are
 # read as national. place_lists: lists that show an event's states beside its name. tier_from_N: the source category whose events are read as tier N; tier_list_N: the list every event of tier N is also in
