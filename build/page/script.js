@@ -1221,7 +1221,8 @@ function stopLad(lad, c, anc, held) {
   const sL = stop(c.lo, -1), sR = stop(c.hi, 1), keep = k => (sL === null || k > sL) && (sR === null || k < sR);
   const side = (rungs, s, from, st) => { const need = [], o = []; if (s !== null) for (let k = from + st; k !== s; k += st) if (isWork(k)) need.push(k);
     if (s !== null && !need.length) return o;
-    for (const r of rungs) { const d = r.days.filter(keep); if (!d.length || (o.length && d.length === o[o.length - 1].days.length)) continue;
+    for (const r of rungs) { const d = r.days.filter(k => keep(k) && (st < 0 ? k < c.lo : k > c.hi));   // v0.7.55 (Lief, chat 45): a chevron takes days on its own side only, a single workday beside the centre included
+      if (!d.length || (o.length && d.length === o[o.length - 1].days.length)) continue;
       o.push({ edge: r.edge, days: d }); if (s !== null && need.every(k => d.includes(k))) break; }
     return o; };
   return { core: lad.core, L: side(lad.L, sL, c.lo, -1), R: side(lad.R, sR, c.hi, 1), rest: null, keep: null, ev: false, stop: [sL, sR] };
