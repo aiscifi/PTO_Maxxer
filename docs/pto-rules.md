@@ -1,16 +1,14 @@
 # PTO rules: event states, Maxxer Days and cards (PTO-172, PTO-195)
 
-The single source for how PTO days, PTO Maxxer cards, events, reminders and Auto-plan act on one another.
-**This file is the Maxxer Day model: every anchor has a card, and the cards of one break are mirrors.** Lief decided the model in
-chat 43 (11/27/2026) after P1 failed on v0.7.47, settled its open points in chat 44, and after testing v0.7.48 in chat 45 changed two
-things (v0.7.49): chevrons end at the first stop (C4), and no card is hidden when breaks join (D3, D7). The decisions are
-`decisions/PTO-195.md`, entries of 11/27/2026 (M1 to M9, the chat 44 answers, and chat 45). It replaces the holder-per-card rules this file held until v0.7.47 (H1 to H6, C1 to C9, D1 to D6, S1 to S10).
+The single source for how PTO days, PTO Maxxer cards, events, reminders and Auto-plan act on one another, as the live page behaves.
+**It is the Maxxer Day model: every anchor has a card, and the cards of one break are mirrors.** This file holds the current rules
+only. Who decided each rule, when, and what it replaced is in `decisions/PTO-195.md`.
 
 The page is tested against this file by `tools/tests/page.js`. The test takes its expected results from the cases in section 8 as
 written here, never from what the page does. Where the page and this file disagree, this file wins or is corrected in the same commit.
 
-Section 0 holds the event states. Sections 1 to 7 are the rules. Section 8 is the cases, click by click. Section 9 lists what
-changed from v0.7.47 and the readings Claude took where the decisions were silent.
+Section 0 holds the event states. Sections 1 to 7 are the rules. Section 8 is the cases, click by click. Section 9 lists the
+readings Claude took where the decisions were silent.
 
 ## 0. Event states (built and approved, chats 37 to 41)
 
@@ -283,55 +281,27 @@ From the defaults, each of the four strategies places the same days as v0.7.47 (
 03/08/2027, and a second thing on each of the five workdays either side of it (nothing; a Hand day; an On Planner event; a
 reminder taken; a reminder at rest; a Pre-approved day): every chevron, the centre off and each part's centre on, the outermost
 lit chevron again (after each chevron: the centre of every card of the break in turn, each releasing its own days and no other, and no card leaving the pane), a calendar click on every PTO day and the click back, Reset, a PTO Requests card removed, each Auto-plan
-strategy twice and Undo, save and reload. That is 1,020 setups. I1 to I9 are checked after every action. A commit runs the cases and a sample of the
-sweep; `tools/tests/run --full` runs all of it before a publish.
+strategy twice and Undo, save and reload. That is 1,020 setups. I1 to I9 are checked after every action. A commit runs the cases only; the
+sweep is run by hand, only when Lief asks (chats 45 and 46).
 
-## 9. What changed from v0.7.47, and the readings taken
+## 9. Readings Claude took where the decisions were silent
 
-**Reversed by Lief (chats 43 and 44):** the centre at rest no longer shows or takes the first paid step (PTO-078, v0.4.f); "no
-card for a 1:1 day that connects nothing"; the PTO-193 rule as a matter of which card shows the far side; Auto-plan planning
-around Hand days (D5, A3 of v0.7.47); a reminder on a workday with no PTO having no card.
-
-**Removed:** holders per card, adoption (H5), the remembered break (BACK), the given-back record (GIVEN), the holder a promotion
-remembered (H3, H4): PTO placed by hand before a promotion is released with the event's day when the event steps down.
-
-**Changed at v0.7.49 (Lief, chat 45, on his test of v0.7.48):** chevrons end at the first stop and none is offered past it (C4;
-the clause "the next chevron continues on the far side" was Claude's and is gone); every anchor keeps its card and the cards of a
-break are mirrors (D3, D7, A6; this reverses M3's hidden cards and "one card per break"); a centre releases only its own card's
-days (A3). Auto-plan is not changed and builds on the whole ladder of each break exactly as in v0.7.48 ("auto-plan should never be
-impacted by a chevron placement"); from the defaults and from three Maxxer Days each strategy places the same days as v0.7.48.
-
-**Changed at v0.7.50 (Lief, chat 45, on his test of v0.7.49):** a run has one name, its first holiday or else its first Maxxer
-card, on its cards and in PTO Requests, renamed as runs merge and split (D8); only the outside chevrons of a run are active (C7).
-In the cases of section 8 "the New Year's card's first forward chevron" on a joined run is the forward chevron of the run's last
-card, and (v0.7.51, his correction of R15) a run is titled by one name, two names joined, or the month for three or more: P3's joined run reads New Year's + Birthday Break and P6's three cards read January Break. His "phantom second Birthday card" was the MLK card under the
-old title rule.
-
-**Changed at v0.7.54 (Lief, chat 45, 11/28/2026):** a run of Hand days is a name in a title, its month (D8); a Hand card's centre
-releases its days and the card leaves the pane, so there is no Hand card at rest (D4, D9, A3, A6).
-
-**Changed at v0.7.55 (Lief, chat 45, 11/28/2026):** a chevron takes days on its own side only (C3; R9 reversed).
-
-**Readings Claude took where the decisions were silent. Each is one line to reverse:**
+Each is one line to reverse. R4, R5 and R14 went with the Hand card at rest (v0.7.54). What each version changed, and what Lief
+reversed, is in `decisions/PTO-195.md`.
 
 | # | Reading |
 |---|---|
 | R1 | A joined card split by a calendar click: joining days still touching a part are that part's chevron, shorter (K5). They are not turned into Hand days. |
 | R2 | A reminder removed, cleared or moved releases only its own day (E8). Until v0.7.47 it took its card's days with it (chat 10); a card is now a whole break, which may hold other anchors. |
 | R3 | K4 for an event with PTO days in two years: the event stays On Planner until its last PTO day is clicked away, so the clicked day's card stays at rest. |
-| R4 | (Gone at v0.7.54: there is no Hand card at rest.) |
-| R5 | (Gone at v0.7.54.) |
 | R6 | A US holiday at On Planner with no PTO reads On Calendar, as an event does (E7). |
 | R7 | The Auto-plan preference of v0.7.47 for a break on an Event or Reminder day now covers a break holding any Maxxer Day (U2). |
 | R8 | Clicking the outermost lit chevron steps it down even when it is shorter than its full step (A2). |
 | R9 | The ladder keeps three chevrons a side. Where a single workday sits beside the centre it is now the first chevron of its side (C3), so that side reaches one run less than in v0.7.47. (Reversed by Lief at v0.7.55: a chevron on the other side no longer takes that workday.) |
-
 | R10 | "The first stop is the next Maxxer day (holiday or other) or non-working day" (Lief, chat 45): a chevron ends at the next non-working day or Maxxer Day, as the ladder already did; a side's ladder ends at the first holiday or Maxxer Day. A plain weekend ends one chevron and is not the end of the side, so New Year's still reaches MLK Day in two chevrons. |
 | R11 | "A center click on either mirror releases only the break of the card that is center clicked" (Lief, chat 45): a card's own days are its Maxxer Days and the chevron days on its two sides up to the next anchor (A3). Joining days lie on a side of both cards, so either centre releases them. |
 | R12 | A regular day off that holds an anchor (a reminder or an On Planner event on a weekend) has a card, so it is a stop (M2: "any block that has its own card"). |
 | R13 | A chevron ends at a stop even where that leaves a single workday on the far side of the stop (I7's exception); until v0.7.48 the chevron took that day. A step down never takes a day (A2). |
-| R14 | (Gone at v0.7.54.) |
-
 | R15 | In a title the holidays come first, then the named Maxxer cards and the runs of Hand days (each the month of its first day), in date order ("Christmas + Christmas Eve", "New Year's + January"). Days bought by a chevron add no name. A reminder at rest beside a holiday's days off reads both names with its date (Lief agreed, chat 45). |
 
 ## 10. Not covered here
