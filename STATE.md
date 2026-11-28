@@ -2,24 +2,24 @@
 
 The one state file, rewritten by Claude at the close of each session (skill `pto-close`). Procedure: `CLAUDE.md`. What each file
 is: `README.md`. Standing rules and style: `docs/working-agreement.md`. Rows and statuses: `python3 tools/pto orient`.
-Last updated: 11/28/2026 (chat 47, after the publish of v0.7.57: cards never merge, PTO-209).
+Last updated: 11/28/2026 (chat 47, after the publish of v0.7.58: cards never merge, PTO-209).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.7.57**, version id `1795900184-a6fe`. The next publish label is **v0.7.58**.
+- Live version: **v0.7.58**, version id `1795902082-825b`. The next publish label is **v0.7.59**.
 - The page shows its label under its title. Every publish is in `publishes.tsv`. `v0.4.a` is the fallback page.
 
 ## Chat 47
 
-- **v0.7.57 (PTO-209, his to judge, not yet tested by him):** Lief's model, replacing the mirrors. Cards never merge: every
+- **v0.7.57, then v0.7.58 (PTO-209, his to judge; he tested v0.7.57: "Very close"):** Lief's model, replacing the mirrors. Cards never merge: every
   anchor keeps its card, a card holds only its own days, a chevron stops beside another card, and the cards of one break sit
-  in a tinted band (his choice, look C) that carries the break's title and figures. A centre releases a card's chevron days
-  (and a reminder's or event's own day); a day picked on the calendar is released on the calendar only; no card leaves the
-  pane by a click in it. Rules: `docs/pto-rules.md` sections 2 to 4 and 8.
+  in a tinted band (his choice, look C) that carries the break's title and figures. v0.7.58, on his two findings: a centre
+  releases every PTO day of its card, a calendar card's included, and that card then leaves the pane; a card counts only
+  the days it holds, so the cards of a band add up to the band. Rules: `docs/pto-rules.md` sections 2 to 4 and 8.
 - **Claude's readings, none answered by him** (R16 to R23, section 9): two Hand cards joined by chevron days stay two cards;
-  a card's count includes a holiday's days it touches; a card at rest is still not a stop (making it one is simpler); a
+  plain days off between two cards are counted by the earlier one; a card at rest is still not a stop (making it one is simpler); a
   chevron day keeps the side it was bought from; Reset and a request's x still clear calendar days.
 - **PTO-205 accepted** on his word ("I will accept that the functionality has not materially changed"). The build label moves
   to a menu item when the page is a live website.
@@ -37,7 +37,7 @@ Last updated: 11/28/2026 (chat 47, after the publish of v0.7.57: cards never mer
 
 ## Next chat opens here
 
-**a. The card functions.** v0.7.57 is the new model and waits on his test. Rounds stay short: he reports a
+**a. The card functions.** v0.7.58 is the new model and waits on his test. Rounds stay short: he reports a
 click sequence; Claude reproduces it with real mouse clicks, checks it against `docs/pto-rules.md` section 8, states the rule
 and what would change, and builds on his word. The readings of Claude's likeliest to come back are R16 to R23 (section 9).
 PTO-202 (the 2028 calendar stays on screen, pill deselected) is not traced; PTO-204 (0.8, "do not build") would replace it.
