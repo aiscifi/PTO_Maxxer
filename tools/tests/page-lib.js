@@ -52,11 +52,18 @@ function install() {
     const lit = side => [...c.querySelectorAll(".pip.lit")].filter(p => p.dataset.side === side).length;
     return { key: g, on: c.querySelector(".sugc").getAttribute("aria-pressed") === "true", rest: !!(G && G.rest), off: num(q(".ratio")), when: q(".when").replace("–", "-"), pto: num(q(".cost")), ratio: (/[\d.]+(?=×)/.exec(q(".cost")) || [""])[0], L: lit("L"), R: lit("R"), auto: q(".tag.auto") === "Auto" }; };
   T.cards = () => SUGS.map(G => G.key).filter(g => T.cardEl(g));
-  // The card of day i: the active card whose break holds it, else the card at rest whose own day it is.
-  // The card of day i: the active card whose own anchor holds it (a block of days off, or its Maxxer Days); else the first card of the
-  // break that holds it; else the card at rest whose own day it is. T.mirrors(i): every active card of the break that holds day i.
-  T.card = i => { const G = SUGS.find(G => !G.rest && (G.key[0] === "k" ? G.at <= i && G.to >= i : G.own.includes(i))) || SUGS.find(G => !G.rest && G.a <= i && G.b >= i) || SUGS.find(G => G.rest && G.own.includes(i)); return G ? G.key : null; };
+  // PTO-209. The card of day i: the active card that holds it as a PTO day; else the active card whose anchor (a block of days
+  // off, or a run of Hand days) spans it; else the card at rest whose own day it is. T.mirrors(i): every active card of the
+  // break that holds day i (the name is from v0.7.49; the cards are no longer mirrors).
+  T.card = i => { const G = SUGS.find(G => !G.rest && G.p.includes(i)) || SUGS.find(G => !G.rest && G.at <= i && G.to >= i) || SUGS.find(G => G.rest && G.own.includes(i)); return G ? G.key : null; };
   T.mirrors = i => SUGS.filter(G => !G.rest && G.a <= i && G.b >= i).map(G => G.key);
+  // The band round the card of day i (D10): its title, figures and how many cards it holds; null when the card is in none.
+  T.band = i => { const c = T.cardEl(T.card(i)), b = c ? c.closest(".sugrun") : null; if (!b) return null; const t = b.querySelector(".runh b").textContent, f = b.querySelector(".runh span").textContent.replace(/–/g, "-").split(" · "), num = x => +(/[\d.]+/.exec(x) || [NaN])[0];
+    return { title: t, off: num(f[0]), when: f[1], pto: num(f[2]), ratio: f[3] ? f[3].replace("×", "") : "", n: b.querySelectorAll(".sug").length }; };
+  T.isBand = (F, tag, i, want) => { const r = T.band(i);
+    if (want === null) { if (r) F.push(`${tag}: the card of ${T.md(i)} is in a band and should be in none (${JSON.stringify(r)})`); return; }
+    if (!r) { F.push(`${tag}: no band round the card of ${T.md(i)}`); return; }
+    for (const k in want) if (String(r[k]) !== String(want[k])) F.push(`${tag}: the band of ${T.md(i)} reads ${k} ${r[k]}; the case says ${want[k]}`); };
   T.head = g => { const c = T.cardEl(g); return c && c.previousElementSibling ? c.previousElementSibling.textContent : null; };
   // How many chevrons a card offers on a side (C4), and what chevron n says it would make.
   T.pipsN = (g, side) => [1, 2, 3].filter(n => T.pipEl(g, side, n)).length;
@@ -64,13 +71,6 @@ function install() {
   // A6: the cards in the pane, named so that a card at rest and the same card active are one name.
   T.ids = () => T.cards().map(k => k.replace(/^[hr]:/, "H:"));
   T.kept = (F, tag, before) => { const now = new Set(T.ids()); for (const k of before) if (!now.has(k)) F.push(`${tag}: A6, the card ${k} left the pane on a click in the pane`); };
-  // all(F, tag, i, n, want): the break that holds day i has n cards, each reads want, and all carry one name (mirrors).
-  T.all = (F, tag, i, n, want) => { const ks = T.mirrors(i); if (ks.length !== n) F.push(`${tag}: the break of ${T.md(i)} has ${ks.length} cards; the case says ${n}`);
-    const names = new Set(ks.map(T.head)); if (names.size > 1) F.push(`${tag}: the cards of one break carry different names: ${[...names].join(" / ")}`);
-    for (const [x, g] of ks.entries()) { const r = T.read(g); if (!r) { F.push(`${tag}: the card ${g} is not listed`); continue; }
-      for (const k in want) { if ((k === "L" && x > 0) || (k === "R" && x < ks.length - 1)) continue; if (String(r[k]) !== String(want[k])) F.push(`${tag}: the card ${g} reads ${k} ${r[k]}; the case says ${want[k]}`); }
-      if (x > 0 && T.pipsN(g, "L")) F.push(`${tag}: C7, the card ${g} is not the first of its run and offers back chevrons`);
-      if (x < ks.length - 1 && T.pipsN(g, "R")) F.push(`${tag}: C7, the card ${g} is not the last of its run and offers forward chevrons`); } };
   T.rd = i => { const g = T.card(i); return g ? T.read(g) : null; };
   T.cardAt = i => { const g = T.card(i); return g ? [g] : []; };
   T.ev = name => [...BY_ID.values()].find(e => e.n === name) || [...BY_ID.values()].find(e => e.n.startsWith(name));
@@ -121,16 +121,20 @@ function install() {
   T.inv = () => { const bad = [], shown = G => YF.sug.has(cardYear(G));
     for (const i of PTO) { if (!isWork(i)) bad.push(`I1: PTO on ${T.md(i)}, which is not a workday in the window`); if (!cls(i).contains("pto")) bad.push(`I1: ${T.md(i)} is PTO but not drawn so`); }
     for (const [i] of CELLS) if (cls(i).contains("pto") && !PTO.has(i)) bad.push(`I1: ${T.md(i)} is drawn as PTO and is not`);
-    for (const i of PTO) { const n = SUGS.filter(G => !G.rest && G.a <= i && G.b >= i); if (!n.length) bad.push(`I2: ${T.md(i)} is in no card`); for (const G of n) if (shown(G) && !SUGSHUT.has(cardYear(G)) && !T.cardEl(G.key)) bad.push(`I2: a card of ${T.md(i)} is not listed`);
-      const h = HOLD.get(i); if (h.k !== "c" && n.filter(G => G.own.includes(i)).length !== 1) bad.push(`I2: the Maxxer Day ${T.md(i)} is the own day of ${n.filter(G => G.own.includes(i)).length} cards`); }
-    { const by = new Map(), keys = new Set(); for (const G of SUGS) { if (keys.has(G.key)) bad.push(`I2: two cards with the key ${G.key}`); keys.add(G.key); if (G.rest) continue; const r = T.read(G.key); if (!r) continue; const sig = [T.head(G.key), r.off, r.when, r.pto, r.ratio, r.on].join("|"), was = by.get(G.a);
-        if (was !== undefined && was !== sig) bad.push(`I2: the cards of the break that starts ${T.md(G.a)} are not mirrors: ${was} against ${sig}`); by.set(G.a, sig); } }
+    for (const i of PTO) { const n = SUGS.filter(G => !G.rest && G.p.includes(i)); if (n.length !== 1) bad.push(`I2: ${T.md(i)} is held by ${n.length} cards`); for (const G of n) if (shown(G) && !SUGSHUT.has(cardYear(G)) && !T.cardEl(G.key)) bad.push(`I2: the card of ${T.md(i)} is not listed`);
+      const h = HOLD.get(i); if (h.k !== "c" && n.filter(G => G.own.includes(i)).length !== 1) bad.push(`I2: the Maxxer Day ${T.md(i)} is the own day of ${n.filter(G => G.own.includes(i)).length} cards`);
+      if (h.k === "c" && h.s !== "L" && h.s !== "R") bad.push(`I2: the chevron day ${T.md(i)} keeps no side`); }
+    { const keys = new Set(); for (const G of SUGS) { if (keys.has(G.key)) bad.push(`I2: two cards with the key ${G.key}`); keys.add(G.key); const el = T.cardEl(G.key); if (!el) continue; const inBand = !!el.closest(".sugrun"), n = G.rest ? 1 : SUGS.filter(H => !H.rest && H.a === G.a).length;
+        if (inBand !== (n > 1)) bad.push(`I2: ${G.label} is ${inBand ? "" : "not "}in a band and its break has ${n} card(s)`); } }
+    for (const b of document.querySelectorAll("#sugs .sugrun")) { const g = b.querySelector(".pip").dataset.g, G = SUGS.find(G => G.key === g), r = T.band(G.at), d = T.drawnBreak(G.p.length ? G.p[0] : G.at), ratio = d.pto ? (d.total / d.pto).toFixed(1).replace(/\.0$/, "") : "";
+      if (r.off !== d.total || r.pto !== d.pto || r.ratio !== ratio) bad.push(`I3: the band ${r.title} reads ${r.off} days off, ${r.pto} PTO, ${r.ratio}x; the calendar shows ${d.total}, ${d.pto}, ${ratio}x`); }
     for (const G of SUGS) { const r = T.read(G.key); if (!r) continue;
       if (G.rest) { if (r.on) bad.push(`I4: the card at rest ${G.label} has its centre selected`); for (const k of G.own) if (PTO.has(k)) bad.push(`I4: the card at rest ${G.label} has PTO on ${T.md(k)}`); continue; }
       if (!r.on) bad.push(`I3: the centre of ${G.label} is not selected`);
-      if (!G.p.length) { if (r.pto !== 0) bad.push(`I3: ${G.label} holds no PTO day and reads ${r.pto}`); continue; }
-      const d = T.drawnBreak(G.p[0]), ratio = (d.total / d.pto).toFixed(1).replace(/\.0$/, "");
-      if (r.off !== d.total || r.pto !== d.pto || r.ratio !== ratio) bad.push(`I3: card ${G.label} reads ${r.off} days off, ${r.pto} PTO, ${r.ratio}x; the calendar shows ${d.total}, ${d.pto}, ${ratio}x`); }
+      // C6: a direct count of what the card's own days make: days off as drawn, with another card's PTO day read as a workday
+      const mine = new Set(G.p), off = k => { const c = cls(k); return !!c && (c.contains("pto") ? mine.has(k) : c.contains("off") || c.contains("legal") || c.contains("pre")); }; let a = G.at, z = G.to; while (off(a - 1)) a--; while (off(z + 1)) z++;
+      const ratio = G.p.length ? ((z - a + 1) / G.p.length).toFixed(1).replace(/\.0$/, "") : r.ratio;
+      if (r.off !== z - a + 1 || r.pto !== G.p.length || r.ratio !== ratio) bad.push(`I3: card ${G.label} reads ${r.off} days off, ${r.pto} PTO, ${r.ratio}x; its own days make ${z - a + 1}, ${G.p.length}, ${ratio}x`); }
     for (const y of YEARS) { const n = [...PTO, ...PRE].filter(i => yearOf(i) === y).length; if (+$("used" + y).textContent !== n) bad.push(`I5: header Selected ${y} reads ${$("used" + y).textContent}; PTO plus pre-approved is ${n}`); }
     { let n = 0; for (const o of document.querySelectorAll("#blocks .brk .o")) n += +/\d+/.exec(o.textContent)[0]; if (n !== PTO.size) bad.push(`I5: PTO Requests cards hold ${n} PTO days; the plan has ${PTO.size}`); }
     for (const p of PERS) { const w = p.ev.map(e => e[0]).filter(i => isWork(i)), b = document.querySelector(`#pers-list .ptoadd[data-id="${p.id}"]`); if (!b || !w.length) continue;

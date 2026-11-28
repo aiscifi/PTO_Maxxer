@@ -4,9 +4,6 @@ The single source for how PTO days, PTO Maxxer cards, events, reminders and Auto
 **It is the Maxxer Day model: every anchor has a card, cards never merge, and the cards of one break sit in a box.** This file holds the current rules
 only. Who decided each rule, when, and what it replaced is in `decisions/PTO-195.md`.
 
-**Status, chat 47 (11/28/2026): sections 2 to 5, 8 and 9 are the model Lief proposed in chat 47 (PTO-209), written for his review. It is
-not built. The live page, v0.7.56, and `tools/tests/page.js` follow this file as it stood at commit f177576. Remove this note with the build.**
-
 The page is tested against this file by `tools/tests/page.js`. The test takes its expected results from the cases in section 8 as
 written here, never from what the page does. Where the page and this file disagree, this file wins or is corrected in the same commit.
 
@@ -94,7 +91,7 @@ Past days and days before the Starting Date are outside every rule: nothing is p
 | D7 | **Cards never merge** (Lief, chat 47; this replaces the mirrors of chat 45). A card holds its own days and no other: its anchor's days and its chevron days. A chevron that reaches another card stops beside it (C4) and takes nothing from it. Hand days become one card only by standing next to each other on the calendar (D3, R16). Every PTO day belongs to exactly one card, so every card on the calendar has its one card in the pane. |
 | D8 | **Names.** A card is always named for its own anchor: the holiday, the reminder, the event, or for Hand days the month of the first one (January Break). A card at rest adds its date. A break with more than one card has one title, on its box (D10) and in PTO Requests, named again whenever the break changes (R15): a holiday is primary, so it comes first. A name the user typed in PTO Requests stays. |
 | D9 | The cards are worked out from the calendar after every change. One thing is kept and saved: the side each chevron day was bought from (D6). |
-| D10 | **The box** (Lief, chat 47). The cards of a break that has more than one card sit in one box in the pane, in date order, "indicating they are one long break". The box carries the break's title (D8) and the break's figures: days off, first and last day, PTO days, days off per PTO day. They equal its PTO request. The box has no control of its own. A card alone in its break has no box (R21). Its look is not chosen: `mockups/pto-209-superset.png`. |
+| D10 | **The box** (Lief, chat 47). The cards of a break that has more than one card sit in one box in the pane, in date order, "indicating they are one long break". The box carries the break's title (D8) and the break's figures: days off, first and last day, PTO days, days off per PTO day. They equal its PTO request. The box has no control of its own. A card alone in its break has no box (R21). Its look is a tinted band in the break green (look C of `mockups/pto-209-superset.png`; Lief, chat 47). |
 
 ## 3. The centre and the chevrons
 
@@ -254,7 +251,7 @@ days; the box and the PTO request both read 10 days off, 5 PTO days. A box and i
 ### P7 (PTO-199). Auto-plan from P5
 
 From P1 after click 3, each of the four strategies has 01/07 and 01/08 on offer as the event's card's first forward chevron, and takes
-them. 01/04, 01/05 and 01/06 are unchanged. (To be measured at the build: the Auto-plan algorithm is not changed.)
+them: Auto-plan still reads the break as a whole, and a day it takes goes to the card on its side (D6). 01/04, 01/05 and 01/06 are unchanged.
 
 ### P8. Auto-plan builds on a reminder day
 
