@@ -92,6 +92,13 @@ const CASES = {
       if (!n) F.push(`${k}, reminder on ${day}: the plan places nothing in the reminder's break`);
       eq(`${k}, reminder on ${day}: its day`, T.holder(i), "r:" + id); inv(`${k} ${day}`); for (const s of T.stranded()) F.push(`${k} ${day}: ${s}`); }
     return F; },
+  "P10 (PTO-201, U7) a strategy prefers its own break lengths all year, not only in January": () => {
+    const set = n => { T.reset(); YF.sug = new Set([2027]); paintYearPills(); S.bal[2027].grant = n; promote(); const id = T.remind(d("05/12/2027"), "Personal"); T.remPto(id); ptoChanged(); };
+    const built = () => segments().filter(x => x.p.some(autoTag)).map(x => x.b - x.a + 1);
+    set(10); T.auto("week"); eq("Weeks, 10 days: the PTO days", T.pto(), "01/04 01/05 01/06 01/07 01/08 05/10 05/11 05/12 05/13 05/14"); inv("Weeks");
+    set(15); T.auto("week"); for (const n of built()) if (n < 6 || n > 11) F.push(`Weeks, 15 days: a break of ${n} days off, outside 6 to 11, with days enough for whole weeks`);
+    set(15); T.auto("long"); for (const n of built()) if (n < 3 || n > 5) F.push(`Long weekends, 15 days: a break of ${n} days off, outside 3 to 5`); inv("Long weekends");
+    return F; },
   "N1 (M7) a chevron day clicked off": () => {
     T.reset(); T.pip(T.card(ny), "R", 1); eq("chevron, PTO", T.pto(), "01/04 01/05 01/06 01/07 01/08"); is("chevron", ny, TEN); inv("chevron");
     T.click(w); eq("click, PTO", T.pto(), "01/04 01/05 01/07 01/08"); is("click", ny, NY5); is("click", d("01/07/2027"), FOUR); is("click", w, null); inv("click");
