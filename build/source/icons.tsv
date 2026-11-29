@@ -1,4 +1,4 @@
-# Calendar icons for Common calendar days. match: exact = whole day name; prefix = start of the day name. icon: a symbol id in page/template.html (#i-…).
+# Calendar icons. match: exact = whole day name; prefix = start of the day name; holiday = a holiday id of bank_holidays.tsv or employer_days.tsv, without its year (the holiday-to-icon map, BANK_ICON in the page until v0.7.65). icon: a symbol id in page/template.html (#i-…).
 match	text	icon
 prefix	New moon	moon-new
 prefix	First quarter moon	moon-first
@@ -41,3 +41,14 @@ exact	Kwanzaa	candle
 exact	Administrative Professionals Day	briefcase
 exact	Boss's Day	briefcase
 prefix	Super Bowl	football
+holiday	ny	star
+holiday	mlk	dove
+holiday	pres	column
+holiday	mem	wreath
+holiday	jun	burst
+holiday	ind	flag
+holiday	lab	briefcase
+holiday	ipd	feather
+holiday	vet	medal
+holiday	thx	turkey
+holiday	xmas	tree

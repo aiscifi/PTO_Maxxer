@@ -437,3 +437,5 @@ whose own anchor holds day i; `T.mirrors`, `T.all`, `T.head`, `T.pipsN`, `T.pipS
 **v0.7.63 (chat 48, PTO-201).** `autoSolve`: the `wk` penalty is flat (`o.wkW`) inside the gap.
 
 **v0.7.64 (chat 49, PTO-090).** `#i-dove` redrawn (a dove in flight, no eye); new `#i-turkey`; `BANK_ICON.thx` is `turkey` (was `leaf`, which Thanksgiving (Canada) keeps). `BANK_ICON` stays in page code.
+
+**v0.7.65 (chat 49, PTO-090).** `BANK_ICON` is built from the `holiday` rows of `icons.tsv` (`META.icons`, match `holiday`, text = the holiday id without its year); no icon changed.

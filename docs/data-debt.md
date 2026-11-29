@@ -7,7 +7,7 @@ added because a table could not be rebuilt in a page-code-only session:
 | # | what | row | added |
 |---|---|---|---|
 | 1 | ~~`DROP_TAIL`~~ — moved to `build/source/short_names.tsv` at v0.7.b (PTO-155, chat 34) | PTO-066 | chat 11 (first numbering) |
-| 2 | `BANK_ICON` — holiday-to-icon map | PTO-085 | chat 15 (first numbering) |
+| 2 | ~~`BANK_ICON`~~ — holiday-to-icon map | PTO-085 | chat 15 (first numbering) | Moved to the `holiday` rows of `icons.tsv` at v0.7.65 (PTO-090). |
 | 3 | `EXTRA_DEF` — three computed employer holidays (five until PTO-120) | PTO-053 | chat 10 (s2) | Moved to `employer_days.tsv` at v0.7.n (PTO-170). |
 | 4 | `PKGS` — the four package day-sets | PTO-053 | chat 10 (s2) | Moved to `packages.tsv` at v0.7.n (PTO-170). |
 | 5 | bridge override — `settings.tsv` says 5, page code uses 7 | PTO-096 | chat 10 (s2) |
