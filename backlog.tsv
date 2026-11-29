@@ -10,8 +10,8 @@ PTO-017	Calendar	0.7	4	Open	backlog	Category review by Lief	Low now	Low (your ti
 PTO-155	Calendar	0.7	4	In progress	backlog	Event structure: permanent event ids, place tags, dates and a curation table; then category-by-category review with a pre-screen	High	High		Lief, chat 33. Replaces the 200-sample review. Carries the known data defects too.
 PTO-139	Calendar	0.7	5	Done	backlog	Break naming by tier, and a user pin of a whole subcategory to a tier	High	Medium		Rescoped by Lief, chat 36. Tiers 0 to 2 name a break; pin sits in Show on calendar, kept with the plan
 PTO-157	Calendar	0.7	5	Open	backlog	State list: legal holidays and statehood days for every US state and DC, from each state's statute	Medium	Medium		Lief, chat 33: the State & local list is thin. Includes the Patriots' Day check.
-PTO-159	Planner	0.7	6	Open	backlog	Evaluate asking the user's state, so state day-off holidays can join Employer Holidays, build a PTO Maxxer card, or both	High	Medium		Lief, chat 33. Rests on the day-off marker on a place tag (PTO-155).
-PTO-090	Calendar	0.7	7	Done	backlog	Review the Federal holiday iconography	Low-Med	Low-Med	NEW42	Closed by Lief, chat 49, at v0.7.64: MLK dove in flight, Thanksgiving turkey
+PTO-159	Planner	0.7	6	Merged	backlog	Evaluate asking the user's state, so state day-off holidays can join Employer Holidays, build a PTO Maxxer card, or both	High	Medium		Closed by Lief, chat 49: handled through filtering, PTO-185
+PTO-090	Calendar	0.7	7	In progress	backlog	Review the Federal holiday iconography	Low-Med	Low-Med	NEW42	Reopened by Lief, chat 49: the icon map file, tier 2 day icons, employer-day icons
 PTO-122	Calendar	0.7	10	Open	backlog	Event provenance, last in 0.7: origin search over the whole list, unknown-origin and claimed-rights days, full license review	High	High		Added by Lief, chat 20. Umbrella for the 0.7 data effort: re-source every entry independently of calendarr.
 PTO-154	UX	0.7		Done	backlog	Auto-plan as its own section in the PTO Maxxer pane, collapsed by default				Lief, chat 32: for simplicity and efficiency
 PTO-162	Calendar	0.7		Done	backlog	Sporting events: identify more major events and set their tier (major ones join Popular days)	Medium	Low		Asked by Lief, chat 34. Super Bowl set to tier 2 at v0.7.e; the Preakness is not major
@@ -23,7 +23,6 @@ PTO-167	UX	0.7		Done	backlog	Paydays noted in Day details		Small		Lief, chat 35 
 PTO-169	UX	0.7		Done	backlog	Days in your selection opens with only the 2027 pill selected	Medium	Low		Lief, chat 36. Built v0.7.l
 PTO-170	Maintenance	0.7		Done	backlog	Move EXTRA_DEF and PKGS from page code to source tables	Low	Low		Split from PTO-139 by Lief, chat 36
 PTO-172	Calendar	0.7		Done	backlog	Renumber tiers 0 to 4 as 1 to 5 and give each its title	Medium	Low		Lief, chat 36. Titles: Official / Employer, Major, Important, Common, All others
-PTO-173	Calendar	0.7		Open	backlog	Iconography for each subcategory, enabling promotion from Tier 4 to Tier 3	Medium	Medium		Lief, chat 36 close
 PTO-174	Calendar	0.7		Done	backlog	Assign a tier to a single event from Days in your selection	Medium	Medium		Lief, chat 37; a fan builds a break from one event
 PTO-175	Calendar	0.7		Done	backlog	Popular Calendar Days as shortcuts; Spiritual; Seasons and Sky category	High	High		Lief, chat 37 review of v0.7.o
 PTO-177	UX	0.7		Done	backlog	Show on calendar rework: Days in your selection as its first row, rows that open on a click, events in the selection style	High	High		Lief, chat 38 UX notes
@@ -39,7 +38,7 @@ PTO-190	Planner	0.7		In progress	backlog	Official as a state any event can take:
 PTO-191	UX	0.7		Done	backlog	Events lists and search results: the date of an event in the font of its title		Low		Lief, chat 41
 PTO-193	Planner	0.7		Done	backlog	A promoted event's PTO day is a block edge to other cards; Auto-plan builds on its card		Medium		Closed by Lief, chat 49: met by the card model (PTO-209, v0.7.58) and Auto-plan (PTO-201, v0.7.63)
 PTO-201	Planner	0.7		Done	backlog	Auto-plan: Lief's review of what each strategy selects (two scenarios, holiday priority order)		Large		Lief, chat 43. Record only: no algorithm change until P1 to P9 are resolved and each comment is analyzed for impact
-PTO-202	Calendar	0.7		Open	backlog	The 2028 calendar stays on screen with the 2028 pill in the calendar view deselected		Small		Lief, chat 43, on v0.7.47. Not yet reproduced or traced
+PTO-202	Calendar	0.7		Merged	backlog	The 2028 calendar stays on screen with the 2028 pill in the calendar view deselected		Small		Merged into PTO-204 by Lief, chat 49
 PTO-203	UX	0.7		Done	backlog	PTO Maxxer: distinct chevron looks (available, over balance, unavailable) and the over-balance outline without hover		Low		Lief, chat 45
 PTO-205	Maintenance	0.7		Done	backlog	Hygiene: the build label on the page, the PTO Requests empty text, dead code and stale comments	Low	Low		chat 46 review, item 4
 PTO-209	Planner	0.7		Done	backlog	Cards never merge: each card holds its own days, and the cards of one break sit in a box (replaces mirrors)				Lief, chat 47; rules written, not built
@@ -108,6 +107,7 @@ PTO-147	Planner	2.0		Open	backlog	Evaluate: truncate a full-year plan into anoth
 PTO-150	Export	2.0		Open	backlog	My plan PDF as a formatted plan with boxes and drawings	Medium	High		Lief, chat 30
 PTO-158	Calendar	2.0		Merged	backlog	Identify all state-specific election days	Low	Medium		Closed by Lief, chat 49: handled through filtering, PTO-185
 PTO-160	Calendar	2.0		Open	backlog	Non-US countries, part 2: outside North America, country by country	Medium	High		Split from PTO-123 by Lief, chat 34
+PTO-173	Calendar	2.0		Open	backlog	Iconography for each subcategory, enabling promotion from Tier 4 to Tier 3	Medium	Medium		Lief, chat 36 close
 PTO-176	Calendar	2.0		Open	backlog	Regional tag on events and subcategories; tiers and sport subcategories by country	Medium	High		Lief, chat 37; comment before implementing
 PTO-182	Calendar	2.0		Open	backlog	Day details: a link in the name for more events, and a short summary of the marked day shown between the item and the not-on-calendar list	Medium	High		Lief, chat 40; version not set; text only where no copyright issue
 PTO-194	UX	2.0		Open	backlog	Personal Reminders label: predictive typing for Birthday and Anniversary		Low		Lief, chat 41
