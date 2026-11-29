@@ -17,9 +17,8 @@ Last updated: 11/29/2026 (chat 49: holiday icons done, v0.7.66 live; the five ev
   `holiday` for federal and employer days). He approved all, the eagle included. Known and left on his word: the second icon of a
   two-icon cell (10/11/2027) is cut at the cell edge; "don't trace"; a future review may take such things.
 - **Closed on his word:** PTO-090, PTO-190, PTO-193 (Done); PTO-158, PTO-159 (Merged into PTO-185); PTO-202 (Merged into PTO-204).
-  PTO-158: he may still review its status; do not change it unasked. PTO-173 moved to 2.0.
-- **New 2.0 rows:** PTO-212 (modifier and right-click actions), PTO-213 (their mobile counterpart), PTO-214 (event corrections,
-  by edit or by email), PTO-215 (a periodic agent reading official state legislative data).
+  PTO-158: he may still review its status; do not change it unasked. PTO-173 moved to 2.0. New 2.0 rows: PTO-212 to PTO-215.
+
 
 ## The five rows left in 0.7, in his conceptual order (chat 49)
 
@@ -28,8 +27,8 @@ Last updated: 11/29/2026 (chat 49: holiday icons done, v0.7.66 live; the five ev
 3. Curate and categorize: PTO-017.
 4. Provenance and links: PTO-122.
 5. A filtering (or other) control for the 50 states and larger subcategories: PTO-185 (decided, not built).
+   (The mapping of rows to steps is Claude's; he has seen it and not corrected it.)
 
-The mapping of rows to steps is Claude's; he has seen it and not corrected it.
 
 ## Next chat opens here: PTO-157, the usage test
 
@@ -59,10 +58,8 @@ PTO-122, then PTO-185.
 3. Where a control he proposes departs from a standard pattern, say so and show the standard one before building.
 4. An anomaly he reports (cards or Auto-plan): reproduce it (cards: real mouse clicks), check it against `docs/pto-rules.md`,
    state the rule and what would change, build on his word. Auto-plan and the card functions are final for shipping.
+5. PTO-145: do not ask. The generated sweep waits until after the release. v0.7.46 is unreviewed (PTO-192).
 
-**0.8 (UI/UX):** PTO-200 (Leif Erikson Day card with no PTO day; its icon, the horned helmet, is live), PTO-204 (carries
-PTO-202), PTO-206 to PTO-211. v0.7.46 is unreviewed (PTO-192). The build label moves to a menu item when the page is a live
-website (his note; no row yet). **0.9:** PTO-145 (do not ask), PTO-161, PTO-168. The generated sweep waits until after release.
 
 ## Rules that carry over
 
@@ -86,6 +83,5 @@ website (his note; no row yet). **0.9:** PTO-145 (do not ask), PTO-161, PTO-168.
 3. `build/work/data2.js` is a build product held as source (very long lines: never print it); `tools/publish-prep` restores it.
 4. `docs/layout.md`, `public-release.md`, `build.md`, `data-tables.md`, `what-it-is.md` and `competitors.md` date from chat 13;
    correct one when it is next touched. `data-tables.md` lists neither the `auto_*` settings nor the `holiday` rows of `icons.tsv`.
-5. Inside the Claude artifact viewer, browser storage is less dependable than on an ordinary site; print and PDF are unchecked there.
-6. `docs/rollover.md` was written from the scripts, not from a run; dropping the first year is untested.
-7. `#i-feather` is in the page and unused. A comment above `BANK_ICON` in `build/page/script.js` still says the map lives there.
+5. `docs/rollover.md` was written from the scripts, not from a run; dropping the first year is untested.
+6. `#i-feather` is in the page and unused. A comment above `BANK_ICON` in `build/page/script.js` still says the map lives there.
