@@ -1,0 +1,16 @@
+state	name	date_rule	kind	source	url	cite	note
+NY	New Year's Day	January 1	dayoff	NY Senate GCN Law 24	https://nysenate.gov/legislation/laws/GCN/24	N.Y. Gen. Constr. Law § 24	if Sunday, the following day
+NY	Dr. Martin Luther King, Jr. Day	third Monday in January	dayoff	NY Senate GCN Law 24	https://nysenate.gov/legislation/laws/GCN/24	N.Y. Gen. Constr. Law § 24
+NY	Lincoln's Birthday	February 12	dayoff	NY Senate GCN Law 24	https://nysenate.gov/legislation/laws/GCN/24	N.Y. Gen. Constr. Law § 24
+NY	Washington's Birthday	third Monday in February	dayoff	NY Senate GCN Law 24	https://nysenate.gov/legislation/laws/GCN/24	N.Y. Gen. Constr. Law § 24
+NY	Memorial Day	last Monday in May	dayoff	NY Senate GCN Law 24	https://nysenate.gov/legislation/laws/GCN/24	N.Y. Gen. Constr. Law § 24
+NY	Flag Day	second Sunday in June	dayoff	NY Senate GCN Law 24	https://nysenate.gov/legislation/laws/GCN/24	N.Y. Gen. Constr. Law § 24	no shift if Sunday
+NY	Juneteenth	June 19	dayoff	NY Senate GCN Law 24	https://nysenate.gov/legislation/laws/GCN/24	N.Y. Gen. Constr. Law § 24
+NY	Independence Day	July 4	dayoff	NY Senate GCN Law 24	https://nysenate.gov/legislation/laws/GCN/24	N.Y. Gen. Constr. Law § 24	if Sunday, the following day
+NY	Labor Day	first Monday in September	dayoff	NY Senate GCN Law 24	https://nysenate.gov/legislation/laws/GCN/24	N.Y. Gen. Constr. Law § 24
+NY	Columbus Day	second Monday in October	dayoff	NY Senate GCN Law 24	https://nysenate.gov/legislation/laws/GCN/24	N.Y. Gen. Constr. Law § 24
+NY	Veterans' Day	November 11	dayoff	NY Senate GCN Law 24	https://nysenate.gov/legislation/laws/GCN/24	N.Y. Gen. Constr. Law § 24	if Sunday, the following day
+NY	Thanksgiving Day	fourth Thursday in November	dayoff	NY Senate GCN Law 24	https://nysenate.gov/legislation/laws/GCN/24	N.Y. Gen. Constr. Law § 24
+NY	Christmas Day	December 25	dayoff	NY Senate GCN Law 24	https://nysenate.gov/legislation/laws/GCN/24	N.Y. Gen. Constr. Law § 24	if Sunday, the following day
+NY	General election day		dayoff	NY Senate GCN Law 24	https://nysenate.gov/legislation/laws/GCN/24	N.Y. Gen. Constr. Law § 24	date of each general election; no fixed date in source
+NY	Day of general thanksgiving, fasting and prayer, or other general religious observance		dayoff	NY Senate GCN Law 24	https://nysenate.gov/legislation/laws/GCN/24	N.Y. Gen. Constr. Law § 24	date set by the U.S. President or the NY Governor; no fixed date in source

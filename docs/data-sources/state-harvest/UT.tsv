@@ -1,0 +1,54 @@
+state	name	date_rule	kind	source	url	cite	note
+UT	New Year's Day	January 1	dayoff	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-301(1)(a)(i)
+UT	Independence Day	July 4	dayoff	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-301(1)(a)(ii)
+UT	Pioneer Day	July 24	dayoff	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-301(1)(a)(iii)
+UT	Veterans Day	November 11	dayoff	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-301(1)(a)(iv)
+UT	Christmas	December 25	dayoff	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-301(1)(a)(v)
+UT	Day of fasting or thanksgiving		dayoff	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-301(1)(a)(vi)	set by proclamation of president or governor; no fixed date
+UT	Juneteenth National Freedom Day	June 19	dayoff	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-301(1)(b)(ix)	weekday shift per (2)(c)-(d); text effective 1/1/2027 shifts per (2)(a)-(b)
+UT	Dr. Martin Luther King, Jr. Day	third Monday in January	dayoff	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-301(1)(b)(i)
+UT	Presidents' Day	third Monday in February	dayoff	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-301(1)(b)(ii)
+UT	Good Friday	Friday preceding Easter Sunday	dayoff	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-301(1)(b)(iii)
+UT	Easter Sunday	first Sunday after first full moon on or after spring equinox	dayoff	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-301(1)(b)(iv)
+UT	Memorial Day	last Monday in May	dayoff	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-301(1)(b)(v)
+UT	Labor Day	first Monday in September	dayoff	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-301(1)(b)(vi)
+UT	Columbus Day	second Monday in October	dayoff	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-301(1)(b)(vii)
+UT	Thanksgiving Day	fourth Thursday in November	dayoff	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-301(1)(b)(viii)
+UT	Personal Preference Day		dayoff	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-301(4)	employee-selected additional day; no fixed date
+UT	Holi	last full moon day of Hindu lunisolar month of Phalguna	commemorative	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-1101(3)(a)	state holy day
+UT	Lunar New Year	from lunar calendar's first new moon through first full moon	commemorative	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-1101(3)(b)	state holy day
+UT	Eid al-Fitr	first day of Islamic lunar month of Shawwal	commemorative	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-1101(3)(e)	state holy day
+UT	Passover	eight days starting 15th day of Hebrew lunisolar month of Nisan	commemorative	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-1101(3)(f)	state holy day
+UT	Vesak Day	first full moon of Hindu lunisolar month of Vaisakha	commemorative	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-1101(3)(g)	state holy day
+UT	Eid al-Adha	10th day of Islamic lunar month of Dhu al-Hijjah	commemorative	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-1101(3)(h)	state holy day
+UT	Rosh Hashanah	first two days of Hebrew lunisolar month of Tishrei	commemorative	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-1101(3)(i)	state holy day
+UT	Yom Kippur	10th day of Hebrew lunisolar month of Tishrei	commemorative	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-1101(3)(j)	state holy day
+UT	Diwali	15th day of Hindu lunisolar month of Kartik	commemorative	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-1101(3)(k)	state holy day
+UT	Utah History Day at the Capitol	Friday immediately following fourth Monday in January	commemorative	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-401(4)(a)
+UT	Day of Remembrance for Incarceration of Japanese Americans	February 19	commemorative	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-401(4)(b)
+UT	Utah State Flag Day	March 9	commemorative	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-401(4)(c)
+UT	Vietnam Veterans Recognition Day	March 29	commemorative	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-401(4)(d)
+UT	Utah Railroad Workers Day	May 10	commemorative	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-401(4)(e)
+UT	Dandy-Walker Syndrome Awareness Day	May 11	commemorative	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-401(4)(f)
+UT	Armed Forces Day	third Saturday in May	commemorative	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-401(4)(g)
+UT	Arthrogryposis Multiplex Congenita Awareness Day	June 30	commemorative	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-401(4)(h)
+UT	Navajo Code Talker Day	August 14	commemorative	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-401(4)(i)
+UT	Rachael Runyan/Missing and Exploited Children's Day	August 26	commemorative	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-401(4)(j)
+UT	September 11th Day of Remembrance	September 11	commemorative	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-401(4)(k)
+UT	Constitution Day	September 17	commemorative	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-401(4)(l)
+UT	POW/MIA Recognition Day	third Friday in September	commemorative	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-401(4)(m)
+UT	Victims of Communism Memorial Day	November 7	commemorative	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-401(4)(n)
+UT	Indigenous People Day	Monday immediately preceding Thanksgiving	commemorative	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-401(4)(o)
+UT	Bill of Rights Day	December 15	commemorative	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-401(4)(p)
+UT	Flag Day	June 14	commemorative	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-703(1)(c)	flag display day
+UT	Clean Out the Medicine Cabinet Month	April	commemorative	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-401(6)	month
+UT	Animal Care and Control Appreciation Week	second full week of April	commemorative	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-401(7)	week
+UT	State Water Week	first full week of May	commemorative	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-401(8)	week
+UT	Workplace Safety Week	third full week of June	commemorative	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-401(9)	week
+UT	Utah Fallen Heroes Days	second Friday and Saturday in August	commemorative	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-401(10)	days
+UT	Drowsy Driving Awareness Week	third full week in August	commemorative	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-401(11)	week
+UT	American Founders and Constitution Month	September	commemorative	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-401(12)	month
+UT	Gang Prevention Awareness Week	third full week of September	commemorative	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-401(13)	week
+UT	Italian-American Heritage Month	October	commemorative	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-401(14)	month
+UT	American Indian Heritage Month	November	commemorative	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-401(15)	month
+UT	Avalanche Awareness Week	first full week of December	commemorative	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-401(16)	week

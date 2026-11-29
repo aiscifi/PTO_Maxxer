@@ -1,0 +1,27 @@
+state	name	date_rule	kind	source	url	cite	note
+OK	New Year's Day	January 1	dayoff	Justia Oklahoma Statutes	https://law.justia.com/codes/oklahoma/title-25/section-25-82-1/	25 O.S. §25-82.1(A)
+OK	Martin Luther King, Jr.'s Birthday	third Monday in January	dayoff	Justia Oklahoma Statutes	https://law.justia.com/codes/oklahoma/title-25/section-25-82-1/	25 O.S. §25-82.1(A)
+OK	Presidents' Day	third Monday in February	dayoff	Justia Oklahoma Statutes	https://law.justia.com/codes/oklahoma/title-25/section-25-82-1/	25 O.S. §25-82.1(A)
+OK	Memorial Day	last Monday in May	dayoff	Justia Oklahoma Statutes	https://law.justia.com/codes/oklahoma/title-25/section-25-82-1/	25 O.S. §25-82.1(A)
+OK	Independence Day	July 4	dayoff	Justia Oklahoma Statutes	https://law.justia.com/codes/oklahoma/title-25/section-25-82-1/	25 O.S. §25-82.1(A)
+OK	Labor Day	first Monday in September	dayoff	Justia Oklahoma Statutes	https://law.justia.com/codes/oklahoma/title-25/section-25-82-1/	25 O.S. §25-82.1(A)
+OK	Veterans' Day	November 11	dayoff	Justia Oklahoma Statutes	https://law.justia.com/codes/oklahoma/title-25/section-25-82-1/	25 O.S. §25-82.1(A)
+OK	Thanksgiving Day	fourth Thursday in November	dayoff	Justia Oklahoma Statutes	https://law.justia.com/codes/oklahoma/title-25/section-25-82-1/	25 O.S. §25-82.1(A)
+OK	day after Thanksgiving Day	day after fourth Thursday in November	dayoff	Justia Oklahoma Statutes	https://law.justia.com/codes/oklahoma/title-25/section-25-82-1/	25 O.S. §25-82.1(A)
+OK	Christmas	December 25	dayoff	Justia Oklahoma Statutes	https://law.justia.com/codes/oklahoma/title-25/section-25-82-1/	25 O.S. §25-82.1(A)	Christmas observance rules (Sat/Sun) in source; no separate row
+OK	Governor-designated state holidays		dayoff	Justia Oklahoma Statutes	https://law.justia.com/codes/oklahoma/title-25/section-25-82-1/	25 O.S. §25-82.1(B)	dates set each year by Executive Order
+OK	Jefferson Day	April 13	commemorative	Justia Oklahoma Statutes	https://law.justia.com/codes/oklahoma/title-25/section-25-82-2/	25 O.S. §25-82.2
+OK	Oklahoma Day	April 22	commemorative	Justia Oklahoma Statutes	https://law.justia.com/codes/oklahoma/title-25/section-25-82-2/	25 O.S. §25-82.2
+OK	Mother's Day	second Sunday in May	commemorative	Justia Oklahoma Statutes	https://law.justia.com/codes/oklahoma/title-25/section-25-82-2/	25 O.S. §25-82.2
+OK	Juneteenth National Freedom Day	third Saturday in June	commemorative	Justia Oklahoma Statutes	https://law.justia.com/codes/oklahoma/title-25/section-25-82-2/	25 O.S. §25-82.2
+OK	Indian Day	first Saturday after the full moon in September	commemorative	Justia Oklahoma Statutes	https://law.justia.com/codes/oklahoma/title-25/section-25-82-2/	25 O.S. §25-82.2
+OK	Cherokee Strip Day	September 16	commemorative	Justia Oklahoma Statutes	https://law.justia.com/codes/oklahoma/title-25/section-25-82-2/	25 O.S. §25-82.2
+OK	Will Rogers Day	November 4	commemorative	Justia Oklahoma Statutes	https://law.justia.com/codes/oklahoma/title-25/section-25-82-2/	25 O.S. §25-82.2
+OK	Citizenship Recognition Day		commemorative	Justia Oklahoma Statutes	https://law.justia.com/codes/oklahoma/title-25/section-25-82-2/	25 O.S. §25-82.2	date fixed by the Governor
+OK	Oklahoma Historical Day	October 10	commemorative	Justia Oklahoma Statutes	https://law.justia.com/codes/oklahoma/title-25/section-25-82-2/	25 O.S. §25-82.2
+OK	Senior Citizens' Week	week beginning with first Sunday in May	commemorative	Justia Oklahoma Statutes	https://law.justia.com/codes/oklahoma/title-25/section-25-82-2/	25 O.S. §25-82.2
+OK	Senior Citizens' Day	Wednesday of Senior Citizens' Week	commemorative	Justia Oklahoma Statutes	https://law.justia.com/codes/oklahoma/title-25/section-25-82-2/	25 O.S. §25-82.2
+OK	Grandparents' Week	week beginning with second Sunday in September	commemorative	Justia Oklahoma Statutes	https://law.justia.com/codes/oklahoma/title-25/section-25-82-2/	25 O.S. §25-82.2
+OK	Youth Day	third Sunday in March	commemorative	Justia Oklahoma Statutes	https://law.justia.com/codes/oklahoma/title-25/section-25-82-2/	25 O.S. §25-82.2
+OK	State election days		commemorative	Justia Oklahoma Statutes	https://law.justia.com/codes/oklahoma/title-25/section-25-82-2/	25 O.S. §25-82.2	each day a state election is held
+OK	Veterans' Day (optional bank, savings and loan, credit union observance)	fourth Monday in October	commemorative	Justia Oklahoma Statutes	https://law.justia.com/codes/oklahoma/title-25/section-25-82-2/	25 O.S. §25-82.2	optional observance for financial institutions

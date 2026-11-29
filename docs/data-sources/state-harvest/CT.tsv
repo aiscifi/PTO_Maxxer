@@ -1,0 +1,14 @@
+state	name	date_rule	kind	source	url	cite	note
+CT	New Year's Day	January 1	dayoff	Connecticut Legal State Holidays (portal.ct.gov)	https://portal.ct.gov/en/about/legal-state-holidays	Conn. Gen. Stat. § 1-4 (as cited by source)	Sunday/Saturday shift rule stated; statute text itself not fetched (Justia fetch failed)
+CT	Martin Luther King Jr. Day	first Monday on or after January 15	dayoff	Connecticut Legal State Holidays (portal.ct.gov)	https://portal.ct.gov/en/about/legal-state-holidays	Conn. Gen. Stat. § 1-4 (as cited by source)
+CT	Lincoln's Birthday	February 12	dayoff	Connecticut Legal State Holidays (portal.ct.gov)	https://portal.ct.gov/en/about/legal-state-holidays	Conn. Gen. Stat. § 1-4 (as cited by source)
+CT	Washington's Birthday	third Monday in February	dayoff	Connecticut Legal State Holidays (portal.ct.gov)	https://portal.ct.gov/en/about/legal-state-holidays	Conn. Gen. Stat. § 1-4 (as cited by source)
+CT	Good Friday	Friday before Easter Sunday	dayoff	Connecticut Legal State Holidays (portal.ct.gov)	https://portal.ct.gov/en/about/legal-state-holidays	Conn. Gen. Stat. § 1-4 (as cited by source)	designated by the Governor
+CT	Memorial Day	last Monday in May	dayoff	Connecticut Legal State Holidays (portal.ct.gov)	https://portal.ct.gov/en/about/legal-state-holidays	Conn. Gen. Stat. § 1-4 (as cited by source)
+CT	Juneteenth	June 19	dayoff	Connecticut Legal State Holidays (portal.ct.gov)	https://portal.ct.gov/en/about/legal-state-holidays	Conn. Gen. Stat. § 1-4 (as cited by source)
+CT	Independence Day	July 4	dayoff	Connecticut Legal State Holidays (portal.ct.gov)	https://portal.ct.gov/en/about/legal-state-holidays	Conn. Gen. Stat. § 1-4 (as cited by source)
+CT	Labor Day	first Monday in September	dayoff	Connecticut Legal State Holidays (portal.ct.gov)	https://portal.ct.gov/en/about/legal-state-holidays	Conn. Gen. Stat. § 1-4 (as cited by source)
+CT	Columbus Day	second Monday in October	dayoff	Connecticut Legal State Holidays (portal.ct.gov)	https://portal.ct.gov/en/about/legal-state-holidays	Conn. Gen. Stat. § 1-4 (as cited by source)
+CT	Veterans Day	November 11	dayoff	Connecticut Legal State Holidays (portal.ct.gov)	https://portal.ct.gov/en/about/legal-state-holidays	Conn. Gen. Stat. § 1-4 (as cited by source)
+CT	Thanksgiving Day	fourth Thursday in November	dayoff	Connecticut Legal State Holidays (portal.ct.gov)	https://portal.ct.gov/en/about/legal-state-holidays	Conn. Gen. Stat. § 1-4 (as cited by source)	designated by the Governor
+CT	Christmas Day	December 25	dayoff	Connecticut Legal State Holidays (portal.ct.gov)	https://portal.ct.gov/en/about/legal-state-holidays	Conn. Gen. Stat. § 1-4 (as cited by source)

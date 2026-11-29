@@ -1,0 +1,26 @@
+state	name	date_rule	kind	source	url	cite	note
+SD	Sunday	first day of every week	dayoff	Justia South Dakota Codified Laws (2022)	https://law.justia.com/codes/south-dakota/2022/title-1/chapter-05/section-1-5-1/	S.D. Codified Laws §1-5-1	copy:2022
+SD	New Year's Day	January 1 (Monday if Sunday; preceding Friday if Saturday)	dayoff	Justia South Dakota Codified Laws (2022)	https://law.justia.com/codes/south-dakota/2022/title-1/chapter-05/section-1-5-1/	S.D. Codified Laws §1-5-1	copy:2022
+SD	Martin Luther King, Jr. Day	third Monday in January	dayoff	Justia South Dakota Codified Laws (2022)	https://law.justia.com/codes/south-dakota/2022/title-1/chapter-05/section-1-5-1/	S.D. Codified Laws §1-5-1; §1-5-1.1	copy:2022
+SD	Anniversary of the birthdays of Lincoln and Washington	third Monday in February	dayoff	Justia South Dakota Codified Laws (2022)	https://law.justia.com/codes/south-dakota/2022/title-1/chapter-05/section-1-5-1/	S.D. Codified Laws §1-5-1	copy:2022
+SD	Memorial Day	last Monday in May	dayoff	Justia South Dakota Codified Laws (2022)	https://law.justia.com/codes/south-dakota/2022/title-1/chapter-05/section-1-5-1/	S.D. Codified Laws §1-5-1	copy:2022
+SD	Juneteenth	June 19 (Monday if Sunday; preceding Friday if Saturday)	dayoff	Justia South Dakota Codified Laws (2022)	https://law.justia.com/codes/south-dakota/2022/title-1/chapter-05/section-1-5-1/	S.D. Codified Laws §1-5-1	copy:2022
+SD	Independence Day	July 4 (Monday if Sunday; preceding Friday if Saturday)	dayoff	Justia South Dakota Codified Laws (2022)	https://law.justia.com/codes/south-dakota/2022/title-1/chapter-05/section-1-5-1/	S.D. Codified Laws §1-5-1	copy:2022
+SD	Labor Day	first Monday in September	dayoff	Justia South Dakota Codified Laws (2022)	https://law.justia.com/codes/south-dakota/2022/title-1/chapter-05/section-1-5-1/	S.D. Codified Laws §1-5-1	copy:2022
+SD	Native Americans' Day	second Monday in October	dayoff	Justia South Dakota Codified Laws (2022)	https://law.justia.com/codes/south-dakota/2022/title-1/chapter-05/section-1-5-1/	S.D. Codified Laws §1-5-1; §1-5-1.2	copy:2022
+SD	Veterans' Day	November 11 (Monday if Sunday; preceding Friday if Saturday)	dayoff	Justia South Dakota Codified Laws (2022)	https://law.justia.com/codes/south-dakota/2022/title-1/chapter-05/section-1-5-1/	S.D. Codified Laws §1-5-1	copy:2022
+SD	Thanksgiving Day	fourth Thursday in November	dayoff	Justia South Dakota Codified Laws (2022)	https://law.justia.com/codes/south-dakota/2022/title-1/chapter-05/section-1-5-1/	S.D. Codified Laws §1-5-1	copy:2022
+SD	Christmas Day	December 25 (Monday if Sunday; preceding Friday if Saturday)	dayoff	Justia South Dakota Codified Laws (2022)	https://law.justia.com/codes/south-dakota/2022/title-1/chapter-05/section-1-5-1/	S.D. Codified Laws §1-5-1	copy:2022
+SD	Public fast, thanksgiving or holiday days	as appointed by the President or the Governor	dayoff	Justia South Dakota Codified Laws (2022)	https://law.justia.com/codes/south-dakota/2022/title-1/chapter-05/section-1-5-1/	S.D. Codified Laws §1-5-1	copy:2022
+SD	South Dakota Statehood Day	second day of November	statehood	SD Legislature Chapter 1-5	https://sdlegislature.gov/api/Statutes/1-5-1.3.html?all=true	S.D. Codified Laws §1-5-1.3
+SD	Little Big Horn Recognition Day	June 25	commemorative	SD Legislature Chapter 1-5	https://sdlegislature.gov/api/Statutes/1-5-8.html?all=true	S.D. Codified Laws §1-5-8
+SD	Wounded Knee Day		commemorative	SD Legislature Chapter 1-5	https://sdlegislature.gov/api/Statutes/1-5.html	S.D. Codified Laws §1-5-9	date not stated on chapter page
+SD	Arbor Day		commemorative	SD Legislature Chapter 1-5	https://sdlegislature.gov/api/Statutes/1-5.html	S.D. Codified Laws §1-5-10	date not stated on chapter page
+SD	Bill of Rights Day		commemorative	SD Legislature Chapter 1-5	https://sdlegislature.gov/api/Statutes/1-5.html	S.D. Codified Laws §1-5-11	date not stated on chapter page
+SD	Joe Foss Day		commemorative	SD Legislature Chapter 1-5	https://sdlegislature.gov/api/Statutes/1-5.html	S.D. Codified Laws §1-5-12	date not stated on chapter page
+SD	POW/MIA Recognition Day		commemorative	SD Legislature Chapter 1-5	https://sdlegislature.gov/api/Statutes/1-5.html	S.D. Codified Laws §1-5-13	date not stated on chapter page
+SD	Purple Heart Recognition Day		commemorative	SD Legislature Chapter 1-5	https://sdlegislature.gov/api/Statutes/1-5.html	S.D. Codified Laws §1-5-14	date not stated on chapter page
+SD	Welcome Home Vietnam Veterans Day		commemorative	SD Legislature Chapter 1-5	https://sdlegislature.gov/api/Statutes/1-5.html	S.D. Codified Laws §1-5-15	date not stated on chapter page
+SD	Day of the American Cowboy		commemorative	SD Legislature Chapter 1-5	https://sdlegislature.gov/api/Statutes/1-5.html	S.D. Codified Laws §1-5-16	date not stated on chapter page
+SD	Peter Norbeck Day		commemorative	SD Legislature Chapter 1-5	https://sdlegislature.gov/api/Statutes/1-5.html	S.D. Codified Laws §1-5-17	date not stated on chapter page
+SD	Medal of Honor Recognition Day		commemorative	SD Legislature Chapter 1-5	https://sdlegislature.gov/api/Statutes/1-5.html	S.D. Codified Laws §1-5-18	date not stated on chapter page
