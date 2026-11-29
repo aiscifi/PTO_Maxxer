@@ -2,7 +2,7 @@
 
 The one state file, rewritten by Claude at the close of each session (skill `pto-close`). Procedure: `CLAUDE.md`. What each file
 is: `README.md`. Standing rules and style: `docs/working-agreement.md`. Rows and statuses: `python3 tools/pto orient`.
-Last updated: 11/29/2026 (chat 49: holiday icons done, v0.7.66 live; the five event rows ordered; state harvest tested on 3 states).
+Last updated: 11/29/2026 (chat 50: the state harvest ran for all 50 states and DC; a synthesized list exists; nothing built).
 
 ## The live page
 
@@ -11,43 +11,54 @@ Last updated: 11/29/2026 (chat 49: holiday icons done, v0.7.66 live; the five ev
 - Live version: **v0.7.66**, version id `1795942346-cd6d`. The next publish label is **v0.7.67**.
 - The page shows its label under its title. Every publish is in `publishes.tsv`. `v0.4.a` is the fallback page.
 
-## Chat 49
+## Chat 50: PTO-157, the harvest (nothing entered `build/`)
 
-- **Icons (PTO-090, Done):** v0.7.64 to v0.7.66. Every day-to-icon assignment is a row of `build/source/icons.tsv` (match
-  `holiday` for federal and employer days). He approved all, the eagle included. Known and left on his word: the second icon of a
-  two-icon cell (10/11/2027) is cut at the cell edge; "don't trace"; a future review may take such things.
-- **Closed on his word:** PTO-090, PTO-190, PTO-193 (Done); PTO-158, PTO-159 (Merged into PTO-185); PTO-202 (Merged into PTO-204).
-  PTO-158: he may still review its status; do not change it unasked. PTO-173 moved to 2.0. New 2.0 rows: PTO-212 to PTO-215.
+All files are in the repository, so the next chat has them after the clone:
 
-## The five rows left in 0.7, in his conceptual order (chat 49)
+- `docs/data-sources/state-harvest/synthesized.tsv`: 1,922 dated rows, one per name and date, with its states, kind, the
+  national event it matches (or `federal`) and tags. `undated.tsv`: the 70 names still without a date. `federal-rule.tsv`.
+- The inputs: `XX.tsv` (first pass), `XX.obs.tsv` (observances rerun), `XX.fix*.tsv` (repairs and dates), `_base-dayoff.tsv`
+  (national day-off tables), `admission-dates.tsv` and `harvest.tsv` in `state-harvest-test/` (the six test states; 50 dates).
+- `python3 tools/state_synth.py` rebuilds the three output files from the inputs. Read `decisions/PTO-157.md`, chat 50.
 
-1. Build the structure: PTO-155 (appears built; open for the reviews).
-2. Identify and populate the inventory: PTO-157.
-3. Curate and categorize: PTO-017.
-4. Provenance and links: PTO-122.
-5. A filtering (or other) control for the 50 states and larger subcategories: PTO-185 (decided, not built).
-   (The mapping of rows to steps is Claude's; he has seen it and not corrected it.)
+His decisions, all recorded there: everything a state designates is harvested; everything gets a date (a month or a week
+needs only its month or week); national takes precedence and carries no state tag, unless states give the day off and it is not
+a federal holiday; every item needs tags and, eventually, a URL; unnamed is identified or dropped; unverified is kept and
+tagged; Confederate days are in the data and their display is PTO-217 (2.0); the dedupe pass comes after the harvest is
+complete enough; the merge into the events comes after that, on his word. New 2.0 rows: PTO-216, PTO-217.
 
-## Next chat opens here: PTO-157, the usage test
+## Next chat opens here
 
-Read `decisions/PTO-157.md` (the chat 49 entries) first. The agreed process: any source, official preferred; harvest everything
-a state designates (day off, commemorative, statehood) with kind, source, link and cite columns; one Haiku agent a state, side
-by side; the main session only merges; nothing enters the event tables before Lief reviews.
+1. **Finish the 70 undated names without asking and without a large run.** His words: he grows impatient with being asked
+   about, or quoted 250k tokens for, dates "findable with the most basic of web searches"; "fantastically unreasonable". So:
+   one search a name from the main session or one small agent, the first plausible source, tagged unverified if it is not
+   official. MO 19, KY 18, TN 13, GA 6, FL 5, MA 3, one each CO DC DE KS MD OH. Take the defaults below; do not ask.
+2. **The dedupe pass** on `synthesized.tsv` (variant names and date wordings of one day still sit apart; 1,922 overstates).
+3. Show him the deduplicated list; then the merge into the events (a new source table through the build; ids permanent).
 
-1. **He decides after reviewing chat 49:** raise the page-read limit (his lean; an undated observance has no value unless it
-   is month-long, but harvesting is cheap and a filter can drop it).
-2. **The test:** another batch of three states. He notes his usage statistics before and after, to learn what 4 to 5 million
-   Haiku tokens for the 48 other states would take from his limits. Tell him before launching, so he can read the "before".
-3. **His three sources** (pasted, so readable): the Wikipedia page on holidays with paid time off ("perhaps enough for the
-   purposes of this version"), incorp.com state closings (when state offices are actually closed), the Alaska archives page of
-   designated days. URLs are in `decisions/PTO-157.md`. Consider them as the base before any statute page.
-4. **Fix before the full run:** the skip rule dropped Juneteenth in Hawaii (keep a federal-named day a state designates); raise
-   the read limit for states with one section a page (Massachusetts: 204 of 226 names undated); Hawaii dates came from a 2017
-   copy; only Hawaii designates a statehood day.
-5. The test table is `docs/data-sources/state-harvest-test/harvest.tsv` (368 rows, unreviewed, not event data).
+## Outstanding questions (defaults Claude takes unless he says otherwise)
 
-After PTO-157: PTO-017 (Spiritual pre-screen not started; the list-length count for his sub-subcategory review is owed), then
-PTO-122, then PTO-185.
+1. Days with no fixed date by design (FL court and local days, Shrove Tuesday, election days; DC university holidays; DE
+   floating holidays; CO and TN days of fasting): default, keep those with a rule (Easter-linked, election day) and drop the rest.
+2. Michigan: its observances are governor proclamations, not statute. Default: holidays only; proclamations not harvested.
+3. Colorado: 24 observances from his 109 resolution titles. Default: treat as recurring; the three that vary by year are tagged.
+4. New Hampshire, Louisiana, Nebraska: thin (no list found, one section, one day). Default: one more search each, then leave.
+5. Rows from dated copies or copies of refused official pages (CA 2010, MT 2005, HI 2017, AR 2016, MN 2018, IL 2021, CT and
+   WI 2023, WV 2015, SD unofficial): default, keep and tag; recheck West Virginia when its site returns.
+6. Alaska: days off come from the national tables only; his link https://doa.alaska.gov/calendar/ is unread (he pasted it in
+   chat 50, so it must be reached by a search or pasted again). Conflicts to settle in the dedupe: MT American Indian Heritage
+   Day (two rules), NJ Juneteenth (two rules).
+7. After PTO-157: PTO-017, PTO-122, PTO-185, in his order. PTO-185 (the state filter) matters more now: about 1,500 state-only rows.
+
+## How the harvest runs (learned in chat 50)
+
+- A fetch is allowed without a prompt only for a link he typed in the same chat, a search result, or a link on a fetched page.
+  A link from a repository file prompts; in an agent nobody can answer, so it fails. Agents search first.
+- One Haiku agent costs about 70k tokens to start and about 20k more a state; 7 or 8 states an agent; 8 agents side by side
+  took 3 to 6 minutes and about 900k tokens, which moved his 5-hour meter about 6 points and the week about 1.
+- Agents write files and return a few lines; the main session only runs `state_synth.py`. Extracts are a small model's reading.
+- Agents make stray calls to tools outside their task (device shell, schedule, artifact). Name the allowed tools in the prompt.
+- Official statute sites that refuse robots: app.leg.wa.gov, cga.ct.gov, docs.legis.wisconsin.gov; malegislature.gov works.
 
 ## The course (Lief, chat 42)
 
@@ -56,24 +67,12 @@ PTO-122, then PTO-185.
    state the rule and what would change, build on his word. Auto-plan and the card functions are final for shipping.
 3. PTO-145: do not ask. The generated sweep waits until after the release. v0.7.46 is unreviewed (PTO-192).
 
-## Rules that carry over
-
-- Event data: a change to any event is a new row in `curation.tsv`, never an edit to a source or to `events.tsv`. Names and
-  dates only are taken from any source; aggregators are finding aids and link targets. Data file license CC BY-SA 4.0.
-- "This tool will not promote celebrations rooted in slavery nor the confederacy. Observations are appropriate" (Lief, chat 34).
-  It applies at curation to harvested state days (Texas lists Confederate Heroes Day as a day off).
-- Fetching: only URLs returned by a search, linked from a fetched page, or pasted by Lief. In the chat 49 test, Haiku agents
-  searched and read pages with no permission prompt; if an agent's prompt ever appears, he cannot answer it, so fall back to
-  the main session.
-- He does not want Fable time spent on harvesting: agents do the reading, the main session merges.
-- Kept on his word: a Major event on a day off gets a card and no PTO request; card centre and card x stay different.
-
 ## Open gaps
 
 1. The page test covers PTO days, cards, events, reminders and Auto-plan (23 named cases); nothing tests the Events lists' look,
-   the icons, the Inputs panel, accrual, the request texts or the layout. The generated sweep was not run since v0.7.55 and its
-   script was only partly kept up: expect to repair it first. It waits for after the release.
+   the icons, the Inputs panel, accrual, the request texts or the layout. The generated sweep waits for after the release.
 2. `docs/layout.md`, `public-release.md`, `build.md`, `data-tables.md`, `what-it-is.md` and `competitors.md` date from chat 13;
    correct one when it is next touched. `data-tables.md` lists neither the `auto_*` settings nor the `holiday` rows of `icons.tsv`.
 3. `docs/rollover.md` was written from the scripts, not from a run; dropping the first year is untested.
 4. `#i-feather` is in the page and unused. A comment above `BANK_ICON` in `build/page/script.js` still says the map lives there.
+5. Carried from chat 49: PTO-158 he may still review; the two-icon cell on 10/11/2027 is cut at the edge, left on his word.

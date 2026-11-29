@@ -34,6 +34,8 @@ The chat-13 originals are in `docs/history/`.
   presenting it, in dark theme too, and check it against `docs/ux-invariants.md`.
 - Measure before agreeing or disagreeing with a reported defect, and read the record before the code.
 - A settled point is not put to him again: read the row's `decisions/` file before asking anything about it.
+- A fact a basic web search finds (the date of a named day) is found, by the cheapest means, and reported. It is not put to
+  him as a question, and no large token run is quoted for it (Lief, chat 50: "fantastically unreasonable").
 - What he reports about the cards is checked against `docs/pto-rules.md`, section 8, first: a result that matches a case
   there is a rule to revisit, not a bug. A control he says cannot be clicked is tried with real mouse clicks and hover.
 - Do the simple thing to the file in front of you, and write less into the record.
