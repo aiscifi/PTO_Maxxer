@@ -116,6 +116,7 @@ PTO-213	UX	2.0		Open	backlog	The mobile counterpart of the modifier-click action
 PTO-214	Calendar	2.0		Open	backlog	Event corrections: an option to modify an existing event, and a way for a user to submit a revision, deletion or change to an email address				Lief, chat 49
 PTO-215	Research	2.0		Open	backlog	A periodic agent that identifies and retrieves each state's designated days from the official state legislative data				Lief, chat 49; follows the PTO-157 harvest
 PTO-216	UX	2.0		Open	backlog	Personal Reminders: a preloaded set of custom icons to choose from when adding a reminder day (cake for a birthday, heart for an anniversary, and the like)				Lief, chat 50
+PTO-217	Calendar	2.0		Open	backlog	Days rooted in slavery or the Confederacy: decide whether and how the tool displays them (the harvested state days are kept in the data)				Lief, chat 50; reopens the chat 34 rule for display
 PTO-048	Planner	3.0		Open	backlog	Accrual timeline	Medium	Medium	C13d	Depends on whether PTO accrues per pay period.
 PTO-049	Release	3.0		Open	backlog	Additional languages	Low	High	C15	US bank niche
 PTO-050	Planner	3.0		Open	backlog	Hours-based PTO planner (was half-day PTO)	Medium	High	S1	Excluded as an assumption in chat 1, never revisited.
