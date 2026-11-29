@@ -1,0 +1,26 @@
+# PTO-157: harvested rows left out of the list, with the reason (chat 51, default 1: no date by design and no rule).
+state	name	date_rule
+FL	Court holidays (Rosh Hashanah, Yom Kippur, Good Friday)	set by each chief circuit judge; the three days are in the list under their own names
+FL	Rosh Hashanah, Yom Kippur, and Good Friday	the same section, a second copy
+FL	Gasparilla Day (Hillsborough County)	a county day with no date in the statute
+OH	Any day appointed and recommended by the Governor or the President as a holiday	no date by design
+OH	Year of the Veteran	a year (2008), not a day
+RI	Days appointed as holidays by the governor, General Assembly, President, or Congress	no date by design
+DC	University of the District of Columbia holidays	set by the university board each year
+DE	Floating holidays (2)	set by policy each year
+CO	Days of fasting, prayer, or thanksgiving	appointed, no date by design
+TN	Days of fasting or thanksgiving	appointed, no date by design
+KY	Declaration of day of mourning	declared, no date by design
+MO	POW/MIA flag display	a flag rule, not a day
+FL	Gasparilla Day	a county day with no date in the statute
+KY	Barrier Awareness Day -- Disability Day	split into its two days
+KY	Coal Miners Appreciation Week -- Coal Truck Driver Appreciation Day	split into its two parts
+KY	Commonwealth Cleanup week -- Environmental Education Month	split into its two parts
+MO	Missouri Bicycle Month and Day	split into its two parts
+MO	Walk and Bike to School Month and Day	split into its two parts
+MO	June's Week and Rare Pediatric Disease Week	section 9.501 is in 2026 bill text only, not the enacted chapter
+MO	Show-Me Compassionate Medical Education Day	set by a committee each year, no date in the statute
+MO	Show-Me Freedom from Opioid Addiction Decade	a decade (2018 to 2028), not a day
+MA	Boy Scout Week	the statute calls for a proclamation and gives no date
+MA	Traffic Safety Week	the statute calls for a proclamation and gives no date
+MA	Veteran Firemen's Muster Day	the statute calls for a proclamation and gives no date
