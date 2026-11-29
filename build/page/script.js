@@ -81,8 +81,8 @@ const ICON_PREFIX = META.icons.filter(r => r.match === "prefix");
 // PTO-085: icons.tsv carries no rule for the Federal holidays, and that file is data we cannot
 // rebuild in a page-code-only session, so the map lives here as display copy -- alongside DROP_TAIL,
 // and flagged to move into a table with it at 0.7.
-const BANK_ICON = { ny: "star", mlk: "dove", pres: "column", mem: "wreath", jun: "burst",
-                    ind: "flag", lab: "briefcase", ipd: "feather", vet: "medal", thx: "turkey", xmas: "tree" };
+// PTO-090: the holiday-to-icon map is the holiday rows of icons.tsv.
+const BANK_ICON = Object.fromEntries(META.icons.filter(r => r.match === "holiday").map(r => [r.text, r.icon]));
 const bankIconOf = id => BANK_ICON[String(BANK_BY_ID[id]?.of ?? "").replace(/\d+$/, "")] || null;
 const iconFor = e => e.bank ? bankIconOf(e.bank)
   : ICON_EXACT.get(e.n) || ICON_PREFIX.find(r => e.n.startsWith(r.text))?.icon || null;
