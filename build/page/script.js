@@ -1470,7 +1470,7 @@ function sugCard(G, B) {
 function autoSolve(cands, budget, o) {
   const C = cands.slice().sort((p, q) => p.a - q.a || p.b - q.b), T = C.map(() => new Map());
   const sq = (w, d) => w && d < o.gap ? w * (1 - d / o.gap) ** 2 : 0;   // squared since v0.7.61: a break goes to the widest gap, not to the first one
-  // o.wk(c), o.wkW (v0.7.61, time balance): two picks that both pass o.wk and stand closer than gap days lose up to wkW, whatever
+  // o.wk(c), o.wkW (v0.7.61, time balance): two picks that both pass o.wk and stand closer than gap days lose wkW, whatever
   // is picked between them. The state then also carries the last such pick while it is still within gap days.
   const wk = o.wk && o.wkW ? o.wk : null;
   let best = null;
@@ -1486,7 +1486,7 @@ function autoSolve(cands, budget, o) {
     for (let j = 0; j < i; j++) { const p = C[j]; if (c.a < p.b + 3) continue;
       const lastY = p.c1 ? p.y1 : p.y0;
       for (const [key, st] of T[j]) { let lw = st.lw, w = 0;
-        if (lw >= 0) { const d = c.a - C[lw].b - 1; if (d >= o.gap) lw = -1; else if (mine) w = sq(o.wkW, d); }
+        if (lw >= 0) { const d = c.a - C[lw].b - 1; if (d >= o.gap) lw = -1; else if (mine) w = o.wkW; }   // flat since v0.7.63 (Lief, chat 48): inside the window the holiday order chooses, not the distance
         put(c.y0 === lastY ? st.u : 0, st.s + c.v - sq(o.gapW, c.a - p.b - 1) - w, [j, key], mine ? i : lw); } }
     for (const [key, st] of T[i]) if (!best || st.s > best.s + 1e-6) best = { s: st.s, i, key };
   });

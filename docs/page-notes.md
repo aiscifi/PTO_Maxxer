@@ -433,3 +433,5 @@ whose own anchor holds day i; `T.mirrors`, `T.all`, `T.head`, `T.pipsN`, `T.pipS
 **v0.7.61 (chat 48, PTO-201).** `autoSolve`: both penalties squared (`sq`); optional `o.wk`, `o.wkW`: state key is `days|last wk pick`, the last `wk` pick is dropped once a candidate stands `gap` days past it. `autoPlan`: `solve(list, bud, shape, must, bal)`; Weeks and Balanced weeks pass `bal`; `near` is a plain sum scaled by `AUTO_GAP`; Extended reads the cap from `auto_band_ext` (12,23). 19 Auto-plan cases.
 
 **v0.7.62 (chat 48, PTO-201).** `autoPlan` offers from `[...SUGS not at rest, ...BRKS]` (a card first, so `seen` keeps its side). `solve(list, bud, shape, must, wk, use)`: with `use` false a pass scores `AUTO_USE` a break of the shape less `AUTO_COST` a PTO day. Extended: `size` = whole Monday-to-Friday weeks in the break, capped at `META.auto.extWeeks`, 0 past `auto_band_ext`'s cap; one pass a size, each holding the last in `must`. `AUTO_BAL` 3000. `auto_band_week` 7,11.
+
+**v0.7.63 (chat 48, PTO-201).** `autoSolve`: the `wk` penalty is flat (`o.wkW`) inside the gap.
