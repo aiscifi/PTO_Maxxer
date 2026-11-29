@@ -106,7 +106,7 @@ PTO-086	Planner	2.0		Open	backlog	Multi-holiday-calendar selector	High	High	NEW3
 PTO-123	Calendar	2.0		Open	backlog	Non-US countries, part 1: Canada and Mexico (Greenland, as Denmark, perhaps here: TBD)	Medium	High		Added by Lief, chat 20. One country at a time, official sources first, marked complete in a registry.
 PTO-147	Planner	2.0		Open	backlog	Evaluate: truncate a full-year plan into another plan at a specific date, carrying its PTO over as pre-existing	Low	High		Lief, chat 30. May never be used: effort/reward evaluation first
 PTO-150	Export	2.0		Open	backlog	My plan PDF as a formatted plan with boxes and drawings	Medium	High		Lief, chat 30
-PTO-158	Calendar	2.0		Open	backlog	Identify all state-specific election days	Low	Medium		Lief, chat 33. State election days move to their own category.
+PTO-158	Calendar	2.0		Merged	backlog	Identify all state-specific election days	Low	Medium		Closed by Lief, chat 49: handled through filtering, PTO-185
 PTO-160	Calendar	2.0		Open	backlog	Non-US countries, part 2: outside North America, country by country	Medium	High		Split from PTO-123 by Lief, chat 34
 PTO-176	Calendar	2.0		Open	backlog	Regional tag on events and subcategories; tiers and sport subcategories by country	Medium	High		Lief, chat 37; comment before implementing
 PTO-182	Calendar	2.0		Open	backlog	Day details: a link in the name for more events, and a short summary of the marked day shown between the item and the not-on-calendar list	Medium	High		Lief, chat 40; version not set; text only where no copyright issue
