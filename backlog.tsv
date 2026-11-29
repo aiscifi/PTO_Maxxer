@@ -11,7 +11,7 @@ PTO-155	Calendar	0.7	4	In progress	backlog	Event structure: permanent event ids,
 PTO-139	Calendar	0.7	5	Done	backlog	Break naming by tier, and a user pin of a whole subcategory to a tier	High	Medium		Rescoped by Lief, chat 36. Tiers 0 to 2 name a break; pin sits in Show on calendar, kept with the plan
 PTO-157	Calendar	0.7	5	Open	backlog	State list: legal holidays and statehood days for every US state and DC, from each state's statute	Medium	Medium		Lief, chat 33: the State & local list is thin. Includes the Patriots' Day check.
 PTO-159	Planner	0.7	6	Open	backlog	Evaluate asking the user's state, so state day-off holidays can join Employer Holidays, build a PTO Maxxer card, or both	High	Medium		Lief, chat 33. Rests on the day-off marker on a place tag (PTO-155).
-PTO-090	Calendar	0.7	7	Open	backlog	Review the Federal holiday iconography	Low-Med	Low-Med	NEW42	Added by Lief, chat 16.
+PTO-090	Calendar	0.7	7	In progress	backlog	Review the Federal holiday iconography	Low-Med	Low-Med	NEW42	Added by Lief, chat 16.
 PTO-122	Calendar	0.7	10	Open	backlog	Event provenance, last in 0.7: origin search over the whole list, unknown-origin and claimed-rights days, full license review	High	High		Added by Lief, chat 20. Umbrella for the 0.7 data effort: re-source every entry independently of calendarr.
 PTO-154	UX	0.7		Done	backlog	Auto-plan as its own section in the PTO Maxxer pane, collapsed by default				Lief, chat 32: for simplicity and efficiency
 PTO-162	Calendar	0.7		Done	backlog	Sporting events: identify more major events and set their tier (major ones join Popular days)	Medium	Low		Asked by Lief, chat 34. Super Bowl set to tier 2 at v0.7.e; the Preakness is not major
@@ -37,7 +37,7 @@ PTO-186	UX	0.7		Done	backlog	Events lists: the month heading reads like an Off r
 PTO-189	UX	0.7		Done	backlog	Events lists: what is on the calendar is listed first, above a thin rule, then the rest in date order	Medium	Low		Lief, chat 40
 PTO-190	Planner	0.7		In progress	backlog	Official as a state any event can take: an employer's paid day off that is not a US holiday	High	High		Lief, chat 40; proposal given, not built
 PTO-191	UX	0.7		Done	backlog	Events lists and search results: the date of an event in the font of its title		Low		Lief, chat 41
-PTO-193	Planner	0.7		In progress	backlog	A promoted event's PTO day is a block edge to other cards; Auto-plan builds on its card		Medium		Reopened 11/27/2026: P1 fails on v0.7.47. To be met by the Maxxer Day model (PTO-195). Not done until every condition is satisfied
+PTO-193	Planner	0.7		Done	backlog	A promoted event's PTO day is a block edge to other cards; Auto-plan builds on its card		Medium		Closed by Lief, chat 49: met by the card model (PTO-209, v0.7.58) and Auto-plan (PTO-201, v0.7.63)
 PTO-201	Planner	0.7		Done	backlog	Auto-plan: Lief's review of what each strategy selects (two scenarios, holiday priority order)		Large		Lief, chat 43. Record only: no algorithm change until P1 to P9 are resolved and each comment is analyzed for impact
 PTO-202	Calendar	0.7		Open	backlog	The 2028 calendar stays on screen with the 2028 pill in the calendar view deselected		Small		Lief, chat 43, on v0.7.47. Not yet reproduced or traced
 PTO-203	UX	0.7		Done	backlog	PTO Maxxer: distinct chevron looks (available, over balance, unavailable) and the over-balance outline without hover		Low		Lief, chat 45
