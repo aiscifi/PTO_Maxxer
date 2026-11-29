@@ -34,8 +34,9 @@ class Ev:
     def alias(s, n):
         if n and n.lower() != s.name.lower() and n not in s.al: s.al.append(n)
 
-def identify(rows, opt, country_code):
-    """rows: [doy, name, path, popular, src, aliases]. opt: {(doy, name, path)} of optional (not statutory) region rows."""
+def identify(rows, opt, nooff, country_code):
+    """rows: [doy, name, path, popular, src, aliases]. opt: {(doy, name, path)} of optional (not statutory) region rows;
+    nooff: those a state designates without a day off (PTO-219). A place keeps the strongest marker any of its rows gives."""
     E = {}
     for doy, name, path, pop, src, al in rows:
         parts = path.split('/'); top = parts[0]; place = None; as_ = ''
@@ -53,9 +54,10 @@ def identify(rows, opt, country_code):
         d = e.dates.setdefault(doy, [set() if top == 'region' else None, as_])
         if place:
             if d[0] is not None: d[0].add(place)
-            o = 'optional' if (doy, name + (SUB if as_ else ''), path) in opt else 'yes'
+            k3 = (doy, name + (SUB if as_ else ''), path)
+            o = 'optional' if k3 in opt else '' if k3 in nooff else 'yes'
             cur = e.places.get(place)
-            e.places[place] = [o if cur is None or cur[0] == o else 'yes', '']
+            e.places[place] = [o if cur is None or cur[0] == o or not cur[0] else cur[0] if not o else 'yes', '']
     for e in E.values():
         if e.cat.startswith('region/'): e.name = sorted(e.names.items(), key=lambda t: (-t[1], t[0]))[0][0]
         for d in e.dates.values():

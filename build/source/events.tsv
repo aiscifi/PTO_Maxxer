@@ -5127,3 +5127,1615 @@ E05122	relig||Vestalia begins	Vestalia begins	relig/Pagan & folk	religious	gener
 E05123	relig||Yom HaAtzma'ut	Yom HaAtzma'ut	relig/Jewish	religious	general	4	added		yes
 E05124	relig||Yom HaShoah	Yom HaShoah	relig/Jewish	religious	general	4	added		yes
 E05125	relig||Yom HaZikaron	Yom HaZikaron	relig/Jewish	religious	general	4	added		yes
+E05126	region|US|"mighty oregon" day	"Mighty Oregon" Day	region/US	observance	state	4	state		yes
+E05127	region|US|'olelo hawai'i month	'Olelo Hawai'i Month	region/US	observance	state	4	state		yes
+E05128	region|US|1994 genocide against the tutsi in rwanda remembrance day	1994 Genocide Against the Tutsi in Rwanda Remembrance Day	region/US	observance	state	4	state_unv		yes
+E05129	region|US|22q11.2 deletion syndrome day	22q11.2 Deletion Syndrome Day	region/US	observance	state	4	state		yes
+E05130	region|US|4-h week	4-H Week	region/US	observance	state	4	state		yes
+E05131	region|US|529 awareness day	529 Awareness Day	region/US	observance	state	4	state_unv		yes
+E05132	region|US|6888th central postal directory battalion day	6888th Central Postal Directory Battalion Day	region/US	observance	state	4	state		yes
+E05133	region|US|9/11 heroes' day	9/11 Heroes' Day	region/US	observance	state	4	state		yes
+E05134	region|US|a day in the life - type 1 diabetes day	A Day in the Life - Type 1 Diabetes Day	region/US	observance	state	4	state		yes
+E05135	region|US|a day of prayer for kentucky's students	A Day of Prayer for Kentucky's Students	region/US	observance	state	4	state		yes
+E05136	region|US|a day of remembrance: japanese american evacuation	A Day of Remembrance: Japanese American Evacuation	region/US	observance	state	4	state		yes
+E05137	region|US|a day to honor the signing of the americans with disabilities act	A Day to Honor the Signing of the Americans with Disabilities Act	region/US	observance	state	4	state_unv		yes
+E05138	region|US|a day to remember	A Day to Remember	region/US	observance	state	4	state		yes
+E05139	region|US|a week to remember persons who have a disability or are shut-in	A Week to Remember Persons who have a Disability or are Shut-in	region/US	observance	state	4	state		yes
+E05140	region|US|abbey gate remembrance day	Abbey Gate Remembrance Day	region/US	observance	state	4	state		yes
+E05141	region|US|abolition commemoration day	Abolition Commemoration Day	region/US	observance	state	4	state		yes
+E05142	region|US|abraham lincoln day	Abraham Lincoln Day	region/US	observance	state	4	state		yes
+E05143	region|US|acadian day	Acadian Day	region/US	observance	state	4	state		yes
+E05144	region|US|acupuncture and herbal medicine day	Acupuncture and Herbal Medicine Day	region/US	observance	state	4	state_unv		yes
+E05145	region|US|adrenal disease awareness month	Adrenal Disease Awareness Month	region/US	observance	state	4	state_unv		yes
+E05146	region|US|adult education and family literacy week	Adult Education and Family Literacy Week	region/US	observance	state	4	state_unv		yes
+E05147	region|US|adult onset disability awareness month	Adult Onset Disability Awareness Month	region/US	observance	state	4	state		yes
+E05148	region|US|adult vaccine preventable disease awareness and improvement month	Adult Vaccine Preventable Disease Awareness and Improvement Month	region/US	observance	state	4	state		yes
+E05149	region|US|advance directive awareness week	Advance Directive Awareness Week	region/US	observance	state	4	state		yes
+E05150	region|US|affordable housing awareness month	Affordable Housing Awareness Month	region/US	observance	state	4	state		yes
+E05151	region|US|african american soldiers' contribution to building the alaska highway day	African American Soldiers' Contribution to Building the Alaska Highway Day	region/US	observance	state	4	state		yes
+E05152	region|US|ageism awareness day	Ageism Awareness Day	region/US	observance	state	4	state_unv		yes
+E05153	region|US|agent orange awareness month	Agent Orange Awareness Month	region/US	observance	state	4	state		yes
+E05154	region|US|agent orange health awareness month	Agent Orange Health Awareness Month	region/US	observance	state	4	state		yes
+E05155	region|US|agriculture day	Agriculture Day	region/US	observance	state	4	state		yes
+E05156	region|US|agriculture literacy week	Agriculture Literacy Week	region/US	observance	state	4	state		yes
+E05157	region|US|alabama peace officers' memorial day	Alabama Peace Officers' Memorial Day	region/US	observance	state	4	state		yes
+E05158	region|US|alaska agriculture day	Alaska Agriculture Day	region/US	observance	state	4	state		yes
+E05159	region|US|alaska firefighters' day	Alaska Firefighters' Day	region/US	observance	state	4	state		yes
+E05160	region|US|alaska flag day	Alaska Flag Day	region/US	observance	state	4	state		yes
+E05161	region|US|alaska history week	Alaska History Week	region/US	observance	state	4	state		yes
+E05162	region|US|alaska law enforcement officers' day	Alaska Law Enforcement Officers' Day	region/US	observance	state	4	state		yes
+E05163	region|US|alaska mining day	Alaska Mining Day	region/US	observance	state	4	state		yes
+E05164	region|US|alaska national guard day	Alaska National Guard Day	region/US	observance	state	4	state		yes
+E05165	region|US|alaska native heritage month	Alaska Native Heritage Month	region/US	observance	state	4	state		yes
+E05166	region|US|alaska public gardens day	Alaska Public Gardens Day	region/US	observance	state	4	state		yes
+E05167	region|US|alaska territorial guard day	Alaska Territorial Guard Day	region/US	observance	state	4	state		yes
+E05168	region|US|alaska wild salmon day	Alaska Wild Salmon Day	region/US	observance	state	4	state		yes
+E05169	region|US|albert pujols day	Albert Pujols Day	region/US	observance	state	4	state		yes
+E05170	region|US|albert schweitzer's reverence for life day	Albert Schweitzer's Reverence for Life Day	region/US	observance	state	4	state		yes
+E05171	region|US|alcohol awareness and underage drinking prevention month	Alcohol Awareness and Underage Drinking Prevention Month	region/US	observance	state	4	state_unv		yes
+E05172	region|US|alcohol awareness for new jersey youth month	Alcohol Awareness for New Jersey Youth Month	region/US	observance	state	4	state		yes
+E05173	region|US|alcohol awareness week	Alcohol Awareness Week	region/US	observance	state	4	state		yes
+E05174	region|US|alexander disease day	Alexander Disease Day	region/US	observance	state	4	state_unv		yes
+E05175	region|US|alice paul day	Alice Paul Day	region/US	observance	state	4	state		yes
+E05176	region|US|all for the kids awareness day	All for the Kids Awareness Day	region/US	observance	state	4	state		yes
+E05177	region|US|alloimmunization and hdfn awareness day	Alloimmunization and HDFN Awareness Day	region/US	observance	state	4	state_unv		yes
+E05178	region|US|alpha phi alpha day	Alpha Phi Alpha Day	region/US	observance	state	4	state		yes
+E05179	region|US|alpha-1 antitrypsin deficiency awareness month	Alpha-1 Antitrypsin Deficiency Awareness Month	region/US	observance	state	4	state		yes
+E05180	region|US|alpha-gal syndrome awareness month	Alpha-Gal Syndrome Awareness Month	region/US	observance	state	4	state		yes
+E05181	region|US|als awareness day	ALS Awareness Day	region/US	observance	state	4	state		yes
+E05182	region|US|alzheimer's and brain awareness month	Alzheimer's and Brain Awareness Month	region/US	observance	state	4	state		yes
+E05183	region|US|alzheimer's and related dementias awareness day	Alzheimer's and Related Dementias Awareness Day	region/US	observance	state	4	state_unv		yes
+E05184	region|US|alzheimer's awareness day	Alzheimer's Awareness Day	region/US	observance	state	4	state		yes
+E05185	region|US|alzheimer's disease awareness day	Alzheimer's Disease Awareness Day	region/US	observance	state	4	state		yes
+E05186	region|US|amateur radio week	Amateur Radio Week	region/US	observance	state	4	state_unv		yes
+E05187	region|US|ameloblastoma awareness day	Ameloblastoma Awareness Day	region/US	observance	state	4	state		yes
+E05188	region|US|american allies day	American Allies Day	region/US	observance	state	4	state		yes
+E05189	region|US|american creed day	American Creed Day	region/US	observance	state	4	state		yes
+E05190	region|US|american flag week	American Flag Week	region/US	observance	state	4	state		yes
+E05191	region|US|american founders and constitution month	American Founders and Constitution Month	region/US	observance	state	4	state		yes
+E05192	region|US|american founders' month	American Founders' Month	region/US	observance	state	4	state		yes
+E05193	region|US|american history month	American History Month	region/US	observance	state	4	state		yes
+E05194	region|US|american indian day	American Indian Day	region/US	observance	state	4	state		yes
+E05195	region|US|american indian heritage day	American Indian Heritage Day	region/US	observance	state	4	state		yes
+E05196	region|US|american indian heritage month	American Indian Heritage Month	region/US	observance	state	4	state		yes
+E05197	region|US|american indian heritage week	American Indian Heritage Week	region/US	observance	state	4	state		yes
+E05198	region|US|american indian month	American Indian Month	region/US	observance	state	4	state		yes
+E05199	region|US|american loyalty day	American Loyalty Day	region/US	observance	state	4	state		yes
+E05200	region|US|american patriotism month	American Patriotism Month	region/US	observance	state	4	state		yes
+E05201	region|US|american's creed day	American's Creed Day	region/US	observance	state	4	state		yes
+E05202	region|US|americorps week	AmeriCorps Week	region/US	observance	state	4	state_unv		yes
+E05203	region|US|amyloidosis awareness month	Amyloidosis Awareness Month	region/US	observance	state	4	state		yes
+E05204	region|US|andrew jackson day	Andrew Jackson Day	region/US	observance	state	4	state		yes
+E05205	region|US|animal care and control appreciation week	Animal Care and Control Appreciation Week	region/US	observance	state	4	state		yes
+E05206	region|US|ann petry day	Ann Petry Day	region/US	observance	state	4	state		yes
+E05207	region|US|annapolis charter day	Annapolis Charter Day	region/US	observance	state	4	state		yes
+E05208	region|US|annie glenn communication disorders awareness day	Annie Glenn Communication Disorders Awareness Day	region/US	observance	state	4	state		yes
+E05209	region|US|anniversary of death of general lafayette	Anniversary of death of General Lafayette	region/US	observance	state	4	state		yes
+E05210	region|US|anniversary of death of general pulaski	Anniversary of death of General Pulaski	region/US	observance	state	4	state		yes
+E05211	region|US|anniversary of enlistment of deborah samson	Anniversary of enlistment of Deborah Samson	region/US	observance	state	4	state		yes
+E05212	region|US|anniversary of mecklenburg declaration of independence	Anniversary of Mecklenburg Declaration of Independence	region/US	observance	state	4	state		yes
+E05213	region|US|anniversary of signing of halifax resolves	Anniversary of signing of Halifax Resolves	region/US	observance	state	4	state		yes
+E05214	region|US|anniversary of the birthdays of lincoln and washington	Anniversary of the birthdays of Lincoln and Washington	region/US	observance	state	4	state		yes
+E05215	region|US|anthony j. dimond day	Anthony J. Dimond Day	region/US	observance	state	4	state		yes
+E05216	region|US|anti-bullying month	Anti-Bullying Month	region/US	observance	state	4	state		yes
+E05217	region|US|anti-hunger day	Anti-Hunger Day	region/US	observance	state	4	state_unv		yes
+E05218	region|US|antibiotic awareness week	Antibiotic Awareness Week	region/US	observance	state	4	state_unv		yes
+E05219	region|US|aortic aneurysm awareness day	Aortic Aneurysm Awareness Day	region/US	observance	state	4	state		yes
+E05220	region|US|appendix cancer awareness month	Appendix Cancer Awareness Month	region/US	observance	state	4	state_unv		yes
+E05221	region|US|apprenticeship week	Apprenticeship Week	region/US	observance	state	4	state_unv		yes
+E05222	region|US|aquatic invasive species awareness week	Aquatic Invasive Species Awareness Week	region/US	observance	state	4	state_unv		yes
+E05223	region|US|arbor and bird day	Arbor and Bird Day	region/US	observance	state	4	state		yes
+E05224	region|US|arbor day and arbor week	Arbor Day and Arbor Week	region/US	observance	state	4	state		yes
+E05225	region|US|arbor week	Arbor Week	region/US	observance	state	4	state		yes
+E05226	region|US|archeological awareness and historic preservation month	Archeological Awareness and Historic Preservation Month	region/US	observance	state	4	state		yes
+E05227	region|US|are you dense? breast cancer awareness day	Are You Dense? Breast Cancer Awareness Day	region/US	observance	state	4	state		yes
+E05228	region|US|arkansas teachers' day	Arkansas Teachers' Day	region/US	observance	state	4	state		yes
+E05229	region|US|armed services, peace officer, first responder, and dual service recognition day	Armed Services, Peace Officer, First Responder, and Dual Service Recognition Day	region/US	observance	state	4	state		yes
+E05230	region|US|armenian genocide remembrance day	Armenian Genocide Remembrance Day	region/US	observance	state	4	state_unv		yes
+E05231	region|US|armenian martyrs' day	Armenian Martyrs' Day	region/US	observance	state	4	state		yes
+E05232	region|US|armenian-american heritage month	Armenian-American Heritage Month	region/US	observance	state	4	state		yes
+E05233	region|US|armistice day (veterans day) school exercises	Armistice Day (Veterans Day) school exercises	region/US	observance	state	4	state		yes
+E05234	region|US|armistice day or veterans' day	Armistice Day or Veterans' Day	region/US	observance	state	4	state		yes
+E05235	region|US|army and navy union day	Army and Navy Union Day	region/US	observance	state	4	state		yes
+E05236	region|US|aromatic l-amino acid decarboxylase deficiency awareness day	Aromatic L-Amino Acid Decarboxylase Deficiency Awareness Day	region/US	observance	state	4	state		yes
+E05237	region|US|arthritis awareness day	Arthritis Awareness Day	region/US	observance	state	4	state		yes
+E05238	region|US|arthritis awareness month	Arthritis Awareness Month	region/US	observance	state	4	state		yes
+E05239	region|US|arthrogryposis multiplex congenita awareness day	Arthrogryposis Multiplex Congenita Awareness Day	region/US	observance	state	4	state		yes
+E05240	region|US|ashley johnson-barr day	Ashley Johnson-Barr Day	region/US	observance	state	4	state		yes
+E05241	region|US|asian culture day	Asian Culture Day	region/US	observance	state	4	state		yes
+E05242	region|US|asian pacific american heritage month	Asian Pacific American Heritage Month	region/US	observance	state	4	state		yes
+E05243	region|US|ask (asking saves kids) day	ASK (Asking Saves Kids) Day	region/US	observance	state	4	state		yes
+E05244	region|US|asperger's syndrome awareness week	Asperger's Syndrome Awareness Week	region/US	observance	state	4	state		yes
+E05245	region|US|assistance animal recognition day	Assistance Animal Recognition Day	region/US	observance	state	4	state		yes
+E05246	region|US|asthma and allergy awareness month	Asthma and Allergy Awareness Month	region/US	observance	state	4	state_unv		yes
+E05247	region|US|asthma awareness month	Asthma Awareness Month	region/US	observance	state	4	state		yes
+E05248	region|US|attention deficit/hyperactivity disorder awareness day	Attention Deficit/Hyperactivity Disorder Awareness Day	region/US	observance	state	4	state		yes
+E05249	region|US|aunt's and uncle's day	Aunt's and Uncle's Day	region/US	observance	state	4	state		yes
+E05250	region|US|austrian-american day	Austrian-American Day	region/US	observance	state	4	state		yes
+E05251	region|US|autism acceptance week	Autism Acceptance Week	region/US	observance	state	4	state		yes
+E05252	region|US|autism awareness month	Autism Awareness Month	region/US	observance	state	4	state		yes
+E05253	region|US|autistic awareness month	Autistic Awareness Month	region/US	observance	state	4	state		yes
+E05254	region|US|autoimmune awareness month	Autoimmune Awareness Month	region/US	observance	state	4	state_unv		yes
+E05255	region|US|avalanche awareness month	Avalanche Awareness Month	region/US	observance	state	4	state		yes
+E05256	region|US|avalanche awareness week	Avalanche Awareness Week	region/US	observance	state	4	state		yes
+E05257	region|US|awareness day for individuals with intellectual and developmental disabilities	Awareness Day for Individuals with Intellectual and Developmental Disabilities	region/US	observance	state	4	state_unv		yes
+E05258	region|US|aynor harvest hoe-down festival weekend	Aynor Harvest Hoe-Down Festival Weekend	region/US	observance	state	4	state		yes
+E05259	region|US|baha'i new year's day	Baha'i New Year's Day	region/US	observance	state	4	state		yes
+E05260	region|US|baker service appreciation day	Baker Service Appreciation Day	region/US	observance	state	4	state		yes
+E05261	region|US|barber recognition day	Barber Recognition Day	region/US	observance	state	4	state		yes
+E05262	region|US|barber, beauty, and health month	Barber, Beauty, and Health Month	region/US	observance	state	4	state		yes
+E05263	region|US|barbers' day	Barbers' Day	region/US	observance	state	4	state		yes
+E05264	region|US|bartter syndrome awareness day	Bartter Syndrome Awareness Day	region/US	observance	state	4	state		yes
+E05265	region|US|bastogne day	Bastogne Day	region/US	observance	state	4	state		yes
+E05266	region|US|bataan-corregidor day	Bataan-Corregidor Day	region/US	observance	state	4	state		yes
+E05267	region|US|battle of plattsburgh day	Battle of Plattsburgh Day	region/US	observance	state	4	state		yes
+E05268	region|US|battle of st. louis memorial day	Battle of St. Louis Memorial Day	region/US	observance	state	4	state		yes
+E05269	region|US|battleship massachusetts memorial day	Battleship Massachusetts Memorial Day	region/US	observance	state	4	state		yes
+E05270	region|US|believe in gianna day	Believe in Gianna Day	region/US	observance	state	4	state		yes
+E05271	region|US|better hearing and speech month	Better Hearing and Speech Month	region/US	observance	state	4	state		yes
+E05272	region|US|betty l. thompson day	Betty L. Thompson Day	region/US	observance	state	4	state		yes
+E05273	region|US|bike and roll to school day	Bike and Roll to School Day	region/US	observance	state	4	state_unv		yes
+E05274	region|US|biliary atresia awareness day	Biliary Atresia Awareness Day	region/US	observance	state	4	state		yes
+E05275	region|US|bill elliott day	Bill Elliott Day	region/US	observance	state	4	state		yes
+E05276	region|US|bill of rights day in new jersey	Bill of Rights Day in New Jersey	region/US	observance	state	4	state		yes
+E05277	region|US|billy frank jr. day	Billy Frank Jr. day	region/US	observance	state	4	state		yes
+E05278	region|US|bird day	Bird Day	region/US	observance	state	4	state		yes
+E05279	region|US|birth defects awareness month	Birth Defects Awareness Month	region/US	observance	state	4	state_unv		yes
+E05280	region|US|birthday of william penn	Birthday of William Penn	region/US	observance	state	4	state		yes
+E05281	region|US|black babywearing week	Black Babywearing Week	region/US	observance	state	4	state_unv		yes
+E05282	region|US|black infant mortality awareness week	Black Infant Mortality Awareness Week	region/US	observance	state	4	state_unv		yes
+E05283	region|US|black maternal health week	Black Maternal Health Week	region/US	observance	state	4	state_unv		yes
+E05284	region|US|black midwives day	Black Midwives Day	region/US	observance	state	4	state_unv		yes
+E05285	region|US|bleeding disorders awareness month	Bleeding Disorders Awareness Month	region/US	observance	state	4	state		yes
+E05286	region|US|blindness awareness month	Blindness Awareness Month	region/US	observance	state	4	state		yes
+E05287	region|US|blood cancer awareness month	Blood Cancer Awareness Month	region/US	observance	state	4	state		yes
+E05288	region|US|blood donor awareness month	Blood Donor Awareness Month	region/US	observance	state	4	state		yes
+E05289	region|US|blood donor day	Blood donor day	region/US	observance	state	4	state		yes
+E05290	region|US|blue star mother's day	Blue Star Mother's Day	region/US	observance	state	4	state		yes
+E05291	region|US|blue star mothers and families day	Blue Star Mothers and Families Day	region/US	observance	state	4	state		yes
+E05292	region|US|blue star mothers month	Blue Star Mothers Month	region/US	observance	state	4	state		yes
+E05293	region|US|blue tie day	Blue Tie Day	region/US	observance	state	4	state		yes
+E05294	region|US|bluegrass day	Bluegrass Day	region/US	observance	state	4	state		yes
+E05295	region|US|bob bartlett day	Bob Bartlett Day	region/US	observance	state	4	state		yes
+E05296	region|US|bob hope day	Bob Hope Day	region/US	observance	state	4	state		yes
+E05297	region|US|bone health and osteoporosis month	Bone Health and Osteoporosis Month	region/US	observance	state	4	state		yes
+E05298	region|US|bone marrow donor programs recognition day	Bone marrow donor programs recognition day	region/US	observance	state	4	state		yes
+E05299	region|US|boring and dull day	Boring and Dull Day	region/US	observance	state	4	state		yes
+E05300	region|US|bosnian genocide remembrance day	Bosnian Genocide Remembrance Day	region/US	observance	state	4	state		yes
+E05301	region|US|boston massacre anniversary	Boston Massacre anniversary	region/US	observance	state	4	state		yes
+E05302	region|US|bracero program day	Bracero Program Day	region/US	observance	state	4	state		yes
+E05303	region|US|braille literacy month	Braille Literacy Month	region/US	observance	state	4	state_unv		yes
+E05304	region|US|brain aneurysm awareness month	Brain Aneurysm Awareness Month	region/US	observance	state	4	state		yes
+E05305	region|US|brain cancer awareness month	Brain Cancer Awareness Month	region/US	observance	state	4	state		yes
+E05306	region|US|brain injury awareness month	Brain Injury Awareness Month	region/US	observance	state	4	state		yes
+E05307	region|US|breast cancer awareness day	Breast Cancer Awareness Day	region/US	observance	state	4	state		yes
+E05308	region|US|breast reconstruction advocacy and education day (brave day)	Breast Reconstruction Advocacy and Education Day (BRAVE Day)	region/US	observance	state	4	state		yes
+E05309	region|US|breast reconstruction awareness day	Breast Reconstruction Awareness Day	region/US	observance	state	4	state		yes
+E05310	region|US|breastfeeding month	Breastfeeding Month	region/US	observance	state	4	state_unv		yes
+E05311	region|US|brian sicknick day	Brian Sicknick Day	region/US	observance	state	4	state		yes
+E05312	region|US|brothers and sisters' day	Brothers and Sisters' Day	region/US	observance	state	4	state		yes
+E05313	region|US|buddha day	Buddha Day	region/US	observance	state	4	state		yes
+E05314	region|US|buffalo soldiers heritage month	Buffalo Soldiers Heritage Month	region/US	observance	state	4	state		yes
+E05315	region|US|building safety month	Building Safety Month	region/US	observance	state	4	state_unv		yes
+E05316	region|US|bullying awareness day	Bullying Awareness Day	region/US	observance	state	4	state		yes
+E05317	region|US|buy local week	Buy Local Week	region/US	observance	state	4	state		yes
+E05318	region|US|buy missouri week	Buy Missouri Week	region/US	observance	state	4	state_unv		yes
+E05319	region|US|cable technician recognition day	Cable Technician Recognition Day	region/US	observance	state	4	state		yes
+E05320	region|US|cabrillo day	Cabrillo Day	region/US	observance	state	4	state		yes
+E05321	region|US|cadet nurse corps day	Cadet Nurse Corps Day	region/US	observance	state	4	state		yes
+E05322	region|US|california day of remembrance of the armenian genocide	California Day of Remembrance of the Armenian Genocide	region/US	observance	state	4	state		yes
+E05323	region|US|canada appreciation day	Canada Appreciation Day	region/US	observance	state	4	state		yes
+E05324	region|US|cancer awareness week	Cancer Awareness Week	region/US	observance	state	4	state		yes
+E05325	region|US|cancer prevention day	Cancer Prevention Day	region/US	observance	state	4	state		yes
+E05326	region|US|cancer prevention month	Cancer Prevention Month	region/US	observance	state	4	state		yes
+E05327	region|US|candle safety day	Candle Safety Day	region/US	observance	state	4	state		yes
+E05328	region|US|canine veterans day	Canine Veterans Day	region/US	observance	state	4	state		yes
+E05329	region|US|cape verdian recognition week	Cape Verdian Recognition Week	region/US	observance	state	4	state		yes
+E05330	region|US|carbon monoxide safety and awareness month	Carbon Monoxide Safety and Awareness Month	region/US	observance	state	4	state_unv		yes
+E05331	region|US|cardiac amyloidosis recognition month	Cardiac Amyloidosis Recognition Month	region/US	observance	state	4	state		yes
+E05332	region|US|cardiovascular disease and type 2 diabetes awareness month	Cardiovascular Disease and Type 2 Diabetes Awareness Month	region/US	observance	state	4	state_unv		yes
+E05333	region|US|cardiovascular health awareness day	Cardiovascular Health Awareness Day	region/US	observance	state	4	state		yes
+E05334	region|US|career exploration and awareness month	Career Exploration and Awareness Month	region/US	observance	state	4	state_unv		yes
+E05335	region|US|career-technical education and skilled workforce development month	Career-Technical Education and Skilled Workforce Development Month	region/US	observance	state	4	state		yes
+E05336	region|US|careers in construction month	Careers in Construction Month	region/US	observance	state	4	state_unv		yes
+E05337	region|US|caregiver appreciation day	Caregiver Appreciation Day	region/US	observance	state	4	state		yes
+E05338	region|US|caregiver recognition day	Caregiver Recognition Day	region/US	observance	state	4	state		yes
+E05339	region|US|caribbean heritage month	Caribbean Heritage Month	region/US	observance	state	4	state		yes
+E05340	region|US|caribbean week	Caribbean Week	region/US	observance	state	4	state		yes
+E05341	region|US|carolina day	Carolina Day	region/US	observance	state	4	state		yes
+E05342	region|US|case management week	Case Management Week	region/US	observance	state	4	state_unv		yes
+E05343	region|US|celebrate babies week	Celebrate Babies Week	region/US	observance	state	4	state_unv		yes
+E05344	region|US|celia day	Celia Day	region/US	observance	state	4	state		yes
+E05345	region|US|celiac awareness day	Celiac Awareness Day	region/US	observance	state	4	state		yes
+E05346	region|US|celiac disease awareness month	Celiac Disease Awareness Month	region/US	observance	state	4	state_unv		yes
+E05347	region|US|certified nurse anesthetists week	Certified Nurse Anesthetists Week	region/US	observance	state	4	state_unv		yes
+E05348	region|US|certified public accountant (cpa) week	Certified Public Accountant (CPA) Week	region/US	observance	state	4	state_unv		yes
+E05349	region|US|cervical cancer awareness month	Cervical Cancer Awareness Month	region/US	observance	state	4	state_unv		yes
+E05350	region|US|chaldean american month	Chaldean American Month	region/US	observance	state	4	state_unv		yes
+E05351	region|US|chaplains day	Chaplains Day	region/US	observance	state	4	state		yes
+E05352	region|US|charles follis day	Charles Follis Day	region/US	observance	state	4	state		yes
+E05353	region|US|charlie parker day	Charlie Parker Day	region/US	observance	state	4	state		yes
+E05354	region|US|charter day	Charter Day	region/US	observance	state	4	state		yes
+E05355	region|US|cherokee strip day	Cherokee Strip Day	region/US	observance	state	4	state		yes
+E05356	region|US|cherry blossom day	Cherry Blossom Day	region/US	observance	state	4	state		yes
+E05357	region|US|chesapeake bay awareness week	Chesapeake Bay Awareness Week	region/US	observance	state	4	state		yes
+E05358	region|US|chester greenwood day	Chester Greenwood Day	region/US	observance	state	4	state		yes
+E05359	region|US|chiari malformation awareness month	Chiari Malformation Awareness Month	region/US	observance	state	4	state		yes
+E05360	region|US|child and adult care food program week	Child and Adult Care Food Program Week	region/US	observance	state	4	state_unv		yes
+E05361	region|US|child appreciation month	Child Appreciation Month	region/US	observance	state	4	state		yes
+E05362	region|US|child care worker appreciation week in ohio	Child Care Worker Appreciation Week in Ohio	region/US	observance	state	4	state		yes
+E05363	region|US|child nutrition week	Child Nutrition Week	region/US	observance	state	4	state		yes
+E05364	region|US|child safety month	Child Safety Month	region/US	observance	state	4	state		yes
+E05365	region|US|child support month	Child Support Month	region/US	observance	state	4	state_unv		yes
+E05366	region|US|child welfare professionals recognition day	Child Welfare Professionals Recognition Day	region/US	observance	state	4	state		yes
+E05367	region|US|childhood apraxia of speech awareness day	Childhood Apraxia of Speech Awareness Day	region/US	observance	state	4	state		yes
+E05368	region|US|childhood asthma awareness day	Childhood Asthma Awareness Day	region/US	observance	state	4	state		yes
+E05369	region|US|childhood cancer awareness day	Childhood Cancer Awareness Day	region/US	observance	state	4	state_unv		yes
+E05370	region|US|childhood obesity prevention month	Childhood Obesity Prevention Month	region/US	observance	state	4	state		yes
+E05371	region|US|children and youth day	Children and Youth Day	region/US	observance	state	4	state		yes
+E05372	region|US|children and youth month	Children and Youth Month	region/US	observance	state	4	state		yes
+E05373	region|US|children's day	Children's Day	region/US	observance	state	4	state		yes
+E05374	region|US|children's day/el dia de los ninos	Children's Day/El Dia de los Ninos	region/US	observance	state	4	state		yes
+E05375	region|US|children's dental health month	Children's Dental Health Month	region/US	observance	state	4	state		yes
+E05376	region|US|children's environmental health day	Children's Environmental Health Day	region/US	observance	state	4	state		yes
+E05377	region|US|children's grief awareness day	Children's Grief Awareness Day	region/US	observance	state	4	state		yes
+E05378	region|US|children's memorial day	Children's Memorial Day	region/US	observance	state	4	state		yes
+E05379	region|US|children's product safety awareness month	Children's Product Safety Awareness Month	region/US	observance	state	4	state		yes
+E05380	region|US|cholangiocarcinoma awareness day	Cholangiocarcinoma Awareness Day	region/US	observance	state	4	state		yes
+E05381	region|US|chris sifford day	Chris Sifford Day	region/US	observance	state	4	state		yes
+E05382	region|US|christa corrigan mcauliffe day	Christa Corrigan McAuliffe Day	region/US	observance	state	4	state		yes
+E05383	region|US|christmas eve and day after christmas	Christmas Eve and Day after Christmas	region/US	observance	state	4	state		yes
+E05384	region|US|christopher columbus day	Christopher Columbus Day	region/US	observance	state	4	state		yes
+E05385	region|US|christopher columbus' birthday	Christopher Columbus' birthday	region/US	observance	state	4	state		yes
+E05386	region|US|chronic obstructive pulmonary disease awareness month	Chronic Obstructive Pulmonary Disease Awareness Month	region/US	observance	state	4	state		yes
+E05387	region|US|chronic traumatic encephalopathy awareness day	Chronic Traumatic Encephalopathy Awareness Day	region/US	observance	state	4	state		yes
+E05388	region|US|citizenship day	Citizenship Day	region/US	observance	state	4	state		yes
+E05389	region|US|civic health month	Civic Health Month	region/US	observance	state	4	state		yes
+E05390	region|US|civic learning week	Civic Learning Week	region/US	observance	state	4	state_unv		yes
+E05391	region|US|civil liberties and the constitution day	Civil Liberties and the Constitution Day	region/US	observance	state	4	state		yes
+E05392	region|US|civil liberties day of remembrance	Civil liberties day of remembrance	region/US	observance	state	4	state		yes
+E05393	region|US|civil rights week	Civil Rights Week	region/US	observance	state	4	state		yes
+E05394	region|US|civil war veterans recognition month	Civil War Veterans Recognition Month	region/US	observance	state	4	state		yes
+E05395	region|US|civilian conservation corps day	Civilian Conservation Corps Day	region/US	observance	state	4	state		yes
+E05396	region|US|clara barton week	Clara Barton Week	region/US	observance	state	4	state		yes
+E05397	region|US|clarence 'coach c' collins day	Clarence 'Coach C' Collins Day	region/US	observance	state	4	state		yes
+E05398	region|US|clarence clemons day	Clarence Clemons Day	region/US	observance	state	4	state		yes
+E05399	region|US|clean energy week	Clean Energy Week	region/US	observance	state	4	state_unv		yes
+E05400	region|US|clean out the medicine cabinet month	Clean Out the Medicine Cabinet Month	region/US	observance	state	4	state		yes
+E05401	region|US|clean water week	Clean Water Week	region/US	observance	state	4	state_unv		yes
+E05402	region|US|cleaning week	Cleaning Week	region/US	observance	state	4	state_unv		yes
+E05403	region|US|cleft and craniofacial awareness and prevention month	Cleft and Craniofacial Awareness and Prevention Month	region/US	observance	state	4	state		yes
+E05404	region|US|clinical nurse specialist recognition week	Clinical Nurse Specialist Recognition Week	region/US	observance	state	4	state_unv		yes
+E05405	region|US|clog dancing day	Clog Dancing Day	region/US	observance	state	4	state		yes
+E05406	region|US|clubfoot day	Clubfoot Day	region/US	observance	state	4	state		yes
+E05407	region|US|coal miners appreciation week	Coal Miners Appreciation Week	region/US	observance	state	4	state		yes
+E05408	region|US|coal miners memorial day	Coal Miners Memorial Day	region/US	observance	state	4	state		yes
+E05409	region|US|coal truck driver appreciation day	Coal Truck Driver Appreciation Day	region/US	observance	state	4	state_unv		yes
+E05410	region|US|coast guard week	Coast Guard Week	region/US	observance	state	4	state		yes
+E05411	region|US|cold war victory day	Cold War Victory Day	region/US	observance	state	4	state		yes
+E05412	region|US|college savings month	College Savings Month	region/US	observance	state	4	state_unv		yes
+E05413	region|US|colonel freeman mcgilvery day	Colonel Freeman McGilvery Day	region/US	observance	state	4	state		yes
+E05414	region|US|color the world orange day	Color the World Orange Day	region/US	observance	state	4	state_unv		yes
+E05415	region|US|colorado day	Colorado Day	region/US	observance	state	4	state		yes
+E05416	region|US|colorado youth entrepreneurship awareness week	Colorado Youth Entrepreneurship Awareness Week	region/US	observance	state	4	state_unv		yes
+E05417	region|US|columbus day / fraternal day / american indian heritage day	Columbus Day / Fraternal Day / American Indian Heritage Day	region/US	observance	state	4	state		yes
+E05418	region|US|columbus day and farmers' day	Columbus Day and Farmers' Day	region/US	observance	state	4	state		yes
+E05419	region|US|columbus day and yorktown victory day	Columbus Day and Yorktown Victory Day	region/US	observance	state	4	state		yes
+E05420	region|US|combat veterans' day	Combat Veterans' Day	region/US	observance	state	4	state		yes
+E05421	region|US|commodore john barry day	Commodore John Barry Day	region/US	observance	state	4	state		yes
+E05422	region|US|commonwealth cleanup week	Commonwealth Cleanup week	region/US	observance	state	4	state		yes
+E05423	region|US|commonwealth day of prayer	Commonwealth Day of Prayer	region/US	observance	state	4	state		yes
+E05424	region|US|community college month	Community College Month	region/US	observance	state	4	state_unv		yes
+E05425	region|US|community dispute resolution day	Community Dispute Resolution Day	region/US	observance	state	4	state_unv		yes
+E05426	region|US|community health worker appreciation month	Community Health Worker Appreciation Month	region/US	observance	state	4	state_unv		yes
+E05427	region|US|community risk reduction week	Community Risk Reduction Week	region/US	observance	state	4	state_unv		yes
+E05428	region|US|complex regional pain syndrome awareness month	Complex Regional Pain Syndrome Awareness Month	region/US	observance	state	4	state		yes
+E05429	region|US|compost awareness week	Compost Awareness Week	region/US	observance	state	4	state_unv		yes
+E05430	region|US|computer science education week	Computer Science Education Week	region/US	observance	state	4	state_unv		yes
+E05431	region|US|concussion awareness day	Concussion Awareness Day	region/US	observance	state	4	state		yes
+E05432	region|US|congenital adrenal hyperplasia awareness month	Congenital Adrenal Hyperplasia Awareness Month	region/US	observance	state	4	state		yes
+E05433	region|US|congenital cytomegalovirus awareness month	Congenital Cytomegalovirus Awareness Month	region/US	observance	state	4	state		yes
+E05434	region|US|congenital diaphragmatic hernia week	Congenital Diaphragmatic Hernia Week	region/US	observance	state	4	state		yes
+E05435	region|US|congenital heart defect awareness week	Congenital Heart Defect Awareness Week	region/US	observance	state	4	state		yes
+E05436	region|US|congenital heart disease awareness week	Congenital Heart Disease Awareness Week	region/US	observance	state	4	state_unv		yes
+E05437	region|US|connecticut aviation pioneer day	Connecticut Aviation Pioneer Day	region/US	observance	state	4	state		yes
+E05438	region|US|connecticut liver health day	Connecticut Liver Health Day	region/US	observance	state	4	state		yes
+E05439	region|US|connecticut microbiome day	Connecticut Microbiome Day	region/US	observance	state	4	state		yes
+E05440	region|US|connecticut older horse week	Connecticut Older Horse Week	region/US	observance	state	4	state		yes
+E05441	region|US|connecticut recipients of the medal of honor day	Connecticut Recipients of the Medal of Honor Day	region/US	observance	state	4	state		yes
+E05442	region|US|conservation district day	Conservation District Day	region/US	observance	state	4	state_unv		yes
+E05443	region|US|conservation officer appreciation day	Conservation Officer Appreciation Day	region/US	observance	state	4	state_unv		yes
+E05444	region|US|constitution day	Constitution Day	region/US	observance	state	4	state		yes
+E05445	region|US|constitution week	Constitution Week	region/US	observance	state	4	state		yes
+E05446	region|US|consumer protection week	Consumer Protection Week	region/US	observance	state	4	state		yes
+E05447	region|US|cooperative education and internship month	Cooperative Education and Internship Month	region/US	observance	state	4	state_unv		yes
+E05448	region|US|coretta scott king day	Coretta Scott King Day	region/US	observance	state	4	state		yes
+E05449	region|US|correctional officers appreciation week	Correctional Officers Appreciation Week	region/US	observance	state	4	state_unv		yes
+E05450	region|US|corrections officer day	Corrections Officer Day	region/US	observance	state	4	state		yes
+E05451	region|US|corsair day	Corsair Day	region/US	observance	state	4	state		yes
+E05452	region|US|court reporting and captioning week	Court Reporting and Captioning Week	region/US	observance	state	4	state_unv		yes
+E05453	region|US|covid-19 heroes and memorial day	COVID-19 Heroes and Memorial Day	region/US	observance	state	4	state		yes
+E05454	region|US|covid-19 heroes day	COVID-19 Heroes Day	region/US	observance	state	4	state		yes
+E05455	region|US|craniofacial acceptance month	Craniofacial Acceptance Month	region/US	observance	state	4	state		yes
+E05456	region|US|crash responder safety week	Crash Responder Safety Week	region/US	observance	state	4	state_unv		yes
+E05457	region|US|crater lake national park day	Crater Lake National Park Day	region/US	observance	state	4	state		yes
+E05458	region|US|cri du chat awareness day	Cri du Chat Awareness Day	region/US	observance	state	4	state_unv		yes
+E05459	region|US|crime prevention month	Crime Prevention Month	region/US	observance	state	4	state		yes
+E05460	region|US|crime victim and advocate commemorative day	Crime Victim and Advocate Commemorative Day	region/US	observance	state	4	state		yes
+E05461	region|US|crime victims' rights week	Crime Victims' Rights Week	region/US	observance	state	4	state		yes
+E05462	region|US|crisis professionals day	Crisis Professionals Day	region/US	observance	state	4	state		yes
+E05463	region|US|crispus attucks day	Crispus Attucks Day	region/US	observance	state	4	state		yes
+E05464	region|US|crohn's and colitis awareness week	Crohn's and Colitis Awareness Week	region/US	observance	state	4	state		yes
+E05465	region|US|csar chvez day (incorp: farmworkers day)	Csar Chvez Day (incorp: Farmworkers Day)	region/US	observance	state	4	state		yes
+E05466	region|US|ctx awareness day	CTX Awareness Day	region/US	observance	state	4	state_unv		yes
+E05467	region|US|culinary careers month	Culinary Careers Month	region/US	observance	state	4	state_unv		yes
+E05468	region|US|cure all cancer month	Cure all Cancer Month	region/US	observance	state	4	state		yes
+E05469	region|US|cystic fibrosis awareness month	Cystic Fibrosis Awareness Month	region/US	observance	state	4	state		yes
+E05470	region|US|cystic fibrosis week	Cystic Fibrosis Week	region/US	observance	state	4	state		yes
+E05471	region|US|d-day remembrance day	D-Day Remembrance Day	region/US	observance	state	4	state		yes
+E05472	region|US|d.a.r.e. day	D.A.R.E. Day	region/US	observance	state	4	state		yes
+E05473	region|US|dad week	Dad Week	region/US	observance	state	4	state_unv		yes
+E05474	region|US|dairy week	Dairy Week	region/US	observance	state	4	state		yes
+E05475	region|US|dandy-walker syndrome awareness day	Dandy-Walker Syndrome Awareness Day	region/US	observance	state	4	state		yes
+E05476	region|US|dangers of inflation awareness day	Dangers of Inflation Awareness Day	region/US	observance	state	4	state		yes
+E05477	region|US|dark sky week	Dark Sky Week	region/US	observance	state	4	state_unv		yes
+E05478	region|US|data privacy week	Data Privacy Week	region/US	observance	state	4	state_unv		yes
+E05479	region|US|dauphine day	Dauphine Day	region/US	observance	state	4	state		yes
+E05480	region|US|day of appreciation for american indians	Day of Appreciation for American Indians	region/US	observance	state	4	state		yes
+E05481	region|US|day of prayer	Day of Prayer	region/US	observance	state	4	state		yes
+E05482	region|US|day of racial healing	Day of Racial Healing	region/US	observance	state	4	state_unv		yes
+E05483	region|US|day of recognition for direct care staffs and long-term care professionals	Day of recognition for direct care staffs and long-term care professionals	region/US	observance	state	4	state		yes
+E05484	region|US|day of recognition for early childhood and day-care providers	Day of recognition for early childhood and day-care providers	region/US	observance	state	4	state		yes
+E05485	region|US|day of remembrance for incarceration of japanese americans	Day of Remembrance for Incarceration of Japanese Americans	region/US	observance	state	4	state		yes
+E05486	region|US|day of the girl	Day of the Girl	region/US	observance	state	4	state		yes
+E05487	region|US|day of the horse	Day of the Horse	region/US	observance	state	4	state		yes
+E05488	region|US|day of the teacher	Day of the Teacher	region/US	observance	state	4	state		yes
+E05489	region|US|day to remember the september 11, 2001 attacks and honor law enforcement and firefighters	Day to remember the September 11, 2001 attacks and honor law enforcement and firefighters	region/US	observance	state	4	state		yes
+E05490	region|US|deaf awareness month	Deaf Awareness Month	region/US	observance	state	4	state		yes
+E05491	region|US|deaf culture week	Deaf Culture Week	region/US	observance	state	4	state		yes
+E05492	region|US|deaf history month	Deaf History Month	region/US	observance	state	4	state_unv		yes
+E05493	region|US|dean martin day	Dean Martin Day	region/US	observance	state	4	state		yes
+E05494	region|US|death of crispus attucks	Death of Crispus Attucks	region/US	observance	state	4	state		yes
+E05495	region|US|december 25 (friday observance)	December 25 (Friday observance)	region/US	observance	state	4	state		yes
+E05496	region|US|defenders' day	Defenders' Day	region/US	observance	state	4	state		yes
+E05497	region|US|delaware bay day	Delaware Bay Day	region/US	observance	state	4	state		yes
+E05498	region|US|delaware day	Delaware Day	region/US	observance	state	4	state		yes
+E05499	region|US|denim day	Denim Day	region/US	observance	state	4	state		yes
+E05500	region|US|dental assistants recognition week	Dental Assistants Recognition Week	region/US	observance	state	4	state_unv		yes
+E05501	region|US|destroyer escort day	Destroyer Escort Day	region/US	observance	state	4	state		yes
+E05502	region|US|diabetic ketoacidosis (dka) day	Diabetic Ketoacidosis (DKA) Day	region/US	observance	state	4	state		yes
+E05503	region|US|diabetic peripheral neuropathy awareness week	Diabetic Peripheral Neuropathy Awareness Week	region/US	observance	state	4	state		yes
+E05504	region|US|diffuse intrinsic pontine glioma awareness day	Diffuse Intrinsic Pontine Glioma Awareness Day	region/US	observance	state	4	state		yes
+E05505	region|US|digital connectivity and lifeline awareness week	Digital Connectivity and Lifeline Awareness Week	region/US	observance	state	4	state_unv		yes
+E05506	region|US|direct support professionals week	Direct Support Professionals Week	region/US	observance	state	4	state		yes
+E05507	region|US|disabilities history day	Disabilities History Day	region/US	observance	state	4	state		yes
+E05508	region|US|disability awareness month: employment, enrichment, and inclusion	Disability Awareness Month: Employment, Enrichment, and Inclusion	region/US	observance	state	4	state		yes
+E05509	region|US|disability day	Disability Day	region/US	observance	state	4	state		yes
+E05510	region|US|disability history and awareness month	Disability History and Awareness Month	region/US	observance	state	4	state		yes
+E05511	region|US|disabled american veteran's hospital day	Disabled American Veteran's Hospital Day	region/US	observance	state	4	state		yes
+E05512	region|US|disabled american veterans day	Disabled American Veterans Day	region/US	observance	state	4	state		yes
+E05513	region|US|discoverers' day	Discoverers' Day	region/US	observance	state	4	state		yes
+E05514	region|US|displaced homemakers awareness month	Displaced Homemakers Awareness Month	region/US	observance	state	4	state		yes
+E05515	region|US|distracted driving awareness month	Distracted Driving Awareness Month	region/US	observance	state	4	state_unv		yes
+E05516	region|US|diwali month	Diwali Month	region/US	observance	state	4	state		yes
+E05517	region|US|dogwood day	Dogwood Day	region/US	observance	state	4	state		yes
+E05518	region|US|dolores huerta day	Dolores Huerta day	region/US	observance	state	4	state		yes
+E05519	region|US|domestic violence awareness day	Domestic Violence Awareness Day	region/US	observance	state	4	state		yes
+E05520	region|US|domestic violence services awareness week	Domestic Violence Services Awareness Week	region/US	observance	state	4	state		yes
+E05521	region|US|dominican pride day	Dominican Pride Day	region/US	observance	state	4	state		yes
+E05522	region|US|dominican republic independence day	Dominican Republic Independence Day	region/US	observance	state	4	state		yes
+E05523	region|US|dominican restoration day	Dominican Restoration Day	region/US	observance	state	4	state		yes
+E05524	region|US|doula appreciation week	Doula Appreciation Week	region/US	observance	state	4	state		yes
+E05525	region|US|downtown day	Downtown Day	region/US	observance	state	4	state_unv		yes
+E05526	region|US|dr. george washington carver recognition day	Dr. George Washington Carver Recognition Day	region/US	observance	state	4	state		yes
+E05527	region|US|dr. hector p. garcia day	Dr. Hector P. Garcia Day	region/US	observance	state	4	state		yes
+E05528	region|US|dr. ronald mcnair day	Dr. Ronald McNair Day	region/US	observance	state	4	state		yes
+E05529	region|US|dr. walter soboleff day	Dr. Walter Soboleff Day	region/US	observance	state	4	state		yes
+E05530	region|US|dravet syndrome awareness day	Dravet Syndrome Awareness Day	region/US	observance	state	4	state		yes
+E05531	region|US|drinking water week	Drinking Water Week	region/US	observance	state	4	state_unv		yes
+E05532	region|US|drive ohio byways month	Drive Ohio Byways Month	region/US	observance	state	4	state		yes
+E05533	region|US|drowsy driving awareness week	Drowsy Driving Awareness Week	region/US	observance	state	4	state		yes
+E05534	region|US|drowsy driving prevention week	Drowsy Driving Prevention Week	region/US	observance	state	4	state		yes
+E05535	region|US|drug-free pain management awareness month	Drug-Free Pain Management Awareness Month	region/US	observance	state	4	state_unv		yes
+E05536	region|US|drunk driving awareness month	Drunk Driving Awareness Month	region/US	observance	state	4	state		yes
+E05537	region|US|drunk driving victims remembrance day	Drunk Driving Victims Remembrance Day	region/US	observance	state	4	state		yes
+E05538	region|US|dutch harbor remembrance day	Dutch Harbor Remembrance Day	region/US	observance	state	4	state		yes
+E05539	region|US|dwarfism awareness month	Dwarfism Awareness Month	region/US	observance	state	4	state		yes
+E05540	region|US|dwight d. eisenhower day	Dwight D. Eisenhower Day	region/US	observance	state	4	state		yes
+E05541	region|US|dysautonomia awareness month	Dysautonomia Awareness Month	region/US	observance	state	4	state_unv		yes
+E05542	region|US|dyslexia awareness month	Dyslexia Awareness Month	region/US	observance	state	4	state		yes
+E05543	region|US|dystonia awareness day	Dystonia Awareness Day	region/US	observance	state	4	state		yes
+E05544	region|US|dystonia awareness month	Dystonia Awareness Month	region/US	observance	state	4	state_unv		yes
+E05545	region|US|eartha kitt day	Eartha Kitt Day	region/US	observance	state	4	state		yes
+E05546	region|US|eastern european month	Eastern European Month	region/US	observance	state	4	state		yes
+E05547	region|US|eating disorders awareness month	Eating Disorders Awareness Month	region/US	observance	state	4	state		yes
+E05548	region|US|eating disorders awareness week	Eating Disorders Awareness Week	region/US	observance	state	4	state		yes
+E05549	region|US|economic education month	Economic Education Month	region/US	observance	state	4	state		yes
+E05550	region|US|eczema awareness month	Eczema Awareness Month	region/US	observance	state	4	state		yes
+E05551	region|US|ed roberts day	Ed Roberts Day	region/US	observance	state	4	state		yes
+E05552	region|US|eddie eagle gun safety week	Eddie Eagle Gun Safety Week	region/US	observance	state	4	state		yes
+E05553	region|US|eddie gaedel day	Eddie Gaedel Day	region/US	observance	state	4	state		yes
+E05554	region|US|edmund s. muskie day	Edmund S. Muskie Day	region/US	observance	state	4	state		yes
+E05555	region|US|educational opportunity fund (eof) month	Educational Opportunity Fund (EOF) Month	region/US	observance	state	4	state		yes
+E05556	region|US|ehlers-danlos syndrome and hypermobility spectrum disorder awareness month	Ehlers-Danlos Syndrome and Hypermobility Spectrum Disorder Awareness Month	region/US	observance	state	4	state_unv		yes
+E05557	region|US|election day half-holiday (february)	Election Day half-holiday (February)	region/US	observance	state	4	state		yes
+E05558	region|US|election day half-holiday (november)	Election Day half-holiday (November)	region/US	observance	state	4	state		yes
+E05559	region|US|election worker appreciation day	Election Worker Appreciation Day	region/US	observance	state	4	state		yes
+E05560	region|US|electrical safety month	Electrical Safety Month	region/US	observance	state	4	state_unv		yes
+E05561	region|US|eliot and muriel battle day	Eliot and Muriel Battle Day	region/US	observance	state	4	state		yes
+E05562	region|US|elizabeth cady stanton day	Elizabeth Cady Stanton Day	region/US	observance	state	4	state		yes
+E05563	region|US|elvis aaron presley day	Elvis Aaron Presley Day	region/US	observance	state	4	state		yes
+E05564	region|US|emancipation celebration season	Emancipation Celebration Season	region/US	observance	state	4	state_unv		yes
+E05565	region|US|emancipation proclamation week	Emancipation Proclamation Week	region/US	observance	state	4	state		yes
+E05566	region|US|emergency management awareness month	Emergency Management Awareness Month	region/US	observance	state	4	state_unv		yes
+E05567	region|US|emergency medical services provider recognition day	Emergency Medical Services Provider Recognition Day	region/US	observance	state	4	state		yes
+E05568	region|US|emergency personnel appreciation day	Emergency Personnel Appreciation Day	region/US	observance	state	4	state		yes
+E05569	region|US|emergency responders memorial day	Emergency Responders Memorial Day	region/US	observance	state	4	state		yes
+E05570	region|US|emergency services day	Emergency Services Day	region/US	observance	state	4	state		yes
+E05571	region|US|emma "grandma" gatewood day	Emma "Grandma" Gatewood Day	region/US	observance	state	4	state		yes
+E05572	region|US|emmett kelly day	Emmett Kelly Day	region/US	observance	state	4	state		yes
+E05573	region|US|employ the older worker week	Employ the Older Worker Week	region/US	observance	state	4	state		yes
+E05574	region|US|employee involvement and employee ownership week	Employee Involvement and Employee Ownership Week	region/US	observance	state	4	state		yes
+E05575	region|US|ems recognition week	EMS Recognition Week	region/US	observance	state	4	state_unv		yes
+E05576	region|US|encephalitis day	Encephalitis Day	region/US	observance	state	4	state		yes
+E05577	region|US|end neighborhood gun violence day	End Neighborhood Gun Violence Day	region/US	observance	state	4	state		yes
+E05578	region|US|end of world war ii day	End of World War II Day	region/US	observance	state	4	state		yes
+E05579	region|US|endangered species day	Endangered Species Day	region/US	observance	state	4	state		yes
+E05580	region|US|endometriosis awareness month	Endometriosis Awareness Month	region/US	observance	state	4	state		yes
+E05581	region|US|engineer awareness week	Engineer Awareness Week	region/US	observance	state	4	state		yes
+E05582	region|US|enrolled agent week	Enrolled Agent Week	region/US	observance	state	4	state_unv		yes
+E05583	region|US|entrepreneurs with disabilities day	Entrepreneurs with Disabilities Day	region/US	observance	state	4	state		yes
+E05584	region|US|entrepreneurship week	Entrepreneurship Week	region/US	observance	state	4	state_unv		yes
+E05585	region|US|environmental awareness day	Environmental Awareness Day	region/US	observance	state	4	state		yes
+E05586	region|US|environmental education month	Environmental Education Month	region/US	observance	state	4	state		yes
+E05587	region|US|environmental health week	Environmental Health Week	region/US	observance	state	4	state_unv		yes
+E05588	region|US|epilepsy awareness day	Epilepsy Awareness Day	region/US	observance	state	4	state		yes
+E05589	region|US|epilepsy awareness month	Epilepsy Awareness Month	region/US	observance	state	4	state		yes
+E05590	region|US|equal pay day	Equal Pay Day	region/US	observance	state	4	state_unv		yes
+E05591	region|US|ernest gruening day	Ernest Gruening Day	region/US	observance	state	4	state		yes
+E05592	region|US|esophageal cancer awareness month	Esophageal Cancer Awareness Month	region/US	observance	state	4	state		yes
+E05593	region|US|estelle reel day	Estelle Reel Day	region/US	observance	state	4	state		yes
+E05594	region|US|esther golar day	Esther Golar Day	region/US	observance	state	4	state		yes
+E05595	region|US|ethel hedgeman lyle day	Ethel Hedgeman Lyle Day	region/US	observance	state	4	state		yes
+E05596	region|US|eugene 'gene' f. kranz day	Eugene 'Gene' F. Kranz Day	region/US	observance	state	4	state		yes
+E05597	region|US|eunice kennedy shriver day	Eunice Kennedy Shriver Day	region/US	observance	state	4	state		yes
+E05598	region|US|evans syndrome awareness day	Evans Syndrome Awareness Day	region/US	observance	state	4	state		yes
+E05599	region|US|everglades day	Everglades Day	region/US	observance	state	4	state		yes
+E05600	region|US|ewing young day	Ewing Young Day	region/US	observance	state	4	state		yes
+E05601	region|US|exemplary adult care provider day	Exemplary Adult Care Provider Day	region/US	observance	state	4	state		yes
+E05602	region|US|exercise tiger day	Exercise Tiger Day	region/US	observance	state	4	state		yes
+E05603	region|US|extracurricular engagement day	Extracurricular Engagement Day	region/US	observance	state	4	state_unv		yes
+E05604	region|US|eye donor month in ohio	Eye Donor Month in Ohio	region/US	observance	state	4	state		yes
+E05605	region|US|fabry disease awareness month	Fabry Disease Awareness Month	region/US	observance	state	4	state_unv		yes
+E05606	region|US|face equity week and day	Face Equity Week and Day	region/US	observance	state	4	state		yes
+E05607	region|US|facioscapulohumeral muscular dystrophy day	Facioscapulohumeral Muscular Dystrophy Day	region/US	observance	state	4	state		yes
+E05608	region|US|fall prevention awareness week	Fall Prevention Awareness Week	region/US	observance	state	4	state		yes
+E05609	region|US|fallen firefighters memorial day	Fallen Firefighters Memorial Day	region/US	observance	state	4	state		yes
+E05610	region|US|fallen law enforcement officer day	Fallen Law Enforcement Officer Day	region/US	observance	state	4	state		yes
+E05611	region|US|falls prevention awareness week	Falls Prevention Awareness Week	region/US	observance	state	4	state_unv		yes
+E05612	region|US|familial adenomatous polyposis week	Familial Adenomatous Polyposis Week	region/US	observance	state	4	state_unv		yes
+E05613	region|US|family court awareness month	Family Court Awareness Month	region/US	observance	state	4	state_unv		yes
+E05614	region|US|family day and family preservation month	Family Day and Family Preservation Month	region/US	observance	state	4	state		yes
+E05615	region|US|family engagement month	Family Engagement Month	region/US	observance	state	4	state_unv		yes
+E05616	region|US|family preservation month	Family Preservation Month	region/US	observance	state	4	state		yes
+E05617	region|US|family respect day	Family Respect Day	region/US	observance	state	4	state		yes
+E05618	region|US|family week	Family Week	region/US	observance	state	4	state		yes
+E05619	region|US|fanconi anemia awareness day	Fanconi Anemia Awareness Day	region/US	observance	state	4	state		yes
+E05620	region|US|farm-to-school month	Farm-to-School Month	region/US	observance	state	4	state		yes
+E05621	region|US|farmers against hunger day	Farmers Against Hunger Day	region/US	observance	state	4	state		yes
+E05622	region|US|farmers and ranchers day	Farmers and Ranchers Day	region/US	observance	state	4	state		yes
+E05623	region|US|father of texas day	Father of Texas Day	region/US	observance	state	4	state		yes
+E05624	region|US|febb burn day	Febb Burn Day	region/US	observance	state	4	state		yes
+E05625	region|US|fentanyl awareness and education day	Fentanyl Awareness and Education Day	region/US	observance	state	4	state		yes
+E05626	region|US|fentanyl poisoning awareness day	Fentanyl Poisoning Awareness Day	region/US	observance	state	4	state		yes
+E05627	region|US|fentanyl poisoning awareness month	Fentanyl Poisoning Awareness Month	region/US	observance	state	4	state		yes
+E05628	region|US|fetal alcohol spectrum disorder awareness month	Fetal Alcohol Spectrum Disorder Awareness Month	region/US	observance	state	4	state		yes
+E05629	region|US|fibrodysplasia ossificans progressiva awareness day	Fibrodysplasia Ossificans Progressiva Awareness Day	region/US	observance	state	4	state		yes
+E05630	region|US|fibrodysplasia ossificans progressive awareness day	Fibrodysplasia Ossificans Progressive Awareness Day	region/US	observance	state	4	state		yes
+E05631	region|US|fibroid awareness month	Fibroid Awareness Month	region/US	observance	state	4	state_unv		yes
+E05632	region|US|fibroid tumor awareness month	Fibroid Tumor Awareness Month	region/US	observance	state	4	state		yes
+E05633	region|US|fibromuscular dysplasia awareness month	Fibromuscular Dysplasia Awareness Month	region/US	observance	state	4	state		yes
+E05634	region|US|fibromyalgia awareness month	Fibromyalgia Awareness Month	region/US	observance	state	4	state		yes
+E05635	region|US|fifty-fourth regiment massachusetts volunteer infantry civil war day	Fifty-fourth Regiment Massachusetts Volunteer Infantry Civil War Day	region/US	observance	state	4	state		yes
+E05636	region|US|financial literacy week	Financial Literacy Week	region/US	observance	state	4	state		yes
+E05637	region|US|fire fighters memorial sunday	Fire Fighters Memorial Sunday	region/US	observance	state	4	state		yes
+E05638	region|US|fire, rescue, and emergency services workers day	Fire, Rescue, and Emergency Services Workers Day	region/US	observance	state	4	state		yes
+E05639	region|US|firefighter and emergency medical services personnel week	Firefighter and Emergency Medical Services Personnel Week	region/US	observance	state	4	state		yes
+E05640	region|US|firefighter appreciation day	Firefighter Appreciation Day	region/US	observance	state	4	state_unv		yes
+E05641	region|US|firefighter recognition day	Firefighter Recognition Day	region/US	observance	state	4	state		yes
+E05642	region|US|firefighter's recognition day	Firefighter's Recognition Day	region/US	observance	state	4	state		yes
+E05643	region|US|firefighters memorial day	Firefighters Memorial Day	region/US	observance	state	4	state		yes
+E05644	region|US|firefighters' and police officers' appreciation day	Firefighters' and Police Officers' Appreciation Day	region/US	observance	state	4	state		yes
+E05645	region|US|firefighters' memorial day	Firefighters' Memorial Day	region/US	observance	state	4	state		yes
+E05646	region|US|first aid week	First Aid Week	region/US	observance	state	4	state		yes
+E05647	region|US|first lady's day in virginia	First Lady's Day in Virginia	region/US	observance	state	4	state		yes
+E05648	region|US|first responder day	First Responder Day	region/US	observance	state	4	state		yes
+E05649	region|US|first responder mental health awareness day	First Responder Mental Health Awareness Day	region/US	observance	state	4	state		yes
+E05650	region|US|first responders appreciation month	First Responders Appreciation Month	region/US	observance	state	4	state		yes
+E05651	region|US|first responders day	First Responders Day	region/US	observance	state	4	state		yes
+E05652	region|US|first responders' appreciation day	First Responders' Appreciation Day	region/US	observance	state	4	state		yes
+E05653	region|US|fix a leak week	Fix a Leak Week	region/US	observance	state	4	state_unv		yes
+E05654	region|US|flood awareness month	Flood Awareness Month	region/US	observance	state	4	state_unv		yes
+E05655	region|US|florida alzheimer's disease day	Florida Alzheimer's Disease Day	region/US	observance	state	4	state		yes
+E05656	region|US|florida jewish history month	Florida Jewish History Month	region/US	observance	state	4	state		yes
+E05657	region|US|florida missing children's day	Florida Missing Children's Day	region/US	observance	state	4	state		yes
+E05658	region|US|food allergy awareness month	Food Allergy Awareness Month	region/US	observance	state	4	state		yes
+E05659	region|US|food allergy awareness week	Food Allergy Awareness Week	region/US	observance	state	4	state_unv		yes
+E05660	region|US|food and agriculture month	Food and Agriculture Month	region/US	observance	state	4	state		yes
+E05661	region|US|food pantry donation month	Food Pantry Donation Month	region/US	observance	state	4	state		yes
+E05662	region|US|food safety education and awareness month	Food Safety Education and Awareness Month	region/US	observance	state	4	state_unv		yes
+E05663	region|US|food waste prevention day	Food Waste Prevention Day	region/US	observance	state	4	state		yes
+E05664	region|US|foster children's day	Foster Children's Day	region/US	observance	state	4	state		yes
+E05665	region|US|foster family appreciation week	Foster Family Appreciation Week	region/US	observance	state	4	state		yes
+E05666	region|US|foster grandparent volunteer day	Foster Grandparent Volunteer Day	region/US	observance	state	4	state_unv		yes
+E05667	region|US|founders day of italian-american war veterans of the united states	Founders Day of Italian-American War Veterans of the United States	region/US	observance	state	4	state		yes
+E05668	region|US|founding of the national guard observance	Founding of the National Guard observance	region/US	observance	state	4	state		yes
+E05669	region|US|founding of the united states army observance	Founding of the United States Army observance	region/US	observance	state	4	state		yes
+E05670	region|US|founding of the united states coast guard observance	Founding of the United States Coast Guard observance	region/US	observance	state	4	state		yes
+E05671	region|US|four chaplains sunday	Four Chaplains Sunday	region/US	observance	state	4	state		yes
+E05672	region|US|fragile x awareness day	Fragile X Awareness Day	region/US	observance	state	4	state		yes
+E05673	region|US|frances willard day	Frances Willard Day	region/US	observance	state	4	state		yes
+E05674	region|US|frankie muse freeman day	Frankie Muse Freeman Day	region/US	observance	state	4	state		yes
+E05675	region|US|franklin d. roosevelt day	Franklin D. Roosevelt Day	region/US	observance	state	4	state		yes
+E05676	region|US|fraternal day	Fraternal Day	region/US	observance	state	4	state		yes
+E05677	region|US|fred korematsu day	Fred Korematsu Day	region/US	observance	state	4	state_unv		yes
+E05678	region|US|fred korematsu day of civil liberties	Fred Korematsu Day of Civil Liberties	region/US	observance	state	4	state		yes
+E05679	region|US|fred korematsu day of civil liberties and the constitution	Fred Korematsu Day of Civil Liberties and the Constitution	region/US	observance	state	4	state		yes
+E05680	region|US|frederick law olmsted day	Frederick Law Olmsted Day	region/US	observance	state	4	state		yes
+E05681	region|US|free clinic appreciation month	Free Clinic Appreciation Month	region/US	observance	state	4	state		yes
+E05682	region|US|free enterprise day	Free Enterprise Day	region/US	observance	state	4	state		yes
+E05683	region|US|freedom week	Freedom Week	region/US	observance	state	4	state		yes
+E05684	region|US|freeman bosley, sr. day	Freeman Bosley, Sr. Day	region/US	observance	state	4	state		yes
+E05685	region|US|french canadian-american day	French Canadian-American Day	region/US	observance	state	4	state		yes
+E05686	region|US|friedrich wilhelm von steuben memorial day	Friedrich Wilhelm von Steuben Memorial Day	region/US	observance	state	4	state		yes
+E05687	region|US|friends day	Friends Day	region/US	observance	state	4	state		yes
+E05688	region|US|friendship day	Friendship Day	region/US	observance	state	4	state		yes
+E05689	region|US|frontotemporal degeneration (ftd) awareness week	Frontotemporal Degeneration (FTD) Awareness Week	region/US	observance	state	4	state		yes
+E05690	region|US|frontotemporal degeneration awareness week	Frontotemporal Degeneration Awareness Week	region/US	observance	state	4	state		yes
+E05691	region|US|g.i. bill of rights day	G.I. Bill of Rights Day	region/US	observance	state	4	state		yes
+E05692	region|US|gang prevention awareness week	Gang Prevention Awareness Week	region/US	observance	state	4	state		yes
+E05693	region|US|garden week	Garden Week	region/US	observance	state	4	state		yes
+E05694	region|US|general aviation appreciation month	General Aviation Appreciation Month	region/US	observance	state	4	state		yes
+E05695	region|US|general casimir pulaski day	General Casimir Pulaski Day	region/US	observance	state	4	state		yes
+E05696	region|US|general douglas macarthur day	General Douglas MacArthur Day	region/US	observance	state	4	state		yes
+E05697	region|US|general election day holiday	General election day holiday	region/US	observance	state	4	state		yes
+E05698	region|US|general francis marion memorial day	General Francis Marion Memorial Day	region/US	observance	state	4	state		yes
+E05699	region|US|general john stark day	General John Stark Day	region/US	observance	state	4	state		yes
+E05700	region|US|general pulaski's day	General Pulaski's Day	region/US	observance	state	4	state		yes
+E05701	region|US|general sylvanus thayer day	General Sylvanus Thayer Day	region/US	observance	state	4	state		yes
+E05702	region|US|genocide awareness and prevention month	Genocide Awareness and Prevention Month	region/US	observance	state	4	state		yes
+E05703	region|US|genocide awareness month	Genocide Awareness Month	region/US	observance	state	4	state		yes
+E05704	region|US|genocide remembrance day	Genocide Remembrance Day	region/US	observance	state	4	state		yes
+E05705	region|US|geographic education awareness week	Geographic Education Awareness Week	region/US	observance	state	4	state		yes
+E05706	region|US|george jones day	George Jones Day	region/US	observance	state	4	state		yes
+E05707	region|US|george rogers clark day	George Rogers Clark Day	region/US	observance	state	4	state		yes
+E05708	region|US|george w. norris day	George W. Norris Day	region/US	observance	state	4	state		yes
+E05709	region|US|george washington day	George Washington Day	region/US	observance	state	4	state		yes
+E05710	region|US|george washington's birthday and daisy gatson bates day	George Washington's Birthday and Daisy Gatson Bates Day	region/US	observance	state	4	state		yes
+E05711	region|US|george washington's birthday/president's day	George Washington's Birthday/President's Day	region/US	observance	state	4	state		yes
+E05712	region|US|german heritage month	German Heritage Month	region/US	observance	state	4	state		yes
+E05713	region|US|get outside and play for children's mental health day	Get Outside and Play For Children's Mental Health Day	region/US	observance	state	4	state		yes
+E05714	region|US|ghost army recognition day	Ghost Army Recognition Day	region/US	observance	state	4	state		yes
+E05715	region|US|gifted and talented students month	Gifted and Talented Students Month	region/US	observance	state	4	state		yes
+E05716	region|US|girls and women in sports day	Girls and Women in Sports Day	region/US	observance	state	4	state		yes
+E05717	region|US|gm day	GM Day	region/US	observance	state	4	state_unv		yes
+E05718	region|US|go gold for kids with cancer awareness week	Go Gold for Kids with Cancer Awareness Week	region/US	observance	state	4	state		yes
+E05719	region|US|gold shield day	Gold Shield Day	region/US	observance	state	4	state		yes
+E05720	region|US|gold star awareness month	Gold Star Awareness Month	region/US	observance	state	4	state_unv		yes
+E05721	region|US|gold star family day	Gold Star Family Day	region/US	observance	state	4	state		yes
+E05722	region|US|gold star mothers appreciation month	Gold Star Mothers Appreciation Month	region/US	observance	state	4	state		yes
+E05723	region|US|gold star wives day	Gold Star Wives Day	region/US	observance	state	4	state		yes
+E05724	region|US|golf week	Golf Week	region/US	observance	state	4	state		yes
+E05725	region|US|government records and information management month	Government Records and Information Management Month	region/US	observance	state	4	state_unv		yes
+E05726	region|US|governor william king day	Governor William King Day	region/US	observance	state	4	state		yes
+E05727	region|US|graduate and professional student appreciation week	Graduate and Professional Student Appreciation Week	region/US	observance	state	4	state_unv		yes
+E05728	region|US|grandmother's day	Grandmother's Day	region/US	observance	state	4	state		yes
+E05729	region|US|grandparents' and family caregivers' day	Grandparents' and Family Caregivers' Day	region/US	observance	state	4	state		yes
+E05730	region|US|grandparents' week	Grandparents' Week	region/US	observance	state	4	state		yes
+E05731	region|US|great alaska good friday earthquake remembrance day	Great Alaska Good Friday Earthquake Remembrance Day	region/US	observance	state	4	state		yes
+E05732	region|US|great grandparents day	Great Grandparents Day	region/US	observance	state	4	state		yes
+E05733	region|US|greek independence day	Greek Independence Day	region/US	observance	state	4	state		yes
+E05734	region|US|greek-american day	Greek-American Day	region/US	observance	state	4	state		yes
+E05735	region|US|green up day	Green Up Day	region/US	observance	state	4	state		yes
+E05736	region|US|guadalupe hidalgo treaty day	Guadalupe Hidalgo treaty day	region/US	observance	state	4	state		yes
+E05737	region|US|guardians' day	Guardians' Day	region/US	observance	state	4	state		yes
+E05738	region|US|gulf war veterans day	Gulf War Veterans Day	region/US	observance	state	4	state		yes
+E05739	region|US|gun violence awareness day	Gun Violence Awareness Day	region/US	observance	state	4	state		yes
+E05740	region|US|gun violence awareness month	Gun Violence Awareness Month	region/US	observance	state	4	state_unv		yes
+E05741	region|US|half-staff flag observance (september 11)	Half-staff flag observance (September 11)	region/US	observance	state	4	state		yes
+E05742	region|US|hannah g. solomon day	Hannah G. Solomon Day	region/US	observance	state	4	state		yes
+E05743	region|US|harrison dillard day	Harrison Dillard Day	region/US	observance	state	4	state		yes
+E05744	region|US|hawaiian history month	Hawaiian History Month	region/US	observance	state	4	state		yes
+E05745	region|US|haym salomon day	Haym Salomon Day	region/US	observance	state	4	state		yes
+E05746	region|US|hazel erby day	Hazel Erby Day	region/US	observance	state	4	state		yes
+E05747	region|US|head injury awareness month	Head Injury Awareness Month	region/US	observance	state	4	state		yes
+E05748	region|US|health care career awareness month	Health Care Career Awareness Month	region/US	observance	state	4	state		yes
+E05749	region|US|health center week	Health Center Week	region/US	observance	state	4	state_unv		yes
+E05750	region|US|health equity week	Health Equity Week	region/US	observance	state	4	state		yes
+E05751	region|US|health it week	Health IT Week	region/US	observance	state	4	state_unv		yes
+E05752	region|US|healthcare security and safety week	Healthcare Security and Safety Week	region/US	observance	state	4	state_unv		yes
+E05753	region|US|healthy pet month	Healthy Pet Month	region/US	observance	state	4	state		yes
+E05754	region|US|heart month	Heart Month	region/US	observance	state	4	state_unv		yes
+E05755	region|US|heat stroke awareness and prevention day	Heat Stroke Awareness and Prevention Day	region/US	observance	state	4	state_unv		yes
+E05756	region|US|hepatitis awareness month	Hepatitis Awareness Month	region/US	observance	state	4	state_unv		yes
+E05757	region|US|hepatitis c awareness month	Hepatitis C Awareness Month	region/US	observance	state	4	state		yes
+E05758	region|US|here's to the farmer day	Here's to the Farmer Day	region/US	observance	state	4	state_unv		yes
+E05759	region|US|hereditary cancer awareness week	Hereditary Cancer Awareness Week	region/US	observance	state	4	state_unv		yes
+E05760	region|US|heritage and freedom flag of the former republic of vietnam day	Heritage and Freedom Flag of the Former Republic of Vietnam Day	region/US	observance	state	4	state		yes
+E05761	region|US|hernando de soto day	Hernando de Soto Day	region/US	observance	state	4	state		yes
+E05762	region|US|hernando de soto week	Hernando de Soto Week	region/US	observance	state	4	state		yes
+E05763	region|US|hidden heroes day	Hidden Heroes Day	region/US	observance	state	4	state_unv		yes
+E05764	region|US|hindu heritage month	Hindu Heritage Month	region/US	observance	state	4	state		yes
+E05765	region|US|hirschsprung's disease awareness month	Hirschsprung's Disease Awareness Month	region/US	observance	state	4	state		yes
+E05766	region|US|hispanic journalist pride day	Hispanic Journalist Pride Day	region/US	observance	state	4	state		yes
+E05767	region|US|historical cemetery restoration/awareness day	Historical Cemetery Restoration/Awareness Day	region/US	observance	state	4	state		yes
+E05768	region|US|historically black college and university week	Historically Black College and University Week	region/US	observance	state	4	state_unv		yes
+E05769	region|US|historically black colleges and universities day	Historically Black Colleges and Universities Day	region/US	observance	state	4	state_unv		yes
+E05770	region|US|hmong special guerrilla units remembrance day	Hmong Special Guerrilla Units Remembrance Day	region/US	observance	state	4	state		yes
+E05771	region|US|hmong-american veterans day	Hmong-American Veterans Day	region/US	observance	state	4	state		yes
+E05772	region|US|holodomor remembrance day	Holodomor Remembrance Day	region/US	observance	state	4	state		yes
+E05773	region|US|home composting recognition week	Home Composting Recognition Week	region/US	observance	state	4	state		yes
+E05774	region|US|home education week	Home Education Week	region/US	observance	state	4	state		yes
+E05775	region|US|home visiting month	Home Visiting Month	region/US	observance	state	4	state_unv		yes
+E05776	region|US|homeless awareness week	Homeless Awareness Week	region/US	observance	state	4	state		yes
+E05777	region|US|homeless persons' memorial day	Homeless Persons' Memorial Day	region/US	observance	state	4	state		yes
+E05778	region|US|homeless unity day	Homeless Unity Day	region/US	observance	state	4	state		yes
+E05779	region|US|homelessness awareness month	Homelessness Awareness Month	region/US	observance	state	4	state		yes
+E05780	region|US|honor guard appreciation day	Honor Guard Appreciation Day	region/US	observance	state	4	state		yes
+E05781	region|US|honor our heroes and remembrance day	Honor Our Heroes and Remembrance Day	region/US	observance	state	4	state		yes
+E05782	region|US|honor your hometown weekend	Honor Your Hometown Weekend	region/US	observance	state	4	state		yes
+E05783	region|US|honorary artists of oregon day	Honorary Artists of Oregon Day	region/US	observance	state	4	state		yes
+E05784	region|US|horace mann day	Horace Mann Day	region/US	observance	state	4	state		yes
+E05785	region|US|horticultural therapy week	Horticultural Therapy Week	region/US	observance	state	4	state		yes
+E05786	region|US|hot car death prevention month	Hot Car Death Prevention Month	region/US	observance	state	4	state		yes
+E05787	region|US|huey p. long day	Huey P. Long Day	region/US	observance	state	4	state		yes
+E05788	region|US|human potential week	Human Potential Week	region/US	observance	state	4	state		yes
+E05789	region|US|hungarian freedom fighters day	Hungarian Freedom Fighters Day	region/US	observance	state	4	state		yes
+E05790	region|US|hunger action month	Hunger Action Month	region/US	observance	state	4	state		yes
+E05791	region|US|hunting and fishing day	Hunting and Fishing Day	region/US	observance	state	4	state_unv		yes
+E05792	region|US|huntington's disease awareness month	Huntington's Disease Awareness Month	region/US	observance	state	4	state_unv		yes
+E05793	region|US|hydrocephalus awareness month	Hydrocephalus Awareness Month	region/US	observance	state	4	state		yes
+E05794	region|US|hydrogen and fuel cell day	Hydrogen and Fuel Cell Day	region/US	observance	state	4	state		yes
+E05795	region|US|hypertrophic cardiomyopathy awareness day	Hypertrophic Cardiomyopathy Awareness Day	region/US	observance	state	4	state_unv		yes
+E05796	region|US|hypertrophic cardiomyopathy awareness week	Hypertrophic Cardiomyopathy Awareness Week	region/US	observance	state	4	state		yes
+E05797	region|US|hypoparathyroidism awareness day	Hypoparathyroidism Awareness Day	region/US	observance	state	4	state		yes
+E05798	region|US|hypoplastic left heart syndrome awareness day	Hypoplastic Left Heart Syndrome Awareness Day	region/US	observance	state	4	state		yes
+E05799	region|US|i am an american day	I Am An American Day	region/US	observance	state	4	state		yes
+E05800	region|US|ibs awareness week	IBS Awareness Week	region/US	observance	state	4	state_unv		yes
+E05801	region|US|ice bucket challenge week	Ice Bucket Challenge Week	region/US	observance	state	4	state		yes
+E05802	region|US|ida b. wells day	Ida B. Wells Day	region/US	observance	state	4	state_unv		yes
+E05803	region|US|idaho day	Idaho Day	region/US	observance	state	4	state		yes
+E05804	region|US|iga nephropathy awareness day	IgA Nephropathy Awareness Day	region/US	observance	state	4	state_unv		yes
+E05805	region|US|igniting your spark day	Igniting Your Spark Day	region/US	observance	state	4	state_unv		yes
+E05806	region|US|illinois constitution day	Illinois Constitution Day	region/US	observance	state	4	state		yes
+E05807	region|US|illinois prairie week	Illinois Prairie Week	region/US	observance	state	4	state		yes
+E05808	region|US|illinois state trooper day	Illinois State Trooper Day	region/US	observance	state	4	state		yes
+E05809	region|US|illinois statehood day	Illinois Statehood Day	region/US	observance	state	4	state		yes
+E05810	region|US|immigrant heritage month	Immigrant Heritage Month	region/US	observance	state	4	state_unv		yes
+E05811	region|US|immunization awareness month	Immunization Awareness Month	region/US	observance	state	4	state		yes
+E05812	region|US|independent living center day	Independent Living Center Day	region/US	observance	state	4	state		yes
+E05813	region|US|independent media week	Independent Media Week	region/US	observance	state	4	state		yes
+E05814	region|US|india day	India Day	region/US	observance	state	4	state		yes
+E05815	region|US|indian day	Indian Day	region/US	observance	state	4	state		yes
+E05816	region|US|indian solidarity week	Indian solidarity week	region/US	observance	state	4	state		yes
+E05817	region|US|indiana day	Indiana Day	region/US	observance	state	4	state		yes
+E05818	region|US|indigenous milk medicine week	Indigenous Milk Medicine Week	region/US	observance	state	4	state_unv		yes
+E05819	region|US|indigenous people day	Indigenous People Day	region/US	observance	state	4	state		yes
+E05820	region|US|indigenous peoples day	Indigenous Peoples Day	region/US	observance	state	4	state		yes
+E05821	region|US|indigenous peoples' day	Indigenous Peoples' Day	region/US	observance	state	4	state		yes
+E05822	region|US|infant and maternal mortality awareness month	Infant and Maternal Mortality Awareness Month	region/US	observance	state	4	state_unv		yes
+E05823	region|US|infertility awareness week	Infertility Awareness Week	region/US	observance	state	4	state_unv		yes
+E05824	region|US|influenza awareness day	Influenza Awareness Day	region/US	observance	state	4	state		yes
+E05825	region|US|intellectual and developmental disabilities awareness and advocacy day	Intellectual and Developmental Disabilities Awareness and Advocacy Day	region/US	observance	state	4	state		yes
+E05826	region|US|internal audit awareness month	Internal Audit Awareness Month	region/US	observance	state	4	state_unv		yes
+E05827	region|US|international education week	International Education Week	region/US	observance	state	4	state		yes
+E05828	region|US|internet safety day	Internet Safety Day	region/US	observance	state	4	state		yes
+E05829	region|US|invite your maine legislator to school month	Invite Your Maine Legislator to School Month	region/US	observance	state	4	state		yes
+E05830	region|US|iowa state flag day	Iowa State Flag Day	region/US	observance	state	4	state		yes
+E05831	region|US|irish-american history and heritage week	Irish-American History and Heritage Week	region/US	observance	state	4	state		yes
+E05832	region|US|iron curtain speech day	Iron Curtain Speech Day	region/US	observance	state	4	state		yes
+E05833	region|US|italian american war veterans day	Italian American War Veterans Day	region/US	observance	state	4	state		yes
+E05834	region|US|italian independence day	Italian Independence Day	region/US	observance	state	4	state		yes
+E05835	region|US|italian-american veterans daisy day	Italian-American Veterans Daisy Day	region/US	observance	state	4	state		yes
+E05836	region|US|iwo jima day	Iwo Jima Day	region/US	observance	state	4	state		yes
+E05837	region|US|jack kerouac day	Jack Kerouac Day	region/US	observance	state	4	state		yes
+E05838	region|US|jamaican independence day	Jamaican Independence Day	region/US	observance	state	4	state		yes
+E05839	region|US|james a. garfield day	James A. Garfield Day	region/US	observance	state	4	state		yes
+E05840	region|US|james weldon johnson day	James Weldon Johnson Day	region/US	observance	state	4	state		yes
+E05841	region|US|january 1 (friday observance)	January 1 (Friday observance)	region/US	observance	state	4	state		yes
+E05842	region|US|jay hammond day	Jay Hammond Day	region/US	observance	state	4	state		yes
+E05843	region|US|jaycee week and day	Jaycee Week and Day	region/US	observance	state	4	state		yes
+E05844	region|US|jersey fresh farm to school week	Jersey Fresh Farm to School Week	region/US	observance	state	4	state		yes
+E05845	region|US|jesse owens day	Jesse Owens Day	region/US	observance	state	4	state		yes
+E05846	region|US|jewish heritage month	Jewish Heritage Month	region/US	observance	state	4	state		yes
+E05847	region|US|joe foss day	Joe Foss Day	region/US	observance	state	4	state		yes
+E05848	region|US|john barry day	John Barry Day	region/US	observance	state	4	state		yes
+E05849	region|US|john carver day	John Carver Day	region/US	observance	state	4	state		yes
+E05850	region|US|john clarke day	John Clarke Day	region/US	observance	state	4	state		yes
+E05851	region|US|john donaldson day	John Donaldson Day	region/US	observance	state	4	state		yes
+E05852	region|US|john f. kennedy day	John F. Kennedy Day	region/US	observance	state	4	state		yes
+E05853	region|US|john glenn friendship 7 day	John Glenn Friendship 7 Day	region/US	observance	state	4	state		yes
+E05854	region|US|john hanson's birthday	John Hanson's Birthday	region/US	observance	state	4	state		yes
+E05855	region|US|john jordan "buck" o'neil day	John Jordan "Buck" O'Neil Day	region/US	observance	state	4	state		yes
+E05856	region|US|john muir day	John Muir Day	region/US	observance	state	4	state		yes
+E05857	region|US|john sevier day	John Sevier Day	region/US	observance	state	4	state		yes
+E05858	region|US|joshua james day	Joshua James Day	region/US	observance	state	4	state		yes
+E05859	region|US|jury appreciation day	Jury Appreciation Day	region/US	observance	state	4	state		yes
+E05860	region|US|jury appreciation week	Jury Appreciation Week	region/US	observance	state	4	state		yes
+E05861	region|US|k.c. wolf day	K.C. Wolf Day	region/US	observance	state	4	state		yes
+E05862	region|US|kalaupapa month	Kalaupapa Month	region/US	observance	state	4	state		yes
+E05863	region|US|kalevala day	Kalevala Day	region/US	observance	state	4	state		yes
+E05864	region|US|kalo appreciation month	Kalo Appreciation Month	region/US	observance	state	4	state		yes
+E05865	region|US|kappa alpha psi day	Kappa Alpha Psi Day	region/US	observance	state	4	state		yes
+E05866	region|US|katie john day	Katie John Day	region/US	observance	state	4	state		yes
+E05867	region|US|keep massachusetts beautiful month	Keep Massachusetts Beautiful Month	region/US	observance	state	4	state		yes
+E05868	region|US|kentucky harvest day	Kentucky Harvest Day	region/US	observance	state	4	state		yes
+E05869	region|US|kentucky history month	Kentucky History Month	region/US	observance	state	4	state		yes
+E05870	region|US|kentucky national guard day	Kentucky National Guard Day	region/US	observance	state	4	state		yes
+E05871	region|US|kentucky retired veterans day	Kentucky Retired Veterans Day	region/US	observance	state	4	state_unv		yes
+E05872	region|US|kidney disease awareness week	Kidney Disease Awareness Week	region/US	observance	state	4	state		yes
+E05873	region|US|kidney month	Kidney Month	region/US	observance	state	4	state_unv		yes
+E05874	region|US|kids entrepreneurship awareness week	Kids Entrepreneurship Awareness Week	region/US	observance	state	4	state		yes
+E05875	region|US|kimchi day	Kimchi Day	region/US	observance	state	4	state		yes
+E05876	region|US|kindness awareness month in new jersey	Kindness Awareness Month in New Jersey	region/US	observance	state	4	state		yes
+E05877	region|US|kindness week	Kindness Week	region/US	observance	state	4	state		yes
+E05878	region|US|kinship care month	Kinship Care Month	region/US	observance	state	4	state_unv		yes
+E05879	region|US|knock out opioid abuse day	Knock Out Opioid Abuse Day	region/US	observance	state	4	state		yes
+E05880	region|US|korean armistice day	Korean Armistice Day	region/US	observance	state	4	state		yes
+E05881	region|US|korean war veteran recognition day	Korean War Veteran Recognition Day	region/US	observance	state	4	state		yes
+E05882	region|US|korean war veterans day	Korean War Veterans Day	region/US	observance	state	4	state		yes
+E05883	region|US|korean war veterans memorial day	Korean War Veterans Memorial Day	region/US	observance	state	4	state		yes
+E05884	region|US|kosovo independence day	Kosovo Independence Day	region/US	observance	state	4	state_unv		yes
+E05885	region|US|krabbe disease awareness week	Krabbe Disease Awareness Week	region/US	observance	state	4	state		yes
+E05886	region|US|kristallnacht memorial night	Kristallnacht Memorial Night	region/US	observance	state	4	state		yes
+E05887	region|US|kupuna recognition day	Kupuna Recognition Day	region/US	observance	state	4	state		yes
+E05888	region|US|la hoihoi ea	La Hoihoi Ea	region/US	observance	state	4	state		yes
+E05889	region|US|la kuokoa; hawaiian independence day	La Kuokoa; Hawaiian Independence Day	region/US	observance	state	4	state		yes
+E05890	region|US|labor week	Labor Week	region/US	observance	state	4	state		yes
+E05891	region|US|lafayette day	Lafayette Day	region/US	observance	state	4	state		yes
+E05892	region|US|lakes appreciation month	Lakes Appreciation Month	region/US	observance	state	4	state_unv		yes
+E05893	region|US|landscape architecture week	Landscape Architecture Week	region/US	observance	state	4	state		yes
+E05894	region|US|language access month	Language Access Month	region/US	observance	state	4	state		yes
+E05895	region|US|lao heritage month	Lao Heritage Month	region/US	observance	state	4	state_unv		yes
+E05896	region|US|larry doby day	Larry Doby Day	region/US	observance	state	4	state		yes
+E05897	region|US|larry itliong day	Larry Itliong Day	region/US	observance	state	4	state		yes
+E05898	region|US|laulau day	Laulau Day	region/US	observance	state	4	state		yes
+E05899	region|US|law day u.s.a.	Law Day U.S.A.	region/US	observance	state	4	state		yes
+E05900	region|US|law enforcement appreciation day	Law Enforcement Appreciation Day	region/US	observance	state	4	state		yes
+E05901	region|US|law enforcement appreciation month	Law Enforcement Appreciation Month	region/US	observance	state	4	state		yes
+E05902	region|US|law enforcement memorial day	Law Enforcement Memorial Day	region/US	observance	state	4	state		yes
+E05903	region|US|law enforcement memorial month	Law Enforcement Memorial Month	region/US	observance	state	4	state		yes
+E05904	region|US|law enforcement memorial week	Law Enforcement Memorial Week	region/US	observance	state	4	state		yes
+E05905	region|US|law enforcement officer appreciation day	Law Enforcement Officer Appreciation Day	region/US	observance	state	4	state		yes
+E05906	region|US|lead poisoning prevention week	Lead Poisoning Prevention Week	region/US	observance	state	4	state_unv		yes
+E05907	region|US|leon jordan day	Leon Jordan Day	region/US	observance	state	4	state		yes
+E05908	region|US|leopoldville disaster remembrance day	Leopoldville Disaster Remembrance Day	region/US	observance	state	4	state		yes
+E05909	region|US|leukemia, lymphoma, and myeloma awareness month	Leukemia, Lymphoma, and Myeloma Awareness Month	region/US	observance	state	4	state		yes
+E05910	region|US|lgbtqia+ veterans day	LGBTQIA+ Veterans Day	region/US	observance	state	4	state_unv		yes
+E05911	region|US|liberty day	Liberty Day	region/US	observance	state	4	state		yes
+E05912	region|US|liberty tree day	Liberty Tree Day	region/US	observance	state	4	state		yes
+E05913	region|US|library appreciation month	Library Appreciation Month	region/US	observance	state	4	state_unv		yes
+E05914	region|US|lidice memorial day	Lidice Memorial Day	region/US	observance	state	4	state		yes
+E05915	region|US|lights on afterschool day	Lights on Afterschool Day	region/US	observance	state	4	state_unv		yes
+E05916	region|US|limb girdle muscular dystrophy awareness day	Limb Girdle Muscular Dystrophy Awareness Day	region/US	observance	state	4	state_unv		yes
+E05917	region|US|limb loss awareness month	Limb Loss Awareness Month	region/US	observance	state	4	state		yes
+E05918	region|US|lincoln day	Lincoln Day	region/US	observance	state	4	state		yes
+E05919	region|US|lincoln's and washington's birthdays	Lincoln's and Washington's Birthdays	region/US	observance	state	4	state		yes
+E05920	region|US|lincoln/washington presidents' day	Lincoln/Washington Presidents' Day	region/US	observance	state	4	state		yes
+E05921	region|US|lineman appreciation day	Lineman Appreciation Day	region/US	observance	state	4	state		yes
+E05922	region|US|linemen appreciation month	Linemen Appreciation Month	region/US	observance	state	4	state		yes
+E05923	region|US|lineworker appreciation day	Lineworker Appreciation Day	region/US	observance	state	4	state		yes
+E05924	region|US|links, incorporated day	Links, Incorporated Day	region/US	observance	state	4	state		yes
+E05925	region|US|lissencephaly awareness day	Lissencephaly Awareness Day	region/US	observance	state	4	state_unv		yes
+E05926	region|US|literacy awareness month	Literacy Awareness Month	region/US	observance	state	4	state		yes
+E05927	region|US|literacy awareness week	Literacy Awareness Week	region/US	observance	state	4	state		yes
+E05928	region|US|lithopolis honeyfest day	Lithopolis Honeyfest Day	region/US	observance	state	4	state		yes
+E05929	region|US|lithuanian independence day	Lithuanian Independence Day	region/US	observance	state	4	state		yes
+E05930	region|US|little big horn recognition day	Little Big Horn Recognition Day	region/US	observance	state	4	state		yes
+E05931	region|US|lloyd gaines day	Lloyd Gaines Day	region/US	observance	state	4	state		yes
+E05932	region|US|lobster roll day	Lobster Roll Day	region/US	observance	state	4	state		yes
+E05933	region|US|lobular breast cancer awareness day	Lobular Breast Cancer Awareness Day	region/US	observance	state	4	state_unv		yes
+E05934	region|US|local government visibility month	Local Government Visibility Month	region/US	observance	state	4	state_unv		yes
+E05935	region|US|local journalism appreciation day	Local Journalism Appreciation Day	region/US	observance	state	4	state		yes
+E05936	region|US|long island sound day	Long Island Sound Day	region/US	observance	state	4	state		yes
+E05937	region|US|long-term care week	Long-Term Care Week	region/US	observance	state	4	state		yes
+E05938	region|US|louisiana day	Louisiana Day	region/US	observance	state	4	state		yes
+E05939	region|US|loyal heart award day	Loyal Heart Award Day	region/US	observance	state	4	state		yes
+E05940	region|US|lucile bluford day	Lucile Bluford Day	region/US	observance	state	4	state		yes
+E05941	region|US|lucy stone day	Lucy Stone Day	region/US	observance	state	4	state		yes
+E05942	region|US|lunar new year day	Lunar New Year Day	region/US	observance	state	4	state		yes
+E05943	region|US|lung cancer awareness day	Lung Cancer Awareness Day	region/US	observance	state	4	state		yes
+E05944	region|US|lung cancer awareness month	Lung Cancer Awareness Month	region/US	observance	state	4	state		yes
+E05945	region|US|lupus awareness month	Lupus Awareness Month	region/US	observance	state	4	state		yes
+E05946	region|US|luther burbank birthday / arbor day	Luther Burbank birthday / Arbor Day	region/US	observance	state	4	state		yes
+E05947	region|US|luther burbank day	Luther Burbank Day	region/US	observance	state	4	state		yes
+E05948	region|US|lymphedema awareness day	Lymphedema Awareness Day	region/US	observance	state	4	state		yes
+E05949	region|US|lymphedema awareness week	Lymphedema Awareness Week	region/US	observance	state	4	state		yes
+E05950	region|US|lynch syndrome awareness day	Lynch Syndrome Awareness Day	region/US	observance	state	4	state_unv		yes
+E05951	region|US|machado-joseph disease awareness day	Machado-Joseph Disease Awareness Day	region/US	observance	state	4	state		yes
+E05952	region|US|macular degeneration awareness month	Macular Degeneration Awareness Month	region/US	observance	state	4	state		yes
+E05953	region|US|maine alewife day	Maine Alewife Day	region/US	observance	state	4	state		yes
+E05954	region|US|maine childhood cancer awareness month	Maine Childhood Cancer Awareness Month	region/US	observance	state	4	state		yes
+E05955	region|US|maine clean water week	Maine Clean Water Week	region/US	observance	state	4	state		yes
+E05956	region|US|maine commercial fishing remembrance day	Maine Commercial Fishing Remembrance Day	region/US	observance	state	4	state		yes
+E05957	region|US|maine community litter cleanup day	Maine Community Litter Cleanup Day	region/US	observance	state	4	state		yes
+E05958	region|US|maine cultural heritage week	Maine Cultural Heritage Week	region/US	observance	state	4	state		yes
+E05959	region|US|maine irish heritage day	Maine Irish Heritage Day	region/US	observance	state	4	state		yes
+E05960	region|US|maine needham day	Maine Needham Day	region/US	observance	state	4	state		yes
+E05961	region|US|maine week of heroes	Maine Week of Heroes	region/US	observance	state	4	state		yes
+E05962	region|US|major taylor day	Major Taylor Day	region/US	observance	state	4	state_unv		yes
+E05963	region|US|major-general henry knox day	Major-General Henry Knox Day	region/US	observance	state	4	state		yes
+E05964	region|US|makahiki commemoration day	Makahiki Commemoration Day	region/US	observance	state	4	state		yes
+E05965	region|US|male breast cancer awareness week	Male Breast Cancer Awareness Week	region/US	observance	state	4	state		yes
+E05966	region|US|manufacturing month	Manufacturing Month	region/US	observance	state	4	state		yes
+E05967	region|US|manufacturing week	Manufacturing Week	region/US	observance	state	4	state_unv		yes
+E05968	region|US|maple month	Maple Month	region/US	observance	state	4	state		yes
+E05969	region|US|march for the arts in education	March for the Arts in Education	region/US	observance	state	4	state		yes
+E05970	region|US|marcus whitman day	Marcus Whitman day	region/US	observance	state	4	state		yes
+E05971	region|US|margaret chase smith day	Margaret Chase Smith Day	region/US	observance	state	4	state		yes
+E05972	region|US|mark twain day	Mark Twain Day	region/US	observance	state	4	state		yes
+E05973	region|US|marshall university 75 memorial day	Marshall University 75 Memorial Day	region/US	observance	state	4	state		yes
+E05974	region|US|maryland centenarians day	Maryland Centenarians Day	region/US	observance	state	4	state		yes
+E05975	region|US|maryland charter day	Maryland Charter Day	region/US	observance	state	4	state		yes
+E05976	region|US|maryland emancipation day	Maryland Emancipation Day	region/US	observance	state	4	state		yes
+E05977	region|US|massachusetts art week	Massachusetts Art Week	region/US	observance	state	4	state		yes
+E05978	region|US|massachusetts biomedical research day	Massachusetts Biomedical Research Day	region/US	observance	state	4	state		yes
+E05979	region|US|massachusetts emancipation day; quock walker day	Massachusetts Emancipation Day; Quock Walker Day	region/US	observance	state	4	state		yes
+E05980	region|US|massachusetts hospice week	Massachusetts Hospice Week	region/US	observance	state	4	state		yes
+E05981	region|US|massachusetts nonprofit awareness day	Massachusetts Nonprofit Awareness Day	region/US	observance	state	4	state		yes
+E05982	region|US|massachusetts service and volunteerism day	Massachusetts Service and Volunteerism Day	region/US	observance	state	4	state		yes
+E05983	region|US|massachusetts whale awareness day	Massachusetts Whale Awareness Day	region/US	observance	state	4	state		yes
+E05984	region|US|master sergeant jonathan j. dunbar day	Master Sergeant Jonathan J. Dunbar Day	region/US	observance	state	4	state		yes
+E05985	region|US|maternal health awareness day	Maternal Health Awareness Day	region/US	observance	state	4	state		yes
+E05986	region|US|maternal mental health awareness month	Maternal Mental Health Awareness Month	region/US	observance	state	4	state		yes
+E05987	region|US|maternal mental health day	Maternal Mental Health Day	region/US	observance	state	4	state		yes
+E05988	region|US|maternal mortality awareness month	Maternal Mortality Awareness Month	region/US	observance	state	4	state		yes
+E05989	region|US|mayflower compact day	Mayflower Compact Day	region/US	observance	state	4	state		yes
+E05990	region|US|medicaid awareness month	Medicaid Awareness Month	region/US	observance	state	4	state_unv		yes
+E05991	region|US|medical biller's day	Medical Biller's Day	region/US	observance	state	4	state_unv		yes
+E05992	region|US|medical laboratory professionals week	Medical Laboratory Professionals Week	region/US	observance	state	4	state_unv		yes
+E05993	region|US|medical radiation safety awareness day	Medical Radiation Safety Awareness Day	region/US	observance	state	4	state		yes
+E05994	region|US|melanoma and skin cancer awareness month	Melanoma and Skin Cancer Awareness Month	region/US	observance	state	4	state_unv		yes
+E05995	region|US|melanoma and skin cancer detection and prevention month	Melanoma and Skin Cancer Detection and Prevention Month	region/US	observance	state	4	state		yes
+E05996	region|US|memorial or decoration day	Memorial or Decoration Day	region/US	observance	state	4	state		yes
+E05997	region|US|men's health month	Men's Health Month	region/US	observance	state	4	state		yes
+E05998	region|US|meningitis awareness day	Meningitis Awareness Day	region/US	observance	state	4	state		yes
+E05999	region|US|menstrual toxic shock syndrome awareness day	Menstrual Toxic Shock Syndrome Awareness Day	region/US	observance	state	4	state		yes
+E06000	region|US|mental health condition and substance use disorder parity awareness month	Mental Health Condition and Substance Use Disorder Parity Awareness Month	region/US	observance	state	4	state		yes
+E06001	region|US|mental health day for children, youth, and their families	Mental Health Day for Children, Youth, and Their Families	region/US	observance	state	4	state_unv		yes
+E06002	region|US|metastatic breast cancer awareness day	Metastatic Breast Cancer Awareness Day	region/US	observance	state	4	state		yes
+E06003	region|US|mexican american heritage day	Mexican American Heritage Day	region/US	observance	state	4	state_unv		yes
+E06004	region|US|michael collins day	Michael Collins Day	region/US	observance	state	4	state		yes
+E06005	region|US|michigan auto heritage day	Michigan Auto Heritage Day	region/US	observance	state	4	state_unv		yes
+E06006	region|US|michigan beer month	Michigan Beer Month	region/US	observance	state	4	state_unv		yes
+E06007	region|US|michigan blood donation day	Michigan Blood Donation Day	region/US	observance	state	4	state_unv		yes
+E06008	region|US|michigan christmas tree month	Michigan Christmas Tree Month	region/US	observance	state	4	state_unv		yes
+E06009	region|US|michigan craft beverage month	Michigan Craft Beverage Month	region/US	observance	state	4	state_unv		yes
+E06010	region|US|michigan craft distillery month	Michigan Craft Distillery Month	region/US	observance	state	4	state_unv		yes
+E06011	region|US|michigan event industry day	Michigan Event Industry Day	region/US	observance	state	4	state_unv		yes
+E06012	region|US|michigan golf month	Michigan Golf Month	region/US	observance	state	4	state_unv		yes
+E06013	region|US|michigan hr day	Michigan HR Day	region/US	observance	state	4	state_unv		yes
+E06014	region|US|michigan moves month	Michigan Moves Month	region/US	observance	state	4	state_unv		yes
+E06015	region|US|michigan pollinator week	Michigan Pollinator Week	region/US	observance	state	4	state_unv		yes
+E06016	region|US|michigan wine month	Michigan Wine Month	region/US	observance	state	4	state_unv		yes
+E06017	region|US|middle level education month	Middle Level Education Month	region/US	observance	state	4	state		yes
+E06018	region|US|migraine and headache awareness month	Migraine and Headache Awareness Month	region/US	observance	state	4	state_unv		yes
+E06019	region|US|mildred fish harnack day	Mildred Fish Harnack Day	region/US	observance	state	4	state		yes
+E06020	region|US|military child appreciation week	Military Child Appreciation Week	region/US	observance	state	4	state		yes
+E06021	region|US|military family day	Military Family Day	region/US	observance	state	4	state		yes
+E06022	region|US|military nurses day	Military Nurses Day	region/US	observance	state	4	state		yes
+E06023	region|US|military service members and veterans suicide awareness and remembrance day	Military Service Members and Veterans Suicide Awareness and Remembrance Day	region/US	observance	state	4	state		yes
+E06024	region|US|military spouse appreciation day	Military Spouse Appreciation Day	region/US	observance	state	4	state		yes
+E06025	region|US|military spouses and families day	Military Spouses and Families Day	region/US	observance	state	4	state		yes
+E06026	region|US|military spouses' day	Military Spouses' Day	region/US	observance	state	4	state		yes
+E06027	region|US|minority and multicultural health month	Minority and Multicultural Health Month	region/US	observance	state	4	state		yes
+E06028	region|US|minority cancer awareness month	Minority Cancer Awareness Month	region/US	observance	state	4	state		yes
+E06029	region|US|minority health month	Minority Health Month	region/US	observance	state	4	state		yes
+E06030	region|US|minority mental health awareness month	Minority Mental Health Awareness Month	region/US	observance	state	4	state		yes
+E06031	region|US|minority organ donor awareness month	Minority Organ Donor Awareness Month	region/US	observance	state	4	state		yes
+E06032	region|US|minoru yasui day	Minoru Yasui Day	region/US	observance	state	4	state		yes
+E06033	region|US|missing and murdered indigenous persons awareness day	Missing and Murdered Indigenous Persons Awareness Day	region/US	observance	state	4	state_unv		yes
+E06034	region|US|missing persons day	Missing Persons Day	region/US	observance	state	4	state		yes
+E06035	region|US|missing persons' month	Missing Persons' Month	region/US	observance	state	4	state		yes
+E06036	region|US|missouri bicycle day	Missouri Bicycle Day	region/US	observance	state	4	state_unv		yes
+E06037	region|US|missouri bicycle month	Missouri Bicycle Month	region/US	observance	state	4	state_unv		yes
+E06038	region|US|missouri black bear awareness day	Missouri Black Bear Awareness Day	region/US	observance	state	4	state		yes
+E06039	region|US|missouri day	Missouri Day	region/US	observance	state	4	state		yes
+E06040	region|US|missouri donate life day	Missouri Donate Life Day	region/US	observance	state	4	state		yes
+E06041	region|US|missouri fox trotter week	Missouri Fox Trotter Week	region/US	observance	state	4	state		yes
+E06042	region|US|missouri lifelong learning month	Missouri Lifelong Learning Month	region/US	observance	state	4	state_unv		yes
+E06043	region|US|missouri river runner day	Missouri River Runner Day	region/US	observance	state	4	state		yes
+E06044	region|US|missouri safe boating week	Missouri Safe Boating Week	region/US	observance	state	4	state		yes
+E06045	region|US|missouri school read-in day	Missouri School Read-In Day	region/US	observance	state	4	state		yes
+E06046	region|US|missouri sliced bread day	Missouri Sliced Bread Day	region/US	observance	state	4	state		yes
+E06047	region|US|mitochondrial disease awareness month	Mitochondrial Disease Awareness Month	region/US	observance	state	4	state		yes
+E06048	region|US|mitochondrial disease awareness week	Mitochondrial Disease Awareness Week	region/US	observance	state	4	state		yes
+E06049	region|US|mobile integrated healthcare (mih) week	Mobile Integrated Healthcare (MIH) Week	region/US	observance	state	4	state_unv		yes
+E06050	region|US|mohandas karamchand gandhi day	Mohandas Karamchand Gandhi Day	region/US	observance	state	4	state		yes
+E06051	region|US|monarch butterfly week	Monarch Butterfly Week	region/US	observance	state	4	state		yes
+E06052	region|US|monarch month	Monarch Month	region/US	observance	state	4	state		yes
+E06053	region|US|month for children	Month for Children	region/US	observance	state	4	state		yes
+E06054	region|US|month of the military child	Month of the Military Child	region/US	observance	state	4	state		yes
+E06055	region|US|mormon war remembrance day	Mormon War Remembrance Day	region/US	observance	state	4	state		yes
+E06056	region|US|moses fleetwood walker day	Moses Fleetwood Walker Day	region/US	observance	state	4	state		yes
+E06057	region|US|mother joseph day	Mother Joseph day	region/US	observance	state	4	state		yes
+E06058	region|US|mother mary ann bickerdyke day	Mother Mary Ann Bickerdyke Day	region/US	observance	state	4	state		yes
+E06059	region|US|mother's day flag display	Mother's Day flag display	region/US	observance	state	4	state		yes
+E06060	region|US|motherhood and apple pie day	Motherhood and Apple Pie Day	region/US	observance	state	4	state		yes
+E06061	region|US|motorcycle and motor scooter awareness month	Motorcycle and Motor Scooter Awareness Month	region/US	observance	state	4	state		yes
+E06062	region|US|motorcycle awareness month	Motorcycle Awareness Month	region/US	observance	state	4	state		yes
+E06063	region|US|motorcycle safety awareness month	Motorcycle Safety Awareness Month	region/US	observance	state	4	state		yes
+E06064	region|US|motorcycle safety awareness week	Motorcycle Safety Awareness Week	region/US	observance	state	4	state		yes
+E06065	region|US|move over awareness week	Move Over Awareness Week	region/US	observance	state	4	state		yes
+E06066	region|US|moyamoya awareness day	Moyamoya Awareness Day	region/US	observance	state	4	state		yes
+E06067	region|US|mrs. rosa l. parks day	Mrs. Rosa L. Parks Day	region/US	observance	state	4	state		yes
+E06068	region|US|multiple sclerosis awareness month	Multiple Sclerosis Awareness Month	region/US	observance	state	4	state		yes
+E06069	region|US|multiple sclerosis awareness week	Multiple Sclerosis Awareness Week	region/US	observance	state	4	state		yes
+E06070	region|US|multiple sclerosis education and awareness month	Multiple Sclerosis Education and Awareness Month	region/US	observance	state	4	state		yes
+E06071	region|US|multiple system atrophy awareness month	Multiple System Atrophy Awareness Month	region/US	observance	state	4	state		yes
+E06072	region|US|muslim american heritage month	Muslim American Heritage Month	region/US	observance	state	4	state		yes
+E06073	region|US|my nationality american day	My Nationality American Day	region/US	observance	state	4	state		yes
+E06074	region|US|myasthenia gravis awareness month	Myasthenia Gravis Awareness Month	region/US	observance	state	4	state		yes
+E06075	region|US|myelin oligodendrocyte glycoprotein antibody-associated disease awareness month	Myelin Oligodendrocyte Glycoprotein Antibody-Associated Disease Awareness Month	region/US	observance	state	4	state_unv		yes
+E06076	region|US|myositis awareness day	Myositis Awareness Day	region/US	observance	state	4	state		yes
+E06077	region|US|myositis awareness month	Myositis Awareness Month	region/US	observance	state	4	state_unv		yes
+E06078	region|US|narragansett indian day	Narragansett Indian Day	region/US	observance	state	4	state		yes
+E06079	region|US|nathan hale day	Nathan Hale Day	region/US	observance	state	4	state		yes
+E06080	region|US|national 4-h week	National 4-H Week	region/US	observance	state	4	state		yes
+E06081	region|US|national agriculture (ag) day	National Agriculture (Ag) Day	region/US	observance	state	4	state		yes
+E06082	region|US|national apprenticeship week	National Apprenticeship Week	region/US	observance	state	4	state		yes
+E06083	region|US|national beef month	National Beef Month	region/US	observance	state	4	state		yes
+E06084	region|US|national cancer registrars week	National Cancer Registrars Week	region/US	observance	state	4	state_unv		yes
+E06085	region|US|national cancer research month	National Cancer Research Month	region/US	observance	state	4	state_unv		yes
+E06086	region|US|national cancer survivors day	National Cancer Survivors Day	region/US	observance	state	4	state_unv		yes
+E06087	region|US|national children's day	National Children's Day	region/US	observance	state	4	state		yes
+E06088	region|US|national community action month	National Community Action Month	region/US	observance	state	4	state_unv		yes
+E06089	region|US|national crime victims' rights week	National Crime Victims' Rights Week	region/US	observance	state	4	state		yes
+E06090	region|US|national day of the cowboy	National Day of the Cowboy	region/US	observance	state	4	state		yes
+E06091	region|US|national family week	National Family Week	region/US	observance	state	4	state		yes
+E06092	region|US|national farmers market week	National Farmers Market Week	region/US	observance	state	4	state		yes
+E06093	region|US|national future farmers of america (ffa) week	National Future Farmers of America (FFA) Week	region/US	observance	state	4	state		yes
+E06094	region|US|national girls and women in sports day	National Girls and Women in Sports Day	region/US	observance	state	4	state		yes
+E06095	region|US|national hotel employee day	National Hotel Employee Day	region/US	observance	state	4	state_unv		yes
+E06096	region|US|national injury prevention day	National Injury Prevention Day	region/US	observance	state	4	state_unv		yes
+E06097	region|US|national maternal mental health awareness week	National Maternal Mental Health Awareness Week	region/US	observance	state	4	state		yes
+E06098	region|US|national police memorial day and national police week	National Police Memorial Day and National Police Week	region/US	observance	state	4	state		yes
+E06099	region|US|national pork month	National Pork Month	region/US	observance	state	4	state		yes
+E06100	region|US|national poultry month	National Poultry Month	region/US	observance	state	4	state		yes
+E06101	region|US|national public safety telecommunicators' week	National Public Safety Telecommunicators' Week	region/US	observance	state	4	state		yes
+E06102	region|US|national rural health day	National Rural Health Day	region/US	observance	state	4	state_unv		yes
+E06103	region|US|national salute to veteran patients week	National Salute to Veteran Patients Week	region/US	observance	state	4	state_unv		yes
+E06104	region|US|national soybean month	National Soybean Month	region/US	observance	state	4	state		yes
+E06105	region|US|national surgical technologists week	National Surgical Technologists Week	region/US	observance	state	4	state_unv		yes
+E06106	region|US|national swearing-in commitment day	National Swearing-in Commitment Day	region/US	observance	state	4	state		yes
+E06107	region|US|national women's history week	National Women's History Week	region/US	observance	state	4	state		yes
+E06108	region|US|native american boarding school day of remembrance	Native American Boarding School Day of Remembrance	region/US	observance	state	4	state_unv		yes
+E06109	region|US|native american day	Native American Day	region/US	observance	state	4	state		yes
+E06110	region|US|native american heritage and culture day	Native American Heritage and Culture Day	region/US	observance	state	4	state		yes
+E06111	region|US|native american indian day	Native American Indian Day	region/US	observance	state	4	state		yes
+E06112	region|US|native american indian month	Native American Indian Month	region/US	observance	state	4	state		yes
+E06113	region|US|native american veterans day	Native American Veterans Day	region/US	observance	state	4	state		yes
+E06114	region|US|native plant appreciation month	Native Plant Appreciation Month	region/US	observance	state	4	state		yes
+E06115	region|US|native plant month	Native Plant Month	region/US	observance	state	4	state		yes
+E06116	region|US|necrotizing enterocolitis awareness day	Necrotizing Enterocolitis Awareness Day	region/US	observance	state	4	state		yes
+E06117	region|US|negro baseball league day	Negro Baseball League Day	region/US	observance	state	4	state		yes
+E06118	region|US|negro election day	Negro Election Day	region/US	observance	state	4	state		yes
+E06119	region|US|nellie tayloe ross's birthday	Nellie Tayloe Ross's birthday	region/US	observance	state	4	state		yes
+E06120	region|US|neonatal abstinence syndrome awareness month	Neonatal Abstinence Syndrome Awareness Month	region/US	observance	state	4	state		yes
+E06121	region|US|neonatal abstinence syndrome awareness week	Neonatal Abstinence Syndrome Awareness Week	region/US	observance	state	4	state		yes
+E06122	region|US|neonatal alloimmune thrombocytopenia awareness day	Neonatal Alloimmune Thrombocytopenia Awareness Day	region/US	observance	state	4	state		yes
+E06123	region|US|neuroendocrine tumor cancer awareness day	Neuroendocrine Tumor Cancer Awareness Day	region/US	observance	state	4	state		yes
+E06124	region|US|neurofibromatosis awareness month	Neurofibromatosis Awareness Month	region/US	observance	state	4	state		yes
+E06125	region|US|neurofibromatosis day	Neurofibromatosis Day	region/US	observance	state	4	state		yes
+E06126	region|US|neurological disorders awareness day	Neurological Disorders Awareness Day	region/US	observance	state	4	state		yes
+E06127	region|US|neuromyelitis optica awareness month	Neuromyelitis Optica Awareness Month	region/US	observance	state	4	state_unv		yes
+E06128	region|US|nevada all-indian stampede days	Nevada All-Indian Stampede Days	region/US	observance	state	4	state		yes
+E06129	region|US|nevada mineral industry week	Nevada Mineral Industry Week	region/US	observance	state	4	state		yes
+E06130	region|US|nevada shaken baby syndrome awareness week	Nevada Shaken Baby Syndrome Awareness Week	region/US	observance	state	4	state		yes
+E06131	region|US|nevada tribes legislative day	Nevada Tribes Legislative Day	region/US	observance	state	4	state		yes
+E06132	region|US|new hampshire history week	New Hampshire History Week	region/US	observance	state	4	state		yes
+E06133	region|US|new jersey arts, culture, history, and tourism month	New Jersey Arts, Culture, History, and Tourism Month	region/US	observance	state	4	state		yes
+E06134	region|US|new jersey careers in utilities week	New Jersey Careers in Utilities Week	region/US	observance	state	4	state		yes
+E06135	region|US|new jersey cares about children with cancer month	New Jersey Cares about Children with Cancer Month	region/US	observance	state	4	state		yes
+E06136	region|US|new jersey credit union day	New Jersey Credit Union Day	region/US	observance	state	4	state		yes
+E06137	region|US|new jersey day	New Jersey Day	region/US	observance	state	4	state		yes
+E06138	region|US|new jersey early intervention week	New Jersey Early Intervention Week	region/US	observance	state	4	state		yes
+E06139	region|US|new jersey economic development day	New Jersey Economic Development Day	region/US	observance	state	4	state		yes
+E06140	region|US|new jersey eyeglass recycling month	New Jersey Eyeglass Recycling Month	region/US	observance	state	4	state		yes
+E06141	region|US|new jersey gleaning week	New Jersey Gleaning Week	region/US	observance	state	4	state		yes
+E06142	region|US|new jersey p.o.w.-m.i.a. recognition day	New Jersey P.O.W.-M.I.A. Recognition Day	region/US	observance	state	4	state		yes
+E06143	region|US|new jersey p.o.w.-m.i.a. week of remembrance	New Jersey P.O.W.-M.I.A. Week of Remembrance	region/US	observance	state	4	state		yes
+E06144	region|US|new jersey rail safety week	New Jersey Rail Safety Week	region/US	observance	state	4	state		yes
+E06145	region|US|new jersey railroad workers day	New Jersey Railroad Workers Day	region/US	observance	state	4	state		yes
+E06146	region|US|new jersey retired teachers day	New Jersey Retired Teachers Day	region/US	observance	state	4	state		yes
+E06147	region|US|new jersey seafood promotion month	New Jersey Seafood Promotion Month	region/US	observance	state	4	state		yes
+E06148	region|US|new jersey shore celebration day	New Jersey Shore Celebration Day	region/US	observance	state	4	state		yes
+E06149	region|US|new jersey wine month	New Jersey Wine Month	region/US	observance	state	4	state		yes
+E06150	region|US|new netherland day	New Netherland Day	region/US	observance	state	4	state		yes
+E06151	region|US|new orleans day	New Orleans Day	region/US	observance	state	4	state		yes
+E06152	region|US|new york state school-related professionals recognition day	New York State School-Related Professionals Recognition Day	region/US	observance	state	4	state		yes
+E06153	region|US|night of conversation	Night of Conversation	region/US	observance	state	4	state		yes
+E06154	region|US|ninth regiment massachusetts volunteer infantry civil war day	Ninth Regiment Massachusetts Volunteer Infantry Civil War Day	region/US	observance	state	4	state		yes
+E06155	region|US|no name calling day	No Name Calling Day	region/US	observance	state	4	state		yes
+E06156	region|US|nontraditional college student week	Nontraditional College Student Week	region/US	observance	state	4	state_unv		yes
+E06157	region|US|nonviolence week	Nonviolence Week	region/US	observance	state	4	state		yes
+E06158	region|US|north carolina farmers appreciation day	North Carolina Farmers Appreciation Day	region/US	observance	state	4	state		yes
+E06159	region|US|north carolina great trails state day	North Carolina Great Trails State Day	region/US	observance	state	4	state		yes
+E06160	region|US|north dakota constitution day	North Dakota Constitution Day	region/US	observance	state	4	state		yes
+E06161	region|US|northwest ordinance day	Northwest Ordinance Day	region/US	observance	state	4	state		yes
+E06162	region|US|nurse practitioner week	Nurse Practitioner Week	region/US	observance	state	4	state_unv		yes
+E06163	region|US|nurses month	Nurses Month	region/US	observance	state	4	state		yes
+E06164	region|US|nurses' day	Nurses' Day	region/US	observance	state	4	state		yes
+E06165	region|US|nut carcinoma awareness month	NUT Carcinoma Awareness Month	region/US	observance	state	4	state		yes
+E06166	region|US|nutrition and physical fitness month	Nutrition and Physical Fitness Month	region/US	observance	state	4	state		yes
+E06167	region|US|nutrition month in michigan	Nutrition Month in Michigan	region/US	observance	state	4	state_unv		yes
+E06168	region|US|obesity awareness week	Obesity Awareness Week	region/US	observance	state	4	state		yes
+E06169	region|US|obesity care week	Obesity Care Week	region/US	observance	state	4	state		yes
+E06170	region|US|ohio aggregates and industrial minerals awareness week	Ohio Aggregates and Industrial Minerals Awareness Week	region/US	observance	state	4	state		yes
+E06171	region|US|ohio agriculture week	Ohio Agriculture Week	region/US	observance	state	4	state		yes
+E06172	region|US|ohio aviation and aerospace history education week	Ohio Aviation and Aerospace History Education Week	region/US	observance	state	4	state		yes
+E06173	region|US|ohio black media week	Ohio Black Media Week	region/US	observance	state	4	state		yes
+E06174	region|US|ohio boy scout week	Ohio Boy Scout Week	region/US	observance	state	4	state		yes
+E06175	region|US|ohio braille literacy week	Ohio Braille Literacy Week	region/US	observance	state	4	state		yes
+E06176	region|US|ohio burn awareness week	Ohio Burn Awareness Week	region/US	observance	state	4	state		yes
+E06177	region|US|ohio child abuse awareness month	Ohio Child Abuse Awareness Month	region/US	observance	state	4	state		yes
+E06178	region|US|ohio chiropractic awareness month	Ohio Chiropractic Awareness Month	region/US	observance	state	4	state		yes
+E06179	region|US|ohio coal miners week	Ohio Coal Miners Week	region/US	observance	state	4	state		yes
+E06180	region|US|ohio community theater month	Ohio Community Theater Month	region/US	observance	state	4	state		yes
+E06181	region|US|ohio covered bridge week	Ohio Covered Bridge Week	region/US	observance	state	4	state		yes
+E06182	region|US|ohio deaf history month	Ohio Deaf History Month	region/US	observance	state	4	state		yes
+E06183	region|US|ohio diabetes awareness-heart connection week	Ohio Diabetes Awareness-Heart Connection Week	region/US	observance	state	4	state		yes
+E06184	region|US|ohio forest products awareness week	Ohio Forest Products Awareness Week	region/US	observance	state	4	state		yes
+E06185	region|US|ohio goes boating month	Ohio Goes Boating Month	region/US	observance	state	4	state		yes
+E06186	region|US|ohio hepatitis c awareness month	Ohio Hepatitis C Awareness Month	region/US	observance	state	4	state		yes
+E06187	region|US|ohio internship and co-op appreciation day	Ohio Internship and Co-op Appreciation Day	region/US	observance	state	4	state		yes
+E06188	region|US|ohio mammography day	Ohio Mammography Day	region/US	observance	state	4	state		yes
+E06189	region|US|ohio maple syrup month	Ohio Maple Syrup Month	region/US	observance	state	4	state		yes
+E06190	region|US|ohio military family month	Ohio Military Family Month	region/US	observance	state	4	state		yes
+E06191	region|US|ohio national guard day	Ohio National Guard Day	region/US	observance	state	4	state		yes
+E06192	region|US|ohio public safety employee day	Ohio Public Safety Employee Day	region/US	observance	state	4	state		yes
+E06193	region|US|ohio save for retirement week	Ohio Save for Retirement Week	region/US	observance	state	4	state		yes
+E06194	region|US|ohio school safety month	Ohio School Safety Month	region/US	observance	state	4	state		yes
+E06195	region|US|ohio soil health week	Ohio Soil Health Week	region/US	observance	state	4	state		yes
+E06196	region|US|ohio statehood day	Ohio Statehood Day	region/US	observance	state	4	state		yes
+E06197	region|US|ohio stillbirth prevention day	Ohio Stillbirth Prevention Day	region/US	observance	state	4	state		yes
+E06198	region|US|ohio stormwater awareness week	Ohio Stormwater Awareness Week	region/US	observance	state	4	state		yes
+E06199	region|US|ohio township day	Ohio Township Day	region/US	observance	state	4	state		yes
+E06200	region|US|ohio turfgrass week	Ohio Turfgrass Week	region/US	observance	state	4	state		yes
+E06201	region|US|ohio tuskegee airmen day	Ohio Tuskegee Airmen Day	region/US	observance	state	4	state		yes
+E06202	region|US|ohio warrior awareness week	Ohio Warrior Awareness Week	region/US	observance	state	4	state		yes
+E06203	region|US|ohio wines month	Ohio Wines Month	region/US	observance	state	4	state		yes
+E06204	region|US|ohio work zone safety awareness month	Ohio Work Zone Safety Awareness Month	region/US	observance	state	4	state		yes
+E06205	region|US|oklahoma historical day	Oklahoma Historical Day	region/US	observance	state	4	state		yes
+E06206	region|US|old man of the mountain day	Old Man of the Mountain Day	region/US	observance	state	4	state		yes
+E06207	region|US|older alaskans' day	Older Alaskans' Day	region/US	observance	state	4	state		yes
+E06208	region|US|older driver safety awareness week	Older Driver Safety Awareness Week	region/US	observance	state	4	state_unv		yes
+E06209	region|US|older ohioans month	Older Ohioans Month	region/US	observance	state	4	state		yes
+E06210	region|US|ombuds day	Ombuds Day	region/US	observance	state	4	state_unv		yes
+E06211	region|US|omega psi phi month	Omega Psi Phi Month	region/US	observance	state	4	state		yes
+E06212	region|US|omphalocele awareness day	Omphalocele Awareness Day	region/US	observance	state	4	state		yes
+E06213	region|US|one health awareness month	One Health Awareness Month	region/US	observance	state	4	state		yes
+E06214	region|US|one health day	One Health Day	region/US	observance	state	4	state_unv		yes
+E06215	region|US|one small step week	One Small Step Week	region/US	observance	state	4	state		yes
+E06216	region|US|oregon adoption day	Oregon Adoption Day	region/US	observance	state	4	state		yes
+E06217	region|US|oregon farmer and rancher day	Oregon Farmer and Rancher Day	region/US	observance	state	4	state		yes
+E06218	region|US|oregon outdoor recreation day	Oregon Outdoor Recreation Day	region/US	observance	state	4	state		yes
+E06219	region|US|oregon oyster week	Oregon Oyster Week	region/US	observance	state	4	state		yes
+E06220	region|US|oregon statehood day	Oregon Statehood Day	region/US	observance	state	4	state		yes
+E06221	region|US|oregon truffle month	Oregon Truffle Month	region/US	observance	state	4	state		yes
+E06222	region|US|oregon youth suicide awareness day	Oregon Youth Suicide Awareness Day	region/US	observance	state	4	state		yes
+E06223	region|US|organ donor awareness day	Organ Donor Awareness Day	region/US	observance	state	4	state		yes
+E06224	region|US|organ donor awareness week	Organ Donor Awareness Week	region/US	observance	state	4	state		yes
+E06225	region|US|organ donor recognition day	Organ Donor Recognition Day	region/US	observance	state	4	state		yes
+E06226	region|US|organ, eye and tissue donor appreciation week	Organ, Eye and Tissue Donor Appreciation Week	region/US	observance	state	4	state		yes
+E06227	region|US|osteogenesis imperfecta awareness week	Osteogenesis Imperfecta Awareness Week	region/US	observance	state	4	state_unv		yes
+E06228	region|US|osteopathic medicine recognition month	Osteopathic Medicine Recognition Month	region/US	observance	state	4	state		yes
+E06229	region|US|osteoporosis awareness and prevention month	Osteoporosis Awareness and Prevention Month	region/US	observance	state	4	state_unv		yes
+E06230	region|US|osteoporosis prevention and awareness week	Osteoporosis Prevention and Awareness Week	region/US	observance	state	4	state		yes
+E06231	region|US|ostomy awareness day	Ostomy Awareness Day	region/US	observance	state	4	state_unv		yes
+E06232	region|US|outdoor heritage month	Outdoor Heritage Month	region/US	observance	state	4	state		yes
+E06233	region|US|ovarian and prostate cancer awareness month	Ovarian and Prostate Cancer Awareness Month	region/US	observance	state	4	state		yes
+E06234	region|US|ovarian and prostate cancer prevention and awareness month	Ovarian and Prostate Cancer Prevention and Awareness Month	region/US	observance	state	4	state		yes
+E06235	region|US|paleontological awareness month	Paleontological Awareness Month	region/US	observance	state	4	state		yes
+E06236	region|US|pancreatic cancer awareness month	Pancreatic Cancer Awareness Month	region/US	observance	state	4	state		yes
+E06237	region|US|pandas awareness day	PANDAS Awareness Day	region/US	observance	state	4	state		yes
+E06238	region|US|pandas/pans awareness day	PANDAS/PANS Awareness Day	region/US	observance	state	4	state		yes
+E06239	region|US|pans/pandas awareness day	PANS/PANDAS Awareness Day	region/US	observance	state	4	state		yes
+E06240	region|US|parent's week	Parent's Week	region/US	observance	state	4	state		yes
+E06241	region|US|parenting awareness month	Parenting Awareness Month	region/US	observance	state	4	state_unv		yes
+E06242	region|US|parents of fallen military sons and daughters day	Parents of Fallen Military Sons and Daughters Day	region/US	observance	state	4	state		yes
+E06243	region|US|parents' and children's day	Parents' and Children's Day	region/US	observance	state	4	state		yes
+E06244	region|US|parkinson's awareness day	Parkinson's Awareness Day	region/US	observance	state	4	state		yes
+E06245	region|US|parks and recreation month	Parks and Recreation Month	region/US	observance	state	4	state_unv		yes
+E06246	region|US|parliamentary law month	Parliamentary Law Month	region/US	observance	state	4	state		yes
+E06247	region|US|partisan primary election day	Partisan Primary Election Day	region/US	observance	state	4	state_unv		yes
+E06248	region|US|pascua florida week	Pascua Florida Week	region/US	observance	state	4	state		yes
+E06249	region|US|patient advocate day	Patient Advocate Day	region/US	observance	state	4	state		yes
+E06250	region|US|patriotism week	Patriotism Week	region/US	observance	state	4	state		yes
+E06251	region|US|paul robeson day	Paul Robeson Day	region/US	observance	state	4	state		yes
+E06252	region|US|peace corps month	Peace Corps Month	region/US	observance	state	4	state		yes
+E06253	region|US|peace officers memorial day	Peace Officers Memorial Day	region/US	observance	state	4	state		yes
+E06254	region|US|peace officers memorial week	Peace Officers Memorial Week	region/US	observance	state	4	state		yes
+E06255	region|US|pearl harbor and military appreciation week	Pearl Harbor and Military Appreciation Week	region/US	observance	state	4	state		yes
+E06256	region|US|pediatric cancer awareness month	Pediatric Cancer Awareness Month	region/US	observance	state	4	state		yes
+E06257	region|US|pediatric stroke awareness month	Pediatric Stroke Awareness Month	region/US	observance	state	4	state		yes
+E06258	region|US|penn center heritage day	Penn Center Heritage Day	region/US	observance	state	4	state		yes
+E06259	region|US|pennsylvanians with disabilities day	Pennsylvanians with Disabilities Day	region/US	observance	state	4	state		yes
+E06260	region|US|perimenopause awareness month	Perimenopause Awareness Month	region/US	observance	state	4	state_unv		yes
+E06261	region|US|perinatal mood and anxiety disorders awareness month	Perinatal Mood and Anxiety Disorders Awareness Month	region/US	observance	state	4	state_unv		yes
+E06262	region|US|period poverty awareness week	Period Poverty Awareness Week	region/US	observance	state	4	state_unv		yes
+E06263	region|US|personal carbon footprint awareness day	Personal Carbon Footprint Awareness Day	region/US	observance	state	4	state		yes
+E06264	region|US|persons with disabilities employment week	Persons with Disabilities Employment Week	region/US	observance	state	4	state		yes
+E06265	region|US|persons with disabilities history and awareness month	Persons with Disabilities History and Awareness Month	region/US	observance	state	4	state		yes
+E06266	region|US|pet breeders week	Pet Breeders Week	region/US	observance	state	4	state		yes
+E06267	region|US|peter francisco day	Peter Francisco Day	region/US	observance	state	4	state		yes
+E06268	region|US|peter norbeck day	Peter Norbeck Day	region/US	observance	state	4	state_unv		yes
+E06269	region|US|pfas awareness week	PFAS Awareness Week	region/US	observance	state	4	state_unv		yes
+E06270	region|US|pharmacy week	Pharmacy Week	region/US	observance	state	4	state_unv		yes
+E06271	region|US|phenylketonuria awareness day	Phenylketonuria Awareness Day	region/US	observance	state	4	state		yes
+E06272	region|US|phi mu alpha week	Phi Mu Alpha Week	region/US	observance	state	4	state		yes
+E06273	region|US|physician anesthesiologists week	Physician Anesthesiologists Week	region/US	observance	state	4	state_unv		yes
+E06274	region|US|pinhook remembrance day	Pinhook Remembrance Day	region/US	observance	state	4	state		yes
+E06275	region|US|pioneering black women's day	Pioneering Black Women's Day	region/US	observance	state	4	state		yes
+E06276	region|US|pitt hopkins syndrome awareness day	Pitt Hopkins Syndrome Awareness Day	region/US	observance	state	4	state_unv		yes
+E06277	region|US|pj day	PJ Day	region/US	observance	state	4	state		yes
+E06278	region|US|pks day	PKS Day	region/US	observance	state	4	state		yes
+E06279	region|US|plastic pollution awareness week	Plastic Pollution Awareness Week	region/US	observance	state	4	state		yes
+E06280	region|US|poetry day	Poetry Day	region/US	observance	state	4	state		yes
+E06281	region|US|police memorial day	Police Memorial Day	region/US	observance	state	4	state		yes
+E06282	region|US|police officers' week	Police Officers' Week	region/US	observance	state	4	state		yes
+E06283	region|US|police week	Police Week	region/US	observance	state	4	state_unv		yes
+E06284	region|US|police, firemen and first aid recognition day	Police, Firemen and First Aid Recognition Day	region/US	observance	state	4	state		yes
+E06285	region|US|polish american congress day	Polish American Congress Day	region/US	observance	state	4	state		yes
+E06286	region|US|polish constitution day	Polish Constitution Day	region/US	observance	state	4	state		yes
+E06287	region|US|polish-american day	Polish-American Day	region/US	observance	state	4	state		yes
+E06288	region|US|poll worker recruitment day	Poll Worker Recruitment Day	region/US	observance	state	4	state_unv		yes
+E06289	region|US|pollinator week	Pollinator Week	region/US	observance	state	4	state		yes
+E06290	region|US|pollyanna of littleton new hampshire recognition day	Pollyanna of Littleton New Hampshire Recognition Day	region/US	observance	state	4	state		yes
+E06291	region|US|polycystic ovary syndrome (pcos) awareness day	Polycystic Ovary Syndrome (PCOS) Awareness Day	region/US	observance	state	4	state		yes
+E06292	region|US|portsmouth peace treaty day	Portsmouth Peace Treaty Day	region/US	observance	state	4	state		yes
+E06293	region|US|portugal day	Portugal Day	region/US	observance	state	4	state		yes
+E06294	region|US|portuguese-american heritage month	Portuguese-American Heritage Month	region/US	observance	state	4	state		yes
+E06295	region|US|post-traumatic stress disorder awareness day	Post-Traumatic Stress Disorder Awareness Day	region/US	observance	state	4	state		yes
+E06296	region|US|post-traumatic stress injury awareness day	Post-Traumatic Stress Injury Awareness Day	region/US	observance	state	4	state		yes
+E06297	region|US|post-traumatic stress injury awareness month	Post-Traumatic Stress Injury Awareness Month	region/US	observance	state	4	state		yes
+E06298	region|US|postpartum cardiomyopathy awareness week	Postpartum Cardiomyopathy Awareness Week	region/US	observance	state	4	state		yes
+E06299	region|US|postpartum depression awareness day	Postpartum Depression Awareness Day	region/US	observance	state	4	state		yes
+E06300	region|US|postpartum depression awareness month	Postpartum Depression Awareness Month	region/US	observance	state	4	state		yes
+E06301	region|US|posttraumatic stress awareness day	Posttraumatic Stress Awareness Day	region/US	observance	state	4	state_unv		yes
+E06302	region|US|pow recognition day	POW Recognition Day	region/US	observance	state	4	state		yes
+E06303	region|US|pow-mia recognition day	POW-MIA Recognition Day	region/US	observance	state	4	state		yes
+E06304	region|US|pow/mia day	POW/MIA Day	region/US	observance	state	4	state		yes
+E06305	region|US|powerboat safety month	Powerboat Safety Month	region/US	observance	state	4	state		yes
+E06306	region|US|practical nursing education week	Practical Nursing Education Week	region/US	observance	state	4	state		yes
+E06307	region|US|prader-willi syndrome awareness month	Prader-Willi Syndrome Awareness Month	region/US	observance	state	4	state		yes
+E06308	region|US|pregnancy and infant loss remembrance month	Pregnancy and Infant Loss Remembrance Month	region/US	observance	state	4	state		yes
+E06309	region|US|premenstrual dysphoric disorder (pmdd) awareness day	Premenstrual Dysphoric Disorder (PMDD) Awareness Day	region/US	observance	state	4	state		yes
+E06310	region|US|prescription drug abuse awareness and education day	Prescription Drug Abuse Awareness and Education Day	region/US	observance	state	4	state		yes
+E06311	region|US|prescription drug abuse awareness month	Prescription Drug Abuse Awareness Month	region/US	observance	state	4	state		yes
+E06312	region|US|preventing lost potential day	Preventing Lost Potential Day	region/US	observance	state	4	state		yes
+E06313	region|US|principals month	Principals Month	region/US	observance	state	4	state		yes
+E06314	region|US|prison chaplains appreciation day	Prison Chaplains Appreciation Day	region/US	observance	state	4	state		yes
+E06315	region|US|prisoner of war and missing in action day	Prisoner of War and Missing in Action Day	region/US	observance	state	4	state		yes
+E06316	region|US|prisoners of war and missing in action recognition day	Prisoners of War and Missing in Action Recognition Day	region/US	observance	state	4	state		yes
+E06317	region|US|prisoners of war remembrance day	Prisoners of War Remembrance Day	region/US	observance	state	4	state		yes
+E06318	region|US|private residential well awareness day	Private Residential Well Awareness Day	region/US	observance	state	4	state_unv		yes
+E06319	region|US|pro-life month	Pro-Life Month	region/US	observance	state	4	state		yes
+E06320	region|US|problem gambling awareness month	Problem Gambling Awareness Month	region/US	observance	state	4	state		yes
+E06321	region|US|professional engineers month	Professional Engineers Month	region/US	observance	state	4	state		yes
+E06322	region|US|professional social work month	Professional Social Work Month	region/US	observance	state	4	state		yes
+E06323	region|US|professional trades month	Professional Trades Month	region/US	observance	state	4	state_unv		yes
+E06324	region|US|profound autism awareness day	Profound Autism Awareness Day	region/US	observance	state	4	state		yes
+E06325	region|US|progressive supranuclear palsy month	Progressive Supranuclear Palsy Month	region/US	observance	state	4	state		yes
+E06326	region|US|proper observance of september 11, 2001	Proper Observance of September 11, 2001	region/US	observance	state	4	state		yes
+E06327	region|US|prostate cancer awareness month	Prostate Cancer Awareness Month	region/US	observance	state	4	state		yes
+E06328	region|US|prudence crandall day	Prudence Crandall Day	region/US	observance	state	4	state		yes
+E06329	region|US|psrps in our schools day	PSRPs in Our Schools Day	region/US	observance	state	4	state		yes
+E06330	region|US|public employees appreciation day	Public Employees Appreciation Day	region/US	observance	state	4	state		yes
+E06331	region|US|public employees week	Public Employees Week	region/US	observance	state	4	state		yes
+E06332	region|US|public health month	Public Health Month	region/US	observance	state	4	state		yes
+E06333	region|US|public lands day	Public Lands Day	region/US	observance	state	4	state		yes
+E06334	region|US|public power week	Public Power Week	region/US	observance	state	4	state_unv		yes
+E06335	region|US|public school paraprofessional day	Public School Paraprofessional Day	region/US	observance	state	4	state		yes
+E06336	region|US|public service recognition week	Public Service Recognition Week	region/US	observance	state	4	state_unv		yes
+E06337	region|US|puerto rican recognition week	Puerto Rican Recognition Week	region/US	observance	state	4	state		yes
+E06338	region|US|puerto rico day	Puerto Rico Day	region/US	observance	state	4	state		yes
+E06339	region|US|pulaski day	Pulaski Day	region/US	observance	state	4	state		yes
+E06340	region|US|pulmonary hypertension awareness month	Pulmonary Hypertension Awareness Month	region/US	observance	state	4	state		yes
+E06341	region|US|purple lights night	Purple Lights Night	region/US	observance	state	4	state		yes
+E06342	region|US|queen lili'uokalani day	Queen Lili'uokalani Day	region/US	observance	state	4	state		yes
+E06343	region|US|r. b. hall day	R. B. Hall Day	region/US	observance	state	4	state		yes
+E06344	region|US|rabies prevention week	Rabies Prevention Week	region/US	observance	state	4	state		yes
+E06345	region|US|race amity day	Race Amity Day	region/US	observance	state	4	state		yes
+E06346	region|US|rachael runyan/missing and exploited children's day	Rachael Runyan/Missing and Exploited Children's Day	region/US	observance	state	4	state		yes
+E06347	region|US|racquetball day	Racquetball Day	region/US	observance	state	4	state		yes
+E06348	region|US|radiologic technologists week	Radiologic Technologists Week	region/US	observance	state	4	state_unv		yes
+E06349	region|US|radon action month	Radon Action Month	region/US	observance	state	4	state_unv		yes
+E06350	region|US|radon awareness month	Radon Awareness Month	region/US	observance	state	4	state		yes
+E06351	region|US|random acts of kindness day	Random Acts of Kindness Day	region/US	observance	state	4	state		yes
+E06352	region|US|raoul wallenberg day	Raoul Wallenberg Day	region/US	observance	state	4	state		yes
+E06353	region|US|rare disease day	Rare Disease Day	region/US	observance	state	4	state		yes
+E06354	region|US|rare kidney disease awareness month	Rare Kidney Disease Awareness Month	region/US	observance	state	4	state		yes
+E06355	region|US|rascal flatts day	Rascal Flatts Day	region/US	observance	state	4	state		yes
+E06356	region|US|reading disability awareness day	Reading Disability Awareness Day	region/US	observance	state	4	state_unv		yes
+E06357	region|US|reading month	Reading Month	region/US	observance	state	4	state_unv		yes
+E06358	region|US|red dress day	Red Dress Day	region/US	observance	state	4	state		yes
+E06359	region|US|reentry week	Reentry Week	region/US	observance	state	4	state		yes
+E06360	region|US|reflex sympathetic dystrophy awareness month	Reflex Sympathetic Dystrophy Awareness Month	region/US	observance	state	4	state		yes
+E06361	region|US|religious liberty day	Religious Liberty Day	region/US	observance	state	4	state		yes
+E06362	region|US|reman day	Reman Day	region/US	observance	state	4	state_unv		yes
+E06363	region|US|republic of china on taiwan-american day	Republic of China on Taiwan-American Day	region/US	observance	state	4	state		yes
+E06364	region|US|rescue squad week	Rescue Squad Week	region/US	observance	state	4	state		yes
+E06365	region|US|respect for our elders day	Respect for Our Elders Day	region/US	observance	state	4	state		yes
+E06366	region|US|respiratory care week	Respiratory Care Week	region/US	observance	state	4	state_unv		yes
+E06367	region|US|respiratory syncytial virus (rsv) awareness week	Respiratory Syncytial Virus (RSV) Awareness Week	region/US	observance	state	4	state_unv		yes
+E06368	region|US|responsible fatherhood month	Responsible Fatherhood Month	region/US	observance	state	4	state		yes
+E06369	region|US|retired members of the armed forces day	Retired Members of the Armed Forces Day	region/US	observance	state	4	state		yes
+E06370	region|US|retired teachers day	Retired Teachers Day	region/US	observance	state	4	state		yes
+E06371	region|US|retired teachers' day	Retired Teachers' Day	region/US	observance	state	4	state		yes
+E06372	region|US|retired teachers' week	Retired Teachers' Week	region/US	observance	state	4	state		yes
+E06373	region|US|rett syndrome awareness day	Rett Syndrome Awareness Day	region/US	observance	state	4	state		yes
+E06374	region|US|rett syndrome awareness month	Rett Syndrome Awareness Month	region/US	observance	state	4	state		yes
+E06375	region|US|reverend kelly miller smith, sr. week of service	Reverend Kelly Miller Smith, Sr. week of service	region/US	observance	state	4	state_unv		yes
+E06376	region|US|revive awareness day	Revive Awareness Day	region/US	observance	state	4	state		yes
+E06377	region|US|rhode island blue star parents day	Rhode Island Blue Star Parents Day	region/US	observance	state	4	state		yes
+E06378	region|US|rhode island hero's day	Rhode Island Hero's Day	region/US	observance	state	4	state		yes
+E06379	region|US|rhode island nine beirut marines observance day	Rhode Island Nine Beirut Marines Observance Day	region/US	observance	state	4	state		yes
+E06380	region|US|rhode island school bus safety week	Rhode Island School Bus Safety Week	region/US	observance	state	4	state		yes
+E06381	region|US|rhode island seabees day	Rhode Island Seabees Day	region/US	observance	state	4	state		yes
+E06382	region|US|rhythm & blues heritage month	Rhythm & Blues Heritage Month	region/US	observance	state	4	state		yes
+E06383	region|US|ri patriot guard riders day	RI Patriot Guard Riders Day	region/US	observance	state	4	state		yes
+E06384	region|US|right whale day	Right Whale Day	region/US	observance	state	4	state		yes
+E06385	region|US|right-to-life day	Right-To-Life Day	region/US	observance	state	4	state		yes
+E06386	region|US|river cleanup month	River Cleanup Month	region/US	observance	state	4	state		yes
+E06387	region|US|robert frost day	Robert Frost Day	region/US	observance	state	4	state		yes
+E06388	region|US|robert la follette sr. day	Robert La Follette Sr. Day	region/US	observance	state	4	state		yes
+E06389	region|US|robert smalls day	Robert Smalls Day	region/US	observance	state	4	state		yes
+E06390	region|US|rohhad awareness day	ROHHAD Awareness Day	region/US	observance	state	4	state		yes
+E06391	region|US|romanian-american day	Romanian-American Day	region/US	observance	state	4	state		yes
+E06392	region|US|ronshay dugans act	Ronshay Dugans Act	region/US	observance	state	4	state		yes
+E06393	region|US|rosa parks day	Rosa Parks Day	region/US	observance	state	4	state		yes
+E06394	region|US|rose fitzgerald kennedy day	Rose Fitzgerald Kennedy Day	region/US	observance	state	4	state		yes
+E06395	region|US|ruby bridges walk to school day	Ruby Bridges Walk to School Day	region/US	observance	state	4	state		yes
+E06396	region|US|rutherford b. hayes day	Rutherford B. Hayes Day	region/US	observance	state	4	state		yes
+E06397	region|US|s.m.a.r.t. parent day	S.M.A.R.T. Parent Day	region/US	observance	state	4	state		yes
+E06398	region|US|safe digging month	Safe Digging Month	region/US	observance	state	4	state_unv		yes
+E06399	region|US|safe driving awareness month	Safe Driving Awareness Month	region/US	observance	state	4	state		yes
+E06400	region|US|safe haven awareness month	Safe Haven Awareness Month	region/US	observance	state	4	state		yes
+E06401	region|US|safe haven day	Safe Haven Day	region/US	observance	state	4	state		yes
+E06402	region|US|safe homes awareness month	Safe Homes Awareness Month	region/US	observance	state	4	state		yes
+E06403	region|US|saint damien de veuster day	Saint Damien de Veuster Day	region/US	observance	state	4	state		yes
+E06404	region|US|saint jean de baptiste day	Saint Jean de Baptiste Day	region/US	observance	state	4	state		yes
+E06405	region|US|saint jean-baptiste day	Saint Jean-Baptiste Day	region/US	observance	state	4	state		yes
+E06406	region|US|saint marianne cope day	Saint Marianne Cope Day	region/US	observance	state	4	state		yes
+E06407	region|US|sakada day	Sakada Day	region/US	observance	state	4	state		yes
+E06408	region|US|salute to hospitalized veterans week	Salute To Hospitalized Veterans Week	region/US	observance	state	4	state		yes
+E06409	region|US|sam rayburn day	Sam Rayburn Day	region/US	observance	state	4	state		yes
+E06410	region|US|samantha smith day	Samantha Smith Day	region/US	observance	state	4	state		yes
+E06411	region|US|samuel slater day	Samuel Slater Day	region/US	observance	state	4	state		yes
+E06412	region|US|sandra day o'connor civics celebration day	Sandra Day O'Connor civics celebration day	region/US	observance	state	4	state		yes
+E06413	region|US|sanfilippo syndrome awareness day	Sanfilippo Syndrome Awareness Day	region/US	observance	state	4	state		yes
+E06414	region|US|sarah winnemucca day	Sarah Winnemucca Day	region/US	observance	state	4	state		yes
+E06415	region|US|sarcoidosis awareness month	Sarcoidosis Awareness Month	region/US	observance	state	4	state		yes
+E06416	region|US|sarcoma awareness month	Sarcoma Awareness Month	region/US	observance	state	4	state		yes
+E06417	region|US|save the florida panther day	Save the Florida Panther Day	region/US	observance	state	4	state		yes
+E06418	region|US|school board recognition month	School Board Recognition Month	region/US	observance	state	4	state_unv		yes
+E06419	region|US|school breakfast week	School Breakfast Week	region/US	observance	state	4	state_unv		yes
+E06420	region|US|school bullying prevention awareness month	School Bullying Prevention Awareness Month	region/US	observance	state	4	state		yes
+E06421	region|US|school bus drivers appreciation day	School Bus Drivers Appreciation Day	region/US	observance	state	4	state		yes
+E06422	region|US|school bus drivers' appreciation day	School Bus Drivers' Appreciation Day	region/US	observance	state	4	state		yes
+E06423	region|US|school bus safety week	School Bus Safety Week	region/US	observance	state	4	state_unv		yes
+E06424	region|US|school counseling week	School Counseling Week	region/US	observance	state	4	state_unv		yes
+E06425	region|US|school custodian day	School Custodian Day	region/US	observance	state	4	state		yes
+E06426	region|US|school energy conservation day in ohio	School Energy Conservation Day in Ohio	region/US	observance	state	4	state		yes
+E06427	region|US|school library month	School Library Month	region/US	observance	state	4	state		yes
+E06428	region|US|school lunch week	School Lunch Week	region/US	observance	state	4	state_unv		yes
+E06429	region|US|school nurses day	School Nurses Day	region/US	observance	state	4	state_unv		yes
+E06430	region|US|school principals' recognition day	School Principals' Recognition Day	region/US	observance	state	4	state		yes
+E06431	region|US|school psychologists month	School Psychologists Month	region/US	observance	state	4	state		yes
+E06432	region|US|school safety patrol day	School Safety Patrol Day	region/US	observance	state	4	state		yes
+E06433	region|US|school violence awareness week	School Violence Awareness Week	region/US	observance	state	4	state		yes
+E06434	region|US|science appreciation day	Science Appreciation Day	region/US	observance	state	4	state_unv		yes
+E06435	region|US|science, technology, engineering, and math (stem) week	Science, Technology, Engineering, and Math (STEM) Week	region/US	observance	state	4	state_unv		yes
+E06436	region|US|scleroderma awareness day	Scleroderma Awareness Day	region/US	observance	state	4	state_unv		yes
+E06437	region|US|scleroderma awareness month	Scleroderma Awareness Month	region/US	observance	state	4	state		yes
+E06438	region|US|scn2a awareness day	SCN2A Awareness Day	region/US	observance	state	4	state_unv		yes
+E06439	region|US|scoliosis awareness month	Scoliosis Awareness Month	region/US	observance	state	4	state		yes
+E06440	region|US|scott's law day	Scott's Law Day	region/US	observance	state	4	state		yes
+E06441	region|US|scottish, scots-irish heritage day	Scottish, Scots-Irish Heritage Day	region/US	observance	state	4	state		yes
+E06442	region|US|scouting america day	Scouting America Day	region/US	observance	state	4	state		yes
+E06443	region|US|seatbelt awareness month	Seatbelt Awareness Month	region/US	observance	state	4	state		yes
+E06444	region|US|second monday in october holiday	Second Monday in October holiday	region/US	observance	state	4	state		yes
+E06445	region|US|secretaries week	Secretaries Week	region/US	observance	state	4	state		yes
+E06446	region|US|senator hattie w. caraway day	Senator Hattie W. Caraway Day	region/US	observance	state	4	state		yes
+E06447	region|US|senator joseph palaia day	Senator Joseph Palaia Day	region/US	observance	state	4	state		yes
+E06448	region|US|senior citizen's day	Senior Citizen's Day	region/US	observance	state	4	state		yes
+E06449	region|US|senior citizens day	Senior Citizens Day	region/US	observance	state	4	state		yes
+E06450	region|US|senior citizens month	Senior Citizens Month	region/US	observance	state	4	state		yes
+E06451	region|US|senior citizens' day	Senior Citizens' Day	region/US	observance	state	4	state		yes
+E06452	region|US|senior citizens' week	Senior Citizens' Week	region/US	observance	state	4	state		yes
+E06453	region|US|senior companion day	Senior Companion Day	region/US	observance	state	4	state_unv		yes
+E06454	region|US|sepsis awareness month	Sepsis Awareness Month	region/US	observance	state	4	state_unv		yes
+E06455	region|US|september 11th day of remembrance	September 11th Day of Remembrance	region/US	observance	state	4	state		yes
+E06456	region|US|septicsmart week	SepticSmart Week	region/US	observance	state	4	state_unv		yes
+E06457	region|US|sergeant dominick pilla and corporal jamie smith day	Sergeant Dominick Pilla and Corporal Jamie Smith Day	region/US	observance	state	4	state		yes
+E06458	region|US|service dog awareness week	Service Dog Awareness Week	region/US	observance	state	4	state		yes
+E06459	region|US|severe weather awareness week	Severe Weather Awareness Week	region/US	observance	state	4	state_unv		yes
+E06460	region|US|sexual assault prevention and awareness day	Sexual Assault Prevention and Awareness Day	region/US	observance	state	4	state		yes
+E06461	region|US|sexual assault survivors day	Sexual Assault Survivors Day	region/US	observance	state	4	state		yes
+E06462	region|US|shelley v. kraemer day	Shelley v. Kraemer Day	region/US	observance	state	4	state		yes
+E06463	region|US|shirley chisholm day	Shirley Chisholm Day	region/US	observance	state	4	state		yes
+E06464	region|US|shrove tuesday / mardi gras	Shrove Tuesday / Mardi Gras	region/US	observance	state	4	state		yes
+E06465	region|US|shuck, sip, and slurp weekend	Shuck, Sip, and Slurp Weekend	region/US	observance	state	4	state		yes
+E06466	region|US|sickle cell awareness week	Sickle Cell Awareness Week	region/US	observance	state	4	state		yes
+E06467	region|US|sight-saving month	Sight-saving Month	region/US	observance	state	4	state		yes
+E06468	region|US|sikh awareness and appreciation month	Sikh Awareness and Appreciation Month	region/US	observance	state	4	state		yes
+E06469	region|US|sikh day	Sikh Day	region/US	observance	state	4	state		yes
+E06470	region|US|sikh genocide remembrance day	Sikh Genocide Remembrance Day	region/US	observance	state	4	state		yes
+E06471	region|US|silas hunt day	Silas Hunt Day	region/US	observance	state	4	state		yes
+E06472	region|US|silver alert awareness month	Silver Alert Awareness Month	region/US	observance	state	4	state_unv		yes
+E06473	region|US|silver star families of america day	Silver Star Families of America Day	region/US	observance	state	4	state		yes
+E06474	region|US|six triple eight day	Six Triple Eight Day	region/US	observance	state	4	state		yes
+E06475	region|US|slovak independence day	Slovak Independence Day	region/US	observance	state	4	state		yes
+E06476	region|US|small business month	Small Business Month	region/US	observance	state	4	state		yes
+E06477	region|US|small business week	Small Business Week	region/US	observance	state	4	state_unv		yes
+E06478	region|US|sobriety awareness month	Sobriety Awareness Month	region/US	observance	state	4	state		yes
+E06479	region|US|social determinants of health month	Social Determinants of Health Month	region/US	observance	state	4	state_unv		yes
+E06480	region|US|social justice for ireland day	Social Justice for Ireland Day	region/US	observance	state	4	state		yes
+E06481	region|US|social media safety and awareness week	Social Media Safety and Awareness Week	region/US	observance	state	4	state		yes
+E06482	region|US|social work month	Social Work Month	region/US	observance	state	4	state_unv		yes
+E06483	region|US|social workers' day	Social Workers' Day	region/US	observance	state	4	state		yes
+E06484	region|US|socks for the homeless day	Socks for the Homeless Day	region/US	observance	state	4	state		yes
+E06485	region|US|sojourner truth day	Sojourner Truth Day	region/US	observance	state	4	state		yes
+E06486	region|US|south asian-american heritage day	South Asian-American Heritage Day	region/US	observance	state	4	state		yes
+E06487	region|US|south carolina day	South Carolina Day	region/US	observance	state	4	state		yes
+E06488	region|US|south carolina day of service	South Carolina Day of Service	region/US	observance	state	4	state		yes
+E06489	region|US|south carolina native plant week	South Carolina Native Plant Week	region/US	observance	state	4	state		yes
+E06490	region|US|south dakota statehood day	South Dakota Statehood Day	region/US	observance	state	4	state		yes
+E06491	region|US|southbridge lions club bow ties for esophageal cancer awareness day	Southbridge Lions Club Bow Ties for Esophageal Cancer Awareness Day	region/US	observance	state	4	state		yes
+E06492	region|US|spanish war memorial day and maine memorial day	Spanish War Memorial Day and Maine Memorial Day	region/US	observance	state	4	state		yes
+E06493	region|US|speaker jo ann davidson day	Speaker Jo Ann Davidson Day	region/US	observance	state	4	state		yes
+E06494	region|US|special education week	Special Education Week	region/US	observance	state	4	state		yes
+E06495	region|US|special forces day	Special Forces Day	region/US	observance	state	4	state		yes
+E06496	region|US|special needs awareness day	Special Needs Awareness Day	region/US	observance	state	4	state		yes
+E06497	region|US|spinal cord injury awareness month	Spinal Cord Injury Awareness Month	region/US	observance	state	4	state		yes
+E06498	region|US|spinal csf leak awareness week	Spinal CSF Leak Awareness Week	region/US	observance	state	4	state_unv		yes
+E06499	region|US|spinal healthcare month	Spinal Healthcare Month	region/US	observance	state	4	state_unv		yes
+E06500	region|US|spinal muscular atrophy awareness month	Spinal Muscular Atrophy Awareness Month	region/US	observance	state	4	state		yes
+E06501	region|US|spinal muscular atrophy with respiratory distress awareness day	Spinal Muscular Atrophy with Respiratory Distress Awareness Day	region/US	observance	state	4	state		yes
+E06502	region|US|spirit of '45 day	Spirit of '45 Day	region/US	observance	state	4	state		yes
+E06503	region|US|spread goodness day	Spread Goodness Day	region/US	observance	state	4	state_unv		yes
+E06504	region|US|star-spangled banner day	Star-Spangled Banner Day	region/US	observance	state	4	state_unv		yes
+E06505	region|US|stars and stripes day	Stars and Stripes Day	region/US	observance	state	4	state		yes
+E06506	region|US|state constitution day	State Constitution Day	region/US	observance	state	4	state		yes
+E06507	region|US|state day	State Day	region/US	observance	state	4	state		yes
+E06508	region|US|state day of remembrance	State Day of Remembrance	region/US	observance	state	4	state		yes
+E06509	region|US|state legislature remembrance month	State Legislature Remembrance Month	region/US	observance	state	4	state		yes
+E06510	region|US|state of texas anniversary remembrance day (star day)	State of Texas Anniversary Remembrance Day (STAR Day)	region/US	observance	state	4	state		yes
+E06511	region|US|state teen driver safety day	State teen driver safety day	region/US	observance	state	4	state		yes
+E06512	region|US|state veterans homes recognition week	State Veterans Homes Recognition Week	region/US	observance	state	4	state_unv		yes
+E06513	region|US|state walking sunday	State Walking Sunday	region/US	observance	state	4	state		yes
+E06514	region|US|state water week	State Water Week	region/US	observance	state	4	state		yes
+E06515	region|US|statehood day in maine	Statehood Day in Maine	region/US	observance	state	4	state		yes
+E06516	region|US|statue of liberty awareness day	Statue of Liberty Awareness Day	region/US	observance	state	4	state		yes
+E06517	region|US|stepparents day	Stepparents Day	region/US	observance	state	4	state		yes
+E06518	region|US|stop impaired driving month	Stop Impaired Driving Month	region/US	observance	state	4	state_unv		yes
+E06519	region|US|stroke awareness week	Stroke Awareness Week	region/US	observance	state	4	state		yes
+E06520	region|US|student government day	Student Government Day	region/US	observance	state	4	state		yes
+E06521	region|US|substance abuse awareness and education month	Substance Abuse Awareness and Education Month	region/US	observance	state	4	state		yes
+E06522	region|US|substance abuse awareness and prevention month	Substance Abuse Awareness and Prevention Month	region/US	observance	state	4	state		yes
+E06523	region|US|substance misuse prevention month and youth substance use prevention month	Substance Misuse Prevention Month and Youth Substance Use Prevention Month	region/US	observance	state	4	state_unv		yes
+E06524	region|US|sudden infant death syndrome awareness month	Sudden Infant Death Syndrome Awareness Month	region/US	observance	state	4	state		yes
+E06525	region|US|sudden unexpected death in epilepsy awareness day	Sudden Unexpected Death in Epilepsy Awareness Day	region/US	observance	state	4	state		yes
+E06526	region|US|sudden unexplained death in childhood awareness month	Sudden Unexplained Death in Childhood Awareness Month	region/US	observance	state	4	state_unv		yes
+E06527	region|US|summer learning week	Summer Learning Week	region/US	observance	state	4	state_unv		yes
+E06528	region|US|supportive palliative care awareness day	Supportive Palliative Care Awareness Day	region/US	observance	state	4	state		yes
+E06529	region|US|survivors of homicide victims awareness month	Survivors of Homicide Victims Awareness Month	region/US	observance	state	4	state		yes
+E06530	region|US|susan butcher day	Susan Butcher Day	region/US	observance	state	4	state		yes
+E06531	region|US|tadeusz kosciuszko day	Tadeusz Kosciuszko Day	region/US	observance	state	4	state		yes
+E06532	region|US|taiwanese american heritage week	Taiwanese American Heritage Week	region/US	observance	state	4	state_unv		yes
+E06533	region|US|take our daughters to work day	Take Our Daughters to Work Day	region/US	observance	state	4	state		yes
+E06534	region|US|tamil language and heritage month	Tamil Language and Heritage Month	region/US	observance	state	4	state_unv		yes
+E06535	region|US|tardive dyskinesia awareness week	Tardive Dyskinesia Awareness Week	region/US	observance	state	4	state_unv		yes
+E06536	region|US|teacher appreciation day	Teacher Appreciation Day	region/US	observance	state	4	state		yes
+E06537	region|US|teacher appreciation week	Teacher Appreciation Week	region/US	observance	state	4	state_unv		yes
+E06538	region|US|teacher's day	Teacher's Day	region/US	observance	state	4	state		yes
+E06539	region|US|teachers' day	Teachers' Day	region/US	observance	state	4	state		yes
+E06540	region|US|technology innovation week	Technology Innovation Week	region/US	observance	state	4	state		yes
+E06541	region|US|ted stevens day	Ted Stevens Day	region/US	observance	state	4	state		yes
+E06542	region|US|teen cancer awareness week	Teen Cancer Awareness Week	region/US	observance	state	4	state		yes
+E06543	region|US|tennessee and united states constitutions day	Tennessee and United States Constitutions Day	region/US	observance	state	4	state		yes
+E06544	region|US|tennessee manufacturing day	Tennessee Manufacturing Day	region/US	observance	state	4	state_unv		yes
+E06545	region|US|tennessee missing children's day	Tennessee Missing Children's Day	region/US	observance	state	4	state		yes
+E06546	region|US|tennessee national guard day	Tennessee National Guard Day	region/US	observance	state	4	state		yes
+E06547	region|US|tennessee p.o.w.-m.i.a. recognition week	Tennessee P.O.W.-M.I.A. Recognition Week	region/US	observance	state	4	state		yes
+E06548	region|US|tennessee rural mayor's day	Tennessee Rural Mayor's Day	region/US	observance	state	4	state		yes
+E06549	region|US|tennessee songwriters week	Tennessee Songwriters Week	region/US	observance	state	4	state		yes
+E06550	region|US|texas firefighters day	Texas Firefighters Day	region/US	observance	state	4	state		yes
+E06551	region|US|texas flag day	Texas Flag Day	region/US	observance	state	4	state		yes
+E06552	region|US|texas fruit and vegetable month	Texas Fruit and Vegetable Month	region/US	observance	state	4	state		yes
+E06553	region|US|texas girls in stem day	Texas Girls in STEM Day	region/US	observance	state	4	state		yes
+E06554	region|US|texas history month	Texas History Month	region/US	observance	state	4	state		yes
+E06555	region|US|texas native plant week	Texas Native Plant Week	region/US	observance	state	4	state		yes
+E06556	region|US|texas parents day	Texas Parents Day	region/US	observance	state	4	state		yes
+E06557	region|US|texas pioneers' day	Texas Pioneers' Day	region/US	observance	state	4	state_unv		yes
+E06558	region|US|texian navy day	Texian Navy Day	region/US	observance	state	4	state		yes
+E06559	region|US|thanksgiving eve (4 hours)	Thanksgiving Eve (4 hours)	region/US	observance	state	4	state		yes
+E06560	region|US|the great hunger (ireland, 1845-1850)	The Great Hunger (Ireland, 1845-1850)	region/US	observance	state	4	state		yes
+E06561	region|US|the great hunger in ireland	The Great Hunger in Ireland	region/US	observance	state	4	state		yes
+E06562	region|US|theodore roosevelt day	Theodore Roosevelt Day	region/US	observance	state	4	state		yes
+E06563	region|US|thirteenth amendment day	Thirteenth Amendment Day	region/US	observance	state	4	state		yes
+E06564	region|US|thomas jefferson's birthday	Thomas Jefferson's birthday	region/US	observance	state	4	state		yes
+E06565	region|US|thomas mundy peterson day	Thomas Mundy Peterson Day	region/US	observance	state	4	state		yes
+E06566	region|US|thomas paine day	Thomas Paine Day	region/US	observance	state	4	state		yes
+E06567	region|US|thrombosis awareness month	Thrombosis Awareness Month	region/US	observance	state	4	state		yes
+E06568	region|US|thurgood marshall day	Thurgood Marshall Day	region/US	observance	state	4	state		yes
+E06569	region|US|thyroid health awareness month	Thyroid Health Awareness Month	region/US	observance	state	4	state		yes
+E06570	region|US|tom mccall day	Tom McCall Day	region/US	observance	state	4	state		yes
+E06571	region|US|toms river east little league world champions day	Toms River East Little League World Champions Day	region/US	observance	state	4	state		yes
+E06572	region|US|tongue and lip tie awareness week	Tongue and Lip Tie Awareness Week	region/US	observance	state	4	state_unv		yes
+E06573	region|US|toni morrison day	Toni Morrison Day	region/US	observance	state	4	state		yes
+E06574	region|US|tourette syndrome awareness day	Tourette Syndrome Awareness Day	region/US	observance	state	4	state		yes
+E06575	region|US|towing and recovery week	Towing and Recovery Week	region/US	observance	state	4	state		yes
+E06576	region|US|town meeting day in massachusetts	Town Meeting Day in Massachusetts	region/US	observance	state	4	state		yes
+E06577	region|US|transgender and non-binary pride and history month	Transgender and Non-Binary Pride and History Month	region/US	observance	state	4	state_unv		yes
+E06578	region|US|transgender awareness week	Transgender Awareness Week	region/US	observance	state	4	state		yes
+E06579	region|US|transportation week	Transportation Week	region/US	observance	state	4	state		yes
+E06580	region|US|transverse myelitis awareness day	Transverse Myelitis Awareness Day	region/US	observance	state	4	state		yes
+E06581	region|US|traumatic brain injury awareness day	Traumatic Brain Injury Awareness Day	region/US	observance	state	4	state		yes
+E06582	region|US|trigeminal neuralgia awareness day	Trigeminal Neuralgia Awareness Day	region/US	observance	state	4	state		yes
+E06583	region|US|trinity college day	Trinity College Day	region/US	observance	state	4	state		yes
+E06584	region|US|triple negative breast cancer awareness month	Triple Negative Breast Cancer Awareness Month	region/US	observance	state	4	state		yes
+E06585	region|US|tubb3-related disorders awareness day	TUBB3-Related Disorders Awareness Day	region/US	observance	state	4	state_unv		yes
+E06586	region|US|turkish heritage month	Turkish Heritage Month	region/US	observance	state	4	state_unv		yes
+E06587	region|US|turner syndrome awareness month	Turner Syndrome Awareness Month	region/US	observance	state	4	state		yes
+E06588	region|US|tuskegee airmen commemoration day	Tuskegee Airmen Commemoration Day	region/US	observance	state	4	state		yes
+E06589	region|US|tuskegee airmen day	Tuskegee Airmen Day	region/US	observance	state	4	state		yes
+E06590	region|US|u.s. hostage and wrongful detainee day	U.S. Hostage and Wrongful Detainee Day	region/US	observance	state	4	state		yes
+E06591	region|US|u.s.s. hocking day	U.S.S. Hocking Day	region/US	observance	state	4	state		yes
+E06592	region|US|u.s.s. indianapolis ca-35 day	U.S.S. Indianapolis CA-35 Day	region/US	observance	state	4	state		yes
+E06593	region|US|ukrainian genocide remembrance month	Ukrainian Genocide Remembrance Month	region/US	observance	state	4	state_unv		yes
+E06594	region|US|ukrainian independence day	Ukrainian Independence Day	region/US	observance	state	4	state		yes
+E06595	region|US|ukrainian-american day	Ukrainian-American Day	region/US	observance	state	4	state		yes
+E06596	region|US|ulysses s. grant day	Ulysses S. Grant Day	region/US	observance	state	4	state		yes
+E06597	region|US|unclaimed property day	Unclaimed Property Day	region/US	observance	state	4	state_unv		yes
+E06598	region|US|unclaimed property week	Unclaimed Property Week	region/US	observance	state	4	state		yes
+E06599	region|US|underground railroad month	Underground Railroad Month	region/US	observance	state	4	state		yes
+E06600	region|US|unicef day	UNICEF Day	region/US	observance	state	4	state		yes
+E06601	region|US|united states army anniversary	United States Army anniversary	region/US	observance	state	4	state		yes
+E06602	region|US|united states cadet nurse corps day	United States Cadet Nurse Corps Day	region/US	observance	state	4	state		yes
+E06603	region|US|united states coast guard anniversary	United States Coast Guard anniversary	region/US	observance	state	4	state		yes
+E06604	region|US|united states marine corps anniversary	United States Marine Corps anniversary	region/US	observance	state	4	state		yes
+E06605	region|US|united states marine corps day	United States Marine Corps Day	region/US	observance	state	4	state		yes
+E06606	region|US|united states merchant marine day	United States Merchant Marine Day	region/US	observance	state	4	state		yes
+E06607	region|US|united states navy anniversary	United States Navy anniversary	region/US	observance	state	4	state		yes
+E06608	region|US|united states navy day	United States Navy Day	region/US	observance	state	4	state		yes
+E06609	region|US|united states navy seabees day	United States Navy Seabees Day	region/US	observance	state	4	state		yes
+E06610	region|US|united states space force anniversary	United States Space Force anniversary	region/US	observance	state	4	state		yes
+E06611	region|US|united states space force day	United States Space Force Day	region/US	observance	state	4	state		yes
+E06612	region|US|unity day	Unity Day	region/US	observance	state	4	state		yes
+E06613	region|US|unplug texas day	Unplug Texas Day	region/US	observance	state	4	state		yes
+E06614	region|US|upcycling day	Upcycling Day	region/US	observance	state	4	state		yes
+E06615	region|US|usher syndrome awareness day	Usher Syndrome Awareness Day	region/US	observance	state	4	state_unv		yes
+E06616	region|US|uso appreciation day	USO Appreciation Day	region/US	observance	state	4	state		yes
+E06617	region|US|utah history day at the capitol	Utah History Day at the Capitol	region/US	observance	state	4	state		yes
+E06618	region|US|utah railroad workers day	Utah Railroad Workers Day	region/US	observance	state	4	state		yes
+E06619	region|US|utah state flag day	Utah State Flag Day	region/US	observance	state	4	state		yes
+E06620	region|US|uterine fibroid awareness month	Uterine Fibroid Awareness Month	region/US	observance	state	4	state		yes
+E06621	region|US|vanessa guillen day	Vanessa Guillen Day	region/US	observance	state	4	state		yes
+E06622	region|US|varian fry day	Varian Fry Day	region/US	observance	state	4	state		yes
+E06623	region|US|vermont libraries day	Vermont Libraries Day	region/US	observance	state	4	state		yes
+E06624	region|US|vermont month of the veteran	Vermont Month of the Veteran	region/US	observance	state	4	state		yes
+E06625	region|US|veterans day at the legislature	Veterans Day at the Legislature	region/US	observance	state	4	state		yes
+E06626	region|US|veterans educate today's students day (v.e.t.s. day)	Veterans Educate Today's Students Day (V.E.T.S. Day)	region/US	observance	state	4	state		yes
+E06627	region|US|veterans gardening day	Veterans Gardening Day	region/US	observance	state	4	state		yes
+E06628	region|US|veterans in the arts and humanities day	Veterans in the Arts and Humanities Day	region/US	observance	state	4	state		yes
+E06629	region|US|veterans month	Veterans Month	region/US	observance	state	4	state		yes
+E06630	region|US|veterans of operation iraq/enduring freedom day	Veterans of Operation Iraq/Enduring Freedom Day	region/US	observance	state	4	state_unv		yes
+E06631	region|US|veterans of world war i hospital day	Veterans of World War I Hospital Day	region/US	observance	state	4	state		yes
+E06632	region|US|veterans suicide awareness and prevention day	Veterans Suicide Awareness and Prevention Day	region/US	observance	state	4	state		yes
+E06633	region|US|veterans suicide prevention and awareness day	Veterans Suicide Prevention and Awareness Day	region/US	observance	state	4	state		yes
+E06634	region|US|veterans' education awareness week	Veterans' Education Awareness Week	region/US	observance	state	4	state		yes
+E06635	region|US|veterans' month	Veterans' Month	region/US	observance	state	4	state		yes
+E06636	region|US|veterans' spouses and families day	Veterans' Spouses and Families Day	region/US	observance	state	4	state		yes
+E06637	region|US|veterans' voices month	Veterans' Voices Month	region/US	observance	state	4	state		yes
+E06638	region|US|veterans' week	Veterans' Week	region/US	observance	state	4	state		yes
+E06639	region|US|veterinary technician week	Veterinary Technician Week	region/US	observance	state	4	state		yes
+E06640	region|US|vfw loyalty day	VFW Loyalty Day	region/US	observance	state	4	state		yes
+E06641	region|US|vic fischer and jack coghill constitution of the state of alaska day	Vic Fischer and Jack Coghill Constitution of the State of Alaska Day	region/US	observance	state	4	state		yes
+E06642	region|US|victims of communism day	Victims of Communism Day	region/US	observance	state	4	state		yes
+E06643	region|US|victims of communism memorial day	Victims of Communism Memorial Day	region/US	observance	state	4	state		yes
+E06644	region|US|victims of coronavirus memorial week	Victims of Coronavirus Memorial Week	region/US	observance	state	4	state		yes
+E06645	region|US|vietnam human rights day	Vietnam Human Rights Day	region/US	observance	state	4	state		yes
+E06646	region|US|vietnam veterans day	Vietnam Veterans Day	region/US	observance	state	4	state		yes
+E06647	region|US|vietnam veterans survivors' and remembrance day	Vietnam Veterans Survivors' and Remembrance Day	region/US	observance	state	4	state		yes
+E06648	region|US|vietnam veterans' remembrance day	Vietnam Veterans' Remembrance Day	region/US	observance	state	4	state		yes
+E06649	region|US|vietnam war memorial dedication and veterans' recognition week	Vietnam War Memorial Dedication and Veterans' Recognition Week	region/US	observance	state	4	state		yes
+E06650	region|US|virginia and american history month	Virginia and American History Month	region/US	observance	state	4	state		yes
+E06651	region|US|virginia championship applebutter making contest	Virginia Championship Applebutter Making Contest	region/US	observance	state	4	state		yes
+E06652	region|US|virginia drug free day	Virginia Drug Free Day	region/US	observance	state	4	state		yes
+E06653	region|US|virginia korean war veterans appreciation week	Virginia Korean War Veterans Appreciation Week	region/US	observance	state	4	state		yes
+E06654	region|US|virginia world war ii veterans appreciation week	Virginia World War II Veterans Appreciation Week	region/US	observance	state	4	state		yes
+E06655	region|US|vision rehabilitation therapists appreciation week	Vision Rehabilitation Therapists Appreciation Week	region/US	observance	state	4	state_unv		yes
+E06656	region|US|visiting nurse association week	Visiting Nurse Association Week	region/US	observance	state	4	state		yes
+E06657	region|US|vitiligo awareness month	Vitiligo Awareness Month	region/US	observance	state	4	state_unv		yes
+E06658	region|US|volunteer blood donor awareness month	Volunteer Blood Donor Awareness Month	region/US	observance	state	4	state		yes
+E06659	region|US|volunteer emergency responder appreciation day	Volunteer Emergency Responder Appreciation Day	region/US	observance	state	4	state		yes
+E06660	region|US|volunteer firefighter and volunteer emergency medical services personnel day	Volunteer Firefighter and Volunteer Emergency Medical Services Personnel Day	region/US	observance	state	4	state		yes
+E06661	region|US|volunteer firefighters week	Volunteer Firefighters Week	region/US	observance	state	4	state		yes
+E06662	region|US|volunteer week	Volunteer Week	region/US	observance	state	4	state_unv		yes
+E06663	region|US|volunteers for democracy day	Volunteers for Democracy Day	region/US	observance	state	4	state		yes
+E06664	region|US|voter preregistration week	Voter Preregistration Week	region/US	observance	state	4	state_unv		yes
+E06665	region|US|walk and bike to school month	Walk and Bike to School Month	region/US	observance	state	4	state_unv		yes
+E06666	region|US|walk and roll to school day	Walk and Roll to School Day	region/US	observance	state	4	state_unv		yes
+E06667	region|US|walt disney "a day to dream" day	Walt Disney "A Day to Dream" Day	region/US	observance	state	4	state		yes
+E06668	region|US|walter harper day	Walter Harper Day	region/US	observance	state	4	state		yes
+E06669	region|US|walthall moore day	Walthall Moore Day	region/US	observance	state	4	state		yes
+E06670	region|US|war of 1812 day	War of 1812 Day	region/US	observance	state	4	state		yes
+E06671	region|US|washington army and air national guard day	Washington army and air national guard day	region/US	observance	state	4	state		yes
+E06672	region|US|washington day	Washington Day	region/US	observance	state	4	state		yes
+E06673	region|US|washington's and lincoln's birthday	Washington's and Lincoln's Birthday	region/US	observance	state	4	state		yes
+E06674	region|US|washington's and lincoln's birthday; president's day	Washington's and Lincoln's Birthday; President's Day	region/US	observance	state	4	state		yes
+E06675	region|US|washington's day	Washington's Day	region/US	observance	state	4	state		yes
+E06676	region|US|water and wastewater professionals workforce week	Water and Wastewater Professionals Workforce Week	region/US	observance	state	4	state_unv		yes
+E06677	region|US|water professionals appreciation day	Water Professionals Appreciation Day	region/US	observance	state	4	state_unv		yes
+E06678	region|US|water professionals day	Water Professionals Day	region/US	observance	state	4	state		yes
+E06679	region|US|water safety day	Water Safety Day	region/US	observance	state	4	state		yes
+E06680	region|US|water safety month	Water Safety Month	region/US	observance	state	4	state		yes
+E06681	region|US|waxahachie chautauqua day	Waxahachie Chautauqua Day	region/US	observance	state	4	state		yes
+E06682	region|US|we card month	We Card Month	region/US	observance	state	4	state		yes
+E06683	region|US|weatherization month	Weatherization Month	region/US	observance	state	4	state_unv		yes
+E06684	region|US|week of respect	Week of Respect	region/US	observance	state	4	state		yes
+E06685	region|US|week of the young child	Week of the Young Child	region/US	observance	state	4	state_unv		yes
+E06686	region|US|welcome home vietnam veterans day	Welcome Home Vietnam Veterans Day	region/US	observance	state	4	state_unv		yes
+E06687	region|US|welcoming week	Welcoming Week	region/US	observance	state	4	state_unv		yes
+E06688	region|US|white cane week	White Cane Week	region/US	observance	state	4	state_unv		yes
+E06689	region|US|wickersham day	Wickersham Day	region/US	observance	state	4	state		yes
+E06690	region|US|wihered day	WiHERed Day	region/US	observance	state	4	state_unv		yes
+E06691	region|US|wildflower week	Wildflower Week	region/US	observance	state	4	state		yes
+E06692	region|US|will rogers day	Will Rogers Day	region/US	observance	state	4	state		yes
+E06693	region|US|william a. egan day	William A. Egan Day	region/US	observance	state	4	state		yes
+E06694	region|US|william lacy clay sr. day	William Lacy Clay Sr. Day	region/US	observance	state	4	state		yes
+E06695	region|US|williams syndrome awareness month	Williams Syndrome Awareness Month	region/US	observance	state	4	state		yes
+E06696	region|US|willie velasquez day	Willie Velasquez Day	region/US	observance	state	4	state		yes
+E06697	region|US|wilma rudolph day	Wilma Rudolph Day	region/US	observance	state	4	state		yes
+E06698	region|US|winter hazards awareness week	Winter Hazards Awareness Week	region/US	observance	state	4	state_unv		yes
+E06699	region|US|wisconsin day	Wisconsin Day	region/US	observance	state	4	state		yes
+E06700	region|US|witness for tolerance day	Witness for Tolerance Day	region/US	observance	state	4	state		yes
+E06701	region|US|woman police officer of the year award	Woman Police Officer of the Year Award	region/US	observance	state	4	state		yes
+E06702	region|US|woman-owned business month	Woman-Owned Business Month	region/US	observance	state	4	state		yes
+E06703	region|US|women in hunting and fishing awareness day	Women in Hunting and Fishing Awareness Day	region/US	observance	state	4	state		yes
+E06704	region|US|women in public office day	Women in Public Office Day	region/US	observance	state	4	state		yes
+E06705	region|US|women veterans awareness month	Women Veterans Awareness Month	region/US	observance	state	4	state		yes
+E06706	region|US|women veterans day	Women Veterans Day	region/US	observance	state	4	state		yes
+E06707	region|US|women veterans recognition day	Women Veterans Recognition Day	region/US	observance	state	4	state		yes
+E06708	region|US|women veterans' month	Women Veterans' Month	region/US	observance	state	4	state		yes
+E06709	region|US|women's health week	Women's Health Week	region/US	observance	state	4	state_unv		yes
+E06710	region|US|women's heart disease awareness month	Women's Heart Disease Awareness Month	region/US	observance	state	4	state		yes
+E06711	region|US|women's history week	Women's History Week	region/US	observance	state	4	state		yes
+E06712	region|US|women's independence day	Women's Independence Day	region/US	observance	state	4	state		yes
+E06713	region|US|women's suffrage day	Women's Suffrage Day	region/US	observance	state	4	state		yes
+E06714	region|US|women's wellness month	Women's Wellness Month	region/US	observance	state	4	state		yes
+E06715	region|US|workers' memorial day	Workers' Memorial Day	region/US	observance	state	4	state		yes
+E06716	region|US|workplace rights week	Workplace Rights Week	region/US	observance	state	4	state_unv		yes
+E06717	region|US|workplace safety week	Workplace Safety Week	region/US	observance	state	4	state		yes
+E06718	region|US|world esports day	World Esports Day	region/US	observance	state	4	state		yes
+E06719	region|US|world periodic paralysis awareness day	World Periodic Paralysis Awareness Day	region/US	observance	state	4	state_unv		yes
+E06720	region|US|world voice week	World Voice Week	region/US	observance	state	4	state		yes
+E06721	region|US|world war i day	World War I Day	region/US	observance	state	4	state		yes
+E06722	region|US|world war ii commemoration day	World War II Commemoration Day	region/US	observance	state	4	state		yes
+E06723	region|US|wounded heroes day	Wounded Heroes Day	region/US	observance	state	4	state		yes
+E06724	region|US|wounded warrior appreciation week	Wounded Warrior Appreciation Week	region/US	observance	state	4	state		yes
+E06725	region|US|wyeth day	Wyeth Day	region/US	observance	state	4	state		yes
+E06726	region|US|wyoming day	Wyoming Day	region/US	observance	state	4	state		yes
+E06727	region|US|wyoming veterans welcome home day	Wyoming Veterans Welcome Home Day	region/US	observance	state	4	state		yes
+E06728	region|US|xeroderma pigmentosum awareness day	Xeroderma Pigmentosum Awareness Day	region/US	observance	state	4	state		yes
+E06729	region|US|yorktown day	Yorktown Day	region/US	observance	state	4	state		yes
+E06730	region|US|youth conservation stewardship month	Youth Conservation Stewardship Month	region/US	observance	state	4	state_unv		yes
+E06731	region|US|youth day	Youth Day	region/US	observance	state	4	state		yes
+E06732	region|US|youth employment month	Youth Employment Month	region/US	observance	state	4	state_unv		yes
+E06733	region|US|youth honor day	Youth Honor Day	region/US	observance	state	4	state		yes
+E06734	region|US|youth in government day	Youth in Government Day	region/US	observance	state	4	state		yes
+E06735	region|US|youth justice action month	Youth Justice Action Month	region/US	observance	state	4	state_unv		yes
+E06736	region|US|youth suicide prevention awareness month	Youth Suicide Prevention Awareness Month	region/US	observance	state	4	state		yes
+E06737	region|US|youth to work day	Youth to Work Day	region/US	observance	state	4	state		yes

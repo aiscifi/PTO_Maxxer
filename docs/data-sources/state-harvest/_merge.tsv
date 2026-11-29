@@ -1,0 +1,2281 @@
+# PTO-219: what the merge did with each row of synthesized.tsv. Written by tools/state_merge.py.
+name	date_rule	result	states
+Martin Luther King, Jr. Day	third Monday in January	federal holiday, not an event	
+Independence Day	July 4	federal holiday, not an event	
+Labor Day	first Monday in September	federal holiday, not an event	
+Memorial Day	last Monday in May	federal holiday, not an event	
+New Year's Day	January 1	federal holiday, not an event	
+Veterans Day	November 11	federal holiday, not an event	
+Christmas Day	December 25	federal holiday, not an event	
+Thanksgiving Day	fourth Thursday in November	federal holiday, not an event	
+Washington's Birthday	third Monday in February	federal holiday, not an event	
+Juneteenth	June 19	federal holiday, not an event	
+Columbus Day	second Monday in October	federal holiday, not an event	
+Day after Thanksgiving	day after Thanksgiving	held: E04066 Day after Thanksgiving	CA DE FL GA IA IL KS KY ME MI MN NC NE NH OK OR PA SC TN TX VA VT WV
+Election Day	Tuesday after first Monday in November	held: E03864 Election Day (state & local elections)	DE FL HI IL IN LA MD MI MT NH NJ NY OH PA RI TN VA WI
+Good Friday	Good Friday	held: E03883 Good Friday	CA CT DE FL GA HI IN KY LA MD NC ND NJ PA TN TX UT WI
+Arbor Day	last Friday in April	held: E04497 Arbor Day	NE
+Lincoln's Birthday	February 12	held: E04543 Lincoln's Birthday	CA CT FL IA IL KY MD MI MO NY WI
+Christmas Eve	December 24	held: E03856 Christmas Eve	AR KS KY MI ND OK SC TN TX VA WI WV
+Mother's Day	second Sunday in May	held: E03890 Mother's Day	
+Pearl Harbor Remembrance Day	December 7	held: E03895 Pearl Harbor Remembrance Day	
+Flag Day	June 14	held: E03867 Flag Day	FL PA
+Bill of Rights Day	December 15	held: E04504 Bill of Rights Day	
+Indigenous Peoples' Day	second Monday of October	state day	AK DC HI ME NE NM OR VT
+Purple Heart Day	August 7	held: E04577 Purple Heart Day	
+American History Month	month of February	state day	GA IL MA ME NH RI VT
+Black History Month	month of February	held: E03917 Black History Month	
+Gold Star Mother's Day	last Sunday in September	held: E00105 Gold Star Mother's Day	
+Welcome Home Vietnam Veterans Day	March 30	state day	CA CO CT KY MD OR WA
+Brain Aneurysm Awareness Month	September	state day	CT IL MA MO NJ OH
+Cesar Chavez Day	March 31	held: E02076 National Farm Workers Day	TX
+Father's Day	third Sunday in June	held: E03865 Father's Day	
+Lung Cancer Awareness Month	November	state day	CT MA MI NJ RI TX
+Lupus Awareness Month	month of May	state day	MA MI MO NJ OH OR
+POW/MIA Recognition Day	third Friday in September	held: E00328 National POW/MIA Recognition Day	
+Ronald Reagan Day	February 6	held: E03390 Ronald Reagan Day	CA
+Vietnam Veterans Day	March 29	held: E04603 Vietnam Veterans Day	
+Workers' Memorial Day	April 28	held: E00485 Workers’ Memorial Day	
+ALS Awareness Month	month of May	held: E03903 ALS Awareness Month	
+Asian Lunar New Year	Lunar New Year	held: E04164 Lunar New Year	CA
+Diffuse Intrinsic Pontine Glioma Awareness Day	May 17	state day	IL KY MI OH TX
+Diwali	Diwali (15th of Kartik)	held: E04116 Diwali	CA
+Epilepsy Awareness Month	November	state day	CT MI MO NJ OH
+Italian-American Heritage Month	month of October	held: E03948 Italian-American Heritage and Culture Month	
+New Year's Eve	December 31 (year-specific)	held: E03891 New Year's Eve	KY MI TN WI WV
+Ovarian Cancer Awareness Month	month of September	held: E04009 Ovarian Cancer Awareness Month	
+Patriots' Day	third Monday in April	held: E04571 Patriots' Day	MA ME
+Patriots' Day	April 19	held: E04571 Patriots' Day	WI
+Susan B. Anthony Day	February 15	held: E04090 Susan B. Anthony Day	CA FL WI
+Abraham Lincoln's Birthday	February 12	held: E04543 Lincoln's Birthday	IN
+Colorectal Cancer Awareness Month	month of March	held: E03929 Colorectal Cancer Awareness Month	
+Constitution Day	September 17	held: E03858 Constitution Day	WI
+Cystic Fibrosis Awareness Month	month of May	state day	MA MI NJ OR
+Destroyer Escort Day	third Saturday in June	state day	CT MA ME RI
+Disability History and Awareness Month	month of October	state day	DE NC NJ OH
+Hispanic Heritage Month	September 15 to October 15	held: E03945 Hispanic Heritage Month (Sep 15 – Oct 15)	
+Lithuanian Independence Day	February 16	state day	MA MI NY RI
+Lyme Disease Awareness Month	May	held: E03954 Lyme Disease Awareness Month	
+Overdose Awareness Day	August 31	held: E00183 International Overdose Awareness Day	
+Post-Traumatic Stress Injury Awareness Day	June 27	state day	AK NH SC TN
+Sexual Assault Awareness Month	month of April	held: E04017 Sexual Assault Awareness Month	
+Tardive Dyskinesia Awareness Week	first week of May	state day	CO CT MO NJ
+Triple Negative Breast Cancer Awareness Month	month of March	state day	CO MO NJ OH
+Adoption Day	Saturday before Thanksgiving	held: E00226 National Adoption Day	
+Arab American Heritage Month	month of April	held: E03913 Arab American Heritage Month	
+Arthrogryposis Multiplex Congenita Awareness Day	June 30	state day	KY LA UT
+Ataxia Awareness Day	September 25	held: E00136 International Ataxia Awareness Day	
+Bleeding Disorders Awareness Month	month of March	state day	NJ OH TX
+Brain Tumor Awareness Month	May	held: E03920 Brain Tumor Awareness Month	
+Childhood Cancer Awareness Month	month of September	held: E03971 National Childhood Cancer Awareness Month	
+Children's Day	second Sunday of June	held: E01786 National Children’s Day	IL
+Christopher Columbus Day	second Monday in October	state day	IL LA MN
+Chronic Obstructive Pulmonary Disease Awareness Month	month of November	state day	MI NJ OR
+Day after Christmas	December 26	held: E04065 Day after Christmas	OK SC TX
+Diabetes Awareness Month	month of November	held: E03974 National Diabetes Month	
+Fibromyalgia Awareness Day	May 12	held: E00086 Fibromyalgia Awareness Day	
+Financial Literacy Month	April	held: E03940 Financial Literacy Month	
+Former Prisoner of War Recognition Day	April 9	held: E00281 National Former Prisoner of War Recognition Day	
+Garden Week	first week of June	state day	KY ME NJ
+Grandmother's Day	second Sunday in October	state day	IL KY SC
+Human Trafficking Awareness Day	January 11	held: E00302 National Human Trafficking Awareness Day	
+International Women's Day	March 8	held: E04407 International Women's Day	
+Irish-American Heritage Month	month of March	held: E03947 Irish-American Heritage Month	
+Jewish American Heritage Month	May	held: E03950 Jewish American Heritage Month	
+Korean American Day	January 13	held: E01351 Korean American Day	
+Korean War Veterans' Day	July 27	held: E04560 National Korean War Veterans Armistice Day	
+Law Day	May 1	held: E04540 Law Day	
+Loyalty Day	May 1	held: E04544 Loyalty Day	
+Mardi Gras	Shrove Tuesday	held: E03889 Mardi Gras (Fat Tuesday)	AL FL LA
+Medal of Honor Day	March 25	held: E00318 National Medal of Honor Day	
+Military Appreciation Month	month of May	held: E03989 National Military Appreciation Month	
+Mitochondrial Disease Awareness Week	third week in September	state day	CT MA NJ
+Motorcycle Safety Awareness Month	month of May	state day	CO LA MI
+Multiple System Atrophy Awareness Month	month of March	state day	NJ OH OR
+Native American Day	fourth Friday in September	held: E04564 Native American Day	CA
+Pain Awareness Month	month of September	held: E04011 Pain Awareness Month	
+Pancreatic Cancer Awareness Month	November	state day	ME MO NJ
+Parkinson's Disease Awareness Month	month of April	held: E04012 Parkinson's Awareness Month	
+Patriot Day	September 11	held: E03894 Patriot Day	
+Pearl Harbor Day	December 7	held: E03895 Pearl Harbor Remembrance Day	
+Peter Francisco Day	March 15	state day	MA NJ RI
+Sarcoidosis Awareness Month	month of April	state day	IL NJ OH
+Tartan Day	April 6	held: E03029 National Tartan Day	
+Teen Dating Violence Awareness and Prevention Month	month of February	held: E04024 Teen Dating Violence Awareness Month	
+Thomas Paine Day	January 29	state day	CT MA OR
+Tuskegee Airmen Commemoration Day	fourth Thursday in March	state day	CO FL KY
+Veterans' Month	November	state day	CT NJ TX
+Vietnam Veterans Day	March 30	state day	DE MO OH
+White Cane Safety Day	October 15	held: E00481 White Cane Safety Day	
+Women Veterans Recognition Day	June 12	state day	CT MI NY
+Women's Equality Day	August 26	held: E04604 Women's Equality Day	
+Women's History Month	month of March	held: E04026 Women's History Month	
+Yom Kippur	Yom Kippur (10 Tishrei)	held: E04252 Yom Kippur	NC TX
+6888th Central Postal Directory Battalion Day	March 9	state day	DE OH
+Adoption Month	month of November	held: E03961 National Adoption Month	
+Alpha Phi Alpha Day	December 4	state day	MO NJ
+American Family Day	first Sunday in August	held: E00633 American Family Day	
+American Indian Heritage Day	last Friday in September	state day	MT TX
+American Indian Heritage Month	month of November	state day	MD UT
+Arbor and Bird Day	last Friday in April	state day	IL MA
+Arbor Day	first Friday in May	state day	ND VT
+Armistice Day or Veterans' Day	November 11	state day	MS NJ
+Asthma Awareness Month	month of May	state day	NJ OH
+Atomic Veterans Day	July 16	held: E04555 National Atomic Veterans Day	
+Black Maternal Health Week	week of April 11 to April 17	state day	LA MI
+Blood Donor Awareness Month	month of January	state day	MO OH
+Brain Injury Awareness Month	month of March	state day	MI NJ
+Buffalo Soldiers Day	July 28	held: E00038 Buffalo Soldiers Day	
+Career and Technical Education Month	month of February	held: E03926 Career and Technical Education Month	
+Child Abuse Prevention Month	month of April	held: E03970 National Child Abuse Prevention Month	
+Citizenship Day	September 17	held: E04509 Citizenship Day	
+Commodore John Barry Day	September 13	state day	MA NJ
+Confederate Memorial Day	last Monday of April	left out: confederacy (chat 34 rule; PTO-217)	
+Confederate Memorial Day	May 10	left out: confederacy (chat 34 rule; PTO-217)	
+Congenital Heart Defect Awareness Day	February 14	held: E00060 Congenital Heart Defect Awareness Day	
+Constitution Week	September 17 to September 23	state day	NJ VA
+Craniofacial Acceptance Month	month of September	state day	MI OH
+Cybersecurity Awareness Month	month of October	held: E03933 Cybersecurity Awareness Month	
+Disability Employment Awareness Month	month of October	held: E03975 National Disability Employment Awareness Month	
+Domestic Violence Awareness Month	October	held: E03937 Domestic Violence Awareness Month	
+Dwarfism Awareness Month	October	state day	CT NJ
+Dyslexia Awareness Month	month of October	state day	NJ OH
+Eid al-Adha	Eid al-Adha (10 Dhu al-Hijjah)	held: E04118 Eid al-Adha	
+Eid al-Fitr	Eid al-Fitr (1 Shawwal)	held: E04119 Eid al-Fitr	
+Federal schedule (11 holidays)	Federal dates; Saturday holidays observed the Friday before	left out: no rule for this date wording	
+Fetal Alcohol Spectrum Disorders Awareness Day	September 9	held: E00171 International Fetal Alcohol Spectrum Disorders Awareness Day	
+First Responders Day	September 11	state day	ME NC
+Former Prisoners of War Recognition Day	April 9	held: E00281 National Former Prisoner of War Recognition Day	
+Fragile X Awareness Day	July 22	held: E00283 National Fragile X Awareness Day	
+Franklin D. Roosevelt Day	January 30	state day	KY TN
+Fred Korematsu Day of Civil Liberties and the Constitution	January 30	state day	CA NJ
+Frederick Douglass Day	February 14	held: E04526 Frederick Douglass Day	
+Garden Week	week beginning first Sunday in June	state day	MA SC
+General Pulaski Memorial Day	October 11	held: E04527 General Pulaski Memorial Day	
+General Pulaski's Memorial Day	October 11	held: E04527 General Pulaski Memorial Day	
+Grandparents' Day	Sunday after first Monday in September	held: E03884 Grandparents' Day	
+Greek Independence Day	March 25	state day	MA NC
+Gulf War Veterans Day	February 28	state day	CT NY
+Harriet Tubman Day	March 10	held: E04531 Harriet Tubman Day	
+Healthcare Decisions Day	April 16	held: E00293 National Healthcare Decisions Day	
+Hindu Heritage Month	month of October	state day	NJ OH
+Holocaust Remembrance Day	January 27	held: E00172 International Holocaust Remembrance Day	
+Homeless Persons' Memorial Day	December 21	state day	FL OH
+Human Trafficking Prevention Month	month of January	held: E04019 Slavery and Human Trafficking Prevention Month	
+Hydrocephalus Awareness Month	month of September	state day	MO TX
+Hypertrophic Cardiomyopathy Awareness Day	fourth Wednesday in February	state day	OH OR
+Inauguration Day	January 20 every fourth year	left out: no rule for this date wording	
+International Holocaust Remembrance Day	January 27	held: E00172 International Holocaust Remembrance Day	
+Iwo Jima Day	February 19	held: E04536 Iwo Jima Day	
+Jefferson Day	April 13	held: E03571 Thomas Jefferson's Birthday	
+K9 Veterans Day	March 13	held: E04559 National K9 Veterans Day	
+Kimchi Day	November 22	state day	HI NJ
+Korean War Armistice Day	July 27	held: E04560 National Korean War Veterans Armistice Day	
+Korean War Veterans Day	June 25	state day	MA NY
+Law Day U.S.A.	May 1	state day	MD NV
+Law Enforcement Appreciation Day	January 9	held: E01359 Law Enforcement Appreciation Day	
+Leif Erikson Day	October 9	held: E04542 Leif Erikson Day	WI
+Leukemia, Lymphoma, and Myeloma Awareness Month	month of September	state day	NJ OH
+Limb Loss Awareness Month	month of April	state day	MI MO
+Lincoln Day	February 12	state day	CA MA
+Male Breast Cancer Awareness Week	third week in October	state day	CT MA
+Maternal Mental Health Awareness Month	month of May	state day	MN OR
+Melanoma and Skin Cancer Detection and Prevention Month	month of May	state day	DE OH
+Mental Health Awareness Month	month of May	held: E03957 Mental Health Awareness Month	
+Mesothelioma Awareness Day	September 26	held: E00319 National Mesothelioma Awareness Day	
+Metastatic Breast Cancer Awareness Day	October 13	state day	CO OH
+Month of the Military Child	month of April	state day	MI OH
+Mother's Day flag display	second Sunday in May	state day	KS VA
+Motorcycle Awareness Month	month of May	state day	MO NJ
+Mrs. Rosa L. Parks Day	first day in December	state day	AL TN
+Muslim American Heritage Month	month of January	state day	MD MI
+National Airborne Day	August 16	held: E04553 National Airborne Day	
+National Day of the Cowboy	fourth Saturday in July	state day	KS TX
+National Peace Officers Memorial Day	May 15	held: E04572 Peace Officers Memorial Day	
+National Vietnam War Veterans Day	March 29	held: E04603 Vietnam Veterans Day	
+Native American Day	fourth Saturday in September	state day	KS NY
+Native American Heritage Day	Friday after fourth Thursday in November	held: E04081 Native American Heritage Day	MD WA
+Native American Heritage Month	month of November	held: E04007 Native American Heritage Month	
+Neurofibromatosis Awareness Month	month of May	state day	MI OH
+Pan-American Day	April 14	held: E03259 Pan American Day	
+PANDAS/PANS Awareness Day	October 9	state day	MA OR
+Poetry Day	October 15	state day	MD ME
+Post-Traumatic Stress Injury Awareness Month	month of June	state day	NH OR
+Prisoners of War Remembrance Day	April 9	state day	MO WI
+Problem Gambling Awareness Month	month of March	state day	MI MO
+Prostate Cancer Awareness Month	month of June	state day	NJ OH
+Public Lands Day	fourth Saturday in September	held: E02764 National Public Lands Day	
+Purple Heart Recognition Day	August 7	held: E04577 Purple Heart Day	
+Rare Disease Day	last day of February	state day	MA OH
+Responsible Fatherhood Month	month of June	state day	FL OH
+Retired Teachers' Week	fourth week of May	state day	IL KY
+Robert E. Lee Day	January 19	left out: confederacy (chat 34 rule; PTO-217)	
+Rosa Parks Day	December 1	state day	OH TX
+Rosa Parks Day	February 4	held: E04579 Rosa Parks Day	
+Rosh Hashanah	Rosh Hashanah (1 Tishrei)	held: E04210 Rosh Hashanah	TX
+Ruby Bridges Walk to School Day	November 14	state day	NJ OR
+Saint Jean-Baptiste Day	June 24	state day	ME RI
+Sanfilippo Syndrome Awareness Day	November 16	state day	LA OH
+Scoliosis Awareness Month	month of June	state day	MI MO
+September 11th Day of Remembrance	September 11	state day	IL UT
+Sickle Cell Awareness Month	month of September	held: E04001 National Sickle Cell Awareness Month	
+Sikh Awareness and Appreciation Month	month of April	state day	IL NJ
+Spinal Muscular Atrophy Awareness Month	month of August	state day	CO MI
+Spirit of '45 Day	second Sunday in August	state day	OR SC
+Susan B. Anthony's Birthday	February 15	held: E04090 Susan B. Anthony Day	FL
+Teen Dating Violence Awareness Month	month of February	held: E04024 Teen Dating Violence Awareness Month	
+Ukrainian Independence Day	August 24	state day	MI NY
+Ulysses S. Grant Day	April 27	state day	MO OH
+Uterine Fibroid Awareness Month	July	state day	CT MO
+Victims of Communism Day	November 7	state day	FL TX
+Water Safety Day	May 15	state day	HI WA
+Williams Syndrome Awareness Month	month of May	state day	MI OR
+Women Veterans Appreciation Day	June 12	state day	MO NJ
+Women Veterans Day	June 12	state day	OH TX
+Women's Independence Day	August 26	state day	CT TX
+Workers' Memorial Day	fourth Friday in April	state day	MA RI
+World Refugee Day	June 20	held: E04470 World Refugee Day	
+Youth Honor Day	October 31	state day	IA MA
+"Mighty Oregon" Day	March 10	state day	OR
+'Olelo Hawai'i Month	February	state day	HI
+1994 Genocide Against the Tutsi in Rwanda Remembrance Day	April 7	state day	MI
+22q Awareness Week	twenty-second week of year	left out: no rule for this date wording	
+22q11.2 Deletion Syndrome Day	November 22	state day	CT
+4-H Week	week ending with the second Saturday in March	state day	OH
+529 Awareness Day	May 29	state day	MI
+9/11 First Responders Day	September 11	state day	KY
+9/11 Heroes' Day	September 11	state day	FL
+A Day in the Life - Type 1 Diabetes Day	Monday before Thanksgiving	state day	NJ
+A Day of Prayer for Kentucky's Students	last Wednesday in September	state day	KY
+A Day of Prayer in New Jersey	first Thursday in May	state day	NJ
+A Day of Remembrance: Japanese American Evacuation	February 19	state day	CA
+A Day to Honor the Signing of the Americans with Disabilities Act	July 26	state day	MI
+A Day to Remember	January 6	state day	ME
+A Week to Remember Persons who have a Disability or are Shut-in	third week in May	state day	CT
+Abbey Gate Remembrance Day	August 26	state day	OH
+Abolition Commemoration Day	second Monday in July	state day	NY
+Abraham Lincoln Day	February 12	state day	TN
+Acadian Day	Friday after Thanksgiving	state day	LA
+Acupuncture and Herbal Medicine Day	October 24	state day	MI
+Adlai Stevenson Day	February 5	held: E00613 Adlai Stevenson Day	
+Admission Day	September 9	held: E04507 California Admission Day	
+Adrenal Disease Awareness Month	month of April	state day	MI
+Adult Education and Family Literacy Week	week of September 13 to September 19	state day	MI
+Adult Onset Disability Awareness Month	month of May	state day	NJ
+Adult Vaccine Preventable Disease Awareness and Improvement Month	month of August	state day	NJ
+Advance Directive Awareness Week	week of April 16	state day	CT
+Affordable Housing Awareness Month	month of September	state day	NJ
+African American Soldiers' Contribution to Building the Alaska Highway Day	October 25	state day	AK
+African-American legislative day	second Thursday and Friday of February	left out: no rule for this date wording	
+African-American Music Appreciation Month	month of June	held: E03908 African-American Music Appreciation Month	
+Ageism Awareness Day	October 9	state day	MI
+Agent Orange Awareness Month	month of October	state day	NJ
+Agent Orange Health Awareness Month	August	state day	WY
+Agriculture Day	March 21	state day	OH
+Agriculture Literacy Week	week including third Thursday in November	state day	TN
+Alabama Peace Officers' Memorial Day	first Friday in May	state day	AL
+Alaska Agriculture Day	first Tuesday of May	state day	AK
+Alaska Day	October 18	held: E04492 Alaska Day	AK
+Alaska Day of Prayer	first Thursday of May	state day	AK
+Alaska Firefighters' Day	October 9	state day	AK
+Alaska Flag Day	July 9	state day	AK
+Alaska History Week	first week of March	state day	AK
+Alaska Law Enforcement Officers' Day	January 9	state day	AK
+Alaska Mining Day	May 10	state day	AK
+Alaska National Guard Day	July 30	state day	AK
+Alaska Native Heritage Month	month of November	state day	AK
+Alaska Public Gardens Day	Saturday preceding Memorial Day	state day	AK
+Alaska Territorial Guard Day	October 18	state day	AK
+Alaska Wild Salmon Day	August 10	state day	AK
+Albert Pujols Day	January 16	state day	MO
+Albert Schweitzer's Reverence for Life Day	January 14	state day	MA
+Alcohol Awareness and Underage Drinking Prevention Month	month of April	state day	MI
+Alcohol Awareness for New Jersey Youth Month	month of April	state day	NJ
+Alcohol Awareness Week	first full week in December	state day	ME
+Alexander Disease Day	April 7	state day	TN
+Alice Paul Day	January 11	state day	NJ
+All for the Kids Awareness Day	May 15	state day	OH
+All Saints' Day	November 1	held: E04097 All Saints' Day	LA
+Alloimmunization and HDFN Awareness Day	March 12	state day	MI
+Alpha Kappa Alpha Sorority Day	January 15	held: E00626 Alpha Kappa Alpha Day	
+Alpha-1 Antitrypsin Deficiency Awareness Month	month of November	state day	OH
+Alpha-Gal Syndrome Awareness Month	month of May	state day	MO
+ALS Awareness Day	March 24	state day	CO
+ALS Awareness Day	February 21	state day	KY
+ALS Awareness Day	third Monday in May	state day	NJ
+Alzheimer's and Brain Awareness Month	month of June	state day	OH
+Alzheimer's and Related Dementias Awareness Day	April 8	state day	LA
+Alzheimer's Awareness Day	second Tuesday in March	state day	MO
+Alzheimer's Awareness Month	month of November	held: E03963 National Alzheimer's Disease Awareness Month	
+Alzheimer's Awareness Week	week starting the Sunday after the first Monday in September	left out: no rule for this date wording	
+Alzheimer's Disease Awareness Day	first Monday in November	state day	NJ
+Amateur Radio Week	week of June 22 to June 28	state day	MI
+Amateur Radio Week	week ending in the fourth full weekend of June	left out: no rule for this date wording	
+Ameloblastoma Awareness Day	March 20	state day	OH
+America Recycles Day	November 15	held: E00008 America Recycles Day	
+American Allies Day	June 30	state day	MN
+American Creed Day	April 13	state day	WI
+American Education Week	week in October or November	left out: no rule for this date wording	
+American Flag Week	June 7 to June 14	state day	NJ
+American Founders and Constitution Month	September	state day	UT
+American Founders' Month	month of September	state day	FL
+American Indian Day	fourth Monday in September	state day	TN
+American Indian Heritage Day	second Monday in October	state day	AL
+American Indian Heritage Day	fourth Friday in November	held: E04496 American Indian Heritage Day	MD
+American Indian Heritage Day	September 24	state day	RI
+American Indian Heritage Week	third week of May	state day	MA
+American Indian Month	November	state day	VA
+American Loyalty Day	May 1	state day	PA
+American Night	period between sundown and midnight on Flag Day (June 14)	left out: no rule for this date wording	
+American Patriotism Month	July	state day	TX
+American Red Cross Month	month of March	held: E03911 American Red Cross Month	
+American's Creed Day	April 13	state day	WI
+AmeriCorps Week	week of March 8 to March 15	state day	MI
+Amyloidosis Awareness Day	May 8	held: E00230 National Amyloidosis Day	
+Amyloidosis Awareness Month	month of March	state day	NJ
+An employee's birthday	employee's birthday	left out: no rule for this date wording	
+Andrew Jackson Day	March 15	state day	TN
+Animal Care and Control Appreciation Week	second full week of April	state day	UT
+Ann Petry Day	May 10	state day	CT
+Annapolis Charter Day	December 17	state day	MD
+Annie Glenn Communication Disorders Awareness Day	February 17	state day	OH
+Anniversary of death of General Lafayette	May 20	state day	MA
+Anniversary of death of General Pulaski	October 11	state day	MA
+Anniversary of enlistment of Deborah Samson	May 23	state day	MA
+Anniversary of Mecklenburg Declaration of Independence	May 20	state day	NC
+Anniversary of signing of Halifax Resolves	April 12	state day	NC
+Anniversary of the birthdays of Lincoln and Washington	third Monday in February	state day	SD
+Anthony J. Dimond Day	November 30	state day	AK
+Anti-Bullying Month	month of October	state day	KY
+Anti-Hunger Day	May 19	state day	LA
+Antibiotic Awareness Week	week of November 18 to November 24	state day	MI
+Aortic Aneurysm Awareness Day	February 13	state day	OH
+Aphasia Awareness Month	month of June	held: E03964 National Aphasia Awareness Month	
+Appendix Cancer Awareness Month	month of August	state day	MI
+Apprenticeship Week	week of April 26 to May 2	state day	MI
+Aquatic Invasive Species Awareness Week	week of June 29 to July 5	state day	MI
+Arbor Day	February 22	state day	TX
+Arbor Day	first Friday in November	state day	HI
+Arbor Day	March 7	state day	CA
+Arbor Day	third Monday in March	state day	AR
+Arbor Day	third Friday in April	state day	CO
+Arbor Day	third Friday in January	state day	FL
+Arbor Day	first Friday in April	state day	MO
+Arbor Day	second Friday in March	state day	NM
+Arbor Day	first Friday in December	state day	SC
+Arbor Day	last Monday in April	state day	WY
+Arbor Day	April 29	state day	WI
+Arbor Day and Arbor Week	last Friday in April	state day	IA
+Arbor Week	week in which the last Friday in April falls	state day	IA
+Arbor Week	3rd full week in May	left out: no rule for this date wording	
+Arbor Week	week containing March 15	state day	NC
+Archeological Awareness and Historic Preservation Month	May	state day	NV
+Are You Dense? Breast Cancer Awareness Day	October 30	state day	CT
+Arkansas Bird Day	April 26	state day	AR
+Arkansas Teachers' Day	first Tuesday in March	state day	AR
+Armed Forces Day	third Saturday in May	held: E03851 Armed Forces Day	
+Armed Services, Peace Officer, First Responder, and Dual Service Recognition Day	November 10	state day	OH
+Armenian Genocide Remembrance Day	April 24	state day	MI
+Armenian Martyrs' Day	April 24	state day	MA
+Armenian-American Heritage Month	month of April	state day	MA
+Armistice Day (Veterans Day) school exercises	November 11	state day	MS
+Armistice Day and Veterans' Day	November 11	state day	NM
+Army and Navy Union Day	second Saturday in December	state day	MA
+Arnold-Chiari Malformation Awareness Month	September	state day	CT
+Aromatic L-Amino Acid Decarboxylase Deficiency Awareness Day	October 23	state day	OH
+Arthritis Awareness Day	third Sunday in October	state day	MA
+Arthritis Awareness Month	month of May	state day	NJ
+Ashley Johnson-Barr Day	March 12	state day	AK
+Asian American and Pacific Islander Heritage Month	month of May	held: E03914 Asian American and Pacific Islander Heritage Month	
+Asian American Heritage Month	May	held: E03914 Asian American and Pacific Islander Heritage Month	
+Asian American Pacific Islander Month	month of May	held: E03914 Asian American and Pacific Islander Heritage Month	
+Asian and Pacific Islander Heritage Month	month of May	held: E03914 Asian American and Pacific Islander Heritage Month	
+Asian Culture Day	May 18	state day	NV
+Asian Lunar New Year Commemoration Week	week following Chinese New Year	left out: no rule for this date wording	
+Asian New Year	day of the Asian lunar calendar designated as new year	left out: no rule for this date wording	
+Asian Pacific American Heritage Month	month of May	state day	NJ
+ASK (Asking Saves Kids) Day	June 21	state day	NJ
+Asperger's Syndrome Awareness Week	second full week of April	state day	NJ
+Assistance Animal Recognition Day	Wednesday of second week in August	state day	NJ
+Asthma and Allergy Awareness Month	month of May	state day	LA
+Attention Deficit/Hyperactivity Disorder Awareness Day	January 21	state day	NJ
+Aunt's and Uncle's Day	second Sunday in April	state day	MA
+Austrian-American Day	May 15	state day	CT
+Autism Acceptance Month	month of April	held: E03915 Autism Acceptance Month	
+Autism Acceptance Week	first full week of April	state day	IL
+Autism Awareness Month	month of April	state day	CO
+Autistic Awareness Month	month of April	state day	MA
+Autoimmune Awareness Month	month of March	state day	MI
+Avalanche Awareness Month	month of November	state day	AK
+Avalanche Awareness Week	first full week of December	state day	UT
+Aviation Maintenance Technician Day	May 24	held: E00678 Aviation Maintenance Technician Day	
+Awareness Day for Individuals with Intellectual and Developmental Disabilities	month of March	state day	CO
+Aynor Harvest Hoe-Down Festival Weekend	third Saturday in September	state day	SC
+Baha'i New Year's Day	March 21	state day	HI
+Baisakhi	date traditionally observed, as determined by the Governor's Office of Community Initiatives	left out: no rule for this date wording	
+Baker Service Appreciation Day	April 16	state day	MO
+Barack Obama Day	August 4	held: E00694 Barack Obama's Birthday	
+Barber Recognition Day	June 1	state day	CT
+Barber, Beauty, and Health Month	month of April	state day	TN
+Barbers' Day	third Wednesday in February	state day	SC
+Barrier Awareness Day	May 7	held: E00236 National Barrier Awareness Day	
+Bartter Syndrome Awareness Day	May 30	state day	OH
+Bastogne Day	December 16	state day	NY
+Bataan-Corregidor Day	April 9	state day	MA
+Battle of New Orleans	January 8	held: E00020 Battle of New Orleans	LA
+Battle of Plattsburgh Day	September 11	state day	NY
+Battle of St. Louis Memorial Day	May 26	state day	MO
+Battleship Massachusetts Memorial Day	last Saturday in June	state day	MA
+Believe in Gianna Day	November 13	state day	MO
+Ben Mondor Day	Pawtucket Red Sox opening day	left out: no rule for this date wording	
+Bennington Battle Day	August 16	held: E00714 Bennington Battle Day	VT
+Better Hearing and Speech Month	month of May	state day	OH
+Betty L. Thompson Day	December 3	state day	MO
+Bike and Roll to School Day	May 6	state day	MI
+Biliary Atresia Awareness Day	October 1	state day	MO
+Bill Elliott Day	October 8	state day	GA
+Bill of Rights Day in New Jersey	November 20	state day	NJ
+Billy Frank Jr. day	March 9	state day	WA
+Bird Appreciation Day	March 21	state day	MO
+Bird Day	second Thursday in October	state day	GA
+Bird Day	April 26	state day	ND
+Bird Day	March 21	state day	PA
+Birth Defects Awareness Month	month of January	state day	MI
+Birthday of Jefferson Davis	June 3	left out: confederacy (chat 34 rule; PTO-217)	
+Birthday of Robert E. Lee	January 19	left out: confederacy (chat 34 rule; PTO-217)	
+Birthday of William Penn	October 24	state day	PA
+Black Babywearing Week	week of June 15 to June 21	state day	MI
+Black Infant Mortality Awareness Week	week of September 14 to September 20	state day	MI
+Black Maternal Health Week	April 11 to April 17	state day	MO
+Black Midwives Day	March 14	state day	MI
+Blindness Awareness Month	month of October	state day	NJ
+Blood Cancer Awareness Month	month of September	state day	SC
+Blood donor day	December 18	state day	WA
+Blue Star Mother's Day	first Sunday after Mother's Day	state day	NH
+Blue Star Mothers and Families Day	fourth Sunday in July	state day	OH
+Blue Star Mothers Month	month of May	state day	MA
+Blue Tie Day	June 13	state day	TX
+Bluegrass Day	fourth Saturday in May	state day	TN
+Bob Bartlett Day	April 20	state day	AK
+Bob Hope Day	May 29	state day	CT
+Bodhi Day	December 8	held: E04107 Bodhi Day	
+Bone Health and Osteoporosis Month	May	state day	CT
+Bone marrow donor programs recognition day	April 8	state day	VA
+Boring and Dull Day	August 9	state day	OR
+Borinqueneers Day	April 13	held: E00243 National Borinqueneers Day	
+Bosnian Genocide Remembrance Day	July 11	state day	CT
+Boston Massacre anniversary	March 5	state day	MA
+Bracero Program Day	August 4	state day	OR
+Braille Literacy Month	month of January	state day	MI
+Brain Aneurysm Month	month of September	state day	TN
+Brain Cancer Awareness Month	month of May	state day	OH
+Breast Cancer Awareness Day	first Saturday in October	state day	MO
+Breast Cancer Awareness Month	month of October	held: E03922 Breast Cancer Awareness Month	
+Breast Reconstruction Advocacy and Education Day (BRAVE Day)	March 21	state day	TX
+Breast Reconstruction Awareness Day	Third Wednesday in October	state day	TX
+Breastfeeding Month	month of August	state day	MI
+Brian Sicknick Day	July 30	state day	NJ
+Brothers and Sisters' Day	third Saturday in August	state day	OH
+Buddha Day	April 8	state day	HI
+Buddy Check 22 Day	22nd day of each month	left out: no rule for this date wording	
+Buddy Check Day	11th of each month	left out: no rule for this date wording	
+Buffalo Soldiers Heritage Month	July	state day	TX
+Building Safety Month	month of May	state day	MI
+Bullying Awareness Day	Wednesday of the fourth week in September	state day	WI
+Bullying Awareness Day	September 23	state day	WI
+Bunker Hill battle anniversary	June 17	held: E04506 Bunker Hill Day	
+Bunker Hill Day	June 17	held: E04506 Bunker Hill Day	MA
+Buy Local Week	last full week of July	state day	NJ
+Buy Missouri Week	week beginning second Saturday in October	state day	MO
+Cable Technician Recognition Day	September 8	state day	CT
+Cabrillo Day	September 28	state day	CA
+Cadet Nurse Corps Day	June 15	state day	CT
+California Day of Remembrance of the Armenian Genocide	April 24	state day	CA
+California Poppy Day	April 6	held: E00764 California Poppy Day	CA
+Canada Appreciation Day	July 1	state day	CT
+Cancer Awareness Week	November 1 to November 7	state day	ME
+Cancer Awareness Week	second week of January	state day	NJ
+Cancer Prevention Day	February 4	state day	NH
+Cancer Prevention Month	month of February	state day	NH
+Candle Safety Day	second Monday in December	state day	MA
+Canine Veterans Day	March 13	state day	NH
+Cape Verdian Recognition Week	July 2 to July 9	state day	RI
+Carbon Monoxide Safety and Awareness Month	month of November	state day	MI
+Cardiac Amyloidosis Recognition Month	month of March	state day	OH
+Cardiovascular Disease and Type 2 Diabetes Awareness Month	month of November	state day	MO
+Cardiovascular Health Awareness Day	February 14	state day	OH
+Career Exploration and Awareness Month	month of April	state day	MI
+Career-Technical Education and Skilled Workforce Development Month	month of March	state day	OH
+Careers in Construction Month	month of October	state day	MI
+Caregiver Appreciation Day	September 15	state day	MO
+Caregiver Recognition Day	first Saturday in November	state day	HI
+Caribbean Heritage Month	month of August	state day	MD
+Caribbean Week	last week of August	state day	MA
+Carolina Day	June 28	state day	SC
+Case Management Week	week of October 11 to October 17	state day	MI
+Casimir Pulaski Day	March 4	state day	WI
+Casimir Pulaski Holiday	first Monday in March	held: E04508 Casimir Pulaski Day	IL
+Celebrate Babies Week	week of October 19 to October 23	state day	MI
+Celia Day	second Tuesday in April	state day	MO
+Celiac Awareness Day	second Wednesday in May	state day	MO
+Celiac Disease Awareness Month	month of May	state day	MI
+Certified Nurse Anesthetists Week	week of January 18 to January 24	state day	MI
+Certified Public Accountant (CPA) Week	week of November 9 to November 13	state day	MI
+Cervical Cancer Awareness Month	month of January	state day	MI
+Chaldean American Month	month of April	state day	MI
+Chaplains Day	first Sunday in May	state day	IL
+Charles Follis Day	February 3	state day	OH
+Charlie Parker Day	March 12	state day	MO
+Charter Day	March 14	state day	PA
+Cherokee Strip Day	September 16	state day	OK
+Cherry Blossom Day	third Saturday in March	state day	OR
+Chesapeake Bay Awareness Week	second week of June	state day	MD
+Chester Greenwood Day	December 21	state day	ME
+Chiari Malformation Awareness Month	month of September	state day	MI
+Child Abuse Awareness Month	month of April	held: E03970 National Child Abuse Prevention Month	
+Child and Adult Care Food Program Week	week of March 15 to March 21	state day	MI
+Child Appreciation Month	month of May	state day	NJ
+Child Care Worker Appreciation Week in Ohio	week including April 19	state day	OH
+Child Nutrition Week	last week of January	state day	MA
+Child Safety Month	April	state day	TX
+Child Support Month	month of August	state day	MI
+Child Welfare Professionals Recognition Day	second Monday in May	state day	FL
+Childhood Apraxia of Speech Awareness Day	May 14	state day	OH
+Childhood Asthma Awareness Day	May 5	state day	OH
+Childhood Cancer Awareness Day	September 1	state day	GA
+Childhood Obesity Prevention Month	month of March	state day	NJ
+Children and Youth Day	first Sunday in October	state day	HI
+Children and Youth Month	October	state day	HI
+Children's Day	first Sunday in October	state day	GA
+Children's Day	last Friday in September	state day	ME
+Children's Day	first Sunday in June	state day	NY
+Children's Day/El Dia de los Ninos	April 30	state day	ID
+Children's Dental Health Month	month of February	state day	NJ
+Children's Environmental Health Day	second Thursday of October	state day	NH
+Children's Grief Awareness Day	third Thursday in November	state day	NJ
+Children's Memorial Day	May 25	state day	NJ
+Children's Product Safety Awareness Month	month of November	state day	NJ
+Cholangiocarcinoma Awareness Day	February 12	state day	OH
+Chris Sifford Day	August 6	state day	MO
+Christa Corrigan McAuliffe Day	May 24	state day	CT
+Christmas Eve and Day after Christmas	December 22-28 (floating; three consecutive days, adjusted if weekend)	state day	NC
+Christopher Columbus' birthday	October 12	state day	WI
+Chronic Obstructive Pulmonary Disease (COPD) Month	month of November	state day	IL
+Chronic Traumatic Encephalopathy Awareness Day	January 30	state day	OH
+Citizenship Day	third Sunday in May	state day	IL
+Citizenship Recognition Day	as proclaimed by the governor	left out: no rule for this date wording	
+Civic Health Month	month of August	state day	NJ
+Civic Learning Week	week of March 9 to March 13	state day	MI
+Civil Liberties and the Constitution Day	January 30	state day	HI
+Civil liberties day of remembrance	February 19	state day	WA
+Civil Rights Week	December 8 to December 15	state day	MA
+Civil War Veterans Recognition Month	month of May	state day	NJ
+Civilian Conservation Corps Day	March 31	state day	MA
+Clara Barton Week	week beginning December 25	state day	MA
+Clarence 'Coach C' Collins Day	July 30	state day	NJ
+Clarence Clemons Day	January 11	state day	NJ
+Clean Energy Week	week of September 14 to September 18	state day	MI
+Clean Out the Medicine Cabinet Month	April	state day	UT
+Clean Water Week	third week in October	state day	GA
+Cleaning Week	week of March 22 to March 28	state day	MI
+Cleft and Craniofacial Awareness and Prevention Month	month of July	state day	NJ
+Clinical Nurse Specialist Recognition Week	week of September 1 to September 7	state day	MI
+Clog Dancing Day	August 8	state day	SC
+Closing of state offices, Christmas Eve	December 24	held: E03856 Christmas Eve	ND
+Clubfoot Day	June 3	state day	CT
+Coal Miners Appreciation Week	third week of August	state day	KY
+Coal Miners Memorial Day	November 13	state day	IL
+Coal Truck Driver Appreciation Day	Monday of the fourth week of August	state day	KY
+Coast Guard Week	first week in August	state day	NJ
+Cold War Victory Day	May 1	state day	ME
+College Savings Month	month of September	state day	MI
+Colonel Freeman McGilvery Day	first Saturday of September	state day	ME
+Color the World Orange Day	November 2	state day	MI
+Colorado Day	first Monday of August	state day	CO
+Colorado Denim Day	varies by year (see note)	left out: no rule for this date wording	
+Colorado Youth Entrepreneurship Awareness Week	first week of June	state day	CO
+Columbus Day / Fraternal Day / American Indian Heritage Day	October 8-14 (floating Monday)	state day	AL
+Columbus Day and Farmers' Day	second Monday in October	state day	FL
+Columbus Day and Yorktown Victory Day	second Monday in October	state day	VA
+Combat Veterans' Day	third Saturday in April	state day	RI
+Commonwealth Cleanup week	fourth week of March	state day	KY
+Commonwealth Day of Prayer	first Thursday in May	state day	VA
+Community College Month	month of April	state day	MI
+Community Dispute Resolution Day	October 15	state day	MI
+Community Giving Week	3rd full week in November	left out: no rule for this date wording	
+Community Health Worker Appreciation Month	month of August	state day	MI
+Community Risk Reduction Week	week of January 20 to January 26	state day	MI
+Complex Regional Pain Syndrome Awareness Month	month of November	state day	OH
+Compost Awareness Week	week of May 3 to May 9	state day	MI
+Computer Science Education Week	week of December 8 to December 15	state day	MI
+Concussion Awareness Day	third Friday in September	state day	NJ
+Confederate Decoration Day	June 3	left out: confederacy (chat 34 rule; PTO-217)	
+Confederate Heroes Day	January 19	left out: confederacy (chat 34 rule; PTO-217)	
+Confederate History and Heritage Month	month of April	left out: confederacy (chat 34 rule; PTO-217)	
+Confederate Memorial Day	fourth Monday in April	left out: confederacy (chat 34 rule; PTO-217)	
+Confederate Memorial Day	April 26	left out: confederacy (chat 34 rule; PTO-217)	
+Confederate Memorial Day and Jefferson Davis Day	June 3	left out: confederacy (chat 34 rule; PTO-217)	
+Congenital Adrenal Hyperplasia Awareness Month	month of June	state day	NJ
+Congenital Cytomegalovirus Awareness Month	month of June	state day	OH
+Congenital Diaphragmatic Hernia Week	week including July 17	state day	OH
+Congenital Heart Defect Awareness Week	February 7 to February 14	state day	OH
+Congenital Heart Disease Awareness Week	week of February 7 to February 14	state day	MI
+Connecticut Aviation Pioneer Day	May 25	state day	CT
+Connecticut Liver Health Day	April 19	state day	CT
+Connecticut Maple Month	March	state day	CT
+Connecticut Microbiome Day	June 27	state day	CT
+Connecticut Native Plant Month	April	state day	CT
+Connecticut Older Horse Week	fourth week in May	state day	CT
+Connecticut Race Amity Day	second Sunday in June	state day	CT
+Connecticut Recipients of the Medal of Honor Day	July 12	state day	CT
+Conservation District Day	July 17	state day	MI
+Conservation Officer Appreciation Day	March 15	state day	MI
+Constitution Commemoration Day	September 17	held: E03858 Constitution Day	
+Constitution Day	January 31	state day	MO
+Constitution Week	week of September 17 to September 23	state day	MI
+Constitution Week	third week in September	state day	NV
+Constitutional Commemorative Day	September 17	held: E03858 Constitution Day	
+Consumer Protection Week	first week of March	state day	NJ
+Cooperative Education and Internship Month	month of February	state day	MI
+Coretta Scott King Day	April 27	state day	NY
+Correctional Officers Appreciation Week	week of May 3 to May 9	state day	MI
+Corrections Officer Day	July 30	state day	NJ
+Corsair Day	May 29	state day	CT
+Court Reporting and Captioning Week	week of February 7 to February 14	state day	MI
+COVID-19 Heroes and Memorial Day	March 4	state day	TX
+COVID-19 Heroes Day	March 9	state day	NJ
+Crash Responder Safety Week	week of November 2 to November 6	state day	MI
+Crater Lake National Park Day	May 22	state day	OR
+Cri du Chat Awareness Day	May 5	state day	MI
+Crime Prevention Month	month of October	state day	OH
+Crime Victim and Advocate Commemorative Day	April 3	state day	MD
+Crime Victims' Rights Week	last full week of April	state day	NJ
+Crisis Professionals Day	fourth Wednesday in May	state day	NJ
+Crispus Attucks Day	March 5	state day	NJ
+Crohn's and Colitis Awareness Day	May 23	held: E00512 World Crohn's and Colitis Day	
+Crohn's and Colitis Awareness Week	first week of December	state day	OH
+Csar Chvez Day (incorp: Farmworkers Day)	March 31	state day	CA
+CTX Awareness Day	September 17	state day	MI
+Culinary Careers Month	month of July	state day	MI
+Cure all Cancer Month	month of August	state day	NH
+Cystic Fibrosis Week	third full week of September	state day	MA
+D-Day Remembrance Day	June 6	state day	TN
+D.A.R.E. Day	second Thursday in April	state day	IL
+Dad Week	week of June 9 to June 15	state day	MI
+Dairy Week	last full week of June	state day	NJ
+Dandy-Walker Syndrome Awareness Day	May 11	state day	UT
+Dangers of Inflation Awareness Day	April 15	state day	MO
+Dark Sky Week	2nd full week in May and 2nd full week in September	left out: no rule for this date wording	
+Dark Sky Week	week of April 13 to April 20	state day	MI
+Data Privacy Week	week of January 26 to January 30	state day	MI
+Dauphine Day	April 21	state day	RI
+Day of Appreciation for American Indians	Wednesday immediately preceding Thanksgiving	state day	VA
+Day of fasting or thanksgiving	as proclaimed by the governor or president	left out: no rule for this date wording	
+Day of general thanksgiving, fasting and prayer, or other general religious observance	as appointed by the governor or president	left out: no rule for this date wording	
+Day of Prayer	first Thursday in May	held: E04557 National Day of Prayer	
+Day of Prayer in Illinois	first Thursday in May	state day	IL
+Day of Racial Healing	January 20	state day	MI
+Day of recognition for direct care staffs and long-term care professionals	second Wednesday of June	state day	VA
+Day of recognition for early childhood and day-care providers	Friday before Mother's Day	state day	VA
+Day of Remembrance for Incarceration of Japanese Americans	February 19	state day	UT
+Day of Remembrance of the Victims of Slavery and the Transatlantic Slave Trade	March 25	held: E04367 International Day of Remembrance of the Victims of Slavery and the Transatlantic Slave Trade	
+Day of the American Cowboy	fourth Saturday in July	state day	SD
+Day of the Girl	October 11	state day	NJ
+Day of the Horse	March 5	state day	IL
+Day of the Teacher	May 8-14 (floating Wednesday)	state day	CA
+Day to remember the September 11, 2001 attacks and honor law enforcement and firefighters	September 11	state day	WI
+Days of solemn fast	as appointed by the governor or General Assembly	left out: no rule for this date wording	
+Days of thanksgiving	as appointed by the governor or General Assembly	left out: no rule for this date wording	
+Days of thanksgiving, fasting, prayer or religious observance	as appointed by the governor	left out: no rule for this date wording	
+Deaf Awareness Month	month of September	state day	MO
+Deaf Culture Week	last full week in September	state day	ME
+Deaf History Month	month of April	state day	LA
+Dean Martin Day	June 7	state day	OH
+Death of Crispus Attucks	March 5	state day	CA
+December 25 (Friday observance)	December 25, when it falls on a Friday	state day	TN
+Defenders' Day	September 12	state day	MD
+Delaware Bay Day	second Saturday in June	state day	NJ
+Delaware Day	December 7	state day	DE
+Denim Day	April 28	state day	NJ
+Dental Assistants Recognition Week	week of March 1 to March 7	state day	MI
+DeSoto Day	last Friday of DeSoto Week	left out: no rule for this date wording	
+Destroyer Escort Day	June 20	state day	NH
+Destroyer Escort Day in Ohio	third Saturday in June	state day	OH
+Diabetes Awareness Day	November 14	held: E04435 World Diabetes Day	
+Diabetic Ketoacidosis (DKA) Day	April 26	state day	OH
+Diabetic Peripheral Neuropathy Awareness Week	third full week of May	state day	NJ
+Diffuse Intrinsic Pontine Glioma Awareness Day	September 9	state day	MO
+Diffuse Intrinsic Pontine Glioma Day	May 17	state day	CT
+Digital Connectivity and Lifeline Awareness Week	week of September 14 to September 19	state day	MI
+Direct Support Professionals Week	Second full week in September	state day	TX
+Disabilities History Day	October 18	state day	NY
+Disability Awareness Day	July 26	held: E00270 National Disability Independence Day	
+Disability Awareness Month: Employment, Enrichment, and Inclusion	month of October	state day	HI
+Disability Day	August 2	state day	KY
+Disability History Month	October	state day	MA
+Disabled American Veteran's Hospital Day	first Sunday in December	state day	MA
+Disabled American Veterans Day	July 31	state day	RI
+Discoverers' Day	second Monday in October	state day	HI
+Displaced Homemakers Awareness Month	month of May	state day	NJ
+Distracted Driving Awareness Month	month of April	state day	MI
+District of Columbia Emancipation Day	April 16	held: E04521 Emancipation Day	DC
+Diwali Month	October 15 to November 14	state day	NJ
+Doctors' Day	March 30	held: E01991 National Doctors' Day	
+Dogwood Day	third Saturday in April	state day	VA
+Dolores Huerta day	April 10	state day	WA
+Domestic Violence Awareness Day	third Saturday in October	state day	MO
+Domestic Violence Services Awareness Week	third full week of March	state day	NJ
+Dominican Pride Day	second Saturday in July	state day	NJ
+Dominican Republic Independence Day	February 27	state day	RI
+Dominican Restoration Day	August 16	state day	NJ
+Donate Life Month	month of April	held: E03976 National Donate Life Month	
+Doula Appreciation Week	March 22 to March 28	state day	NJ
+Downtown Day	September 26	state day	MI
+Dr. George Washington Carver Recognition Day	January 5	state day	RI
+Dr. Hector P. Garcia Day	Third Wednesday in September	state day	TX
+Dr. Ronald McNair Day	October 21	state day	SC
+Dr. Walter Soboleff Day	November 14	state day	AK
+Dravet Syndrome Awareness Day	October 16	state day	OH
+Dress in Blue for Colon Cancer Awareness Day	first Friday in March	held: E00274 National Dress in Blue Day	
+Drinking Water Week	week of May 3 to May 9	state day	MI
+Drive Ohio Byways Month	month of May	state day	OH
+Drowsy Driving Awareness Week	third full week in August	state day	UT
+Drowsy Driving Prevention Week	first week of September	state day	FL
+Drug-Free Pain Management Awareness Month	month of September	state day	MI
+Drunk Driving Awareness Month	month of December	state day	NJ
+Drunk Driving Victims Remembrance Day	July 3	state day	AK
+Dutch Harbor Remembrance Day	June 3	state day	AK
+Dwight D. Eisenhower Day	October 14	state day	KS
+Dysautonomia Awareness Month	month of October	state day	MI
+Dystonia Awareness Day	May 10	state day	CT
+Dystonia Awareness Month	month of September	state day	MI
+Earth Day	April 22	held: E03861 Earth Day	
+Earth Week	week in April	left out: no rule for this date wording	
+Eartha Kitt Day	January 17	state day	SC
+Easter Sunday	first Sunday after first full moon on or after spring equinox	held: E03862 Easter Sunday	UT
+Eastern European Month	month of April	state day	OH
+Eat Local, Buy Illinois Products Day	first Saturday of each month	left out: no rule for this date wording	
+Eating Disorders Awareness Month	month of February	state day	NJ
+Eating Disorders Awareness Week	fourth week in February	state day	CT
+Economic Education Month	month of October	state day	TN
+Eczema Awareness Month	month of October	state day	MO
+Ed Roberts Day	January 23	state day	CA
+Eddie Eagle Gun Safety Week	first week of October	state day	MA
+Eddie Gaedel Day	August 19	state day	MO
+Edmund S. Muskie Day	March 28	state day	ME
+Educational Opportunity Fund (EOF) Month	month of April	state day	NJ
+Edward Dickinson Baker Day	February 24	held: E00931 Edward Dickinson Baker Day	
+Ehlers-Danlos Syndrome and Hypermobility Spectrum Disorder Awareness Month	month of May	state day	MI
+Elder Abuse Awareness Day	June 15	held: E04439 World Elder Abuse Awareness Day	
+Election Day / Susan B. Anthony Day (even-numbered years)	November 2-8 (floating Tuesday)	left out: no rule for this date wording	
+Election Day half-holiday (February)	third Tuesday of February	state day	PA
+Election Day half-holiday (November)	first Tuesday after first Monday of November	state day	PA
+Election Worker Appreciation Day	August 12	state day	MO
+Electrical Safety Month	month of May	state day	MI
+Eliot and Muriel Battle Day	June 28	state day	MO
+Elizabeth Cady Stanton Day	November 12	state day	NY
+Elizabeth Peratrovich Day	February 16	held: E00078 Elizabeth Peratrovich Day	
+Elvis Aaron Presley Day	August 16	state day	MS
+Emancipation Celebration Season	August 1 to September 16	state day	MI
+Emancipation Day	June 19	state day	MO
+Emancipation Day	September 22	state day	OH
+Emancipation Day	August 8	state day	TN
+Emancipation Day	April 16	held: E04521 Emancipation Day	DC
+Emancipation Day in Texas	June 19	federal holiday, not an event	
+Emancipation Proclamation Week	first full week of January	state day	IL
+Emergency Management Awareness Month	month of August	state day	MI
+Emergency Management Week	week following the second Sunday in May	left out: no rule for this date wording	
+Emergency Medical Services Provider Recognition Day	first Saturday in May	state day	NH
+Emergency Personnel Appreciation Day	September 11	state day	MO
+Emergency Responders Memorial Day	second Sunday in May	state day	MA
+Emergency Services Day	September 11	state day	MO
+Emma "Grandma" Gatewood Day	April 27	state day	OH
+Emmett Kelly Day	last Saturday in April	state day	MO
+Employ the Older Worker Week	third week of March	state day	MA
+Employee Involvement and Employee Ownership Week	first week of October	state day	MA
+EMS Recognition Week	week of May 18 to May 24	state day	MI
+Encephalitis Day	February 22	state day	CT
+End Neighborhood Gun Violence Day	June 17	state day	MO
+End of World War II Day	August 14	state day	CT
+Endangered Species Day	second Saturday in September	state day	MA
+Endometriosis Awareness Month	month of March	state day	OH
+Engineer Awareness Week	third week in February	state day	MO
+Enrolled Agent Week	week of March 16 to March 20	state day	MI
+Entrepreneurs with Disabilities Day	October 17	state day	TX
+Entrepreneurship Week	week of February 14 to February 21	state day	MI
+Environmental Awareness Day	April 22	state day	WI
+Environmental Education Month	month of March	state day	KY
+Environmental Health Week	week of March 22 to March 28	state day	MI
+Epilepsy Awareness Day	March 26	state day	MO
+Equal Pay Day	first Tuesday in April	state day	ME
+Equal Pay Day	March 26	state day	MI
+Ernest Gruening Day	February 6	state day	AK
+Esophageal Cancer Awareness Month	month of April	state day	NJ
+Estelle Reel Day	January 7	state day	WY
+Esther Golar Day	April 16	state day	IL
+Ethel Hedgeman Lyle Day	February 10	state day	MO
+Eugene 'Gene' F. Kranz Day	August 17	state day	OH
+Eunice Kennedy Shriver Day	fourth Saturday in September	state day	MA
+Evacuation Day	March 17	held: E04523 Evacuation Day	MA
+Evans Syndrome Awareness Day	September 21	state day	NJ
+Everglades Day	April 7	state day	FL
+Ewing Young Day	February 9	state day	OR
+Exemplary Adult Care Provider Day	April 18	state day	OH
+Exercise Tiger Day	April 28	state day	MA
+Extracurricular Engagement Day	September 6	state day	MI
+Eye Donor Month in Ohio	month of March	state day	OH
+Fabry Disease Awareness Month	month of April	state day	MI
+Face Equity Week and Day	May 13 to May 19	state day	CT
+Facioscapulohumeral Muscular Dystrophy Awareness Day	June 20	state day	MI
+Facioscapulohumeral Muscular Dystrophy Day	June 20	state day	MA
+Fall Prevention Awareness Week	third full week in September	state day	NJ
+Fallen Firefighters Memorial Day	last Sunday in September	state day	MN
+Fallen Law Enforcement Officer Day	July 7	state day	TX
+Falls Prevention Awareness Week	week of September 21 to September 25	state day	MI
+Familial Adenomatous Polyposis Week	week of June 15 to June 19	state day	MI
+Family Court Awareness Month	month of November	state day	MI
+Family Day	May 1	state day	AK
+Family Day	second Sunday in September	state day	CT
+Family day	Sunday following Thanksgiving Day in November	state day	KS
+Family Day	Friday following the fourth Thursday in November	held: E04070 Family Day	NV
+Family Day	last Sunday in August	state day	TN
+Family Day and Family Preservation Month	May 1	state day	AK
+Family Engagement Month	month of November	state day	MI
+Family Preservation Month	month of May	state day	AK
+Family Respect Day	Friday before Mother's Day	state day	SC
+Family Reunion Day	Monday after first full weekend of August	left out: no rule for this date wording	
+Family Week	last week in August	state day	SC
+Fanconi Anemia Awareness Day	May 1	state day	OH
+Farm to School Month in Hawaii	month of October	state day	HI
+Farm-to-School Month	October	state day	MA
+Farmer Suicide Prevention Day	Wednesday of National Farm Safety Week	left out: no rule for this date wording	
+Farmer's Day	October 12	held: E00963 Farmers Day	
+Farmers Against Hunger Day	Wednesday of third week in September	state day	NJ
+Farmers and Ranchers Day	July 20	state day	MO
+Farmworkers Day	March 31	held: E02076 National Farm Workers Day	CA
+Father of Texas Day	November 3	state day	TX
+Febb Burn Day	August 18	state day	TN
+Federal Constitution Day	September 17	held: E03858 Constitution Day	
+Federal Reserve Bank holidays (banks and savings and loans)	days observed by the Federal Reserve Bank	left out: no rule for this date wording	
+Fentanyl Awareness and Education Day	August 21	state day	FL
+Fentanyl Poisoning Awareness Day	July 14	state day	NJ
+Fentanyl Poisoning Awareness Month	October	state day	TX
+Fetal Alcohol Spectrum Disorder Awareness Day	September 9	held: E00171 International Fetal Alcohol Spectrum Disorders Awareness Day	
+Fetal Alcohol Spectrum Disorder Awareness Month	month of September	state day	HI
+FFA Week	week beginning the Saturday before the last Saturday of February	left out: no rule for this date wording	
+Fibrodysplasia Ossificans Progressiva Awareness Day	November 26	state day	CT
+Fibrodysplasia Ossificans Progressive Awareness Day	April 23	state day	NJ
+Fibroid Awareness Month	month of July	state day	MI
+Fibroid Tumor Awareness Month	month of July	state day	SC
+Fibromuscular Dysplasia Awareness Month	month of May	state day	OH
+Fibromyalgia Awareness Month	month of May	state day	NJ
+Fibromyalgia Awareness Month	month of January	state day	OH
+Fifty-fourth Regiment Massachusetts Volunteer Infantry Civil War Day	July 18	state day	MA
+Filipino-American History Month	October	held: E03939 Filipino American History Month	
+Financial crisis bank holiday	as appointed by the governor during a financial crisis	left out: no rule for this date wording	
+Financial Literacy Week	week beginning first Sunday in April	state day	TN
+Fire Fighters Memorial Sunday	second Sunday in June	state day	MA
+Fire Prevention Day	on or about October 9	left out: no rule for this date wording	
+Fire, Rescue, and Emergency Services Workers Day	first Sunday in June	state day	MD
+Firefighter and Emergency Medical Services Personnel Week	first week in August	state day	CT
+Firefighter Appreciation Day	first Tuesday in February	state day	GA
+Firefighter Recognition Day	October 2	state day	NJ
+Firefighter's Recognition Day	first Saturday in October	state day	ME
+Firefighters Day	May 4	held: E01217 International Firefighters Day	
+Firefighters Memorial Day	last Saturday in September	state day	NH
+Firefighters memorial weekend	as proclaimed by the governor	left out: no rule for this date wording	
+Firefighters' and Police Officers' Appreciation Day	September 11	state day	RI
+Firefighters' Memorial Day	October 9	state day	TN
+First Aid Week	second week of May	state day	NJ
+First Lady's Day in Virginia	June 2	state day	VA
+First Responder Appreciation Day	September 27	state day	OR
+First Responder Day	September 27	state day	CT
+First Responder Day	Sunday preceding third Monday in April	state day	MA
+First Responder Mental Health Awareness Day	third Friday in May	state day	IL
+First Responders Appreciation Month	month of October	state day	NJ
+First Responders Day	October 28	held: E02098 National First Responders Day	
+First Responders' Appreciation Day	May 24	state day	OH
+Fix a Leak Week	week of March 16 to March 22	state day	MI
+Flag Day	second Sunday in June	state day	NY
+Flood Awareness Month	month of March	state day	LA
+Florida Alzheimer's Disease Day	February 6	state day	FL
+Florida Jewish History Month	month of January	state day	FL
+Florida Missing Children's Day	second Monday in September	state day	FL
+Food Allergy Awareness Month	month of May	state day	OH
+Food Allergy Awareness Week	week of May 10 to May 16	state day	MI
+Food and Agriculture Month	month of March	state day	MI
+Food Pantry Donation Month	month of November	state day	NJ
+Food Safety Education and Awareness Month	month of September	state day	MI
+Food Waste Prevention Day	third Thursday in September	state day	NJ
+Foster Care Month	month of May	held: E03981 National Foster Care Month	
+Foster Children's Day	December 12	state day	NJ
+Foster Family Appreciation Week	second week of February	state day	FL
+Foster Grandparent Volunteer Day	January 21	state day	MI
+Founders Day of Italian-American War Veterans of the United States	February 15	state day	RI
+Founding of the National Guard observance	December 13	state day	MA
+Founding of the United States Air Force observance	September 18	held: E04489 Air Force Day	
+Founding of the United States Army observance	June 14	state day	MA
+Founding of the United States Coast Guard observance	August 4	state day	MA
+Four Chaplains Sunday	first Sunday in February	state day	ND
+Fragile X Awareness Day	September 13	state day	CT
+Frances Willard Day	fourth Friday in October	state day	SC
+Frances Willard Day	September 28	state day	WI
+Frances Xavier Cabrini Day	first Monday in October	held: E04072 Frances Xavier Cabrini Day	CO
+Francis Willard Day	September 28	state day	WI
+Frankie Muse Freeman Day	November 24	state day	MO
+Fraternal Day	second Monday in October	state day	AL
+Fred Korematsu Day	January 30	state day	MI
+Fred Korematsu Day of Civil Liberties	January 30	state day	CA
+Frederick Law Olmsted Day	April 26	state day	CT
+Free Clinic Appreciation Month	month of December	state day	OH
+Free Enterprise Day	September 14	state day	CT
+Freedom Walk Day	Sunday before September 11	left out: no rule for this date wording	
+Freedom Week	last full week of September	state day	MT
+Freeman Bosley, Sr. Day	December 1	state day	MO
+French Canadian-American Day	June 24	state day	CT
+Friedrich Wilhelm von Steuben Memorial Day	September 17	state day	NY
+Friends Day	fourth Sunday in April	state day	CT
+Friendship Day	second Friday in May	state day	RI
+Frontotemporal Degeneration (FTD) Awareness Week	week beginning last Monday of September	state day	MO
+Frontotemporal Degeneration Awareness Week	September 20 to September 26	state day	CO
+G.I. Bill of Rights Day	November 4	state day	IL
+Gang Prevention Awareness Week	third full week of September	state day	UT
+Garden Week	first full week in June, beginning with first Sunday	left out: no rule for this date wording	
+Gaspee Days	second Saturday in June and the following Sunday	left out: no rule for this date wording	
+General Aviation Appreciation Month	month of May	state day	NJ
+General Casimir Pulaski Day	October 11	state day	RI
+General Douglas MacArthur Day	January 26	state day	AR
+General election day holiday	Tuesday after first Monday in November	state day	NC
+General Francis Marion Memorial Day	February 27	state day	SC
+General John Stark Day	second Monday in April	state day	NH
+General Pulaski's Day	October 11	state day	KY
+General Sylvanus Thayer Day	June 9	state day	MA
+Genocide Awareness and Prevention Month	month of April	state day	MN
+Genocide Awareness Month	month of April	state day	OH
+Genocide Remembrance Day	April 24	state day	CA
+Geographic Education Awareness Week	second week of November	state day	MA
+George Jones Day	September 12	state day	MO
+George Rogers Clark Day	February 25	state day	IN
+George Rogers Clark Day	November 19	state day	OH
+George W. Norris Day	January 5	state day	NE
+George Washington Day	third Monday in February	state day	VA
+George Washington's Birthday and Daisy Gatson Bates Day	third Monday in February	state day	AR
+George Washington's Birthday/President's Day	third Monday in February	state day	SC
+George Washington/Thomas Jefferson Birthday	February 15-21 (floating Monday)	state day	AL
+Georgia Day	February 12	held: E01023 Georgia Day	
+German Heritage Month	month of October	state day	OH
+German-American Day	October 6	held: E02169 National German-American Day	
+German-American Heritage Month	month of October	state day	MD
+Get Outside and Play For Children's Mental Health Day	May 26	state day	CT
+Ghost Army Recognition Day	June 6	state day	MO
+Gifted and Talented Students Month	month of March	state day	NJ
+Girl Scout Day	March 12	held: E02181 National Girl Scout Day	
+Girls and Women in Sports Day	first Thursday in February	state day	GA
+GM Day	September 16	state day	MI
+Go Gold for Kids with Cancer Awareness Week	third week in September	state day	NJ
+Gold Shield Day	June 1	state day	SC
+Gold Star Awareness Month	month of May	state day	MI
+Gold Star families recognition; landmark illumination on Memorial Day	Memorial Day	left out: no rule for this date wording	
+Gold Star Family Day	last Sunday in September	state day	HI
+Gold Star Family Day	day before Gold Star Mothers' Day	left out: no rule for this date wording	
+Gold Star Family Day	third Sunday in October	state day	RI
+Gold Star Mother's and Family's Day	last Sunday in September	held: E00105 Gold Star Mother's Day	
+Gold Star Mothers and Families Day	last Sunday in September	held: E00105 Gold Star Mother's Day	
+Gold Star Mothers Appreciation Month	month of September	state day	NJ
+Gold Star Spouses Day	April 5	held: E04530 Gold Star Spouses Day	
+Gold Star Wives Day	April 5	state day	MA
+Golden-September Childhood Cancer Awareness Month	month of September	held: E03971 National Childhood Cancer Awareness Month	
+Golf Week	last week in April	state day	SC
+Good Friday observance period	Good Friday, 11 a.m. to 3 p.m.	left out: no rule for this date wording	
+Government Records and Information Management Month	month of April	state day	MI
+Governor William King Day	March 16	state day	ME
+Governor-appointed holidays	as appointed by the governor	left out: no rule for this date wording	
+Governor-designated state holidays	as set by governor executive order	left out: no rule for this date wording	
+Graduate and Professional Student Appreciation Week	week of April 6 to April 10	state day	MI
+Grandparents' and Family Caregivers' Day	first Sunday after Labor Day	state day	FL
+Grandparents' Week	week beginning with second Sunday in September	state day	OK
+Great Alaska Good Friday Earthquake Remembrance Day	March 27	state day	AK
+Great Grandparents Day	first Sunday after Labor Day	state day	IL
+Greek-American Day	March 25	state day	CT
+Green Up Day	last Saturday in April	state day	CT
+Green Up Day	first Saturday in May	state day	VT
+Guadalupe Hidalgo treaty day	February 2	state day	NM
+Guardians' Day	fourth Sunday in April	state day	MA
+Gun Violence Awareness Day	June 2	state day	NJ
+Gun Violence Awareness Month	month of June	state day	MI
+Half-holiday	Saturday, noon to midnight, if not a holiday	left out: no rule for this date wording	
+Half-staff flag observance (September 11)	September 11	state day	MO
+Hannah G. Solomon Day	January 14	state day	NJ
+Hanukkah	date traditionally observed, as determined by the Governor's Office of Community Initiatives	left out: no rule for this date wording	
+Harrison Dillard Day	July 8	state day	OH
+Harvey Milk Day	May 22	held: E00112 Harvey Milk Day	CA
+Hawaiian History Month	month of September	state day	HI
+Haym Salomon Day	January 6	state day	NY
+Hazel Erby Day	September 22	state day	MO
+Head Injury Awareness Month	month of October	state day	MA
+Health Care Career Awareness Month	October	state day	VT
+Health Center Week	week of August 2 to August 8	state day	MI
+Health Equity Week	first full week of April	state day	CT
+Health IT Week	week of September 14 to September 18	state day	MI
+Healthcare Security and Safety Week	week of October 11 to October 17	state day	MI
+Healthy Pet Month	month of April	state day	IL
+Heart Month	month of February	state day	MI
+Heat Stroke Awareness and Prevention Day	May 1	state day	MI
+Hepatitis Awareness Month	month of May	state day	MI
+Hepatitis C Awareness Month	month of March	state day	NJ
+Herbert Hoover Day	Sunday nearest August 10	held: E01093 Herbert Hoover Day	
+Herbert Hoover Day	Sunday on or nearest August 10	held: E01093 Herbert Hoover Day	
+Here's to the Farmer Day	September 20	state day	MI
+Hereditary Cancer Awareness Week	week of September 23 to October 3	state day	MI
+Heritage and Freedom Flag of the Former Republic of Vietnam Day	April 29	state day	OH
+Hernando de Soto Day	May 8	state day	MS
+Hernando de Soto Week	first week in May	state day	MS
+Hidden Heroes Day	February 20	state day	MI
+Hirschsprung's Disease Awareness Month	month of September	state day	OH
+Hispanic culture day	second Tuesday of February of each odd-numbered year	left out: no rule for this date wording	
+Hispanic Journalist Pride Day	September 20	state day	NJ
+Historical Cemetery Restoration/Awareness Day	second Saturday in April	state day	RI
+Historically Black College and University Week	third week of September	state day	MO
+Historically Black Colleges and Universities Day	third Tuesday in February	state day	SC
+Historically Black Colleges and Universities Day	November 8	state day	TN
+Hmong Special Guerrilla Unit (SGU) Veterans Remembrance Day	May 14	state day	MI
+Hmong Special Guerrilla Units Remembrance Day	May 14	state day	MN
+Hmong-American Veterans Day	May 15	state day	AK
+Holi	last full moon day of Hindu lunisolar month of Phalguna	held: E04143 Holi	
+Holiday in Dixie	second Friday of Holiday in Dixie	left out: no rule for this date wording	
+Holiday in lieu of Presidents' Day	November 23-29 (floating Friday)	left out: no rule for this date wording	
+Holocaust Awareness Week	varies by year (see note)	left out: no rule for this date wording	
+Holocaust Remembrance Day	27th day of Nissan (Hebrew calendar)	left out: no rule for this date wording	
+Holodomor Remembrance Day	fourth Saturday in November	state day	OR
+Home Composting Recognition Week	second week in October	state day	MA
+Home Education Week	first week in February	state day	GA
+Home Visiting Month	month of April	state day	MI
+Homeless Awareness Week	final week of February	state day	MA
+Homeless Unity Day	February 20	state day	MA
+Homelessness Awareness Month	November	state day	HI
+Honor Guard Appreciation Day	August 19	state day	MO
+Honor Our Heroes and Remembrance Day	September 11	state day	CT
+Honor Your Hometown Weekend	last weekend in October	state day	NJ
+Honorary Artists of Oregon Day	April 14	state day	OR
+Horace Mann Day	May 4	state day	MA
+Horticultural Therapy Week	third full week of March	state day	NJ
+Hot Car Death Prevention Month	month of April	state day	FL
+Huey P. Long Day	August 30	state day	LA
+Human Potential Week	second week of May	state day	NJ
+Human Rights Day	December 10	held: E00124 Human Rights Day	
+Human Trafficking Awareness Month	January	held: E04019 Slavery and Human Trafficking Prevention Month	
+Human Trafficking Awareness Week	week containing second Tuesday in April	left out: no rule for this date wording	
+Hungarian Freedom Fighters Day	October 23	state day	CT
+Hunger Action Month	month of September	state day	NJ
+Hunting and Fishing Day	September 26	state day	MI
+Hunting heritage week	seven-day period starting on the third Monday in September	left out: no rule for this date wording	
+Huntington's Disease Awareness Month	month of May	state day	MI
+Hydrogen and Fuel Cell Day	October 8	state day	NJ
+Hypertrophic Cardiomyopathy Awareness Day	February 25	state day	MI
+Hypertrophic Cardiomyopathy Awareness Week	last week of May	state day	NJ
+Hypoparathyroidism Awareness Day	June 1	state day	OH
+Hypoplastic Left Heart Syndrome Awareness Day	April 18	state day	MO
+I Am An American Day	third Sunday in October	state day	FL
+IBS Awareness Week	week of April 19 to April 23	state day	MI
+Ice Bucket Challenge Week	first week in August	state day	MA
+Ida B. Wells Day	July 16	state day	TN
+Idaho Day	March 4	state day	ID
+Iftar	date traditionally observed, as determined by the Governor's Office of Community Initiatives	left out: no rule for this date wording	
+IgA Nephropathy Awareness Day	May 28	state day	LA
+Igniting Your Spark Day	October 11	state day	MI
+Illinois Constitution Day	August 26	state day	IL
+Illinois Prairie Week	third full week of September	state day	IL
+Illinois State Trooper Day	April 1	state day	IL
+Illinois Statehood Day	December 3	state day	IL
+Immigrant Heritage Month	month of June	state day	MI
+Immunization Awareness Month	month of August	state day	NJ
+Impaired Driving Prevention Month	month of December	held: E03986 National Impaired Driving Prevention Month	
+In-Demand Jobs Week	first full week beginning on the first Monday in May	left out: no rule for this date wording	
+Independence Sunday	Sunday preceding July 4	left out: no rule for this date wording	
+Independent Living Center Day	first Sunday in October	state day	MA
+Independent Media Week	third week in April	state day	OR
+India Day	August 15	state day	MN
+Indian Day	last Friday in September	state day	CT
+Indian Day	first Saturday after the full moon in September	left out: no rule for this date wording	
+Indian nations and tribes legislative day	Tuesday of the second week of each regular legislative session	left out: no rule for this date wording	
+Indian solidarity week	last full week in September	state day	NC
+Indiana Day	December 11	state day	IN
+Indigenous Milk Medicine Week	week of August 8 to August 14	state day	MI
+Indigenous People Day	Monday immediately preceding Thanksgiving	state day	UT
+Indigenous Peoples Day	last Monday in September	state day	IL
+Indigenous Peoples Day	Friday before second Monday in October	state day	ND
+Indigenous Peoples Day	August 9	held: E04387 International Day of the World's Indigenous People	
+Infant and Maternal Mortality Awareness Month	month of September	state day	MO
+Infertility Awareness Week	week of April 19 to April 25	state day	MI
+Infertility Awareness Week	last full week in April	state day	MO
+Influenza Awareness Day	October 1	state day	TX
+Intellectual and Developmental Disabilities Awareness and Advocacy Day	May 23	state day	CT
+Internal Audit Awareness Month	month of May	state day	MI
+International Ataxia Awareness Day	September 25	held: E00136 International Ataxia Awareness Day	
+International Day of Persons with Disabilities	December 3	held: E04360 International Day of Persons with Disabilities	
+International Education Week	third week of November	state day	MA
+International Trade Awareness Week	Week of May 22 (rule not stated)	left out: no rule for this date wording	
+International Underground Railroad Month	month of September	state day	OH
+International Widows' Day	June 23	held: E04406 International Widows' Day	
+International Yoga Day	June 21	held: E04408 International Yoga Day	
+Internet Safety Day	fourth Sunday in September	state day	OH
+Invite Your Maine Legislator to School Month	January	state day	ME
+Iowa State Flag Day	March 29	state day	IA
+Irish-American History and Heritage Week	week including March 17	state day	NJ
+Irish-American Month	March	held: E03947 Irish-American Heritage Month	
+Iron Curtain Speech Day	March 5	state day	MO
+Italian American War Veterans Day	March 27	state day	MA
+Italian Independence Day	June 2	state day	NY
+Italian-American Month	October	held: E03948 Italian-American Heritage and Culture Month	
+Italian-American Veterans Daisy Day	first Saturday in June	state day	RI
+Iwo Jima Day	February 23	state day	CT
+Jack Kerouac Day	March 12	state day	MA
+Jackie Robinson Day	April 15	held: E01320 Jackie Robinson Day	
+Jamaican Independence Day	first Monday in August	state day	MA
+James A. Garfield Day	November 19	state day	OH
+James Weldon Johnson Day	June 17	state day	ME
+Jane Addams Day	December 10	held: E01322 Jane Addams Day	
+January 1 (Friday observance)	January 1, when it falls on a Friday	state day	TN
+Jay Hammond Day	July 21	state day	AK
+Jaycee Week and Day	third week of January	state day	MA
+Jefferson Davis' birthday	first Monday in June	left out: confederacy (chat 34 rule; PTO-217)	
+Jefferson Davis' Birthday	June 3	left out: confederacy (chat 34 rule; PTO-217)	
+Jersey Fresh Farm to School Week	last week in September	state day	NJ
+Jesse Owens Day	September 12	state day	OH
+Jewish Heritage Month	month of April	state day	NJ
+Joe Foss Day	April 17	state day	SD
+John Barry Day	September 13	state day	NY
+John Carver Day	fourth Sunday in June	state day	MA
+John Clarke Day	first Monday in October	state day	RI
+John Donaldson Day	February 20	state day	MO
+John F. Kennedy Day	last Sunday in November	state day	MA
+John Glenn Friendship 7 Day	February 20	state day	OH
+John Hanson's Birthday	April 13	state day	MD
+John Jordan "Buck" O'Neil Day	November 30	state day	MO
+John Muir Day	April 21	state day	CA
+John Sevier Day	June 23	state day	TN
+Joshua James Day	third Sunday in May	state day	MA
+Jury Appreciation Day	September 5	state day	CO
+Jury Appreciation Week	First seven days of May	state day	TX
+K.C. Wolf Day	November 23	state day	MO
+Kalaupapa Month	month of January	state day	HI
+Kalevala Day	February 28	state day	MA
+Kalo Appreciation Month	October	state day	HI
+Kamehameha Day	June 11	held: E04538 Kamehameha Day	HI
+Kappa Alpha Psi Day	January 5	state day	MO
+Katie John Day	May 31	state day	AK
+Keep Massachusetts Beautiful Month	month of May	state day	MA
+Kentucky Harvest Day	November 15	state day	KY
+Kentucky History Month	month of June	state day	KY
+Kentucky National Guard Day	June 24	state day	KY
+Kentucky Retired Veterans Day	July 1	state day	KY
+Kidney Disease Awareness Week	first week in September	state day	CT
+Kidney Month	month of March	state day	MI
+Kids Entrepreneurship Awareness Week	second full week of June	state day	NJ
+Kindness Awareness Month in New Jersey	month of May	state day	NJ
+Kindness Week	second week in February	state day	CT
+King Kamehameha I Day (Kamehameha Day)	June 11	held: E04538 Kamehameha Day	HI
+Kinship Care Month	month of September	state day	MI
+Knock Out Opioid Abuse Day	October 6	state day	NJ
+Korean Armistice Day	July 27	state day	CT
+Korean War Veteran Recognition Day	July 27	state day	WV
+Korean War Veterans Honor Day	June 25	state day	OR
+Korean War Veterans Memorial Day	July 27	state day	RI
+Kosovo Independence Day	February 17	state day	MI
+Krabbe Disease Awareness Week	second week of September	state day	OH
+Kristallnacht Memorial Night	November 9 to November 10	state day	NJ
+Kupuna Recognition Day	fourth Saturday in July	state day	HI
+La Hoihoi Ea	July 31	state day	HI
+La Kuokoa; Hawaiian Independence Day	November 28	state day	HI
+Labor Week	first week of September	state day	MA
+Lafayette Day	May 20	state day	NH
+Lakes Appreciation Month	month of July	state day	MI
+Landowner Recognition Day	3rd Saturday of September	left out: no rule for this date wording	
+Landscape Architecture Week	second full week of April	state day	VA
+Language Access Month	August	state day	HI
+Lao Heritage Month	month of April	state day	MI
+Larry Doby Day	July 5	state day	NJ
+Larry Itliong Day	October 25	state day	CA
+Laulau Day	first Friday in May	state day	HI
+Law Enforcement Appreciation Day	May 1	state day	FL
+Law Enforcement Appreciation Day	first Friday in May	state day	MO
+Law Enforcement Appreciation Month	month of May	state day	FL
+Law Enforcement Memorial Day	May 15	state day	FL
+Law Enforcement Memorial Month	month of May	state day	MA
+Law Enforcement Memorial Week	week of May 15	state day	NH
+Law Enforcement Officer Appreciation Day	second Monday in February	state day	GA
+Law Week	week starting with the Sunday preceding May 1	left out: no rule for this date wording	
+Lead Poisoning Prevention Week	week beginning third Sunday in July	state day	MA
+Lead Poisoning Prevention Week	week of October 25 to October 31	state day	MI
+Lei Day	May 1	held: E04541 Lei Day	
+Leif Ericson Day	October 9	held: E04542 Leif Erikson Day	
+Leif Erikson Day	within first nine days of October	left out: no rule for this date wording	
+Leon Jordan Day	July 15	state day	MO
+Leopoldville Disaster Remembrance Day	December 24	state day	MA
+LGBTQIA+ Veterans Day	September 20	state day	MI
+Liberty Day	March 16	state day	NJ
+Liberty Tree Day	August 14	state day	MA
+Library Appreciation Month	month of October	state day	MI
+Licensed Practical Nurse Week	second-to-last full week of April	left out: no rule for this date wording	
+Lidice Memorial Day	June 10	state day	NJ
+Lights on Afterschool Day	October 22	state day	MI
+Limb Girdle Muscular Dystrophy Awareness Day	September 30	state day	MI
+Lincoln's and Washington's Birthdays	third Monday in February	state day	MT
+Lincoln's Birthday (on day after Thanksgiving)	November 23-29 (floating Friday)	left out: no rule for this date wording	
+Lincoln's Day	day after Thanksgiving Day	held: E04543 Lincoln's Birthday	WV
+Lincoln/Washington Presidents' Day	third Monday in February	state day	AZ
+Lineman Appreciation Day	second Monday in April	state day	NC
+Linemen Appreciation Month	month of October	state day	NJ
+Links, Incorporated Day	November 9	state day	MO
+Lissencephaly Awareness Day	September 8	state day	MI
+Literacy Awareness Month	month of September	state day	MA
+Literacy Awareness Week	first full week of July	state day	NJ
+Lithopolis Honeyfest Day	first Saturday following the first Monday in September	state day	OH
+Lithuanian Day	as proclaimed by the governor	left out: no rule for this date wording	
+Little Big Horn Recognition Day	June 25	state day	SD
+Little League Baseball Challenger Week	first full week of May preceding Mother's Day	left out: no rule for this date wording	
+Lloyd Gaines Day	March 19	state day	MO
+Lobster Roll Day	third Saturday of September	state day	CT
+Lobular Breast Cancer Awareness Day	October 15	state day	MI
+Local Government Visibility Month	month of June	state day	MI
+Local Journalism Appreciation Day	first Wednesday in May	state day	CT
+Long Island Sound Day	Friday before Memorial Day	state day	CT
+Long-Term Care Week	second full week of May	state day	NJ
+Louisiana Day	April 30	state day	LA
+Loyal Heart Award Day	first Sunday in May	state day	NJ
+Lucile Bluford Day	July 1	state day	MO
+Lucy Stone Day	March 8	state day	MA
+Lunar New Year Day	first Friday in February	state day	CO
+Lunar New Year in New Jersey	second new moon after the winter solstice	left out: no rule for this date wording	
+Lung Cancer Awareness Day	May 24	state day	TX
+Luther Burbank birthday / Arbor Day	March 7	state day	CA
+Luther Burbank Day	March 7	state day	MA
+Lymphedema Awareness Day	March 6	state day	NJ
+Lymphedema Awareness Week	third week of June	state day	TN
+Lynch Syndrome Awareness Day	March 22	state day	MI
+Lyndon Baines Johnson Day	August 27	held: E01403 Lyndon Baines Johnson Day	TX
+Machado-Joseph Disease Awareness Day	July 2	state day	MA
+Macular Degeneration Awareness Month	month of March	state day	OH
+Maine Alewife Day	Saturday before Memorial Day	state day	ME
+Maine Aviation and Aerospace Education Week	3rd week in April	left out: no rule for this date wording	
+Maine Business Women's Week	3rd full week in October	left out: no rule for this date wording	
+Maine Childhood Cancer Awareness Month	March	state day	ME
+Maine Clean Water Week	first full week in June	state day	ME
+Maine Commercial Fishing Remembrance Day	July 21	state day	ME
+Maine Community Litter Cleanup Day	first Saturday in May	state day	ME
+Maine Cultural Heritage Week	week containing March 15	state day	ME
+Maine Irish Heritage Day	March 17	state day	ME
+Maine Korean War Veteran Recognition Day	July 27	state day	ME
+Maine Lighthouse Week	3rd full week in June	left out: no rule for this date wording	
+Maine Merchant Marine Day	May 22	state day	ME
+Maine Needham Day	last Saturday in September	state day	ME
+Maine Seniors Day	2nd Saturday in September	left out: no rule for this date wording	
+Maine Small Business Week	3rd week in May	left out: no rule for this date wording	
+Maine Week of Heroes	week (Sunday to Saturday) containing September 11	state day	ME
+Maine Youth Field and Stream Day	2nd Saturday in September	left out: no rule for this date wording	
+Major Taylor Day	September 15	state day	MI
+Major-General Henry Knox Day	July 25	state day	ME
+Makahiki Commemoration Day	November 20	state day	HI
+Male Breast Cancer Awareness Week	week beginning third Monday in October	state day	NJ
+Manufacturing Month	month of October	state day	OH
+Manufacturing Week	week of October 2 to October 9	state day	MI
+Manufacturing Week	first week in October	state day	NJ
+March for the Arts in Education	month of March	state day	DE
+Marcus Whitman day	September 4	state day	WA
+Mardi Gras Day or other local day	as ordered by local governing body	left out: no rule for this date wording	
+Margaret Chase Smith Day	December 14	state day	ME
+Maritime Day	May 22	held: E02501 National Maritime Day	
+Mark Twain Day	November 30	state day	MO
+Marmot Day	February 2	held: E01416 Marmot Day	
+Marshall University 75 Memorial Day	November 14	state day	WV
+Maryland Centenarians Day	second Thursday in May	state day	MD
+Maryland Charter Day	June 20	state day	MD
+Maryland Day	March 25	held: E01420 Maryland Day	MD
+Maryland Emancipation Day	November 1	state day	MD
+Massachusetts Art Week	last week of May	state day	MA
+Massachusetts Biomedical Research Day	October 21	state day	MA
+Massachusetts Emancipation Day; Quock Walker Day	July 8	state day	MA
+Massachusetts Hospice Week	second week of November	state day	MA
+Massachusetts Maple Month	month of March	state day	MA
+Massachusetts National Guard Week	week before Armed Forces Day	left out: no rule for this date wording	
+Massachusetts Nonprofit Awareness Day	second Monday in June	state day	MA
+Massachusetts Race Amity Day	second Sunday in June	state day	MA
+Massachusetts Service and Volunteerism Day	second Thursday in April	state day	MA
+Massachusetts Whale Awareness Day	first Thursday in May	state day	MA
+Master Sergeant Jonathan J. Dunbar Day	March 30	state day	TX
+Maternal Health Awareness Day	January 23	state day	NJ
+Maternal Mental Health Day	May 5	state day	CT
+Maternal Mental Health Month	May	state day	CT
+Maternal Mortality Awareness Month	month of May	state day	OH
+Mayflower Compact Day	November 21	state day	SC
+Medal of Honor Recognition Day	March 25	held: E00318 National Medal of Honor Day	
+Medicaid Awareness Month	month of April	state day	MI
+Medical Biller's Day	March 26	state day	MI
+Medical Laboratory Professionals Week	week of April 19 to April 25	state day	MI
+Medical Radiation Safety Awareness Day	March 27	state day	MO
+Melanoma and Skin Cancer Awareness Month	month of May	state day	MI
+Memorial or Decoration Day	last Monday of May	state day	MI
+Men's Health Awareness Month	month of June	state day	NJ
+Men's Health Month	month of June	state day	MI
+Meningitis Awareness Day	March 9	state day	OH
+Menstrual Toxic Shock Syndrome Awareness Day	March 30	state day	NJ
+Mental Health Condition and Substance Use Disorder Parity Awareness Month	October	state day	TX
+Mental Health Day for Children, Youth, and Their Families	May 9	state day	MI
+Mexican American Heritage Day	February 2	state day	MI
+Michael Collins Day	October 16	state day	MO
+Michigan Auto Heritage Day	October 1	state day	MI
+Michigan Beer Month	month of July	state day	MI
+Michigan Blood Donation Day	September 4	state day	MI
+Michigan Christmas Tree Month	month of December	state day	MI
+Michigan Craft Beverage Month	month of November	state day	MI
+Michigan Craft Distillery Month	month of September	state day	MI
+Michigan Event Industry Day	April 28	state day	MI
+Michigan Golf Month	month of June	state day	MI
+Michigan HR Day	April 22	state day	MI
+Michigan Moves Month	month of May	state day	MI
+Michigan Pollinator Week	week of June 22 to June 28	state day	MI
+Michigan Social Media Day	June 30	held: E03466 Social Media Day	
+Michigan Wine Month	month of May	state day	MI
+Middle Level Education Month	month of March	state day	SC
+Migraine and Headache Awareness Month	month of June	state day	MI
+Mildred Fish Harnack Day	September 16	state day	WI
+Military Child Appreciation Week	last full week of April	state day	NJ
+Military Family Day	November 1	state day	AK
+Military Family Month	month of November	held: E03958 Military Family Month	
+Military Nurses Day	first Monday in June	state day	RI
+Military Service Members and Veterans Suicide Awareness and Remembrance Day	September 22	state day	MA
+Military Spouse Appreciation Day	May 8	state day	TX
+Military Spouse Appreciation Day	Friday before Mother's Day	held: E01442 Military Spouse Appreciation Day	
+Military Spouses and Families Day	Sunday immediately preceding Memorial Day	state day	MN
+Military Spouses' Day	November 12	state day	CT
+Minority and Multicultural Health Month	month of September	state day	NJ
+Minority Cancer Awareness Month	April	state day	TX
+Minority Health Month	month of April	state day	MO
+Minority Mental Health Awareness Month	month of July	state day	MO
+Minority Organ Donor Awareness Month	month of August	state day	MO
+Minoru Yasui Day	March 28	state day	OR
+Missing and Murdered Indigenous Persons Awareness Day	May 5	state day	MI
+Missing Children's Day	May 25	held: E00321 National Missing Children’s Day	
+Missing Persons Day	August 23	state day	CT
+Missing Persons Day	May 25	state day	ME
+Missing Persons' Month	May 25 to June 25	state day	NJ
+Missouri Bicycle Day	third Friday of May	state day	MO
+Missouri Bicycle Month	month of May	state day	MO
+Missouri Black Bear Awareness Day	April 22	state day	MO
+Missouri Day	third Wednesday in October	state day	MO
+Missouri Donate Life Day	April 16	state day	MO
+Missouri Fox Trotter Week	first full week in September	state day	MO
+Missouri Lifelong Learning Month	month of February	state day	MO
+Missouri Lineworker Appreciation Day	second Monday in April	state day	MO
+Missouri River Runner Day	May 10	state day	MO
+Missouri Safe Boating Week	first full week in May	state day	MO
+Missouri School Read-In Day	second Friday in March	state day	MO
+Missouri Sliced Bread Day	July 7	state day	MO
+Mitochondrial Disease Awareness Month	month of September	state day	OH
+Mobile Integrated Healthcare (MIH) Week	week of October 4 to October 10	state day	MI
+Mohandas Karamchand Gandhi Day	October 2	state day	HI
+Monarch Butterfly Week	First seven days of October	state day	TX
+Monarch Month	month of May	state day	IL
+Month for Children	May	state day	VA
+Mormon War Remembrance Day	July 2	state day	MO
+Moses Fleetwood Walker Day	October 7	state day	OH
+Mother Joseph day	April 16	state day	WA
+Mother Mary Ann Bickerdyke Day	second Wednesday in May	state day	IL
+Motherhood and Apple Pie Day	January 26	state day	VA
+Motorcycle and Motor Scooter Awareness Month	month of May	state day	AK
+Motorcycle Safety and Awareness Time	last week of March to last week of April	left out: no rule for this date wording	
+Motorcycle Safety Awareness Week	fourth week of April	state day	RI
+Move Over Awareness Week	week of April 14	state day	FL
+Moyamoya Awareness Day	May 6	state day	CT
+Multiple Sclerosis Awareness Month	month of March	state day	OH
+Multiple Sclerosis Awareness Week	first full week in March	state day	MO
+Multiple Sclerosis Awareness Week	third week in March	state day	NV
+Multiple Sclerosis Education and Awareness Month	month of March	state day	NJ
+Muslim Heritage Month	month of January	state day	NJ
+My Nationality American Day	December 7	state day	LA
+Myasthenia Gravis Awareness Month	month of June	state day	MO
+Myelin Oligodendrocyte Glycoprotein Antibody-Associated Disease Awareness Month	month of April	state day	MI
+Myositis Awareness Day	September 21	state day	MA
+Myositis Awareness Month	month of May	state day	MI
+Narragansett Indian Day	last Saturday before the second Sunday in August	state day	RI
+Nathan Bedford Forrest Day	July 13	left out: confederacy (chat 34 rule; PTO-217)	
+Nathan Hale Day	September 22	state day	CT
+National 4-H Week	first full week of October	state day	KY
+National Agriculture (Ag) Day	March 22	state day	KY
+National Agriculture Month	month of March	state day	KY
+National Apprenticeship Week	second week in November	state day	NJ
+National Beef Month	month of May	state day	KY
+National Cancer Registrars Week	week of April 6 to April 10	state day	MI
+National Cancer Research Month	month of May	state day	MI
+National Cancer Survivors Day	June 7	state day	MI
+National Children's Day	second Sunday in October	state day	CT
+National Community Action Month	month of May	state day	LA
+National Crime Victims' Rights Week	April 6 to April 12	state day	CO
+National Dairy Month	month of June	held: E03973 National Dairy Month	
+National Family Week	third week of May	state day	MA
+National Farmers Market Week	first full week of August	state day	OH
+National Future Farmers of America (FFA) Week	week of February 22	state day	KY
+National Girls and Women in Sports Day	first week in February	state day	MO
+National Good Neighbor Day	September 28	held: E02570 National Neighbor Day	
+National Hotel Employee Day	September 1	state day	MI
+National Hunting and Fishing Day	fourth Saturday in September	held: E02308 National Hunting and Fishing Day	
+National Injury Prevention Day	November 18	state day	MI
+National Korean war veterans armistice day	July 27	held: E04560 National Korean War Veterans Armistice Day	
+National Maternal Mental Health Awareness Week	first week of May	state day	CO
+National Memorial Day / Jefferson Davis Birthday	May 25-31 (floating Monday)	left out: confederacy (chat 34 rule; PTO-217)	
+National Memorial Day and Jefferson Davis' birthday	last Monday of May	left out: confederacy (chat 34 rule; PTO-217)	
+National Navajo Code Talkers Day	August 14	held: E00393 Navajo Code Talkers Day	
+National Police Memorial Day and National Police Week	May 15	state day	RI
+National Pork Month	month of October	state day	KY
+National Poultry Month	month of September	state day	KY
+National Public Safety Telecommunicators' Week	second full week of April	state day	IL
+National Rural Health Day	November 19	state day	MI
+National Salute to Veteran Patients Week	week of February 8 to February 14	state day	MI
+National Soybean Month	month of April	state day	KY
+National Surgical Technologists Week	week of September 20 to September 26	state day	MI
+National Swearing-in Commitment Day	second Wednesday of February	state day	GA
+National Wear Red Day	varies by year (see note)	held: E00382 National Wear Red Day	
+National Women's History Week	week containing March 8	state day	RI
+Native American Boarding School Day of Remembrance	September 30	state day	MI
+Native American Day	June 2	state day	AZ
+Native American Day	first Saturday of September that is after Labor Day	left out: no rule for this date wording	
+Native American Day	third Friday in September	state day	MA
+Native American Day	second Friday in May	state day	WY
+Native American Day	September 22-28 (floating Monday)	left out: the tool holds this day for the state under another date	CA
+Native American Heritage and Culture Day	March 20	state day	ME
+Native American Indian Day	fourth Saturday in September	state day	OH
+Native American Indian Heritage Week	week beginning the Sunday before Thanksgiving	left out: no rule for this date wording	
+Native American Indian Month	month of November	state day	KY
+Native American Month	November	held: E04007 Native American Heritage Month	
+Native American Veterans Day	June 21	state day	ME
+Native Americans Day	second Monday in October	held: E00391 Native Americans' Day	SD
+Native Plant Appreciation Month	month of June	state day	NJ
+Native Plant Month	month of April	state day	MI
+Navajo Code Talker Day	August 14	held: E00393 Navajo Code Talkers Day	
+Necrotizing Enterocolitis Awareness Day	May 18	state day	LA
+Necrotizing Enterocolitis Awareness Day	May 17	state day	NJ
+Negro Baseball League Day	second Saturday in May	state day	MD
+Negro Election Day	third Saturday in July	state day	MA
+Neighbor Day	Sunday before Memorial Day weekend	held: E02570 National Neighbor Day	
+Nellie Tayloe Ross's birthday	November 29	state day	WY
+Neonatal Abstinence Syndrome Awareness Month	June	state day	TX
+Neonatal Abstinence Syndrome Awareness Week	first week of July	state day	OH
+Neonatal Alloimmune Thrombocytopenia Awareness Day	June 7	state day	NJ
+Neuroendocrine Tumor Cancer Awareness Day	November 10	state day	NJ
+Neurofibromatosis Day	February 14	state day	CT
+Neurological Disorders Awareness Day	October 9	state day	CT
+Neuromyelitis Optica Awareness Month	month of March	state day	MI
+Nevada All-Indian Stampede Days	third week in July	state day	NV
+Nevada Day	last Friday in October	held: E04568 Nevada Day	NV
+Nevada Mineral Industry Week	first week in June	state day	NV
+Nevada Shaken Baby Syndrome Awareness Week	third week in April	state day	NV
+Nevada Tribes Legislative Day	second Tuesday in February	state day	NV
+New Hampshire D-Day Remembrance Day	June 6	state day	NH
+New Hampshire Genocide Awareness Month	month of April	state day	NH
+New Hampshire History Week	third week of October	state day	NH
+New Hampshire Pearl Harbor Remembrance Day	December 7	held: E03895 Pearl Harbor Remembrance Day	
+New Hampshire Recovery Month	month of September	held: E03999 National Recovery Month	
+New Jersey Arts, Culture, History, and Tourism Month	month of June	state day	NJ
+New Jersey Careers in Utilities Week	third week in October	state day	NJ
+New Jersey Cares about Children with Cancer Month	month of September	state day	NJ
+New Jersey Credit Union Day	third Thursday in October	state day	NJ
+New Jersey Day	April 17th	state day	NJ
+New Jersey Early Intervention Week	third week of May	state day	NJ
+New Jersey Economic Development Day	second Monday in May	state day	NJ
+New Jersey Eyeglass Recycling Month	month of May	state day	NJ
+New Jersey Gleaning Week	third week in September	state day	NJ
+New Jersey Native Plants Month	month of April	state day	NJ
+New Jersey P.O.W.-M.I.A. Recognition Day	third Friday in September	state day	NJ
+New Jersey P.O.W.-M.I.A. Week of Remembrance	April 9 to April 15	state day	NJ
+New Jersey Rail Safety Week	third full week in September	state day	NJ
+New Jersey Railroad Workers Day	October 15	state day	NJ
+New Jersey Retired Teachers Day	first Sunday in November	state day	NJ
+New Jersey Seafood Promotion Month	month of October	state day	NJ
+New Jersey Shore Celebration Day	second Saturday preceding Memorial Day	state day	NJ
+New Jersey Wine Month	month of November	state day	NJ
+New Netherland Day	October 11	state day	NY
+New Orleans Day	January 8	state day	MA
+New Year's second day	Set in annual Personnel Cabinet memo	left out: no rule for this date wording	
+New York State POW/MIA Recognition Day	third Friday in September	held: E00328 National POW/MIA Recognition Day	
+New York State School-Related Professionals Recognition Day	third Tuesday in November	state day	NY
+New York State Teacher Day	first Tuesday in May	state day	NY
+Night of Conversation	November 19	state day	NJ
+Ninth Regiment Massachusetts Volunteer Infantry Civil War Day	June 27	state day	MA
+No Name Calling Day	fourth Wednesday in January	state day	MA
+Nonprofit Day	August 17	held: E00325 National Nonprofit Day	
+Nontraditional College Student Week	week of April 12 to April 18	state day	MI
+Nonviolence Week	first full week of October	state day	OH
+North Carolina Farmers Appreciation Day	second Wednesday in November	state day	NC
+North Carolina Great Trails State Day	third Saturday of October	state day	NC
+North Dakota Constitution Day	October 1	state day	ND
+Northwest Ordinance Day	July 13	state day	IN
+Nowruz Day	March 21	held: E04150 International Day of Nowruz	
+Nurse Practitioner Week	week of November 8 to November 16	state day	MI
+Nurses Month	month of May	state day	OH
+Nurses' Day	first Monday in May	state day	RI
+NUT Carcinoma Awareness Month	month of January	state day	NJ
+Nutrition and Physical Fitness Month	month of May	state day	OH
+Nutrition Month in Michigan	month of March	state day	MI
+Obesity Awareness Week	Second full week in September	state day	TX
+Obesity Care Week	second week in October	state day	NJ
+Ohio Adoption Awareness Month	month of November	held: E03961 National Adoption Month	
+Ohio Aggregates and Industrial Minerals Awareness Week	third week of July	state day	OH
+Ohio Agriculture Week	second week of March	state day	OH
+Ohio Aviation and Aerospace History Education Week	week including December 17	state day	OH
+Ohio Black Media Week	week including March 16	state day	OH
+Ohio Boy Scout Week	week including February 8	state day	OH
+Ohio Braille Literacy Week	first week of January	state day	OH
+Ohio Breast Cancer Awareness Month	month of October	held: E03922 Breast Cancer Awareness Month	
+Ohio Burn Awareness Week	first full week of February	state day	OH
+Ohio Child Abuse Awareness Month	month of April	state day	OH
+Ohio Chiropractic Awareness Month	month of October	state day	OH
+Ohio Coal Miners Week	week including Labor Day	state day	OH
+Ohio Community Theater Month	month of June	state day	OH
+Ohio Covered Bridge Week	second week of October	state day	OH
+Ohio Cystic Fibrosis Awareness Month	month of May	state day	OH
+Ohio Deaf History Month	March 13 to April 15	state day	OH
+Ohio Diabetes Awareness-Heart Connection Week	second week of November	state day	OH
+Ohio Forest Products Awareness Week	first week of October	state day	OH
+Ohio Goes Boating Month	month of June	state day	OH
+Ohio Hepatitis C Awareness Month	month of October	state day	OH
+Ohio Internship and Co-op Appreciation Day	second Tuesday in April	state day	OH
+Ohio Lyme Disease Awareness Month	month of May	held: E03954 Lyme Disease Awareness Month	
+Ohio Mammography Day	third Thursday in October	state day	OH
+Ohio Maple Syrup Month	month of March	state day	OH
+Ohio Military Family Month	month of August	state day	OH
+Ohio National Guard Day	July 25	state day	OH
+Ohio National Missing Children's Day	May 25	held: E00321 National Missing Children’s Day	
+Ohio Native Plant Month	month of April	state day	OH
+Ohio Overdose Awareness Day	August 31	held: E00183 International Overdose Awareness Day	
+Ohio Preparedness Month	month of September	held: E03998 National Preparedness Month	
+Ohio Principals Month	month of October	state day	OH
+Ohio Public Education Appreciation Week	week prior to the week of Thanksgiving	left out: no rule for this date wording	
+Ohio Public Lands Day	last Saturday in September	held: E02764 National Public Lands Day	
+Ohio Public Safety Employee Day	September 11	state day	OH
+Ohio Purple Heart Day	August 7	held: E04577 Purple Heart Day	
+Ohio Save for Retirement Week	third week of October	state day	OH
+Ohio School Safety Month	month of October	state day	OH
+Ohio Soil Health Week	second full week of November	state day	OH
+Ohio Statehood Day	March 1	state day	OH
+Ohio Stillbirth Prevention Day	September 19	state day	OH
+Ohio Stormwater Awareness Week	month of October	state day	OH
+Ohio Suicide Prevention Day	September 10	held: E00582 World Suicide Prevention Day	
+Ohio Survivors of Suicide Loss Day	Saturday immediately preceding Thanksgiving Day	held: E00195 International Survivors of Suicide Loss Day	
+Ohio Township Day	February 1	state day	OH
+Ohio Turfgrass Week	last week of May	state day	OH
+Ohio Tuskegee Airmen Day	March 29	state day	OH
+Ohio Warrior Awareness Week	second Saturday through third Saturday in May	state day	OH
+Ohio Wines Month	month of June	state day	OH
+Ohio Work Zone Safety Awareness Month	month of April	state day	OH
+Oklahoma Day	April 22	held: E03236 Oklahoma Day	
+Oklahoma Historical Day	October 10	state day	OK
+Old Home Week	week starting first Sunday in July or a later week in July, August or September	left out: no rule for this date wording	
+Old Man of the Mountain Day	May 3	state day	NH
+Older Alaskans' Day	second Wednesday of September	state day	AK
+Older Driver Safety Awareness Week	week of December 1 to December 5	state day	MI
+Older Ohioans Month	month of May	state day	OH
+Ombuds Day	October 8	state day	MI
+Omega Psi Phi Month	month of November	state day	OH
+Omphalocele Awareness Day	January 31	state day	OH
+Onate Day	July, on a day the governor designates	left out: no rule for this date wording	
+One Health Awareness Month	month of November	state day	OH
+One Health Day	November 3	state day	MI
+One Small Step Week	week including July 20	state day	OH
+Oregon Adoption Day	August 25	state day	OR
+Oregon Farmer and Rancher Day	third Tuesday in March	state day	OR
+Oregon Native Plant Appreciation Month	April	state day	OR
+Oregon Outdoor Recreation Day	first Saturday in June	state day	OR
+Oregon Oyster Week	fourth week in April, Sunday through Saturday	state day	OR
+Oregon Post-Traumatic Stress Injury Awareness Day	June 27	state day	OR
+Oregon POW/MIA Recognition Day	third Friday in September	held: E00328 National POW/MIA Recognition Day	
+Oregon Purple Heart Recognition Day	August 7	held: E04577 Purple Heart Day	
+Oregon Statehood Day	February 14	state day	OR
+Oregon Truffle Month	February	state day	OR
+Oregon Youth Suicide Awareness Day	October 9	state day	OR
+Organ Donation Awareness/Donate Life Month	April	held: E03976 National Donate Life Month	
+Organ Donor Awareness Day	December 3	state day	ME
+Organ Donor Awareness Week	fourth week of April	state day	KY
+Organ Donor Recognition Day	July 3	state day	MO
+Organ, Eye and Tissue Donor Appreciation Week	second week of April	state day	OR
+Osteogenesis Imperfecta Awareness Week	week of May 3 to May 10	state day	MI
+Osteopathic Medicine Recognition Month	month of April	state day	OH
+Osteoporosis Awareness and Prevention Month	month of May	state day	MI
+Osteoporosis Prevention and Awareness Week	week beginning with Mother's Day	state day	NV
+Ostomy Awareness Day	October 3	state day	MI
+Outdoor Heritage Month	June	state day	HI
+Ovarian and Prostate Cancer Awareness Month	month of September	state day	IL
+Ovarian and Prostate Cancer Prevention and Awareness Month	September	state day	NV
+Paleontological Awareness Month	April	state day	NV
+PANDAS Awareness Day	October 9	state day	TN
+PANS and PANDAS Awareness Day	October 9	state day	CT
+PANS/PANDAS Awareness Day	October 9	state day	MI
+PANS/PANDAS Awareness Day	March 26	state day	MO
+Parade Day (Hillsborough County)	day designated as Parade Day for Hillsborough County Fair and Plant City Strawberry Festival	left out: no rule for this date wording	
+Parent and Family Involvement in Education Week	second week in (month not shown)	left out: no rule for this date wording	
+Parent's Week	fourth week of September	state day	OH
+Parenting Awareness Month	month of March	state day	MI
+Parents of Fallen Military Sons and Daughters Day	last Sunday in September	state day	NJ
+Parents' and Children's Day	first Sunday in April	state day	FL
+Parkinson's Awareness Day	April 11	state day	CT
+Parkinson's Awareness Month	month of April	held: E04012 Parkinson's Awareness Month	
+Parks and Recreation Month	month of July	state day	MI
+Parliamentary Law Month	month of April	state day	MA
+Partisan Primary Election Day	second Tuesday in August	state day	WI
+Pascua Florida Day	April 2	held: E03268 Pascua Florida Day	FL
+Pascua Florida Week	March 27 to April 2	state day	FL
+Passover	eight days starting 15th day of Hebrew lunisolar month of Nisan	held: E04198 Passover	
+Passover Seder	date traditionally observed, as determined by the Governor's Office of Community Initiatives	left out: no rule for this date wording	
+Patient Advocate Day	November 15	state day	NJ
+Patriotism Week	week including November 11	state day	SC
+Paul Robeson Day	April 9	state day	NJ
+Pause in honor and remembrance of fallen military	21st day of each month, at noon	left out: no rule for this date wording	
+Peace Corps Month	March	state day	CT
+Peace Day	September 21	held: E04358 International Day of Peace	
+Peace Officer Memorial Day	May 15	held: E04572 Peace Officers Memorial Day	
+Peace Officers Memorial Day	first Thursday in May	state day	IL
+Peace Officers Memorial Week	week of May 15	state day	MO
+Peace Week	week beginning with Martin Luther King Jr. Day through following Saturday	left out: no rule for this date wording	
+Pearl Harbor and Military Appreciation Week	week in which December 7 falls	state day	WV
+Pediatric Cancer Awareness Month	month of September	state day	MO
+Pediatric Stroke Awareness Month	month of May	state day	OH
+Penn Center Heritage Day	second Saturday in November	state day	SC
+Pennsylvanians with Disabilities Day	January 30	state day	PA
+Perimenopause Awareness Month	month of September	state day	MI
+Perinatal Mood and Anxiety Disorders Awareness Month	month of May	state day	MI
+Period Poverty Awareness Week	week of May 11 to May 17	state day	MI
+Period Poverty Awareness Week	last full week of May	state day	NJ
+Personal Carbon Footprint Awareness Day	April 22	state day	NJ
+Personal Preference Day	employee's choice	left out: no rule for this date wording	
+Persons with Disabilities Employment Week	first complete week of October	state day	MA
+Persons with Disabilities History and Awareness Month	October	state day	TX
+Pet Breeders Week	second full week in March	state day	MO
+Peter Norbeck Day	August 27	state day	SD
+PFAS Awareness Week	week of September 21 to September 25	state day	MI
+Pharmacy Week	week of October 18 to October 24	state day	MI
+Phenylketonuria Awareness Day	May 24	state day	MA
+Phi Mu Alpha Week	first week in October	state day	MO
+Philanthropy Day	November 15	held: E00339 National Philanthropy Day	
+Physician Anesthesiologists Week	week of January 25 to January 31	state day	MI
+Pinhook Remembrance Day	May 2	state day	MO
+Pioneer Day	November 1	state day	MT
+Pioneer Day	July 24	held: E04573 Pioneer Day	UT
+Pioneering Black Women's Day	March 26	state day	MO
+Pitt Hopkins Syndrome Awareness Day	September 18	state day	MI
+PJ Day	second Friday in December	state day	CT
+PKS Day	December 4	state day	MO
+Plastic Pollution Awareness Week	July 12 to July 18	state day	CO
+Police Memorial Day	May 15	state day	MA
+Police Memorial Day	May 11	state day	TN
+Police Officers' Week	week in which May 15 occurs	state day	MA
+Police Week	calendar week in which May 15 falls	state day	GA
+Police Week	week of May 10 to May 16	state day	MI
+Police, Firemen and First Aid Recognition Day	third Sunday in May	state day	NJ
+Polish American Congress Day	October 30	state day	MA
+Polish Constitution Day	May 3	state day	MA
+Polish-American Day	May 3	state day	CT
+Polish-American Heritage Month	month of October	held: E04013 Polish American Heritage Month	
+Poll Worker Recruitment Day	August 11	state day	MI
+Pollinator Week	week beginning third Monday in June	state day	NJ
+Pollinator Week	last full week of June	state day	OH
+Pollyanna of Littleton New Hampshire Recognition Day	second Saturday in June	state day	NH
+Polycystic Ovary Syndrome (PCOS) Awareness Day	month of September	state day	MO
+Portsmouth Peace Treaty Day	September 5	state day	NH
+Portugal Day	June 10	state day	NJ
+Portuguese-American Heritage Month	month of June	state day	MA
+Post Traumatic Stress Disorder Awareness Month	month of June	state day	MI
+Post-Traumatic Stress Disorder Awareness Day	June 27	state day	NJ
+Postpartum Cardiomyopathy Awareness Week	fourth week of June	state day	OH
+Postpartum Depression Awareness Day	October 20	state day	NJ
+Postpartum Depression Awareness Month	May	state day	TX
+Posttraumatic Stress Awareness Day	June 27	state day	MO
+Posttraumatic Stress Injury Awareness Day	June 27	state day	NC
+POW and MIA Recognition Day	third Friday in September	held: E00328 National POW/MIA Recognition Day	
+POW Recognition Day	April 9	state day	NY
+POW-MIA Recognition Day	Friday of the third week in September	held: E00328 National POW/MIA Recognition Day	
+POW-MIA Recognition Day	September 18	state day	WI
+POW-MIA's Day	third Friday in September	state day	RI
+POW/MIA Day	third Friday in September	state day	MA
+Powerboat Safety Month	month of April	state day	OH
+Powered Flight Day	as proclaimed by the governor	left out: no rule for this date wording	
+Practical Nursing Education Week	final complete week of March	state day	MA
+Prader-Willi Syndrome Awareness Month	month of May	state day	NJ
+Pregnancy and Infant Loss Remembrance Day	October 15	held: E00413 Pregnancy and Infant Loss Remembrance Day	
+Pregnancy and Infant Loss Remembrance Month	month of October	state day	NJ
+Premenstrual Dysphoric Disorder (PMDD) Awareness Day	October 2	state day	MO
+Preparedness Month	month of September	held: E03998 National Preparedness Month	
+Prescription Drug Abuse Awareness and Education Day	first Friday in May	state day	OH
+Prescription Drug Abuse Awareness Month	month of March	state day	NJ
+Preventing Lost Potential Day	September 19	state day	IL
+Pride Month	month of June	held: E04014 Pride Month (LGBTQ+)	
+Primary Election Day	May 1-7 (floating Monday)	left out: the tool holds this day for the state under another date	IN
+Primary Election Day	Statewide primary days, even years	left out: no rule for this date wording	
+Prince Jonah Kuhio Kalanianaole Day	March 26	held: E04576 Prince Kuhio Day	HI
+Principals Month	month of October	state day	MI
+Prison Chaplains Appreciation Day	fourth Monday in March	state day	GA
+Prisoner of War - Missing in Action Recognition Day	3rd Friday in September	left out: no rule for this date wording	
+Prisoner of War and Missing in Action Day	third Friday in September	state day	ND
+Prisoner of War Recognition Day	April 9	held: E00281 National Former Prisoner of War Recognition Day	
+Prisoners of War and Missing in Action Recognition Day	April 9	state day	AK
+Prisoners of War and Missing in Action Recognition Day	third Friday of September	state day	AK
+Private Residential Well Awareness Day	May 7	state day	MI
+Pro-Life Month	month of October	state day	MA
+Professional Engineers Month	month of August	state day	NJ
+Professional Social Work Month	month of March	state day	NJ
+Professional Trades Month	month of May	state day	MI
+Profound Autism Awareness Day	March 17	state day	TX
+Progressive Supranuclear Palsy Month	May	state day	ME
+Proper Observance of September 11, 2001	September 11	state day	NH
+Prudence Crandall Day	September 3	state day	CT
+PSRPs in Our Schools Day	second Friday in December	state day	NJ
+Public calamity bank holiday	as appointed by the governor after a serious local disaster	left out: no rule for this date wording	
+Public Employees Appreciation Day	first Wednesday in June	state day	MA
+Public Employees Week	first week of August	state day	MA
+Public fast, thanksgiving or holiday days	as appointed by the President or the Governor	left out: no rule for this date wording	
+Public Health Month	month of April	state day	MA
+Public Lands Day	third Saturday in May	state day	CO
+Public Lands Day	last Saturday in September	held: E02764 National Public Lands Day	
+Public Power Week	week of October 4 to October 10	state day	MI
+Public School Paraprofessional Day	Second Wednesday in May	state day	TX
+Public Service Recognition Week	week of May 4 to May 8	state day	MI
+Puerto Rican Recognition Week	July 23 to July 29	state day	RI
+Puerto Rico Day	fourth Sunday in September	state day	CT
+Puerto Rico Day	June 11	state day	DE
+Puerto Rico Day	third Sunday in September	state day	NJ
+Pulaski Day	March 4	state day	NY
+Pulmonary Hypertension Awareness Month	month of November	state day	NJ
+Purebred Dog Day	May 1	held: E02777 National Purebred Dog Day	
+Purple heart recipient recognition day	August 7	held: E04577 Purple Heart Day	
+Purple Lights Night	October 1	state day	MD
+Queen Lili'uokalani Day	September 2	state day	HI
+R. B. Hall Day	last Saturday in June	state day	ME
+Rabies Prevention Week	second week of June	state day	MA
+Rachael Runyan/Missing and Exploited Children's Day	August 26	state day	UT
+Racquetball Day	April 5	state day	MO
+Radiologic Technologists Week	week of September 20 to September 26	state day	MI
+Radon Action Month	month of January	state day	MI
+Radon Awareness Month	month of January	state day	OH
+Random Acts of Kindness Day	August 31	state day	MO
+Raoul Wallenberg Day	October 5	state day	NY
+Rare Disease Day	February 28	held: E00420 Rare Disease Day	
+Rare Kidney Disease Awareness Month	month of March	state day	MO
+Rascal Flatts Day	February 21	state day	OH
+Reading Disability Awareness Day	October 15	state day	MI
+Reading Month	month of March	state day	MI
+Recovery Month	month of September	held: E03999 National Recovery Month	
+Red Cross Month	month of March	held: E03911 American Red Cross Month	
+Red Dress Day	May 5	state day	CT
+Reentry Week	last week of April	state day	NJ
+Reflex Sympathetic Dystrophy Awareness Month	month of July	state day	MA
+Religious Liberty Day	March 1	state day	SC
+Reman Day	April 23	state day	MI
+Republic of China on Taiwan-American Day	October 10	state day	CT
+Rescue Squad Week	third full week in May	state day	TN
+Respect for Our Elders Day	third Sunday in October	state day	HI
+Respiratory Care Week	week of October 25 to October 31	state day	MI
+Respiratory Syncytial Virus (RSV) Awareness Week	last week of October	state day	MO
+Retired Members of the Armed Forces Day	first Monday in June	state day	MA
+Retired Teachers Day	third Wednesday in February	state day	CT
+Retired Teachers' Day	Sunday commencing third week in November	left out: no rule for this date wording	
+Retired Teachers' Day	Sunday commencing the third week of November	left out: no rule for this date wording	
+Retired Teachers' Day	first Wednesday in April	state day	RI
+Rett Syndrome Awareness Day	third Tuesday in October	state day	NJ
+Rett Syndrome Awareness Month	month of October	state day	OH
+Return Day (Sussex County state employees)	Thursday after general election, even years	left out: no rule for this date wording	
+Return Day (Sussex County)	second day after the General Election, after 12:00 noon	left out: no rule for this date wording	
+Reverend Kelly Miller Smith, Sr. week of service	calendar week that includes October 28	state day	TN
+Revive Awareness Day	June 6	state day	FL
+Rhode Island Blue Star Parents Day	first Sunday after Mother's Day	state day	RI
+Rhode Island Hero's Day	second Thursday in May	state day	RI
+Rhode Island Independence Day	May 4	held: E04578 Rhode Island Independence Day	RI
+Rhode Island Nine Beirut Marines Observance Day	October 23	state day	RI
+Rhode Island School Bus Safety Week	second week in March	state day	RI
+Rhode Island Seabees Day	March 5	state day	RI
+Rhode Island Speech-Language-Hearing Awareness Week	opening week of May	left out: no rule for this date wording	
+Rhythm & Blues Heritage Month	month of August	state day	RI
+RI Patriot Guard Riders Day	April 12	state day	RI
+Right Whale Day	April 24	state day	MA
+Right-To-Life Day	January 22	state day	ND
+River Cleanup Month	September	state day	VT
+Robert E. Lee's birthday	third Monday in January	left out: confederacy (chat 34 rule; PTO-217)	
+Robert E. Lee's Birthday	January 19	left out: confederacy (chat 34 rule; PTO-217)	
+Robert Frost Day	fourth Saturday in October	state day	MA
+Robert Goddard Day	March 16	held: E03388 Robert Goddard Day	
+Robert La Follette Sr. Day	June 14	state day	WI
+Robert M. La Follette, Sr. Day	June 14	state day	WI
+Robert Smalls Day	May 13	state day	SC
+ROHHAD Awareness Day	May 7	state day	MO
+Romanian-American Day	December 1	state day	CT
+Ronshay Dugans Act	first week of September	state day	FL
+Rose Fitzgerald Kennedy Day	July 22	state day	MA
+Rutherford B. Hayes Day	October 4	state day	OH
+S.M.A.R.T. Parent Day	October 6	state day	OH
+Safe Digging Month	month of April	state day	MI
+Safe Driving Awareness Month	month of September	state day	OH
+Safe Haven Awareness Month	month of September	state day	NJ
+Safe Haven Day	April 4	state day	CT
+Safe Homes Awareness Month	September	state day	ME
+Sailors' Memorial Day	2nd Sunday in June	left out: no rule for this date wording	
+Saint Damien de Veuster Day	May 10	state day	HI
+Saint Jean de Baptiste Day	fourth Sunday in June	state day	MA
+Saint Marianne Cope Day	January 23	state day	HI
+Sakada Day	December 20	state day	HI
+Salute To Hospitalized Veterans Week	week of February 14	state day	NJ
+Sam Rayburn Day	January 6	state day	TX
+Samantha Smith Day	first Monday in June	state day	ME
+Samuel Slater Day	December 20	state day	MA
+San Jacinto Day	April 21	held: E03404 San Jacinto Day	TX
+Sandra Day O'Connor civics celebration day	September 25	state day	AZ
+Sarah Winnemucca Day	October 16	state day	NV
+Sarcoma Awareness Month	month of July	state day	OH
+Save the Florida Panther Day	third Saturday in March	state day	FL
+School Board Recognition Month	month of January	state day	MI
+School Breakfast Week	week of March 2 to March 6	state day	MI
+School Bullying Prevention Awareness Month	month of September	state day	OH
+School Bus Drivers Appreciation Day	third Monday in October	state day	GA
+School Bus Drivers Appreciation Day	first Monday in May	state day	OH
+School Bus Drivers' Appreciation Day	May 10	state day	MO
+School Bus Safety Week	third week in October	state day	GA
+School Counseling Week	week of February 2 to February 6	state day	MI
+School Counseling Week	first full week in February	state day	MO
+School Custodian Day	October 2	state day	MA
+School Energy Conservation Day in Ohio	third Friday in March	state day	OH
+School Library Media Month	month of April	state day	MA
+School Library Month	month of April	state day	MI
+School Lunch Week	week of October 12 to October 16	state day	MI
+School Nurses Day	May 6	state day	MI
+School Principals' Recognition Day	April 27	state day	MA
+School Psychologists Month	month of April	state day	NJ
+School Safety Patrol Day	second Monday in September	state day	CT
+School Violence Awareness Week	week beginning third Monday in October	state day	NJ
+Science Appreciation Day	March 26	state day	MI
+Science, Technology, Engineering, and Math (STEM) Week	first week of March	state day	MO
+Scleroderma Awareness Day	June 29	state day	MI
+Scleroderma Awareness Month	month of June	state day	OH
+SCN2A Awareness Day	February 24	state day	LA
+Scott's Law Day	December 23	state day	IL
+Scottish, Scots-Irish Heritage Day	June 24	state day	TN
+Scouting America Day	February 8	state day	CT
+Seatbelt Awareness Month	month of May	state day	MA
+Second Chance Month	month of April	held: E04016 Second Chance Month	
+Second Monday in October holiday	second Monday in October	state day	WI
+Secretaries Week	final complete week of April	state day	MA
+Self Injury Awareness Day	March 1	held: E00433 Self-Injury Awareness Day	
+Senator Hattie W. Caraway Day	December 19	state day	AR
+Senator Joseph Palaia Day	February 3	state day	NJ
+Senior Citizen's Day	May 15	state day	NJ
+Senior Citizens Day	first Sunday in May	state day	CT
+Senior Citizens Day	third Sunday in May	state day	IL
+Senior Citizens Month	month of May	state day	MA
+Senior Citizens' Day	first Sunday in October	state day	MA
+Senior Citizens' Day	Wednesday of Senior Citizens' Week	held: E03429 Senior Citizens Day	
+Senior Citizens' Week	week beginning with first Sunday in May	state day	OK
+Senior Companion Day	November 18	state day	MI
+Sepsis Awareness Month	month of September	state day	MI
+SepticSmart Week	week of September 14 to September 18	state day	MI
+Sergeant Dominick Pilla and Corporal Jamie Smith Day	October 3	state day	NJ
+Service Dog Awareness Week	last week of July	state day	OH
+Severe Weather Awareness Week	week of March 15 to March 21	state day	MI
+Seward's Day	March 25-31 (floating Monday)	held: E04087 Seward's Day	AK
+Sexual Assault Prevention and Awareness Day	June 1	state day	MO
+Sexual Assault Prevention Awareness Month	month of April	held: E04017 Sexual Assault Awareness Month	
+Sexual Assault Survivors Day	January 28	state day	TX
+Shelley v. Kraemer Day	May 3	state day	MO
+Shirley Chisholm Day	November 30	state day	NY
+Shrove Tuesday / Mardi Gras	February 3-March 9 (floating Tuesday, Computus)	state day	FL
+Shuck, Sip, and Slurp Weekend	third weekend in October	state day	NJ
+Sickle Cell Anemia Awareness Month	month of September	held: E04001 National Sickle Cell Awareness Month	
+Sickle Cell Awareness Day	June 19	held: E00575 World Sickle Cell Day	
+Sickle Cell Awareness Week	third full week in September	state day	MO
+Sickle Cell Day in South Carolina	June 19	held: E00575 World Sickle Cell Day	
+Sight-saving Month	month of September	state day	MA
+Sikh Day	April 14	state day	NJ
+Sikh Genocide Remembrance Day	November 1	state day	CT
+Silas Hunt Day	February 2	state day	AR
+Silver Alert Awareness Month	month of May	state day	TN
+Silver Star Families of America Day	May 1	state day	MO
+Silver-Haired Legislature Days	third Wednesday, Thursday and Friday in November	left out: no rule for this date wording	
+Six Triple Eight Day	May 18	state day	NJ
+Slovak Independence Day	March 14	state day	MA
+Small Business Month	month of May	state day	NJ
+Small Business Week	week of May 3 to May 9	state day	MI
+Smart Irrigation Month	month of July	held: E00439 Smart Irrigation Month	
+Sobriety Awareness Month	month of March	state day	AK
+Social Determinants of Health Month	month of January	state day	MI
+Social Justice for Ireland Day	first Saturday in October	state day	MA
+Social Media Safety and Awareness Week	last week in June	state day	CT
+Social Security Day	August 14	held: E04583 Social Security Act	
+Social Work Month	month of March	state day	MI
+Social Workers' Day	second Wednesday in March	state day	RI
+Socks for the Homeless Day	February 14	state day	NJ
+Sojourner Truth Day	November 26	state day	NY
+South Asian-American Heritage Day	October 2	state day	MD
+South Carolina Day	March 18	state day	SC
+South Carolina Day of Service	third Saturday in May	state day	SC
+South Carolina Native Plant Week	third week in October	state day	SC
+South Carolina State Guard Week	first week of June	state day	SC
+South Dakota Statehood Day	second day of November	state day	SD
+Southbridge Lions Club Bow Ties for Esophageal Cancer Awareness Day	last Tuesday in May	state day	MA
+Space Exploration Day	July 20	held: E03473 Space Exploration Day	
+Spanish War Memorial Day and Maine Memorial Day	February 15	state day	MA
+Speaker Jo Ann Davidson Day	September 28	state day	OH
+Special Education Day	December 2	held: E00443 Special Education Day	
+Special Education Week	week beginning with second Sunday in May	state day	NJ
+Special Forces Day	June 28	state day	TX
+Special Needs Awareness Day	May 23	state day	MA
+Spinal Cord Injury Awareness Month	month of September	state day	IL
+Spinal CSF Leak Awareness Week	week of June 1 to June 7	state day	MI
+Spinal Healthcare Month	month of October	state day	MI
+Spinal Muscular Atrophy with Respiratory Distress Awareness Day	February 10	state day	CT
+Spread Goodness Day	March 13	state day	MI
+St. Patrick's Day	March 17	held: E03896 Saint Patrick's Day	
+Stalking Awareness Month	month of January	held: E04022 Stalking Awareness Month	
+Star-Spangled Banner Day	September 14	state day	TN
+Stars and Stripes Day	November 9	state day	MO
+State Constitution Day	October 25	state day	MA
+State Constitution Day	January 5	state day	NH
+State Day	March 1	state day	NE
+State Day of Remembrance	September 11	state day	SC
+State Holiday observed on Good Friday	Set annually by Governor	left out: no rule for this date wording	
+State Legislature Remembrance Month	month of January	state day	MO
+State observance of national day of mourning	following Sunday after the Governor's proclamation	held: E04556 National Day of Mourning	
+State of Texas Anniversary Remembrance Day (STAR Day)	February 19	state day	TX
+State teen driver safety day	third Tuesday in October	state day	MT
+State Veterans Homes Recognition Week	week of May 31 to June 6	state day	MI
+State Walking Sunday	second Sunday in June	state day	MA
+State Water Week	first full week of May	state day	UT
+Statehood Day	third Friday in August	held: E04533 Hawaii Statehood Day	
+Statehood Day in Maine	March 15	state day	ME
+Statehood Day	June 1	held: E04586 Statehood Day in Tennessee	
+Statue of Liberty Awareness Day	October 26	state day	MA
+Stepparents Day	first Sunday in October	state day	CA
+Stop Impaired Driving Month	month of January	state day	MI
+Stroke Awareness Week	first week of May	state day	OH
+Student Government Day	first Friday in April	state day	MA
+Substance Abuse Awareness and Education Month	month of May	state day	OH
+Substance Abuse Awareness and Prevention Month	month of October	state day	MO
+Substance Misuse Prevention Month and Youth Substance Use Prevention Month	month of October	state day	MI
+Sudden Infant Death Syndrome Awareness Month	month of October	state day	OH
+Sudden Unexpected Death in Epilepsy Awareness Day	October 26	state day	OH
+Sudden Unexplained Death in Childhood Awareness Month	month of March	state day	MI
+Suicide Prevention and Awareness Month	month of September	held: E04023 Suicide Prevention Month	
+Suicide Prevention Month	month of September	held: E04023 Suicide Prevention Month	
+Summer Learning Week	week of July 6 to July 10	state day	MI
+Superman Day	June 12	held: E03502 Superman Day	
+Supportive Palliative Care Awareness Day	October 10	state day	TX
+Survivors of Homicide Victims Awareness Month	November 20 to December 20	state day	CT
+Survivors of homicide victims awareness period	November 20 to December 20	state day	MA
+Susan B. Anthony Day	August 26	state day	MA
+Susan B. Anthony Day	first Tuesday after the first Monday in November	left out: the tool holds this day for the state under another date	WV
+Susan B. Anthony Day	general election day in even years	left out: no rule for this date wording	
+Susan Butcher Day	first Saturday of March	state day	AK
+Tadeusz Kosciuszko Day	first Sunday in February	state day	MA
+Taiwanese American Heritage Week	week of May 10 to May 17	state day	MI
+Take Our Daughters to Work Day	last Thursday in April	state day	NJ
+Tamil Language and Heritage Month	month of April	state day	MI
+Tardive Dyskinesia Awareness Week	week of May 3 to May 9	state day	MI
+Teacher Appreciation Day	first Tuesday in May	state day	NH
+Teacher Appreciation Day	first Tuesday of the first full week in May	left out: no rule for this date wording	
+Teacher Appreciation Week	week of May 4 to May 8	state day	MI
+Teacher's Day	third Friday in May	state day	FL
+Teachers' Day	first Sunday in June	state day	MA
+Technology Innovation Week	first week of March	state day	NJ
+Ted Stevens Day	fourth Saturday of July	state day	AK
+Teen Cancer Awareness Week	third week of January	state day	NJ
+Tennessee and United States Constitutions Day	September 17	state day	TN
+Tennessee Lineworker Appreciation Day	second Monday in April	state day	TN
+Tennessee Manufacturing Day	first Friday in October	state day	TN
+Tennessee Missing Children's Day	March 4	state day	TN
+Tennessee National Guard Day	March 3	state day	TN
+Tennessee P.O.W.-M.I.A. Recognition Week	week beginning third Friday in September	state day	TN
+Tennessee Rural Mayor's Day	first Monday in October	state day	TN
+Tennessee Songwriters Week	last full week in February	state day	TN
+Texas Adoption Day	Saturday before Thanksgiving	held: E00226 National Adoption Day	
+Texas Arbor Day	First Friday in November	state day	TX
+Texas Firefighters Day	May 4	state day	TX
+Texas First Responders Day	September 11	state day	TX
+Texas Flag Day	March 2	state day	TX
+Texas Fruit and Vegetable Month	April	state day	TX
+Texas Girls in STEM Day	March 1	state day	TX
+Texas History Month	March	state day	TX
+Texas Independence Day	March 2	held: E04589 Texas Independence Day	TX
+Texas Native Plant Week	Third full week in October	state day	TX
+Texas Parents Day	Second Sunday in August	state day	TX
+Texas Pioneers' Day	August 12	state day	TX
+Texian Navy Day	Third Saturday in September	state day	TX
+Thanksgiving Eve (4 hours)	Wednesday before Thanksgiving	state day	VA
+The Great Hunger (Ireland, 1845-1850)	March 17	state day	WI
+The Great Hunger in Ireland	March 17	state day	WI
+Theodore Roosevelt Day	October 27	state day	NY
+Thirteenth Amendment Day	December 6	state day	CT
+Thomas Jefferson's birthday	third Monday in February	state day	AL
+Thomas Mundy Peterson Day	March 31	state day	NJ
+Three Kings Day	January 6	held: E04235 Three Kings Day	
+Thrombosis Awareness Month	month of November	state day	MA
+Thurgood Marshall Day	July 2	state day	MD
+Thurgood Marshall Day	May 17	state day	NY
+Thyroid Health Awareness Month	month of January	state day	OH
+Tom McCall Day	March 22	state day	OR
+Toms River East Little League World Champions Day	August 29	state day	NJ
+Tongue and Lip Tie Awareness Week	week of December 15 to December 20	state day	MI
+Toni Morrison Day	February 18	state day	OH
+Tourette Syndrome Awareness Day	June 7	state day	MA
+Tourette Syndrome Awareness Day	June 4	state day	NJ
+Towing and Recovery Week	week including third Saturday in September	state day	TN
+Town Meeting Day in Massachusetts	October 8	state day	MA
+Town Meeting Day	first Tuesday in March	held: E04600 Vermont Town Meeting Day	VT
+Transgender and Non-Binary Pride and History Month	month of August	state day	MI
+Transgender Awareness Week	November 14 to November 20	state day	NJ
+Transgender Day of Remembrance	November 20	held: E00461 Transgender Day of Remembrance	
+Transgender Day of Visibility	March 31	held: E00460 Trans Day Of Visibility	
+Transportation Week	Week including third Friday in May	state day	TX
+Transverse Myelitis Awareness Day	June 6	state day	TN
+Traumatic Brain Injury Awareness Day	July 9	state day	OH
+Trigeminal Neuralgia Awareness Day	October 7	state day	CT
+Trinity College Day	May 16	state day	CT
+Truman Day	May 8	held: E03592 Truman Day	MO
+TUBB3-Related Disorders Awareness Day	March 16	state day	MI
+Tuberous Sclerosis Complex Awareness Day	May 15	held: E00379 National Tuberous Sclerosis Day	
+Turkish Heritage Month	month of August	state day	MI
+Turner Syndrome Awareness Month	month of February	state day	NJ
+Tuskegee Airmen Day	April 26	state day	CT
+U.S. Constitution Day	September 17	held: E03858 Constitution Day	
+U.S. Hostage and Wrongful Detainee Day	March 9	state day	NJ
+U.S.S. Hocking Day	October 22	state day	OH
+U.S.S. Indianapolis CA-35 Day	July 30	state day	CT
+Ukraine Independence Day	August 24	state day	OH
+Ukrainian Genocide Remembrance Month	month of November	state day	MI
+Ukrainian-American Day	August 24	state day	CT
+Unclaimed Property Day	February 1	state day	MI
+Unclaimed Property Week	fourth week of September	state day	KY
+Underground Railroad Month	month of September	state day	MI
+UNICEF Day	October 31	state day	NJ
+United Nations Day	October 24	held: E04410 United Nations Day	
+United States Air Force anniversary	September 18	held: E04489 Air Force Day	
+United States Army anniversary	June 14	state day	NH
+United States Cadet Nurse Corps Day	July 1	state day	MA
+United States Coast Guard anniversary	August 4	state day	NH
+United States Marine Corps anniversary	November 10	state day	NH
+United States Marine Corps Day	November 10	state day	MA
+United States Merchant Marine Day	May 22	state day	MA
+United States Navy anniversary	October 13	state day	NH
+United States Navy Day	October 13	state day	MA
+United States Navy Seabees Day	March 5	state day	MA
+United States Space Force anniversary	December 20	state day	NH
+United States Space Force Day	December 20	state day	MA
+Unity Day	September 11	state day	MA
+Unplug Texas Day	October 21	state day	TX
+Upcycling Day	April 16	state day	NJ
+Usher Syndrome Awareness Day	September 19	state day	MI
+USO Appreciation Day	February 4	state day	MA
+Utah Fallen Heroes Days	second Friday and Saturday in August	left out: no rule for this date wording	
+Utah History Day at the Capitol	Friday immediately following fourth Monday in January	state day	UT
+Utah Railroad Workers Day	May 10	state day	UT
+Utah State Flag Day	March 9	state day	UT
+Uterine Fibroids Awareness Month	July	state day	TX
+Vanessa Guillen Day	September 30	state day	TX
+Varian Fry Day	October 15	state day	CT
+Vermont Libraries Day	third Monday in October	state day	VT
+Vermont Month of the Veteran	November	state day	VT
+Vesak Day	first full moon of Hindu lunisolar month of Vaisakha	left out: no rule for this date wording	
+Veteran Firefighters' Muster Day	as proclaimed by the governor	left out: no rule for this date wording	
+Veterans Appreciation Month	month of November	state day	FL
+Veterans Day at the Legislature	third Wednesday in March	state day	NV
+Veterans Educate Today's Students Day (V.E.T.S. Day)	November 10	state day	OH
+Veterans Gardening Day	first Saturday in May	state day	IL
+Veterans in the Arts and Humanities Day	November 1	state day	ME
+Veterans Month	month of May	state day	DE
+Veterans of Operation Iraq/Enduring Freedom Day	March 26	state day	MO
+Veterans of World War I Hospital Day	first Sunday in April	state day	MA
+Veterans Suicide Awareness and Prevention Day	September 22	state day	OH
+Veterans Suicide Prevention and Awareness Day	first Saturday in October	state day	MN
+Veterans' Education Awareness Week	second full week in November	state day	NJ
+Veterans' Spouses and Families Day	Friday after Thanksgiving	state day	SC
+Veterans' Voices Month	month of October	state day	MN
+Veterans' Week	week (Sunday to Saturday) containing November 11	state day	ME
+Veterinary Technician Week	Week including third Saturday in October	state day	TX
+VFW Loyalty Day	May 1	state day	RI
+Vic Fischer and Jack Coghill Constitution of the State of Alaska Day	April 24	state day	AK
+Victims of Communism Memorial Day	November 7	state day	UT
+Victims of Coronavirus Memorial Week	third full week in March	state day	MO
+Victory Day	second Monday of August	held: E00473 Victory Day	RI
+Viet Nam Veterans' Day	March 29	held: E04603 Vietnam Veterans Day	
+Viet Nam War Veterans Day	March 29	held: E04603 Vietnam Veterans Day	
+Vietnam Human Rights Day	May 11	state day	VA
+Vietnam Veteran Recognition Day	March 30	state day	WV
+Vietnam Veterans Recognition Day	March 29	held: E04603 Vietnam Veterans Day	
+Vietnam Veterans Survivors' and Remembrance Day	first Friday in May	state day	SC
+Vietnam Veterans' Remembrance Day	May 7	state day	NJ
+Vietnam War Memorial Dedication and Veterans' Recognition Week	first full week of November	state day	VA
+Vietnamese Veterans Day	March 30	state day	CA
+Virginia and American History Month	January 19 through February 22	state day	VA
+Virginia Championship Applebutter Making Contest	third week in September	state day	VA
+Virginia Drug Free Day	Saturday of the last week in October	state day	VA
+Virginia Korean War Veterans Appreciation Week	first full week in November	state day	VA
+Virginia World War II Veterans Appreciation Week	first full week in September	state day	VA
+Vision Rehabilitation Therapists Appreciation Week	week of April 12 to April 18	state day	MI
+Visiting Nurse Association Week	third week of May	state day	MA
+Vitiligo Awareness Month	month of June	state day	MI
+Volunteer Blood Donor Awareness Month	month of September	state day	NJ
+Volunteer Emergency Responder Appreciation Day	third Thursday in May	state day	IL
+Volunteer Firefighter and Volunteer Emergency Medical Services Personnel Day	first Saturday in August	state day	CT
+Volunteer Firefighters Week	first full week in March	state day	TN
+Volunteer Fireman's Day	second Sunday in (month not stated)	left out: no rule for this date wording	
+Volunteer First Aid and Rescue Squad Day	third Sunday in (month not stated)	left out: no rule for this date wording	
+Volunteer Month	month of April	held: E04004 National Volunteer Month	
+Volunteer Week	week of April 19 to April 25	state day	MI
+Volunteers for Democracy Day	Second Tuesday in January	state day	TX
+Voter Preregistration Week	week of September 6 to September 12	state day	MI
+Walk and Bike to School Day	first Wednesday of October	held: E03137 National Walk and Bike to School Day	
+Walk and Bike to School Month	month of October	state day	MO
+Walk and Roll to School Day	October 7	state day	MI
+Walt Disney "A Day to Dream" Day	October 16	state day	MO
+Walter Harper Day	June 7	state day	AK
+Walthall Moore Day	May 1	state day	MO
+War of 1812 Day	last Saturday in September	state day	NY
+Washington army and air national guard day	January 26	state day	WA
+Washington Day	third Monday in February	state day	TN
+Washington state children's day	second Sunday in October	state day	WA
+Washington's and Lincoln's Birthday	third Monday in February	state day	MN
+Washington's and Lincoln's Birthday; President's Day	third Monday in February	state day	NM
+Washington's and Lincoln's birthdays	third Monday in February	state day	WY
+Washington's Birthday observed	December 24 (if Wednesday, observed Friday December 26)	left out: no rule for this date wording	
+Washington's Day	third Monday in February	state day	MA
+Water and Wastewater Professionals Workforce Week	week of December 7 to December 13	state day	MI
+Water Professionals Appreciation Day	first Monday in May	state day	GA
+Water Professionals Day	first Monday in March	state day	SC
+Water Safety Awareness Month	month of May	state day	SC
+Water Safety Month	month of May	state day	MI
+Waxahachie Chautauqua Day	July 26	state day	TX
+We Card Awareness Month	month of September	state day	MI
+We Card Month	month of September	state day	OH
+Weatherization Month	month of October	state day	MI
+Week of Respect	first week in October	state day	NV
+Week of the Young Child	week of April 11 to April 17	state day	MI
+Week of the Young Child	first full week of April	state day	NJ
+Welcome Home Vietnam Veterans Day	March 13	state day	SD
+Welcoming Week	week of September 10 to September 19	state day	MI
+West Virginia Day	June 20	held: E03640 West Virginia Day	WV
+West Virginia Day of Prayer	first Thursday in May	state day	WV
+White Cane Week	week of April 24 to May 4	state day	MI
+Wickersham Day	August 24	state day	AK
+WiHERed Day	October 3	state day	MI
+Wildflower Week	fourth week of March	state day	GA
+Will Rogers Day	November 4	state day	OK
+William A. Egan Day	October 8	state day	AK
+William Lacy Clay Sr. Day	April 13	state day	MO
+Willie Velasquez Day	May 9	state day	TX
+Wilma Rudolph Day	June 23	state day	TN
+Winter Hazards Awareness Week	week of November 8 to November 14	state day	MI
+Wisconsin Day	Wednesday of the third week in September	state day	WI
+Wisconsin Day	September 16	state day	WI
+Witness for Tolerance Day	November 9	state day	NY
+Woman Police Officer of the Year Award	August 26	state day	NJ
+Woman-Owned Business Month	May	state day	CT
+Women in Hunting and Fishing Awareness Day	third Saturday in November	state day	SC
+Women in Public Office Day	March 19	state day	NJ
+Women Veterans Awareness Month	month of May	state day	NJ
+Women Veterans Day	November 9	state day	AK
+Women Veterans' Month	month of March	state day	ND
+Women's Health Week	week of May 11 to May 17	state day	MI
+Women's Heart Disease Awareness Month	month of February	state day	IL
+Women's History Week	second week of March	state day	NJ
+Women's Suffrage Day	August 18	state day	TN
+Women's Veterans Day	June 12	state day	TN
+Women's Wellness Month	month of April	state day	NJ
+Workplace Rights Week	week of April 27 to May 1	state day	MI
+Workplace Safety Week	third full week of June	state day	UT
+World Autism Awareness Day	April 2	held: E00015 Autism Awareness Day	
+World Birth Defects Day	March 3	held: E00498 World Birth Defects Day	
+World Day of Remembrance for Road Traffic Victims	third Sunday in November	held: E04431 World Day of Remembrance for Road Traffic Victims	
+World Down Syndrome Day	March 21	held: E04436 World Down Syndrome Day	
+World Esports Day	Saturday immediately preceding the last Saturday in October	state day	NV
+World Hijab Day	February 1	held: E00531 World Hijab Day	
+World Lake Day	August 27	held: E04450 World Lake Day	
+World Ocean Day	June 8	held: E04459 World Oceans Day	
+World Periodic Paralysis Awareness Day	March 23	state day	MI
+World Preeclampsia Awareness Day	May 22	held: E00567 World Preeclampsia Day	
+World Tuberculosis Day	March 24	held: E04482 World Tuberculosis Day	
+World Voice Week	week beginning April 16	state day	MA
+World War I Day	April 6	state day	OH
+World War II Commemoration Day	September 2	state day	MA
+Wounded Heroes Day	April 24	state day	NC
+Wounded Knee Day	December 29	held: E00596 Wounded Knee	
+Wounded Warrior Appreciation Week	first full week of May	state day	NJ
+Wyeth Day	July 12	state day	ME
+Wyoming Cowboy and Cowgirl Legacy Week	third calendar week of September	left out: no rule for this date wording	
+Wyoming Day	December 10	state day	WY
+Wyoming Veterans Welcome Home Day	March 30	state day	WY
+Xeroderma Pigmentosum Awareness Day	May 13	state day	CT
+Yorktown Day	October 19	state day	VA
+Youth Conservation Stewardship Month	month of June	state day	MI
+Youth Day	third Sunday in March	state day	OK
+Youth Employment Month	month of June	state day	MI
+Youth in Government Day	first Friday in August	state day	MA
+Youth Justice Action Month	month of October	state day	MI
+Youth Suicide Prevention Awareness Month	month of September	state day	NJ
+Youth to Work Day	second Wednesday in February	state day	CT
+Vietnamese Veterans Day	March 30	state day, under the name Vietnam Veterans Day	CA
+Vietnam Veteran Recognition Day	March 30	state day, under the name Vietnam Veterans Day	WV
+Brain Aneurysm Month	month of September	state day, under the name Brain Aneurysm Awareness Month	TN
+Arnold-Chiari Malformation Awareness Month	September	state day, under the name Chiari Malformation Awareness Month	CT
+International Underground Railroad Month	month of September	state day, under the name Underground Railroad Month	OH
+We Card Awareness Month	month of September	state day, under the name We Card Month	MI
+Chronic Obstructive Pulmonary Disease (COPD) Month	month of November	state day, under the name Chronic Obstructive Pulmonary Disease Awareness Month	IL
+Veterans Appreciation Month	month of November	state day, under the name Veterans' Month	FL
+Ohio Cystic Fibrosis Awareness Month	month of May	state day, under the name Cystic Fibrosis Awareness Month	OH
+Maternal Mental Health Month	May	state day, under the name Maternal Mental Health Awareness Month	CT
+Water Safety Awareness Month	month of May	state day, under the name Water Safety Month	SC
+Diffuse Intrinsic Pontine Glioma Day	May 17	state day, under the name Diffuse Intrinsic Pontine Glioma Awareness Day	CT
+Destroyer Escort Day in Ohio	third Saturday in June	state day, under the name Destroyer Escort Day	OH
+Disability History Month	October	state day, under the name Disability History and Awareness Month	MA
+Farm to School Month in Hawaii	month of October	state day, under the name Farm-to-School Month	HI
+German-American Heritage Month	month of October	state day, under the name German Heritage Month	MD
+Ohio Principals Month	month of October	state day, under the name Principals Month	OH
+Posttraumatic Stress Injury Awareness Day	June 27	state day, under the name Post-Traumatic Stress Injury Awareness Day	NC
+Oregon Post-Traumatic Stress Injury Awareness Day	June 27	state day, under the name Post-Traumatic Stress Injury Awareness Day	OR
+Massachusetts Maple Month	month of March	state day, under the name Connecticut Maple Month	MA
+National Agriculture Month	month of March	state day, under the name Food and Agriculture Month	KY
+South Carolina State Guard Week	first week of June	state day, under the name Garden Week	SC
+Washington state children's day	second Sunday in October	state day, under the name National Children's Day	WA
+Ohio Native Plant Month	month of April	state day, under the name Native Plant Month	OH
+Connecticut Native Plant Month	April	state day, under the name Native Plant Month	CT
+New Jersey Native Plants Month	month of April	state day, under the name Native Plant Month	NJ
+Oregon Native Plant Appreciation Month	April	state day, under the name Native Plant Month	OR
+New Hampshire Genocide Awareness Month	month of April	state day, under the name Genocide Awareness Month	NH
+School Library Media Month	month of April	state day, under the name School Library Month	MA
+Women Veterans Day	June 12	state day, under the name Women Veterans Recognition Day	OH TX
+Women Veterans Appreciation Day	June 12	state day, under the name Women Veterans Recognition Day	MO NJ
+Women's Veterans Day	June 12	state day, under the name Women Veterans Recognition Day	TN
+Armistice Day and Veterans' Day	November 11	state day, under the name Armistice Day or Veterans' Day	NM
+Muslim Heritage Month	month of January	state day, under the name Muslim American Heritage Month	NJ
+9/11 First Responders Day	September 11	state day, under the name First Responders Day	KY
+Texas First Responders Day	September 11	state day, under the name First Responders Day	TX
+Korean War Veterans Honor Day	June 25	state day, under the name Korean War Veterans Day	OR
+Day of the American Cowboy	fourth Saturday in July	state day, under the name National Day of the Cowboy	SD
+PANS and PANDAS Awareness Day	October 9	state day, under the name PANS/PANDAS Awareness Day	CT
+Post Traumatic Stress Disorder Awareness Month	month of June	state day, under the name Post-Traumatic Stress Injury Awareness Month	MI
+Men's Health Awareness Month	month of June	state day, under the name Men's Health Month	NJ
+Ukraine Independence Day	August 24	state day, under the name Ukrainian Independence Day	OH
+Uterine Fibroids Awareness Month	July	state day, under the name Uterine Fibroid Awareness Month	TX
+Day of Prayer in Illinois	first Thursday in May	state day, under the name Alaska Day of Prayer	IL
+West Virginia Day of Prayer	first Thursday in May	state day, under the name Alaska Day of Prayer	WV
+A Day of Prayer in New Jersey	first Thursday in May	state day, under the name Alaska Day of Prayer	NJ
+Bird Appreciation Day	March 21	state day, under the name Bird Day	MO
+New York State Teacher Day	first Tuesday in May	state day, under the name Teacher Appreciation Day	NY
+George Washington/Thomas Jefferson Birthday	February 15-21 (floating Monday)	state day, under the name Thomas Jefferson's birthday	AL
+Washington's and Lincoln's birthdays	third Monday in February	state day, under the name Washington's and Lincoln's Birthday	WY
+Texas Arbor Day	First Friday in November	state day, under the name Arbor Day	TX
+Arkansas Bird Day	April 26	state day, under the name Bird Day	AR
+Survivors of homicide victims awareness period	November 20 to December 20	state day, under the name Survivors of Homicide Victims Awareness Month	MA
+Francis Willard Day	September 28	state day, under the name Frances Willard Day	WI
+Hmong Special Guerrilla Unit (SGU) Veterans Remembrance Day	May 14	state day, under the name Hmong Special Guerrilla Units Remembrance Day	MI
+POW-MIA's Day	third Friday in September	state day, under the name POW/MIA Day	RI
+Prisoners of War and Missing in Action Recognition Day	third Friday of September	state day, under the name Prisoner of War and Missing in Action Day	AK
+Massachusetts Race Amity Day	second Sunday in June	state day, under the name Connecticut Race Amity Day	MA
+Maine Merchant Marine Day	May 22	state day, under the name United States Merchant Marine Day	ME
+New Hampshire D-Day Remembrance Day	June 6	state day, under the name D-Day Remembrance Day	NH
+Facioscapulohumeral Muscular Dystrophy Awareness Day	June 20	state day, under the name Facioscapulohumeral Muscular Dystrophy Day	MI
+First Responder Appreciation Day	September 27	state day, under the name First Responder Day	OR
+Robert M. La Follette, Sr. Day	June 14	state day, under the name Robert La Follette Sr. Day	WI
+Tennessee Lineworker Appreciation Day	second Monday in April	state day, under the name Missouri Lineworker Appreciation Day	TN
+Maine Korean War Veteran Recognition Day	July 27	state day, under the name Korean War Veteran Recognition Day	ME

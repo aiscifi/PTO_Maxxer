@@ -1,10 +1,11 @@
 """Collect every day from the source tables into caldata.json, each with a first-pass class, for every year in settings `years`.
-Sources: cal_q*.tsv (calendarr, first year) + cal_moves_<year>.tsv (later years), un_days.txt, added.tsv, world.json, regional.json,
+Sources: state_days.tsv (PTO-219), cal_q*.tsv (calendarr, first year) + cal_moves_<year>.tsv (later years), un_days.txt, added.tsv, world.json, regional.json,
 astro.json, months.tsv + months_years.tsv, sports.tsv, sky.tsv. Rules: rules.tsv stage "class". No data lives in this file; see source/*.tsv."""
 import json, re, glob, os, sys, datetime, unicodedata
 sys.path.insert(0, os.path.dirname(__file__))
 from tables import tsv, items, settings
 from rules import Rules
+import states
 
 YEARS = [int(y) for y in settings()['years'].split(',')]
 R = Rules()
@@ -92,6 +93,8 @@ for a in tsv('added.tsv'):
         e = {'d': a['date'], 'n': a['name'], 'c': a['class'], 'p': 1, 's': 'added'}
         if a.get('path'): e['path'] = a['path']
         entries.append(e)
+
+regional += states.rows(tsv('state_days.tsv'), YEARS)   # PTO-219: the state days, one row per state and year
 
 json.dump({'entries': entries, 'world': json.load(open('world.json')), 'regional': regional, 'astro': json.load(open('astro.json'))},
           open('caldata.json', 'w'), ensure_ascii=False, separators=(',', ':'))

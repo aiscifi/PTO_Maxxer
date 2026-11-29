@@ -1,0 +1,1695 @@
+# PTO-219: days, weeks and months a state designates that the tool did not already hold (the PTO-157 harvest; tools/state_merge.py wrote it).
+# rule: date <month> <day> | nth <month> <weekday 0-6, Sunday 0> <which, 9 = last> <days after> | week <month> <which, 9 = last> <1 = full week, from its Sunday>
+#   | easter <days after>. A week or a month is one entry on its first day (span). states: postal codes; dayoff: the states that give the day off.
+# src: state, or state_unv (unverified: a proclamation or resolution of one year, or a date taken from another state). wording: the date as harvested.
+name	rule	span	states	dayoff	src	wording	cite
+"Mighty Oregon" Day	date 3 10	day	OR		state	March 10	ORS 187.272
+'Olelo Hawai'i Month	date 2 1	month	HI		state	February	HRS 8-24
+1994 Genocide Against the Tutsi in Rwanda Remembrance Day	date 4 7	day	MI		state_unv	April 7	Governor's proclamation, 2026
+22q11.2 Deletion Syndrome Day	date 11 22	day	CT		state	November 22	10-29a(a)(90)
+4-H Week	nth 3 6 2 0	week	OH		state	week ending with the second Saturday in March	R.C. 5.2413
+529 Awareness Day	date 5 29	day	MI		state_unv	May 29	Governor's proclamation, 2026
+6888th Central Postal Directory Battalion Day	date 3 9	day	DE OH		state	March 9	1 Del. C. 610
+9/11 Heroes' Day	date 9 11	day	FL		state	September 11	Fla. Stat. 683.335
+A Day in the Life - Type 1 Diabetes Day	nth 11 4 4 -3	day	NJ		state	Monday before Thanksgiving	N.J. Stat. s. 36:2-342
+A Day of Prayer for Kentucky's Students	nth 9 3 9 0	day	KY		state	last Wednesday in September	KRS 2.148
+A Day of Remembrance: Japanese American Evacuation	date 2 19	day	CA		state	February 19	Gov. Code 6711
+A Day to Honor the Signing of the Americans with Disabilities Act	date 7 26	day	MI		state_unv	July 26	Governor's proclamation, 2026
+A Day to Remember	date 1 6	day	ME		state	January 6	1 M.R.S. s.150-W
+A Week to Remember Persons who have a Disability or are Shut-in	week 5 3 0	week	CT		state	third week in May	10-29a(a)(44)
+Abbey Gate Remembrance Day	date 8 26	day	OH		state	August 26	R.C. 5.63
+Abolition Commemoration Day	nth 7 1 2 0	day	NY		state	second Monday in July	Exec Law 168-A(3)
+Abraham Lincoln Day	date 2 12	day	TN		state	February 12	Tenn. Code 15-2-101
+Acadian Day	nth 11 4 4 1	day	LA	LA	state	Friday after Thanksgiving	La. R.S. 1:55(B)(3)
+Acupuncture and Herbal Medicine Day	date 10 24	day	MI		state_unv	October 24	Governor's proclamation, 2026
+Adrenal Disease Awareness Month	date 4 1	month	MI		state_unv	month of April	Governor's proclamation, 2026
+Adult Education and Family Literacy Week	date 9 13	week	MI		state_unv	week of September 13 to September 19	Governor's proclamation, 2026
+Adult Onset Disability Awareness Month	date 5 1	month	NJ		state	month of May	N.J. Stat. s. 36:2-88
+Adult Vaccine Preventable Disease Awareness and Improvement Month	date 8 1	month	NJ		state	month of August	N.J. Stat. s. 36:2-272
+Advance Directive Awareness Week	date 4 16	week	CT		state	week of April 16	10-29a(a)(96)
+Affordable Housing Awareness Month	date 9 1	month	NJ		state	month of September	N.J. Stat. s. 36:2-291
+African American Soldiers' Contribution to Building the Alaska Highway Day	date 10 25	day	AK		state	October 25	AS 44.12
+Ageism Awareness Day	date 10 9	day	MI		state_unv	October 9	Governor's proclamation, 2026
+Agent Orange Awareness Month	date 10 1	month	NJ		state	month of October	N.J. Stat. s. 36:2-192
+Agent Orange Health Awareness Month	date 8 1	month	WY		state	August	Wyo. Stat. s. 8-4-110(a)
+Agriculture Day	date 3 21	day	OH		state	March 21	R.C. 5.2414
+Agriculture Literacy Week	nth 11 4 3 0	week	TN		state	week including third Thursday in November	Tenn. Code 15-2-126
+Alabama Peace Officers' Memorial Day	nth 5 5 1 0	day	AL		state	first Friday in May	1-3-9
+Alaska Agriculture Day	nth 5 2 1 0	day	AK		state	first Tuesday of May	AS 44.12
+Alaska Firefighters' Day	date 10 9	day	AK		state	October 9	AS 44.12
+Alaska Flag Day	date 7 9	day	AK		state	July 9	AS 44.12
+Alaska History Week	week 3 1 0	week	AK		state	first week of March	AS 44.12
+Alaska Law Enforcement Officers' Day	date 1 9	day	AK		state	January 9	AS 44.12
+Alaska Mining Day	date 5 10	day	AK		state	May 10	AS 44.12
+Alaska National Guard Day	date 7 30	day	AK		state	July 30	AS 44.12
+Alaska Native Heritage Month	date 11 1	month	AK		state	month of November	AS 44.12
+Alaska Public Gardens Day	nth 5 1 9 -2	day	AK		state	Saturday preceding Memorial Day	AS 44.12
+Alaska Territorial Guard Day	date 10 18	day	AK		state	October 18	AS 44.12
+Alaska Wild Salmon Day	date 8 10	day	AK		state	August 10	AS 44.12
+Albert Pujols Day	date 1 16	day	MO		state	January 16	RSMo 9.373
+Albert Schweitzer's Reverence for Life Day	date 1 14	day	MA		state	January 14	M.G.L. c.6 s.12T
+Alcohol Awareness and Underage Drinking Prevention Month	date 4 1	month	MI		state_unv	month of April	Governor's proclamation, 2026
+Alcohol Awareness for New Jersey Youth Month	date 4 1	month	NJ		state	month of April	N.J. Stat. s. 36:2-178
+Alcohol Awareness Week	week 12 1 1	week	ME		state	first full week in December	1 M.R.S. s.125
+Alexander Disease Day	date 4 7	day	TN		state_unv	April 7	Tenn. Code 15-2-144
+Alice Paul Day	date 1 11	day	NJ		state	January 11	N.J. Stat. s. 36:2-371
+All for the Kids Awareness Day	date 5 15	day	OH		state	May 15	R.C. 5.238
+Alloimmunization and HDFN Awareness Day	date 3 12	day	MI		state_unv	March 12	Governor's proclamation, 2026
+Alpha Phi Alpha Day	date 12 4	day	MO NJ		state	December 4	RSMo 9.162
+Alpha-1 Antitrypsin Deficiency Awareness Month	date 11 1	month	OH		state	month of November	R.C. 5.2299
+Alpha-Gal Syndrome Awareness Month	date 5 1	month	MO		state	month of May	RSMo 9.420
+ALS Awareness Day	date 2 21	day	KY		state	February 21	KRS 2.234
+ALS Awareness Day	date 3 24	day	CO		state	March 24	
+ALS Awareness Day	nth 5 1 3 0	day	NJ		state	third Monday in May	N.J. Stat. s. 36:2-255
+Alzheimer's and Brain Awareness Month	date 6 1	month	OH		state	month of June	R.C. 5.244
+Alzheimer's and Related Dementias Awareness Day	date 4 8	day	LA		state_unv	April 8	2026 Regular Session HR 95
+Alzheimer's Awareness Day	nth 3 2 2 0	day	MO		state	second Tuesday in March	RSMo 9.160
+Alzheimer's Disease Awareness Day	nth 11 1 1 0	day	NJ		state	first Monday in November	N.J. Stat. s. 36:2-24
+Amateur Radio Week	date 6 22	week	MI		state_unv	week of June 22 to June 28	Governor's proclamation, 2026
+Ameloblastoma Awareness Day	date 3 20	day	OH		state	March 20	R.C. 5.2540
+American Allies Day	date 6 30	day	MN		state	June 30	Minn. Stat. 10.597
+American Creed Day	date 4 13	day	WI		state	April 13	Wis. Stat. 118.02(6)
+American Flag Week	date 6 7	day	NJ		state	June 7 to June 14	N.J. Stat. s. 36:2-2
+American Founders and Constitution Month	date 9 1	month	UT		state	September	63G-1-401(12)
+American Founders' Month	date 9 1	month	FL		state	month of September	Fla. Stat. 683.1455(1)
+American History Month	date 2 1	month	GA IL MA ME NH RI VT		state	month of February	O.C.G.A. 1-4-3
+American Indian Day	nth 9 1 4 0	day	TN		state	fourth Monday in September	Tenn. Code 15-2-106
+American Indian Heritage Day	date 9 24	day	RI		state	September 24	R.I. Gen. Laws 25-2-37
+American Indian Heritage Day	nth 10 1 2 0	day	AL	AL	state	second Monday in October	Ala. Code s. 1-3-8(a)(10)
+American Indian Heritage Day	nth 9 5 9 0	day	MT TX		state	last Friday in September	MCA 1-1-228
+American Indian Heritage Month	date 11 1	month	MD UT		state	month of November	Gen. Prov. 7-507
+American Indian Heritage Week	week 5 3 0	week	MA		state	third week of May	M.G.L. c.6 s.12I
+American Indian Month	date 11 1	month	VA		state	November	s. 2.2-3319
+American Loyalty Day	date 5 1	day	PA		state	May 1	44 P.S. 30
+American Patriotism Month	date 7 1	month	TX		state	July	Gov't Code 662.117
+American's Creed Day	date 4 13	day	WI	WI	state	April 13	
+AmeriCorps Week	date 3 8	week	MI		state_unv	week of March 8 to March 15	Governor's proclamation, 2026
+Amyloidosis Awareness Month	date 3 1	month	NJ		state	month of March	N.J. Stat. s. 36:2-476
+Andrew Jackson Day	date 3 15	day	TN		state	March 15	Tenn. Code 15-2-101
+Animal Care and Control Appreciation Week	week 4 2 1	week	UT		state	second full week of April	63G-1-401(7)
+Ann Petry Day	date 5 10	day	CT		state	May 10	10-29a(a)(110)
+Annapolis Charter Day	date 12 17	day	MD		state	December 17	Gen. Prov. 7-417
+Annie Glenn Communication Disorders Awareness Day	date 2 17	day	OH		state	February 17	R.C. 5.289
+Anniversary of death of General Lafayette	date 5 20	day	MA		state	May 20	M.G.L. c.6 s.12H
+Anniversary of death of General Pulaski	date 10 11	day	MA		state	October 11	M.G.L. c.6 s.12B
+Anniversary of enlistment of Deborah Samson	date 5 23	day	MA		state	May 23	M.G.L. c.6 s.12FF
+Anniversary of Mecklenburg Declaration of Independence	date 5 20	day	NC	NC	state	May 20	G.S. 103-4(a)(6)
+Anniversary of signing of Halifax Resolves	date 4 12	day	NC	NC	state	April 12	G.S. 103-4(a)(4)
+Anniversary of the birthdays of Lincoln and Washington	nth 2 1 3 0	day	SD	SD	state	third Monday in February	S.D. Codified Laws s.1-5-1
+Anthony J. Dimond Day	date 11 30	day	AK		state	November 30	AS 44.12
+Anti-Bullying Month	date 10 1	month	KY		state	month of October	KRS 2.227
+Anti-Hunger Day	date 5 19	day	LA		state_unv	May 19	2026 Regular Session SCR 56
+Antibiotic Awareness Week	date 11 18	week	MI		state_unv	week of November 18 to November 24	Governor's proclamation, 2026
+Aortic Aneurysm Awareness Day	date 2 13	day	OH		state	February 13	R.C. 5.2521
+Appendix Cancer Awareness Month	date 8 1	month	MI		state_unv	month of August	Governor's proclamation, 2026
+Apprenticeship Week	date 4 26	week	MI		state_unv	week of April 26 to May 2	Governor's proclamation, 2026
+Aquatic Invasive Species Awareness Week	date 6 29	week	MI		state_unv	week of June 29 to July 5	Governor's proclamation, 2026
+Arbor and Bird Day	nth 4 5 9 0	day	IL MA		state	last Friday in April	5 ILCS 490/10
+Arbor Day	date 2 22	day	TX		state_unv	February 22	Tex. Rev. Civ. Stat. art. 4607
+Arbor Day	date 3 7	day	CA		state	March 7	Gov. Code 6710
+Arbor Day	date 4 29	day	WI	WI	state	April 29	
+Arbor Day	nth 1 5 3 0	day	FL		state	third Friday in January	Fla. Stat. 683.04
+Arbor Day	nth 11 5 1 0	day	HI TX		state	first Friday in November	HRS 8-7
+Arbor Day	nth 12 5 1 0	day	SC		state	first Friday in December	S.C. Code 53-3-10
+Arbor Day	nth 3 1 3 0	day	AR		state	third Monday in March	Ark. Code s. 1-5-106
+Arbor Day	nth 3 5 2 0	day	NM		state	second Friday in March	NM Stat 12-5-1
+Arbor Day	nth 4 1 9 0	day	WY		state	last Monday in April	Wyo. Stat. s. 8-4-102(a)
+Arbor Day	nth 4 5 1 0	day	MO		state	first Friday in April	RSMo 9.100
+Arbor Day	nth 4 5 3 0	day	CO		state	third Friday in April	C.R.S. 24-11-104
+Arbor Day	nth 5 5 1 0	day	ND VT		state	first Friday in May	N.D.C.C. 1-03-07
+Arbor Day and Arbor Week	nth 4 5 9 0	day	IA		state	last Friday in April	Iowa Code ch. 1C
+Arbor Week	date 3 15	week	NC		state	week containing March 15	G.S. 103-6
+Arbor Week	nth 4 5 9 0	week	IA		state	week in which the last Friday in April falls	Iowa Code 1C.10
+Archeological Awareness and Historic Preservation Month	date 5 1	month	NV		state	May	NRS 236.075
+Are You Dense? Breast Cancer Awareness Day	date 10 30	day	CT		state	October 30	10-29a(a)(67)
+Arkansas Teachers' Day	nth 3 2 1 0	day	AR		state	first Tuesday in March	Ark. Code s. 1-5-106
+Armed Services, Peace Officer, First Responder, and Dual Service Recognition Day	date 11 10	day	OH		state	November 10	R.C. 5.28
+Armenian Genocide Remembrance Day	date 4 24	day	MI		state_unv	April 24	Governor's proclamation, 2026
+Armenian Martyrs' Day	date 4 24	day	MA		state	April 24	M.G.L. c.6 s.15II
+Armenian-American Heritage Month	date 4 1	month	MA		state	month of April	M.G.L. c.6 s.15WWWW
+Armistice Day (Veterans Day) school exercises	date 11 11	day	MS		state	November 11	Miss. Code Ann. 3-3-7(5)
+Armistice Day or Veterans' Day	date 11 11	day	MS NJ NM	MS NJ NM	state	November 11	Miss. Code Ann. 3-3-7(1)
+Army and Navy Union Day	nth 12 6 2 0	day	MA		state	second Saturday in December	M.G.L. c.6 s.12T
+Aromatic L-Amino Acid Decarboxylase Deficiency Awareness Day	date 10 23	day	OH		state	October 23	R.C. 5.2538
+Arthritis Awareness Day	nth 10 0 3 0	day	MA		state	third Sunday in October	M.G.L. c.6 s.15KKKK
+Arthritis Awareness Month	date 5 1	month	NJ		state	month of May	N.J. Stat. s. 36:2-442
+Arthrogryposis Multiplex Congenita Awareness Day	date 6 30	day	KY LA UT		state	June 30	KRS 2.236
+Ashley Johnson-Barr Day	date 3 12	day	AK		state	March 12	AS 44.12
+Asian Culture Day	date 5 18	day	NV		state	May 18	NRS 236.032
+Asian Pacific American Heritage Month	date 5 1	month	NJ		state	month of May	N.J. Stat. s. 36:2-196
+ASK (Asking Saves Kids) Day	date 6 21	day	NJ		state	June 21	N.J. Stat. s. 36:2-303
+Asperger's Syndrome Awareness Week	week 4 2 1	week	NJ		state	second full week of April	N.J. Stat. s. 36:2-167
+Assistance Animal Recognition Day	nth 8 3 2 0	day	NJ		state	Wednesday of second week in August	N.J. Stat. s. 36:2-213
+Asthma and Allergy Awareness Month	date 5 1	month	LA		state_unv	month of May	2026 Regular Session HR 211
+Asthma Awareness Month	date 5 1	month	NJ OH		state	month of May	N.J. Stat. s. 36:2-301
+Attention Deficit/Hyperactivity Disorder Awareness Day	date 1 21	day	NJ		state	January 21	N.J. Stat. s. 36:2-230
+Aunt's and Uncle's Day	nth 4 0 2 0	day	MA		state	second Sunday in April	M.G.L. c.6 s.12T
+Austrian-American Day	date 5 15	day	CT		state	May 15	10-29a(a)(36)
+Autism Acceptance Week	week 4 1 1	week	IL		state	first full week of April	5 ILCS 490/137
+Autism Awareness Month	date 4 1	month	CO		state	month of April	SJR17-036 (2017 Regular Session)
+Autistic Awareness Month	date 4 1	month	MA		state	month of April	M.G.L. c.6 s.15LLLL
+Autoimmune Awareness Month	date 3 1	month	MI		state_unv	month of March	Governor's proclamation, 2026
+Avalanche Awareness Month	date 11 1	month	AK		state	month of November	AS 44.12
+Avalanche Awareness Week	week 12 1 1	week	UT		state	first full week of December	63G-1-401(16)
+Awareness Day for Individuals with Intellectual and Developmental Disabilities	date 3 1	month	CO		state_unv	month of March	
+Aynor Harvest Hoe-Down Festival Weekend	nth 9 6 3 0	day	SC		state	third Saturday in September	S.C. Code 53-3-125
+Baha'i New Year's Day	date 3 21	day	HI		state	March 21	HRS 8-4.5
+Baker Service Appreciation Day	date 4 16	day	MO		state	April 16	RSMo 9.387
+Barber Recognition Day	date 6 1	day	CT		state	June 1	10-29a(a)(128)
+Barber, Beauty, and Health Month	date 4 1	month	TN		state	month of April	Tenn. Code 15-2-136
+Barbers' Day	nth 2 3 3 0	day	SC		state	third Wednesday in February	S.C. Code 53-3-225
+Bartter Syndrome Awareness Day	date 5 30	day	OH		state	May 30	R.C. 5.2517
+Bastogne Day	date 12 16	day	NY		state	December 16	Exec Law 168-A(3)
+Bataan-Corregidor Day	date 4 9	day	MA		state	April 9	M.G.L. c.6 s.15Z
+Battle of Plattsburgh Day	date 9 11	day	NY		state	September 11	Exec Law 168-A(3)
+Battle of St. Louis Memorial Day	date 5 26	day	MO		state	May 26	RSMo 9.117
+Battleship Massachusetts Memorial Day	nth 6 6 9 0	day	MA		state	last Saturday in June	M.G.L. c.6 s.15M
+Believe in Gianna Day	date 11 13	day	MO		state	November 13	RSMo 9.401
+Better Hearing and Speech Month	date 5 1	month	OH		state	month of May	R.C. 5.2281
+Betty L. Thompson Day	date 12 3	day	MO		state	December 3	RSMo 9.340
+Bike and Roll to School Day	date 5 6	day	MI		state_unv	May 6	Governor's proclamation, 2026
+Biliary Atresia Awareness Day	date 10 1	day	MO		state	October 1	RSMo 9.350
+Bill Elliott Day	date 10 8	day	GA		state	October 8	O.C.G.A. 1-4-15
+Bill of Rights Day in New Jersey	date 11 20	day	NJ		state	November 20	N.J. Stat. s. 36:2-48
+Billy Frank Jr. day	date 3 9	day	WA		state	March 9	RCW 1.16.050(7)
+Bird Day	date 3 21	day	MO PA		state	March 21	44 P.S. 34
+Bird Day	date 4 26	day	AR ND		state	April 26	N.D.C.C. 1-03-08
+Bird Day	nth 10 4 2 0	day	GA		state	second Thursday in October	O.C.G.A. 1-4-5
+Birth Defects Awareness Month	date 1 1	month	MI		state_unv	month of January	Governor's proclamation, 2026
+Birthday of William Penn	date 10 24	day	PA		state	October 24	44 P.S. 22
+Black Babywearing Week	date 6 15	week	MI		state_unv	week of June 15 to June 21	Governor's proclamation, 2026
+Black Infant Mortality Awareness Week	date 9 14	week	MI		state_unv	week of September 14 to September 20	Governor's proclamation, 2026
+Black Maternal Health Week	date 4 11	week	LA MI		state_unv	week of April 11 to April 17	2026 Regular Session HR 145
+Black Maternal Health Week	date 4 11	day	MO		state	April 11 to April 17	RSMo 9.210
+Black Midwives Day	date 3 14	day	MI		state_unv	March 14	Governor's proclamation, 2026
+Bleeding Disorders Awareness Month	date 3 1	month	NJ OH TX		state	month of March	N.J. Stat. s. 36:2-325
+Blindness Awareness Month	date 10 1	month	NJ		state	month of October	N.J. Stat. s. 36:2-117
+Blood Cancer Awareness Month	date 9 1	month	SC		state	month of September	S.C. Code 53-3-320
+Blood Donor Awareness Month	date 1 1	month	MO OH		state	month of January	RSMo 9.025
+Blood donor day	date 12 18	day	WA		state	December 18	RCW 1.16.050(7)
+Blue Star Mother's Day	nth 5 0 2 7	day	NH		state	first Sunday after Mother's Day	RSA 4:13-r
+Blue Star Mothers and Families Day	nth 7 0 4 0	day	OH		state	fourth Sunday in July	R.C. 5.235
+Blue Star Mothers Month	date 5 1	month	MA		state	month of May	M.G.L. c.6 s.15UUUUU
+Blue Tie Day	date 6 13	day	TX		state	June 13	Gov't Code 662.078
+Bluegrass Day	nth 5 6 4 0	day	TN		state	fourth Saturday in May	Tenn. Code 15-2-112
+Bob Bartlett Day	date 4 20	day	AK		state	April 20	AS 44.12
+Bob Hope Day	date 5 29	day	CT		state	May 29	10-29a(a)(73)
+Bone Health and Osteoporosis Month	date 5 1	month	CT		state	May	10-29a(a)(108)
+Bone marrow donor programs recognition day	date 4 8	day	VA		state	April 8	s. 2.2-3312
+Boring and Dull Day	date 8 9	day	OR		state	August 9	ORS 187.251
+Bosnian Genocide Remembrance Day	date 7 11	day	CT		state	July 11	10-29a(a)(112)
+Boston Massacre anniversary	date 3 5	day	MA		state	March 5	M.G.L. c.6 s.12D
+Bracero Program Day	date 8 4	day	OR		state	August 4	ORS 187.267
+Braille Literacy Month	date 1 1	month	MI		state_unv	month of January	Governor's proclamation, 2026
+Brain Aneurysm Awareness Month	date 9 1	month	CT IL MA MO NJ OH TN		state	September	10-29a(a)(99)
+Brain Cancer Awareness Month	date 5 1	month	OH		state	month of May	R.C. 5.2313
+Brain Injury Awareness Month	date 3 1	month	MI NJ		state	month of March	Governor's proclamation, 2026
+Breast Cancer Awareness Day	nth 10 6 1 0	day	MO		state	first Saturday in October	RSMo 9.371
+Breast Reconstruction Advocacy and Education Day (BRAVE Day)	date 3 21	day	TX		state	March 21	Gov't Code 662.069
+Breast Reconstruction Awareness Day	nth 10 3 3 0	day	TX		state	Third Wednesday in October	Gov't Code 662.068
+Breastfeeding Month	date 8 1	month	MI		state_unv	month of August	Governor's proclamation, 2026
+Brian Sicknick Day	date 7 30	day	NJ		state	July 30	N.J. Stat. s. 36:2-490
+Brothers and Sisters' Day	nth 8 6 3 0	day	OH		state	third Saturday in August	R.C. 5.2248
+Buddha Day	date 4 8	day	HI		state	April 8	HRS 8-4
+Buffalo Soldiers Heritage Month	date 7 1	month	TX		state	July	Gov't Code 662.101
+Building Safety Month	date 5 1	month	MI		state_unv	month of May	Governor's proclamation, 2026
+Bullying Awareness Day	date 9 23	day	WI	WI	state	September 23	
+Bullying Awareness Day	nth 9 3 4 0	day	WI		state	Wednesday of the fourth week in September	Wis. Stat. 118.02(9t)
+Buy Local Week	week 7 9 1	week	NJ		state	last full week of July	N.J. Stat. s. 36:2-359
+Buy Missouri Week	nth 10 6 2 0	week	MO		state_unv	week beginning second Saturday in October	RSMo 9.277
+Cable Technician Recognition Day	date 9 8	day	CT		state	September 8	10-29a(a)(83)
+Cabrillo Day	date 9 28	day	CA		state	September 28	Gov. Code 6708
+Cadet Nurse Corps Day	date 6 15	day	CT		state	June 15	10-29a(a)(87)
+California Day of Remembrance of the Armenian Genocide	date 4 24	day	CA		state	April 24	Gov. Code 6720
+Canada Appreciation Day	date 7 1	day	CT		state	July 1	10-29a(a)(60)
+Cancer Awareness Week	date 11 1	day	ME		state	November 1 to November 7	1 M.R.S. s.150
+Cancer Awareness Week	week 1 2 0	week	NJ		state	second week of January	N.J. Stat. s. 18A:40-32
+Cancer Prevention Day	date 2 4	day	NH		state	February 4	RSA 4:13-v
+Cancer Prevention Month	date 2 1	month	NH		state	month of February	RSA 4:13-v
+Candle Safety Day	nth 12 1 2 0	day	MA		state	second Monday in December	M.G.L. c.6 s.12XX
+Canine Veterans Day	date 3 13	day	NH		state	March 13	RSA 4:13-s
+Cape Verdian Recognition Week	date 7 2	day	RI		state	July 2 to July 9	R.I. Gen. Laws 25-2-23
+Carbon Monoxide Safety and Awareness Month	date 11 1	month	MI		state_unv	month of November	Governor's proclamation, 2026
+Cardiac Amyloidosis Recognition Month	date 3 1	month	OH		state	month of March	R.C. 5.2524
+Cardiovascular Disease and Type 2 Diabetes Awareness Month	date 11 1	month	MO		state_unv	month of November	RSMo 9.290
+Cardiovascular Health Awareness Day	date 2 14	day	OH		state	February 14	R.C. 5.2540
+Career Exploration and Awareness Month	date 4 1	month	MI		state_unv	month of April	Governor's proclamation, 2026
+Career-Technical Education and Skilled Workforce Development Month	date 3 1	month	OH		state	month of March	R.C. 5.2295
+Careers in Construction Month	date 10 1	month	MI		state_unv	month of October	Governor's proclamation, 2026
+Caregiver Appreciation Day	date 9 15	day	MO		state	September 15	RSMo 9.348
+Caregiver Recognition Day	nth 11 6 1 0	day	HI		state	first Saturday in November	HRS 8-17
+Caribbean Heritage Month	date 8 1	month	MD		state	month of August	Gen. Prov. 7-504
+Caribbean Week	week 8 9 0	week	MA		state	last week of August	M.G.L. c.6 s.15QQQ
+Carolina Day	date 6 28	day	SC		state	June 28	S.C. Code 53-3-140
+Case Management Week	date 10 11	week	MI		state_unv	week of October 11 to October 17	Governor's proclamation, 2026
+Casimir Pulaski Day	date 3 4	day	WI	WI	state	March 4	Wis. Stat. 118.02(5)
+Celebrate Babies Week	date 10 19	week	MI		state_unv	week of October 19 to October 23	Governor's proclamation, 2026
+Celia Day	nth 4 2 2 0	day	MO		state	second Tuesday in April	RSMo 9.388
+Celiac Awareness Day	nth 5 3 2 0	day	MO		state	second Wednesday in May	RSMo 9.235
+Celiac Disease Awareness Month	date 5 1	month	MI		state_unv	month of May	Governor's proclamation, 2026
+Certified Nurse Anesthetists Week	date 1 18	week	MI		state_unv	week of January 18 to January 24	Governor's proclamation, 2026
+Certified Public Accountant (CPA) Week	date 11 9	week	MI		state_unv	week of November 9 to November 13	Governor's proclamation, 2026
+Cervical Cancer Awareness Month	date 1 1	month	MI		state_unv	month of January	Governor's proclamation, 2026
+Chaldean American Month	date 4 1	month	MI		state_unv	month of April	Governor's proclamation, 2026
+Chaplains Day	nth 5 0 1 0	day	IL		state	first Sunday in May	5 ILCS 490/20
+Charles Follis Day	date 2 3	day	OH		state	February 3	R.C. 5.265
+Charlie Parker Day	date 3 12	day	MO		state	March 12	RSMo 9.513
+Charter Day	date 3 14	day	PA		state	March 14	44 P.S. 28
+Cherokee Strip Day	date 9 16	day	OK		state	September 16	25 O.S. s.25-82.2
+Cherry Blossom Day	nth 3 6 3 0	day	OR		state	third Saturday in March	ORS 187.212
+Chesapeake Bay Awareness Week	week 6 2 0	week	MD		state	second week of June	Gen. Prov. 7-601
+Chester Greenwood Day	date 12 21	day	ME		state	December 21	1 M.R.S. s.117
+Chiari Malformation Awareness Month	date 9 1	month	CT MI		state	month of September	Governor's proclamation, 2026
+Child and Adult Care Food Program Week	date 3 15	week	MI		state_unv	week of March 15 to March 21	Governor's proclamation, 2026
+Child Appreciation Month	date 5 1	month	NJ		state	month of May	N.J. Stat. s. 36:2-68
+Child Care Worker Appreciation Week in Ohio	date 4 19	week	OH		state	week including April 19	R.C. 5.2211
+Child Nutrition Week	week 1 9 0	week	MA		state	last week of January	M.G.L. c.6 s.15X
+Child Safety Month	date 4 1	month	TX		state	April	Gov't Code 662.105
+Child Support Month	date 8 1	month	MI		state_unv	month of August	Governor's proclamation, 2026
+Child Welfare Professionals Recognition Day	nth 5 1 2 0	day	FL		state	second Monday in May	Fla. Stat. 683.331
+Childhood Apraxia of Speech Awareness Day	date 5 14	day	OH		state	May 14	R.C. 5.2281
+Childhood Asthma Awareness Day	date 5 5	day	OH		state	May 5	R.C. 5.258
+Childhood Cancer Awareness Day	date 9 1	day	GA		state_unv	September 1	O.C.G.A. 1-4-23
+Childhood Obesity Prevention Month	date 3 1	month	NJ		state	month of March	N.J. Stat. s. 36:2-153
+Children and Youth Day	nth 10 0 1 0	day	HI		state	first Sunday in October	HRS 8-11
+Children and Youth Month	date 10 1	month	HI		state	October	HRS 8-11
+Children's Day	nth 10 0 1 0	day	GA		state	first Sunday in October	O.C.G.A. 1-4-8
+Children's Day	nth 6 0 1 0	day	NY		state	first Sunday in June	Exec Law 168-A(3)
+Children's Day	nth 9 5 9 0	day	ME		state	last Friday in September	1 M.R.S. s.134
+Children's Day/El Dia de los Ninos	date 4 30	day	ID		state	April 30	73-108A
+Children's Dental Health Month	date 2 1	month	NJ		state	month of February	N.J. Stat. s. 36:2-171
+Children's Environmental Health Day	nth 10 4 2 0	day	NH		state	second Thursday of October	RSA 4:13-ee
+Children's Grief Awareness Day	nth 11 4 3 0	day	NJ		state	third Thursday in November	N.J. Stat. s. 36:2-241
+Children's Memorial Day	date 5 25	day	NJ		state	May 25	N.J. Stat. s. 36:2-40
+Children's Product Safety Awareness Month	date 11 1	month	NJ		state	month of November	N.J. Stat. s. 36:2-208
+Cholangiocarcinoma Awareness Day	date 2 12	day	OH		state	February 12	R.C. 5.2529
+Chris Sifford Day	date 8 6	day	MO		state	August 6	RSMo 9.367
+Christa Corrigan McAuliffe Day	date 5 24	day	CT		state	May 24	10-29a(a)(41)
+Christmas Eve and Day after Christmas	date 12 22	day	NC	NC	state	December 22-28 (floating; three consecutive days, adjusted if weekend)	
+Christopher Columbus Day	nth 10 1 2 0	day	IL LA MN	IL LA	state	second Monday in October	5 ILCS 490/35
+Christopher Columbus' birthday	date 10 12	day	WI		state	October 12	Wis. Stat. 118.02(12)
+Chronic Obstructive Pulmonary Disease Awareness Month	date 11 1	month	IL MI NJ OR		state	month of November	Governor's proclamation, 2026
+Chronic Traumatic Encephalopathy Awareness Day	date 1 30	day	OH		state	January 30	R.C. 5.2512
+Citizenship Day	nth 5 0 3 0	day	IL		state	third Sunday in May	5 ILCS 490/25
+Civic Health Month	date 8 1	month	NJ		state	month of August	N.J. Stat. s. 36:2-451
+Civic Learning Week	date 3 9	week	MI		state_unv	week of March 9 to March 13	Governor's proclamation, 2026
+Civil Liberties and the Constitution Day	date 1 30	day	HI		state	January 30	HRS 8-3.4
+Civil liberties day of remembrance	date 2 19	day	WA		state	February 19	RCW 1.16.050(7)
+Civil Rights Week	date 12 8	day	MA		state	December 8 to December 15	M.G.L. c.6 s.12P
+Civil War Veterans Recognition Month	date 5 1	month	NJ		state	month of May	N.J. Stat. s. 36:2-379
+Civilian Conservation Corps Day	date 3 31	day	MA		state	March 31	M.G.L. c.6 s.15OOOO
+Clara Barton Week	date 12 25	week	MA		state	week beginning December 25	M.G.L. c.6 s.15YYY
+Clarence 'Coach C' Collins Day	date 7 30	day	NJ		state	July 30	N.J. Stat. s. 36:2-500
+Clarence Clemons Day	date 1 11	day	NJ		state	January 11	N.J. Stat. s. 36:2-211
+Clean Energy Week	date 9 14	week	MI		state_unv	week of September 14 to September 18	Governor's proclamation, 2026
+Clean Out the Medicine Cabinet Month	date 4 1	month	UT		state	April	63G-1-401(6)
+Clean Water Week	week 10 3 0	week	GA		state_unv	third week in October	O.C.G.A. 1-4-11
+Cleaning Week	date 3 22	week	MI		state_unv	week of March 22 to March 28	Governor's proclamation, 2026
+Cleft and Craniofacial Awareness and Prevention Month	date 7 1	month	NJ		state	month of July	N.J. Stat. s. 36:2-488
+Clinical Nurse Specialist Recognition Week	date 9 1	week	MI		state_unv	week of September 1 to September 7	Governor's proclamation, 2026
+Clog Dancing Day	date 8 8	day	SC		state	August 8	S.C. Code 53-3-290
+Clubfoot Day	date 6 3	day	CT		state	June 3	10-29a(a)(93)
+Coal Miners Appreciation Week	week 8 3 0	week	KY		state	third week of August	KRS 2.237
+Coal Miners Memorial Day	date 11 13	day	IL		state	November 13	5 ILCS 490/30
+Coal Truck Driver Appreciation Day	nth 8 1 4 0	day	KY		state_unv	Monday of the fourth week of August	KRS 2.237
+Coast Guard Week	week 8 1 0	week	NJ		state	first week in August	N.J. Stat. s. 36:2-266
+Cold War Victory Day	date 5 1	day	ME		state	May 1	1 M.R.S. s.150-A
+College Savings Month	date 9 1	month	MI		state_unv	month of September	Governor's proclamation, 2026
+Colonel Freeman McGilvery Day	nth 9 6 1 0	day	ME		state	first Saturday of September	1 M.R.S. s.141
+Color the World Orange Day	date 11 2	day	MI		state_unv	November 2	Governor's proclamation, 2026
+Colorado Day	nth 8 1 1 0	day	CO		state	first Monday of August	C.R.S. 24-11-111
+Colorado Youth Entrepreneurship Awareness Week	week 6 1 0	week	CO		state_unv	first week of June	
+Columbus Day / Fraternal Day / American Indian Heritage Day	nth 10 1 2 0	day	AL	AL	state	October 8-14 (floating Monday)	
+Columbus Day and Farmers' Day	nth 10 1 2 0	day	FL	FL	state	second Monday in October	Fla. Stat. 683.01(1)(q)
+Columbus Day and Yorktown Victory Day	nth 10 1 2 0	day	VA	VA	state	second Monday in October	s. 2.2-3300
+Combat Veterans' Day	nth 4 6 3 0	day	RI		state	third Saturday in April	R.I. Gen. Laws 25-2-43
+Commodore John Barry Day	date 9 13	day	MA NJ		state	September 13	M.G.L. c.6 s.12E
+Commonwealth Cleanup week	week 3 4 0	week	KY		state	fourth week of March	KRS 2.255
+Commonwealth Day of Prayer	nth 5 4 1 0	day	VA		state	first Thursday in May	s. 2.2-3305
+Community College Month	date 4 1	month	MI		state_unv	month of April	Governor's proclamation, 2026
+Community Dispute Resolution Day	date 10 15	day	MI		state_unv	October 15	Governor's proclamation, 2026
+Community Health Worker Appreciation Month	date 8 1	month	MI		state_unv	month of August	Governor's proclamation, 2026
+Community Risk Reduction Week	date 1 20	week	MI		state_unv	week of January 20 to January 26	Governor's proclamation, 2026
+Complex Regional Pain Syndrome Awareness Month	date 11 1	month	OH		state	month of November	R.C. 5.2271
+Compost Awareness Week	date 5 3	week	MI		state_unv	week of May 3 to May 9	Governor's proclamation, 2026
+Computer Science Education Week	date 12 8	week	MI		state_unv	week of December 8 to December 15	Governor's proclamation, 2026
+Concussion Awareness Day	nth 9 5 3 0	day	NJ		state	third Friday in September	N.J. Stat. s. 36:2-309
+Congenital Adrenal Hyperplasia Awareness Month	date 6 1	month	NJ		state	month of June	N.J. Stat. s. 36:2-226
+Congenital Cytomegalovirus Awareness Month	date 6 1	month	OH		state	month of June	R.C. 5.2518
+Congenital Diaphragmatic Hernia Week	date 7 17	week	OH		state	week including July 17	R.C. 5.2280
+Congenital Heart Defect Awareness Week	date 2 7	day	OH		state	February 7 to February 14	R.C. 5.2530
+Congenital Heart Disease Awareness Week	date 2 7	week	MI		state_unv	week of February 7 to February 14	Governor's proclamation, 2026
+Connecticut Aviation Pioneer Day	date 5 25	day	CT		state	May 25	10-29a(a)(47)
+Connecticut Liver Health Day	date 4 19	day	CT		state	April 19	10-29a(a)(138)
+Connecticut Microbiome Day	date 6 27	day	CT		state	June 27	10-29a(a)(130)
+Connecticut Older Horse Week	week 5 4 0	week	CT		state	fourth week in May	10-29a(a)(88)
+Connecticut Recipients of the Medal of Honor Day	date 7 12	day	CT		state	July 12	10-29a(a)(132)
+Conservation District Day	date 7 17	day	MI		state_unv	July 17	Governor's proclamation, 2026
+Conservation Officer Appreciation Day	date 3 15	day	MI		state_unv	March 15	Governor's proclamation, 2026
+Constitution Day	date 1 31	day	MO		state	January 31	RSMo 9.142
+Constitution Week	date 9 17	day	NJ VA		state	September 17 to September 23	N.J. Stat. s. 36:2-307
+Constitution Week	date 9 17	week	MI		state_unv	week of September 17 to September 23	Governor's proclamation, 2026
+Constitution Week	week 9 3 0	week	NV		state	third week in September	NRS 236.035
+Consumer Protection Week	week 3 1 0	week	NJ		state	first week of March	N.J. Stat. s. 36:2-271
+Cooperative Education and Internship Month	date 2 1	month	MI		state_unv	month of February	Governor's proclamation, 2026
+Coretta Scott King Day	date 4 27	day	NY		state	April 27	Exec Law 168-A(3)
+Correctional Officers Appreciation Week	date 5 3	week	MI		state_unv	week of May 3 to May 9	Governor's proclamation, 2026
+Corrections Officer Day	date 7 30	day	NJ		state	July 30	N.J. Stat. s. 36:2-187
+Corsair Day	date 5 29	day	CT		state	May 29	10-29a(a)(49)
+Court Reporting and Captioning Week	date 2 7	week	MI		state_unv	week of February 7 to February 14	Governor's proclamation, 2026
+COVID-19 Heroes and Memorial Day	date 3 4	day	TX		state	March 4	Gov't Code 662.085
+COVID-19 Heroes Day	date 3 9	day	NJ		state	March 9	N.J. Stat. s. 36:2-402
+Craniofacial Acceptance Month	date 9 1	month	MI OH		state	month of September	Governor's proclamation, 2026
+Crash Responder Safety Week	date 11 2	week	MI		state_unv	week of November 2 to November 6	Governor's proclamation, 2026
+Crater Lake National Park Day	date 5 22	day	OR		state	May 22	ORS 187.293
+Cri du Chat Awareness Day	date 5 5	day	MI		state_unv	May 5	Governor's proclamation, 2026
+Crime Prevention Month	date 10 1	month	OH		state	month of October	R.C. 5.2257
+Crime Victim and Advocate Commemorative Day	date 4 3	day	MD		state	April 3	Gen. Prov. 7-403
+Crime Victims' Rights Week	week 4 9 1	week	NJ		state	last full week of April	N.J. Stat. s. 36:2-163
+Crisis Professionals Day	nth 5 3 4 0	day	NJ		state	fourth Wednesday in May	N.J. Stat. s. 36:2-459
+Crispus Attucks Day	date 3 5	day	NJ		state	March 5	N.J. Stat. s. 36:2-1
+Crohn's and Colitis Awareness Week	week 12 1 0	week	OH		state	first week of December	R.C. 5.2240
+Csar Chvez Day (incorp: Farmworkers Day)	date 3 31	day	CA	CA	state	March 31	
+CTX Awareness Day	date 9 17	day	MI		state_unv	September 17	Governor's proclamation, 2026
+Culinary Careers Month	date 7 1	month	MI		state_unv	month of July	Governor's proclamation, 2026
+Cure all Cancer Month	date 8 1	month	NH		state	month of August	RSA 4:13-v
+Cystic Fibrosis Awareness Month	date 5 1	month	MA MI NJ OH OR		state	month of May	M.G.L. c.6 s.15EEEEEE
+Cystic Fibrosis Week	week 9 3 1	week	MA		state	third full week of September	M.G.L. c.6 s.15K
+D-Day Remembrance Day	date 6 6	day	NH TN		state	June 6	Tenn. Code 15-2-137
+D.A.R.E. Day	nth 4 4 2 0	day	IL		state	second Thursday in April	5 ILCS 490/37
+Dad Week	date 6 9	week	MI		state_unv	week of June 9 to June 15	Governor's proclamation, 2026
+Dairy Week	week 6 9 1	week	NJ		state	last full week of June	N.J. Stat. s. 36:2-357
+Dandy-Walker Syndrome Awareness Day	date 5 11	day	UT		state	May 11	63G-1-401(4)(f)
+Dangers of Inflation Awareness Day	date 4 15	day	MO		state	April 15	RSMo 9.177
+Dark Sky Week	date 4 13	week	MI		state_unv	week of April 13 to April 20	Governor's proclamation, 2026
+Data Privacy Week	date 1 26	week	MI		state_unv	week of January 26 to January 30	Governor's proclamation, 2026
+Dauphine Day	date 4 21	day	RI		state	April 21	R.I. Gen. Laws 25-2-17
+Day of Appreciation for American Indians	nth 11 4 4 -1	day	VA		state	Wednesday immediately preceding Thanksgiving	s. 2.2-3319
+Day of Prayer	nth 5 4 1 0	day	AK IL NJ WV		state	first Thursday of May	AS 44.12
+Day of Racial Healing	date 1 20	day	MI		state_unv	January 20	Governor's proclamation, 2026
+Day of recognition for direct care staffs and long-term care professionals	nth 6 3 2 0	day	VA		state	second Wednesday of June	s. 2.2-3311.1
+Day of recognition for early childhood and day-care providers	nth 5 0 2 -2	day	VA		state	Friday before Mother's Day	s. 2.2-3311
+Day of Remembrance for Incarceration of Japanese Americans	date 2 19	day	UT		state	February 19	63G-1-401(4)(b)
+Day of the Girl	date 10 11	day	NJ		state	October 11	N.J. Stat. s. 36:2-438
+Day of the Horse	date 3 5	day	IL		state	March 5	5 ILCS 490/196
+Day of the Teacher	nth 5 3 2 0	day	CA	CA	state	May 8-14 (floating Wednesday)	
+Day to remember the September 11, 2001 attacks and honor law enforcement and firefighters	date 9 11	day	WI		state	September 11	Wis. Stat. 118.02(7w)
+Deaf Awareness Month	date 9 1	month	MO		state	month of September	RSMo 9.182
+Deaf Culture Week	week 9 9 1	week	ME		state	last full week in September	1 M.R.S. s.132
+Deaf History Month	date 4 1	month	LA		state_unv	month of April	2026 Regular Session HR 209
+Dean Martin Day	date 6 7	day	OH		state	June 7	R.C. 5.2220
+Death of Crispus Attucks	date 3 5	day	CA	CA	state	March 5	
+December 25 (Friday observance)	date 12 25	day	TN	TN	state	December 25, when it falls on a Friday	Tenn. Code s.15-1-102
+Defenders' Day	date 9 12	day	MD	MD	state	September 12	
+Delaware Bay Day	nth 6 6 2 0	day	NJ		state	second Saturday in June	N.J. Stat. s. 36:2-37
+Delaware Day	date 12 7	day	DE		state	December 7	1 Del. C. 602
+Denim Day	date 4 28	day	NJ		state	April 28	N.J. Stat. s. 36:2-151
+Dental Assistants Recognition Week	date 3 1	week	MI		state_unv	week of March 1 to March 7	Governor's proclamation, 2026
+Destroyer Escort Day	date 6 20	day	NH		state	June 20	RSA 4:13-j
+Destroyer Escort Day	nth 6 6 3 0	day	CT MA ME OH RI		state	third Saturday in June	10-29a(a)(28)
+Diabetic Ketoacidosis (DKA) Day	date 4 26	day	OH		state	April 26	R.C. 5.2525
+Diabetic Peripheral Neuropathy Awareness Week	week 5 3 1	week	NJ		state	third full week of May	N.J. Stat. s. 36:2-182
+Diffuse Intrinsic Pontine Glioma Awareness Day	date 5 17	day	CT IL KY MI OH TX		state	May 17	5 ILCS 490/133
+Diffuse Intrinsic Pontine Glioma Awareness Day	date 9 9	day	MO		state	September 9	RSMo 9.285
+Digital Connectivity and Lifeline Awareness Week	date 9 14	week	MI		state_unv	week of September 14 to September 19	Governor's proclamation, 2026
+Direct Support Professionals Week	week 9 2 1	week	TX		state	Second full week in September	Gov't Code 662.156
+Disabilities History Day	date 10 18	day	NY		state	October 18	Exec Law 168-A(3)
+Disability Awareness Month: Employment, Enrichment, and Inclusion	date 10 1	month	HI		state	month of October	HRS 8-39
+Disability Day	date 8 2	day	KY		state	August 2	KRS 2.135
+Disability History and Awareness Month	date 10 1	month	DE MA NC NJ OH		state	month of October	1 Del. C. 609
+Disabled American Veteran's Hospital Day	nth 12 0 1 0	day	MA		state	first Sunday in December	M.G.L. c.6 s.12T
+Disabled American Veterans Day	date 7 31	day	RI		state	July 31	R.I. Gen. Laws 25-2-8
+Discoverers' Day	nth 10 1 2 0	day	HI		state	second Monday in October	HRS 8-1.5
+Displaced Homemakers Awareness Month	date 5 1	month	NJ		state	month of May	N.J. Stat. s. 36:2-198
+Distracted Driving Awareness Month	date 4 1	month	MI		state_unv	month of April	Governor's proclamation, 2026
+Diwali Month	date 10 15	day	NJ		state	October 15 to November 14	N.J. Stat. s. 36:2-93
+Dogwood Day	nth 4 6 3 0	day	VA		state	third Saturday in April	s. 2.2-3307
+Dolores Huerta day	date 4 10	day	WA		state	April 10	RCW 1.16.050(7)
+Domestic Violence Awareness Day	nth 10 6 3 0	day	MO		state	third Saturday in October	RSMo 9.372
+Domestic Violence Services Awareness Week	week 3 3 1	week	NJ		state	third full week of March	N.J. Stat. s. 36:2-386
+Dominican Pride Day	nth 7 6 2 0	day	NJ		state	second Saturday in July	N.J. Stat. s. 36:2-235
+Dominican Republic Independence Day	date 2 27	day	RI		state	February 27	R.I. Gen. Laws 25-2-50
+Dominican Restoration Day	date 8 16	day	NJ		state	August 16	N.J. Stat. s. 36:2-257
+Doula Appreciation Week	date 3 22	day	NJ		state	March 22 to March 28	N.J. Stat. s. 36:2-346
+Downtown Day	date 9 26	day	MI		state_unv	September 26	Governor's proclamation, 2026
+Dr. George Washington Carver Recognition Day	date 1 5	day	RI		state	January 5	R.I. Gen. Laws 25-2-39
+Dr. Hector P. Garcia Day	nth 9 3 3 0	day	TX		state	Third Wednesday in September	Gov't Code 662.055
+Dr. Ronald McNair Day	date 10 21	day	SC		state	October 21	S.C. Code 53-3-240
+Dr. Walter Soboleff Day	date 11 14	day	AK		state	November 14	AS 44.12
+Dravet Syndrome Awareness Day	date 10 16	day	OH		state	October 16	R.C. 5.251
+Drinking Water Week	date 5 3	week	MI		state_unv	week of May 3 to May 9	Governor's proclamation, 2026
+Drive Ohio Byways Month	date 5 1	month	OH		state	month of May	R.C. 5.292
+Drowsy Driving Awareness Week	week 8 3 1	week	UT		state	third full week in August	63G-1-401(11)
+Drowsy Driving Prevention Week	week 9 1 0	week	FL		state	first week of September	Fla. Stat. 683.332(2)
+Drug-Free Pain Management Awareness Month	date 9 1	month	MI		state_unv	month of September	Governor's proclamation, 2026
+Drunk Driving Awareness Month	date 12 1	month	NJ		state	month of December	N.J. Stat. s. 36:2-120
+Drunk Driving Victims Remembrance Day	date 7 3	day	AK		state	July 3	AS 44.12
+Dutch Harbor Remembrance Day	date 6 3	day	AK		state	June 3	AS 44.12
+Dwarfism Awareness Month	date 10 1	month	CT NJ		state	October	10-29a(a)(70)
+Dwight D. Eisenhower Day	date 10 14	day	KS		state	October 14	K.S.A. 35-207
+Dysautonomia Awareness Month	date 10 1	month	MI		state_unv	month of October	Governor's proclamation, 2026
+Dyslexia Awareness Month	date 10 1	month	NJ OH		state	month of October	N.J. Stat. s. 36:2-311
+Dystonia Awareness Day	date 5 10	day	CT		state	May 10	10-29a(a)(126)
+Dystonia Awareness Month	date 9 1	month	MI		state_unv	month of September	Governor's proclamation, 2026
+Eartha Kitt Day	date 1 17	day	SC		state	January 17	S.C. Code 53-3-75
+Eastern European Month	date 4 1	month	OH		state	month of April	R.C. 5.2298
+Eating Disorders Awareness Month	date 2 1	month	NJ		state	month of February	N.J. Stat. s. 36:2-132
+Eating Disorders Awareness Week	week 2 4 0	week	CT		state	fourth week in February	10-29a(a)(86)
+Economic Education Month	date 10 1	month	TN		state	month of October	Tenn. Code 15-2-141
+Eczema Awareness Month	date 10 1	month	MO		state	month of October	RSMo 9.286
+Ed Roberts Day	date 1 23	day	CA	CA	state	January 23	Gov. Code 6724
+Eddie Eagle Gun Safety Week	week 10 1 0	week	MA		state	first week of October	M.G.L. c.6 s.15ZZZ
+Eddie Gaedel Day	date 8 19	day	MO		state	August 19	RSMo 9.292
+Edmund S. Muskie Day	date 3 28	day	ME		state	March 28	1 M.R.S. s.130
+Educational Opportunity Fund (EOF) Month	date 4 1	month	NJ		state	month of April	N.J. Stat. s. 36:2-410
+Ehlers-Danlos Syndrome and Hypermobility Spectrum Disorder Awareness Month	date 5 1	month	MI		state_unv	month of May	Governor's proclamation, 2026
+Election Day half-holiday (February)	nth 2 2 3 0	day	PA	PA	state	third Tuesday of February	44 P.S. s.21
+Election Day half-holiday (November)	nth 11 1 1 1	day	PA	PA	state	first Tuesday after first Monday of November	44 P.S. s.21
+Election Worker Appreciation Day	date 8 12	day	MO		state	August 12	RSMo 9.515
+Electrical Safety Month	date 5 1	month	MI		state_unv	month of May	Governor's proclamation, 2026
+Eliot and Muriel Battle Day	date 6 28	day	MO		state	June 28	RSMo 9.516
+Elizabeth Cady Stanton Day	date 11 12	day	NY		state	November 12	Exec Law 168-A(3)
+Elvis Aaron Presley Day	date 8 16	day	MS		state	August 16	Miss. Code Ann. 3-3-7(3)
+Emancipation Celebration Season	date 8 1	day	MI		state_unv	August 1 to September 16	Governor's proclamation, 2026
+Emancipation Day	date 6 19	day	MO		state	June 19	RSMo 9.161
+Emancipation Day	date 8 8	day	TN		state	August 8	Tenn. Code 15-2-113
+Emancipation Day	date 9 22	day	OH		state	September 22	R.C. 5.2234
+Emancipation Proclamation Week	week 1 1 1	week	IL		state	first full week of January	5 ILCS 490/160
+Emergency Management Awareness Month	date 8 1	month	MI		state_unv	month of August	Governor's proclamation, 2026
+Emergency Medical Services Provider Recognition Day	nth 5 6 1 0	day	NH		state	first Saturday in May	RSA 4:13-n
+Emergency Personnel Appreciation Day	date 9 11	day	MO		state	September 11	RSMo 9.132
+Emergency Responders Memorial Day	nth 5 0 2 0	day	MA		state	second Sunday in May	M.G.L. c.6 s.15RRR
+Emergency Services Day	date 9 11	day	MO		state	September 11	RSMo 9.130
+Emma "Grandma" Gatewood Day	date 4 27	day	OH		state	April 27	R.C. 5.2284
+Emmett Kelly Day	nth 4 6 9 0	day	MO		state	last Saturday in April	RSMo 9.386
+Employ the Older Worker Week	week 3 3 0	week	MA		state	third week of March	M.G.L. c.6 s.15GG
+Employee Involvement and Employee Ownership Week	week 10 1 0	week	MA		state	first week of October	M.G.L. c.6 s.15HHH
+EMS Recognition Week	date 5 18	week	MI		state_unv	week of May 18 to May 24	Governor's proclamation, 2026
+Encephalitis Day	date 2 22	day	CT		state	February 22	10-29a(a)(94)
+End Neighborhood Gun Violence Day	date 6 17	day	MO		state	June 17	RSMo 9.416
+End of World War II Day	date 8 14	day	CT		state	August 14	10-29a(a)(22)
+Endangered Species Day	nth 9 6 2 0	day	MA		state	second Saturday in September	M.G.L. c.6 s.15EE
+Endometriosis Awareness Month	date 3 1	month	OH		state	month of March	R.C. 5.256
+Engineer Awareness Week	week 2 3 0	week	MO		state	third week in February	RSMo 9.144
+Enrolled Agent Week	date 3 16	week	MI		state_unv	week of March 16 to March 20	Governor's proclamation, 2026
+Entrepreneurs with Disabilities Day	date 10 17	day	TX		state	October 17	Gov't Code 662.086
+Entrepreneurship Week	date 2 14	week	MI		state_unv	week of February 14 to February 21	Governor's proclamation, 2026
+Environmental Awareness Day	date 4 22	day	WI	WI	state	April 22	Wis. Stat. 118.02(7)
+Environmental Education Month	date 3 1	month	KY		state	month of March	KRS 2.255
+Environmental Health Week	date 3 22	week	MI		state_unv	week of March 22 to March 28	Governor's proclamation, 2026
+Epilepsy Awareness Day	date 3 26	day	MO		state	March 26	RSMo 9.178
+Epilepsy Awareness Month	date 11 1	month	CT MI MO NJ OH		state	November	10-29a(a)(136)
+Equal Pay Day	date 3 26	day	MI		state_unv	March 26	Governor's proclamation, 2026
+Equal Pay Day	nth 4 2 1 0	day	ME		state	first Tuesday in April	1 M.R.S. s.145
+Ernest Gruening Day	date 2 6	day	AK		state	February 6	AS 44.12
+Esophageal Cancer Awareness Month	date 4 1	month	NJ		state	month of April	N.J. Stat. s. 36:2-315
+Estelle Reel Day	date 1 7	day	WY		state	January 7	Wyo. Stat. s. 8-4-112(a)
+Esther Golar Day	date 4 16	day	IL		state	April 16	5 ILCS 490/67
+Ethel Hedgeman Lyle Day	date 2 10	day	MO		state	February 10	RSMo 9.202
+Eugene 'Gene' F. Kranz Day	date 8 17	day	OH		state	August 17	R.C. 5.294
+Eunice Kennedy Shriver Day	nth 9 6 4 0	day	MA		state	fourth Saturday in September	M.G.L. c.6 s.15OOOOO
+Evans Syndrome Awareness Day	date 9 21	day	NJ		state	September 21	N.J. Stat. s. 36:2-313
+Everglades Day	date 4 7	day	FL		state	April 7	Fla. Stat. 683.185
+Ewing Young Day	date 2 9	day	OR		state	February 9	ORS 187.230
+Exemplary Adult Care Provider Day	date 4 18	day	OH		state	April 18	R.C. 5.2218
+Exercise Tiger Day	date 4 28	day	MA		state	April 28	M.G.L. c.6 s.12OO
+Extracurricular Engagement Day	date 9 6	day	MI		state_unv	September 6	Governor's proclamation, 2026
+Eye Donor Month in Ohio	date 3 1	month	OH		state	month of March	R.C. 5.2223
+Fabry Disease Awareness Month	date 4 1	month	MI		state_unv	month of April	Governor's proclamation, 2026
+Face Equity Week and Day	date 5 13	day	CT		state	May 13 to May 19	10-29a(a)(127)
+Facioscapulohumeral Muscular Dystrophy Day	date 6 20	day	MA MI		state	June 20	M.G.L. c.6 s.15AAAAAA
+Fall Prevention Awareness Week	week 9 3 1	week	NJ		state	third full week in September	N.J. Stat. s. 36:2-161
+Fallen Firefighters Memorial Day	nth 9 0 9 0	day	MN		state	last Sunday in September	Minn. Stat. 10.585
+Fallen Law Enforcement Officer Day	date 7 7	day	TX		state	July 7	Gov't Code 662.066
+Falls Prevention Awareness Week	date 9 21	week	MI		state_unv	week of September 21 to September 25	Governor's proclamation, 2026
+Familial Adenomatous Polyposis Week	date 6 15	week	MI		state_unv	week of June 15 to June 19	Governor's proclamation, 2026
+Family Court Awareness Month	date 11 1	month	MI		state_unv	month of November	Governor's proclamation, 2026
+Family Day	date 5 1	day	AK		state	May 1	AS 44.12
+Family day	nth 11 4 4 3	day	KS		state	Sunday following Thanksgiving Day in November	K.S.A. 35-201
+Family Day	nth 8 0 9 0	day	TN		state	last Sunday in August	Tenn. Code 15-2-104
+Family Day	nth 9 0 2 0	day	CT		state	second Sunday in September	10-29a(a)(46)
+Family Day and Family Preservation Month	date 5 1	day	AK		state	May 1	AS 44.12
+Family Engagement Month	date 11 1	month	MI		state_unv	month of November	Governor's proclamation, 2026
+Family Preservation Month	date 5 1	month	AK		state	month of May	AS 44.12
+Family Respect Day	nth 5 0 2 -2	day	SC		state	Friday before Mother's Day	S.C. Code 53-3-45
+Family Week	week 8 9 0	week	SC		state	last week in August	S.C. Code 53-3-90
+Fanconi Anemia Awareness Day	date 5 1	day	OH		state	May 1	R.C. 5.2310
+Farm-to-School Month	date 10 1	month	HI MA		state	October	M.G.L. c.6 s.15BBBBBB
+Farmers Against Hunger Day	nth 9 3 3 0	day	NJ		state	Wednesday of third week in September	N.J. Stat. s. 36:2-263
+Farmers and Ranchers Day	date 7 20	day	MO		state	July 20	RSMo 9.307
+Father of Texas Day	date 11 3	day	TX		state	November 3	Gov't Code 662.045
+Febb Burn Day	date 8 18	day	TN		state	August 18	Tenn. Code 15-2-130
+Fentanyl Awareness and Education Day	date 8 21	day	FL		state	August 21	Fla. Stat. 683.3343
+Fentanyl Poisoning Awareness Day	date 7 14	day	NJ		state	July 14	N.J. Stat. s. 36:2-449
+Fentanyl Poisoning Awareness Month	date 10 1	month	TX		state	October	Gov't Code 662.116
+Fetal Alcohol Spectrum Disorder Awareness Month	date 9 1	month	HI		state	month of September	HRS 8-38
+Fibrodysplasia Ossificans Progressiva Awareness Day	date 11 26	day	CT		state	November 26	10-29a(a)(81)
+Fibrodysplasia Ossificans Progressive Awareness Day	date 4 23	day	NJ		state	April 23	N.J. Stat. s. 36:2-321
+Fibroid Awareness Month	date 7 1	month	MI		state_unv	month of July	Governor's proclamation, 2026
+Fibroid Tumor Awareness Month	date 7 1	month	SC		state	month of July	S.C. Code 53-3-220
+Fibromuscular Dysplasia Awareness Month	date 5 1	month	OH		state	month of May	R.C. 5.232
+Fibromyalgia Awareness Month	date 1 1	month	OH		state	month of January	R.C. 5.2241
+Fibromyalgia Awareness Month	date 5 1	month	NJ		state	month of May	N.J. Stat. s. 36:2-113
+Fifty-fourth Regiment Massachusetts Volunteer Infantry Civil War Day	date 7 18	day	MA		state	July 18	M.G.L. c.6 s.15VVVV
+Financial Literacy Week	nth 4 0 1 0	week	TN		state	week beginning first Sunday in April	Tenn. Code 15-2-131
+Fire Fighters Memorial Sunday	nth 6 0 2 0	day	MA		state	second Sunday in June	M.G.L. c.6 s.15JJ
+Fire, Rescue, and Emergency Services Workers Day	nth 6 0 1 0	day	MD		state	first Sunday in June	Gen. Prov. 7-410
+Firefighter and Emergency Medical Services Personnel Week	week 8 1 0	week	CT		state	first week in August	10-29a(a)(45)
+Firefighter Appreciation Day	nth 2 2 1 0	day	GA		state_unv	first Tuesday in February	O.C.G.A. 1-4-12
+Firefighter Recognition Day	date 10 2	day	NJ		state	October 2	N.J. Stat. s. 36:2-139
+Firefighter's Recognition Day	nth 10 6 1 0	day	ME		state	first Saturday in October	1 M.R.S. s.135
+Firefighters Memorial Day	nth 9 6 9 0	day	NH		state	last Saturday in September	RSA 4:13-m
+Firefighters' and Police Officers' Appreciation Day	date 9 11	day	RI		state	September 11	R.I. Gen. Laws 25-2-48
+Firefighters' Memorial Day	date 10 9	day	TN		state	October 9	Tenn. Code 15-2-119
+First Aid Week	week 5 2 0	week	NJ		state	second week of May	N.J. Stat. s. 36:2-26
+First Lady's Day in Virginia	date 6 2	day	VA		state	June 2	s. 2.2-3308
+First Responder Day	date 9 27	day	CT OR		state	September 27	10-29a(a)(66)
+First Responder Day	nth 4 1 3 -1	day	MA		state	Sunday preceding third Monday in April	M.G.L. c.6 s.15ZZZZZ
+First Responder Mental Health Awareness Day	nth 5 5 3 0	day	IL		state	third Friday in May	5 ILCS 490/148
+First Responders Appreciation Month	date 10 1	month	NJ		state	month of October	N.J. Stat. s. 36:2-425
+First Responders Day	date 9 11	day	KY ME NC TX	NC	state	September 11	1 M.R.S. s.150-P
+First Responders' Appreciation Day	date 5 24	day	OH		state	May 24	R.C. 5.261
+Fix a Leak Week	date 3 16	week	MI		state_unv	week of March 16 to March 22	Governor's proclamation, 2026
+Flag Day	nth 6 0 2 0	day	NY	NY	state	second Sunday in June	N.Y. Gen. Constr. Law s. 24
+Flood Awareness Month	date 3 1	month	LA		state_unv	month of March	2026 Regular Session SCR 14
+Florida Alzheimer's Disease Day	date 2 6	day	FL		state	February 6	Fla. Stat. 683.24
+Florida Jewish History Month	date 1 1	month	FL		state	month of January	Fla. Stat. 683.195
+Florida Missing Children's Day	nth 9 1 2 0	day	FL		state	second Monday in September	Fla. Stat. 683.23
+Food Allergy Awareness Month	date 5 1	month	OH		state	month of May	R.C. 5.2539
+Food Allergy Awareness Week	date 5 10	week	MI		state_unv	week of May 10 to May 16	Governor's proclamation, 2026
+Food and Agriculture Month	date 3 1	month	KY MI		state	month of March	Governor's proclamation, 2026
+Food Pantry Donation Month	date 11 1	month	NJ		state	month of November	N.J. Stat. s. 36:2-350
+Food Safety Education and Awareness Month	date 9 1	month	MI		state_unv	month of September	Governor's proclamation, 2026
+Food Waste Prevention Day	nth 9 4 3 0	day	NJ		state	third Thursday in September	N.J. Stat. s. 36:2-352
+Foster Children's Day	date 12 12	day	NJ		state	December 12	N.J. Stat. s. 36:2-66
+Foster Family Appreciation Week	week 2 2 0	week	FL		state	second week of February	Fla. Stat. 683.333
+Foster Grandparent Volunteer Day	date 1 21	day	MI		state_unv	January 21	Governor's proclamation, 2026
+Founders Day of Italian-American War Veterans of the United States	date 2 15	day	RI		state	February 15	R.I. Gen. Laws 25-2-11
+Founding of the National Guard observance	date 12 13	day	MA		state	December 13	M.G.L. c.6 s.15QQQQQQ
+Founding of the United States Army observance	date 6 14	day	MA		state	June 14	M.G.L. c.6 s.15OOOOOO
+Founding of the United States Coast Guard observance	date 8 4	day	MA		state	August 4	M.G.L. c.6 s.15RRRRRR
+Four Chaplains Sunday	nth 2 0 1 0	day	ND		state	first Sunday in February	N.D.C.C. 1-03-12
+Fragile X Awareness Day	date 9 13	day	CT		state	September 13	10-29a(a)(56)
+Frances Willard Day	date 9 28	day	WI	WI	state	September 28	Wis. Stat. 118.02(10)
+Frances Willard Day	nth 10 5 4 0	day	SC		state	fourth Friday in October	S.C. Code 53-3-20
+Frankie Muse Freeman Day	date 11 24	day	MO		state	November 24	RSMo 9.413
+Franklin D. Roosevelt Day	date 1 30	day	KY TN	KY	state	January 30	KRS 2.110
+Fraternal Day	nth 10 1 2 0	day	AL	AL	state	second Monday in October	Ala. Code s. 1-3-8(a)(10)
+Fred Korematsu Day	date 1 30	day	MI		state_unv	January 30	Governor's proclamation, 2026
+Fred Korematsu Day of Civil Liberties	date 1 30	day	CA	CA	state	January 30	
+Fred Korematsu Day of Civil Liberties and the Constitution	date 1 30	day	CA NJ		state	January 30	Gov. Code 6722
+Frederick Law Olmsted Day	date 4 26	day	CT		state	April 26	10-29a(a)(50)
+Free Clinic Appreciation Month	date 12 1	month	OH		state	month of December	R.C. 5.252
+Free Enterprise Day	date 9 14	day	CT		state	September 14	10-29a(a)(113)
+Freedom Week	week 9 9 1	week	MT		state	last full week of September	MCA 20-1-306(1)(i)
+Freeman Bosley, Sr. Day	date 12 1	day	MO		state	December 1	RSMo 9.392
+French Canadian-American Day	date 6 24	day	CT		state	June 24	10-29a(a)(65)
+Friedrich Wilhelm von Steuben Memorial Day	date 9 17	day	NY		state	September 17	Exec Law 168-A(3)
+Friends Day	nth 4 0 4 0	day	CT		state	fourth Sunday in April	10-29a(a)(17)
+Friendship Day	nth 5 5 2 0	day	RI		state	second Friday in May	R.I. Gen. Laws 25-2-27
+Frontotemporal Degeneration (FTD) Awareness Week	nth 9 1 9 0	week	MO		state	week beginning last Monday of September	RSMo 9.021
+Frontotemporal Degeneration Awareness Week	date 9 20	day	CO		state	September 20 to September 26	
+G.I. Bill of Rights Day	date 11 4	day	IL		state	November 4	5 ILCS 490/93
+Gang Prevention Awareness Week	week 9 3 1	week	UT		state	third full week of September	63G-1-401(13)
+Garden Week	nth 6 0 1 0	week	MA SC		state	week beginning first Sunday in June	M.G.L. c.6 s.12WW
+Garden Week	week 6 1 0	week	KY ME NJ SC		state	first week of June	KRS 2.250
+General Aviation Appreciation Month	date 5 1	month	NJ		state	month of May	N.J. Stat. s. 36:2-245
+General Casimir Pulaski Day	date 10 11	day	RI		state	October 11	R.I. Gen. Laws 25-2-15
+General Douglas MacArthur Day	date 1 26	day	AR		state	January 26	Ark. Code s. 1-5-106
+General election day holiday	nth 11 1 1 1	day	NC	NC	state	Tuesday after first Monday in November	G.S. 103-4(a)(13)
+General Francis Marion Memorial Day	date 2 27	day	SC		state	February 27	S.C. Code 53-3-35
+General John Stark Day	nth 4 1 2 0	day	NH		state	second Monday in April	RSA 4:13-l
+General Pulaski's Day	date 10 11	day	KY		state	October 11	KRS 2.140
+General Sylvanus Thayer Day	date 6 9	day	MA		state	June 9	M.G.L. c.6 s.15TTTTT
+Genocide Awareness and Prevention Month	date 4 1	month	MN		state	month of April	Minn. Stat. 10.581
+Genocide Awareness Month	date 4 1	month	NH OH		state	month of April	R.C. 5.2513
+Genocide Remembrance Day	date 4 24	day	CA	CA	state	April 24	Gov. Code 6700(a)(8)
+Geographic Education Awareness Week	week 11 2 0	week	MA		state	second week of November	M.G.L. c.6 s.15MMM
+George Jones Day	date 9 12	day	MO		state	September 12	RSMo 9.223
+George Rogers Clark Day	date 11 19	day	OH		state	November 19	R.C. 5.2227
+George Rogers Clark Day	date 2 25	day	IN		state	February 25	IC 1-1-13-1
+George W. Norris Day	date 1 5	day	NE		state	January 5	Neb. Rev. Stat. 84-104.04
+George Washington Day	nth 2 1 3 0	day	VA	VA	state	third Monday in February	s. 2.2-3300
+George Washington's Birthday and Daisy Gatson Bates Day	nth 2 1 3 0	day	AR	AR	state	third Monday in February	Ark. Code s. 1-5-101(a)(3)
+George Washington's Birthday/President's Day	nth 2 1 3 0	day	SC	SC	state	third Monday in February	S.C. Code s.53-5-10
+German Heritage Month	date 10 1	month	MD OH		state	month of October	R.C. 5.2236
+Get Outside and Play For Children's Mental Health Day	date 5 26	day	CT		state	May 26	10-29a(a)(106)
+Ghost Army Recognition Day	date 6 6	day	MO		state	June 6	RSMo 9.305
+Gifted and Talented Students Month	date 3 1	month	NJ		state	month of March	N.J. Stat. s. 36:2-91
+Girls and Women in Sports Day	nth 2 4 1 0	day	GA		state	first Thursday in February	O.C.G.A. 1-4-10
+GM Day	date 9 16	day	MI		state_unv	September 16	Governor's proclamation, 2026
+Go Gold for Kids with Cancer Awareness Week	week 9 3 0	week	NJ		state	third week in September	N.J. Stat. s. 36:2-287
+Gold Shield Day	date 6 1	day	SC		state	June 1	S.C. Code 53-3-335
+Gold Star Awareness Month	date 5 1	month	MI		state_unv	month of May	Governor's proclamation, 2026
+Gold Star Family Day	nth 10 0 3 0	day	RI		state	third Sunday in October	R.I. Gen. Laws 25-2-46
+Gold Star Family Day	nth 9 0 9 0	day	HI		state	last Sunday in September	HRS 8-3.6
+Gold Star Mothers Appreciation Month	date 9 1	month	NJ		state	month of September	N.J. Stat. s. 36:2-251
+Gold Star Wives Day	date 4 5	day	MA		state	April 5	M.G.L. c.6 s.15HHHHHH
+Golf Week	week 4 9 0	week	SC		state	last week in April	S.C. Code 53-3-130
+Government Records and Information Management Month	date 4 1	month	MI		state_unv	month of April	Governor's proclamation, 2026
+Governor William King Day	date 3 16	day	ME		state	March 16	1 M.R.S. s.150-F
+Graduate and Professional Student Appreciation Week	date 4 6	week	MI		state_unv	week of April 6 to April 10	Governor's proclamation, 2026
+Grandmother's Day	nth 10 0 2 0	day	IL KY SC		state	second Sunday in October	5 ILCS 490/55
+Grandparents' and Family Caregivers' Day	nth 9 1 1 6	day	FL		state	first Sunday after Labor Day	Fla. Stat. 683.10
+Grandparents' Week	nth 9 0 2 0	week	OK		state	week beginning with second Sunday in September	25 O.S. s.25-82.2
+Great Alaska Good Friday Earthquake Remembrance Day	date 3 27	day	AK		state	March 27	AS 44.12
+Great Grandparents Day	nth 9 1 1 6	day	IL		state	first Sunday after Labor Day	5 ILCS 490/31
+Greek Independence Day	date 3 25	day	MA NC	NC	state	March 25	M.G.L. c.6 s.15RR
+Greek-American Day	date 3 25	day	CT		state	March 25	10-29a(a)(37)
+Green Up Day	nth 4 6 9 0	day	CT		state	last Saturday in April	10-29a(a)(33)
+Green Up Day	nth 5 6 1 0	day	VT		state	first Saturday in May	1 V.S.A. s. 377(a)
+Guadalupe Hidalgo treaty day	date 2 2	day	NM		state	February 2	NM Stat 12-5-10
+Guardians' Day	nth 4 0 4 0	day	MA		state	fourth Sunday in April	M.G.L. c.6 s.15XXXX
+Gulf War Veterans Day	date 2 28	day	CT NY		state	February 28	10-29a(a)(42)
+Gun Violence Awareness Day	date 6 2	day	NJ		state	June 2	N.J. Stat. s. 36:2-408
+Gun Violence Awareness Month	date 6 1	month	MI		state_unv	month of June	Governor's proclamation, 2026
+Half-staff flag observance (September 11)	date 9 11	day	MO		state	September 11	RSMo 9.134
+Hannah G. Solomon Day	date 1 14	day	NJ		state	January 14	N.J. Stat. s. 36:2-269
+Harrison Dillard Day	date 7 8	day	OH		state	July 8	R.C. 5.236
+Hawaiian History Month	date 9 1	month	HI		state	month of September	HRS 8-41
+Haym Salomon Day	date 1 6	day	NY		state	January 6	Exec Law 168-A(3)
+Hazel Erby Day	date 9 22	day	MO		state	September 22	RSMo 9.339
+Head Injury Awareness Month	date 10 1	month	MA		state	month of October	M.G.L. c.6 s.15VVV
+Health Care Career Awareness Month	date 10 1	month	VT		state	October	1 V.S.A. s. 376
+Health Center Week	date 8 2	week	MI		state_unv	week of August 2 to August 8	Governor's proclamation, 2026
+Health Equity Week	week 4 1 1	week	CT		state	first full week of April	10-29a(a)(107)
+Health IT Week	date 9 14	week	MI		state_unv	week of September 14 to September 18	Governor's proclamation, 2026
+Healthcare Security and Safety Week	date 10 11	week	MI		state_unv	week of October 11 to October 17	Governor's proclamation, 2026
+Healthy Pet Month	date 4 1	month	IL		state	month of April	5 ILCS 490/12
+Heart Month	date 2 1	month	MI		state_unv	month of February	Governor's proclamation, 2026
+Heat Stroke Awareness and Prevention Day	date 5 1	day	MI		state_unv	May 1	Governor's proclamation, 2026
+Hepatitis Awareness Month	date 5 1	month	MI		state_unv	month of May	Governor's proclamation, 2026
+Hepatitis C Awareness Month	date 3 1	month	NJ		state	month of March	N.J. Stat. s. 36:2-44
+Here's to the Farmer Day	date 9 20	day	MI		state_unv	September 20	Governor's proclamation, 2026
+Hereditary Cancer Awareness Week	date 9 23	week	MI		state_unv	week of September 23 to October 3	Governor's proclamation, 2026
+Heritage and Freedom Flag of the Former Republic of Vietnam Day	date 4 29	day	OH		state	April 29	R.C. 5.2238
+Hernando de Soto Day	date 5 8	day	MS		state	May 8	Miss. Code Ann. 3-3-7(4)
+Hernando de Soto Week	week 5 1 0	week	MS		state	first week in May	Miss. Code Ann. 3-3-8
+Hidden Heroes Day	date 2 20	day	MI		state_unv	February 20	Governor's proclamation, 2026
+Hindu Heritage Month	date 10 1	month	NJ OH		state	month of October	N.J. Stat. s. 36:2-461
+Hirschsprung's Disease Awareness Month	date 9 1	month	OH		state	month of September	R.C. 5.2526
+Hispanic Journalist Pride Day	date 9 20	day	NJ		state	September 20	N.J. Stat. s. 36:2-335
+Historical Cemetery Restoration/Awareness Day	nth 4 6 2 0	day	RI		state	second Saturday in April	R.I. Gen. Laws 25-2-59
+Historically Black College and University Week	week 9 3 0	week	MO		state_unv	third week of September	RSMo 9.170
+Historically Black Colleges and Universities Day	date 11 8	day	TN		state_unv	November 8	Tenn. Code 15-2-143
+Historically Black Colleges and Universities Day	nth 2 2 3 0	day	SC		state	third Tuesday in February	S.C. Code 53-3-260
+Hmong Special Guerrilla Units Remembrance Day	date 5 14	day	MI MN		state	May 14	Minn. Stat. 10.5805
+Hmong-American Veterans Day	date 5 15	day	AK		state	May 15	AS 44.12
+Holodomor Remembrance Day	nth 11 6 4 0	day	OR		state	fourth Saturday in November	ORS 187.240
+Home Composting Recognition Week	week 10 2 0	week	MA		state	second week in October	M.G.L. c.6 s.15UUU
+Home Education Week	week 2 1 0	week	GA		state	first week in February	O.C.G.A. 1-4-14
+Home Visiting Month	date 4 1	month	MI		state_unv	month of April	Governor's proclamation, 2026
+Homeless Awareness Week	week 2 9 0	week	MA		state	final week of February	M.G.L. c.6 s.15CCC
+Homeless Persons' Memorial Day	date 12 21	day	FL OH		state	December 21	Fla. Stat. 683.325
+Homeless Unity Day	date 2 20	day	MA		state	February 20	M.G.L. c.6 s.12QQ
+Homelessness Awareness Month	date 11 1	month	HI		state	November	HRS 8-23
+Honor Guard Appreciation Day	date 8 19	day	MO		state	August 19	RSMo 9.302
+Honor Our Heroes and Remembrance Day	date 9 11	day	CT		state	September 11	10-29a(a)(23)
+Honor Your Hometown Weekend	week 10 9 0	week	NJ		state	last weekend in October	N.J. Stat. s. 36:2-492
+Honorary Artists of Oregon Day	date 4 14	day	OR		state	April 14	ORS 187.266
+Horace Mann Day	date 5 4	day	MA		state	May 4	M.G.L. c.6 s.12T
+Horticultural Therapy Week	week 3 3 1	week	NJ		state	third full week of March	N.J. Stat. s. 36:2-243
+Hot Car Death Prevention Month	date 4 1	month	FL		state	month of April	Fla. Stat. 683.336
+Huey P. Long Day	date 8 30	day	LA	LA	state	August 30	La. R.S. 1:55(A)(1)
+Human Potential Week	week 5 2 0	week	NJ		state	second week of May	N.J. Stat. s. 36:2-55
+Hungarian Freedom Fighters Day	date 10 23	day	CT		state	October 23	10-29a(a)(38)
+Hunger Action Month	date 9 1	month	NJ		state	month of September	N.J. Stat. s. 36:2-249
+Hunting and Fishing Day	date 9 26	day	MI		state_unv	September 26	Governor's proclamation, 2026
+Huntington's Disease Awareness Month	date 5 1	month	MI		state_unv	month of May	Governor's proclamation, 2026
+Hydrocephalus Awareness Month	date 9 1	month	MO TX		state	month of September	RSMo 9.175
+Hydrogen and Fuel Cell Day	date 10 8	day	NJ		state	October 8	N.J. Stat. s. 36:2-375
+Hypertrophic Cardiomyopathy Awareness Day	date 2 25	day	MI		state_unv	February 25	Governor's proclamation, 2026
+Hypertrophic Cardiomyopathy Awareness Day	nth 2 3 4 0	day	OH OR		state	fourth Wednesday in February	R.C. 5.2535
+Hypertrophic Cardiomyopathy Awareness Week	week 5 9 0	week	NJ		state	last week of May	N.J. Stat. s. 36:2-137
+Hypoparathyroidism Awareness Day	date 6 1	day	OH		state	June 1	R.C. 5.2312
+Hypoplastic Left Heart Syndrome Awareness Day	date 4 18	day	MO		state	April 18	RSMo 9.288
+I Am An American Day	nth 10 0 3 0	day	FL		state	third Sunday in October	Fla. Stat. 683.145
+IBS Awareness Week	date 4 19	week	MI		state_unv	week of April 19 to April 23	Governor's proclamation, 2026
+Ice Bucket Challenge Week	week 8 1 0	week	MA		state	first week in August	M.G.L. c.6 s.15CCCCCC
+Ida B. Wells Day	date 7 16	day	TN		state_unv	July 16	Tenn. Code 15-2-145
+Idaho Day	date 3 4	day	ID		state	March 4	73-108C
+IgA Nephropathy Awareness Day	date 5 28	day	LA		state_unv	May 28	2026 Regular Session SR 178
+Igniting Your Spark Day	date 10 11	day	MI		state_unv	October 11	Governor's proclamation, 2026
+Illinois Constitution Day	date 8 26	day	IL		state	August 26	5 ILCS 490/194
+Illinois Prairie Week	week 9 3 1	week	IL		state	third full week of September	5 ILCS 490/75
+Illinois State Trooper Day	date 4 1	day	IL		state	April 1	5 ILCS 490/147
+Illinois Statehood Day	date 12 3	day	IL		state	December 3	5 ILCS 490/195
+Immigrant Heritage Month	date 6 1	month	MI		state_unv	month of June	Governor's proclamation, 2026
+Immunization Awareness Month	date 8 1	month	NJ		state	month of August	N.J. Stat. s. 36:2-159
+Independent Living Center Day	nth 10 0 1 0	day	MA		state	first Sunday in October	M.G.L. c.6 s.15III
+Independent Media Week	week 4 3 0	week	OR		state	third week in April	ORS 187.269
+India Day	date 8 15	day	MN		state	August 15	Minn. Stat. 10.551
+Indian Day	nth 9 5 9 0	day	CT		state	last Friday in September	10-29a(a)(9)
+Indian solidarity week	week 9 9 1	week	NC		state	last full week in September	G.S. 103-8
+Indiana Day	date 12 11	day	IN		state	December 11	IC 1-1-10-1
+Indigenous Milk Medicine Week	date 8 8	week	MI		state_unv	week of August 8 to August 14	Governor's proclamation, 2026
+Indigenous People Day	nth 11 4 4 -3	day	UT		state	Monday immediately preceding Thanksgiving	63G-1-401(4)(o)
+Indigenous Peoples Day	nth 10 1 2 -3	day	ND		state	Friday before second Monday in October	N.D.C.C. 1-03-13
+Indigenous Peoples Day	nth 9 1 9 0	day	IL		state	last Monday in September	5 ILCS 490/7
+Indigenous Peoples' Day	nth 10 1 2 0	day	AK DC HI ME NE NM OR VT	DC ME NE NM VT	state	second Monday of October	AS 44.12
+Infant and Maternal Mortality Awareness Month	date 9 1	month	MO		state_unv	month of September	RSMo 9.148
+Infertility Awareness Week	date 4 19	week	MI		state_unv	week of April 19 to April 25	Governor's proclamation, 2026
+Infertility Awareness Week	week 4 9 1	week	MO		state	last full week in April	RSMo 9.418
+Influenza Awareness Day	date 10 1	day	TX		state	October 1	Gov't Code 662.059
+Intellectual and Developmental Disabilities Awareness and Advocacy Day	date 5 23	day	CT		state	May 23	10-29a(a)(117)
+Internal Audit Awareness Month	date 5 1	month	MI		state_unv	month of May	Governor's proclamation, 2026
+International Education Week	week 11 3 0	week	MA		state	third week of November	M.G.L. c.6 s.12YY
+Internet Safety Day	nth 9 0 4 0	day	OH		state	fourth Sunday in September	R.C. 5.2251
+Invite Your Maine Legislator to School Month	date 1 1	month	ME		state	January	1 M.R.S. s.150-J
+Iowa State Flag Day	date 3 29	day	IA		state	March 29	Iowa Code 1C.11
+Irish-American History and Heritage Week	date 3 17	week	NJ		state	week including March 17	N.J. Stat. s. 36:2-43
+Iron Curtain Speech Day	date 3 5	day	MO		state	March 5	RSMo 9.227
+Italian American War Veterans Day	date 3 27	day	MA		state	March 27	M.G.L. c.6 s.15J
+Italian Independence Day	date 6 2	day	NY		state	June 2	Exec Law 168-A(3)
+Italian-American Veterans Daisy Day	nth 6 6 1 0	day	RI		state	first Saturday in June	R.I. Gen. Laws 25-2-10
+Iwo Jima Day	date 2 23	day	CT		state	February 23	10-29a(a)(29)
+Jack Kerouac Day	date 3 12	day	MA		state	March 12	M.G.L. c.6 s.15IIIII
+Jamaican Independence Day	nth 8 1 1 0	day	MA		state	first Monday in August	M.G.L. c.6 s.12Z
+James A. Garfield Day	date 11 19	day	OH		state	November 19	R.C. 5.2316
+James Weldon Johnson Day	date 6 17	day	ME		state	June 17	1 M.R.S. s.150-Q
+January 1 (Friday observance)	date 1 1	day	TN	TN	state	January 1, when it falls on a Friday	Tenn. Code s.15-1-102
+Jay Hammond Day	date 7 21	day	AK		state	July 21	AS 44.12
+Jaycee Week and Day	week 1 3 0	week	MA		state	third week of January	M.G.L. c.6 s.15Y
+Jersey Fresh Farm to School Week	week 9 9 0	week	NJ		state	last week in September	N.J. Stat. s. 4:10-25.1
+Jesse Owens Day	date 9 12	day	OH		state	September 12	R.C. 5.262
+Jewish Heritage Month	date 4 1	month	NJ		state	month of April	N.J. Stat. s. 36:2-109
+Joe Foss Day	date 4 17	day	SD		state	April 17	SDCL 1-5-12
+John Barry Day	date 9 13	day	NY		state	September 13	Exec Law 168-A(3)
+John Carver Day	nth 6 0 4 0	day	MA		state	fourth Sunday in June	M.G.L. c.6 s.15HH
+John Clarke Day	nth 10 1 1 0	day	RI		state	first Monday in October	R.I. Gen. Laws 25-2-51
+John Donaldson Day	date 2 20	day	MO		state	February 20	RSMo 9.005
+John F. Kennedy Day	nth 11 0 9 0	day	MA		state	last Sunday in November	M.G.L. c.6 s.15L
+John Glenn Friendship 7 Day	date 2 20	day	OH		state	February 20	R.C. 5.2270
+John Hanson's Birthday	date 4 13	day	MD		state	April 13	Gen. Prov. 7-404
+John Jordan "Buck" O'Neil Day	date 11 30	day	MO		state	November 30	RSMo 9.291
+John Muir Day	date 4 21	day	CA	CA	state	April 21	Gov. Code 6714
+John Sevier Day	date 6 23	day	TN		state	June 23	Tenn. Code 15-2-110
+Joshua James Day	nth 5 0 3 0	day	MA		state	third Sunday in May	M.G.L. c.6 s.15XX
+Jury Appreciation Day	date 9 5	day	CO		state	September 5	C.R.S. 24-11-116
+Jury Appreciation Week	week 5 1 0	day	TX		state	First seven days of May	Gov't Code 662.155
+K.C. Wolf Day	date 11 23	day	MO		state	November 23	RSMo 9.377
+Kalaupapa Month	date 1 1	month	HI		state	month of January	HRS 8-33
+Kalevala Day	date 2 28	day	MA		state	February 28	M.G.L. c.6 s.15T
+Kalo Appreciation Month	date 10 1	month	HI		state	October	HRS 8-22
+Kappa Alpha Psi Day	date 1 5	day	MO		state	January 5	RSMo 9.409
+Katie John Day	date 5 31	day	AK		state	May 31	AS 44.12
+Keep Massachusetts Beautiful Month	date 5 1	month	MA		state	month of May	M.G.L. c.6 s.15O
+Kentucky Harvest Day	date 11 15	day	KY		state	November 15	KRS 2.145
+Kentucky History Month	date 6 1	month	KY		state	month of June	KRS 2.112(5)
+Kentucky National Guard Day	date 6 24	day	KY		state	June 24	KRS 2.155
+Kentucky Retired Veterans Day	date 7 1	day	KY		state_unv	July 1	KRS 2.157
+Kidney Disease Awareness Week	week 9 1 0	week	CT		state	first week in September	10-29a(a)(89)
+Kidney Month	date 3 1	month	MI		state_unv	month of March	Governor's proclamation, 2026
+Kids Entrepreneurship Awareness Week	week 6 2 1	week	NJ		state	second full week of June	N.J. Stat. s. 36:2-444
+Kimchi Day	date 11 22	day	HI NJ		state	November 22	HRS 8-40
+Kindness Awareness Month in New Jersey	date 5 1	month	NJ		state	month of May	N.J. Stat. s. 36:2-54
+Kindness Week	week 2 2 0	week	CT		state	second week in February	10-29a(a)(101)
+Kinship Care Month	date 9 1	month	MI		state_unv	month of September	Governor's proclamation, 2026
+Knock Out Opioid Abuse Day	date 10 6	day	NJ		state	October 6	N.J. Stat. s. 36:2-367
+Korean Armistice Day	date 7 27	day	CT		state	July 27	10-29a(a)(30)
+Korean War Veteran Recognition Day	date 7 27	day	ME WV		state	July 27	W. Va. Code 2-2-1a(f)
+Korean War Veterans Day	date 6 25	day	MA NY OR		state	June 25	M.G.L. c.6 s.12MM
+Korean War Veterans Memorial Day	date 7 27	day	RI		state	July 27	R.I. Gen. Laws 25-2-40
+Kosovo Independence Day	date 2 17	day	MI		state_unv	February 17	Governor's proclamation, 2026
+Krabbe Disease Awareness Week	week 9 2 0	week	OH		state	second week of September	R.C. 5.231
+Kristallnacht Memorial Night	date 11 9	day	NJ		state	November 9 to November 10	N.J. Stat. s. 36:1-13
+Kupuna Recognition Day	nth 7 6 4 0	day	HI		state	fourth Saturday in July	HRS 8-15
+La Hoihoi Ea	date 7 31	day	HI		state	July 31	HRS 8-34
+La Kuokoa; Hawaiian Independence Day	date 11 28	day	HI		state	November 28	HRS 8-36
+Labor Week	week 9 1 0	week	MA		state	first week of September	M.G.L. c.6 s.12KK
+Lafayette Day	date 5 20	day	NH		state	May 20	RSA 4:13-b
+Lakes Appreciation Month	date 7 1	month	MI		state_unv	month of July	Governor's proclamation, 2026
+Landscape Architecture Week	week 4 2 1	week	VA		state	second full week of April	s. 2.2-3316
+Language Access Month	date 8 1	month	HI		state	August	HRS 8-20
+Lao Heritage Month	date 4 1	month	MI		state_unv	month of April	Governor's proclamation, 2026
+Larry Doby Day	date 7 5	day	NJ		state	July 5	N.J. Stat. s. 36:2-447
+Larry Itliong Day	date 10 25	day	CA	CA	state	October 25	
+Laulau Day	nth 5 5 1 0	day	HI		state	first Friday in May	HRS 8-42
+Law Day U.S.A.	date 5 1	day	MD NV		state	May 1	Gen. Prov. 7-406
+Law Enforcement Appreciation Day	date 5 1	day	FL		state	May 1	Fla. Stat. 683.11(1)
+Law Enforcement Appreciation Day	nth 5 5 1 0	day	MO		state	first Friday in May	RSMo 9.052
+Law Enforcement Appreciation Month	date 5 1	month	FL		state	month of May	Fla. Stat. 683.11(2)
+Law Enforcement Memorial Day	date 5 15	day	FL		state	May 15	Fla. Stat. 683.115
+Law Enforcement Memorial Month	date 5 1	month	MA		state	month of May	M.G.L. c.6 s.15TTT
+Law Enforcement Memorial Week	date 5 15	week	NH		state	week of May 15	RSA 4:13-e
+Law Enforcement Officer Appreciation Day	nth 2 1 2 0	day	GA		state	second Monday in February	O.C.G.A. 1-4-6
+Lead Poisoning Prevention Week	date 10 25	week	MI		state_unv	week of October 25 to October 31	Governor's proclamation, 2026
+Lead Poisoning Prevention Week	nth 7 0 3 0	week	MA		state	week beginning third Sunday in July	M.G.L. c.6 s.15XXX
+Leon Jordan Day	date 7 15	day	MO		state	July 15	RSMo 9.514
+Leopoldville Disaster Remembrance Day	date 12 24	day	MA		state	December 24	M.G.L. c.6 s.15DDDDD
+Leukemia, Lymphoma, and Myeloma Awareness Month	date 9 1	month	NJ OH		state	month of September	N.J. Stat. s. 36:2-115
+LGBTQIA+ Veterans Day	date 9 20	day	MI		state_unv	September 20	Governor's proclamation, 2026
+Liberty Day	date 3 16	day	NJ		state	March 16	N.J. Stat. s. 36:2-76
+Liberty Tree Day	date 8 14	day	MA		state	August 14	M.G.L. c.6 s.15I
+Library Appreciation Month	date 10 1	month	MI		state_unv	month of October	Governor's proclamation, 2026
+Lidice Memorial Day	date 6 10	day	NJ		state	June 10	N.J. Stat. s. 36:1-11
+Lights on Afterschool Day	date 10 22	day	MI		state_unv	October 22	Governor's proclamation, 2026
+Limb Girdle Muscular Dystrophy Awareness Day	date 9 30	day	MI		state_unv	September 30	Governor's proclamation, 2026
+Limb Loss Awareness Month	date 4 1	month	MI MO		state	month of April	Governor's proclamation, 2026
+Lincoln Day	date 2 12	day	CA MA	CA	state	February 12	Gov. Code 6700(a)(5)
+Lincoln's and Washington's Birthdays	nth 2 1 3 0	day	MT	MT	state	third Monday in February	MCA 1-1-216(1)(d)
+Lincoln/Washington Presidents' Day	nth 2 1 3 0	day	AZ	AZ	state	third Monday in February	A.R.S. s. 1-301(A)(4)
+Lineman Appreciation Day	nth 4 1 2 0	day	NC		state	second Monday in April	G.S. 103-14
+Linemen Appreciation Month	date 10 1	month	NJ		state	month of October	N.J. Stat. s. 36:2-253
+Lineworker Appreciation Day	nth 4 1 2 0	day	MO TN		state	second Monday in April	RSMo 9.185
+Links, Incorporated Day	date 11 9	day	MO		state	November 9	RSMo 9.171
+Lissencephaly Awareness Day	date 9 8	day	MI		state_unv	September 8	Governor's proclamation, 2026
+Literacy Awareness Month	date 9 1	month	MA		state	month of September	M.G.L. c.6 s.15NNN
+Literacy Awareness Week	week 7 1 1	week	NJ		state	first full week of July	N.J. Stat. s. 36:2-12
+Lithopolis Honeyfest Day	nth 9 1 1 5	day	OH		state	first Saturday following the first Monday in September	R.C. 5.2249
+Lithuanian Independence Day	date 2 16	day	MA MI NY RI		state	February 16	M.G.L. c.6 s.12GG
+Little Big Horn Recognition Day	date 6 25	day	SD		state	June 25	S.D. Codified Laws s.1-5-8
+Lloyd Gaines Day	date 3 19	day	MO		state	March 19	RSMo 9.378
+Lobster Roll Day	nth 9 6 3 0	day	CT		state	third Saturday of September	10-29a(a)(133)
+Lobular Breast Cancer Awareness Day	date 10 15	day	MI		state_unv	October 15	Governor's proclamation, 2026
+Local Government Visibility Month	date 6 1	month	MI		state_unv	month of June	Governor's proclamation, 2026
+Local Journalism Appreciation Day	nth 5 3 1 0	day	CT		state	first Wednesday in May	10-29a(a)(124)
+Long Island Sound Day	nth 5 1 9 -3	day	CT		state	Friday before Memorial Day	10-29a(a)(43)
+Long-Term Care Week	week 5 2 1	week	NJ		state	second full week of May	N.J. Stat. s. 36:2-31
+Louisiana Day	date 4 30	day	LA		state	April 30	RS 49:158
+Loyal Heart Award Day	nth 5 0 1 0	day	NJ		state	first Sunday in May	N.J. Stat. s. 36:2-53
+Lucile Bluford Day	date 7 1	day	MO		state	July 1	RSMo 9.043
+Lucy Stone Day	date 3 8	day	MA		state	March 8	M.G.L. c.6 s.15DDDD
+Lunar New Year Day	nth 2 5 1 0	day	CO		state	first Friday in February	C.R.S. 24-11-115
+Lung Cancer Awareness Day	date 5 24	day	TX		state	May 24	Gov't Code 662.063
+Lung Cancer Awareness Month	date 11 1	month	CT MA MI NJ RI TX		state	November	10-29a(a)(51)
+Lupus Awareness Month	date 5 1	month	MA MI MO NJ OH OR		state	month of May	M.G.L. c.6 s.15LLL
+Luther Burbank birthday / Arbor Day	date 3 7	day	CA	CA	state	March 7	
+Luther Burbank Day	date 3 7	day	MA		state	March 7	M.G.L. c.6 s.15MMMM
+Lymphedema Awareness Day	date 3 6	day	NJ		state	March 6	N.J. Stat. s. 36:2-95
+Lymphedema Awareness Week	week 6 3 0	week	TN		state	third week of June	Tenn. Code 15-2-123
+Lynch Syndrome Awareness Day	date 3 22	day	MI		state_unv	March 22	Governor's proclamation, 2026
+Machado-Joseph Disease Awareness Day	date 7 2	day	MA		state	July 2	M.G.L. c.6 s.15EEEEEEE
+Macular Degeneration Awareness Month	date 3 1	month	OH		state	month of March	R.C. 5.2276
+Maine Alewife Day	nth 5 1 9 -2	day	ME		state	Saturday before Memorial Day	1 M.R.S. s.150-T
+Maine Childhood Cancer Awareness Month	date 3 1	month	ME		state	March	1 M.R.S. s.150-O
+Maine Clean Water Week	week 6 1 1	week	ME		state	first full week in June	1 M.R.S. s.121
+Maine Commercial Fishing Remembrance Day	date 7 21	day	ME		state	July 21	1 M.R.S. s.150-Z
+Maine Community Litter Cleanup Day	nth 5 6 1 0	day	ME		state	first Saturday in May	1 M.R.S. s.150-N
+Maine Cultural Heritage Week	date 3 15	week	ME		state	week containing March 15	1 M.R.S. s.118
+Maine Irish Heritage Day	date 3 17	day	ME		state	March 17	1 M.R.S. s.150-U
+Maine Needham Day	nth 9 6 9 0	day	ME		state	last Saturday in September	1 M.R.S. s.150-S
+Maine Week of Heroes	date 9 11	week	ME		state	week (Sunday to Saturday) containing September 11	1 M.R.S. s.146
+Major Taylor Day	date 9 15	day	MI		state_unv	September 15	Governor's proclamation, 2026
+Major-General Henry Knox Day	date 7 25	day	ME		state	July 25	1 M.R.S. s.138
+Makahiki Commemoration Day	date 11 20	day	HI		state	November 20	HRS 8-19
+Male Breast Cancer Awareness Week	nth 10 1 3 0	week	NJ		state	week beginning third Monday in October	N.J. Stat. s. 36:2-247
+Male Breast Cancer Awareness Week	week 10 3 0	week	CT MA		state	third week in October	10-29a(a)(75)
+Manufacturing Month	date 10 1	month	OH		state	month of October	R.C. 5.2293
+Manufacturing Week	date 10 2	week	MI		state_unv	week of October 2 to October 9	Governor's proclamation, 2026
+Manufacturing Week	week 10 1 0	week	NJ		state	first week in October	N.J. Stat. s. 36:2-398
+Maple Month	date 3 1	month	CT MA		state	March	10-29a(a)(80)
+March for the Arts in Education	date 3 1	month	DE		state	month of March	1 Del. C. 605
+Marcus Whitman day	date 9 4	day	WA		state	September 4	RCW 1.16.050(7)
+Margaret Chase Smith Day	date 12 14	day	ME		state	December 14	1 M.R.S. s.129
+Mark Twain Day	date 11 30	day	MO		state	November 30	RSMo 9.225
+Marshall University 75 Memorial Day	date 11 14	day	WV		state	November 14	W. Va. Code 2-2-1a(h)
+Maryland Centenarians Day	nth 5 4 2 0	day	MD		state	second Thursday in May	Gen. Prov. 7-407
+Maryland Charter Day	date 6 20	day	MD		state	June 20	Gen. Prov. 7-412
+Maryland Emancipation Day	date 11 1	day	MD		state	November 1	Gen. Prov. 7-416
+Massachusetts Art Week	week 5 9 0	week	MA		state	last week of May	M.G.L. c.6 s.15D
+Massachusetts Biomedical Research Day	date 10 21	day	MA		state	October 21	M.G.L. c.6 s.12ZZ
+Massachusetts Emancipation Day; Quock Walker Day	date 7 8	day	MA		state	July 8	M.G.L. c.6 s.15SSSSSS
+Massachusetts Hospice Week	week 11 2 0	week	MA		state	second week of November	M.G.L. c.6 s.15SS
+Massachusetts Nonprofit Awareness Day	nth 6 1 2 0	day	MA		state	second Monday in June	M.G.L. c.6 s.15KKKKK
+Massachusetts Service and Volunteerism Day	nth 4 4 2 0	day	MA		state	second Thursday in April	M.G.L. c.6 s.15SSSSS
+Massachusetts Whale Awareness Day	nth 5 4 1 0	day	MA		state	first Thursday in May	M.G.L. c.6 s.15ZZ
+Master Sergeant Jonathan J. Dunbar Day	date 3 30	day	TX		state	March 30	Gov't Code 662.077
+Maternal Health Awareness Day	date 1 23	day	NJ		state	January 23	N.J. Stat. s. 36:2-293
+Maternal Mental Health Awareness Month	date 5 1	month	CT MN OR		state	month of May	Minn. Stat. 10.584
+Maternal Mental Health Day	date 5 5	day	CT		state	May 5	10-29a(a)(105)
+Maternal Mortality Awareness Month	date 5 1	month	OH		state	month of May	R.C. 5.247
+Mayflower Compact Day	date 11 21	day	SC		state	November 21	S.C. Code 53-3-330
+Medicaid Awareness Month	date 4 1	month	MI		state_unv	month of April	Governor's proclamation, 2026
+Medical Biller's Day	date 3 26	day	MI		state_unv	March 26	Governor's proclamation, 2026
+Medical Laboratory Professionals Week	date 4 19	week	MI		state_unv	week of April 19 to April 25	Governor's proclamation, 2026
+Medical Radiation Safety Awareness Day	date 3 27	day	MO		state	March 27	RSMo 9.179
+Melanoma and Skin Cancer Awareness Month	date 5 1	month	MI		state_unv	month of May	Governor's proclamation, 2026
+Melanoma and Skin Cancer Detection and Prevention Month	date 5 1	month	DE OH		state	month of May	1 Del. C. 606
+Memorial or Decoration Day	nth 5 1 9 0	day	MI	MI	state	last Monday of May	MCL 435.101
+Men's Health Month	date 6 1	month	MI NJ		state	month of June	Governor's proclamation, 2026
+Meningitis Awareness Day	date 3 9	day	OH		state	March 9	R.C. 5.2292
+Menstrual Toxic Shock Syndrome Awareness Day	date 3 30	day	NJ		state	March 30	N.J. Stat. s. 36:2-502
+Mental Health Condition and Substance Use Disorder Parity Awareness Month	date 10 1	month	TX		state	October	Gov't Code 662.115
+Mental Health Day for Children, Youth, and Their Families	date 5 9	day	MI		state_unv	May 9	Governor's proclamation, 2026
+Metastatic Breast Cancer Awareness Day	date 10 13	day	CO OH		state	October 13	R.C. 5.2291
+Mexican American Heritage Day	date 2 2	day	MI		state_unv	February 2	Governor's proclamation, 2026
+Michael Collins Day	date 10 16	day	MO		state	October 16	RSMo 9.385
+Michigan Auto Heritage Day	date 10 1	day	MI		state_unv	October 1	Governor's proclamation, 2026
+Michigan Beer Month	date 7 1	month	MI		state_unv	month of July	Governor's proclamation, 2026
+Michigan Blood Donation Day	date 9 4	day	MI		state_unv	September 4	Governor's proclamation, 2026
+Michigan Christmas Tree Month	date 12 1	month	MI		state_unv	month of December	Governor's proclamation, 2026
+Michigan Craft Beverage Month	date 11 1	month	MI		state_unv	month of November	Governor's proclamation, 2026
+Michigan Craft Distillery Month	date 9 1	month	MI		state_unv	month of September	Governor's proclamation, 2026
+Michigan Event Industry Day	date 4 28	day	MI		state_unv	April 28	Governor's proclamation, 2026
+Michigan Golf Month	date 6 1	month	MI		state_unv	month of June	Governor's proclamation, 2026
+Michigan HR Day	date 4 22	day	MI		state_unv	April 22	Governor's proclamation, 2026
+Michigan Moves Month	date 5 1	month	MI		state_unv	month of May	Governor's proclamation, 2026
+Michigan Pollinator Week	date 6 22	week	MI		state_unv	week of June 22 to June 28	Governor's proclamation, 2026
+Michigan Wine Month	date 5 1	month	MI		state_unv	month of May	Governor's proclamation, 2026
+Middle Level Education Month	date 3 1	month	SC		state	month of March	S.C. Code 53-3-310
+Migraine and Headache Awareness Month	date 6 1	month	MI		state_unv	month of June	Governor's proclamation, 2026
+Mildred Fish Harnack Day	date 9 16	day	WI	WI	state	September 16	Wis. Stat. 118.02(8)
+Military Child Appreciation Week	week 4 9 1	week	NJ		state	last full week of April	N.J. Stat. s. 36:2-420
+Military Family Day	date 11 1	day	AK		state	November 1	AS 44.12
+Military Nurses Day	nth 6 1 1 0	day	RI		state	first Monday in June	R.I. Gen. Laws 25-2-54
+Military Service Members and Veterans Suicide Awareness and Remembrance Day	date 9 22	day	MA		state	September 22	M.G.L. c.6 s.15FFFFFFF
+Military Spouse Appreciation Day	date 5 8	day	TX		state	May 8	Gov't Code 662.071
+Military Spouses and Families Day	nth 5 1 9 -1	day	MN		state	Sunday immediately preceding Memorial Day	Minn. Stat. 10.571
+Military Spouses' Day	date 11 12	day	CT		state	November 12	10-29a(a)(84)
+Minority and Multicultural Health Month	date 9 1	month	NJ		state	month of September	N.J. Stat. s. 36:2-73
+Minority Cancer Awareness Month	date 4 1	month	TX		state	April	Gov't Code 662.108
+Minority Health Month	date 4 1	month	MO		state	month of April	RSMo 9.211
+Minority Mental Health Awareness Month	date 7 1	month	MO		state	month of July	RSMo 9.166
+Minority Organ Donor Awareness Month	date 8 1	month	MO		state	month of August	RSMo 9.159
+Minoru Yasui Day	date 3 28	day	OR		state	March 28	ORS 187.206
+Missing and Murdered Indigenous Persons Awareness Day	date 5 5	day	MI		state_unv	May 5	Governor's proclamation, 2026
+Missing Persons Day	date 5 25	day	ME		state	May 25	1 M.R.S. s.150-B
+Missing Persons Day	date 8 23	day	CT		state	August 23	10-29a(a)(54)
+Missing Persons' Month	date 5 25	day	NJ		state	May 25 to June 25	N.J. Stat. s. 36:2-13
+Missouri Bicycle Day	nth 5 5 3 0	day	MO		state_unv	third Friday of May	RSMo 9.165
+Missouri Bicycle Month	date 5 1	month	MO		state_unv	month of May	RSMo 9.165
+Missouri Black Bear Awareness Day	date 4 22	day	MO		state	April 22	RSMo 9.358
+Missouri Day	nth 10 3 3 0	day	MO		state	third Wednesday in October	RSMo 9.040
+Missouri Donate Life Day	date 4 16	day	MO		state	April 16	RSMo 9.351
+Missouri Fox Trotter Week	week 9 1 1	week	MO		state	first full week in September	RSMo 9.301
+Missouri Lifelong Learning Month	date 2 1	month	MO		state_unv	month of February	RSMo 9.140
+Missouri River Runner Day	date 5 10	day	MO		state	May 10	RSMo 9.510
+Missouri Safe Boating Week	week 5 1 1	week	MO		state	first full week in May	RSMo 9.145
+Missouri School Read-In Day	nth 3 5 2 0	day	MO		state	second Friday in March	RSMo 9.137
+Missouri Sliced Bread Day	date 7 7	day	MO		state	July 7	RSMo 9.240
+Mitochondrial Disease Awareness Month	date 9 1	month	OH		state	month of September	R.C. 5.2250
+Mitochondrial Disease Awareness Week	week 9 3 0	week	CT MA NJ		state	third week in September	10-29a(a)(58)
+Mobile Integrated Healthcare (MIH) Week	date 10 4	week	MI		state_unv	week of October 4 to October 10	Governor's proclamation, 2026
+Mohandas Karamchand Gandhi Day	date 10 2	day	HI		state	October 2	HRS 8-16.2
+Monarch Butterfly Week	week 10 1 0	day	TX		state	First seven days of October	Gov't Code 662.153
+Monarch Month	date 5 1	month	IL		state	month of May	5 ILCS 490/13
+Month for Children	date 5 1	month	VA		state	May	s. 2.2-3320
+Month of the Military Child	date 4 1	month	MI OH		state	month of April	Governor's proclamation, 2026
+Mormon War Remembrance Day	date 7 2	day	MO		state	July 2	RSMo 9.280
+Moses Fleetwood Walker Day	date 10 7	day	OH		state	October 7	R.C. 5.242
+Mother Joseph day	date 4 16	day	WA		state	April 16	RCW 1.16.050(7)
+Mother Mary Ann Bickerdyke Day	nth 5 3 2 0	day	IL		state	second Wednesday in May	5 ILCS 490/175
+Mother's Day flag display	nth 5 0 2 0	day	KS VA		state	second Sunday in May	K.S.A. 35-202
+Motherhood and Apple Pie Day	date 1 26	day	VA		state	January 26	s. 2.2-3303(A)
+Motorcycle and Motor Scooter Awareness Month	date 5 1	month	AK		state	month of May	AS 44.12
+Motorcycle Awareness Month	date 5 1	month	MO NJ		state	month of May	RSMo 9.174
+Motorcycle Safety Awareness Month	date 5 1	month	CO LA MI		state	month of May	2026 Regular Session HR 162
+Motorcycle Safety Awareness Week	week 4 4 0	week	RI		state	fourth week of April	R.I. Gen. Laws 25-2-22
+Move Over Awareness Week	date 4 14	week	FL		state	week of April 14	Fla. Stat. 683.337
+Moyamoya Awareness Day	date 5 6	day	CT		state	May 6	10-29a(a)(97)
+Mrs. Rosa L. Parks Day	date 12 1	day	AL TN		state	first day in December	Ala. Code s. 1-3-8(g)(1)
+Multiple Sclerosis Awareness Month	date 3 1	month	OH		state	month of March	R.C. 5.2232
+Multiple Sclerosis Awareness Week	week 3 1 1	week	MO		state	first full week in March	RSMo 9.045
+Multiple Sclerosis Awareness Week	week 3 3 0	week	NV		state	third week in March	NRS 236.067
+Multiple Sclerosis Education and Awareness Month	date 3 1	month	NJ		state	month of March	N.J. Stat. s. 36:2-200
+Multiple System Atrophy Awareness Month	date 3 1	month	NJ OH OR		state	month of March	N.J. Stat. s. 36:2-404
+Muslim American Heritage Month	date 1 1	month	MD MI NJ		state	month of January	Gen. Prov. 7-501; Chapter 358, Acts of 2026
+My Nationality American Day	date 12 7	day	LA		state	December 7	La. R.S. 1:58
+Myasthenia Gravis Awareness Month	date 6 1	month	MO		state	month of June	RSMo 9.275
+Myelin Oligodendrocyte Glycoprotein Antibody-Associated Disease Awareness Month	date 4 1	month	MI		state_unv	month of April	Governor's proclamation, 2026
+Myositis Awareness Day	date 9 21	day	MA		state	September 21	M.G.L. c.6 s.15TTTT
+Myositis Awareness Month	date 5 1	month	MI		state_unv	month of May	Governor's proclamation, 2026
+Narragansett Indian Day	nth 8 0 2 -57	day	RI		state	last Saturday before the second Sunday in August	R.I. Gen. Laws 25-2-4
+Nathan Hale Day	date 9 22	day	CT		state	September 22	10-29a(a)(8)
+National 4-H Week	week 10 1 1	week	KY		state	first full week of October	KRS 2.112(3)
+National Agriculture (Ag) Day	date 3 22	day	KY		state	March 22	KRS 2.112(4)
+National Apprenticeship Week	week 11 2 0	week	NJ		state	second week in November	N.J. Stat. s. 36:2-427
+National Beef Month	date 5 1	month	KY		state	month of May	KRS 2.112(1)(c)
+National Cancer Registrars Week	date 4 6	week	MI		state_unv	week of April 6 to April 10	Governor's proclamation, 2026
+National Cancer Research Month	date 5 1	month	MI		state_unv	month of May	Governor's proclamation, 2026
+National Cancer Survivors Day	date 6 7	day	MI		state_unv	June 7	Governor's proclamation, 2026
+National Children's Day	nth 10 0 2 0	day	CT WA		state	second Sunday in October	10-29a(a)(39)
+National Community Action Month	date 5 1	month	LA		state_unv	month of May	2026 Regular Session SR 121
+National Crime Victims' Rights Week	date 4 6	day	CO		state	April 6 to April 12	
+National Day of the Cowboy	nth 7 6 4 0	day	KS SD TX		state	fourth Saturday in July	K.S.A. 35-208
+National Family Week	week 5 3 0	week	MA		state	third week of May	M.G.L. c.6 s.15KK
+National Farmers Market Week	week 8 1 1	week	OH		state	first full week of August	R.C. 5.2415
+National Future Farmers of America (FFA) Week	date 2 22	week	KY		state	week of February 22	KRS 2.112(2)
+National Girls and Women in Sports Day	week 2 1 0	week	MO		state	first week in February	RSMo 9.205
+National Hotel Employee Day	date 9 1	day	MI		state_unv	September 1	Governor's proclamation, 2026
+National Injury Prevention Day	date 11 18	day	MI		state_unv	November 18	Governor's proclamation, 2026
+National Maternal Mental Health Awareness Week	week 5 1 0	week	CO		state	first week of May	
+National Police Memorial Day and National Police Week	date 5 15	day	RI		state	May 15	R.I. Gen. Laws 25-2-12
+National Pork Month	date 10 1	month	KY		state	month of October	KRS 2.112(1)(f)
+National Poultry Month	date 9 1	month	KY		state	month of September	KRS 2.112(1)(e)
+National Public Safety Telecommunicators' Week	week 4 2 1	week	IL		state	second full week of April	5 ILCS 490/190
+National Rural Health Day	date 11 19	day	MI		state_unv	November 19	Governor's proclamation, 2026
+National Salute to Veteran Patients Week	date 2 8	week	MI		state_unv	week of February 8 to February 14	Governor's proclamation, 2026
+National Soybean Month	date 4 1	month	KY		state	month of April	KRS 2.112(1)(b)
+National Surgical Technologists Week	date 9 20	week	MI		state_unv	week of September 20 to September 26	Governor's proclamation, 2026
+National Swearing-in Commitment Day	nth 2 3 2 0	day	GA		state	second Wednesday of February	O.C.G.A. 1-4-24
+National Women's History Week	date 3 8	week	RI		state	week containing March 8	R.I. Gen. Laws 25-2-25
+Native American Boarding School Day of Remembrance	date 9 30	day	MI		state_unv	September 30	Governor's proclamation, 2026
+Native American Day	date 6 2	day	AZ		state	June 2	A.R.S. s. 1-301(A)(7)
+Native American Day	nth 5 5 2 0	day	WY		state	second Friday in May	Wyo. Stat. s. 8-4-105(a)
+Native American Day	nth 9 5 3 0	day	MA		state	third Friday in September	M.G.L. c.6 s.12VV
+Native American Day	nth 9 6 4 0	day	KS NY		state	fourth Saturday in September	K.S.A. 35-205
+Native American Heritage and Culture Day	date 3 20	day	ME		state	March 20	1 M.R.S. s.150-L
+Native American Indian Day	nth 9 6 4 0	day	OH		state	fourth Saturday in September	R.C. 5.223
+Native American Indian Month	date 11 1	month	KY		state	month of November	KRS 2.230
+Native American Veterans Day	date 6 21	day	ME		state	June 21	1 M.R.S. s.150-C
+Native Plant Appreciation Month	date 6 1	month	NJ		state	month of June	N.J. Stat. s. 36:2-281
+Native Plant Month	date 4 1	month	CT MI NJ OH OR		state	month of April	Governor's proclamation, 2026
+Necrotizing Enterocolitis Awareness Day	date 5 17	day	NJ		state	May 17	N.J. Stat. s. 36:2-482
+Necrotizing Enterocolitis Awareness Day	date 5 18	day	LA		state_unv	May 18	2026 Regular Session HR 267
+Negro Baseball League Day	nth 5 6 2 0	day	MD		state	second Saturday in May	Gen. Prov. 7-408
+Negro Election Day	nth 7 6 3 0	day	MA		state	third Saturday in July	M.G.L. c.6 s.15NNNNNN
+Nellie Tayloe Ross's birthday	date 11 29	day	WY		state	November 29	Wyo. Stat. s. 8-4-104(a)
+Neonatal Abstinence Syndrome Awareness Month	date 6 1	month	TX		state	June	Gov't Code 662.113
+Neonatal Abstinence Syndrome Awareness Week	week 7 1 0	week	OH		state	first week of July	R.C. 5.25
+Neonatal Alloimmune Thrombocytopenia Awareness Day	date 6 7	day	NJ		state	June 7	N.J. Stat. s. 36:2-206
+Neuroendocrine Tumor Cancer Awareness Day	date 11 10	day	NJ		state	November 10	N.J. Stat. s. 36:2-194
+Neurofibromatosis Awareness Month	date 5 1	month	MI OH		state	month of May	Governor's proclamation, 2026
+Neurofibromatosis Day	date 2 14	day	CT		state	February 14	10-29a(a)(119)
+Neurological Disorders Awareness Day	date 10 9	day	CT		state	October 9	10-29a(a)(68)
+Neuromyelitis Optica Awareness Month	date 3 1	month	MI		state_unv	month of March	Governor's proclamation, 2026
+Nevada All-Indian Stampede Days	week 7 3 0	week	NV		state	third week in July	NRS 236.040
+Nevada Mineral Industry Week	week 6 1 0	week	NV		state	first week in June	NRS 236.050
+Nevada Shaken Baby Syndrome Awareness Week	week 4 3 0	week	NV		state	third week in April	NRS 236.070
+Nevada Tribes Legislative Day	nth 2 2 2 0	day	NV		state	second Tuesday in February	NRS 236.038
+New Hampshire History Week	week 10 3 0	week	NH		state	third week of October	RSA 4:13-q
+New Jersey Arts, Culture, History, and Tourism Month	date 6 1	month	NJ		state	month of June	N.J. Stat. s. 36:2-236
+New Jersey Careers in Utilities Week	week 10 3 0	week	NJ		state	third week in October	N.J. Stat. s. 36:2-276
+New Jersey Cares about Children with Cancer Month	date 9 1	month	NJ		state	month of September	N.J. Stat. s. 36:2-60
+New Jersey Credit Union Day	nth 10 4 3 0	day	NJ		state	third Thursday in October	N.J. Stat. s. 36:2-69
+New Jersey Day	date 4 17	day	NJ		state	April 17th	N.J. Stat. s. 36:2-3
+New Jersey Early Intervention Week	week 5 3 0	week	NJ		state	third week of May	N.J. Stat. s. 36:2-89
+New Jersey Economic Development Day	nth 5 1 2 0	day	NJ		state	second Monday in May	N.J. Stat. s. 36:2-355
+New Jersey Eyeglass Recycling Month	date 5 1	month	NJ		state	month of May	N.J. Stat. s. 36:2-101
+New Jersey Gleaning Week	week 9 3 0	week	NJ		state	third week in September	N.J. Stat. s. 36:2-260
+New Jersey P.O.W.-M.I.A. Recognition Day	nth 9 5 3 0	day	NJ		state	third Friday in September	N.J. Stat. s. 36:2-7
+New Jersey P.O.W.-M.I.A. Week of Remembrance	date 4 9	day	NJ		state	April 9 to April 15	N.J. Stat. s. 36:2-84
+New Jersey Rail Safety Week	week 9 3 1	week	NJ		state	third full week in September	N.J. Stat. s. 36:2-453
+New Jersey Railroad Workers Day	date 10 15	day	NJ		state	October 15	N.J. Stat. s. 36:2-423
+New Jersey Retired Teachers Day	nth 11 0 1 0	day	NJ		state	first Sunday in November	N.J. Stat. s. 36:2-9
+New Jersey Seafood Promotion Month	date 10 1	month	NJ		state	month of October	N.J. Stat. s. 36:2-42
+New Jersey Shore Celebration Day	nth 5 1 9 -9	day	NJ		state	second Saturday preceding Memorial Day	N.J. Stat. s. 36:2-16
+New Jersey Wine Month	date 11 1	month	NJ		state	month of November	N.J. Stat. s. 36:2-128
+New Netherland Day	date 10 11	day	NY		state	October 11	Exec Law 168-A(3)
+New Orleans Day	date 1 8	day	MA		state	January 8	M.G.L. c.6 s.12F
+New York State School-Related Professionals Recognition Day	nth 11 2 3 0	day	NY		state	third Tuesday in November	Exec Law 168-A(3)
+Night of Conversation	date 11 19	day	NJ		state	November 19	N.J. Stat. s. 36:2-283
+Ninth Regiment Massachusetts Volunteer Infantry Civil War Day	date 6 27	day	MA		state	June 27	M.G.L. c.6 s.15UUUU
+No Name Calling Day	nth 1 3 4 0	day	MA		state	fourth Wednesday in January	M.G.L. c.6 s.15NNNNN
+Nontraditional College Student Week	date 4 12	week	MI		state_unv	week of April 12 to April 18	Governor's proclamation, 2026
+Nonviolence Week	week 10 1 1	week	OH		state	first full week of October	R.C. 5.2289
+North Carolina Farmers Appreciation Day	nth 11 3 2 0	day	NC		state	second Wednesday in November	G.S. 103-17
+North Carolina Great Trails State Day	nth 10 6 3 0	day	NC		state	third Saturday of October	G.S. 103-18
+North Dakota Constitution Day	date 10 1	day	ND		state	October 1	N.D.C.C. 1-03-23
+Northwest Ordinance Day	date 7 13	day	IN		state	July 13	IC 1-1-14-1
+Nurse Practitioner Week	date 11 8	week	MI		state_unv	week of November 8 to November 16	Governor's proclamation, 2026
+Nurses Month	date 5 1	month	OH		state	month of May	R.C. 5.2245
+Nurses' Day	nth 5 1 1 0	day	RI		state	first Monday in May	R.I. Gen. Laws 25-2-24
+NUT Carcinoma Awareness Month	date 1 1	month	NJ		state	month of January	N.J. Stat. s. 36:2-388
+Nutrition and Physical Fitness Month	date 5 1	month	OH		state	month of May	R.C. 5.2235
+Nutrition Month in Michigan	date 3 1	month	MI		state_unv	month of March	Governor's proclamation, 2026
+Obesity Awareness Week	week 9 2 1	week	TX		state	Second full week in September	Gov't Code 662.152
+Obesity Care Week	week 10 2 0	week	NJ		state	second week in October	N.J. Stat. s. 36:2-384
+Ohio Aggregates and Industrial Minerals Awareness Week	week 7 3 0	week	OH		state	third week of July	R.C. 5.2274
+Ohio Agriculture Week	week 3 2 0	week	OH		state	second week of March	R.C. 5.2266
+Ohio Aviation and Aerospace History Education Week	date 12 17	week	OH		state	week including December 17	R.C. 5.2210
+Ohio Black Media Week	date 3 16	week	OH		state	week including March 16	R.C. 5.54
+Ohio Boy Scout Week	date 2 8	week	OH		state	week including February 8	R.C. 5.2243
+Ohio Braille Literacy Week	week 1 1 0	week	OH		state	first week of January	R.C. 5.226
+Ohio Burn Awareness Week	week 2 1 1	week	OH		state	first full week of February	R.C. 5.2533
+Ohio Child Abuse Awareness Month	date 4 1	month	OH		state	month of April	R.C. 5.2222
+Ohio Chiropractic Awareness Month	date 10 1	month	OH		state	month of October	R.C. 5.2518
+Ohio Coal Miners Week	nth 9 1 1 0	week	OH		state	week including Labor Day	R.C. 5.2272
+Ohio Community Theater Month	date 6 1	month	OH		state	month of June	R.C. 5.253
+Ohio Covered Bridge Week	week 10 2 0	week	OH		state	second week of October	R.C. 5.245
+Ohio Deaf History Month	date 3 13	day	OH		state	March 13 to April 15	R.C. 5.2281
+Ohio Diabetes Awareness-Heart Connection Week	week 11 2 0	week	OH		state	second week of November	R.C. 5.2528
+Ohio Forest Products Awareness Week	week 10 1 0	week	OH		state	first week of October	R.C. 5.2285
+Ohio Goes Boating Month	date 6 1	month	OH		state	month of June	R.C. 5.47
+Ohio Hepatitis C Awareness Month	date 10 1	month	OH		state	month of October	R.C. 5.2215
+Ohio Internship and Co-op Appreciation Day	nth 4 2 2 0	day	OH		state	second Tuesday in April	R.C. 5.255
+Ohio Mammography Day	nth 10 4 3 0	day	OH		state	third Thursday in October	R.C. 5.2213
+Ohio Maple Syrup Month	date 3 1	month	OH		state	month of March	R.C. 5.2288
+Ohio Military Family Month	date 8 1	month	OH		state	month of August	R.C. 5.2265
+Ohio National Guard Day	date 7 25	day	OH		state	July 25	R.C. 5.2216
+Ohio Public Safety Employee Day	date 9 11	day	OH		state	September 11	R.C. 5.2233
+Ohio Save for Retirement Week	week 10 3 0	week	OH		state	third week of October	R.C. 5.2264
+Ohio School Safety Month	date 10 1	month	OH		state	month of October	R.C. 5.2318
+Ohio Soil Health Week	week 11 2 1	week	OH		state	second full week of November	R.C. 5.268
+Ohio Statehood Day	date 3 1	day	OH		state	March 1	R.C. 5.224
+Ohio Stillbirth Prevention Day	date 9 19	day	OH		state	September 19	R.C. 5.2471
+Ohio Stormwater Awareness Week	date 10 1	month	OH		state	month of October	R.C. 5.2322
+Ohio Township Day	date 2 1	day	OH		state	February 1	R.C. 5.2214
+Ohio Turfgrass Week	week 5 9 0	week	OH		state	last week of May	R.C. 5.2239
+Ohio Tuskegee Airmen Day	date 3 29	day	OH		state	March 29	R.C. 5.246
+Ohio Warrior Awareness Week	nth 5 6 2 0	day	OH		state	second Saturday through third Saturday in May	R.C. 5.211
+Ohio Wines Month	date 6 1	month	OH		state	month of June	R.C. 5.2282
+Ohio Work Zone Safety Awareness Month	date 4 1	month	OH		state	month of April	R.C. 5.249
+Oklahoma Historical Day	date 10 10	day	OK		state	October 10	25 O.S. s.25-82.2
+Old Man of the Mountain Day	date 5 3	day	NH		state	May 3	RSA 4:13-dd
+Older Alaskans' Day	nth 9 3 2 0	day	AK		state	second Wednesday of September	AS 44.12
+Older Driver Safety Awareness Week	date 12 1	week	MI		state_unv	week of December 1 to December 5	Governor's proclamation, 2026
+Older Ohioans Month	date 5 1	month	OH		state	month of May	R.C. 5.2410
+Ombuds Day	date 10 8	day	MI		state_unv	October 8	Governor's proclamation, 2026
+Omega Psi Phi Month	date 11 1	month	OH		state	month of November	R.C. 5.2261
+Omphalocele Awareness Day	date 1 31	day	OH		state	January 31	R.C. 5.2510
+One Health Awareness Month	date 11 1	month	OH		state	month of November	R.C. 5.239
+One Health Day	date 11 3	day	MI		state_unv	November 3	Governor's proclamation, 2026
+One Small Step Week	date 7 20	week	OH		state	week including July 20	R.C. 5.51
+Oregon Adoption Day	date 8 25	day	OR		state	August 25	ORS 187.308
+Oregon Farmer and Rancher Day	nth 3 2 3 0	day	OR		state	third Tuesday in March	ORS 187.305
+Oregon Outdoor Recreation Day	nth 6 6 1 0	day	OR		state	first Saturday in June	ORS 187.218
+Oregon Oyster Week	week 4 4 0	week	OR		state	fourth week in April, Sunday through Saturday	ORS 187.275
+Oregon Statehood Day	date 2 14	day	OR		state	February 14	ORS 187.278
+Oregon Truffle Month	date 2 1	month	OR		state	February	ORS 187.320
+Oregon Youth Suicide Awareness Day	date 10 9	day	OR		state	October 9	ORS 187.311
+Organ Donor Awareness Day	date 12 3	day	ME		state	December 3	1 M.R.S. s.137
+Organ Donor Awareness Week	week 4 4 0	week	KY		state	fourth week of April	KRS 2.240
+Organ Donor Recognition Day	date 7 3	day	MO		state	July 3	RSMo 9.157
+Organ, Eye and Tissue Donor Appreciation Week	week 4 2 0	week	OR		state	second week of April	ORS 187.281
+Osteogenesis Imperfecta Awareness Week	date 5 3	week	MI		state_unv	week of May 3 to May 10	Governor's proclamation, 2026
+Osteopathic Medicine Recognition Month	date 4 1	month	OH		state	month of April	R.C. 5.2511
+Osteoporosis Awareness and Prevention Month	date 5 1	month	MI		state_unv	month of May	Governor's proclamation, 2026
+Osteoporosis Prevention and Awareness Week	nth 5 0 2 0	week	NV		state	week beginning with Mother's Day	NRS 236.065
+Ostomy Awareness Day	date 10 3	day	MI		state_unv	October 3	Governor's proclamation, 2026
+Outdoor Heritage Month	date 6 1	month	HI		state	June	HRS 8-28
+Ovarian and Prostate Cancer Awareness Month	date 9 1	month	IL		state	month of September	5 ILCS 490/130
+Ovarian and Prostate Cancer Prevention and Awareness Month	date 9 1	month	NV		state	September	NRS 236.095
+Paleontological Awareness Month	date 4 1	month	NV		state	April	NRS 236.085
+Pancreatic Cancer Awareness Month	date 11 1	month	ME MO NJ		state	November	1 M.R.S. s.150-V
+PANDAS Awareness Day	date 10 9	day	TN		state	October 9	Tenn. Code 15-2-148
+PANDAS/PANS Awareness Day	date 10 9	day	MA OR		state	October 9	M.G.L. c.6 s.15VVVVV
+PANS/PANDAS Awareness Day	date 10 9	day	CT MI		state	October 9	Governor's proclamation, 2026
+PANS/PANDAS Awareness Day	date 3 26	day	MO		state	March 26	RSMo 9.502
+Parent's Week	week 9 4 0	week	OH		state	fourth week of September	R.C. 5.2229
+Parenting Awareness Month	date 3 1	month	MI		state_unv	month of March	Governor's proclamation, 2026
+Parents of Fallen Military Sons and Daughters Day	nth 9 0 9 0	day	NJ		state	last Sunday in September	N.J. Stat. s. 36:2-65
+Parents' and Children's Day	nth 4 0 1 0	day	FL		state	first Sunday in April	Fla. Stat. 683.17
+Parkinson's Awareness Day	date 4 11	day	CT		state	April 11	10-29a(a)(121)
+Parks and Recreation Month	date 7 1	month	MI		state_unv	month of July	Governor's proclamation, 2026
+Parliamentary Law Month	date 4 1	month	MA		state	month of April	M.G.L. c.6 s.15QQ
+Partisan Primary Election Day	nth 8 2 2 0	day	WI		state_unv	second Tuesday in August	
+Pascua Florida Week	date 3 27	day	FL		state	March 27 to April 2	Fla. Stat. 683.06(2)
+Patient Advocate Day	date 11 15	day	NJ		state	November 15	N.J. Stat. s. 36:2-228
+Patriotism Week	date 11 11	week	SC		state	week including November 11	S.C. Code 53-3-150
+Paul Robeson Day	date 4 9	day	NJ		state	April 9	N.J. Stat. s. 36:2-478
+Peace Corps Month	date 3 1	month	CT		state	March	10-29a(a)(103)
+Peace Officers Memorial Day	nth 5 4 1 0	day	IL		state	first Thursday in May	5 ILCS 490/145
+Peace Officers Memorial Week	date 5 15	week	MO		state	week of May 15	RSMo 9.120
+Pearl Harbor and Military Appreciation Week	date 12 7	week	WV		state	week in which December 7 falls	W. Va. Code 2-2-1a(c)
+Pediatric Cancer Awareness Month	date 9 1	month	MO		state	month of September	RSMo 9.238
+Pediatric Stroke Awareness Month	date 5 1	month	OH		state	month of May	R.C. 5.2275
+Penn Center Heritage Day	nth 11 6 2 0	day	SC		state	second Saturday in November	S.C. Code 53-3-230
+Pennsylvanians with Disabilities Day	date 1 30	day	PA		state	January 30	44 P.S. 40
+Perimenopause Awareness Month	date 9 1	month	MI		state_unv	month of September	Governor's proclamation, 2026
+Perinatal Mood and Anxiety Disorders Awareness Month	date 5 1	month	MI		state_unv	month of May	Governor's proclamation, 2026
+Period Poverty Awareness Week	date 5 11	week	MI		state_unv	week of May 11 to May 17	Governor's proclamation, 2026
+Period Poverty Awareness Week	week 5 9 1	week	NJ		state	last full week of May	N.J. Stat. s. 36:2-440
+Personal Carbon Footprint Awareness Day	date 4 22	day	NJ		state	April 22	N.J. Stat. s. 36:2-414
+Persons with Disabilities Employment Week	week 10 1 1	week	MA		state	first complete week of October	M.G.L. c.6 s.15F
+Persons with Disabilities History and Awareness Month	date 10 1	month	TX		state	October	Gov't Code 662.109
+Pet Breeders Week	week 3 2 1	week	MO		state	second full week in March	RSMo 9.315
+Peter Francisco Day	date 3 15	day	MA NJ RI		state	March 15	M.G.L. c.6 s.12S
+Peter Norbeck Day	date 8 27	day	SD		state_unv	August 27	SDCL 1-5-17
+PFAS Awareness Week	date 9 21	week	MI		state_unv	week of September 21 to September 25	Governor's proclamation, 2026
+Pharmacy Week	date 10 18	week	MI		state_unv	week of October 18 to October 24	Governor's proclamation, 2026
+Phenylketonuria Awareness Day	date 5 24	day	MA		state	May 24	M.G.L. c.6 s.15FFFFF
+Phi Mu Alpha Week	week 10 1 0	week	MO		state	first week in October	RSMo 9.200
+Physician Anesthesiologists Week	date 1 25	week	MI		state_unv	week of January 25 to January 31	Governor's proclamation, 2026
+Pinhook Remembrance Day	date 5 2	day	MO		state	May 2	RSMo 9.208
+Pioneer Day	date 11 1	day	MT		state	November 1	MCA 20-1-306(1)(h)
+Pioneering Black Women's Day	date 3 26	day	MO		state	March 26	RSMo 9.323
+Pitt Hopkins Syndrome Awareness Day	date 9 18	day	MI		state_unv	September 18	Governor's proclamation, 2026
+PJ Day	nth 12 5 2 0	day	CT		state	second Friday in December	10-29a(a)(77)
+PKS Day	date 12 4	day	MO		state	December 4	RSMo 9.149
+Plastic Pollution Awareness Week	date 7 12	day	CO		state	July 12 to July 18	
+Poetry Day	date 10 15	day	MD ME		state	October 15	Gen. Prov. 7-415
+Police Memorial Day	date 5 11	day	TN		state	May 11	Tenn. Code 15-2-125
+Police Memorial Day	date 5 15	day	MA		state	May 15	M.G.L. c.6 s.15JJJ
+Police Officers' Week	date 5 15	week	MA		state	week in which May 15 occurs	M.G.L. c.6 s.15N
+Police Week	date 5 10	week	MI		state_unv	week of May 10 to May 16	Governor's proclamation, 2026
+Police Week	date 5 15	week	GA		state	calendar week in which May 15 falls	O.C.G.A. 1-4-7
+Police, Firemen and First Aid Recognition Day	nth 5 0 3 0	day	NJ		state	third Sunday in May	N.J. Stat. s. 36:2-10
+Polish American Congress Day	date 10 30	day	MA		state	October 30	M.G.L. c.6 s.15MMMMM
+Polish Constitution Day	date 5 3	day	MA		state	May 3	M.G.L. c.6 s.12R
+Polish-American Day	date 5 3	day	CT		state	May 3	10-29a(a)(32)
+Poll Worker Recruitment Day	date 8 11	day	MI		state_unv	August 11	Governor's proclamation, 2026
+Pollinator Week	nth 6 1 3 0	week	NJ		state	week beginning third Monday in June	N.J. Stat. s. 36:2-240
+Pollinator Week	week 6 9 1	week	OH		state	last full week of June	R.C. 5.2537
+Pollyanna of Littleton New Hampshire Recognition Day	nth 6 6 2 0	day	NH		state	second Saturday in June	RSA 4:13-z
+Polycystic Ovary Syndrome (PCOS) Awareness Day	date 9 1	month	MO		state	month of September	RSMo 9.345
+Portsmouth Peace Treaty Day	date 9 5	day	NH		state	September 5	RSA 4:13-o
+Portugal Day	date 6 10	day	NJ		state	June 10	N.J. Stat. s. 36:2-363
+Portuguese-American Heritage Month	date 6 1	month	MA		state	month of June	M.G.L. c.6 s.15GGGG
+Post-Traumatic Stress Disorder Awareness Day	date 6 27	day	NJ		state	June 27	N.J. Stat. s. 36:2-295
+Post-Traumatic Stress Injury Awareness Day	date 6 27	day	AK NC NH OR SC TN		state	June 27	AS 44.12
+Post-Traumatic Stress Injury Awareness Month	date 6 1	month	MI NH OR		state	month of June	RSA 4:13-y
+Postpartum Cardiomyopathy Awareness Week	week 6 4 0	week	OH		state	fourth week of June	R.C. 5.2527
+Postpartum Depression Awareness Day	date 10 20	day	NJ		state	October 20	N.J. Stat. s. 36:2-145
+Postpartum Depression Awareness Month	date 5 1	month	TX		state	May	Gov't Code 662.110
+Posttraumatic Stress Awareness Day	date 6 27	day	MO		state_unv	June 27	RSMo 9.270
+POW Recognition Day	date 4 9	day	NY		state	April 9	Exec Law 168-A(3)
+POW-MIA Recognition Day	date 9 18	day	WI	WI	state	September 18	
+POW/MIA Day	nth 9 5 3 0	day	MA RI		state	third Friday in September	M.G.L. c.6 s.15BBB
+Powerboat Safety Month	date 4 1	month	OH		state	month of April	R.C. 5.2321
+Practical Nursing Education Week	week 3 9 1	week	MA		state	final complete week of March	M.G.L. c.6 s.15UU
+Prader-Willi Syndrome Awareness Month	date 5 1	month	NJ		state	month of May	N.J. Stat. s. 36:2-289
+Pregnancy and Infant Loss Remembrance Month	date 10 1	month	NJ		state	month of October	N.J. Stat. s. 36:2-377
+Premenstrual Dysphoric Disorder (PMDD) Awareness Day	date 10 2	day	MO		state	October 2	RSMo 9.381
+Prescription Drug Abuse Awareness and Education Day	nth 5 5 1 0	day	OH		state	first Friday in May	R.C. 5.2269
+Prescription Drug Abuse Awareness Month	date 3 1	month	NJ		state	month of March	N.J. Stat. s. 36:2-124
+Preventing Lost Potential Day	date 9 19	day	IL		state	September 19	5 ILCS 490/141
+Principals Month	date 10 1	month	MI OH		state	month of October	Governor's proclamation, 2026
+Prison Chaplains Appreciation Day	nth 3 1 4 0	day	GA		state	fourth Monday in March	O.C.G.A. 1-4-16
+Prisoner of War and Missing in Action Day	nth 9 5 3 0	day	AK ND		state	third Friday in September	N.D.C.C. 1-03-22
+Prisoners of War and Missing in Action Recognition Day	date 4 9	day	AK		state	April 9	AS 44.12
+Prisoners of War Remembrance Day	date 4 9	day	MO WI	WI	state	April 9	RSMo 9.070
+Private Residential Well Awareness Day	date 5 7	day	MI		state_unv	May 7	Governor's proclamation, 2026
+Pro-Life Month	date 10 1	month	MA		state	month of October	M.G.L. c.6 s.15FF
+Problem Gambling Awareness Month	date 3 1	month	MI MO		state	month of March	Governor's proclamation, 2026
+Professional Engineers Month	date 8 1	month	NJ		state	month of August	N.J. Stat. s. 36:2-465
+Professional Social Work Month	date 3 1	month	NJ		state	month of March	N.J. Stat. s. 36:2-327
+Professional Trades Month	date 5 1	month	MI		state_unv	month of May	Governor's proclamation, 2026
+Profound Autism Awareness Day	date 3 17	day	TX		state	March 17	Gov't Code 662.089
+Progressive Supranuclear Palsy Month	date 5 1	month	ME		state	May	1 M.R.S. s.150-X
+Proper Observance of September 11, 2001	date 9 11	day	NH		state	September 11	RSA 4:13-p
+Prostate Cancer Awareness Month	date 6 1	month	NJ OH		state	month of June	N.J. Stat. s. 36:2-36
+Prudence Crandall Day	date 9 3	day	CT		state	September 3	10-29a(a)(31)
+PSRPs in Our Schools Day	nth 12 5 2 0	day	NJ		state	second Friday in December	N.J. Stat. s. 36:2-470
+Public Employees Appreciation Day	nth 6 3 1 0	day	MA		state	first Wednesday in June	M.G.L. c.6 s.15TT
+Public Employees Week	week 8 1 0	week	MA		state	first week of August	M.G.L. c.6 s.12CC
+Public Health Month	date 4 1	month	MA		state	month of April	M.G.L. c.6 s.15IIII
+Public Lands Day	nth 5 6 3 0	day	CO		state	third Saturday in May	C.R.S. 24-11-113
+Public Power Week	date 10 4	week	MI		state_unv	week of October 4 to October 10	Governor's proclamation, 2026
+Public School Paraprofessional Day	nth 5 3 2 0	day	TX		state	Second Wednesday in May	Gov't Code 662.049
+Public Service Recognition Week	date 5 4	week	MI		state_unv	week of May 4 to May 8	Governor's proclamation, 2026
+Puerto Rican Recognition Week	date 7 23	day	RI		state	July 23 to July 29	R.I. Gen. Laws 25-2-21
+Puerto Rico Day	date 6 11	day	DE		state	June 11	1 Del. C. 611
+Puerto Rico Day	nth 9 0 3 0	day	NJ		state	third Sunday in September	N.J. Stat. s. 36:2-373
+Puerto Rico Day	nth 9 0 4 0	day	CT		state	fourth Sunday in September	10-29a(a)(10)
+Pulaski Day	date 3 4	day	NY		state	March 4	Exec Law 168-A(3)
+Pulmonary Hypertension Awareness Month	date 11 1	month	NJ		state	month of November	N.J. Stat. s. 36:2-107
+Purple Lights Night	date 10 1	day	MD		state	October 1	Gen. Prov. 7-417; Chapter 505, Acts of 2026
+Queen Lili'uokalani Day	date 9 2	day	HI		state	September 2	HRS 8-5.5
+R. B. Hall Day	nth 6 6 9 0	day	ME		state	last Saturday in June	1 M.R.S. s.119
+Rabies Prevention Week	week 6 2 0	week	MA		state	second week of June	M.G.L. c.6 s.15EEE
+Race Amity Day	nth 6 0 2 0	day	CT MA		state	second Sunday in June	10-29a(a)(98)
+Rachael Runyan/Missing and Exploited Children's Day	date 8 26	day	UT		state	August 26	63G-1-401(4)(j)
+Racquetball Day	date 4 5	day	MO		state	April 5	RSMo 9.504
+Radiologic Technologists Week	date 9 20	week	MI		state_unv	week of September 20 to September 26	Governor's proclamation, 2026
+Radon Action Month	date 1 1	month	MI		state_unv	month of January	Governor's proclamation, 2026
+Radon Awareness Month	date 1 1	month	OH		state	month of January	R.C. 5.2317
+Random Acts of Kindness Day	date 8 31	day	MO		state	August 31	RSMo 9.169
+Raoul Wallenberg Day	date 10 5	day	NY		state	October 5	Exec Law 168-A(3)
+Rare Disease Day	date 2 9	day	MA OH		state	last day of February	M.G.L. c.6 s.15TTTTTT
+Rare Kidney Disease Awareness Month	date 3 1	month	MO		state	month of March	RSMo 9.384
+Rascal Flatts Day	date 2 21	day	OH		state	February 21	R.C. 5.26
+Reading Disability Awareness Day	date 10 15	day	MI		state_unv	October 15	Governor's proclamation, 2026
+Reading Month	date 3 1	month	MI		state_unv	month of March	Governor's proclamation, 2026
+Red Dress Day	date 5 5	day	CT		state	May 5	10-29a(a)(125)
+Reentry Week	week 4 9 0	week	NJ		state	last week of April	N.J. Stat. s. 36:2-498
+Reflex Sympathetic Dystrophy Awareness Month	date 7 1	month	MA		state	month of July	M.G.L. c.6 s.15OOO
+Religious Liberty Day	date 3 1	day	SC		state	March 1	S.C. Code 53-3-340
+Reman Day	date 4 23	day	MI		state_unv	April 23	Governor's proclamation, 2026
+Republic of China on Taiwan-American Day	date 10 10	day	CT		state	October 10	10-29a(a)(35)
+Rescue Squad Week	week 5 3 1	week	TN		state	third full week in May	Tenn. Code 15-2-121
+Respect for Our Elders Day	nth 10 0 3 0	day	HI		state	third Sunday in October	HRS 8-9
+Respiratory Care Week	date 10 25	week	MI		state_unv	week of October 25 to October 31	Governor's proclamation, 2026
+Respiratory Syncytial Virus (RSV) Awareness Week	week 10 9 0	week	MO		state_unv	last week of October	RSMo 9.190
+Responsible Fatherhood Month	date 6 1	month	FL OH		state	month of June	Fla. Stat. 683.3341
+Retired Members of the Armed Forces Day	nth 6 1 1 0	day	MA		state	first Monday in June	M.G.L. c.6 s.15CC
+Retired Teachers Day	nth 2 3 3 0	day	CT		state	third Wednesday in February	10-29a(a)(21)
+Retired Teachers' Day	nth 4 3 1 0	day	RI		state	first Wednesday in April	R.I. Gen. Laws 25-2-26
+Retired Teachers' Week	week 5 4 0	week	IL KY		state	fourth week of May	5 ILCS 490/80
+Rett Syndrome Awareness Day	nth 10 2 3 0	day	NJ		state	third Tuesday in October	N.J. Stat. s. 36:2-90
+Rett Syndrome Awareness Month	date 10 1	month	OH		state	month of October	R.C. 5.233
+Reverend Kelly Miller Smith, Sr. week of service	date 10 28	week	TN		state_unv	calendar week that includes October 28	Tenn. Code 15-2-149
+Revive Awareness Day	date 6 6	day	FL		state	June 6	Fla. Stat. 683.3342
+Rhode Island Blue Star Parents Day	nth 5 0 2 7	day	RI		state	first Sunday after Mother's Day	R.I. Gen. Laws 25-2-46.1
+Rhode Island Hero's Day	nth 5 4 2 0	day	RI		state	second Thursday in May	R.I. Gen. Laws 25-2-42
+Rhode Island Nine Beirut Marines Observance Day	date 10 23	day	RI		state	October 23	R.I. Gen. Laws 25-2-58
+Rhode Island School Bus Safety Week	week 3 2 0	week	RI		state	second week in March	R.I. Gen. Laws 25-2-19
+Rhode Island Seabees Day	date 3 5	day	RI		state	March 5	R.I. Gen. Laws 25-2-52
+Rhythm & Blues Heritage Month	date 8 1	month	RI		state	month of August	R.I. Gen. Laws 25-2-49
+RI Patriot Guard Riders Day	date 4 12	day	RI		state	April 12	R.I. Gen. Laws 25-2-56
+Right Whale Day	date 4 24	day	MA		state	April 24	M.G.L. c.6 s.15ZZZZZZ
+Right-To-Life Day	date 1 22	day	ND		state	January 22	N.D.C.C. 1-03-19
+River Cleanup Month	date 9 1	month	VT		state	September	1 V.S.A. s. 377(b)
+Robert Frost Day	nth 10 6 4 0	day	MA		state	fourth Saturday in October	M.G.L. c.6 s.15CCCC
+Robert La Follette Sr. Day	date 6 14	day	WI	WI	state	June 14	
+Robert Smalls Day	date 5 13	day	SC		state	May 13	S.C. Code 53-3-270
+ROHHAD Awareness Day	date 5 7	day	MO		state	May 7	RSMo 9.151
+Romanian-American Day	date 12 1	day	CT		state	December 1	10-29a(a)(34)
+Ronshay Dugans Act	week 9 1 0	week	FL		state	first week of September	Fla. Stat. s. 683.332
+Rosa Parks Day	date 12 1	day	OH TX		state	December 1	R.C. 5.2231
+Rose Fitzgerald Kennedy Day	date 7 22	day	MA		state	July 22	M.G.L. c.6 s.12SS
+Ruby Bridges Walk to School Day	date 11 14	day	NJ OR		state	November 14	N.J. Stat. s. 36:2-474
+Rutherford B. Hayes Day	date 10 4	day	OH		state	October 4	R.C. 5.2322
+S.M.A.R.T. Parent Day	date 10 6	day	OH		state	October 6	R.C. 5.2523
+Safe Digging Month	date 4 1	month	MI		state_unv	month of April	Governor's proclamation, 2026
+Safe Driving Awareness Month	date 9 1	month	OH		state	month of September	R.C. 5.2297
+Safe Haven Awareness Month	date 9 1	month	NJ		state	month of September	N.J. Stat. s. 36:2-400
+Safe Haven Day	date 4 4	day	CT		state	April 4	10-29a(a)(71)
+Safe Homes Awareness Month	date 9 1	month	ME		state	September	1 M.R.S. s.150-R
+Saint Damien de Veuster Day	date 5 10	day	HI		state	May 10	HRS 8-8
+Saint Jean de Baptiste Day	nth 6 0 4 0	day	MA		state	fourth Sunday in June	M.G.L. c.6 s.15OO
+Saint Jean-Baptiste Day	date 6 24	day	ME RI		state	June 24	1 M.R.S. s.120
+Saint Marianne Cope Day	date 1 23	day	HI		state	January 23	HRS 8-8.2
+Sakada Day	date 12 20	day	HI		state	December 20	HRS 8-18.5
+Salute To Hospitalized Veterans Week	date 2 14	week	NJ		state	week of February 14	N.J. Stat. s. 36:2-122
+Sam Rayburn Day	date 1 6	day	TX		state	January 6	Gov't Code 662.041
+Samantha Smith Day	nth 6 1 1 0	day	ME		state	first Monday in June	1 M.R.S. s.126
+Samuel Slater Day	date 12 20	day	MA		state	December 20	M.G.L. c.6 s.15PPP
+Sandra Day O'Connor civics celebration day	date 9 25	day	AZ		state	September 25	1-319
+Sanfilippo Syndrome Awareness Day	date 11 16	day	LA OH		state	November 16	2026 Regular Session HR 88
+Sarah Winnemucca Day	date 10 16	day	NV		state	October 16	NRS 236.036
+Sarcoidosis Awareness Month	date 4 1	month	IL NJ OH		state	month of April	5 ILCS 490/183
+Sarcoma Awareness Month	date 7 1	month	OH		state	month of July	R.C. 5.271
+Save the Florida Panther Day	nth 3 6 3 0	day	FL		state	third Saturday in March	Fla. Stat. 683.18
+School Board Recognition Month	date 1 1	month	MI		state_unv	month of January	Governor's proclamation, 2026
+School Breakfast Week	date 3 2	week	MI		state_unv	week of March 2 to March 6	Governor's proclamation, 2026
+School Bullying Prevention Awareness Month	date 9 1	month	OH		state	month of September	R.C. 5.2296
+School Bus Drivers Appreciation Day	nth 10 1 3 0	day	GA		state	third Monday in October	O.C.G.A. 1-4-18
+School Bus Drivers Appreciation Day	nth 5 1 1 0	day	OH		state	first Monday in May	R.C. 5.2224
+School Bus Drivers' Appreciation Day	date 5 10	day	MO		state	May 10	RSMo 9.343
+School Bus Safety Week	week 10 3 0	week	GA		state_unv	third week in October	O.C.G.A. 1-4-19
+School Counseling Week	date 2 2	week	MI		state_unv	week of February 2 to February 6	Governor's proclamation, 2026
+School Counseling Week	week 2 1 1	week	MO		state	first full week in February	RSMo 9.308
+School Custodian Day	date 10 2	day	MA		state	October 2	M.G.L. c.6 s.15XXXXXX
+School Energy Conservation Day in Ohio	nth 3 5 3 0	day	OH		state	third Friday in March	R.C. 5.2212
+School Library Month	date 4 1	month	MA MI		state	month of April	Governor's proclamation, 2026
+School Lunch Week	date 10 12	week	MI		state_unv	week of October 12 to October 16	Governor's proclamation, 2026
+School Nurses Day	date 5 6	day	MI		state_unv	May 6	Governor's proclamation, 2026
+School Principals' Recognition Day	date 4 27	day	MA		state	April 27	M.G.L. c.6 s.12UU
+School Psychologists Month	date 4 1	month	NJ		state	month of April	N.J. Stat. s. 36:2-78
+School Safety Patrol Day	nth 9 1 2 0	day	CT		state	second Monday in September	10-29a(a)(7)
+School Violence Awareness Week	nth 10 1 3 0	week	NJ		state	week beginning third Monday in October	N.J. Stat. s. 18A:36-5.1
+Science Appreciation Day	date 3 26	day	MI		state_unv	March 26	Governor's proclamation, 2026
+Science, Technology, Engineering, and Math (STEM) Week	week 3 1 0	week	MO		state_unv	first week of March	RSMo 9.138
+Scleroderma Awareness Day	date 6 29	day	MI		state_unv	June 29	Governor's proclamation, 2026
+Scleroderma Awareness Month	date 6 1	month	OH		state	month of June	R.C. 5.237
+SCN2A Awareness Day	date 2 24	day	LA		state_unv	February 24	2026 Regular Session HB 590
+Scoliosis Awareness Month	date 6 1	month	MI MO		state	month of June	Governor's proclamation, 2026
+Scott's Law Day	date 12 23	day	IL		state	December 23	5 ILCS 490/127
+Scottish, Scots-Irish Heritage Day	date 6 24	day	TN		state	June 24	Tenn. Code 15-2-108
+Scouting America Day	date 2 8	day	CT		state	February 8	10-29a(a)(118)
+Seatbelt Awareness Month	date 5 1	month	MA		state	month of May	M.G.L. c.6 s.15DDDDDD
+Second Monday in October holiday	nth 10 1 2 0	day	WI	WI	state	second Monday in October	Wis. Stat. s. 995.20
+Secretaries Week	week 4 9 1	week	MA		state	final complete week of April	M.G.L. c.6 s.15AA
+Senator Hattie W. Caraway Day	date 12 19	day	AR		state	December 19	Ark. Code s. 1-5-106
+Senator Joseph Palaia Day	date 2 3	day	NJ		state	February 3	N.J. Stat. s. 36:2-285
+Senior Citizen's Day	date 5 15	day	NJ		state	May 15	N.J. Stat. s. 36:2-33
+Senior Citizens Day	nth 5 0 1 0	day	CT		state	first Sunday in May	10-29a(a)(5)
+Senior Citizens Day	nth 5 0 3 0	day	IL		state	third Sunday in May	5 ILCS 490/85
+Senior Citizens Month	date 5 1	month	MA		state	month of May	M.G.L. c.6 s.15B
+Senior Citizens' Day	nth 10 0 1 0	day	MA		state	first Sunday in October	M.G.L. c.6 s.12T
+Senior Citizens' Week	nth 5 0 1 0	week	OK		state	week beginning with first Sunday in May	25 O.S. s.25-82.2
+Senior Companion Day	date 11 18	day	MI		state_unv	November 18	Governor's proclamation, 2026
+Sepsis Awareness Month	date 9 1	month	MI		state_unv	month of September	Governor's proclamation, 2026
+September 11th Day of Remembrance	date 9 11	day	IL UT		state	September 11	5 ILCS 490/86
+SepticSmart Week	date 9 14	week	MI		state_unv	week of September 14 to September 18	Governor's proclamation, 2026
+Sergeant Dominick Pilla and Corporal Jamie Smith Day	date 10 3	day	NJ		state	October 3	N.J. Stat. s. 36:2-339
+Service Dog Awareness Week	week 7 9 0	week	OH		state	last week of July	R.C. 5.241
+Severe Weather Awareness Week	date 3 15	week	MI		state_unv	week of March 15 to March 21	Governor's proclamation, 2026
+Sexual Assault Prevention and Awareness Day	date 6 1	day	MO		state	June 1	RSMo 9.362
+Sexual Assault Survivors Day	date 1 28	day	TX		state	January 28	Gov't Code 662.075
+Shelley v. Kraemer Day	date 5 3	day	MO		state	May 3	RSMo 9.374
+Shirley Chisholm Day	date 11 30	day	NY		state	November 30	Exec Law 168-A(3)
+Shrove Tuesday / Mardi Gras	date 2 3	day	FL	FL	state	February 3-March 9 (floating Tuesday, Computus)	
+Shuck, Sip, and Slurp Weekend	week 10 3 0	week	NJ		state	third weekend in October	N.J. Stat. s. 36:2-278
+Sickle Cell Awareness Week	week 9 3 1	week	MO		state	third full week in September	RSMo 9.236
+Sight-saving Month	date 9 1	month	MA		state	month of September	M.G.L. c.6 s.12W
+Sikh Awareness and Appreciation Month	date 4 1	month	IL NJ		state	month of April	5 ILCS 490/8
+Sikh Day	date 4 14	day	NJ		state	April 14	N.J. Stat. s. 36:2-348
+Sikh Genocide Remembrance Day	date 11 1	day	CT		state	November 1	10-29a(a)(85)
+Silas Hunt Day	date 2 2	day	AR		state	February 2	Ark. Code s. 1-5-106
+Silver Alert Awareness Month	date 5 1	month	TN		state_unv	month of May	Tenn. Code 15-2-146
+Silver Star Families of America Day	date 5 1	day	MO		state	May 1	RSMo 9.074
+Six Triple Eight Day	date 5 18	day	NJ		state	May 18	N.J. Stat. s. 36:2-480
+Slovak Independence Day	date 3 14	day	MA		state	March 14	M.G.L. c.6 s.12II
+Small Business Month	date 5 1	month	NJ		state	month of May	N.J. Stat. s. 36:2-361
+Small Business Week	date 5 3	week	MI		state_unv	week of May 3 to May 9	Governor's proclamation, 2026
+Sobriety Awareness Month	date 3 1	month	AK		state	month of March	AS 44.12
+Social Determinants of Health Month	date 1 1	month	MI		state_unv	month of January	Governor's proclamation, 2026
+Social Justice for Ireland Day	nth 10 6 1 0	day	MA		state	first Saturday in October	M.G.L. c.6 s.15U
+Social Media Safety and Awareness Week	week 6 9 0	week	CT		state	last week in June	10-29a(a)(102)
+Social Work Month	date 3 1	month	MI		state_unv	month of March	Governor's proclamation, 2026
+Social Workers' Day	nth 3 3 2 0	day	RI		state	second Wednesday in March	R.I. Gen. Laws 25-2-34
+Socks for the Homeless Day	date 2 14	day	NJ		state	February 14	N.J. Stat. s. 36:2-323
+Sojourner Truth Day	date 11 26	day	NY		state	November 26	Exec Law 168-A(3)
+South Asian-American Heritage Day	date 10 2	day	MD		state	October 2	Gen. Prov. 7-414
+South Carolina Day	date 3 18	day	SC		state	March 18	S.C. Code 53-3-60
+South Carolina Day of Service	nth 5 6 3 0	day	SC		state	third Saturday in May	S.C. Code 53-3-210
+South Carolina Native Plant Week	week 10 3 0	week	SC		state	third week in October	S.C. Code 53-3-215
+South Dakota Statehood Day	date 11 2	day	SD		state	second day of November	S.D. Codified Laws s.1-5-1.3
+Southbridge Lions Club Bow Ties for Esophageal Cancer Awareness Day	nth 5 2 9 0	day	MA		state	last Tuesday in May	M.G.L. c.6 s.15XXXXX
+Spanish War Memorial Day and Maine Memorial Day	date 2 15	day	MA		state	February 15	M.G.L. c.6 s.14A
+Speaker Jo Ann Davidson Day	date 9 28	day	OH		state	September 28	R.C. 5.57
+Special Education Week	nth 5 0 2 0	week	NJ		state	week beginning with second Sunday in May	N.J. Stat. s. 18A:36-5
+Special Forces Day	date 6 28	day	TX		state	June 28	Gov't Code 662.087
+Special Needs Awareness Day	date 5 23	day	MA		state	May 23	M.G.L. c.6 s.15BBBB
+Spinal Cord Injury Awareness Month	date 9 1	month	IL		state	month of September	5 ILCS 490/88
+Spinal CSF Leak Awareness Week	date 6 1	week	MI		state_unv	week of June 1 to June 7	Governor's proclamation, 2026
+Spinal Healthcare Month	date 10 1	month	MI		state_unv	month of October	Governor's proclamation, 2026
+Spinal Muscular Atrophy Awareness Month	date 8 1	month	CO MI		state	month of August	SJR16-033 (2016 Regular Session)
+Spinal Muscular Atrophy with Respiratory Distress Awareness Day	date 2 10	day	CT		state	February 10	10-29a(a)(69)
+Spirit of '45 Day	nth 8 0 2 0	day	OR SC		state	second Sunday in August	ORS 187.260
+Spread Goodness Day	date 3 13	day	MI		state_unv	March 13	Governor's proclamation, 2026
+Star-Spangled Banner Day	date 9 14	day	TN		state_unv	September 14	Tenn. Code 15-2-140
+Stars and Stripes Day	date 11 9	day	MO		state	November 9	RSMo 9.090
+State Constitution Day	date 1 5	day	NH		state	January 5	RSA 4:13-c
+State Constitution Day	date 10 25	day	MA		state	October 25	M.G.L. c.6 s.14B
+State Day	date 3 1	day	NE		state	March 1	Neb. Rev. Stat. 84-107
+State Day of Remembrance	date 9 11	day	SC		state	September 11	S.C. Code 53-3-160
+State Legislature Remembrance Month	date 1 1	month	MO		state	month of January	RSMo 9.368
+State of Texas Anniversary Remembrance Day (STAR Day)	date 2 19	day	TX		state	February 19	Gov't Code 662.047
+State teen driver safety day	nth 10 2 3 0	day	MT		state	third Tuesday in October	MCA 1-1-229
+State Veterans Homes Recognition Week	date 5 31	week	MI		state_unv	week of May 31 to June 6	Governor's proclamation, 2026
+State Walking Sunday	nth 6 0 2 0	day	MA		state	second Sunday in June	M.G.L. c.6 s.15NN
+State Water Week	week 5 1 1	week	UT		state	first full week of May	63G-1-401(8)
+Statehood Day in Maine	date 3 15	day	ME		state	March 15	1 M.R.S. s.116
+Statue of Liberty Awareness Day	date 10 26	day	MA		state	October 26	M.G.L. c.6 s.12HH
+Stepparents Day	nth 10 0 1 0	day	CA		state	first Sunday in October	Gov. Code 6713
+Stop Impaired Driving Month	date 1 1	month	MI		state_unv	month of January	Governor's proclamation, 2026
+Stroke Awareness Week	week 5 1 0	week	OH		state	first week of May	R.C. 5.2540
+Student Government Day	nth 4 5 1 0	day	MA		state	first Friday in April	M.G.L. c.6 s.12M
+Substance Abuse Awareness and Education Month	date 5 1	month	OH		state	month of May	R.C. 5.2269
+Substance Abuse Awareness and Prevention Month	date 10 1	month	MO		state	month of October	RSMo 9.347
+Substance Misuse Prevention Month and Youth Substance Use Prevention Month	date 10 1	month	MI		state_unv	month of October	Governor's proclamation, 2026
+Sudden Infant Death Syndrome Awareness Month	date 10 1	month	OH		state	month of October	R.C. 5.2290
+Sudden Unexpected Death in Epilepsy Awareness Day	date 10 26	day	OH		state	October 26	R.C. 5.2320
+Sudden Unexplained Death in Childhood Awareness Month	date 3 1	month	MI		state_unv	month of March	Governor's proclamation, 2026
+Summer Learning Week	date 7 6	week	MI		state_unv	week of July 6 to July 10	Governor's proclamation, 2026
+Supportive Palliative Care Awareness Day	date 10 10	day	TX		state	October 10	Gov't Code 662.081
+Survivors of Homicide Victims Awareness Month	date 11 20	day	CT MA		state	November 20 to December 20	10-29a(a)(116)
+Susan B. Anthony Day	date 8 26	day	MA		state	August 26	M.G.L. c.6 s.15E
+Susan Butcher Day	nth 3 6 1 0	day	AK		state	first Saturday of March	AS 44.12
+Tadeusz Kosciuszko Day	nth 2 0 1 0	day	MA		state	first Sunday in February	M.G.L. c.6 s.12BB
+Taiwanese American Heritage Week	date 5 10	week	MI		state_unv	week of May 10 to May 17	Governor's proclamation, 2026
+Take Our Daughters to Work Day	nth 4 4 9 0	day	NJ		state	last Thursday in April	N.J. Stat. s. 36:2-35
+Tamil Language and Heritage Month	date 4 1	month	MI		state_unv	month of April	Governor's proclamation, 2026
+Tardive Dyskinesia Awareness Week	date 5 3	week	MI		state_unv	week of May 3 to May 9	Governor's proclamation, 2026
+Tardive Dyskinesia Awareness Week	week 5 1 0	week	CO CT MO NJ		state	first week of May	10-29a(a)(109)
+Teacher Appreciation Day	nth 5 2 1 0	day	NH NY		state	first Tuesday in May	RSA 4:13-g
+Teacher Appreciation Week	date 5 4	week	MI		state_unv	week of May 4 to May 8	Governor's proclamation, 2026
+Teacher's Day	nth 5 5 3 0	day	FL		state	third Friday in May	Fla. Stat. 683.15
+Teachers' Day	nth 6 0 1 0	day	MA		state	first Sunday in June	M.G.L. c.6 s.12X
+Technology Innovation Week	week 3 1 0	week	NJ		state	first week of March	N.J. Stat. s. 36:2-147
+Ted Stevens Day	nth 7 6 4 0	day	AK		state	fourth Saturday of July	AS 44.12
+Teen Cancer Awareness Week	week 1 3 0	week	NJ		state	third week of January	N.J. Stat. s. 36:2-165
+Tennessee and United States Constitutions Day	date 9 17	day	TN		state	September 17	Tenn. Code 15-2-118
+Tennessee Manufacturing Day	nth 10 5 1 0	day	TN		state_unv	first Friday in October	Tenn. Code 15-2-139
+Tennessee Missing Children's Day	date 3 4	day	TN		state	March 4	Tenn. Code 15-2-127
+Tennessee National Guard Day	date 3 3	day	TN		state	March 3	Tenn. Code 15-2-122
+Tennessee P.O.W.-M.I.A. Recognition Week	nth 9 5 3 0	week	TN		state	week beginning third Friday in September	Tenn. Code 15-2-107
+Tennessee Rural Mayor's Day	nth 10 1 1 0	day	TN		state	first Monday in October	Tenn. Code 15-2-128
+Tennessee Songwriters Week	week 2 9 1	week	TN		state	last full week in February	Tenn. Code 15-2-129
+Texas Firefighters Day	date 5 4	day	TX		state	May 4	Gov't Code 662.074
+Texas Flag Day	date 3 2	day	TX		state	March 2	Gov't Code 662.048
+Texas Fruit and Vegetable Month	date 4 1	month	TX		state	April	Gov't Code 662.103
+Texas Girls in STEM Day	date 3 1	day	TX		state	March 1	Gov't Code 662.073
+Texas History Month	date 3 1	month	TX		state	March	Gov't Code 662.102
+Texas Native Plant Week	week 10 3 1	week	TX		state	Third full week in October	Gov't Code 662.154
+Texas Parents Day	nth 8 0 2 0	day	TX		state	Second Sunday in August	Gov't Code 662.046
+Texas Pioneers' Day	date 8 12	day	TX		state_unv	August 12	Tex. Rev. Civ. Stat. art. 4591a
+Texian Navy Day	nth 9 6 3 0	day	TX		state	Third Saturday in September	Gov't Code 662.052
+Thanksgiving Eve (4 hours)	nth 11 4 4 -1	day	VA	VA	state	Wednesday before Thanksgiving	
+The Great Hunger (Ireland, 1845-1850)	date 3 17	day	WI		state	March 17	Wis. Stat. 118.02(5m)
+The Great Hunger in Ireland	date 3 17	day	WI	WI	state	March 17	
+Theodore Roosevelt Day	date 10 27	day	NY		state	October 27	Exec Law 168-A(3)
+Thirteenth Amendment Day	date 12 6	day	CT		state	December 6	10-29a(a)(92)
+Thomas Jefferson's birthday	nth 2 1 3 0	day	AL	AL	state	third Monday in February	Ala. Code s. 1-3-8(a)(3)
+Thomas Mundy Peterson Day	date 3 31	day	NJ		state	March 31	N.J. Stat. s. 36:2-46
+Thomas Paine Day	date 1 29	day	CT MA OR		state	January 29	10-29a(a)(59)
+Thrombosis Awareness Month	date 11 1	month	MA		state	month of November	M.G.L. c.6 s.15EEEEE
+Thurgood Marshall Day	date 5 17	day	NY		state	May 17	Exec Law 168-A(3)
+Thurgood Marshall Day	date 7 2	day	MD		state	July 2	Gen. Prov. 7-413
+Thyroid Health Awareness Month	date 1 1	month	OH		state	month of January	R.C. 5.2515
+Tom McCall Day	date 3 22	day	OR		state	March 22	ORS 187.263
+Toms River East Little League World Champions Day	date 8 29	day	NJ		state	August 29	N.J. Stat. s. 36:2-47
+Tongue and Lip Tie Awareness Week	date 12 15	week	MI		state_unv	week of December 15 to December 20	Governor's proclamation, 2026
+Toni Morrison Day	date 2 18	day	OH		state	February 18	R.C. 5.293
+Tourette Syndrome Awareness Day	date 6 4	day	NJ		state	June 4	N.J. Stat. s. 36:2-331
+Tourette Syndrome Awareness Day	date 6 7	day	MA		state	June 7	M.G.L. c.6 s.15DDDDDDD
+Towing and Recovery Week	nth 9 6 3 0	week	TN		state	week including third Saturday in September	Tenn. Code 15-2-117
+Town Meeting Day in Massachusetts	date 10 8	day	MA		state	October 8	M.G.L. c.6 s.15PP
+Transgender and Non-Binary Pride and History Month	date 8 1	month	MI		state_unv	month of August	Governor's proclamation, 2026
+Transgender Awareness Week	date 11 14	day	NJ		state	November 14 to November 20	N.J. Stat. s. 36:2-317
+Transportation Week	nth 5 5 3 0	week	TX		state	Week including third Friday in May	Gov't Code 662.151
+Transverse Myelitis Awareness Day	date 6 6	day	TN		state	June 6	Tenn. Code 15-2-124
+Traumatic Brain Injury Awareness Day	date 7 9	day	OH		state	July 9	R.C. 5.2277
+Trigeminal Neuralgia Awareness Day	date 10 7	day	CT		state	October 7	10-29a(a)(72)
+Trinity College Day	date 5 16	day	CT		state	May 16	10-29a(a)(111)
+Triple Negative Breast Cancer Awareness Month	date 3 1	month	CO MO NJ OH		state	month of March	RSMo 9.357
+TUBB3-Related Disorders Awareness Day	date 3 16	day	MI		state_unv	March 16	Governor's proclamation, 2026
+Turkish Heritage Month	date 8 1	month	MI		state_unv	month of August	Governor's proclamation, 2026
+Turner Syndrome Awareness Month	date 2 1	month	NJ		state	month of February	N.J. Stat. s. 36:2-219
+Tuskegee Airmen Commemoration Day	nth 3 4 4 0	day	CO FL KY	FL	state	fourth Thursday in March	Fla. Stat. 683.01(1)(h)
+Tuskegee Airmen Day	date 4 26	day	CT		state	April 26	10-29a(a)(122)
+U.S. Hostage and Wrongful Detainee Day	date 3 9	day	NJ		state	March 9	N.J. Stat. s. 36:2-504
+U.S.S. Hocking Day	date 10 22	day	OH		state	October 22	R.C. 5.2256
+U.S.S. Indianapolis CA-35 Day	date 7 30	day	CT		state	July 30	10-29a(a)(95)
+Ukrainian Genocide Remembrance Month	date 11 1	month	MI		state_unv	month of November	Governor's proclamation, 2026
+Ukrainian Independence Day	date 8 24	day	MI NY OH		state	August 24	Governor's proclamation, 2026
+Ukrainian-American Day	date 8 24	day	CT		state	August 24	10-29a(a)(20)
+Ulysses S. Grant Day	date 4 27	day	MO OH		state	April 27	RSMo 9.405
+Unclaimed Property Day	date 2 1	day	MI		state_unv	February 1	Governor's proclamation, 2026
+Unclaimed Property Week	week 9 4 0	week	KY		state	fourth week of September	KRS 2.257
+Underground Railroad Month	date 9 1	month	MI OH		state	month of September	Governor's proclamation, 2026
+UNICEF Day	date 10 31	day	NJ		state	October 31	N.J. Stat. s. 36:2-72
+United States Army anniversary	date 6 14	day	NH		state	June 14	RSA 4:13-i
+United States Cadet Nurse Corps Day	date 7 1	day	MA		state	July 1	M.G.L. c.6 s.15LLLLLL
+United States Coast Guard anniversary	date 8 4	day	NH		state	August 4	RSA 4:13-i
+United States Marine Corps anniversary	date 11 10	day	NH		state	November 10	RSA 4:13-i
+United States Marine Corps Day	date 11 10	day	MA		state	November 10	M.G.L. c.6 s.15Q
+United States Merchant Marine Day	date 5 22	day	MA ME		state	May 22	M.G.L. c.6 s.15AAAAAAA
+United States Navy anniversary	date 10 13	day	NH		state	October 13	RSA 4:13-i
+United States Navy Day	date 10 13	day	MA		state	October 13	M.G.L. c.6 s.15KKKKKK
+United States Navy Seabees Day	date 3 5	day	MA		state	March 5	M.G.L. c.6 s.15YYYYYY
+United States Space Force anniversary	date 12 20	day	NH		state	December 20	RSA 4:13-i
+United States Space Force Day	date 12 20	day	MA		state	December 20	M.G.L. c.6 s.15BBBBBBB
+Unity Day	date 9 11	day	MA		state	September 11	M.G.L. c.6 s.15SSSS
+Unplug Texas Day	date 10 21	day	TX		state	October 21	Gov't Code 662.089
+Upcycling Day	date 4 16	day	NJ		state	April 16	N.J. Stat. s. 36:2-433
+Usher Syndrome Awareness Day	date 9 19	day	MI		state_unv	September 19	Governor's proclamation, 2026
+USO Appreciation Day	date 2 4	day	MA		state	February 4	M.G.L. c.6 s.12RR
+Utah History Day at the Capitol	nth 1 1 4 4	day	UT		state	Friday immediately following fourth Monday in January	63G-1-401(4)(a)
+Utah Railroad Workers Day	date 5 10	day	UT		state	May 10	63G-1-401(4)(e)
+Utah State Flag Day	date 3 9	day	UT		state	March 9	63G-1-401(4)(c)
+Uterine Fibroid Awareness Month	date 7 1	month	CT MO TX		state	July	10-29a(a)(131)
+Vanessa Guillen Day	date 9 30	day	TX		state	September 30	Gov't Code 662.082
+Varian Fry Day	date 10 15	day	CT		state	October 15	10-29a(a)(134)
+Vermont Libraries Day	nth 10 1 3 0	day	VT		state	third Monday in October	1 V.S.A. s. 379
+Vermont Month of the Veteran	date 11 1	month	VT		state	November	1 V.S.A. s. 378
+Veterans Day at the Legislature	nth 3 3 3 0	day	NV		state	third Wednesday in March	NRS 236.047
+Veterans Educate Today's Students Day (V.E.T.S. Day)	date 11 10	day	OH		state	November 10	R.C. 5.23(B)
+Veterans Gardening Day	nth 5 6 1 0	day	IL		state	first Saturday in May	5 ILCS 490/107
+Veterans in the Arts and Humanities Day	date 11 1	day	ME		state	November 1	1 M.R.S. s.150-M
+Veterans Month	date 5 1	month	DE		state	month of May	1 Del. C. 612
+Veterans of Operation Iraq/Enduring Freedom Day	date 3 26	day	MO		state_unv	March 26	RSMo 9.086
+Veterans of World War I Hospital Day	nth 4 0 1 0	day	MA		state	first Sunday in April	M.G.L. c.6 s.12T
+Veterans Suicide Awareness and Prevention Day	date 9 22	day	OH		state	September 22	R.C. 5.481
+Veterans Suicide Prevention and Awareness Day	nth 10 6 1 0	day	MN		state	first Saturday in October	Minn. Stat. 10.578
+Veterans' Education Awareness Week	week 11 2 1	week	NJ		state	second full week in November	N.J. Stat. s. 36:2-238
+Veterans' Month	date 11 1	month	CT FL NJ TX		state	November	10-29a(a)(135)
+Veterans' Spouses and Families Day	nth 11 4 4 1	day	SC		state	Friday after Thanksgiving	S.C. Code 53-3-195
+Veterans' Voices Month	date 10 1	month	MN		state	month of October	Minn. Stat. 10.582
+Veterans' Week	date 11 11	week	ME		state	week (Sunday to Saturday) containing November 11	1 M.R.S. s.144
+Veterinary Technician Week	nth 10 6 3 0	week	TX		state	Week including third Saturday in October	Gov't Code 662.157
+VFW Loyalty Day	date 5 1	day	RI		state	May 1	R.I. Gen. Laws 25-2-9
+Vic Fischer and Jack Coghill Constitution of the State of Alaska Day	date 4 24	day	AK		state	April 24	AS 44.12
+Victims of Communism Day	date 11 7	day	FL TX		state	November 7	Fla. Stat. 683.334
+Victims of Communism Memorial Day	date 11 7	day	UT		state	November 7	63G-1-401(4)(n)
+Victims of Coronavirus Memorial Week	week 3 3 1	week	MO		state	third full week in March	RSMo 9.317
+Vietnam Human Rights Day	date 5 11	day	VA		state	May 11	s. 2.2-3310.3
+Vietnam Veterans Day	date 3 30	day	CA DE MO OH WV	CA	state	March 30	1 Del. C. 608
+Vietnam Veterans Survivors' and Remembrance Day	nth 5 5 1 0	day	SC		state	first Friday in May	S.C. Code 53-3-185
+Vietnam Veterans' Remembrance Day	date 5 7	day	NJ		state	May 7	N.J. Stat. s. 36:2-18
+Vietnam War Memorial Dedication and Veterans' Recognition Week	week 11 1 1	week	VA		state	first full week of November	s. 2.2-3310(A)
+Virginia and American History Month	date 1 19	day	VA		state	January 19 through February 22	s. 2.2-3318
+Virginia Championship Applebutter Making Contest	week 9 3 0	week	VA		state	third week in September	s. 2.2-3317
+Virginia Drug Free Day	nth 10 6 9 0	day	VA		state	Saturday of the last week in October	s. 2.2-3313
+Virginia Korean War Veterans Appreciation Week	week 11 1 1	week	VA		state	first full week in November	s. 2.2-3309.1(B)
+Virginia World War II Veterans Appreciation Week	week 9 1 1	week	VA		state	first full week in September	s. 2.2-3309.1(A)
+Vision Rehabilitation Therapists Appreciation Week	date 4 12	week	MI		state_unv	week of April 12 to April 18	Governor's proclamation, 2026
+Visiting Nurse Association Week	week 5 3 0	week	MA		state	third week of May	M.G.L. c.6 s.12JJ
+Vitiligo Awareness Month	date 6 1	month	MI		state_unv	month of June	Governor's proclamation, 2026
+Volunteer Blood Donor Awareness Month	date 9 1	month	NJ		state	month of September	N.J. Stat. s. 36:2-103
+Volunteer Emergency Responder Appreciation Day	nth 5 4 3 0	day	IL		state	third Thursday in May	5 ILCS 490/126
+Volunteer Firefighter and Volunteer Emergency Medical Services Personnel Day	nth 8 6 1 0	day	CT		state	first Saturday in August	10-29a(a)(26)
+Volunteer Firefighters Week	week 3 1 1	week	TN		state	first full week in March	Tenn. Code 15-2-121
+Volunteer Week	date 4 19	week	MI		state_unv	week of April 19 to April 25	Governor's proclamation, 2026
+Volunteers for Democracy Day	nth 1 2 2 0	day	TX		state	Second Tuesday in January	Gov't Code 662.053
+Voter Preregistration Week	date 9 6	week	MI		state_unv	week of September 6 to September 12	Governor's proclamation, 2026
+Walk and Bike to School Month	date 10 1	month	MO		state_unv	month of October	RSMo 9.164
+Walk and Roll to School Day	date 10 7	day	MI		state_unv	October 7	Governor's proclamation, 2026
+Walt Disney "A Day to Dream" Day	date 10 16	day	MO		state	October 16	RSMo 9.220
+Walter Harper Day	date 6 7	day	AK		state	June 7	AS 44.12
+Walthall Moore Day	date 5 1	day	MO		state	May 1	RSMo 9.306
+War of 1812 Day	nth 9 6 9 0	day	NY		state	last Saturday in September	Exec Law 168-A(3)
+Washington army and air national guard day	date 1 26	day	WA		state	January 26	RCW 1.16.050(7)
+Washington Day	nth 2 1 3 0	day	TN	TN	state	third Monday in February	Tenn. Code s.15-1-101
+Washington's and Lincoln's Birthday	nth 2 1 3 0	day	MN WY	MN WY	state	third Monday in February	Minn. Stat. 645.44, subd. 5
+Washington's and Lincoln's Birthday; President's Day	nth 2 1 3 0	day	NM	NM	state	third Monday in February	NMSA 1978 12-5-2(C)
+Washington's Day	nth 2 1 3 0	day	MA		state	third Monday in February	M.G.L. c.6 s.12T
+Water and Wastewater Professionals Workforce Week	date 12 7	week	MI		state_unv	week of December 7 to December 13	Governor's proclamation, 2026
+Water Professionals Appreciation Day	nth 5 1 1 0	day	GA		state_unv	first Monday in May	O.C.G.A. 1-4-22
+Water Professionals Day	nth 3 1 1 0	day	SC		state	first Monday in March	S.C. Code 53-3-300
+Water Safety Day	date 5 15	day	HI WA		state	May 15	HRS 8-12.5
+Water Safety Month	date 5 1	month	MI SC		state	month of May	Governor's proclamation, 2026
+Waxahachie Chautauqua Day	date 7 26	day	TX		state	July 26	Gov't Code 662.070
+We Card Month	date 9 1	month	MI OH		state	month of September	R.C. 5.263
+Weatherization Month	date 10 1	month	MI		state_unv	month of October	Governor's proclamation, 2026
+Week of Respect	week 10 1 0	week	NV		state	first week in October	NRS 236.073
+Week of the Young Child	date 4 11	week	MI		state_unv	week of April 11 to April 17	Governor's proclamation, 2026
+Week of the Young Child	week 4 1 1	week	NJ		state	first full week of April	N.J. Stat. s. 36:2-431
+Welcome Home Vietnam Veterans Day	date 3 13	day	SD		state_unv	March 13	SDCL 1-5-15
+Welcome Home Vietnam Veterans Day	date 3 30	day	CA CO CT KY MD OR WA		state	March 30	Gov. Code 6715
+Welcoming Week	date 9 10	week	MI		state_unv	week of September 10 to September 19	Governor's proclamation, 2026
+White Cane Week	date 4 24	week	MI		state_unv	week of April 24 to May 4	Governor's proclamation, 2026
+Wickersham Day	date 8 24	day	AK		state	August 24	AS 44.12
+WiHERed Day	date 10 3	day	MI		state_unv	October 3	Governor's proclamation, 2026
+Wildflower Week	week 3 4 0	week	GA		state	fourth week of March	O.C.G.A. 1-4-4
+Will Rogers Day	date 11 4	day	OK		state	November 4	25 O.S. s.25-82.2
+William A. Egan Day	date 10 8	day	AK		state	October 8	AS 44.12
+William Lacy Clay Sr. Day	date 4 13	day	MO		state	April 13	RSMo 9.509
+Williams Syndrome Awareness Month	date 5 1	month	MI OR		state	month of May	Governor's proclamation, 2026
+Willie Velasquez Day	date 5 9	day	TX		state	May 9	Gov't Code 662.060
+Wilma Rudolph Day	date 6 23	day	TN		state	June 23	Tenn. Code 15-2-115
+Winter Hazards Awareness Week	date 11 8	week	MI		state_unv	week of November 8 to November 14	Governor's proclamation, 2026
+Wisconsin Day	date 9 16	day	WI	WI	state	September 16	
+Wisconsin Day	nth 9 3 3 0	day	WI		state	Wednesday of the third week in September	Wis. Stat. 118.02(9g)
+Witness for Tolerance Day	date 11 9	day	NY		state	November 9	Exec Law 168-A(3)
+Woman Police Officer of the Year Award	date 8 26	day	NJ		state	August 26	N.J. Stat. s. 36:2-27
+Woman-Owned Business Month	date 5 1	month	CT		state	May	10-29a(a)(52)
+Women in Hunting and Fishing Awareness Day	nth 11 6 3 0	day	SC		state	third Saturday in November	S.C. Code 53-3-280
+Women in Public Office Day	date 3 19	day	NJ		state	March 19	N.J. Stat. s. 36:2-382
+Women Veterans Awareness Month	date 5 1	month	NJ		state	month of May	N.J. Stat. s. 36:2-32
+Women Veterans Day	date 11 9	day	AK		state	November 9	AS 44.12
+Women Veterans Recognition Day	date 6 12	day	CT MI MO NJ NY OH TN TX		state	June 12	10-29a(a)(129)
+Women Veterans' Month	date 3 1	month	ND		state	month of March	N.D.C.C. 1-03-15
+Women's Health Week	date 5 11	week	MI		state_unv	week of May 11 to May 17	Governor's proclamation, 2026
+Women's Heart Disease Awareness Month	date 2 1	month	IL		state	month of February	5 ILCS 490/120
+Women's History Week	week 3 2 0	week	NJ		state	second week of March	N.J. Stat. s. 36:2-4
+Women's Independence Day	date 8 26	day	CT TX		state	August 26	10-29a(a)(27)
+Women's Suffrage Day	date 8 18	day	TN		state	August 18	Tenn. Code 15-2-134
+Women's Wellness Month	date 4 1	month	NJ		state	month of April	N.J. Stat. s. 36:2-52
+Workers' Memorial Day	nth 4 5 4 0	day	MA RI		state	fourth Friday in April	M.G.L. c.6 s.15KKK
+Workplace Rights Week	date 4 27	week	MI		state_unv	week of April 27 to May 1	Governor's proclamation, 2026
+Workplace Safety Week	week 6 3 1	week	UT		state	third full week of June	63G-1-401(9)
+World Esports Day	nth 10 6 9 -7	day	NV		state	Saturday immediately preceding the last Saturday in October	NRS 236.074
+World Periodic Paralysis Awareness Day	date 3 23	day	MI		state_unv	March 23	Governor's proclamation, 2026
+World Voice Week	date 4 16	week	MA		state	week beginning April 16	M.G.L. c.6 s.15PPPPP
+World War I Day	date 4 6	day	OH		state	April 6	R.C. 5.221
+World War II Commemoration Day	date 9 2	day	MA		state	September 2	M.G.L. c.6 s.15YYYY
+Wounded Heroes Day	date 4 24	day	NC		state	April 24	G.S. 103-16
+Wounded Warrior Appreciation Week	week 5 1 1	week	NJ		state	first full week of May	N.J. Stat. s. 36:2-467
+Wyeth Day	date 7 12	day	ME		state	July 12	1 M.R.S. s.150-D
+Wyoming Day	date 12 10	day	WY		state	December 10	Wyo. Stat. s. 8-4-103(a)
+Wyoming Veterans Welcome Home Day	date 3 30	day	WY		state	March 30	Wyo. Stat. s. 8-4-109(a)
+Xeroderma Pigmentosum Awareness Day	date 5 13	day	CT		state	May 13	10-29a(a)(100)
+Yorktown Day	date 10 19	day	VA		state	October 19	s. 2.2-3302
+Youth Conservation Stewardship Month	date 6 1	month	MI		state_unv	month of June	Governor's proclamation, 2026
+Youth Day	nth 3 0 3 0	day	OK		state	third Sunday in March	25 O.S. s.25-82.2
+Youth Employment Month	date 6 1	month	MI		state_unv	month of June	Governor's proclamation, 2026
+Youth Honor Day	date 10 31	day	IA MA		state	October 31	Iowa Code ch. 1C
+Youth in Government Day	nth 8 5 1 0	day	MA		state	first Friday in August	M.G.L. c.6 s.15WW
+Youth Justice Action Month	date 10 1	month	MI		state_unv	month of October	Governor's proclamation, 2026
+Youth Suicide Prevention Awareness Month	date 9 1	month	NJ		state	month of September	N.J. Stat. s. 36:2-369
+Youth to Work Day	nth 2 3 2 0	day	CT		state	second Wednesday in February	10-29a(a)(40)
