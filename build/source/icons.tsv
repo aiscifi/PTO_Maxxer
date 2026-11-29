@@ -21,8 +21,8 @@ exact	Father's Day	tie
 exact	Grandparents' Day	people
 exact	Halloween	pumpkin
 exact	Christmas Eve	tree
-exact	New Year's Eve	star
-exact	New Year's Eve 2026	star
+exact	New Year's Eve	popper
+exact	New Year's Eve 2026	popper
 exact	Groundhog Day	groundhog
 exact	April Fool's Day	smile
 exact	Cinco de Mayo	star
@@ -41,14 +41,26 @@ exact	Kwanzaa	candle
 exact	Administrative Professionals Day	briefcase
 exact	Boss's Day	briefcase
 prefix	Super Bowl	football
-holiday	ny	star
+holiday	ny	popper
 holiday	mlk	dove
 holiday	pres	column
 holiday	mem	wreath
 holiday	jun	burst
 holiday	ind	flag
 holiday	lab	briefcase
-holiday	ipd	feather
+holiday	ipd	eagle
 holiday	vet	medal
-holiday	thx	turkey
+holiday	thx	pie
 holiday	xmas	tree
+holiday	dat	pie
+holiday	ce	tree
+holiday	nye	popper
+prefix	Hanukkah	menorah
+exact	Passover	cup
+exact	Rosh Hashanah	apple
+exact	Yom Kippur	scales
+exact	Eid al-Fitr	crescent
+exact	Diwali	diya
+exact	Lunar New Year	envelope
+prefix	Chinese New Year	envelope
+exact	Leif Erikson Day	helmet
