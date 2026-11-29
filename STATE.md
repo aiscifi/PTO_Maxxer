@@ -2,7 +2,7 @@
 
 The one state file, rewritten by Claude at the close of each session (skill `pto-close`). Procedure: `CLAUDE.md`. What each file
 is: `README.md`. Standing rules and style: `docs/working-agreement.md`. Rows and statuses: `python3 tools/pto orient`.
-Last updated: 11/29/2026 (chat 50: the state harvest ran for all 50 states and DC; a synthesized list exists; nothing built).
+Last updated: 11/29/2026 (chat 51: the harvest is finished and deduplicated, 1,892 rows; nothing built).
 
 ## The live page
 
@@ -29,12 +29,12 @@ complete enough; the merge into the events comes after that, on his word. New 2.
 
 ## Next chat opens here
 
-1. **Finish the 70 undated names without asking and without a large run.** His words: he grows impatient with being asked
-   about, or quoted 250k tokens for, dates "findable with the most basic of web searches"; "fantastically unreasonable". So:
-   one search a name from the main session or one small agent, the first plausible source, tagged unverified if it is not
-   official. MO 19, KY 18, TN 13, GA 6, FL 5, MA 3, one each CO DC DE KS MD OH. Take the defaults below; do not ask.
-2. **The dedupe pass** on `synthesized.tsv` (variant names and date wordings of one day still sit apart; 1,922 overstates).
-3. Show him the deduplicated list; then the merge into the events (a new source table through the build; ids permanent).
+Chat 51 finished the harvest: undated 70 to 0, the dedupe is in `tools/state_synth.py`, `synthesized.tsv` is 1,892 rows, and
+`_drop.tsv` lists the 24 rows left out with a reason each. Lief has the workbook (PTO-157_state_days_deduplicated.xlsx).
+
+1. His review of the deduplicated list. Do not put dedupe cases to him as questions: decide, record the rule, show the result.
+2. On his word: the merge into the events (a new source table through the build; ids permanent).
+3. Small residue, no question needed: the Alaska page and the West Virginia recheck (6 and 5 below); NH, LA and NE hold samples.
 
 ## Outstanding questions (defaults Claude takes unless he says otherwise)
 
