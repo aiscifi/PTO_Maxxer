@@ -35,12 +35,38 @@ def read(path):
 
 
 ALIAS = [(r"martin luther king|\bmlk\b|civil rights day", "martin luther king"),
-         (r"^(george )?washingtons? birthday$|presidents?|washington and lincoln|washington lincoln", "washingtons birthday"),
+         (r"^(george )?washingtons? birthday$|^presidents?$|washington and lincoln|washington lincoln|^lincoln and washington", "washingtons birthday"),
          (r"after thanksgiving|thanksgiving friday|friday following thanksgiving|following thanksgiving", "after thanksgiving"),
          (r"^thanksgiving$", "thanksgiving"), (r"juneteenth|emancipation day june", "juneteenth"),
-         (r"^christmas$", "christmas"), (r"^new years?$", "new years"), (r"independence|fourth july|july 4", "independence"),
-         (r"^veterans?$|armistice", "veterans"), (r"^columbus$", "columbus"), (r"^memorial$|decoration", "memorial"),
-         (r"^labor$", "labor"), (r"indigenous peoples?|native american$", "indigenous peoples")]
+         (r"^christmas$", "christmas"), (r"^new years?$", "new years"), (r"^independence$|^fourth july$|^july 4$", "independence"),
+         (r"^veterans?$|^armistice$", "veterans"), (r"^columbus$", "columbus"), (r"^memorial$|^decoration$", "memorial"),
+         (r"^labor$", "labor"), (r"indigenous peoples?|native american$", "indigenous peoples"),
+         (r"^(general |presidential |biennial general )?elections?$|^election days$", "election"),
+         (r"^shrove tuesday$|^mardi gras$", "mardi gras"), (r"^(asian )?lunar new year$", "lunar new year")]
+# The dedupe (chat 51). A federal holiday is one row under its federal rule, whatever date wording or older date a state's
+# text carries. A day that moves with a religious or lunar calendar, or with an election, is one row under its own name.
+FEDERAL_RULE = {"new years": "January 1", "martin luther king": "third Monday in January",
+                "washingtons birthday": "third Monday in February", "memorial": "last Monday in May", "juneteenth": "June 19",
+                "independence": "July 4", "labor": "first Monday in September", "columbus": "second Monday in October",
+                "veterans": "November 11", "thanksgiving": "fourth Thursday in November", "christmas": "December 25"}
+MOVABLE = {"good friday": "Good Friday", "mardi gras": "Shrove Tuesday", "diwali": "Diwali (15th of Kartik)",
+           "eid al adha": "Eid al-Adha (10 Dhu al-Hijjah)", "eid al fitr": "Eid al-Fitr (1 Shawwal)",
+           "rosh hashanah": "Rosh Hashanah (1 Tishrei)", "yom kippur": "Yom Kippur (10 Tishrei)",
+           "lunar new year": "Lunar New Year", "after thanksgiving": "day after Thanksgiving",
+           "election": "Tuesday after first Monday in November", "inauguration": "January 20 every fourth year"}
+CIVIL = re.compile(r"^((first|second|third|fourth|last) [a-z]+day in [a-z]+|[a-z]+ \d{1,2})$")
+
+
+def canon(name, d):
+    """The dedupe key and, where the rule is canonical, the date to show."""
+    n = norm_name(name)
+    weekly = d.startswith("month in") or (" week" in " " + d and not re.match(r"^[a-z]+day\b", d))
+    if n in FEDERAL_RULE and not weekly:
+        return n, FEDERAL_RULE[n].lower(), FEDERAL_RULE[n]
+    if n in MOVABLE and not weekly and not (d and CIVIL.match(d) and n not in ("after thanksgiving", "election", "inauguration")):
+        return n, MOVABLE[n].lower(), MOVABLE[n]
+    return n, d, ""
+
 WORD = {1: "first", 8: "second", 15: "third", 22: "fourth"}
 
 
@@ -86,8 +112,21 @@ def norm_date(s):
             return "%s %s in %s" % (WORD[a], wd, mo)
         if b >= 30 or (mo == "february" and b >= 28):
             return "last %s in %s" % (wd, mo)
-    t = re.sub(r"^(day|friday) after thanksgiving.*$|^fourth friday in november$|^friday after fourth thursday in november$",
-               "day after thanksgiving", t)
+    if re.search(r"\b20\d\d\b|one-time", t):
+        return "once"
+    t = re.sub(r"\s*\(.*\)\s*$", "", t)
+    t = re.split(r";|, or | when |, when ", t)[0].strip()
+    t = re.sub(r"^(day|friday) (next )?(after|following) (the )?(thanksgiving|fourth thursday (in|of) november).*$|"
+               r"^fourth friday in november$", "day after thanksgiving", t)
+    t = re.sub(r"^friday (next |immediately )?(before|preceding) easter.*$", "good friday", t)
+    t = re.sub(r"^sunday after first monday in september$", "sunday after labor day", t)
+    t = re.sub(r"^saturday (immediately )?(before|preceding) thanksgiving.*$", "saturday before thanksgiving", t)
+    t = re.sub(r"^(the )?tuesday (next |following |after )+(the )?first monday (in|of) november.*$",
+               "tuesday after first monday in november", t)
+    t = t.replace(" full week", " week").replace(" through ", " to ").replace("first day in december", "december 1")
+    m = re.match(r"^([a-z]+) (\d+) to (\d+)$", t)
+    if m:
+        t = "%s %s to %s %s" % (m.group(1), m.group(2), m.group(1), m.group(3))
     t = re.sub(r"^(first )?tuesday (next )?after (the )?first monday in november.*$", "tuesday after first monday in november", t)
     t = re.sub(r"\b(\d+)(st|nd|rd|th)\b", lambda m: ORD.get(m.group(0), m.group(1)), t)
     t = t.replace(" of ", " in ").replace(",", " ")
@@ -110,7 +149,8 @@ SUPPLY = {"january 1": "New Year's Day", "third monday in january": "Martin Luth
           "february 12": "Lincoln's Birthday", "third monday in february": "Washington's Birthday", "may 8": "Truman Day",
           "last monday in may": "Memorial Day", "june 19": "Juneteenth", "july 4": "Independence Day",
           "first monday in september": "Labor Day", "second monday in october": "Columbus Day",
-          "november 11": "Veterans Day", "fourth thursday in november": "Thanksgiving Day", "december 25": "Christmas Day"}
+          "november 11": "Veterans Day", "good friday": "Good Friday",
+          "day after thanksgiving": "Day after Thanksgiving", "fourth thursday in november": "Thanksgiving Day", "december 25": "Christmas Day"}
 
 
 def national_names():
@@ -140,32 +180,51 @@ def main():
 
     dropped = 0
     keep = []
+    dp = os.path.join(H, "_drop.tsv")
+    drops = {(r["state"], r["name"]) for r in read(dp)} if os.path.exists(dp) else set()
     for r in rows:
         d = norm_date(r["date_rule"])
         if not d and norm_name(r["name"]) == "christmas":
             r["date_rule"], d = "December 25", "december 25"
             r["note"] = ("date supplied; " + r["note"]).strip("; ")
+        if _nn(r["name"]) == "holiday":  # "State holiday": named by its date, or dropped
+            r["name"] = "unnamed"
         if re.search(r"unnamed", r["name"], re.I):
             if d in SUPPLY:
                 r["name"], r["note"] = SUPPLY[d], ("name supplied; " + r["note"]).strip("; ")
             else:
                 dropped += 1
                 continue
-        if re.match(r"^(every )?(sunday|saturday)s?$", r["name"].strip(), re.I) or d.startswith("every "):
+        if _nn(r["name"]) in ("sunday", "saturday", "every sunday", "sundays") or d.startswith("every ") or \
+                (d == "once" and norm_name(r["name"]) not in FEDERAL_RULE) or (r["state"], r["name"]) in drops:
             dropped += 1
             continue
         keep.append(r)
     rows = keep
 
     groups, undated = {}, []
-    dated_keys = {(r["state"], norm_name(r["name"])) for r in rows if norm_date(r["date_rule"])}
+    show = {}
+    dated_keys = {(r["state"], norm_name(r["name"])) for r in rows if canon(r["name"], norm_date(r["date_rule"]))[1]}
     for r in rows:
-        d = norm_date(r["date_rule"])
+        n, d, disp = canon(r["name"], norm_date(r["date_rule"]))
+        if disp:
+            show[(n, d)] = disp
         if not d:
             if (r["state"], norm_name(r["name"])) not in dated_keys:
                 undated.append(r)
             continue
-        groups.setdefault((norm_name(r["name"]), d), []).append(r)
+        groups.setdefault((n, d), []).append(r)
+    # An undated name that another state dates, on one date only, takes that date.
+    one = {}
+    for (n, d) in groups:
+        one.setdefault(n, set()).add(d)
+    for r in list(undated):
+        n = norm_name(r["name"])
+        if len(one.get(n, ())) == 1:
+            d = next(iter(one[n]))
+            r["date_rule"], r["note"] = groups[(n, d)][0]["date_rule"], "unverified: date from another state's row; " + r["note"]
+            groups[(n, d)].append(r)
+            undated.remove(r)
     seen, u2 = set(), []
     for r in undated:
         k = (r["state"], norm_name(r["name"]))
@@ -178,6 +237,16 @@ def main():
     for (n, d) in groups:
         by_name.setdefault(n, set()).add(d)
     nat = national_names()
+    # A national day a few states keep on another date: the date most states use is the national one; the others are state rows.
+    local = set()
+    for n, ds in by_name.items():
+        days = [d for d in ds if not d.startswith("month in") and " week" not in " " + d]
+        if n in FEDERAL_RULE or n not in nat or len(days) < 2:
+            continue
+        size = {d: len({r["state"] for r in groups[(n, d)]}) for d in days}
+        top = max(size.values())
+        if list(size.values()).count(top) == 1:
+            local |= {(n, d) for d in days if size[d] < top}
 
     out = []
     for (n, d), rs in groups.items():
@@ -190,9 +259,9 @@ def main():
         for r in rs:
             names[r["name"]] = names.get(r["name"], 0) + 1
         name = sorted(names, key=lambda k: (-names[k], k))[0]
-        span = "month" if d.startswith("month in") else "week" if "week" in d else "day"
+        span = "month" if d.startswith("month in") else "week" if (" week" in " " + d and not re.match(r"^[a-z]+day\b", d)) else "day"
         nkey = norm_name(re.sub(r"^(national|world|international) ", "", name, flags=re.I))
-        national = nat.get(n) or nat.get(nkey) or ""
+        national = "" if (n, d) in local else nat.get(n) or nat.get(nkey) or ""
         federal = n in FEDERAL
         # National takes precedence: no state tag, unless states give the day off and it is not a federal holiday.
         if national or federal:
@@ -208,9 +277,11 @@ def main():
             tags.append("unverified")
         if any(FLAG.search(r["name"] + " " + r["note"]) for r in rs):
             tags.append("confederacy")
+        if (n, d) in local:
+            tags.append("date-differs-from-national")
         if len(by_name[n]) > 1:
             tags.append("name-has-%d-dates" % len(by_name[n]))
-        out.append([name, best["date_rule"], span, kind, str(len(states)), " ".join(states), " ".join(off),
+        out.append([name, show.get((n, d)) or best["date_rule"], span, kind, str(len(states)), " ".join(states), " ".join(off),
                     "federal" if federal else national, " ".join(tags), best["url"], best["cite"]])
 
     out.sort(key=lambda r: (-int(r[4]), r[0].lower()))
