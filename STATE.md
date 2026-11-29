@@ -2,7 +2,7 @@
 
 The one state file, rewritten by Claude at the close of each session (skill `pto-close`). Procedure: `CLAUDE.md`. What each file
 is: `README.md`. Standing rules and style: `docs/working-agreement.md`. Rows and statuses: `python3 tools/pto orient`.
-Last updated: 11/29/2026 (chat 51: the harvest is finished and deduplicated, 1,892 rows; nothing built).
+Last updated: 11/29/2026 (chat 51: PTO-157 done, 2,215 rows; nothing built).
 
 ## The live page
 
@@ -29,26 +29,18 @@ complete enough; the merge into the events comes after that, on his word. New 2.
 
 ## Next chat opens here
 
-Chat 51 finished the harvest: undated 70 to 0, the dedupe is in `tools/state_synth.py`, `synthesized.tsv` is 1,892 rows, and
-`_drop.tsv` lists the 24 rows left out with a reason each. Lief has the workbook (PTO-157_state_days_deduplicated.xlsx).
+PTO-157 is Done (Lief, chat 51): the harvest is finished and deduplicated. `synthesized.tsv` is 2,215 rows, undated 0;
+`_drop.tsv` lists the 24 rows left out; the rules are in `tools/state_synth.py` and `decisions/PTO-157.md`, chat 51.
+Lief has the workbook PTO-157_state_days_final.xlsx. Do not put dedupe or dating cases to him as questions.
 
-1. His review of the deduplicated list. Do not put dedupe cases to him as questions: decide, record the rule, show the result.
-2. On his word: the merge into the events (a new source table through the build; ids permanent).
-3. Small residue, no question needed: the Alaska page and the West Virginia recheck (6 and 5 below); NH, LA and NE hold samples.
+1. The merge into the events has not been done and no row holds it: it waits on his word (a new source table through the
+   build; ids permanent). Michigan (353) and Louisiana (17) rows are one year of proclamations, tagged unverified.
+2. PTO-218 (2.0): a scheduled task that pulls the state data regularly. A one-time task rechecks West Virginia on 12/06/2026.
+3. Then PTO-017, PTO-122, PTO-185 in his order. PTO-185 (the state filter) matters more now: about 1,900 state-only rows.
 
-## Outstanding questions (defaults Claude takes unless he says otherwise)
+## Outstanding questions
 
-1. Days with no fixed date by design (FL court and local days, Shrove Tuesday, election days; DC university holidays; DE
-   floating holidays; CO and TN days of fasting): default, keep those with a rule (Easter-linked, election day) and drop the rest.
-2. Michigan: its observances are governor proclamations, not statute. Default: holidays only; proclamations not harvested.
-3. Colorado: 24 observances from his 109 resolution titles. Default: treat as recurring; the three that vary by year are tagged.
-4. New Hampshire, Louisiana, Nebraska: thin (no list found, one section, one day). Default: one more search each, then leave.
-5. Rows from dated copies or copies of refused official pages (CA 2010, MT 2005, HI 2017, AR 2016, MN 2018, IL 2021, CT and
-   WI 2023, WV 2015, SD unofficial): default, keep and tag; recheck West Virginia when its site returns.
-6. Alaska: days off come from the national tables only; his link https://doa.alaska.gov/calendar/ is unread (he pasted it in
-   chat 50, so it must be reached by a search or pasted again). Conflicts to settle in the dedupe: MT American Indian Heritage
-   Day (two rules), NJ Juneteenth (two rules).
-7. After PTO-157: PTO-017, PTO-122, PTO-185, in his order. PTO-185 (the state filter) matters more now: about 1,500 state-only rows.
+1. Carried: MT American Indian Heritage Day and NJ Juneteenth each have two rules; rows from dated copies are kept and tagged.
 
 ## How the harvest runs (learned in chat 50)
 
@@ -58,6 +50,8 @@ Chat 51 finished the harvest: undated 70 to 0, the dedupe is in `tools/state_syn
   took 3 to 6 minutes and about 900k tokens, which moved his 5-hour meter about 6 points and the week about 1.
 - Agents write files and return a few lines; the main session only runs `state_synth.py`. Extracts are a small model's reading.
 - Agents make stray calls to tools outside their task (device shell, schedule, artifact). Name the allowed tools in the prompt.
+- Pages filled by script (Michigan proclamations) or by a form (Louisiana bill search) need the built-in browser; a fetch
+  or an agent sees nothing. Reading the page there works; calling the site's search service with its token is refused.
 - Official statute sites that refuse robots: app.leg.wa.gov, cga.ct.gov, docs.legis.wisconsin.gov; malegislature.gov works.
 
 ## The course (Lief, chat 42)
