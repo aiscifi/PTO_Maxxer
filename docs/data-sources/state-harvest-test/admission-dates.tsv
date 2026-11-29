@@ -1,0 +1,52 @@
+# PTO-157, chat 50: every state's admission date, one read of the Wikipedia list. A date in history, not a day the state designates. Unreviewed: not event data.
+state	name	date_rule	kind	source	url	cite	note
+DE	Delaware admission date	December 7	admission	Wikipedia	https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union		ratified the Constitution 1787
+PA	Pennsylvania admission date	December 12	admission	Wikipedia	https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union		ratified the Constitution 1787
+NJ	New Jersey admission date	December 18	admission	Wikipedia	https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union		ratified the Constitution 1787
+GA	Georgia admission date	January 2	admission	Wikipedia	https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union		ratified the Constitution 1788
+CT	Connecticut admission date	January 9	admission	Wikipedia	https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union		ratified the Constitution 1788
+MA	Massachusetts admission date	February 6	admission	Wikipedia	https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union		ratified the Constitution 1788
+MD	Maryland admission date	April 28	admission	Wikipedia	https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union		ratified the Constitution 1788
+SC	South Carolina admission date	May 23	admission	Wikipedia	https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union		ratified the Constitution 1788
+NH	New Hampshire admission date	June 21	admission	Wikipedia	https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union		ratified the Constitution 1788
+VA	Virginia admission date	June 25	admission	Wikipedia	https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union		ratified the Constitution 1788
+NY	New York admission date	July 26	admission	Wikipedia	https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union		ratified the Constitution 1788
+NC	North Carolina admission date	November 21	admission	Wikipedia	https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union		ratified the Constitution 1789
+RI	Rhode Island admission date	May 29	admission	Wikipedia	https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union		ratified the Constitution 1790
+VT	Vermont admission date	March 4	admission	Wikipedia	https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union		admitted 1791
+KY	Kentucky admission date	June 1	admission	Wikipedia	https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union		admitted 1792
+TN	Tennessee admission date	June 1	admission	Wikipedia	https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union		admitted 1796
+OH	Ohio admission date	March 1	admission	Wikipedia	https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union		admitted 1803; date disputed
+LA	Louisiana admission date	April 30	admission	Wikipedia	https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union		admitted 1812
+IN	Indiana admission date	December 11	admission	Wikipedia	https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union		admitted 1816
+MS	Mississippi admission date	December 10	admission	Wikipedia	https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union		admitted 1817
+IL	Illinois admission date	December 3	admission	Wikipedia	https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union		admitted 1818
+AL	Alabama admission date	December 14	admission	Wikipedia	https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union		admitted 1819
+ME	Maine admission date	March 15	admission	Wikipedia	https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union		admitted 1820
+MO	Missouri admission date	August 10	admission	Wikipedia	https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union		admitted 1821
+AR	Arkansas admission date	June 15	admission	Wikipedia	https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union		admitted 1836
+MI	Michigan admission date	January 26	admission	Wikipedia	https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union		admitted 1837
+FL	Florida admission date	March 3	admission	Wikipedia	https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union		admitted 1845
+TX	Texas admission date	December 29	admission	Wikipedia	https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union		admitted 1845
+IA	Iowa admission date	December 28	admission	Wikipedia	https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union		admitted 1846
+WI	Wisconsin admission date	May 29	admission	Wikipedia	https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union		admitted 1848
+CA	California admission date	September 9	admission	Wikipedia	https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union		admitted 1850
+MN	Minnesota admission date	May 11	admission	Wikipedia	https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union		admitted 1858
+OR	Oregon admission date	February 14	admission	Wikipedia	https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union		admitted 1859
+KS	Kansas admission date	January 29	admission	Wikipedia	https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union		admitted 1861
+WV	West Virginia admission date	June 20	admission	Wikipedia	https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union		admitted 1863
+NV	Nevada admission date	October 31	admission	Wikipedia	https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union		admitted 1864
+NE	Nebraska admission date	March 1	admission	Wikipedia	https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union		admitted 1867
+CO	Colorado admission date	August 1	admission	Wikipedia	https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union		admitted 1876
+ND	North Dakota admission date	November 2	admission	Wikipedia	https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union		admitted 1889
+SD	South Dakota admission date	November 2	admission	Wikipedia	https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union		admitted 1889
+MT	Montana admission date	November 8	admission	Wikipedia	https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union		admitted 1889
+WA	Washington admission date	November 11	admission	Wikipedia	https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union		admitted 1889
+ID	Idaho admission date	July 3	admission	Wikipedia	https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union		admitted 1890
+WY	Wyoming admission date	July 10	admission	Wikipedia	https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union		admitted 1890
+UT	Utah admission date	January 4	admission	Wikipedia	https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union		admitted 1896
+OK	Oklahoma admission date	November 16	admission	Wikipedia	https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union		admitted 1907
+NM	New Mexico admission date	January 6	admission	Wikipedia	https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union		admitted 1912
+AZ	Arizona admission date	February 14	admission	Wikipedia	https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union		admitted 1912
+AK	Alaska admission date	January 3	admission	Wikipedia	https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union		admitted 1959
+HI	Hawaii admission date	August 21	admission	Wikipedia	https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union		admitted 1959
