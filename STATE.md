@@ -2,7 +2,7 @@
 
 The one state file, rewritten by Claude at the close of each session (skill `pto-close`). Procedure: `CLAUDE.md`. What each file
 is: `README.md`. Standing rules and style: `docs/working-agreement.md`. Rows and statuses: `python3 tools/pto orient`.
-Last updated: 11/29/2026 (chat 51: PTO-157 done, 2,215 rows; nothing built).
+Last updated: 11/29/2026 (chat 51: PTO-157 done, 2,215 state rows; nothing built or published).
 
 ## The live page
 
@@ -33,8 +33,9 @@ PTO-157 is Done (Lief, chat 51): the harvest is finished and deduplicated. `synt
 `_drop.tsv` lists the 24 rows left out; the rules are in `tools/state_synth.py` and `decisions/PTO-157.md`, chat 51.
 Lief has the workbook PTO-157_state_days_final.xlsx. Do not put dedupe or dating cases to him as questions.
 
-1. The merge into the events has not been done and no row holds it: it waits on his word (a new source table through the
-   build; ids permanent). Michigan (353) and Louisiana (17) rows are one year of proclamations, tagged unverified.
+1. **The merge into the events, on Lief's word (chat 51: "The formal merge will be done in the next chat").** A row first
+   (`pto new`; PTO-157 is closed), then a new source table through the build; ids permanent. Read `docs/page-notes.md` and
+   `decisions/PTO-155.md` first. Michigan (353) and Louisiana (17) rows are one year of proclamations, tagged unverified.
 2. PTO-218 (2.0): a scheduled task that pulls the state data regularly. A one-time task rechecks West Virginia on 12/06/2026.
 3. Then PTO-017, PTO-122, PTO-185 in his order. PTO-185 (the state filter) matters more now: about 1,900 state-only rows.
 
