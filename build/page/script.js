@@ -82,7 +82,7 @@ const ICON_PREFIX = META.icons.filter(r => r.match === "prefix");
 // rebuild in a page-code-only session, so the map lives here as display copy -- alongside DROP_TAIL,
 // and flagged to move into a table with it at 0.7.
 const BANK_ICON = { ny: "star", mlk: "dove", pres: "column", mem: "wreath", jun: "burst",
-                    ind: "flag", lab: "briefcase", ipd: "feather", vet: "medal", thx: "leaf", xmas: "tree" };
+                    ind: "flag", lab: "briefcase", ipd: "feather", vet: "medal", thx: "turkey", xmas: "tree" };
 const bankIconOf = id => BANK_ICON[String(BANK_BY_ID[id]?.of ?? "").replace(/\d+$/, "")] || null;
 const iconFor = e => e.bank ? bankIconOf(e.bank)
   : ICON_EXACT.get(e.n) || ICON_PREFIX.find(r => e.n.startsWith(r.text))?.icon || null;

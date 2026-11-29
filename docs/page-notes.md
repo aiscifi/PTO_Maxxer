@@ -435,3 +435,5 @@ whose own anchor holds day i; `T.mirrors`, `T.all`, `T.head`, `T.pipsN`, `T.pipS
 **v0.7.62 (chat 48, PTO-201).** `autoPlan` offers from `[...SUGS not at rest, ...BRKS]` (a card first, so `seen` keeps its side). `solve(list, bud, shape, must, wk, use)`: with `use` false a pass scores `AUTO_USE` a break of the shape less `AUTO_COST` a PTO day. Extended: `size` = whole Monday-to-Friday weeks in the break, capped at `META.auto.extWeeks`, 0 past `auto_band_ext`'s cap; one pass a size, each holding the last in `must`. `AUTO_BAL` 3000. `auto_band_week` 7,11.
 
 **v0.7.63 (chat 48, PTO-201).** `autoSolve`: the `wk` penalty is flat (`o.wkW`) inside the gap.
+
+**v0.7.64 (chat 49, PTO-090).** `#i-dove` redrawn (a dove in flight, no eye); new `#i-turkey`; `BANK_ICON.thx` is `turkey` (was `leaf`, which Thanksgiving (Canada) keeps). `BANK_ICON` stays in page code.
