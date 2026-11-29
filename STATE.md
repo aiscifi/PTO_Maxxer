@@ -27,16 +27,12 @@ Last updated: 11/29/2026 (chat 52: PTO-219 done, the state days are in the page;
 
 ## Outstanding questions
 
-1. Membership (PTO-185, chat 40) says State and local holds a state's legal holidays and days one state uniquely keeps. The
-   merge put all 1,690 there: 61 with a day off, 1,505 kept by one state with no day off (months, weeks, awareness days), and
-   124 kept by two or more states with no day off, which meet neither test. Keep all there until the filter, or move the 124
-   (and the months and weeks) to topical homes under PTO-017?
-2. Flag Day in New York (second Sunday of June) is the one new entry on the default calendar. Keep it or tier it Off?
-3. Unverified rows (307, mostly Michigan proclamations of 2026) carry no label on the page: the label crowded the list row.
-   Show it somewhere (0.8), or leave it to the source line?
-4. A state row's name is cut short in the Events list by its state label (a UI point, so a 0.8 row on his word).
-5. 111 harvest rows have no usable date rule and are not in the page (`_merge.tsv`). Leave them out?
-6. Carried: MT American Indian Heritage Day and NJ Juneteenth each have two rules; rows from dated copies are kept and tagged.
+1. To build on his word (answered 11/29, not built): no single-state day on the default calendar, so Flag Day in New York
+   comes off it. The state days stay in State and local; a state selector in Employer Holidays and a filter in Events are
+   his direction for PTO-185 (`decisions/PTO-185.md`).
+2. Unverified rows (307) carry no label on the page; explained to him, no decision yet.
+3. He has the list of the 111 harvest rows with no date rule (PTO-219_undated_rows.xlsx) for review; they stay out.
+4. Carried: MT American Indian Heritage Day and NJ Juneteenth each have two rules; rows from dated copies are kept and tagged.
 
 ## How the harvest runs (learned in chat 50)
 
