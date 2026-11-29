@@ -11,7 +11,7 @@ PTO-155	Calendar	0.7	4	In progress	backlog	Event structure: permanent event ids,
 PTO-139	Calendar	0.7	5	Done	backlog	Break naming by tier, and a user pin of a whole subcategory to a tier	High	Medium		Rescoped by Lief, chat 36. Tiers 0 to 2 name a break; pin sits in Show on calendar, kept with the plan
 PTO-157	Calendar	0.7	5	Open	backlog	State list: legal holidays and statehood days for every US state and DC, from each state's statute	Medium	Medium		Lief, chat 33: the State & local list is thin. Includes the Patriots' Day check.
 PTO-159	Planner	0.7	6	Open	backlog	Evaluate asking the user's state, so state day-off holidays can join Employer Holidays, build a PTO Maxxer card, or both	High	Medium		Lief, chat 33. Rests on the day-off marker on a place tag (PTO-155).
-PTO-090	Calendar	0.7	7	In progress	backlog	Review the Federal holiday iconography	Low-Med	Low-Med	NEW42	Added by Lief, chat 16.
+PTO-090	Calendar	0.7	7	Done	backlog	Review the Federal holiday iconography	Low-Med	Low-Med	NEW42	Closed by Lief, chat 49, at v0.7.64: MLK dove in flight, Thanksgiving turkey
 PTO-122	Calendar	0.7	10	Open	backlog	Event provenance, last in 0.7: origin search over the whole list, unknown-origin and claimed-rights days, full license review	High	High		Added by Lief, chat 20. Umbrella for the 0.7 data effort: re-source every entry independently of calendarr.
 PTO-154	UX	0.7		Done	backlog	Auto-plan as its own section in the PTO Maxxer pane, collapsed by default				Lief, chat 32: for simplicity and efficiency
 PTO-162	Calendar	0.7		Done	backlog	Sporting events: identify more major events and set their tier (major ones join Popular days)	Medium	Low		Asked by Lief, chat 34. Super Bowl set to tier 2 at v0.7.e; the Preakness is not major
