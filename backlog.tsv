@@ -11,7 +11,7 @@ PTO-155	Calendar	0.7	4	In progress	backlog	Event structure: permanent event ids,
 PTO-139	Calendar	0.7	5	Done	backlog	Break naming by tier, and a user pin of a whole subcategory to a tier	High	Medium		Rescoped by Lief, chat 36. Tiers 0 to 2 name a break; pin sits in Show on calendar, kept with the plan
 PTO-157	Calendar	0.7	5	Open	backlog	State list: legal holidays and statehood days for every US state and DC, from each state's statute	Medium	Medium		Lief, chat 33: the State & local list is thin. Includes the Patriots' Day check.
 PTO-159	Planner	0.7	6	Merged	backlog	Evaluate asking the user's state, so state day-off holidays can join Employer Holidays, build a PTO Maxxer card, or both	High	Medium		Closed by Lief, chat 49: handled through filtering, PTO-185
-PTO-090	Calendar	0.7	7	In progress	backlog	Review the Federal holiday iconography	Low-Med	Low-Med	NEW42	Reopened by Lief, chat 49: the icon map file, tier 2 day icons, employer-day icons
+PTO-090	Calendar	0.7	7	Done	backlog	Review the Federal holiday iconography	Low-Med	Low-Med	NEW42	Closed by Lief, chat 49, at v0.7.66: all icons approved
 PTO-122	Calendar	0.7	10	Open	backlog	Event provenance, last in 0.7: origin search over the whole list, unknown-origin and claimed-rights days, full license review	High	High		Added by Lief, chat 20. Umbrella for the 0.7 data effort: re-source every entry independently of calendarr.
 PTO-154	UX	0.7		Done	backlog	Auto-plan as its own section in the PTO Maxxer pane, collapsed by default				Lief, chat 32: for simplicity and efficiency
 PTO-162	Calendar	0.7		Done	backlog	Sporting events: identify more major events and set their tier (major ones join Popular days)	Medium	Low		Asked by Lief, chat 34. Super Bowl set to tier 2 at v0.7.e; the Preakness is not major
@@ -34,7 +34,7 @@ PTO-183	UX	0.7		Done	backlog	Search: a result opens its category in the Events l
 PTO-184	UX	0.7		Done	backlog	Header: Days and Carryover as inputs mirrored with PTO Inputs, four boxes a year in fixed positions; PTO Maxxer title totals removed	High	Medium		Lief, chat 40
 PTO-186	UX	0.7		Done	backlog	Events lists: the month heading reads like an Off row in a short list	Low	Low		Lief, chat 40; options A, B, C proposed, mockup offered, no decision yet
 PTO-189	UX	0.7		Done	backlog	Events lists: what is on the calendar is listed first, above a thin rule, then the rest in date order	Medium	Low		Lief, chat 40
-PTO-190	Planner	0.7		In progress	backlog	Official as a state any event can take: an employer's paid day off that is not a US holiday	High	High		Lief, chat 40; proposal given, not built
+PTO-190	Planner	0.7		Done	backlog	Official as a state any event can take: an employer's paid day off that is not a US holiday	High	High		Closed by Lief, chat 49; validated through v0.7.45
 PTO-191	UX	0.7		Done	backlog	Events lists and search results: the date of an event in the font of its title		Low		Lief, chat 41
 PTO-193	Planner	0.7		Done	backlog	A promoted event's PTO day is a block edge to other cards; Auto-plan builds on its card		Medium		Closed by Lief, chat 49: met by the card model (PTO-209, v0.7.58) and Auto-plan (PTO-201, v0.7.63)
 PTO-201	Planner	0.7		Done	backlog	Auto-plan: Lief's review of what each strategy selects (two scenarios, holiday priority order)		Large		Lief, chat 43. Record only: no algorithm change until P1 to P9 are resolved and each comment is analyzed for impact
@@ -111,6 +111,8 @@ PTO-173	Calendar	2.0		Open	backlog	Iconography for each subcategory, enabling pr
 PTO-176	Calendar	2.0		Open	backlog	Regional tag on events and subcategories; tiers and sport subcategories by country	Medium	High		Lief, chat 37; comment before implementing
 PTO-182	Calendar	2.0		Open	backlog	Day details: a link in the name for more events, and a short summary of the marked day shown between the item and the not-on-calendar list	Medium	High		Lief, chat 40; version not set; text only where no copyright issue
 PTO-194	UX	2.0		Open	backlog	Personal Reminders label: predictive typing for Birthday and Anniversary		Low		Lief, chat 41
+PTO-212	UX	2.0		Open	backlog	Modifier and right-click actions in all interfaces, the calendar first: Shift selects contiguous days, Alt selects individual days, Ctrl perhaps promotes or demotes (TBD)				Lief, chat 49
+PTO-213	UX	2.0		Open	backlog	The mobile counterpart of the modifier-click actions: long press and the like				Lief, chat 49; follows the modifier-click row
 PTO-048	Planner	3.0		Open	backlog	Accrual timeline	Medium	Medium	C13d	Depends on whether PTO accrues per pay period.
 PTO-049	Release	3.0		Open	backlog	Additional languages	Low	High	C15	US bank niche
 PTO-050	Planner	3.0		Open	backlog	Hours-based PTO planner (was half-day PTO)	Medium	High	S1	Excluded as an assumption in chat 1, never revisited.
