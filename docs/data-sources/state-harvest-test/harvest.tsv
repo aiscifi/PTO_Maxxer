@@ -1,0 +1,370 @@
+# PTO-157, chat 49: test harvest of three states by one low-cost agent each (3 searches, 5 page reads at most). Unreviewed: not event data.
+state	name	date_rule	kind	source	url	cite	note
+MA	Washington's Birthday	third Monday in February	dayoff	Mass. Secretary of the Commonwealth	https://www.sec.state.ma.us/divisions/cis/legal-holidays.htm		state name for a federal-named day
+MA	Patriots' Day	third Monday in April	dayoff	Mass. Secretary of the Commonwealth	https://www.sec.state.ma.us/divisions/cis/legal-holidays.htm	M.G.L. c.6 s.12J	state-only holiday
+MA	Evacuation Day	March 17	dayoff	Mass. Secretary of the Commonwealth	https://www.sec.state.ma.us/divisions/cis/legal-holidays.htm	M.G.L. c.6 s.12K; c.136 s.12	Suffolk County only
+MA	Bunker Hill Day	June 17	dayoff	Mass. Secretary of the Commonwealth	https://www.sec.state.ma.us/divisions/cis/legal-holidays.htm	M.G.L. c.6 s.12C; c.136 s.12	Suffolk County only
+MA	Albert Schweitzer's Reverence for Life Day	January 14	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6/Section12T	M.G.L. c.6 s.12T	
+MA	Washington's Day	third Monday in February	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6/Section12T	M.G.L. c.6 s.12T	same day as Washington's Birthday
+MA	Veterans of World War I Hospital Day	first Sunday in April	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6/Section12T	M.G.L. c.6 s.12T	
+MA	Aunt's and Uncle's Day	second Sunday in April	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6/Section12T	M.G.L. c.6 s.12T	
+MA	Horace Mann Day	May 4	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6/Section12T	M.G.L. c.6 s.12T	
+MA	Mother's Day	second Sunday in May	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6/Section12T	M.G.L. c.6 s.12T	
+MA	Father's Day	third Sunday in June	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6/Section12T	M.G.L. c.6 s.12T	
+MA	Purple Heart Day	August 7	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6/Section12T	M.G.L. c.6 s.12T	
+MA	Senior Citizens' Day	first Sunday in October	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6/Section12T	M.G.L. c.6 s.12T	
+MA	Disabled American Veteran's Hospital Day	first Sunday in December	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6/Section12T	M.G.L. c.6 s.12T	
+MA	Army and Navy Union Day	second Saturday in December	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6/Section12T	M.G.L. c.6 s.12T	
+MA	Veterans Day	November 11	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12A	same day as federal holiday
+MA	Anniversary of death of General Pulaski	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12B	date not fetched
+MA	Bunker Hill battle anniversary	June 17	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12C	Suffolk observance per c.136 s.12
+MA	Boston Massacre anniversary	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12D	date not fetched
+MA	Commodore John Barry Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12E	date not fetched
+MA	New Orleans Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12F	date not fetched
+MA	American Education Week	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12G	date not fetched
+MA	Anniversary of death of General Lafayette	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12H	date not fetched
+MA	American Indian Heritage Week	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12I	date not fetched
+MA	Patriots' Day	third Monday in April	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12J	same day as state holiday
+MA	Evacuation Day	March 17	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12K	same day as Suffolk holiday
+MA	Veteran Firemen's Muster Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12L	date not fetched
+MA	Student Government Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12M	date not fetched
+MA	United Nations Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12N	date not fetched
+MA	Loyalty Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12O	date not fetched
+MA	Civil Rights Week	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12P	date not fetched
+MA	Memorial Day	last Monday in May	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12Q	same day as state holiday
+MA	Polish Constitution Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12R	date not fetched
+MA	Peter Francisco Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12S	date not fetched
+MA	Children's Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12U	date not fetched
+MA	Columbus Day	second Monday in October	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12V	same day as state holiday
+MA	Sight-saving Month	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12W	date not fetched
+MA	Teachers' Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12X	date not fetched
+MA	Maritime Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12Y	date not fetched
+MA	Jamaican Independence Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12Z	date not fetched
+MA	Iwo Jima Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12AA	date not fetched
+MA	Tadeusz Kosciuszko Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12BB	date not fetched
+MA	Public Employees Week	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12CC	date not fetched
+MA	Pearl Harbor Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12DD	date not fetched
+MA	Grandparents' Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12EE	date not fetched
+MA	Anniversary of enlistment of Deborah Samson	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12FF	date not fetched
+MA	Lithuanian Independence Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12GG	date not fetched
+MA	Statue of Liberty Awareness Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12HH	date not fetched
+MA	Slovak Independence Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12II	date not fetched
+MA	Visiting Nurse Association Week	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12JJ	date not fetched
+MA	Labor Week	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12KK	date not fetched
+MA	Social Security Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12LL	date not fetched
+MA	Korean War Veterans Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12MM	date not fetched
+MA	Human Rights Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12NN	date not fetched
+MA	Exercise Tiger Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12OO	date not fetched
+MA	Former Prisoner of War Recognition Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12PP	date not fetched
+MA	Homeless Unity Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12QQ	date not fetched
+MA	USO Appreciation Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12RR	date not fetched
+MA	Rose Fitzgerald Kennedy Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12SS	date not fetched
+MA	Destroyer Escort Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12TT	date not fetched
+MA	School Principals' Recognition Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12UU	date not fetched
+MA	Native American Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12VV	date not fetched
+MA	Garden Week	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12WW	date not fetched
+MA	Candle Safety Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12XX	date not fetched
+MA	International Education Week	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12YY	date not fetched
+MA	Massachusetts Biomedical Research Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.12ZZ	date not fetched
+MA	Lincoln Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.13	date not fetched
+MA	Flag Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.14	date not fetched
+MA	Spanish War Memorial Day and Maine Memorial Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.14A	date not fetched
+MA	State Constitution Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.14B	date not fetched
+MA	Earth Week	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.14C	date not fetched
+MA	Arbor and Bird Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15	date not fetched
+MA	Constitution Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15A	date not fetched
+MA	Senior Citizens Month	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15B	date not fetched
+MA	American History Month	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15C	date not fetched
+MA	Massachusetts Art Week	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15D	date not fetched
+MA	Susan B. Anthony Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15E	date not fetched
+MA	Persons with Disabilities Employment Week	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15F	date not fetched
+MA	Youth Honor Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15G	date not fetched
+MA	Boy Scout Week	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15H	date not fetched
+MA	Liberty Tree Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15I	date not fetched
+MA	Italian American War Veterans Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15J	date not fetched
+MA	Cystic Fibrosis Week	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15K	date not fetched
+MA	John F. Kennedy Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15L	date not fetched
+MA	Battleship Massachusetts Memorial Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15M	date not fetched
+MA	Police Officers' Week	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15N	date not fetched
+MA	Keep Massachusetts Beautiful Month	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15O	date not fetched
+MA	Traffic Safety Week	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15P	date not fetched
+MA	United States Marine Corps Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15Q	date not fetched
+MA	Armistice Day	November 11	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15R	date not fetched; same day as Veterans Day
+MA	Martin Luther King, Jr. Day	third Monday in January	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15S	same day as state holiday
+MA	Kalevala Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15T	date not fetched
+MA	Social Justice for Ireland Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15U	date not fetched
+MA	White Cane Safety Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15V	date not fetched
+MA	National Hunting and Fishing Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15W	date not fetched
+MA	Child Nutrition Week	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15X	date not fetched
+MA	Jaycee Week and Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15Y	date not fetched
+MA	Bataan-Corregidor Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15Z	date not fetched
+MA	Secretaries Week	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15AA	date not fetched
+MA	Massachusetts National Guard Week	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15BB	date not fetched
+MA	Retired Members of the Armed Forces Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15CC	date not fetched
+MA	Independence Day	July 4	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15DD	same day as state holiday
+MA	Endangered Species Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15EE	date not fetched
+MA	Pro-Life Month	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15FF	date not fetched
+MA	Employ the Older Worker Week	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15GG	date not fetched
+MA	John Carver Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15HH	date not fetched
+MA	Armenian Martyrs' Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15II	date not fetched
+MA	Fire Fighters Memorial Sunday	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15JJ	date not fetched
+MA	National Family Week	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15KK	date not fetched
+MA	Licensed Practical Nurse Week	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15LL	date not fetched
+MA	Vietnam Veterans Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15MM	date not fetched
+MA	State Walking Sunday	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15NN	date not fetched
+MA	Saint Jean de Baptiste Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15OO	date not fetched
+MA	Town Meeting Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15PP	date not fetched
+MA	Parliamentary Law Month	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15QQ	date not fetched
+MA	Greek Independence Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15RR	date not fetched
+MA	Massachusetts Hospice Week	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15SS	date not fetched
+MA	Public Employees Appreciation Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15TT	date not fetched
+MA	Practical Nursing Education Week	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15UU	date not fetched
+MA	Presidents Day	third Monday in February	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15VV	date rule from federal name; not fetched
+MA	Youth in Government Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15WW	date not fetched
+MA	Joshua James Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15XX	date not fetched
+MA	Leif Ericson Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15YY	date not fetched
+MA	Massachusetts Whale Awareness Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15ZZ	date not fetched
+MA	School Library Media Month	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15AAA	date not fetched
+MA	POW/MIA Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15BBB	date not fetched
+MA	Homeless Awareness Week	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15CCC	date not fetched
+MA	Silver-Haired Legislature Days	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15DDD	date not fetched
+MA	Rabies Prevention Week	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15EEE	date not fetched
+MA	Alzheimer's Awareness Week	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15GGG	date not fetched
+MA	Employee Involvement and Employee Ownership Week	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15HHH	date not fetched
+MA	Independent Living Center Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15III	date not fetched
+MA	Police Memorial Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15JJJ	date not fetched
+MA	Workers' Memorial Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15KKK	date not fetched
+MA	Lupus Awareness Month	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15LLL	date not fetched
+MA	Geographic Education Awareness Week	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15MMM	date not fetched
+MA	Literacy Awareness Month	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15NNN	date not fetched
+MA	Reflex Sympathetic Dystrophy Awareness Month	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15OOO	date not fetched
+MA	Samuel Slater Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15PPP	date not fetched
+MA	Caribbean Week	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15QQQ	date not fetched
+MA	Emergency Responders Memorial Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15RRR	date not fetched
+MA	Emergency Management Week	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15SSS	date not fetched
+MA	Law Enforcement Memorial Month	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15TTT	date not fetched
+MA	Home Composting Recognition Week	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15UUU	date not fetched
+MA	Head Injury Awareness Month	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15VVV	date not fetched
+MA	Polish-American Heritage Month	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15WWW	date not fetched
+MA	Lead Poisoning Prevention Week	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15XXX	date not fetched
+MA	Clara Barton Week	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15YYY	date not fetched
+MA	Eddie Eagle Gun Safety Week	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15ZZZ	date not fetched
+MA	Robert Goddard Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15AAAA	date not fetched
+MA	Special Needs Awareness Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15BBBB	date not fetched
+MA	Robert Frost Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15CCCC	date not fetched
+MA	Lucy Stone Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15DDDD	date not fetched
+MA	Italian-American Heritage Month	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15EEEE	date not fetched
+MA	Irish-American Heritage Month	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15FFFF	date not fetched
+MA	Portuguese-American Heritage Month	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15GGGG	date not fetched
+MA	Survivors of homicide victims awareness period	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15HHHH	date not fetched
+MA	Public Health Month	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15IIII	date not fetched
+MA	Congenital Heart Defect Awareness Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15JJJJ	date not fetched
+MA	Arthritis Awareness Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15KKKK	date not fetched
+MA	Autistic Awareness Month	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15LLLL	date not fetched
+MA	Luther Burbank Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15MMMM	date not fetched
+MA	Motorcycle Safety and Awareness Time	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15NNNN	date not fetched
+MA	Civilian Conservation Corps Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15OOOO	date not fetched
+MA	Thomas Paine Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15PPPP	date not fetched
+MA	Tartan Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15QQQQ	date not fetched
+MA	Missing Children's Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15RRRR	date not fetched
+MA	Unity Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15SSSS	date not fetched
+MA	Myositis Awareness Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15TTTT	date not fetched
+MA	Ninth Regiment Massachusetts Volunteer Infantry Civil War Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15UUUU	date not fetched
+MA	Fifty-fourth Regiment Massachusetts Volunteer Infantry Civil War Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15VVVV	date not fetched
+MA	Armenian-American Heritage Month	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15WWWW	date not fetched
+MA	Guardians' Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15XXXX	date not fetched
+MA	World War II Commemoration Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15YYYY	date not fetched
+MA	Stalking Awareness Month	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15ZZZZ	date not fetched
+MA	Bill of Rights Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15AAAAA	date not fetched
+MA	Juneteenth Independence Day	June 19	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15BBBBB	same day as state holiday
+MA	Brain Aneurysm Awareness Month	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15CCCCC	date not fetched
+MA	Leopoldville Disaster Remembrance Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15DDDDD	date not fetched
+MA	Thrombosis Awareness Month	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15EEEEE	date not fetched
+MA	Phenylketonuria Awareness Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15FFFFF	date not fetched
+MA	Mitochondrial Disease Awareness Week	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15GGGGG	date not fetched
+MA	Philanthropy Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15HHHHH	date not fetched
+MA	Jack Kerouac Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15IIIII	date not fetched
+MA	Lung Cancer Awareness Month	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15JJJJJ	date not fetched
+MA	Massachusetts Nonprofit Awareness Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15KKKKK	date not fetched
+MA	Disability History Month	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15LLLLL	date not fetched
+MA	Polish American Congress Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15MMMMM	date not fetched
+MA	No Name Calling Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15NNNNN	date not fetched
+MA	Eunice Kennedy Shriver Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15OOOOO	date not fetched
+MA	World Voice Week	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15PPPPP	date not fetched
+MA	Fragile X Awareness Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15QQQQQ	date not fetched
+MA	Male Breast Cancer Awareness Week	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15RRRRR	date not fetched
+MA	Massachusetts Service and Volunteerism Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15SSSSS	date not fetched
+MA	General Sylvanus Thayer Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15TTTTT	date not fetched
+MA	Blue Star Mothers Month	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15UUUUU	date not fetched
+MA	PANDAS/PANS Awareness Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15VVVVV	date not fetched
+MA	Ataxia Awareness Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15WWWWW	date not fetched
+MA	Southbridge Lions Club Bow Ties for Esophageal Cancer Awareness Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15XXXXX	date not fetched
+MA	Massachusetts Race Amity Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15YYYYY	date not fetched
+MA	First Responder Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15ZZZZZ	date not fetched
+MA	Facioscapulohumeral Muscular Dystrophy Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15AAAAAA	date not fetched
+MA	Farm-to-School Month	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15BBBBBB	date not fetched
+MA	Ice Bucket Challenge Week	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15CCCCCC	date not fetched
+MA	Seatbelt Awareness Month	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15DDDDDD	date not fetched
+MA	Cystic Fibrosis Awareness Month	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15EEEEEE	date not fetched
+MA	Asian American Pacific Islander Month	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15FFFFFF	date not fetched
+MA	Massachusetts Maple Month	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15GGGGGG	date not fetched
+MA	Gold Star Wives Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15HHHHHH	date not fetched
+MA	Gold Star Mothers and Families Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15IIIIII	date not fetched
+MA	Frederick Douglass Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15JJJJJJ	date not fetched
+MA	United States Navy Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15KKKKKK	date not fetched
+MA	United States Cadet Nurse Corps Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15LLLLLL	date not fetched
+MA	Overdose Awareness Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15MMMMMM	date not fetched
+MA	Negro Election Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15NNNNNN	date not fetched
+MA	Founding of the United States Army observance	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15OOOOOO	date not fetched
+MA	Founding of the United States Air Force observance	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15PPPPPP	date not fetched
+MA	Founding of the National Guard observance	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15QQQQQQ	date not fetched
+MA	Founding of the United States Coast Guard observance	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15RRRRRR	date not fetched
+MA	Massachusetts Emancipation Day; Quock Walker Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15SSSSSS	date not fetched
+MA	Rare Disease Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15TTTTTT	date not fetched
+MA	School Custodian Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15XXXXXX	date not fetched
+MA	United States Navy Seabees Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15YYYYYY	date not fetched
+MA	Right Whale Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15ZZZZZZ	date not fetched
+MA	United States Merchant Marine Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15AAAAAAA	date not fetched
+MA	United States Space Force Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15BBBBBBB	date not fetched
+MA	Gold Star families recognition; landmark illumination on Memorial Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15CCCCCCC	date not fetched
+MA	Tourette Syndrome Awareness Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15DDDDDDD	date not fetched
+MA	Machado-Joseph Disease Awareness Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15EEEEEEE	date not fetched
+MA	Military Service Members and Veterans Suicide Awareness and Remembrance Day	UNVERIFIED - statute not fetched	commemorative	malegislature.gov	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6	M.G.L. c.6 s.15FFFFFFF	date not fetched
+TX	Confederate Heroes Day	January 19	dayoff	texas.public.law (Gov't Code 662.003)	https://texas.public.law/statutes/tex._gov't_code_section_662.003	Gov't Code 662.003(b)	partial staffing (Comptroller page)
+TX	Texas Independence Day	March 2	dayoff	texas.public.law (Gov't Code 662.003)	https://texas.public.law/statutes/tex._gov't_code_section_662.003	Gov't Code 662.003(b)	partial staffing; 1836 independence, not statehood
+TX	Good Friday	Friday before Easter Sunday	dayoff	texas.public.law (Gov't Code 662.003)	https://texas.public.law/statutes/tex._gov't_code_section_662.003	Gov't Code 662.003(c)	optional holiday
+TX	San Jacinto Day	April 21	dayoff	texas.public.law (Gov't Code 662.003)	https://texas.public.law/statutes/tex._gov't_code_section_662.003	Gov't Code 662.003(b)	partial staffing (Comptroller page)
+TX	Emancipation Day in Texas	June 19	dayoff	texas.public.law (Gov't Code 662.003)	https://texas.public.law/statutes/tex._gov't_code_section_662.003	Gov't Code 662.003(b)	state name for Juneteenth; staffing not stated
+TX	Lyndon Baines Johnson Day	August 27	dayoff	texas.public.law (Gov't Code 662.003)	https://texas.public.law/statutes/tex._gov't_code_section_662.003	Gov't Code 662.003(b)	partial staffing (Comptroller page)
+TX	Rosh Hashanah	Day it falls (Jewish calendar)	dayoff	texas.public.law (Gov't Code 662.003)	https://texas.public.law/statutes/tex._gov't_code_section_662.003	Gov't Code 662.003(c)	optional holiday
+TX	Yom Kippur	Day it falls (Jewish calendar)	dayoff	texas.public.law (Gov't Code 662.003)	https://texas.public.law/statutes/tex._gov't_code_section_662.003	Gov't Code 662.003(c)	optional holiday
+TX	Friday after Thanksgiving Day	Friday after fourth Thursday in November	dayoff	texas.public.law (Gov't Code 662.003)	https://texas.public.law/statutes/tex._gov't_code_section_662.003	Gov't Code 662.003(b)	office closed (Comptroller page)
+TX	Christmas Eve Day	December 24	dayoff	texas.public.law (Gov't Code 662.003)	https://texas.public.law/statutes/tex._gov't_code_section_662.003	Gov't Code 662.003(b)	office closed (Comptroller page)
+TX	Day After Christmas	December 26	dayoff	texas.public.law (Gov't Code 662.003)	https://texas.public.law/statutes/tex._gov't_code_section_662.003	Gov't Code 662.003(b)	state holiday; staffing not stated
+TX	Human Trafficking Prevention Month	January	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.107	
+TX	Sam Rayburn Day	January 6	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.041	
+TX	Law Enforcement Appreciation Day	January 9	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.067	
+TX	Buddy Check Day	11th of each month	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.083	
+TX	Volunteers for Democracy Day	Second Tuesday in January	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.053	
+TX	International Holocaust Remembrance Day	January 27	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.079	
+TX	Sexual Assault Survivors Day	January 28	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.075	
+TX	State of Texas Anniversary Remembrance Day (STAR Day)	February 19	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.047	state anniversary; closest to statehood, not verified
+TX	Iwo Jima Day	February 19	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.062	
+TX	Texas History Month	March	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.102	
+TX	Bleeding Disorders Awareness Month	March	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.112	
+TX	Texas Girls in STEM Day	March 1	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.073	
+TX	Texas Flag Day	March 2	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.048	
+TX	COVID-19 Heroes and Memorial Day	March 4	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.085	
+TX	Profound Autism Awareness Day	March 17	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.089	LRL gives same cite as Unplug Texas Day; verify
+TX	Breast Reconstruction Advocacy and Education Day (BRAVE Day)	March 21	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.069	
+TX	Vietnam Veterans Day	March 29	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.058	
+TX	Master Sergeant Jonathan J. Dunbar Day	March 30	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.077	
+TX	Cesar Chavez Day	March 31	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.013	
+TX	Texas Fruit and Vegetable Month	April	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.103	
+TX	Child Safety Month	April	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.105	
+TX	Minority Cancer Awareness Month	April	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.108	
+TX	Sexual Assault Awareness Month	April	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.111	
+TX	Former Prisoners of War Recognition Day	April 9	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.042	
+TX	Postpartum Depression Awareness Month	May	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.110	
+TX	Jury Appreciation Week	First seven days of May	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.155	
+TX	Texas Firefighters Day	May 4	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.074	
+TX	Military Spouse Appreciation Day	May 8	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.071	
+TX	Willie Velasquez Day	May 9	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.060	
+TX	Public School Paraprofessional Day	Second Wednesday in May	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.049	
+TX	Transportation Week	Week including third Friday in May	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.151	
+TX	Diffuse Intrinsic Pontine Glioma Awareness Day	May 17	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.076	
+TX	International Trade Awareness Week	Week of May 22 (rule not stated)	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.043	rule not given; 2026 dates only
+TX	Lung Cancer Awareness Day	May 24	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.063	
+TX	Neonatal Abstinence Syndrome Awareness Month	June	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.113	
+TX	Women Veterans Day	June 12	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.065	
+TX	Blue Tie Day	June 13	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.078	
+TX	Special Forces Day	June 28	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.087	
+TX	American Patriotism Month	July	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.117	LRL gives same cite as Veterans Month; verify
+TX	Uterine Fibroids Awareness Month	July	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.114	
+TX	Buffalo Soldiers Heritage Month	July	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.101	
+TX	Fallen Law Enforcement Officer Day	July 7	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.066	
+TX	Space Exploration Day	July 20	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.072	
+TX	National Day of the Cowboy	Fourth Saturday in July	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.061	
+TX	Waxahachie Chautauqua Day	July 26	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.070	
+TX	Texas Parents Day	Second Sunday in August	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.046	
+TX	Women's Independence Day	August 26	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.051	
+TX	Hydrocephalus Awareness Month	September	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.106	
+TX	Texas First Responders Day	September 11	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.050	
+TX	Obesity Awareness Week	Second full week in September	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.152	
+TX	Direct Support Professionals Week	Second full week in September	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.156	
+TX	Dr. Hector P. Garcia Day	Third Wednesday in September	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.055	
+TX	Texian Navy Day	Third Saturday in September	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.052	
+TX	American Indian Heritage Day	Last Friday in September	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.056	
+TX	Gold Star Mother's Day	Last Sunday in September	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.064	
+TX	Vanessa Guillen Day	September 30	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.082	
+TX	Mental Health Condition and Substance Use Disorder Parity Awareness Month	October	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.115	
+TX	Persons with Disabilities History and Awareness Month	October	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.109	
+TX	Fentanyl Poisoning Awareness Month	October	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.116	
+TX	Influenza Awareness Day	October 1	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.059	
+TX	Monarch Butterfly Week	First seven days of October	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.153	
+TX	Supportive Palliative Care Awareness Day	October 10	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.081	
+TX	Veterinary Technician Week	Week including third Saturday in October	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.157	
+TX	Entrepreneurs with Disabilities Day	October 17	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.086	
+TX	Unplug Texas Day	October 21	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.089	LRL gives same cite as Profound Autism Awareness Day; verify
+TX	Texas Native Plant Week	Third full week in October	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.154	
+TX	Breast Reconstruction Awareness Day	Third Wednesday in October	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.068	
+TX	Lung Cancer Awareness Month	November	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.104	
+TX	Father of Texas Day	November 3	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.045	
+TX	Texas Arbor Day	First Friday in November	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.057	LRL shows a stale 2025 date; rule used
+TX	Victims of Communism Day	November 7	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.080	
+TX	Veterans Month	November	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.117	LRL gives same cite as American Patriotism Month; verify
+TX	Texas Adoption Day	Saturday before Thanksgiving	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.054	
+TX	Rosa Parks Day	December 1	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Gov't Code 662.084	
+TX	Arbor Day	February 22	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Tex. Rev. Civ. Stat. art. 4607	historical statute; current status unverified
+TX	Texas Pioneers' Day	August 12	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Tex. Rev. Civ. Stat. art. 4591a	historical statute; current status unverified
+TX	General Pulaski Memorial Day	October 11	commemorative	Texas LRL holidays page	https://www.lrl.texas.gov/genInfo/holidays.cfm	Tex. Rev. Civ. Stat. art. 4591c	historical statute; current status unverified
+HI	Good Friday	Friday preceding Easter Sunday	dayoff	HRS ch. 8 (capitol.hawaii.gov)	https://data.capitol.hawaii.gov/hrscurrent/Vol01_Ch0001-0042F/HRS0008/HRS_0008-0001.htm	HRS 8-1	Not a US federal holiday
+HI	Prince Jonah Kuhio Kalanianaole Day (Kuhio Day)	March 26	dayoff	HRS ch. 8 (capitol.hawaii.gov)	https://data.capitol.hawaii.gov/hrscurrent/Vol01_Ch0001-0042F/HRS0008/HRS_0008-0001.htm	HRS 8-1	
+HI	King Kamehameha I Day (Kamehameha Day)	June 11	dayoff	HRS ch. 8 (capitol.hawaii.gov)	https://data.capitol.hawaii.gov/hrscurrent/Vol01_Ch0001-0042F/HRS0008/HRS_0008-0001.htm	HRS 8-1	
+HI	Statehood Day	third Friday in August	statehood	HRS ch. 8 (capitol.hawaii.gov)	https://data.capitol.hawaii.gov/hrscurrent/Vol01_Ch0001-0042F/HRS0008/HRS_0008-0001.htm	HRS 8-1	Also listed as a state holiday in 8-1
+HI	Discoverers' Day	second Monday in October	commemorative	HRS ch. 8 (2017 PDF archive)	https://data.capitol.hawaii.gov/sessions/session2017/HRS-Chapter-PDF's/HRS_0008.pdf	HRS 8-1.5	From 2017 archive copy; verify
+HI	Civil Liberties and the Constitution Day	January 30	commemorative	HRS ch. 8 (2017 PDF archive)	https://data.capitol.hawaii.gov/sessions/session2017/HRS-Chapter-PDF's/HRS_0008.pdf	HRS 8-3.4	From 2017 archive copy; verify
+HI	Patriot Day	September 11	commemorative	HRS ch. 8 (2017 PDF archive)	https://data.capitol.hawaii.gov/sessions/session2017/HRS-Chapter-PDF's/HRS_0008.pdf	HRS 8-3.5	From 2017 archive copy; verify
+HI	Gold Star Family Day	last Sunday in September	commemorative	HRS ch. 8 (2017 PDF archive)	https://data.capitol.hawaii.gov/sessions/session2017/HRS-Chapter-PDF's/HRS_0008.pdf	HRS 8-3.6	From 2017 archive copy; verify
+HI	Buddha Day	April 8	commemorative	HRS ch. 8 (2017 PDF archive)	https://data.capitol.hawaii.gov/sessions/session2017/HRS-Chapter-PDF's/HRS_0008.pdf	HRS 8-4	From 2017 archive copy; verify
+HI	Baha'i New Year's Day	March 21	commemorative	HRS ch. 8 (2017 PDF archive)	https://data.capitol.hawaii.gov/sessions/session2017/HRS-Chapter-PDF's/HRS_0008.pdf	HRS 8-4.5	From 2017 archive copy; verify
+HI	Asian Lunar New Year Commemoration Week	week following Chinese New Year	commemorative	HRS ch. 8 (2017 PDF archive)	https://data.capitol.hawaii.gov/sessions/session2017/HRS-Chapter-PDF's/HRS_0008.pdf	HRS 8-4.6	From 2017 archive copy; verify
+HI	Queen Lili'uokalani Day	September 2	commemorative	HRS ch. 8 (2017 PDF archive)	https://data.capitol.hawaii.gov/sessions/session2017/HRS-Chapter-PDF's/HRS_0008.pdf	HRS 8-5.5	From 2017 archive copy; verify
+HI	Arbor Day	first Friday in November	commemorative	HRS ch. 8 (2017 PDF archive)	https://data.capitol.hawaii.gov/sessions/session2017/HRS-Chapter-PDF's/HRS_0008.pdf	HRS 8-7	From 2017 archive copy; verify
+HI	Saint Damien de Veuster Day	May 10	commemorative	HRS ch. 8 (2017 PDF archive)	https://data.capitol.hawaii.gov/sessions/session2017/HRS-Chapter-PDF's/HRS_0008.pdf	HRS 8-8	From 2017 archive copy; verify
+HI	Saint Marianne Cope Day	January 23	commemorative	HRS ch. 8 (2017 PDF archive)	https://data.capitol.hawaii.gov/sessions/session2017/HRS-Chapter-PDF's/HRS_0008.pdf	HRS 8-8.2	From 2017 archive copy; verify
+HI	Respect for Our Elders Day	third Sunday in October	commemorative	HRS ch. 8 (2017 PDF archive)	https://data.capitol.hawaii.gov/sessions/session2017/HRS-Chapter-PDF's/HRS_0008.pdf	HRS 8-9	From 2017 archive copy; verify
+HI	Bodhi Day	December 8	commemorative	HRS ch. 8 (2017 PDF archive)	https://data.capitol.hawaii.gov/sessions/session2017/HRS-Chapter-PDF's/HRS_0008.pdf	HRS 8-10	From 2017 archive copy; verify
+HI	Children and Youth Day	first Sunday in October	commemorative	HRS ch. 8 (2017 PDF archive)	https://data.capitol.hawaii.gov/sessions/session2017/HRS-Chapter-PDF's/HRS_0008.pdf	HRS 8-11	From 2017 archive copy; verify
+HI	Children and Youth Month	October	commemorative	HRS ch. 8 (2017 PDF archive)	https://data.capitol.hawaii.gov/sessions/session2017/HRS-Chapter-PDF's/HRS_0008.pdf	HRS 8-11	From 2017 archive copy; verify
+HI	World Ocean Day	June 8	commemorative	HRS ch. 8 (2017 PDF archive)	https://data.capitol.hawaii.gov/sessions/session2017/HRS-Chapter-PDF's/HRS_0008.pdf	HRS 8-12	From 2017 archive copy; verify
+HI	Water Safety Day	not retrieved	commemorative	HRS ch. 8 (chapter index)	https://data.capitol.hawaii.gov/hrscurrent/Vol01_Ch0001-0042F/HRS0008/HRS_0008-.htm	HRS 8-12.5	Name from index only; date rule not retrieved
+HI	Lei Day	May 1	commemorative	HRS ch. 8 (2017 PDF archive)	https://data.capitol.hawaii.gov/sessions/session2017/HRS-Chapter-PDF's/HRS_0008.pdf	HRS 8-13	From 2017 archive copy; verify
+HI	Financial Literacy Month	April	commemorative	HRS ch. 8 (2017 PDF archive)	https://data.capitol.hawaii.gov/sessions/session2017/HRS-Chapter-PDF's/HRS_0008.pdf	HRS 8-14	From 2017 archive copy; verify
+HI	Kupuna Recognition Day	fourth Saturday in July	commemorative	HRS ch. 8 (2017 PDF archive)	https://data.capitol.hawaii.gov/sessions/session2017/HRS-Chapter-PDF's/HRS_0008.pdf	HRS 8-15	From 2017 archive copy; verify
+HI	Peace Day	September 21	commemorative	HRS ch. 8 (2017 PDF archive)	https://data.capitol.hawaii.gov/sessions/session2017/HRS-Chapter-PDF's/HRS_0008.pdf	HRS 8-16	From 2017 archive copy; verify
+HI	Mohandas Karamchand Gandhi Day	October 2	commemorative	HRS ch. 8 (2017 PDF archive)	https://data.capitol.hawaii.gov/sessions/session2017/HRS-Chapter-PDF's/HRS_0008.pdf	HRS 8-16.2	From 2017 archive copy; verify
+HI	Caregiver Recognition Day	first Saturday in November	commemorative	HRS ch. 8 (2017 PDF archive)	https://data.capitol.hawaii.gov/sessions/session2017/HRS-Chapter-PDF's/HRS_0008.pdf	HRS 8-17	From 2017 archive copy; verify
+HI	Filipino-American History Month	October	commemorative	HRS ch. 8 (2017 PDF archive)	https://data.capitol.hawaii.gov/sessions/session2017/HRS-Chapter-PDF's/HRS_0008.pdf	HRS 8-18	From 2017 archive copy; verify
+HI	Sakada Day	December 20	commemorative	HRS ch. 8 (2017 PDF archive)	https://data.capitol.hawaii.gov/sessions/session2017/HRS-Chapter-PDF's/HRS_0008.pdf	HRS 8-18.5	From 2017 archive copy; verify
+HI	Makahiki Commemoration Day	November 20	commemorative	HRS ch. 8 (2017 PDF archive)	https://data.capitol.hawaii.gov/sessions/session2017/HRS-Chapter-PDF's/HRS_0008.pdf	HRS 8-19	From 2017 archive copy; verify
+HI	Language Access Month	August	commemorative	HRS ch. 8 (2017 PDF archive)	https://data.capitol.hawaii.gov/sessions/session2017/HRS-Chapter-PDF's/HRS_0008.pdf	HRS 8-20	From 2017 archive copy; verify
+HI	Domestic Violence Awareness Month	October	commemorative	HRS ch. 8 (2017 PDF archive)	https://data.capitol.hawaii.gov/sessions/session2017/HRS-Chapter-PDF's/HRS_0008.pdf	HRS 8-21	From 2017 archive copy; verify
+HI	Kalo Appreciation Month	October	commemorative	HRS ch. 8 (2017 PDF archive)	https://data.capitol.hawaii.gov/sessions/session2017/HRS-Chapter-PDF's/HRS_0008.pdf	HRS 8-22	From 2017 archive copy; verify
+HI	Homelessness Awareness Month	November	commemorative	HRS ch. 8 (2017 PDF archive)	https://data.capitol.hawaii.gov/sessions/session2017/HRS-Chapter-PDF's/HRS_0008.pdf	HRS 8-23	From 2017 archive copy; verify
+HI	'Olelo Hawai'i Month	February	commemorative	HRS ch. 8 (2017 PDF archive)	https://data.capitol.hawaii.gov/sessions/session2017/HRS-Chapter-PDF's/HRS_0008.pdf	HRS 8-24	From 2017 archive copy; verify
+HI	Human Trafficking Awareness Month	January	commemorative	HRS ch. 8 (2017 PDF archive)	https://data.capitol.hawaii.gov/sessions/session2017/HRS-Chapter-PDF's/HRS_0008.pdf	HRS 8-25	From 2017 archive copy; verify
+HI	Outdoor Heritage Month	June	commemorative	HRS ch. 8 (2017 PDF archive)	https://data.capitol.hawaii.gov/sessions/session2017/HRS-Chapter-PDF's/HRS_0008.pdf	HRS 8-28	From 2017 archive copy; verify
+HI	Farm to School Month in Hawaii	not retrieved	commemorative	HRS ch. 8 (chapter index)	https://data.capitol.hawaii.gov/hrscurrent/Vol01_Ch0001-0042F/HRS0008/HRS_0008-.htm	HRS 8-29	Name from index only; date rule not retrieved
+HI	Suicide Prevention and Awareness Month	not retrieved	commemorative	HRS ch. 8 (chapter index)	https://data.capitol.hawaii.gov/hrscurrent/Vol01_Ch0001-0042F/HRS0008/HRS_0008-.htm	HRS 8-30	Name from index only; date rule not retrieved
+HI	International Yoga Day	not retrieved	commemorative	HRS ch. 8 (chapter index)	https://data.capitol.hawaii.gov/hrscurrent/Vol01_Ch0001-0042F/HRS0008/HRS_0008-.htm	HRS 8-31	Name from index only; date rule not retrieved
+HI	Kalaupapa Month	not retrieved	commemorative	HRS ch. 8 (chapter index)	https://data.capitol.hawaii.gov/hrscurrent/Vol01_Ch0001-0042F/HRS0008/HRS_0008-.htm	HRS 8-33	Name from index only; date rule not retrieved
+HI	La Hoihoi Ea	not retrieved	commemorative	HRS ch. 8 (chapter index)	https://data.capitol.hawaii.gov/hrscurrent/Vol01_Ch0001-0042F/HRS0008/HRS_0008-.htm	HRS 8-34	Name from index only; date rule not retrieved
+HI	Volunteer Month	not retrieved	commemorative	HRS ch. 8 (chapter index)	https://data.capitol.hawaii.gov/hrscurrent/Vol01_Ch0001-0042F/HRS0008/HRS_0008-.htm	HRS 8-35	Name from index only; date rule not retrieved
+HI	La Kuokoa; Hawaiian Independence Day	not retrieved	commemorative	HRS ch. 8 (chapter index)	https://data.capitol.hawaii.gov/hrscurrent/Vol01_Ch0001-0042F/HRS0008/HRS_0008-.htm	HRS 8-36	Name from index only; date rule not retrieved
+HI	Indigenous Peoples' Day	not retrieved	commemorative	HRS ch. 8 (chapter index)	https://data.capitol.hawaii.gov/hrscurrent/Vol01_Ch0001-0042F/HRS0008/HRS_0008-.htm	HRS 8-37	Name from index only; date rule not retrieved
+HI	Fetal Alcohol Spectrum Disorder Awareness Month	not retrieved	commemorative	HRS ch. 8 (chapter index)	https://data.capitol.hawaii.gov/hrscurrent/Vol01_Ch0001-0042F/HRS0008/HRS_0008-.htm	HRS 8-38	Name from index only; date rule not retrieved
+HI	Disability Awareness Month: Employment, Enrichment, and Inclusion	not retrieved	commemorative	HRS ch. 8 (chapter index)	https://data.capitol.hawaii.gov/hrscurrent/Vol01_Ch0001-0042F/HRS0008/HRS_0008-.htm	HRS 8-39	Name from index only; date rule not retrieved
+HI	Kimchi Day	not retrieved	commemorative	HRS ch. 8 (chapter index)	https://data.capitol.hawaii.gov/hrscurrent/Vol01_Ch0001-0042F/HRS0008/HRS_0008-.htm	HRS 8-40	Name from index only; date rule not retrieved
+HI	Hawaiian History Month	not retrieved	commemorative	HRS ch. 8 (chapter index)	https://data.capitol.hawaii.gov/hrscurrent/Vol01_Ch0001-0042F/HRS0008/HRS_0008-.htm	HRS 8-41	Name from index only; date rule not retrieved
+HI	Laulau Day	not retrieved	commemorative	HRS ch. 8 (chapter index)	https://data.capitol.hawaii.gov/hrscurrent/Vol01_Ch0001-0042F/HRS0008/HRS_0008-.htm	HRS 8-42	Name from index only; date rule not retrieved
