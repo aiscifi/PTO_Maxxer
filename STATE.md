@@ -2,46 +2,41 @@
 
 The one state file, rewritten by Claude at the close of each session (skill `pto-close`). Procedure: `CLAUDE.md`. What each file
 is: `README.md`. Standing rules and style: `docs/working-agreement.md`. Rows and statuses: `python3 tools/pto orient`.
-Last updated: 11/29/2026 (chat 51: PTO-157 done, 2,215 state rows; nothing built or published).
+Last updated: 11/29/2026 (chat 52: PTO-219 done, the state days are in the page; published v0.7.67).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.7.66**, version id `1795942346-cd6d`. The next publish label is **v0.7.67**.
+- Live version: **v0.7.67**, version id `1795992239-7773`. The next publish label is **v0.7.68**.
 - The page shows its label under its title. Every publish is in `publishes.tsv`. `v0.4.a` is the fallback page.
 
-## Chat 50: PTO-157, the harvest (nothing entered `build/`)
+## The state days (PTO-219, chat 52)
 
-All files are in the repository, so the next chat has them after the clone:
-
-- `docs/data-sources/state-harvest/synthesized.tsv`: 1,922 dated rows, one per name and date, with its states, kind, the
-  national event it matches (or `federal`) and tags. `undated.tsv`: the 70 names still without a date. `federal-rule.tsv`.
-- The inputs: `XX.tsv` (first pass), `XX.obs.tsv` (observances rerun), `XX.fix*.tsv` (repairs and dates), `_base-dayoff.tsv`
-  (national day-off tables), `admission-dates.tsv` and `harvest.tsv` in `state-harvest-test/` (the six test states; 50 dates).
-- `python3 tools/state_synth.py` rebuilds the three output files from the inputs. Read `decisions/PTO-157.md`, chat 50.
-
-His decisions, all recorded there: everything a state designates is harvested; everything gets a date (a month or a week
-needs only its month or week); national takes precedence and carries no state tag, unless states give the day off and it is not
-a federal holiday; every item needs tags and, eventually, a URL; unnamed is identified or dropped; unverified is kept and
-tagged; Confederate days are in the data and their display is PTO-217 (2.0); the dedupe pass comes after the harvest is
-complete enough; the merge into the events comes after that, on his word. New 2.0 rows: PTO-216, PTO-217.
+- `build/source/state_days.tsv`: 1,690 rows, dated by rule in the build for every page year. 1,612 new events, home State and
+  local, tier Off. 96 day-off tags on events already held (curation 423 to 552). `decisions/PTO-219.md` holds every choice.
+- `docs/data-sources/state-harvest/_merge.tsv` says what became of each of the 2,214 harvest rows; `_same.tsv` is the name map.
+- `python3 tools/state_merge.py <folder of a build without state days>` rewrites the table. It is not part of the build.
+- Lief opened this chat as chat 51; the record already closed a chat 51, so the record calls this one 52.
 
 ## Next chat opens here
 
-PTO-157 is Done (Lief, chat 51): the harvest is finished and deduplicated. `synthesized.tsv` is 2,215 rows, undated 0;
-`_drop.tsv` lists the 24 rows left out; the rules are in `tools/state_synth.py` and `decisions/PTO-157.md`, chat 51.
-Lief has the workbook PTO-157_state_days_final.xlsx. Do not put dedupe or dating cases to him as questions.
-
-1. **The merge into the events, on Lief's word (chat 51: "The formal merge will be done in the next chat").** A row first
-   (`pto new`; PTO-157 is closed), then a new source table through the build; ids permanent. Read `docs/page-notes.md` and
-   `decisions/PTO-155.md` first. Michigan (353) and Louisiana (17) rows are one year of proclamations, tagged unverified.
-2. PTO-218 (2.0): a scheduled task that pulls the state data regularly. A one-time task rechecks West Virginia on 12/06/2026.
-3. Then PTO-017, PTO-122, PTO-185 in his order. PTO-185 (the state filter) matters more now: about 1,900 state-only rows.
+1. Lief reviews v0.7.67 and answers the questions below.
+2. Then PTO-017, PTO-122, PTO-185 in his order. All three wait on his decisions; nothing in 0.7 can be built without him.
+3. PTO-218 (2.0): the scheduled pull. A one-time task rechecks West Virginia on 12/06/2026.
 
 ## Outstanding questions
 
-1. Carried: MT American Indian Heritage Day and NJ Juneteenth each have two rules; rows from dated copies are kept and tagged.
+1. Membership (PTO-185, chat 40) says State and local holds a state's legal holidays and days one state uniquely keeps. The
+   merge put all 1,690 there: 61 with a day off, 1,505 kept by one state with no day off (months, weeks, awareness days), and
+   124 kept by two or more states with no day off, which meet neither test. Keep all there until the filter, or move the 124
+   (and the months and weeks) to topical homes under PTO-017?
+2. Flag Day in New York (second Sunday of June) is the one new entry on the default calendar. Keep it or tier it Off?
+3. Unverified rows (307, mostly Michigan proclamations of 2026) carry no label on the page: the label crowded the list row.
+   Show it somewhere (0.8), or leave it to the source line?
+4. A state row's name is cut short in the Events list by its state label (a UI point, so a 0.8 row on his word).
+5. 111 harvest rows have no usable date rule and are not in the page (`_merge.tsv`). Leave them out?
+6. Carried: MT American Indian Heritage Day and NJ Juneteenth each have two rules; rows from dated copies are kept and tagged.
 
 ## How the harvest runs (learned in chat 50)
 
