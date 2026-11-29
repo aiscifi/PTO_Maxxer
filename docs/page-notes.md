@@ -441,3 +441,10 @@ whose own anchor holds day i; `T.mirrors`, `T.all`, `T.head`, `T.pipsN`, `T.pipS
 **v0.7.65 (chat 49, PTO-090).** `BANK_ICON` is built from the `holiday` rows of `icons.tsv` (`META.icons`, match `holiday`, text = the holiday id without its year); no icon changed.
 
 **v0.7.66 (chat 49, PTO-090).** New symbols `#i-popper`, `#i-eagle`, `#i-pie`, `#i-menorah`, `#i-cup`, `#i-apple`, `#i-scales`, `#i-crescent`, `#i-diya`, `#i-envelope`, `#i-helmet`; `#i-turkey` removed; `#i-feather` is unused. All assignments are rows of `icons.tsv` (holiday rows `dat`, `ce`, `nye` added for the employer days).
+
+**v0.7.67 (chat 52, PTO-219).** Data only, no page code. `state_days.tsv` (1,690 rows) is read by `build.py` through `scripts/states.py`
+(`dates_for(rule, year)`; rules `date`, `nth`, `week`, `easter`) into the regional rows, so a state day is a `region|US|name` event like the
+date-holidays ones. `taxonomy.py` passes `NOOFF` to `events.identify`: the place marker is `yes`, `optional` or blank (designated, no day off).
+Sources `state` and `state_unv`. `tools/state_merge.py <base build folder>` rewrites the table from the harvest; it refuses a build that
+already holds state days. Page check used: every event of the build before keeps id, name, category, tier; `visible` entries by day, old
+page against new (one difference: Flag Day, New York, 06/13/2027 and 06/11/2028).

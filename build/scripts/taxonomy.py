@@ -42,11 +42,12 @@ for e in D['entries']:
 for w in D['world']:
     c = COUNTRY[w['c']]
     rows.append([doy(w['d']), w['n'], f"world/{c['region']}/{c['name']}", 1, SRC.index('world')])
-OPT = set()
+OPT, NOOFF = set(), set()
 for r in D['regional']:
     s = SUBDIV[(r['c'], r['s'])]
-    row = [doy(r['d']), r['n'], f"region/{r['c']}/{r['c']}-{r['s']}", 1, SRC.index('added' if r.get('added') else 'regional')]
+    row = [doy(r['d']), r['n'], f"region/{r['c']}/{r['c']}-{r['s']}", 1, SRC.index(r.get('src') or ('added' if r.get('added') else 'regional'))]
     if r['opt']: OPT.add(tuple(row[:3]))               # not statutory: the optional day-off marker on the place tag (PTO-155)
+    if r.get('off') == 'no': NOOFF.add(tuple(row[:3])) # PTO-219: a day the state designates and does not give off
     rows.append(row)
 
 BANK = tsv('bank_holidays.tsv')
@@ -56,7 +57,7 @@ print('dedup: merged', merged, 'dropped as Federal Reserve duplicates', dropped)
 events.CFG.update(home=SET['home_country'], national_tops=SET['national_tops'].split(','), place_lists=SET['place_lists'].split('|'),
                   tier_lists={int(k[10:]): v for k, v in SET.items() if k.startswith('tier_list_')},
                   tier_from={v: int(k[10:]) for k, v in SET.items() if k.startswith('tier_from_')}, tier_default=int(SET['tier_default']), tier_list_except=SET.get('tier_unlisted', '').split(','))
-E = events.identify(rows, OPT, {c['name']: c['code'] for c in COUNTRY.values()})
+E = events.identify(rows, OPT, NOOFF, {c['name']: c['code'] for c in COUNTRY.values()})
 for e in E.values(): e.srcid = SRC[e.src]; e.key_cat = e.cat
 B = events.assign_ids(E)
 iso = lambda d: (base + datetime.timedelta(days=d)).isoformat()

@@ -1,0 +1,91 @@
+# PTO-219: a state's name for a day the tool already holds under another name (Claude's reading of a same-date screen, chat 52).
+# It applies only when the dates agree in the first page year. federal: the day is a federal holiday. Read by tools/state_merge.py.
+name	event
+Human Trafficking Awareness Month	E04019
+Human Trafficking Prevention Month	E04019
+Alpha Kappa Alpha Sorority Day	E00626
+Teen Dating Violence Awareness and Prevention Month	E04024
+Abraham Lincoln's Birthday	E04543
+Casimir Pulaski Holiday	E04508
+Irish-American Month	E03947
+Red Cross Month	E03911
+Dress in Blue for Colon Cancer Awareness Day	E00274
+St. Patrick's Day	E03896
+Medal of Honor Recognition Day	E00318
+National Vietnam War Veterans Day	E04603
+Viet Nam Veterans' Day	E04603
+Viet Nam War Veterans Day	E04603
+Vietnam Veterans Recognition Day	E04603
+Farmworkers Day	E02076
+Transgender Day of Visibility	E00460
+Child Abuse Awareness Month	E03970
+Organ Donation Awareness/Donate Life Month	E03976
+Parkinson's Disease Awareness Month	E04012
+Sexual Assault Prevention Awareness Month	E04017
+Former Prisoners of War Recognition Day	E00281
+Prisoner of War Recognition Day	E00281
+Jefferson Day	E03571
+District of Columbia Emancipation Day	E04521
+Asian American Pacific Islander Month	E03914
+Asian and Pacific Islander Heritage Month	E03914
+Asian American Heritage Month	E03914
+Ohio Lyme Disease Awareness Month	E03954
+Amyloidosis Awareness Day	E00230
+Peace Officer Memorial Day	E04572
+Tuberous Sclerosis Complex Awareness Day	E00379
+World Preeclampsia Awareness Day	E00567
+Crohn's and Colitis Awareness Day	E00512
+Ohio National Missing Children's Day	E00321
+World Ocean Day	E04459
+King Kamehameha I Day (Kamehameha Day)	E04538
+Bunker Hill battle anniversary	E04506
+Sickle Cell Awareness Day	E00575
+Sickle Cell Day in South Carolina	E00575
+Michigan Social Media Day	E03466
+Korean War Armistice Day	E04560
+Korean War Veterans' Day	E04560
+Barack Obama Day	E00694
+Ohio Purple Heart Day	E04577
+Oregon Purple Heart Recognition Day	E04577
+Purple heart recipient recognition day	E04577
+Purple Heart Recognition Day	E04577
+Navajo Code Talker Day	E00393
+Ohio Overdose Awareness Day	E00183
+Golden-September Childhood Cancer Awareness Month	E03971
+New Hampshire Recovery Month	E03999
+Ohio Preparedness Month	E03998
+Sickle Cell Anemia Awareness Month	E04001
+Suicide Prevention and Awareness Month	E04023
+Fetal Alcohol Spectrum Disorder Awareness Day	E00171
+Ohio Suicide Prevention Day	E00582
+Constitution Commemoration Day	E03858
+Constitutional Commemorative Day	E03858
+Federal Constitution Day	E03858
+U.S. Constitution Day	E03858
+New York State POW/MIA Recognition Day	E00328
+Oregon POW/MIA Recognition Day	E00328
+Founding of the United States Air Force observance	E04489
+United States Air Force anniversary	E04489
+Ohio Public Lands Day	E02764
+Gold Star Mother's and Family's Day	E00105
+Gold Star Mothers and Families Day	E00105
+National Good Neighbor Day	E02570
+Italian-American Heritage Month	E03948
+Italian-American Month	E03948
+Ohio Breast Cancer Awareness Month	E03922
+Leif Ericson Day	E04542
+General Pulaski's Memorial Day	E04527
+Alzheimer's Awareness Month	E03963
+Diabetes Awareness Month	E03974
+Native American Month	E04007
+Ohio Adoption Awareness Month	E03961
+Diabetes Awareness Day	E04435
+Ohio Survivors of Suicide Loss Day	E00195
+Texas Adoption Day	E00226
+New Hampshire Pearl Harbor Remembrance Day	E03895
+Pearl Harbor Day	E03895
+Closing of state offices, Christmas Eve	E03856
+Indigenous Peoples Day	E04387
+Social Security Day	E04583
+Disability Awareness Day	E00270
+Emancipation Day in Texas	federal
