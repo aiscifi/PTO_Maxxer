@@ -142,6 +142,9 @@ def main():
     keep = []
     for r in rows:
         d = norm_date(r["date_rule"])
+        if not d and norm_name(r["name"]) == "christmas":
+            r["date_rule"], d = "December 25", "december 25"
+            r["note"] = ("date supplied; " + r["note"]).strip("; ")
         if re.search(r"unnamed", r["name"], re.I):
             if d in SUPPLY:
                 r["name"], r["note"] = SUPPLY[d], ("name supplied; " + r["note"]).strip("; ")
