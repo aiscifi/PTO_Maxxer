@@ -1,0 +1,15 @@
+state	name	date_rule	kind	source	url	cite	note
+WI	New Year's Day	January 1	dayoff	Wisconsin Statutes	https://docs.legis.wisconsin.gov/scroll/down/165/2023/statutes/statutes/995	Wis. Stat. § 995.20	copy:2023
+WI	Martin Luther King, Jr. Day	third Monday in January	dayoff	Wisconsin Statutes	https://docs.legis.wisconsin.gov/scroll/down/165/2023/statutes/statutes/995	Wis. Stat. § 995.20	copy:2023; name not shown in fetched output, label is date only
+WI	Presidents' Day	third Monday in February	dayoff	Wisconsin Statutes	https://docs.legis.wisconsin.gov/scroll/down/165/2023/statutes/statutes/995	Wis. Stat. § 995.20	copy:2023; name not shown in fetched output, label is date only
+WI	Memorial Day	last Monday in May	dayoff	Wisconsin Statutes	https://docs.legis.wisconsin.gov/scroll/down/165/2023/statutes/statutes/995	Wis. Stat. § 995.20	copy:2023
+WI	Juneteenth Day	June 19	dayoff	Wisconsin Statutes	https://docs.legis.wisconsin.gov/scroll/down/165/2023/statutes/statutes/995	Wis. Stat. § 995.20	copy:2023; day of observation
+WI	Independence Day	July 4	dayoff	Wisconsin Statutes	https://docs.legis.wisconsin.gov/scroll/down/165/2023/statutes/statutes/995	Wis. Stat. § 995.20	copy:2023
+WI	Labor Day	first Monday in September	dayoff	Wisconsin Statutes	https://docs.legis.wisconsin.gov/scroll/down/165/2023/statutes/statutes/995	Wis. Stat. § 995.20	copy:2023
+WI	Second Monday in October holiday	second Monday in October	dayoff	Wisconsin Statutes	https://docs.legis.wisconsin.gov/scroll/down/165/2023/statutes/statutes/995	Wis. Stat. § 995.20	copy:2023; name not shown in fetched output
+WI	Veterans Day	November 11	dayoff	Wisconsin Statutes	https://docs.legis.wisconsin.gov/scroll/down/165/2023/statutes/statutes/995	Wis. Stat. § 995.20	copy:2023
+WI	Thanksgiving Day	fourth Thursday in November	dayoff	Wisconsin Statutes	https://docs.legis.wisconsin.gov/scroll/down/165/2023/statutes/statutes/995	Wis. Stat. § 995.20	copy:2023; celebration day per statute
+WI	Christmas Day	December 25	dayoff	Wisconsin Statutes	https://docs.legis.wisconsin.gov/scroll/down/165/2023/statutes/statutes/995	Wis. Stat. § 995.20	copy:2023
+WI	Good Friday observance period	Good Friday, 11 a.m. to 3 p.m.	commemorative	Wisconsin Statutes	https://docs.legis.wisconsin.gov/scroll/down/165/2023/statutes/statutes/995	Wis. Stat. § 995.20	copy:2023; observed for worship, not a day off
+WI	Christmas Eve Day	December 24	dayoff	Wisconsin DPM state holidays	https://dpm.wi.gov/Pages/How_Do_I/seeStateHolidays.aspx		state employee holiday per DPM page; no statute cite given
+WI	New Year's Eve Day	December 31	dayoff	Wisconsin DPM state holidays	https://dpm.wi.gov/Pages/How_Do_I/seeStateHolidays.aspx		state employee holiday per DPM page; no statute cite given

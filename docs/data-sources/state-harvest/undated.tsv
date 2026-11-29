@@ -1,0 +1,263 @@
+# PTO-157: harvested names no source dated. Not in synthesized.tsv.
+state	name	date_rule	kind	source	url	cite	note
+AL	Mardi Gras (Baldwin and Mobile Counties only)		dayoff	Code of Alabama (Justia)	https://law.justia.com/codes/alabama/title-1/chapter-3/section-1-3-8	Ala. Code s. 1-3-8(e)(1)	county-level holiday; no date in source
+AL	Thanksgiving Day		dayoff	Code of Alabama (Justia)	https://law.justia.com/codes/alabama/title-1/chapter-3/section-1-3-8	Ala. Code s. 1-3-8(a)(12)	date set as designated by the Governor; no fixed date in source
+AR	An employee's birthday		dayoff	Arkansas Code of 1987 (Justia)	https://law.justia.com/codes/arkansas/title-1/chapter-5/section-1-5-101	Ark. Code s. 1-5-101(a)(11)	one holiday per employee, observed on the employee's birthday; no fixed date
+CO	Arbor Day		commemorative	Colorado Revised Statutes (public.law)	https://colorado.public.law/statutes/crs_24-11-101	C.R.S. 24-11-104	date not fetched
+CO	Days of fasting, prayer, or thanksgiving		commemorative	Colorado Revised Statutes (public.law)	https://colorado.public.law/statutes/crs_24-11-101	C.R.S. 24-11-101(1)	appointed by the Governor or the U.S. President; no fixed date
+CO	Jury Appreciation Day		commemorative	Colorado Revised Statutes (public.law)	https://colorado.public.law/statutes/crs_24-11-101	C.R.S. 24-11-116	date not fetched
+CO	Lunar New Year Day		commemorative	Colorado Revised Statutes (public.law)	https://colorado.public.law/statutes/crs_24-11-101	C.R.S. 24-11-115	date not fetched
+CO	Public Lands Day		commemorative	Colorado Revised Statutes (public.law)	https://colorado.public.law/statutes/crs_24-11-101	C.R.S. 24-11-113	date not fetched
+CO	Welcome Home Vietnam Veterans Day		commemorative	Colorado Revised Statutes (public.law)	https://colorado.public.law/statutes/crs_24-11-101	C.R.S. 24-11-114	date not fetched
+DC	University of the District of Columbia holidays		dayoff	DC Code s. 1-612.02 (code.dccouncil.gov)	https://code.dccouncil.us/us/dc/council/code/sections/1-612.02	D.C. Code s. 1-612.02(f)	up to 3 days set by the university board; no fixed date in source
+DE	Floating holidays (2)		dayoff	Delaware Code Title 1 Ch. 5 (delcode.delaware.gov)	https://delcode.delaware.gov/title1/c005/	Del. Code tit. 1, s. 501(e)	dates set by OMB Director policies; no fixed date in source
+FL	Gasparilla Day		dayoff	Florida Statutes (flsenate.gov 2024 ch. 683)	https://www.flsenate.gov/Laws/Statutes/2024/Chapter683/All	Fla. Stat. s. 683.08	copy:2024; legal holiday in Hillsborough County; no date stated
+FL	General Election Day		dayoff	Florida Statutes (public.law, s. 683.01)	https://florida.public.law/statutes/fla._stat._683.01	Fla. Stat. s. 683.01(s)	copy:undated; no date rule in source
+FL	Good Friday		dayoff	Florida Statutes (public.law, s. 683.01)	https://florida.public.law/statutes/fla._stat._683.01	Fla. Stat. s. 683.01(i)	copy:undated; no date rule in source
+FL	Parade Day		dayoff	Florida Statutes (flsenate.gov 2024 ch. 683)	https://www.flsenate.gov/Laws/Statutes/2024/Chapter683/All	Fla. Stat. s. 683.12	copy:2024; legal holiday in Hillsborough County; no date stated
+FL	Rosh Hashanah, Yom Kippur, and Good Friday		dayoff	Florida Statutes (flsenate.gov 2024 ch. 683)	https://www.flsenate.gov/Laws/Statutes/2024/Chapter683/All	Fla. Stat. s. 683.19	copy:2024; designation as legal holiday by chief circuit judges; no date stated
+FL	Shrove Tuesday ("Mardi Gras")		dayoff	Florida Statutes (public.law, s. 683.01)	https://florida.public.law/statutes/fla._stat._683.01	Fla. Stat. s. 683.01(v)	copy:undated; only where carnival associations are organized; no date rule in source
+GA	American History Month		commemorative	Justia O.C.G.A. Title 1 Ch. 4 (2021 chapter list)	https://law.justia.com/codes/georgia/2021/title-1/chapter-4/	O.C.G.A. 1-4-3	copy:2021 chapter list; section title only, date not read
+GA	Bill Elliott Day		commemorative	Justia O.C.G.A. Title 1 Ch. 4 (2021 chapter list)	https://law.justia.com/codes/georgia/2021/title-1/chapter-4/	O.C.G.A. 1-4-15	copy:2021 chapter list; section title only, date not read
+GA	Bird Day		commemorative	Justia O.C.G.A. Title 1 Ch. 4 (2021 chapter list)	https://law.justia.com/codes/georgia/2021/title-1/chapter-4/	O.C.G.A. 1-4-5	copy:2021 chapter list; section title only, date not read
+GA	Childhood Cancer Awareness Day		commemorative	Justia O.C.G.A. Title 1 Ch. 4 (2021 chapter list)	https://law.justia.com/codes/georgia/2021/title-1/chapter-4/	O.C.G.A. 1-4-23	copy:2021 chapter list; section title only, date not read; absent from the legalfix listing, so the current code may differ
+GA	Children's Day		commemorative	Justia O.C.G.A. Title 1 Ch. 4 (2021 chapter list)	https://law.justia.com/codes/georgia/2021/title-1/chapter-4/	O.C.G.A. 1-4-8	copy:2021 chapter list; section title only, date not read
+GA	Clean Water Week		commemorative	Justia O.C.G.A. Title 1 Ch. 4 (2021 chapter list)	https://law.justia.com/codes/georgia/2021/title-1/chapter-4/	O.C.G.A. 1-4-11	copy:2021 chapter list; section title only, date not read
+GA	Confederate History and Heritage Month		commemorative	Justia O.C.G.A. Title 1 Ch. 4 (2021 chapter list)	https://law.justia.com/codes/georgia/2021/title-1/chapter-4/	O.C.G.A. 1-4-20	copy:2021 chapter list; section title only, date not read
+GA	Firefighter Appreciation Day		commemorative	Justia O.C.G.A. Title 1 Ch. 4 (2021 chapter list)	https://law.justia.com/codes/georgia/2021/title-1/chapter-4/	O.C.G.A. 1-4-12	copy:2021 chapter list; section title only, date not read
+GA	Former Prisoners of War Recognition Day		commemorative	Justia O.C.G.A. Title 1 Ch. 4 (2021 chapter list)	https://law.justia.com/codes/georgia/2021/title-1/chapter-4/	O.C.G.A. 1-4-9	copy:2021 chapter list; section title only, date not read
+GA	Girls and Women in Sports Day		commemorative	Justia O.C.G.A. Title 1 Ch. 4 (2021 chapter list)	https://law.justia.com/codes/georgia/2021/title-1/chapter-4/	O.C.G.A. 1-4-10	copy:2021 chapter list; section title only, date not read
+GA	Home Education Week		commemorative	Justia O.C.G.A. Title 1 Ch. 4 (2021 chapter list)	https://law.justia.com/codes/georgia/2021/title-1/chapter-4/	O.C.G.A. 1-4-14	copy:2021 chapter list; section title only, date not read
+GA	Law Enforcement Officer Appreciation Day		commemorative	Justia O.C.G.A. Title 1 Ch. 4 (2021 chapter list)	https://law.justia.com/codes/georgia/2021/title-1/chapter-4/	O.C.G.A. 1-4-6	copy:2021 chapter list; section title only, date not read
+GA	National Swearing-in Commitment Day		commemorative	Justia O.C.G.A. Title 1 Ch. 4 (2021 chapter list)	https://law.justia.com/codes/georgia/2021/title-1/chapter-4/	O.C.G.A. 1-4-24	copy:2021 chapter list; section title only, date not read; absent from the legalfix listing, so the current code may differ
+GA	Peace Officer Memorial Day		commemorative	Justia O.C.G.A. Title 1 Ch. 4 (2021 chapter list)	https://law.justia.com/codes/georgia/2021/title-1/chapter-4/	O.C.G.A. 1-4-7	copy:2021 chapter list; section title only, date not read
+GA	Police Week		commemorative	Justia O.C.G.A. Title 1 Ch. 4 (2021 chapter list)	https://law.justia.com/codes/georgia/2021/title-1/chapter-4/	O.C.G.A. 1-4-7	copy:2021 chapter list; section title only, date not read
+GA	Prison Chaplains Appreciation Day		commemorative	Justia O.C.G.A. Title 1 Ch. 4 (2021 chapter list)	https://law.justia.com/codes/georgia/2021/title-1/chapter-4/	O.C.G.A. 1-4-16	copy:2021 chapter list; section title only, date not read
+GA	Ronald Reagan Day		commemorative	Justia O.C.G.A. Title 1 Ch. 4 (2021 chapter list)	https://law.justia.com/codes/georgia/2021/title-1/chapter-4/	O.C.G.A. 1-4-15.1	copy:2021 chapter list; section title only, date not read
+GA	School Bus Drivers Appreciation Day		commemorative	Justia O.C.G.A. Title 1 Ch. 4 (2021 chapter list)	https://law.justia.com/codes/georgia/2021/title-1/chapter-4/	O.C.G.A. 1-4-18	copy:2021 chapter list; section title only, date not read
+GA	School Bus Safety Week		commemorative	Justia O.C.G.A. Title 1 Ch. 4 (2021 chapter list)	https://law.justia.com/codes/georgia/2021/title-1/chapter-4/	O.C.G.A. 1-4-19	copy:2021 chapter list; section title only, date not read
+GA	Water Professionals Appreciation Day		commemorative	Justia O.C.G.A. Title 1 Ch. 4 (2021 chapter list)	https://law.justia.com/codes/georgia/2021/title-1/chapter-4/	O.C.G.A. 1-4-22	copy:2021 chapter list; section title only, date not read
+GA	Wildflower Week		commemorative	Justia O.C.G.A. Title 1 Ch. 4 (2021 chapter list)	https://law.justia.com/codes/georgia/2021/title-1/chapter-4/	O.C.G.A. 1-4-4	copy:2021 chapter list; section title only, date not read
+HI	Disability Awareness Month: Employment, Enrichment, and Inclusion	not retrieved	commemorative	HRS ch. 8 (chapter index)	https://data.capitol.hawaii.gov/hrscurrent/Vol01_Ch0001-0042F/HRS0008/HRS_0008-.htm	HRS 8-39	Name from index only; date rule not retrieved
+HI	Farm to School Month in Hawaii	not retrieved	commemorative	HRS ch. 8 (chapter index)	https://data.capitol.hawaii.gov/hrscurrent/Vol01_Ch0001-0042F/HRS0008/HRS_0008-.htm	HRS 8-29	Name from index only; date rule not retrieved
+HI	Fetal Alcohol Spectrum Disorder Awareness Month	not retrieved	commemorative	HRS ch. 8 (chapter index)	https://data.capitol.hawaii.gov/hrscurrent/Vol01_Ch0001-0042F/HRS0008/HRS_0008-.htm	HRS 8-38	Name from index only; date rule not retrieved
+HI	Hawaiian History Month	not retrieved	commemorative	HRS ch. 8 (chapter index)	https://data.capitol.hawaii.gov/hrscurrent/Vol01_Ch0001-0042F/HRS0008/HRS_0008-.htm	HRS 8-41	Name from index only; date rule not retrieved
+HI	Indigenous Peoples' Day	not retrieved	commemorative	HRS ch. 8 (chapter index)	https://data.capitol.hawaii.gov/hrscurrent/Vol01_Ch0001-0042F/HRS0008/HRS_0008-.htm	HRS 8-37	Name from index only; date rule not retrieved
+HI	International Yoga Day	not retrieved	commemorative	HRS ch. 8 (chapter index)	https://data.capitol.hawaii.gov/hrscurrent/Vol01_Ch0001-0042F/HRS0008/HRS_0008-.htm	HRS 8-31	Name from index only; date rule not retrieved
+HI	Kalaupapa Month	not retrieved	commemorative	HRS ch. 8 (chapter index)	https://data.capitol.hawaii.gov/hrscurrent/Vol01_Ch0001-0042F/HRS0008/HRS_0008-.htm	HRS 8-33	Name from index only; date rule not retrieved
+HI	Kimchi Day	not retrieved	commemorative	HRS ch. 8 (chapter index)	https://data.capitol.hawaii.gov/hrscurrent/Vol01_Ch0001-0042F/HRS0008/HRS_0008-.htm	HRS 8-40	Name from index only; date rule not retrieved
+HI	La Hoihoi Ea	not retrieved	commemorative	HRS ch. 8 (chapter index)	https://data.capitol.hawaii.gov/hrscurrent/Vol01_Ch0001-0042F/HRS0008/HRS_0008-.htm	HRS 8-34	Name from index only; date rule not retrieved
+HI	La Kuokoa; Hawaiian Independence Day	not retrieved	commemorative	HRS ch. 8 (chapter index)	https://data.capitol.hawaii.gov/hrscurrent/Vol01_Ch0001-0042F/HRS0008/HRS_0008-.htm	HRS 8-36	Name from index only; date rule not retrieved
+HI	Laulau Day	not retrieved	commemorative	HRS ch. 8 (chapter index)	https://data.capitol.hawaii.gov/hrscurrent/Vol01_Ch0001-0042F/HRS0008/HRS_0008-.htm	HRS 8-42	Name from index only; date rule not retrieved
+HI	Suicide Prevention and Awareness Month	not retrieved	commemorative	HRS ch. 8 (chapter index)	https://data.capitol.hawaii.gov/hrscurrent/Vol01_Ch0001-0042F/HRS0008/HRS_0008-.htm	HRS 8-30	Name from index only; date rule not retrieved
+HI	Volunteer Month	not retrieved	commemorative	HRS ch. 8 (chapter index)	https://data.capitol.hawaii.gov/hrscurrent/Vol01_Ch0001-0042F/HRS0008/HRS_0008-.htm	HRS 8-35	Name from index only; date rule not retrieved
+HI	Water Safety Day	not retrieved	commemorative	HRS ch. 8 (chapter index)	https://data.capitol.hawaii.gov/hrscurrent/Vol01_Ch0001-0042F/HRS0008/HRS_0008-.htm	HRS 8-12.5	Name from index only; date rule not retrieved
+KS	Arbor Day		commemorative	Kansas Statutes	https://ksrevisor.gov/statutes/ksa_ch35.html	K.S.A. 35-204	Also flag display and observance; date not retrieved
+KS	Dwight D. Eisenhower Day		commemorative	Kansas Statutes	https://ksrevisor.gov/statutes/ksa_ch35.html	K.S.A. 35-207	Date not retrieved; section text not fetched
+KS	Family day		commemorative	Kansas Statutes	https://ksrevisor.gov/statutes/ksa_ch35.html	K.S.A. 35-201	Date not retrieved; section text not fetched
+KS	General Pulaski's Memorial Day		commemorative	Kansas Statutes	https://ksrevisor.gov/statutes/ksa_ch35.html	K.S.A. 35-203	Date not retrieved; section text not fetched
+KS	Mother's Day flag display		commemorative	Kansas Statutes	https://ksrevisor.gov/statutes/ksa_ch35.html	K.S.A. 35-202	Flag display on Mother's Day per section title; date not retrieved
+KS	Native American Day		commemorative	Kansas Statutes	https://ksrevisor.gov/statutes/ksa_ch35.html	K.S.A. 35-205	Also Native American Legislative Day at the Capitol; date not retrieved
+KS	Pearl Harbor Remembrance Day		commemorative	Kansas Statutes	https://ksrevisor.gov/statutes/ksa_ch35.html	K.S.A. 35-206	Date not retrieved; section text not fetched
+KS	Purple heart day		commemorative	Kansas Statutes	https://ksrevisor.gov/statutes/ksa_ch35.html	K.S.A. 35-209	Also designation as a purple heart state; date not retrieved
+KY	A Day of Prayer for Kentucky's Students		commemorative	Kentucky Revised Statutes	https://law.justia.com/codes/kentucky/2024/chapter-2/	KRS 2.148	Title only; section text not fetched
+KY	ALS Awareness Day		commemorative	Kentucky Revised Statutes	https://law.justia.com/codes/kentucky/2024/chapter-2/	KRS 2.234	Title only; section text not fetched
+KY	Anti-Bullying Month		commemorative	Kentucky Revised Statutes	https://law.justia.com/codes/kentucky/2024/chapter-2/	KRS 2.227	Title only; section text not fetched
+KY	Arthrogryposis Multiplex Congenita Awareness Day		commemorative	Kentucky Revised Statutes	https://law.justia.com/codes/kentucky/2024/chapter-2/	KRS 2.236	Title only; section text not fetched
+KY	Barrier Awareness Day -- Disability Day		commemorative	Kentucky Revised Statutes	https://law.justia.com/codes/kentucky/2024/chapter-2/	KRS 2.135	Title only; section text not fetched
+KY	Coal Miners Appreciation Week -- Coal Truck Driver Appreciation Day		commemorative	Kentucky Revised Statutes	https://law.justia.com/codes/kentucky/2024/chapter-2/	KRS 2.237	Title only; section text not fetched
+KY	Commonwealth Cleanup week -- Environmental Education Month		commemorative	Kentucky Revised Statutes	https://law.justia.com/codes/kentucky/2024/chapter-2/	KRS 2.255	Title only; section text not fetched
+KY	Declaration of day of mourning		commemorative	Kentucky Revised Statutes	https://law.justia.com/codes/kentucky/2024/chapter-2/	KRS 2.200	Title only; section text not fetched
+KY	Diffuse Intrinsic Pontine Glioma Awareness Day		commemorative	Kentucky Revised Statutes	https://law.justia.com/codes/kentucky/2024/chapter-2/	KRS 2.233	Title only; section text not fetched
+KY	Farmer Suicide Prevention Day		commemorative	Kentucky Revised Statutes	https://law.justia.com/codes/kentucky/2024/chapter-2/	KRS 2.149	Title only; section text not fetched
+KY	Flag Day		commemorative	Kentucky Revised Statutes	https://law.justia.com/codes/kentucky/2024/chapter-2/	KRS 2.120	Title only; section text not fetched
+KY	Garden week		commemorative	Kentucky Revised Statutes	https://law.justia.com/codes/kentucky/2024/chapter-2/	KRS 2.250	Title only; section text not fetched
+KY	General Pulaski's Day		commemorative	Kentucky Revised Statutes	https://law.justia.com/codes/kentucky/2024/chapter-2/	KRS 2.140	Title only; section text not fetched
+KY	Grandmother's Day		commemorative	Kentucky Revised Statutes	https://law.justia.com/codes/kentucky/2024/chapter-2/	KRS 2.132	Title only; section text not fetched
+KY	Juneteenth National Freedom Day		commemorative	Kentucky Revised Statutes	https://law.justia.com/codes/kentucky/2024/chapter-2/	KRS 2.147	Title only; not in KRS 2.110 list; date not retrieved
+KY	Kentucky Harvest Day		commemorative	Kentucky Revised Statutes	https://law.justia.com/codes/kentucky/2024/chapter-2/	KRS 2.145	Title only; section text not fetched
+KY	Kentucky National Guard Day		commemorative	Kentucky Revised Statutes	https://law.justia.com/codes/kentucky/2024/chapter-2/	KRS 2.155	Title only; section text not fetched
+KY	Kentucky Retired Veterans Day		commemorative	Kentucky Revised Statutes	https://law.justia.com/codes/kentucky/2024/chapter-2/	KRS 2.157	Title only; section text not fetched
+KY	Korean War Armistice Day		commemorative	Kentucky Revised Statutes	https://law.justia.com/codes/kentucky/2024/chapter-2/	KRS 2.158	Title only; section text not fetched
+KY	Mesothelioma Awareness Day		commemorative	Kentucky Revised Statutes	https://law.justia.com/codes/kentucky/2024/chapter-2/	KRS 2.235	Title only; section text not fetched
+KY	Mother's Day		commemorative	Kentucky Revised Statutes	https://law.justia.com/codes/kentucky/2024/chapter-2/	KRS 2.130	Title only; section text not fetched
+KY	Native American Indian Month		commemorative	Kentucky Revised Statutes	https://law.justia.com/codes/kentucky/2024/chapter-2/	KRS 2.230	Title only; section text not fetched
+KY	Organ Donor Awareness Week		commemorative	Kentucky Revised Statutes	https://law.justia.com/codes/kentucky/2024/chapter-2/	KRS 2.240	Title only; section text not fetched
+KY	Presidential election day		commemorative	Kentucky Revised Statutes	https://law.justia.com/codes/kentucky/2024/chapter-2/	KRS 2.190	Title only; section text not fetched; kind unverified
+KY	Retired Teachers' Week		commemorative	Kentucky Revised Statutes	https://law.justia.com/codes/kentucky/2024/chapter-2/	KRS 2.245	Title only; section text not fetched
+KY	Tuskegee Airmen Commemoration Day		commemorative	Kentucky Revised Statutes	https://law.justia.com/codes/kentucky/2024/chapter-2/	KRS 2.153	Title only; section text not fetched
+KY	Unclaimed Property Week		commemorative	Kentucky Revised Statutes	https://law.justia.com/codes/kentucky/2024/chapter-2/	KRS 2.257	Title only; section text not fetched
+KY	Welcome Home Vietnam Veterans Day		commemorative	Kentucky Revised Statutes	https://law.justia.com/codes/kentucky/2024/chapter-2/	KRS 2.159	Title only; section text not fetched
+MD	Election Day		dayoff	MSA Maryland Manual	https://msa.maryland.gov/msa/mdmanual/01glance/html/holidayl.html		date varies; page gives 2026 Nov 3 only
+MD	Good Friday		dayoff	MSA Maryland Manual	https://msa.maryland.gov/msa/mdmanual/01glance/html/holidayl.html		date varies by year; page gives dates only
+ME	Christmas Day		dayoff	Maine Revised Statutes	https://www.legislature.maine.gov/legis/statutes/4/title4sec1051-1.html	4 M.R.S. s.1051	Source gives no date
+ME	Thanksgiving		dayoff	Maine Revised Statutes	https://www.legislature.maine.gov/legis/statutes/4/title4sec1051-1.html	4 M.R.S. s.1051	Source gives no date rule beyond annual day designated for Thanksgiving
+MS	Mardi Gras Day or other local day		dayoff	Mississippi Secretary of State	https://www.sos.ms.gov/node/148	Miss. Code Ann. 3-3-7(2)	optional local legal holiday chosen by municipal or county order in lieu of one listed holiday
+MS	Thanksgiving Day		dayoff	Mississippi Secretary of State	https://www.sos.ms.gov/node/148	Miss. Code Ann. 3-3-7(1)	set by Governor's proclamation to match the President's date
+NC	Good Friday		dayoff	NC General Assembly G.S. 103-4	https://ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_103/GS_103-4.html	G.S. 103-4(a)(8)	date not stated in source
+NC	Yom Kippur		dayoff	NC General Assembly G.S. 103-4	https://ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_103/GS_103-4.html	G.S. 103-4(a)(11a)	date not stated in source
+ND	Arbor Day		commemorative	ND Legislature Century Code ch. 1-03	https://ndlegis.gov/cencode/t01c03.html	N.D.C.C. 1-03-07	date not stated on page
+ND	Bird Day		commemorative	ND Legislature Century Code ch. 1-03	https://ndlegis.gov/cencode/t01c03.html	N.D.C.C. 1-03-08	date not stated on page
+ND	Closing of state offices, Christmas Eve		dayoff	ND Legislature Century Code ch. 1-03	https://ndlegis.gov/cencode/t01c03.html	N.D.C.C. 1-03-01.1	date not stated on page
+ND	Fetal Alcohol Spectrum Disorder Awareness Day		commemorative	ND Legislature Century Code ch. 1-03	https://ndlegis.gov/cencode/t01c03.html	N.D.C.C. 1-03-20	date not stated on page
+ND	Firefighters memorial weekend		commemorative	ND Legislature Century Code ch. 1-03	https://ndlegis.gov/cencode/t01c03.html	N.D.C.C. 1-03-16	date not stated on page
+ND	Four Chaplains Sunday		commemorative	ND Legislature Century Code ch. 1-03	https://ndlegis.gov/cencode/t01c03.html	N.D.C.C. 1-03-12	date not stated on page
+ND	Gold Star Mothers' Day		commemorative	ND Legislature Century Code ch. 1-03	https://ndlegis.gov/cencode/t01c03.html	N.D.C.C. 1-03-11	date not stated on page
+ND	Indigenous Peoples Day		commemorative	ND Legislature Century Code ch. 1-03	https://ndlegis.gov/cencode/t01c03.html	N.D.C.C. 1-03-13	date not stated on page
+ND	Juneteenth		commemorative	ND Legislature Century Code ch. 1-03	https://ndlegis.gov/cencode/t01c03.html	N.D.C.C. 1-03-18	date not stated on page; holiday status not confirmed
+ND	Martin Luther King Day		commemorative	ND Legislature Century Code ch. 1-03	https://ndlegis.gov/cencode/t01c03.html	N.D.C.C. 1-03-09	date not stated on page; holiday status not confirmed
+ND	Military Appreciation Month		commemorative	ND Legislature Century Code ch. 1-03	https://ndlegis.gov/cencode/t01c03.html	N.D.C.C. 1-03-21	date not stated on page
+ND	Mothers' Day		commemorative	ND Legislature Century Code ch. 1-03	https://ndlegis.gov/cencode/t01c03.html	N.D.C.C. 1-03-06	date not stated on page
+ND	North Dakota Constitution Day		commemorative	ND Legislature Century Code ch. 1-03	https://ndlegis.gov/cencode/t01c03.html	N.D.C.C. 1-03-23	date not stated on page
+ND	Patriots' Day		commemorative	ND Legislature Century Code ch. 1-03	https://ndlegis.gov/cencode/t01c03.html	N.D.C.C. 1-03-17	date not stated on page
+ND	Prisoner of War and Missing in Action Day		commemorative	ND Legislature Century Code ch. 1-03	https://ndlegis.gov/cencode/t01c03.html	N.D.C.C. 1-03-22	date not stated on page
+ND	Right-To-Life Day		commemorative	ND Legislature Century Code ch. 1-03	https://ndlegis.gov/cencode/t01c03.html	N.D.C.C. 1-03-19	date not stated on page
+ND	Vietnam Veterans' Day		commemorative	ND Legislature Century Code ch. 1-03	https://ndlegis.gov/cencode/t01c03.html	N.D.C.C. 1-03-14	date not stated on page
+ND	Women Veterans' Month		commemorative	ND Legislature Century Code ch. 1-03	https://ndlegis.gov/cencode/t01c03.html	N.D.C.C. 1-03-15	date not stated on page
+ND	Workers' Memorial Day		commemorative	ND Legislature Century Code ch. 1-03	https://ndlegis.gov/cencode/t01c03.html	N.D.C.C. 1-03-10	date not stated on page
+NH	Christmas Day		dayoff	NH General Court RSA 288	https://gencourt.state.nh.us/rsa/html/XXV/288/288-mrg.htm	RSA 288:1	listed by name; no explicit date in fetched text
+NH	Election Day		dayoff	NH General Court RSA 288	https://gencourt.state.nh.us/rsa/html/XXV/288/288-mrg.htm	RSA 288:1	day the biennial election is held; no fixed date in source
+NH	Thanksgiving Day		dayoff	NH General Court RSA 288	https://gencourt.state.nh.us/rsa/html/XXV/288/288-mrg.htm	RSA 288:1	whenever appointed; no fixed date in source
+NJ	ALS Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-255	month not stated
+NJ	Adult Onset Disability Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-88	month not stated
+NJ	Adult Vaccine Preventable Disease Awareness and Improvement Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-272	month not stated
+NJ	Affordable Housing Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-291	month not stated
+NJ	Agent Orange Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-192	month not stated
+NJ	Alcohol Awareness for New Jersey Youth Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-178	month not stated
+NJ	American Red Cross Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-176	month not stated
+NJ	Amyloidosis Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-476	month not stated
+NJ	Aphasia Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-169	month not stated
+NJ	Arthritis Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-442	month not stated
+NJ	Asian Pacific American Heritage Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-196	month not stated
+NJ	Asthma Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-301	month not stated
+NJ	Black History Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-83	month not stated
+NJ	Bleeding Disorders Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-325	month not stated
+NJ	Blindness Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-117	month not stated
+NJ	Brain Aneurysm Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-344	month not stated
+NJ	Brain Injury Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-87	month not stated
+NJ	Brain Tumor Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-126	month not stated
+NJ	Breast Cancer Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-86	month not stated
+NJ	Career and Technical Education Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-392	month not stated
+NJ	Child Abuse Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-30	month not stated
+NJ	Child Appreciation Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-68	month not stated
+NJ	Childhood Obesity Prevention Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-153	month not stated
+NJ	Children's Dental Health Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-171	month not stated
+NJ	Children's Product Safety Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-208	month not stated
+NJ	Chronic Obstructive Pulmonary Disease Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-217	month not stated
+NJ	Civic Health Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-451	month not stated
+NJ	Civil War Veterans Recognition Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-379	month not stated
+NJ	Cleft and Craniofacial Awareness and Prevention Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-488	month not stated
+NJ	Colorectal Cancer Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-184	month not stated
+NJ	Congenital Adrenal Hyperplasia Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-226	month not stated
+NJ	Cystic Fibrosis Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	P.L.2015, J.R.4, s.1; J.R.15, s.1	month not stated; cite as given by source
+NJ	Disability Employment Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-340	month not stated
+NJ	Disability History and Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-221	month not stated
+NJ	Displaced Homemakers Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-198	month not stated
+NJ	Donate Life Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-186	month not stated
+NJ	Drunk Driving Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-120	month not stated
+NJ	Dyslexia Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-311	month not stated
+NJ	Eating Disorders Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-132	month not stated
+NJ	Educational Opportunity Fund (EOF) Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-410	month not stated
+NJ	Epilepsy Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-75	month not stated
+NJ	Esophageal Cancer Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-315	month not stated
+NJ	Fibromyalgia Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-113	month not stated
+NJ	Financial Literacy Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-390	month not stated
+NJ	First Responders Appreciation Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-425	month not stated
+NJ	Food Pantry Donation Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-350	month not stated
+NJ	General Aviation Appreciation Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-245	month not stated
+NJ	Gifted and Talented Students Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-91	month not stated
+NJ	Gold Star Mothers Appreciation Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-251	month not stated
+NJ	Good Friday		dayoff	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:1-1	tagged State Holiday; source gives "The day designated", no date
+NJ	Hepatitis C Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-44	month not stated
+NJ	Hindu Heritage Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-461	month not stated
+NJ	Human Trafficking Prevention Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-202	month not stated
+NJ	Hunger Action Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-249	month not stated
+NJ	Immunization Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-159	month not stated
+NJ	Italian-American Heritage Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-141	month not stated
+NJ	Jewish Heritage Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-109	month not stated
+NJ	Kindness Awareness Month in New Jersey	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-54	month not stated
+NJ	Leukemia, Lymphoma, and Myeloma Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-115	month not stated
+NJ	Linemen Appreciation Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-253	month not stated
+NJ	Lung Cancer Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-82	month not stated
+NJ	Lupus Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-180	month not stated
+NJ	Lyme Disease Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-111	month not stated
+NJ	Men's Health Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-190	month not stated
+NJ	Military Appreciation Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-234	month not stated
+NJ	Minority and Multicultural Health Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-73	month not stated
+NJ	Motorcycle Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-9	month not stated
+NJ	Multiple Sclerosis Education and Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-200	month not stated
+NJ	Multiple System Atrophy Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-404	month not stated
+NJ	Muslim Heritage Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-437	month not stated
+NJ	NUT Carcinoma Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-388	month not stated
+NJ	National Adoption Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-496	month not stated
+NJ	National Dwarfism Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-215	month not stated
+NJ	Native Plant Appreciation Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-281	month not stated
+NJ	New Jersey Arts, Culture, History, and Tourism Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-236	month not stated
+NJ	New Jersey Cares about Children with Cancer Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-60	month not stated
+NJ	New Jersey Eyeglass Recycling Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-101	month not stated
+NJ	New Jersey Native Plants Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-435	month not stated
+NJ	New Jersey Seafood Promotion Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-42	month not stated
+NJ	New Jersey Wine Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-128	month not stated
+NJ	Ovarian Cancer Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-135	month not stated
+NJ	Pain Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-157	month not stated
+NJ	Pancreatic Cancer Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	P.L.2016, JR6	month not stated; cite as given by source
+NJ	Parkinson's Disease Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-63	month not stated
+NJ	Prader-Willi Syndrome Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-289	month not stated
+NJ	Pregnancy and Infant Loss Remembrance Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-377	month not stated
+NJ	Prescription Drug Abuse Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-124	month not stated
+NJ	Professional Engineers Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-465	month not stated
+NJ	Professional Social Work Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-327	month not stated
+NJ	Prostate Cancer Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-36	month not stated
+NJ	Pulmonary Hypertension Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-107	month not stated
+NJ	Safe Haven Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-400	month not stated
+NJ	Sarcoidosis Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-258	month not stated
+NJ	School Psychologists Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-78	month not stated
+NJ	Sexual Assault Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-74	month not stated
+NJ	Sickle Cell Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-396	month not stated
+NJ	Sikh Awareness and Appreciation Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-329	month not stated
+NJ	Small Business Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-361	month not stated
+NJ	Smart Irrigation Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-336	month not stated
+NJ	Teen Dating Violence Awareness and Prevention Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-224	month not stated
+NJ	Triple Negative Breast Cancer Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-418	month not stated
+NJ	Turner Syndrome Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-219	month not stated
+NJ	Veterans' Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-105	month not stated
+NJ	Volunteer Blood Donor Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-103	month not stated
+NJ	Women Veterans Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-32	month not stated
+NJ	Women's History Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-174	month not stated
+NJ	Women's Wellness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-52	month not stated
+NJ	Youth Suicide Prevention Awareness Month	entire month	commemorative	NJ Dept of State commemorative dates	https://www.nj.gov/state/dos-commemorative-dates.shtml	N.J. Stat. s. 36:2-369	month not stated
+NY	Day of general thanksgiving, fasting and prayer, or other general religious observance		dayoff	NY Senate GCN Law 24	https://nysenate.gov/legislation/laws/GCN/24	N.Y. Gen. Constr. Law s. 24	date set by the U.S. President or the NY Governor; no fixed date in source
+NY	General election day		dayoff	NY Senate GCN Law 24	https://nysenate.gov/legislation/laws/GCN/24	N.Y. Gen. Constr. Law s. 24	date of each general election; no fixed date in source
+OH	6888th Central Postal Directory Battalion Day		commemorative	Ohio LSC list of statutory holidays and observances	https://www.lsc.ohio.gov/assets/organizations/legislative-service-commission/files/list-of-statutory-holidays-and-observances.pdf	R.C. 5.212	source gives no date
+OH	Any day appointed and recommended by the Governor or the President as a holiday		dayoff	Ohio LSC list of statutory holidays and observances	https://www.lsc.ohio.gov/assets/organizations/legislative-service-commission/files/list-of-statutory-holidays-and-observances.pdf	R.C. 1.14	state holiday (discretionary); no fixed date
+OH	Year of the Veteran		commemorative	Ohio LSC list of statutory holidays and observances	https://www.lsc.ohio.gov/assets/organizations/legislative-service-commission/files/list-of-statutory-holidays-and-observances.pdf	R.C. 5.2263	designated for 2008; no month or day in source
+OK	Citizenship Recognition Day		commemorative	Justia Oklahoma Statutes	https://law.justia.com/codes/oklahoma/title-25/section-25-82-2/	25 O.S. s.25-82.2	date fixed by the Governor
+OK	Governor-designated state holidays		dayoff	Justia Oklahoma Statutes	https://law.justia.com/codes/oklahoma/title-25/section-25-82-1/	25 O.S. s.25-82.1(B)	dates set each year by Executive Order
+OK	State election days		commemorative	Justia Oklahoma Statutes	https://law.justia.com/codes/oklahoma/title-25/section-25-82-2/	25 O.S. s.25-82.2	each day a state election is held
+OR	Governor-appointed holidays		dayoff	Oregon Legislature ORS Chapter 187	https://www.oregonlegislature.gov/bills_laws/ors/ors187.html	ORS 187.020(1)	days appointed by the Governor
+PA	Days of thanksgiving, fasting, prayer or religious observance		commemorative	FindLaw Pennsylvania Statutes Title 44	https://codes.findlaw.com/pa/title-44-ps-legal-holidays-and-observances/pa-st-sect-44-11/	44 P.S. s.11	any day appointed or recommended by Governor or President
+PA	Financial crisis bank holiday		dayoff	FindLaw Pennsylvania Statutes Title 44	https://codes.findlaw.com/pa/title-44-ps-legal-holidays-and-observances/pa-st-sect-44-11/	44 P.S. s.11	any day appointed by Governor or President
+PA	Good Friday		dayoff	FindLaw Pennsylvania Statutes Title 44	https://codes.findlaw.com/pa/title-44-ps-legal-holidays-and-observances/pa-st-sect-44-11/	44 P.S. s.11	date not given on page
+PA	Public calamity bank holiday		dayoff	FindLaw Pennsylvania Statutes Title 44	https://codes.findlaw.com/pa/title-44-ps-legal-holidays-and-observances/pa-st-sect-44-11/	44 P.S. s.11	any day appointed by Governor for affected banks
+RI	Days appointed as holidays by the governor, General Assembly, President, or Congress		dayoff	RI General Assembly Title 25 Ch. 25-1	https://webserver.rilegislature.gov/Statutes/TITLE25/25-1/25-1-1.HTM	R.I. Gen. Laws s.25-1-1	no fixed date
+RI	Days of solemn fast		commemorative	RI General Assembly Title 25 Ch. 25-1	https://webserver.rilegislature.gov/Statutes/TITLE25/25-1/25-1-1.HTM	R.I. Gen. Laws s.25-1-1	no fixed date
+RI	Days of thanksgiving		commemorative	RI General Assembly Title 25 Ch. 25-1	https://webserver.rilegislature.gov/Statutes/TITLE25/25-1/25-1-1.HTM	R.I. Gen. Laws s.25-1-1	no fixed date
+SC	Federal Reserve Bank holidays (banks and savings and loans)		dayoff	SC Legislature Code of Laws Title 53 Ch. 5	https://www.scstatehouse.gov/code/t53c005.php	S.C. Code s.53-5-55	holidays observed by the Federal Reserve Bank; no fixed date on page
+SD	Arbor Day		commemorative	SD Legislature Chapter 1-5	https://sdlegislature.gov/api/Statutes/1-5.html	S.D. Codified Laws s.1-5-10	date not stated on chapter page
+SD	Bill of Rights Day		commemorative	SD Legislature Chapter 1-5	https://sdlegislature.gov/api/Statutes/1-5.html	S.D. Codified Laws s.1-5-11	date not stated on chapter page
+SD	Day of the American Cowboy		commemorative	SD Legislature Chapter 1-5	https://sdlegislature.gov/api/Statutes/1-5.html	S.D. Codified Laws s.1-5-16	date not stated on chapter page
+SD	Joe Foss Day		commemorative	SD Legislature Chapter 1-5	https://sdlegislature.gov/api/Statutes/1-5.html	S.D. Codified Laws s.1-5-12	date not stated on chapter page
+SD	Medal of Honor Recognition Day		commemorative	SD Legislature Chapter 1-5	https://sdlegislature.gov/api/Statutes/1-5.html	S.D. Codified Laws s.1-5-18	date not stated on chapter page
+SD	POW/MIA Recognition Day		commemorative	SD Legislature Chapter 1-5	https://sdlegislature.gov/api/Statutes/1-5.html	S.D. Codified Laws s.1-5-13	date not stated on chapter page
+SD	Peter Norbeck Day		commemorative	SD Legislature Chapter 1-5	https://sdlegislature.gov/api/Statutes/1-5.html	S.D. Codified Laws s.1-5-17	date not stated on chapter page
+SD	Purple Heart Recognition Day		commemorative	SD Legislature Chapter 1-5	https://sdlegislature.gov/api/Statutes/1-5.html	S.D. Codified Laws s.1-5-14	date not stated on chapter page
+SD	Welcome Home Vietnam Veterans Day		commemorative	SD Legislature Chapter 1-5	https://sdlegislature.gov/api/Statutes/1-5.html	S.D. Codified Laws s.1-5-15	date not stated on chapter page
+SD	Wounded Knee Day		commemorative	SD Legislature Chapter 1-5	https://sdlegislature.gov/api/Statutes/1-5.html	S.D. Codified Laws s.1-5-9	date not stated on chapter page
+TN	Days of fasting or thanksgiving		dayoff	Justia Tennessee Code Title 15	https://law.justia.com/codes/tennessee/2021/title-15/chapter-1/section-15-1-101/	Tenn. Code s.15-1-101	days appointed by governor or president; copy:2021
+TN	Election days		dayoff	Justia Tennessee Code Title 15	https://law.justia.com/codes/tennessee/2021/title-15/chapter-1/section-15-1-101/	Tenn. Code s.15-1-101	days set apart by law for county, state or national elections; copy:2021
+TN	Good Friday		dayoff	Justia Tennessee Code Title 15	https://law.justia.com/codes/tennessee/2021/title-15/chapter-1/section-15-1-101/	Tenn. Code s.15-1-101	copy:2021; Friday before Easter, date not given on page
+UT	Day of fasting or thanksgiving		dayoff	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-301(1)(a)(vi)	set by proclamation of president or governor; no fixed date
+UT	Personal Preference Day		dayoff	Utah Code	https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf	63G-1-301(4)	employee-selected additional day; no fixed date
+WI	General Election Day		dayoff	Wikipedia	https://en.wikipedia-on-ipfs.org/wiki/Holidays_with_paid_time_off_in_the_United_States		state holiday, offices open; not dated on page
+WI	Partisan Primary Election Day		dayoff	Wikipedia	https://en.wikipedia-on-ipfs.org/wiki/Holidays_with_paid_time_off_in_the_United_States		state holiday, offices open; not dated on page
+WI	President's Day		dayoff	Wikipedia	https://en.wikipedia-on-ipfs.org/wiki/Holidays_with_paid_time_off_in_the_United_States		state holiday, offices open; not dated on page

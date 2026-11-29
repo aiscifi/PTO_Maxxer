@@ -1,0 +1,15 @@
+state	name	date_rule	kind	source	url	cite	note
+DC	New Year's Day	January 1	dayoff	DC Code § 1-612.02 (code.dccouncil.gov, via FindLaw copy)	https://codes.findlaw.com/dc/division-i-government-of-district/dc-code-sect-1-612-02/	D.C. Code § 1-612.02(a)(1)
+DC	Dr. Martin Luther King, Jr.'s Birthday	third Monday in January	dayoff	DC Code § 1-612.02 (code.dccouncil.gov)	https://code.dccouncil.us/us/dc/council/code/sections/1-612.02	D.C. Code § 1-612.02(a)(2)
+DC	Washington's Birthday	third Monday in February	dayoff	DC Code § 1-612.02 (code.dccouncil.gov)	https://code.dccouncil.us/us/dc/council/code/sections/1-612.02	D.C. Code § 1-612.02(a)(3)
+DC	Memorial Day	last Monday in May	dayoff	DC Code § 1-612.02 (code.dccouncil.gov)	https://code.dccouncil.us/us/dc/council/code/sections/1-612.02	D.C. Code § 1-612.02(a)(4)
+DC	Juneteenth National Independence Day	June 19	dayoff	DC Code § 1-612.02 (code.dccouncil.gov)	https://code.dccouncil.us/us/dc/council/code/sections/1-612.02	D.C. Code § 1-612.02(a)(4A)
+DC	Independence Day	July 4	dayoff	DC Code § 1-612.02 (code.dccouncil.gov)	https://code.dccouncil.us/us/dc/council/code/sections/1-612.02	D.C. Code § 1-612.02(a)(5)
+DC	Labor Day	first Monday in September	dayoff	DC Code § 1-612.02 (code.dccouncil.gov)	https://code.dccouncil.us/us/dc/council/code/sections/1-612.02	D.C. Code § 1-612.02(a)(6)
+DC	Indigenous Peoples' Day	second Monday in October	dayoff	DC Code § 1-612.02 (code.dccouncil.gov)	https://code.dccouncil.us/us/dc/council/code/sections/1-612.02	D.C. Code § 1-612.02(a)(7)	statute title for Columbus Day in the code text; federal name not used
+DC	Veterans Day	November 11	dayoff	DC Code § 1-612.02 (code.dccouncil.gov)	https://code.dccouncil.us/us/dc/council/code/sections/1-612.02	D.C. Code § 1-612.02(a)(8)
+DC	Thanksgiving Day	fourth Thursday in November	dayoff	DC Code § 1-612.02 (code.dccouncil.gov)	https://code.dccouncil.us/us/dc/council/code/sections/1-612.02	D.C. Code § 1-612.02(a)(9)
+DC	Christmas Day	December 25	dayoff	DC Code § 1-612.02 (code.dccouncil.gov)	https://code.dccouncil.us/us/dc/council/code/sections/1-612.02	D.C. Code § 1-612.02(a)(10)
+DC	District of Columbia Emancipation Day	April 16	dayoff	DC Code § 1-612.02 (code.dccouncil.gov)	https://code.dccouncil.us/us/dc/council/code/sections/1-612.02	D.C. Code § 1-612.02(a)(11)	date rule in source: beginning 2007
+DC	Inauguration Day	January 20 every 4th year starting 1981	dayoff	DC Code § 1-612.02 (code.dccouncil.gov)	https://code.dccouncil.us/us/dc/council/code/sections/1-612.02	D.C. Code § 1-612.02(c)	if January 20 is a Sunday, the day selected for public observance
+DC	University of the District of Columbia holidays		dayoff	DC Code § 1-612.02 (code.dccouncil.gov)	https://code.dccouncil.us/us/dc/council/code/sections/1-612.02	D.C. Code § 1-612.02(f)	up to 3 days set by the university board; no fixed date in source

@@ -1,0 +1,16 @@
+state	name	date_rule	kind	source	url	cite	note
+ID	Every Sunday	every Sunday	dayoff	Idaho Legislature	https://legislature.idaho.gov/?p=111803	Idaho Code 73-108
+ID	New Year's Day	January 1	dayoff	Idaho Legislature	https://legislature.idaho.gov/?p=111803	Idaho Code 73-108	Saturday holiday moves to preceding Friday; non-Sunday holiday on Sunday moves to following Monday
+ID	Martin Luther King, Jr.-Idaho Human Rights Day	third Monday in January	dayoff	Idaho Legislature	https://legislature.idaho.gov/?p=111803	Idaho Code 73-108
+ID	Washington's Birthday	third Monday in February	dayoff	Idaho Legislature	https://legislature.idaho.gov/?p=111803	Idaho Code 73-108
+ID	Memorial Day	last Monday in May	dayoff	Idaho Legislature	https://legislature.idaho.gov/?p=111803	Idaho Code 73-108
+ID	Juneteenth	June 19	dayoff	Idaho SOS	https://sos.idaho.gov/state-holidays/		Listed on SOS page; not in the 73-108 text fetched
+ID	Independence Day	July 4	dayoff	Idaho Legislature	https://legislature.idaho.gov/?p=111803	Idaho Code 73-108
+ID	Labor Day	first Monday in September	dayoff	Idaho Legislature	https://legislature.idaho.gov/?p=111803	Idaho Code 73-108
+ID	Columbus Day	second Monday in October	dayoff	Idaho Legislature	https://legislature.idaho.gov/?p=111803	Idaho Code 73-108
+ID	Veterans Day	November 11	dayoff	Idaho Legislature	https://legislature.idaho.gov/?p=111803	Idaho Code 73-108
+ID	Thanksgiving Day	fourth Thursday in November	dayoff	Idaho Legislature	https://legislature.idaho.gov/?p=111803	Idaho Code 73-108
+ID	Christmas	December 25	dayoff	Idaho Legislature	https://legislature.idaho.gov/?p=111803	Idaho Code 73-108
+ID	Idaho day	March 4	statehood	Idaho Legislature	https://legislature.idaho.gov/statutesrules/idstat/Title73/T73CH1/SECT73-108C	Idaho Code 73-108C	If March 4 is Sunday, following Monday; if Saturday, preceding Friday
+ID	Children's Day/El Dia de los Ninos	April 30	commemorative	Idaho Legislature	https://legislature.idaho.gov/statutesrules/idstat/Title73/T73CH1/SECT73-108A	Idaho Code 73-108A
+ID	Constitutional commemorative day	September 17	commemorative	Idaho Legislature	https://legislature.idaho.gov/statutesrules/idstat/title73/t73ch1/sect73-108b/	Idaho Code 73-108B	Anniversary of U.S. Constitution signing

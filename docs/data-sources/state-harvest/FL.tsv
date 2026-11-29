@@ -1,0 +1,64 @@
+state	name	date_rule	kind	source	url	cite	note
+FL	Sunday (every week)	first day of each week	dayoff	Florida Statutes (public.law, § 683.01)	https://florida.public.law/statutes/fla._stat._683.01	Fla. Stat. § 683.01(a)	copy:undated; Monday after a Sunday holiday is a public holiday per § 683.01(2)
+FL	New Year's Day	January 1	dayoff	Florida Statutes (public.law, § 683.01)	https://florida.public.law/statutes/fla._stat._683.01	Fla. Stat. § 683.01(b)	copy:undated
+FL	Birthday of Martin Luther King, Jr.	January 15	dayoff	Florida Statutes (public.law, § 683.01)	https://florida.public.law/statutes/fla._stat._683.01	Fla. Stat. § 683.01(c)	copy:undated
+FL	Birthday of Robert E. Lee	January 19	dayoff	Florida Statutes (public.law, § 683.01)	https://florida.public.law/statutes/fla._stat._683.01	Fla. Stat. § 683.01(d)	copy:undated
+FL	Lincoln's Birthday	February 12	dayoff	Florida Statutes (public.law, § 683.01)	https://florida.public.law/statutes/fla._stat._683.01	Fla. Stat. § 683.01(e)	copy:undated
+FL	Susan B. Anthony's Birthday	February 15	dayoff	Florida Statutes (public.law, § 683.01)	https://florida.public.law/statutes/fla._stat._683.01	Fla. Stat. § 683.01(f)	copy:undated
+FL	Washington's Birthday	third Monday in February	dayoff	Florida Statutes (public.law, § 683.01)	https://florida.public.law/statutes/fla._stat._683.01	Fla. Stat. § 683.01(g)	copy:undated
+FL	Tuskegee Airmen Commemoration Day	fourth Thursday in March	dayoff	Florida Statutes (public.law, § 683.01)	https://florida.public.law/statutes/fla._stat._683.01	Fla. Stat. § 683.01(h)	copy:undated
+FL	Good Friday		dayoff	Florida Statutes (public.law, § 683.01)	https://florida.public.law/statutes/fla._stat._683.01	Fla. Stat. § 683.01(i)	copy:undated; no date rule in source
+FL	Pascua Florida Day	April 2	dayoff	Florida Statutes (public.law, § 683.01)	https://florida.public.law/statutes/fla._stat._683.01	Fla. Stat. § 683.01(j)	copy:undated
+FL	Confederate Memorial Day	April 26	dayoff	Florida Statutes (public.law, § 683.01)	https://florida.public.law/statutes/fla._stat._683.01	Fla. Stat. § 683.01(k)	copy:undated
+FL	Memorial Day	last Monday in May	dayoff	Florida Statutes (public.law, § 683.01)	https://florida.public.law/statutes/fla._stat._683.01	Fla. Stat. § 683.01(l)	copy:undated
+FL	Birthday of Jefferson Davis	June 3	dayoff	Florida Statutes (public.law, § 683.01)	https://florida.public.law/statutes/fla._stat._683.01	Fla. Stat. § 683.01(m)	copy:undated
+FL	Flag Day	June 14	dayoff	Florida Statutes (public.law, § 683.01)	https://florida.public.law/statutes/fla._stat._683.01	Fla. Stat. § 683.01(n)	copy:undated
+FL	Independence Day	July 4	dayoff	Florida Statutes (public.law, § 683.01)	https://florida.public.law/statutes/fla._stat._683.01	Fla. Stat. § 683.01(o)	copy:undated
+FL	Labor Day	first Monday in September	dayoff	Florida Statutes (public.law, § 683.01)	https://florida.public.law/statutes/fla._stat._683.01	Fla. Stat. § 683.01(p)	copy:undated
+FL	Columbus Day and Farmers' Day	second Monday in October	dayoff	Florida Statutes (public.law, § 683.01)	https://florida.public.law/statutes/fla._stat._683.01	Fla. Stat. § 683.01(q)	copy:undated
+FL	Veterans' Day	November 11	dayoff	Florida Statutes (public.law, § 683.01)	https://florida.public.law/statutes/fla._stat._683.01	Fla. Stat. § 683.01(r)	copy:undated
+FL	General Election Day		dayoff	Florida Statutes (public.law, § 683.01)	https://florida.public.law/statutes/fla._stat._683.01	Fla. Stat. § 683.01(s)	copy:undated; no date rule in source
+FL	Thanksgiving Day	fourth Thursday in November	dayoff	Florida Statutes (public.law, § 683.01)	https://florida.public.law/statutes/fla._stat._683.01	Fla. Stat. § 683.01(t)	copy:undated
+FL	Christmas Day	December 25	dayoff	Florida Statutes (public.law, § 683.01)	https://florida.public.law/statutes/fla._stat._683.01	Fla. Stat. § 683.01(u)	copy:undated
+FL	Shrove Tuesday ("Mardi Gras")		dayoff	Florida Statutes (public.law, § 683.01)	https://florida.public.law/statutes/fla._stat._683.01	Fla. Stat. § 683.01(v)	copy:undated; only where carnival associations are organized; no date rule in source
+FL	Arbor Day	third Friday in January	commemorative	Florida Statutes (flsenate.gov 2024 ch. 683)	https://www.flsenate.gov/Laws/Statutes/2024/Chapter683/All	Fla. Stat. § 683.04	copy:2024
+FL	Pan-American Day	April 14	commemorative	Florida Statutes (flsenate.gov 2024 ch. 683)	https://www.flsenate.gov/Laws/Statutes/2024/Chapter683/All	Fla. Stat. § 683.05	copy:2024
+FL	Pascua Florida Day	April 2	commemorative	Florida Statutes (flsenate.gov 2024 ch. 683)	https://www.flsenate.gov/Laws/Statutes/2024/Chapter683/All	Fla. Stat. § 683.06	copy:2024
+FL	Gasparilla Day		dayoff	Florida Statutes (flsenate.gov 2024 ch. 683)	https://www.flsenate.gov/Laws/Statutes/2024/Chapter683/All	Fla. Stat. § 683.08	copy:2024; legal holiday in Hillsborough County; no date stated
+FL	DeSoto Day	last Friday of DeSoto Week	dayoff	Florida Statutes (flsenate.gov 2024 ch. 683)	https://www.flsenate.gov/Laws/Statutes/2024/Chapter683/All	Fla. Stat. § 683.09	copy:2024; legal holiday in Manatee County
+FL	Grandparents' and Family Caregivers' Day	first Sunday after Labor Day	commemorative	Florida Statutes (flsenate.gov 2024 ch. 683)	https://www.flsenate.gov/Laws/Statutes/2024/Chapter683/All	Fla. Stat. § 683.10	copy:2024
+FL	Law Enforcement Appreciation Day	May 1	commemorative	Florida Statutes (flsenate.gov 2024 ch. 683)	https://www.flsenate.gov/Laws/Statutes/2024/Chapter683/All	Fla. Stat. § 683.11	copy:2024
+FL	Law Enforcement Appreciation Month	month of May	commemorative	Florida Statutes (flsenate.gov 2024 ch. 683)	https://www.flsenate.gov/Laws/Statutes/2024/Chapter683/All	Fla. Stat. § 683.11	copy:2024
+FL	Law Enforcement Memorial Day	May 15	commemorative	Florida Statutes (flsenate.gov 2024 ch. 683)	https://www.flsenate.gov/Laws/Statutes/2024/Chapter683/All	Fla. Stat. § 683.115	copy:2024
+FL	Parade Day		dayoff	Florida Statutes (flsenate.gov 2024 ch. 683)	https://www.flsenate.gov/Laws/Statutes/2024/Chapter683/All	Fla. Stat. § 683.12	copy:2024; legal holiday in Hillsborough County; no date stated
+FL	State observance of national day of mourning	following Sunday after the Governor's proclamation	commemorative	Florida Statutes (flsenate.gov 2024 ch. 683)	https://www.flsenate.gov/Laws/Statutes/2024/Chapter683/All	Fla. Stat. § 683.13	copy:2024
+FL	Patriots' Day	April 19	commemorative	Florida Statutes (flsenate.gov 2024 ch. 683)	https://www.flsenate.gov/Laws/Statutes/2024/Chapter683/All	Fla. Stat. § 683.14	copy:2024
+FL	I Am An American Day	third Sunday in October	commemorative	Florida Statutes (flsenate.gov 2024 ch. 683)	https://www.flsenate.gov/Laws/Statutes/2024/Chapter683/All	Fla. Stat. § 683.145	copy:2024
+FL	American Founders' Month	month of September	commemorative	Florida Statutes (flsenate.gov 2024 ch. 683)	https://www.flsenate.gov/Laws/Statutes/2024/Chapter683/All	Fla. Stat. § 683.1455	copy:2024
+FL	Purple Heart Day	August 7	commemorative	Florida Statutes (flsenate.gov 2024 ch. 683)	https://www.flsenate.gov/Laws/Statutes/2024/Chapter683/All	Fla. Stat. § 683.146	copy:2024
+FL	Medal of Honor Day	March 25	commemorative	Florida Statutes (flsenate.gov 2024 ch. 683)	https://www.flsenate.gov/Laws/Statutes/2024/Chapter683/All	Fla. Stat. § 683.147	copy:2024
+FL	Veterans Appreciation Month	month of November	commemorative	Florida Statutes (flsenate.gov 2024 ch. 683)	https://www.flsenate.gov/Laws/Statutes/2024/Chapter683/All	Fla. Stat. § 683.1475	copy:2024
+FL	Teacher's Day	third Friday in May	commemorative	Florida Statutes (flsenate.gov 2024 ch. 683)	https://www.flsenate.gov/Laws/Statutes/2024/Chapter683/All	Fla. Stat. § 683.15	copy:2024
+FL	Retired Teachers' Day	Sunday commencing the third week of November	commemorative	Florida Statutes (flsenate.gov 2024 ch. 683)	https://www.flsenate.gov/Laws/Statutes/2024/Chapter683/All	Fla. Stat. § 683.16	copy:2024
+FL	Parents' and Children's Day	first Sunday in April	commemorative	Florida Statutes (flsenate.gov 2024 ch. 683)	https://www.flsenate.gov/Laws/Statutes/2024/Chapter683/All	Fla. Stat. § 683.17	copy:2024
+FL	Save the Florida Panther Day	third Saturday of March	commemorative	Florida Statutes (flsenate.gov 2024 ch. 683)	https://www.flsenate.gov/Laws/Statutes/2024/Chapter683/All	Fla. Stat. § 683.18	copy:2024
+FL	Everglades Day	April 7	commemorative	Florida Statutes (flsenate.gov 2024 ch. 683)	https://www.flsenate.gov/Laws/Statutes/2024/Chapter683/All	Fla. Stat. § 683.185	copy:2024
+FL	Rosh Hashanah, Yom Kippur, and Good Friday		dayoff	Florida Statutes (flsenate.gov 2024 ch. 683)	https://www.flsenate.gov/Laws/Statutes/2024/Chapter683/All	Fla. Stat. § 683.19	copy:2024; designation as legal holiday by chief circuit judges; no date stated
+FL	Florida Jewish History Month	month of January	commemorative	Florida Statutes (flsenate.gov 2024 ch. 683)	https://www.flsenate.gov/Laws/Statutes/2024/Chapter683/All	Fla. Stat. § 683.195	copy:2024
+FL	Juneteenth Day	June 19	commemorative	Florida Statutes (flsenate.gov 2024 ch. 683)	https://www.flsenate.gov/Laws/Statutes/2024/Chapter683/All	Fla. Stat. § 683.21	copy:2024; federal holiday name; not in the § 683.01 legal-holiday list in the public.law copy
+FL	Law Day	May 1	commemorative	Florida Statutes (flsenate.gov 2024 ch. 683)	https://www.flsenate.gov/Laws/Statutes/2024/Chapter683/All	Fla. Stat. § 683.22	copy:2024
+FL	Law Week	week starting with the Sunday preceding May 1	commemorative	Florida Statutes (flsenate.gov 2024 ch. 683)	https://www.flsenate.gov/Laws/Statutes/2024/Chapter683/All	Fla. Stat. § 683.22	copy:2024
+FL	Florida Missing Children's Day	second Monday in September	commemorative	Florida Statutes (flsenate.gov 2024 ch. 683)	https://www.flsenate.gov/Laws/Statutes/2024/Chapter683/All	Fla. Stat. § 683.23	copy:2024
+FL	Florida Alzheimer's Disease Day	February 6	commemorative	Florida Statutes (flsenate.gov 2024 ch. 683)	https://www.flsenate.gov/Laws/Statutes/2024/Chapter683/All	Fla. Stat. § 683.24	copy:2024
+FL	Bill of Rights Day	December 15	commemorative	Florida Statutes (flsenate.gov 2024 ch. 683)	https://www.flsenate.gov/Laws/Statutes/2024/Chapter683/All	Fla. Stat. § 683.25	copy:2024
+FL	Ronald Reagan Day	February 6	commemorative	Florida Statutes (flsenate.gov 2024 ch. 683)	https://www.flsenate.gov/Laws/Statutes/2024/Chapter683/All	Fla. Stat. § 683.26	copy:2024
+FL	Homeless Persons' Memorial Day	December 21	commemorative	Florida Statutes (flsenate.gov 2024 ch. 683)	https://www.flsenate.gov/Laws/Statutes/2024/Chapter683/All	Fla. Stat. § 683.325	copy:2024
+FL	Three Kings Day	January 6	commemorative	Florida Statutes (flsenate.gov 2024 ch. 683)	https://www.flsenate.gov/Laws/Statutes/2024/Chapter683/All	Fla. Stat. § 683.33	copy:2024
+FL	Child Welfare Professionals Recognition Day	second Monday in May	commemorative	Florida Statutes (flsenate.gov 2024 ch. 683)	https://www.flsenate.gov/Laws/Statutes/2024/Chapter683/All	Fla. Stat. § 683.331	copy:2024
+FL	Ronshay Dugans Act	first week of September	commemorative	Florida Statutes (flsenate.gov 2024 ch. 683)	https://www.flsenate.gov/Laws/Statutes/2024/Chapter683/All	Fla. Stat. § 683.332	copy:2024; named as Drowsy Driving Prevention Week in source; kind is a week designation, not a named day
+FL	Foster Family Appreciation Week	second week of February	commemorative	Florida Statutes (flsenate.gov 2024 ch. 683)	https://www.flsenate.gov/Laws/Statutes/2024/Chapter683/All	Fla. Stat. § 683.333	copy:2024
+FL	Victims of Communism Day	November 7	commemorative	Florida Statutes (flsenate.gov 2024 ch. 683)	https://www.flsenate.gov/Laws/Statutes/2024/Chapter683/All	Fla. Stat. § 683.334	copy:2024
+FL	Responsible Fatherhood Month	month of June	commemorative	Florida Statutes (flsenate.gov 2024 ch. 683)	https://www.flsenate.gov/Laws/Statutes/2024/Chapter683/All	Fla. Stat. § 683.3341	copy:2024
+FL	Revive Awareness Day	June 6	commemorative	Florida Statutes (flsenate.gov 2024 ch. 683)	https://www.flsenate.gov/Laws/Statutes/2024/Chapter683/All	Fla. Stat. § 683.3342	copy:2024
+FL	9/11 Heroes' Day	September 11	commemorative	Florida Statutes (flsenate.gov 2024 ch. 683)	https://www.flsenate.gov/Laws/Statutes/2024/Chapter683/All	Fla. Stat. § 683.335	copy:2024
+FL	Hot Car Death Prevention Month	month of April	commemorative	Florida Statutes (flsenate.gov 2024 ch. 683)	https://www.flsenate.gov/Laws/Statutes/2024/Chapter683/All	Fla. Stat. § 683.336	copy:2024

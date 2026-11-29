@@ -1,0 +1,47 @@
+# PTO-157: states a national table lists as keeping all federal holidays, with any exception. Not in synthesized.tsv.
+state	name	date_rule	kind	source	url	cite	note
+AK	All federal holidays except Columbus Day	See federal list	dayoff	Wikipedia	https://en.wikipedia-on-ipfs.org/wiki/Holidays_with_paid_time_off_in_the_United_States		federal list applies
+AL	All federal holidays	See federal list	dayoff	Wikipedia	https://en.wikipedia-on-ipfs.org/wiki/Holidays_with_paid_time_off_in_the_United_States		federal list applies
+AR	All federal holidays except Columbus Day	See federal list	dayoff	Wikipedia	https://en.wikipedia-on-ipfs.org/wiki/Holidays_with_paid_time_off_in_the_United_States		federal list applies
+AZ	All federal holidays	See federal list	dayoff	Wikipedia	https://en.wikipedia-on-ipfs.org/wiki/Holidays_with_paid_time_off_in_the_United_States		federal list applies
+CA	All federal holidays except Columbus Day	See federal list	dayoff	Wikipedia	https://en.wikipedia-on-ipfs.org/wiki/Holidays_with_paid_time_off_in_the_United_States		federal list applies
+CT	All federal holidays	See federal list	dayoff	Wikipedia	https://en.wikipedia-on-ipfs.org/wiki/Holidays_with_paid_time_off_in_the_United_States		federal list applies
+DC	All federal holidays	See federal list	dayoff	Wikipedia	https://en.wikipedia-on-ipfs.org/wiki/Holidays_with_paid_time_off_in_the_United_States		federal list applies
+DE	All federal holidays except Washington's Birthday and Columbus Day	See federal list	dayoff	Wikipedia	https://en.wikipedia-on-ipfs.org/wiki/Holidays_with_paid_time_off_in_the_United_States		federal list applies
+FL	All federal holidays except Washington's Birthday and Columbus Day	See federal list	dayoff	Wikipedia	https://en.wikipedia-on-ipfs.org/wiki/Holidays_with_paid_time_off_in_the_United_States		federal list applies
+GA	All federal holidays except President's Day	See federal list	dayoff	Wikipedia	https://en.wikipedia-on-ipfs.org/wiki/Holidays_with_paid_time_off_in_the_United_States		federal list applies
+HI	All federal holidays except Columbus Day	See federal list	dayoff	Wikipedia	https://en.wikipedia-on-ipfs.org/wiki/Holidays_with_paid_time_off_in_the_United_States		federal list applies
+IA	All federal holidays except Washington's Birthday and Columbus Day	See federal list	dayoff	Wikipedia	https://en.wikipedia-on-ipfs.org/wiki/Holidays_with_paid_time_off_in_the_United_States		federal list applies
+ID	All federal holidays	See federal list	dayoff	Wikipedia; incorp.com	https://en.wikipedia-on-ipfs.org/wiki/Holidays_with_paid_time_off_in_the_United_States		incorp: federal schedule, 11 holidays
+IL	All federal holidays	See federal list	dayoff	Wikipedia	https://en.wikipedia-on-ipfs.org/wiki/Holidays_with_paid_time_off_in_the_United_States		federal list applies
+IN	All federal holidays except Washington's Birthday	See federal list	dayoff	Wikipedia	https://en.wikipedia-on-ipfs.org/wiki/Holidays_with_paid_time_off_in_the_United_States		federal list applies
+KS	All federal holidays except Washington's Birthday and Columbus Day	See federal list	dayoff	Wikipedia	https://en.wikipedia-on-ipfs.org/wiki/Holidays_with_paid_time_off_in_the_United_States		federal list applies
+KY	All federal holidays except Washington's Birthday and Columbus Day	See federal list	dayoff	Wikipedia	https://en.wikipedia-on-ipfs.org/wiki/Holidays_with_paid_time_off_in_the_United_States		federal list applies
+LA	All federal holidays except Columbus Day	See federal list	dayoff	Wikipedia	https://en.wikipedia-on-ipfs.org/wiki/Holidays_with_paid_time_off_in_the_United_States		federal list applies
+MA	All federal holidays	See federal list	dayoff	Wikipedia	https://en.wikipedia-on-ipfs.org/wiki/Holidays_with_paid_time_off_in_the_United_States		federal list applies
+MD	All federal holidays	See federal list	dayoff	Wikipedia	https://en.wikipedia-on-ipfs.org/wiki/Holidays_with_paid_time_off_in_the_United_States		federal list applies
+ME	All federal holidays	See federal list	dayoff	Wikipedia	https://en.wikipedia-on-ipfs.org/wiki/Holidays_with_paid_time_off_in_the_United_States		federal list applies
+MI	All federal holidays except Columbus Day	See federal list	dayoff	Wikipedia	https://en.wikipedia-on-ipfs.org/wiki/Holidays_with_paid_time_off_in_the_United_States		federal list applies
+MN	All federal holidays except Columbus Day	See federal list	dayoff	Wikipedia	https://en.wikipedia-on-ipfs.org/wiki/Holidays_with_paid_time_off_in_the_United_States		federal list applies
+MO	All federal holidays	See federal list	dayoff	Wikipedia	https://en.wikipedia-on-ipfs.org/wiki/Holidays_with_paid_time_off_in_the_United_States		federal list applies
+MS	All federal holidays except Columbus Day	See federal list	dayoff	Wikipedia	https://en.wikipedia-on-ipfs.org/wiki/Holidays_with_paid_time_off_in_the_United_States		federal list applies
+MT	All federal holidays	See federal list	dayoff	Wikipedia	https://en.wikipedia-on-ipfs.org/wiki/Holidays_with_paid_time_off_in_the_United_States		federal list applies
+NC	All federal holidays except Washington's Birthday and Columbus Day	See federal list	dayoff	Wikipedia	https://en.wikipedia-on-ipfs.org/wiki/Holidays_with_paid_time_off_in_the_United_States		federal list applies
+NE	All federal holidays	See federal list	dayoff	Wikipedia	https://en.wikipedia-on-ipfs.org/wiki/Holidays_with_paid_time_off_in_the_United_States		federal list applies
+NH	All federal holidays (Columbus Day offices stay open)	See federal list	dayoff	Wikipedia	https://en.wikipedia-on-ipfs.org/wiki/Holidays_with_paid_time_off_in_the_United_States		federal list applies
+NJ	All federal holidays	See federal list	dayoff	Wikipedia	https://en.wikipedia-on-ipfs.org/wiki/Holidays_with_paid_time_off_in_the_United_States		federal list applies
+NM	All federal holidays except Washington's Birthday	See federal list	dayoff	Wikipedia	https://en.wikipedia-on-ipfs.org/wiki/Holidays_with_paid_time_off_in_the_United_States		federal list applies
+NV	All federal holidays except Columbus Day	See federal list	dayoff	Wikipedia	https://en.wikipedia-on-ipfs.org/wiki/Holidays_with_paid_time_off_in_the_United_States		federal list applies
+NY	All federal holidays	See federal list	dayoff	Wikipedia	https://en.wikipedia-on-ipfs.org/wiki/Holidays_with_paid_time_off_in_the_United_States		federal list applies
+OK	All federal holidays except Columbus Day	See federal list	dayoff	Wikipedia	https://en.wikipedia-on-ipfs.org/wiki/Holidays_with_paid_time_off_in_the_United_States		federal list applies
+PA	All federal holidays	See federal list	dayoff	Wikipedia	https://en.wikipedia-on-ipfs.org/wiki/Holidays_with_paid_time_off_in_the_United_States		federal list applies
+RI	All federal holidays except Washington's Birthday	See federal list	dayoff	Wikipedia	https://en.wikipedia-on-ipfs.org/wiki/Holidays_with_paid_time_off_in_the_United_States		federal list applies
+SC	All federal holidays except Columbus Day	See federal list	dayoff	Wikipedia	https://en.wikipedia-on-ipfs.org/wiki/Holidays_with_paid_time_off_in_the_United_States		federal list applies
+SD	All federal holidays except Columbus Day	See federal list	dayoff	Wikipedia	https://en.wikipedia-on-ipfs.org/wiki/Holidays_with_paid_time_off_in_the_United_States		federal list applies
+TN	All federal holidays except Columbus Day	See federal list	dayoff	Wikipedia	https://en.wikipedia-on-ipfs.org/wiki/Holidays_with_paid_time_off_in_the_United_States		federal list applies
+TX	All federal holidays except Columbus Day	See federal list	dayoff	Wikipedia	https://en.wikipedia-on-ipfs.org/wiki/Holidays_with_paid_time_off_in_the_United_States		federal list applies
+VA	All federal holidays	See federal list	dayoff	Wikipedia	https://en.wikipedia-on-ipfs.org/wiki/Holidays_with_paid_time_off_in_the_United_States		federal list applies
+VT	All federal holidays except Columbus Day	See federal list	dayoff	Wikipedia	https://en.wikipedia-on-ipfs.org/wiki/Holidays_with_paid_time_off_in_the_United_States		federal list applies
+WI	All federal holidays except Washington's Birthday and Columbus Day	See federal list	dayoff	Wikipedia	https://en.wikipedia-on-ipfs.org/wiki/Holidays_with_paid_time_off_in_the_United_States		federal list applies
+WV	All federal holidays	See federal list	dayoff	Wikipedia	https://en.wikipedia-on-ipfs.org/wiki/Holidays_with_paid_time_off_in_the_United_States		federal list applies
+WY	All federal holidays	See federal list	dayoff	Wikipedia; incorp.com	https://en.wikipedia-on-ipfs.org/wiki/Holidays_with_paid_time_off_in_the_United_States		incorp: federal set minus Juneteenth and Columbus Day

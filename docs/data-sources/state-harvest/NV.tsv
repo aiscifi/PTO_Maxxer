@@ -1,0 +1,12 @@
+state	name	date_rule	kind	source	url	cite	note
+NV	New Year's Day	January 1	dayoff	Nevada Revised Statutes	https://nevada.public.law/statutes/nrs_236.015	NRS 236.015(1), (3)	Sunday observed Monday, Saturday observed preceding Friday
+NV	Martin Luther King Jr.'s birthday	third Monday in January	dayoff	Nevada Revised Statutes	https://nevada.public.law/statutes/nrs_236.015	NRS 236.015(1)
+NV	Washington's birthday	third Monday in February	dayoff	Nevada Revised Statutes	https://nevada.public.law/statutes/nrs_236.015	NRS 236.015(1)
+NV	Memorial Day	last Monday in May	dayoff	Nevada Revised Statutes	https://nevada.public.law/statutes/nrs_236.015	NRS 236.015(1)
+NV	Independence Day	July 4	dayoff	Nevada Revised Statutes	https://nevada.public.law/statutes/nrs_236.015	NRS 236.015(1), (3)	Sunday observed Monday, Saturday observed preceding Friday
+NV	Labor Day	first Monday in September	dayoff	Nevada Revised Statutes	https://nevada.public.law/statutes/nrs_236.015	NRS 236.015(1)
+NV	Nevada Day	last Friday in October	dayoff	Nevada Revised Statutes	https://nevada.public.law/statutes/nrs_236.015	NRS 236.015(1)
+NV	Veterans Day	November 11	dayoff	Nevada Revised Statutes	https://nevada.public.law/statutes/nrs_236.015	NRS 236.015(1), (3)	Sunday observed Monday, Saturday observed preceding Friday
+NV	Thanksgiving Day	fourth Thursday in November	dayoff	Nevada Revised Statutes	https://nevada.public.law/statutes/nrs_236.015	NRS 236.015(1)
+NV	Family Day	Friday following the fourth Thursday in November	dayoff	Nevada Revised Statutes	https://nevada.public.law/statutes/nrs_236.015	NRS 236.015(1)
+NV	Christmas Day	December 25	dayoff	Nevada Revised Statutes	https://nevada.public.law/statutes/nrs_236.015	NRS 236.015(1), (3)	Sunday observed Monday, Saturday observed preceding Friday; page has two text-not-available gaps in subsection 1

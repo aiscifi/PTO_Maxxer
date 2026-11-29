@@ -1,0 +1,13 @@
+state	name	date_rule	kind	source	url	cite	note
+NH	New Year's Day	January 1	dayoff	NH General Court RSA 288	https://gencourt.state.nh.us/rsa/html/XXV/288/288-mrg.htm	RSA 288:1
+NH	Martin Luther King, Jr. Civil Rights Day	third Monday in January	dayoff	NH General Court RSA 288	https://gencourt.state.nh.us/rsa/html/XXV/288/288-mrg.htm	RSA 288:1
+NH	Washington's Birthday	third Monday in February	dayoff	NH General Court RSA 288	https://gencourt.state.nh.us/rsa/html/XXV/288/288-mrg.htm	RSA 288:1
+NH	Memorial Day	last Monday in May	dayoff	NH General Court RSA 288	https://gencourt.state.nh.us/rsa/html/XXV/288/288-mrg.htm	RSA 288:1	source also allows the date matching the federal observance when it falls on another day
+NH	State holiday	May 30	dayoff	NH General Court RSA 288	https://gencourt.state.nh.us/rsa/html/XXV/288/288-mrg.htm	RSA 288:4 II	source lists as State holiday (May 30)
+NH	Independence Day	July 4	dayoff	NH General Court RSA 288	https://gencourt.state.nh.us/rsa/html/XXV/288/288-mrg.htm	RSA 288:1
+NH	Labor Day	first Monday in September	dayoff	NH General Court RSA 288	https://gencourt.state.nh.us/rsa/html/XXV/288/288-mrg.htm	RSA 288:1
+NH	Columbus Day	second Monday in October	dayoff	NH General Court RSA 288	https://gencourt.state.nh.us/rsa/html/XXV/288/288-mrg.htm	RSA 288:1
+NH	Election Day		dayoff	NH General Court RSA 288	https://gencourt.state.nh.us/rsa/html/XXV/288/288-mrg.htm	RSA 288:1	day the biennial election is held; no fixed date in source
+NH	Veterans Day	November 11	dayoff	NH General Court RSA 288	https://gencourt.state.nh.us/rsa/html/XXV/288/288-mrg.htm	RSA 288:1
+NH	Thanksgiving Day		dayoff	NH General Court RSA 288	https://gencourt.state.nh.us/rsa/html/XXV/288/288-mrg.htm	RSA 288:1	whenever appointed; no fixed date in source
+NH	Christmas Day		dayoff	NH General Court RSA 288	https://gencourt.state.nh.us/rsa/html/XXV/288/288-mrg.htm	RSA 288:1	listed by name; no explicit date in fetched text
