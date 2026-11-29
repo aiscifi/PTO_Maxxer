@@ -19,9 +19,9 @@ The chat-13 originals are in `docs/history/`.
 - **Publish before the session ends.** Verified but unpublished is not done.
 - **Testing is incremental, with a periodic in-depth review** (Lief, chats 45 and 46). No generated sweep on a change, before
   a publish or in any automation: "too heavy for this simple app". Run it only when he asks.
-- **Auto-plan is tuned or rebuilt now that the core functions are final** (Lief, chats 46 and 47): the card functions were
-  declared final on v0.7.58, "subject to future unknown anomaly discoveries". PTO-201 is the Auto-plan work; no Auto-plan
-  change is made outside it.
+- **Auto-plan is final for shipping** (Lief, chat 48, v0.7.63): "No more revisions to auto-plan before shipping, unless i find
+  something egregious." Its rules are `docs/pto-rules.md` U1 to U11. Do not propose Auto-plan changes; act only on what he reports.
+- **The generated sweep waits until after the public release** (Lief, chat 48). Do not run it or propose it before then.
 
 ## Style
 

@@ -38,7 +38,7 @@ PTO-189	UX	0.7		Done	backlog	Events lists: what is on the calendar is listed fir
 PTO-190	Planner	0.7		In progress	backlog	Official as a state any event can take: an employer's paid day off that is not a US holiday	High	High		Lief, chat 40; proposal given, not built
 PTO-191	UX	0.7		Done	backlog	Events lists and search results: the date of an event in the font of its title		Low		Lief, chat 41
 PTO-193	Planner	0.7		In progress	backlog	A promoted event's PTO day is a block edge to other cards; Auto-plan builds on its card		Medium		Reopened 11/27/2026: P1 fails on v0.7.47. To be met by the Maxxer Day model (PTO-195). Not done until every condition is satisfied
-PTO-201	Planner	0.7		Open	backlog	Auto-plan: Lief's review of what each strategy selects (two scenarios, holiday priority order)		Large		Lief, chat 43. Record only: no algorithm change until P1 to P9 are resolved and each comment is analyzed for impact
+PTO-201	Planner	0.7		Done	backlog	Auto-plan: Lief's review of what each strategy selects (two scenarios, holiday priority order)		Large		Lief, chat 43. Record only: no algorithm change until P1 to P9 are resolved and each comment is analyzed for impact
 PTO-202	Calendar	0.7		Open	backlog	The 2028 calendar stays on screen with the 2028 pill in the calendar view deselected		Small		Lief, chat 43, on v0.7.47. Not yet reproduced or traced
 PTO-203	UX	0.7		Done	backlog	PTO Maxxer: distinct chevron looks (available, over balance, unavailable) and the over-balance outline without hover		Low		Lief, chat 45
 PTO-205	Maintenance	0.7		Done	backlog	Hygiene: the build label on the page, the PTO Requests empty text, dead code and stale comments	Low	Low		chat 46 review, item 4
