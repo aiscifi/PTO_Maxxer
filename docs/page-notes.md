@@ -439,3 +439,5 @@ whose own anchor holds day i; `T.mirrors`, `T.all`, `T.head`, `T.pipsN`, `T.pipS
 **v0.7.64 (chat 49, PTO-090).** `#i-dove` redrawn (a dove in flight, no eye); new `#i-turkey`; `BANK_ICON.thx` is `turkey` (was `leaf`, which Thanksgiving (Canada) keeps). `BANK_ICON` stays in page code.
 
 **v0.7.65 (chat 49, PTO-090).** `BANK_ICON` is built from the `holiday` rows of `icons.tsv` (`META.icons`, match `holiday`, text = the holiday id without its year); no icon changed.
+
+**v0.7.66 (chat 49, PTO-090).** New symbols `#i-popper`, `#i-eagle`, `#i-pie`, `#i-menorah`, `#i-cup`, `#i-apple`, `#i-scales`, `#i-crescent`, `#i-diya`, `#i-envelope`, `#i-helmet`; `#i-turkey` removed; `#i-feather` is unused. All assignments are rows of `icons.tsv` (holiday rows `dat`, `ce`, `nye` added for the employer days).
