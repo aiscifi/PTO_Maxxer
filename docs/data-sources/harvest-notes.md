@@ -10,6 +10,9 @@ Reference for a web harvest or a run of agents. Moved out of `STATE.md` in chat 
 - One Haiku agent costs about 70k tokens to start and about 20k more a state; 7 or 8 states an agent; 8 agents side by side
   took 3 to 6 minutes and about 900k tokens, which moved his 5-hour meter about 6 points and the week about 1.
 - Agents write files and return a few lines; the main session only runs `state_synth.py`. Extracts are a small model's reading.
+- Web search is capped at 200 calls a turn of the main session, shared by every agent launched in it: one wave of 4 agents of 48
+  searches a turn (chat 55). A new turn starts with a message from Lief or a `send_later` reminder. After about 1,000 searches in
+  half an hour every call was refused with HTTP 429 for at least ten minutes. Tell agents to write only searched rows.
 - Agents make stray calls to tools outside their task (device shell, schedule, artifact). Name the allowed tools in the prompt.
 - Pages filled by script (Michigan proclamations) or by a form (Louisiana bill search) need the built-in browser; a fetch
   or an agent sees nothing. Reading the page there works; calling the site's search service with its token is refused.
