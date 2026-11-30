@@ -1777,3 +1777,28 @@ n	action	event	name	to	value	decided	note
 1769	move	E04494	American Citizenship Day	usobs/State & local		Lief, chat 56 (PTO-262)	the move the Fable review could not make without a tag
 1770	move	E01156	International Bow Day	celeb/Home & lifestyle/Fashion & beauty		Lief, chat 56 (PTO-262)	Lief: hair bows
 1771	untag	E04034	Discovery Day	CA-NL		Lief, chat 57 (PTO-262)	Newfoundland keeps June Holiday on another date; Discovery Day is Yukon's alone
+1772	date	E02116	National Football Hangover Day	2027-02-15		Lief, chat 57 (PTO-263)	the Monday after the Super Bowl (sports.tsv: 02/14/2027)
+1773	date	E02116	National Football Hangover Day	2028-02-14		Lief, chat 57 (PTO-263)	the Monday after the Super Bowl (sports.tsv: 02/13/2028)
+1774	date	E00188	International Repetitive Strain Injury Awareness Day	2028-02-29		Lief, chat 57 (PTO-263)	last day of February
+1775	date	E00029	Black Marriage Day	2027-03-28		Lief, chat 57 (PTO-263)	fourth Sunday of March (Wedded Bliss Foundation)
+1776	date	E00029	Black Marriage Day	2028-03-26		Lief, chat 57 (PTO-263)	fourth Sunday of March (Wedded Bliss Foundation)
+1777	date	E02047	National Employee Benefits Day	2027-04-01		Lief, chat 57 (PTO-263)	IFEBP sets it each April; 2027 date from ifebp.org
+1778	date	E02047	National Employee Benefits Day	2028-04-06		Lief, chat 57 (PTO-263)	first Thursday of April, IFEBP's pattern 2023 to 2027; not yet announced
+1779	date	E03265	Paraprofessional Appreciation Day	2027-04-07		Lief, chat 57 (PTO-263)	first Wednesday of April
+1780	date	E03265	Paraprofessional Appreciation Day	2028-04-05		Lief, chat 57 (PTO-263)	first Wednesday of April
+1781	date	E00232	National Animal Disaster Preparedness Day	2027-05-08		Lief, chat 57 (PTO-263)	second Saturday of May (FEMA, 2010)
+1782	date	E00232	National Animal Disaster Preparedness Day	2028-05-13		Lief, chat 57 (PTO-263)	second Saturday of May (FEMA, 2010)
+1783	date	E00275	National Dump the Pump Day	2027-06-17		Lief, chat 57 (PTO-263)	third Thursday of June (APTA)
+1784	date	E00275	National Dump the Pump Day	2028-06-15		Lief, chat 57 (PTO-263)	third Thursday of June (APTA)
+1785	date	E00871	Day of the Programmer	2028-09-12		Lief, chat 57 (PTO-263)	the 256th day of the year; September 12 in a leap year
+1786	date	E03327	Programmers Day	2028-09-12		Lief, chat 57 (PTO-263)	the 256th day of the year; September 12 in a leap year
+1787	date	E00692	Balloons Around the World Day	2027-10-06		Lief, chat 57 (PTO-263)	first Wednesday of October, the founder's rule (2000)
+1788	date	E00692	Balloons Around the World Day	2028-10-04		Lief, chat 57 (PTO-263)	first Wednesday of October, the founder's rule (2000)
+1789	date	E01029	Get to Know Your Customers Day	2027-10-21		Lief, chat 57 (PTO-263)	third Thursday of each quarter; the list holds the October one
+1790	date	E01029	Get to Know Your Customers Day	2028-10-19		Lief, chat 57 (PTO-263)	third Thursday of each quarter; the list holds the October one
+1791	date	E03847	Zinfandel Day	2027-11-17		Lief, chat 57 (PTO-263)	third Wednesday of November (ZAP, 2012)
+1792	date	E03847	Zinfandel Day	2028-11-15		Lief, chat 57 (PTO-263)	third Wednesday of November (ZAP, 2012)
+1793	date	E02868	National Salesperson Day	2027-12-10		Lief, chat 57 (PTO-263)	second Friday of December since 2010
+1794	date	E02868	National Salesperson Day	2028-12-08		Lief, chat 57 (PTO-263)	second Friday of December since 2010
+1795	date	E02804	National Re-gifting Day	2027-12-23		Lief, chat 57 (PTO-263)	the Thursday before Christmas
+1796	date	E02804	National Re-gifting Day	2028-12-21		Lief, chat 57 (PTO-263)	the Thursday before Christmas
