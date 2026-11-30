@@ -1,65 +1,44 @@
 # STATE - PTO Planner
 
-The one state file, rewritten by Claude at the close of each session (skill `pto-close`). Procedure: `CLAUDE.md`. What each file
-is: `README.md`. Standing rules and style: `docs/working-agreement.md`. Rows and statuses: `python3 tools/pto orient`.
-Last updated: 11/29/2026 (chat 54: PTO-185 and PTO-221 built; v0.7.72 is live).
+State only: what is live, where the work stands, what waits on Lief, what is known to be missing. No rules (`CLAUDE.md`), no
+history (git, `decisions/`), no row statuses (`python3 tools/pto orient`). Brought level after every publish; `pto check` caps
+it at 60 lines. Last updated: 11/30/2026, chat 54.
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
 - Live version: **v0.7.72**, version id `1796000992-bf0b`. The next publish label is **v0.7.73**.
-- The page shows its label under its title. Every publish is in `publishes.tsv`. `v0.4.a` is the fallback page.
-
-## The state days (PTO-219, chat 52)
-
-- `build/source/state_days.tsv`: 1,690 rows, dated by rule in the build for every page year. 1,612 new events, home State and
-  local, tier Off. 96 day-off tags on events already held (curation 423 to 552). `decisions/PTO-219.md` holds every choice.
-- `docs/data-sources/state-harvest/_merge.tsv` says what became of each of the 2,214 harvest rows; `_same.tsv` is the name map.
-- `python3 tools/state_merge.py <folder of a build without state days>` rewrites the table. It is not part of the build.
-- Lief opened this chat as chat 51; the record already closed a chat 51, so the record calls this one 52.
+- Every publish is in `publishes.tsv`. `v0.4.a` is the fallback page.
 
 ## Where the work stands
 
-1. PTO-221 (Done, v0.7.72, unreviewed): a state's schedule in Employer Holidays reads `build/source/state_closings.tsv`, from
-   https://www.incorp.com/state-holidays-closings. The readings taken are the last entry of `decisions/PTO-221.md`.
-2. PTO-185 is good on his word, pending a 0.8 review; the second click goes back to the set before (v0.7.72).
-3. In his order next: PTO-017 and PTO-122, which wait on his decisions. PTO-218 (2.0): the scheduled pull; a one-time task
-   rechecks West Virginia on 12/06/2026.
+1. PTO-221 (Done, v0.7.72, not yet reviewed by Lief): a state's schedule in Employer Holidays reads
+   `build/source/state_closings.tsv`, from https://www.incorp.com/state-holidays-closings.
+2. PTO-185 (Done): good on his word, pending a 0.8 review.
+3. PTO-222 (Done, chat 54): one instruction file. `docs/working-agreement.md` is gone; its rules are in `CLAUDE.md`.
+4. In his order next: PTO-017 and PTO-122. PTO-218 (2.0) is the scheduled pull; a one-time task rechecks West Virginia
+   on 12/06/2026.
 
-## Outstanding questions
+## Waiting on Lief
 
-1. PTO-221, his to confirm or reverse: days a Governor sets each year are entered on their usual dates; half days, partial-staffing
-   days (Texas) and days for part of a state are left out; a state day with no event on its date shows no name in Day details.
-2. `state_closings.tsv` is a small model's reading of one page, checked against the page's 2027 dates; 2028 is computed.
-3. `state_days.tsv` carries three hand edits (Oklahoma, Flag Day in New York, Montana and Texas) that a rerun of
-   `tools/state_merge.py` would undo; `on` rows of `state_days_added.tsv` need dates at a rollover.
+1. PTO-017 and PTO-122: his decisions.
+2. PTO-221, to confirm or reverse (the readings are the last entry of `decisions/PTO-221.md`): days a Governor sets each year
+   are entered on their usual dates; half days, Texas's partial-staffing days and days for part of a state are left out.
+3. PTO-192: v0.7.46 is not yet reviewed. PTO-158: he may still review it.
 
-## How the harvest runs (learned in chat 50)
+## Known gaps
 
-- A fetch is allowed without a prompt only for a link he typed in the same chat, a search result, or a link on a fetched page.
-  A link from a repository file prompts; in an agent nobody can answer, so it fails. Agents search first.
-- One Haiku agent costs about 70k tokens to start and about 20k more a state; 7 or 8 states an agent; 8 agents side by side
-  took 3 to 6 minutes and about 900k tokens, which moved his 5-hour meter about 6 points and the week about 1.
-- Agents write files and return a few lines; the main session only runs `state_synth.py`. Extracts are a small model's reading.
-- Agents make stray calls to tools outside their task (device shell, schedule, artifact). Name the allowed tools in the prompt.
-- Pages filled by script (Michigan proclamations) or by a form (Louisiana bill search) need the built-in browser; a fetch
-  or an agent sees nothing. Reading the page there works; calling the site's search service with its token is refused.
-- Official statute sites that refuse robots: app.leg.wa.gov, cga.ct.gov, docs.legis.wisconsin.gov; malegislature.gov works.
-
-## The course (Lief, chat 42)
-
-1. All UI/UX work is 0.8: a UI observation made during 0.7 becomes a backlog row, not a build, unless he orders it.
-2. An anomaly he reports (cards or Auto-plan): reproduce it (cards: real mouse clicks), check it against `docs/pto-rules.md`,
-   state the rule and what would change, build on his word. Auto-plan and the card functions are final for shipping.
-3. PTO-145: do not ask. The generated sweep waits until after the release. v0.7.46 is unreviewed (PTO-192).
-
-## Open gaps
-
-1. The page test covers PTO days, cards, events, reminders and Auto-plan (23 named cases); nothing tests the state's days (PTO-185), the Events lists' look,
-   the icons, the Inputs panel, accrual, the request texts or the layout. The generated sweep waits for after the release.
-2. `docs/layout.md`, `public-release.md`, `build.md`, `data-tables.md`, `what-it-is.md` and `competitors.md` date from chat 13;
+1. `state_closings.tsv` is a small model's reading of one page, checked against the page's 2027 dates; 2028 is computed. A
+   state day with no event on its date shows no name in Day details. Dec 24, 2027 reads "Christmas Day (observed)" in a
+   state where it is Christmas Eve.
+2. `state_days.tsv` carries three hand edits (Oklahoma, Flag Day in New York, Montana and Texas) that a rerun of
+   `tools/state_merge.py` would undo.
+3. `on` rows of `state_days_added.tsv` and `state_closings.tsv` need dates at a rollover. `docs/rollover.md` was written from
+   the scripts, not from a run; dropping the first year is untested.
+4. The page test (23 named cases) covers PTO days, cards, events, reminders and Auto-plan. Nothing tests the state's days,
+   the Events lists' look, the icons, the Inputs panel, accrual, the request texts or the layout.
+5. `docs/layout.md`, `public-release.md`, `build.md`, `data-tables.md`, `what-it-is.md` and `competitors.md` date from chat 13;
    correct one when it is next touched. `data-tables.md` lists neither the `auto_*` settings nor the `holiday` rows of `icons.tsv`.
-3. `docs/rollover.md` was written from the scripts, not from a run; dropping the first year is untested.
-4. `#i-feather` is in the page and unused. A comment above `BANK_ICON` in `build/page/script.js` still says the map lives there.
-5. Carried from chat 49: PTO-158 he may still review; the two-icon cell on 10/11/2027 is cut at the edge, left on his word.
+6. `#i-feather` is in the page and unused. A comment above `BANK_ICON` in `build/page/script.js` still says the map lives there.
+7. The two-icon cell on 10/11/2027 is cut at the edge, left on his word.

@@ -1,14 +1,13 @@
 ---
 name: pto-close
-description: Close a PTO Maxxer session - record checked, STATE.md rewritten, pushed, workbook sent. Use only when Lief ends the chat or asks for state to be written, never after a build.
+description: Close a PTO Maxxer session - record checked, STATE.md level, pushed, workbook sent. Use only when Lief's message says to close, end or wrap up the chat, or to write state. Never after a build, and never on Claude's own judgment.
 ---
 # Close the session
 
-1. Everything built is published (`pto-publish`). Verified but unpublished is not done.
+1. Everything built is published (`pto-publish`).
 2. `python3 tools/pto check` passes.
-3. Rewrite `STATE.md`. It holds state only: the live label, its version id and the next label; where the next chat opens,
-   in Lief's order; what waits on his word; the open gaps. It does not restate rules (`docs/pto-rules.md`), history (git and
-   `decisions/`), row statuses (`pto orient`) or working style (`docs/working-agreement.md`). Keep it under 80 lines.
+3. `STATE.md` is level: the live label, its version id and the next label; where the work stands, in Lief's order; what waits
+   on his word; the known gaps. State only, as its first lines say.
 4. Commit it (`chore: STATE at the close of chat N`), `git pull --rebase origin main`, `git push origin main`.
    `git status -sb` shows a clean tree and no "ahead".
 5. If a backlog row changed in the session: `python3 tools/pto report`, and send `out/pto-planner-backlog.xlsx` to Lief in
