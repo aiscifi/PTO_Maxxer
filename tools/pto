@@ -199,6 +199,16 @@ def check_errors(rows=None):
         for name in sorted(os.listdir(DEC)):
             if name.startswith("PTO-") and name.endswith(".md") and name[:-3] not in seen:
                 errs.append("decisions/%s has no row in backlog.tsv" % name)
+    # PTO-222 (Lief, chat 54): one instruction file, kept short, so the instruction files cannot drift apart again.
+    for name, cap in (("CLAUDE.md", 100), ("STATE.md", 60)):
+        path = os.path.join(ROOT, name)
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as f:
+                n = sum(1 for _ in f)
+            if n > cap:
+                errs.append("%s has %d lines, over its cap of %d: cut it, do not add a second file" % (name, n, cap))
+    if os.path.exists(os.path.join(ROOT, "docs", "working-agreement.md")):
+        errs.append("docs/working-agreement.md is back: a rule for a session lives in CLAUDE.md or a skill only")
     return errs
 
 
@@ -400,7 +410,7 @@ def cmd_orient(a):
     print("recent commits:")
     for l in git("log", "-8", "--date=short", "--pretty=   %ad %s", check=False).splitlines():
         print(l)
-    print("then read: STATE.md and docs/working-agreement.md; decisions/<ID>.md only for the row under discussion")
+    print("then read: STATE.md; decisions/<ID>.md only for the row under discussion")
 
 
 # ---------------------------------------------------------------- xlsx

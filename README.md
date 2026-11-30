@@ -1,5 +1,8 @@
 # PTO Planner — how this repository is managed
 
+For a reader: what each file is and what the commit hooks enforce. It holds no instructions for a session; those are in
+`CLAUDE.md` and the two skills, and nowhere else (PTO-222, chat 54).
+
 This repository is the single home of the project: page code, source tables, the backlog and
 every decision. It replaced the claude.ai project docs in chat 14 (11/10/2026). The page code followed in chat 15 and the
 source tables and build scripts in chat 16; nothing remains only in the project. Git is the memory;
@@ -18,14 +21,14 @@ no fact about the project should exist only in a chat.
 | `publishes.tsv` | one line per publish: label, commit, artifact version id, date. Replaces git tags | `tools/pto tag` only |
 | `LICENSE` | MIT | - |
 | `mockups/` | standalone design mockups for review; never part of the page or the build | edit |
-| `STATE.md` | the one state file: live artifact ids, where the current version stands, what waits on Lief, open gaps | edit, at session close |
-| `CLAUDE.md` | the session procedure: open, what to read when, work, who decides. Loaded by itself in every session (chat 46) | edit |
+| `STATE.md` | state only: the live page and its ids, where the work stands, what waits on Lief, known gaps. No rules | edit, after every publish |
+| `CLAUDE.md` | the one instruction file: the open, Lief's standing rules, how to work, who decides, reports, publish and close. Loaded by itself in every session | edit, on Lief's word |
 | `.claude/skills/` | `pto-publish` and `pto-close`: the publish and close steps | edit |
 | `tools/publish-prep` | builds the page for a publish with its label written in, and prints the sha256 to prove it | edit |
 | `docs/data-sources/` | reference for the 0.7 event data (PTO-122, PTO-123): site registry, reuse assessment, origin test | edit |
 | `docs/page-notes.md` | what each version built, with the names in the code and the page-test notes; read before changing or testing the page | edit, when a build adds names |
 | `docs/patterns.md` | the controls the page already uses; checked before drawing anything new (PTO-108) | edit, when the page changes under it |
-| `docs/working-agreement.md` | Lief's standing rules and the working style. Short; read it once per session | edit |
+| `docs/data-sources/harvest-notes.md` | what was learned running web harvests and agents, and where the state tables came from | edit |
 | `out/pto-planner-backlog.xlsx` | Lief's readable view. Generated, not tracked, never edited | `tools/pto report` |
 | `archive/` | the three documents as they stood at the close of chat 13, and the migration proof | never |
 
@@ -47,12 +50,12 @@ Hooks in `tools/hooks` refuse a commit that breaks any of these. They are not ad
 4. **A decisions file may only change in a commit that cites its row.**
 5. **Every cited ID must already be a row.** `pto new` comes first.
 6. **The record must pass `pto check`** — unique IDs, allowed categories and statuses, a decisions
-   file for every row whose first line matches the row, plain ASCII, sorted.
+   file for every row whose first line matches the row, plain ASCII, sorted. It also holds the instruction files to their
+   shape: `CLAUDE.md` at most 100 lines, `STATE.md` at most 60, and no `docs/working-agreement.md`.
 7. **If `tools/tests/run` exists it must pass.** It runs the engine and Auto-plan tests on every commit, and the named cases of the
    headless page test (`tools/tests/page.js`, PTO-195; seconds) when the commit changes `build/page/`, `build/source/`, `build/scripts/`
-   or `tools/tests/`. The page test needs node, playwright and Chrome, which the cloud workspace has. The generated sweep
-   (`tools/tests/run --page` for a sample, `--full` for all of it) is not run on each change or before each publish while the card
-   functions are being iterated (Lief, chat 45): run it only when he asks.
+   or `tools/tests/`. The page test needs node, playwright and Chrome, which the cloud workspace has. The generated sweep is
+   `tools/tests/run --page` for a sample and `--full` for all of it; no commit runs it.
 
 `git commit --no-verify` bypasses all of this and is never used.
 
@@ -91,18 +94,8 @@ Set up once by double-clicking `tools\mirror\mirror.cmd`; `mirror.cmd remove` de
 
 ## One thread (since chat 33, 11/21/2026)
 
-One chat stream works in this repository, with one `README.md` and one `STATE.md`. The parallel data
-thread and its own state file (chats 20 to 25) are retired; what it produced is in `docs/data-sources/`
-and `decisions/PTO-122.md`.
-
-- **Pull before every commit, push right after:** `git pull --rebase origin main`, commit, `git push origin main`.
-  If a push is refused, pull with rebase and push again; never force.
-- **A new row is one step:** pull, `pto new`, commit, push.
-
-## Session procedure
-
-The procedure is in `CLAUDE.md`, which loads by itself when the clone is registered (`register_repo_root`); read it by hand
-if it did not load. Publishing and closing are the skills `pto-publish` and `pto-close` in `.claude/skills/`. The first
+One chat stream works in this repository, with one `CLAUDE.md` and one `STATE.md`. The parallel data thread and its own
+state file (chats 20 to 25) are retired; what it produced is in `docs/data-sources/` and `decisions/PTO-122.md`. The first
 message of a chat carries "Attach aiscifi/PTO_Maxxer with push access"; `add_repo` has been refused without that line.
 
 ## Commands
