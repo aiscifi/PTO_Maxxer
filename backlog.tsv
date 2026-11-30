@@ -57,6 +57,7 @@ PTO-247	Maintenance	0.7		Open	backlog	Hooks: a new row's decisions file must be 
 PTO-251	Maintenance	0.7		Open	backlog	The build skips a curation row for an event or a date outside the window, and says so				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-01 and RO-02
 PTO-252	Maintenance	0.7		Open	backlog	The page test runs on a frozen 2027-2028 data block, so a rollover does not break it				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-03
 PTO-262	Calendar	0.7		Done	backlog	Remediate the flags of the Fable review (PTO-227): dates, names, duplicates and entries that are not a day, each checked before it is changed				Lief, chat 56: 'Remediate all of the Fable flags'
+PTO-263	Calendar	0.7		Open	backlog	calendarr days set by an nth weekday carry one month-day in both years: find them and date 2027 and 2028 by the rule				Lief, chat 56; found in PTO-262. cal_moves_2028.tsv moves only the entries calendarr itself moved
 PTO-113	UX	0.8	1	Open	backlog	Scenario tabs polish: keep Copy to and Reset? Button format and position; rename affordance	Medium	Low-Med		Lief, v0.3.m review. Three open questions.
 PTO-144	UX	0.8	2	In progress	backlog	Header display and PTO Requests need 2027 / 2028 values	Medium	Medium		Lief, chat 29. UX to be determined
 PTO-200	Calendar	0.8	2	Open	backlog	Leif Erikson Day: a PTO Maxxer card with no PTO day, and a calendar icon		Medium		Lief, chat 41
