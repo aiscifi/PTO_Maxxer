@@ -2,7 +2,7 @@
 
 The one state file, rewritten by Claude at the close of each session (skill `pto-close`). Procedure: `CLAUDE.md`. What each file
 is: `README.md`. Standing rules and style: `docs/working-agreement.md`. Rows and statuses: `python3 tools/pto orient`.
-Last updated: 11/29/2026 (chat 53, in progress: the undated rows are in, Flag Day in New York is off the default calendar; Montana's American Indian Heritage Day on the fourth Friday; published v0.7.69).
+Last updated: 11/29/2026 (chat 53: the undated rows are in, Flag Day in New York is off the default calendar; Montana's American Indian Heritage Day on the fourth Friday; published v0.7.69).
 
 ## The live page
 
@@ -21,17 +21,23 @@ Last updated: 11/29/2026 (chat 53, in progress: the undated rows are in, Flag Da
 
 ## Next chat opens here
 
-1. Lief reviews v0.7.67 and answers the questions below.
-2. Then PTO-017, PTO-122, PTO-185 in his order. All three wait on his decisions; nothing in 0.7 can be built without him.
+1. PTO-185, on his word of chat 53 (`decisions/PTO-185.md`, last entry): a state selector in Employer Holidays (between the year
+   pills and the categories, fills in as he types, off by default); a multi-select state filter in Events, US Observances, State
+   and local, below the divider under the default top rows; Day details names the states of an event shared by two or fewer,
+   otherwise "multi-state". Read `docs/page-notes.md`, `docs/patterns.md` and `docs/ux-invariants.md` first; screenshots in light
+   and dark; real clicks on both controls.
+2. Then PTO-017 and PTO-122, which wait on his decisions.
 3. PTO-218 (2.0): the scheduled pull. A one-time task rechecks West Virginia on 12/06/2026.
 
 ## Outstanding questions
 
-1. Settled in chat 53 (`decisions/PTO-219.md`): unverified rows stay as they are; Montana follows MCA 20-1-306(1)(f); New Jersey
-   Juneteenth follows the federal holiday.
-2. PTO-185: its details were shown to him in chat 53; he has not yet given the word to build.
-3. PTO-185 on his word: a state selector in Employer Holidays and a state filter in Events (`decisions/PTO-185.md`).
-4. Chat 53 (PTO-219): `build/source/state_days_added.tsv` holds his 49 reviewed rows; `_undated_review.tsv` lists all 56.
+1. PTO-185, not answered; the defaults in its decisions file are built if he says nothing: the Employer Holidays selector takes
+   one state, and choosing it offers that state's days off as a category beside Federal and Bank.
+2. Settled in chat 53 (`decisions/PTO-219.md`): the reviewed undated rows are in (`build/source/state_days_added.tsv`,
+   `_undated_review.tsv`); unverified rows stay as they are; Montana follows MCA 20-1-306(1)(f); New Jersey Juneteenth follows
+   the federal holiday; Flag Day in New York is a State and local event.
+3. `state_days.tsv` carries three hand edits (Oklahoma, Flag Day in New York, Montana and Texas) that a rerun of
+   `tools/state_merge.py` would undo; `on` rows of `state_days_added.tsv` need dates at a rollover.
 
 ## How the harvest runs (learned in chat 50)
 
