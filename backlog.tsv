@@ -122,6 +122,7 @@ PTO-215	Research	2.0		Open	backlog	A periodic agent that identifies and retrieve
 PTO-216	UX	2.0		Open	backlog	Personal Reminders: a preloaded set of custom icons to choose from when adding a reminder day (cake for a birthday, heart for an anniversary, and the like)				Lief, chat 50
 PTO-217	Calendar	2.0		Open	backlog	Days rooted in slavery or the Confederacy: decide whether and how the tool displays them (the harvested state days are kept in the data)				Lief, chat 50; reopens the chat 34 rule for display
 PTO-218	Maintenance	2.0		Open	backlog	State days: a scheduled task that pulls the state data on a regular basis (statutes, Michigan proclamations, Louisiana resolutions) and reruns the synthesis				Lief, chat 51; follows PTO-157
+PTO-223	Research	2.0		Open	backlog	Evaluate importing "what happened on this day" historic dates from Wikipedia, Tolkien, Star Wars, Star Trek, Blade Runner and Dune; check licensing; research other calendar genres and their dates for possible inclusion				Lief, chat 55
 PTO-048	Planner	3.0		Open	backlog	Accrual timeline	Medium	Medium	C13d	Depends on whether PTO accrues per pay period.
 PTO-049	Release	3.0		Open	backlog	Additional languages	Low	High	C15	US bank niche
 PTO-050	Planner	3.0		Open	backlog	Hours-based PTO planner (was half-day PTO)	Medium	High	S1	Excluded as an assumption in chat 1, never revisited.
