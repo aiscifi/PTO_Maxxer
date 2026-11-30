@@ -2,7 +2,7 @@
 # so a re-import cannot undo a review. Add rows at the end; a reversal is a new row or a removed one, with its reason in decisions/.
 # action: merge (event joins the event in `to`; its name becomes an alias, its places and dates carry over), move (to: category path),
 #   rescope (to: general, national, state, abroad), rename (to: new name), drop, tag (to: place code; value: day_off=yes|optional, city=),
-#   date (to: YYYY-MM-DD, the event's own date that year), unalias (to: one alias, or * for all of them), mark (to: solemn; a day of remembrance or mourning, shown with a ribbon icon after the name; says nothing of the tier), undate (to: YYYY-MM-DD, a date the event no longer keeps). rename value alias=no: the old name is not kept.
+#   date (to: YYYY-MM-DD, the event's own date that year), unalias (to: one alias, or * for all of them), mark (to: solemn; a day of remembrance or mourning, shown with a ribbon icon after the name; says nothing of the tier), undate (to: YYYY-MM-DD, a date the event no longer keeps), untag (to: a place code the event no longer has; a date kept only there goes too). rename value alias=no: the old name is not kept.
 #   tier (to: 2 Major: known nationally, most households take part; 3 Important: known nationally, many take part by choice; 4 Common: known nationally, some take part or the day is only noted;
 #   5 All others: not widely known, the default; 1 is Official / Employer, the federal holidays, which are not events, so no row may set it. Renumbered from 0 to 4 at PTO-172), list (to: a category the event is also listed in; its home stays `category`).
 #   rescope national tags the event with the home country; scope itself is computed from the place tags.
@@ -1776,3 +1776,4 @@ n	action	event	name	to	value	decided	note
 1768	tag	E04494	American Citizenship Day	US-PR	day_off=yes	Lief, chat 56 (PTO-262)	Puerto Rico public holiday, March 2; place code added on Lief's word
 1769	move	E04494	American Citizenship Day	usobs/State & local		Lief, chat 56 (PTO-262)	the move the Fable review could not make without a tag
 1770	move	E01156	International Bow Day	celeb/Home & lifestyle/Fashion & beauty		Lief, chat 56 (PTO-262)	Lief: hair bows
+1771	untag	E04034	Discovery Day	CA-NL		Lief, chat 57 (PTO-262)	Newfoundland keeps June Holiday on another date; Discovery Day is Yukon's alone
