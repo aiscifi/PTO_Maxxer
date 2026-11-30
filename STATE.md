@@ -8,7 +8,7 @@ it at 60 lines. Last updated: 11/30/2026, chat 55.
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.7.73**, version id `1796058876-6bbf`. The next publish label is **v0.7.74**.
+- Live version: **v0.7.74**, version id `1796059733-2011`. The next publish label is **v0.7.75**.
 - Every publish is in `publishes.tsv`. `v0.4.a` is the fallback page.
 
 ## Where the work stands
@@ -20,13 +20,15 @@ it at 60 lines. Last updated: 11/30/2026, chat 55.
 4. PTO-017 (v0.7.73, chat 55): two Haiku passes and a Sonnet check moved 302 calendarr events (curation rows 563 to 864;
    every agreed move and its verdict in `docs/data-sources/recat-pass/moves.tsv`). Not yet reviewed by Lief; the row is open.
    PTO-122: origin types are in `build/source/origin.tsv` (not read by the build). The origin search is held on his word (chat 55).
-   PTO-227: a Fable evaluation of every category and event, ordered in chat 55.
+   PTO-227 (v0.7.74, chat 55): the Fable review applied as curation rows 865 to 1639: 505 moves, 104 merges, 137 solemn
+   marks, 29 state tags, 11 new subcategories; 6,623 events. Not yet reviewed by Lief; the row is open.
 5. PTO-218 (2.0) is the scheduled pull; a one-time task rechecks West Virginia on 12/06/2026.
 
 ## Waiting on Lief
 
 1. PTO-017: 5 confirmed moves into State & local were not made, for want of a state tag (named in `decisions/PTO-017.md`).
-2. PTO-225 names the hours-based planner, PTO-050, which sits at 3.0 while PTO-225 is at 2.0.
+2. PTO-227: 108 flags the review did not act on (dates, names, tiers, non-days): `docs/data-sources/fable-review/flags.tsv`.
+3. PTO-225 names the hours-based planner, PTO-050, which sits at 3.0 while PTO-225 is at 2.0.
 
 ## Known gaps
 
