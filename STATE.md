@@ -8,7 +8,7 @@ it at 60 lines. Last updated: 11/30/2026, chat 56.
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.7.74**, version id `1796059733-2011`. The next publish label is **v0.7.75**.
+- Live version: **v0.7.75**, version id `1796069466-0e53`. The next publish label is **v0.7.76**.
 - Every publish is in `publishes.tsv`. `v0.4.a` is the fallback page.
 
 ## Where the work stands
@@ -28,7 +28,9 @@ it at 60 lines. Last updated: 11/30/2026, chat 56.
 ## Waiting on Lief
 
 1. PTO-122: when to lift the hold on the license column. Its display on the page is PTO-261 (0.8).
-2. The 108 flags the Fable review (PTO-227, closed) did not act on (dates, names, tiers, non-days): `docs/data-sources/fable-review/flags.tsv`.
+2. PTO-262 (Done, v0.7.75): the Fable flags remediated as curation rows 1640 to 1764; 6,604 events. Left for him, in
+   `decisions/PTO-262.md`: Buck O'Neil Day's date, American Citizenship Day (no Puerto Rico place code), weeks and months
+   entered as days, the July 6, 2028 eclipse, Discovery Day. 2028 dates of nth-weekday calendarr days are likely wrong beyond the flags.
 3. The reviews of chat 56 are in `docs/reviews/`; their 33 rows are PTO-228 to PTO-260. Open: whether `rollover-proposed.md`
    replaces `docs/rollover.md`; PTO-255, his ruling read as Christmas Eve with Christmas and New Year's Eve with New Year's.
 
