@@ -19,8 +19,8 @@ it at 60 lines. Last updated: 11/30/2026, chat 55.
 3. PTO-222 (Done, chat 54): one instruction file. `docs/working-agreement.md` is gone; its rules are in `CLAUDE.md`.
 4. PTO-017 (v0.7.73, chat 55): two Haiku passes and a Sonnet check moved 302 calendarr events (curation rows 563 to 864;
    every agreed move and its verdict in `docs/data-sources/recat-pass/moves.tsv`). Not yet reviewed by Lief; the row is open.
-   PTO-122: origin types are in `build/source/origin.tsv` (not read by the build). The origin search has not run: next.
-   PTO-224 follows both: evaluate a Fable curation pass.
+   PTO-122: origin types are in `build/source/origin.tsv` (not read by the build). The origin search is held on his word (chat 55).
+   PTO-227: a Fable evaluation of every category and event, ordered in chat 55.
 5. PTO-218 (2.0) is the scheduled pull; a one-time task rechecks West Virginia on 12/06/2026.
 
 ## Waiting on Lief
