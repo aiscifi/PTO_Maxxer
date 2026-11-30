@@ -30,6 +30,8 @@ it at 60 lines. Last updated: 11/30/2026, chat 55.
 1. PTO-122: when to lift the hold on the license column; its display on the page is a 0.8 row not yet written.
 2. The 108 flags the Fable review (PTO-227, closed) did not act on (dates, names, tiers, non-days): `docs/data-sources/fable-review/flags.tsv`.
 3. PTO-225 names the hours-based planner, PTO-050, which sits at 3.0 while PTO-225 is at 2.0.
+4. The three reviews of 11/30/2026 in `docs/reviews/` (0.8 UI/UX, code, rollover dry run): which proposed rows to create
+   (36 proposed, about 33 after overlaps), PTO-187 into PTO-204, and whether `rollover-proposed.md` replaces `docs/rollover.md`.
 
 ## Known gaps
 
