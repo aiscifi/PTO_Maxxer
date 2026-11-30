@@ -10,9 +10,9 @@ E00001	2A Day	organization		searched	unknown			https://www.daysoftheyear.com/day
 E00002	AAPI Women's Equal Pay Day	organization		searched	organization	National Asian Pacific American Women's Forum		https://napawf.org/?p=345	official	M
 E00003	Abolition Day	government		searched	unknown			https://thediplomaticinsight.com/french-guiana-commemorates-abolition-day	news	L
 E00004	Abolition of Slavery Day	government		searched	government	Harry S. Truman		https://www.presidency.ucsb.edu/documents/proclamation-2824-national-freedom-day	official	L
-E00005	Accelerate ACL Awareness Among Young Women Day	organization		pending						
+E00005	Accelerate ACL Awareness Among Young Women Day	organization		searched	unknown			https://nationaltoday.com/accelerate-acl-awareness-among-young-women-day/	aggregator	L
 E00006	African Liberation Day	organization		searched	organization	Organization of African Unity	1963	https://Www.Wikipedia.org/wiki/Africa_Day	wikipedia	M
-E00007	African World Heritage Day	organization	un	pending						
+E00007	African World Heritage Day	organization	un	searched	un	UNESCO		https://whc.unesco.org/en/news/1364/	official	M
 E00008	America Recycles Day	organization		searched	unknown			https://www.epa.gov/circulareconomy/america-recycles-day	official	L
 E00009	American Civil War	novelty	traditional	not researched						
 E00010	Amnesty International Day	organization		searched	organization	Amnesty International	1961	https://www.history.com/this-day-in-history/appeal-for-amnesty-campaign-launches	news	H
@@ -28,11 +28,11 @@ E00019	Battle of Gettysburg	novelty		not researched
 E00020	Battle of New Orleans	novelty	traditional	not researched						
 E00021	Battle of San Jacinto	government		merged						
 E00022	Battle of the Little Bighorn	novelty		not researched						
-E00023	Be the Impact Day	organization	novelty	pending						
+E00023	Be the Impact Day	organization	novelty	searched	unknown			https://www.michigan.gov/whitmer/news/proclamations/2022/11/02/november-2-2022-be-the-impact	official	L
 E00024	Beta Glucan Day	organization		searched	unknown			https://nationaltoday.com/beta-glucan-day/	aggregator	L
 E00025	Bike-to-Work Day	organization		searched	unknown			https://en.wikipedia.org/wiki/Bike-to-Work_Day	wikipedia	L
 E00026	Black Girl Day Off	novelty		not researched						
-E00027	Black Lives Matter Day	organization		pending						
+E00027	Black Lives Matter Day	organization		searched	organization	Black Lives Matter Global Network Foundation		https://blacklivesmatter.com/blm-day/	official	M
 E00028	Black Love Day	novelty		not researched						
 E00029	Black Marriage Day	novelty		not researched						
 E00030	Black Poetry Day	novelty		not researched						
@@ -46,8 +46,8 @@ E00037	Breast Cancer Awareness Day	organization		searched	unknown					L
 E00038	Buffalo Soldiers Day	organization	government	searched	government	President George H. W. Bush (Proclamation 6461)	1992	https://www.presidency.ucsb.edu/documents/proclamation-6461-buffalo-soldiers-day-1992	official	H
 E00039	Buy Nothing Day	organization		searched	organization	Adbusters (Kalle Lasn and Ted Dave)	1992	https://www.britannica.com/topic/Buy-Nothing-Day	none	M
 E00040	Car Free Day	organization		searched	unknown			https://wikipedia.com/wiki/Carfree_day	wikipedia	L
-E00041	Carl Garner Federal Lands Cleanup Day	government	organization	pending						
-E00042	Celebrate Bisexuality Day (Bi Visibility Day)	organization		pending						
+E00041	Carl Garner Federal Lands Cleanup Day	government	organization	searched	government	US Congress (Public Law 99-402)	1986	https://uscodeweb1.house.gov/statutes/pl/99/402.pdf	official	M
+E00042	Celebrate Bisexuality Day (Bi Visibility Day)	organization		searched	organization	Michael Page	1999	https://en.wikipedia.org/wiki/Celebrate_Bisexuality_Day	wikipedia	H
 E00043	Celebrate Your Elected Officials Day	novelty		not researched						
 E00044	Cesarean Section Day	novelty		not researched						
 E00045	Change Your Password Day	novelty		not researched						
@@ -59,7 +59,7 @@ E00050	Children of Fallen Patriots Day	organization		searched	organization	Falle
 E00051	Children with Alopecia Day	organization		searched	unknown			https://www.daysoftheyear.com/days/children-with-alopecia-day/	aggregator	L
 E00052	Children's Hospice Day	organization		searched	unknown			https://ehospice.com/inter_childrens_posts/celebrating-childrens-hospice-day/	news	L
 E00053	Chronic Fatigue Syndrome Day	organization		merged						
-E00054	Cigarettes are Hazardous to Your Health Day	organization		pending						
+E00054	Cigarettes are Hazardous to Your Health Day	organization		searched	unknown			https://nationaltoday.com/cigarettes-are-hazardous-to-your-health-day/	aggregator	L
 E00055	Cities for Life Day	organization		searched	organization	Comunita di Sant'Egidio		https://www.santegidio.org/pageID/3/langID/en/itemID/18760/On-30th-November-more-than-2000-cities-will-light-the-hope-of-a-world-without-the-death-penalty.html	official	H
 E00056	Clinical Trials Day	organization		searched	unknown			https://www.clinicaltrialsday.org/about	official	L
 E00057	Cloves Syndrome Awareness Day	organization		searched	organization	CLOVES Syndrome Community (clovessyndrome.org)		https://clovessyndrome.org/content-item/awareness-day/	official	L
@@ -70,10 +70,10 @@ E00061	Conservatorship and Guardianship Abuse Awareness Day	organization		search
 E00062	Cough Drop Day	novelty		not researched						
 E00063	Daisy Gatson Bates Day	government		searched	government	Arkansas General Assembly (Ark. Code 25-41-102)		https://law.justia.com/codes/arkansas/2017/title-25/chapter-41/section-25-41-102/index.html	official	M
 E00064	Data Privacy Day	organization		searched	organization	Council of Europe (Data Protection Day) and National Cyber Security Alliance (US)	2007	https://www.coe.int/web/data-protection/data-protection-day	official	M
-E00065	Day of Remembrance and Respect to Victims of the Communist Regime	government		pending						
+E00065	Day of Remembrance and Respect to Victims of the Communist Regime	government		searched	government	National Assembly of Bulgaria		https://bnr.bg/en/post/101594603/february-1-day-of-remembrance-and-respect-to-victims-of-the-communist-regime?page_1_3=8	news	M
 E00066	Day of Romas	organization		merged						
 E00067	Day of Silence	organization		searched	organization	Maria Pulzetti (University of Virginia) with GLSEN	1996	https://en.wikipedia.org/wiki/Day_of_Silence	wikipedia	M
-E00068	Day of the Imprisoned Writer	organization		pending						
+E00068	Day of the Imprisoned Writer	organization		searched	organization	PEN International	1981	https://en.wikipedia.org/wiki/Day_of_the_Imprisoned_Writer	wikipedia	M
 E00069	Day of the Liberation of Southern Africa	government		searched	organization	Southern African Development Community (SADC)	2019	https://www.sadc.int/latest-news/sadc-region-commemorates-first-southern-africa-liberation-day	official	M
 E00070	Democracy Day	government	un	searched	government	Nigerian Federal Government (President Muhammadu Buhari)	2018	https://statehouse.gov.ng/president-buhari-declares-june-12-the-new-democracy-day/	official	H
 E00071	Denim Day For Dementia	organization		searched	organization	Alzheimer Society of Ireland		https://www.alzheimer-europe.org/news/alzheimer-society-ireland-launches-denim-day-dementia	news	M
@@ -107,11 +107,11 @@ E00098	Global Energy Independence Day	organization	novelty	searched	unknown			ht
 E00099	Global Handwashing Day	organization	un	searched	organization	Global Handwashing Partnership	2008	https://globalhandwashing.org/global-handwashing-day/about-ghd/	official	H
 E00100	Global Iodine Deficiency Disorders Prevention Day	organization		searched	organization	International Council for Control of Iodine Deficiency Disorders		https://www.wikipedia.com/wiki/ICCIDD	wikipedia	M
 E00101	Global Omega-3 Day™	organization		searched	organization	GOED (Global Organization for EPA and DHA Omega-3)	2004	https://goedomega3.com/news/post/goed-celebrates-20-years-worldwide-leadership-global-omega-3-day	official	M
-E00102	Global Pay It Forward Day	organization	novelty	pending						
+E00102	Global Pay It Forward Day	organization	novelty	searched	organization	Pay It Forward Day (payitforwardday.com)		https://payitforwardday.com	official	L
 E00103	Global Recycling Day	organization		searched	organization	Bureau of International Recycling (Global Recycling Foundation)	2018	https://www.globalrecyclingday.com/?p=1314	official	M
 E00104	Global Wellness Day	organization		searched	organization	Belgin Aksoy (founder)		https://www.spabusiness.com/wellness-news/Belgin-Aksoy-prepares-to-mark-15-years-of-Global-Wellness-Day-on-Saturday-13-June/363032	news	M
-E00105	Gold Star Mother's Day	government		pending						
-E00106	Great American Meat Out Day	organization		pending						
+E00105	Gold Star Mother's Day	government		searched	government	US Congress (joint resolution)	1936	https://www.federalregister.gov/documents/2025/09/30/2025-19138/gold-star-mothers-and-familys-day-2025	official	M
+E00106	Great American Meat Out Day	organization		searched	organization	Farm Animal Rights Movement (FARM)	1985	https://en.wikipedia.com/wiki/Farm_Animal_Rights_Movement	wikipedia	M
 E00107	Great American Smokeout	organization		searched	organization	American Cancer Society	1977	https://www.cancer.org/healthy/stayawayfromtobacco/greatamericansmokeout/history-of-the-great-american-smokeout.html	official	H
 E00108	Greenpeace Day	organization		searched	organization	Greenpeace	1971	https://www.greenpeace.org/international/about/founders/	official	M
 E00109	Gun Appreciation Day	organization		searched	organization	Conservative gun-rights groups (2013 Gun Appreciation Day organizers)	2013	https://www.npr.org/sections/thetwo-way/2013/01/07/168800569/gun-appreciation-day-is-jan-19-conservative-groups-declare	news	M
@@ -123,7 +123,7 @@ E00114	Health and Happiness with Hypnosis Day	novelty		not researched
 E00115	Helen Keller Day	government		searched	government	US Congress (joint resolution, 1980) and President Jimmy Carter proclamation	1980	https://www.presidency.ucsb.edu/documents/proclamation-4767-helen-keller-day	official	M
 E00116	Hepatitis Testing Day	organization		searched	organization	US Department of Health and Human Services		https://www.hhs.gov/hepatitis/awareness-months-and-days/hepatitis-testing-day-may-19/index.html	official	M
 E00117	Herbalist Day	novelty		not researched						
-E00118	Herpes Awareness Day	organization		pending						
+E00118	Herpes Awareness Day	organization		searched	unknown			https://nationaltoday.com/herpes-awareness-day	aggregator	L
 E00119	Hiroshima Day	government	novelty	searched	unknown					L
 E00120	Holiday Food Drive for Needy Animals Day	organization	novelty	searched	organization	ASPCA (unconfirmed)		https://www.aspca.org/holiday-drive	official	L
 E00121	Holistic Therapy Day	novelty		not researched						
@@ -133,22 +133,22 @@ E00124	Human Rights Day	un		searched	un	UN General Assembly (Res. 423(V), 1950)	
 E00125	Humane Society Anniversary Day	organization		searched	organization	Humane Society of the United States	1954	https://humanesociety.org/blog/our-65th-anniversary-salute-our-founders	official	M
 E00126	IUGR Awareness Day	organization		searched	unknown			https://www.daysoftheyear.com/days/iugr-awareness-day/	aggregator	L
 E00127	Idaho Human Rights Day	government		searched	government	Idaho Legislature (1998 concurrent resolution HCR 049)	1998	https://legislature.idaho.gov/sessioninfo/1998/legislation/HCR049	official	M
-E00128	Inclusion Day	novelty	organization	pending						
+E00128	Inclusion Day	novelty	organization	searched	unknown			https://uia.org/node/75308	aggregator	L
 E00129	Independence From Meat Day	organization		searched	unknown			https://www.daysoftheyear.com/days/independence-from-meat-day/	aggregator	L
 E00130	Indigenous Resistance Day	novelty		not researched						
-E00131	Individual Rights Day	novelty	organization	pending						
+E00131	Individual Rights Day	novelty	organization	searched	unknown			https://thehansindia.com/life-style/individual-rights-day-august-29th-we-the-people-stand-up-for-them--559207	news	L
 E00132	Insect Repellent Awareness Day	organization	novelty	searched	unknown			https://www.daysoftheyear.com/days/insect-repellent-awareness-day/	aggregator	L
 E00133	International Allyship Day	novelty		not researched						
 E00134	International Angelman Day	organization		searched	organization	Angelman Syndrome Foundation		https://www.angelman.org/iad	official	M
 E00135	International Animal Rights Day	organization	novelty	searched	organization	International League of Animal Rights		https://centralasiaclimateportal.org/event/international-day-of-action-for-the-adoption-of-the-declaration-of-animal-rights-international-animal-rights-day/	news	L
 E00136	International Ataxia Awareness Day	organization		searched	unknown			https://ataxia.org/iaad	official	L
-E00137	International Awareness Day for Chronic Immunological and Neurological Diseases	organization		pending						
+E00137	International Awareness Day for Chronic Immunological and Neurological Diseases	organization		searched	unknown			https://en.wikipedia.org/wiki/International_May_12th_Awareness_Day	wikipedia	L
 E00138	International Birth Registration Day	un	organization	searched	unknown			https://www.daysoftheyear.com/days/international-birth-registration-day/	aggregator	L
 E00139	International Book Giving Day	organization		searched	unknown			https://cbcbooks.org/cbc_event/international-book-giving-day/	official	L
-E00140	International Child Helpline Day	organization		pending						
+E00140	International Child Helpline Day	organization		searched	organization	Child Helpline International		https://childhelplineinternational.org/about/history/	official	M
 E00141	International Childhood Cancer Day	organization		searched	organization	ICCCPO (with SIOP)		https://internationalchildhoodcancerday.org/	official	M
 E00142	International Civility For the Girl Child Day	novelty	organization	searched	unknown			https://myearthisone.blogspot.com/2024/10/international-civility-for-girl-child.html	none	L
-E00143	International Coastal CleanUp Day	organization		pending						
+E00143	International Coastal CleanUp Day	organization		searched	organization	Ocean Conservancy	1986	https://fws.gov/event/international-coastal-cleanup-day	official	H
 E00144	International Computer Security Day	novelty		not researched						
 E00145	International Condom Day	novelty		not researched						
 E00146	International Conscientious Objectors Day	organization		searched	organization	War Resisters' International		https://www.warresisters.org/history-conscientious-objectors-day	official	M
@@ -161,7 +161,7 @@ E00152	International Day for Street Children	un		searched	organization	Consortiu
 E00153	International Day of Acceptance	novelty	organization	searched	unknown			https://www.nationaldaycalendar.com/international/international-day-of-acceptance-january-20	aggregator	L
 E00154	International Day of Action Against Canadian Seal Slaughter	organization		searched	organization	Friends of Animals		https://friendsofanimals.org/news/international-day-of-protest-against-canadas-seal-hunt/	official	M
 E00155	International Day of Action For Rivers	organization		searched	organization	International Rivers		https://www.internationalrivers.org/take-action/international-day-of-action-for-rivers/	official	H
-E00156	International Day of Action for Elephants in Zoos	organization		pending						
+E00156	International Day of Action for Elephants in Zoos	organization		searched	organization	In Defense of Animals (idausa.org)		https://idausa.org/international-day-action-elephants-zoos/	official	M
 E00157	International Day of Action on Women’s Health	organization		searched	organization	Women's Global Network for Reproductive Rights	1987	https://may28.org/?p=48	official	M
 E00158	International Day of Clean Air	un		merged						
 E00159	International Day of Commemoration and Dignity of the Victims of the Crime of Genocide	un		searched	un	UN General Assembly	2015	https://digitallibrary.un.org/record/804643/files/A_RES_69_323-EN.pdf	official	H
@@ -175,16 +175,16 @@ E00166	International Donor Conception Awareness Day	organization		searched	unkno
 E00167	International Dwarfism Awareness Day	organization		searched	unknown			https://nationaldaycalendar.com/celebrations/international-dwarfism-awareness-day-october-25	aggregator	L
 E00168	International Ear Care Day	organization		merged						
 E00169	International Emergency Kit Day	novelty		not researched						
-E00170	International Epilepsy Day	organization		pending						
+E00170	International Epilepsy Day	organization		searched	organization	International Bureau for Epilepsy (IBE) with ILAE	2015	https://www.ibe-epilepsy.org/initiatives/international-epilepsy-day/	official	H
 E00171	International Fetal Alcohol Spectrum Disorders Awareness Day	organization		searched	unknown			https://www.cdc.gov/mmwr/preview/mmwrhtml/mm6434a7.htm	official	L
 E00172	International Holocaust Remembrance Day	un		searched	un	United Nations General Assembly	2005	https://digitallibrary.un.org/record/559922	official	H
-E00173	International Homeless Animals Day	organization	novelty	pending						
+E00173	International Homeless Animals Day	organization	novelty	searched	unknown			https://dayspedia.com/wf/calendar/holiday/3147/	aggregator	L
 E00174	International Integrative Health Day	organization		searched	unknown			https://muih.edu/news/maryland-university-of-integrative-health-celebrates-international-integrative-health-day	news	L
 E00175	International Kangaroo Care Awareness Day	organization		searched	unknown			https://www.nationaldaycalendar.com/international/international-kangaroo-care-awareness-day-may-15	aggregator	L
 E00176	International Microvolunteering Day	organization	novelty	searched	unknown			https://smileymovement.org/news/international-microvolunteering-day	news	L
 E00177	International Mind-Body Wellness Day	novelty		not researched						
 E00178	International Mobile Phone Recycling Day	organization	novelty	searched	organization	Jane Goodall Institute		https://news.janegoodall.org/2016/01/26/call-to-action-jgis-international-day-for-mobile-phone-recycling/	official	M
-E00179	International Myalgic Encephalomyelitis Awareness Day	organization		pending						
+E00179	International Myalgic Encephalomyelitis Awareness Day	organization		searched	unknown			https://en.wikipedia.org/wiki/International_May_12th_Awareness_Day	wikipedia	L
 E00180	International No Diet Day	organization	novelty	searched	organization		1992	https://www.Wikipedia.org/wiki/International_No_Diet_Day	wikipedia	L
 E00181	International Noise Awareness Day	organization		searched	organization	Center for Hearing and Communication	1996	https://noiseawareness.org/about/about-inad/	official	M
 E00182	International Non-Binary Peoples Day	novelty		not researched						
@@ -193,14 +193,14 @@ E00184	International Plastic Bag Free Day	organization	novelty	searched	organiza
 E00185	International Race Relations Day	organization	novelty	searched	unknown			https://www.daysoftheyear.com/days/international-race-relations-day/	aggregator	L
 E00186	International Red Shoe Day	organization		searched	unknown			https://www.daysoftheyear.com/days/international-red-shoe-day/	aggregator	L
 E00187	International Reducing CO2 Emissions Day	novelty		not researched						
-E00188	International Repetitive Strain Injury Awareness Day	organization		pending						
+E00188	International Repetitive Strain Injury Awareness Day	organization		searched	unknown			https://cupe.ca/node/282431	news	L
 E00189	International Right To Know Day	organization	un	searched	organization	Freedom of information advocates	2002	https://www.freedominfo.org/regions/global/rtk-day	news	L
-E00190	International Romani Day	organization		pending						
+E00190	International Romani Day	organization		searched	organization	First World Romani Congress	1971	https://en.wikipedia.org/wiki/International_Romani_Day	wikipedia	H
 E00191	International Scurvy Awareness Day	novelty	organization	searched	unknown			https://www.daysoftheyear.com/days/scurvy-awareness-day/	aggregator	L
 E00192	International Self Care Day	organization		searched	organization	International Self-Care Foundation (not named in results)		https://www.iapo.org.uk/node/15340	news	L
 E00193	International Skin Pigmentation Day	novelty		not researched						
 E00194	International Stuttering Awareness Day	organization		searched	unknown			https://EN.wikipedia.com/wiki/International_Stuttering_Awareness_Day	wikipedia	L
-E00195	International Survivors of Suicide Loss Day	organization		pending						
+E00195	International Survivors of Suicide Loss Day	organization		searched	organization	American Foundation for Suicide Prevention		https://afsp.org/survivorday	official	M
 E00196	International Thalassaemia Day	organization		searched	organization	Thalassaemia International Federation		https://thalassaemia.org.cy/el/about/tif	official	M
 E00197	International Volunteer Day	un		searched	un	United Nations General Assembly	1985	https://unv.org/node/13627	official	H
 E00198	International Women of Color Day	organization		searched	unknown			https://www.coaccess.com/iwocday/	official	L
@@ -221,9 +221,9 @@ E00212	MISTR's National PrEP Day	organization		searched	organization	MISTR	2025	
 E00213	MPS Awareness Day	organization		searched	unknown					L
 E00214	Malala Day	un		searched	un	UN (Youth Envoy)	2013	https://www.un.org/youthenvoy/2013/09/envoy-on-youth-ahmad-alhendawi-addresses-malala-day-youth-assembly/	official	M
 E00215	Marine Mammal Rescue Day	organization	novelty	searched	unknown			https://www.daysoftheyear.com/days/marine-mammal-rescue-day/	aggregator	L
-E00216	Martyrs' Day	government		pending						
-E00217	Menstrual Hygiene Day	organization	un	pending						
-E00218	Meth Awareness Day	organization		pending						
+E00216	Martyrs' Day	government		searched	unknown			https://Www.Wikipedia.org/wiki/Martyrs%27_Day_(India)	wikipedia	L
+E00217	Menstrual Hygiene Day	organization	un	searched	organization	WASH United	2014	https://menstrualhygieneday.org/about	official	H
+E00218	Meth Awareness Day	organization		searched	government	President George W. Bush (proclamation)	2006	https://georgewbush-whitehouse.archives.gov/news/releases/2006/11/text/20061128.html	official	H
 E00219	Microtia Awareness Day	organization		searched	unknown			https://hearandnow.cochlear.com/hearing-solutions/cochlear-implants/november-9-is-now-national-microtia-awareness-day/	news	L
 E00220	Multiple Personality Day	novelty		not researched						
 E00221	Ménière's Disease Awareness Day	organization		searched	unknown			https://nationaltoday.com/menieres-disease-awareness-day/	aggregator	L
@@ -232,11 +232,11 @@ E00223	NF Awareness Day	organization		searched	unknown			https://ctf.org/?p=4220
 E00224	National ASL Day	government	novelty	searched	unknown			https://www.dgs.ca.gov/CCDA/News/Page-Content/California-Commission-on-Disability-Access-News-List-Folder/American-Sign-Language-Day	official	L
 E00225	National Adopt A Shelter Pet Day	organization	novelty	searched	unknown			https://www.nationaldaycalendar.com/celebrations/national-adopt-a-shelter-pet-day-april-30	aggregator	L
 E00226	National Adoption Day	organization		searched	organization	Dave Thomas Foundation for Adoption	2000	https://davethomasfoundation.org/wp-content/uploads/2019/08/NationalAdoptionDay_Overview.pdf	official	H
-E00227	National Adverse Drug Event Awareness Day	organization		pending						
+E00227	National Adverse Drug Event Awareness Day	organization		searched	organization	American Society of Pharmacovigilance		https://www.biospace.com/american-society-of-pharmacovigilance-amplifies-coordinated-efforts-on-third-annual-national-adverse-drug-event-day	news	M
 E00228	National Alcohol Screening Day	organization		searched	organization	Screening for Mental Health		https://niaaa.nih.gov/news-events/news-releases/national-alcohol-screening-day-april-6-national-wake-call-april-4-media-briefing-kick-event	official	M
 E00229	National American Red Cross Founder’s Day	organization		searched	organization	Clara Barton (American Red Cross)	1881	https://www.redcross.org/about-us/news-and-events/news/happy-birthday-clara-barton.html	official	H
-E00230	National Amyloidosis Day	organization		pending						
-E00231	National Animal Advocacy Day	organization	novelty	pending						
+E00230	National Amyloidosis Day	organization		searched	unknown			https://nationaltoday.com/national-amyloidosis-day/	aggregator	L
+E00231	National Animal Advocacy Day	organization	novelty	searched	unknown			https://www.aspca.org/news/national-animal-advocacy-day-raise-your-voice-animals	news	L
 E00232	National Animal Disaster Preparedness Day	organization	novelty	searched	unknown			https://www.akc.org/press-releases/akc-reunite-encourages-pet-owners-to-create-a-plan-on-national-animal-disaster-preparedness-day/	news	L
 E00233	National Arielle K. Sterrett Day	organization	novelty	searched	unknown			https://www.daysoftheyear.com/days/national-arielle-k-sterrett-day/	aggregator	L
 E00234	National Asian and Pacific Islander HIV/AIDS Awareness Day	organization		searched	unknown			https://www.cdc.gov/hiv/library/awareness/napihaad.html	official	L
@@ -248,9 +248,9 @@ E00239	National Black Girl Magic Day	novelty		not researched
 E00240	National Black HIV/AIDS Awareness Day	organization		searched	unknown		1999	https://hivinfo.nih.gov/understanding-hiv/hiv-aids-awareness-days/national-black-hivaids-awareness-day	official	L
 E00241	National Black Literacy Day	organization		searched	organization	Chicago bookstore owner (name not in results)	2021	https://www.publishersweekly.com/pw/by-topic/industry-news/bookselling/article/85435-chicago-bookstore-launches-national-black-literacy-day.html	news	M
 E00242	National Black Women in Jazz And The Arts Day	novelty		not researched						
-E00243	National Borinqueneers Day	government		pending						
+E00243	National Borinqueneers Day	government		searched	government	US Congress (resolution; not confirmed in results)		https://www.nbcnews.com/news/latino/puerto-rican-military-veterans-will-now-celebrate-national-borinqueneers-day-n1252653	news	M
 E00244	National Brush Day	novelty		not researched						
-E00245	National Button Battery Awareness Day	organization		pending						
+E00245	National Button Battery Awareness Day	organization		searched	organization	European Portable Battery Association (EPBA)		https://www.epbaeurope.net/news/12-june-button-battery-awareness-day	news	L
 E00246	National COVID-19 Day	novelty		not researched						
 E00247	National Cancer Survivor’s Day	organization		searched	unknown			https://en.wikipedia.org/wiki/National_Cancer_Survivors_Day	wikipedia	L
 E00248	National Celiac Disease Awareness Day	organization		searched	government	US Senate		https://www.beyondceliac.org/blog/us-senate-designates-september-13th-as-national-celiac-awareness-day/	news	M
@@ -273,11 +273,11 @@ E00264	National Day of Community Service	government		searched	unknown			https://
 E00265	National Day of Dialogue	novelty	organization	searched	organization	Ideos Institute		https://historythroughphilately.blogspot.com/2025/01/national-day-of-dialogue-us.html	news	M
 E00266	National Day of Life, Peace and Justice	novelty		not researched						
 E00267	National Day of Solidarity with Muslim Arab and South Asian Immigrants	novelty	organization	searched	unknown			https://www.daysoftheyear.com/days/solidarity-with-muslim-arab-and-south-asian-immigrants/	aggregator	L
-E00268	National Day of the Deployed	government		pending						
-E00269	National Depression Screening Day	organization		pending						
+E00268	National Day of the Deployed	government		searched	organization	Soldiers' Angels		https://soldiersangels.org/the-story-behind-the-day-of-the-deployed/	official	M
+E00269	National Depression Screening Day	organization		searched	organization	Mental Health America		https://www.mhanational.org/national-depression-screening-day	official	M
 E00270	National Disability Independence Day	organization	government	searched	unknown			https://obamawhitehouse.archives.gov/the-press-office/2015/07/26/anniversary-americans-disabilities-act-2015	official	L
 E00271	National Dog Fighting Awareness Day	organization		searched	organization	ASPCA		https://www.aspca.org/about-us/press-releases/aspca-declares-april-8-national-dog-fighting-awareness-day	official	H
-E00272	National Donate a Book Day	organization	novelty	pending						
+E00272	National Donate a Book Day	organization	novelty	searched	organization	Book of the Month Club		https://www.prnewswire.com/news-releases/book-of-the-month-club-launches-first-ever-national-donate-a-book-day-119311819.html	news	H
 E00273	National Donor Day	organization		searched	unknown			https://www.donatelifevirginia.org/recent-news/national-donor-day/	none	L
 E00274	National Dress in Blue Day	organization		searched	organization	Colorectal Cancer Alliance		https://colorectalcancer.org/node/1290	official	M
 E00275	National Dump the Pump Day	organization	novelty	searched	organization	American Public Transportation Association (APTA)	2008	https://www.metro-magazine.com/news/apta-sponsored-dump-the-pump-coming-june-20	news	M
@@ -285,19 +285,19 @@ E00276	National Emergency Number Day	government	novelty	searched	government	Pres
 E00277	National Family Health & Fitness Day USA	organization		searched	organization	National Recreation and Park Association (NRPA)		https://nrpa.org/familyfitness	official	M
 E00278	National Family Health History Day	government		searched	government	US Surgeon General (HHS)	2004	https://www.womenshealth.gov/node/602	official	M
 E00279	National Fire Pup Day	novelty		not researched						
-E00280	National Food Bank Day	organization	novelty	pending						
-E00281	National Former Prisoner of War Recognition Day	government		pending						
+E00280	National Food Bank Day	organization	novelty	searched	organization	St. Mary's Food Bank		https://nationaldaycalendar.com/founders/st-marys-food-bank	aggregator	M
+E00281	National Former Prisoner of War Recognition Day	government		searched	government	US Congress (law) and US presidents (annual proclamation)		https://www.federalregister.gov/documents/full_text/html/2025/04/22/2025-06962.html	official	M
 E00282	National Foster Care Day	organization		searched	unknown			https://nationaldaycalendar.com/celebrations/national-foster-care-day-first-tuesday-in-may	aggregator	L
 E00283	National Fragile X Awareness Day	organization		searched	organization	FRAXA Research Foundation		https://www.fraxa.org/fragile-x-awareness-day-origins-tribute/	official	M
-E00284	National Freedom Day	government		pending						
+E00284	National Freedom Day	government		searched	government	President Harry S. Truman (proclamation); US Congress (joint resolution)		https://www.trumanlibrary.gov/library/proclamations/2824/national-freedom-day	official	M
 E00285	National Freedom to Marry Day	organization		searched	organization	Freedom to Marry	2001	https://en.wikipedia.org/wiki/National_Freedom_to_Marry_Day	wikipedia	M
-E00286	National Grateful Patient Day	organization	novelty	pending						
+E00286	National Grateful Patient Day	organization	novelty	searched	unknown			https://nationaldaycalendar.com/national-grateful-patient-day-september-7/	aggregator	L
 E00287	National Grief Awareness Day	organization		searched	unknown			https://www.purdue.edu/newsroom/purduetoday/2023/Q3/national-grief-awareness-day-recognized-annually-on-aug-30	news	L
 E00288	National Grill Safety Day	organization	novelty	searched	organization	Hearth, Patio & Barbecue Association		https://www.hpba.org/Resources/PressRoom/ID/1664/Four-Grill-Safety-Tips-for-the-Fourth-July	official	L
 E00289	National HIV Testing Day	organization		searched	organization	National Association of People With AIDS	1995	https://webharvest.gov/peth04/20041015010859/http:/omhrc.gov/hivaidsobservances/nhtd/anhtd.html	official	H
 E00290	National HIV Vaccine Awareness Day	organization		merged						
 E00291	National HIV/AIDS and Aging Awareness Day	organization		searched	organization	CDC		https://www.hiv.gov/events/awareness-days/aging	official	M
-E00292	National Hairstylist Mental Health Awareness Day	organization	novelty	pending						
+E00292	National Hairstylist Mental Health Awareness Day	organization	novelty	searched	unknown			https://www.salontoday.com/news/sexyhair-announces-mental-health-america-partnership	news	L
 E00293	National Healthcare Decisions Day	organization		searched	organization	Nathan Kottkamp		https://theconversationproject.org/nhdd/origins/	official	H
 E00294	National Healthy Fats Day	novelty		not researched						
 E00295	National Heart Valve Disease Awareness Day	organization		searched	organization	Alliance for Aging Research	2017	https://www.agingresearch.org/news/first-ever-national-heart-valve-disease-awareness-day-set-for-february-22-2017/	official	M
@@ -306,7 +306,7 @@ E00297	National Henry C. Ramos Day	novelty		not researched
 E00298	National Hire A Veteran Day	organization		searched	unknown			https://www.military.com/veteran-jobs/career-advice/national-hire-a-veteran-day	news	L
 E00299	National Honor Our LGBT Elders Day	organization		searched	unknown			https://www.glad.org/national-honor-our-lgbt-elders-day	news	L
 E00300	National Hope for Henry Day	organization	novelty	searched	organization	Hope for Henry (Children's National foundation program)		https://foundation.childrensnational.org/about-us/read-our-blog/2013/november/hope-for-henry-10-years-10000-smiles	official	M
-E00301	National Hospital Day	organization		pending						
+E00301	National Hospital Day	organization		searched	unknown			https://archives.sharlothallmuseum.org/articles/days-past-articles/1/celebrating-national-hospital-day	none	L
 E00302	National Human Trafficking Awareness Day	government		searched	government	US Congress (Senate concurrent resolution S.Con.Res.40, 110th Congress)	2007	https://www.congress.gov/110/bills/sconres40/BILLS-110sconres40ats.pdf	official	M
 E00303	National Hydration Day	novelty		not researched						
 E00304	National Immigrants Day	novelty		not researched						
@@ -322,9 +322,9 @@ E00313	National Loving Day	organization	novelty	searched	organization	Ken Tanabe
 E00314	National Make A Difference Day	organization		searched	organization	USA Weekend magazine		https://thewaltdisneycompany.com/press-releases/usa-weekend-magazine-and-the-walt-disney-company-announce-unprecedented-collaboration-to-inspire-volunteers/	news	M
 E00315	National Mammography Day	organization		searched	government	US President (Proclamation 6746)	1994	https://www.presidency.ucsb.edu/documents/proclamation-6746-national-mammography-day-1994	official	M
 E00316	National Mantra Day	novelty		not researched						
-E00317	National Mechanical Dry Eye Day	organization	novelty	pending						
-E00318	National Medal of Honor Day	government		pending						
-E00319	National Mesothelioma Awareness Day	organization		pending						
+E00317	National Mechanical Dry Eye Day	organization	novelty	searched	organization	BioTissue	2020	https://biotissue.com/news/first-annual-national-mechanical-dry-eye-day-is-may-19-2020/	official	M
+E00318	National Medal of Honor Day	government		searched	government	US Congress	1990	https://www.govinfo.gov/content/pkg/STATUTE-104/pdf/STATUTE-104-Pg2783.pdf	official	H
+E00319	National Mesothelioma Awareness Day	organization		searched	government	US House of Representatives (H.Res. 771)	2010	https://mccollum.house.gov/press-release/national-mesothelioma-awareness-day-passes-house-representatives	official	H
 E00320	National Minority Donor Awareness Day	organization	novelty	searched	unknown			https://www.esiason.org/?p=946	news	L
 E00321	National Missing Children’s Day	government		searched	government	US President Ronald Reagan (proclamation 5064)	1983	https://www.presidency.ucsb.edu/documents/proclamation-5064-missing-children-day-1983	official	M
 E00322	National Missing Persons Day	government		searched	unknown			https://www.ibtimes.com/national-missing-persons-day-opportunity-shine-light-some-forgotten-cases-3389423	news	L
@@ -353,7 +353,7 @@ E00344	National Pro-Life T Shirt Day	novelty		not researched
 E00345	National Psychotherapy Day	novelty	organization	searched	unknown			https://prnewswire.com/news-releases/support-national-psychotherapy-day-september-25-with-goodtherapyorg-and-the-psychotherapy-foundation-170074256.html	news	L
 E00346	National Puppy Mill Survivor Day	organization	novelty	searched	unknown			https://www.daysoftheyear.com/days/national-puppy-mill-survivor-day/	aggregator	L
 E00347	National Recycling Day	novelty		merged						
-E00348	National Religious Freedom Day	government		pending						
+E00348	National Religious Freedom Day	government		searched	government	US Congress (joint resolution)	1993	https://www.congress.gov/103/statute/STATUTE-107/STATUTE-107-Pg2299.pdf	official	H
 E00349	National Renewable Energy Day	novelty		not researched						
 E00350	National Ribbon Skirt Day	novelty		not researched						
 E00351	National Rural Health Day	organization	government	searched	organization	National Organization of State Offices of Rural Health		https://odphp.health.gov/news/blog/2018/11/power-rural-improve-health	official	M
@@ -385,20 +385,20 @@ E00376	National Toothache Day	novelty		not researched
 E00377	National Transgender Children Day	organization	novelty	searched	unknown			https://www.latestly.com/lifestyle/festivals-events/national-transgender-children-day-2025-date-history-significance-and-other-key-facts-about-the-us-event-supporting-trans-kids-7168153.html	news	L
 E00378	National Triglycerides Day	novelty		not researched						
 E00379	National Tuberous Sclerosis Day	organization		merged						
-E00380	National Vet Girls ROCK Day	organization	novelty	pending						
+E00380	National Vet Girls ROCK Day	organization	novelty	searched	organization	Vet Girls RISE		https://wearethemighty.com/news/this-new-nationally-recognized-day-for-women-veterans-almost-snuck-by-us	news	M
 E00381	National Voter Registration Day	organization		searched	organization	Rock the Vote and NVRD coalition partners	2012	https://nationalvoterregistrationday.org/about/	official	M
 E00382	National Wear Red Day	organization		searched	organization	American Heart Association		https://heart.org/en/around-the-aha/wearing-red-on-friday-is-just-one-step-to-help-fight-heart-disease	official	H
 E00383	National Whistleblower Day	organization		searched	government	US Senate (Sens. Chuck Grassley and Ron Wyden)	2014	https://www.grassley.senate.gov/news/news-releases/grassley-celebrates-10th-annual-national-whistleblower-appreciation-day	official	M
 E00384	National Without a Scalpel Day	novelty		not researched						
-E00385	National Women Touched By Addiction Day	organization		pending						
+E00385	National Women Touched By Addiction Day	organization		searched	unknown			https://www.gatewayfoundation.org/?p=236773	none	L
 E00386	National Women and Girls HIV/AIDS Awareness Day	organization		searched	government	U.S. Department of Health and Human Services		https://www.hiv.gov/events/awareness-days/women-and-girls	official	M
 E00387	National Work From Home for Wellness Day	novelty		not researched						
 E00388	National Wreaths Across America Day	organization		searched	organization	Wreaths Across America		https://en.Wikipedia.com/wiki/Wreaths_Across_America	wikipedia	H
 E00389	National Write to Congress Day	organization	novelty	searched	unknown			https://www.daysoftheyear.com/days/national-write-to-congress-day/	aggregator	L
 E00390	National Youth HIV and AIDS Awareness Day	organization		searched	unknown			https://advocatesforyouth.org/nyhaad/common-questions	news	L
-E00391	Native Americans' Day	government		pending						
+E00391	Native Americans' Day	government		searched	unknown			https://www.pbs.org/newshour/politics/biden-is-first-president-to-mark-indigenous-peoples-day	news	L
 E00392	Native Women's Equal Pay Day	organization		searched	unknown			https://www.equalrights.org/news/native-womens-equal-pay-day-nov-30-highlights-wage-gaps-for-native-american-women/	news	L
-E00393	Navajo Code Talkers Day	government		pending						
+E00393	Navajo Code Talkers Day	government		searched	government	President Ronald Reagan (proclamation 4954)	1982	https://www.presidency.ucsb.edu/documents/proclamation-4954-national-navaho-code-talkers-day	official	M
 E00394	Necrotizing Fasciitis Awareness Day	organization		searched	unknown			https://governor.vermont.gov/governor/sites/scott/files/documents/19-065%20Necrotizing%20Fasciitis%20Awareness%20Day.pdf	official	L
 E00395	Nelson Mandela International Day	un		searched	un	UN General Assembly	2009	https://digitallibrary.un.org/record/670781	official	H
 E00396	No Limits for Deaf Children Day	organization		searched	unknown			https://nbclosangeles.com/on-air/no-limits-for-deaf-children/63467	news	L
@@ -408,7 +408,7 @@ E00399	Occupational Safety & Health Day	un		merged
 E00400	Om Day	novelty		not researched						
 E00401	One Boston Day	government	organization	searched	government	City of Boston (Mayor Martin Walsh)	2014	https://www.boston.gov/civic-engagement/one-boston-day	official	M
 E00402	Oneofusismissing Day	novelty		not researched						
-E00403	Operation Iraqi Freedom Day	novelty	government	pending						
+E00403	Operation Iraqi Freedom Day	novelty	government	searched	government	Barack Obama (2012 presidential proclamation, National Day of Honor)	2012	https://obamawhitehouse.archives.gov/the-press-office/2012/03/19/presidential-proclamation-national-day-honor	official	L
 E00404	Organ Donor Day	organization		merged						
 E00405	PTSD Awareness Day	organization		searched	unknown			https://Www.Wikipedia.org/wiki/National_PTSD_Awareness_Day	wikipedia	L
 E00406	Paget’s Awareness Day	organization		searched	organization	Paget's Association	2019	https://paget.org.uk/pagets-awareness-day	official	M
@@ -423,7 +423,7 @@ E00414	Prisoners for Peace Day	novelty	organization	searched	organization	War Re
 E00415	Pulse Night of Remembrance	organization	novelty	searched	unknown		2017	https://www.npr.org/sections/thetwo-way/2017/06/12/532631281/one-year-after-pulse-shooting-orlando-honors-those-who-died	news	L
 E00416	Purple Day	organization		searched	organization	Cassidy Megan	2008	https://Www.wikipedia.org/wiki/Purple_Day	wikipedia	H
 E00417	Purple Up Day	organization		searched	unknown			https://www.af.mil/News/Article-Display/Article/717752/get-your-purple-on-to-recognize-military-children/	news	L
-E00418	RAINN Day	organization		pending						
+E00418	RAINN Day	organization		searched	organization	RAINN		https://rainn.org/rainnday	official	H
 E00419	Rainbow Baby Day	novelty		not researched						
 E00420	Rare Disease Day	organization		searched	organization	EURORDIS (European Organisation for Rare Diseases)	2008	https://www.rarediseaseday.org/what-is-rare-disease-day/	official	H
 E00421	Red Hand Day	organization		searched	organization	Coalition to Stop the Use of Child Soldiers	2002	https://EN.wikipedia.com/wiki/Red_Hand_Day	wikipedia	M
@@ -431,17 +431,17 @@ E00422	Red Nose Day (Comic Relief)	organization		searched	organization	Comic Rel
 E00423	Remember the Maine Day	novelty		not researched						
 E00424	Remembrance Day	government		searched	government	King George V (Armistice Day, 1919); Parliament of Canada	1919	https://www.canada.ca/en/department-national-defence/services/military-history/history-heritage/remembrance-ceremony/2.html	official	M
 E00425	Restless Legs Awareness Day	organization		searched	organization	Willis-Ekbom Disease Foundation (formerly RLS Foundation)	2012	https://prnewswire.com/news-releases/restless-legs-syndrome-awareness-day-to-be-held-on-september-23-2012-170575206.html	news	M
-E00426	Rheumatoid Arthritis Awareness Day	organization		pending						
-E00427	Ride To Work Day	organization	novelty	pending						
+E00426	Rheumatoid Arthritis Awareness Day	organization		searched	organization	Rheumatoid Patient Foundation	2013	https://www.prnewswire.com/news-releases/first-awareness-day-for-rheumatoid-arthritis-established-by-rheumatoid-patient-foundation-187865421.html	news	H
+E00427	Ride To Work Day	organization	novelty	searched	unknown			https://en.wikipedia.org/wiki/Ride_to_Work	wikipedia	L
 E00428	Roe V. Wade	novelty		not researched						
 E00429	Rural Transit Day	organization		searched	organization	National Rural Transit Assistance Program		https://www.nationalrtap.org/News/Rural-Transit-Day	official	M
 E00430	Safety Pup Day	novelty		not researched						
 E00431	Salvation Army Day	organization		searched	unknown			https://nationaltoday.com/salvation-army-day/	aggregator	L
 E00432	School Day of Non-violence and Peace	un		searched	unknown			https://en.wikipedia.org/wiki/School_Day_of_Non-violence_and_Peace	wikipedia	L
 E00433	Self-Injury Awareness Day	organization		searched	organization	S.A.F.E. Alternatives		https://wikipedia.com/wiki/Self-injury_Awareness_Day	wikipedia	M
-E00434	Shades for Migraine	organization	novelty	pending						
+E00434	Shades for Migraine	organization	novelty	searched	unknown			https://migrainetrust.org/news/shades-for-migraine-how-it-started-and-how-its-going/	official	L
 E00435	Signing of the Peace Accords	novelty	government	searched	unknown					L
-E00436	Silver Star Banner Day	government		pending						
+E00436	Silver Star Banner Day	government		searched	organization	The Silver Star Families of America		https://en.wikipedia.org/wiki/The_Silver_Star_Families_of_America	wikipedia	M
 E00437	Sleep Apnea Awareness Day	organization		searched	unknown			https://dayspedia.com/ca/calendar/holiday/4294/	aggregator	L
 E00438	Sleep Awareness Month	organization		searched	unknown			https://www.thensf.org/2026-dates-sleep-awareness-week/	official	L
 E00439	Smart Irrigation Month	organization		searched	organization	Irrigation Association	2006	https://www.congress.gov/109/crec/2006/06/08/152/72/modified/CREC-2006-06-08-pt1-PgE1082-2.htm	official	M
@@ -454,20 +454,20 @@ E00445	Spinal Cord Injury Awareness Day	organization		searched	unknown			https:/
 E00446	Stand For Children Day	organization		searched	organization	Stand for Children (Children's Defense Fund, Marian Wright Edelman)	1996	https://stand.org/stand-for-children-30th-anniversary/	official	M
 E00447	Stop Food Waste Day	organization		searched	organization	Stop Food Waste Day campaign (operator not named in results)		https://www.stopfoodwasteday.com/en/about.html	official	M
 E00448	Struggle For Human Rights Day	novelty		not researched						
-E00450	TSC Global Awareness Day	organization		pending						
+E00450	TSC Global Awareness Day	organization		searched	organization	TSC Alliance (Tuberous Sclerosis Alliance)		https://www.tscalliance.org/tsc-matters/11th-annual-tsc-global-awareness-day-scheduled-for-may-15/	official	H
 E00451	Take Down Tobacco National Day of Action	organization		searched	unknown			https://www.nationaldaycalendar.com/national-day/take-down-tobacco-national-day-of-action-changes-annually	aggregator	L
 E00452	Teach Your Daughter to Volunteer Day	organization	novelty	searched	unknown			https://www.daysoftheyear.com/days/teach-your-daughter-to-volunteer-day/	aggregator	L
-E00453	Teal Talk Day	organization		pending						
+E00453	Teal Talk Day	organization		searched	unknown			https://nationaldaycalendar.com/proclamations/media-alertnew-day-proclamation-teal-talk-day-september-23	aggregator	L
 E00454	The Day of Reconciliation	government		searched	government	South Africa Parliament (Public Holidays Act)	1994	https://www.gov.za/node/758625	official	M
 E00455	Therapeutic Massage Awareness Day	organization	novelty	searched	unknown			https://www.daysoftheyear.com/days/therapeutic-massage-awareness-day/	aggregator	L
 E00456	Time of Remembrance and Reconciliation for those who Lost their Lives during WWII	government		searched	un	UN General Assembly	2005	https://www.un.org/en/yearbook/article/time-remembrance	official	M
 E00457	Titanic Remembrance Day	novelty		not researched						
 E00458	Torture Abolition Day	organization	un	searched	unknown					L
 E00459	Trail of Tears Commemoration Day	government		searched	unknown			https://nationaltoday.com/trail-of-tears-commemoration-day/	aggregator	L
-E00460	Trans Day Of Visibility	organization		pending						
+E00460	Trans Day Of Visibility	organization		searched	organization	Rachel Crandall Crocker	2009	https://www.npr.org/2024/03/30/1241589753/transgender-day-of-visibility-rachel-crandall-crocker	news	H
 E00461	Transgender Day of Remembrance	organization		searched	organization	Gwendolyn Ann Smith	1999	https://en.wikipedia.org/wiki/Transgender_Day_of_Remembrance	wikipedia	H
 E00462	Turtle Adoption Day	organization	novelty	searched	unknown			https://checkiday.com/43ae0c804a99a2a72ea7cac8714b4b7f/turtle-adoption-day	aggregator	L
-E00463	Type 1 Diabetes Day in Honor of Jakya Monique Furtick	organization		pending						
+E00463	Type 1 Diabetes Day in Honor of Jakya Monique Furtick	organization		searched	government	New Jersey Legislature		https://www.jdrf.org/newjerseymetro/?p=5263	news	M
 E00464	UNICEF Birthday (Day for Change)	un		searched	un	UNICEF	1946	https://www.latestly.com/lifestyle/festivals-events/international-unicef-day-2025-date-history-and-significance-of-unicef-foundation-day-marking-the-establishment-of-the-un-organisation-7222467.html	news	M
 E00465	Unfairly Prosecuted Persons Day	novelty		not researched						
 E00466	United Nations Day for Women's Rights and International Peace	un		merged						
@@ -476,7 +476,7 @@ E00468	Upcycling Day	novelty		not researched
 E00469	Urticaria day	organization		searched	unknown			https://aafa.org/urticaria-day-raising-awareness-of-symptoms-and-treatment/	none	L
 E00470	VBF Day of Awareness	organization		merged						
 E00471	Vascular Birthmarks Awareness Day	organization		searched	unknown			https://nationaltoday.com/vascular-birthmarks-awareness-day/	aggregator	L
-E00472	Victims of Violence Wholly Day	novelty	organization	pending						
+E00472	Victims of Violence Wholly Day	novelty	organization	searched	unknown			https://dayspedia.com/ec/calendar/holiday/3973/	aggregator	L
 E00473	Victory Day	government		merged						
 E00474	Visually Impaired People Day	organization		searched	unknown					L
 E00475	Vitamin C Day	novelty		not researched						
@@ -490,14 +490,14 @@ E00482	White Ribbon Day	organization		searched	organization	White Ribbon campaig
 E00483	Wildlife Conservation Day	novelty	organization	searched	unknown			https://prnewswire.com/news-releases/ifaw-joins-us-state-department-on-wildlife-conservation-day-181847671.html	news	L
 E00484	Women in Military Service for America Memorial Anniversary	government	organization	searched	organization	Women in Military Service for America Memorial Foundation	1997	https://en.wikipedia.com/wiki/Women_in_Military_Service_for_America_Memorial	wikipedia	M
 E00485	Workers’ Memorial Day	organization		searched	organization	Canadian Labour Congress	1984	https://en.wikipedia.org/wiki/Workers%27_Memorial_Day	wikipedia	M
-E00486	World AIDS Vaccine Day	organization		pending						
+E00486	World AIDS Vaccine Day	organization		searched	organization	International AIDS Vaccine Initiative (IAVI)	1998	https://www.iavi.org/press-release/iavi-statement-for-world-aids-vaccine-day/	news	M
 E00487	World Adoption Day	organization		searched	organization	Hank Fortener		https://adoption.com/world-adoption-day-interview-with-founder-hank-fortener	news	H
 E00488	World Afro Day	novelty		not researched						
-E00489	World Allergy Awareness Day	organization		pending						
+E00489	World Allergy Awareness Day	organization		searched	organization	World Allergy Organization		https://worldallergy.org/wao	official	M
 E00490	World Alzheimer’s Day	organization		searched	organization	Alzheimer's Disease International		https://www.alzint.org/about-us/our-history/	official	M
 E00491	World Antimicrobial Awareness Week	un		searched	un	World Health Organization	2015	https://www.who.int/campaigns/world-antimicrobial-awareness-week	official	H
-E00492	World Arthritis Day	organization		pending						
-E00493	World Aspergillosis Day	organization		pending						
+E00492	World Arthritis Day	organization		searched	unknown			https://www.arthritis.org/About-Arthritis/World-Arthritis-Day	none	L
+E00493	World Aspergillosis Day	organization		searched	organization	Aspergillosis Trust (aspergillosis.org)		https://aspergillosis.org/world-aspergillosis-day/	official	M
 E00494	World Autoimmune Arthritis Day	organization		searched	unknown			https://www.daysoftheyear.com/days/world-autoimmune-arthritis-day/	aggregator	L
 E00495	World Behavior Analysis Day	organization		searched	unknown			https://www.utsa.edu/PACE/news/world-behavior-analysis-day.html	news	L
 E00496	World Benzodiazepine Awareness Day	organization		searched	unknown		2016	https://www.madinamerica.com/2016/04/world-benzo-day-launch/	news	L
@@ -514,10 +514,10 @@ E00506	World CML (Chronic Myeloid Leukemia) Day	organization		searched	organizat
 E00507	World COPD (Chronic Obstructive Pulmonary Disease) Day	organization		searched	organization	GOLD (Global Initiative for Chronic Obstructive Lung Disease)		https://goldcopd.org/world-copd-day-2025/	official	H
 E00508	World Cancer Day	organization		searched	organization	Union for International Cancer Control	2000	https://www.uicc.org/what-we-do/convening/world-cancer-day	official	M
 E00509	World Cerebral Palsy Day	organization		searched	organization	World Cerebral Palsy Day organisers (worldcpday.org)		https://worldcpday.org/About	official	M
-E00510	World Civil Defense Day	organization		pending						
+E00510	World Civil Defense Day	organization		searched	organization	International Civil Defence Organization (ICDO)		https://nadmo.gov.gh/index.php/news-archive/14-yearly-events/26-world-civil-defence-day	official	M
 E00511	World Contraception Day	organization		searched	unknown			https://www.your-life.com/for-doctors-parents-etc/supporting-partners	official	L
-E00512	World Crohn's and Colitis Day	organization		pending						
-E00513	World Day Against Child Labor	un		pending						
+E00512	World Crohn's and Colitis Day	organization		searched	organization	World IBD Day organizers (worldibdday.org)		https://worldibdday.org/about-us	official	L
+E00513	World Day Against Child Labor	un		searched	un	International Labour Organization (ILO)	2002	https://www.ilo.org/global/about-the-ilo/newsroom/news/WCMS_007774/lang--en/index.htm	official	H
 E00514	World Day Against Cyber Censorship	organization		searched	organization	Reporters Without Borders (RSF)	2008	https://rsf.org/en/news/world-day-against-cyber-censorship-new-enemies-internet-list	official	M
 E00515	World Day Against the Death Penalty	organization		searched	organization	World Coalition Against the Death Penalty	2003	https://worldcoalition.org/who-we-are/presentation-history/	official	H
 E00516	World Day for Animals in Laboratories	organization		searched	unknown			https://EN.wikipedia.com/wiki/World_Day_for_Laboratory_Animals	wikipedia	L
@@ -535,7 +535,7 @@ E00527	World Hand Hygiene Day	un		searched	un	World Health Organization	2009	htt
 E00528	World Hearing Day	un		searched	un	World Health Organization	2016	https://www.who.int/campaigns/world-hearing-day	official	H
 E00529	World Heart Day	organization		searched	organization	World Heart Federation	2000	https://world-heart-federation.org/world-heart-day/wp-content/uploads/sites/2/WHD-history.pdf	official	H
 E00530	World Hemophilia Day	organization		searched	organization	World Federation of Hemophilia		https://en.wikipedia.org/wiki/World_Federation_of_Hemophilia	wikipedia	H
-E00531	World Hijab Day	organization		pending						
+E00531	World Hijab Day	organization		searched	organization	Nazma Khan	2013	https://worldhijabday.com/our-story/	official	H
 E00532	World Homeless Day	organization		searched	unknown			https://www.daysoftheyear.com/days/world-homeless-day/	aggregator	L
 E00533	World Homeopathy Day	organization		searched	unknown			https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/apr/doc202549537301.pdf	official	L
 E00534	World Hospice and Palliative Care Day	organization		searched	organization	Worldwide Hospice and Palliative Care Alliance		https://uicc.org/news/world-hospice-and-palliative-care-day-2015	news	M
@@ -545,7 +545,7 @@ E00537	World IBD Day	organization		searched	organization	World IBD Day organizer
 E00538	World Immunization Day	un		searched	unknown			https://nationaltoday.com/world-immunization-day/	aggregator	L
 E00539	World Immunization Week	un		searched	un	World Health Organization		https://www.who.int/campaigns/world-immunization-week	official	M
 E00540	World Keratoconus Day	organization		searched	organization	National Keratoconus Foundation		https://nkcf.org/world-kc-day/	official	H
-E00541	World Kidney Day	organization		pending						
+E00541	World Kidney Day	organization		searched	organization	International Society of Nephrology and International Federation of Kidney Foundations	2006	https://worldkidneyday.org/?p=562	official	M
 E00542	World Lung Cancer Day	organization		searched	organization	International Association for the Study of Lung Cancer (IASLC)	2012	https://THORACIC.ORG/about/global-public-health/firs/world-lung-cancer-day-2023.php	official	M
 E00543	World Lupus Day	organization		searched	organization	World Lupus Federation		https://www.aap.com.au/aapreleases/cision20230507ae87740/	news	L
 E00544	World Lymphoma Awareness Day	organization		searched	organization	Lymphoma Coalition		https://www.lymphoma.ca/one-day-dedicated-to-information-help-and-hope/	official	M
@@ -554,7 +554,7 @@ E00546	World Meningitis Day	organization		searched	organization	Meningitis Resea
 E00547	World Menopause Day	organization		searched	organization	International Menopause Society		https://imsociety.org/education/world-menopause-day/	official	H
 E00548	World Mosquito Day	organization	novelty	searched	unknown			https://www.Wikipedia.org/wiki/World_Mosquito_Day	wikipedia	L
 E00549	World Multiple Sclerosis Day	organization		merged						
-E00550	World Music Therapy Day	organization		pending						
+E00550	World Music Therapy Day	organization		searched	organization	World Federation of Music Therapy		https://www.wfmt.info/post/president-presents-world-music-therapy-day	official	M
 E00551	World NGO Day	organization		searched	unknown			https://worldngoday.org/?p=6707	official	L
 E00552	World Narcissistic Abuse Awareness Day	novelty		not researched						
 E00553	World Nature Conservation Day	organization	novelty	searched	unknown			https://www.daysoftheyear.com/days/world-nature-conservation-day/	aggregator	L
@@ -572,20 +572,20 @@ E00564	World Pneumonia Day	organization		searched	unknown		2009	https://malariac
 E00565	World Polio Day	organization		searched	organization	Rotary International		https://en.wikipedia.org/wiki/World_Polio_Day	wikipedia	M
 E00566	World Pollution Prevention Day	organization	un	searched	unknown			https://www.daysoftheyear.com/days/world-pollution-prevention-day/	aggregator	L
 E00567	World Preeclampsia Day	organization		searched	unknown			https://hsph.harvard.edu/maternal-health-task-force/news/world-preeclampsia-day-reducing-preventable-deaths-from-preeclampsia/	news	L
-E00568	World Prematurity Day	organization		pending						
+E00568	World Prematurity Day	organization		searched	organization	European Foundation for the Care of Newborn Infants (EFCNI)	2008	https://efcni.org/	official	M
 E00569	World Psoriasis Day	organization		searched	organization	International Federation of Psoriasis Associations	2004	https://news.cision.com/ifpa/r/ifpa-welcomes-efforts-of-argentina--ecuador--panama-and-qatar-and-20-other-who-member-states-to-esta,c9420231	official	M
 E00570	World Rabies Day	organization		searched	organization	Global Alliance for Rabies Control		https://en.Wikipedia.com/wiki/World_Rabies_Day	wikipedia	M
-E00571	World Red Cross Day	organization		pending						
+E00571	World Red Cross Day	organization		searched	organization	Red Cross and Red Crescent movement (IFRC)	1948	https://www.ifrc.org/get-involved/campaign-us/world-red-cross-and-red-crescent-day	official	M
 E00572	World Schizophrenia Day	organization		searched	organization	World Fellowship for Schizophrenia and Allied Disorders		https://www.unionesarda.it/en/world-schizophrenia-day-let39-s-celebrate-the-power-of-community-kindness-x57xbgxh	news	M
 E00573	World Sepsis Day	organization		searched	organization	World Sepsis Congress		https://worldsepsisday.org/about	official	M
 E00574	World Sexual Health Day	organization		searched	organization	World Association for Sexual Health	2010	https://en.wikipedia.org/wiki/World_Association_for_Sexual_Health	wikipedia	M
-E00575	World Sickle Cell Day	un		pending						
+E00575	World Sickle Cell Day	un		searched	un	UN General Assembly (resolution 63/237)	2008	https://digitallibrary.un.org/record/644334/files/A_RES_63_237-EN.pdf	official	H
 E00576	World Sight Day	organization		searched	organization	International Agency for the Prevention of Blindness		https://www.iapb.org/about/history/	official	M
 E00577	World Sjogren's Day	organization		searched	organization	Sjogren's Syndrome Foundation	2018	https://www.sjogrens.org/home/about-the-foundation/worldsjogrensday-	official	H
 E00578	World Sound Healing Day	novelty		not researched						
 E00579	World Spay Day	organization		searched	organization	Humane Society International		https://humanepro.org/blog/world-spay-day-then-and-now	official	L
-E00580	World Spine Day	organization		pending						
-E00581	World Stroke Day	organization		pending						
+E00580	World Spine Day	organization		searched	unknown			https://www.gov.za/news/health-awareness-events/world-spine-day-2025	official	L
+E00581	World Stroke Day	organization		searched	organization	World Stroke Organization	2006	https://Www.Wikipedia.org/wiki/World_Stroke_Day	wikipedia	M
 E00582	World Suicide Prevention Day	organization		searched	organization	International Association for Suicide Prevention	2003	https://www.iasp.info/WSPD/about/	official	H
 E00583	World Teen Mental Wellness Day	organization		searched	organization	Lady Gaga		https://www.onmanorama.com/lifestyle/health/2024/03/01/world-teen-mental-wellness-day-lady-gaga-oscar-academy-award.amp.html	news	M
 E00584	World Temperance Day	organization		searched	unknown			https://www.daysoftheyear.com/days/world-temperance-day/	aggregator	L
@@ -633,7 +633,7 @@ E00625	Alpaca Day	novelty		not researched
 E00626	Alpha Kappa Alpha Day	organization		searched	organization	Alpha Kappa Alpha Sorority, Inc.	1908	https://aka1908.com/about/history/	official	H
 E00627	Alphabet Magnet Day	novelty		not researched						
 E00628	Amelia Earhart Day	novelty		not researched						
-E00629	American Business Women’s Day	government		pending						
+E00629	American Business Women’s Day	government		searched	government	US Congress (joint resolution)	1983	https://www.govinfo.gov/content/pkg/STATUTE-97/pdf/STATUTE-97-Pg1625.pdf	official	M
 E00630	American Chess Day	novelty		not researched						
 E00631	American Circus Day	novelty		not researched						
 E00632	American Eagle Day	novelty		not researched						
@@ -677,7 +677,7 @@ E00669	Astrology Day	novelty		not researched
 E00670	Astronomy Day	organization		searched	unknown			https://wikipedia.com/wiki/Astronomy_Day	wikipedia	L
 E00671	Atheist Day	novelty		not researched						
 E00672	Audacity To Hope Day	novelty		not researched						
-E00673	Audubon Day	novelty	organization	pending						
+E00673	Audubon Day	novelty	organization	searched	unknown			https://www.nationaldaycalendar.com/national-day/national-audubon-day-april-26	aggregator	L
 E00674	Auntie's Day	novelty		not researched						
 E00675	Aura Awareness Day	novelty		not researched						
 E00676	Autism Super Mom Day	novelty		not researched						
@@ -768,7 +768,7 @@ E00760	CSS Reboot Day	novelty		not researched
 E00761	Cabernet Franc Day	novelty		not researched						
 E00762	Cable Car Day	novelty		not researched						
 E00763	California Kiwifruit Day	novelty		not researched						
-E00764	California Poppy Day	novelty	government	pending						
+E00764	California Poppy Day	novelty	government	searched	unknown			https://www.twinkl.com/event/california-poppy-day-usa-2027	aggregator	L
 E00765	Call of the Horizon Day	novelty		not researched						
 E00766	Camcorder Day	novelty		not researched						
 E00767	Camp Fire Girls day	organization		searched	organization	Camp Fire Girls	1912	https://en.Wikipedia.com/wiki/Camp_Fire_USA	wikipedia	M
@@ -794,7 +794,7 @@ E00786	Celebrate Your Unique Talent Day	novelty		not researched
 E00787	Celebration of Life Day	novelty		not researched						
 E00788	Celebration of the Horse Day	novelty		not researched						
 E00789	Celebration of the Mind Day	novelty		not researched						
-E00790	Certified Nurses Day	organization	novelty	pending						
+E00790	Certified Nurses Day	organization	novelty	searched	organization	American Nurses Credentialing Center (ANCC)		https://nursingworld.org/certified-nurses-day	official	M
 E00791	Chadwick Boseman Day	novelty		not researched						
 E00792	Chainmail Day	novelty		not researched						
 E00793	Champion Crab Races Day	novelty		not researched						
@@ -831,8 +831,8 @@ E00823	Colorado Day	government		searched	government	Colorado General Assembly		h
 E00824	Come in From the Cold Day	novelty		not researched						
 E00825	Comic Book Day	novelty		not researched						
 E00826	Commitment Day	novelty		not researched						
-E00827	Commonwealth Covenant Day	government		pending						
-E00828	Community Garden Week (1st Week Of April)	novelty	organization	pending						
+E00827	Commonwealth Covenant Day	government		searched	unknown					L
+E00828	Community Garden Week (1st Week Of April)	novelty	organization	searched	government	USDA (Secretary Vilsack announcement)		https://www.usda.gov/node/13531	official	L
 E00829	Confession Day	novelty	traditional	not researched						
 E00830	Coronation Day of His Majesty the King	government		searched	government	Thai Cabinet (coronation day approval)		https://www.bangkokpost.com/news/general/1681532/may-4-approved-as-coronation-day	news	M
 E00831	Cosmonautics Day	government		searched	government	Presidium of the USSR Supreme Soviet	1962	https://en.wikipedia.org/wiki/Cosmonautics_Day	wikipedia	H
@@ -870,7 +870,7 @@ E00862	Day of Ashakalia	novelty		not researched
 E00863	Day of Fraternity and Cohesion	government		searched	unknown			https://nationaltoday.com/day-of-fraternity-and-cohesion/	aggregator	L
 E00864	Day of Liberation and Innovation	novelty		not researched						
 E00865	Day of Trees	novelty		not researched						
-E00866	Day of the Child	un		pending						
+E00866	Day of the Child	un		searched	unknown			https://en.wikipedia.com/wiki/Childrens_Day	wikipedia	L
 E00867	Day of the Dude	novelty		not researched						
 E00868	Day of the Mushroom	novelty		not researched						
 E00869	Day of the National Flag	government		searched	unknown					L
@@ -1068,7 +1068,7 @@ E01060	Golfer’s Day	novelty		not researched
 E01061	Good Grief Day	novelty		not researched						
 E01062	Good Hair Day	novelty		not researched						
 E01063	Good Memory Day	novelty		not researched						
-E01064	Google Commemoration Day	novelty	organization	pending						
+E01064	Google Commemoration Day	novelty	organization	searched	unknown			https://nationaltoday.com/google-commemoration-day/	aggregator	L
 E01065	Gorilla Suit Day	novelty		not researched						
 E01066	Grammy Awards Day	organization		searched	unknown					L
 E01067	Grandma Day	novelty		not researched						
@@ -1109,7 +1109,7 @@ E01102	Hooray for Kids Day	novelty		not researched
 E01103	Hostess CupCake Day	organization	novelty	searched	unknown			https://nationaltoday.com/hostess-cupcake-day/	aggregator	L
 E01104	Hot Air Balloon Day	novelty		not researched						
 E01105	House Paint Touch-Up Day	novelty		not researched						
-E01106	Houston Day	novelty	government	pending						
+E01106	Houston Day	novelty	government	searched	unknown			https://nationaltoday.com/houston-day/	aggregator	L
 E01107	Hufflepuff Pride Day	novelty		not researched						
 E01108	Hug A Greeting Card Writer Day	novelty		not researched						
 E01109	Hug An Economist Day	novelty		not researched						
@@ -1179,7 +1179,7 @@ E01172	International Choreographers Day	novelty		not researched
 E01173	International Clash Day	novelty		not researched						
 E01174	International Cli-Fi Day	novelty		not researched						
 E01175	International Client's Day	novelty		not researched						
-E01176	International Clouded Leopard Day	novelty	organization	pending						
+E01176	International Clouded Leopard Day	novelty	organization	searched	unknown			https://www.worldanimalprotection.org/our-campaigns/sentience/animal-awareness-days/international-clouded-leopard-day/	official	L
 E01177	International Coco Mom Day	novelty		not researched						
 E01178	International Colour Day	novelty		not researched						
 E01179	International Corgi Day	novelty		not researched						
@@ -1189,7 +1189,7 @@ E01182	International Creator Day	novelty		not researched
 E01183	International Cribbage Day	novelty		not researched						
 E01184	International Customs Day	organization	un	searched	organization	World Customs Organization	1983	https://www.wcoomd.org/en/about-us/international-customs-day/icd-2026.aspx	official	M
 E01185	International Dalek Remembrance Day	novelty		not researched						
-E01186	International Dance Day	organization		pending						
+E01186	International Dance Day	organization		searched	organization	International Theatre Institute (ITI)	1982	https://iti-worldwide.org/danceday.html	official	H
 E01187	International Dark 'n Stormy® Day	novelty		not researched						
 E01188	International Daughters' Day	novelty		not researched						
 E01189	International Day For Achievers	novelty		not researched						
@@ -1197,7 +1197,7 @@ E01190	International Day for Failure	novelty		not researched
 E01191	International Day for Monuments and Sites	un	organization	merged						
 E01192	International Day of Awesomeness	novelty		not researched						
 E01193	International Day of Mastering Conversations That Matter	novelty		not researched						
-E01194	International Day of Mathematics	un		pending						
+E01194	International Day of Mathematics	un		searched	un	UNESCO	2019	https://www.mathunion.org/fileadmin/IMU/PressRelease/2019-11-24-Press-Release-IDM-en-V2.pdf	news	H
 E01195	International Day of Peaceful Communication	novelty	un	searched	unknown			https://www.awarenessdays.com/awareness-days-calendar/international-day-of-peaceful-communication/	aggregator	L
 E01196	International Day of Radiant Peace	novelty		not researched						
 E01197	International Day of Radiology	organization		searched	organization	European Society of Radiology with RSNA and ACR	2012	https://www.rsna.org/media/press/i/2141	official	M
@@ -1214,7 +1214,7 @@ E01207	International Eat an Apple Day	novelty		not researched
 E01208	International Environmental Education Day	organization	novelty	searched	un	UNESCO/UNEP (International Environmental Education Programme; day origin not shown)		https://www.unep.org/international-days?page=0	official	L
 E01209	International Every Girl Wins Day	novelty		not researched						
 E01210	International Face and Body Art Day	novelty		not researched						
-E01211	International Fact Checking Day	novelty	organization	pending						
+E01211	International Fact Checking Day	novelty	organization	searched	organization	International Fact-Checking Network (Poynter)	2017	https://www.poynter.org/fact-checking/2018/april-2-marks-second-annual-international-fact-checking-day/	news	M
 E01212	International Fairy Day	novelty		not researched						
 E01213	International Family Day	un		merged						
 E01214	International Fanny Pack Day	novelty		not researched						
@@ -1238,7 +1238,7 @@ E01231	International Ideas Month	novelty		not researched
 E01232	International Infinity Day	novelty		not researched						
 E01233	International Irish Whiskey Day	novelty		not researched						
 E01234	International Joke Day	novelty		not researched						
-E01235	International Journalist Day	un	novelty	pending						
+E01235	International Journalist Day	un	novelty	searched	unknown			https://nationaltoday.com/international-journalist-day/	aggregator	L
 E01236	International Jugglers Day	novelty		not researched						
 E01237	International Kids Yoga Day	novelty		not researched						
 E01238	International Kissing Day	novelty		not researched						
@@ -1254,10 +1254,10 @@ E01247	International Music Day	novelty		not researched
 E01248	International NFT Day	novelty		not researched						
 E01249	International Natural Day	novelty		not researched						
 E01250	International Newspaper Carrier Day	novelty		not researched						
-E01251	International Nurses Day	organization		pending						
+E01251	International Nurses Day	organization		searched	organization	International Council of Nurses	1965	https://wikipedia.com/wiki/Nurses%27_Day	wikipedia	H
 E01252	International Occult Day	novelty		not researched						
 E01253	International Open Data Day	novelty	organization	searched	unknown			https://en.wikipedia.org/wiki/International_Open_Data_Day	wikipedia	L
-E01254	International Orangutan Day	organization	novelty	pending						
+E01254	International Orangutan Day	organization	novelty	searched	unknown			https://www.nationaldaycalendar.com/international/international-orangutan-day-august-19	aggregator	L
 E01255	International Pageant Day	novelty		not researched						
 E01256	International Parity at Work Day	novelty		not researched						
 E01257	International Peace & Love Day	novelty		not researched						
@@ -1272,7 +1272,7 @@ E01265	International Podiatry Day	organization	novelty	searched	unknown			https:
 E01266	International Poke Day	novelty		not researched						
 E01267	International Polar Bear Day	novelty	organization	searched	organization	Polar Bears International		https://polarbearsinternational.org/news-media/events/international-polar-bear-day/	official	M
 E01268	International Rabbit Day	novelty		not researched						
-E01269	International Read to Me Day	organization	novelty	pending						
+E01269	International Read to Me Day	organization	novelty	searched	unknown			https://nationaldaycalendar.com/celebrations/international-read-to-me-day-march-19	aggregator	L
 E01270	International Red Sneakers Day	novelty	organization	searched	unknown			https://nationaldaycalendar.com/international-red-sneakers-day-may-20/	aggregator	L
 E01271	International Redefining Wealth Day	novelty		not researched						
 E01272	International Reggae Day	novelty		not researched						
@@ -1351,11 +1351,11 @@ E01345	Kiss Day	novelty		not researched
 E01346	Kiss Your Fiance Day	novelty		not researched						
 E01347	Kiss Your Mate Day	novelty		not researched						
 E01348	Kiss and Make Up Day	novelty		not researched						
-E01349	Knights of Columbus Founders Day	organization		pending						
+E01349	Knights of Columbus Founders Day	organization		searched	organization	Knights of Columbus (Fr. Michael J. McGivney)	1882	https://www.kofc.org/who-we-are/our-history/	official	H
 E01350	Kobe Bryant Day	novelty		not researched						
-E01351	Korean American Day	government		pending						
+E01351	Korean American Day	government		searched	government	US House of Representatives (H.Res. 487, 109th Congress)	2005	https://www.congress.gov/109/bills/hres487/BILLS-109hres487eh.pdf	official	M
 E01352	Kosrae Constitution Day	government		searched	government	Kosrae State Government		https://fsmlaw.org/kosrae/constitution/a16.htm	official	M
-E01353	L. Ron Hubbard Day	organization		pending						
+E01353	L. Ron Hubbard Day	organization		searched	organization	Church of Scientology		https://news.cision.com/church-of-scientology-international/r/march-13-designated-l--ron-hubbard-day-in-inglewood--california,c9231240	news	M
 E01354	Labor Appreciation Day	novelty		merged						
 E01355	Language Day	novelty		merged						
 E01356	Lash Stylist Day	novelty		not researched						
@@ -1447,7 +1447,7 @@ E01441	Military Brats Day	organization	novelty	searched	unknown			https://www.fo
 E01442	Military Spouse Appreciation Day	government		searched	government	US President (annual proclamation; origin of the day not shown)	2013	https://www.presidency.ucsb.edu/documents/proclamation-8976-military-spouse-appreciation-day-2013	official	M
 E01443	Milkman Day	novelty		not researched						
 E01444	Miniature Golf Day	novelty		not researched						
-E01445	Minnie Mouse Birthday	organization	novelty	pending						
+E01445	Minnie Mouse Birthday	organization	novelty	searched	organization	Walt Disney Company	1928	https://waltdisney.org/blog/birth-mouse	official	M
 E01446	Mischief Night	traditional		not researched						
 E01447	Miss American Rose Day	novelty		not researched						
 E01448	Missing Day	novelty		not researched						
@@ -1766,7 +1766,7 @@ E01760	National Cheesesteak Day	novelty		not researched
 E01761	National Cheesy Socks Day	novelty		not researched						
 E01762	National Cherish an Antique Day	novelty		not researched						
 E01763	National Cherries Jubilee Day	novelty		not researched						
-E01764	National Cherry Blossom Festival	novelty	organization	pending						
+E01764	National Cherry Blossom Festival	novelty	organization	searched	organization	National Cherry Blossom Festival, Inc.	1981	https://nationalcherryblossomfestival.org/mission-history-and-annual-review/	official	M
 E01765	National Cherry Cheesecake Day	novelty		not researched						
 E01766	National Cherry Cobbler Day	novelty		not researched						
 E01767	National Cherry Day	novelty		not researched						
@@ -1942,7 +1942,7 @@ E01936	National Cut Your Energy Costs Day	novelty		not researched
 E01937	National Cut the Cord Day	novelty		not researched						
 E01938	National DIY Day	novelty		not researched						
 E01939	National DJ Day	novelty		not researched						
-E01940	National DNA Day	government		pending						
+E01940	National DNA Day	government		searched	government	US Congress (Senate and House resolutions)	2003	https://www.genome.gov/senate-congressional-resolution-designating-national-dna-day	official	H
 E01941	National Dadgum That's Good Day	novelty		not researched						
 E01942	National Daiquiri Day	novelty		not researched						
 E01943	National Daisy Day	novelty		not researched						
@@ -1993,7 +1993,7 @@ E01987	National Dissertation Day	novelty		not researched
 E01988	National Dive Bar Day	novelty		not researched						
 E01989	National Do Something Good for Your Neighbor Day	novelty		not researched						
 E01990	National Do Something Nice Day	novelty		not researched						
-E01991	National Doctors' Day	novelty	government	pending						
+E01991	National Doctors' Day	novelty	government	searched	government	US Congress (joint resolution)	1990	https://www.congress.gov/101/statute/STATUTE-104/STATUTE-104-Pg1096.pdf	official	H
 E01992	National Dog Biscuit Day	novelty		not researched						
 E01993	National Dog Day	novelty		not researched						
 E01994	National Dog Parent Appreciation Day	novelty		not researched						
@@ -2116,7 +2116,7 @@ E02110	National Folding Laundry Day	novelty		not researched
 E02111	National Food Day	organization	novelty	searched	organization	Center for Science in the Public Interest	2011	https://www.foodsafetynews.com/2011/04/cspi-launches-day-dedicated-to-food/	news	H
 E02112	National Food Faces Day	novelty		not researched						
 E02113	National Food Is Medicine Day	novelty		not researched						
-E02114	National Food Service Workers Day	novelty	organization	pending						
+E02114	National Food Service Workers Day	novelty	organization	searched	organization	Giving Kitchen	2025	https://givingkitchen.org/national-food-service-worker-day/	official	H
 E02115	National Football Day	novelty		not researched						
 E02116	National Football Hangover Day	novelty		not researched						
 E02117	National For Twelves Day	novelty		not researched						
@@ -2380,7 +2380,7 @@ E02374	National Kathleen Day	novelty		not researched
 E02375	National Kayla Day	novelty		not researched						
 E02376	National Kazoo Day	novelty		not researched						
 E02377	National Keaton Day	novelty		not researched						
-E02378	National Kentucky Day	government		pending						
+E02378	National Kentucky Day	government		searched	government	Kentucky General Assembly (KRS 2.155)		https://apps.legislature.ky.gov/law/acts/00RS/documents/0242.pdf	official	M
 E02379	National Keto Day	novelty		not researched						
 E02380	National Kettlebell Day	novelty		not researched						
 E02381	National Key Lime Pie Day	novelty		not researched						
@@ -2390,7 +2390,7 @@ E02384	National Kids Fitness Day	novelty		not researched
 E02385	National Kids Take Over the Kitchen Day	novelty		not researched						
 E02386	National Kids and Pets Day	novelty		not researched						
 E02387	National Kindergarten Day	novelty		not researched						
-E02388	National King Day	novelty	government	pending						
+E02388	National King Day	novelty	government	searched	government	US Congress (Public Law 98-144, Martin Luther King Jr. Day)	1983	https://www.Wikipedia.org/wiki/Passage_of_Martin_Luther_King_Jr._Day	wikipedia	M
 E02389	National Kiss Your Crush Day	novelty		not researched						
 E02390	National Kiss a Wrestler Day	novelty		not researched						
 E02391	National Kitchen Klutzes of America Day	novelty		not researched						
@@ -2576,7 +2576,7 @@ E02570	National Neighbor Day	novelty	organization	searched	unknown			https://www
 E02571	National Neither Snow Nor Rain Day	novelty		not researched						
 E02572	National New Friends Day	novelty		not researched						
 E02573	National New Hampshire Day	novelty		not researched						
-E02574	National New Jersey Day	novelty	government	pending						
+E02574	National New Jersey Day	novelty	government	searched	unknown			https://nj.gov/state/archives/eventnjday.html	official	L
 E02575	National New Mexico Day	novelty	government	searched	unknown			https://www.nationaldaycalendar.com/national-day/national-new-mexico-day-june-14	aggregator	L
 E02576	National Newspaper Columnists Day	novelty		merged						
 E02577	National Nico Day	novelty		not researched						
@@ -2637,7 +2637,7 @@ E02631	National Panda Day	novelty		not researched
 E02632	National Paper Airplane Day	novelty		not researched						
 E02633	National Paralegal Day	organization		searched	organization	American Bar Association (per ABA page; not confirmed by snippet)		https://www.americanbar.org/groups/paralegals/national-paralegal-day/	official	L
 E02634	National Paranormal Day	novelty		not researched						
-E02635	National Parents as Teachers Day	organization	novelty	pending						
+E02635	National Parents as Teachers Day	organization	novelty	searched	organization	Parents as Teachers National Center		https://parentsasteachers.org/2020-10-29-november-8-is-national-parents-as-teachers-day/	official	M
 E02636	National Parfait Day	novelty		not researched						
 E02637	National Park Service Founders Day	government		searched	government	US Congress (1916 National Park Service Organic Act)	1916	https://www.nps.gov/articles/000/founders-day.htm	official	M
 E02638	National Parker Day	novelty		not researched						
@@ -2672,8 +2672,8 @@ E02666	National Pecan Day	novelty		not researched
 E02667	National Pecan Pie Day	novelty		not researched						
 E02668	National Pecan Sandies Day	novelty		not researched						
 E02669	National Pecan Torte Day	novelty		not researched						
-E02670	National Pediatric Hematology/Oncology Nurses Day	organization		pending						
-E02671	National Pediatrician Day	organization	novelty	pending						
+E02670	National Pediatric Hematology/Oncology Nurses Day	organization		searched	organization	Association of Pediatric Hematology/Oncology Nurses (APHON)		https://www.aphon.org/about-us/pediatric-hematology-nurses-day/	official	H
+E02671	National Pediatrician Day	organization	novelty	searched	unknown			https://nationaltoday.com/national-pediatrician-day/	aggregator	L
 E02672	National Pedro Day	novelty		not researched						
 E02673	National Peel Day	novelty		not researched						
 E02674	National Peeps Day	novelty		not researched						
@@ -3079,7 +3079,7 @@ E03074	National Tourism Day	novelty	government	searched	government	Ministry of T
 E03075	National Tourist Appreciation Day	novelty		not researched						
 E03076	National Trading Card Day	novelty		not researched						
 E03077	National Trail Mix Day	novelty		not researched						
-E03078	National Trails Day	organization		pending						
+E03078	National Trails Day	organization		searched	organization	American Hiking Society	1993	https://americanhiking.org/?p=1952	official	H
 E03079	National Train Your Brain Day	novelty		not researched						
 E03080	National Transfer Money to Your Daughter Day	novelty		not researched						
 E03081	National Transfer Money to Your Son Day	novelty		not researched						
@@ -3138,7 +3138,7 @@ E03133	National Waffle Iron Day	novelty		not researched
 E03134	National Waiters and Waitresses Day	novelty		not researched						
 E03135	National Waiting for the Barbarians Day	novelty		not researched						
 E03136	National Waitstaff Day	novelty		merged						
-E03137	National Walk and Bike to School Day	organization		pending						
+E03137	National Walk and Bike to School Day	organization		searched	unknown			https://en.wikipedia.org/wiki/Walk_to_School	wikipedia	L
 E03138	National Walking Day	organization		searched	organization	American Heart Association		https://newsroom.heart.org/news/take-steps-towards-a-longer-healthier-life-on-national-walking-day	official	H
 E03139	National Walking the Dog Day	novelty		not researched						
 E03140	National Walnut Day	novelty		not researched						
@@ -3170,7 +3170,7 @@ E03165	National Wicker Day	novelty		not researched
 E03166	National Wide Awakes Day	novelty		not researched						
 E03167	National Wiener Schnitzel Day	novelty		not researched						
 E03168	National Wiggle Your Toes Day	novelty		not researched						
-E03169	National Wildland Firefighter Day	organization	novelty	pending						
+E03169	National Wildland Firefighter Day	organization	novelty	searched	government	National Interagency Fire Center and US federal wildland fire agencies	2022	https://blm.gov/blog/2022-07-11/july-2-designated-first-annual-national-wildland-firefighter-day	official	H
 E03170	National Wildlife Day	novelty		not researched						
 E03171	National Wine Day	novelty		not researched						
 E03172	National Wine and Cheese Day	novelty		not researched						
@@ -3223,13 +3223,13 @@ E03218	No Longer New Year's Day	novelty		not researched
 E03219	No News is Good News Day	novelty		not researched						
 E03220	No Politics Day	novelty		not researched						
 E03221	No Selfies Day	novelty		not researched						
-E03222	No Shave November	organization		pending						
+E03222	No Shave November	organization		searched	organization	Fight Colorectal Cancer	2009	https://fightcolorectalcancer.org/no-shave-november-rules/	official	M
 E03223	Nobel Prize Day	organization		searched	unknown			https://www.nationaldaycalendar.com/national-day/nobel-prize-day-december-10	aggregator	L
 E03224	Noodle Ring Day	novelty		not researched						
-E03225	North Dakota Winter Show	novelty	organization	pending						
+E03225	North Dakota Winter Show	novelty	organization	searched	unknown			https://northdakotawintershow.com/history	official	L
 E03226	Notary Public Day	novelty		not researched						
 E03227	Nothing to Fear Day	novelty		not researched						
-E03228	Nurse Practitioner Week	novelty	organization	pending						
+E03228	Nurse Practitioner Week	novelty	organization	searched	organization	American Association of Nurse Practitioners (AANP)		https://www.michigan.gov/whitmer/news/proclamations/2025/11/09/november-9-15-2025-nurse-practitioner-week	official	M
 E03229	Nursing Assistants Day	novelty	organization	searched	unknown			https://www.daysoftheyear.com/days/cna-day/	aggregator	L
 E03230	OK Day	novelty		not researched						
 E03231	Observe the Weather Day	novelty		not researched						
@@ -3237,11 +3237,11 @@ E03232	Odd Socks Day	novelty		not researched
 E03233	Odie Day	novelty		not researched						
 E03234	Odunde Festival	traditional	organization	searched	organization	Lois Fernandez	1975	https://en.wikipedia.org/wiki/Odunde_Festival	wikipedia	M
 E03235	Oglethorpe Day	novelty	government	merged						
-E03236	Oklahoma Day	novelty	government	pending						
+E03236	Oklahoma Day	novelty	government	searched	unknown			https://law.justia.com/codes/oklahoma/2022/title-25/section-25-84/	official	L
 E03237	Oktoberfest	traditional		not researched						
 E03238	Old Rock Day	novelty		not researched						
 E03239	Old Time Player Piano Day	novelty		not researched						
-E03240	Olympic Day	novelty	organization	pending						
+E03240	Olympic Day	novelty	organization	searched	organization	International Olympic Committee	1948	https://olympics.com/ioc/olympic-day	official	H
 E03241	One Day Without Shoes	organization		searched	organization	TOMS Shoes	2008	https://www.toms.com/about-toms	official	H
 E03242	One Voice Day	novelty		not researched						
 E03243	One-Hit Wonder Day	novelty		not researched						
@@ -3390,7 +3390,7 @@ E03385	Roald Dahl Day	organization		searched	unknown			https://www.nbcnews.com/n
 E03386	Roast Chestnuts Day	novelty		not researched						
 E03388	Robert Goddard Day	novelty		not researched						
 E03389	Robinson Crusoe Day	novelty		not researched						
-E03390	Ronald Reagan Day	government		pending						
+E03390	Ronald Reagan Day	government		searched	government	State governments (e.g. California SB 944)		https://EN.wikipedia.com/wiki/Ronald_Reagan_Day	wikipedia	M
 E03391	Rose Day	novelty		not researched						
 E03392	Rosie The Riveter Day	novelty		not researched						
 E03393	Rounds Resounding Day	novelty		not researched						
@@ -3404,7 +3404,7 @@ E03400	Safety Razor Day	novelty		not researched
 E03401	Sailor Moon Day	novelty		not researched						
 E03402	Sally Ride Day	novelty		not researched						
 E03403	San Francisco's Birthday	novelty		not researched						
-E03404	San Jacinto Day	government		pending						
+E03404	San Jacinto Day	government		searched	government	Texas Legislature		https://capitol.texas.gov/tlodocs/88R/billtext/html/SR00445F.htm	official	M
 E03405	Santa’s List Day	novelty		not researched						
 E03406	Sausage Roll Day	novelty		not researched						
 E03407	Sauvignon Blanc Day	novelty		not researched						
@@ -3434,7 +3434,7 @@ E03430	Separation Day	novelty		not researched
 E03431	Serendipity Day	novelty		not researched						
 E03432	Sesame Street Day	novelty		not researched						
 E03433	Shampoo Week	novelty		not researched						
-E03434	Shamu the Whale Day	novelty	organization	pending						
+E03434	Shamu the Whale Day	novelty	organization	searched	unknown			https://nationaldaycalendar.com/celebrations/national-shamu-the-whale-day-september-26	aggregator	L
 E03435	Share a Hug Day	novelty		not researched						
 E03436	Share a Smile Day	novelty		not researched						
 E03437	Shark Awareness Day	novelty		not researched						
@@ -3486,7 +3486,7 @@ E03482	St. Stupid Day	novelty		not researched
 E03483	Star Trek Day	novelty		not researched						
 E03484	Star Wars Day	novelty		not researched						
 E03485	Start Up Day Across America	novelty		not researched						
-E03486	StartTheConversation Day	novelty	organization	pending						
+E03486	StartTheConversation Day	novelty	organization	searched	unknown			https://nationaltoday.com/starttheconversation-day/	aggregator	L
 E03487	State Rebellion Day	novelty		not researched						
 E03488	Static Electricity Day	novelty		not researched						
 E03489	Stay Away From Seattle Day	novelty		not researched						
@@ -3531,7 +3531,7 @@ E03527	Talk Like Shakespeare Day	novelty		not researched
 E03528	Talk Like William Shatner Day	novelty		not researched						
 E03529	Talk Like Yoda Day	novelty		not researched						
 E03530	Talk Like a Grizzled Prospector Day	novelty		not researched						
-E03531	Talk Like a Pirate Day	novelty	organization	pending						
+E03531	Talk Like a Pirate Day	novelty	organization	searched	organization	Mark Summers and John Baur	1995	https://wikipedia.com/wiki/Talk_like_a_pirate_day	wikipedia	H
 E03532	Talk in Third Person Day	novelty		not researched						
 E03533	Tau Day	novelty		not researched						
 E03534	Teach Children To Save Day	novelty	organization	searched	organization	American Bankers Association		https://bankingjournal.aba.com/?p=39459	news	M
@@ -3651,14 +3651,14 @@ E03647	Whooping Crane Festival	novelty	organization	searched	unknown			https://w
 E03648	Wife Appreciation Day (National Wife Day)	novelty		not researched						
 E03649	Wikipedia Day	organization		searched	organization	Wikipedia community (Wikimedia)		https://www.wikipedia.org/wiki/Wikipedia:DAY	wikipedia	M
 E03650	Wild Foods Day	novelty		not researched						
-E03651	Willie Mays Day	novelty	government	pending						
+E03651	Willie Mays Day	novelty	government	searched	government	City and County of San Francisco (Mayor)		https://www.sf.gov/news/mayor-breed-declares-february-4-willie-mays-day-san-francisco	official	H
 E03652	Wolfenoot	novelty		not researched						
 E03653	Woman Astronomers Day	novelty		not researched						
 E03654	Women Entrepreneurship Day	un	novelty	merged						
 E03655	Women Rock! Day	novelty		not researched						
 E03656	Women in Blue Jeans Days	novelty		not researched						
 E03657	Women's and Family Day	novelty		not researched						
-E03658	Women’s Entrepreneurship Day	un		pending						
+E03658	Women’s Entrepreneurship Day	un		searched	organization	Wendy Diamond	2014	https://fortune.com/2015/11/19/why-i-founded-womens-entrepreneurship-day/	news	H
 E03659	Won't You Be My Neighbor Day	novelty		not researched						
 E03660	Woody Woodpecker Day	novelty		not researched						
 E03661	Woolworth's Day	novelty		not researched						
@@ -3668,11 +3668,11 @@ E03664	Work Like a Dog Day	novelty		not researched
 E03665	Work Without Your Hands Day	novelty		not researched						
 E03666	Working Parents Day	novelty		not researched						
 E03667	World Amateur Radio Day	un		searched	organization	International Amateur Radio Union	1925	https://iaru.org/on-the-air/world-amateur-radio-day/	official	M
-E03668	World Animal Day	organization		pending						
+E03668	World Animal Day	organization		searched	unknown		1925	https://Www.Wikipedia.org/wiki/World_Animal_Day	wikipedia	L
 E03669	World Animal Reiki Day	novelty		not researched						
 E03670	World Animal Road Accident Awareness Day	novelty	organization	searched	unknown			https://www.daysoftheyear.com/days/world-animal-road-accident-awareness-day/	aggregator	L
 E03671	World Anthropology Day	novelty	organization	searched	organization	American Anthropological Association		https://americananthro.org/anthropology-day/	official	M
-E03672	World Architecture Day	novelty	organization	pending						
+E03672	World Architecture Day	novelty	organization	searched	organization	International Union of Architects (UIA)	2005	https://www.uia-architectes.org/?p=10742	official	M
 E03673	World Art Day	novelty		not researched						
 E03674	World Backup Day	novelty		not researched						
 E03675	World Baking Day	novelty		not researched						
@@ -3682,9 +3682,9 @@ E03678	World Beard Day	novelty		not researched
 E03679	World Bollywood Day	novelty		not researched						
 E03680	World Bonobo Day	novelty	organization	searched	organization	Pan African Sanctuary Alliance (PASA)		https://pasa.org/awareness/celebrate-bonobo-day/page/2	official	L
 E03681	World Book Day	un		merged						
-E03682	World Book Night	organization		pending						
+E03682	World Book Night	organization		searched	organization	World Book Night organizers (worldbooknight.org)		https://worldbooknight.org/about	official	M
 E03683	World Burlesque Day	novelty		not researched						
-E03684	World CRISPR Day	novelty	organization	pending						
+E03684	World CRISPR Day	novelty	organization	searched	unknown		2020	https://crisprmedicinenews.com/news/first-world-crispr-day-celebrates-progress-and-highlights-opportunities-and-challenges-ahead	news	L
 E03685	World Candle Day	novelty		not researched						
 E03686	World Caring Day	novelty		not researched						
 E03687	World Chocolate Day	novelty		not researched						
@@ -3710,9 +3710,9 @@ E03706	World Elephant Day	organization		searched	organization	Patricia Sims and 
 E03707	World Emoji Day	novelty		not researched						
 E03708	World Engineers Day	novelty	organization	searched	unknown			https://en.wikipedia.com/wiki/Engineer%27s_Day	wikipedia	L
 E03709	World Essential Oils Day	novelty		not researched						
-E03710	World Essential Workers Day	novelty	un	pending						
+E03710	World Essential Workers Day	novelty	un	searched	unknown			https://dayspedia.com/ag/calendar/holiday/3794/	aggregator	L
 E03711	World Family Doctor Day	organization		searched	organization	WONCA		https://www.globalfamilydoctor.com/News/SpecialFeatureWorldFamilyDoctorDay.aspx	official	M
-E03712	World Farm Animals Day	novelty	organization	pending						
+E03712	World Farm Animals Day	novelty	organization	searched	unknown			https://www.awarenessdays.com/awareness-days-calendar/world-farm-animals-day/	aggregator	L
 E03713	World Financial Planning Day	organization		searched	organization	Financial Planning Standards Board	2017	https://fpsb.org/about-financial-planning/world-financial-planning-day/	official	H
 E03714	World Fish Migration Day	novelty	organization	searched	unknown			https://Www.Wikipedia.org/wiki/World_Fish_Migration_Day	wikipedia	L
 E03715	World Flour Day	novelty		not researched						
@@ -3749,7 +3749,7 @@ E03745	World Lizard Day	novelty		not researched
 E03746	World Logic Day	un		searched	un	UNESCO	2019	https://en.wikipedia.org/wiki/World_Logic_Day	wikipedia	M
 E03747	World Mangrove Day	un		searched	un	UNESCO		https://en.unesco.org/commemorations/mangroveday/2018	official	M
 E03748	World Metrology Day	un		searched	organization	BIPM (International Bureau of Weights and Measures)		https://www.bipm.org/en/-/2023-11-21-wmd-unesco-adoption	official	M
-E03749	World Milk Day	un		pending						
+E03749	World Milk Day	un		searched	un	Food and Agriculture Organization (FAO)	2001	https://www.fao.org/dairy-production-products/events/events-detail/en/c/411580/	official	H
 E03750	World Mini Golf Day	novelty		merged						
 E03751	World MotorCycle Day	novelty		not researched						
 E03752	World Nutella Day	novelty		not researched						
@@ -3814,7 +3814,7 @@ E03810	World Standards Day	un	organization	searched	organization	ISO and IEC		ht
 E03811	World Statistics Day	un		searched	un	UN General Assembly	2015	https://unstats.un.org/unsd/wsd/docs/WSD_GA_resolution_En.pdf	official	H
 E03812	World Storytelling Day	novelty	organization	searched	unknown			https://www.wikipedia.com/wiki/World_Storytelling_Day	wikipedia	L
 E03813	World Students’ Day	novelty		not researched						
-E03814	World Table Tennis Day	organization		pending						
+E03814	World Table Tennis Day	organization		searched	organization	ITTF (International Table Tennis Federation)		https://ittffoundation.org/programmes/tt4all/world-table-tennis-day	official	M
 E03815	World Tai Chi and Qigong Day	organization		searched	organization	Bill Douglas (founder, World Tai Chi and Qigong Day organizing center)		https://worldtaichiday.org/ABOUTwtcqd.html	official	H
 E03816	World Tapir Day	organization		searched	organization	Tapir Specialist Group (IUCN SSC)	2008	https://tapirday.org/about-wtd.html	official	M
 E03817	World Tb-303 Appreciation day	novelty		not researched						
@@ -3864,7 +3864,7 @@ E03862	Easter Sunday	traditional		not researched
 E03865	Father's Day	organization	government	searched	organization	Sonora Smart Dodd	1910	https://en.wikipedia.org/wiki/Sonora_Smart_Dodd	wikipedia	H
 E03867	Flag Day	government		searched	government	President Woodrow Wilson (1916 proclamation); US Congress (1949 act)	1916	https://www.govinfo.gov/features/flag-day	official	H
 E03883	Good Friday	traditional		not researched						
-E03884	Grandparents' Day	government		pending						
+E03884	Grandparents' Day	government		searched	government	US Congress and President Jimmy Carter	1978	https://www.govinfo.gov/content/pkg/STATUTE-92/pdf/STATUTE-92-Pg3936-2.pdf	official	H
 E03885	Groundhog Day	traditional		not researched						
 E03886	Halloween	traditional		not researched						
 E03887	Kwanzaa	organization		searched	organization	Maulana Karenga	1966	https://en.wikipedia.com/wiki/Kwanzaa	wikipedia	H
@@ -3992,7 +3992,7 @@ E04244	Vijaya Dashami	traditional		not researched
 E04245	Walpurgis Night	traditional		not researched						
 E04246	West Indian Day Parade	organization	novelty	searched	unknown			https://en.wikipedia.org/wiki/West_Indian_Day_Parade	wikipedia	L
 E04247	Whit Monday	traditional		not researched						
-E04248	White Lotus Day	traditional	organization	pending						
+E04248	White Lotus Day	traditional	organization	searched	organization	Theosophical Society (commemorates Helena Blavatsky)	1891	https://en.wikipedia.org/wiki/White_Lotus_Day	wikipedia	M
 E04249	World Day of Metta	organization	traditional	searched	unknown			https://dayspedia.com/am/calendar/holiday/3870/	aggregator	L
 E04250	World Interfaith Harmony Week	un		searched	un	UN General Assembly	2010	https://digitallibrary.un.org/record/694493/files/A_RES_65_5-EN.pdf	official	H
 E04251	World Religion Day	organization		searched	organization	Bahá'í community	1950	https://en.wikipedia.org/wiki/World_Religion_Day	wikipedia	M
@@ -4000,15 +4000,15 @@ E04252	Yom Kippur	traditional		not researched
 E04253	Yom Yerushalayim	government		searched	government	Government of Israel (Knesset)		https://EN.wikipedia.com/wiki/Jerusalem_Day	wikipedia	M
 E04254	Yule	traditional		not researched						
 E04255	Belmont Stakes	organization		searched	organization	Jerome Park Racing Association	1867	https://Www.wikipedia.org/wiki/Belmont_Stakes	wikipedia	L
-E04258	Kentucky Derby	organization		pending						
-E04268	New York City Marathon	organization		pending						
+E04258	Kentucky Derby	organization		searched	organization	Meriwether Lewis Clark Jr. (Louisville Jockey Club)	1875	https://www.wikipedia.org/wiki/Kentucky_Derby	wikipedia	H
+E04268	New York City Marathon	organization		searched	organization	New York Road Runners Club (Fred Lebow)	1970	https://en.wikipedia.com/wiki/NYC_Marathon	wikipedia	M
 E04270	Preakness Stakes	organization	novelty	searched	organization	Maryland Jockey Club	1873	https://Www.Wikipedia.org/wiki/Preakness_Stakes	wikipedia	H
 E04271	Rose Bowl Game	organization		searched	organization	Tournament of Roses Association	1902	https://Www.Wikipedia.org/wiki/Rose_Bowls	wikipedia	H
 E04281	Africa Industrialization Day	un		searched	un	United Nations General Assembly	2014	https://news.un.org/en/story/2014/11/484182	official	M
-E04282	Day of Remembrance for all Victims of Chemical Warfare	un		pending						
-E04283	Disarmament Week	un		pending						
-E04284	Global Day of Parents	un		pending						
-E04286	International Albinism Awareness Day	un		pending						
+E04282	Day of Remembrance for all Victims of Chemical Warfare	un		searched	un	UN General Assembly	2020	https://un.org/en/observances/chemical-warfare-victims-day/messages	official	M
+E04283	Disarmament Week	un		searched	un	UN General Assembly	1978	https://www.un.org/en/observances/disarmament-week	official	M
+E04284	Global Day of Parents	un		searched	un	UN General Assembly (resolution 66/292)	2012	https://www.un.org/en/observances/parents-day	official	H
+E04286	International Albinism Awareness Day	un		searched	un	UN General Assembly (A/RES/69/170)	2014	https://digitallibrary.un.org/record/788144/files/A_RES_69_170-EN.pdf	official	H
 E04288	International Anti-corruption Day	un		searched	un	United Nations General Assembly	2003	https://www.un.org/en/observances/anti-corruption-day	official	H
 E04289	International Asteroid Day	un		searched	un	UN General Assembly	2024	https://www.unoosa.org/oosa/en/outreach/events/iad/index.html	official	H
 E04290	International Chernobyl Disaster Remembrance Day	un		searched	un	United Nations General Assembly	2016	https://digitallibrary.un.org/record/853448/files/A_RES_71_125-EN.pdf	official	H
@@ -4017,20 +4017,20 @@ E04292	International Children's Book Day	organization		searched	organization	Int
 E04293	International Children's Day	un		searched	organization	Women's International Democratic Federation	1949	https://en.wikipedia.com/wiki/Childrens_Day	wikipedia	M
 E04294	International Civil Aviation Day	un		searched	un	UN General Assembly (ICAO proposal)	1996	https://digitallibrary.un.org/record/230587/files/A_RES_51_33-EN.pdf	official	H
 E04295	International Coffee Day	organization		searched	organization	International Coffee Organization	2015	https://ico.org/international-coffee-day/	official	H
-E04296	International Day Against Drug Abuse and Illicit Trafficking	un		pending						
+E04296	International Day Against Drug Abuse and Illicit Trafficking	un		searched	un	UN General Assembly	1987	https://unodc.org/unodc/en/about-unodc/international-days.html	official	H
 E04297	International Day Against Nuclear Tests	un		searched	un	UN General Assembly	2009	https://digitallibrary.un.org/record/672644	official	H
 E04300	International Day for Biological Diversity	un		searched	un	UN General Assembly	2000	https://www.cbd.int/convention/about/idb	official	M
 E04301	International Day for Countering Hate Speech	un		searched	un	UN General Assembly	2021	https://un.org/en/observances/countering-hate-speech	official	H
 E04303	International Day for Disarmament and Non-Proliferation Awareness	un		searched	un	United Nations General Assembly	2022	https://digitallibrary.un.org/record/3997753	official	M
-E04304	International Day for Disaster Risk Reduction	un		pending						
+E04304	International Day for Disaster Risk Reduction	un		searched	un	UN General Assembly	1989	https://www.unoosa.org/oosa/en/informationfor/articles/2015-intl-day-disaster-reduction.html	official	M
 E04305	International Day for Human Space Flight	un		searched	un	UN General Assembly	2011	https://digitallibrary.un.org/record/711169	official	H
 E04308	International Day for Mine Awareness and Assistance in Mine Action	un		searched	un	United Nations General Assembly		https://www.un.org/en/observances/mine-awareness-day	official	M
 E04309	International Day for People of African Descent	un		searched	un	United Nations General Assembly	2021	https://digitallibrary.un.org/record/3935727/files/A_RES_75_314-EN.pdf	official	H
 E04310	International Day for Preventing the Exploitation of the Environment in War and Armed Conflict	un		searched	un	UN General Assembly	2001	https://digitallibrary.un.org/record/451724	official	M
 E04311	International Day for South-South Cooperation	un		searched	un	United Nations General Assembly	2003	https://www.un.org/en/observances/south-south-cooperation-day	official	M
-E04312	International Day for Tolerance	un		pending						
+E04312	International Day for Tolerance	un		searched	un	UNESCO (Declaration of Principles on Tolerance); UN General Assembly (designation)	1995	https://www.un.org/en/academic-impact/international-day-tolerance-16-november	official	M
 E04313	International Day for Universal Access to Information	un		searched	un	UNESCO	2015	https://en.unesco.org/commemorations/accesstoinformationday/	official	M
-E04314	International Day for the Abolition of Slavery	un		pending						
+E04314	International Day for the Abolition of Slavery	un		searched	un	United Nations (General Assembly)	1949	https://en.wikipedia.org/wiki/International_Day_for_the_Abolition_of_Slavery	wikipedia	M
 E04316	International Day for the Elimination of Racial Discrimination	un		searched	un	United Nations General Assembly	1966	https://www.un.org/en/observances/end-racism-day	official	M
 E04317	International Day for the Elimination of Sexual Violence in Conflict	un		searched	un	UN General Assembly	2015	https://www.un.org/en/observances/end-sexual-violence-in-conflict-day	official	H
 E04318	International Day for the Elimination of Violence Against Women	un		searched	un	UN General Assembly	1999	https://digitallibrary.un.org/record/404761	official	H
@@ -4046,15 +4046,15 @@ E04331	International Day of Banks	novelty		not researched
 E04333	International Day of Charity	un		searched	un	United Nations General Assembly (on Hungary's initiative)	2012	https://www.un.org/en/observances/charity-day	official	H
 E04334	International Day of Clean Air for blue skies	un		searched	un	UN General Assembly (resolution A/RES/74/212)	2020	https://digitallibrary.un.org/record/3848292/files/A_RES_74_212-EN.pdf	official	H
 E04337	International Day of Conscience	un	organization	searched	un	UN General Assembly (Resolution 73/329)	2019	https://documents.un.org/doc/undoc/gen/n19/233/14/pdf/n1923314.pdf	official	H
-E04338	International Day of Cooperatives	un		pending						
+E04338	International Day of Cooperatives	un		searched	un	United Nations General Assembly	1994	https://social.desa.un.org/issues/cooperatives/international-day-of-cooperatives	official	H
 E04340	International Day of Democracy	un		searched	un	United Nations General Assembly	2007	https://news.un.org/en/story/2007/11/238992	official	H
 E04341	International Day of Education	un		searched	un	UN General Assembly	2018	https://digitallibrary.un.org/record/1655099/files/A_RES_73_25-EN.pdf	official	H
 E04342	International Day of Epidemic Preparedness	un		searched	un	United Nations General Assembly	2020	https://digitallibrary.un.org/record/3895278/files/A_RES_75_27-EN.pdf	official	H
-E04343	International Day of Families	un		pending						
+E04343	International Day of Families	un		searched	un	UN General Assembly	1993	https://www.un.org/en/observances/international-day-of-families%20	official	H
 E04344	International Day of Family Remittances	un		searched	un	United Nations General Assembly	2018	https://www.un.org/en/observances/remittances-day/resources	official	M
 E04345	International Day of Forests	un		searched	un	UN General Assembly (resolution 67/200)	2012	https://digitallibrary.un.org/record/749344/files/A_RES_67_200-EN.pdf	official	H
 E04347	International Day of Happiness	un		searched	un	United Nations General Assembly	2012	https://digitallibrary.un.org/record/730821	official	H
-E04349	International Day of Human Fraternity	un		pending						
+E04349	International Day of Human Fraternity	un		searched	un	UN General Assembly (proposed by the UAE)	2020	https://www.un.org/observances/human-fraternity	official	H
 E04350	International Day of Innocent Children Victims of Aggression	un		searched	un	UN (per un.org observance page; initiating body not verified)		https://www.un.org/en/node/206201	official	L
 E04351	International Day of Light	un		searched	un	UNESCO	2017	https://en.unesco.org/events/international-day-light	official	H
 E04353	International Day of Multilateralism and Diplomacy for Peace	un		searched	un	United Nations General Assembly	2019	https://news.un.org/en/node/1037231	official	M
@@ -4070,8 +4070,8 @@ E04367	International Day of Remembrance of the Victims of Slavery and the Transa
 E04368	International Day of Rural Women	un		searched	un	UN General Assembly	2007	https://digitallibrary.un.org/record/614259	official	H
 E04371	International Day of Sign Languages	un		searched	un	UN General Assembly	2017	https://digitallibrary.un.org/record/1467217	official	H
 E04372	International Day of Solidarity with Detained and Missing Staff Members	un		searched	un	UN General Assembly	2019	https://news.un.org/en/story/2019/03/1035421	official	M
-E04373	International Day of Solidarity with the Palestinian People	un		pending						
-E04374	International Day of Sport for Development and Peace	un		pending						
+E04373	International Day of Solidarity with the Palestinian People	un		searched	un	UN General Assembly	1977	https://www.un.org/en/observances/international-day-of-solidarity-with-the-palestinian-people	official	H
+E04374	International Day of Sport for Development and Peace	un		searched	un	UN General Assembly (resolution 67/296)	2013	https://digitallibrary.un.org/record/757105/files/A_RES_67_296-EN.pdf	official	H
 E04375	International Day of UN Peacekeepers	un		searched	un	UN General Assembly	2002	https://www.un.org/en/events/peacekeepersday/background.shtml	official	H
 E04376	International Day of Women Judges	un		searched	un	UN General Assembly	2021	https://digitallibrary.un.org/record/3925007/files/A_RES_75_274-EN.pdf	official	H
 E04377	International Day of Women and Girls in Science	un		searched	un	UN General Assembly	2015	https://digitallibrary.un.org/record/821065	official	H
@@ -4086,7 +4086,7 @@ E04391	International Day to End Obstetric Fistula	un		searched	un	UN General Ass
 E04392	International Day to Protect Education from Attack	un		searched	un	UN General Assembly	2020	https://www.un.org/en/observances/protect-education-day	official	M
 E04393	International Delegate’s Day	novelty	un	searched	un	United Nations		https://www.un.org/en/observances/delegates-day	official	M
 E04394	International English Language Day	un		searched	un	United Nations	2010	https://www.un.org/en/observances/english-language-day	official	M
-E04395	International Equal Pay Day	organization		pending						
+E04395	International Equal Pay Day	organization		searched	organization	Equal Pay International Coalition	2020	https://unwomen.org/en/news/stories/2020/9/press-release-equal-pay-international-coalition-calls-to-prioritize-equal-pay-in-covid-19-recovery	news	M
 E04396	International Friendship Day	un		searched	un	United Nations General Assembly	2011	https://digitallibrary.un.org/record/708162	official	H
 E04397	International Human Solidarity Day	un		searched	un	UN General Assembly	2005	https://social.desa.un.org/international-human-solidarity-day	official	H
 E04398	International Jazz Day	un		searched	un	UNESCO	2011	https://www.un.org/en/node/66644	official	H
@@ -4096,12 +4096,12 @@ E04401	International Mother Language Day	un		searched	un	UNESCO General Conferen
 E04402	International Mountain Day	un		searched	un	UN General Assembly (International Year of Mountains, 2002)	2002	https://www.fao.org/international-mountain-day/en/	official	M
 E04403	International Tea Day	un		searched	un	United Nations General Assembly	2019	https://www.un.org/en/observances/tea-day	official	H
 E04404	International Translation Day	un		searched	un	UN General Assembly	2017	https://www.un.org/en/observances/international-translation-day	official	H
-E04405	International Universal Health Coverage Day	un		pending						
+E04405	International Universal Health Coverage Day	un		searched	un	UN General Assembly	2017	https://news.un.org/en/story/2017/12/639162-un-assembly-calls-member-states-accelerate-progress-goal-universal-health	official	H
 E04406	International Widows' Day	un		searched	un	United Nations General Assembly	2010	https://digitallibrary.un.org/record/699035	official	H
 E04407	International Women's Day	un		searched	un	UN General Assembly	1977	https://www.un.org/womenwatch/feature/iwd/1977	official	H
 E04408	International Yoga Day	un		searched	un	UN General Assembly	2014	https://un.org/en/observances/yoga-day	official	H
 E04409	International Youth Day	un		searched	un	UN General Assembly	1999	https://www.un.org/development/desa/youth/what-we-do-/international-youth-day.html	official	H
-E04410	United Nations Day	un		pending						
+E04410	United Nations Day	un		searched	un	UN General Assembly (resolution 168(II))	1947	https://www.un.org/en/node/1013	official	H
 E04411	United Nations International Day in Support of Victims of Torture	un		searched	un	United Nations General Assembly	1997	https://digitallibrary.un.org/record/285043	official	H
 E04412	United Nations Public Service Day	un		searched	un	United Nations General Assembly	2002	https://publicadministration.desa.un.org/about-us/united-nations-public-service-day-and-awards	official	H
 E04413	World AIDS Day	un		searched	un	World Health Organization (Global Programme on AIDS)	1988	https://unaids.org/en/World_AIDS_Day	official	H
@@ -4112,7 +4112,7 @@ E04417	World Book and Copyright Day	un		searched	un	UNESCO	1995	https://en.unesc
 E04418	World Braille Day	un		searched	un	UN General Assembly	2018	https://www.un.org/development/desa/disabilities/news/news/first-ever-world-braille-day.html	official	H
 E04419	World Chagas Disease Day	un	organization	searched	un	World Health Organization	2019	https://www.who.int/news/item/24-05-2019-world-chagas-disease-day-raising-awareness-of-neglected-tropical-diseases	official	M
 E04420	World Cities Day	un		searched	un	UN General Assembly (Res. 68/239), proposed by Republic of Korea	2013	https://www.un.org/en/observances/cities-day	official	H
-E04422	World Cotton Day	un		pending						
+E04422	World Cotton Day	un		searched	un	UN General Assembly (per UN and FAO pages; not confirmed in results)	2019	https://www.fao.org/world-cotton-day	official	M
 E04423	World Creativity and Innovation Day	un		searched	un	UN General Assembly	2017	https://digitallibrary.un.org/record/1286584	official	H
 E04424	World Day Against Trafficking in Persons	un		searched	un	UN General Assembly	2013	https://digitallibrary.un.org/record/765767/files/A_RES_68_192-EN.pdf	official	H
 E04425	World Day for Audiovisual Heritage	un		searched	un	UNESCO		https://unesdoc.unesco.org/ark:/48223/pf0000146936	official	H
@@ -4125,11 +4125,11 @@ E04433	World Day to Combat Desertification and Drought	un		searched	un	UN Genera
 E04434	World Development Information Day	un		searched	un	UN General Assembly		https://en.wikipedia.org/wiki/World_Development_Information_Day	wikipedia	M
 E04435	World Diabetes Day	un		searched	un	UN General Assembly (resolution 61/225)	2006	https://digitallibrary.un.org/record/589515	official	H
 E04436	World Down Syndrome Day	un		searched	un	UN General Assembly	2011	https://digitallibrary.un.org/record/721907	official	H
-E04437	World Drowning Prevention Day	un		pending						
+E04437	World Drowning Prevention Day	un		searched	un	United Nations General Assembly (WHO campaign)	2021	https://un.org/en/observances/drowning-prevention-day	official	H
 E04438	World Duchenne Awareness Day	organization		searched	organization	World Duchenne Organization		https://www.worldduchenne.org/world-duchenne-awareness-day/our-story/	official	M
-E04439	World Elder Abuse Awareness Day	un	organization	pending						
+E04439	World Elder Abuse Awareness Day	un	organization	searched	organization	International Network for the Prevention of Elder Abuse (INPEA)	2006	https://social.desa.un.org/issues/ageing/world-elder-abuse-awareness-day	official	M
 E04440	World Environment Day	un		searched	un	United Nations General Assembly	1972	https://www.un.org/en/observances/environment-day/background	official	H
-E04441	World Food Day	un		pending						
+E04441	World Food Day	un		searched	un	Food and Agriculture Organization (FAO)	1979	https://www.fao.org/4/v1430e/V1430E08.htm	official	M
 E04442	World Food Safety Day	un		searched	un	UN General Assembly	2018	https://digitallibrary.un.org/record/1660842	official	H
 E04443	World Habitat Day	un		searched	un	UN General Assembly	1985	https://documents.un.org/doc/resolution/gen/nr0/479/09/pdf/nr047909.pdf	official	M
 E04444	World Health Day	un		searched	un	World Health Organization (WHO)	1950	https://www.who.int/europe/campaigns/world-health-day	official	H
@@ -4144,8 +4144,8 @@ E04454	World Meditation Day	novelty	organization	searched	organization	Brahma Ku
 E04455	World Mental Health Day	un	organization	searched	organization	World Federation for Mental Health	1992	https://EN.wikipedia.com/wiki/World_Mental_Health_Day	wikipedia	H
 E04456	World Meteorological Day	un		searched	un	World Meteorological Organization	1950	https://wmo.int/about-wmo/world-meteorological-day	official	H
 E04457	World Migratory Bird Day	un		searched	un	UNEP/CMS (Convention on Migratory Species) and AEWA	2006	https://www.unep-aewa.org/en/node/5841	official	M
-E04458	World No Tobacco Day	un		pending						
-E04459	World Oceans Day	organization	un	pending						
+E04458	World No Tobacco Day	un		searched	un	World Health Organization	1988	https://www.who.int/tobacco/wntd/en/	official	H
+E04459	World Oceans Day	organization	un	searched	un	United Nations General Assembly	2008	https://www.un.org/depts/los/wod	official	H
 E04460	World Ozone Day (International Day for the Preservation of the Ozone Layer)	un		merged						
 E04461	World Patient Safety Day	un		searched	un	World Health Organization (World Health Assembly resolution WHA72.6)	2019	https://www.who.int/en/campaigns/world-patient-safety-day	official	H
 E04462	World Peace Meditation Day	novelty		not researched						
@@ -4155,12 +4155,12 @@ E04465	World Population Day	un		searched	un	UNDP Governing Council	1989	https://
 E04466	World Portuguese Language Day	un		searched	un	UNESCO	2019	https://ar.unesco.org/node/325266	official	H
 E04467	World Post Day	un		searched	un	Universal Postal Union	1969	https://upu.int/en/Universal-Postal-Union/Outreach-Campaigns/World-Post-Day	official	H
 E04468	World Press Freedom Day	un		searched	un	UNESCO	1993	https://Www.Wikipedia.org/wiki/World_Press_Freedom_Day	wikipedia	H
-E04469	World Pulses Day	un		pending						
+E04469	World Pulses Day	un		searched	un	UN General Assembly (A/RES/73/251)	2018	https://digitallibrary.un.org/record/1660788/files/A_RES_73_251-EN.pdf	official	H
 E04470	World Refugee Day	un		searched	un	UN General Assembly	2000	https://digitallibrary.un.org/record/428904	official	H
 E04472	World Science Day for Peace and Development	un		searched	un	UNESCO	2001	https://un.org/en/observances/world-science-day	official	H
 E04473	World Seagrass Day	novelty	un	searched	un	UN General Assembly (resolution 76/265)	2022	https://www.un.org/en/observances/seagrass-day	official	H
-E04474	World Soil Day	un		pending						
-E04477	World Teachers’ Day	un		pending						
+E04474	World Soil Day	un		searched	un	UN General Assembly (A/RES/68/232)	2013	https://digitallibrary.un.org/record/765786/files/A_RES_68_232-EN.pdf	official	H
+E04477	World Teachers’ Day	un		searched	un	UNESCO and ILO	1994	https://en.unesco.org/commemorations/worldteachersday	official	H
 E04478	World Television Day	un		searched	un	UN General Assembly	1996	https://digitallibrary.un.org/record/232071/files/A_RES_51_205-EN.pdf	official	H
 E04479	World Toilet Day	un		searched	un	UN General Assembly	2013	https://www.un.org/en/node/190954	official	H
 E04480	World Tourism Day	un		searched	un	UN World Tourism Organization (UNWTO)	1979	https://unwto.org/world-tourism-day	official	H
@@ -4172,31 +4172,31 @@ E04486	World Wetlands Day	un		searched	organization	Ramsar Convention on Wetland
 E04487	World Wildlife Day	un		searched	un	UN General Assembly	2013	https://news.un.org/en/story/2013/12/458572-un-general-assembly-proclaims-3-march-world-wildlife-day	official	H
 E04488	World Youth Skills Day	un		searched	un	UN General Assembly	2014	https://digitallibrary.un.org/record/787493	official	H
 E04489	Air Force Day	government		searched	government	President Harry S. Truman (proclamation)	1948	https://www.trumanlibrary.gov/library/proclamations/2810/air-force-day-1948	official	H
-E04490	Air Force Reserve Birthday	government		pending						
+E04490	Air Force Reserve Birthday	government		searched	government	US Congress (Air Force Reserve, 1948)	1948	https://www.afrc.af.mil/About-Us/History/	official	M
 E04491	Alamo Day	government		searched	government	Texas Legislature	2025	https://capitol.texas.gov/tlodocs/89R/billtext/pdf/HR00415F.pdf	official	M
 E04492	Alaska Day	government		searched	government	Alaska State Legislature		https://www.akleg.gov/pdf/billfiles/SLAs/SLA%201973/CH%2038%20SLA%201973.pdf	official	L
 E04493	Alvin C. York Day	government		searched	unknown			https://www.va.gov/tennessee-valley-health-care/stories/a-celebration-for-an-american-hero-sergeant-alvin-c-york/	official	L
 E04494	American Citizenship Day	government		searched	government	US Congress	1952	https://www.govinfo.gov/content/pkg/STATUTE-66/pdf/STATUTE-66-Pg9.pdf	official	M
 E04495	American Indian Citizenship Day	government		searched	government	US Congress (Indian Citizenship Act of 1924)	1924	https://www.loc.gov/item/today-in-history/june-02/	official	M
-E04496	American Indian Heritage Day	government		pending						
+E04496	American Indian Heritage Day	government		searched	unknown			https://www.Wikipedia.org/wiki/Native_American_Heritage_Day	wikipedia	L
 E04497	Arbor Day	organization	government	searched	organization	J. Sterling Morton	1872	https://history.nebraska.gov/arbor-day-origins/	official	H
 E04498	Arizona Statehood Day	government		searched	government	US President William Howard Taft (proclamation admitting Arizona to the Union, 1912)	1912	https://www.presidency.ucsb.edu/documents/proclamation-1180-admitting-arizona-the-union	official	M
-E04499	Army Birthday	government		pending						
+E04499	Army Birthday	government		searched	government	Second Continental Congress	1775	https://Www.Wikipedia.org/wiki/U.S._Army_Birthdays	wikipedia	H
 E04500	Army Day	government		searched	government	Franklin D. Roosevelt (US President)	1939	https://www.presidency.ucsb.edu/documents/proclamation-2323-army-day-1939	official	H
 E04501	Army Reserve Birthday	government		searched	government	US Congress (Army Reserve Act of 1908)	1908	https://www.usar.army.mil/ArmyReserveBirthday	official	H
-E04502	Asiatic Fleet Memorial Day	government	novelty	pending						
+E04502	Asiatic Fleet Memorial Day	government	novelty	searched	government	George W. Bush (Proclamation 7448)	2001	https://georgewbush-whitehouse.archives.gov/news/releases/2001/06/text/20010607-6.html	official	H
 E04503	Assassination of Abraham Lincoln	government	novelty	searched	government	Andrew Johnson	1865	https://presidency.ucsb.edu/documents/proclamation-130-postponing-the-day-mourning-for-the-death-president-lincoln-until-june-1	official	M
 E04504	Bill of Rights Day	government		searched	government	US President Franklin D. Roosevelt (Proclamation 2524)	1941	https://www.presidency.ucsb.edu/documents/proclamation-2524-bill-rights-day	official	H
 E04505	Black Friday	novelty		not researched						
 E04506	Bunker Hill Day	government		searched	government	Massachusetts General Court		https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6/Section12C	official	H
-E04507	California Admission Day	government		pending						
+E04507	California Admission Day	government		searched	government	California State Legislature (state holiday)		https://archive.gov.ca.gov/archive/gov39/2011/09/09/news17205/index.html	official	M
 E04508	Casimir Pulaski Day	government		searched	government	Illinois General Assembly		https://ilga.gov/legislation/ilcs/documents/000504900K15.htm	official	H
 E04509	Citizenship Day	government		merged						
 E04510	Civil Rights Act	government		searched	government	US Congress and President Lyndon B. Johnson (Civil Rights Act of 1964)	1964	https://obamawhitehouse.archives.gov/the-press-office/2014/06/30/presidential-proclamation-50th-anniversary-civil-rights-act	official	H
 E04511	Civil Rights Day	government		searched	government	US Congress	1983	https://www.presidency.ucsb.edu/documents/proclamation-5691-national-civil-rights-day-1987	official	M
 E04512	Coast Guard Birthday	government		searched	government	US Congress (Act of August 4, 1790, creating the Revenue Cutter Service)	1790	https://www.mycg.uscg.mil/News/Article/3859511	official	H
 E04514	Copyright Law Day	novelty		not researched						
-E04515	Cyber Monday	novelty	organization	pending						
+E04515	Cyber Monday	novelty	organization	searched	organization	National Retail Federation	2005	https://en.wikipedia.org/wiki/Cyber_Monday	wikipedia	M
 E04517	D-Day Anniversary	government		searched	government	US Congress (H.J.Res. 303, 103rd Congress)	1994	https://www.congress.gov/103/bills/hjres303/BILLS-103hjres303enr.pdf	official	M
 E04518	Day of Memorial And Respect For Veterans	government		searched	unknown					L
 E04519	Day of the Veterans	government		searched	unknown			https://nationaltoday.com/day-of-the-veterans/	aggregator	L
@@ -4204,19 +4204,19 @@ E04520	Dyngus Day	traditional		not researched
 E04521	Emancipation Day	government		searched	government	US Congress	1862	https://emancipation.dc.gov/page/ending-slavery-district-columbia	official	M
 E04522	Emancipation Proclamation Anniversary	government		searched	government	Abraham Lincoln (Emancipation Proclamation, 1863)	1863	https://www.whitehouse.gov/briefings-statements/2026/01/america-250-presidential-message-on-the-anniversary-of-the-emancipation-proclamation	official	M
 E04523	Evacuation Day	government		searched	government	Massachusetts General Court (state legislature)	1901	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6/Section12K	official	H
-E04526	Frederick Douglass Day	government		pending						
+E04526	Frederick Douglass Day	government		searched	government	US state legislatures (e.g., Michigan House)		https://www.legislature.mi.gov/documents/2021-2022/resolutionadopted/House/pdf/2021-HAR-0032.pdf	official	M
 E04527	General Pulaski Memorial Day	government		searched	government	US Congress		https://Wikipedia.com/wiki/General_Pulaski_Memorial_Day	wikipedia	M
 E04528	George Washington's Birthday	government		searched	government	US Congress	1885	https://www.archives.gov/legislative/features/washington	official	H
 E04529	Giving Tuesday	organization		searched	organization	92nd Street Y (Henry Timms)	2012	https://Www.Wikipedia.org/wiki/GivingTuesday	wikipedia	H
-E04530	Gold Star Spouses Day	government	novelty	pending						
-E04531	Harriet Tubman Day	government	novelty	pending						
-E04532	Hawaii Flag day	government		pending						
+E04530	Gold Star Spouses Day	government	novelty	searched	unknown			https://trumpwhitehouse.archives.gov/briefings-statements/statement-press-secretary-gold-star-wives-day	official	L
+E04531	Harriet Tubman Day	government	novelty	searched	government	President George H. W. Bush (Proclamation 6107)	1990	https://www.presidency.ucsb.edu/documents/proclamation-6107-harriet-tubman-day-1990	official	H
+E04532	Hawaii Flag day	government		searched	government	Hawaii State Legislature (Act 82, 2022)	2022	https://data.capitol.hawaii.gov/sessions/sessionlaws/Years/SLH2022/SLH2022_Act82.pdf	official	M
 E04533	Hawaii Statehood Day	government		searched	government	Hawaii State Legislature		https://en.wikipedia.org/wiki/Statehood_Day_(Hawaii)	wikipedia	M
 E04534	Homestead Act	government		searched	government	US Congress (Homestead Act of 1862, signed by Abraham Lincoln)	1862	https://www.govinfo.gov/features/anniversary-homestead-act	official	M
 E04536	Iwo Jima Day	government	novelty	searched	government	US President Jimmy Carter (Proclamation 4724)		https://www.presidency.ucsb.edu/documents/proclamation-4724-iwo-jima-commemoration-day	official	M
 E04538	Kamehameha Day	government		searched	government	Hawaii State Legislature		https://data.capitol.hawaii.gov/sessions/sessionlaws/Years/SLH1974/SLH1974_Act57.pdf	official	M
 E04539	Korean War	government	novelty	searched	government	US President George H.W. Bush	1990	https://www.presidency.ucsb.edu/documents/proclamation-6150-korean-war-remembrance-day-1990	official	H
-E04540	Law Day	government		pending						
+E04540	Law Day	government		searched	government	President Dwight D. Eisenhower (proclamation)	1958	https://www.federalregister.gov/documents/2011/05/05/2011-11068/law-day-usa-2011	official	H
 E04541	Lei Day	organization	novelty	searched	government	State of Hawaii (HRS 8-13)		https://www.honolulu.gov/dpr/wp-content/uploads/sites/34/2023/11/leiday_docs/Brief_History_of_Lei_Day.pdf	official	M
 E04542	Leif Erikson Day	government		searched	government	US President (annual proclamation; Carter 1979 earliest shown)	1979	https://www.presidency.ucsb.edu/documents/proclamation-4677-leif-erikson-day-1979	official	M
 E04543	Lincoln's Birthday	government		searched	government	State legislatures (Illinois first, 1870)	1870	https://www.loc.gov/item/today-in-history/february-12/	official	M
@@ -4238,19 +4238,19 @@ E04558	National Guard Birthday	government		searched	government	National Guard (M
 E04559	National K9 Veterans Day	novelty		not researched						
 E04560	National Korean War Veterans Armistice Day	government		searched	government	US President Bill Clinton (Proclamation 6812)	1995	https://www.presidency.ucsb.edu/documents/proclamation-6812-national-korean-war-veterans-armistice-day-1995	official	M
 E04562	National Spirit of ’45 Day	novelty		not researched						
-E04563	National Washington Day	government		pending						
-E04564	Native American Day	government		pending						
+E04563	National Washington Day	government		searched	unknown			https://www.nationaldaycalendar.com/national-day/national-washington-day-may-10	aggregator	L
+E04564	Native American Day	government		searched	government	State of California (governor's annual proclamation)		https://www.gov.ca.gov/2023/09/22/governor-newsom-proclaims-native-american-day/	official	M
 E04565	Navy Birthday	government		searched	government	Continental Congress	1775	https://history.navy.mil/browse-by-topic/commemorations-toolkits/navy-birthday/OriginsNavy/the-birth-of-the-navy-of-the-united-states.html	official	H
 E04566	Navy Day	government		searched	unknown			https://www.history.navy.mil/content/history/museums/nnam/education/articles/history-up-close/navy-day.html	official	L
-E04567	Navy Reserve Birthday	government		pending						
+E04567	Navy Reserve Birthday	government		searched	government	US Congress (Naval Reserve Force, 1915)	1915	https://www.navyreserve.navy.mil/News/Article-View-News/Article/2225401/history-of-the-navy-reserve/	official	H
 E04568	Nevada Day	government		searched	government	Nevada Legislature		https://EN.wikipedia.com/wiki/Nevada_Day	wikipedia	M
 E04569	Old Inauguration Day	novelty	traditional	not researched						
 E04571	Patriots' Day	government		searched	government	Massachusetts Legislature	1894	https://en.wikipedia.org/wiki/Patriots%27_Day	wikipedia	H
 E04572	Peace Officers Memorial Day	government		searched	government	US Congress	1962	https://www.presidency.ucsb.edu/documents/proclamation-3537-peace-officers-memorial-day-and-police-week	official	M
 E04573	Pioneer Day	government		searched	government	Utah Legislature	1849	https://blogs.loc.gov/headlinesandheroes/2019/07/the-origins-of-pioneer-day/	official	M
 E04574	Pledge of Allegiance Day	government		searched	government	US Congress	2009	https://www.jurist.org/thisday/2009/12/28/congress-recognized-pledge-of-allegiance/	news	M
-E04576	Prince Kuhio Day	government		pending						
-E04577	Purple Heart Day	government		pending						
+E04576	Prince Kuhio Day	government		searched	government	Territory of Hawaii legislature (Prince Kuhio Day)	1949	https://dhhl.hawaii.gov/wp-content/uploads/2021/03/8.5x11-DHHL-Prince-Kuhio-Day-Brochure.pdf	official	M
+E04577	Purple Heart Day	government		searched	organization	George Washington (Badge of Military Merit, 1782)	1782	https://history.com/this-day-in-history/washington-creates-the-purple-heart	news	H
 E04578	Rhode Island Independence Day	government		searched	government	Rhode Island General Assembly (R.I. Gen. Laws 25-2-1)		https://webserver.rilegislature.gov/Statutes/TITLE25/25-2/25-2-1.htm	official	H
 E04579	Rosa Parks Day	government		searched	government	Michigan Legislature	1997	https://www.legislature.mi.gov/documents/mcl/pdf/MCL-435-111.pdf	official	L
 E04580	Schwenkfelder Thanksgiving	traditional		not researched						
@@ -4263,15 +4263,15 @@ E04587	Stonewall Riots Anniversary	novelty		not researched
 E04588	Sweetest Day	novelty		not researched						
 E04589	Texas Independence Day	government		searched	government	Texas Legislature and Governor of Texas		https://gov.texas.gov/news/post/governor-abbott-proclaims-march-2-2020-to-be-texas-independence-day	official	M
 E04590	Tournament of Roses Parade	organization		searched	organization	Valley Hunt Club (Pasadena)	1890	https://tournamentofroses.com/history/	official	H
-E04591	U.S. Air Force Academy Day	government		pending						
+E04591	U.S. Air Force Academy Day	government		searched	government	US Congress (Air Force Academy establishment, 1954)	1955	https://www.usafa.af.mil/News/Features/Article/619759/celebrating-the-air-force-academys-60th-anniversary/	official	M
 E04593	U.S. Coast Guard Reserve Birthday	government		searched	government	US Congress (Coast Guard Reserve)	1941	https://reserve.uscg.mil/about/history	official	M
 E04595	USO Day	organization		searched	government	US Congress and US Presidents (joint resolution, annual proclamations)		https://www.govinfo.gov/content/pkg/STATUTE-85/pdf/STATUTE-85-Pg877.pdf	official	M
 E04596	Uncle Sam Day	novelty		not researched						
 E04597	V-J Day	government		searched	government	US President Harry S. Truman (announced V-J Day, 1945)	1945	https://Www.Wikipedia.org/wiki/VJ-Day	wikipedia	M
-E04598	V.I. Emancipation Day	government		pending						
+E04598	V.I. Emancipation Day	government		searched	government	Virgin Islands Legislature (V.I. Code)		https://law.justia.com/codes/virgin-islands/2019/title-1/chapter-11/197a/	official	M
 E04599	VFW Day	organization		searched	organization	Veterans of Foreign Wars of the United States	1899	https://www.vfw.org/media-and-events/latest-releases/archives/2016/9/vfw-day-celebrates-organizations-roots	official	H
 E04600	Vermont Town Meeting Day	government		searched	government	Vermont General Assembly (state statute)		https://legislature.vermont.gov/statutes/section/17/055/02640	official	L
-E04602	Victory in Europe Day	government		pending						
+E04602	Victory in Europe Day	government		searched	government	Allied governments (Winston Churchill, VE Day announcement)	1945	https://wikipedia.com/wiki/VE_Day	wikipedia	H
 E04603	Vietnam Veterans Day	government		searched	government	Richard Nixon (US President)	1973	https://presidency.ucsb.edu/documents/proclamation-4270-vietnam-veterans-day	official	M
 E04604	Women's Equality Day	government		searched	government	US Congress	1971	https://www.gpo.gov/fdsys/pkg/STATUTE-117/html/STATUTE-117-Pg3073.htm	official	M
 E04605	Wright Brothers Day	government		searched	government	US Congress (36 U.S.C. 143)		https://uscode.house.gov/us/usc/t36/s143/	official	M
