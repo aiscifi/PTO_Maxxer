@@ -2,13 +2,13 @@
 
 The one state file, rewritten by Claude at the close of each session (skill `pto-close`). Procedure: `CLAUDE.md`. What each file
 is: `README.md`. Standing rules and style: `docs/working-agreement.md`. Rows and statuses: `python3 tools/pto orient`.
-Last updated: 11/29/2026 (chat 53, in progress: the undated rows are in, Flag Day in New York is off the default calendar; published v0.7.68).
+Last updated: 11/29/2026 (chat 53, in progress: the undated rows are in, Flag Day in New York is off the default calendar; Montana's American Indian Heritage Day on the fourth Friday; published v0.7.69).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.7.68**, version id `1795997189-d7da`. The next publish label is **v0.7.69**.
+- Live version: **v0.7.69**, version id `1795997530-2a5d`. The next publish label is **v0.7.70**.
 - The page shows its label under its title. Every publish is in `publishes.tsv`. `v0.4.a` is the fallback page.
 
 ## The state days (PTO-219, chat 52)
@@ -27,11 +27,10 @@ Last updated: 11/29/2026 (chat 53, in progress: the undated rows are in, Flag Da
 
 ## Outstanding questions
 
-1. Unverified rows (307) carry no label on the page; explained to him again in chat 53, no decision yet.
-2. MT American Indian Heritage Day: MCA 1-1-228 says the last Friday of September (in the page), MCA 20-1-306(1)(f) the fourth
-   Friday; they differ in 2028 (09/29 and 09/22). NJ Juneteenth: the state holiday is the third Friday of June, N.J. Stat. 36:2-80
-   names the third Saturday; neither is in the page (Juneteenth is a federal holiday there). Put to him in chat 53.
-3. PTO-185 starts next on his word: a state selector in Employer Holidays and a state filter in Events (`decisions/PTO-185.md`).
+1. Settled in chat 53 (`decisions/PTO-219.md`): unverified rows stay as they are; Montana follows MCA 20-1-306(1)(f); New Jersey
+   Juneteenth follows the federal holiday.
+2. PTO-185: its details were shown to him in chat 53; he has not yet given the word to build.
+3. PTO-185 on his word: a state selector in Employer Holidays and a state filter in Events (`decisions/PTO-185.md`).
 4. Chat 53 (PTO-219): `build/source/state_days_added.tsv` holds his 49 reviewed rows; `_undated_review.tsv` lists all 56.
 
 ## How the harvest runs (learned in chat 50)
