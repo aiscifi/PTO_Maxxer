@@ -161,8 +161,8 @@ async function open(opts = {}) {
   const exe = findChrome(), html = assemble(opts.script);
   const browser = await pw.chromium.launch({ ...(exe ? { executablePath: exe } : {}), args: ["--no-sandbox"] });
   const pages = [];
-  const newPage = async () => {
-    const ctx = await browser.newContext({ viewport: { width: 1500, height: 900 }, reducedMotion: "reduce" });
+  const newPage = async (with_) => {   // with_: a page whose browser context (and so its localStorage) the new page shares, as a second tab
+    const ctx = with_ ? with_.context() : await browser.newContext({ viewport: { width: 1500, height: 900 }, reducedMotion: "reduce" });
     const page = await ctx.newPage(); page.errors = [];
     page.on("pageerror", e => page.errors.push(e.message)); page.on("console", m => { if (m.type() === "error") page.errors.push(m.text()); });
     await page.route(URL + "**", r => r.fulfill({ contentType: "text/html; charset=utf-8", body: html }));
