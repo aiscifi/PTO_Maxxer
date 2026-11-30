@@ -45,7 +45,8 @@ PTO-209	Planner	0.7		Done	backlog	Cards never merge: each card holds its own day
 PTO-219	Calendar	0.7		Done	backlog	State days merged into the events: the PTO-157 harvest as a source table read by the build				chat 51
 PTO-221	Calendar	0.7		Done	backlog	State days off in Employer Holidays: only the holidays a state recognizes statewide, from the InCorp state closings page				Lief, chat 54; source incorp.com/state-holidays-closings
 PTO-222	Maintenance	0.7		Done	backlog	One instruction file: the working agreement folded into CLAUDE.md, STATE.md cut to state, README.md for a reader				Lief, chat 54; documentation drift
-PTO-224	Calendar	0.7		Open	backlog	Evaluate a final Fable curation pass over the events, perhaps the non-novelty days only, after PTO-017 and PTO-122 complete				Lief, chat 55
+PTO-224	Calendar	0.7		Merged	backlog	Evaluate a final Fable curation pass over the events, perhaps the non-novelty days only, after PTO-017 and PTO-122 complete				Lief, chat 55: ordered outright as PTO-227
+PTO-227	Calendar	0.7		Open	backlog	Fable evaluation of every category and event, the finalized ones included: move, tag, deduplicate, consolidate or expand without further input				Lief, chat 55; the evaluation PTO-224 was to weigh, ordered outright
 PTO-113	UX	0.8	1	Open	backlog	Scenario tabs polish: keep Copy to and Reset? Button format and position; rename affordance	Medium	Low-Med		Lief, v0.3.m review. Three open questions.
 PTO-144	UX	0.8	2	In progress	backlog	Header display and PTO Requests need 2027 / 2028 values	Medium	Medium		Lief, chat 29. UX to be determined
 PTO-200	Calendar	0.8	2	Open	backlog	Leif Erikson Day: a PTO Maxxer card with no PTO day, and a calendar icon		Medium		Lief, chat 41
@@ -125,6 +126,7 @@ PTO-217	Calendar	2.0		Open	backlog	Days rooted in slavery or the Confederacy: de
 PTO-218	Maintenance	2.0		Open	backlog	State days: a scheduled task that pulls the state data on a regular basis (statutes, Michigan proclamations, Louisiana resolutions) and reruns the synthesis				Lief, chat 51; follows PTO-157
 PTO-223	Research	2.0		Open	backlog	Evaluate importing "what happened on this day" historic dates from Wikipedia, Tolkien, Star Wars, Star Trek, Blade Runner and Dune; check licensing; research other calendar genres and their dates for possible inclusion				Lief, chat 55
 PTO-225	Planner	2.0		Open	backlog	State closings that are not a plain full day: days a Governor sets each year, half days, Texas's partial-staffing days; with the hours-based planner (PTO-050)				Lief, chat 55; from PTO-221. PTO-050 is at 3.0
+PTO-226	Calendar	2.0		Open	backlog	Find more science and space events (the NASA website and the like)				Lief, chat 55
 PTO-048	Planner	3.0		Open	backlog	Accrual timeline	Medium	Medium	C13d	Depends on whether PTO accrues per pay period.
 PTO-049	Release	3.0		Open	backlog	Additional languages	Low	High	C15	US bank niche
 PTO-050	Planner	3.0		Open	backlog	Hours-based PTO planner (was half-day PTO)	Medium	High	S1	Excluded as an assumption in chat 1, never revisited.
