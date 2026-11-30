@@ -568,3 +568,305 @@ n	action	event	name	to	value	decided	note
 560	tag	E04108	Buddha Day (Vesak)	US-UT		Lief, chat 53 (PTO-219)	the state designates the day (his review: Vesak Day)
 561	tag	E04542	Leif Erikson Day	US-CT		Lief, chat 53 (PTO-219)	the state designates the day (his review)
 562	tag	E04164	Lunar New Year	US-NJ		Lief, chat 53 (PTO-219)	the state designates the day (his review: Lunar New Year in New Jersey)
+563	move	E00010	Amnesty International Day	aware/Rights, identity & advocacy		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was aware/Causes & giving
+564	move	E00014	Appomattox Day	usobs/Military & patriotic		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was aware/History & remembrance
+565	move	E00018	Balloons to Heaven Day	aware/History & remembrance		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was aware/Mental health & recovery
+566	move	E00019	Battle of Gettysburg	usobs/Military & patriotic		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was aware/History & remembrance
+567	move	E00043	Celebrate Your Elected Officials Day	usobs/Civic & government		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was aware/Causes & giving
+568	move	E00050	Children of Fallen Patriots Day	usobs/Military & patriotic		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was aware/History & remembrance
+569	move	E00054	Cigarettes are Hazardous to Your Health Day	aware/Health & medical		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was aware/Mental health & recovery
+570	move	E00061	Conservatorship and Guardianship Abuse Awareness Day	aware/Rights, identity & advocacy		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was aware/Causes & giving
+571	move	E00063	Daisy Gatson Bates Day	usobs/Civil rights & heritage		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was aware/Rights, identity & advocacy
+572	move	E00078	Elizabeth Peratrovich Day	usobs/Civil rights & heritage		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was aware/Rights, identity & advocacy
+573	move	E00088	Four Chaplains Day	usobs/Military & patriotic		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was aware/History & remembrance
+574	move	E00096	Global Day to End Child Sexual Abuse	aware/Safety & prevention		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was aware/Causes & giving
+575	move	E00099	Global Handwashing Day	aware/Health & medical		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was aware/Safety & prevention
+576	move	E00104	Global Wellness Day	aware/Health & medical		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was aware/Mental health & recovery
+577	move	E00105	Gold Star Mother's Day	usobs/Military & patriotic		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was aware/History & remembrance
+578	move	E00107	Great American Smokeout	aware/Health & medical		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was aware/Mental health & recovery
+579	move	E00122	Hug a G.I. Day	usobs/Military & patriotic		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was aware/History & remembrance
+580	move	E00206	League of Women Voters Day	usobs/Civic & government		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was aware/Rights, identity & advocacy
+581	move	E00228	National Alcohol Screening Day	aware/Health & medical		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was aware/Mental health & recovery
+582	move	E00243	National Borinqueneers Day	usobs/Military & patriotic		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was aware/History & remembrance
+583	move	E00261	National Day Of Action On Syringe Exchange	aware/Health & medical		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was aware/Mental health & recovery
+584	move	E00268	National Day of the Deployed	usobs/Military & patriotic		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was aware/History & remembrance
+585	move	E00281	National Former Prisoner of War Recognition Day	usobs/Military & patriotic		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was aware/History & remembrance
+586	move	E00298	National Hire A Veteran Day	usobs/Military & patriotic		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was aware/History & remembrance
+587	move	E00308	National Kick Butts Day	aware/Health & medical		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was aware/Mental health & recovery
+588	move	E00318	National Medal of Honor Day	usobs/Military & patriotic		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was aware/History & remembrance
+589	move	E00328	National POW/MIA Recognition Day	usobs/Military & patriotic		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was aware/History & remembrance
+590	move	E00372	National Supreme Sacrifice Day	usobs/Military & patriotic		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was aware/History & remembrance
+591	move	E00381	National Voter Registration Day	usobs/Civic & government		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was aware/Causes & giving
+592	move	E00388	National Wreaths Across America Day	usobs/Military & patriotic		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was aware/History & remembrance
+593	move	E00389	National Write to Congress Day	usobs/Civic & government		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was aware/Causes & giving
+594	move	E00393	Navajo Code Talkers Day	usobs/Military & patriotic		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was aware/History & remembrance
+595	move	E00400	Om Day	relig/Hindu & Sikh		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was aware/Mental health & recovery
+596	move	E00403	Operation Iraqi Freedom Day	usobs/Military & patriotic		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was aware/History & remembrance
+597	move	E00413	Pregnancy and Infant Loss Remembrance Day	aware/History & remembrance		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was aware/Health & medical
+598	move	E00417	Purple Up Day	usobs/Military & patriotic		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was aware/Causes & giving
+599	move	E00436	Silver Star Banner Day	usobs/Military & patriotic		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was aware/History & remembrance
+600	move	E00441	Spanish American War	usobs/Military & patriotic		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was aware/History & remembrance
+601	move	E00451	Take Down Tobacco National Day of Action	aware/Health & medical		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was aware/Mental health & recovery
+602	move	E00477	War on Poverty Day	usobs/Civic & government		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was aware/History & remembrance
+603	move	E00484	Women in Military Service for America Memorial Anniversary	usobs/Military & patriotic		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was aware/History & remembrance
+604	move	E00521	World Day of the Sick	relig/Christian		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was aware/Health & medical
+605	move	E00593	Worldwide Candle Lighting Day	aware/History & remembrance		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was aware/Mental health & recovery
+606	move	E00609	According to Hoyle Day	celeb/Sports, games & hobbies/Games, toys & puzzles		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Just for fun/Quirky & offbeat
+607	move	E00613	Adlai Stevenson Day	usobs/Civic & government		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Places & history/Anniversaries & history
+608	move	E00640	American Zoo Day	celeb/Animals & nature/Wildlife		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Animals & nature/Pets & farm animals
+609	move	E00653	April Showers Day	celeb/Animals & nature/Plants, weather & outdoors		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Just for fun/Quirky & offbeat
+610	move	E00707	Bed-in for Peace Day	aware/Rights, identity & advocacy		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Arts & entertainment/Music & dance
+611	move	E00741	Boston Tea Party Anniversary	celeb/Places & history/Anniversaries & history		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Coffee, tea & soft drinks
+612	move	E00754	Business of Popping Corn Day	celeb/Food & drink/Snacks & sides		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Fruits, vegetables & nuts
+613	move	E00781	Casual Pi Day	celeb/Books, learning & science/Science, math & space		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Meals & mains
+614	move	E00802	Chicken Soup for the Soul Day	celeb/Books, learning & science/Books, words & school		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Meals & mains
+615	move	E00821	Collect Rocks Day	celeb/Sports, games & hobbies/Hobbies & collecting		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Animals & nature/Plants, weather & outdoors
+616	move	E00867	Day of the Dude	celeb/Arts & entertainment/Film, TV & pop culture		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Just for fun/Quirky & offbeat
+617	move	E00877	Deck the Everything Day	celeb/Home & lifestyle/Holidays & seasons		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Home & lifestyle/Home & everyday things
+618	move	E00883	Deskfast Day	celeb/Food & drink/Meals & mains		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Jobs & professions
+619	move	E00894	Do a Grouch a Favor Day	celeb/People & appreciation/Kindness & positivity		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Jobs & professions
+620	move	E00897	Doggy Date Night	celeb/Animals & nature/Dogs & cats		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Fruits, vegetables & nuts
+621	move	E00901	Don't Give up the Ship Day	usobs/Military & patriotic		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Places & history/Anniversaries & history
+622	move	E00904	Dot Day	celeb/Arts & entertainment/Art, crafts & photography		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Just for fun/Quirky & offbeat
+623	move	E00910	Dred Scott Case	usobs/Civil rights & heritage		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Places & history/Anniversaries & history
+624	move	E00911	Dribble to Work Day	celeb/Sports, games & hobbies/Sports & fitness		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Jobs & professions
+625	move	E00915	Dutch-American Friendship Day	usobs/Cultural celebrations		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Places & history/Anniversaries & history
+626	move	E00919	Earth's Rotation Day	celeb/Books, learning & science/Science, math & space		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Animals & nature/Plants, weather & outdoors
+627	move	E00943	Escapology Day	celeb/Just for fun/Quirky & offbeat		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Arts & entertainment/Art, crafts & photography
+628	move	E00944	Etch A Sketch Day	celeb/Sports, games & hobbies/Games, toys & puzzles		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Arts & entertainment/Art, crafts & photography
+629	move	E00976	Fight Procrastination Day	celeb/Just for fun/Quirky & offbeat		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Kindness & positivity
+630	move	E01004	Frankenstein Day	celeb/Books, learning & science/Books, words & school		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Arts & entertainment/Film, TV & pop culture
+631	move	E01017	G.I. Joe Day	celeb/Sports, games & hobbies/Games, toys & puzzles		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Arts & entertainment/Film, TV & pop culture
+632	move	E01058	Goddess Of Fertility Day	relig/Pagan & folk		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Just for fun/Quirky & offbeat
+633	move	E01075	Guardian Angel Day	relig/Christian		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Kindness & positivity
+634	move	E01093	Herbert Hoover Day	usobs/Civic & government		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Places & history/Anniversaries & history
+635	move	E01131	In God We Trust Day	usobs/Civic & government		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Places & history/Anniversaries & history
+636	move	E01137	Innovation Day	celeb/Books, learning & science/Ideas & philosophy		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Just for fun/Quirky & offbeat
+637	move	E01161	International Caps Lock Day	celeb/Books, learning & science/Computers, internet & gadgets		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Books, learning & science/Books, words & school
+638	move	E01197	International Day of Radiology	aware/Health & medical		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Jobs & professions
+639	move	E01201	International Day of the Midwife	aware/Health & medical		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Jobs & professions
+640	move	E01208	International Environmental Education Day	aware/Causes & giving		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Just for fun/Quirky & offbeat
+641	move	E01209	International Every Girl Wins Day	aware/Rights, identity & advocacy		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Kindness & positivity
+642	move	E01221	International Geocaching Day	celeb/Sports, games & hobbies/Hobbies & collecting		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Animals & nature/Plants, weather & outdoors
+643	move	E01222	International Girls Day	aware/Rights, identity & advocacy		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Family & friends
+644	move	E01231	International Ideas Month	celeb/Books, learning & science/Ideas & philosophy		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Just for fun/Quirky & offbeat
+645	move	E01234	International Joke Day	celeb/Just for fun/Quirky & offbeat		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Books, learning & science/Books, words & school
+646	move	E01243	International Men's Day	aware/Rights, identity & advocacy		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Family & friends
+647	move	E01256	International Parity at Work Day	aware/Rights, identity & advocacy		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Jobs & professions
+648	move	E01262	International Pixel-Stained Technopeasant Day	celeb/Books, learning & science/Computers, internet & gadgets		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Books, learning & science/Books, words & school
+649	move	E01265	International Podiatry Day	aware/Health & medical		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Jobs & professions
+650	move	E01275	International Retainer Day	aware/Health & medical		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Home & lifestyle/Fashion & beauty
+651	move	E01293	International Sweatpants Day	celeb/Home & lifestyle/Fashion & beauty		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Home & lifestyle/Home & everyday things
+652	move	E01351	Korean American Day	usobs/Civil rights & heritage		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Places & history/Anniversaries & history
+653	move	E01356	Lash Stylist Day	celeb/Home & lifestyle/Fashion & beauty		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Jobs & professions
+654	move	E01357	Last-Minute Shopper's Day	celeb/Home & lifestyle/Money & shopping		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Home & lifestyle/Holidays & seasons
+655	move	E01366	Left-Handers Day	celeb/Just for fun/Quirky & offbeat		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Family & friends
+656	move	E01385	Look Alike Day	celeb/Just for fun/Quirky & offbeat		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Home & lifestyle/Fashion & beauty
+657	move	E01395	Love Note Day	celeb/People & appreciation/Love & romance		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Books, learning & science/Books, words & school
+658	move	E01416	Marmot Day	celeb/Animals & nature/Wildlife		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Animals & nature/Pets & farm animals
+659	move	E01439	Micro-, Small and Medium-Sized Enterprises Day	celeb/Home & lifestyle/Money & shopping		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Just for fun/Quirky & offbeat
+660	move	E01441	Military Brats Day	usobs/Military & patriotic		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Family & friends
+661	move	E01442	Military Spouse Appreciation Day	usobs/Military & patriotic		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Family & friends
+662	move	E01451	Model T Day	celeb/Sports, games & hobbies/Travel & transport		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Sports, games & hobbies/Hobbies & collecting
+663	move	E01456	Moon Day	celeb/Books, learning & science/Science, math & space		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Animals & nature/Plants, weather & outdoors
+664	move	E01466	Mr. Potato Head Day	celeb/Sports, games & hobbies/Games, toys & puzzles		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Fruits, vegetables & nuts
+665	move	E01493	National Airboat Day	celeb/Sports, games & hobbies/Travel & transport		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Sports, games & hobbies/Sports & fitness
+666	move	E01497	National Align Your Teeth Day	aware/Health & medical		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Home & lifestyle/Fashion & beauty
+667	move	E01501	National Almond Buttercrunch Day	celeb/Food & drink/Sweets & desserts		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Fruits, vegetables & nuts
+668	move	E01527	National Apple Dumpling Day	celeb/Food & drink/Sweets & desserts		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Fruits, vegetables & nuts
+669	move	E01530	National Apple Turnover Day	celeb/Food & drink/Sweets & desserts		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Fruits, vegetables & nuts
+670	move	E01558	National Back To School Prep Day	celeb/Books, learning & science/Books, words & school		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Home & lifestyle/Holidays & seasons
+671	move	E01560	National Backflow Prevention Day	aware/Safety & prevention		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Home & lifestyle/Home & everyday things
+672	move	E01583	National Barbie Day	celeb/Sports, games & hobbies/Games, toys & puzzles		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Arts & entertainment/Film, TV & pop culture
+673	move	E01599	National Beans 'n' Franks Day	celeb/Food & drink/Meals & mains		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Fruits, vegetables & nuts
+674	move	E01639	National Booch Day	celeb/Food & drink/Coffee, tea & soft drinks		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Beer, wine & spirits
+675	move	E01695	National Call Your Doctor Day	aware/Health & medical		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Jobs & professions
+676	move	E01705	National Candied Orange Peel Day	celeb/Food & drink/Sweets & desserts		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Fruits, vegetables & nuts
+677	move	E01755	National Cheese Soufflé Day	celeb/Food & drink/Meals & mains		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Sweets & desserts
+678	move	E01761	National Cheesy Socks Day	celeb/Home & lifestyle/Fashion & beauty		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Meals & mains
+679	move	E01764	National Cherry Blossom Festival	usobs/Cultural celebrations		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Animals & nature/Plants, weather & outdoors
+680	move	E01772	National Cherry Turnover Day	celeb/Food & drink/Sweets & desserts		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Fruits, vegetables & nuts
+681	move	E01821	National Chopsticks Day	celeb/Home & lifestyle/Home & everyday things		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Meals & mains
+682	move	E01838	National Clean Out Your Refrigerator Day	celeb/Home & lifestyle/Home & everyday things		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Meals & mains
+683	move	E01849	National Coffee Cake Day	celeb/Food & drink/Breads & baked goods		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Coffee, tea & soft drinks
+684	move	E01858	National Colt Day	celeb/Animals & nature/Pets & farm animals		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Names
+685	move	E01873	National Cook a Sweet Potato Day	celeb/Food & drink/Fruits, vegetables & nuts		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Sweets & desserts
+686	move	E01890	National Corned Beef and Cabbage Day	celeb/Food & drink/Meals & mains		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Fruits, vegetables & nuts
+687	move	E01921	National Crossword Puzzle Day	celeb/Sports, games & hobbies/Games, toys & puzzles		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Books, learning & science/Books, words & school
+688	move	E01947	National Dance Like a Chicken Day	celeb/Arts & entertainment/Music & dance		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Meals & mains
+689	move	E01958	National Day of Rock ‘n’ Roll	celeb/Arts & entertainment/Music & dance		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Breads & baked goods
+690	move	E01962	National Daylight Appreciation Day	celeb/Animals & nature/Plants, weather & outdoors		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Jobs & professions
+691	move	E01968	National Defense Transportation Day	usobs/Military & patriotic		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Places & history/Anniversaries & history
+692	move	E01975	National Devil Dog Day	celeb/Food & drink/Sweets & desserts		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Animals & nature/Dogs & cats
+693	move	E01982	National Different Colored Eyes Day	celeb/Just for fun/Quirky & offbeat		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Family & friends
+694	move	E01989	National Do Something Good for Your Neighbor Day	celeb/People & appreciation/Kindness & positivity		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Family & friends
+695	move	E01992	National Dog Biscuit Day	celeb/Animals & nature/Dogs & cats		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Breads & baked goods
+696	move	E02002	National Donald Duck Day	celeb/Arts & entertainment/Film, TV & pop culture		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Meals & mains
+697	move	E02023	National E-Bike Day	celeb/Sports, games & hobbies/Travel & transport		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Sports, games & hobbies/Sports & fitness
+698	move	E02026	National Easy-Bake Oven Day	celeb/Sports, games & hobbies/Games, toys & puzzles		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Breads & baked goods
+699	move	E02064	National Explosive Ordnance Disposal (EOD) Day	usobs/Military & patriotic		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Jobs & professions
+700	move	E02088	National Fig Newton Day	celeb/Food & drink/Sweets & desserts		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Fruits, vegetables & nuts
+701	move	E02096	National First Ladies Day	usobs/Civic & government		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Places & history/Anniversaries & history
+702	move	E02100	National Fishing Day	celeb/Sports, games & hobbies/Hobbies & collecting		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Sports, games & hobbies/Sports & fitness
+703	move	E02113	National Food Is Medicine Day	aware/Health & medical		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Meals & mains
+704	move	E02116	National Football Hangover Day	celeb/Sports, games & hobbies/Sports & fitness		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Beer, wine & spirits
+705	move	E02120	National Fossil Day	celeb/Books, learning & science/Science, math & space		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Animals & nature/Wildlife
+706	move	E02121	National Fourth Graders Day	celeb/Books, learning & science/Books, words & school		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Family & friends
+707	move	E02143	National Frog Jumping Day	celeb/Just for fun/Quirky & offbeat		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Animals & nature/Pets & farm animals
+708	move	E02147	National Fruit Cocktail Day	celeb/Food & drink/Fruits, vegetables & nuts		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Beer, wine & spirits
+709	move	E02174	National Ghost Hunting Day	celeb/Just for fun/Quirky & offbeat		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Arts & entertainment/Film, TV & pop culture
+710	move	E02180	National Girl Me Too Day	aware/Rights, identity & advocacy		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Family & friends
+711	move	E02187	National Gluten-Free Day	aware/Health & medical		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Fruits, vegetables & nuts
+712	move	E02200	National Graduation Tassel Day	celeb/Books, learning & science/Books, words & school		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Home & lifestyle/Holidays & seasons
+713	move	E02206	National Granola Bar Day	celeb/Food & drink/Snacks & sides		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Meals & mains
+714	move	E02210	National Great American Pot Pie Day	celeb/Food & drink/Meals & mains		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Sweets & desserts
+715	move	E02213	National Green Bean Casserole Day	celeb/Food & drink/Meals & mains		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Fruits, vegetables & nuts
+716	move	E02219	National Grouch Day	celeb/Just for fun/Quirky & offbeat		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Jobs & professions
+717	move	E02234	National Hand Roll Day	celeb/Food & drink/Meals & mains		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Breads & baked goods
+718	move	E02237	National Handmade Day	celeb/Arts & entertainment/Art, crafts & photography		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Sports, games & hobbies/Hobbies & collecting
+719	move	E02259	National Hermit Day	celeb/Just for fun/Quirky & offbeat		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Home & lifestyle/Home & everyday things
+720	move	E02270	National Hole In My Bucket Day	celeb/Arts & entertainment/Music & dance		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Just for fun/Quirky & offbeat
+721	move	E02289	National Hot Mulled Cider Day	celeb/Food & drink/Coffee, tea & soft drinks		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Beer, wine & spirits
+722	move	E02332	National Impotence Day	aware/Health & medical		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Love & romance
+723	move	E02387	National Kindergarten Day	celeb/Books, learning & science/Books, words & school		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Family & friends
+724	move	E02395	National Knock Knock Joke Day	celeb/Just for fun/Quirky & offbeat		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Books, learning & science/Books, words & school
+725	move	E02402	National Lame Duck Day	celeb/Just for fun/Quirky & offbeat		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Meals & mains
+726	move	E02408	National Lash Day	celeb/Home & lifestyle/Fashion & beauty		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Jobs & professions
+727	move	E02412	National Law Enforcement Day	usobs/Civic & government		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Jobs & professions
+728	move	E02422	National Lemon Bar Day	celeb/Food & drink/Sweets & desserts		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Fruits, vegetables & nuts
+729	move	E02438	National Life Insurance Day	celeb/Home & lifestyle/Money & shopping		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Jobs & professions
+730	move	E02445	National Lingerie Day	celeb/Home & lifestyle/Fashion & beauty		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Love & romance
+731	move	E02447	National Lint Awareness Day	aware/Safety & prevention		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Home & lifestyle/Home & everyday things
+732	move	E02452	National Live Creative Day	celeb/Arts & entertainment/Art, crafts & photography		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Just for fun/Quirky & offbeat
+733	move	E02480	National Macaroni Day	celeb/Food & drink/Meals & mains		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Sweets & desserts
+734	move	E02485	National Mail Order Catalog Day	celeb/Home & lifestyle/Money & shopping		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Jobs & professions
+735	move	E02500	National Mario Day	celeb/Sports, games & hobbies/Games, toys & puzzles		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Arts & entertainment/Film, TV & pop culture
+736	move	E02501	National Maritime Day	usobs/Civic & government		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Places & history/Anniversaries & history
+737	move	E02527	National Meteor Watch Day	celeb/Books, learning & science/Science, math & space		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Animals & nature/Plants, weather & outdoors
+738	move	E02534	National Milk Chocolate Day	celeb/Food & drink/Sweets & desserts		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Coffee, tea & soft drinks
+739	move	E02559	National Mulligan Day	celeb/Sports, games & hobbies/Sports & fitness		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Just for fun/Quirky & offbeat
+740	move	E02561	National Mushroom Hunting Day	celeb/Animals & nature/Plants, weather & outdoors		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Fruits, vegetables & nuts
+741	move	E02566	National Name Yourself Day	celeb/People & appreciation/Names		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Just for fun/Quirky & offbeat
+742	move	E02567	National Nana Day	celeb/People & appreciation/Family & friends		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Names
+743	move	E02571	National Neither Snow Nor Rain Day	celeb/People & appreciation/Jobs & professions		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Animals & nature/Plants, weather & outdoors
+744	move	E02578	National No Apologies Period Day	aware/Health & medical		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Just for fun/Quirky & offbeat
+745	move	E02591	National Nothing Day	celeb/Just for fun/Quirky & offbeat		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Home & lifestyle/Home & everyday things
+746	move	E02609	National OmazingYou Day	celeb/People & appreciation/Kindness & positivity		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Just for fun/Quirky & offbeat
+747	move	E02616	National Open An Umbrella Indoors Day	celeb/Just for fun/Quirky & offbeat		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Home & lifestyle/Home & everyday things
+748	move	E02634	National Paranormal Day	celeb/Just for fun/Quirky & offbeat		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Arts & entertainment/Film, TV & pop culture
+749	move	E02637	National Park Service Founders Day	usobs/Civic & government		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Animals & nature/Plants, weather & outdoors
+750	move	E02641	National Paste Up Day	celeb/Arts & entertainment/Art, crafts & photography		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Home & lifestyle/Home & everyday things
+751	move	E02643	National Patio Day	celeb/Home & lifestyle/Home & everyday things		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Animals & nature/Plants, weather & outdoors
+752	move	E02647	National Pawnbrokers Day	celeb/Home & lifestyle/Money & shopping		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Jobs & professions
+753	move	E02655	National Peaches and Cream Day	celeb/Food & drink/Sweets & desserts		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Fruits, vegetables & nuts
+754	move	E02656	National Peanut Brittle Day	celeb/Food & drink/Sweets & desserts		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Fruits, vegetables & nuts
+755	move	E02661	National Peanut Butter and Jelly Day	celeb/Food & drink/Meals & mains		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Fruits, vegetables & nuts
+756	move	E02662	National Peanut Cluster Day	celeb/Food & drink/Sweets & desserts		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Fruits, vegetables & nuts
+757	move	E02668	National Pecan Sandies Day	celeb/Food & drink/Sweets & desserts		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Fruits, vegetables & nuts
+758	move	E02677	National Pencil Day	celeb/Books, learning & science/Books, words & school		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Arts & entertainment/Art, crafts & photography
+759	move	E02695	National Pet Memorial Day	aware/History & remembrance		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Animals & nature/Pets & farm animals
+760	move	E02724	National Play Day With Dad	celeb/People & appreciation/Family & friends		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Sports, games & hobbies/Games, toys & puzzles
+761	move	E02747	National Potty Dance Day	celeb/Just for fun/Quirky & offbeat		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Family & friends
+762	move	E02757	National Promise to Care Day	celeb/People & appreciation/Kindness & positivity		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Home & lifestyle/Holidays & seasons
+763	move	E02758	National Promposal Day	celeb/People & appreciation/Love & romance		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Home & lifestyle/Holidays & seasons
+764	move	E02790	National Raisin Bran Cereal Day	celeb/Food & drink/Meals & mains		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Fruits, vegetables & nuts
+765	move	E02796	National Raspberries n’ Cream Day	celeb/Food & drink/Sweets & desserts		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Fruits, vegetables & nuts
+766	move	E02797	National Raspberry Bombe Day	celeb/Food & drink/Sweets & desserts		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Fruits, vegetables & nuts
+767	move	E02801	National Raspberry Pop Over Day	celeb/Food & drink/Breads & baked goods		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Sweets & desserts
+768	move	E02802	National Rationalization Day	celeb/Books, learning & science/Ideas & philosophy		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Just for fun/Quirky & offbeat
+769	move	E02815	National Repeal Day	usobs/Civic & government		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Places & history/Anniversaries & history
+770	move	E02818	National Report Home Health Care Fraud Day	aware/Safety & prevention		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Home & lifestyle/Money & shopping
+771	move	E02819	National Report IRS Tax Fraud Day	aware/Safety & prevention		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Home & lifestyle/Money & shopping
+772	move	E02820	National Report Kickback Fraud Day	aware/Safety & prevention		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Home & lifestyle/Money & shopping
+773	move	E02821	National Report Long Term Acute Care Hospital Fraud Day	aware/Safety & prevention		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Home & lifestyle/Money & shopping
+774	move	E02823	National Report Military Fraud Day	aware/Safety & prevention		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Home & lifestyle/Money & shopping
+775	move	E02824	National Report Pharmaceutical Fraud Day	aware/Safety & prevention		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Home & lifestyle/Money & shopping
+776	move	E02825	National Report Trade Agreement Act Fraud Day	aware/Safety & prevention		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Home & lifestyle/Money & shopping
+777	move	E02826	National Report Upcoding Fraud Day	aware/Safety & prevention		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Home & lifestyle/Money & shopping
+778	move	E02839	National Ride Your Horse to a Bar Day	celeb/Just for fun/Quirky & offbeat		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Animals & nature/Pets & farm animals
+779	move	E02852	National Root Beer Float Day	celeb/Food & drink/Coffee, tea & soft drinks		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Beer, wine & spirits
+780	move	E02853	National Roots Day	celeb/People & appreciation/Family & friends		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Just for fun/Quirky & offbeat
+781	move	E02896	National Send a Card to a Friend Day	celeb/People & appreciation/Family & friends		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Books, learning & science/Books, words & school
+782	move	E02898	National Serpent Day	celeb/Animals & nature/Wildlife		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Animals & nature/Pets & farm animals
+783	move	E02907	National Short Person Day	celeb/Just for fun/Quirky & offbeat		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Family & friends
+784	move	E02937	National Snuggle a Chicken Day	celeb/Animals & nature/Pets & farm animals		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Meals & mains
+785	move	E02944	National Something On a Stick Day	celeb/Food & drink/Snacks & sides		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Meals & mains
+786	move	E02947	National Sorry I Was on a Boat Day	celeb/Just for fun/Quirky & offbeat		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Sports, games & hobbies/Travel & transport
+787	move	E02975	National Stewart’s Root Beer Day	celeb/Food & drink/Coffee, tea & soft drinks		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Beer, wine & spirits
+788	move	E02984	National Strawberry Shortcake Day	celeb/Food & drink/Sweets & desserts		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Fruits, vegetables & nuts
+789	move	E03012	National Table Shuffleboard Day	celeb/Sports, games & hobbies/Games, toys & puzzles		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Sports, games & hobbies/Sports & fitness
+790	move	E03020	National Take a Poet to Lunch Day	celeb/Books, learning & science/Books, words & school		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Meals & mains
+791	move	E03033	National Tattoo Removal Day	celeb/Home & lifestyle/Fashion & beauty		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Arts & entertainment/Art, crafts & photography
+792	move	E03037	National Techies Day	celeb/Books, learning & science/Computers, internet & gadgets		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Jobs & professions
+793	move	E03043	National Tell A Story Day	celeb/Books, learning & science/Books, words & school		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Arts & entertainment/Art, crafts & photography
+794	move	E03052	National Thank God It's Monday Day	celeb/Just for fun/Quirky & offbeat		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Jobs & professions
+795	move	E03053	National Thank You Note Day	celeb/People & appreciation/Kindness & positivity		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Books, learning & science/Books, words & school
+796	move	E03062	National Thrift Shop Day	celeb/Home & lifestyle/Money & shopping		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Sports, games & hobbies/Hobbies & collecting
+797	move	E03076	National Trading Card Day	celeb/Sports, games & hobbies/Hobbies & collecting		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Sports, games & hobbies/Games, toys & puzzles
+798	move	E03080	National Transfer Money to Your Daughter Day	celeb/Home & lifestyle/Money & shopping		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Family & friends
+799	move	E03081	National Transfer Money to Your Son Day	celeb/Home & lifestyle/Money & shopping		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Family & friends
+800	move	E03084	National Trivia Day	celeb/Sports, games & hobbies/Games, toys & puzzles		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Books, learning & science/Books, words & school
+801	move	E03089	National Tweed Day	celeb/Home & lifestyle/Fashion & beauty		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Arts & entertainment/Art, crafts & photography
+802	move	E03116	National Vegan Lipstick Day	celeb/Home & lifestyle/Fashion & beauty		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Fruits, vegetables & nuts
+803	move	E03117	National Veggie Burger Day	celeb/Food & drink/Meals & mains		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Fruits, vegetables & nuts
+804	move	E03135	National Waiting for the Barbarians Day	celeb/Books, learning & science/Books, words & school		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Just for fun/Quirky & offbeat
+805	move	E03143	National Watermelon Day	celeb/Food & drink/Fruits, vegetables & nuts		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Coffee, tea & soft drinks
+806	move	E03174	National Wingman Day	celeb/People & appreciation/Family & friends		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Love & romance
+807	move	E03184	National Words with Friends Day	celeb/Sports, games & hobbies/Games, toys & puzzles		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Books, learning & science/Books, words & school
+808	move	E03198	National Zoo Awareness Day	celeb/Animals & nature/Wildlife		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Animals & nature/Pets & farm animals
+809	move	E03199	National Zoo Lovers Day	celeb/Animals & nature/Wildlife		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Animals & nature/Pets & farm animals
+810	move	E03203	Nature Photography Day	celeb/Arts & entertainment/Art, crafts & photography		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Animals & nature/Plants, weather & outdoors
+811	move	E03209	New Kids on the Block Day	celeb/Arts & entertainment/Music & dance		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Arts & entertainment/Film, TV & pop culture
+812	move	E03214	Nickelodeon Anniversary Celebration Day	celeb/Arts & entertainment/Film, TV & pop culture		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Places & history/Anniversaries & history
+813	move	E03224	Noodle Ring Day	celeb/Food & drink/Meals & mains		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Just for fun/Quirky & offbeat
+814	move	E03241	One Day Without Shoes	aware/Causes & giving		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Home & lifestyle/Fashion & beauty
+815	move	E03245	Online Romance Day	celeb/People & appreciation/Love & romance		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Books, learning & science/Computers, internet & gadgets
+816	move	E03249	Orange Chicken Day	celeb/Food & drink/Meals & mains		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Fruits, vegetables & nuts
+817	move	E03252	Organize Your Home Office Day	celeb/Home & lifestyle/Home & everyday things		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Jobs & professions
+818	move	E03272	Peach Blossom Day	celeb/Animals & nature/Plants, weather & outdoors		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Fruits, vegetables & nuts
+819	move	E03281	Pet Birth Defect Awareness Day	aware/Health & medical		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Animals & nature/Pets & farm animals
+820	move	E03284	Petite and Proud Day	celeb/Home & lifestyle/Fashion & beauty		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Family & friends
+821	move	E03288	Pi Day	celeb/Books, learning & science/Science, math & space		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Meals & mains
+822	move	E03327	Programmers Day	celeb/Books, learning & science/Computers, internet & gadgets		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Jobs & professions
+823	move	E03331	Promise Day	celeb/People & appreciation/Love & romance		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Home & lifestyle/Holidays & seasons
+824	move	E03335	Public Risk Management Awareness Day	aware/Safety & prevention		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Jobs & professions
+825	move	E03345	Rainbow Bridge Remembrance Day	aware/History & remembrance		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Animals & nature/Pets & farm animals
+826	move	E03350	Ratification Day	usobs/Civic & government		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Places & history/Anniversaries & history
+827	move	E03369	Relationship Renewal Day	celeb/People & appreciation/Love & romance		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Just for fun/Quirky & offbeat
+828	move	E03386	Roast Chestnuts Day	celeb/Food & drink/Fruits, vegetables & nuts		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Meals & mains
+829	move	E03391	Rose Day	celeb/People & appreciation/Love & romance		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Animals & nature/Plants, weather & outdoors
+830	move	E03397	Sacagawea Day	usobs/Civil rights & heritage		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Places & history/Anniversaries & history
+831	move	E03399	Safer Internet Day	aware/Safety & prevention		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Books, learning & science/Computers, internet & gadgets
+832	move	E03400	Safety Razor Day	celeb/Home & lifestyle/Fashion & beauty		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Home & lifestyle/Home & everyday things
+833	move	E03467	Sock Monkey Day	celeb/Sports, games & hobbies/Games, toys & puzzles		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Arts & entertainment/Art, crafts & photography
+834	move	E03476	Special Operations Forces Day	usobs/Military & patriotic		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Jobs & professions
+835	move	E03507	Swap Ideas Day	celeb/Books, learning & science/Ideas & philosophy		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Just for fun/Quirky & offbeat
+836	move	E03509	Sylvester the Cat Birthday	celeb/Arts & entertainment/Film, TV & pop culture		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Animals & nature/Dogs & cats
+837	move	E03511	T.V. Talk Show Host Day	celeb/Arts & entertainment/Film, TV & pop culture		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Jobs & professions
+838	move	E03520	Take a Missionary to Lunch Day	relig/Christian		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Jobs & professions
+839	move	E03534	Teach Children To Save Day	celeb/Home & lifestyle/Money & shopping		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Family & friends
+840	move	E03541	Teddy Day	celeb/People & appreciation/Love & romance		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Sports, games & hobbies/Games, toys & puzzles
+841	move	E03546	Tell a Fairy Tale Day	celeb/Books, learning & science/Books, words & school		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Arts & entertainment/Film, TV & pop culture
+842	move	E03560	Thank a Plugin Developer Day	celeb/Books, learning & science/Computers, internet & gadgets		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Jobs & professions
+843	move	E03567	The Stars and Stripes Forever Day	usobs/Military & patriotic		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Arts & entertainment/Music & dance
+844	move	E03571	Thomas Jefferson's Birthday	usobs/Civic & government		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Places & history/Anniversaries & history
+845	move	E03579	Tolkien Reading Day	celeb/Books, learning & science/Books, words & school		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Arts & entertainment/Film, TV & pop culture
+846	move	E03618	Virtual Advocacy Day	aware/Rights, identity & advocacy		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Books, learning & science/Computers, internet & gadgets
+847	move	E03620	Visit the Zoo Day	celeb/Animals & nature/Wildlife		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Animals & nature/Pets & farm animals
+848	move	E03637	Web Designer Day	celeb/Books, learning & science/Computers, internet & gadgets		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Jobs & professions
+849	move	E03659	Won't You Be My Neighbor Day	celeb/Arts & entertainment/Film, TV & pop culture		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Family & friends
+850	move	E03670	World Animal Road Accident Awareness Day	aware/Safety & prevention		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Animals & nature/Pets & farm animals
+851	move	E03679	World Bollywood Day	celeb/Arts & entertainment/Film, TV & pop culture		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Arts & entertainment/Music & dance
+852	move	E03695	World Consumer Rights Day	aware/Rights, identity & advocacy		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Home & lifestyle/Money & shopping
+853	move	E03711	World Family Doctor Day	aware/Health & medical		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Jobs & professions
+854	move	E03714	World Fish Migration Day	celeb/Animals & nature/Wildlife		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Meals & mains
+855	move	E03753	World Occupational Therapy Day	aware/Health & medical		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Jobs & professions
+856	move	E03767	World Physiotherapy (PT) Day	aware/Health & medical		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Jobs & professions
+857	move	E03779	World Radiography Day	aware/Health & medical		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Jobs & professions
+858	move	E03781	World Ranger Day	celeb/Animals & nature/Wildlife		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Jobs & professions
+859	move	E03812	World Storytelling Day	celeb/Books, learning & science/Books, words & school		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Arts & entertainment/Art, crafts & photography
+860	move	E03817	World Tb-303 Appreciation day	celeb/Arts & entertainment/Music & dance		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/People & appreciation/Jobs & professions
+861	move	E03821	World Tofu Day	celeb/Food & drink/Meals & mains		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was celeb/Food & drink/Fruits, vegetables & nuts
+862	move	E04552	NASA is Founded	celeb/Books, learning & science/Science, math & space		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was usobs/Military & patriotic
+863	move	E04598	V.I. Emancipation Day	usobs/Civil rights & heritage		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was usobs/State & local
+864	move	E04605	Wright Brothers Day	celeb/Sports, games & hobbies/Travel & transport		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was usobs/Military & patriotic

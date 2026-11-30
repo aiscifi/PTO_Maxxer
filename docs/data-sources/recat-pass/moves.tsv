@@ -1,0 +1,733 @@
+# PTO-017, chat 55: every move the two Haiku passes agreed on, and the Sonnet check's verdict. made: yes = a curation row (563 to 864).
+event	name	was	proposed	sonnet	made
+E00007	African World Heritage Day	aware/Rights, identity & advocacy	usobs/Civil rights & heritage	N	no
+E00008	America Recycles Day	aware/Causes & giving	celeb/Animals & nature/Plants, weather & outdoors	N	no
+E00010	Amnesty International Day	aware/Causes & giving	aware/Rights, identity & advocacy	Y	yes
+E00014	Appomattox Day	aware/History & remembrance	usobs/Military & patriotic	Y	yes
+E00017	Bake a Pie in Solidarity Day	aware/Causes & giving	celeb/Food & drink/Sweets & desserts	N	no
+E00018	Balloons to Heaven Day	aware/Mental health & recovery	aware/History & remembrance	Y	yes
+E00019	Battle of Gettysburg	aware/History & remembrance	usobs/Military & patriotic	Y	yes
+E00023	Be the Impact Day	aware/Causes & giving	celeb/People & appreciation/Kindness & positivity	N	no
+E00025	Bike-to-Work Day	aware/Causes & giving	celeb/Sports, games & hobbies/Travel & transport	N	no
+E00028	Black Love Day	aware/Rights, identity & advocacy	celeb/People & appreciation/Love & romance	N	no
+E00029	Black Marriage Day	aware/Rights, identity & advocacy	celeb/People & appreciation/Love & romance	N	no
+E00030	Black Poetry Day	aware/Rights, identity & advocacy	celeb/Books, learning & science/Books, words & school	N	no
+E00039	Buy Nothing Day	aware/Causes & giving	celeb/Home & lifestyle/Money & shopping	N	no
+E00040	Car Free Day	aware/Causes & giving	celeb/Sports, games & hobbies/Travel & transport	N	no
+E00041	Carl Garner Federal Lands Cleanup Day	aware/Causes & giving	celeb/Animals & nature/Plants, weather & outdoors	N	no
+E00043	Celebrate Your Elected Officials Day	aware/Causes & giving	usobs/Civic & government	Y	yes
+E00045	Change Your Password Day	aware/Safety & prevention	celeb/Books, learning & science/Computers, internet & gadgets	N	no
+E00046	Change a Pet’s Life Day	aware/Causes & giving	celeb/Animals & nature/Pets & farm animals	N	no
+E00047	Check the Chip Day	aware/Safety & prevention	celeb/Animals & nature/Pets & farm animals	N	no
+E00050	Children of Fallen Patriots Day	aware/History & remembrance	usobs/Military & patriotic	Y	yes
+E00054	Cigarettes are Hazardous to Your Health Day	aware/Mental health & recovery	aware/Health & medical	Y	yes
+E00061	Conservatorship and Guardianship Abuse Awareness Day	aware/Causes & giving	aware/Rights, identity & advocacy	Y	yes
+E00063	Daisy Gatson Bates Day	aware/Rights, identity & advocacy	usobs/Civil rights & heritage	Y	yes
+E00064	Data Privacy Day	aware/Safety & prevention	celeb/Books, learning & science/Computers, internet & gadgets	N	no
+E00070	Democracy Day	aware/Causes & giving	usobs/Civic & government	N	no
+E00078	Elizabeth Peratrovich Day	aware/Rights, identity & advocacy	usobs/Civil rights & heritage	Y	yes
+E00079	Endangered Species Day	aware/Causes & giving	celeb/Animals & nature/Wildlife	N	no
+E00081	European Day for Victims of Crime	aware/Causes & giving	aware/Safety & prevention	N	no
+E00083	Fair Trade Day	aware/Causes & giving	celeb/Home & lifestyle/Money & shopping	N	no
+E00088	Four Chaplains Day	aware/History & remembrance	usobs/Military & patriotic	Y	yes
+E00089	Free Feral Cat Spay Day	aware/Causes & giving	celeb/Animals & nature/Dogs & cats	N	no
+E00090	Free Trade Day	aware/Causes & giving	celeb/Home & lifestyle/Money & shopping	N	no
+E00094	Global Africa Day	aware/Rights, identity & advocacy	usobs/Civil rights & heritage	N	no
+E00096	Global Day to End Child Sexual Abuse	aware/Causes & giving	aware/Safety & prevention	Y	yes
+E00099	Global Handwashing Day	aware/Safety & prevention	aware/Health & medical	Y	yes
+E00103	Global Recycling Day	aware/Causes & giving	celeb/Animals & nature/Plants, weather & outdoors	N	no
+E00104	Global Wellness Day	aware/Mental health & recovery	aware/Health & medical	Y	yes
+E00105	Gold Star Mother's Day	aware/History & remembrance	usobs/Military & patriotic	Y	yes
+E00107	Great American Smokeout	aware/Mental health & recovery	aware/Health & medical	Y	yes
+E00122	Hug a G.I. Day	aware/History & remembrance	usobs/Military & patriotic	Y	yes
+E00130	Indigenous Resistance Day	aware/Rights, identity & advocacy	usobs/Civil rights & heritage	N	no
+E00139	International Book Giving Day	aware/Causes & giving	celeb/Books, learning & science/Books, words & school	N	no
+E00154	International Day of Action Against Canadian Seal Slaughter	aware/Causes & giving	celeb/Animals & nature/Wildlife	N	no
+E00155	International Day of Action For Rivers	aware/Causes & giving	celeb/Animals & nature/Plants, weather & outdoors	N	no
+E00156	International Day of Action for Elephants in Zoos	aware/Causes & giving	celeb/Animals & nature/Wildlife	N	no
+E00173	International Homeless Animals Day	aware/Causes & giving	celeb/Animals & nature/Pets & farm animals	N	no
+E00177	International Mind-Body Wellness Day	aware/Mental health & recovery	aware/Health & medical	N	no
+E00181	International Noise Awareness Day	aware/Health & medical	aware/Safety & prevention	N	no
+E00183	International Overdose Awareness Day	aware/Mental health & recovery	aware/Safety & prevention	N	no
+E00184	International Plastic Bag Free Day	aware/Causes & giving	celeb/Animals & nature/Plants, weather & outdoors	N	no
+E00200	Internet Self-Care Day	aware/Mental health & recovery	celeb/Books, learning & science/Computers, internet & gadgets	N	no
+E00204	Kyoto Protocol Day	aware/Causes & giving	celeb/Animals & nature/Plants, weather & outdoors	N	no
+E00206	League of Women Voters Day	aware/Rights, identity & advocacy	usobs/Civic & government	Y	yes
+E00207	Learn About Composting Day	aware/Causes & giving	celeb/Animals & nature/Plants, weather & outdoors	N	no
+E00215	Marine Mammal Rescue Day	aware/Causes & giving	celeb/Animals & nature/Wildlife	N	no
+E00218	Meth Awareness Day	aware/Mental health & recovery	aware/Safety & prevention	N	no
+E00225	National Adopt A Shelter Pet Day	aware/Causes & giving	celeb/Animals & nature/Pets & farm animals	N	no
+E00226	National Adoption Day	aware/Causes & giving	celeb/People & appreciation/Family & friends	N	no
+E00228	National Alcohol Screening Day	aware/Mental health & recovery	aware/Health & medical	Y	yes
+E00241	National Black Literacy Day	aware/Rights, identity & advocacy	celeb/Books, learning & science/Books, words & school	N	no
+E00243	National Borinqueneers Day	aware/History & remembrance	usobs/Military & patriotic	Y	yes
+E00250	National Check Your Meds Day	aware/Safety & prevention	aware/Health & medical	N	no
+E00252	National CleanUp Day	aware/Causes & giving	celeb/Animals & nature/Plants, weather & outdoors	N	no
+E00257	National D.A.R.E. Day	aware/Mental health & recovery	aware/Safety & prevention	N	no
+E00261	National Day Of Action On Syringe Exchange	aware/Mental health & recovery	aware/Health & medical	Y	yes
+E00262	National Day for Truth and Reconciliation	aware/Causes & giving	usobs/Civil rights & heritage	N	no
+E00268	National Day of the Deployed	aware/History & remembrance	usobs/Military & patriotic	Y	yes
+E00273	National Donor Day	aware/Health & medical	aware/Causes & giving	N	no
+E00281	National Former Prisoner of War Recognition Day	aware/History & remembrance	usobs/Military & patriotic	Y	yes
+E00298	National Hire A Veteran Day	aware/History & remembrance	usobs/Military & patriotic	Y	yes
+E00300	National Hope for Henry Day	aware/Causes & giving	aware/Health & medical	N	no
+E00302	National Human Trafficking Awareness Day	aware/Causes & giving	aware/Safety & prevention	N	no
+E00308	National Kick Butts Day	aware/Mental health & recovery	aware/Health & medical	Y	yes
+E00312	National Lost Dog Awareness Day	aware/Safety & prevention	celeb/Animals & nature/Dogs & cats	N	no
+E00316	National Mantra Day	aware/Mental health & recovery	relig/Other & interfaith	N	no
+E00318	National Medal of Honor Day	aware/History & remembrance	usobs/Military & patriotic	Y	yes
+E00321	National Missing Children’s Day	aware/Causes & giving	aware/Safety & prevention	N	no
+E00322	National Missing Persons Day	aware/Causes & giving	aware/Safety & prevention	N	no
+E00327	National Opioid Awareness Day	aware/Mental health & recovery	aware/Health & medical	N	no
+E00328	National POW/MIA Recognition Day	aware/History & remembrance	usobs/Military & patriotic	Y	yes
+E00333	National Pet Care for All Day	aware/Causes & giving	celeb/Animals & nature/Pets & farm animals	N	no
+E00346	National Puppy Mill Survivor Day	aware/Causes & giving	celeb/Animals & nature/Dogs & cats	N	no
+E00347	National Recycling Day	aware/Causes & giving	celeb/Animals & nature/Plants, weather & outdoors	N	no
+E00349	National Renewable Energy Day	aware/Causes & giving	celeb/Animals & nature/Plants, weather & outdoors	N	no
+E00365	National Sorry Day	aware/Rights, identity & advocacy	usobs/Civil rights & heritage	N	no
+E00366	National Speak Up For Service Day	aware/Causes & giving	usobs/Military & patriotic	N	no
+E00372	National Supreme Sacrifice Day	aware/History & remembrance	usobs/Military & patriotic	Y	yes
+E00381	National Voter Registration Day	aware/Causes & giving	usobs/Civic & government	Y	yes
+E00387	National Work From Home for Wellness Day	aware/Mental health & recovery	celeb/People & appreciation/Jobs & professions	N	no
+E00388	National Wreaths Across America Day	aware/History & remembrance	usobs/Military & patriotic	Y	yes
+E00389	National Write to Congress Day	aware/Causes & giving	usobs/Civic & government	Y	yes
+E00393	Navajo Code Talkers Day	aware/History & remembrance	usobs/Military & patriotic	Y	yes
+E00397	No Pet Store Puppies Day	aware/Causes & giving	celeb/Animals & nature/Dogs & cats	N	no
+E00400	Om Day	aware/Mental health & recovery	relig/Hindu & Sikh	Y	yes
+E00403	Operation Iraqi Freedom Day	aware/History & remembrance	usobs/Military & patriotic	Y	yes
+E00411	Pet Tech CPR Day	aware/Safety & prevention	celeb/Animals & nature/Pets & farm animals	N	no
+E00412	Pet Theft Awareness Day	aware/Safety & prevention	celeb/Animals & nature/Pets & farm animals	N	no
+E00413	Pregnancy and Infant Loss Remembrance Day	aware/Health & medical	aware/History & remembrance	Y	yes
+E00417	Purple Up Day	aware/Causes & giving	usobs/Military & patriotic	Y	yes
+E00418	RAINN Day	aware/Causes & giving	aware/Safety & prevention	N	no
+E00427	Ride To Work Day	aware/Causes & giving	celeb/Sports, games & hobbies/Travel & transport	N	no
+E00429	Rural Transit Day	aware/Causes & giving	celeb/Sports, games & hobbies/Travel & transport	N	no
+E00436	Silver Star Banner Day	aware/History & remembrance	usobs/Military & patriotic	Y	yes
+E00439	Smart Irrigation Month	aware/Causes & giving	celeb/Animals & nature/Plants, weather & outdoors	N	no
+E00441	Spanish American War	aware/History & remembrance	usobs/Military & patriotic	Y	yes
+E00443	Special Education Day	aware/Rights, identity & advocacy	celeb/Books, learning & science/Books, words & school	N	no
+E00444	Special Recreation for the Disabled Day	aware/Rights, identity & advocacy	celeb/Sports, games & hobbies/Sports & fitness	N	no
+E00451	Take Down Tobacco National Day of Action	aware/Mental health & recovery	aware/Health & medical	Y	yes
+E00461	Transgender Day of Remembrance	aware/Rights, identity & advocacy	aware/History & remembrance	N	no
+E00468	Upcycling Day	aware/Causes & giving	celeb/Animals & nature/Plants, weather & outdoors	N	no
+E00472	Victims of Violence Wholly Day	aware/Causes & giving	aware/Safety & prevention	N	no
+E00474	Visually Impaired People Day	aware/Rights, identity & advocacy	aware/Health & medical	N	no
+E00477	War on Poverty Day	aware/History & remembrance	usobs/Civic & government	Y	yes
+E00479	Wear Purple for Peace Day	aware/Rights, identity & advocacy	aware/Causes & giving	N	no
+E00483	Wildlife Conservation Day	aware/Causes & giving	celeb/Animals & nature/Wildlife	N	no
+E00484	Women in Military Service for America Memorial Anniversary	aware/History & remembrance	usobs/Military & patriotic	Y	yes
+E00487	World Adoption Day	aware/Causes & giving	celeb/People & appreciation/Family & friends	N	no
+E00520	World Day of War Orphans	aware/Causes & giving	aware/History & remembrance	N	no
+E00521	World Day of the Sick	aware/Health & medical	relig/Christian	Y	yes
+E00526	World Green Roof Day	aware/Causes & giving	celeb/Animals & nature/Plants, weather & outdoors	N	no
+E00560	World Password Day	aware/Safety & prevention	celeb/Books, learning & science/Computers, internet & gadgets	N	no
+E00578	World Sound Healing Day	aware/Health & medical	aware/Mental health & recovery	N	no
+E00584	World Temperance Day	aware/Mental health & recovery	aware/Safety & prevention	N	no
+E00593	Worldwide Candle Lighting Day	aware/Mental health & recovery	aware/History & remembrance	Y	yes
+E00595	Worthy Wage Day	aware/Causes & giving	celeb/Home & lifestyle/Money & shopping	N	no
+E00605	A Drop of Water is a Grain of Gold	celeb/Just for fun/Quirky & offbeat	celeb/Animals & nature/Plants, weather & outdoors	N	no
+E00609	According to Hoyle Day	celeb/Just for fun/Quirky & offbeat	celeb/Sports, games & hobbies/Games, toys & puzzles	Y	yes
+E00613	Adlai Stevenson Day	celeb/Places & history/Anniversaries & history	usobs/Civic & government	Y	yes
+E00617	Air Max Day	celeb/Home & lifestyle/Fashion & beauty	celeb/Home & lifestyle/Money & shopping	N	no
+E00620	Alice in Wonderland Day	celeb/Arts & entertainment/Film, TV & pop culture	celeb/Books, learning & science/Books, words & school	N	no
+E00621	Alien Abductions Day	celeb/Arts & entertainment/Film, TV & pop culture	celeb/Just for fun/Quirky & offbeat	N	no
+E00622	Alien Day	celeb/Arts & entertainment/Film, TV & pop culture	celeb/Just for fun/Quirky & offbeat	N	no
+E00624	All the News That's Fit to Print Day	celeb/Just for fun/Quirky & offbeat	celeb/Books, learning & science/Books, words & school	N	no
+E00640	American Zoo Day	celeb/Animals & nature/Pets & farm animals	celeb/Animals & nature/Wildlife	Y	yes
+E00641	Americas Day	celeb/Places & history/Anniversaries & history	usobs/Cultural celebrations	N	no
+E00643	Ancestor Appreciation Day	celeb/People & appreciation/Family & friends	relig/Pagan & folk	N	no
+E00653	April Showers Day	celeb/Just for fun/Quirky & offbeat	celeb/Animals & nature/Plants, weather & outdoors	Y	yes
+E00658	Armenian Appreciation Day	celeb/People & appreciation/Jobs & professions	usobs/Cultural celebrations	N	no
+E00668	Assyrian New Year	celeb/Places & history/Anniversaries & history	usobs/Cultural celebrations	N	no
+E00681	A’Phabet Day or No “L” Day	celeb/Just for fun/Quirky & offbeat	celeb/Books, learning & science/Books, words & school	N	no
+E00692	Balloons Around the World Day	celeb/Sports, games & hobbies/Travel & transport	celeb/Just for fun/Quirky & offbeat	N	no
+E00694	Barack Obama's Birthday	celeb/Places & history/Anniversaries & history	usobs/Civic & government	N	no
+E00698	Bastille Day	celeb/Places & history/Anniversaries & history	usobs/Cultural celebrations	N	no
+E00700	Bavarian Crepes Day	celeb/Food & drink/Sweets & desserts	celeb/Food & drink/Meals & mains	N	no
+E00707	Bed-in for Peace Day	celeb/Arts & entertainment/Music & dance	aware/Rights, identity & advocacy	Y	yes
+E00723	Biological Clock Day	celeb/Just for fun/Quirky & offbeat	aware/Health & medical	N	no
+E00733	Bluebird of Happiness Day	celeb/People & appreciation/Kindness & positivity	celeb/Animals & nature/Wildlife	N	no
+E00740	Boomer Bonus Day	celeb/People & appreciation/Family & friends	celeb/Home & lifestyle/Money & shopping	N	no
+E00741	Boston Tea Party Anniversary	celeb/Food & drink/Coffee, tea & soft drinks	celeb/Places & history/Anniversaries & history	Y	yes
+E00743	Bourdain Day	celeb/Arts & entertainment/Film, TV & pop culture	celeb/Food & drink/Meals & mains	N	no
+E00747	Brew a Potion Day	celeb/Food & drink/Beer, wine & spirits	celeb/Just for fun/Quirky & offbeat	N	no
+E00754	Business of Popping Corn Day	celeb/Food & drink/Fruits, vegetables & nuts	celeb/Food & drink/Snacks & sides	Y	yes
+E00767	Camp Fire Girls day	celeb/Places & history/Anniversaries & history	celeb/People & appreciation/Family & friends	N	no
+E00770	Capital City Day	celeb/Places & history/State days	usobs/State & local	N	no
+E00772	Car Keys and Small Change Day	celeb/Just for fun/Quirky & offbeat	celeb/Home & lifestyle/Money & shopping	N	no
+E00775	Caregiver Appreciation Day	celeb/People & appreciation/Jobs & professions	celeb/People & appreciation/Family & friends	N	no
+E00778	Carpe Diem Day	celeb/Just for fun/Quirky & offbeat	celeb/Books, learning & science/Ideas & philosophy	N	no
+E00781	Casual Pi Day	celeb/Food & drink/Meals & mains	celeb/Books, learning & science/Science, math & space	Y	yes
+E00784	Celebrate Exchange Day	celeb/Just for fun/Quirky & offbeat	celeb/Home & lifestyle/Money & shopping	N	no
+E00787	Celebration of Life Day	celeb/People & appreciation/Kindness & positivity	aware/History & remembrance	N	no
+E00789	Celebration of the Mind Day	celeb/Just for fun/Quirky & offbeat	celeb/Books, learning & science/Ideas & philosophy	N	no
+E00801	Chicken Boy Day	celeb/Food & drink/Meals & mains	celeb/Just for fun/Quirky & offbeat	N	no
+E00802	Chicken Soup for the Soul Day	celeb/Food & drink/Meals & mains	celeb/Books, learning & science/Books, words & school	Y	yes
+E00806	Chiropractic Founders Day	celeb/People & appreciation/Jobs & professions	aware/Health & medical	N	no
+E00812	Cinco de Marcho	celeb/Just for fun/Quirky & offbeat	usobs/Cultural celebrations	N	no
+E00821	Collect Rocks Day	celeb/Animals & nature/Plants, weather & outdoors	celeb/Sports, games & hobbies/Hobbies & collecting	Y	yes
+E00823	Colorado Day	celeb/Places & history/State days	usobs/State & local	Y	no
+E00827	Commonwealth Covenant Day	celeb/Places & history/Anniversaries & history	usobs/State & local	Y	no
+E00830	Coronation Day of His Majesty the King	celeb/Places & history/Anniversaries & history	usobs/Cultural celebrations	N	no
+E00832	Count Your Buttons Day	celeb/Home & lifestyle/Home & everyday things	celeb/Just for fun/Quirky & offbeat	N	no
+E00834	Courageous Follower Day	celeb/People & appreciation/Jobs & professions	celeb/People & appreciation/Kindness & positivity	N	no
+E00839	Crate Day	celeb/Home & lifestyle/Home & everyday things	celeb/Just for fun/Quirky & offbeat	N	no
+E00841	Create a Vacuum Day	celeb/Books, learning & science/Science, math & space	celeb/Home & lifestyle/Home & everyday things	N	no
+E00844	Crowdfunding Day	celeb/Books, learning & science/Computers, internet & gadgets	celeb/Home & lifestyle/Money & shopping	N	no
+E00849	Customer Experience Day	celeb/People & appreciation/Jobs & professions	celeb/Home & lifestyle/Money & shopping	N	no
+E00852	D.B. Cooper Day	celeb/Places & history/Anniversaries & history	celeb/Just for fun/Quirky & offbeat	N	no
+E00867	Day of the Dude	celeb/Just for fun/Quirky & offbeat	celeb/Arts & entertainment/Film, TV & pop culture	Y	yes
+E00869	Day of the National Flag	celeb/Places & history/Anniversaries & history	usobs/Military & patriotic	N	no
+E00870	Day of the Ninja	celeb/Arts & entertainment/Film, TV & pop culture	celeb/Just for fun/Quirky & offbeat	N	no
+E00871	Day of the Programmer	celeb/People & appreciation/Jobs & professions	celeb/Books, learning & science/Computers, internet & gadgets	N	no
+E00877	Deck the Everything Day	celeb/Home & lifestyle/Home & everyday things	celeb/Home & lifestyle/Holidays & seasons	Y	yes
+E00880	Dental Drill Appreciation Day	celeb/Just for fun/Quirky & offbeat	aware/Health & medical	N	no
+E00881	Dentist Day	celeb/People & appreciation/Jobs & professions	aware/Health & medical	N	no
+E00883	Deskfast Day	celeb/People & appreciation/Jobs & professions	celeb/Food & drink/Meals & mains	Y	yes
+E00894	Do a Grouch a Favor Day	celeb/People & appreciation/Jobs & professions	celeb/People & appreciation/Kindness & positivity	Y	yes
+E00895	Dog House Repair Month	celeb/Animals & nature/Dogs & cats	celeb/Home & lifestyle/Home & everyday things	N	no
+E00897	Doggy Date Night	celeb/Food & drink/Fruits, vegetables & nuts	celeb/Animals & nature/Dogs & cats	Y	yes
+E00900	Don't Cry Over Spilled Milk Day	celeb/Food & drink/Coffee, tea & soft drinks	celeb/Just for fun/Quirky & offbeat	N	no
+E00901	Don't Give up the Ship Day	celeb/Places & history/Anniversaries & history	usobs/Military & patriotic	Y	yes
+E00904	Dot Day	celeb/Just for fun/Quirky & offbeat	celeb/Arts & entertainment/Art, crafts & photography	Y	yes
+E00910	Dred Scott Case	celeb/Places & history/Anniversaries & history	usobs/Civil rights & heritage	Y	yes
+E00911	Dribble to Work Day	celeb/People & appreciation/Jobs & professions	celeb/Sports, games & hobbies/Sports & fitness	Y	yes
+E00915	Dutch-American Friendship Day	celeb/Places & history/Anniversaries & history	usobs/Cultural celebrations	Y	yes
+E00916	Dynamic Harmlessness Day	celeb/People & appreciation/Kindness & positivity	celeb/Just for fun/Quirky & offbeat	N	no
+E00919	Earth's Rotation Day	celeb/Animals & nature/Plants, weather & outdoors	celeb/Books, learning & science/Science, math & space	Y	yes
+E00924	Eat Outside Day	celeb/Food & drink/Meals & mains	celeb/Animals & nature/Plants, weather & outdoors	N	no
+E00934	Eleven09 Day	celeb/Just for fun/Quirky & offbeat	aware/History & remembrance	N	no
+E00943	Escapology Day	celeb/Arts & entertainment/Art, crafts & photography	celeb/Just for fun/Quirky & offbeat	Y	yes
+E00944	Etch A Sketch Day	celeb/Arts & entertainment/Art, crafts & photography	celeb/Sports, games & hobbies/Games, toys & puzzles	Y	yes
+E00945	Euro Day	celeb/Places & history/Anniversaries & history	celeb/Home & lifestyle/Money & shopping	N	no
+E00947	European Heritage Days	celeb/Places & history/Anniversaries & history	usobs/Cultural celebrations	N	no
+E00950	Everything You Do is Right Day	celeb/Just for fun/Quirky & offbeat	celeb/People & appreciation/Kindness & positivity	N	no
+E00955	Extra Virgin Olive Oil Day	celeb/Food & drink/Fruits, vegetables & nuts	celeb/Food & drink/Meals & mains	N	no
+E00976	Fight Procrastination Day	celeb/People & appreciation/Kindness & positivity	celeb/Just for fun/Quirky & offbeat	Y	yes
+E00977	Filipino-American Friendship Day	celeb/Places & history/Anniversaries & history	usobs/Civil rights & heritage	N	no
+E00978	Find Your Inner Nerd Day	celeb/Books, learning & science/Science, math & space	celeb/Just for fun/Quirky & offbeat	N	no
+E00984	Flake Appreciation Day	celeb/People & appreciation/Jobs & professions	celeb/Food & drink/Sweets & desserts	N	no
+E01003	Francophonie Day	celeb/Books, learning & science/Books, words & school	usobs/Cultural celebrations	N	no
+E01004	Frankenstein Day	celeb/Arts & entertainment/Film, TV & pop culture	celeb/Books, learning & science/Books, words & school	Y	yes
+E01017	G.I. Joe Day	celeb/Arts & entertainment/Film, TV & pop culture	celeb/Sports, games & hobbies/Games, toys & puzzles	Y	yes
+E01028	Get Ready Day	celeb/People & appreciation/Kindness & positivity	celeb/Just for fun/Quirky & offbeat	N	no
+E01029	Get to Know Your Customers Day	celeb/People & appreciation/Jobs & professions	celeb/Home & lifestyle/Money & shopping	N	no
+E01050	Go Caroling Day	celeb/Arts & entertainment/Music & dance	celeb/Home & lifestyle/Holidays & seasons	N	no
+E01052	Go For Broke Day	celeb/Just for fun/Quirky & offbeat	usobs/Military & patriotic	N	no
+E01054	Go With Your Gut Day	celeb/People & appreciation/Kindness & positivity	celeb/Just for fun/Quirky & offbeat	N	no
+E01058	Goddess Of Fertility Day	celeb/Just for fun/Quirky & offbeat	relig/Pagan & folk	Y	yes
+E01061	Good Grief Day	celeb/Arts & entertainment/Film, TV & pop culture	aware/Mental health & recovery	N	no
+E01072	Green Monday	celeb/Home & lifestyle/Money & shopping	celeb/Animals & nature/Plants, weather & outdoors	N	no
+E01075	Guardian Angel Day	celeb/People & appreciation/Kindness & positivity	relig/Christian	Y	yes
+E01091	Hedgehog Day	celeb/Animals & nature/Pets & farm animals	celeb/Animals & nature/Wildlife	N	no
+E01093	Herbert Hoover Day	celeb/Places & history/Anniversaries & history	usobs/Civic & government	Y	yes
+E01094	Heritage Treasures Day	celeb/Places & history/Anniversaries & history	usobs/Civil rights & heritage	N	no
+E01098	Holiday Hugs Day	celeb/People & appreciation/Family & friends	celeb/Home & lifestyle/Holidays & seasons	N	no
+E01106	Houston Day	celeb/Places & history/State days	usobs/State & local	Y	no
+E01111	Hug Holiday	celeb/People & appreciation/Family & friends	celeb/People & appreciation/Kindness & positivity	N	no
+E01114	Hula in the Coola Day	celeb/Sports, games & hobbies/Sports & fitness	celeb/Arts & entertainment/Music & dance	N	no
+E01116	Humorous Day	celeb/People & appreciation/Kindness & positivity	celeb/Just for fun/Quirky & offbeat	N	no
+E01118	Husband Appreciation Day	celeb/People & appreciation/Family & friends	celeb/People & appreciation/Love & romance	N	no
+E01131	In God We Trust Day	celeb/Places & history/Anniversaries & history	usobs/Civic & government	Y	yes
+E01132	Independent Accommodation Day	celeb/Sports, games & hobbies/Travel & transport	celeb/Home & lifestyle/Home & everyday things	N	no
+E01134	Indivisible Day	celeb/Just for fun/Quirky & offbeat	aware/Rights, identity & advocacy	N	no
+E01137	Innovation Day	celeb/Just for fun/Quirky & offbeat	celeb/Books, learning & science/Ideas & philosophy	Y	yes
+E01139	Insurance Nerd Day	celeb/People & appreciation/Jobs & professions	celeb/Home & lifestyle/Money & shopping	N	no
+E01147	International Ask a Question Day	celeb/Just for fun/Quirky & offbeat	celeb/Books, learning & science/Ideas & philosophy	N	no
+E01160	International Can-It Forward Day	celeb/Just for fun/Quirky & offbeat	aware/Causes & giving	N	no
+E01161	International Caps Lock Day	celeb/Books, learning & science/Books, words & school	celeb/Books, learning & science/Computers, internet & gadgets	Y	yes
+E01163	International Casinos Day	celeb/Sports, games & hobbies/Games, toys & puzzles	celeb/Home & lifestyle/Money & shopping	N	no
+E01184	International Customs Day	celeb/People & appreciation/Jobs & professions	usobs/Civic & government	N	no
+E01189	International Day For Achievers	celeb/Just for fun/Quirky & offbeat	celeb/People & appreciation/Kindness & positivity	N	no
+E01195	International Day of Peaceful Communication	celeb/People & appreciation/Kindness & positivity	aware/Rights, identity & advocacy	N	no
+E01197	International Day of Radiology	celeb/People & appreciation/Jobs & professions	aware/Health & medical	Y	yes
+E01201	International Day of the Midwife	celeb/People & appreciation/Jobs & professions	aware/Health & medical	Y	yes
+E01204	International Drop a Rock Day	celeb/Animals & nature/Plants, weather & outdoors	celeb/Just for fun/Quirky & offbeat	N	no
+E01208	International Environmental Education Day	celeb/Just for fun/Quirky & offbeat	aware/Causes & giving	Y	yes
+E01209	International Every Girl Wins Day	celeb/People & appreciation/Kindness & positivity	aware/Rights, identity & advocacy	Y	yes
+E01221	International Geocaching Day	celeb/Animals & nature/Plants, weather & outdoors	celeb/Sports, games & hobbies/Hobbies & collecting	Y	yes
+E01222	International Girls Day	celeb/People & appreciation/Family & friends	aware/Rights, identity & advocacy	Y	yes
+E01226	International Hemp Day	celeb/Just for fun/Quirky & offbeat	celeb/Animals & nature/Plants, weather & outdoors	N	no
+E01231	International Ideas Month	celeb/Just for fun/Quirky & offbeat	celeb/Books, learning & science/Ideas & philosophy	Y	yes
+E01234	International Joke Day	celeb/Books, learning & science/Books, words & school	celeb/Just for fun/Quirky & offbeat	Y	yes
+E01240	International Lottery Day	celeb/Sports, games & hobbies/Games, toys & puzzles	celeb/Home & lifestyle/Money & shopping	N	no
+E01243	International Men's Day	celeb/People & appreciation/Family & friends	aware/Rights, identity & advocacy	Y	yes
+E01249	International Natural Day	celeb/Just for fun/Quirky & offbeat	celeb/Animals & nature/Plants, weather & outdoors	N	no
+E01252	International Occult Day	celeb/Just for fun/Quirky & offbeat	relig/Pagan & folk	N	no
+E01256	International Parity at Work Day	celeb/People & appreciation/Jobs & professions	aware/Rights, identity & advocacy	Y	yes
+E01259	International Picnic Day	celeb/Food & drink/Meals & mains	celeb/Animals & nature/Plants, weather & outdoors	N	no
+E01262	International Pixel-Stained Technopeasant Day	celeb/Books, learning & science/Books, words & school	celeb/Books, learning & science/Computers, internet & gadgets	Y	yes
+E01263	International Playdate Day	celeb/Sports, games & hobbies/Games, toys & puzzles	celeb/People & appreciation/Family & friends	N	no
+E01265	International Podiatry Day	celeb/People & appreciation/Jobs & professions	aware/Health & medical	Y	yes
+E01266	International Poke Day	celeb/Just for fun/Quirky & offbeat	celeb/Food & drink/Meals & mains	N	no
+E01275	International Retainer Day	celeb/Home & lifestyle/Fashion & beauty	aware/Health & medical	Y	yes
+E01276	International Safety Pin Day	celeb/Home & lifestyle/Home & everyday things	aware/Safety & prevention	N	no
+E01293	International Sweatpants Day	celeb/Home & lifestyle/Home & everyday things	celeb/Home & lifestyle/Fashion & beauty	Y	yes
+E01302	International We Are Not Broken Day	celeb/Just for fun/Quirky & offbeat	aware/Mental health & recovery	N	no
+E01314	Invite an Alien to Live with You Day	celeb/Arts & entertainment/Film, TV & pop culture	celeb/Just for fun/Quirky & offbeat	N	no
+E01328	John Parker Day	celeb/Places & history/Anniversaries & history	usobs/Civil rights & heritage	N	no
+E01329	Johnny Appleseed Day	celeb/Places & history/Anniversaries & history	celeb/Food & drink/Fruits, vegetables & nuts	N	no
+E01332	Julia Pierpont Day	celeb/Places & history/Anniversaries & history	celeb/People & appreciation/Names	N	no
+E01341	Kick Day	celeb/Just for fun/Quirky & offbeat	celeb/Sports, games & hobbies/Sports & fitness	N	no
+E01349	Knights of Columbus Founders Day	celeb/Places & history/Anniversaries & history	relig/Christian	N	no
+E01351	Korean American Day	celeb/Places & history/Anniversaries & history	usobs/Civil rights & heritage	Y	yes
+E01353	L. Ron Hubbard Day	celeb/Places & history/Anniversaries & history	relig/Other & interfaith	N	no
+E01356	Lash Stylist Day	celeb/People & appreciation/Jobs & professions	celeb/Home & lifestyle/Fashion & beauty	Y	yes
+E01357	Last-Minute Shopper's Day	celeb/Home & lifestyle/Holidays & seasons	celeb/Home & lifestyle/Money & shopping	Y	yes
+E01360	Lazy Day	celeb/Home & lifestyle/Home & everyday things	celeb/Just for fun/Quirky & offbeat	N	no
+E01362	Learn Your Name in Morse Code Day	celeb/Books, learning & science/Science, math & space	celeb/Books, learning & science/Books, words & school	N	no
+E01366	Left-Handers Day	celeb/People & appreciation/Family & friends	celeb/Just for fun/Quirky & offbeat	Y	yes
+E01369	Legal Drinking Age Day	celeb/Food & drink/Beer, wine & spirits	aware/Safety & prevention	N	no
+E01372	Let's All Eat Right Day	celeb/Food & drink/Meals & mains	aware/Health & medical	N	no
+E01373	Let’s Hug Day	celeb/People & appreciation/Family & friends	celeb/People & appreciation/Kindness & positivity	N	no
+E01374	Levi Strauss Day	celeb/Places & history/Anniversaries & history	celeb/Home & lifestyle/Fashion & beauty	N	no
+E01382	Lion's Share Day	celeb/Animals & nature/Wildlife	celeb/Just for fun/Quirky & offbeat	N	no
+E01385	Look Alike Day	celeb/Home & lifestyle/Fashion & beauty	celeb/Just for fun/Quirky & offbeat	Y	yes
+E01389	Loomis Day	celeb/Places & history/Anniversaries & history	celeb/Just for fun/Quirky & offbeat	N	no
+E01395	Love Note Day	celeb/Books, learning & science/Books, words & school	celeb/People & appreciation/Love & romance	Y	yes
+E01405	Mad Hatter Day	celeb/Arts & entertainment/Film, TV & pop culture	celeb/Just for fun/Quirky & offbeat	N	no
+E01410	Make a Hat Day	celeb/Home & lifestyle/Fashion & beauty	celeb/Arts & entertainment/Art, crafts & photography	N	no
+E01411	Make the First Move Day	celeb/Just for fun/Quirky & offbeat	celeb/People & appreciation/Love & romance	N	no
+E01416	Marmot Day	celeb/Animals & nature/Pets & farm animals	celeb/Animals & nature/Wildlife	Y	yes
+E01418	Maroons Day	celeb/Places & history/Anniversaries & history	usobs/Civil rights & heritage	N	no
+E01423	May Ray Day	celeb/Just for fun/Quirky & offbeat	celeb/Arts & entertainment/Art, crafts & photography	N	no
+E01427	Measure Your Feet Day	celeb/Just for fun/Quirky & offbeat	celeb/Home & lifestyle/Home & everyday things	N	no
+E01428	Mechanical Pencil Day	celeb/Arts & entertainment/Art, crafts & photography	celeb/Books, learning & science/Books, words & school	N	no
+E01433	Memory Day	celeb/Just for fun/Quirky & offbeat	aware/History & remembrance	N	no
+E01439	Micro-, Small and Medium-Sized Enterprises Day	celeb/Just for fun/Quirky & offbeat	celeb/Home & lifestyle/Money & shopping	Y	yes
+E01441	Military Brats Day	celeb/People & appreciation/Family & friends	usobs/Military & patriotic	Y	yes
+E01442	Military Spouse Appreciation Day	celeb/People & appreciation/Family & friends	usobs/Military & patriotic	Y	yes
+E01444	Miniature Golf Day	celeb/Sports, games & hobbies/Sports & fitness	celeb/Sports, games & hobbies/Games, toys & puzzles	N	no
+E01446	Mischief Night	celeb/Home & lifestyle/Holidays & seasons	celeb/Just for fun/Quirky & offbeat	N	no
+E01451	Model T Day	celeb/Sports, games & hobbies/Hobbies & collecting	celeb/Sports, games & hobbies/Travel & transport	Y	yes
+E01456	Moon Day	celeb/Animals & nature/Plants, weather & outdoors	celeb/Books, learning & science/Science, math & space	Y	yes
+E01458	Morning Show Hosts Day	celeb/People & appreciation/Jobs & professions	celeb/Arts & entertainment/Film, TV & pop culture	N	no
+E01466	Mr. Potato Head Day	celeb/Food & drink/Fruits, vegetables & nuts	celeb/Sports, games & hobbies/Games, toys & puzzles	Y	yes
+E01477	National 7-Eleven Day	celeb/Food & drink/Meals & mains	celeb/Home & lifestyle/Money & shopping	N	no
+E01479	National AFM Day	celeb/People & appreciation/Jobs & professions	celeb/Arts & entertainment/Music & dance	N	no
+E01485	National Acai Bowl Day	celeb/Food & drink/Fruits, vegetables & nuts	celeb/Food & drink/Meals & mains	N	no
+E01493	National Airboat Day	celeb/Sports, games & hobbies/Sports & fitness	celeb/Sports, games & hobbies/Travel & transport	Y	yes
+E01497	National Align Your Teeth Day	celeb/Home & lifestyle/Fashion & beauty	aware/Health & medical	Y	yes
+E01498	National All is Ours Day	celeb/Just for fun/Quirky & offbeat	celeb/People & appreciation/Kindness & positivity	N	no
+E01501	National Almond Buttercrunch Day	celeb/Food & drink/Fruits, vegetables & nuts	celeb/Food & drink/Sweets & desserts	Y	yes
+E01503	National Alycat Day	celeb/People & appreciation/Names	celeb/Animals & nature/Dogs & cats	N	no
+E01505	National Amber Day	celeb/People & appreciation/Names	celeb/Just for fun/Quirky & offbeat	N	no
+E01522	National Anytime Hawaiian Day	celeb/Places & history/State days	celeb/Food & drink/Meals & mains	N	no
+E01527	National Apple Dumpling Day	celeb/Food & drink/Fruits, vegetables & nuts	celeb/Food & drink/Sweets & desserts	Y	yes
+E01530	National Apple Turnover Day	celeb/Food & drink/Fruits, vegetables & nuts	celeb/Food & drink/Sweets & desserts	Y	yes
+E01536	National Archives Day	celeb/Places & history/Anniversaries & history	usobs/Civic & government	N	no
+E01546	National August Day	celeb/People & appreciation/Names	celeb/Home & lifestyle/Holidays & seasons	N	no
+E01549	National Authenticity Day	celeb/Just for fun/Quirky & offbeat	celeb/People & appreciation/Kindness & positivity	N	no
+E01551	National Automatic Door Day	celeb/Sports, games & hobbies/Travel & transport	celeb/Home & lifestyle/Home & everyday things	N	no
+E01558	National Back To School Prep Day	celeb/Home & lifestyle/Holidays & seasons	celeb/Books, learning & science/Books, words & school	Y	yes
+E01560	National Backflow Prevention Day	celeb/Home & lifestyle/Home & everyday things	aware/Safety & prevention	Y	yes
+E01579	National Band Director’s Day	celeb/People & appreciation/Jobs & professions	celeb/Arts & entertainment/Music & dance	N	no
+E01583	National Barbie Day	celeb/Arts & entertainment/Film, TV & pop culture	celeb/Sports, games & hobbies/Games, toys & puzzles	Y	yes
+E01588	National Bath Bomb Day	celeb/Home & lifestyle/Home & everyday things	celeb/Home & lifestyle/Fashion & beauty	N	no
+E01599	National Beans 'n' Franks Day	celeb/Food & drink/Fruits, vegetables & nuts	celeb/Food & drink/Meals & mains	Y	yes
+E01608	National Billboard Day	celeb/Just for fun/Quirky & offbeat	celeb/Arts & entertainment/Film, TV & pop culture	N	no
+E01614	National Bird Day	celeb/Animals & nature/Pets & farm animals	celeb/Animals & nature/Wildlife	N	no
+E01623	National Black Marketers Day	celeb/People & appreciation/Jobs & professions	celeb/Home & lifestyle/Money & shopping	N	no
+E01639	National Booch Day	celeb/Food & drink/Beer, wine & spirits	celeb/Food & drink/Coffee, tea & soft drinks	Y	yes
+E01641	National Bootlegger’s Day	celeb/Places & history/Anniversaries & history	celeb/Food & drink/Beer, wine & spirits	N	no
+E01649	National Braiders Day	celeb/People & appreciation/Jobs & professions	celeb/Home & lifestyle/Fashion & beauty	N	no
+E01654	National BraveHearts Day	celeb/People & appreciation/Kindness & positivity	aware/Mental health & recovery	N	no
+E01657	National Break Free From the Big Three Day	celeb/Just for fun/Quirky & offbeat	celeb/Home & lifestyle/Money & shopping	N	no
+E01671	National Bubble Wrap Appreciation Day	celeb/Just for fun/Quirky & offbeat	celeb/Home & lifestyle/Home & everyday things	N	no
+E01687	National CBD Day	celeb/Just for fun/Quirky & offbeat	aware/Health & medical	N	no
+E01695	National Call Your Doctor Day	celeb/People & appreciation/Jobs & professions	aware/Health & medical	Y	yes
+E01704	National CanDo Day	celeb/Just for fun/Quirky & offbeat	celeb/People & appreciation/Kindness & positivity	N	no
+E01705	National Candied Orange Peel Day	celeb/Food & drink/Fruits, vegetables & nuts	celeb/Food & drink/Sweets & desserts	Y	yes
+E01713	National Caramel Popcorn Day	celeb/Food & drink/Sweets & desserts	celeb/Food & drink/Snacks & sides	N	no
+E01722	National Cartoonists Day	celeb/People & appreciation/Jobs & professions	celeb/Arts & entertainment/Art, crafts & photography	N	no
+E01736	National Celluma Light Therapy Day	celeb/Home & lifestyle/Fashion & beauty	aware/Health & medical	N	no
+E01740	National Chamoy Day	celeb/Food & drink/Meals & mains	celeb/Food & drink/Snacks & sides	N	no
+E01752	National Cheese Fondue Day	celeb/Food & drink/Snacks & sides	celeb/Food & drink/Meals & mains	N	no
+E01755	National Cheese Soufflé Day	celeb/Food & drink/Sweets & desserts	celeb/Food & drink/Meals & mains	Y	yes
+E01756	National Cheese Toast Day	celeb/Food & drink/Breads & baked goods	celeb/Food & drink/Meals & mains	N	no
+E01761	National Cheesy Socks Day	celeb/Food & drink/Meals & mains	celeb/Home & lifestyle/Fashion & beauty	Y	yes
+E01764	National Cherry Blossom Festival	celeb/Animals & nature/Plants, weather & outdoors	usobs/Cultural celebrations	Y	yes
+E01772	National Cherry Turnover Day	celeb/Food & drink/Fruits, vegetables & nuts	celeb/Food & drink/Sweets & desserts	Y	yes
+E01779	National Chicken Lady Day	celeb/Food & drink/Meals & mains	celeb/Animals & nature/Pets & farm animals	N	no
+E01821	National Chopsticks Day	celeb/Food & drink/Meals & mains	celeb/Home & lifestyle/Home & everyday things	Y	yes
+E01822	National Christian T-Shirt Day	celeb/Home & lifestyle/Fashion & beauty	relig/Christian	N	no
+E01824	National Christmas Lights Day	celeb/Home & lifestyle/Home & everyday things	celeb/Home & lifestyle/Holidays & seasons	N	no
+E01837	National Clean Off Your Desk Day	celeb/People & appreciation/Jobs & professions	celeb/Home & lifestyle/Home & everyday things	N	no
+E01838	National Clean Out Your Refrigerator Day	celeb/Food & drink/Meals & mains	celeb/Home & lifestyle/Home & everyday things	Y	yes
+E01849	National Coffee Cake Day	celeb/Food & drink/Coffee, tea & soft drinks	celeb/Food & drink/Breads & baked goods	Y	yes
+E01858	National Colt Day	celeb/People & appreciation/Names	celeb/Animals & nature/Pets & farm animals	Y	yes
+E01872	National Cook For Your Pets Day	celeb/Food & drink/Meals & mains	celeb/Animals & nature/Pets & farm animals	N	no
+E01873	National Cook a Sweet Potato Day	celeb/Food & drink/Sweets & desserts	celeb/Food & drink/Fruits, vegetables & nuts	Y	yes
+E01874	National Cookie Cutter Day	celeb/Food & drink/Sweets & desserts	celeb/Home & lifestyle/Home & everyday things	N	no
+E01890	National Corned Beef and Cabbage Day	celeb/Food & drink/Fruits, vegetables & nuts	celeb/Food & drink/Meals & mains	Y	yes
+E01894	National Countdown Day	celeb/Home & lifestyle/Holidays & seasons	celeb/Just for fun/Quirky & offbeat	N	no
+E01921	National Crossword Puzzle Day	celeb/Books, learning & science/Books, words & school	celeb/Sports, games & hobbies/Games, toys & puzzles	Y	yes
+E01928	National Cuddle Up Day	celeb/People & appreciation/Family & friends	celeb/People & appreciation/Love & romance	N	no
+E01929	National Culture and Senior Citizens Day	celeb/People & appreciation/Family & friends	usobs/Cultural celebrations	N	no
+E01938	National DIY Day	celeb/Sports, games & hobbies/Hobbies & collecting	celeb/Home & lifestyle/Home & everyday things	N	no
+E01947	National Dance Like a Chicken Day	celeb/Food & drink/Meals & mains	celeb/Arts & entertainment/Music & dance	Y	yes
+E01958	National Day of Rock ‘n’ Roll	celeb/Food & drink/Breads & baked goods	celeb/Arts & entertainment/Music & dance	Y	yes
+E01962	National Daylight Appreciation Day	celeb/People & appreciation/Jobs & professions	celeb/Animals & nature/Plants, weather & outdoors	Y	yes
+E01963	National Death Doula Day	celeb/People & appreciation/Jobs & professions	aware/Health & medical	N	no
+E01968	National Defense Transportation Day	celeb/Places & history/Anniversaries & history	usobs/Military & patriotic	Y	yes
+E01975	National Devil Dog Day	celeb/Animals & nature/Dogs & cats	celeb/Food & drink/Sweets & desserts	Y	yes
+E01982	National Different Colored Eyes Day	celeb/People & appreciation/Family & friends	celeb/Just for fun/Quirky & offbeat	Y	yes
+E01989	National Do Something Good for Your Neighbor Day	celeb/People & appreciation/Family & friends	celeb/People & appreciation/Kindness & positivity	Y	yes
+E01992	National Dog Biscuit Day	celeb/Food & drink/Breads & baked goods	celeb/Animals & nature/Dogs & cats	Y	yes
+E02002	National Donald Duck Day	celeb/Food & drink/Meals & mains	celeb/Arts & entertainment/Film, TV & pop culture	Y	yes
+E02023	National E-Bike Day	celeb/Sports, games & hobbies/Sports & fitness	celeb/Sports, games & hobbies/Travel & transport	Y	yes
+E02026	National Easy-Bake Oven Day	celeb/Food & drink/Breads & baked goods	celeb/Sports, games & hobbies/Games, toys & puzzles	Y	yes
+E02027	National Eat Your Beans Day	celeb/Food & drink/Fruits, vegetables & nuts	celeb/Food & drink/Meals & mains	N	no
+E02037	National Eggnog Day	celeb/Food & drink/Beer, wine & spirits	celeb/Food & drink/Coffee, tea & soft drinks	N	no
+E02061	National Ex-Spouse Day	celeb/People & appreciation/Family & friends	celeb/People & appreciation/Love & romance	N	no
+E02063	National Expense Report Day	celeb/People & appreciation/Jobs & professions	celeb/Home & lifestyle/Money & shopping	N	no
+E02064	National Explosive Ordnance Disposal (EOD) Day	celeb/People & appreciation/Jobs & professions	usobs/Military & patriotic	Y	yes
+E02067	National Faith Day	celeb/People & appreciation/Names	relig/Other & interfaith	N	no
+E02073	National Family Owned & Operated Businesses Day	celeb/People & appreciation/Jobs & professions	celeb/Home & lifestyle/Money & shopping	N	no
+E02084	National Ferris Wheel Day	celeb/Sports, games & hobbies/Travel & transport	celeb/Just for fun/Quirky & offbeat	N	no
+E02088	National Fig Newton Day	celeb/Food & drink/Fruits, vegetables & nuts	celeb/Food & drink/Sweets & desserts	Y	yes
+E02090	National Film Score Day	celeb/Arts & entertainment/Music & dance	celeb/Arts & entertainment/Film, TV & pop culture	N	no
+E02092	National Financial Crime Fighter Day	celeb/People & appreciation/Jobs & professions	celeb/Home & lifestyle/Money & shopping	N	no
+E02095	National First Day of Peel Season	celeb/Just for fun/Quirky & offbeat	celeb/Food & drink/Fruits, vegetables & nuts	N	no
+E02096	National First Ladies Day	celeb/Places & history/Anniversaries & history	usobs/Civic & government	Y	yes
+E02100	National Fishing Day	celeb/Sports, games & hobbies/Sports & fitness	celeb/Sports, games & hobbies/Hobbies & collecting	Y	yes
+E02108	National Fluffernutter Day	celeb/Food & drink/Sweets & desserts	celeb/Food & drink/Meals & mains	N	no
+E02113	National Food Is Medicine Day	celeb/Food & drink/Meals & mains	aware/Health & medical	Y	yes
+E02116	National Football Hangover Day	celeb/Food & drink/Beer, wine & spirits	celeb/Sports, games & hobbies/Sports & fitness	Y	yes
+E02120	National Fossil Day	celeb/Animals & nature/Wildlife	celeb/Books, learning & science/Science, math & space	Y	yes
+E02121	National Fourth Graders Day	celeb/People & appreciation/Family & friends	celeb/Books, learning & science/Books, words & school	Y	yes
+E02132	National French Fried Shrimp Day	celeb/Food & drink/Snacks & sides	celeb/Food & drink/Meals & mains	N	no
+E02142	National Fritters Day	celeb/Food & drink/Meals & mains	celeb/Food & drink/Snacks & sides	N	no
+E02143	National Frog Jumping Day	celeb/Animals & nature/Pets & farm animals	celeb/Just for fun/Quirky & offbeat	Y	yes
+E02147	National Fruit Cocktail Day	celeb/Food & drink/Beer, wine & spirits	celeb/Food & drink/Fruits, vegetables & nuts	Y	yes
+E02148	National Fruit Compote Day	celeb/Food & drink/Sweets & desserts	celeb/Food & drink/Fruits, vegetables & nuts	N	no
+E02173	National Get Up Day	celeb/Just for fun/Quirky & offbeat	celeb/Sports, games & hobbies/Sports & fitness	N	no
+E02174	National Ghost Hunting Day	celeb/Arts & entertainment/Film, TV & pop culture	celeb/Just for fun/Quirky & offbeat	Y	yes
+E02180	National Girl Me Too Day	celeb/People & appreciation/Family & friends	aware/Rights, identity & advocacy	Y	yes
+E02181	National Girl Scout Day	celeb/Places & history/Anniversaries & history	celeb/People & appreciation/Family & friends	N	no
+E02184	National Give Someone a Cupcake Day	celeb/Food & drink/Sweets & desserts	celeb/People & appreciation/Kindness & positivity	N	no
+E02187	National Gluten-Free Day	celeb/Food & drink/Fruits, vegetables & nuts	aware/Health & medical	Y	yes
+E02196	National Goose Day	celeb/Animals & nature/Pets & farm animals	celeb/Animals & nature/Wildlife	N	no
+E02200	National Graduation Tassel Day	celeb/Home & lifestyle/Holidays & seasons	celeb/Books, learning & science/Books, words & school	Y	yes
+E02206	National Granola Bar Day	celeb/Food & drink/Meals & mains	celeb/Food & drink/Snacks & sides	Y	yes
+E02208	National Gray Day	celeb/Home & lifestyle/Fashion & beauty	celeb/Just for fun/Quirky & offbeat	N	no
+E02210	National Great American Pot Pie Day	celeb/Food & drink/Sweets & desserts	celeb/Food & drink/Meals & mains	Y	yes
+E02213	National Green Bean Casserole Day	celeb/Food & drink/Fruits, vegetables & nuts	celeb/Food & drink/Meals & mains	Y	yes
+E02216	National Grey Day	celeb/Home & lifestyle/Fashion & beauty	celeb/Just for fun/Quirky & offbeat	N	no
+E02219	National Grouch Day	celeb/People & appreciation/Jobs & professions	celeb/Just for fun/Quirky & offbeat	Y	yes
+E02230	National Hair Creator’s Day	celeb/People & appreciation/Jobs & professions	celeb/Home & lifestyle/Fashion & beauty	N	no
+E02232	National Hammock Day	celeb/Home & lifestyle/Home & everyday things	celeb/Animals & nature/Plants, weather & outdoors	N	no
+E02234	National Hand Roll Day	celeb/Food & drink/Breads & baked goods	celeb/Food & drink/Meals & mains	Y	yes
+E02237	National Handmade Day	celeb/Sports, games & hobbies/Hobbies & collecting	celeb/Arts & entertainment/Art, crafts & photography	Y	yes
+E02239	National Handwriting Day	celeb/Arts & entertainment/Art, crafts & photography	celeb/Books, learning & science/Books, words & school	N	no
+E02240	National Hanging Out Day	celeb/Just for fun/Quirky & offbeat	celeb/People & appreciation/Family & friends	N	no
+E02257	National Hemp Day	celeb/Just for fun/Quirky & offbeat	celeb/Animals & nature/Plants, weather & outdoors	N	no
+E02259	National Hermit Day	celeb/Home & lifestyle/Home & everyday things	celeb/Just for fun/Quirky & offbeat	Y	yes
+E02261	National Heroes’ Day	celeb/People & appreciation/Kindness & positivity	aware/History & remembrance	N	no
+E02270	National Hole In My Bucket Day	celeb/Just for fun/Quirky & offbeat	celeb/Arts & entertainment/Music & dance	Y	yes
+E02277	National Homemaker Day	celeb/People & appreciation/Family & friends	celeb/Home & lifestyle/Home & everyday things	N	no
+E02289	National Hot Mulled Cider Day	celeb/Food & drink/Beer, wine & spirits	celeb/Food & drink/Coffee, tea & soft drinks	Y	yes
+E02291	National Hot Sauce Day	celeb/Food & drink/Meals & mains	celeb/Food & drink/Snacks & sides	N	no
+E02295	National Hotel Slipper Day	celeb/Sports, games & hobbies/Travel & transport	celeb/Home & lifestyle/Home & everyday things	N	no
+E02297	National Housewife Day	celeb/People & appreciation/Family & friends	celeb/Home & lifestyle/Home & everyday things	N	no
+E02309	National Hydroxyapatite Day	celeb/Books, learning & science/Science, math & space	aware/Health & medical	N	no
+E02311	National I LOVE My feet Day	celeb/Just for fun/Quirky & offbeat	celeb/Home & lifestyle/Fashion & beauty	N	no
+E02313	National I Love My Dentist Day	celeb/People & appreciation/Jobs & professions	aware/Health & medical	N	no
+E02317	National I am in Control Day	celeb/People & appreciation/Kindness & positivity	aware/Mental health & recovery	N	no
+E02332	National Impotence Day	celeb/People & appreciation/Love & romance	aware/Health & medical	Y	yes
+E02338	National Inner Beauty Day	celeb/People & appreciation/Kindness & positivity	celeb/Home & lifestyle/Fashion & beauty	N	no
+E02387	National Kindergarten Day	celeb/People & appreciation/Family & friends	celeb/Books, learning & science/Books, words & school	Y	yes
+E02392	National Kite-Flying Day	celeb/Sports, games & hobbies/Sports & fitness	celeb/Animals & nature/Plants, weather & outdoors	N	no
+E02395	National Knock Knock Joke Day	celeb/Books, learning & science/Books, words & school	celeb/Just for fun/Quirky & offbeat	Y	yes
+E02397	National Krewe of Tucks Day	celeb/Home & lifestyle/Holidays & seasons	usobs/Cultural celebrations	N	no
+E02399	National Lace Day	celeb/Arts & entertainment/Art, crafts & photography	celeb/Home & lifestyle/Fashion & beauty	N	no
+E02402	National Lame Duck Day	celeb/Food & drink/Meals & mains	celeb/Just for fun/Quirky & offbeat	Y	yes
+E02408	National Lash Day	celeb/People & appreciation/Jobs & professions	celeb/Home & lifestyle/Fashion & beauty	Y	yes
+E02412	National Law Enforcement Day	celeb/People & appreciation/Jobs & professions	usobs/Civic & government	Y	yes
+E02422	National Lemon Bar Day	celeb/Food & drink/Fruits, vegetables & nuts	celeb/Food & drink/Sweets & desserts	Y	yes
+E02426	National Lemon Juice Day	celeb/Food & drink/Coffee, tea & soft drinks	celeb/Food & drink/Fruits, vegetables & nuts	N	no
+E02433	National Letter to an Elder Day	celeb/Books, learning & science/Books, words & school	celeb/People & appreciation/Family & friends	N	no
+E02438	National Life Insurance Day	celeb/People & appreciation/Jobs & professions	celeb/Home & lifestyle/Money & shopping	Y	yes
+E02445	National Lingerie Day	celeb/People & appreciation/Love & romance	celeb/Home & lifestyle/Fashion & beauty	Y	yes
+E02447	National Lint Awareness Day	celeb/Home & lifestyle/Home & everyday things	aware/Safety & prevention	Y	yes
+E02452	National Live Creative Day	celeb/Just for fun/Quirky & offbeat	celeb/Arts & entertainment/Art, crafts & photography	Y	yes
+E02458	National Logistics Day	celeb/People & appreciation/Jobs & professions	celeb/Sports, games & hobbies/Travel & transport	N	no
+E02463	National Lottery Day	celeb/Sports, games & hobbies/Games, toys & puzzles	celeb/Home & lifestyle/Money & shopping	N	no
+E02473	National Loyal Day	celeb/Just for fun/Quirky & offbeat	celeb/People & appreciation/Family & friends	N	no
+E02476	National Mac Day	celeb/People & appreciation/Names	celeb/Food & drink/Meals & mains	N	no
+E02480	National Macaroni Day	celeb/Food & drink/Sweets & desserts	celeb/Food & drink/Meals & mains	Y	yes
+E02485	National Mail Order Catalog Day	celeb/People & appreciation/Jobs & professions	celeb/Home & lifestyle/Money & shopping	Y	yes
+E02493	National Man Watcher's Day	celeb/People & appreciation/Love & romance	celeb/Just for fun/Quirky & offbeat	N	no
+E02500	National Mario Day	celeb/Arts & entertainment/Film, TV & pop culture	celeb/Sports, games & hobbies/Games, toys & puzzles	Y	yes
+E02501	National Maritime Day	celeb/Places & history/Anniversaries & history	usobs/Civic & government	Y	yes
+E02507	National Mascot Day	celeb/Sports, games & hobbies/Sports & fitness	celeb/Just for fun/Quirky & offbeat	N	no
+E02523	National Mental Health Provider Appreciation Day	celeb/People & appreciation/Jobs & professions	aware/Mental health & recovery	N	no
+E02527	National Meteor Watch Day	celeb/Animals & nature/Plants, weather & outdoors	celeb/Books, learning & science/Science, math & space	Y	yes
+E02533	National Military Podcast Day	celeb/Arts & entertainment/Film, TV & pop culture	usobs/Military & patriotic	N	no
+E02534	National Milk Chocolate Day	celeb/Food & drink/Coffee, tea & soft drinks	celeb/Food & drink/Sweets & desserts	Y	yes
+E02537	National Mincemeat Day	celeb/Food & drink/Meals & mains	celeb/Food & drink/Sweets & desserts	N	no
+E02550	National Monterey County Fair Day	celeb/Places & history/State days	usobs/State & local	N	no
+E02559	National Mulligan Day	celeb/Just for fun/Quirky & offbeat	celeb/Sports, games & hobbies/Sports & fitness	Y	yes
+E02561	National Mushroom Hunting Day	celeb/Food & drink/Fruits, vegetables & nuts	celeb/Animals & nature/Plants, weather & outdoors	Y	yes
+E02566	National Name Yourself Day	celeb/Just for fun/Quirky & offbeat	celeb/People & appreciation/Names	Y	yes
+E02567	National Nana Day	celeb/People & appreciation/Names	celeb/People & appreciation/Family & friends	Y	yes
+E02571	National Neither Snow Nor Rain Day	celeb/Animals & nature/Plants, weather & outdoors	celeb/People & appreciation/Jobs & professions	Y	yes
+E02578	National No Apologies Period Day	celeb/Just for fun/Quirky & offbeat	aware/Health & medical	Y	yes
+E02580	National No Bra Day	celeb/Just for fun/Quirky & offbeat	celeb/Home & lifestyle/Fashion & beauty	N	no
+E02585	National No Splinters Day	celeb/Just for fun/Quirky & offbeat	aware/Safety & prevention	N	no
+E02591	National Nothing Day	celeb/Home & lifestyle/Home & everyday things	celeb/Just for fun/Quirky & offbeat	Y	yes
+E02609	National OmazingYou Day	celeb/Just for fun/Quirky & offbeat	celeb/People & appreciation/Kindness & positivity	Y	yes
+E02613	National Online Learning Day	celeb/Books, learning & science/Computers, internet & gadgets	celeb/Books, learning & science/Books, words & school	N	no
+E02616	National Open An Umbrella Indoors Day	celeb/Home & lifestyle/Home & everyday things	celeb/Just for fun/Quirky & offbeat	Y	yes
+E02617	National Open The Magic Day	celeb/Arts & entertainment/Film, TV & pop culture	celeb/Just for fun/Quirky & offbeat	N	no
+E02625	National Overthinkers Day	celeb/Just for fun/Quirky & offbeat	aware/Mental health & recovery	N	no
+E02634	National Paranormal Day	celeb/Arts & entertainment/Film, TV & pop culture	celeb/Just for fun/Quirky & offbeat	Y	yes
+E02637	National Park Service Founders Day	celeb/Animals & nature/Plants, weather & outdoors	usobs/Civic & government	Y	yes
+E02641	National Paste Up Day	celeb/Home & lifestyle/Home & everyday things	celeb/Arts & entertainment/Art, crafts & photography	Y	yes
+E02643	National Patio Day	celeb/Animals & nature/Plants, weather & outdoors	celeb/Home & lifestyle/Home & everyday things	Y	yes
+E02647	National Pawnbrokers Day	celeb/People & appreciation/Jobs & professions	celeb/Home & lifestyle/Money & shopping	Y	yes
+E02655	National Peaches and Cream Day	celeb/Food & drink/Fruits, vegetables & nuts	celeb/Food & drink/Sweets & desserts	Y	yes
+E02656	National Peanut Brittle Day	celeb/Food & drink/Fruits, vegetables & nuts	celeb/Food & drink/Sweets & desserts	Y	yes
+E02661	National Peanut Butter and Jelly Day	celeb/Food & drink/Fruits, vegetables & nuts	celeb/Food & drink/Meals & mains	Y	yes
+E02662	National Peanut Cluster Day	celeb/Food & drink/Fruits, vegetables & nuts	celeb/Food & drink/Sweets & desserts	Y	yes
+E02668	National Pecan Sandies Day	celeb/Food & drink/Fruits, vegetables & nuts	celeb/Food & drink/Sweets & desserts	Y	yes
+E02677	National Pencil Day	celeb/Arts & entertainment/Art, crafts & photography	celeb/Books, learning & science/Books, words & school	Y	yes
+E02685	National Perler Day	celeb/Arts & entertainment/Art, crafts & photography	celeb/Sports, games & hobbies/Hobbies & collecting	N	no
+E02695	National Pet Memorial Day	celeb/Animals & nature/Pets & farm animals	aware/History & remembrance	Y	yes
+E02715	National Pinup Day	celeb/Just for fun/Quirky & offbeat	celeb/Home & lifestyle/Fashion & beauty	N	no
+E02724	National Play Day With Dad	celeb/Sports, games & hobbies/Games, toys & puzzles	celeb/People & appreciation/Family & friends	Y	yes
+E02747	National Potty Dance Day	celeb/People & appreciation/Family & friends	celeb/Just for fun/Quirky & offbeat	Y	yes
+E02757	National Promise to Care Day	celeb/Home & lifestyle/Holidays & seasons	celeb/People & appreciation/Kindness & positivity	Y	yes
+E02758	National Promposal Day	celeb/Home & lifestyle/Holidays & seasons	celeb/People & appreciation/Love & romance	Y	yes
+E02783	National Quinoa Day	celeb/Food & drink/Fruits, vegetables & nuts	celeb/Food & drink/Meals & mains	N	no
+E02790	National Raisin Bran Cereal Day	celeb/Food & drink/Fruits, vegetables & nuts	celeb/Food & drink/Meals & mains	Y	yes
+E02794	National Ram Day	celeb/Just for fun/Quirky & offbeat	celeb/Animals & nature/Pets & farm animals	N	no
+E02796	National Raspberries n’ Cream Day	celeb/Food & drink/Fruits, vegetables & nuts	celeb/Food & drink/Sweets & desserts	Y	yes
+E02797	National Raspberry Bombe Day	celeb/Food & drink/Fruits, vegetables & nuts	celeb/Food & drink/Sweets & desserts	Y	yes
+E02801	National Raspberry Pop Over Day	celeb/Food & drink/Sweets & desserts	celeb/Food & drink/Breads & baked goods	Y	yes
+E02802	National Rationalization Day	celeb/Just for fun/Quirky & offbeat	celeb/Books, learning & science/Ideas & philosophy	Y	yes
+E02804	National Re-gifting Day	celeb/Home & lifestyle/Home & everyday things	celeb/Home & lifestyle/Money & shopping	N	no
+E02809	National Red Rose Day	celeb/Animals & nature/Plants, weather & outdoors	celeb/People & appreciation/Love & romance	N	no
+E02810	National Redhead Day	celeb/People & appreciation/Family & friends	celeb/Home & lifestyle/Fashion & beauty	N	no
+E02812	National Relationship Equity Day	celeb/Just for fun/Quirky & offbeat	celeb/People & appreciation/Love & romance	N	no
+E02815	National Repeal Day	celeb/Places & history/Anniversaries & history	usobs/Civic & government	Y	yes
+E02818	National Report Home Health Care Fraud Day	celeb/Home & lifestyle/Money & shopping	aware/Safety & prevention	Y	yes
+E02819	National Report IRS Tax Fraud Day	celeb/Home & lifestyle/Money & shopping	aware/Safety & prevention	Y	yes
+E02820	National Report Kickback Fraud Day	celeb/Home & lifestyle/Money & shopping	aware/Safety & prevention	Y	yes
+E02821	National Report Long Term Acute Care Hospital Fraud Day	celeb/Home & lifestyle/Money & shopping	aware/Safety & prevention	Y	yes
+E02823	National Report Military Fraud Day	celeb/Home & lifestyle/Money & shopping	aware/Safety & prevention	Y	yes
+E02824	National Report Pharmaceutical Fraud Day	celeb/Home & lifestyle/Money & shopping	aware/Safety & prevention	Y	yes
+E02825	National Report Trade Agreement Act Fraud Day	celeb/Home & lifestyle/Money & shopping	aware/Safety & prevention	Y	yes
+E02826	National Report Upcoding Fraud Day	celeb/Home & lifestyle/Money & shopping	aware/Safety & prevention	Y	yes
+E02827	National Reptile Day	celeb/Animals & nature/Pets & farm animals	celeb/Animals & nature/Wildlife	N	no
+E02839	National Ride Your Horse to a Bar Day	celeb/Animals & nature/Pets & farm animals	celeb/Just for fun/Quirky & offbeat	Y	yes
+E02844	National Roanoke Community Beautification Day	celeb/Places & history/State days	usobs/State & local	N	no
+E02848	National Rock Day	celeb/Animals & nature/Plants, weather & outdoors	celeb/Arts & entertainment/Music & dance	N	no
+E02852	National Root Beer Float Day	celeb/Food & drink/Beer, wine & spirits	celeb/Food & drink/Coffee, tea & soft drinks	Y	yes
+E02853	National Roots Day	celeb/Just for fun/Quirky & offbeat	celeb/People & appreciation/Family & friends	Y	yes
+E02862	National SKAM Artist Day	celeb/Just for fun/Quirky & offbeat	celeb/Arts & entertainment/Film, TV & pop culture	N	no
+E02865	National Sage Day	celeb/Food & drink/Fruits, vegetables & nuts	celeb/Animals & nature/Plants, weather & outdoors	N	no
+E02866	National Saint Day	celeb/Just for fun/Quirky & offbeat	relig/Christian	N	no
+E02882	National Science Fiction Day	celeb/Books, learning & science/Books, words & school	celeb/Arts & entertainment/Film, TV & pop culture	N	no
+E02886	National Screenwriters Day	celeb/People & appreciation/Jobs & professions	celeb/Arts & entertainment/Film, TV & pop culture	N	no
+E02896	National Send a Card to a Friend Day	celeb/Books, learning & science/Books, words & school	celeb/People & appreciation/Family & friends	Y	yes
+E02897	National Sending Day	celeb/Just for fun/Quirky & offbeat	celeb/People & appreciation/Family & friends	N	no
+E02898	National Serpent Day	celeb/Animals & nature/Pets & farm animals	celeb/Animals & nature/Wildlife	Y	yes
+E02907	National Short Person Day	celeb/People & appreciation/Family & friends	celeb/Just for fun/Quirky & offbeat	Y	yes
+E02911	National Shrink Day	celeb/Just for fun/Quirky & offbeat	aware/Mental health & recovery	N	no
+E02930	National Small Business Day	celeb/People & appreciation/Jobs & professions	celeb/Home & lifestyle/Money & shopping	N	no
+E02937	National Snuggle a Chicken Day	celeb/Food & drink/Meals & mains	celeb/Animals & nature/Pets & farm animals	Y	yes
+E02944	National Something On a Stick Day	celeb/Food & drink/Meals & mains	celeb/Food & drink/Snacks & sides	Y	yes
+E02947	National Sorry I Was on a Boat Day	celeb/Sports, games & hobbies/Travel & transport	celeb/Just for fun/Quirky & offbeat	Y	yes
+E02961	National Splurge Day	celeb/Just for fun/Quirky & offbeat	celeb/Home & lifestyle/Money & shopping	N	no
+E02975	National Stewart’s Root Beer Day	celeb/Food & drink/Beer, wine & spirits	celeb/Food & drink/Coffee, tea & soft drinks	Y	yes
+E02984	National Strawberry Shortcake Day	celeb/Food & drink/Fruits, vegetables & nuts	celeb/Food & drink/Sweets & desserts	Y	yes
+E02987	National Stretch Mark Day	celeb/Home & lifestyle/Fashion & beauty	aware/Health & medical	N	no
+E02991	National Stuffed Mushroom Day	celeb/Food & drink/Fruits, vegetables & nuts	celeb/Food & drink/Meals & mains	N	no
+E03001	National Supply Chain Day	celeb/People & appreciation/Jobs & professions	celeb/Home & lifestyle/Money & shopping	N	no
+E03003	National Surgical Oncologist Day	celeb/People & appreciation/Jobs & professions	aware/Health & medical	N	no
+E03004	National Surprise Drug Test Day	celeb/Just for fun/Quirky & offbeat	aware/Health & medical	N	no
+E03009	National TV Talk Show Host Day	celeb/People & appreciation/Jobs & professions	celeb/Arts & entertainment/Film, TV & pop culture	N	no
+E03010	National Ta Day	celeb/People & appreciation/Names	celeb/Just for fun/Quirky & offbeat	N	no
+E03012	National Table Shuffleboard Day	celeb/Sports, games & hobbies/Sports & fitness	celeb/Sports, games & hobbies/Games, toys & puzzles	Y	yes
+E03020	National Take a Poet to Lunch Day	celeb/Food & drink/Meals & mains	celeb/Books, learning & science/Books, words & school	Y	yes
+E03030	National Tater Day	celeb/Food & drink/Snacks & sides	celeb/Food & drink/Fruits, vegetables & nuts	N	no
+E03032	National Tattoo Day	celeb/Arts & entertainment/Art, crafts & photography	celeb/Home & lifestyle/Fashion & beauty	N	no
+E03033	National Tattoo Removal Day	celeb/Arts & entertainment/Art, crafts & photography	celeb/Home & lifestyle/Fashion & beauty	Y	yes
+E03034	National Tattoo Story Day	celeb/Arts & entertainment/Art, crafts & photography	celeb/Home & lifestyle/Fashion & beauty	N	no
+E03037	National Techies Day	celeb/People & appreciation/Jobs & professions	celeb/Books, learning & science/Computers, internet & gadgets	Y	yes
+E03043	National Tell A Story Day	celeb/Arts & entertainment/Art, crafts & photography	celeb/Books, learning & science/Books, words & school	Y	yes
+E03049	National Texas Stress Day	celeb/Places & history/State days	aware/Mental health & recovery	N	no
+E03051	National Textiles Day	celeb/Arts & entertainment/Art, crafts & photography	celeb/Home & lifestyle/Fashion & beauty	N	no
+E03052	National Thank God It's Monday Day	celeb/People & appreciation/Jobs & professions	celeb/Just for fun/Quirky & offbeat	Y	yes
+E03053	National Thank You Note Day	celeb/Books, learning & science/Books, words & school	celeb/People & appreciation/Kindness & positivity	Y	yes
+E03062	National Thrift Shop Day	celeb/Sports, games & hobbies/Hobbies & collecting	celeb/Home & lifestyle/Money & shopping	Y	yes
+E03076	National Trading Card Day	celeb/Sports, games & hobbies/Games, toys & puzzles	celeb/Sports, games & hobbies/Hobbies & collecting	Y	yes
+E03079	National Train Your Brain Day	celeb/Books, learning & science/Science, math & space	celeb/Books, learning & science/Books, words & school	N	no
+E03080	National Transfer Money to Your Daughter Day	celeb/People & appreciation/Family & friends	celeb/Home & lifestyle/Money & shopping	Y	yes
+E03081	National Transfer Money to Your Son Day	celeb/People & appreciation/Family & friends	celeb/Home & lifestyle/Money & shopping	Y	yes
+E03084	National Trivia Day	celeb/Books, learning & science/Books, words & school	celeb/Sports, games & hobbies/Games, toys & puzzles	Y	yes
+E03089	National Tweed Day	celeb/Arts & entertainment/Art, crafts & photography	celeb/Home & lifestyle/Fashion & beauty	Y	yes
+E03090	National Twilighters Day	celeb/Arts & entertainment/Film, TV & pop culture	celeb/Just for fun/Quirky & offbeat	N	no
+E03108	National VO Day	celeb/People & appreciation/Jobs & professions	celeb/Arts & entertainment/Film, TV & pop culture	N	no
+E03116	National Vegan Lipstick Day	celeb/Food & drink/Fruits, vegetables & nuts	celeb/Home & lifestyle/Fashion & beauty	Y	yes
+E03117	National Veggie Burger Day	celeb/Food & drink/Fruits, vegetables & nuts	celeb/Food & drink/Meals & mains	Y	yes
+E03120	National Viagra Day	celeb/People & appreciation/Love & romance	aware/Health & medical	N	no
+E03135	National Waiting for the Barbarians Day	celeb/Just for fun/Quirky & offbeat	celeb/Books, learning & science/Books, words & school	Y	yes
+E03143	National Watermelon Day	celeb/Food & drink/Coffee, tea & soft drinks	celeb/Food & drink/Fruits, vegetables & nuts	Y	yes
+E03149	National WebMistress Day	celeb/People & appreciation/Jobs & professions	celeb/Books, learning & science/Computers, internet & gadgets	N	no
+E03166	National Wide Awakes Day	celeb/Places & history/Anniversaries & history	celeb/Just for fun/Quirky & offbeat	N	no
+E03174	National Wingman Day	celeb/People & appreciation/Love & romance	celeb/People & appreciation/Family & friends	Y	yes
+E03178	National Woman Road Warrior Day	celeb/People & appreciation/Jobs & professions	celeb/Sports, games & hobbies/Travel & transport	N	no
+E03179	National Women In Aerospace Day	celeb/People & appreciation/Jobs & professions	celeb/Books, learning & science/Science, math & space	N	no
+E03184	National Words with Friends Day	celeb/Books, learning & science/Books, words & school	celeb/Sports, games & hobbies/Games, toys & puzzles	Y	yes
+E03191	National YA DIG Day	celeb/Just for fun/Quirky & offbeat	celeb/Books, learning & science/Books, words & school	N	no
+E03198	National Zoo Awareness Day	celeb/Animals & nature/Pets & farm animals	celeb/Animals & nature/Wildlife	Y	yes
+E03199	National Zoo Lovers Day	celeb/Animals & nature/Pets & farm animals	celeb/Animals & nature/Wildlife	Y	yes
+E03203	Nature Photography Day	celeb/Animals & nature/Plants, weather & outdoors	celeb/Arts & entertainment/Art, crafts & photography	Y	yes
+E03207	New Conversations Day	celeb/Just for fun/Quirky & offbeat	celeb/People & appreciation/Kindness & positivity	N	no
+E03209	New Kids on the Block Day	celeb/Arts & entertainment/Film, TV & pop culture	celeb/Arts & entertainment/Music & dance	Y	yes
+E03211	New Year’s Dishonor List Day	celeb/Home & lifestyle/Holidays & seasons	celeb/Just for fun/Quirky & offbeat	N	no
+E03212	Niagara Falls Runs Dry Day	celeb/Places & history/Anniversaries & history	celeb/Animals & nature/Plants, weather & outdoors	N	no
+E03214	Nickelodeon Anniversary Celebration Day	celeb/Places & history/Anniversaries & history	celeb/Arts & entertainment/Film, TV & pop culture	Y	yes
+E03221	No Selfies Day	celeb/Arts & entertainment/Art, crafts & photography	celeb/Just for fun/Quirky & offbeat	N	no
+E03223	Nobel Prize Day	celeb/Places & history/Anniversaries & history	celeb/Books, learning & science/Science, math & space	N	no
+E03224	Noodle Ring Day	celeb/Just for fun/Quirky & offbeat	celeb/Food & drink/Meals & mains	Y	yes
+E03227	Nothing to Fear Day	celeb/Places & history/Anniversaries & history	aware/Mental health & recovery	N	no
+E03237	Oktoberfest	celeb/Food & drink/Beer, wine & spirits	usobs/Cultural celebrations	N	no
+E03238	Old Rock Day	celeb/Animals & nature/Plants, weather & outdoors	celeb/Arts & entertainment/Music & dance	N	no
+E03241	One Day Without Shoes	celeb/Home & lifestyle/Fashion & beauty	aware/Causes & giving	Y	yes
+E03244	One-Liners Day	celeb/Books, learning & science/Books, words & school	celeb/Just for fun/Quirky & offbeat	N	no
+E03245	Online Romance Day	celeb/Books, learning & science/Computers, internet & gadgets	celeb/People & appreciation/Love & romance	Y	yes
+E03249	Orange Chicken Day	celeb/Food & drink/Fruits, vegetables & nuts	celeb/Food & drink/Meals & mains	Y	yes
+E03250	Orangemen's Day (The Twelfth)	celeb/Places & history/Anniversaries & history	relig/Christian	N	no
+E03252	Organize Your Home Office Day	celeb/People & appreciation/Jobs & professions	celeb/Home & lifestyle/Home & everyday things	Y	yes
+E03256	Pack Rat Day	celeb/Sports, games & hobbies/Hobbies & collecting	celeb/Home & lifestyle/Home & everyday things	N	no
+E03257	Pack Your Mom's Lunch Day	celeb/Food & drink/Meals & mains	celeb/People & appreciation/Family & friends	N	no
+E03259	Pan American Day	celeb/Places & history/Anniversaries & history	usobs/Civic & government	N	no
+E03270	Paul Bunyan Day	celeb/Places & history/Anniversaries & history	celeb/Just for fun/Quirky & offbeat	N	no
+E03272	Peach Blossom Day	celeb/Food & drink/Fruits, vegetables & nuts	celeb/Animals & nature/Plants, weather & outdoors	Y	yes
+E03281	Pet Birth Defect Awareness Day	celeb/Animals & nature/Pets & farm animals	aware/Health & medical	Y	yes
+E03284	Petite and Proud Day	celeb/People & appreciation/Family & friends	celeb/Home & lifestyle/Fashion & beauty	Y	yes
+E03288	Pi Day	celeb/Food & drink/Meals & mains	celeb/Books, learning & science/Science, math & space	Y	yes
+E03312	Political Flag Day	celeb/Just for fun/Quirky & offbeat	usobs/Civic & government	N	no
+E03322	Pretzel Day	celeb/Food & drink/Breads & baked goods	celeb/Food & drink/Snacks & sides	N	no
+E03327	Programmers Day	celeb/People & appreciation/Jobs & professions	celeb/Books, learning & science/Computers, internet & gadgets	Y	yes
+E03329	Prohibition Remembrance Day	celeb/Places & history/Anniversaries & history	aware/History & remembrance	N	no
+E03331	Promise Day	celeb/Home & lifestyle/Holidays & seasons	celeb/People & appreciation/Love & romance	Y	yes
+E03335	Public Risk Management Awareness Day	celeb/People & appreciation/Jobs & professions	aware/Safety & prevention	Y	yes
+E03342	Quiet Day	celeb/Home & lifestyle/Home & everyday things	aware/Mental health & recovery	N	no
+E03345	Rainbow Bridge Remembrance Day	celeb/Animals & nature/Pets & farm animals	aware/History & remembrance	Y	yes
+E03350	Ratification Day	celeb/Places & history/Anniversaries & history	usobs/Civic & government	Y	yes
+E03362	Recreation Day	celeb/Just for fun/Quirky & offbeat	celeb/Sports, games & hobbies/Sports & fitness	N	no
+E03364	Red Hat Society Day	celeb/Home & lifestyle/Fashion & beauty	celeb/People & appreciation/Family & friends	N	no
+E03369	Relationship Renewal Day	celeb/Just for fun/Quirky & offbeat	celeb/People & appreciation/Love & romance	Y	yes
+E03372	Reptile Awareness Day	celeb/Animals & nature/Pets & farm animals	celeb/Animals & nature/Wildlife	N	no
+E03378	Reward Yourself Day	celeb/Just for fun/Quirky & offbeat	celeb/People & appreciation/Kindness & positivity	N	no
+E03382	Ride Like The Wind Day	celeb/Animals & nature/Plants, weather & outdoors	celeb/Sports, games & hobbies/Sports & fitness	N	no
+E03386	Roast Chestnuts Day	celeb/Food & drink/Meals & mains	celeb/Food & drink/Fruits, vegetables & nuts	Y	yes
+E03391	Rose Day	celeb/Animals & nature/Plants, weather & outdoors	celeb/People & appreciation/Love & romance	Y	yes
+E03393	Rounds Resounding Day	celeb/Arts & entertainment/Music & dance	celeb/Just for fun/Quirky & offbeat	N	no
+E03397	Sacagawea Day	celeb/Places & history/Anniversaries & history	usobs/Civil rights & heritage	Y	yes
+E03399	Safer Internet Day	celeb/Books, learning & science/Computers, internet & gadgets	aware/Safety & prevention	Y	yes
+E03400	Safety Razor Day	celeb/Home & lifestyle/Home & everyday things	celeb/Home & lifestyle/Fashion & beauty	Y	yes
+E03406	Sausage Roll Day	celeb/Food & drink/Breads & baked goods	celeb/Food & drink/Snacks & sides	N	no
+E03413	Scar Appreciation Day	celeb/People & appreciation/Family & friends	celeb/Just for fun/Quirky & offbeat	N	no
+E03422	Second Second Half of the Year Day	celeb/Home & lifestyle/Holidays & seasons	celeb/Just for fun/Quirky & offbeat	N	no
+E03423	Secret Pal Day	celeb/People & appreciation/Kindness & positivity	celeb/People & appreciation/Family & friends	N	no
+E03428	Self-Love Day	celeb/People & appreciation/Love & romance	celeb/People & appreciation/Kindness & positivity	N	no
+E03435	Share a Hug Day	celeb/People & appreciation/Family & friends	celeb/People & appreciation/Kindness & positivity	N	no
+E03446	Simplify Your Life Day	celeb/People & appreciation/Kindness & positivity	celeb/Home & lifestyle/Home & everyday things	N	no
+E03452	Sister Maria Hummel Day	celeb/Arts & entertainment/Art, crafts & photography	relig/Christian	N	no
+E03461	Smart and Sexy Day	celeb/People & appreciation/Love & romance	celeb/Just for fun/Quirky & offbeat	N	no
+E03462	Smart is Cool Day	celeb/Books, learning & science/Science, math & space	celeb/Books, learning & science/Books, words & school	N	no
+E03467	Sock Monkey Day	celeb/Arts & entertainment/Art, crafts & photography	celeb/Sports, games & hobbies/Games, toys & puzzles	Y	yes
+E03469	Solitude Day	celeb/Home & lifestyle/Home & everyday things	aware/Mental health & recovery	N	no
+E03476	Special Operations Forces Day	celeb/People & appreciation/Jobs & professions	usobs/Military & patriotic	Y	yes
+E03478	Spring Fairy Fun Day	celeb/Animals & nature/Plants, weather & outdoors	celeb/Home & lifestyle/Holidays & seasons	N	no
+E03481	St. Skeletor's Day	celeb/Arts & entertainment/Film, TV & pop culture	celeb/Just for fun/Quirky & offbeat	N	no
+E03486	StartTheConversation Day	celeb/Just for fun/Quirky & offbeat	aware/Mental health & recovery	N	no
+E03489	Stay Away From Seattle Day	celeb/Places & history/State days	celeb/Just for fun/Quirky & offbeat	N	no
+E03507	Swap Ideas Day	celeb/Just for fun/Quirky & offbeat	celeb/Books, learning & science/Ideas & philosophy	Y	yes
+E03509	Sylvester the Cat Birthday	celeb/Animals & nature/Dogs & cats	celeb/Arts & entertainment/Film, TV & pop culture	Y	yes
+E03511	T.V. Talk Show Host Day	celeb/People & appreciation/Jobs & professions	celeb/Arts & entertainment/Film, TV & pop culture	Y	yes
+E03518	Take a Baby to Lunch Day	celeb/Food & drink/Meals & mains	celeb/People & appreciation/Family & friends	N	no
+E03520	Take a Missionary to Lunch Day	celeb/People & appreciation/Jobs & professions	relig/Christian	Y	yes
+E03525	Take our Daughters and Sons to Work Day	celeb/People & appreciation/Family & friends	celeb/People & appreciation/Jobs & professions	N	no
+E03531	Talk Like a Pirate Day	celeb/Arts & entertainment/Film, TV & pop culture	celeb/Just for fun/Quirky & offbeat	N	no
+E03532	Talk in Third Person Day	celeb/Books, learning & science/Books, words & school	celeb/Just for fun/Quirky & offbeat	N	no
+E03534	Teach Children To Save Day	celeb/People & appreciation/Family & friends	celeb/Home & lifestyle/Money & shopping	Y	yes
+E03541	Teddy Day	celeb/Sports, games & hobbies/Games, toys & puzzles	celeb/People & appreciation/Love & romance	Y	yes
+E03545	Tell An Old Joke Day	celeb/Books, learning & science/Books, words & school	celeb/Just for fun/Quirky & offbeat	N	no
+E03546	Tell a Fairy Tale Day	celeb/Arts & entertainment/Film, TV & pop culture	celeb/Books, learning & science/Books, words & school	Y	yes
+E03547	Tell a Joke Day	celeb/Books, learning & science/Books, words & school	celeb/Just for fun/Quirky & offbeat	N	no
+E03553	Texas Day	celeb/Places & history/State days	usobs/State & local	Y	no
+E03554	Texas Energy Savings Day	celeb/Places & history/State days	usobs/State & local	Y	no
+E03560	Thank a Plugin Developer Day	celeb/People & appreciation/Jobs & professions	celeb/Books, learning & science/Computers, internet & gadgets	Y	yes
+E03562	The 1940 Centennial	celeb/Just for fun/Quirky & offbeat	celeb/Places & history/Anniversaries & history	N	no
+E03566	The Record of a Sneeze Day	celeb/Arts & entertainment/Film, TV & pop culture	celeb/Just for fun/Quirky & offbeat	N	no
+E03567	The Stars and Stripes Forever Day	celeb/Arts & entertainment/Music & dance	usobs/Military & patriotic	Y	yes
+E03571	Thomas Jefferson's Birthday	celeb/Places & history/Anniversaries & history	usobs/Civic & government	Y	yes
+E03572	Thomas Paine Day	celeb/Places & history/Anniversaries & history	aware/History & remembrance	N	no
+E03579	Tolkien Reading Day	celeb/Arts & entertainment/Film, TV & pop culture	celeb/Books, learning & science/Books, words & school	Y	yes
+E03580	Tom Thumb Day	celeb/Places & history/Anniversaries & history	celeb/Just for fun/Quirky & offbeat	N	no
+E03595	Tuna Rights Day	celeb/Food & drink/Meals & mains	aware/Rights, identity & advocacy	N	no
+E03600	Typing Day	celeb/People & appreciation/Jobs & professions	celeb/Books, learning & science/Computers, internet & gadgets	N	no
+E03609	Unlucky Day	celeb/Home & lifestyle/Holidays & seasons	celeb/Just for fun/Quirky & offbeat	N	no
+E03612	Use Your Common Sense Day	celeb/Just for fun/Quirky & offbeat	celeb/Books, learning & science/Ideas & philosophy	N	no
+E03613	Valentino Day	celeb/Arts & entertainment/Film, TV & pop culture	celeb/People & appreciation/Love & romance	N	no
+E03614	Valentismas	celeb/Home & lifestyle/Holidays & seasons	celeb/People & appreciation/Love & romance	N	no
+E03615	Veep Day	celeb/Arts & entertainment/Film, TV & pop culture	usobs/Civic & government	N	no
+E03617	Viral Video Day	celeb/Books, learning & science/Computers, internet & gadgets	celeb/Arts & entertainment/Film, TV & pop culture	N	no
+E03618	Virtual Advocacy Day	celeb/Books, learning & science/Computers, internet & gadgets	aware/Rights, identity & advocacy	Y	yes
+E03620	Visit the Zoo Day	celeb/Animals & nature/Pets & farm animals	celeb/Animals & nature/Wildlife	Y	yes
+E03625	Walk On Stilts Day	celeb/Arts & entertainment/Art, crafts & photography	celeb/Sports, games & hobbies/Sports & fitness	N	no
+E03637	Web Designer Day	celeb/People & appreciation/Jobs & professions	celeb/Books, learning & science/Computers, internet & gadgets	Y	yes
+E03645	White Shirt Day	celeb/Home & lifestyle/Fashion & beauty	aware/Safety & prevention	N	no
+E03659	Won't You Be My Neighbor Day	celeb/People & appreciation/Family & friends	celeb/Arts & entertainment/Film, TV & pop culture	Y	yes
+E03664	Work Like a Dog Day	celeb/Animals & nature/Dogs & cats	celeb/People & appreciation/Jobs & professions	N	no
+E03668	World Animal Day	celeb/Animals & nature/Pets & farm animals	celeb/Animals & nature/Wildlife	N	no
+E03670	World Animal Road Accident Awareness Day	celeb/Animals & nature/Pets & farm animals	aware/Safety & prevention	Y	yes
+E03671	World Anthropology Day	celeb/Books, learning & science/Science, math & space	celeb/Books, learning & science/Ideas & philosophy	N	no
+E03679	World Bollywood Day	celeb/Arts & entertainment/Music & dance	celeb/Arts & entertainment/Film, TV & pop culture	Y	yes
+E03683	World Burlesque Day	celeb/Arts & entertainment/Art, crafts & photography	celeb/Arts & entertainment/Music & dance	N	no
+E03689	World Circus Day	celeb/Arts & entertainment/Art, crafts & photography	celeb/Just for fun/Quirky & offbeat	N	no
+E03695	World Consumer Rights Day	celeb/Home & lifestyle/Money & shopping	aware/Rights, identity & advocacy	Y	yes
+E03711	World Family Doctor Day	celeb/People & appreciation/Jobs & professions	aware/Health & medical	Y	yes
+E03714	World Fish Migration Day	celeb/Food & drink/Meals & mains	celeb/Animals & nature/Wildlife	Y	yes
+E03717	World Freedom Day	celeb/Places & history/Anniversaries & history	aware/Rights, identity & advocacy	N	no
+E03721	World Goth Day	celeb/Arts & entertainment/Music & dance	celeb/Just for fun/Quirky & offbeat	N	no
+E03733	World Introvert Day	celeb/People & appreciation/Family & friends	aware/Mental health & recovery	N	no
+E03753	World Occupational Therapy Day	celeb/People & appreciation/Jobs & professions	aware/Health & medical	Y	yes
+E03767	World Physiotherapy (PT) Day	celeb/People & appreciation/Jobs & professions	aware/Health & medical	Y	yes
+E03779	World Radiography Day	celeb/People & appreciation/Jobs & professions	aware/Health & medical	Y	yes
+E03781	World Ranger Day	celeb/People & appreciation/Jobs & professions	celeb/Animals & nature/Wildlife	Y	yes
+E03782	World Rat Day	celeb/Animals & nature/Pets & farm animals	celeb/Animals & nature/Wildlife	N	no
+E03786	World Retrospective Day	celeb/Sports, games & hobbies/Hobbies & collecting	celeb/Places & history/Anniversaries & history	N	no
+E03792	World Sauntering Day	celeb/Just for fun/Quirky & offbeat	celeb/Animals & nature/Plants, weather & outdoors	N	no
+E03800	World Snake Day	celeb/Animals & nature/Pets & farm animals	celeb/Animals & nature/Wildlife	N	no
+E03808	World Speech Day	celeb/Just for fun/Quirky & offbeat	celeb/Books, learning & science/Books, words & school	N	no
+E03812	World Storytelling Day	celeb/Arts & entertainment/Art, crafts & photography	celeb/Books, learning & science/Books, words & school	Y	yes
+E03817	World Tb-303 Appreciation day	celeb/People & appreciation/Jobs & professions	celeb/Arts & entertainment/Music & dance	Y	yes
+E03821	World Tofu Day	celeb/Food & drink/Fruits, vegetables & nuts	celeb/Food & drink/Meals & mains	Y	yes
+E03826	World UFO Day	celeb/Arts & entertainment/Film, TV & pop culture	celeb/Just for fun/Quirky & offbeat	N	no
+E03829	World Vegetarian Day	celeb/Food & drink/Fruits, vegetables & nuts	celeb/Food & drink/Meals & mains	N	no
+E03834	Worldwide Howl at the Moon Night	celeb/Animals & nature/Plants, weather & outdoors	celeb/Animals & nature/Wildlife	N	no
+E03843	Z Day	celeb/Places & history/Anniversaries & history	celeb/Just for fun/Quirky & offbeat	N	no
+E04105	Attwari	relig/Hindu & Sikh	relig/Other & interfaith	N	no
+E04113	Day of the Dead	relig/Christian	relig/Pagan & folk	N	no
+E04184	National Prayer Day	relig/Christian	relig/Other & interfaith	N	no
+E04492	Alaska Day	usobs/State & local	celeb/Places & history/State days	N	no
+E04503	Assassination of Abraham Lincoln	usobs/Civic & government	aware/History & remembrance	N	no
+E04508	Casimir Pulaski Day	usobs/State & local	usobs/Military & patriotic	N	no
+E04552	NASA is Founded	usobs/Military & patriotic	celeb/Books, learning & science/Science, math & space	Y	yes
+E04556	National Day of Mourning	usobs/Civil rights & heritage	aware/History & remembrance	N	no
+E04557	National Day of Prayer	usobs/Civic & government	relig/Other & interfaith	N	no
+E04573	Pioneer Day	usobs/State & local	celeb/Places & history/State days	N	no
+E04576	Prince Kuhio Day	usobs/State & local	celeb/Places & history/State days	N	no
+E04578	Rhode Island Independence Day	usobs/State & local	celeb/Places & history/State days	N	no
+E04581	Seneca Falls Convention	usobs/Civil rights & heritage	aware/Rights, identity & advocacy	N	no
+E04585	Statehood Day in Kentucky	usobs/State & local	celeb/Places & history/State days	N	no
+E04586	Statehood Day in Tennessee	usobs/State & local	celeb/Places & history/State days	N	no
+E04598	V.I. Emancipation Day	usobs/State & local	usobs/Civil rights & heritage	Y	yes
+E04605	Wright Brothers Day	usobs/Military & patriotic	celeb/Sports, games & hobbies/Travel & transport	Y	yes
