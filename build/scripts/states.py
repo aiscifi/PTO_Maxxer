@@ -1,6 +1,7 @@
 """PTO-219: the state days (state_days.tsv) as dated rows for every page year. No data lives in this file.
 rule: date <month> <day> | nth <month> <weekday 0-6, Sunday 0> <which, 9 = last> <days after>
-      | week <month> <which, 9 = last> <1 = full week, from its Sunday> | easter <days after>."""
+      | week <month> <which, 9 = last> <1 = full week, from its Sunday> | easter <days after>
+      | on <YYYY-MM-DD> ... (the dates themselves; state_days_added.tsv)."""
 import datetime
 D = datetime.date
 
@@ -25,7 +26,9 @@ def nth(y, mo, wd, k):                                       # wd: Sunday 0
 
 def dates_for(rule, y):
     """The rule's date in year y, or None when the year has none (February 29, a fifth weekday)."""
-    kind, *n = rule.split(); n = [int(x) for x in n]
+    kind, *n = rule.split()
+    if kind == 'on': return next((D.fromisoformat(x) for x in n if x.startswith(f'{y}-')), None)
+    n = [int(x) for x in n]
     try:
         if kind == 'date': return D(y, n[0], n[1])
         if kind == 'easter': return easter(y) + datetime.timedelta(days=n[0])

@@ -131,3 +131,4 @@ any time during the last year.
 - **Projected sports dates** in `sports.tsv` should be re-checked against official dates.
 - **Data provenance**: `docs/public-release.md` records that the calendarr layer's terms were to be
   checked before the repository is made public. That is still open; the repository is private.
+- An `on` row of `build/source/state_days_added.tsv` carries its dates: add the new year's date to each (PTO-219, chat 53).

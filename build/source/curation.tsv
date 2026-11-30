@@ -558,3 +558,13 @@ n	action	event	name	to	value	decided	note
 550	tag	E00473	Victory Day	US-RI	day_off=yes	PTO-219, chat 52 (rule: Lief, chat 50)	the state gives the day off (PTO-157 harvest)
 551	list	E03640	West Virginia Day	usobs/State & local		PTO-219, chat 52 (rule: Lief, chat 50)	a day with state day-off tags is also listed there (chat 34)
 552	tag	E03640	West Virginia Day	US-WV	day_off=yes	PTO-219, chat 52 (rule: Lief, chat 50)	the state gives the day off (PTO-157 harvest)
+553	rescope	E05089	Vaisakhi	national		Lief, chat 53 (PTO-219)	its state is a state that designates the day, not its place
+554	tag	E05089	Vaisakhi	US-MD		Lief, chat 53 (PTO-219)	the state designates the day (his review of the undated rows: Baisakhi)
+555	rescope	E05124	Yom HaShoah	national		Lief, chat 53 (PTO-219)	its state is a state that designates the day, not its place
+556	tag	E05124	Yom HaShoah	US-NJ		Lief, chat 53 (PTO-219)	the state designates the day (his review: Holocaust Remembrance Day)
+557	rescope	E04135	First Day of Ramadan	national		Lief, chat 53 (PTO-219)	its state is a state that designates the day, not its place
+558	tag	E04135	First Day of Ramadan	US-MD		Lief, chat 53 (PTO-219)	the state designates the day (his review: Iftar)
+559	rescope	E04108	Buddha Day (Vesak)	national		Lief, chat 53 (PTO-219)	its state is a state that designates the day, not its place
+560	tag	E04108	Buddha Day (Vesak)	US-UT		Lief, chat 53 (PTO-219)	the state designates the day (his review: Vesak Day)
+561	tag	E04542	Leif Erikson Day	US-CT		Lief, chat 53 (PTO-219)	the state designates the day (his review)
+562	tag	E04164	Lunar New Year	US-NJ		Lief, chat 53 (PTO-219)	the state designates the day (his review: Lunar New Year in New Jersey)
