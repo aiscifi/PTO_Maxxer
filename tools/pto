@@ -275,6 +275,16 @@ def cmd_set(a):
             die("order must be a whole number, or empty to clear it")
     if r["Status"] not in FINISHED and r["Tab"] == "closed":
         r["Tab"] = "backlog"
+    # PTO-247: the row is checked before anything is written, so a bad value never reaches backlog.tsv
+    bad = [m for m, ok in (("Status '%s' not in %s" % (r["Status"], STATUSES), r["Status"] in STATUSES),
+                           ("Version '%s' is not N.N (or -)" % r["Version"], bool(VER_RE.match(r["Version"]))),
+                           ("Category '%s' not in %s" % (r["Category"], CATS), r["Category"] in CATS),
+                           ("Tab '%s' not in %s" % (r["Tab"], TABS), r["Tab"] in TABS),
+                           ("Item is empty", bool(r["Item"])),
+                           ("Note is %d chars, limit %d" % (len(r["Note"]), NOTE_MAX), len(r["Note"]) <= NOTE_MAX),
+                           ("Tab closed with Status %s" % r["Status"], not (r["Tab"] == "closed" and r["Status"] not in FINISHED))) if not ok]
+    if bad:
+        die("%s: nothing written: %s" % (a.id, "; ".join(bad)))
     save(rows)
     if h1(r) != old_h1:
         with open(dec_path(a.id), encoding="utf-8") as f:
@@ -388,6 +398,9 @@ def cmd_orient(a):
     tag = latest_tag()
     dirty = [l for l in git("status", "--porcelain", check=False).splitlines() if l]
     print("PTO Planner")
+    hooks = git("config", "core.hooksPath", check=False).strip()
+    if hooks != "tools/hooks":   # PTO-247: without them git accepts any commit
+        print("HOOKS NOT INSTALLED (core.hooksPath is %s): run python3 tools/pto install" % (hooks or "unset"))
     print("record: %s" % ("consistent" if not errs else "%d FAULT(S) - run pto check" % len(errs)))
     print("last publish: %s" % (tag or "none"))
     print("working tree: %s" % ("clean" if not dirty else "%d uncommitted path(s)" % len(dirty)))
@@ -623,6 +636,13 @@ def cmd_verify_commit(a):
                     problems.append("%s: a feature commit must carry its reasoning - "
                                     "decisions/%s.md is not in this commit (pto log %s ...)"
                                     % (pid, pid, pid))
+            # PTO-247: a row new in this commit carries its decisions file; a row the subject does not cite is not changed
+            for pid in sorted(set(new) - set(old)):
+                if "decisions/%s.md" % pid not in staged:
+                    problems.append("%s is a new row: decisions/%s.md must be in the same commit" % (pid, pid))
+            for pid in sorted(set(new) | set(old)):
+                if pid not in ids and new.get(pid) != old.get(pid):
+                    problems.append("%s changes in backlog.tsv but is not cited in the subject" % pid)
             if typ == "record" and code:
                 problems.append("a record commit may not change build/ - use add, update or remove")
             if typ != "record" and not code:
