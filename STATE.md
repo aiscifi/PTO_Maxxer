@@ -15,14 +15,16 @@ it at 60 lines. Last updated: 11/30/2026, chat 54.
 
 1. PTO-221 (Done, v0.7.72, not yet reviewed by Lief): a state's schedule in Employer Holidays reads
    `build/source/state_closings.tsv`, from https://www.incorp.com/state-holidays-closings.
-2. PTO-185 (Done): good on his word, pending a 0.8 review.
+2. PTO-185 (Done): good on his word, pending a 0.8 review. PTO-155 (Done): closed on his word.
 3. PTO-222 (Done, chat 54): one instruction file. `docs/working-agreement.md` is gone; its rules are in `CLAUDE.md`.
-4. In his order next: PTO-017 and PTO-122. PTO-218 (2.0) is the scheduled pull; a one-time task rechecks West Virginia
-   on 12/06/2026.
+4. PTO-017 and PTO-122: a strategy is proposed and recorded (the last entry of each row's `decisions/` file), not approved
+   and not started. The 20-event origin pilot ran: `docs/data-sources/origin-pilot/`.
+5. PTO-218 (2.0) is the scheduled pull; a one-time task rechecks West Virginia on 12/06/2026.
 
 ## Waiting on Lief
 
-1. PTO-017 and PTO-122: his decisions.
+1. PTO-017 and PTO-122, three decisions before any run: the two-pass agreement rule as the only gate on a move; search
+   scope (about 1,200 likely-founder events, or all 4,000); provenance in the tables now with its display a 0.8 row.
 2. PTO-221, to confirm or reverse (the readings are the last entry of `decisions/PTO-221.md`): days a Governor sets each year
    are entered on their usual dates; half days, Texas's partial-staffing days and days for part of a state are left out.
 3. PTO-192: v0.7.46 is not yet reviewed. PTO-158: he may still review it.
