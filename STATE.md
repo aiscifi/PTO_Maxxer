@@ -2,13 +2,13 @@
 
 State only: what is live, where the work stands, what waits on Lief, what is known to be missing. No rules (`CLAUDE.md`), no
 history (git, `decisions/`), no row statuses (`python3 tools/pto orient`). Brought level after every publish; `pto check` caps
-it at 60 lines. Last updated: 11/30/2026, chat 56.
+it at 60 lines. Last updated: 11/30/2026, chat 57.
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.7.76**, version id `1796069859-5d6b`. The next publish label is **v0.7.77**.
+- Live version: **v0.7.77**, version id `1796071879-417e`. The next publish label is **v0.7.78**.
 - Every publish is in `publishes.tsv`. `v0.4.a` is the fallback page.
 
 ## Where the work stands
@@ -24,16 +24,17 @@ it at 60 lines. Last updated: 11/30/2026, chat 56.
    PTO-227 (v0.7.74, chat 55): the Fable review applied as curation rows 865 to 1639: 505 moves, 104 merges, 137 solemn
    marks, 29 state tags, 11 new subcategories; 6,623 events. Closed on his word.
 5. PTO-218 (2.0) is the scheduled pull; a one-time task rechecks West Virginia on 12/06/2026.
-6. Open in 0.7 after chat 56: PTO-122 (license column held); PTO-240 (two tabs overwrite plans); PTO-263 (nth-weekday
-   calendarr days carry one month-day in both years); the review rows PTO-241 to PTO-244, PTO-246, PTO-247, PTO-251 and PTO-252.
+6. Chat 57 (v0.7.77): PTO-240 (two tabs), PTO-263 (14 rule-dated days, curation rows 1772 to 1796), PTO-242, 243, 244,
+   246, 247, 251, 252 Done. PTO-122 moved to 0.8. Discovery Day is Yukon's alone (untag action, row 1771). The only
+   open 0.7 row is PTO-241.
 
 ## Waiting on Lief
 
-1. PTO-122: when to lift the hold on the license column. Its display on the page is PTO-261 (0.8).
-2. PTO-262 (Done, v0.7.76): the Fable flags remediated as curation rows 1640 to 1770; 6,604 events; US-PR is a place code.
-   Open: Discovery Day (drop Newfoundland from it, or leave) and Wisconsin's dateless tag on Primary Election Day.
-3. The reviews of chat 56 are in `docs/reviews/`; their 33 rows are PTO-228 to PTO-260. Open: whether `rollover-proposed.md`
-   replaces `docs/rollover.md`; PTO-255, his ruling read as Christmas Eve with Christmas and New Year's Eve with New Year's.
+1. PTO-241, three rulings on a plan opened after 01/01/2027: (a) may the PTO Requests x and Reset remove a past PTO day;
+   (b) does the HR request list past days; (c) does PTO Maxxer show cards for breaks wholly past. Then the named cases.
+2. PTO-122 (0.8): when to lift the hold on the license column. Its display on the page is PTO-261 (0.8).
+3. PTO-262: Wisconsin's dateless tag on Primary Election Day, left as is (no ruling).
+4. The reviews of chat 56 are in `docs/reviews/`; `docs/rollover.md` is now the dry-run procedure (chat 57).
 
 ## Known gaps
 
@@ -42,9 +43,8 @@ it at 60 lines. Last updated: 11/30/2026, chat 56.
    state where it is Christmas Eve.
 2. `state_days.tsv` carries three hand edits (Oklahoma, Flag Day in New York, Montana and Texas) that a rerun of
    `tools/state_merge.py` would undo.
-3. `on` rows of `state_days_added.tsv` and `state_closings.tsv` need dates at a rollover. `docs/rollover.md` was written from
-   the scripts, not from a run; dropping the first year is untested.
-4. The page test (23 named cases) covers PTO days, cards, events, reminders and Auto-plan. Nothing tests the state's days,
+3. `on` rows of `state_days_added.tsv` and `state_closings.tsv` need dates at a rollover (`docs/rollover.md`).
+4. The page test (24 named cases, on the frozen block `tools/tests/data-2027-2028.js`; `PTO_DATA=source` for the tables) covers PTO days, cards, events, reminders and Auto-plan. Nothing tests the state's days,
    the Events lists' look, the icons, the Inputs panel, accrual, the request texts or the layout.
 5. `docs/layout.md`, `public-release.md`, `build.md`, `data-tables.md`, `what-it-is.md` and `competitors.md` date from chat 13;
    correct one when it is next touched. `data-tables.md` lists neither the `auto_*` settings nor the `holiday` rows of `icons.tsv`.
