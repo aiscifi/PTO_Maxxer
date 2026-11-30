@@ -870,3 +870,778 @@ n	action	event	name	to	value	decided	note
 862	move	E04552	NASA is Founded	celeb/Books, learning & science/Science, math & space		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was usobs/Military & patriotic
 863	move	E04598	V.I. Emancipation Day	usobs/Civil rights & heritage		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was usobs/State & local
 864	move	E04605	Wright Brothers Day	celeb/Sports, games & hobbies/Travel & transport		Lief, chat 55 (PTO-017)	two Haiku passes agreed, Sonnet confirmed; was usobs/Military & patriotic
+865	tag	E00401	One Boston Day	US-MA		Lief, chat 55 (PTO-227)	Boston city observance
+866	tag	E00127	Idaho Human Rights Day	US-ID		Lief, chat 55 (PTO-227)	Idaho's name for the MLK holiday
+867	tag	E01014	Frog Jumping Jubilee Day	US-CA		Lief, chat 55 (PTO-227)	Calaveras County Jumping Frog Jubilee, Angels Camp
+868	tag	E01884	National Cordova Ice Worm Day	US-AK		Lief, chat 55 (PTO-227)	Cordova, Alaska Iceworm Festival
+869	tag	E00758	Buzzards Day	US-OH		Lief, chat 55 (PTO-227)	Hinckley, Ohio buzzard return
+870	tag	E01340	Key Deer Awareness Day	US-FL		Lief, chat 55 (PTO-227)	Key deer live only in the Florida Keys
+871	tag	E03506	Swallows Depart from San Juan Capistrano Day	US-CA		Lief, chat 55 (PTO-227)	Mission San Juan Capistrano, California
+872	tag	E03641	Western Monarch Day	US-CA		Lief, chat 55 (PTO-227)	California-designated day
+873	tag	E03647	Whooping Crane Festival	US-TX		Lief, chat 55 (PTO-227)	Port Aransas, Texas festival
+874	tag	E04246	West Indian Day Parade	US-NY		Lief, chat 55 (PTO-227)	Brooklyn, New York City
+875	tag	E04551	Mummer's Parade	US-PA		Lief, chat 55 (PTO-227)	Philadelphia
+876	tag	E03426	Selena Day	US-TX		Lief, chat 55 (PTO-227)	Texas state day
+877	tag	E03555	Texas Loves the Children Day	US-TX		Lief, chat 55 (PTO-227)	Texas-only observance
+878	tag	E00800	Chester Greenwood Day	US-ME		Lief, chat 55 (PTO-227)	Maine state day, Farmington celebration
+879	tag	E00931	Edward Dickinson Baker Day	US-OR		Lief, chat 55 (PTO-227)	Oregon state observance
+880	tag	E01322	Jane Addams Day	US-IL		Lief, chat 55 (PTO-227)	Illinois state commemorative day
+881	tag	E03234	Odunde Festival	US-PA		Lief, chat 55 (PTO-227)	Held in Philadelphia
+882	tag	E03403	San Francisco's Birthday	US-CA		Lief, chat 55 (PTO-227)	San Francisco, California
+883	tag	E00823	Colorado Day	US-CO		Lief, chat 55 (PTO-227)	Colorado statehood day
+884	tag	E01023	Georgia Day	US-GA		Lief, chat 55 (PTO-227)	Georgia state observance
+885	tag	E01337	Kansas Day	US-KS		Lief, chat 55 (PTO-227)	Kansas statehood day
+886	tag	E03236	Oklahoma Day	US-OK		Lief, chat 55 (PTO-227)	Oklahoma state observance
+887	tag	E04122	Father Damien Day	US-HI		Lief, chat 55 (PTO-227)	Hawaii state day set by statute
+888	tag	E04580	Schwenkfelder Thanksgiving	US-PA		Lief, chat 55 (PTO-227)	Schwenkfelder Church exists only in southeastern Pennsylvania
+889	tag	E00613	Adlai Stevenson Day	US-IL		Lief, chat 55 (PTO-227)	Illinois commemorative day
+890	tag	E01093	Herbert Hoover Day	US-IA		Lief, chat 55 (PTO-227)	Iowa state observance
+891	tag	E00063	Daisy Gatson Bates Day	US-AR		Lief, chat 55 (PTO-227)	Arkansas state holiday
+892	tag	E00078	Elizabeth Peratrovich Day	US-AK		Lief, chat 55 (PTO-227)	Alaska state observance
+893	tag	E01764	National Cherry Blossom Festival	US-DC		Lief, chat 55 (PTO-227)	Washington, DC festival
+894	mark	E00161	International Day of Reflection on the Genocide in Rwanda	solemn		Lief, chat 55 (PTO-227)	Genocide remembrance
+895	mark	E00159	International Day of Commemoration and Dignity of the Victims of the Crime of Genocide	solemn		Lief, chat 55 (PTO-227)	Genocide victims commemoration
+896	mark	E00172	International Holocaust Remembrance Day	solemn		Lief, chat 55 (PTO-227)	Holocaust remembrance
+897	mark	E00456	Time of Remembrance and Reconciliation for those who Lost their Lives during WWII	solemn		Lief, chat 55 (PTO-227)	Remembrance of WWII dead
+898	mark	E00065	Day of Remembrance and Respect to Victims of the Communist Regime	solemn		Lief, chat 55 (PTO-227)	Remembrance of communist regime victims
+899	mark	E00082	European Day of Remembrance for Victims of Stalinism and Nazism	solemn		Lief, chat 55 (PTO-227)	Remembrance of totalitarian regime victims
+900	mark	E00262	National Day for Truth and Reconciliation	solemn		Lief, chat 55 (PTO-227)	Honors residential school victims and survivors
+901	mark	E00424	Remembrance Day	solemn		Lief, chat 55 (PTO-227)	War dead remembrance
+902	mark	E00216	Martyrs' Day	solemn		Lief, chat 55 (PTO-227)	India mourns Gandhi and martyrs
+903	mark	E00415	Pulse Night of Remembrance	solemn		Lief, chat 55 (PTO-227)	Memorial for Pulse shooting victims
+904	mark	E00326	National Oklahoma City Bombing Commemoration Day	solemn		Lief, chat 55 (PTO-227)	Commemorates bombing victims
+905	mark	E00203	Kent State Shootings	solemn		Lief, chat 55 (PTO-227)	Anniversary of student killings
+906	mark	E00596	Wounded Knee	solemn		Lief, chat 55 (PTO-227)	Anniversary of a massacre
+907	mark	E00459	Trail of Tears Commemoration Day	solemn		Lief, chat 55 (PTO-227)	Commemorates forced removal deaths
+908	mark	E00119	Hiroshima Day	solemn		Lief, chat 55 (PTO-227)	Atomic bombing memorial
+909	mark	E00457	Titanic Remembrance Day	solemn		Lief, chat 55 (PTO-227)	Remembrance of Titanic dead
+910	mark	E00485	Workers’ Memorial Day	solemn		Lief, chat 55 (PTO-227)	Memorial for workers killed on the job
+911	mark	E00593	Worldwide Candle Lighting Day	solemn		Lief, chat 55 (PTO-227)	Memorial for children who died
+912	mark	E00413	Pregnancy and Infant Loss Remembrance Day	solemn		Lief, chat 55 (PTO-227)	Remembrance of lost pregnancies and infants
+913	mark	E02695	National Pet Memorial Day	solemn		Lief, chat 55 (PTO-227)	Memorial day for dead pets
+914	mark	E03345	Rainbow Bridge Remembrance Day	solemn		Lief, chat 55 (PTO-227)	Remembrance of dead pets
+915	mark	E00018	Balloons to Heaven Day	solemn		Lief, chat 55 (PTO-227)	Remembers loved ones who died
+916	mark	E00195	International Survivors of Suicide Loss Day	solemn		Lief, chat 55 (PTO-227)	Day for those bereaved by suicide
+917	mark	E00183	International Overdose Awareness Day	solemn		Lief, chat 55 (PTO-227)	Remembers those who died of overdose
+918	mark	E00365	National Sorry Day	solemn		Lief, chat 55 (PTO-227)	Australian remembrance of the Stolen Generations
+919	mark	E00461	Transgender Day of Remembrance	solemn		Lief, chat 55 (PTO-227)	Memorial for transgender people killed by violence
+920	mark	E04149	International Day Commemorating the Victims of Acts of Violence Based on Religion or Belief	solemn		Lief, chat 55 (PTO-227)	Commemorates victims of religious violence
+921	mark	E03282	Pet Remembrance Day	solemn		Lief, chat 55 (PTO-227)	Day for remembering pets that have died
+922	mark	E00861	Day Without Art Day	solemn		Lief, chat 55 (PTO-227)	AIDS mourning and remembrance day
+923	mark	E03564	The Day the Music Died	solemn		Lief, chat 55 (PTO-227)	Anniversary of 1959 plane crash deaths
+924	mark	E01376	Libraries Remember Day	solemn		Lief, chat 55 (PTO-227)	September 11 remembrance
+925	mark	E03551	Terri's Day	solemn		Lief, chat 55 (PTO-227)	Remembrance of Terri Schiavo's death
+926	mark	E04209	Remembrance Sunday (UK)	solemn		Lief, chat 55 (PTO-227)	UK remembrance of war dead
+927	mark	E04098	All Souls' Day	solemn		Lief, chat 55 (PTO-227)	Commemoration of the faithful departed
+928	mark	E04236	Tisha B'Av	solemn		Lief, chat 55 (PTO-227)	Jewish fast of mourning for the Temples
+929	mark	E05124	Yom HaShoah	solemn		Lief, chat 55 (PTO-227)	Holocaust remembrance day
+930	mark	E05125	Yom HaZikaron	solemn		Lief, chat 55 (PTO-227)	Israel's memorial day for fallen soldiers
+931	mark	E04103	Ashura	solemn		Lief, chat 55 (PTO-227)	Fast day; Shia mourning for Husayn
+932	mark	E05065	Arba'een	solemn		Lief, chat 55 (PTO-227)	Shia mourning, 40 days after Ashura
+933	mark	E05084	Martyrdom of Imam Ali	solemn		Lief, chat 55 (PTO-227)	Commemorates the killing of Imam Ali
+934	mark	E04172	Martyrdom of the Bab	solemn		Lief, chat 55 (PTO-227)	Commemorates the execution of the Báb
+935	mark	E04101	Ascension of Bahau'llah	solemn		Lief, chat 55 (PTO-227)	Commemorates the death of Bahá'u'lláh
+936	mark	E05066	Ascension of 'Abdu'l-Bahá	solemn		Lief, chat 55 (PTO-227)	Commemorates the death of 'Abdu'l-Bahá
+937	mark	E05076	Guru Tegh Bahadur Martyrdom Day	solemn		Lief, chat 55 (PTO-227)	Commemorates the execution of Guru Tegh Bahadur
+938	mark	E05083	Martyrdom of Guru Arjan	solemn		Lief, chat 55 (PTO-227)	Commemorates the martyrdom of Guru Arjan
+939	mark	E04290	International Chernobyl Disaster Remembrance Day	solemn		Lief, chat 55 (PTO-227)	Disaster remembrance day
+940	mark	E04327	International Day in Memory of the Victims of Earthquakes	solemn		Lief, chat 55 (PTO-227)	Memorial day for earthquake victims
+941	mark	E04431	World Day of Remembrance for Road Traffic Victims	solemn		Lief, chat 55 (PTO-227)	Remembrance of road traffic dead
+942	mark	E04324	International Day for the Remembrance of the Slave Trade and its Abolition	solemn		Lief, chat 55 (PTO-227)	Slave trade remembrance
+943	mark	E04367	International Day of Remembrance of the Victims of Slavery and the Transatlantic Slave Trade	solemn		Lief, chat 55 (PTO-227)	Remembrance of slavery victims
+944	mark	E04386	International Day of the Victims of Enforced Disappearance	solemn		Lief, chat 55 (PTO-227)	Day for victims of enforced disappearance
+945	mark	E04282	Day of Remembrance for all Victims of Chemical Warfare	solemn		Lief, chat 55 (PTO-227)	Remembrance of chemical warfare victims
+946	mark	E04365	International Day of Reflection and Commemoration of the 1995 Genocide in Srebrenica	solemn		Lief, chat 55 (PTO-227)	Genocide commemoration
+947	mark	E04366	International Day of Remembrance and Tribute to the Victims of Terrorism	solemn		Lief, chat 55 (PTO-227)	Remembrance of terrorism victims
+948	mark	E04350	International Day of Innocent Children Victims of Aggression	solemn		Lief, chat 55 (PTO-227)	Day for child victims of aggression
+949	mark	E04556	National Day of Mourning	solemn		Lief, chat 55 (PTO-227)	Native American day of mourning
+950	mark	E04572	Peace Officers Memorial Day	solemn		Lief, chat 55 (PTO-227)	Memorial for fallen officers
+951	mark	E00088	Four Chaplains Day	solemn		Lief, chat 55 (PTO-227)	Memorial for chaplains lost on the Dorchester
+952	mark	E04502	Asiatic Fleet Memorial Day	solemn		Lief, chat 55 (PTO-227)	Memorial day for the Asiatic Fleet's lost
+953	mark	E00105	Gold Star Mother's Day	solemn		Lief, chat 55 (PTO-227)	Honors mothers of the fallen
+954	mark	E04530	Gold Star Spouses Day	solemn		Lief, chat 55 (PTO-227)	Honors spouses of the fallen
+955	mark	E05128	1994 Genocide Against the Tutsi in Rwanda Remembrance Day	solemn		Lief, chat 55 (PTO-227)	Genocide remembrance day
+956	mark	E05133	9/11 Heroes' Day	solemn		Lief, chat 55 (PTO-227)	September 11 remembrance
+957	mark	E05485	Day of Remembrance for Incarceration of Japanese Americans	solemn		Lief, chat 55 (PTO-227)	Remembrance of wartime incarceration
+958	mark	E05140	Abbey Gate Remembrance Day	solemn		Lief, chat 55 (PTO-227)	Remembers service members killed at Abbey Gate
+959	mark	E05157	Alabama Peace Officers' Memorial Day	solemn		Lief, chat 55 (PTO-227)	Memorial day for fallen peace officers
+960	mark	E05230	Armenian Genocide Remembrance Day	solemn		Lief, chat 55 (PTO-227)	Genocide remembrance day
+961	mark	E05268	Battle of St. Louis Memorial Day	solemn		Lief, chat 55 (PTO-227)	Memorial day for battle dead
+962	mark	E05269	Battleship Massachusetts Memorial Day	solemn		Lief, chat 55 (PTO-227)	Memorial to Massachusetts war dead
+963	mark	E05300	Bosnian Genocide Remembrance Day	solemn		Lief, chat 55 (PTO-227)	Genocide remembrance day
+964	mark	E05378	Children's Memorial Day	solemn		Lief, chat 55 (PTO-227)	Memorial day for children who died
+965	mark	E05408	Coal Miners Memorial Day	solemn		Lief, chat 55 (PTO-227)	Memorial day for miners killed
+966	mark	E05453	COVID-19 Heroes and Memorial Day	solemn		Lief, chat 55 (PTO-227)	Memorial day for COVID-19 dead
+967	mark	E05471	D-Day Remembrance Day	solemn		Lief, chat 55 (PTO-227)	D-Day remembrance
+968	mark	E05489	Day to remember the September 11, 2001 attacks and honor law enforcement and firefighters	solemn		Lief, chat 55 (PTO-227)	September 11 remembrance
+969	mark	E05537	Drunk Driving Victims Remembrance Day	solemn		Lief, chat 55 (PTO-227)	Remembrance of drunk driving victims
+970	mark	E05538	Dutch Harbor Remembrance Day	solemn		Lief, chat 55 (PTO-227)	Remembers the 1942 Dutch Harbor attack dead
+971	mark	E05569	Emergency Responders Memorial Day	solemn		Lief, chat 55 (PTO-227)	Memorial day for fallen emergency responders
+972	mark	E05609	Fallen Firefighters Memorial Day	solemn		Lief, chat 55 (PTO-227)	Memorial day for fallen firefighters
+973	mark	E05610	Fallen Law Enforcement Officer Day	solemn		Lief, chat 55 (PTO-227)	Honors officers killed in the line of duty
+974	mark	E05637	Fire Fighters Memorial Sunday	solemn		Lief, chat 55 (PTO-227)	Memorial Sunday for fallen firefighters
+975	mark	E05643	Firefighters Memorial Day	solemn		Lief, chat 55 (PTO-227)	Memorial day for fallen firefighters
+976	mark	E05645	Firefighters' Memorial Day	solemn		Lief, chat 55 (PTO-227)	Memorial day for fallen firefighters
+977	mark	E05671	Four Chaplains Sunday	solemn		Lief, chat 55 (PTO-227)	Commemorates four chaplains lost on the Dorchester
+978	mark	E05704	Genocide Remembrance Day	solemn		Lief, chat 55 (PTO-227)	Armenian Genocide remembrance day
+979	mark	E05721	Gold Star Family Day	solemn		Lief, chat 55 (PTO-227)	Honors families of fallen service members
+980	mark	E05731	Great Alaska Good Friday Earthquake Remembrance Day	solemn		Lief, chat 55 (PTO-227)	Remembrance of 1964 earthquake victims
+981	mark	E05770	Hmong Special Guerrilla Units Remembrance Day	solemn		Lief, chat 55 (PTO-227)	Remembrance of Hmong SGU war dead
+982	mark	E05772	Holodomor Remembrance Day	solemn		Lief, chat 55 (PTO-227)	Remembrance of Ukrainian famine-genocide victims
+983	mark	E05777	Homeless Persons' Memorial Day	solemn		Lief, chat 55 (PTO-227)	Memorial for people who died homeless
+984	mark	E05781	Honor Our Heroes and Remembrance Day	solemn		Lief, chat 55 (PTO-227)	Connecticut's September 11 remembrance day
+985	mark	E05883	Korean War Veterans Memorial Day	solemn		Lief, chat 55 (PTO-227)	Memorial day for Korean War dead
+986	mark	E05886	Kristallnacht Memorial Night	solemn		Lief, chat 55 (PTO-227)	Kristallnacht memorial
+987	mark	E05902	Law Enforcement Memorial Day	solemn		Lief, chat 55 (PTO-227)	Memorial day for fallen officers
+988	mark	E05904	Law Enforcement Memorial Week	solemn		Lief, chat 55 (PTO-227)	Memorial week for fallen officers
+989	mark	E05908	Leopoldville Disaster Remembrance Day	solemn		Lief, chat 55 (PTO-227)	Remembers the 1944 Leopoldville sinking dead
+990	mark	E05914	Lidice Memorial Day	solemn		Lief, chat 55 (PTO-227)	Memorial of the 1942 Lidice massacre
+991	mark	E05973	Marshall University 75 Memorial Day	solemn		Lief, chat 55 (PTO-227)	Memorial for 1970 Marshall plane crash victims
+992	mark	E05956	Maine Commercial Fishing Remembrance Day	solemn		Lief, chat 55 (PTO-227)	Remembrance of fishermen lost at sea
+993	mark	E06023	Military Service Members and Veterans Suicide Awareness and Remembrance Day	solemn		Lief, chat 55 (PTO-227)	Remembrance of service members lost to suicide
+994	mark	E06055	Mormon War Remembrance Day	solemn		Lief, chat 55 (PTO-227)	Remembrance of 1838 Mormon War victims
+995	mark	E06108	Native American Boarding School Day of Remembrance	solemn		Lief, chat 55 (PTO-227)	Remembrance of boarding school victims
+996	mark	E06274	Pinhook Remembrance Day	solemn		Lief, chat 55 (PTO-227)	Remembrance of destroyed Pinhook community
+997	mark	E06308	Pregnancy and Infant Loss Remembrance Month	solemn		Lief, chat 55 (PTO-227)	Remembrance of pregnancy and infant loss
+998	mark	E06326	Proper Observance of September 11, 2001	solemn		Lief, chat 55 (PTO-227)	September 11 remembrance
+999	mark	E05996	Memorial or Decoration Day	solemn		Lief, chat 55 (PTO-227)	Memorial Day honors war dead
+1000	mark	E06242	Parents of Fallen Military Sons and Daughters Day	solemn		Lief, chat 55 (PTO-227)	Honors parents of fallen service members
+1001	mark	E06033	Missing and Murdered Indigenous Persons Awareness Day	solemn		Lief, chat 55 (PTO-227)	Remembers missing and murdered Indigenous persons
+1002	mark	E06281	Police Memorial Day	solemn		Lief, chat 55 (PTO-227)	Memorial for fallen police officers
+1003	mark	E06253	Peace Officers Memorial Day	solemn		Lief, chat 55 (PTO-227)	Memorial for fallen peace officers
+1004	mark	E06098	National Police Memorial Day and National Police Week	solemn		Lief, chat 55 (PTO-227)	Police Memorial Day honors fallen officers
+1005	mark	E06561	The Great Hunger in Ireland	solemn		Lief, chat 55 (PTO-227)	Irish famine remembrance
+1006	mark	E06379	Rhode Island Nine Beirut Marines Observance Day	solemn		Lief, chat 55 (PTO-227)	Memorial for nine RI Marines killed in Beirut
+1007	mark	E06775	Sailors' Memorial Day	solemn		Lief, chat 55 (PTO-227)	Memorial day for sailors lost at sea
+1008	mark	E06455	September 11th Day of Remembrance	solemn		Lief, chat 55 (PTO-227)	9/11 remembrance
+1009	mark	E06508	State Day of Remembrance	solemn		Lief, chat 55 (PTO-227)	South Carolina 9/11 remembrance day
+1010	mark	E06612	Unity Day	solemn		Lief, chat 55 (PTO-227)	Massachusetts Unity Day commemorates 9/11 victims
+1011	mark	E06470	Sikh Genocide Remembrance Day	solemn		Lief, chat 55 (PTO-227)	Genocide remembrance
+1012	mark	E06593	Ukrainian Genocide Remembrance Month	solemn		Lief, chat 55 (PTO-227)	Holodomor genocide remembrance
+1013	mark	E06492	Spanish War Memorial Day and Maine Memorial Day	solemn		Lief, chat 55 (PTO-227)	Memorial day for Spanish War and USS Maine dead
+1014	mark	E06642	Victims of Communism Day	solemn		Lief, chat 55 (PTO-227)	Remembrance of victims of communism
+1015	mark	E06643	Victims of Communism Memorial Day	solemn		Lief, chat 55 (PTO-227)	Memorial day for victims of communism
+1016	mark	E06644	Victims of Coronavirus Memorial Week	solemn		Lief, chat 55 (PTO-227)	Memorial week for COVID-19 dead
+1017	mark	E06647	Vietnam Veterans Survivors' and Remembrance Day	solemn		Lief, chat 55 (PTO-227)	Vietnam veterans remembrance day
+1018	mark	E06648	Vietnam Veterans' Remembrance Day	solemn		Lief, chat 55 (PTO-227)	Vietnam veterans remembrance day
+1019	mark	E06715	Workers' Memorial Day	solemn		Lief, chat 55 (PTO-227)	Memorial for workers killed on the job
+1020	mark	E06777	Utah Fallen Heroes Days	solemn		Lief, chat 55 (PTO-227)	Honors fallen service members and first responders
+1021	mark	E06457	Sergeant Dominick Pilla and Corporal Jamie Smith Day	solemn		Lief, chat 55 (PTO-227)	Honors two NJ soldiers killed in Mogadishu
+1022	mark	E04049	Remembrance Day	solemn		Lief, chat 55 (PTO-227)	Remembrance of Canada's war dead
+1023	mark	E04041	Memorial Day	solemn		Lief, chat 55 (PTO-227)	Newfoundland memorial for Beaumont-Hamel war dead
+1024	mark	E04606	Anzac Day	solemn		Lief, chat 55 (PTO-227)	Remembrance of Australian and NZ war dead
+1025	mark	E04810	ANZAC Day	solemn		Lief, chat 55 (PTO-227)	Remembrance of NZ and Australian war dead
+1026	mark	E04811	ANZAC Day (substitute day)	solemn		Lief, chat 55 (PTO-227)	Observed day of Anzac remembrance
+1027	mark	E04785	Memorial Day	solemn		Lief, chat 55 (PTO-227)	Korean remembrance of war dead
+1028	mark	E04648	Qingming Festival	solemn		Lief, chat 55 (PTO-227)	Tomb-sweeping day honoring the dead
+1029	mark	E04618	Armistice Day	solemn		Lief, chat 55 (PTO-227)	WWI armistice remembrance of war dead
+1030	mark	E04693	Armistice Day	solemn		Lief, chat 55 (PTO-227)	WWI armistice remembrance of those who died for France
+1031	move	E00197	International Volunteer Day	un/Economy, work & development		Lief, chat 55 (PTO-227)	UN General Assembly day since 1985; was aware/Causes & giving
+1032	move	E00015	Autism Awareness Day	un/Health, food & wellbeing		Lief, chat 55 (PTO-227)	World Autism Awareness Day is a UN day; was aware/Health & medical
+1033	move	E00161	International Day of Reflection on the Genocide in Rwanda	un/Human rights & society		Lief, chat 55 (PTO-227)	UN-proclaimed day on the Rwanda genocide; was aware/History & remembrance
+1034	move	E00159	International Day of Commemoration and Dignity of the Victims of the Crime of Genocide	un/Human rights & society		Lief, chat 55 (PTO-227)	UN-proclaimed genocide victims day; was aware/History & remembrance
+1035	move	E00172	International Holocaust Remembrance Day	un/Human rights & society		Lief, chat 55 (PTO-227)	UN General Assembly day since 2005; was aware/History & remembrance
+1036	move	E00456	Time of Remembrance and Reconciliation for those who Lost their Lives during WWII	un/Peace, security & justice		Lief, chat 55 (PTO-227)	UN-proclaimed WWII remembrance, May 8-9; was aware/History & remembrance
+1037	move	E00284	National Freedom Day	usobs/Civil rights & heritage		Lief, chat 55 (PTO-227)	US observance of 13th Amendment signing; was aware/History & remembrance
+1038	move	E00020	Battle of New Orleans	usobs/State & local		Lief, chat 55 (PTO-227)	Louisiana observance, already tagged US-LA; was aware/History & remembrance
+1039	move	E00401	One Boston Day	usobs/State & local		Lief, chat 55 (PTO-227)	City of Boston observance; was aware/History & remembrance
+1040	move	E00337	National Pets for Veterans Day	usobs/Military & patriotic		Lief, chat 55 (PTO-227)	Veterans day, not a remembrance; was aware/History & remembrance
+1041	move	E00380	National Vet Girls ROCK Day	usobs/Military & patriotic		Lief, chat 55 (PTO-227)	Honors women veterans, not a remembrance; was aware/History & remembrance
+1042	move	E00038	Buffalo Soldiers Day	usobs/Military & patriotic		Lief, chat 55 (PTO-227)	US Army regiments, congressionally designated day; was aware/History & remembrance
+1043	move	E00186	International Red Shoe Day	aware/Health & medical		Lief, chat 55 (PTO-227)	Lyme and invisible illness awareness day; was aware/Causes & giving
+1044	move	E00262	National Day for Truth and Reconciliation	world/Americas/Canada		Lief, chat 55 (PTO-227)	Canadian federal statutory holiday; was aware/Causes & giving
+1045	move	E00007	African World Heritage Day	un/Culture, language & education		Lief, chat 55 (PTO-227)	UNESCO-proclaimed day; was aware/Rights, identity & advocacy
+1046	move	E00112	Harvey Milk Day	usobs/State & local		Lief, chat 55 (PTO-227)	California state day, already tagged US-CA; was aware/Rights, identity & advocacy
+1047	move	E00124	Human Rights Day	un/Human rights & society		Lief, chat 55 (PTO-227)	UN General Assembly day; was aware/Rights, identity & advocacy
+1048	move	E00127	Idaho Human Rights Day	usobs/State & local		Lief, chat 55 (PTO-227)	Idaho state holiday; was aware/Rights, identity & advocacy
+1049	move	E00163	International Day of Zero Tolerance for Female Genital Mutilation	un/Human rights & society		Lief, chat 55 (PTO-227)	UN General Assembly day; was aware/Rights, identity & advocacy
+1050	move	E00391	Native Americans' Day	usobs/State & local		Lief, chat 55 (PTO-227)	South Dakota state holiday, already tagged US-SD; was aware/Rights, identity & advocacy
+1051	move	E00395	Nelson Mandela International Day	un/Human rights & society		Lief, chat 55 (PTO-227)	UN General Assembly day; was aware/Rights, identity & advocacy
+1052	move	E00513	World Day Against Child Labor	un/Human rights & society		Lief, chat 55 (PTO-227)	ILO-proclaimed day; was aware/Rights, identity & advocacy
+1053	move	E00527	World Hand Hygiene Day	un/Health, food & wellbeing		Lief, chat 55 (PTO-227)	WHO campaign day; was aware/Safety & prevention
+1054	move	E00597	Zero Discrimination Day	un/Human rights & society		Lief, chat 55 (PTO-227)	UNAIDS-proclaimed day; was aware/Rights, identity & advocacy
+1055	move	E04149	International Day Commemorating the Victims of Acts of Violence Based on Religion or Belief	un/Human rights & society		Lief, chat 55 (PTO-227)	UN General Assembly day; was aware/Rights, identity & advocacy
+1056	move	E01129	Iditarod Trail Sled Dog Race	sport/More Sports ...		Lief, chat 55 (PTO-227)	Sporting event, not a novelty day; was celeb/Animals & nature/Dogs & cats
+1057	move	E01014	Frog Jumping Jubilee Day	usobs/State & local		Lief, chat 55 (PTO-227)	Local California event; was celeb/Animals & nature/Pets & farm animals
+1058	move	E01884	National Cordova Ice Worm Day	usobs/State & local		Lief, chat 55 (PTO-227)	Local Alaska event; not a pet or farm animal; was celeb/Animals & nature/Pets & farm animals
+1059	move	E03839	Yellow Pig Day	celeb/Books, learning & science/Science, math & space		Lief, chat 55 (PTO-227)	Mathematicians' holiday about the number 17, not pigs; was celeb/Animals & nature/Pets & farm animals
+1060	move	E00764	California Poppy Day	usobs/State & local		Lief, chat 55 (PTO-227)	California state day, already tagged US-CA; was celeb/Animals & nature/Plants, weather & outdoors
+1061	move	E02439	National Lighthouse Day	celeb/Places & history/Anniversaries & history		Lief, chat 55 (PTO-227)	Marks 1789 Lighthouse Act; not plants or weather; was celeb/Animals & nature/Plants, weather & outdoors
+1062	move	E03747	World Mangrove Day	un/Environment & nature		Lief, chat 55 (PTO-227)	UNESCO mangrove ecosystem conservation day; was celeb/Animals & nature/Plants, weather & outdoors
+1063	move	E03789	World Rose Day	aware/Health & medical		Lief, chat 55 (PTO-227)	Day for cancer patients, not roses; was celeb/Animals & nature/Plants, weather & outdoors
+1064	move	E00758	Buzzards Day	usobs/State & local		Lief, chat 55 (PTO-227)	Local Ohio event; was celeb/Animals & nature/Wildlife
+1065	move	E01340	Key Deer Awareness Day	usobs/State & local		Lief, chat 55 (PTO-227)	Florida-specific day; was celeb/Animals & nature/Wildlife
+1066	move	E03506	Swallows Depart from San Juan Capistrano Day	usobs/State & local		Lief, chat 55 (PTO-227)	Local California event; was celeb/Animals & nature/Wildlife
+1067	move	E03641	Western Monarch Day	usobs/State & local		Lief, chat 55 (PTO-227)	California-specific day; was celeb/Animals & nature/Wildlife
+1068	move	E03647	Whooping Crane Festival	usobs/State & local		Lief, chat 55 (PTO-227)	Local Texas event; was celeb/Animals & nature/Wildlife
+1069	move	E03778	World Radio Day (UNESCO)	un/Culture, language & education		Lief, chat 55 (PTO-227)	UNESCO/UN-proclaimed day; check for duplicate in un; was celeb/Arts & entertainment/Film, TV & pop culture
+1070	move	E00654	Arabic Language Day	un/Culture, language & education		Lief, chat 55 (PTO-227)	UN Arabic Language Day; check duplicate; was celeb/Books, learning & science/Books, words & school
+1071	move	E00804	Chinese Language Day	un/Culture, language & education		Lief, chat 55 (PTO-227)	UN Chinese Language Day; check duplicate; was celeb/Books, learning & science/Books, words & school
+1072	move	E01009	French Language Day	un/Culture, language & education		Lief, chat 55 (PTO-227)	UN French Language Day; check duplicate; was celeb/Books, learning & science/Books, words & school
+1073	move	E03395	Russian Language Day	un/Culture, language & education		Lief, chat 55 (PTO-227)	UN Russian Language Day; check duplicate; was celeb/Books, learning & science/Books, words & school
+1074	move	E03475	Spanish Language Day	un/Culture, language & education		Lief, chat 55 (PTO-227)	UN Spanish Language Day; check duplicate; was celeb/Books, learning & science/Books, words & school
+1075	move	E03746	World Logic Day	un/Culture, language & education		Lief, chat 55 (PTO-227)	UNESCO-proclaimed World Logic Day; check duplicate; was celeb/Books, learning & science/Ideas & philosophy
+1076	move	E03673	World Art Day	un/Culture, language & education		Lief, chat 55 (PTO-227)	UNESCO-proclaimed World Art Day (2019); check duplicate; was celeb/Arts & entertainment/Art, crafts & photography
+1077	move	E03732	World Information Society Day	un/Science & technology		Lief, chat 55 (PTO-227)	UN World Telecommunication and Information Society Day; check duplicate; was celeb/Books, learning & science/Computers, internet & gadgets
+1078	move	E04246	West Indian Day Parade	usobs/State & local		Lief, chat 55 (PTO-227)	Brooklyn, New York City Labor Day parade; was celeb/Arts & entertainment/Film, TV & pop culture
+1079	move	E04551	Mummer's Parade	usobs/State & local		Lief, chat 55 (PTO-227)	Philadelphia New Year's Day parade; was celeb/Arts & entertainment/Film, TV & pop culture
+1080	move	E03426	Selena Day	usobs/State & local		Lief, chat 55 (PTO-227)	Texas state-proclaimed day honoring Selena; was celeb/Arts & entertainment/Music & dance
+1081	move	E03493	Stephen Foster Memorial Day	usobs/Cultural celebrations		Lief, chat 55 (PTO-227)	US national observance by statute (36 USC 140); was celeb/Arts & entertainment/Music & dance
+1082	move	E03215	Night of Nights	celeb/Books, learning & science/Computers, internet & gadgets		Lief, chat 55 (PTO-227)	Morse code maritime radio event, not music; was celeb/Arts & entertainment/Music & dance
+1083	move	E03615	Veep Day	celeb/Places & history/Anniversaries & history		Lief, chat 55 (PTO-227)	Marks Ford succeeding Nixon 1974, not the TV show; was celeb/Arts & entertainment/Film, TV & pop culture
+1084	move	E03797	World Semicolon Day	aware/Mental health & recovery		Lief, chat 55 (PTO-227)	Project Semicolon suicide-prevention day, not punctuation; was celeb/Books, learning & science/Books, words & school
+1085	move	E03848	e-Day	celeb/Books, learning & science/Science, math & space		Lief, chat 55 (PTO-227)	Celebrates Euler's number e (2.7), a math day; was celeb/Books, learning & science/Computers, internet & gadgets
+1086	move	E01194	International Day of Mathematics	un/Science & technology		Lief, chat 55 (PTO-227)	UNESCO-proclaimed international day (2019); was celeb/Books, learning & science/Science, math & space
+1087	move	E03748	World Metrology Day	un/Science & technology		Lief, chat 55 (PTO-227)	UNESCO-proclaimed international day (2023); was celeb/Books, learning & science/Science, math & space
+1088	move	E03806	World Space Week	un/Science & technology		Lief, chat 55 (PTO-227)	Declared by UN General Assembly in 1999; was celeb/Books, learning & science/Science, math & space
+1089	move	E03811	World Statistics Day	un/Science & technology		Lief, chat 55 (PTO-227)	UN General Assembly observance; was celeb/Books, learning & science/Science, math & space
+1090	move	E04552	NASA is Founded	celeb/Places & history/Anniversaries & history		Lief, chat 55 (PTO-227)	Historical anniversary, not a named day; was celeb/Books, learning & science/Science, math & space
+1091	move	E00747	Brew a Potion Day	celeb/Just for fun/Quirky & offbeat		Lief, chat 55 (PTO-227)	Fantasy novelty day, not an alcohol day; was celeb/Food & drink/Beer, wine & spirits
+1092	move	E00912	Drinking Straw Day	celeb/Food & drink/Coffee, tea & soft drinks		Lief, chat 55 (PTO-227)	Drinking straw is not beer, wine or spirits; was celeb/Food & drink/Beer, wine & spirits
+1093	move	E02036	National Egg Roll Day	celeb/Food & drink/Snacks & sides		Lief, chat 55 (PTO-227)	Egg roll is an appetizer, not bread; was celeb/Food & drink/Breads & baked goods
+1094	move	E00900	Don't Cry Over Spilled Milk Day	celeb/People & appreciation/Kindness & positivity		Lief, chat 55 (PTO-227)	Optimism day; not about milk as a drink; was celeb/Food & drink/Coffee, tea & soft drinks
+1095	move	E01851	National Coffee Ice Cream Day	celeb/Food & drink/Sweets & desserts		Lief, chat 55 (PTO-227)	Ice cream is a dessert, not a beverage; was celeb/Food & drink/Coffee, tea & soft drinks
+1096	move	E03749	World Milk Day	un/Health, food & wellbeing		Lief, chat 55 (PTO-227)	Established by FAO, a UN agency (2001); was celeb/Food & drink/Coffee, tea & soft drinks
+1097	move	E02792	National Raisin and Spice Bar Day	celeb/Food & drink/Sweets & desserts		Lief, chat 55 (PTO-227)	Baked dessert bar, not a fruit; was celeb/Food & drink/Fruits, vegetables & nuts
+1098	move	E03204	Never Bean Better Day	celeb/Animals & nature/Dogs & cats		Lief, chat 55 (PTO-227)	Honors a dog named Bean; not about beans; was celeb/Food & drink/Fruits, vegetables & nuts
+1099	move	E03505	Sustainable Gastronomy Day	un/Health, food & wellbeing		Lief, chat 55 (PTO-227)	UN-proclaimed day (A/RES/71/246); was celeb/Food & drink/Meals & mains
+1100	move	E00793	Champion Crab Races Day	celeb/Just for fun/Quirky & offbeat		Lief, chat 55 (PTO-227)	crab racing novelty, not a food day; was celeb/Food & drink/Meals & mains
+1101	move	E00801	Chicken Boy Day	celeb/Just for fun/Quirky & offbeat		Lief, chat 55 (PTO-227)	honors LA roadside statue, not a dish; was celeb/Food & drink/Meals & mains
+1102	move	E00838	Crab Soup Day	celeb/Food & drink/Seafood		Lief, chat 55 (PTO-227)	expand: seafood; was celeb/Food & drink/Meals & mains
+1103	move	E01292	International Sushi Day	celeb/Food & drink/Seafood		Lief, chat 55 (PTO-227)	expand: seafood; was celeb/Food & drink/Meals & mains
+1104	move	E01570	National Baked Scallops Day	celeb/Food & drink/Seafood		Lief, chat 55 (PTO-227)	expand: seafood; was celeb/Food & drink/Meals & mains
+1105	move	E01645	National Bouillabaisse Day	celeb/Food & drink/Seafood		Lief, chat 55 (PTO-227)	expand: seafood; was celeb/Food & drink/Meals & mains
+1106	move	E01731	National Catfish Day	celeb/Food & drink/Seafood		Lief, chat 55 (PTO-227)	expand: seafood; was celeb/Food & drink/Meals & mains
+1107	move	E01733	National Caviar Day	celeb/Food & drink/Seafood		Lief, chat 55 (PTO-227)	expand: seafood; was celeb/Food & drink/Meals & mains
+1108	move	E01831	National Clam Chowder Day	celeb/Food & drink/Seafood		Lief, chat 55 (PTO-227)	expand: seafood; was celeb/Food & drink/Meals & mains
+1109	move	E01832	National Clams on the Half Shell Day	celeb/Food & drink/Seafood		Lief, chat 55 (PTO-227)	expand: seafood; was celeb/Food & drink/Meals & mains
+1110	move	E01881	National Coquilles Saint Jacques Day	celeb/Food & drink/Seafood		Lief, chat 55 (PTO-227)	expand: seafood; was celeb/Food & drink/Meals & mains
+1111	move	E01897	National Crab Meat Day	celeb/Food & drink/Seafood		Lief, chat 55 (PTO-227)	expand: seafood; was celeb/Food & drink/Meals & mains
+1112	move	E01898	National Crab Rangoon Day	celeb/Food & drink/Seafood		Lief, chat 55 (PTO-227)	expand: seafood; was celeb/Food & drink/Meals & mains
+1113	move	E01899	National Crab Stuffed Flounder Day	celeb/Food & drink/Seafood		Lief, chat 55 (PTO-227)	expand: seafood; was celeb/Food & drink/Meals & mains
+1114	move	E01903	National Crawfish Day	celeb/Food & drink/Seafood		Lief, chat 55 (PTO-227)	expand: seafood; was celeb/Food & drink/Meals & mains
+1115	move	E01967	National Deep Fried Clams Day	celeb/Food & drink/Seafood		Lief, chat 55 (PTO-227)	expand: seafood; was celeb/Food & drink/Meals & mains
+1116	move	E02099	National Fish Taco Day	celeb/Food & drink/Seafood		Lief, chat 55 (PTO-227)	expand: seafood; was celeb/Food & drink/Meals & mains
+1117	move	E02138	National Fried Clam Day	celeb/Food & drink/Seafood		Lief, chat 55 (PTO-227)	expand: seafood; was celeb/Food & drink/Meals & mains
+1118	move	E02140	National Fried Scallops Day	celeb/Food & drink/Seafood		Lief, chat 55 (PTO-227)	expand: seafood; was celeb/Food & drink/Meals & mains
+1119	move	E02234	National Hand Roll Day	celeb/Food & drink/Seafood		Lief, chat 55 (PTO-227)	expand: seafood; was celeb/Food & drink/Meals & mains
+1120	move	E02455	National Lobster Day	celeb/Food & drink/Seafood		Lief, chat 55 (PTO-227)	expand: seafood; was celeb/Food & drink/Meals & mains
+1121	move	E02456	National Lobster Newburg Day	celeb/Food & drink/Seafood		Lief, chat 55 (PTO-227)	expand: seafood; was celeb/Food & drink/Meals & mains
+1122	move	E02457	National Lobster Thermidor Day	celeb/Food & drink/Seafood		Lief, chat 55 (PTO-227)	expand: seafood; was celeb/Food & drink/Meals & mains
+1123	move	E02626	National Oysters Rockefeller Day	celeb/Food & drink/Seafood		Lief, chat 55 (PTO-227)	expand: seafood; was celeb/Food & drink/Meals & mains
+1124	move	E02869	National Salmon Day	celeb/Food & drink/Seafood		Lief, chat 55 (PTO-227)	expand: seafood; was celeb/Food & drink/Meals & mains
+1125	move	E02874	National Sardines Day	celeb/Food & drink/Seafood		Lief, chat 55 (PTO-227)	expand: seafood; was celeb/Food & drink/Meals & mains
+1126	move	E02889	National Seafood Bisque Day	celeb/Food & drink/Seafood		Lief, chat 55 (PTO-227)	expand: seafood; was celeb/Food & drink/Meals & mains
+1127	move	E02909	National Shrimp Day	celeb/Food & drink/Seafood		Lief, chat 55 (PTO-227)	expand: seafood; was celeb/Food & drink/Meals & mains
+1128	move	E02910	National Shrimp Scampi Day	celeb/Food & drink/Seafood		Lief, chat 55 (PTO-227)	expand: seafood; was celeb/Food & drink/Meals & mains
+1129	move	E02132	National French Fried Shrimp Day	celeb/Food & drink/Seafood		Lief, chat 55 (PTO-227)	expand: seafood (shrimp dish); was celeb/Food & drink/Snacks & sides
+1130	move	E01699	National Calzone Day	celeb/Food & drink/Pizza & pasta		Lief, chat 55 (PTO-227)	expand: pizza and pasta; was celeb/Food & drink/Meals & mains
+1131	move	E01754	National Cheese Pizza Day	celeb/Food & drink/Pizza & pasta		Lief, chat 55 (PTO-227)	expand: pizza and pasta; was celeb/Food & drink/Meals & mains
+1132	move	E01966	National Deep Dish Pizza Day	celeb/Food & drink/Pizza & pasta		Lief, chat 55 (PTO-227)	expand: pizza and pasta; was celeb/Food & drink/Meals & mains
+1133	move	E01972	National Detroit Style Pizza Day	celeb/Food & drink/Pizza & pasta		Lief, chat 55 (PTO-227)	expand: pizza and pasta; was celeb/Food & drink/Meals & mains
+1134	move	E02683	National Pepperoni Pizza Day	celeb/Food & drink/Pizza & pasta		Lief, chat 55 (PTO-227)	expand: pizza and pasta; was celeb/Food & drink/Meals & mains
+1135	move	E02717	National Pizza Day	celeb/Food & drink/Pizza & pasta		Lief, chat 55 (PTO-227)	expand: pizza and pasta; was celeb/Food & drink/Meals & mains
+1136	move	E02718	National Pizza Party Day	celeb/Food & drink/Pizza & pasta		Lief, chat 55 (PTO-227)	expand: pizza and pasta; was celeb/Food & drink/Meals & mains
+1137	move	E02719	National Pizza with the Works Except Anchovies Day	celeb/Food & drink/Pizza & pasta		Lief, chat 55 (PTO-227)	expand: pizza and pasta; was celeb/Food & drink/Meals & mains
+1138	move	E02875	National Sausage Pizza Day	celeb/Food & drink/Pizza & pasta		Lief, chat 55 (PTO-227)	expand: pizza and pasta; was celeb/Food & drink/Meals & mains
+1139	move	E02086	National Fettuccine Alfredo Day	celeb/Food & drink/Pizza & pasta		Lief, chat 55 (PTO-227)	expand: pizza and pasta; was celeb/Food & drink/Meals & mains
+1140	move	E02407	National Lasagna Day	celeb/Food & drink/Pizza & pasta		Lief, chat 55 (PTO-227)	expand: pizza and pasta; was celeb/Food & drink/Meals & mains
+1141	move	E02446	National Linguine Day	celeb/Food & drink/Pizza & pasta		Lief, chat 55 (PTO-227)	expand: pizza and pasta; was celeb/Food & drink/Meals & mains
+1142	move	E02477	National Mac and Cheese Day	celeb/Food & drink/Pizza & pasta		Lief, chat 55 (PTO-227)	expand: pizza and pasta; was celeb/Food & drink/Meals & mains
+1143	move	E02480	National Macaroni Day	celeb/Food & drink/Pizza & pasta		Lief, chat 55 (PTO-227)	expand: pizza and pasta; was celeb/Food & drink/Meals & mains
+1144	move	E02588	National Noodle Day	celeb/Food & drink/Pizza & pasta		Lief, chat 55 (PTO-227)	expand: pizza and pasta; was celeb/Food & drink/Meals & mains
+1145	move	E02640	National Pasta Day	celeb/Food & drink/Pizza & pasta		Lief, chat 55 (PTO-227)	expand: pizza and pasta; was celeb/Food & drink/Meals & mains
+1146	move	E02803	National Ravioli Day	celeb/Food & drink/Pizza & pasta		Lief, chat 55 (PTO-227)	expand: pizza and pasta; was celeb/Food & drink/Meals & mains
+1147	move	E02953	National Spaghetti Day	celeb/Food & drink/Pizza & pasta		Lief, chat 55 (PTO-227)	expand: pizza and pasta; was celeb/Food & drink/Meals & mains
+1148	move	E03072	National Tortellini Day	celeb/Food & drink/Pizza & pasta		Lief, chat 55 (PTO-227)	expand: pizza and pasta; was celeb/Food & drink/Meals & mains
+1149	move	E03224	Noodle Ring Day	celeb/Food & drink/Pizza & pasta		Lief, chat 55 (PTO-227)	expand: pizza and pasta; was celeb/Food & drink/Meals & mains
+1150	move	E03762	World Pasta Day	celeb/Food & drink/Pizza & pasta		Lief, chat 55 (PTO-227)	expand: pizza and pasta; was celeb/Food & drink/Meals & mains
+1151	move	E01678	National Burger Day	celeb/Food & drink/Burgers, hot dogs & sandwiches		Lief, chat 55 (PTO-227)	expand: burgers and sandwiches; was celeb/Food & drink/Meals & mains
+1152	move	E01758	National Cheeseburger Day	celeb/Food & drink/Burgers, hot dogs & sandwiches		Lief, chat 55 (PTO-227)	expand: burgers and sandwiches; was celeb/Food & drink/Meals & mains
+1153	move	E01760	National Cheesesteak Day	celeb/Food & drink/Burgers, hot dogs & sandwiches		Lief, chat 55 (PTO-227)	expand: burgers and sandwiches; was celeb/Food & drink/Meals & mains
+1154	move	E01926	National Cuban Sandwich Day	celeb/Food & drink/Burgers, hot dogs & sandwiches		Lief, chat 55 (PTO-227)	expand: burgers and sandwiches; was celeb/Food & drink/Meals & mains
+1155	move	E02007	National Double Cheeseburger Day	celeb/Food & drink/Burgers, hot dogs & sandwiches		Lief, chat 55 (PTO-227)	expand: burgers and sandwiches; was celeb/Food & drink/Meals & mains
+1156	move	E02030	National Eat a Hoagie Day	celeb/Food & drink/Burgers, hot dogs & sandwiches		Lief, chat 55 (PTO-227)	expand: burgers and sandwiches; was celeb/Food & drink/Meals & mains
+1157	move	E02035	National Egg McMuffin Day	celeb/Food & drink/Burgers, hot dogs & sandwiches		Lief, chat 55 (PTO-227)	expand: burgers and sandwiches; was celeb/Food & drink/Meals & mains
+1158	move	E02131	National French Dip Day	celeb/Food & drink/Burgers, hot dogs & sandwiches		Lief, chat 55 (PTO-227)	expand: burgers and sandwiches; was celeb/Food & drink/Meals & mains
+1159	move	E02217	National Grilled Cheese Sandwich Day	celeb/Food & drink/Burgers, hot dogs & sandwiches		Lief, chat 55 (PTO-227)	expand: burgers and sandwiches; was celeb/Food & drink/Meals & mains
+1160	move	E02268	National Hoagie Day	celeb/Food & drink/Burgers, hot dogs & sandwiches		Lief, chat 55 (PTO-227)	expand: burgers and sandwiches; was celeb/Food & drink/Meals & mains
+1161	move	E02286	National Hot Dog Day	celeb/Food & drink/Burgers, hot dogs & sandwiches		Lief, chat 55 (PTO-227)	expand: burgers and sandwiches; was celeb/Food & drink/Meals & mains
+1162	move	E02290	National Hot Pastrami Sandwich Day	celeb/Food & drink/Burgers, hot dogs & sandwiches		Lief, chat 55 (PTO-227)	expand: burgers and sandwiches; was celeb/Food & drink/Meals & mains
+1163	move	E02549	National Monte Cristo Day	celeb/Food & drink/Burgers, hot dogs & sandwiches		Lief, chat 55 (PTO-227)	expand: burgers and sandwiches; was celeb/Food & drink/Meals & mains
+1164	move	E02661	National Peanut Butter and Jelly Day	celeb/Food & drink/Burgers, hot dogs & sandwiches		Lief, chat 55 (PTO-227)	expand: burgers and sandwiches; was celeb/Food & drink/Meals & mains
+1165	move	E02872	National Sandwich Day	celeb/Food & drink/Burgers, hot dogs & sandwiches		Lief, chat 55 (PTO-227)	expand: burgers and sandwiches; was celeb/Food & drink/Meals & mains
+1166	move	E02929	National Sloppy Joe Day	celeb/Food & drink/Burgers, hot dogs & sandwiches		Lief, chat 55 (PTO-227)	expand: burgers and sandwiches; was celeb/Food & drink/Meals & mains
+1167	move	E03117	National Veggie Burger Day	celeb/Food & drink/Burgers, hot dogs & sandwiches		Lief, chat 55 (PTO-227)	expand: burgers and sandwiches; was celeb/Food & drink/Meals & mains
+1168	move	E03772	World Plant-based Burger Day	celeb/Food & drink/Burgers, hot dogs & sandwiches		Lief, chat 55 (PTO-227)	expand: burgers and sandwiches; was celeb/Food & drink/Meals & mains
+1169	move	E01555	National BBQ Day	celeb/Food & drink/Meat & poultry		Lief, chat 55 (PTO-227)	expand: meat and poultry; was celeb/Food & drink/Meals & mains
+1170	move	E01563	National Bacon Burnt End Day	celeb/Food & drink/Meat & poultry		Lief, chat 55 (PTO-227)	expand: meat and poultry; was celeb/Food & drink/Meals & mains
+1171	move	E01564	National Bacon Day	celeb/Food & drink/Meat & poultry		Lief, chat 55 (PTO-227)	expand: meat and poultry; was celeb/Food & drink/Meals & mains
+1172	move	E01565	National Bacon Lovers Day	celeb/Food & drink/Meat & poultry		Lief, chat 55 (PTO-227)	expand: meat and poultry; was celeb/Food & drink/Meals & mains
+1173	move	E01581	National Barbecued Spareribs Day	celeb/Food & drink/Meat & poultry		Lief, chat 55 (PTO-227)	expand: meat and poultry; was celeb/Food & drink/Meals & mains
+1174	move	E01638	National Bologna Day	celeb/Food & drink/Meat & poultry		Lief, chat 55 (PTO-227)	expand: meat and poultry; was celeb/Food & drink/Meals & mains
+1175	move	E01652	National Bratwurst Day	celeb/Food & drink/Meat & poultry		Lief, chat 55 (PTO-227)	expand: meat and poultry; was celeb/Food & drink/Meals & mains
+1176	move	E01659	National Brisket Day	celeb/Food & drink/Meat & poultry		Lief, chat 55 (PTO-227)	expand: meat and poultry; was celeb/Food & drink/Meals & mains
+1177	move	E01778	National Chicken Fried Steak Day	celeb/Food & drink/Meat & poultry		Lief, chat 55 (PTO-227)	expand: meat and poultry; was celeb/Food & drink/Meals & mains
+1178	move	E01854	National Cold Cuts Day	celeb/Food & drink/Meat & poultry		Lief, chat 55 (PTO-227)	expand: meat and poultry; was celeb/Food & drink/Meals & mains
+1179	move	E01889	National Corned Beef Hash Day	celeb/Food & drink/Meat & poultry		Lief, chat 55 (PTO-227)	expand: meat and poultry; was celeb/Food & drink/Meals & mains
+1180	move	E01890	National Corned Beef and Cabbage Day	celeb/Food & drink/Meat & poultry		Lief, chat 55 (PTO-227)	expand: meat and poultry; was celeb/Food & drink/Meals & mains
+1181	move	E01923	National Crown Roast of Pork Day	celeb/Food & drink/Meat & poultry		Lief, chat 55 (PTO-227)	expand: meat and poultry; was celeb/Food & drink/Meals & mains
+1182	move	E02089	National Filet Mignon Day	celeb/Food & drink/Meat & poultry		Lief, chat 55 (PTO-227)	expand: meat and poultry; was celeb/Food & drink/Meals & mains
+1183	move	E02186	National Glazed Spiral Ham Day	celeb/Food & drink/Meat & poultry		Lief, chat 55 (PTO-227)	expand: meat and poultry; was celeb/Food & drink/Meals & mains
+1184	move	E02347	National Jamaican Jerk Day	celeb/Food & drink/Meat & poultry		Lief, chat 55 (PTO-227)	expand: meat and poultry; was celeb/Food & drink/Meals & mains
+1185	move	E02517	National Meatball Day	celeb/Food & drink/Meat & poultry		Lief, chat 55 (PTO-227)	expand: meat and poultry; was celeb/Food & drink/Meals & mains
+1186	move	E02751	National Prime Rib Day	celeb/Food & drink/Meat & poultry		Lief, chat 55 (PTO-227)	expand: meat and poultry; was celeb/Food & drink/Meals & mains
+1187	move	E02770	National Pulled Pork Day	celeb/Food & drink/Meat & poultry		Lief, chat 55 (PTO-227)	expand: meat and poultry; was celeb/Food & drink/Meals & mains
+1188	move	E02845	National Roast Leg of Lamb Day	celeb/Food & drink/Meat & poultry		Lief, chat 55 (PTO-227)	expand: meat and poultry; was celeb/Food & drink/Meals & mains
+1189	move	E02846	National Roast Suckling Pig Day	celeb/Food & drink/Meat & poultry		Lief, chat 55 (PTO-227)	expand: meat and poultry; was celeb/Food & drink/Meals & mains
+1190	move	E02867	National Salami Day	celeb/Food & drink/Meat & poultry		Lief, chat 55 (PTO-227)	expand: meat and poultry; was celeb/Food & drink/Meals & mains
+1191	move	E02885	National Scrapple Day	celeb/Food & drink/Meat & poultry		Lief, chat 55 (PTO-227)	expand: meat and poultry; was celeb/Food & drink/Meals & mains
+1192	move	E03167	National Wiener Schnitzel Day	celeb/Food & drink/Meat & poultry		Lief, chat 55 (PTO-227)	expand: meat and poultry; was celeb/Food & drink/Meals & mains
+1193	move	E03490	Steak Au Poivre Day	celeb/Food & drink/Meat & poultry		Lief, chat 55 (PTO-227)	expand: meat and poultry; was celeb/Food & drink/Meals & mains
+1194	move	E01168	International Chicken Wing Day	celeb/Food & drink/Meat & poultry		Lief, chat 55 (PTO-227)	expand: meat and poultry; was celeb/Food & drink/Meals & mains
+1195	move	E01777	National Chicken Finger Day	celeb/Food & drink/Meat & poultry		Lief, chat 55 (PTO-227)	expand: meat and poultry; was celeb/Food & drink/Meals & mains
+1196	move	E01782	National Chicken Wing Day	celeb/Food & drink/Meat & poultry		Lief, chat 55 (PTO-227)	expand: meat and poultry; was celeb/Food & drink/Meals & mains
+1197	move	E01880	National Coq Au Vin Day	celeb/Food & drink/Meat & poultry		Lief, chat 55 (PTO-227)	expand: meat and poultry; was celeb/Food & drink/Meals & mains
+1198	move	E01883	National Cordon Bleu Day	celeb/Food & drink/Meat & poultry		Lief, chat 55 (PTO-227)	expand: meat and poultry; was celeb/Food & drink/Meals & mains
+1199	move	E01932	National Curried Chicken Day	celeb/Food & drink/Meat & poultry		Lief, chat 55 (PTO-227)	expand: meat and poultry; was celeb/Food & drink/Meals & mains
+1200	move	E02137	National Fried Chicken Day	celeb/Food & drink/Meat & poultry		Lief, chat 55 (PTO-227)	expand: meat and poultry; was celeb/Food & drink/Meals & mains
+1201	move	E02675	National Peking Duck Day	celeb/Food & drink/Meat & poultry		Lief, chat 55 (PTO-227)	expand: meat and poultry; was celeb/Food & drink/Meals & mains
+1202	move	E02856	National Rotisserie Chicken Day	celeb/Food & drink/Meat & poultry		Lief, chat 55 (PTO-227)	expand: meat and poultry; was celeb/Food & drink/Meals & mains
+1203	move	E03249	Orange Chicken Day	celeb/Food & drink/Meat & poultry		Lief, chat 55 (PTO-227)	expand: meat and poultry; was celeb/Food & drink/Meals & mains
+1204	move	E00807	Chocolate Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1205	move	E00878	Decorating With Candy Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1206	move	E01057	Gobstopper Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1207	move	E01123	I Love Reese's Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1208	move	E01171	International Chocolate Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1209	move	E01452	Molasses Bar Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1210	move	E01501	National Almond Buttercrunch Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1211	move	E01616	National Bittersweet Chocolate Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1212	move	E01617	National Bittersweet Chocolate with Almonds Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1213	move	E01705	National Candied Orange Peel Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1214	move	E01706	National Candy Cane Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1215	move	E01707	National Candy Corn Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1216	move	E01708	National Candy Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1217	move	E01711	National Caramel Apple Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1218	move	E01712	National Caramel Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1219	move	E01713	National Caramel Popcorn Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1220	move	E01774	National Chewing Gum Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1221	move	E01794	National Chocolate Candy Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1222	move	E01795	National Chocolate Caramel Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1223	move	E01797	National Chocolate Chip Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1224	move	E01798	National Chocolate Covered Anything Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1225	move	E01799	National Chocolate Covered Cashews Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1226	move	E01800	National Chocolate Covered Cherry Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1227	move	E01801	National Chocolate Covered Nut Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1228	move	E01802	National Chocolate Covered Raisin Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1229	move	E01805	National Chocolate Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1230	move	E01807	National Chocolate Fondue Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1231	move	E01812	National Chocolate Mint Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1232	move	E01819	National Chocolate with Almonds Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1233	move	E01893	National Cotton Candy Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1234	move	E01907	National Cream Filled Chocolates Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1235	move	E01951	National Dark Chocolate Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1236	move	E02051	National English Toffee Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1237	move	E02150	National Fudge Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1238	move	E02223	National Gumdrop Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1239	move	E02224	National Gummi Worm Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1240	move	E02244	National Hard Candy Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1241	move	E02253	National Heath Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1242	move	E02255	National Heavenly Hash Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1243	move	E02315	National I Want Butterscotch Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1244	move	E02355	National Jelly Bean Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1245	move	E02369	National Jump for Jelly Beans Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1246	move	E02437	National Licorice Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1247	move	E02459	National Lollipop Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1248	move	E02475	National M&M Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1249	move	E02506	National Marzipan Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1250	move	E02534	National Milk Chocolate Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1251	move	E02592	National Nougat Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1252	move	E02596	National Nutty Fudge Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1253	move	E02656	National Peanut Brittle Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1254	move	E02659	National Peanut Butter Fudge Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1255	move	E02662	National Peanut Cluster Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1256	move	E02674	National Peeps Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1257	move	E02680	National Penuche Fudge Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1258	move	E02681	National Peppermint Bark Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1259	move	E02682	National Peppermint Patty Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1260	move	E02750	National Pralines Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1261	move	E02948	National Sour Candy Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1262	move	E03014	National Taffy Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1263	move	E03071	National Tootsie Roll Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1264	move	E03087	National Truffle Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1265	move	E03163	National White Chocolate Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1266	move	E03273	Peanut Butter and Chocolate Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1267	move	E03687	World Chocolate Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1268	move	E03752	World Nutella Day	celeb/Food & drink/Candy & chocolate		Lief, chat 55 (PTO-227)	expand: candy and chocolate; was celeb/Food & drink/Sweets & desserts
+1269	move	E00755	Butterscotch Cinnamon Pie Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1270	move	E01015	Fruitcake Toss Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1271	move	E01100	Homemade Pie Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1272	move	E01103	Hostess CupCake Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1273	move	E01514	National Angel Food Cake Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1274	move	E01528	National Apple Pie Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1275	move	E01531	National Applesauce Cake Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1276	move	E01577	National Banana Cream Pie Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1277	move	E01590	National Bavarian Cream Pie Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1278	move	E01622	National Black Forest Cake Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1279	move	E01628	National Blueberry Cheesecake Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1280	move	E01632	National Blueberry Pie Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1281	move	E01643	National Boston Cream Pie Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1282	move	E01676	National Bundt Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1283	move	E01691	National Cake Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1284	move	E01692	National Cake Decorating Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1285	move	E01719	National Carrot Cake Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1286	move	E01759	National Cheesecake Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1287	move	E01765	National Cherry Cheesecake Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1288	move	E01769	National Cherry Pie Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1289	move	E01793	National Chocolate Cake Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1290	move	E01803	National Chocolate Cupcake Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1291	move	E01815	National Chocolate Pecan Pie Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1292	move	E01845	National Coconut Cream Pie Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1293	move	E01846	National Coconut Torte Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1294	move	E01930	National Cupcake Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1295	move	E01975	National Devil Dog Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1296	move	E01976	National Devil's Food Cake Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1297	move	E02149	National Fruitcake Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1298	move	E02184	National Give Someone a Cupcake Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1299	move	E02193	National Gooey Butter Cake Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1300	move	E02251	National Hazelnut Cake Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1301	move	E02381	National Key Lime Pie Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1302	move	E02423	National Lemon Chiffon Cake Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1303	move	E02424	National Lemon Cream Pie Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1304	move	E02425	National Lemon Cupcake Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1305	move	E02427	National Lemon Meringue Pie Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1306	move	E02654	National Peach Pie Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1307	move	E02667	National Pecan Pie Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1308	move	E02669	National Pecan Torte Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1309	move	E02707	National Pie Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1310	move	E02712	National Pineapple Upside-Down Cake Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1311	move	E02749	National Pound Cake Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1312	move	E02771	National Pumpkin Cheesecake Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1313	move	E02773	National Pumpkin Pie Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1314	move	E02798	National Raspberry Cake Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1315	move	E02799	National Raspberry Cream Pie Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1316	move	E02836	National Rhubarb Pie Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1317	move	E02963	National Sponge Cake Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1318	move	E02979	National Strawberry Cream Pie Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1319	move	E02983	National Strawberry Rhubarb Pie Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1320	move	E02984	National Strawberry Shortcake Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1321	move	E03092	National Twinkie Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1322	move	E03112	National Vanilla Cupcake Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1323	move	E03162	National White Chocolate Cheesecake Day	celeb/Food & drink/Cakes & pies		Lief, chat 55 (PTO-227)	expand: cakes and pies; was celeb/Food & drink/Sweets & desserts
+1324	move	E00689	Bake Cookies Day	celeb/Food & drink/Cookies & brownies		Lief, chat 55 (PTO-227)	expand: cookies and brownies; was celeb/Food & drink/Sweets & desserts
+1325	move	E01031	Gingerbread House Day	celeb/Food & drink/Cookies & brownies		Lief, chat 55 (PTO-227)	expand: cookies and brownies; was celeb/Food & drink/Sweets & desserts
+1326	move	E01615	National Biscotti Day	celeb/Food & drink/Cookies & brownies		Lief, chat 55 (PTO-227)	expand: cookies and brownies; was celeb/Food & drink/Sweets & desserts
+1327	move	E01624	National Blonde Brownie Day	celeb/Food & drink/Cookies & brownies		Lief, chat 55 (PTO-227)	expand: cookies and brownies; was celeb/Food & drink/Sweets & desserts
+1328	move	E01665	National Brownie Day	celeb/Food & drink/Cookies & brownies		Lief, chat 55 (PTO-227)	expand: cookies and brownies; was celeb/Food & drink/Sweets & desserts
+1329	move	E01681	National Butterscotch Brownie Day	celeb/Food & drink/Cookies & brownies		Lief, chat 55 (PTO-227)	expand: cookies and brownies; was celeb/Food & drink/Sweets & desserts
+1330	move	E01789	National Chinese Almond Cookie Day	celeb/Food & drink/Cookies & brownies		Lief, chat 55 (PTO-227)	expand: cookies and brownies; was celeb/Food & drink/Sweets & desserts
+1331	move	E01796	National Chocolate Chip Cookie Day	celeb/Food & drink/Cookies & brownies		Lief, chat 55 (PTO-227)	expand: cookies and brownies; was celeb/Food & drink/Sweets & desserts
+1332	move	E01809	National Chocolate Macaroon Day	celeb/Food & drink/Cookies & brownies		Lief, chat 55 (PTO-227)	expand: cookies and brownies; was celeb/Food & drink/Sweets & desserts
+1333	move	E01818	National Chocolate Wafer Day	celeb/Food & drink/Cookies & brownies		Lief, chat 55 (PTO-227)	expand: cookies and brownies; was celeb/Food & drink/Sweets & desserts
+1334	move	E01874	National Cookie Cutter Day	celeb/Food & drink/Cookies & brownies		Lief, chat 55 (PTO-227)	expand: cookies and brownies; was celeb/Food & drink/Sweets & desserts
+1335	move	E01875	National Cookie Day	celeb/Food & drink/Cookies & brownies		Lief, chat 55 (PTO-227)	expand: cookies and brownies; was celeb/Food & drink/Sweets & desserts
+1336	move	E01876	National Cookie Dough Day	celeb/Food & drink/Cookies & brownies		Lief, chat 55 (PTO-227)	expand: cookies and brownies; was celeb/Food & drink/Sweets & desserts
+1337	move	E01877	National Cookie Exchange Day	celeb/Food & drink/Cookies & brownies		Lief, chat 55 (PTO-227)	expand: cookies and brownies; was celeb/Food & drink/Sweets & desserts
+1338	move	E01905	National Cream Cheese Brownie Day	celeb/Food & drink/Cookies & brownies		Lief, chat 55 (PTO-227)	expand: cookies and brownies; was celeb/Food & drink/Sweets & desserts
+1339	move	E02088	National Fig Newton Day	celeb/Food & drink/Cookies & brownies		Lief, chat 55 (PTO-227)	expand: cookies and brownies; was celeb/Food & drink/Sweets & desserts
+1340	move	E02119	National Fortune Cookie Day	celeb/Food & drink/Cookies & brownies		Lief, chat 55 (PTO-227)	expand: cookies and brownies; was celeb/Food & drink/Sweets & desserts
+1341	move	E02176	National Gingerbread Cookie Day	celeb/Food & drink/Cookies & brownies		Lief, chat 55 (PTO-227)	expand: cookies and brownies; was celeb/Food & drink/Sweets & desserts
+1342	move	E02178	National Gingersnap Day	celeb/Food & drink/Cookies & brownies		Lief, chat 55 (PTO-227)	expand: cookies and brownies; was celeb/Food & drink/Sweets & desserts
+1343	move	E02275	National Homemade Cookies Day	celeb/Food & drink/Cookies & brownies		Lief, chat 55 (PTO-227)	expand: cookies and brownies; was celeb/Food & drink/Sweets & desserts
+1344	move	E02400	National Lacy Oatmeal Cookie Day	celeb/Food & drink/Cookies & brownies		Lief, chat 55 (PTO-227)	expand: cookies and brownies; was celeb/Food & drink/Sweets & desserts
+1345	move	E02422	National Lemon Bar Day	celeb/Food & drink/Cookies & brownies		Lief, chat 55 (PTO-227)	expand: cookies and brownies; was celeb/Food & drink/Sweets & desserts
+1346	move	E02479	National Macaron Day	celeb/Food & drink/Cookies & brownies		Lief, chat 55 (PTO-227)	expand: cookies and brownies; was celeb/Food & drink/Sweets & desserts
+1347	move	E02481	National Macaroon Day	celeb/Food & drink/Cookies & brownies		Lief, chat 55 (PTO-227)	expand: cookies and brownies; was celeb/Food & drink/Sweets & desserts
+1348	move	E02529	National Michelle Shafer Half-Moon Cookie Day	celeb/Food & drink/Cookies & brownies		Lief, chat 55 (PTO-227)	expand: cookies and brownies; was celeb/Food & drink/Sweets & desserts
+1349	move	E02599	National Oatmeal Cookie Day	celeb/Food & drink/Cookies & brownies		Lief, chat 55 (PTO-227)	expand: cookies and brownies; was celeb/Food & drink/Sweets & desserts
+1350	move	E02623	National Oreo Cookie Day	celeb/Food & drink/Cookies & brownies		Lief, chat 55 (PTO-227)	expand: cookies and brownies; was celeb/Food & drink/Sweets & desserts
+1351	move	E02657	National Peanut Butter Cookie Day	celeb/Food & drink/Cookies & brownies		Lief, chat 55 (PTO-227)	expand: cookies and brownies; was celeb/Food & drink/Sweets & desserts
+1352	move	E02665	National Pecan Cookie Day	celeb/Food & drink/Cookies & brownies		Lief, chat 55 (PTO-227)	expand: cookies and brownies; was celeb/Food & drink/Sweets & desserts
+1353	move	E02668	National Pecan Sandies Day	celeb/Food & drink/Cookies & brownies		Lief, chat 55 (PTO-227)	expand: cookies and brownies; was celeb/Food & drink/Sweets & desserts
+1354	move	E02698	National Pfeffernusse Day	celeb/Food & drink/Cookies & brownies		Lief, chat 55 (PTO-227)	expand: cookies and brownies; was celeb/Food & drink/Sweets & desserts
+1355	move	E02959	National Spicy Hermit Cookie Day	celeb/Food & drink/Cookies & brownies		Lief, chat 55 (PTO-227)	expand: cookies and brownies; was celeb/Food & drink/Sweets & desserts
+1356	move	E02994	National Sugar Cookie Day	celeb/Food & drink/Cookies & brownies		Lief, chat 55 (PTO-227)	expand: cookies and brownies; was celeb/Food & drink/Sweets & desserts
+1357	move	E00926	Eat an Eskimo Pie Day	celeb/Food & drink/Ice cream & frozen treats		Lief, chat 55 (PTO-227)	expand: ice cream and frozen; was celeb/Food & drink/Sweets & desserts
+1358	move	E01569	National Baked Alaska Day	celeb/Food & drink/Ice cream & frozen treats		Lief, chat 55 (PTO-227)	expand: ice cream and frozen; was celeb/Food & drink/Sweets & desserts
+1359	move	E01578	National Banana Split Day	celeb/Food & drink/Ice cream & frozen treats		Lief, chat 55 (PTO-227)	expand: ice cream and frozen; was celeb/Food & drink/Sweets & desserts
+1360	move	E01634	National Blueberry Popsicle Day	celeb/Food & drink/Ice cream & frozen treats		Lief, chat 55 (PTO-227)	expand: ice cream and frozen; was celeb/Food & drink/Sweets & desserts
+1361	move	E01770	National Cherry Popsicle Day	celeb/Food & drink/Ice cream & frozen treats		Lief, chat 55 (PTO-227)	expand: ice cream and frozen; was celeb/Food & drink/Sweets & desserts
+1362	move	E01808	National Chocolate Ice-Cream Day	celeb/Food & drink/Ice cream & frozen treats		Lief, chat 55 (PTO-227)	expand: ice cream and frozen; was celeb/Food & drink/Sweets & desserts
+1363	move	E01910	National Creamsicle Day	celeb/Food & drink/Ice cream & frozen treats		Lief, chat 55 (PTO-227)	expand: ice cream and frozen; was celeb/Food & drink/Sweets & desserts
+1364	move	E01911	National Creative Ice Cream Flavors Day	celeb/Food & drink/Ice cream & frozen treats		Lief, chat 55 (PTO-227)	expand: ice cream and frozen; was celeb/Food & drink/Sweets & desserts
+1365	move	E02129	National Freezer Pop Day	celeb/Food & drink/Ice cream & frozen treats		Lief, chat 55 (PTO-227)	expand: ice cream and frozen; was celeb/Food & drink/Sweets & desserts
+1366	move	E02144	National Frozen Custard Day	celeb/Food & drink/Ice cream & frozen treats		Lief, chat 55 (PTO-227)	expand: ice cream and frozen; was celeb/Food & drink/Sweets & desserts
+1367	move	E02146	National Frozen Yogurt Day	celeb/Food & drink/Ice cream & frozen treats		Lief, chat 55 (PTO-227)	expand: ice cream and frozen; was celeb/Food & drink/Sweets & desserts
+1368	move	E02207	National Grape Popsicle Day	celeb/Food & drink/Ice cream & frozen treats		Lief, chat 55 (PTO-227)	expand: ice cream and frozen; was celeb/Food & drink/Sweets & desserts
+1369	move	E02287	National Hot Fudge Sundae Day	celeb/Food & drink/Ice cream & frozen treats		Lief, chat 55 (PTO-227)	expand: ice cream and frozen; was celeb/Food & drink/Sweets & desserts
+1370	move	E02321	National Ice Cream Cone Day	celeb/Food & drink/Ice cream & frozen treats		Lief, chat 55 (PTO-227)	expand: ice cream and frozen; was celeb/Food & drink/Sweets & desserts
+1371	move	E02322	National Ice Cream Day	celeb/Food & drink/Ice cream & frozen treats		Lief, chat 55 (PTO-227)	expand: ice cream and frozen; was celeb/Food & drink/Sweets & desserts
+1372	move	E02323	National Ice Cream Pie Day	celeb/Food & drink/Ice cream & frozen treats		Lief, chat 55 (PTO-227)	expand: ice cream and frozen; was celeb/Food & drink/Sweets & desserts
+1373	move	E02324	National Ice Cream Sandwich Day	celeb/Food & drink/Ice cream & frozen treats		Lief, chat 55 (PTO-227)	expand: ice cream and frozen; was celeb/Food & drink/Sweets & desserts
+1374	move	E02326	National Ice Cream Sundae Day	celeb/Food & drink/Ice cream & frozen treats		Lief, chat 55 (PTO-227)	expand: ice cream and frozen; was celeb/Food & drink/Sweets & desserts
+1375	move	E02652	National Peach Ice Cream Day	celeb/Food & drink/Ice cream & frozen treats		Lief, chat 55 (PTO-227)	expand: ice cream and frozen; was celeb/Food & drink/Sweets & desserts
+1376	move	E02797	National Raspberry Bombe Day	celeb/Food & drink/Ice cream & frozen treats		Lief, chat 55 (PTO-227)	expand: ice cream and frozen; was celeb/Food & drink/Sweets & desserts
+1377	move	E02849	National Rocky Road Day	celeb/Food & drink/Ice cream & frozen treats		Lief, chat 55 (PTO-227)	expand: ice cream and frozen; was celeb/Food & drink/Sweets & desserts
+1378	move	E02942	National Soft Ice Cream Day	celeb/Food & drink/Ice cream & frozen treats		Lief, chat 55 (PTO-227)	expand: ice cream and frozen; was celeb/Food & drink/Sweets & desserts
+1379	move	E02968	National Spumoni Day	celeb/Food & drink/Ice cream & frozen treats		Lief, chat 55 (PTO-227)	expand: ice cream and frozen; was celeb/Food & drink/Sweets & desserts
+1380	move	E02981	National Strawberry Ice Cream Day	celeb/Food & drink/Ice cream & frozen treats		Lief, chat 55 (PTO-227)	expand: ice cream and frozen; was celeb/Food & drink/Sweets & desserts
+1381	move	E02985	National Strawberry Sundae Day	celeb/Food & drink/Ice cream & frozen treats		Lief, chat 55 (PTO-227)	expand: ice cream and frozen; was celeb/Food & drink/Sweets & desserts
+1382	move	E02995	National Sundae Day	celeb/Food & drink/Ice cream & frozen treats		Lief, chat 55 (PTO-227)	expand: ice cream and frozen; was celeb/Food & drink/Sweets & desserts
+1383	move	E03113	National Vanilla Ice Cream Day	celeb/Food & drink/Ice cream & frozen treats		Lief, chat 55 (PTO-227)	expand: ice cream and frozen; was celeb/Food & drink/Sweets & desserts
+1384	move	E01270	International Red Sneakers Day	aware/Health & medical		Lief, chat 55 (PTO-227)	Food allergy awareness day, not a footwear day; was celeb/Home & lifestyle/Fashion & beauty
+1385	move	E03232	Odd Socks Day	aware/Safety & prevention		Lief, chat 55 (PTO-227)	UK Anti-Bullying Week campaign day, not fashion; was celeb/Home & lifestyle/Fashion & beauty
+1386	move	E03645	White Shirt Day	celeb/Places & history/Anniversaries & history		Lief, chat 55 (PTO-227)	Marks end of 1937 Flint sit-down strike (UAW); was celeb/Home & lifestyle/Fashion & beauty
+1387	move	E01200	International Day of the Celebration of the Solstice	un/Culture, language & education		Lief, chat 55 (PTO-227)	UN General Assembly proclaimed day (2019); was celeb/Home & lifestyle/Holidays & seasons
+1388	move	E00839	Crate Day	celeb/Food & drink/Beer, wine & spirits		Lief, chat 55 (PTO-227)	New Zealand beer-crate day, first Saturday of December; was celeb/Home & lifestyle/Home & everyday things
+1389	move	E01824	National Christmas Lights Day	celeb/Home & lifestyle/Holidays & seasons		Lief, chat 55 (PTO-227)	Christmas decorating day; fits holiday category; was celeb/Home & lifestyle/Home & everyday things
+1390	move	E01439	Micro-, Small and Medium-Sized Enterprises Day	un/Economy, work & development		Lief, chat 55 (PTO-227)	UN General Assembly proclaimed day (2017); was celeb/Home & lifestyle/Money & shopping
+1391	move	E03029	National Tartan Day	usobs/Cultural celebrations		Lief, chat 55 (PTO-227)	Scottish-American heritage day, federally recognized, not a novelty; was celeb/Just for fun/Quirky & offbeat
+1392	move	E01052	Go For Broke Day	usobs/Military & patriotic		Lief, chat 55 (PTO-227)	Honors the Japanese American 442nd Regimental Combat Team; was celeb/Just for fun/Quirky & offbeat
+1393	move	E01220	International GM Day	celeb/Sports, games & hobbies/Games, toys & puzzles		Lief, chat 55 (PTO-227)	GM's Day honors tabletop game masters; was celeb/Just for fun/Quirky & offbeat
+1394	move	E02805	National Rebuilding Day	aware/Causes & giving		Lief, chat 55 (PTO-227)	Rebuilding Together volunteer home-repair day; was celeb/Just for fun/Quirky & offbeat
+1395	move	E03362	Recreation Day	world/Asia-Pacific/Australia		Lief, chat 55 (PTO-227)	Northern Tasmania public holiday, first Monday of November; was celeb/Just for fun/Quirky & offbeat
+1396	move	E01034	Give Kids A Smile Day	aware/Health & medical		Lief, chat 55 (PTO-227)	ADA free children's dental care program day; was celeb/People & appreciation/Family & friends
+1397	move	E02465	National Love Our Children Day	aware/Safety & prevention		Lief, chat 55 (PTO-227)	Child abuse prevention observance, first Saturday of April; was celeb/People & appreciation/Family & friends
+1398	move	E03607	Universal Children’s Day	un/Human rights & society		Lief, chat 55 (PTO-227)	UN World Children's Day, November 20; was celeb/People & appreciation/Family & friends
+1399	move	E03555	Texas Loves the Children Day	usobs/State & local		Lief, chat 55 (PTO-227)	Texas-only observance; was celeb/People & appreciation/Family & friends
+1400	move	E02810	National Redhead Day	celeb/Just for fun/Quirky & offbeat		Lief, chat 55 (PTO-227)	Personal trait day, not family or friends; was celeb/People & appreciation/Family & friends
+1401	move	E03783	World Redhead Day	celeb/Just for fun/Quirky & offbeat		Lief, chat 55 (PTO-227)	Personal trait day, not family or friends; was celeb/People & appreciation/Family & friends
+1402	move	E03440	Short Girl Appreciation Day	celeb/Just for fun/Quirky & offbeat		Lief, chat 55 (PTO-227)	Personal trait day, not family or friends; was celeb/People & appreciation/Family & friends
+1403	move	E03733	World Introvert Day	celeb/Just for fun/Quirky & offbeat		Lief, chat 55 (PTO-227)	Personality day, not family or friends; was celeb/People & appreciation/Family & friends
+1404	move	E03413	Scar Appreciation Day	celeb/Just for fun/Quirky & offbeat		Lief, chat 55 (PTO-227)	Not a family or friends day; was celeb/People & appreciation/Family & friends
+1405	move	E00652	Appreciate a Dragon Day	celeb/Just for fun/Myths, magic & paranormal		Lief, chat 55 (PTO-227)	New subcategory: mythical creatures; was celeb/Just for fun/Quirky & offbeat
+1406	move	E03456	Slay a Dragon Day	celeb/Just for fun/Myths, magic & paranormal		Lief, chat 55 (PTO-227)	New subcategory: mythical creatures; was celeb/Just for fun/Quirky & offbeat
+1407	move	E01212	International Fairy Day	celeb/Just for fun/Myths, magic & paranormal		Lief, chat 55 (PTO-227)	New subcategory: mythical creatures; was celeb/Just for fun/Quirky & offbeat
+1408	move	E01434	Mermaid Day	celeb/Just for fun/Myths, magic & paranormal		Lief, chat 55 (PTO-227)	New subcategory: mythical creatures; was celeb/Just for fun/Quirky & offbeat
+1409	move	E02888	National Sea Serpent Day	celeb/Just for fun/Myths, magic & paranormal		Lief, chat 55 (PTO-227)	New subcategory: mythical creatures; was celeb/Just for fun/Quirky & offbeat
+1410	move	E03104	National Unicorn Day	celeb/Just for fun/Myths, magic & paranormal		Lief, chat 55 (PTO-227)	New subcategory: mythical creatures; was celeb/Just for fun/Quirky & offbeat
+1411	move	E00669	Astrology Day	celeb/Just for fun/Myths, magic & paranormal		Lief, chat 55 (PTO-227)	New subcategory: astrology and zodiac; was celeb/Just for fun/Quirky & offbeat
+1412	move	E01537	National Aries Day	celeb/Just for fun/Myths, magic & paranormal		Lief, chat 55 (PTO-227)	New subcategory: astrology and zodiac; was celeb/Just for fun/Quirky & offbeat
+1413	move	E00675	Aura Awareness Day	celeb/Just for fun/Myths, magic & paranormal		Lief, chat 55 (PTO-227)	New subcategory: occult and psychic; was celeb/Just for fun/Quirky & offbeat
+1414	move	E00773	Card Reading Day	celeb/Just for fun/Myths, magic & paranormal		Lief, chat 55 (PTO-227)	New subcategory: occult and psychic; was celeb/Just for fun/Quirky & offbeat
+1415	move	E01252	International Occult Day	celeb/Just for fun/Myths, magic & paranormal		Lief, chat 55 (PTO-227)	New subcategory: occult and psychic; was celeb/Just for fun/Quirky & offbeat
+1416	move	E02174	National Ghost Hunting Day	celeb/Just for fun/Myths, magic & paranormal		Lief, chat 55 (PTO-227)	New subcategory: paranormal; was celeb/Just for fun/Quirky & offbeat
+1417	move	E02634	National Paranormal Day	celeb/Just for fun/Myths, magic & paranormal		Lief, chat 55 (PTO-227)	New subcategory: paranormal; was celeb/Just for fun/Quirky & offbeat
+1418	move	E03696	World Contact Day	celeb/Just for fun/Myths, magic & paranormal		Lief, chat 55 (PTO-227)	New subcategory: alien contact day; was celeb/Just for fun/Quirky & offbeat
+1419	move	E03730	World Hypnotism Day	celeb/Just for fun/Myths, magic & paranormal		Lief, chat 55 (PTO-227)	New subcategory: hypnotism; was celeb/Just for fun/Quirky & offbeat
+1420	move	E00943	Escapology Day	celeb/Just for fun/Myths, magic & paranormal		Lief, chat 55 (PTO-227)	New subcategory: stage magic, Houdini; was celeb/Just for fun/Quirky & offbeat
+1421	move	E02933	National Smoke and Mirrors Day	celeb/Just for fun/Myths, magic & paranormal		Lief, chat 55 (PTO-227)	New subcategory: stage magic and illusion; was celeb/Just for fun/Quirky & offbeat
+1422	move	E03652	Wolfenoot	celeb/Just for fun/Myths, magic & paranormal		Lief, chat 55 (PTO-227)	New subcategory: invented wolf-spirit holiday; was celeb/Just for fun/Quirky & offbeat
+1423	move	E00661	Arrival of Indentured Labourers	aware/History & remembrance		Lief, chat 55 (PTO-227)	Mauritius historical commemoration, not a profession day; was celeb/People & appreciation/Jobs & professions
+1424	move	E00984	Flake Appreciation Day	celeb/Just for fun/Quirky & offbeat		Lief, chat 55 (PTO-227)	Novelty day, not a profession; was celeb/People & appreciation/Jobs & professions
+1425	move	E01028	Get Ready Day	aware/Safety & prevention		Lief, chat 55 (PTO-227)	APHA emergency preparedness day, not kindness; was celeb/People & appreciation/Kindness & positivity
+1426	move	E00644	Anesthesia Tech Day	celeb/People & appreciation/Healthcare professions		Lief, chat 55 (PTO-227)	Expand: healthcare profession; was celeb/People & appreciation/Jobs & professions
+1427	move	E00790	Certified Nurses Day	celeb/People & appreciation/Healthcare professions		Lief, chat 55 (PTO-227)	Expand: healthcare profession; was celeb/People & appreciation/Jobs & professions
+1428	move	E00806	Chiropractic Founders Day	celeb/People & appreciation/Healthcare professions		Lief, chat 55 (PTO-227)	Expand: healthcare profession; was celeb/People & appreciation/Jobs & professions
+1429	move	E00885	Developmental Disability Professionals Day	celeb/People & appreciation/Healthcare professions		Lief, chat 55 (PTO-227)	Expand: healthcare profession; was celeb/People & appreciation/Jobs & professions
+1430	move	E00906	Dr. Mark A. Groh Cardiothoracic Surgeon Appreciation Day	celeb/People & appreciation/Healthcare professions		Lief, chat 55 (PTO-227)	Expand: healthcare profession; was celeb/People & appreciation/Jobs & professions
+1431	move	E01090	Health Unit Coordinators Day	celeb/People & appreciation/Healthcare professions		Lief, chat 55 (PTO-227)	Expand: healthcare profession; was celeb/People & appreciation/Jobs & professions
+1432	move	E01096	Histotechnology Professionals Day	celeb/People & appreciation/Healthcare professions		Lief, chat 55 (PTO-227)	Expand: healthcare profession; was celeb/People & appreciation/Jobs & professions
+1433	move	E01251	International Nurses Day	celeb/People & appreciation/Healthcare professions		Lief, chat 55 (PTO-227)	Expand: healthcare profession; was celeb/People & appreciation/Jobs & professions
+1434	move	E01429	Medical Coder Day	celeb/People & appreciation/Healthcare professions		Lief, chat 55 (PTO-227)	Expand: healthcare profession; was celeb/People & appreciation/Jobs & professions
+1435	move	E01613	National Biologic Coordinators Day	celeb/People & appreciation/Healthcare professions		Lief, chat 55 (PTO-227)	Expand: healthcare profession; was celeb/People & appreciation/Jobs & professions
+1436	move	E01970	National Dentists Day	celeb/People & appreciation/Healthcare professions		Lief, chat 55 (PTO-227)	Expand: healthcare profession; was celeb/People & appreciation/Jobs & professions
+1437	move	E01991	National Doctors' Day	celeb/People & appreciation/Healthcare professions		Lief, chat 55 (PTO-227)	Expand: healthcare profession; was celeb/People & appreciation/Jobs & professions
+1438	move	E02043	National Emergency Nurses Day	celeb/People & appreciation/Healthcare professions		Lief, chat 55 (PTO-227)	Expand: healthcare profession; was celeb/People & appreciation/Jobs & professions
+1439	move	E02313	National I Love My Dentist Day	celeb/People & appreciation/Healthcare professions		Lief, chat 55 (PTO-227)	Expand: healthcare profession; was celeb/People & appreciation/Jobs & professions
+1440	move	E02320	National IV Nurse Day	celeb/People & appreciation/Healthcare professions		Lief, chat 55 (PTO-227)	Expand: healthcare profession; was celeb/People & appreciation/Jobs & professions
+1441	move	E02518	National Medical Assistants Day	celeb/People & appreciation/Healthcare professions		Lief, chat 55 (PTO-227)	Expand: healthcare profession; was celeb/People & appreciation/Jobs & professions
+1442	move	E02519	National Medical Science Liaison Awareness and Appreciation Day	celeb/People & appreciation/Healthcare professions		Lief, chat 55 (PTO-227)	Expand: healthcare profession; was celeb/People & appreciation/Jobs & professions
+1443	move	E02523	National Mental Health Provider Appreciation Day	celeb/People & appreciation/Healthcare professions		Lief, chat 55 (PTO-227)	Expand: healthcare profession; was celeb/People & appreciation/Jobs & professions
+1444	move	E02594	National Nurses Day	celeb/People & appreciation/Healthcare professions		Lief, chat 55 (PTO-227)	Expand: healthcare profession; was celeb/People & appreciation/Jobs & professions
+1445	move	E02670	National Pediatric Hematology/Oncology Nurses Day	celeb/People & appreciation/Healthcare professions		Lief, chat 55 (PTO-227)	Expand: healthcare profession; was celeb/People & appreciation/Jobs & professions
+1446	move	E02671	National Pediatrician Day	celeb/People & appreciation/Healthcare professions		Lief, chat 55 (PTO-227)	Expand: healthcare profession; was celeb/People & appreciation/Jobs & professions
+1447	move	E02699	National Pharmacist Day	celeb/People & appreciation/Healthcare professions		Lief, chat 55 (PTO-227)	Expand: healthcare profession; was celeb/People & appreciation/Jobs & professions
+1448	move	E02700	National Pharmacy Technician Day	celeb/People & appreciation/Healthcare professions		Lief, chat 55 (PTO-227)	Expand: healthcare profession; was celeb/People & appreciation/Jobs & professions
+1449	move	E02701	National Physician's Week	celeb/People & appreciation/Healthcare professions		Lief, chat 55 (PTO-227)	Expand: healthcare profession; was celeb/People & appreciation/Jobs & professions
+1450	move	E02989	National Student Nurse Day	celeb/People & appreciation/Healthcare professions		Lief, chat 55 (PTO-227)	Expand: healthcare profession; was celeb/People & appreciation/Jobs & professions
+1451	move	E03003	National Surgical Oncologist Day	celeb/People & appreciation/Healthcare professions		Lief, chat 55 (PTO-227)	Expand: healthcare profession; was celeb/People & appreciation/Jobs & professions
+1452	move	E03180	National Women Physicians Day	celeb/People & appreciation/Healthcare professions		Lief, chat 55 (PTO-227)	Expand: healthcare profession; was celeb/People & appreciation/Jobs & professions
+1453	move	E03228	Nurse Practitioner Week	celeb/People & appreciation/Healthcare professions		Lief, chat 55 (PTO-227)	Expand: healthcare profession; was celeb/People & appreciation/Jobs & professions
+1454	move	E03229	Nursing Assistants Day	celeb/People & appreciation/Healthcare professions		Lief, chat 55 (PTO-227)	Expand: healthcare profession; was celeb/People & appreciation/Jobs & professions
+1455	move	E03247	Operating Room Nurse Day	celeb/People & appreciation/Healthcare professions		Lief, chat 55 (PTO-227)	Expand: healthcare profession; was celeb/People & appreciation/Jobs & professions
+1456	move	E03269	Pathologists’ Assistants Day	celeb/People & appreciation/Healthcare professions		Lief, chat 55 (PTO-227)	Expand: healthcare profession; was celeb/People & appreciation/Jobs & professions
+1457	move	E03589	Transplant Financial Coordinator Day	celeb/People & appreciation/Healthcare professions		Lief, chat 55 (PTO-227)	Expand: healthcare profession; was celeb/People & appreciation/Jobs & professions
+1458	move	E03765	World Pharmacist Day	celeb/People & appreciation/Healthcare professions		Lief, chat 55 (PTO-227)	Expand: healthcare profession; was celeb/People & appreciation/Jobs & professions
+1459	move	E00750	Bring Your Manners To Work Day	celeb/People & appreciation/Workplace & office life		Lief, chat 55 (PTO-227)	Expand: workplace life, not a profession; was celeb/People & appreciation/Jobs & professions
+1460	move	E00889	Digital Nomad Day	celeb/People & appreciation/Workplace & office life		Lief, chat 55 (PTO-227)	Expand: workplace life, not a profession; was celeb/People & appreciation/Jobs & professions
+1461	move	E00902	Don't Go to Work Unless it's Fun Day	celeb/People & appreciation/Workplace & office life		Lief, chat 55 (PTO-227)	Expand: workplace life, not a profession; was celeb/People & appreciation/Jobs & professions
+1462	move	E00939	Employee Appreciation Day	celeb/People & appreciation/Workplace & office life		Lief, chat 55 (PTO-227)	Expand: workplace life, not a profession; was celeb/People & appreciation/Jobs & professions
+1463	move	E00956	Extraordinary Work Team Recognition Day	celeb/People & appreciation/Workplace & office life		Lief, chat 55 (PTO-227)	Expand: workplace life, not a profession; was celeb/People & appreciation/Jobs & professions
+1464	move	E01038	Global Company Culture Day	celeb/People & appreciation/Workplace & office life		Lief, chat 55 (PTO-227)	Expand: workplace life, not a profession; was celeb/People & appreciation/Jobs & professions
+1465	move	E01049	Global Work From Home Day	celeb/People & appreciation/Workplace & office life		Lief, chat 55 (PTO-227)	Expand: workplace life, not a profession; was celeb/People & appreciation/Jobs & professions
+1466	move	E01181	International Coworking Day	celeb/People & appreciation/Workplace & office life		Lief, chat 55 (PTO-227)	Expand: workplace life, not a profession; was celeb/People & appreciation/Jobs & professions
+1467	move	E01219	International Fun At Work Day	celeb/People & appreciation/Workplace & office life		Lief, chat 55 (PTO-227)	Expand: workplace life, not a profession; was celeb/People & appreciation/Jobs & professions
+1468	move	E01364	Leave The Office Early Day	celeb/People & appreciation/Workplace & office life		Lief, chat 55 (PTO-227)	Expand: workplace life, not a profession; was celeb/People & appreciation/Jobs & professions
+1469	move	E01837	National Clean Off Your Desk Day	celeb/People & appreciation/Workplace & office life		Lief, chat 55 (PTO-227)	Expand: workplace life, not a profession; was celeb/People & appreciation/Jobs & professions
+1470	move	E01927	National Cubicle Day	celeb/People & appreciation/Workplace & office life		Lief, chat 55 (PTO-227)	Expand: workplace life, not a profession; was celeb/People & appreciation/Jobs & professions
+1471	move	E02047	National Employee Benefits Day	celeb/People & appreciation/Workplace & office life		Lief, chat 55 (PTO-227)	Expand: workplace life, not a profession; was celeb/People & appreciation/Jobs & professions
+1472	move	E02063	National Expense Report Day	celeb/People & appreciation/Workplace & office life		Lief, chat 55 (PTO-227)	Expand: workplace life, not a profession; was celeb/People & appreciation/Jobs & professions
+1473	move	E02153	National Fun at Work Day	celeb/People & appreciation/Workplace & office life		Lief, chat 55 (PTO-227)	Expand: workplace life, not a profession; was celeb/People & appreciation/Jobs & professions
+1474	move	E02298	National Hug Your Boss Day	celeb/People & appreciation/Workplace & office life		Lief, chat 55 (PTO-227)	Expand: workplace life, not a profession; was celeb/People & appreciation/Jobs & professions
+1475	move	E02333	National Improve Your Office Day	celeb/People & appreciation/Workplace & office life		Lief, chat 55 (PTO-227)	Expand: workplace life, not a profession; was celeb/People & appreciation/Jobs & professions
+1476	move	E02754	National Productive Business Civility Day	celeb/People & appreciation/Workplace & office life		Lief, chat 55 (PTO-227)	Expand: workplace life, not a profession; was celeb/People & appreciation/Jobs & professions
+1477	move	E03185	National Work From Home Day	celeb/People & appreciation/Workplace & office life		Lief, chat 55 (PTO-227)	Expand: workplace life, not a profession; was celeb/People & appreciation/Jobs & professions
+1478	move	E03186	National Workaholics Day	celeb/People & appreciation/Workplace & office life		Lief, chat 55 (PTO-227)	Expand: workplace life, not a profession; was celeb/People & appreciation/Jobs & professions
+1479	move	E03286	Phone in Sick Day	celeb/People & appreciation/Workplace & office life		Lief, chat 55 (PTO-227)	Expand: workplace life, not a profession; was celeb/People & appreciation/Jobs & professions
+1480	move	E03337	Punch the Clock Day	celeb/People & appreciation/Workplace & office life		Lief, chat 55 (PTO-227)	Expand: workplace life, not a profession; was celeb/People & appreciation/Jobs & professions
+1481	move	E03448	Single Tasking Day	celeb/People & appreciation/Workplace & office life		Lief, chat 55 (PTO-227)	Expand: workplace life, not a profession; was celeb/People & appreciation/Jobs & professions
+1482	move	E03631	Wear Pajamas to Work Day	celeb/People & appreciation/Workplace & office life		Lief, chat 55 (PTO-227)	Expand: workplace life, not a profession; was celeb/People & appreciation/Jobs & professions
+1483	move	E03663	Work Harder Day	celeb/People & appreciation/Workplace & office life		Lief, chat 55 (PTO-227)	Expand: workplace life, not a profession; was celeb/People & appreciation/Jobs & professions
+1484	move	E03665	Work Without Your Hands Day	celeb/People & appreciation/Workplace & office life		Lief, chat 55 (PTO-227)	Expand: workplace life, not a profession; was celeb/People & appreciation/Jobs & professions
+1485	move	E03775	World Productivity Day	celeb/People & appreciation/Workplace & office life		Lief, chat 55 (PTO-227)	Expand: workplace life, not a profession; was celeb/People & appreciation/Jobs & professions
+1486	move	E03854	Boss's Day	celeb/People & appreciation/Workplace & office life		Lief, chat 55 (PTO-227)	Expand: workplace life, not a profession; was celeb/People & appreciation/Jobs & professions
+1487	move	E03551	Terri's Day	aware/History & remembrance		Lief, chat 55 (PTO-227)	Terri Schiavo remembrance day, not a name day; was celeb/People & appreciation/Names
+1488	move	E00800	Chester Greenwood Day	usobs/State & local		Lief, chat 55 (PTO-227)	Maine observance honoring Farmington earmuff inventor; was celeb/Places & history/Anniversaries & history
+1489	move	E00931	Edward Dickinson Baker Day	usobs/State & local		Lief, chat 55 (PTO-227)	Oregon legislative day for Senator Baker; was celeb/Places & history/Anniversaries & history
+1490	move	E01322	Jane Addams Day	usobs/State & local		Lief, chat 55 (PTO-227)	Illinois state commemorative day; was celeb/Places & history/Anniversaries & history
+1491	move	E01403	Lyndon Baines Johnson Day	usobs/State & local		Lief, chat 55 (PTO-227)	Texas state holiday, already tagged US-TX; was celeb/Places & history/Anniversaries & history
+1492	move	E01415	March Forth	celeb/Just for fun/Quirky & offbeat		Lief, chat 55 (PTO-227)	Date pun day, not a historical anniversary; was celeb/Places & history/Anniversaries & history
+1493	move	E02169	National German-American Day	usobs/Cultural celebrations		Lief, chat 55 (PTO-227)	Presidentially proclaimed US heritage day; was celeb/Places & history/Anniversaries & history
+1494	move	E03234	Odunde Festival	usobs/State & local		Lief, chat 55 (PTO-227)	Philadelphia street festival; was celeb/Places & history/Anniversaries & history
+1495	move	E03390	Ronald Reagan Day	usobs/State & local		Lief, chat 55 (PTO-227)	State observance, already tagged US-CA; was celeb/Places & history/Anniversaries & history
+1496	move	E03403	San Francisco's Birthday	usobs/State & local		Lief, chat 55 (PTO-227)	City founding anniversary; was celeb/Places & history/Anniversaries & history
+1497	move	E03404	San Jacinto Day	usobs/State & local		Lief, chat 55 (PTO-227)	Texas state holiday, already tagged US-TX; was celeb/Places & history/Anniversaries & history
+1498	move	E00770	Capital City Day	celeb/Places & history/Anniversaries & history		Lief, chat 55 (PTO-227)	Kazakhstan's Astana day, not a US state day; was celeb/Places & history/State days
+1499	move	E00823	Colorado Day	usobs/State & local		Lief, chat 55 (PTO-227)	Official Colorado statehood observance; was celeb/Places & history/State days
+1500	move	E01023	Georgia Day	usobs/State & local		Lief, chat 55 (PTO-227)	Official Georgia founding observance; was celeb/Places & history/State days
+1501	move	E01337	Kansas Day	usobs/State & local		Lief, chat 55 (PTO-227)	Kansas statehood anniversary observed in Kansas; was celeb/Places & history/State days
+1502	move	E01420	Maryland Day	usobs/State & local		Lief, chat 55 (PTO-227)	Maryland legal observance, already tagged US-MD; was celeb/Places & history/State days
+1503	move	E03236	Oklahoma Day	usobs/State & local		Lief, chat 55 (PTO-227)	Oklahoma land run anniversary, state observance; was celeb/Places & history/State days
+1504	move	E03268	Pascua Florida Day	usobs/State & local		Lief, chat 55 (PTO-227)	Florida state day, already tagged US-FL; was celeb/Places & history/State days
+1505	move	E01432	Melbourne Cup	sport/Horse racing		Lief, chat 55 (PTO-227)	Actual horse race, not a novelty day; was celeb/Sports, games & hobbies/Sports & fitness
+1506	move	E03447	Simplot Games	sport/Running & Athletics		Lief, chat 55 (PTO-227)	Actual indoor track meet in Idaho; was celeb/Sports, games & hobbies/Sports & fitness
+1507	move	E01551	National Automatic Door Day	celeb/Home & lifestyle/Home & everyday things		Lief, chat 55 (PTO-227)	Automatic doors are not travel or transport; was celeb/Sports, games & hobbies/Travel & transport
+1508	move	E04209	Remembrance Sunday (UK)	aware/History & remembrance		Lief, chat 55 (PTO-227)	War-dead memorial day, not a Christian feast; was relig/Christian
+1509	move	E04122	Father Damien Day	usobs/State & local		Lief, chat 55 (PTO-227)	Hawaii state observance honoring Father Damien; was relig/Christian
+1510	move	E04580	Schwenkfelder Thanksgiving	usobs/State & local		Lief, chat 55 (PTO-227)	Observed only by Schwenkfelder churches in Pennsylvania; was relig/Other & interfaith
+1511	move	E03989	National Military Appreciation Month	months/Federally proclaimed (US)/Community, work & learning		Lief, chat 55 (PTO-227)	Congress-designated 1999; proclaimed by presidents; was months/Other US observances/Community, work & learning
+1512	move	E04016	Second Chance Month	months/Federally proclaimed (US)/Community, work & learning		Lief, chat 55 (PTO-227)	Presidentially proclaimed each April since 2018; was months/Other US observances/Community, work & learning
+1513	move	E03929	Colorectal Cancer Awareness Month	months/Federally proclaimed (US)/Health & medical		Lief, chat 55 (PTO-227)	Presidentially proclaimed (2000, 2022 onward); was months/Other US observances/Health & medical
+1514	move	E04941	IIHF Men's World Championship begins (Germany)	sport/Hockey		Lief, chat 55 (PTO-227)	Ice hockey world championship belongs with hockey; was sport/Winter sports
+1515	move	E04942	IIHF Men's World Championship final day (Germany)	sport/Hockey		Lief, chat 55 (PTO-227)	Ice hockey world championship belongs with hockey; was sport/Winter sports
+1516	move	E05009	IIHF Men's World Championship begins (France)	sport/Hockey		Lief, chat 55 (PTO-227)	Ice hockey world championship belongs with hockey; was sport/Winter sports
+1517	move	E05010	IIHF Men's World Championship final day (France)	sport/Hockey		Lief, chat 55 (PTO-227)	Ice hockey world championship belongs with hockey; was sport/Winter sports
+1518	move	E04292	International Children's Book Day	celeb/Books, learning & science/Books, words & school		Lief, chat 55 (PTO-227)	IBBY day, not UN-proclaimed; was un/Culture, language & education
+1519	move	E04295	International Coffee Day	celeb/Food & drink/Coffee, tea & soft drinks		Lief, chat 55 (PTO-227)	International Coffee Organization day, not UN-proclaimed; was un/Health, food & wellbeing
+1520	move	E04293	International Children's Day	celeb/People & appreciation/Family & friends		Lief, chat 55 (PTO-227)	June 1 Children's Day is not the UN day; was un/Human rights & society
+1521	move	E04430	World Day of Peace	relig/Christian		Lief, chat 55 (PTO-227)	Catholic Church observance, not a UN day; was un/Peace, security & justice
+1522	move	E04462	World Peace Meditation Day	celeb/People & appreciation/Kindness & positivity		Lief, chat 55 (PTO-227)	Unofficial day, not UN-proclaimed; was un/Peace, security & justice
+1523	move	E04320	International Day for the Fight against Illegal Unreported and Unregulated Fishing	un/Environment & nature		Lief, chat 55 (PTO-227)	Fishing and ocean conservation, not human rights; was un/Human rights & society
+1524	move	E04328	International Day of Argania	un/Environment & nature		Lief, chat 55 (PTO-227)	Argan tree day is environmental; was un/Human rights & society
+1525	move	E04421	World Conjoined Twins Day	un/Health, food & wellbeing		Lief, chat 55 (PTO-227)	Medical condition awareness day; was un/Human rights & society
+1526	move	E04438	World Duchenne Awareness Day	un/Health, food & wellbeing		Lief, chat 55 (PTO-227)	Disease awareness day; was un/Human rights & society
+1527	move	E04472	World Science Day for Peace and Development	un/Science & technology		Lief, chat 55 (PTO-227)	Science day fits the science category; was un/Peace, security & justice
+1528	move	E04150	International Day of Nowruz	un/Culture, language & education		Lief, chat 55 (PTO-227)	UN-proclaimed international day; was usobs/Cultural celebrations
+1529	move	E00613	Adlai Stevenson Day	usobs/State & local		Lief, chat 55 (PTO-227)	Illinois commemorative day; was usobs/Civic & government
+1530	move	E01093	Herbert Hoover Day	usobs/State & local		Lief, chat 55 (PTO-227)	Iowa state observance; was usobs/Civic & government
+1531	move	E00063	Daisy Gatson Bates Day	usobs/State & local		Lief, chat 55 (PTO-227)	Arkansas state holiday; was usobs/Civil rights & heritage
+1532	move	E00078	Elizabeth Peratrovich Day	usobs/State & local		Lief, chat 55 (PTO-227)	Alaska state observance; was usobs/Civil rights & heritage
+1533	move	E04598	V.I. Emancipation Day	usobs/State & local		Lief, chat 55 (PTO-227)	US Virgin Islands holiday, already tagged US-VI; was usobs/Civil rights & heritage
+1534	move	E01764	National Cherry Blossom Festival	usobs/State & local		Lief, chat 55 (PTO-227)	Washington, DC festival; was usobs/Cultural celebrations
+1535	move	E04550	Moon Landing Anniversary	celeb/Places & history/Anniversaries & history		Lief, chat 55 (PTO-227)	Space history anniversary, not military; was usobs/Military & patriotic
+1536	merge	E00347	National Recycling Day	E00008		Lief, chat 55 (PTO-227)	Same November 15 recycling day
+1537	merge	E00554	World Non-governmental Organization Day	E00551		Lief, chat 55 (PTO-227)	Same day, NGO spelled out
+1538	merge	E00168	International Ear Care Day	E00528		Lief, chat 55 (PTO-227)	Former name of World Hearing Day
+1539	merge	E00053	Chronic Fatigue Syndrome Day	E00179		Lief, chat 55 (PTO-227)	CFS and ME are the same May 12 day
+1540	merge	E00404	Organ Donor Day	E00273		Lief, chat 55 (PTO-227)	Same February 14 organ donor day
+1541	merge	E00290	National HIV Vaccine Awareness Day	E00486		Lief, chat 55 (PTO-227)	Same May 18 observance, two names
+1542	merge	E00379	National Tuberous Sclerosis Day	E00450		Lief, chat 55 (PTO-227)	Same tuberous sclerosis day, May 15
+1543	merge	E00470	VBF Day of Awareness	E00471		Lief, chat 55 (PTO-227)	VBF is the Vascular Birthmarks Foundation day
+1544	merge	E00549	World Multiple Sclerosis Day	E00545		Lief, chat 55 (PTO-227)	Same day; World MS Day is official name
+1545	merge	E00093	Genocide Prevention Day	E00159		Lief, chat 55 (PTO-227)	Same UN December 9 genocide day
+1546	merge	E00094	Global Africa Day	E00006		Lief, chat 55 (PTO-227)	Africa Day and African Liberation Day are the same observance
+1547	merge	E00066	Day of Romas	E00190		Lief, chat 55 (PTO-227)	Same observance, International Romani Day, April 8
+1548	merge	E00149	International Day Against the Use of Child Soldiers	E00421		Lief, chat 55 (PTO-227)	Red Hand Day is the common name, same day
+1549	merge	E02082	National Feral Cat Day	E01037		Lief, chat 55 (PTO-227)	National Feral Cat Day was renamed Global Cat Day
+1550	merge	E02827	National Reptile Day	E03372		Lief, chat 55 (PTO-227)	Same observance, same date
+1551	merge	E02266	National Hiking Day	E03019		Lief, chat 55 (PTO-227)	Same observance, same date
+1552	merge	E03382	Ride Like The Wind Day	E02838		Lief, chat 55 (PTO-227)	Same observance, same date
+1553	merge	E02678	National Penguin Day	E03276		Lief, chat 55 (PTO-227)	Same observance, same date
+1554	merge	E02228	National Haiku Day	E02229		Lief, chat 55 (PTO-227)	Same observance; Haiku Poetry Day is the known name
+1555	merge	E01027	Get Out Your Guitar Day	E02221		Lief, chat 55 (PTO-227)	Same Feb 11 guitar observance
+1556	merge	E00781	Casual Pi Day	E03287		Lief, chat 55 (PTO-227)	Same July 22 (22/7) observance; Pi Approximation Day better known
+1557	merge	E03639	Weights and Measures Day	E03748		Lief, chat 55 (PTO-227)	Both mark May 20 Metre Convention anniversary
+1558	merge	E00913	Dry Bean Day	E01598		Lief, chat 55 (PTO-227)	National Bean Day is also called Dry Bean Day
+1559	merge	E00805	Chips and Dip Day	E01791		Lief, chat 55 (PTO-227)	same Chip and Dip Day, same date
+1560	merge	E01792	National Chocolate Brownie Day	E01665		Lief, chat 55 (PTO-227)	same brownie day, Dec 8
+1561	merge	E03173	National Wing Day	E01782		Lief, chat 55 (PTO-227)	same wing day, Jul 29
+1562	merge	E00688	Backwards Day	E01561		Lief, chat 55 (PTO-227)	Same day, January 31, wording variant
+1563	merge	E03605	Uncle and Aunt Day	E01547		Lief, chat 55 (PTO-227)	Same day, July 26, word order variant
+1564	merge	E02277	National Homemaker Day	E02297		Lief, chat 55 (PTO-227)	Same November 3 observance under two names
+1565	merge	E00881	Dentist Day	E01970		Lief, chat 55 (PTO-227)	Same day 03-06, National Dentists Day better known
+1566	merge	E01367	Legal Assistance Day	E01368		Lief, chat 55 (PTO-227)	Garbled duplicate of Legal Assistant Day, same date
+1567	merge	E02419	National Leave Work Early Day	E01364		Lief, chat 55 (PTO-227)	Same observance 06-02, different wording
+1568	merge	E02576	National Newspaper Columnists Day	E01859		Lief, chat 55 (PTO-227)	Same observance 04-18, Newspaper Columnists Day
+1569	merge	E02730	National Plumbers Day	E02306		Lief, chat 55 (PTO-227)	Same day 04-25, Hug a Plumber Day
+1570	merge	E03136	National Waitstaff Day	E03134		Lief, chat 55 (PTO-227)	Same observance 05-21, waitstaff wording
+1571	merge	E03558	Thank Your Mailman Day	E03054		Lief, chat 55 (PTO-227)	Same day 02-04, mail carrier appreciation
+1572	merge	E03654	Women Entrepreneurship Day	E03658		Lief, chat 55 (PTO-227)	Same observance 11-19, spelling variant
+1573	merge	E03827	World Urbanism Day	E03823		Lief, chat 55 (PTO-227)	World Urbanism Day is World Town Planning Day
+1574	merge	E00641	Americas Day	E03259		Lief, chat 55 (PTO-227)	Same observance: Pan American Day, Day of the Americas
+1575	merge	E01191	International Day for Monuments and Sites	E03725		Lief, chat 55 (PTO-227)	Same ICOMOS day, April 18
+1576	merge	E03235	Oglethorpe Day	E01023		Lief, chat 55 (PTO-227)	Georgia Day commemorates Oglethorpe's landing; same day
+1577	merge	E03750	World Mini Golf Day	E01444		Lief, chat 55 (PTO-227)	Same mini golf day, same date
+1578	merge	E00777	Carousel Day	E02526		Lief, chat 55 (PTO-227)	Same July 25 carousel day
+1579	merge	E04126	Feast of Saint Joseph	E04228		Lief, chat 55 (PTO-227)	Same feast; March 19 is the correct date
+1580	merge	E04131	Feast of the Assumption	E04104		Lief, chat 55 (PTO-227)	Same feast, same date
+1581	merge	E04224	St Mary's Day	E04104		Lief, chat 55 (PTO-227)	St Mary's Day Aug 15 is the Assumption feast
+1582	merge	E04227	St. Francis of Assisi Feast Day	E04127		Lief, chat 55 (PTO-227)	Same feast, same date, different wording
+1583	merge	E04233	The Feast of Our Lady of Mount Carmel	E04194		Lief, chat 55 (PTO-227)	Same feast, same date, different wording
+1584	merge	E04225	St Peter's Day	E04123		Lief, chat 55 (PTO-227)	St Peter's Day is the Peter and Paul feast
+1585	merge	E04146	Holy Thursday	E04173		Lief, chat 55 (PTO-227)	Holy Thursday and Maundy Thursday are the same day
+1586	merge	E04235	Three Kings Day	E04120		Lief, chat 55 (PTO-227)	Three Kings Day is Epiphany
+1587	merge	E04460	World Ozone Day (International Day for the Preservation of the Ozone Layer)	E04321		Lief, chat 55 (PTO-227)	Same UN ozone day, same date
+1588	merge	E04509	Citizenship Day	E03858		Lief, chat 55 (PTO-227)	Constitution Day and Citizenship Day are one observance
+1589	merge	E05189	American Creed Day	E05201		Lief, chat 55 (PTO-227)	Same Wisconsin day, April 13; statute name is American's Creed Day
+1590	merge	E05224	Arbor Day and Arbor Week	E05225		Lief, chat 55 (PTO-227)	Same Iowa Arbor Week observance, same date
+1591	merge	E05233	Armistice Day (Veterans Day) school exercises	E05234		Lief, chat 55 (PTO-227)	Same Mississippi November 11 observance entered twice
+1592	merge	E05231	Armenian Martyrs' Day	E05230		Lief, chat 55 (PTO-227)	Same April 24 Armenian Genocide remembrance, different wording
+1593	merge	E05322	California Day of Remembrance of the Armenian Genocide	E05230		Lief, chat 55 (PTO-227)	Same April 24 Armenian Genocide remembrance, different wording
+1594	merge	E05136	A Day of Remembrance: Japanese American Evacuation	E05485		Lief, chat 55 (PTO-227)	Same Feb 19 Japanese American incarceration remembrance
+1595	merge	E05392	Civil liberties day of remembrance	E05485		Lief, chat 55 (PTO-227)	Same Feb 19 Japanese American incarceration remembrance
+1596	merge	E05436	Congenital Heart Disease Awareness Week	E05435		Lief, chat 55 (PTO-227)	Same Feb 7-14 congenital heart awareness week
+1597	merge	E05253	Autistic Awareness Month	E05252		Lief, chat 55 (PTO-227)	Same April autism awareness month, different wording
+1598	merge	E05198	American Indian Month	E05196		Lief, chat 55 (PTO-227)	Same November American Indian heritage month
+1599	merge	E05494	Death of Crispus Attucks	E05463		Lief, chat 55 (PTO-227)	Same March 5 Crispus Attucks commemoration
+1600	merge	E05423	Commonwealth Day of Prayer	E05481		Lief, chat 55 (PTO-227)	Same first-Thursday-of-May Day of Prayer
+1601	merge	E05614	Family Day and Family Preservation Month	E05616		Lief, chat 55 (PTO-227)	Same Alaska statute; Family Day part already in E04070
+1602	merge	E05678	Fred Korematsu Day of Civil Liberties	E05679		Lief, chat 55 (PTO-227)	Same California day; E05679 carries the full statutory name
+1603	merge	E06237	PANDAS Awareness Day	E06239		Lief, chat 55 (PTO-227)	Same PANS/PANDAS Awareness Day, Oct 9; union state tags
+1604	merge	E06238	PANDAS/PANS Awareness Day	E06239		Lief, chat 55 (PTO-227)	Same PANS/PANDAS Awareness Day, Oct 9; union state tags
+1605	merge	E06296	Post-Traumatic Stress Injury Awareness Day	E06295		Lief, chat 55 (PTO-227)	Same June 27 PTSD awareness day; union state tags
+1606	merge	E06301	Posttraumatic Stress Awareness Day	E06295		Lief, chat 55 (PTO-227)	Same June 27 PTSD awareness day; union state tags
+1607	merge	E06142	New Jersey P.O.W.-M.I.A. Recognition Day	E06303		Lief, chat 55 (PTO-227)	Same POW/MIA Recognition Day, third Friday of September
+1608	merge	E06304	POW/MIA Day	E06303		Lief, chat 55 (PTO-227)	Same POW/MIA Recognition Day, third Friday of September
+1609	merge	E06773	Prisoner of War - Missing in Action Recognition Day	E06303		Lief, chat 55 (PTO-227)	Same POW/MIA Recognition Day, third Friday of September
+1610	merge	E06315	Prisoner of War and Missing in Action Day	E06303		Lief, chat 55 (PTO-227)	Same POW/MIA Recognition Day, third Friday of September
+1611	merge	E06302	POW Recognition Day	E06317		Lief, chat 55 (PTO-227)	Same April 9 former-POW day (Bataan anniversary)
+1612	merge	E06316	Prisoners of War and Missing in Action Recognition Day	E06317		Lief, chat 55 (PTO-227)	Same April 9 former-POW day (Bataan anniversary)
+1613	merge	E06062	Motorcycle Awareness Month	E06063		Lief, chat 55 (PTO-227)	Same May motorcycle awareness month, different statute wording
+1614	merge	E06061	Motorcycle and Motor Scooter Awareness Month	E06063		Lief, chat 55 (PTO-227)	Same May motorcycle awareness month, different statute wording
+1615	merge	E05995	Melanoma and Skin Cancer Detection and Prevention Month	E05994		Lief, chat 55 (PTO-227)	Same May melanoma and skin cancer month
+1616	merge	E06070	Multiple Sclerosis Education and Awareness Month	E06068		Lief, chat 55 (PTO-227)	Same March MS awareness month
+1617	merge	E06234	Ovarian and Prostate Cancer Prevention and Awareness Month	E06233		Lief, chat 55 (PTO-227)	Same September ovarian and prostate cancer month
+1618	merge	E06282	Police Officers' Week	E06283		Lief, chat 55 (PTO-227)	Same Police Week around May 15
+1619	merge	E06560	The Great Hunger (Ireland, 1845-1850)	E06561		Lief, chat 55 (PTO-227)	Same Wisconsin observance, same date, two wordings
+1620	merge	E06778	Washington's Birthday observed	E04094		Lief, chat 55 (PTO-227)	Same Georgia Washington's Birthday observance; keep 2027 date 12-24
+1621	merge	E04030	Armistice Day	E04049		Lief, chat 55 (PTO-227)	Newfoundland's name for Remembrance Day, same date
+1622	merge	E00158	International Day of Clean Air	E04334		Lief, chat 55 (PTO-227)	same observance already in the target category (main session)
+1623	merge	E00151	International Day for Natural Disaster Reduction	E04304		Lief, chat 55 (PTO-227)	same observance already in the target category (main session)
+1624	merge	E00399	Occupational Safety & Health Day	E04428		Lief, chat 55 (PTO-227)	same observance already in the target category (main session)
+1625	merge	E00466	United Nations Day for Women's Rights and International Peace	E04407		Lief, chat 55 (PTO-227)	same observance already in the target category (main session)
+1626	merge	E03716	World Forestry Day	E04345		Lief, chat 55 (PTO-227)	same observance already in the target category (main session)
+1627	merge	E03681	World Book Day	E04417		Lief, chat 55 (PTO-227)	same observance already in the target category (main session)
+1628	merge	E01355	Language Day	E04401		Lief, chat 55 (PTO-227)	same observance already in the target category (main session)
+1629	merge	E03794	World Science Day	E04472		Lief, chat 55 (PTO-227)	same observance already in the target category (main session)
+1630	merge	E01213	International Family Day	E04343		Lief, chat 55 (PTO-227)	same observance already in the target category (main session)
+1631	merge	E01354	Labor Appreciation Day	E04761		Lief, chat 55 (PTO-227)	same observance already in the target category (main session)
+1632	merge	E00698	Bastille Day	E04696		Lief, chat 55 (PTO-227)	same observance already in the target category (main session)
+1633	merge	E00768	Canada Day	E04627		Lief, chat 55 (PTO-227)	same observance already in the target category (main session)
+1634	merge	E00981	Finland Independence Day	E04687		Lief, chat 55 (PTO-227)	same observance already in the target category (main session)
+1635	merge	E00473	Victory Day	E04093		Lief, chat 55 (PTO-227)	same observance already in the target category (main session)
+1636	merge	E00714	Bennington Battle Day	E04058		Lief, chat 55 (PTO-227)	same observance already in the target category (main session)
+1637	merge	E03592	Truman Day	E04092		Lief, chat 55 (PTO-227)	same observance already in the target category (main session)
+1638	merge	E03640	West Virginia Day	E04095		Lief, chat 55 (PTO-227)	same observance already in the target category (main session)
+1639	merge	E00021	Battle of San Jacinto	E03404		Lief, chat 55 (PTO-227)	same observance already in the target category (main session)
