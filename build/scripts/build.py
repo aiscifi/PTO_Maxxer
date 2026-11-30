@@ -21,7 +21,9 @@ def same_name(s):  # matching calendarr names across years: case, spacing and a 
 
 def iso(y, md):
     try: return datetime.date(y, int(md[:2]), int(md[3:5])).isoformat()
-    except ValueError: return None                 # Feb 29 in a common year
+    except ValueError:
+        if md[:5] == '02-29': return None          # Feb 29 in a common year
+        raise SystemExit(f'build: {md!r} is not a date (year {y})')   # PTO-246: any other bad month-day stops the build
 
 UN = {}
 for line in items('un_days.txt'):

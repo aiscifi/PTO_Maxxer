@@ -62,7 +62,7 @@ for e in E.values(): e.srcid = SRC[e.src]; e.key_cat = e.cat
 B = events.assign_ids(E)
 iso = lambda d: (base + datetime.timedelta(days=d)).isoformat()
 year_doy = lambda y: (doy(f'{y}-01-01'), doy(f'{y + 1}-01-01')) if isinstance(y, int) else doy(y)
-for n, act, k in events.curate(B, year_doy): print(f'curation {n}: {act} x{k}')
+for n, act, k in events.curate(B, year_doy, years=YEARS): print(f'curation {n}: {act} x{k}')
 place_name = lambda p: SUBDIV[tuple(p.split('-'))]['name'] if '-' in p else SET['home_country_name'] if p == SET['home_country'] else COUNTRY[p]['name']
 paths, places, evt, dt, live = events.page_data(B, place_name, SRC.index, lambda d: (base + datetime.timedelta(days=d)).year)
 events.write_tables(live, iso)
