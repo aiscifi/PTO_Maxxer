@@ -1,134 +1,204 @@
 # Rolling the planner to a new year
 
-Written in chat 17 (11/12/2026) for PTO-044. This is the procedure that keeps the project alive
-after a gap: the page shows a fixed window of years, and when that window ages the page is dead
-unless someone can move it. Everything needed is in this repository.
+Written in chat 17 (11/12/2026) for PTO-044 from a reading of the scripts. Rewritten after the dry run of 11/30/2026, which
+moved a scratch copy from 2027+2028 to 2028+2029 and built, loaded and checked it. This is the procedure that keeps the
+project alive after a gap: the page shows a fixed window of years, and when that window ages the page is dead unless someone
+can move it. Everything needed is in this repository, except the data named in "What needs the web".
 
-**Status of this document.** The steps were derived by reading `build/scripts/` and
-`build/source/`. Adding 2028 to a 2027 page was done once (chat 6, 11/07/2026). Dropping the first
-year (section B) has **never been performed**; its steps are marked UNTESTED where the scripts do
-not make the outcome certain. Correct this file the first time a rollover is actually run.
+**Status of this document.** Every step was run in the dry run unless it is marked **not run**. Examples use the dry run's
+years: old base 2027, new base 2028, new last year 2029. The record of the run is `docs/reviews/rollover-dry-run.md`.
+
+**Scripts.** The dry run wrote six one-off scripts: `bank_rows.py`, `rebase_cal.py`, `on_rows.py`, `cal_moves.py`,
+`dated_rows.py`, `infer.py`. They are not in the repository yet; commit them as `tools/rollover/` with this file. Each step
+below also says what its script does, so the step can be done without it.
 
 ## How the window works
 
-- `build/source/settings.tsv`, key `years`, lists the years the page shows (today `2027,2028`).
-  Every build script and the page code read that list; no year is written into `build/page/script.js`.
-- The first year in the list is the **base year**. Day numbers in the data block count from Jan 1
-  of the base year, and the big observance list (`cal_q1` to `cal_q4`) is the base year's list.
-- `./build.sh` (run from `build/`, Python 3 only, about a second) rebuilds `work/data2.js` and
-  `pto-planner.html` from the tables. It deletes and recreates `build/work/`.
+- `build/source/settings.tsv`, key `years`, lists the years the page shows (`2027,2028` when this was written). Every build
+  script and the page code read that list. No year is written into the logic of `build/page/script.js`: a two-year and a
+  three-year window both rendered with no page error.
+- The first year is the **base year**. Day numbers in the data block count from Jan 1 of the base year, and the big
+  observance list (`cal_q1` to `cal_q4`) is the base year's list, by month-day.
+- A dated row outside the window is harmless on the page: the page drops any day it has no cell for (measured: 621 such
+  rows, no error, none listed or found by search). It is the **build** that stops on some of them (step 9).
+- `bash build.sh`, run from `build/`, about 1.2 seconds, Python 3 only, rebuilds `work/data2.js` and `pto-planner.html`. It
+  deletes and recreates `build/work/`, and it rewrites `source/events.tsv` (the id registry). `./build.sh` does not run:
+  the file is not executable in git.
+- **A failed build does not always look failed.** `build.sh` pipes the main step through `tail`, so the error is cut to its
+  last line, and `events.tsv` is copied back to `source/` even then. After any failure run the step bare to read it:
+  `cd build/work && python3 ../scripts/taxonomy.py > /dev/null`.
+
+## Before the first rollover (one time)
+
+Three faults stop a rollover as the repository stood on 11/30/2026. Fix them under their own rows first.
+
+1. **The build stops on curation rows for the dropped year.** An `undate` row dated in a dropped year raises `KeyError`
+   (`events.py`, `undate`); a row that names an event only the dropped year carried stops with `curation row N: no event`.
+   The dry run deleted the first kind and made the build skip the second (two lines in `events.py`, in `rollover.patch`).
+   Wanted: the build skips both kinds and prints them.
+2. **The page test reads the live tables and is written on the 2027 calendar.** On rolled data it cannot run, and the
+   pre-commit hook then refuses every commit that touches `build/source/`. With `PTO_DATA` pointed at a 2027-2028
+   `data2.js` the 23 named cases pass against the rolled page code. Wanted: that data block kept beside the tests and read
+   by default. Until then: `PTO_DATA=<a saved 2027-2028 data2.js> node tools/tests/page.js --named` by hand, and the commit
+   cannot be made. **Not run:** the commit itself.
+3. **A holiday's Day details link is keyed on its full id** (`links.tsv`, `linkOf`). Step 12 adds a row per id per year
+   until the page looks it up without the year.
 
 ## What is tied to a year
 
-| file in `build/source/` | what a new year needs | where the facts come from |
+| file in `build/source/` | what a rollover does | step |
 |---|---|---|
-| `settings.tsv` | `years`; `lead_in_date` and `lead_in_name` (the one view-only day before the first year); `lead_out_days` (fills the last week) | - |
-| `bank_holidays.tsv` | eleven Federal Reserve holidays for the year, their observed rows, and the following Jan 1 as a view-only lead-out row. ids end in the two-digit year (`vet28`, `vet28-o`, `ny29`) | Federal Reserve K.8 holiday schedule |
-| `cal_moves_<year>.tsv` | observances whose month-day differs from the base year. Columns: `name`, `dates_<base year>`, `dates_<year>` | calendarr.com observances page for that year, compared with the base year's page |
-| `months_years.tsv` | month-long observances whose dates move (today only Advent) | the observance's own rule |
-| `added.tsv` | hand-added days for the year (religious and cultural dates the sources lack) | file header names the sources used |
-| `sports.tsv` | major sporting events; mark `projected` where no official date exists | each league or event's site |
-| `sky.tsv` | meteor showers and US-visible eclipses | file header names the sources used |
-| `world.json`, `regional.json`, `astro.json` | generated, not typed: see "Generated files" | scripts |
-| `mandated.tsv` | the breaks the Teacher and Manufacturer pills fill in, one row per break per year (PTO-012). Teacher breaks run Monday to Friday | Lief, chat 26; no outside source |
+| `settings.tsv` | `years`, `lead_in_date`, `lead_in_name`, `lead_out_days` | 1, 8 |
+| `bank_holidays.tsv` | rows for the new year, a lead-out row, the dropped year's rows out | 2, 9 |
+| `cal_q1..4.tsv`, `cal_moves_<year>.tsv` | the list re-based to the new base year; the moves file renamed and re-based | 3, 7 |
+| `months_years.tsv` | Advent's dates for the new year | 4 |
+| `added.tsv`, `sports.tsv`, `sky.tsv` | rows for the new year; `sports` and `sky` rows of the dropped year out | 4, 9 |
+| `mandated.tsv` | five rows for the new year; the dropped year's out | 4, 9 |
+| `state_days_added.tsv`, `state_closings.tsv` | the new year's date on each `on` row | 5 |
+| `world.json`, `regional.json`, `astro.json` | regenerated | 6 |
+| `curation.tsv` | dated rows of the dropped year out; dated rows and year-named events of the new year in | 9, 10 |
+| `icons.tsv` | the `exact` row that carries `lead_in_name` | 11 |
+| `sources.tsv` | the calendarr label names the base year | 11 |
+| `links.tsv` | a row per holiday id | 12 |
+| `events.tsv` | nothing by hand: the build rewrites it, and marks the events that left `live no` (146 in the dry run) | - |
 
-Alike every year, no edit: `months.tsv`, `un_days.txt`, and all classification tables
-(`names.tsv`, `rules.tsv`, `patterns.tsv`, `first_names.txt`, `categories.tsv`, `icons.tsv`,
-`links.tsv`, `dedup.tsv`, `drop.txt`, `countries.tsv`, `subdivisions.tsv`, `sources.tsv`,
-`astro_names.tsv`).
+Alike every year, no edit: `un_days.txt`, `employer_days.tsv` and `packages.tsv` (the employer days and schedules, by rule),
+`state_days.tsv`, `state_generic.tsv`, and the classification tables (`names.tsv`, `rules.tsv`, `patterns.tsv`,
+`first_names.txt`, `categories.tsv`, `dedup.tsv`, `drop.txt`, `countries.tsv`, `subdivisions.tsv`, `regions.tsv`,
+`short_names.tsv`, `important.tsv`, `astro_names.tsv`). `months.tsv` also, with one catch: its Advent row is named for
+2027's dates, and each year's own name comes from `months_years.tsv`.
 
-Also year-tied, outside the tables:
-- `build/page/template.html` carries two links to calendarr's observances pages, one per year
-  (search for `observances-20`). Edit them by hand.
-- `build/page/script.js` computes three employer holidays (`EXTRA_DEF`) and the package day-sets
-  (`PKGS`) from rules, for every year in the window. No edit, but check them on the built page.
+Outside the tables: `build/page/template.html` carries one calendarr link per year (search `observances-20`).
+`tools/state_merge.py` has `YEARS = (2027, 2028)` written in; it is not part of the build and is not rerun at a rollover
+(it would also undo three hand edits in `state_days.tsv`).
 
-## Generated files
+## What needs the web
 
-Run these inside a **copy** of `build/source/` and copy the three results back. They need the
-network for the two packages; the versions are pinned because the output changes between versions.
+Collect these before starting. Where the dry run used a computed stand-in, the stand-in is named; none of them is a source.
 
-```
-npm i date-holidays@3.38.0
-NODE_PATH=<npm dir>/node_modules node ../scripts/gen.js        # -> world.json
-NODE_PATH=<npm dir>/node_modules node ../scripts/regional.js   # -> regional.json
-pip install ephem                                              # 4.2.1 was used
-python3 ../scripts/astro.py                                    # -> astro.json
-```
+| for | what | source |
+|---|---|---|
+| `cal_moves_<new>.tsv` | every entry whose month-day in the new year differs from the base year; any entry listed on Feb 29 of a leap base year | calendarr.com observances pages of the two years, compared |
+| `bank_holidays.tsv` | the new year's eleven holidays | Federal Reserve K.8 schedule (the rule in step 2 reproduced 2027 and 2028 exactly) |
+| `added.tsv` | the lunar and other non-rule days (56 of 84 in the dry run) | the file's header |
+| `sports.tsv` | each event's date; `projected` where there is none | each league or event's site |
+| `sky.tsv` | meteor shower peaks, oppositions, US-visible eclipses | the file's header |
+| `curation.tsv` | the new year's date for each event corrected by hand in earlier years (24 events in the dry run: the Jewish, Islamic, Baha'i and Hindu days, Preakness, Belmont, State Holiday) | each row's `decisions/` entry |
+| `state_closings.tsv` `on` rows | North Carolina's and South Carolina's Christmas days | the page named in the file's header |
+| `mandated.tsv` Teacher rows | three breaks | Lief |
 
-All three read `years` from `settings.tsv`, so set `years` first.
+## The procedure
 
-## A. Add a year to the end (2027,2028 -> 2027,2028,2029)
+Work in a scratch copy first. Build after each numbered group; the expected result is given.
 
-The lower-risk move: the base year does not change.
+**Add the new last year (the window is three years for steps 1 to 6).**
 
-1. `settings.tsv`: `years` becomes `2027,2028,2029`. Check `lead_out_days` still fills the last
-   week of the final December.
-2. `bank_holidays.tsv`: add the 2029 rows and `ny30`. The existing `ny29` row stops being a
-   lead-out row and becomes a real holiday; check its `default` column matches the other Jan 1 rows.
-3. Create `cal_moves_2029.tsv` with columns `name`, `dates_2027`, `dates_2029`.
-4. `months_years.tsv`, `added.tsv`, `sports.tsv`, `sky.tsv`: add 2029 rows. The 2029 inauguration
-   rows are already in `added.tsv`.
-5. Regenerate `world.json`, `regional.json`, `astro.json`.
-6. `template.html`: add the 2029 calendarr link.
-7. Build and verify (below).
-8. UNTESTED: the page has only ever shown two years. The page code builds its month grid from the
-   year list, so three should render, but the layout, the per-year tallies and saved scenarios
-   have not been seen with three. Look before publishing.
+1. `settings.tsv`: `years` gains the new year (`2027,2028,2029`). `lead_out_days` = 6 minus the weekday of Dec 31 of the
+   last year, Sunday 0 (2029: Monday, so 5; 2028: Sunday, so 6).
+2. `bank_holidays.tsv`: the new year's rows, ids ending in the two-digit year (`mlk29`); the existing lead-out row (`ny29`)
+   becomes that year's New Year's Day as it stands; add the next Jan 1 as the new lead-out row (`ny30`). A Sunday holiday
+   gets an observed Monday row, `default` on (`vet29-o`); a Saturday holiday gets a Friday row, `default` off, and that row
+   for a Saturday Jan 1 is dated Dec 31 of the year before. `bank_rows.py <year>` prints the rows. The base year's ids may
+   be bare (`mlk`) or suffixed (`mlk28`): the page strips the digits.
+3. `cal_moves_<new>.tsv`: columns `name`, `dates_<base>`, `dates_<new>` (`dates_2027`, `dates_2029`), from the calendarr
+   comparison. The build stops with `FileNotFoundError` if the file is missing. A header-only file builds and leaves every
+   movable day on its base-year month-day, silently: about 250 wrong days. `cal_moves.py` writes a stand-in from inferred
+   rules and lists what it could not infer (30 lunar days of 281).
+4. `months_years.tsv`: an Advent row for the new year (Advent Sunday is the fourth Sunday before Christmas; 2029: 12-02).
+   `added.tsv`, `sports.tsv`, `sky.tsv`: the new year's rows. `mandated.tsv`: three Teacher rows and two Manufacturer rows
+   (the Manufacturer rule is in the file's header).
+5. Each `on` row of `state_days_added.tsv` and `state_closings.tsv`: add the new year's date. The `wording` column of the
+   first gives the rule; `on_rows.py` computes it and checks the rule against the dates already there. Even-year rows
+   (Return Day, Susan B. Anthony Day) get none in an odd year. Lithuanian Day (CT) has no rule on file.
+6. **Not run** (the packages could not be installed in the dry run). Regenerate the three JSON files in a copy of
+   `build/source/` and copy them back; `years` must be set first:
+   ```
+   npm i date-holidays@3.38.0
+   NODE_PATH=<npm dir>/node_modules node ../scripts/gen.js        # -> world.json
+   NODE_PATH=<npm dir>/node_modules node ../scripts/regional.js   # -> regional.json
+   pip install ephem==4.2.1
+   python3 ../scripts/astro.py                                    # -> astro.json
+   ```
+   Without this the new year has no abroad holidays, no moon phases and no seasons.
 
-## B. Drop the first year (2027,2028 -> 2028,2029)   UNTESTED
+   Build. Expected: it passes, and the new year has about as many dated rows as the year before
+   (`cut -f3 build/work/final_dates.tsv | sort | uniq -c`). Keep `final_dates.tsv` for step 13.
 
-The base year changes, so the base observance list has to change with it.
+**Drop the first year.**
 
-1. Do everything in A for the new last year first, and get a clean build.
-2. Re-base the observance list: `cal_q1` to `cal_q4` must become the 2028 list. That is the 2027
-   list with `cal_moves_2028.tsv` applied (the k-th 2027 date of a named entry becomes the k-th
-   2028 date). Write a one-off script for this; do not edit 4,489 entries by hand. 2028 is a leap
-   year and the 2027 list has no Feb 29, so add any Feb 29 entries from calendarr's 2028 page.
-3. Re-base the moves: `cal_moves_2029.tsv` needs columns `name`, `dates_2028`, `dates_2029`,
-   listing entries whose 2029 date differs from 2028. Delete `cal_moves_2028.tsv`; the build would
-   otherwise never read it, and it describes a year that is now the base.
-4. `settings.tsv`: `years` becomes `2028,2029`; `lead_in_date` `2027-12-31`; `lead_in_name`
-   `New Year's Eve 2027`.
-5. Remove the 2027 rows from `bank_holidays.tsv`. A row before the base year gets a negative day
-   number and the page's handling of that is not known. Rows for dropped years in `added.tsv` are
-   inert; `sports.tsv`, `sky.tsv` and `months_years.tsv` rows for the dropped year should be removed
-   for the same reason as the bank rows.
-6. Regenerate the three JSON files, remove the 2027 calendarr link in `template.html`, build, verify.
-7. Saved scenarios in a user's browser carry the year list they were saved under. The page code is
-   written so that "a later year window starts clean instead of misreading" the old data; confirm
-   that on a browser holding a scenario saved under the old window.
+7. Re-base the calendarr list: `rebase_cal.py source <old base> <new base> <new last>`. It rewrites `cal_q1..4.tsv` with
+   every entry on its new-base month-day (the old list with `cal_moves_<new base>.tsv` applied; federal rows, marked `!`,
+   are not moved) and rewrites `cal_moves_<new last>.tsv` with columns `dates_<new base>`, `dates_<new last>`. Then delete
+   `cal_moves_<new base>.tsv`. A leap base year puts entries on Feb 29; each needs a row in the moves file or it has no
+   date in a common year.
+8. `settings.tsv`: `years` loses the first year (`2028,2029`); `lead_in_date` is Dec 31 before the new base year
+   (`2027-12-31`); `lead_in_name` (`New Year's Eve 2027`).
+9. Remove the dropped year's rows: `bank_holidays.tsv` (keep a row dated Dec 31 of the dropped year that is the observed
+   row of the new base year's New Year's Day, `ny28-o`), `sports.tsv`, `sky.tsv`, `months_years.tsv`; `mandated.tsv` rows
+   that lie wholly in the dropped year (keep a break that runs into the new base year); the `date` and `undate` rows of
+   `curation.tsv` dated in the dropped year (25 in the dry run), with the reason in `decisions/`; and, until step 6 can be
+   run, the dropped year's rows of the three JSON files. `added.tsv` rows of the dropped year may stay: they are not shown.
+10. `curation.tsv`, for the new year: a `date` or `undate` row for each event corrected by hand in earlier years, and the
+    tier and list rows of each event whose name carries a year or an edition (the new Super Bowl). Rows that name an event
+    of the dropped year stay in the file; with the fix of "Before the first rollover" the build skips them (23 in the dry
+    run). **Not run:** the new rows were not written in the dry run.
+11. `icons.tsv`: the `exact` row for the old `lead_in_name` takes the new name. `sources.tsv`: the calendarr label names
+    the new base year.
+12. `links.tsv`: a row for every holiday id of both years and the lead-out row, copied from the bare-id rows.
+    `template.html`: the calendarr links name the two page years.
 
-## Build and verify
+    Build twice. Expected: both pass with the same sha256.
 
-1. Work in a scratch copy of `build/` first. From it: `./build.sh`. The last line printed is the
-   taxonomy summary; an unclassified new name stops the build with the name, and the fix is a row
-   in `names.tsv` or `rules.tsv`.
-2. `python3 tools/tests/run` must pass. It tests the suggestion engine against a fixed hand-built
-   2027 calendar of its own, so it does **not** prove the new year's data; it proves the engine was
-   not disturbed.
-3. Open `pto-planner.html` and check by eye, for the new year: each of the eleven holidays on the
-   right date with the right observed day; Thanksgiving, Easter and one movable observance; the
-   last week of the final December and the lead-in day; PTO Maxxer cards around one Monday holiday
-   and around Veterans Day; a full moon date against any almanac.
-4. Then follow `README.md`: commit under a row (`pto new` first: "Roll the window to <years>"),
-   publish, tag, push.
+## Verify
+
+13. The re-base is exact, or it is wrong: compare `build/work/final_dates.tsv` with the one kept at step 6 and with one
+    built from the commit before the rollover. The rows of each year still on the page must be identical (dry run: 6,631
+    of 6,631 for 2028 against the old page; 6,137 of 6,137 for 2029 against the three-year build).
+14. `sh tools/tests/run` (a shell script, not Python): engine and Auto-plan pass. They run on a hand-built 2027 calendar
+    of their own and prove the engine was not disturbed, nothing about the new year. The page test: see "Before the first
+    rollover", item 2.
+15. On the built page, for the new year. The dry run's `verify.js` does these in headless Chrome:
+    - 24 months; Jan 1 of each year under the right weekday; February's length; the lead-in day; the last week filled.
+    - Employer Holidays: the eleven holidays and their observed rows on the right dates, against a list worked out apart
+      from the tables.
+    - Easter, Good Friday, Mardi Gras, Mother's Day, Thanksgiving, each against its rule worked out apart from the tables.
+      One lunar day (Passover) against an almanac: **not run**, the dry run had no harvested lunar dates.
+    - The year pills, the header boxes, the PTO Inputs ledger and a reminder's Recurring pill name the new years.
+    - Auto-plan places days in both years. A break clicked across the year end is one break, charged to each year.
+    - A holiday of each year has its link in Day details.
+    - No text of the dropped year on screen but the lead-in day. Known: when Jan 1 of the base year is a Saturday the first
+      card is titled with `lead_in_name` ("New Year's + New Year's Eve 2027 Break").
+    - Known: an event that is On Planner, on a day off in one year and a workday in the other, reads "On Planner" with no
+      PTO day (Christmas Eve and New Year's Eve in 2028+2029). A rule for Lief, not a rollover fault.
+    - Which events the last year has lost: every event with a date in the first year and none in the last
+      (`final_dates.tsv`). 449 in the dry run, all of them data not yet harvested or generated.
+16. **Not run.** Then follow `README.md`: a row first (`pto new`: "Roll the window to <years>"), commit, publish
+    (`tools/publish-prep`, skill `pto-publish`), ledger line (`pto tag`), push.
+
+## Saved scenarios
+
+The storage key carries the years (`pto-planner.scenarios.v1.2028-2029`), so the rolled page starts empty: all three plans,
+the reminders, days per year, carryover and the theme are not read, the days of the year still on the page included. No
+error. The old key stays in the browser, unread. The page tells the user nothing. Confirmed by saving on the old page and
+opening the new one in the same profile. Copying the old data under the new key is no fix: every day lands a year late.
+What users are told, and whether plans are carried over, is Lief's to decide before a rollover is published.
 
 ## If the rollover is late
 
-Nothing breaks on Jan 1. Past days are simply past, and the page keeps working inside its window.
-The page becomes useless only when the last year in `years` has gone by. Section A can be done at
-any time during the last year.
+Nothing breaks on Jan 1. Past days are simply past, and the page keeps working inside its window. The page becomes useless
+only when the last year in `years` has gone by. Steps 1 to 6 can be done at any time during the last year: a three-year
+window builds and renders, its header taller by one row of boxes; nobody has reviewed that layout.
 
 ## Things that can go stale without anyone noticing
 
-- **date-holidays** and **ephem** versions are pinned. A newer date-holidays may carry corrected
-  holidays for the new year; changing the pin also changes earlier years, so compare the output.
-- **calendarr.com** is scraped by hand, has no guarantee of staying online, and lists Jewish
-  holidays on eve dates. If it is gone, section A still works for the fixed-date majority: an empty
-  `cal_moves_<year>.tsv` (header only) keeps every entry on its base-year month-day, and only the
-  movable observances (about 281 of 4,489 for 2028) will be wrong.
+- **A missing moves file or a missing year of rows makes no noise.** The page shows fewer days, or shows movable days on
+  last year's date. Step 13 and the last check of step 15 are the only guards.
+- **date-holidays** and **ephem** versions are pinned. A newer date-holidays may carry corrected holidays for the new
+  year; changing the pin also changes earlier years, so compare the output.
+- **calendarr.com** is read by hand, has no guarantee of staying online, and lists Jewish holidays on eve dates, which is
+  why `curation.tsv` carries a corrected date for each of them, each year.
 - **Projected sports dates** in `sports.tsv` should be re-checked against official dates.
-- **Data provenance**: `docs/public-release.md` records that the calendarr layer's terms were to be
-  checked before the repository is made public. That is still open; the repository is private.
-- An `on` row of `build/source/state_days_added.tsv` carries its dates: add the new year's date to each (PTO-219, chat 53).
+- **State days read from one year's proclamation** (`state_days.tsv`, 281 rows cite a 2026 proclamation) are assumed to
+  recur.
+- **Data provenance**: `docs/public-release.md` records that the calendarr layer's terms were to be checked before the
+  repository is made public.
