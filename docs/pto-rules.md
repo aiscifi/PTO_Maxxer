@@ -64,7 +64,7 @@ of its days that is not already a holiday row. The state's schedule is the Feder
 (Day after Thanksgiving in Nevada), plus its other days ticked. A ticked state day is a day off on that date only (`STD`, by day: Family
 Day is 11/26 in Nevada and another date elsewhere); it is in `OFFEV`, so everything above about an Official event's day holds for it, and
 its entry reads Official. Stepping the event in Events or Day details, or None on its row, lets the state's ticks on it go. Choosing
-another schedule unticks the state's days. Clearing or changing the state removes its days and its schedule; where its schedule was the
+another schedule unticks the state's days, and so does a second click on the state's own schedule, which returns to Federal (Lief, chat 54). Clearing or changing the state removes its days and its schedule; where its schedule was the
 one chosen, Employer Holidays returns to Federal. The state and its ticked days are saved with the plan.
 
 How a step to or from On Planner moves PTO days is in section 6 (E1 to E8).

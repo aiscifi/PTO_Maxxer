@@ -493,6 +493,9 @@ function buildPkg() {
   s.addEventListener("change", ev => { const st = ev.target.value === "st", pk = PKGS.find(x => x.k === ev.target.value); if (!pk && !st) return;
     STD.clear(); if (st) for (const d of stFree()) STD.set(d.i, d.e.id);
     Object.assign(S.bank, st ? stMap() : pkgMap(pk)); Object.assign(INBANK, S.bank); cycDrop(null); US_HID.clear(); US_CAL.clear(); offBuild(); prune(); renderSchedule(); baseChanged(); renderTree(); });
+  // Lief, chat 54: a second click on the state's segment clears its ticks, back to the Federal schedule. A click on a chosen
+  // radio fires no change, so the click is read here; any other schedule stays as it is on a second click.
+  s.addEventListener("click", ev => { if (!ev.target.closest("label.st") || !$("pk-st").checked) return; ev.preventDefault(); $("pk-" + PKGS[0].k).click(); });
   si.addEventListener("input", ev => { const f = stFill(si, ev); if (f) stSet(f.code); else if (!si.value.trim()) stSet(""); });
   si.addEventListener("change", () => { const f = stFind(si.value); if (f) stSet(f.code); si.value = S.st ? ST_BY[S.st].name : ""; });
   si.addEventListener("keydown", ev => { if (ev.key === "Enter") si.blur(); });
