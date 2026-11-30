@@ -304,6 +304,29 @@ function runSpec(spec) {
     const b2 = await tw(p1, () => PTO.size); if (b2 !== 3) fails.push(`PTO-240: both tabs on Plan B, tab 1 shows ${b2} PTO days after tab 2 placed a third`);
     for (const p of [p1, p2]) for (const e of p.errors) if (!/Failed to load resource/.test(e)) fails.push("PTO-240 page error: " + e);
     await p1.close(); await p2.close(); await p0.evaluate(() => { T.reset(); scnKeep(); }); }
+  // PTO-241 (Lief, chat 57): today inside the window. A past PTO day stays: a click, the break's x and Reset leave it; the HR
+  // request lists today and later only; a card whose break is wholly past is not listed.
+  if (!only) { ran++; checks++; const ld = async p => { await p.waitForFunction(() => typeof SCN_DEFAULT !== "undefined" && SCN_DEFAULT !== ""); await p.evaluate(`(${require("./page-lib.js").install.toString()})()`); };
+    const ps = await H.newPage(); const raw = await ps.evaluate(() => { T.reset(); T.click(T.day("03/03/2027")); T.click(T.day("09/08/2027")); scnKeep(); return localStorage.getItem(SCN_KEY); }); await ps.close();
+    const at = async now => { const p = await H.newPage(null, now); await p.evaluate(r => localStorage.setItem(SCN_KEY, r), raw); await p.reload(); await ld(p); return p; };
+    const p1 = await at("2027-06-15T12:00:00");
+    for (const f of await p1.evaluate(() => { const F = [], d = T.day, past = d("03/03/2027"), fut = d("09/08/2027");
+      if (PTO.size !== 2 || $("used2027").textContent !== "2") F.push(`T-01: the plan loads ${PTO.size} PTO days, Selected 2027 reads ${$("used2027").textContent}; 2 expected`);
+      T.click(past); if (!PTO.has(past)) F.push("T-01: a click on the past day 03/03/2027 removed it");
+      const req = requestLines().join("|"); if (req.includes("Mar 3, 2027") || !req.includes("Sep 8, 2027") || !req.includes("this request is for 1 PTO day")) F.push(`T-01: the HR request reads ${req}`);
+      const bx = [...document.querySelectorAll("#blocks .brk")].map(c => c.querySelector(".bx").hidden); if (bx.join() !== "true,false") F.push(`T-01: the breaks' x hidden: ${bx}; the past break's x should be hidden`);
+      for (const G of SUGS) if (Math.max(G.b ?? G.to, G.to) < TODAY_I && T.cardEl(G.key)) F.push(`T-01: the card ${G.label}, wholly past, is listed`);
+      if (!SUGS.some(G => G.to >= TODAY_I && T.cardEl(G.key))) F.push("T-01: no card is listed for a break still to come");
+      T.click(fut); if (PTO.has(fut)) F.push("T-01: a click on 09/08/2027 did not release it"); T.click(fut);
+      $("clear").click(); $("clear").click(); if (PTO.size !== 1 || !PTO.has(past)) F.push(`T-01: Reset left ${[...PTO].map(T.md)}; only 03/03/2027 should stay`);
+      return F; })) fails.push(f);
+    const p2 = await at("2029-01-05T12:00:00");
+    for (const f of await p2.evaluate(() => { const F = [];
+      if (document.querySelector("#sugs .sug")) F.push("T-02: a card is listed after the window has passed");
+      T.click(T.day("12/27/2028")); if (PTO.has(T.day("12/27/2028"))) F.push("T-02: a click placed PTO after the window has passed");
+      if (requestLines().length) F.push("T-02: the HR request lists days after the window has passed");
+      return F; })) fails.push(f);
+    for (const p of [p1, p2]) { for (const e of p.errors) if (!/Failed to load resource/.test(e)) fails.push("PTO-241 page error: " + e); await p.close(); } }
   const pinned = ran;
   let list = specs(); if (!FULL) list = list.filter((_, k) => k % QUICK_STEP === 0); if (only) list = list.filter(s => s.name.includes(only)); if (args.includes("--named")) list = [];
   const pages = [p0]; while (pages.length < PAGES) pages.push(await H.newPage());

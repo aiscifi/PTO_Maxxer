@@ -89,7 +89,9 @@ Every day in the window is exactly one of these. Kinds 1 to 6 are "days off".
 | 6 | PTO day | A Maxxer Day or a chevron day (section 2) | Yes |
 | 7 | Workday | None of the above | - |
 
-Past days and days before the Starting Date are outside every rule: nothing is placed on them.
+Past days and days before the Starting Date are outside every rule: nothing is placed on them. A PTO day that has passed stays in the plan
+and in Selected: a click, a break's x and Reset leave it; the HR request lists today and later only; a PTO Maxxer card whose
+break is wholly past is not listed (PTO-241, Lief, chat 57).
 
 ## 2. Maxxer Days, breaks, cards and the box
 
