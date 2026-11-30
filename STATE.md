@@ -8,7 +8,7 @@ it at 60 lines. Last updated: 11/30/2026, chat 55.
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.7.72**, version id `1796000992-bf0b`. The next publish label is **v0.7.73**.
+- Live version: **v0.7.73**, version id `1796058876-6bbf`. The next publish label is **v0.7.74**.
 - Every publish is in `publishes.tsv`. `v0.4.a` is the fallback page.
 
 ## Where the work stands
@@ -17,14 +17,15 @@ it at 60 lines. Last updated: 11/30/2026, chat 55.
    `build/source/state_closings.tsv`, from https://www.incorp.com/state-holidays-closings.
 2. PTO-185 (Done): good on his word, pending a 0.8 review. PTO-155 (Done): closed on his word.
 3. PTO-222 (Done, chat 54): one instruction file. `docs/working-agreement.md` is gone; its rules are in `CLAUDE.md`.
-4. PTO-017 and PTO-122: the chat 54 strategy is approved (chat 55) and not yet run. PTO-224 follows them: evaluate a Fable
-   curation pass. The 20-event origin pilot ran: `docs/data-sources/origin-pilot/`.
+4. PTO-017 (v0.7.73, chat 55): two Haiku passes and a Sonnet check moved 302 calendarr events (curation rows 563 to 864;
+   every agreed move and its verdict in `docs/data-sources/recat-pass/moves.tsv`). Not yet reviewed by Lief; the row is open.
+   PTO-122: origin types are in `build/source/origin.tsv` (not read by the build). The origin search has not run: next.
+   PTO-224 follows both: evaluate a Fable curation pass.
 5. PTO-218 (2.0) is the scheduled pull; a one-time task rechecks West Virginia on 12/06/2026.
 
 ## Waiting on Lief
 
-1. PTO-017, his question of chat 55: whether Sonnet or Opus should check the Haiku passes. Reading taken: a Sonnet check of
-   every agreed move. He may change it before or after the run.
+1. PTO-017: 5 confirmed moves into State & local were not made, for want of a state tag (named in `decisions/PTO-017.md`).
 2. PTO-225 names the hours-based planner, PTO-050, which sits at 3.0 while PTO-225 is at 2.0.
 
 ## Known gaps
