@@ -17,11 +17,14 @@ function findChrome() {
   for (const p of [process.env.PTO_CHROME, "/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"]) if (p && fs.existsSync(p)) return p;
   return null;   // playwright's own browser, if it has one
 }
-// The data block, built from build/source the way build/build.sh builds it, in a temporary folder. The tracked
-// build/work/data2.js is not used: it is restored after every publish and is not kept level with the source tables.
-// PTO_DATA names a data2.js to use instead.
+// The data block. PTO-252: by default the frozen 2027-2028 block beside the tests (data-2027-2028.js), so the named cases,
+// which name days of 2027 and 2028, keep running when the page moves to a new year window. PTO_DATA=source builds the block
+// from build/source the way build/build.sh does, in a temporary folder; PTO_DATA=<file> reads that data2.js. Refresh the
+// frozen block (copy build/work/data2.js after a build) when the page starts to read a field the block does not carry.
 function dataBlock() {
-  if (process.env.PTO_DATA) return fs.readFileSync(process.env.PTO_DATA, "utf8");
+  const env = process.env.PTO_DATA;
+  if (!env) return fs.readFileSync(path.join(__dirname, "data-2027-2028.js"), "utf8");
+  if (env !== "source") return fs.readFileSync(env, "utf8");
   const os = require("os"), cp = require("child_process"), src = path.join(top, "build/source"), tmp = fs.mkdtempSync(path.join(os.tmpdir(), "pto-data-"));
   try { for (const f of fs.readdirSync(src)) fs.copyFileSync(path.join(src, f), path.join(tmp, f));
     for (const py of ["build.py", "taxonomy.py"]) cp.execFileSync("python3", [path.join(top, "build/scripts", py)], { cwd: tmp, stdio: ["ignore", "ignore", "inherit"] });
