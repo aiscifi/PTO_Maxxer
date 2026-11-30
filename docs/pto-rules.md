@@ -58,14 +58,18 @@ with the holidays, and it is listed in Employer Holidays on the Inputs tab in da
 is the day off (`OFFEV`); Special PTO covers more. Unticking its row in Employer Holidays steps it down to On Planner with no PTO and the row goes. No row pill sets Official: All leaves it alone, None takes it off, Default
 returns the event to how it loads. PTO placed by hand on the day comes back when the event leaves Official (`OFFKEPT`, session memory).
 
-**A state's days off (PTO-185; Lief, chats 53 and 54; built v0.7.70).** Employer Holidays takes one state, none by default. Choosing it
+**A state's days off (PTO-185, PTO-221; Lief, chats 53 and 54; v0.7.72).** Employer Holidays takes one state, none by default. Choosing it
 offers that state's days off: one more schedule beside Federal, Bank, Essential and All, named for the state, and an unticked row for each
-of its days that is not already a holiday row. The state's schedule is the Federal one, plus the holiday rows that sit on the state's days
-(Day after Thanksgiving in Nevada), plus its other days ticked. A ticked state day is a day off on that date only (`STD`, by day: Family
-Day is 11/26 in Nevada and another date elsewhere); it is in `OFFEV`, so everything above about an Official event's day holds for it, and
-its entry reads Official. Stepping the event in Events or Day details, or None on its row, lets the state's ticks on it go. Choosing
-another schedule unticks the state's days, and so does a second click on the state's own schedule, which returns to Federal (Lief, chat 54). Clearing or changing the state removes its days and its schedule; where its schedule was the
-one chosen, Employer Holidays returns to Federal. The state and its ticked days are saved with the plan.
+day the state adds that is not already a holiday row. The source is the closings of the state's own offices (`state_closings.tsv`, read from
+InCorp's state closings page): only what the state recognizes statewide as a full day. The state's schedule is the federal holidays, less
+those its offices stay open on, with a Saturday holiday moved to Friday or left on the Saturday as the state does, plus the holiday rows
+that sit on its added days (Day after Thanksgiving in Nevada), plus its other added days ticked. A ticked state day is a day off on that
+date only (`STD`, by day); it is in `OFFEV`, so everything above about an Official event's day holds for it, and the event on it, where
+there is one, reads Official. Stepping that event in Events or Day details, or None on its row, lets the state's ticks on it go. Choosing
+another schedule unticks the state's days. A second click on the state's schedule goes back to what Employer Holidays held before the
+first (Lief, chat 54). Clearing or changing the state removes its days and its schedule; where its schedule was the one chosen, Employer
+Holidays returns to Federal. The state and its ticked days are saved with the plan. The day-off marks of the state harvest (PTO-219) no
+longer reach Employer Holidays; they still write the place labels in Events.
 
 How a step to or from On Planner moves PTO days is in section 6 (E1 to E8).
 

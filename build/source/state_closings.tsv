@@ -1,0 +1,190 @@
+# PTO-221 (Lief, chat 54): the days a state's own offices close, the source for a state's schedule in Employer Holidays. Read from
+# https://www.incorp.com/state-holidays-closings on 11/29/2026 (InCorp, a registered agent: one page, every state, each citing the state's source).
+# kind: add = a statewide full-day closing beyond the federal holidays; open = a federal holiday the state's offices stay open on (rule: the id in
+#   bank_holidays.tsv); sat = the state does not move a Saturday holiday to the Friday before (rule: none); no = on the page and not used, with the reason.
+# rule: as state_days.tsv (date, nth, easter, on). shift, for a date that falls on a weekend: fm = Saturday to Friday and Sunday to Monday,
+#   m = Sunday to Monday only, mm = either to Monday, - = none. years: all, or even (general election years).
+# An `on` row needs its dates added at a rollover. A state with no row keeps the federal holidays as they are.
+state	kind	name	rule	shift	years	note
+AK	add	Seward's Day	nth 3 1 9 0	-	all	
+AK	add	Alaska Day	date 10 18	fm	all	
+AK	open	Columbus Day	ipd			
+AK	no	America 250 State Holiday				one time, 07/06/2026
+AL	add	Confederate Memorial Day	nth 4 1 4 0	-	all	
+AL	add	Jefferson Davis' Birthday	nth 6 1 1 0	-	all	
+AL	no	Mardi Gras				Baldwin and Mobile counties only
+AR	add	Christmas Eve	date 12 24	-	all	
+AR	open	Columbus Day	ipd			
+AR	open	Juneteenth	jun			
+AZ	open	Juneteenth	jun			
+CA	add	Farmworkers Day	date 3 31	m	all	
+CA	add	Day after Thanksgiving	nth 11 4 4 1	-	all	
+CA	add	Veterans Day (observed)	on 2028-11-10	-	all	
+CA	open	Columbus Day	ipd			
+CA	open	Juneteenth	jun			
+CA	sat	Saturday holidays	none			
+CO	add	Frances Xavier Cabrini Day	nth 10 1 1 0	-	all	
+CO	open	Columbus Day	ipd			
+CT	add	Lincoln's Birthday	date 2 12	fm	all	
+CT	add	Good Friday	easter -2	-	all	
+DC	add	D.C. Emancipation Day	date 4 16	fm	all	
+DC	no	Inauguration Day				every fourth year, next in 2029
+DE	add	Good Friday	easter -2	-	all	
+DE	add	General Election Day	nth 11 1 1 1	-	even	
+DE	add	Day after Thanksgiving	nth 11 4 4 1	-	all	
+DE	open	Washington's Birthday	pres			
+DE	open	Columbus Day	ipd			
+DE	no	Return Day				Sussex County only, half day
+FL	add	Day after Thanksgiving	nth 11 4 4 1	-	all	
+FL	open	Washington's Birthday	pres			
+FL	open	Juneteenth	jun			
+FL	open	Columbus Day	ipd			
+FL	no	Added days by proclamation				one time, 2026
+GA	add	State Holiday (Good Friday)	easter -2	-	all	
+GA	add	State Holiday (day after Thanksgiving)	nth 11 4 4 1	-	all	
+GA	add	Washington's Birthday (observed December 24)	date 12 24	-	all	
+GA	open	Washington's Birthday	pres			
+HI	add	Prince Jonah Kuhio Kalanianaole Day	date 3 26	fm	all	
+HI	add	Good Friday	easter -2	-	all	
+HI	add	King Kamehameha I Day	date 6 11	fm	all	
+HI	add	Statehood Day	nth 8 5 3 0	-	all	
+HI	add	General Election Day	nth 11 1 1 1	-	even	
+HI	open	Juneteenth	jun			
+HI	open	Columbus Day	ipd			
+IA	add	Day after Thanksgiving	nth 11 4 4 1	-	all	
+IA	open	Washington's Birthday	pres			
+IA	open	Juneteenth	jun			
+IA	open	Columbus Day	ipd			
+ID	no					the federal holidays, nothing added
+IL	add	Lincoln's Birthday	date 2 12	fm	all	
+IL	add	General Election Day	nth 11 1 1 1	-	even	
+IL	add	Day after Thanksgiving	nth 11 4 4 1	-	all	
+IN	add	Good Friday	easter -2	-	all	
+IN	add	Primary Election Day	nth 5 1 1 1	-	even	
+IN	add	General Election Day	nth 11 1 1 1	-	even	
+IN	add	Lincoln's Birthday (observed the day after Thanksgiving)	nth 11 4 4 1	-	all	
+IN	add	Washington's Birthday (observed December 24)	date 12 24	-	all	
+IN	open	Juneteenth	jun			
+IN	open	Washington's Birthday	pres			
+KS	add	Day after Thanksgiving	nth 11 4 4 1	-	all	
+KS	add	Christmas Eve	date 12 24	-	all	
+KS	open	Washington's Birthday	pres			
+KS	open	Columbus Day	ipd			
+KY	add	Day after Thanksgiving	nth 11 4 4 1	-	all	
+KY	add	Christmas Eve	date 12 24	-	all	
+KY	add	New Year's Eve	date 12 31	-	all	
+KY	open	Washington's Birthday	pres			
+KY	open	Columbus Day	ipd			
+KY	no	Good Friday				half day
+LA	add	Mardi Gras Day	easter -47	-	all	
+LA	add	Good Friday	easter -2	-	all	
+LA	add	General Election Day	nth 11 1 1 1	-	even	
+LA	open	Washington's Birthday	pres			
+LA	open	Columbus Day	ipd			
+LA	no	Acadian Day (day after Thanksgiving)				only when proclaimed
+LA	no	Lundi Gras, Day after New Year's				one time, 2026
+MA	add	Patriots' Day	nth 4 1 3 0	-	all	
+MA	sat	Saturday holidays	none			
+MA	no	Evacuation Day, Bunker Hill Day				Suffolk County only
+MD	add	General Election Day	nth 11 1 1 1	-	even	
+MD	add	American Indian Heritage Day	nth 11 4 4 1	-	all	
+ME	add	Patriot's Day	nth 4 1 3 0	-	all	
+ME	add	Thanksgiving Friday	nth 11 4 4 1	-	all	
+MI	add	General Election Day	nth 11 1 1 1	-	even	
+MI	add	Day after Thanksgiving	nth 11 4 4 1	-	all	
+MI	add	Christmas Eve	date 12 24	-	all	
+MI	add	New Year's Eve	date 12 31	-	all	
+MI	open	Columbus Day	ipd			
+MN	add	Friday after Thanksgiving	nth 11 4 4 1	-	all	
+MN	open	Columbus Day	ipd			
+MO	add	Lincoln's Birthday	date 2 12	fm	all	
+MO	add	Truman Day	date 5 8	fm	all	
+MS	add	Confederate Memorial Day	nth 4 1 9 0	-	all	
+MS	open	Juneteenth	jun			
+MS	open	Columbus Day	ipd			
+MS	sat	Saturday holidays	none			
+MT	add	State General Election Day	nth 11 1 1 1	-	even	
+MT	open	Juneteenth	jun			
+NC	add	Good Friday	easter -2	-	all	
+NC	add	Day after Thanksgiving	nth 11 4 4 1	-	all	
+NC	add	Christmas holiday	on 2027-12-23 2028-12-26	-	all	
+NC	add	Christmas holiday	on 2027-12-27 2028-12-27	-	all	
+NC	open	Washington's Birthday	pres			
+NC	open	Juneteenth	jun			
+NC	open	Columbus Day	ipd			
+ND	add	Good Friday	easter -2	-	all	
+ND	open	Juneteenth	jun			
+ND	open	Columbus Day	ipd			
+ND	no	Christmas Eve				closes at noon
+NE	add	Arbor Day	nth 4 5 9 0	-	all	
+NE	add	Day after Thanksgiving	nth 11 4 4 1	-	all	
+NH	add	Day after Thanksgiving	nth 11 4 4 1	-	all	
+NH	open	Juneteenth	jun			
+NH	open	Columbus Day	ipd			
+NJ	add	Good Friday	easter -2	-	all	
+NJ	add	Election Day	nth 11 1 1 1	-	all	
+NM	add	Presidents' Day (observed the day after Thanksgiving)	nth 11 4 4 1	-	all	
+NM	open	Washington's Birthday	pres			
+NV	add	Nevada Day	nth 10 5 9 0	-	all	
+NV	add	Family Day	nth 11 4 4 1	-	all	
+NV	open	Columbus Day	ipd			
+NY	add	Election Day	nth 11 1 1 1	-	all	
+NY	no	Lincoln's Birthday				a floating holiday, offices open
+OH	no					the federal holidays, nothing added
+OK	add	Day after Thanksgiving	nth 11 4 4 1	-	all	
+OK	add	Christmas Eve	date 12 24	-	all	
+OK	open	Juneteenth	jun			
+OK	open	Columbus Day	ipd			
+OR	add	Day after Thanksgiving	nth 11 4 4 1	-	all	
+OR	open	Columbus Day	ipd			
+PA	add	Day after Thanksgiving	nth 11 4 4 1	-	all	
+RI	add	Victory Day	nth 8 1 2 0	-	all	
+RI	add	General Election Day	nth 11 1 1 1	-	even	
+RI	open	Washington's Birthday	pres			
+RI	sat	Saturday holidays	none			
+SC	add	Confederate Memorial Day	date 5 10	mm	all	
+SC	add	Day after Thanksgiving	nth 11 4 4 1	-	all	
+SC	add	Christmas Eve	date 12 24	-	all	
+SC	add	Christmas Day (observed)	on 2027-12-27	-	all	
+SC	add	Day after Christmas	on 2027-12-28 2028-12-26	-	all	
+SC	open	Juneteenth	jun			
+SC	open	Columbus Day	ipd			
+SC	sat	Saturday holidays	none			
+SD	no					the federal holidays, nothing added
+TN	add	Good Friday	easter -2	-	all	
+TN	add	Day after Thanksgiving (in place of Columbus Day)	nth 11 4 4 1	-	all	
+TN	open	Columbus Day	ipd			
+TN	no	Christmas Eve, New Year's Eve, January 2				added by the Governor for 2026 only
+TX	add	Day after Thanksgiving	nth 11 4 4 1	-	all	
+TX	add	Christmas Eve Day	date 12 24	-	all	
+TX	add	Day after Christmas	date 12 26	-	all	
+TX	open	Juneteenth	jun			
+TX	open	Columbus Day	ipd			
+TX	sat	Saturday holidays	none			
+TX	no	Confederate Heroes Day, Texas Independence Day, San Jacinto Day, Emancipation Day, LBJ Day				partial staffing, offices open
+UT	add	Pioneer Day	date 7 24	fm	all	
+UT	no	Good Friday				half day, from 2027
+VA	add	Election Day	nth 11 1 1 1	-	all	
+VA	add	Day after Thanksgiving	nth 11 4 4 1	-	all	
+VA	add	Christmas Eve	date 12 24	-	all	
+VA	no	Thanksgiving Eve				half day
+VT	add	Town Meeting Day	nth 3 2 1 0	-	all	
+VT	add	Day after Thanksgiving	nth 11 4 4 1	-	all	
+VT	no	Bennington Battle Day				in statute, not on the state schedule
+WA	add	Native American Heritage Day	nth 11 4 4 1	-	all	
+WA	open	Columbus Day	ipd			
+WI	add	Christmas Eve Day	date 12 24	-	all	
+WI	add	New Year's Eve Day	date 12 31	-	all	
+WI	open	Washington's Birthday	pres			
+WI	open	Juneteenth	jun			
+WI	open	Columbus Day	ipd			
+WI	open	Veterans Day	vet			
+WI	sat	Saturday holidays	none			
+WV	add	West Virginia Day	date 6 20	fm	all	
+WV	add	Primary Election Day	nth 5 2 2 0	-	even	
+WV	add	General Election Day	nth 11 1 1 1	-	even	
+WV	add	Lincoln's Day (day after Thanksgiving)	nth 11 4 4 1	-	all	
+WV	open	Juneteenth	jun			
+WV	no	Christmas Eve, New Year's Eve				half days
+WY	open	Columbus Day	ipd			
+WY	open	Juneteenth	jun			

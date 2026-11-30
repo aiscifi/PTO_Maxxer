@@ -462,3 +462,13 @@ below the rule; Enter takes a state, a click on a pill lets it go. Page checks (
 after Thanksgiving; untick and retick; Federal unticks them; "mas" changes to Massachusetts with 3 rows a year; the mark and an emptied
 field clear it; junk reverts; a plan restores state, days and segment; filter Oregon 52 rows, with New Hampshire 79, the 14 top rows
 unfiltered; a three-state day reads Multi-state with the names in the tooltip; the 23 named cases pass; no page errors.
+
+**v0.7.72 (chat 54, PTO-221, PTO-185).** `state_closings.tsv` -> `META.closings` (`taxonomy.py`, `closings()`: `{ place: { open, sat, add: [[name, [days]]] } }`,
+weekend shifts applied). `ST_DAYS` is built from it: `{ i, n, e }`, `e` the event on the day (the state's own sharing a word of the name, else one
+of the same name) or a stand-in `{ id: "s" + day, n }` where no event sits there (a shifted date, Alabama's two days). `stMap` is `pkgMap` over the
+federal set less `open`, `opm` from `sat`, plus the `BANK` rows on added days. `Ent.sto` is gone. `STPREV` holds Employer Holidays as it stood when
+the state's schedule was taken; a second click on `label.st` puts it back. A row in `#legal` reads the table's name. Page checks (real clicks, light
+and dark): every state's schedule dumped and read against the page's 2027 dates; Wisconsin unticks Presidents' Day, Juneteenth, Indigenous Peoples'
+Day and Veterans Day and keeps Dec 24 and Dec 31; California ticks Farmworkers Day and the Day after Thanksgiving, no Friday for a Saturday
+holiday; a hand-made set (Bank, Labor Day off) comes back on the second click; Alabama's stand-in days tick, restore with a plan and clear;
+23 named cases pass; no page errors.

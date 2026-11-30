@@ -94,6 +94,26 @@ meta = {
     'buckets': [int(x) for x in SET['count_buckets'].split(',')],
     'noMajorTops': SET['no_major_tops'].split(','), 'majorMax': int(SET['major_max']),   # PTO-139, chat 37
 }
+# PTO-221: each state's closings, dated for every page year: {place: {open: [holiday ids], sat: 1 where a Saturday holiday moves to Friday, add: [[name, [days]]]}}
+def closings():
+    import states
+    out = {}
+    for r in tsv('state_closings.tsv'):
+        c = out.setdefault('US-' + r['state'], {'open': [], 'sat': 1, 'add': []})
+        if r['kind'] == 'open': c['open'].append(r['rule'])
+        elif r['kind'] == 'sat': c['sat'] = 0
+        elif r['kind'] == 'add':
+            days = []
+            for y in YEARS:
+                d = None if r['years'] == 'even' and y % 2 else states.dates_for(r['rule'], y)
+                if not d: continue
+                wd = d.isoweekday()   # Saturday 6, Sunday 7
+                if wd == 6: d += datetime.timedelta(days={'fm': -1, 'mm': 2}.get(r['shift'], 0))
+                elif wd == 7: d += datetime.timedelta(days=1 if r['shift'] in ('fm', 'm', 'mm') else 0)
+                days.append(doy(d.isoformat()))
+            c['add'].append([r['name'], days])
+    return out
+meta['closings'] = closings()
 for b in meta['bank']:
     b['of'] = next((r['observed_of'] for r in BANK if r['id'] == b['id']), '') or b['id']
 dump = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))

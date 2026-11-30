@@ -41,3 +41,5 @@ The chat-13 originals are in `docs/history/`.
 - Do the simple thing to the file in front of you, and write less into the record.
 - Say so when the chat's context is getting heavy, and recommend a fresh chat.
 - Agents suit research. They share one search allowance per turn, so plan large scouts as several turns.
+- A message that reports a build says nothing of a next chat, and no close runs after a build: he reads "the next chat opens on" as
+  advice to start one (Lief, chat 54). `STATE.md` is still kept level after each publish. The close is for when he ends the chat.
