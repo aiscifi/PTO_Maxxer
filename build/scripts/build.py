@@ -94,7 +94,7 @@ for a in tsv('added.tsv'):
         if a.get('path'): e['path'] = a['path']
         entries.append(e)
 
-regional += states.rows(tsv('state_days.tsv'), YEARS)   # PTO-219: the state days, one row per state and year
+regional += states.rows(tsv('state_days.tsv') + tsv('state_days_added.tsv'), YEARS)   # PTO-219: the state days, one row per state and year
 
 json.dump({'entries': entries, 'world': json.load(open('world.json')), 'regional': regional, 'astro': json.load(open('astro.json'))},
           open('caldata.json', 'w'), ensure_ascii=False, separators=(',', ':'))

@@ -570,7 +570,7 @@ First Responders Appreciation Month	date 10 1	month	NJ		state	month of October	N
 First Responders Day	date 9 11	day	KY ME NC TX	NC	state	September 11	1 M.R.S. s.150-P
 First Responders' Appreciation Day	date 5 24	day	OH		state	May 24	R.C. 5.261
 Fix a Leak Week	date 3 16	week	MI		state_unv	week of March 16 to March 22	Governor's proclamation, 2026
-Flag Day	nth 6 0 2 0	day	NY	NY	state	second Sunday in June	N.Y. Gen. Constr. Law s. 24
+Flag Day in New York	nth 6 0 2 0	day	NY	NY	state	second Sunday in June	N.Y. Gen. Constr. Law s. 24
 Flood Awareness Month	date 3 1	month	LA		state_unv	month of March	2026 Regular Session SCR 14
 Florida Alzheimer's Disease Day	date 2 6	day	FL		state	February 6	Fla. Stat. 683.24
 Florida Jewish History Month	date 1 1	month	FL		state	month of January	Fla. Stat. 683.195
@@ -746,7 +746,7 @@ Indigenous Milk Medicine Week	date 8 8	week	MI		state_unv	week of August 8 to Au
 Indigenous People Day	nth 11 4 4 -3	day	UT		state	Monday immediately preceding Thanksgiving	63G-1-401(4)(o)
 Indigenous Peoples Day	nth 10 1 2 -3	day	ND		state	Friday before second Monday in October	N.D.C.C. 1-03-13
 Indigenous Peoples Day	nth 9 1 9 0	day	IL		state	last Monday in September	5 ILCS 490/7
-Indigenous Peoples' Day	nth 10 1 2 0	day	AK DC HI ME NE NM OR VT	DC ME NE NM VT	state	second Monday of October	AS 44.12
+Indigenous Peoples' Day	nth 10 1 2 0	day	AK DC HI ME NE NM OK OR VT	DC ME NE NM VT	state	second Monday of October	AS 44.12
 Infant and Maternal Mortality Awareness Month	date 9 1	month	MO		state_unv	month of September	RSMo 9.148
 Infertility Awareness Week	date 4 19	week	MI		state_unv	week of April 19 to April 25	Governor's proclamation, 2026
 Infertility Awareness Week	week 4 9 1	week	MO		state	last full week in April	RSMo 9.418
