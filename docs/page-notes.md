@@ -448,3 +448,17 @@ date-holidays ones. `taxonomy.py` passes `NOOFF` to `events.identify`: the place
 Sources `state` and `state_unv`. `tools/state_merge.py <base build folder>` rewrites the table from the harvest; it refuses a build that
 already holds state days. Page check used: every event of the build before keeps id, name, category, tier; `visible` entries by day, old
 page against new (one difference: Flag Day, New York, 06/13/2027 and 06/11/2028).
+
+**v0.7.70 (chat 54, PTO-185).** Employer Holidays: `#usst-in` (the state field; `#st-in` is the Start on field) and `#usst-x` in `.stsel`;
+`S.st` is the place code (`US-NV`) or `""`; `STATES`, `ST_BY`, `ST_DAYS` (place index -> `{ i, e }`, the first day of each run), `stDays`,
+`stFree` (those with no `BANK` row on the date), `stMap` (the state's schedule over `BANK`), `stSet(code)`, `stFind`, `stFill` (the fill-in),
+`drawPkg` (the segments, `#pk-st` with the state; called by `renderSchedule`). `STD` (day -> event id) holds the ticked state days:
+`Ent.tier` reads 1 for the entry of that day (`di`), `offBuild` puts them in `OFFEV`, `setEv` drops them (`stDrop`), `pkgOf` returns `st`.
+Saved as `cal.st`, `cal.sd`. An `Ent` carries `sts` (the states that keep the date) and `sto` (those that give it off), `plF` (the full
+place label) beside `pl`, which reads "Multi-state" above two states (`placeShort`); search reads `plF`. Events: `evList(..., stf)` draws
+`stBar()` (`.stf`, `#stf-in`, pills `.stp`) under the rule of a `META.placeLists` list; `SF` (place indexes, in memory) filters the rows
+below the rule; Enter takes a state, a click on a pill lets it go. Page checks (playwright, real typing and clicks, light and dark):
+"Nev" fills Nevada, the segment and the Nevada Day row appear, Federal stays chosen; the segment ticks Nevada Day in both years and Day
+after Thanksgiving; untick and retick; Federal unticks them; "mas" changes to Massachusetts with 3 rows a year; the mark and an emptied
+field clear it; junk reverts; a plan restores state, days and segment; filter Oregon 52 rows, with New Hampshire 79, the 14 top rows
+unfiltered; a three-state day reads Multi-state with the names in the tooltip; the 23 named cases pass; no page errors.

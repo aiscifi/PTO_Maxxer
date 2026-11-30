@@ -143,6 +143,11 @@ const LEAF = new Map(), EVS = new Map(), T_ON = 3, T_OFF = 4;
 // one day; Special PTO covers more). Such a day is a day off, as a holiday that is on in Employer Holidays is. OFFKEPT: the holder of PTO placed
 // by hand on such a day, put back when the event leaves Official. US_CAL: the federal holidays at On Calendar (labelled workdays).
 const T_OFFICIAL = 1, OFFEV = new Map(), OFFKEPT = new Map(), US_CAL = new Set();
+// PTO-185 (Lief, chats 53 and 54): STD holds the days off of the state chosen in Employer Holidays that are ticked there, day -> event.
+// A state gives a day off on a date, not on every date an event has (Family Day is 11/26 in Nevada and 08/29 in Tennessee), so this
+// is kept by day; the entry of that day reads Official, and OFFEV takes the day as it takes an Official event's (offBuild).
+// SF: the states picked in the State and local filter in Events, a view like the year pills, in memory only.
+const STD = new Map(), SF = new Set(), NONE = [];
 const leafOn = p => LEAF.get(p) < T_OFF;
 
 // ---------- events by day (offset 1 for the lead-in day before Jan 1) ----------
@@ -162,17 +167,23 @@ const placeLabel = (v, only) => {
   const yes = names(false), opt = names(true);
   return yes + (yes && opt ? "; " : "") + (opt ? opt + " (not statutory)" : "");
 };
+// PTO-185 (Lief, chat 53): a label names its states only when two or fewer share the day; more reads "Multi-state" (the names stay
+// in the search key and in the chip's tooltip).
+const isUS = k => PLACES[k][0].startsWith("US-");
+const placeShort = (v, only) => (v[7] || []).filter(t => isUS(t[0]) && (!only || only.includes(t[0]))).length > 2 ? "Multi-state" : placeLabel(v, only);
 const T_MAJOR = 2, T_NAMES = 2;   // tiers 1 and 2 (Official, Major) name a break and anchor a PTO Maxxer card
 class Ent {
-  get tier() { const o = EVS.get(this.id); if (o) return o; if (!LEAF.size) return this.t0; let best = T_OFF;
+  get tier() { if (STD.size && STD.get(this.di) === this.id) return T_OFFICIAL; const o = EVS.get(this.id); if (o) return o; if (!LEAF.size) return this.t0; let best = T_OFF;
     let any = false; for (const p of this.ps) { const l = LEAF.get(p); if (l === undefined) continue; any = true; const v = l === T_ON ? Math.min(this.t0, T_ON) : l; if (v < best) best = v; }
     return any ? best : this.t0; }
   get path() { for (const p of this.ps) if (leafOn(p)) return p; return this.home; } get top() { return topOf(this.path); } }
 for (const [i, ei, dpl, sub, soft] of DT) { const v = EVT[ei], home = PATHS[v[2]];
   const ps = [home, ...(v[8] || []).map(k => PATHS[k])].map((p, k) => [TOP_RANK[topOf(p)], k, p]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);
-  const pl = dpl ? placeLabel(v, dpl) : v[6] === 2 ? placeLabel(v) : "";
-  at(i).push(Object.assign(new Ent(), { id: v[0], n: sub ? v[1] + " (substitute day)" : v[1], home, ps, t0: v[3], src: SRC[v[4]], al: v[5] ? v[5].split("|") : null,
-    pl, plS: pl ? "" : placeLabel(v, soft || null), solemn: !!v[9] })); }
+  const plF = dpl ? placeLabel(v, dpl) : v[6] === 2 ? placeLabel(v) : "", pl = plF && (dpl ? placeShort(v, dpl) : placeShort(v));
+  // sts: the states that keep this date; sto: those of them that give it as a day off (PTO-185)
+  const tg = (v[7] || []).filter(t => isUS(t[0]) && (dpl ? dpl.includes(t[0]) : !soft || soft.includes(t[0])));
+  at(i).push(Object.assign(new Ent(), { id: v[0], di: i, n: sub ? v[1] + " (substitute day)" : v[1], home, ps, t0: v[3], src: SRC[v[4]], al: v[5] ? v[5].split("|") : null,
+    pl, plF, plS: pl ? "" : placeLabel(v, soft || null), solemn: !!v[9], sts: tg.length ? tg.map(t => t[0]) : NONE, sto: tg.some(t => t[1] === 1) ? tg.filter(t => t[1] === 1).map(t => t[0]) : NONE })); }
 for (const h of BANK) at(h.i).unshift({ n: bankLabel(h), path: "bank", top: "bank", p: 1, get tier() { const of = BANK_BY_ID[this.bank].of; return BANK.some(x => x.of === of && S.bank[x.id]) ? 1 : US_CAL.has(this.bank) ? T_ON : 2; }   /* outside the set: Major (Lief, chat 37) */, src: { tag: "" }, bank: h.id, al: h.al ? h.al.split("|") : null, solemn: !!h.sol });
 // The day before the window and New Year's Day after it belong to the US Holidays list of the nearest year (Lief, chat 38).
 at(META.leadIn.i).push({ n: META.leadIn.name, path: "bank", top: "bank", p: 1, edge: "in", get tier() { return US_HID.has("in") ? T_OFF : 2; }, src: { tag: "" } });
@@ -185,7 +196,7 @@ const POP = [...BY_ID.values()].filter(e => e.t0 < T_OFF);
 const NO_MAJOR = new Set(META.noMajorTops);
 const placeOf = e => e.pl || (e.top === "world" ? leafName(e.path) : "");   // plS (states that keep a national day as a day off) is data for search only: no label (Lief, chat 38)
 const solTag = e => e.solemn ? ` <span class="sol" role="img" aria-label="Solemn day" title="A solemn day">${svgIcon("ribbon")}</span>` : "";
-const chipTag = e => (placeOf(e) ? ` <span class="src${placeOf(e).includes(",") ? " pl" : ""}">${esc(placeOf(e))}</span>` : "") + (e.src && e.src.tag ? ` <span class="src">${esc(e.src.tag)}</span>` : "");
+const chipTag = e => (placeOf(e) ? ` <span class="src${placeOf(e).includes(",") ? " pl" : ""}"${e.plF && e.plF !== e.pl ? ` title="${esc(e.plF)}"` : ""}>${esc(placeOf(e))}</span>` : "") + (e.src && e.src.tag ? ` <span class="src">${esc(e.src.tag)}</span>` : "");
 const srcTag = e => chipTag(e) + solTag(e);
 
 // ---------- day status ----------
@@ -445,17 +456,48 @@ function renderInputs() {
 }
 
 // ---------- schedule + bank holidays ----------
-function pkgOf() { for (const k of PKG_MATCH) { const m = pkgMap(PKGS.find(x => x.k === k)); if (BANK.every(h => !!S.bank[h.id] === m[h.id])) return k; } return ""; }
+// PTO-185: the states, by name, and each one's days off: one row for the first day of each run of an event's dates there.
+const STATES = PLACES.map((p, k) => ({ k, code: p[0], name: p[1] })).filter(p => p.code.startsWith("US-")).sort((a, b) => a.name.localeCompare(b.name));
+const ST_BY = Object.fromEntries(STATES.map(s => [s.code, s]));
+const ST_DAYS = new Map();
+for (let i = 0; i < NDAYS; i++) for (const e of at(i)) if (e instanceof Ent) for (const k of e.sto) { if (at(i - 1).some(x => x.id === e.id && x.sto.includes(k))) continue;
+  if (!ST_DAYS.has(k)) ST_DAYS.set(k, []); if (!ST_DAYS.get(k).some(d => d.i === i)) ST_DAYS.get(k).push({ i, e }); }
+const stDays = () => S.st ? ST_DAYS.get(ST_BY[S.st].k) || [] : [];
+const stFree = () => stDays().filter(d => !BANK.some(h => h.i === d.i));   // a state day on a holiday's date is that holiday's row
+// The state's schedule: the Federal one, the holiday rows that sit on the state's days, and the state's other days off.
+const stMap = () => { const m = PKG0(), on = new Set(stDays().map(d => d.i)); for (const h of BANK) if (on.has(h.i)) m[h.id] = true; return m; };
+const stDrop = id => { for (const [i, v] of STD) if (v === id) STD.delete(i); };
+function pkgOf() { if (S.st) { const m = stMap(), f = stFree(); if (STD.size === f.length && f.every(d => STD.get(d.i) === d.e.id) && BANK.every(h => !!S.bank[h.id] === m[h.id])) return "st"; }
+  for (const k of PKG_MATCH) { const m = pkgMap(PKGS.find(x => x.k === k)); if (BANK.every(h => !!S.bank[h.id] === m[h.id])) return k; } return ""; }
 // Ticking a row by hand can land on a state no package describes. Nothing is then shown as chosen,
 // which is the truthful reading -- there is no "Custom" package to point at.
 function syncPkg() { const k = pkgOf(); S.pkg = k;
-  for (const pk of PKGS) $("pk-" + pk.k).checked = pk.k === k; }
+  for (const pk of PKGS) $("pk-" + pk.k).checked = pk.k === k; if ($("pk-st")) $("pk-st").checked = k === "st"; }
+// PTO-185: the schedules, and one more for the state chosen above them, named for it. It is offered, not applied: a click takes it.
+function drawPkg() { const st = ST_BY[S.st], si = $("usst-in");
+  $("hpkg").innerHTML = PKGS.map(pk => `<input type="radio" name="hpkg" id="pk-${pk.k}" value="${pk.k}"><label for="pk-${pk.k}">${esc(pk.name)}</label>`).join("")
+    + (st ? `<input type="radio" name="hpkg" id="pk-st" value="st"><label for="pk-st" class="st" title="Federal holidays and ${esc(st.name)}'s days off">${esc(st.name)}</label>` : "");
+  if (document.activeElement !== si) si.value = st ? st.name : ""; $("usst-x").style.visibility = st ? "" : "hidden"; }
+// The state chosen, or none (""). A change of state takes the days of the one before with it; where its schedule was the one
+// chosen, Employer Holidays goes back to Federal.
+function stSet(code) { if (code === S.st) return; const was = pkgOf() === "st"; STD.clear(); S.st = code;
+  if (was) { Object.assign(S.bank, PKG0()); Object.assign(INBANK, S.bank); US_HID.clear(); US_CAL.clear(); }
+  cycDrop(null); offBuild(); prune(); renderSchedule(); baseChanged(); renderTree(); }
+// A state field fills in as the user types: the first state whose name starts with what is typed, the rest of it selected so
+// the next letter replaces it. Two letters that start no name are read as a postal code (DC).
+const stFind = t => { t = t.trim().toLowerCase(); return !t ? null : STATES.find(s => s.name.toLowerCase().startsWith(t)) || STATES.find(s => s.code.slice(3).toLowerCase() === t) || null; };
+function stFill(inp, ev) { if (ev.inputType && ev.inputType.startsWith("delete")) return null; const t = inp.value, s = stFind(t); if (!s) return null;
+  if (s.name.toLowerCase().startsWith(t.toLowerCase())) { inp.value = s.name; inp.setSelectionRange(t.length, s.name.length); } return s; }
 function buildPkg() {
-  const s = $("hpkg");
-  s.innerHTML = PKGS.map(pk => `<input type="radio" name="hpkg" id="pk-${pk.k}" value="${pk.k}"><label for="pk-${pk.k}">${esc(pk.name)}</label>`).join("");
-  s.addEventListener("change", ev => { const pk = PKGS.find(x => x.k === ev.target.value); if (!pk) return;
-    Object.assign(S.bank, pkgMap(pk)); Object.assign(INBANK, S.bank); cycDrop(null); US_HID.clear(); US_CAL.clear(); prune(); renderSchedule(); baseChanged(); renderTree(); });
-  Object.assign(S.bank, pkgMap(PKGS[0])); Object.assign(INBANK, S.bank);   // Federal is the default schedule
+  const s = $("hpkg"), si = $("usst-in");
+  s.addEventListener("change", ev => { const st = ev.target.value === "st", pk = PKGS.find(x => x.k === ev.target.value); if (!pk && !st) return;
+    STD.clear(); if (st) for (const d of stFree()) STD.set(d.i, d.e.id);
+    Object.assign(S.bank, st ? stMap() : pkgMap(pk)); Object.assign(INBANK, S.bank); cycDrop(null); US_HID.clear(); US_CAL.clear(); offBuild(); prune(); renderSchedule(); baseChanged(); renderTree(); });
+  si.addEventListener("input", ev => { const f = stFill(si, ev); if (f) stSet(f.code); else if (!si.value.trim()) stSet(""); });
+  si.addEventListener("change", () => { const f = stFind(si.value); if (f) stSet(f.code); si.value = S.st ? ST_BY[S.st].name : ""; });
+  si.addEventListener("keydown", ev => { if (ev.key === "Enter") si.blur(); });
+  $("usst-x").addEventListener("click", () => { si.value = ""; stSet(""); si.focus(); });
+  S.st = ""; Object.assign(S.bank, pkgMap(PKGS[0])); Object.assign(INBANK, S.bank);   // Federal is the default schedule; no state
 }
 // PTO-012: Your Schedule. Weekly shows one row. 9/80 shows two: the top row is always the week
 // that holds today, the bottom row the week after, and the pattern repeats every two weeks.
@@ -597,10 +639,12 @@ function renderSchedule() {
   const head = y => { if (y !== lastY) { const t = document.createElement("h4"); t.className = "lyear"; t.textContent = `${y} Calendar${yearFrom(y)}`; lg.appendChild(t); lastY = y; } };
   // PTO-190 (Lief, chat 40): an event made Official is listed here with the holidays, in date order. Unticking it steps it down
   // to On Planner with no PTO (On Calendar where a list has no On Planner), as unticking a holiday does, and the row goes.
-  const offs = [...OFFEV].map(([i, e]) => ({ i, e, y: Math.min(Math.max(yearOf(i), YEARS[0]), YEARS[YEARS.length - 1]) })).filter(o => YF.legal.has(o.y)).sort((a, b) => a.i - b.i);
+  // PTO-185: the chosen state's days off are listed with them, unticked until taken; a tick makes that day a day off (STD).
+  const offs = [...[...OFFEV].map(([i, e]) => ({ i, e, on: true })), ...stFree().filter(d => !OFFEV.has(d.i)).map(d => ({ i: d.i, e: d.e, on: false }))]
+    .map(o => ({ ...o, y: Math.min(Math.max(yearOf(o.i), YEARS[0]), YEARS[YEARS.length - 1]) })).filter(o => YF.legal.has(o.y)).sort((a, b) => a.i - b.i);
   const putOff = o => { head(o.y); const l = document.createElement("label"), gone = ST !== null && o.i < ST; l.className = "offev" + (gone ? " before" : "");
-    l.innerHTML = `<input type="checkbox" id="bk-e${o.e.id}-${o.i}" checked${gone ? " disabled" : ""}><span>${esc(o.e.n)}</span><span class="d">${noYear(o.i)}</span>`;
-    l.querySelector("input").addEventListener("change", () => { setEv(o.e, NO_MAJOR.has(topOf(o.e.home)) ? T_ON : T_MAJOR); treeDone(); });
+    l.innerHTML = `<input type="checkbox" id="bk-e${o.e.id}-${o.i}"${o.on ? " checked" : ""}${gone ? " disabled" : ""}><span>${esc(o.e.n)}</span><span class="d">${noYear(o.i)}</span>`;
+    l.querySelector("input").addEventListener("change", () => { if (!o.on) { cycDrop(o.e); STD.set(o.i, o.e.id); } else if (STD.get(o.i) === o.e.id) { cycDrop(o.e); STD.delete(o.i); } else setEv(o.e, NO_MAJOR.has(topOf(o.e.home)) ? T_ON : T_MAJOR); treeDone(); });
     lg.appendChild(l); };
   for (const h of BANK) {
     const y = yearOf(BANK_BY_ID[h.of].i); if (!YEARS.includes(y)) continue;   // lead-out holidays stay on, unlisted
@@ -614,7 +658,7 @@ function renderSchedule() {
     lg.appendChild(l);
   }
   while (offs.length) putOff(offs.shift());
-  syncPkg();
+  drawPkg(); syncPkg();
 }
 
 // ---------- PTO-106: year pills (Employer Holidays, PTO Maxxer) and the left-pane tabs ----------
@@ -725,7 +769,7 @@ function catRow(level, key, label, color, lit, onReset, all, sc) {
   return r;
 }
 const ST_WORD = t => t === 1 ? "Official" : t === T_MAJOR ? "On Planner" : t === T_ON ? "On Calendar" : "Off";   // the four states, his words (Lief, chat 38)
-const setEv = (e, v) => { if (!BULK) cycDrop(e); v === e.t0 ? EVS.delete(e.id) : EVS.set(e.id, v); };   // a change by hand: see cycDrop
+const setEv = (e, v) => { if (!BULK) cycDrop(e); if (STD.size) stDrop(e.id); v === e.t0 ? EVS.delete(e.id) : EVS.set(e.id, v); };   // a change by hand: see cycDrop
 
 // Lief, chat 38: stepping an event to Major requests PTO on each of its dates that is a workday; leaving Major (a step, None,
 // Reset) lets those days go. PTO on such a day is the event's Maxxer Day (HOLD, k "e"); rules D2 and E1 to E7 in docs/pto-rules.md.
@@ -740,6 +784,7 @@ BYDAY.forEach((day, k) => { for (const e of day) if (e instanceof Ent) { if (!DA
 const firstDays = id => (DAYS_OF.get(id) || []).filter((d, x, a) => !a.includes(d - 1));
 function offBuild(quiet) { const was = new Set(OFFEV.keys()); OFFEV.clear();
   for (const [id, v] of EVS) if (v === T_OFFICIAL) for (const i of firstDays(id)) if (!OFFEV.has(i)) OFFEV.set(i, BY_ID.get(id));
+  for (const [i, id] of STD) { const e = at(i).find(x => x.id === id); if (e && !OFFEV.has(i)) OFFEV.set(i, e); else if (!e) STD.delete(i); }   // PTO-185: the state's days that are ticked
   if (quiet) { OFFKEPT.clear(); return; }
   // E4: a Hand or chevron day that becomes a paid day off comes back as a Hand day when the event leaves Official.
   let ch = was.size !== OFFEV.size; for (const i of OFFEV.keys()) if (!was.has(i)) { ch = true; const h = HOLD.get(i); if (h && h.k !== "e" && h.k !== "r") OFFKEPT.set(i, { k: "h" }); }
@@ -786,17 +831,23 @@ function topFirst(key, rows) { if (key === "sel") return [rows, 0];
   if (!TOPSET.has(key)) TOPSET.set(key, new Set(rows.filter(r => (visible(r[1]) ? r[1].tier ?? 3 : T_OFF) < T_OFF).map(r => keyOf(r[1]))));
   const top = TOPSET.get(key), a = rows.filter(r => top.has(keyOf(r[1]))), b = rows.filter(r => !top.has(keyOf(r[1])));
   return [a.concat(b), a.length && b.length ? a.length : 0]; }
-function evList(el, level, key, rows0, empty) {
+// PTO-185 (Lief, chat 53): stf, the State and local list: a filter by state under the rule, for what is below it. The field fills in
+// as he types and Enter takes the state; each state taken is a pill, and a click on it lets it go.
+const stBar = () => `<div class="stf"><input type="text" id="stf-in" placeholder="Filter by state" aria-label="Filter by state: type a state and press Enter" autocomplete="off" spellcheck="false">${STATES.filter(s => SF.has(s.k)).map(s => `<button type="button" class="stp" data-st="${s.k}" aria-pressed="true" title="Stop filtering by ${esc(s.name)}">${esc(s.name)} \u00d7</button>`).join("")}</div>`;
+function evList(el, level, key, rows0, empty, stf) {
   const box = document.createElement("div"); box.className = `sel-list in-tree l${level}`; box.dataset.key = key;
-  const lim = PGL.get(key) || SEL_PAGE, [rows, cut] = topFirst(key, rows0); let html = "", x = 0;
+  let [rows, cut] = topFirst(key, rows0), html = "", x = 0, bar = !stf; const lim = PGL.get(key) || SEL_PAGE;
+  if (stf) { const top = TOPSET.get(key); cut = rows.filter(r => top.has(keyOf(r[1]))).length; if (SF.size) rows = rows.filter((r, n) => n < cut || r[1].sts.some(k => SF.has(k))); if (!cut) { html = stBar(); bar = true; } }
   if (rows.some(r => yearOf(r[0] + OFF) !== YEAR)) box.classList.add("yr");
   for (const [i, e] of rows.slice(0, lim)) {
     const t = visible(e) ? dispTier(e) : T_OFF, cat = e.top === "bank" ? US_HOL : e.path.split("/").slice(1).join(" \u203a ");
-    if (cut && x++ === cut) html += `<hr class="cut">`;
+    if (cut && x++ === cut) { html += `<hr class="cut">`; if (!bar) { html += stBar(); bar = true; } }
     const cur = selDay === i && CUR === keyOf(e);
     html += `<button type="button" data-i="${i}" data-k="${keyOf(e)}" class="t${t}${cur ? " cur" : ""}" title="${esc(e.n)}. ${ST_WORD(t)}${cat ? ". " + esc(cat) : ""}. ${cur ? "Click to change" : "Click to show this day; click again to change"}"><span class="dt">${short(i)}</span><span class="en">${esc(e.n)}</span>${chipTag(e)}${cur ? `<span class="chg">${CHIP_WORD[t] || ST_WORD(t)} \u21bb</span>` : ""}<span class="ri">${iconFor(e) ? svgIcon(iconFor(e)) : ""}${solTag(e)}</span></button>`;
   }
-  if (!rows.length) html = `<p class="note">${empty || "Nothing in the years selected."}</p>`;
+  if (!bar && rows.length <= lim) html += `<hr class="cut">` + stBar();
+  if (stf && SF.size && rows.length === cut) html += `<p class="note">No days for the states selected, in the years selected.</p>`;
+  else if (!rows.length) html += `<p class="note">${empty || "Nothing in the years selected."}</p>`;
   if (rows.length > lim) html += `<button type="button" class="more-btn">Show ${Math.min(SEL_PAGE, rows.length - lim)} more of ${(rows.length - lim).toLocaleString()}</button>`;
   box.innerHTML = html; el.appendChild(box);
 }
@@ -814,7 +865,7 @@ function stepKey(k) { if (k[0] !== "e") cycDrop(null);
   else for (const x of grp) { US_HID.delete(x.id); US_CAL.delete(x.id); if (x.id === id || fed[x.id]) S.bank[x.id] = true; }
   bankSync(); return bankState(id) === 4;
 }
-const PKG0 = () => pkgMap(PKGS[0]);   // Federal, the set the page loads with
+function PKG0() { return pkgMap(PKGS[0]); }   // Federal, the set the page loads with
 function bankSync() { prune(); renderSchedule(); syncPkg(); }   // Employer Holidays follows a change made in Events
 const usReset = () => { US_HID.clear(); US_CAL.clear(); for (const h of BANK) S.bank[h.id] = !!INBANK[h.id]; bankSync(); };   // back to the set made in Inputs (Lief, chat 39)
 const usNone = () => { US_CAL.clear(); for (const h of BANK) { S.bank[h.id] = false; US_HID.add(h.id); } US_HID.add("in"); bankSync(); };
@@ -832,7 +883,7 @@ function renderTree() {
   const add = (par, key, row) => { if (!OPEN.has(key)) { par.appendChild(row); return null; } const sec = document.createElement("div"); sec.className = "sec"; row.classList.add("open"); sec.appendChild(row); par.appendChild(sec); return sec; };
   const leafRows = (par, level, p, label, color, key = p) => { const evs = EV_OF.get(p) || [];
     const sec = add(par, key, catRow(level, key, label, color, evs.some(e => e.tier < T_OFF), () => { resetEvs(evs); treeDone(); }, allOf(evs), { evs }));
-    if (sec) evList(sec, level, key, rowsOf(e => e instanceof Ent && e.ps.includes(p))); };
+    if (sec) evList(sec, level, key, rowsOf(e => e instanceof Ent && e.ps.includes(p)), null, META.placeLists.includes(p)); };
   const shown = selRows();
   // PTO-180 (Lief, chat 39): this row stands in for the panel header -- title, pill (always shown) and the count, spaced evenly; no dot.
   const selRow = catRow(0, "sel", `${shown.length.toLocaleString()} ${shown.length === 1 ? "Event" : "Events"}`, "--ink", shown.length > 0, () => { EVS.clear(); LEAF.clear(); KEEP.clear(); usReset(); treeDone(); },
@@ -867,12 +918,18 @@ function renderTree() {
 $("tree").addEventListener("click", ev => {
   const box = ev.target.closest(".sel-list"); if (!box) return;
   if (ev.target.closest(".more-btn")) { PGL.set(box.dataset.key, (PGL.get(box.dataset.key) || SEL_PAGE) + SEL_PAGE); renderTree(); return; }
+  const sp = ev.target.closest(".stp"); if (sp) { SF.delete(+sp.dataset.st); PGL.delete(box.dataset.key); renderTree(); return; }
   const b = ev.target.closest("button[data-i]"); if (!b) return;
   const i = +b.dataset.i, k = b.dataset.k;
   if (selDay === i && CUR === k) { const off = stepKey(k); if (box.dataset.key === "sel") off ? KEEP.add(k) : KEEP.delete(k); treeDone(); return; }
   selDay = i; CUR = k; CURD = i; refreshYear(); renderDetail(); renderTree(); setRTab("detail"); CELLS.get(i)?.scrollIntoView({ block: "center", behavior: "smooth" });
   $("detail").querySelector("li.cur")?.scrollIntoView({ block: "nearest" });   // PTO-181: the marked event shows in Day details
 });
+
+// PTO-185: the filter field. The list is redrawn when a state is taken, so the field is found again and keeps the focus.
+$("tree").addEventListener("input", ev => { if (ev.target.id === "stf-in") stFill(ev.target, ev); });
+$("tree").addEventListener("keydown", ev => { if (ev.target.id !== "stf-in" || ev.key !== "Enter") return; const f = stFind(ev.target.value); if (!f) return;
+  SF.add(f.k); PGL.delete(ev.target.closest(".sel-list").dataset.key); renderTree(); $("stf-in")?.focus(); });
 
 // ---------- personal dates (in memory only). One per month/day; yearly by default, or one chosen year. ----------
 const PERS = []; let persSeq = 0;
@@ -1894,7 +1951,7 @@ $("req-print").addEventListener("click", async () => {
   b.disabled = true; b.textContent = "Preparing…"; await printPdf(); b.disabled = false; b.textContent = "Print";
 });
 // ---------- search ----------
-const ALL = []; BYDAY.forEach((day, k) => day.forEach(e => ALL.push({ i: k - OFF, e, k: (e.n + " " + (e.al || []).join(" ") + " " + (e.pl || e.plS || placeOf(e))).toLowerCase() })));
+const ALL = []; BYDAY.forEach((day, k) => day.forEach(e => ALL.push({ i: k - OFF, e, k: (e.n + " " + (e.al || []).join(" ") + " " + (e.plF || e.plS || placeOf(e))).toLowerCase() })));
 $("q").addEventListener("input", () => {
   const v = $("q").value.trim().toLowerCase(), r = $("results");
   if (v.length < 2) { r.hidden = true; return; }
@@ -2133,7 +2190,7 @@ function snapshot() {
     pin: { mode: S.pin.mode, cad: S.pin.cad, pay: S.pin.pay },
     start: { d: S.start.d, bal: S.start.bal, per: S.start.per },
     pre: [...PRE].sort((a, b) => a - b), prename: [...PRENAME],
-    cal: { leaf: [...LEAF], ev: [...EVS], uh: [...US_HID], uc: [...US_CAL], ib: BANK.filter(h => INBANK[h.id]).map(h => h.id) },
+    cal: { leaf: [...LEAF], ev: [...EVS], uh: [...US_HID], uc: [...US_CAL], ib: BANK.filter(h => INBANK[h.id]).map(h => h.id), st: S.st, sd: [...STD] },
     pto: [...PTO].sort((a, b) => a - b),
     pers: PERS.map(p => ({ id: p.id, m: p.m, d: p.d, name: p.name, named: !!p.named, mode: p.mode })),
     brk: [...BRKNAME].map(([k, r]) => [k, { name: r.name, days: (r.days || []).slice(), user: !!r.user, pers: !!r.pers }]),
@@ -2173,6 +2230,8 @@ function applyScenario(d) {
   US_CAL.clear(); for (const k of arr(cal.uc)) if (BANK_BY_ID[k] && !US_HID.has(k)) US_CAL.add(k);
   CYC.clear(); for (const h of BANK) INBANK[h.id] = Array.isArray(cal.ib) ? cal.ib.includes(h.id) : !!S.bank[h.id];   // a plan kept before PTO-178: the set as saved
   if (LEAF.size) { const was = [...BY_ID.values()].map(e => [e, e.tier]); LEAF.clear(); for (const [e, t] of was) t === e.t0 ? EVS.delete(e.id) : EVS.set(e.id, t); }   // PTO-177: a subcategory no longer holds a state
+  S.st = typeof cal.st === "string" && ST_BY[cal.st] ? cal.st : ""; STD.clear();   // PTO-185: the state, and its days that are ticked
+  if (S.st) for (const r of arr(cal.sd)) if (Array.isArray(r) && stFree().some(d => d.i === r[0] && d.e.id === r[1])) STD.set(r[0], r[1]);
   offBuild(true);   // PTO-190: the days the Official events make days off
   PRE.clear(); for (const i of arr(d.pre)) if (Number.isInteger(i) && inRange(i)) PRE.add(i);
   PRENAME.clear(); for (const e of arr(d.prename)) if (Array.isArray(e) && Number.isInteger(e[0]) && typeof e[1] === "string") PRENAME.set(e[0], e[1].slice(0, 40));

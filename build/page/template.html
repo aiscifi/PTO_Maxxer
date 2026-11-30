@@ -250,6 +250,13 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .pkgs input:checked + label { background: var(--pick); color: var(--ink); font-weight: 700; box-shadow: inset 0 0 0 2px var(--ink); }
 .pkgs input:focus-visible + label { outline: 2px solid var(--focus); outline-offset: -2px; }
 #legal { display: flex; flex-direction: column; margin-top: 6px; max-height: 460px; overflow-y: auto; scrollbar-gutter: stable; padding-right: 4px; } /* id, not .legal: holiday cells also carry .legal */
+/* PTO-185: the state field (text entry, row 27) with its remove mark (row 24); the state's schedule is one more segment */
+.stsel { display: flex; align-items: center; gap: 4px; margin-top: 8px; }
+.stsel input, .stf input { flex: 1 1 0; min-width: 0; padding: 5px 9px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--ink); font-size: 13px; }
+.pkgs label.st { flex: 0 1 auto; min-width: 0; padding: 5px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .pkgs:has(.st) label:not(.st) { flex: 1 0 auto; }   /* a long name gives way, the four schedules do not */
+/* the State and local filter: the field, then a pill (row 12, the selected look) for each state taken */
+.stf { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 2px 4px 5px; } .stf input { flex: 1 1 120px; }
+.sel-list.in-tree .stf .stp { display: inline-block; width: auto; flex: none; padding: 4px 10px; border: 1px solid var(--ink); border-radius: 999px; background: var(--pick); color: var(--ink); font-family: var(--f-data); font-size: 11px; font-weight: 700; box-shadow: inset 0 0 0 1px var(--ink); cursor: pointer; white-space: nowrap; }
 .legal label { display: grid; grid-template-columns: 18px 1fr auto; gap: 8px; align-items: center; font-size: 13px; padding: 4px 0; cursor: pointer; border-top: 1px solid var(--line); }
 .legal label:first-child { border-top: none; }
 .legal .d { font-family: var(--f-data); font-size: 12px; color: var(--muted); white-space: nowrap; }
@@ -943,6 +950,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
       <details class="panel" data-g="inputs" id="p-legal">
         <summary><h2 class="ph"><span class="pht"><span id="h-legal">Employer Holidays</span></span></h2></summary>
         <div class="ypills" id="yp-legal" role="group" aria-label="Years listed"></div>
+        <div class="stsel"><input type="text" id="usst-in" placeholder="Your state (optional)" aria-label="Your state, optional: type its name" autocomplete="off" spellcheck="false"><button type="button" class="mdel" id="usst-x" aria-label="Clear the state" title="Clear the state">&times;</button></div>
         <div class="pkgs" id="hpkg" role="group" aria-label="Employer holiday package"></div>
         <div class="legal" id="legal"></div>
       </details>
