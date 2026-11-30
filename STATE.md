@@ -19,9 +19,8 @@ it at 60 lines. Last updated: 11/30/2026, chat 55.
 3. PTO-222 (Done, chat 54): one instruction file. `docs/working-agreement.md` is gone; its rules are in `CLAUDE.md`.
 4. PTO-017 (v0.7.73, chat 55): two Haiku passes and a Sonnet check moved 302 calendarr events (curation rows 563 to 864;
    every agreed move and its verdict in `docs/data-sources/recat-pass/moves.tsv`). Not yet reviewed by Lief; the row is open.
-   PTO-122: the origin search ran on his word (chat 55): 995 of 1,173 searched, 653 with an originator, in
-   `build/source/origin.tsv` (not read by the build; no publish). 178 are `pending` there: the search service rate-limited.
-   To finish: one wave of 4 agents over the pending rows (`docs/data-sources/harvest-notes.md`). The license column is held on his word.
+   PTO-122: the origin search is complete (chat 55): 1,173 searched, 783 with an originator, in
+   `build/source/origin.tsv` (not read by the build; no publish). The license column is held on his word.
    PTO-227 (v0.7.74, chat 55): the Fable review applied as curation rows 865 to 1639: 505 moves, 104 merges, 137 solemn
    marks, 29 state tags, 11 new subcategories; 6,623 events. Not yet reviewed by Lief; the row is open.
 5. PTO-218 (2.0) is the scheduled pull; a one-time task rechecks West Virginia on 12/06/2026.
