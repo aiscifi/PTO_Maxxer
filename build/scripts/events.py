@@ -117,6 +117,12 @@ def curate(B, year_doy, path='curation.tsv'):
             elif act == 'undate': e.dates.pop(year_doy(to))   # to: YYYY-MM-DD, one date the event no longer keeps
             elif act == 'drop': del B[e.id]
             elif act == 'tag': e.places[to] = [val.get('day_off', ''), val.get('city', '')]
+            elif act == 'untag':                              # PTO-262: to: a place code the event no longer has; a date kept only there goes too
+                if to not in e.places: raise SystemExit(f'curation row {n}: {e.id} has no place {to}')
+                e.places.pop(to)
+                for d in [d for d, v in e.dates.items() if v[0] is not None and to in v[0]]:
+                    e.dates[d][0].discard(to)
+                    if not e.dates[d][0]: del e.dates[d]
             elif act == 'date':                               # to: YYYY-MM-DD, the event's own date that year
                 y = int(to[:4]); lo, hi = year_doy(y)
                 for d in [d for d, v in e.dates.items() if lo <= d < hi and v[0] is None]: del e.dates[d]
