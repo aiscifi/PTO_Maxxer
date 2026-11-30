@@ -2,7 +2,7 @@
 
 State only: what is live, where the work stands, what waits on Lief, what is known to be missing. No rules (`CLAUDE.md`), no
 history (git, `decisions/`), no row statuses (`python3 tools/pto orient`). Brought level after every publish; `pto check` caps
-it at 60 lines. Last updated: 11/30/2026, chat 55.
+it at 60 lines. Last updated: 11/30/2026, chat 56.
 
 ## The live page
 
@@ -27,11 +27,10 @@ it at 60 lines. Last updated: 11/30/2026, chat 55.
 
 ## Waiting on Lief
 
-1. PTO-122: when to lift the hold on the license column; its display on the page is a 0.8 row not yet written.
+1. PTO-122: when to lift the hold on the license column. Its display on the page is PTO-261 (0.8).
 2. The 108 flags the Fable review (PTO-227, closed) did not act on (dates, names, tiers, non-days): `docs/data-sources/fable-review/flags.tsv`.
-3. PTO-225 names the hours-based planner, PTO-050, which sits at 3.0 while PTO-225 is at 2.0.
-4. The three reviews of 11/30/2026 in `docs/reviews/` (0.8 UI/UX, code, rollover dry run): which proposed rows to create
-   (36 proposed, about 33 after overlaps), PTO-187 into PTO-204, and whether `rollover-proposed.md` replaces `docs/rollover.md`.
+3. The reviews of chat 56 are in `docs/reviews/`; their 33 rows are PTO-228 to PTO-260. Open: whether `rollover-proposed.md`
+   replaces `docs/rollover.md`; PTO-255, his ruling read as Christmas Eve with Christmas and New Year's Eve with New Year's.
 
 ## Known gaps
 

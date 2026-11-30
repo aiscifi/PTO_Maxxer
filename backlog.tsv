@@ -47,6 +47,15 @@ PTO-221	Calendar	0.7		Done	backlog	State days off in Employer Holidays: only the
 PTO-222	Maintenance	0.7		Done	backlog	One instruction file: the working agreement folded into CLAUDE.md, STATE.md cut to state, README.md for a reader				Lief, chat 54; documentation drift
 PTO-224	Calendar	0.7		Merged	backlog	Evaluate a final Fable curation pass over the events, perhaps the non-novelty days only, after PTO-017 and PTO-122 complete				Lief, chat 55: ordered outright as PTO-227
 PTO-227	Calendar	0.7		Done	backlog	Fable evaluation of every category and event, the finalized ones included: move, tag, deduplicate, consolidate or expand without further input				Closed by Lief, chat 55
+PTO-240	Planner	0.7		Open	backlog	Two tabs of the page overwrite each other's plans: write only the plan on screen and follow changes from another tab				Chat 56 code review (docs/reviews/code-review.md), CR-01, High, confirmed. Lief, chat 56: 0.7
+PTO-241	Maintenance	0.7		Open	backlog	Page test with today inside the window: past PTO days, the HR request and the cards after 01/01/2027; Lief to rule on each				Chat 56 code review (docs/reviews/code-review.md)
+PTO-242	Calendar	0.7		Open	backlog	Day details: the 2028 federal holidays have no link; a holiday's link is found by its id without the year				Chat 56 code review (docs/reviews/code-review.md) and rollover dry run RO-08; live today
+PTO-243	Calendar	0.7		Open	backlog	Events row pill: a change by hand reads All or None where everything is on or off, and cannot be restored				Chat 56 code review (docs/reviews/code-review.md); contradicts PTO-178
+PTO-244	Planner	0.7		Open	backlog	Employer Holidays: the state schedule's second click goes back to another plan's holidays				Chat 56 code review (docs/reviews/code-review.md)
+PTO-246	Maintenance	0.7		Open	backlog	Build: stop at the first failed step before the id registry is copied back to events.tsv; refuse a bad date or an extra cell in a source table				Chat 56 code review (docs/reviews/code-review.md) and rollover dry run RO-09
+PTO-247	Maintenance	0.7		Open	backlog	Hooks: a new row's decisions file must be in the commit; a record commit may change only the rows it cites; pto set validates before writing; orient reports missing hooks				Chat 56 code review (docs/reviews/code-review.md)
+PTO-251	Maintenance	0.7		Open	backlog	The build skips a curation row for an event or a date outside the window, and says so				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-01 and RO-02
+PTO-252	Maintenance	0.7		Open	backlog	The page test runs on a frozen 2027-2028 data block, so a rollover does not break it				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-03
 PTO-113	UX	0.8	1	Open	backlog	Scenario tabs polish: keep Copy to and Reset? Button format and position; rename affordance	Medium	Low-Med		Lief, v0.3.m review. Three open questions.
 PTO-144	UX	0.8	2	In progress	backlog	Header display and PTO Requests need 2027 / 2028 values	Medium	Medium		Lief, chat 29. UX to be determined
 PTO-200	Calendar	0.8	2	Open	backlog	Leif Erikson Day: a PTO Maxxer card with no PTO day, and a calendar icon		Medium		Lief, chat 41
@@ -66,7 +75,7 @@ PTO-124	UX	0.8		Merged	backlog	Review dropping the PTO Maxxer list's cap and inn
 PTO-146	UX	0.8		Open	backlog	Personal Reminders: an in-field date selector for the reminder date	Medium	Low		Lief, chat 30: consider it
 PTO-152	UX	0.8		Open	backlog	Each collapsed left-pane section shows its configuration on its title line, as PTO Maxxer shows the PTO days left	Medium	Medium		Lief, chat 31
 PTO-171	UX	0.8		Merged	backlog	Days in your selection: review and improve the visual difference between tiers	Medium	Low		Merged into PTO-006 by Lief, chat 36
-PTO-187	UX	0.8		Open	backlog	Review one site-wide 2027 / 2028 filter in place of the year pills in separate sections; it would also limit the calendar to one year	Medium	Low		Lief, chat 40: none exists; year pills in Calendar View proposed, no decision yet
+PTO-187	UX	0.8		Merged	backlog	Review one site-wide 2027 / 2028 filter in place of the year pills in separate sections; it would also limit the calendar to one year	Medium	Low		Merged into PTO-204 by Lief, chat 56
 PTO-188	UX	0.8		Open	backlog	Header: revisit the Available figure, removed for the Days and Carryover inputs at v0.7.37	Medium	Low		Lief, chat 40
 PTO-192	UX	0.8		Done	backlog	Pill UX: a click-through pill always carries an icon; a selected pill is filled		Low		Closed by Lief, chat 55
 PTO-204	UX	0.8		Open	backlog	Header: the 2027 and 2028 titles become pills that switch the year's controls across the whole app; every other year pill is removed		Medium		Lief, chat 45. Recorded, not to be built yet
@@ -76,6 +85,22 @@ PTO-208	UX	0.8		Open	backlog	Hovering a PTO Maxxer card highlights its PTO Reque
 PTO-210	UX	0.8		Open	backlog	PTO Maxxer: evaluate a way other than clicking the centre to remove a card for Personal Reminders and Events				Lief, chat 48
 PTO-211	UX	0.8		Open	backlog	PTO Maxxer: a break that crosses the year end is boxed twice, once under each year's heading, each box with the whole break's title and figures				Claude, chat 48
 PTO-220	UX	0.8		Open	backlog	Events lists: a state row's name is cut short by its state label				chat 52
+PTO-228	UX	0.8		Open	backlog	The page shifts up 8px when a control takes focus or a search result is clicked: the body margin is not reset				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N1; mechanical
+PTO-229	UX	0.8		Open	backlog	Header: the over-balance figure is unreadable in the dark theme (1.9:1)				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N2; mechanical
+PTO-230	UX	0.8		Open	backlog	Laptop widths (901 to 1320px): PTO Requests and Day details sit under the whole calendar; the header is 173px tall below 1200px				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N3; judgment
+PTO-231	UX	0.8		Open	backlog	PTO Requests: the summary box changes height as the figures grow				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N4; mechanical
+PTO-232	UX	0.8		Open	backlog	One date and range format across cards, PTO Requests and lists; a year on every date or on none				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N5; judgment; with PTO-206
+PTO-233	UX	0.8		Open	backlog	Choice pills: one resting outline for every set (the ink outline of chat 41 reaches the year and strategy pills only)				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N6; judgment
+PTO-234	UX	0.8		Open	backlog	Text entries: two heights and one radius in place of six heights				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N7; mechanical
+PTO-235	UX	0.8		Open	backlog	PTO Maxxer: the Auto-plan heading in the weight of the year headings				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N8; mechanical
+PTO-236	UX	0.8		Open	backlog	Selection amber and the entry border are one color: give the entry border its own				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N9; judgment; with PTO-019
+PTO-237	UX	0.8		Open	backlog	Auto-plan's result line names its scope (the days Auto-plan placed, not the plan)				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N10; judgment
+PTO-238	UX	0.8		Open	backlog	Capitalization and empty-state wording pass: one case for titles, tabs and pills				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N11; mechanical
+PTO-245	Planner	0.8		Open	backlog	PDF fallback: wrap request lines that run past the page edge				Chat 56 code review (docs/reviews/code-review.md); likely, jsPDF not loaded in the review
+PTO-249	UX	0.8		Open	backlog	Events lists: date column width follows the years shown; search says when more than 60 match; a state schedule equal to Federal is not offered as its own				Chat 56 code review (docs/reviews/code-review.md)
+PTO-255	Planner	0.8		Open	backlog	An On Planner event on a workday in one year and a day off in the other: Christmas Eve and New Year's Eve read On Planner with no PTO day (page test N6)				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-06. Lief, chat 56: both toggle with the Employer Holidays items
+PTO-256	UX	0.8		Open	backlog	The lead-in day's name in a card title (New Year's Eve 2027 Break)				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-07
+PTO-261	UX	0.8		Open	backlog	Event origin on the page: the originator, year and link of origin.tsv shown for an event; with the attribution list (PTO-156)				Lief, chat 56: write it now. The display row PTO-122 named in chat 55; the license column is still held
 PTO-023	UX	0.9		Open	backlog	Full accessibility review	High	Medium	UX5	WCAG 2.1 AA pass over the whole page.
 PTO-025	Release	0.9		Open	backlog	Privacy policy + contact and other footer sections	High (for public release)	Low-Med	R13	All at the bottom of the page.
 PTO-052	Release	0.9		Open	backlog	Rename the tool to ptomaxxer or ptomaxxing (TBD on domain availability)	Medium	Low	NEW4	Added by Lief, chat 6.
@@ -84,6 +109,9 @@ PTO-134	UX	0.9		Open	backlog	Compact style guide: color tokens, type scale, spac
 PTO-145	Maintenance	0.9		Open	backlog	Right pane and masthead tools stop responding until the page is refreshed (not reproduced)	High	Medium		Lief, chat 30. Ctrl+Alt+D writes a state report to paste back
 PTO-161	UX	0.9		Open	backlog	Search bar in the Events tab reads wider than the left pane: its focus ring is cut at the pane edge	Low	Low		Reported by Lief, chat 34. Neither Lief nor Claude can reproduce it; held for the 0.9 bug review
 PTO-168	UX	0.9		Open	backlog	Bug: left pane scroll bar not visible to grab under common, unknown conditions		Unknown		Reported by Lief, chat 35 (11/22)
+PTO-239	UX	0.9		Open	backlog	Hover titles: decide which of the 1,078 carry information and give those a visible home				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N12; judgment; with PTO-023
+PTO-248	Maintenance	0.9		Open	backlog	state_merge.py: guard the table and keep the hand edits in a corrections table, or retire the script; retire sample_workbook.py; both read the years from settings.tsv				Chat 56 code review (docs/reviews/code-review.md) and rollover dry run RO-17
+PTO-250	Maintenance	0.9		Open	backlog	Hygiene: unused CSS, symbols and META fields, stale comments, data-debt.md and rollover.md level with the code, build.sh and .gitignore				Chat 56 code review (docs/reviews/code-review.md)
 PTO-026	Release	1.0		Open	backlog	Data provenance (calendarr terms, DATA-SOURCES.md)	High	Low	R8	Legal gate on any public repo
 PTO-027	Release	1.0		Open	backlog	Employer-schedule disclaimer line	Medium	Low	R11	Covers the Friday-alternate ambiguity.
 PTO-028	Release	1.0		Open	backlog	Head metadata (lang, description, OG, canonical)	High if published	Low	C19	Blocks indexing
@@ -105,6 +133,7 @@ PTO-043	Calendar	2.0		Open	backlog	Calendar-display features (local table, more 
 PTO-045	Release	2.0		Open	backlog	Donations link (Ko-fi / GitHub Sponsors)	Low	Low	R10	Plain footer link, not the embed widget
 PTO-046	Calendar	2.0		Open	backlog	Regional holidays beyond US and Canada	Low	Medium	S5	date-holidays has the data; deferred in chat 2
 PTO-047	Export	2.0		Open	backlog	Share image of the plan	Low-Med	Medium	S10	Vacation Tracker parity
+PTO-050	Planner	2.0		Open	backlog	Hours-based PTO planner (was half-day PTO)	Medium	High	S1	Lief, chat 56: with PTO-225 in 2.0. Excluded as an assumption in chat 1.
 PTO-065	Export	2.0		Open	backlog	Date format in Copy/PDF output follows the user geography	Medium	Low-Med	NEW17	Added by Lief, chat 10 as a future item.
 PTO-077	Planner	2.0		Open	backlog	Week start follows the user geography	Low-Med	Low-Med	NEW29	Added by Lief, chat 13 alongside PTO-075: the Sunday-first week is a US convention, and most of Europe and much of Asia start on Monday.
 PTO-086	Planner	2.0		Open	backlog	Multi-holiday-calendar selector	High	High	NEW38	Added by Lief, chat 15, generalising PTO-079: "my employer should not be a factor in building this tool.
@@ -125,11 +154,16 @@ PTO-216	UX	2.0		Open	backlog	Personal Reminders: a preloaded set of custom icons
 PTO-217	Calendar	2.0		Open	backlog	Days rooted in slavery or the Confederacy: decide whether and how the tool displays them (the harvested state days are kept in the data)				Lief, chat 50; reopens the chat 34 rule for display
 PTO-218	Maintenance	2.0		Open	backlog	State days: a scheduled task that pulls the state data on a regular basis (statutes, Michigan proclamations, Louisiana resolutions) and reruns the synthesis				Lief, chat 51; follows PTO-157
 PTO-223	Research	2.0		Open	backlog	Evaluate importing "what happened on this day" historic dates from Wikipedia, Tolkien, Star Wars, Star Trek, Blade Runner and Dune; check licensing; research other calendar genres and their dates for possible inclusion				Lief, chat 55
-PTO-225	Planner	2.0		Open	backlog	State closings that are not a plain full day: days a Governor sets each year, half days, Texas's partial-staffing days; with the hours-based planner (PTO-050)				Lief, chat 55; from PTO-221. PTO-050 is at 3.0
+PTO-225	Planner	2.0		Open	backlog	State closings that are not a plain full day: days a Governor sets each year, half days, Texas's partial-staffing days; with the hours-based planner (PTO-050)				Lief, chat 55; from PTO-221. With PTO-050, both at 2.0 (Lief, chat 56)
 PTO-226	Calendar	2.0		Open	backlog	Find more science and space events (the NASA website and the like)				Lief, chat 55
+PTO-253	Maintenance	2.0		Open	backlog	One rollover script: holiday rows, lead-in and lead-out, re-based calendarr list, dropped-year rows, on rows by rule				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md)
+PTO-254	Planner	2.0		Open	backlog	Saved scenarios carried across a rollover, or the user told they were not				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-04 and RO-15
+PTO-257	Calendar	2.0		Open	backlog	Dated curation rows (date, undate) and year-named events (Super Bowl) at a rollover: a list the procedure checks				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-13
+PTO-258	Calendar	2.0		Open	backlog	Advent as one event with per-year dates, not a new event each year				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-14
+PTO-259	Maintenance	2.0		Open	backlog	The build warns when a later year's moves file is empty or a dated table has no row for a page year				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-12
+PTO-260	UX	2.0		Open	backlog	Header year groups for a three-year window				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md)
 PTO-048	Planner	3.0		Open	backlog	Accrual timeline	Medium	Medium	C13d	Depends on whether PTO accrues per pay period.
 PTO-049	Release	3.0		Open	backlog	Additional languages	Low	High	C15	US bank niche
-PTO-050	Planner	3.0		Open	backlog	Hours-based PTO planner (was half-day PTO)	Medium	High	S1	Excluded as an assumption in chat 1, never revisited.
 PTO-001	UX	0.2		Done	closed	Collapsible left-panel sections			UX1	Chat 7: built.
 PTO-002	UX	0.2		Done	closed	Make Your schedule days-off items more visible			UX2	Chat 7: built. aria-pressed buttons now get a 135deg hatch (--off/--off-hatch), --muted border, full --ink text and a 2px line-through.
 PTO-003	UX	0.2		Done	closed	Personal dates placeholder -> "B-day/Anniv (optional)"			UX3	Chat 7: built.
