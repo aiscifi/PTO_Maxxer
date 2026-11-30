@@ -58,6 +58,15 @@ with the holidays, and it is listed in Employer Holidays on the Inputs tab in da
 is the day off (`OFFEV`); Special PTO covers more. Unticking its row in Employer Holidays steps it down to On Planner with no PTO and the row goes. No row pill sets Official: All leaves it alone, None takes it off, Default
 returns the event to how it loads. PTO placed by hand on the day comes back when the event leaves Official (`OFFKEPT`, session memory).
 
+**A state's days off (PTO-185; Lief, chats 53 and 54; built v0.7.70).** Employer Holidays takes one state, none by default. Choosing it
+offers that state's days off: one more schedule beside Federal, Bank, Essential and All, named for the state, and an unticked row for each
+of its days that is not already a holiday row. The state's schedule is the Federal one, plus the holiday rows that sit on the state's days
+(Day after Thanksgiving in Nevada), plus its other days ticked. A ticked state day is a day off on that date only (`STD`, by day: Family
+Day is 11/26 in Nevada and another date elsewhere); it is in `OFFEV`, so everything above about an Official event's day holds for it, and
+its entry reads Official. Stepping the event in Events or Day details, or None on its row, lets the state's ticks on it go. Choosing
+another schedule unticks the state's days. Clearing or changing the state removes its days and its schedule; where its schedule was the
+one chosen, Employer Holidays returns to Federal. The state and its ticked days are saved with the plan.
+
 How a step to or from On Planner moves PTO days is in section 6 (E1 to E8).
 
 **On Planner without its PTO day (Lief, chat 44).** An event that is On Planner on a workday, with no PTO on that day, is in the state between On Calendar and On Planner: its PTO Maxxer card exists at rest, no PTO is reserved, and Day details and the Events lists read On Calendar. It is the same construct as a reminder with no PTO. The record and the code keep such an event at Major.
