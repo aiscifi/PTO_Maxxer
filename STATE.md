@@ -25,7 +25,7 @@ it at 60 lines. Last updated: 11/30/2026, chat 56.
    marks, 29 state tags, 11 new subcategories; 6,623 events. Closed on his word.
 5. PTO-218 (2.0) is the scheduled pull; a one-time task rechecks West Virginia on 12/06/2026.
 6. Open in 0.7 after chat 56: PTO-122 (license column held); PTO-240 (two tabs overwrite plans); PTO-263 (nth-weekday
-   calendarr days carry one month-day in both years); the review rows PTO-241 to PTO-247, PTO-251 and PTO-252.
+   calendarr days carry one month-day in both years); the review rows PTO-241 to PTO-244, PTO-246, PTO-247, PTO-251 and PTO-252.
 
 ## Waiting on Lief
 
