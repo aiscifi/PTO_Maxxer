@@ -14,6 +14,8 @@ def tsv(name, base='.'):
     out = []
     for line in rows:
         cells = line.split('\t')
+        if any(cells[len(head):]):                     # PTO-246: a cell past the header is a mistyped row, not data to drop
+            raise SystemExit(f'{name}: a row has {len(cells)} cells, the header {len(head)}: {line[:80]!r}')
         cells += [''] * (len(head) - len(cells))
         out.append(dict(zip(head, cells)))
     return out

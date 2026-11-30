@@ -84,14 +84,20 @@ def assign_ids(E, path='events.tsv'):
         for i in sorted(lines): f.write('\t'.join(lines[i]) + '\n')
     return {e.id: e for e in E.values()}
 
-def curate(B, year_doy, path='curation.tsv'):
-    """Apply Lief's decisions in order. event: an id, or cat:<category prefix> for every event read into it."""
+def curate(B, year_doy, path='curation.tsv', years=None, registry='events.tsv'):
+    """Apply Lief's decisions in order. event: an id, or cat:<category prefix> for every event read into it.
+    PTO-251: a row for an event the sources no longer carry (live no in the registry), and a date or undate row for a year
+    outside the window, are skipped and named on stderr; any other row that does not apply stops the build."""
     done = []
+    gone = {r['id'] for r in tsv(registry) if r.get('live') == 'no'} if os.path.exists(registry) else set()
+    skip = lambda n, why: print(f'curation row {n}: skipped, {why}', file=sys.stderr)
     def get(i, n):
         if i not in B: raise SystemExit(f'curation row {n}: no event {i} (dropped or merged by an earlier row?)')
         return B[i]
     for r in tsv(path):
         n, act, to = r['n'], r['action'], r['to']
+        if not r['event'].startswith('cat:') and r['event'] not in B and r['event'] in gone: skip(n, f"{r['event']} is no longer in the sources"); continue
+        if act in ('date', 'undate') and years and int(to[:4]) not in years: skip(n, f'{to} is outside the years {years[0]} to {years[-1]}'); continue
         val = dict(x.split('=', 1) for x in r['value'].split(';') if x)
         sel = [e for e in B.values() if e.key_cat.startswith(r['event'][4:])] if r['event'].startswith('cat:') else [get(r['event'], n)]
         if not r['event'].startswith('cat:') and r['name'] and sel[0].name != r['name'] and r['name'] not in sel[0].al:
