@@ -1770,3 +1770,9 @@ n	action	event	name	to	value	decided	note
 1762	move	E00658	Armenian Appreciation Day	celeb/Places & history/Anniversaries & history		Lief, chat 56 (PTO-262)	not a profession
 1763	move	E00863	Day of Fraternity and Cohesion	celeb/Places & history/Anniversaries & history		Lief, chat 56 (PTO-262)	a national day of Algeria
 1764	move	E02429	National Leon Day	celeb/Home & lifestyle/Holidays & seasons		Lief, chat 56 (PTO-262)	a Christmas countdown, not a name day
+1765	date	E05855	John Jordan "Buck" O'Neil Day	2027-11-13		Lief, chat 56 (PTO-262)	Lief: November 13, his birthday and the bill text; the revisor index says November 30
+1766	date	E05855	John Jordan "Buck" O'Neil Day	2028-11-13		Lief, chat 56 (PTO-262)	Lief: November 13
+1767	rescope	E04494	American Citizenship Day	state		Lief, chat 56 (PTO-262)	a Puerto Rico holiday, not a national day
+1768	tag	E04494	American Citizenship Day	US-PR	day_off=yes	Lief, chat 56 (PTO-262)	Puerto Rico public holiday, March 2; place code added on Lief's word
+1769	move	E04494	American Citizenship Day	usobs/State & local		Lief, chat 56 (PTO-262)	the move the Fable review could not make without a tag
+1770	move	E01156	International Bow Day	celeb/Home & lifestyle/Fashion & beauty		Lief, chat 56 (PTO-262)	Lief: hair bows
