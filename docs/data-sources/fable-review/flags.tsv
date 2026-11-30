@@ -1,0 +1,117 @@
+# PTO-227, chat 55: what the Fable review found and did not change (dates, names, tiers, entries that are not a day). A model's knowledge, not a checked source.
+slice	event	name	finding
+01	E00090	Free Trade Day	Likely garble of Fair Trade Day (E00083), same date; probable duplicate
+01	E00447	Stop Food Waste Day	Wrong date: last Wednesday of April, 04-28 in 2027
+01	E00173	International Homeless Animals Day	Wrong date: third Saturday of August, 08-21 in 2027
+01	E00181	International Noise Awareness Day	Wrong date: last Wednesday of April, 04-28 in 2027
+01	E00278	National Family Health History Day	Wrong date: falls on Thanksgiving, 11-25 in 2027
+01	E00308	National Kick Butts Day	Superseded name; Kick Butts Day became Take Down Tobacco (E00451)
+01	E02187	National Gluten-Free Day	Date looks wrong: National Gluten-Free Day is 01-13
+01	E00101	Global Omega-3 Day™	Name carries a trademark symbol; should be Global Omega-3 Day
+01	E00469	Urticaria day	Name should be World Urticaria Day
+01	E00269	National Depression Screening Day	Wrong date: Thursday of first full October week, 10-07 in 2027
+02	E00160	International Day of Pink	Day of Pink is second Wednesday of April: 04-14 in 2027
+02	E00185	International Race Relations Day	Same as UN Elimination of Racial Discrimination Day; likely duplicate
+02	E01129	Iditarod Trail Sled Dog Race	Iditarod starts first Saturday of March: 03-06 in 2027
+03	E02229	National Haiku Poetry Day	Date should be 04-17 (International Haiku Poetry Day)
+03	E01946	National Dance Day	Third Saturday of September; 2027 date is 09-18
+03	E03817	World Tb-303 Appreciation day	303 Day is 03-03; name should read "World TB-303 Appreciation Day"
+03	E04551	Mummer's Parade	Name should be "Mummers Parade" (no apostrophe)
+03	E01490	National Ai Day	Name should be "National AI Day"
+03	E01316	Iris Film Festival	Multi-day film festival (Iris Prize, Cardiff), not a named day
+03	E01231	International Ideas Month	Month-long observance (March); belongs under months, not a day
+03	E01355	Language Day	Vague name; should be "International Mother Language Day"
+04	E03811	World Statistics Day	Held every five years (2025, 2030); no 2027 or 2028 occurrence
+04	E00670	Astronomy Day	Always a Saturday; 05-03-2027 is Monday (2025 date); likely 05-15
+04	E00890	DiscoverE Girl Day	Thursday of Engineers Week; 2027 should be 02-25
+04	E02120	National Fossil Day	Wednesday of Earth Science Week; 2027 should be 10-13
+04	E03777	World Quark Day	Quark here is the dairy cheese, not physics; belongs in Food & drink
+04	E00922	Eat Brussel Sprouts Day	Name misspelled; should be Eat Brussels Sprouts Day
+05	E03013	National Taco Day	National Taco Day moved to first Tuesday of October: 10-05 in 2027
+05	E02133	National French Fry Day	National French Fry Day moved to second Friday of July: 07-09 in 2027
+05	E01913	National Creme Brûlée Day	name should read National Crème Brûlée Day
+05	E01779	National Chicken Lady Day	honors a person (Marthenia Dupree), not a food; category doubtful
+05	E00725	Bitcoin Pizza Day	crypto anniversary, not a food day; category doubtful
+05	E02741	National Pork Rind Day	Pork Rind Day follows Super Bowl Sunday; verify 02-05 for 2027
+06	E03422	Second Second Half of the Year Day	Garbled name; should be "Second Half of the Year Day"
+06	E03433	Shampoo Week	A week-long observance, not a single day
+07	E03562	The 1940 Centennial	Not a real recurring day; looks like a one-off entry
+07	E02311	National I LOVE My feet Day	Name casing garbled; should be "National I Love My Feet Day"
+08	E00615	Agriculture and Labor Day	Haiti public holiday (May 1), not a profession day; no Haiti path
+08	E00658	Armenian Appreciation Day	Ethnic appreciation day, not a profession; needs a better home
+08	E00863	Day of Fraternity and Cohesion	Algerian national day (Feb 22), not a kindness novelty day
+08	E00906	Dr. Mark A. Groh Cardiothoracic Surgeon Appreciation Day	One-off local proclamation for one surgeon; likely not a recurring day
+08	E02700	National Pharmacy Technician Day	Third Tuesday of October; 2027 date should be 10-19
+08	E03854	Boss's Day	10-16-2027 is a Saturday; usually observed Friday 10-15
+09	E02429	National Leon Day	Leon Day (06-25) is "Noel" backwards, Christmas countdown; not a name day
+09	E00741	Boston Tea Party Anniversary	Wrong date: Boston Tea Party anniversary is 12-16, not 01-01
+09	E01156	International Bow Day	Likely about ribbon/hair bows (fashion), not archery; verify category
+09	E03815	World Tai Chi and Qigong Day	Date: last Saturday of April, 04-24 in 2027
+09	E01291	International Surfing Day	Date: third Saturday of June, 06-19 in 2027
+09	E00822	College Colors Day	Date likely Friday before Labor Day, 09-03 in 2027
+10	E04101	Ascension of Bahau'llah	Misspelled name; should be "Ascension of Bahá'u'lláh"
+10	E04130	Feast of the Annunciation	2027: Mar 25 is Holy Thursday; feast transfers to 04-05
+10	E04155	Jesus' Birthday	Not a separate day; duplicate of Christmas Day
+10	E04221	St Bartholomew History	Garbled name; should be "St Bartholomew's Day"
+10	E04222	St James TG	Garbled name; should be "St James's Day"
+10	E04223	St John History	Garbled name; should be "St John's Day" (St John the Evangelist)
+10	E04200	Penumbral lunar eclipse (visible from parts of the US)	Jul 6, 2028 eclipse is partial, not penumbral; not visible from mainland US
+10	E04270	Preakness Stakes	Wrong date: 05-23 is a Sunday; Preakness 2027 is 05-15
+10	E04855	Army-Navy Game	Wrong date: Army-Navy is second Saturday of December, 12-11 in 2027
+10	E04936	FIVB Women's Volleyball World Cup begins (USA and Canada)	Name: 2027 event is the FIVB Women's World Championship, not World Cup (also E04937)
+11	E04902	Winter Olympics close (French Alps)	No Winter Olympics in 2028; French Alps Games are February 2030
+11	E04903	Winter Olympics open (French Alps)	No Winter Olympics in 2028; French Alps Games are February 2030
+11	E04975	AFC Asian Cup begins (Saudi Arabia)	Wrong date: 2027 AFC Asian Cup runs 01-07 to 02-05, 2027
+11	E04976	AFC Asian Cup final (Saudi Arabia)	Wrong date: 2027 AFC Asian Cup final is 2027 02-05
+11	E04454	World Meditation Day	UN World Meditation Day is 12-21; 05-21 is the unofficial day
+11	E04575	Presidential Inauguration Day	No inauguration in 2027 or 2028; next is 01-20, 2029
+11	E01968	National Defense Transportation Day	Wrong date: third Friday of May 2027 is 05-21
+12	E05465	Csar Chvez Day (incorp: Farmworkers Day)	Garbled name; should be "César Chávez Day" (accents lost)
+12	E05495	December 25 (Friday observance)	Not a named day; this is Tennessee's Christmas Day observance
+12	E05383	Christmas Eve and Day after Christmas	Overlaps E04062 and E04065 for NC; 12-22 date doubtful
+12	E05329	Cape Verdian Recognition Week	Spelling: likely "Cape Verdean Recognition Week"
+13	E05630	Fibrodysplasia Ossificans Progressive Awareness Day	Misspelled name: should be "Fibrodysplasia Ossificans Progressiva Awareness Day"
+13	E05699	General John Stark Day	Date looks wrong: NH statute sets fourth Monday in April (04-26 in 2027)
+13	E05855	John Jordan "Buck" O'Neil Day	Date looks wrong: Missouri's Buck O'Neil Day is November 13, his birthday (11-13)
+13	E05857	John Sevier Day	Date looks wrong: John Sevier Day is September 23, his birthday (09-23)
+13	E05821	Indigenous Peoples' Day	Places list is truncated ("US-O"); state tags incomplete
+13	E05841	January 1 (Friday observance)	Not a named day: it is the New Year's Day holiday observance
+13	E05741	Half-staff flag observance (September 11)	Not a named day: a flag instruction; overlaps Missouri's September 11 days
+13	E06752	Gold Star families recognition; landmark illumination on Memorial Day	Not a named day: a statute description tied to Memorial Day
+14	E05996	Memorial or Decoration Day	Federal Memorial Day entered as Michigan state day; likely duplicate of federal entry
+14	E06247	Partisan Primary Election Day	Wisconsin partisan primary is held in even years only; no 2027 date
+14	E04085	Primary Election Day	Wisconsin 09-14 is obsolete (primary moved to August, even years); Indiana 05-04 is municipal primary only
+14	E05941	Lucy Stone Day	Lucy Stone Day in Massachusetts is August 13 (her birthday), not 03-08; verify
+14	E06086	National Cancer Survivors Day	National Cancer Survivors Day is first Sunday of June: 06-06 in 2027 (06-07 is 2026)
+14	E06102	National Rural Health Day	National Rural Health Day is third Thursday of November: 11-18 in 2027 (11-19 is 2026)
+14	E06210	Ombuds Day	Ombuds Day is second Thursday of October: 10-14 in 2027 (10-08 is 2026)
+14	E06231	Ostomy Awareness Day	Ostomy Awareness Day is first Saturday of October: 10-02 in 2027 (10-03 is 2026)
+15	E06464	Shrove Tuesday / Mardi Gras	Wrong date: Mardi Gras 2027 is 02-09 (Ash Wednesday 02-10)
+15	E06353	Rare Disease Day	Date looks wrong: Rare Disease Day is last day of February (02-28)
+15	E06392	Ronshay Dugans Act	Name is a statute title; the Florida observance is Drowsy Driving Prevention Week
+15	E06701	Woman Police Officer of the Year Award	Not a day: an award named in NJ statute, no observance
+15	E06444	Second Monday in October holiday	Placeholder name; this is Wisconsin's Columbus Day / Indigenous Peoples' Day holiday
+15	E06559	Thanksgiving Eve (4 hours)	Garbled name: should be "Thanksgiving Eve"; half-day state leave, not a named day
+15	E06651	Virginia Championship Applebutter Making Contest	An annual contest event, not an observance day
+15	E06404	Saint Jean de Baptiste Day	Name garbled: correct form is "Saint Jean-Baptiste Day" (see E06405)
+15	E06686	Welcome Home Vietnam Veterans Day	Places truncated ("US-S"); overlaps E06646 Vietnam Veterans Day (CA in both, 03-30)
+15	E06707	Women Veterans Recognition Day	Places list truncated ("US-T"); restore full state code(s)
+16	E04034	Discovery Day	Two different holidays in one entry: Yukon Discovery Day (08-16) and Newfoundland's, now named June Holiday, observed Monday nearest June 24 (06-21 in 2027); split
+16	E04038	Heritage Day	Two different holidays in one entry: Nova Scotia Heritage Day (02-15) and Alberta Heritage Day (08-02); split
+16	E04781	Korean Thanksgiving	Chuseok itself is 09-15 in 2027 (holiday period 09-14 to 09-16); Korean New Year entry uses the day itself
+16	E04716	First Monday in August	Name is a rule, not a name: August Bank Holiday
+16	E04717	First Monday in June	Name is a rule, not a name: June Bank Holiday
+16	E04718	First Monday in May	Name is a rule, not a name: May Bank Holiday (May Day)
+16	E04719	Last Monday in October	Name is a rule, not a name: October Bank Holiday
+16	E04656	National Holiday	Generic name; this is German Unity Day
+16	E04634	Bundesfeiertag	German-only name; English name is Swiss National Day
+16	E04672	Día de la Constitución Española	Spanish-only name; English name is Constitution Day
+16	E04674	Fiesta Nacional de España	Spanish-only name; English name is National Day of Spain (Fiesta Nacional)
+16	E04749	Liberation from Nazi-Fascism (1945)	Awkward name; commonly Liberation Day (Festa della Liberazione)
+01	E00439	Smart Irrigation Month	proposed move to months/Other US observances/Nature, food & fun not made: a day cannot sit among months
+01	E00438	Sleep Awareness Month	proposed move to months/Other US observances/Health & medical not made: a day cannot sit among months
+02	E00895	Dog House Repair Month	proposed move to months/Other US observances/Nature, food & fun not made: a day cannot sit among months
+05	E01781	National Chicken Month	proposed move to months/Other US observances/Nature, food & fun not made: a day cannot sit among months
+06	E03222	No Shave November	proposed move to months/Other US observances/Health & medical not made: a day cannot sit among months
+09	E02269	National Hobby Month	proposed move to months/Other US observances/Nature, food & fun not made: a day cannot sit among months
+11	E04494	American Citizenship Day	proposed move to usobs/State & local not made: no state tag
