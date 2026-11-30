@@ -1645,3 +1645,128 @@ n	action	event	name	to	value	decided	note
 1637	merge	E03592	Truman Day	E04092		Lief, chat 55 (PTO-227)	same observance already in the target category (main session)
 1638	merge	E03640	West Virginia Day	E04095		Lief, chat 55 (PTO-227)	same observance already in the target category (main session)
 1639	merge	E00021	Battle of San Jacinto	E03404		Lief, chat 55 (PTO-227)	same observance already in the target category (main session)
+1640	date	E00447	Stop Food Waste Day	2027-04-28		Lief, chat 56 (PTO-262)	last Wednesday of April
+1641	date	E00447	Stop Food Waste Day	2028-04-26		Lief, chat 56 (PTO-262)	last Wednesday of April
+1642	date	E00173	International Homeless Animals Day	2027-08-21		Lief, chat 56 (PTO-262)	third Saturday of August
+1643	date	E00173	International Homeless Animals Day	2028-08-19		Lief, chat 56 (PTO-262)	third Saturday of August
+1644	date	E00181	International Noise Awareness Day	2027-04-28		Lief, chat 56 (PTO-262)	last Wednesday of April
+1645	date	E00181	International Noise Awareness Day	2028-04-26		Lief, chat 56 (PTO-262)	last Wednesday of April
+1646	date	E00278	National Family Health History Day	2027-11-25		Lief, chat 56 (PTO-262)	Thanksgiving Day
+1647	date	E00278	National Family Health History Day	2028-11-23		Lief, chat 56 (PTO-262)	Thanksgiving Day
+1648	date	E00269	National Depression Screening Day	2027-10-07		Lief, chat 56 (PTO-262)	Thursday of the first full week of October
+1649	date	E00269	National Depression Screening Day	2028-10-05		Lief, chat 56 (PTO-262)	Thursday of the first full week of October
+1650	date	E00160	International Day of Pink	2027-04-14		Lief, chat 56 (PTO-262)	second Wednesday of April
+1651	date	E00160	International Day of Pink	2028-04-12		Lief, chat 56 (PTO-262)	second Wednesday of April
+1652	date	E01129	Iditarod Trail Sled Dog Race	2027-03-06		Lief, chat 56 (PTO-262)	first Saturday of March
+1653	date	E01129	Iditarod Trail Sled Dog Race	2028-03-04		Lief, chat 56 (PTO-262)	first Saturday of March
+1654	date	E01946	National Dance Day	2027-09-18		Lief, chat 56 (PTO-262)	third Saturday of September
+1655	date	E01946	National Dance Day	2028-09-16		Lief, chat 56 (PTO-262)	third Saturday of September
+1656	date	E03817	World Tb-303 Appreciation day	2027-03-03		Lief, chat 56 (PTO-262)	303 Day is March 3
+1657	date	E03817	World Tb-303 Appreciation day	2028-03-03		Lief, chat 56 (PTO-262)	303 Day is March 3
+1658	date	E00670	Astronomy Day	2027-05-08		Lief, chat 56 (PTO-262)	Astronomical League dates, by web search
+1659	date	E00670	Astronomy Day	2028-04-29		Lief, chat 56 (PTO-262)	Astronomical League dates, by web search
+1660	date	E00890	DiscoverE Girl Day	2027-02-25		Lief, chat 56 (PTO-262)	Thursday of Engineers Week
+1661	date	E02120	National Fossil Day	2027-10-13		Lief, chat 56 (PTO-262)	Wednesday of Earth Science Week
+1662	date	E02120	National Fossil Day	2028-10-11		Lief, chat 56 (PTO-262)	Wednesday of Earth Science Week
+1663	date	E03013	National Taco Day	2027-10-05		Lief, chat 56 (PTO-262)	first Tuesday of October since 2024
+1664	date	E03013	National Taco Day	2028-10-03		Lief, chat 56 (PTO-262)	first Tuesday of October since 2024
+1665	date	E02133	National French Fry Day	2027-07-09		Lief, chat 56 (PTO-262)	second Friday of July since 2022
+1666	date	E02133	National French Fry Day	2028-07-14		Lief, chat 56 (PTO-262)	second Friday of July since 2022
+1667	date	E02741	National Pork Rind Day	2027-02-14		Lief, chat 56 (PTO-262)	Super Bowl Sunday (sports.tsv)
+1668	date	E02741	National Pork Rind Day	2028-02-13		Lief, chat 56 (PTO-262)	Super Bowl Sunday (sports.tsv)
+1669	date	E02700	National Pharmacy Technician Day	2027-10-19		Lief, chat 56 (PTO-262)	third Tuesday of October
+1670	date	E02700	National Pharmacy Technician Day	2028-10-17		Lief, chat 56 (PTO-262)	third Tuesday of October
+1671	date	E03854	Boss's Day	2027-10-15		Lief, chat 56 (PTO-262)	October 16 is a Saturday in 2027; observed the Friday
+1672	date	E00741	Boston Tea Party Anniversary	2027-12-16		Lief, chat 56 (PTO-262)	December 16, 1773
+1673	date	E00741	Boston Tea Party Anniversary	2028-12-16		Lief, chat 56 (PTO-262)	December 16, 1773
+1674	date	E03815	World Tai Chi and Qigong Day	2027-04-24		Lief, chat 56 (PTO-262)	last Saturday of April
+1675	date	E03815	World Tai Chi and Qigong Day	2028-04-29		Lief, chat 56 (PTO-262)	last Saturday of April
+1676	date	E01291	International Surfing Day	2027-06-19		Lief, chat 56 (PTO-262)	third Saturday of June
+1677	date	E01291	International Surfing Day	2028-06-17		Lief, chat 56 (PTO-262)	third Saturday of June
+1678	date	E00822	College Colors Day	2027-09-03		Lief, chat 56 (PTO-262)	Friday before Labor Day
+1679	date	E00822	College Colors Day	2028-09-01		Lief, chat 56 (PTO-262)	Friday before Labor Day
+1680	date	E04130	Feast of the Annunciation	2027-04-05		Lief, chat 56 (PTO-262)	March 25, 2027 is Holy Thursday; the feast transfers
+1681	date	E04454	World Meditation Day	2027-12-21		Lief, chat 56 (PTO-262)	UN World Meditation Day is December 21
+1682	date	E04454	World Meditation Day	2028-12-21		Lief, chat 56 (PTO-262)	UN World Meditation Day is December 21
+1683	date	E01968	National Defense Transportation Day	2027-05-21		Lief, chat 56 (PTO-262)	third Friday of May
+1684	date	E01968	National Defense Transportation Day	2028-05-19		Lief, chat 56 (PTO-262)	third Friday of May
+1685	date	E06086	National Cancer Survivors Day	2027-06-06		Lief, chat 56 (PTO-262)	first Sunday of June; the table held the 2026 date
+1686	date	E06086	National Cancer Survivors Day	2028-06-04		Lief, chat 56 (PTO-262)	first Sunday of June; the table held the 2026 date
+1687	date	E06102	National Rural Health Day	2027-11-18		Lief, chat 56 (PTO-262)	third Thursday of November; the table held the 2026 date
+1688	date	E06102	National Rural Health Day	2028-11-16		Lief, chat 56 (PTO-262)	third Thursday of November; the table held the 2026 date
+1689	date	E06210	Ombuds Day	2027-10-14		Lief, chat 56 (PTO-262)	second Thursday of October; the table held the 2026 date
+1690	date	E06210	Ombuds Day	2028-10-12		Lief, chat 56 (PTO-262)	second Thursday of October; the table held the 2026 date
+1691	date	E06231	Ostomy Awareness Day	2027-10-02		Lief, chat 56 (PTO-262)	first Saturday of October; the table held the 2026 date
+1692	date	E06231	Ostomy Awareness Day	2028-10-07		Lief, chat 56 (PTO-262)	first Saturday of October; the table held the 2026 date
+1693	date	E06464	Shrove Tuesday / Mardi Gras	2027-02-09		Lief, chat 56 (PTO-262)	the day before Ash Wednesday
+1694	date	E06464	Shrove Tuesday / Mardi Gras	2028-02-29		Lief, chat 56 (PTO-262)	the day before Ash Wednesday
+1695	date	E06353	Rare Disease Day	2027-02-28		Lief, chat 56 (PTO-262)	last day of February, as the statute says
+1696	date	E06353	Rare Disease Day	2028-02-29		Lief, chat 56 (PTO-262)	last day of February, as the statute says
+1697	date	E04781	Korean Thanksgiving	2027-09-15		Lief, chat 56 (PTO-262)	Chuseok itself, not the first day of the holiday period
+1698	date	E04781	Korean Thanksgiving	2028-10-03		Lief, chat 56 (PTO-262)	Chuseok itself, not the first day of the holiday period
+1699	undate	E02229	National Haiku Poetry Day	2027-04-18		Lief, chat 56 (PTO-262)	the day is April 17
+1700	undate	E02229	National Haiku Poetry Day	2028-04-18		Lief, chat 56 (PTO-262)	the day is April 17
+1701	undate	E02429	National Leon Day	2027-11-08		Lief, chat 56 (PTO-262)	Leon Day is June 25 (Noel backwards)
+1702	undate	E02429	National Leon Day	2028-11-08		Lief, chat 56 (PTO-262)	Leon Day is June 25 (Noel backwards)
+1703	undate	E06247	Partisan Primary Election Day	2027-08-10		Lief, chat 56 (PTO-262)	the partisan primary is held in even years only
+1704	undate	E04085	Primary Election Day	2027-09-14		Lief, chat 56 (PTO-262)	Wisconsin: the September primary is obsolete
+1705	undate	E04085	Primary Election Day	2028-09-12		Lief, chat 56 (PTO-262)	Wisconsin: the September primary is obsolete
+1706	rename	E00101	Global Omega-3 Day™	Global Omega-3 Day	alias=no	Lief, chat 56 (PTO-262)	trademark symbol
+1707	rename	E00469	Urticaria day	World Urticaria Day		Lief, chat 56 (PTO-262)	
+1708	rename	E04551	Mummer's Parade	Mummers Parade	alias=no	Lief, chat 56 (PTO-262)	no apostrophe
+1709	rename	E01490	National Ai Day	National AI Day	alias=no	Lief, chat 56 (PTO-262)	casing
+1710	rename	E00922	Eat Brussel Sprouts Day	Eat Brussels Sprouts Day	alias=no	Lief, chat 56 (PTO-262)	spelling
+1711	rename	E01913	National Creme Brûlée Day	National Crème Brûlée Day	alias=no	Lief, chat 56 (PTO-262)	accent
+1712	rename	E03422	Second Second Half of the Year Day	Second Half of the Year Day	alias=no	Lief, chat 56 (PTO-262)	garbled
+1713	rename	E02311	National I LOVE My feet Day	National I Love My Feet Day	alias=no	Lief, chat 56 (PTO-262)	casing
+1714	rename	E03817	World Tb-303 Appreciation day	World TB-303 Appreciation Day	alias=no	Lief, chat 56 (PTO-262)	casing
+1715	rename	E04101	Ascension of Bahau'llah	Ascension of Bahá'u'lláh	alias=no	Lief, chat 56 (PTO-262)	spelling
+1716	rename	E04221	St Bartholomew History	St Bartholomew's Day	alias=no	Lief, chat 56 (PTO-262)	garbled
+1717	rename	E04222	St James TG	St James's Day	alias=no	Lief, chat 56 (PTO-262)	garbled
+1718	rename	E04223	St John History	St John's Day	alias=no	Lief, chat 56 (PTO-262)	garbled
+1719	rename	E05465	Csar Chvez Day (incorp: Farmworkers Day)	César Chávez Day	alias=no	Lief, chat 56 (PTO-262)	accents lost in the harvest
+1720	rename	E05329	Cape Verdian Recognition Week	Cape Verdean Recognition Week	alias=no	Lief, chat 56 (PTO-262)	spelling
+1721	rename	E06559	Thanksgiving Eve (4 hours)	Thanksgiving Eve	alias=no	Lief, chat 56 (PTO-262)	the hours are not part of the name
+1722	rename	E06392	Ronshay Dugans Act	Drowsy Driving Prevention Week		Lief, chat 56 (PTO-262)	the old name is the statute title
+1723	rename	E04716	First Monday in August	August Bank Holiday	alias=no	Lief, chat 56 (PTO-262)	the name was a rule
+1724	rename	E04717	First Monday in June	June Bank Holiday	alias=no	Lief, chat 56 (PTO-262)	the name was a rule
+1725	rename	E04718	First Monday in May	May Bank Holiday	alias=no	Lief, chat 56 (PTO-262)	the name was a rule
+1726	rename	E04719	Last Monday in October	October Bank Holiday	alias=no	Lief, chat 56 (PTO-262)	the name was a rule
+1727	rename	E04656	National Holiday	German Unity Day		Lief, chat 56 (PTO-262)	generic name
+1728	rename	E04634	Bundesfeiertag	Swiss National Day		Lief, chat 56 (PTO-262)	English name
+1729	rename	E04672	Día de la Constitución Española	Constitution Day		Lief, chat 56 (PTO-262)	English name
+1730	rename	E04674	Fiesta Nacional de España	National Day of Spain		Lief, chat 56 (PTO-262)	English name
+1731	rename	E04749	Liberation from Nazi-Fascism (1945)	Liberation Day		Lief, chat 56 (PTO-262)	common name
+1732	merge	E00308	National Kick Butts Day	E00451		Lief, chat 56 (PTO-262)	Kick Butts Day was renamed Take Down Tobacco
+1733	merge	E00090	Free Trade Day	E00083		Lief, chat 56 (PTO-262)	a garble of Fair Trade Day on the same date
+1734	merge	E00185	International Race Relations Day	E04316		Lief, chat 56 (PTO-262)	the same UN day
+1735	merge	E06404	Saint Jean de Baptiste Day	E06405		Lief, chat 56 (PTO-262)	the same day, name garbled
+1736	merge	E05630	Fibrodysplasia Ossificans Progressive Awareness Day	E05629		Lief, chat 56 (PTO-262)	the same day, name misspelled
+1737	merge	E06444	Second Monday in October holiday	E05384		Lief, chat 56 (PTO-262)	Wisconsin's second Monday in October holiday is Columbus Day
+1738	undate	E00451	Take Down Tobacco National Day of Action	2027-03-20		Lief, chat 56 (PTO-262)	the merged Kick Butts date
+1739	undate	E00451	Take Down Tobacco National Day of Action	2028-03-20		Lief, chat 56 (PTO-262)	the merged Kick Butts date
+1740	undate	E00083	Fair Trade Day	2028-05-08		Lief, chat 56 (PTO-262)	the merged Free Trade Day date
+1741	unalias	E00083	Fair Trade Day	Free Trade Day		Lief, chat 56 (PTO-262)	a garble, not a name
+1742	unalias	E06405	Saint Jean-Baptiste Day	Saint Jean de Baptiste Day		Lief, chat 56 (PTO-262)	a garble, not a name
+1743	unalias	E05629	Fibrodysplasia Ossificans Progressiva Awareness Day	Fibrodysplasia Ossificans Progressive Awareness Day		Lief, chat 56 (PTO-262)	a misspelling
+1744	unalias	E05384	Christopher Columbus Day	Second Monday in October holiday		Lief, chat 56 (PTO-262)	a rule, not a name
+1745	drop	E04155	Jesus' Birthday			Lief, chat 56 (PTO-262)	Christmas Day itself
+1746	drop	E01316	Iris Film Festival			Lief, chat 56 (PTO-262)	a film festival, not a day
+1747	drop	E03562	The 1940 Centennial			Lief, chat 56 (PTO-262)	a one-off, not a recurring day
+1748	drop	E00906	Dr. Mark A. Groh Cardiothoracic Surgeon Appreciation Day			Lief, chat 56 (PTO-262)	a one-off local proclamation
+1749	drop	E03811	World Statistics Day			Lief, chat 56 (PTO-262)	held every five years; none in 2027 or 2028 (next 2030)
+1750	drop	E05996	Memorial or Decoration Day			Lief, chat 56 (PTO-262)	the federal Memorial Day entered as a Michigan day
+1751	drop	E05495	December 25 (Friday observance)			Lief, chat 56 (PTO-262)	Tennessee's Christmas observance, not a named day
+1752	drop	E05841	January 1 (Friday observance)			Lief, chat 56 (PTO-262)	Tennessee's New Year's observance, not a named day
+1753	drop	E05383	Christmas Eve and Day after Christmas			Lief, chat 56 (PTO-262)	North Carolina's three-day Christmas closing, carried by state_closings.tsv and Christmas Eve (E04062)
+1754	drop	E06752	Gold Star families recognition; landmark illumination on Memorial Day			Lief, chat 56 (PTO-262)	a statute description, not a day
+1755	drop	E05741	Half-staff flag observance (September 11)			Lief, chat 56 (PTO-262)	a flag instruction, not a day
+1756	drop	E06701	Woman Police Officer of the Year Award			Lief, chat 56 (PTO-262)	an award, not a day
+1757	drop	E06651	Virginia Championship Applebutter Making Contest			Lief, chat 56 (PTO-262)	a contest, not a day
+1758	move	E03777	World Quark Day	celeb/Food & drink/Snacks & sides		Lief, chat 56 (PTO-262)	quark is the cheese
+1759	move	E01779	National Chicken Lady Day	celeb/People & appreciation/Kindness & positivity		Lief, chat 56 (PTO-262)	honors a person, not a food
+1760	move	E00725	Bitcoin Pizza Day	celeb/Home & lifestyle/Money & shopping		Lief, chat 56 (PTO-262)	a bitcoin anniversary
+1761	move	E00615	Agriculture and Labor Day	celeb/Places & history/Anniversaries & history		Lief, chat 56 (PTO-262)	a public holiday of Haiti
+1762	move	E00658	Armenian Appreciation Day	celeb/Places & history/Anniversaries & history		Lief, chat 56 (PTO-262)	not a profession
+1763	move	E00863	Day of Fraternity and Cohesion	celeb/Places & history/Anniversaries & history		Lief, chat 56 (PTO-262)	a national day of Algeria
+1764	move	E02429	National Leon Day	celeb/Home & lifestyle/Holidays & seasons		Lief, chat 56 (PTO-262)	a Christmas countdown, not a name day
