@@ -2,13 +2,13 @@
 
 The one state file, rewritten by Claude at the close of each session (skill `pto-close`). Procedure: `CLAUDE.md`. What each file
 is: `README.md`. Standing rules and style: `docs/working-agreement.md`. Rows and statuses: `python3 tools/pto orient`.
-Last updated: 11/29/2026 (chat 54: PTO-185 built, reviewed by Lief and published as v0.7.71; PTO-221 opened for the state day-off data).
+Last updated: 11/29/2026 (chat 54: PTO-185 and PTO-221 built; v0.7.72 is live).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.7.71**, version id `1796000121-d298`. The next publish label is **v0.7.72**.
+- Live version: **v0.7.72**, version id `1796000992-bf0b`. The next publish label is **v0.7.73**.
 - The page shows its label under its title. Every publish is in `publishes.tsv`. `v0.4.a` is the fallback page.
 
 ## The state days (PTO-219, chat 52)
@@ -19,20 +19,19 @@ Last updated: 11/29/2026 (chat 54: PTO-185 built, reviewed by Lief and published
 - `python3 tools/state_merge.py <folder of a build without state days>` rewrites the table. It is not part of the build.
 - Lief opened this chat as chat 51; the record already closed a chat 51, so the record calls this one 52.
 
-## Next chat opens here
+## Where the work stands
 
-1. PTO-221, on his word: the state's days off in Employer Holidays come from https://www.incorp.com/state-holidays-closings
-   (one page, all states: each state's added closings and the federal holidays it stays open on). Plan put to him in chat 54:
-   a table `build/source/state_closings.tsv` (state, name, rule, kind add or open), read in place of the harvest's dayoff
-   column and the day_off tags; the state's schedule then leaves out the federal holidays the state stays open on.
-   `decisions/PTO-221.md` has four states read as samples.
-2. PTO-185 is good on his word (v0.7.71), pending a 0.8 review. Then PTO-017 and PTO-122, which wait on his decisions.
-3. PTO-218 (2.0): the scheduled pull. A one-time task rechecks West Virginia on 12/06/2026.
+1. PTO-221 (Done, v0.7.72, unreviewed): a state's schedule in Employer Holidays reads `build/source/state_closings.tsv`, from
+   https://www.incorp.com/state-holidays-closings. The readings taken are the last entry of `decisions/PTO-221.md`.
+2. PTO-185 is good on his word, pending a 0.8 review; the second click goes back to the set before (v0.7.72).
+3. In his order next: PTO-017 and PTO-122, which wait on his decisions. PTO-218 (2.0): the scheduled pull; a one-time task
+   rechecks West Virginia on 12/06/2026.
 
 ## Outstanding questions
 
-1. PTO-221: his go on the plan above.
-2. Until PTO-221 is built the state schedules offer the harvest's days off, wrong for Wisconsin (23) and California (22).
+1. PTO-221, his to confirm or reverse: days a Governor sets each year are entered on their usual dates; half days, partial-staffing
+   days (Texas) and days for part of a state are left out; a state day with no event on its date shows no name in Day details.
+2. `state_closings.tsv` is a small model's reading of one page, checked against the page's 2027 dates; 2028 is computed.
 3. `state_days.tsv` carries three hand edits (Oklahoma, Flag Day in New York, Montana and Texas) that a rerun of
    `tools/state_merge.py` would undo; `on` rows of `state_days_added.tsv` need dates at a rollover.
 
