@@ -6,7 +6,7 @@ PTO-198	Planner	0.7	1	Done	backlog	PTO counts differ across three connected card
 PTO-199	Planner	0.7	1	Done	backlog	Auto-plan ignores a break that joins a holiday card and a promoted event		Medium		Built v0.7.47; not reviewed. Auto-plan to build on Maxxer Days incl. hand days (PTO-195 M9), after the card functions are final
 PTO-018	Calendar	0.7	3	Merged	backlog	Split oversized novelty leaf; clean advocacy bucket	Low	Medium	S7	Merged into PTO-017 by Lief, chat 36
 PTO-185	Calendar	0.7	3	Done	backlog	State and local: the membership rule, a multi-state tag above two states, and a filter by state (multi-select)	Medium	Medium		Lief, chat 40; built with PTO-157, which stays held for it
-PTO-017	Calendar	0.7	4	Open	backlog	Category review by Lief	Low now	Low (your time)	C17	Includes the bucket cleanups, PTO-018 and the homes and lists pass of PTO-163 (Lief, chat 36)
+PTO-017	Calendar	0.7	4	Done	backlog	Category review by Lief	Low now	Low (your time)	C17	Closed by Lief, chat 55
 PTO-155	Calendar	0.7	4	Done	backlog	Event structure: permanent event ids, place tags, dates and a curation table; then category-by-category review with a pre-screen	High	High		Lief, chat 33. Replaces the 200-sample review. Carries the known data defects too.
 PTO-139	Calendar	0.7	5	Done	backlog	Break naming by tier, and a user pin of a whole subcategory to a tier	High	Medium		Rescoped by Lief, chat 36. Tiers 0 to 2 name a break; pin sits in Show on calendar, kept with the plan
 PTO-157	Calendar	0.7	5	Done	backlog	State list: legal holidays and statehood days for every US state and DC, from each state's statute	Medium	Medium		Lief, chat 33: the State & local list is thin. Includes the Patriots' Day check.
@@ -46,7 +46,7 @@ PTO-219	Calendar	0.7		Done	backlog	State days merged into the events: the PTO-15
 PTO-221	Calendar	0.7		Done	backlog	State days off in Employer Holidays: only the holidays a state recognizes statewide, from the InCorp state closings page				Lief, chat 54; source incorp.com/state-holidays-closings
 PTO-222	Maintenance	0.7		Done	backlog	One instruction file: the working agreement folded into CLAUDE.md, STATE.md cut to state, README.md for a reader				Lief, chat 54; documentation drift
 PTO-224	Calendar	0.7		Merged	backlog	Evaluate a final Fable curation pass over the events, perhaps the non-novelty days only, after PTO-017 and PTO-122 complete				Lief, chat 55: ordered outright as PTO-227
-PTO-227	Calendar	0.7		Open	backlog	Fable evaluation of every category and event, the finalized ones included: move, tag, deduplicate, consolidate or expand without further input				Lief, chat 55; the evaluation PTO-224 was to weigh, ordered outright
+PTO-227	Calendar	0.7		Done	backlog	Fable evaluation of every category and event, the finalized ones included: move, tag, deduplicate, consolidate or expand without further input				Closed by Lief, chat 55
 PTO-113	UX	0.8	1	Open	backlog	Scenario tabs polish: keep Copy to and Reset? Button format and position; rename affordance	Medium	Low-Med		Lief, v0.3.m review. Three open questions.
 PTO-144	UX	0.8	2	In progress	backlog	Header display and PTO Requests need 2027 / 2028 values	Medium	Medium		Lief, chat 29. UX to be determined
 PTO-200	Calendar	0.8	2	Open	backlog	Leif Erikson Day: a PTO Maxxer card with no PTO day, and a calendar icon		Medium		Lief, chat 41
