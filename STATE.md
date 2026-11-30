@@ -2,13 +2,13 @@
 
 The one state file, rewritten by Claude at the close of each session (skill `pto-close`). Procedure: `CLAUDE.md`. What each file
 is: `README.md`. Standing rules and style: `docs/working-agreement.md`. Rows and statuses: `python3 tools/pto orient`.
-Last updated: 11/29/2026 (chat 53: the undated rows are in, Flag Day in New York is off the default calendar; Montana's American Indian Heritage Day on the fourth Friday; published v0.7.69).
+Last updated: 11/29/2026 (chat 54: PTO-185 built and published as v0.7.70; it waits on Lief's review).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.7.69**, version id `1795997530-2a5d`. The next publish label is **v0.7.70**.
+- Live version: **v0.7.70**, version id `1795999248-e79b`. The next publish label is **v0.7.71**.
 - The page shows its label under its title. Every publish is in `publishes.tsv`. `v0.4.a` is the fallback page.
 
 ## The state days (PTO-219, chat 52)
@@ -21,21 +21,18 @@ Last updated: 11/29/2026 (chat 53: the undated rows are in, Flag Day in New York
 
 ## Next chat opens here
 
-1. PTO-185, on his word of chat 53 (`decisions/PTO-185.md`, last entry): a state selector in Employer Holidays (between the year
-   pills and the categories, fills in as he types, off by default); a multi-select state filter in Events, US Observances, State
-   and local, below the divider under the default top rows; Day details names the states of an event shared by two or fewer,
-   otherwise "multi-state". Read `docs/page-notes.md`, `docs/patterns.md` and `docs/ux-invariants.md` first; screenshots in light
-   and dark; real clicks on both controls.
+1. Lief's review of PTO-185 on v0.7.70 (Done, unreviewed): the state field and the state's schedule in Employer Holidays, the
+   filter by state in Events, State and local, and Multi-state above two states. Expect rounds; the readings taken are the last
+   entry of `decisions/PTO-185.md`.
 2. Then PTO-017 and PTO-122, which wait on his decisions.
 3. PTO-218 (2.0): the scheduled pull. A one-time task rechecks West Virginia on 12/06/2026.
 
 ## Outstanding questions
 
-1. PTO-185, not answered; the defaults in its decisions file are built if he says nothing: the Employer Holidays selector takes
-   one state, and choosing it offers that state's days off as a category beside Federal and Bank.
-2. Settled in chat 53 (`decisions/PTO-219.md`): the reviewed undated rows are in (`build/source/state_days_added.tsv`,
-   `_undated_review.tsv`); unverified rows stay as they are; Montana follows MCA 20-1-306(1)(f); New Jersey Juneteenth follows
-   the federal holiday; Flag Day in New York is a State and local event.
+1. PTO-185, his to confirm or reverse: the state's schedule is Federal plus the state's days (the tables do not say which
+   federal holidays a state leaves out); choosing another schedule unticks the state's days; the filter is not saved with a plan.
+2. The day-off column of the harvest marks school observance days as days off: 23 in Wisconsin, 22 in California (American's
+   Creed Day, Bullying Awareness Day, Day of the Teacher). Those states' schedules offer them. A correction pass, or PTO-017.
 3. `state_days.tsv` carries three hand edits (Oklahoma, Flag Day in New York, Montana and Texas) that a rerun of
    `tools/state_merge.py` would undo; `on` rows of `state_days_added.tsv` need dates at a rollover.
 
@@ -60,7 +57,7 @@ Last updated: 11/29/2026 (chat 53: the undated rows are in, Flag Day in New York
 
 ## Open gaps
 
-1. The page test covers PTO days, cards, events, reminders and Auto-plan (23 named cases); nothing tests the Events lists' look,
+1. The page test covers PTO days, cards, events, reminders and Auto-plan (23 named cases); nothing tests the state's days (PTO-185), the Events lists' look,
    the icons, the Inputs panel, accrual, the request texts or the layout. The generated sweep waits for after the release.
 2. `docs/layout.md`, `public-release.md`, `build.md`, `data-tables.md`, `what-it-is.md` and `competitors.md` date from chat 13;
    correct one when it is next touched. `data-tables.md` lists neither the `auto_*` settings nor the `holiday` rows of `icons.tsv`.
