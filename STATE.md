@@ -2,7 +2,7 @@
 
 State only: what is live, where the work stands, what waits on Lief, what is known to be missing. No rules (`CLAUDE.md`), no
 history (git, `decisions/`), no row statuses (`python3 tools/pto orient`). Brought level after every publish; `pto check` caps
-it at 60 lines. Last updated: 11/30/2026, chat 54.
+it at 60 lines. Last updated: 11/30/2026, chat 55.
 
 ## The live page
 
@@ -17,17 +17,15 @@ it at 60 lines. Last updated: 11/30/2026, chat 54.
    `build/source/state_closings.tsv`, from https://www.incorp.com/state-holidays-closings.
 2. PTO-185 (Done): good on his word, pending a 0.8 review. PTO-155 (Done): closed on his word.
 3. PTO-222 (Done, chat 54): one instruction file. `docs/working-agreement.md` is gone; its rules are in `CLAUDE.md`.
-4. PTO-017 and PTO-122: a strategy is proposed and recorded (the last entry of each row's `decisions/` file), not approved
-   and not started. The 20-event origin pilot ran: `docs/data-sources/origin-pilot/`.
+4. PTO-017 and PTO-122: the chat 54 strategy is approved (chat 55) and not yet run. PTO-224 follows them: evaluate a Fable
+   curation pass. The 20-event origin pilot ran: `docs/data-sources/origin-pilot/`.
 5. PTO-218 (2.0) is the scheduled pull; a one-time task rechecks West Virginia on 12/06/2026.
 
 ## Waiting on Lief
 
-1. PTO-017 and PTO-122, three decisions before any run: the two-pass agreement rule as the only gate on a move; search
-   scope (about 1,200 likely-founder events, or all 4,000); provenance in the tables now with its display a 0.8 row.
-2. PTO-221, to confirm or reverse (the readings are the last entry of `decisions/PTO-221.md`): days a Governor sets each year
-   are entered on their usual dates; half days, Texas's partial-staffing days and days for part of a state are left out.
-3. PTO-192: v0.7.46 is not yet reviewed. PTO-158: he may still review it.
+1. PTO-017, his question of chat 55: whether Sonnet or Opus should check the Haiku passes. Reading taken: a Sonnet check of
+   every agreed move. He may change it before or after the run.
+2. PTO-225 names the hours-based planner, PTO-050, which sits at 3.0 while PTO-225 is at 2.0.
 
 ## Known gaps
 
