@@ -2292,9 +2292,23 @@ function scnNote(kept) {
     ? "Your three scenarios and the theme are kept in this browser only. Nothing is sent anywhere."
     : "This browser is not keeping your scenarios, so they last only until this page is closed. Nothing is sent anywhere.";
 }
+// PTO-240: another tab of the page may have changed the other two plans since this one last read them, so the stored
+// list is read first and only the plan on screen (with the theme and which plan shows) is written over it.
+const scnStored = () => { let o = null; try { o = JSON.parse(localStorage.getItem(SCN_KEY)); } catch (e) { o = null; } return o && o.v === 1 && Array.isArray(o.list) ? o : null; };
+function scnTake(L, s) {
+  if (!s || typeof s !== "object") return;
+  L.name = typeof s.name === "string" && s.name.trim() ? s.name.trim().slice(0, 16) : null;
+  L.data = s.data && typeof s.data === "object" ? s.data : null;
+  L.sum = L.data && s.sum && Number.isInteger(s.sum.pto) && Number.isInteger(s.sum.off) ? { pto: s.sum.pto, off: s.sum.off } : null;
+}
+// A tab writes only when its own part changed (the plan on screen, its name, which plan shows, the theme), so a tab that
+// only redrew another tab's change never writes it back.
+const scnMine = () => JSON.stringify([SCN.cur, SCN.list[SCN.cur], ROOT.dataset.theme || null]);
 function scnWrite() {
-  const out = scnSerial(); if (out === SCN.last) return; SCN.last = out;
-  try { localStorage.setItem(SCN_KEY, out); scnNote(true); } catch (e) { scnNote(false); }
+  if (scnMine() === SCN.last) return;
+  const o = scnStored(); if (o) SCN.list.forEach((L, k) => { if (k !== SCN.cur) scnTake(L, o.list[k]); });
+  SCN.last = scnMine();
+  try { localStorage.setItem(SCN_KEY, scnSerial()); scnNote(true); } catch (e) { scnNote(false); }
 }
 // Fold what is on screen into the current scenario, then write. A scenario identical to the
 // defaults is stored as nothing at all, which is what "Empty" on its tab means.
@@ -2309,10 +2323,7 @@ function scnLoad() {
   try { raw = localStorage.getItem(SCN_KEY); scnNote(true); } catch (e) { scnNote(false); }
   try { o = raw && JSON.parse(raw); } catch (e) { o = null; }
   if (!o || o.v !== 1 || !Array.isArray(o.list)) return;
-  SCN.list.forEach((L, k) => { const s = o.list[k]; if (!s || typeof s !== "object") return;
-    L.name = typeof s.name === "string" && s.name.trim() ? s.name.trim().slice(0, 16) : null;
-    L.data = s.data && typeof s.data === "object" ? s.data : null;
-    L.sum = L.data && s.sum && Number.isInteger(s.sum.pto) && Number.isInteger(s.sum.off) ? { pto: s.sum.pto, off: s.sum.off } : null; });
+  SCN.list.forEach((L, k) => scnTake(L, o.list[k]));
   SCN.cur = [0, 1, 2].includes(o.cur) ? o.cur : 0;
   if (o.theme === "dark" || o.theme === "light") { ROOT.dataset.theme = o.theme; paintTheme(); }
 }
@@ -2341,10 +2352,10 @@ function scnArm(on) {
   paintTabs();
 }
 function scnCopyTo(k) {
-  scnKeep(); const A = SCN.list[SCN.cur], from = scnName(SCN.cur);
-  SCN.list[k].data = A.data ? JSON.parse(JSON.stringify(A.data)) : null;
-  SCN.list[k].sum = A.sum ? { pto: A.sum.pto, off: A.sum.off } : null;
-  scnArm(false); scnShow(k); toast(`Copied ${from} into ${scnName(k)}.`);
+  scnKeep(); const A = SCN.list[SCN.cur], from = scnName(SCN.cur), data = A.data ? JSON.parse(JSON.stringify(A.data)) : null;
+  scnArm(false); SCN.cur = k;   // PTO-240: plan k becomes the plan on screen before it is written, so the write keeps the copy
+  try { applyScenario(data); } catch (e) { applyScenario(null); }
+  scnKeep(); toast(`Copied ${from} into ${scnName(k)}.`);
 }
 // Renaming is the break card's affordance (PTO-004 decision 4): click the name, type, Enter or
 // click away to keep, Escape to cancel, clear it to get the default name back.
@@ -2385,6 +2396,19 @@ let scnT = 0;
 const scnSoon = () => { clearTimeout(scnT); scnT = setTimeout(scnKeep, 150); };
 for (const t of ["click", "input", "change", "keydown", "focusout"]) document.addEventListener(t, scnSoon, true);
 window.addEventListener("pagehide", scnKeep);
+// PTO-240: a change written by another tab of the page. The other two plans are taken as stored; the plan on screen is
+// drawn again when the other tab changed it; the theme follows.
+window.addEventListener("storage", ev => {
+  if (ev.key !== SCN_KEY || ev.newValue == null) return;
+  const o = scnStored(); if (!o) return;
+  const L = SCN.list[SCN.cur], was = JSON.stringify(L.data);
+  SCN.list.forEach((M, k) => scnTake(M, o.list[k]));
+  if (JSON.stringify(L.data) !== was) { clearTimeout(scnT); try { applyScenario(L.data); } catch (e) { applyScenario(null); }
+    const d = snapshot(), empty = JSON.stringify(d) === SCN_DEFAULT;   // what is drawn, folded without a write
+    L.data = empty ? null : d; L.sum = empty ? null : { pto: PTO.size, off: segments().reduce((s, x) => s + (x.b - x.a + 1), 0) }; }
+  if ((o.theme === "dark" || o.theme === "light") && o.theme !== ROOT.dataset.theme) { ROOT.dataset.theme = o.theme; paintTheme(); }
+  SCN.last = scnMine(); paintTabs();
+});
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") scnKeep(); });
 function scnInit() {
   SCN_DEFAULT = JSON.stringify(snapshot());               // taken before anything stored is drawn
@@ -2392,7 +2416,7 @@ function scnInit() {
     b.innerHTML = `<span class="sn"></span><span class="ss"></span>`; SCN_BTN.push(b); $("scn").appendChild(b); });
   scnLoad();
   if (SCN.list[SCN.cur].data) { try { applyScenario(SCN.list[SCN.cur].data); } catch (e) { applyScenario(null); } }
-  SCN.last = scnSerial(); paintTabs();
+  SCN.last = scnMine(); paintTabs();
 }
 
 $("sp-week").addEventListener("click", () => pickSched("week"));

@@ -287,6 +287,23 @@ function runSpec(spec) {
   if (!only) { ran++; checks++; await p0.evaluate(() => { T.reset(); const d = T.day, W = T.ev("World Day of War Orphans"); T.toTier(W.id, d("01/06/2027"), 2); T.pip(T.card(d("01/01/2027")), "R", 1); T.click(d("02/03/2027")); T.click(d("02/10/2027")); T.centre(T.card(d("02/10/2027"))); const id = T.remind(d("08/11/2027"), "R"); T.remPto(id); T.auto("long"); scnKeep(); window.name = T.full(); });
     const was = await p0.evaluate(() => window.name); await p0.reload(); await p0.waitForFunction(() => typeof SCN_DEFAULT !== "undefined" && SCN_DEFAULT !== ""); await p0.evaluate(`(${require("./page-lib.js").install.toString()})()`);
     const now = await p0.evaluate(() => T.full()); if (now !== was) fails.push("I9: the plan read back from the browser's storage after a reload is not the plan that was written"); await p0.evaluate(() => T.reset()); }
+  // PTO-240: two tabs of the page in one browser. Each writes only the plan it shows, and follows what the other writes.
+  if (!only) { ran++; checks++; const ld = async p => { await p.waitForFunction(() => typeof SCN_DEFAULT !== "undefined" && SCN_DEFAULT !== ""); await p.evaluate(`(${require("./page-lib.js").install.toString()})()`); };
+    await p0.evaluate(() => { T.reset(); scnKeep(); }); const p1 = await H.newPage(p0), p2 = await H.newPage(p0); await ld(p1); await ld(p2);
+    // tw: one action in a tab, then 100 ms for its write to reach the other tabs, as a person's next click would
+    const tw = async (p, f) => { const r = await p.evaluate(f); await p.waitForTimeout(100); return r; }, n = p => p.evaluate(() => SCN.list.map(L => L.sum ? L.sum.pto : 0).join(","));
+    await tw(p2, () => { scnShow(1); });                                     // tab 2 shows Plan B, tab 1 Plan A, both loaded before either plan changes
+    await tw(p1, () => { T.click(T.day("02/03/2027")); scnKeep(); });
+    await tw(p2, () => { T.click(T.day("03/03/2027")); T.click(T.day("03/10/2027")); scnKeep(); });
+    await tw(p1, () => { T.click(T.day("04/07/2027")); scnKeep(); });
+    const st = await tw(p1, () => JSON.parse(localStorage.getItem(SCN_KEY)).list.map(L => L && L.data ? L.data.pto.length : 0).join(","));
+    if (st !== "2,2,0") fails.push(`PTO-240: two tabs, the stored plans hold ${st} PTO days; tab 1 placed 2 in Plan A and tab 2 placed 2 in Plan B`);
+    const s2 = await n(p2); if (s2 !== "2,2,0") fails.push(`PTO-240: tab 2 does not follow tab 1's Plan A (${s2})`);
+    await tw(p1, () => { scnShow(1); }); const b1 = await tw(p1, () => PTO.size); if (b1 !== 2) fails.push(`PTO-240: tab 1 opens Plan B with ${b1} PTO days; tab 2 placed 2`);
+    await tw(p2, () => { T.click(T.day("05/05/2027")); scnKeep(); });
+    const b2 = await tw(p1, () => PTO.size); if (b2 !== 3) fails.push(`PTO-240: both tabs on Plan B, tab 1 shows ${b2} PTO days after tab 2 placed a third`);
+    for (const p of [p1, p2]) for (const e of p.errors) if (!/Failed to load resource/.test(e)) fails.push("PTO-240 page error: " + e);
+    await p1.close(); await p2.close(); await p0.evaluate(() => { T.reset(); scnKeep(); }); }
   const pinned = ran;
   let list = specs(); if (!FULL) list = list.filter((_, k) => k % QUICK_STEP === 0); if (only) list = list.filter(s => s.name.includes(only)); if (args.includes("--named")) list = [];
   const pages = [p0]; while (pages.length < PAGES) pages.push(await H.newPage());
