@@ -1,6 +1,6 @@
 ---
 name: pto-close
-description: Close a PTO Maxxer session - record checked, STATE.md rewritten, pushed, workbook sent. Use at the end of every chat, or when Lief asks for state to be written.
+description: Close a PTO Maxxer session - record checked, STATE.md rewritten, pushed, workbook sent. Use only when Lief ends the chat or asks for state to be written, never after a build.
 ---
 # Close the session
 
