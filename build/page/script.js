@@ -1385,6 +1385,7 @@ function holdSync() {
 }
 let sugFocus = null, sugQuiet = null;
 const SUGSHUT = new Set();   // PTO-179: years whose cards are folded away in PTO Maxxer; in memory only
+const sugPast = G => Math.max(G.b ?? G.to, G.to) < TODAY_I;
 function renderSugs() {
   const el = $("sugs"); el.innerHTML = "";
   $("sug-count").innerHTML = "";   // PTO-184 (Lief, chat 40): the header carries each year's totals
@@ -1394,8 +1395,9 @@ function renderSugs() {
   for (const G of SUGS) {
     const y = cardYear(G);
     if (!YF.sug.has(y)) continue;   // PTO-106: only the years picked on the pills; a card not listed keeps what it holds
+    if (sugPast(G)) continue;   // PTO-241 (Lief, chat 57): a card whose break is wholly past is not listed; it keeps what it holds
     nListed++;
-    if (y !== lastY) { const n = SUGS.filter(g => cardYear(g) === y).length, shut = SUGSHUT.has(y);   // PTO-179: the year heading opens and closes its cards
+    if (y !== lastY) { const n = SUGS.filter(g => cardYear(g) === y && !sugPast(g)).length, shut = SUGSHUT.has(y);   // PTO-179: the year heading opens and closes its cards
       const yh = document.createElement("h4"); yh.className = "sugyear" + (shut ? " shut" : "");
       yh.innerHTML = `<button type="button" aria-expanded="${!shut}" title="${shut ? "Click to list" : "Click to hide"} the ${y} cards"><span>${y + yearFrom(y)}</span>${shut ? `<small>${n} card${n === 1 ? "" : "s"}</small>` : ""}</button>`;
       yh.firstChild.addEventListener("click", () => { SUGSHUT.has(y) ? SUGSHUT.delete(y) : SUGSHUT.add(y); renderSugs(); });
@@ -1786,6 +1788,8 @@ function startRename(btn, x) {
   inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); done(true); } else if (e.key === "Escape") { e.preventDefault(); done(false); } });
   inp.addEventListener("blur", () => done(true));
 }
+// The names of breaks that no longer stand go; a break that keeps a past PTO day keeps its name (PTO-241).
+const brkPrune = () => { const st = new Set(segments().map(x => x.a)); for (const k of [...BRKNAME.keys()]) if (!st.has(k)) BRKNAME.delete(k); };
 function renderBlocks() {
   const bl = segments(), el = $("blocks"), sum = $("sumline");
   syncTitles(bl);
@@ -1811,7 +1815,8 @@ function renderBlocks() {
     const del = document.createElement("button");
     del.type = "button"; del.className = "bx"; del.textContent = "\u00d7";
     del.title = "Remove this break"; del.setAttribute("aria-label", `Remove ${brkTitle(x)}, ${plural(x.p.length, "PTO day")}`);
-    del.addEventListener("click", () => { x.p.forEach(unclick);   /* K8 */ BRKNAME.delete(x.a); if (curBreak === x.a) curBreak = null; ptoChanged(); });
+    del.addEventListener("click", () => { x.p.filter(k => !isPast(k)).forEach(unclick);   /* K8; PTO-241: a past day stays */ brkPrune(); if (curBreak === x.a) curBreak = null; ptoChanged(); });
+    if (x.p.every(isPast)) del.hidden = true;   // PTO-241 (Lief, chat 57): a break wholly past has nothing to remove
     if (autoBreak(x.p)) { const g = document.createElement("span"); g.className = "tag auto"; g.textContent = "Auto"; g.title = "Placed by Auto-plan. Change it and it becomes yours"; head.append(t, g, del); }
     else head.append(t, del);
     const go = document.createElement("button"); go.type = "button"; go.className = "bgo";
@@ -1832,8 +1837,9 @@ const DFULL = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Satu
 const reqDay = i => { const d = dateOf(i); return `${MSH[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()} (${DFULL[d.getDay()]})`; };
 function requestLines() {
   // PTO-008: one flat chronological list, each day with its weekday, then a single balance sentence.
-  const days = [...PTO].sort((a, b) => a - b); if (!days.length) return [];
-  const B = balance(), yrs = YEARS.filter(y => usedIn(y));
+  // PTO-241 (Lief, chat 57): days already past are taken, not requested; the request lists today and later only.
+  const days = [...PTO].filter(i => !isPast(i)).sort((a, b) => a - b); if (!days.length) return [];
+  const B = balance(), reqIn = y => days.filter(i => yearOf(i) === y).length, yrs = YEARS.filter(y => reqIn(y));
   const lines = ["I am requesting the following PTO days:", ""];
   for (const i of days) lines.push(reqDay(i));   // no bullet mark: Lief, chat 30
   lines.push("");
@@ -1842,7 +1848,7 @@ function requestLines() {
   // that year runs on (the balance on the start date and the days still to come). Pre-existing days are not listed
   // (PTO-132), but a year that holds some says so in a sentence of its own, since Available is already net of them.
   const one = yrs.length === 1, acc = S.pin.mode === "accrued";
-  for (const y of yrs) { const part = startPart(y), n = plural(one ? PTO.size : usedIn(y), "PTO day");
+  for (const y of yrs) { const part = startPart(y), n = plural(reqIn(y), "PTO day");
     if (acc && part) lines.push(`${one ? "" : `In ${y}, from`}${one ? "From" : ""} ${startLong()}${one ? "" : ","} I have ${plural(R0(startBal()), "day")} of PTO and accrue ${R0(startPer())} more${one ? " in " + y : ""}, and this request is for ${n}.`);
     else if (acc) lines.push(one ? `I accrue ${plural(R0(balIn(y, "grant")), "day")} of PTO in ${y}, and this request is for ${n}.` : `In ${y} I accrue ${plural(R0(balIn(y, "grant")), "day")} of PTO, and this request is for ${n}.`);
     else lines.push(`${one ? (part ? `From ${startLong()} I` : "I") : `For ${y}${part ? `, from ${startLong()},` : ""} I`} should have ${plural(B[y].avail, "day")} of PTO available, and this request is for ${n}.`);
@@ -1916,7 +1922,7 @@ const disarmClear = () => { const c = $("clear"); if (!c.dataset.arm) return; de
 $("clear").addEventListener("click", ev => {
   ev.stopPropagation();
   const c = $("clear");
-  if (c.dataset.arm) { [...PTO].forEach(unclick); BRKNAME.clear();   /* K7: every PTO day is cleared as if clicked */ selDay = null; curBreak = null; disarmClear(); ptoChanged(); toast("All PTO cleared."); }
+  if (c.dataset.arm) { [...PTO].filter(i => !isPast(i)).forEach(unclick); brkPrune();   /* K7: every PTO day is cleared as if clicked; PTO-241: a past day stays */ selDay = null; curBreak = null; disarmClear(); ptoChanged(); toast("All PTO cleared."); }
   else { c.dataset.arm = 1; c.setAttribute("aria-label", "Confirm clearing all PTO"); toast("Click Confirm to clear all PTO, or anywhere else to cancel."); clearTimeout(c.t); c.t = setTimeout(disarmClear, 6000); }
 });
 // backing out: Escape, or a click anywhere else

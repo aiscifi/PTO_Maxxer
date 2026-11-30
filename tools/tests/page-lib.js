@@ -164,13 +164,13 @@ async function open(opts = {}) {
   const exe = findChrome(), html = assemble(opts.script);
   const browser = await pw.chromium.launch({ ...(exe ? { executablePath: exe } : {}), args: ["--no-sandbox"] });
   const pages = [];
-  const newPage = async (with_) => {   // with_: a page whose browser context (and so its localStorage) the new page shares, as a second tab
+  const newPage = async (with_, now) => {   // with_: a page whose browser context (and so its localStorage) the new page shares, as a second tab; now: the frozen clock (PTO-241)
     const ctx = with_ ? with_.context() : await browser.newContext({ viewport: { width: 1500, height: 900 }, reducedMotion: "reduce" });
     const page = await ctx.newPage(); page.errors = [];
     page.on("pageerror", e => page.errors.push(e.message)); page.on("console", m => { if (m.type() === "error") page.errors.push(m.text()); });
     await page.route(URL + "**", r => r.fulfill({ contentType: "text/html; charset=utf-8", body: html }));
     await page.route(u => !String(u).startsWith(URL), r => r.abort());   // nothing leaves the test
-    await page.clock.setFixedTime(new Date(NOW));
+    await page.clock.setFixedTime(new Date(now || NOW));
     await page.addInitScript(() => { Element.prototype.scrollIntoView = function () {}; });   // smooth scrolling has nothing to show here
     await page.goto(URL); await page.waitForFunction(() => typeof SUGS !== "undefined" && typeof scnInit === "function" && SCN_DEFAULT !== "");
     await page.evaluate(`(${install.toString()})()`); pages.push(page); return page;
