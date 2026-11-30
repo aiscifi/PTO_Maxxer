@@ -90,7 +90,7 @@ const svgIcon = id => `<svg class="i" aria-hidden="true"><use href="#i-${id}"/><
 // Links in Day details (links.tsv: key = holiday id, "*bank" = every Federal Reserve holiday)
 const LINKS = {}; for (const l of META.links) (LINKS[l.key] = LINKS[l.key] || []).push(l);
 const BANK_BY_ID = Object.fromEntries(BANK.map(h => [h.id, h]));
-const linkOf = e => (e.bank ? LINKS[BANK_BY_ID[e.bank].of] : LINKS[e.n])?.[0];
+const linkOf = e => (e.bank ? LINKS[String(BANK_BY_ID[e.bank].of).replace(/\d+$/, "")] : LINKS[e.n])?.[0];   // PTO-242: a holiday's link by its id without the year, as bankIconOf
 // Wikipedia opens in the page's theme: explicit light/dark when the viewer chose one, otherwise automatic (follows the device).
 const wikiTheme = () => { const t = document.documentElement.dataset.theme; return t === "dark" ? 1 : t === "light" ? 0 : 2; };
 const themed = url => /^https:\/\/[a-z]+\.(m\.)?wikipedia\.org\//.test(url) ? url + (url.includes("?") ? "&" : "?") + `vectornightmode=${wikiTheme()}&minervanightmode=${wikiTheme()}` : url;
@@ -764,7 +764,7 @@ function putSnap(sc, s) { const ids = new Set();
     back(id => typeof id === "string"); } }
 function catRow(level, key, label, color, lit, onReset, all, sc) {
   const r = document.createElement("div"), open = OPEN.has(key); r.className = `node l${level}${lit ? "" : " s-off"}${LASTROW === key ? " last" : ""}`; if (color) r.style.setProperty("--c", `var(${color})`);
-  const c = CYC.get(key), mode = c ? c.mode : !isCustom(sc) ? "Default" : all && !all.noAll && all.on ? "All" : !lit ? "None" : "Custom";
+  const c = CYC.get(key), mode = c ? c.mode : !isCustom(sc) ? "Default" : all && !all.noAll && all.on && all.eq !== false ? "All" : !lit ? "None" : "Custom";
   const steps = ["Default", ...(!all ? [] : all.noAll ? ["None"] : ["All", "None"]), ...(mode === "Custom" || (c && c.snap) ? ["Custom"] : [])], next = steps[(steps.indexOf(mode) + 1) % steps.length], nm = esc(label);
   const tip = `${mode === "Default" ? "As it loads" : mode === "All" ? "Everything on the calendar" : mode === "None" ? "Nothing on the calendar" : "Your own selections"}. Click for ${next}: `
     + (next === "All" ? `everything under ${nm} on the calendar` : next === "None" ? `everything under ${nm} off the calendar` : next === "Default" ? (sc.def || `everything under ${nm} back as it loads`) : `your own selections under ${nm} again`);
@@ -838,7 +838,9 @@ function unclick(i) { if (!PTO.has(i)) return; const h = HOLD.get(i);
   unput(i);
   if (h && h.k === "e") evLost(h.id); }
 // All puts what is Off on the calendar and leaves a Major event Major; None takes everything off.
-const allOf = evs => ({ on: evs.length > 0 && evs.every(e => e.tier < T_OFF), run: on => { for (const e of evs) if (on ? e.tier >= T_OFF : e.tier < T_OFF) setEv(e, on ? T_ON : T_OFF); } });
+// eq (PTO-243): the row holds what its All step sets, every event as it loads or, where it loads Off, On Calendar; a change by hand that
+// leaves everything on but differs from that reads Custom (pto-rules section 0, rule 2).
+const allOf = evs => ({ on: evs.length > 0 && evs.every(e => e.tier < T_OFF), eq: evs.every(e => e.tier === (e.t0 < T_OFF ? e.t0 : T_ON)), run: on => { for (const e of evs) if (on ? e.tier >= T_OFF : e.tier < T_OFF) setEv(e, on ? T_ON : T_OFF); } });
 // PTO-186, PTO-189 (Lief, chat 40): one line a row, date then name, no dot, no category, no month headings; and what is on the
 // calendar comes first, above a thin rule. TOPSET holds that first group as it stood when the list was opened, so a row does not
 // jump when its state changes (ux-invariants 4); it is rebuilt the next time the list opens. Current List ("sel") is all on.
@@ -2280,7 +2282,7 @@ function applyScenario(d) {
   PERS.sort((a, b) => a.m - b.m || a.d - b.d);
   BRKNAME.clear(); for (const e of arr(d.brk)) if (Array.isArray(e) && e[1] && typeof e[1].name === "string")
     BRKNAME.set(e[0], { name: e[1].name, days: arr(e[1].days).slice(), user: !!e[1].user, pers: !!e[1].pers });
-  AUTOUNDO = null;
+  AUTOUNDO = null; STPREV = null;   // PTO-244: the state schedule's way back belongs to the plan it was taken in
   selDay = null; curBreak = null; candDays = new Set(); disarmClear();
   startYears(); prune(); renderStart(); renderSchedule(); ptoChanged(); filtersChanged(); requestAnimationFrame(startShow);
 }
