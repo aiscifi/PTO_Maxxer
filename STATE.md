@@ -2,13 +2,13 @@
 
 State only: what is live, where the work stands, what waits on Lief, what is known to be missing. No rules (`CLAUDE.md`), no
 history (git, `decisions/`), no row statuses (`python3 tools/pto orient`). Brought level after every publish; `pto check` caps
-it at 60 lines. Last updated: 11/30/2026, close of chat 57.
+it at 60 lines. Last updated: 11/30/2026, chat 58, after v0.8.a.
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.7.78**, version id `1796073836-a41b`. The next publish label is **v0.7.79**.
+- Live version: **v0.8.a**, version id `1796095229-a3a3`. The next publish label is **v0.8.b**.
 - Every publish is in `publishes.tsv`. `v0.4.a` is the fallback page.
 
 ## Where the work stands
@@ -27,12 +27,14 @@ it at 60 lines. Last updated: 11/30/2026, close of chat 57.
 6. Chat 57 (v0.7.77): PTO-240 (two tabs), PTO-263 (14 rule-dated days, curation rows 1772 to 1796), PTO-242, 243, 244,
    246, 247, 251, 252 Done. PTO-122 moved to 0.8. Discovery Day is Yukon's alone (untag action, row 1771).
    PTO-241 (v0.7.78): past PTO days stay; the HR request lists today on; wholly past cards are not listed. No 0.7 row is open.
+7. Chat 58 (v0.8.a): PTO-264, two merges (curation rows 1797 to 1804; 6,602 events). `list_files` reports the page inside
+   the artifact's own 546-byte shell, so its sha256 is not the one `publish-prep` prints; compare the body.
 
 ## Waiting on Lief
 
-1. PTO-122 (0.8): when to lift the hold on the license column. Its display on the page is PTO-261 (0.8).
-2. PTO-262: Wisconsin's dateless tag on Primary Election Day, left as is (no ruling).
-3. The reviews of chat 56 are in `docs/reviews/`; `docs/rollover.md` is now the dry-run procedure (chat 57).
+1. The proposed 0.8 order and the eight step-3 answers in `docs/reviews/external-review-0.8.md` (chat 58). The Order column
+   is unchanged until he rules. PTO-122 is toward the end of 0.8 on his word; the license column stays held.
+2. The reviews of chat 56 are in `docs/reviews/`; `docs/rollover.md` is the dry-run procedure (chat 57).
 
 ## Known gaps
 
