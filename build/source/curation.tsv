@@ -1802,3 +1802,11 @@ n	action	event	name	to	value	decided	note
 1794	date	E02868	National Salesperson Day	2028-12-08		Lief, chat 57 (PTO-263)	second Friday of December since 2010
 1795	date	E02804	National Re-gifting Day	2027-12-23		Lief, chat 57 (PTO-263)	the Thursday before Christmas
 1796	date	E02804	National Re-gifting Day	2028-12-21		Lief, chat 57 (PTO-263)	the Thursday before Christmas
+1797	merge	E03327	Programmers Day	E00871		Lief, chat 58 (PTO-264)	the same day under two names
+1798	merge	E05716	Girls and Women in Sports Day	E06094		Lief, chat 58 (PTO-264)	Georgia's and Missouri's entries are one day
+1799	date	E06094	National Girls and Women in Sports Day	2027-02-03		Lief, chat 58 (PTO-264)	first Wednesday of February (Women's Sports Foundation)
+1800	date	E06094	National Girls and Women in Sports Day	2028-02-02		Lief, chat 58 (PTO-264)	first Wednesday of February (Women's Sports Foundation)
+1801	undate	E06094	National Girls and Women in Sports Day	2027-02-01		Lief, chat 58 (PTO-264)	Missouri's first-week entry
+1802	undate	E06094	National Girls and Women in Sports Day	2027-02-04		Lief, chat 58 (PTO-264)	Georgia's first-Thursday entry
+1803	undate	E06094	National Girls and Women in Sports Day	2028-02-01		Lief, chat 58 (PTO-264)	Missouri's first-week entry
+1804	undate	E06094	National Girls and Women in Sports Day	2028-02-03		Lief, chat 58 (PTO-264)	Georgia's first-Thursday entry
