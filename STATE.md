@@ -2,13 +2,13 @@
 
 State only: what is live, where the work stands, what waits on Lief, what is known to be missing. No rules (`CLAUDE.md`), no
 history (git, `decisions/`), no row statuses (`python3 tools/pto orient`). Brought level after every publish; `pto check` caps
-it at 60 lines. Last updated: 11/30/2026, chat 58, after v0.8.a.
+it at 60 lines. Last updated: 12/02/2026, chat 58, after v0.8.b.
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.8.a**, version id `1796095229-a3a3`. The next publish label is **v0.8.b**.
+- Live version: **v0.8.b**, version id `1796254889-2c7a`. The next publish label is **v0.8.c**.
 - Every publish is in `publishes.tsv`. `v0.4.a` is the fallback page.
 
 ## Where the work stands
@@ -32,8 +32,9 @@ it at 60 lines. Last updated: 11/30/2026, chat 58, after v0.8.a.
 
 ## Waiting on Lief
 
-1. The proposed 0.8 order and the eight step-3 answers in `docs/reviews/external-review-0.8.md` (chat 58). The Order column
-   is unchanged until he rules. PTO-122 is toward the end of 0.8 on his word; the license column stays held.
+1. Step 1 of the proposed 0.8 order is built (v0.8.b, twelve rows); he paused there 'for significant adjustments'. Steps 2
+   to 12 and the eight step-3 answers in `docs/reviews/external-review-0.8.md` wait on him. The Order column is unchanged.
+   PTO-234 kept his 42px date and name fields (PTO-097); the reversal to 33px is offered. PTO-122 is toward the end of 0.8 on his word; the license column stays held.
 2. The reviews of chat 56 are in `docs/reviews/`; `docs/rollover.md` is the dry-run procedure (chat 57).
 
 ## Known gaps
