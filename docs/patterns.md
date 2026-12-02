@@ -85,9 +85,9 @@ One cell, many marks. Each mark has one meaning and one place (UX invariant 3).
 | Blue fill | Employer holiday | `.day.legal` |
 | Ink fill, "PTO" top right | PTO day | `.day.pto` |
 | Teal outline and teal tint (`--pre`, a colour no other mark uses), "PTO" top right | Pre-approved PTO ("Pre-existing" until v0.6.q): already approved, not part of the request (v0.6.m) | `.day.pre` |
-| Green stripe, bottom edge | Part of a break | `.day.str` |
+| Green stripe, bottom edge; it runs on across the gap to the next day of the same break in the same week (v0.8.b, PTO-131) | Part of a break | `.day.str`, `.day.strj` |
 | Green badge, bottom left ("3d") | First day of a break, with its length | `.badge` |
-| Dashed green outline | A break on offer, under the pointer | `.day.cand` |
+| Dashed green outline; on the selected day the amber is drawn as a ring round it (v0.8.b, PTO-207) | A break on offer, under the pointer | `.day.cand` |
 | Amber outline | The selected day | `.day.sel` |
 | Pink inset ring | Personal reminder | `.day.pers` |
 | Red inset ring | PTO ahead of accrual | `.day.ahead` |
@@ -155,3 +155,5 @@ v0.7.33 (PTO-178): an open row in the Show on calendar tree carries a cycling pi
 v0.7.35 (PTO-180): the Events panel has a title line (Events) that folds it. Under the year pills, the Current List row carries its title, the state pill (always shown) and the count, spaced evenly, all at the pill's 13px, with no dot. The state pill on every row is the size of the row's own pill (13px, 3px 10px). (v0.7.34 had no title line and an 18px row; reversed.)
 
 v0.7.70 (PTO-185): no new pattern. Employer Holidays: a text entry (row 27, 13px, `.stsel input`) with a remove mark (row 24, `.mdel`) between the year pills and the schedules; it fills in as the user types. The chosen state's schedule is one more segment of row 11 (`.pkgs label.st`; a long name is cut, the four schedules keep their width) and its days are checkbox rows (row 17). Events, State and local: the same text entry (`.stf input`) under the rule, with a choice pill in the selected look (row 12, `.stp`) for each state taken; a click removes it. Day details and the lists: the source chip (row 35) reads "Multi-state" above two states, the names in its tooltip.
+
+v0.8.b (chat 58): no new pattern. The summary line (row 8) is two rows of two at one height (PTO-231). The over-balance figure reads `--over-ink`, which closes divergence 9 (PTO-229). Text entries stand at three heights: 27px in rows, 33px standard, 42px for a date, a name or search; 4px radius on all (PTO-234). The break card (row 32) has a further state, marked: the look of current, while the pointer is over its PTO Maxxer card (`.brk.hl`, PTO-208). A place label in a list is at most 7em wide (PTO-220).
