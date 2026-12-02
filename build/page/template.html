@@ -15,6 +15,7 @@
   --f-body: "Public Sans", "Segoe UI", system-ui, sans-serif;
   --f-data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --r: 6px;
+  --over-ink: #FF8A80;   /* PTO-229: the over-balance figure on the ink box; --warn is too dark there in light, too light in dark */
   --bar: 50px;   /* PTO-142: the height of the bar at the top of each pane (side-pane tabs, calendar toolbar) */
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
@@ -22,16 +23,16 @@
   --off: #252E3F; --off-hatch: #2F3A4F; --entry: #2E2711; --entry-line: #E2B52C;
   --pto: #E7EBF3; --pto-ink: #0E121A; --pre: #4FD1C5; --leave: #B9A2FF; --streak: #52CF8E; --warn: #FF6B5E; --focus: #7FA7EE; --sel: #E2B52C;
   --c-legal: #8DB0E6; --legal-ink: #0E121A; --c-personal: #F07BA6; --c-usobs: #6E9BEA; --c-relig: #AE8BE6; --c-un: #3BBDE6; --c-celeb: #F0A04B;
-  --c-months: #98A1B4; --c-common: #A79BEA; --c-world: #43C2BB; --c-aware: #E78AA8; --c-region: #E2B93B; --c-sport: #E39A6E; color-scheme: dark } }
+  --c-months: #98A1B4; --c-common: #A79BEA; --c-world: #43C2BB; --c-aware: #E78AA8; --c-region: #E2B93B; --c-sport: #E39A6E; --over-ink: #B4231B; color-scheme: dark } }
 :root[data-theme="dark"] {
   --bg: #0E121A; --surface: #161C27; --ink: #E7EBF3; --muted: #9AA3B6; --line: #2A3344;
   --off: #252E3F; --off-hatch: #2F3A4F; --entry: #2E2711; --entry-line: #E2B52C;
   --pto: #E7EBF3; --pto-ink: #0E121A; --pre: #4FD1C5; --leave: #B9A2FF; --streak: #52CF8E; --warn: #FF6B5E; --focus: #7FA7EE; --sel: #E2B52C;
   --c-legal: #8DB0E6; --legal-ink: #0E121A; --c-personal: #F07BA6; --c-usobs: #6E9BEA; --c-relig: #AE8BE6; --c-un: #3BBDE6; --c-celeb: #F0A04B;
-  --c-months: #98A1B4; --c-common: #A79BEA; --c-world: #43C2BB; --c-aware: #E78AA8; --c-region: #E2B93B; --c-sport: #E39A6E; color-scheme: dark }
+  --c-months: #98A1B4; --c-common: #A79BEA; --c-world: #43C2BB; --c-aware: #E78AA8; --c-region: #E2B93B; --c-sport: #E39A6E; --over-ink: #B4231B; color-scheme: dark }
 
 * { box-sizing: border-box; }
-body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.45; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.45; }
 .wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 18px 40px; max-width: 1760px; margin: 0 auto; }
 h1, h2, h3, h4 { font-family: var(--f-display); text-wrap: balance; margin: 0; }
 button, input, select { font: inherit; color: inherit; }
@@ -78,7 +79,7 @@ button, input, select { font: inherit; color: inherit; }
 .cell .v { font-family: var(--f-data); font-size: 30px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .cell.big { background: var(--ink); border-color: var(--ink); }
 .cell.big .k, .cell.big .v { color: var(--surface); }
-.cell.big .v.over { color: #FF8A80; }
+.cell.big .v.over { color: var(--over-ink); }
 .op { align-self: center; font-family: var(--f-data); font-size: 18px; color: var(--muted); text-align: center; }
 /* one balance row per year */
 /* PTO-144: one group per year, spread evenly between the title and the scenario tabs */
@@ -119,7 +120,7 @@ button, input, select { font: inherit; color: inherit; }
 .sugyear.shut span, .auto:not([open]) > summary { color: var(--muted); }
 .sugyear small { font-family: var(--f-data); font-size: 11px; font-weight: 600; color: var(--muted); }
 .auto > summary { cursor: pointer; list-style: none; } .auto > summary::-webkit-details-marker { display: none; }
-.auto > summary.sugyear { border-top: 2px solid var(--line); margin-top: 10px; padding-top: 6px; }
+.auto > summary.sugyear { font-weight: 700; border-top: 2px solid var(--line); margin-top: 10px; padding-top: 6px; }
 
 /* ---- three-column desk; column widths are adjustable with the gutters (in memory only) ---- */
 /* PTO-126: PTO Requests gives up width, down to 260px, so the calendar opens two months side by side
@@ -252,7 +253,7 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 #legal { display: flex; flex-direction: column; margin-top: 6px; max-height: 460px; overflow-y: auto; scrollbar-gutter: stable; padding-right: 4px; } /* id, not .legal: holiday cells also carry .legal */
 /* PTO-185: the state field (text entry, row 27) with its remove mark (row 24); the state's schedule is one more segment */
 .stsel { display: flex; align-items: center; gap: 4px; margin-top: 8px; }
-.stsel input, .stf input { flex: 1 1 0; min-width: 0; padding: 5px 9px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--ink); font-size: 13px; }
+.stsel input, .stf input { flex: 1 1 0; min-width: 0; padding: 6px 9px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--ink); font-size: 13px; }
 .pkgs label.st { flex: 0 1 auto; min-width: 0; padding: 5px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .pkgs:has(.st) label:not(.st) { flex: 1 0 auto; }   /* a long name gives way, the four schedules do not */
 /* the State and local filter: the field, then a pill (row 12, the selected look) for each state taken */
 .stf { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 2px 4px 5px; } .stf input { flex: 1 1 120px; }
@@ -403,7 +404,7 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .sel-list.in-tree button { display: flex; gap: 10px; align-items: baseline; padding: 3px 4px; }
 .sel-list.in-tree .dt { flex: none; width: 46px; white-space: nowrap; } .sel-list.in-tree.yr .dt { width: 88px; }
 .sel-list.in-tree .en { flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sel-list.in-tree .src { flex: none; } .sel-list.in-tree .ri { margin-left: auto; } .sel-list.in-tree .chg { margin-left: auto; flex: none; width: 84px; box-sizing: border-box; text-align: center; white-space: nowrap; } .sel-list.in-tree .chg + .ri { margin-left: 0; }   /* the chip is one size and sits against the icons */
+.sel-list.in-tree .src { flex: none; max-width: 7em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }   /* PTO-220: a long label is cut, not the name; its hover title has it whole */ .sel-list.in-tree .ri { margin-left: auto; } .sel-list.in-tree .chg { margin-left: auto; flex: none; width: 84px; box-sizing: border-box; text-align: center; white-space: nowrap; } .sel-list.in-tree .chg + .ri { margin-left: 0; }   /* the chip is one size and sits against the icons */
 .sel-list.in-tree hr.cut { border: 0; border-top: 1px solid var(--line); margin: 5px 4px; width: auto; align-self: stretch; }
 .sel-list.in-tree h4 { position: static; z-index: auto; margin: 6px 0 2px; }   /* z-index auto: as a flex item the heading painted over the third pinned row (found at PTO-183) */ .sel-list.in-tree .note { margin: 2px 0; }
 .sel-list .t4 .en, .sel-list .t4 .dt { color: var(--muted); } .sel-list .t4 .sw { background: none; border: 1.500px solid var(--muted); } .sel-list .t4 .i { opacity: .45; }   /* Off: faint */
@@ -482,7 +483,7 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .lg.pto { background: var(--pto); border-color: var(--pto); }
 .lg.str { background: var(--surface); border-bottom: 3px solid var(--streak); }
 .search { position: relative; flex: 1 1 240px; max-width: 380px; }
-.search input { width: 100%; padding: 4px 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
+.search input { width: 100%; padding: 4px 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); }
 .results { position: absolute; z-index: 20; top: calc(100% + 4px); left: 0; right: 0; max-height: 320px; overflow: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 8px 24px rgba(0,0,0,.14); }
 .results button { display: grid; grid-template-columns: 52px 10px 1fr; gap: 8px; align-items: center; width: 100%; text-align: left; padding: 6px 10px; border: none; background: none; cursor: pointer; font-size: 13px; }
 .results button:hover, .results button:focus-visible { background: var(--bg); }
@@ -509,7 +510,13 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .day.pto::after { content: "PTO"; position: absolute; right: 3px; top: 3px; font-family: var(--f-data); font-size: 8px; font-weight: 600; letter-spacing: .06em; color: var(--pto-ink); opacity: .85; }
 .day.str { box-shadow: inset 0 -4px 0 var(--streak); }
 .day.cand { outline: 2px dashed var(--streak); outline-offset: -3px; }
-.day.sel { outline: 2px solid var(--sel); outline-offset: 1px; z-index: 1; }   /* not --focus: blue read as a Federal holiday */
+.day.sel { outline: 2px solid var(--sel); outline-offset: 1px; z-index: 1; }
+/* PTO-207: on the selected day the preview keeps the outline and the selection is drawn as a ring of the same size */
+.day.sel.cand { outline: 2px dashed var(--streak); outline-offset: -3px; box-shadow: 0 0 0 1px var(--surface), 0 0 0 3px var(--sel); }
+.day.sel.cand.str { box-shadow: inset 0 -4px 0 var(--streak), 0 0 0 1px var(--surface), 0 0 0 3px var(--sel); }
+/* PTO-131: the stripe runs on across the gap to the next day of the same break in the same week */
+.day.strj { overflow: visible; clip-path: inset(-4px); z-index: 1; }
+.day.strj::before { content: ""; position: absolute; left: 100%; bottom: 0; width: 5px; height: 4px; background: var(--streak); pointer-events: none; }   /* not --focus: blue read as a Federal holiday */
 .day.ctx { cursor: default; background: repeating-linear-gradient(135deg, var(--off) 0 5px, var(--off-hatch) 5px 7px); border-color: var(--off-hatch); }
 .day.ctx .n { color: var(--muted); }
 .day .badge { position: absolute; left: 0; bottom: 5px; font-family: var(--f-data); font-size: 9px; font-weight: 700; background: var(--streak); color: var(--surface); padding: 0 3px; border-radius: 0 4px 4px 0; display: none; }
@@ -636,7 +643,7 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 /* PTO-151: leave/shutdown days carry the pre-approved mark in a violet of their own; the card's edge matches */
 .lg.leave, .day.leave { background: color-mix(in srgb, var(--leave) 30%, var(--surface)); border: 2px solid var(--leave); } .day.leave .n { color: var(--ink); }
 /* PTO-151: search heads the Events tab; the page's notes are a panel there */
-.left > .search { flex: none; max-width: none; } .left > .search input { padding: 8px 10px; }
+.left > .search { flex: none; max-width: none; } .left > .search input { padding: 9px 10px; }   /* PTO-234: the height of the date and name entries */
 .left > .search input:focus-visible { outline-offset: -2px; }   /* PTO-161: the ring stays inside the bar; outside, the pane edge cut it and it read wider than the panels */
 @media (min-width: 901px) { .left:not([data-tab="events"]) > .search { display: none; } }
 .panel .sources { margin-top: 8px; max-width: none; }
@@ -682,7 +689,7 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .pin-grid { display: grid; grid-template-columns: auto 1fr 1fr; gap: 4px 10px; align-items: center; }
 .pin-h { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; }
 .pin-y { font-family: var(--f-data); font-weight: 600; font-size: 13px; color: var(--muted); }
-.pin-grid input { width: 100%; min-width: 0; border: 2px solid var(--entry-line); background: var(--entry); color: var(--ink); border-radius: 4px; padding: 3px 6px; font-family: var(--f-data); font-size: 15px; font-weight: 600; }
+.pin-grid input { width: 100%; height: 33px; min-width: 0; border: 2px solid var(--entry-line); background: var(--entry); color: var(--ink); border-radius: 4px; padding: 3px 6px; font-family: var(--f-data); font-size: 15px; font-weight: 600; }
 .pin-n { font-size: 11px; color: var(--muted); align-self: start; margin: -2px 0 4px; }
 .pin-pay { gap: 8px; font-size: 12px; margin-top: 8px; }
 .mrow[hidden] { display: none; }
@@ -715,18 +722,18 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .legend .pbag { display: inline-flex; } .legend .pbag .i { width: 14px; height: 14px; }
 .pin-pay input[readonly] { border-color: transparent; background: none; color: var(--muted); cursor: default; }
 .day .mon { font-family: var(--f-data); font-size: 8px; font-weight: 600; letter-spacing: .06em; color: var(--muted); }
-.sumline { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 8px; padding: 10px 12px; border-radius: var(--r); background: var(--bg); }
-.sumline .st { display: flex; align-items: baseline; gap: 6px; }
+.sumline { display: grid; grid-template-columns: 1fr 1fr; align-content: start; min-height: 82px; gap: 6px 20px; margin-top: 8px; padding: 10px 12px; border-radius: var(--r); background: var(--bg); }
+.sumline .st { display: flex; align-items: baseline; gap: 6px; min-width: 0; white-space: nowrap; }
 .sumline .n { font-family: var(--f-data); font-size: 24px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .sumline .l { font-family: var(--f-body); font-size: 13px; font-weight: 600; color: var(--muted); } /* body font: PTO reads with a letter O, not a mono zero */
-.sumline .sub { width: 100%; font-size: 12px; color: var(--muted); }
+.sumline .sub { grid-column: 1 / -1; font-size: 12px; color: var(--muted); }
 .sumline .sub.warn { color: var(--warn); font-weight: 600; }
 .sumline.over { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--warn) 45%, transparent); }
 /* ---- right rail ---- */
 .blocks { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
 /* a break card: title (derived, renameable) · days off + span · PTO cost · the PTO dates */
 .brk { border: 1px solid var(--line); background: var(--surface); border-radius: 4px; padding: 7px 10px; }
-.brk.cur { border-color: var(--focus); box-shadow: inset 0 0 0 1px var(--focus); }   /* the break holding the day just selected, or the break just clicked */
+.brk.cur, .brk.hl { border-color: var(--focus); box-shadow: inset 0 0 0 1px var(--focus); }   /* the break holding the day just selected, or the break just clicked */
 .brk:hover { border-color: var(--ink); }
 .brk .bh { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
 .brk .bx { flex: none; border: none; background: none; color: var(--muted); font-size: 15px; line-height: 1; padding: 1px 4px; border-radius: 4px; cursor: pointer; }

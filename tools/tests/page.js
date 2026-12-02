@@ -18,7 +18,7 @@ const script = args.includes("--script") ? args[args.indexOf("--script") + 1] : 
 // `step`, which adds the invariants after a click.
 const PRE = `const F = [], d = T.day, ny = d("01/01/2027"), w = d("01/06/2027"), mlk = d("01/18/2027"), W = T.ev("World Day of War Orphans");
   const inv = tag => { for (const b of T.inv()) F.push(tag + ": " + b); }, eq = (tag, got, want) => T.eq(F, tag, got, want), is = (tag, i, want) => T.is(F, tag, i, want), band = (tag, i, want) => T.isBand(F, tag, i, want);
-  const NY0 = { off: 3, when: "Jan 1 - Jan 3", pto: 0, on: true, rest: false, L: 0, R: 0 }, ONE = { off: 1, when: "Jan 6 - Jan 6", pto: 1, ratio: "1", on: true, rest: false }, ATREST = { off: 1, when: "Jan 6 - Jan 6", pto: 1, on: false, rest: true };
+  const NY0 = { off: 3, when: "Jan 1 - Jan 3", pto: 0, on: true, rest: false, L: 0, R: 0 }, ONE = { off: 1, when: "Jan 6", pto: 1, ratio: "1", on: true, rest: false }, ATREST = { off: 1, when: "Jan 6", pto: 1, on: false, rest: true };
   const TEN = { off: 10, when: "Jan 1 - Jan 10", pto: 5, ratio: "2", on: true, L: 0, R: 1 }, B6 = { off: 6, when: "Jan 1 - Jan 6", pto: 3, ratio: "2", n: 2 }, B10 = { off: 10, when: "Jan 1 - Jan 10", pto: 5, ratio: "2", n: 2 };
   const NY5 = { off: 5, when: "Jan 1 - Jan 5", pto: 2, ratio: "2.5", on: true, L: 0, R: 1 }, FOUR = { off: 4, when: "Jan 7 - Jan 10", pto: 2, ratio: "2", on: true, rest: false };
   const FIVE = { off: 5, when: "Jan 6 - Jan 10", pto: 3, ratio: "1.7", on: true, rest: false, L: 0, R: 1 };
@@ -135,7 +135,7 @@ const CASES = {
     return F; },
   "N5 (E3, E5) Holiday, and its tick box in Employer Holidays": () => {
     T.reset(); promote(); T.stepAt(W.id, w); eq("Holiday, Day details", T.word(W.id, w), "Official"); eq("Holiday, a day off", dayOff(w), true); eq("Holiday, PTO", T.pto(), ""); eq("Holiday, PTO Requests", T.requests(), "");
-    const box = document.getElementById(`bk-e${W.id}-${w}`); eq("Holiday, ticked line in Employer Holidays", !!box && box.checked, true); is("Holiday", w, { off: 1, when: "Jan 6 - Jan 6", pto: 0, on: true, rest: false }); inv("Holiday");
+    const box = document.getElementById(`bk-e${W.id}-${w}`); eq("Holiday, ticked line in Employer Holidays", !!box && box.checked, true); is("Holiday", w, { off: 1, when: "Jan 6", pto: 0, on: true, rest: false }); inv("Holiday");
     if (box) box.click(); eq("unticked, a workday", isWork(w), true); eq("unticked, PTO", T.pto(), ""); eq("unticked, Day details", T.word(W.id, w), "On Calendar"); is("unticked", w, ATREST); inv("unticked");
     return F; },
   "N6 (E5) events that load On Planner on a workday": () => {
