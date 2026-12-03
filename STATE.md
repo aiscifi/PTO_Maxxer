@@ -2,7 +2,7 @@
 
 State only: what is live, where the work stands, what waits on Lief, what is known to be missing. No rules (`CLAUDE.md`), no
 history (git, `decisions/`), no row statuses (`python3 tools/pto orient`). Brought level after every publish; `pto check` caps
-it at 60 lines. Last updated: 12/03/2026, chat 58, after v0.8.b.
+it at 60 lines. Last updated: 12/03/2026, close of chat 58.
 
 ## The live page
 
@@ -15,31 +15,33 @@ it at 60 lines. Last updated: 12/03/2026, chat 58, after v0.8.b.
 
 1. PTO-221 (Done, v0.7.72, not yet reviewed by Lief): a state's schedule in Employer Holidays reads
    `build/source/state_closings.tsv`, from https://www.incorp.com/state-holidays-closings.
-2. PTO-185 (Done): good on his word, pending a 0.8 review. PTO-155 (Done): closed on his word.
-3. PTO-222 (Done, chat 54): one instruction file. `docs/working-agreement.md` is gone; its rules are in `CLAUDE.md`.
-4. PTO-017 (v0.7.73, chat 55): two Haiku passes and a Sonnet check moved 302 calendarr events (curation rows 563 to 864;
-   every agreed move and its verdict in `docs/data-sources/recat-pass/moves.tsv`). Closed on his word.
-   PTO-122: the origin search is complete (chat 55): 1,173 searched, 783 with an originator, in
-   `build/source/origin.tsv` (not read by the build; no publish). The license column is held on his word.
-   PTO-227 (v0.7.74, chat 55): the Fable review applied as curation rows 865 to 1639: 505 moves, 104 merges, 137 solemn
-   marks, 29 state tags, 11 new subcategories; 6,623 events. Closed on his word.
-5. PTO-218 (2.0) is the scheduled pull; a one-time task rechecks West Virginia on 12/06/2026.
-6. Chat 57 (v0.7.77): PTO-240 (two tabs), PTO-263 (14 rule-dated days, curation rows 1772 to 1796), PTO-242, 243, 244,
+2. PTO-122: the origin search is complete (chat 55): 1,173 searched, 783 with an originator, in `build/source/origin.tsv`
+   (not read by the build). The license column is held; the row is toward the end of 0.8 on his word.
+3. PTO-218 (2.0) is the scheduled pull; a one-time task rechecks West Virginia on 12/06/2026.
+4. Chat 57 (v0.7.77): PTO-240 (two tabs), PTO-263 (14 rule-dated days, curation rows 1772 to 1796), PTO-242, 243, 244,
    246, 247, 251, 252 Done. PTO-122 moved to 0.8. Discovery Day is Yukon's alone (untag action, row 1771).
    PTO-241 (v0.7.78): past PTO days stay; the HR request lists today on; wholly past cards are not listed. No 0.7 row is open.
-7. Chat 58 (v0.8.a): PTO-264, two merges (curation rows 1797 to 1804; 6,602 events). `list_files` reports the page inside
+5. Chat 58: v0.8.a, PTO-264, two merges (6,602 events); v0.8.b, twelve mechanical rows (step 1 of the review's order). `list_files` reports the page inside
    the artifact's own 546-byte shell, so its sha256 is not the one `publish-prep` prints; compare the body.
 
 ## Waiting on Lief
 
-1. Chat 58 (12/03/2026): five structural changes are recorded, not built: PTO-204 (one year at a time, pills in the Calendar
-   Year section), PTO-265 (figures to the PTO Maxxer tab), PTO-266 (menu, smaller header, title), PTO-267 (no right pane),
-   PTO-268 (two-month calendar). Proposed build order, one publish each: PTO-204, 265, 266, 267, 268, then a sweep of
-   `docs/patterns.md`, `docs/ux-invariants.md`, `docs/page-notes.md` and the phone layouts. He has not ruled on the order
-   or on the six questions put to him with it (other year's months, where PTO Requests sits in the tab, what a day click
-   does to the tab, the current plan's name in the header, Tip Jar and About in 0.8 or 0.9, columns or a pager).
-2. Steps 2 to 12 of `docs/reviews/external-review-0.8.md` wait behind these: PTO-230 ends with PTO-267, and PTO-188, 144
-   and 113 are largely met by PTO-265 and 266. Step 1 is live (v0.8.b). PTO-234 kept his 42px fields; reversal offered.
+Nothing waits on a ruling. Chat 58 (12/03/2026) recorded five structural changes and his answers; none is built.
+
+Build order, one publish each (he was shown it and closed without changing it):
+1. PTO-204: one year at a time. Pills 2027, 2028, 2029 (inactive) replace Full Year in the Calendar Year section; 2027 on
+   load; every other year pill goes. The last day of the year before and the first day of the year after show greyed.
+   Specific Date shows the rest of that year and the next New Year's Day; a follow-on year pill is not designed.
+2. PTO-265: Days, Carryover, Selected, Remaining to the head of the PTO Maxxer tab.
+3. PTO-266: menu (hamburger) paired with the Dark Mode toggle; header about 25% smaller; title PTO Maxxer. Menu: Account,
+   Tip Jar, Privacy policy, About, all greyed until 0.9; Dark Mode live. Plans are not in the menu.
+4. PTO-267: no right pane. A fourth tab, Outputs, holds PTO Requests and Plans (A, B, C, Copy to, Reset). Day Details is a
+   subsection of Events. A day click does not switch tabs; PTO-269 evaluates how a clicked day's events are shown.
+5. PTO-268: the calendar is two months side by side beside the left pane; the large format only with the pane closed.
+6. A sweep: `docs/patterns.md`, `docs/ux-invariants.md`, `docs/page-notes.md`, the phone layouts.
+
+Behind these: steps 2 to 12 of `docs/reviews/external-review-0.8.md` and its eight step-3 answers. PTO-230 ends with PTO-267;
+PTO-188, 144 and 113 are largely met by PTO-265 to 267. PTO-234 kept his 42px fields (PTO-097); the reversal is offered.
 
 ## Known gaps
 
