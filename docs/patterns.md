@@ -12,7 +12,7 @@ from "Divergences" at the foot of this file. Correct a row when the page changes
 
 | # | Pattern | Use when | States | Where | Class |
 |---|---|---|---|---|---|
-| 1 | Panel | A block of the left pane (the right pane is gone since v0.8.g) | open, closed. The whole title row is the control; no open/close mark | The left panels, Day details (Events tab), Plans (Outputs tab). PTO Requests (Outputs tab) is the same card, never closed | `details.panel`, `.ph`, `.pht` |
+| 1 | Panel | A block of the left pane (the right pane is gone since v0.8.g) | open, closed. The whole title row is the control; no open/close mark | The left panels, Day details (Events tab), Plans (Outputs tab, first since v0.8.h). PTO Requests (Outputs tab, under Plans) is the same card, never closed | `details.panel`, `.ph`, `.pht` |
 | 2 | Panel subhead | One muted line that says what the block is for | plain, warning | Your Schedule, PTO Inputs, Mandated days off, Personal Reminders | `.pnote` (`.warn`) |
 | 3 | Title count | A count that belongs to the whole panel | - | Show on calendar ("170 shown"), Days in your selection | `.ph small` |
 | 4 | Label over box | A named figure. Small uppercase label ABOVE a bordered box, figure alone inside | plain, total (ink fill), over (red figure) | Balance boxes at the head of the PTO Maxxer tab, one group per year shown, stacked (the masthead balance row until v0.8.e, PTO-265); PTO Maxxer per-year tallies (miniature); PTO Inputs column heads | `.mh` + `.cell`; `.ty` + `.tb`; `.pin-h` |

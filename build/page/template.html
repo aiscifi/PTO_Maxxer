@@ -482,7 +482,9 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 /* PTO-191: .results .dt as the title */
 .results .empty { padding: 10px; color: var(--muted); font-size: 13px; }
 
-.year { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 14px; }
+/* PTO-268: two months across at most. A month is at least 320px (620px in the large format, --mw) and at least half the row,
+   so the row holds one month or two, never three. */
+.year { --mw: 320px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, max(var(--mw), calc((100% - 14px) / 2))), 1fr)); gap: 14px; }
 .month { scroll-margin-top: 64px;   /* PTO-135: clears the pinned toolbar when a month is brought to the top */
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 10px 10px 12px; container-type: inline-size; min-width: 0; }
 .month h3 { font-size: 15px; font-weight: 700; display: flex; justify-content: space-between; align-items: baseline; margin: 0 2px 8px; gap: 8px; }
@@ -546,7 +548,7 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
   body.lc .desk { --lcol: 0px; } body.lc .left { display: none; } body.lc #g-left { cursor: default; }
 }
 @media (min-width: 901px) {
-  body.xp .year { grid-template-columns: repeat(auto-fill, minmax(min(100%, 620px), 1fr)); }
+  body.xp .year { --mw: 620px; }
   body.xp .day, body.xp .empty-day { aspect-ratio: auto; min-height: 96px; justify-content: flex-start; gap: 3px; }
   body.xp .day .dots { margin-top: auto; }
   body.xp .day.pto .ics { display: inline-flex; }
@@ -1006,6 +1008,10 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <p class="sources">Future events subject to date confirmation and/or cancellation by the event organizer.</p>
         <p class="sources" id="keepnote"></p>
       </details>
+      <details class="panel" data-g="outputs" id="p-plans" open>
+        <summary><h2 class="ph"><span class="pht"><span id="h-plans">Plans</span></span></h2></summary>
+        <div class="plans"><div class="scn" id="scn" role="group" aria-label="Scenarios"></div><div class="actions"><button class="btn swap" id="scn-copy" type="button" title="Copy this scenario into another one"><span class="sw-a">Copy to…</span><span class="sw-b" aria-hidden="true">Cancel</span></button><button class="btn swap" id="scn-reset" type="button" title="Put this scenario back to the defaults"><span class="sw-a">Reset</span><span class="sw-b" aria-hidden="true">Confirm</span></button></div></div>
+      </details>
       <section class="panel" data-g="outputs" id="p-req" aria-labelledby="h-pto">
         <h2 id="h-pto">PTO Requests</h2>
         <div class="actions">
@@ -1016,10 +1022,6 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <div class="sumline" id="sumline"></div>
         <div class="blocks" id="blocks"></div>
       </section>
-      <details class="panel" data-g="outputs" id="p-plans" open>
-        <summary><h2 class="ph"><span class="pht"><span id="h-plans">Plans</span></span></h2></summary>
-        <div class="plans"><div class="scn" id="scn" role="group" aria-label="Scenarios"></div><div class="actions"><button class="btn swap" id="scn-copy" type="button" title="Copy this scenario into another one"><span class="sw-a">Copy to…</span><span class="sw-b" aria-hidden="true">Cancel</span></button><button class="btn swap" id="scn-reset" type="button" title="Put this scenario back to the defaults"><span class="sw-a">Reset</span><span class="sw-b" aria-hidden="true">Confirm</span></button></div></div>
-      </details>
 
     </aside>
     <div class="gutter" id="g-left" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize the left column. Arrow keys adjust, double-click resets."><button class="phandle flip" id="ph-left" type="button" aria-expanded="true" aria-controls="lpane" aria-label="Collapse the left pane"><svg aria-hidden="true"><use href="#i-chev"/></svg></button></div>

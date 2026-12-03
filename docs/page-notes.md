@@ -508,3 +508,7 @@ now `.btn swap`, under `.plans`). `#p-detail` is the first panel of the Events t
 `setRTab("detail")` was (a search result, a row of the Events lists). A calendar click changes no tab. `paintPanes` reads `lc` alone; `body.xp`
 is the left pane collapsed. The header holds the title and `#mnav` only. Not changed: the year grid (`minmax(320px)`) lays three months across
 at 1500px now that the room is there; PTO-268 sets the calendar's width.
+
+**v0.8.h (chat 60, PTO-267, PTO-268).** `#p-plans` comes before `#p-req` in the Outputs tab. `.year` lays one month or two across, never three:
+its column minimum is `max(var(--mw), (100% - 14px) / 2)`, `--mw` 320px, 620px in the large format (`body.xp .year`). The large format is on only
+while the left pane is collapsed, as at v0.8.g.
