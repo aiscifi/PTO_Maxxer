@@ -738,19 +738,9 @@ const calTop = () => $("year").querySelector(".ybreak:not([hidden])")?.scrollInt
   });
 }
 
-// PTO-141: the right pane's two tabs. A click that selects a day without changing PTO (a day off, a holiday, a
-// search result, a row of Days in your selection) shows Day details; a click that adds or removes a PTO day
-// leaves the tab alone, so the requests stay in view while they are built.
-const RPANE = $("rpane"), RTABS = [...$("rtabs").children];
-function setRTab(t, focus) {
-  RPANE.dataset.tab = t; if (t === "detail") $("p-detail").open = true;
-  RTABS.forEach(b => { const on = b.dataset.t === t; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
-}
-RTABS.forEach((b, x) => {
-  b.addEventListener("click", () => setRTab(b.dataset.t));
-  b.addEventListener("keydown", ev => { const d = { ArrowLeft: -1, ArrowRight: 1 }[ev.key]; if (!d) return;
-    ev.preventDefault(); setRTab(RTABS[(x + d + RTABS.length) % RTABS.length].dataset.t, true); });
-});
+// PTO-267 (Lief, chat 58): no right pane. Day details is a panel of the Events tab, PTO Requests and Plans are the Outputs tab.
+// A click on the calendar does not switch tabs; a search result or a row of the Events lists opens Day details beside it.
+const showDetail = () => { $("p-detail").open = true; };
 
 // ---------- Show on calendar (PTO-177, Lief, chat 38). A category or subcategory row opens and closes on a click and never
 // changes a state; while open it carries Reset. The events under it are listed in the Days in your selection style, and a click
@@ -969,7 +959,7 @@ $("tree").addEventListener("click", ev => {
   const b = ev.target.closest("button[data-i]"); if (!b) return;
   const i = +b.dataset.i, k = b.dataset.k;
   if (selDay === i && CUR === k) { const off = stepKey(k); if (box.dataset.key === "sel") off ? KEEP.add(k) : KEEP.delete(k); treeDone(); return; }
-  selDay = i; CUR = k; CURD = i; refreshYear(); renderDetail(); renderTree(); setRTab("detail"); CELLS.get(i)?.scrollIntoView({ block: "center", behavior: "smooth" });
+  selDay = i; CUR = k; CURD = i; refreshYear(); renderDetail(); renderTree(); showDetail(); CELLS.get(i)?.scrollIntoView({ block: "center", behavior: "smooth" });
   $("detail").querySelector("li.cur")?.scrollIntoView({ block: "nearest" });   // PTO-181: the marked event shows in Day details
 });
 
@@ -1098,7 +1088,7 @@ $("pers-list").addEventListener("click", ev => {
     if (wasOn) persWork(p).forEach(i => anchorTake(i, "r", p.id));         // and a gained one arrives already requested
     ptoChanged(); filtersChanged();
     $("pers-list").querySelector(`.rep[data-id="${p.id}"]`)?.focus(); return; }
-  selDay = p.ev[0][0]; refreshYear(); renderDetail(); setRTab("detail"); CELLS.get(selDay)?.scrollIntoView({ block: "center", behavior: "smooth" });
+  selDay = p.ev[0][0]; refreshYear(); renderDetail(); showDetail(); CELLS.get(selDay)?.scrollIntoView({ block: "center", behavior: "smooth" });
 });
 
 // ---------- calendar (built once, refreshed in place) ----------
@@ -1168,8 +1158,7 @@ $("year").addEventListener("click", ev => {
   const [ra] = streakAround(i);                                    // outline the break this day now sits in, if any
   curBreak = isOff(i) && segments().some(x => x.a === ra) ? ra : null;
   if (!gh && (isWork(i) || PTO.has(i))) { ptoChanged(); $("blocks").querySelector(".brk.cur")?.scrollIntoView({ block: "nearest" }); }
-  else { refreshYear(); renderDetail(); renderBlocks(); }   // the right tab stays where it is (Lief, chat 30); Day details is one click away
-  if (document.body.classList.contains("rc")) openDrawer();
+  else { refreshYear(); renderDetail(); renderBlocks(); }   // the tab stays where it is (Lief, chat 58)
 });
 
 // ---------- detail ----------
@@ -2040,70 +2029,61 @@ function openTo(i, e) {
 }
 $("results").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; selDay = +b.dataset.i; $("results").hidden = true;
   const h = HITS[+b.dataset.x]; if (h) openTo(h.i, h.e);
-  refreshYear(); renderDetail(); renderTree(); setRTab("detail"); CELLS.get(selDay)?.scrollIntoView({ block: "center", behavior: "smooth" });
+  refreshYear(); renderDetail(); renderTree(); showDetail(); CELLS.get(selDay)?.scrollIntoView({ block: "center", behavior: "smooth" });
   $("tree").querySelector("button.cur")?.scrollIntoView({ block: "center" }); $("detail").querySelector("li.cur")?.scrollIntoView({ block: "nearest" }); });
 document.addEventListener("click", ev => { if (!ev.target.closest(".search")) $("results").hidden = true; });
 $("q").addEventListener("keydown", ev => { if (ev.key === "Escape") $("results").hidden = true; });
 
-// ---------- PTO-135: collapsible panes; the large-format calendar; the drawer ----------
-// Each boundary line carries a chevron handle. body.lc / body.rc say which pane is collapsed, in memory
-// only. The large format (body.xp) is on whenever a collapsed pane is actually out of the way: the
-// left one from 901px, the right one from 1321px, where it is a column of its own (below that it sits
-// under the calendar and has no boundary). The month at the top of the calendar stays at the top
-// across the change. With the right pane collapsed, a click on a day opens it as a drawer.
-const WIDE = [matchMedia("(min-width: 901px)"), matchMedia("(min-width: 1321px)")];
+// ---------- PTO-135: the collapsible left pane; the large-format calendar ----------
+// The boundary line carries a chevron handle. body.lc says the left pane is collapsed, in memory only. The large format
+// (body.xp) is on while it is collapsed, from 901px. The month at the top of the calendar stays at the top across the change.
+// The right pane, its handle and its drawer are gone since v0.8.g (PTO-267).
+const WIDE = matchMedia("(min-width: 901px)");
 function paintPanes() {
-  const B = document.body.classList, lc = B.contains("lc"), rc = B.contains("rc");
-  const was = B.contains("xp"), now = (lc && WIDE[0].matches) || (rc && WIDE[1].matches);
+  const B = document.body.classList, lc = B.contains("lc");
+  const was = B.contains("xp"), now = lc && WIDE.matches;
   let keep = null;
-  if (was !== now) { const sc = [document.querySelector(".main"), document.querySelector(".center")].find(e => getComputedStyle(e).overflowY === "auto");
+  if (was !== now) { const sc = document.querySelector(".main");
     const edge = document.querySelector(".toolbar").getBoundingClientRect().bottom;
-    if (sc && sc.scrollTop > 4) keep = MONTHS.map((_, k) => $("m" + k)).find(m => m && m.getBoundingClientRect().bottom > edge + 20) || null; }
-  B.toggle("xp", now); if (!rc) B.remove("drawer");
-  const dr = B.contains("drawer");   // the right pane, collapsed, is showing as a drawer: its handle shuts it
-  for (const [id, off, side, flip] of [["ph-left", lc, "left", !lc], ["ph-right", rc && !dr, "right", rc && !dr]]) { const b = $(id);
-    b.setAttribute("aria-expanded", !off); b.setAttribute("aria-label", (off ? "Expand" : id === "ph-right" && dr ? "Close" : "Collapse") + " the " + side + " pane");
-    b.title = (off ? "Show" : "Hide") + " the " + side + " pane"; b.classList.toggle("flip", flip); }
+    if (sc && getComputedStyle(sc).overflowY === "auto" && sc.scrollTop > 4) keep = MONTHS.map((_, k) => $("m" + k)).find(m => m && m.getBoundingClientRect().bottom > edge + 20) || null; }
+  B.toggle("xp", now);
+  const b = $("ph-left");
+  b.setAttribute("aria-expanded", !lc); b.setAttribute("aria-label", (lc ? "Expand" : "Collapse") + " the left pane");
+  b.title = (lc ? "Show" : "Hide") + " the left pane"; b.classList.toggle("flip", !lc);
   if (keep) keep.scrollIntoView({ block: "start" });
 }
-for (const [id, cls] of [["ph-left", "lc"], ["ph-right", "rc"]]) { const b = $(id);
-  b.addEventListener("click", () => { if (cls === "rc" && document.body.classList.contains("drawer")) return closeDrawer();   // the open drawer is shut, the pane stays collapsed
-    document.body.classList.toggle(cls); paintPanes(); });
+{ const b = $("ph-left");
+  b.addEventListener("click", () => { document.body.classList.toggle("lc"); paintPanes(); });
   for (const e of ["pointerdown", "dblclick", "keydown"]) b.addEventListener(e, ev => ev.stopPropagation());   // the handle sits in the resize gutter
 }
-WIDE.forEach(m => m.addEventListener("change", paintPanes));
-function openDrawer() { if (!document.body.classList.contains("drawer")) { document.body.classList.add("drawer"); paintPanes(); } }
-function closeDrawer() { if (document.body.classList.contains("drawer")) { document.body.classList.remove("drawer"); paintPanes(); } }
-document.addEventListener("keydown", ev => { if (ev.key === "Escape" && document.body.classList.contains("drawer")) closeDrawer(); });
+WIDE.addEventListener("change", paintPanes);
 
 // ---------- adjustable column widths (gutters; in memory only, double-click resets) ----------
-const ROOT = document.documentElement, LIM = { "--lw": [324, 520], "--rw": [260, 560] }, MIN_CENTER = 420;
-// The width a column has now, measured: --rw is a clamp() by default (PTO-126), which has no number to read.
-const widthOf = v => document.querySelector(v === "--lw" ? ".left" : ".right").getBoundingClientRect().width;
+const ROOT = document.documentElement, LIM = { "--lw": [324, 520] }, MIN_CENTER = 420;
+const widthOf = () => document.querySelector(".left").getBoundingClientRect().width;
 // PTO-127: the left pane stops narrowing where a break card's centre would be narrower than one of its
 // chevron blocks. Measured from a card on screen; LIM's 324 is the same point when none is showing.
 function leftMin() {
   const c = document.querySelector(".sug .sugc"), p = document.querySelector(".sug .pips");
   const cw = c ? c.getBoundingClientRect().width : 0, pw = p ? p.getBoundingClientRect().width : 0;
-  return cw && pw ? Math.ceil(widthOf("--lw") - (cw - pw)) : LIM["--lw"][0];
+  return cw && pw ? Math.ceil(widthOf() - (cw - pw)) : LIM["--lw"][0];
 }
 function setWidth(v, px) {
-  const hi = LIM[v][1], lo = v === "--lw" ? leftMin() : LIM[v][0], other = v === "--lw" ? (window.innerWidth > 1320 ? widthOf("--rw") : 0) : widthOf("--lw");
-  const room = window.innerWidth - other - MIN_CENTER - 80;
+  const hi = LIM[v][1], lo = leftMin(), room = window.innerWidth - MIN_CENTER - 80;
   ROOT.style.setProperty(v, Math.round(Math.max(lo, Math.min(hi, room, px))) + "px");
 }
-for (const [id, v, dir] of [["g-left", "--lw", 1], ["g-right", "--rw", -1]]) {
+for (const [id, v, dir] of [["g-left", "--lw", 1]]) {
   const g = $(id);
-  const shut = () => document.body.classList.contains(v === "--lw" ? "lc" : "rc");   // PTO-135: a collapsed pane has no width to drag
+  const shut = () => document.body.classList.contains("lc");   // PTO-135: a collapsed pane has no width to drag
   g.addEventListener("pointerdown", ev => {
     if (shut()) return;
     ev.preventDefault(); g.setPointerCapture(ev.pointerId); g.classList.add("drag");
-    const x0 = ev.clientX, w0 = widthOf(v);
+    const x0 = ev.clientX, w0 = widthOf();
     const mv = e => setWidth(v, w0 + dir * (e.clientX - x0));
     const up = () => { g.classList.remove("drag"); g.removeEventListener("pointermove", mv); g.removeEventListener("pointerup", up); g.removeEventListener("pointercancel", up); };
     g.addEventListener("pointermove", mv); g.addEventListener("pointerup", up); g.addEventListener("pointercancel", up);
   });
-  g.addEventListener("keydown", ev => { const k = { ArrowLeft: -16, ArrowRight: 16 }[ev.key]; if (k && !shut()) { ev.preventDefault(); setWidth(v, widthOf(v) + dir * k); } });
+  g.addEventListener("keydown", ev => { const k = { ArrowLeft: -16, ArrowRight: 16 }[ev.key]; if (k && !shut()) { ev.preventDefault(); setWidth(v, widthOf() + dir * k); } });
   g.addEventListener("dblclick", () => ROOT.style.removeProperty(v));
 }
 
@@ -2503,9 +2483,9 @@ scnInit();
 // lies on top of it. Press it again, or Escape, to close the box. Remove this with the row.
 function diagReport() {
   const d = el => el ? `${el.tagName.toLowerCase()}${el.id ? "#" + el.id : ""}${typeof el.className === "string" && el.className ? "." + el.className.trim().split(/\s+/).join(".") : ""}` : "nothing";
-  const out = [`PTO Maxxer ${BUILD} state report, ${new Date().toLocaleString("en-US")}`, `window ${innerWidth} x ${innerHeight}, zoom ${Math.round(devicePixelRatio * 100) / 100}, body class "${document.body.className}", right tab ${document.querySelector(".right").dataset.tab || "-"}`,
+  const out = [`PTO Maxxer ${BUILD} state report, ${new Date().toLocaleString("en-US")}`, `window ${innerWidth} x ${innerHeight}, zoom ${Math.round(devicePixelRatio * 100) / 100}, body class "${document.body.className}", left tab ${$("lpane").dataset.tab || "-"}`,
     `focus on ${d(document.activeElement)}; request window ${$("reqwin").open ? "open" : "closed"}; inert: ${[...document.querySelectorAll("[inert]")].map(d).join(", ") || "none"}; scenario ${SCN.cur}${SCN.arm ? " (copy armed)" : ""}`];
-  for (const sel of ["#scn > :nth-child(2)", "#scn-copy", "#scn-reset", "#theme", "#rtabs [data-t=req]", "#rtabs [data-t=detail]", "#view", "#clear", "#ph-right", "#ltabs [data-t=inputs]"]) {
+  for (const sel of ["#scn > :nth-child(2)", "#scn-copy", "#scn-reset", "#theme", "#menu-b", "#ltabs [data-t=outputs]", "#view", "#clear", "#ph-left", "#ltabs [data-t=inputs]"]) {
     const e = document.querySelector(sel); if (!e) { out.push(`${sel}: not on the page`); continue; }
     const r = e.getBoundingClientRect(), c = getComputedStyle(e), x = r.left + r.width / 2, y = r.top + r.height / 2;
     const stack = document.elementsFromPoint(x, y), top = stack[0], ok = top && (top === e || e.contains(top));

@@ -89,7 +89,7 @@ PTO-211	UX	0.8		Open	backlog	PTO Maxxer: a break that crosses the year end is bo
 PTO-220	UX	0.8		Done	backlog	Events lists: a state row's name is cut short by its state label				chat 52
 PTO-228	UX	0.8		Done	backlog	The page shifts up 8px when a control takes focus or a search result is clicked: the body margin is not reset				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N1; mechanical
 PTO-229	UX	0.8		Done	backlog	Header: the over-balance figure is unreadable in the dark theme (1.9:1)				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N2; mechanical
-PTO-230	UX	0.8		Open	backlog	Laptop widths (901 to 1320px): PTO Requests and Day details sit under the whole calendar; the header is 173px tall below 1200px				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N3; judgment
+PTO-230	UX	0.8		Done	backlog	Laptop widths (901 to 1320px): PTO Requests and Day details sit under the whole calendar; the header is 173px tall below 1200px				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N3; judgment
 PTO-231	UX	0.8		Done	backlog	PTO Requests: the summary box changes height as the figures grow				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N4; mechanical
 PTO-232	UX	0.8		Open	backlog	One date and range format across cards, PTO Requests and lists; a year on every date or on none				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N5; judgment; with PTO-206
 PTO-233	UX	0.8		Open	backlog	Choice pills: one resting outline for every set (the ink outline of chat 41 reaches the year and strategy pills only)				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N6; judgment
@@ -106,7 +106,7 @@ PTO-261	UX	0.8		Open	backlog	Event origin on the page: the originator, year and 
 PTO-264	Calendar	0.8		Done	backlog	Merge two duplicate pairs: Day of the Programmer and Programmers Day; the two Girls and Women in Sports Day entries, on the first Wednesday of February				Lief, chat 58
 PTO-265	UX	0.8		Done	backlog	Days, Carryover, Selected and Remaining move from the header to the head of the PTO Maxxer tab, where its year pills are				Lief, chat 58
 PTO-266	UX	0.8		Done	backlog	Header: a menu (hamburger) paired with the Dark Mode toggle, right justified; Plans (Schedules, Copy to, Reset) inside it; header about 25% smaller; title PTO Maxxer				Lief, chat 58
-PTO-267	UX	0.8		Open	backlog	Remove the right pane: Day Details becomes a subsection of the Events tab, PTO Requests a subsection of the PTO Maxxer tab				Lief, chat 58
+PTO-267	UX	0.8		Done	backlog	Remove the right pane: Day Details becomes a subsection of the Events tab, PTO Requests a subsection of the PTO Maxxer tab				Lief, chat 58
 PTO-268	UX	0.8		Open	backlog	Calendar opens two months wide beside the left pane, over the old middle and right; the large format only when the left pane is closed				Lief, chat 58
 PTO-269	UX	0.8		Open	backlog	Evaluate how best to show a day's events when a day is clicked, with no right pane and no tab switch				Lief, chat 58
 PTO-023	UX	0.9		Open	backlog	Full accessibility review	High	Medium	UX5	WCAG 2.1 AA pass over the whole page.

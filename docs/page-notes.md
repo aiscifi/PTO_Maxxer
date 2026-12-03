@@ -500,3 +500,11 @@ sets its `top`). `.mast` is two columns (title, tools). Below 901px it sits in t
 clamp(22px, 2.55vw, 30px), 56px tall at 1500px (70 before). `#mnav` holds `#menu-b` (hamburger, `#i-menu`) and `#theme` (`.nbtn`). `#menu`
 (`role=menu`): Account, Tip Jar, Privacy policy, About are `aria-disabled` and tagged v0.9; `#menu-dark` (`menuitemcheckbox`, state in
 `#menu-dark-s`) clicks `#theme`, and `paintTheme` paints both. Plans, Copy to and Reset stay in `#mast-tools` until PTO-267.
+
+**v0.8.g (chat 60, PTO-267).** No right pane: `#rpane`, `#rtabs`, `setRTab`, `#g-right`, `#ph-right`, `body.rc`, the drawer, `--rw` and
+`--rcol` are gone; `.desk` is `left g1 main` at every width over 900px (the 901-1320 `center` layout is gone; below 901px `main`, then `left`).
+`#ltabs` has four tabs; `outputs` shows `#p-req` (PTO Requests, its title now shown) and `#p-plans` (Plans: `#scn`, `#scn-copy`, `#scn-reset`,
+now `.btn swap`, under `.plans`). `#p-detail` is the first panel of the Events tab, under the search bar; `showDetail()` opens it where
+`setRTab("detail")` was (a search result, a row of the Events lists). A calendar click changes no tab. `paintPanes` reads `lc` alone; `body.xp`
+is the left pane collapsed. The header holds the title and `#mnav` only. Not changed: the year grid (`minmax(320px)`) lays three months across
+at 1500px now that the room is there; PTO-268 sets the calendar's width.
