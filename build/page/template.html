@@ -97,7 +97,9 @@ button, input, select { font: inherit; color: inherit; }
 .day.ctx.legal { background: var(--c-legal); border-color: var(--c-legal); opacity: .7; }
 /* PTO-265 (Lief, chat 58): Days, Carryover, Selected and Remaining head the PTO Maxxer tab, one group per year shown, stacked.
    Pattern 4 (label over box) as the masthead drew it; sized for the pane. It stays in view under the tabs while the cards scroll. */
-.mgrp { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px 6px; align-items: stretch; margin: 6px 0 4px; }   /* PTO-270: under its year heading in PTO Maxxer */ .mgrp.gone { display: none; }   /* PTO-151: display: none, since the grid rule overrode the hidden attribute */
+.meter { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }   /* PTO-272: the PTO Days panel, a group per year shown */
+.mgrp { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px 6px; align-items: stretch; } .mgrp.gone { display: none; }   /* PTO-151: display: none, since the grid rule overrode the hidden attribute */
+.mgrp .myr { grid-column: 1 / -1; font-family: var(--f-data); font-size: 13px; font-weight: 600; color: var(--ink); text-align: center; border-bottom: 1px solid var(--line); padding-bottom: 2px; }
 .mgrp .mh { font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 700; align-self: end; text-align: center; white-space: nowrap; }
 .mgrp .cell { padding: 2px 6px; align-items: center; }
 .mgrp .cell .v, .mgrp .cell.entry input { font-size: 20px; text-align: center; }
@@ -113,11 +115,8 @@ button, input, select { font: inherit; color: inherit; }
 .sugyear:first-child { border-top: none; margin-top: 0; padding-top: 0; }
 /* PTO-179, PTO-154: a year's cards and Auto-plan fold away on a click of their heading; no open/close mark, as the panels */
 .sugyear button { all: unset; display: flex; align-items: baseline; gap: 8px; width: 100%; cursor: pointer; border-radius: 4px; }
-.sugyear button:focus-visible, .auto > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.sugyear.shut span, .auto:not([open]) > summary { color: var(--muted); }
+.sugyear button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .sugyear small { font-family: var(--f-data); font-size: 11px; font-weight: 600; color: var(--muted); }
-.auto > summary { cursor: pointer; list-style: none; } .auto > summary::-webkit-details-marker { display: none; }
-.auto > summary.sugyear { font-weight: 700; border-top: 2px solid var(--line); margin-top: 10px; padding-top: 6px; }
 
 /* ---- three-column desk; column widths are adjustable with the gutters (in memory only) ---- */
 /* PTO-126: PTO Requests gives up width, down to 260px, so the calendar opens two months side by side
@@ -462,9 +461,11 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
   .toolbar { position: sticky; top: 0; z-index: 15; background: var(--bg); margin-bottom: 12px;
     padding: 4px 0; border-bottom: 2px solid var(--line); box-sizing: border-box; min-height: var(--bar); }   /* PTO-142: the left pane's line, no shadow */
 }
+.panel[hidden] { display: none; }   /* PTO-272: a year's PTO Maxxer panel while the year is off */
 .legend { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-size: 12px; color: var(--muted); flex: 1 1 auto; min-width: 0; }
 /* Left justified (Lief, chat 15). PTO-084 revisits the whole toolbar at 0.8. */
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
+#p-legend .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; margin-top: 8px; font-size: 13px; }   /* PTO-272: in the Basic tab, two columns */
 .lg { width: 14px; height: 14px; border-radius: 4px; display: inline-block; border: 1px solid var(--line); }
 .lg.off { background: repeating-linear-gradient(135deg, var(--off) 0 4px, var(--off-hatch) 4px 6px); }
 .lg.legal { background: var(--c-legal); border-color: var(--c-legal); }
@@ -482,7 +483,7 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 /* PTO-268: two months across at most. A month is at least 320px (620px in the large format, --mw) and at least half the row,
    so the row holds one month or two, never three. */
 .year { --mw: 320px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, max(var(--mw), calc((100% - 14px) / 2))), 1fr)); gap: 14px; }
-.month { scroll-margin-top: 64px;   /* PTO-135: clears the pinned toolbar when a month is brought to the top */
+.month { scroll-margin-top: 8px;   /* PTO-272: no pinned toolbar since v0.8.j */
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 10px 10px 12px; container-type: inline-size; min-width: 0; }
 .month h3 { font-size: 15px; font-weight: 700; display: flex; justify-content: space-between; align-items: baseline; margin: 0 2px 8px; gap: 8px; }
 .month h3 .mm { font-family: var(--f-data); font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: .04em; }
@@ -680,7 +681,6 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 /* PTO-129: one accrual rate box per year */
 .pin-rates { flex-wrap: wrap; } .pin-rates[hidden] { display: none; } .pin-rates .prt { flex: 1 0 100%; } .pin-rates .prb { display: flex; gap: 14px; } .pin-rates label { display: inline-flex; align-items: center; gap: 6px; font-family: var(--f-data); } .pin-rates label[hidden] { display: none; }
 /* PTO-022, PTO-021: Auto-plan, under the year pills. Label over pills (rows 4 and 12), a text entry (27), a button (18), a status line (36), a text button (23). */
-.auto { padding-bottom: 10px; border-bottom: 1px solid var(--line); }
 .auto .pin-h { margin-top: 8px; } .auto .ypills { margin-top: 4px; }
 .auto .au4 { grid-auto-flow: row; grid-template-columns: 1fr 1.45fr .8fr 1fr; }
 .aurow { display: flex; align-items: flex-end; gap: 8px; margin-top: 2px; }
@@ -951,6 +951,10 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <ul class="plist" id="pers-list"></ul>
       </details>
 
+      <details class="panel" data-g="maxxer" id="p-days" open>
+        <summary><h2 class="ph"><span class="pht"><span id="h-days">PTO Days</span></span></h2></summary>
+        <div class="meter" id="meter" role="group" aria-label="PTO balance"></div>
+      </details>
       <details class="panel" data-g="maxxer" id="p-sched" open>
         <summary><h2 class="ph"><span class="pht"><span id="h-sched">Your Schedule</span></span></h2></summary>
         <p class="pnote snote"><span id="snote-t">Select only your days off</span><span class="sctl"><button type="button" class="swapwk" id="swapwk" title="Swap the two weeks" aria-label="Swap the two weeks">&#8645;</button><button type="button" class="sdef" id="sdef" title="Put Your Schedule back to the schedule the page opens with">Reset</button></span></p>
@@ -966,11 +970,8 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         </div>
       </details>
 
-      <details class="panel" data-g="maxxer" id="p-sug" open>
-        <summary><h2 class="ph"><span class="pht"><span id="h-sug">PTO Maxxer</span><small id="sug-count"></small></span></h2></summary>
-        <div id="meter" hidden></div>
-        <details class="auto" id="auto" open>
-          <summary class="sugyear" title="Click to show or hide Auto-plan">Auto-plan</summary>
+      <details class="panel auto" data-g="maxxer" id="auto" open>
+        <summary><h2 class="ph"><span class="pht"><span id="h-auto">Auto-plan</span></span></h2></summary>
           <div class="pin-h">Strategy</div>
           <div class="ypills au4" id="au-strat" role="group" aria-label="Strategy"></div>
           <div class="aurow">
@@ -979,8 +980,20 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
           </div>
           <p class="toast" id="au-msg" role="status"></p>
           <button class="madd" type="button" id="au-undo" hidden>Remove Auto-plan's days</button>
-        </details>
-        <div class="sugs" id="sugs"></div>
+      </details>
+      <!-- PTO-272: one PTO Maxxer panel per year (p-sug<year>) is made here by the script -->
+      <details class="panel" data-g="maxxer" id="p-legend" open>
+        <summary><h2 class="ph"><span class="pht"><span id="h-legend">Calendar Legend</span></span></h2></summary>
+        <div class="legend" aria-label="Legend">
+          <span><i class="lg off"></i>Day off</span>
+          <span><i class="lg pto"></i>PTO</span>
+          <span><i class="lg pre"></i>Pre-approved</span>
+          <span><i class="lg leave"></i>Leave/Shutdown</span>
+          <span><i class="lg legal"></i>Holiday</span>
+          <span><i class="lg str"></i>Break</span>
+          <span><i class="lg pers"></i>Reminders</span>
+          <span id="lg-pay"><span class="pbag"><svg class="i" aria-hidden="true"><use href="#i-moneybag"/></svg></span>Payday</span>
+        </div>
       </details>
 
       <div class="search" data-g="events">
@@ -1025,18 +1038,6 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 
     <div class="center">
     <main class="main">
-      <div class="toolbar">
-        <div class="legend" aria-label="Legend">
-          <span><i class="lg off"></i>Day off</span>
-          <span><i class="lg pto"></i>PTO</span>
-          <span><i class="lg pre"></i>Pre-approved</span>
-          <span><i class="lg leave"></i>Leave/Shutdown</span>
-          <span><i class="lg legal"></i>Holiday</span>
-          <span><i class="lg str"></i>Break</span>
-          <span><i class="lg pers"></i>Reminders</span>
-          <span id="lg-pay"><span class="pbag"><svg class="i" aria-hidden="true"><use href="#i-moneybag"/></svg></span>Payday</span>
-        </div>
-      </div>
       <div class="year" id="year"></div>
     </main>
 
