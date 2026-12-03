@@ -509,6 +509,12 @@ now `.btn swap`, under `.plans`). `#p-detail` is the first panel of the Events t
 is the left pane collapsed. The header holds the title and `#mnav` only. Not changed: the year grid (`minmax(320px)`) lays three months across
 at 1500px now that the room is there; PTO-268 sets the calendar's width.
 
-**v0.8.h (chat 60, PTO-267, PTO-268).** `#p-plans` comes before `#p-req` in the Outputs tab. `.year` lays one month or two across, never three:
+**v0.8.h (chat 61, PTO-267, PTO-268).** `#p-plans` comes before `#p-req` in the Outputs tab. `.year` lays one month or two across, never three:
 its column minimum is `max(var(--mw), (100% - 14px) / 2)`, `--mw` 320px, 620px in the large format (`body.xp .year`). The large format is on only
 while the left pane is collapsed, as at v0.8.g.
+
+**v0.8.i (chat 61, PTO-270).** Tab labels Basic (`data-t="maxxer"`, first) and Advanced (`data-t="inputs"`); the keys are unchanged. `#p-sched`
+is `data-g="maxxer"`, before `#p-sug`. `#meter` is a hidden holding place; `.myr` is gone and the group (`#mg<year>`) carries its title.
+`renderSugs` draws into an off-page `div` with an `<i data-mg>` marker after each year heading (`yearHead`), then `commit()` lays the nodes into
+`#sugs` around the groups already there, so a focused Days or Carryover box is never moved (moving it blurred it on each keystroke). `heads()`
+adds the heading and boxes for a year shown with no card listed. `fixTops` no longer sets the meter's `top`; the boxes do not stick.
