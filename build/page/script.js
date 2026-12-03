@@ -2118,8 +2118,22 @@ function paintTheme() {
   const d = isDark(), b = $("theme"), tip = `${d ? "Dark" : "Light"} theme. Switch to ${d ? "light" : "dark"}.`;
   b.querySelector("use").setAttribute("href", d ? "#i-moon" : "#i-sun");
   b.title = tip; b.setAttribute("aria-label", tip);
+  $("menu-dark").setAttribute("aria-checked", d); $("menu-dark-s").textContent = d ? "On" : "Off";   // PTO-266: the menu's Dark Mode mirrors the toggle
 }
 $("theme").addEventListener("click", () => { ROOT.dataset.theme = isDark() ? "light" : "dark"; paintTheme(); renderDetail(); });
+// PTO-266: the header menu. Opens below its button; closes on a second click, Escape, a click outside or a live entry.
+// The greyed entries (aria-disabled) do nothing until v0.9; Dark Mode is the same switch as the toggle beside it.
+{ const B = $("menu-b"), M = $("menu"), items = () => [...M.querySelectorAll("button")];
+  const shut = focus => { if (M.hidden) return; M.hidden = true; B.setAttribute("aria-expanded", "false"); if (focus) B.focus(); };
+  const open = () => { M.hidden = false; B.setAttribute("aria-expanded", "true"); items()[0].focus(); };
+  B.addEventListener("click", () => M.hidden ? open() : shut(false));
+  $("menu-dark").addEventListener("click", () => { $("theme").click(); shut(true); });
+  M.addEventListener("keydown", ev => { const l = items(), i = l.indexOf(document.activeElement);
+    if (ev.key === "Escape") { ev.preventDefault(); shut(true); }
+    else if (ev.key === "ArrowDown" || ev.key === "ArrowUp") { ev.preventDefault(); l[(i + (ev.key === "ArrowDown" ? 1 : l.length - 1)) % l.length].focus(); }
+    else if (ev.key === "Tab") shut(false); });
+  document.addEventListener("pointerdown", ev => { if (!$("mnav").contains(ev.target)) shut(false); });
+}
 MQ.addEventListener?.("change", () => { if (!ROOT.dataset.theme) paintTheme(); });   // still following the device
 paintTheme();
 
@@ -2489,7 +2503,7 @@ scnInit();
 // lies on top of it. Press it again, or Escape, to close the box. Remove this with the row.
 function diagReport() {
   const d = el => el ? `${el.tagName.toLowerCase()}${el.id ? "#" + el.id : ""}${typeof el.className === "string" && el.className ? "." + el.className.trim().split(/\s+/).join(".") : ""}` : "nothing";
-  const out = [`PTO Planner ${BUILD} state report, ${new Date().toLocaleString("en-US")}`, `window ${innerWidth} x ${innerHeight}, zoom ${Math.round(devicePixelRatio * 100) / 100}, body class "${document.body.className}", right tab ${document.querySelector(".right").dataset.tab || "-"}`,
+  const out = [`PTO Maxxer ${BUILD} state report, ${new Date().toLocaleString("en-US")}`, `window ${innerWidth} x ${innerHeight}, zoom ${Math.round(devicePixelRatio * 100) / 100}, body class "${document.body.className}", right tab ${document.querySelector(".right").dataset.tab || "-"}`,
     `focus on ${d(document.activeElement)}; request window ${$("reqwin").open ? "open" : "closed"}; inert: ${[...document.querySelectorAll("[inert]")].map(d).join(", ") || "none"}; scenario ${SCN.cur}${SCN.arm ? " (copy armed)" : ""}`];
   for (const sel of ["#scn > :nth-child(2)", "#scn-copy", "#scn-reset", "#theme", "#rtabs [data-t=req]", "#rtabs [data-t=detail]", "#view", "#clear", "#ph-right", "#ltabs [data-t=inputs]"]) {
     const e = document.querySelector(sel); if (!e) { out.push(`${sel}: not on the page`); continue; }
