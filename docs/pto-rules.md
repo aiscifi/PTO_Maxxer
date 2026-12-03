@@ -132,6 +132,7 @@ A click on a card changes that card's days and no other card's (Lief, chat 47).
 | A4 | The centre of a card at rest | Its own day is taken, and nothing else ("clicking a center will never activate a chevron"). |
 | A5 | The centre of a holiday card with no chevron days | Nothing. A holiday is never unselected, here or on the calendar. |
 | A6 | Any click in this pane | **No card is removed from the pane by a click in it**, a chevron that reaches another card included, **except a Hand card by its own centre** (A3). A card leaves only by the calendar, PTO Requests, Day details, the Events tab or Inputs. |
+| A7 | Clear in the title line of PTO Maxxer - <year> (PTO-275, Lief, chat 61) | A confirm click. Every PTO day of that year is cleared as if clicked (K2 to K5), Auto-plan's included; past days, Pre-approved and Leave/Shutdown stay. The one click in this pane that removes cards other than by their own centre (A6). |
 
 ## 5. Clicks on the calendar and in PTO Requests
 
