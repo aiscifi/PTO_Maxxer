@@ -2,13 +2,13 @@
 
 State only: what is live, where the work stands, what waits on Lief, what is known to be missing. No rules (`CLAUDE.md`), no
 history (git, `decisions/`), no row statuses (`python3 tools/pto orient`). Brought level after every publish; `pto check` caps
-it at 60 lines. Last updated: 12/03/2026, chat 59 after v0.8.c.
+it at 60 lines. Last updated: 12/03/2026, chat 59 after v0.8.d.
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.8.c**, version id `1796309986-944d`. The next publish label is **v0.8.d**.
+- Live version: **v0.8.d**, version id `1796323808-fb13`. The next publish label is **v0.8.e**.
 - Every publish is in `publishes.tsv`. `v0.4.a` is the fallback page.
 
 ## Where the work stands
@@ -23,7 +23,7 @@ it at 60 lines. Last updated: 12/03/2026, chat 59 after v0.8.c.
    PTO-241 (v0.7.78): past PTO days stay; the HR request lists today on; wholly past cards are not listed. No 0.7 row is open.
 5. Chat 58: v0.8.a, PTO-264, two merges (6,602 events); v0.8.b, twelve mechanical rows (step 1 of the review's order). `list_files` reports the page inside
    the artifact's own 546-byte shell, so its sha256 is not the one `publish-prep` prints; compare the body.
-6. Chat 59: v0.8.c, PTO-204 (step 1 below), not reviewed. Open: Plan A/B/C summaries count both years; pills on Inputs only.
+6. Chat 59: PTO-204 reviewed at v0.8.c, revised at v0.8.d (year pills toggle; see its log). Open: centered year heading, his call.
 
 ## Waiting on Lief
 
