@@ -483,3 +483,10 @@ takes `ctx` and `yx` and a click on it places nothing. `YF.sug` now also scopes 
 Requests: `inShown`, `shownBreaks()`, its summary, both texts and Reset. Reminder modes are stored as before; `oneMode(YV)` is the off state,
 and the pill toggles Recurring. Tests: `T.reset` calls `viewYear(YEAR)` before widening `YF.sug` to both years; `T.remind` makes the reminder
 with `YV` set to the day's year.
+
+**v0.8.d (chat 59, PTO-204).** The year pills toggle: `YS` is the set of years shown (one or more; the last one on stays on),
+replacing `YV`. `viewYears(ys)` sets `YS` and copies it into every `YF` list; `homeY()` (the earliest year shown) is a reminder's
+year when Recurring is off. With Specific Date on the pills read off and `YS` is the start year; a pill click leaves it for that year
+alone. A `GHOST` day is hidden (`visibility`) while its own year is shown. `#st-note` is always hidden. Plan tabs: `planSum()` stores
+`y: {year: [pto, off]}` beside the totals, and `sumShown` adds up the years in `YF.sug`; a plan saved before v0.8.d shows its totals
+until it is saved again.

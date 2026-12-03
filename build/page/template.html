@@ -107,9 +107,10 @@ button, input, select { font: inherit; color: inherit; }
   .meter .my { font-size: 11px; } .op { font-size: 13px; }
 }
 /* year line between years on the calendar */
-.ybreak { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; padding: 22px 2px 4px; scroll-margin-top: 64px; }
-.ybreak h2 { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
-.ybreak::after { content: ""; flex: 1; border-top: 2px solid var(--ink); }
+/* PTO-204 (Lief, chat 59): the year heading, centered between two hairlines, lighter and spaced */
+.ybreak { grid-column: 1 / -1; display: flex; align-items: center; gap: 20px; padding: 26px 2px 10px; scroll-margin-top: 64px; }
+.ybreak h2 { font-size: 22px; font-weight: 500; letter-spacing: .24em; line-height: 1; padding-left: .24em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.ybreak::before, .ybreak::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
 .lyear { font-family: var(--f-data); font-size: 15px; font-weight: 600; color: var(--muted); margin: 8px 0 2px; padding-top: 6px; border-top: 2px solid var(--line); text-align: left; }
 .lyear:first-child { border-top: none; margin-top: 0; padding-top: 0; }
 .sugyear { font-family: var(--f-display); font-size: 18px; margin: 10px 0 0; padding-top: 6px; border-top: 2px solid var(--line); }
