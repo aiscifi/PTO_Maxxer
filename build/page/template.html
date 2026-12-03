@@ -39,7 +39,7 @@ button, input, select { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
 /* ---- masthead ---- */
-.mast { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px 28px; align-items: center; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
+.mast { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px 28px; align-items: center; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
 .mast-tools { justify-self: end; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; align-items: center; } /* theme toggle; the time-period selector joins it at 0.8 */
 .tbtn { border: 1px solid var(--line); background: var(--surface); border-radius: var(--r); padding: 5px 7px; cursor: pointer; display: inline-flex; align-items: center; color: var(--muted); }
 .tbtn:hover { border-color: var(--ink); color: var(--ink); }
@@ -67,7 +67,6 @@ button, input, select { font: inherit; color: inherit; }
 .mast p { margin: 6px 0 0; color: var(--muted); max-width: 56ch; font-size: 13px; }
 .ver { display: block; margin-top: 4px; font: 500 10px/1 var(--f-data); letter-spacing: .04em; color: var(--muted); }   /* PTO-205: the build label under the title */
 @media print { .ver { display: none; } }
-.meter { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; }
 .cell { display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 8px 14px; border-radius: var(--r); background: var(--surface); border: 1px solid var(--line); min-width: 0; }
 .cell .k, .cell label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
 .cell.entry { background: var(--entry); border: 2px solid var(--entry-line); }
@@ -81,31 +80,19 @@ button, input, select { font: inherit; color: inherit; }
 .cell.big .k, .cell.big .v { color: var(--surface); }
 .cell.big .v.over { color: var(--over-ink); }
 .op { align-self: center; font-family: var(--f-data); font-size: 18px; color: var(--muted); text-align: center; }
-/* one balance row per year */
-/* PTO-144: one group per year, spread evenly between the title and the scenario tabs */
 @media (min-width: 1200px) { .mast-tools { flex-wrap: nowrap; } .mast-tools > * { flex: none; } .mast-tools > .scn { flex: 0 0 270px; } }   /* one row of tools, so the two groups have the room between */
-.meter { display: flex; flex-wrap: wrap; justify-content: space-evenly; align-items: stretch; gap: 8px 18px; }
-.mgrp { display: grid; grid-template-columns: repeat(4, minmax(58px, auto)); gap: 4px 12px; align-items: stretch; } .mgrp.gone { display: none; }   /* PTO-204: one year at a time; the year not shown leaves the header */
-   /* PTO-151: the grid rule above was overriding the hidden attribute, so a year switched off stayed in view */
-.mgrp .myr { grid-column: 1 / -1; font-family: var(--f-data); font-size: 13px; font-weight: 600; color: var(--ink); text-align: center; border-bottom: 1px solid var(--line); padding-bottom: 2px; }
-.meter .mh { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; align-self: end; text-align: center; }
-.meter .my { font-family: var(--f-data); font-weight: 600; font-size: 13px; color: var(--muted); align-self: center; padding-right: 4px; }
-.meter .cell { padding: 3px 10px; }
-.meter .cell .v, .meter .cell.entry input { font-size: 24px; text-align: center; }
-.meter .cell.entry { border-width: 1px; padding: 2px 6px; align-items: center; } .meter .cell.entry input { width: 4ch; color: var(--ink); } .meter .cell.entry input:disabled { color: var(--muted); }   /* PTO-184: Days and Carryover are typed here too */
-@media (max-width: 1499px) and (min-width: 561px) {   /* PTO-184: eight boxes on one line down to 1280px: short labels, tighter boxes */
-  .meter { gap: 8px 12px; } .mgrp { grid-template-columns: repeat(4, minmax(46px, auto)); gap: 4px 6px; }
-  .meter .mh { font-size: 0; } .meter .mh::after { content: attr(data-s); font-size: 10px; }
-  .meter .cell { padding: 3px 6px; } .meter .cell.entry { padding: 2px 5px; } .meter .cell .v, .meter .cell.entry input { font-size: 20px; }
-}
 .cell.entry input.auto { color: var(--muted); font-style: italic; }
 .day.ctx.legal { background: var(--c-legal); border-color: var(--c-legal); opacity: .7; }
-@media (max-width: 560px) {
-  .meter { width: 100%; } .mgrp { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px 6px; flex: 1 1 0; }
-  .meter .cell { padding: 2px 5px; } .meter .cell .v { font-size: 18px; width: 100%; } .meter .cell.entry input { font-size: 18px; width: 100%; min-width: 0; }
-  .meter .mh { font-size: 0; } .meter .mh::after { content: attr(data-s); font-size: 10px; }
-  .meter .my { font-size: 11px; } .op { font-size: 13px; }
-}
+/* PTO-265 (Lief, chat 58): Days, Carryover, Selected and Remaining head the PTO Maxxer tab, one group per year shown, stacked.
+   Pattern 4 (label over box) as the masthead drew it; sized for the pane. It stays in view under the tabs while the cards scroll. */
+.meter { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.mgrp { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px 6px; align-items: stretch; } .mgrp.gone { display: none; }   /* PTO-151: display: none, since the grid rule overrode the hidden attribute */
+.mgrp .myr { grid-column: 1 / -1; font-family: var(--f-data); font-size: 13px; font-weight: 600; color: var(--ink); text-align: center; border-bottom: 1px solid var(--line); padding-bottom: 2px; }
+.meter .mh { font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 700; align-self: end; text-align: center; white-space: nowrap; }
+.meter .cell { padding: 2px 6px; align-items: center; }
+.meter .cell .v, .meter .cell.entry input { font-size: 20px; text-align: center; }
+.meter .cell.entry { border-width: 1px; padding: 2px 5px; } .meter .cell.entry input { width: 100%; min-width: 0; color: var(--ink); } .meter .cell.entry input:disabled { color: var(--muted); }   /* PTO-184: Days and Carryover are typed here too */
+@media (min-width: 901px) { .left[data-tab="maxxer"] #meter { position: sticky; z-index: 4; background: var(--surface); margin: 0 -16px; padding: 8px 16px; } }   /* top set by fixTops */
 /* year line between years on the calendar */
 /* PTO-204 (Lief, chat 59): the year heading, centered between two hairlines, lighter and spaced */
 .ybreak { grid-column: 1 / -1; display: flex; align-items: center; gap: 20px; padding: 26px 2px 10px; scroll-margin-top: 64px; }
@@ -870,7 +857,6 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 <div class="wrap">
   <header class="mast">
     <div class="brand"><h1 id="title">PTO Planner</h1><span class="ver" id="ver"></span></div>
-    <div class="meter" id="meter" role="group" aria-label="PTO balance"></div>
     <div class="mast-tools" id="mast-tools"><div class="scn" id="scn" role="group" aria-label="Scenarios"></div><button class="tbtn swap" id="scn-copy" type="button" title="Copy this scenario into another one"><span class="sw-a">Copy to…</span><span class="sw-b" aria-hidden="true">Cancel</span></button><button class="tbtn swap" id="scn-reset" type="button" title="Put this scenario back to the defaults"><span class="sw-a">Reset</span><span class="sw-b" aria-hidden="true">Confirm</span></button><button class="tbtn" id="theme" type="button"><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg></button></div>
   </header>
 
@@ -978,6 +964,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 
       <details class="panel" data-g="maxxer" id="p-sug" open>
         <summary><h2 class="ph"><span class="pht"><span id="h-sug">PTO Maxxer</span><small id="sug-count"></small></span></h2></summary>
+        <div class="meter" id="meter" role="group" aria-label="PTO balance"></div>
         <details class="auto" id="auto" open>
           <summary class="sugyear" title="Click to show or hide Auto-plan">Auto-plan</summary>
           <div class="pin-h">Strategy</div>
