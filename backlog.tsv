@@ -80,7 +80,7 @@ PTO-171	UX	0.8		Merged	backlog	Days in your selection: review and improve the vi
 PTO-187	UX	0.8		Merged	backlog	Review one site-wide 2027 / 2028 filter in place of the year pills in separate sections; it would also limit the calendar to one year	Medium	Low		Merged into PTO-204 by Lief, chat 56
 PTO-188	UX	0.8		Open	backlog	Header: revisit the Available figure, removed for the Days and Carryover inputs at v0.7.37	Medium	Low		Lief, chat 40
 PTO-192	UX	0.8		Done	backlog	Pill UX: a click-through pill always carries an icon; a selected pill is filled		Low		Closed by Lief, chat 55
-PTO-204	UX	0.8		Open	backlog	Header: the 2027 and 2028 titles become pills that switch the year's controls across the whole app; every other year pill is removed		Medium		Lief, chat 45. Recorded, not to be built yet
+PTO-204	UX	0.8		Done	backlog	Header: the 2027 and 2028 titles become pills that switch the year's controls across the whole app; every other year pill is removed		Medium		Lief, chat 45. Recorded, not to be built yet
 PTO-206	UX	0.8		Done	backlog	PTO Maxxer card: a single day reads one date (Jan 6), not a range (Jan 6 - Jan 6)				Lief, chat 47
 PTO-207	UX	0.8		Done	backlog	Calendar: the green dotted chevron preview is obscured by the yellow outline of a selected day				Lief, chat 47
 PTO-208	UX	0.8		Done	backlog	Hovering a PTO Maxxer card highlights its PTO Requests card, where one exists				Lief, chat 47
