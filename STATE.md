@@ -2,7 +2,7 @@
 
 State only: what is live, where the work stands, what waits on Lief, what is known to be missing. No rules (`CLAUDE.md`), no
 history (git, `decisions/`), no row statuses (`python3 tools/pto orient`). Brought level after every publish; `pto check` caps
-it at 60 lines. Last updated: 12/03/2026, chat 59 after v0.8.d.
+it at 60 lines. Last updated: 12/03/2026, close of chat 59.
 
 ## The live page
 
@@ -27,12 +27,11 @@ it at 60 lines. Last updated: 12/03/2026, chat 59 after v0.8.d.
 
 ## Waiting on Lief
 
-Nothing waits on a ruling. Chat 58 (12/03/2026) recorded five structural changes and his answers; none is built.
+One ruling: the year heading centered (as built at v0.8.d) or left. Chat 58 recorded five structural changes; step 1 is built.
 
 Build order, one publish each (he was shown it and closed without changing it):
-1. Done at v0.8.c. PTO-204: one year at a time. Pills 2027, 2028, 2029 (inactive) replace Full Year in the Calendar Year section; 2027 on
-   load; every other year pill goes. The last day of the year before and the first day of the year after show greyed.
-   Specific Date shows the rest of that year and the next New Year's Day; a follow-on year pill is not designed.
+1. Done (v0.8.c, revised v0.8.d). PTO-204: year pills 2027, 2028 (toggle, one or both), 2029 inactive replace Full Year; 2027
+   on load; Specific Date turns them off and shows its start year. Every section follows the years on. Title review is later 0.8.
 2. PTO-265: Days, Carryover, Selected, Remaining to the head of the PTO Maxxer tab.
 3. PTO-266: menu (hamburger) paired with the Dark Mode toggle; header about 25% smaller; title PTO Maxxer. Menu: Account,
    Tip Jar, Privacy policy, About, all greyed until 0.9; Dark Mode live. Plans are not in the menu.
