@@ -97,14 +97,11 @@ button, input, select { font: inherit; color: inherit; }
 .day.ctx.legal { background: var(--c-legal); border-color: var(--c-legal); opacity: .7; }
 /* PTO-265 (Lief, chat 58): Days, Carryover, Selected and Remaining head the PTO Maxxer tab, one group per year shown, stacked.
    Pattern 4 (label over box) as the masthead drew it; sized for the pane. It stays in view under the tabs while the cards scroll. */
-.meter { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
-.mgrp { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px 6px; align-items: stretch; } .mgrp.gone { display: none; }   /* PTO-151: display: none, since the grid rule overrode the hidden attribute */
-.mgrp .myr { grid-column: 1 / -1; font-family: var(--f-data); font-size: 13px; font-weight: 600; color: var(--ink); text-align: center; border-bottom: 1px solid var(--line); padding-bottom: 2px; }
-.meter .mh { font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 700; align-self: end; text-align: center; white-space: nowrap; }
-.meter .cell { padding: 2px 6px; align-items: center; }
-.meter .cell .v, .meter .cell.entry input { font-size: 20px; text-align: center; }
-.meter .cell.entry { border-width: 1px; padding: 2px 5px; } .meter .cell.entry input { width: 100%; min-width: 0; color: var(--ink); } .meter .cell.entry input:disabled { color: var(--muted); }   /* PTO-184: Days and Carryover are typed here too */
-@media (min-width: 901px) { .left[data-tab="maxxer"] #meter { position: sticky; z-index: 4; background: var(--surface); margin: 0 -16px; padding: 8px 16px; } }   /* top set by fixTops */
+.mgrp { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px 6px; align-items: stretch; margin: 6px 0 4px; }   /* PTO-270: under its year heading in PTO Maxxer */ .mgrp.gone { display: none; }   /* PTO-151: display: none, since the grid rule overrode the hidden attribute */
+.mgrp .mh { font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 700; align-self: end; text-align: center; white-space: nowrap; }
+.mgrp .cell { padding: 2px 6px; align-items: center; }
+.mgrp .cell .v, .mgrp .cell.entry input { font-size: 20px; text-align: center; }
+.mgrp .cell.entry { border-width: 1px; padding: 2px 5px; } .mgrp .cell.entry input { width: 100%; min-width: 0; color: var(--ink); } .mgrp .cell.entry input:disabled { color: var(--muted); }   /* PTO-184: Days and Carryover are typed here too */
 /* year line between years on the calendar */
 /* PTO-204 (Lief, chat 59): the year heading, centered between two hairlines, lighter and spaced */
 .ybreak { grid-column: 1 / -1; display: flex; align-items: center; gap: 20px; padding: 26px 2px 10px; scroll-margin-top: 64px; }
@@ -869,8 +866,8 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
   <div class="desk">
     <aside class="left" id="lpane" data-tab="maxxer">
       <div class="ltabs" id="ltabs" role="tablist" aria-label="Left pane">
-        <button type="button" role="tab" data-t="inputs" aria-selected="false" tabindex="-1">Inputs</button>
-        <button type="button" role="tab" data-t="maxxer" aria-selected="true">PTO Maxxer</button>
+        <button type="button" role="tab" data-t="maxxer" aria-selected="true">Basic</button>
+        <button type="button" role="tab" data-t="inputs" aria-selected="false" tabindex="-1">Advanced</button>
         <button type="button" role="tab" data-t="events" aria-selected="false" tabindex="-1">Events</button>
         <button type="button" role="tab" data-t="outputs" aria-selected="false" tabindex="-1">Outputs</button>
       </div>
@@ -886,21 +883,6 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         </div>
         <div class="start-ask" id="st-ask" hidden><span id="st-askt" role="status"></span><button type="button" class="btn" id="st-ok">Confirm</button></div>
       </details>
-      <details class="panel" data-g="inputs" id="p-sched" open>
-        <summary><h2 class="ph"><span class="pht"><span id="h-sched">Your Schedule</span></span></h2></summary>
-        <p class="pnote snote"><span id="snote-t">Select only your days off</span><span class="sctl"><button type="button" class="swapwk" id="swapwk" title="Swap the two weeks" aria-label="Swap the two weeks">&#8645;</button><button type="button" class="sdef" id="sdef" title="Put Your Schedule back to the schedule the page opens with">Reset</button></span></p>
-        <div class="week" id="week"></div>
-        <div class="week week2" id="week2"></div>
-        <div class="spills" id="spills" role="group" aria-label="Schedule type">
-          <button type="button" id="sp-week" title="The same days off every week">Weekly</button>
-          <button type="button" id="sp-980" title="Two weeks that repeat: every other Friday off">9/80</button>
-          <button type="button" id="sp-223" title="Two weeks that repeat: 2 on, 2 off, 3 on, 2 off, 2 on, 3 off">2-2-3</button>
-          <button type="button" id="sp-44" title="4 days on, then 4 days off">4/4</button>
-          <button type="button" id="sp-2448" title="24 hours on, 48 off: 1 day on, then 2 days off">24/48</button>
-          <button type="button" id="sp-4896" title="48 hours on, 96 off: 2 days on, then 4 days off">48/96</button>
-        </div>
-      </details>
-
       <details class="panel" data-g="inputs" id="p-inputs">
         <summary><h2 class="ph"><span class="pht"><span id="h-inputs">PTO Inputs</span></span></h2></summary>
         <div class="spills pin-mode" role="group" aria-label="How you get your PTO">
@@ -969,9 +951,24 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <ul class="plist" id="pers-list"></ul>
       </details>
 
+      <details class="panel" data-g="maxxer" id="p-sched" open>
+        <summary><h2 class="ph"><span class="pht"><span id="h-sched">Your Schedule</span></span></h2></summary>
+        <p class="pnote snote"><span id="snote-t">Select only your days off</span><span class="sctl"><button type="button" class="swapwk" id="swapwk" title="Swap the two weeks" aria-label="Swap the two weeks">&#8645;</button><button type="button" class="sdef" id="sdef" title="Put Your Schedule back to the schedule the page opens with">Reset</button></span></p>
+        <div class="week" id="week"></div>
+        <div class="week week2" id="week2"></div>
+        <div class="spills" id="spills" role="group" aria-label="Schedule type">
+          <button type="button" id="sp-week" title="The same days off every week">Weekly</button>
+          <button type="button" id="sp-980" title="Two weeks that repeat: every other Friday off">9/80</button>
+          <button type="button" id="sp-223" title="Two weeks that repeat: 2 on, 2 off, 3 on, 2 off, 2 on, 3 off">2-2-3</button>
+          <button type="button" id="sp-44" title="4 days on, then 4 days off">4/4</button>
+          <button type="button" id="sp-2448" title="24 hours on, 48 off: 1 day on, then 2 days off">24/48</button>
+          <button type="button" id="sp-4896" title="48 hours on, 96 off: 2 days on, then 4 days off">48/96</button>
+        </div>
+      </details>
+
       <details class="panel" data-g="maxxer" id="p-sug" open>
         <summary><h2 class="ph"><span class="pht"><span id="h-sug">PTO Maxxer</span><small id="sug-count"></small></span></h2></summary>
-        <div class="meter" id="meter" role="group" aria-label="PTO balance"></div>
+        <div id="meter" hidden></div>
         <details class="auto" id="auto" open>
           <summary class="sugyear" title="Click to show or hide Auto-plan">Auto-plan</summary>
           <div class="pin-h">Strategy</div>
