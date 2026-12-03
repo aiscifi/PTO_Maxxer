@@ -111,6 +111,8 @@ PTO-268	UX	0.8		Done	backlog	Calendar opens two months wide beside the left pane
 PTO-269	UX	0.8		Open	backlog	Evaluate how best to show a day's events when a day is clicked, with no right pane and no tab switch				Lief, chat 58
 PTO-270	UX	0.8		Done	backlog	Left pane: PTO Maxxer tab renamed Basic and first; Inputs renamed Advanced; Your Schedule moves to Basic; each year's balance boxes sit under that year's heading in PTO Maxxer				Lief, chat 61
 PTO-271	UX	0.8		Open	backlog	Split Your Schedule's functions between the Basic and Advanced tabs				Lief, chat 61
+PTO-272	UX	0.8		Done	backlog	Basic tab as subsections: PTO Days, Your Schedule, Auto-plan, PTO Maxxer - 2027, PTO Maxxer - 2028, Calendar Legend				Lief, chat 61
+PTO-273	Calendar	0.8		Done	backlog	Calendar: no year heading; the year in each month title (January 2027)				Lief, chat 61
 PTO-023	UX	0.9		Open	backlog	Full accessibility review	High	Medium	UX5	WCAG 2.1 AA pass over the whole page.
 PTO-025	Release	0.9		Open	backlog	Privacy policy + contact and other footer sections	High (for public release)	Low-Med	R13	All at the bottom of the page.
 PTO-052	Release	0.9		Open	backlog	Rename the tool to ptomaxxer or ptomaxxing (TBD on domain availability)	Medium	Low	NEW4	Added by Lief, chat 6.

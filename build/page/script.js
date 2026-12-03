@@ -351,17 +351,20 @@ function accrual() {
   return { pay, ahead, acc };
 }
 function buildMeter() {
-  $("meter").innerHTML = YEARS.map(y => `<div class="mgrp" id="mg${y}" role="group" aria-label="PTO balance ${y}"><span class="mh" data-s="Days" id="mhg${y}">Days</span><span class="mh" data-s="Carry" id="mhc${y}">Carryover</span><span class="mh" data-s="Used">Selected</span><span class="mh" data-s="Left">Remaining</span>`
+  $("meter").innerHTML = YEARS.map(y => `<div class="mgrp" id="mg${y}" role="group" aria-label="PTO balance ${y}"><span class="myr" id="myr${y}"></span><span class="mh" data-s="Days" id="mhg${y}">Days</span><span class="mh" data-s="Carry" id="mhc${y}">Carryover</span><span class="mh" data-s="Used">Selected</span><span class="mh" data-s="Left">Remaining</span>`
     + `<span class="cell entry" id="mcg${y}"></span><span class="cell entry" id="mcc${y}"></span><span class="cell"><span class="v" id="used${y}"></span></span><span class="cell big"><span class="v" id="left${y}"></span></span></div>`).join("");
 }
 function renderMeter() {
   const B = balance(), live = liveYears();
-  for (const y of YEARS) { const b = B[y]; $("mg" + y).classList.toggle("gone", !live.includes(y) || !YF.sug.has(y));    // PTO-184; PTO-270: the group sits under its year heading in PTO Maxxer
-    $("mg" + y).title = `PTO for ${y}${y === startYear() ? ", from " + idxShow(ST) : ""}. Days and Carryover are the PTO Inputs boxes: type in either place.`;
+  for (const y of YEARS) { const b = B[y]; $("mg" + y).classList.toggle("gone", !live.includes(y) || !YF.sug.has(y)); $("myr" + y).textContent = y;   // PTO-184; PTO-272: in the PTO Days panel, a group per year shown
+    $("myr" + y).title = `PTO for ${y}${y === startYear() ? ", from " + idxShow(ST) : ""}. Days and Carryover are the PTO Inputs boxes: type in either place.`;
     $("used" + y).textContent = b.used + b.pre;   // PTO-153: pre-approved days count as selected
     $("used" + y).parentNode.title = b.pre ? `${plural(b.used, "day")} in this request and ${plural(b.pre, "pre-approved day")}` : ""; $("left" + y).textContent = b.left; $("left" + y).classList.toggle("over", b.left < 0); }
 }
 buildMeter();
+// PTO-272: a PTO Maxxer panel per year, after Auto-plan in the Basic tab; hidden while its year is off
+$("auto").after(...YEARS.map(y => { const d = document.createElement("details"); d.className = "panel"; d.dataset.g = "maxxer"; d.id = "p-sug" + y; d.open = true;
+  d.innerHTML = `<summary><h2 class="ph"><span class="pht"><span id="h-sug${y}">PTO Maxxer - ${y}</span></span></h2></summary><div class="sugs" id="sugs${y}"></div>`; return d; }));
 
 // ---------- PTO Inputs panel (PTO-095) ----------
 const PAYCAD = ["semi", "biweekly", "weekly", "monthly"];
@@ -719,7 +722,7 @@ function viewChanged() {
   if (selDay !== null && !YS.has(yearOf(selDay))) selDay = null;
   PGL.clear(); KEEP.clear(); renderStart(); renderSchedule(); renderTree(); ptoChanged(); paintTabs(); calTop();
 }
-const calTop = () => $("year").querySelector(".ybreak:not([hidden])")?.scrollIntoView({ block: "start" });
+const calTop = () => $("year").querySelector(".month:not([hidden])")?.scrollIntoView({ block: "start" });   // PTO-273: no year heading since v0.8.j
 // One group of panels at a time on wide screens (the CSS reads data-tab; below 901px it ignores it).
 // A group's main panel opens the first time its tab is shown, so a tab never opens on a closed title.
 // Each tab keeps its own place in the pane.
@@ -1097,9 +1100,8 @@ const GHOST = new Map();   // PTO-204: the last day of the year before and the f
 function buildYear() {
   const el = $("year"), ctxNum = i => { const d = dateOf(i); return `<span class="n">${d.getDate()} <span class="mon">${MSH[d.getMonth()].toUpperCase()}</span></span>`; };
   MONTHS.forEach((M, x) => {
-    if (M.m === 0) { const yb = document.createElement("div"); yb.className = "ybreak"; yb.id = "y" + M.y; yb.dataset.y = M.y; yb.innerHTML = `<h2>${M.y}</h2>`; el.appendChild(yb); }
     const box = document.createElement("section"); box.className = "month"; box.id = "m" + x; box.dataset.y = M.y;
-    box.innerHTML = `<h3>${MNAMES[M.m]}<span class="mm" id="mm${x}"></span></h3><div class="dow">${["S","M","T","W","T","F","S"].map(x => `<div>${x}</div>`).join("")}</div>`;
+    box.innerHTML = `<h3>${MNAMES[M.m]} ${M.y}<span class="mm" id="mm${x}"></span></h3><div class="dow">${["S","M","T","W","T","F","S"].map(x => `<div>${x}</div>`).join("")}</div>`;
     const g = document.createElement("div"); g.className = "grid";
     const lead = dowOf(M.start);
     for (let k = 0; k < lead; k++) {
@@ -1401,35 +1403,20 @@ function holdSync() {
   const segs = segments(); syncTitles(segs); for (const G of SUGS) G.label = cardName(G);
 }
 let sugFocus = null, sugQuiet = null;
-const SUGSHUT = new Set();   // PTO-179: years whose cards are folded away in PTO Maxxer; in memory only
 const sugPast = G => Math.max(G.b ?? G.to, G.to) < TODAY_I;
 function renderSugs() {
-  // PTO-270: each year's balance boxes sit under its heading. The list is drawn off the page with a marker where a group goes,
-  // then laid in around the groups without moving one that is already in place, so a box being typed in keeps the caret.
-  const real = $("sugs"), park = $("meter"), placed = new Set(), el = document.createElement("div");
-  for (const n of [...real.children]) if (!n.classList.contains("mgrp")) n.remove();
-  const commit = () => { const nodes = [...el.childNodes].map(n => n.dataset?.mg ? $("mg" + n.dataset.mg) : n), want = new Set(nodes);
-    for (const g of [...real.children]) if (!want.has(g)) park.appendChild(g);
-    let ref = real.firstChild; for (const n of nodes) { if (n === ref) ref = ref.nextSibling; else real.insertBefore(n, ref); } };
-  const yearHead = (y, shut, n) => { const yh = document.createElement("h4"); yh.className = "sugyear" + (shut ? " shut" : ""); yh.dataset.y = y;
-    yh.innerHTML = `<button type="button" aria-expanded="${!shut}" title="${shut ? "Click to list" : "Click to hide"} the ${y} cards"><span>${y + yearFrom(y)}</span>${shut ? `<small>${n} card${n === 1 ? "" : "s"}</small>` : ""}</button>`;
-    yh.firstChild.addEventListener("click", () => { SUGSHUT.has(y) ? SUGSHUT.delete(y) : SUGSHUT.add(y); renderSugs(); });
-    const mk = document.createElement("i"); mk.dataset.mg = y; placed.add(y); return [yh, mk]; };
-  // PTO-270: a year shown with no card listed still gets its heading and its balance boxes, in year order
-  const heads = () => { for (const y of YEARS) { if (placed.has(y) || !YF.sug.has(y) || !liveYears().includes(y)) continue;
-    const next = [...el.querySelectorAll(".sugyear")].find(h => +h.dataset.y > y) || el.querySelector(".note"); for (const n of yearHead(y, false, 0)) el.insertBefore(n, next || null); } };
-  $("sug-count").innerHTML = "";   // PTO-184 (Lief, chat 40): the balance boxes carry each year's totals; under this title since PTO-265
-  const B = balance(); let lastY = null;
-  if (!SUGS.length) { el.innerHTML = `<p class="note">No bridges next to your holidays at this setting.</p>`; heads(); commit(); return; }
-  let nListed = 0, band = null, bandOf = null; const segs = segments();
+  // PTO-272: each year's cards in its own panel, PTO Maxxer - <year>; the panel's title carries the year and its starting date
+  const B = balance(), live = liveYears(), listed = {};
+  for (const y of YEARS) { $("sugs" + y).innerHTML = ""; $("p-sug" + y).hidden = !YF.sug.has(y) || !live.includes(y); $("h-sug" + y).textContent = `PTO Maxxer - ${y}${yearFrom(y)}`; }
+  const none = y => `<p class="note">No bridges next to your holidays in ${y} at this setting.</p>`;
+  if (!SUGS.length) { for (const y of YEARS) $("sugs" + y).innerHTML = none(y); return; }
+  let band = null, bandOf = null, lastY = null; const segs = segments();
   for (const G of SUGS) {
-    const y = cardYear(G);
-    if (!YF.sug.has(y)) continue;   // PTO-106: only the years picked on the pills; a card not listed keeps what it holds
+    const y = cardYear(G), el = $("sugs" + y);
+    if (!el || !YF.sug.has(y)) continue;   // PTO-106: only the years picked on the pills; a card not listed keeps what it holds
     if (sugPast(G)) continue;   // PTO-241 (Lief, chat 57): a card whose break is wholly past is not listed; it keeps what it holds
-    nListed++;
-    if (y !== lastY) { const n = SUGS.filter(g => cardYear(g) === y && !sugPast(g)).length, shut = SUGSHUT.has(y);   // PTO-179: the year heading opens and closes its cards
-      el.append(...yearHead(y, shut, n)); lastY = y; band = null; }
-    if (SUGSHUT.has(y)) continue;
+    listed[y] = (listed[y] || 0) + 1;
+    if (y !== lastY) { lastY = y; band = null; }
     // D10 (PTO-209, Lief, chat 47): the cards of a break that has more than one card sit in one band, under the break's title and figures
     let into = el;
     if (!G.rest && G.n > 1) {
@@ -1443,10 +1430,9 @@ function renderSugs() {
     hd.textContent = G.label; into.appendChild(hd);
     into.appendChild(sugCard(G, B));
   }
-  if (!nListed) { placed.clear(); el.innerHTML = `<p class="note">No bridges next to your holidays in ${[...YF.sug].sort().join(" or ")} at this setting.</p>`; }
-  heads(); commit();
+  for (const y of YEARS) if (!listed[y]) $("sugs" + y).innerHTML = none(y);
   if (sugFocus) { const [g, side, n] = sugFocus; sugFocus = null;
-    const p = [...real.querySelectorAll(".pip")].find(p => p.dataset.g === g && p.dataset.side === side && p.dataset.n === n);
+    const p = [...document.querySelectorAll(".sugs .pip")].find(p => p.dataset.g === g && p.dataset.side === side && p.dataset.n === n);
     if (p && !p.disabled) { if (sugQuiet) sugQuiet[3] = p; p.focus(); } else sugQuiet = null; }   // v0.7.52: the chevron clicked is gone after the redraw (C7), so nothing is left to keep quiet
 }
 // THE BREAK CARD (PTO-117, PTO-195). Three chevrons, the centre, three chevrons. The centre reads days off / first day - last
@@ -2054,7 +2040,7 @@ function paintPanes() {
   const was = B.contains("xp"), now = lc && WIDE.matches;
   let keep = null;
   if (was !== now) { const sc = document.querySelector(".main");
-    const edge = document.querySelector(".toolbar").getBoundingClientRect().bottom;
+    const edge = sc ? sc.getBoundingClientRect().top : 0;   // PTO-272: no toolbar since v0.8.j
     if (sc && getComputedStyle(sc).overflowY === "auto" && sc.scrollTop > 4) keep = MONTHS.map((_, k) => $("m" + k)).find(m => m && m.getBoundingClientRect().bottom > edge + 20) || null; }
   B.toggle("xp", now);
   const b = $("ph-left");

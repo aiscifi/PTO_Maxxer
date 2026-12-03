@@ -322,7 +322,7 @@ function runSpec(spec) {
       return F; })) fails.push(f);
     const p2 = await at("2029-01-05T12:00:00");
     for (const f of await p2.evaluate(() => { const F = [];
-      if (document.querySelector("#sugs .sug")) F.push("T-02: a card is listed after the window has passed");
+      if (document.querySelector(".sugs .sug")) F.push("T-02: a card is listed after the window has passed");
       T.click(T.day("12/27/2028")); if (PTO.has(T.day("12/27/2028"))) F.push("T-02: a click placed PTO after the window has passed");
       if (requestLines().length) F.push("T-02: the HR request lists days after the window has passed");
       return F; })) fails.push(f);

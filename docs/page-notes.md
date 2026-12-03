@@ -518,3 +518,9 @@ is `data-g="maxxer"`, before `#p-sug`. `#meter` is a hidden holding place; `.myr
 `renderSugs` draws into an off-page `div` with an `<i data-mg>` marker after each year heading (`yearHead`), then `commit()` lays the nodes into
 `#sugs` around the groups already there, so a focused Days or Carryover box is never moved (moving it blurred it on each keystroke). `heads()`
 adds the heading and boxes for a year shown with no card listed. `fixTops` no longer sets the meter's `top`; the boxes do not stick.
+
+**v0.8.j (chat 61, PTO-272, PTO-273).** Basic: `#p-days` (PTO Days, `#meter`, a `.mgrp` per year with its `.myr` again), `#p-sched`, `#auto`
+(now `details.panel.auto`, title Auto-plan), `#p-sug<year>` (made by the script after `#auto`, `PTO Maxxer - <year>` in `#h-sug<year>` plus
+`yearFrom`, cards in `#sugs<year>`, `hidden` while the year is off), `#p-legend` (the `.legend`, two columns). `renderSugs` fills each year's
+list; the v0.8.i markers and `SUGSHUT` are gone (the panel folds instead). The toolbar is gone; `paintPanes` keeps the month at the top of
+`.main`. `.ybreak` is gone; month titles read `January 2027`; `calTop` goes to the first month shown. Tests read `.sugs` in place of `#sugs`.
