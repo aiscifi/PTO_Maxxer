@@ -2,13 +2,13 @@
 
 State only: what is live, where the work stands, what waits on Lief, what is known to be missing. No rules (`CLAUDE.md`), no
 history (git, `decisions/`), no row statuses (`python3 tools/pto orient`). Brought level after every publish; `pto check` caps
-it at 60 lines. Last updated: 12/03/2026, close of chat 58.
+it at 60 lines. Last updated: 12/03/2026, chat 59 after v0.8.c.
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.8.b**, version id `1796254889-2c7a`. The next publish label is **v0.8.c**.
+- Live version: **v0.8.c**, version id `1796309986-944d`. The next publish label is **v0.8.d**.
 - Every publish is in `publishes.tsv`. `v0.4.a` is the fallback page.
 
 ## Where the work stands
@@ -23,13 +23,14 @@ it at 60 lines. Last updated: 12/03/2026, close of chat 58.
    PTO-241 (v0.7.78): past PTO days stay; the HR request lists today on; wholly past cards are not listed. No 0.7 row is open.
 5. Chat 58: v0.8.a, PTO-264, two merges (6,602 events); v0.8.b, twelve mechanical rows (step 1 of the review's order). `list_files` reports the page inside
    the artifact's own 546-byte shell, so its sha256 is not the one `publish-prep` prints; compare the body.
+6. Chat 59: v0.8.c, PTO-204 (step 1 below), not reviewed. Open: Plan A/B/C summaries count both years; pills on Inputs only.
 
 ## Waiting on Lief
 
 Nothing waits on a ruling. Chat 58 (12/03/2026) recorded five structural changes and his answers; none is built.
 
 Build order, one publish each (he was shown it and closed without changing it):
-1. PTO-204: one year at a time. Pills 2027, 2028, 2029 (inactive) replace Full Year in the Calendar Year section; 2027 on
+1. Done at v0.8.c. PTO-204: one year at a time. Pills 2027, 2028, 2029 (inactive) replace Full Year in the Calendar Year section; 2027 on
    load; every other year pill goes. The last day of the year before and the first day of the year after show greyed.
    Specific Date shows the rest of that year and the next New Year's Day; a follow-on year pill is not designed.
 2. PTO-265: Days, Carryover, Selected, Remaining to the head of the PTO Maxxer tab.
