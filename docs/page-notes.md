@@ -524,3 +524,10 @@ adds the heading and boxes for a year shown with no card listed. `fixTops` no lo
 `yearFrom`, cards in `#sugs<year>`, `hidden` while the year is off), `#p-legend` (the `.legend`, two columns). `renderSugs` fills each year's
 list; the v0.8.i markers and `SUGSHUT` are gone (the panel folds instead). The toolbar is gone; `paintPanes` keeps the month at the top of
 `.main`. `.ybreak` is gone; month titles read `January 2027`; `calTop` goes to the first month shown. Tests read `.sugs` in place of `#sugs`.
+
+**v0.8.k (chat 61, PTO-274, PTO-275).** `renderMeter` hides `.myr` on the first year shown; the line is now above the title. Your Schedule:
+`#snote-t` and its line are gone; `#swapwk` and `#sdef` sit in `.phr` on the title line; `#week2` is `hidden` off a two-week schedule;
+the pills are in `details#oshift` (summary `.divlab`), which `renderSchedule` opens when the schedule type (`schedSig`) changes to one
+other than Weekly. Auto-plan: no Strategy label; `.aun` is a row (label, field, placeholder "(Optional)"); `#au-go` alone in `.aurow`.
+`#sug-clr<year>` (`.sdef.swap.phr`) in each PTO Maxxer title: `unclick` on every non-past PTO day of the year, then `brkPrune`; armed
+by a first click, disarmed by a click elsewhere, Escape or 6 seconds; `renderSugs` disables it while the year holds no PTO.

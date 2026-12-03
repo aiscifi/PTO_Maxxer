@@ -356,7 +356,8 @@ function buildMeter() {
 }
 function renderMeter() {
   const B = balance(), live = liveYears();
-  for (const y of YEARS) { const b = B[y]; $("mg" + y).classList.toggle("gone", !live.includes(y) || !YF.sug.has(y)); $("myr" + y).textContent = y;   // PTO-184; PTO-272: in the PTO Days panel, a group per year shown
+  const first = YEARS.find(y => live.includes(y) && YF.sug.has(y));   // PTO-274 (Lief, chat 61): only a year under another has its line and title
+  for (const y of YEARS) { const b = B[y]; $("mg" + y).classList.toggle("gone", !live.includes(y) || !YF.sug.has(y)); $("myr" + y).textContent = y; $("myr" + y).hidden = y === first;   // PTO-184; PTO-272: in the PTO Days panel, a group per year shown
     $("myr" + y).title = `PTO for ${y}${y === startYear() ? ", from " + idxShow(ST) : ""}. Days and Carryover are the PTO Inputs boxes: type in either place.`;
     $("used" + y).textContent = b.used + b.pre;   // PTO-153: pre-approved days count as selected
     $("used" + y).parentNode.title = b.pre ? `${plural(b.used, "day")} in this request and ${plural(b.pre, "pre-approved day")}` : ""; $("left" + y).textContent = b.left; $("left" + y).classList.toggle("over", b.left < 0); }
@@ -364,7 +365,13 @@ function renderMeter() {
 buildMeter();
 // PTO-272: a PTO Maxxer panel per year, after Auto-plan in the Basic tab; hidden while its year is off
 $("auto").after(...YEARS.map(y => { const d = document.createElement("details"); d.className = "panel"; d.dataset.g = "maxxer"; d.id = "p-sug" + y; d.open = true;
-  d.innerHTML = `<summary><h2 class="ph"><span class="pht"><span id="h-sug${y}">PTO Maxxer - ${y}</span></span></h2></summary><div class="sugs" id="sugs${y}"></div>`; return d; }));
+  d.innerHTML = `<summary><h2 class="ph"><span class="pht"><span id="h-sug${y}">PTO Maxxer - ${y}</span></span><button type="button" class="sdef swap phr" id="sug-clr${y}" title="Clear every ${y} PTO day placed in this plan"><span class="sw-a">Clear</span><span class="sw-b" aria-hidden="true">Confirm</span></button></h2></summary><div class="sugs" id="sugs${y}"></div>`; return d; }));
+// PTO-275 (Lief, chat 61): Clear in a year's title line clears every PTO day of that year as if clicked (K7 for one year): a confirm click
+const disarmSugClr = () => { for (const y of YEARS) { const c = $("sug-clr" + y); if (c.dataset.arm) { delete c.dataset.arm; c.removeAttribute("aria-label"); clearTimeout(c.t); } } };
+for (const y of YEARS) $("sug-clr" + y).addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); const c = ev.currentTarget;
+  if (c.dataset.arm) { [...PTO].filter(i => !isPast(i) && yearOf(i) === y).forEach(unclick); brkPrune(); selDay = null; curBreak = null; disarmSugClr(); ptoChanged(); }
+  else { disarmSugClr(); c.dataset.arm = 1; c.setAttribute("aria-label", `Confirm clearing all ${y} PTO`); c.t = setTimeout(disarmSugClr, 6000); } });
+document.addEventListener("click", () => disarmSugClr()); document.addEventListener("keydown", ev => { if (ev.key === "Escape") disarmSugClr(); });
 
 // ---------- PTO Inputs panel (PTO-095) ----------
 const PAYCAD = ["semi", "biweekly", "weekly", "monthly"];
@@ -629,6 +636,7 @@ function renderMand() {
   });
   if (mandFocus) { mandFocus = false; el.lastChild?.querySelector(".mdate")?.focus(); }
 }
+let schedSig = "week";
 function renderSchedule() {
   renderMand();
   const now = weekPar(TODAY_I), rot = S.rot, two = !!S.week2 || !!rot;
@@ -637,7 +645,6 @@ function renderSchedule() {
   const sun0 = TODAY_I - dowOf(TODAY_I);
   let ring = null;
   if (rot) { if (rot.start >= sun0 && rot.start < sun0 + 14) ring = rot.start; else for (let i = sun0; i < sun0 + 14 && ring === null; i++) if (!rotAt(i)) ring = i; }
-  $("snote-t").textContent = rot ? "Select your first day on" : "Select only your days off";
   // US week progression, matching the month grids' S M T W T F S header.
   // PTO-077 tracks making the week start follow the user's geography.
   [["week", now], ["week2", 1 - now]].forEach(([id, par], r) => {
@@ -652,8 +659,10 @@ function renderSchedule() {
       el.appendChild(b);
     });
   });
-  // The second week keeps its space when it is not in use, so nothing below it moves.
-  $("week2").style.visibility = two ? "" : "hidden"; $("week2").inert = !two;
+  // PTO-274 (Lief, chat 61): the second week shows only on a two-week schedule; nothing is held for it. Other Shifts opens when the
+  // schedule in use becomes one of its own (a click there, a plan or a load), so the pill in use is in view; otherwise it stays as left.
+  $("week2").hidden = !two;
+  { const sig = rot ? rot.k : two ? "980" : "week"; if (sig !== schedSig) { if (sig !== "week") $("oshift").open = true; schedSig = sig; } }
   $("sp-week").setAttribute("aria-pressed", !two); $("sp-980").setAttribute("aria-pressed", two && !rot);
   for (const k in ROT) $("sp-" + k).setAttribute("aria-pressed", !!rot && rot.k === k);
   $("swapwk").style.visibility = two && !rot ? "" : "hidden"; $("swapwk").inert = !two || !!rot;
@@ -1407,7 +1416,7 @@ const sugPast = G => Math.max(G.b ?? G.to, G.to) < TODAY_I;
 function renderSugs() {
   // PTO-272: each year's cards in its own panel, PTO Maxxer - <year>; the panel's title carries the year and its starting date
   const B = balance(), live = liveYears(), listed = {};
-  for (const y of YEARS) { $("sugs" + y).innerHTML = ""; $("p-sug" + y).hidden = !YF.sug.has(y) || !live.includes(y); $("h-sug" + y).textContent = `PTO Maxxer - ${y}${yearFrom(y)}`; }
+  for (const y of YEARS) { $("sug-clr" + y).disabled = ![...PTO].some(i => !isPast(i) && yearOf(i) === y); $("sugs" + y).innerHTML = ""; $("p-sug" + y).hidden = !YF.sug.has(y) || !live.includes(y); $("h-sug" + y).textContent = `PTO Maxxer - ${y}${yearFrom(y)}`; }
   const none = y => `<p class="note">No bridges next to your holidays in ${y} at this setting.</p>`;
   if (!SUGS.length) { for (const y of YEARS) $("sugs" + y).innerHTML = none(y); return; }
   let band = null, bandOf = null, lastY = null; const segs = segments();
