@@ -917,6 +917,7 @@ const usReset = () => { US_HID.clear(); US_CAL.clear(); for (const h of BANK) S.
 const usNone = () => { US_CAL.clear(); for (const h of BANK) { S.bank[h.id] = false; US_HID.add(h.id); } US_HID.add("in"); bankSync(); };
 // The fixed header of the Events tab: each piece sticks just under the one above it.
 function fixTops() { let top = getComputedStyle($("ltabs")).position === "sticky" ? $("ltabs").offsetHeight : 0;
+  $("meter").style.top = top + "px";   // PTO-265: the PTO Maxxer tab's balance boxes stay just under the tabs
   for (const n of [document.querySelector('.left > .search[data-g="events"]'), document.querySelector("#p-cats > summary"), $("tree-fix")]) { if (!n || !n.offsetHeight) continue; n.style.top = top + "px"; top += n.offsetHeight; }
   // An open category row, and the open subcategory under it, hold their place below the divider while their list scrolls, so
   // they cannot read as members of Current List (Lief, chat 38). One row per level is open, so at most three stack.
@@ -1416,7 +1417,7 @@ const SUGSHUT = new Set();   // PTO-179: years whose cards are folded away in PT
 const sugPast = G => Math.max(G.b ?? G.to, G.to) < TODAY_I;
 function renderSugs() {
   const el = $("sugs"); el.innerHTML = "";
-  $("sug-count").innerHTML = "";   // PTO-184 (Lief, chat 40): the header carries each year's totals
+  $("sug-count").innerHTML = "";   // PTO-184 (Lief, chat 40): the balance boxes carry each year's totals; under this title since PTO-265
   const B = balance(); let lastY = null;
   if (!SUGS.length) { el.innerHTML = `<p class="note">No bridges next to your holidays at this setting.</p>`; return; }
   let nListed = 0, band = null, bandOf = null; const segs = segments();

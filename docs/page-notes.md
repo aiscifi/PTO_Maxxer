@@ -490,3 +490,8 @@ year when Recurring is off. With Specific Date on the pills read off and `YS` is
 alone. A `GHOST` day is hidden (`visibility`) while its own year is shown. `#st-note` is always hidden. Plan tabs: `planSum()` stores
 `y: {year: [pto, off]}` beside the totals, and `sumShown` adds up the years in `YF.sug`; a plan saved before v0.8.d shows its totals
 until it is saved again.
+
+**v0.8.e (chat 60, PTO-265).** `#meter` (`buildMeter`, `renderMeter`, ids unchanged: `#mg<year>`, `#mcg<year>`, `#mcc<year>`, `#used<year>`,
+`#left<year>`) moved from the masthead into `#p-sug`, under its title where `#yp-sug` was. The groups stack, one per year shown, four equal
+columns in the pane; the short labels (`data-s`) are no longer shown. At 901px and up it sticks under the tabs on the PTO Maxxer tab (`fixTops`
+sets its `top`). `.mast` is two columns (title, tools). Below 901px it sits in the PTO Maxxer panel of the stacked pane, not at the page top.
