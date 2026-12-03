@@ -44,7 +44,7 @@ function install() {
   const pad = n => String(n).padStart(2, "0");
   T.day = s => { const [m, d, y] = s.split("/").map(Number); return dayIndex(y, m - 1, d); };
   T.md = i => { const d = dateOf(i); return `${pad(d.getMonth() + 1)}/${pad(d.getDate())}/${d.getFullYear()}`; };
-  T.reset = () => { localStorage.clear(); viewYear(YEAR); applyScenario(null); YF.sug = new Set(YEARS); YF.sel = new Set([YEAR]); paintYearPills(); ptoChanged(); renderTree(); };
+  T.reset = () => { localStorage.clear(); viewYears([YEAR]); applyScenario(null); YF.sug = new Set(YEARS); YF.sel = new Set([YEAR]); paintYearPills(); ptoChanged(); renderTree(); };
   T.click = i => CELLS.get(i).click();
   T.pipEl = (g, side, n) => [...document.querySelectorAll("#sugs .pip")].find(p => p.dataset.g === g && p.dataset.side === side && +p.dataset.n === n && !p.disabled) || null;
   T.pip = (g, side, n) => { const p = T.pipEl(g, side, n); if (!p) return false; p.click(); return true; };
@@ -82,7 +82,7 @@ function install() {
   T.toTier = (id, i, tier) => { for (let n = 0; n < 5 && BY_ID.get(id).tier !== tier; n++) if (!T.stepAt(id, i)) return false; return BY_ID.get(id).tier === tier; };
   // An event on day i that loads Off, can be stepped through On Planner and Official, and is a one-day event.
   T.evOn = (i, skip) => at(i).find(e => e instanceof Ent && e.t0 >= 4 && !NO_MAJOR.has(topOf(e.home)) && (DAYS_OF.get(e.id) || []).every((k, x, a) => !a.includes(k - 1) && !a.includes(k + 1)) && !(skip || []).includes(e.id)) || null;
-  T.remind = (i, name) => { const d = dateOf(i), yv = YV; YV = yearOf(i); $("pers-date").value = `${pad(d.getMonth() + 1)}/${pad(d.getDate())}`; $("pers-name").value = name || "Test"; $("pers-form").requestSubmit(); YV = yv;   // PTO-204: a reminder is made in the year shown
+  T.remind = (i, name) => { const d = dateOf(i), ys = [...YS]; YS.clear(); YS.add(yearOf(i)); $("pers-date").value = `${pad(d.getMonth() + 1)}/${pad(d.getDate())}`; $("pers-name").value = name || "Test"; $("pers-form").requestSubmit(); YS.clear(); ys.forEach(y => YS.add(y));   // PTO-204: a reminder is made in the year shown
     const p = PERS.find(p => p.m === d.getMonth() + 1 && p.d === d.getDate()); if (!p) return null;
     return p.ev.some(([k]) => k === i) ? p.id : null; };
   T.remPto = id => document.querySelector(`#pers-list .ptoadd[data-id="${id}"]`).click();
