@@ -472,3 +472,14 @@ and dark): every state's schedule dumped and read against the page's 2027 dates;
 Day and Veterans Day and keeps Dec 24 and Dec 31; California ticks Farmworkers Day and the Day after Thanksgiving, no Friday for a Saturday
 holiday; a hand-made set (Bank, Labor Day off) comes back on the second click; Alabama's stand-in days tick, restore with a plan and clear;
 23 named cases pass; no page errors.
+
+**v0.8.c (chat 59, PTO-204).** One year at a time. `YV` is the year shown; `viewYear(y)` sets it, sets every `YF` list to `{y}`, hides the months
+and year headings (`data-y`) of other years and paints the pills; `yearPick(y)` is a pill click (with a starting date set it goes through
+`startAsk(null, false, y)`, as Full Year did); `viewChanged()` redraws everything. `#st-pills` holds the year pills (`buildViewPills`, `YNEXT`
+inactive) and `#st-date`; `#st-ny`, `#yp-legal`, `#yp-sug`, `#yp-sel`, `buildYearPills`, `YP` and `startYears` are gone. `startSet(iso, early, y)`
+shows the start year. The calendar is still built once for the whole window: `GHOST` holds the greyed copies of Dec 31 at the head of a later
+January and Jan 1 at the foot of an earlier December (`cell(i, num, true)`, `btn._ghost`); the lead-out is Jan 1 alone. A cell of another year
+takes `ctx` and `yx` and a click on it places nothing. `YF.sug` now also scopes PTO Inputs rows, Personal Reminders (`persShown`), and PTO
+Requests: `inShown`, `shownBreaks()`, its summary, both texts and Reset. Reminder modes are stored as before; `oneMode(YV)` is the off state,
+and the pill toggles Recurring. Tests: `T.reset` calls `viewYear(YEAR)` before widening `YF.sug` to both years; `T.remind` makes the reminder
+with `YV` set to the day's year.

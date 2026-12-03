@@ -85,7 +85,7 @@ button, input, select { font: inherit; color: inherit; }
 /* PTO-144: one group per year, spread evenly between the title and the scenario tabs */
 @media (min-width: 1200px) { .mast-tools { flex-wrap: nowrap; } .mast-tools > * { flex: none; } .mast-tools > .scn { flex: 0 0 270px; } }   /* one row of tools, so the two groups have the room between */
 .meter { display: flex; flex-wrap: wrap; justify-content: space-evenly; align-items: stretch; gap: 8px 18px; }
-.mgrp { display: grid; grid-template-columns: repeat(4, minmax(58px, auto)); gap: 4px 12px; align-items: stretch; } .mgrp.gone { visibility: hidden; }   /* PTO-184: four boxes; a year switched off keeps its place */
+.mgrp { display: grid; grid-template-columns: repeat(4, minmax(58px, auto)); gap: 4px 12px; align-items: stretch; } .mgrp.gone { display: none; }   /* PTO-204: one year at a time; the year not shown leaves the header */
    /* PTO-151: the grid rule above was overriding the hidden attribute, so a year switched off stayed in view */
 .mgrp .myr { grid-column: 1 / -1; font-family: var(--f-data); font-size: 13px; font-weight: 600; color: var(--ink); text-align: center; border-bottom: 1px solid var(--line); padding-bottom: 2px; }
 .meter .mh { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; align-self: end; text-align: center; }
@@ -107,7 +107,7 @@ button, input, select { font: inherit; color: inherit; }
   .meter .my { font-size: 11px; } .op { font-size: 13px; }
 }
 /* year line between years on the calendar */
-.ybreak { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; padding: 22px 2px 4px; }
+.ybreak { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; padding: 22px 2px 4px; scroll-margin-top: 64px; }
 .ybreak h2 { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
 .ybreak::after { content: ""; flex: 1; border-top: 2px solid var(--ink); }
 .lyear { font-family: var(--f-data); font-size: 15px; font-weight: 600; color: var(--muted); margin: 8px 0 2px; padding-top: 6px; border-top: 2px solid var(--line); text-align: left; }
@@ -636,7 +636,8 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 /* PTO-095: the PTO Inputs panel, and paydays on the calendar */
 .pin-mode { grid-template-columns: 1fr 1fr; margin-top: 2px; }
 /* PTO-020, PTO-132: the Starting Date panel, and the balance on that date in PTO Inputs */
-.start-mode { grid-template-columns: 1fr 1fr; margin-top: 2px; }
+.start-mode { grid-template-columns: repeat(var(--ny, 2), 1fr) 1.6fr; margin-top: 2px; }   /* PTO-204: a pill a year, then Specific Date */
+.start-mode button:disabled { opacity: .35; cursor: not-allowed; border-color: var(--line); color: var(--muted); }   /* PTO-204: the year after the window, inactive */
 /* PTO-149: Special PTO. Two pills choose which entry block shows; the template pills under Leave/Shutdown carry a label so the two rows do not read as one control */
 .sx-mode { grid-template-columns: 1fr 1fr; margin-top: 2px; } #sx-pre-box[hidden], #mand[hidden] { display: none; } #sx-pre-box > .pnote { margin: 10px 0 8px; } #mand > .pnote { margin: 10px 0 0; } .sx-lab { margin-top: 10px; } .sx-lab + .mpills { margin-top: 4px; }
 .brk.pre.mand { border-left-color: var(--leave); }
@@ -712,6 +713,9 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .day.pay .pchip { display: block; }
 .pchip.r { background: var(--warn); color: var(--surface); }
 .day.pto .pchip { background: color-mix(in srgb, var(--pto-ink) 22%, var(--pto)); color: var(--pto-ink); } .day.pto .pchip.r { background: var(--warn); color: var(--surface); }
+/* PTO-204 (Lief, chat 58): the day before and the day after the year shown are greyed, whatever they hold */
+.day.yx, .day.yx.legal, .day.yx.pto, .day.yx.pre, .day.yx.leave, .day.yx.off { background: repeating-linear-gradient(135deg, var(--off) 0 5px, var(--off-hatch) 5px 7px); border: 1px solid var(--off-hatch); opacity: .6; }
+.day.yx .n, .day.yx .top, .day.yx .lbl { color: var(--muted); } .day.yx::after { content: none; }
 .pbag { display: none; color: var(--sel); line-height: 0; } .pbag .i { width: 11px; height: 11px; vertical-align: 0; }
 .day.pay .pbag { display: inline-flex; }
 /* a compact day has room for the date and one mark: on a payday the bag takes it, from the event icons and from the PTO label (the fill still says PTO) */
@@ -879,8 +883,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
       <details class="panel" data-g="inputs" id="p-start" open>
         <summary><h2 class="ph"><span class="pht"><span id="h-start">Calendar View</span></span></h2></summary>
         <p class="pnote" id="st-note"></p>
-        <div class="spills start-mode" role="group" aria-label="Where the plan starts">
-          <button type="button" id="st-ny" title="Plan the whole of the first year">Full Year</button>
+        <div class="spills start-mode" id="st-pills" role="group" aria-label="The year shown, or where the plan starts">
           <button type="button" id="st-date" title="Plan from a date you choose">Specific Date</button>
         </div>
         <div class="start-row" id="st-row" hidden>
@@ -956,7 +959,6 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 
       <details class="panel" data-g="inputs" id="p-legal">
         <summary><h2 class="ph"><span class="pht"><span id="h-legal">Employer Holidays</span></span></h2></summary>
-        <div class="ypills" id="yp-legal" role="group" aria-label="Years listed"></div>
         <div class="stsel"><input type="text" id="usst-in" placeholder="Your state (optional)" aria-label="Your state, optional: type its name" autocomplete="off" spellcheck="false"><button type="button" class="mdel" id="usst-x" aria-label="Clear the state" title="Clear the state">&times;</button></div>
         <div class="pkgs" id="hpkg" role="group" aria-label="Employer holiday package"></div>
         <div class="legal" id="legal"></div>
@@ -975,7 +977,6 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 
       <details class="panel" data-g="maxxer" id="p-sug" open>
         <summary><h2 class="ph"><span class="pht"><span id="h-sug">PTO Maxxer</span><small id="sug-count"></small></span></h2></summary>
-        <div class="ypills" id="yp-sug" role="group" aria-label="Years listed"></div>
         <details class="auto" id="auto" open>
           <summary class="sugyear" title="Click to show or hide Auto-plan">Auto-plan</summary>
           <div class="pin-h">Strategy</div>
@@ -997,7 +998,6 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
       <details class="panel" data-g="events" id="p-cats">
         <summary><h2 class="ph"><span class="pht"><span id="h-cats">Events</span></span></h2></summary>
         <div class="tree-fix" id="tree-fix">
-          <div class="ypills" id="yp-sel" role="group" aria-label="Years listed"></div>
           <div class="tree" id="tree-top"></div>
         </div>
         <div class="tree" id="tree"></div>
