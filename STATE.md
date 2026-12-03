@@ -2,13 +2,13 @@
 
 State only: what is live, where the work stands, what waits on Lief, what is known to be missing. No rules (`CLAUDE.md`), no
 history (git, `decisions/`), no row statuses (`python3 tools/pto orient`). Brought level after every publish; `pto check` caps
-it at 60 lines. Last updated: 12/03/2026, chat 60 after v0.8.f.
+it at 60 lines. Last updated: 12/03/2026, chat 60 after v0.8.g.
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.8.f**, version id `1796326953-65d0`. The next publish label is **v0.8.g**.
+- Live version: **v0.8.g**, version id `1796327291-cb9a`. The next publish label is **v0.8.h**.
 - Every publish is in `publishes.tsv`. `v0.4.a` is the fallback page.
 
 ## Where the work stands
@@ -24,11 +24,11 @@ it at 60 lines. Last updated: 12/03/2026, chat 60 after v0.8.f.
 5. Chat 58: v0.8.a, PTO-264, two merges (6,602 events); v0.8.b, twelve mechanical rows (step 1 of the review's order). `list_files` reports the page inside
    the artifact's own 546-byte shell, so its sha256 is not the one `publish-prep` prints; compare the body (or the size, 546 bytes more).
 6. Chat 59: PTO-204 reviewed at v0.8.c, revised at v0.8.d (year pills toggle; see its log). Chat 60: year heading stays centered.
-7. Chat 60: v0.8.e, PTO-265 (step 2), approved. v0.8.f, PTO-266 (step 3) built; PTO-267 (step 4) next.
+7. Chat 60: v0.8.e, PTO-265 (step 2), approved. v0.8.f, PTO-266 (step 3) and v0.8.g, PTO-267 (step 4, PTO-230 ended with it) built; not yet reviewed.
 
 ## Waiting on Lief
 
-Review of v0.8.f (PTO-266). Chat 58 recorded five structural changes; steps 1 to 3 are built.
+Review of v0.8.f (PTO-266) and v0.8.g (PTO-267). Chat 58 recorded five structural changes; steps 1 to 4 are built.
 
 Build order, one publish each (he was shown it and closed without changing it):
 1. Done (v0.8.c, revised v0.8.d). PTO-204: year pills 2027, 2028 (toggle, one or both), 2029 inactive replace Full Year; 2027
@@ -36,12 +36,12 @@ Build order, one publish each (he was shown it and closed without changing it):
 2. Done (v0.8.e). PTO-265: Days, Carryover, Selected, Remaining at the head of the PTO Maxxer tab, sticky under the tabs.
 3. Done (v0.8.f). PTO-266: menu (hamburger) paired with the Dark Mode toggle; header about 25% smaller; title PTO Maxxer. Menu: Account,
    Tip Jar, Privacy policy, About, all greyed until 0.9; Dark Mode live. Plans are not in the menu.
-4. PTO-267: no right pane. A fourth tab, Outputs, holds PTO Requests and Plans (A, B, C, Copy to, Reset). Day Details is a
+4. Done (v0.8.g). PTO-267: no right pane. A fourth tab, Outputs, holds PTO Requests and Plans (A, B, C, Copy to, Reset). Day Details is a
    subsection of Events. A day click does not switch tabs; PTO-269 evaluates how a clicked day's events are shown.
 5. PTO-268: the calendar is two months side by side beside the left pane; the large format only with the pane closed.
 6. A sweep: `docs/patterns.md`, `docs/ux-invariants.md`, `docs/page-notes.md`, the phone layouts.
 
-Behind these: steps 2 to 12 of `docs/reviews/external-review-0.8.md` and its eight step-3 answers. PTO-230 ends with PTO-267;
+Behind these: steps 2 to 12 of `docs/reviews/external-review-0.8.md` and its eight step-3 answers. PTO-230 ended with PTO-267 (Done);
 PTO-188, 144 and 113 are largely met by PTO-265 to 267. PTO-234 kept his 42px fields (PTO-097); the reversal is offered.
 
 ## Known gaps
