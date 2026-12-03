@@ -45,7 +45,9 @@ from "Divergences" at the foot of this file. Correct a row when the page changes
 | # | Pattern | Use when | States | Where | Class |
 |---|---|---|---|---|---|
 | 18 | Button | An action on the plan or the calendar | plain, disabled. The primary (ink fill) look is unused since v0.6.f: it read as selected | View and Reset at the top of PTO Requests, sharing the pane's width evenly; Copy and Print in the request window | `.btn` |
-| 19 | Tool button | A page-level tool in the masthead | rest, hover | Theme toggle, Copy to..., Reset | `.tbtn` |
+| 19 | Tool button | A page-level tool in the masthead | rest, hover | Copy to..., Reset (the theme toggle moved to row 43 at v0.8.f) | `.tbtn` |
+| 42 | Menu | Page-level entries that do not need to be on screen. Drops below its button, right aligned, on the search results' surface (line border, 6px radius, soft shadow); one entry a line, 14px, its state or version at the right in the data font; a greyed entry is not yet built. Closes on a second click, Escape, a click outside or a live entry; arrow keys move (v0.8.f, PTO-266) | closed, open; entry rest, hover (the selected fill), greyed | Header: Account, Dark Mode, Tip Jar, Privacy policy, About | `.menu` |
+| 43 | Icon pair | Two page-level icons that belong together: one bordered box, a hairline between, 36px squares with 20px glyphs, near the title's size (v0.8.f, PTO-266) | rest, hover and open (ink glyph, page fill) | Header, right: menu and theme toggle | `.mnav`, `.nbtn` |
 | 20 | Confirm click | An action that destroys work. The label swaps to "Confirm" in place and the button keeps its width | rest, armed (red) | PTO Requests Reset ("Clear all" until v0.6.e); scenario Reset; Mandated pills. Copy to... arms in ink: it picks a target, it does not destroy | `.swap`, `[data-arm]` |
 | 21 | Action pill | A small reset beside the thing it resets | rest, hover | Your Schedule Reset; reminder Clear | `.sdef`, `.plist .clr` |
 | 22 | Icon button | One glyph, one action | rest, hover | Swap the two weeks | `.swapwk` |

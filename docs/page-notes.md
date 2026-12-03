@@ -495,3 +495,8 @@ until it is saved again.
 `#left<year>`) moved from the masthead into `#p-sug`, under its title where `#yp-sug` was. The groups stack, one per year shown, four equal
 columns in the pane; the short labels (`data-s`) are no longer shown. At 901px and up it sticks under the tabs on the PTO Maxxer tab (`fixTops`
 sets its `top`). `.mast` is two columns (title, tools). Below 901px it sits in the PTO Maxxer panel of the stacked pane, not at the page top.
+
+**v0.8.f (chat 60, PTO-266).** Title PTO Maxxer (`#title`, `<title>`); `.mast` three columns (title, `#mast-tools`, `#mnav`), title
+clamp(22px, 2.55vw, 30px), 56px tall at 1500px (70 before). `#mnav` holds `#menu-b` (hamburger, `#i-menu`) and `#theme` (`.nbtn`). `#menu`
+(`role=menu`): Account, Tip Jar, Privacy policy, About are `aria-disabled` and tagged v0.9; `#menu-dark` (`menuitemcheckbox`, state in
+`#menu-dark-s`) clicks `#theme`, and `paintTheme` paints both. Plans, Copy to and Reset stay in `#mast-tools` until PTO-267.
