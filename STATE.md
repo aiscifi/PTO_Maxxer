@@ -2,13 +2,13 @@
 
 State only: what is live, where the work stands, what waits on Lief, what is known to be missing. No rules (`CLAUDE.md`), no
 history (git, `decisions/`), no row statuses (`python3 tools/pto orient`). Brought level after every publish; `pto check` caps
-it at 60 lines. Last updated: 12/03/2026, close of chat 60.
+it at 60 lines. Last updated: 12/03/2026, chat 60 (v0.8.h).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.8.g**, version id `1796327291-cb9a`. The next publish label is **v0.8.h**.
+- Live version: **v0.8.h**, version id `1796328466-d195`. The next publish label is **v0.8.i**.
 - Every publish is in `publishes.tsv`. `v0.4.a` is the fallback page.
 
 ## Where the work stands
@@ -21,14 +21,14 @@ it at 60 lines. Last updated: 12/03/2026, close of chat 60.
 4. Chat 57 (v0.7.77): PTO-240 (two tabs), PTO-263 (14 rule-dated days, curation rows 1772 to 1796), PTO-242, 243, 244,
    246, 247, 251, 252 Done. PTO-122 moved to 0.8. Discovery Day is Yukon's alone (untag action, row 1771).
    PTO-241 (v0.7.78): past PTO days stay; the HR request lists today on; wholly past cards are not listed. No 0.7 row is open.
-5. `list_files` reports the page inside the artifact's 546-byte shell: its sha256 is not `publish-prep`'s; the size is 546 bytes more.
+5. `list_files` reports the page inside the artifact's 546-byte shell: its sha256 is not `publish-prep`'s; the size is 546 bytes more (again at v0.8.h).
 6. Chat 60: the calendar's year heading stays centered (PTO-204).
-7. Chat 60: v0.8.e to v0.8.g (steps 2 to 4; PTO-230 ended). Recorded, not built: Plans above PTO Requests (PTO-267, In progress);
-   calendar two months wide at most (PTO-268). The sweep was run once by mistake: I7 chevron cases on 2-2-3, not traced.
+7. Chat 60: v0.8.e to v0.8.h (steps 2 to 5; PTO-230 ended). v0.8.h: Plans above PTO Requests (PTO-267 Done); the calendar
+   one or two months across, never three, in both formats (PTO-268 Done). The sweep was run once by mistake: I7 chevron cases on 2-2-3, not traced.
 
 ## Waiting on Lief
 
-Nothing open. Next: build PTO-267's Plans move and step 5 (PTO-268, two months wide at most), on his word.
+Nothing open. Next: step 6, the sweep, on his word.
 
 Build order, one publish each (he was shown it and closed without changing it):
 1. Done (v0.8.c, revised v0.8.d). PTO-204: year pills 2027, 2028 (toggle, one or both), 2029 inactive replace Full Year; 2027
@@ -37,8 +37,8 @@ Build order, one publish each (he was shown it and closed without changing it):
 3. Done (v0.8.f). PTO-266: menu (hamburger) paired with the Dark Mode toggle; header about 25% smaller; title PTO Maxxer. Menu: Account,
    Tip Jar, Privacy policy, About, all greyed until 0.9; Dark Mode live. Plans are not in the menu.
 4. Done (v0.8.g). PTO-267: no right pane; Outputs holds PTO Requests and Plans; Day details in Events; a day click switches no
-   tab (PTO-269 evaluates). Still to build: Plans above PTO Requests.
-5. PTO-268: the calendar is two months side by side beside the left pane; the large format only with the pane closed.
+   tab (PTO-269 evaluates). Plans above PTO Requests at v0.8.h.
+5. Done (v0.8.h). PTO-268: two months across at most, beside the left pane and in the large format (pane closed only).
 6. A sweep: `docs/patterns.md`, `docs/ux-invariants.md`, `docs/page-notes.md`, the phone layouts.
 
 Behind these: steps 2 to 12 of `docs/reviews/external-review-0.8.md` and its eight step-3 answers. PTO-230 ended with PTO-267 (Done);
