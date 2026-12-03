@@ -2,7 +2,7 @@
 
 State only: what is live, where the work stands, what waits on Lief, what is known to be missing. No rules (`CLAUDE.md`), no
 history (git, `decisions/`), no row statuses (`python3 tools/pto orient`). Brought level after every publish; `pto check` caps
-it at 60 lines. Last updated: 12/02/2026, chat 58, after v0.8.b.
+it at 60 lines. Last updated: 12/03/2026, chat 58, after v0.8.b.
 
 ## The live page
 
@@ -32,10 +32,14 @@ it at 60 lines. Last updated: 12/02/2026, chat 58, after v0.8.b.
 
 ## Waiting on Lief
 
-1. Step 1 of the proposed 0.8 order is built (v0.8.b, twelve rows); he paused there 'for significant adjustments'. Steps 2
-   to 12 and the eight step-3 answers in `docs/reviews/external-review-0.8.md` wait on him. The Order column is unchanged.
-   PTO-234 kept his 42px date and name fields (PTO-097); the reversal to 33px is offered. PTO-122 is toward the end of 0.8 on his word; the license column stays held.
-2. The reviews of chat 56 are in `docs/reviews/`; `docs/rollover.md` is the dry-run procedure (chat 57).
+1. Chat 58 (12/03/2026): five structural changes are recorded, not built: PTO-204 (one year at a time, pills in the Calendar
+   Year section), PTO-265 (figures to the PTO Maxxer tab), PTO-266 (menu, smaller header, title), PTO-267 (no right pane),
+   PTO-268 (two-month calendar). Proposed build order, one publish each: PTO-204, 265, 266, 267, 268, then a sweep of
+   `docs/patterns.md`, `docs/ux-invariants.md`, `docs/page-notes.md` and the phone layouts. He has not ruled on the order
+   or on the six questions put to him with it (other year's months, where PTO Requests sits in the tab, what a day click
+   does to the tab, the current plan's name in the header, Tip Jar and About in 0.8 or 0.9, columns or a pager).
+2. Steps 2 to 12 of `docs/reviews/external-review-0.8.md` wait behind these: PTO-230 ends with PTO-267, and PTO-188, 144
+   and 113 are largely met by PTO-265 and 266. Step 1 is live (v0.8.b). PTO-234 kept his 42px fields; reversal offered.
 
 ## Known gaps
 

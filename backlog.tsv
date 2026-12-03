@@ -104,6 +104,10 @@ PTO-255	Planner	0.8		Open	backlog	An On Planner event on a workday in one year a
 PTO-256	UX	0.8		Open	backlog	The lead-in day's name in a card title (New Year's Eve 2027 Break)				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-07
 PTO-261	UX	0.8		Open	backlog	Event origin on the page: the originator, year and link of origin.tsv shown for an event; with the attribution list (PTO-156)				Lief, chat 56: write it now. The display row PTO-122 named in chat 55; the license column is still held
 PTO-264	Calendar	0.8		Done	backlog	Merge two duplicate pairs: Day of the Programmer and Programmers Day; the two Girls and Women in Sports Day entries, on the first Wednesday of February				Lief, chat 58
+PTO-265	UX	0.8		Open	backlog	Days, Carryover, Selected and Remaining move from the header to the head of the PTO Maxxer tab, where its year pills are				Lief, chat 58
+PTO-266	UX	0.8		Open	backlog	Header: a menu (hamburger) paired with the Dark Mode toggle, right justified; Plans (Schedules, Copy to, Reset) inside it; header about 25% smaller; title PTO Maxxer				Lief, chat 58
+PTO-267	UX	0.8		Open	backlog	Remove the right pane: Day Details becomes a subsection of the Events tab, PTO Requests a subsection of the PTO Maxxer tab				Lief, chat 58
+PTO-268	UX	0.8		Open	backlog	Calendar opens two months wide beside the left pane, over the old middle and right; the large format only when the left pane is closed				Lief, chat 58
 PTO-023	UX	0.9		Open	backlog	Full accessibility review	High	Medium	UX5	WCAG 2.1 AA pass over the whole page.
 PTO-025	Release	0.9		Open	backlog	Privacy policy + contact and other footer sections	High (for public release)	Low-Med	R13	All at the bottom of the page.
 PTO-052	Release	0.9		Open	backlog	Rename the tool to ptomaxxer or ptomaxxing (TBD on domain availability)	Medium	Low	NEW4	Added by Lief, chat 6.
