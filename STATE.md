@@ -2,13 +2,13 @@
 
 State only: what is live, where the work stands, what waits on Lief, what is known to be missing. No rules (`CLAUDE.md`), no
 history (git, `decisions/`), no row statuses (`python3 tools/pto orient`). Brought level after every publish; `pto check` caps
-it at 60 lines. Last updated: 12/03/2026, chat 62 (v0.8.p).
+it at 60 lines. Last updated: 12/03/2026, chat 62 (v0.8.q).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.8.p**, version id `1796356387-09e2`. The next publish label is **v0.8.q**.
+- Live version: **v0.8.q**, version id `1796404930-3754`. The next publish label is **v0.8.r**.
 - Every publish is in `publishes.tsv`. `v0.4.a` is the fallback page.
 
 ## Where the work stands
@@ -21,14 +21,14 @@ it at 60 lines. Last updated: 12/03/2026, chat 62 (v0.8.p).
 4. Chat 57 (v0.7.77): PTO-240 (two tabs), PTO-263 (14 rule-dated days, curation rows 1772 to 1796), PTO-242, 243, 244,
    246, 247, 251, 252 Done. PTO-122 moved to 0.8. Discovery Day is Yukon's alone (untag action, row 1771).
    PTO-241 (v0.7.78): past PTO days stay; the HR request lists today on; wholly past cards are not listed. No 0.7 row is open.
-5. `list_files` reports the page inside the artifact's 546-byte shell: its sha256 is not `publish-prep`'s; the size is 546 bytes more (again at v0.8.h to v0.8.p).
+5. `list_files` reports the page inside the artifact's 546-byte shell: its sha256 is not `publish-prep`'s; the size is 546 bytes more (again at v0.8.h to v0.8.q).
 6. Chats 61, 62 (v0.8.i to v0.8.n): tabs Basic (PTO Days with an Accruals fold, Your Schedule, Auto Maxxer, Your Maxxer - <year>,
-   Calendar Legend), Advanced (no PTO Inputs), Events, Save. PTO-270, 272 to 275, 278 to 284 Done.
+   Calendar Legend), Advanced (no PTO Inputs), Events, Save. PTO-270, 272 to 275, 278 to 284 Done; PTO-285 (every chevron buys just the next run) built, awaiting validation.
 7. Chats 60, 61: v0.8.e to v0.8.h, steps 2 to 5 (PTO-230 ended). The sweep was run once by mistake: I7 chevron cases on 2-2-3, not traced.
 
 ## Waiting on Lief
 
-Chevron analysis shown in chat 62 (Sun/Tue/Sat, Christmas, second left chevron buys 12/15 to 12/17 and 12/20: PTO-012 two-workday rung). Measured over 10 schedules: B (drop the rule) changes Sun/Tue/Sat, Mon/Wed/Fri, 24/48; A (extend only when the next run is also one workday) changes Sun/Tue/Sat only. No change until he rules. Recorded, not built (0.8): PTO-271 (split Your Schedule), 276 (card hover outline), 277 (break stripe). The sweep, on his word.
+Fourth chevron: effort and impact estimated in chat 62, not built (Lief: do not implement now). Recorded, not built (0.8): PTO-271 (split Your Schedule), 276 (card hover outline), 277 (break stripe). The sweep, on his word.
 
 Build order, one publish each (he was shown it and closed without changing it):
 1. Done (v0.8.c, revised v0.8.d). PTO-204: year pills 2027, 2028 (toggle, one or both), 2029 inactive replace Full Year; 2027
