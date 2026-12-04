@@ -424,6 +424,7 @@ function renderInputs() {
   if (ys !== null) { const est = ["per", "bal"].filter(k => S.start[k] === null).map(k => k === "bal" ? "carryover" : "future PTO days");
     $("pin-startn").textContent = `From ${idxShow(ST)}: the PTO days still to come before ${ys} ends, and the balance you carry in.` + (est.length ? ` Estimated: ${est.join(" and ")}. Type your own.` : ""); }
   if ($("accf").open !== acc) $("accf").open = acc;   // a plan kept Accrued opens the fold
+  $("accf-t").textContent = acc ? "Accruals On" : "Accruals Off";   // PTO-282 (Lief, chat 62)
   for (const y of YEARS) { $("mhc" + y).textContent = acc && ys === null ? "Balance" : "Carryover"; $("mhc" + y).dataset.s = acc && ys === null ? "Bal" : "Carry"; }
   for (const r of PIN_IN) {
     const own = S.bal[r.y][r.k] !== null, p = YEARS[r.x - 1], what = r.k === "grant" ? "Days per year" : acc ? "Starting balance" : "Carryover";

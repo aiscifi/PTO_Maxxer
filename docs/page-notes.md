@@ -545,3 +545,6 @@ sets Days to Use and then clicks the pill; `T.undo` clicks `#au-reset`.
 `.divlab` summary, the Other Shifts look; `details:not([open]) > .divlab` mutes either fold) sits in `#p-days` under `#meter` and
 `#pin-startn`, and holds `#pin-note` and `#pin-acc`. Its `toggle` sets `S.pin.mode` (open = accrued); `renderInputs` opens it for a plan kept
 Accrued. `PIN_IN` holds only the `#mcg`/`#mcc` boxes.
+
+**v0.8.o (chat 62, PTO-282, PTO-283).** `#accf-t` reads Accruals Off or On (`renderInputs`); `#accf[open] > .divlab` is `--streak`.
+`#au-msg` holds one line (`min-height: 1.35em`, no bottom margin); a longer result grows the Auto Maxxer panel.
