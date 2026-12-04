@@ -198,10 +198,10 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .week[hidden] { display: none; }   /* PTO-274: the second week shows only on a two-week schedule; nothing is held for it */
 /* PTO-274: Other Shifts, a fold drawn as a hairline with its name in the middle; closed on load, muted while closed */
 .divlab { display: flex; align-items: center; gap: 10px; margin-top: 12px; cursor: pointer; list-style: none; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink); }
-.divlab::-webkit-details-marker { display: none; } .oshift:not([open]) > .divlab { color: var(--muted); }
+.divlab::-webkit-details-marker { display: none; } details:not([open]) > .divlab { color: var(--muted); }
 .divlab::before, .divlab::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
 .divlab:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
-.oshift .spills { margin-top: 8px; }
+.oshift .spills { margin-top: 8px; }   /* PTO-281: the Accruals fold in PTO Days is the same fold */
 .sdef[data-arm], .sdef[data-arm]:hover {   /* PTO-279: Your Maxxer's Reset is sized as the other Resets; armed, it reads Confirm */
   background: var(--warn); border-color: var(--warn); color: var(--surface); }
 .sdef:disabled { opacity: .45; cursor: default; } .sdef:disabled:hover { border-color: var(--line); color: var(--muted); }
@@ -628,9 +628,8 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 /* a personal date keeps its pink inset ring; the amber outline means "selected". Two rings, two meanings, two colours. */
 .day.pers.str { box-shadow: inset 0 -4px 0 var(--streak), inset 0 0 0 2px var(--c-personal); }
 .lg.pers { background: var(--surface); border: 2px solid var(--c-personal); }
-/* PTO-095: the PTO Inputs panel, and paydays on the calendar */
-.pin-mode { grid-template-columns: 1fr 1fr; margin-top: 2px; }
-/* PTO-020, PTO-132: the Starting Date panel, and the balance on that date in PTO Inputs */
+/* PTO-095: accrual (the Accruals fold in PTO Days since PTO-281), and paydays on the calendar */
+/* PTO-020, PTO-132: the Starting Date panel, and the balance on that date in PTO Days */
 .start-mode { grid-template-columns: repeat(var(--ny, 2), 1fr) 1.6fr; margin-top: 2px; }   /* PTO-204: a pill a year, then Specific Date */
 .start-mode button:disabled { opacity: .35; cursor: not-allowed; border-color: var(--line); color: var(--muted); }   /* PTO-204: the year after the window, inactive */
 /* PTO-149: Special PTO. Two pills choose which entry block shows; the template pills under Leave/Shutdown carry a label so the two rows do not read as one control */
@@ -678,13 +677,8 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .day.pre .top { padding-right: 22px; } body:not(.xp) .day.pre.pay::after { content: none; } body:not(.xp) .day.pre.pay .top { padding-right: 0; }
 .month.before > h3, .month.before > .dow { opacity: .45; }   /* a month wholly before the starting date */
 .legal label.before { opacity: .45; cursor: default; }
-.pin-grid input:disabled { background: transparent; border-color: var(--line); color: var(--muted); }
 .pin-cad { grid-template-columns: 1.5fr 1.15fr 1fr 1fr; margin-top: 12px; }
-.pin-grid { display: grid; grid-template-columns: auto 1fr 1fr; gap: 4px 10px; align-items: center; }
 .pin-h { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; }
-.pin-y { font-family: var(--f-data); font-weight: 600; font-size: 13px; color: var(--muted); }
-.pin-grid input { width: 100%; height: 33px; min-width: 0; border: 2px solid var(--entry-line); background: var(--entry); color: var(--ink); border-radius: 4px; padding: 3px 6px; font-family: var(--f-data); font-size: 15px; font-weight: 600; }
-.pin-n { font-size: 11px; color: var(--muted); align-self: start; margin: -2px 0 4px; }
 .pin-pay { gap: 8px; font-size: 12px; margin-top: 8px; }
 .mrow[hidden] { display: none; }
 .pin-out { margin: 8px 0 0; }
@@ -879,7 +873,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <button type="button" role="tab" data-t="maxxer" aria-selected="true">Basic</button>
         <button type="button" role="tab" data-t="inputs" aria-selected="false" tabindex="-1">Advanced</button>
         <button type="button" role="tab" data-t="events" aria-selected="false" tabindex="-1">Events</button>
-        <button type="button" role="tab" data-t="outputs" aria-selected="false" tabindex="-1">Outputs</button>
+        <button type="button" role="tab" data-t="outputs" aria-selected="false" tabindex="-1">Save</button>
       </div>
       <details class="panel" data-g="inputs" id="p-start" open>
         <summary><h2 class="ph"><span class="pht"><span id="h-start">Calendar View</span></span></h2></summary>
@@ -892,27 +886,6 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
           <span class="pdate"><input type="text" id="st-in" maxlength="10" placeholder="mm/dd/yy" inputmode="numeric" autocomplete="off" aria-label="Start date, mm/dd/yy"><button type="button" id="st-today" title="Use today's date" aria-label="Use today's date"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5 1.5v3M11 1.5v3"/><circle cx="8" cy="10.2" r="1.7" fill="currentColor" stroke="none"/></svg></button></span>
         </div>
         <div class="start-ask" id="st-ask" hidden><span id="st-askt" role="status"></span><button type="button" class="btn" id="st-ok">Confirm</button></div>
-      </details>
-      <details class="panel" data-g="inputs" id="p-inputs">
-        <summary><h2 class="ph"><span class="pht"><span id="h-inputs">PTO Inputs</span></span></h2></summary>
-        <div class="spills pin-mode" role="group" aria-label="How you get your PTO">
-          <button type="button" id="pin-granted" title="All of a year's days are yours on January 1">Granted</button>
-          <button type="button" id="pin-accrued" title="Your days build up each payday">Accrued</button>
-        </div>
-        <p class="pnote" id="pin-note"></p>
-        <p class="pnote" id="pin-startn" hidden></p>
-        <div class="pin-grid" id="pin-grid"></div>
-        <div id="pin-acc">
-          <div class="spills pin-cad" role="group" aria-label="How often you are paid">
-            <button type="button" id="pc-semi" title="Paid on the 15th and the last day of each month, or the business day before a weekend or Federal holiday">Semi-monthly</button>
-            <button type="button" id="pc-biweekly" title="Paid every two weeks">Bi-weekly</button>
-            <button type="button" id="pc-weekly" title="Paid every week">Weekly</button>
-            <button type="button" id="pc-monthly" title="Paid on the last day of each month, or the business day before a weekend or Federal holiday">Monthly</button>
-          </div>
-          <label class="mrow pin-pay" id="pin-payrow">Starting payday <input type="text" class="mdate" id="pin-pay" maxlength="10" placeholder="mm/dd/yy" inputmode="numeric" autocomplete="off"></label>
-          <div class="mrow pin-pay pin-rates" id="pin-raterow" hidden><span class="prt">Accrual rate, days on each payday</span><span class="prb" id="pin-rates"></span></div>
-          <div class="pnote pin-out" id="pin-out"></div>
-        </div>
       </details>
       <details class="panel" data-g="inputs" id="p-special">
         <summary><h2 class="ph"><span class="pht"><span id="h-special">Special PTO</span></span></h2></summary>
@@ -964,6 +937,22 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
       <details class="panel" data-g="maxxer" id="p-days" open>
         <summary><h2 class="ph"><span class="pht"><span id="h-days">PTO Days</span></span></h2></summary>
         <div class="meter" id="meter" role="group" aria-label="PTO balance"></div>
+        <p class="pnote" id="pin-startn" hidden></p>
+        <details class="fold" id="accf">
+          <summary class="divlab" title="Open to plan with days that build up each payday; close to have all of a year's days on January 1"><span>Accruals</span></summary>
+        <p class="pnote" id="pin-note">Your days build up each payday. Paydays on the calendar show the days you have left on that day.</p>
+        <div id="pin-acc">
+          <div class="spills pin-cad" role="group" aria-label="How often you are paid">
+            <button type="button" id="pc-semi" title="Paid on the 15th and the last day of each month, or the business day before a weekend or Federal holiday">Semi-monthly</button>
+            <button type="button" id="pc-biweekly" title="Paid every two weeks">Bi-weekly</button>
+            <button type="button" id="pc-weekly" title="Paid every week">Weekly</button>
+            <button type="button" id="pc-monthly" title="Paid on the last day of each month, or the business day before a weekend or Federal holiday">Monthly</button>
+          </div>
+          <label class="mrow pin-pay" id="pin-payrow">Starting payday <input type="text" class="mdate" id="pin-pay" maxlength="10" placeholder="mm/dd/yy" inputmode="numeric" autocomplete="off"></label>
+          <div class="mrow pin-pay pin-rates" id="pin-raterow" hidden><span class="prt">Accrual rate, days on each payday</span><span class="prb" id="pin-rates"></span></div>
+          <div class="pnote pin-out" id="pin-out"></div>
+        </div>
+        </details>
       </details>
       <details class="panel" data-g="maxxer" id="p-sched" open>
         <summary><h2 class="ph"><span class="pht"><span id="h-sched">Your Schedule</span></span><span class="sctl phr"><button type="button" class="swapwk" id="swapwk" title="Swap the two weeks" aria-label="Swap the two weeks">&#8645;</button><button type="button" class="sdef" id="sdef" title="Put Your Schedule back to the schedule the page opens with">Reset</button></span></h2></summary>

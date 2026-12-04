@@ -358,7 +358,7 @@ function renderMeter() {
   const B = balance(), live = liveYears();
   const first = YEARS.find(y => live.includes(y) && YF.sug.has(y));   // PTO-274 (Lief, chat 61): only a year under another has its line and title
   for (const y of YEARS) { const b = B[y]; $("mg" + y).classList.toggle("gone", !live.includes(y) || !YF.sug.has(y)); $("myr" + y).textContent = y; $("myr" + y).hidden = y === first;   // PTO-184; PTO-272: in the PTO Days panel, a group per year shown
-    $("myr" + y).title = `PTO for ${y}${y === startYear() ? ", from " + idxShow(ST) : ""}. Days and Carryover are the PTO Inputs boxes: type in either place.`;
+    $("myr" + y).title = `PTO for ${y}${y === startYear() ? ", from " + idxShow(ST) : ""}. Type Days and Carryover in their boxes.`;
     $("used" + y).textContent = b.used + b.pre;   // PTO-153: pre-approved days count as selected
     $("used" + y).parentNode.title = b.pre ? `${plural(b.used, "day")} in this request and ${plural(b.pre, "pre-approved day")}` : ""; $("left" + y).textContent = b.left; $("left" + y).classList.toggle("over", b.left < 0); }
 }
@@ -373,17 +373,14 @@ for (const y of YEARS) $("sug-clr" + y).addEventListener("click", ev => { ev.pre
   else { disarmSugClr(); c.dataset.arm = 1; c.textContent = "Confirm"; c.setAttribute("aria-label", `Confirm clearing all ${y} PTO`); c.t = setTimeout(disarmSugClr, 6000); } });
 document.addEventListener("click", () => disarmSugClr()); document.addEventListener("keydown", ev => { if (ev.key === "Escape") disarmSugClr(); });
 
-// ---------- PTO Inputs panel (PTO-095) ----------
+// ---------- PTO Days boxes and the Accruals fold (PTO-095; the PTO Inputs panel until PTO-281) ----------
 const PAYCAD = ["semi", "biweekly", "weekly", "monthly"];
 const PIN_IN = [];   // one per entry box: { y, k, x, inp, note }
 const numShow = v => String(Math.round(v * 100) / 100);
 const idxShow = i => { const d = dateOf(i); return `${String(d.getMonth() + 1).padStart(2, "0")}/${String(d.getDate()).padStart(2, "0")}/${String(d.getFullYear()).slice(2)}`; };
 function buildInputs() {
-  const g = $("pin-grid"); g.innerHTML = `<span></span><span class="pin-h" id="pin-gh">Days per year</span><span class="pin-h pc" id="pin-ch"></span>`;
   YEARS.forEach((y, x) => {
-    const yl = document.createElement("span"); yl.className = "pin-y"; yl.id = "pin-y" + y; yl.textContent = y; yl.dataset.y = y; g.appendChild(yl);
-    const row = [];
-    for (const k of ["grant", "carry"]) for (const hd of [false, true]) {   // PTO-184: each figure has a second box in the header; both are in PIN_IN, so they mirror
+    for (const k of ["grant", "carry"]) {   // PTO-281 (Lief, chat 62): the boxes in PTO Days are the only ones; the PTO Inputs grid is gone
       const inp = document.createElement("input"); inp.type = "text"; inp.inputMode = "decimal"; inp.maxLength = 6; inp.autocomplete = "off";
       // an empty box is "not entered", which puts the default back
       // PTO-132: on the start year's row the two boxes hold the period's figures, not the year's
@@ -392,13 +389,11 @@ function buildInputs() {
       inp.addEventListener("keydown", e => { if (e.key === "Enter") inp.blur(); });
       inp.addEventListener("blur", () => renderInputs());
       inp.addEventListener("focus", () => inp.select()); inp.addEventListener("mouseup", e => e.preventDefault());
-      if (hd) { $((k === "grant" ? "mcg" : "mcc") + y).appendChild(inp); PIN_IN.push({ y, k, x, inp, note: null, hd }); continue; }
-      if (k === "carry") inp.className = "pc";
-      inp.dataset.y = y; g.appendChild(inp); const r = { y, k, x, inp, note: null }; PIN_IN.push(r); row.push(r);
+      $((k === "grant" ? "mcg" : "mcc") + y).appendChild(inp); PIN_IN.push({ y, k, x, inp, note: null });
     }
-    if (x) { const sp = document.createElement("span"); sp.dataset.y = y; g.appendChild(sp); for (const r of row) { r.note = document.createElement("span"); r.note.className = "pin-n" + (r.k === "carry" ? " pc" : ""); r.note.dataset.y = y; g.appendChild(r.note); } }
   });
-  for (const m of ["granted", "accrued"]) $("pin-" + m).addEventListener("click", () => { S.pin.mode = m; ptoChanged(); });
+  // PTO-281 (Lief, chat 62): the Accruals fold is the Granted / Accrued choice. Open is Accrued, closed is Granted.
+  const af = $("accf"); af.addEventListener("toggle", () => { const m = af.open ? "accrued" : "granted"; if (S.pin.mode !== m) { S.pin.mode = m; ptoChanged(); } });
   for (const c of PAYCAD) $("pc-" + c).addEventListener("click", () => { S.pin.cad = c; ptoChanged(); });
   const pi = $("pin-pay");
   pi.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); pi.blur(); } });
@@ -428,13 +423,8 @@ function renderInputs() {
   $("pin-startn").hidden = ys === null;
   if (ys !== null) { const est = ["per", "bal"].filter(k => S.start[k] === null).map(k => k === "bal" ? "carryover" : "future PTO days");
     $("pin-startn").textContent = `From ${idxShow(ST)}: the PTO days still to come before ${ys} ends, and the balance you carry in.` + (est.length ? ` Estimated: ${est.join(" and ")}. Type your own.` : ""); }
-  $("pin-gh").textContent = ys === null ? "Days per year" : "Future PTO days";
-  for (const y of YEARS) $("pin-y" + y).textContent = y === ys ? idxShow(ST) : y;
-  $("pin-granted").setAttribute("aria-pressed", !acc); $("pin-accrued").setAttribute("aria-pressed", acc);
-  $("pin-note").textContent = (acc ? "Your days build up each payday." : "All of a year's days are yours on January 1.") + " Paydays on the calendar show the days you have left on that day.";
+  if ($("accf").open !== acc) $("accf").open = acc;   // a plan kept Accrued opens the fold
   for (const y of YEARS) { $("mhc" + y).textContent = acc && ys === null ? "Balance" : "Carryover"; $("mhc" + y).dataset.s = acc && ys === null ? "Bal" : "Carry"; }
-  $("pin-ch").textContent = acc && ys === null ? "Starting balance" : "Carryover";   // Carryover whenever a starting date is set (Lief, chat 30)
-  for (const el of $("pin-grid").querySelectorAll("[data-y]")) el.style.display = YF.sug.has(+el.dataset.y) ? "" : "none";   // PTO-204: the year shown
   for (const r of PIN_IN) {
     const own = S.bal[r.y][r.k] !== null, p = YEARS[r.x - 1], what = r.k === "grant" ? "Days per year" : acc ? "Starting balance" : "Carryover";
     // PTO-132: a year before the start has no part; the start year's row holds the period's two figures
@@ -696,7 +686,7 @@ function renderSchedule() {
 // ---------- PTO-106: year pills (Employer Holidays, PTO Maxxer) and the left-pane tabs ----------
 // PTO-204 (Lief, chats 58 and 59): the year pills in Calendar View choose the years shown (YS), one or more; Specific Date turns
 // them off and shows the start year. YS drives the calendar, every list and the figures. YF keeps one set per list (legal:
-// Employer Holidays, sug: PTO Maxxer, Auto-plan, the header, PTO Inputs, PTO Requests, Personal Reminders and the plan tabs; sel:
+// Employer Holidays, sug: PTO Maxxer, Auto-plan, the header, PTO Days, PTO Requests, Personal Reminders and the plan tabs; sel:
 // the Events lists and search), each a copy of YS. In memory only, not part of a scenario. Days picked in a year not shown are
 // kept. The page test may widen YF to every year to read both at once.
 const YS = new Set([YEAR]);
@@ -750,7 +740,7 @@ const calTop = () => $("year").querySelector(".month:not([hidden])")?.scrollInto
   });
 }
 
-// PTO-267 (Lief, chat 58): no right pane. Day details is a panel of the Events tab, PTO Requests and Plans are the Outputs tab.
+// PTO-267 (Lief, chat 58): no right pane. Day details is a panel of the Events tab, PTO Requests and Plans are the Outputs tab (titled Save since PTO-280).
 // A click on the calendar does not switch tabs; a search result or a row of the Events lists opens Day details beside it.
 const showDetail = () => { $("p-detail").open = true; };
 
@@ -2159,7 +2149,7 @@ function renderStart() {
   else if (document.activeElement !== inp) { inp.value = on ? idxShow(ST) : ""; inp.removeAttribute("aria-invalid"); }
   $("st-note").hidden = true;   // PTO-204: the subhead is removed (Lief, chat 59); its text is kept for a later v0.8 item
   $("st-note").textContent = !on ? ""
-    : (startEarly ? `The calendar begins ${idxShow(0)}, so that is the earliest start. ` : "") + "Nothing before this date can be planned. Enter your balance on it in PTO Inputs.";
+    : (startEarly ? `The calendar begins ${idxShow(0)}, so that is the earliest start. ` : "") + "Nothing before this date can be planned. Enter your balance on it in PTO Days.";
   MONTHS.forEach((M, x) => $("m" + x)?.classList.toggle("before", on && M.start + M.len - 1 < ST));   // shown, greyed (Lief, chat 30)
 }
 // The calendar opens on the starting date: its month is brought to the top of the view.
