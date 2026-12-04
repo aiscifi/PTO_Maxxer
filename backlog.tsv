@@ -121,6 +121,8 @@ PTO-278	Planner	0.8		Done	backlog	Auto-plan: a strategy pill runs it, no pill pi
 PTO-279	UX	0.8		Done	backlog	Auto-plan panel titled Auto Maxxer, room held for its result line; PTO Maxxer - <year> titled Your Maxxer - <year>, its Reset sized as the other Resets				Lief, chat 61
 PTO-280	UX	0.8		Open	backlog	Outputs tab renamed Save				
 PTO-281	UX	0.8		Open	backlog	PTO Days: an Accruals fold (the Other Shifts look); open is Accrued, closed is Granted; it holds the pay-cycle pills, starting payday, accrual rates and payday count; PTO Inputs in Advanced is removed				
+PTO-282	UX	0.8		Open	backlog	Accruals fold reads Accruals Off, and Accruals On in green while open				
+PTO-283	UX	0.8		Open	backlog	Auto Maxxer holds room for one line of its result, not three				
 PTO-023	UX	0.9		Open	backlog	Full accessibility review	High	Medium	UX5	WCAG 2.1 AA pass over the whole page.
 PTO-025	Release	0.9		Open	backlog	Privacy policy + contact and other footer sections	High (for public release)	Low-Med	R13	All at the bottom of the page.
 PTO-052	Release	0.9		Open	backlog	Rename the tool to ptomaxxer or ptomaxxing (TBD on domain availability)	Medium	Low	NEW4	Added by Lief, chat 6.
