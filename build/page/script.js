@@ -1205,8 +1205,8 @@ let SUGS = [];
 //   core  the anchor's block of days off -- weekly days off, checked holidays, and for a reminder
 //         taken as PTO the day itself (A.keep, a day off since PTO-118) -- grown by no-stranding.
 //   L, R  up to three rungs a side. A rung buys the whole run of workdays beyond that edge and
-//         moves the edge to the far end of the next block of days off. The second and third rungs
-//         buy a further run when the first is a single workday (PTO-012).
+//         moves the edge to the far end of the next block of days off: the next run only (PTO-285;
+//         PTO-012's further run for a single workday is gone).
 // NO STRANDING (PTO-116) applies to the core and to every rung: an edge never rests beside a LONE
 // workday; it takes that day and the block beyond it, and repeats.
 // PTO-012 (Lief, chat 23): a workday the schedule itself leaves alone is not stranded -- it is that
@@ -1238,14 +1238,10 @@ function ladderFor(A) {
     const out = []; let e = step < 0 ? lo : hi, cum = [];
     for (let n = 0; n < LADDER_STEPS; n++) {
       if (!isW(e + step)) break;                       // the year's edge, or the past
-      let got = 0;
-      const buy = () => { const run = step < 0 ? range(rBack(e - 1), e - 1) : range(e + 1, rFwd(e + 1));
-        cum = cum.concat(run); got += run.length;
-        e = step < 0 ? offBack(run[0]) : offFwd(run[run.length - 1]); };
-      buy();
-      // PTO-012 (Lief, chat 23): past the first rung, a rung buys at least two workdays. On a schedule
-      // of single workdays one run is one day, and three rungs a side reached barely ten days.
-      if (n) while (got < 2 && rOff(e) && isW(e + step)) buy();
+      const run = step < 0 ? range(rBack(e - 1), e - 1) : range(e + 1, rFwd(e + 1));
+      cum = cum.concat(run); e = step < 0 ? offBack(run[0]) : offFwd(run[run.length - 1]);
+      // PTO-285 (Lief, chat 62): every rung buys just the next run. PTO-012's two-workday minimum for the
+      // second and third rungs (chat 23) is gone, on every schedule.
       if (step > 0 && !rOff(e) && !wall(e + 1)) break;  // every break ends on a day off (chat 11), or against a wall
       e = settle(e, step, cum);
       if (step > 0 && !rOff(e) && !wall(e + 1)) break;
