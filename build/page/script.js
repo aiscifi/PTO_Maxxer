@@ -110,7 +110,7 @@ const S = {
   // PTO-020, PTO-132: where the plan starts. d is null (New Year: the whole first year) or a date as yyyy-mm-dd; bal is the balance on that date, null while not entered.
   start: { d: null, bal: null, per: null },   // per: the days still to come in the start period, null while not entered
   // PTO-021, PTO-022: how Auto-plan chooses. k is the strategy (bal, long, week, ext); n is the PTO days to use in each year, null for all that are left.
-  auto: { k: "bal", n: null },
+  auto: { k: null, n: null },   // PTO-278: no strategy until a pill is clicked
 };
 const PTO = new Set(), OPEN = new Set();
 // PTO-195, the Maxxer Day model (docs/pto-rules.md, section 2). HOLD: PTO day -> { k, id, a }.
@@ -365,7 +365,7 @@ function renderMeter() {
 buildMeter();
 // PTO-272: a PTO Maxxer panel per year, after Auto-plan in the Basic tab; hidden while its year is off
 $("auto").after(...YEARS.map(y => { const d = document.createElement("details"); d.className = "panel"; d.dataset.g = "maxxer"; d.id = "p-sug" + y; d.open = true;
-  d.innerHTML = `<summary><h2 class="ph"><span class="pht"><span id="h-sug${y}">PTO Maxxer - ${y}</span></span><button type="button" class="sdef swap phr" id="sug-clr${y}" title="Clear every ${y} PTO day placed in this plan"><span class="sw-a">Clear</span><span class="sw-b" aria-hidden="true">Confirm</span></button></h2></summary><div class="sugs" id="sugs${y}"></div>`; return d; }));
+  d.innerHTML = `<summary><h2 class="ph"><span class="pht"><span id="h-sug${y}">PTO Maxxer - ${y}</span></span><button type="button" class="sdef swap phr" id="sug-clr${y}" title="Reset: clear every ${y} PTO day placed in this plan"><span class="sw-a">Reset</span><span class="sw-b" aria-hidden="true">Confirm</span></button></h2></summary><div class="sugs" id="sugs${y}"></div>`; return d; }));
 // PTO-275 (Lief, chat 61): Clear in a year's title line clears every PTO day of that year as if clicked (K7 for one year): a confirm click
 const disarmSugClr = () => { for (const y of YEARS) { const c = $("sug-clr" + y); if (c.dataset.arm) { delete c.dataset.arm; c.removeAttribute("aria-label"); clearTimeout(c.t); } } };
 for (const y of YEARS) $("sug-clr" + y).addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); const c = ev.currentTarget;
@@ -1607,7 +1607,7 @@ const holdSig = () => JSON.stringify(holdRows());
 function holdLoad(rows) { PTO.clear(); HOLD.clear();
   for (const r of rows) if (isWork(r[0])) put(r[0], { k: r[1], id: r[2] ?? undefined, a: !!r[3], s: r[4] ?? undefined }); }
 function autoUndo() { if (AUTOUNDO && AUTOUNDO.sig === holdSig()) holdLoad(AUTOUNDO.rows); autoDrop();
-  AUTOUNDO = null; autoSay = "Auto-plan's days were removed."; ptoChanged(); }
+  AUTOUNDO = null; S.auto.k = null; autoSay = ""; ptoChanged(); scnKeep(); }   // PTO-278: Reset says nothing and leaves no pill picked
 // On Accrued: what each day has in hand and has used before Auto-plan adds anything, and for each day the least
 // room any later hand-placed day of its year has. A pick must leave every day it takes, and every such later day, at zero or above.
 function autoRoom() {
@@ -1726,15 +1726,15 @@ function buildAuto() {
   for (const [k, label] of AUTO_K) { const b = document.createElement("button"); b.type = "button"; b.dataset.k = k; b.textContent = label;
     const M = META.auto, [lo, hi] = M.bands.week; b.title = k === "bal" ? "About half your days in weeks, the rest in long weekends" : k === "long" ? `Breaks made with ${M.longPto === 1 ? "one PTO day" : "one to " + M.longPto + " PTO days"}, at the holidays first`
       : k === "week" ? `Prefers breaks of ${lo} to ${hi} days off; days left over go to long weekends` : "Three-week breaks first, then two weeks, then one; days left over go to long weekends";
-    b.addEventListener("click", () => { S.auto.k = k; renderAuto(); scnKeep(); }); st.appendChild(b); }
+    b.title += ". Click to plan"; b.addEventListener("click", ev => { ev.currentTarget.blur(); S.auto.k = k; autoPlan(); scnKeep(); }); st.appendChild(b); }   // PTO-278 (Lief, chat 61): a pill runs Auto-plan
   n.addEventListener("input", () => { const d = n.value.replace(/\D/g, "").slice(0, 3); n.value = d; S.auto.n = d === "" ? null : +d; scnKeep(); });
-  $("au-go").addEventListener("click", autoPlan);
-  $("au-undo").addEventListener("click", autoUndo);
+  $("au-reset").addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); autoUndo(); });
 }
 function renderAuto() {
-  for (const b of $("au-strat").children) b.setAttribute("aria-pressed", b.dataset.k === S.auto.k);
+  const has = [...HOLD.keys()].some(autoTag);   // PTO-278: a pill shows picked, and Reset is live, only while Auto-plan days are in the plan
+  for (const b of $("au-strat").children) b.setAttribute("aria-pressed", has && b.dataset.k === S.auto.k);
   const n = $("au-n"), v = S.auto.n === null ? "" : String(S.auto.n); if (n.value !== v) n.value = v;
-  $("au-undo").hidden = !AUTOUNDO && ![...HOLD.keys()].some(autoTag); $("au-msg").textContent = autoSay; autoSay = "";
+  $("au-reset").disabled = !has; $("au-msg").textContent = autoSay; autoSay = "";
 }
 
 // ---------- PTO segments + request ----------
@@ -2312,7 +2312,7 @@ function applyScenario(d) {
       for (const e of arr(d.pick)) if (Array.isArray(e)) { const own = /^(?:p:\d+:|e:)(\d+)$/.exec(String(e[0]));
         for (const s of String(e[1]).split(",")) { const i = +s, h = HOLD.get(i); if (h && h.k === "h" && !(own && +own[1] === i)) HOLD.set(i, { k: "c", a: !!h.a }); } }
     } }
-  { const a = obj(d.auto); S.auto = { k: AUTO_K.some(x => x[0] === a.k) ? a.k : "bal", n: Number.isInteger(a.n) && a.n >= 0 && a.n <= 366 ? a.n : null }; }
+  { const a = obj(d.auto); S.auto = { k: AUTO_K.some(x => x[0] === a.k) ? a.k : null, n: Number.isInteger(a.n) && a.n >= 0 && a.n <= 366 ? a.n : null }; }
   for (const r of arr(d.pers)) {
     if (!r || !persValid(mmdd(r.m, r.d)) || PERS.some(p => p.m === r.m && p.d === r.d)) continue;
     const p = { id: +r.id || ++persSeq, m: r.m, d: r.d, name: String(r.name || $("pers-form").dataset.default), named: !!r.named,
