@@ -548,3 +548,6 @@ Accrued. `PIN_IN` holds only the `#mcg`/`#mcc` boxes.
 
 **v0.8.o (chat 62, PTO-282, PTO-283).** `#accf-t` reads Accruals Off or On (`renderInputs`); `#accf[open] > .divlab` is `--streak`.
 `#au-msg` holds one line (`min-height: 1.35em`, no bottom margin); a longer result grows the Auto Maxxer panel.
+
+**v0.8.p (chat 62, PTO-284).** `#au-reset` is gone. A strategy pill with `aria-pressed="true"` calls `autoUndo()` on click; its title
+(`dataset.t` plus the action) is set in `renderAuto`. `T.undo` in `tools/tests/page-lib.js` clicks the picked pill.

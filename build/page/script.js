@@ -1598,7 +1598,7 @@ const holdSig = () => JSON.stringify(holdRows());
 function holdLoad(rows) { PTO.clear(); HOLD.clear();
   for (const r of rows) if (isWork(r[0])) put(r[0], { k: r[1], id: r[2] ?? undefined, a: !!r[3], s: r[4] ?? undefined }); }
 function autoUndo() { if (AUTOUNDO && AUTOUNDO.sig === holdSig()) holdLoad(AUTOUNDO.rows); autoDrop();
-  AUTOUNDO = null; S.auto.k = null; autoSay = ""; ptoChanged(); scnKeep(); }   // PTO-278: Reset says nothing and leaves no pill picked
+  AUTOUNDO = null; S.auto.k = null; autoSay = ""; ptoChanged(); scnKeep(); }   // PTO-278: Reset says nothing and leaves no pill picked; since PTO-284 the picked pill, clicked again, is Reset
 // On Accrued: what each day has in hand and has used before Auto-plan adds anything, and for each day the least
 // room any later hand-placed day of its year has. A pick must leave every day it takes, and every such later day, at zero or above.
 function autoRoom() {
@@ -1717,15 +1717,16 @@ function buildAuto() {
   for (const [k, label] of AUTO_K) { const b = document.createElement("button"); b.type = "button"; b.dataset.k = k; b.textContent = label;
     const M = META.auto, [lo, hi] = M.bands.week; b.title = k === "bal" ? "About half your days in weeks, the rest in long weekends" : k === "long" ? `Breaks made with ${M.longPto === 1 ? "one PTO day" : "one to " + M.longPto + " PTO days"}, at the holidays first`
       : k === "week" ? `Prefers breaks of ${lo} to ${hi} days off; days left over go to long weekends` : "Three-week breaks first, then two weeks, then one; days left over go to long weekends";
-    b.title += ". Click to plan"; b.addEventListener("click", ev => { ev.currentTarget.blur(); S.auto.k = k; autoPlan(); scnKeep(); }); st.appendChild(b); }   // PTO-278 (Lief, chat 61): a pill runs Auto-plan
+    b.dataset.t = b.title; b.addEventListener("click", ev => { const p = ev.currentTarget; p.blur();
+      if (p.getAttribute("aria-pressed") === "true") { autoUndo(); return; }   // PTO-284 (Lief, chat 62): deselecting the picked pill is Reset
+      S.auto.k = k; autoPlan(); scnKeep(); }); st.appendChild(b); }   // PTO-278 (Lief, chat 61): a pill runs Auto-plan
   n.addEventListener("input", () => { const d = n.value.replace(/\D/g, "").slice(0, 3); n.value = d; S.auto.n = d === "" ? null : +d; scnKeep(); });
-  $("au-reset").addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); autoUndo(); });
 }
 function renderAuto() {
   const has = [...HOLD.keys()].some(autoTag);   // PTO-278: a pill shows picked, and Reset is live, only while Auto-plan days are in the plan
-  for (const b of $("au-strat").children) b.setAttribute("aria-pressed", has && b.dataset.k === S.auto.k);
+  for (const b of $("au-strat").children) { const on = has && b.dataset.k === S.auto.k; b.setAttribute("aria-pressed", on); b.title = b.dataset.t + (on ? ". Click again to remove the days Auto-plan placed" : ". Click to plan"); }
   const n = $("au-n"), v = S.auto.n === null ? "" : String(S.auto.n); if (n.value !== v) n.value = v;
-  $("au-reset").disabled = !has; $("au-msg").textContent = autoSay; autoSay = "";
+  $("au-msg").textContent = autoSay; autoSay = "";
 }
 
 // ---------- PTO segments + request ----------

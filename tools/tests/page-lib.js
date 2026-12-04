@@ -89,7 +89,7 @@ function install() {
   T.remOn = id => document.querySelector(`#pers-list .ptoadd[data-id="${id}"]`).getAttribute("aria-pressed") === "true";
   T.pre = (a, b) => { const f = i => { const d = dateOf(i); return `${pad(d.getMonth() + 1)}/${pad(d.getDate())}/${String(d.getFullYear()).slice(2)}`; }; $("pre-a").value = f(a); $("pre-b").value = b == null ? "" : f(b); $("pre-form").requestSubmit(); };
   T.auto = (k, n) => { const inp = $("au-n"); inp.value = n == null ? "" : String(n); inp.dispatchEvent(new Event("input", { bubbles: true })); document.querySelector(`#au-strat button[data-k="${k}"]`).click(); return $("au-msg").textContent; };   // PTO-278: the pill runs it
-  T.undo = () => { if ($("au-reset").disabled) return false; $("au-reset").click(); return true; };
+  T.undo = () => { const p = document.querySelector('#au-strat button[aria-pressed="true"]'); if (!p) return false; p.click(); return true; };   // PTO-284: the picked pill, clicked again, is Reset
   T.clear = () => { if ($("clear").disabled) return false; $("clear").click(); $("clear").click(); return true; };
   T.sched = k => $("sp-" + k).click();
   T.weekOff = names => { S.weekOff = DAYNAMES.map(d => names.includes(d)); S.week2 = null; S.rot = null; schedChanged(); };   // the day buttons toggle one day each; this sets the row
