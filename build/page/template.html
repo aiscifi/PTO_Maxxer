@@ -694,7 +694,6 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 /* PTO-022, PTO-021: Auto-plan, under the year pills. Label over pills (rows 4 and 12), a text entry (27), a button (18), a status line (36), a text button (23). */
 .auto .pin-h { margin-top: 8px; } .auto .ypills { margin-top: 8px; }
 .auto .au4 { grid-auto-flow: row; grid-template-columns: 1fr 1.45fr .8fr 1fr; }
-.aurow { display: flex; gap: 8px; margin-top: 10px; }   /* PTO-274: the Auto-plan button on its own row */
 .aun { display: flex; align-items: center; gap: 10px; margin-top: 10px; } .aun .pin-h { margin: 0; white-space: nowrap; } .aun input { flex: 1 1 0; min-width: 0; padding: 6px 9px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); font-size: 13px; }
 .aurow .btn { flex: 1 1 0; }
 .auto .toast:empty { display: none; } .auto .madd { display: block; } .auto .madd[hidden] { display: none; }
@@ -984,12 +983,10 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
       </details>
 
       <details class="panel auto" data-g="maxxer" id="auto" open>
-        <summary><h2 class="ph"><span class="pht"><span id="h-auto">Auto-plan</span></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht"><span id="h-auto">Auto-plan</span></span><button type="button" class="sdef phr" id="au-reset" title="Remove the days Auto-plan placed">Reset</button></h2></summary>
           <div class="ypills au4" id="au-strat" role="group" aria-label="Strategy"></div>
           <label class="aun"><span class="pin-h">Days to Use/Year</span><input id="au-n" type="text" inputmode="numeric" autocomplete="off" placeholder="(Optional)" aria-label="PTO days for Auto-plan to use in each year; empty uses all that are left"></label>
-          <div class="aurow"><button class="btn" type="button" id="au-go" title="Fill this plan from the cards below, around anything you placed yourself">Auto-plan</button></div>
           <p class="toast" id="au-msg" role="status"></p>
-          <button class="madd" type="button" id="au-undo" hidden>Remove Auto-plan's days</button>
       </details>
       <!-- PTO-272: one PTO Maxxer panel per year (p-sug<year>) is made here by the script -->
       <details class="panel" data-g="maxxer" id="p-legend" open>

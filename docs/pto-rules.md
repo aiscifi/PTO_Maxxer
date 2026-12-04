@@ -169,7 +169,7 @@ Reminder day outranked everything but the days used.
 
 | # | Rule |
 |---|---|
-| U1 | A run first removes every Auto-tagged day, then plans. It never moves or removes any other day. Undo ("Remove Auto-plan's days") removes every Auto-tagged day: the page is as it was before Auto-plan placed anything. |
+| U1 | A run first removes every Auto-tagged day, then plans. It never moves or removes any other day. Undo (Reset on the Auto-plan title line since v0.8.l, PTO-278; "Remove Auto-plan's days" before) removes every Auto-tagged day: the page is as it was before Auto-plan placed anything. |
 | U2 | **It builds on Maxxer Days, Hand days included** (M9): it may take the chevrons of every card that is not at rest, from where the card stands outward. A break built on an Event or Reminder day is preferred only between plans that are equal in everything above it in U8 (Lief, chat 48): a lone reminder day stays a single day when a holiday is the better buy. |
 | U3 | It does not use a card at rest, and it never places PTO on a day of a card at rest unless a chevron buys across it (D2, D5). |
 | U4 | A chevron it takes is a chevron day with the Auto tag, and belongs to the card on its side (D6). A long weekend that is no card's chevron is a pair of Hand days with the Auto tag, and so has a card. |

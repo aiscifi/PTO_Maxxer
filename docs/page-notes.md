@@ -531,3 +531,8 @@ the pills are in `details#oshift` (summary `.divlab`), which `renderSchedule` op
 other than Weekly. Auto-plan: no Strategy label; `.aun` is a row (label, field, placeholder "(Optional)"); `#au-go` alone in `.aurow`.
 `#sug-clr<year>` (`.sdef.swap.phr`) in each PTO Maxxer title: `unclick` on every non-past PTO day of the year, then `brkPrune`; armed
 by a first click, disarmed by a click elsewhere, Escape or 6 seconds; `renderSugs` disables it while the year holds no PTO.
+
+**v0.8.l (chat 61, PTO-278, PTO-275).** `#au-go` and `#au-undo` are gone. A strategy pill sets `S.auto.k` and calls `autoPlan`; `S.auto.k`
+starts `null`. `#au-reset` (`.sdef.phr` on the Auto-plan title line) calls `autoUndo`, which now sets no message and clears `S.auto.k`.
+`renderAuto` presses the pill and enables Reset only while `HOLD` holds an Auto-tagged day. `#sug-clr<year>` reads Reset. Tests: `T.auto`
+sets Days to Use and then clicks the pill; `T.undo` clicks `#au-reset`.
