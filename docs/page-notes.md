@@ -551,3 +551,6 @@ Accrued. `PIN_IN` holds only the `#mcg`/`#mcc` boxes.
 
 **v0.8.p (chat 62, PTO-284).** `#au-reset` is gone. A strategy pill with `aria-pressed="true"` calls `autoUndo()` on click; its title
 (`dataset.t` plus the action) is set in `renderAuto`. `T.undo` in `tools/tests/page-lib.js` clicks the picked pill.
+
+**v0.8.q (chat 62, PTO-285).** `ladderFor` side(): a rung buys one run; PTO-012's extension loop is gone. Engine case "Sun/Tue/Sat
+Christmas Eve" pins it; the Mon/Wed/Fri engine case and P10 carry the new results.

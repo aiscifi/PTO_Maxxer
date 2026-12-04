@@ -109,8 +109,8 @@ const CASES = {
       T.auto(k); inv(`Tuesday off, ${k} ${n}`); for (const b of T.stranded(lone)) F.push(`Tuesday off, ${k} ${n}: ${b}`); };
     tue("long", 15); for (const day of ["11/12/2027", "11/26/2027"]) { if (!AUTOCANDS.some(c => c.days.length === 1 && c.days[0] === d(day))) F.push(`Tuesday off: ${day} is not on offer by itself`); if (!autoTag(d(day))) F.push(`Tuesday off, Long weekends, 15 days: ${day} is not taken`); }
     tue("week", 15); eq("Tuesday off, Weeks, 15 days: the days off of each break", segments().map(x => x.b - x.a + 1).join(" "), "9 9 9 9 10");
-    tue("bal", 15); eq("Tuesday off, Balanced, 15 days: its weeks", segments().filter(x => x.p.length > 2).map(x => T.md(x.a).slice(0, 5) + "-" + T.md(x.b).slice(0, 5)).join(" "), "01/01-01/10 11/20-11/30");
-    tue("ext", 15); eq("Tuesday off, Extended, 15 days: three weeks, one week, two long weekends", segments().map(x => `${x.b - x.a + 1}/${x.p.length}`).sort().join(" "), "10/3 23/10 5/1 5/1");
+    tue("bal", 15); eq("Tuesday off, Balanced, 15 days: its weeks", segments().filter(x => x.p.length > 2).map(x => T.md(x.a).slice(0, 5) + "-" + T.md(x.b).slice(0, 5)).join(" "), "05/22-06/01 11/20-11/30");   // PTO-285 (chat 62): 01/01-01/10 before
+    tue("ext", 15); eq("Tuesday off, Extended, 15 days: three weeks, one week, a long weekend", segments().map(x => `${x.b - x.a + 1}/${x.p.length}`).sort().join(" "), "10/3 23/11 5/1");   // PTO-285 (chat 62): 10/3 23/10 5/1 5/1 before
     return F; },
   "N1 (M7) a chevron day clicked off": () => {
     T.reset(); T.pip(T.card(ny), "R", 1); eq("chevron, PTO", T.pto(), "01/04 01/05 01/06 01/07 01/08"); is("chevron", ny, TEN); inv("chevron");

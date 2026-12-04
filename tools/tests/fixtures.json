@@ -48,10 +48,14 @@
     { "name": "Wed/Sun 08/17 taken as PTO", "source": "engine", "off": ["Wed", "Sun"], "reminder": "08/17",
       "core": "08/15-08/18", "corePto": ["08/16", "08/17"], "left": ["08/11", "08/08", "08/04"], "right": ["08/22", "08/25", "08/29"],
       "rest": { "l": 0, "r": 0, "span": "08/15-08/18", "total": 4, "pto": 2 } },
-    { "name": "Mon/Wed/Fri New Year's (single workdays: later rungs buy two)", "source": "PTO-012, Lief, chat 23", "off": ["Sun", "Tue", "Thu", "Sat"], "holiday": "01/01",
-      "core": "12/31-01/03", "left": [], "right": ["01/05", "01/10", "01/14"],
+    { "name": "Mon/Wed/Fri New Year's (single workdays: each rung buys the next run only)", "source": "PTO-012, Lief, chat 23; PTO-285, Lief, chat 62", "off": ["Sun", "Tue", "Thu", "Sat"], "holiday": "01/01",
+      "core": "12/31-01/03", "left": [], "right": ["01/05", "01/07", "01/10"],
       "rest": { "l": 0, "r": 1, "span": "12/31-01/05", "total": 6, "pto": 1 },
-      "breaks": [{ "l": 0, "r": 2, "span": "12/31-01/10", "total": 11, "pto": 3 }, { "l": 0, "r": 3, "span": "12/31-01/14", "total": 15, "pto": 5 }] }
+      "breaks": [{ "l": 0, "r": 2, "span": "12/31-01/07", "total": 8, "pto": 2 }, { "l": 0, "r": 3, "span": "12/31-01/10", "total": 11, "pto": 3 }] },
+    { "name": "Sun/Tue/Sat Christmas Eve (a lone workday is a rung of its own)", "source": "PTO-285, Lief, chat 62", "off": ["Sun", "Tue", "Sat"], "holiday": "12/24",
+      "core": "12/24-12/26", "left": ["12/21", "12/18", "12/14"], "right": ["12/28", "01/02"],
+      "rest": { "l": 0, "r": 1, "span": "12/24-12/28", "total": 5, "pto": 1 },
+      "breaks": [{ "l": 2, "r": 0, "span": "12/18-12/26", "total": 9, "pto": 3 }, { "l": 3, "r": 0, "span": "12/14-12/26", "total": 13, "pto": 6 }] }
   ],
   "rules": [
     { "name": "Sat/Sun, all Federal holidays", "off": ["Sat", "Sun"], "groups": 11 },
