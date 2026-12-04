@@ -540,3 +540,8 @@ sets Days to Use and then clicks the pill; `T.undo` clicks `#au-reset`.
 **v0.8.m (chat 61, PTO-279).** Titles: `#h-auto` Auto Maxxer; `#h-sug<year>` Your Maxxer - <year>. `#au-msg` always holds three lines
 (`.auto .toast:empty` no longer hides it). `#sug-clr<year>` is a plain `.sdef`: arming sets its text to Confirm, disarming back to Reset;
 `.sdef[data-arm]` is the red.
+
+**v0.8.n (chat 62, PTO-280, PTO-281).** The `outputs` tab reads Save (`data-t` unchanged). `#p-inputs` is gone: `#accf` (`details.fold`,
+`.divlab` summary, the Other Shifts look; `details:not([open]) > .divlab` mutes either fold) sits in `#p-days` under `#meter` and
+`#pin-startn`, and holds `#pin-note` and `#pin-acc`. Its `toggle` sets `S.pin.mode` (open = accrued); `renderInputs` opens it for a plan kept
+Accrued. `PIN_IN` holds only the `#mcg`/`#mcc` boxes.
