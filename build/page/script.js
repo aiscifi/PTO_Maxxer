@@ -365,12 +365,12 @@ function renderMeter() {
 buildMeter();
 // PTO-272: a PTO Maxxer panel per year, after Auto-plan in the Basic tab; hidden while its year is off
 $("auto").after(...YEARS.map(y => { const d = document.createElement("details"); d.className = "panel"; d.dataset.g = "maxxer"; d.id = "p-sug" + y; d.open = true;
-  d.innerHTML = `<summary><h2 class="ph"><span class="pht"><span id="h-sug${y}">PTO Maxxer - ${y}</span></span><button type="button" class="sdef swap phr" id="sug-clr${y}" title="Reset: clear every ${y} PTO day placed in this plan"><span class="sw-a">Reset</span><span class="sw-b" aria-hidden="true">Confirm</span></button></h2></summary><div class="sugs" id="sugs${y}"></div>`; return d; }));
+  d.innerHTML = `<summary><h2 class="ph"><span class="pht"><span id="h-sug${y}">Your Maxxer - ${y}</span></span><button type="button" class="sdef phr" id="sug-clr${y}" title="Reset: clear every ${y} PTO day placed in this plan">Reset</button></h2></summary><div class="sugs" id="sugs${y}"></div>`; return d; }));
 // PTO-275 (Lief, chat 61): Clear in a year's title line clears every PTO day of that year as if clicked (K7 for one year): a confirm click
-const disarmSugClr = () => { for (const y of YEARS) { const c = $("sug-clr" + y); if (c.dataset.arm) { delete c.dataset.arm; c.removeAttribute("aria-label"); clearTimeout(c.t); } } };
+const disarmSugClr = () => { for (const y of YEARS) { const c = $("sug-clr" + y); if (c.dataset.arm) { delete c.dataset.arm; c.textContent = "Reset"; c.removeAttribute("aria-label"); clearTimeout(c.t); } } };
 for (const y of YEARS) $("sug-clr" + y).addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); const c = ev.currentTarget;
   if (c.dataset.arm) { [...PTO].filter(i => !isPast(i) && yearOf(i) === y).forEach(unclick); brkPrune(); selDay = null; curBreak = null; disarmSugClr(); ptoChanged(); }
-  else { disarmSugClr(); c.dataset.arm = 1; c.setAttribute("aria-label", `Confirm clearing all ${y} PTO`); c.t = setTimeout(disarmSugClr, 6000); } });
+  else { disarmSugClr(); c.dataset.arm = 1; c.textContent = "Confirm"; c.setAttribute("aria-label", `Confirm clearing all ${y} PTO`); c.t = setTimeout(disarmSugClr, 6000); } });
 document.addEventListener("click", () => disarmSugClr()); document.addEventListener("keydown", ev => { if (ev.key === "Escape") disarmSugClr(); });
 
 // ---------- PTO Inputs panel (PTO-095) ----------
@@ -1416,7 +1416,7 @@ const sugPast = G => Math.max(G.b ?? G.to, G.to) < TODAY_I;
 function renderSugs() {
   // PTO-272: each year's cards in its own panel, PTO Maxxer - <year>; the panel's title carries the year and its starting date
   const B = balance(), live = liveYears(), listed = {};
-  for (const y of YEARS) { $("sug-clr" + y).disabled = ![...PTO].some(i => !isPast(i) && yearOf(i) === y); $("sugs" + y).innerHTML = ""; $("p-sug" + y).hidden = !YF.sug.has(y) || !live.includes(y); $("h-sug" + y).textContent = `PTO Maxxer - ${y}${yearFrom(y)}`; }
+  for (const y of YEARS) { $("sug-clr" + y).disabled = ![...PTO].some(i => !isPast(i) && yearOf(i) === y); $("sugs" + y).innerHTML = ""; $("p-sug" + y).hidden = !YF.sug.has(y) || !live.includes(y); $("h-sug" + y).textContent = `Your Maxxer - ${y}${yearFrom(y)}`; }
   const none = y => `<p class="note">No bridges next to your holidays in ${y} at this setting.</p>`;
   if (!SUGS.length) { for (const y of YEARS) $("sugs" + y).innerHTML = none(y); return; }
   let band = null, bandOf = null, lastY = null; const segs = segments();

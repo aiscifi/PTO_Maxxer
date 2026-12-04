@@ -202,9 +202,8 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .divlab::before, .divlab::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
 .divlab:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
 .oshift .spills { margin-top: 8px; }
-.sdef.swap { display: inline-grid; } .sdef.swap > span { grid-area: 1 / 1; text-align: center; }
-.sdef.swap .sw-b, .sdef.swap[data-arm] .sw-a { visibility: hidden; } .sdef.swap[data-arm] .sw-b { visibility: visible; }
-.sdef.swap[data-arm], .sdef.swap[data-arm]:hover { background: var(--warn); border-color: var(--warn); color: var(--surface); }
+.sdef[data-arm], .sdef[data-arm]:hover {   /* PTO-279: Your Maxxer's Reset is sized as the other Resets; armed, it reads Confirm */
+  background: var(--warn); border-color: var(--warn); color: var(--surface); }
 .sdef:disabled { opacity: .45; cursor: default; } .sdef:disabled:hover { border-color: var(--line); color: var(--muted); }
 .swapwk { border: 1px solid var(--ink); background: var(--surface); color: var(--ink); border-radius: 4px; width: 28px; height: 24px; padding: 0; font-size: 15px; line-height: 1; cursor: pointer; }
 .swapwk:hover { background: var(--bg); }
@@ -696,7 +695,7 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .auto .au4 { grid-auto-flow: row; grid-template-columns: 1fr 1.45fr .8fr 1fr; }
 .aun { display: flex; align-items: center; gap: 10px; margin-top: 10px; } .aun .pin-h { margin: 0; white-space: nowrap; } .aun input { flex: 1 1 0; min-width: 0; padding: 6px 9px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); font-size: 13px; }
 .aurow .btn { flex: 1 1 0; }
-.auto .toast:empty { display: none; } .auto .madd { display: block; } .auto .madd[hidden] { display: none; }
+.auto .madd { display: block; } .auto .madd[hidden] { display: none; }
 .tag.auto { border-color: currentColor; font-size: 10px; padding: 0 6px; } .tag.auto:empty { display: none; }
 .sugc .tag.auto { margin-top: 2px; } .brk .tag.auto { flex: none; color: var(--streak); }
 .sugc .pnote2 { font-size: 11px; color: var(--muted); } .sugc .pnote2:empty { display: none; } .sug.on .sugc .pnote2 { color: var(--pto-ink); }
@@ -749,6 +748,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .btn.swap .sw-b, .btn.swap[data-arm] .sw-a { visibility: hidden; } .btn.swap[data-arm] .sw-b { visibility: visible; }
 .btn.swap[data-arm] { background: var(--warn); border-color: var(--warn); color: var(--surface); }
 .toast { font-size: 12px; color: var(--streak); min-height: 1.2em; margin-top: 4px; }
+#au-msg { line-height: 1.35; min-height: calc(3 * 1.35em); }   /* PTO-279: room held for the run's result at its longest (three lines), so the panel does not grow when it shows */
 /* PTO-137, PTO-138: the request window. Both texts side by side, each in the data font; Copy and Print at the foot. */
 .win { width: min(920px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 0; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--ink); box-shadow: 0 12px 40px rgba(0, 0, 0, .35); }
 .win::backdrop { background: rgba(0, 0, 0, .45); }
@@ -983,7 +983,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
       </details>
 
       <details class="panel auto" data-g="maxxer" id="auto" open>
-        <summary><h2 class="ph"><span class="pht"><span id="h-auto">Auto-plan</span></span><button type="button" class="sdef phr" id="au-reset" title="Remove the days Auto-plan placed">Reset</button></h2></summary>
+        <summary><h2 class="ph"><span class="pht"><span id="h-auto">Auto Maxxer</span></span><button type="button" class="sdef phr" id="au-reset" title="Remove the days Auto-plan placed">Reset</button></h2></summary>
           <div class="ypills au4" id="au-strat" role="group" aria-label="Strategy"></div>
           <label class="aun"><span class="pin-h">Days to Use/Year</span><input id="au-n" type="text" inputmode="numeric" autocomplete="off" placeholder="(Optional)" aria-label="PTO days for Auto-plan to use in each year; empty uses all that are left"></label>
           <p class="toast" id="au-msg" role="status"></p>

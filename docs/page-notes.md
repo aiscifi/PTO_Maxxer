@@ -536,3 +536,7 @@ by a first click, disarmed by a click elsewhere, Escape or 6 seconds; `renderSug
 starts `null`. `#au-reset` (`.sdef.phr` on the Auto-plan title line) calls `autoUndo`, which now sets no message and clears `S.auto.k`.
 `renderAuto` presses the pill and enables Reset only while `HOLD` holds an Auto-tagged day. `#sug-clr<year>` reads Reset. Tests: `T.auto`
 sets Days to Use and then clicks the pill; `T.undo` clicks `#au-reset`.
+
+**v0.8.m (chat 61, PTO-279).** Titles: `#h-auto` Auto Maxxer; `#h-sug<year>` Your Maxxer - <year>. `#au-msg` always holds three lines
+(`.auto .toast:empty` no longer hides it). `#sug-clr<year>` is a plain `.sdef`: arming sets its text to Confirm, disarming back to Reset;
+`.sdef[data-arm]` is the red.
