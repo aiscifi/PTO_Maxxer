@@ -133,6 +133,7 @@ PTO-290	UX	0.8		Done	backlog	Basic tab: Employer Holidays moved from Advanced (y
 PTO-291	UX	0.8		Done	backlog	Basic tab: one PTO Maxxer panel (Auto Maxxer and each year's Maxxer as folds, Days to Use sliders, one Reset); Calendar Legend to Events; Employer Holidays Reset and labels				
 PTO-292	UX	0.8		Done	backlog	Days to Use sliders: ticks by the days, more room above and between, centered note, year click sets 0, All click sets All				
 PTO-293	UX	0.8		Done	backlog	Employer Holidays: the state's own days listed under the state; an Add pill beside the field adds them, then reads Clear (removes them, clears the field, focus back in it)				
+PTO-294	UX	0.8		Done	backlog	Employer Holidays: rows read box, date (Jan 1), name; the state field loses its remove mark; the state's list in the same order, its dates under the field's first letter				
 PTO-023	UX	0.9		Open	backlog	Full accessibility review	High	Medium	UX5	WCAG 2.1 AA pass over the whole page.
 PTO-025	Release	0.9		Open	backlog	Privacy policy + contact and other footer sections	High (for public release)	Low-Med	R13	All at the bottom of the page.
 PTO-052	Release	0.9		Open	backlog	Rename the tool to ptomaxxer or ptomaxxing (TBD on domain availability)	Medium	Low	NEW4	Added by Lief, chat 6.
