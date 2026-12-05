@@ -110,7 +110,7 @@ const S = {
   // PTO-020, PTO-132: where the plan starts. d is null (New Year: the whole first year) or a date as yyyy-mm-dd; bal is the balance on that date, null while not entered.
   start: { d: null, bal: null, per: null },   // per: the days still to come in the start period, null while not entered
   // PTO-021, PTO-022: how Auto-plan chooses. k is the strategy (bal, long, week, ext); n is the PTO days to use in each year, null for all that are left.
-  auto: { k: null, n: null },   // PTO-278: no strategy until a pill is clicked
+  auto: { k: null, n: Object.fromEntries(YEARS.map(y => [y, null])) },   // PTO-278: no strategy until a pill is clicked
 };
 const PTO = new Set(), OPEN = new Set();
 // PTO-195, the Maxxer Day model (docs/pto-rules.md, section 2). HOLD: PTO day -> { k, id, a }.
@@ -369,6 +369,7 @@ $("auto").after(...YEARS.map(y => { const d = document.createElement("details");
 // PTO-275 (Lief, chat 61): Clear in a year's title line clears every PTO day of that year as if clicked (K7 for one year): a confirm click
 const disarmSugClr = () => { for (const y of YEARS) { const c = $("sug-clr" + y); if (c.dataset.arm) { delete c.dataset.arm; c.textContent = "Reset"; c.removeAttribute("aria-label"); clearTimeout(c.t); } } };
 for (const y of YEARS) $("sug-clr" + y).addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); const c = ev.currentTarget;
+  if (!c.dataset.arm && ![...PTO].some(i => !isPast(i) && yearOf(i) === y)) { disarmSugClr(); return; }   // PTO-290: drawn as the other Resets, never faded; with nothing to clear it does nothing
   if (c.dataset.arm) { [...PTO].filter(i => !isPast(i) && yearOf(i) === y).forEach(unclick); brkPrune(); selDay = null; curBreak = null; disarmSugClr(); ptoChanged(); }
   else { disarmSugClr(); c.dataset.arm = 1; c.textContent = "Confirm"; c.setAttribute("aria-label", `Confirm clearing all ${y} PTO`); c.t = setTimeout(disarmSugClr, 6000); } });
 document.addEventListener("click", () => disarmSugClr()); document.addEventListener("keydown", ev => { if (ev.key === "Escape") disarmSugClr(); });
@@ -626,6 +627,7 @@ function renderMand() {
   if (mandFocus) { mandFocus = false; el.lastChild?.querySelector(".mdate")?.focus(); }
 }
 let schedSig = "week";
+const LOPEN = new Set();   // PTO-290: the Employer Holidays year folds open
 function renderSchedule() {
   renderMand();
   const now = weekPar(TODAY_I), rot = S.rot, two = !!S.week2 || !!rot;
@@ -655,8 +657,11 @@ function renderSchedule() {
   $("sp-week").setAttribute("aria-pressed", !two); $("sp-980").setAttribute("aria-pressed", two && !rot);
   for (const k in ROT) $("sp-" + k).setAttribute("aria-pressed", !!rot && rot.k === k);
   $("swapwk").style.visibility = two && !rot ? "" : "hidden"; $("swapwk").inert = !two || !!rot;
-  const lg = $("legal"); lg.innerHTML = ""; let lastY = null;
-  const head = y => { if (y !== lastY) { const t = document.createElement("h4"); t.className = "lyear"; t.textContent = `${y} Calendar${yearFrom(y)}`; lg.appendChild(t); lastY = y; } };
+  const lg = $("legal"); lg.innerHTML = ""; let lastY = null, cur = null;
+  // PTO-290 (Lief, chat 63): each year's list is a fold, as Other Shifts, closed until opened; it stays as left across redraws
+  const head = y => { if (y !== lastY) { const f = document.createElement("details"), s = document.createElement("summary"), t = document.createElement("span");
+    f.className = "fold lfold"; f.open = LOPEN.has(y); s.className = "divlab"; s.title = `Click to show or hide the ${y} holidays`; t.textContent = `${y} Calendar${yearFrom(y)}`;
+    s.append(t); f.append(s); f.addEventListener("toggle", () => { if (f.open) LOPEN.add(y); else LOPEN.delete(y); }); lg.appendChild(f); cur = f; lastY = y; } };
   // PTO-190 (Lief, chat 40): an event made Official is listed here with the holidays, in date order. Unticking it steps it down
   // to On Planner with no PTO (On Calendar where a list has no On Planner), as unticking a holiday does, and the row goes.
   // PTO-185: the chosen state's days off are listed with them, unticked until taken; a tick makes that day a day off (STD).
@@ -666,7 +671,7 @@ function renderSchedule() {
   const putOff = o => { head(o.y); const l = document.createElement("label"), gone = ST !== null && o.i < ST; l.className = "offev" + (gone ? " before" : "");
     l.innerHTML = `<input type="checkbox" id="bk-e${o.e.id}-${o.i}"${o.on ? " checked" : ""}${gone ? " disabled" : ""}><span>${esc(o.n)}</span><span class="d">${noYear(o.i)}</span>`;
     l.querySelector("input").addEventListener("change", () => { if (!o.on) { cycDrop(o.e); STD.set(o.i, o.e.id); } else if (STD.get(o.i) === o.e.id) { cycDrop(o.e); STD.delete(o.i); } else setEv(o.e, NO_MAJOR.has(topOf(o.e.home)) ? T_ON : T_MAJOR); treeDone(); });
-    lg.appendChild(l); };
+    cur.appendChild(l); };
   for (const h of BANK) {
     const y = yearOf(BANK_BY_ID[h.of].i); if (!YEARS.includes(y)) continue;   // lead-out holidays stay on, unlisted
     if (!YF.legal.has(y)) continue;   // PTO-106: only the years picked on the pills are listed; the rest stay as set
@@ -676,7 +681,7 @@ function renderSchedule() {
     const gone = ST !== null && h.i < ST; if (gone) l.className = "before";   // PTO-020: listed, greyed and not for changing before the starting date
     l.innerHTML = `<input type="checkbox" id="bk-${h.id}" ${S.bank[h.id] ? "checked" : ""}${gone ? " disabled" : ""}><span>${esc(bankLabel(h))}</span><span class="d">${noYear(h.i)}${yearOf(h.i) !== y ? ", " + yearOf(h.i) : ""}</span>`;
     l.querySelector("input").addEventListener("change", ev => { S.bank[h.id] = INBANK[h.id] = ev.target.checked; cycDrop(null); if (ev.target.checked) { US_HID.delete(h.id); US_CAL.delete(h.id); } prune(); syncPkg(); baseChanged(); renderTree(); });
-    lg.appendChild(l);
+    cur.appendChild(l);
   }
   while (offs.length) putOff(offs.shift());
   drawPkg(); syncPkg();
@@ -1401,7 +1406,7 @@ const sugPast = G => Math.max(G.b ?? G.to, G.to) < TODAY_I;
 function renderSugs() {
   // PTO-272: each year's cards in its own panel, PTO Maxxer - <year>; the panel's title carries the year and its starting date
   const B = balance(), live = liveYears(), listed = {};
-  for (const y of YEARS) { $("sug-clr" + y).disabled = ![...PTO].some(i => !isPast(i) && yearOf(i) === y); $("sugs" + y).innerHTML = ""; $("p-sug" + y).hidden = !YF.sug.has(y) || !live.includes(y); $("h-sug" + y).textContent = `Your Maxxer - ${y}${yearFrom(y)}`; }
+  for (const y of YEARS) { $("sugs" + y).innerHTML = ""; $("p-sug" + y).hidden = !YF.sug.has(y) || !live.includes(y); $("h-sug" + y).textContent = `Your Maxxer - ${y}${yearFrom(y)}`; }
   const none = y => `<p class="note">No bridges next to your holidays in ${y} at this setting.</p>`;
   if (!SUGS.length) { for (const y of YEARS) $("sugs" + y).innerHTML = none(y); return; }
   let band = null, bandOf = null, lastY = null; const segs = segments();
@@ -1581,7 +1586,8 @@ function autoSolve(cands, budget, o) {
   return out;
 }
 // <<< AUTOPLAN
-const AUTO_K = [["bal", "Balanced", "About half your days in weeks, the rest in long weekends"], ["long", "Long weekends", ""], ["week", "Weeks", ""], ["ext", "Extended", ""]];
+const AUTO_K = [["bal", "Balanced", "About half your days in weeks, the rest in long weekends"], ["long", "Weekends", ""],   // PTO-290 (Lief, chat 63): the pill reads Weekends
+  ["week", "Weeks", ""], ["ext", "Extended", ""]];
 const autoBreak = days => days.some(autoTag);
 // U1: every Auto-tagged day goes: a long weekend, and a chevron Auto-plan took. What the user took stays.
 function autoDrop() { for (const i of [...HOLD.keys()]) if (autoTag(i)) unput(i); }
@@ -1626,7 +1632,7 @@ function autoPlan() {
   const was = { rows: holdRows() };
   autoDrop(); preBuild(); holdSync();
   const A = S.auto, M = META.auto, B = balance(), live = liveYears(), [wlo, whi] = M.bands.week, budget = {};
-  for (const y of YEARS) budget[y] = live.includes(y) && YF.sug.has(y) ? Math.max(0, Math.min(B[y].left, A.n ?? Infinity)) : 0;
+  for (const y of YEARS) budget[y] = live.includes(y) && YF.sug.has(y) ? Math.max(0, Math.min(B[y].left, A.n[y] ?? Infinity)) : 0;   // PTO-290: Days to Use is set for each year
   const segs = segments(), fixed = segs.filter(x => x.p.some(k => !isAnchor(k)));
   const cands = [], seen = new Set(), holRank = {}; M.hol.forEach((grp, r) => grp.forEach(id => { holRank[id] = M.hol.length - r; }));
   // One break on offer: the PTO days it adds, and the card whose step it is (none for a long weekend). Its first and last day
@@ -1707,19 +1713,27 @@ function autoPlan() {
   if (picks.length) CELLS.get(picks[0].days[0])?.scrollIntoView({ block: "center", behavior: "smooth" });
 }
 function buildAuto() {
-  const st = $("au-strat"), n = $("au-n");
+  const st = $("au-strat"), n = $("au-ns");
   for (const [k, label] of AUTO_K) { const b = document.createElement("button"); b.type = "button"; b.dataset.k = k; b.textContent = label;
     const M = META.auto, [lo, hi] = M.bands.week; b.title = k === "bal" ? "About half your days in weeks, the rest in long weekends" : k === "long" ? `Breaks made with ${M.longPto === 1 ? "one PTO day" : "one to " + M.longPto + " PTO days"}, at the holidays first`
       : k === "week" ? `Prefers breaks of ${lo} to ${hi} days off; days left over go to long weekends` : "Three-week breaks first, then two weeks, then one; days left over go to long weekends";
     b.dataset.t = b.title; b.addEventListener("click", ev => { const p = ev.currentTarget; p.blur();
       if (p.getAttribute("aria-pressed") === "true") { autoUndo(); return; }   // PTO-284 (Lief, chat 62): deselecting the picked pill is Reset
       S.auto.k = k; autoPlan(); scnKeep(); }); st.appendChild(b); }   // PTO-278 (Lief, chat 61): a pill runs Auto-plan
-  n.addEventListener("input", () => { const d = n.value.replace(/\D/g, "").slice(0, 3); n.value = d; S.auto.n = d === "" ? null : +d; scnKeep(); });
+  for (const y of YEARS) { const lab = document.createElement("label"), ri = document.createElement("input"), pl = document.createElement("span");
+    lab.id = "au-nl" + y; pl.className = "pl"; pl.textContent = String(y); ri.type = "text"; ri.className = "mdate"; ri.id = "au-n" + y; ri.maxLength = 3; ri.inputMode = "numeric";
+    ri.autocomplete = "off"; ri.placeholder = "All"; ri.title = `PTO days for Auto-plan to use in ${y}; empty uses all that are left`;
+    ri.addEventListener("input", () => { const d = ri.value.replace(/\D/g, "").slice(0, 3); ri.value = d; S.auto.n[y] = d === "" ? null : +d; scnKeep(); });
+    lab.append(pl, ri); n.appendChild(lab); }
+  $("adef").addEventListener("click", () => { for (const y of YEARS) S.auto.n[y] = null; autoUndo(); });   // PTO-290 (Lief, chat 63): the Your Schedule Reset's look
 }
+let aunSet = false;
 function renderAuto() {
   const has = [...HOLD.keys()].some(autoTag);   // PTO-278: a pill shows picked, and Reset is live, only while Auto-plan days are in the plan
   for (const b of $("au-strat").children) { const on = has && b.dataset.k === S.auto.k; b.setAttribute("aria-pressed", on); b.title = b.dataset.t + (on ? ". Click again to remove the days Auto-plan placed" : ". Click to plan"); }
-  const n = $("au-n"), v = S.auto.n === null ? "" : String(S.auto.n); if (n.value !== v) n.value = v;
+  const live = liveYears(), set = YEARS.some(y => S.auto.n[y] !== null);
+  for (const y of YEARS) { $("au-nl" + y).hidden = !live.includes(y) || !YF.sug.has(y); const n = $("au-n" + y), v = S.auto.n[y] === null ? "" : String(S.auto.n[y]); if (n.value !== v) n.value = v; }
+  if (set && !aunSet) $("aunf").open = true; aunSet = set;   // the fold opens when a figure arrives (a load); otherwise it stays as left
   $("au-msg").textContent = autoSay; autoSay = "";
 }
 
@@ -2241,7 +2255,7 @@ function snapshot() {
     pers: PERS.map(p => ({ id: p.id, m: p.m, d: p.d, name: p.name, named: !!p.named, mode: p.mode })),
     brk: [...BRKNAME].map(([k, r]) => [k, { name: r.name, days: (r.days || []).slice(), user: !!r.user, pers: !!r.pers }]),
     hold: holdRows(),   // PTO-195: each PTO day and its kind
-    auto: { k: S.auto.k, n: S.auto.n } };
+    auto: { k: S.auto.k, n: { ...S.auto.n } } };
 }
 // Draw a stored scenario, or the defaults when it holds nothing. Everything read from storage is
 // checked on the way in: a damaged entry costs that entry, never the page.
@@ -2299,7 +2313,8 @@ function applyScenario(d) {
       for (const e of arr(d.pick)) if (Array.isArray(e)) { const own = /^(?:p:\d+:|e:)(\d+)$/.exec(String(e[0]));
         for (const s of String(e[1]).split(",")) { const i = +s, h = HOLD.get(i); if (h && h.k === "h" && !(own && +own[1] === i)) HOLD.set(i, { k: "c", a: !!h.a }); } }
     } }
-  { const a = obj(d.auto); S.auto = { k: AUTO_K.some(x => x[0] === a.k) ? a.k : null, n: Number.isInteger(a.n) && a.n >= 0 && a.n <= 366 ? a.n : null }; }
+  { const a = obj(d.auto); const okN = v => Number.isInteger(v) && v >= 0 && v <= 366 ? v : null;   // PTO-290: one figure for each year; an older scenario's single figure goes to every year
+    S.auto = { k: AUTO_K.some(x => x[0] === a.k) ? a.k : null, n: Object.fromEntries(YEARS.map(y => [y, okN(Number.isInteger(a.n) ? a.n : obj(a.n)[y])])) }; }
   for (const r of arr(d.pers)) {
     if (!r || !persValid(mmdd(r.m, r.d)) || PERS.some(p => p.m === r.m && p.d === r.d)) continue;
     const p = { id: +r.id || ++persSeq, m: r.m, d: r.d, name: String(r.name || $("pers-form").dataset.default), named: !!r.named,

@@ -559,3 +559,9 @@ Christmas Eve" pins it; the Mon/Wed/Fri engine case and P10 carry the new result
 (border-box); `--lw` 384px; `LIM["--lw"]` min 378; `leftMin()` holds the centre at its min-width or a pip block, whichever is wider.
 Pips: `--w` 30px, 26px at max-width 900px, 22px at max-width 389px (all 14 cards fit, no overlap, 360 to 1400px). Engine test:
 four steps a side and 80 days are its bounds (three and 60 before).
+
+**v0.8.v (chat 63, PTO-290).** `#p-legal` is `data-g="maxxer"`, between `#p-sched` and `#auto`. `#legal` holds one `details.fold.lfold` a year
+(`.divlab` summary "<year> Calendar"), its rows inside; `LOPEN` keeps the open years across redraws. `#stfold` holds `.stsel`. Auto Maxxer:
+`#adef` (`.sdef` in `.sctl.phr`) empties `S.auto.n` and calls `autoUndo`; `#aunf` holds `#au-n<year>` (`.mdate`) in `#au-nl<year>`, shown as
+the PTO Days rate boxes. `S.auto.n` is `{year: n|null}`; a scenario's single figure loads to every year. `T.auto` fills every year's box.
+`#sug-clr<year>` is never disabled: with nothing to clear a click does nothing.
