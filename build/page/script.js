@@ -364,14 +364,17 @@ function renderMeter() {
 }
 buildMeter();
 // PTO-272: a PTO Maxxer panel per year, after Auto-plan in the Basic tab; hidden while its year is off
-$("auto").after(...YEARS.map(y => { const d = document.createElement("details"); d.className = "panel"; d.dataset.g = "maxxer"; d.id = "p-sug" + y; d.open = true;
-  d.innerHTML = `<summary><h2 class="ph"><span class="pht"><span id="h-sug${y}">Your Maxxer - ${y}</span></span><button type="button" class="sdef phr" id="sug-clr${y}" title="Reset: clear every ${y} PTO day placed in this plan">Reset</button></h2></summary><div class="sugs" id="sugs${y}"></div>`; return d; }));
-// PTO-275 (Lief, chat 61): Clear in a year's title line clears every PTO day of that year as if clicked (K7 for one year): a confirm click
-const disarmSugClr = () => { for (const y of YEARS) { const c = $("sug-clr" + y); if (c.dataset.arm) { delete c.dataset.arm; c.textContent = "Reset"; c.removeAttribute("aria-label"); clearTimeout(c.t); } } };
-for (const y of YEARS) $("sug-clr" + y).addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); const c = ev.currentTarget;
-  if (!c.dataset.arm && ![...PTO].some(i => !isPast(i) && yearOf(i) === y)) { disarmSugClr(); return; }   // PTO-290: drawn as the other Resets, never faded; with nothing to clear it does nothing
-  if (c.dataset.arm) { [...PTO].filter(i => !isPast(i) && yearOf(i) === y).forEach(unclick); brkPrune(); selDay = null; curBreak = null; disarmSugClr(); ptoChanged(); }
-  else { disarmSugClr(); c.dataset.arm = 1; c.textContent = "Confirm"; c.setAttribute("aria-label", `Confirm clearing all ${y} PTO`); c.t = setTimeout(disarmSugClr, 6000); } });
+$("p-max").append(...YEARS.map(y => { const d = document.createElement("details"); d.className = "fold sugfold"; d.id = "p-sug" + y; d.open = true;   // PTO-291: a fold of PTO Maxxer
+  d.innerHTML = `<summary class="divlab" title="Click to show or hide the ${y} Maxxer"><span id="h-sug${y}">${y} Maxxer</span></summary><div class="sugs" id="sugs${y}"></div>`; return d; }));
+// PTO-275, PTO-291 (Lief, chat 63): PTO Maxxer's Reset clears every PTO day of the years shown as if clicked (K7), removes what
+// Auto-plan placed and sets Days to Use back to All; a confirm click (PTO-279). With nothing to clear or set back it does nothing.
+const disarmSugClr = () => { const c = $("adef"); if (c.dataset.arm) { delete c.dataset.arm; c.textContent = "Reset"; c.removeAttribute("aria-label"); clearTimeout(c.t); } };
+$("adef").addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); const c = ev.currentTarget, live = liveYears();
+  const mine = () => [...PTO].filter(i => !isPast(i) && live.includes(yearOf(i)) && YF.sug.has(yearOf(i)));
+  if (!c.dataset.arm && !mine().length && !HOLD.size && YEARS.every(y => S.auto.n[y] === null)) { disarmSugClr(); return; }
+  if (c.dataset.arm) { for (const y of YEARS) S.auto.n[y] = null; autoDrop(); AUTOUNDO = null; S.auto.k = null; autoSay = "";
+    mine().forEach(unclick); brkPrune(); selDay = null; curBreak = null; disarmSugClr(); ptoChanged(); scnKeep(); }
+  else { c.dataset.arm = 1; c.textContent = "Confirm"; c.setAttribute("aria-label", "Confirm resetting PTO Maxxer"); c.t = setTimeout(disarmSugClr, 6000); } });
 document.addEventListener("click", () => disarmSugClr()); document.addEventListener("keydown", ev => { if (ev.key === "Escape") disarmSugClr(); });
 
 // ---------- PTO Days boxes and the Accruals fold (PTO-095; the PTO Inputs panel until PTO-281) ----------
@@ -516,6 +519,9 @@ function buildPkg() {
   si.addEventListener("change", () => { const f = stFind(si.value); if (f) stSet(f.code); si.value = S.st ? ST_BY[S.st].name : ""; });
   si.addEventListener("keydown", ev => { if (ev.key === "Enter") si.blur(); });
   $("usst-x").addEventListener("click", () => { si.value = ""; stSet(""); si.focus(); });
+  // PTO-291 (Lief, chat 63): Employer Holidays Reset, the Your Schedule Reset's look: Federal, no state, every row as Federal has it
+  $("hdef").addEventListener("click", () => { si.value = ""; STD.clear(); STPREV = null; S.st = ""; Object.assign(S.bank, PKG0()); Object.assign(INBANK, S.bank);
+    cycDrop(null); US_HID.clear(); US_CAL.clear(); offBuild(); prune(); renderSchedule(); baseChanged(); renderTree(); });
   S.st = ""; Object.assign(S.bank, pkgMap(PKGS[0])); Object.assign(INBANK, S.bank);   // Federal is the default schedule; no state
 }
 // PTO-012: Your Schedule. Weekly shows one row. 9/80 shows two: the top row is always the week
@@ -660,7 +666,7 @@ function renderSchedule() {
   const lg = $("legal"); lg.innerHTML = ""; let lastY = null, cur = null;
   // PTO-290 (Lief, chat 63): each year's list is a fold, as Other Shifts, closed until opened; it stays as left across redraws
   const head = y => { if (y !== lastY) { const f = document.createElement("details"), s = document.createElement("summary"), t = document.createElement("span");
-    f.className = "fold lfold"; f.open = LOPEN.has(y); s.className = "divlab"; s.title = `Click to show or hide the ${y} holidays`; t.textContent = `${y} Calendar${yearFrom(y)}`;
+    f.className = "fold lfold"; f.open = LOPEN.has(y); s.className = "divlab"; s.title = `Click to show or hide the ${y} holidays`; t.textContent = `${y} Holidays${yearFrom(y)}`;   // PTO-291 (Lief, chat 63)
     s.append(t); f.append(s); f.addEventListener("toggle", () => { if (f.open) LOPEN.add(y); else LOPEN.delete(y); }); lg.appendChild(f); cur = f; lastY = y; } };
   // PTO-190 (Lief, chat 40): an event made Official is listed here with the holidays, in date order. Unticking it steps it down
   // to On Planner with no PTO (On Calendar where a list has no On Planner), as unticking a holiday does, and the row goes.
@@ -1406,7 +1412,7 @@ const sugPast = G => Math.max(G.b ?? G.to, G.to) < TODAY_I;
 function renderSugs() {
   // PTO-272: each year's cards in its own panel, PTO Maxxer - <year>; the panel's title carries the year and its starting date
   const B = balance(), live = liveYears(), listed = {};
-  for (const y of YEARS) { $("sugs" + y).innerHTML = ""; $("p-sug" + y).hidden = !YF.sug.has(y) || !live.includes(y); $("h-sug" + y).textContent = `Your Maxxer - ${y}${yearFrom(y)}`; }
+  for (const y of YEARS) { $("sugs" + y).innerHTML = ""; $("p-sug" + y).hidden = !YF.sug.has(y) || !live.includes(y); $("h-sug" + y).textContent = `${y} Maxxer${yearFrom(y)}`; }
   const none = y => `<p class="note">No bridges next to your holidays in ${y} at this setting.</p>`;
   if (!SUGS.length) { for (const y of YEARS) $("sugs" + y).innerHTML = none(y); return; }
   let band = null, bandOf = null, lastY = null; const segs = segments();
@@ -1720,20 +1726,24 @@ function buildAuto() {
     b.dataset.t = b.title; b.addEventListener("click", ev => { const p = ev.currentTarget; p.blur();
       if (p.getAttribute("aria-pressed") === "true") { autoUndo(); return; }   // PTO-284 (Lief, chat 62): deselecting the picked pill is Reset
       S.auto.k = k; autoPlan(); scnKeep(); }); st.appendChild(b); }   // PTO-278 (Lief, chat 61): a pill runs Auto-plan
-  for (const y of YEARS) { const lab = document.createElement("label"), ri = document.createElement("input"), pl = document.createElement("span");
-    lab.id = "au-nl" + y; pl.className = "pl"; pl.textContent = String(y); ri.type = "text"; ri.className = "mdate"; ri.id = "au-n" + y; ri.maxLength = 3; ri.inputMode = "numeric";
-    ri.autocomplete = "off"; ri.placeholder = "All"; ri.title = `PTO days for Auto-plan to use in ${y}; empty uses all that are left`;
-    ri.addEventListener("input", () => { const d = ri.value.replace(/\D/g, "").slice(0, 3); ri.value = d; S.auto.n[y] = d === "" ? null : +d; scnKeep(); });
-    lab.append(pl, ri); n.appendChild(lab); }
-  $("adef").addEventListener("click", () => { for (const y of YEARS) S.auto.n[y] = null; autoUndo(); });   // PTO-290 (Lief, chat 63): the Your Schedule Reset's look
+  // PTO-291 (Lief, chat 63): a slider a year from 0 to All (every day Auto-plan could use that year), whole days, one length whatever the count
+  for (const y of YEARS) { const lab = document.createElement("label"), ri = document.createElement("input"), pl = document.createElement("span"), out = document.createElement("output");
+    lab.id = "au-nl" + y; pl.textContent = String(y); ri.type = "range"; ri.id = "au-n" + y; ri.min = 0; ri.step = 1; out.id = "au-no" + y;
+    ri.setAttribute("aria-label", `PTO days for Auto-plan to use in ${y}`);
+    ri.addEventListener("input", () => { const v = +ri.value, mx = +ri.max; S.auto.n[y] = v >= mx ? null : v; aunShow(y); scnKeep(); });
+    lab.append(pl, ri, out); n.appendChild(lab); }
+  const note = document.createElement("span"); note.className = "prt"; note.textContent = "Days to use"; n.appendChild(note);
 }
-let aunSet = false;
+// All, for the slider: the days left in the year with Auto-plan's own days given back, as Auto-plan counts them when it runs
+const aunMax = y => Math.max(0, Math.floor(balance()[y].left + [...HOLD.keys()].filter(i => autoTag(i) && yearOf(i) === y).length + 1e-9));
+function aunShow(y) { const ri = $("au-n" + y), v = S.auto.n[y]; $("au-no" + y).textContent = v === null ? "All" : String(v);
+  ri.title = v === null ? `All the days left in ${y}` : `${v} of ${ri.max} days in ${y}`; ri.setAttribute("aria-valuetext", v === null ? "All" : `${v} days`); }
 function renderAuto() {
   const has = [...HOLD.keys()].some(autoTag);   // PTO-278: a pill shows picked, and Reset is live, only while Auto-plan days are in the plan
   for (const b of $("au-strat").children) { const on = has && b.dataset.k === S.auto.k; b.setAttribute("aria-pressed", on); b.title = b.dataset.t + (on ? ". Click again to remove the days Auto-plan placed" : ". Click to plan"); }
-  const live = liveYears(), set = YEARS.some(y => S.auto.n[y] !== null);
-  for (const y of YEARS) { $("au-nl" + y).hidden = !live.includes(y) || !YF.sug.has(y); const n = $("au-n" + y), v = S.auto.n[y] === null ? "" : String(S.auto.n[y]); if (n.value !== v) n.value = v; }
-  if (set && !aunSet) $("aunf").open = true; aunSet = set;   // the fold opens when a figure arrives (a load); otherwise it stays as left
+  const live = liveYears();
+  for (const y of YEARS) { const on = live.includes(y) && YF.sug.has(y); $("au-nl" + y).hidden = !on; if (!on) continue;
+    const ri = $("au-n" + y), mx = aunMax(y); ri.max = mx; ri.disabled = mx === 0; ri.value = S.auto.n[y] === null ? mx : Math.min(S.auto.n[y], mx); aunShow(y); }
   $("au-msg").textContent = autoSay; autoSay = "";
 }
 
