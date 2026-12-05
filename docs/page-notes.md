@@ -574,3 +574,6 @@ last. `#hdef` puts Employer Holidays to Federal with no state. `T.auto` sets eac
 
 **v0.8.x (chat 63, PTO-292).** Each Days to Use row is `div.aunr#au-nl<year>`: `.auny` (click: 0), `.aunt` (the range over `.aunk#au-nk<year>`,
 ticks redrawn by `aunTicks` when the max changes), `output#au-no<year>` (click: All). The range is styled (`appearance: none`).
+
+**v0.8.y (chat 63, PTO-293).** `#usst-add` (Add / Clear), `#stlist` drawn by `drawStList` from `drawPkg`. `SADD`: the state's days are
+added (Add, the state's segment, or a plan read with them ticked); the year lists show the state's unticked days only while it is set.
