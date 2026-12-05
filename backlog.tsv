@@ -9,7 +9,6 @@ PTO-236	UX	0.8		Open	backlog	Selection amber and the entry border are one color:
 PTO-237	UX	0.8		Open	backlog	Auto-plan's result line names its scope (the days Auto-plan placed, not the plan)				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N10; judgment
 PTO-238	UX	0.8		Open	backlog	Capitalization and empty-state wording pass: one case for titles, tabs and pills				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N11; mechanical
 PTO-255	Planner	0.8		Open	backlog	An On Planner event on a workday in one year and a day off in the other: Christmas Eve and New Year's Eve read On Planner with no PTO day (page test N6)				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-06. Lief, chat 56: both toggle with the Employer Holidays items
-PTO-256	UX	0.8		Open	backlog	The lead-in day's name in a card title (New Year's Eve 2027 Break)				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-07
 PTO-261	UX	0.8		Open	backlog	Event origin on the page: the originator, year and link of origin.tsv shown for an event; with the attribution list (PTO-156)				Lief, chat 56: write it now. The display row PTO-122 named in chat 55; the license column is still held
 PTO-269	UX	0.8		Open	backlog	Evaluate how best to show a day's events when a day is clicked, with no right pane and no tab switch				Lief, chat 58
 PTO-023	UX	0.9		Open	backlog	Full accessibility review	High	Medium	UX5	WCAG 2.1 AA pass over the whole page.
@@ -266,6 +265,7 @@ PTO-234	UX	0.8		Done	closed	Text entries: two heights and one radius in place of
 PTO-235	UX	0.8		Done	closed	PTO Maxxer: the Auto-plan heading in the weight of the year headings				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N8; mechanical
 PTO-245	Planner	0.8		Done	closed	PDF fallback: wrap request lines that run past the page edge				Chat 56 code review (docs/reviews/code-review.md); likely, jsPDF not loaded in the review
 PTO-249	UX	0.8		Done	closed	Events lists: date column width follows the years shown; search says when more than 60 match; a state schedule equal to Federal is not offered as its own				Chat 56 code review (docs/reviews/code-review.md)
+PTO-256	UX	0.8		Done	closed	The lead-in day's name in a card title (New Year's Eve 2027 Break)				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-07
 PTO-264	Calendar	0.8		Done	closed	Merge two duplicate pairs: Day of the Programmer and Programmers Day; the two Girls and Women in Sports Day entries, on the first Wednesday of February				Lief, chat 58
 PTO-265	UX	0.8		Done	closed	Days, Carryover, Selected and Remaining move from the header to the head of the PTO Maxxer tab, where its year pills are				Lief, chat 58
 PTO-266	UX	0.8		Done	closed	Header: a menu (hamburger) paired with the Dark Mode toggle, right justified; Plans (Schedules, Copy to, Reset) inside it; header about 25% smaller; title PTO Maxxer				Lief, chat 58

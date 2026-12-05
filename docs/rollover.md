@@ -48,7 +48,7 @@ Three faults stop a rollover as the repository stood on 11/30/2026. Fix them und
 
 | file in `build/source/` | what a rollover does | step |
 |---|---|---|
-| `settings.tsv` | `years`, `lead_in_date`, `lead_in_name`, `lead_out_days` | 1, 8 |
+| `settings.tsv` | `years`, `lead_in_date`, `lead_out_days` (`lead_in_name` carries no year since PTO-256) | 1, 8 |
 | `bank_holidays.tsv` | rows for the new year, a lead-out row, the dropped year's rows out | 2, 9 |
 | `cal_q1..4.tsv`, `cal_moves_<year>.tsv` | the list re-based to the new base year; the moves file renamed and re-based | 3, 7 |
 | `months_years.tsv` | Advent's dates for the new year | 4 |
@@ -57,7 +57,6 @@ Three faults stop a rollover as the repository stood on 11/30/2026. Fix them und
 | `state_days_added.tsv`, `state_closings.tsv` | the new year's date on each `on` row | 5 |
 | `world.json`, `regional.json`, `astro.json` | regenerated | 6 |
 | `curation.tsv` | dated rows of the dropped year out; dated rows and year-named events of the new year in | 9, 10 |
-| `icons.tsv` | the `exact` row that carries `lead_in_name` | 11 |
 | `sources.tsv` | the calendarr label names the base year | 11 |
 | `links.tsv` | a row per holiday id | 12 |
 | `events.tsv` | nothing by hand: the build rewrites it, and marks the events that left `live no` (146 in the dry run) | - |
@@ -132,7 +131,7 @@ Work in a scratch copy first. Build after each numbered group; the expected resu
    `cal_moves_<new base>.tsv`. A leap base year puts entries on Feb 29; each needs a row in the moves file or it has no
    date in a common year.
 8. `settings.tsv`: `years` loses the first year (`2028,2029`); `lead_in_date` is Dec 31 before the new base year
-   (`2027-12-31`); `lead_in_name` (`New Year's Eve 2027`).
+   (`2027-12-31`); `lead_in_name` stays `New Year's Eve` (no year since PTO-256).
 9. Remove the dropped year's rows: `bank_holidays.tsv` (keep a row dated Dec 31 of the dropped year that is the observed
    row of the new base year's New Year's Day, `ny28-o`), `sports.tsv`, `sky.tsv`, `months_years.tsv`; `mandated.tsv` rows
    that lie wholly in the dropped year (keep a break that runs into the new base year); the `date` and `undate` rows of
@@ -142,7 +141,7 @@ Work in a scratch copy first. Build after each numbered group; the expected resu
     tier and list rows of each event whose name carries a year or an edition (the new Super Bowl). Rows that name an event
     of the dropped year stay in the file; with the fix of "Before the first rollover" the build skips them (23 in the dry
     run). **Not run:** the new rows were not written in the dry run.
-11. `icons.tsv`: the `exact` row for the old `lead_in_name` takes the new name. `sources.tsv`: the calendarr label names
+11. `sources.tsv`: the calendarr label names
     the new base year.
 12. `links.tsv`: a row for every holiday id of both years and the lead-out row, copied from the bare-id rows.
     `template.html`: the calendarr links name the two page years.
@@ -166,8 +165,8 @@ Work in a scratch copy first. Build after each numbered group; the expected resu
     - The year pills, the header boxes, the PTO Inputs ledger and a reminder's Recurring pill name the new years.
     - Auto-plan places days in both years. A break clicked across the year end is one break, charged to each year.
     - A holiday of each year has its link in Day details.
-    - No text of the dropped year on screen but the lead-in day. Known: when Jan 1 of the base year is a Saturday the first
-      card is titled with `lead_in_name` ("New Year's + New Year's Eve 2027 Break").
+    - No text of the dropped year on screen but the lead-in day. When Jan 1 of the base year is a Saturday the first card
+      carries `lead_in_name`, with no year since PTO-256 ("New Year's + New Year's Eve Break").
     - Known: an event that is On Planner, on a day off in one year and a workday in the other, reads "On Planner" with no
       PTO day (Christmas Eve and New Year's Eve in 2028+2029). A rule for Lief, not a rollover fault.
     - Which events the last year has lost: every event with a date in the first year and none in the last
