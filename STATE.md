@@ -2,33 +2,34 @@
 
 State only: what is live, where the work stands, what waits on Lief, what is known to be missing. No rules (`CLAUDE.md`), no
 history (git, `decisions/`), no row statuses (`python3 tools/pto orient`). Brought level after every publish; `pto check` caps
-it at 60 lines. Last updated: 12/05/2026, chat 65 (v0.8.32).
+it at 60 lines. Last updated: 12/05/2026, chat 65 (v0.8.33).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.8.32**, version id `1796508599-fc31`. The next publish label is **v0.8.33**.
+- Live version: **v0.8.33**, version id `1796510434-ca91`. The next publish label is **v0.8.34**.
 - Every publish is in `publishes.tsv`. `v0.4.a` is the fallback page.
 
 ## Where the work stands
 
 1. PTO-221 (validated chat 65): a state's Employer Holidays schedule reads `build/source/state_closings.tsv` (incorp.com).
-2. PTO-122: the origin search is complete (chat 55): 1,173 searched, 783 with an originator, in `build/source/origin.tsv`
-   (not read by the build). The license column is held; the row is toward the end of 0.8 on his word.
+2. PTO-122 (0.9 since chat 65): origin search complete (chat 55), `build/source/origin.tsv`, not read by the build; license column held.
 3. PTO-218 (2.0) is the scheduled pull; a one-time task rechecks West Virginia on 12/06/2026.
 4. Chat 57 (v0.7.77): PTO-263 curation rows 1772 to 1796; Discovery Day is Yukon's alone (untag action, row 1771).
    PTO-241 (v0.7.78): past PTO days stay; the HR request lists today on; wholly past cards are not listed. No 0.7 row is open.
-5. `list_files` reports the page inside the artifact's 546-byte shell: its sha256 is not `publish-prep`'s; the size is 546 bytes more (again at v0.8.h to v0.8.32).
+5. `list_files` reports the page inside the artifact's 546-byte shell: its sha256 is not `publish-prep`'s; the size is 546 bytes more (again at v0.8.h to v0.8.33).
 6. Chats 60 to 62 (v0.8.e to v0.8.s): tabs Basic, Advanced, Events, Save; PTO-270, 272 to 275, 278 to 286 Done. PTO-287 (v0.8.s,
    validated chat 65): Valentine's Day Major, Election Day On Calendar. The sweep ran once by mistake: I7 chevron cases on 2-2-3, not traced.
 7. Chat 63 (v0.8.t to v0.8.30, validated chat 65): PTO-288, 289 (PTO Days: Reset, Accrual Mode, rate boxes); PTO-290 to 292 (Holidays in Basic; one PTO Maxxer panel; sliders); PTO-293, 294 (state's days under the state, Add / Clear; rows box, date, name); PTO-295 (PTO Maxxer tab, Advanced fold in Basic, Event configuration and Sources and Notes in the menu); PTO-296 (Plans and PTO Requests to the menu as Save and Export, no Save tab; both to be reviewed later); PTO-297 (tabs PTO Maxxer, Config, Events; Legend above Day details); PTO-298 (opens on PTO Maxxer). Tabs now PTO Maxxer, Config, Events; menu Save, Export, Event configuration, Sources and Notes.
-8. Chat 65 (v0.8.31, v0.8.32, awaiting his check): PTO-277, one stripe per connected run, flush with the cell's bottom edge, upswept ends.
+8. Chat 65 (v0.8.31 to v0.8.33, awaiting his check): PTO-277 (stripe flush, upswept ends); PTO-200 (Leif Erikson Day card, no PTO day,
+   rule D11); PTO-125 (year rule between Dec 2027 and Jan 2028); PTO-146 (date picker on the reminder date). PTO-144, 128, 014, 006, 188 abandoned;
+   PTO-156, 122 to 0.9; PTO-299 new at 0.9 (brief wizard or guided intro, beside PTO-056).
    PTO-271, 276, 152 rejected; PTO-211 not reproduced, closed. Every finished row is on the Closed tab (his word, chat 65).
 
 ## Waiting on Lief
 
-PTO-146: answered in chat 65 (a typeable field with a calendar button); build on his word. The sweep, on his word.
+The sweep, on his word.
 
 Build order, one publish each (he was shown it and closed without changing it):
 1. Done (v0.8.c, revised v0.8.d). PTO-204: year pills 2027, 2028 (toggle, one or both), 2029 inactive replace Full Year; 2027
@@ -56,5 +57,4 @@ PTO-188, 144 and 113 are largely met by PTO-265 to 267. PTO-234 kept his 42px fi
    the Events lists' look, the icons, the Advanced fold, the menu windows, accrual, the request texts or the layout.
 5. `docs/layout.md`, `public-release.md`, `build.md`, `data-tables.md`, `what-it-is.md` and `competitors.md` date from chat 13;
    correct one when it is next touched. `data-tables.md` lists neither the `auto_*` settings nor the `holiday` rows of `icons.tsv`.
-6. `#i-feather` is in the page and unused. A comment above `BANK_ICON` in `build/page/script.js` still says the map lives there.
-7. The two-icon cell on 10/11/2027 is cut at the edge, left on his word.
+6. `#i-feather` is unused; a stale comment above `BANK_ICON`. 7. The two-icon cell on 10/11/2027 is cut at the edge, left on his word.
