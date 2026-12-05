@@ -424,10 +424,9 @@ function renderInputs() {
   if (ys !== null) { const est = ["per", "bal"].filter(k => S.start[k] === null).map(k => k === "bal" ? "carryover" : "future PTO days");
     $("pin-startn").textContent = `From ${idxShow(ST)}: the PTO days still to come before ${ys} ends, and the balance you carry in.` + (est.length ? ` Estimated: ${est.join(" and ")}. Type your own.` : ""); }
   if ($("accf").open !== acc) $("accf").open = acc;   // a plan kept Accrued opens the fold
-  $("accf-t").textContent = acc ? "Accruals On" : "Accruals Off";   // PTO-282 (Lief, chat 62)
-  for (const y of YEARS) { $("mhc" + y).textContent = acc && ys === null ? "Balance" : "Carryover"; $("mhc" + y).dataset.s = acc && ys === null ? "Bal" : "Carry"; }
+  $("accf-t").textContent = acc ? "Accrual Mode On" : "Accrual Mode Off";   // PTO-282, PTO-288 (Lief, chat 63)
   for (const r of PIN_IN) {
-    const own = S.bal[r.y][r.k] !== null, p = YEARS[r.x - 1], what = r.k === "grant" ? "Days per year" : acc ? "Starting balance" : "Carryover";
+    const own = S.bal[r.y][r.k] !== null, p = YEARS[r.x - 1], what = r.k === "grant" ? "Days per year" : "Carryover";   // PTO-288: Carryover in both modes (Balance when accrued until v0.8.s)
     // PTO-132: a year before the start has no part; the start year's row holds the period's two figures
     const dead = ys !== null && r.y < ys; r.inp.disabled = dead;
     if (dead) { r.inp.value = ""; r.inp.title = `${r.y} is before your starting date`; r.inp.setAttribute("aria-label", r.inp.title); if (r.note) r.note.textContent = ""; continue; }
@@ -444,7 +443,7 @@ function renderInputs() {
     if (r.note) r.note.textContent = src;
   }
   for (const c of PAYCAD) $("pc-" + c).setAttribute("aria-pressed", S.pin.cad === c);
-  const fixed = S.pin.cad === "monthly" || S.pin.cad === "semi"; $("pin-out").hidden = !acc;   // the pay cycle sets these paydays, so the date is shown and not entered
+  const fixed = S.pin.cad === "monthly" || S.pin.cad === "semi";   // the pay cycle sets these paydays, so the date is shown and not entered
   const pi = $("pin-pay");
   pi.readOnly = fixed; pi.tabIndex = fixed ? -1 : 0;
   if (act !== pi || fixed) { pi.value = idxShow(fixed ? (payDays(planYear()).find(p => ST === null || p > ST) ?? payDays(planYear())[0]) : payAnchor()); pi.removeAttribute("aria-invalid");
@@ -454,7 +453,6 @@ function renderInputs() {
   for (const y of YEARS) { const ri = $("pin-rate" + y); $("pin-ratel" + y).hidden = !live.includes(y) || !YF.sug.has(y); if (act === ri) continue;
     ri.value = String(Math.round(rate(y) * 1000) / 1000); ri.removeAttribute("aria-invalid"); ri.setAttribute("aria-label", `Accrual rate for ${y}, days on each payday`);
     ri.title = `Days earned on each payday in ${y}, worked out from the days above. Type your own rate to set them.`; }
-  $("pin-out").textContent = live.filter(y => YF.sug.has(y)).map(y => `${y}: ${y === ys ? startPays() + " remaining" : payDays(y).length} paydays`).join(" \u00b7 ");
 }
 
 // ---------- schedule + bank holidays ----------
@@ -2466,6 +2464,10 @@ for (const k of ["teacher", "manu", "custom"]) $("mp-" + k).addEventListener("cl
 document.addEventListener("click", disarmMand);
 $("mand-add").addEventListener("click", () => { if (S.mand.list.length < 12) { S.mand.list.push({ name: "Break", a: "", b: "" }); S.mand.k ||= "custom"; mandFocus = true; schedChanged(); } });
 $("sdef").addEventListener("click", schedDefault);
+// PTO-288 (Lief, chat 63): PTO Days Reset, the Your Schedule Reset's look and behavior: Days and Carryover (and a starting date's two figures) back to
+// "not entered", Accrual Mode Off, the pay cycle and first payday as the page opens. The starting date itself is Calendar View's.
+$("pdef").addEventListener("click", () => { for (const y of YEARS) S.bal[y] = { grant: null, carry: null }; S.start.bal = null; S.start.per = null;
+  S.pin = { mode: "granted", cad: "semi", pay: null }; for (const e of [$("pin-pay"), ...YEARS.map(y => $("pin-rate" + y))]) e.removeAttribute("aria-invalid"); ptoChanged(); });
 $("swapwk").addEventListener("click", () => { if (S.week2) { [S.weekOff, S.week2] = [S.week2, S.weekOff]; schedChanged(); } });
 prune(); buildYear(); buildViewPills(); viewYears([YEAR]); buildPkg(); buildInputs(); buildAuto(); renderStart(); renderSchedule(); renderPersonal(); renderTree(); ptoChanged();
 scnInit();
