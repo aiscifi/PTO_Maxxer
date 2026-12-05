@@ -131,6 +131,7 @@ PTO-288	UX	0.8		Done	backlog	PTO Days: Reset on the title line; Accrual Mode Off
 PTO-289	UX	0.8		Done	backlog	PTO Days, Accrual Mode: no note; more room under the pay-cycle pills; 2027 Rate (2028 Rate) boxes under the First payday box; Days accrued per payday				
 PTO-290	UX	0.8		Done	backlog	Basic tab: Employer Holidays moved from Advanced (year lists and Your State as folds); Auto Maxxer: Weekends pill, Days to Use fold per year, Reset, bottom trimmed; Your Maxxer Reset drawn as the others				
 PTO-291	UX	0.8		Done	backlog	Basic tab: one PTO Maxxer panel (Auto Maxxer and each year's Maxxer as folds, Days to Use sliders, one Reset); Calendar Legend to Events; Employer Holidays Reset and labels				
+PTO-292	UX	0.8		Done	backlog	Days to Use sliders: ticks by the days, more room above and between, centered note, year click sets 0, All click sets All				
 PTO-023	UX	0.9		Open	backlog	Full accessibility review	High	Medium	UX5	WCAG 2.1 AA pass over the whole page.
 PTO-025	Release	0.9		Open	backlog	Privacy policy + contact and other footer sections	High (for public release)	Low-Med	R13	All at the bottom of the page.
 PTO-052	Release	0.9		Open	backlog	Rename the tool to ptomaxxer or ptomaxxing (TBD on domain availability)	Medium	Low	NEW4	Added by Lief, chat 6.

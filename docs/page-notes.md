@@ -571,3 +571,6 @@ the PTO Days rate boxes. `S.auto.n` is `{year: n|null}`; a scenario's single fig
 `S.auto.n`, drops Auto days, unclicks every non-past PTO day of the years shown. Days to Use: `#au-n<year>` is `input[type=range]`, max
 `aunMax(y)` (days left plus Auto's own), the right end is All (`null`); `#au-no<year>` shows the figure. `#p-legend` is `data-g="events"`,
 last. `#hdef` puts Employer Holidays to Federal with no state. `T.auto` sets each slider (empty = its max).
+
+**v0.8.x (chat 63, PTO-292).** Each Days to Use row is `div.aunr#au-nl<year>`: `.auny` (click: 0), `.aunt` (the range over `.aunk#au-nk<year>`,
+ticks redrawn by `aunTicks` when the max changes), `output#au-no<year>` (click: All). The range is styled (`appearance: none`).
