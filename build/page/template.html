@@ -885,8 +885,8 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
     <div class="brand"><h1 id="title">PTO Maxxer</h1><span class="ver" id="ver"></span></div>
     <div class="mnav" id="mnav"><button class="nbtn" id="menu-b" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="menu" title="Menu" aria-label="Menu"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button><button class="nbtn" id="theme" type="button"><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg></button>
       <div class="menu" id="menu" role="menu" aria-label="Menu" hidden>
-        <button type="button" role="menuitem" id="menu-save" aria-haspopup="dialog">Save</button>
-        <button type="button" role="menuitem" id="menu-exp" aria-haspopup="dialog">Export</button>
+        <button type="button" role="menuitem" id="menu-save" aria-haspopup="dialog">Save Settings</button>
+        <button type="button" role="menuitem" id="menu-exp" aria-haspopup="dialog">Print / Export</button>
         <button type="button" role="menuitem" id="menu-ev" aria-haspopup="dialog">Event configuration</button>
         <button type="button" role="menuitem" id="menu-notes" aria-haspopup="dialog">Sources and Notes</button>
         <button type="button" role="menuitem" aria-disabled="true" title="Save and restore all plans to a local drive. Coming in v0.9">Account<small>v0.9</small></button>
@@ -1057,15 +1057,17 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 </div>
 
 <div id="diag" hidden></div>
-<!-- PTO-296 (Lief, chat 63): Save (Plans until v0.8.28) and Export (PTO Requests until v0.8.28) are windows opened from the menu; no Save tab -->
+<!-- PTO-296 (Lief, chat 63): Save (Plans until v0.8.28) and Export (PTO Requests until v0.8.28) are windows opened from the menu; no Save tab.
+     PTO-113 (Lief, chat 65): titled Save Settings and Print / Export; Compare (greyed until 2.0) and Save to disk in Save Settings -->
 <dialog class="win wn" id="savewin" aria-labelledby="savewin-h">
-  <div class="win-h"><h2 id="savewin-h">Save</h2><button class="win-x" type="button" aria-label="Close">×</button></div>
+  <div class="win-h"><h2 id="savewin-h">Save Settings</h2><button class="win-x" type="button" aria-label="Close">×</button></div>
   <div class="win-b" id="p-plans">
-        <div class="plans"><div class="scn" id="scn" role="group" aria-label="Scenarios"></div><div class="actions"><button class="btn swap" id="scn-copy" type="button" title="Copy this scenario into another one"><span class="sw-a">Copy to…</span><span class="sw-b" aria-hidden="true">Cancel</span></button><button class="btn swap" id="scn-reset" type="button" title="Put this scenario back to the defaults"><span class="sw-a">Reset</span><span class="sw-b" aria-hidden="true">Confirm</span></button></div></div>
+        <div class="plans"><div class="scn" id="scn" role="group" aria-label="Scenarios"></div><div class="actions"><button class="btn swap" id="scn-copy" type="button" title="Copy this scenario into another one"><span class="sw-a">Copy to…</span><span class="sw-b" aria-hidden="true">Cancel</span></button><button class="btn" id="scn-cmp" type="button" disabled title="Compare plans side by side: coming in 2.0">Compare</button><button class="btn" id="scn-disk" type="button" title="Save your three plans and the theme to a file on this computer">Save to disk</button><button class="btn swap" id="scn-reset" type="button" title="Put this scenario back to the defaults"><span class="sw-a">Reset</span><span class="sw-b" aria-hidden="true">Confirm</span></button></div></div>
+        <div class="toast" id="scn-toast" role="status"></div>
   </div>
 </dialog>
 <dialog class="win wn" id="expwin" aria-labelledby="expwin-h">
-  <div class="win-h"><h2 id="expwin-h">Export</h2><button class="win-x" type="button" aria-label="Close">×</button></div>
+  <div class="win-h"><h2 id="expwin-h">Print / Export</h2><button class="win-x" type="button" aria-label="Close">×</button></div>
   <div class="win-b" id="p-req">
         <div class="actions">
           <button class="btn" id="view" type="button" title="See the request text: the HR request and your plan">View</button>

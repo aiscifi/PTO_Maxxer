@@ -2466,7 +2466,7 @@ function scnCopyTo(k) {
   scnKeep(); const A = SCN.list[SCN.cur], from = scnName(SCN.cur), data = A.data ? JSON.parse(JSON.stringify(A.data)) : null;
   scnArm(false); SCN.cur = k;   // PTO-240: plan k becomes the plan on screen before it is written, so the write keeps the copy
   try { applyScenario(data); } catch (e) { applyScenario(null); }
-  scnKeep(); toast(`Copied ${from} into ${scnName(k)}.`);
+  scnKeep(); scnToast(`Copied ${from} into ${scnName(k)}.`);
 }
 // Renaming is the break card's affordance (PTO-004 decision 4): click the name, type, Enter or
 // click away to keep, Escape to cancel, clear it to get the default name back.
@@ -2495,11 +2495,23 @@ $("scn-copy").addEventListener("click", ev => { ev.stopPropagation(); disarmRese
 $("scn-reset").addEventListener("click", ev => {
   ev.stopPropagation(); scnArm(false); disarmClear();
   const r = $("scn-reset");
-  if (r.dataset.arm) { disarmReset(); SCN.list[SCN.cur].data = null; applyScenario(null); scnKeep(); toast(`${scnName(SCN.cur)} is back to the defaults.`); }
+  if (r.dataset.arm) { disarmReset(); SCN.list[SCN.cur].data = null; SCN.list[SCN.cur].name = null; applyScenario(null);   // PTO-113 (Lief, chat 65): Reset gives the plan its default name back
+    scnKeep(); scnToast(`${scnName(SCN.cur)} is back to the defaults.`); }
   else { r.dataset.arm = 1; r.setAttribute("aria-label", `Confirm resetting ${scnName(SCN.cur)} to the defaults`); clearTimeout(r.t); r.t = setTimeout(disarmReset, 6000); }
 });
 document.addEventListener("click", ev => { disarmReset(); if (SCN.arm && !ev.target.closest("#scn")) scnArm(false); });
 document.addEventListener("keydown", ev => { if (ev.key === "Escape") { disarmReset(); if (SCN.arm) scnArm(false); } });
+// PTO-113: Save Settings says what its buttons did in its own status line (they wrote to the Export window's until v0.8.36)
+const scnToast = m => { const e = $("scn-toast"); e.textContent = m; clearTimeout(scnToast.t); scnToast.t = setTimeout(() => e.textContent = "", 5000); };
+// PTO-113 (Lief, chat 65): Save to disk writes the three plans, which plan shows and the theme (what this browser keeps) to a file
+// on this computer. The file is made in the page and handed to the browser's download; nothing is sent anywhere.
+$("scn-disk").addEventListener("click", ev => {
+  ev.stopPropagation(); scnArm(false); disarmReset(); disarmClear(); scnKeep();
+  const t = new Date(), pad = n => String(n).padStart(2, "0"), name = `PTO Maxxer plans ${YEARS.join("-")} ${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}.json`;
+  const url = URL.createObjectURL(new Blob([scnSerial()], { type: "application/json" })), a = document.createElement("a");
+  a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+  scnToast(`Saved to disk as ${name}.`);
+});
 // Every change to a scenario starts with something the user did, so rather than hook each of the
 // thirty-odd places state changes, anything the user does schedules a keep. The listeners sit in the
 // capture phase, so a handler that stops propagation cannot hide a change from them.
