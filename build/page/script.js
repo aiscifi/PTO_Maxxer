@@ -20,6 +20,7 @@ const fmt = (i, yr) => { const d = dateOf(i), y = d.getFullYear();
 const noYear = i => { const d = dateOf(i); return `${DSH[d.getDay()]}, ${MSH[d.getMonth()]} ${d.getDate()}`; };
 const mmdd = (m, d) => String(m).padStart(2, "0") + "/" + String(d).padStart(2, "0");
 const short = i => fmt(i).replace(/^\w+, /, "");
+const monDay = i => { const d = dateOf(i); return `${MSH[d.getMonth()]} ${d.getDate()}`; };   // PTO-294: Jan 1, as the Events lists read in their own year
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
@@ -493,7 +494,7 @@ function syncPkg() { const k = pkgOf(); S.pkg = k;
 function drawPkg() { const st = ST_BY[S.st], si = $("usst-in");
   $("hpkg").innerHTML = PKGS.map(pk => `<input type="radio" name="hpkg" id="pk-${pk.k}" value="${pk.k}"><label for="pk-${pk.k}">${esc(pk.name)}</label>`).join("")
     + (st && stOwn() ? `<input type="radio" name="hpkg" id="pk-st" value="st"><label for="pk-st" class="st" title="The days ${esc(st.name)}'s state offices close. Click again to go back">${esc(st.name)}</label>` : "");
-  if (document.activeElement !== si) si.value = st ? st.name : ""; $("usst-x").style.visibility = st ? "" : "hidden";
+  if (document.activeElement !== si) si.value = st ? st.name : "";
   const ad = $("usst-add"), own = !!st && stOwn(); ad.textContent = SADD ? "Clear" : "Add"; ad.disabled = !SADD && !own;
   ad.title = SADD ? `Remove ${st ? st.name + "'s" : "the state's"} days from Employer Holidays and clear the state` : own ? `Add ${st.name}'s days to Employer Holidays` : st ? `${st.name}'s offices close on the Federal days: nothing to add` : "Type your state first";
   drawStList(st, own); }
@@ -505,7 +506,7 @@ function drawStList(st, own) { const el = $("stlist"); el.innerHTML = ""; if (!s
   for (const h of BANK) if (m[h.id] && !f[h.id] && !FED11.includes(baseId(h))) rows.push({ i: h.i, n: stDays().find(d => d.i === h.i)?.n || bankLabel(h) });
   const ys = rows.map(r => ({ ...r, y: yearOf(r.i) })).filter(r => YF.legal.has(r.y) && YEARS.includes(r.y)).sort((a, b) => a.i - b.i), two = YF.legal.size > 1;
   let lastY = null, html = "";
-  for (const r of ys) { if (two && r.y !== lastY) { html += `<div class="sy">${r.y}</div>`; lastY = r.y; } html += `<div class="sr"><span>${esc(r.n)}</span><span class="d">${noYear(r.i)}</span></div>`; }
+  for (const r of ys) { if (two && r.y !== lastY) { html += `<div class="sy">${r.y}</div>`; lastY = r.y; } html += `<div class="sr"><span class="d">${monDay(r.i)}</span><span>${esc(r.n)}</span></div>`; }
   const c = META.closings[S.st], open = (c ? c.open : []).map(k => BANK.find(h => baseId(h) === k && !h.obs)?.name).filter(Boolean);
   if (open.length) html += `<div class="sn">Open on ${esc(open.join(", "))}.</div>`;
   if (c && !c.sat) html += `<div class="sn">A holiday on a Saturday is not moved to the Friday.</div>`;
@@ -535,7 +536,6 @@ function buildPkg() {
   si.addEventListener("input", ev => { const f = stFill(si, ev); if (f) stSet(f.code); else if (!si.value.trim()) stSet(""); });
   si.addEventListener("change", () => { const f = stFind(si.value); if (f) stSet(f.code); si.value = S.st ? ST_BY[S.st].name : ""; });
   si.addEventListener("keydown", ev => { if (ev.key === "Enter") si.blur(); });
-  $("usst-x").addEventListener("click", () => { si.value = ""; stSet(""); si.focus(); });
   // PTO-293 (Lief, chat 63): Add takes the state's schedule, as its segment does; Clear removes its days (Employer Holidays as it
   // stood before the Add, Federal where that is not known), clears the field and puts the cursor in it
   $("usst-add").addEventListener("click", () => {
@@ -700,7 +700,7 @@ function renderSchedule() {
     .map(o => ({ ...o, n: (STD.has(o.i) || !o.on) && stDays().find(d => d.i === o.i)?.n || o.e.n }))
     .map(o => ({ ...o, y: Math.min(Math.max(yearOf(o.i), YEARS[0]), YEARS[YEARS.length - 1]) })).filter(o => YF.legal.has(o.y)).sort((a, b) => a.i - b.i);
   const putOff = o => { head(o.y); const l = document.createElement("label"), gone = ST !== null && o.i < ST; l.className = "offev" + (gone ? " before" : "");
-    l.innerHTML = `<input type="checkbox" id="bk-e${o.e.id}-${o.i}"${o.on ? " checked" : ""}${gone ? " disabled" : ""}><span>${esc(o.n)}</span><span class="d">${noYear(o.i)}</span>`;
+    l.innerHTML = `<input type="checkbox" id="bk-e${o.e.id}-${o.i}"${o.on ? " checked" : ""}${gone ? " disabled" : ""}><span class="d">${monDay(o.i)}</span><span>${esc(o.n)}</span>`;
     l.querySelector("input").addEventListener("change", () => { if (!o.on) { cycDrop(o.e); STD.set(o.i, o.e.id); } else if (STD.get(o.i) === o.e.id) { cycDrop(o.e); STD.delete(o.i); } else setEv(o.e, NO_MAJOR.has(topOf(o.e.home)) ? T_ON : T_MAJOR); treeDone(); });
     cur.appendChild(l); };
   for (const h of BANK) {
@@ -710,7 +710,8 @@ function renderSchedule() {
     head(y);
     const l = document.createElement("label");
     const gone = ST !== null && h.i < ST; if (gone) l.className = "before";   // PTO-020: listed, greyed and not for changing before the starting date
-    l.innerHTML = `<input type="checkbox" id="bk-${h.id}" ${S.bank[h.id] ? "checked" : ""}${gone ? " disabled" : ""}><span>${esc(bankLabel(h))}</span><span class="d">${noYear(h.i)}${yearOf(h.i) !== y ? ", " + yearOf(h.i) : ""}</span>`;
+    if (yearOf(h.i) !== y) cur.classList.add("yr");   // PTO-294: a date in the other year carries its year, and the fold's dates widen as the Events lists' do
+    l.innerHTML = `<input type="checkbox" id="bk-${h.id}" ${S.bank[h.id] ? "checked" : ""}${gone ? " disabled" : ""}><span class="d">${monDay(h.i)}${yearOf(h.i) !== y ? ", " + yearOf(h.i) : ""}</span><span>${esc(bankLabel(h))}</span>`;
     l.querySelector("input").addEventListener("change", ev => { S.bank[h.id] = INBANK[h.id] = ev.target.checked; cycDrop(null); if (ev.target.checked) { US_HID.delete(h.id); US_CAL.delete(h.id); } prune(); syncPkg(); baseChanged(); renderTree(); });
     cur.appendChild(l);
   }

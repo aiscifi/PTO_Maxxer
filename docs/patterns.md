@@ -166,3 +166,5 @@ v0.8.c (PTO-204): no new pattern. Calendar View's pills are row 12, one a year p
 v0.8.d (PTO-204): no new pattern. The year heading (row 6) is centered between two 1px `--line` hairlines, 22px, weight 500, letter-spaced .24em (`.ybreak`); it was 30px bold, left, with a 2px ink rule. Calendar View has no subhead.
 
 v0.8.y (PTO-293): no new pattern. Employer Holidays, State specific holidays: the Reset pill (row 21, `.sdef.stadd`, 52px held) after the field and its remove mark reads Add, then Clear; inactive (opacity .35) with no state or a state with nothing of its own. Under it the state's own days in the Employer Holidays row's look without the box (`.stlist .sr`), a muted year line when two years show (`.sy`) and muted notes (`.sn`).
+
+v0.8.z (PTO-294): no new pattern. Employer Holidays rows (row 17) read box, date, name; the date column is the Events lists' (46px, 88px in a list with a date of the other year, `.lfold.yr`), `monDay` ("Jan 1"). The state field has no remove mark; its list's dates start under the field's first letter (10px).
