@@ -534,8 +534,8 @@ def cmd_report(a):
             ["Generated %s. Current version: %s. Last publish: %s."
              % (today(), cur or "none", latest_tag() or "none")],
             ["The record is backlog.tsv plus decisions/<ID>.md in the repository; this workbook is a view of it."],
-            ["Backlog tab: current work, sorted by version, then Lief's order of work (Order), then ID. Finished rows stay here until their version closes."],
-            ["Closed tab: rows moved when their version closed, or rejected and merged rows."],
+            ["Backlog tab: current work, sorted by version, then Lief's order of work (Order), then ID. Done rows move to the Closed tab when their version closes or on Lief's word (chat 65)."],
+            ["Closed tab: Done rows, and rejected and merged rows."],
             ["Changes tab: every feature commit, oldest first. Type is add, update, remove or record."],
             ["Detail column: the file holding the options considered, the decision, and what was rejected."]]
     sheets = [
