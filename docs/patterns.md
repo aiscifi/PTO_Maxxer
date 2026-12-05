@@ -170,3 +170,5 @@ v0.8.y (PTO-293): no new pattern. Employer Holidays, State specific holidays: th
 v0.8.z (PTO-294): no new pattern. Employer Holidays rows (row 17) read box, date, name; the date column is the Events lists' (46px, 88px in a list with a date of the other year, `.lfold.yr`), `monDay` ("Jan 1"). The state field has no remove mark; its list's dates start under the field's first letter (10px).
 
 v0.8.27 (PTO-295): no new pattern. The left pane's tabs are Basic, PTO Maxxer, Events, Save. Basic ends with a fold divider (row of `.divlab`, `#advf`) titled Advanced over Calendar View, Special PTO and Personal Reminders (`.advb`, 14px apart). Event configuration and Sources and Notes are windows (row 39, `.win.wn`, 480px, one column) opened by the first two menu entries (row 42); Event configuration's lists' head sticks to the window's top.
+
+v0.8.28 (PTO-296): no new pattern. Save (the plans) and Export (the request totals and breaks, View opening the PTO Summary window over it) are windows (row 39, `.win.wn`) from the menu's first two entries. Three tabs: Basic, PTO Maxxer, Events.

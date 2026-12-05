@@ -776,7 +776,7 @@ const calTop = () => $("year").querySelector(".month:not([hidden])")?.scrollInto
   });
 }
 
-// PTO-267 (Lief, chat 58): no right pane. Day details is a panel of the Events tab, PTO Requests and Plans are the Outputs tab (titled Save since PTO-280).
+// PTO-267 (Lief, chat 58): no right pane. Day details is a panel of the Events tab. PTO-296: Plans and PTO Requests are the menu's Save and Export windows.
 // A click on the calendar does not switch tabs; a search result or a row of the Events lists opens Day details beside it.
 const showDetail = () => { $("p-detail").open = true; };
 
@@ -955,7 +955,8 @@ addEventListener("resize", fixTops);
 // or a click outside closes them.
 { const win = id => { const w = $(id); w.querySelector(".win-x").addEventListener("click", () => w.close());
     w.addEventListener("click", ev => { if (ev.target === w) w.close(); }); w.addEventListener("close", () => $("menu-b").focus()); return w; };
-  const ev = win("evwin"), nt = win("notewin");
+  const ev = win("evwin"), nt = win("notewin"), menu = (id, w, after) => $(id).addEventListener("click", () => { $("menu").hidden = true; $("menu-b").setAttribute("aria-expanded", "false"); w.showModal(); after?.(); });
+  menu("menu-save", win("savewin")); menu("menu-exp", win("expwin"));   // PTO-296 (Lief, chat 63): Save and Export too
   $("menu-ev").addEventListener("click", () => { $("menu").hidden = true; $("menu-b").setAttribute("aria-expanded", "false"); ev.showModal(); fixTops(); });
   $("menu-notes").addEventListener("click", () => { $("menu").hidden = true; $("menu-b").setAttribute("aria-expanded", "false"); nt.showModal(); }); }
 function renderTree() {
@@ -2552,7 +2553,7 @@ function diagReport() {
   const d = el => el ? `${el.tagName.toLowerCase()}${el.id ? "#" + el.id : ""}${typeof el.className === "string" && el.className ? "." + el.className.trim().split(/\s+/).join(".") : ""}` : "nothing";
   const out = [`PTO Maxxer ${BUILD} state report, ${new Date().toLocaleString("en-US")}`, `window ${innerWidth} x ${innerHeight}, zoom ${Math.round(devicePixelRatio * 100) / 100}, body class "${document.body.className}", left tab ${$("lpane").dataset.tab || "-"}`,
     `focus on ${d(document.activeElement)}; request window ${$("reqwin").open ? "open" : "closed"}; inert: ${[...document.querySelectorAll("[inert]")].map(d).join(", ") || "none"}; scenario ${SCN.cur}${SCN.arm ? " (copy armed)" : ""}`];
-  for (const sel of ["#scn > :nth-child(2)", "#scn-copy", "#scn-reset", "#theme", "#menu-b", "#ltabs [data-t=outputs]", "#view", "#clear", "#ph-left", "#ltabs [data-t=max]"]) {
+  for (const sel of ["#scn > :nth-child(2)", "#scn-copy", "#scn-reset", "#theme", "#menu-b", "#menu-save", "#view", "#clear", "#ph-left", "#ltabs [data-t=max]"]) {
     const e = document.querySelector(sel); if (!e) { out.push(`${sel}: not on the page`); continue; }
     const r = e.getBoundingClientRect(), c = getComputedStyle(e), x = r.left + r.width / 2, y = r.top + r.height / 2;
     const stack = document.elementsFromPoint(x, y), top = stack[0], ok = top && (top === e || e.contains(top));
