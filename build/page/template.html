@@ -252,6 +252,12 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 /* PTO-185: the state field (text entry, row 27) with its remove mark (row 24); the state's schedule is one more segment */
 .stsel { display: flex; align-items: center; gap: 4px; margin-top: 8px; }
 .stsel input, .stf input { flex: 1 1 0; min-width: 0; padding: 6px 9px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--ink); font-size: 13px; }
+/* PTO-293 (Lief, chat 63): an Add / Clear pill (row 21) after the field, its width held; the state's own days listed under it */
+.stsel .stadd { flex: none; min-width: 52px; } .stsel .stadd:disabled { opacity: .35; cursor: default; border-color: var(--line); color: var(--muted); }
+.stlist { display: flex; flex-direction: column; margin: 6px 0 2px; font-size: 13px; }
+.stlist .sr { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 4px 0 4px 26px; border-top: 1px solid var(--line); }
+.stlist .sr:first-child, .stlist .sy + .sr { border-top: none; } .stlist .sr .d { white-space: nowrap; }   /* the dates as the Employer Holidays list draws them (PTO-191) */
+.stlist .sy { font-size: 11px; font-weight: 700; color: var(--muted); padding: 6px 0 2px 26px; } .stlist .sn { color: var(--muted); font-size: 12px; padding: 4px 0 2px 26px; }
 .pkgs label.st { flex: 0 1 auto; min-width: 0; padding: 5px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .pkgs:has(.st) label:not(.st) { flex: 1 0 auto; }   /* a long name gives way, the four schedules do not */
 /* the State and local filter: the field, then a pill (row 12, the selected look) for each state taken */
 .stf { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 2px 4px 5px; } .stf input { flex: 1 1 120px; }
@@ -981,7 +987,8 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <div class="legal" id="legal"></div>
         <details class="fold" id="stfold">
           <summary class="divlab" title="Click to show or hide the state field"><span>State specific holidays</span></summary>
-        <div class="stsel"><input type="text" id="usst-in" placeholder="Your state (optional)" aria-label="Your state, optional: type its name" autocomplete="off" spellcheck="false"><button type="button" class="mdel" id="usst-x" aria-label="Clear the state" title="Clear the state">&times;</button></div>
+        <div class="stsel"><input type="text" id="usst-in" placeholder="Your state (optional)" aria-label="Your state, optional: type its name" autocomplete="off" spellcheck="false"><button type="button" class="mdel" id="usst-x" aria-label="Clear the state" title="Clear the state">&times;</button><button type="button" class="sdef stadd" id="usst-add">Add</button></div>
+        <div class="stlist" id="stlist"></div>
         </details>
       </details>
 
