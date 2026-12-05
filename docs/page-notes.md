@@ -554,3 +554,8 @@ Accrued. `PIN_IN` holds only the `#mcg`/`#mcc` boxes.
 
 **v0.8.q (chat 62, PTO-285).** `ladderFor` side(): a rung buys one run; PTO-012's extension loop is gone. Engine case "Sun/Tue/Sat
 Christmas Eve" pins it; the Mon/Wed/Fri engine case and P10 carry the new results.
+
+**v0.8.r (chat 62, PTO-286).** `LADDER_STEPS` 4; the card's pips run `[4, 3, 2, 1]` / `[1, 2, 3, 4]`. `.sugc` min-width 112px
+(border-box); `--lw` 384px; `LIM["--lw"]` min 378; `leftMin()` holds the centre at its min-width or a pip block, whichever is wider.
+Pips: `--w` 30px, 26px at max-width 900px, 22px at max-width 389px (all 14 cards fit, no overlap, 360 to 1400px). Engine test:
+four steps a side and 80 days are its bounds (three and 60 before).

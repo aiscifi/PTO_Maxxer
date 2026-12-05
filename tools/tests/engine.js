@@ -6,7 +6,7 @@
 // is a FREE anchor on its off-block; a reminder taken as PTO on a workday anchors on that day.
 // It then checks, for every Federal holiday on every schedule in the fixtures, the rules that hold
 // for any ladder: the sides add, nothing is removed, no break strands a lone workday (one the schedule
-// itself leaves alone is not stranded, PTO-012), and no break runs past 60 days.
+// itself leaves alone is not stranded, PTO-012), and no break runs past 80 days (60 until PTO-286).
 "use strict";
 const fs = require("fs");
 const [scriptPath, fixPath] = process.argv.slice(2);
@@ -86,7 +86,7 @@ for (const t of FX.rules) {
       const lad = W.holiday(h); if (seen.has(lad.core.lo)) continue; seen.add(lad.core.lo);
       const who = `${t.name}, ${md(h)}`;
       if (lad.rest) groups++;
-      if (lad.L.length > 3 || lad.R.length > 3) fails.push(`${who}: more than three steps on a side`);
+      if (lad.L.length > 4 || lad.R.length > 4) fails.push(`${who}: more than four steps on a side`);   // PTO-286: three until v0.8.r
       if (lad.rest && !W.breakAt(lad, ...lad.rest).days.length) fails.push(`${who}: the break at rest costs no PTO`);
       for (let l = 0; l <= lad.L.length; l++) for (let r = 0; r <= lad.R.length; r++) {
         const x = W.breakAt(lad, l, r), tag = `${who} L${l} R${r} (${span(x)})`;
@@ -98,7 +98,7 @@ for (const t of FX.rules) {
         if (w !== x.days.length) fails.push(`${tag}: ${w} workdays inside the break but ${x.days.length} PTO days`);
         if (W.isWork(x.start - 1) && !W.isWork(x.start - 2) && !W.loneBySched(x.start - 1)) fails.push(`${tag}: strands ${md(x.start - 1)}`);
         if (W.isWork(x.end + 1) && !W.isWork(x.end + 2) && !W.loneBySched(x.end + 1)) fails.push(`${tag}: strands ${md(x.end + 1)}`);
-        if (x.total > 60) fails.push(`${tag}: runs ${x.total} days`);
+        if (x.total > 80) fails.push(`${tag}: runs ${x.total} days`);   // PTO-286: 60 until v0.8.r; four rungs on 4/4 reach 69
         if (W.isWork(x.end) && !W.inLong(x.end + 1)) fails.push(`${tag}: ends on a workday`);
         for (let k = x.start; k <= x.end; k++) if (W.inLong(k)) { fails.push(`${tag}: holds a day of a long mandated break`); break; }
       }

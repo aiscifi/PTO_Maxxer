@@ -1196,7 +1196,7 @@ function renderDetail() {
 // History: 0.2 searched inside one run of workdays and gated on a ratio; chat 12 (PTO-107) replaced
 // that with a set of NAMED MOVES per anchor, which grew to as many as ten cards a group. Lief, chat
 // 17: the extra cards "became cognitive load". The ladder below gives ONE card per anchor and puts
-// every other break behind three steps on each side of it. The named moves, the 16-day ceiling of
+// every other break behind four steps on each side of it (three until PTO-286). The named moves, the 16-day ceiling of
 // PTO-110 and the bridge limit are gone; the no-stranding rule of PTO-116 stays.
 let SUGS = [];
 // >>> ENGINE
@@ -1204,7 +1204,7 @@ let SUGS = [];
 // PTO-115, PTO-119 and the card set of PTO-116). One anchor gives one ladder:
 //   core  the anchor's block of days off -- weekly days off, checked holidays, and for a reminder
 //         taken as PTO the day itself (A.keep, a day off since PTO-118) -- grown by no-stranding.
-//   L, R  up to three rungs a side. A rung buys the whole run of workdays beyond that edge and
+//   L, R  up to four rungs a side (three until PTO-286). A rung buys the whole run of workdays beyond that edge and
 //         moves the edge to the far end of the next block of days off: the next run only (PTO-285;
 //         PTO-012's further run for a single workday is gone).
 // NO STRANDING (PTO-116) applies to the core and to every rung: an edge never rests beside a LONE
@@ -1214,7 +1214,7 @@ let SUGS = [];
 // workdays (Mon/Wed/Fri, a 24/48) walked every card to the ends of the year.
 // The break at (l, r) runs from L[l].lo to R[r].hi and costs core + L[l] + R[r]. Level 0 is the
 // core's own edge. The sides combine, and adding on one side never removes days on the other.
-const LADDER_STEPS = 3;
+const LADDER_STEPS = 4;   // PTO-286 (Lief, chat 62): four chevrons a side; three until v0.8.r
 function ladderFor(A) {
   // PTO-193 (Lief, chat 41): a workday another card holds as its own PTO day (a promoted event's day, A.held) is a day off to
   // this card. A rung stops at it, as at a holiday, and never buys it; so giving this card back leaves that day alone.
@@ -1431,7 +1431,7 @@ function renderSugs() {
     const p = [...document.querySelectorAll(".sugs .pip")].find(p => p.dataset.g === g && p.dataset.side === side && p.dataset.n === n);
     if (p && !p.disabled) { if (sugQuiet) sugQuiet[3] = p; p.focus(); } else sugQuiet = null; }   // v0.7.52: the chevron clicked is gone after the redraw (C7), so nothing is left to keep quiet
 }
-// THE BREAK CARD (PTO-117, PTO-195). Three chevrons, the centre, three chevrons. The centre reads days off / first day - last
+// THE BREAK CARD (PTO-117, PTO-195). Four chevrons, the centre, four chevrons (three until PTO-286). The centre reads days off / first day - last
 // day / PTO days. Rules in docs/pto-rules.md, section 4:
 //   A1  a chevron that is not lit takes every chevron up to it on its side; on a card at rest, the centre's own days too.
 //   A2  the outermost lit chevron steps its side down one.
@@ -1473,7 +1473,7 @@ function sugCard(G, B) {
   const tTotal = line("ratio"), tWhen = line("when"), tCost = line("cost"), tPre = line("pnote2"), tAuto = line("tag auto");
   const pips = [];
   const group = side => { const g = document.createElement("span"); g.className = "pips";
-    for (const n of side === "L" ? [3, 2, 1] : [1, 2, 3]) {
+    for (const n of side === "L" ? [4, 3, 2, 1] : [1, 2, 3, 4]) {
       const p = document.createElement("button"); p.type = "button"; p.className = "pip";
       p.dataset.g = of; p.dataset.side = side; p.dataset.n = n;
       if (n > lad[side].length || !G.sides[side]) { p.classList.add("none"); p.disabled = true; p.setAttribute("aria-hidden", "true"); }
@@ -2052,14 +2052,15 @@ function paintPanes() {
 WIDE.addEventListener("change", paintPanes);
 
 // ---------- adjustable column widths (gutters; in memory only, double-click resets) ----------
-const ROOT = document.documentElement, LIM = { "--lw": [324, 520] }, MIN_CENTER = 420;
+const ROOT = document.documentElement, LIM = { "--lw": [378, 520] }, MIN_CENTER = 420;   // PTO-286: 324 until v0.8.r
 const widthOf = () => document.querySelector(".left").getBoundingClientRect().width;
 // PTO-127: the left pane stops narrowing where a break card's centre would be narrower than one of its
-// chevron blocks. Measured from a card on screen; LIM's 324 is the same point when none is showing.
+// chevron blocks, or than its min-width (PTO-286). Measured from a card on screen; LIM's 378 is the same point when none is showing.
 function leftMin() {
   const c = document.querySelector(".sug .sugc"), p = document.querySelector(".sug .pips");
   const cw = c ? c.getBoundingClientRect().width : 0, pw = p ? p.getBoundingClientRect().width : 0;
-  return cw && pw ? Math.ceil(widthOf() - (cw - pw)) : LIM["--lw"][0];
+  const m = c ? Math.max(pw, parseFloat(getComputedStyle(c).minWidth) || 0) : 0;
+  return cw && pw ? Math.ceil(widthOf() - (cw - m)) : LIM["--lw"][0];
 }
 function setWidth(v, px) {
   const hi = LIM[v][1], lo = leftMin(), room = window.innerWidth - MIN_CENTER - 80;

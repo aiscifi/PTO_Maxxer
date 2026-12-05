@@ -122,7 +122,7 @@ button, input, select { font: inherit; color: inherit; }
 /* PTO-126: PTO Requests gives up width, down to 260px, so the calendar opens two months side by side
    wherever the screen has room for it (from about 1410px wide). 1150px is everything else on the row. */
 :root { --pick: color-mix(in srgb, var(--ink) 13%, var(--surface)); }   /* PTO-136: the fill of a selected pill or segment, in either theme */
-:root { --lw: 356px; }   /* --lw was 320px until v0.4.e: the break card's 30px chevrons need the room */
+:root { --lw: 384px; }   /* PTO-286: four chevrons a side and a 112px centre need 378px; 356px until v0.8.r, 320px until v0.4.e */
 .desk { display: grid; column-gap: 6px; row-gap: 20px; margin-top: 18px; align-items: start;
   --lcol: var(--lw);   /* PTO-135: a collapsed pane's column is 0 */
   grid-template-columns: var(--lcol) 10px minmax(0, 1fr); grid-template-areas: "left g1 main"; }   /* PTO-267: no right pane since v0.8.g */
@@ -304,7 +304,7 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 /* v0.4.f (Lief): the centre speaks the chevrons' colours. Hover = the half tint a hovered chevron shows;
    taken = the same solid colour as the filled chevrons, so one or more steps and the centre are one colour. */
 .sug.on .sugc { background: var(--streak); color: var(--pto-ink); }
-.sugc { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-width: 0; min-height: 82px; margin: 3px 2px; padding: 4px 2px; border: none; background: none; text-align: center; cursor: pointer; border-radius: 4px; }   /* the 2px either side keeps the centre a distinct control (v0.4.e) */
+.sugc { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-width: 112px; box-sizing: border-box; min-height: 82px; margin: 3px 2px; padding: 4px 2px; border: none; background: none; text-align: center; cursor: pointer; border-radius: 4px; }   /* the 2px either side keeps the centre a distinct control (v0.4.e) */   /* PTO-286: 112px holds the widest line, "May 25 – May 25" at 104.3px, plus its padding; 0 until v0.8.r */
 .sugc:hover { background: color-mix(in srgb, var(--streak) 50%, var(--surface)); }   /* v0.4.e: the centre answers the pointer as a chevron does */
 .sugc:hover .ratio, .sugc:hover .cost { color: var(--ink); }
 .sug.on .sugc:hover { background: color-mix(in srgb, var(--streak) 78%, var(--ink)); }
@@ -350,7 +350,8 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .pip.none { cursor: default; --fill: var(--off); opacity: .3; }   /* no step exists here: the edge of the calendar */
 .sug.on.over .pip.lit { --fill: var(--warn); }
 @media (pointer: coarse) { .pip { min-height: 56px; } }
-@media (max-width: 900px) { .pips { --w: 38px; --n: 10px; } .pip { min-height: 56px; } }
+@media (max-width: 900px) { .pips { --w: 26px; --n: 9px; } .pip { min-height: 56px; } }   /* PTO-286: 26px lets four a side and the 112px centre fit a 390px phone; 38px until v0.8.r */
+@media (max-width: 389px) { .pips { --w: 22px; --n: 8px; } }   /* PTO-286: a 360px phone */
 /* Over budget: the same filled language as a chosen card, in the warning colour rather than green.
    Fill still means "the user chose this"; the colour says the balance will not cover it. */
 .sug.over:not(.on) { border-color: color-mix(in srgb, var(--warn) 55%, transparent); }
