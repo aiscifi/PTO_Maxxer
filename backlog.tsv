@@ -245,7 +245,7 @@ PTO-055	Planner	0.8		Merged	closed	"Reset balance annually" toggle as a cheap ca
 PTO-082	UX	0.8		Merged	closed	Keeping Expand/Collapse anchored under the pointer	Low-Med	Low	NEW34	Merged into PTO-135 by Lief, chat 28: the Expand button is gone
 PTO-121	UX	0.8		Merged	closed	Consider a single-month calendar display instead of two months side by side				Merged into PTO-114 by Lief, chat 29: considered there as the phone layout
 PTO-124	UX	0.8		Merged	closed	Review dropping the PTO Maxxer list's cap and inner scroll	Medium	Low		Merged into PTO-106 by Lief, chat 28
-PTO-146	UX	0.8		Done	closed	Personal Reminders: an in-field date selector for the reminder date	Medium	Low		Lief, chat 30: consider it
+PTO-146	UX	0.8		Rejected	closed	Personal Reminders: an in-field date selector for the reminder date	Medium	Low		Lief, chat 30: consider it
 PTO-152	UX	0.8		Rejected	closed	Each collapsed left-pane section shows its configuration on its title line, as PTO Maxxer shows the PTO days left	Medium	Medium		Lief, chat 31
 PTO-171	UX	0.8		Merged	closed	Days in your selection: review and improve the visual difference between tiers	Medium	Low		Merged into PTO-006 by Lief, chat 36
 PTO-187	UX	0.8		Merged	closed	Review one site-wide 2027 / 2028 filter in place of the year pills in separate sections; it would also limit the calendar to one year	Medium	Low		Merged into PTO-204 by Lief, chat 56
