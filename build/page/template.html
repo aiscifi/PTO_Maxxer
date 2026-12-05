@@ -99,7 +99,7 @@ button, input, select { font: inherit; color: inherit; }
    Pattern 4 (label over box) as the masthead drew it; sized for the pane. It stays in view under the tabs while the cards scroll. */
 .meter { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }   /* PTO-272: the PTO Days panel, a group per year shown */
 .mgrp { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px 6px; align-items: stretch; } .mgrp.gone { display: none; }   /* PTO-151: display: none, since the grid rule overrode the hidden attribute */
-.mgrp .myr { grid-column: 1 / -1; font-family: var(--f-data); font-size: 13px; font-weight: 600; color: var(--ink); text-align: center; border-top: 1px solid var(--line); padding-top: 6px; margin-top: 2px; } .mgrp .myr[hidden] { display: none; }   /* PTO-274: only a second year shown has its line and title */
+.mgrp .myr { grid-column: 1 / -1; font-family: var(--f-data); font-size: 13px; font-weight: 600; color: var(--ink); text-align: center; border-top: 1px solid var(--line); padding-top: 10px; margin-top: 12px; } .mgrp .myr[hidden] { display: none; }   /* PTO-274: only a second year shown has its line and title */
 .mgrp .mh { font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 700; align-self: end; text-align: center; white-space: nowrap; }
 .mgrp .cell { padding: 2px 6px; align-items: center; }
 .mgrp .cell .v, .mgrp .cell.entry input { font-size: 20px; text-align: center; }
@@ -202,7 +202,7 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .divlab::before, .divlab::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
 .divlab:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
 .oshift .spills { margin-top: 8px; }   /* PTO-281: the Accruals fold in PTO Days is the same fold */
-#accf[open] > .divlab { color: var(--streak); }   /* PTO-282 (Lief, chat 62): Accruals On reads green */
+#accf[open] > .divlab { color: var(--streak); }   /* PTO-282 (Lief, chat 62): Accrual Mode On reads green */
 .sdef[data-arm], .sdef[data-arm]:hover {   /* PTO-279: Your Maxxer's Reset is sized as the other Resets; armed, it reads Confirm */
   background: var(--warn); border-color: var(--warn); color: var(--surface); }
 .sdef:disabled { opacity: .45; cursor: default; } .sdef:disabled:hover { border-color: var(--line); color: var(--muted); }
@@ -683,9 +683,8 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .pin-h { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; }
 .pin-pay { gap: 8px; font-size: 12px; margin-top: 8px; }
 .mrow[hidden] { display: none; }
-.pin-out { margin: 8px 0 0; }
 /* PTO-129: one accrual rate box per year */
-.pin-rates { flex-wrap: wrap; } .pin-rates[hidden] { display: none; } .pin-rates .prt { flex: 1 0 100%; } .pin-rates .prb { display: flex; gap: 14px; } .pin-rates label { display: inline-flex; align-items: center; gap: 6px; font-family: var(--f-data); } .pin-rates label[hidden] { display: none; }
+.pin-rates { flex-wrap: wrap; } .pin-rates[hidden] { display: none; } .pin-rates .prt { flex: 1 0 100%; } .pin-rates .prb { display: flex; gap: 28px; }   /* PTO-288: the note under the boxes; more room between the years */ .pin-rates label { display: inline-flex; align-items: center; gap: 6px; font-family: var(--f-data); } .pin-rates label[hidden] { display: none; }
 /* PTO-022, PTO-021: Auto-plan, under the year pills. Label over pills (rows 4 and 12), a text entry (27), a button (18), a status line (36), a text button (23). */
 .auto .pin-h { margin-top: 8px; } .auto .ypills { margin-top: 8px; }
 .auto .au4 { grid-auto-flow: row; grid-template-columns: 1fr 1.45fr .8fr 1fr; }
@@ -711,7 +710,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .day.ahead { box-shadow: inset 0 0 0 2px var(--warn); }
 .day.ahead.str { box-shadow: inset 0 0 0 2px var(--warn), inset 0 -4px 0 var(--streak); }
 .legend .pbag { display: inline-flex; } .legend .pbag .i { width: 14px; height: 14px; }
-.pin-pay input[readonly] { border-color: transparent; background: none; color: var(--muted); cursor: default; }
+.pin-pay input[readonly] { cursor: default; }   /* PTO-288 (Lief, chat 63): the payday box is drawn as the rate boxes, set by the cycle or typed */
 .day .mon { font-family: var(--f-data); font-size: 8px; font-weight: 600; letter-spacing: .06em; color: var(--muted); }
 .sumline { display: grid; grid-template-columns: 1fr 1fr; align-content: start; min-height: 82px; gap: 6px 20px; margin-top: 8px; padding: 10px 12px; border-radius: var(--r); background: var(--bg); }
 .sumline .st { display: flex; align-items: baseline; gap: 6px; min-width: 0; white-space: nowrap; }
@@ -937,11 +936,11 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
       </details>
 
       <details class="panel" data-g="maxxer" id="p-days" open>
-        <summary><h2 class="ph"><span class="pht"><span id="h-days">PTO Days</span></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht"><span id="h-days">PTO Days</span></span><span class="sctl phr"><button type="button" class="sdef" id="pdef" title="Put PTO Days back to the figures and the accrual settings the page opens with">Reset</button></span></h2></summary>
         <div class="meter" id="meter" role="group" aria-label="PTO balance"></div>
         <p class="pnote" id="pin-startn" hidden></p>
         <details class="fold" id="accf">
-          <summary class="divlab" title="Open to plan with days that build up each payday; close to have all of a year's days on January 1"><span id="accf-t">Accruals Off</span></summary>
+          <summary class="divlab" title="Open to plan with days that build up each payday; close to have all of a year's days on January 1"><span id="accf-t">Accrual Mode Off</span></summary>
         <p class="pnote" id="pin-note">Your days build up each payday. Paydays on the calendar show the days you have left on that day.</p>
         <div id="pin-acc">
           <div class="spills pin-cad" role="group" aria-label="How often you are paid">
@@ -950,9 +949,8 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
             <button type="button" id="pc-weekly" title="Paid every week">Weekly</button>
             <button type="button" id="pc-monthly" title="Paid on the last day of each month, or the business day before a weekend or Federal holiday">Monthly</button>
           </div>
-          <label class="mrow pin-pay" id="pin-payrow">Starting payday <input type="text" class="mdate" id="pin-pay" maxlength="10" placeholder="mm/dd/yy" inputmode="numeric" autocomplete="off"></label>
-          <div class="mrow pin-pay pin-rates" id="pin-raterow" hidden><span class="prt">Accrual rate, days on each payday</span><span class="prb" id="pin-rates"></span></div>
-          <div class="pnote pin-out" id="pin-out"></div>
+          <label class="mrow pin-pay" id="pin-payrow">First payday <input type="text" class="mdate" id="pin-pay" maxlength="10" placeholder="mm/dd/yy" inputmode="numeric" autocomplete="off"></label>
+          <div class="mrow pin-pay pin-rates" id="pin-raterow" hidden><span class="prb" id="pin-rates"></span><span class="prt">Accrual rate, days on each payday</span></div>
         </div>
         </details>
       </details>
