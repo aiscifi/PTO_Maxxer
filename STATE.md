@@ -2,7 +2,7 @@
 
 State only: what is live, where the work stands, what waits on Lief, what is known to be missing. No rules (`CLAUDE.md`), no
 history (git, `decisions/`), no row statuses (`python3 tools/pto orient`). Brought level after every publish; `pto check` caps
-it at 60 lines. Last updated: 12/05/2026, chat 63 (v0.8.30).
+it at 60 lines. Last updated: 12/05/2026, close of chat 63 (v0.8.30).
 
 ## The live page
 
@@ -24,7 +24,7 @@ it at 60 lines. Last updated: 12/05/2026, chat 63 (v0.8.30).
 5. `list_files` reports the page inside the artifact's 546-byte shell: its sha256 is not `publish-prep`'s; the size is 546 bytes more (again at v0.8.h to v0.8.30).
 6. Chats 60 to 62 (v0.8.e to v0.8.s): tabs Basic, Advanced, Events, Save; PTO-270, 272 to 275, 278 to 286 Done. PTO-287 (v0.8.s,
    awaiting his check): Valentine's Day Major, Election Day On Calendar. The sweep ran once by mistake: I7 chevron cases on 2-2-3, not traced.
-7. Chat 63 (v0.8.t to v0.8.30, awaiting his check): PTO-288, 289 (PTO Days: Reset, Accrual Mode, rate boxes); PTO-290 to 292 (Holidays in Basic; one PTO Maxxer panel; sliders); PTO-293, 294 (state's days under the state, Add / Clear; rows box, date, name); PTO-295 (PTO Maxxer tab, Advanced fold in Basic, Event configuration and Sources and Notes in the menu); PTO-296 (Plans and PTO Requests to the menu as Save and Export, no Save tab; both to be reviewed later); PTO-297 (tabs PTO Maxxer, Config, Events; Legend above Day details); PTO-298 (opens on PTO Maxxer).
+7. Chat 63 (v0.8.t to v0.8.30, awaiting his check): PTO-288, 289 (PTO Days: Reset, Accrual Mode, rate boxes); PTO-290 to 292 (Holidays in Basic; one PTO Maxxer panel; sliders); PTO-293, 294 (state's days under the state, Add / Clear; rows box, date, name); PTO-295 (PTO Maxxer tab, Advanced fold in Basic, Event configuration and Sources and Notes in the menu); PTO-296 (Plans and PTO Requests to the menu as Save and Export, no Save tab; both to be reviewed later); PTO-297 (tabs PTO Maxxer, Config, Events; Legend above Day details); PTO-298 (opens on PTO Maxxer). Tabs now PTO Maxxer, Config, Events; menu Save, Export, Event configuration, Sources and Notes.
 
 ## Waiting on Lief
 
@@ -53,7 +53,7 @@ PTO-188, 144 and 113 are largely met by PTO-265 to 267. PTO-234 kept his 42px fi
    `tools/state_merge.py` would undo.
 3. `on` rows of `state_days_added.tsv` and `state_closings.tsv` need dates at a rollover (`docs/rollover.md`).
 4. The page test (25 named cases, T-01 and T-02 with today inside the window, on the frozen block `tools/tests/data-2027-2028.js`; `PTO_DATA=source` for the tables) covers PTO days, cards, events, reminders and Auto-plan. Nothing tests the state's days,
-   the Events lists' look, the icons, the Advanced tab, accrual, the request texts or the layout.
+   the Events lists' look, the icons, the Advanced fold, the menu windows, accrual, the request texts or the layout.
 5. `docs/layout.md`, `public-release.md`, `build.md`, `data-tables.md`, `what-it-is.md` and `competitors.md` date from chat 13;
    correct one when it is next touched. `data-tables.md` lists neither the `auto_*` settings nor the `holiday` rows of `icons.tsv`.
 6. `#i-feather` is in the page and unused. A comment above `BANK_ICON` in `build/page/script.js` still says the map lives there.
