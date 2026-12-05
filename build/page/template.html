@@ -895,8 +895,8 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
   <div class="desk">
     <aside class="left" id="lpane" data-tab="maxxer">
       <div class="ltabs" id="ltabs" role="tablist" aria-label="Left pane">
-        <button type="button" role="tab" data-t="maxxer" aria-selected="true">Basic</button>
         <button type="button" role="tab" data-t="max" aria-selected="false" tabindex="-1">PTO Maxxer</button>
+        <button type="button" role="tab" data-t="maxxer" aria-selected="true">Config</button>
         <button type="button" role="tab" data-t="events" aria-selected="false" tabindex="-1">Events</button>
       </div>
       <details class="panel" data-g="maxxer" id="p-days" open>
@@ -1019,10 +1019,6 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <input id="q" type="search" placeholder="Find a day: pizza, Diwali, Japan…" aria-label="Search all days" autocomplete="off">
         <div class="results" id="results" hidden></div>
       </div>
-      <details class="panel" data-g="events" id="p-detail" open>
-        <summary><h2 class="ph"><span class="pht"><span id="h-detail">Day details</span></span></h2></summary>
-        <section class="detail" id="detail" aria-live="polite"></section>
-      </details>
       <!-- PTO-291 (Lief, chat 63): Calendar Legend in the Events tab -->
       <details class="panel" data-g="events" id="p-legend" open>
         <summary><h2 class="ph"><span class="pht"><span id="h-legend">Calendar Legend</span></span></h2></summary>
@@ -1036,6 +1032,11 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
           <span><i class="lg pers"></i>Reminders</span>
           <span id="lg-pay"><span class="pbag"><svg class="i" aria-hidden="true"><use href="#i-moneybag"/></svg></span>Payday</span>
         </div>
+      </details>
+      <!-- PTO-297 (Lief, chat 63): Day details under Calendar Legend; both open -->
+      <details class="panel" data-g="events" id="p-detail" open>
+        <summary><h2 class="ph"><span class="pht"><span id="h-detail">Day details</span></span></h2></summary>
+        <section class="detail" id="detail" aria-live="polite"></section>
       </details>
     </aside>
     <div class="gutter" id="g-left" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize the left column. Arrow keys adjust, double-click resets."><button class="phandle flip" id="ph-left" type="button" aria-expanded="true" aria-controls="lpane" aria-label="Collapse the left pane"><svg aria-hidden="true"><use href="#i-chev"/></svg></button></div>
