@@ -2,13 +2,13 @@
 
 State only: what is live, where the work stands, what waits on Lief, what is known to be missing. No rules (`CLAUDE.md`), no
 history (git, `decisions/`), no row statuses (`python3 tools/pto orient`). Brought level after every publish; `pto check` caps
-it at 60 lines. Last updated: 12/03/2026, chat 62 (v0.8.r).
+it at 60 lines. Last updated: 12/04/2026, close of chat 62 (v0.8.s).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.8.r**, version id `1796435175-f1eb`. The next publish label is **v0.8.s**.
+- Live version: **v0.8.s**, version id `1796439838-c2a1`. The next publish label is **v0.8.t**.
 - Every publish is in `publishes.tsv`. `v0.4.a` is the fallback page.
 
 ## Where the work stands
@@ -21,10 +21,9 @@ it at 60 lines. Last updated: 12/03/2026, chat 62 (v0.8.r).
 4. Chat 57 (v0.7.77): PTO-240 (two tabs), PTO-263 (14 rule-dated days, curation rows 1772 to 1796), PTO-242, 243, 244,
    246, 247, 251, 252 Done. PTO-122 moved to 0.8. Discovery Day is Yukon's alone (untag action, row 1771).
    PTO-241 (v0.7.78): past PTO days stay; the HR request lists today on; wholly past cards are not listed. No 0.7 row is open.
-5. `list_files` reports the page inside the artifact's 546-byte shell: its sha256 is not `publish-prep`'s; the size is 546 bytes more (again at v0.8.h to v0.8.r).
-6. Chats 61, 62 (v0.8.i to v0.8.n): tabs Basic (PTO Days with an Accruals fold, Your Schedule, Auto Maxxer, Your Maxxer - <year>,
-   Calendar Legend), Advanced (no PTO Inputs), Events, Save. PTO-270, 272 to 275, 278 to 286 Done (PTO-285: every chevron buys just the next run; PTO-286: four chevrons a side).
-7. Chats 60, 61: v0.8.e to v0.8.h, steps 2 to 5 (PTO-230 ended). The sweep was run once by mistake: I7 chevron cases on 2-2-3, not traced.
+5. `list_files` reports the page inside the artifact's 546-byte shell: its sha256 is not `publish-prep`'s; the size is 546 bytes more (again at v0.8.h to v0.8.s).
+6. Chats 60 to 62 (v0.8.e to v0.8.s): tabs Basic, Advanced, Events, Save; PTO-270, 272 to 275, 278 to 286 Done. PTO-287 (v0.8.s,
+   awaiting his check): Valentine's Day Major, Election Day On Calendar. The sweep ran once by mistake: I7 chevron cases on 2-2-3, not traced.
 
 ## Waiting on Lief
 
