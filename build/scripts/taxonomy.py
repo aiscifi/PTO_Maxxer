@@ -93,6 +93,7 @@ meta = {
     'tiers': {int(k[10:]): v for k, v in SET.items() if k.startswith('tier_name_')},   # PTO-172
     'buckets': [int(x) for x in SET['count_buckets'].split(',')],
     'noMajorTops': SET['no_major_tops'].split(','), 'majorMax': int(SET['major_max']),   # PTO-139, chat 37
+    'cardNoPto': [n for n in SET.get('card_no_pto', '').split('|') if n],   # PTO-200
 }
 # PTO-221: each state's closings, dated for every page year: {place: {open: [holiday ids], sat: 1 where a Saturday holiday moves to Friday, add: [[name, [days]]]}}
 def closings():
