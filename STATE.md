@@ -23,7 +23,7 @@ it at 60 lines. Last updated: 12/03/2026, chat 62 (v0.8.r).
    PTO-241 (v0.7.78): past PTO days stay; the HR request lists today on; wholly past cards are not listed. No 0.7 row is open.
 5. `list_files` reports the page inside the artifact's 546-byte shell: its sha256 is not `publish-prep`'s; the size is 546 bytes more (again at v0.8.h to v0.8.r).
 6. Chats 61, 62 (v0.8.i to v0.8.n): tabs Basic (PTO Days with an Accruals fold, Your Schedule, Auto Maxxer, Your Maxxer - <year>,
-   Calendar Legend), Advanced (no PTO Inputs), Events, Save. PTO-270, 272 to 275, 278 to 284 Done; PTO-285 (every chevron buys just the next run) and PTO-286 (four chevrons a side, centre min-width, left pane 384px) built, awaiting validation.
+   Calendar Legend), Advanced (no PTO Inputs), Events, Save. PTO-270, 272 to 275, 278 to 286 Done (PTO-285: every chevron buys just the next run; PTO-286: four chevrons a side).
 7. Chats 60, 61: v0.8.e to v0.8.h, steps 2 to 5 (PTO-230 ended). The sweep was run once by mistake: I7 chevron cases on 2-2-3, not traced.
 
 ## Waiting on Lief
