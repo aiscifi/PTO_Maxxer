@@ -2504,33 +2504,26 @@ document.addEventListener("keydown", ev => { if (ev.key === "Escape") { disarmRe
 // PTO-113: Save Settings says what its buttons did in its own status line (they wrote to the Export window's until v0.8.36)
 const scnToast = m => { const e = $("scn-toast"); e.textContent = m; clearTimeout(scnToast.t); scnToast.t = setTimeout(() => e.textContent = "", 5000); };
 // PTO-113 (Lief, chat 65): Save to disk writes the three plans, which plan shows and the theme (what this browser keeps) to a file
-// on this computer, always asking the file name: the browser's save dialog where the page may open it (not inside a frame), else
-// the File name line in this window, then the browser's download. Open from disk reads such a file back. Nothing is sent anywhere.
+// on this computer through the system's own Save dialog: showSaveFilePicker, where the browser has it and the page is not inside
+// another site's frame (Chrome and Edge, on a page of its own). Elsewhere it is the browser's ordinary download, which shows the
+// Save dialog when the browser is set to ask where to save each file. No dialog of the page's own. Nothing is sent anywhere.
 const diskDefault = () => { const t = new Date(), pad = n => String(n).padStart(2, "0"); return `PTO Maxxer plans ${YEARS.join("-")} ${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}.json`; };
-const diskAsk = open => { $("disk-ask").hidden = !open; if (open) { const f = $("disk-name"); f.value = diskDefault(); f.focus(); f.setSelectionRange(0, f.value.length - 5); f.scrollLeft = 0; } };
+const topLevel = () => { try { return window.self === window.top; } catch (e) { return false; } };
 $("scn-disk").addEventListener("click", async ev => {
   ev.stopPropagation(); scnArm(false); disarmReset(); disarmOpen(); disarmClear(); scnKeep();
-  if (window.showSaveFilePicker) {
+  if (window.showSaveFilePicker && topLevel()) {
     try { const h = await window.showSaveFilePicker({ suggestedName: diskDefault(), types: [{ description: "PTO Maxxer plans", accept: { "application/json": [".json"] } }] });
       const w = await h.createWritable(); await w.write(scnSerial()); await w.close(); scnToast(`Saved to disk as ${h.name}.`); return; }
-    catch (e) { if (e && e.name === "AbortError") { scnToast("Not saved."); return; } }   // anything else: the page may not open the dialog here
+    catch (e) { if (e && e.name === "AbortError") { scnToast("Not saved."); return; } }
   }
-  diskAsk(true);
-});
-$("disk-ask").addEventListener("submit", ev => {
-  ev.preventDefault(); let name = $("disk-name").value.trim().replace(/[\\/:*?"<>|]+/g, " ").replace(/\s+/g, " ").trim();
-  if (!name) { $("disk-name").focus(); return; }
-  if (!/\.json$/i.test(name)) name += ".json";
-  const url = URL.createObjectURL(new Blob([scnSerial()], { type: "application/json" })), a = document.createElement("a");
+  const name = diskDefault(), url = URL.createObjectURL(new Blob([scnSerial()], { type: "application/json" })), a = document.createElement("a");
   a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
-  diskAsk(false); scnToast(`Saved to disk as ${name}.`);
+  scnToast(`Sent to your browser's downloads as ${name}.`);
 });
-$("disk-no").addEventListener("click", () => { diskAsk(false); scnToast("Not saved."); });
-$("disk-name").addEventListener("keydown", ev => { if (ev.key === "Escape") { ev.preventDefault(); ev.stopPropagation(); diskAsk(false); $("scn-disk").focus(); } });
 // Open from disk replaces all three plans, so it asks once (the Reset pattern), and the second press opens the file chooser.
 const disarmOpen = () => { const r = $("scn-open"); if (!r.dataset.arm) return; delete r.dataset.arm; r.removeAttribute("aria-label"); clearTimeout(r.t); };
 $("scn-open").addEventListener("click", ev => {
-  ev.stopPropagation(); scnArm(false); disarmReset(); disarmClear(); diskAsk(false);
+  ev.stopPropagation(); scnArm(false); disarmReset(); disarmClear();
   const r = $("scn-open");
   if (r.dataset.arm) { disarmOpen(); $("disk-file").value = ""; $("disk-file").click(); }
   else { r.dataset.arm = 1; r.setAttribute("aria-label", "Confirm: opening a file replaces your three plans"); clearTimeout(r.t); r.t = setTimeout(disarmOpen, 6000); }
