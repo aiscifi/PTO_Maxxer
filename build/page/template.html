@@ -684,8 +684,12 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 /* PTO-022, PTO-021: Auto-plan, under the year pills. Label over pills (rows 4 and 12), a text entry (27), a button (18), a status line (36), a text button (23). */
 .auto .pin-h { margin-top: 8px; } .auto .ypills { margin-top: 8px; }
 .auto .au4 { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); }   /* PTO-290: Weekends; the four pills share the line evenly */
-#au-nrow { margin-top: 10px; } #au-nrow .pl { width: auto; }   /* PTO-290 (Lief, chat 63): Days to Use per year, the PTO Days rate boxes */
-#auto[open] { padding-bottom: 6px; } #auto #au-msg { margin-top: 2px; }   /* PTO-290: the bottom trimmed; the result line keeps its held room (PTO-283)  */
+/* PTO-291 (Lief, chat 63): Days to Use is a slider a year, 0 to All, one fixed length whatever the days; the figure at its right */
+.aun { margin-top: 10px; display: grid; gap: 6px; } .aun label { display: grid; grid-template-columns: auto 1fr 3.5ch; align-items: center; gap: 10px; font-size: 12px; }
+.aun label[hidden] { display: none; } .aun input[type=range] { width: 100%; margin: 0; accent-color: var(--ink); cursor: pointer; } .aun input[type=range]:disabled { cursor: default; }
+.aun output { font-family: var(--f-data); font-size: 12px; text-align: right; } .aun .prt { font-size: 11px; color: var(--muted); }
+#auto #au-msg { margin-top: 2px; }   /* PTO-290: the result line keeps its held room (PTO-283) */
+#p-max > .fold:first-of-type > .divlab { margin-top: 4px; } .sugfold > .sugs { margin-top: 6px; }
 .aurow .btn { flex: 1 1 0; }
 .auto .madd { display: block; } .auto .madd[hidden] { display: none; }
 .tag.auto { border-color: currentColor; font-size: 10px; padding: 0 6px; } .tag.auto:empty { display: none; }
@@ -961,37 +965,24 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 
       <!-- PTO-290 (Lief, chat 63): Employer Holidays in Basic, between Your Schedule and Auto Maxxer; each year's list and Your State are folds -->
       <details class="panel" data-g="maxxer" id="p-legal">
-        <summary><h2 class="ph"><span class="pht"><span id="h-legal">Employer Holidays</span></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht"><span id="h-legal">Employer Holidays</span></span><span class="sctl phr"><button type="button" class="sdef" id="hdef" title="Put Employer Holidays back to Federal with no state, as the page opens">Reset</button></span></h2></summary>
         <div class="pkgs" id="hpkg" role="group" aria-label="Employer holiday package"></div>
         <div class="legal" id="legal"></div>
         <details class="fold" id="stfold">
-          <summary class="divlab" title="Click to show or hide Your State"><span>Your State</span></summary>
+          <summary class="divlab" title="Click to show or hide the state field"><span>State specific holidays</span></summary>
         <div class="stsel"><input type="text" id="usst-in" placeholder="Your state (optional)" aria-label="Your state, optional: type its name" autocomplete="off" spellcheck="false"><button type="button" class="mdel" id="usst-x" aria-label="Clear the state" title="Clear the state">&times;</button></div>
         </details>
       </details>
 
-      <details class="panel auto" data-g="maxxer" id="auto" open>
-        <summary><h2 class="ph"><span class="pht"><span id="h-auto">Auto Maxxer</span></span><span class="sctl phr"><button type="button" class="sdef" id="adef" title="Remove the days Auto-plan placed and empty Days to Use">Reset</button></span></h2></summary>
+      <!-- PTO-291 (Lief, chat 63): one PTO Maxxer panel; Auto Maxxer and each year's Maxxer (p-sug<year>, made by the script) are its folds -->
+      <details class="panel" data-g="maxxer" id="p-max" open>
+        <summary><h2 class="ph"><span class="pht"><span id="h-max">PTO Maxxer</span></span><span class="sctl phr"><button type="button" class="sdef" id="adef" title="Reset PTO Maxxer: remove every PTO day placed in the years shown and set Days to Use to All">Reset</button></span></h2></summary>
+        <details class="fold auto" id="auto" open>
+          <summary class="divlab" title="Click to show or hide Auto Maxxer"><span id="h-auto">Auto Maxxer</span></summary>
           <div class="ypills au4" id="au-strat" role="group" aria-label="Strategy"></div>
-          <details class="fold" id="aunf">
-            <summary class="divlab" title="Click to show or hide the days Auto-plan may use in each year"><span>Days to Use</span></summary>
-          <div class="mrow pin-pay pin-rates" id="au-nrow"><span class="prb" id="au-ns"></span></div>
-          </details>
+          <div class="aun" id="au-ns"></div>
           <p class="toast" id="au-msg" role="status"></p>
-      </details>
-      <!-- PTO-272: one PTO Maxxer panel per year (p-sug<year>) is made here by the script -->
-      <details class="panel" data-g="maxxer" id="p-legend" open>
-        <summary><h2 class="ph"><span class="pht"><span id="h-legend">Calendar Legend</span></span></h2></summary>
-        <div class="legend" aria-label="Legend">
-          <span><i class="lg off"></i>Day off</span>
-          <span><i class="lg pto"></i>PTO</span>
-          <span><i class="lg pre"></i>Pre-approved</span>
-          <span><i class="lg leave"></i>Leave/Shutdown</span>
-          <span><i class="lg legal"></i>Holiday</span>
-          <span><i class="lg str"></i>Break</span>
-          <span><i class="lg pers"></i>Reminders</span>
-          <span id="lg-pay"><span class="pbag"><svg class="i" aria-hidden="true"><use href="#i-moneybag"/></svg></span>Payday</span>
-        </div>
+        </details>
       </details>
 
       <div class="search" data-g="events">
@@ -1016,6 +1007,21 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <p class="sources">Future events subject to date confirmation and/or cancellation by the event organizer.</p>
         <p class="sources" id="keepnote"></p>
       </details>
+      <!-- PTO-291 (Lief, chat 63): Calendar Legend in the Events tab -->
+      <details class="panel" data-g="events" id="p-legend" open>
+        <summary><h2 class="ph"><span class="pht"><span id="h-legend">Calendar Legend</span></span></h2></summary>
+        <div class="legend" aria-label="Legend">
+          <span><i class="lg off"></i>Day off</span>
+          <span><i class="lg pto"></i>PTO</span>
+          <span><i class="lg pre"></i>Pre-approved</span>
+          <span><i class="lg leave"></i>Leave/Shutdown</span>
+          <span><i class="lg legal"></i>Holiday</span>
+          <span><i class="lg str"></i>Break</span>
+          <span><i class="lg pers"></i>Reminders</span>
+          <span id="lg-pay"><span class="pbag"><svg class="i" aria-hidden="true"><use href="#i-moneybag"/></svg></span>Payday</span>
+        </div>
+      </details>
+
       <details class="panel" data-g="outputs" id="p-plans" open>
         <summary><h2 class="ph"><span class="pht"><span id="h-plans">Plans</span></span></h2></summary>
         <div class="plans"><div class="scn" id="scn" role="group" aria-label="Scenarios"></div><div class="actions"><button class="btn swap" id="scn-copy" type="button" title="Copy this scenario into another one"><span class="sw-a">Copy to…</span><span class="sw-b" aria-hidden="true">Cancel</span></button><button class="btn swap" id="scn-reset" type="button" title="Put this scenario back to the defaults"><span class="sw-a">Reset</span><span class="sw-b" aria-hidden="true">Confirm</span></button></div></div>

@@ -565,3 +565,9 @@ four steps a side and 80 days are its bounds (three and 60 before).
 `#adef` (`.sdef` in `.sctl.phr`) empties `S.auto.n` and calls `autoUndo`; `#aunf` holds `#au-n<year>` (`.mdate`) in `#au-nl<year>`, shown as
 the PTO Days rate boxes. `S.auto.n` is `{year: n|null}`; a scenario's single figure loads to every year. `T.auto` fills every year's box.
 `#sug-clr<year>` is never disabled: with nothing to clear a click does nothing.
+
+**v0.8.w (chat 63, PTO-291).** `#p-max` (PTO Maxxer) holds `#auto` (`details.fold.auto`) and `#p-sug<year>` (`details.fold.sugfold`,
+"<year> Maxxer"). `#adef` on its title line is the only Maxxer Reset (armed reads Confirm; `disarmSugClr` disarms it): it empties
+`S.auto.n`, drops Auto days, unclicks every non-past PTO day of the years shown. Days to Use: `#au-n<year>` is `input[type=range]`, max
+`aunMax(y)` (days left plus Auto's own), the right end is All (`null`); `#au-no<year>` shows the figure. `#p-legend` is `data-g="events"`,
+last. `#hdef` puts Employer Holidays to Federal with no state. `T.auto` sets each slider (empty = its max).
