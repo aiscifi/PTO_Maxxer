@@ -406,7 +406,7 @@ function buildInputs() {
   // the rate; it holds no state of its own, so the next figure typed above simply takes over, and a year with no
   // figure of its own still follows the year before.
   for (const y of YEARS) {
-    const lab = document.createElement("label"), ri = document.createElement("input"); lab.id = "pin-ratel" + y; lab.append(String(y), ri);
+    const lab = document.createElement("label"), ri = document.createElement("input"); lab.id = "pin-ratel" + y; const pl = document.createElement("span"); pl.className = "pl"; pl.textContent = `${y} Rate`; lab.append(pl, ri);   // PTO-289 (Lief, chat 63)
     ri.type = "text"; ri.className = "mdate"; ri.id = "pin-rate" + y; ri.maxLength = 6; ri.inputMode = "decimal"; ri.autocomplete = "off"; $("pin-rates").appendChild(lab);
     ri.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); ri.blur(); } });
     ri.addEventListener("focus", () => ri.select()); ri.addEventListener("mouseup", e => e.preventDefault());

@@ -681,10 +681,11 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .legal label.before { opacity: .45; cursor: default; }
 .pin-cad { grid-template-columns: 1.5fr 1.15fr 1fr 1fr; margin-top: 12px; }
 .pin-h { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; }
-.pin-pay { gap: 8px; font-size: 12px; margin-top: 8px; }
+.pin-pay { gap: 8px; font-size: 12px; margin-top: 8px; } #pin-payrow { margin-top: 16px; }   /* PTO-289 (Lief, chat 63): more room under the pay-cycle pills */
+.pin-pay .pl { flex: none; width: 76px; font-family: var(--f-body); }   /* PTO-289: one label column, so the 2027 Rate box stands under the First payday box */
 .mrow[hidden] { display: none; }
 /* PTO-129: one accrual rate box per year */
-.pin-rates { flex-wrap: wrap; } .pin-rates[hidden] { display: none; } .pin-rates .prt { flex: 1 0 100%; } .pin-rates .prb { display: flex; gap: 28px; }   /* PTO-288: the note under the boxes; more room between the years */ .pin-rates label { display: inline-flex; align-items: center; gap: 6px; font-family: var(--f-data); } .pin-rates label[hidden] { display: none; }
+.pin-rates { flex-wrap: wrap; } .pin-rates[hidden] { display: none; } .pin-rates .prt { flex: 1 0 100%; } .pin-rates .prb { display: flex; gap: 28px; }   /* PTO-288: the note under the boxes; more room between the years */ .pin-rates label { display: inline-flex; align-items: center; gap: 8px; } .pin-rates label[hidden] { display: none; }
 /* PTO-022, PTO-021: Auto-plan, under the year pills. Label over pills (rows 4 and 12), a text entry (27), a button (18), a status line (36), a text button (23). */
 .auto .pin-h { margin-top: 8px; } .auto .ypills { margin-top: 8px; }
 .auto .au4 { grid-auto-flow: row; grid-template-columns: 1fr 1.45fr .8fr 1fr; }
@@ -694,7 +695,6 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .tag.auto { border-color: currentColor; font-size: 10px; padding: 0 6px; } .tag.auto:empty { display: none; }
 .sugc .tag.auto { margin-top: 2px; } .brk .tag.auto { flex: none; color: var(--streak); }
 .sugc .pnote2 { font-size: 11px; color: var(--muted); } .sugc .pnote2:empty { display: none; } .sug.on .sugc .pnote2 { color: var(--pto-ink); }
-#pin-note { margin-top: 8px; }
 .pchip { display: none; position: absolute; left: 0; right: 0; top: 17px; font-family: var(--f-data); font-size: 8.5px; font-weight: 700; line-height: 1.25; text-align: center; white-space: nowrap; background: color-mix(in srgb, var(--pto) 14%, var(--surface)); color: var(--ink); }
 .day.pay .pchip { display: block; }
 .pchip.r { background: var(--warn); color: var(--surface); }
@@ -941,7 +941,6 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <p class="pnote" id="pin-startn" hidden></p>
         <details class="fold" id="accf">
           <summary class="divlab" title="Open to plan with days that build up each payday; close to have all of a year's days on January 1"><span id="accf-t">Accrual Mode Off</span></summary>
-        <p class="pnote" id="pin-note">Your days build up each payday. Paydays on the calendar show the days you have left on that day.</p>
         <div id="pin-acc">
           <div class="spills pin-cad" role="group" aria-label="How often you are paid">
             <button type="button" id="pc-semi" title="Paid on the 15th and the last day of each month, or the business day before a weekend or Federal holiday">Semi-monthly</button>
@@ -949,8 +948,8 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
             <button type="button" id="pc-weekly" title="Paid every week">Weekly</button>
             <button type="button" id="pc-monthly" title="Paid on the last day of each month, or the business day before a weekend or Federal holiday">Monthly</button>
           </div>
-          <label class="mrow pin-pay" id="pin-payrow">First payday <input type="text" class="mdate" id="pin-pay" maxlength="10" placeholder="mm/dd/yy" inputmode="numeric" autocomplete="off"></label>
-          <div class="mrow pin-pay pin-rates" id="pin-raterow" hidden><span class="prb" id="pin-rates"></span><span class="prt">Accrual rate, days on each payday</span></div>
+          <label class="mrow pin-pay" id="pin-payrow"><span class="pl">First payday</span><input type="text" class="mdate" id="pin-pay" maxlength="10" placeholder="mm/dd/yy" inputmode="numeric" autocomplete="off"></label>
+          <div class="mrow pin-pay pin-rates" id="pin-raterow" hidden><span class="prb" id="pin-rates"></span><span class="prt">Days accrued per payday</span></div>
         </div>
         </details>
       </details>
