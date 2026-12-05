@@ -1179,7 +1179,7 @@ function refreshYear() {
     btn.children[4].textContent = !pd ? "" : pv < 0 ? `${-pv} short` : `${pv} left`; btn.children[4].className = "pchip" + (pd && pv < 0 ? " r" : "");
     const acNote = (ah ? "\nPTO ahead of accrual" : "") + (pd ? `\nPayday: ${plural(pv, "day")} left (${numShow(pd.got)} ${AC.acc ? "accrued" : "available"}, ${pd.used} used)` : "");
     if (bk) cls.push("legal"); else if (dayOff(i)) cls.push("off"); if (!bk && MAND.has(i)) cls.push("leave");
-    if (PTO.has(i)) cls.push("pto"); if (PRE.has(i)) cls.push("pre"); if (inStreak.has(i)) { cls.push("str"); if (inStreak.has(i + 1) && isOff(i + 1) && dowOf(i) !== 6 && CELLS.has(i + 1) && dateOf(i).getMonth() === dateOf(i + 1).getMonth()) cls.push("strj"); } if (streakFirst.has(i)) cls.push("first");
+    if (PTO.has(i)) cls.push("pto"); if (PRE.has(i)) cls.push("pre"); if (inStreak.has(i)) { cls.push("str"); if (inStreak.has(i + 1) && isOff(i + 1) && dowOf(i) !== 6 && CELLS.has(i + 1) && dateOf(i).getMonth() === dateOf(i + 1).getMonth()) cls.push("strj"); if (inStreak.has(i - 1) && isOff(i) && dowOf(i - 1) !== 6 && CELLS.has(i - 1) && dateOf(i - 1).getMonth() === dateOf(i).getMonth()) cls.push("strl"); }   // PTO-277 if (streakFirst.has(i)) cls.push("first");
     if (at(i).some(e => e.pers)) cls.push("pers");
     if (candDays.has(i)) cls.push("cand"); if (selDay === i) cls.push("sel"); const yx = !YS.has(yearOf(i)); if (viewOnly(i) || yx) cls.push("ctx"); if (yx) cls.push("yx");
     btn.className = cls.join(" ");

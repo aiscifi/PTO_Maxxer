@@ -511,15 +511,19 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .day.pto { background: var(--pto); border-color: var(--pto); }
 .day.pto .n, .day.pto .lbl { color: var(--pto-ink); }
 .day.pto::after { content: "PTO"; position: absolute; right: 3px; top: 3px; font-family: var(--f-data); font-size: 8px; font-weight: 600; letter-spacing: .06em; color: var(--pto-ink); opacity: .85; }
-.day.str { box-shadow: inset 0 -4px 0 var(--streak); }
+/* PTO-277 (Lief, chat 65): the stripe is one line under a connected run of days; only its leftmost and rightmost ends sweep up.
+   z-index 0 keeps the stripe (z-index -1) over the cell's fill and under its text. */
+.day.str { z-index: 0; }
+.day.str::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--streak); border-radius: 0 0 3px 3px; z-index: -1; pointer-events: none; }   /* not --focus: blue read as a Federal holiday */
 .day.cand { outline: 2px dashed var(--streak); outline-offset: -3px; }
 .day.sel { outline: 2px solid var(--sel); outline-offset: 1px; z-index: 1; }
 /* PTO-207: on the selected day the preview keeps the outline and the selection is drawn as a ring of the same size */
 .day.sel.cand { outline: 2px dashed var(--streak); outline-offset: -3px; box-shadow: 0 0 0 1px var(--surface), 0 0 0 3px var(--sel); }
-.day.sel.cand.str { box-shadow: inset 0 -4px 0 var(--streak), 0 0 0 1px var(--surface), 0 0 0 3px var(--sel); }
-/* PTO-131: the stripe runs on across the gap to the next day of the same break in the same week */
-.day.strj { overflow: visible; clip-path: inset(-4px); z-index: 1; }
-.day.strj::before { content: ""; position: absolute; left: 100%; bottom: 0; width: 5px; height: 4px; background: var(--streak); pointer-events: none; }   /* not --focus: blue read as a Federal holiday */
+/* PTO-131: the stripe runs on across the gap to the next day of the same break in the same week (strj), and over the left border of
+   the day it reaches (strl); a joined side is square */
+.day.strj, .day.strl { overflow: visible; clip-path: inset(-4px); }
+.day.strj::before { right: -4px; border-bottom-right-radius: 0; }
+.day.strl::before { left: -1px; border-bottom-left-radius: 0; }
 .day.ctx { cursor: default; background: repeating-linear-gradient(135deg, var(--off) 0 5px, var(--off-hatch) 5px 7px); border-color: var(--off-hatch); }
 .day.ctx .n { color: var(--muted); }
 .day .badge { position: absolute; left: 0; bottom: 5px; font-family: var(--f-data); font-size: 9px; font-weight: 700; background: var(--streak); color: var(--surface); padding: 0 3px; border-radius: 0 4px 4px 0; display: none; }
@@ -628,7 +632,6 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .plist .clr:hover { border-color: var(--ink); color: var(--ink); }
 .day.pers { box-shadow: inset 0 0 0 2px var(--c-personal); }
 /* a personal date keeps its pink inset ring; the amber outline means "selected". Two rings, two meanings, two colours. */
-.day.pers.str { box-shadow: inset 0 -4px 0 var(--streak), inset 0 0 0 2px var(--c-personal); }
 .lg.pers { background: var(--surface); border: 2px solid var(--c-personal); }
 /* PTO-095: accrual (the Accruals fold in PTO Days since PTO-281), and paydays on the calendar */
 /* PTO-020, PTO-132: the Starting Date panel, and the balance on that date in PTO Days */
@@ -724,7 +727,6 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after { content: none; } body:not(.xp) .day.pto.pay .top { padding-right: 0; }
 @media (min-width: 901px) { body.xp .day .top { order: -2; } body.xp .pchip { position: static; order: -1; margin: 0 -4px; flex: none; } }
 .day.ahead { box-shadow: inset 0 0 0 2px var(--warn); }
-.day.ahead.str { box-shadow: inset 0 0 0 2px var(--warn), inset 0 -4px 0 var(--streak); }
 .legend .pbag { display: inline-flex; } .legend .pbag .i { width: 14px; height: 14px; }
 .pin-pay input[readonly] { cursor: default; }   /* PTO-288 (Lief, chat 63): the payday box is drawn as the rate boxes, set by the cycle or typed */
 .day .mon { font-family: var(--f-data); font-size: 8px; font-weight: 600; letter-spacing: .06em; color: var(--muted); }
