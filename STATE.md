@@ -28,7 +28,7 @@ it at 60 lines. Last updated: 12/03/2026, chat 62 (v0.8.r).
 
 ## Waiting on Lief
 
- Recorded, not built (0.8): PTO-271 (split Your Schedule), 276 (card hover outline), 277 (break stripe). The sweep, on his word.
+Recorded, not built (0.8): PTO-271 (split Your Schedule), 276 (card hover outline), 277 (break stripe). The sweep, on his word.
 
 Build order, one publish each (he was shown it and closed without changing it):
 1. Done (v0.8.c, revised v0.8.d). PTO-204: year pills 2027, 2028 (toggle, one or both), 2029 inactive replace Full Year; 2027
