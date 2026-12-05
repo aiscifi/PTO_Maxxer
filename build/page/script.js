@@ -761,7 +761,7 @@ const calTop = () => $("year").querySelector(".month:not([hidden])")?.scrollInto
 // One group of panels at a time on wide screens (the CSS reads data-tab; below 901px it ignores it).
 // A group's main panel opens the first time its tab is shown, so a tab never opens on a closed title.
 // Each tab keeps its own place in the pane.
-{ const LEFT = $("lpane"), TABS = [...$("ltabs").children], FIRST = { events: "p-cats" }, top = {};
+{ const LEFT = $("lpane"), TABS = [...$("ltabs").children], FIRST = {}, top = {};
   const setTab = (t, focus) => {
     const from = LEFT.dataset.tab; if (from === t) return;
     top[from] = LEFT.scrollTop; LEFT.dataset.tab = t;
@@ -944,12 +944,20 @@ function bankSync() { prune(); renderSchedule(); syncPkg(); }   // Employer Holi
 const usReset = () => { US_HID.clear(); US_CAL.clear(); for (const h of BANK) S.bank[h.id] = !!INBANK[h.id]; bankSync(); };   // back to the set made in Inputs (Lief, chat 39)
 const usNone = () => { US_CAL.clear(); for (const h of BANK) { S.bank[h.id] = false; US_HID.add(h.id); } US_HID.add("in"); bankSync(); };
 // The fixed header of the Events tab: each piece sticks just under the one above it.
-function fixTops() { let top = getComputedStyle($("ltabs")).position === "sticky" ? $("ltabs").offsetHeight : 0;
-  for (const n of [document.querySelector('.left > .search[data-g="events"]'), document.querySelector("#p-cats > summary"), $("tree-fix")]) { if (!n || !n.offsetHeight) continue; n.style.top = top + "px"; top += n.offsetHeight; }
+// PTO-295: the search bar sits under the tabs; the lists' head (tree-fix) sits at the top of the Event configuration window.
+function fixTops() { const sb = document.querySelector('.left > .search[data-g="events"]'); if (sb) sb.style.top = (getComputedStyle($("ltabs")).position === "sticky" ? $("ltabs").offsetHeight : 0) + "px";
+  let top = $("tree-fix").offsetHeight;
   // An open category row, and the open subcategory under it, hold their place below the divider while their list scrolls, so
   // they cannot read as members of Current List (Lief, chat 38). One row per level is open, so at most three stack.
   for (const lv of [0, 1, 2]) { const n = document.querySelector(`#tree .node.open.l${lv}`); if (!n) continue; n.style.top = top + "px"; top += n.offsetHeight; } }
-addEventListener("resize", fixTops); $("p-cats").addEventListener("toggle", fixTops);
+addEventListener("resize", fixTops);
+// PTO-295 (Lief, chat 63): Event configuration and Sources and Notes open from the menu as windows (row 39): the close mark, Escape
+// or a click outside closes them.
+{ const win = id => { const w = $(id); w.querySelector(".win-x").addEventListener("click", () => w.close());
+    w.addEventListener("click", ev => { if (ev.target === w) w.close(); }); w.addEventListener("close", () => $("menu-b").focus()); return w; };
+  const ev = win("evwin"), nt = win("notewin");
+  $("menu-ev").addEventListener("click", () => { $("menu").hidden = true; $("menu-b").setAttribute("aria-expanded", "false"); ev.showModal(); fixTops(); });
+  $("menu-notes").addEventListener("click", () => { $("menu").hidden = true; $("menu-b").setAttribute("aria-expanded", "false"); nt.showModal(); }); }
 function renderTree() {
   for (const k of [...TOPSET.keys()]) if (!OPEN.has(k)) TOPSET.delete(k);   // a closed list regroups when it opens again
   const el = $("tree"), fx = $("tree-top"); el.innerHTML = ""; fx.innerHTML = "";
@@ -2544,7 +2552,7 @@ function diagReport() {
   const d = el => el ? `${el.tagName.toLowerCase()}${el.id ? "#" + el.id : ""}${typeof el.className === "string" && el.className ? "." + el.className.trim().split(/\s+/).join(".") : ""}` : "nothing";
   const out = [`PTO Maxxer ${BUILD} state report, ${new Date().toLocaleString("en-US")}`, `window ${innerWidth} x ${innerHeight}, zoom ${Math.round(devicePixelRatio * 100) / 100}, body class "${document.body.className}", left tab ${$("lpane").dataset.tab || "-"}`,
     `focus on ${d(document.activeElement)}; request window ${$("reqwin").open ? "open" : "closed"}; inert: ${[...document.querySelectorAll("[inert]")].map(d).join(", ") || "none"}; scenario ${SCN.cur}${SCN.arm ? " (copy armed)" : ""}`];
-  for (const sel of ["#scn > :nth-child(2)", "#scn-copy", "#scn-reset", "#theme", "#menu-b", "#ltabs [data-t=outputs]", "#view", "#clear", "#ph-left", "#ltabs [data-t=inputs]"]) {
+  for (const sel of ["#scn > :nth-child(2)", "#scn-copy", "#scn-reset", "#theme", "#menu-b", "#ltabs [data-t=outputs]", "#view", "#clear", "#ph-left", "#ltabs [data-t=max]"]) {
     const e = document.querySelector(sel); if (!e) { out.push(`${sel}: not on the page`); continue; }
     const r = e.getBoundingClientRect(), c = getComputedStyle(e), x = r.left + r.width / 2, y = r.top + r.height / 2;
     const stack = document.elementsFromPoint(x, y), top = stack[0], ok = top && (top === e || e.contains(top));

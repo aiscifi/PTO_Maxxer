@@ -250,7 +250,7 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .pkgs input:focus-visible + label { outline: 2px solid var(--focus); outline-offset: -2px; }
 #legal { display: flex; flex-direction: column; margin-top: 6px; max-height: 460px; overflow-y: auto; scrollbar-gutter: stable; padding-right: 4px; } /* id, not .legal: holiday cells also carry .legal */
 /* PTO-185: the state field (text entry, row 27); the state's schedule is one more segment. PTO-293/294: no remove mark; the Add / Clear pill */
-.stsel { display: flex; align-items: center; gap: 4px; margin-top: 8px; }
+.stsel { display: flex; align-items: center; gap: 10px; margin-top: 11px; }   /* PTO-295: 10px to the pill, 3px more under the divider */
 .stsel input, .stf input { flex: 1 1 0; min-width: 0; padding: 6px 9px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--ink); font-size: 13px; }
 /* PTO-293 (Lief, chat 63): an Add / Clear pill (row 21) after the field, its width held; the state's own days listed under it */
 .stsel .stadd { flex: none; min-width: 52px; } .stsel .stadd:disabled { opacity: .35; cursor: default; border-color: var(--line); color: var(--muted); }
@@ -389,12 +389,11 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .sec { display: flex; flex-direction: column; gap: 1px; }
 .node.open { position: sticky; z-index: 3; background: var(--surface); } .node.open.l1 { z-index: 2; } .node.open.l2 { z-index: 1; }   /* a deeper row leaves beneath its parent */   /* top set by fixTops */
 .tree-rule { border-top: 1px solid var(--line); margin: 5px 0 0; }
-/* Fixed header of the Events tab (Lief, chat 38): the search bar, the title with its count, the year pills, Current List and its
+/* Fixed header of the Events lists (Lief, chat 38; in the Event configuration window since PTO-295): the year pills, Current List and its
    divider stay in view; every list scrolls beneath. script.js (fixTops) sets each `top` from the heights above it. */
-.left > .search[data-g="events"], #p-cats > summary, .tree-fix { position: sticky; z-index: 4; }
+.left > .search[data-g="events"], .tree-fix { position: sticky; z-index: 4; }
 .left > .search[data-g="events"] { z-index: 6; background: var(--bg); padding-bottom: 14px; margin-bottom: -14px; }
-#p-cats > summary, .tree-fix { background: var(--surface); }
-#p-cats > summary { padding-top: 14px; margin-top: -14px; }
+.tree-fix { background: var(--surface); }
 .tree-fix #tree-top { margin-top: 8px; } #tree { margin-top: 4px; }
 .tree-hint { padding-left: 24px; margin: 0 0 4px; }
 .sw { width: 12px; height: 12px; border-radius: 4px; background: var(--c); display: inline-block; flex: none; }
@@ -446,7 +445,7 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
   .ltabs button:hover { color: var(--ink); }
   .ltabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
   .ltabs button:focus-visible { outline-offset: -2px; }
-  .left[data-tab="inputs"] > .panel:not([data-g="inputs"]), .left[data-tab="maxxer"] > .panel:not([data-g="maxxer"]), .left[data-tab="events"] > .panel:not([data-g="events"]), .left[data-tab="outputs"] > .panel:not([data-g="outputs"]) { display: none; }
+  .left:not([data-tab="maxxer"]) > .advf, .left[data-tab="max"] > .panel:not([data-g="max"]), .left[data-tab="maxxer"] > .panel:not([data-g="maxxer"]), .left[data-tab="events"] > .panel:not([data-g="events"]), .left[data-tab="outputs"] > .panel:not([data-g="outputs"]) { display: none; }
   #legal, .sugs, .sel-list { max-height: none; overflow: visible; padding-right: 0; }
   .sel-list h4 { top: 37px; }   /* under the tabs, which are the pane's sticky head now */
   /* The scroll bars are 6px, and the side panes show theirs only while the pointer is in the pane
@@ -774,6 +773,10 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .win-f { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 10px 16px 12px; border-top: 1px solid var(--line); }
 .win-f .toast { margin: 0 0 0 6px; flex: 1 1 200px; }
 @media (max-width: 700px) { .win-b { grid-template-columns: 1fr; } }
+/* PTO-295: the menu's windows (row 39), one column at the left pane's measure; Event configuration keeps its height as its lists open */
+.win.wn { width: min(480px, calc(100vw - 32px)); } .win.wn .win-b { display: block; } #evwin[open] { height: calc(100vh - 48px); }
+#evwin .win-b { padding-top: 0; } #evwin .tree-fix { top: 0; padding-top: 6px; } .win.wn .sources:first-child { margin-top: 0; }
+.advf > .divlab { margin-top: 0; } .advb { display: flex; flex-direction: column; gap: 14px; margin-top: 14px; }
 /* PTO-145: the state report, a debugging aid opened with Ctrl+Alt+D. Bottom left, because the left side keeps working when the right does not. */
 #diag { position: fixed; z-index: 200; left: 12px; bottom: 12px; width: min(560px, calc(100vw - 24px)); max-height: 60vh; overflow: auto; padding: 10px 12px; border: 2px solid var(--ink); border-radius: var(--r); background: var(--surface); color: var(--ink); font-family: var(--f-data); font-size: 11px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; box-shadow: 0 12px 40px rgba(0, 0, 0, .35); }
 @media print {
@@ -876,6 +879,8 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
     <div class="brand"><h1 id="title">PTO Maxxer</h1><span class="ver" id="ver"></span></div>
     <div class="mnav" id="mnav"><button class="nbtn" id="menu-b" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="menu" title="Menu" aria-label="Menu"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button><button class="nbtn" id="theme" type="button"><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg></button>
       <div class="menu" id="menu" role="menu" aria-label="Menu" hidden>
+        <button type="button" role="menuitem" id="menu-ev" aria-haspopup="dialog">Event configuration</button>
+        <button type="button" role="menuitem" id="menu-notes" aria-haspopup="dialog">Sources and Notes</button>
         <button type="button" role="menuitem" aria-disabled="true" title="Save and restore all plans to a local drive. Coming in v0.9">Account<small>v0.9</small></button>
         <button type="button" role="menuitemcheckbox" id="menu-dark" aria-checked="false">Dark Mode<small id="menu-dark-s">Off</small></button>
         <button type="button" role="menuitem" aria-disabled="true" title="Coming in v0.9">Tip Jar<small>v0.9</small></button>
@@ -889,62 +894,10 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
     <aside class="left" id="lpane" data-tab="maxxer">
       <div class="ltabs" id="ltabs" role="tablist" aria-label="Left pane">
         <button type="button" role="tab" data-t="maxxer" aria-selected="true">Basic</button>
-        <button type="button" role="tab" data-t="inputs" aria-selected="false" tabindex="-1">Advanced</button>
+        <button type="button" role="tab" data-t="max" aria-selected="false" tabindex="-1">PTO Maxxer</button>
         <button type="button" role="tab" data-t="events" aria-selected="false" tabindex="-1">Events</button>
         <button type="button" role="tab" data-t="outputs" aria-selected="false" tabindex="-1">Save</button>
       </div>
-      <details class="panel" data-g="inputs" id="p-start" open>
-        <summary><h2 class="ph"><span class="pht"><span id="h-start">Calendar View</span></span></h2></summary>
-        <p class="pnote" id="st-note"></p>
-        <div class="spills start-mode" id="st-pills" role="group" aria-label="The year shown, or where the plan starts">
-          <button type="button" id="st-date" title="Plan from a date you choose">Specific Date</button>
-        </div>
-        <div class="start-row" id="st-row" hidden>
-          <span class="start-l">Start on</span>
-          <span class="pdate"><input type="text" id="st-in" maxlength="10" placeholder="mm/dd/yy" inputmode="numeric" autocomplete="off" aria-label="Start date, mm/dd/yy"><button type="button" id="st-today" title="Use today's date" aria-label="Use today's date"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5 1.5v3M11 1.5v3"/><circle cx="8" cy="10.2" r="1.7" fill="currentColor" stroke="none"/></svg></button></span>
-        </div>
-        <div class="start-ask" id="st-ask" hidden><span id="st-askt" role="status"></span><button type="button" class="btn" id="st-ok">Confirm</button></div>
-      </details>
-      <details class="panel" data-g="inputs" id="p-special">
-        <summary><h2 class="ph"><span class="pht"><span id="h-special">Special PTO</span></span></h2></summary>
-        <p class="pnote">Time off that is already set. It shows greyed in PTO Requests and My plan, and stays out of the HR request.</p>
-        <div class="spills sx-mode" role="group" aria-label="Kind of time off">
-          <button type="button" id="sx-pre" title="PTO days that are already approved">Pre-approved</button>
-          <button type="button" id="sx-mand" title="Leave, or days your employer closes">Leave/Shutdown</button>
-        </div>
-        <div id="sx-pre-box">
-          <p class="pnote">PTO days already approved. They count against your balance.</p>
-          <form class="pre-add" id="pre-form" autocomplete="off">
-            <label class="pre-f"><span class="pin-h">First day</span><input type="text" id="pre-a" inputmode="numeric" maxlength="10" placeholder="mm/dd/yy" aria-describedby="pre-err" title="A single day, or the first day of a range. Only workdays are kept: non-workdays and holidays are skipped."></label>
-            <label class="pre-f"><span class="pin-h">Last day <i>(optional)</i></span><span class="pdate"><input type="text" id="pre-b" inputmode="numeric" maxlength="10" placeholder="mm/dd/yy" aria-describedby="pre-err" title="Leave empty for a single day"><button type="submit" id="pre-go" tabindex="-1" aria-label="Add" title="Press Enter to add">&#9166;</button></span></label>
-          </form>
-          <p class="perr" id="pre-err" role="status"></p>
-          <ul class="plist prelist" id="pre-list"></ul>
-        </div>
-        <div class="mand" id="mand" hidden>
-          <p class="pnote" id="mand-note" role="status">Leave, or days your employer closes. They cost no PTO.</p>
-          <div class="pin-h sx-lab">Template</div>
-          <div class="mpills" role="group" aria-label="Leave/Shutdown template">
-            <button type="button" class="swap" id="mp-custom" title="Start your own list of breaks"><span class="sw-a">Custom</span><span class="sw-b" aria-hidden="true">Confirm</span></button>
-            <button type="button" class="swap" id="mp-teacher" title="Fill in a school year's breaks, then edit the dates"><span class="sw-a">Teacher</span><span class="sw-b" aria-hidden="true">Confirm</span></button>
-            <button type="button" class="swap" id="mp-manu" title="Fill in plant shutdowns, then edit the dates"><span class="sw-a">Manufacturer</span><span class="sw-b" aria-hidden="true">Confirm</span></button>
-          </div>
-          <div id="mand-list"></div>
-          <button type="button" class="madd" id="mand-add">+ Add a break</button>
-        </div>
-      </details>
-
-      <details class="panel" data-g="inputs" id="p-pers">
-        <summary><h2 class="ph"><span class="pht"><span id="h-pers">Personal Reminders</span></span></h2></summary>
-        <p class="pnote">Reminders only. Click PTO to add to calendar.</p>
-        <form class="padd" id="pers-form" data-default="Personal reminder" autocomplete="off">
-          <span class="pdate"><input type="text" id="pers-date" inputmode="numeric" placeholder="mm/dd" maxlength="5" aria-label="Month and day, mm/dd" aria-describedby="pers-err"><button type="submit" id="pers-go" tabindex="-1" aria-label="Add this date" title="Press Enter to add">⏎</button></span>
-          <input type="text" id="pers-name" maxlength="60" placeholder="B-day/Anniv (optional)" aria-label="What it is (optional)">
-        </form>
-        <p class="perr" id="pers-err" role="status"></p>
-        <ul class="plist" id="pers-list"></ul>
-      </details>
-
       <details class="panel" data-g="maxxer" id="p-days" open>
         <summary><h2 class="ph"><span class="pht"><span id="h-days">PTO Days</span></span><span class="sctl phr"><button type="button" class="sdef" id="pdef" title="Put PTO Days back to the figures and the accrual settings the page opens with">Reset</button></span></h2></summary>
         <div class="meter" id="meter" role="group" aria-label="PTO balance"></div>
@@ -992,8 +945,66 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         </details>
       </details>
 
+      <!-- PTO-295 (Lief, chat 63): the three Advanced panels in Basic under Employer Holidays, in a fold closed at first; no Advanced tab -->
+      <details class="advf" id="advf" data-g="maxxer">
+        <summary class="divlab" title="Click to show or hide Calendar View, Special PTO and Personal Reminders"><span>Advanced</span></summary>
+        <div class="advb">
+        <details class="panel" data-g="maxxer" id="p-start" open>
+          <summary><h2 class="ph"><span class="pht"><span id="h-start">Calendar View</span></span></h2></summary>
+          <p class="pnote" id="st-note"></p>
+          <div class="spills start-mode" id="st-pills" role="group" aria-label="The year shown, or where the plan starts">
+            <button type="button" id="st-date" title="Plan from a date you choose">Specific Date</button>
+          </div>
+          <div class="start-row" id="st-row" hidden>
+            <span class="start-l">Start on</span>
+            <span class="pdate"><input type="text" id="st-in" maxlength="10" placeholder="mm/dd/yy" inputmode="numeric" autocomplete="off" aria-label="Start date, mm/dd/yy"><button type="button" id="st-today" title="Use today's date" aria-label="Use today's date"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5 1.5v3M11 1.5v3"/><circle cx="8" cy="10.2" r="1.7" fill="currentColor" stroke="none"/></svg></button></span>
+          </div>
+          <div class="start-ask" id="st-ask" hidden><span id="st-askt" role="status"></span><button type="button" class="btn" id="st-ok">Confirm</button></div>
+        </details>
+        <details class="panel" data-g="maxxer" id="p-special">
+          <summary><h2 class="ph"><span class="pht"><span id="h-special">Special PTO</span></span></h2></summary>
+          <p class="pnote">Time off that is already set. It shows greyed in PTO Requests and My plan, and stays out of the HR request.</p>
+          <div class="spills sx-mode" role="group" aria-label="Kind of time off">
+            <button type="button" id="sx-pre" title="PTO days that are already approved">Pre-approved</button>
+            <button type="button" id="sx-mand" title="Leave, or days your employer closes">Leave/Shutdown</button>
+          </div>
+          <div id="sx-pre-box">
+            <p class="pnote">PTO days already approved. They count against your balance.</p>
+            <form class="pre-add" id="pre-form" autocomplete="off">
+              <label class="pre-f"><span class="pin-h">First day</span><input type="text" id="pre-a" inputmode="numeric" maxlength="10" placeholder="mm/dd/yy" aria-describedby="pre-err" title="A single day, or the first day of a range. Only workdays are kept: non-workdays and holidays are skipped."></label>
+              <label class="pre-f"><span class="pin-h">Last day <i>(optional)</i></span><span class="pdate"><input type="text" id="pre-b" inputmode="numeric" maxlength="10" placeholder="mm/dd/yy" aria-describedby="pre-err" title="Leave empty for a single day"><button type="submit" id="pre-go" tabindex="-1" aria-label="Add" title="Press Enter to add">&#9166;</button></span></label>
+            </form>
+            <p class="perr" id="pre-err" role="status"></p>
+            <ul class="plist prelist" id="pre-list"></ul>
+          </div>
+          <div class="mand" id="mand" hidden>
+            <p class="pnote" id="mand-note" role="status">Leave, or days your employer closes. They cost no PTO.</p>
+            <div class="pin-h sx-lab">Template</div>
+            <div class="mpills" role="group" aria-label="Leave/Shutdown template">
+              <button type="button" class="swap" id="mp-custom" title="Start your own list of breaks"><span class="sw-a">Custom</span><span class="sw-b" aria-hidden="true">Confirm</span></button>
+              <button type="button" class="swap" id="mp-teacher" title="Fill in a school year's breaks, then edit the dates"><span class="sw-a">Teacher</span><span class="sw-b" aria-hidden="true">Confirm</span></button>
+              <button type="button" class="swap" id="mp-manu" title="Fill in plant shutdowns, then edit the dates"><span class="sw-a">Manufacturer</span><span class="sw-b" aria-hidden="true">Confirm</span></button>
+            </div>
+            <div id="mand-list"></div>
+            <button type="button" class="madd" id="mand-add">+ Add a break</button>
+          </div>
+        </details>
+
+        <details class="panel" data-g="maxxer" id="p-pers">
+          <summary><h2 class="ph"><span class="pht"><span id="h-pers">Personal Reminders</span></span></h2></summary>
+          <p class="pnote">Reminders only. Click PTO to add to calendar.</p>
+          <form class="padd" id="pers-form" data-default="Personal reminder" autocomplete="off">
+            <span class="pdate"><input type="text" id="pers-date" inputmode="numeric" placeholder="mm/dd" maxlength="5" aria-label="Month and day, mm/dd" aria-describedby="pers-err"><button type="submit" id="pers-go" tabindex="-1" aria-label="Add this date" title="Press Enter to add">⏎</button></span>
+            <input type="text" id="pers-name" maxlength="60" placeholder="B-day/Anniv (optional)" aria-label="What it is (optional)">
+          </form>
+          <p class="perr" id="pers-err" role="status"></p>
+          <ul class="plist" id="pers-list"></ul>
+        </details>
+        </div>
+      </details>
+
       <!-- PTO-291 (Lief, chat 63): one PTO Maxxer panel; Auto Maxxer and each year's Maxxer (p-sug<year>, made by the script) are its folds -->
-      <details class="panel" data-g="maxxer" id="p-max" open>
+      <details class="panel" data-g="max" id="p-max" open>
         <summary><h2 class="ph"><span class="pht"><span id="h-max">PTO Maxxer</span></span><span class="sctl phr"><button type="button" class="sdef" id="adef" title="Reset PTO Maxxer: remove every PTO day placed in the years shown and set Days to Use to All">Reset</button></span></h2></summary>
         <details class="fold auto" id="auto" open>
           <summary class="divlab" title="Click to show or hide Auto Maxxer"><span id="h-auto">Auto Maxxer</span></summary>
@@ -1010,20 +1021,6 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
       <details class="panel" data-g="events" id="p-detail" open>
         <summary><h2 class="ph"><span class="pht"><span id="h-detail">Day details</span></span></h2></summary>
         <section class="detail" id="detail" aria-live="polite"></section>
-      </details>
-      <details class="panel" data-g="events" id="p-cats">
-        <summary><h2 class="ph"><span class="pht"><span id="h-cats">Events</span></span></h2></summary>
-        <div class="tree-fix" id="tree-fix">
-          <div class="tree" id="tree-top"></div>
-        </div>
-        <div class="tree" id="tree"></div>
-      </details>
-
-      <details class="panel" data-g="events" id="p-notes">
-        <summary><h2 class="ph"><span class="pht"><span id="h-notes">Sources and Notes</span></span></h2></summary>
-        <p class="sources">Dates come from the calendarr.com <a href="https://www.calendarr.com/united-states/observances-2027/" target="_blank" rel="noopener">2027</a> and <a href="https://www.calendarr.com/united-states/observances-2028/" target="_blank" rel="noopener">2028</a> lists, the <a href="https://www.un.org/en/observances/list-days-weeks" target="_blank" rel="noopener">UN list of international days</a> (days calendarr lacks are tagged UN) and a short set of religious and cultural dates calendarr lacks (tagged added; Hindu dates are approximate). Holidays abroad and state or provincial holidays come from the open-source date-holidays dataset; the UK uses England's list, and Washington's Native American Heritage Day was added by hand. Observance months come from Wikipedia's <a href="https://en.wikipedia.org/wiki/List_of_month-long_observances" target="_blank" rel="noopener">list of month-long observances</a> and its list of US presidential proclamations. Sporting events come from league and NCAA announcements; dates marked projected are not yet announced. Astronomical events come from IMO, NAOJ and timeanddate.com eclipse lists; supermoons use the 90%-of-perigee rule. Same-day duplicates are merged into one entry; search still finds the other names. Categories were assigned by keyword and then reviewed by hand; a few days may still be misfiled.</p>
-        <p class="sources">Future events subject to date confirmation and/or cancellation by the event organizer.</p>
-        <p class="sources" id="keepnote"></p>
       </details>
       <!-- PTO-291 (Lief, chat 63): Calendar Legend in the Events tab -->
       <details class="panel" data-g="events" id="p-legend" open>
@@ -1068,6 +1065,24 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 </div>
 
 <div id="diag" hidden></div>
+<!-- PTO-295 (Lief, chat 63): Event configuration (the Events panel until v0.8.27) and Sources and Notes are windows opened from the menu -->
+<dialog class="win wn" id="evwin" aria-labelledby="evwin-h">
+  <div class="win-h"><h2 id="evwin-h">Event configuration</h2><button class="win-x" type="button" aria-label="Close">×</button></div>
+  <div class="win-b" id="p-cats">
+        <div class="tree-fix" id="tree-fix">
+          <div class="tree" id="tree-top"></div>
+        </div>
+        <div class="tree" id="tree"></div>
+  </div>
+</dialog>
+<dialog class="win wn" id="notewin" aria-labelledby="notewin-h">
+  <div class="win-h"><h2 id="notewin-h">Sources and Notes</h2><button class="win-x" type="button" aria-label="Close">×</button></div>
+  <div class="win-b">
+        <p class="sources">Dates come from the calendarr.com <a href="https://www.calendarr.com/united-states/observances-2027/" target="_blank" rel="noopener">2027</a> and <a href="https://www.calendarr.com/united-states/observances-2028/" target="_blank" rel="noopener">2028</a> lists, the <a href="https://www.un.org/en/observances/list-days-weeks" target="_blank" rel="noopener">UN list of international days</a> (days calendarr lacks are tagged UN) and a short set of religious and cultural dates calendarr lacks (tagged added; Hindu dates are approximate). Holidays abroad and state or provincial holidays come from the open-source date-holidays dataset; the UK uses England's list, and Washington's Native American Heritage Day was added by hand. Observance months come from Wikipedia's <a href="https://en.wikipedia.org/wiki/List_of_month-long_observances" target="_blank" rel="noopener">list of month-long observances</a> and its list of US presidential proclamations. Sporting events come from league and NCAA announcements; dates marked projected are not yet announced. Astronomical events come from IMO, NAOJ and timeanddate.com eclipse lists; supermoons use the 90%-of-perigee rule. Same-day duplicates are merged into one entry; search still finds the other names. Categories were assigned by keyword and then reviewed by hand; a few days may still be misfiled.</p>
+        <p class="sources">Future events subject to date confirmation and/or cancellation by the event organizer.</p>
+        <p class="sources" id="keepnote"></p>
+  </div>
+</dialog>
 <dialog class="win" id="reqwin" aria-labelledby="reqwin-h">
   <div class="win-h"><h2 id="reqwin-h">PTO Summary</h2><button class="win-x" id="reqwin-x" type="button" aria-label="Close">×</button></div>
   <div class="win-b" id="reqwin-b">
