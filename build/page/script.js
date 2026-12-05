@@ -1092,32 +1092,6 @@ function renderPersonal() {
 const persErr = (msg, el) => { $("pers-err").textContent = msg; if (el) { el.setAttribute("aria-invalid", "true"); el.focus(); } };
 $("pers-date").addEventListener("input", ev => { const el = ev.target, v = maskDate(el.value, (ev.inputType || "").startsWith("delete"));
   if (v !== el.value) el.value = v; el.removeAttribute("aria-invalid"); $("pers-err").textContent = ""; $("pers-go").classList.toggle("ready", !!persValid(v)); });
-// PTO-146 (Lief, chat 65): a date picker that the field does not depend on. The field stays typed (mm/dd); the calendar button drops a
-// month of the reminder's year (the first year shown) under it; a day click writes mm/dd into the field and moves to the name, and
-// Enter adds the reminder as before. Escape, the button again or a click outside closes it.
-const PICK = { m: 0 };
-function pickPaint() {
-  const y = homeY(), m = PICK.m, a = dayIndex(y, m, 1), n = new Date(y, m + 1, 0).getDate(), cur = persValid($("pers-date").value);
-  const days = [], lead = dowOf(a); for (let k = 0; k < lead; k++) days.push("<i></i>");
-  for (let d = 1; d <= n; d++) { const w = dowOf(a + d - 1), has = PERS.some(p => p.m === m + 1 && p.d === d && persShown(p)), on = !!cur && cur.m === m + 1 && cur.d === d;
-    days.push(`<button type="button" data-d="${d}" class="${w === 0 || w === 6 ? "we" : ""}${has ? " has" : ""}" aria-pressed="${on}" aria-label="${MNAMES[m]} ${d}${has ? ", has a reminder" : ""}">${d}</button>`); }
-  $("pers-pick").innerHTML = `<div class="dph"><button type="button" data-step="-1" aria-label="Previous month"${m === 0 ? " disabled" : ""}>‹</button><span>${MNAMES[m]} ${y}</span><button type="button" data-step="1" aria-label="Next month"${m === 11 ? " disabled" : ""}>›</button></div>`
-    + `<div class="dpg">${["S","M","T","W","T","F","S"].map(x => `<span>${x}</span>`).join("")}${days.join("")}</div>`;
-}
-function pickShow(open) {
-  const box = $("pers-pick"), b = $("pers-cal");
-  if (open) { const v = persValid($("pers-date").value), t = dateOf(TODAY_I); PICK.m = v ? v.m - 1 : t.getFullYear() === homeY() ? t.getMonth() : 0; pickPaint(); }
-  box.hidden = !open; b.setAttribute("aria-expanded", open);
-  if (open) (box.querySelector('.dpg button[aria-pressed="true"]') || box.querySelector(".dpg button"))?.focus();
-}
-$("pers-cal").addEventListener("click", () => pickShow($("pers-pick").hidden));
-$("pers-pick").addEventListener("click", ev => {
-  const st = ev.target.closest("button[data-step]"); if (st) { PICK.m = Math.min(11, Math.max(0, PICK.m + +st.dataset.step)); pickPaint(); $("pers-pick").querySelector(`button[data-step="${st.dataset.step}"]:not(:disabled)`)?.focus(); return; }
-  const d = ev.target.closest("button[data-d]"); if (!d) return;
-  const f = $("pers-date"); f.value = mmdd(PICK.m + 1, +d.dataset.d); f.dispatchEvent(new Event("input", { bubbles: true })); pickShow(false); $("pers-name").focus();
-});
-$("pers-pick").addEventListener("keydown", ev => { if (ev.key === "Escape") { ev.stopPropagation(); pickShow(false); $("pers-cal").focus(); } });
-document.addEventListener("pointerdown", ev => { if (!$("pers-pick").hidden && !ev.target.closest(".pdate")) pickShow(false); });
 $("pers-form").addEventListener("submit", ev => {
   ev.preventDefault(); const d = $("pers-date"), nm = $("pers-name"), v = persValid(d.value);
   if (!d.value) return persErr("Type a month and day first, like 03/12.", d);
@@ -1470,32 +1444,18 @@ function holdSync() {
   const segs = segments(); syncTitles(segs); for (const G of SUGS) G.label = cardName(G);
 }
 let sugFocus = null, sugQuiet = null;
-// PTO-200 (Lief, chats 41 and 65): an event named in settings card_no_pto has a card of its own on each of its days, listed in date
-// order, that never takes a PTO day: no chevrons, a centre that answers no click, no request, no stop, not seen by Auto-plan. A unique
-// exception to section 2 of docs/pto-rules.md. Shown while the event is On calendar; stepped to On Planner or Official it follows the rules.
-const NOPTO = (META.cardNoPto || []).map(n => [...BY_ID.values()].find(e => e.n === n)).filter(Boolean);
-const noPtoDays = y => NOPTO.filter(e => e.tier === T_ON).flatMap(e => (DAYS_OF.get(e.id) || []).filter(i => yearOf(i) === y && inRange(i) && !isPast(i)).map(i => ({ e, i }))).sort((a, b) => a.i - b.i);
-function noPtoCard(el, { e, i }) {
-  const when = short(i).replace(/,? \d{4}$/, ""), hd = document.createElement("h3"); hd.className = "sughead"; hd.textContent = `${e.n} · ${when}`;
-  const card = document.createElement("div"); card.className = "sug rest nopto"; card.setAttribute("role", "group"); card.setAttribute("aria-label", `${e.n}, ${when}, no PTO day`);
-  const pips = () => `<span class="pips" aria-hidden="true">${"<span class=\"pip none\"></span>".repeat(4)}</span>`, ic = iconFor(e);
-  card.innerHTML = `${pips()}<div class="sugc" title="${esc(e.n)}: a card of its own, with no PTO day"><span class="ratio">${ic ? svgIcon(ic) : ""}</span><span class="when">${esc(when)}</span><span class="cost">No PTO day</span></div>${pips()}`;
-  el.append(hd, card);
-}
 const sugPast = G => Math.max(G.b ?? G.to, G.to) < TODAY_I;
 function renderSugs() {
   // PTO-272: each year's cards in its own panel, PTO Maxxer - <year>; the panel's title carries the year and its starting date
   const B = balance(), live = liveYears(), listed = {};
   for (const y of YEARS) { $("sugs" + y).innerHTML = ""; $("p-sug" + y).hidden = !YF.sug.has(y) || !live.includes(y); $("h-sug" + y).textContent = `${y} Maxxer${yearFrom(y)}`; }
   const none = y => `<p class="note">No bridges next to your holidays in ${y} at this setting.</p>`;
-  let band = null, bandOf = null, lastY = null; const segs = segments(), np = {};   // np: each year's PTO-200 cards still to place
-  for (const y of YEARS) np[y] = YF.sug.has(y) && live.includes(y) ? noPtoDays(y) : [];
-  const npUpTo = (y, at) => { while (np[y].length && np[y][0].i < at) { noPtoCard($("sugs" + y), np[y].shift()); listed[y] = (listed[y] || 0) + 1; } };
+  if (!SUGS.length) { for (const y of YEARS) $("sugs" + y).innerHTML = none(y); return; }
+  let band = null, bandOf = null, lastY = null; const segs = segments();
   for (const G of SUGS) {
     const y = cardYear(G), el = $("sugs" + y);
     if (!el || !YF.sug.has(y)) continue;   // PTO-106: only the years picked on the pills; a card not listed keeps what it holds
     if (sugPast(G)) continue;   // PTO-241 (Lief, chat 57): a card whose break is wholly past is not listed; it keeps what it holds
-    npUpTo(y, G.at);
     listed[y] = (listed[y] || 0) + 1;
     if (y !== lastY) { lastY = y; band = null; }
     // D10 (PTO-209, Lief, chat 47): the cards of a break that has more than one card sit in one band, under the break's title and figures
@@ -1511,7 +1471,7 @@ function renderSugs() {
     hd.textContent = G.label; into.appendChild(hd);
     into.appendChild(sugCard(G, B));
   }
-  for (const y of YEARS) { if (!listed[y]) $("sugs" + y).innerHTML = none(y); npUpTo(y, Infinity); }
+  for (const y of YEARS) if (!listed[y]) $("sugs" + y).innerHTML = none(y);
   if (sugFocus) { const [g, side, n] = sugFocus; sugFocus = null;
     const p = [...document.querySelectorAll(".sugs .pip")].find(p => p.dataset.g === g && p.dataset.side === side && p.dataset.n === n);
     if (p && !p.disabled) { if (sugQuiet) sugQuiet[3] = p; p.focus(); } else sugQuiet = null; }   // v0.7.52: the chevron clicked is gone after the redraw (C7), so nothing is left to keep quiet
