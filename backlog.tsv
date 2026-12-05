@@ -25,7 +25,6 @@ PTO-171	UX	0.8		Merged	backlog	Days in your selection: review and improve the vi
 PTO-187	UX	0.8		Merged	backlog	Review one site-wide 2027 / 2028 filter in place of the year pills in separate sections; it would also limit the calendar to one year	Medium	Low		Merged into PTO-204 by Lief, chat 56
 PTO-188	UX	0.8		Open	backlog	Header: revisit the Available figure, removed for the Days and Carryover inputs at v0.7.37	Medium	Low		Lief, chat 40
 PTO-210	UX	0.8		Open	backlog	PTO Maxxer: evaluate a way other than clicking the centre to remove a card for Personal Reminders and Events				Lief, chat 48
-PTO-211	UX	0.8		Open	backlog	PTO Maxxer: a break that crosses the year end is boxed twice, once under each year's heading, each box with the whole break's title and figures				Claude, chat 48
 PTO-232	UX	0.8		Open	backlog	One date and range format across cards, PTO Requests and lists; a year on every date or on none				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N5; judgment; with PTO-206
 PTO-233	UX	0.8		Open	backlog	Choice pills: one resting outline for every set (the ink outline of chat 41 reaches the year and strategy pills only)				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N6; judgment
 PTO-236	UX	0.8		Open	backlog	Selection amber and the entry border are one color: give the entry border its own				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N9; judgment; with PTO-019
@@ -256,6 +255,7 @@ PTO-204	UX	0.8		Done	closed	Header: the 2027 and 2028 titles become pills that s
 PTO-206	UX	0.8		Done	closed	PTO Maxxer card: a single day reads one date (Jan 6), not a range (Jan 6 - Jan 6)				Lief, chat 47
 PTO-207	UX	0.8		Done	closed	Calendar: the green dotted chevron preview is obscured by the yellow outline of a selected day				Lief, chat 47
 PTO-208	UX	0.8		Done	closed	Hovering a PTO Maxxer card highlights its PTO Requests card, where one exists				Lief, chat 47
+PTO-211	UX	0.8		Rejected	closed	PTO Maxxer: a break that crosses the year end is boxed twice, once under each year's heading, each box with the whole break's title and figures				Not reproduced, chat 65
 PTO-220	UX	0.8		Done	closed	Events lists: a state row's name is cut short by its state label				chat 52
 PTO-228	UX	0.8		Done	closed	The page shifts up 8px when a control takes focus or a search result is clicked: the body margin is not reset				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N1; mechanical
 PTO-229	UX	0.8		Done	closed	Header: the over-balance figure is unreadable in the dark theme (1.9:1)				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N2; mechanical
