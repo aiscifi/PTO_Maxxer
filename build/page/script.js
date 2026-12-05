@@ -1727,15 +1727,26 @@ function buildAuto() {
       if (p.getAttribute("aria-pressed") === "true") { autoUndo(); return; }   // PTO-284 (Lief, chat 62): deselecting the picked pill is Reset
       S.auto.k = k; autoPlan(); scnKeep(); }); st.appendChild(b); }   // PTO-278 (Lief, chat 61): a pill runs Auto-plan
   // PTO-291 (Lief, chat 63): a slider a year from 0 to All (every day Auto-plan could use that year), whole days, one length whatever the count
-  for (const y of YEARS) { const lab = document.createElement("label"), ri = document.createElement("input"), pl = document.createElement("span"), out = document.createElement("output");
-    lab.id = "au-nl" + y; pl.textContent = String(y); ri.type = "range"; ri.id = "au-n" + y; ri.min = 0; ri.step = 1; out.id = "au-no" + y;
+  // PTO-292 (Lief, chat 63): ticks under the track; a click on the year sets 0, a click on the figure sets All
+  for (const y of YEARS) { const lab = document.createElement("div"), ri = document.createElement("input"), pl = document.createElement("span"), out = document.createElement("output"),
+      tr = document.createElement("div"), tk = document.createElement("div");
+    lab.className = "aunr"; lab.id = "au-nl" + y; pl.className = "auny"; pl.textContent = String(y); pl.title = `Set ${y} to 0 days`;
+    ri.type = "range"; ri.id = "au-n" + y; ri.min = 0; ri.step = 1; out.id = "au-no" + y; out.title = `Set ${y} to All`; tr.className = "aunt"; tk.className = "aunk"; tk.id = "au-nk" + y;
     ri.setAttribute("aria-label", `PTO days for Auto-plan to use in ${y}`);
-    ri.addEventListener("input", () => { const v = +ri.value, mx = +ri.max; S.auto.n[y] = v >= mx ? null : v; aunShow(y); scnKeep(); });
-    lab.append(pl, ri, out); n.appendChild(lab); }
+    const set = v => { const mx = +ri.max; S.auto.n[y] = v >= mx ? null : v; aunShow(y); scnKeep(); };
+    ri.addEventListener("input", () => set(+ri.value));
+    pl.addEventListener("click", () => { if (ri.disabled) return; ri.value = 0; set(0); });
+    out.addEventListener("click", () => { if (ri.disabled) return; ri.value = ri.max; set(+ri.max); });
+    tr.append(tk, ri); lab.append(pl, tr, out); n.appendChild(lab); }
   const note = document.createElement("span"); note.className = "prt"; note.textContent = "Days to use"; n.appendChild(note);
 }
 // All, for the slider: the days left in the year with Auto-plan's own days given back, as Auto-plan counts them when it runs
 const aunMax = y => Math.max(0, Math.floor(balance()[y].left + [...HOLD.keys()].filter(i => autoTag(i) && yearOf(i) === y).length + 1e-9));
+// The tick step keeps the ticks countable: the least of 1, 2, 5, 10, 20 days that makes 20 steps or fewer; 0 and All are always marked
+function aunTicks(y, mx) { const k = $("au-nk" + y); if (+k.dataset.mx === mx) return; k.dataset.mx = mx; k.innerHTML = ""; if (!mx) return;
+  const st = [1, 2, 5, 10, 20, 50].find(s => mx / s <= 20) ?? 100;
+  for (let v = 0; v <= mx; v += st) k.insertAdjacentHTML("beforeend", `<i${v === 0 ? ' class="mj"' : ""} style="left:${v / mx * 100}%"></i>`);
+  if (mx % st) k.insertAdjacentHTML("beforeend", `<i class="mj" style="left:100%"></i>`); else k.lastChild.className = "mj"; }
 function aunShow(y) { const ri = $("au-n" + y), v = S.auto.n[y]; $("au-no" + y).textContent = v === null ? "All" : String(v);
   ri.title = v === null ? `All the days left in ${y}` : `${v} of ${ri.max} days in ${y}`; ri.setAttribute("aria-valuetext", v === null ? "All" : `${v} days`); }
 function renderAuto() {
@@ -1743,7 +1754,7 @@ function renderAuto() {
   for (const b of $("au-strat").children) { const on = has && b.dataset.k === S.auto.k; b.setAttribute("aria-pressed", on); b.title = b.dataset.t + (on ? ". Click again to remove the days Auto-plan placed" : ". Click to plan"); }
   const live = liveYears();
   for (const y of YEARS) { const on = live.includes(y) && YF.sug.has(y); $("au-nl" + y).hidden = !on; if (!on) continue;
-    const ri = $("au-n" + y), mx = aunMax(y); ri.max = mx; ri.disabled = mx === 0; ri.value = S.auto.n[y] === null ? mx : Math.min(S.auto.n[y], mx); aunShow(y); }
+    const ri = $("au-n" + y), mx = aunMax(y); ri.max = mx; ri.disabled = mx === 0; aunTicks(y, mx); ri.value = S.auto.n[y] === null ? mx : Math.min(S.auto.n[y], mx); aunShow(y); }
   $("au-msg").textContent = autoSay; autoSay = "";
 }
 
