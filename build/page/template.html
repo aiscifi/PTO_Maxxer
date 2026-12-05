@@ -497,8 +497,8 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .year { --mw: 320px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, max(var(--mw), calc((100% - 14px) / 2))), 1fr)); gap: 14px; }
 /* PTO-125 (Lief, chat 65): the year break in the calendar: a rule across the grid with the new year in the middle, large, bold and in the
    section-title blue (.sughead's --c-legal), so a fast scroll does not pass it unnoticed. Not a month heading: PTO-273 */
-.yrule { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; margin: 14px 0 4px; font-family: var(--f-data); font-size: 22px; font-weight: 800; letter-spacing: .14em; line-height: 1; color: var(--c-legal); }
-.yrule::before, .yrule::after { content: ""; flex: 1; border-top: 3px solid var(--c-legal); border-radius: 2px; }
+.yrule { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; margin: 16px 0 6px; font-family: var(--f-data); font-size: 28px; font-weight: 800; letter-spacing: .14em; line-height: 1; color: var(--c-legal); }
+.yrule::before, .yrule::after { content: ""; flex: 1; border-top: 4px solid var(--c-legal); border-radius: 2px; }
 .yrule[hidden] { display: none; }
 .month { scroll-margin-top: 8px;   /* PTO-272: no pinned toolbar since v0.8.j */
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 10px 10px 12px; container-type: inline-size; min-width: 0; }
