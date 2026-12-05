@@ -584,3 +584,6 @@ the open category rows under `#tree-fix` from the window's top.
 
 **v0.8.28 (chat 63, PTO-296).** No `outputs` tab. `#p-plans` is the body of `#savewin`, `#p-req` of `#expwin`; `#reqwin` opens over
 `#expwin` and Escape closes the top one first.
+
+**v0.8.29 (chat 63, PTO-297).** Tab order `max` (PTO Maxxer), `maxxer` (Config, shown on load), `events`; Events: search, Calendar
+Legend, Day details.
