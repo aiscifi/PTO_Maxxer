@@ -439,13 +439,13 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .ypills { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 5px; margin-top: 8px; }
 @media (min-width: 901px) {
   /* PTO-142: the tabs of both side panes and the calendar's toolbar are one bar: the same height (--bar) and the same 2px line under it, so the line runs level across the three panes. */
-  .ltabs { display: grid; grid-template-columns: repeat(4, 1fr); flex: none; position: sticky; top: 0; z-index: 3; background: var(--bg); border-bottom: 2px solid var(--line); box-sizing: border-box; min-height: var(--bar); }
+  .ltabs { display: grid; grid-template-columns: repeat(3, 1fr); flex: none; position: sticky; top: 0; z-index: 3; background: var(--bg); border-bottom: 2px solid var(--line); box-sizing: border-box; min-height: var(--bar); }
   .detail:empty::before { content: "Select a day on the calendar to see its details."; font-size: 13px; color: var(--muted); }
   .ltabs button { border: none; border-bottom: 2px solid transparent; margin-bottom: -2px; background: none; padding: 6px 4px 8px; font-family: var(--f-display); font-size: 15px; font-weight: 700; color: var(--muted); cursor: pointer; white-space: nowrap; }   /* the buttons fill the bar, so the selected tab's underline sits on the line */
   .ltabs button:hover { color: var(--ink); }
   .ltabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
   .ltabs button:focus-visible { outline-offset: -2px; }
-  .left:not([data-tab="maxxer"]) > .advf, .left[data-tab="max"] > .panel:not([data-g="max"]), .left[data-tab="maxxer"] > .panel:not([data-g="maxxer"]), .left[data-tab="events"] > .panel:not([data-g="events"]), .left[data-tab="outputs"] > .panel:not([data-g="outputs"]) { display: none; }
+  .left:not([data-tab="maxxer"]) > .advf, .left[data-tab="max"] > .panel:not([data-g="max"]), .left[data-tab="maxxer"] > .panel:not([data-g="maxxer"]), .left[data-tab="events"] > .panel:not([data-g="events"]) { display: none; }
   #legal, .sugs, .sel-list { max-height: none; overflow: visible; padding-right: 0; }
   .sel-list h4 { top: 37px; }   /* under the tabs, which are the pane's sticky head now */
   /* The scroll bars are 6px, and the side panes show theirs only while the pointer is in the pane
@@ -572,7 +572,7 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 
 /* PTO-267 (Lief, chat 58): Plans, a subsection of Outputs. The plan tabs keep their segmented look (pattern 11) across the panel;
    Copy to and Reset share the width under them as View and Reset do in PTO Requests (pattern 18). Copy to arms in ink. */
-.plans { margin-top: 8px; } .plans .scn { max-width: none; } .plans .scn .scb { padding: 6px 8px; } .plans .actions > .btn { flex: 1 1 0; }
+.plans { margin-top: 0; } .plans .scn { max-width: none; } .plans .scn .scb { padding: 6px 8px; } .plans .actions > .btn { flex: 1 1 0; }
 #scn-copy[data-arm] { background: var(--ink); border-color: var(--ink); }
 
 /* links in Day details */
@@ -751,7 +751,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .brk .bgo { display: block; width: 100%; text-align: left; border: none; background: none; padding: 3px 0 0; cursor: pointer; }
 .brk .o { display: block; font-family: var(--f-data); font-size: 13px; font-weight: 600; }
 .brk .d { display: block; font-size: 12px; color: var(--muted); margin-top: 1px; }
-.actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; } #p-req > .actions > .btn { flex: 1 1 0; }
+.actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; } #p-req > .actions > .btn { flex: 1 1 0; } #p-req > .actions { margin-top: 0; }
 .btn { border: 1.5px solid var(--ink); background: var(--surface); border-radius: 4px; padding: 6px 10px; font-weight: 700; font-size: 13px; cursor: pointer; }
 .btn.primary { background: var(--ink); color: var(--surface); }
 .btn:disabled { opacity: .4; cursor: not-allowed; }
@@ -879,6 +879,8 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
     <div class="brand"><h1 id="title">PTO Maxxer</h1><span class="ver" id="ver"></span></div>
     <div class="mnav" id="mnav"><button class="nbtn" id="menu-b" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="menu" title="Menu" aria-label="Menu"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button><button class="nbtn" id="theme" type="button"><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg></button>
       <div class="menu" id="menu" role="menu" aria-label="Menu" hidden>
+        <button type="button" role="menuitem" id="menu-save" aria-haspopup="dialog">Save</button>
+        <button type="button" role="menuitem" id="menu-exp" aria-haspopup="dialog">Export</button>
         <button type="button" role="menuitem" id="menu-ev" aria-haspopup="dialog">Event configuration</button>
         <button type="button" role="menuitem" id="menu-notes" aria-haspopup="dialog">Sources and Notes</button>
         <button type="button" role="menuitem" aria-disabled="true" title="Save and restore all plans to a local drive. Coming in v0.9">Account<small>v0.9</small></button>
@@ -896,7 +898,6 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <button type="button" role="tab" data-t="maxxer" aria-selected="true">Basic</button>
         <button type="button" role="tab" data-t="max" aria-selected="false" tabindex="-1">PTO Maxxer</button>
         <button type="button" role="tab" data-t="events" aria-selected="false" tabindex="-1">Events</button>
-        <button type="button" role="tab" data-t="outputs" aria-selected="false" tabindex="-1">Save</button>
       </div>
       <details class="panel" data-g="maxxer" id="p-days" open>
         <summary><h2 class="ph"><span class="pht"><span id="h-days">PTO Days</span></span><span class="sctl phr"><button type="button" class="sdef" id="pdef" title="Put PTO Days back to the figures and the accrual settings the page opens with">Reset</button></span></h2></summary>
@@ -1036,22 +1037,6 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
           <span id="lg-pay"><span class="pbag"><svg class="i" aria-hidden="true"><use href="#i-moneybag"/></svg></span>Payday</span>
         </div>
       </details>
-
-      <details class="panel" data-g="outputs" id="p-plans" open>
-        <summary><h2 class="ph"><span class="pht"><span id="h-plans">Plans</span></span></h2></summary>
-        <div class="plans"><div class="scn" id="scn" role="group" aria-label="Scenarios"></div><div class="actions"><button class="btn swap" id="scn-copy" type="button" title="Copy this scenario into another one"><span class="sw-a">Copy to…</span><span class="sw-b" aria-hidden="true">Cancel</span></button><button class="btn swap" id="scn-reset" type="button" title="Put this scenario back to the defaults"><span class="sw-a">Reset</span><span class="sw-b" aria-hidden="true">Confirm</span></button></div></div>
-      </details>
-      <section class="panel" data-g="outputs" id="p-req" aria-labelledby="h-pto">
-        <h2 id="h-pto">PTO Requests</h2>
-        <div class="actions">
-          <button class="btn" id="view" type="button" title="See the request text: the HR request and your plan">View</button>
-          <button class="btn swap" id="clear" type="button" title="Clear all PTO from this scenario"><span class="sw-a">Reset</span><span class="sw-b" aria-hidden="true">Confirm</span></button>
-        </div>
-        <div class="toast" id="toast" role="status"></div>
-        <div class="sumline" id="sumline"></div>
-        <div class="blocks" id="blocks"></div>
-      </section>
-
     </aside>
     <div class="gutter" id="g-left" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize the left column. Arrow keys adjust, double-click resets."><button class="phandle flip" id="ph-left" type="button" aria-expanded="true" aria-controls="lpane" aria-label="Collapse the left pane"><svg aria-hidden="true"><use href="#i-chev"/></svg></button></div>
 
@@ -1065,6 +1050,25 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 </div>
 
 <div id="diag" hidden></div>
+<!-- PTO-296 (Lief, chat 63): Save (Plans until v0.8.28) and Export (PTO Requests until v0.8.28) are windows opened from the menu; no Save tab -->
+<dialog class="win wn" id="savewin" aria-labelledby="savewin-h">
+  <div class="win-h"><h2 id="savewin-h">Save</h2><button class="win-x" type="button" aria-label="Close">×</button></div>
+  <div class="win-b" id="p-plans">
+        <div class="plans"><div class="scn" id="scn" role="group" aria-label="Scenarios"></div><div class="actions"><button class="btn swap" id="scn-copy" type="button" title="Copy this scenario into another one"><span class="sw-a">Copy to…</span><span class="sw-b" aria-hidden="true">Cancel</span></button><button class="btn swap" id="scn-reset" type="button" title="Put this scenario back to the defaults"><span class="sw-a">Reset</span><span class="sw-b" aria-hidden="true">Confirm</span></button></div></div>
+  </div>
+</dialog>
+<dialog class="win wn" id="expwin" aria-labelledby="expwin-h">
+  <div class="win-h"><h2 id="expwin-h">Export</h2><button class="win-x" type="button" aria-label="Close">×</button></div>
+  <div class="win-b" id="p-req">
+        <div class="actions">
+          <button class="btn" id="view" type="button" title="See the request text: the HR request and your plan">View</button>
+          <button class="btn swap" id="clear" type="button" title="Clear all PTO from this scenario"><span class="sw-a">Reset</span><span class="sw-b" aria-hidden="true">Confirm</span></button>
+        </div>
+        <div class="toast" id="toast" role="status"></div>
+        <div class="sumline" id="sumline"></div>
+        <div class="blocks" id="blocks"></div>
+  </div>
+</dialog>
 <!-- PTO-295 (Lief, chat 63): Event configuration (the Events panel until v0.8.27) and Sources and Notes are windows opened from the menu -->
 <dialog class="win wn" id="evwin" aria-labelledby="evwin-h">
   <div class="win-h"><h2 id="evwin-h">Event configuration</h2><button class="win-x" type="button" aria-label="Close">×</button></div>

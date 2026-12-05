@@ -581,3 +581,6 @@ added (Add, the state's segment, or a plan read with them ticked); the year list
 **v0.8.27 (chat 63, PTO-295).** Tabs `maxxer` (Basic), `max` (PTO Maxxer), `events`, `outputs`. `#advf` is shown only on Basic (wide
 screens). `#p-cats` is now the body of `#evwin`; `#notewin` holds the sources. `fixTops` sets the search bar under the tabs and stacks
 the open category rows under `#tree-fix` from the window's top.
+
+**v0.8.28 (chat 63, PTO-296).** No `outputs` tab. `#p-plans` is the body of `#savewin`, `#p-req` of `#expwin`; `#reqwin` opens over
+`#expwin` and Escape closes the top one first.
