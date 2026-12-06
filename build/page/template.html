@@ -7,9 +7,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PTO Maxxer</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<!-- PTO-028 (chat 73): head metadata. og:image waits for the share image (the project review). -->
+<meta name="description" content="PTO Maxxer turns your paid time off into the longest breaks it can, by planning around weekends, holidays and your employer's days off. Free, and it runs entirely in your browser.">
+<link rel="canonical" href="https://ptomaxxer.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PTO Maxxer">
+<meta property="og:title" content="PTO Maxxer">
+<meta property="og:description" content="Turn your paid time off into the longest breaks it can, around weekends, holidays and your employer's days off. Free, and nothing leaves your browser.">
+<meta property="og:url" content="https://ptomaxxer.com/">
+<meta name="twitter:card" content="summary">
+<!-- PTO-032 (chat 73): the typefaces are in the page (build/vendor/fonts, written in by assemble.py); nothing is fetched. -->
+<style>/*FONTS*/</style>
 <style>
 /* Layout: planner desk — fixed header; controls on the left, the year in the middle, your PTO and the selected day on the right; each column scrolls on its own (wide screens). */
 :root {
@@ -1135,11 +1143,9 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
     <h3>What stays on Your device</h3>
     <p>The page keeps Your three plans and Your theme in Your browser&rsquo;s local storage, so they are there when You return. They never leave Your device and We cannot see them. Clearing this site&rsquo;s data in Your browser removes them. Save As writes a file to Your device and Open reads one back; neither sends anything.</p>
     <h3>Services the page uses</h3>
-    <p>Like any website, the Service reaches You through others, who receive Your IP address and browser details with each request:</p>
+    <p>Like any website, the Service reaches You through a host, which receives Your IP address and browser details with each request. The page loads nothing from anyone else: its typefaces and PDF library are part of the page.</p>
     <ul>
       <li>Cloudflare, Inc., which serves the site and may keep server logs (<a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">its privacy policy</a>).</li>
-      <li>Google Fonts, from which the page loads its typefaces (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google&rsquo;s privacy policy</a>).</li>
-      <li>cdnjs, served by Cloudflare, from which the page loads its PDF library, only when You make a PDF.</li>
     </ul>
     <h3>If You email Us</h3>
     <p>Your address and message are kept in Our Gmail mailbox (Google) to answer You. They are not used for marketing or shared, and are deleted on request.</p>
@@ -1165,6 +1171,8 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
     <button class="btn" id="reqwin-x" type="button">Close</button>
   </div>
 </dialog>
+<!-- PTO-032 (chat 73): jsPDF 2.5.1 (build/vendor), inert text until a PDF is made (loadPdfLib). -->
+<script type="text/plain" id="lib-jspdf">/*JSPDF*/</script>
 <script>
 /*SCRIPT*/</script>
 </body>

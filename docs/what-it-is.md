@@ -19,5 +19,5 @@ observances in filterable categories, personal reminders, suggests bridge days, 
 - **Page facts (v0.3.j, measured):** ~532 KB published; data block **411,370 chars on 2 lines, still
   byte-identical to v.14**; `script.js` is 880 lines / ~64 KB (was ~58 KB at v0.3.h — the engine
   rewrite is net +6 KB), `template.html` 571 lines. 10,015 events, 738 day cells, 24 month grids.
-  36 rows in the holiday table (28 from `bank_holidays.tsv`, 8 computed). External requests: Google
-  Fonts and jsPDF from cdnjs. No localStorage, no fetch.
+  36 rows in the holiday table (28 from `bank_holidays.tsv`, 8 computed). External requests: none since
+  v0.8.70 (PTO-032: fonts and jsPDF are in the page). No fetch.
