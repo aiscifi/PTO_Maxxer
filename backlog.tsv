@@ -1,11 +1,9 @@
 ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note
 PTO-045	Release	0.9		Open	backlog	Donations link (Ko-fi / GitHub Sponsors)	Low	Low	R10	Plain footer link, not the embed widget
-PTO-052	Release	0.9		Done	backlog	Rename the tool: PTO Maxxer, domain ptomaxxer.com (Cloudflare)	Medium	Low	NEW4	Added by Lief, chat 6.
 PTO-122	Calendar	0.9		Open	backlog	Event provenance: origin search (done), license column (held), attribution list by source in Sources and Notes (PTO-156 merged), calendarr terms and DATA-SOURCES.md (PTO-026 merged)	High	High		Added by Lief, chat 20. Umbrella for the 0.7 data effort: re-source every entry independently of calendarr.
 PTO-248	Maintenance	0.9		Open	backlog	state_merge.py: guard the table and keep the hand edits in a corrections table, or retire the script; retire sample_workbook.py; both read the years from settings.tsv				Chat 56 code review (docs/reviews/code-review.md) and rollover dry run RO-17
 PTO-250	Maintenance	0.9		Open	backlog	Hygiene and style: unused CSS, symbols and META fields, stale comments, data-debt.md and rollover.md level with the code, build.sh and .gitignore; the patterns.md divergences and one name per thing (PTO-134 merged); the app icon and the share image				Chat 56 code review (docs/reviews/code-review.md)
 PTO-322	UX	0.9		Open	backlog	Event category names: one case (Title Case), in the tables (build/source/)				Lief, chat 68; split from PTO-238 (c)
-PTO-327	UX	0.9		Open	backlog	Event Catalog: Event Configuration back on the Events tab as a panel, closed at load, between Search and Day Details				Lief, chat 71. Reverses PTO-295's move to the menu
 PTO-028	Release	1.0		Open	backlog	Head metadata (lang, description, OG, canonical)	High if published	Low	C19	Blocks indexing
 PTO-029	Release	1.0		Open	backlog	Deploy to static host + domain	High	Low-Med	R1	Precondition for every other release item. Domain: ptomaxxer.com, Cloudflare (Lief, chat 70)
 PTO-031	Release	1.0		Open	backlog	SEO package (robots, sitemap, JSON-LD, static FAQ, llms.txt)	High if published	Medium	R3	What AI engines can read and quote
@@ -317,6 +315,7 @@ PTO-321	UX	0.8		Done	closed	PTO Days frozen at the top of the PTO Maxxer tab; Au
 PTO-323	UX	0.8		Done	closed	A click on a PTO Maxxer card's centre brings the calendar to that card, a holiday card with nothing to release included				Lief, chat 68
 PTO-324	UX	0.8		Done	closed	Calendar Legend: a compact, unobtrusive key, or none (three alternatives shown chat 69)				Lief, chat 69
 PTO-025	Release	0.9		Done	closed	Privacy policy + contact and other footer sections	High (for public release)	Low-Med	R13	All at the bottom of the page.
+PTO-052	Release	0.9		Done	closed	Rename the tool: PTO Maxxer, domain ptomaxxer.com (Cloudflare)	Medium	Low	NEW4	Added by Lief, chat 6.
 PTO-134	UX	0.9		Merged	closed	Compact style guide: color tokens, type scale, spacing and radii, terminology, brand	Medium	Medium		Merged into PTO-250 by Lief, chat 70
 PTO-145	Maintenance	0.9		Done	closed	Right pane and masthead tools stop responding until the page is refreshed (not reproduced)	High	Medium		Lief, chat 30. Ctrl+Alt+D writes a state report to paste back
 PTO-156	UX	0.9		Merged	closed	Attribution list by source in Sources and Notes on the Events tab, with its own small UX review	Medium	Low		Merged into PTO-122 by Lief, chat 70
@@ -324,6 +323,7 @@ PTO-161	UX	0.9		Done	closed	Search bar in the Events tab reads wider than the le
 PTO-168	UX	0.9		Done	closed	Bug: left pane scroll bar not visible to grab under common, unknown conditions		Unknown		Reported by Lief, chat 35 (11/22)
 PTO-325	Release	0.9		Merged	closed	Tip Jar: implement the menu entry (greyed since v0.8.f)				Deleted by Lief, chat 71: PTO-045 holds the Tip Jar
 PTO-326	Release	0.9		Done	closed	About: the menu entry; brief text with the MIT licenses and the GitHub repository (draft chat 71)				Lief, chat 71. Draft in decisions/PTO-326.md for his review
+PTO-327	UX	0.9		Done	closed	Event Catalog: Event Configuration back on the Events tab as a panel, closed at load, between Search and Day Details				Lief, chat 71. Reverses PTO-295's move to the menu
 PTO-026	Release	1.0		Merged	closed	Data provenance (calendarr terms, DATA-SOURCES.md)	High	Low	R8	Merged into PTO-122 by Lief, chat 71
 PTO-027	Release	1.0		Done	closed	Employer-schedule disclaimer line	Medium	Low	R11	Covers the Friday-alternate ambiguity.
 PTO-030	Release	1.0		Merged	closed	Distinct product name	Medium	Low	R2	Merged into PTO-052 by Lief's naming, chat 70: PTO Maxxer
