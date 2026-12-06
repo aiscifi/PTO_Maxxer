@@ -399,11 +399,9 @@ function buildInputs() {
       $((k === "grant" ? "mcg" : "mcc") + y).appendChild(inp); PIN_IN.push({ y, k, x, inp, note: null });
     }
   });
-  // PTO-304 (Lief, chat 66): the Off/On pill is the Granted / Accrued choice (the Accruals fold until v0.8.43). A pay cycle picked while
-  // Off turns accrual On with that cycle.
-  $("pc-on").addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation();   // PTO-307: on the title line; the click toggles accrual, not the panel
-    S.pin.mode = S.pin.mode === "accrued" ? "granted" : "accrued"; ptoChanged(); });   // PTO-311 (Lief, chat 68): the title line alone opens and closes the panel
-  for (const c of PAYCAD) $("pc-" + c).addEventListener("click", () => { S.pin.cad = c; S.pin.mode = "accrued"; ptoChanged(); });
+  // PTO-314 (Lief, chat 68): no Off/On pill. The pay-cycle pills are the switch: picking one turns accrual on with that cycle (green);
+  // clicking the green one turns accrual off, and no pill reads picked.
+  for (const c of PAYCAD) $("pc-" + c).addEventListener("click", () => { if (S.pin.mode === "accrued" && S.pin.cad === c) S.pin.mode = "granted"; else { S.pin.cad = c; S.pin.mode = "accrued"; } ptoChanged(); });
   const pi = $("pin-pay");
   pi.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); pi.blur(); } });
   pi.addEventListener("change", () => { const v = pi.value.trim(), iso = v ? mandParse(v) : "";
@@ -432,7 +430,7 @@ function renderInputs() {
   $("pin-startn").hidden = ys === null;
   if (ys !== null) { const est = ["per", "bal"].filter(k => S.start[k] === null).map(k => k === "bal" ? "carryover" : "future PTO days");
     $("pin-startn").textContent = `From ${idxShow(ST)}: the PTO days still to come before ${ys} ends, and the balance you carry in.` + (est.length ? ` Estimated: ${est.join(" and ")}. Type your own.` : ""); }
-  $("pc-on").setAttribute("aria-pressed", acc); $("pc-on").textContent = acc ? "On" : "Off"; $("pin-payrow").hidden = !acc;   // PTO-304: while Off no pay cycle is in effect, so none reads chosen; PTO-311: the pay-cycle pills show open, On or Off
+  $("pin-payrow").hidden = !acc;   // PTO-304: while Off no pay cycle is in effect, so none reads chosen; PTO-311: the pay-cycle pills show open, On or Off
   for (const r of PIN_IN) {
     const own = S.bal[r.y][r.k] !== null, p = YEARS[r.x - 1], what = r.k === "grant" ? "Days per year" : "Carryover";   // PTO-288: Carryover in both modes (Balance when accrued until v0.8.s)
     // PTO-132: a year before the start has no part; the start year's row holds the period's two figures

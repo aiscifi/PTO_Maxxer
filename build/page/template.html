@@ -221,8 +221,8 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .spills { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1fr 1fr 1fr; gap: 5px; margin-top: 10px; }   /* Weekly is the longest label */
 /* PTO-233 (Lief, chat 68, option A): every choice pill rests in the 1px ink outline chat 41 gave the year pills, so it reads as
    selectable; hover adds the --pick tint and ink text. */
-.spills button, .ypills button, #pc-on { border: 1px solid var(--ink); background: var(--surface); color: var(--muted); font-family: var(--f-data); font-size: 11px; font-weight: 600; border-radius: 999px; padding: 4px 0; cursor: pointer; white-space: nowrap; min-width: 0; }
-.spills button:hover:not(:disabled), .ypills button:hover, #pc-on:hover { background: var(--pick); color: var(--ink); }
+.spills button, .ypills button { border: 1px solid var(--ink); background: var(--surface); color: var(--muted); font-family: var(--f-data); font-size: 11px; font-weight: 600; border-radius: 999px; padding: 4px 0; cursor: pointer; white-space: nowrap; min-width: 0; }
+.spills button:hover:not(:disabled), .ypills button:hover { background: var(--pick); color: var(--ink); }
 /* PTO-136 (Lief, chat 28, option C): ONE SELECTED LOOK for anything chosen from a set - a pill or a
    segment: the tinted fill (--pick), an ink outline two pixels strong, ink text in bold. Hover is a
    one-pixel ink outline with the tint and normal weight (PTO-233). A tab is not a choice from a
@@ -700,7 +700,7 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .month.before > h3, .month.before > .dow { opacity: .45; }   /* a month wholly before the starting date */
 .legal label.before { opacity: .45; cursor: default; }
 .pin-cad { grid-template-columns: 1.5fr 1.15fr 1fr 1.05fr; margin-top: 4px; } .pin-cad[hidden] { display: none; }
-#pc-on { width: 52px; } #pc-on[aria-pressed="true"] { background: var(--streak); border-color: var(--streak); color: var(--surface); box-shadow: none; }   /* PTO-304 (Lief, chat 66): a toggle, Off, then On in the green Accrual Mode On read in (PTO-282); on the title line since PTO-307 */
+#p-acc .pin-cad button[aria-pressed="true"] { background: var(--streak); border-color: var(--streak); color: var(--surface); box-shadow: none; }   /* PTO-314 (Lief, chat 68): the pay cycle is the switch; the one picked is green, accrual on */
 .pin-h { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; }
 .pin-pay { gap: 8px; font-size: 12px; margin-top: 8px; } #pin-payrow { margin-top: 16px; }   /* PTO-289 (Lief, chat 63): more room under the pay-cycle pills */
 .pin-pay .pl { flex: none; width: 76px; font-family: var(--f-body); }   /* PTO-289: one label column, so the 2027 Rate box stands under the First payday box */
@@ -727,6 +727,10 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .aunr output { font-family: var(--f-data); font-size: 12px; text-align: right; }
 #auto #au-msg { margin-top: 2px; }   /* PTO-290: the result line keeps its held room (PTO-283) */
 #p-max > .fold:first-of-type > .divlab { margin-top: 4px; } .sugfold > .sugs { margin-top: 6px; }
+/* PTO-315 (Lief, chat 68): the year dividers of PTO Maxxer in the calendar year break's color and data font (.yrule), at 18px and a 3px rule */
+.sugfold > .divlab { font-family: var(--f-data); font-size: 18px; font-weight: 800; letter-spacing: .1em; color: var(--c-legal); }
+.sugfold > .divlab::before, .sugfold > .divlab::after { border-top: 3px solid var(--c-legal); border-radius: 2px; }
+.sugfold:not([open]) > .divlab { color: var(--muted); } .sugfold:not([open]) > .divlab::before, .sugfold:not([open]) > .divlab::after { border-top-color: var(--line); }
 .aurow .btn { flex: 1 1 0; }
 .auto .madd { display: block; } .auto .madd[hidden] { display: none; }
 .tag.auto { border-color: currentColor; font-size: 10px; padding: 0 6px; } .tag.auto:empty { display: none; }
@@ -957,8 +961,8 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <summary class="divlab" title="Click to show or hide PTO Accruals, Calendar View, Special PTO and Personal Reminders"><span>Advanced</span></summary>
         <div class="advb">
         <details class="panel" data-g="maxxer" id="p-acc">
-          <summary><h2 class="ph"><span class="pht"><span id="h-acc">PTO Accruals</span></span><span class="phr"><button type="button" id="pc-on" title="On: plan with days that build up each payday. Off: all of a year's days on January 1">Off</button></span></h2></summary>
-          <!-- PTO-304 (Lief, chat 66): the Off/On pill in place of the Accrual Mode fold and its divider; PTO-307: on the title line, the pay cycle shown only while On -->
+          <summary><h2 class="ph"><span class="pht"><span id="h-acc">PTO Accruals</span></span></h2></summary>
+          <!-- PTO-314 (Lief, chat 68): no Off/On pill; picking a pay cycle turns accrual on, clicking the picked one turns it off -->
           <div id="pin-acc">
             <div class="spills pin-cad" role="group" aria-label="Accrual and how often you are paid">
               <button type="button" id="pc-semi" title="Paid on the 15th and the last day of each month, or the business day before a weekend or Federal holiday">Semi-monthly</button>
