@@ -605,3 +605,6 @@ resets `S.pin`.
 
 **v0.8.45 (chat 66, PTO-305).** `#detail-date` (`.phr.ddate`) on the Day details title line; `renderDetail` writes it and no longer draws `.status`
 or the `h3`. `.left > .search` holds `svg.sq`. Config on load: `#p-sched`, `#p-legal`, `#advf` open; `#p-acc`, `#p-start`, `#p-special`, `#p-pers` closed.
+
+**v0.8.46 (chat 66, PTO-306).** `#pdef` and `#acdef` are gone. `homeDay()` is `ST`, else 01/01 of the first year in `YS`; `viewChanged`,
+`startSet`, `applyScenario` and the first render set `selDay` to it.

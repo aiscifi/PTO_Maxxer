@@ -753,8 +753,11 @@ function yearPick(y) {
   if (YS.has(y) && YS.size === 1) return;
   viewYears(YEARS.filter(x => x === y ? !YS.has(x) : YS.has(x))); viewChanged();
 }
+// PTO-306 (Lief, chat 66): the calendar and Day details open on January 1 of the first year shown, or on the starting date, and move
+// there when Calendar View changes.
+const homeDay = () => ST !== null ? ST : startIdx(`${Math.min(...YS)}-01-01`);
 function viewChanged() {
-  if (selDay !== null && !YS.has(yearOf(selDay))) selDay = null;
+  selDay = homeDay();
   PGL.clear(); KEEP.clear(); renderStart(); renderSchedule(); renderTree(); ptoChanged(); paintTabs(); calTop();
 }
 const calTop = () => $("year").querySelector(".month:not([hidden])")?.scrollIntoView({ block: "start" });   // PTO-273: no year heading since v0.8.j
@@ -2217,7 +2220,7 @@ let startEarly = false;   // the last stamp was moved up to the first day of the
 function startSync() { ST = S.start.d ? startIdx(S.start.d) : null; if (ST === null) { S.start.d = null; S.start.bal = null; S.start.per = null; } }
 function startSet(iso, early, y) {
   S.start.d = iso; S.start.bal = null; S.start.per = null; startEarly = !!early; startSync();
-  viewYears(ST !== null ? [startYear()] : y != null ? [y] : [...YS]); selDay = selDay !== null && YS.has(yearOf(selDay)) ? selDay : null; PGL.clear(); KEEP.clear();   // PTO-204: a date shows its own year
+  viewYears(ST !== null ? [startYear()] : y != null ? [y] : [...YS]); selDay = homeDay(); PGL.clear(); KEEP.clear();   // PTO-204: a date shows its own year; PTO-306: Day details on it
   prune(); renderStart(); renderSchedule(); renderTree(); baseChanged(); if (ST !== null) startShow(); else calTop();
 }
 const startToday = () => { const t = Math.min(Math.max(TODAY_I, 0), NDAYS - 1); startAsk(isoOf(t), t !== TODAY_I); };
@@ -2410,8 +2413,8 @@ function applyScenario(d) {
   BRKNAME.clear(); for (const e of arr(d.brk)) if (Array.isArray(e) && e[1] && typeof e[1].name === "string")
     BRKNAME.set(e[0], { name: e[1].name, days: arr(e[1].days).slice(), user: !!e[1].user, pers: !!e[1].pers });
   AUTOUNDO = null; STPREV = null;   // PTO-244: the state schedule's way back belongs to the plan it was taken in
-  selDay = null; curBreak = null; candDays = new Set();
-  viewYears(ST !== null ? [startYear()] : [...YS]); PGL.clear(); KEEP.clear(); prune(); renderStart(); renderSchedule(); ptoChanged(); filtersChanged(); requestAnimationFrame(startShow);
+  curBreak = null; candDays = new Set();
+  viewYears(ST !== null ? [startYear()] : [...YS]); selDay = homeDay(); PGL.clear(); KEEP.clear(); prune(); renderStart(); renderSchedule(); ptoChanged(); filtersChanged(); requestAnimationFrame(startShow);
 }
 const scnSerial = () => JSON.stringify({ v: 1, years: YEARS, cur: SCN.cur, theme: ROOT.dataset.theme || null, list: SCN.list });
 // The one line at the foot of the page that says what is kept (Lief, chat 13: a disclaimer, never
@@ -2600,11 +2603,9 @@ $("mand-add").addEventListener("click", () => { if (S.mand.list.length < 12) { S
 $("sdef").addEventListener("click", schedDefault);
 // PTO-288 (Lief, chat 63): PTO Days Reset, the Your Schedule Reset's look and behavior: Days and Carryover (and a starting date's two figures) back to
 // "not entered", Accrual Mode Off, the pay cycle and first payday as the page opens. The starting date itself is Calendar View's.
-// PTO-303 (Lief, chat 66): the split. PTO Days Reset keeps the figures; PTO Accruals Reset the mode, the pay cycle and the first payday.
-$("pdef").addEventListener("click", () => { for (const y of YEARS) S.bal[y] = { grant: null, carry: null }; S.start.bal = null; S.start.per = null; ptoChanged(); });
-$("acdef").addEventListener("click", () => { S.pin = { mode: "granted", cad: "semi", pay: null }; for (const e of [$("pin-pay"), ...YEARS.map(y => $("pin-rate" + y))]) e.removeAttribute("aria-invalid"); ptoChanged(); });
+// PTO-306 (Lief, chat 66): PTO Days and PTO Accruals have no Reset (PTO-288 drew one; PTO-303 split it in two).
 $("swapwk").addEventListener("click", () => { if (S.week2) { [S.weekOff, S.week2] = [S.week2, S.weekOff]; schedChanged(); } });
-prune(); buildYear(); buildViewPills(); viewYears([YEAR]); buildPkg(); buildInputs(); buildAuto(); renderStart(); renderSchedule(); renderPersonal(); renderTree(); ptoChanged();
+prune(); buildYear(); buildViewPills(); viewYears([YEAR]); buildPkg(); buildInputs(); buildAuto(); renderStart(); renderSchedule(); renderPersonal(); renderTree(); selDay = homeDay(); ptoChanged();
 scnInit();
 
 // ---------- PTO-145: state report ----------
