@@ -429,7 +429,7 @@ function renderInputs() {
   $("pin-startn").hidden = ys === null;
   if (ys !== null) { const est = ["per", "bal"].filter(k => S.start[k] === null).map(k => k === "bal" ? "carryover" : "future PTO days");
     $("pin-startn").textContent = `From ${idxShow(ST)}: the PTO days still to come before ${ys} ends, and the balance you carry in.` + (est.length ? ` Estimated: ${est.join(" and ")}. Type your own.` : ""); }
-  $("pc-on").setAttribute("aria-pressed", acc); $("pin-payrow").hidden = !acc;   // PTO-304: while Off no pay cycle is in effect, so none reads chosen
+  $("pc-on").setAttribute("aria-pressed", acc); $("pc-on").textContent = acc ? "On" : "Off"; $("pin-payrow").hidden = !acc;   // PTO-304: while Off no pay cycle is in effect, so none reads chosen
   for (const r of PIN_IN) {
     const own = S.bal[r.y][r.k] !== null, p = YEARS[r.x - 1], what = r.k === "grant" ? "Days per year" : "Carryover";   // PTO-288: Carryover in both modes (Balance when accrued until v0.8.s)
     // PTO-132: a year before the start has no part; the start year's row holds the period's two figures
