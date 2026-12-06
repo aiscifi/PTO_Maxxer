@@ -1,5 +1,8 @@
 # Schema proposal for the event data (PTO-122, phase 2)
 
+Built in chat 74 (12/06/2026), on Lief's word: `build/source/provenance.tsv`, one row per event, written by
+`build/scripts/provenance.py`; its header defines the fields and tiers as built. The rest of this file is the proposal it came from.
+
 Moved here from the retired data-thread state file at the open of chat 33, 11/21/2026. Everything below
 is proposed and not approved by Lief (root `STATE.md`, "Waiting on Lief", item 5). PTO-139 (Company
 Holiday, Important Holiday or Event) adds a per-entry attribute to the same tables, so the two are

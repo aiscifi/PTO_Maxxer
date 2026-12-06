@@ -1,13 +1,15 @@
 # Where each day comes from. tag: shown as a small label beside the day in Day details (blank = no label).
-id	label	tag
-calendarr	calendarr.com 2027 list	
-UN	UN list of international days	UN
-added	Added by hand	
-world	date-holidays (national)	
-regional	date-holidays (state/province)	
-astro	Computed (ephem, Pacific time)	
-months	Wikipedia month-long observance lists	
-sports	League and venue announcements	
-sky	IMO, NAOJ, NASA/Wikipedia eclipse tables	
-state	State statutes and official lists (PTO-157 harvest)	
-state_unv	State proclamations and resolutions of one year, or a date from another state (PTO-157 harvest)	
+# license (PTO-122, chat 74): the source's group in docs/data-sources/reuse-assessment.md, A no copyright to G rights claimed
+#   over the days; blank = mixed or not assessed. calendarr finds days and attests none.
+id	label	tag	license
+calendarr	calendarr.com 2027 list		F
+UN	UN list of international days	UN	D
+added	Added by hand		
+world	date-holidays (national)		C
+regional	date-holidays (state/province)		C
+astro	Computed (ephem, Pacific time)		A
+months	Wikipedia month-long observance lists		C
+sports	League and venue announcements		F
+sky	IMO, NAOJ, NASA/Wikipedia eclipse tables		
+state	State statutes and official lists (PTO-157 harvest)		A
+state_unv	State proclamations and resolutions of one year, or a date from another state (PTO-157 harvest)		A

@@ -1,0 +1,116 @@
+"""PTO-122 (chat 74): the provenance of every event, one row per events.tsv id, written to provenance.tsv. Run from source/.
+Reads the research where it exists (origin.tsv, for calendarr events) and each source's own table for the rest (state cites,
+sports and sky sources, links.tsv). The page does not read provenance.tsv yet (PTO-261). No data lives in this file;
+the values it writes are named in provenance.tsv's own header."""
+import sys, os, re
+sys.path.insert(0, os.path.dirname(__file__))
+from tables import tsv, items
+
+ev = tsv('events.tsv')
+src = {r['id']: r for r in tsv('sources.tsv')}
+orig = {r['event']: r for r in tsv('origin.tsv')}
+link = {r['key']: r for r in tsv('links.tsv')}
+status = {}
+for r in tsv('curation.tsv'):
+    if r['action'] == 'merge': status.setdefault(r['event'], 'merged ' + r['to'])
+    elif r['action'] == 'drop' and not r['event'].startswith('cat:'): status.setdefault(r['event'], 'dropped')
+
+def by_name(rows, key='name'):
+    out = {}
+    for r in rows: out.setdefault(r[key].lower(), []).append(r)
+    return out
+state = by_name(tsv('state_days.tsv') + tsv('state_days_added.tsv'))
+sports, sky, added = by_name(tsv('sports.tsv')), by_name(tsv('sky.tsv')), by_name(tsv('added.tsv'))
+months = by_name(tsv('months.tsv'))
+for r in tsv('months_years.tsv'):
+    if r.get('new_name'): months.setdefault(r['new_name'].lower(), months.get(r['name'].lower(), []))
+
+def tier(kind, origin):
+    """A government or IGO act; B the founding organization's page; C Wikipedia, a data set built from it, news, or an
+    official page that does not show who founded the day;
+    D an aggregator only; E unattested (schema-proposal.md, approved chat 74)."""
+    if kind in ('statute', 'act', 'computed'): return 'A'
+    if kind == 'official': return 'A' if origin in ('government', 'un') else 'C' if origin == 'unknown' else 'B'
+    if kind in ('wikipedia', 'news', 'data set'): return 'C'
+    if kind == 'aggregator': return 'D'
+    return 'E'
+
+HEAD = ['id', 'name', 'source', 'status', 'origin', 'originator', 'year', 'attest', 'kind', 'tier', 'license', 'verified', 'conf', 'flag']
+rows = []
+for e in ev:
+    s, n = e['source'], e['name'].lower()
+    r = dict.fromkeys(HEAD, '')
+    r.update(id=e['id'], name=e['name'], source=s, verified='no',
+             status='gone' if e['live'] == 'no' else status.get(e['id'], 'live'), license=src.get(s, {}).get('license', ''))
+    flags = []
+    if s == 'calendarr':
+        r['license'] = ''                                   # calendarr finds a day; it never attests one
+        o = orig.get(e['id'])
+        if not o:
+            r['origin'] = 'unknown'; flags.append('not in origin.tsv')
+        elif o['search'] == 'searched':
+            r.update(origin=o['type'], originator=o['originator'], year=o['year'], attest=o['url'], kind=o['kind'] or 'none', conf=o['conf'])
+            if o['type'] == 'unknown': flags.append('origin unknown')
+        else:
+            r['origin'] = o['second'] or o['guess']; flags.append('not researched' if o['search'] == 'not researched' else o['search'])
+            r['conf'] = 'guess'
+    elif s in ('state', 'state_unv'):
+        st = [x for x in state.get(n, []) if x['src'] == s] or state.get(n, [])
+        cites = sorted({x['cite'] for x in st if x['cite']})
+        places = sorted({p for x in st for p in x['states'].split()})
+        r.update(origin='government', originator='State: ' + ' '.join(places) if places else 'State',
+                 attest=' | '.join(cites), kind='statute' if s == 'state' else 'act')
+        if not cites: r['kind'] = 'none'; flags.append('no citation')
+        if s == 'state_unv': flags.append('one-year act or another state\'s date')
+    elif s in ('world', 'regional'):
+        place = e['key'].split('|')[1]
+        r.update(origin='government', originator=place, attest=src[s]['label'], kind='data set', conf='')
+    elif s == 'UN':
+        r.update(origin='un', originator='UN General Assembly', attest='https://www.un.org/en/observances/list-days-weeks', kind='official')
+        flags.append('resolution not recorded')
+    elif s == 'sports':
+        x = (sports.get(n) or [{}])[0]
+        url = re.search(r'https?://\S+', x.get('source', ''))
+        r.update(origin='organization', attest=url.group(0).rstrip(');,') if url else x.get('source', ''),
+                 kind='official' if url else 'none')
+        if x.get('status') in ('projected', 'reported'): flags.append(x['status'] + ' date')
+        if 'third-party' in x.get('source', '') or 'local news' in x.get('source', ''): r['kind'] = 'aggregator' if 'third-party' in x['source'] else 'news'
+    elif s == 'sky':
+        x = (sky.get(n) or [{}])[0]
+        r.update(origin='natural', attest=x.get('source', ''), kind='official' if x.get('source') else 'none')
+    elif s == 'astro':
+        r.update(origin='natural', attest=src[s]['label'], kind='computed')
+    elif s == 'months':
+        note = (months.get(n) or [{}])[0].get('note', '')
+        r.update(origin='government' if re.search(r'federal law|[Pp]roclaim', note) else 'unknown', attest=src[s]['label'], kind='wikipedia')
+    elif s == 'added':
+        r['origin'] = 'traditional' if (added.get(n) or [{}])[0].get('class') == 'relig' else 'unknown'
+        flags.append('added by hand, source not recorded')
+    lk = link.get(e['name'])
+    if lk and (not r['attest'] or r['kind'] in ('none', 'aggregator', '')):
+        r.update(attest=lk['url'], kind='official' if lk['kind'] == 'official' else 'wikipedia')
+        flags = [f for f in flags if not f.startswith('added by hand')]
+    r['tier'] = tier(r['kind'], r['origin'])
+    if r['tier'] == 'D': flags.append('aggregator only')
+    r['flag'] = '; '.join(flags)
+    rows.append(r)
+
+with open('provenance.tsv', 'w', encoding='utf-8') as f:
+    f.write("""# PTO-122: the provenance of every event in events.tsv, one row per id. Written by the build (scripts/provenance.py) from
+#   origin.tsv (the calendarr research), sources.tsv and each source's own table. Never edit by hand: research goes in origin.tsv,
+#   a source's terms in sources.tsv. The page does not read it yet (PTO-261).
+# status: live, merged <id> or dropped (curation.tsv), gone (the sources no longer carry it).
+# origin: government, un, organization, traditional, natural, novelty, unknown. A calendarr row with conf guess is the two passes'
+#   reading of the name (chat 55), not research. originator, year: who established the day and when, where found.
+# attest: the page or legal citation that attests the day (a URL, a statute, a data set). kind: statute, act (a proclamation or
+#   resolution of one year), official, wikipedia, news, data set, computed, aggregator, none.
+# tier: A government or IGO act, or computed; B the founding organization's (or an observatory's) page; C Wikipedia, a data set
+#   built from it, news, or an official page that does not show the founder;
+#   D an aggregator only (kept and flagged, Lief chat 74); E unattested. calendarr, where it found a day, is never its attest.
+# license: the attesting source's group in docs/data-sources/reuse-assessment.md (A no copyright ... G rights claimed over the
+#   day); blank = not yet assessed (the domain join, PTO-122 step 5). verified: no = the attest was not opened and read.
+# conf: H, M, L from the search; guess. flag: what the review queue reads.
+""")
+    f.write('\t'.join(HEAD) + '\n')
+    for r in sorted(rows, key=lambda r: r['id']): f.write('\t'.join(r[h] for h in HEAD) + '\n')
+print(f'provenance: {len(rows)} events', file=sys.stderr)

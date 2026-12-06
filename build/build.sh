@@ -7,4 +7,5 @@ set -eo pipefail   # PTO-246: a failed step stops the build before the id regist
 mkdir -p work && find work -mindepth 1 ! -name data2.js -delete && cp source/* work/   # data2.js (tracked) stays until the build replaces it
 (cd work && python3 ../scripts/build.py > /dev/null && python3 ../scripts/taxonomy.py | tail -1)
 cp work/events.tsv source/events.tsv   # PTO-155: the id registry is kept
+(cd source && python3 ../scripts/provenance.py)   # PTO-122: provenance.tsv, one row per event (not read by the page yet)
 python3 scripts/assemble.py
