@@ -2,13 +2,13 @@
 
 State only: what is live, where the work stands, what waits on Lief, what is known to be missing. No rules (`CLAUDE.md`), no
 history (git, `decisions/`), no row statuses (`python3 tools/pto orient`). Brought level after every publish; `pto check` caps
-it at 60 lines. Last updated: 12/06/2026, chat 73 (v0.8.70).
+it at 60 lines. Last updated: 12/06/2026, chat 73 (v0.8.71).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.8.70**, version id `1796596249-66dd`. The next publish label is **v0.8.71**.
+- Live version: **v0.8.71**, version id `1796596547-5f51`. The next publish label is **v0.8.72**.
 - Every publish is in `publishes.tsv`. `v0.4.a` is the fallback page.
 
 ## Where the work stands
@@ -36,7 +36,7 @@ it at 60 lines. Last updated: 12/06/2026, chat 73 (v0.8.70).
 15. Chat 72 (v0.8.68): PTO-327 closed; 052 to the closed tab; 322 built, assumptions validated. 248 done (scripts retired). v0.8.69: PTO-250
    mechanical part (no visible change); its judgment parts (divergences 1-7, C9 terms, icon and share image) go to the project review.
 16. Chat 73: PTO-322, 250 closed; 045 (Ko-fi, Free mode, Stripe and PayPal; waits on his URL) and 122 to 1.1; no 0.9 row open. v0.8.70:
-   PTO-032 (fonts, jsPDF in the page; 1.56 MB) and 028 (head; no og:image) built. Next: the project review (Fable), then 029, 301, 033, 031, 034.
+   PTO-032 (fonts, jsPDF in the page; 1.56 MB) and 028 (head; no og:image) built; v0.8.71 Tip Jar tag v1.1. Next: the project review (Fable), then 029, 301, 033, 031, 034.
 
 ## Waiting on Lief
 
