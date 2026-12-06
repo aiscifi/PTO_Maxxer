@@ -2,13 +2,13 @@
 
 State only: what is live, where the work stands, what waits on Lief, what is known to be missing. No rules (`CLAUDE.md`), no
 history (git, `decisions/`), no row statuses (`python3 tools/pto orient`). Brought level after every publish; `pto check` caps
-it at 60 lines. Last updated: 12/05/2026, chat 68 (v0.8.56).
+it at 60 lines. Last updated: 12/05/2026, chat 68 (v0.8.57).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.8.56**, version id `1796563651-a2b1`. The next publish label is **v0.8.57**.
+- Live version: **v0.8.57**, version id `1796567152-2908`. The next publish label is **v0.8.58**.
 - Every publish is in `publishes.tsv`. `v0.4.a` is the fallback page.
 
 ## Where the work stands
@@ -27,9 +27,9 @@ it at 60 lines. Last updated: 12/05/2026, chat 68 (v0.8.56).
 9. Chat 66 (v0.8.41 to v0.8.48): PTO-237 rejected, 269 abandoned, 261 to 2.0; PTO-304, 306, 307, 308 validated.
 10. Chat 67 (v0.8.49 to v0.8.52), validated and closed: PTO-113 (Print: no PTO Requests, K8 retired; PTO Request Details), 309, 210 (A8), 232;
    PTO-019, 236 closed as is; PTO-303, 305 validated.
-11. Chat 68 (v0.8.53 to v0.8.56): PTO-314 closed; PTO-315 approved (Auto Maxxer took its look at v0.8.56). Await his check: PTO-233
-   (pills rest in ink), 310 (card centre, no year), 311 (Accruals opens on its title line), 211 (year-end break listed once),
-   316's box (24% tint, 2px outline). PTO-316 open: D7 holds until he rules on consolidation. PTO-234 kept. PTO-312, 313 at 2.0.
+11. Chat 68 (v0.8.53 to v0.8.57): PTO-314, 316, 211 closed. Await his check: PTO-233 (pills rest in ink), 310 (card centre, no
+   year), 311 (Accruals opens on its title line), 315 (Auto Maxxer and PTO Maxxer panels, each a Reset; a '2028' divider, none
+   for 2027). PTO-234 kept. PTO-312, 313 at 2.0. Open in 0.8: PTO-084, 114, 238, 255.
 
 ## Waiting on Lief
 
