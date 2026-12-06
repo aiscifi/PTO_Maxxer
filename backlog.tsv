@@ -34,6 +34,7 @@ PTO-031	Release	1.0		Open	backlog	SEO package (robots, sitemap, JSON-LD, static 
 PTO-032	Release	1.0		Open	backlog	Self-host fonts + jsPDF	Medium	Low	R5	Makes "no third-party requests" literally true
 PTO-033	Release	1.0		Open	backlog	Mobile performance check (Lighthouse; lazy-render months)	High	Low to measure, Med-High to fix	R6	24 grids x 10k events unmeasured
 PTO-034	Release	1.0		Open	backlog	PWA / TWA packaging	Low-Med	Medium	R7	Native rewrite not warranted
+PTO-301	Release	1.0		Open	backlog	Test Save to disk and Open from disk on the hosted page: the system Save dialog in Chrome and Edge, the download in Safari and Firefox (ask-where-to-save on and off), a file opened back				Lief, chat 65 (PTO-113; needs PTO-029)
 PTO-035	Planner	2.0		Open	backlog	Personal-date types + styling	Medium	Medium	S2	Birthday/anniversary/remembrance; quieter remembrance ring.
 PTO-036	Export	2.0		Open	backlog	Share link encoding the plan	Medium	Medium	C14c	Also unlocks plan comparison.
 PTO-037	Planner	2.0		Open	backlog	Holidays by Country / State / Region	Medium (bank) / High (public)	Medium	C4	Held at 2.0 by Lief, chat 6: non-US use of the tool is non-trivial.
