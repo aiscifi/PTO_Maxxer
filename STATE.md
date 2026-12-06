@@ -2,7 +2,7 @@
 
 State only: what is live, where the work stands, what waits on Lief, what is known to be missing. No rules (`CLAUDE.md`), no
 history (git, `decisions/`), no row statuses (`python3 tools/pto orient`). Brought level after every publish; `pto check` caps
-it at 60 lines. Last updated: 12/06/2026, close of chat 69 (v0.8.63).
+it at 60 lines. Last updated: 12/06/2026, chat 70 (v0.8.63).
 
 ## The live page
 
@@ -31,10 +31,13 @@ it at 60 lines. Last updated: 12/06/2026, close of chat 69 (v0.8.63).
    Open in 0.8 then: PTO-084, 114.
 12. Chat 69 (v0.8.61 to v0.8.63): PTO-323, PTO-114 (phone swipe panes: PTO Maxxer, Calendar, Config, Events) and PTO-084 (the legend
    review) closed. PTO-324 (Done): the Calendar Legend opens from a Legend button, ink fill, at the calendar's lower right. No 0.8 row is open.
+13. Chat 70 (no publish): PTO-324, 145, 161, 168 closed; 156 merged into 122; 052 Done (PTO Maxxer, ptomaxxer.com), 030 merged into it;
+   056 to 2.0; PTO-025 contact ptomaxxer@gmail.com. PTO-023 review run: `docs/reviews/accessibility-0.9.md`, 15 findings, nothing built.
 
 ## Waiting on Lief
 
-The sweep, on his word.
+The sweep, on his word. PTO-023: build the mechanical fixes (A1 to A4, A6) and rule on A5, A7 to A12. PTO-134: keep or close.
+PTO-122: scope at 0.9 (attribution list by source; license by source group or per event).
 
 Build order, one publish each (he was shown it and closed without changing it):
 1 to 5. Done (v0.8.c to v0.8.h): PTO-204 year pills, 265 PTO Days head, 266 menu and header, 267 no right pane, 268 two months.
