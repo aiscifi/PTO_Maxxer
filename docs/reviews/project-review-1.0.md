@@ -215,6 +215,9 @@ HR request beside the planner's own details.
 
 ## Proposed backlog rows
 
+Added on Lief's word, chat 75, as PTO-328 to PTO-344 in the order below; the two 1.x rows at 1.1; R1 logged on PTO-122.
+PTO-301 closed during the chat, so PTO-329 names its own iPhone Safari check.
+
 | Area | Version | Title | From |
 |---|---|---|---|
 | Planner | 1.0 | Open asks for a Confirm before it replaces plans that hold data, and refuses a file whose years is not a list | C1, C5 |
