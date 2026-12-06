@@ -46,6 +46,7 @@ If `add_repo` or the clone is refused, stop and tell Lief. Never work from the p
 
 - A row first: `pto new`. A decision or reversal: `pto log`. Status or version: `pto set`. `backlog.tsv` is never edited by hand.
 - `git pull --rebase origin main` before every commit and `git push origin main` right after. Never force, never `--no-verify`.
+  Other chats work in this repository at the same time: pull before editing `CLAUDE.md` or `STATE.md`, change only your lines.
   The cloud clone does not outlive the session: a commit that is not pushed is lost.
 - Commit subjects: `PTO-NNN add:`, `update:` or `remove:` changes `build/` and carries that row's `decisions/` file;
   `PTO-NNN record:` changes the record and not `build/`; `chore:` is tools and reference docs only.
@@ -75,6 +76,7 @@ is away, write the question into `STATE.md`, publish what can be shown, and move
 
 - "Build" and "implement" mean publish too: code, commit, publish, ledger line, push (skill `pto-publish`). Verified but
   unpublished is not done. After every publish, bring `STATE.md` level, push, and stop there.
+- "Publish" updates the preview artifact; "deploy" updates ptomaxxer.com, only on Lief's word (skill `pto-deploy`).
 - Close only when Lief's message says to close, end or wrap up the chat, or to write state (skill `pto-close`). A finished
   build, a publish, or having no task pending is not a close.
 

@@ -1,0 +1,5 @@
+# PTO-025: the page opens Contact & Privacy at /contact and /privacy (pvAt in script.js); both serve the page.
+/contact / 200
+/privacy / 200
+/contact/ / 200
+/privacy/ / 200
