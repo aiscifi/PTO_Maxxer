@@ -1,5 +1,5 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
 <!-- PTO-309 (Lief, chat 67): a full document, so the artifact server serves the page as built and list_files' sha256 equals
      publish-prep's. The charset, viewport, safe-area padding and [hidden] rule are the ones the server's wrapper supplied from v0.8.h. -->
@@ -138,10 +138,10 @@ button, input, select { font: inherit; color: inherit; }
   --lcol: var(--lw);   /* PTO-135: a collapsed pane's column is 0 */
   grid-template-columns: var(--lcol) 10px minmax(0, 1fr); grid-template-areas: "left g1 main"; }   /* PTO-267: no right pane since v0.8.g */
 .center { display: contents; }
-.left { grid-area: left; } .main { grid-area: main; } #g-left { grid-area: g1; }
+.left { grid-area: left; } .main { grid-area: main; } .gcol { grid-area: g1; align-self: stretch; position: relative; }
 .left { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .main { min-width: 0; }
-.gutter { align-self: stretch; cursor: col-resize; border-radius: 4px; position: relative; touch-action: none; }
+.gutter { position: absolute; inset: 0; cursor: col-resize; border-radius: 4px; touch-action: none; }   /* PTO-023: fills .gcol, which also holds the handle */
 /* PTO-135 (Lief, chat 28): each pane has its own boundary line, always drawn, with a chevron handle
    at its vertical centre that collapses the pane; collapsed, the chevron points the other way and
    brings it back. The line is still the drag-to-resize gutter. This replaced the Expand calendar
@@ -153,7 +153,7 @@ button, input, select { font: inherit; color: inherit; }
 .phandle:hover { border-color: var(--ink); color: var(--ink); }
 .phandle svg { width: 8px; height: 12px; display: block; }
 .phandle.flip svg { transform: scaleX(-1); }
-@media (max-width: 900px) { .desk { grid-template-columns: minmax(0, 1fr); grid-template-areas: "main" "left"; } .gutter { display: none; } }
+@media (max-width: 900px) { .desk { grid-template-columns: minmax(0, 1fr); grid-template-areas: "main" "left"; } .gcol { display: none; } }
 /* PTO-114 (Lief, chats 68 and 69): a phone swipes between four panes one screen wide, PTO Maxxer, Calendar, Config and Events, and opens
    on PTO Maxxer. .desk is the row of panes, a sideways scroller with CSS scroll snap; the tab row sticks at its left edge and follows the
    pane in view, and a tap on a tab goes there. Each pane scrolls up and down on its own; the page itself does not scroll. Screen only: a
@@ -1095,7 +1095,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
       </details>
       </div>
     </aside>
-    <div class="gutter" id="g-left" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize the left column. Arrow keys adjust, double-click resets."><button class="phandle flip" id="ph-left" type="button" aria-expanded="true" aria-controls="lpane" aria-label="Collapse the left pane"><svg aria-hidden="true"><use href="#i-chev"/></svg></button></div>
+    <div class="gcol"><div class="gutter" id="g-left" role="separator" aria-orientation="vertical" aria-controls="lpane" aria-valuemin="0" aria-valuemax="520" aria-valuenow="384" tabindex="0" aria-label="Resize the left column. Arrow keys adjust, double-click resets."></div><button class="phandle flip" id="ph-left" type="button" aria-expanded="true" aria-controls="lpane" aria-label="Collapse the left pane"><svg aria-hidden="true"><use href="#i-chev"/></svg></button></div>   <!-- PTO-023 (A4): the handle beside the separator, not in it -->
 
     <div class="center">
     <main class="main">
