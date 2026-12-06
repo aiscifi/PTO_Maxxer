@@ -623,3 +623,9 @@ window's `me` section is titled PTO Request Details; its print and PDF head read
 
 **v0.8.51 (chat 67, PTO-210).** `cardX(G, hd)` puts `.x` in the `.sughead` of a card keyed `p:` or `e:` (A8). A reminder's x calls
 `persDrop(p)`, the Personal Reminders x; an event's sets it to `T_ON` (a US holiday: `US_CAL`) and runs `treeDone`.
+
+**v0.8.52 (chat 67, PTO-232).** Dates: `monDay` (Jan 1), `dy` (Jan 1, 2027), `dh(i, y)` (no year under heading `y`, else `dy`),
+`rng(a, b, f)` (a – b); `fmt`, `noYear`, `short` and `reqDay` are gone. Under a year heading (`dh`): the cards, the box line, a card
+at rest's title, the chevron labels. A year on every date (`dy`): Day details, the calendar day's hover, the Events lists and search
+(both `.yr` always), Pre-approved (`spanTxt`), the reminder PTO hover. Personal Reminders read `Mar 10`; the state's list in Employer
+Holidays always has its year line. HR request, PTO Request Details and the calendar files: `fullDay` (Thursday, December 30, 2027).

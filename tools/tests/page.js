@@ -312,7 +312,7 @@ function runSpec(spec) {
     for (const f of await p1.evaluate(() => { const F = [], d = T.day, past = d("03/03/2027"), fut = d("09/08/2027");
       if (PTO.size !== 2 || $("used2027").textContent !== "2") F.push(`T-01: the plan loads ${PTO.size} PTO days, Selected 2027 reads ${$("used2027").textContent}; 2 expected`);
       T.click(past); if (!PTO.has(past)) F.push("T-01: a click on the past day 03/03/2027 removed it");
-      const req = requestLines().join("|"); if (req.includes("Mar 3, 2027") || !req.includes("Sep 8, 2027") || !req.includes("this request is for 1 PTO day")) F.push(`T-01: the HR request reads ${req}`);
+      const req = requestLines().join("|"); if (req.includes("March 3, 2027") || !req.includes("September 8, 2027") || !req.includes("this request is for 1 PTO day")) F.push(`T-01: the HR request reads ${req}`);
       for (const G of SUGS) if (Math.max(G.b ?? G.to, G.to) < TODAY_I && T.cardEl(G.key)) F.push(`T-01: the card ${G.label}, wholly past, is listed`);
       if (!SUGS.some(G => G.to >= TODAY_I && T.cardEl(G.key))) F.push("T-01: no card is listed for a break still to come");
       T.click(fut); if (PTO.has(fut)) F.push("T-01: a click on 09/08/2027 did not release it"); T.click(fut);

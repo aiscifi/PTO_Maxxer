@@ -15,12 +15,14 @@ const MSH = MNAMES.map(m => m.slice(0, 3));
 const DSH = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 const MONTHS = YEARS.flatMap(y => MNAMES.map((_, m) => ({ y, m, start: dayIndex(y, m, 1), len: new Date(y, m + 1, 0).getDate() })));
 const dowOf = i => dateOf(i).getDay();
-const fmt = (i, yr) => { const d = dateOf(i), y = d.getFullYear();
-  return `${DSH[d.getDay()]}, ${MSH[d.getMonth()]} ${d.getDate()}${yr || y !== YEAR ? ", " + y : ""}`; };
-const noYear = i => { const d = dateOf(i); return `${DSH[d.getDay()]}, ${MSH[d.getMonth()]} ${d.getDate()}`; };
 const mmdd = (m, d) => String(m).padStart(2, "0") + "/" + String(d).padStart(2, "0");
-const short = i => fmt(i).replace(/^\w+, /, "");
-const monDay = i => { const d = dateOf(i); return `${MSH[d.getMonth()]} ${d.getDate()}`; };   // PTO-294: Jan 1, as the Events lists read in their own year
+// PTO-232 (Lief, chat 67): one date form on the page, Jan 23, and one range form, Jan 23 – Feb 15. No year on a date under a year
+// heading (dh: a date of another year than its heading carries its year, PTO-294); a year on every date elsewhere (dy). The Print
+// texts and the calendar files keep the long form (fullDay).
+const monDay = i => { const d = dateOf(i); return `${MSH[d.getMonth()]} ${d.getDate()}`; };
+const dy = i => `${monDay(i)}, ${yearOf(i)}`;
+const dh = (i, y) => yearOf(i) === y ? monDay(i) : dy(i);
+const rng = (a, b, f) => a === b ? f(a) : `${f(a)} \u2013 ${f(b)}`;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
@@ -505,9 +507,9 @@ function drawStList(st, own) { const el = $("stlist"); el.innerHTML = ""; if (!s
   const m = stMap(), f = pkgMap(PKGS[0]), rows = [];
   for (const d of stFree()) rows.push({ i: d.i, n: d.n });
   for (const h of BANK) if (m[h.id] && !f[h.id] && !FED11.includes(baseId(h))) rows.push({ i: h.i, n: stDays().find(d => d.i === h.i)?.n || bankLabel(h) });
-  const ys = rows.map(r => ({ ...r, y: yearOf(r.i) })).filter(r => YF.legal.has(r.y) && YEARS.includes(r.y)).sort((a, b) => a.i - b.i), two = YF.legal.size > 1;
+  const ys = rows.map(r => ({ ...r, y: yearOf(r.i) })).filter(r => YF.legal.has(r.y) && YEARS.includes(r.y)).sort((a, b) => a.i - b.i);
   let lastY = null, html = "";
-  for (const r of ys) { if (two && r.y !== lastY) { html += `<div class="sy">${r.y}</div>`; lastY = r.y; } html += `<div class="sr"><span class="d">${monDay(r.i)}</span><span>${esc(r.n)}</span></div>`; }
+  for (const r of ys) { if (r.y !== lastY) { html += `<div class="sy">${r.y}</div>`;   /* PTO-232: the year line, one year shown or two */ lastY = r.y; } html += `<div class="sr"><span class="d">${monDay(r.i)}</span><span>${esc(r.n)}</span></div>`; }
   const c = META.closings[S.st], open = (c ? c.open : []).map(k => BANK.find(h => baseId(h) === k && !h.obs)?.name).filter(Boolean);
   if (open.length) html += `<div class="sn">Open on ${esc(open.join(", "))}.</div>`;
   if (c && !c.sat) html += `<div class="sn">A holiday on a Saturday is not moved to the Friday.</div>`;
@@ -602,8 +604,7 @@ function sxPaint() {
   $("sx-pre-box").hidden = SX !== "pre"; $("mand").hidden = SX !== "mand";
 }
 for (const k of ["pre", "mand"]) $("sx-" + k).addEventListener("click", ev => { ev.stopPropagation(); SX = k; disarmMand(); sxPaint(); });
-const spanTxt = (a, b) => { const md = i => { const d = dateOf(i); return `${MSH[d.getMonth()]} ${d.getDate()}`; };
-  return a === b ? `${DSH[dowOf(a)]}, ${md(a)}, ${yearOf(a)}` : `${md(a)}${yearOf(a) !== yearOf(b) ? ", " + yearOf(a) : ""} \u2013 ${md(b)}, ${yearOf(b)}`; };
+const spanTxt = (a, b) => rng(a, b, dy);   // PTO-232
 function renderMand() {
   const M = S.mand, el = $("mand-list"); el.innerHTML = "";
   sxPaint();
@@ -888,12 +889,12 @@ function evList(el, level, key, rows0, empty, stf) {
   const box = document.createElement("div"); box.className = `sel-list in-tree l${level}`; box.dataset.key = key;
   let [rows, cut] = topFirst(key, rows0), html = "", x = 0, bar = !stf; const lim = PGL.get(key) || SEL_PAGE;
   if (stf) { const top = TOPSET.get(key); cut = rows.filter(r => top.has(keyOf(r[1]))).length; if (SF.size) rows = rows.filter((r, n) => n < cut || r[1].sts.some(k => SF.has(k))); if (!cut) { html = stBar(); bar = true; } }
-  if (rows.some(r => yearOf(r[0]) !== YEAR)) box.classList.add("yr");   // PTO-249: r[0] is a day number already
+  box.classList.add("yr");   // PTO-232: a year on every row (PTO-249)
   for (const [i, e] of rows.slice(0, lim)) {
     const t = visible(e) ? dispTier(e) : T_OFF, cat = e.top === "bank" ? US_HOL : e.path.split("/").slice(1).join(" \u203a ");
     if (cut && x++ === cut) { html += `<hr class="cut">`; if (!bar) { html += stBar(); bar = true; } }
     const cur = selDay === i && CUR === keyOf(e);
-    html += `<button type="button" data-i="${i}" data-k="${keyOf(e)}" class="t${t}${cur ? " cur" : ""}" title="${esc(e.n)}. ${ST_WORD(t)}${cat ? ". " + esc(cat) : ""}. ${cur ? "Click to change" : "Click to show this day; click again to change"}"><span class="dt">${short(i)}</span><span class="en">${esc(e.n)}</span>${chipTag(e)}${cur ? `<span class="chg">${CHIP_WORD[t] || ST_WORD(t)} \u21bb</span>` : ""}<span class="ri">${iconFor(e) ? svgIcon(iconFor(e)) : ""}${solTag(e)}</span></button>`;
+    html += `<button type="button" data-i="${i}" data-k="${keyOf(e)}" class="t${t}${cur ? " cur" : ""}" title="${esc(e.n)}. ${ST_WORD(t)}${cat ? ". " + esc(cat) : ""}. ${cur ? "Click to change" : "Click to show this day; click again to change"}"><span class="dt">${dy(i)}</span><span class="en">${esc(e.n)}</span>${chipTag(e)}${cur ? `<span class="chg">${CHIP_WORD[t] || ST_WORD(t)} \u21bb</span>` : ""}<span class="ri">${iconFor(e) ? svgIcon(iconFor(e)) : ""}${solTag(e)}</span></button>`;
   }
   if (!bar && rows.length <= lim) html += `<hr class="cut">` + stBar();
   if (stf && SF.size && rows.length === cut) html += `<p class="note">No days for the states selected, in the years selected.</p>`;
@@ -1063,7 +1064,7 @@ function persPtoBtn(p) {
   let tip;
   if (!w.length) tip = occ.every(i => !inRange(i) || isPast(i)) ? "Outside the calendar, or already past"
     : "Not a workday: a weekend, a regular day off or a Federal holiday";
-  else { tip = (on ? "Remove " : "Create ") + plural(w.length, "PTO day") + ": " + w.map(short).join(", ")
+  else { tip = (on ? "Remove " : "Create ") + plural(w.length, "PTO day") + ": " + w.map(dy).join(", ")
     + (w.length < occ.length ? " (its other dates aren't workdays)" : "");
     const yrs = [...new Set(w.map(yearOf))].filter(y => (balance()[y]?.left ?? 0) < (on ? 0 : w.filter(i => yearOf(i) === y).length));
     if (yrs.length) tip += ` -- over your ${yrs.join(" and ")} balance`; }
@@ -1071,7 +1072,7 @@ function persPtoBtn(p) {
 }
 function renderPersonal() {
   $("pers-list").innerHTML = PERS.filter(persShown).map(p => { const idle = !persDirty(p), clr = idle ? "Nothing to clear" : "Clear: PTO off, and back to " + homeY() + " only";
-    return `<li><div class="pl1"><button type="button" class="pd" data-id="${p.id}" title="Show on the calendar">${mmdd(p.m, p.d)}</button><button type="button" class="pn" data-id="${p.id}" title="${esc(p.name)}">${esc(p.name)}</button><button type="button" class="x" data-id="${p.id}" aria-label="Remove ${esc(p.name)}" title="Remove">×</button></div>`
+    return `<li><div class="pl1"><button type="button" class="pd" data-id="${p.id}" title="Show on the calendar">${MSH[p.m - 1]} ${p.d}</button><button type="button" class="pn" data-id="${p.id}" title="${esc(p.name)}">${esc(p.name)}</button><button type="button" class="x" data-id="${p.id}" aria-label="Remove ${esc(p.name)}" title="Remove">×</button></div>`
       + `<div class="pl2">${persPtoBtn(p)}<button type="button" class="rep${p.mode === "rec" ? " yr" : ""}" data-id="${p.id}" aria-label="${esc(modeAria(p.mode))}. Change" title="Click to change">${modeLabel(p.mode)}</button><button type="button" class="clr" data-id="${p.id}" title="${esc(clr)}" aria-label="${esc(clr)}">Clear</button></div></li>`; }).join("");
   const ok = !!persValid($("pers-date").value); $("pers-go").classList.toggle("ready", ok);
 }
@@ -1174,9 +1175,9 @@ function refreshYear() {
     btn.children[2].innerHTML = tops.slice(0, 5).map(t => `<i style="--c:var(${TOPC[t]})"></i>`).join("");
     btn.children[3].textContent = streakFirst.has(i) ? streakFirst.get(i) + "d" : "";
     const state = PTO.has(i) ? "PTO" : PRE.has(i) ? "pre-approved PTO" : bk ? holKind(bk) : MAND.has(i) ? "leave or shutdown" : dayOff(i) ? "day off" : "workday";
-    btn.setAttribute("aria-label", `${fmt(i, true)}, ${state}${ev.length ? `, ${ev.length} on calendar` : ""}${acNote.replace(/\n/g, ", ")}`);
+    btn.setAttribute("aria-label", `${dy(i)}, ${state}${ev.length ? `, ${ev.length} on calendar` : ""}${acNote.replace(/\n/g, ", ")}`);
     btn.setAttribute("aria-pressed", PTO.has(i));
-    btn.title = `${fmt(i, true)}${acNote}${ev.length ? "\n" + ev.slice(0, 6).map(e => "• " + e.n).join("\n") + (ev.length > 6 ? `\n+${ev.length - 6} more` : "") : ""}`;
+    btn.title = `${dy(i)}${acNote}${ev.length ? "\n" + ev.slice(0, 6).map(e => "• " + e.n).join("\n") + (ev.length > 6 ? `\n+${ev.length - 6} more` : "") : ""}`;
   }
   MONTHS.forEach((M, x) => { let n = 0; for (let d = 0; d < M.len; d++) if (PTO.has(M.start + d)) n++; const mm = $("mm" + x); if (mm) mm.textContent = n ? `${n} PTO` : ""; });
   selRows();
@@ -1196,7 +1197,7 @@ function renderDetail() {
   const el = $("detail");
   if (selDay === null) { el.innerHTML = ""; $("detail-date").textContent = ""; return; }   // no stale day once nothing is selected
   const i = selDay;
-  $("detail-date").textContent = fmt(i, true);   // PTO-305 (Lief, chat 66): the date on the title line, right justified; the status pills are gone
+  $("detail-date").textContent = dy(i);   // PTO-305 (Lief, chat 66): the date on the title line, right justified; the status pills are gone
   const all = at(i).filter(e => !e.bank || bankShown(e.bank));
   // PTO-143 (Lief, chat 29): the days in categories not shown on the calendar are listed in full, no click, with
   // the astronomical and religious ones first and Fun & novelty last; the other categories keep their order.
@@ -1397,7 +1398,7 @@ function computeSugs() {
 // D8 (PTO-209): a card is named for its own anchor, by the rule that names a break. A card at rest adds its date. The break's
 // title is on its band (D10), in PTO Request Details and in the calendar files.
 function cardName(G) {
-  if (G.rest) return newTitle({ a: G.lo, b: G.hi, p: G.own }).name + " · " + short(G.own[0]);
+  if (G.rest) return newTitle({ a: G.lo, b: G.hi, p: G.own }).name + " · " + dh(G.own[0], cardYear(G));
   return runTitle({ a: G.at, b: G.to, p: [] }); }
 // THE DAYS SETTLED. Run first after any change (ptoChanged). It makes PTO and HOLD agree, lets go the day of an event that is
 // no longer On Planner (E4), names each Maxxer Day by what its day carries (D2),
@@ -1440,7 +1441,7 @@ function renderSugs() {
       if (!band || bandOf !== G.a) { const x = segs.find(s => s.a <= G.at && s.b >= G.at); band = document.createElement("div"); band.className = "sugrun"; bandOf = G.a; band.setAttribute("role", "group");
         if (x) { const h = document.createElement("div"), t = document.createElement("b"), f = document.createElement("span"), o = document.createElement("i"); h.className = "runh";
           t.textContent = brkTitle(x); o.textContent = `${plural(x.b - x.a + 1, "day")} off`; band.setAttribute("aria-label", brkTitle(x));
-          f.append(o, ` · ${short(x.a).replace(/,? \d{4}$/, "")}${x.a === x.b ? "" : " – " + short(x.b).replace(/,? \d{4}$/, "")} · ${plural(x.p.length, "PTO day")}${x.p.length ? " · " + mult(x.b - x.a + 1, x.p.length) : ""}`); h.append(t, f); band.appendChild(h); }
+          f.append(o, ` · ${rng(x.a, x.b, i => dh(i, y))} · ${plural(x.p.length, "PTO day")}${x.p.length ? " · " + mult(x.b - x.a + 1, x.p.length) : ""}`); h.append(t, f); band.appendChild(h); }
         el.appendChild(band); }
       into = band; } else band = null;
     const hd = document.createElement("h3"); hd.className = "sughead";
@@ -1501,8 +1502,8 @@ function sugCard(G, B) {
   // What the year's balance makes of a step: only the days it would add, crediting the days it hands back.
   const cost = w => { const sy = yearOf(w.add.length ? w.add[0] : G.day), left = B[sy]?.left ?? 0;
     return { need: w.add.length, left, sy, over: w.add.length > left + w.gone.filter(k => yearOf(k) === sy).length }; };
-  const noYear = i => short(i).replace(/,? \d{4}$/, "");   // the card sits under its year heading
-  const say = f => `${f.a === f.z ? short(f.a) : `${short(f.a)} – ${short(f.z)}`}, ${plural(f.total, "day")} off, ${plural(f.n, "PTO day")}`;
+  const cy = cardYear(G), when = (a, z) => rng(a, z, i => dh(i, cy));   // PTO-232: the card sits under its year heading
+  const say = f => `${when(f.a, f.z)}, ${plural(f.total, "day")} off, ${plural(f.n, "PTO day")}`;
   const mid = document.createElement("button"); mid.type = "button"; mid.className = "sugc";
   // The lines are made once and only their text changes: replacing them while a press is in progress would lose the click.
   const line = cls => { const e = document.createElement("span"); e.className = cls; mid.appendChild(e); return e; };
@@ -1525,7 +1526,7 @@ function sugCard(G, B) {
     const firsts = pips.filter(x => x.n === 1).map(x => cost(want(x.side, 1))), short = !w && on && !has && firsts.length > 0 && firsts.every(x => x.over);
     const restOver = G.rest && cost({ add: G.own.filter(k => !PTO.has(k)), gone: [] }).over;
     card.className = "sug" + (on ? " on" : " rest") + ((c ? c.over : overNow || restOver) ? " over" : "") + (short ? " short" : "") + (prev ? " pv" : "");
-    tTotal.textContent = `${plural(f.total, "day")} off`; tWhen.textContent = f.a === f.z ? noYear(f.a) : `${noYear(f.a)} – ${noYear(f.z)}`;   /* PTO-206 */ tCost.textContent = plural(f.n, "PTO day") + (f.n ? " · " + mult(f.total, f.n) : "");
+    tTotal.textContent = `${plural(f.total, "day")} off`; tWhen.textContent = when(f.a, f.z);   /* PTO-206 */ tCost.textContent = plural(f.n, "PTO day") + (f.n ? " · " + mult(f.total, f.n) : "");
     { let nP = 0; for (let k = f.a; k <= f.z; k++) if (PRE.has(k)) nP++; tPre.textContent = nP ? `includes ${plural(nP, "pre-approved day")}` : ""; }
     mid.setAttribute("aria-pressed", on);
     tAuto.textContent = on && !prev && G.p.some(autoTag) ? "Auto" : "";
@@ -1864,14 +1865,13 @@ function renderSum() {
   for (const id of ["req-copy-me", "req-print-me"]) $(id).disabled = !bl.length;
 }
 const DFULL = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-const reqDay = i => { const d = dateOf(i); return `${MSH[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()} (${DFULL[d.getDay()]})`; };
 function requestLines() {
   // PTO-008: one flat chronological list, each day with its weekday, then a single balance sentence.
   // PTO-241 (Lief, chat 57): days already past are taken, not requested; the request lists today and later only.
   const days = [...PTO].filter(i => !isPast(i) && inShown(i)).sort((a, b) => a - b); if (!days.length) return [];
   const B = balance(), reqIn = y => days.filter(i => yearOf(i) === y).length, yrs = YEARS.filter(y => reqIn(y));
   const lines = ["I am requesting the following PTO days:", ""];
-  for (const i of days) lines.push(reqDay(i));   // no bullet mark: Lief, chat 30
+  for (const i of days) lines.push(fullDay(i));   // PTO-232 (Lief, chat 67): the long form, as PTO Request Details reads   // no bullet mark: Lief, chat 30
   lines.push("");
   // PTO-095: on an accrued balance the sentence states the year's accrual and makes no claim about days on hand.
   // PTO-020 step 3: a start year that begins part way says from when, and on an accrued balance gives the two figures
@@ -1926,7 +1926,7 @@ function planLines() {
   alone.forEach(preOut);
   // one list of every PTO day at the foot, in the HR request's own form (Lief, chat 30)
   lines.push("PTO days:", "");
-  for (const i of [...PTO].filter(inShown).sort((a, b) => a - b)) lines.push(reqDay(i));
+  for (const i of [...PTO].filter(inShown).sort((a, b) => a - b)) lines.push(fullDay(i));
   return lines;
 }
 // PTO-138: the request window, the Print window since PTO-113 (Lief, chat 66): the HR request, PTO Request Details (My Plan until v0.8.50; the summary box over the
@@ -2006,7 +2006,7 @@ const ymd = i => { const d = dateOf(i); return `${d.getFullYear()}${String(d.get
 const mdy = i => { const d = dateOf(i); return `${String(d.getMonth() + 1).padStart(2, "0")}/${String(d.getDate()).padStart(2, "0")}/${d.getFullYear()}`; };
 const ascii = t => t.replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[\u2013\u2014]/g, "-").replace(/\u00b7/g, "-").replace(/\u2026/g, "...").normalize("NFKD").replace(/[^\x20-\x7e\n]/g, "");
 function calEvents() { return shownBreaks().map(x => { const n = x.b - x.a + 1;
-  const s = `${plural(x.p.length, "PTO day")} -> ${plural(n, "day")} off (${multTxt(n, x.p.length)})`, ds = x.p.slice().sort((p, q) => p - q).map(reqDay);
+  const s = `${plural(x.p.length, "PTO day")} -> ${plural(n, "day")} off (${multTxt(n, x.p.length)})`, ds = x.p.slice().sort((p, q) => p - q).map(fullDay);
   return { t: brkTitle(x), a: x.a, b: x.b, d: [s, "PTO days:", ...ds].join("\n"), c: ascii(`${s}. PTO days: ${ds.join("; ")}`) }; }); }   // c: one line for the CSVs
 function calFile(kind) {
   const ev = calEvents(), yrs = [...YF.sug].sort().join("-");
@@ -2040,8 +2040,8 @@ $("q").addEventListener("input", () => {
   if (v.length < 2) { r.hidden = true; return; }
   const pool = PERS.flatMap(p => p.ev.map(([i, e]) => ({ i, e, k: p.name.toLowerCase() }))).concat(ALL);
   // PTO-183: results follow the Events year pills, and name the year on every row when more than one is on
-  const all = pool.filter(x => x.k.includes(v) && inYears(x.i + OFF) && !(x.e.bank && !bankShown(x.e.bank))), more = all.length - 60, hits = all.slice(0, 60), yr = YF.sel.size > 1; HITS = hits; r.classList.toggle("yr", yr);
-  r.innerHTML = hits.length ? hits.map((h, x) => `<button type="button" data-i="${h.i}" data-x="${x}"><span class="dt">${(yr ? fmt(h.i, true) : noYear(h.i)).replace(/^\w+, /, "")}</span><span class="sw" style="--c:var(${TOPC[h.e.top]})"></span><span>${esc(h.e.n)}${srcTag(h.e)}</span></button>`).join("") + (more > 0 ? `<div class="empty">First 60 of ${all.length.toLocaleString("en-US")}. Type more to narrow.</div>` : "")
+  const all = pool.filter(x => x.k.includes(v) && inYears(x.i + OFF) && !(x.e.bank && !bankShown(x.e.bank))), more = all.length - 60, hits = all.slice(0, 60), yr = true; HITS = hits; r.classList.toggle("yr", yr);   // PTO-232: a year on every row
+  r.innerHTML = hits.length ? hits.map((h, x) => `<button type="button" data-i="${h.i}" data-x="${x}"><span class="dt">${dy(h.i)}</span><span class="sw" style="--c:var(${TOPC[h.e.top]})"></span><span>${esc(h.e.n)}${srcTag(h.e)}</span></button>`).join("") + (more > 0 ? `<div class="empty">First 60 of ${all.length.toLocaleString("en-US")}. Type more to narrow.</div>` : "")
     : `<div class="empty">No days match “${esc(v)}”.</div>`;
   r.hidden = false;
 });
