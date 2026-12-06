@@ -2,7 +2,7 @@ ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note
 PTO-122	Calendar	1.0	1	Open	backlog	Event provenance: origin search (done), license column (held), attribution list by source in Sources and Notes (PTO-156 merged), calendarr terms and DATA-SOURCES.md (PTO-026 merged)	High	High		Added by Lief, chat 20. Umbrella for the 0.7 data effort: re-source every entry independently of calendarr.
 PTO-261	UX	1.0	2	Open	backlog	Event origin on the page: the originator, year and link of origin.tsv shown for an event; with the attribution list (PTO-156)				Lief, chat 56: write it now. The display row PTO-122 named in chat 55; the license column is still held
 PTO-028	Release	1.0		Done	backlog	Head metadata (lang, description, OG, canonical)	High if published	Low	C19	Blocks indexing
-PTO-029	Release	1.0		Open	backlog	Deploy to static host + domain	High	Low-Med	R1	Precondition for every other release item. Domain: ptomaxxer.com, Cloudflare (Lief, chat 70)
+PTO-029	Release	1.0		Done	backlog	Deploy to static host + domain	High	Low-Med	R1	Precondition for every other release item. Domain: ptomaxxer.com, Cloudflare (Lief, chat 70)
 PTO-031	Release	1.0		Open	backlog	SEO package (robots, sitemap, JSON-LD, static FAQ, llms.txt)	High if published	Medium	R3	What AI engines can read and quote
 PTO-032	Release	1.0		Done	backlog	Self-host fonts + jsPDF	Medium	Low	R5	Makes "no third-party requests" literally true
 PTO-033	Release	1.0		Open	backlog	Mobile performance check (Lighthouse; lazy-render months)	High	Low to measure, Med-High to fix	R6	24 grids x 10k events unmeasured
