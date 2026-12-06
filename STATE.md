@@ -37,7 +37,7 @@ it at 60 lines. Last updated: 12/06/2026, chat 73 (v0.8.71).
    mechanical part (no visible change); its judgment parts (divergences 1-7, C9 terms, icon and share image) go to the project review.
 16. Chat 73: PTO-322, 250 closed; 045 (Ko-fi, Free mode, Stripe and PayPal; waits on his URL) and 122 to 1.1; no 0.9 row open. v0.8.70:
    PTO-032 (fonts, jsPDF in the page; 1.56 MB) and 028 (head; no og:image) built; v0.8.71 Tip Jar tag v1.1. Review and provenance run in other chats.
-   PTO-029 Done: https://ptomaxxer.com/ serves v0.8.71 (deploys.tsv; skill pto-deploy). Next: 301, 033, 031, 034.
+   PTO-029 Done: https://ptomaxxer.com/ serves v0.8.71 (deploys.tsv; skill pto-deploy); workers.dev off. PTO-301 Done. Next: 033, 031, 034.
 
 ## Waiting on Lief
 
