@@ -610,4 +610,4 @@ or the `h3`. `.left > .search` holds `svg.sq`. Config on load: `#p-sched`, `#p-l
 `startSet`, `applyScenario` and the first render set `selDay` to it.
 
 **v0.8.47 (chat 66, PTO-307, PTO-308).** `#pc-on` is in the `#p-acc` summary (`.phr`); its click stops the summary toggle. `renderInputs` hides
-`.pin-cad` and shows `#acc-off` while not accrued. Copy to and Reset no longer call `scnToast`; Open does.
+`.pin-cad` while not accrued (`#acc-off`, a line shown while Off, was removed at v0.8.48). Copy to and Reset no longer call `scnToast`; Open does.
