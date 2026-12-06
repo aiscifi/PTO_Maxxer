@@ -1,4 +1,4 @@
-# PTO-122: the origin of each calendarr event. Not yet read by the build; its display on the page is a 0.8 row.
+# PTO-122: the origin research for each calendarr event. scripts/provenance.py reads it into provenance.tsv (chat 74).
 # guess, second: the origin type two Haiku passes read from the name (chat 55); second is blank where they agree.
 # search: searched (one web search by a Haiku agent, chat 55), pending (in scope, the search has not run), not researched (a novelty day, out of scope:
 #   the page offers a web search of the name), merged (the event was merged into another after the passes).
