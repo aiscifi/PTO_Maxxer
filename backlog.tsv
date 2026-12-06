@@ -1,14 +1,15 @@
 ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note
 PTO-084	UX	0.8	3	Open	backlog	Revisit the calendar toolbar as a whole	Medium	Medium	NEW36	Added by Lief, chat 15: "It is good enough, but create a 0.8 action to revisit the toolbar UX." Filed at 0.8 because that is where the header work already sits (PTO-020, time-period selector) and w...
 PTO-114	UX	0.8	8	Open	backlog	Polish the page on all mobile screens	High	High		Lief used v0.3.m on an iPhone: much work to do. No list of defects yet.
-PTO-233	UX	0.8		Done	backlog	Choice pills: one resting outline for every set (the ink outline of chat 41 reaches the year and strategy pills only)				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N6; judgment
-PTO-238	UX	0.8		Open	backlog	Capitalization and empty-state wording pass: one case for titles, tabs and pills				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N11; mechanical
-PTO-255	Planner	0.8		Open	backlog	An On Planner event on a workday in one year and a day off in the other: Christmas Eve and New Year's Eve read On Planner with no PTO day (page test N6)				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-06. Lief, chat 56: both toggle with the Employer Holidays items
+PTO-238	UX	0.8		Done	backlog	Capitalization and empty-state wording pass: one case for titles, tabs and pills				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N11; mechanical
 PTO-310	UX	0.8		Done	backlog	PTO Maxxer card centre: the date range carries no year (it overran the centre on a break into the next year)				Lief, chat 68
 PTO-311	UX	0.8		Done	backlog	PTO Accruals: the title line opens and closes the panel On or Off; the Off/On pill no longer opens it				Lief, chat 68
 PTO-315	UX	0.8		Done	backlog	PTO Maxxer year dividers (2027 Maxxer, 2028 Maxxer): new color, larger type, heavier rule				Lief, chat 68
 PTO-317	UX	0.8		Done	backlog	Auto Maxxer: less room at the bottom; at most five ticks, across the line; the line centered between the year and the figure				Lief, chat 68
 PTO-318	UX	0.8		Done	backlog	PTO Days: a Reset again (removed at PTO-306)				Lief, chat 68
+PTO-319	UX	0.8		Done	backlog	Auto Maxxer: no result line after a strategy pill				Lief, chat 68
+PTO-320	UX	0.8		Done	backlog	PTO Days: the PTO Request Details summary, a click opens the Print window at PTO Request Details				Lief, chat 68
+PTO-321	UX	0.8		Done	backlog	PTO Days frozen at the top of the PTO Maxxer tab; Auto Maxxer and PTO Maxxer scroll under it				Lief, chat 68
 PTO-023	UX	0.9		Open	backlog	Full accessibility review	High	Medium	UX5	WCAG 2.1 AA pass over the whole page.
 PTO-025	Release	0.9		Open	backlog	Privacy policy + contact and other footer sections	High (for public release)	Low-Med	R13	All at the bottom of the page.
 PTO-052	Release	0.9		Open	backlog	Rename the tool to ptomaxxer or ptomaxxing (TBD on domain availability)	Medium	Low	NEW4	Added by Lief, chat 6.
@@ -23,6 +24,7 @@ PTO-239	UX	0.9		Open	backlog	Hover titles: decide which of the 1,078 carry infor
 PTO-248	Maintenance	0.9		Open	backlog	state_merge.py: guard the table and keep the hand edits in a corrections table, or retire the script; retire sample_workbook.py; both read the years from settings.tsv				Chat 56 code review (docs/reviews/code-review.md) and rollover dry run RO-17
 PTO-250	Maintenance	0.9		Open	backlog	Hygiene: unused CSS, symbols and META fields, stale comments, data-debt.md and rollover.md level with the code, build.sh and .gitignore				Chat 56 code review (docs/reviews/code-review.md)
 PTO-299	UX	0.9		Open	backlog	Brief user wizard or visually guided intro				Lief, chat 65. Bears on PTO-056 (guided first-run path; chat 10: no pop-ups, cues in the left pane)
+PTO-322	UX	0.9		Open	backlog	Event category names: one case (Title Case), in the tables (build/source/)				Lief, chat 68; split from PTO-238 (c)
 PTO-026	Release	1.0		Open	backlog	Data provenance (calendarr terms, DATA-SOURCES.md)	High	Low	R8	Legal gate on any public repo
 PTO-027	Release	1.0		Open	backlog	Employer-schedule disclaimer line	Medium	Low	R11	Covers the Friday-alternate ambiguity.
 PTO-028	Release	1.0		Open	backlog	Head metadata (lang, description, OG, canonical)	High if published	Low	C19	Blocks indexing
@@ -69,6 +71,7 @@ PTO-225	Planner	2.0		Open	backlog	State closings that are not a plain full day: 
 PTO-226	Calendar	2.0		Open	backlog	Find more science and space events (the NASA website and the like)				Lief, chat 55
 PTO-253	Maintenance	2.0		Open	backlog	One rollover script: holiday rows, lead-in and lead-out, re-based calendarr list, dropped-year rows, on rows by rule				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md)
 PTO-254	Planner	2.0		Open	backlog	Saved scenarios carried across a rollover, or the user told they were not				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-04 and RO-15
+PTO-255	Planner	2.0		Open	backlog	An On Planner event on a workday in one year and a day off in the other: Christmas Eve and New Year's Eve read On Planner with no PTO day (page test N6)				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-06. Lief, chat 56: both toggle with the Employer Holidays items
 PTO-257	Calendar	2.0		Open	backlog	Dated curation rows (date, undate) and year-named events (Super Bowl) at a rollover: a list the procedure checks				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-13
 PTO-258	Calendar	2.0		Open	backlog	Advent as one event with per-year dates, not a new event each year				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-14
 PTO-259	Maintenance	2.0		Open	backlog	The build warns when a later year's moves file is empty or a dated table has no row for a page year				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-12
@@ -266,6 +269,7 @@ PTO-229	UX	0.8		Done	closed	Header: the over-balance figure is unreadable in the
 PTO-230	UX	0.8		Done	closed	Laptop widths (901 to 1320px): PTO Requests and Day details sit under the whole calendar; the header is 173px tall below 1200px				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N3; judgment
 PTO-231	UX	0.8		Done	closed	PTO Requests: the summary box changes height as the figures grow				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N4; mechanical
 PTO-232	UX	0.8		Done	closed	One date and range format across cards, PTO Requests and lists; a year on every date or on none				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N5; judgment; with PTO-206
+PTO-233	UX	0.8		Done	closed	Choice pills: one resting outline for every set (the ink outline of chat 41 reaches the year and strategy pills only)				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N6; judgment
 PTO-234	UX	0.8		Done	closed	Text entries: two heights and one radius in place of six heights				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N7; mechanical
 PTO-235	UX	0.8		Done	closed	PTO Maxxer: the Auto-plan heading in the weight of the year headings				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N8; mechanical
 PTO-236	UX	0.8		Done	closed	Selection amber and the entry border are one color: give the entry border its own				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N9; judgment; with PTO-019

@@ -1073,7 +1073,7 @@ function persPtoBtn(p) {
   return `<button type="button" class="ptoadd${on ? " on" : ""}" data-id="${p.id}"${w.length ? "" : " disabled"} aria-pressed="${on}" title="${esc(tip)}" aria-label="${esc(tip)}">PTO</button>`;
 }
 function renderPersonal() {
-  $("pers-list").innerHTML = PERS.filter(persShown).map(p => { const idle = !persDirty(p), clr = idle ? "Nothing to clear" : "Clear: PTO off, and back to " + homeY() + " only";
+  $("pers-list").innerHTML = PERS.filter(persShown).map(p => { const idle = !persDirty(p), clr = idle ? "Nothing to clear." : "Clear: PTO off, and back to " + homeY() + " only";
     return `<li><div class="pl1"><button type="button" class="pd" data-id="${p.id}" title="Show on the calendar">${MSH[p.m - 1]} ${p.d}</button><button type="button" class="pn" data-id="${p.id}" title="${esc(p.name)}">${esc(p.name)}</button><button type="button" class="x" data-id="${p.id}" aria-label="Remove ${esc(p.name)}" title="Remove">×</button></div>`
       + `<div class="pl2">${persPtoBtn(p)}<button type="button" class="rep${p.mode === "rec" ? " yr" : ""}" data-id="${p.id}" aria-label="${esc(modeAria(p.mode))}. Change" title="Click to change">${modeLabel(p.mode)}</button><button type="button" class="clr" data-id="${p.id}" title="${esc(clr)}" aria-label="${esc(clr)}">Clear</button></div></li>`; }).join("");
   const ok = !!persValid($("pers-date").value); $("pers-go").classList.toggle("ready", ok);
@@ -1537,7 +1537,7 @@ function sugCard(G, B) {
     { let nP = 0; for (let k = f.a; k <= f.z; k++) if (PRE.has(k)) nP++; tPre.textContent = nP ? `includes ${plural(nP, "pre-approved day")}` : ""; }
     mid.setAttribute("aria-pressed", on);
     tAuto.textContent = on && !prev && G.p.some(autoTag) ? "Auto" : "";
-    mid.title = G.rest ? `Take ${say(now)}` : !has ? "No PTO days in this break" : !G.rel.length ? "This card holds no PTO days of its own" : tAuto.textContent ? "Placed by Auto-plan. Click to give this break back" : overNow ? `${plural(-(B[yearOf(G.p[0])]?.left ?? 0), "PTO day")} over your ${yearOf(G.p[0])} balance` : G.max ? "Give this break back" : "Give back the days this card's chevrons took";
+    mid.title = G.rest ? `Take ${say(now)}` : !has ? "No PTO days in this break." : !G.rel.length ? "This card holds no PTO days of its own" : tAuto.textContent ? "Placed by Auto-plan. Click to give this break back" : overNow ? `${plural(-(B[yearOf(G.p[0])]?.left ?? 0), "PTO day")} over your ${yearOf(G.p[0])} balance` : G.max ? "Give this break back" : "Give back the days this card's chevrons took";
     for (const { p, side, n } of pips) {
       const x = want(side, n), cx = cost(x), fx = fig(x.add, x.gone), lit = on && n <= lvl(side), t = want(side, aim(side, n), aim(side, n) !== n);
       p.className = "pip" + (lit ? " lit" : "") + (pv && pv.side === side && n <= pv.n && n > lvl(side) ? " pv" : "") + (cx.over ? " dim" : "");
@@ -1772,7 +1772,7 @@ function buildAuto() {
     pl.addEventListener("click", () => { if (ri.disabled) return; ri.value = 0; set(0); });
     out.addEventListener("click", () => { if (ri.disabled) return; ri.value = ri.max; set(+ri.max); });
     tr.append(tk, ri); lab.append(pl, tr, out); n.appendChild(lab); }
-  const note = document.createElement("span"); note.className = "prt"; note.textContent = "Days to use"; n.appendChild(note);
+  const note = document.createElement("span"); note.className = "prt"; note.textContent = "Days to Use"; n.appendChild(note);
 }
 // All, for the slider: the days left in the year with Auto-plan's own days given back, as Auto-plan counts them when it runs
 const aunMax = y => Math.max(0, Math.floor(balance()[y].left + [...HOLD.keys()].filter(i => autoTag(i) && yearOf(i) === y).length + 1e-9));
@@ -1788,7 +1788,7 @@ function renderAuto() {
   const live = liveYears();
   for (const y of YEARS) { const on = live.includes(y) && YF.sug.has(y); $("au-nl" + y).hidden = !on; if (!on) continue;
     const ri = $("au-n" + y), mx = aunMax(y); ri.max = mx; ri.disabled = mx === 0; aunTicks(y, mx); ri.value = S.auto.n[y] === null ? mx : Math.min(S.auto.n[y], mx); aunShow(y); }
-  $("au-msg").textContent = autoSay; autoSay = "";
+  autoSay = "";   // PTO-319 (Lief, chat 68): no result line under Auto Maxxer
 }
 
 // ---------- PTO segments + request ----------
@@ -1856,7 +1856,7 @@ const brkPrune = () => { const st = new Set(segments().map(x => x.a)); for (cons
 const inShown = i => YF.sug.has(yearOf(i));
 const shownBreaks = () => segments().filter(x => x.p.some(inShown));
 function renderSum() {
-  const sum = $("sumline");
+  const sum = $("sumline"), pd = $("sumpd");   // PTO-320 (Lief, chat 68): the same summary in PTO Days
   syncTitles(segments()); const bl = shownBreaks();
   const offDays = bl.reduce((s, x) => s + (x.b - x.a + 1), 0);
   const stat = (n, w, cap) => `<span class="st"><span class="n">${n}</span><span class="l">${n === 1 ? w : w + "s"}${cap || ""}</span></span>`;
@@ -1867,7 +1867,7 @@ function renderSum() {
       + (over.length ? `<span class="sub warn">${over.map(y => `${plural(-B2[y].left, "PTO day")} over your ${y} balance`).join(" \u00b7 ")}</span>` : "")
       + (nAhead ? `<span class="sub warn">${plural(nAhead, "PTO day")} ${nAhead === 1 ? "is" : "are"} ahead of accrual</span>` : "")
     : `<span class="sub">Pick workdays on the calendar or extend a break in PTO Maxxer. Your totals show here.</span>`;
-  sum.classList.toggle("over", over.length > 0 || nAhead > 0);
+  sum.classList.toggle("over", over.length > 0 || nAhead > 0); pd.innerHTML = sum.innerHTML; pd.classList.toggle("over", sum.classList.contains("over"));
   for (const id of ["req-copy-me", "req-print-me"]) $(id).disabled = !bl.length;
 }
 const DFULL = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
@@ -1945,8 +1945,10 @@ function fillReq() { const r = requestLines();
   $("req-hr").textContent = r.length ? r.join("\n") : "No PTO days from today on in the year shown.";
   $("req-me").textContent = planLines().slice(3).join("\n");
   for (const id of ["req-copy-hr", "req-print-hr"]) $(id).disabled = !r.length; }
-function openReq() { fillReq(); renderSum(); $("req-msg").textContent = "";
-  const w = $("reqwin"); if (w.showModal) w.showModal(); else w.setAttribute("open", ""); }
+function openReq(at) { fillReq(); renderSum(); $("req-msg").textContent = "";
+  const w = $("reqwin"); if (w.showModal) w.showModal(); else w.setAttribute("open", "");
+  if (at) w.querySelector(`section[data-s="${at}"]`).scrollIntoView({ block: "start" }); }
+$("sumpd").addEventListener("click", () => openReq("me"));   // PTO-320: opens on PTO Request Details
 const closeReq = () => { const w = $("reqwin"); if (w.close) w.close(); else w.removeAttribute("open"); };
 $("reqwin-x").addEventListener("click", closeReq);
 $("reqwin").addEventListener("click", ev => { if (ev.target === $("reqwin")) closeReq(); });   // a click on the backdrop
