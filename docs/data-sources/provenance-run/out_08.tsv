@@ -1,0 +1,43 @@
+id	name	attest_url	attest_kind	originator	year	names_day	date_match	rights_claim	searches	fetches	note
+E04508	Casimir Pulaski Day	https://en.wikipedia.org/wiki/Casimir_Pulaski_Day	wikipedia	Illinois General Assembly	1977	Y	Y	none-seen	1	1	Rule matches; 2028-03-04 is not first Monday.
+E04510	Civil Rights Act	https://www.govinfo.gov/features/anniversary-civil-rights-act-2024	government-page	unknown		N	Y	none-seen	1	2	Anniversary article only; act signed July 2, 1964.
+E04511	Civil Rights Day	https://en.wikipedia.org/wiki/Martin_Luther_King_Jr._Day	wikipedia	unknown		Y	Y	none-seen	2	1	NH 1991-99 name; federal MLK holiday, third Monday.
+E04512	Coast Guard Birthday	https://www.history.uscg.mil/home/history-program/	government-page	unknown		N	Y	none-seen	1	1	Page dates 1790 Tariff Act; no birthday origin.
+E04517	D-Day Anniversary	https://www.govinfo.gov/app/details/BILLS-103hjres303enr	government-act	unknown		N	Y	none-seen	1	1	One-time 1994 designation of June 6; no recurring rule.
+E04521	Emancipation Day	https://code.dccouncil.gov/us/dc/council/laws/docs/15-288.pdf	government-act	Council of the District of Columbia	2005	Y	Y	none-seen	1	1	DC holiday April 16 from 2005; other dates unsupported.
+E04522	Emancipation Proclamation Anniversary	https://www.presidency.ucsb.edu/documents/proclamation-8923-150th-anniversary-the-emancipation-proclamation	government-act	unknown		Y	Y	none-seen	1	1	2013 one-time proclamation; no recurring observance set.
+E04523	Evacuation Day	https://www.wbur.org/news/2025/03/14/evacuation-day-history-boston-massachusetts-revolutionary-war-newsletter	news	Massachusetts legislature (1941 law)	1941	Y	Y	none-seen	1	1	Matches March 17; no 1901 law cited.
+E04526	Frederick Douglass Day	https://pub.njleg.gov/bills/2020/JR21/3_.HTM	government-act	New Jersey Legislature	2021	Y	Y	none-seen	1	1	NJ 2021 law only; no federal source found.
+E04528	George Washington's Birthday	https://www.archives.gov/legislative/features/washington	government-page	US Congress	1879	Y	N	none-seen	1	1	Monday Holiday Law since 1968; Feb 22 conflicts.
+E04531	Harriet Tubman Day	https://www.presidency.ucsb.edu/documents/proclamation-6107-harriet-tubman-day-1990	government-act	unknown		Y	Y	none-seen	1	1	1990 one-year proclamation; no recurring rule.
+E04532	Hawaii Flag day	https://mauinow.com/2022/07/18/state-designates-july-31-a-special-day-of-observance-remembering-la-ho%CA%BBiho%CA%BBi-ea/	news	Hawaii State Legislature (HB 2475, Act 82)	2022	N	Y	none-seen	1	2	Act 82 recurring; names Lā Hoʻihoʻi Ea, not Flag Day.
+E04534	Homestead Act	https://www.archives.gov/milestone-documents/homestead-act	government-act	unknown		N	Y	none-seen	1	1	Act approved May 20 1862; no observance day found.
+E04536	Iwo Jima Day	https://www.govinfo.gov/app/details/DCPD-202500281	government-act	unknown		N	Y	none-seen	1	1	2025 single-anniversary proclamation; Carter 1979 not verified.
+E04538	Kamehameha Day	https://law.justia.com/codes/hawaii/title-1/chapter-8/section-8-1/	government-act	unknown		Y	Y	none-seen	1	1	June 11 per statute; 2028-06-12 conflicts.
+E04539	Korean War	https://www.presidency.ucsb.edu/documents/proclamation-6150-korean-war-remembrance-day-1990	government-act	unknown		Y	Y	none-seen	1	1	1990 one-year proclamation at Congress's request; no rule.
+E04540	Law Day	https://en.wikipedia.org/wiki/Law_Day_(United_States)	wikipedia	President Dwight D. Eisenhower (proclamation)	1958	Y	Y	none-seen	1	1	Footnoted LOC source not fetched; codified 1961.
+E04541	Lei Day			unknown		N	?	none-seen	1	2	Statute pages failed to load; prior unverified.
+E04542	Leif Erikson Day	https://www.presidency.ucsb.edu/documents/proclamation-3610-leif-erikson-day-1964	government-act	US Congress (joint resolution, 1964)	1964	Y	Y	none-seen	1	2	1964 joint resolution authorizes annual Oct 9 proclamation; prior 1979 wrong.
+E04543	Lincoln's Birthday	https://www.nbcchicago.com/news/local/when-is-lincolns-birthday-observed-what-to-know-about-the-illinois-state-holiday/3668792/	news	unknown		Y	Y	none-seen	1	2	Feb 12 matches; November dates unsupported.
+E04544	Loyalty Day			unknown		N	?	none-seen	1	2	Bill and statement pages failed to load; prior unverified.
+E04547	Marine Corps Birthday	https://www.military.com/marine-corps-birthday/history-of-the-marine-corps-birthday-celebration.html	news	Commandant John A. Lejeune (Marine Corps Order 47)	1921	Y	Y	none-seen	1	1	Lejeune's 1921 order set Nov 10; earlier July 11.
+E04548	Martin Luther King's Birthday	https://kinginstitute.stanford.edu/king-national-holiday	institution	US Congress (Public Law 98-144, signed by Reagan)	1983	Y	N	none-seen	1	2	Third Monday rule; Jan 15 dates conflict.
+E04552	NASA is Founded	https://www.nasa.gov/history/president-eisenhower-signs-nasa-into-existence/	government-page	unknown		N	Y	none-seen	1	1	1958 act signed July 29; no recurring day set.
+E04553	National Airborne Day	https://www.reed.senate.gov/news/releases/us-senate-designates-august-16-as-national-airborne-day	government-page	unknown		Y	Y	none-seen	1	1	Senate resolution covers 2024 only; no recurring rule.
+E04555	National Atomic Veterans Day	https://www.presidency.ucsb.edu/documents/proclamation-5072-national-atomic-veterans-day-1983	government-act	unknown		Y	Y	none-seen	1	1	1983 single-day proclamation; no recurring rule.
+E04556	National Day of Mourning			unknown		N	?	none-seen	1	2	Proclamation pages failed to load; prior unverified.
+E04557	National Day of Prayer	https://www.nationaldayofprayer.org/about/history	institution	US Congress (Public Law 82-324)	1952	Y	Y	none-seen	1	1	1952 law; first Thursday rule set by 1988 law.
+E04558	National Guard Birthday	https://www.nationalguard.mil/About-the-Guard/How-We-Began/	government-page	unknown		N	Y	none-seen	1	1	Page ties Dec 13 1636 to law; no birthday origin.
+E04560	National Korean War Veterans Armistice Day	https://www.presidency.ucsb.edu/documents/proclamation-6812-national-korean-war-veterans-armistice-day-1995	government-act	unknown		Y	Y	none-seen	1	1	1995 proclamation only; search lists later annual ones.
+E04564	Native American Day (CA and NV)	https://archive.gov.ca.gov/archive/gov39/2014/09/26/news18727/index.html	government-page	California Governor Edmund G. Brown Jr. (2014 legislation signed)	2014	Y	Y	none-seen	1	2	2014 signed law; fourth Friday; Nevada not covered.
+E04565	Navy Birthday	https://allhands.navy.mil/Features/Navy-Birthday/	government-page	Chief of Naval Operations Adm. Elmo Zumwalt	1972	Y	Y	none-seen	1	2	Zumwalt set Oct 13 in 1972; Congress origin 1775.
+E04567	Navy Reserve Birthday	https://en.wikipedia.org/wiki/United_States_Navy_Reserve	wikipedia	unknown		N	Y	none-seen	1	1	1915 act created force; page never calls Mar 3 a birthday.
+E04572	Peace Officers Memorial Day	https://www.govinfo.gov/metadata/granule/STATUTE-76/STATUTE-76-Pg676/mods.xml	government-act	US Congress (Public Law 87-726)	1962	Y	Y	none-seen	1	1	Public Law 87-726 (1962) sets May 15 yearly.
+E04573	Pioneer Day	https://en.wikipedia.org/wiki/Pioneer_Day_(Utah)	wikipedia	unknown		Y	Y	none-seen	1	1	July 24 matches; November 1 dates unsupported.
+E04576	Prince Kuhio Day	https://en.wikipedia.org/wiki/Prince_K%C5%ABhi%C5%8D_Day	wikipedia	unknown	1949	Y	Y	none-seen	1	1	1949 first observance, body not named; March 27 2028 unsupported.
+E04578	Rhode Island Independence Day	https://webserver.rilegislature.gov/Statutes/TITLE25/25-2/25-2-1.htm	government-act	Rhode Island General Assembly (P.L. 1908, ch. 1591)	1908	Y	Y	none-seen	1	1	Statute sets May 4 yearly; enacted P.L. 1908.
+E04579	Rosa Parks Day	https://legislature.mi.gov/documents/1997-1998/publicact/htm/1997-PA-0028.htm	government-act	Michigan Legislature (Public Act 28 of 1997)	1997	Y	N	none-seen	1	1	Rule is first Monday after Feb 4; dates conflict.
+E04583	Social Security Act	https://www.presidency.ucsb.edu/documents/proclamation-10964-90th-anniversary-the-social-security-act	government-act	unknown		Y	Y	none-seen	1	1	2025 single-anniversary proclamation; no recurring observance.
+E04586	Statehood Day in Tennessee	https://law.justia.com/codes/tennessee/title-15/chapter-2/section-15-2-103/	government-act	unknown	1929	Y	Y	none-seen	1	1	Cites 1929 Acts ch. 13; body not named.
+E04589	Texas Independence Day	https://lrl.texas.gov/genInfo/holidays.cfm	government-page	Texas Legislature (HJR 19, 14th Regular Session)		Y	Y	none-seen	1	1	HJR 19 given without year; SB 54 (1879) also included it.
+E04591	U.S. Air Force Academy Day	https://www.usafa.af.mil/News/Features/Display/Article/619759/celebrating-the-air-force-academys-60th-anniversary/	government-page	unknown		N	Y	none-seen	1	1	Public Law 325 (1954) founded Academy; no day observance.

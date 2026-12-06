@@ -1,0 +1,43 @@
+id	name	attest_url	attest_kind	originator	year	names_day	date_match	rights_claim	searches	fetches	note
+E04447	World Humanitarian Day	https://www.un.org/en/observances/humanitarian-day	un-resolution	UN General Assembly	2008	Y	Y	none-seen	1	1	UN page cites GA resolution 63/139; day and date match
+E04448	World Intellectual Property Day	https://en.wikipedia.org/wiki/World_Intellectual_Property_Day	wikipedia	WIPO	2000	Y	Y	none-seen	1	2	WIPO est. 2000; article's 1999 approval date conflicts
+E04451	World Literacy Day	https://www.unesco.org/en/days/literacy	founder	UNESCO	1966	Y	Y	none-seen	1	1	UNESCO page calls it International Literacy Day; 8 Sept
+E04452	World Malaria Day	https://apps.who.int/gb/ebwha/pdf_files/WHASSA_WHA60-Rec1/E/reso-60-en.pdf	un-resolution	World Health Assembly (WHO), resolution WHA60.18	2007	Y	Y	none-seen	1	1	WHA60.18 text establishes the day on 25 April
+E04453	World Maritime Day	https://www.historyng.com/events/the-first-world-maritime-day-observed-1978	institution	International Maritime Organization		Y	N	none-seen	2	2	History site names IMO; gives 24 Sept, not 30 Sept
+E04456	World Meteorological Day	https://wmo.int/news/campaigns/world-meteorological-day	founder	unknown		Y	Y	none-seen	1	1	WMO page: date tied to 1950 Convention; no founder
+E04457	World Migratory Bird Day	https://www.cms.int/news/2018-new-world-migratory-bird-day	founder	CMS and AEWA	2006	Y	Y	none-seen	1	1	CMS page: started 2006 by CMS and AEWA; 2nd Saturday May
+E04458	World No Tobacco Day	https://www.who.int/campaigns/world-no-tobacco-day	founder	WHO (Member States, World Health Assembly)	1987	Y	Y	none-seen	1	1	WHO page: created 1987 via WHA40.38; set 31 May 1988
+E04459	World Oceans Day	https://www.un.org/depts/los/reference_files/worldoceansday.htm	un-resolution	UN General Assembly	2008	Y	Y	none-seen	1	2	UN page: GA res 63/111 (2008); 8 June
+E04461	World Patient Safety Day	https://apps.who.int/gb/ebwha/pdf_files/WHA72/A72_R6-en.pdf	un-resolution	WHO (World Health Assembly, WHA72.6)	2019	Y	Y	none-seen	1	1	WHA72.6 endorses establishing the day on 17 September
+E04463	World Philosophy Day		none	unknown		N	?	none-seen	2	2	Both fetches failed; no attesting page
+E04465	World Population Day	https://en.wikipedia.org/wiki/World_Population_Day	wikipedia	UNDP Governing Council	1989	Y	Y	none-seen	1	1	Wikipedia: UNDP Council est. 1989; cites news footnote
+E04466	World Portuguese Language Day	https://www.unesco.org/en/days/portuguese-language	founder	UNESCO	2019	Y	Y	none-seen	1	1	UNESCO page: proclaimed 2019 at 40th session; 5 May
+E04467	World Post Day	https://www.upu.int/en/universal-postal-union/outreach-campaigns/world-post-day	founder	Universal Postal Union	1969	Y	Y	none-seen	1	1	UPU page: 1969 Tokyo Congress declared it; 9 Oct
+E04469	World Pulses Day	https://www.bmluk.gv.at/dam/jcr:a37cfc13-1f81-4f26-911c-ef1943531140/UN%20Resolution%20World%20Pulses%20Day.pdf	un-resolution	UN General Assembly	2018	Y	Y	none-seen	1	1	A/RES/73/251 text designates 10 February; adopted Dec 2018
+E04470	World Refugee Day	https://en.wikipedia.org/wiki/World_Refugee_Day	wikipedia	UN General Assembly	2000	Y	Y	none-seen	1	1	Wikipedia: GA res 55/76 (2000); cites the resolution text
+E04472	World Science Day for Peace and Development	https://www.un.org/en/academic-impact/world-science-day-peace-and-development-10-november	government-page	UNESCO	2001	Y	Y	none-seen	1	1	UN Academic Impact page: UNESCO proclaimed 2001; 10 Nov
+E04473	World Seagrass Day	https://www.un.org/en/observances/seagrass-day	un-resolution	UN General Assembly	2022	Y	Y	none-seen	1	1	UN page: GA res 76/265 adopted May 2022; 1 March
+E04474	World Soil Day	https://sites.google.com/view/internationalobservances/accueil/world-soil-day	aggregator	UN General Assembly	2013	Y	Y	none-seen	2	2	Google Sites aggregator cites A/RES/68/232 (2013); 5 Dec
+E04477	World Teachers' Day	https://www.unesco.org/en/articles/unesco-celebrates-world-teachers-day	founder	UNESCO	1994	Y	Y	none-seen	1	1	UNESCO page: UNESCO est. 1994, 5 Oct; ILO not named
+E04478	World Television Day	https://www.un.org/en/observances/world-television-day	un-resolution	UN General Assembly	1996	Y	Y	none-seen	1	1	UN page: GA res 51/205 (1996); 21 Nov
+E04479	World Toilet Day	https://news.un.org/en/story/2013/11/455742	news	UN General Assembly	2013	Y	Y	none-seen	2	2	UN News: GA designated it July 2013; 19 Nov
+E04480	World Tourism Day	https://www.world-tourism.org/wtd/	founder	UNWTO	1979	Y	Y	none-seen	1	1	UNWTO page: launched at 3rd GA Sept 1979; 27 Sept
+E04481	World Tsunami Awareness Day	https://en.wikipedia.org/wiki/World_Tsunami_Awareness_Day	wikipedia	UN General Assembly	2015	Y	Y	none-seen	1	1	Wikipedia: UN GA 2015; resolution number conflicts (70/23 vs 70/203)
+E04482	World Tuberculosis Day	https://www.cdc.gov/world-tb-day/history/index.html	government-page	unknown	1982	Y	Y	none-seen	1	1	CDC page: recognized 1982; names no body
+E04485	World Water Day	https://www.un.org/en/yearbook/article/happy-world-water-day	un-resolution	UN General Assembly	1992	Y	Y	none-seen	1	1	UN Yearbook: GA res 47/193 (Dec 1992); 22 March
+E04487	World Wildlife Day	https://wildlifeday.org/en/about	institution	UN General Assembly	2013	Y	Y	none-seen	1	1	Official WWD site; operator unstated; links draft L.48
+E04488	World Youth Skills Day	https://www.uncdf.org/article/5886/why-is-the-world-youth-skills-day-so-important	institution	UN General Assembly	2014	Y	Y	none-seen	1	1	UNCDF article: GA established Dec 2014; 15 July
+E04489	Air Force Day	https://www.trumanlibrary.gov/library/proclamations/2810/air-force-day-1948	government-act	President Harry S. Truman (proclamation)	1948	Y	Y	none-seen	1	1	1948 proclamation names 18 Sept; annual rule unverified
+E04490	Air Force Reserve Birthday	https://www.afrc.af.mil/About-Us/History/	government-page	unknown	1948	N	Y	none-seen	1	1	AFRC history: established 14 Apr 1948; no 'birthday' wording
+E04491	Alamo Day		none	unknown		N	N	none-seen	1	2	2025 resolutions honor City of Alamo Day on March 5
+E04492	Alaska Day	https://gov.alaska.gov/today-is-alaska-day-a-state-holiday-monday-oct-18/	government-page	Alaska Territorial Legislature	1917	Y	Y	none-seen	1	1	Governor page: territorial legislature made it holiday 1917; 18 Oct
+E04494	American Citizenship Day	https://www.trumanlibrary.gov/library/proclamations/2984/citizenship-day-1952	government-act	US Congress (Public Law 261)	1952	Y	N	none-seen	1	2	Public Law 261 sets 17 Sept, not 2 March
+E04495	American Indian Citizenship Day	https://www.delawarenation-nsn.gov/american-indian-citizenship-day-june-2-2023/	government-page	unknown		Y	Y	none-seen	1	2	Delaware Nation page: names day, June 2; no designator cited
+E04498	Arizona Statehood Day	https://www.presidency.ucsb.edu/documents/proclamation-1180-admitting-arizona-the-union	government-act	unknown		N	Y	none-seen	1	1	Taft 1912 proclamation dated 14 Feb; names no observance
+E04500	Army Day	https://retireenews.org/2016/04/06/the-origins-of-army-day/	news	Military Order of the World War	1928	Y	Y	none-seen	1	1	Page: Military Order of WWI est.; 1928 first; April 6 since 1929
+E04501	Army Reserve Birthday	https://www.army.mil/standto/archive_2017-04-20/	government-page	US Congress	1908	Y	Y	none-seen	1	1	Army.mil page: Congress est. 1908 as Medical Reserve Corps; Apr 23
+E04502	Asiatic Fleet Memorial Day	https://www.govinfo.gov/content/pkg/STATUTE-115/pdf/STATUTE-115-Pg2648.pdf	government-act	President George W. Bush (Proclamation 7448)	2001	Y	Y	none-seen	1	1	Proclamation 7448 (2001) names 1 March; cites Public Law 105-261
+E04503	Assassination of Abraham Lincoln	https://www.presidency.ucsb.edu/documents/proclamation-129-day-fasting-humiliation-and-mourning-for-the-death-president-lincoln	government-act	Andrew Johnson	1865	N	N	none-seen	1	1	Johnson Proclamation 129 set 25 May 1865 one-time, not 15 Apr
+E04504	Bill of Rights Day	https://www.presidency.ucsb.edu/documents/proclamation-2524-bill-rights-day	government-act	Franklin D. Roosevelt	1941	Y	Y	none-seen	1	1	Proclamation 2524 names 15 Dec 1941; reads one-time, not annual
+E04506	Bunker Hill Day	https://malegislature.gov/Laws/GeneralLaws/PartI/TitleI/Chapter4/Section7	government-act	unknown		Y	Y	none-seen	1	1	MGL c.4 s.7 lists it June 17, Suffolk County only; act unnamed
+E04507	California Admission Day	https://archive.gov.ca.gov/archive/gov39/2017/09/08/news19944/index.html	government-act	unknown		Y	Y	none-seen	1	1	Governor's 2017 proclamation; page says 1984 law made it personal holiday

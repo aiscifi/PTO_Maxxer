@@ -1,0 +1,43 @@
+id	name	attest_url	attest_kind	originator	year	names_day	date_match	rights_claim	searches	fetches	note
+E04396	International Friendship Day	https://www.un.org/en/observances/friendship-day	founder	United Nations General Assembly	2011	Y	?	none-seen	2	1	UN page gives 2011 proclamation; no date stated
+E04397	International Human Solidarity Day	https://www.un.org/en/observances/human-solidarity-day	founder	United Nations General Assembly	2005	Y	Y	none-seen	1	1	UN page gives 2005 and 20 December; cites 60/209
+E04398	International Jazz Day	https://www.unesco.org/en/international-jazz-day	founder	UNESCO	2011	Y	Y	none-seen	1	1	UNESCO page: 2011 proclamation, 30 April date
+E04399	International Migrants Day	https://digitallibrary.un.org/record/428989?ln=es	un-resolution	UN General Assembly	2000	Y	Y	none-seen	1	2	Record of A/RES/55/93; worldlii copy failed to fetch
+E04400	International Mother Earth Day	https://documents.un.org/doc/undoc/gen/n08/487/47/pdf/n0848747.pdf	un-resolution	UN General Assembly	2009	Y	Y	none-seen	1	1	Resolution 63/278 adopted 22 April 2009
+E04401	International Mother Language Day	https://en.wikipedia.org/wiki/International_Mother_Language_Day	wikipedia	UNESCO	1999	Y	Y	none-seen	1	2	Wiki: UNESCO General Conference 1999; cited record blocked
+E04402	International Mountain Day	https://sdgs.un.org/topics/mountains	founder	United Nations General Assembly		Y	Y	none-seen	2	1	UN page: designated 11 Dec, observed from 2003
+E04403	International Tea Day	https://www.fao.org/new-york/news/news-detail/UN-adopts-resolution-showcasing-tea/en	institution	United Nations General Assembly	2019	Y	Y	none-seen	1	1	FAO: 74th UNGA session; 21 May; year inferred
+E04404	International Translation Day	https://aatia.org/un-adopts-resolution-recognizing-translators/	institution	United Nations General Assembly	2017	Y	Y	none-seen	1	2	AATIA cites A/71/288 (2017); UN press page unloaded
+E04405	International Universal Health Coverage Day	https://www.un.org/en/observances/universal-health-coverage-day	founder	United Nations General Assembly	2017	Y	Y	none-seen	1	1	UN page: resolution 72/138, 12 December 2017
+E04406	International Widows' Day	https://www.wikiwand.com/en/articles/International_Widows_Day	wikipedia	The Loomba Foundation	2005	Y	Y	none-seen	1	2	Mirror: Loomba Foundation 2005; UNGA adopted 2010
+E04407	International Women's Day	https://en.wikipedia.org/wiki/International_Women's_Day	wikipedia	United Nations General Assembly	1977	Y	Y	none-seen	1	1	Wiki: GA 32/142 (1977) invited a day; 8 March tradition
+E04408	International Yoga Day	https://www.india.com/news/india/pm-modi-proposed-idea-of-international-day-of-yoga-at-unga-how-did-it-become-one-of-indias-most-successful-soft-power-exports-explained-united-nations-guinness-world-records-unesco-8452946/	news	United Nations General Assembly	2014	Y	Y	none-seen	1	2	News: GA res 69/131 (2014); UN page unreachable
+E04409	International Youth Day	https://social.desa.un.org/issues/youth/international-youth-day-main	founder	United Nations General Assembly	1999	Y	Y	none-seen	1	1	DESA page: resolution 54/120 (1999), 12 August
+E04410	United Nations Day		none	unknown		N	?	none-seen	1	2	Both fetches failed; not verified
+E04411	International Day in Support of Victims of Torture	https://www.un.org/en/observances/torture-victims-day	founder	United Nations General Assembly	1997	Y	Y	none-seen	1	1	UN page: resolution 52/149 (1997); 26 June
+E04412	UN Public Service Day	https://publicadministration.desa.un.org/about-us/united-nations-public-service-day-and-awards	founder	United Nations General Assembly	2002	Y	Y	none-seen	1	1	DESA page: resolution 57/277 (2002); 23 June
+E04413	World AIDS Day	https://en.wikipedia.org/wiki/World_AIDS_Day	wikipedia	World Health Organization (Global Programme on AIDS)	1988	Y	Y	none-seen	1	1	Wiki: WHO AIDS programme staff idea; first 1 Dec 1988
+E04414	World Bee Day	https://www.gov.si/en/news/2023-05-12-20-may-when-bees-and-other-pollinators-are-in-the-global-spotlight/	government-page	United Nations General Assembly	2017	Y	Y	none-seen	1	1	Slovenian gov page: UNGA designated 20 May, Dec 2017
+E04415	World Bicycle Day	https://www.cyclingwest.com/advocacy/un-declares-june-3rd-as-world-bicycle-day/	news	United Nations General Assembly	2018	Y	Y	none-seen	1	1	News: UNGA 72nd session, 3 June; no resolution no.
+E04416	World Blood Donor Day	https://apps.who.int/gb/ebwha/pdf_files/WHA58/WHA58_13-en.pdf	un-resolution	World Health Organization (World Health Assembly)	2005	Y	Y	none-seen	1	1	WHA58.13 text (2005) designates 14 June
+E04417	World Book and Copyright Day	https://www.unesco.org/en/fieldoffice/brasilia/expertise/book-day	founder	UNESCO	1995	Y	Y	none-seen	1	1	UNESCO Brasilia page: General Conference 1995; 23 April
+E04418	World Braille Day	https://en.wikipedia.org/wiki/World_Braille_Day	wikipedia	United Nations General Assembly	2018	Y	Y	none-seen	1	2	Wiki: UNGA resolution 17 Dec 2018; cited UN PDF blocked
+E04419	World Chagas Disease Day	https://pubmed.ncbi.nlm.nih.gov/32570723/	institution	World Health Organization	2019	Y	Y	none-seen	1	2	Journal article: WHO established May 2019; 14 April
+E04420	World Cities Day	https://www.un.org/en/observances/cities-day	founder	United Nations General Assembly	2014	Y	Y	none-seen	1	1	UN page: res 68/239; first celebrated 2014
+E04422	World Cotton Day	https://unctad.org/news/fibre-fabric-celebrating-value-cotton	none	unknown		Y	Y	none-seen	1	2	Pages say draft sent to UNGA; adoption not shown
+E04423	World Creativity and Innovation Day	https://en.wikipedia.org/wiki/World_Creativity_and_Innovation_Day	wikipedia	United Nations General Assembly	2017	Y	Y	none-seen	1	1	Wiki: UNGA res 71/284 (2017) designates 21 April
+E04424	World Day Against Trafficking in Persons		none	unknown		N	?	none-seen	1	2	Both UN and UNODC pages failed; not verified
+E04425	World Day for Audiovisual Heritage	https://www.un.org/en/observances/audiovisual-heritage-day	institution	UNESCO		Y	Y	none-seen	1	1	UN page: UNESCO 33 C/Res 53; year not given
+E04426	World Day for Cultural Diversity for Dialogue and Development	https://www.unesco.org/en/articles/world-day-cultural-diversity-dialogue-and-development	institution	United Nations General Assembly	2002	Y	Y	none-seen	1	1	UNESCO page: res 57/249, Dec 2002; 21 May
+E04428	World Day for Safety and Health at Work	https://www.ilo.org/resource/history-28-april	institution	unknown	2003	Y	Y	none-seen	1	1	ILO page: observed since 2003; founder not named
+E04431	World Day of Remembrance for Road Traffic Victims	https://press.un.org/en/2005/ga10409.doc.htm	founder	United Nations General Assembly	2005	Y	Y	none-seen	1	1	UN press release: UNGA designated 2005; third Sunday Nov
+E04432	World Day of Social Justice	https://social.desa.un.org/issues/poverty-eradication/events/world-day-of-social-justice-2011	founder	United Nations General Assembly	2007	Y	Y	none-seen	1	1	DESA page: res 62/10 (2007); 20 February
+E04435	World Diabetes Day	https://indonesia.un.org/en/252166-world-diabetes-day-14-november	founder	United Nations General Assembly	2007	Y	Y	none-seen	1	1	UN page: res 61/225 adopted 2007 (prior said 2006)
+E04436	World Down Syndrome Day	https://digitallibrary.un.org/record/714943?ln=en	un-resolution	United Nations General Assembly	2011	Y	?	none-seen	1	1	UN library record: A/RES/66/149, 2011; no date
+E04437	World Drowning Prevention Day	https://www.un.org/en/observances/drowning-prevention-day	founder	United Nations General Assembly	2021	Y	Y	none-seen	1	2	UN page: res 75/273 declared April 2021; 25 July
+E04440	World Environment Day	https://en.wikipedia.org/wiki/World_Environment_Day	wikipedia	United Nations	1972	Y	Y	none-seen	1	1	Wiki: UN established 1972 at Stockholm; no resolution no.
+E04441	World Food Day	https://www.fao.org/4/v1430e/V1430E08.htm	founder	Food and Agriculture Organization (FAO)	1979	Y	Y	none-seen	1	1	FAO page: 20th FAO Conference, Nov 1979; 16 Oct
+E04442	World Food Safety Day	https://www.fao.org/fao-who-codexalimentarius/world-food-safety-day/background/en/	institution	United Nations General Assembly	2018	Y	Y	none-seen	1	2	FAO Codex page: GA res 73/250 (2018); 7 June
+E04443	World Habitat Day		none	unknown		N	?	none-seen	1	1	UN reference page had no readable text
+E04444	World Health Day	https://www.who.int/europe/campaigns/world-health-day	founder	World Health Organization	1948	Y	Y	none-seen	1	1	WHO page: called 1948; celebrated since 1950
+E04446	World Humanitarian Action Day	https://www.un.org/en/observances/humanitarian-day	founder	United Nations General Assembly	2008	Y	N	none-seen	1	1	UN page: World Humanitarian Day 19 Aug; res 63/139
