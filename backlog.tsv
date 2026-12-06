@@ -5,7 +5,6 @@ PTO-122	Calendar	0.9		Open	backlog	Event provenance: origin search (done), licen
 PTO-239	UX	0.9		Open	backlog	Hover titles: decide which of the 1,078 carry information and give those a visible home				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N12; judgment; with PTO-023
 PTO-248	Maintenance	0.9		Open	backlog	state_merge.py: guard the table and keep the hand edits in a corrections table, or retire the script; retire sample_workbook.py; both read the years from settings.tsv				Chat 56 code review (docs/reviews/code-review.md) and rollover dry run RO-17
 PTO-250	Maintenance	0.9		Open	backlog	Hygiene and style: unused CSS, symbols and META fields, stale comments, data-debt.md and rollover.md level with the code, build.sh and .gitignore; the patterns.md divergences and one name per thing (PTO-134 merged); the app icon and the share image				Chat 56 code review (docs/reviews/code-review.md)
-PTO-299	UX	0.9		Open	backlog	Brief user wizard or visually guided intro				Lief, chat 65. Bears on PTO-056 (guided first-run path; chat 10: no pop-ups, cues in the left pane)
 PTO-322	UX	0.9		Open	backlog	Event category names: one case (Title Case), in the tables (build/source/)				Lief, chat 68; split from PTO-238 (c)
 PTO-027	Release	1.0		Open	backlog	Employer-schedule disclaimer line	Medium	Low	R11	Covers the Friday-alternate ambiguity.
 PTO-028	Release	1.0		Open	backlog	Head metadata (lang, description, OG, canonical)	High if published	Low	C19	Blocks indexing
@@ -58,6 +57,7 @@ PTO-258	Calendar	2.0		Open	backlog	Advent as one event with per-year dates, not 
 PTO-259	Maintenance	2.0		Open	backlog	The build warns when a later year's moves file is empty or a dated table has no row for a page year				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-12
 PTO-260	UX	2.0		Open	backlog	Header year groups for a three-year window				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md)
 PTO-261	UX	2.0		Open	backlog	Event origin on the page: the originator, year and link of origin.tsv shown for an event; with the attribution list (PTO-156)				Lief, chat 56: write it now. The display row PTO-122 named in chat 55; the license column is still held
+PTO-299	UX	2.0		Open	backlog	Brief user wizard or visually guided intro				Lief, chat 65. Bears on PTO-056 (guided first-run path; chat 10: no pop-ups, cues in the left pane)
 PTO-302	UX	2.0		Open	backlog	Account: an account for the plans, save and restore, perhaps a login (the menu entry, greyed and tagged v2.0)				Lief, chats 58 and 65 (PTO-266, PTO-113)
 PTO-312	UX	2.0		Open	backlog	Calendar themes				Lief, chat 68
 PTO-313	Calendar	2.0		Open	backlog	Cultural grouping of events (e.g. Black History)				Lief, chat 68
