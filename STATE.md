@@ -2,13 +2,13 @@
 
 State only: what is live, where the work stands, what waits on Lief, what is known to be missing. No rules (`CLAUDE.md`), no
 history (git, `decisions/`), no row statuses (`python3 tools/pto orient`). Brought level after every publish; `pto check` caps
-it at 60 lines. Last updated: 12/05/2026, chat 68 (v0.8.58).
+it at 60 lines. Last updated: 12/05/2026, chat 68 (v0.8.59).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.8.58**, version id `1796567782-0d52`. The next publish label is **v0.8.59**.
+- Live version: **v0.8.59**, version id `1796568693-3933`. The next publish label is **v0.8.60**.
 - Every publish is in `publishes.tsv`. `v0.4.a` is the fallback page.
 
 ## Where the work stands
@@ -27,10 +27,9 @@ it at 60 lines. Last updated: 12/05/2026, chat 68 (v0.8.58).
 9. Chat 66 (v0.8.41 to v0.8.48): PTO-237 rejected, 269 abandoned, 261 to 2.0; PTO-304, 306, 307, 308 validated.
 10. Chat 67 (v0.8.49 to v0.8.52), validated and closed: PTO-113 (Print: no PTO Requests, K8 retired; PTO Request Details), 309, 210 (A8), 232;
    PTO-019, 236 closed as is; PTO-303, 305 validated.
-11. Chat 68 (v0.8.53 to v0.8.57): PTO-314, 316, 211 closed. Await his check: PTO-233 (pills rest in ink), 310 (card centre, no
-   year), 311 (Accruals opens on its title line), 315 (Auto Maxxer and PTO Maxxer panels, each a Reset; a '2028' divider, none
-   for 2027), 317 (Auto Maxxer slider, bottom room), 318 (PTO Days Reset). PTO-114: swipe panes on phones proposed, his word.
-   PTO-234 kept. PTO-312, 313 at 2.0. Open in 0.8: PTO-084, 114, 238, 255.
+11. Chat 68 (v0.8.53 to v0.8.59): PTO-211, 233, 314, 316 closed; 255 to 2.0; 322 (category names) new at 0.9. Await his check:
+   PTO-310, 311, 315, 317, 318, 238 (Title Case, sentences), 319 (no Auto Maxxer result line), 320 (summary in PTO Days, opens
+   PTO Request Details), 321 (PTO Days frozen). PTO-114: swipe panes on phones proposed, his word. Open in 0.8: PTO-084, 114.
 
 ## Waiting on Lief
 
