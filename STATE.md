@@ -41,7 +41,7 @@ it at 60 lines. Last updated: 12/06/2026, chat 73 (v0.8.71).
 
 ## Waiting on Lief
 
-The sweep, on his word. PTO-122 held until these settle.
+The sweep, on his word. PTO-122 held until these settle. The chat 75 project review (`docs/reviews/project-review-1.0.md`): his rulings on its findings and 18 proposed rows; nothing built.
 
 Build order 1 to 5 done (v0.8.c to v0.8.h); 6. A sweep: `docs/patterns.md`, `docs/ux-invariants.md`, `docs/page-notes.md`, the phone layouts.
 
