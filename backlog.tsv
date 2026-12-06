@@ -6,7 +6,6 @@ PTO-029	Release	1.0		Done	backlog	Deploy to static host + domain	High	Low-Med	R1
 PTO-031	Release	1.0		Open	backlog	SEO package (robots, sitemap, JSON-LD, static FAQ, llms.txt)	High if published	Medium	R3	What AI engines can read and quote
 PTO-032	Release	1.0		Done	backlog	Self-host fonts + jsPDF	Medium	Low	R5	Makes "no third-party requests" literally true
 PTO-033	Release	1.0		Open	backlog	Mobile performance check (Lighthouse; lazy-render months)	High	Low to measure, Med-High to fix	R6	24 grids x 10k events unmeasured
-PTO-034	Release	1.0		Open	backlog	PWA / TWA packaging	Low-Med	Medium	R7	Native rewrite not warranted
 PTO-301	Release	1.0		Done	backlog	Test Save to disk and Open from disk on the hosted page: the system Save dialog in Chrome and Edge, the download in Safari and Firefox (ask-where-to-save on and off), a file opened back				Lief, chat 65 (PTO-113; needs PTO-029)
 PTO-328	Planner	1.0		Open	backlog	Open (the menu) asks for a Confirm before it replaces plans that hold data, and refuses a plans file whose years is not a list				Chat 75 project review (docs/reviews/project-review-1.0.md), C1, C5. Lief, chat 75: added
 PTO-329	Export	1.0		Open	backlog	Print: the print-only class leaves on afterprint, not after 400 ms; the PDF fallback's lines in Latin-1; Print checked on iPhone Safari				Chat 75 project review (docs/reviews/project-review-1.0.md), C3, C4. Lief, chat 75: added
@@ -21,9 +20,9 @@ PTO-346	UX	1.0		Done	backlog	Remove the version label under the title on the liv
 PTO-045	Release	1.1		Open	backlog	Donations link (Ko-fi / GitHub Sponsors)	Low	Low	R10	Plain footer link, not the embed widget
 PTO-336	UX	1.1		Open	backlog	One name per thing: the event states (On Planner, Maxxer, Cal), the PTO-day figures (Selected, used), Remaining and left				Chat 75 project review (docs/reviews/project-review-1.0.md), U9. Lief, chat 75: added
 PTO-337	Maintenance	1.1		Open	backlog	Hygiene: Auto-plan's unread result sentence, autoBreak, holKind, the hidden st-note text, #au-msg, the .ics line fold by octets; PTO-041 closed as built				Chat 75 project review (docs/reviews/project-review-1.0.md), C7, C10, C11. Lief, chat 75: added
-PTO-338	Planner	1.1		Open	backlog	Blackout dates: ranges where PTO may not be taken; Auto-plan and the chevrons stay out of them, a day picked by hand is flagged				Chat 75 project review (docs/reviews/project-review-1.0.md), F1. Lief, chat 75: added
-PTO-339	Export	1.1		Open	backlog	.ics: each PTO day as its own event, beside the break events				Chat 75 project review (docs/reviews/project-review-1.0.md), F7. Lief, chat 75: added
+PTO-338	Planner	1.1		Open	backlog	Blackout dates, a third kind in Special PTO beside Pre-approved and Leave/Shutdown: ranges where PTO may not be taken; Auto-plan and the chevrons stay out of them, a day picked by hand is flagged				Chat 75 project review (docs/reviews/project-review-1.0.md), F1. Lief, chat 75: added
 PTO-023	UX	2.0		Open	backlog	Full accessibility review	High	Medium	UX5	WCAG 2.1 AA pass over the whole page.
+PTO-034	Release	2.0		Open	backlog	PWA / TWA packaging	Low-Med	Medium	R7	Native rewrite not warranted
 PTO-035	Planner	2.0		Open	backlog	Personal-date types + styling	Medium	Medium	S2	Birthday/anniversary/remembrance; quieter remembrance ring.
 PTO-036	Export	2.0		Open	backlog	Share link encoding the plan	Medium	Medium	C14c	Also unlocks plan comparison.
 PTO-037	Planner	2.0		Open	backlog	Holidays by Country / State / Region	Medium (bank) / High (public)	Medium	C4	Held at 2.0 by Lief, chat 6: non-US use of the tool is non-trivial.
@@ -346,6 +345,7 @@ PTO-327	UX	0.9		Done	closed	Event Catalog: Event Configuration back on the Event
 PTO-026	Release	1.0		Merged	closed	Data provenance (calendarr terms, DATA-SOURCES.md)	High	Low	R8	Merged into PTO-122 by Lief, chat 71
 PTO-027	Release	1.0		Done	closed	Employer-schedule disclaimer line	Medium	Low	R11	Covers the Friday-alternate ambiguity.
 PTO-030	Release	1.0		Merged	closed	Distinct product name	Medium	Low	R2	Merged into PTO-052 by Lief's naming, chat 70: PTO Maxxer
+PTO-339	Export	1.1		Rejected	closed	.ics: each PTO day as its own event, beside the break events				Chat 75 project review (docs/reviews/project-review-1.0.md), F7. Lief, chat 75: added
 PTO-158	Calendar	2.0		Merged	closed	Identify all state-specific election days	Low	Medium		Closed by Lief, chat 49: handled through filtering, PTO-185
 PTO-X01	Planner	-		Rejected	closed	Import personal dates from Google Contacts / Calendar			C12b	Lief, chat 6.
 PTO-X02	Export	-		Rejected	closed	CSV download of the request			C14b	Lief, chat 6.
