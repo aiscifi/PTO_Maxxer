@@ -516,12 +516,13 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .legend { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-size: 12px; color: var(--muted); flex: 1 1 auto; min-width: 0; }
 /* Left justified (Lief, chat 15). PTO-084 revisits the whole toolbar at 0.8. */
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
-/* PTO-324 (Lief, chat 69): the legend opens from a Key button (the Compare box, row 43) that sticks to the lower right of the calendar
+/* PTO-324 (Lief, chat 69): the legend opens from a Legend button (the Compare box, row 43) that sticks to the lower right of the calendar
    as it scrolls; the drop is the Menu's surface (row 42) and opens upward, two columns. At the end of the calendar it rests under the last
    month, so it covers no day there. */
 .keyfab { position: sticky; bottom: 14px; z-index: 20; width: max-content; margin: 10px 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; pointer-events: none; }
 .keyfab > * { pointer-events: auto; }
-.keyfab .cmpb { box-shadow: 0 2px 8px rgba(0,0,0,.18); }
+.keyfab .cmpb { box-shadow: 0 2px 8px rgba(0,0,0,.18); background: var(--ink); border-color: var(--ink); color: var(--bg); }   /* PTO-084 (Lief, chat 69): ink fill, to be seen over the calendar */
+.keyfab .cmpb:hover, .keyfab .cmpb[aria-expanded="true"] { background: color-mix(in srgb, var(--ink) 85%, var(--bg)); color: var(--bg); }
 .keypop { padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 8px 24px rgba(0,0,0,.14); }
 .keypop[hidden] { display: none; }
 .keypop .kh { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
@@ -1089,7 +1090,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <input id="q" type="search" placeholder="Find a day: pizza, Diwali, Japan…" aria-label="Search all days" autocomplete="off">
         <div class="results" id="results" hidden></div>
       </div>
-      <!-- PTO-297 (Lief, chat 63): Day details, open (the Calendar Legend above it moved to the Key button, PTO-324) -->
+      <!-- PTO-297 (Lief, chat 63): Day details, open (the Calendar Legend above it moved to the Legend button, PTO-324) -->
       <details class="panel" data-g="events" id="p-detail" open>
         <summary><h2 class="ph"><span class="pht"><span id="h-detail">Day Details</span></span><span class="phr ddate" id="detail-date"></span></h2></summary>
         <section class="detail" id="detail" aria-live="polite"></section>
@@ -1101,7 +1102,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
     <div class="center">
     <main class="main">
       <div class="year" id="year"></div>
-      <!-- PTO-324 (Lief, chat 69): the Calendar Legend on demand. A Key button rides the calendar's lower right; it opens the legend above it. -->
+      <!-- PTO-324 (Lief, chat 69): the Calendar Legend on demand. A Legend button (Key until v0.8.63) rides the calendar's lower right; it opens the legend above it. -->
       <div class="keyfab" id="keyfab">
         <div class="keypop" id="keypop" role="region" aria-labelledby="h-legend" hidden>
           <div class="kh" id="h-legend">Calendar Legend</div>
@@ -1116,7 +1117,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
             <span id="lg-pay"><span class="pbag"><svg class="i" aria-hidden="true"><use href="#i-moneybag"/></svg></span>Payday</span>
           </div>
         </div>
-        <button class="cmpb" id="key-b" type="button" aria-expanded="false" aria-controls="keypop" title="Calendar Legend">Key</button>
+        <button class="cmpb" id="key-b" type="button" aria-expanded="false" aria-controls="keypop" title="Calendar Legend">Legend</button>
       </div>
     </main>
 

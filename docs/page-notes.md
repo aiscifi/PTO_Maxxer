@@ -652,3 +652,5 @@ the pane in use. `NARROW` is `matchMedia("(max-width: 900px)")`. Desktop screens
 inside `#keyfab` at the end of `.main`, opened by `#key-b` (`aria-expanded`). `#keyfab` is sticky `bottom: 14px` in `.main` (desktop and the
 phone Calendar pane alike), so the button holds the calendar's lower right while it scrolls and rests under December at the end. Closes on a
 second click, Escape on the button, or a pointerdown outside `#keyfab`. Hidden in print.
+
+**v0.8.63 (chat 69, PTO-084).** `#key-b` reads Legend and takes the ink fill (`.keyfab .cmpb`: ink background and border, `--bg` text; hover and open 85% ink).
