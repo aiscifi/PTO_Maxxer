@@ -36,8 +36,7 @@ it at 60 lines. Last updated: 12/06/2026, chat 71 (v0.8.67).
 
 ## Waiting on Lief
 
-The sweep, on his word. PTO-239 (hover titles): review asked, not started. PTO-023 A7: skip link (hidden until focused) and the calendar as
-one Tab stop, on his word. PTO-122 held until these settle.
+The sweep, on his word. PTO-239: options for cut names in Day Details and the Catalog, shown chat 71, his pick. PTO-023 (A7 with it) at 2.0. PTO-122 held until these settle.
 
 Build order, one publish each (he was shown it and closed without changing it):
 1 to 5. Done (v0.8.c to v0.8.h): PTO-204 year pills, 265 PTO Days head, 266 menu and header, 267 no right pane, 268 two months.
