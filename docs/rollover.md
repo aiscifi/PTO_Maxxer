@@ -41,8 +41,8 @@ Three faults stop a rollover as the repository stood on 11/30/2026. Fix them und
    `data2.js` the 23 named cases pass against the rolled page code. Wanted: that data block kept beside the tests and read
    by default. Until then: `PTO_DATA=<a saved 2027-2028 data2.js> node tools/tests/page.js --named` by hand, and the commit
    cannot be made. **Not run:** the commit itself.
-3. **A holiday's Day details link is keyed on its full id** (`links.tsv`, `linkOf`). Step 12 adds a row per id per year
-   until the page looks it up without the year.
+3. ~~A holiday's Day details link is keyed on its full id~~: since PTO-242 `linkOf` reads the id without its year, so
+   `links.tsv` needs no row per year.
 
 ## What is tied to a year
 
@@ -58,7 +58,7 @@ Three faults stop a rollover as the repository stood on 11/30/2026. Fix them und
 | `world.json`, `regional.json`, `astro.json` | regenerated | 6 |
 | `curation.tsv` | dated rows of the dropped year out; dated rows and year-named events of the new year in | 9, 10 |
 | `sources.tsv` | the calendarr label names the base year | 11 |
-| `links.tsv` | a row per holiday id | 12 |
+| `links.tsv` | nothing: keyed by the id without its year (PTO-242) | - |
 | `events.tsv` | nothing by hand: the build rewrites it, and marks the events that left `live no` (146 in the dry run) | - |
 
 Alike every year, no edit: `un_days.txt`, `employer_days.tsv` and `packages.tsv` (the employer days and schedules, by rule),
@@ -142,8 +142,7 @@ Work in a scratch copy first. Build after each numbered group; the expected resu
     run). **Not run:** the new rows were not written in the dry run.
 11. `sources.tsv`: the calendarr label names
     the new base year.
-12. `links.tsv`: a row for every holiday id of both years and the lead-out row, copied from the bare-id rows.
-    `template.html`: the calendarr links name the two page years.
+12. `template.html`: the calendarr links name the two page years.
 
     Build twice. Expected: both pass with the same sha256.
 

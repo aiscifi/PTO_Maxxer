@@ -45,7 +45,7 @@ from "Divergences" at the foot of this file. Correct a row when the page changes
 | # | Pattern | Use when | States | Where | Class |
 |---|---|---|---|---|---|
 | 18 | Button | An action on the plan or the calendar | plain, disabled. The primary (ink fill) look is unused since v0.6.f: it read as selected | The three calendar files in Export, sharing the window's width evenly (v0.8.41; View and Reset stood there until then, PTO-113); Copy to..., Compare (disabled until 2.0) and Reset under the plan tabs in the Compare window (Save Settings until v0.8.39, PTO-300), the same way (Save as and Open are menu entries since v0.8.40); Save to disk opens the system Save dialog where the browser allows it, else the browser download (v0.8.g; v0.8.38, PTO-113); Close at the foot of the Print window | `.btn` |
-| 19 | Tool button | A page-level tool in the masthead | rest, hover | Unused since v0.8.g: the theme toggle moved to row 43 at v0.8.f, Copy to... and Reset to Plans as buttons (row 18) at v0.8.g | `.tbtn` |
+| 19 | Tool button | A page-level tool in the masthead | rest, hover | Unused since v0.8.g: the theme toggle moved to row 43 at v0.8.f, Copy to... and Reset to Plans as buttons (row 18) at v0.8.g; its CSS removed (PTO-250) | - |
 | 42 | Menu | Page-level entries that do not need to be on screen. Drops below its button, right aligned, on the search results' surface (line border, 6px radius, soft shadow); one entry a line, 14px, its state or version at the right in the data font; a greyed entry is not yet built. Closes on a second click, Escape, a click outside or a live entry; arrow keys move (v0.8.f, PTO-266) | closed, open; entry rest, hover (the selected fill), greyed | Header: Save as, Open (the system dialogs), Print, Export (a window), then the greyed Tip Jar (v0.9), Contact & Privacy and About (windows; About holds Sources and Notes since v0.8.66, PTO-326; Event Configuration left for the Events tab as the Event Catalog panel at v0.8.67, PTO-327) (v0.8.40, PTO-113; Dark Mode left at v0.8.41: the toggle carries it; Account removed v0.8.65, PTO-302) | `.menu` |
 | 43 | Icon pair | Two page-level icons that belong together: one bordered box, a hairline between, 36px squares with 20px glyphs, near the title's size (v0.8.f, PTO-266) | rest, hover and open (ink glyph, page fill) | Header, right: menu and theme toggle. Compare stands left of the pair in a box of its own drawn the same way, a word in place of a glyph, 14px semibold, muted; it opens the Compare window (v0.8.39, PTO-300, look A of `mockups/pto-300-compare-header-*.png`). The same look serves Copy and Print at the right of each text's heading in the Print window (v0.8.41, PTO-113) | `.mnav`, `.nbtn`, `.cmpb` |
 | 45 | Corner key | Reference that is needed now and then, kept off the screen at rest. The Compare box (row 43) in the ink fill (row 18's primary look, to be seen over the calendar, v0.8.63, PTO-084) with a soft shadow, sticky at the lower right of the calendar as it scrolls, resting under the last month at the end; a click opens the Menu's surface (row 42) upward with a title and the content. Closes on a second click, Escape or a click outside (v0.8.62, PTO-324) | closed, open | Calendar, lower right: Legend (Key at v0.8.62), the Calendar Legend (row 9) | `.keyfab`, `#key-b`, `.keypop` |
@@ -54,7 +54,7 @@ from "Divergences" at the foot of this file. Correct a row when the page changes
 | 22 | Icon button | One glyph, one action | rest, hover | Swap the two weeks | `.swapwk` |
 | 23 | Text button | A low-weight action in link color | - | "+ Add a break"; "Show N more" | `.madd`, `.more-btn` |
 | 24 | Remove mark | Delete one row or card | rest, hover | Mandated row, reminder box, the title row of a reminder's or an event's PTO Maxxer card (v0.8.51, PTO-210, the reminder box's look); break card until v0.8.49 | `.mdel`, `.plist .x`, `.sughead .x` |
-| 25 | Link | Go to a day or an outside page | underlined, thicker on hover | Day details, sources | `.links a`, `.evs a`, `.sources a` |
+| 25 | Link | Go to a day or an outside page | underlined, thicker on hover | Day details, sources | `.evs a`, `.sources a` |
 
 ## Entering
 
@@ -75,7 +75,7 @@ from "Divergences" at the foot of this file. Correct a row when the page changes
 | 32 | Break card | A result the user can rename and remove | rest, current (blue), with a warning line; special (thin, greyed, dashed border; two lines: an editable title with its day count, then the dates; teal left edge for pre-approved PTO, grey for leave/shutdown), in date order among the breaks and outside the totals; card and entry mirror each other (v0.6.q, PTO-149) | Unused since v0.8.49 (PTO-113, Lief, chat 67): PTO Requests, the third section of the Print window from v0.8.41, is gone with its CSS | was `.brk`, `.brk.pre`, `.brk.pre.mand` |
 | 33 | Swatch row | Date, category swatch, name; click goes to the day. In Days in your selection the name carries the tier (PTO-165): federal and tier 1 bold and underlined, a federal row outlined too, tier 2 semibold, tier 3 regular, untiered muted; the day's calendar icon and the solemn ribbon sit at the right of the title line, 14px | rest, current | Days in your selection, search results, Day details events | `.sel-list button`, `.results button`, `.evs li`, `.sw` |
 | 34 | Tag | A status word on a day | holiday (blue), PTO (ink), break (green outline) | Day details until v0.8.45 (PTO-305: gone, the date on the panel's title line); the Auto mark on a card | `.tag` |
-| 35 | Source chip | A tiny boxed code beside a name; a list of states or provinces wraps (`.src.pl`, PTO-155) | - | Day details | `.src`, `.links .k` |
+| 35 | Source chip | A tiny boxed code beside a name; a list of states or provinces wraps (`.src.pl`, PTO-155) | - | Day details | `.src` |
 | 35a | Count range | A category's size as an upper bound (≤100, ≤500, ≤1,000, ≤2,500, >2,500), never the number; the exact count is on Days in your selection (Lief, chat 34) | - | Show on calendar | `.node .cnt`, `countRange` |
 | 36 | Status line | The result of an action, or an error | green, red | Export's toast; the Print window's foot; reminder error; Mandated warning | `.toast`, `.perr`, `.pnote.warn` |
 
@@ -136,9 +136,9 @@ pill sizes and the selected look. What is left:
    tree each have one, drawn differently.
 5. **Three remove marks** with three hover treatments.
 6. **Button borders:** `.btn` is 1.5px ink; every other control is 1px in the line color.
-7. **The confirm click is written three times** (`.tbtn.swap`, `.btn.swap`, `.mpills button.swap`).
+7. **The confirm click is written twice** (`.btn.swap`, `.mpills button.swap`; `.tbtn.swap` removed, PTO-250).
    Same behavior; one definition would do.
-8. **Two identical chips:** `.src` and `.links .k`.
+8. ~~Two identical chips~~: `.links .k` was unused and is removed (PTO-250); `.src` is the one chip.
 9. **One color outside the tokens:** `#FF8A80`, the over-budget figure on the ink box. It appears to exist because
     `--warn` is too dark to read on the ink box in the light theme.
 10. **`--warn` carries two meanings** (over budget, and destructive confirm). Already recorded as UX
@@ -194,3 +194,5 @@ v0.8.62 (PTO-324): new pattern Corner key (row 45); the Calendar Legend panel is
 v0.8.63 (PTO-084): no new pattern. The Corner key (row 45) takes the ink fill and reads Legend.
 
 v0.8.64 (PTO-025): no new pattern. Contact & Privacy is a menu window (row 39); its reading text (`.pol`) is the body size, 13px, in ink, under the window's small caps headings, the menu item replacing the greyed Privacy Policy. PTO-023: `--field` outlines the white text fields.
+
+v0.8.69 (PTO-250): no new pattern. Unused CSS removed (`.tbtn`, `.op`, `.ybreak`, `.sugyear`, `.hint`, `.mcount`, `.pht .tals`, `.tree-hint`, `.sel-list .tx`/`.tl`, `.links`, `.preh`, `.aurow .btn`, `.btn.primary`) and the unused symbols `#i-expand`, `#i-collapse`, `#i-feather`. Nothing on screen changes.

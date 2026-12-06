@@ -1,7 +1,5 @@
 # One link per item. The item's name becomes the link in Day details. key: a bank_holidays.tsv id (observed alternates use their holiday's link) or an exact day name.
-# key *bank = the Federal Reserve schedule, linked from each year title ("2027 calendar") in US Federal Reserve Holidays.
 key	label	url	kind
-*bank	Federal Reserve holiday schedule	https://www.federalreserve.gov/aboutthefed/k8.htm	official
 ny	Wikipedia: New Year's Day	https://en.wikipedia.org/wiki/New_Year%27s_Day	background
 mlk	Wikipedia: Martin Luther King Jr. Day	https://en.wikipedia.org/wiki/Martin_Luther_King_Jr._Day	background
 pres	Wikipedia: Washington's Birthday	https://en.wikipedia.org/wiki/Washington%27s_Birthday	background

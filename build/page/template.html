@@ -68,9 +68,6 @@ button, input, select { font: inherit; color: inherit; }
 .menu small { font: 500 11px var(--f-data); color: var(--muted); }
 @media print { .mnav { display: none; } }
 .mast { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 20px; align-items: center; padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
-.tbtn { border: 1px solid var(--line); background: var(--surface); border-radius: var(--r); padding: 5px 7px; cursor: pointer; display: inline-flex; align-items: center; color: var(--muted); }
-.tbtn:hover { border-color: var(--ink); color: var(--ink); }
-.tbtn .i { width: 16px; height: 16px; }
 /* PTO-009: scenario tabs. The segmented look is the holiday-package control's; the swap buttons are Clear all's. */
 /* The row shrinks before it wraps: 80px a tab is the floor, 98px the resting width. Below that the two buttons and the theme toggle drop to a second line. */
 .scn { display: flex; flex: 1 1 240px; max-width: 294px; min-width: 0; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
@@ -85,9 +82,6 @@ button, input, select { font: inherit; color: inherit; }
 .scn .ss { max-width: 100%; font-size: 10px; line-height: 1.25; font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .scn .scb.tgt { color: var(--ink); box-shadow: inset 0 0 0 2px var(--focus); }
 .scn .sname { flex: 1 1 0; width: 0; min-width: 0; padding: 4px 6px; font-size: 12px; font-weight: 700; border: 1px solid var(--focus); background: var(--surface); }
-.tbtn.swap { display: inline-grid; padding: 5px 7px; white-space: nowrap; font-size: 12px; font-weight: 600; } .tbtn.swap > span { grid-area: 1 / 1; text-align: center; }
-.tbtn.swap .sw-b, .tbtn.swap[data-arm] .sw-a { visibility: hidden; } .tbtn.swap[data-arm] .sw-b { visibility: visible; }
-.tbtn.swap[data-arm] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
 #scn-reset[data-arm] { background: var(--warn); border-color: var(--warn); }
 .mast h1 { font-size: clamp(22px, 2.55vw, 30px); font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
 .mast p { margin: 6px 0 0; color: var(--muted); max-width: 56ch; font-size: 13px; }
@@ -105,7 +99,6 @@ button, input, select { font: inherit; color: inherit; }
 .cell.big { background: var(--ink); border-color: var(--ink); }
 .cell.big .k, .cell.big .v { color: var(--surface); }
 .cell.big .v.over { color: var(--over-ink); }
-.op { align-self: center; font-family: var(--f-data); font-size: 18px; color: var(--muted); text-align: center; }
 .cell.entry input.auto { color: var(--muted); font-style: italic; }
 .day.ctx.legal { background: var(--c-legal); border-color: var(--c-legal); opacity: .7; }
 /* PTO-265 (Lief, chat 58): Days, Carryover, Selected and Remaining head the PTO Maxxer tab, one group per year shown, stacked.
@@ -117,18 +110,6 @@ button, input, select { font: inherit; color: inherit; }
 .mgrp .cell { padding: 2px 6px; align-items: center; }
 .mgrp .cell .v, .mgrp .cell.entry input { font-size: 20px; text-align: center; }
 .mgrp .cell.entry { border-width: 1px; padding: 2px 5px; } .mgrp .cell.entry input { width: 100%; min-width: 0; color: var(--ink); } .mgrp .cell.entry input:disabled { color: var(--muted); }   /* PTO-184: Days and Carryover are typed here too */
-/* year line between years on the calendar */
-/* PTO-204 (Lief, chat 59): the year heading, centered between two hairlines, lighter and spaced */
-.ybreak { grid-column: 1 / -1; display: flex; align-items: center; gap: 20px; padding: 26px 2px 10px; scroll-margin-top: 64px; }
-.ybreak h2 { font-size: 22px; font-weight: 500; letter-spacing: .24em; line-height: 1; padding-left: .24em; color: var(--ink); font-variant-numeric: tabular-nums; }
-.ybreak::before, .ybreak::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
-.sugyear { font-family: var(--f-display); font-size: 18px; margin: 10px 0 0; padding-top: 6px; border-top: 2px solid var(--line); }
-.sugyear:first-child { border-top: none; margin-top: 0; padding-top: 0; }
-/* PTO-179, PTO-154: a year's cards and Auto-plan fold away on a click of their heading; no open/close mark, as the panels */
-.sugyear button { all: unset; display: flex; align-items: baseline; gap: 8px; width: 100%; cursor: pointer; border-radius: 4px; }
-.sugyear button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.sugyear small { font-family: var(--f-data); font-size: 11px; font-weight: 600; color: var(--muted); }
-
 /* ---- three-column desk; column widths are adjustable with the gutters (in memory only) ---- */
 /* PTO-126: PTO Requests gives up width, down to 260px, so the calendar opens two months side by side
    wherever the screen has room for it (from about 1410px wide). 1150px is everything else on the row. */
@@ -185,7 +166,6 @@ button, input, select { font: inherit; color: inherit; }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; min-width: 0; }
 .panel > h2, .ph { font-size: 15px; font-weight: 700; display: flex; justify-content: flex-start; align-items: baseline; gap: 8px; position: relative; }
 .ph small, .panel > h2 small { font-family: var(--f-body); font-weight: 500; font-size: 12px; color: var(--muted); }
-.hint { font-size: 12px; color: var(--muted); margin: 4px 0 8px; }
 .panel { position: relative; }
 /* Tooltips removed (Lief, chat 15): they covered the panels below, added little, and were unreadable
    on touch and to screen readers -- which also closes the former R4 folded into PTO-023. Anything
@@ -256,7 +236,6 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .mand > summary::before { content: "\25B8"; color: var(--muted); width: 10px; }
 .mand[open] > summary::before { content: "\25BE"; }
 .mand > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.mcount { margin-left: auto; font-family: var(--f-data); font-size: 11px; font-weight: 500; color: var(--muted); }
 .mand .pnote { margin: 6px 0 0; } .mand .pnote.warn { color: var(--warn); font-weight: 600; }
 .mpills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin-top: 8px; }
 .mpills button { border: 1px solid var(--ink); background: var(--surface); color: var(--muted); font-family: var(--f-data); font-size: 11px; font-weight: 600; border-radius: 999px; padding: 4px 0; cursor: pointer; white-space: nowrap; min-width: 0; }
@@ -301,25 +280,10 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .legal .d { font-family: var(--f-data); font-size: 12px; color: var(--muted); white-space: nowrap; }
 #legal .d { font: inherit; color: inherit; }   /* PTO-191: Employer Holidays dates as the holiday name */
 .legal input { margin: 0; accent-color: var(--c-legal); }
-.hint a, .evs a { color: var(--focus); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
-.evs a:hover, .hint a:hover { text-decoration-thickness: 2px; }
-
+.evs a { color: var(--focus); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.evs a:hover { text-decoration-thickness: 2px; }
 /* suggestions */
 .sugs { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; max-height: 520px; overflow-y: auto; padding-right: 4px; scrollbar-gutter: stable; }
-/* PTO-103: one tally per year, drawn as the masthead balance row in miniature -- the year label
-   ABOVE a bordered box, the number alone and signed. The single cross-year figure shipped in v0.3.f
-   summed both years while the header's balance row shows the first year alone, so the same quantity
-   read as 19 and as 9 in one viewport. Each tally now states its own scope. Chat 12: the box is
-   sized for two digits and a sign rather than shrink-wrapped to its content, which read as crowded.
-   Tabular figures so a changing number does not shift its neighbour, and .pht wraps the pair to a
-   second line at narrow widths rather than shrinking the type (invariant 8). */
-.pht .tals { margin-left: auto; display: flex; justify-content: flex-end; gap: 6px; }
-.pht .tal { display: flex; flex-direction: column; gap: 1px; }
-.pht .ty { font-family: var(--f-body); font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; line-height: 1; text-align: center; }
-.pht .tb { font-family: var(--f-data); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.25;
-  min-width: 4.5ch; padding: 2px 8px; text-align: center; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); }
-.pht .tb.ok { color: var(--streak); }
-.pht .tb.bad { color: var(--warn); }
 .pht { flex: 1 1 auto; }
 .sughead { font-family: var(--f-body); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--c-legal); margin: 12px 0 0; }
 .sughead + .sug { margin-top: -3px; }   /* the card sits up against its holiday title */
@@ -432,7 +396,6 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 #p-cats > summary, .tree-fix { background: var(--surface); }
 #p-cats > summary { padding-top: 14px; margin-top: -14px; }
 .tree-fix #tree-top { margin-top: 8px; } #tree { margin-top: 4px; }
-.tree-hint { padding-left: 24px; margin: 0 0 4px; }
 .sw { width: 12px; height: 12px; border-radius: 4px; background: var(--c); display: inline-block; flex: none; }
 
 /* days in your selection */
@@ -458,8 +421,8 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 /* PTO-165 (Lief, chat 35): the tier reads from the name. Federal (0) and tier 1 bold and underlined, a federal row outlined too (Lief, 11/22: more recognizable than tier 1); tier 2 semibold; tier 3 regular; untiered muted. */
 .sel-list .t1 .en { font-weight: 700; }   /* no underline: it read as a link (Lief, chat 38) */ .sel-list .t2 .en { font-weight: 700; }
 .sel-list button.t1 { box-shadow: inset 0 0 0 1px var(--muted); }
-.sel-list .tx { display: flex; gap: 8px; align-items: baseline; min-width: 0; } .sel-list .tl { flex: 1; min-width: 0; } .sel-list .ri { flex: none; white-space: nowrap; }   /* icons at the right of the title line (Lief, 11/22) */
-.sel-list .tx .i { width: 14px; height: 14px; color: var(--muted); } .sel-list .ri .sol .i { width: 14px; height: 14px; } .sol { color: var(--ink); } .sol .i { width: 12px; height: 12px; color: var(--ink) !important; margin: 0 0 0 3px !important; }
+.sel-list .ri { flex: none; white-space: nowrap; }   /* icons at the right of the title line (Lief, 11/22) */
+.sel-list .ri .sol .i { width: 14px; height: 14px; } .sol { color: var(--ink); } .sol .i { width: 12px; height: 12px; color: var(--ink) !important; margin: 0 0 0 3px !important; }
 .tag.pay .i { width: 11px; height: 11px; color: var(--sel); vertical-align: -1px; }
 
 #vis-count { font-variant-numeric: tabular-nums; }   /* the tally sits at the right of the title, in the title's own type (Lief, chat 34) */
@@ -634,13 +597,6 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .plans { margin-top: 0; } .plans .scn { max-width: none; } .plans .scn .scb { padding: 6px 8px; } .plans .actions > .btn { flex: 1 1 0; }
 #scn-copy[data-arm] { background: var(--ink); border-color: var(--ink); }
 
-/* links in Day details */
-.links { margin: 10px 0 0; padding: 8px 0 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; }
-.links h4 { font-family: var(--f-body); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0; }
-.links a { font-size: 13px; color: var(--focus); text-decoration: none; }
-.links a:hover { text-decoration: underline; }
-.links .k { font-family: var(--f-data); font-size: 10px; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 3px; margin-left: 4px; }
-
 /* personal dates: one at a time; ring + dot on the calendar */
 .padd { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px; margin-top: 2px; }
 .pdate { position: relative; display: inline-flex; }
@@ -722,8 +678,6 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .start-ask { display: flex; align-items: center; gap: 8px; margin-top: 8px; } .start-ask[hidden] { display: none; }
 .start-ask span { flex: 1 1 auto; font-size: 12px; font-weight: 600; color: var(--warn); }
 .start-ask .btn { flex: none; background: var(--warn); border-color: var(--warn); color: var(--surface); }
-/* until v0.6.p pre-existing PTO had its own heading under the breaks */
-.preh { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; margin-top: 14px; } .preh i { font-style: normal; font-weight: 400; text-transform: none; letter-spacing: 0; }
 .prelist li { flex-direction: row; align-items: center; justify-content: space-between; border-left-color: var(--pre); font-family: var(--f-data); font-size: 12px; }
 /* its own colour, a teal no other mark uses, bright enough to read at a glance in both themes (Lief, chat 30) */
 .lg.pre { background: color-mix(in srgb, var(--pre) 38%, var(--surface)); border: 2px solid var(--pre); }
@@ -763,7 +717,6 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .sugfold > .divlab { font-family: var(--f-data); font-size: 18px; font-weight: 800; letter-spacing: .1em; color: var(--c-legal); }
 .sugfold > .divlab::before, .sugfold > .divlab::after { border-top: 3px solid var(--c-legal); border-radius: 2px; }
 .sugfold:not([open]) > .divlab { color: var(--muted); } .sugfold:not([open]) > .divlab::before, .sugfold:not([open]) > .divlab::after { border-top-color: var(--line); }
-.aurow .btn { flex: 1 1 0; }
 .auto .madd { display: block; } .auto .madd[hidden] { display: none; }
 .tag.auto { border-color: currentColor; font-size: 10px; padding: 0 6px; } .tag.auto:empty { display: none; }
 .sugc .tag.auto { margin-top: 2px; }
@@ -795,7 +748,6 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 /* ---- right rail ---- */
 .actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; } #p-req > .actions > .btn { flex: 1 1 0; } #p-req > .pnote { margin: 0 0 10px; }
 .btn { border: 1.5px solid var(--ink); background: var(--surface); border-radius: 4px; padding: 6px 10px; font-weight: 700; font-size: 13px; cursor: pointer; }
-.btn.primary { background: var(--ink); color: var(--surface); }
 .btn:disabled { opacity: .4; cursor: not-allowed; }
 .btn.swap { display: inline-grid; } .btn.swap > span { grid-area: 1 / 1; text-align: center; }
 .btn.swap .sw-b, .btn.swap[data-arm] .sw-a { visibility: hidden; } .btn.swap[data-arm] .sw-b { visibility: visible; }
@@ -908,8 +860,6 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 <symbol id="i-gift" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><rect x="2" y="6" width="12" height="3" rx=".6"/><path d="M3.2 9v5h9.6V9M8 6v8M8 6C6.5 3 4 3 4.6 4.8 5 6 8 6 8 6zM8 6c1.5-3 4-3 3.4-1.2C11 6 8 6 8 6z"/></g></symbol>
 <symbol id="i-candle" viewBox="0 0 16 16"><rect x="5.5" y="7" width="5" height="7.5" rx=".8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.5c1.4 1.7 1.6 3 0 4.2-1.6-1.2-1.4-2.5 0-4.2z" fill="currentColor"/></symbol>
 <symbol id="i-chev" viewBox="0 0 8 12"><path d="M2 1.5 6.5 6 2 10.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="i-expand" viewBox="0 0 16 16"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="i-collapse" viewBox="0 0 16 16"><path d="M6 2v4H2M14 6h-4V2M10 14v-4h4M2 10h4v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-dove" viewBox="0 0 16 16"><path d="M1 7.3l2.1-1.5c.9-.9 2.3-.9 3.2-.1.3-2.6 2.6-4.5 6-4.6-.3 2.2-1.2 4.1-2.6 5.5l5.3-.3-2 1.9 1.6 1.6c-3 1.9-6.6 2.1-9 .6C4.3 9.6 3.5 8.5 3.2 7.5z" fill="currentColor"/></symbol>
 <symbol id="i-menorah" viewBox="0 0 16 16"><path d="M5 14.4h6M8 14.4V4.6M2 4.6v2.6a6 6 0 0 0 12 0V4.6M5 4.6v2.6a3 3 0 0 0 6 0V4.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="2" cy="2.3" r="0.95" fill="currentColor"/><circle cx="5" cy="2.3" r="0.95" fill="currentColor"/><circle cx="8" cy="2.3" r="0.95" fill="currentColor"/><circle cx="11" cy="2.3" r="0.95" fill="currentColor"/><circle cx="14" cy="2.3" r="0.95" fill="currentColor"/></symbol>
 <symbol id="i-cup" viewBox="0 0 16 16"><path d="M3.8 1.8h8.4v3.4a4.2 4.2 0 0 1-8.4 0z" fill="currentColor"/><path d="M8 9.4v4.4M5 14.2h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -925,7 +875,6 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 <symbol id="i-column" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2.5 3.2h11M2.8 13.6h10.4"/><path d="M5.2 5v6.8M8 5v6.8M10.8 5v6.8"/></g></symbol>
 <symbol id="i-wreath" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.3" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
 <symbol id="i-burst" viewBox="0 0 16 16"><path d="M8 1.4l1.5 3.4 3.5-1.3-1.3 3.5 3.4 1.5-3.4 1.5 1.3 3.5-3.5-1.3L8 15.6l-1.5-3.4-3.5 1.3 1.3-3.5L.9 8.5l3.4-1.5L3 3.5l3.5 1.3z" fill="currentColor"/></symbol>
-<symbol id="i-feather" viewBox="0 0 16 16"><path d="M12.8 2.4c-4 .2-6.6 2-7.6 4.6-.5 1.3-.5 2.6-.2 3.7L2.6 13l1.1 1.1 2.4-2.3c1.1.3 2.4.2 3.6-.3 2.6-1.1 4.3-3.7 4.4-7.6z" fill="currentColor"/></symbol>
 <symbol id="i-medal" viewBox="0 0 16 16"><path d="M5.2 1.6l1.6 4M10.8 1.6l-1.6 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="10" r="4.1" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="10" r="1.3" fill="currentColor"/></symbol>
 <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2 4h12M2 8h12M2 12h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
 <symbol id="i-sun" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><path d="M8 1.2v1.8M8 13v1.8M1.2 8h1.8M13 8h1.8M3.2 3.2l1.3 1.3M11.5 11.5l1.3 1.3M3.2 12.8l1.3-1.3M11.5 4.5l1.3-1.3"/></g></symbol>

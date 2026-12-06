@@ -55,4 +55,4 @@ Behind these: steps 2 to 12 of `docs/reviews/external-review-0.8.md` and its eig
    the Events lists' look, the icons, the Advanced fold, the menu windows, accrual, the request texts or the layout.
 4. `docs/layout.md`, `public-release.md`, `build.md`, `data-tables.md`, `what-it-is.md` and `competitors.md` date from chat 13;
    correct one when it is next touched. `data-tables.md` lists neither the `auto_*` settings nor the `holiday` rows of `icons.tsv`.
-5. `#i-feather` is unused; a stale comment above `BANK_ICON`. 6. The two-icon cell on 10/11/2027 is cut at the edge, left on his word.
+5. The two-icon cell on 10/11/2027 is cut at the edge, left on his word.

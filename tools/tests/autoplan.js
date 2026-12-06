@@ -9,8 +9,8 @@ const OPEN = "// >>> AUTOPLAN", CLOSE = "// <<< AUTOPLAN", a = src.indexOf(OPEN)
 if (a < 0 || b < a) { console.error("autoplan test: the AUTOPLAN markers are missing"); process.exit(1); }
 const autoSolve = new Function(src.slice(a, b) + "\nreturn autoSolve;")();
 const c = (a, b, cost, y, more) => Object.assign({ a, b, v: b - a + 1, y0: y || 1, c0: cost, y1: y || 1, c1: 0 }, more);
-const fails = [], span = p => p.map(x => `${x.a}-${x.b}`).join(" ") || "none";
-const same = (name, got, want) => { if (span(got) !== want) fails.push(`${name}: settled as ${want}; the solver gives ${span(got)}`); };
+let n = 0; const fails = [], span = p => p.map(x => `${x.a}-${x.b}`).join(" ") || "none";
+const same = (name, got, want) => { n++; if (span(got) !== want) fails.push(`${name}: settled as ${want}; the solver gives ${span(got)}`); };
 const NO = { gap: 60, gapW: 0 }, SP = { gap: 60, gapW: 6 };
 // 9 days for 4, 4 days for 1 (twice), 18 days for 10
 const SET = [c(10, 18, 4), c(100, 103, 1), c(114, 117, 1), c(200, 217, 10), c(300, 308, 4)];
@@ -26,7 +26,7 @@ const W = [c(10, 18, 4), c(31, 39, 4), c(200, 208, 4)];
 same("spread prefers the pair farther apart", autoSolve(W, { 1: 8 }, SP), "10-18 200-208");
 same("without spread the tie goes to the earlier pair", autoSolve(W, { 1: 8 }, NO), "10-18 31-39");
 { const ten = autoSolve(Array.from({ length: 10 }, (_, k) => c(10 + 21 * k, 13 + 21 * k, 1, 1, { v: 1004 })), { 1: 10 }, SP).length;
-  if (ten !== 10) fails.push(`with a sum per PTO day in the score, ten long weekends three weeks apart should all be taken whatever the gap preference; the solver takes ${ten}`); }
+  n++; if (ten !== 10) fails.push(`with a sum per PTO day in the score, ten long weekends three weeks apart should all be taken whatever the gap preference; the solver takes ${ten}`); }
 { const few = autoSolve(Array.from({ length: 10 }, (_, k) => c(10 + 7 * k, 12 + 7 * k, 1, 1, { v: 1003 })).concat([c(200, 202, 1, 1, { v: 1003 }), c(300, 302, 1, 1, { v: 1003 })]), { 1: 3 }, SP);
   same("three days among weekly long weekends: no cluster, each pick at least the gap from the last", few, "10-12 73-75 200-202"); }
 same("spread forbids nothing", autoSolve(W.slice(0, 2), { 1: 8 }, SP), "10-18 31-39");
@@ -42,4 +42,4 @@ same("ok() sees the days already used", autoSolve(SET, { 1: 10 }, { gap: 60, gap
   same("without time balance the tie goes to the earlier weeks", autoSolve(B, { 1: 9 }, NO), "100-108 120-123 140-148");
   same("time balance moves the second week away, across a long weekend", autoSolve(B, { 1: 9 }, { gap: 60, gapW: 0, wk, wkW: 3 }), "100-108 120-123 300-308"); }
 if (fails.length) { console.error(`autoplan test: ${fails.length} FAILED`); fails.forEach(f => console.error("  " + f)); process.exit(1); }
-console.log("autoplan test: 19 settled cases pass");
+console.log(`autoplan test: ${n} settled cases pass`);

@@ -5,3 +5,4 @@ Claude outputs/
 projects-*.zip
 build/work/*
 !build/work/data2.js
+build/pto-planner.html
