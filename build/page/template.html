@@ -713,19 +713,18 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 /* PTO-291 (Lief, chat 63): Days to Use is a slider a year, 0 to All, one fixed length whatever the days; the figure at its right */
 .aun { margin-top: 14px; display: grid; gap: 12px; } .aunr { display: grid; grid-template-columns: auto 1fr 3.5ch; align-items: center; gap: 10px; font-size: 12px; }
 .aunr[hidden] { display: none; } .aun .prt { font-size: 11px; color: var(--muted); justify-self: center; margin-top: -4px; }   /* PTO-292: more room above and between; the note centered */
-/* PTO-292 (Lief, chat 63): the slider drawn by the page so its ticks sit under each step: a 2px track, a 14px thumb, ticks below at a step
-   that keeps them countable (1, 2, 5, 10 or 20 days); the year sets 0 and the figure sets All on a click */
-.aunt { position: relative; padding: 0 7px; height: 22px; } .aunt input[type=range] { -webkit-appearance: none; appearance: none; position: absolute; inset: 0; width: 100%; height: 14px; margin: 0; background: none; cursor: pointer; }
+/* PTO-292 (Lief, chat 63): the slider drawn by the page: a 2px track, a 14px thumb; the year sets 0 and the figure sets All on a click.
+   PTO-317 (Lief, chat 68): at most five ticks, across the line, and the line centered on the year and the figure */
+.aunt { position: relative; padding: 0 7px; height: 14px; } .aunt input[type=range] { -webkit-appearance: none; appearance: none; position: absolute; inset: 0; width: 100%; height: 14px; margin: 0; background: none; cursor: pointer; }
 .aunt input[type=range]::-webkit-slider-runnable-track { height: 2px; background: var(--ink); border-radius: 1px; }
 .aunt input[type=range]::-moz-range-track { height: 2px; background: var(--ink); border-radius: 1px; }
 .aunt input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -6px; border-radius: 50%; background: var(--ink); border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--ink); }
 .aunt input[type=range]::-moz-range-thumb { width: 10px; height: 10px; border-radius: 50%; background: var(--ink); border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--ink); }
 .aunt input[type=range]:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; } .aunt input[type=range]:disabled { cursor: default; opacity: .45; }
-.aunk { position: absolute; left: 7px; right: 7px; top: 14px; height: 6px; pointer-events: none; } .aunk i { position: absolute; top: 0; width: 1px; height: 4px; background: var(--muted); transform: translateX(-.5px); }
-.aunk i.mj { height: 6px; background: var(--ink); }
+.aunk { position: absolute; left: 7px; right: 7px; top: 2px; height: 10px; pointer-events: none; } .aunk i { position: absolute; top: 0; width: 2px; height: 10px; border-radius: 1px; background: var(--ink); transform: translateX(-1px); }   /* PTO-317 (Lief, chat 68): on the line, at most five */
 .aunr .auny, .aunr output { cursor: pointer; } .aunr .auny:hover, .aunr output:hover { text-decoration: underline; }
 .aunr output { font-family: var(--f-data); font-size: 12px; text-align: right; }
-#auto #au-msg { margin-top: 2px; }   /* PTO-290: the result line keeps its held room (PTO-283) */
+#auto #au-msg { margin-top: 4px; min-height: 0; } #auto #au-msg:empty { display: none; }   /* PTO-317 (Lief, chat 68): no room held for the result line (PTO-283 held one) */
 .sugfold > summary[hidden] { display: none; } .sugfold > .sugs { margin-top: 6px; }
 /* PTO-315 (Lief, chat 68): the year dividers of PTO Maxxer in the calendar year break's color and data font (.yrule), at 18px and a 3px rule */
 .sugfold > .divlab { font-family: var(--f-data); font-size: 18px; font-weight: 800; letter-spacing: .1em; color: var(--c-legal); }
@@ -1030,7 +1029,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 
       <!-- PTO-303 (Lief, chat 66): PTO Days heads the PTO Maxxer tab; its accrual fold is PTO Accruals in Advanced -->
       <details class="panel" data-g="max" id="p-days" open>
-        <summary><h2 class="ph"><span class="pht"><span id="h-days">PTO Days</span></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht"><span id="h-days">PTO Days</span></span><span class="sctl phr"><button type="button" class="sdef" id="pdef" title="Put Days and Carryover back to not entered, as the page opens">Reset</button></span></h2></summary>
         <div class="meter" id="meter" role="group" aria-label="PTO balance"></div>
         <p class="pnote" id="pin-startn" hidden></p>
       </details>
