@@ -2606,8 +2606,9 @@ $("mand-add").addEventListener("click", () => { if (S.mand.list.length < 12) { S
 $("sdef").addEventListener("click", schedDefault);
 // PTO-288 (Lief, chat 63): PTO Days Reset, the Your Schedule Reset's look and behavior: Days and Carryover (and a starting date's two figures) back to
 // "not entered", Accrual Mode Off, the pay cycle and first payday as the page opens. The starting date itself is Calendar View's.
-$("pdef").addEventListener("click", () => { for (const y of YEARS) S.bal[y] = { grant: null, carry: null }; S.start.bal = null; S.start.per = null;
-  S.pin = { mode: "granted", cad: "semi", pay: null }; for (const e of [$("pin-pay"), ...YEARS.map(y => $("pin-rate" + y))]) e.removeAttribute("aria-invalid"); ptoChanged(); });
+// PTO-303 (Lief, chat 66): the split. PTO Days Reset keeps the figures; PTO Accruals Reset the mode, the pay cycle and the first payday.
+$("pdef").addEventListener("click", () => { for (const y of YEARS) S.bal[y] = { grant: null, carry: null }; S.start.bal = null; S.start.per = null; ptoChanged(); });
+$("acdef").addEventListener("click", () => { S.pin = { mode: "granted", cad: "semi", pay: null }; for (const e of [$("pin-pay"), ...YEARS.map(y => $("pin-rate" + y))]) e.removeAttribute("aria-invalid"); ptoChanged(); });
 $("swapwk").addEventListener("click", () => { if (S.week2) { [S.weekOff, S.week2] = [S.week2, S.weekOff]; schedChanged(); } });
 prune(); buildYear(); buildViewPills(); viewYears([YEAR]); buildPkg(); buildInputs(); buildAuto(); renderStart(); renderSchedule(); renderPersonal(); renderTree(); ptoChanged();
 scnInit();

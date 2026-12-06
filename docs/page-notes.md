@@ -595,3 +595,7 @@ lines, PDF heading and file stem; `fillReq`, `openReq` (the menu's Print); Print
 section; `printPdf(k)`. `#expwin` (`#p-req`): a `.pnote`, `#cal-ics`, `#cal-gcsv`, `#cal-ocsv`, `#toast`; `calEvents` (the breaks shown),
 `calFile(kind)` through `offer`. `#view`, `#clear`, `disarmClear` and the PTO Requests Reset are gone. `--entry-line` is bronze
 `#8A6D1F` / khaki `#A88B4A`, apart from `--sel`.
+
+**v0.8.42 (chat 66, PTO-303).** `#p-days` is `data-g="max"`, before `#p-max`, holding `#meter` and `#pin-startn`. `#p-acc` (PTO Accruals,
+`#h-acc`, Reset `#acdef`) is the first panel of `.advb` and holds `#accf` unchanged. `#pdef` resets `S.bal` and the start figures; `#acdef`
+resets `S.pin`.

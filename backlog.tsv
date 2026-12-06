@@ -302,6 +302,7 @@ PTO-296	UX	0.8		Done	closed	Plans and PTO Requests leave the Save tab for the me
 PTO-297	UX	0.8		Done	closed	Tabs read PTO Maxxer, Config (was Basic), Events; Events shows Calendar Legend, then Day details, both open				
 PTO-298	UX	0.8		Done	closed	The page opens on the PTO Maxxer tab				
 PTO-300	UX	0.8		Done	closed	Compare plans side by side (the Compare button in Save Settings, greyed since v0.8.36)				Lief, chat 65 (PTO-113)
+PTO-303	UX	0.8		Done	closed	Split PTO Days: the figures head the PTO Maxxer tab; the Accrual Mode functions are PTO Accruals in Advanced				Lief, chat 66
 PTO-158	Calendar	2.0		Merged	closed	Identify all state-specific election days	Low	Medium		Closed by Lief, chat 49: handled through filtering, PTO-185
 PTO-X01	Planner	-		Rejected	closed	Import personal dates from Google Contacts / Calendar			C12b	Lief, chat 6.
 PTO-X02	Export	-		Rejected	closed	CSV download of the request			C14b	Lief, chat 6.
