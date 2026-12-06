@@ -22,7 +22,7 @@ const PRE = `const F = [], d = T.day, ny = d("01/01/2027"), w = d("01/06/2027"),
   const TEN = { off: 10, when: "Jan 1 - Jan 10", pto: 5, ratio: "2", on: true, L: 0, R: 1 }, B6 = { off: 6, when: "Jan 1 - Jan 6", pto: 3, ratio: "2", n: 2 }, B10 = { off: 10, when: "Jan 1 - Jan 10", pto: 5, ratio: "2", n: 2 };
   const NY5 = { off: 5, when: "Jan 1 - Jan 5", pto: 2, ratio: "2.5", on: true, L: 0, R: 1 }, FOUR = { off: 4, when: "Jan 7 - Jan 10", pto: 2, ratio: "2", on: true, rest: false };
   const FIVE = { off: 5, when: "Jan 6 - Jan 10", pto: 3, ratio: "1.7", on: true, rest: false, L: 0, R: 1 };
-  const kept = (tag, ids) => T.kept(F, tag, ids), nyR1 = () => T.pip(T.card(ny), "R", 1), wR1 = () => T.pip(T.card(w), "R", 1), reqTitle = () => [...document.querySelectorAll("#blocks .brk .bt")].map(b => b.textContent).join(" / ");
+  const kept = (tag, ids) => T.kept(F, tag, ids), nyR1 = () => T.pip(T.card(ny), "R", 1), wR1 = () => T.pip(T.card(w), "R", 1), reqTitle = () => shownBreaks().map(brkTitle).join(" / ");
   const promote = () => { T.stepAt(W.id, w); T.stepAt(W.id, w); };`;
 const CASES = {
   "P1 (PTO-193) an event promoted on Wed 01/06 (Lief's sequence 3)": () => {
@@ -262,9 +262,8 @@ function runSpec(spec) {
       if (h.k === "e") ck(BY_ID.get(h.id).tier === 3 && !SUGS.some(G => G.rest && G.own.includes(i)), `${tag}: K4, the event did not step down to On Calendar, or its card stayed`);
       if (h.k === "r") ck(!T.remOn(h.id) && SUGS.some(G => G.rest && G.own.includes(i)), `${tag}: K3, the PTO box is still on, or the reminder's card did not stay at rest`);
       T.click(i); ck(PTO.has(i), `${tag}: the second click did not make the day PTO again`); inv(tag + ", clicked again"); }
-    // d. Reset (K7), and one PTO Requests card removed (K8)
+    // d. Reset (K7); K8 (a PTO Requests card removed) went with the cards at v0.8.49 (PTO-113)
     T.load(C); if (PTO.size) { const pre = [...PRE].join(","); T.clear(); ck(PTO.size === 0 && T.handRest() === 0 && [...PRE].join(",") === pre, "K7: Reset left PTO days or Hand cards at rest, or changed pre-approved days"); inv("Reset"); }
-    T.load(C); { const x = segments()[0]; if (x) { const rest = [...PTO].filter(k => !x.p.includes(k)); document.querySelector("#blocks .brk .bx").click(); ck(mds(ptoSet()) === mds(rest), "K8: removing a PTO Requests card changed other days"); inv("K8"); } }
     // e. Auto-plan: each strategy from the setup (I7, I8), twice, then Undo
     { T.load(B0); const sigU = sig(), base = mds(ptoSet());
       const plain = () => mds([...PTO].filter(i => !autoTag(i)));
@@ -314,7 +313,6 @@ function runSpec(spec) {
       if (PTO.size !== 2 || $("used2027").textContent !== "2") F.push(`T-01: the plan loads ${PTO.size} PTO days, Selected 2027 reads ${$("used2027").textContent}; 2 expected`);
       T.click(past); if (!PTO.has(past)) F.push("T-01: a click on the past day 03/03/2027 removed it");
       const req = requestLines().join("|"); if (req.includes("Mar 3, 2027") || !req.includes("Sep 8, 2027") || !req.includes("this request is for 1 PTO day")) F.push(`T-01: the HR request reads ${req}`);
-      const bx = [...document.querySelectorAll("#blocks .brk")].map(c => c.querySelector(".bx").hidden); if (bx.join() !== "true,false") F.push(`T-01: the breaks' x hidden: ${bx}; the past break's x should be hidden`);
       for (const G of SUGS) if (Math.max(G.b ?? G.to, G.to) < TODAY_I && T.cardEl(G.key)) F.push(`T-01: the card ${G.label}, wholly past, is listed`);
       if (!SUGS.some(G => G.to >= TODAY_I && T.cardEl(G.key))) F.push("T-01: no card is listed for a break still to come");
       T.click(fut); if (PTO.has(fut)) F.push("T-01: a click on 09/08/2027 did not release it"); T.click(fut);

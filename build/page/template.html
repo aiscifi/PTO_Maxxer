@@ -648,8 +648,7 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .start-mode button:disabled { opacity: .35; cursor: not-allowed; border-color: var(--line); color: var(--muted); }   /* PTO-204: the year after the window, inactive */
 /* PTO-149: Special PTO. Two pills choose which entry block shows; the template pills under Leave/Shutdown carry a label so the two rows do not read as one control */
 .sx-mode { grid-template-columns: 1fr 1fr; margin-top: 2px; } #sx-pre-box[hidden], #mand[hidden] { display: none; } #sx-pre-box > .pnote { margin: 10px 0 8px; } #mand > .pnote { margin: 10px 0 0; } .sx-lab { margin-top: 10px; } .sx-lab + .mpills { margin-top: 4px; }
-.brk.pre.mand { border-left-color: var(--leave); }
-/* PTO-151: leave/shutdown days carry the pre-approved mark in a violet of their own; the card's edge matches */
+/* PTO-151: leave/shutdown days carry the pre-approved mark in a violet of their own */
 .lg.leave, .day.leave { background: color-mix(in srgb, var(--leave) 30%, var(--surface)); border: 2px solid var(--leave); } .day.leave .n { color: var(--ink); }
 /* PTO-151: search heads the Events tab; the page's notes are a panel there */
 .left > .search { flex: none; max-width: none; } .left > .search input { padding: 9px 10px; }   /* PTO-234: the height of the date and name entries */
@@ -680,12 +679,6 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .start-ask .btn { flex: none; background: var(--warn); border-color: var(--warn); color: var(--surface); }
 /* until v0.6.p pre-existing PTO had its own heading under the breaks */
 .preh { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; margin-top: 14px; } .preh i { font-style: normal; font-weight: 400; text-transform: none; letter-spacing: 0; }
-/* thin, greyed, two lines: title and count, then the dates (Lief, chat 30) */
-.brk.pre { border-style: dashed; border-left: 3px solid var(--pre); padding: 3px 8px 4px; background: transparent; color: var(--muted); }
-.brk.pre .bt { flex: 0 1 auto; font-size: 12px; font-weight: 600; color: var(--muted); } .brk.pre .bname { font-size: 12px; }
-.brk.pre .pc { flex: 1 1 auto; font-family: var(--f-data); font-size: 11px; white-space: nowrap; }
-.brk.pre .bgo { padding: 0; } .brk.pre .d { font-size: 11px; margin: 0; }
-.brk .pn { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); }
 .prelist li { flex-direction: row; align-items: center; justify-content: space-between; border-left-color: var(--pre); font-family: var(--f-data); font-size: 12px; }
 /* its own colour, a teal no other mark uses, bright enough to read at a glance in both themes (Lief, chat 30) */
 .lg.pre { background: color-mix(in srgb, var(--pre) 38%, var(--surface)); border: 2px solid var(--pre); }
@@ -726,7 +719,7 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .aurow .btn { flex: 1 1 0; }
 .auto .madd { display: block; } .auto .madd[hidden] { display: none; }
 .tag.auto { border-color: currentColor; font-size: 10px; padding: 0 6px; } .tag.auto:empty { display: none; }
-.sugc .tag.auto { margin-top: 2px; } .brk .tag.auto { flex: none; color: var(--streak); }
+.sugc .tag.auto { margin-top: 2px; }
 .sugc .pnote2 { font-size: 11px; color: var(--muted); } .sugc .pnote2:empty { display: none; } .sug.on .sugc .pnote2 { color: var(--pto-ink); }
 .pchip { display: none; position: absolute; left: 0; right: 0; top: 17px; font-family: var(--f-data); font-size: 8.5px; font-weight: 700; line-height: 1.25; text-align: center; white-space: nowrap; background: color-mix(in srgb, var(--pto) 14%, var(--surface)); color: var(--ink); }
 .day.pay .pchip { display: block; }
@@ -752,21 +745,6 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .sumline .sub.warn { color: var(--warn); font-weight: 600; }
 .sumline.over { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--warn) 45%, transparent); }
 /* ---- right rail ---- */
-.blocks { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
-/* a break card: title (derived, renameable) · days off + span · PTO cost · the PTO dates */
-.brk { border: 1px solid var(--line); background: var(--surface); border-radius: 4px; padding: 7px 10px; }
-.brk.cur, .brk.hl { border-color: var(--focus); box-shadow: inset 0 0 0 1px var(--focus); }   /* the break holding the day just selected, or the break just clicked */
-.brk:hover { border-color: var(--ink); }
-.brk .bh { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
-.brk .bx { flex: none; border: none; background: none; color: var(--muted); font-size: 15px; line-height: 1; padding: 1px 4px; border-radius: 4px; cursor: pointer; }
-.brk .bx:hover { background: var(--off); color: var(--warn); }
-.brk .bt { display: block; flex: 1 1 auto; text-align: left; border: none; background: none; padding: 0 3px; margin-left: -3px; font-family: var(--f-display); font-weight: 700; font-size: 13px; border-radius: 4px; cursor: text; overflow: hidden; overflow-wrap: anywhere; }   /* PTO-067: a title that lists several holidays wraps */
-.brk .bt:hover, .brk .bt:focus-visible { background: var(--bg); }
-.brk .bname { flex: 1 1 auto; min-width: 0; font-family: var(--f-display); font-weight: 700; font-size: 13px; padding: 0 3px; margin-left: -3px; border: 1px solid var(--focus); border-radius: 4px; background: var(--surface); }
-.brk .bgo .w { display: block; margin-top: 2px; font-size: 12px; font-weight: 600; color: var(--warn); }
-.brk .bgo { display: block; width: 100%; text-align: left; border: none; background: none; padding: 3px 0 0; cursor: pointer; }
-.brk .o { display: block; font-family: var(--f-data); font-size: 13px; font-weight: 600; }
-.brk .d { display: block; font-size: 12px; color: var(--muted); margin-top: 1px; }
 .actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; } #p-req > .actions > .btn { flex: 1 1 0; } #p-req > .pnote { margin: 0 0 10px; }
 .btn { border: 1.5px solid var(--ink); background: var(--surface); border-radius: 4px; padding: 6px 10px; font-weight: 700; font-size: 13px; cursor: pointer; }
 .btn.primary { background: var(--ink); color: var(--surface); }
@@ -788,15 +766,14 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .win-b pre { margin: 0; padding: 10px 12px; border-radius: 4px; background: var(--bg); font-family: Arial, Calibri, Helvetica, sans-serif; font-size: 13px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
 .win-f { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 10px 16px 12px; border-top: 1px solid var(--line); }
 .win-f .toast { margin: 0 0 0 6px; flex: 1 1 200px; }
-/* PTO-113 (Lief, chat 66): the Print window. Three sections; each heading at the size the window title had (18px), its Copy and
+/* PTO-113 (Lief, chats 66, 67): the Print window. Two sections (the PTO Requests cards went at v0.8.49); each heading at the size the window title had (18px), its Copy and
    Print right justified in the header's Compare look (pattern 43) */
-.win.rq { width: min(1240px, calc(100vw - 32px)); } .win.rq .win-b { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.win.rq { width: min(1000px, calc(100vw - 32px)); } .win.rq .win-b { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .rqh { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 38px; margin-bottom: 8px; }
 .win-b .rqh h3 { margin: 0; font-family: var(--f-display); font-size: 18px; font-weight: 700; text-transform: none; letter-spacing: 0; color: var(--ink); }
 .rqt { display: flex; gap: 6px; } .rqt .cmpb:disabled { opacity: .4; cursor: not-allowed; } .rqt .cmpb:disabled:hover { color: var(--muted); background: var(--surface); }
-.win.rq .sumline { margin: 0 0 8px; } .win.rq .blocks { margin-top: 0; }
+.win.rq .sumline { margin: 0 0 8px; }
 .win.rq .win-f { justify-content: space-between; } .win.rq .win-f .toast { margin: 0; }
-@media (max-width: 1000px) { .win.rq .win-b { grid-template-columns: 1fr 1fr; } .win.rq section[data-s="cards"] { grid-column: 1 / -1; } }
 @media (max-width: 700px) { .win.rq .win-b { grid-template-columns: 1fr; } }
 @media (max-width: 700px) { .win-b { grid-template-columns: 1fr; } }
 /* PTO-295: the menu's windows (row 39), one column at the left pane's measure; Event configuration keeps its height as its lists open */
@@ -911,7 +888,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
       <div class="menu" id="menu" role="menu" aria-label="Menu" hidden>
         <button type="button" role="menuitem" id="menu-save" aria-haspopup="dialog" title="Save your three plans and the theme to a file">Save as</button>
         <button type="button" role="menuitem" id="menu-open" aria-haspopup="dialog" title="Open plans saved to a file; they replace the three plans here">Open</button>
-        <button type="button" role="menuitem" id="menu-print" aria-haspopup="dialog" title="The HR request, your plan and your PTO requests, to copy or print">Print</button>
+        <button type="button" role="menuitem" id="menu-print" aria-haspopup="dialog" title="The HR request and your plan, to copy or print">Print</button>
         <button type="button" role="menuitem" id="menu-exp" aria-haspopup="dialog" title="Your breaks as a calendar file">Export</button>
         <button type="button" role="menuitem" id="menu-ev" aria-haspopup="dialog">Event configuration</button>
         <button type="button" role="menuitem" id="menu-notes" aria-haspopup="dialog">Sources and Notes</button>
@@ -1129,12 +1106,11 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
   </div>
 </dialog>
 <!-- PTO-113 (Lief, chat 66): the Print window. No title bar; each text has Copy and Print at the right of its heading, the header's
-     Compare look (pattern 43); the summary box heads My Plan; the PTO Requests cards are its third section -->
+     Compare look (pattern 43); the summary box heads My Plan; the PTO Requests cards, its third section, went at v0.8.49 (Lief, chat 67) -->
 <dialog class="win rq" id="reqwin" aria-label="Print">
   <div class="win-b" id="reqwin-b">
     <section data-s="hr"><div class="rqh"><h3>HR Request</h3><span class="rqt"><button class="cmpb" id="req-copy-hr" type="button">Copy</button><button class="cmpb" id="req-print-hr" type="button">Print</button></span></div><pre id="req-hr"></pre></section>
     <section data-s="me"><div class="rqh"><h3>My Plan</h3><span class="rqt"><button class="cmpb" id="req-copy-me" type="button">Copy</button><button class="cmpb" id="req-print-me" type="button">Print</button></span></div><div class="sumline" id="sumline"></div><pre id="req-me"></pre></section>
-    <section data-s="cards"><div class="rqh"><h3>PTO Requests</h3></div><div class="blocks" id="blocks"></div></section>
   </div>
   <div class="win-f">
     <div class="toast" id="req-msg" role="status"></div>

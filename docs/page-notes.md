@@ -611,3 +611,8 @@ or the `h3`. `.left > .search` holds `svg.sq`. Config on load: `#p-sched`, `#p-l
 
 **v0.8.47 (chat 66, PTO-307, PTO-308).** `#pc-on` is in the `#p-acc` summary (`.phr`); its click stops the summary toggle. `renderInputs` hides
 `.pin-cad` while not accrued (`#acc-off`, a line shown while Off, was removed at v0.8.48). Copy to and Reset no longer call `scnToast`; Open does.
+
+**v0.8.49 (chat 67, PTO-113).** `#reqwin` has two sections, `[data-s=hr|me]`, two columns, one under 700px. `#blocks`, `.brk*`,
+`specialCard(s)`, `startRename`, `hlBrk`/`HL` (PTO-208) and `curBreak` are gone; `renderBlocks` is `renderSum` (`#sumline`, the My Plan
+buttons). Break names a user typed (`BRKNAME` `user`) still load and show; nothing types a new one. Tests: `T.requests` and I5 read
+`shownBreaks()`; K8 and the T-01 x check retired.

@@ -100,7 +100,7 @@ function install() {
   // Reads used by the cases. Each case checks the page against docs/pto-rules.md, section 8, as written there.
   T.pto = () => [...PTO].sort((a, b) => a - b).map(i => T.md(i).slice(0, 5)).join(" ");
   T.selected = y => +$("used" + (y || YEAR)).textContent;
-  T.requests = () => [...document.querySelectorAll("#blocks .brk .o")].map(o => +/\d+/.exec(o.textContent)[0]);
+  T.requests = () => shownBreaks().map(x => x.p.length);   // the breaks the HR request and My Plan list (the PTO Requests cards until v0.8.49, PTO-113)
   // The word Day details shows for an event on day i (On Planner, On Calendar, Official, Off).
   T.word = (id, i) => { const was = selDay; selDay = i; renderDetail(); const li = document.querySelector(`#detail li.step[data-ev="${id}"] .stw`); const w = li ? li.textContent : null; selDay = was; renderDetail(); return w; };
   // is(F, tag, i, want): the card of day i reads what the case says. want: { off, when, pto, ratio, on, rest, L, R }, any subset; null: no card.
@@ -145,7 +145,7 @@ function install() {
       const rs = all.map(G => T.read(G.key)), r = T.band(G0.at);
       const off = rs.reduce((s, x) => s + x.off, 0), pto = rs.reduce((s, x) => s + x.pto, 0); if (off !== r.off || pto !== r.pto) bad.push(`I3: the cards of the band ${r.title} add up to ${off} days off and ${pto} PTO days; the band reads ${r.off} and ${r.pto}`); }
     for (const y of YEARS) { const n = [...PTO, ...PRE].filter(i => yearOf(i) === y).length; if (+$("used" + y).textContent !== n) bad.push(`I5: header Selected ${y} reads ${$("used" + y).textContent}; PTO plus pre-approved is ${n}`); }
-    { let n = 0; for (const o of document.querySelectorAll("#blocks .brk .o")) n += +/\d+/.exec(o.textContent)[0]; if (n !== PTO.size) bad.push(`I5: PTO Requests cards hold ${n} PTO days; the plan has ${PTO.size}`); }
+    { let n = 0; for (const x of shownBreaks()) n += x.p.length; if (n !== PTO.size) bad.push(`I5: the breaks hold ${n} PTO days; the plan has ${PTO.size}`); }
     for (const p of PERS) { const w = p.ev.map(e => e[0]).filter(i => isWork(i)), b = document.querySelector(`#pers-list .ptoadd[data-id="${p.id}"]`); if (!b || !w.length) continue;
       const box = b.getAttribute("aria-pressed") === "true", all = w.every(i => PTO.has(i)); if (box !== all) bad.push(`I6: the PTO box of ${p.name} is ${box ? "on" : "off"} and its workdays are ${all ? "" : "not "}PTO`); }
     return bad; };
