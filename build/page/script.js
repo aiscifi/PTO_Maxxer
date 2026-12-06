@@ -3,7 +3,7 @@
 // PTO-009: three scenarios and the theme are kept in this browser's localStorage. Nothing leaves the browser.
 // Several years in a row (META.years); day numbers count from Jan 1 of the first. Lead-in day before, lead-out days after: view only.
 // PTO-205: the publish label, written in by build/scripts/assemble.py from PTO_LABEL (tools/publish-prep). A build without one, the page test included, reads "dev".
-const BUILD_RAW = "/*LABEL*/", BUILD = BUILD_RAW[0] === "/" ? "dev" : BUILD_RAW;
+const BUILD_RAW = "/*LABEL*/", BUILD = BUILD_RAW[0] === "/" ? "dev" : BUILD_RAW;   // PTO-346: not shown on the page; publish-prep and tools/deploy check the label here
 const YEARS = META.years, YEAR = YEARS[0], YLAST = YEARS[YEARS.length - 1];
 const D0 = new Date(YEAR, 0, 1);
 const NDAYS = Math.round((new Date(YLAST + 1, 0, 1) - D0) / 864e5), LEADOUT = META.leadOut;
@@ -2044,8 +2044,8 @@ async function printPdf(k) {
   } catch (e) { reqMsg("Couldn't print here. Use Copy."); }
 }
 // PTO-113 (Lief, chat 66): Export writes the breaks shown as all-day events, in the three formats calendars import most:
-// iCalendar (.ics: Apple, Outlook, Google and most others) and the CSV columns Google Calendar and Outlook each read.
-// The CSVs are plain ASCII, as the request texts are, so a curly quote or a dash survives Outlook's import.
+// iCalendar (.ics: Apple, Outlook, Google and most others) and the CSV columns Google Calendar reads (PTO-345, chat 73: the Outlook
+// CSV dropped; only classic Outlook imported it, and every Outlook takes the .ics). The CSV is plain ASCII, as the request texts are.
 const ymd = i => { const d = dateOf(i); return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`; };
 const mdy = i => { const d = dateOf(i); return `${String(d.getMonth() + 1).padStart(2, "0")}/${String(d.getDate()).padStart(2, "0")}/${d.getFullYear()}`; };
 const ascii = t => t.replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[\u2013\u2014]/g, "-").replace(/\u00b7/g, "-").replace(/\u2026/g, "...").normalize("NFKD").replace(/[^\x20-\x7e\n]/g, "");
@@ -2065,18 +2065,14 @@ function calFile(kind) {
     for (const e of ev) L.push("BEGIN:VEVENT", `UID:${ymd(e.a)}-${ymd(e.b)}@pto-maxxer`, `DTSTAMP:${now}`, `DTSTART;VALUE=DATE:${ymd(e.a)}`, `DTEND;VALUE=DATE:${ymd(e.b + 1)}`,
       `SUMMARY:${esc(e.t)}`, `DESCRIPTION:${esc(e.d)}`, "TRANSP:OPAQUE", "X-MICROSOFT-CDO-BUSYSTATUS:OOF", "END:VEVENT");
     L.push("END:VCALENDAR"); name = `PTO Maxxer breaks ${yrs}.ics`; data = L.map(fold).join("\r\n") + "\r\n"; type = "text/calendar";
-  } else if (kind === "gcsv") {   // Google: an all-day event's End Date is its last day
+  } else {   // Google: an all-day event's End Date is its last day
     name = `PTO Maxxer breaks ${yrs} Google.csv`;
     data = csv([["Subject", "Start Date", "Start Time", "End Date", "End Time", "All Day Event", "Description", "Private"],
       ...ev.map(e => [ascii(e.t), mdy(e.a), "", mdy(e.b), "", "True", e.c, "True"])]);
-  } else {   // Outlook writes an all-day event as midnight to midnight, the End Date the day after; Show time as 3 is Out of Office
-    name = `PTO Maxxer breaks ${yrs} Outlook.csv`;
-    data = csv([["Subject", "Start Date", "Start Time", "End Date", "End Time", "All day event", "Reminder on/off", "Description", "Show time as"],
-      ...ev.map(e => [ascii(e.t), mdy(e.a), "12:00:00 AM", mdy(e.b + 1), "12:00:00 AM", "True", "False", e.c, "3"])]);
   }
   offer(name, new TextEncoder().encode(data).buffer, `Saved ${name}: ${plural(ev.length, "break")}.`, type);
 }
-for (const [id, k] of [["cal-ics", "ics"], ["cal-gcsv", "gcsv"], ["cal-ocsv", "ocsv"]]) $(id).addEventListener("click", () => calFile(k));
+for (const [id, k] of [["cal-ics", "ics"], ["cal-gcsv", "gcsv"]]) $(id).addEventListener("click", () => calFile(k));
 // ---------- search ----------
 const ALL = []; BYDAY.forEach((day, k) => day.forEach(e => ALL.push({ i: k - OFF, e, k: (e.n + " " + (e.al || []).join(" ") + " " + (e.plF || e.plS || placeOf(e))).toLowerCase() })));
 $("q").addEventListener("input", () => {
@@ -2300,7 +2296,6 @@ $("pre-form").addEventListener("submit", ev => {
 for (const k of ["pre-a", "pre-b"]) { maskOn($(k)); $(k).addEventListener("input", () => { if ($("pre-err").textContent) preErr(""); }); }
 
 // ---------- wiring ----------
-$("ver").textContent = BUILD;   // PTO-205
 function ptoChanged() { preBuild(); holdSync(); if (TREE_DIRTY) { TREE_DIRTY = false; renderTree(); } renderAuto(); refreshYear(); renderDetail(); renderSugs(); renderPre(); renderSum(); renderMeter(); renderPersonal(); renderInputs(); }
 function baseChanged() { ptoChanged(); }   // the cards are built inside ptoChanged (holdSync): personal anchors depend on the PTO set
 function filtersChanged() { ptoChanged(); renderTree(); }   // what is shown decides the anchors, so the holders are settled again; renderSum: a break is named from what is shown (PTO-139)

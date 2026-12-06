@@ -672,3 +672,6 @@ left; system fonts, no PDF). Contact & Privacy names only the host. Head: descri
 (no `og:image` until the share image), `twitter:card` summary. Page 1.56 MB (was 0.88 MB): fonts ~0.31 MB, jsPDF 0.36 MB.
 
 **v0.8.71 (chat 73, PTO-045).** The greyed Tip Jar menu entry reads v1.1 (its title "Coming in v1.1").
+
+**v0.8.72 (chat 73, PTO-345, PTO-346).** Export offers iCalendar (.ics) and Google (.csv); `#cal-ocsv` and the Outlook CSV branch of `calFile` are gone.
+The build label under the title (`#ver`, `.ver`, PTO-205) is gone from the page; `BUILD_RAW` stays in the script for publish-prep and tools/deploy.

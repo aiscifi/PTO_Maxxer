@@ -93,8 +93,6 @@ button, input, select { font: inherit; color: inherit; }
 #scn-reset[data-arm] { background: var(--warn); border-color: var(--warn); }
 .mast h1 { font-size: clamp(22px, 2.55vw, 30px); font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
 .mast p { margin: 6px 0 0; color: var(--muted); max-width: 56ch; font-size: 13px; }
-.ver { display: block; margin-top: 4px; font: 500 10px/1 var(--f-data); letter-spacing: .04em; color: var(--muted); }   /* PTO-205: the build label under the title */
-@media print { .ver { display: none; } }
 .cell { display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 8px 14px; border-radius: var(--r); background: var(--surface); border: 1px solid var(--line); min-width: 0; }
 .cell .k, .cell label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
 .cell.entry { background: var(--entry); border: 2px solid var(--entry-line); }
@@ -892,7 +890,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 </defs></svg>
 <div class="wrap">
   <header class="mast">
-    <div class="brand"><h1 id="title">PTO Maxxer</h1><span class="ver" id="ver"></span></div>
+    <div class="brand"><h1 id="title">PTO Maxxer</h1></div>   <!-- PTO-346 (chat 73): no version label on the page -->
     <div class="mright"><button class="cmpb" id="cmp-b" type="button" aria-haspopup="dialog" title="Your three plans: show one, copy one to another, reset">Compare</button>
     <div class="mnav" id="mnav"><button class="nbtn" id="menu-b" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="menu" title="Menu" aria-label="Menu"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button><button class="nbtn" id="theme" type="button"><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg></button>
       <div class="menu" id="menu" role="menu" aria-label="Menu" hidden>
@@ -1107,7 +1105,6 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <div class="actions" id="cal-exp">
           <button class="btn" id="cal-ics" type="button" title="iCalendar file: Apple Calendar, Outlook, Google Calendar and most others">iCalendar (.ics)</button>
           <button class="btn" id="cal-gcsv" type="button" title="CSV in Google Calendar's import columns">Google (.csv)</button>
-          <button class="btn" id="cal-ocsv" type="button" title="CSV in Outlook's import columns">Outlook (.csv)</button>
         </div>
         <div class="toast" id="toast" role="status"></div>
   </div>

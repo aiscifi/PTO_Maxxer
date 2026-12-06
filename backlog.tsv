@@ -16,6 +16,8 @@ PTO-332	UX	1.0		Open	backlog	Today on the calendar: a mark, and the page opens o
 PTO-333	UX	1.0		Open	backlog	Paydays drawn on the calendar only while a pay cycle is picked				Chat 75 project review (docs/reviews/project-review-1.0.md), U3. Lief, chat 75: added
 PTO-334	UX	1.0		Open	backlog	The plan tab's days off match the summary's; text on a break's band to 4.5:1; payday cells named as they read				Chat 75 project review (docs/reviews/project-review-1.0.md), U1, U4, U7. Lief, chat 75: added
 PTO-335	UX	1.0		Open	backlog	The PTO Days empty box names Auto Maxxer as the first step				Chat 75 project review (docs/reviews/project-review-1.0.md), U5. Lief, chat 75: added
+PTO-345	Export	1.0		Done	backlog	Export: drop the Outlook (.csv) file; .ics and Google (.csv) stay				Lief, chat 73
+PTO-346	UX	1.0		Done	backlog	Remove the version label under the title on the live page				Lief, chat 73
 PTO-045	Release	1.1		Open	backlog	Donations link (Ko-fi / GitHub Sponsors)	Low	Low	R10	Plain footer link, not the embed widget
 PTO-336	UX	1.1		Open	backlog	One name per thing: the event states (On Planner, Maxxer, Cal), the PTO-day figures (Selected, used), Remaining and left				Chat 75 project review (docs/reviews/project-review-1.0.md), U9. Lief, chat 75: added
 PTO-337	Maintenance	1.1		Open	backlog	Hygiene: Auto-plan's unread result sentence, autoBreak, holKind, the hidden st-note text, #au-msg, the .ics line fold by octets; PTO-041 closed as built				Chat 75 project review (docs/reviews/project-review-1.0.md), C7, C10, C11. Lief, chat 75: added
