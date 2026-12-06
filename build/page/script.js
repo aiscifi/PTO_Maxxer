@@ -736,11 +736,28 @@ function viewChanged() {
   selDay = homeDay();
   PGL.clear(); KEEP.clear(); renderStart(); renderSchedule(); renderTree(); ptoChanged(); paintTabs(); calTop();
 }
-const calTop = () => $("year").querySelector(".month:not([hidden])")?.scrollIntoView({ block: "start" });   // PTO-273: no year heading since v0.8.j
+// PTO-114: below 901px each tab is a pane of the sideways row .desk, and the calendar is the pane .main. A day or a month is brought into
+// view by scrolling its own pane up or down; the native scrollIntoView would also slide the row to that pane. From 901px it is the native call.
+const NARROW = matchMedia("(max-width: 900px)");
+function see(el, o = {}) {
+  if (!el) return; const sc = NARROW.matches && el.closest(".main, .pane"); if (!sc) return el.scrollIntoView(o);
+  const r = el.getBoundingClientRect(), b = sc.getBoundingClientRect(), pad = parseFloat(getComputedStyle(sc).paddingTop) || 0;
+  let dy;
+  if (o.block === "center") dy = r.top - b.top - (sc.clientHeight - r.height) / 2;
+  else if (o.block === "nearest") { if (r.top >= b.top && r.bottom <= b.bottom) return; dy = r.top < b.top ? r.top - b.top : r.bottom - b.bottom; }
+  else dy = r.top - b.top - pad;
+  sc.scrollTo({ top: sc.scrollTop + dy, behavior: o.behavior || "auto" });
+}
+const calTop = () => see($("year").querySelector(".month:not([hidden])"), { block: "start" });   // PTO-273: no year heading since v0.8.j
 // One group of panels at a time on wide screens (the CSS reads data-tab; below 901px it ignores it).
 // A group's main panel opens the first time its tab is shown, so a tab never opens on a closed title.
 // Each tab keeps its own place in the pane.
-{ const LEFT = $("lpane"), TABS = [...$("ltabs").children], FIRST = {}, top = {};
+// PTO-114: below 901px the tabs are panes of the sideways row .desk, in the order PANES (Calendar is a tab there alone). A tap on a
+// tab slides the row to its pane; a swipe that settles on a pane selects its tab. From 901px Calendar is hidden and the pane shows one group.
+const PANES = ["max", "cal", "maxxer", "events"];
+let goPane = () => {};
+{ const LEFT = $("lpane"), TABS = [...$("ltabs").children], FIRST = {}, top = {}, DESK = document.querySelector(".desk");
+  let aim = null, aimT = 0, raf = 0;
   const setTab = (t, focus) => {
     const from = LEFT.dataset.tab; if (from === t) return;
     top[from] = LEFT.scrollTop; LEFT.dataset.tab = t;
@@ -748,10 +765,22 @@ const calTop = () => $("year").querySelector(".month:not([hidden])")?.scrollInto
     if (FIRST[t]) { $(FIRST[t]).open = true; delete FIRST[t]; }
     fixTops(); LEFT.scrollTop = top[t] || 0;
   };
-  TABS.forEach((b, x) => {
-    b.addEventListener("click", () => setTab(b.dataset.t));
+  const slide = (t, smooth) => { const x = PANES.indexOf(t); if (x < 0 || Math.abs(DESK.scrollLeft - x * DESK.clientWidth) < 2) return;
+    aim = t; clearTimeout(aimT); aimT = setTimeout(() => { aim = null; }, 900);
+    DESK.scrollTo({ left: x * DESK.clientWidth, behavior: smooth ? "smooth" : "auto" }); };
+  const pick = (t, focus) => { setTab(t, focus); if (NARROW.matches) slide(t, true); };
+  goPane = t => pick(t);
+  DESK.addEventListener("scroll", () => { if (!NARROW.matches) return; cancelAnimationFrame(raf); raf = requestAnimationFrame(() => {
+    const t = PANES[Math.round(DESK.scrollLeft / DESK.clientWidth)];
+    if (aim) { if (t === aim) aim = null; return; }
+    if (t) setTab(t); }); }, { passive: true });
+  addEventListener("resize", () => { if (NARROW.matches) slide(LEFT.dataset.tab, false); });
+  NARROW.addEventListener("change", () => { if (NARROW.matches) slide(LEFT.dataset.tab, false); else if (LEFT.dataset.tab === "cal") setTab("max"); });
+  const shown = () => TABS.filter(b => getComputedStyle(b).display !== "none");
+  TABS.forEach(b => {
+    b.addEventListener("click", () => pick(b.dataset.t));
     b.addEventListener("keydown", ev => { const d = { ArrowLeft: -1, ArrowRight: 1 }[ev.key]; if (!d) return;
-      ev.preventDefault(); setTab(TABS[(x + d + TABS.length) % TABS.length].dataset.t, true); });
+      ev.preventDefault(); const v = shown(), x = v.indexOf(b); pick(v[(x + d + v.length) % v.length].dataset.t, true); });
   });
 }
 
@@ -808,7 +837,7 @@ function catRow(level, key, label, color, lit, onReset, all, sc) {
   r.querySelector(".st").addEventListener("click", () => { LASTROW = key; const par = k => k.includes("/") ? k.slice(0, k.lastIndexOf("/")) : "";
     const shut = k => { for (const o of [...OPEN]) if (o === k || o.startsWith(k + "/")) { OPEN.delete(o); PGL.delete(o); if (o === "sel") KEEP.clear(); } };
     if (open) shut(key); else { for (const o of [...OPEN]) if (par(o) === par(key)) shut(o); OPEN.add(key); }
-    renderTree(); document.getElementById(r.querySelector(".st").id)?.scrollIntoView({ block: "nearest" }); });
+    renderTree(); see(document.getElementById(r.querySelector(".st").id), { block: "nearest" }); });
   if (open || sc.always) r.querySelector(".clr").addEventListener("click", () => { LASTROW = key; CUR = null;   // a pill step also clears the marked row's chip
     const ids = new Set(sc.evs.map(e => e.id)), snap = mode === "Custom" ? takeSnap() : c && c.snap;
     // Rows that share an event with this one (a parent, a subcategory, Popular Calendar Days, Current List) lose what their pill set.
@@ -924,7 +953,7 @@ const usReset = () => { US_HID.clear(); US_CAL.clear(); for (const h of BANK) S.
 const usNone = () => { US_CAL.clear(); for (const h of BANK) { S.bank[h.id] = false; US_HID.add(h.id); } US_HID.add("in"); bankSync(); };
 // The fixed header of the Events tab: each piece sticks just under the one above it.
 // PTO-295: the search bar sits under the tabs; the lists' head (tree-fix) sits at the top of the Event configuration window.
-function fixTops() { const sb = document.querySelector('.left > .search[data-g="events"]'); if (sb) sb.style.top = (getComputedStyle($("ltabs")).position === "sticky" ? $("ltabs").offsetHeight : 0) + "px";
+function fixTops() { const sb = document.querySelector('.pane > .search[data-g="events"]'); if (sb) sb.style.top = (NARROW.matches ? 0 : $("ltabs").offsetHeight) + "px";   // PTO-114: on a phone the tabs sit above the pane
   let top = $("tree-fix").offsetHeight;
   // An open category row, and the open subcategory under it, hold their place below the divider while their list scrolls, so
   // they cannot read as members of Current List (Lief, chat 38). One row per level is open, so at most three stack.
@@ -992,8 +1021,8 @@ $("tree").addEventListener("click", ev => {
   const b = ev.target.closest("button[data-i]"); if (!b) return;
   const i = +b.dataset.i, k = b.dataset.k;
   if (selDay === i && CUR === k) { const off = stepKey(k); if (box.dataset.key === "sel") off ? KEEP.add(k) : KEEP.delete(k); treeDone(); return; }
-  selDay = i; CUR = k; CURD = i; refreshYear(); renderDetail(); renderTree(); showDetail(); CELLS.get(i)?.scrollIntoView({ block: "center", behavior: "smooth" });
-  $("detail").querySelector("li.cur")?.scrollIntoView({ block: "nearest" });   // PTO-181: the marked event shows in Day details
+  selDay = i; CUR = k; CURD = i; refreshYear(); renderDetail(); renderTree(); showDetail(); see(CELLS.get(i), { block: "center", behavior: "smooth" });
+  see($("detail").querySelector("li.cur"), { block: "nearest" });   // PTO-181: the marked event shows in Day details
 });
 
 // PTO-185: the filter field. The list is redrawn when a state is taken, so the field is found again and keeps the focus.
@@ -1091,7 +1120,7 @@ $("pers-form").addEventListener("submit", ev => {
   place(p); PERS.push(p); for (const [i] of p.ev) if (PTO.has(i)) anchorTake(i, "r", p.id);   /* D2: a day already PTO is the reminder's now */ PERS.sort((a, b) => a.m - b.m || a.d - b.d);
   d.removeAttribute("aria-invalid"); $("pers-err").textContent = ""; d.value = ""; nm.value = "";
   renderPersonal(); filtersChanged(); d.focus();          // not selDay: the day keeps its pink ring and gains no blue outline
-  CELLS.get(p.ev[0][0])?.scrollIntoView({ block: "center", behavior: "smooth" });   // centre it, as clicking a break does
+  see(CELLS.get(p.ev[0][0]), { block: "center", behavior: "smooth" });   // centre it, as clicking a break does
 });
 $("pers-list").addEventListener("click", ev => {
   const b = ev.target.closest("button[data-id]"); if (!b) return; const p = PERS.find(x => x.id === +b.dataset.id); if (!p) return;
@@ -1105,7 +1134,7 @@ $("pers-list").addEventListener("click", ev => {
     w.forEach(i => on ? persLet(p, i) : anchorTake(i, "r", p.id));
     selDay = w[0];                                          // the highlighted day moves to the reminder
     ptoChanged(); $("pers-list").querySelector(`.ptoadd[data-id="${p.id}"]`)?.focus();
-    CELLS.get(w[0])?.scrollIntoView({ block: "center", behavior: "smooth" }); return; }
+    see(CELLS.get(w[0]), { block: "center", behavior: "smooth" }); return; }
   // PTO-097 (Lief, chat 19): Clear resets both pills -- PTO off, Recurring back to its resting state.
   // It gives back what switching PTO off gives back (the days and any bridge from its own group); the
   // reminder itself stays.
@@ -1121,7 +1150,7 @@ $("pers-list").addEventListener("click", ev => {
     if (wasOn) persWork(p).forEach(i => anchorTake(i, "r", p.id));         // and a gained one arrives already requested
     ptoChanged(); filtersChanged();
     $("pers-list").querySelector(`.rep[data-id="${p.id}"]`)?.focus(); return; }
-  selDay = p.ev[0][0]; refreshYear(); renderDetail(); showDetail(); CELLS.get(selDay)?.scrollIntoView({ block: "center", behavior: "smooth" });
+  selDay = p.ev[0][0]; refreshYear(); renderDetail(); showDetail(); see(CELLS.get(selDay), { block: "center", behavior: "smooth" });
 });
 
 // ---------- calendar (built once, refreshed in place) ----------
@@ -1561,7 +1590,7 @@ function sugCard(G, B) {
       // The card is about to be redrawn. sugQuiet keeps the chevron just tapped showing the result, not a preview, until
       // the pointer leaves it; [3] is the live element, handed on by the redraw.
       candDays = new Set(); sugFocus = [of, side, String(n)]; sugQuiet = [of, side, n, null]; ptoChanged();
-      if (!has && w.add.length) CELLS.get(w.add[0])?.scrollIntoView({ block: "center", behavior: "smooth" });   // a fresh take centres the week it starts in
+      if (!has && w.add.length) see(CELLS.get(w.add[0]), { block: "center", behavior: "smooth" });   // a fresh take centres the week it starts in
     }); }
   mid.addEventListener("mouseenter", () => cand(G.rest ? G.own : G.rel));
   mid.addEventListener("mouseleave", () => cand(null));
@@ -1577,7 +1606,8 @@ function sugCard(G, B) {
 
 // PTO-323 (Lief, chat 68): every click on a card's centre brings the card's day to the middle of the calendar, A5 included (it changes
 // nothing else); a day just past the year shown is its greyed cell.
-const calTo = i => (CELLS.get(i) || GHOST.get(i))?.scrollIntoView({ block: "center", behavior: "smooth" });
+// PTO-114: on a phone the Calendar pane comes into view too.
+const calTo = i => { if (NARROW.matches) goPane("cal"); see(CELLS.get(i) || GHOST.get(i), { block: "center", behavior: "smooth" }); };
 // ---------- Auto-plan (PTO-022) and its strategies (PTO-021) ----------
 // Auto-plan fills the plan the way a person would: it takes card positions, and where the cards run out, long weekends
 // beside a block of days off. The ENGINE block is unchanged. Rules U1 to U7 in docs/pto-rules.md (PTO-195):
@@ -1752,7 +1782,7 @@ function autoPlan() {
     : YEARS.some(y => budget[y] > 0) ? `${name}: nothing could be placed (${why}).` : "No PTO days are left to use in the years shown.";
   selDay = null; candDays = new Set(); ptoChanged();
   AUTOUNDO = { rows: was.rows, sig: holdSig() };
-  if (picks.length) CELLS.get(picks[0].days[0])?.scrollIntoView({ block: "center", behavior: "smooth" });
+  if (picks.length) see(CELLS.get(picks[0].days[0]), { block: "center", behavior: "smooth" });
 }
 function buildAuto() {
   const st = $("au-strat"), n = $("au-ns");
@@ -2071,8 +2101,8 @@ function openTo(i, e) {
 }
 $("results").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; selDay = +b.dataset.i; $("results").hidden = true;
   const h = HITS[+b.dataset.x]; if (h) openTo(h.i, h.e);
-  refreshYear(); renderDetail(); renderTree(); showDetail(); CELLS.get(selDay)?.scrollIntoView({ block: "center", behavior: "smooth" });
-  $("tree").querySelector("button.cur")?.scrollIntoView({ block: "center" }); $("detail").querySelector("li.cur")?.scrollIntoView({ block: "nearest" }); });
+  refreshYear(); renderDetail(); renderTree(); showDetail(); see(CELLS.get(selDay), { block: "center", behavior: "smooth" });
+  see($("tree").querySelector("button.cur"), { block: "center" }); see($("detail").querySelector("li.cur"), { block: "nearest" }); });
 document.addEventListener("click", ev => { if (!ev.target.closest(".search")) $("results").hidden = true; });
 $("q").addEventListener("keydown", ev => { if (ev.key === "Escape") $("results").hidden = true; });
 
@@ -2092,7 +2122,7 @@ function paintPanes() {
   const b = $("ph-left");
   b.setAttribute("aria-expanded", !lc); b.setAttribute("aria-label", (lc ? "Expand" : "Collapse") + " the left pane");
   b.title = (lc ? "Show" : "Hide") + " the left pane"; b.classList.toggle("flip", !lc);
-  if (keep) keep.scrollIntoView({ block: "start" });
+  if (keep) see(keep, { block: "start" });
 }
 { const b = $("ph-left");
   b.addEventListener("click", () => { document.body.classList.toggle("lc"); paintPanes(); });
@@ -2199,7 +2229,7 @@ function renderStart() {
   MONTHS.forEach((M, x) => $("m" + x)?.classList.toggle("before", on && M.start + M.len - 1 < ST));   // shown, greyed (Lief, chat 30)
 }
 // The calendar opens on the starting date: its month is brought to the top of the view.
-function startShow() { if (ST === null) return; const x = MONTHS.findIndex(M => ST >= M.start && ST < M.start + M.len); $("m" + x)?.scrollIntoView({ block: "start" }); }
+function startShow() { if (ST === null) return; const x = MONTHS.findIndex(M => ST >= M.start && ST < M.start + M.len); see($("m" + x), { block: "start" }); }
 $("st-date").addEventListener("click", ev => { ev.stopPropagation(); if (ST === null) startToday(); });
 $("st-today").addEventListener("click", ev => { ev.stopPropagation(); startToday(); });
 { const inp = $("st-in");
@@ -2249,7 +2279,7 @@ $("pre-form").addEventListener("submit", ev => {
   const days = []; for (let k = ia; k <= ib; k++) if (!dayOff(k) && !PRE.has(k)) days.push(k);
   if (!days.length) return preErr(ia === ib && PRE.has(ia) ? "That day is already entered." : "No workdays there: non-workdays, holidays, or days already entered.", A);
   days.forEach(k => { PRE.add(k); unput(k); }); A.value = ""; Bx.value = ""; preErr(""); ptoChanged();
-  CELLS.get(days[0])?.scrollIntoView({ block: "center", behavior: "smooth" });
+  see(CELLS.get(days[0]), { block: "center", behavior: "smooth" });
 });
 for (const k of ["pre-a", "pre-b"]) { maskOn($(k)); $(k).addEventListener("input", () => { if ($("pre-err").textContent) preErr(""); }); }
 

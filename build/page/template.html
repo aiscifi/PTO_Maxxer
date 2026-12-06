@@ -154,6 +154,26 @@ button, input, select { font: inherit; color: inherit; }
 .phandle svg { width: 8px; height: 12px; display: block; }
 .phandle.flip svg { transform: scaleX(-1); }
 @media (max-width: 900px) { .desk { grid-template-columns: minmax(0, 1fr); grid-template-areas: "main" "left"; } .gutter { display: none; } }
+/* PTO-114 (Lief, chats 68 and 69): a phone swipes between four panes one screen wide, PTO Maxxer, Calendar, Config and Events, and opens
+   on PTO Maxxer. .desk is the row of panes, a sideways scroller with CSS scroll snap; the tab row sticks at its left edge and follows the
+   pane in view, and a tap on a tab goes there. Each pane scrolls up and down on its own; the page itself does not scroll. Screen only: a
+   printed page keeps the stacked layout. */
+@media screen and (max-width: 900px) {
+  html, body { height: 100%; overflow: hidden; }
+  .wrap { height: 100%; height: 100dvh; display: flex; flex-direction: column; padding-block: 14px 0; padding-inline: 0; }
+  .mast { flex: none; margin-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); }
+  .desk { flex: 1 1 auto; min-height: 0; margin-top: 4px; gap: 0; align-items: stretch; grid-template-columns: repeat(4, 100%);
+    grid-template-rows: auto minmax(0, 1fr); grid-template-areas: none; overflow-x: auto; overflow-y: hidden;
+    scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .desk::-webkit-scrollbar { display: none; }
+  .left { display: contents; }
+  .ltabs { grid-row: 1; grid-column: 1; left: 16px; margin-inline: 16px; }
+  .pane, .main { grid-row: 2; min-width: 0; overflow-y: auto; overscroll-behavior-y: contain; scroll-snap-align: start; scroll-snap-stop: always;
+    padding: 14px 16px 40px; }
+  .pane { display: flex; flex-direction: column; gap: 14px; }
+  .pane[data-p="max"] { grid-column: 1; } .main { grid-column: 2; } .pane[data-p="maxxer"] { grid-column: 3; } .pane[data-p="events"] { grid-column: 4; }
+  #legal, .sugs, .sel-list { max-height: none; overflow: visible; padding-right: 0; }   /* the pane scrolls: no inner caps, as from 901px */
+}
 /* Wide screens: header stays put and each column scrolls independently */
 @media (min-width: 901px) {
   html, body { height: 100%; overflow: hidden; }
@@ -407,8 +427,8 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .tree-rule { border-top: 1px solid var(--line); margin: 5px 0 0; }
 /* Fixed header of the Events lists (Lief, chat 38; in the Event configuration window since PTO-295): the year pills, Current List and its
    divider stay in view; every list scrolls beneath. script.js (fixTops) sets each `top` from the heights above it. */
-.left > .search[data-g="events"], .tree-fix { position: sticky; z-index: 4; }
-.left > .search[data-g="events"] { z-index: 6; background: var(--bg); padding-bottom: 14px; margin-bottom: -14px; }
+.pane > .search[data-g="events"], .tree-fix { position: sticky; z-index: 4; }
+.pane > .search[data-g="events"] { z-index: 6; background: var(--bg); padding-bottom: 14px; margin-bottom: -14px; }
 .tree-fix { background: var(--surface); }
 .tree-fix #tree-top { margin-top: 8px; } #tree { margin-top: 4px; }
 .tree-hint { padding-left: 24px; margin: 0 0 4px; }
@@ -448,24 +468,25 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
    The pane shows one of three groups at a time (tabs: Inputs / PTO Maxxer / Events), and Employer
    Holidays and PTO Maxxer each list the years picked on their year pills (pattern 12, the choice
    pill; here more than one may be on). With that the three inner caps go on wide screens, and a
-   list that is still longer than the pane scrolls with the pane: one scroller. Below 901px nothing
-   changes: no tabs, every panel stacked, the caps stay (mobile is PTO-114).
+   list that is still longer than the pane scrolls with the pane: one scroller. Below 901px each tab is
+   a pane of its own, swiped (PTO-114).
    The year pills are one row of equal columns, one per year of the window, set from YEARS. */
-.ltabs { display: none; }
+/* PTO-114 (Lief, chat 69): the tabs show at every width; Calendar is a tab on phones alone */
+.ltabs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; flex: none; position: sticky; top: 0; z-index: 3; background: var(--bg); border-bottom: 2px solid var(--line); box-sizing: border-box; min-height: var(--bar); }
+.ltabs button { border: none; border-bottom: 2px solid transparent; margin-bottom: -2px; background: none; padding: 6px 4px 8px; font-family: var(--f-display); font-size: 15px; font-weight: 700; color: var(--muted); cursor: pointer; white-space: nowrap; }   /* the buttons fill the bar, so the selected tab's underline sits on the line */
+.ltabs button:hover { color: var(--ink); }
+.ltabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+.ltabs button:focus-visible { outline-offset: -2px; }
 .ypills { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 5px; margin-top: 8px; }
 @media (min-width: 901px) {
   /* PTO-142: the tabs of both side panes and the calendar's toolbar are one bar: the same height (--bar) and the same 2px line under it, so the line runs level across the three panes. */
-  .ltabs { display: grid; grid-template-columns: repeat(3, 1fr); flex: none; position: sticky; top: 0; z-index: 3; background: var(--bg); border-bottom: 2px solid var(--line); box-sizing: border-box; min-height: var(--bar); }
   .detail:empty::before { content: "Select a day on the calendar to see its details."; font-size: 13px; color: var(--muted); }
-  .ltabs button { border: none; border-bottom: 2px solid transparent; margin-bottom: -2px; background: none; padding: 6px 4px 8px; font-family: var(--f-display); font-size: 15px; font-weight: 700; color: var(--muted); cursor: pointer; white-space: nowrap; }   /* the buttons fill the bar, so the selected tab's underline sits on the line */
-  .ltabs button:hover { color: var(--ink); }
-  .ltabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
-  .ltabs button:focus-visible { outline-offset: -2px; }
-  .left:not([data-tab="maxxer"]) > .advf, .left[data-tab="max"] > .panel:not([data-g="max"]), .left[data-tab="maxxer"] > .panel:not([data-g="maxxer"]), .left[data-tab="events"] > .panel:not([data-g="events"]) { display: none; }
+  .pane { display: contents; }
+  .ltabs [data-t="cal"], .left[data-tab="max"] > .pane:not([data-p="max"]), .left[data-tab="maxxer"] > .pane:not([data-p="maxxer"]), .left[data-tab="events"] > .pane:not([data-p="events"]) { display: none; }
   #legal, .sugs, .sel-list { max-height: none; overflow: visible; padding-right: 0; }
   .sel-list h4 { top: 37px; }   /* under the tabs, which are the pane's sticky head now */
   /* PTO-321 (Lief, chat 68): PTO Days stays at the top of the PTO Maxxer tab; Auto Maxxer and PTO Maxxer scroll under it */
-  .left > #p-days { position: sticky; top: var(--bar); z-index: 2; box-shadow: 0 6px 8px -6px color-mix(in srgb, var(--ink) 35%, transparent); }
+  .pane > #p-days { position: sticky; top: var(--bar); z-index: 2; box-shadow: 0 6px 8px -6px color-mix(in srgb, var(--ink) 35%, transparent); }
   /* The scroll bars are 6px, and the side panes show theirs only while the pointer is in the pane
      (Lief, chat 28: the bar need not show, and the browser's own is too wide; a cut-off list says
      there is more). Chrome, Edge and Safari take the ::-webkit rules; a browser without them
@@ -664,13 +685,12 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 /* PTO-151: leave/shutdown days carry the pre-approved mark in a violet of their own */
 .lg.leave, .day.leave { background: color-mix(in srgb, var(--leave) 30%, var(--surface)); border: 2px solid var(--leave); } .day.leave .n { color: var(--ink); }
 /* PTO-151: search heads the Events tab; the page's notes are a panel there */
-.left > .search { flex: none; max-width: none; } .left > .search input { padding: 9px 10px; }   /* PTO-234: the height of the date and name entries */
-.left > .search input:focus-visible { outline-offset: -2px; }
+.pane > .search { flex: none; max-width: none; } .pane > .search input { padding: 9px 10px; }   /* PTO-234: the height of the date and name entries */
+.pane > .search input:focus-visible { outline-offset: -2px; }
 /* PTO-305 (Lief, chat 66): the search bar stands out the usual way: a magnifier at the left and the Button's 1.5px ink outline (row 18),
    not the yellow, which is the page's own-entry color (row 26) */
-.left > .search .sq { position: absolute; left: 11px; top: 13px; width: 16px; height: 16px; color: var(--ink); pointer-events: none; }
-.left > .search input { padding-left: 34px; border: 1.5px solid var(--ink); }   /* PTO-161: the ring stays inside the bar; outside, the pane edge cut it and it read wider than the panels */
-@media (min-width: 901px) { .left:not([data-tab="events"]) > .search { display: none; } }
+.pane > .search .sq { position: absolute; left: 11px; top: 13px; width: 16px; height: 16px; color: var(--ink); pointer-events: none; }
+.pane > .search input { padding-left: 34px; border: 1.5px solid var(--ink); }   /* PTO-161: the ring stays inside the bar; outside, the pane edge cut it and it read wider than the panels */
 .panel .sources { margin-top: 8px; max-width: none; }
 /* PTO-151: Copy to, Reset and the theme button stand as tall as the plan boxes, with more room between */
 .start-row { display: flex; align-items: center; gap: 8px; margin-top: 14px; }   /* clear of the two pills above (Lief, chat 30) */
@@ -799,6 +819,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 /* PTO-145: the state report, a debugging aid opened with Ctrl+Alt+D. Bottom left, because the left side keeps working when the right does not. */
 #diag { position: fixed; z-index: 200; left: 12px; bottom: 12px; width: min(560px, calc(100vw - 24px)); max-height: 60vh; overflow: auto; padding: 10px 12px; border: 2px solid var(--ink); border-radius: var(--r); background: var(--surface); color: var(--ink); font-family: var(--f-data); font-size: 11px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; box-shadow: 0 12px 40px rgba(0, 0, 0, .35); }
 @media print {
+  .ltabs { display: none; }   /* PTO-114: the tabs show at every width on screen */
   body.printreq > *:not(#reqwin) { display: none !important; }
   body.printreq { background: #fff; }
   body.printreq #reqwin { position: static; display: block; margin: 0; width: auto; max-height: none; border: none; box-shadow: none; background: #fff; color: #000; }
@@ -924,9 +945,11 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
     <aside class="left" id="lpane" data-tab="max">
       <div class="ltabs" id="ltabs" role="tablist" aria-label="Left pane">
         <button type="button" role="tab" data-t="max" aria-selected="true">PTO Maxxer</button>   <!-- PTO-298: shown on load -->
+        <button type="button" role="tab" data-t="cal" aria-selected="false" tabindex="-1">Calendar</button>   <!-- PTO-114: phones only -->
         <button type="button" role="tab" data-t="maxxer" aria-selected="false" tabindex="-1">Config</button>
         <button type="button" role="tab" data-t="events" aria-selected="false" tabindex="-1">Events</button>
       </div>
+      <div class="pane" data-p="maxxer">   <!-- PTO-114: a pane per tab; display: contents from 901px -->
       <details class="panel" data-g="maxxer" id="p-sched" open>
         <summary><h2 class="ph"><span class="pht"><span id="h-sched">Your Schedule</span></span><span class="sctl phr"><button type="button" class="swapwk" id="swapwk" title="Swap the two weeks" aria-label="Swap the two weeks">&#8645;</button><button type="button" class="sdef" id="sdef" title="Put Your Schedule back to the schedule the page opens with">Reset</button></span></h2></summary>
         <div class="week" id="week"></div>
@@ -1028,7 +1051,9 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         </details>
         </div>
       </details>
+      </div>
 
+      <div class="pane" data-p="max">
       <!-- PTO-303 (Lief, chat 66): PTO Days heads the PTO Maxxer tab; its accrual fold is PTO Accruals in Advanced -->
       <details class="panel" data-g="max" id="p-days" open>
         <summary><h2 class="ph"><span class="pht"><span id="h-days">PTO Days</span></span><span class="sctl phr"><button type="button" class="sdef" id="pdef" title="Put Days and Carryover back to not entered, as the page opens">Reset</button></span></h2></summary>
@@ -1046,7 +1071,9 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
       <details class="panel" data-g="max" id="p-max" open>
         <summary><h2 class="ph"><span class="pht"><span id="h-max">PTO Maxxer</span></span><span class="sctl phr"><button type="button" class="sdef" id="adef" title="Reset PTO Maxxer: remove every PTO day placed in the years shown">Reset</button></span></h2></summary>
       </details>
+      </div>
 
+      <div class="pane" data-p="events">
       <div class="search" data-g="events">
         <svg class="sq" aria-hidden="true" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.4 10.4 14 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
         <input id="q" type="search" placeholder="Find a day: pizza, Diwali, Japan…" aria-label="Search all days" autocomplete="off">
@@ -1071,6 +1098,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <summary><h2 class="ph"><span class="pht"><span id="h-detail">Day Details</span></span><span class="phr ddate" id="detail-date"></span></h2></summary>
         <section class="detail" id="detail" aria-live="polite"></section>
       </details>
+      </div>
     </aside>
     <div class="gutter" id="g-left" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize the left column. Arrow keys adjust, double-click resets."><button class="phandle flip" id="ph-left" type="button" aria-expanded="true" aria-controls="lpane" aria-label="Collapse the left pane"><svg aria-hidden="true"><use href="#i-chev"/></svg></button></div>
 
