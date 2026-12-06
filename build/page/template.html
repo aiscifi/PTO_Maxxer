@@ -726,11 +726,11 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .aunr .auny, .aunr output { cursor: pointer; } .aunr .auny:hover, .aunr output:hover { text-decoration: underline; }
 .aunr output { font-family: var(--f-data); font-size: 12px; text-align: right; }
 #auto #au-msg { margin-top: 2px; }   /* PTO-290: the result line keeps its held room (PTO-283) */
-#p-max > .fold:first-of-type > .divlab { margin-top: 4px; } .sugfold > .sugs { margin-top: 6px; }
-/* PTO-315 (Lief, chat 68): the Auto Maxxer and year dividers of PTO Maxxer in the calendar year break's color and data font (.yrule), at 18px and a 3px rule */
-.sugfold > .divlab, .auto > .divlab { font-family: var(--f-data); font-size: 18px; font-weight: 800; letter-spacing: .1em; color: var(--c-legal); }
-.sugfold > .divlab::before, .sugfold > .divlab::after, .auto > .divlab::before, .auto > .divlab::after { border-top: 3px solid var(--c-legal); border-radius: 2px; }
-.sugfold:not([open]) > .divlab, .auto:not([open]) > .divlab { color: var(--muted); } .sugfold:not([open]) > .divlab::before, .sugfold:not([open]) > .divlab::after, .auto:not([open]) > .divlab::before, .auto:not([open]) > .divlab::after { border-top-color: var(--line); }
+.sugfold > summary[hidden] { display: none; } .sugfold > .sugs { margin-top: 6px; }
+/* PTO-315 (Lief, chat 68): the year dividers of PTO Maxxer in the calendar year break's color and data font (.yrule), at 18px and a 3px rule */
+.sugfold > .divlab { font-family: var(--f-data); font-size: 18px; font-weight: 800; letter-spacing: .1em; color: var(--c-legal); }
+.sugfold > .divlab::before, .sugfold > .divlab::after { border-top: 3px solid var(--c-legal); border-radius: 2px; }
+.sugfold:not([open]) > .divlab { color: var(--muted); } .sugfold:not([open]) > .divlab::before, .sugfold:not([open]) > .divlab::after { border-top-color: var(--line); }
 .aurow .btn { flex: 1 1 0; }
 .auto .madd { display: block; } .auto .madd[hidden] { display: none; }
 .tag.auto { border-color: currentColor; font-size: 10px; padding: 0 6px; } .tag.auto:empty { display: none; }
@@ -1034,15 +1034,16 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <div class="meter" id="meter" role="group" aria-label="PTO balance"></div>
         <p class="pnote" id="pin-startn" hidden></p>
       </details>
-      <!-- PTO-291 (Lief, chat 63): one PTO Maxxer panel; Auto Maxxer and each year's Maxxer (p-sug<year>, made by the script) are its folds -->
+      <!-- PTO-315 (Lief, chat 68): Auto Maxxer and PTO Maxxer are panels of their own, each with its Reset (one panel with folds since PTO-291).
+           PTO Maxxer holds the cards; the first year has no divider, each later year shown has a divider with its year (p-sug<year>, made by the script) -->
+      <details class="panel auto" data-g="max" id="auto" open>
+        <summary><h2 class="ph"><span class="pht"><span id="h-auto">Auto Maxxer</span></span><span class="sctl phr"><button type="button" class="sdef" id="aureset" title="Reset Auto Maxxer: remove the days Auto-plan placed and set Days to Use to All">Reset</button></span></h2></summary>
+        <div class="ypills au4" id="au-strat" role="group" aria-label="Strategy"></div>
+        <div class="aun" id="au-ns"></div>
+        <p class="toast" id="au-msg" role="status"></p>
+      </details>
       <details class="panel" data-g="max" id="p-max" open>
-        <summary><h2 class="ph"><span class="pht"><span id="h-max">PTO Maxxer</span></span><span class="sctl phr"><button type="button" class="sdef" id="adef" title="Reset PTO Maxxer: remove every PTO day placed in the years shown and set Days to Use to All">Reset</button></span></h2></summary>
-        <details class="fold auto" id="auto" open>
-          <summary class="divlab" title="Click to show or hide Auto Maxxer"><span id="h-auto">Auto Maxxer</span></summary>
-          <div class="ypills au4" id="au-strat" role="group" aria-label="Strategy"></div>
-          <div class="aun" id="au-ns"></div>
-          <p class="toast" id="au-msg" role="status"></p>
-        </details>
+        <summary><h2 class="ph"><span class="pht"><span id="h-max">PTO Maxxer</span></span><span class="sctl phr"><button type="button" class="sdef" id="adef" title="Reset PTO Maxxer: remove every PTO day placed in the years shown">Reset</button></span></h2></summary>
       </details>
 
       <div class="search" data-g="events">

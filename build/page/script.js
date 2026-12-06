@@ -367,17 +367,19 @@ function renderMeter() {
 }
 buildMeter();
 // PTO-272: a PTO Maxxer panel per year, after Auto-plan in the Basic tab; hidden while its year is off
-$("p-max").append(...YEARS.map(y => { const d = document.createElement("details"); d.className = "fold sugfold"; d.id = "p-sug" + y; d.open = true;   // PTO-291: a fold of PTO Maxxer
-  d.innerHTML = `<summary class="divlab" title="Click to show or hide the ${y} Maxxer"><span id="h-sug${y}">${y} Maxxer</span></summary><div class="sugs" id="sugs${y}"></div>`; return d; }));
-// PTO-275, PTO-291 (Lief, chat 63): PTO Maxxer's Reset clears every PTO day of the years shown as if clicked (K7), removes what
-// Auto-plan placed and sets Days to Use back to All; a confirm click (PTO-279). With nothing to clear or set back it does nothing.
+$("p-max").append(...YEARS.map(y => { const d = document.createElement("details"); d.className = "fold sugfold"; d.id = "p-sug" + y; d.open = true;   // PTO-315: the first year has no divider; PTO-291: a fold of PTO Maxxer
+  d.innerHTML = `<summary class="divlab" title="Click to show or hide the ${y} Maxxer"><span id="h-sug${y}">${y}</span></summary><div class="sugs" id="sugs${y}"></div>`; if (y === YEARS[0]) d.querySelector("summary").hidden = true; return d; }));
+// PTO-275, PTO-291 (Lief, chat 63): PTO Maxxer's Reset clears every PTO day of the years shown as if clicked (K7), Auto-plan's
+// included; a confirm click (PTO-279). With nothing to clear it does nothing. PTO-315 (Lief, chat 68): Days to Use is Auto Maxxer's
+// to set back, with its own Reset: it removes what Auto-plan placed (the picked pill clicked again, PTO-284) and sets Days to Use to All.
 const disarmSugClr = () => { const c = $("adef"); if (c.dataset.arm) { delete c.dataset.arm; c.textContent = "Reset"; c.removeAttribute("aria-label"); clearTimeout(c.t); } };
 $("adef").addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); const c = ev.currentTarget, live = liveYears();
   const mine = () => [...PTO].filter(i => !isPast(i) && live.includes(yearOf(i)) && YF.sug.has(yearOf(i)));
-  if (!c.dataset.arm && !mine().length && !HOLD.size && YEARS.every(y => S.auto.n[y] === null)) { disarmSugClr(); return; }
-  if (c.dataset.arm) { for (const y of YEARS) S.auto.n[y] = null; autoDrop(); AUTOUNDO = null; S.auto.k = null; autoSay = "";
+  if (!c.dataset.arm && !mine().length && !HOLD.size) { disarmSugClr(); return; }
+  if (c.dataset.arm) { autoDrop(); AUTOUNDO = null; S.auto.k = null; autoSay = "";
     mine().forEach(unclick); brkPrune(); selDay = null; disarmSugClr(); ptoChanged(); scnKeep(); }
   else { c.dataset.arm = 1; c.textContent = "Confirm"; c.setAttribute("aria-label", "Confirm resetting PTO Maxxer"); c.t = setTimeout(disarmSugClr, 6000); } });
+$("aureset").addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); for (const y of YEARS) S.auto.n[y] = null; autoUndo(); });
 document.addEventListener("click", () => disarmSugClr()); document.addEventListener("keydown", ev => { if (ev.key === "Escape") disarmSugClr(); });
 
 // ---------- PTO Days boxes and the Accruals fold (PTO-095; the PTO Inputs panel until PTO-281) ----------
@@ -1423,7 +1425,7 @@ const sugPast = G => Math.max(G.b ?? G.to, G.to) < TODAY_I;
 function renderSugs() {
   // PTO-272: each year's cards in its own panel, PTO Maxxer - <year>; the panel's title carries the year and its starting date
   const B = balance(), live = liveYears(), listed = {};
-  for (const y of YEARS) { $("sugs" + y).innerHTML = ""; $("p-sug" + y).hidden = !YF.sug.has(y) || !live.includes(y); $("h-sug" + y).textContent = `${y} Maxxer${yearFrom(y)}`; }
+  for (const y of YEARS) { $("sugs" + y).innerHTML = ""; $("p-sug" + y).hidden = !YF.sug.has(y) || !live.includes(y); $("h-sug" + y).textContent = `${y}${yearFrom(y)}`; }
   const none = y => `<p class="note">No bridges next to your holidays in ${y} at this setting.</p>`;
   if (!SUGS.length) { for (const y of YEARS) $("sugs" + y).innerHTML = none(y); return; }
   let band = null, bandOf = null, lastY = null; const segs = segments();
