@@ -1,0 +1,43 @@
+id	name	attest_url	attest_kind	originator	year	names_day	date_match	rights_claim	searches	fetches	note
+E00418	RAINN Day	https://www.ibtimes.com/rainn-day-2021-history-ways-observe-anti-sexual-violence-campaign-3180778	news	RAINN		Y	Y	none-seen	1	1	News piece credits RAINN as initiator; no year
+E00420	Rare Disease Day	https://www.eurordis.org/rare-disease-day/	founder	EURORDIS	2008	Y	Y	none-seen	1	1	Founder page: created 2008; EURORDIS coordinates; prior confirmed
+E00429	Rural Transit Day	https://gov.alaska.gov/rural-transit-day/	government-page	unknown	2019	Y	Y	none-seen	2	2	Governor proclamation: NRTAP celebrated first; founder not named
+E00439	Smart Irrigation Month	https://irrigation.org/IA/Resources/Smart-Irrigation-Month/IA/Resources/Smart-Irrigation-Month-Home.aspx	institution	Irrigation Association	2005	Y	Y	none-seen	1	1	IA page: organized since 2005; founding not explicit; prior 2006 differs
+E00446	Stand For Children Day	https://en.wikipedia.org/wiki/Stand_for_Children	wikipedia	Children's Defense Fund	1996	Y	Y	none-seen	1	1	Wiki: CDF rally June 1, 1996; cited source not linked
+E00447	Stop Food Waste Day	https://www.stopfoodwasteday.com/en/about.html	institution	Compass Group USA	2017	Y	Y	none-seen	1	1	Campaign site: Compass Group USA started it 2017
+E00450	TSC Global Awareness Day	https://www.prnewswire.com/news-releases/tsc-global-awareness-day-scheduled-for-may-15-300077575.html	news	unknown		Y	Y	none-seen	1	1	Press release: TSCi sponsor; no founder; 2015 fourth annual
+E00478	Wear BLUE Day	https://wearblueformenshealth.com/	founder	Men's Health Network		Y	N	none-seen	1	1	Rule: Friday of Men's Health Week; 2028 date is Sunday
+E00482	White Ribbon Day	https://www.whiteribbon.org.uk/wrd2026	institution	unknown	1991	Y	Y	none-seen	1	1	Movement began 1991; founder and day origin unnamed
+E00489	World Allergy Awareness Day			unknown		N	?	none-seen	2	2	Fetched pages never name the day; prior unverified
+E00490	World Alzheimer’s Day	https://www.wcsg.org/news/your-health/9-21-21-today-is-world-alzheimers-day/	news	Alzheimer's Disease International	1994	Y	Y	none-seen	1	2	News: ADI announced the day at its 10th anniversary
+E00493	World Aspergillosis Day	https://www.aspergillosistrust.org/world-aspergillosis-day-wad	institution	unknown		Y	Y	none-seen	1	1	Charity page: observed 1 Feb; founder not named
+E00497	World Bipolar Day	https://ibpf.org/world-bipolar-day-history/	institution	Asian Network of Bipolar Disorder	2014	Y	Y	none-seen	1	1	IBPF page: ANBD proposed it; joint with IBPF, ISBD
+E00498	World Birth Defects Day	https://www.worldbirthdefectsday.org/wbdd-charter-document/	founder	Twelve organizations; ICBDSR led planning	2015	Y	Y	none-seen	1	1	Charter: 12 orgs launched 2015; ICBDSR led planning
+E00499	World Blood Cancer Day	https://www.dkms.org.uk/get-involved/campaigns/wbcd2022	institution	unknown		Y	Y	none-seen	1	1	DKMS page names day, 28 May; origin not stated
+E00500	World Brain Day	https://wfneurology.org/activities/news-events/wfn-news/2024-05-07-wfn-wbd	founder	World Federation of Neurology	2014	Y	Y	none-seen	1	1	WFN news page: WFN established it in 2014
+E00504	World Breastfeeding Week	https://www.gifa.org/en/international-2/world-breastfeeding-week/	institution	unknown		Y	Y	none-seen	1	1	Page credits WABA with organizing; no founding year given
+E00505	World Bronchiectasis Day	https://firsnet.org/on-inaugural-world-bronchiectasis-day-international-lung-health-organizations-raise-awareness/	institution	COPD Foundation (founding partner)	2022	Y	Y	none-seen	1	2	FIRS page: launched 2022; COPD Foundation founding partner; prior CHEST unnamed
+E00506	World CML Day	https://www.worldcmlday.org/celebrate-world-cml-day/	institution	unknown	2008	Y	Y	none-seen	1	1	First observed 2008 as Intl CML Awareness Day; prior 2013 differs
+E00507	World COPD Day	https://goldcopd.org/world-copd-day-2025/	institution	unknown	2002	Y	?	none-seen	1	1	GOLD organizes; no founder; first held 2002; no rule
+E00508	World Cancer Day	https://www.uicc.org/what-we-do/events/world-cancer-day	founder	UICC (Union for International Cancer Control)	2000	Y	Y	none-seen	1	1	Out of sequence by mistake; UICC page says est. 2000
+E00509	World Cerebral Palsy Day	https://www.cpint.org/news/world-cp-day-is-on-6-october-	news	Cerebral Palsy Alliance	2012	Y	Y	none-seen	1	1	News item: Cerebral Palsy Alliance created it 2012
+E00510	World Civil Defense Day	https://holidaytoday.org/world-civil-defense-day/	aggregator	ICDO (International Civil Defence Organisation)	1990	Y	Y	none-seen	1	2	Aggregator: ICDO established 1990; no primary source
+E00512	World Crohn's and Colitis Day	https://keepincalendar.com/May-23/World-Crohns-and-Colitis-Day/553	aggregator	Josh Golder	2007	Y	Y	none-seen	1	2	Aggregator: Josh Golder created it 2007; prior org unmatched
+E00514	World Day Against Cyber Censorship	https://www.englishpen.org/posts/campaigns/world-day-against-cyber-censorship/	institution	Reporters Without Borders (RSF)	2008	Y	Y	none-seen	1	1	English PEN page: RSF launched it 2008; March 12
+E00515	World Day Against the Death Penalty	https://worldcoalition.org/who-we-are/presentation-history/	founder	World Coalition Against the Death Penalty	2003	Y	Y	none-seen	1	1	WCADP page: created it; first 2003; Oct 10
+E00521	World Day of the Sick	https://www.catholic.org/news/international/europe/story.php?id=32073	news	John Paul II (Catholic Church)	1992	Y	Y	none-seen	1	2	News: John Paul II established it 1992; Feb 11
+E00522	World Digestive Health Day	https://wdhd.worldgastroenterology.org/about-wdhd	founder	World Gastroenterology Organisation (Henry Cohen initiative)		Y	Y	none-seen	1	1	WGO site credits Henry Cohen with initiative; no year
+E00529	World Heart Day	https://world-heart-federation.org/wp-content/uploads/WHD-history.pdf	founder	World Heart Federation (Antoni Bayés de Luna proposed)	2000	Y	Y	none-seen	1	1	Summary says launched 1999; body says first campaign 2000
+E00531	World Hijab Day	https://en.wikipedia.org/wiki/World_Hijab_Day	wikipedia	Nazma Khan	2013	Y	Y	none-seen	1	2	Wiki: Nazma Khan founded 2013; group release agrees
+E00535	World Hunger Day	https://www.worldhungerday.org/wp-content/uploads/World-Hunger-Day_Campaign-Overview-1.pdf	institution	The Hunger Project UK	2011	Y	Y	none-seen	1	1	Campaign PDF: The Hunger Project UK founded it 2011
+E00537	World IBD Day	https://en.wikipedia.org/wiki/World_Inflammatory_Bowel_Disease_Day	wikipedia	unknown	2010	Y	Y	none-seen	1	2	Wiki and IBD site: created 2010; EFCCA vs IFCCA differ
+E00540	World Keratoconus Day	https://nkcf.org/world-kc-day/	institution	unknown		Y	Y	none-seen	1	1	NKCF page: sponsors it; no founder or year stated
+E00541	World Kidney Day			unknown		N	?	none-seen	1	2	Fetches refused and failed; no page read
+E00542	World Lung Cancer Day	https://www.business-standard.com/lifestyle/world-lung-cancer-day-2024-know-history-significance-theme-and-more-124073100405_1.html	news	FIRS and IASLC (collaboration)	2012	Y	Y	none-seen	1	1	News: first observed 2012 via FIRS-IASLC collaboration
+E00544	World Lymphoma Awareness Day	https://en.wikipedia.org/wiki/World_Lymphoma_Awareness_Day	wikipedia	unknown	2004	Y	Y	none-seen	1	1	Wiki: initiated 2004; Lymphoma Coalition hosts; no founder
+E00545	World MS Day	https://www.business-standard.com/amp/health/world-multiple-sclerosis-day-2025-history-significance-theme-diagnosis-125053000611_1.html	news	Multiple Sclerosis International Federation	2009	Y	Y	none-seen	1	1	News: MSIF established it 2009; May 30
+E00546	World Meningitis Day	https://www.gavi.org/vaccineswork/we-could-save-millions-lives-lost-meningitis-we-need-more-awareness-and-better	institution	unknown		Y	Y	none-seen	1	2	Gavi page names day, 5 Oct; founder not stated
+E00547	World Menopause Day	https://www.srhm.org/news/world-menopause-day-2025/	news	International Menopause Society	2009	Y	Y	none-seen	1	2	News: IMS founded it in 2009; Oct 18
+E00550	World Music Therapy Day	https://www.wfmt.info/post/president-presents-february-2021	founder	World Federation of Music Therapy	2016	Y	Y	none-seen	2	2	WFMT page: started it in 2014-2017 plan; first 2016
+E00555	World Obesity Day	https://www.worldobesity.org/what-we-do	founder	World Obesity Federation	2015	Y	?	none-seen	1	1	WOF page: established 2015; no calendar date given
+E00556	World Oral Health Day	https://en.wikipedia.org/wiki/World_Oral_Health_Day	wikipedia	FDI World Dental Federation	2013	Y	Y	none-seen	1	1	Wiki: FDI launched 2013; founding sentence uncited
