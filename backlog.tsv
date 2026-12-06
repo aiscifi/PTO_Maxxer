@@ -1,7 +1,7 @@
 ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note
 PTO-023	UX	0.9		Open	backlog	Full accessibility review	High	Medium	UX5	WCAG 2.1 AA pass over the whole page.
 PTO-025	Release	0.9		Open	backlog	Privacy policy + contact and other footer sections	High (for public release)	Low-Med	R13	All at the bottom of the page.
-PTO-052	Release	0.9		Open	backlog	Rename the tool to ptomaxxer or ptomaxxing (TBD on domain availability)	Medium	Low	NEW4	Added by Lief, chat 6.
+PTO-052	Release	0.9		Done	backlog	Rename the tool: PTO Maxxer, domain ptomaxxer.com (Cloudflare)	Medium	Low	NEW4	Added by Lief, chat 6.
 PTO-122	Calendar	0.9		Open	backlog	Event provenance, last in 0.7: origin search over the whole list, unknown-origin and claimed-rights days, full license review	High	High		Added by Lief, chat 20. Umbrella for the 0.7 data effort: re-source every entry independently of calendarr.
 PTO-134	UX	0.9		Open	backlog	Compact style guide: color tokens, type scale, spacing and radii, terminology, brand	Medium	Medium		Lief, chat 28. Grows out of docs/patterns.md (PTO-108); before the 1.0 release rows, beside PTO-023
 PTO-156	UX	0.9		Open	backlog	Attribution list by source in Sources and Notes on the Events tab, with its own small UX review	Medium	Low		Lief, chat 33. A list of sources, not of events; opening it must not make a long scroll.
