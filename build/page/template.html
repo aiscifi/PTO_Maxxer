@@ -308,7 +308,7 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .sughead .x { flex: none; border: none; background: none; color: var(--muted); font-size: 15px; line-height: 1; cursor: pointer; border-radius: 4px; padding: 2px 4px; text-transform: none; letter-spacing: 0; }
 .sughead .x:hover { background: var(--off); color: var(--ink); }
 /* PTO-209 (Lief, chat 47): the cards of one break sit in a tinted band, under the break's title and its figures (patterns row 41) */
-.sugrun { margin: 12px -6px 0; padding: 6px 6px 8px; border-radius: var(--r); background: color-mix(in srgb, var(--streak) 12%, var(--surface)); }
+.sugrun { margin: 12px -6px 0; padding: 6px 6px 8px; border-radius: var(--r); background: color-mix(in srgb, var(--streak) 24%, var(--surface)); box-shadow: inset 0 0 0 2px var(--streak); }   /* PTO-316 (Lief, chat 68): the box reads as one set: tint 24% (was 12%) and a 2px break-green outline */
 .sugrun .sughead:first-of-type { margin-top: 8px; }
 .runh { display: flex; flex-direction: column; gap: 1px; }
 .runh b { font-family: var(--f-body); font-size: 13px; font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
@@ -727,10 +727,10 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .aunr output { font-family: var(--f-data); font-size: 12px; text-align: right; }
 #auto #au-msg { margin-top: 2px; }   /* PTO-290: the result line keeps its held room (PTO-283) */
 #p-max > .fold:first-of-type > .divlab { margin-top: 4px; } .sugfold > .sugs { margin-top: 6px; }
-/* PTO-315 (Lief, chat 68): the year dividers of PTO Maxxer in the calendar year break's color and data font (.yrule), at 18px and a 3px rule */
-.sugfold > .divlab { font-family: var(--f-data); font-size: 18px; font-weight: 800; letter-spacing: .1em; color: var(--c-legal); }
-.sugfold > .divlab::before, .sugfold > .divlab::after { border-top: 3px solid var(--c-legal); border-radius: 2px; }
-.sugfold:not([open]) > .divlab { color: var(--muted); } .sugfold:not([open]) > .divlab::before, .sugfold:not([open]) > .divlab::after { border-top-color: var(--line); }
+/* PTO-315 (Lief, chat 68): the Auto Maxxer and year dividers of PTO Maxxer in the calendar year break's color and data font (.yrule), at 18px and a 3px rule */
+.sugfold > .divlab, .auto > .divlab { font-family: var(--f-data); font-size: 18px; font-weight: 800; letter-spacing: .1em; color: var(--c-legal); }
+.sugfold > .divlab::before, .sugfold > .divlab::after, .auto > .divlab::before, .auto > .divlab::after { border-top: 3px solid var(--c-legal); border-radius: 2px; }
+.sugfold:not([open]) > .divlab, .auto:not([open]) > .divlab { color: var(--muted); } .sugfold:not([open]) > .divlab::before, .sugfold:not([open]) > .divlab::after, .auto:not([open]) > .divlab::before, .auto:not([open]) > .divlab::after { border-top-color: var(--line); }
 .aurow .btn { flex: 1 1 0; }
 .auto .madd { display: block; } .auto .madd[hidden] { display: none; }
 .tag.auto { border-color: currentColor; font-size: 10px; padding: 0 6px; } .tag.auto:empty { display: none; }

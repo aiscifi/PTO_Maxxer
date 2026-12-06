@@ -177,3 +177,5 @@ v0.8.28 (PTO-296): no new pattern. Save (the plans) and Export (the request tota
 v0.8.53 (PTO-233): no new pattern. Every choice pill (row 12: `.spills`, `.ypills`, `#pc-on`, the Events row pill `.node.sel-row .st`; row 13: `.mpills`) rests in the 1px ink outline; hover is the `--pick` tint with ink text. An inactive year pill keeps the line outline and takes no hover.
 
 v0.8.55 (PTO-314, PTO-315): no new pattern. The pay cycle is row 12 with a color of its own meaning when picked (the break green, as the On pill was), a third exception to the selected look. The PTO Maxxer year dividers (`.sugfold > .divlab`) are row 5 drawn as the calendar's year break (`.yrule`) at a smaller scale: data font 18px, 800, `--c-legal`, a 3px rule in `--c-legal`; muted, with the line-color rule, while folded.
+
+v0.8.56 (PTO-316, PTO-315, PTO-211): no new pattern. The box of a break with more than one card (`.sugrun`, D10, look C) is tinted 24% in the break green (was 12%) with a 2px break-green outline. Auto Maxxer's divider (`.auto > .divlab`) takes the year dividers' look. A break of more than one card is listed once, under the year of its first day.
