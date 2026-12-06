@@ -1,7 +1,6 @@
 ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note
 PTO-084	UX	0.8	3	Open	backlog	Revisit the calendar toolbar as a whole	Medium	Medium	NEW36	Added by Lief, chat 15: "It is good enough, but create a 0.8 action to revisit the toolbar UX." Filed at 0.8 because that is where the header work already sits (PTO-020, time-period selector) and w...
 PTO-114	UX	0.8	8	Open	backlog	Polish the page on all mobile screens	High	High		Lief used v0.3.m on an iPhone: much work to do. No list of defects yet.
-PTO-232	UX	0.8		Open	backlog	One date and range format across cards, PTO Requests and lists; a year on every date or on none				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N5; judgment; with PTO-206
 PTO-233	UX	0.8		Open	backlog	Choice pills: one resting outline for every set (the ink outline of chat 41 reaches the year and strategy pills only)				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N6; judgment
 PTO-238	UX	0.8		Open	backlog	Capitalization and empty-state wording pass: one case for titles, tabs and pills				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N11; mechanical
 PTO-255	Planner	0.8		Open	backlog	An On Planner event on a workday in one year and a day off in the other: Christmas Eve and New Year's Eve read On Planner with no PTO day (page test N6)				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-06. Lief, chat 56: both toggle with the Employer Holidays items
@@ -259,6 +258,7 @@ PTO-228	UX	0.8		Done	closed	The page shifts up 8px when a control takes focus or
 PTO-229	UX	0.8		Done	closed	Header: the over-balance figure is unreadable in the dark theme (1.9:1)				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N2; mechanical
 PTO-230	UX	0.8		Done	closed	Laptop widths (901 to 1320px): PTO Requests and Day details sit under the whole calendar; the header is 173px tall below 1200px				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N3; judgment
 PTO-231	UX	0.8		Done	closed	PTO Requests: the summary box changes height as the figures grow				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N4; mechanical
+PTO-232	UX	0.8		Done	closed	One date and range format across cards, PTO Requests and lists; a year on every date or on none				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N5; judgment; with PTO-206
 PTO-234	UX	0.8		Done	closed	Text entries: two heights and one radius in place of six heights				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N7; mechanical
 PTO-235	UX	0.8		Done	closed	PTO Maxxer: the Auto-plan heading in the weight of the year headings				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N8; mechanical
 PTO-236	UX	0.8		Done	closed	Selection amber and the entry border are one color: give the entry border its own				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N9; judgment; with PTO-019
