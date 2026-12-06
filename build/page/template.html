@@ -827,8 +827,6 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .win.wn { width: min(480px, calc(100vw - 32px)); } .win.wn .win-b { display: block; } #evwin[open] { height: calc(100vh - 48px); }
 #evwin .win-b { padding-top: 0; } #evwin .tree-fix { top: 0; padding-top: 6px; } .win.wn .sources:first-child { margin-top: 0; }
 .advf > .divlab { margin-top: 0; } .advb { display: flex; flex-direction: column; gap: 14px; margin-top: 14px; }
-/* PTO-145: the state report, a debugging aid opened with Ctrl+Alt+D. Bottom left, because the left side keeps working when the right does not. */
-#diag { position: fixed; z-index: 200; left: 12px; bottom: 12px; width: min(560px, calc(100vw - 24px)); max-height: 60vh; overflow: auto; padding: 10px 12px; border: 2px solid var(--ink); border-radius: var(--r); background: var(--surface); color: var(--ink); font-family: var(--f-data); font-size: 11px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; box-shadow: 0 12px 40px rgba(0, 0, 0, .35); }
 @media print {
   .ltabs { display: none; }   /* PTO-114: the tabs show at every width on screen */
   body.printreq > *:not(#reqwin) { display: none !important; }
@@ -1125,7 +1123,6 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
   </div>
 </div>
 
-<div id="diag" hidden></div>
 <input type="file" id="disk-file" accept=".json,application/json" hidden>   <!-- PTO-113: the menu's Open -->
 <!-- PTO-296 (Lief, chat 63): Save (Plans until v0.8.28) and Export (PTO Requests until v0.8.28) are windows opened from the menu; no Save tab.
      PTO-113 (Lief, chat 65): the menu reads Save as, Open, Print, Export; each opens its dialog; Save Settings is gone -->
