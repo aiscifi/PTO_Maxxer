@@ -6,7 +6,6 @@ PTO-056	UX	0.9		Open	backlog	Optional guided first-run path over the dense grid	
 PTO-122	Calendar	0.9		Open	backlog	Event provenance, last in 0.7: origin search over the whole list, unknown-origin and claimed-rights days, full license review	High	High		Added by Lief, chat 20. Umbrella for the 0.7 data effort: re-source every entry independently of calendarr.
 PTO-134	UX	0.9		Open	backlog	Compact style guide: color tokens, type scale, spacing and radii, terminology, brand	Medium	Medium		Lief, chat 28. Grows out of docs/patterns.md (PTO-108); before the 1.0 release rows, beside PTO-023
 PTO-156	UX	0.9		Open	backlog	Attribution list by source in Sources and Notes on the Events tab, with its own small UX review	Medium	Low		Lief, chat 33. A list of sources, not of events; opening it must not make a long scroll.
-PTO-168	UX	0.9		Open	backlog	Bug: left pane scroll bar not visible to grab under common, unknown conditions		Unknown		Reported by Lief, chat 35 (11/22)
 PTO-239	UX	0.9		Open	backlog	Hover titles: decide which of the 1,078 carry information and give those a visible home				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N12; judgment; with PTO-023
 PTO-248	Maintenance	0.9		Open	backlog	state_merge.py: guard the table and keep the hand edits in a corrections table, or retire the script; retire sample_workbook.py; both read the years from settings.tsv				Chat 56 code review (docs/reviews/code-review.md) and rollover dry run RO-17
 PTO-250	Maintenance	0.9		Open	backlog	Hygiene: unused CSS, symbols and META fields, stale comments, data-debt.md and rollover.md level with the code, build.sh and .gitignore				Chat 56 code review (docs/reviews/code-review.md)
@@ -324,6 +323,7 @@ PTO-323	UX	0.8		Done	closed	A click on a PTO Maxxer card's centre brings the cal
 PTO-324	UX	0.8		Done	closed	Calendar Legend: a compact, unobtrusive key, or none (three alternatives shown chat 69)				Lief, chat 69
 PTO-145	Maintenance	0.9		Done	closed	Right pane and masthead tools stop responding until the page is refreshed (not reproduced)	High	Medium		Lief, chat 30. Ctrl+Alt+D writes a state report to paste back
 PTO-161	UX	0.9		Done	closed	Search bar in the Events tab reads wider than the left pane: its focus ring is cut at the pane edge	Low	Low		Reported by Lief, chat 34. Neither Lief nor Claude can reproduce it; held for the 0.9 bug review
+PTO-168	UX	0.9		Done	closed	Bug: left pane scroll bar not visible to grab under common, unknown conditions		Unknown		Reported by Lief, chat 35 (11/22)
 PTO-158	Calendar	2.0		Merged	closed	Identify all state-specific election days	Low	Medium		Closed by Lief, chat 49: handled through filtering, PTO-185
 PTO-X01	Planner	-		Rejected	closed	Import personal dates from Google Contacts / Calendar			C12b	Lief, chat 6.
 PTO-X02	Export	-		Rejected	closed	CSV download of the request			C14b	Lief, chat 6.
