@@ -42,7 +42,7 @@ it at 60 lines. Last updated: 12/06/2026, chat 73 (v0.8.70).
 
 The sweep, on his word. PTO-122 held until these settle.
 
-The greyed Tip Jar menu entry still reads v0.9: relabel v1.1 or remove. Build order 1 to 5 done (v0.8.c to v0.8.h); 6. A sweep: `docs/patterns.md`, `docs/ux-invariants.md`, `docs/page-notes.md`, the phone layouts.
+Build order 1 to 5 done (v0.8.c to v0.8.h); 6. A sweep: `docs/patterns.md`, `docs/ux-invariants.md`, `docs/page-notes.md`, the phone layouts.
 
 Behind these: steps 2 to 12 of `docs/reviews/external-review-0.8.md` and its eight step-3 answers. PTO-230 ended with PTO-267 (Done).
 
