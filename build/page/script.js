@@ -956,7 +956,12 @@ addEventListener("resize", fixTops);
 { const win = id => { const w = $(id); w.querySelector(".win-x").addEventListener("click", () => w.close());
     w.addEventListener("click", ev => { if (ev.target === w) w.close(); }); w.addEventListener("close", () => $("menu-b").focus()); return w; };
   const ev = win("evwin"), nt = win("notewin"), menu = (id, w, after) => $(id).addEventListener("click", () => { $("menu").hidden = true; $("menu-b").setAttribute("aria-expanded", "false"); w.showModal(); after?.(); });
-  menu("menu-save", win("savewin")); menu("menu-exp", win("expwin"));   // PTO-296 (Lief, chat 63): Save and Export too
+  menu("menu-exp", win("expwin"));   // PTO-296 (Lief, chat 63)
+  // PTO-113 (Lief, chat 65): Save as, Open and Print open the system's own dialogs; Export opens its window
+  const shut = () => { $("menu").hidden = true; $("menu-b").setAttribute("aria-expanded", "false"); };
+  $("menu-save").addEventListener("click", () => { shut(); diskSave(); });
+  $("menu-open").addEventListener("click", () => { shut(); $("disk-file").value = ""; $("disk-file").click(); });
+  $("menu-print").addEventListener("click", () => { shut(); $("view").click(); $("req-print").click(); });
   { const cw = $("cmpwin"); cw.querySelector(".win-x").addEventListener("click", () => cw.close());   // PTO-300: Compare in the header opens the plans
     cw.addEventListener("click", ev => { if (ev.target === cw) cw.close(); }); cw.addEventListener("close", () => $("cmp-b").focus());
     $("cmp-b").addEventListener("click", () => { $("menu").hidden = true; $("menu-b").setAttribute("aria-expanded", "false"); cw.showModal(); }); }
@@ -2502,46 +2507,40 @@ $("scn-reset").addEventListener("click", ev => {
     scnKeep(); scnToast(`${scnName(SCN.cur)} is back to the defaults.`); }
   else { r.dataset.arm = 1; r.setAttribute("aria-label", `Confirm resetting ${scnName(SCN.cur)} to the defaults`); clearTimeout(r.t); r.t = setTimeout(disarmReset, 6000); }
 });
-document.addEventListener("click", ev => { disarmReset(); disarmOpen(); if (SCN.arm && !ev.target.closest("#scn")) scnArm(false); });
-document.addEventListener("keydown", ev => { if (ev.key === "Escape") { disarmReset(); disarmOpen(); if (SCN.arm) scnArm(false); } });
+document.addEventListener("click", ev => { disarmReset(); if (SCN.arm && !ev.target.closest("#scn")) scnArm(false); });
+document.addEventListener("keydown", ev => { if (ev.key === "Escape") { disarmReset(); if (SCN.arm) scnArm(false); } });
 // PTO-113: Save Settings says what its buttons did in its own status line (they wrote to the Export window's until v0.8.36)
 const scnToast = m => { const es = document.querySelectorAll("dialog[open] .scn-toast"); es.forEach(e => e.textContent = m); clearTimeout(scnToast.t); scnToast.t = setTimeout(() => es.forEach(e => e.textContent = ""), 5000); };   // PTO-300: Save Settings and Compare each have one; the open window's says it
-// PTO-113 (Lief, chat 65): Save to disk writes the three plans, which plan shows and the theme (what this browser keeps) to a file
-// on this computer through the system's own Save dialog: showSaveFilePicker, where the browser has it and the page is not inside
-// another site's frame (Chrome and Edge, on a page of its own). Elsewhere it is the browser's ordinary download, which shows the
-// Save dialog when the browser is set to ask where to save each file. No dialog of the page's own. Nothing is sent anywhere.
+// PTO-113 (Lief, chat 65): Save as (the menu) writes the three plans, which plan shows and the theme (what this browser keeps) to
+// a file: the system Save dialog (showSaveFilePicker) where the browser has it and the page is not inside another site's frame;
+// in the Claude viewer, its downloads capability (the viewer confirms, then saves); elsewhere the browser's ordinary download.
+// Open (the menu) opens the system file chooser; a plans file of the page's years replaces the three plans, and the Compare
+// window opens on them with a line saying what was opened, or why the file was refused. Nothing is sent anywhere.
 const diskDefault = () => { const t = new Date(), pad = n => String(n).padStart(2, "0"); return `PTO Maxxer plans ${YEARS.join("-")} ${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}.json`; };
 const topLevel = () => { try { return window.self === window.top; } catch (e) { return false; } };
-$("scn-disk").addEventListener("click", async ev => {
-  ev.stopPropagation(); scnArm(false); disarmReset(); disarmOpen(); disarmClear(); scnKeep();
+async function diskSave() {
+  scnArm(false); disarmReset(); disarmClear(); scnKeep();
   if (window.showSaveFilePicker && topLevel()) {
     try { const h = await window.showSaveFilePicker({ suggestedName: diskDefault(), types: [{ description: "PTO Maxxer plans", accept: { "application/json": [".json"] } }] });
-      const w = await h.createWritable(); await w.write(scnSerial()); await w.close(); scnToast(`Saved to disk as ${h.name}.`); return; }
-    catch (e) { if (e && e.name === "AbortError") { scnToast("Not saved."); return; } }
+      const w = await h.createWritable(); await w.write(scnSerial()); await w.close(); return; }
+    catch (e) { if (e && e.name === "AbortError") return; }
   }
-  const name = diskDefault(), url = URL.createObjectURL(new Blob([scnSerial()], { type: "application/json" })), a = document.createElement("a");
-  a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
-  scnToast(`Sent to your browser's downloads as ${name}.`);
-});
-// Open from disk replaces all three plans, so it asks once (the Reset pattern), and the second press opens the file chooser.
-const disarmOpen = () => { const r = $("scn-open"); if (!r.dataset.arm) return; delete r.dataset.arm; r.removeAttribute("aria-label"); clearTimeout(r.t); };
-$("scn-open").addEventListener("click", ev => {
-  ev.stopPropagation(); scnArm(false); disarmReset(); disarmClear();
-  const r = $("scn-open");
-  if (r.dataset.arm) { disarmOpen(); $("disk-file").value = ""; $("disk-file").click(); }
-  else { r.dataset.arm = 1; r.setAttribute("aria-label", "Confirm: opening a file replaces your three plans"); clearTimeout(r.t); r.t = setTimeout(disarmOpen, 6000); }
-});
+  const data = new TextEncoder().encode(scnSerial()).buffer;
+  if (dl) { try { await dl.save({ filename: diskDefault(), data }); return; } catch (e) { if (e && e.code === "declined") return; } }
+  try { blobSave(diskDefault(), data, "application/json"); } catch (e) {}
+}
+const cmpSay = m => { const w = $("cmpwin"); if (!w.open) w.showModal(); scnToast(m); };
 $("disk-file").addEventListener("change", async () => {
   const f = $("disk-file").files[0]; if (!f) return;
   let o = null; try { o = JSON.parse(await f.text()); } catch (e) { o = null; }
-  if (!o || o.v !== 1 || !Array.isArray(o.list)) return scnToast(`${f.name} is not a PTO Maxxer plans file.`);
-  if (JSON.stringify(o.years) !== JSON.stringify(YEARS)) return scnToast(`${f.name} holds plans for ${(o.years || []).join(" and ") || "other years"}; this page plans ${YEARS.join(" and ")}.`);
+  if (!o || o.v !== 1 || !Array.isArray(o.list)) return cmpSay(`${f.name} is not a PTO Maxxer plans file; nothing was opened.`);
+  if (JSON.stringify(o.years) !== JSON.stringify(YEARS)) return cmpSay(`${f.name} holds plans for ${(o.years || []).join(" and ") || "other years"}; this page plans ${YEARS.join(" and ")}. Nothing was opened.`);
   clearTimeout(scnT); SCN.list.forEach((L, k) => { L.name = null; L.data = null; L.sum = null; scnTake(L, o.list[k]); });
   SCN.cur = [0, 1, 2].includes(o.cur) ? o.cur : 0;
   if (o.theme === "dark" || o.theme === "light") { ROOT.dataset.theme = o.theme; paintTheme(); }
   try { applyScenario(SCN.list[SCN.cur].data); } catch (e) { applyScenario(null); }
   SCN.last = scnMine(); try { localStorage.setItem(SCN_KEY, scnSerial()); scnNote(true); } catch (e) { scnNote(false); }   // not scnWrite: it would take the other plans back from storage
-  paintTabs(); scnToast(`Opened ${f.name}.`);
+  paintTabs(); cmpSay(`Opened ${f.name}.`);
 });
 // Every change to a scenario starts with something the user did, so rather than hook each of the
 // thirty-odd places state changes, anything the user does schedules a keep. The listeners sit in the
