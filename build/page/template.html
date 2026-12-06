@@ -425,11 +425,12 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .sec { display: flex; flex-direction: column; gap: 1px; }
 .node.open { position: sticky; z-index: 3; background: var(--surface); } .node.open.l1 { z-index: 2; } .node.open.l2 { z-index: 1; }   /* a deeper row leaves beneath its parent */   /* top set by fixTops */
 .tree-rule { border-top: 1px solid var(--line); margin: 5px 0 0; }
-/* Fixed header of the Events lists (Lief, chat 38; in the Event configuration window since PTO-295): the year pills, Current List and its
-   divider stay in view; every list scrolls beneath. script.js (fixTops) sets each `top` from the heights above it. */
-.pane > .search[data-g="events"], .tree-fix { position: sticky; z-index: 4; }
+/* Fixed header of the Events lists (Lief, chat 38; the Event Catalog panel again since PTO-327): the search, the panel title, the year
+   pills, Current List and its divider stay in view; every list scrolls beneath. script.js (fixTops) sets each `top` from the heights above it. */
+.pane > .search[data-g="events"], #p-cats > summary, .tree-fix { position: sticky; z-index: 4; }
 .pane > .search[data-g="events"] { z-index: 6; background: var(--bg); padding-bottom: 14px; margin-bottom: -14px; }
-.tree-fix { background: var(--surface); }
+#p-cats > summary, .tree-fix { background: var(--surface); }
+#p-cats > summary { padding-top: 14px; margin-top: -14px; }
 .tree-fix #tree-top { margin-top: 8px; } #tree { margin-top: 4px; }
 .tree-hint { padding-left: 24px; margin: 0 0 4px; }
 .sw { width: 12px; height: 12px; border-radius: 4px; background: var(--c); display: inline-block; flex: none; }
@@ -823,9 +824,8 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .win.rq .win-f { justify-content: space-between; } .win.rq .win-f .toast { margin: 0; }
 @media (max-width: 700px) { .win.rq .win-b { grid-template-columns: 1fr; } }
 @media (max-width: 700px) { .win-b { grid-template-columns: 1fr; } }
-/* PTO-295: the menu's windows (row 39), one column at the left pane's measure; Event configuration keeps its height as its lists open */
-.win.wn { width: min(480px, calc(100vw - 32px)); } .win.wn .win-b { display: block; } #evwin[open] { height: calc(100vh - 48px); }
-#evwin .win-b { padding-top: 0; } #evwin .tree-fix { top: 0; padding-top: 6px; } .win.wn .sources:first-child { margin-top: 0; }
+/* PTO-295: the menu's windows (row 39), one column at the left pane's measure */
+.win.wn { width: min(480px, calc(100vw - 32px)); } .win.wn .win-b { display: block; } .win.wn .sources:first-child { margin-top: 0; }
 .advf > .divlab { margin-top: 0; } .advb { display: flex; flex-direction: column; gap: 14px; margin-top: 14px; }
 @media print {
   .ltabs { display: none; }   /* PTO-114: the tabs show at every width on screen */
@@ -943,7 +943,6 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <button type="button" role="menuitem" id="menu-open" aria-haspopup="dialog" title="Open plans saved to a file; they replace the three plans here">Open</button>
         <button type="button" role="menuitem" id="menu-print" aria-haspopup="dialog" title="The HR request and the PTO request details, to copy or print">Print</button>
         <button type="button" role="menuitem" id="menu-exp" aria-haspopup="dialog" title="Your breaks as a calendar file">Export</button>
-        <button type="button" role="menuitem" id="menu-ev" aria-haspopup="dialog">Event Configuration</button>
         <button type="button" role="menuitem" aria-disabled="true" title="Coming in v0.9">Tip Jar<small>v0.9</small></button>
         <button type="button" role="menuitem" id="menu-priv" aria-haspopup="dialog">Contact &amp; Privacy</button>   <!-- PTO-025 (Lief, chat 70): Privacy Policy until v0.8.64 -->
         <button type="button" role="menuitem" id="menu-about" aria-haspopup="dialog">About</button>   <!-- PTO-326 (Lief, chat 71): Sources and Notes moved inside -->
@@ -1089,6 +1088,14 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <input id="q" type="search" placeholder="Find a day: pizza, Diwali, Japan…" aria-label="Search all days" autocomplete="off">
         <div class="results" id="results" hidden></div>
       </div>
+      <!-- PTO-327 (Lief, chat 71): the Event Catalog, back on the Events tab from the menu window (PTO-295), closed at load -->
+      <details class="panel" data-g="events" id="p-cats">
+        <summary><h2 class="ph"><span class="pht"><span id="h-cats">Event Catalog</span></span></h2></summary>
+        <div class="tree-fix" id="tree-fix">
+          <div class="tree" id="tree-top"></div>
+        </div>
+        <div class="tree" id="tree"></div>
+      </details>
       <!-- PTO-297 (Lief, chat 63): Day details, open (the Calendar Legend above it moved to the Legend button, PTO-324) -->
       <details class="panel" data-g="events" id="p-detail" open>
         <summary><h2 class="ph"><span class="pht"><span id="h-detail">Day Details</span></span><span class="phr ddate" id="detail-date"></span></h2></summary>
@@ -1146,16 +1153,6 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
           <button class="btn" id="cal-ocsv" type="button" title="CSV in Outlook's import columns">Outlook (.csv)</button>
         </div>
         <div class="toast" id="toast" role="status"></div>
-  </div>
-</dialog>
-<!-- PTO-295 (Lief, chat 63): Event configuration (the Events panel until v0.8.27) is a window opened from the menu -->
-<dialog class="win wn" id="evwin" aria-labelledby="evwin-h">
-  <div class="win-h"><h2 id="evwin-h">Event Configuration</h2><button class="win-x" type="button" aria-label="Close">×</button></div>
-  <div class="win-b" id="p-cats">
-        <div class="tree-fix" id="tree-fix">
-          <div class="tree" id="tree-top"></div>
-        </div>
-        <div class="tree" id="tree"></div>
   </div>
 </dialog>
 <!-- PTO-326 (Lief, chat 71): About, a menu window (row 39); its text approved chat 71, with the PTO-027 disclaimer and the
