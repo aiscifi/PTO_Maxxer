@@ -2,13 +2,13 @@
 
 State only: what is live, where the work stands, what waits on Lief, what is known to be missing. No rules (`CLAUDE.md`), no
 history (git, `decisions/`), no row statuses (`python3 tools/pto orient`). Brought level after every publish; `pto check` caps
-it at 60 lines. Last updated: 12/06/2026, chat 70 (v0.8.63).
+it at 60 lines. Last updated: 12/06/2026, chat 70 (v0.8.64).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.8.63**, version id `1796577341-869a`. The next publish label is **v0.8.64**.
+- Live version: **v0.8.64**, version id `1796582113-0421`. The next publish label is **v0.8.65**.
 - Every publish is in `publishes.tsv`. `v0.4.a` is the fallback page.
 
 ## Where the work stands
@@ -31,13 +31,13 @@ it at 60 lines. Last updated: 12/06/2026, chat 70 (v0.8.63).
    Open in 0.8 then: PTO-084, 114.
 12. Chat 69 (v0.8.61 to v0.8.63): PTO-323, PTO-114 (phone swipe panes: PTO Maxxer, Calendar, Config, Events) and PTO-084 (the legend
    review) closed. PTO-324 (Done): the Calendar Legend opens from a Legend button, ink fill, at the calendar's lower right. No 0.8 row is open.
-13. Chat 70 (no publish): PTO-324, 145, 161, 168 closed; 156 merged into 122; 052 Done (PTO Maxxer, ptomaxxer.com), 030 merged into it;
-   056 to 2.0; PTO-025 contact ptomaxxer@gmail.com. PTO-023 review run: `docs/reviews/accessibility-0.9.md`, 15 findings, nothing built.
+13. Chat 70 (v0.8.64): PTO-324, 145, 161, 168 closed; 156 merged into 122; 052 Done (PTO Maxxer, ptomaxxer.com), 030 merged; 134 merged into 250
+   (with the app icon and share image); 056 to 2.0. v0.8.64: PTO-145 report removed; PTO-023 A1-A4, A6, A8-A12 built (A5 kept); PTO-025 Contact & Privacy.
 
 ## Waiting on Lief
 
-The sweep, on his word. PTO-023: build the mechanical fixes (A1 to A4, A6) and rule on A5, A7 to A12. PTO-134: keep or close.
-PTO-122: scope at 0.9 (attribution list by source; license by source group or per event).
+The sweep, on his word. PTO-239 (hover titles): review asked, not started. PTO-023 A7: skip link (hidden until focused) and the calendar as
+one Tab stop, on his word. PTO-122 held until these settle.
 
 Build order, one publish each (he was shown it and closed without changing it):
 1 to 5. Done (v0.8.c to v0.8.h): PTO-204 year pills, 265 PTO Days head, 266 menu and header, 267 no right pane, 268 two months.
