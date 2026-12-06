@@ -8,7 +8,19 @@ PTO-032	Release	1.0		Done	backlog	Self-host fonts + jsPDF	Medium	Low	R5	Makes "n
 PTO-033	Release	1.0		Open	backlog	Mobile performance check (Lighthouse; lazy-render months)	High	Low to measure, Med-High to fix	R6	24 grids x 10k events unmeasured
 PTO-034	Release	1.0		Open	backlog	PWA / TWA packaging	Low-Med	Medium	R7	Native rewrite not warranted
 PTO-301	Release	1.0		Done	backlog	Test Save to disk and Open from disk on the hosted page: the system Save dialog in Chrome and Edge, the download in Safari and Firefox (ask-where-to-save on and off), a file opened back				Lief, chat 65 (PTO-113; needs PTO-029)
+PTO-328	Planner	1.0		Open	backlog	Open (the menu) asks for a Confirm before it replaces plans that hold data, and refuses a plans file whose years is not a list				Chat 75 project review (docs/reviews/project-review-1.0.md), C1, C5. Lief, chat 75: added
+PTO-329	Export	1.0		Open	backlog	Print: the print-only class leaves on afterprint, not after 400 ms; the PDF fallback's lines in Latin-1; Print checked on iPhone Safari				Chat 75 project review (docs/reviews/project-review-1.0.md), C3, C4. Lief, chat 75: added
+PTO-330	Release	1.0		Open	backlog	ptomaxxer.com: the Content-Security-Policy header tested in chat 75; the typefaces and jsPDF as files of the same host (with PTO-033)				Chat 75 project review (docs/reviews/project-review-1.0.md), C2, C12. Lief, chat 75: added
+PTO-331	Release	1.0		Open	backlog	App icon and share image: rendered options for his pick, then favicon, apple-touch-icon and og:image				Chat 75 project review (docs/reviews/project-review-1.0.md), U6. Lief, chat 75: added
+PTO-332	UX	1.0		Open	backlog	Today on the calendar: a mark, and the page opens on today's month while today is in the year shown				Chat 75 project review (docs/reviews/project-review-1.0.md), U2. Lief, chat 75: added
+PTO-333	UX	1.0		Open	backlog	Paydays drawn on the calendar only while a pay cycle is picked				Chat 75 project review (docs/reviews/project-review-1.0.md), U3. Lief, chat 75: added
+PTO-334	UX	1.0		Open	backlog	The plan tab's days off match the summary's; text on a break's band to 4.5:1; payday cells named as they read				Chat 75 project review (docs/reviews/project-review-1.0.md), U1, U4, U7. Lief, chat 75: added
+PTO-335	UX	1.0		Open	backlog	The PTO Days empty box names Auto Maxxer as the first step				Chat 75 project review (docs/reviews/project-review-1.0.md), U5. Lief, chat 75: added
 PTO-045	Release	1.1		Open	backlog	Donations link (Ko-fi / GitHub Sponsors)	Low	Low	R10	Plain footer link, not the embed widget
+PTO-336	UX	1.1		Open	backlog	One name per thing: the event states (On Planner, Maxxer, Cal), the PTO-day figures (Selected, used), Remaining and left				Chat 75 project review (docs/reviews/project-review-1.0.md), U9. Lief, chat 75: added
+PTO-337	Maintenance	1.1		Open	backlog	Hygiene: Auto-plan's unread result sentence, autoBreak, holKind, the hidden st-note text, #au-msg, the .ics line fold by octets; PTO-041 closed as built				Chat 75 project review (docs/reviews/project-review-1.0.md), C7, C10, C11. Lief, chat 75: added
+PTO-338	Planner	1.1		Open	backlog	Blackout dates: ranges where PTO may not be taken; Auto-plan and the chevrons stay out of them, a day picked by hand is flagged				Chat 75 project review (docs/reviews/project-review-1.0.md), F1. Lief, chat 75: added
+PTO-339	Export	1.1		Open	backlog	.ics: each PTO day as its own event, beside the break events				Chat 75 project review (docs/reviews/project-review-1.0.md), F7. Lief, chat 75: added
 PTO-023	UX	2.0		Open	backlog	Full accessibility review	High	Medium	UX5	WCAG 2.1 AA pass over the whole page.
 PTO-035	Planner	2.0		Open	backlog	Personal-date types + styling	Medium	Medium	S2	Birthday/anniversary/remembrance; quieter remembrance ring.
 PTO-036	Export	2.0		Open	backlog	Share link encoding the plan	Medium	Medium	C14c	Also unlocks plan comparison.
@@ -56,6 +68,11 @@ PTO-299	UX	2.0		Open	backlog	Brief user wizard or visually guided intro				Lief,
 PTO-302	UX	2.0		Open	backlog	Account: review the options, if any (an account for the plans, save and restore, a login); the menu entry removed v0.8.65				Lief, chats 58 and 65 (PTO-266, PTO-113)
 PTO-312	UX	2.0		Open	backlog	Calendar themes				Lief, chat 68
 PTO-313	Calendar	2.0		Open	backlog	Cultural grouping of events (e.g. Black History)				Lief, chat 68
+PTO-340	Planner	2.0		Open	backlog	A PTO year that starts in a month other than January (fiscal year, hire anniversary); with PTO-038				Chat 75 project review (docs/reviews/project-review-1.0.md), F2. Lief, chat 75: added
+PTO-341	Calendar	2.0		Open	backlog	The whole year on one screen: twelve small months showing the breaks; the base of PTO-047 and PTO-150				Chat 75 project review (docs/reviews/project-review-1.0.md), F3, U14. Lief, chat 75: added
+PTO-342	Planner	2.0		Open	backlog	Check a trip: a typed first and last day, its PTO cost and days off, one click to take it; with PTO-212				Chat 75 project review (docs/reviews/project-review-1.0.md), F4. Lief, chat 75: added
+PTO-343	Planner	2.0		Open	backlog	A second person's plan shown under one's own: a plans file opened as an overlay; with PTO-036				Chat 75 project review (docs/reviews/project-review-1.0.md), F5. Lief, chat 75: added
+PTO-344	Planner	2.0		Open	backlog	School breaks as ranges to plan toward; with PTO-039				Chat 75 project review (docs/reviews/project-review-1.0.md), F6. Lief, chat 75: added
 PTO-048	Planner	3.0		Open	backlog	Accrual timeline	Medium	Medium	C13d	Depends on whether PTO accrues per pay period.
 PTO-049	Release	3.0		Open	backlog	Additional languages	Low	High	C15	US bank niche
 PTO-001	UX	0.2		Done	closed	Collapsible left-panel sections			UX1	Chat 7: built.
