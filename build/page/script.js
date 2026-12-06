@@ -399,7 +399,8 @@ function buildInputs() {
   });
   // PTO-304 (Lief, chat 66): the Off/On pill is the Granted / Accrued choice (the Accruals fold until v0.8.43). A pay cycle picked while
   // Off turns accrual On with that cycle.
-  $("pc-on").addEventListener("click", () => { S.pin.mode = S.pin.mode === "accrued" ? "granted" : "accrued"; ptoChanged(); });
+  $("pc-on").addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation();   // PTO-307: on the title line; the click toggles accrual, not the panel
+    S.pin.mode = S.pin.mode === "accrued" ? "granted" : "accrued"; if (S.pin.mode === "accrued") $("p-acc").open = true; ptoChanged(); });
   for (const c of PAYCAD) $("pc-" + c).addEventListener("click", () => { S.pin.cad = c; S.pin.mode = "accrued"; ptoChanged(); });
   const pi = $("pin-pay");
   pi.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); pi.blur(); } });
@@ -429,7 +430,7 @@ function renderInputs() {
   $("pin-startn").hidden = ys === null;
   if (ys !== null) { const est = ["per", "bal"].filter(k => S.start[k] === null).map(k => k === "bal" ? "carryover" : "future PTO days");
     $("pin-startn").textContent = `From ${idxShow(ST)}: the PTO days still to come before ${ys} ends, and the balance you carry in.` + (est.length ? ` Estimated: ${est.join(" and ")}. Type your own.` : ""); }
-  $("pc-on").setAttribute("aria-pressed", acc); $("pc-on").textContent = acc ? "On" : "Off"; $("pin-payrow").hidden = !acc;   // PTO-304: while Off no pay cycle is in effect, so none reads chosen
+  $("pc-on").setAttribute("aria-pressed", acc); $("pc-on").textContent = acc ? "On" : "Off"; document.querySelector("#p-acc .pin-cad").hidden = !acc; $("acc-off").hidden = acc; $("pin-payrow").hidden = !acc;   // PTO-304: while Off no pay cycle is in effect, so none reads chosen
   for (const r of PIN_IN) {
     const own = S.bal[r.y][r.k] !== null, p = YEARS[r.x - 1], what = r.k === "grant" ? "Days per year" : "Carryover";   // PTO-288: Carryover in both modes (Balance when accrued until v0.8.s)
     // PTO-132: a year before the start has no part; the start year's row holds the period's two figures
@@ -2496,7 +2497,7 @@ function scnCopyTo(k) {
   scnKeep(); const A = SCN.list[SCN.cur], from = scnName(SCN.cur), data = A.data ? JSON.parse(JSON.stringify(A.data)) : null;
   scnArm(false); SCN.cur = k;   // PTO-240: plan k becomes the plan on screen before it is written, so the write keeps the copy
   try { applyScenario(data); } catch (e) { applyScenario(null); }
-  scnKeep(); scnToast(`Copied ${from} into ${scnName(k)}.`);
+  scnKeep();   // PTO-308 (Lief, chat 66): no message; the plan on screen says it
 }
 // Renaming is the break card's affordance (PTO-004 decision 4): click the name, type, Enter or
 // click away to keep, Escape to cancel, clear it to get the default name back.
@@ -2526,7 +2527,7 @@ $("scn-reset").addEventListener("click", ev => {
   ev.stopPropagation(); scnArm(false);
   const r = $("scn-reset");
   if (r.dataset.arm) { disarmReset(); SCN.list[SCN.cur].data = null; SCN.list[SCN.cur].name = null; applyScenario(null);   // PTO-113 (Lief, chat 65): Reset gives the plan its default name back
-    scnKeep(); scnToast(`${scnName(SCN.cur)} is back to the defaults.`); }
+    scnKeep(); }   // PTO-308: no message
   else { r.dataset.arm = 1; r.setAttribute("aria-label", `Confirm resetting ${scnName(SCN.cur)} to the defaults`); clearTimeout(r.t); r.t = setTimeout(disarmReset, 6000); }
 });
 document.addEventListener("click", ev => { disarmReset(); if (SCN.arm && !ev.target.closest("#scn")) scnArm(false); });

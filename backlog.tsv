@@ -9,7 +9,6 @@ PTO-238	UX	0.8		Open	backlog	Capitalization and empty-state wording pass: one ca
 PTO-255	Planner	0.8		Open	backlog	An On Planner event on a workday in one year and a day off in the other: Christmas Eve and New Year's Eve read On Planner with no PTO day (page test N6)				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-06. Lief, chat 56: both toggle with the Employer Holidays items
 PTO-261	UX	0.8		Open	backlog	Event origin on the page: the originator, year and link of origin.tsv shown for an event; with the attribution list (PTO-156)				Lief, chat 56: write it now. The display row PTO-122 named in chat 55; the license column is still held
 PTO-269	UX	0.8		Open	backlog	Evaluate how best to show a day's events when a day is clicked, with no right pane and no tab switch				Lief, chat 58
-PTO-307	UX	0.8		Open	backlog	PTO Accruals: a control that reads as the way to turn accrual on (the Off pill does not); mockup A switch, B checkbox pill				Lief, chat 66
 PTO-023	UX	0.9		Open	backlog	Full accessibility review	High	Medium	UX5	WCAG 2.1 AA pass over the whole page.
 PTO-025	Release	0.9		Open	backlog	Privacy policy + contact and other footer sections	High (for public release)	Low-Med	R13	All at the bottom of the page.
 PTO-052	Release	0.9		Open	backlog	Rename the tool to ptomaxxer or ptomaxxing (TBD on domain availability)	Medium	Low	NEW4	Added by Lief, chat 6.
@@ -307,6 +306,8 @@ PTO-303	UX	0.8		Done	closed	Split PTO Days: the figures head the PTO Maxxer tab;
 PTO-304	UX	0.8		Done	closed	PTO Accruals: an Off/On pill left of the pay-cycle pills in place of the Accrual Mode fold and its divider				Lief, chat 66
 PTO-305	UX	0.8		Done	closed	Day details: the date on the title line, no status pills; the Events search bar stands out; Config opens with Your Schedule, Employer Holidays and Advanced open, the Advanced panels closed				Lief, chat 66
 PTO-306	UX	0.8		Done	closed	PTO Days and PTO Accruals lose their Reset; the calendar and Day details open on 01/01 of the first year shown or the starting date, and move there when Calendar View changes				Lief, chat 66
+PTO-307	UX	0.8		Done	closed	PTO Accruals: a control that reads as the way to turn accrual on (the Off pill does not); mockup A switch, B checkbox pill				Lief, chat 66
+PTO-308	UX	0.8		Done	closed	Compare: no message after Copy to or Reset				Lief, chat 66
 PTO-158	Calendar	2.0		Merged	closed	Identify all state-specific election days	Low	Medium		Closed by Lief, chat 49: handled through filtering, PTO-185
 PTO-X01	Planner	-		Rejected	closed	Import personal dates from Google Contacts / Calendar			C12b	Lief, chat 6.
 PTO-X02	Export	-		Rejected	closed	CSV download of the request			C14b	Lief, chat 6.
