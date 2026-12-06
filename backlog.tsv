@@ -1,7 +1,7 @@
 ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note
 PTO-084	UX	0.8	3	Open	backlog	Revisit the calendar toolbar as a whole	Medium	Medium	NEW36	Added by Lief, chat 15: "It is good enough, but create a 0.8 action to revisit the toolbar UX." Filed at 0.8 because that is where the header work already sits (PTO-020, time-period selector) and w...
 PTO-114	UX	0.8	8	Open	backlog	Polish the page on all mobile screens	High	High		Lief used v0.3.m on an iPhone: much work to do. No list of defects yet.
-PTO-019	UX	0.8		Open	backlog	Open colour questions (Religious dots; green holidays vs break marker)	Low	Low	S8	Deferred in chat 3; you said keep colours as is.
+PTO-019	UX	0.8		Done	backlog	Open colour questions (Religious dots; green holidays vs break marker)	Low	Low	S8	Deferred in chat 3; you said keep colours as is.
 PTO-210	UX	0.8		Open	backlog	PTO Maxxer: evaluate a way other than clicking the centre to remove a card for Personal Reminders and Events				Lief, chat 48
 PTO-232	UX	0.8		Open	backlog	One date and range format across cards, PTO Requests and lists; a year on every date or on none				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N5; judgment; with PTO-206
 PTO-233	UX	0.8		Open	backlog	Choice pills: one resting outline for every set (the ink outline of chat 41 reaches the year and strategy pills only)				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N6; judgment
