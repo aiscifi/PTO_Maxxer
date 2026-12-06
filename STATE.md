@@ -2,13 +2,13 @@
 
 State only: what is live, where the work stands, what waits on Lief, what is known to be missing. No rules (`CLAUDE.md`), no
 history (git, `decisions/`), no row statuses (`python3 tools/pto orient`). Brought level after every publish; `pto check` caps
-it at 60 lines. Last updated: 12/05/2026, chat 67 (v0.8.50).
+it at 60 lines. Last updated: 12/05/2026, chat 67 (v0.8.51).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.8.50**, version id `1796528262-6612`. The next publish label is **v0.8.51**.
+- Live version: **v0.8.51**, version id `1796529079-a89d`. The next publish label is **v0.8.52**.
 - Every publish is in `publishes.tsv`. `v0.4.a` is the fallback page.
 
 ## Where the work stands
@@ -25,7 +25,7 @@ it at 60 lines. Last updated: 12/05/2026, chat 67 (v0.8.50).
 8. Chat 65 (v0.8.31 to v0.8.40): PTO-277, 300 validated and closed chat 66; PTO-301 (1.0) tests Save to disk; PTO-256, 125, 200, 146 closed;
    PTO-144, 128, 014, 006, 188 abandoned; PTO-156, 122 to 0.9; PTO-299 new at 0.9. PTO-271, 276, 152 rejected; PTO-211 closed.
 9. Chat 66 (v0.8.41 to v0.8.48): PTO-237 rejected, 269 abandoned, 261 to 2.0; PTO-304, 306, 307, 308 validated. PTO-303, 305 and the PTO-113, 307 readings validated chat 67.
-10. Chat 67 (v0.8.49): PTO-113, the Print window's PTO Requests section removed (K8 retired; typed break names keep, none new). PTO-019, 236 closed. v0.8.50: PTO-309; My Plan reads PTO Request Details. Awaiting his check: PTO-113, 309.
+10. Chat 67 (v0.8.49): PTO-113, the Print window's PTO Requests section removed (K8 retired; typed break names keep, none new). PTO-019, 236 closed. v0.8.50: PTO-309; My Plan reads PTO Request Details. PTO-113, 309 closed. v0.8.51: PTO-210, an x on reminder and event cards (A8). Awaiting his check: PTO-210.
 
 ## Waiting on Lief
 
