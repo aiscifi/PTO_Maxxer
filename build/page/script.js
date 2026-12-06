@@ -397,9 +397,10 @@ function buildInputs() {
       $((k === "grant" ? "mcg" : "mcc") + y).appendChild(inp); PIN_IN.push({ y, k, x, inp, note: null });
     }
   });
-  // PTO-281 (Lief, chat 62): the Accruals fold is the Granted / Accrued choice. Open is Accrued, closed is Granted.
-  const af = $("accf"); af.addEventListener("toggle", () => { const m = af.open ? "accrued" : "granted"; if (S.pin.mode !== m) { S.pin.mode = m; ptoChanged(); } });
-  for (const c of PAYCAD) $("pc-" + c).addEventListener("click", () => { S.pin.cad = c; ptoChanged(); });
+  // PTO-304 (Lief, chat 66): the Off/On pill is the Granted / Accrued choice (the Accruals fold until v0.8.43). A pay cycle picked while
+  // Off turns accrual On with that cycle.
+  $("pc-on").addEventListener("click", () => { S.pin.mode = S.pin.mode === "accrued" ? "granted" : "accrued"; ptoChanged(); });
+  for (const c of PAYCAD) $("pc-" + c).addEventListener("click", () => { S.pin.cad = c; S.pin.mode = "accrued"; ptoChanged(); });
   const pi = $("pin-pay");
   pi.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); pi.blur(); } });
   pi.addEventListener("change", () => { const v = pi.value.trim(), iso = v ? mandParse(v) : "";
@@ -428,8 +429,7 @@ function renderInputs() {
   $("pin-startn").hidden = ys === null;
   if (ys !== null) { const est = ["per", "bal"].filter(k => S.start[k] === null).map(k => k === "bal" ? "carryover" : "future PTO days");
     $("pin-startn").textContent = `From ${idxShow(ST)}: the PTO days still to come before ${ys} ends, and the balance you carry in.` + (est.length ? ` Estimated: ${est.join(" and ")}. Type your own.` : ""); }
-  if ($("accf").open !== acc) $("accf").open = acc;   // a plan kept Accrued opens the fold
-  $("accf-t").textContent = acc ? "Accrual Mode On" : "Accrual Mode Off";   // PTO-282, PTO-288 (Lief, chat 63)
+  $("pc-on").setAttribute("aria-pressed", acc); $("pin-payrow").hidden = !acc;   // PTO-304: while Off no pay cycle is in effect, so none reads chosen
   for (const r of PIN_IN) {
     const own = S.bal[r.y][r.k] !== null, p = YEARS[r.x - 1], what = r.k === "grant" ? "Days per year" : "Carryover";   // PTO-288: Carryover in both modes (Balance when accrued until v0.8.s)
     // PTO-132: a year before the start has no part; the start year's row holds the period's two figures
@@ -447,7 +447,7 @@ function renderInputs() {
     r.inp.title = !r.x || r.k === "carry" ? `${what} for ${r.y}` : own ? `Entered by you. Clear the box to go back to the ${startScaled(p) !== null ? "figure worked out from " + idxShow(ST) : "same as " + p}.` : scaled ? `Worked out from the future PTO days from ${idxShow(ST)}, as a full year. Type to change it.` : `The same as ${p}. Type to change it.`;
     if (r.note) r.note.textContent = src;
   }
-  for (const c of PAYCAD) $("pc-" + c).setAttribute("aria-pressed", S.pin.cad === c);
+  for (const c of PAYCAD) $("pc-" + c).setAttribute("aria-pressed", acc && S.pin.cad === c);
   const fixed = S.pin.cad === "monthly" || S.pin.cad === "semi";   // the pay cycle sets these paydays, so the date is shown and not entered
   const pi = $("pin-pay");
   pi.readOnly = fixed; pi.tabIndex = fixed ? -1 : 0;
