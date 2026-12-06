@@ -192,3 +192,5 @@ v0.8.61 (PTO-114): no new pattern. Below 901px the Tabs (row 37) head four panes
 v0.8.62 (PTO-324): new pattern Corner key (row 45); the Calendar Legend panel is gone from the Events tab, its legend in the Key drop.
 
 v0.8.63 (PTO-084): no new pattern. The Corner key (row 45) takes the ink fill and reads Legend.
+
+v0.8.64 (PTO-025): no new pattern. Contact & Privacy is a menu window (row 39); its reading text (`.pol`) is the body size, 13px, in ink, under the window's small caps headings, the menu item replacing the greyed Privacy Policy. PTO-023: `--field` outlines the white text fields.
