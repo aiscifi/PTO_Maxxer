@@ -1056,6 +1056,8 @@ const persDirty = p => p.mode === "rec" || persDays(p).some(i => PTO.has(i));
 // (Lief, chat 10). Cards are keyed per OCCURRENCE -- "p:<id>:<day>" -- so a recurring reminder has
 // one card per year; this drops what every one of them holds.
 function persLet(p, i) { if (PTO.has(i)) unput(i); }   // E8: a reminder that leaves a day releases its own PTO day; the rest of the break stays (D6)
+// E8: a reminder removed, by its x in Personal Reminders or on its PTO Maxxer card (A8, PTO-210).
+function persDrop(p) { for (const [i] of p.ev) persLet(p, i); unplace(p); PERS.splice(PERS.indexOf(p), 1); ptoChanged(); filtersChanged(); }
 function persPtoBtn(p) {
   const occ = persDays(p), w = persWork(p), on = persOn(p);
   let tip;
@@ -1091,9 +1093,7 @@ $("pers-form").addEventListener("submit", ev => {
 $("pers-list").addEventListener("click", ev => {
   const b = ev.target.closest("button[data-id]"); if (!b) return; const p = PERS.find(x => x.id === +b.dataset.id); if (!p) return;
   // Lief, chat 10: a PTO day created from a reminder should not outlive the reminder.
-  if (b.classList.contains("x")) {
-    for (const [i] of p.ev) persLet(p, i);
-    unplace(p); PERS.splice(PERS.indexOf(p), 1); ptoChanged(); filtersChanged(); return; }
+  if (b.classList.contains("x")) { persDrop(p); return; }
   if (b.classList.contains("ptoadd")) { const w = persWork(p); if (!w.length) return;
     const on = persOn(p);
     // A bridge picked from this reminder's own PTO Maxxer group exists because of the anchor day, so
@@ -1444,13 +1444,28 @@ function renderSugs() {
         el.appendChild(band); }
       into = band; } else band = null;
     const hd = document.createElement("h3"); hd.className = "sughead";
-    hd.textContent = G.label; into.appendChild(hd);
+    hd.textContent = G.label; cardX(G, hd); into.appendChild(hd);
     into.appendChild(sugCard(G, B));
   }
   for (const y of YEARS) if (!listed[y]) $("sugs" + y).innerHTML = none(y);
   if (sugFocus) { const [g, side, n] = sugFocus; sugFocus = null;
     const p = [...document.querySelectorAll(".sugs .pip")].find(p => p.dataset.g === g && p.dataset.side === side && p.dataset.n === n);
     if (p && !p.disabled) { if (sugQuiet) sugQuiet[3] = p; p.focus(); } else sugQuiet = null; }   // v0.7.52: the chevron clicked is gone after the redraw (C7), so nothing is left to keep quiet
+}
+// A8 (PTO-210, Lief, chat 67): the x on the title row of a reminder's or an event's card removes that card. A reminder's x is the
+// reminder's x in Personal Reminders (E8: it is removed, its PTO days released); an event's steps it down to On Calendar (E4, K4:
+// its cards go and its PTO days are released; E6, every instance). The other days of the break stay and follow D6.
+function cardX(G, hd) {
+  const kind = G.key[0]; if (kind !== "p" && kind !== "e") return;
+  let go, what;
+  if (kind === "p") { const p = PERS.find(x => x.id === +G.key.split(":")[1]); if (!p) return;
+    what = `Remove the reminder ${p.name}`; go = () => persDrop(p); }
+  else { const c = claimOf(G.day); if (!c || c.k !== "e") return;
+    what = "Take this event off the planner (On Calendar)";
+    go = () => { if (typeof c.id === "string") { cycDrop(null); US_CAL.add(c.id.slice(1)); } else { const e = BY_ID.get(c.id); if (e) setEv(e, T_ON); }
+      treeDone(); }; }
+  const x = document.createElement("button"); x.type = "button"; x.className = "x"; x.textContent = "\u00d7"; x.title = what; x.setAttribute("aria-label", `${what}: ${G.label}`);
+  x.addEventListener("click", go); hd.appendChild(x);
 }
 // THE BREAK CARD (PTO-117, PTO-195). Four chevrons, the centre, four chevrons (three until PTO-286). The centre reads days off / first day - last
 // day / PTO days. Rules in docs/pto-rules.md, section 4:

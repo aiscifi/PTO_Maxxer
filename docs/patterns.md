@@ -52,7 +52,7 @@ from "Divergences" at the foot of this file. Correct a row when the page changes
 | 21 | Action pill | A small reset beside the thing it resets | rest, hover | Your Schedule Reset (on its title line since v0.8.k); Employer Holidays Reset, and one PTO Maxxer Reset that keeps the Confirm step of row 20, in place of the Auto Maxxer and per-year ones (v0.8.w, PTO-291); Auto Maxxer Reset, the same button, and Your Maxxer's never drawn faded (v0.8.v, PTO-290); PTO Days Reset on its title line (v0.8.t, PTO-288; split in two at v0.8.42, PTO-303; both gone at v0.8.46, PTO-306); Auto-plan Reset on its title line (v0.8.l, PTO-278; removed at v0.8.p, PTO-284: the picked strategy pill, clicked again, resets); reminder Clear; Reset (Clear until v0.8.l) on the title line of Your Maxxer - <year> (PTO Maxxer - <year> until v0.8.m), the size of the other Resets at rest and reading Confirm while armed, a confirm click (row 20) that is disabled while the year holds no PTO (v0.8.k, PTO-275) | `.sdef`, `.plist .clr` |
 | 22 | Icon button | One glyph, one action | rest, hover | Swap the two weeks | `.swapwk` |
 | 23 | Text button | A low-weight action in link color | - | "+ Add a break"; "Show N more" | `.madd`, `.more-btn` |
-| 24 | Remove mark | Delete one row or card | rest, hover | Mandated row, reminder box, break card | `.mdel`, `.plist .x`, `.brk .bx` |
+| 24 | Remove mark | Delete one row or card | rest, hover | Mandated row, reminder box, the title row of a reminder's or an event's PTO Maxxer card (v0.8.51, PTO-210, the reminder box's look); break card until v0.8.49 | `.mdel`, `.plist .x`, `.sughead .x` |
 | 25 | Link | Go to a day or an outside page | underlined, thicker on hover | Day details, sources | `.links a`, `.evs a`, `.sources a` |
 
 ## Entering
