@@ -3,5 +3,8 @@
 {
   "name": "pto-maxxer",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./site" }
+  "assets": { "directory": "./site" },
+  // Lief, chat 73: only ptomaxxer.com serves the page; without these a deploy turns the workers.dev addresses back on.
+  "workers_dev": false,
+  "preview_urls": false
 }
