@@ -925,24 +925,6 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <button type="button" role="tab" data-t="maxxer" aria-selected="false" tabindex="-1">Config</button>
         <button type="button" role="tab" data-t="events" aria-selected="false" tabindex="-1">Events</button>
       </div>
-      <details class="panel" data-g="maxxer" id="p-days" open>
-        <summary><h2 class="ph"><span class="pht"><span id="h-days">PTO Days</span></span><span class="sctl phr"><button type="button" class="sdef" id="pdef" title="Put PTO Days back to the figures and the accrual settings the page opens with">Reset</button></span></h2></summary>
-        <div class="meter" id="meter" role="group" aria-label="PTO balance"></div>
-        <p class="pnote" id="pin-startn" hidden></p>
-        <details class="fold" id="accf">
-          <summary class="divlab" title="Open to plan with days that build up each payday; close to have all of a year's days on January 1"><span id="accf-t">Accrual Mode Off</span></summary>
-        <div id="pin-acc">
-          <div class="spills pin-cad" role="group" aria-label="How often you are paid">
-            <button type="button" id="pc-semi" title="Paid on the 15th and the last day of each month, or the business day before a weekend or Federal holiday">Semi-monthly</button>
-            <button type="button" id="pc-biweekly" title="Paid every two weeks">Bi-weekly</button>
-            <button type="button" id="pc-weekly" title="Paid every week">Weekly</button>
-            <button type="button" id="pc-monthly" title="Paid on the last day of each month, or the business day before a weekend or Federal holiday">Monthly</button>
-          </div>
-          <label class="mrow pin-pay" id="pin-payrow"><span class="pl">First payday</span><input type="text" class="mdate" id="pin-pay" maxlength="10" placeholder="mm/dd/yy" inputmode="numeric" autocomplete="off"></label>
-          <div class="mrow pin-pay pin-rates" id="pin-raterow" hidden><span class="prb" id="pin-rates"></span><span class="prt">Days accrued per payday</span></div>
-        </div>
-        </details>
-      </details>
       <details class="panel" data-g="maxxer" id="p-sched" open>
         <summary><h2 class="ph"><span class="pht"><span id="h-sched">Your Schedule</span></span><span class="sctl phr"><button type="button" class="swapwk" id="swapwk" title="Swap the two weeks" aria-label="Swap the two weeks">&#8645;</button><button type="button" class="sdef" id="sdef" title="Put Your Schedule back to the schedule the page opens with">Reset</button></span></h2></summary>
         <div class="week" id="week"></div>
@@ -974,8 +956,24 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 
       <!-- PTO-295 (Lief, chat 63): the three Advanced panels in Basic under Employer Holidays, in a fold closed at first; no Advanced tab -->
       <details class="advf" id="advf" data-g="maxxer">
-        <summary class="divlab" title="Click to show or hide Calendar View, Special PTO and Personal Reminders"><span>Advanced</span></summary>
+        <summary class="divlab" title="Click to show or hide PTO Accruals, Calendar View, Special PTO and Personal Reminders"><span>Advanced</span></summary>
         <div class="advb">
+        <details class="panel" data-g="maxxer" id="p-acc" open>
+          <summary><h2 class="ph"><span class="pht"><span id="h-acc">PTO Accruals</span></span><span class="sctl phr"><button type="button" class="sdef" id="acdef" title="Put PTO Accruals back as the page opens: Accrual Mode Off, semi-monthly, no first payday">Reset</button></span></h2></summary>
+          <details class="fold" id="accf">
+            <summary class="divlab" title="Open to plan with days that build up each payday; close to have all of a year's days on January 1"><span id="accf-t">Accrual Mode Off</span></summary>
+          <div id="pin-acc">
+            <div class="spills pin-cad" role="group" aria-label="How often you are paid">
+              <button type="button" id="pc-semi" title="Paid on the 15th and the last day of each month, or the business day before a weekend or Federal holiday">Semi-monthly</button>
+              <button type="button" id="pc-biweekly" title="Paid every two weeks">Bi-weekly</button>
+              <button type="button" id="pc-weekly" title="Paid every week">Weekly</button>
+              <button type="button" id="pc-monthly" title="Paid on the last day of each month, or the business day before a weekend or Federal holiday">Monthly</button>
+            </div>
+            <label class="mrow pin-pay" id="pin-payrow"><span class="pl">First payday</span><input type="text" class="mdate" id="pin-pay" maxlength="10" placeholder="mm/dd/yy" inputmode="numeric" autocomplete="off"></label>
+            <div class="mrow pin-pay pin-rates" id="pin-raterow" hidden><span class="prb" id="pin-rates"></span><span class="prt">Days accrued per payday</span></div>
+          </div>
+          </details>
+        </details>
         <details class="panel" data-g="maxxer" id="p-start" open>
           <summary><h2 class="ph"><span class="pht"><span id="h-start">Calendar View</span></span></h2></summary>
           <p class="pnote" id="st-note"></p>
@@ -1030,6 +1028,12 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         </div>
       </details>
 
+      <!-- PTO-303 (Lief, chat 66): PTO Days heads the PTO Maxxer tab; its accrual fold is PTO Accruals in Advanced -->
+      <details class="panel" data-g="max" id="p-days" open>
+        <summary><h2 class="ph"><span class="pht"><span id="h-days">PTO Days</span></span><span class="sctl phr"><button type="button" class="sdef" id="pdef" title="Put Days and Carryover back to not entered, as the page opens">Reset</button></span></h2></summary>
+        <div class="meter" id="meter" role="group" aria-label="PTO balance"></div>
+        <p class="pnote" id="pin-startn" hidden></p>
+      </details>
       <!-- PTO-291 (Lief, chat 63): one PTO Maxxer panel; Auto Maxxer and each year's Maxxer (p-sug<year>, made by the script) are its folds -->
       <details class="panel" data-g="max" id="p-max" open>
         <summary><h2 class="ph"><span class="pht"><span id="h-max">PTO Maxxer</span></span><span class="sctl phr"><button type="button" class="sdef" id="adef" title="Reset PTO Maxxer: remove every PTO day placed in the years shown and set Days to Use to All">Reset</button></span></h2></summary>
