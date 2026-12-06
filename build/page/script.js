@@ -582,7 +582,7 @@ function mandClick(k, ev) {
   ev.stopPropagation();
   const b = $("mp-" + k);
   if (b.dataset.arm || !mandChanged()) { disarmMand(); pickMand(k); return; }
-  disarmMand(); disarmClear();
+  disarmMand();
   b.dataset.arm = 1; b.setAttribute("aria-label", "Confirm replacing your breaks"); mandNote(true); b.t = setTimeout(disarmMand, 6000);
 }
 function pickMand(k) {
@@ -961,7 +961,7 @@ addEventListener("resize", fixTops);
   const shut = () => { $("menu").hidden = true; $("menu-b").setAttribute("aria-expanded", "false"); };
   $("menu-save").addEventListener("click", () => { shut(); diskSave(); });
   $("menu-open").addEventListener("click", () => { shut(); $("disk-file").value = ""; $("disk-file").click(); });
-  $("menu-print").addEventListener("click", () => { shut(); $("view").click(); $("req-print").click(); });
+  $("menu-print").addEventListener("click", () => { shut(); openReq(); });   // PTO-113 (Lief, chat 66): the Print window; each text prints from its own button
   { const cw = $("cmpwin"); cw.querySelector(".win-x").addEventListener("click", () => cw.close());   // PTO-300: Compare in the header opens the plans
     cw.addEventListener("click", ev => { if (ev.target === cw) cw.close(); }); cw.addEventListener("close", () => $("cmp-b").focus());
     $("cmp-b").addEventListener("click", () => { $("menu").hidden = true; $("menu-b").setAttribute("aria-expanded", "false"); cw.showModal(); }); }
@@ -1923,7 +1923,7 @@ function renderBlocks() {
     card.append(head, go); cards.push([x.a, 0, card]);
   }
   cards.sort((p, q) => p[0] - q[0] || p[1] - q[1]).forEach(c => el.appendChild(c[2]));
-  for (const id of ["view", "clear"]) $(id).disabled = !bl.length;
+  for (const id of ["req-copy-me", "req-print-me"]) $(id).disabled = !bl.length;
 }
 const DFULL = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 const reqDay = i => { const d = dateOf(i); return `${MSH[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()} (${DFULL[d.getDay()]})`; };
@@ -1991,36 +1991,41 @@ function planLines() {
   for (const i of [...PTO].filter(inShown).sort((a, b) => a - b)) lines.push(reqDay(i));
   return lines;
 }
-// PTO-138: View opens a window with both texts. Copy puts both on the clipboard under their headings; Print opens
-// the print dialog with only the two texts on the page. Where the viewer swallows window.print() (the Claude
-// artifact frame does: no beforeprint fires), Print saves a PDF of both instead.
-const bothLines = () => ["HR REQUEST", "", ...requestLines(), "", "", "MY PLAN", "", ...planLines().slice(2)];
+// PTO-138: the request window, the Print window since PTO-113 (Lief, chat 66): the HR request, My Plan (the summary box over the
+// text) and the PTO Requests cards. Each text has its own Copy and Print. Print opens the print dialog with only that text on the
+// page; where the viewer swallows window.print() (the Claude artifact frame does: no beforeprint fires), it saves a PDF instead.
+const SECT = { hr: { lines: () => requestLines(), head: "HR REQUEST", file: "pto-request" },
+  me: { lines: () => planLines().slice(2), head: "MY PLAN", file: "pto-plan" } };
 const reqMsg = m => { const e = $("req-msg"); e.textContent = m; clearTimeout(reqMsg.t); reqMsg.t = setTimeout(() => e.textContent = "", 5000); };
-$("view").addEventListener("click", ev => {
-  ev.stopPropagation(); disarmClear();
-  $("req-hr").textContent = requestLines().join("\n"); $("req-me").textContent = planLines().join("\n"); $("req-msg").textContent = "";
-  const w = $("reqwin"); if (w.showModal) w.showModal(); else w.setAttribute("open", "");
-});
+function fillReq() { const r = requestLines();
+  $("req-hr").textContent = r.length ? r.join("\n") : "No PTO days from today on in the year shown.";
+  $("req-me").textContent = planLines().slice(3).join("\n");
+  for (const id of ["req-copy-hr", "req-print-hr"]) $(id).disabled = !r.length; }
+function openReq() { fillReq(); renderBlocks(); $("req-msg").textContent = "";
+  const w = $("reqwin"); if (w.showModal) w.showModal(); else w.setAttribute("open", ""); }
 const closeReq = () => { const w = $("reqwin"); if (w.close) w.close(); else w.removeAttribute("open"); };
-for (const id of ["view", "clear", "req-copy", "req-print"]) $(id).addEventListener("click", ev => { if (ev.detail) ev.currentTarget.blur(); }, true);   // a pointer click leaves no focus ring behind: the blue outline read as selected. Keyboard focus is untouched
 $("reqwin-x").addEventListener("click", closeReq);
 $("reqwin").addEventListener("click", ev => { if (ev.target === $("reqwin")) closeReq(); });   // a click on the backdrop
-$("req-copy").addEventListener("click", () => {
-  const txt = bothLines().join("\n");
-  const fallback = () => { const r = document.createRange(); r.selectNodeContents($("reqwin-b")); const g = getSelection(); g.removeAllRanges(); g.addRange(r); reqMsg("Both texts are selected. Press Ctrl+C (or Cmd+C) to copy."); };
-  try { navigator.clipboard.writeText(txt).then(() => reqMsg("Copied both texts."), fallback); } catch (e) { fallback(); }
-});
-const disarmClear = () => { const c = $("clear"); if (!c.dataset.arm) return; delete c.dataset.arm; c.removeAttribute("aria-label"); clearTimeout(c.t); $("toast").textContent = ""; };
-$("clear").addEventListener("click", ev => {
-  ev.stopPropagation();
-  const c = $("clear");
-  const yw = [...YF.sug].sort().join(" and ");   // PTO-204: the year shown; the other year's PTO stays
-  if (c.dataset.arm) { [...PTO].filter(i => !isPast(i) && inShown(i)).forEach(unclick); brkPrune();   /* K7: every PTO day is cleared as if clicked; PTO-241: a past day stays */ selDay = null; curBreak = null; disarmClear(); ptoChanged(); toast(`All ${yw} PTO cleared.`); }
-  else { c.dataset.arm = 1; c.setAttribute("aria-label", `Confirm clearing all ${yw} PTO`); toast(`Click Confirm to clear all ${yw} PTO, or anywhere else to cancel.`); clearTimeout(c.t); c.t = setTimeout(disarmClear, 6000); }
-});
+for (const k of Object.keys(SECT)) {
+  for (const id of [`req-copy-${k}`, `req-print-${k}`]) $(id).addEventListener("click", ev => { if (ev.detail) ev.currentTarget.blur(); }, true);   // a pointer click leaves no focus ring behind
+  $(`req-copy-${k}`).addEventListener("click", () => {
+    const txt = SECT[k].lines().join("\n"), name = k === "hr" ? "The HR request" : "Your plan";
+    const fallback = () => { const r = document.createRange(); r.selectNodeContents($(`req-${k}`)); const g = getSelection(); g.removeAllRanges(); g.addRange(r); reqMsg(`${name} is selected. Press Ctrl+C (or Cmd+C) to copy.`); };
+    try { navigator.clipboard.writeText(txt).then(() => reqMsg(`${name} is copied.`), fallback); } catch (e) { fallback(); }
+  });
+  $(`req-print-${k}`).addEventListener("click", async () => {
+    const b = $(`req-print-${k}`); let fired = false; const mark = () => { fired = true; };
+    window.addEventListener("beforeprint", mark, { once: true });
+    document.body.classList.add("printreq"); document.body.dataset.ps = k;
+    try { window.print(); } catch (e) {}
+    await new Promise(r => setTimeout(r, 400));
+    window.removeEventListener("beforeprint", mark); document.body.classList.remove("printreq"); delete document.body.dataset.ps;
+    if (fired) return;
+    b.disabled = true; b.textContent = "Preparing…"; await printPdf(k); b.disabled = false; b.textContent = "Print";
+  });
+}
 // backing out: Escape, or a click anywhere else
-document.addEventListener("click", disarmClear);
-document.addEventListener("keydown", ev => { if (ev.key === "Escape") { disarmClear(); disarmMand(); } });
+document.addEventListener("keydown", ev => { if (ev.key === "Escape") disarmMand(); });
 let dl = null;
 // The Claude viewer needs its downloads capability; on the open web a Blob + <a download> does the same job.
 (async () => { try { dl = await window.claude?.use?.("downloads"); } catch (e) { dl = null; } renderBlocks(); })();
@@ -2044,30 +2049,52 @@ function loadPdfLib() {
   return jspdf || (jspdf = new Promise((ok, no) => { const s = document.createElement("script");
     s.src = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"; s.onload = () => ok(window.jspdf); s.onerror = () => { jspdf = null; no(); }; document.head.appendChild(s); }));
 }
-async function printPdf() {
+async function printPdf(k) {
   try {
-    const { jsPDF } = await loadPdfLib(), doc = new jsPDF({ unit: "pt", format: "letter" });
-    const heads = new Set(["HR REQUEST", "MY PLAN"]); let y = 72;
+    const { jsPDF } = await loadPdfLib(), doc = new jsPDF({ unit: "pt", format: "letter" }); let y = 72;
     doc.setFontSize(11);
-    for (const l of bothLines()) {
-      if (l === "MY PLAN") { doc.addPage(); y = 72; }
+    for (const l of [SECT[k].head, "", ...SECT[k].lines()]) {
       if (y > 720) { doc.addPage(); y = 72; }
-      doc.setFont("helvetica", heads.has(l) ? "bold" : "normal");
+      doc.setFont("helvetica", l === SECT[k].head ? "bold" : "normal");
       for (const w of l ? doc.splitTextToSize(l, 468) : [""]) { if (y > 720) { doc.addPage(); y = 72; } if (w) doc.text(w, 72, y); y += w ? 16 : 10; }   // PTO-245: a long line wraps inside the 1-inch margins
     }
-    await offer(`pto-request-${[...new Set([...PTO].map(yearOf))].sort().join("-")}.pdf`, doc.output("arraybuffer"), "The print dialog isn't available here, so a PDF was saved. Open it to print.");
+    await offer(`${SECT[k].file}-${[...YF.sug].sort().join("-")}.pdf`, doc.output("arraybuffer"), "The print dialog isn't available here, so a PDF was saved. Open it to print.");
   } catch (e) { reqMsg("Couldn't print here. Use Copy."); }
 }
-$("req-print").addEventListener("click", async () => {
-  const b = $("req-print"); let fired = false; const mark = () => { fired = true; };
-  window.addEventListener("beforeprint", mark, { once: true });
-  document.body.classList.add("printreq");
-  try { window.print(); } catch (e) {}
-  await new Promise(r => setTimeout(r, 400));
-  window.removeEventListener("beforeprint", mark); document.body.classList.remove("printreq");
-  if (fired) return;
-  b.disabled = true; b.textContent = "Preparing…"; await printPdf(); b.disabled = false; b.textContent = "Print";
-});
+// PTO-113 (Lief, chat 66): Export writes the breaks shown as all-day events, in the three formats calendars import most:
+// iCalendar (.ics: Apple, Outlook, Google and most others) and the CSV columns Google Calendar and Outlook each read.
+// The CSVs are plain ASCII, as the request texts are, so a curly quote or a dash survives Outlook's import.
+const ymd = i => { const d = dateOf(i); return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`; };
+const mdy = i => { const d = dateOf(i); return `${String(d.getMonth() + 1).padStart(2, "0")}/${String(d.getDate()).padStart(2, "0")}/${d.getFullYear()}`; };
+const ascii = t => t.replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[\u2013\u2014]/g, "-").replace(/\u00b7/g, "-").replace(/\u2026/g, "...").normalize("NFKD").replace(/[^\x20-\x7e\n]/g, "");
+function calEvents() { return shownBreaks().map(x => { const n = x.b - x.a + 1;
+  const s = `${plural(x.p.length, "PTO day")} -> ${plural(n, "day")} off (${multTxt(n, x.p.length)})`, ds = x.p.slice().sort((p, q) => p - q).map(reqDay);
+  return { t: brkTitle(x), a: x.a, b: x.b, d: [s, "PTO days:", ...ds].join("\n"), c: ascii(`${s}. PTO days: ${ds.join("; ")}`) }; }); }   // c: one line for the CSVs
+function calFile(kind) {
+  const ev = calEvents(), yrs = [...YF.sug].sort().join("-");
+  if (!ev.length) { toast(`No breaks in ${[...YF.sug].sort().join(" and ")} to export.`); return; }
+  const csv = rows => rows.map(r => r.map(v => /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v).join(",")).join("\r\n") + "\r\n";
+  let name, data, type = "text/csv";
+  if (kind === "ics") {
+    const esc = t => t.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+    const fold = l => { const o = []; while (l.length > 74) { o.push(l.slice(0, 74)); l = " " + l.slice(74); } o.push(l); return o.join("\r\n"); };
+    const now = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
+    const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//PTO Maxxer//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"];
+    for (const e of ev) L.push("BEGIN:VEVENT", `UID:${ymd(e.a)}-${ymd(e.b)}@pto-maxxer`, `DTSTAMP:${now}`, `DTSTART;VALUE=DATE:${ymd(e.a)}`, `DTEND;VALUE=DATE:${ymd(e.b + 1)}`,
+      `SUMMARY:${esc(e.t)}`, `DESCRIPTION:${esc(e.d)}`, "TRANSP:OPAQUE", "X-MICROSOFT-CDO-BUSYSTATUS:OOF", "END:VEVENT");
+    L.push("END:VCALENDAR"); name = `PTO Maxxer breaks ${yrs}.ics`; data = L.map(fold).join("\r\n") + "\r\n"; type = "text/calendar";
+  } else if (kind === "gcsv") {   // Google: an all-day event's End Date is its last day
+    name = `PTO Maxxer breaks ${yrs} Google.csv`;
+    data = csv([["Subject", "Start Date", "Start Time", "End Date", "End Time", "All Day Event", "Description", "Private"],
+      ...ev.map(e => [ascii(e.t), mdy(e.a), "", mdy(e.b), "", "True", e.c, "True"])]);
+  } else {   // Outlook writes an all-day event as midnight to midnight, the End Date the day after; Show time as 3 is Out of Office
+    name = `PTO Maxxer breaks ${yrs} Outlook.csv`;
+    data = csv([["Subject", "Start Date", "Start Time", "End Date", "End Time", "All day event", "Reminder on/off", "Description", "Show time as"],
+      ...ev.map(e => [ascii(e.t), mdy(e.a), "12:00:00 AM", mdy(e.b + 1), "12:00:00 AM", "True", "False", e.c, "3"])]);
+  }
+  offer(name, new TextEncoder().encode(data).buffer, `Saved ${name}: ${plural(ev.length, "break")}.`, type);
+}
+for (const [id, k] of [["cal-ics", "ics"], ["cal-gcsv", "gcsv"], ["cal-ocsv", "ocsv"]]) $(id).addEventListener("click", () => calFile(k));
 // ---------- search ----------
 const ALL = []; BYDAY.forEach((day, k) => day.forEach(e => ALL.push({ i: k - OFF, e, k: (e.n + " " + (e.al || []).join(" ") + " " + (e.plF || e.plS || placeOf(e))).toLowerCase() })));
 $("q").addEventListener("input", () => {
@@ -2169,16 +2196,14 @@ function paintTheme() {
   const d = isDark(), b = $("theme"), tip = `${d ? "Dark" : "Light"} theme. Switch to ${d ? "light" : "dark"}.`;
   b.querySelector("use").setAttribute("href", d ? "#i-moon" : "#i-sun");
   b.title = tip; b.setAttribute("aria-label", tip);
-  $("menu-dark").setAttribute("aria-checked", d); $("menu-dark-s").textContent = d ? "On" : "Off";   // PTO-266: the menu's Dark Mode mirrors the toggle
 }
 $("theme").addEventListener("click", () => { ROOT.dataset.theme = isDark() ? "light" : "dark"; paintTheme(); renderDetail(); });
 // PTO-266: the header menu. Opens below its button; closes on a second click, Escape, a click outside or a live entry.
-// The greyed entries (aria-disabled) do nothing until v0.9; Dark Mode is the same switch as the toggle beside it.
+// The greyed entries (aria-disabled) do nothing until v0.9. Dark Mode left the menu at chat 66 (PTO-113): the toggle beside it carries it.
 { const B = $("menu-b"), M = $("menu"), items = () => [...M.querySelectorAll("button")];
   const shut = focus => { if (M.hidden) return; M.hidden = true; B.setAttribute("aria-expanded", "false"); if (focus) B.focus(); };
   const open = () => { M.hidden = false; B.setAttribute("aria-expanded", "true"); items()[0].focus(); };
   B.addEventListener("click", () => M.hidden ? open() : shut(false));
-  $("menu-dark").addEventListener("click", () => { $("theme").click(); shut(true); });
   M.addEventListener("keydown", ev => { const l = items(), i = l.indexOf(document.activeElement);
     if (ev.key === "Escape") { ev.preventDefault(); shut(true); }
     else if (ev.key === "ArrowDown" || ev.key === "ArrowUp") { ev.preventDefault(); l[(i + (ev.key === "ArrowDown" ? 1 : l.length - 1)) % l.length].focus(); }
@@ -2391,7 +2416,7 @@ function applyScenario(d) {
   BRKNAME.clear(); for (const e of arr(d.brk)) if (Array.isArray(e) && e[1] && typeof e[1].name === "string")
     BRKNAME.set(e[0], { name: e[1].name, days: arr(e[1].days).slice(), user: !!e[1].user, pers: !!e[1].pers });
   AUTOUNDO = null; STPREV = null;   // PTO-244: the state schedule's way back belongs to the plan it was taken in
-  selDay = null; curBreak = null; candDays = new Set(); disarmClear();
+  selDay = null; curBreak = null; candDays = new Set();
   viewYears(ST !== null ? [startYear()] : [...YS]); PGL.clear(); KEEP.clear(); prune(); renderStart(); renderSchedule(); ptoChanged(); filtersChanged(); requestAnimationFrame(startShow);
 }
 const scnSerial = () => JSON.stringify({ v: 1, years: YEARS, cur: SCN.cur, theme: ROOT.dataset.theme || null, list: SCN.list });
@@ -2498,10 +2523,10 @@ $("scn").addEventListener("click", ev => {
   if (SCN.arm) { if (k !== SCN.cur) scnCopyTo(k); else scnArm(false); return; }
   if (k === SCN.cur) scnRename(k); else scnShow(k);
 });
-$("scn-copy").addEventListener("click", ev => { ev.stopPropagation(); disarmReset(); disarmClear(); scnArm(!SCN.arm); });
+$("scn-copy").addEventListener("click", ev => { ev.stopPropagation(); disarmReset(); scnArm(!SCN.arm); });
 // Reset uses the Clear all pattern: the button asks once, and a second press does it.
 $("scn-reset").addEventListener("click", ev => {
-  ev.stopPropagation(); scnArm(false); disarmClear();
+  ev.stopPropagation(); scnArm(false);
   const r = $("scn-reset");
   if (r.dataset.arm) { disarmReset(); SCN.list[SCN.cur].data = null; SCN.list[SCN.cur].name = null; applyScenario(null);   // PTO-113 (Lief, chat 65): Reset gives the plan its default name back
     scnKeep(); scnToast(`${scnName(SCN.cur)} is back to the defaults.`); }
@@ -2519,7 +2544,7 @@ const scnToast = m => { const es = document.querySelectorAll("dialog[open] .scn-
 const diskDefault = () => { const t = new Date(), pad = n => String(n).padStart(2, "0"); return `PTO Maxxer plans ${YEARS.join("-")} ${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}.json`; };
 const topLevel = () => { try { return window.self === window.top; } catch (e) { return false; } };
 async function diskSave() {
-  scnArm(false); disarmReset(); disarmClear(); scnKeep();
+  scnArm(false); disarmReset(); scnKeep();
   if (window.showSaveFilePicker && topLevel()) {
     try { const h = await window.showSaveFilePicker({ suggestedName: diskDefault(), types: [{ description: "PTO Maxxer plans", accept: { "application/json": [".json"] } }] });
       const w = await h.createWritable(); await w.write(scnSerial()); await w.close(); return; }
@@ -2596,7 +2621,7 @@ function diagReport() {
   const d = el => el ? `${el.tagName.toLowerCase()}${el.id ? "#" + el.id : ""}${typeof el.className === "string" && el.className ? "." + el.className.trim().split(/\s+/).join(".") : ""}` : "nothing";
   const out = [`PTO Maxxer ${BUILD} state report, ${new Date().toLocaleString("en-US")}`, `window ${innerWidth} x ${innerHeight}, zoom ${Math.round(devicePixelRatio * 100) / 100}, body class "${document.body.className}", left tab ${$("lpane").dataset.tab || "-"}`,
     `focus on ${d(document.activeElement)}; request window ${$("reqwin").open ? "open" : "closed"}; inert: ${[...document.querySelectorAll("[inert]")].map(d).join(", ") || "none"}; scenario ${SCN.cur}${SCN.arm ? " (copy armed)" : ""}`];
-  for (const sel of ["#scn > :nth-child(2)", "#scn-copy", "#scn-reset", "#cmp-b", "#theme", "#menu-b", "#menu-save", "#view", "#clear", "#ph-left", "#ltabs [data-t=max]"]) {
+  for (const sel of ["#scn > :nth-child(2)", "#scn-copy", "#scn-reset", "#cmp-b", "#theme", "#menu-b", "#menu-save", "#ph-left", "#ltabs [data-t=max]"]) {
     const e = document.querySelector(sel); if (!e) { out.push(`${sel}: not on the page`); continue; }
     const r = e.getBoundingClientRect(), c = getComputedStyle(e), x = r.left + r.width / 2, y = r.top + r.height / 2;
     const stack = document.elementsFromPoint(x, y), top = stack[0], ok = top && (top === e || e.contains(top));
