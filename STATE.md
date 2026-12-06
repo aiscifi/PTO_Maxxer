@@ -2,13 +2,13 @@
 
 State only: what is live, where the work stands, what waits on Lief, what is known to be missing. No rules (`CLAUDE.md`), no
 history (git, `decisions/`), no row statuses (`python3 tools/pto orient`). Brought level after every publish; `pto check` caps
-it at 60 lines. Last updated: 12/05/2026, chat 68 (v0.8.54).
+it at 60 lines. Last updated: 12/05/2026, chat 68 (v0.8.55).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.8.54**, version id `1796561730-5334`. The next publish label is **v0.8.55**.
+- Live version: **v0.8.55**, version id `1796562509-ced2`. The next publish label is **v0.8.56**.
 - Every publish is in `publishes.tsv`. `v0.4.a` is the fallback page.
 
 ## Where the work stands
@@ -27,8 +27,9 @@ it at 60 lines. Last updated: 12/05/2026, chat 68 (v0.8.54).
 9. Chat 66 (v0.8.41 to v0.8.48): PTO-237 rejected, 269 abandoned, 261 to 2.0; PTO-304, 306, 307, 308 validated.
 10. Chat 67 (v0.8.49 to v0.8.52), validated and closed: PTO-113 (Print: no PTO Requests, K8 retired; PTO Request Details), 309, 210 (A8), 232;
    PTO-019, 236 closed as is; PTO-303, 305 validated.
-11. Chat 68 (v0.8.53, v0.8.54): PTO-233 (pills rest in the ink outline), 310 (card centre, no year), 311 (PTO Accruals opens on its
-   title line alone) await his check. PTO-234 kept as built. PTO-312, 313 new at 2.0.
+11. Chat 68 (v0.8.53 to v0.8.55): PTO-233 (pills rest in ink), 310 (card centre, no year), 311 (Accruals opens on its title line),
+   314 (pay cycle is the accrual switch), 315 (year dividers) await his check. PTO-234 kept. PTO-312, 313 new at 2.0.
+   Reported, his word: PTO-316 (Hand days beside a card: D7, reversal offered); PTO-211 reopened (year-end break boxed twice).
    Open in 0.8: PTO-084, 114, 238, 255.
 
 ## Waiting on Lief
