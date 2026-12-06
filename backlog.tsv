@@ -1,7 +1,6 @@
 ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note
 PTO-084	UX	0.8	3	Open	backlog	Revisit the calendar toolbar as a whole	Medium	Medium	NEW36	Added by Lief, chat 15: "It is good enough, but create a 0.8 action to revisit the toolbar UX." Filed at 0.8 because that is where the header work already sits (PTO-020, time-period selector) and w...
 PTO-114	UX	0.8	8	Open	backlog	Polish the page on all mobile screens	High	High		Lief used v0.3.m on an iPhone: much work to do. No list of defects yet.
-PTO-323	UX	0.8		Done	backlog	A click on a PTO Maxxer card's centre brings the calendar to that card, a holiday card with nothing to release included				Lief, chat 68
 PTO-023	UX	0.9		Open	backlog	Full accessibility review	High	Medium	UX5	WCAG 2.1 AA pass over the whole page.
 PTO-025	Release	0.9		Open	backlog	Privacy policy + contact and other footer sections	High (for public release)	Low-Med	R13	All at the bottom of the page.
 PTO-052	Release	0.9		Open	backlog	Rename the tool to ptomaxxer or ptomaxxing (TBD on domain availability)	Medium	Low	NEW4	Added by Lief, chat 6.
@@ -323,6 +322,7 @@ PTO-318	UX	0.8		Done	closed	PTO Days: a Reset again (removed at PTO-306)				Lief
 PTO-319	UX	0.8		Done	closed	Auto Maxxer: no result line after a strategy pill				Lief, chat 68
 PTO-320	UX	0.8		Done	closed	PTO Days: the PTO Request Details summary, a click opens the Print window at PTO Request Details				Lief, chat 68
 PTO-321	UX	0.8		Done	closed	PTO Days frozen at the top of the PTO Maxxer tab; Auto Maxxer and PTO Maxxer scroll under it				Lief, chat 68
+PTO-323	UX	0.8		Done	closed	A click on a PTO Maxxer card's centre brings the calendar to that card, a holiday card with nothing to release included				Lief, chat 68
 PTO-158	Calendar	2.0		Merged	closed	Identify all state-specific election days	Low	Medium		Closed by Lief, chat 49: handled through filtering, PTO-185
 PTO-X01	Planner	-		Rejected	closed	Import personal dates from Google Contacts / Calendar			C12b	Lief, chat 6.
 PTO-X02	Export	-		Rejected	closed	CSV download of the request			C14b	Lief, chat 6.
