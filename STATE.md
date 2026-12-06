@@ -2,13 +2,13 @@
 
 State only: what is live, where the work stands, what waits on Lief, what is known to be missing. No rules (`CLAUDE.md`), no
 history (git, `decisions/`), no row statuses (`python3 tools/pto orient`). Brought level after every publish; `pto check` caps
-it at 60 lines. Last updated: 12/05/2026, chat 65 (v0.8.38).
+it at 60 lines. Last updated: 12/05/2026, chat 65 (v0.8.39).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.8.38**, version id `1796515015-627f`. The next publish label is **v0.8.39**.
+- Live version: **v0.8.39**, version id `1796515766-2c7e`. The next publish label is **v0.8.40**.
 - Every publish is in `publishes.tsv`. `v0.4.a` is the fallback page.
 
 ## Where the work stands
@@ -17,12 +17,12 @@ it at 60 lines. Last updated: 12/05/2026, chat 65 (v0.8.38).
 2. PTO-122 (0.9 since chat 65): origin search complete (chat 55), `build/source/origin.tsv`, not read by the build; license column held.
 3. PTO-218 (2.0) is the scheduled pull; a one-time task rechecks West Virginia on 12/06/2026. 4. Chat 57 (v0.7.77): PTO-263 curation rows 1772 to 1796; Discovery Day is Yukon's alone (untag action, row 1771).
    PTO-241 (v0.7.78): past PTO days stay; the HR request lists today on; wholly past cards are not listed. No 0.7 row is open.
-5. `list_files` reports the page inside the artifact's 546-byte shell: its sha256 is not `publish-prep`'s; the size is 546 bytes more (again at v0.8.h to v0.8.38).
+5. `list_files` reports the page inside the artifact's 546-byte shell: its sha256 is not `publish-prep`'s; the size is 546 bytes more (again at v0.8.h to v0.8.39).
 6. Chats 60 to 62 (v0.8.e to v0.8.s): tabs Basic, Advanced, Events, Save; PTO-270, 272 to 275, 278 to 286 Done. PTO-287 (v0.8.s,
    validated chat 65): Valentine's Day Major, Election Day On Calendar. The sweep ran once by mistake: I7 chevron cases on 2-2-3, not traced.
 7. Chat 63 (v0.8.t to v0.8.30, validated chat 65): PTO-288, 289 (PTO Days: Reset, Accrual Mode, rate boxes); PTO-290 to 292 (Holidays in Basic; one PTO Maxxer panel; sliders); PTO-293, 294 (state's days under the state, Add / Clear; rows box, date, name); PTO-295 (PTO Maxxer tab, Advanced fold in Basic, Event configuration and Sources and Notes in the menu); PTO-296 (Plans and PTO Requests to the menu as Save and Export, no Save tab; both to be reviewed later); PTO-297 (tabs PTO Maxxer, Config, Events; Legend above Day details); PTO-298 (opens on PTO Maxxer). Tabs now PTO Maxxer, Config, Events; menu Save, Export, Event configuration, Sources and Notes.
-8. Chat 65 (v0.8.31 to v0.8.38): PTO-277 (stripe) and PTO-113 (Save Settings: Save to disk by the system dialog or download, Open from disk,
-   Compare greyed for 2.0 as PTO-300, Reset restores the name; Print / Export) awaiting his check; PTO-256 closed (no year in the lead-in name); PTO-125 closed (year divider 28px bold, blue).
+8. Chat 65 (v0.8.31 to v0.8.39): PTO-277 (stripe), PTO-113 (Save Settings: Save to disk, Open from disk; Print / Export) and PTO-300
+   (Compare in the header opens the plans, Copy to, a greyed Compare, Reset) awaiting his check; PTO-301 (1.0) tests Save to disk; PTO-256 closed (no year in the lead-in name); PTO-125 closed (year divider 28px bold, blue).
    PTO-200 closed (its card removed at v0.8.34; the icon stays); PTO-146 closed (the picker removed). PTO-144, 128, 014, 006, 188 abandoned;
    PTO-156, 122 to 0.9; PTO-299 new at 0.9 (brief wizard or guided intro, beside PTO-056).
    PTO-271, 276, 152 rejected; PTO-211 not reproduced, closed. Every finished row is on the Closed tab (his word, chat 65).
