@@ -1220,14 +1220,9 @@ $("year").addEventListener("click", ev => {
 const SKY = new Set(["sky/Seasons and Sky"]);   // the astronomical leaves, for the order of Day details
 function renderDetail() {
   const el = $("detail");
-  if (selDay === null) { el.innerHTML = ""; return; }   // no stale day once nothing is selected
-  const i = selDay, bk = holAt(i), tags = [];
-  if (bk) tags.push(`<span class="tag legal">${holKind(bk)}</span>`);
-  else if (schedOff(i)) tags.push(`<span class="tag">Regular day off</span>`);
-  else if (MAND.has(i)) tags.push(`<span class="tag">Leave/Shutdown \u00b7 ${esc(MAND.get(i))}</span>`);
-  if (PRE.has(i)) tags.push(`<span class="tag">Pre-approved PTO</span>`);
-  else if (!dayOff(i)) tags.push(`<span class="tag">${viewOnly(i) || !YS.has(yearOf(i)) ? "View only" : "Workday"}</span>`);
-  if (accrual().pay.has(i)) tags.push(`<span class="tag pay">${svgIcon("moneybag")} Payday</span>`);   // Lief, 11/22
+  if (selDay === null) { el.innerHTML = ""; $("detail-date").textContent = ""; return; }   // no stale day once nothing is selected
+  const i = selDay;
+  $("detail-date").textContent = fmt(i, true);   // PTO-305 (Lief, chat 66): the date on the title line, right justified; the status pills are gone
   const all = at(i).filter(e => !e.bank || bankShown(e.bank));
   // PTO-143 (Lief, chat 29): the days in categories not shown on the calendar are listed in full, no click, with
   // the astronomical and religious ones first and Fun & novelty last; the other categories keep their order.
@@ -1237,8 +1232,7 @@ function renderDetail() {
   const stw = e => ST_WORD(visible(e) ? dispTier(e) : T_OFF);
   const li = (e, x) => { const ic = iconFor(e), l = linkOf(e), can = e instanceof Ent, mk = CUR !== null && CURD === i && keyOf(e) === CUR;   // PTO-181: the row marked in an Events list
     return `<li class="t${visible(e) ? dispTier(e) : e.tier ?? 3}${can ? " step" : ""}${mk ? " cur" : ""}"${can ? ` data-ev="${e.id}"` : ""}${e.al ? ` title="Also listed as: ${esc(e.al.join("; "))}"` : ""}><span class="sw" style="--c:var(${TOPC[e.top]})"></span><span class="en">${ic ? svgIcon(ic) : ""}${l ? aLink(l, esc(e.n)) : esc(e.n)}${srcTag(e)}</span>${e.pers ? "" : `<span class="stw">${stw(e)}</span>`}</li>`; };
-  el.innerHTML = `<h3>${fmt(i, true)}</h3><div class="status">${tags.join("")}</div>
-    ${vis.length ? `<ul class="evs">${vis.map(li).join("")}</ul>` : ""}
+  el.innerHTML = `${vis.length || hid.length ? "" : `<p class="pnote">No events on this day.</p>`}${vis.length ? `<ul class="evs">${vis.map(li).join("")}</ul>` : ""}
     ${hid.length ? `<h4 class="more-h">${hid.length} more, not on the calendar</h4><ul class="evs">${hid.map(li).join("")}</ul>` : ""}`;
   // PTO-174 (Lief, chat 37), PTO-190: a click on an event's row steps that one event: Off, On calendar, Major, Official, Off. The name is still a link.
   el.querySelectorAll("li.step").forEach(n => n.addEventListener("click", ev => { if (ev.target.closest("a")) return;

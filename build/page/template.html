@@ -653,7 +653,11 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .lg.leave, .day.leave { background: color-mix(in srgb, var(--leave) 30%, var(--surface)); border: 2px solid var(--leave); } .day.leave .n { color: var(--ink); }
 /* PTO-151: search heads the Events tab; the page's notes are a panel there */
 .left > .search { flex: none; max-width: none; } .left > .search input { padding: 9px 10px; }   /* PTO-234: the height of the date and name entries */
-.left > .search input:focus-visible { outline-offset: -2px; }   /* PTO-161: the ring stays inside the bar; outside, the pane edge cut it and it read wider than the panels */
+.left > .search input:focus-visible { outline-offset: -2px; }
+/* PTO-305 (Lief, chat 66): the search bar stands out the usual way: a magnifier at the left and the Button's 1.5px ink outline (row 18),
+   not the yellow, which is the page's own-entry color (row 26) */
+.left > .search .sq { position: absolute; left: 11px; top: 13px; width: 16px; height: 16px; color: var(--ink); pointer-events: none; }
+.left > .search input { padding-left: 34px; border: 1.5px solid var(--ink); }   /* PTO-161: the ring stays inside the bar; outside, the pane edge cut it and it read wider than the panels */
 @media (min-width: 901px) { .left:not([data-tab="events"]) > .search { display: none; } }
 .panel .sources { margin-top: 8px; max-width: none; }
 /* PTO-151: Copy to, Reset and the theme button stand as tall as the plan boxes, with more room between */
@@ -814,6 +818,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
   body.printreq .win-b pre { background: none; padding: 0; font-size: 11pt; color: #000; }
 }
 .detail h3 { font-size: 18px; }
+.ph .ddate { align-self: baseline; font-family: var(--f-body); font-size: 15px; font-weight: 600; white-space: nowrap; }   /* PTO-305: Day details' date on its title line */
 .status { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0 4px; }
 .tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--line); }
 .tag.legal { background: var(--c-legal); border-color: var(--c-legal); color: var(--legal-ink); }
@@ -943,7 +948,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
       </details>
 
       <!-- PTO-290 (Lief, chat 63): Employer Holidays in Basic, between Your Schedule and Auto Maxxer; each year's list and Your State are folds -->
-      <details class="panel" data-g="maxxer" id="p-legal">
+      <details class="panel" data-g="maxxer" id="p-legal" open>
         <summary><h2 class="ph"><span class="pht"><span id="h-legal">Employer Holidays</span></span><span class="sctl phr"><button type="button" class="sdef" id="hdef" title="Put Employer Holidays back to Federal with no state, as the page opens">Reset</button></span></h2></summary>
         <div class="pkgs" id="hpkg" role="group" aria-label="Employer holiday package"></div>
         <div class="legal" id="legal"></div>
@@ -954,11 +959,12 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         </details>
       </details>
 
-      <!-- PTO-295 (Lief, chat 63): the three Advanced panels in Basic under Employer Holidays, in a fold closed at first; no Advanced tab -->
-      <details class="advf" id="advf" data-g="maxxer">
+      <!-- PTO-295 (Lief, chat 63): the Advanced panels in Config under Employer Holidays; no Advanced tab. PTO-305 (Lief, chat 66): the fold opens
+           on load with its panels closed; Your Schedule and Employer Holidays open, their folds closed -->
+      <details class="advf" id="advf" data-g="maxxer" open>
         <summary class="divlab" title="Click to show or hide PTO Accruals, Calendar View, Special PTO and Personal Reminders"><span>Advanced</span></summary>
         <div class="advb">
-        <details class="panel" data-g="maxxer" id="p-acc" open>
+        <details class="panel" data-g="maxxer" id="p-acc">
           <summary><h2 class="ph"><span class="pht"><span id="h-acc">PTO Accruals</span></span><span class="sctl phr"><button type="button" class="sdef" id="acdef" title="Put PTO Accruals back as the page opens: Accrual Mode Off, semi-monthly, no first payday">Reset</button></span></h2></summary>
           <!-- PTO-304 (Lief, chat 66): the Off/On pill in place of the Accrual Mode fold and its divider -->
           <div id="pin-acc">
@@ -973,7 +979,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
             <div class="mrow pin-pay pin-rates" id="pin-raterow" hidden><span class="prb" id="pin-rates"></span><span class="prt">Days accrued per payday</span></div>
           </div>
         </details>
-        <details class="panel" data-g="maxxer" id="p-start" open>
+        <details class="panel" data-g="maxxer" id="p-start">
           <summary><h2 class="ph"><span class="pht"><span id="h-start">Calendar View</span></span></h2></summary>
           <p class="pnote" id="st-note"></p>
           <div class="spills start-mode" id="st-pills" role="group" aria-label="The year shown, or where the plan starts">
@@ -1045,6 +1051,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
       </details>
 
       <div class="search" data-g="events">
+        <svg class="sq" aria-hidden="true" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.4 10.4 14 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
         <input id="q" type="search" placeholder="Find a day: pizza, Diwali, Japan…" aria-label="Search all days" autocomplete="off">
         <div class="results" id="results" hidden></div>
       </div>
@@ -1064,7 +1071,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
       </details>
       <!-- PTO-297 (Lief, chat 63): Day details under Calendar Legend; both open -->
       <details class="panel" data-g="events" id="p-detail" open>
-        <summary><h2 class="ph"><span class="pht"><span id="h-detail">Day details</span></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht"><span id="h-detail">Day details</span></span><span class="phr ddate" id="detail-date"></span></h2></summary>
         <section class="detail" id="detail" aria-live="polite"></section>
       </details>
     </aside>

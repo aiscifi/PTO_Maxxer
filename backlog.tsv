@@ -304,6 +304,7 @@ PTO-298	UX	0.8		Done	closed	The page opens on the PTO Maxxer tab
 PTO-300	UX	0.8		Done	closed	Compare plans side by side (the Compare button in Save Settings, greyed since v0.8.36)				Lief, chat 65 (PTO-113)
 PTO-303	UX	0.8		Done	closed	Split PTO Days: the figures head the PTO Maxxer tab; the Accrual Mode functions are PTO Accruals in Advanced				Lief, chat 66
 PTO-304	UX	0.8		Done	closed	PTO Accruals: an Off/On pill left of the pay-cycle pills in place of the Accrual Mode fold and its divider				Lief, chat 66
+PTO-305	UX	0.8		Done	closed	Day details: the date on the title line, no status pills; the Events search bar stands out; Config opens with Your Schedule, Employer Holidays and Advanced open, the Advanced panels closed				Lief, chat 66
 PTO-158	Calendar	2.0		Merged	closed	Identify all state-specific election days	Low	Medium		Closed by Lief, chat 49: handled through filtering, PTO-185
 PTO-X01	Planner	-		Rejected	closed	Import personal dates from Google Contacts / Calendar			C12b	Lief, chat 6.
 PTO-X02	Export	-		Rejected	closed	CSV download of the request			C14b	Lief, chat 6.

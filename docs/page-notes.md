@@ -602,3 +602,6 @@ resets `S.pin`.
 
 **v0.8.43 (chat 66, PTO-304).** `#accf` and `#accf-t` are gone. `#pc-on` (Off/On) leads `.pin-cad`; it toggles `S.pin.mode`; a `#pc-<cycle>` click sets
 `S.pin.cad` and mode `accrued`. `renderInputs` presses `#pc-on` (text Off or On, green while On since v0.8.44) while accrued, presses a cycle only while accrued, and hides `#pin-payrow` while not.
+
+**v0.8.45 (chat 66, PTO-305).** `#detail-date` (`.phr.ddate`) on the Day details title line; `renderDetail` writes it and no longer draws `.status`
+or the `h3`. `.left > .search` holds `svg.sq`. Config on load: `#p-sched`, `#p-legal`, `#advf` open; `#p-acc`, `#p-start`, `#p-special`, `#p-pers` closed.
