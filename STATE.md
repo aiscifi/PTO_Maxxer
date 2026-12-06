@@ -15,7 +15,7 @@ it at 60 lines. Last updated: 12/06/2026, close of chat 70 (v0.8.64).
 
 1. PTO-221 (validated chat 65): a state's Employer Holidays schedule reads `build/source/state_closings.tsv` (incorp.com).
 2. PTO-122 (0.9 since chat 65): origin search complete (chat 55), `build/source/origin.tsv`, not read by the build; license column held.
-3. PTO-218 (2.0) is the scheduled pull; a one-time task rechecks West Virginia on 12/06/2026. 4. Chat 57 (v0.7.77): PTO-263 curation rows 1772 to 1796; Discovery Day is Yukon's alone (untag action, row 1771).
+3. PTO-218 (2.0) is the scheduled pull; West Virginia was rechecked 12/06/2026: the official site is back, no date changed (`WV.fix3.tsv`). 4. Chat 57 (v0.7.77): PTO-263 curation rows 1772 to 1796; Discovery Day is Yukon's alone (untag action, row 1771).
    PTO-241 (v0.7.78): past PTO days stay; the HR request lists today on; wholly past cards are not listed. No 0.7 row is open.
 5. PTO-309 (v0.8.50): the page is a full document and `list_files`' sha256 equals publish-prep's again (v0.8.h to v0.8.49 were wrapped).
    The artifact is titled PTO Maxxer; it and the template's `<title>` must match, or the server rewrites the title.
