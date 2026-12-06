@@ -1,15 +1,12 @@
 ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note
 PTO-084	UX	0.8	3	Open	backlog	Revisit the calendar toolbar as a whole	Medium	Medium	NEW36	Added by Lief, chat 15: "It is good enough, but create a 0.8 action to revisit the toolbar UX." Filed at 0.8 because that is where the header work already sits (PTO-020, time-period selector) and w...
 PTO-114	UX	0.8	8	Open	backlog	Polish the page on all mobile screens	High	High		Lief used v0.3.m on an iPhone: much work to do. No list of defects yet.
-PTO-238	UX	0.8		Done	backlog	Capitalization and empty-state wording pass: one case for titles, tabs and pills				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N11; mechanical
 PTO-310	UX	0.8		Done	backlog	PTO Maxxer card centre: the date range carries no year (it overran the centre on a break into the next year)				Lief, chat 68
 PTO-311	UX	0.8		Done	backlog	PTO Accruals: the title line opens and closes the panel On or Off; the Off/On pill no longer opens it				Lief, chat 68
 PTO-315	UX	0.8		Done	backlog	PTO Maxxer year dividers (2027 Maxxer, 2028 Maxxer): new color, larger type, heavier rule				Lief, chat 68
 PTO-317	UX	0.8		Done	backlog	Auto Maxxer: less room at the bottom; at most five ticks, across the line; the line centered between the year and the figure				Lief, chat 68
 PTO-318	UX	0.8		Done	backlog	PTO Days: a Reset again (removed at PTO-306)				Lief, chat 68
-PTO-319	UX	0.8		Done	backlog	Auto Maxxer: no result line after a strategy pill				Lief, chat 68
-PTO-320	UX	0.8		Done	backlog	PTO Days: the PTO Request Details summary, a click opens the Print window at PTO Request Details				Lief, chat 68
-PTO-321	UX	0.8		Done	backlog	PTO Days frozen at the top of the PTO Maxxer tab; Auto Maxxer and PTO Maxxer scroll under it				Lief, chat 68
+PTO-323	UX	0.8		Done	backlog	A click on a PTO Maxxer card's centre brings the calendar to that card, a holiday card with nothing to release included				Lief, chat 68
 PTO-023	UX	0.9		Open	backlog	Full accessibility review	High	Medium	UX5	WCAG 2.1 AA pass over the whole page.
 PTO-025	Release	0.9		Open	backlog	Privacy policy + contact and other footer sections	High (for public release)	Low-Med	R13	All at the bottom of the page.
 PTO-052	Release	0.9		Open	backlog	Rename the tool to ptomaxxer or ptomaxxing (TBD on domain availability)	Medium	Low	NEW4	Added by Lief, chat 6.
@@ -274,6 +271,7 @@ PTO-234	UX	0.8		Done	closed	Text entries: two heights and one radius in place of
 PTO-235	UX	0.8		Done	closed	PTO Maxxer: the Auto-plan heading in the weight of the year headings				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N8; mechanical
 PTO-236	UX	0.8		Done	closed	Selection amber and the entry border are one color: give the entry border its own				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N9; judgment; with PTO-019
 PTO-237	UX	0.8		Rejected	closed	Auto-plan's result line names its scope (the days Auto-plan placed, not the plan)				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N10; judgment
+PTO-238	UX	0.8		Done	closed	Capitalization and empty-state wording pass: one case for titles, tabs and pills				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N11; mechanical
 PTO-245	Planner	0.8		Done	closed	PDF fallback: wrap request lines that run past the page edge				Chat 56 code review (docs/reviews/code-review.md); likely, jsPDF not loaded in the review
 PTO-249	UX	0.8		Done	closed	Events lists: date column width follows the years shown; search says when more than 60 match; a state schedule equal to Federal is not offered as its own				Chat 56 code review (docs/reviews/code-review.md)
 PTO-256	UX	0.8		Done	closed	The lead-in day's name in a card title (New Year's Eve 2027 Break)				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-07
@@ -322,6 +320,9 @@ PTO-308	UX	0.8		Done	closed	Compare: no message after Copy to or Reset				Lief, 
 PTO-309	Maintenance	0.8		Done	closed	Emit a full HTML document so the artifact server does not wrap the page and list_files' sha256 proves the publish				Lief, chat 67
 PTO-314	UX	0.8		Done	closed	PTO Accruals: no On/Off pill; the four pay-cycle pills start unselected, picking one turns accrual on (green), clicking the green one turns it off				Lief, chat 68
 PTO-316	Planner	0.8		Done	closed	Hand days beside a card make cards of their own (Nov 9 to 14: three cards for Veterans Day and two Hand days); D7 'cards never merge'				Lief, chat 68; reported, reversal offered
+PTO-319	UX	0.8		Done	closed	Auto Maxxer: no result line after a strategy pill				Lief, chat 68
+PTO-320	UX	0.8		Done	closed	PTO Days: the PTO Request Details summary, a click opens the Print window at PTO Request Details				Lief, chat 68
+PTO-321	UX	0.8		Done	closed	PTO Days frozen at the top of the PTO Maxxer tab; Auto Maxxer and PTO Maxxer scroll under it				Lief, chat 68
 PTO-158	Calendar	2.0		Merged	closed	Identify all state-specific election days	Low	Medium		Closed by Lief, chat 49: handled through filtering, PTO-185
 PTO-X01	Planner	-		Rejected	closed	Import personal dates from Google Contacts / Calendar			C12b	Lief, chat 6.
 PTO-X02	Export	-		Rejected	closed	CSV download of the request			C14b	Lief, chat 6.
