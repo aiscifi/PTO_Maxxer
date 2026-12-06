@@ -601,4 +601,4 @@ section; `printPdf(k)`. `#expwin` (`#p-req`): a `.pnote`, `#cal-ics`, `#cal-gcsv
 resets `S.pin`.
 
 **v0.8.43 (chat 66, PTO-304).** `#accf` and `#accf-t` are gone. `#pc-on` (Off/On) leads `.pin-cad`; it toggles `S.pin.mode`; a `#pc-<cycle>` click sets
-`S.pin.cad` and mode `accrued`. `renderInputs` presses `#pc-on` while accrued, presses a cycle only while accrued, and hides `#pin-payrow` while not.
+`S.pin.cad` and mode `accrued`. `renderInputs` presses `#pc-on` (text Off or On, green while On since v0.8.44) while accrued, presses a cycle only while accrued, and hides `#pin-payrow` while not.
