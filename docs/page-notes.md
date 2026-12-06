@@ -670,3 +670,5 @@ between the search and `#p-detail`; `#evwin` and `#menu-ev` are gone. `fixTops` 
 `script#lib-jspdf` (`type=text/plain`); `loadPdfLib` runs it the first time a PDF is made. The page test assembles without them (placeholders
 left; system fonts, no PDF). Contact & Privacy names only the host. Head: description, canonical `https://ptomaxxer.com/`, `og:*`
 (no `og:image` until the share image), `twitter:card` summary. Page 1.56 MB (was 0.88 MB): fonts ~0.31 MB, jsPDF 0.36 MB.
+
+**v0.8.71 (chat 73, PTO-045).** The greyed Tip Jar menu entry reads v1.1 (its title "Coming in v1.1").
