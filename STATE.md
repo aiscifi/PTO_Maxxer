@@ -37,7 +37,6 @@ Build order, one publish each (he was shown it and closed without changing it):
 6. A sweep: `docs/patterns.md`, `docs/ux-invariants.md`, `docs/page-notes.md`, the phone layouts.
 
 Behind these: steps 2 to 12 of `docs/reviews/external-review-0.8.md` and its eight step-3 answers. PTO-230 ended with PTO-267 (Done).
-PTO-234 kept his 42px fields (PTO-097); the reversal is offered.
 
 ## Known gaps
 
