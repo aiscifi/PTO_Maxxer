@@ -1,0 +1,25 @@
+#!/bin/sh
+# Deploys a published page to ptomaxxer.com. Usage: tools/deploy <label>     e.g. tools/deploy v0.8.71
+# The label must be in publishes.tsv (published to the preview artifact and checked there). It rebuilds that commit in a
+# temporary worktree with the label written in, so site/index.html is byte for byte the page the artifact got; writes it
+# to site/, adds a line to deploys.tsv and stages both. Then commit "chore: deploy <label>", git pull --rebase origin main,
+# git push origin main. Cloudflare deploys on the push (build watch path site/*). The steps around it: .claude/skills/pto-deploy.
+set -e
+label="$1"
+top="$(cd "$(dirname "$0")/.." && pwd)"
+case "$label" in v[0-9]*.[0-9]*.[0-9a-z]*) ;; *) echo "usage: tools/deploy <label>, e.g. v0.8.71" >&2; exit 1 ;; esac
+commit="$(awk -F'\t' -v l="$label" '$1==l {print $2}' "$top/publishes.tsv")"
+[ -n "$commit" ] || { echo "deploy: $label is not in publishes.tsv; publish it first" >&2; exit 1; }
+[ -z "$(git -C "$top" status --porcelain)" ] || { echo "deploy: the working tree is not clean; commit first" >&2; exit 1; }
+tmp="$(mktemp -d)"; trap 'git -C "$top" worktree remove --force "$tmp" >/dev/null 2>&1 || rm -rf "$tmp"' EXIT
+git -C "$top" worktree add -q --detach "$tmp" "$commit"
+(cd "$tmp/build" && PTO_LABEL="$label" bash build.sh >/dev/null)
+grep -q "BUILD_RAW = \"$label\"" "$tmp/build/pto-planner.html" || { echo "deploy: the label is not in the built page" >&2; exit 1; }
+cp "$tmp/build/pto-planner.html" "$top/site/index.html"
+sha="$(sha256sum "$top/site/index.html" | cut -d' ' -f1)"
+[ -f "$top/deploys.tsv" ] || printf 'label\tcommit\tsha256\tdate\n' > "$top/deploys.tsv"
+printf '%s\t%s\t%s\t%s\n' "$label" "$commit" "$sha" "$(date +%Y-%m-%d)" >> "$top/deploys.tsv"
+git -C "$top" add site/index.html deploys.tsv
+echo "label   $label"
+echo "commit  $commit"
+echo "sha256  $sha   (staged: commit it as chore: deploy $label, then push; ptomaxxer.com must then serve this)"

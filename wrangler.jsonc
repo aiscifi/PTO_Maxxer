@@ -1,0 +1,7 @@
+// PTO-029: ptomaxxer.com is a Worker with static assets only (no script). Cloudflare deploys it on a push to main that
+// changes site/ or this file (the build watch paths set in the dashboard). tools/deploy writes site/index.html.
+{
+  "name": "pto-maxxer",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./site" }
+}
