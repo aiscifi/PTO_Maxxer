@@ -637,3 +637,13 @@ Holidays always has its year line. HR request, PTO Request Details and the calen
 **v0.8.58 (chat 68, PTO-317, PTO-318).** `aunTicks`: step `ceil(mx / 5)`, ticks from the step to All, none at 0, on the line (`.aunk` top 2px, 10px). `.aunt` is 14px. `#au-msg` takes no room while empty. `#pdef` on the PTO Days title line.
 **v0.8.59 (chat 68, PTO-238, PTO-319 to 321).** `#au-msg` is gone (`autoSay` is still set and cleared). `#sumpd` (`.sumline.sumbtn`) at the foot of `#p-days`: `renderSum` copies `#sumline` into it; a click is `openReq("me")`, which scrolls to that section. `.left > #p-days` is sticky at `top: var(--bar)` (901px and up).
 **v0.8.60 (chat 68, PTO-323).** `calTo(i)` scrolls the calendar to a day (`CELLS`, else `GHOST`); the card centre calls it after every click, A5 included.
+
+**v0.8.61 (chat 69, PTO-114).** Phones (screen, max-width 900px): `.desk` is a sideways scroller with scroll snap, columns `repeat(4, 100%)`,
+rows tabs / panes; `.left` is `display: contents`; the panes are `.pane[data-p="max"]`, `.main`, `.pane[data-p="maxxer"]`, `.pane[data-p="events"]`
+(order `PANES`), each its own vertical scroller; html and body do not scroll. `.ltabs` shows at every width (`grid-auto-columns: 1fr`), sticky
+`left: 16px` on phones; `[data-t="cal"]` is hidden from 901px, where `.pane` is `display: contents` and `.left[data-tab] > .pane` shows one group
+(the panels are no longer children of `.left`: `.left > X` selectors read `.pane > X`). `goPane(t)` selects a tab and slides the row; the row's
+`scroll` selects the tab of the pane it settles on (`aim` ignores the panes passed during a slide). `see(el, o)` replaces `scrollIntoView` for the
+calendar and the panes: below 901px it scrolls the element's own pane only (`block` start, center or nearest), else the native call. `calTo`
+(a card centre click) also brings the Calendar pane on a phone; a step tap, Auto-plan and Day details scroll the calendar pane without leaving
+the pane in use. `NARROW` is `matchMedia("(max-width: 900px)")`. Desktop screenshots at 1000 and 1500px are pixel-identical to v0.8.60.
