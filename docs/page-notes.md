@@ -631,3 +631,4 @@ at rest's title, the chevron labels. A year on every date (`dy`): Day details, t
 Holidays always has its year line. HR request, PTO Request Details and the calendar files: `fullDay` (Thursday, December 30, 2027).
 
 **v0.8.54 (chat 68, PTO-310, PTO-311).** `sugCard`: `tWhen` is `rng(a, z, monDay)`, no year; `mid.title` keeps `when`. `#pc-on` no longer sets `#p-acc` open; `renderInputs` leaves `.pin-cad` shown (no pill pressed while Off) and hides `#pin-payrow` and `#pin-raterow` while Off.
+**v0.8.55 (chat 68, PTO-314, PTO-315).** `#pc-on` is gone; a `pc-<cycle>` click sets `S.pin.cad` and `accrued`, or `granted` when it is the picked one while accrued. `.sugfold > .divlab` carries the year divider look.
