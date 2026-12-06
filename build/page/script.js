@@ -1395,7 +1395,7 @@ function computeSugs() {
   SUGS = out.sort((x, y) => x.at - y.at || x.rest - y.rest || x.day - y.day);
 }
 // D8 (PTO-209): a card is named for its own anchor, by the rule that names a break. A card at rest adds its date. The break's
-// title is on its band (D10), in My Plan and in the calendar files.
+// title is on its band (D10), in PTO Request Details and in the calendar files.
 function cardName(G) {
   if (G.rest) return newTitle({ a: G.lo, b: G.hi, p: G.own }).name + " · " + short(G.own[0]);
   return runTitle({ a: G.at, b: G.to, p: [] }); }
@@ -1799,7 +1799,7 @@ const impName = n => occName(n.replace(/\s*\(.*\)\s*$/, "").replace(/\s+begins$/
 // "weekend" and "week" are both retired: days off vary by schedule, so every span is a break.
 // One or two names are shown; three or more give way to the month, or both months when the break crosses one (Lief, chat 37).
 const monthSpan = x => { const a = MNAMES[dateOf(x.a).getMonth()], b = MNAMES[dateOf(x.b).getMonth()]; return a === b ? a : `${a}-${b}`; };
-// D8 (Lief, chat 45, v0.7.51): the name of a run, on its cards, its box, My Plan and the calendar files. Its names are its holidays first (an Employer
+// D8 (Lief, chat 45, v0.7.51): the name of a run, on its cards, its box, PTO Request Details and the calendar files. Its names are its holidays first (an Employer
 // Holiday or an event at Official), then its Maxxer cards that have a name (a reminder, an On Planner event), each in date order
 // and once; a run of Hand days is a name too, its month (v0.7.54). One name: that name. Two: both ("New Year's + Birthday",
 // "New Year's + January"). Three or more: the month.
@@ -1914,11 +1914,11 @@ function planLines() {
   for (const i of [...PTO].filter(inShown).sort((a, b) => a - b)) lines.push(reqDay(i));
   return lines;
 }
-// PTO-138: the request window, the Print window since PTO-113 (Lief, chat 66): the HR request, My Plan (the summary box over the
+// PTO-138: the request window, the Print window since PTO-113 (Lief, chat 66): the HR request, PTO Request Details (My Plan until v0.8.50; the summary box over the
 // text); the PTO Requests cards went at v0.8.49 (Lief, chat 67). Each text has its own Copy and Print. Print opens the print dialog with only that text on the
 // page; where the viewer swallows window.print() (the Claude artifact frame does: no beforeprint fires), it saves a PDF instead.
 const SECT = { hr: { lines: () => requestLines(), head: "HR REQUEST", file: "pto-request" },
-  me: { lines: () => planLines().slice(2), head: "MY PLAN", file: "pto-plan" } };
+  me: { lines: () => planLines().slice(2), head: "PTO REQUEST DETAILS", file: "pto-request-details" } };
 const reqMsg = m => { const e = $("req-msg"); e.textContent = m; clearTimeout(reqMsg.t); reqMsg.t = setTimeout(() => e.textContent = "", 5000); };
 function fillReq() { const r = requestLines();
   $("req-hr").textContent = r.length ? r.join("\n") : "No PTO days from today on in the year shown.";
@@ -1932,7 +1932,7 @@ $("reqwin").addEventListener("click", ev => { if (ev.target === $("reqwin")) clo
 for (const k of Object.keys(SECT)) {
   for (const id of [`req-copy-${k}`, `req-print-${k}`]) $(id).addEventListener("click", ev => { if (ev.detail) ev.currentTarget.blur(); }, true);   // a pointer click leaves no focus ring behind
   $(`req-copy-${k}`).addEventListener("click", () => {
-    const txt = SECT[k].lines().join("\n"), name = k === "hr" ? "The HR request" : "Your plan";
+    const txt = SECT[k].lines().join("\n"), name = k === "hr" ? "The HR request" : "The PTO request details";
     const fallback = () => { const r = document.createRange(); r.selectNodeContents($(`req-${k}`)); const g = getSelection(); g.removeAllRanges(); g.addRange(r); reqMsg(`${name} is selected. Press Ctrl+C (or Cmd+C) to copy.`); };
     try { navigator.clipboard.writeText(txt).then(() => reqMsg(`${name} is copied.`), fallback); } catch (e) { fallback(); }
   });
