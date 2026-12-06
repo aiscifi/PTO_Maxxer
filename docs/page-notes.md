@@ -608,3 +608,6 @@ or the `h3`. `.left > .search` holds `svg.sq`. Config on load: `#p-sched`, `#p-l
 
 **v0.8.46 (chat 66, PTO-306).** `#pdef` and `#acdef` are gone. `homeDay()` is `ST`, else 01/01 of the first year in `YS`; `viewChanged`,
 `startSet`, `applyScenario` and the first render set `selDay` to it.
+
+**v0.8.47 (chat 66, PTO-307, PTO-308).** `#pc-on` is in the `#p-acc` summary (`.phr`); its click stops the summary toggle. `renderInputs` hides
+`.pin-cad` and shows `#acc-off` while not accrued. Copy to and Reset no longer call `scnToast`; Open does.
