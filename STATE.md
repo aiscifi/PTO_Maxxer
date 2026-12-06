@@ -2,13 +2,13 @@
 
 State only: what is live, where the work stands, what waits on Lief, what is known to be missing. No rules (`CLAUDE.md`), no
 history (git, `decisions/`), no row statuses (`python3 tools/pto orient`). Brought level after every publish; `pto check` caps
-it at 60 lines. Last updated: 12/06/2026, chat 69 (v0.8.62).
+it at 60 lines. Last updated: 12/06/2026, close of chat 69 (v0.8.63).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.8.62**, version id `1796576997-7429`. The next publish label is **v0.8.63**.
+- Live version: **v0.8.63**, version id `1796577341-869a`. The next publish label is **v0.8.64**.
 - Every publish is in `publishes.tsv`. `v0.4.a` is the fallback page.
 
 ## Where the work stands
@@ -29,8 +29,8 @@ it at 60 lines. Last updated: 12/06/2026, chat 69 (v0.8.62).
    PTO-019, 236 closed as is; PTO-303, 305 validated.
 11. Chat 68 (v0.8.53 to v0.8.60), approved: PTO-211, 233, 238, 310, 311, 314 to 321 closed; 323 (card centre brings the calendar there) awaits his check. PTO-255 to 2.0; 312, 313 at 2.0; 322 at 0.9.
    Open in 0.8 then: PTO-084, 114.
-12. Chat 69: PTO-323 and PTO-114 (v0.8.61, phone swipe panes) validated and closed. PTO-324 (v0.8.62): the Calendar Legend opens from a Key
-   button at the calendar's lower right (option B); awaits his check. Open in 0.8: PTO-084.
+12. Chat 69 (v0.8.61 to v0.8.63): PTO-323, PTO-114 (phone swipe panes: PTO Maxxer, Calendar, Config, Events) and PTO-084 (the legend
+   review) closed. PTO-324 (Done): the Calendar Legend opens from a Legend button, ink fill, at the calendar's lower right. No 0.8 row is open.
 
 ## Waiting on Lief
 
