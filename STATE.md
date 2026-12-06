@@ -2,13 +2,14 @@
 
 State only: what is live, where the work stands, what waits on Lief, what is known to be missing. No rules (`CLAUDE.md`), no
 history (git, `decisions/`), no row statuses (`python3 tools/pto orient`). Brought level after every publish; `pto check` caps
-it at 60 lines. Last updated: 12/06/2026, chat 73 (v0.8.71).
+it at 60 lines. Last updated: 12/06/2026, close of chat 73 (v0.8.72).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.8.71**, version id `1796596547-5f51`. The next publish label is **v0.8.72**.
+- Live version: **v0.8.72**, version id `1796599515-7c02`. The next publish label is **v0.8.73**.
+- Public site: https://ptomaxxer.com/ serves **v0.8.72** (`deploys.tsv`). "Publish" updates the artifact, "deploy" the site (skill `pto-deploy`).
 - Every publish is in `publishes.tsv`. `v0.4.a` is the fallback page.
 
 ## Where the work stands
@@ -25,8 +26,7 @@ it at 60 lines. Last updated: 12/06/2026, chat 73 (v0.8.71).
 8. Chat 65 (v0.8.31 to v0.8.40): PTO-277, 300 validated and closed chat 66; PTO-301 (1.0) tests Save to disk; PTO-256, 125, 200, 146 closed;
    PTO-144, 128, 014, 006, 188 abandoned; PTO-156, 122 to 0.9; PTO-299 new at 0.9. PTO-271, 276, 152 rejected; PTO-211 closed. 9. Chat 66 (v0.8.41 to v0.8.48): PTO-237 rejected, 269 abandoned, 261 to 2.0; PTO-304, 306, 307, 308 validated.
 10. Chat 67 (v0.8.49 to v0.8.52), validated and closed: PTO-113 (Print: no PTO Requests, K8 retired; PTO Request Details), 309, 210 (A8), 232;
-   PTO-019, 236 closed as is; PTO-303, 305 validated.
-11. Chat 68 (v0.8.53 to v0.8.60), approved: PTO-211, 233, 238, 310, 311, 314 to 321 closed; 323 (card centre brings the calendar there) awaits his check. PTO-255 to 2.0; 312, 313 at 2.0; 322 at 0.9.
+   PTO-019, 236 closed as is; PTO-303, 305 validated. 11. Chat 68 (v0.8.53 to v0.8.60), approved: PTO-211, 233, 238, 310, 311, 314 to 321 closed; 323 (card centre brings the calendar there) awaits his check. PTO-255 to 2.0; 312, 313 at 2.0; 322 at 0.9.
    Open in 0.8 then: PTO-084, 114.
 12. Chat 69 (v0.8.61 to v0.8.63): PTO-323, PTO-114 (phone swipe panes: PTO Maxxer, Calendar, Config, Events) and PTO-084 (the legend
    review) closed. PTO-324 (Done): the Calendar Legend opens from a Legend button, ink fill, at the calendar's lower right. No 0.8 row is open.
@@ -35,9 +35,9 @@ it at 60 lines. Last updated: 12/06/2026, chat 73 (v0.8.71).
 14. Chat 71 (v0.8.65): PTO-025 closed; 026 merged into 122; 299 to 2.0; Account left the menu (302 is the 2.0 review); 045 to 0.9 as the Tip Jar (325 deleted). v0.8.66: About live (PTO-326, 027 closed), Sources and Notes a section in it. v0.8.67: PTO-327 Event Catalog panel on the Events tab, closed at load; out of the menu. PTO-023 to 2.0; PTO-239 to 2.0: long press shows a cut-off name, after PTO-213.
 15. Chat 72 (v0.8.68): PTO-327 closed; 052 to the closed tab; 322 built, assumptions validated. 248 done (scripts retired). v0.8.69: PTO-250
    mechanical part (no visible change); its judgment parts (divergences 1-7, C9 terms, icon and share image) go to the project review.
-16. Chat 73: PTO-322, 250 closed; 045 (Ko-fi, Free mode, Stripe and PayPal; waits on his URL) and 122 to 1.1; no 0.9 row open. v0.8.70:
-   PTO-032 (fonts, jsPDF in the page; 1.56 MB) and 028 (head; no og:image) built; v0.8.71 Tip Jar tag v1.1. Review and provenance run in other chats.
-   PTO-029 Done: https://ptomaxxer.com/ serves v0.8.71 (deploys.tsv; skill pto-deploy); workers.dev off. PTO-301 Done. Next: 033, 031, 034.
+16. Chat 73: PTO-322, 250 closed; 045 to 1.1 (Ko-fi, Free mode, Stripe and PayPal; waits on his page URL). v0.8.70: PTO-032 (fonts,
+   jsPDF in the page) and 028 (head; no og:image) built. PTO-029 Done (Cloudflare Worker, _headers policy; NEL headers kept on his word),
+   301 Done. v0.8.72: 345 (Export: no Outlook CSV), 346 (no version label), deployed. PTO-122 is chat 74's (at 1.0). Next 1.0: 033, 031, 034.
 
 ## Waiting on Lief
 
