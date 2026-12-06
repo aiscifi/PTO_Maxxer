@@ -1,5 +1,5 @@
 # PTO-219: state days from Lief's review of the harvest rows that had no date rule (chat 53). Same columns and rules as state_days.tsv,
-# which tools/state_merge.py rewrites; this table is kept by hand. One more rule: on <YYYY-MM-DD> ..., the dates themselves, for a day
+# both kept by hand (PTO-248 retired tools/state_merge.py). One more rule: on <YYYY-MM-DD> ..., the dates themselves, for a day
 # no other rule gives (a week counted from the start of the year, an odd or even year, the Sunday before a date). An `on` row needs
 # its dates added at a rollover (docs/rollover.md). wording: the date as Lief wrote it in the review.
 name	rule	span	states	dayoff	src	wording	cite

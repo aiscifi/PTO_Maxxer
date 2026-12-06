@@ -1,4 +1,4 @@
-# PTO-219: names any state could use. A state day with one of them takes its state: Statehood Day in Maine (tools/state_merge.py).
+# PTO-219: names any state could use. A state day with one of them takes its state: Statehood Day in Maine. Read only by tools/state_merge.py, retired by PTO-248; the build does not read it.
 name
 Statehood Day
 Town Meeting Day
