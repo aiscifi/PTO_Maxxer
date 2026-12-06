@@ -318,7 +318,7 @@ function runSpec(spec) {
       for (const G of SUGS) if (Math.max(G.b ?? G.to, G.to) < TODAY_I && T.cardEl(G.key)) F.push(`T-01: the card ${G.label}, wholly past, is listed`);
       if (!SUGS.some(G => G.to >= TODAY_I && T.cardEl(G.key))) F.push("T-01: no card is listed for a break still to come");
       T.click(fut); if (PTO.has(fut)) F.push("T-01: a click on 09/08/2027 did not release it"); T.click(fut);
-      $("clear").click(); $("clear").click(); if (PTO.size !== 1 || !PTO.has(past)) F.push(`T-01: Reset left ${[...PTO].map(T.md)}; only 03/03/2027 should stay`);
+      T.clear(); if (PTO.size !== 1 || !PTO.has(past)) F.push(`T-01: Reset left ${[...PTO].map(T.md)}; only 03/03/2027 should stay`);
       return F; })) fails.push(f);
     const p2 = await at("2029-01-05T12:00:00");
     for (const f of await p2.evaluate(() => { const F = [];

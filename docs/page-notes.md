@@ -587,3 +587,11 @@ the open category rows under `#tree-fix` from the window's top.
 
 **v0.8.29 (chat 63, PTO-297).** Tab order `max` (PTO Maxxer, shown on load since v0.8.30), `maxxer` (Config), `events`; Events: search, Calendar
 Legend, Day details.
+
+**v0.8.41 (chat 66, PTO-113, PTO-236).** Menu: Dark Mode (`#menu-dark`) is gone; `paintTheme` no longer mirrors it. `#reqwin` (`.win.rq`, the
+Print window) has no `.win-h`; sections `[data-s=hr|me|cards]`, each `.rqh` holding the `h3` and `.rqt` (`#req-copy-<k>`, `#req-print-<k>`,
+class `.cmpb`); `#sumline` heads `me`, `#blocks` is `cards`; the foot holds `#req-msg` and `#reqwin-x` (Close). `SECT` gives each text its
+lines, PDF heading and file stem; `fillReq`, `openReq` (the menu's Print); Print sets `body.printreq` and `body.dataset.ps` to that
+section; `printPdf(k)`. `#expwin` (`#p-req`): a `.pnote`, `#cal-ics`, `#cal-gcsv`, `#cal-ocsv`, `#toast`; `calEvents` (the breaks shown),
+`calFile(kind)` through `offer`. `#view`, `#clear`, `disarmClear` and the PTO Requests Reset are gone. `--entry-line` is bronze
+`#8A6D1F` / khaki `#A88B4A`, apart from `--sel`.

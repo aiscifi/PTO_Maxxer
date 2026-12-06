@@ -7,7 +7,7 @@
 /* Layout: planner desk — fixed header; controls on the left, the year in the middle, your PTO and the selected day on the right; each column scrolls on its own (wide screens). */
 :root {
   --bg: #F2F4F7; --surface: #FFFFFF; --ink: #131A2B; --muted: #5A6377; --line: #D7DCE5;
-  --off: #D9DFE9; --off-hatch: #C9D0DC; --entry: #FFF6D6; --entry-line: #C99A06;
+  --off: #D9DFE9; --off-hatch: #C9D0DC; --entry: #FFF6D6; --entry-line: #8A6D1F;   /* PTO-236 (Lief, chat 66): its own bronze, not the selection amber; 4.5:1 on the fill (2.4:1 before) */
   --pto: #131A2B; --pto-ink: #FFFFFF; --pre: #0B7A75; --leave: #6B46C1; --streak: #1E7B4E; --warn: #B4231B; --focus: #2F5DA8; --sel: #C99A06;
   --c-legal: #41689C; --legal-ink: #FFFFFF; --c-personal: #C2366F; --c-usobs: #2F5DA8; --c-relig: #7A4FB5; --c-un: #0A88B5; --c-celeb: #C26A12;
   --c-months: #6F7890; --c-common: #4A3F8F; --c-world: #1B7F7A; --c-aware: #A33A5B; --c-region: #8A6A00; --c-sport: #A0522D;
@@ -20,13 +20,13 @@
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #0E121A; --surface: #161C27; --ink: #E7EBF3; --muted: #9AA3B6; --line: #2A3344;
-  --off: #252E3F; --off-hatch: #2F3A4F; --entry: #2E2711; --entry-line: #E2B52C;
+  --off: #252E3F; --off-hatch: #2F3A4F; --entry: #2E2711; --entry-line: #A88B4A;
   --pto: #E7EBF3; --pto-ink: #0E121A; --pre: #4FD1C5; --leave: #B9A2FF; --streak: #52CF8E; --warn: #FF6B5E; --focus: #7FA7EE; --sel: #E2B52C;
   --c-legal: #8DB0E6; --legal-ink: #0E121A; --c-personal: #F07BA6; --c-usobs: #6E9BEA; --c-relig: #AE8BE6; --c-un: #3BBDE6; --c-celeb: #F0A04B;
   --c-months: #98A1B4; --c-common: #A79BEA; --c-world: #43C2BB; --c-aware: #E78AA8; --c-region: #E2B93B; --c-sport: #E39A6E; --over-ink: #B4231B; color-scheme: dark } }
 :root[data-theme="dark"] {
   --bg: #0E121A; --surface: #161C27; --ink: #E7EBF3; --muted: #9AA3B6; --line: #2A3344;
-  --off: #252E3F; --off-hatch: #2F3A4F; --entry: #2E2711; --entry-line: #E2B52C;
+  --off: #252E3F; --off-hatch: #2F3A4F; --entry: #2E2711; --entry-line: #A88B4A;
   --pto: #E7EBF3; --pto-ink: #0E121A; --pre: #4FD1C5; --leave: #B9A2FF; --streak: #52CF8E; --warn: #FF6B5E; --focus: #7FA7EE; --sel: #E2B52C;
   --c-legal: #8DB0E6; --legal-ink: #0E121A; --c-personal: #F07BA6; --c-usobs: #6E9BEA; --c-relig: #AE8BE6; --c-un: #3BBDE6; --c-celeb: #F0A04B;
   --c-months: #98A1B4; --c-common: #A79BEA; --c-world: #43C2BB; --c-aware: #E78AA8; --c-region: #E2B93B; --c-sport: #E39A6E; --over-ink: #B4231B; color-scheme: dark }
@@ -763,7 +763,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .brk .bgo { display: block; width: 100%; text-align: left; border: none; background: none; padding: 3px 0 0; cursor: pointer; }
 .brk .o { display: block; font-family: var(--f-data); font-size: 13px; font-weight: 600; }
 .brk .d { display: block; font-size: 12px; color: var(--muted); margin-top: 1px; }
-.actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; } #p-req > .actions > .btn { flex: 1 1 0; } #p-req > .actions { margin-top: 0; }
+.actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; } #p-req > .actions > .btn { flex: 1 1 0; } #p-req > .pnote { margin: 0 0 10px; }
 .btn { border: 1.5px solid var(--ink); background: var(--surface); border-radius: 4px; padding: 6px 10px; font-weight: 700; font-size: 13px; cursor: pointer; }
 .btn.primary { background: var(--ink); color: var(--surface); }
 .btn:disabled { opacity: .4; cursor: not-allowed; }
@@ -784,6 +784,16 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .win-b pre { margin: 0; padding: 10px 12px; border-radius: 4px; background: var(--bg); font-family: Arial, Calibri, Helvetica, sans-serif; font-size: 13px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
 .win-f { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 10px 16px 12px; border-top: 1px solid var(--line); }
 .win-f .toast { margin: 0 0 0 6px; flex: 1 1 200px; }
+/* PTO-113 (Lief, chat 66): the Print window. Three sections; each heading at the size the window title had (18px), its Copy and
+   Print right justified in the header's Compare look (pattern 43) */
+.win.rq { width: min(1240px, calc(100vw - 32px)); } .win.rq .win-b { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.rqh { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 38px; margin-bottom: 8px; }
+.win-b .rqh h3 { margin: 0; font-family: var(--f-display); font-size: 18px; font-weight: 700; text-transform: none; letter-spacing: 0; color: var(--ink); }
+.rqt { display: flex; gap: 6px; } .rqt .cmpb:disabled { opacity: .4; cursor: not-allowed; } .rqt .cmpb:disabled:hover { color: var(--muted); background: var(--surface); }
+.win.rq .sumline { margin: 0 0 8px; } .win.rq .blocks { margin-top: 0; }
+.win.rq .win-f { justify-content: space-between; } .win.rq .win-f .toast { margin: 0; }
+@media (max-width: 1000px) { .win.rq .win-b { grid-template-columns: 1fr 1fr; } .win.rq section[data-s="cards"] { grid-column: 1 / -1; } }
+@media (max-width: 700px) { .win.rq .win-b { grid-template-columns: 1fr; } }
 @media (max-width: 700px) { .win-b { grid-template-columns: 1fr; } }
 /* PTO-295: the menu's windows (row 39), one column at the left pane's measure; Event configuration keeps its height as its lists open */
 .win.wn { width: min(480px, calc(100vw - 32px)); } .win.wn .win-b { display: block; } #evwin[open] { height: calc(100vh - 48px); }
@@ -795,7 +805,9 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
   body.printreq > *:not(#reqwin) { display: none !important; }
   body.printreq { background: #fff; }
   body.printreq #reqwin { position: static; display: block; margin: 0; width: auto; max-height: none; border: none; box-shadow: none; background: #fff; color: #000; }
-  body.printreq .win-h, body.printreq .win-f { display: none; }
+  body.printreq .win-h, body.printreq .win-f, body.printreq .rqt { display: none; }
+  body.printreq[data-ps="hr"] #reqwin section:not([data-s="hr"]), body.printreq[data-ps="me"] #reqwin section:not([data-s="me"]) { display: none; }
+  body.printreq .sumline { background: none; box-shadow: none; padding: 0; color: #000; } body.printreq .sumline .l, body.printreq .sumline .sub { color: #000; }
   body.printreq .win-b { display: block; overflow: visible; padding: 0; }
   body.printreq .win-b section + section { margin-top: 28px; }
   body.printreq .win-b h3 { color: #000; font-size: 12px; }
@@ -894,11 +906,10 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
       <div class="menu" id="menu" role="menu" aria-label="Menu" hidden>
         <button type="button" role="menuitem" id="menu-save" aria-haspopup="dialog" title="Save your three plans and the theme to a file">Save as</button>
         <button type="button" role="menuitem" id="menu-open" aria-haspopup="dialog" title="Open plans saved to a file; they replace the three plans here">Open</button>
-        <button type="button" role="menuitem" id="menu-print" aria-haspopup="dialog" title="Print the HR request and your plan">Print</button>
-        <button type="button" role="menuitem" id="menu-exp" aria-haspopup="dialog" title="Your PTO requests, to view, copy or print">Export</button>
+        <button type="button" role="menuitem" id="menu-print" aria-haspopup="dialog" title="The HR request, your plan and your PTO requests, to copy or print">Print</button>
+        <button type="button" role="menuitem" id="menu-exp" aria-haspopup="dialog" title="Your breaks as a calendar file">Export</button>
         <button type="button" role="menuitem" id="menu-ev" aria-haspopup="dialog">Event configuration</button>
         <button type="button" role="menuitem" id="menu-notes" aria-haspopup="dialog">Sources and Notes</button>
-        <button type="button" role="menuitemcheckbox" id="menu-dark" aria-checked="false">Dark Mode<small id="menu-dark-s">Off</small></button>
         <button type="button" role="menuitem" aria-disabled="true" title="Coming in v0.9">Tip Jar<small>v0.9</small></button>
         <button type="button" role="menuitem" aria-disabled="true" title="Coming in v0.9">Privacy policy<small>v0.9</small></button>
         <button type="button" role="menuitem" aria-disabled="true" title="Coming in v0.9">About<small>v0.9</small></button>
@@ -1077,16 +1088,17 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <div class="toast scn-toast" id="cmp-toast" role="status"></div>
   </div>
 </dialog>
+<!-- PTO-113 (Lief, chat 66): Export holds the calendar files; View and Reset are gone; the summary and the cards moved to the Print window -->
 <dialog class="win wn" id="expwin" aria-labelledby="expwin-h">
   <div class="win-h"><h2 id="expwin-h">Export</h2><button class="win-x" type="button" aria-label="Close">×</button></div>
   <div class="win-b" id="p-req">
-        <div class="actions">
-          <button class="btn" id="view" type="button" title="See the request text: the HR request and your plan">View</button>
-          <button class="btn swap" id="clear" type="button" title="Clear all PTO from this scenario"><span class="sw-a">Reset</span><span class="sw-b" aria-hidden="true">Confirm</span></button>
+        <p class="pnote">Your breaks as all-day events, to add to a calendar.</p>
+        <div class="actions" id="cal-exp">
+          <button class="btn" id="cal-ics" type="button" title="iCalendar file: Apple Calendar, Outlook, Google Calendar and most others">iCalendar (.ics)</button>
+          <button class="btn" id="cal-gcsv" type="button" title="CSV in Google Calendar's import columns">Google (.csv)</button>
+          <button class="btn" id="cal-ocsv" type="button" title="CSV in Outlook's import columns">Outlook (.csv)</button>
         </div>
         <div class="toast" id="toast" role="status"></div>
-        <div class="sumline" id="sumline"></div>
-        <div class="blocks" id="blocks"></div>
   </div>
 </dialog>
 <!-- PTO-295 (Lief, chat 63): Event configuration (the Events panel until v0.8.27) and Sources and Notes are windows opened from the menu -->
@@ -1107,16 +1119,17 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <p class="sources" id="keepnote"></p>
   </div>
 </dialog>
-<dialog class="win" id="reqwin" aria-labelledby="reqwin-h">
-  <div class="win-h"><h2 id="reqwin-h">PTO Summary</h2><button class="win-x" id="reqwin-x" type="button" aria-label="Close">×</button></div>
+<!-- PTO-113 (Lief, chat 66): the Print window. No title bar; each text has Copy and Print at the right of its heading, the header's
+     Compare look (pattern 43); the summary box heads My Plan; the PTO Requests cards are its third section -->
+<dialog class="win rq" id="reqwin" aria-label="Print">
   <div class="win-b" id="reqwin-b">
-    <section><h3>HR request</h3><pre id="req-hr"></pre></section>
-    <section><h3>My plan</h3><pre id="req-me"></pre></section>
+    <section data-s="hr"><div class="rqh"><h3>HR Request</h3><span class="rqt"><button class="cmpb" id="req-copy-hr" type="button">Copy</button><button class="cmpb" id="req-print-hr" type="button">Print</button></span></div><pre id="req-hr"></pre></section>
+    <section data-s="me"><div class="rqh"><h3>My Plan</h3><span class="rqt"><button class="cmpb" id="req-copy-me" type="button">Copy</button><button class="cmpb" id="req-print-me" type="button">Print</button></span></div><div class="sumline" id="sumline"></div><pre id="req-me"></pre></section>
+    <section data-s="cards"><div class="rqh"><h3>PTO Requests</h3></div><div class="blocks" id="blocks"></div></section>
   </div>
   <div class="win-f">
-    <button class="btn" id="req-copy" type="button">Copy</button>
-    <button class="btn" id="req-print" type="button">Print</button>
     <div class="toast" id="req-msg" role="status"></div>
+    <button class="btn" id="reqwin-x" type="button">Close</button>
   </div>
 </dialog>
 <script>

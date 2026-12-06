@@ -5,7 +5,6 @@ PTO-019	UX	0.8		Open	backlog	Open colour questions (Religious dots; green holida
 PTO-210	UX	0.8		Open	backlog	PTO Maxxer: evaluate a way other than clicking the centre to remove a card for Personal Reminders and Events				Lief, chat 48
 PTO-232	UX	0.8		Open	backlog	One date and range format across cards, PTO Requests and lists; a year on every date or on none				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N5; judgment; with PTO-206
 PTO-233	UX	0.8		Open	backlog	Choice pills: one resting outline for every set (the ink outline of chat 41 reaches the year and strategy pills only)				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N6; judgment
-PTO-236	UX	0.8		Open	backlog	Selection amber and the entry border are one color: give the entry border its own				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N9; judgment; with PTO-019
 PTO-238	UX	0.8		Open	backlog	Capitalization and empty-state wording pass: one case for titles, tabs and pills				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N11; mechanical
 PTO-255	Planner	0.8		Open	backlog	An On Planner event on a workday in one year and a day off in the other: Christmas Eve and New Year's Eve read On Planner with no PTO day (page test N6)				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-06. Lief, chat 56: both toggle with the Employer Holidays items
 PTO-261	UX	0.8		Open	backlog	Event origin on the page: the originator, year and link of origin.tsv shown for an event; with the attribution list (PTO-156)				Lief, chat 56: write it now. The display row PTO-122 named in chat 55; the license column is still held
@@ -263,6 +262,7 @@ PTO-230	UX	0.8		Done	closed	Laptop widths (901 to 1320px): PTO Requests and Day 
 PTO-231	UX	0.8		Done	closed	PTO Requests: the summary box changes height as the figures grow				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N4; mechanical
 PTO-234	UX	0.8		Done	closed	Text entries: two heights and one radius in place of six heights				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N7; mechanical
 PTO-235	UX	0.8		Done	closed	PTO Maxxer: the Auto-plan heading in the weight of the year headings				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N8; mechanical
+PTO-236	UX	0.8		Done	closed	Selection amber and the entry border are one color: give the entry border its own				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N9; judgment; with PTO-019
 PTO-237	UX	0.8		Rejected	closed	Auto-plan's result line names its scope (the days Auto-plan placed, not the plan)				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N10; judgment
 PTO-245	Planner	0.8		Done	closed	PDF fallback: wrap request lines that run past the page edge				Chat 56 code review (docs/reviews/code-review.md); likely, jsPDF not loaded in the review
 PTO-249	UX	0.8		Done	closed	Events lists: date column width follows the years shown; search says when more than 60 match; a state schedule equal to Federal is not offered as its own				Chat 56 code review (docs/reviews/code-review.md)
