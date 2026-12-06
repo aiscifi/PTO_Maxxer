@@ -953,18 +953,18 @@ function bankSync() { prune(); renderSchedule(); syncPkg(); }   // Employer Holi
 const usReset = () => { US_HID.clear(); US_CAL.clear(); for (const h of BANK) S.bank[h.id] = !!INBANK[h.id]; bankSync(); };   // back to the set made in Inputs (Lief, chat 39)
 const usNone = () => { US_CAL.clear(); for (const h of BANK) { S.bank[h.id] = false; US_HID.add(h.id); } US_HID.add("in"); bankSync(); };
 // The fixed header of the Events tab: each piece sticks just under the one above it.
-// PTO-295: the search bar sits under the tabs; the lists' head (tree-fix) sits at the top of the Event configuration window.
-function fixTops() { const sb = document.querySelector('.pane > .search[data-g="events"]'); if (sb) sb.style.top = (NARROW.matches ? 0 : $("ltabs").offsetHeight) + "px";   // PTO-114: on a phone the tabs sit above the pane
-  let top = $("tree-fix").offsetHeight;
+// The search bar sits under the tabs, then the Event Catalog's title and the lists' head (tree-fix) when it is open (PTO-327).
+function fixTops() { let top = NARROW.matches ? 0 : $("ltabs").offsetHeight;   // PTO-114: on a phone the tabs sit above the pane
+  for (const n of [document.querySelector('.pane > .search[data-g="events"]'), document.querySelector("#p-cats > summary"), $("tree-fix")]) { if (!n || !n.offsetHeight) continue; n.style.top = top + "px"; top += n.offsetHeight; }
   // An open category row, and the open subcategory under it, hold their place below the divider while their list scrolls, so
   // they cannot read as members of Current List (Lief, chat 38). One row per level is open, so at most three stack.
   for (const lv of [0, 1, 2]) { const n = document.querySelector(`#tree .node.open.l${lv}`); if (!n) continue; n.style.top = top + "px"; top += n.offsetHeight; } }
-addEventListener("resize", fixTops);
-// PTO-295 (Lief, chat 63): Event configuration and About (PTO-326) open from the menu as windows (row 39): the close mark, Escape
+addEventListener("resize", fixTops); $("p-cats").addEventListener("toggle", fixTops);
+// PTO-295 (Lief, chat 63): Contact & Privacy and About (PTO-326) open from the menu as windows (row 39): the close mark, Escape
 // or a click outside closes them.
 { const win = id => { const w = $(id); w.querySelector(".win-x").addEventListener("click", () => w.close());
     w.addEventListener("click", ev => { if (ev.target === w) w.close(); }); w.addEventListener("close", () => $("menu-b").focus()); return w; };
-  const ev = win("evwin"), menu = (id, w, after) => $(id).addEventListener("click", () => { $("menu").hidden = true; $("menu-b").setAttribute("aria-expanded", "false"); w.showModal(); after?.(); });
+  const menu = (id, w, after) => $(id).addEventListener("click", () => { $("menu").hidden = true; $("menu-b").setAttribute("aria-expanded", "false"); w.showModal(); after?.(); });
   menu("menu-exp", win("expwin"));   // PTO-296 (Lief, chat 63)
   // PTO-113 (Lief, chat 65): Save as, Open and Print open the system's own dialogs; Export opens its window
   const shut = () => { $("menu").hidden = true; $("menu-b").setAttribute("aria-expanded", "false"); };
@@ -974,7 +974,6 @@ addEventListener("resize", fixTops);
   { const cw = $("cmpwin"); cw.querySelector(".win-x").addEventListener("click", () => cw.close());   // PTO-300: Compare in the header opens the plans
     cw.addEventListener("click", ev => { if (ev.target === cw) cw.close(); }); cw.addEventListener("close", () => $("cmp-b").focus());
     $("cmp-b").addEventListener("click", () => { $("menu").hidden = true; $("menu-b").setAttribute("aria-expanded", "false"); cw.showModal(); }); }
-  $("menu-ev").addEventListener("click", () => { $("menu").hidden = true; $("menu-b").setAttribute("aria-expanded", "false"); ev.showModal(); fixTops(); });
   menu("menu-about", win("aboutwin"));   // PTO-326 (Lief, chat 71): About holds the Sources and Notes text
   // PTO-025 (Lief, chat 70): Contact & Privacy, from the menu or from an address ending /contact or /privacy (#contact, #privacy)
   const pv = win("privwin"); menu("menu-priv", pv);

@@ -7,6 +7,7 @@ PTO-239	UX	0.9		Open	backlog	Hover titles: decide which of the 1,078 carry infor
 PTO-248	Maintenance	0.9		Open	backlog	state_merge.py: guard the table and keep the hand edits in a corrections table, or retire the script; retire sample_workbook.py; both read the years from settings.tsv				Chat 56 code review (docs/reviews/code-review.md) and rollover dry run RO-17
 PTO-250	Maintenance	0.9		Open	backlog	Hygiene and style: unused CSS, symbols and META fields, stale comments, data-debt.md and rollover.md level with the code, build.sh and .gitignore; the patterns.md divergences and one name per thing (PTO-134 merged); the app icon and the share image				Chat 56 code review (docs/reviews/code-review.md)
 PTO-322	UX	0.9		Open	backlog	Event category names: one case (Title Case), in the tables (build/source/)				Lief, chat 68; split from PTO-238 (c)
+PTO-327	UX	0.9		Open	backlog	Event Catalog: Event Configuration back on the Events tab as a panel, closed at load, between Search and Day Details				Lief, chat 71. Reverses PTO-295's move to the menu
 PTO-028	Release	1.0		Open	backlog	Head metadata (lang, description, OG, canonical)	High if published	Low	C19	Blocks indexing
 PTO-029	Release	1.0		Open	backlog	Deploy to static host + domain	High	Low-Med	R1	Precondition for every other release item. Domain: ptomaxxer.com, Cloudflare (Lief, chat 70)
 PTO-031	Release	1.0		Open	backlog	SEO package (robots, sitemap, JSON-LD, static FAQ, llms.txt)	High if published	Medium	R3	What AI engines can read and quote

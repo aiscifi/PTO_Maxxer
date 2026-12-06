@@ -659,3 +659,7 @@ second click, Escape on the button, or a pointerdown outside `#keyfab`. Hidden i
 
 **v0.8.66 (chat 71, PTO-326, PTO-027).** `#menu-about` opens `#aboutwin` (`.win.wn`, body `.pol`): the approved About text, the PTO-027 disclaimer,
 then a Sources and Notes section holding the old `#notewin` paragraphs (`#keepnote` included). `#notewin` and `#menu-notes` are gone.
+
+**v0.8.67 (chat 71, PTO-327).** `#p-cats` is a `details.panel` (`data-g="events"`) again, titled Event Catalog (`#h-cats`), closed at load,
+between the search and `#p-detail`; `#evwin` and `#menu-ev` are gone. `fixTops` stacks the search, `#p-cats > summary` and `#tree-fix`
+(each skipped at zero height), then the open nodes; the panel's `toggle` reruns it. A search result does not open the panel.
