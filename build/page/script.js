@@ -496,9 +496,10 @@ function pkgOf() { if (stOwn()) { const m = stMap(), f = stFree(); if (STD.size 
 function syncPkg() { const k = pkgOf(); S.pkg = k;
   for (const pk of PKGS) $("pk-" + pk.k).checked = pk.k === k; if ($("pk-st")) $("pk-st").checked = k === "st"; }
 // PTO-185: the schedules, and one more for the state chosen above them, named for it. It is offered, not applied: a click takes it.
-function drawPkg() { const st = ST_BY[S.st], si = $("usst-in");
+function drawPkg() { const st = ST_BY[S.st], si = $("usst-in"), fid = $("hpkg").contains(document.activeElement) ? document.activeElement.id : null;   // PTO-023 (A2): the focus survives the redraw
   $("hpkg").innerHTML = PKGS.map(pk => `<input type="radio" name="hpkg" id="pk-${pk.k}" value="${pk.k}"><label for="pk-${pk.k}">${esc(pk.name)}</label>`).join("")
     + (st && stOwn() ? `<input type="radio" name="hpkg" id="pk-st" value="st"><label for="pk-st" class="st" title="The days ${esc(st.name)}'s state offices close. Click again to go back">${esc(st.name)}</label>` : "");
+  if (fid && $(fid)) $(fid).focus({ preventScroll: true });
   if (document.activeElement !== si) si.value = st ? st.name : "";
   const ad = $("usst-add"), own = !!st && stOwn(); ad.textContent = SADD ? "Clear" : "Add"; ad.disabled = !SADD && !own;
   ad.title = SADD ? `Remove ${st ? st.name + "'s" : "the state's"} days from Employer Holidays and clear the state` : own ? `Add ${st.name}'s days to Employer Holidays` : st ? `${st.name}'s offices close on the Federal days: nothing to add` : "Type your state first";
@@ -1206,7 +1207,8 @@ function refreshYear() {
     btn.children[2].innerHTML = tops.slice(0, 5).map(t => `<i style="--c:var(${TOPC[t]})"></i>`).join("");
     btn.children[3].textContent = streakFirst.has(i) ? streakFirst.get(i) + "d" : "";
     const state = PTO.has(i) ? "PTO" : PRE.has(i) ? "pre-approved PTO" : bk ? holKind(bk) : MAND.has(i) ? "leave or shutdown" : dayOff(i) ? "day off" : "workday";
-    btn.setAttribute("aria-label", `${dy(i)}, ${state}${ev.length ? `, ${ev.length} on calendar` : ""}${acNote.replace(/\n/g, ", ")}`);
+    const nm = btn._ghost || btn.querySelector(".mon") ? `${dateOf(i).getDate()} ${MSH[dateOf(i).getMonth()]} ${yearOf(i)}` : dy(i);   // PTO-023 (A6): a greyed day reads "31 DEC": its name leads the same way
+    btn.setAttribute("aria-label", `${nm}, ${state}${ev.length ? `, ${ev.length} on calendar` : ""}${acNote.replace(/\n/g, ", ")}`);
     btn.setAttribute("aria-pressed", PTO.has(i));
     btn.title = `${dy(i)}${acNote}${ev.length ? "\n" + ev.slice(0, 6).map(e => "• " + e.n).join("\n") + (ev.length > 6 ? `\n+${ev.length - 6} more` : "") : ""}`;
   }
@@ -1978,9 +1980,12 @@ function fillReq() { const r = requestLines();
   $("req-me").textContent = planLines().slice(3).join("\n");
   for (const id of ["req-copy-hr", "req-print-hr"]) $(id).disabled = !r.length; }
 function openReq(at) { fillReq(); renderSum(); $("req-msg").textContent = "";
+  REQ_FROM = document.activeElement && document.activeElement.closest("#menu") ? $("menu-b") : document.activeElement;   // PTO-023 (A3): focus goes back here on close
   const w = $("reqwin"); if (w.showModal) w.showModal(); else w.setAttribute("open", "");
   if (at) w.querySelector(`section[data-s="${at}"]`).scrollIntoView({ block: "start" }); }
 $("sumpd").addEventListener("click", () => openReq("me"));   // PTO-320: opens on PTO Request Details
+let REQ_FROM = null;
+$("reqwin").addEventListener("close", () => { const f = REQ_FROM; REQ_FROM = null; if (f && f.isConnected && f.offsetParent !== null) f.focus(); else $("menu-b").focus(); });
 const closeReq = () => { const w = $("reqwin"); if (w.close) w.close(); else w.removeAttribute("open"); };
 $("reqwin-x").addEventListener("click", closeReq);
 $("reqwin").addEventListener("click", ev => { if (ev.target === $("reqwin")) closeReq(); });   // a click on the backdrop
@@ -2122,6 +2127,7 @@ function paintPanes() {
   const b = $("ph-left");
   b.setAttribute("aria-expanded", !lc); b.setAttribute("aria-label", (lc ? "Expand" : "Collapse") + " the left pane");
   b.title = (lc ? "Show" : "Hide") + " the left pane"; b.classList.toggle("flip", !lc);
+  gNow();
   if (keep) see(keep, { block: "start" });
 }
 { const b = $("ph-left");
@@ -2143,8 +2149,11 @@ function leftMin() {
 }
 function setWidth(v, px) {
   const hi = LIM[v][1], lo = leftMin(), room = window.innerWidth - MIN_CENTER - 80;
-  ROOT.style.setProperty(v, Math.round(Math.max(lo, Math.min(hi, room, px))) + "px");
+  ROOT.style.setProperty(v, Math.round(Math.max(lo, Math.min(hi, room, px))) + "px"); gNow();
 }
+// PTO-023 (A4): the separator states the left column's width, 0 while the pane is collapsed
+function gNow() { const g = document.getElementById("g-left"), l = document.querySelector(".left"); if (!g || !l) return;
+  g.setAttribute("aria-valuenow", document.body.classList.contains("lc") ? 0 : Math.round(l.getBoundingClientRect().width)); }
 for (const [id, v, dir] of [["g-left", "--lw", 1]]) {
   const g = $(id);
   const shut = () => document.body.classList.contains("lc");   // PTO-135: a collapsed pane has no width to drag
@@ -2157,8 +2166,9 @@ for (const [id, v, dir] of [["g-left", "--lw", 1]]) {
     g.addEventListener("pointermove", mv); g.addEventListener("pointerup", up); g.addEventListener("pointercancel", up);
   });
   g.addEventListener("keydown", ev => { const k = { ArrowLeft: -16, ArrowRight: 16 }[ev.key]; if (k && !shut()) { ev.preventDefault(); setWidth(v, widthOf() + dir * k); } });
-  g.addEventListener("dblclick", () => ROOT.style.removeProperty(v));
+  g.addEventListener("dblclick", () => { ROOT.style.removeProperty(v); gNow(); });
 }
+gNow();
 
 // ---------- light / dark (PTO-024) ----------
 // The dark palette already existed under prefers-color-scheme, with a :root[data-theme] override
