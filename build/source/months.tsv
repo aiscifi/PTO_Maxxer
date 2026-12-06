@@ -1,129 +1,129 @@
 # Month-long observances. start/end MM-DD (end blank = whole month). tier and theme become months/<tier>/<theme>.
 # aliases: calendarr names this row replaces (| separated). Sources: Wikipedia "List of month-long observances" and "List of observances in the United States by presidential proclamation" (Nov 2026).
 start	end	name	tier	theme	scope	aliases	note
-01-01		National Mentoring Month	Federally proclaimed (US)	Community, work & learning	US		
-01-01		Stalking Awareness Month	Federally proclaimed (US)	Safety & social causes	US		
-01-01		Slavery and Human Trafficking Prevention Month	Federally proclaimed (US)	Safety & social causes	US		
-02-01		American Heart Month	Federally proclaimed (US)	Health & medical	US		
-02-01		Black History Month	Federally proclaimed (US)	Heritage & history	US	Black History Month	
-02-01		Career and Technical Education Month	Federally proclaimed (US)	Community, work & learning	US		
-02-01		Teen Dating Violence Awareness Month	Federally proclaimed (US)	Safety & social causes	US		
-03-01		American Red Cross Month	Federally proclaimed (US)	Community, work & learning	US		
-03-01		Women's History Month	Federally proclaimed (US)	Heritage & history	US	Women's History Month	
-03-01		Irish-American Heritage Month	Federally proclaimed (US)	Heritage & history	US		
-04-01		Arab American Heritage Month	Federally proclaimed (US)	Heritage & history	US		
-04-01		Cancer Control Month	Federally proclaimed (US)	Health & medical	US		
-04-01		National Donate Life Month	Federally proclaimed (US)	Health & medical	US		
-04-01		National Child Abuse Prevention Month	Federally proclaimed (US)	Safety & social causes	US	Child Abuse Awareness Month	
-04-01		Sexual Assault Awareness Month	Federally proclaimed (US)	Safety & social causes	US		
-04-01		Financial Literacy Month	Federally proclaimed (US)	Community, work & learning	US		
-05-01		Older Americans Month	Federally proclaimed (US)	Community, work & learning	US		
-05-01		Jewish American Heritage Month	Federally proclaimed (US)	Heritage & history	US		
-05-01		Asian American and Pacific Islander Heritage Month	Federally proclaimed (US)	Heritage & history	US		Designated by federal law in 1992
-05-01		Mental Health Awareness Month	Federally proclaimed (US)	Health & medical	US		
-05-01		National Physical Fitness and Sports Month	Federally proclaimed (US)	Health & medical	US		
-05-01		National Foster Care Month	Federally proclaimed (US)	Community, work & learning	US		
-06-01		Pride Month (LGBTQ+)	Federally proclaimed (US)	Heritage & history	US		
-06-01		Caribbean-American Heritage Month	Federally proclaimed (US)	Heritage & history	US		
-06-01		Great Outdoors Month	Federally proclaimed (US)	Nature, food & fun	US		
-06-01		National Ocean Month	Federally proclaimed (US)	Nature, food & fun	US		
-06-01		African-American Music Appreciation Month	Federally proclaimed (US)	Arts & culture	US		
-07-01		National Ice Cream Month	Federally proclaimed (US)	Nature, food & fun	US		
-09-01		National Childhood Cancer Awareness Month	Federally proclaimed (US)	Health & medical	US		
-09-01		National Sickle Cell Awareness Month	Federally proclaimed (US)	Health & medical	US		
-09-01		National Recovery Month	Federally proclaimed (US)	Health & medical	US	National Recovery Month	Proclaimed as National Alcohol and Drug Addiction Recovery Month
-09-01		Ovarian Cancer Awareness Month	Federally proclaimed (US)	Health & medical	US	Ovarian Cancer Awareness Month	
-09-01		Prostate Cancer Awareness Month	Federally proclaimed (US)	Health & medical	US		
-09-01		National Wilderness Month	Federally proclaimed (US)	Nature, food & fun	US		
-09-01		National Preparedness Month	Federally proclaimed (US)	Safety & social causes	US		
-09-01		National Childhood Obesity Awareness Month	Federally proclaimed (US)	Health & medical	US		
-09-15	10-15	Hispanic Heritage Month (Sep 15 – Oct 15)	Federally proclaimed (US)	Heritage & history	US	National Hispanic Heritage Month	
-10-01		National Information Literacy Awareness Month	Federally proclaimed (US)	Community, work & learning	US		
-10-01		Italian-American Heritage and Culture Month	Federally proclaimed (US)	Heritage & history	US		
-10-01		Country Music Month	Federally proclaimed (US)	Arts & culture	US		
-10-01		Breast Cancer Awareness Month	Federally proclaimed (US)	Health & medical	US	Breast Cancer Awareness Month	
-10-01		Domestic Violence Awareness Month	Federally proclaimed (US)	Safety & social causes	US		
-10-01		National Arts and Humanities Month	Federally proclaimed (US)	Arts & culture	US		
-10-01		National Disability Employment Awareness Month	Federally proclaimed (US)	Community, work & learning	US		
-10-01		Cybersecurity Awareness Month	Federally proclaimed (US)	Safety & social causes	US		
-10-01		National Energy Dominance Month	Federally proclaimed (US)	Community, work & learning	US		Earlier proclaimed as National Energy Awareness Month
-10-01		National Down Syndrome Awareness Month	Federally proclaimed (US)	Health & medical	US		
-11-01		National Entrepreneurship Month	Federally proclaimed (US)	Community, work & learning	US		
-11-01		Military Family Month	Federally proclaimed (US)	Community, work & learning	US		
-11-01		National Bone Marrow Donor Awareness Month	Federally proclaimed (US)	Health & medical	US		
-11-01		National Hospice Month	Federally proclaimed (US)	Health & medical	US		
-11-01		National Adoption Month	Federally proclaimed (US)	Community, work & learning	US	National Adoption Month	
-11-01		National Family Caregivers Month	Federally proclaimed (US)	Community, work & learning	US		
-11-01		National Alzheimer's Disease Awareness Month	Federally proclaimed (US)	Health & medical	US		
-11-01		National Diabetes Month	Federally proclaimed (US)	Health & medical	US		
-11-01		Native American Heritage Month	Federally proclaimed (US)	Heritage & history	US	Native American Heritage Month	Proclaimed as National American Indian Heritage Month
-11-01		Critical Infrastructure Security and Resilience Month	Federally proclaimed (US)	Safety & social causes	US		
-12-01		National Impaired Driving Prevention Month	Federally proclaimed (US)	Safety & social causes	US		
-01-01		Dry January	Other US observances	Health & medical	US	Dry January	
-01-01		Veganuary	Other US observances	Nature, food & fun	International	Veganuary	
-02-01		National Bird-Feeding Month	Other US observances	Nature, food & fun	US		
-03-01		Colorectal Cancer Awareness Month	Other US observances	Health & medical	US		
-03-01		Youth Art Month	Other US observances	Arts & culture	US		
-03-01		Mustache March	Other US observances	Nature, food & fun	US		
-04-01		Autism Acceptance Month	Other US observances	Health & medical	US	Autism Awareness Month	
-04-01		Parkinson's Awareness Month	Other US observances	Health & medical	US	Parkinson’s Disease Awareness Month	
-04-01		Confederate History Month	Other US observances	Heritage & history	US		Observed by some states
-04-01		Dalit History Month	Other US observances	Heritage & history	US		
-04-01		Jazz Appreciation Month	Other US observances	Arts & culture	US		
-04-01		Mathematics and Statistics Awareness Month	Other US observances	Community, work & learning	US	Mathematics and Statistics Awareness Month	
-04-01		National Poetry Month	Other US observances	Arts & culture	US		
-04-01		National Poetry Writing Month	Other US observances	Arts & culture	International		
-04-01		National Volunteer Month	Other US observances	Community, work & learning	US		
-04-01		Second Chance Month	Other US observances	Community, work & learning	US		
-04-01		Citizen Science Month	Other US observances	Community, work & learning	US		
-05-01		ALS Awareness Month	Other US observances	Health & medical	US		
-05-01		Borderline Personality Disorder Awareness Month	Other US observances	Health & medical	US		
-05-01		Brain Tumor Awareness Month	Other US observances	Health & medical	US		
-05-01		Haitian Heritage Month	Other US observances	Heritage & history	US	Haitian Heritage Month	
-05-01		Lyme Disease Awareness Month	Other US observances	Health & medical	US		
-05-01		May devotions to the Blessed Virgin Mary	Other US observances	Religious	International		
-05-01		National Bike Month	Other US observances	Nature, food & fun	US		
-05-01		National Military Appreciation Month	Other US observances	Community, work & learning	US		
-05-01		National Pet Month	Other US observances	Nature, food & fun	US		
-05-01		National Stroke Awareness Month	Other US observances	Health & medical	US		
-05-01		Zombie Awareness Month	Other US observances	Nature, food & fun	US		
-06-01		PTSD Awareness Month	Other US observances	Health & medical	US		
-06-01		National Safety Month	Other US observances	Safety & social causes	US		
-06-01		Devotion to the Sacred Heart	Other US observances	Religious	International		
-06-01		National Aphasia Awareness Month	Other US observances	Health & medical	US		
-06-01		National Dairy Month	Other US observances	Nature, food & fun	US	National Dairy Month	
-07-01		Disability Pride Month	Other US observances	Heritage & history	US	Disability Pride Month	
-09-01		Suicide Prevention Month	Other US observances	Health & medical	US	National Suicide Prevention Month	
-09-01		Gospel Music Heritage Month	Other US observances	Arts & culture	US		
-09-01		Library Card Sign-Up Month	Other US observances	Community, work & learning	US		
-09-01		National African Immigrant Heritage Month	Other US observances	Heritage & history	US		
-09-01		National Bourbon Heritage Month	Other US observances	Nature, food & fun	US		
-09-01		National Guide Dog Month	Other US observances	Nature, food & fun	US		
-09-01		National Honey Month	Other US observances	Nature, food & fun	US		
-09-01		Pain Awareness Month	Other US observances	Health & medical	US		
-10-01		Filipino American History Month	Other US observances	Heritage & history	US	Filipino American History Month	
-10-01		LGBT History Month	Other US observances	Heritage & history	US		
-10-01		National Pizza Month	Other US observances	Nature, food & fun	US		
-10-01		National Work and Family Month	Other US observances	Community, work & learning	US		
-10-01		Polish American Heritage Month	Other US observances	Heritage & history	US		
-10-01		American Archives Month	Other US observances	Arts & culture	US		
-11-01		Academic Writing Month	Other US observances	Community, work & learning	International		
-11-01		Black Catholic History Month	Other US observances	Religious	US		
-11-01		COPD Awareness Month	Other US observances	Health & medical	US		
-11-01		Movember	Other US observances	Health & medical	International	Movember	
-11-01		National Novel Writing Month	Other US observances	Arts & culture	International		
-11-28	12-24	Advent (Nov 28 – Dec 24)	Other US observances	Religious	International		
-09-01		World Alzheimer's Month	International & other countries	Health & medical	International	World Alzheimer's Month	
-02-01		LGBT History Month (UK)	International & other countries	Heritage & history	United Kingdom	LGBT History Month	
-03-01		Brain Tumour Awareness Month (UK)	International & other countries	Health & medical	United Kingdom		
-04-01		National Pet Month (UK)	International & other countries	Nature, food & fun	United Kingdom		
-04-01		Sikh Heritage Month (Canada)	International & other countries	Heritage & history	Canada		
-05-01		Flores de Mayo (Philippines)	International & other countries	Religious	Philippines		
-05-01		National Smile Month (UK, May–June)	International & other countries	Health & medical	United Kingdom		
-05-01		South Asian Heritage Month (Ontario)	International & other countries	Heritage & history	Canada		
-06-01		ALS Awareness Month (Canada)	International & other countries	Health & medical	Canada		
-07-18	08-17	South Asian Heritage Month (UK, Jul 18 – Aug 17)	International & other countries	Heritage & history	United Kingdom		
-08-01		Buwan ng Wika – Language Month (Philippines)	International & other countries	Arts & culture	Philippines		
-09-01		Amerindian Heritage Month (Guyana)	International & other countries	Heritage & history	Guyana		
-10-01		Black History Month (UK, Ireland, Netherlands)	International & other countries	Heritage & history	United Kingdom		
-11-01		Indigenous Disability Awareness Month (Canada)	International & other countries	Health & medical	Canada		
+01-01		National Mentoring Month	Federally Proclaimed (US)	Community, Work & Learning	US		
+01-01		Stalking Awareness Month	Federally Proclaimed (US)	Safety & Social Causes	US		
+01-01		Slavery and Human Trafficking Prevention Month	Federally Proclaimed (US)	Safety & Social Causes	US		
+02-01		American Heart Month	Federally Proclaimed (US)	Health & Medical	US		
+02-01		Black History Month	Federally Proclaimed (US)	Heritage & History	US	Black History Month	
+02-01		Career and Technical Education Month	Federally Proclaimed (US)	Community, Work & Learning	US		
+02-01		Teen Dating Violence Awareness Month	Federally Proclaimed (US)	Safety & Social Causes	US		
+03-01		American Red Cross Month	Federally Proclaimed (US)	Community, Work & Learning	US		
+03-01		Women's History Month	Federally Proclaimed (US)	Heritage & History	US	Women's History Month	
+03-01		Irish-American Heritage Month	Federally Proclaimed (US)	Heritage & History	US		
+04-01		Arab American Heritage Month	Federally Proclaimed (US)	Heritage & History	US		
+04-01		Cancer Control Month	Federally Proclaimed (US)	Health & Medical	US		
+04-01		National Donate Life Month	Federally Proclaimed (US)	Health & Medical	US		
+04-01		National Child Abuse Prevention Month	Federally Proclaimed (US)	Safety & Social Causes	US	Child Abuse Awareness Month	
+04-01		Sexual Assault Awareness Month	Federally Proclaimed (US)	Safety & Social Causes	US		
+04-01		Financial Literacy Month	Federally Proclaimed (US)	Community, Work & Learning	US		
+05-01		Older Americans Month	Federally Proclaimed (US)	Community, Work & Learning	US		
+05-01		Jewish American Heritage Month	Federally Proclaimed (US)	Heritage & History	US		
+05-01		Asian American and Pacific Islander Heritage Month	Federally Proclaimed (US)	Heritage & History	US		Designated by federal law in 1992
+05-01		Mental Health Awareness Month	Federally Proclaimed (US)	Health & Medical	US		
+05-01		National Physical Fitness and Sports Month	Federally Proclaimed (US)	Health & Medical	US		
+05-01		National Foster Care Month	Federally Proclaimed (US)	Community, Work & Learning	US		
+06-01		Pride Month (LGBTQ+)	Federally Proclaimed (US)	Heritage & History	US		
+06-01		Caribbean-American Heritage Month	Federally Proclaimed (US)	Heritage & History	US		
+06-01		Great Outdoors Month	Federally Proclaimed (US)	Nature, Food & Fun	US		
+06-01		National Ocean Month	Federally Proclaimed (US)	Nature, Food & Fun	US		
+06-01		African-American Music Appreciation Month	Federally Proclaimed (US)	Arts & Culture	US		
+07-01		National Ice Cream Month	Federally Proclaimed (US)	Nature, Food & Fun	US		
+09-01		National Childhood Cancer Awareness Month	Federally Proclaimed (US)	Health & Medical	US		
+09-01		National Sickle Cell Awareness Month	Federally Proclaimed (US)	Health & Medical	US		
+09-01		National Recovery Month	Federally Proclaimed (US)	Health & Medical	US	National Recovery Month	Proclaimed as National Alcohol and Drug Addiction Recovery Month
+09-01		Ovarian Cancer Awareness Month	Federally Proclaimed (US)	Health & Medical	US	Ovarian Cancer Awareness Month	
+09-01		Prostate Cancer Awareness Month	Federally Proclaimed (US)	Health & Medical	US		
+09-01		National Wilderness Month	Federally Proclaimed (US)	Nature, Food & Fun	US		
+09-01		National Preparedness Month	Federally Proclaimed (US)	Safety & Social Causes	US		
+09-01		National Childhood Obesity Awareness Month	Federally Proclaimed (US)	Health & Medical	US		
+09-15	10-15	Hispanic Heritage Month (Sep 15 – Oct 15)	Federally Proclaimed (US)	Heritage & History	US	National Hispanic Heritage Month	
+10-01		National Information Literacy Awareness Month	Federally Proclaimed (US)	Community, Work & Learning	US		
+10-01		Italian-American Heritage and Culture Month	Federally Proclaimed (US)	Heritage & History	US		
+10-01		Country Music Month	Federally Proclaimed (US)	Arts & Culture	US		
+10-01		Breast Cancer Awareness Month	Federally Proclaimed (US)	Health & Medical	US	Breast Cancer Awareness Month	
+10-01		Domestic Violence Awareness Month	Federally Proclaimed (US)	Safety & Social Causes	US		
+10-01		National Arts and Humanities Month	Federally Proclaimed (US)	Arts & Culture	US		
+10-01		National Disability Employment Awareness Month	Federally Proclaimed (US)	Community, Work & Learning	US		
+10-01		Cybersecurity Awareness Month	Federally Proclaimed (US)	Safety & Social Causes	US		
+10-01		National Energy Dominance Month	Federally Proclaimed (US)	Community, Work & Learning	US		Earlier proclaimed as National Energy Awareness Month
+10-01		National Down Syndrome Awareness Month	Federally Proclaimed (US)	Health & Medical	US		
+11-01		National Entrepreneurship Month	Federally Proclaimed (US)	Community, Work & Learning	US		
+11-01		Military Family Month	Federally Proclaimed (US)	Community, Work & Learning	US		
+11-01		National Bone Marrow Donor Awareness Month	Federally Proclaimed (US)	Health & Medical	US		
+11-01		National Hospice Month	Federally Proclaimed (US)	Health & Medical	US		
+11-01		National Adoption Month	Federally Proclaimed (US)	Community, Work & Learning	US	National Adoption Month	
+11-01		National Family Caregivers Month	Federally Proclaimed (US)	Community, Work & Learning	US		
+11-01		National Alzheimer's Disease Awareness Month	Federally Proclaimed (US)	Health & Medical	US		
+11-01		National Diabetes Month	Federally Proclaimed (US)	Health & Medical	US		
+11-01		Native American Heritage Month	Federally Proclaimed (US)	Heritage & History	US	Native American Heritage Month	Proclaimed as National American Indian Heritage Month
+11-01		Critical Infrastructure Security and Resilience Month	Federally Proclaimed (US)	Safety & Social Causes	US		
+12-01		National Impaired Driving Prevention Month	Federally Proclaimed (US)	Safety & Social Causes	US		
+01-01		Dry January	Other US Observances	Health & Medical	US	Dry January	
+01-01		Veganuary	Other US Observances	Nature, Food & Fun	International	Veganuary	
+02-01		National Bird-Feeding Month	Other US Observances	Nature, Food & Fun	US		
+03-01		Colorectal Cancer Awareness Month	Other US Observances	Health & Medical	US		
+03-01		Youth Art Month	Other US Observances	Arts & Culture	US		
+03-01		Mustache March	Other US Observances	Nature, Food & Fun	US		
+04-01		Autism Acceptance Month	Other US Observances	Health & Medical	US	Autism Awareness Month	
+04-01		Parkinson's Awareness Month	Other US Observances	Health & Medical	US	Parkinson’s Disease Awareness Month	
+04-01		Confederate History Month	Other US Observances	Heritage & History	US		Observed by some states
+04-01		Dalit History Month	Other US Observances	Heritage & History	US		
+04-01		Jazz Appreciation Month	Other US Observances	Arts & Culture	US		
+04-01		Mathematics and Statistics Awareness Month	Other US Observances	Community, Work & Learning	US	Mathematics and Statistics Awareness Month	
+04-01		National Poetry Month	Other US Observances	Arts & Culture	US		
+04-01		National Poetry Writing Month	Other US Observances	Arts & Culture	International		
+04-01		National Volunteer Month	Other US Observances	Community, Work & Learning	US		
+04-01		Second Chance Month	Other US Observances	Community, Work & Learning	US		
+04-01		Citizen Science Month	Other US Observances	Community, Work & Learning	US		
+05-01		ALS Awareness Month	Other US Observances	Health & Medical	US		
+05-01		Borderline Personality Disorder Awareness Month	Other US Observances	Health & Medical	US		
+05-01		Brain Tumor Awareness Month	Other US Observances	Health & Medical	US		
+05-01		Haitian Heritage Month	Other US Observances	Heritage & History	US	Haitian Heritage Month	
+05-01		Lyme Disease Awareness Month	Other US Observances	Health & Medical	US		
+05-01		May devotions to the Blessed Virgin Mary	Other US Observances	Religious	International		
+05-01		National Bike Month	Other US Observances	Nature, Food & Fun	US		
+05-01		National Military Appreciation Month	Other US Observances	Community, Work & Learning	US		
+05-01		National Pet Month	Other US Observances	Nature, Food & Fun	US		
+05-01		National Stroke Awareness Month	Other US Observances	Health & Medical	US		
+05-01		Zombie Awareness Month	Other US Observances	Nature, Food & Fun	US		
+06-01		PTSD Awareness Month	Other US Observances	Health & Medical	US		
+06-01		National Safety Month	Other US Observances	Safety & Social Causes	US		
+06-01		Devotion to the Sacred Heart	Other US Observances	Religious	International		
+06-01		National Aphasia Awareness Month	Other US Observances	Health & Medical	US		
+06-01		National Dairy Month	Other US Observances	Nature, Food & Fun	US	National Dairy Month	
+07-01		Disability Pride Month	Other US Observances	Heritage & History	US	Disability Pride Month	
+09-01		Suicide Prevention Month	Other US Observances	Health & Medical	US	National Suicide Prevention Month	
+09-01		Gospel Music Heritage Month	Other US Observances	Arts & Culture	US		
+09-01		Library Card Sign-Up Month	Other US Observances	Community, Work & Learning	US		
+09-01		National African Immigrant Heritage Month	Other US Observances	Heritage & History	US		
+09-01		National Bourbon Heritage Month	Other US Observances	Nature, Food & Fun	US		
+09-01		National Guide Dog Month	Other US Observances	Nature, Food & Fun	US		
+09-01		National Honey Month	Other US Observances	Nature, Food & Fun	US		
+09-01		Pain Awareness Month	Other US Observances	Health & Medical	US		
+10-01		Filipino American History Month	Other US Observances	Heritage & History	US	Filipino American History Month	
+10-01		LGBT History Month	Other US Observances	Heritage & History	US		
+10-01		National Pizza Month	Other US Observances	Nature, Food & Fun	US		
+10-01		National Work and Family Month	Other US Observances	Community, Work & Learning	US		
+10-01		Polish American Heritage Month	Other US Observances	Heritage & History	US		
+10-01		American Archives Month	Other US Observances	Arts & Culture	US		
+11-01		Academic Writing Month	Other US Observances	Community, Work & Learning	International		
+11-01		Black Catholic History Month	Other US Observances	Religious	US		
+11-01		COPD Awareness Month	Other US Observances	Health & Medical	US		
+11-01		Movember	Other US Observances	Health & Medical	International	Movember	
+11-01		National Novel Writing Month	Other US Observances	Arts & Culture	International		
+11-28	12-24	Advent (Nov 28 – Dec 24)	Other US Observances	Religious	International		
+09-01		World Alzheimer's Month	International & Other Countries	Health & Medical	International	World Alzheimer's Month	
+02-01		LGBT History Month (UK)	International & Other Countries	Heritage & History	United Kingdom	LGBT History Month	
+03-01		Brain Tumour Awareness Month (UK)	International & Other Countries	Health & Medical	United Kingdom		
+04-01		National Pet Month (UK)	International & Other Countries	Nature, Food & Fun	United Kingdom		
+04-01		Sikh Heritage Month (Canada)	International & Other Countries	Heritage & History	Canada		
+05-01		Flores de Mayo (Philippines)	International & Other Countries	Religious	Philippines		
+05-01		National Smile Month (UK, May–June)	International & Other Countries	Health & Medical	United Kingdom		
+05-01		South Asian Heritage Month (Ontario)	International & Other Countries	Heritage & History	Canada		
+06-01		ALS Awareness Month (Canada)	International & Other Countries	Health & Medical	Canada		
+07-18	08-17	South Asian Heritage Month (UK, Jul 18 – Aug 17)	International & Other Countries	Heritage & History	United Kingdom		
+08-01		Buwan ng Wika – Language Month (Philippines)	International & Other Countries	Arts & Culture	Philippines		
+09-01		Amerindian Heritage Month (Guyana)	International & Other Countries	Heritage & History	Guyana		
+10-01		Black History Month (UK, Ireland, Netherlands)	International & Other Countries	Heritage & History	United Kingdom		
+11-01		Indigenous Disability Awareness Month (Canada)	International & Other Countries	Health & Medical	Canada		

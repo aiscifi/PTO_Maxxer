@@ -34,9 +34,9 @@ date	name	sport	status	source
 2027-12-04	Army-Navy Game	Football	confirmed	https://fbschedules.com/2027-army-navy-game-moved-to-december-4/
 2027-02-21	Daytona 500	Motorsport	confirmed	https://www.daytonainternationalspeedway.com/2025/10/22/daytona-international-speedway-announces-2027-daytona-500-date/
 2027-05-30	Indianapolis 500	Motorsport	confirmed	https://www.indianapolismotorspeedway.com/events/indy500/event-info/future-schedule
-2027-05-01	Kentucky Derby	Horse racing	confirmed	https://www.kentuckyderby.com/tickets/2027/
-2027-05-23	Preakness Stakes	Horse racing	confirmed	https://www.cbssports.com/general/news/preakness-stakes-2027-sunday-date-race-horses/
-2027-06-05	Belmont Stakes	Horse racing	confirmed	https://www.ksl.com/article/sports/racing/preakness-date-for-next-year-to-be-revealed-setting-the-2027-triple-crown-schedule/51606332
+2027-05-01	Kentucky Derby	Horse Racing	confirmed	https://www.kentuckyderby.com/tickets/2027/
+2027-05-23	Preakness Stakes	Horse Racing	confirmed	https://www.cbssports.com/general/news/preakness-stakes-2027-sunday-date-race-horses/
+2027-06-05	Belmont Stakes	Horse Racing	confirmed	https://www.ksl.com/article/sports/racing/preakness-date-for-next-year-to-be-revealed-setting-the-2027-triple-crown-schedule/51606332
 2027-03-25	MLB Opening Day	Baseball	confirmed	https://www.mlb.com/news/mlb-2027-schedule-released
 2027-07-13	MLB All-Star Game	Baseball	confirmed	https://www.mlb.com/news/2027-mlb-all-star-game-at-wrigley-field
 2027-08-18	Little League World Series begins	Baseball	confirmed	https://www.littleleague.org/news/2027-little-league-u-s-region-and-world-series-tournament-dates-announced/
@@ -125,33 +125,33 @@ date	name	sport	status	source
 2027-03-13	Six Nations ends	Rugby	confirmed	https://www.skysports.com/rugby-union/news/12040/13517225/six-nations-2027-ireland-vs-england-starts-mens-tournament-with-england-vs-scotland-on-final-weekend
 2027-04-10	Women's Six Nations begins	Rugby	confirmed	https://www.irishrugby.ie/2026/05/13/five-rounds-of-super-saturdays-confirmed-for-2027-guinness-womens-six-nations/
 2027-05-15	Women's Six Nations ends	Rugby	confirmed	https://www.irishrugby.ie/2026/05/13/five-rounds-of-super-saturdays-confirmed-for-2027-guinness-womens-six-nations/
-2027-07-16	Pan American Games begin (Lima)	Multi-sport games	confirmed	https://gestion.pe/peru/lima-2027-confirman-fecha-oficial-de-juegos-panamericanos-noticia/
-2027-08-01	Pan American Games end (Lima)	Multi-sport games	confirmed	https://gestion.pe/peru/lima-2027-confirman-fecha-oficial-de-juegos-panamericanos-noticia/
-2027-07-10	Invictus Games begin (Birmingham)	Multi-sport games	confirmed	https://www.invictusgamesfoundation.org/news/invictus-games-birmingham-2027-dates-confirmed
-2027-07-17	Invictus Games end (Birmingham)	Multi-sport games	confirmed	https://www.invictusgamesfoundation.org/news/invictus-games-birmingham-2027-dates-confirmed
-2027-10-16	Special Olympics World Summer Games begin (Santiago)	Multi-sport games	confirmed	https://www.specialolympics.org/stories/news/the-countdown-begins-special-olympics-world-games-santiago-2027-officially-launched
-2027-10-24	Special Olympics World Summer Games end (Santiago)	Multi-sport games	confirmed	https://www.specialolympics.org/stories/news/the-countdown-begins-special-olympics-world-games-santiago-2027-officially-launched
-2027-08-01	World University Games begin (South Korea)	Multi-sport games	confirmed	https://www.fisu.net/2026/07/31/one-year-to-go-until-chungcheong-opens-the-fisu-summer-games/
-2027-08-12	World University Games end (South Korea)	Multi-sport games	confirmed	https://www.fisu.net/2026/07/31/one-year-to-go-until-chungcheong-opens-the-fisu-summer-games/
-2027-09-18	SEA Games begin (Malaysia)	Multi-sport games	confirmed	https://www.malaymail.com/news/sports/2025/12/05/malaysia-to-host-2027-sea-games-in-sarawak-penang-johor-and-kl-next-sept-18-29/200934
-2027-09-29	SEA Games end (Malaysia)	Multi-sport games	confirmed	https://www.malaymail.com/news/sports/2025/12/05/malaysia-to-host-2027-sea-games-in-sarawak-penang-johor-and-kl-next-sept-18-29/200934
+2027-07-16	Pan American Games begin (Lima)	Multi-sport Games	confirmed	https://gestion.pe/peru/lima-2027-confirman-fecha-oficial-de-juegos-panamericanos-noticia/
+2027-08-01	Pan American Games end (Lima)	Multi-sport Games	confirmed	https://gestion.pe/peru/lima-2027-confirman-fecha-oficial-de-juegos-panamericanos-noticia/
+2027-07-10	Invictus Games begin (Birmingham)	Multi-sport Games	confirmed	https://www.invictusgamesfoundation.org/news/invictus-games-birmingham-2027-dates-confirmed
+2027-07-17	Invictus Games end (Birmingham)	Multi-sport Games	confirmed	https://www.invictusgamesfoundation.org/news/invictus-games-birmingham-2027-dates-confirmed
+2027-10-16	Special Olympics World Summer Games begin (Santiago)	Multi-sport Games	confirmed	https://www.specialolympics.org/stories/news/the-countdown-begins-special-olympics-world-games-santiago-2027-officially-launched
+2027-10-24	Special Olympics World Summer Games end (Santiago)	Multi-sport Games	confirmed	https://www.specialolympics.org/stories/news/the-countdown-begins-special-olympics-world-games-santiago-2027-officially-launched
+2027-08-01	World University Games begin (South Korea)	Multi-sport Games	confirmed	https://www.fisu.net/2026/07/31/one-year-to-go-until-chungcheong-opens-the-fisu-summer-games/
+2027-08-12	World University Games end (South Korea)	Multi-sport Games	confirmed	https://www.fisu.net/2026/07/31/one-year-to-go-until-chungcheong-opens-the-fisu-summer-games/
+2027-09-18	SEA Games begin (Malaysia)	Multi-sport Games	confirmed	https://www.malaymail.com/news/sports/2025/12/05/malaysia-to-host-2027-sea-games-in-sarawak-penang-johor-and-kl-next-sept-18-29/200934
+2027-09-29	SEA Games end (Malaysia)	Multi-sport Games	confirmed	https://www.malaymail.com/news/sports/2025/12/05/malaysia-to-host-2027-sea-games-in-sarawak-penang-johor-and-kl-next-sept-18-29/200934
 2027-06-26	World Aquatics Championships begin (Budapest)	Aquatics	confirmed	https://www.worldaquatics.com/news/4441229/world-aquatics-announces-competition-schedule-for-the-world-aquatics-championships-and-world-aquatics-masters-championships-budapest-2027
 2027-07-18	World Aquatics Championships end (Budapest)	Aquatics	confirmed	https://www.worldaquatics.com/news/4441229/world-aquatics-announces-competition-schedule-for-the-world-aquatics-championships-and-world-aquatics-masters-championships-budapest-2027
-2027-02-01	FIS Alpine World Ski Championships begin (Crans-Montana)	Winter sports	confirmed	https://www.cransmontana2027.ch/en/home/
-2027-02-14	FIS Alpine World Ski Championships end (Crans-Montana)	Winter sports	confirmed	https://www.cransmontana2027.ch/en/home/
-2027-02-24	FIS Nordic World Ski Championships begin (Falun)	Winter sports	confirmed	https://www.visitdalarna.se/en/events/world-ski-championships-2027
-2027-03-07	FIS Nordic World Ski Championships end (Falun)	Winter sports	confirmed	https://www.visitdalarna.se/en/events/world-ski-championships-2027
-2027-03-17	World Figure Skating Championships begin (Tampere)	Winter sports	confirmed	https://isu-skating.com/news/isu-figure-skating-world-championships-2027-schedule/
-2027-03-21	World Figure Skating Championships end (Tampere)	Winter sports	confirmed	https://isu-skating.com/news/isu-figure-skating-world-championships-2027-schedule/
-2027-05-14	IIHF Men's World Championship begins (Germany)	Winter sports	confirmed	https://www.iihf.com/en/events/2027/wm/news/75647/schedule_ticket_sales_and_anticipation_the_iihf_wo
-2027-05-30	IIHF Men's World Championship final day (Germany)	Winter sports	confirmed	https://www.iihf.com/en/events/2027/wm/news/75647/schedule_ticket_sales_and_anticipation_the_iihf_wo
-2027-03-06	Iditarod begins (Anchorage)	Winter sports	confirmed	https://iditarod.com/race-center/
+2027-02-01	FIS Alpine World Ski Championships begin (Crans-Montana)	Winter Sports	confirmed	https://www.cransmontana2027.ch/en/home/
+2027-02-14	FIS Alpine World Ski Championships end (Crans-Montana)	Winter Sports	confirmed	https://www.cransmontana2027.ch/en/home/
+2027-02-24	FIS Nordic World Ski Championships begin (Falun)	Winter Sports	confirmed	https://www.visitdalarna.se/en/events/world-ski-championships-2027
+2027-03-07	FIS Nordic World Ski Championships end (Falun)	Winter Sports	confirmed	https://www.visitdalarna.se/en/events/world-ski-championships-2027
+2027-03-17	World Figure Skating Championships begin (Tampere)	Winter Sports	confirmed	https://isu-skating.com/news/isu-figure-skating-world-championships-2027-schedule/
+2027-03-21	World Figure Skating Championships end (Tampere)	Winter Sports	confirmed	https://isu-skating.com/news/isu-figure-skating-world-championships-2027-schedule/
+2027-05-14	IIHF Men's World Championship begins (Germany)	Winter Sports	confirmed	https://www.iihf.com/en/events/2027/wm/news/75647/schedule_ticket_sales_and_anticipation_the_iihf_wo
+2027-05-30	IIHF Men's World Championship final day (Germany)	Winter Sports	confirmed	https://www.iihf.com/en/events/2027/wm/news/75647/schedule_ticket_sales_and_anticipation_the_iihf_wo
+2027-03-06	Iditarod begins (Anchorage)	Winter Sports	confirmed	https://iditarod.com/race-center/
 2027-01-13	World Men's Handball Championship begins (Germany)	Handball	confirmed	https://www.ihf.info/media-center/news/match-schedule-confirmed-2027-ihf-mens-world-championship
 2027-01-31	World Men's Handball Championship final (Germany)	Handball	confirmed	https://www.ihf.info/media-center/news/match-schedule-confirmed-2027-ihf-mens-world-championship
-2027-01-03	PDC World Darts Championship final (London)	Snooker & darts	confirmed	https://www.skysports.com/darts/news/12040/13570429/world-darts-championship-2026-27-dates-confirmed-for-alexandra-palace-with-sunday-final-in-great-hall-for-first-time
-2027-04-10	Grand National (Aintree)	Horse racing	confirmed	https://www.thejockeyclub.co.uk/the-grand-national/about-the-event
-2027-06-15	Royal Ascot begins	Horse racing	confirmed	https://www.ascot.com/royal-ascot
-2027-06-19	Royal Ascot ends	Horse racing	confirmed	https://www.ascot.com/royal-ascot
+2027-01-03	PDC World Darts Championship final (London)	Snooker & Darts	confirmed	https://www.skysports.com/darts/news/12040/13570429/world-darts-championship-2026-27-dates-confirmed-for-alexandra-palace-with-sunday-final-in-great-hall-for-first-time
+2027-04-10	Grand National (Aintree)	Horse Racing	confirmed	https://www.thejockeyclub.co.uk/the-grand-national/about-the-event
+2027-06-15	Royal Ascot begins	Horse Racing	confirmed	https://www.ascot.com/royal-ascot
+2027-06-19	Royal Ascot ends	Horse Racing	confirmed	https://www.ascot.com/royal-ascot
 2027-08-20	FIVB Women's Volleyball World Cup begins (USA and Canada)	Volleyball	confirmed	https://www.fivb.com/the-2027-fivb-womens-volleyball-world-cup-american-host-cities-revealed/
 2027-09-05	FIVB Women's Volleyball World Cup ends (USA and Canada)	Volleyball	confirmed	https://www.fivb.com/the-2027-fivb-womens-volleyball-world-cup-american-host-cities-revealed/
 2027-03-07	MotoGP season opener (Thailand)	Motorsport	confirmed	https://www.motogp.com/en/news/2026/09/25/2027-motogp-calendar-revealed/1092589
@@ -162,11 +162,11 @@ date	name	sport	status	source
 2027-06-13	Comrades Marathon (Durban)	Running & Athletics	confirmed	https://www.timeout.com/durban/news/comrades-marathon-2027-launch-081726
 2027-05-02	Miami Grand Prix	Motorsport	reported	https://www.silverstone.co.uk/news/f1-2027-calendar-full-list-venues-key-dates (calendar labeled provisional)
 2027-10-24	United States Grand Prix (Austin)	Motorsport	reported	https://www.silverstone.co.uk/news/f1-2027-calendar-full-list-venues-key-dates (calendar labeled provisional)
-2027-10-30	Breeders' Cup final day (Belmont Park)	Horse racing	reported	https://www.nyra.com/belmont/news/belmont-park-to-host-2027-breeders-cup-world-championships (pending state approval)
+2027-10-30	Breeders' Cup final day (Belmont Park)	Horse Racing	reported	https://www.nyra.com/belmont/news/belmont-park-to-host-2027-breeders-cup-world-championships (pending state approval)
 2027-12-23	AFC Asian Cup begins (Saudi Arabia)	Soccer	reported	https://kuwaittimes.com/article/53907/sports/afc-approves-new-dates-for-asian-cup-saudi-arabia-2027/ (pending FIFA approval)
 2028-01-21	AFC Asian Cup final (Saudi Arabia)	Soccer	reported	https://kuwaittimes.com/article/53907/sports/afc-approves-new-dates-for-asian-cup-saudi-arabia-2027/ (pending FIFA approval)
-2027-05-03	World Snooker Championship final (Sheffield)	Snooker & darts	reported	https://snookerhq.com/2026/05/19/2026-27-snooker-season-calendar/ (calendar marked provisional)
-2027-10-02	AFL Grand Final (Melbourne)	Australian football	reported	https://www.afl.com.au/news/1589266/dates-for-2027-afl-season-confirmed-afl-makes-call-on-opening-round-grand-final-to-be-played-on-october-3-in-2027 (body says Saturday 10/02; headline 10/03)
+2027-05-03	World Snooker Championship final (Sheffield)	Snooker & Darts	reported	https://snookerhq.com/2026/05/19/2026-27-snooker-season-calendar/ (calendar marked provisional)
+2027-10-02	AFL Grand Final (Melbourne)	Australian Football	reported	https://www.afl.com.au/news/1589266/dates-for-2027-afl-season-confirmed-afl-makes-call-on-opening-round-grand-final-to-be-played-on-october-3-in-2027 (body says Saturday 10/02; headline 10/03)
 2027-03-14	Formula 1 season opener (Bahrain Grand Prix)	Motorsport	reported	https://www.planetf1.com/news/f1-2027-calendar-schedule-race-dates (third-party; called uncertain)
 2027-12-12	Formula 1 season finale (Abu Dhabi Grand Prix)	Motorsport	reported	https://www.planetf1.com/news/f1-2027-calendar-schedule-race-dates (third-party; called uncertain)
 2028-05-21	PGA Championship final round	Golf	reported	golfcompendium.com (third-party page; chat 37 agent)
@@ -176,26 +176,26 @@ date	name	sport	status	source
 2028-01-01	Rose Bowl Game	Football	reported	pasadenanow.com (local news; chat 37 agent)
 2028-05-29	Isle of Man TT begins	Motorsport	reported	crash.net (provisional dates; chat 37 agent)
 2028-06-10	Isle of Man TT ends	Motorsport	reported	crash.net (provisional dates; chat 37 agent)
-2027-01-22	X Games Aspen (projected; date TBD)	Winter sports	projected	Pattern: last full weekend of January, Fri-Sun; start date
+2027-01-22	X Games Aspen (projected; date TBD)	Winter Sports	projected	Pattern: last full weekend of January, Fri-Sun; start date
 2027-02-09	NFL Pro Bowl Games (projected; date TBD)	Football	projected	Pattern: Tuesday of Super Bowl week (Super Bowl LXI Feb 14); weak
 2027-04-10	NCAA Men's Frozen Four championship game (projected; date TBD)	Hockey	projected	Pattern: second Saturday of April
-2027-04-30	Kentucky Oaks (projected; date TBD)	Horse racing	projected	Pattern: Friday before Kentucky Derby
+2027-04-30	Kentucky Oaks (projected; date TBD)	Horse Racing	projected	Pattern: Friday before Kentucky Derby
 2027-05-29	MLS Cup (projected; date TBD)	Soccer	projected	Pattern: Saturday ending Feb-May 2027 sprint season; weak
 2027-05-29	UEFA Women's Champions League final (projected; date TBD)	Soccer	projected	Pattern: UEFA window May 28-30; Saturday (https://en.wikipedia.org/wiki/2027_UEFA_Women%27s_Champions_League_final)
-2027-07-16	X Games summer (projected; date TBD)	Action sports	projected	Pattern: mid-July Fri-Sun weekend; start date; weak
+2027-07-16	X Games summer (projected; date TBD)	Action Sports	projected	Pattern: mid-July Fri-Sun weekend; start date; weak
 2027-07-18	America's Cup Match ends (Naples)	Sailing	reported	https://www.sailingscuttlebutt.com/2026/01/21/dates-confirmed-for-38th-americas-cup/
 2027-07-28	MLS All-Star Game (projected; date TBD)	Soccer	projected	Pattern: last Wednesday of July; schedule not announced; weak
-2027-08-28	Travers Stakes (projected; date TBD)	Horse racing	projected	Pattern: last Saturday of August
+2027-08-28	Travers Stakes (projected; date TBD)	Horse Racing	projected	Pattern: last Saturday of August
 2027-09-09	NFL Kickoff Game (projected; date TBD)	Football	projected	Pattern: Thursday after Labor Day
 2027-09-10	FIVB Men's Volleyball World Championship (Poland) begin	Volleyball	reported	https://en.wikipedia.org/wiki/2027_FIVB_Men%27s_Volleyball_World_Championship
 2027-09-26	FIVB Men's Volleyball World Championship (Poland) end	Volleyball	reported	https://en.wikipedia.org/wiki/2027_FIVB_Men%27s_Volleyball_World_Championship
 2027-09-29	World Artistic Gymnastics Championships (Chengdu) begin	Gymnastics	reported	https://allsportdb.com/Events/2027-World-Artistic-Gymnastics-Championships-16129
 2027-10-08	World Artistic Gymnastics Championships (Chengdu) end	Gymnastics	reported	https://allsportdb.com/Events/2027-World-Artistic-Gymnastics-Championships-16129
-2027-11-02	Melbourne Cup (projected; date TBD)	Horse racing	projected	Pattern: first Tuesday in November
+2027-11-02	Melbourne Cup (projected; date TBD)	Horse Racing	projected	Pattern: first Tuesday in November
 2027-11-06	WTA Finals final day (projected; date TBD)	Tennis	projected	Pattern: Saturday ~Nov 1-8 (2025 Nov 8); weak
 2027-11-21	ATP Finals final day (projected; date TBD)	Tennis	projected	Pattern: third Sunday of November (Turin through 2027); weak
 2027-11-28	Davis Cup Finals final day (projected; date TBD)	Tennis	projected	Pattern: Sunday after ATP Finals; weak
-2028-01-03	PDC World Darts Championship final (projected; date TBD)	Snooker & darts	projected	Pattern: final held Jan 1-3 (Jan 3 in 2024-2027)
+2028-01-03	PDC World Darts Championship final (projected; date TBD)	Snooker & Darts	projected	Pattern: final held Jan 1-3 (Jan 3 in 2024-2027)
 2028-01-08	Dakar Rally begins (projected; date TBD)	Motorsport	projected	Pattern: second Saturday of January (as 2027)
 2028-01-22	Dakar Rally ends (projected; date TBD)	Motorsport	projected	Pattern: two weeks after start (Saturday)
 2028-01-30	Australian Open final day (projected; date TBD)	Tennis	projected	Pattern: final Sunday of January; Jan 30
@@ -204,20 +204,20 @@ date	name	sport	status	source
 2028-02-19	NHL Stadium Series (projected; date TBD)	Hockey	projected	Pattern: third Saturday of February (as 2027)
 2028-02-20	Daytona 500 (projected; date TBD)	Motorsport	projected	Pattern: third Sunday of February
 2028-02-20	NBA All-Star Game (projected; date TBD)	Basketball	projected	Pattern: third Sunday of February; Miami host, date not announced
-2028-03-04	Iditarod begins (projected; date TBD)	Winter sports	projected	Pattern: first Saturday in March
+2028-03-04	Iditarod begins (projected; date TBD)	Winter Sports	projected	Pattern: first Saturday in March
 2028-03-05	MotoGP season opener (projected; date TBD)	Motorsport	projected	Pattern: first Sunday of March (as 2026-27)
 2028-03-05	Tokyo Marathon (projected; date TBD)	Running & Athletics	projected	Pattern: first Sunday in March
 2028-03-11	Six Nations ends (projected; date TBD)	Rugby	projected	Pattern: five rounds over six weekends, start + 36 days
-2028-03-22	World Figure Skating Championships begin (projected; date TBD)	Winter sports	projected	Pattern: Beijing 28 dates not fixed; late-March Wed-Sun pattern
+2028-03-22	World Figure Skating Championships begin (projected; date TBD)	Winter Sports	projected	Pattern: Beijing 28 dates not fixed; late-March Wed-Sun pattern
 2028-03-23	MLB Opening Day (projected; date TBD)	Baseball	projected	Pattern: Thursday of last full week of March
-2028-03-26	World Figure Skating Championships end (projected; date TBD)	Winter sports	projected	Pattern: Beijing 28 dates not fixed; late-March Wed-Sun pattern
-2028-04-08	Grand National (projected; date TBD)	Horse racing	projected	Pattern: Saturday in early April when Easter is Apr 16 (cf. 2022)
+2028-03-26	World Figure Skating Championships end (projected; date TBD)	Winter Sports	projected	Pattern: Beijing 28 dates not fixed; late-March Wed-Sun pattern
+2028-04-08	Grand National (projected; date TBD)	Horse Racing	projected	Pattern: Saturday in early April when Easter is Apr 16 (cf. 2022)
 2028-04-08	Women's Six Nations begins (projected; date TBD)	Rugby	projected	Pattern: second Saturday of April (as 2026-27)
 2028-04-27	NFL Draft begins (projected; date TBD)	Football	projected	Pattern: last Thursday of April
-2028-05-05	Kentucky Oaks (projected; date TBD)	Horse racing	projected	Pattern: Friday before Kentucky Derby
+2028-05-05	Kentucky Oaks (projected; date TBD)	Horse Racing	projected	Pattern: Friday before Kentucky Derby
 2028-05-06	Giro d'Italia begins (projected; date TBD)	Cycling	projected	Pattern: Saturday near May 8 (as 2026-27)
 2028-05-07	Miami Grand Prix (projected; date TBD)	Motorsport	projected	Pattern: first Sunday of May; F1 2028 calendar not out; weak
-2028-05-12	IIHF Men's World Championship begins (France)	Winter sports	confirmed	https://www.iihf.com/en/news/61381/worlds_2028_let_s_meet_in_paris_and_lyon_(1)
+2028-05-12	IIHF Men's World Championship begins (France)	Winter Sports	confirmed	https://www.iihf.com/en/news/61381/worlds_2028_let_s_meet_in_paris_and_lyon_(1)
 2028-05-13	Women's Six Nations ends (projected; date TBD)	Rugby	projected	Pattern: five weekends after start
 2028-05-20	FA Cup Final (projected; date TBD)	Soccer	projected	Pattern: Saturday a week before UCL final, after Premier League ends
 2028-05-21	Cape Town Marathon (projected; date TBD)	Running & Athletics	projected	Pattern: same Sunday as 2027 (364 days later)
@@ -225,7 +225,7 @@ date	name	sport	status	source
 2028-05-27	UEFA Champions League final	Soccer	reported	https://en.wikipedia.org/wiki/2028_UEFA_Champions_League_final
 2028-05-28	Coca-Cola 600 (projected; date TBD)	Motorsport	projected	Pattern: Sunday of Memorial Day weekend
 2028-05-28	Giro d'Italia ends (projected; date TBD)	Cycling	projected	Pattern: three weeks after start (Sunday)
-2028-05-28	IIHF Men's World Championship final day (France)	Winter sports	confirmed	https://www.iihf.com/en/news/61381/worlds_2028_let_s_meet_in_paris_and_lyon_(1)
+2028-05-28	IIHF Men's World Championship final day (France)	Winter Sports	confirmed	https://www.iihf.com/en/news/61381/worlds_2028_let_s_meet_in_paris_and_lyon_(1)
 2028-05-28	Indianapolis 500 (projected; date TBD)	Motorsport	projected	Pattern: Sunday of Memorial Day weekend
 2028-06-01	NCAA Women's College World Series begins (projected; date TBD)	Baseball	projected	Pattern: first Thursday of June
 2028-06-04	Monaco Grand Prix (projected; date TBD)	Motorsport	projected	Pattern: first Sunday of June (as 2026-27); F1 2028 calendar not yet out
@@ -233,14 +233,14 @@ date	name	sport	status	source
 2028-06-11	French Open final day (projected; date TBD)	Tennis	projected	Pattern: Sunday five weeks before Wimbledon final
 2028-06-11	Comrades Marathon (projected; date TBD)	Running & Athletics	projected	Pattern: second Sunday in June
 2028-06-16	NCAA Men's College World Series begins (projected; date TBD)	Baseball	projected	Pattern: third Friday of June
-2028-06-20	Royal Ascot begins (projected; date TBD)	Horse racing	projected	Pattern: Tuesday falling Jun 14-20
-2028-06-24	Royal Ascot ends (projected; date TBD)	Horse racing	projected	Pattern: Saturday after Tuesday start
+2028-06-20	Royal Ascot begins (projected; date TBD)	Horse Racing	projected	Pattern: Tuesday falling Jun 14-20
+2028-06-24	Royal Ascot ends (projected; date TBD)	Horse Racing	projected	Pattern: Saturday after Tuesday start
 2028-06-25	Women's PGA Championship final round (projected; date TBD)	Golf	projected	Pattern: last full-week Sunday in June
 2028-07-11	MLB All-Star Game (projected; date TBD)	Baseball	projected	Pattern: reported plan to move earlier for LA28 (https://dodgerblue.com/potential-mlb-all-star-game-changes-accommodate-summer-olympics-los-angeles/2026/07/27/)
 2028-07-16	Wimbledon final day (projected; date TBD)	Tennis	projected	Pattern: Wimbledon Jul 3-16; Olympic tennis starts 3 days later (https://tennisnow.com/2028-olympic-tennis-begins-three-days-after-wimbledon-mens-final-everything-you-need-to-know-about-the-schedule/)
 2028-08-06	AIG Women's Open final round (projected; date TBD)	Golf	projected	Pattern: first Sunday of August; Olympics end Jul 30
 2028-08-16	Little League World Series begins (projected; date TBD)	Baseball	projected	Pattern: Wednesday mid-August (third Wednesday)
-2028-08-26	Travers Stakes (projected; date TBD)	Horse racing	projected	Pattern: last Saturday of August
+2028-08-26	Travers Stakes (projected; date TBD)	Horse Racing	projected	Pattern: last Saturday of August
 2028-08-27	Sydney Marathon (projected; date TBD)	Running & Athletics	projected	Pattern: last Sunday of August
 2028-09-02	Vuelta a España begins (projected; date TBD)	Cycling	projected	Pattern: Saturday near Sep 4 (as 2027)
 2028-09-07	NFL Kickoff Game (projected; date TBD)	Football	projected	Pattern: Thursday after Labor Day (Sep 4)
@@ -251,14 +251,14 @@ date	name	sport	status	source
 2028-10-08	Bathurst 1000 (projected; date TBD)	Motorsport	projected	Pattern: second Sunday of October
 2028-10-14	Ironman World Championship (projected; date TBD)	Running & Athletics	projected	Pattern: second Saturday of October (Kona)
 2028-10-22	United States Grand Prix (projected; date TBD)	Motorsport	projected	Pattern: Sunday around Oct 20-25 (Austin); weak
-2028-11-04	Breeders' Cup final day (projected; date TBD)	Horse racing	projected	Pattern: first Saturday of November; weak
-2028-11-07	Melbourne Cup (projected; date TBD)	Horse racing	projected	Pattern: first Tuesday in November
+2028-11-04	Breeders' Cup final day (projected; date TBD)	Horse Racing	projected	Pattern: first Saturday of November; weak
+2028-11-07	Melbourne Cup (projected; date TBD)	Horse Racing	projected	Pattern: first Tuesday in November
 2028-11-12	NASCAR Cup Series Championship (projected; date TBD)	Motorsport	projected	Pattern: second Sunday of November, after Election Day week; weak
 2028-11-18	Las Vegas Grand Prix (projected; date TBD)	Motorsport	projected	Pattern: Saturday of third weekend in November (364 days after 2027)
 2028-11-18	NWSL Championship (projected; date TBD)	Soccer	projected	Pattern: 364 days after 2027 date
 2028-11-19	ATP Finals final day (projected; date TBD)	Tennis	projected	Pattern: third Sunday of November; host after 2027 not known
 2028-11-25	Copa Libertadores final (projected; date TBD)	Soccer	projected	Pattern: 364 days after 2027 date, last Saturday in Nov
 2028-12-09	Army-Navy Game (projected; date TBD)	Football	projected	Pattern: second Saturday of December (2020-26 pattern)
-2028-06-10	Belmont Stakes (projected; date TBD)	Horse racing	projected	Pattern: Saturday five weeks after the Kentucky Derby (05/06/2028); NYRA has announced no 2028 date (nyra.com calendar empty, 11/23/2026)
-2027-08-27	African Games begin (Cairo)	Multi-sport games	reported	https://blueprint.ng/cairo-set-to-host-2027-african-games/ (quotes the African Union Sports Council; moved from 01/20 to 02/07/2027)
-2027-09-10	African Games end (Cairo)	Multi-sport games	reported	https://blueprint.ng/cairo-set-to-host-2027-african-games/ (quotes the African Union Sports Council; moved from 01/20 to 02/07/2027)
+2028-06-10	Belmont Stakes (projected; date TBD)	Horse Racing	projected	Pattern: Saturday five weeks after the Kentucky Derby (05/06/2028); NYRA has announced no 2028 date (nyra.com calendar empty, 11/23/2026)
+2027-08-27	African Games begin (Cairo)	Multi-sport Games	reported	https://blueprint.ng/cairo-set-to-host-2027-african-games/ (quotes the African Union Sports Council; moved from 01/20 to 02/07/2027)
+2027-09-10	African Games end (Cairo)	Multi-sport Games	reported	https://blueprint.ng/cairo-set-to-host-2027-african-games/ (quotes the African Union Sports Council; moved from 01/20 to 02/07/2027)

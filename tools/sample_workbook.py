@@ -277,11 +277,11 @@ for p in PATHS:
     n = len(us)
     if p.startswith("celeb/") and n >= 200:
         note.append("Oversized novelty subcategory; a split candidate (PTO-018)")
-    if p == "aware/Rights, identity & advocacy":
+    if p == "aware/Rights, Identity & Advocacy":
         note.append("The advocacy bucket (PTO-018)")
-    if p == "relig/Astronomical events":
+    if p == "relig/Astronomical Events":
         note.append("Astronomy sits under Religious & cultural")
-    if p == "celeb/People & appreciation/Names":
+    if p == "celeb/People & Appreciation/Names":
         note.append("First-name days (National Erica Day and the like)")
     if n == 1:
         note.append("Holds a single event")

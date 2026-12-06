@@ -1,11 +1,11 @@
 # Top-level categories, in display order. color: CSS token defined in page/template.html. default: unused since chat 37 (an event's tier sets what shows on load).
 id	name	color	default	hint
-usobs	US observances & history	--c-usobs	off	
-sport	Sporting events	--c-sport	off	Major championships. Dates marked projected are not yet announced and sit on the usual pattern.
+usobs	US Observances & History	--c-usobs	off	
+sport	Sporting Events	--c-sport	off	Major championships. Dates marked projected are not yet announced and sit on the usual pattern.
 relig	Spiritual	--c-relig	off	
 sky	Seasons & Sky	--c-common	off	Seasons, clock changes, moon phases, eclipses and meteor showers.
-aware	Awareness & remembrance	--c-aware	off	Health, rights, safety and remembrance days. None of these are days off.
-un	UN international days	--c-un	off	
-celeb	Fun & novelty days	--c-celeb	off	Food, hobby, appreciation and just-for-fun days. None of these are days off.
-months	Observance months	--c-months	off	
-world	Public holidays abroad	--c-world	off	National public holidays. The UK uses England's list; Canada shows its five nationwide holidays.
+aware	Awareness & Remembrance	--c-aware	off	Health, rights, safety and remembrance days. None of these are days off.
+un	UN International Days	--c-un	off	
+celeb	Fun & Novelty Days	--c-celeb	off	Food, hobby, appreciation and just-for-fun days. None of these are days off.
+months	Observance Months	--c-months	off	
+world	Public Holidays Abroad	--c-world	off	National public holidays. The UK uses England's list; Canada shows its five nationwide holidays.
