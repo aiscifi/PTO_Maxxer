@@ -183,3 +183,5 @@ v0.8.56 (PTO-316, PTO-315, PTO-211): no new pattern. The box of a break with mor
 v0.8.57 (PTO-315): no new pattern. Auto Maxxer and PTO Maxxer are panels (row 2), each with a Reset on its title line (row 21; PTO Maxxer's keeps the confirm click of row 20). In PTO Maxxer the first year's cards have no divider; a later year's fold divider (`.sugfold > .divlab`) reads the year alone.
 
 v0.8.58 (PTO-317, PTO-318): no new pattern. The Days to use slider: at most five ticks, across the 2px line, the line centered in its row. PTO Days has its Reset again (row 21).
+
+v0.8.59 (PTO-238, PTO-319, PTO-320, PTO-321): no new pattern. Title Case for titles, tabs, pills, menu items and labels; sentences end with a period. Auto Maxxer has no result line. PTO Days ends with the summary box of PTO Request Details (`.sumline`, as a button `.sumbtn`: a 1px line border, ink on hover) that opens the Print window there. PTO Days is sticky under the tabs at 901px and up.
