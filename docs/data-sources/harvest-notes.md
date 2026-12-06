@@ -17,6 +17,8 @@ Reference for a web harvest or a run of agents. Moved out of `STATE.md` in chat 
 - Pages filled by script (Michigan proclamations) or by a form (Louisiana bill search) need the built-in browser; a fetch
   or an agent sees nothing. Reading the page there works; calling the site's search service with its token is refused.
 - Official statute sites that refuse robots: app.leg.wa.gov, cga.ct.gov, docs.legis.wisconsin.gov; malegislature.gov works.
+- Provenance pilot (chat 74, PTO-122): 50 events, 2 Haiku agents of 25, 54 searches, 81 fetches, 289k tokens, 6 and 11 minutes.
+  Search with blocked_domains (list in `provenance-pilot/README.md`); two aggregators still leaked through. congress.gov refuses fetches (robots).
 - One page for many states (InCorp's closings page, chat 54) needs no agents: five fetches of ten states each read it.
 
 ## The state days (PTO-219, chat 52)
