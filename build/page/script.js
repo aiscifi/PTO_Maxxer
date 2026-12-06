@@ -795,6 +795,8 @@ const showDetail = () => { $("p-detail").open = true; };
 // The first row, Days in your selection, lists everything shown. The year pills filter every list and the count in the title.
 const byLeaf = (a, b) => /^More\b/.test(leafName(a)) - /^More\b/.test(leafName(b)) || leafName(a).localeCompare(leafName(b));   // a "More ..." subcategory closes its list
 const ALL_LEAVES = new Set(TOP.flatMap(t => LEAVES_OF(t.id)));
+// PTO-322: category names went to Title Case (chat 72); a plan saved before then names its leaves in the old case.
+const LEAF_CI = new Map([...ALL_LEAVES].map(p => [p.toLowerCase(), p])), leafCI = p => typeof p === "string" ? LEAF_CI.get(p.toLowerCase()) : undefined;
 const idOf = key => "cat-" + key.replace(/[^a-z0-9]+/gi, "-").toLowerCase();
 const evsOf = leaves => leaves.length === 1 ? EV_OF.get(leaves[0]) || [] : [...new Set(leaves.flatMap(p => EV_OF.get(p) || []))];
 function resetEvs(evs) { for (const e of evs) EVS.delete(e.id); }
@@ -2369,8 +2371,8 @@ function applyScenario(d) {
     pay: typeof pn.pay === "string" && mandIdx(pn.pay) !== null ? pn.pay : null };
   const sd = obj(d.start); S.start = { d: typeof sd.d === "string" && startIdx(sd.d) !== null ? sd.d : null, bal: null, per: null }; if (S.start.d) { S.start.bal = num(sd.bal); S.start.per = num(sd.per); } startSync();
   LEAF.clear(); EVS.clear(); const okT = v => v === T_MAJOR || v === T_ON || v === T_OFF, cal = obj(d.cal);
-  for (const p of arr(d.major)) if (typeof p === "string" && ALL_LEAVES.has(p)) LEAF.set(p, T_MAJOR);   // plans saved before chat 37
-  for (const r of arr(cal.leaf)) if (Array.isArray(r) && ALL_LEAVES.has(r[0]) && okT(r[1])) LEAF.set(r[0], r[1]);
+  for (const p of arr(d.major).map(leafCI)) if (p) LEAF.set(p, T_MAJOR);   // plans saved before chat 37
+  for (const r of arr(cal.leaf)) if (Array.isArray(r) && leafCI(r[0]) && okT(r[1])) LEAF.set(leafCI(r[0]), r[1]);
   for (const r of arr(cal.ev)) if (Array.isArray(r) && BY_ID.has(r[0]) && (okT(r[1]) || r[1] === T_OFFICIAL) && (r[1] > T_MAJOR || !NO_MAJOR.has(topOf(BY_ID.get(r[0]).home)))) EVS.set(r[0], r[1]);
   US_HID.clear(); for (const k of arr(cal.uh)) if (k === "in" || BANK_BY_ID[k]) US_HID.add(k);
   US_CAL.clear(); for (const k of arr(cal.uc)) if (BANK_BY_ID[k] && !US_HID.has(k)) US_CAL.add(k);

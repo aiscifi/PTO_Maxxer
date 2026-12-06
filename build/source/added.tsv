@@ -35,8 +35,8 @@ date	name	class	region	note	path
 2028-11-12	Remembrance Sunday (UK)	relig
 2028-12-13	Hanukkah begins (first candle at sundown 12/12)	relig
 2028-11-24	Native American Heritage Day		US-WA	RCW 1.16.050; day after Thanksgiving
-2027-10-15	National Pug Day	fun		added at Lief's request (chat 3)	celeb/Animals & nature/Dogs & cats
-2028-10-15	National Pug Day	fun		added at Lief's request (chat 3)	celeb/Animals & nature/Dogs & cats
+2027-10-15	National Pug Day	fun		added at Lief's request (chat 3)	celeb/Animals & Nature/Dogs & Cats
+2028-10-15	National Pug Day	fun		added at Lief's request (chat 3)	celeb/Animals & Nature/Dogs & Cats
 2027-01-03	House and Senate Inauguration Day	usobs		120th Congress convenes; 20th Amendment sets Jan 3 (every odd year)
 2029-01-03	House and Senate Inauguration Day	usobs		121st Congress convenes; falls in the 2029 lead-out days
 2029-01-20	Presidential Inauguration Day	usobs		every 4 years; outside the 2027-2028 window, active when 2029 joins settings years
@@ -44,8 +44,8 @@ date	name	class	region	note	path
 2027-02-15	Susan B. Anthony Day		US-WI	PTO-155: the source lists it for 2028 only; Feb 15, 2027 is also Presidents' Day
 2027-02-15	Susan B. Anthony Day		US-FL	PTO-155: the source lists it for 2028 only; Feb 15, 2027 is also Presidents' Day
 2027-02-15	Susan B. Anthony Day		US-WV	PTO-155: the source lists it for 2028 only; Feb 15, 2027 is also Presidents' Day
-2027-11-25	Macy's Thanksgiving Day Parade	fun		added at Lief's request (chat 35); held on Thanksgiving Day	celeb/Arts & entertainment/Film, TV & pop culture
-2028-11-23	Macy's Thanksgiving Day Parade	fun		added at Lief's request (chat 35); held on Thanksgiving Day	celeb/Arts & entertainment/Film, TV & pop culture
+2027-11-25	Macy's Thanksgiving Day Parade	fun		added at Lief's request (chat 35); held on Thanksgiving Day	celeb/Arts & Entertainment/Film, TV & Pop Culture
+2028-11-23	Macy's Thanksgiving Day Parade	fun		added at Lief's request (chat 35); held on Thanksgiving Day	celeb/Arts & Entertainment/Film, TV & Pop Culture
 2027-02-26	Ayyám-i-Há begins	relig		USC Office of Religious and Spiritual Life holy days calendar, read 2026-11-25	relig/Bahá'í
 2028-02-26	Ayyám-i-Há begins	relig		USC Office of Religious and Spiritual Life holy days calendar, read 2026-11-25	relig/Bahá'í
 2027-03-02	Nineteen-Day Fast begins	relig		USC Office of Religious and Spiritual Life holy days calendar, read 2026-11-25	relig/Bahá'í
@@ -94,10 +94,10 @@ date	name	class	region	note	path
 2028-11-02	Guru Nanak Gurpurab	relig		USC Office of Religious and Spiritual Life holy days calendar, read 2026-11-25	relig/Hindu & Sikh
 2027-11-24	Guru Tegh Bahadur Martyrdom Day	relig		USC Office of Religious and Spiritual Life holy days calendar, read 2026-11-25	relig/Hindu & Sikh
 2028-11-24	Guru Tegh Bahadur Martyrdom Day	relig		USC Office of Religious and Spiritual Life holy days calendar, read 2026-11-25	relig/Hindu & Sikh
-2027-03-26	Khordad Sal	relig		Zoroastrian; USC Office of Religious and Spiritual Life holy days calendar, read 2026-11-25	relig/Other & interfaith
-2028-03-26	Khordad Sal	relig		Zoroastrian; USC Office of Religious and Spiritual Life holy days calendar, read 2026-11-25	relig/Other & interfaith
-2027-12-26	Zartosht No-Diso	relig		Zoroastrian; USC Office of Religious and Spiritual Life holy days calendar, read 2026-11-25	relig/Other & interfaith
-2028-12-26	Zartosht No-Diso	relig		Zoroastrian; USC Office of Religious and Spiritual Life holy days calendar, read 2026-11-25	relig/Other & interfaith
+2027-03-26	Khordad Sal	relig		Zoroastrian; USC Office of Religious and Spiritual Life holy days calendar, read 2026-11-25	relig/Other & Interfaith
+2028-03-26	Khordad Sal	relig		Zoroastrian; USC Office of Religious and Spiritual Life holy days calendar, read 2026-11-25	relig/Other & Interfaith
+2027-12-26	Zartosht No-Diso	relig		Zoroastrian; USC Office of Religious and Spiritual Life holy days calendar, read 2026-11-25	relig/Other & Interfaith
+2028-12-26	Zartosht No-Diso	relig		Zoroastrian; USC Office of Religious and Spiritual Life holy days calendar, read 2026-11-25	relig/Other & Interfaith
 2027-03-22	Fast of Esther	relig		hebcal.com/holidays, diaspora, daytime date, read 2026-11-25	relig/Jewish
 2028-03-09	Fast of Esther	relig		hebcal.com/holidays, diaspora, daytime date, read 2026-11-25	relig/Jewish
 2027-03-24	Shushan Purim	relig		hebcal.com/holidays, diaspora, daytime date, read 2026-11-25	relig/Jewish
@@ -129,41 +129,41 @@ date	name	class	region	note	path
 2028-07-06	Asalha Puja (Dhamma Day)	relig		USC Office of Religious and Spiritual Life holy days calendar, read 2026-11-25	relig/Buddhist
 2027-08-13	Obon begins	relig		USC Office of Religious and Spiritual Life holy days calendar, read 2026-11-25	relig/Buddhist
 2028-08-13	Obon begins	relig		USC Office of Religious and Spiritual Life holy days calendar, read 2026-11-25	relig/Buddhist
-2027-04-19	Mahavir Jayanti	relig		Jain; USC Office of Religious and Spiritual Life holy days calendar, read 2026-11-25	relig/Other & interfaith
-2028-04-07	Mahavir Jayanti	relig		Jain; USC Office of Religious and Spiritual Life holy days calendar, read 2026-11-25	relig/Other & interfaith
-2027-08-27	Paryushana begins	relig		Jain; USC Office of Religious and Spiritual Life holy days calendar, read 2026-11-25	relig/Other & interfaith
-2028-08-17	Paryushana begins	relig		Jain; USC Office of Religious and Spiritual Life holy days calendar, read 2026-11-25	relig/Other & interfaith
-2027-09-03	Samvatsari (Day of Forgiveness)	relig		Jain; USC Office of Religious and Spiritual Life holy days calendar, read 2026-11-25	relig/Other & interfaith
-2028-08-24	Samvatsari (Day of Forgiveness)	relig		Jain; USC Office of Religious and Spiritual Life holy days calendar, read 2026-11-25	relig/Other & interfaith
-2027-10-30	Jain New Year	relig		Jain; USC Office of Religious and Spiritual Life holy days calendar, read 2026-11-25	relig/Other & interfaith
-2028-10-18	Jain New Year	relig		Jain; USC Office of Religious and Spiritual Life holy days calendar, read 2026-11-25	relig/Other & interfaith
-2027-03-20	Ostara	relig		spring equinox; list supplied by Lief, chat 40	relig/Pagan & folk
-2028-03-19	Ostara	relig		spring equinox; list supplied by Lief, chat 40	relig/Pagan & folk
-2027-06-21	Litha	relig		summer solstice; list supplied by Lief, chat 40	relig/Pagan & folk
-2028-06-20	Litha	relig		summer solstice; list supplied by Lief, chat 40	relig/Pagan & folk
-2027-02-13	Parentalia begins	relig		list supplied by Lief, chat 40	relig/Pagan & folk
-2028-02-13	Parentalia begins	relig		list supplied by Lief, chat 40	relig/Pagan & folk
-2027-02-15	Lupercalia	relig		list supplied by Lief, chat 40	relig/Pagan & folk
-2028-02-15	Lupercalia	relig		list supplied by Lief, chat 40	relig/Pagan & folk
-2027-03-17	Liberalia	relig		list supplied by Lief, chat 40	relig/Pagan & folk
-2028-03-17	Liberalia	relig		list supplied by Lief, chat 40	relig/Pagan & folk
-2027-04-27	Floralia begins	relig		list supplied by Lief, chat 40	relig/Pagan & folk
-2028-04-27	Floralia begins	relig		list supplied by Lief, chat 40	relig/Pagan & folk
-2027-05-09	Lemuria	relig		list supplied by Lief, chat 40	relig/Pagan & folk
-2028-05-09	Lemuria	relig		list supplied by Lief, chat 40	relig/Pagan & folk
-2027-06-07	Vestalia begins	relig		list supplied by Lief, chat 40	relig/Pagan & folk
-2028-06-07	Vestalia begins	relig		list supplied by Lief, chat 40	relig/Pagan & folk
-2027-06-23	Jāņi	relig		list supplied by Lief, chat 40	relig/Pagan & folk
-2028-06-23	Jāņi	relig		list supplied by Lief, chat 40	relig/Pagan & folk
-2027-06-24	Inti Raymi	relig		list supplied by Lief, chat 40	relig/Pagan & folk
-2028-06-24	Inti Raymi	relig		list supplied by Lief, chat 40	relig/Pagan & folk
-2027-07-06	Kupala Night	relig		also kept at the June solstice; list supplied by Lief, chat 40	relig/Pagan & folk
-2028-07-06	Kupala Night	relig		also kept at the June solstice; list supplied by Lief, chat 40	relig/Pagan & folk
-2027-07-20	Perun's Day	relig		list supplied by Lief, chat 40	relig/Pagan & folk
-2028-07-20	Perun's Day	relig		list supplied by Lief, chat 40	relig/Pagan & folk
-2027-10-31	Veles' Night	relig		list supplied by Lief, chat 40	relig/Pagan & folk
-2028-10-31	Veles' Night	relig		list supplied by Lief, chat 40	relig/Pagan & folk
-2027-12-17	Saturnalia begins	relig		list supplied by Lief, chat 40	relig/Pagan & folk
-2028-12-17	Saturnalia begins	relig		list supplied by Lief, chat 40	relig/Pagan & folk
-2027-12-25	Dies Natalis Solis Invicti	relig		list supplied by Lief, chat 40	relig/Pagan & folk
-2028-12-25	Dies Natalis Solis Invicti	relig		list supplied by Lief, chat 40	relig/Pagan & folk
+2027-04-19	Mahavir Jayanti	relig		Jain; USC Office of Religious and Spiritual Life holy days calendar, read 2026-11-25	relig/Other & Interfaith
+2028-04-07	Mahavir Jayanti	relig		Jain; USC Office of Religious and Spiritual Life holy days calendar, read 2026-11-25	relig/Other & Interfaith
+2027-08-27	Paryushana begins	relig		Jain; USC Office of Religious and Spiritual Life holy days calendar, read 2026-11-25	relig/Other & Interfaith
+2028-08-17	Paryushana begins	relig		Jain; USC Office of Religious and Spiritual Life holy days calendar, read 2026-11-25	relig/Other & Interfaith
+2027-09-03	Samvatsari (Day of Forgiveness)	relig		Jain; USC Office of Religious and Spiritual Life holy days calendar, read 2026-11-25	relig/Other & Interfaith
+2028-08-24	Samvatsari (Day of Forgiveness)	relig		Jain; USC Office of Religious and Spiritual Life holy days calendar, read 2026-11-25	relig/Other & Interfaith
+2027-10-30	Jain New Year	relig		Jain; USC Office of Religious and Spiritual Life holy days calendar, read 2026-11-25	relig/Other & Interfaith
+2028-10-18	Jain New Year	relig		Jain; USC Office of Religious and Spiritual Life holy days calendar, read 2026-11-25	relig/Other & Interfaith
+2027-03-20	Ostara	relig		spring equinox; list supplied by Lief, chat 40	relig/Pagan & Folk
+2028-03-19	Ostara	relig		spring equinox; list supplied by Lief, chat 40	relig/Pagan & Folk
+2027-06-21	Litha	relig		summer solstice; list supplied by Lief, chat 40	relig/Pagan & Folk
+2028-06-20	Litha	relig		summer solstice; list supplied by Lief, chat 40	relig/Pagan & Folk
+2027-02-13	Parentalia begins	relig		list supplied by Lief, chat 40	relig/Pagan & Folk
+2028-02-13	Parentalia begins	relig		list supplied by Lief, chat 40	relig/Pagan & Folk
+2027-02-15	Lupercalia	relig		list supplied by Lief, chat 40	relig/Pagan & Folk
+2028-02-15	Lupercalia	relig		list supplied by Lief, chat 40	relig/Pagan & Folk
+2027-03-17	Liberalia	relig		list supplied by Lief, chat 40	relig/Pagan & Folk
+2028-03-17	Liberalia	relig		list supplied by Lief, chat 40	relig/Pagan & Folk
+2027-04-27	Floralia begins	relig		list supplied by Lief, chat 40	relig/Pagan & Folk
+2028-04-27	Floralia begins	relig		list supplied by Lief, chat 40	relig/Pagan & Folk
+2027-05-09	Lemuria	relig		list supplied by Lief, chat 40	relig/Pagan & Folk
+2028-05-09	Lemuria	relig		list supplied by Lief, chat 40	relig/Pagan & Folk
+2027-06-07	Vestalia begins	relig		list supplied by Lief, chat 40	relig/Pagan & Folk
+2028-06-07	Vestalia begins	relig		list supplied by Lief, chat 40	relig/Pagan & Folk
+2027-06-23	Jāņi	relig		list supplied by Lief, chat 40	relig/Pagan & Folk
+2028-06-23	Jāņi	relig		list supplied by Lief, chat 40	relig/Pagan & Folk
+2027-06-24	Inti Raymi	relig		list supplied by Lief, chat 40	relig/Pagan & Folk
+2028-06-24	Inti Raymi	relig		list supplied by Lief, chat 40	relig/Pagan & Folk
+2027-07-06	Kupala Night	relig		also kept at the June solstice; list supplied by Lief, chat 40	relig/Pagan & Folk
+2028-07-06	Kupala Night	relig		also kept at the June solstice; list supplied by Lief, chat 40	relig/Pagan & Folk
+2027-07-20	Perun's Day	relig		list supplied by Lief, chat 40	relig/Pagan & Folk
+2028-07-20	Perun's Day	relig		list supplied by Lief, chat 40	relig/Pagan & Folk
+2027-10-31	Veles' Night	relig		list supplied by Lief, chat 40	relig/Pagan & Folk
+2028-10-31	Veles' Night	relig		list supplied by Lief, chat 40	relig/Pagan & Folk
+2027-12-17	Saturnalia begins	relig		list supplied by Lief, chat 40	relig/Pagan & Folk
+2028-12-17	Saturnalia begins	relig		list supplied by Lief, chat 40	relig/Pagan & Folk
+2027-12-25	Dies Natalis Solis Invicti	relig		list supplied by Lief, chat 40	relig/Pagan & Folk
+2028-12-25	Dies Natalis Solis Invicti	relig		list supplied by Lief, chat 40	relig/Pagan & Folk

@@ -39,7 +39,7 @@ auto_band_ext	12,23
 home_country	US
 home_country_name	United States
 national_tops	usobs
-place_lists	usobs/State & local
+place_lists	usobs/State & Local
 tier_from_2	common/Popular days
 tier_from_3	common/More popular days
 tier_default	4
