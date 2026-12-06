@@ -2,13 +2,13 @@
 
 State only: what is live, where the work stands, what waits on Lief, what is known to be missing. No rules (`CLAUDE.md`), no
 history (git, `decisions/`), no row statuses (`python3 tools/pto orient`). Brought level after every publish; `pto check` caps
-it at 60 lines. Last updated: 12/06/2026, close of chat 70 (v0.8.64).
+it at 60 lines. Last updated: 12/06/2026, chat 71 (v0.8.65).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.8.64**, version id `1796582113-0421`. The next publish label is **v0.8.65**.
+- Live version: **v0.8.65**, version id `1796583643-6e77`. The next publish label is **v0.8.66**.
 - Every publish is in `publishes.tsv`. `v0.4.a` is the fallback page.
 
 ## Where the work stands
@@ -23,8 +23,7 @@ it at 60 lines. Last updated: 12/06/2026, close of chat 70 (v0.8.64).
    validated chat 65): Valentine's Day Major, Election Day On Calendar. The sweep ran once by mistake: I7 chevron cases on 2-2-3, not traced.
 7. Chat 63 (v0.8.t to v0.8.30, validated chat 65): PTO-288, 289 (PTO Days: Reset, Accrual Mode, rate boxes); PTO-290 to 292 (Holidays in Basic; one PTO Maxxer panel; sliders); PTO-293, 294 (state's days under the state, Add / Clear; rows box, date, name); PTO-295 (PTO Maxxer tab, Advanced fold in Basic, Event configuration and Sources and Notes in the menu); PTO-296 (Plans and PTO Requests to the menu as Save and Export, no Save tab; both to be reviewed later); PTO-297 (tabs PTO Maxxer, Config, Events; Legend above Day details); PTO-298 (opens on PTO Maxxer). Tabs now PTO Maxxer, Config, Events; menu Save as, Open, Print, Export, Event configuration, Sources and Notes (v0.8.41).
 8. Chat 65 (v0.8.31 to v0.8.40): PTO-277, 300 validated and closed chat 66; PTO-301 (1.0) tests Save to disk; PTO-256, 125, 200, 146 closed;
-   PTO-144, 128, 014, 006, 188 abandoned; PTO-156, 122 to 0.9; PTO-299 new at 0.9. PTO-271, 276, 152 rejected; PTO-211 closed.
-9. Chat 66 (v0.8.41 to v0.8.48): PTO-237 rejected, 269 abandoned, 261 to 2.0; PTO-304, 306, 307, 308 validated.
+   PTO-144, 128, 014, 006, 188 abandoned; PTO-156, 122 to 0.9; PTO-299 new at 0.9. PTO-271, 276, 152 rejected; PTO-211 closed. 9. Chat 66 (v0.8.41 to v0.8.48): PTO-237 rejected, 269 abandoned, 261 to 2.0; PTO-304, 306, 307, 308 validated.
 10. Chat 67 (v0.8.49 to v0.8.52), validated and closed: PTO-113 (Print: no PTO Requests, K8 retired; PTO Request Details), 309, 210 (A8), 232;
    PTO-019, 236 closed as is; PTO-303, 305 validated.
 11. Chat 68 (v0.8.53 to v0.8.60), approved: PTO-211, 233, 238, 310, 311, 314 to 321 closed; 323 (card centre brings the calendar there) awaits his check. PTO-255 to 2.0; 312, 313 at 2.0; 322 at 0.9.
@@ -33,11 +32,12 @@ it at 60 lines. Last updated: 12/06/2026, close of chat 70 (v0.8.64).
    review) closed. PTO-324 (Done): the Calendar Legend opens from a Legend button, ink fill, at the calendar's lower right. No 0.8 row is open.
 13. Chat 70 (v0.8.64): PTO-324, 145, 161, 168 closed; 156 merged into 122; 052 Done (PTO Maxxer, ptomaxxer.com), 030 merged; 134 merged into 250
    (with the app icon and share image); 056 to 2.0. v0.8.64: PTO-145 report removed; PTO-023 A1-A4, A6, A8-A12 built (A5 kept); PTO-025 Contact & Privacy.
+14. Chat 71 (v0.8.65): PTO-025 closed; 026 merged into 122; 299 to 2.0; Account left the menu (302 is the 2.0 review); 325 Tip Jar, 326 About (draft in its decisions file) new at 0.9.
 
 ## Waiting on Lief
 
 The sweep, on his word. PTO-239 (hover titles): review asked, not started. PTO-023 A7: skip link (hidden until focused) and the calendar as
-one Tab stop, on his word. PTO-122 held until these settle.
+one Tab stop, on his word. PTO-326: About draft for his review (the GitHub links fail while the repo is private). PTO-122 held until these settle.
 
 Build order, one publish each (he was shown it and closed without changing it):
 1 to 5. Done (v0.8.c to v0.8.h): PTO-204 year pills, 265 PTO Days head, 266 menu and header, 267 no right pane, 268 two months.
