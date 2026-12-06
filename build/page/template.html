@@ -219,11 +219,13 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .sdef { border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-family: var(--f-data); font-size: 11px; font-weight: 600; border-radius: 999px; padding: 4px 10px; cursor: pointer; }
 .sdef:hover { border-color: var(--ink); color: var(--ink); }
 .spills { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1fr 1fr 1fr; gap: 5px; margin-top: 10px; }   /* Weekly is the longest label */
-.spills button, .ypills button, #pc-on { border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-family: var(--f-data); font-size: 11px; font-weight: 600; border-radius: 999px; padding: 4px 0; cursor: pointer; white-space: nowrap; min-width: 0; }
-.spills button:hover, .ypills button:hover, #pc-on:hover { border-color: var(--ink); color: var(--ink); }
+/* PTO-233 (Lief, chat 68, option A): every choice pill rests in the 1px ink outline chat 41 gave the year pills, so it reads as
+   selectable; hover adds the --pick tint and ink text. */
+.spills button, .ypills button, #pc-on { border: 1px solid var(--ink); background: var(--surface); color: var(--muted); font-family: var(--f-data); font-size: 11px; font-weight: 600; border-radius: 999px; padding: 4px 0; cursor: pointer; white-space: nowrap; min-width: 0; }
+.spills button:hover:not(:disabled), .ypills button:hover, #pc-on:hover { background: var(--pick); color: var(--ink); }
 /* PTO-136 (Lief, chat 28, option C): ONE SELECTED LOOK for anything chosen from a set - a pill or a
    segment: the tinted fill (--pick), an ink outline two pixels strong, ink text in bold. Hover is a
-   one-pixel ink outline with no fill, so it never reads as selected. A tab is not a choice from a
+   one-pixel ink outline with the tint and normal weight (PTO-233). A tab is not a choice from a
    set but a place, and keeps its underline. Two standing exceptions carry a color with a meaning of
    its own: the reminder's PTO pill (the PTO fill) and an armed Confirm (red). */
 .spills button[aria-pressed="true"], .ypills button[aria-pressed="true"], .mpills button[aria-pressed="true"]:not([data-arm]) { background: var(--pick); border-color: var(--ink); color: var(--ink); font-weight: 700; box-shadow: inset 0 0 0 1px var(--ink); }
@@ -237,8 +239,8 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .mcount { margin-left: auto; font-family: var(--f-data); font-size: 11px; font-weight: 500; color: var(--muted); }
 .mand .pnote { margin: 6px 0 0; } .mand .pnote.warn { color: var(--warn); font-weight: 600; }
 .mpills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin-top: 8px; }
-.mpills button { border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-family: var(--f-data); font-size: 11px; font-weight: 600; border-radius: 999px; padding: 4px 0; cursor: pointer; white-space: nowrap; min-width: 0; }
-.mpills button:hover { border-color: var(--ink); color: var(--ink); }
+.mpills button { border: 1px solid var(--ink); background: var(--surface); color: var(--muted); font-family: var(--f-data); font-size: 11px; font-weight: 600; border-radius: 999px; padding: 4px 0; cursor: pointer; white-space: nowrap; min-width: 0; }
+.mpills button:hover { background: var(--pick); color: var(--ink); }
 .mpills button.swap { display: inline-grid; } .mpills button.swap > span { grid-area: 1 / 1; text-align: center; }
 .mpills .sw-b, .mpills button[data-arm] .sw-a { visibility: hidden; } .mpills button[data-arm] .sw-b { visibility: visible; }
 .mpills button[data-arm], .mpills button[data-arm]:hover { background: var(--warn); border-color: var(--warn); color: var(--surface); }
@@ -394,12 +396,10 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 /* PTO-180: the Current List row -- title, pill and count spaced evenly, all in the pill's size; no dot */
 /* The Events Shown row (Lief, chat 41): its title is the count, a pill the size of the 2027 pill above it; outlined, filled while its list is open. */
 .node.sel-row { grid-template-columns: 1fr 1fr; gap: 5px; padding: 1px 0; }
-.node.sel-row .st { justify-content: center; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-family: var(--f-data); font-size: 11px; font-weight: 600; padding: 4px 0; white-space: nowrap; line-height: normal; box-sizing: border-box; height: 26px; }
-.node.sel-row .st:hover { border-color: var(--ink); color: var(--ink); }
+.node.sel-row .st { justify-content: center; border: 1px solid var(--ink); background: var(--surface); color: var(--muted); font-family: var(--f-data); font-size: 11px; font-weight: 600; padding: 4px 0; white-space: nowrap; line-height: normal; box-sizing: border-box; height: 26px; }
+.node.sel-row .st:hover { background: var(--pick); color: var(--ink); }
 .node.sel-row .st[aria-expanded="true"] { background: var(--pick); border-color: var(--ink); color: var(--ink); font-weight: 700; box-shadow: inset 0 0 0 1px var(--ink); }
 .node.sel-row .clr { justify-self: stretch; }   /* the width of the 2028 pill above it (Lief, chat 41) */
-/* A pill that can be picked is drawn with the border of the Default pill, so it reads as selectable (Lief, chat 41). */
-.ypills button, .node.sel-row .st { border-color: var(--ink); }
 #vis-count { font-family: var(--f-data); font-size: 13px; font-weight: 600; color: var(--ink); }
 .node .clr:hover { background: var(--pick); }
 .sec { display: flex; flex-direction: column; gap: 1px; }
