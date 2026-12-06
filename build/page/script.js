@@ -2592,29 +2592,3 @@ $("sdef").addEventListener("click", schedDefault);
 $("swapwk").addEventListener("click", () => { if (S.week2) { [S.weekOff, S.week2] = [S.week2, S.weekOff]; schedChanged(); } });
 prune(); buildYear(); buildViewPills(); viewYears([YEAR]); buildPkg(); buildInputs(); buildAuto(); renderStart(); renderSchedule(); renderPersonal(); renderTree(); selDay = homeDay(); ptoChanged();
 scnInit();
-
-// ---------- PTO-145: state report ----------
-// Lief, chat 30: three times the right pane and the masthead tools stopped answering clicks until a refresh, and
-// it could not be reproduced. Ctrl+Alt+D (the keyboard and the left side keep working) writes what the page can
-// see about itself into a box at the bottom left and onto the clipboard: for each control that went dead, what
-// lies on top of it. Press it again, or Escape, to close the box. Remove this with the row.
-function diagReport() {
-  const d = el => el ? `${el.tagName.toLowerCase()}${el.id ? "#" + el.id : ""}${typeof el.className === "string" && el.className ? "." + el.className.trim().split(/\s+/).join(".") : ""}` : "nothing";
-  const out = [`PTO Maxxer ${BUILD} state report, ${new Date().toLocaleString("en-US")}`, `window ${innerWidth} x ${innerHeight}, zoom ${Math.round(devicePixelRatio * 100) / 100}, body class "${document.body.className}", left tab ${$("lpane").dataset.tab || "-"}`,
-    `focus on ${d(document.activeElement)}; request window ${$("reqwin").open ? "open" : "closed"}; inert: ${[...document.querySelectorAll("[inert]")].map(d).join(", ") || "none"}; scenario ${SCN.cur}${SCN.arm ? " (copy armed)" : ""}`];
-  for (const sel of ["#scn > :nth-child(2)", "#scn-copy", "#scn-reset", "#cmp-b", "#theme", "#menu-b", "#menu-save", "#ph-left", "#ltabs [data-t=max]"]) {
-    const e = document.querySelector(sel); if (!e) { out.push(`${sel}: not on the page`); continue; }
-    const r = e.getBoundingClientRect(), c = getComputedStyle(e), x = r.left + r.width / 2, y = r.top + r.height / 2;
-    const stack = document.elementsFromPoint(x, y), top = stack[0], ok = top && (top === e || e.contains(top));
-    out.push(`${sel}: ${ok ? "clear" : "COVERED by " + stack.slice(0, stack.indexOf(e) < 0 ? 4 : stack.indexOf(e)).map(q => `${d(q)} [${getComputedStyle(q).position}, z ${getComputedStyle(q).zIndex}]`).join(" > ")} at ${Math.round(x)},${Math.round(y)}, ${Math.round(r.width)}x${Math.round(r.height)}${ok ? "" : (() => { const q = top, b = q.getBoundingClientRect(), root = q.getRootNode(); return ` | top element: ${Math.round(b.left)},${Math.round(b.top)} ${Math.round(b.width)}x${Math.round(b.height)}, parent ${d(q.parentElement)}, in ${root === document ? "page" : "shadow root of " + d(root.host)}, attrs [${[...q.attributes].map(a => a.name).join(" ")}], style "${(q.getAttribute("style") || "").slice(0, 160)}", html ${q.outerHTML.replace(/\s+/g, " ").slice(0, 200)}`; })()}${e.disabled ? ", disabled" : ""}${c.pointerEvents !== "auto" ? ", pointer-events " + c.pointerEvents : ""}${c.visibility !== "visible" ? ", " + c.visibility : ""}`);
-  }
-  return out.join("\n");
-}
-document.addEventListener("keydown", ev => {
-  const box = $("diag");
-  if (ev.key === "Escape" && !box.hidden) { box.hidden = true; return; }
-  if (!(ev.ctrlKey && ev.altKey && ev.code === "KeyD")) return;
-  ev.preventDefault(); if (!box.hidden) { box.hidden = true; return; }
-  const txt = diagReport(); box.textContent = txt + "\n\nCopied if the browser allowed it; otherwise select this text and copy it. Ctrl+Alt+D or Escape closes this box."; box.hidden = false;
-  try { navigator.clipboard.writeText(txt).catch(() => {}); } catch (e) {}
-}, true);

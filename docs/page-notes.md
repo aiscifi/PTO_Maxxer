@@ -88,7 +88,7 @@ carryover use-by date (03/31). PTO-154 is new at 0.8 (Auto-plan as its own secti
 routes, the cards the more personal one). Known and unruled: Extended and Weeks fall in January when breaks tie, since a tie goes to the earlier.
 
 **PTO-145 (open, not reproduced; moved to 0.9 for re-review by Lief, chat 31):** the right pane and the masthead tools right of Plan A went dead for Lief three times until a
-refresh. Ctrl+Alt+D on the page writes a state report to the bottom left and the clipboard; ask him for it when it recurs. Lead and
+refresh. The Ctrl+Alt+D state report was removed at v0.8.64 (Lief, chat 70). Lead and
 what was tried are in `decisions/PTO-145.md`. Remove the report code when the row closes.
 
 Lief says "Decisions", not "Rulings".
