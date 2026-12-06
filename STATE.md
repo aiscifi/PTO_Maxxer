@@ -2,13 +2,13 @@
 
 State only: what is live, where the work stands, what waits on Lief, what is known to be missing. No rules (`CLAUDE.md`), no
 history (git, `decisions/`), no row statuses (`python3 tools/pto orient`). Brought level after every publish; `pto check` caps
-it at 60 lines. Last updated: 12/06/2026, close of chat 72 (v0.8.69).
+it at 60 lines. Last updated: 12/06/2026, chat 73 (v0.8.70).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.8.69**, version id `1796591788-295e`. The next publish label is **v0.8.70**.
+- Live version: **v0.8.70**, version id `1796596249-66dd`. The next publish label is **v0.8.71**.
 - Every publish is in `publishes.tsv`. `v0.4.a` is the fallback page.
 
 ## Where the work stands
@@ -34,15 +34,15 @@ it at 60 lines. Last updated: 12/06/2026, close of chat 72 (v0.8.69).
    (with the app icon and share image); 056 to 2.0. v0.8.64: PTO-145 report removed; PTO-023 A1-A4, A6, A8-A12 built (A5 kept); PTO-025 Contact & Privacy.
 14. Chat 71 (v0.8.65): PTO-025 closed; 026 merged into 122; 299 to 2.0; Account left the menu (302 is the 2.0 review); 045 to 0.9 as the Tip Jar (325 deleted). v0.8.66: About live (PTO-326, 027 closed), Sources and Notes a section in it. v0.8.67: PTO-327 Event Catalog panel on the Events tab, closed at load; out of the menu. PTO-023 to 2.0; PTO-239 to 2.0: long press shows a cut-off name, after PTO-213.
 15. Chat 72 (v0.8.68): PTO-327 closed; 052 to the closed tab; 322 built, assumptions validated. 248 done (scripts retired). v0.8.69: PTO-250
-   mechanical part (no visible change); its judgment parts (divergences 1-7, C9 terms, icon and share image) await his word.
+   mechanical part (no visible change); its judgment parts (divergences 1-7, C9 terms, icon and share image) go to the project review.
+16. Chat 73: PTO-322, 250 closed; 045 (Ko-fi, Free mode, Stripe and PayPal; waits on his URL) and 122 to 1.1; no 0.9 row open. v0.8.70:
+   PTO-032 (fonts, jsPDF in the page; 1.56 MB) and 028 (head; no og:image) built. Next: the project review (Fable), then 029, 301, 033, 031, 034.
 
 ## Waiting on Lief
 
 The sweep, on his word. PTO-122 held until these settle.
 
-Build order, one publish each (he was shown it and closed without changing it):
-1 to 5. Done (v0.8.c to v0.8.h): PTO-204 year pills, 265 PTO Days head, 266 menu and header, 267 no right pane, 268 two months.
-6. A sweep: `docs/patterns.md`, `docs/ux-invariants.md`, `docs/page-notes.md`, the phone layouts.
+The greyed Tip Jar menu entry still reads v0.9: relabel v1.1 or remove. Build order 1 to 5 done (v0.8.c to v0.8.h); 6. A sweep: `docs/patterns.md`, `docs/ux-invariants.md`, `docs/page-notes.md`, the phone layouts.
 
 Behind these: steps 2 to 12 of `docs/reviews/external-review-0.8.md` and its eight step-3 answers. PTO-230 ended with PTO-267 (Done).
 
