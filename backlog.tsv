@@ -4,6 +4,8 @@ PTO-114	UX	0.8	8	Open	backlog	Polish the page on all mobile screens	High	High		L
 PTO-233	UX	0.8		Done	backlog	Choice pills: one resting outline for every set (the ink outline of chat 41 reaches the year and strategy pills only)				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N6; judgment
 PTO-238	UX	0.8		Open	backlog	Capitalization and empty-state wording pass: one case for titles, tabs and pills				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N11; mechanical
 PTO-255	Planner	0.8		Open	backlog	An On Planner event on a workday in one year and a day off in the other: Christmas Eve and New Year's Eve read On Planner with no PTO day (page test N6)				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-06. Lief, chat 56: both toggle with the Employer Holidays items
+PTO-310	UX	0.8		Done	backlog	PTO Maxxer card centre: the date range carries no year (it overran the centre on a break into the next year)				Lief, chat 68
+PTO-311	UX	0.8		Done	backlog	PTO Accruals: the title line opens and closes the panel On or Off; the Off/On pill no longer opens it				Lief, chat 68
 PTO-023	UX	0.9		Open	backlog	Full accessibility review	High	Medium	UX5	WCAG 2.1 AA pass over the whole page.
 PTO-025	Release	0.9		Open	backlog	Privacy policy + contact and other footer sections	High (for public release)	Low-Med	R13	All at the bottom of the page.
 PTO-052	Release	0.9		Open	backlog	Rename the tool to ptomaxxer or ptomaxxing (TBD on domain availability)	Medium	Low	NEW4	Added by Lief, chat 6.
@@ -70,6 +72,8 @@ PTO-259	Maintenance	2.0		Open	backlog	The build warns when a later year's moves 
 PTO-260	UX	2.0		Open	backlog	Header year groups for a three-year window				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md)
 PTO-261	UX	2.0		Open	backlog	Event origin on the page: the originator, year and link of origin.tsv shown for an event; with the attribution list (PTO-156)				Lief, chat 56: write it now. The display row PTO-122 named in chat 55; the license column is still held
 PTO-302	UX	2.0		Open	backlog	Account: an account for the plans, save and restore, perhaps a login (the menu entry, greyed and tagged v2.0)				Lief, chats 58 and 65 (PTO-266, PTO-113)
+PTO-312	UX	2.0		Open	backlog	Calendar themes				Lief, chat 68
+PTO-313	Calendar	2.0		Open	backlog	Cultural grouping of events (e.g. Black History)				Lief, chat 68
 PTO-048	Planner	3.0		Open	backlog	Accrual timeline	Medium	Medium	C13d	Depends on whether PTO accrues per pay period.
 PTO-049	Release	3.0		Open	backlog	Additional languages	Low	High	C15	US bank niche
 PTO-001	UX	0.2		Done	closed	Collapsible left-panel sections			UX1	Chat 7: built.

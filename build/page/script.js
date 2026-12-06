@@ -402,7 +402,7 @@ function buildInputs() {
   // PTO-304 (Lief, chat 66): the Off/On pill is the Granted / Accrued choice (the Accruals fold until v0.8.43). A pay cycle picked while
   // Off turns accrual On with that cycle.
   $("pc-on").addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation();   // PTO-307: on the title line; the click toggles accrual, not the panel
-    S.pin.mode = S.pin.mode === "accrued" ? "granted" : "accrued"; if (S.pin.mode === "accrued") $("p-acc").open = true; ptoChanged(); });
+    S.pin.mode = S.pin.mode === "accrued" ? "granted" : "accrued"; ptoChanged(); });   // PTO-311 (Lief, chat 68): the title line alone opens and closes the panel
   for (const c of PAYCAD) $("pc-" + c).addEventListener("click", () => { S.pin.cad = c; S.pin.mode = "accrued"; ptoChanged(); });
   const pi = $("pin-pay");
   pi.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); pi.blur(); } });
@@ -432,7 +432,7 @@ function renderInputs() {
   $("pin-startn").hidden = ys === null;
   if (ys !== null) { const est = ["per", "bal"].filter(k => S.start[k] === null).map(k => k === "bal" ? "carryover" : "future PTO days");
     $("pin-startn").textContent = `From ${idxShow(ST)}: the PTO days still to come before ${ys} ends, and the balance you carry in.` + (est.length ? ` Estimated: ${est.join(" and ")}. Type your own.` : ""); }
-  $("pc-on").setAttribute("aria-pressed", acc); $("pc-on").textContent = acc ? "On" : "Off"; document.querySelector("#p-acc .pin-cad").hidden = !acc; $("pin-payrow").hidden = !acc;   // PTO-304: while Off no pay cycle is in effect, so none reads chosen
+  $("pc-on").setAttribute("aria-pressed", acc); $("pc-on").textContent = acc ? "On" : "Off"; $("pin-payrow").hidden = !acc;   // PTO-304: while Off no pay cycle is in effect, so none reads chosen; PTO-311: the pay-cycle pills show open, On or Off
   for (const r of PIN_IN) {
     const own = S.bal[r.y][r.k] !== null, p = YEARS[r.x - 1], what = r.k === "grant" ? "Days per year" : "Carryover";   // PTO-288: Carryover in both modes (Balance when accrued until v0.8.s)
     // PTO-132: a year before the start has no part; the start year's row holds the period's two figures
@@ -1526,7 +1526,7 @@ function sugCard(G, B) {
     const firsts = pips.filter(x => x.n === 1).map(x => cost(want(x.side, 1))), short = !w && on && !has && firsts.length > 0 && firsts.every(x => x.over);
     const restOver = G.rest && cost({ add: G.own.filter(k => !PTO.has(k)), gone: [] }).over;
     card.className = "sug" + (on ? " on" : " rest") + ((c ? c.over : overNow || restOver) ? " over" : "") + (short ? " short" : "") + (prev ? " pv" : "");
-    tTotal.textContent = `${plural(f.total, "day")} off`; tWhen.textContent = when(f.a, f.z);   /* PTO-206 */ tCost.textContent = plural(f.n, "PTO day") + (f.n ? " · " + mult(f.total, f.n) : "");
+    tTotal.textContent = `${plural(f.total, "day")} off`; tWhen.textContent = rng(f.a, f.z, monDay);   /* PTO-206; PTO-310 (Lief, chat 68): the centre carries no year, the hover keeps it */ tCost.textContent = plural(f.n, "PTO day") + (f.n ? " · " + mult(f.total, f.n) : "");
     { let nP = 0; for (let k = f.a; k <= f.z; k++) if (PRE.has(k)) nP++; tPre.textContent = nP ? `includes ${plural(nP, "pre-approved day")}` : ""; }
     mid.setAttribute("aria-pressed", on);
     tAuto.textContent = on && !prev && G.p.some(autoTag) ? "Auto" : "";
