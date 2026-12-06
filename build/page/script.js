@@ -975,7 +975,12 @@ addEventListener("resize", fixTops);
     cw.addEventListener("click", ev => { if (ev.target === cw) cw.close(); }); cw.addEventListener("close", () => $("cmp-b").focus());
     $("cmp-b").addEventListener("click", () => { $("menu").hidden = true; $("menu-b").setAttribute("aria-expanded", "false"); cw.showModal(); }); }
   $("menu-ev").addEventListener("click", () => { $("menu").hidden = true; $("menu-b").setAttribute("aria-expanded", "false"); ev.showModal(); fixTops(); });
-  $("menu-notes").addEventListener("click", () => { $("menu").hidden = true; $("menu-b").setAttribute("aria-expanded", "false"); nt.showModal(); }); }
+  $("menu-notes").addEventListener("click", () => { $("menu").hidden = true; $("menu-b").setAttribute("aria-expanded", "false"); nt.showModal(); });
+  // PTO-025 (Lief, chat 70): Contact & Privacy, from the menu or from an address ending /contact or /privacy (#contact, #privacy)
+  const pv = win("privwin"); menu("menu-priv", pv);
+  const pvAt = () => /\/(contact|privacy)\/?$/i.test(location.pathname) || /^#(contact|privacy)$/i.test(location.hash);
+  const pvGo = () => { if (pvAt() && !pv.open) pv.showModal(); };
+  addEventListener("hashchange", pvGo); setTimeout(pvGo, 0); }
 function renderTree() {
   for (const k of [...TOPSET.keys()]) if (!OPEN.has(k)) TOPSET.delete(k);   // a closed list regroups when it opens again
   const el = $("tree"), fx = $("tree-top"); el.innerHTML = ""; fx.innerHTML = "";

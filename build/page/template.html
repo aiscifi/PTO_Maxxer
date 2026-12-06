@@ -860,6 +860,9 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .src.pl { white-space: normal; -webkit-box-decoration-break: clone; box-decoration-break: clone; }   /* PTO-155: a list of states or provinces wraps */
 .more { margin-top: 6px; }
 .more summary { cursor: pointer; font-size: 12px; color: var(--focus); }
+/* PTO-025: Contact & Privacy, reading text in a menu window: body size in ink, the window's small caps headings */
+.pol p, .pol li { font-size: 13px; line-height: 1.5; color: var(--ink); margin: 0 0 8px; } .pol ul { margin: 0 0 8px; padding-left: 18px; }
+.pol h3:not(:first-child) { margin-top: 16px; } .pol a { color: var(--focus); }
 .sources { font-size: 12px; color: var(--muted); max-width: 100ch; margin-top: 16px; }
 .sources a { color: var(--focus); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
@@ -943,7 +946,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <button type="button" role="menuitem" id="menu-ev" aria-haspopup="dialog">Event Configuration</button>
         <button type="button" role="menuitem" id="menu-notes" aria-haspopup="dialog">Sources and Notes</button>
         <button type="button" role="menuitem" aria-disabled="true" title="Coming in v0.9">Tip Jar<small>v0.9</small></button>
-        <button type="button" role="menuitem" aria-disabled="true" title="Coming in v0.9">Privacy Policy<small>v0.9</small></button>
+        <button type="button" role="menuitem" id="menu-priv" aria-haspopup="dialog">Contact &amp; Privacy</button>   <!-- PTO-025 (Lief, chat 70): Privacy Policy until v0.8.64 -->
         <button type="button" role="menuitem" aria-disabled="true" title="Coming in v0.9">About<small>v0.9</small></button>
         <button type="button" role="menuitem" aria-disabled="true" title="An account for your plans, perhaps with a login. Coming in v2.0">Account<small>v2.0</small></button>
       </div>
@@ -1163,6 +1166,39 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <p class="sources">Dates come from the calendarr.com <a href="https://www.calendarr.com/united-states/observances-2027/" target="_blank" rel="noopener">2027</a> and <a href="https://www.calendarr.com/united-states/observances-2028/" target="_blank" rel="noopener">2028</a> lists, the <a href="https://www.un.org/en/observances/list-days-weeks" target="_blank" rel="noopener">UN list of international days</a> (days calendarr lacks are tagged UN) and a short set of religious and cultural dates calendarr lacks (tagged added; Hindu dates are approximate). Holidays abroad and state or provincial holidays come from the open-source date-holidays dataset; the UK uses England's list, and Washington's Native American Heritage Day was added by hand. Observance months come from Wikipedia's <a href="https://en.wikipedia.org/wiki/List_of_month-long_observances" target="_blank" rel="noopener">list of month-long observances</a> and its list of US presidential proclamations. Sporting events come from league and NCAA announcements; dates marked projected are not yet announced. Astronomical events come from IMO, NAOJ and timeanddate.com eclipse lists; supermoons use the 90%-of-perigee rule. Same-day duplicates are merged into one entry; search still finds the other names. Categories were assigned by keyword and then reviewed by hand; a few days may still be misfiled.</p>
         <p class="sources">Future events subject to date confirmation and/or cancellation by the event organizer.</p>
         <p class="sources" id="keepnote"></p>
+  </div>
+</dialog>
+<!-- PTO-025 (Lief, chat 70): Contact and the Privacy Policy on one page, a menu window (row 39); also opened by the address
+     ending /contact or /privacy, or #contact or #privacy. The text is Lief's TermsFeed policy, cut to what the page does. -->
+<dialog class="win wn" id="privwin" aria-labelledby="privwin-h">
+  <div class="win-h"><h2 id="privwin-h">Contact &amp; Privacy</h2><button class="win-x" type="button" aria-label="Close">×</button></div>
+  <div class="win-b pol">
+    <h3>Contact</h3>
+    <p>Questions, corrections to an event, or suggestions: <a href="mailto:ptomaxxer@gmail.com">ptomaxxer@gmail.com</a>.</p>
+    <h3>Privacy Policy</h3>
+    <p>Last updated: December 6, 2026</p>
+    <p>This Privacy Policy describes how PTO Maxxer (&ldquo;We&rdquo;, &ldquo;Us&rdquo; or &ldquo;Our&rdquo;), Oregon, United States, handles information when You use the website at ptomaxxer.com (the &ldquo;Service&rdquo;). In short: the Service collects no Personal Data, meaning information that relates to an identified or identifiable person. This Privacy Policy was created with the help of the <a href="https://www.termsfeed.com/privacy-policy-generator/" target="_blank" rel="noopener">Privacy Policy Generator</a>.</p>
+    <h3>What We collect</h3>
+    <p>Nothing. The Service has no account or sign-in, sets no cookies, and uses no analytics, advertising, web beacons or other tracking. Your plans are worked out in Your browser and are not sent to Us. We do not sell or share Personal Data.</p>
+    <h3>What stays on Your device</h3>
+    <p>The page keeps Your three plans and Your theme in Your browser&rsquo;s local storage, so they are there when You return. They never leave Your device and We cannot see them. Clearing this site&rsquo;s data in Your browser removes them. Save As writes a file to Your device and Open reads one back; neither sends anything.</p>
+    <h3>Services the page uses</h3>
+    <p>Like any website, the Service reaches You through others, who receive Your IP address and browser details with each request:</p>
+    <ul>
+      <li>Cloudflare, Inc., which serves the site and may keep server logs (<a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">its privacy policy</a>).</li>
+      <li>Google Fonts, from which the page loads its typefaces (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google&rsquo;s privacy policy</a>).</li>
+      <li>cdnjs, served by Cloudflare, from which the page loads its PDF library, only when You make a PDF.</li>
+    </ul>
+    <h3>If You email Us</h3>
+    <p>Your address and message are kept in Our Gmail mailbox (Google) to answer You. They are not used for marketing or shared, and are deleted on request.</p>
+    <h3>Your rights</h3>
+    <p>We hold no data about You from the Service, so there is nothing there to access, correct or delete. For email You sent Us, write to the address above to have it deleted.</p>
+    <h3>Children</h3>
+    <p>The Service is not directed to anyone under the age of 16, and collects nothing from anyone.</p>
+    <h3>Links to other websites</h3>
+    <p>Events link to the websites that describe them, which We do not operate. We have no control over, and assume no responsibility for, their content or privacy practices; review the privacy policy of every site You visit.</p>
+    <h3>Changes to this Privacy Policy</h3>
+    <p>We may update this Privacy Policy from time to time. Changes are posted here, with the &ldquo;Last updated&rdquo; date above, and are effective when posted.</p>
   </div>
 </dialog>
 <!-- PTO-113 (Lief, chat 66): the Print window. No title bar; each text has Copy and Print at the right of its heading, the header's
