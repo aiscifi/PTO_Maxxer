@@ -944,10 +944,9 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <button type="button" role="menuitem" id="menu-print" aria-haspopup="dialog" title="The HR request and the PTO request details, to copy or print">Print</button>
         <button type="button" role="menuitem" id="menu-exp" aria-haspopup="dialog" title="Your breaks as a calendar file">Export</button>
         <button type="button" role="menuitem" id="menu-ev" aria-haspopup="dialog">Event Configuration</button>
-        <button type="button" role="menuitem" id="menu-notes" aria-haspopup="dialog">Sources and Notes</button>
         <button type="button" role="menuitem" aria-disabled="true" title="Coming in v0.9">Tip Jar<small>v0.9</small></button>
         <button type="button" role="menuitem" id="menu-priv" aria-haspopup="dialog">Contact &amp; Privacy</button>   <!-- PTO-025 (Lief, chat 70): Privacy Policy until v0.8.64 -->
-        <button type="button" role="menuitem" aria-disabled="true" title="Coming in v0.9">About<small>v0.9</small></button>
+        <button type="button" role="menuitem" id="menu-about" aria-haspopup="dialog">About</button>   <!-- PTO-326 (Lief, chat 71): Sources and Notes moved inside -->
       </div>
     </div></div>
   </header>
@@ -1149,7 +1148,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <div class="toast" id="toast" role="status"></div>
   </div>
 </dialog>
-<!-- PTO-295 (Lief, chat 63): Event configuration (the Events panel until v0.8.27) and Sources and Notes are windows opened from the menu -->
+<!-- PTO-295 (Lief, chat 63): Event configuration (the Events panel until v0.8.27) is a window opened from the menu -->
 <dialog class="win wn" id="evwin" aria-labelledby="evwin-h">
   <div class="win-h"><h2 id="evwin-h">Event Configuration</h2><button class="win-x" type="button" aria-label="Close">×</button></div>
   <div class="win-b" id="p-cats">
@@ -1159,12 +1158,20 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <div class="tree" id="tree"></div>
   </div>
 </dialog>
-<dialog class="win wn" id="notewin" aria-labelledby="notewin-h">
-  <div class="win-h"><h2 id="notewin-h">Sources and Notes</h2><button class="win-x" type="button" aria-label="Close">×</button></div>
-  <div class="win-b">
-        <p class="sources">Dates come from the calendarr.com <a href="https://www.calendarr.com/united-states/observances-2027/" target="_blank" rel="noopener">2027</a> and <a href="https://www.calendarr.com/united-states/observances-2028/" target="_blank" rel="noopener">2028</a> lists, the <a href="https://www.un.org/en/observances/list-days-weeks" target="_blank" rel="noopener">UN list of international days</a> (days calendarr lacks are tagged UN) and a short set of religious and cultural dates calendarr lacks (tagged added; Hindu dates are approximate). Holidays abroad and state or provincial holidays come from the open-source date-holidays dataset; the UK uses England's list, and Washington's Native American Heritage Day was added by hand. Observance months come from Wikipedia's <a href="https://en.wikipedia.org/wiki/List_of_month-long_observances" target="_blank" rel="noopener">list of month-long observances</a> and its list of US presidential proclamations. Sporting events come from league and NCAA announcements; dates marked projected are not yet announced. Astronomical events come from IMO, NAOJ and timeanddate.com eclipse lists; supermoons use the 90%-of-perigee rule. Same-day duplicates are merged into one entry; search still finds the other names. Categories were assigned by keyword and then reviewed by hand; a few days may still be misfiled.</p>
-        <p class="sources">Future events subject to date confirmation and/or cancellation by the event organizer.</p>
-        <p class="sources" id="keepnote"></p>
+<!-- PTO-326 (Lief, chat 71): About, a menu window (row 39); its text approved chat 71, with the PTO-027 disclaimer and the
+     Sources and Notes window's text as a section (that window and its menu entry were removed). -->
+<dialog class="win wn" id="aboutwin" aria-labelledby="aboutwin-h">
+  <div class="win-h"><h2 id="aboutwin-h">About PTO Maxxer</h2><button class="win-x" type="button" aria-label="Close">×</button></div>
+  <div class="win-b pol">
+    <p>PTO Maxxer turns your paid time off into the longest breaks it can, by planning around weekends, holidays and your employer&rsquo;s days off. It runs entirely in your browser: nothing you enter is sent anywhere, and your plans are kept in this browser and in files you save.</p>
+    <p>Holiday packages are starting points. Check your employer&rsquo;s holiday schedule before requesting time off.</p>
+    <p>PTO Maxxer is free and open source under the <a href="https://github.com/aiscifi/PTO_Maxxer/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>. Source code: <a href="https://github.com/aiscifi/PTO_Maxxer" target="_blank" rel="noopener">github.com/aiscifi/PTO_Maxxer</a></p>
+    <p>Built with: <a href="https://github.com/parallax/jsPDF/blob/master/LICENSE" target="_blank" rel="noopener">jsPDF</a> (MIT License) for PDF export; Familjen Grotesk, Public Sans and IBM Plex Mono (<a href="https://openfontlicense.org" target="_blank" rel="noopener">SIL Open Font License 1.1</a>); holiday data in part from <a href="https://github.com/commenthol/date-holidays" target="_blank" rel="noopener">date-holidays</a> (CC BY-SA 3.0).</p>
+    <p>Questions or corrections: <a href="mailto:ptomaxxer@gmail.com">ptomaxxer@gmail.com</a></p>
+    <h3>Sources and Notes</h3>
+    <p class="sources">Dates come from the calendarr.com <a href="https://www.calendarr.com/united-states/observances-2027/" target="_blank" rel="noopener">2027</a> and <a href="https://www.calendarr.com/united-states/observances-2028/" target="_blank" rel="noopener">2028</a> lists, the <a href="https://www.un.org/en/observances/list-days-weeks" target="_blank" rel="noopener">UN list of international days</a> (days calendarr lacks are tagged UN) and a short set of religious and cultural dates calendarr lacks (tagged added; Hindu dates are approximate). Holidays abroad and state or provincial holidays come from the open-source date-holidays dataset; the UK uses England's list, and Washington's Native American Heritage Day was added by hand. Observance months come from Wikipedia's <a href="https://en.wikipedia.org/wiki/List_of_month-long_observances" target="_blank" rel="noopener">list of month-long observances</a> and its list of US presidential proclamations. Sporting events come from league and NCAA announcements; dates marked projected are not yet announced. Astronomical events come from IMO, NAOJ and timeanddate.com eclipse lists; supermoons use the 90%-of-perigee rule. Same-day duplicates are merged into one entry; search still finds the other names. Categories were assigned by keyword and then reviewed by hand; a few days may still be misfiled.</p>
+    <p class="sources">Future events subject to date confirmation and/or cancellation by the event organizer.</p>
+    <p class="sources" id="keepnote"></p>
   </div>
 </dialog>
 <!-- PTO-025 (Lief, chat 70): Contact and the Privacy Policy on one page, a menu window (row 39); also opened by the address
