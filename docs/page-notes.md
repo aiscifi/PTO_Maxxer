@@ -632,3 +632,4 @@ Holidays always has its year line. HR request, PTO Request Details and the calen
 
 **v0.8.54 (chat 68, PTO-310, PTO-311).** `sugCard`: `tWhen` is `rng(a, z, monDay)`, no year; `mid.title` keeps `when`. `#pc-on` no longer sets `#p-acc` open; `renderInputs` leaves `.pin-cad` shown (no pill pressed while Off) and hides `#pin-payrow` and `#pin-raterow` while Off.
 **v0.8.55 (chat 68, PTO-314, PTO-315).** `#pc-on` is gone; a `pc-<cycle>` click sets `S.pin.cad` and `accrued`, or `granted` when it is the picked one while accrued. `.sugfold > .divlab` carries the year divider look.
+**v0.8.56 (chat 68, PTO-211, PTO-315, PTO-316).** `renderSugs`: `listY(G)` lists a card of a break with `n > 1` under the year of the break's first day (`segments()`), else its last, else `cardYear`. `.auto > .divlab` takes the year divider look; `.sugrun` 24% tint and a 2px inset outline.

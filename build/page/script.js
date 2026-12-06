@@ -1427,8 +1427,13 @@ function renderSugs() {
   const none = y => `<p class="note">No bridges next to your holidays in ${y} at this setting.</p>`;
   if (!SUGS.length) { for (const y of YEARS) $("sugs" + y).innerHTML = none(y); return; }
   let band = null, bandOf = null, lastY = null; const segs = segments();
+  // PTO-211 (Lief, chat 68): a break of more than one card is listed once, all its cards in one box, under the year of its first
+  // day; under the year of its last day while the first is not shown. A card alone in its break stays under its own year.
+  const shown = y => YF.sug.has(y) && live.includes(y), clampY = y => Math.min(Math.max(y, YEARS[0]), YEARS[YEARS.length - 1]);
+  const listY = G => { if (G.rest || G.n <= 1) return cardYear(G); const x = segs.find(s => s.a <= G.at && s.b >= G.at); if (!x) return cardYear(G);
+    const a = clampY(yearOf(x.a)), z = clampY(yearOf(x.b)); return shown(a) ? a : shown(z) ? z : cardYear(G); };
   for (const G of SUGS) {
-    const y = cardYear(G), el = $("sugs" + y);
+    const y = listY(G), el = $("sugs" + y);
     if (!el || !YF.sug.has(y)) continue;   // PTO-106: only the years picked on the pills; a card not listed keeps what it holds
     if (sugPast(G)) continue;   // PTO-241 (Lief, chat 57): a card whose break is wholly past is not listed; it keeps what it holds
     listed[y] = (listed[y] || 0) + 1;
