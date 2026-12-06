@@ -2,7 +2,7 @@
 
 State only: what is live, where the work stands, what waits on Lief, what is known to be missing. No rules (`CLAUDE.md`), no
 history (git, `decisions/`), no row statuses (`python3 tools/pto orient`). Brought level after every publish; `pto check` caps
-it at 60 lines. Last updated: 12/05/2026, chat 67 (v0.8.52).
+it at 60 lines. Last updated: 12/05/2026, close of chat 67 (v0.8.52).
 
 ## The live page
 
@@ -24,26 +24,20 @@ it at 60 lines. Last updated: 12/05/2026, chat 67 (v0.8.52).
 7. Chat 63 (v0.8.t to v0.8.30, validated chat 65): PTO-288, 289 (PTO Days: Reset, Accrual Mode, rate boxes); PTO-290 to 292 (Holidays in Basic; one PTO Maxxer panel; sliders); PTO-293, 294 (state's days under the state, Add / Clear; rows box, date, name); PTO-295 (PTO Maxxer tab, Advanced fold in Basic, Event configuration and Sources and Notes in the menu); PTO-296 (Plans and PTO Requests to the menu as Save and Export, no Save tab; both to be reviewed later); PTO-297 (tabs PTO Maxxer, Config, Events; Legend above Day details); PTO-298 (opens on PTO Maxxer). Tabs now PTO Maxxer, Config, Events; menu Save as, Open, Print, Export, Event configuration, Sources and Notes (v0.8.41).
 8. Chat 65 (v0.8.31 to v0.8.40): PTO-277, 300 validated and closed chat 66; PTO-301 (1.0) tests Save to disk; PTO-256, 125, 200, 146 closed;
    PTO-144, 128, 014, 006, 188 abandoned; PTO-156, 122 to 0.9; PTO-299 new at 0.9. PTO-271, 276, 152 rejected; PTO-211 closed.
-9. Chat 66 (v0.8.41 to v0.8.48): PTO-237 rejected, 269 abandoned, 261 to 2.0; PTO-304, 306, 307, 308 validated. PTO-303, 305 and the PTO-113, 307 readings validated chat 67.
-10. Chat 67 (v0.8.49): PTO-113, the Print window's PTO Requests section removed (K8 retired; typed break names keep, none new). PTO-019, 236 closed. v0.8.50: PTO-309; My Plan reads PTO Request Details. PTO-113, 309 closed. v0.8.51: PTO-210, an x on reminder and event cards (A8). PTO-210 closed. v0.8.52: PTO-232, one date and range form (long form in the Print texts). Awaiting his check: PTO-232.
+9. Chat 66 (v0.8.41 to v0.8.48): PTO-237 rejected, 269 abandoned, 261 to 2.0; PTO-304, 306, 307, 308 validated.
+10. Chat 67 (v0.8.49 to v0.8.52), validated and closed: PTO-113 (Print: no PTO Requests, K8 retired; PTO Request Details), 309, 210 (A8), 232;
+   PTO-019, 236 closed as is; PTO-303, 305 validated. Open in 0.8: PTO-084, 114, 233, 238, 255. Nothing awaits his check.
 
 ## Waiting on Lief
 
 The sweep, on his word.
 
 Build order, one publish each (he was shown it and closed without changing it):
-1. Done (v0.8.c, revised v0.8.d). PTO-204: year pills 2027, 2028 (toggle, one or both), 2029 inactive replace Full Year; 2027
-   on load; Specific Date turns them off and shows its start year. Every section follows the years on. Title review is later 0.8.
-2. Done (v0.8.e). PTO-265: Days, Carryover, Selected, Remaining at the head of the PTO Maxxer tab, sticky under the tabs.
-3. Done (v0.8.f). PTO-266: menu (hamburger) paired with the Dark Mode toggle; header about 25% smaller; title PTO Maxxer. Menu: Account,
-   Tip Jar, Privacy policy, About, all greyed until 0.9; Dark Mode live. Plans are not in the menu.
-4. Done (v0.8.g). PTO-267: no right pane; Outputs holds PTO Requests and Plans; Day details in Events; a day click switches no
-   tab (PTO-269 evaluates). Plans above PTO Requests at v0.8.h.
-5. Done (v0.8.h). PTO-268: two months across at most, beside the left pane and in the large format (pane closed only).
+1 to 5. Done (v0.8.c to v0.8.h): PTO-204 year pills, 265 PTO Days head, 266 menu and header, 267 no right pane, 268 two months.
 6. A sweep: `docs/patterns.md`, `docs/ux-invariants.md`, `docs/page-notes.md`, the phone layouts.
 
-Behind these: steps 2 to 12 of `docs/reviews/external-review-0.8.md` and its eight step-3 answers. PTO-230 ended with PTO-267 (Done);
-PTO-188, 144 and 113 are largely met by PTO-265 to 267. PTO-234 kept his 42px fields (PTO-097); the reversal is offered.
+Behind these: steps 2 to 12 of `docs/reviews/external-review-0.8.md` and its eight step-3 answers. PTO-230 ended with PTO-267 (Done).
+PTO-234 kept his 42px fields (PTO-097); the reversal is offered.
 
 ## Known gaps
 
