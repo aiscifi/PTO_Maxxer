@@ -2027,8 +2027,9 @@ async function offer(filename, data, done, type = "application/pdf") {
 let jspdf = null;
 function loadPdfLib() {
   if (window.jspdf) return Promise.resolve(window.jspdf);
-  return jspdf || (jspdf = new Promise((ok, no) => { const s = document.createElement("script");
-    s.src = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"; s.onload = () => ok(window.jspdf); s.onerror = () => { jspdf = null; no(); }; document.head.appendChild(s); }));
+  return jspdf || (jspdf = new Promise((ok, no) => { const s = document.createElement("script");   // PTO-032: the library is in the page
+    s.textContent = document.getElementById("lib-jspdf").textContent; document.head.appendChild(s);
+    if (window.jspdf) ok(window.jspdf); else { jspdf = null; no(); } }));
 }
 async function printPdf(k) {
   try {

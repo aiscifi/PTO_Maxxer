@@ -663,3 +663,10 @@ then a Sources and Notes section holding the old `#notewin` paragraphs (`#keepno
 **v0.8.67 (chat 71, PTO-327).** `#p-cats` is a `details.panel` (`data-g="events"`) again, titled Event Catalog (`#h-cats`), closed at load,
 between the search and `#p-detail`; `#evwin` and `#menu-ev` are gone. `fixTops` stacks the search, `#p-cats > summary` and `#tree-fix`
 (each skipped at zero height), then the open nodes; the panel's `toggle` reruns it. A search result does not open the panel.
+
+**v0.8.70 (chat 73, PTO-032, PTO-028).** The page fetches nothing. `assemble.py` writes `@font-face` rules with base64 woff2 into
+`<style>/*FONTS*/</style>` (Familjen Grotesk 500/700, Public Sans 400-700, IBM Plex Mono 400-600; latin and latin-ext subsets from
+`@fontsource` 5.3, OFL texts beside them in `build/vendor/fonts/`), and jsPDF 2.5.1 (`build/vendor/jspdf.umd.min.js`) as inert text in
+`script#lib-jspdf` (`type=text/plain`); `loadPdfLib` runs it the first time a PDF is made. The page test assembles without them (placeholders
+left; system fonts, no PDF). Contact & Privacy names only the host. Head: description, canonical `https://ptomaxxer.com/`, `og:*`
+(no `og:image` until the share image), `twitter:card` summary. Page 1.56 MB (was 0.88 MB): fonts ~0.31 MB, jsPDF 0.36 MB.
