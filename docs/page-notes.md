@@ -616,3 +616,7 @@ or the `h3`. `.left > .search` holds `svg.sq`. Config on load: `#p-sched`, `#p-l
 `specialCard(s)`, `startRename`, `hlBrk`/`HL` (PTO-208) and `curBreak` are gone; `renderBlocks` is `renderSum` (`#sumline`, the My Plan
 buttons). Break names a user typed (`BRKNAME` `user`) still load and show; nothing types a new one. Tests: `T.requests` and I5 read
 `shownBreaks()`; K8 and the T-01 x check retired.
+
+**v0.8.50 (chat 67, PTO-309, PTO-113).** The template is a full document: doctype, `<html>`, `<head>` with charset and viewport,
+`<body>`; the server's wrapper rules it replaced (safe-area padding, `[hidden]` display none) sit at the end of the style. The Print
+window's `me` section is titled PTO Request Details; its print and PDF head reads PTO REQUEST DETAILS, the PDF `pto-request-details-<years>.pdf`.

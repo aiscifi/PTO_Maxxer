@@ -6,6 +6,7 @@ PTO-232	UX	0.8		Open	backlog	One date and range format across cards, PTO Request
 PTO-233	UX	0.8		Open	backlog	Choice pills: one resting outline for every set (the ink outline of chat 41 reaches the year and strategy pills only)				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N6; judgment
 PTO-238	UX	0.8		Open	backlog	Capitalization and empty-state wording pass: one case for titles, tabs and pills				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N11; mechanical
 PTO-255	Planner	0.8		Open	backlog	An On Planner event on a workday in one year and a day off in the other: Christmas Eve and New Year's Eve read On Planner with no PTO day (page test N6)				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-06. Lief, chat 56: both toggle with the Employer Holidays items
+PTO-309	Maintenance	0.8		Open	backlog	Emit a full HTML document so the artifact server does not wrap the page and list_files' sha256 proves the publish				Lief, chat 67
 PTO-023	UX	0.9		Open	backlog	Full accessibility review	High	Medium	UX5	WCAG 2.1 AA pass over the whole page.
 PTO-025	Release	0.9		Open	backlog	Privacy policy + contact and other footer sections	High (for public release)	Low-Med	R13	All at the bottom of the page.
 PTO-052	Release	0.9		Open	backlog	Rename the tool to ptomaxxer or ptomaxxing (TBD on domain availability)	Medium	Low	NEW4	Added by Lief, chat 6.

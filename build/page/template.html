@@ -1,3 +1,10 @@
+<!doctype html>
+<html>
+<head>
+<!-- PTO-309 (Lief, chat 67): a full document, so the artifact server serves the page as built and list_files' sha256 equals
+     publish-prep's. The charset, viewport, safe-area padding and [hidden] rule are the ones the server's wrapper supplied from v0.8.h. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PTO Maxxer</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -817,7 +824,11 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .sources { font-size: 12px; color: var(--muted); max-width: 100ch; margin-top: 16px; }
 .sources a { color: var(--focus); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); } html { scroll-padding-top: env(safe-area-inset-top, 0px); }   /* PTO-309: from the server's wrapper */
+[hidden]:not([hidden=until-found i]) { display: none !important; }   /* PTO-309: from the server's wrapper; the page was built against it since v0.8.h */
 </style>
+</head>
+<body>
 
 <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <!-- moons: lit part is filled (full = solid disc, new = outline) -->
@@ -888,7 +899,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
       <div class="menu" id="menu" role="menu" aria-label="Menu" hidden>
         <button type="button" role="menuitem" id="menu-save" aria-haspopup="dialog" title="Save your three plans and the theme to a file">Save as</button>
         <button type="button" role="menuitem" id="menu-open" aria-haspopup="dialog" title="Open plans saved to a file; they replace the three plans here">Open</button>
-        <button type="button" role="menuitem" id="menu-print" aria-haspopup="dialog" title="The HR request and your plan, to copy or print">Print</button>
+        <button type="button" role="menuitem" id="menu-print" aria-haspopup="dialog" title="The HR request and the PTO request details, to copy or print">Print</button>
         <button type="button" role="menuitem" id="menu-exp" aria-haspopup="dialog" title="Your breaks as a calendar file">Export</button>
         <button type="button" role="menuitem" id="menu-ev" aria-haspopup="dialog">Event configuration</button>
         <button type="button" role="menuitem" id="menu-notes" aria-haspopup="dialog">Sources and Notes</button>
@@ -969,7 +980,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         </details>
         <details class="panel" data-g="maxxer" id="p-special">
           <summary><h2 class="ph"><span class="pht"><span id="h-special">Special PTO</span></span></h2></summary>
-          <p class="pnote">Time off that is already set. It shows greyed in PTO Requests and My plan, and stays out of the HR request.</p>
+          <p class="pnote">Time off that is already set. It shows greyed in PTO Request Details, and stays out of the HR request.</p>
           <div class="spills sx-mode" role="group" aria-label="Kind of time off">
             <button type="button" id="sx-pre" title="PTO days that are already approved">Pre-approved</button>
             <button type="button" id="sx-mand" title="Leave, or days your employer closes">Leave/Shutdown</button>
@@ -1106,11 +1117,11 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
   </div>
 </dialog>
 <!-- PTO-113 (Lief, chat 66): the Print window. No title bar; each text has Copy and Print at the right of its heading, the header's
-     Compare look (pattern 43); the summary box heads My Plan; the PTO Requests cards, its third section, went at v0.8.49 (Lief, chat 67) -->
+     Compare look (pattern 43); the summary box heads PTO Request Details (My Plan until v0.8.50); the PTO Requests cards, its third section, went at v0.8.49 (Lief, chat 67) -->
 <dialog class="win rq" id="reqwin" aria-label="Print">
   <div class="win-b" id="reqwin-b">
     <section data-s="hr"><div class="rqh"><h3>HR Request</h3><span class="rqt"><button class="cmpb" id="req-copy-hr" type="button">Copy</button><button class="cmpb" id="req-print-hr" type="button">Print</button></span></div><pre id="req-hr"></pre></section>
-    <section data-s="me"><div class="rqh"><h3>My Plan</h3><span class="rqt"><button class="cmpb" id="req-copy-me" type="button">Copy</button><button class="cmpb" id="req-print-me" type="button">Print</button></span></div><div class="sumline" id="sumline"></div><pre id="req-me"></pre></section>
+    <section data-s="me"><div class="rqh"><h3>PTO Request Details</h3><span class="rqt"><button class="cmpb" id="req-copy-me" type="button">Copy</button><button class="cmpb" id="req-print-me" type="button">Print</button></span></div><div class="sumline" id="sumline"></div><pre id="req-me"></pre></section>
   </div>
   <div class="win-f">
     <div class="toast" id="req-msg" role="status"></div>
@@ -1119,3 +1130,5 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 </dialog>
 <script>
 /*SCRIPT*/</script>
+</body>
+</html>
