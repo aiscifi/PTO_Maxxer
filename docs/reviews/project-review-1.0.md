@@ -1,7 +1,7 @@
 # Project review before 1.0: code, UI/UX, competitors
 
-Chat 75, 12/06/2026, at commit `e7a6467` (live page v0.8.71). Report only: nothing in `build/`, the backlog or the page
-changed. Every experiment ran on a copy outside the clone, in headless Chrome (playwright), on the page as `build.sh`
+Chat 75, 12/06/2026, at commit `e7a6467` (live page v0.8.71; chat 74's `72a5170` landed during the review and is not
+covered). Report only: nothing in `build/`, the backlog or the page changed. Every experiment ran on a copy outside the clone, in headless Chrome (playwright), on the page as `build.sh`
 assembles it. The generated sweep was not run. Proposals are Lief's to rule on; none is built.
 
 Read in full: `build/page/script.js`, the body of `build/page/template.html`, `build/build.sh`, `build/scripts/assemble.py`,
@@ -15,7 +15,7 @@ Baseline: the build takes 1.0 s; engine 23, Auto-plan 19 and the 25 named page c
 | Part | High | Medium | Low | Notes |
 |---|---|---|---|---|
 | Code | 0 | 4 | 8 | No wrong-result defect found in the planner itself. The Mediums are data loss on Open, phone speed, and two print paths |
-| Release | 0 | 1 | 0 | The order of PTO-122 (1.1) against the public page (1.0) |
+| Release | 0 | 0 | 1 | PTO-122's order was settled by chat 74 during the review; two About points remain |
 | UI/UX | 0 | 6 | 10 | Three follow recorded decisions that have aged; they are reported, with the reversal offered |
 | Competitors | - | - | - | Eight features seen elsewhere that are on no row; three appear to belong to the core |
 
@@ -102,20 +102,17 @@ Cloudflare that header turns "nothing is sent anywhere" from a statement into so
 
 ## 2. Release order
 
-**R1 (Medium). PTO-122 is at 1.1; the page goes public at 1.0.** Three things in the record meet here.
+**R1 (Low, overtaken during the review). PTO-122 against the public page.** At `e7a6467` PTO-122 stood at 1.1 with
+PTO-026's note inside it ("a legal gate on any public repo"), so the page would have gone public before its gate. Chat 74
+moved the row to 1.0, ahead of the open 1.0 rows, and built `provenance.tsv` (commit `72a5170`, landed while this review
+ran; not reviewed here). The order is settled. Two points remain for that row:
 
-1. `decisions/PTO-122.md` (chat 71) carries PTO-026's note: "a legal gate on any public repo", so the row "stands before the
-   repository is made public". Chat 73 moved the row to 1.1 for its cost in agent runs.
-2. The About window links `github.com/aiscifi/PTO_Maxxer` and its `LICENSE`. The repository is private, so on the public
-   page both links fail for a visitor, unless the repository is opened at 1.0, which is what the note gates.
-3. `docs/data-sources/reuse-assessment.md`: share-alike "applies now" to the date-holidays rows in the page (exposure 4;
-   its open question 2 answers with a license for the data file apart from the MIT code), and the attribution list by
-   source is the third of its three conditions. About does credit date-holidays and names its license; it calls the whole
-   tool MIT, and the list is not on the page.
+1. The About window links `github.com/aiscifi/PTO_Maxxer` and its `LICENSE`. The repository is private, so on the public
+   page both links fail for a visitor unless the repository opens with 1.0.
+2. About calls the whole tool MIT. `docs/data-sources/reuse-assessment.md` (exposure 4, open question 2) answers
+   share-alike with a license for the data file apart from the code's. About does credit date-holidays and names its license.
 
-This is not legal advice. Offered: his ruling on whether the repository opens at 1.0; if it does not, the two About links
-wait; and the data-license sentence, with the attribution list for the sources already attested in `origin.tsv`, comes
-into 1.0 while the remaining provenance runs stay at 1.1.
+This is not legal advice.
 
 ## 3. UI/UX review
 
@@ -223,7 +220,7 @@ HR request beside the planner's own details.
 | Planner | 1.0 | Open asks for a Confirm before it replaces plans that hold data, and refuses a file whose years is not a list | C1, C5 |
 | Export | 1.0 | Print and the PDF fallback: the print class leaves on afterprint; the PDF's lines in Latin-1; with PTO-301's device test | C3, C4 |
 | Release | 1.0 | Host headers: the Content-Security-Policy tested in chat 75; typefaces and jsPDF as files of the same host (with PTO-029, PTO-033) | C2, C12 |
-| Release | 1.0 | About: the repository links (public at 1.0 or not), the data's license apart from the code's, the attribution list by source (from PTO-122) | R1 |
+| Release | 1.0 | Into PTO-122, no new row: About's repository links (public at 1.0 or not) and the data's license apart from the code's | R1 |
 | Release | 1.0 | App icon and share image: rendered options, then favicon, apple-touch-icon, og:image | U6 |
 | UX | 1.0 | Today on the calendar: a mark, and the page opens on today's month while today is in the year shown | U2 |
 | UX | 1.0 | Paydays drawn only while a pay cycle is picked | U3 |
