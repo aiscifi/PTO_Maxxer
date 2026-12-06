@@ -118,7 +118,7 @@ reminder's PTO pill (the PTO fill) and an armed Confirm (red).
 ## Tokens in use
 
 Colors are all named tokens in `:root`, light and dark: `--ink`, `--muted`, `--line`, `--surface`,
-`--bg`; `--pto`; `--streak` (break green); `--warn`; `--focus` (links, focus); `--sel` (selection
+`--bg`; `--field` (a text field's outline, 3:1 on the surface, PTO-023); `--pto`; `--streak` (break green); `--warn`; `--focus` (links, focus); `--sel` (selection
 amber); `--entry`; `--c-legal`; `--c-personal`; and one `--c-*` per event category.
 Three fonts: display (Familjen Grotesk), body (Public Sans), data (IBM Plex Mono).
 

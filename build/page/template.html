@@ -14,8 +14,8 @@
 /* Layout: planner desk — fixed header; controls on the left, the year in the middle, your PTO and the selected day on the right; each column scrolls on its own (wide screens). */
 :root {
   --bg: #F2F4F7; --surface: #FFFFFF; --ink: #131A2B; --muted: #5A6377; --line: #D7DCE5;
-  --off: #D9DFE9; --off-hatch: #C9D0DC; --entry: #FFF6D6; --entry-line: #8A6D1F;   /* PTO-236 (Lief, chat 66): its own bronze, not the selection amber; 4.5:1 on the fill (2.4:1 before) */
-  --pto: #131A2B; --pto-ink: #FFFFFF; --pre: #0B7A75; --leave: #6B46C1; --streak: #1E7B4E; --warn: #B4231B; --focus: #2F5DA8; --sel: #C99A06;
+  --off: #D9DFE9; --off-hatch: #C9D0DC; --field: #858D9F; --entry: #FFF6D6; --entry-line: #8A6D1F;   /* PTO-236 (Lief, chat 66): its own bronze, not the selection amber; 4.5:1 on the fill (2.4:1 before) */
+  --pto: #131A2B; --pto-ink: #FFFFFF; --pre: #0B7A75; --leave: #6B46C1; --streak: #1E7B4E; --warn: #B4231B; --focus: #2F5DA8; --sel: #9E7800;
   --c-legal: #41689C; --legal-ink: #FFFFFF; --c-personal: #C2366F; --c-usobs: #2F5DA8; --c-relig: #7A4FB5; --c-un: #0A88B5; --c-celeb: #C26A12;
   --c-months: #6F7890; --c-common: #4A3F8F; --c-world: #1B7F7A; --c-aware: #A33A5B; --c-region: #8A6A00; --c-sport: #A0522D;
   --f-display: "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif;
@@ -27,13 +27,13 @@
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #0E121A; --surface: #161C27; --ink: #E7EBF3; --muted: #9AA3B6; --line: #2A3344;
-  --off: #252E3F; --off-hatch: #2F3A4F; --entry: #2E2711; --entry-line: #A88B4A;
+  --off: #252E3F; --off-hatch: #2F3A4F; --field: #646E86; --entry: #2E2711; --entry-line: #A88B4A;
   --pto: #E7EBF3; --pto-ink: #0E121A; --pre: #4FD1C5; --leave: #B9A2FF; --streak: #52CF8E; --warn: #FF6B5E; --focus: #7FA7EE; --sel: #E2B52C;
   --c-legal: #8DB0E6; --legal-ink: #0E121A; --c-personal: #F07BA6; --c-usobs: #6E9BEA; --c-relig: #AE8BE6; --c-un: #3BBDE6; --c-celeb: #F0A04B;
   --c-months: #98A1B4; --c-common: #A79BEA; --c-world: #43C2BB; --c-aware: #E78AA8; --c-region: #E2B93B; --c-sport: #E39A6E; --over-ink: #B4231B; color-scheme: dark } }
 :root[data-theme="dark"] {
   --bg: #0E121A; --surface: #161C27; --ink: #E7EBF3; --muted: #9AA3B6; --line: #2A3344;
-  --off: #252E3F; --off-hatch: #2F3A4F; --entry: #2E2711; --entry-line: #A88B4A;
+  --off: #252E3F; --off-hatch: #2F3A4F; --field: #646E86; --entry: #2E2711; --entry-line: #A88B4A;
   --pto: #E7EBF3; --pto-ink: #0E121A; --pre: #4FD1C5; --leave: #B9A2FF; --streak: #52CF8E; --warn: #FF6B5E; --focus: #7FA7EE; --sel: #E2B52C;
   --c-legal: #8DB0E6; --legal-ink: #0E121A; --c-personal: #F07BA6; --c-usobs: #6E9BEA; --c-relig: #AE8BE6; --c-un: #3BBDE6; --c-celeb: #F0A04B;
   --c-months: #98A1B4; --c-common: #A79BEA; --c-world: #43C2BB; --c-aware: #E78AA8; --c-region: #E2B93B; --c-sport: #E39A6E; --over-ink: #B4231B; color-scheme: dark }
@@ -99,7 +99,7 @@ button, input, select { font: inherit; color: inherit; }
 .cell.entry label { color: var(--ink); }
 .cell.entry input { width: 3.2ch; font-family: var(--f-data); font-size: 30px; font-weight: 600; line-height: 1.1; border: none; background: transparent; padding: 0; -moz-appearance: textfield; appearance: textfield; }
 .cell.entry input::-webkit-inner-spin-button, .cell.entry input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
-.cell.entry:focus-within { box-shadow: 0 0 0 3px color-mix(in srgb, var(--entry-line) 35%, transparent); }
+.cell.entry:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }   /* PTO-023 (A12): the page focus ring; a 35% bronze glow until v0.8.64 */
 .cell.entry input:focus, .cell.entry input:focus-visible { outline: none; } /* the box itself shows focus; the inner ring looked like a second box */
 .cell .v { font-family: var(--f-data); font-size: 30px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .cell.big { background: var(--ink); border-color: var(--ink); }
@@ -214,7 +214,7 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 8px; }
 .week button { border: 1px solid var(--line); background: var(--surface); border-radius: 4px; padding: 6px 0; font-size: 12px; font-weight: 700; cursor: pointer; }
 .week button[aria-pressed="true"] { background: var(--surface); text-decoration: none;   /* border unchanged from a workday: only the X marks it */
-  color: color-mix(in srgb, var(--muted) 60%, transparent);
+  color: var(--muted);   /* PTO-023 (A8): full muted, 6:1; 60% (2.6:1) until v0.8.64 */
   --xc: color-mix(in srgb, var(--muted) 55%, transparent);
   background-image: linear-gradient(to top right, transparent calc(50% - 1px), var(--xc) calc(50% - 1px), var(--xc) calc(50% + 1px), transparent calc(50% + 1px)),
                     linear-gradient(to bottom right, transparent calc(50% - 1px), var(--xc) calc(50% - 1px), var(--xc) calc(50% + 1px), transparent calc(50% + 1px));
@@ -265,7 +265,7 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .mpills .sw-b, .mpills button[data-arm] .sw-a { visibility: hidden; } .mpills button[data-arm] .sw-b { visibility: visible; }
 .mpills button[data-arm], .mpills button[data-arm]:hover { background: var(--warn); border-color: var(--warn); color: var(--surface); }
 .mrow { display: flex; align-items: center; gap: 4px; margin-top: 6px; font-size: 11px; color: var(--muted); }
-.mrow input { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 4px; padding: 4px 6px; font-size: 12px; min-width: 0; }
+.mrow input { border: 1px solid var(--field); background: var(--surface); color: var(--ink); border-radius: 4px; padding: 4px 6px; font-size: 12px; min-width: 0; }
 .mrow .mname { flex: 1 1 0; padding: 4px 5px; }
 .mrow .mdate { flex: 0 0 auto; width: calc(8ch + 8px); padding: 4px 2px; font-family: var(--f-data); text-align: center; }
 .mrow input[aria-invalid="true"] { border-color: var(--warn); }
@@ -285,7 +285,7 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 #legal { display: flex; flex-direction: column; margin-top: 6px; max-height: 460px; overflow-y: auto; scrollbar-gutter: stable; padding-right: 4px; } /* id, not .legal: holiday cells also carry .legal */
 /* PTO-185: the state field (text entry, row 27); the state's schedule is one more segment. PTO-293/294: no remove mark; the Add / Clear pill */
 .stsel { display: flex; align-items: center; gap: 10px; margin-top: 11px; }   /* PTO-295: 10px to the pill, 3px more under the divider */
-.stsel input, .stf input { flex: 1 1 0; min-width: 0; padding: 6px 9px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--ink); font-size: 13px; }
+.stsel input, .stf input { flex: 1 1 0; min-width: 0; padding: 6px 9px; border: 1px solid var(--field); border-radius: 4px; background: var(--surface); color: var(--ink); font-size: 13px; }
 /* PTO-293 (Lief, chat 63): an Add / Clear pill (row 21) after the field, its width held; the state's own days listed under it */
 .stsel .stadd { flex: none; min-width: 52px; } .stsel .stadd:disabled { opacity: .35; cursor: default; border-color: var(--line); color: var(--muted); }
 .stlist { display: flex; flex-direction: column; margin: 6px 0 2px; font-size: 13px; }
@@ -534,7 +534,7 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .lg.pto { background: var(--pto); border-color: var(--pto); }
 .lg.str { background: var(--surface); border-bottom: 3px solid var(--streak); }
 .search { position: relative; flex: 1 1 240px; max-width: 380px; }
-.search input { width: 100%; padding: 4px 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); }
+.search input { width: 100%; padding: 4px 10px; border: 1px solid var(--field); border-radius: 4px; background: var(--surface); }
 .results { position: absolute; z-index: 20; top: calc(100% + 4px); left: 0; right: 0; max-height: 320px; overflow: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 8px 24px rgba(0,0,0,.14); }
 .results button { display: grid; grid-template-columns: 52px 10px 1fr; gap: 8px; align-items: center; width: 100%; text-align: left; padding: 6px 10px; border: none; background: none; cursor: pointer; font-size: 13px; }
 .results button:hover, .results button:focus-visible { background: var(--bg); }
@@ -645,7 +645,7 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .pdate { position: relative; display: inline-flex; }
 #pers-go, #pre-go { position: absolute; right: 1px; top: 1px; bottom: 1px; width: 28px; border: none; background: none; color: var(--muted); opacity: .45; font-size: 18px; line-height: 1; cursor: pointer; border-radius: 0 4px 4px 0; padding: 0; }
 #pers-go.ready { color: var(--c-personal); opacity: 1; font-weight: 700; }
-.padd input { min-width: 0; padding: 9px 9px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); font-size: 15px; }   /* PTO-097: both fields larger for easier input */
+.padd input { min-width: 0; padding: 9px 9px; border: 1px solid var(--field); border-radius: 4px; background: var(--surface); font-size: 15px; }   /* PTO-097: both fields larger for easier input */
 #pers-date { width: calc(5ch + 46px); padding-right: 30px; font-family: var(--f-data); font-size: 15px; letter-spacing: .02em; }
 #pers-date[aria-invalid="true"] { border-color: var(--warn); }
 .perr { font-size: 12px; color: var(--warn); margin: 4px 0 0; min-height: 0; }
@@ -715,7 +715,7 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 /* PTO-132: pre-existing PTO, entered under the starting date */
 .pre-add { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .pre-add .pdate { display: flex; }
 .pre-f { display: flex; flex-direction: column; gap: 3px; min-width: 0; } .pre-f i { font-style: normal; font-weight: 400; text-transform: none; letter-spacing: 0; }
-#pre-a, #pre-b { width: 100%; min-width: 0; padding: 9px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--ink); font-family: var(--f-data); font-size: 15px; letter-spacing: .02em; } #pre-b { padding-right: 30px; }
+#pre-a, #pre-b { width: 100%; min-width: 0; padding: 9px; border: 1px solid var(--field); border-radius: 4px; background: var(--surface); color: var(--ink); font-family: var(--f-data); font-size: 15px; letter-spacing: .02em; } #pre-b { padding-right: 30px; }
 #pre-a[aria-invalid="true"], #pre-b[aria-invalid="true"] { border-color: var(--warn); }
 /* a change of starting date that would remove something waits for a second click */
 .start-ask { display: flex; align-items: center; gap: 8px; margin-top: 8px; } .start-ask[hidden] { display: none; }
@@ -772,8 +772,8 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .pchip.r { background: var(--warn); color: var(--surface); }
 .day.pto .pchip { background: color-mix(in srgb, var(--pto-ink) 22%, var(--pto)); color: var(--pto-ink); } .day.pto .pchip.r { background: var(--warn); color: var(--surface); }
 /* PTO-204 (Lief, chat 58): the day before and the day after the year shown are greyed, whatever they hold */
-.day.yx, .day.yx.legal, .day.yx.pto, .day.yx.pre, .day.yx.leave, .day.yx.off { background: repeating-linear-gradient(135deg, var(--off) 0 5px, var(--off-hatch) 5px 7px); border: 1px solid var(--off-hatch); opacity: .6; }
-.day.yx .n, .day.yx .top, .day.yx .lbl { color: var(--muted); } .day.yx::after { content: none; }
+.day.yx, .day.yx.legal, .day.yx.pto, .day.yx.pre, .day.yx.leave, .day.yx.off { background: repeating-linear-gradient(135deg, var(--off) 0 5px, var(--off-hatch) 5px 7px); border: 1px solid var(--off-hatch); opacity: .7; }
+.day.yx .n, .day.yx .top, .day.yx .lbl, .day.yx .mon { color: var(--ink); }   /* PTO-023 (A9): ink at .7, 4.7:1 or more on the hatch; muted at .6 (2.6:1) until v0.8.64 */ .day.yx::after { content: none; }
 .pbag { display: none; color: var(--sel); line-height: 0; } .pbag .i { width: 11px; height: 11px; vertical-align: 0; }
 .day.pay .pbag { display: inline-flex; }
 /* a compact day has room for the date and one mark: on a payday the bag takes it, from the event icons and from the PTO label (the fill still says PTO) */
