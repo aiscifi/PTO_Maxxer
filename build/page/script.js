@@ -37,12 +37,7 @@ const TREE = {}; PATHS.forEach(p => { const [t, a, b] = p.split("/"); TREE[t] = 
   if (b) (TREE[t].subs[a] = TREE[t].subs[a] || []).push(p); else TREE[t].leaves.push(p); });
 const LEAVES_OF = t => TREE[t] ? [...TREE[t].leaves, ...Object.values(TREE[t].subs).flat()] : [];
 const BANK = META.bank;
-// PTO-053: employer holiday packages. Five of the six are subsets of bank_holidays.tsv, but Extended
-// needs three days the table does not carry (five until PTO-120). They are computed here rather than added to the table,
-// under Lief's chat-10 build fork: data needed at 0.3 ships in page code and is logged for the 0.7
-// rebuild alongside DROP_TAIL and BANK_ICON. Computed, not hard-coded, so later years need no edit.
-// PTO-120 (chat 17): Good Friday and Easter Sunday were removed from this list at Lief's instruction,
-// and the Easter computus with them. Three computed days remain.
+// PTO-053: employer holiday packages. Days the bank table does not carry are employer_days.tsv, dated here by their rules.
 const nthDow = (y, mo, dow, n) => dayIndex(y, mo, 1) + ((dow - new Date(y, mo, 1).getDay() + 7) % 7) + 7 * (n - 1);
 // PTO-170: the days and their rules are employer_days.tsv; this reads a rule, it holds no holiday.
 const EXTRA_RULE = { nth: (y, mo, dow, n, plus) => nthDow(y, mo - 1, dow, n) + plus, date: (y, mo, d) => dayIndex(y, mo - 1, d) };
@@ -81,16 +76,13 @@ const DAYNAMES = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 // Icons for Common calendar days (icons.tsv: exact name or name prefix → symbol id)
 const ICON_EXACT = new Map(META.icons.filter(r => r.match === "exact").map(r => [r.text, r.icon]));
 const ICON_PREFIX = META.icons.filter(r => r.match === "prefix");
-// PTO-085: icons.tsv carries no rule for the Federal holidays, and that file is data we cannot
-// rebuild in a page-code-only session, so the map lives here as display copy -- alongside DROP_TAIL,
-// and flagged to move into a table with it at 0.7.
 // PTO-090: the holiday-to-icon map is the holiday rows of icons.tsv.
 const BANK_ICON = Object.fromEntries(META.icons.filter(r => r.match === "holiday").map(r => [r.text, r.icon]));
 const bankIconOf = id => BANK_ICON[String(BANK_BY_ID[id]?.of ?? "").replace(/\d+$/, "")] || null;
 const iconFor = e => e.bank ? bankIconOf(e.bank)
   : ICON_EXACT.get(e.n) || ICON_PREFIX.find(r => e.n.startsWith(r.text))?.icon || null;
 const svgIcon = id => `<svg class="i" aria-hidden="true"><use href="#i-${id}"/></svg>`;
-// Links in Day details (links.tsv: key = holiday id, "*bank" = every Federal Reserve holiday)
+// Links in Day details (links.tsv: key = holiday id or day name)
 const LINKS = {}; for (const l of META.links) (LINKS[l.key] = LINKS[l.key] || []).push(l);
 const BANK_BY_ID = Object.fromEntries(BANK.map(h => [h.id, h]));
 const linkOf = e => (e.bank ? LINKS[String(BANK_BY_ID[e.bank].of).replace(/\d+$/, "")] : LINKS[e.n])?.[0];   // PTO-242: a holiday's link by its id without the year, as bankIconOf
@@ -135,7 +127,7 @@ const untag = i => { const h = HOLD.get(i); if (h && h.a) HOLD.set(i, { k: h.k, 
 const holdRows = () => [...HOLD].sort((a, b) => a[0] - b[0]).map(([i, h]) => [i, h.k, h.id ?? null, h.a ? 1 : 0, h.s ?? null]);
 // PTO-132: pre-existing PTO, days already approved. They are days off and draw on the balance, but they are not part of
 // the request: no click changes them, the PTO Requests Reset leaves them, and the HR text never lists them.
-const PRE = new Set(), PRENAME = new Map();   // PRENAME: a run's own title, keyed by its first day; none means "Pre-existing PTO"
+const PRE = new Set(), PRENAME = new Map();   // PRENAME: a run's own title, keyed by its first day; none means "Pre-approved PTO"
 // Chat 37 (PTO-172, PTO-139): an event's tier is its state: 1 Official (Employer Holidays only), 2 Major, 3 On calendar, 4 Off.
 // t0 is the state it loads with. LEAF holds a subcategory the user clicked (2, 3 or 4); EVS one event the user clicked.
 // An event's own click wins; else the best of the lists the user clicked: a Major list makes it Major, an On list shows it
@@ -1037,7 +1029,7 @@ $("tree").addEventListener("input", ev => { if (ev.target.id === "stf-in") stFil
 $("tree").addEventListener("keydown", ev => { if (ev.target.id !== "stf-in" || ev.key !== "Enter") return; const f = stFind(ev.target.value); if (!f) return;
   SF.add(f.k); PGL.delete(ev.target.closest(".sel-list").dataset.key); renderTree(); $("stf-in")?.focus(); });
 
-// ---------- personal dates (in memory only). One per month/day; yearly by default, or one chosen year. ----------
+// ---------- personal dates (saved with the plan). One per month/day; yearly by default, or one chosen year. ----------
 const PERS = []; let persSeq = 0;
 // The stored modes (PTO-061): "off" the first year only, "rec" every year, <y> that later year only. Since PTO-204 the pill
 // toggles Recurring on and off; off is the year shown (oneMode below).

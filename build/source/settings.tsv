@@ -7,7 +7,6 @@ lead_in_name	New Year's Eve
 lead_out_days	6
 default_grant	10
 default_carryover	0
-default_bridge	5
 default_week_off	Sat,Sun
 supermoon_pct	90
 # PTO-012: an unbroken run of mandated days longer than this many days is a long break: no break counts it, no PTO Maxxer card crosses it, and a day inside it anchors no card.
@@ -47,6 +46,4 @@ tier_name_1	Official
 tier_name_2	Major
 tier_name_3	On calendar
 tier_name_4	Off
-count_buckets	100,500,1000,2500
 no_major_tops	months
-major_max	100

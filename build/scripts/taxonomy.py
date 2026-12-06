@@ -72,27 +72,23 @@ meta = {
     'years': YEARS,
     'leadIn': {'i': doy(SET['lead_in_date']), 'name': SET['lead_in_name']},
     'leadOut': int(SET['lead_out_days']),
-    'defaults': {'grant': int(SET['default_grant']), 'carry': int(SET['default_carryover']), 'bridge': int(SET['default_bridge']), 'mandLong': int(SET['mandated_long_days']),
+    'defaults': {'grant': int(SET['default_grant']), 'carry': int(SET['default_carryover']), 'mandLong': int(SET['mandated_long_days']),
                  'weekOff': SET['default_week_off'].split(',')},
     'auto': {'gap': int(SET['auto_gap_days']), 'gapW': float(SET['auto_gap_weight']), 'summer': [int(m) for m in SET['auto_summer_months'].split(',')], 'summerPct': int(SET['auto_summer_pct']),
              'bands': {k: [int(v) for v in SET['auto_band_' + k].split(',')] for k in ('long', 'week', 'ext')},
              'hol': [g.split(',') for g in SET['auto_holiday_order'].split(';')], 'longPto': int(SET['auto_long_pto']), 'balWeek': int(SET['auto_bal_week_pto']), 'extWeeks': int(SET['auto_ext_weeks'])},
     'bank': [{'id': b['id'], 'i': doy(b['date']), 'name': b['name'], 'def': b['default'] == 'on', 'obs': bool(b['observed_of']), **({'al': b['aliases']} if b.get('aliases') else {}), **({'sol': 1} if 'solemn' in (b.get('marks') or '') else {})}
              for b in BANK],
-    'cats': [{'id': c['id'], 'name': c['name'], 'c': c['color'], 'def': c['default'] == 'on', 'hint': c['hint']} for c in tsv('categories.tsv')],
-    'src': [{'id': s['id'], 'label': s['label'], 'tag': s['tag']} for s in tsv('sources.tsv')],
-    'links': [{'key': l['key'], 'label': l['label'], 'url': l['url'], 'kind': l['kind']} for l in tsv('links.tsv')],
+    'cats': [{'id': c['id'], 'name': c['name'], 'c': c['color']} for c in tsv('categories.tsv')],
+    'src': [{'tag': s['tag']} for s in tsv('sources.tsv')],
+    'links': [{'key': l['key'], 'label': l['label'], 'url': l['url']} for l in tsv('links.tsv')],
     'icons': [{'match': i['match'], 'text': i['text'], 'icon': i['icon']} for i in tsv('icons.tsv')],
     'mandated': [{'set': m['set'], 'name': m['name'], 'a': m['from'], 'b': m['to']} for m in tsv('mandated.tsv')],
-    'important': {'names': [r['value'] for r in tsv('important.tsv') if r['kind'] == 'name'],
-                  'leaves': [r['value'] for r in tsv('important.tsv') if r['kind'] == 'leaf']},
     'short': {r['name']: r['short'] for r in tsv('short_names.tsv')},
     'placeLists': SET['place_lists'].split('|'),
     'extra': [{'k': r['id'], 'name': r['name'], 'rule': [r['rule'].split()[0]] + [int(x) for x in r['rule'].split()[1:]]} for r in tsv('employer_days.tsv')],   # PTO-170
     'pkgs': [{'k': r['id'], 'name': r['name'], 'set': r['days'].split(','), **({'opm': True} if r['opm'] == 'yes' else {}), **({'every': True} if r['every'] == 'yes' else {})} for r in tsv('packages.tsv')],
-    'tiers': {int(k[10:]): v for k, v in SET.items() if k.startswith('tier_name_')},   # PTO-172
-    'buckets': [int(x) for x in SET['count_buckets'].split(',')],
-    'noMajorTops': SET['no_major_tops'].split(','), 'majorMax': int(SET['major_max']),   # PTO-139, chat 37
+    'noMajorTops': SET['no_major_tops'].split(','),   # PTO-139, chat 37
 }
 # PTO-221: each state's closings, dated for every page year: {place: {open: [holiday ids], sat: 1 where a Saturday holiday moves to Friday, add: [[name, [days]]]}}
 def closings():
@@ -121,7 +117,7 @@ dump = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
 # (rules, curation, settings, the registry); the titles are respelled here, once, as the page data is written.
 ttl = lambda s: s.replace(' & ', ' and ')
 for c in meta['cats']: c['name'] = ttl(c['name'])
-meta['placeLists'] = [ttl(p) for p in meta['placeLists']]; meta['important']['leaves'] = [ttl(p) for p in meta['important']['leaves']]
+meta['placeLists'] = [ttl(p) for p in meta['placeLists']]
 js = ('const PATHS=' + json.dumps([ttl(p) for p in paths], ensure_ascii=False) + ';\nconst PLACES=' + dump(places) + ';\nconst EVT=' + dump(evt)
       + ';\nconst DT=' + dump(dt) + ';\nconst META=' + json.dumps(meta, ensure_ascii=False) + ';')
 open('data2.js', 'w').write(js)
