@@ -2,13 +2,13 @@
 
 State only: what is live, where the work stands, what waits on Lief, what is known to be missing. No rules (`CLAUDE.md`), no
 history (git, `decisions/`), no row statuses (`python3 tools/pto orient`). Brought level after every publish; `pto check` caps
-it at 60 lines. Last updated: 12/06/2026, chat 72 (v0.8.68).
+it at 60 lines. Last updated: 12/06/2026, chat 72 (v0.8.69).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.8.68**, version id `1796590669-a466`. The next publish label is **v0.8.69**.
+- Live version: **v0.8.69**, version id `1796591788-295e`. The next publish label is **v0.8.70**.
 - Every publish is in `publishes.tsv`. `v0.4.a` is the fallback page.
 
 ## Where the work stands
@@ -33,7 +33,8 @@ it at 60 lines. Last updated: 12/06/2026, chat 72 (v0.8.68).
 13. Chat 70 (v0.8.64): PTO-324, 145, 161, 168 closed; 156 merged into 122; 052 Done (PTO Maxxer, ptomaxxer.com), 030 merged; 134 merged into 250
    (with the app icon and share image); 056 to 2.0. v0.8.64: PTO-145 report removed; PTO-023 A1-A4, A6, A8-A12 built (A5 kept); PTO-025 Contact & Privacy.
 14. Chat 71 (v0.8.65): PTO-025 closed; 026 merged into 122; 299 to 2.0; Account left the menu (302 is the 2.0 review); 045 to 0.9 as the Tip Jar (325 deleted). v0.8.66: About live (PTO-326, 027 closed), Sources and Notes a section in it. v0.8.67: PTO-327 Event Catalog panel on the Events tab, closed at load; out of the menu. PTO-023 to 2.0; PTO-239 to 2.0: long press shows a cut-off name, after PTO-213.
-15. Chat 72 (v0.8.68): PTO-327 closed; 052 to the closed tab. PTO-322 built (Title Case category names; `leafCI` for old plans), awaits his check.
+15. Chat 72 (v0.8.68): PTO-327 closed; 052 to the closed tab; 322 built, assumptions validated. 248 done (scripts retired). v0.8.69: PTO-250
+   mechanical part (no visible change); its judgment parts (divergences 1-7, C9 terms, icon and share image) await his word.
 
 ## Waiting on Lief
 
