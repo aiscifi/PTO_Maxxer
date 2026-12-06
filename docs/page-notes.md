@@ -647,3 +647,8 @@ rows tabs / panes; `.left` is `display: contents`; the panes are `.pane[data-p="
 calendar and the panes: below 901px it scrolls the element's own pane only (`block` start, center or nearest), else the native call. `calTo`
 (a card centre click) also brings the Calendar pane on a phone; a step tap, Auto-plan and Day details scroll the calendar pane without leaving
 the pane in use. `NARROW` is `matchMedia("(max-width: 900px)")`. Desktop screenshots at 1000 and 1500px are pixel-identical to v0.8.60.
+
+**v0.8.62 (chat 69, PTO-324).** The Calendar Legend panel (`#p-legend`) is gone from the Events tab; the same `.legend` sits in `#keypop`
+inside `#keyfab` at the end of `.main`, opened by `#key-b` (`aria-expanded`). `#keyfab` is sticky `bottom: 14px` in `.main` (desktop and the
+phone Calendar pane alike), so the button holds the calendar's lower right while it scrolls and rests under December at the end. Closes on a
+second click, Escape on the button, or a pointerdown outside `#keyfab`. Hidden in print.

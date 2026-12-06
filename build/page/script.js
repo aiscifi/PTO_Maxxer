@@ -2185,6 +2185,13 @@ $("theme").addEventListener("click", () => { ROOT.dataset.theme = isDark() ? "li
     else if (ev.key === "Tab") shut(false); });
   document.addEventListener("pointerdown", ev => { if (!$("mnav").contains(ev.target)) shut(false); });
 }
+// PTO-324: the Key button opens and closes the Calendar Legend; Escape, or a click or tap outside it, closes it.
+{ const B = $("key-b"), K = $("keypop");
+  const set = on => { K.hidden = !on; B.setAttribute("aria-expanded", on); };
+  B.addEventListener("click", () => set(K.hidden));
+  B.addEventListener("keydown", ev => { if (ev.key === "Escape" && !K.hidden) { ev.preventDefault(); set(false); } });
+  document.addEventListener("pointerdown", ev => { if (!K.hidden && !$("keyfab").contains(ev.target)) set(false); });
+}
 MQ.addEventListener?.("change", () => { if (!ROOT.dataset.theme) paintTheme(); });   // still following the device
 paintTheme();
 
