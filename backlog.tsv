@@ -3,7 +3,6 @@ PTO-023	UX	0.9		Open	backlog	Full accessibility review	High	Medium	UX5	WCAG 2.1 
 PTO-025	Release	0.9		Open	backlog	Privacy policy + contact and other footer sections	High (for public release)	Low-Med	R13	All at the bottom of the page.
 PTO-052	Release	0.9		Done	backlog	Rename the tool: PTO Maxxer, domain ptomaxxer.com (Cloudflare)	Medium	Low	NEW4	Added by Lief, chat 6.
 PTO-122	Calendar	0.9		Open	backlog	Event provenance: origin search (done), license column (held), attribution list by source in Sources and Notes (PTO-156 merged)	High	High		Added by Lief, chat 20. Umbrella for the 0.7 data effort: re-source every entry independently of calendarr.
-PTO-134	UX	0.9		Open	backlog	Compact style guide: color tokens, type scale, spacing and radii, terminology, brand	Medium	Medium		Lief, chat 28. Grows out of docs/patterns.md (PTO-108); before the 1.0 release rows, beside PTO-023
 PTO-239	UX	0.9		Open	backlog	Hover titles: decide which of the 1,078 carry information and give those a visible home				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N12; judgment; with PTO-023
 PTO-248	Maintenance	0.9		Open	backlog	state_merge.py: guard the table and keep the hand edits in a corrections table, or retire the script; retire sample_workbook.py; both read the years from settings.tsv				Chat 56 code review (docs/reviews/code-review.md) and rollover dry run RO-17
 PTO-250	Maintenance	0.9		Open	backlog	Hygiene: unused CSS, symbols and META fields, stale comments, data-debt.md and rollover.md level with the code, build.sh and .gitignore				Chat 56 code review (docs/reviews/code-review.md)
@@ -319,6 +318,7 @@ PTO-320	UX	0.8		Done	closed	PTO Days: the PTO Request Details summary, a click o
 PTO-321	UX	0.8		Done	closed	PTO Days frozen at the top of the PTO Maxxer tab; Auto Maxxer and PTO Maxxer scroll under it				Lief, chat 68
 PTO-323	UX	0.8		Done	closed	A click on a PTO Maxxer card's centre brings the calendar to that card, a holiday card with nothing to release included				Lief, chat 68
 PTO-324	UX	0.8		Done	closed	Calendar Legend: a compact, unobtrusive key, or none (three alternatives shown chat 69)				Lief, chat 69
+PTO-134	UX	0.9		Merged	closed	Compact style guide: color tokens, type scale, spacing and radii, terminology, brand	Medium	Medium		Merged into PTO-250 by Lief, chat 70
 PTO-145	Maintenance	0.9		Done	closed	Right pane and masthead tools stop responding until the page is refreshed (not reproduced)	High	Medium		Lief, chat 30. Ctrl+Alt+D writes a state report to paste back
 PTO-156	UX	0.9		Merged	closed	Attribution list by source in Sources and Notes on the Events tab, with its own small UX review	Medium	Low		Merged into PTO-122 by Lief, chat 70
 PTO-161	UX	0.9		Done	closed	Search bar in the Events tab reads wider than the left pane: its focus ring is cut at the pane edge	Low	Low		Reported by Lief, chat 34. Neither Lief nor Claude can reproduce it; held for the 0.9 bug review
