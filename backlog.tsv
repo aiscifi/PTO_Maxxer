@@ -60,7 +60,7 @@ PTO-259	Maintenance	2.0		Open	backlog	The build warns when a later year's moves 
 PTO-260	UX	2.0		Open	backlog	Header year groups for a three-year window				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md)
 PTO-261	UX	2.0		Open	backlog	Event origin on the page: the originator, year and link of origin.tsv shown for an event; with the attribution list (PTO-156)				Lief, chat 56: write it now. The display row PTO-122 named in chat 55; the license column is still held
 PTO-299	UX	2.0		Open	backlog	Brief user wizard or visually guided intro				Lief, chat 65. Bears on PTO-056 (guided first-run path; chat 10: no pop-ups, cues in the left pane)
-PTO-302	UX	2.0		Open	backlog	Account: an account for the plans, save and restore, perhaps a login (the menu entry, greyed and tagged v2.0)				Lief, chats 58 and 65 (PTO-266, PTO-113)
+PTO-302	UX	2.0		Open	backlog	Account: review the options, if any (an account for the plans, save and restore, a login); the menu entry removed v0.8.65				Lief, chats 58 and 65 (PTO-266, PTO-113)
 PTO-312	UX	2.0		Open	backlog	Calendar themes				Lief, chat 68
 PTO-313	Calendar	2.0		Open	backlog	Cultural grouping of events (e.g. Black History)				Lief, chat 68
 PTO-048	Planner	3.0		Open	backlog	Accrual timeline	Medium	Medium	C13d	Depends on whether PTO accrues per pay period.
