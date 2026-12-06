@@ -41,6 +41,12 @@ button, input, select { font: inherit; color: inherit; }
 /* ---- masthead ---- */
 /* PTO-266 (Lief, chats 58 and 60): the menu and the theme toggle, one pair at the right of the header, near the title's size.
    The menu drops below it with the search results' surface (pattern 42); its greyed entries are filled in v0.9. */
+/* PTO-300 (Lief, chat 65): Compare, left of the menu and theme pair, in the pair's box (pattern 43, look A of
+   mockups/pto-300-compare-header-*.png); it opens the Compare window */
+.mright { justify-self: end; display: flex; align-items: center; gap: 10px; }
+.cmpb { height: 38px; padding: 0 14px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--muted); font-size: 14px; font-weight: 600; cursor: pointer; }
+.cmpb:hover, .cmpb[aria-expanded="true"] { color: var(--ink); background: var(--bg); }
+@media print { .cmpb { display: none; } }
 .mnav { position: relative; justify-self: end; display: flex; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
 .nbtn { display: inline-grid; place-items: center; width: 36px; height: 36px; border: none; background: none; color: var(--muted); cursor: pointer; padding: 0; }
 .nbtn + .nbtn { border-left: 1px solid var(--line); }
@@ -580,6 +586,7 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 
 /* PTO-267 (Lief, chat 58): Plans, a subsection of Outputs. The plan tabs keep their segmented look (pattern 11) across the panel;
    Copy to and Reset share the width under them as View and Reset do in PTO Requests (pattern 18). Copy to arms in ink. */
+#p-plans .plans > .actions:first-child { margin-top: 0; }   /* PTO-300: Save Settings opens on its disk buttons */
 .plans { margin-top: 0; } .plans .scn { max-width: none; } .plans .scn .scb { padding: 6px 8px; } .plans .actions > .btn { flex: 1 1 0; }
 #scn-copy[data-arm] { background: var(--ink); border-color: var(--ink); }
 
@@ -883,6 +890,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 <div class="wrap">
   <header class="mast">
     <div class="brand"><h1 id="title">PTO Maxxer</h1><span class="ver" id="ver"></span></div>
+    <div class="mright"><button class="cmpb" id="cmp-b" type="button" aria-haspopup="dialog" title="Your three plans: show one, copy one to another, reset">Compare</button>
     <div class="mnav" id="mnav"><button class="nbtn" id="menu-b" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="menu" title="Menu" aria-label="Menu"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button><button class="nbtn" id="theme" type="button"><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg></button>
       <div class="menu" id="menu" role="menu" aria-label="Menu" hidden>
         <button type="button" role="menuitem" id="menu-save" aria-haspopup="dialog">Save Settings</button>
@@ -895,7 +903,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <button type="button" role="menuitem" aria-disabled="true" title="Coming in v0.9">Privacy policy<small>v0.9</small></button>
         <button type="button" role="menuitem" aria-disabled="true" title="Coming in v0.9">About<small>v0.9</small></button>
       </div>
-    </div>
+    </div></div>
   </header>
 
   <div class="desk">
@@ -1059,11 +1067,19 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 <div id="diag" hidden></div>
 <!-- PTO-296 (Lief, chat 63): Save (Plans until v0.8.28) and Export (PTO Requests until v0.8.28) are windows opened from the menu; no Save tab.
      PTO-113 (Lief, chat 65): titled Save Settings and Print / Export; Compare (greyed until 2.0) and Save to disk in Save Settings -->
+<!-- PTO-300 (Lief, chat 65): the plans, Copy to, Compare (greyed until 2.0) and Reset moved from Save Settings to a window opened by Compare in the header -->
+<dialog class="win wn" id="cmpwin" aria-labelledby="cmpwin-h">
+  <div class="win-h"><h2 id="cmpwin-h">Compare</h2><button class="win-x" type="button" aria-label="Close">×</button></div>
+  <div class="win-b">
+        <div class="plans"><div class="scn" id="scn" role="group" aria-label="Scenarios"></div><div class="actions"><button class="btn swap" id="scn-copy" type="button" title="Copy this scenario into another one"><span class="sw-a">Copy to…</span><span class="sw-b" aria-hidden="true">Cancel</span></button><button class="btn" id="scn-cmp" type="button" disabled title="Compare plans side by side: coming in 2.0">Compare</button><button class="btn swap" id="scn-reset" type="button" title="Put this scenario back to the defaults"><span class="sw-a">Reset</span><span class="sw-b" aria-hidden="true">Confirm</span></button></div></div>
+        <div class="toast scn-toast" id="cmp-toast" role="status"></div>
+  </div>
+</dialog>
 <dialog class="win wn" id="savewin" aria-labelledby="savewin-h">
   <div class="win-h"><h2 id="savewin-h">Save Settings</h2><button class="win-x" type="button" aria-label="Close">×</button></div>
   <div class="win-b" id="p-plans">
-        <div class="plans"><div class="scn" id="scn" role="group" aria-label="Scenarios"></div><div class="actions"><button class="btn swap" id="scn-copy" type="button" title="Copy this scenario into another one"><span class="sw-a">Copy to…</span><span class="sw-b" aria-hidden="true">Cancel</span></button><button class="btn" id="scn-cmp" type="button" disabled title="Compare plans side by side: coming in 2.0">Compare</button><button class="btn swap" id="scn-reset" type="button" title="Put this scenario back to the defaults"><span class="sw-a">Reset</span><span class="sw-b" aria-hidden="true">Confirm</span></button></div><div class="actions"><button class="btn" id="scn-disk" type="button" title="Save your three plans and the theme to a file on this computer">Save to disk</button><button class="btn swap" id="scn-open" type="button" title="Open plans saved to disk; they replace the three plans here"><span class="sw-a">Open from disk</span><span class="sw-b" aria-hidden="true">Confirm</span></button></div><input type="file" id="disk-file" accept=".json,application/json" hidden></div>
-        <div class="toast" id="scn-toast" role="status"></div>
+        <div class="plans"><div class="actions"><button class="btn" id="scn-disk" type="button" title="Save your three plans and the theme to a file on this computer">Save to disk</button><button class="btn swap" id="scn-open" type="button" title="Open plans saved to disk; they replace the three plans here"><span class="sw-a">Open from disk</span><span class="sw-b" aria-hidden="true">Confirm</span></button></div><input type="file" id="disk-file" accept=".json,application/json" hidden></div>
+        <div class="toast scn-toast" id="scn-toast" role="status"></div>
   </div>
 </dialog>
 <dialog class="win wn" id="expwin" aria-labelledby="expwin-h">

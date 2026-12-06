@@ -957,6 +957,9 @@ addEventListener("resize", fixTops);
     w.addEventListener("click", ev => { if (ev.target === w) w.close(); }); w.addEventListener("close", () => $("menu-b").focus()); return w; };
   const ev = win("evwin"), nt = win("notewin"), menu = (id, w, after) => $(id).addEventListener("click", () => { $("menu").hidden = true; $("menu-b").setAttribute("aria-expanded", "false"); w.showModal(); after?.(); });
   menu("menu-save", win("savewin")); menu("menu-exp", win("expwin"));   // PTO-296 (Lief, chat 63): Save and Export too
+  { const cw = $("cmpwin"); cw.querySelector(".win-x").addEventListener("click", () => cw.close());   // PTO-300: Compare in the header opens the plans
+    cw.addEventListener("click", ev => { if (ev.target === cw) cw.close(); }); cw.addEventListener("close", () => $("cmp-b").focus());
+    $("cmp-b").addEventListener("click", () => { $("menu").hidden = true; $("menu-b").setAttribute("aria-expanded", "false"); cw.showModal(); }); }
   $("menu-ev").addEventListener("click", () => { $("menu").hidden = true; $("menu-b").setAttribute("aria-expanded", "false"); ev.showModal(); fixTops(); });
   $("menu-notes").addEventListener("click", () => { $("menu").hidden = true; $("menu-b").setAttribute("aria-expanded", "false"); nt.showModal(); }); }
 function renderTree() {
@@ -2502,7 +2505,7 @@ $("scn-reset").addEventListener("click", ev => {
 document.addEventListener("click", ev => { disarmReset(); disarmOpen(); if (SCN.arm && !ev.target.closest("#scn")) scnArm(false); });
 document.addEventListener("keydown", ev => { if (ev.key === "Escape") { disarmReset(); disarmOpen(); if (SCN.arm) scnArm(false); } });
 // PTO-113: Save Settings says what its buttons did in its own status line (they wrote to the Export window's until v0.8.36)
-const scnToast = m => { const e = $("scn-toast"); e.textContent = m; clearTimeout(scnToast.t); scnToast.t = setTimeout(() => e.textContent = "", 5000); };
+const scnToast = m => { const es = document.querySelectorAll("dialog[open] .scn-toast"); es.forEach(e => e.textContent = m); clearTimeout(scnToast.t); scnToast.t = setTimeout(() => es.forEach(e => e.textContent = ""), 5000); };   // PTO-300: Save Settings and Compare each have one; the open window's says it
 // PTO-113 (Lief, chat 65): Save to disk writes the three plans, which plan shows and the theme (what this browser keeps) to a file
 // on this computer through the system's own Save dialog: showSaveFilePicker, where the browser has it and the page is not inside
 // another site's frame (Chrome and Edge, on a page of its own). Elsewhere it is the browser's ordinary download, which shows the
@@ -2594,7 +2597,7 @@ function diagReport() {
   const d = el => el ? `${el.tagName.toLowerCase()}${el.id ? "#" + el.id : ""}${typeof el.className === "string" && el.className ? "." + el.className.trim().split(/\s+/).join(".") : ""}` : "nothing";
   const out = [`PTO Maxxer ${BUILD} state report, ${new Date().toLocaleString("en-US")}`, `window ${innerWidth} x ${innerHeight}, zoom ${Math.round(devicePixelRatio * 100) / 100}, body class "${document.body.className}", left tab ${$("lpane").dataset.tab || "-"}`,
     `focus on ${d(document.activeElement)}; request window ${$("reqwin").open ? "open" : "closed"}; inert: ${[...document.querySelectorAll("[inert]")].map(d).join(", ") || "none"}; scenario ${SCN.cur}${SCN.arm ? " (copy armed)" : ""}`];
-  for (const sel of ["#scn > :nth-child(2)", "#scn-copy", "#scn-reset", "#theme", "#menu-b", "#menu-save", "#view", "#clear", "#ph-left", "#ltabs [data-t=max]"]) {
+  for (const sel of ["#scn > :nth-child(2)", "#scn-copy", "#scn-reset", "#cmp-b", "#theme", "#menu-b", "#menu-save", "#view", "#clear", "#ph-left", "#ltabs [data-t=max]"]) {
     const e = document.querySelector(sel); if (!e) { out.push(`${sel}: not on the page`); continue; }
     const r = e.getBoundingClientRect(), c = getComputedStyle(e), x = r.left + r.width / 2, y = r.top + r.height / 2;
     const stack = document.elementsFromPoint(x, y), top = stack[0], ok = top && (top === e || e.contains(top));
