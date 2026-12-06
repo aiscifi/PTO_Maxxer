@@ -36,7 +36,8 @@ it at 60 lines. Last updated: 12/06/2026, chat 73 (v0.8.71).
 15. Chat 72 (v0.8.68): PTO-327 closed; 052 to the closed tab; 322 built, assumptions validated. 248 done (scripts retired). v0.8.69: PTO-250
    mechanical part (no visible change); its judgment parts (divergences 1-7, C9 terms, icon and share image) go to the project review.
 16. Chat 73: PTO-322, 250 closed; 045 (Ko-fi, Free mode, Stripe and PayPal; waits on his URL) and 122 to 1.1; no 0.9 row open. v0.8.70:
-   PTO-032 (fonts, jsPDF in the page; 1.56 MB) and 028 (head; no og:image) built; v0.8.71 Tip Jar tag v1.1. Next: the project review (Fable), then 029, 301, 033, 031, 034.
+   PTO-032 (fonts, jsPDF in the page; 1.56 MB) and 028 (head; no og:image) built; v0.8.71 Tip Jar tag v1.1. Review and provenance run in other chats.
+   PTO-029: site/ holds v0.8.71 (tools/deploy, skill pto-deploy); Cloudflare side not set up. Then 301, 033, 031, 034.
 
 ## Waiting on Lief
 
