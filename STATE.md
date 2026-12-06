@@ -27,8 +27,7 @@ it at 60 lines. Last updated: 12/06/2026, close of chat 68 (v0.8.60).
 9. Chat 66 (v0.8.41 to v0.8.48): PTO-237 rejected, 269 abandoned, 261 to 2.0; PTO-304, 306, 307, 308 validated.
 10. Chat 67 (v0.8.49 to v0.8.52), validated and closed: PTO-113 (Print: no PTO Requests, K8 retired; PTO Request Details), 309, 210 (A8), 232;
    PTO-019, 236 closed as is; PTO-303, 305 validated.
-11. Chat 68 (v0.8.53 to v0.8.60), approved: PTO-211, 233, 238, 314, 316, 319 to 321 closed; 310, 311, 315, 317, 318 approved,
-   not closed; 323 (card centre brings the calendar there) awaits his check. PTO-255 to 2.0; 312, 313 at 2.0; 322 at 0.9.
+11. Chat 68 (v0.8.53 to v0.8.60), approved: PTO-211, 233, 238, 310, 311, 314 to 321 closed; 323 (card centre brings the calendar there) awaits his check. PTO-255 to 2.0; 312, 313 at 2.0; 322 at 0.9.
    PTO-114: swipe panes on phones proposed, his word. Open in 0.8: PTO-084, 114.
 
 ## Waiting on Lief
