@@ -960,11 +960,11 @@ function fixTops() { const sb = document.querySelector('.pane > .search[data-g="
   // they cannot read as members of Current List (Lief, chat 38). One row per level is open, so at most three stack.
   for (const lv of [0, 1, 2]) { const n = document.querySelector(`#tree .node.open.l${lv}`); if (!n) continue; n.style.top = top + "px"; top += n.offsetHeight; } }
 addEventListener("resize", fixTops);
-// PTO-295 (Lief, chat 63): Event configuration and Sources and Notes open from the menu as windows (row 39): the close mark, Escape
+// PTO-295 (Lief, chat 63): Event configuration and About (PTO-326) open from the menu as windows (row 39): the close mark, Escape
 // or a click outside closes them.
 { const win = id => { const w = $(id); w.querySelector(".win-x").addEventListener("click", () => w.close());
     w.addEventListener("click", ev => { if (ev.target === w) w.close(); }); w.addEventListener("close", () => $("menu-b").focus()); return w; };
-  const ev = win("evwin"), nt = win("notewin"), menu = (id, w, after) => $(id).addEventListener("click", () => { $("menu").hidden = true; $("menu-b").setAttribute("aria-expanded", "false"); w.showModal(); after?.(); });
+  const ev = win("evwin"), menu = (id, w, after) => $(id).addEventListener("click", () => { $("menu").hidden = true; $("menu-b").setAttribute("aria-expanded", "false"); w.showModal(); after?.(); });
   menu("menu-exp", win("expwin"));   // PTO-296 (Lief, chat 63)
   // PTO-113 (Lief, chat 65): Save as, Open and Print open the system's own dialogs; Export opens its window
   const shut = () => { $("menu").hidden = true; $("menu-b").setAttribute("aria-expanded", "false"); };
@@ -975,7 +975,7 @@ addEventListener("resize", fixTops);
     cw.addEventListener("click", ev => { if (ev.target === cw) cw.close(); }); cw.addEventListener("close", () => $("cmp-b").focus());
     $("cmp-b").addEventListener("click", () => { $("menu").hidden = true; $("menu-b").setAttribute("aria-expanded", "false"); cw.showModal(); }); }
   $("menu-ev").addEventListener("click", () => { $("menu").hidden = true; $("menu-b").setAttribute("aria-expanded", "false"); ev.showModal(); fixTops(); });
-  $("menu-notes").addEventListener("click", () => { $("menu").hidden = true; $("menu-b").setAttribute("aria-expanded", "false"); nt.showModal(); });
+  menu("menu-about", win("aboutwin"));   // PTO-326 (Lief, chat 71): About holds the Sources and Notes text
   // PTO-025 (Lief, chat 70): Contact & Privacy, from the menu or from an address ending /contact or /privacy (#contact, #privacy)
   const pv = win("privwin"); menu("menu-priv", pv);
   const pvAt = () => /\/(contact|privacy)\/?$/i.test(location.pathname) || /^#(contact|privacy)$/i.test(location.hash);

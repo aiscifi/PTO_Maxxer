@@ -656,3 +656,6 @@ second click, Escape on the button, or a pointerdown outside `#keyfab`. Hidden i
 **v0.8.63 (chat 69, PTO-084).** `#key-b` reads Legend and takes the ink fill (`.keyfab .cmpb`: ink background and border, `--bg` text; hover and open 85% ink).
 
 **v0.8.65 (chat 71, PTO-302).** The greyed Account entry is gone from `#menu`; the menu ends Tip Jar, Contact & Privacy, About.
+
+**v0.8.66 (chat 71, PTO-326, PTO-027).** `#menu-about` opens `#aboutwin` (`.win.wn`, body `.pol`): the approved About text, the PTO-027 disclaimer,
+then a Sources and Notes section holding the old `#notewin` paragraphs (`#keepnote` included). `#notewin` and `#menu-notes` are gone.

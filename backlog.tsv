@@ -7,8 +7,6 @@ PTO-239	UX	0.9		Open	backlog	Hover titles: decide which of the 1,078 carry infor
 PTO-248	Maintenance	0.9		Open	backlog	state_merge.py: guard the table and keep the hand edits in a corrections table, or retire the script; retire sample_workbook.py; both read the years from settings.tsv				Chat 56 code review (docs/reviews/code-review.md) and rollover dry run RO-17
 PTO-250	Maintenance	0.9		Open	backlog	Hygiene and style: unused CSS, symbols and META fields, stale comments, data-debt.md and rollover.md level with the code, build.sh and .gitignore; the patterns.md divergences and one name per thing (PTO-134 merged); the app icon and the share image				Chat 56 code review (docs/reviews/code-review.md)
 PTO-322	UX	0.9		Open	backlog	Event category names: one case (Title Case), in the tables (build/source/)				Lief, chat 68; split from PTO-238 (c)
-PTO-326	Release	0.9		Open	backlog	About: the menu entry; brief text with the MIT licenses and the GitHub repository (draft chat 71)				Lief, chat 71. Draft in decisions/PTO-326.md for his review
-PTO-027	Release	1.0		Open	backlog	Employer-schedule disclaimer line	Medium	Low	R11	Covers the Friday-alternate ambiguity.
 PTO-028	Release	1.0		Open	backlog	Head metadata (lang, description, OG, canonical)	High if published	Low	C19	Blocks indexing
 PTO-029	Release	1.0		Open	backlog	Deploy to static host + domain	High	Low-Med	R1	Precondition for every other release item. Domain: ptomaxxer.com, Cloudflare (Lief, chat 70)
 PTO-031	Release	1.0		Open	backlog	SEO package (robots, sitemap, JSON-LD, static FAQ, llms.txt)	High if published	Medium	R3	What AI engines can read and quote
@@ -324,7 +322,9 @@ PTO-156	UX	0.9		Merged	closed	Attribution list by source in Sources and Notes on
 PTO-161	UX	0.9		Done	closed	Search bar in the Events tab reads wider than the left pane: its focus ring is cut at the pane edge	Low	Low		Reported by Lief, chat 34. Neither Lief nor Claude can reproduce it; held for the 0.9 bug review
 PTO-168	UX	0.9		Done	closed	Bug: left pane scroll bar not visible to grab under common, unknown conditions		Unknown		Reported by Lief, chat 35 (11/22)
 PTO-325	Release	0.9		Merged	closed	Tip Jar: implement the menu entry (greyed since v0.8.f)				Deleted by Lief, chat 71: PTO-045 holds the Tip Jar
+PTO-326	Release	0.9		Done	closed	About: the menu entry; brief text with the MIT licenses and the GitHub repository (draft chat 71)				Lief, chat 71. Draft in decisions/PTO-326.md for his review
 PTO-026	Release	1.0		Merged	closed	Data provenance (calendarr terms, DATA-SOURCES.md)	High	Low	R8	Merged into PTO-122 by Lief, chat 71
+PTO-027	Release	1.0		Done	closed	Employer-schedule disclaimer line	Medium	Low	R11	Covers the Friday-alternate ambiguity.
 PTO-030	Release	1.0		Merged	closed	Distinct product name	Medium	Low	R2	Merged into PTO-052 by Lief's naming, chat 70: PTO Maxxer
 PTO-158	Calendar	2.0		Merged	closed	Identify all state-specific election days	Low	Medium		Closed by Lief, chat 49: handled through filtering, PTO-185
 PTO-X01	Planner	-		Rejected	closed	Import personal dates from Google Contacts / Calendar			C12b	Lief, chat 6.
