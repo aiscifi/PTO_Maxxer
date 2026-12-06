@@ -2,13 +2,13 @@
 
 State only: what is live, where the work stands, what waits on Lief, what is known to be missing. No rules (`CLAUDE.md`), no
 history (git, `decisions/`), no row statuses (`python3 tools/pto orient`). Brought level after every publish; `pto check` caps
-it at 60 lines. Last updated: 12/05/2026, close of chat 67 (v0.8.52).
+it at 60 lines. Last updated: 12/05/2026, chat 68 (v0.8.53).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v0.8.52**, version id `1796529891-8da7`. The next publish label is **v0.8.53**.
+- Live version: **v0.8.53**, version id `1796531140-cbd4`. The next publish label is **v0.8.54**.
 - Every publish is in `publishes.tsv`. `v0.4.a` is the fallback page.
 
 ## Where the work stands
@@ -26,7 +26,9 @@ it at 60 lines. Last updated: 12/05/2026, close of chat 67 (v0.8.52).
    PTO-144, 128, 014, 006, 188 abandoned; PTO-156, 122 to 0.9; PTO-299 new at 0.9. PTO-271, 276, 152 rejected; PTO-211 closed.
 9. Chat 66 (v0.8.41 to v0.8.48): PTO-237 rejected, 269 abandoned, 261 to 2.0; PTO-304, 306, 307, 308 validated.
 10. Chat 67 (v0.8.49 to v0.8.52), validated and closed: PTO-113 (Print: no PTO Requests, K8 retired; PTO Request Details), 309, 210 (A8), 232;
-   PTO-019, 236 closed as is; PTO-303, 305 validated. Open in 0.8: PTO-084, 114, 233, 238, 255. Nothing awaits his check.
+   PTO-019, 236 closed as is; PTO-303, 305 validated.
+11. Chat 68 (v0.8.53): PTO-233 (every choice pill rests in the ink outline; hover the tint) awaits his check. PTO-234 kept as built.
+   Open in 0.8: PTO-084, 114, 238, 255.
 
 ## Waiting on Lief
 
