@@ -24,7 +24,7 @@ Reference for a web harvest or a run of agents. Moved out of `STATE.md` in chat 
 - `build/source/state_days.tsv`: 1,690 rows, dated by rule in the build for every page year. 1,612 new events, home State and
   local, tier Off. 96 day-off tags on events already held (curation 423 to 552). `decisions/PTO-219.md` holds every choice.
 - `state-harvest/_merge.tsv` says what became of each of the 2,214 harvest rows; `_same.tsv` is the name map.
-- `python3 tools/state_merge.py <folder of a build without state days>` rewrites the table. It is not part of the build.
+- `tools/state_merge.py` wrote the table; it was retired (PTO-248, chat 72). The table is kept by hand.
 - Lief opened that chat as chat 51; the record already closed a chat 51, so the record calls it 52.
 
 ## The state closings (PTO-221, chat 54)

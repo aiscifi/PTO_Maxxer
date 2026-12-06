@@ -1,4 +1,4 @@
-# PTO-219: days, weeks and months a state designates that the tool did not already hold (the PTO-157 harvest; tools/state_merge.py wrote it).
+# PTO-219: days, weeks and months a state designates that the tool did not already hold (the PTO-157 harvest; written by tools/state_merge.py, retired by PTO-248; kept by hand since).
 # rule: date <month> <day> | nth <month> <weekday 0-6, Sunday 0> <which, 9 = last> <days after> | week <month> <which, 9 = last> <1 = full week, from its Sunday>
 #   | easter <days after>. A week or a month is one entry on its first day (span). states: postal codes; dayoff: the states that give the day off.
 # src: state, or state_unv (unverified: a proclamation or resolution of one year, or a date taken from another state). wording: the date as harvested.

@@ -68,8 +68,7 @@ Alike every year, no edit: `un_days.txt`, `employer_days.tsv` and `packages.tsv`
 2027's dates, and each year's own name comes from `months_years.tsv`.
 
 Outside the tables: `build/page/template.html` carries one calendarr link per year (search `observances-20`).
-`tools/state_merge.py` has `YEARS = (2027, 2028)` written in; it is not part of the build and is not rerun at a rollover
-(it would also undo three hand edits in `state_days.tsv`).
+`state_days.tsv` is kept by hand: `tools/state_merge.py`, which wrote it, was retired (PTO-248).
 
 ## What needs the web
 

@@ -50,11 +50,9 @@ Behind these: steps 2 to 12 of `docs/reviews/external-review-0.8.md` and its eig
 1. `state_closings.tsv` is a small model's reading of one page, checked against the page's 2027 dates; 2028 is computed. A
    state day with no event on its date shows no name in Day details. Dec 24, 2027 reads "Christmas Day (observed)" in a
    state where it is Christmas Eve.
-2. `state_days.tsv` carries three hand edits (Oklahoma, Flag Day in New York, Montana and Texas) that a rerun of
-   `tools/state_merge.py` would undo.
-3. `on` rows of `state_days_added.tsv` and `state_closings.tsv` need dates at a rollover (`docs/rollover.md`).
-4. The page test (25 named cases, T-01 and T-02 with today inside the window, on the frozen block `tools/tests/data-2027-2028.js`; `PTO_DATA=source` for the tables) covers PTO days, cards, events, reminders and Auto-plan. Nothing tests the state's days,
+2. `on` rows of `state_days_added.tsv` and `state_closings.tsv` need dates at a rollover (`docs/rollover.md`).
+3. The page test (25 named cases, T-01 and T-02 with today inside the window, on the frozen block `tools/tests/data-2027-2028.js`; `PTO_DATA=source` for the tables) covers PTO days, cards, events, reminders and Auto-plan. Nothing tests the state's days,
    the Events lists' look, the icons, the Advanced fold, the menu windows, accrual, the request texts or the layout.
-5. `docs/layout.md`, `public-release.md`, `build.md`, `data-tables.md`, `what-it-is.md` and `competitors.md` date from chat 13;
+4. `docs/layout.md`, `public-release.md`, `build.md`, `data-tables.md`, `what-it-is.md` and `competitors.md` date from chat 13;
    correct one when it is next touched. `data-tables.md` lists neither the `auto_*` settings nor the `holiday` rows of `icons.tsv`.
-6. `#i-feather` is unused; a stale comment above `BANK_ICON`. 7. The two-icon cell on 10/11/2027 is cut at the edge, left on his word.
+5. `#i-feather` is unused; a stale comment above `BANK_ICON`. 6. The two-icon cell on 10/11/2027 is cut at the edge, left on his word.

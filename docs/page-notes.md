@@ -445,8 +445,8 @@ whose own anchor holds day i; `T.mirrors`, `T.all`, `T.head`, `T.pipsN`, `T.pipS
 **v0.7.67 (chat 52, PTO-219).** Data only, no page code. `state_days.tsv` (1,690 rows) is read by `build.py` through `scripts/states.py`
 (`dates_for(rule, year)`; rules `date`, `nth`, `week`, `easter`) into the regional rows, so a state day is a `region|US|name` event like the
 date-holidays ones. `taxonomy.py` passes `NOOFF` to `events.identify`: the place marker is `yes`, `optional` or blank (designated, no day off).
-Sources `state` and `state_unv`. `tools/state_merge.py <base build folder>` rewrites the table from the harvest; it refuses a build that
-already holds state days. Page check used: every event of the build before keeps id, name, category, tier; `visible` entries by day, old
+Sources `state` and `state_unv`. `tools/state_merge.py` wrote the table from the harvest; it was retired
+(PTO-248, chat 72) and the table is kept by hand. Page check used: every event of the build before keeps id, name, category, tier; `visible` entries by day, old
 page against new (one difference: Flag Day, New York, 06/13/2027 and 06/11/2028).
 
 **v0.7.70 (chat 54, PTO-185).** Employer Holidays: `#usst-in` (the state field; `#st-in` is the Start on field) and `#usst-x` in `.stsel`;
