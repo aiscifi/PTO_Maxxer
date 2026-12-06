@@ -7,6 +7,7 @@ PTO-248	Maintenance	0.9		Open	backlog	state_merge.py: guard the table and keep t
 PTO-250	Maintenance	0.9		Open	backlog	Hygiene and style: unused CSS, symbols and META fields, stale comments, data-debt.md and rollover.md level with the code, build.sh and .gitignore; the patterns.md divergences and one name per thing (PTO-134 merged); the app icon and the share image				Chat 56 code review (docs/reviews/code-review.md)
 PTO-322	UX	0.9		Open	backlog	Event category names: one case (Title Case), in the tables (build/source/)				Lief, chat 68; split from PTO-238 (c)
 PTO-325	Release	0.9		Open	backlog	Tip Jar: implement the menu entry (greyed since v0.8.f)				Lief, chat 71. PTO-045 (2.0) is the donations link (Ko-fi / GitHub Sponsors)
+PTO-326	Release	0.9		Open	backlog	About: the menu entry; brief text with the MIT licenses and the GitHub repository (draft chat 71)				Lief, chat 71. Draft in decisions/PTO-326.md for his review
 PTO-027	Release	1.0		Open	backlog	Employer-schedule disclaimer line	Medium	Low	R11	Covers the Friday-alternate ambiguity.
 PTO-028	Release	1.0		Open	backlog	Head metadata (lang, description, OG, canonical)	High if published	Low	C19	Blocks indexing
 PTO-029	Release	1.0		Open	backlog	Deploy to static host + domain	High	Low-Med	R1	Precondition for every other release item. Domain: ptomaxxer.com, Cloudflare (Lief, chat 70)
