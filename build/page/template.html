@@ -204,7 +204,6 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .divlab::before, .divlab::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
 .divlab:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
 .oshift .spills { margin-top: 8px; }   /* PTO-281: the Accruals fold in PTO Days is the same fold */
-#accf[open] > .divlab { color: var(--streak); }   /* PTO-282 (Lief, chat 62): Accrual Mode On reads green */
 .sdef[data-arm], .sdef[data-arm]:hover {   /* PTO-279: Your Maxxer's Reset is sized as the other Resets; armed, it reads Confirm */
   background: var(--warn); border-color: var(--warn); color: var(--surface); }
 .swapwk { border: 1px solid var(--ink); background: var(--surface); color: var(--ink); border-radius: 4px; width: 28px; height: 24px; padding: 0; font-size: 15px; line-height: 1; cursor: pointer; }
@@ -692,7 +691,7 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .day.pre .top { padding-right: 22px; } body:not(.xp) .day.pre.pay::after { content: none; } body:not(.xp) .day.pre.pay .top { padding-right: 0; }
 .month.before > h3, .month.before > .dow { opacity: .45; }   /* a month wholly before the starting date */
 .legal label.before { opacity: .45; cursor: default; }
-.pin-cad { grid-template-columns: 1.5fr 1.15fr 1fr 1fr; margin-top: 12px; }
+.pin-cad { grid-template-columns: .95fr 1.5fr 1.15fr 1fr 1.05fr; margin-top: 4px; }
 .pin-h { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; }
 .pin-pay { gap: 8px; font-size: 12px; margin-top: 8px; } #pin-payrow { margin-top: 16px; }   /* PTO-289 (Lief, chat 63): more room under the pay-cycle pills */
 .pin-pay .pl { flex: none; width: 76px; font-family: var(--f-body); }   /* PTO-289: one label column, so the 2027 Rate box stands under the First payday box */
@@ -960,10 +959,10 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <div class="advb">
         <details class="panel" data-g="maxxer" id="p-acc" open>
           <summary><h2 class="ph"><span class="pht"><span id="h-acc">PTO Accruals</span></span><span class="sctl phr"><button type="button" class="sdef" id="acdef" title="Put PTO Accruals back as the page opens: Accrual Mode Off, semi-monthly, no first payday">Reset</button></span></h2></summary>
-          <details class="fold" id="accf">
-            <summary class="divlab" title="Open to plan with days that build up each payday; close to have all of a year's days on January 1"><span id="accf-t">Accrual Mode Off</span></summary>
+          <!-- PTO-304 (Lief, chat 66): the Off/On pill in place of the Accrual Mode fold and its divider -->
           <div id="pin-acc">
-            <div class="spills pin-cad" role="group" aria-label="How often you are paid">
+            <div class="spills pin-cad" role="group" aria-label="Accrual and how often you are paid">
+              <button type="button" id="pc-on" title="On: plan with days that build up each payday. Off: all of a year's days on January 1">Off/On</button>
               <button type="button" id="pc-semi" title="Paid on the 15th and the last day of each month, or the business day before a weekend or Federal holiday">Semi-monthly</button>
               <button type="button" id="pc-biweekly" title="Paid every two weeks">Bi-weekly</button>
               <button type="button" id="pc-weekly" title="Paid every week">Weekly</button>
@@ -972,7 +971,6 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
             <label class="mrow pin-pay" id="pin-payrow"><span class="pl">First payday</span><input type="text" class="mdate" id="pin-pay" maxlength="10" placeholder="mm/dd/yy" inputmode="numeric" autocomplete="off"></label>
             <div class="mrow pin-pay pin-rates" id="pin-raterow" hidden><span class="prb" id="pin-rates"></span><span class="prt">Days accrued per payday</span></div>
           </div>
-          </details>
         </details>
         <details class="panel" data-g="maxxer" id="p-start" open>
           <summary><h2 class="ph"><span class="pht"><span id="h-start">Calendar View</span></span></h2></summary>

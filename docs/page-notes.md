@@ -599,3 +599,6 @@ section; `printPdf(k)`. `#expwin` (`#p-req`): a `.pnote`, `#cal-ics`, `#cal-gcsv
 **v0.8.42 (chat 66, PTO-303).** `#p-days` is `data-g="max"`, before `#p-max`, holding `#meter` and `#pin-startn`. `#p-acc` (PTO Accruals,
 `#h-acc`, Reset `#acdef`) is the first panel of `.advb` and holds `#accf` unchanged. `#pdef` resets `S.bal` and the start figures; `#acdef`
 resets `S.pin`.
+
+**v0.8.43 (chat 66, PTO-304).** `#accf` and `#accf-t` are gone. `#pc-on` (Off/On) leads `.pin-cad`; it toggles `S.pin.mode`; a `#pc-<cycle>` click sets
+`S.pin.cad` and mode `accrued`. `renderInputs` presses `#pc-on` while accrued, presses a cycle only while accrued, and hides `#pin-payrow` while not.
