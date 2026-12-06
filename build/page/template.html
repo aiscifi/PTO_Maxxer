@@ -586,7 +586,6 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 
 /* PTO-267 (Lief, chat 58): Plans, a subsection of Outputs. The plan tabs keep their segmented look (pattern 11) across the panel;
    Copy to and Reset share the width under them as View and Reset do in PTO Requests (pattern 18). Copy to arms in ink. */
-#p-plans .plans > .actions:first-child { margin-top: 0; }   /* PTO-300: Save Settings opens on its disk buttons */
 .plans { margin-top: 0; } .plans .scn { max-width: none; } .plans .scn .scb { padding: 6px 8px; } .plans .actions > .btn { flex: 1 1 0; }
 #scn-copy[data-arm] { background: var(--ink); border-color: var(--ink); }
 
@@ -893,15 +892,17 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
     <div class="mright"><button class="cmpb" id="cmp-b" type="button" aria-haspopup="dialog" title="Your three plans: show one, copy one to another, reset">Compare</button>
     <div class="mnav" id="mnav"><button class="nbtn" id="menu-b" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="menu" title="Menu" aria-label="Menu"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button><button class="nbtn" id="theme" type="button"><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg></button>
       <div class="menu" id="menu" role="menu" aria-label="Menu" hidden>
-        <button type="button" role="menuitem" id="menu-save" aria-haspopup="dialog">Save Settings</button>
-        <button type="button" role="menuitem" id="menu-exp" aria-haspopup="dialog">Print / Export</button>
+        <button type="button" role="menuitem" id="menu-save" aria-haspopup="dialog" title="Save your three plans and the theme to a file">Save as</button>
+        <button type="button" role="menuitem" id="menu-open" aria-haspopup="dialog" title="Open plans saved to a file; they replace the three plans here">Open</button>
+        <button type="button" role="menuitem" id="menu-print" aria-haspopup="dialog" title="Print the HR request and your plan">Print</button>
+        <button type="button" role="menuitem" id="menu-exp" aria-haspopup="dialog" title="Your PTO requests, to view, copy or print">Export</button>
         <button type="button" role="menuitem" id="menu-ev" aria-haspopup="dialog">Event configuration</button>
         <button type="button" role="menuitem" id="menu-notes" aria-haspopup="dialog">Sources and Notes</button>
-        <button type="button" role="menuitem" aria-disabled="true" title="Save and restore all plans to a local drive. Coming in v0.9">Account<small>v0.9</small></button>
         <button type="button" role="menuitemcheckbox" id="menu-dark" aria-checked="false">Dark Mode<small id="menu-dark-s">Off</small></button>
         <button type="button" role="menuitem" aria-disabled="true" title="Coming in v0.9">Tip Jar<small>v0.9</small></button>
         <button type="button" role="menuitem" aria-disabled="true" title="Coming in v0.9">Privacy policy<small>v0.9</small></button>
         <button type="button" role="menuitem" aria-disabled="true" title="Coming in v0.9">About<small>v0.9</small></button>
+        <button type="button" role="menuitem" aria-disabled="true" title="An account for your plans, perhaps with a login. Coming in v2.0">Account<small>v2.0</small></button>
       </div>
     </div></div>
   </header>
@@ -1065,8 +1066,9 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 </div>
 
 <div id="diag" hidden></div>
+<input type="file" id="disk-file" accept=".json,application/json" hidden>   <!-- PTO-113: the menu's Open -->
 <!-- PTO-296 (Lief, chat 63): Save (Plans until v0.8.28) and Export (PTO Requests until v0.8.28) are windows opened from the menu; no Save tab.
-     PTO-113 (Lief, chat 65): titled Save Settings and Print / Export; Compare (greyed until 2.0) and Save to disk in Save Settings -->
+     PTO-113 (Lief, chat 65): the menu reads Save as, Open, Print, Export; each opens its dialog; Save Settings is gone -->
 <!-- PTO-300 (Lief, chat 65): the plans, Copy to, Compare (greyed until 2.0) and Reset moved from Save Settings to a window opened by Compare in the header -->
 <dialog class="win wn" id="cmpwin" aria-labelledby="cmpwin-h">
   <div class="win-h"><h2 id="cmpwin-h">Compare</h2><button class="win-x" type="button" aria-label="Close">×</button></div>
@@ -1075,15 +1077,8 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <div class="toast scn-toast" id="cmp-toast" role="status"></div>
   </div>
 </dialog>
-<dialog class="win wn" id="savewin" aria-labelledby="savewin-h">
-  <div class="win-h"><h2 id="savewin-h">Save Settings</h2><button class="win-x" type="button" aria-label="Close">×</button></div>
-  <div class="win-b" id="p-plans">
-        <div class="plans"><div class="actions"><button class="btn" id="scn-disk" type="button" title="Save your three plans and the theme to a file on this computer">Save to disk</button><button class="btn swap" id="scn-open" type="button" title="Open plans saved to disk; they replace the three plans here"><span class="sw-a">Open from disk</span><span class="sw-b" aria-hidden="true">Confirm</span></button></div><input type="file" id="disk-file" accept=".json,application/json" hidden></div>
-        <div class="toast scn-toast" id="scn-toast" role="status"></div>
-  </div>
-</dialog>
 <dialog class="win wn" id="expwin" aria-labelledby="expwin-h">
-  <div class="win-h"><h2 id="expwin-h">Print / Export</h2><button class="win-x" type="button" aria-label="Close">×</button></div>
+  <div class="win-h"><h2 id="expwin-h">Export</h2><button class="win-x" type="button" aria-label="Close">×</button></div>
   <div class="win-b" id="p-req">
         <div class="actions">
           <button class="btn" id="view" type="button" title="See the request text: the HR request and your plan">View</button>
