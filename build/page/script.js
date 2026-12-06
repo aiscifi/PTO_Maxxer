@@ -1568,14 +1568,16 @@ function sugCard(G, B) {
   mid.addEventListener("click", () => {
     if (G.rest) { for (const k of G.own) if (isWork(k) && !PTO.has(k)) put(k, claimOf(k) || { k: "h" }); }                 // A4
     else if (G.rel.length) G.rel.forEach(unput);   // A3 (PTO-209; v0.7.58, Lief, chat 47): the card's own days and its chevron days. A Hand card then has no days and leaves the pane, as on a calendar click
-    else return;                                                                                                              // A5
-    candDays = new Set(); sugQuiet = null; ptoChanged();
-    CELLS.get(G.day)?.scrollIntoView({ block: "center", behavior: "smooth" });
+    else { calTo(G.day); return; }                                                                                         // A5
+    candDays = new Set(); sugQuiet = null; ptoChanged(); calTo(G.day);
   });
   card.append(gL, mid, gR); paint();
   return card;
 }
 
+// PTO-323 (Lief, chat 68): every click on a card's centre brings the card's day to the middle of the calendar, A5 included (it changes
+// nothing else); a day just past the year shown is its greyed cell.
+const calTo = i => (CELLS.get(i) || GHOST.get(i))?.scrollIntoView({ block: "center", behavior: "smooth" });
 // ---------- Auto-plan (PTO-022) and its strategies (PTO-021) ----------
 // Auto-plan fills the plan the way a person would: it takes card positions, and where the cards run out, long weekends
 // beside a block of days off. The ENGINE block is unchanged. Rules U1 to U7 in docs/pto-rules.md (PTO-195):
