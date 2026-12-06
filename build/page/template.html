@@ -301,6 +301,10 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .pht { flex: 1 1 auto; }
 .sughead { font-family: var(--f-body); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--c-legal); margin: 12px 0 0; }
 .sughead + .sug { margin-top: -3px; }   /* the card sits up against its holiday title */
+/* PTO-210 (Lief, chat 67): a reminder's or an event's card has a remove mark (pattern 24, the reminder box's look) at the right of its title row */
+.sughead:has(> .x) { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.sughead .x { flex: none; border: none; background: none; color: var(--muted); font-size: 15px; line-height: 1; cursor: pointer; border-radius: 4px; padding: 2px 4px; text-transform: none; letter-spacing: 0; }
+.sughead .x:hover { background: var(--off); color: var(--ink); }
 /* PTO-209 (Lief, chat 47): the cards of one break sit in a tinted band, under the break's title and its figures (patterns row 41) */
 .sugrun { margin: 12px -6px 0; padding: 6px 6px 8px; border-radius: var(--r); background: color-mix(in srgb, var(--streak) 12%, var(--surface)); }
 .sugrun .sughead:first-of-type { margin-top: 8px; }

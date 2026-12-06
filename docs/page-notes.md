@@ -620,3 +620,6 @@ buttons). Break names a user typed (`BRKNAME` `user`) still load and show; nothi
 **v0.8.50 (chat 67, PTO-309, PTO-113).** The template is a full document: doctype, `<html>`, `<head>` with charset and viewport,
 `<body>`; the server's wrapper rules it replaced (safe-area padding, `[hidden]` display none) sit at the end of the style. The Print
 window's `me` section is titled PTO Request Details; its print and PDF head reads PTO REQUEST DETAILS, the PDF `pto-request-details-<years>.pdf`.
+
+**v0.8.51 (chat 67, PTO-210).** `cardX(G, hd)` puts `.x` in the `.sughead` of a card keyed `p:` or `e:` (A8). A reminder's x calls
+`persDrop(p)`, the Personal Reminders x; an event's sets it to `T_ON` (a US holiday: `US_CAL`) and runs `treeDone`.

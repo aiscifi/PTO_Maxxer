@@ -67,7 +67,7 @@ function install() {
     if (want === null) { if (r) F.push(`${tag}: the card of ${T.md(i)} is in a band and should be in none (${JSON.stringify(r)})`); return; }
     if (!r) { F.push(`${tag}: no band round the card of ${T.md(i)}`); return; }
     for (const k in want) if (String(r[k]) !== String(want[k])) F.push(`${tag}: the band of ${T.md(i)} reads ${k} ${r[k]}; the case says ${want[k]}`); };
-  T.head = g => { const c = T.cardEl(g); return c && c.previousElementSibling ? c.previousElementSibling.textContent : null; };
+  T.head = g => { const c = T.cardEl(g); return c && c.previousElementSibling ? c.previousElementSibling.firstChild.textContent : null; };   // the title text, not the x (PTO-210)
   // How many chevrons a card offers on a side (C4), and what chevron n says it would make.
   T.pipsN = (g, side) => [1, 2, 3].filter(n => T.pipEl(g, side, n)).length;
   T.pipSays = (g, side, n) => { const p = T.pipEl(g, side, n); return p ? p.title.replace("–", "-") : null; };
