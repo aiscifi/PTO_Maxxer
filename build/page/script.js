@@ -380,6 +380,8 @@ $("adef").addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagat
     mine().forEach(unclick); brkPrune(); selDay = null; disarmSugClr(); ptoChanged(); scnKeep(); }
   else { c.dataset.arm = 1; c.textContent = "Confirm"; c.setAttribute("aria-label", "Confirm resetting PTO Maxxer"); c.t = setTimeout(disarmSugClr, 6000); } });
 $("aureset").addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); for (const y of YEARS) S.auto.n[y] = null; autoUndo(); });
+// PTO-318 (Lief, chat 68): PTO Days has its Reset again (gone since PTO-306): Days and Carryover, and a starting date's two figures, back to not entered
+$("pdef").addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); for (const y of YEARS) S.bal[y] = { grant: null, carry: null }; S.start.bal = null; S.start.per = null; ptoChanged(); scnKeep(); });
 document.addEventListener("click", () => disarmSugClr()); document.addEventListener("keydown", ev => { if (ev.key === "Escape") disarmSugClr(); });
 
 // ---------- PTO Days boxes and the Accruals fold (PTO-095; the PTO Inputs panel until PTO-281) ----------
@@ -1759,7 +1761,7 @@ function buildAuto() {
       if (p.getAttribute("aria-pressed") === "true") { autoUndo(); return; }   // PTO-284 (Lief, chat 62): deselecting the picked pill is Reset
       S.auto.k = k; autoPlan(); scnKeep(); }); st.appendChild(b); }   // PTO-278 (Lief, chat 61): a pill runs Auto-plan
   // PTO-291 (Lief, chat 63): a slider a year from 0 to All (every day Auto-plan could use that year), whole days, one length whatever the count
-  // PTO-292 (Lief, chat 63): ticks under the track; a click on the year sets 0, a click on the figure sets All
+  // PTO-292 (Lief, chat 63): a click on the year sets 0, a click on the figure sets All
   for (const y of YEARS) { const lab = document.createElement("div"), ri = document.createElement("input"), pl = document.createElement("span"), out = document.createElement("output"),
       tr = document.createElement("div"), tk = document.createElement("div");
     lab.className = "aunr"; lab.id = "au-nl" + y; pl.className = "auny"; pl.textContent = String(y); pl.title = `Set ${y} to 0 days`;
@@ -1774,11 +1776,10 @@ function buildAuto() {
 }
 // All, for the slider: the days left in the year with Auto-plan's own days given back, as Auto-plan counts them when it runs
 const aunMax = y => Math.max(0, Math.floor(balance()[y].left + [...HOLD.keys()].filter(i => autoTag(i) && yearOf(i) === y).length + 1e-9));
-// The tick step keeps the ticks countable: the least of 1, 2, 5, 10, 20 days that makes 20 steps or fewer; 0 and All are always marked
+// PTO-317 (Lief, chat 68): at most five ticks, at a whole step of days: 5 days ticks every day, 10 every 2 days; none at 0
 function aunTicks(y, mx) { const k = $("au-nk" + y); if (+k.dataset.mx === mx) return; k.dataset.mx = mx; k.innerHTML = ""; if (!mx) return;
-  const st = [1, 2, 5, 10, 20, 50].find(s => mx / s <= 20) ?? 100;
-  for (let v = 0; v <= mx; v += st) k.insertAdjacentHTML("beforeend", `<i${v === 0 ? ' class="mj"' : ""} style="left:${v / mx * 100}%"></i>`);
-  if (mx % st) k.insertAdjacentHTML("beforeend", `<i class="mj" style="left:100%"></i>`); else k.lastChild.className = "mj"; }
+  const st = Math.ceil(mx / 5);
+  for (let v = st; v <= mx; v += st) k.insertAdjacentHTML("beforeend", `<i style="left:${v / mx * 100}%"></i>`); }
 function aunShow(y) { const ri = $("au-n" + y), v = S.auto.n[y]; $("au-no" + y).textContent = v === null ? "All" : String(v);
   ri.title = v === null ? `All the days left in ${y}` : `${v} of ${ri.max} days in ${y}`; ri.setAttribute("aria-valuetext", v === null ? "All" : `${v} days`); }
 function renderAuto() {

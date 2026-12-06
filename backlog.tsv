@@ -7,6 +7,8 @@ PTO-255	Planner	0.8		Open	backlog	An On Planner event on a workday in one year a
 PTO-310	UX	0.8		Done	backlog	PTO Maxxer card centre: the date range carries no year (it overran the centre on a break into the next year)				Lief, chat 68
 PTO-311	UX	0.8		Done	backlog	PTO Accruals: the title line opens and closes the panel On or Off; the Off/On pill no longer opens it				Lief, chat 68
 PTO-315	UX	0.8		Done	backlog	PTO Maxxer year dividers (2027 Maxxer, 2028 Maxxer): new color, larger type, heavier rule				Lief, chat 68
+PTO-317	UX	0.8		Done	backlog	Auto Maxxer: less room at the bottom; at most five ticks, across the line; the line centered between the year and the figure				Lief, chat 68
+PTO-318	UX	0.8		Done	backlog	PTO Days: a Reset again (removed at PTO-306)				Lief, chat 68
 PTO-023	UX	0.9		Open	backlog	Full accessibility review	High	Medium	UX5	WCAG 2.1 AA pass over the whole page.
 PTO-025	Release	0.9		Open	backlog	Privacy policy + contact and other footer sections	High (for public release)	Low-Med	R13	All at the bottom of the page.
 PTO-052	Release	0.9		Open	backlog	Rename the tool to ptomaxxer or ptomaxxing (TBD on domain availability)	Medium	Low	NEW4	Added by Lief, chat 6.

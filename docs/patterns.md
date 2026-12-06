@@ -181,3 +181,5 @@ v0.8.55 (PTO-314, PTO-315): no new pattern. The pay cycle is row 12 with a color
 v0.8.56 (PTO-316, PTO-315, PTO-211): no new pattern. The box of a break with more than one card (`.sugrun`, D10, look C) is tinted 24% in the break green (was 12%) with a 2px break-green outline. Auto Maxxer's divider (`.auto > .divlab`) takes the year dividers' look. A break of more than one card is listed once, under the year of its first day.
 
 v0.8.57 (PTO-315): no new pattern. Auto Maxxer and PTO Maxxer are panels (row 2), each with a Reset on its title line (row 21; PTO Maxxer's keeps the confirm click of row 20). In PTO Maxxer the first year's cards have no divider; a later year's fold divider (`.sugfold > .divlab`) reads the year alone.
+
+v0.8.58 (PTO-317, PTO-318): no new pattern. The Days to use slider: at most five ticks, across the 2px line, the line centered in its row. PTO Days has its Reset again (row 21).
