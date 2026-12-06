@@ -1,5 +1,4 @@
 ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note
-PTO-122	Calendar	0.9		Open	backlog	Event provenance: origin search (done), license column (held), attribution list by source in Sources and Notes (PTO-156 merged), calendarr terms and DATA-SOURCES.md (PTO-026 merged)	High	High		Added by Lief, chat 20. Umbrella for the 0.7 data effort: re-source every entry independently of calendarr.
 PTO-028	Release	1.0		Open	backlog	Head metadata (lang, description, OG, canonical)	High if published	Low	C19	Blocks indexing
 PTO-029	Release	1.0		Open	backlog	Deploy to static host + domain	High	Low-Med	R1	Precondition for every other release item. Domain: ptomaxxer.com, Cloudflare (Lief, chat 70)
 PTO-031	Release	1.0		Open	backlog	SEO package (robots, sitemap, JSON-LD, static FAQ, llms.txt)	High if published	Medium	R3	What AI engines can read and quote
@@ -8,6 +7,7 @@ PTO-033	Release	1.0		Open	backlog	Mobile performance check (Lighthouse; lazy-ren
 PTO-034	Release	1.0		Open	backlog	PWA / TWA packaging	Low-Med	Medium	R7	Native rewrite not warranted
 PTO-301	Release	1.0		Open	backlog	Test Save to disk and Open from disk on the hosted page: the system Save dialog in Chrome and Edge, the download in Safari and Firefox (ask-where-to-save on and off), a file opened back				Lief, chat 65 (PTO-113; needs PTO-029)
 PTO-045	Release	1.1		Open	backlog	Donations link (Ko-fi / GitHub Sponsors)	Low	Low	R10	Plain footer link, not the embed widget
+PTO-122	Calendar	1.1		Open	backlog	Event provenance: origin search (done), license column (held), attribution list by source in Sources and Notes (PTO-156 merged), calendarr terms and DATA-SOURCES.md (PTO-026 merged)	High	High		Added by Lief, chat 20. Umbrella for the 0.7 data effort: re-source every entry independently of calendarr.
 PTO-023	UX	2.0		Open	backlog	Full accessibility review	High	Medium	UX5	WCAG 2.1 AA pass over the whole page.
 PTO-035	Planner	2.0		Open	backlog	Personal-date types + styling	Medium	Medium	S2	Birthday/anniversary/remembrance; quieter remembrance ring.
 PTO-036	Export	2.0		Open	backlog	Share link encoding the plan	Medium	Medium	C14c	Also unlocks plan comparison.
