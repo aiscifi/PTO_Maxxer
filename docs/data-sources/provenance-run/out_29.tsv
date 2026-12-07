@@ -1,0 +1,4 @@
+id	name	attest_url	attest_kind	originator	year	names_day	date_match	rights_claim	searches	fetches	note
+E03447	Simplot Games	https://simplotgames.com/our-story/	none	unknown		Y	?	copyright	1	1	Own page names no founder or date; prior guess unattested
+E03579	Tolkien Reading Day	https://tolkiengateway.net/wiki/Tolkien_Reading_Day	institution	The Tolkien Society	2003	Y	Y	none-seen	1	2	Wiki says Tolkien Society founded it 2003; Society page unreachable
+E00079	Endangered Species Day	https://www.govinfo.gov/content/pkg/BILLS-111sres503is/pdf/BILLS-111sres503is.pdf	government-act	U.S. Senate, sponsor Sen. Whitehouse	2010	Y	?	none-seen	1	1	Senate resolution designates only May 21, 2010; no recurring rule

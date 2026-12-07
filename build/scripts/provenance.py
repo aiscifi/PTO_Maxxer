@@ -9,6 +9,13 @@ from tables import tsv, items
 ev = tsv('events.tsv')
 src = {r['id']: r for r in tsv('sources.tsv')}
 orig = {r['event']: r for r in tsv('origin.tsv')}
+chk = {r['event']: r for r in tsv('attest.tsv')} if os.path.exists('attest.tsv') else {}
+REGISTRY = ('national day calendar', 'national today', 'national day archives', 'holidaycalendar', 'days of the year', 'wellcat')
+AGG = re.compile(r'//(www\.)?(calendarr|nationaltoday|nationaldaycalendar|daysoftheyear|dayspedia|awarenessdays|awareness-days|checkiday|'
+                 r'officeholidays|timeanddate|anydayguide|brownielocks|holidayinsights|holidayscalendar|nationaldates|whatnationaldayisit|'
+                 r'obscureholidaycalendar|infodatanews|observanceguide|holidaytoday|careourearth|eduvast|nationaldaytoday)\.')
+KIND = {'government-act': 'act', 'un-resolution': 'act', 'government-page': 'official', 'founder': 'founder', 'wikipedia': 'wikipedia',
+        'wikipedia-footnote': 'wikipedia', 'news': 'news', 'institution': 'institution', 'aggregator': 'aggregator', 'none': 'none', '': 'none'}
 link = {r['key']: r for r in tsv('links.tsv')}
 status = {}
 for r in tsv('curation.tsv'):
@@ -31,7 +38,8 @@ def tier(kind, origin):
     D an aggregator only; E unattested (schema-proposal.md, approved chat 74)."""
     if kind in ('statute', 'act', 'computed'): return 'A'
     if kind == 'official': return 'A' if origin in ('government', 'un') else 'C' if origin == 'unknown' else 'B'
-    if kind in ('wikipedia', 'news', 'data set'): return 'C'
+    if kind == 'founder': return 'B'
+    if kind in ('wikipedia', 'news', 'data set', 'institution'): return 'C'
     if kind == 'aggregator': return 'D'
     return 'E'
 
@@ -54,6 +62,24 @@ for e in ev:
         else:
             r['origin'] = o['second'] or o['guess']; flags.append('not researched' if o['search'] == 'not researched' else o['search'])
             r['conf'] = 'guess'
+        c = chk.get(e['id'])
+        if c:                                               # the chat-74 check: a page opened and read
+            k = 'aggregator' if AGG.search(c['url']) else KIND.get(c['kind'], 'none')
+            if k != 'none' and c['url']:
+                orgn = r['origin']
+                if c['kind'] == 'un-resolution': orgn = 'un'
+                elif c['kind'] in ('government-act', 'government-page'): orgn = 'government'
+                elif c['kind'] == 'founder' and orgn == 'unknown': orgn = 'organization'
+                r.update(origin=orgn, attest=c['url'], kind=k, conf='')
+                if c['originator'] not in ('', 'unknown'): r.update(originator=c['originator'], year=c['year'])
+                flags = [f for f in flags if f != 'origin unknown'] + (['origin unknown'] if r['originator'] in ('', 'unknown') else [])
+                if c['names_day'] == 'Y' and k != 'aggregator': r['verified'] = c['checked']
+                else: flags.append('page does not name the day')
+            else: flags.append('no page found on check')
+            if c['date_match'] == 'N': flags.append('date conflict')
+            claim = c['rights'] if c['rights'] in ('copyright', 'trademark', 'paid-registry') else ''
+            if claim or any(x in c['originator'].lower() for x in REGISTRY):
+                r['license'] = 'G'; flags.append('rights claimed: ' + (claim or 'paid-registry'))
     elif s in ('state', 'state_unv'):
         st = [x for x in state.get(n, []) if x['src'] == s] or state.get(n, [])
         cites = sorted({x['cite'] for x in st if x['cite']})
@@ -102,13 +128,15 @@ with open('provenance.tsv', 'w', encoding='utf-8') as f:
 # status: live, merged <id> or dropped (curation.tsv), gone (the sources no longer carry it).
 # origin: government, un, organization, traditional, natural, novelty, unknown. A calendarr row with conf guess is the two passes'
 #   reading of the name (chat 55), not research. originator, year: who established the day and when, where found.
-# attest: the page or legal citation that attests the day (a URL, a statute, a data set). kind: statute, act (a proclamation or
-#   resolution of one year), official, wikipedia, news, data set, computed, aggregator, none.
+# attest: the page or legal citation that attests the day (a URL, a statute, a data set). kind: statute, act (a law, proclamation
+#   or resolution), official, founder, wikipedia, news, institution, data set, computed, aggregator, none. For a searched calendarr
+#   event, attest.tsv (the chat-74 check) replaces origin.tsv's chat-55 link where the check found a page.
 # tier: A government or IGO act, or computed; B the founding organization's (or an observatory's) page; C Wikipedia, a data set
 #   built from it, news, or an official page that does not show the founder;
 #   D an aggregator only (kept and flagged, Lief chat 74); E unattested. calendarr, where it found a day, is never its attest.
 # license: the attesting source's group in docs/data-sources/reuse-assessment.md (A no copyright ... G rights claimed over the
-#   day); blank = not yet assessed (the domain join, PTO-122 step 5). verified: no = the attest was not opened and read.
+#   day); blank = not yet assessed (the domain join, PTO-122 step 5). verified: the date the attest was opened and found to name the
+#   day; no = not opened, or it did not name the day.
 # conf: H, M, L from the search; guess. flag: what the review queue reads.
 """)
     f.write('\t'.join(HEAD) + '\n')
