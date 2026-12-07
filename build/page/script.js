@@ -69,7 +69,6 @@ const pkgMap = pk => Object.fromEntries(BANK.map(h => {
   if (h.obs) return [h.id, !!h.def || !!pk.opm];
   return [h.id, !(pk.opm && OPM_MOVED.has(h.id))];
 }));
-const holKind = h => "Holiday";   // Lief, chat 29: the legend and Day details both say "Holiday"; Federal and Employer are no longer told apart here
 const bankLabel = h => h.obs ? `${h.name} (observed)` : h.name;
 const SRC = META.src;
 const DAYNAMES = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
@@ -368,7 +367,7 @@ const disarmSugClr = () => { const c = $("adef"); if (c.dataset.arm) { delete c.
 $("adef").addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); const c = ev.currentTarget, live = liveYears();
   const mine = () => [...PTO].filter(i => !isPast(i) && live.includes(yearOf(i)) && YF.sug.has(yearOf(i)));
   if (!c.dataset.arm && !mine().length && !HOLD.size) { disarmSugClr(); return; }
-  if (c.dataset.arm) { autoDrop(); AUTOUNDO = null; S.auto.k = null; autoSay = "";
+  if (c.dataset.arm) { autoDrop(); AUTOUNDO = null; S.auto.k = null;
     mine().forEach(unclick); brkPrune(); selDay = null; disarmSugClr(); ptoChanged(); scnKeep(); }
   else { c.dataset.arm = 1; c.textContent = "Confirm"; c.setAttribute("aria-label", "Confirm resetting PTO Maxxer"); c.t = setTimeout(disarmSugClr, 6000); } });
 $("aureset").addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); for (const y of YEARS) S.auto.n[y] = null; autoUndo(); });
@@ -718,7 +717,7 @@ function viewYears(ys) {
 // A year pill turns its year on or off; the last year on stays on. With a starting date set it goes back to the whole year,
 // that year alone, as Full Year did (with the Confirm when something would be lost).
 function yearPick(y) {
-  if (ST !== null) return startAsk(null, false, y);
+  if (ST !== null) return startAsk(null, y);
   if (YS.has(y) && YS.size === 1) return;
   viewYears(YEARS.filter(x => x === y ? !YS.has(x) : YS.has(x))); viewChanged();
 }
@@ -1037,7 +1036,6 @@ const MODES = ["off", "rec", ...YEARS.slice(1)];
 // PTO-204 (Lief, chat 58): the pill no longer asks for a year. Off, the reminder is in the year that was shown when it was made
 // or last switched off; on, it is in every year. The stored modes are unchanged, so a saved plan reads as before.
 const oneMode = y => y === YEAR ? "off" : y, modeYear = m => m === "off" ? YEAR : m;
-const modeLabel = () => "Recurring";
 const modeAria = m => m === "rec" ? "Recurring, every year" : `Recurring off, this reminder is in ${modeYear(m)} only`;
 const persShown = p => p.mode === "rec" || YF.sug.has(modeYear(p.mode));
 function persValid(v) { const r = v.match(/^(\d{2})\/(\d{2})$/); if (!r) return null; const m = +r[1], d = +r[2];
@@ -1103,7 +1101,7 @@ function persPtoBtn(p) {
 function renderPersonal() {
   $("pers-list").innerHTML = PERS.filter(persShown).map(p => { const idle = !persDirty(p), clr = idle ? "Nothing to clear." : "Clear: PTO off, and back to " + homeY() + " only";
     return `<li><div class="pl1"><button type="button" class="pd" data-id="${p.id}" title="Show on the calendar">${MSH[p.m - 1]} ${p.d}</button><button type="button" class="pn" data-id="${p.id}" title="${esc(p.name)}">${esc(p.name)}</button><button type="button" class="x" data-id="${p.id}" aria-label="Remove ${esc(p.name)}" title="Remove">×</button></div>`
-      + `<div class="pl2">${persPtoBtn(p)}<button type="button" class="rep${p.mode === "rec" ? " yr" : ""}" data-id="${p.id}" aria-label="${esc(modeAria(p.mode))}. Change" title="Click to change">${modeLabel(p.mode)}</button><button type="button" class="clr" data-id="${p.id}" title="${esc(clr)}" aria-label="${esc(clr)}">Clear</button></div></li>`; }).join("");
+      + `<div class="pl2">${persPtoBtn(p)}<button type="button" class="rep${p.mode === "rec" ? " yr" : ""}" data-id="${p.id}" aria-label="${esc(modeAria(p.mode))}. Change" title="Click to change">Recurring</button><button type="button" class="clr" data-id="${p.id}" title="${esc(clr)}" aria-label="${esc(clr)}">Clear</button></div></li>`; }).join("");
   const ok = !!persValid($("pers-date").value); $("pers-go").classList.toggle("ready", ok);
 }
 const persErr = (msg, el) => { $("pers-err").textContent = msg; if (el) { el.setAttribute("aria-invalid", "true"); el.focus(); } };
@@ -1195,7 +1193,7 @@ function refreshYear() {
     btn.children[4].textContent = !pd ? "" : pv < 0 ? `${-pv} short` : `${pv} left`; btn.children[4].className = "pchip" + (pd && pv < 0 ? " r" : "");
     const acNote = (ah ? "\nPTO ahead of accrual" : "") + (pd ? `\nPayday: ${plural(pv, "day")} left (${numShow(pd.got)} ${AC.acc ? "accrued" : "available"}, ${pd.used} used)` : "");
     if (bk) cls.push("legal"); else if (dayOff(i)) cls.push("off"); if (!bk && MAND.has(i)) cls.push("leave");
-    if (PTO.has(i)) cls.push("pto"); if (PRE.has(i)) cls.push("pre"); if (inStreak.has(i)) { cls.push("str"); if (inStreak.has(i + 1) && isOff(i + 1) && dowOf(i) !== 6 && CELLS.has(i + 1) && dateOf(i).getMonth() === dateOf(i + 1).getMonth()) cls.push("strj"); if (inStreak.has(i - 1) && isOff(i) && dowOf(i - 1) !== 6 && CELLS.has(i - 1) && dateOf(i - 1).getMonth() === dateOf(i).getMonth()) cls.push("strl"); }   // PTO-277 if (streakFirst.has(i)) cls.push("first");
+    if (PTO.has(i)) cls.push("pto"); if (PRE.has(i)) cls.push("pre"); if (inStreak.has(i)) { cls.push("str"); if (inStreak.has(i + 1) && isOff(i + 1) && dowOf(i) !== 6 && CELLS.has(i + 1) && dateOf(i).getMonth() === dateOf(i + 1).getMonth()) cls.push("strj"); if (inStreak.has(i - 1) && isOff(i) && dowOf(i - 1) !== 6 && CELLS.has(i - 1) && dateOf(i - 1).getMonth() === dateOf(i).getMonth()) cls.push("strl"); }
     if (at(i).some(e => e.pers)) cls.push("pers");
     if (candDays.has(i)) cls.push("cand"); if (selDay === i) cls.push("sel"); const yx = !YS.has(yearOf(i)); if (viewOnly(i) || yx) cls.push("ctx"); if (yx) cls.push("yx");
     btn.className = cls.join(" ");
@@ -1204,7 +1202,7 @@ function refreshYear() {
     btn._ics.innerHTML = [...new Set(ev.map(iconFor).filter(Boolean))].slice(0, 2).map(svgIcon).join("");
     btn.children[2].innerHTML = tops.slice(0, 5).map(t => `<i style="--c:var(${TOPC[t]})"></i>`).join("");
     btn.children[3].textContent = streakFirst.has(i) ? streakFirst.get(i) + "d" : "";
-    const state = PTO.has(i) ? "PTO" : PRE.has(i) ? "pre-approved PTO" : bk ? holKind(bk) : MAND.has(i) ? "leave or shutdown" : dayOff(i) ? "day off" : "workday";
+    const state = PTO.has(i) ? "PTO" : PRE.has(i) ? "pre-approved PTO" : bk ? "Holiday" : MAND.has(i) ? "leave or shutdown" : dayOff(i) ? "day off" : "workday";
     const nm = btn._ghost || btn.querySelector(".mon") ? `${dateOf(i).getDate()} ${MSH[dateOf(i).getMonth()]} ${yearOf(i)}` : dy(i);   // PTO-023 (A6): a greyed day reads "31 DEC": its name leads the same way
     btn.setAttribute("aria-label", `${nm}, ${state}${ev.length ? `, ${ev.length} on calendar` : ""}${acNote.replace(/\n/g, ", ")}`);
     btn.setAttribute("aria-pressed", PTO.has(i));
@@ -1660,7 +1658,6 @@ function autoSolve(cands, budget, o) {
 // <<< AUTOPLAN
 const AUTO_K = [["bal", "Balanced", "About half your days in weeks, the rest in long weekends"], ["long", "Weekends", ""],   // PTO-290 (Lief, chat 63): the pill reads Weekends
   ["week", "Weeks", ""], ["ext", "Extended", ""]];
-const autoBreak = days => days.some(autoTag);
 // U1: every Auto-tagged day goes: a long weekend, and a chevron Auto-plan took. What the user took stays.
 function autoDrop() { for (const i of [...HOLD.keys()]) if (autoTag(i)) unput(i); }
 // I8: Undo ("Remove Auto-plan's days") puts back the days as they stood before the last run, while nothing has changed
@@ -1670,7 +1667,7 @@ const holdSig = () => JSON.stringify(holdRows());
 function holdLoad(rows) { PTO.clear(); HOLD.clear();
   for (const r of rows) if (isWork(r[0])) put(r[0], { k: r[1], id: r[2] ?? undefined, a: !!r[3], s: r[4] ?? undefined }); }
 function autoUndo() { if (AUTOUNDO && AUTOUNDO.sig === holdSig()) holdLoad(AUTOUNDO.rows); autoDrop();
-  AUTOUNDO = null; S.auto.k = null; autoSay = ""; ptoChanged(); scnKeep(); }   // PTO-278: Reset says nothing and leaves no pill picked; since PTO-284 the picked pill, clicked again, is Reset
+  AUTOUNDO = null; S.auto.k = null; ptoChanged(); scnKeep(); }   // PTO-278: Reset says nothing and leaves no pill picked; since PTO-284 the picked pill, clicked again, is Reset
 // On Accrued: what each day has in hand and has used before Auto-plan adds anything, and for each day the least
 // room any later hand-placed day of its year has. A pick must leave every day it takes, and every such later day, at zero or above.
 function autoRoom() {
@@ -1689,7 +1686,6 @@ function autoRoom() {
     for (const y in seen) { const last = c.days.filter(d => yearOf(d) === +y).pop(); if (R0(after.get(last) - seen[y]) < 0) return false; }
     return true; };
 }
-let autoSay = "";
 // What decides a plan, in this order (PTO-201, Lief, chat 48), and the sums keep the order: the PTO days it uses (AUTO_USE each);
 // the breaks of the strategy's shape (AUTO_SHAPE a break, not a PTO day: a costly break earns no more than a cheap one); the days
 // off it adds (AUTO_OFF each: a break's length, less the breaks with PTO it joins, so the total is his days off per PTO day);
@@ -1774,12 +1770,6 @@ function autoPlan() {
   }
   // U4: a chevron Auto-plan takes is chevron days with the Auto tag; a long weekend is Hand days with the Auto tag, and so has a card.
   for (const c of picks) c.days.forEach(k => put(k, c.g ? { k: "c", a: true, s: k < c.lo ? "L" : "R" } : { k: "h", a: true }));
-  const nP = picks.reduce((s, c) => s + c.days.length, 0), nO = picks.reduce((s, c) => s + c.total, 0), name = AUTO_K.find(x => x[0] === A.k)[1];
-  const left = YEARS.filter(y => budget[y] > 0).map(y => [y, budget[y] - picks.reduce((s, c) => s + c.days.filter(k => yearOf(k) === y).length, 0)]).filter(e => e[1] > 0);
-  const why = S.pin.mode === "accrued" ? "they would be ahead of accrual" : "no room is left beside your own breaks";
-  autoSay = picks.length
-    ? `${name}: ${plural(picks.length, "break")}, ${plural(nO, "day")} off for ${plural(nP, "PTO day")}.` + (left.length ? ` Not placed: ${left.map(([y, n]) => `${n} in ${y}`).join(", ")} (${why}).` : "")
-    : YEARS.some(y => budget[y] > 0) ? `${name}: nothing could be placed (${why}).` : "No PTO days are left to use in the years shown.";
   selDay = null; candDays = new Set(); ptoChanged();
   AUTOUNDO = { rows: was.rows, sig: holdSig() };
   if (picks.length) see(CELLS.get(picks[0].days[0]), { block: "center", behavior: "smooth" });
@@ -1820,7 +1810,6 @@ function renderAuto() {
   const live = liveYears();
   for (const y of YEARS) { const on = live.includes(y) && YF.sug.has(y); $("au-nl" + y).hidden = !on; if (!on) continue;
     const ri = $("au-n" + y), mx = aunMax(y); ri.max = mx; ri.disabled = mx === 0; aunTicks(y, mx); ri.value = S.auto.n[y] === null ? mx : Math.min(S.auto.n[y], mx); aunShow(y); }
-  autoSay = "";   // PTO-319 (Lief, chat 68): no result line under Auto Maxxer
 }
 
 // ---------- PTO segments + request ----------
@@ -1983,7 +1972,8 @@ function openReq(at) { fillReq(); renderSum(); $("req-msg").textContent = "";
   if (at) w.querySelector(`section[data-s="${at}"]`).scrollIntoView({ block: "start" }); }
 $("sumpd").addEventListener("click", () => openReq("me"));   // PTO-320: opens on PTO Request Details
 let REQ_FROM = null;
-$("reqwin").addEventListener("close", () => { const f = REQ_FROM; REQ_FROM = null; if (f && f.isConnected && f.offsetParent !== null) f.focus(); else $("menu-b").focus(); });
+const printOff = () => { document.body.classList.remove("printreq"); delete document.body.dataset.ps; };
+$("reqwin").addEventListener("close", () => { printOff(); const f = REQ_FROM; REQ_FROM = null; if (f && f.isConnected && f.offsetParent !== null) f.focus(); else $("menu-b").focus(); });
 const closeReq = () => { const w = $("reqwin"); if (w.close) w.close(); else w.removeAttribute("open"); };
 $("reqwin-x").addEventListener("click", closeReq);
 $("reqwin").addEventListener("click", ev => { if (ev.target === $("reqwin")) closeReq(); });   // a click on the backdrop
@@ -1995,13 +1985,16 @@ for (const k of Object.keys(SECT)) {
     try { navigator.clipboard.writeText(txt).then(() => reqMsg(`${name} is copied.`), fallback); } catch (e) { fallback(); }
   });
   $(`req-print-${k}`).addEventListener("click", async () => {
+    // PTO-329 (Lief, chat 76): the print-only class leaves on afterprint, so a browser whose print() returns at once (iOS Safari)
+    // still prints the one text; it left 400 ms after the call until v0.8.72. Where no dialog opens (the Claude viewer) the PDF is built.
     const b = $(`req-print-${k}`); let fired = false; const mark = () => { fired = true; };
-    window.addEventListener("beforeprint", mark, { once: true });
+    window.addEventListener("beforeprint", mark, { once: true }); window.addEventListener("afterprint", printOff, { once: true });
     document.body.classList.add("printreq"); document.body.dataset.ps = k;
     try { window.print(); } catch (e) {}
     await new Promise(r => setTimeout(r, 400));
-    window.removeEventListener("beforeprint", mark); document.body.classList.remove("printreq"); delete document.body.dataset.ps;
+    window.removeEventListener("beforeprint", mark);
     if (fired) return;
+    window.removeEventListener("afterprint", printOff); printOff();
     b.disabled = true; b.textContent = "Preparing…"; await printPdf(k); b.disabled = false; b.textContent = "Print";
   });
 }
@@ -2024,6 +2017,10 @@ async function offer(filename, data, done, type = "application/pdf") {
   catch (e) { toast("Download isn't available here. Use Copy."); }
 }
 // Print: the viewer blocks the print dialog, so build a PDF the viewer can save and print.
+// PTO-329: jsPDF's built-in Helvetica holds Latin-1 only, so a letter outside it is written as its base letter (Jāņi reads Jani)
+// or left out, and never as other characters.
+const latin1 = t => t.replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[\u2013\u2014]/g, "-").replace(/\u2026/g, "...")
+  .replace(/[^\x00-\xff]/g, c => c.normalize("NFKD").replace(/[^\x20-\x7e]/g, "")).replace(/(\S) {2,}(?=\S)/g, "$1 ");
 let jspdf = null;
 function loadPdfLib() {
   if (window.jspdf) return Promise.resolve(window.jspdf);
@@ -2038,7 +2035,7 @@ async function printPdf(k) {
     for (const l of [SECT[k].head, "", ...SECT[k].lines()]) {
       if (y > 720) { doc.addPage(); y = 72; }
       doc.setFont("helvetica", l === SECT[k].head ? "bold" : "normal");
-      for (const w of l ? doc.splitTextToSize(l, 468) : [""]) { if (y > 720) { doc.addPage(); y = 72; } if (w) doc.text(w, 72, y); y += w ? 16 : 10; }   // PTO-245: a long line wraps inside the 1-inch margins
+      for (const w of l ? doc.splitTextToSize(latin1(l), 468) : [""]) { if (y > 720) { doc.addPage(); y = 72; } if (w) doc.text(w, 72, y); y += w ? 16 : 10; }   // PTO-245: a long line wraps inside the 1-inch margins
     }
     await offer(`${SECT[k].file}-${[...YF.sug].sort().join("-")}.pdf`, doc.output("arraybuffer"), "The print dialog isn't available here, so a PDF was saved. Open it to print.");
   } catch (e) { reqMsg("Couldn't print here. Use Copy."); }
@@ -2059,7 +2056,9 @@ function calFile(kind) {
   let name, data, type = "text/csv";
   if (kind === "ics") {
     const esc = t => t.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
-    const fold = l => { const o = []; while (l.length > 74) { o.push(l.slice(0, 74)); l = " " + l.slice(74); } o.push(l); return o.join("\r\n"); };
+    const enc = new TextEncoder(), fold = l => { const o = []; let cur = "", n = 0;   // PTO-337: 75 octets a line (RFC 5545), counted in UTF-8 and never inside a character; 74 characters until v0.8.72
+      for (const ch of l) { const b = enc.encode(ch).length; if (n + b > 75) { o.push(cur); cur = " "; n = 1; } cur += ch; n += b; }
+      o.push(cur); return o.join("\r\n"); };
     const now = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
     const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//PTO Maxxer//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"];
     for (const e of ev) L.push("BEGIN:VEVENT", `UID:${ymd(e.a)}-${ymd(e.b)}@pto-maxxer`, `DTSTAMP:${now}`, `DTSTART;VALUE=DATE:${ymd(e.a)}`, `DTEND;VALUE=DATE:${ymd(e.b + 1)}`,
@@ -2203,31 +2202,30 @@ paintTheme();
 // ---------- PTO-020: Starting Date panel ----------
 // Full Year ("New Year" until v0.6.k) is the page as it always was. Specific Date holds a date; Today stamps the current one. The date is
 // kept with the plan, so a plan opened a week later still starts where it did (Lief, chat 30). The tables begin
-// on January 1 of the first year, so an earlier date, today included, becomes that day and the note says so.
+// on January 1 of the first year, so an earlier date, today included, becomes that day.
 const startIdx = v => { const i = mandIdx(v); return i !== null && inRange(i) ? i : null; };
 const isoOf = i => { const d = dateOf(i); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
-let startEarly = false;   // the last stamp was moved up to the first day of the calendar
 function startSync() { ST = S.start.d ? startIdx(S.start.d) : null; if (ST === null) { S.start.d = null; S.start.bal = null; S.start.per = null; } }
-function startSet(iso, early, y) {
-  S.start.d = iso; S.start.bal = null; S.start.per = null; startEarly = !!early; startSync();
+function startSet(iso, y) {
+  S.start.d = iso; S.start.bal = null; S.start.per = null; startSync();
   viewYears(ST !== null ? [startYear()] : y != null ? [y] : [...YS]); selDay = homeDay(); PGL.clear(); KEEP.clear();   // PTO-204: a date shows its own year; PTO-306: Day details on it
   prune(); renderStart(); renderSchedule(); renderTree(); baseChanged(); if (ST !== null) startShow(); else calTop();
 }
-const startToday = () => { const t = Math.min(Math.max(TODAY_I, 0), NDAYS - 1); startAsk(isoOf(t), t !== TODAY_I); };
+const startToday = () => { const t = Math.min(Math.max(TODAY_I, 0), NDAYS - 1); startAsk(isoOf(t)); };
 // Lief, chat 30: a new starting date removes the PTO picked before it and clears the typed figures, so when
 // there is something to lose the change waits for a Confirm click; a click anywhere else drops it.
 let startPend = null;
-function startAsk(iso, early, y) {
+function startAsk(iso, y) {
   const i = iso ? startIdx(iso) : null, n = i === null ? 0 : [...PTO].filter(k => k < i).length, m = i === null ? 0 : [...PRE].filter(k => k < i).length, typed = S.start.bal !== null || S.start.per !== null;
   if (iso === S.start.d) { startUnask(); return; }
-  if (!n && !m && !typed) { startPend = null; return startSet(iso, early, y); }
+  if (!n && !m && !typed) { startPend = null; return startSet(iso, y); }
   const gone = [n ? plural(n, "PTO day") : "", m ? plural(m, "pre-approved day") : ""].filter(Boolean).join(" and ");
-  startPend = { iso, early, y, t: Date.now() };
+  startPend = { iso, y, t: Date.now() };
   $("st-askt").textContent = (i === null ? `All of ${y ?? [...YS].join(" and ")}` : `Starting ${idxShow(i)}`) + [gone ? ` removes ${gone} before it` : "", typed ? ` clears the PTO figures you typed` : ""].filter(Boolean).join(" and") + ".";
   renderStart();
 }
 function startUnask() { if (!startPend) return; startPend = null; renderStart(); }
-$("st-ok").addEventListener("click", ev => { ev.stopPropagation(); const p = startPend; startPend = null; if (p) startSet(p.iso, p.early, p.y); });
+$("st-ok").addEventListener("click", ev => { ev.stopPropagation(); const p = startPend; startPend = null; if (p) startSet(p.iso, p.y); });
 document.addEventListener("click", ev => { if (startPend && Date.now() - startPend.t > 400 && !ev.target.closest("#st-ask")) startUnask(); });   // not the click that left the date field
 function renderStart() {
   const on = ST !== null, inp = $("st-in");
@@ -2235,9 +2233,6 @@ function renderStart() {
   $("st-ask").hidden = !startPend;
   if (startPend && startPend.iso) inp.value = idxShow(startIdx(startPend.iso));   // the date being asked about stays in the box
   else if (document.activeElement !== inp) { inp.value = on ? idxShow(ST) : ""; inp.removeAttribute("aria-invalid"); }
-  $("st-note").hidden = true;   // PTO-204: the subhead is removed (Lief, chat 59); its text is kept for a later v0.8 item
-  $("st-note").textContent = !on ? ""
-    : (startEarly ? `The calendar begins ${idxShow(0)}, so that is the earliest start. ` : "") + "Nothing before this date can be planned. Enter your balance on it in PTO Days.";
   MONTHS.forEach((M, x) => $("m" + x)?.classList.toggle("before", on && M.start + M.len - 1 < ST));   // shown, greyed (Lief, chat 30)
 }
 // The calendar opens on the starting date: its month is brought to the top of the view.
@@ -2305,8 +2300,9 @@ function filtersChanged() { ptoChanged(); renderTree(); }   // what is shown dec
 // schedule, the holiday rows, the PTO days, break names, reminders and the picks in PTO Maxxer.
 // There is no save step and no restore step. What is on screen IS the current scenario and is
 // written to this browser's localStorage after every change; switching tabs writes the one being
-// left and draws the other, so nothing is ever loaded on top of unsaved work. The only action that
-// overwrites another scenario is "Copy to", which takes two deliberate clicks.
+// left and draws the other, so nothing is ever loaded on top of unsaved work. Two actions overwrite
+// another scenario: "Copy to", which takes two deliberate clicks, and Open (the menu), which replaces all
+// three and asks for a Confirm when any holds data (PTO-328).
 // Column widths, open panels and the calendar categories are form, not substance, and are not part
 // of a scenario. The theme is kept once, for the page. The storage key carries the calendar's
 // years, and so does the stored object, so a later year window starts clean instead of misreading
@@ -2544,15 +2540,30 @@ const cmpSay = m => { const w = $("cmpwin"); if (!w.open) w.showModal(); scnToas
 $("disk-file").addEventListener("change", async () => {
   const f = $("disk-file").files[0]; if (!f) return;
   let o = null; try { o = JSON.parse(await f.text()); } catch (e) { o = null; }
-  if (!o || o.v !== 1 || !Array.isArray(o.list)) return cmpSay(`${f.name} is not a PTO Maxxer plans file; nothing was opened.`);
-  if (JSON.stringify(o.years) !== JSON.stringify(YEARS)) return cmpSay(`${f.name} holds plans for ${(o.years || []).join(" and ") || "other years"}; this page plans ${YEARS.join(" and ")}. Nothing was opened.`);
+  openUnask();
+  if (!o || o.v !== 1 || !Array.isArray(o.list) || !Array.isArray(o.years)) return cmpSay(`${f.name} is not a PTO Maxxer plans file; nothing was opened.`);   // PTO-328: years that is not a list was an uncaught error
+  if (JSON.stringify(o.years) !== JSON.stringify(YEARS)) return cmpSay(`${f.name} holds plans for ${o.years.join(" and ") || "other years"}; this page plans ${YEARS.join(" and ")}. Nothing was opened.`);
+  scnKeep(); const held = SCN.list.map((L, k) => L.data ? scnName(k) : "").filter(Boolean);
+  if (!held.length) return openTake(o, f.name);
+  openPend = { o, name: f.name, t: Date.now() };
+  $("open-askt").textContent = `Opening ${f.name} replaces ${held.length === 3 ? "all three plans" : held.join(" and ")}.`;
+  $("open-ask").hidden = false; cmpSay("");
+});
+// PTO-328 (Lief, chat 76): a plans file is taken at once only when no plan here holds data. Otherwise the Compare window asks, as
+// Start On does: Confirm takes the file; a click anywhere else or closing the window (Escape) drops it.
+let openPend = null;
+function openUnask() { openPend = null; $("open-ask").hidden = true; }
+function openTake(o, name) {
   clearTimeout(scnT); SCN.list.forEach((L, k) => { L.name = null; L.data = null; L.sum = null; scnTake(L, o.list[k]); });
   SCN.cur = [0, 1, 2].includes(o.cur) ? o.cur : 0;
   if (o.theme === "dark" || o.theme === "light") { ROOT.dataset.theme = o.theme; paintTheme(); }
   try { applyScenario(SCN.list[SCN.cur].data); } catch (e) { applyScenario(null); }
   SCN.last = scnMine(); try { localStorage.setItem(SCN_KEY, scnSerial()); scnNote(true); } catch (e) { scnNote(false); }   // not scnWrite: it would take the other plans back from storage
-  paintTabs(); cmpSay(`Opened ${f.name}.`);
-});
+  paintTabs(); cmpSay(`Opened ${name}.`);
+}
+$("open-ok").addEventListener("click", ev => { ev.stopPropagation(); const p = openPend; openUnask(); if (p) openTake(p.o, p.name); });
+document.addEventListener("click", ev => { if (openPend && Date.now() - openPend.t > 400 && !ev.target.closest("#open-ask")) openUnask(); });
+$("cmpwin").addEventListener("close", openUnask);
 // Every change to a scenario starts with something the user did, so rather than hook each of the
 // thirty-odd places state changes, anything the user does schedules a keep. The listeners sit in the
 // capture phase, so a handler that stops propagation cannot hide a change from them.

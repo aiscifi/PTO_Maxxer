@@ -1,0 +1,30 @@
+# PTO Maxxer
+
+> PTO Maxxer is a free web planner that turns paid time off (PTO) into the longest breaks it can, by planning around weekends, holidays and an employer's days off. It runs entirely in the browser: there is no account, and nothing a person enters is sent anywhere.
+
+The planner covers 2027 and 2028 for people who work in the United States. It is a planning guide, not an HR system: it does not submit a request, and a person should check their employer's holiday schedule before requesting time off.
+
+What it does:
+
+- Auto Maxxer builds a whole plan in one click from the PTO days a person has, with four strategies: Balanced, Weekends, Weeks and Extended.
+- PTO Maxxer shows a card for each holiday break; the chevrons on a card extend the break by the next run of workdays and show the days off gained for the PTO days spent.
+- Any workday on the calendar can be picked by hand.
+- Employer Holidays start from a Federal, Bank, Essential or All schedule, with a state's own office closings as an option; any event can be marked as a day the employer gives off.
+- Work schedules: a weekly pattern with any days off, 9/80, 2-2-3, 4/4, 24/48 and 48/96.
+- PTO Accruals follow a pay cycle (semi-monthly, bi-weekly, weekly or monthly) and flag days planned ahead of accrual. Carryover between the two years is counted.
+- Special PTO holds days already approved, and leave or shutdown days that cost no PTO.
+- Three plans are kept side by side. Save As writes them to a file and Open reads one back.
+- Print gives an HR request and the request details to copy or print. Export writes the breaks as an iCalendar (.ics) file or a Google Calendar CSV.
+- The calendar can also show holidays, observances, sporting and astronomical events from an event catalog.
+
+## Pages
+
+- [PTO Maxxer](https://ptomaxxer.com/): the planner itself, one page
+- [Questions and Answers](https://ptomaxxer.com/faq): what it does, how to start, privacy and limits, as plain text
+- [Contact and Privacy](https://ptomaxxer.com/privacy): the contact address and the privacy policy
+
+## Notes
+
+- Privacy: no account, no cookies, no analytics and no advertising. Plans are kept in the browser's local storage and in files the person saves.
+- Holiday schedules are starting points. Dates of future events can change.
+- Contact: ptomaxxer@gmail.com

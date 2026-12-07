@@ -196,3 +196,5 @@ v0.8.63 (PTO-084): no new pattern. The Corner key (row 45) takes the ink fill an
 v0.8.64 (PTO-025): no new pattern. Contact & Privacy is a menu window (row 39); its reading text (`.pol`) is the body size, 13px, in ink, under the window's small caps headings, the menu item replacing the greyed Privacy Policy. PTO-023: `--field` outlines the white text fields.
 
 v0.8.69 (PTO-250): no new pattern. Unused CSS removed (`.tbtn`, `.op`, `.ybreak`, `.sugyear`, `.hint`, `.mcount`, `.pht .tals`, `.tree-hint`, `.sel-list .tx`/`.tl`, `.links`, `.preh`, `.aurow .btn`, `.btn.primary`) and the unused symbols `#i-expand`, `#i-collapse`, `#i-feather`. Nothing on screen changes.
+
+v1.0.a (PTO-328, PTO-031): no new pattern. Open's Confirm in the Compare window is Starting Date's ask line (`.start-ask`: the sentence in `--warn`, a `--warn` Confirm button at its right), under the plans. The FAQ (`build/static/faq.html`, served at /faq) is a page of its own: the page's tokens, the window reading text at 15px, each question a card shell (row 31 without the colored edge).

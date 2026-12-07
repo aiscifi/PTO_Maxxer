@@ -1,0 +1,5 @@
+# PTO-031: ptomaxxer.com is one public page and its FAQ; everything may be read.
+User-agent: *
+Allow: /
+
+Sitemap: https://ptomaxxer.com/sitemap.xml

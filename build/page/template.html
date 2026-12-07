@@ -16,6 +16,8 @@
 <meta property="og:description" content="Turn your paid time off into the longest breaks it can, around weekends, holidays and your employer's days off. Free, and nothing leaves your browser.">
 <meta property="og:url" content="https://ptomaxxer.com/">
 <meta name="twitter:card" content="summary">
+<!-- PTO-031 (chat 76): what a search or AI engine reads without running the page. A data block: nothing runs, nothing is fetched. The FAQ, robots.txt, sitemap.xml and llms.txt are build/static/. -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PTO Maxxer","url":"https://ptomaxxer.com/","description":"PTO Maxxer turns your paid time off into the longest breaks it can, by planning around weekends, holidays and your employer's days off. Free, and it runs entirely in your browser.","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"en-US","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["One-click plans from four strategies: Balanced, Weekends, Weeks and Extended","Holiday break cards that show the days off gained for each PTO day","US federal holidays, bank and state office schedules for 2027 and 2028","Weekly, 9/80, 2-2-3, 4/4, 24/48 and 48/96 work schedules","PTO accrual by pay cycle, with carryover","Three plans kept side by side, saved to a file","HR request text, iCalendar and Google Calendar export","No account; nothing entered is sent anywhere"]}</script>
 <!-- PTO-032 (chat 73): the typefaces are in the page (build/vendor/fonts, written in by assemble.py); nothing is fetched. -->
 <style>/*FONTS*/</style>
 <style>
@@ -759,7 +761,6 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .btn.swap .sw-b, .btn.swap[data-arm] .sw-a { visibility: hidden; } .btn.swap[data-arm] .sw-b { visibility: visible; }
 .btn.swap[data-arm] { background: var(--warn); border-color: var(--warn); color: var(--surface); }
 .toast { font-size: 12px; color: var(--streak); min-height: 1.2em; margin-top: 4px; }
-#au-msg { line-height: 1.35; min-height: 1.35em; margin-bottom: 0; }   /* PTO-283 (Lief, chat 62): room held for one line of the run's result; a longer result (a Not placed clause) grows the panel. Three lines were held at PTO-279 */
 /* PTO-137, PTO-138: the request window. Both texts side by side, each in the data font; Copy and Print at the foot. */
 .win { width: min(920px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 0; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--ink); box-shadow: 0 12px 40px rgba(0, 0, 0, .35); }
 .win::backdrop { background: rgba(0, 0, 0, .45); }
@@ -964,7 +965,6 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         </details>
         <details class="panel" data-g="maxxer" id="p-start">
           <summary><h2 class="ph"><span class="pht"><span id="h-start">Calendar View</span></span></h2></summary>
-          <p class="pnote" id="st-note"></p>
           <div class="spills start-mode" id="st-pills" role="group" aria-label="The year shown, or where the plan starts">
             <button type="button" id="st-date" title="Plan from a date you choose">Specific Date</button>
           </div>
@@ -1094,6 +1094,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
   <div class="win-h"><h2 id="cmpwin-h">Compare</h2><button class="win-x" type="button" aria-label="Close">×</button></div>
   <div class="win-b">
         <div class="plans"><div class="scn" id="scn" role="group" aria-label="Scenarios"></div><div class="actions"><button class="btn swap" id="scn-copy" type="button" title="Copy this scenario into another one"><span class="sw-a">Copy to…</span><span class="sw-b" aria-hidden="true">Cancel</span></button><button class="btn" id="scn-cmp" type="button" disabled title="Compare plans side by side: coming in 2.0">Compare</button><button class="btn swap" id="scn-reset" type="button" title="Put this scenario back to the defaults"><span class="sw-a">Reset</span><span class="sw-b" aria-hidden="true">Confirm</span></button></div></div>
+        <div class="start-ask" id="open-ask" hidden><span id="open-askt" role="status"></span><button type="button" class="btn" id="open-ok">Confirm</button></div>   <!-- PTO-328: the Start On ask line, for Open -->
         <div class="toast scn-toast" id="cmp-toast" role="status"></div>
   </div>
 </dialog>
