@@ -55,7 +55,7 @@ On Calendar, and Off (not on the calendar). The record and the code keep "Major"
 **Official for any event (PTO-190; Lief, chat 40; built v0.7.42).** An event stepped to Official is an employer's paid day off: its
 day is a day off (shaded as a holiday, no PTO, counted in streaks and by the engine), it anchors a PTO Maxxer card and names a break
 with the holidays, and it is listed in Employer Holidays on the Inputs tab in date order. Only the first day of each run of its dates
-is the day off (`OFFEV`); Special PTO covers more. Unticking its row in Employer Holidays steps it down to On Planner with no PTO and the row goes. No row pill sets Official: All leaves it alone, None takes it off, Default
+is the day off (`OFFEV`); Blackout Dates covers more. Unticking its row in Employer Holidays steps it down to On Planner with no PTO and the row goes. No row pill sets Official: All leaves it alone, None takes it off, Default
 returns the event to how it loads. PTO placed by hand on the day comes back when the event leaves Official (`OFFKEPT`, session memory).
 
 **A state's days off (PTO-185, PTO-221; Lief, chats 53 and 54; v0.7.72).** Employer Holidays takes one state, none by default. Choosing it
@@ -84,8 +84,8 @@ Every day in the window is exactly one of these. Kinds 1 to 6 are "days off".
 | 1 | Schedule day off | Your Schedule | No |
 | 2 | Holiday | A US holiday that is on in Employer Holidays | No |
 | 3 | Official event day | An event stepped to Official (first day of each run) | No |
-| 4 | Leave/Shutdown | Special PTO | No |
-| 5 | Pre-approved | Special PTO | Yes |
+| 4 | Leave/Shutdown | Blackout Dates, a row with PTO off | No |
+| 5 | Pre-approved | Blackout Dates, a row with PTO on | Yes |
 | 6 | PTO day | A Maxxer Day or a chevron day (section 2) | Yes |
 | 7 | Workday | None of the above | - |
 

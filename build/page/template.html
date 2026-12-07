@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PTO Maxxer</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<!-- PTO-028 (chat 73): head metadata. og:image waits for the share image (the project review). -->
+<!-- PTO-028 (chat 73): head metadata. PTO-331 (Lief, chat 76: option A, the card): the icon and the share image are files of the site (build/static), not in this document. -->
 <meta name="description" content="PTO Maxxer turns your paid time off into the longest breaks it can, by planning around weekends, holidays and your employer's days off. Free, and it runs entirely in your browser.">
 <link rel="canonical" href="https://ptomaxxer.com/">
 <meta property="og:type" content="website">
@@ -15,9 +15,16 @@
 <meta property="og:title" content="PTO Maxxer">
 <meta property="og:description" content="Turn your paid time off into the longest breaks it can, around weekends, holidays and your employer's days off. Free, and nothing leaves your browser.">
 <meta property="og:url" content="https://ptomaxxer.com/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://ptomaxxer.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PTO Maxxer: turn your PTO into longer breaks. A week of 4 PTO days that gives 9 days off.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <!-- PTO-031 (chat 76): what a search or AI engine reads without running the page. A data block: nothing runs, nothing is fetched. The FAQ, robots.txt, sitemap.xml and llms.txt are build/static/. -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PTO Maxxer","url":"https://ptomaxxer.com/","description":"PTO Maxxer turns your paid time off into the longest breaks it can, by planning around weekends, holidays and your employer's days off. Free, and it runs entirely in your browser.","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"en-US","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["One-click plans from four strategies: Balanced, Weekends, Weeks and Extended","Holiday break cards that show the days off gained for each PTO day","US federal holidays, bank and state office schedules for 2027 and 2028","Weekly, 9/80, 2-2-3, 4/4, 24/48 and 48/96 work schedules","PTO accrual by pay cycle, with carryover","Three plans kept side by side, saved to a file","HR request text, iCalendar and Google Calendar export","No account; nothing entered is sent anywhere"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PTO Maxxer","url":"https://ptomaxxer.com/","description":"PTO Maxxer turns your paid time off into the longest breaks it can, by planning around weekends, holidays and your employer's days off. Free, and it runs entirely in your browser.","image":"https://ptomaxxer.com/og-image.png","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"en-US","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["One-click plans from four strategies: Balanced, Weekends, Weeks and Extended","Holiday break cards that show the days off gained for each PTO day","US federal holidays, bank and state office schedules for 2027 and 2028","Weekly, 9/80, 2-2-3, 4/4, 24/48 and 48/96 work schedules","PTO accrual by pay cycle, with carryover","Three plans kept side by side, saved to a file","HR request text, iCalendar and Google Calendar export","No account; nothing entered is sent anywhere"]}</script>
 <!-- PTO-032 (chat 73): the typefaces are in the page (build/vendor/fonts, written in by assemble.py); nothing is fetched. -->
 <style>/*FONTS*/</style>
 <style>
@@ -238,14 +245,7 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
    its own: the reminder's PTO pill (the PTO fill) and an armed Confirm (red). */
 .spills button[aria-pressed="true"], .ypills button[aria-pressed="true"], .mpills button[aria-pressed="true"]:not([data-arm]) { background: var(--pick); border-color: var(--ink); color: var(--ink); font-weight: 700; box-shadow: inset 0 0 0 1px var(--ink); }
 /* PTO-012: Mandated days off, an expanding section under the pills. */
-.mand { margin-top: 10px; }
-.mand > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--ink); padding: 2px 0; border-radius: 4px; }
-.mand > summary::-webkit-details-marker { display: none; }
-.mand > summary::before { content: "\25B8"; color: var(--muted); width: 10px; }
-.mand[open] > summary::before { content: "\25BE"; }
-.mand > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.mand .pnote { margin: 6px 0 0; } .mand .pnote.warn { color: var(--warn); font-weight: 600; }
-.mpills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin-top: 8px; }
+.mpills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; margin-top: 2px; }
 .mpills button { border: 1px solid var(--ink); background: var(--surface); color: var(--muted); font-family: var(--f-data); font-size: 11px; font-weight: 600; border-radius: 999px; padding: 4px 0; cursor: pointer; white-space: nowrap; min-width: 0; }
 .mpills button:hover { background: var(--pick); color: var(--ink); }
 .mpills button.swap { display: inline-grid; } .mpills button.swap > span { grid-area: 1 / 1; text-align: center; }
@@ -258,7 +258,6 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .mrow input[aria-invalid="true"] { border-color: var(--warn); }
 .mdel { border: none; background: none; color: var(--muted); font-size: 15px; line-height: 1; padding: 2px 4px; cursor: pointer; }
 .mdel:hover { color: var(--ink); }
-.madd { border: none; background: none; color: var(--focus); font-size: 12px; padding: 0; margin-top: 8px; cursor: pointer; }
 .week button.first { outline: 2px solid var(--sel); outline-offset: 1px; }   /* the first day on of a rotation */
 /* PTO-053: a segmented control rather than a select -- one row, four segments, the choice readable
    without opening anything. Real radios underneath, so arrow keys and screen readers work. */
@@ -625,11 +624,11 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
   border-color: color-mix(in srgb, var(--c-personal) 45%, transparent); color: var(--c-personal); }   /* a year is a choice the user made; Recurring is the resting state */
 /* PTO-091: turn a reminder into a PTO day. Active state uses the PTO fill, the same token the
    calendar marks a PTO day with -- one concept, one colour. */
-.plist .ptoadd { border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-family: var(--f-data); font-size: 11px; font-weight: 600; border-radius: 999px; padding: 1px 7px; cursor: pointer; white-space: nowrap; min-width: 5ch; text-align: center; }
-.plist .ptoadd:hover:not(:disabled) { border-color: var(--ink); color: var(--ink); }
-.plist .ptoadd.on { background: var(--pto); border-color: var(--pto); color: var(--pto-ink); }
-.plist .ptoadd.on:hover:not(:disabled) { border-color: var(--pto); color: var(--pto-ink); }   /* PTO-136: hover used to turn the label ink on ink, so an on pill went blank under the pointer */
-.plist .ptoadd:disabled { opacity: .35; cursor: not-allowed; }
+.plist .ptoadd, .mlist .ptoadd { border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-family: var(--f-data); font-size: 11px; font-weight: 600; border-radius: 999px; padding: 1px 7px; cursor: pointer; white-space: nowrap; min-width: 5ch; text-align: center; }
+.plist .ptoadd:hover:not(:disabled), .mlist .ptoadd:hover:not(:disabled) { border-color: var(--ink); color: var(--ink); }
+.plist .ptoadd.on, .mlist .ptoadd.on { background: var(--pto); border-color: var(--pto); color: var(--pto-ink); }
+.plist .ptoadd.on:hover:not(:disabled), .mlist .ptoadd.on:hover:not(:disabled) { border-color: var(--pto); color: var(--pto-ink); }   /* PTO-136: hover used to turn the label ink on ink, so an on pill went blank under the pointer */
+.plist .ptoadd:disabled, .mlist .ptoadd:disabled { opacity: .35; cursor: not-allowed; }
 /* PTO-097 (Lief, chat 19): one box per reminder. Line 1 = date, name, remove. Line 2 = the pills:
    PTO, Recurring, Clear. The box borrows the PTO Maxxer card's shell; the pink edge is the old swatch.
    The box is not a button (it holds five controls); the date and the name both jump to the day. */
@@ -656,8 +655,9 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 /* PTO-020, PTO-132: the Starting Date panel, and the balance on that date in PTO Days */
 .start-mode { grid-template-columns: repeat(var(--ny, 2), 1fr) 1.6fr; margin-top: 2px; }   /* PTO-204: a pill a year, then Specific Date */
 .start-mode button:disabled { opacity: .35; cursor: not-allowed; border-color: var(--line); color: var(--muted); }   /* PTO-204: the year after the window, inactive */
-/* PTO-149: Special PTO. Two pills choose which entry block shows; the template pills under Leave/Shutdown carry a label so the two rows do not read as one control */
-.sx-mode { grid-template-columns: 1fr 1fr; margin-top: 2px; } #sx-pre-box[hidden], #mand[hidden] { display: none; } #sx-pre-box > .pnote { margin: 10px 0 8px; } #mand > .pnote { margin: 10px 0 0; } .sx-lab { margin-top: 10px; } .sx-lab + .mpills { margin-top: 4px; }
+/* PTO-338 (Lief, chat 76): Blackout Dates (Special PTO until v1.0.a). A line a break: name, first day, last day, the PTO pill (the reminder's), x. The left edge is the day's calendar color: teal uses PTO, violet costs none */
+.mlist { margin-top: 4px; } .mlist .mrow { border-left: 3px solid var(--leave); padding-left: 5px; } .mlist .mrow.pre { border-left-color: var(--pre); }
+.mlist .ptoadd { flex: none; padding: 3px 7px; } .mlist .mdel { flex: none; width: 20px; padding: 2px 0; text-align: center; } .mlist .mgo { font-size: 13px; color: var(--focus); }
 /* PTO-151: leave/shutdown days carry the pre-approved mark in a violet of their own */
 .lg.leave, .day.leave { background: color-mix(in srgb, var(--leave) 30%, var(--surface)); border: 2px solid var(--leave); } .day.leave .n { color: var(--ink); }
 /* PTO-151: search heads the Events tab; the page's notes are a panel there */
@@ -678,15 +678,10 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 #st-today { position: absolute; right: 1px; top: 1px; bottom: 1px; width: 32px; display: grid; place-items: center; border: none; border-left: 1px solid var(--line); background: none; color: var(--muted); cursor: pointer; border-radius: 0 3px 3px 0; padding: 0; }
 #st-today:hover { color: var(--ink); background: var(--bg); }
 /* PTO-132: pre-existing PTO, entered under the starting date */
-.pre-add { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .pre-add .pdate { display: flex; }
-.pre-f { display: flex; flex-direction: column; gap: 3px; min-width: 0; } .pre-f i { font-style: normal; font-weight: 400; text-transform: none; letter-spacing: 0; }
-#pre-a, #pre-b { width: 100%; min-width: 0; padding: 9px; border: 1px solid var(--field); border-radius: 4px; background: var(--surface); color: var(--ink); font-family: var(--f-data); font-size: 15px; letter-spacing: .02em; } #pre-b { padding-right: 30px; }
-#pre-a[aria-invalid="true"], #pre-b[aria-invalid="true"] { border-color: var(--warn); }
 /* a change of starting date that would remove something waits for a second click */
 .start-ask { display: flex; align-items: center; gap: 8px; margin-top: 8px; } .start-ask[hidden] { display: none; }
 .start-ask span { flex: 1 1 auto; font-size: 12px; font-weight: 600; color: var(--warn); }
 .start-ask .btn { flex: none; background: var(--warn); border-color: var(--warn); color: var(--surface); }
-.prelist li { flex-direction: row; align-items: center; justify-content: space-between; border-left-color: var(--pre); font-family: var(--f-data); font-size: 12px; }
 /* its own colour, a teal no other mark uses, bright enough to read at a glance in both themes (Lief, chat 30) */
 .lg.pre { background: color-mix(in srgb, var(--pre) 38%, var(--surface)); border: 2px solid var(--pre); }
 .day.pre { background: color-mix(in srgb, var(--pre) 38%, var(--surface)); border: 2px solid var(--pre); }
@@ -725,7 +720,6 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .sugfold > .divlab { font-family: var(--f-data); font-size: 18px; font-weight: 800; letter-spacing: .1em; color: var(--c-legal); }
 .sugfold > .divlab::before, .sugfold > .divlab::after { border-top: 3px solid var(--c-legal); border-radius: 2px; }
 .sugfold:not([open]) > .divlab { color: var(--muted); } .sugfold:not([open]) > .divlab::before, .sugfold:not([open]) > .divlab::after { border-top-color: var(--line); }
-.auto .madd { display: block; } .auto .madd[hidden] { display: none; }
 .tag.auto { border-color: currentColor; font-size: 10px; padding: 0 6px; } .tag.auto:empty { display: none; }
 .sugc .tag.auto { margin-top: 2px; }
 .sugc .pnote2 { font-size: 11px; color: var(--muted); } .sugc .pnote2:empty { display: none; } .sug.on .sugc .pnote2 { color: var(--pto-ink); }
@@ -791,6 +785,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
   body.printreq > *:not(#reqwin) { display: none !important; }
   body.printreq { background: #fff; }
   body.printreq #reqwin { position: static; display: block; margin: 0; width: auto; max-height: none; border: none; box-shadow: none; background: #fff; color: #000; }
+  body.printreq #reqwin::backdrop { display: none; }   /* PTO-329 (Lief, chat 76): the window's dimmed backdrop printed as a grey box under the text on iPhone Safari */
   body.printreq .win-h, body.printreq .win-f, body.printreq .rqt { display: none; }
   body.printreq[data-ps="hr"] #reqwin section:not([data-s="hr"]), body.printreq[data-ps="me"] #reqwin section:not([data-s="me"]) { display: none; }
   body.printreq .sumline { background: none; box-shadow: none; padding: 0; color: #000; } body.printreq .sumline .l, body.printreq .sumline .sub { color: #000; }
@@ -947,7 +942,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
       <!-- PTO-295 (Lief, chat 63): the Advanced panels in Config under Employer Holidays; no Advanced tab. PTO-305 (Lief, chat 66): the fold opens
            on load with its panels closed; Your Schedule and Employer Holidays open, their folds closed -->
       <details class="advf" id="advf" data-g="maxxer" open>
-        <summary class="divlab" title="Click to show or hide PTO Accruals, Calendar View, Special PTO and Personal Reminders"><span>Advanced</span></summary>
+        <summary class="divlab" title="Click to show or hide PTO Accruals, Calendar View, Blackout Dates and Personal Reminders"><span>Advanced</span></summary>
         <div class="advb">
         <details class="panel" data-g="maxxer" id="p-acc">
           <summary><h2 class="ph"><span class="pht"><span id="h-acc">PTO Accruals</span></span></h2></summary>
@@ -975,32 +970,15 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
           <div class="start-ask" id="st-ask" hidden><span id="st-askt" role="status"></span><button type="button" class="btn" id="st-ok">Confirm</button></div>
         </details>
         <details class="panel" data-g="maxxer" id="p-special">
-          <summary><h2 class="ph"><span class="pht"><span id="h-special">Special PTO</span></span></h2></summary>
-          <p class="pnote">Time off that is already set. It shows greyed in PTO Request Details, and stays out of the HR request.</p>
-          <div class="spills sx-mode" role="group" aria-label="Kind of time off">
-            <button type="button" id="sx-pre" title="PTO days that are already approved">Pre-approved</button>
-            <button type="button" id="sx-mand" title="Leave, or days your employer closes">Leave/Shutdown</button>
+          <summary><h2 class="ph"><span class="pht"><span id="h-special">Blackout Dates</span></span></h2></summary>
+          <!-- PTO-338 (Lief, chat 76): Special PTO until v1.0.a. No subheader text, no Pre-approved and Leave/Shutdown pills, no Custom pill, no Add a Break line.
+               One list (#mand-list, drawn by renderPre): a line a break, its last line the entry row -->
+          <div class="mpills" role="group" aria-label="Fill in a set of breaks">
+            <button type="button" class="swap" id="mp-teacher" title="Fill in a school year's breaks, then edit the dates. Click again to remove them"><span class="sw-a">Teacher</span><span class="sw-b" aria-hidden="true">Confirm</span></button>
+            <button type="button" class="swap" id="mp-manu" title="Fill in plant shutdowns, then edit the dates. Click again to remove them"><span class="sw-a">Manufacturer</span><span class="sw-b" aria-hidden="true">Confirm</span></button>
           </div>
-          <div id="sx-pre-box">
-            <p class="pnote">PTO days already approved. They count against your balance.</p>
-            <form class="pre-add" id="pre-form" autocomplete="off">
-              <label class="pre-f"><span class="pin-h">First Day</span><input type="text" id="pre-a" inputmode="numeric" maxlength="10" placeholder="mm/dd/yy" aria-describedby="pre-err" title="A single day, or the first day of a range. Only workdays are kept: non-workdays and holidays are skipped."></label>
-              <label class="pre-f"><span class="pin-h">Last Day <i>(optional)</i></span><span class="pdate"><input type="text" id="pre-b" inputmode="numeric" maxlength="10" placeholder="mm/dd/yy" aria-describedby="pre-err" title="Leave empty for a single day"><button type="submit" id="pre-go" tabindex="-1" aria-label="Add" title="Press Enter to add">&#9166;</button></span></label>
-            </form>
-            <p class="perr" id="pre-err" role="status"></p>
-            <ul class="plist prelist" id="pre-list"></ul>
-          </div>
-          <div class="mand" id="mand" hidden>
-            <p class="pnote" id="mand-note" role="status">Leave, or days your employer closes. They cost no PTO.</p>
-            <div class="pin-h sx-lab">Template</div>
-            <div class="mpills" role="group" aria-label="Leave/Shutdown template">
-              <button type="button" class="swap" id="mp-custom" title="Start your own list of breaks"><span class="sw-a">Custom</span><span class="sw-b" aria-hidden="true">Confirm</span></button>
-              <button type="button" class="swap" id="mp-teacher" title="Fill in a school year's breaks, then edit the dates"><span class="sw-a">Teacher</span><span class="sw-b" aria-hidden="true">Confirm</span></button>
-              <button type="button" class="swap" id="mp-manu" title="Fill in plant shutdowns, then edit the dates"><span class="sw-a">Manufacturer</span><span class="sw-b" aria-hidden="true">Confirm</span></button>
-            </div>
-            <div id="mand-list"></div>
-            <button type="button" class="madd" id="mand-add">+ Add a Break</button>
-          </div>
+          <div class="mlist" id="mand-list"></div>
+          <p class="perr" id="pre-err" role="status"></p>
         </details>
 
         <details class="panel" data-g="maxxer" id="p-pers">
