@@ -675,3 +675,9 @@ left; system fonts, no PDF). Contact & Privacy names only the host. Head: descri
 
 **v0.8.72 (chat 73, PTO-345, PTO-346).** Export offers iCalendar (.ics) and Google (.csv); `#cal-ocsv` and the Outlook CSV branch of `calFile` are gone.
 The build label under the title (`#ver`, `.ver`, PTO-205) is gone from the page; `BUILD_RAW` stays in the script for publish-prep and tools/deploy.
+
+**v1.0.a (chat 76, PTO-328, PTO-329, PTO-337, PTO-031).** Open: `#open-ask` (`.start-ask`) in `#cmpwin`, `openPend`, `openTake`, `openUnask`; a file is
+taken at once only when no plan holds data. Print: `printOff` on `afterprint` and on the Print window's close; `latin1()` before `doc.text`.
+Gone: `autoSay`, `autoBreak`, `holKind`, `modeLabel`, `#st-note`, `startEarly`, `#au-msg`'s CSS. `.ics` lines fold at 75 octets (`fold` in `calFile`).
+Head: one `script[type="application/ld+json"]` (WebApplication). `build/static/` (robots.txt, sitemap.xml, llms.txt, faq.html) is copied to
+`site/` by `tools/deploy`, not by the build; `site/_headers` covers /faq (inline style only, no script).
