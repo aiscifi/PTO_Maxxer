@@ -1812,3 +1812,35 @@ n	action	event	name	to	value	decided	note
 1804	undate	E06094	National Girls and Women in Sports Day	2028-02-03		Lief, chat 58 (PTO-264)	Georgia's first-Thursday entry
 1805	tier	E03863	Election Day - President	3		Lief, chat 62 (PTO-287)	no longer Major: On Calendar, so no PTO Maxxer card
 1806	tier	E03901	Valentine's Day	2		Lief, chat 62 (PTO-287)	Major: anchors a PTO Maxxer card
+1807	date	E00478	Wear BLUE Day	2028-06-16		Lief, chat 77 (PTO-122)	Friday before Father's Day (adjudication)
+1808	date	E03849	Administrative Professionals Day	2028-04-26		Lief, chat 77 (PTO-122)	Wednesday of the last full week of April
+1809	date	E04453	World Maritime Day	2028-09-28		Lief, chat 77 (PTO-122)	last Thursday of September (IMO)
+1810	date	E00381	National Voter Registration Day	2027-09-21		Lief, chat 77 (PTO-122)	third Tuesday of September
+1811	date	E00381	National Voter Registration Day	2028-09-19		Lief, chat 77 (PTO-122)	third Tuesday of September
+1812	date	E00823	Colorado Day	2027-08-02		Lief, chat 77 (PTO-122)	statute: first Monday of August
+1813	date	E00823	Colorado Day	2028-08-07		Lief, chat 77 (PTO-122)	statute: first Monday of August
+1814	date	E01093	Herbert Hoover Day	2027-08-08		Lief, chat 77 (PTO-122)	Iowa Code 1C.8: the Sunday nearest August 10
+1815	date	E01093	Herbert Hoover Day	2028-08-13		Lief, chat 77 (PTO-122)	Iowa Code 1C.8: the Sunday nearest August 10
+1816	date	E02096	National First Ladies Day	2027-04-24		Lief, chat 77 (PTO-122)	last Saturday in April
+1817	date	E02096	National First Ladies Day	2028-04-29		Lief, chat 77 (PTO-122)	last Saturday in April
+1818	date	E03647	Whooping Crane Festival	2027-02-25		Lief, chat 77 (PTO-122)	2027 festival Feb 25-28; 2028 kept, provisional
+1819	undate	E03714	World Fish Migration Day	2027-05-21		Lief, chat 77 (PTO-122)	biennial in even years; 2028 kept, provisional
+1820	rename	E00410	Peace Day	Chaco Armistice Day (Paraguay)		Lief, chat 77 (PTO-122)	June 12 is Paraguay's Chaco Armistice (Peace) Day
+1821	rename	E00830	Coronation Day of His Majesty the King	Coronation Day (Bhutan)		Lief, chat 77 (PTO-122)	November 1 is Bhutan's (2008)
+1822	rename	E04184	National Prayer Day	National Day of Prayer and Christian Heritage (Zambia)		Lief, chat 77 (PTO-122)	SI 73 of 2026: Oct 18 revoked, Dec 29 the holiday from 2026
+1823	date	E04184	National Day of Prayer and Christian Heritage (Zambia)	2027-12-29		Lief, chat 77 (PTO-122)	SI 73 of 2026
+1824	date	E04184	National Day of Prayer and Christian Heritage (Zambia)	2028-12-29		Lief, chat 77 (PTO-122)	SI 73 of 2026
+1825	rename	E00276	National Emergency Number Day	European 112 Day		Lief, chat 77 (PTO-122)	February 11 is European 112 Day
+1826	rename	E02435	National Librarian Day	Library Workers Day		Lief, chat 77 (PTO-122)	the Tuesday of National Library Week
+1827	drop	E02337	National Indiana Day			Lief, chat 77 (PTO-122)	a registry state day (B); Indiana's own day is December 11
+1828	drop	E01718	National Carolina Day			Lief, chat 77 (PTO-122)	a registry state day (B); South Carolina's Carolina Day is June 28
+1829	drop	E02388	National King Day			Lief, chat 77 (PTO-122)	unresolved date and no source
+1830	drop	E04446	World Humanitarian Action Day			Lief, chat 77 (PTO-122)	unresolved date and no source
+1831	drop	E02539	National Minnesota Day			Lief, chat 77 (PTO-122)	created by a paid registry; no other origin (B)
+1832	drop	E02541	National Mississippi Day			Lief, chat 77 (PTO-122)	created by a paid registry; no other origin (B)
+1833	drop	E02542	National Missouri Day			Lief, chat 77 (PTO-122)	created by a paid registry; no other origin (B)
+1834	drop	E02569	National Nebraska Day			Lief, chat 77 (PTO-122)	created by a paid registry; no other origin (B)
+1835	drop	E02589	National North Carolina Day			Lief, chat 77 (PTO-122)	created by a paid registry; no other origin (B)
+1836	drop	E02679	National Pennsylvania Day			Lief, chat 77 (PTO-122)	created by a paid registry; no other origin (B)
+1837	drop	E02261	National Heroes’ Day			Lief, chat 77 (PTO-122)	created by a paid registry; aggregator only (B)
+1838	drop	E00286	National Grateful Patient Day			Lief, chat 77 (PTO-122)	credited to a paid registry; no other origin (B)

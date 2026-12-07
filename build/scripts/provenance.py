@@ -17,6 +17,8 @@ AGG = re.compile(r'//(www\.)?(calendarr|nationaltoday|nationaldaycalendar|daysof
 KIND = {'government-act': 'act', 'un-resolution': 'act', 'government-page': 'official', 'founder': 'founder', 'wikipedia': 'wikipedia',
         'wikipedia-footnote': 'wikipedia', 'news': 'news', 'institution': 'institution', 'aggregator': 'aggregator', 'none': 'none', '': 'none'}
 link = {r['key']: r for r in tsv('links.tsv')}
+fix = {}
+for r in tsv('provenance_fix.tsv'): fix.setdefault(r['id'], []).append(r)   # PTO-122 (Lief, chat 77): date verdicts, home-page links
 LIC = tsv('licenses.tsv')
 def license_of(attest):
     """The group of the attesting source (licenses.tsv): the longest domain match on a URL, a word match on a citation."""
@@ -121,6 +123,12 @@ for e in ev:
     elif s == 'added':
         r['origin'] = 'traditional' if (added.get(n) or [{}])[0].get('class') == 'relig' else 'unknown'
         flags.append('added by hand, source not recorded')
+    for x in fix.get(e['id'], []):
+        if x['kind'] == 'date':
+            flags = [f for f in flags if f != 'date conflict'] + (['provisional date'] if x['value'] == 'provisional' else [])
+        elif x['kind'] == 'home':
+            r.update(attest=x['value'], kind='official', origin=r['origin'] if r['origin'] not in ('', 'unknown') else 'government', conf='')
+            flags = [f for f in flags if f not in ('no page found on check', 'page does not name the day')] + ['home page link']
     lk = link.get(e['name'])
     if lk and (not r['attest'] or r['kind'] in ('none', 'aggregator', '')):
         r.update(attest=lk['url'], kind='official' if lk['kind'] == 'official' else 'wikipedia')

@@ -72,7 +72,7 @@ E00054	Cigarettes are Hazardous to Your Health Day	calendarr	live	unknown			http
 E00055	Cities for Life Day	calendarr	live	organization	Community of Sant'Egidio	2002	https://www.vaticannews.va/en/church/news/2021-11/over-2000-cities-light-up-against-death-penalty.html	news	C	F	2026-12-06		
 E00056	Clinical Trials Day	calendarr	live	unknown			https://www.clinicaltrialsday.org/about	official	C	F	no	L	origin unknown; no page found on check
 E00057	Cloves Syndrome Awareness Day	calendarr	live	organization	CLOVES Syndrome Community	2010	https://www.drlogy.com/day/cloves-syndrome-awareness-day	aggregator	D	F	no		page does not name the day; aggregator only
-E00058	Coats and Toys for Kids Day	calendarr	live	unknown			https://www.newscentermaine.com/article/news/community/coats-and-toys-for-kids-campaign-celebrating-35-years/97-513621245	news	C	F	2026-12-06		origin unknown; date conflict
+E00058	Coats and Toys for Kids Day	calendarr	live	unknown			https://www.newscentermaine.com/article/news/community/coats-and-toys-for-kids-campaign-celebrating-35-years/97-513621245	news	C	F	2026-12-06		origin unknown
 E00059	Congenital Diaphragmatic Hernia Action Day	calendarr	live	organization	members of ACDHO (vote)		https://cdhi.org/april-19-is-cdh-awareness-day/	institution	C	F	2026-12-06		
 E00060	Congenital Heart Defect Awareness Day	calendarr	live	unknown			https://www.michigan.gov/whitmer/news/proclamations/february-7-14-2026-congenital-heart-disease-awareness-week	official	C	A	no	L	origin unknown; no page found on check
 E00061	Conservatorship and Guardianship Abuse Awareness Day	calendarr	live	unknown			https://americanbar.org/groups/law_aging/resources/guardianship_law_practice/guarconserv-abuse-aware-day	news	C	F	no	L	origin unknown; no page found on check
@@ -110,7 +110,7 @@ E00092	Freedom of Information Day	calendarr	live	government	US Congress (House J
 E00093	Genocide Prevention Day	calendarr	merged E00159	un					E		no	guess	merged
 E00094	Global Africa Day	calendarr	merged E00006	organization					E		no	guess	merged
 E00095	Global Community Engagement Day	calendarr	live	government	Andrew Coulson and Becky Hirst (co-founders)	2018	https://haveyoursay.cbcity.nsw.gov.au/global-community-engagement-day	official	A	B	2026-12-06		
-E00096	Global Day to End Child Sexual Abuse	calendarr	live	organization	The Innocence Revolution	2013	https://www.prlog.org/12114749-the-innocence-revolution-launches-global-day-to-end-child-sexual-abuse.html	founder	B	F	2026-12-06		date conflict
+E00096	Global Day to End Child Sexual Abuse	calendarr	live	organization	The Innocence Revolution	2013	https://www.prlog.org/12114749-the-innocence-revolution-launches-global-day-to-end-child-sexual-abuse.html	founder	B	F	2026-12-06		provisional date
 E00097	Global Dignity Day	calendarr	live	organization	Global Dignity (organization)	2006	https://globaldignity.org/wp-content/uploads/2019/03/Toolkit_Global-Dignity-Day.pdf	founder	B	F	2026-12-06		
 E00098	Global Energy Independence Day	calendarr	live	unknown	Michael D. Antonovich (LA County supervisor)	2006	https://observanceguide.com/global-energy-independence-day-2026/	aggregator	D	F	no		page does not name the day; aggregator only
 E00099	Global Handwashing Day	calendarr	live	organization	Global Handwashing Partnership (developed from its efforts)	2008	https://www.lifebuoy.co.za/health/infection-and-prevention/health-and-lifestyles/The-Real-Deal-behind-Global-Handwashing-Day.html	institution	C	F	2026-12-06		
@@ -170,11 +170,11 @@ E00152	International Day for Street Children	calendarr	live	organization	Consort
 E00153	International Day of Acceptance	calendarr	live	unknown	Annie Hopkins		https://eastersealsport.com/ida-2026/	institution	C	F	2026-12-06		
 E00154	International Day of Action Against Canadian Seal Slaughter	calendarr	live	organization	Friends of Animals		https://friendsofanimals.org/news/international-day-of-protest-against-canadas-seal-hunt/	official	B	F	no	M	no page found on check
 E00155	International Day of Action For Rivers	calendarr	live	organization	international assembly in Curitiba (organizer not named)	1997	https://en.wikipedia.org/wiki/International_Day_of_Action_for_Rivers	wikipedia	C	C	2026-12-06		
-E00156	International Day of Action for Elephants in Zoos	calendarr	live	organization	In Defense of Animals	2009	https://www.idausa.org/international-day-action-elephants-zoos/	founder	B	F	2026-12-06		date conflict
+E00156	International Day of Action for Elephants in Zoos	calendarr	live	organization	In Defense of Animals	2009	https://www.idausa.org/international-day-action-elephants-zoos/	founder	B	F	2026-12-06		
 E00157	International Day of Action on Women’s Health	calendarr	live	organization	Latin American and Caribbean Women's Health Network (LACWHN)	1987	https://may28.org/about/	institution	C	F	2026-12-06		
 E00158	International Day of Clean Air	calendarr	merged E04334	un					E		no	guess	merged
 E00159	International Day of Commemoration and Dignity of the Victims of the Crime of Genocide	calendarr	live	un	United Nations General Assembly	2015	https://static.un.org/en/genocideprevention/international-day.shtml	founder	B	D	2026-12-06		
-E00160	International Day of Pink	calendarr	live	unknown	David Shepherd and Travis Price		https://biblioottawalibrary.ca/en/blogs/international-day-pink-books-against-bullying	institution	C	F	2026-12-06		date conflict
+E00160	International Day of Pink	calendarr	live	unknown	David Shepherd and Travis Price		https://biblioottawalibrary.ca/en/blogs/international-day-pink-books-against-bullying	institution	C	F	2026-12-06		
 E00161	International Day of Reflection on the Genocide in Rwanda	calendarr	live	un	United Nations General Assembly	2003	https://www.un.org/en/preventgenocide/rwanda/day-of-reflection.shtml	founder	B	D	2026-12-06		
 E00162	International Day of Respect for Cultural Diversity	calendarr	live	unknown	Argentine government (Decree 1584)	2010	https://buenosairesherald.com/argentina-101/day-of-respect-for-cultural-diversity-the-history-behind-this-years-four-day-weekend	news	C	F	2026-12-06		
 E00163	International Day of Zero Tolerance for Female Genital Mutilation	calendarr	live	un	United Nations General Assembly	2012	https://www.un.org/en/observances/female-genital-mutilation-day	founder	B	D	2026-12-06		
@@ -192,7 +192,7 @@ E00174	International Integrative Health Day	calendarr	live	unknown			https://mui
 E00175	International Kangaroo Care Awareness Day	calendarr	live	organization	Yamile Jackson	2011	https://kangaroo.care/pages/aboutkcd	founder	B	G	2026-12-06		rights claimed: trademark
 E00176	International Microvolunteering Day	calendarr	live	unknown			https://volunteerfirst.co.uk/news/international-micro-volunteering-day-and-bitesizing-beyond/	institution	C	F	2026-12-06		origin unknown
 E00177	International Mind-Body Wellness Day	calendarr	live	novelty					E		no	guess	not researched
-E00178	International Mobile Phone Recycling Day	calendarr	live	organization	Jane Goodall Institute		https://www.onegreenplanet.org/news/jane-goodall-recycling-phones/	news	C	F	2026-12-06		date conflict
+E00178	International Mobile Phone Recycling Day	calendarr	live	organization	Jane Goodall Institute		https://www.onegreenplanet.org/news/jane-goodall-recycling-phones/	news	C	F	2026-12-06		
 E00179	International Myalgic Encephalomyelitis Awareness Day	calendarr	live	unknown			https://me-pedia.org/wiki/International_ME_Awareness_Day	institution	C	F	2026-12-06		origin unknown
 E00180	International No Diet Day	calendarr	live	organization	Mary Evans Young	1992	https://www.nationaleatingdisorders.org/no-diet-day/	institution	C	F	2026-12-06		
 E00181	International Noise Awareness Day	calendarr	live	organization	Center for Hearing and Communication	1996	https://noiseawareness.org/about/about-inad/	founder	B	F	2026-12-06		
@@ -202,7 +202,7 @@ E00184	International Plastic Bag Free Day	calendarr	live	organization	Zero Waste
 E00185	International Race Relations Day	calendarr	merged E04316	unknown			https://www.daysoftheyear.com/days/international-race-relations-day/	aggregator	D	F	no	L	origin unknown; aggregator only
 E00186	International Red Shoe Day	calendarr	live	unknown	Karen Smith and Lisa Hilton	2014	https://feast-magazine.co.uk/on-that-day/international-red-shoe-day-raising-awareness-for-mitochondrial-disease-44684	news	C	F	2026-12-06		
 E00187	International Reducing CO2 Emissions Day	calendarr	live	novelty					E		no	guess	not researched
-E00188	International Repetitive Strain Injury Awareness Day	calendarr	live	unknown	Catherine Fenech	2000	https://www.coeh.berkeley.edu/news/today-international-repetitive-strain-injury-awareness-day	institution	C	F	2026-12-06		date conflict
+E00188	International Repetitive Strain Injury Awareness Day	calendarr	live	unknown	Catherine Fenech	2000	https://www.coeh.berkeley.edu/news/today-international-repetitive-strain-injury-awareness-day	institution	C	F	2026-12-06		
 E00189	International Right To Know Day	calendarr	live	organization	FOI activists and representatives of 15 countries	2002	https://www.righttoknowday.net/en/idea/	founder	B	F	2026-12-06		
 E00190	International Romani Day	calendarr	live	organization	Fourth World Romani Congress	1990	https://en.wikipedia.org/wiki/World_Romani_Congress	wikipedia	C	C	2026-12-06		
 E00191	International Scurvy Awareness Day	calendarr	live	unknown			https://www.daysoftheyear.com/days/scurvy-awareness-day/	aggregator	D	F	no	L	origin unknown; no page found on check; aggregator only
@@ -246,7 +246,7 @@ E00228	National Alcohol Screening Day	calendarr	live	organization	Screening for 
 E00229	National American Red Cross Founder’s Day	calendarr	live	organization	Clara Barton (American Red Cross)	1881	https://www.redcross.org/about-us/who-we-are/history/significant-dates.html	founder	B	F	no		page does not name the day
 E00230	National Amyloidosis Day	calendarr	live	unknown			https://nationaltoday.com/national-amyloidosis-day/	aggregator	D	G	no	L	origin unknown; no page found on check; aggregator only
 E00231	National Animal Advocacy Day	calendarr	live	government			https://www.nysenate.gov/legislation/bills/2025/J1921	act	A	A	2026-12-06		origin unknown
-E00232	National Animal Disaster Preparedness Day	calendarr	live	unknown			https://www.vwb.org/site/blog/2025/05/08/beyond-the-storm	institution	C	F	2026-12-06		origin unknown; date conflict
+E00232	National Animal Disaster Preparedness Day	calendarr	live	unknown			https://www.vwb.org/site/blog/2025/05/08/beyond-the-storm	institution	C	F	2026-12-06		origin unknown
 E00233	National Arielle K. Sterrett Day	calendarr	live	unknown	Arielle's mother (per aggregator page)	2018	https://daysofobservance.com/national-arielle-k-sterrett-day/	aggregator	D	F	no		page does not name the day; aggregator only
 E00234	National Asian and Pacific Islander HIV/AIDS Awareness Day	calendarr	live	unknown	Banyan Tree Project (CDC support)		https://projectresponse.org/may-19-asian-pacific-islanders-hiv-aids-awareness-day/	institution	C	F	2026-12-06		
 E00235	National Barber Mental Health Awareness Day	calendarr	live	unknown	Booksy (app company, per trade blog)		https://www.associatedhairprofessionals.com/updates/blog-posts/national-barber-mental-health-awareness-day	news	C	F	2026-12-06		
@@ -290,7 +290,7 @@ E00272	National Donate a Book Day	calendarr	live	organization	Book-of-the-Month 
 E00273	National Donor Day	calendarr	live	government	Saturn Corporation and United Auto Workers	1998	https://www.organdonor.gov/professionals/observances	official	A	A	2026-12-06		
 E00274	National Dress in Blue Day	calendarr	live	organization	Anita Mitchell-Isler (Colon Cancer Stars)	2006	https://www.colonstars.org/dressinblueday	founder	B	F	2026-12-06		
 E00275	National Dump the Pump Day	calendarr	live	organization	American Public Transportation Association (APTA)	2008	https://www.trideltatransit.com/third-annual-national-dump-the-pump-to-be-held-on-june-19/	news	C	F	2026-12-06		
-E00276	National Emergency Number Day	calendarr	live	government	US Congress (Public Law 99-448); President Reagan	1987	https://www.reaganlibrary.gov/archives/speech/proclamation-5696-9-1-1-emergency-number-day-1987	act	A	A	2026-12-06		date conflict
+E00276	National Emergency Number Day	calendarr	live	government	US Congress (Public Law 99-448); President Reagan	1987	https://www.reaganlibrary.gov/archives/speech/proclamation-5696-9-1-1-emergency-number-day-1987	act	A	A	2026-12-06		
 E00277	National Family Health & Fitness Day USA	calendarr	live	organization	Health and Information Resource Center (HIRC)	1996	https://www.trvst.world/mind-body/family-health-and-fitness-day/	news	C	F	2026-12-06		
 E00278	National Family Health History Day	calendarr	live	government	US Surgeon General	2004	https://www.genome.gov/27559631/this-thanksgiving-celebrate-national-family-health-history-day	official	A	A	2026-12-06		
 E00279	National Fire Pup Day	calendarr	live	novelty					E		no	guess	not researched
@@ -300,7 +300,7 @@ E00282	National Foster Care Day	calendarr	live	unknown			https://nationaldaycale
 E00283	National Fragile X Awareness Day	calendarr	live	organization	FRAXA Research Foundation with advocate David Busby	2000	https://www.fraxa.org/fragile-x-awareness-day-origins-tribute/	founder	B	F	2026-12-06		
 E00284	National Freedom Day	calendarr	live	government	US Congress (joint resolution, June 30, 1948); President Truman	1948	https://www.presidency.ucsb.edu/documents/proclamation-2824-national-freedom-day	act	A	A	2026-12-06		
 E00285	National Freedom to Marry Day	calendarr	live	organization	Lambda Legal	1998	https://en.wikipedia.org/wiki/National_Freedom_to_Marry_Day	wikipedia	C	C	2026-12-06		
-E00286	National Grateful Patient Day	calendarr	live	unknown	National Calendar Day registrar (per agent page)	2017	https://www.gssagents.org/post/national-grateful-patient-day	news	C	G	2026-12-06		rights claimed: paid-registry
+E00286	National Grateful Patient Day	calendarr	dropped	unknown	National Calendar Day registrar (per agent page)	2017	https://www.gssagents.org/post/national-grateful-patient-day	news	C	G	2026-12-06		rights claimed: paid-registry
 E00287	National Grief Awareness Day	calendarr	live	unknown	Angie Cartwright	2014	https://www.purdue.edu/newsroom/purduetoday/2023/Q3/national-grief-awareness-day-recognized-annually-on-aug-30/	institution	C	F	2026-12-06		
 E00288	National Grill Safety Day	calendarr	live	organization	Hearth, Patio & Barbecue Association		https://www.hpba.org/Resources/PressRoom/ID/1664/Four-Grill-Safety-Tips-for-the-Fourth-July	official	B	F	no	L	no page found on check
 E00289	National HIV Testing Day	calendarr	live	government	National Association of People With AIDS	1995	https://www.cdc.gov/mmwr/preview/mmwrhtml/mm4924a2.htm	official	A	A	2026-12-06		
@@ -316,7 +316,7 @@ E00298	National Hire A Veteran Day	calendarr	live	organization	Dan Caporale	2012
 E00299	National Honor Our LGBT Elders Day	calendarr	live	unknown			https://capitolhillvillage.org/lgbt-elders-day/	institution	C	F	2026-12-06		origin unknown
 E00300	National Hope for Henry Day	calendarr	live	organization	Hope for Henry (Children's National foundation program)		https://foundation.childrensnational.org/about-us/read-our-blog/2013/november/hope-for-henry-10-years-10000-smiles	official	B	F	no	M	no page found on check
 E00301	National Hospital Day	calendarr	live	unknown			https://parkcityhistory.org/hospital-day/	institution	C	F	2026-12-06		origin unknown
-E00302	National Human Trafficking Awareness Day	calendarr	live	government	US Congress (Senate concurrent resolution S.Con.Res.40, 110th Congress)	2007	https://www.congress.gov/110/bills/sconres40/BILLS-110sconres40ats.pdf	official	A	A	no	M	no page found on check
+E00302	National Human Trafficking Awareness Day	calendarr	live	government	US Congress (Senate concurrent resolution S.Con.Res.40, 110th Congress)	2007	https://www.congress.gov/	official	A	A	no		home page link
 E00303	National Hydration Day	calendarr	live	novelty					E		no	guess	not researched
 E00304	National Immigrants Day	calendarr	live	novelty					E		no	guess	not researched
 E00305	National Immune System Day	calendarr	live	novelty					E		no	guess	not researched
@@ -369,7 +369,7 @@ E00351	National Rural Health Day	calendarr	live	government	National Organization
 E00352	National SAFE Day	calendarr	live	unknown			https://www.daysoftheyear.com/days/national-safe-day/	aggregator	D	F	no	L	origin unknown; no page found on check; aggregator only
 E00353	National Safety Dose Day	calendarr	live	novelty					E		no	guess	not researched
 E00354	National Sanctity of Human Life Day	calendarr	live	government	President Ronald Reagan (Proclamation 5147)	1984	https://www.govinfo.gov/content/pkg/STATUTE-98/pdf/STATUTE-98-Pg3549.pdf	act	A	A	2026-12-06		
-E00355	National Sarcoidosis Day	calendarr	live	government	US President George Bush (1991 proclamation)	1991	https://www.presidency.ucsb.edu/documents/proclamation-6322-national-sarcoidosis-awareness-day-1991	act	A	A	2026-12-06		date conflict
+E00355	National Sarcoidosis Day	calendarr	live	government	US President George Bush (1991 proclamation)	1991	https://www.presidency.ucsb.edu/documents/proclamation-6322-national-sarcoidosis-awareness-day-1991	act	A	A	2026-12-06		provisional date
 E00356	National Save Your Hearing Day	calendarr	live	government			https://www.nysenate.gov/legislation/resolutions/2021/2021-k946	act	A	A	2026-12-06		origin unknown
 E00357	National Seat Belt Day	calendarr	live	organization	Governors Highway Safety Association; Volvo; Uber	2019	https://holidaytoday.org/national-seat-belt-day/	aggregator	D	F	no		page does not name the day; aggregator only
 E00358	National Senior Fraud Awareness Day	calendarr	live	government	Sen. Collins (resolution sponsor)		https://www.collins.senate.gov/imo/media/doc/new24318.pdf	act	A	A	2026-12-06		
@@ -381,7 +381,7 @@ E00363	National Situational Awareness Day	calendarr	live	novelty					E		no	guess
 E00364	National Sober Day	calendarr	live	novelty					E		no	guess	not researched
 E00365	National Sorry Day	calendarr	live	organization	Aboriginal community groups (grassroots, Australia)	1998	https://www.reconciliation.org.au/national-sorry-day-2020/	institution	C	F	2026-12-06		
 E00366	National Speak Up For Service Day	calendarr	live	unknown	Kevin and Pat Vannett		https://littlefield4lionsid.com/2014/10/30/october-30-is-national-speak-up-for-service-day/	institution	C	F	2026-12-06		
-E00367	National Speak Up for Victims of Sexual Abuse Day	calendarr	live	organization	Sexual abuse survivors (group; name not shown in results)		https://www.inkl.com/news/sexual-abuse-survivors-launch-national-day-to-encourage-others-to-speak-up	news	C	F	no	L	no page found on check; date conflict
+E00367	National Speak Up for Victims of Sexual Abuse Day	calendarr	live	organization	Sexual abuse survivors (group; name not shown in results)		https://www.inkl.com/news/sexual-abuse-survivors-launch-national-day-to-encourage-others-to-speak-up	news	C	F	no	L	no page found on check
 E00368	National Stop Bullying Day	calendarr	live	unknown	St. Stanislaus Kostka School students, Michigan City IN	2009	https://daysofobservance.com/national-stop-bullying-day/	aggregator	D	F	no		page does not name the day; aggregator only
 E00369	National Stress Awareness Day	calendarr	live	unknown	Carol Spiers, ISMA chair	1998	https://www.thenanproject.org/2024/11/15/national-stress-awareness-day/	institution	C	F	2026-12-06		
 E00370	National Student Volunteer Day	calendarr	live	unknown			https://holidaytoday.org/national-student-volunteer-day/	aggregator	D	F	no		origin unknown; page does not name the day; aggregator only
@@ -395,7 +395,7 @@ E00377	National Transgender Children Day	calendarr	live	unknown			https://www.la
 E00378	National Triglycerides Day	calendarr	live	novelty					E		no	guess	not researched
 E00379	National Tuberous Sclerosis Day	calendarr	merged E00450	organization					E		no	guess	merged
 E00380	National Vet Girls ROCK Day	calendarr	live	organization	Vet Girls RISE	2019	https://www.wearethemighty.com/mighty-trending/this-new-nationally-recognized-day-for-women-veterans-almost-snuck-by-us/	news	C	F	2026-12-06		
-E00381	National Voter Registration Day	calendarr	live	organization	Rock the Vote and NVRD coalition partners	2012	https://nationalvoterregistrationday.org/about/	institution	C	F	2026-12-06		date conflict
+E00381	National Voter Registration Day	calendarr	live	organization	Rock the Vote and NVRD coalition partners	2012	https://nationalvoterregistrationday.org/about/	institution	C	F	2026-12-06		
 E00382	National Wear Red Day	calendarr	live	organization	American Heart Association; NHLBI	2003	https://www.medicineandtechnology.com/2016/02/national-wear-red-day-goredforwomen.html	news	C	F	2026-12-06		
 E00383	National Whistleblower Day	calendarr	live	government	US Senate (Sens. Chuck Grassley and Ron Wyden)	2014	https://www.grassley.senate.gov/news/news-releases/ten-years-running-grassley-wyden-lead-whistleblower-appreciation-day-resolution	official	A	A	2026-12-06		
 E00384	National Without a Scalpel Day	calendarr	live	novelty					E		no	guess	not researched
@@ -406,7 +406,7 @@ E00388	National Wreaths Across America Day	calendarr	live	government	Wreaths Acr
 E00389	National Write to Congress Day	calendarr	live	unknown			https://patch.com/us/across-america/national-write-congress-day-jan-3-how-why-weigh	news	C	F	2026-12-06		origin unknown
 E00390	National Youth HIV and AIDS Awareness Day	calendarr	live	government	Advocates for Youth (organizer)	2013	https://hivinfo.nih.gov/understanding-hiv/hiv-aids-awareness-days/national-youth-hiv-aids-awareness-day	official	A	A	2026-12-06		
 E00391	Native Americans' Day	calendarr	live	unknown	South Dakota (state)	1989	https://en.wikipedia.org/wiki/Native_American_Day	wikipedia	C	C	2026-12-06		
-E00392	Native Women's Equal Pay Day	calendarr	live	unknown			https://www.equalpay2day.org/equal-pay-days/native-womens-equal-pay-day/	institution	C	F	2026-12-06		origin unknown; date conflict
+E00392	Native Women's Equal Pay Day	calendarr	live	unknown			https://www.equalpay2day.org/equal-pay-days/native-womens-equal-pay-day/	institution	C	F	2026-12-06		origin unknown; provisional date
 E00393	Navajo Code Talkers Day	calendarr	live	government	President Ronald Reagan	1982	https://www.reaganlibrary.gov/archives/speech/proclamation-4954-national-navaho-code-talkers-day	act	A	A	2026-12-06		
 E00394	Necrotizing Fasciitis Awareness Day	calendarr	live	unknown	Necrotizing Fasciitis Foundation (Tim Hayden)		https://www.owensborotimes.com/features/community/2020/10/owensboros-foundation-for-deadly-flesh-eating-bacteria-turns-three/	news	C	F	2026-12-06		
 E00395	Nelson Mandela International Day	calendarr	live	un	UN General Assembly	2009	https://www.un.org/press/en/2009/ga10885.doc.htm	act	A	D	2026-12-06		
@@ -424,7 +424,7 @@ E00406	Paget’s Awareness Day	calendarr	live	organization	Paget's Association	2
 E00407	Parental Alienation Awareness Day (PAAD)	calendarr	live	government	Sarvy Emo, founder of PAAO	2005	https://www.tampa.gov/sites/default/files/proclamation/2023/20230425_parental_alienation_awareness_day.pdf	act	A	A	2026-12-06		
 E00408	Payday It Forward	calendarr	live	novelty					E		no	guess	not researched
 E00409	Peace Corps Day	calendarr	live	government	US President John F. Kennedy (Peace Corps established by executive order)	1961	https://www.archives.gov/milestone-documents/executive-order-10924	official	A	A	no		page does not name the day
-E00410	Peace Day	calendarr	live	un	UN General Assembly	1981	https://www.un.org/en/observances/international-day-peace	act	A	D	no		page does not name the day; date conflict
+E00410	Peace Day	calendarr	live	un	UN General Assembly	1981	https://www.un.org/en/observances/international-day-peace	act	A	D	no		page does not name the day
 E00411	Pet Tech CPR Day	calendarr	live	organization	Pet Tech		https://pettech.net/pawsup/	founder	B	F	2026-12-06		
 E00412	Pet Theft Awareness Day	calendarr	live	organization	Last Chance for Animals	1988	https://www.puppyup.org/february-14-is-pet-theft-awareness-day/	institution	C	F	2026-12-06		
 E00413	Pregnancy and Infant Loss Remembrance Day	calendarr	live	government		2005	https://www.govinfo.gov/content/pkg/BILLS-109hconres222eh/pdf/BILLS-109hconres222eh.pdf	act	A	A	2026-12-06		origin unknown
@@ -436,12 +436,12 @@ E00418	RAINN Day	calendarr	live	organization	RAINN		https://www.ibtimes.com/rain
 E00419	Rainbow Baby Day	calendarr	live	novelty					E		no	guess	not researched
 E00420	Rare Disease Day	calendarr	live	organization	EURORDIS	2008	https://www.eurordis.org/rare-disease-day/	founder	B	F	2026-12-06		
 E00421	Red Hand Day	calendarr	live	organization	Coalition to Stop the Use of Child Soldiers	2002	https://en.wikipedia.org/wiki/Red_Hand_Day	wikipedia	C	C	2026-12-06		
-E00422	Red Nose Day (Comic Relief)	calendarr	live	organization	Richard Curtis, Jane Tewson, Lenny Henry	1988	https://www.scotsman.com/arts-and-culture/film-and-tv/red-nose-day-2024-when-start-who-comic-relief-lenny-henry-3617834	news	C	F	2026-12-06		date conflict
+E00422	Red Nose Day (Comic Relief)	calendarr	live	organization	Richard Curtis, Jane Tewson, Lenny Henry	1988	https://www.scotsman.com/arts-and-culture/film-and-tv/red-nose-day-2024-when-start-who-comic-relief-lenny-henry-3617834	news	C	F	2026-12-06		
 E00423	Remember the Maine Day	calendarr	live	novelty					E		no	guess	not researched
 E00424	Remembrance Day	calendarr	live	government	King George V	1919	https://en.wikipedia.org/wiki/Remembrance_Day	wikipedia	C	C	2026-12-06		
 E00425	Restless Legs Awareness Day	calendarr	live	organization	Willis-Ekbom Disease Foundation	2013	http://www.globenewswire.com/news-release/2013/09/23/575102/10049176/en/The-Willis-Ekbom-Disease-Foundation-Announces-RLS-WED-Awareness-Day-Sept-23-2013.html	founder	B	F	2026-12-06		
 E00426	Rheumatoid Arthritis Awareness Day	calendarr	live	organization	Rheumatoid Patient Foundation		https://rawarrior.com/first-awareness-day-for-rheumatoid-arthritis-established-by-rheumatoid-patient-foundation/	news	C	F	2026-12-06		
-E00427	Ride To Work Day	calendarr	live	organization	Andy Goldfine		https://www.ridetowork.org/ride-to-work-day/	founder	B	F	2026-12-06		date conflict
+E00427	Ride To Work Day	calendarr	live	organization	Andy Goldfine		https://www.ridetowork.org/ride-to-work-day/	founder	B	F	2026-12-06		provisional date
 E00428	Roe V. Wade	calendarr	live	novelty					E		no	guess	not researched
 E00429	Rural Transit Day	calendarr	live	government	National Rural Transit Assistance Program		https://gov.alaska.gov/rural-transit-day/	official	A	A	2026-12-06		
 E00430	Safety Pup Day	calendarr	live	novelty					E		no	guess	not researched
@@ -476,8 +476,8 @@ E00458	Torture Abolition Day	calendarr	live	unknown				none	E		no	L	origin unkno
 E00459	Trail of Tears Commemoration Day	calendarr	live	unknown			https://nationaltoday.com/trail-of-tears-commemoration-day/	aggregator	D	G	no	L	origin unknown; no page found on check; aggregator only
 E00460	Trans Day Of Visibility	calendarr	live	organization	Rachel Crandall-Crocker	2009	https://www.pbs.org/newshour/nation/the-history-behind-international-transgender-day-of-visibility	news	C	F	2026-12-06		
 E00461	Transgender Day of Remembrance	calendarr	live	organization	Gwendolyn Ann Smith	1999	https://glaad.org/tdor/	institution	C	F	2026-12-06		
-E00462	Turtle Adoption Day	calendarr	live	unknown			https://checkiday.com/43ae0c804a99a2a72ea7cac8714b4b7f/turtle-adoption-day	aggregator	D	F	no	L	origin unknown; no page found on check; aggregator only
-E00463	Type 1 Diabetes Day in Honor of Jakya Monique Furtick	calendarr	live	government	New Jersey Legislature		https://www.jdrf.org/newjerseymetro/?p=5263	news	C	F	no	M	no page found on check; date conflict
+E00462	Turtle Adoption Day	calendarr	live	government			https://www.congress.gov/	official	A	A	no		origin unknown; home page link
+E00463	Type 1 Diabetes Day in Honor of Jakya Monique Furtick	calendarr	live	government	New Jersey Legislature		https://www.jdrf.org/newjerseymetro/?p=5263	news	C	F	no	M	no page found on check
 E00464	UNICEF Birthday (Day for Change)	calendarr	live	un	UNICEF	1946	https://www.latestly.com/lifestyle/festivals-events/international-unicef-day-2025-date-history-and-significance-of-unicef-foundation-day-marking-the-establishment-of-the-un-organisation-7222467.html	news	C	F	no	M	no page found on check
 E00465	Unfairly Prosecuted Persons Day	calendarr	live	novelty					E		no	guess	not researched
 E00466	United Nations Day for Women's Rights and International Peace	calendarr	merged E04407	un					E		no	guess	merged
@@ -492,7 +492,7 @@ E00474	Visually Impaired People Day	calendarr	live	unknown	German Federation of 
 E00475	Vitamin C Day	calendarr	live	novelty					E		no	guess	not researched
 E00476	Volunteer Recognition Day	calendarr	live	unknown	Richard Nixon (per aggregator page)	1974	https://calendareto.com/holiday/volunteer-recognition-day/	aggregator	D	F	no		page does not name the day; aggregator only
 E00477	War on Poverty Day	calendarr	live	government	US President Lyndon B. Johnson	1964	https://wvpublic.org/story/radio/january-8-1964-president-johnson-declares-war-on-poverty/	news	C	F	no	H	no page found on check
-E00478	Wear BLUE Day	calendarr	live	organization	Men's Health Network		https://wearblueformenshealth.com/	founder	B	F	2026-12-06		date conflict
+E00478	Wear BLUE Day	calendarr	live	organization	Men's Health Network		https://wearblueformenshealth.com/	founder	B	F	2026-12-06		
 E00479	Wear Purple for Peace Day	calendarr	live	unknown			https://www.daysoftheyear.com/days/wear-purple-for-peace-day/	aggregator	D	F	no	L	origin unknown; no page found on check; aggregator only
 E00480	Weed Out Hate Day	calendarr	live	unknown			https://www.prnewswire.com/news-releases/illinois-governor-pat-quinn-proclaims-august-28-2011-as-weed-out-hate-day-124769093.html	news	C	F	no	L	origin unknown; no page found on check
 E00481	White Cane Safety Day	calendarr	live	government	President Lyndon B. Johnson (cites 1964 joint resolution)	1964	https://www.presidency.ucsb.edu/documents/proclamation-3622-white-cane-safety-day-1964	act	A	A	2026-12-06		
@@ -530,7 +530,7 @@ E00512	World Crohn's and Colitis Day	calendarr	live	organization	Josh Golder	200
 E00513	World Day Against Child Labor	calendarr	live	un	International Labour Organization	2002	https://www.ilo.org/meetings-and-events/world-day-against-child-labour-15	founder	B	D	2026-12-06		
 E00514	World Day Against Cyber Censorship	calendarr	live	organization	Reporters Without Borders (RSF)	2008	https://www.englishpen.org/posts/campaigns/world-day-against-cyber-censorship/	institution	C	F	2026-12-06		
 E00515	World Day Against the Death Penalty	calendarr	live	organization	World Coalition Against the Death Penalty	2003	https://worldcoalition.org/who-we-are/presentation-history/	founder	B	F	2026-12-06		
-E00516	World Day for Animals in Laboratories	calendarr	live	unknown	National Anti-Vivisection Society	1979	https://wdail.uk/	institution	C	F	2026-12-06		date conflict
+E00516	World Day for Animals in Laboratories	calendarr	live	unknown	National Anti-Vivisection Society	1979	https://wdail.uk/	institution	C	F	2026-12-06		
 E00517	World Day for International Justice	calendarr	live	unknown		2010	https://www.business-standard.com/world-news/world-day-for-international-justice-2025-theme-significance-and-more-nc-125071601083_1.html	news	C	F	2026-12-06		origin unknown
 E00518	World Day of Fight against Sexual Exploitation	calendarr	live	unknown	International Women's Speaking Group		https://snjm.org/en/blog/event/world-day-of-the-fight-against-sexual-exploitation/	institution	C	F	2026-12-06		
 E00519	World Day of Muslim Culture Peace Dialogue and Film	calendarr	live	unknown	Javaid Mohammed		https://www.protocolww.com/world-day-of-muslim-culture/	news	C	F	2026-12-06		
@@ -538,7 +538,7 @@ E00520	World Day of War Orphans	calendarr	live	organization	SOS Children's Villa
 E00521	World Day of the Sick	calendarr	live	organization	John Paul II (Catholic Church)	1992	https://www.catholic.org/news/international/europe/story.php?id=32073	news	C	F	2026-12-06		
 E00522	World Digestive Health Day	calendarr	live	organization	World Gastroenterology Organisation (Henry Cohen initiative)		https://wdhd.worldgastroenterology.org/about-wdhd	founder	B	F	2026-12-06		
 E00523	World Fisheries Day	calendarr	live	unknown	World Forum of Fish Workers and Fish Harvesters	1997	https://icsf.net/newss/celebrating-world-fisheries-day/	institution	C	F	2026-12-06		
-E00524	World Give Day	calendarr	live	unknown	GiveMN	2009	https://www.allworldday.com/world-give-day/	aggregator	D	F	no		page does not name the day; date conflict; aggregator only
+E00524	World Give Day	calendarr	live	unknown	GiveMN	2009	https://www.allworldday.com/world-give-day/	aggregator	D	F	no		page does not name the day; provisional date; aggregator only
 E00525	World Glaucoma Day	calendarr	live	organization	World Glaucoma Association		https://www.ophthalmologyweb.com/1315-News/32261-World-Glaucoma-Day-Set-For-March-12-2009/	news	C	F	2026-12-06		
 E00526	World Green Roof Day	calendarr	live	novelty					E		no	guess	not researched
 E00527	World Hand Hygiene Day	calendarr	live	un	World Health Organization	2009	https://www.who.int/news-room/events/detail/2009/05/08/default-calendar/local-hand-hygiene-events-2009	institution	C	D	no		page does not name the day
@@ -814,7 +814,7 @@ E00796	Cheap Flight Day	calendarr	live	novelty					E		no	guess	not researched
 E00797	Cheer Up the Lonely Day	calendarr	live	novelty					E		no	guess	not researched
 E00798	Cheese Sacrifice Purchase Day	calendarr	live	novelty					E		no	guess	not researched
 E00799	Cherry Popover Day	calendarr	live	novelty					E		no	guess	not researched
-E00800	Chester Greenwood Day	calendarr	live	government	Maine Legislature	1977	https://legislature.maine.gov/statutes/1/title1sec117.html	act	A	A	2026-12-06		date conflict
+E00800	Chester Greenwood Day	calendarr	live	government	Maine Legislature	1977	https://legislature.maine.gov/statutes/1/title1sec117.html	act	A	A	2026-12-06		
 E00801	Chicken Boy Day	calendarr	live	novelty					E		no	guess	not researched
 E00802	Chicken Soup for the Soul Day	calendarr	live	novelty					E		no	guess	not researched
 E00803	Children’s Picture Book Day	calendarr	live	novelty					E		no	guess	not researched
@@ -837,14 +837,14 @@ E00819	Clean Your Vents Day	calendarr	live	novelty					E		no	guess	not researche
 E00820	Clear Your Drains Day	calendarr	live	novelty					E		no	guess	not researched
 E00821	Collect Rocks Day	calendarr	live	novelty					E		no	guess	not researched
 E00822	College Colors Day	calendarr	live	novelty					E		no	guess	not researched
-E00823	Colorado Day	calendarr	live	government	Colorado General Assembly (statute)		https://colorado.public.law/statutes/crs_24-11-111	act	A	A	2026-12-06		date conflict
+E00823	Colorado Day	calendarr	live	government	Colorado General Assembly (statute)		https://colorado.public.law/statutes/crs_24-11-111	act	A	A	2026-12-06		
 E00824	Come in From the Cold Day	calendarr	live	novelty					E		no	guess	not researched
 E00825	Comic Book Day	calendarr	live	novelty					E		no	guess	not researched
 E00826	Commitment Day	calendarr	live	novelty					E		no	guess	not researched
 E00827	Commonwealth Covenant Day	calendarr	live	government			https://www.govinfo.gov/content/pkg/STATUTE-90/pdf/STATUTE-90-Pg263.pdf	act	A	A	no		origin unknown; page does not name the day
 E00828	Community Garden Week (1st Week Of April)	calendarr	live	government	USDA (Secretary Vilsack announcement)		https://www.usda.gov/node/13531	official	A	A	no	L	no page found on check
 E00829	Confession Day	calendarr	live	traditional					E		no	guess	not researched
-E00830	Coronation Day of His Majesty the King	calendarr	live	government	Thai Cabinet	2019	https://www.nationthailand.com/national/30369772	news	C	F	2026-12-06		date conflict
+E00830	Coronation Day of His Majesty the King	calendarr	live	government	Thai Cabinet	2019	https://www.nationthailand.com/national/30369772	news	C	F	2026-12-06		
 E00831	Cosmonautics Day	calendarr	live	government	USSR Supreme Soviet	1962	https://tass.com/science/1436125	news	C	F	2026-12-06		
 E00832	Count Your Buttons Day	calendarr	live	novelty					E		no	guess	not researched
 E00833	Couple Appreciation Day	calendarr	live	novelty					E		no	guess	not researched
@@ -872,7 +872,7 @@ E00854	Daffodil Day	calendarr	live	organization	American Cancer Society		https:/
 E00855	Dance Marathon Day	calendarr	live	novelty					E		no	guess	not researched
 E00856	Dance of the Seven Veils Day	calendarr	live	novelty					E		no	guess	not researched
 E00857	Daniel Boone Day	calendarr	live	government	US federal government (Statutes at Large, 1966; body not confirmed)	1966	https://www.govinfo.gov/content/pkg/STATUTE-80/pdf/STATUTE-80-Pg1776.pdf	official	A	A	no	L	no page found on check
-E00858	Dare Day	calendarr	live	government	William J. Clinton	1999	https://www.presidency.ucsb.edu/documents/proclamation-7180-national-dare-day-1999	act	A	A	2026-12-06		date conflict
+E00858	Dare Day	calendarr	live	government	William J. Clinton	1999	https://www.presidency.ucsb.edu/documents/proclamation-7180-national-dare-day-1999	act	A	A	2026-12-06		
 E00859	Darwin Day	calendarr	live	unknown	Robert Stephens and the Humanist Community of Palo Alto	1995	https://secularstudents.org/darwinday/	institution	C	F	2026-12-06		
 E00860	Dave Brubeck Day	calendarr	live	novelty					E		no	guess	not researched
 E00861	Day Without Art Day	calendarr	live	organization	Visual AIDS	1989	https://www.artmattersfoundation.org/announcements/a-day-without-art-30-years-later	institution	C	F	2026-12-06		
@@ -1059,7 +1059,7 @@ E01041	Global Fat Bike Day	calendarr	live	novelty					E		no	guess	not researched
 E01042	Global Forgiveness Day	calendarr	live	novelty					E		no	guess	not researched
 E01043	Global Garbage Man Day	calendarr	live	novelty					E		no	guess	not researched
 E01044	Global Love Day	calendarr	live	novelty					E		no	guess	not researched
-E01045	Global Running Day	calendarr	live	organization	New York Road Runners	2016	https://aims-worldrunning.org/articles/2036-what-is-global-running-day.html	institution	C	F	2026-12-06		date conflict
+E01045	Global Running Day	calendarr	live	organization	New York Road Runners	2016	https://aims-worldrunning.org/articles/2036-what-is-global-running-day.html	institution	C	F	2026-12-06		
 E01046	Global Scouse Day	calendarr	live	novelty					E		no	guess	not researched
 E01047	Global Selfie Earth Day	calendarr	live	novelty					E		no	guess	not researched
 E01048	Global Wind Day	calendarr	live	organization	WindEurope and Global Wind Energy Council	2007	https://renewables.az/en/news/june-15-is-celebrated-as-global-wind-day	news	C	F	2026-12-06		
@@ -1091,7 +1091,7 @@ E01073	Groundhog Job Shadow Day	calendarr	live	government	America's Promise and 
 E01074	Gryffindor Pride Day	calendarr	live	novelty					E		no	guess	not researched
 E01075	Guardian Angel Day	calendarr	live	novelty					E		no	guess	not researched
 E01076	Guinea Pig Appreciation Day	calendarr	live	novelty					E		no	guess	not researched
-E01077	Guinness World Records Day	calendarr	live	organization	Guinness World Records		https://www.guinnessworldrecords.com/gwrday	founder	B	F	2026-12-06		date conflict
+E01077	Guinness World Records Day	calendarr	live	organization	Guinness World Records		https://www.guinnessworldrecords.com/gwrday	founder	B	F	2026-12-06		provisional date
 E01078	Guy Fawkes Night (UK)	added	live	unknown					E		no		added by hand, source not recorded
 E01079	HR Professionals Day	calendarr	live	unknown			https://blog.shrm.org/blog/on-hr-professional-day-looking-back-and-moving-ahead	institution	C	F	2026-12-06		origin unknown
 E01080	HSA Day	calendarr	live	organization	WEX Health	2019	https://ir.wexinc.com/news/news-details/2019/WEX-and-Jean-Chatzky-Lead-National-Initiative-to-Help-Americans-Tackle-the-Rising-Cost-of-Healthcare/default.aspx	founder	B	F	2026-12-06		
@@ -1107,7 +1107,7 @@ E01089	Have a Party with your Bear Day	calendarr	live	novelty					E		no	guess	no
 E01090	Health Unit Coordinators Day	calendarr	live	organization	National Association of Health Unit Coordinators		https://nahuc.org/health-unit-coordinator-recognition-week/	institution	C	F	2026-12-06		
 E01091	Hedgehog Day	calendarr	live	novelty					E		no	guess	not researched
 E01092	Hell is Freezing Over Day	calendarr	live	novelty					E		no	guess	not researched
-E01093	Herbert Hoover Day	calendarr	live	government	Iowa General Assembly (Code 1C.8)		https://www.legis.iowa.gov/docs/code/2025/1C.8.pdf	act	A	A	2026-12-06		date conflict
+E01093	Herbert Hoover Day	calendarr	live	government	Iowa General Assembly (Code 1C.8)		https://www.legis.iowa.gov/docs/code/2025/1C.8.pdf	act	A	A	2026-12-06		
 E01094	Heritage Treasures Day	calendarr	live	novelty					E		no	guess	not researched
 E01095	Hip Hop Day	calendarr	live	novelty					E		no	guess	not researched
 E01096	Histotechnology Professionals Day	calendarr	live	organization	National Society for Histotechnology	2010	https://www.nsh.org/nsh-events/histotechnology-day	founder	B	F	2026-12-06		
@@ -1140,7 +1140,7 @@ E01122	I Love Lucy Day	calendarr	live	novelty					E		no	guess	not researched
 E01123	I Love Reese's Day	calendarr	live	novelty					E		no	guess	not researched
 E01124	I Love to Write Day	calendarr	live	novelty					E		no	guess	not researched
 E01125	IBM PC Day	calendarr	live	organization	IBM	1981	https://www.ibm.com/history/personal-computer	official	B	F	no	M	no page found on check
-E01126	IEEE Global Engineering Day	calendarr	live	organization	IEEE	2017	https://transmitter.ieee.org/celebrate-global-day-engineer	official	B	F	no	H	no page found on check; date conflict
+E01126	IEEE Global Engineering Day	calendarr	live	organization	IEEE	2017	https://transmitter.ieee.org/celebrate-global-day-engineer	official	B	F	no	H	no page found on check
 E01127	Ida Day	calendarr	live	novelty					E		no	guess	not researched
 E01128	Ides of March	calendarr	live	traditional					E		no	guess	not researched
 E01129	Iditarod Trail Sled Dog Race	calendarr	live	organization	Joe Redington Sr.	1973	https://iditarod.com/edu/e-is-for-establish-history-of-the-trail/	founder	B	F	2026-12-06		
@@ -1174,7 +1174,7 @@ E01156	International Bow Day	calendarr	live	novelty					E		no	guess	not research
 E01157	International Box Day	calendarr	live	novelty					E		no	guess	not researched
 E01158	International Box Wine Day	calendarr	live	novelty					E		no	guess	not researched
 E01159	International Cabernet Sauvignon Day	calendarr	live	novelty					E		no	guess	not researched
-E01160	International Can-It Forward Day	calendarr	live	unknown			https://www.newswire.ca/news-releases/preserving-a-time-honoured-tradition-bernardin-ltd-announces-international-can-it-forward-day-for-august-16th-2014-515228151.html	news	C	F	2026-12-06		origin unknown; date conflict
+E01160	International Can-It Forward Day	calendarr	live	unknown			https://www.newswire.ca/news-releases/preserving-a-time-honoured-tradition-bernardin-ltd-announces-international-can-it-forward-day-for-august-16th-2014-515228151.html	news	C	F	2026-12-06		origin unknown; provisional date
 E01161	International Caps Lock Day	calendarr	live	novelty					E		no	guess	not researched
 E01162	International Carrot Day	calendarr	live	novelty					E		no	guess	not researched
 E01163	International Casinos Day	calendarr	live	novelty					E		no	guess	not researched
@@ -1335,7 +1335,7 @@ E01317	It's My Party Day	calendarr	live	novelty					E		no	guess	not researched
 E01318	I’m Not Going To Take It Anymore Day	calendarr	live	novelty					E		no	guess	not researched
 E01319	Jackfruit Day	calendarr	live	novelty					E		no	guess	not researched
 E01320	Jackie Robinson Day	calendarr	live	organization	Major League Baseball	2004	https://www.mlb.com/press-release/press-release-major-league-baseball-celebrates-the-legacy-and-social-impact-of-jackie-robinson	official	B	F	no	M	no page found on check
-E01321	Jamestown Day	calendarr	live	government	President Dwight D. Eisenhower	1957	https://www.presidency.ucsb.edu/documents/proclamation-3182-jamestown-day	act	A	A	2026-12-06		date conflict
+E01321	Jamestown Day	calendarr	live	government	President Dwight D. Eisenhower	1957	https://www.presidency.ucsb.edu/documents/proclamation-3182-jamestown-day	act	A	A	2026-12-06		provisional date
 E01322	Jane Addams Day	calendarr	live	government	Illinois General Assembly (HB 5243)		https://ilga.gov/legislation/94/HB/09400HB5243lv.htm	act	A	A	2026-12-06		
 E01323	Jeep 4×4 Day	calendarr	live	novelty					E		no	guess	not researched
 E01324	Jefferson Davis' Birthday	calendarr	dropped	unknown					E		no		not in origin.tsv
@@ -1732,7 +1732,7 @@ E01714	National Carbonated Beverage With Caffeine Day	calendarr	live	novelty				
 E01715	National Card Playing Day	calendarr	live	novelty					E		no	guess	not researched
 E01716	National Care For Kids Day	calendarr	live	novelty					E		no	guess	not researched
 E01717	National Carnation Day	calendarr	live	novelty					E		no	guess	not researched
-E01718	National Carolina Day	calendarr	live	government			https://law.justia.com/codes/south-carolina/title-53/chapter-3/section-53-3-140/	act	A	A	2026-12-06		origin unknown; date conflict
+E01718	National Carolina Day	calendarr	dropped	government			https://law.justia.com/codes/south-carolina/title-53/chapter-3/section-53-3-140/	act	A	A	2026-12-06		origin unknown; date conflict
 E01719	National Carrot Cake Day	calendarr	live	novelty					E		no	guess	not researched
 E01720	National Carter Day	calendarr	live	novelty					E		no	guess	not researched
 E01721	National Cartonnage Day	calendarr	live	novelty					E		no	guess	not researched
@@ -1982,7 +1982,7 @@ E01964	National Decency Day	calendarr	live	novelty					E		no	guess	not researche
 E01965	National Deck Day	calendarr	live	novelty					E		no	guess	not researched
 E01966	National Deep Dish Pizza Day	calendarr	live	novelty					E		no	guess	not researched
 E01967	National Deep Fried Clams Day	calendarr	live	novelty					E		no	guess	not researched
-E01968	National Defense Transportation Day	calendarr	live	government	US Congress (Public Law 85-32)	1957	https://usc-cdn.house.gov/statutes/pl/85/32.pdf	official	A	A	no	H	no page found on check
+E01968	National Defense Transportation Day	calendarr	live	government	US Congress (Public Law 85-32)	1957	https://uscode.house.gov/	official	A	A	no		home page link
 E01969	National Delaware Day	calendarr	live	unknown			https://nationaldaycalendar.com/celebrations/national-delaware-day-july-13-2	aggregator	D	G	no	L	origin unknown; no page found on check; aggregator only
 E01970	National Dentists Day	calendarr	live	unknown	National Dental Association	2003	https://www.republicworld.com/info/celebrating-national-dentists-day-2024-history-significance-and-the-origins	news	C	F	2026-12-06		
 E01971	National Dessert Day	calendarr	live	novelty					E		no	guess	not researched
@@ -2110,7 +2110,7 @@ E02092	National Financial Crime Fighter Day	calendarr	live	novelty					E		no	gue
 E02093	National Financial Freedom Day	calendarr	live	novelty					E		no	guess	not researched
 E02094	National Fine Art Appreciation Day	calendarr	live	novelty					E		no	guess	not researched
 E02095	National First Day of Peel Season	calendarr	live	novelty					E		no	guess	not researched
-E02096	National First Ladies Day	calendarr	live	organization	Rev. Nicholas W. Inman (National First Ladies Day Commission)	2021	https://en.wikipedia.org/wiki/National_First_Ladies_Day	wikipedia	C	G	2026-12-06		date conflict; rights claimed: paid-registry
+E02096	National First Ladies Day	calendarr	live	organization	Rev. Nicholas W. Inman (National First Ladies Day Commission)	2021	https://en.wikipedia.org/wiki/National_First_Ladies_Day	wikipedia	C	G	2026-12-06		rights claimed: paid-registry
 E02097	National First Love Day	calendarr	live	novelty					E		no	guess	not researched
 E02098	National First Responders Day	calendarr	live	government	US President (2022 proclamation)	2022	https://public-inspection.federalregister.gov/2022-23853.pdf	act	A	A	2026-12-06		
 E02099	National Fish Taco Day	calendarr	live	novelty					E		no	guess	not researched
@@ -2275,7 +2275,7 @@ E02257	National Hemp Day	calendarr	live	novelty					E		no	guess	not researched
 E02258	National Herbs and Spices Day	calendarr	live	novelty					E		no	guess	not researched
 E02259	National Hermit Day	calendarr	live	novelty					E		no	guess	not researched
 E02260	National Heroes and Heroines Day	calendarr	live	novelty					E		no	guess	not researched
-E02261	National Heroes’ Day	calendarr	live	unknown	National Day Calendar	2020	https://celebrationnation.com/celebrations/national-hero-day/	aggregator	D	G	no		page does not name the day; rights claimed: paid-registry; aggregator only
+E02261	National Heroes’ Day	calendarr	dropped	unknown	National Day Calendar	2020	https://celebrationnation.com/celebrations/national-hero-day/	aggregator	D	G	no		page does not name the day; rights claimed: paid-registry; aggregator only
 E02262	National High Five Day	calendarr	live	novelty					E		no	guess	not researched
 E02263	National High Heel Day	calendarr	live	novelty					E		no	guess	not researched
 E02264	National Higher Education Day	calendarr	live	novelty					E		no	guess	not researched
@@ -2351,7 +2351,7 @@ E02333	National Improve Your Office Day	calendarr	live	novelty					E		no	guess	n
 E02334	National Independent Beer Run Day	calendarr	live	novelty					E		no	guess	not researched
 E02335	National Independent Worker Day	calendarr	live	novelty					E		no	guess	not researched
 E02336	National Indian Pudding Day	calendarr	live	novelty					E		no	guess	not researched
-E02337	National Indiana Day	calendarr	live	government	Indiana General Assembly (IC 1-1-10)	1925	https://www.in.gov/history/about-indiana-history-and-trivia/emblems-and-symbols/special-days-of-celebration/	official	A	A	2026-12-06		date conflict
+E02337	National Indiana Day	calendarr	dropped	government	Indiana General Assembly (IC 1-1-10)	1925	https://www.in.gov/history/about-indiana-history-and-trivia/emblems-and-symbols/special-days-of-celebration/	official	A	A	2026-12-06		date conflict
 E02338	National Inner Beauty Day	calendarr	live	novelty					E		no	guess	not researched
 E02339	National Inspiring Joy Day	calendarr	live	novelty					E		no	guess	not researched
 E02340	National Insurance Awareness Day	calendarr	live	unknown			https://theinsurancebuzz.com/a-look-at-why-june-28-was-chosen-inspired-by-the-great-fire-of-london-and-some-of-the-strangest-things-ever-insured-like-a-critics-taste-buds-or-a-rock-stars-hands/	news	C	F	2026-12-06		origin unknown
@@ -2402,7 +2402,7 @@ E02384	National Kids Fitness Day	calendarr	live	novelty					E		no	guess	not rese
 E02385	National Kids Take Over the Kitchen Day	calendarr	live	novelty					E		no	guess	not researched
 E02386	National Kids and Pets Day	calendarr	live	novelty					E		no	guess	not researched
 E02387	National Kindergarten Day	calendarr	live	novelty					E		no	guess	not researched
-E02388	National King Day	calendarr	live	government	Ronald Reagan (signed P.L. 98-144)	1983	https://kinginstitute.stanford.edu/king-national-holiday	institution	C	F	no		page does not name the day; date conflict
+E02388	National King Day	calendarr	dropped	government	Ronald Reagan (signed P.L. 98-144)	1983	https://kinginstitute.stanford.edu/king-national-holiday	institution	C	F	no		page does not name the day; date conflict
 E02389	National Kiss Your Crush Day	calendarr	live	novelty					E		no	guess	not researched
 E02390	National Kiss a Wrestler Day	calendarr	live	novelty					E		no	guess	not researched
 E02391	National Kitchen Klutzes of America Day	calendarr	live	novelty					E		no	guess	not researched
@@ -2449,7 +2449,7 @@ E02431	National Let's Laugh Day	calendarr	live	novelty					E		no	guess	not resea
 E02432	National Letter Writing Day	calendarr	live	novelty					E		no	guess	not researched
 E02433	National Letter to an Elder Day	calendarr	live	novelty					E		no	guess	not researched
 E02434	National Lewis Day	calendarr	live	novelty					E		no	guess	not researched
-E02435	National Librarian Day	calendarr	live	unknown			https://asbaonline.org/read-all-about-it-april-is-the-month-for-national-librarian-day/	news	C	F	2026-12-06		origin unknown; date conflict
+E02435	National Librarian Day	calendarr	live	unknown			https://asbaonline.org/read-all-about-it-april-is-the-month-for-national-librarian-day/	news	C	F	2026-12-06		origin unknown
 E02436	National Library Day	calendarr	live	novelty					E		no	guess	not researched
 E02437	National Licorice Day	calendarr	live	novelty					E		no	guess	not researched
 E02438	National Life Insurance Day	calendarr	live	novelty					E		no	guess	not researched
@@ -2553,10 +2553,10 @@ E02535	National Milk Day	calendarr	live	novelty					E		no	guess	not researched
 E02536	National Mimosa Day	calendarr	live	novelty					E		no	guess	not researched
 E02537	National Mincemeat Day	calendarr	live	novelty					E		no	guess	not researched
 E02538	National Miners Day	calendarr	live	novelty					E		no	guess	not researched
-E02539	National Minnesota Day	calendarr	live	unknown	National Day Calendar	2017	https://www.cbsnews.com/minnesota/video/march-1-is-also-national-minnesota-day-yes-its-a-thing/	news	C	G	2026-12-06		rights claimed: paid-registry
+E02539	National Minnesota Day	calendarr	dropped	unknown	National Day Calendar	2017	https://www.cbsnews.com/minnesota/video/march-1-is-also-national-minnesota-day-yes-its-a-thing/	news	C	G	2026-12-06		rights claimed: paid-registry
 E02540	National Mint Julep Day	calendarr	live	novelty					E		no	guess	not researched
-E02541	National Mississippi Day	calendarr	live	unknown	National Day Calendar (NationalToday.com)	2017	https://oxfordeagle.com/2023/11/30/did-yall-know-it-was-national-mississippi-day/	news	C	G	2026-12-06		rights claimed: paid-registry
-E02542	National Missouri Day	calendarr	live	government	National Day Calendar (Jan 4 date)		https://en.wikipedia.org/wiki/Missouri_Day	wikipedia	C	G	2026-12-06		rights claimed: paid-registry
+E02541	National Mississippi Day	calendarr	dropped	unknown	National Day Calendar (NationalToday.com)	2017	https://oxfordeagle.com/2023/11/30/did-yall-know-it-was-national-mississippi-day/	news	C	G	2026-12-06		rights claimed: paid-registry
+E02542	National Missouri Day	calendarr	dropped	government	National Day Calendar (Jan 4 date)		https://en.wikipedia.org/wiki/Missouri_Day	wikipedia	C	G	2026-12-06		rights claimed: paid-registry
 E02543	National Mitchell Day	calendarr	live	novelty					E		no	guess	not researched
 E02544	National Mofongo Day	calendarr	live	novelty					E		no	guess	not researched
 E02545	National Mojito Day	calendarr	live	novelty					E		no	guess	not researched
@@ -2583,7 +2583,7 @@ E02565	National Name Your Car Day	calendarr	live	novelty					E		no	guess	not res
 E02566	National Name Yourself Day	calendarr	live	novelty					E		no	guess	not researched
 E02567	National Nana Day	calendarr	live	novelty					E		no	guess	not researched
 E02568	National Napping Day	calendarr	live	novelty					E		no	guess	not researched
-E02569	National Nebraska Day	calendarr	live	unknown	National Day Calendar		https://foxnebraska.com/news/local/national-nebraska-day-celebrates-all-things-nebraskan	news	C	G	2026-12-06		rights claimed: paid-registry
+E02569	National Nebraska Day	calendarr	dropped	unknown	National Day Calendar		https://foxnebraska.com/news/local/national-nebraska-day-celebrates-all-things-nebraskan	news	C	G	2026-12-06		rights claimed: paid-registry
 E02570	National Neighbor Day	calendarr	live	unknown	Becky Mattson	1978	https://www.newsjacking.org/events/national-good-neighbor-day/	aggregator	D	F	no		page does not name the day; aggregator only
 E02571	National Neither Snow Nor Rain Day	calendarr	live	novelty					E		no	guess	not researched
 E02572	National New Friends Day	calendarr	live	novelty					E		no	guess	not researched
@@ -2603,7 +2603,7 @@ E02585	National No Splinters Day	calendarr	live	novelty					E		no	guess	not rese
 E02586	National No Sponge Bob Day	calendarr	live	novelty					E		no	guess	not researched
 E02587	National No-Code Day	calendarr	live	novelty					E		no	guess	not researched
 E02588	National Noodle Day	calendarr	live	novelty					E		no	guess	not researched
-E02589	National North Carolina Day	calendarr	live	unknown	National Day Calendar	2017	https://www.wfmynews2.com/article/news/local/did-you-know-its-national-north-carolina-day-recognizes-12-state-to-join-union/83-92cd9209-6f7d-4308-93f8-71a231b2ca9d	news	C	G	2026-12-06		rights claimed: paid-registry
+E02589	National North Carolina Day	calendarr	dropped	unknown	National Day Calendar	2017	https://www.wfmynews2.com/article/news/local/did-you-know-its-national-north-carolina-day-recognizes-12-state-to-join-union/83-92cd9209-6f7d-4308-93f8-71a231b2ca9d	news	C	G	2026-12-06		rights claimed: paid-registry
 E02590	National North Dakota Day	calendarr	live	novelty					E		no	guess	not researched
 E02591	National Nothing Day	calendarr	live	novelty					E		no	guess	not researched
 E02592	National Nougat Day	calendarr	live	novelty					E		no	guess	not researched
@@ -2644,10 +2644,10 @@ E02626	National Oysters Rockefeller Day	calendarr	live	novelty					E		no	guess	n
 E02627	National Pack Your Lunch Day	calendarr	live	novelty					E		no	guess	not researched
 E02628	National Packaging Design Day	calendarr	live	novelty					E		no	guess	not researched
 E02629	National Pajama Day	calendarr	live	novelty					E		no	guess	not researched
-E02630	National Pancake Day (US)	calendarr	live	organization	IHOP		https://investors.dinebrands.com/news-releases/news-release-details/ihop-crowns-first-tuesday-march-national-pancake-day-kicking	founder	B	F	2026-12-06		date conflict
+E02630	National Pancake Day (US)	calendarr	live	organization	IHOP		https://investors.dinebrands.com/news-releases/news-release-details/ihop-crowns-first-tuesday-march-national-pancake-day-kicking	founder	B	F	2026-12-06		provisional date
 E02631	National Panda Day	calendarr	live	novelty					E		no	guess	not researched
 E02632	National Paper Airplane Day	calendarr	live	novelty					E		no	guess	not researched
-E02633	National Paralegal Day	calendarr	live	organization	several paralegal groups (proposal)		https://nala.org/national-paralegal-day-supporting-information-congressional-record/	institution	C	F	2026-12-06		date conflict
+E02633	National Paralegal Day	calendarr	live	organization	several paralegal groups (proposal)		https://nala.org/national-paralegal-day-supporting-information-congressional-record/	institution	C	F	2026-12-06		
 E02634	National Paranormal Day	calendarr	live	novelty					E		no	guess	not researched
 E02635	National Parents as Teachers Day	calendarr	live	government	US Senate (S.Res.570, sponsor Sen. Roy Blunt)	2012	https://www.govinfo.gov/bulkdata/BILLSTATUS/112/sres/BILLSTATUS-112sres570.xml	act	A	A	2026-12-06		
 E02636	National Parfait Day	calendarr	live	novelty					E		no	guess	not researched
@@ -2693,7 +2693,7 @@ E02675	National Peking Duck Day	calendarr	live	novelty					E		no	guess	not resea
 E02676	National Pen Pal Day	calendarr	live	novelty					E		no	guess	not researched
 E02677	National Pencil Day	calendarr	live	novelty					E		no	guess	not researched
 E02678	National Penguin Day	calendarr	merged E03276	novelty					E		no	guess	merged
-E02679	National Pennsylvania Day	calendarr	live	unknown	National Day Calendar	2017	https://billypenn.com/2018/07/20/happy-national-pennsylvania-day-which-is-extremely-fake/	news	C	G	2026-12-06		rights claimed: paid-registry
+E02679	National Pennsylvania Day	calendarr	dropped	unknown	National Day Calendar	2017	https://billypenn.com/2018/07/20/happy-national-pennsylvania-day-which-is-extremely-fake/	news	C	G	2026-12-06		rights claimed: paid-registry
 E02680	National Penuche Fudge Day	calendarr	live	novelty					E		no	guess	not researched
 E02681	National Peppermint Bark Day	calendarr	live	novelty					E		no	guess	not researched
 E02682	National Peppermint Patty Day	calendarr	live	novelty					E		no	guess	not researched
@@ -2978,7 +2978,7 @@ E02960	National Spinach Day	calendarr	live	novelty					E		no	guess	not researche
 E02961	National Splurge Day	calendarr	live	novelty					E		no	guess	not researched
 E02962	National Spoil Your Dog Day	calendarr	live	novelty					E		no	guess	not researched
 E02963	National Sponge Cake Day	calendarr	live	novelty					E		no	guess	not researched
-E02964	National Sports Day	calendarr	live	unknown	Ministry of Youth and Sports (Malaysia)	2015	https://oca.asia/news/3423-malaysian-prime-minister-launches-national-sports-day.html	news	C	F	2026-12-06		date conflict
+E02964	National Sports Day	calendarr	live	unknown	Ministry of Youth and Sports (Malaysia)	2015	https://oca.asia/news/3423-malaysian-prime-minister-launches-national-sports-day.html	news	C	F	2026-12-06		provisional date
 E02965	National Spouses Day	calendarr	live	novelty					E		no	guess	not researched
 E02966	National Spread Joy Day	calendarr	live	novelty					E		no	guess	not researched
 E02967	National Sprinkle Day	calendarr	live	novelty					E		no	guess	not researched
@@ -3088,7 +3088,7 @@ E03070	National Tooth Fairy Day	calendarr	live	novelty					E		no	guess	not resea
 E03071	National Tootsie Roll Day	calendarr	live	novelty					E		no	guess	not researched
 E03072	National Tortellini Day	calendarr	live	novelty					E		no	guess	not researched
 E03073	National Tortilla Chip Day	calendarr	live	novelty					E		no	guess	not researched
-E03074	National Tourism Day	calendarr	live	government	Ministry of Tourism, Government of India		https://newsroomindia.org/government/national-tourism-day-2026-date-meaning-and-the-travel-trends-indians-can-use-this-year/	news	C	F	2026-12-06		date conflict
+E03074	National Tourism Day	calendarr	live	government	Ministry of Tourism, Government of India		https://newsroomindia.org/government/national-tourism-day-2026-date-meaning-and-the-travel-trends-indians-can-use-this-year/	news	C	F	2026-12-06		provisional date
 E03075	National Tourist Appreciation Day	calendarr	live	novelty					E		no	guess	not researched
 E03076	National Trading Card Day	calendarr	live	novelty					E		no	guess	not researched
 E03077	National Trail Mix Day	calendarr	live	novelty					E		no	guess	not researched
@@ -3250,7 +3250,7 @@ E03232	Odd Socks Day	calendarr	live	novelty					E		no	guess	not researched
 E03233	Odie Day	calendarr	live	novelty					E		no	guess	not researched
 E03234	Odunde Festival	calendarr	live	organization	Lois Fernandez and Ruth Arthur (co-founders)	1975	https://whyy.org/articles/odunde-philadelphia-festival-50-years/	news	C	F	2026-12-06		
 E03235	Oglethorpe Day	calendarr	merged E01023	government					E		no	guess	merged
-E03236	Oklahoma Day	calendarr	live	unknown			https://law.justia.com/codes/oklahoma/2022/title-25/section-25-84/	official	C	A	no	L	origin unknown; no page found on check
+E03236	Oklahoma Day	calendarr	live	government			https://www.oklegislature.gov/	official	A	A	no		origin unknown; home page link
 E03237	Oktoberfest	calendarr	live	traditional					E		no	guess	not researched
 E03238	Old Rock Day	calendarr	live	novelty					E		no	guess	not researched
 E03239	Old Time Player Piano Day	calendarr	live	novelty					E		no	guess	not researched
@@ -3322,7 +3322,7 @@ E03304	Please Take My Children To Work Day	calendarr	live	novelty					E		no	gues
 E03305	Plush Animal Lover's Day	calendarr	live	novelty					E		no	guess	not researched
 E03306	Pluto Day	calendarr	live	novelty					E		no	guess	not researched
 E03307	Pluto Demoted Day	calendarr	live	novelty					E		no	guess	not researched
-E03308	Poem In Your Pocket Day	calendarr	live	organization	Office of the Mayor, New York City	2002	https://poets.org/national-poetry-month/poem-your-pocket-day	institution	C	F	2026-12-06		date conflict
+E03308	Poem In Your Pocket Day	calendarr	live	organization	Office of the Mayor, New York City	2002	https://poets.org/national-poetry-month/poem-your-pocket-day	institution	C	F	2026-12-06		provisional date
 E03309	Poetry & The Creative Mind Day	calendarr	live	novelty					E		no	guess	not researched
 E03310	Poetry Break Day	calendarr	live	novelty					E		no	guess	not researched
 E03311	Polar Bear Plunge Day	calendarr	live	novelty					E		no	guess	not researched
@@ -3661,7 +3661,7 @@ E03643	What You Think Upon Grows Day	calendarr	live	novelty					E		no	guess	not 
 E03644	White Day	calendarr	live	novelty					E		no	guess	not researched
 E03645	White Shirt Day	calendarr	live	government	UAW (United Auto Workers)	1948	https://www.legislature.mi.gov/documents/2025-2026/resolutionenrolled/Senate/htm/2025-SER-0007.htm	act	A	A	2026-12-06		
 E03646	Whooping Crane Day	calendarr	live	novelty					E		no	guess	not researched
-E03647	Whooping Crane Festival	calendarr	live	organization	Necedah Lions Club	2001	https://www.whooping-crane-festival.com/	founder	B	F	2026-12-06		date conflict
+E03647	Whooping Crane Festival	calendarr	live	organization	Necedah Lions Club	2001	https://www.whooping-crane-festival.com/	founder	B	F	2026-12-06		provisional date
 E03648	Wife Appreciation Day (National Wife Day)	calendarr	live	novelty					E		no	guess	not researched
 E03649	Wikipedia Day	calendarr	live	organization	Wikipedia community (Wikimedia)		https://www.wikipedia.org/wiki/Wikipedia:DAY	wikipedia	C	C	no	M	no page found on check
 E03650	Wild Foods Day	calendarr	live	novelty					E		no	guess	not researched
@@ -3728,7 +3728,7 @@ E03710	World Essential Workers Day	calendarr	live	unknown	Ja'Nay Ratcliff		https
 E03711	World Family Doctor Day	calendarr	live	organization	WONCA	2010	https://www.globalfamilydoctor.com/News/WorldFamilyDoctorDay-May19.aspx	founder	B	F	2026-12-06		
 E03712	World Farm Animals Day	calendarr	live	unknown	Alex Hershaft (Farm Animal Rights Movement)	1983	https://en.wikipedia.org/wiki/World_Day_for_Farmed_Animals	wikipedia	C	C	2026-12-06		
 E03713	World Financial Planning Day	calendarr	live	organization	Financial Planning Standards Board	2017	https://fpsb.org/news/fpsb-and-its-global-network-to-celebrate-world-financial-planning-day-to-raise-awareness-about-the-value-of-financial-planning/	institution	C	F	2026-12-06		
-E03714	World Fish Migration Day	calendarr	live	unknown	Herman Wanningen (World Fish Migration Foundation)	2014	https://en.wikipedia.org/wiki/World_Fish_Migration_Day	wikipedia	C	C	2026-12-06		date conflict
+E03714	World Fish Migration Day	calendarr	live	unknown	Herman Wanningen (World Fish Migration Foundation)	2014	https://en.wikipedia.org/wiki/World_Fish_Migration_Day	wikipedia	C	C	2026-12-06		provisional date
 E03715	World Flour Day	calendarr	live	novelty					E		no	guess	not researched
 E03716	World Forestry Day	calendarr	merged E04345	un					E		no	guess	merged
 E03717	World Freedom Day	calendarr	live	novelty					E		no	guess	not researched
@@ -3863,7 +3863,7 @@ E03845	Za’atar Day	calendarr	live	novelty					E		no	guess	not researched
 E03846	Zero Inbox Day	calendarr	live	novelty					E		no	guess	not researched
 E03847	Zinfandel Day	calendarr	live	novelty					E		no	guess	not researched
 E03848	e-Day	calendarr	live	novelty					E		no	guess	not researched
-E03849	Administrative Professionals Day	calendarr	live	organization	Charles W. Sawyer (with National Secretaries Association)	1952	https://www.iapcollege.com/administrative-professionals-day/	institution	C	F	2026-12-06		date conflict
+E03849	Administrative Professionals Day	calendarr	live	organization	Charles W. Sawyer (with National Secretaries Association)	1952	https://www.iapcollege.com/administrative-professionals-day/	institution	C	F	2026-12-06		
 E03850	April Fool's Day	calendarr	live	traditional					E		no	guess	not researched
 E03851	Armed Forces Day	calendarr	live	government	US Department of Defense (Secretary Louis Johnson)	1949	https://afd.defense.gov/History/	official	A	A	2026-12-06		
 E03852	Ash Wednesday	calendarr	live	traditional					E		no	guess	not researched
@@ -4136,7 +4136,7 @@ E04118	Eid al-Adha	calendarr	live	traditional					E		no	guess	not researched
 E04119	Eid al-Fitr	calendarr	live	traditional					E		no	guess	not researched
 E04120	Epiphany	calendarr	live	traditional					E		no	guess	not researched
 E04121	Eta Aquariid meteor shower peak (night of May 5–6)	sky	live	natural			IMO 2027 calendar: max May 6 09h UT	official	B	F	no		
-E04122	Father Damien Day	calendarr	live	unknown			https://the.honoluluadvertiser.com/article/2009/Oct/10/br/hawaii91010050.html	news	C	F	no	L	origin unknown; no page found on check
+E04122	Father Damien Day	calendarr	live	government			https://www.capitol.hawaii.gov/	official	A	A	no		origin unknown; home page link
 E04123	Feast Day of Saints Peter and Paul	calendarr	live	traditional					E		no	guess	not researched
 E04124	Feast day of St Bernard	calendarr	live	traditional					E		no	guess	not researched
 E04125	Feast of Our Lady of Guadalupe	calendarr	live	traditional					E		no	guess	not researched
@@ -4198,7 +4198,7 @@ E04180	National Catholic Men’s Conference Day	calendarr	live	unknown			https:/
 E04181	National Christian Day	calendarr	live	novelty					E		no	guess	not researched
 E04182	National Day of Praise and Worship	calendarr	live	organization	Dr. Jonathan Oloyede		https://www.ndopw.com/about-us/	founder	B	F	2026-12-06		
 E04183	National Guadalupe Day	calendarr	live	traditional					E		no	guess	not researched
-E04184	National Prayer Day	calendarr	live	government	Congress (joint resolution of April 17, 1952)	1952	https://www.presidency.ucsb.edu/documents/proclamation-3120-national-day-prayer-1955	act	A	A	2026-12-06		date conflict
+E04184	National Prayer Day	calendarr	live	government	Congress (joint resolution of April 17, 1952)	1952	https://www.presidency.ucsb.edu/documents/proclamation-3120-national-day-prayer-1955	act	A	A	2026-12-06		
 E04185	Navratri begins (approx.)	added	live	traditional					E		no		added by hand, source not recorded
 E04186	Old New Year's Day	calendarr	live	traditional					E		no	guess	not researched
 E04187	Orionid meteor shower peak (night of Oct 20–21)	sky	live	natural			astropixels (Espenak) 2028 calendar: max Oct 21	official	B	F	no		
@@ -4460,14 +4460,14 @@ E04442	World Food Safety Day	calendarr	live	un	United Nations General Assembly	2
 E04443	World Habitat Day	calendarr	live	un	UN General Assembly	1985	https://documents.un.org/doc/resolution/gen/nr0/479/09/pdf/nr047909.pdf	official	A	D	no	M	no page found on check
 E04444	World Health Day	calendarr	live	un	World Health Organization	1948	https://www.who.int/europe/campaigns/world-health-day	founder	B	D	2026-12-06		
 E04445	World Hepatitis Day	calendarr	live	organization	World Hepatitis Alliance	2008	https://www.who.int/europe/campaigns/world-hepatitis-day	official	B	D	no	M	no page found on check
-E04446	World Humanitarian Action Day	calendarr	live	un	United Nations General Assembly	2008	https://www.un.org/en/observances/humanitarian-day	founder	B	D	2026-12-06		date conflict
+E04446	World Humanitarian Action Day	calendarr	dropped	un	United Nations General Assembly	2008	https://www.un.org/en/observances/humanitarian-day	founder	B	D	2026-12-06		date conflict
 E04447	World Humanitarian Day	calendarr	live	un	UN General Assembly	2008	https://www.un.org/en/observances/humanitarian-day	act	A	D	2026-12-06		
 E04448	World Intellectual Property Day	calendarr	live	un	WIPO	2000	https://en.wikipedia.org/wiki/World_Intellectual_Property_Day	wikipedia	C	C	2026-12-06		
 E04449	World Kiswahili Language Day	UN	live	un	UN General Assembly		https://www.un.org/en/observances/list-days-weeks	official	A	D	no		resolution not recorded
 E04450	World Lake Day	UN	live	un	UN General Assembly		https://www.un.org/en/observances/list-days-weeks	official	A	D	no		resolution not recorded
 E04451	World Literacy Day	calendarr	live	un	UNESCO	1966	https://www.unesco.org/en/days/literacy	founder	B	D	2026-12-06		
 E04452	World Malaria Day	calendarr	live	un	World Health Assembly (WHO), resolution WHA60.18	2007	https://apps.who.int/gb/ebwha/pdf_files/WHASSA_WHA60-Rec1/E/reso-60-en.pdf	act	A	D	2026-12-06		
-E04453	World Maritime Day	calendarr	live	un	International Maritime Organization		https://www.historyng.com/events/the-first-world-maritime-day-observed-1978	institution	C	F	2026-12-06		date conflict
+E04453	World Maritime Day	calendarr	live	un	International Maritime Organization		https://www.historyng.com/events/the-first-world-maritime-day-observed-1978	institution	C	F	2026-12-06		
 E04454	World Meditation Day	calendarr	live	organization	coalition of meditators (Miao Hai, Jinbeom, Mugwan)	2024	https://www.un-worldmeditationday.org/about-world-meditation-day/	founder	B	F	2026-12-06		
 E04455	World Mental Health Day	calendarr	live	organization	World Federation for Mental Health	1992	https://www.wfmh.org/wmhday/about.html	founder	B	F	2026-12-06		
 E04456	World Meteorological Day	calendarr	live	un	World Meteorological Organization	1950	https://wmo.int/news/campaigns/world-meteorological-day	founder	B	D	2026-12-06		
@@ -4505,19 +4505,19 @@ E04487	World Wildlife Day	calendarr	live	un	UN General Assembly	2013	https://wil
 E04488	World Youth Skills Day	calendarr	live	un	UN General Assembly	2014	https://www.uncdf.org/article/5886/why-is-the-world-youth-skills-day-so-important	institution	C	F	2026-12-06		
 E04489	Air Force Day	calendarr	live	government	President Harry S. Truman (proclamation)	1948	https://www.trumanlibrary.gov/library/proclamations/2810/air-force-day-1948	act	A	A	2026-12-06		
 E04490	Air Force Reserve Birthday	calendarr	live	government	US Congress (Air Force Reserve, 1948)	1948	https://www.afrc.af.mil/About-Us/History/	official	A	A	no		page does not name the day
-E04491	Alamo Day	calendarr	live	government	Texas Legislature	2025	https://capitol.texas.gov/tlodocs/89R/billtext/pdf/HR00415F.pdf	official	A	A	no	M	no page found on check; date conflict
+E04491	Alamo Day	calendarr	live	government	Texas Legislature	2025	https://capitol.texas.gov/tlodocs/89R/billtext/pdf/HR00415F.pdf	official	A	A	no	M	no page found on check
 E04492	Alaska Day	calendarr	live	government	Alaska Territorial Legislature	1917	https://gov.alaska.gov/today-is-alaska-day-a-state-holiday-monday-oct-18/	official	A	A	2026-12-06		
-E04493	Alvin C. York Day	calendarr	live	unknown			https://www.va.gov/tennessee-valley-health-care/stories/a-celebration-for-an-american-hero-sergeant-alvin-c-york/	official	C	A	no	L	origin unknown; no page found on check
-E04494	American Citizenship Day	calendarr	live	government	US Congress (Public Law 261)	1952	https://www.trumanlibrary.gov/library/proclamations/2984/citizenship-day-1952	act	A	A	2026-12-06		date conflict
+E04493	Alvin C. York Day	calendarr	live	government			https://www.capitol.tn.gov/	official	A	A	no		origin unknown; home page link
+E04494	American Citizenship Day	calendarr	live	government	US Congress (Public Law 261)	1952	https://www.trumanlibrary.gov/library/proclamations/2984/citizenship-day-1952	act	A	A	2026-12-06		
 E04495	American Indian Citizenship Day	calendarr	live	government	US Congress (Indian Citizenship Act of 1924)	1924	https://www.delawarenation-nsn.gov/american-indian-citizenship-day-june-2-2023/	official	A	A	2026-12-06		
 E04496	American Indian Heritage Day	calendarr	live	government	Congress (Native American Heritage Day Act, 2009)	2009	https://www.bia.gov/celebrate-native-american-heritage	official	A	A	2026-12-06		
-E04497	Arbor Day	calendarr	live	government	J. Sterling Morton	1872	https://history.nebraska.gov/happy-birth-arbor-earth-day/	official	A	A	2026-12-06		date conflict
+E04497	Arbor Day	calendarr	live	government	J. Sterling Morton	1872	https://history.nebraska.gov/happy-birth-arbor-earth-day/	official	A	A	2026-12-06		
 E04498	Arizona Statehood Day	calendarr	live	government	US President William Howard Taft (proclamation admitting Arizona to the Union, 1912)	1912	https://www.presidency.ucsb.edu/documents/proclamation-1180-admitting-arizona-the-union	act	A	A	no		page does not name the day
 E04499	Army Birthday	calendarr	live	government	Second Continental Congress	1775	https://www.army.mil/article/283996/14_june_1775_250th_anniversary_of_the_infantry_and_the_u_s_army	official	A	A	2026-12-06		
 E04500	Army Day	calendarr	live	government	Military Order of the World War	1928	https://retireenews.org/2016/04/06/the-origins-of-army-day/	news	C	F	2026-12-06		
 E04501	Army Reserve Birthday	calendarr	live	government	US Congress	1908	https://www.army.mil/standto/archive_2017-04-20/	official	A	A	2026-12-06		
 E04502	Asiatic Fleet Memorial Day	calendarr	live	government	President George W. Bush (Proclamation 7448)	2001	https://www.govinfo.gov/content/pkg/STATUTE-115/pdf/STATUTE-115-Pg2648.pdf	act	A	A	2026-12-06		
-E04503	Assassination of Abraham Lincoln	calendarr	live	government	Andrew Johnson	1865	https://www.presidency.ucsb.edu/documents/proclamation-129-day-fasting-humiliation-and-mourning-for-the-death-president-lincoln	act	A	A	no		page does not name the day; date conflict
+E04503	Assassination of Abraham Lincoln	calendarr	live	government	Andrew Johnson	1865	https://www.presidency.ucsb.edu/documents/proclamation-129-day-fasting-humiliation-and-mourning-for-the-death-president-lincoln	act	A	A	no		page does not name the day
 E04504	Bill of Rights Day	calendarr	live	government	Franklin D. Roosevelt	1941	https://www.presidency.ucsb.edu/documents/proclamation-2524-bill-rights-day	act	A	A	2026-12-06		
 E04505	Black Friday	calendarr	live	novelty					E		no	guess	not researched
 E04506	Bunker Hill Day	calendarr	live	government	Massachusetts General Court		https://malegislature.gov/Laws/GeneralLaws/PartI/TitleI/Chapter4/Section7	act	A	A	2026-12-06		
@@ -4542,9 +4542,9 @@ E04524	Evacuation Day in Boston	calendarr	merged E04523	unknown					E		no		not i
 E04525	Fourth of July	calendarr	dropped	unknown					E		no		not in origin.tsv
 E04526	Frederick Douglass Day	calendarr	live	government	New Jersey Legislature	2021	https://pub.njleg.gov/bills/2020/JR21/3_.HTM	act	A	A	2026-12-06		
 E04527	General Pulaski Memorial Day	calendarr	live	government	US Congress	1929	https://en.wikipedia.org/wiki/General_Pulaski_Memorial_Day	wikipedia	C	C	2026-12-06		
-E04528	George Washington's Birthday	calendarr	live	government	US Congress	1879	https://www.archives.gov/legislative/features/washington	official	A	A	2026-12-06		date conflict
+E04528	George Washington's Birthday	calendarr	live	government	US Congress	1879	https://www.archives.gov/legislative/features/washington	official	A	A	2026-12-06		
 E04529	Giving Tuesday	calendarr	live	organization	92nd Street Y (Henry Timms)	2012	https://en.wikipedia.org/wiki/GivingTuesday	wikipedia	C	C	2026-12-06		
-E04530	Gold Star Spouses Day	calendarr	live	unknown			https://trumpwhitehouse.archives.gov/briefings-statements/statement-press-secretary-gold-star-wives-day	official	C	A	no	L	origin unknown; no page found on check
+E04530	Gold Star Spouses Day	calendarr	live	government			https://www.congress.gov/	official	A	A	no		origin unknown; home page link
 E04531	Harriet Tubman Day	calendarr	live	government	President George H. W. Bush (Proclamation 6107)	1990	https://www.presidency.ucsb.edu/documents/proclamation-6107-harriet-tubman-day-1990	act	A	A	2026-12-06		
 E04532	Hawaii Flag day	calendarr	live	government	Hawaii State Legislature (HB 2475, Act 82)	2022	https://mauinow.com/2022/07/18/state-designates-july-31-a-special-day-of-observance-remembering-la-ho%CA%BBiho%CA%BBi-ea/	news	C	F	no		page does not name the day
 E04533	Hawaii Statehood Day	calendarr	live	government	Hawaii State Legislature		https://en.wikipedia.org/wiki/Statehood_Day_(Hawaii)	wikipedia	C	C	2026-12-06		
@@ -4555,14 +4555,14 @@ E04537	K-9 Veterans Day	calendarr	merged E04559	unknown					E		no		not in origin
 E04538	Kamehameha Day	calendarr	live	government	Hawaii State Legislature		https://law.justia.com/codes/hawaii/title-1/chapter-8/section-8-1/	act	A	A	2026-12-06		
 E04539	Korean War	calendarr	live	government	US President George H.W. Bush	1990	https://www.presidency.ucsb.edu/documents/proclamation-6150-korean-war-remembrance-day-1990	act	A	A	2026-12-06		
 E04540	Law Day	calendarr	live	government	President Dwight D. Eisenhower (proclamation)	1958	https://en.wikipedia.org/wiki/Law_Day_(United_States)	wikipedia	C	C	2026-12-06		
-E04541	Lei Day	calendarr	live	government	State of Hawaii (HRS 8-13)		https://www.honolulu.gov/dpr/wp-content/uploads/sites/34/2023/11/leiday_docs/Brief_History_of_Lei_Day.pdf	official	A	A	no	M	no page found on check
+E04541	Lei Day	calendarr	live	government	State of Hawaii (HRS 8-13)		https://www.capitol.hawaii.gov/	official	A	A	no		home page link
 E04542	Leif Erikson Day	calendarr	live	government	US Congress (joint resolution, 1964)	1964	https://www.presidency.ucsb.edu/documents/proclamation-3610-leif-erikson-day-1964	act	A	A	2026-12-06		
 E04543	Lincoln's Birthday	calendarr	live	government	State legislatures (Illinois first, 1870)	1870	https://www.nbcchicago.com/news/local/when-is-lincolns-birthday-observed-what-to-know-about-the-illinois-state-holiday/3668792/	news	C	F	2026-12-06		
-E04544	Loyalty Day	calendarr	live	government	US Congress (joint resolution, signed by President Eisenhower)	1958	https://usc-cdn.house.gov/statutes/pl/85/529.pdf	official	A	A	no	H	no page found on check
+E04544	Loyalty Day	calendarr	live	government	US Congress (joint resolution, signed by President Eisenhower)	1958	https://uscode.house.gov/	official	A	A	no		home page link
 E04545	Malcolm X Day	calendarr	live	unknown	City of Berkeley	1979	https://en.wikipedia.org/wiki/Malcolm_X_Day	wikipedia	C	C	2026-12-06		
 E04546	March on Washington	calendarr	live	unknown	Bayard Rustin and A. Philip Randolph	1963	https://en.wikipedia.org/wiki/March_on_Washington	wikipedia	C	C	2026-12-06		
 E04547	Marine Corps Birthday	calendarr	live	government	Commandant John A. Lejeune (Marine Corps Order 47)	1921	https://www.military.com/marine-corps-birthday/history-of-the-marine-corps-birthday-celebration.html	news	C	F	2026-12-06		
-E04548	Martin Luther King’s Birthday	calendarr	live	government	US Congress (Public Law 98-144, signed by Reagan)	1983	https://kinginstitute.stanford.edu/king-national-holiday	institution	C	F	2026-12-06		date conflict
+E04548	Martin Luther King’s Birthday	calendarr	live	government	US Congress (Public Law 98-144, signed by Reagan)	1983	https://kinginstitute.stanford.edu/king-national-holiday	institution	C	F	2026-12-06		
 E04549	May Day	calendarr	live	traditional					E		no	guess	not researched
 E04550	Moon Landing Anniversary	calendarr	live	novelty					E		no	guess	not researched
 E04551	Mummer's Parade	calendarr	live	traditional					E		no	guess	not researched
@@ -4582,7 +4582,7 @@ E04564	Native American Day (CA and NV)	calendarr	live	government	California Gove
 E04565	Navy Birthday	calendarr	live	government	Chief of Naval Operations Adm. Elmo Zumwalt	1972	https://allhands.navy.mil/Features/Navy-Birthday/	official	A	A	2026-12-06		
 E04566	Navy Day	calendarr	live	unknown	Navy League of the United States	1922	https://en.wikipedia.org/wiki/Navy_Day	wikipedia	C	C	2026-12-06		
 E04567	Navy Reserve Birthday	calendarr	live	government	US Congress (Naval Reserve Force, 1915)	1915	https://en.wikipedia.org/wiki/United_States_Navy_Reserve	wikipedia	C	C	no		page does not name the day
-E04568	Nevada Day	calendarr	live	government	Nevada Legislature		https://www.gov.nv.gov/proclamations/nevada-day/	official	A	A	2026-12-06		date conflict
+E04568	Nevada Day	calendarr	live	government	Nevada Legislature		https://www.gov.nv.gov/proclamations/nevada-day/	official	A	A	2026-12-06		
 E04569	Old Inauguration Day	calendarr	live	traditional					E		no	guess	not researched
 E04570	Paczki Day (Shrove Tuesday, Fat Tuesday)	calendarr	merged E03889	unknown					E		no		not in origin.tsv
 E04571	Patriots' Day	calendarr	live	government	Massachusetts Governor Frederic Greenhalge	1894	https://www.boston.com/culture/boston-marathon/2023/04/16/how-patriots-day-became-holiday-massachusetts-battle-lexington-concord-boston-marathon-red-sox/	news	C	F	2026-12-06		
@@ -4593,7 +4593,7 @@ E04575	Presidential Inauguration Day	added	live	unknown			https://en.wikipedia.o
 E04576	Prince Kuhio Day	calendarr	live	government	Territory of Hawaii legislature (Prince Kuhio Day)	1949	https://en.wikipedia.org/wiki/Prince_K%C5%ABhi%C5%8D_Day	wikipedia	C	C	2026-12-06		
 E04577	Purple Heart Day	calendarr	live	government	George Washington	1782	https://history.army.mil/Research/Reference-Topics/Purple-Heart/	official	A	A	no		page does not name the day
 E04578	Rhode Island Independence Day	calendarr	live	government	Rhode Island General Assembly (P.L. 1908, ch. 1591)	1908	https://webserver.rilegislature.gov/Statutes/TITLE25/25-2/25-2-1.htm	act	A	A	2026-12-06		
-E04579	Rosa Parks Day	calendarr	live	government	Michigan Legislature (Public Act 28 of 1997)	1997	https://legislature.mi.gov/documents/1997-1998/publicact/htm/1997-PA-0028.htm	act	A	A	2026-12-06		date conflict
+E04579	Rosa Parks Day	calendarr	live	government	Michigan Legislature (Public Act 28 of 1997)	1997	https://legislature.mi.gov/documents/1997-1998/publicact/htm/1997-PA-0028.htm	act	A	A	2026-12-06		
 E04580	Schwenkfelder Thanksgiving	calendarr	live	traditional					E		no	guess	not researched
 E04581	Seneca Falls Convention	calendarr	live	organization	Local Quakers, Elizabeth Cady Stanton, Lucretia Mott	1848	https://en.wikipedia.org/wiki/Seneca_Falls_Convention	wikipedia	C	C	no		page does not name the day
 E04582	Small Business Saturday	calendarr	live	government	American Express	2010	https://www.sba.gov/about-sba/organization/observances/small-business-saturday/	official	A	A	2026-12-06		
@@ -4611,7 +4611,7 @@ E04593	U.S. Coast Guard Reserve Birthday	calendarr	live	government	US Congress (
 E04594	USMC Day	calendarr	merged E04547	unknown					E		no		not in origin.tsv
 E04595	USO Day	calendarr	live	government	Lyndon B. Johnson (US President)	1965	https://www.presidency.ucsb.edu/documents/proclamation-3695-uso-day	act	A	A	2026-12-06		
 E04596	Uncle Sam Day	calendarr	live	novelty					E		no	guess	not researched
-E04597	V-J Day	calendarr	live	government	US President Harry S. Truman (announced V-J Day, 1945)	1945	https://www.war.gov/Multimedia/Experience/VJ-Day/	official	A	A	2026-12-06		date conflict
+E04597	V-J Day	calendarr	live	government	US President Harry S. Truman (announced V-J Day, 1945)	1945	https://www.war.gov/Multimedia/Experience/VJ-Day/	official	A	A	2026-12-06		
 E04598	V.I. Emancipation Day	calendarr	live	government	Virgin Islands Legislature (V.I. Code)		https://law.justia.com/codes/virgin-islands/2019/title-1/chapter-11/171/	act	A	A	2026-12-06		
 E04599	VFW Day	calendarr	live	organization	Veterans of Foreign Wars of the United States	1899	https://www.vfw.org/media-and-events/latest-releases/archives/2026/9/the-vfw-enters-127th-year-continuing-the-fight-for-veterans	founder	B	F	2026-12-06		
 E04600	Vermont Town Meeting Day	calendarr	live	government	Vermont General Assembly (state statute)		https://legislature.vermont.gov/statutes/section/01/007/00371	act	A	A	2026-12-06		
