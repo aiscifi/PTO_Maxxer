@@ -151,7 +151,7 @@ button, input, select { font: inherit; color: inherit; }
 .phandle.flip svg { transform: scaleX(-1); }
 @media (max-width: 900px) { .desk { grid-template-columns: minmax(0, 1fr); grid-template-areas: "main" "left"; } .gcol { display: none; } }
 /* PTO-114 (Lief, chats 68 and 69): a phone swipes between four panes one screen wide, PTO Maxxer, Calendar, Config and Events, and opens
-   on PTO Maxxer. .desk is the row of panes, a sideways scroller with CSS scroll snap; the tab row sticks at its left edge and follows the
+   on Calendar (PTO-348, chat 76; on PTO Maxxer until v1.0.b). .desk is the row of panes, a sideways scroller with CSS scroll snap; the tab row sticks at its left edge and follows the
    pane in view, and a tap on a tab goes there. Each pane scrolls up and down on its own; the page itself does not scroll. Screen only: a
    printed page keeps the stacked layout. */
 @media screen and (max-width: 900px) {
@@ -998,7 +998,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
       <div class="pane" data-p="max">
       <!-- PTO-303 (Lief, chat 66): PTO Days heads the PTO Maxxer tab; its accrual fold is PTO Accruals in Advanced -->
       <details class="panel" data-g="max" id="p-days" open>
-        <summary><h2 class="ph"><span class="pht"><span id="h-days">PTO Days</span></span><span class="sctl phr"><button type="button" class="sdef" id="pdef" title="Put Days and Carryover back to not entered, as the page opens">Reset</button></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht"><span id="h-days">PTO Days</span></span><span class="sctl phr"><button type="button" class="sdef" id="pdef" title="Reset PTO Days: clear every PTO day on the calendar, and put Days, Carryover and Days to Use back as the page opens">Reset</button></span></h2></summary>
         <div class="meter" id="meter" role="group" aria-label="PTO balance"></div>
         <p class="pnote" id="pin-startn" hidden></p>
         <button type="button" class="sumline sumbtn" id="sumpd" title="Open PTO Request Details"></button>   <!-- PTO-320 (Lief, chat 68): the summary of PTO Request Details; a click opens the Print window there -->
@@ -1006,7 +1006,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
       <!-- PTO-315 (Lief, chat 68): Auto Maxxer and PTO Maxxer are panels of their own, each with its Reset (one panel with folds since PTO-291).
            PTO Maxxer holds the cards; the first year has no divider, each later year shown has a divider with its year (p-sug<year>, made by the script) -->
       <details class="panel auto" data-g="max" id="auto" open>
-        <summary><h2 class="ph"><span class="pht"><span id="h-auto">Auto Maxxer</span></span><span class="sctl phr"><button type="button" class="sdef" id="aureset" title="Reset Auto Maxxer: remove the days Auto-plan placed and set Days to Use to All">Reset</button></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht"><span id="h-auto">Auto Maxxer</span></span></h2></summary>
         <div class="ypills au4" id="au-strat" role="group" aria-label="Strategy"></div>
         <div class="aun" id="au-ns"></div>
       </details>
