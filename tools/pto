@@ -6,7 +6,7 @@ and the git hooks in tools/hooks refuse a commit that breaks its rules.
 
   pto orient                      what a new session needs to know, in one screen
   pto check                       validate the record; exit 1 on any fault
-  pto new --cat C --ver V --item "..." [--use U] [--effort E] [--note N]
+  pto new --cat C --ver V --item "..." [--use U] [--effort E] [--note N] [--group G]
   pto set PTO-009 status=Done [version=0.4] [item="..."] [note="..."] ...
   pto log PTO-009 "entry title" [--body TEXT | body on stdin]
   pto close-version 0.3           move that version's finished rows to the closed tab
@@ -33,11 +33,14 @@ LEDGER = os.path.join(ROOT, "publishes.tsv")
 LEDGER_HEAD = "label\tcommit\tartifact\tdate"
 
 COLS = ["ID", "Category", "Version", "Order", "Status", "Tab", "Item",
-        "Usefulness", "Effort", "Legacy ID", "Note"]
+        "Usefulness", "Effort", "Legacy ID", "Note", "Group", "Prelim Value", "Prelim Effort"]
+# Before chat 78 the table had no Group or Prelim columns; a file with that header still reads, the new columns empty.
+LEGACY_COLS = COLS[:11]
 CATS = ["UX", "Planner", "Calendar", "Export", "Release", "Maintenance", "Research"]
 STATUSES = ["Open", "In progress", "Done", "Rejected", "Merged"]
 FINISHED = ["Done", "Rejected", "Merged"]
-TABS = ["backlog", "closed"]
+TABS = ["backlog", "v2_3_features", "closed"]
+FUTURE_TAB = "v2_3_features"   # Lief, chat 78: open rows at 2.0 and later live on their own tab
 NOTE_MAX = 200
 ID_PAT = r"PTO-(?:\d{3}|X\d{2})"
 ID_RE = re.compile("^" + ID_PAT + "$")
@@ -71,16 +74,17 @@ def parse_rows(text):
     if not lines:
         return [], ["backlog.tsv is empty"]
     errs = []
-    if lines[0].split("\t") != COLS:
+    head = lines[0].split("\t")
+    if head not in (COLS, LEGACY_COLS):
         errs.append("backlog.tsv header must be exactly: " + " | ".join(COLS))
         return [], errs
     rows = []
     for n, line in enumerate(lines[1:], start=2):
         parts = line.split("\t")
-        if len(parts) != len(COLS):
-            errs.append("line %d: %d fields, expected %d" % (n, len(parts), len(COLS)))
+        if len(parts) != len(head):
+            errs.append("line %d: %d fields, expected %d" % (n, len(parts), len(head)))
             continue
-        rows.append(dict(zip(COLS, parts)))
+        rows.append(dict(zip(COLS, parts + [""] * (len(COLS) - len(head)))))
     return rows, errs
 
 
@@ -135,6 +139,13 @@ def clean(value, field):
     except UnicodeEncodeError:
         die("%s must be plain ASCII (use - for a dash, -> for an arrow)" % field)
     return value.strip()
+
+
+def home_tab(r):
+    """The tab an unfinished row belongs on: 2.0 and later on v2_3_features, the rest on backlog."""
+    if r["Status"] in FINISHED and r["Tab"] == "closed":
+        return "closed"
+    return FUTURE_TAB if r["Version"] != "-" and ver_key(r["Version"])[0] >= 2 else "backlog"
 
 
 def find(rows, pid):
@@ -244,7 +255,10 @@ def cmd_new(a):
     r = {"ID": pid, "Category": a.cat, "Version": a.ver, "Order": "", "Status": "Open",
          "Tab": "backlog", "Item": clean(a.item, "item"),
          "Usefulness": clean(a.use, "usefulness"), "Effort": clean(a.effort, "effort"),
-         "Legacy ID": "", "Note": clean(a.note, "note")}
+         "Legacy ID": "", "Note": clean(a.note, "note"), "Group": clean(a.group, "group"),
+         "Prelim Value": "", "Prelim Effort": ""}
+    if VER_RE.match(a.ver):
+        r["Tab"] = home_tab(r)
     if not r["Item"]:
         die("--item is empty")
     rows.append(r)
@@ -257,7 +271,8 @@ def cmd_new(a):
 
 FIELDS = {"category": "Category", "version": "Version", "order": "Order", "status": "Status",
           "tab": "Tab", "item": "Item", "usefulness": "Usefulness",
-          "effort": "Effort", "note": "Note"}
+          "effort": "Effort", "note": "Note", "group": "Group",
+          "prelim_value": "Prelim Value", "prelim_effort": "Prelim Effort"}
 
 
 def cmd_set(a):
@@ -273,8 +288,11 @@ def cmd_set(a):
         r[FIELDS[k]] = clean(v, k)
         if k == "order" and r["Order"] and not r["Order"].isdigit():
             die("order must be a whole number, or empty to clear it")
+    keys = [p.split("=", 1)[0] for p in a.pairs]
     if r["Status"] not in FINISHED and r["Tab"] == "closed":
-        r["Tab"] = "backlog"
+        r["Tab"] = home_tab(r)
+    elif "version" in keys and "tab" not in keys and r["Tab"] != "closed":
+        r["Tab"] = home_tab(r)
     # PTO-247: the row is checked before anything is written, so a bad value never reaches backlog.tsv
     bad = [m for m, ok in (("Status '%s' not in %s" % (r["Status"], STATUSES), r["Status"] in STATUSES),
                            ("Version '%s' is not N.N (or -)" % r["Version"], bool(VER_RE.match(r["Version"]))),
@@ -535,19 +553,30 @@ def cmd_report(a):
              % (today(), cur or "none", latest_tag() or "none")],
             ["The record is backlog.tsv plus decisions/<ID>.md in the repository; this workbook is a view of it."],
             ["Backlog tab: current work, sorted by version, then Lief's order of work (Order), then ID. Done rows move to the Closed tab when their version closes or on Lief's word (chat 65)."],
+            ["v2_3_features tab: open rows at 2.0 and later (Lief, chat 78), by Group. Group, Prelim Value and Prelim Effort are Claude's preliminary triage (docs/reviews/triage-2.0-3.0.md); Usefulness and Effort are the earlier ratings."],
             ["Closed tab: Done rows, and rejected and merged rows."],
             ["Changes tab: every feature commit, oldest first. Type is add, update, remove or record."],
             ["Detail column: the file holding the options considered, the decision, and what was rejected."]]
+    fhead = ["ID", "Category", "Version", "Status", "Group", "Prelim Value", "Prelim Effort", "Item",
+             "Usefulness", "Effort", "Note", "Detail", "Legacy ID"]
+    fwidths = [10, 12, 9, 10, 22, 13, 13, 62, 12, 10, 70, 24, 10]
+
+    def fline(r):
+        return [r["ID"], r["Category"], r["Version"], r["Status"], r["Group"], r["Prelim Value"],
+                r["Prelim Effort"], r["Item"], r["Usefulness"], r["Effort"], r["Note"],
+                "decisions/%s.md" % r["ID"], r["Legacy ID"]]
+    future = sorted([r for r in rows if r["Tab"] == FUTURE_TAB], key=lambda r: (r["Group"] or "~", sort_key(r)))
     sheets = [
         ("Backlog", head, [line(r) for r in rows if r["Tab"] == "backlog"], widths),
+        (FUTURE_TAB, fhead, [fline(r) for r in future], fwidths),
         ("Closed", head, [line(r) for r in rows if r["Tab"] == "closed"], widths),
         ("Changes", ["Date", "Publish", "ID", "Type", "Change"],
          [list(c) for c in ch], [12, 12, 10, 9, 90]),
         ("How to read", ["About this workbook"], info, [120]),
     ]
     write_xlsx(OUT, sheets)
-    print("wrote out/pto-planner-backlog.xlsx: %d backlog, %d closed, %d change(s)"
-          % (len(sheets[0][2]), len(sheets[1][2]), len(ch)))
+    print("wrote out/pto-planner-backlog.xlsx: %d backlog, %d v2_3_features, %d closed, %d change(s)"
+          % (len(sheets[0][2]), len(sheets[1][2]), len(sheets[2][2]), len(ch)))
     if a.since:
         print("changes since %s:" % a.since)
         for date, pub, pid, typ, text in changes(a.since):
@@ -671,6 +700,7 @@ def main():
     p.add_argument("--use", default="")
     p.add_argument("--effort", default="")
     p.add_argument("--note", default="")
+    p.add_argument("--group", default="")
     p.set_defaults(fn=cmd_new)
     p = sub.add_parser("set")
     p.add_argument("id")

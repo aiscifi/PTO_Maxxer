@@ -118,5 +118,7 @@ Fields: Category is UX, Planner, Calendar, Export, Release, Maintenance or Resea
 Open, In progress, Done, Rejected or Merged. Version is N.N, or `-` for a row never scheduled.
 Order is Lief's order of work inside a version (`pto set PTO-016 order=1`; `order=` clears it); rows sort by it,
 then by ID.
-Tab is `backlog` or `closed`; finished rows stay on `backlog` until `pto close-version` moves them
-(the batch rule). IDs are permanent and never reused.
+Tab is `backlog`, `v2_3_features` or `closed`. An open row at 2.0 or later lives on `v2_3_features` (Lief, chat 78);
+`pto new` and a `pto set version=` put it there or back. Finished rows stay on their tab until `pto close-version`
+moves them (the batch rule). Group, Prelim Value and Prelim Effort (`group=`, `prelim_value=`, `prelim_effort=`) are
+the chat 78 triage of the 2.0 and 3.0 rows (`docs/reviews/triage-2.0-3.0.md`). IDs are permanent and never reused.
