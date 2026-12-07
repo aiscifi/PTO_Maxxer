@@ -16,6 +16,8 @@ For each row, in order:
    write the remaining rows with attest_kind none and note "search limit", and stop.
 2. WebFetch the single best result. Prefer: a law, resolution or proclamation; the UN's page; the founding organization's own
    page; a Wikipedia article (then also fetch the source it cites for the day, if linked); news. At most 2 fetches a row.
+   If a fetch is refused or asks for approval (a redirect to another host, en.m.wikipedia.org included), do not retry
+   or follow it: fetch the next search result instead, or record the row as none.
 3. Decide from what the fetched page says, not from memory.
 
 Write /home/claude/pto_maxxer/docs/data-sources/provenance-run/out_NN.tsv, tab-separated, header:
