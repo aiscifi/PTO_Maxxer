@@ -25,7 +25,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <!-- PTO-031 (chat 76): what a search or AI engine reads without running the page. A data block: nothing runs, nothing is fetched. The FAQ, robots.txt, sitemap.xml and llms.txt are build/static/. -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PTO Maxxer","url":"https://ptomaxxer.com/","description":"PTO Maxxer turns your paid time off into the longest breaks it can, by planning around weekends, holidays and your employer's days off. Free, and it runs entirely in your browser.","image":"https://ptomaxxer.com/og-image.png","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"en-US","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["One-click plans from four strategies: Balanced, Weekends, Weeks and Extended","Holiday break cards that show the days off gained for each PTO day","US federal holidays, bank and state office schedules for 2027 and 2028","Weekly, 9/80, 2-2-3, 4/4, 24/48 and 48/96 work schedules","PTO accrual by pay cycle, with carryover","Three plans kept side by side, saved to a file","HR request text, iCalendar and Google Calendar export","No account; nothing entered is sent anywhere"]}</script>
-<!-- PTO-032 (chat 73): the typefaces are in the page (build/vendor/fonts, written in by assemble.py); nothing is fetched. -->
+<!-- PTO-032 (chat 73): the typefaces are in the page (build/vendor/fonts, written in by assemble.py); nothing is fetched. PTO-330: on ptomaxxer.com they are files of the same host. -->
 <style>/*FONTS*/</style>
 <style>
 /* Layout: planner desk — fixed header; controls on the left, the year in the middle, your PTO and the selected day on the right; each column scrolls on its own (wide screens). */
@@ -301,6 +301,10 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 /* PTO-209 (Lief, chat 47): the cards of one break sit in a tinted band, under the break's title and its figures (patterns row 41) */
 .sugrun { margin: 12px -6px 0; padding: 6px 6px 8px; border-radius: var(--r); background: color-mix(in srgb, var(--streak) 24%, var(--surface)); box-shadow: inset 0 0 0 2px var(--streak); }   /* PTO-316 (Lief, chat 68): the box reads as one set: tint 24% (was 12%) and a 2px break-green outline */
 .sugrun .sughead:first-of-type { margin-top: 8px; }
+/* PTO-334 (Lief, chat 77; review U4): text on the band to 4.5:1. A quarter of --ink is mixed into each color: light 5.1 to 5.7:1, dark 5.0 to 5.9:1 (it was 3.75 to 4.3, dark 4.04) */
+.sugrun .runh span, .sugrun .sughead .x { color: color-mix(in srgb, var(--ink) 25%, var(--muted)); }
+.sugrun .runh span i { color: color-mix(in srgb, var(--ink) 25%, var(--streak)); }
+.sugrun .sughead { color: color-mix(in srgb, var(--ink) 25%, var(--c-legal)); }
 .runh { display: flex; flex-direction: column; gap: 1px; }
 .runh b { font-family: var(--f-body); font-size: 13px; font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
 .runh span { font-family: var(--f-body); font-size: 12px; color: var(--muted); }

@@ -1160,7 +1160,7 @@ function refreshYear() {
     const bk = holAt(i), cls = ["day"], pd = AC.pay.get(i), pv = pd ? pd.v : undefined, ah = AC.ahead.has(i);
     if (pd) cls.push("pay"); if (ah) cls.push("ahead");
     { const v = !pd ? "" : pv < 0 ? `${-pv} short` : `${pv} left`; if (btn._p !== v) { btn._p = v; btn.children[4].textContent = v; btn.children[4].className = "pchip" + (pd && pv < 0 ? " r" : ""); } }
-    const acNote = (ah ? "\nPTO ahead of accrual" : "") + (pd ? `\nPayday: ${plural(pv, "day")} left (${numShow(pd.got)} ${AC.acc ? "accrued" : "available"}, ${pd.used} used)` : "");
+    const acNote = (ah ? "\nPTO ahead of accrual" : "") + (pd ? `\nPayday: ${pv < 0 ? `${-pv} short` : `${pv} left`} (${numShow(pd.got)} ${AC.acc ? "accrued" : "available"}, ${pd.used} used)` : "");
     if (bk) cls.push("legal"); else if (dayOff(i)) cls.push("off"); if (!bk && MAND.has(i)) cls.push("leave");
     if (PTO.has(i)) cls.push("pto"); if (PRE.has(i)) cls.push("pre"); if (inStreak.has(i)) { cls.push("str"); if (inStreak.has(i + 1) && isOff(i + 1) && dowOf(i) !== 6 && CELLS.has(i + 1) && dateOf(i).getMonth() === dateOf(i + 1).getMonth()) cls.push("strj"); if (inStreak.has(i - 1) && isOff(i) && dowOf(i - 1) !== 6 && CELLS.has(i - 1) && dateOf(i - 1).getMonth() === dateOf(i).getMonth()) cls.push("strl"); }
     if (at(i).some(e => e.pers)) cls.push("pers");
@@ -1856,7 +1856,7 @@ function renderSum() {
       + `<span class="st" title="Days off per PTO day"><span class="n">${mult(offDays, nPto)}</span><span class="l">per PTO day</span></span>`
       + (over.length ? `<span class="sub warn">${over.map(y => `${plural(-B2[y].left, "PTO day")} over your ${y} balance`).join(" \u00b7 ")}</span>` : "")
       + (nAhead ? `<span class="sub warn">${plural(nAhead, "PTO day")} ${nAhead === 1 ? "is" : "are"} ahead of accrual</span>` : "")
-    : `<span class="sub">Pick workdays on the calendar or extend a break in PTO Maxxer. Your totals show here.</span>`;
+    : `<span class="sub">Pick a strategy in Auto Maxxer, or pick workdays on the calendar. Your totals show here.</span>`;   // PTO-335 (Lief, chat 77)
   sum.classList.toggle("over", over.length > 0 || nAhead > 0); pd.innerHTML = sum.innerHTML; pd.classList.toggle("over", sum.classList.contains("over"));
   for (const id of ["req-copy-me", "req-print-me"]) $(id).disabled = !bl.length;
 }
@@ -1993,9 +1993,10 @@ const latin1 = t => t.replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g,
 let jspdf = null;
 function loadPdfLib() {
   if (window.jspdf) return Promise.resolve(window.jspdf);
-  return jspdf || (jspdf = new Promise((ok, no) => { const s = document.createElement("script");   // PTO-032: the library is in the page
-    s.textContent = document.getElementById("lib-jspdf").textContent; document.head.appendChild(s);
-    if (window.jspdf) ok(window.jspdf); else { jspdf = null; no(); } }));
+  return jspdf || (jspdf = new Promise((ok, no) => { const s = document.createElement("script"), src = document.getElementById("lib-jspdf").dataset.src;
+    const done = () => { if (window.jspdf) ok(window.jspdf); else { jspdf = null; no(); } };
+    if (src) { s.src = src; s.onload = done; s.onerror = () => { jspdf = null; no(); }; document.head.appendChild(s); return; }   // PTO-330: on ptomaxxer.com a file of the same host
+    s.textContent = document.getElementById("lib-jspdf").textContent; document.head.appendChild(s); done(); }));   // PTO-032: the library is in the page
 }
 async function printPdf(k) {
   try {

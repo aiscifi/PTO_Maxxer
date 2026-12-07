@@ -1,7 +1,8 @@
 #!/bin/sh
 # Deploys a published page to ptomaxxer.com. Usage: tools/deploy <label>     e.g. tools/deploy v0.8.71
 # The label must be in publishes.tsv (published to the preview artifact and checked there). It rebuilds that commit in a
-# temporary worktree with the label written in, so site/index.html is byte for byte the page the artifact got; writes it
+# temporary worktree with the label written in; from PTO-330 (chat 77) the typefaces and jsPDF are files of the host (PTO_SITE=1), so
+# site/index.html is the artifact's page less those two, which tools/deploy copies beside it; writes it
 # to site/ with the files of build/static, adds a line to deploys.tsv and stages them. Then commit "chore: deploy <label>", git pull --rebase origin main,
 # git push origin main. Cloudflare deploys on the push (build watch path site/*). The steps around it: .claude/skills/pto-deploy.
 set -e
@@ -13,11 +14,16 @@ commit="$(awk -F'\t' -v l="$label" '$1==l {print $2}' "$top/publishes.tsv")"
 [ -z "$(git -C "$top" status --porcelain)" ] || { echo "deploy: the working tree is not clean; commit first" >&2; exit 1; }
 tmp="$(mktemp -d)"; trap 'git -C "$top" worktree remove --force "$tmp" >/dev/null 2>&1 || rm -rf "$tmp"' EXIT
 git -C "$top" worktree add -q --detach "$tmp" "$commit"
-(cd "$tmp/build" && PTO_LABEL="$label" bash build.sh >/dev/null)
+(cd "$tmp/build" && PTO_SITE=1 PTO_LABEL="$label" bash build.sh >/dev/null)
 grep -q "BUILD_RAW = \"$label\"" "$tmp/build/pto-planner.html" || { echo "deploy: the label is not in the built page" >&2; exit 1; }
 cp "$tmp/build/pto-planner.html" "$top/site/index.html"
 # PTO-031: the files beside the page (the FAQ, robots.txt, sitemap.xml, llms.txt) are kept in build/static and reach site/ only here, so they go live with a deploy and not with the commit that writes them.
 if [ -d "$tmp/build/static" ]; then cp "$tmp/build/static/"* "$top/site/"; fi
+# PTO-330: the files the page names when built with PTO_SITE=1 (an earlier label writes them into the page and ignores these)
+if grep -q 'data-src="/jspdf.umd.min.js"' "$top/site/index.html"; then
+  mkdir -p "$top/site/fonts"; cp "$tmp/build/vendor/fonts/"*.woff2 "$tmp/build/vendor/fonts/"OFL-*.txt "$top/site/fonts/"
+  cp "$tmp/build/vendor/jspdf.umd.min.js" "$tmp/build/vendor/jspdf-LICENSE.txt" "$top/site/"
+fi
 sha="$(sha256sum "$top/site/index.html" | cut -d' ' -f1)"
 [ -f "$top/deploys.tsv" ] || printf 'label\tcommit\tsha256\tdate\n' > "$top/deploys.tsv"
 printf '%s\t%s\t%s\t%s\n' "$label" "$commit" "$sha" "$(date +%Y-%m-%d)" >> "$top/deploys.tsv"
