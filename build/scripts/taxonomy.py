@@ -110,6 +110,16 @@ def closings():
             c['add'].append([r['name'], days])
     return out
 meta['closings'] = closings()
+# PTO-261 (Lief, chat 77): About's Attributions, the sites whose pages attest an event (provenance.tsv: live, a URL, not an
+# aggregator), by kind of source and then by count. Tier A is laws, governments and the UN; B an originator's own page; the rest C.
+def attributions():
+    import re, collections
+    G = {k: collections.Counter() for k in 'ABC'}
+    for r in tsv('../source/provenance.tsv'):
+        if r['status'] == 'live' and r['attest'].startswith('http') and r['kind'] not in ('', 'none', 'aggregator'):
+            G[r['tier'] if r['tier'] in 'AB' else 'C'][re.sub(r'^https?://(www\.)?([^/]+).*', r'\2', r['attest']).lower()] += 1
+    return [[k, sorted(G[k].items(), key=lambda x: (-x[1], x[0]))] for k in 'ABC']
+meta['attr'] = attributions()
 for b in meta['bank']:
     b['of'] = next((r['observed_of'] for r in BANK if r['id'] == b['id']), '') or b['id']
 dump = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))

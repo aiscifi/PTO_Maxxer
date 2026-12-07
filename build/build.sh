@@ -5,7 +5,8 @@
 cd "$(dirname "$0")"   # PTO-250: runs from any folder
 set -eo pipefail   # PTO-246: a failed step stops the build before the id registry is copied back to source/events.tsv
 mkdir -p work && find work -mindepth 1 ! -name data2.js -delete && cp source/* work/   # data2.js (tracked) stays until the build replaces it
-(cd work && python3 ../scripts/build.py > /dev/null && python3 ../scripts/taxonomy.py | tail -1)
+(cd work && python3 ../scripts/build.py > /dev/null)
 cp work/events.tsv source/events.tsv   # PTO-155: the id registry is kept
-(cd source && python3 ../scripts/provenance.py)   # PTO-122: provenance.tsv, one row per event (not read by the page yet)
+(cd source && python3 ../scripts/provenance.py)   # PTO-122: provenance.tsv, one row per event; PTO-261: About's Attributions read it
+(cd work && python3 ../scripts/taxonomy.py | tail -1)
 python3 scripts/assemble.py
