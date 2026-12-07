@@ -1,0 +1,11 @@
+# PTO-330 (Lief, chat 77): kept here and copied to site/ by tools/deploy, so a change goes live with a deploy. The typefaces and jsPDF
+# are files of the same host ('self'); data: fonts stay allowed so an earlier label can be redeployed.
+# PTO-029 (Lief, chat 73): "nothing leaves the browser" is enforced, not only promised. The page may run its own inline script
+# and styles and its embedded fonts; it may not connect, fetch, load or submit anywhere. Save, Open, Copy, Print, PDF, Export,
+# the mailto link and outside links are downloads, file reads, the clipboard or navigation, which this policy does not block.
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; manifest-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+  Cache-Control: no-cache

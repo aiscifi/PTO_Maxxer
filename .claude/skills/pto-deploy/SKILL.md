@@ -8,7 +8,7 @@ description: Deploy a published PTO Maxxer page to ptomaxxer.com and verify it. 
 a label already published and checked on the artifact. Cloudflare serves the Worker `pto-maxxer` (`wrangler.jsonc`, static
 assets in `site/`) and deploys on a push to main that changes `site/*` or `wrangler.jsonc`.
 
-1. The working tree is clean. `tools/deploy <label>` rebuilds that label's commit, writes `site/index.html`, adds the line to
+1. The working tree is clean. `tools/deploy <label>` rebuilds that label's commit (from PTO-330 the typefaces and jsPDF as files of the host), writes `site/index.html`, adds the line to
    `deploys.tsv`, stages both and prints the sha256.
 2. Commit `chore: deploy <label>`, `git pull --rebase origin main`, `git push origin main`.
 3. Verify once Cloudflare's build is done (a minute or two): `https://ptomaxxer.com/` serves the printed sha256, the
@@ -17,5 +17,5 @@ assets in `site/`) and deploys on a push to main that changes `site/*` or `wrang
 4. Bring `STATE.md` level (the deployed label) and push. Tell Lief the label and the result of step 3.
 
 Rollback: `tools/deploy <earlier label>`, or Cloudflare's dashboard (the Worker, Deployments, roll back).
-`_headers` holds the security policy that enforces "nothing leaves the browser": a change to the page that needs a new
+`build/static/_headers` (copied to `site/` at a deploy, PTO-330) holds the security policy that enforces "nothing leaves the browser": a change to the page that needs a new
 source (a font file, an image, a script) needs a line there too, or the browser refuses it.
