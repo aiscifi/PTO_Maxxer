@@ -15,7 +15,7 @@ it at 60 lines. Last updated: 12/06/2026, chat 76 (v1.0.c).
 ## Where the work stands
 
 1. PTO-221 (validated chat 65): a state's Employer Holidays schedule reads `build/source/state_closings.tsv` (incorp.com).
-2. PTO-122 (0.9 since chat 65): origin search complete (chat 55), `build/source/origin.tsv`, not read by the build; license column held.
+2. PTO-122 (1.0, chat 74): steps 1 to 5 done, data only: `provenance.tsv` per event, `attest.tsv` (887 of 1,168 verified), `licenses.tsv`.
 3. PTO-218 (2.0) is the scheduled pull; West Virginia was rechecked 12/06/2026: the official site is back, no date changed (`WV.fix3.tsv`). 4. Chat 57 (v0.7.77): PTO-263 curation rows 1772 to 1796; Discovery Day is Yukon's alone (untag action, row 1771).
    PTO-241 (v0.7.78): past PTO days stay; the HR request lists today on; wholly past cards are not listed. No 0.7 row is open.
 5. PTO-309 (v0.8.50): the page is a full document and `list_files`' sha256 equals publish-prep's again (v0.8.h to v0.8.49 were wrapped).
@@ -41,10 +41,10 @@ it at 60 lines. Last updated: 12/06/2026, chat 76 (v1.0.c).
 
 ## Waiting on Lief
 
-The sweep, on his word. PTO-122 held until these settle. The chat 75 project review (`docs/reviews/project-review-1.0.md`): its rows are PTO-328 to 344; open at 1.0 and not built: PTO-330, 332 to 335; PTO-332 and 333 reverse parts of PTO-306 and PTO-095. Chat 76: his word to deploy v1.0.c (the page and `build/static/`); after it, both Print texts on the iPhone with no grey box (PTO-329), Rich Results Test and the sitemap in Search Console (PTO-031). Offered: PTO Maxxer's own Reset removed (PTO-349); "verified" and "set" in llms.txt's catalog line (PTO-031).
+The sweep, on his word. The chat 75 project review (`docs/reviews/project-review-1.0.md`): its rows are PTO-328 to 344; open at 1.0 and not built: PTO-330, 332 to 335; PTO-332 and 333 reverse parts of PTO-306 and PTO-095. Chat 76: his word to deploy v1.0.c (the page and `build/static/`); after it, both Print texts on the iPhone with no grey box (PTO-329), Rich Results Test and the sitemap in Search Console (PTO-031). Offered: PTO Maxxer's own Reset removed (PTO-349); "verified" and "set" in llms.txt's catalog line (PTO-031).
+PTO-122 and 261: 54 date verdicts, 24 rights claims and step 6 (the display) wait on him: `docs/data-sources/provenance-review.md`.
 
 Build order 1 to 5 done (v0.8.c to v0.8.h); 6. A sweep: `docs/patterns.md`, `docs/ux-invariants.md`, `docs/page-notes.md`, the phone layouts.
-
 Behind these: steps 2 to 12 of `docs/reviews/external-review-0.8.md` and its eight step-3 answers. PTO-230 ended with PTO-267 (Done).
 
 ## Known gaps
