@@ -87,7 +87,8 @@ function install() {
     return p.ev.some(([k]) => k === i) ? p.id : null; };
   T.remPto = id => document.querySelector(`#pers-list .ptoadd[data-id="${id}"]`).click();
   T.remOn = id => document.querySelector(`#pers-list .ptoadd[data-id="${id}"]`).getAttribute("aria-pressed") === "true";
-  T.pre = (a, b) => { const f = i => { const d = dateOf(i); return `${pad(d.getMonth() + 1)}/${pad(d.getDate())}/${String(d.getFullYear()).slice(2)}`; }; $("pre-a").value = f(a); $("pre-b").value = b == null ? "" : f(b); $("pre-form").requestSubmit(); };
+  T.pre = (a, b) => { const f = i => { const d = dateOf(i); return `${pad(d.getMonth() + 1)}/${pad(d.getDate())}/${String(d.getFullYear()).slice(2)}`; }; if ($("bo-pto").getAttribute("aria-pressed") !== "true") $("bo-pto").click();   // PTO-338: the entry row of Blackout Dates, PTO on
+    for (const [id, v] of [["bo-a", f(a)], ["bo-b", b == null ? "" : f(b)]]) { $(id).value = v; $(id).dispatchEvent(new Event("input", { bubbles: true })); } $("bo-go").click(); };
   T.auto = (k, n) => { for (const y of YEARS) { const inp = $("au-n" + y); inp.value = n == null ? inp.max : String(n); inp.dispatchEvent(new Event("input", { bubbles: true })); } document.querySelector(`#au-strat button[data-k="${k}"]`).click(); };   // PTO-319: no result line to return   // PTO-278: the pill runs it
   T.undo = () => { const p = document.querySelector('#au-strat button[aria-pressed="true"]'); if (!p) return false; p.click(); return true; };   // PTO-284: the picked pill, clicked again, is Reset
   T.clear = () => { const c = $("adef"); c.click(); if (!c.dataset.arm) return false; c.click(); return true; };   // K7: the PTO Maxxer Reset, armed then confirmed (the PTO Requests Reset is gone since v0.8.41, PTO-113)

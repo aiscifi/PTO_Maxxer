@@ -681,3 +681,10 @@ taken at once only when no plan holds data. Print: `printOff` on `afterprint` an
 Gone: `autoSay`, `autoBreak`, `holKind`, `modeLabel`, `#st-note`, `startEarly`, `#au-msg`'s CSS. `.ics` lines fold at 75 octets (`fold` in `calFile`).
 Head: one `script[type="application/ld+json"]` (WebApplication). `build/static/` (robots.txt, sitemap.xml, llms.txt, faq.html) is copied to
 `site/` by `tools/deploy`, not by the build; `site/_headers` covers /faq (inline style only, no script).
+
+**v1.0.b (chat 76, PTO-338, PTO-331, PTO-329).** `#p-special` is titled Blackout Dates: `.mpills` (`#mp-teacher`, `#mp-manu`; no `#mp-custom`), `#mand-list.mlist`, `#pre-err`.
+`renderPre` draws the whole list from `preRuns()` (PTO on) and `S.mand.list` (PTO off) in date order, then the entry row (`#bo-name`, `#bo-a`, `#bo-b`, `#bo-pto`,
+`#bo-go`; `SXD` holds what is typed, in memory). `preDays(a, b, own)` is the old form's checks. `renderMand` only paints the pills. A mand row may carry `t`
+(teacher, manu); `S.mand.k` is derived (`mandNorm`); the default is an empty list, and a blank row or `k: "custom"` in a stored plan is dropped on load. `MAND_MAX` 24.
+Gone: `#sx-pre`, `#sx-mand`, `SX`, `sxPaint`, `#pre-form`, `#pre-a`, `#pre-b`, `#pre-list`, `#mand`, `#mand-note`, `#mand-add`, `mandChanged`, `pickMand`. `T.pre` in the
+page test types into the entry row. Print: `body.printreq #reqwin::backdrop { display: none }`. Head: `og:image`, `summary_large_image`, three icon links to files of `build/static/`.

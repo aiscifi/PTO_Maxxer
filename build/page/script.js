@@ -94,7 +94,7 @@ const aLink = (l, text) => `<a href="${esc(themed(l.url))}" target="_blank" rel=
 const S = {
   weekOff: DAYNAMES.map(d => META.defaults.weekOff.includes(d)),
   week2: null,   // PTO-012: null on a weekly schedule; on a two-week one, the days off of the odd weeks (weekOff holds the even weeks)
-  mand: { k: "custom", list: [{ name: "Break", a: "", b: "" }] },   // PTO-012: Mandated days off. k is the pill (teacher, manu, custom); PTO-130: never empty, see mandNorm. list holds { name, a, b }, a and b as yyyy-mm-dd or ""
+  mand: { k: null, list: [] },   // PTO-012: leave and shutdown breaks. list holds { name, a, b, t }: a and b as yyyy-mm-dd or "", t the pill that filled the row in (teacher, manu) or absent; k is the first pill that is on (mandNorm), kept for files of v1.0.a and before
   rot: null,     // PTO-012: null, or a rotation { k: a key of ROT, start: the day number of a first day on }; while set it replaces the weeks
   bank: Object.fromEntries(BANK.map(h => [h.id, h.def])),
   // PTO-095: each year keeps its own ledger: days for the year and an opening carryover. null is "not entered" (see balIn).
@@ -134,7 +134,7 @@ const PRE = new Set(), PRENAME = new Map();   // PRENAME: a run's own title, key
 const LEAF = new Map(), EVS = new Map(), T_ON = 3, T_OFF = 4;
 // PTO-190 (Lief, chat 40): Official is a state any event can take -- an employer's paid day off that is not a US holiday. EVS holds 1
 // for it. OFFEV: day -> the event that is Official there, on the first day of each run of its dates only (a multi-day event gives
-// one day; Special PTO covers more). Such a day is a day off, as a holiday that is on in Employer Holidays is. OFFKEPT: the holder of PTO placed
+// one day; Blackout Dates covers more). Such a day is a day off, as a holiday that is on in Employer Holidays is. OFFKEPT: the holder of PTO placed
 // by hand on such a day, put back when the event leaves Official. US_CAL: the federal holidays at On Calendar (labelled workdays).
 const T_OFFICIAL = 1, OFFEV = new Map(), OFFKEPT = new Map(), US_CAL = new Set();
 // PTO-185 (Lief, chats 53 and 54): STD holds the days off of the state chosen in Employer Holidays that are ticked there, day -> event.
@@ -548,10 +548,10 @@ function buildPkg() {
 }
 // PTO-012: Your Schedule. Weekly shows one row. 9/80 shows two: the top row is always the week
 // that holds today, the bottom row the week after, and the pattern repeats every two weeks.
-// PTO-130: a selected pill always has entry fields. With no rows left, that is Custom and one blank row.
-function mandNorm() { if (!S.mand.list.length) S.mand = { k: "custom", list: [{ name: "Break", a: "", b: "" }] }; }
+// PTO-338: a pill is on while a row it filled in is in the list. (PTO-130's Custom pill and its blank row are gone: the entry row is not in the list.)
+function mandNorm() { S.mand.k = ["teacher", "manu"].find(k => S.mand.list.some(r => r.t === k)) || null; }
 function schedChanged() { mandNorm(); mandBuild(); prune(); renderSchedule(); baseChanged(); }
-function schedDefault() { S.weekOff = DAYNAMES.map(d => META.defaults.weekOff.includes(d)); S.week2 = null; S.rot = null; schedChanged(); }   // PTO-149: Leave/Shutdown lives in Special PTO now and is not this Reset's to clear
+function schedDefault() { S.weekOff = DAYNAMES.map(d => META.defaults.weekOff.includes(d)); S.week2 = null; S.rot = null; schedChanged(); }   // PTO-149: Leave/Shutdown lives in Blackout Dates and is not this Reset's to clear
 function pickSched(k) {
   // A rotation starts with tomorrow as the first day on; a first day on already chosen is kept from pill to pill.
   if (ROT[k]) { S.rot = { k, start: S.rot ? S.rot.start : TODAY_I + 1 }; schedChanged(); return; }
@@ -562,69 +562,29 @@ function pickSched(k) {
     if (now) { S.weekOff = other; S.week2 = cur; } else { S.weekOff = cur; S.week2 = other; } }
   schedChanged();
 }
-// PTO-012: Mandated days off. A Teacher or Manufacturer pill fills in its breaks from mandated.tsv;
-// the user then edits them, and the pill stays as chosen. Custom starts an empty list of the user's
-// own. Pressing the chosen pill again clears the list (Lief, chat 26), as does removing the last break.
-let mandFocus = false;
-const mandPreset = k => META.mandated.filter(m => m.set === k).map(m => ({ name: m.name, a: m.a, b: m.b }));
-// The list is the user's own work once it differs from what its pill filled in; a pill that would
-// throw that away asks for a second click first, as Clear all does (Lief, chat 26).
-const mandChanged = () => { const M = S.mand; if (!M.k) return false;
-  return M.k === "custom" ? M.list.length > 1 || M.list.some(r => r.a || r.b || r.name !== "Break") : JSON.stringify(M.list) !== JSON.stringify(mandPreset(M.k)); };
-const disarmMand = () => { for (const k of ["teacher", "manu", "custom"]) { const b = $("mp-" + k); if (!b.dataset.arm) continue; delete b.dataset.arm; b.removeAttribute("aria-label"); clearTimeout(b.t); mandNote(false); } };
-// The section's own note line carries the prompt, so nothing moves and it is read where the click was.
-const MAND_NOTE = "Leave, or days your employer closes. They cost no PTO.";
-const mandNote = on => { const n = $("mand-note"); n.textContent = on ? "Click Confirm to discard your changes." : MAND_NOTE; n.classList.toggle("warn", on); };
+// PTO-012, PTO-338 (Lief, chat 76): the Teacher and Manufacturer pills. A press fills in that set's breaks from mandated.tsv,
+// each row marked as the set's (t); the user then edits them. A press on a pill that is on takes its rows out again, after a
+// second press to confirm. Rows the user typed, and rows turned to PTO, are not the pill's and stay.
+const mandPreset = k => META.mandated.filter(m => m.set === k).map(m => ({ name: m.name, a: m.a, b: m.b, t: k }));
+const mandOn = k => S.mand.list.some(r => r.t === k);
+const disarmMand = () => { for (const k of ["teacher", "manu"]) { const b = $("mp-" + k); if (!b.dataset.arm) continue; delete b.dataset.arm; b.removeAttribute("aria-label"); clearTimeout(b.t); } };
 function mandClick(k, ev) {
   ev.stopPropagation();
-  const b = $("mp-" + k);
-  if (b.dataset.arm || !mandChanged()) { disarmMand(); pickMand(k); return; }
+  const b = $("mp-" + k), on = mandOn(k), armed = !!b.dataset.arm;
   disarmMand();
-  b.dataset.arm = 1; b.setAttribute("aria-label", "Confirm replacing your breaks"); mandNote(true); b.t = setTimeout(disarmMand, 6000);
-}
-function pickMand(k) {
-  if (S.mand.k === k) S.mand = { k: null, list: [] };
-  else if (k === "custom") { S.mand = { k, list: [{ name: "Break", a: "", b: "" }] }; mandFocus = true; }
-  else S.mand = { k, list: mandPreset(k) };
+  if (on && !armed) { b.dataset.arm = 1; b.setAttribute("aria-label", `Confirm removing the ${k === "teacher" ? "Teacher" : "Manufacturer"} breaks`); b.t = setTimeout(disarmMand, 6000); return; }
+  S.mand.list = on ? S.mand.list.filter(r => r.t !== k) : [...S.mand.list, ...mandPreset(k)].slice(0, MAND_MAX);
   schedChanged();
 }
-// ---------- PTO-149: Special PTO ----------
-// One panel, two pills: Pre-approved (PTO-132's entry) and Leave/Shutdown (PTO-012's). Which block shows is a view,
-// like an open panel: in memory only.
-let SX = "pre";
-function sxPaint() {
-  const n = { pre: preRuns().length, mand: S.mand.list.filter(mandOk).length }, lab = { pre: "Pre-approved", mand: "Leave/Shutdown" };
-  for (const k of ["pre", "mand"]) { const b = $("sx-" + k); b.textContent = lab[k] + (n[k] ? ` \u00b7 ${n[k]}` : ""); b.setAttribute("aria-pressed", SX === k); }
-  $("sx-pre-box").hidden = SX !== "pre"; $("mand").hidden = SX !== "mand";
-}
-for (const k of ["pre", "mand"]) $("sx-" + k).addEventListener("click", ev => { ev.stopPropagation(); SX = k; disarmMand(); sxPaint(); });
-const spanTxt = (a, b) => rng(a, b, dy);   // PTO-232
-function renderMand() {
-  const M = S.mand, el = $("mand-list"); el.innerHTML = "";
-  sxPaint();
-  for (const k of ["teacher", "manu", "custom"]) $("mp-" + k).setAttribute("aria-pressed", (M.k || "custom") === k);   // PTO-130: Custom is the pill in force until a preset is picked
-  M.list.forEach((r, x) => {
-    const row = document.createElement("div"); row.className = "mrow";
-    const field = (key, label, cls) => { const inp = document.createElement("input"); inp.type = "text"; inp.className = cls; inp.setAttribute("aria-label", label);
-      if (key === "name") { inp.maxLength = 24; inp.value = r.name; } else { inp.maxLength = 10; inp.placeholder = "mm/dd/yy"; inp.inputMode = "numeric"; inp.value = mandShow(r[key]); maskOn(inp); }   // the slashes go in as you type, as in the pre-existing fields (Lief, chat 30)
-      inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); inp.blur(); } });
-      inp.addEventListener("change", () => { const v = inp.value.trim();
-        if (key === "name") r.name = v || "Break";
-        else { // Not a date, or a first day after the last day: outlined, left as typed and not applied.
-          const iso = v ? mandParse(v) : "", other = mandIdx(key === "a" ? r.b : r.a), me = iso ? mandIdx(iso) : null;
-          const bad = iso === null || (me !== null && other !== null && (key === "a" ? me > other : me < other));
-          if (bad) { inp.setAttribute("aria-invalid", "true"); inp.title = iso === null ? "Enter a date as mm/dd/yy" : "The first day must be on or before the last day"; return; }
-          r[key] = iso; }
-        schedChanged(); });
-      return inp; };
-    const to = document.createElement("span"); to.textContent = "to";
-    const del = document.createElement("button"); del.type = "button"; del.className = "mdel"; del.textContent = "\u00d7"; del.title = "Remove this break"; del.setAttribute("aria-label", `Remove ${r.name}`);
-    del.addEventListener("click", () => { M.list.splice(x, 1); if (!M.list.length) M.k = null; schedChanged(); });
-    row.append(field("name", "Name of the break", "mname"), field("a", `${r.name}: first day, mm/dd/yy`, "mdate"), to, field("b", `${r.name}: last day, mm/dd/yy`, "mdate"), del);
-    el.appendChild(row);
-  });
-  if (mandFocus) { mandFocus = false; el.lastChild?.querySelector(".mdate")?.focus(); }
-}
+const MAND_MAX = 24;
+// ---------- PTO-338 (Lief, chat 76): Blackout Dates (Special PTO, PTO-149, until v1.0.a) ----------
+// One list, drawn by renderPre. A row is a break that is already set: its name, first day, last day, whether it uses PTO, and an x.
+// PTO on is a run of pre-approved days (PRE, PTO-132: the workdays of the range; its name is PRENAME). PTO off is a leave or a
+// shutdown (S.mand.list, PTO-012). The PTO pill moves a row from one to the other. The last row is the entry row (SXD, in
+// memory only): Enter, or its button, adds it and leaves a new empty row.
+const SXD = { name: "", a: "", b: "", pto: true };
+let sxFocus = "";
+function renderMand() { for (const k of ["teacher", "manu"]) $("mp-" + k).setAttribute("aria-pressed", mandOn(k)); }
 let schedSig = "week";
 const LOPEN = new Set();   // PTO-290: the Employer Holidays year folds open
 function renderSchedule() {
@@ -2247,12 +2207,12 @@ $("st-today").addEventListener("click", ev => { ev.stopPropagation(); startToday
   maskOn(inp);
   inp.addEventListener("blur", () => { if (!inp.hasAttribute("aria-invalid")) renderStart(); }); }
 
-// ---------- PTO-132: pre-existing PTO ----------
-// Typed as a date or a range (06/21/27-06/25/27), in every mode. Only workdays are kept; nothing before the
-// starting date is taken, but a day already past on the real calendar is, because it did use the balance. A day
-// that was picked as PTO becomes pre-existing. The list shows runs: days joined across the days off between them.
+// ---------- PTO-132: pre-approved PTO ----------
+// A day or a range, in every mode. Only workdays are kept; nothing before the starting date is taken, but a day already past
+// on the real calendar is, because it did use the balance. A day that was picked as PTO becomes pre-approved. The list shows
+// runs: days joined across the days off between them.
 const PRE_T = "Pre-approved PTO", preName = r => PRENAME.get(r.a) || PRE_T;
-const preErr = (m, el) => { $("pre-err").textContent = m; for (const k of ["pre-a", "pre-b"]) $(k).removeAttribute("aria-invalid"); if (m) (el || $("pre-a")).setAttribute("aria-invalid", "true"); };
+const preErr = m => { $("pre-err").textContent = m; };
 function preRuns() {
   const out = [];
   for (const k of [...PRE].sort((a, b) => a - b)) { const r = out[out.length - 1];
@@ -2260,35 +2220,88 @@ function preRuns() {
     if (joined) { r.b = k; r.days.push(k); } else out.push({ a: k, b: k, days: [k] }); }
   return out;
 }
-function renderPre() {
-  const ul = $("pre-list"), runs = preRuns(); ul.innerHTML = "";
-  for (const k of [...PRENAME.keys()]) if (!runs.some(r => r.a === k)) PRENAME.delete(k);   // a title goes with its run
-  for (const r of runs) {
-    const li = document.createElement("li"), t = document.createElement("span"), x = document.createElement("button"), n = r.days.length;
-    t.textContent = spanTxt(r.a, r.b) + (n > 1 ? ` \u00b7 ${n} days` : "") + (PRENAME.has(r.a) ? ` \u00b7 ${PRENAME.get(r.a)}` : "");
-    x.type = "button"; x.className = "x"; x.textContent = "\u00d7"; x.title = "Remove"; x.setAttribute("aria-label", `Remove ${t.textContent}`);
-    x.addEventListener("click", () => { r.days.forEach(k => PRE.delete(k)); ptoChanged(); });
-    li.append(t, x); ul.appendChild(li);
-  }
-  sxPaint();
-}
-$("pre-form").addEventListener("submit", ev => {
-  ev.preventDefault();
-  const A = $("pre-a"), Bx = $("pre-b"), va = A.value.trim(), vb = Bx.value.trim(); if (!va && !vb) { preErr(""); return; }
-  const a = mandParse(va), b = vb ? mandParse(vb) : a;
-  if (!a) return preErr("Enter the first day as mm/dd/yy.", A);
-  if (!b) return preErr("Enter the last day as mm/dd/yy, or leave it empty for a single day.", Bx);
+// The workdays a range (two yyyy-mm-dd) would add as pre-approved, or why it adds none and which field says so. own: the days
+// of the run being re-dated, which do not count as already entered.
+function preDays(a, b, own) {
+  if (!a) return { err: "Enter the first day as mm/dd/yy.", f: "a" };
+  if (!b) return { err: "Enter the last day as mm/dd/yy, or leave it empty for a single day.", f: "b" };
   const ia = startIdx(a), ib = startIdx(b);
-  if (ia === null || ib === null) return preErr(`The calendar runs ${idxShow(0)} to ${idxShow(NDAYS - 1)}.`, ia === null ? A : Bx);
-  if (ib < ia) return preErr("The last day is before the first.", Bx);
-  if (ST !== null && ia < ST) return preErr(`Nothing before your starting date, ${idxShow(ST)}.`, A);
-  if (ib - ia > 184) return preErr("A range can cover six months at most.", Bx);
-  const days = []; for (let k = ia; k <= ib; k++) if (!dayOff(k) && !PRE.has(k)) days.push(k);
-  if (!days.length) return preErr(ia === ib && PRE.has(ia) ? "That day is already entered." : "No workdays there: non-workdays, holidays, or days already entered.", A);
-  days.forEach(k => { PRE.add(k); unput(k); }); A.value = ""; Bx.value = ""; preErr(""); ptoChanged();
-  see(CELLS.get(days[0]), { block: "center", behavior: "smooth" });
-});
-for (const k of ["pre-a", "pre-b"]) { maskOn($(k)); $(k).addEventListener("input", () => { if ($("pre-err").textContent) preErr(""); }); }
+  if (ia === null || ib === null) return { err: `The calendar runs ${idxShow(0)} to ${idxShow(NDAYS - 1)}.`, f: ia === null ? "a" : "b" };
+  if (ib < ia) return { err: "The last day is before the first.", f: "b" };
+  if (ST !== null && ia < ST) return { err: `Nothing before your starting date, ${idxShow(ST)}.`, f: "a" };
+  if (ib - ia > 184) return { err: "A range can cover six months at most.", f: "b" };
+  const days = []; for (let k = ia; k <= ib; k++) if (!dayOff(k) && (!PRE.has(k) || (own && own.has(k)))) days.push(k);
+  if (!days.length) return { err: ia === ib && PRE.has(ia) ? "That day is already entered." : "No workdays there: non-workdays, holidays, or days already entered.", f: "a" };
+  return { days };
+}
+function renderPre() {
+  const el = $("mand-list"), runs = preRuns(); el.innerHTML = "";
+  for (const k of [...PRENAME.keys()]) if (!runs.some(r => r.a === k)) PRENAME.delete(k);   // a title goes with its run
+  const rows = [...runs.map(r => ({ pto: true, r, a: r.a, name: preName(r) })), ...S.mand.list.map(r => ({ pto: false, r, a: mandIdx(r.a), name: r.name }))]
+    .sort((x, y) => (x.a ?? Infinity) - (y.a ?? Infinity));   // by first day; a row with no first day last
+  const field = (cls, label, val, ph) => { const i = document.createElement("input"); i.type = "text"; i.className = cls; i.setAttribute("aria-label", label); i.value = val;
+    if (cls === "mname") { i.maxLength = 24; i.placeholder = ph; } else { i.maxLength = 10; i.placeholder = "mm/dd/yy"; i.inputMode = "numeric"; maskOn(i); }   // the slashes go in as you type (Lief, chat 30)
+    return i; };
+  const pill = (on, what) => { const b = document.createElement("button"); b.type = "button"; b.className = "ptoadd" + (on ? " on" : ""); b.textContent = "PTO"; b.setAttribute("aria-pressed", on);
+    b.title = on ? "Uses PTO days. Click for time off that costs no PTO" : "Costs no PTO. Click to count its workdays as PTO"; b.setAttribute("aria-label", `${what}: ${on ? "uses PTO days" : "costs no PTO"}. Change`); return b; };
+  const bad = (inp, m) => { inp.setAttribute("aria-invalid", "true"); preErr(m); };
+  for (const x of rows) {
+    const r = x.r, row = document.createElement("div"); row.className = "mrow" + (x.pto ? " pre" : "");
+    const nm = field("mname", "Name of the break", x.name, "Break"), A = field("mdate", `${x.name}: first day, mm/dd/yy`, x.pto ? idxShow(r.a) : mandShow(r.a)), B = field("mdate", `${x.name}: last day, mm/dd/yy`, x.pto ? idxShow(r.b) : mandShow(r.b));
+    const P = pill(x.pto, x.name), del = document.createElement("button"); del.type = "button"; del.className = "mdel"; del.textContent = "\u00d7"; del.title = "Remove this break"; del.setAttribute("aria-label", `Remove ${x.name}`);
+    for (const i of [nm, A, B]) i.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); i.blur(); } });
+    if (x.pto) {
+      nm.addEventListener("change", () => { const v = nm.value.trim(); if (v && v !== PRE_T) PRENAME.set(r.a, v.slice(0, 40)); else PRENAME.delete(r.a); ptoChanged(); });
+      // A new first or last day: the run's days go and the workdays of the new range come. A range that adds none is outlined and not applied.
+      const redate = () => { const va = A.value.trim(), vb = B.value.trim(), a = mandParse(va), res = preDays(a, vb ? mandParse(vb) : a, new Set(r.days));
+        if (res.err) return bad(res.f === "b" ? B : A, res.err);
+        const name = PRENAME.get(r.a); PRENAME.delete(r.a); r.days.forEach(k => PRE.delete(k)); res.days.forEach(k => { PRE.add(k); unput(k); }); if (name) PRENAME.set(res.days[0], name);
+        preErr(""); ptoChanged(); };
+      A.addEventListener("change", redate); B.addEventListener("change", redate);
+      P.addEventListener("click", () => { if (S.mand.list.length >= MAND_MAX) return preErr(`${MAND_MAX} breaks that cost no PTO at most.`);
+        const name = (PRENAME.get(r.a) || "Break").slice(0, 24); PRENAME.delete(r.a); r.days.forEach(k => PRE.delete(k));
+        S.mand.list.push({ name, a: isoOf(r.a), b: isoOf(r.b) }); preErr(""); schedChanged(); });
+      del.addEventListener("click", () => { r.days.forEach(k => PRE.delete(k)); preErr(""); ptoChanged(); });
+    } else {
+      nm.addEventListener("change", () => { r.name = nm.value.trim() || "Break"; schedChanged(); });
+      for (const [key, inp] of [["a", A], ["b", B]]) inp.addEventListener("change", () => { const v = inp.value.trim();   // not a date, or a first day after the last: outlined, left as typed and not applied
+        const iso = v ? mandParse(v) : "", other = mandIdx(key === "a" ? r.b : r.a), me = iso ? mandIdx(iso) : null;
+        if (iso === null) return bad(inp, "Enter a date as mm/dd/yy."); if (me !== null && other !== null && (key === "a" ? me > other : me < other)) return bad(inp, "The first day must be on or before the last day.");
+        r[key] = iso; preErr(""); schedChanged(); });
+      // To PTO: the row leaves the breaks first, so its workdays are workdays again; if none can be taken it goes back as it was.
+      P.addEventListener("click", () => { if (!mandOk(r)) return preErr("Enter both days first.");
+        const at = S.mand.list.indexOf(r); S.mand.list.splice(at, 1); mandBuild(); const res = preDays(r.a, r.b);
+        if (res.err) { S.mand.list.splice(at, 0, r); mandBuild(); return preErr(res.err); }
+        res.days.forEach(k => { PRE.add(k); unput(k); }); if (r.name && r.name !== "Break") PRENAME.set(res.days[0], r.name); preErr(""); schedChanged(); });
+      del.addEventListener("click", () => { S.mand.list.splice(S.mand.list.indexOf(r), 1); preErr(""); schedChanged(); });
+    }
+    row.append(nm, A, B, P, del); el.appendChild(row);
+  }
+  // The entry row. What is typed is kept in SXD across redraws; nothing is added until Enter or the button.
+  { const row = document.createElement("div"); row.className = "mrow new" + (SXD.pto ? " pre" : "");
+    const nm = field("mname", "Name of a new break", SXD.name, "Break name"), A = field("mdate", "First day of a new break, mm/dd/yy", SXD.a), B = field("mdate", "Last day of a new break, mm/dd/yy, or empty for one day", SXD.b);
+    const P = pill(SXD.pto, "A new break"), go = document.createElement("button"); go.type = "button"; go.className = "mdel mgo"; go.textContent = "\u23ce"; go.title = "Press Enter to add"; go.setAttribute("aria-label", "Add this break");
+    nm.id = "bo-name"; A.id = "bo-a"; B.id = "bo-b"; P.id = "bo-pto"; go.id = "bo-go";
+    const add = () => { const va = A.value.trim(), vb = B.value.trim(), name = nm.value.trim(); if (!va && !vb) return;
+      const a = mandParse(va), b = vb ? mandParse(vb) : a, fail = (m, f) => bad(f === "b" ? B : A, m);
+      for (const i of [A, B]) i.removeAttribute("aria-invalid");
+      let first;
+      if (SXD.pto) { const res = preDays(a, b); if (res.err) return fail(res.err, res.f);
+        res.days.forEach(k => { PRE.add(k); unput(k); }); if (name && name !== PRE_T) PRENAME.set(res.days[0], name.slice(0, 40)); first = res.days[0]; }
+      else { if (!a) return fail("Enter the first day as mm/dd/yy.", "a"); if (!b) return fail("Enter the last day as mm/dd/yy, or leave it empty for a single day.", "b");
+        if (mandIdx(b) < mandIdx(a)) return fail("The last day is before the first.", "b");
+        if (S.mand.list.length >= MAND_MAX) return fail(`${MAND_MAX} breaks that cost no PTO at most.`, "a");
+        S.mand.list.push({ name: name || "Break", a, b }); first = mandIdx(a); }
+      SXD.name = SXD.a = SXD.b = ""; sxFocus = "bo-name"; preErr("");
+      if (SXD.pto) ptoChanged(); else schedChanged();
+      if (CELLS.get(first)) see(CELLS.get(first), { block: "center", behavior: "smooth" }); };
+    for (const [k, i] of [["name", nm], ["a", A], ["b", B]]) { i.addEventListener("input", () => { SXD[k] = i.value; if ($("pre-err").textContent) { preErr(""); for (const j of [A, B]) j.removeAttribute("aria-invalid"); } });
+      i.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); add(); } }); }
+    P.addEventListener("click", () => { SXD.pto = !SXD.pto; sxFocus = "bo-pto"; renderPre(); });
+    go.addEventListener("click", add);
+    row.append(nm, A, B, P, go); el.appendChild(row); }
+  if (sxFocus) { const f = $(sxFocus); sxFocus = ""; if (f && f.offsetParent !== null) f.focus({ preventScroll: true }); }
+}
 
 // ---------- wiring ----------
 function ptoChanged() { preBuild(); holdSync(); if (TREE_DIRTY) { TREE_DIRTY = false; renderTree(); } renderAuto(); refreshYear(); renderDetail(); renderSugs(); renderPre(); renderSum(); renderMeter(); renderPersonal(); renderInputs(); }
@@ -2316,7 +2329,7 @@ const scnName = k => SCN.list[k].name || SCN_NAMES[k];
 function snapshot() {
   return { years: YEARS.slice(), weekOff: S.weekOff.map(Boolean), week2: S.week2 ? S.week2.map(Boolean) : null,
     rot: S.rot ? { k: S.rot.k, start: S.rot.start } : null,
-    mand: { k: S.mand.k, list: S.mand.list.map(r => ({ name: r.name, a: r.a, b: r.b })) },
+    mand: { k: S.mand.k, list: S.mand.list.map(r => ({ name: r.name, a: r.a, b: r.b, ...(r.t ? { t: r.t } : {}) })) },
     bank: Object.fromEntries(BANK.map(h => [h.id, !!S.bank[h.id]])),
     grant: Object.fromEntries(YEARS.map(y => [y, S.bal[y].grant])), carry: Object.fromEntries(YEARS.map(y => [y, S.bal[y].carry])),
     pin: { mode: S.pin.mode, cad: S.pin.cad, pay: S.pin.pay },
@@ -2340,8 +2353,9 @@ function applyScenario(d) {
   S.week2 = Array.isArray(d.week2) && d.week2.length === 7 ? d.week2.map(Boolean) : null;
   S.rot = d.rot && Object.hasOwn(ROT, d.rot.k) && Number.isInteger(d.rot.start) ? { k: d.rot.k, start: d.rot.start } : null;
   const md = obj(d.mand), day = v => typeof v === "string" && mandIdx(v) !== null ? v : "";
-  S.mand = { k: ["teacher", "manu", "custom"].includes(md.k) ? md.k : null,
-    list: arr(md.list).slice(0, 12).filter(r => r && typeof r === "object").map(r => ({ name: String(r.name || "Break").slice(0, 24), a: day(r.a), b: day(r.b) })) };
+  // PTO-338: a row with neither day is dropped (the blank row of v1.0.a and before); in a file of that time a Teacher or Manufacturer list was all the pill's
+  const pills = ["teacher", "manu"], mrows = arr(md.list).filter(r => r && typeof r === "object"), old = pills.includes(md.k) && !mrows.some(r => pills.includes(r.t)) ? md.k : null;
+  S.mand = { k: null, list: mrows.slice(0, MAND_MAX).map(r => { const t = pills.includes(r.t) ? r.t : old; return { name: String(r.name || "Break").slice(0, 24), a: day(r.a), b: day(r.b), ...(t ? { t } : {}) }; }).filter(r => r.a || r.b) };
   mandNorm();
   mandBuild();
   for (const h of BANK) S.bank[h.id] = h.id in bank ? !!bank[h.id] : def.bank[h.id];
@@ -2597,9 +2611,8 @@ function scnInit() {
 $("sp-week").addEventListener("click", () => pickSched("week"));
 $("sp-980").addEventListener("click", () => pickSched("980"));
 for (const k in ROT) $("sp-" + k).addEventListener("click", () => pickSched(k));
-for (const k of ["teacher", "manu", "custom"]) $("mp-" + k).addEventListener("click", ev => mandClick(k, ev));
+for (const k of ["teacher", "manu"]) $("mp-" + k).addEventListener("click", ev => mandClick(k, ev));
 document.addEventListener("click", disarmMand);
-$("mand-add").addEventListener("click", () => { if (S.mand.list.length < 12) { S.mand.list.push({ name: "Break", a: "", b: "" }); S.mand.k ||= "custom"; mandFocus = true; schedChanged(); } });
 $("sdef").addEventListener("click", schedDefault);
 // PTO-288 (Lief, chat 63): PTO Days Reset, the Your Schedule Reset's look and behavior: Days and Carryover (and a starting date's two figures) back to
 // "not entered", Accrual Mode Off, the pay cycle and first payday as the page opens. The starting date itself is Calendar View's.
