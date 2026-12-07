@@ -1,0 +1,43 @@
+id	name	attest_url	attest_kind	originator	year	names_day	date_match	rights_claim	searches	fetches	note
+E03429	Senior Citizens Day	https://www.forbes.com/sites/robinseatonjefferson/2019/08/21/now-in-its-31st-year-national-senior-citizens-day-is-perhaps-more-relevant-than-ever/	news	Ronald Reagan	1988	Y	Y	none-seen	1	1	Page cites Proclamation 5847 for August 21.
+E03531	Talk Like a Pirate Day	https://en.wikipedia.org/wiki/International_Talk_Like_a_Pirate_Day	wikipedia	John Baur and Mark Summers	1995	Y	Y	none-seen	1	1	Cited newspapers and founders' site not fetched; no URLs returned.
+E03475	Spanish Language Day	https://languagemagazine.com/2023/05/18/un-spanish-language-day-2023/	news	UNESCO	2010	Y	Y	none-seen	1	2	UN observance page names no originator; no resolution cited.
+E03525	Take our Daughters and Sons to Work Day	https://www.marketplace.org/story/2013/04/25/history-take-our-daughters-work-and-why-it-now-includes-sons	news	Gloria Steinem and Ms. Foundation for Women	1993	Y	?	none-seen	1	1	Founding stated; page gives no observance date rule.
+E03534	Teach Children To Save Day		none	unknown		N	?	none-seen	2	2	ABA page redirect failed twice; origin not verified.
+E03622	WE Day	https://www.we.org/en-us/about-we/our-founders/	none	unknown		Y	?	none-seen	1	2	Founders page names WE Day but not its origin.
+E03649	Wikipedia Day	https://en.wikipedia.org/wiki/Wikipedia:Wikipedia_Day	none	unknown		Y	Y	none-seen	1	1	Page gives January 15 date; origin not stated.
+E03658	Women's Entrepreneurship Day	https://fortune.com/2015/11/19/why-i-founded-womens-entrepreneurship-day/	news	Wendy Diamond	2014	Y	Y	none-seen	1	1	Page names founder; first event Nov 19, 2014.
+E03698	World Day of Music		none	unknown		N	?	none-seen	1	2	Origin pages off-topic or redirected; not attested.
+E03737	World Kindness Day	https://theworldkindnessmovement.org/home/	none	unknown		Y	Y	none-seen	1	1	Page gives movement's 1997 Tokyo origin, not the day's.
+E03739	World Laughter Day	https://www.dnaindia.com/lifestyle/report-world-laughter-day-2021-theme-history-and-significance-of-world-laughter-day-2888571	news	Madan Kataria	1998	Y	Y	none-seen	1	2	Page says Kataria arranged first 1998 event.
+E03746	World Logic Day	https://wld.cipsh.international/background.html	institution	UNESCO	2019	Y	Y	none-seen	1	1	Page cites UNESCO 2019 proclamation; Brazil proposed it.
+E03773	World Plumbing Day	https://www.hpacmag.com/heating-plumbing-air-conditioning-general/world-plumbing-day-quickly-approaching-2/1004136638/	news	World Plumbing Council	2010	Y	Y	none-seen	1	1	Page says the council established the day in 2010.
+E03779	World Radiography Day	https://tryengineering.org/news/lets-celebrate-world-radiography-day-november-8/	institution	European Society of Radiology, RSNA and ACR		Y	Y	none-seen	1	2	Page names three radiology societies as founders; no year.
+E03793	World Savings Day	https://www.wsbi-esbg.org/world-savings-day-2022/	founder	WSBI founders	1924	Y	Y	none-seen	1	1	Page says WSBI founders established it 31 October 1924.
+E03807	World Sparrow Day	https://www.worldsparrowday.org/about-us/history/index.html	founder	Nature Forever Society of India	2010	Y	Y	none-seen	1	1	Page says Nature Forever Society initiated it; first held 2010.
+E03809	World Sports Journalists Day	https://aips100.com/about/	none	unknown		Y	Y	none-seen	1	1	Page ties July 2 to AIPS founding; designator not named.
+E03810	World Standards Day	https://www.sanskritiias.com/current-affairs/world-standards-day-2026-theme-key-facts-history-and-major-organisations	none	unknown		Y	Y	none-seen	1	1	Page gives 1970 first celebration; names no body.
+E03819	World Theatre Day	https://world-theatre-day.org/worldtheatreday.html	founder	International Theatre Institute	1961	Y	Y	none-seen	1	1	Page says ITI initiated the day in 1961.
+E03829	World Vegetarian Day	https://worldvegetarianday.navs-online.org/about/about-wvd/	founder	North American Vegetarian Society	1977	Y	Y	none-seen	1	1	Page says NAVS originated it in 1977.
+E03842	Yuri's Night	https://yurisnight.net/about-us	founder	Loretta Hidalgo Whitesides, George T. Whitesides and Trish Garner	1999	Y	Y	none-seen	1	1	Page says three people conceived it at UNISPACE III.
+E03858	Constitution Day	https://www.archives.gov/fed-employees/constitution-day.html	government-page	US Congress (Public Law 108-447)	2004	Y	Y	none-seen	1	2	NARA page cites Public Law 108-447, enacted December 2004.
+E03859	Daylight Saving Time Ends	https://www.govinfo.gov/content/pkg/USCODE-2022-title15/pdf/USCODE-2022-title15-chap6-subchapIX-sec260a.pdf	government-act	US Congress (Uniform Time Act)	1966	Y	Y	none-seen	1	1	US Code 15 USC 260a sets first Sunday in November.
+E03860	Daylight Saving Time Starts	https://en.wikipedia.org/wiki/Uniform_Time_Act	wikipedia	US Congress (Uniform Time Act)	1966	Y	Y	none-seen	1	1	Page gives second Sunday in March; 2005 amendment set it.
+E03865	Father's Day	https://www.historylink.org/file/9458	institution	Sonora Smart Dodd	1910	Y	Y	none-seen	1	1	Page credits Dodd; third Sunday rule via 1966 proclamation.
+E03887	Kwanzaa		none	unknown		N	?	none-seen	1	2	Both source pages failed to load; origin not verified.
+E03890	Mother's Day	https://www.history.com/this-day-in-history/may-9/woodrow-wilson-proclaims-the-first-mothers-day-holiday	news	Woodrow Wilson	1914	Y	Y	none-seen	1	1	Page gives Wilson's May 9, 1914 proclamation; second Sunday rule.
+E03899	Tax Day	https://en.wikipedia.org/wiki/Tax_Day	none	unknown		Y	Y	none-seen	1	1	Page names 1913 and 1955 changes; no actor named.
+E04099	Ambedkar Jayanti	https://static.pib.gov.in/WriteReadData/specificdocs/documents/2022/apr/doc202241442301.pdf	government-page	Janardan Sadashiv Ranapisay	1928	Y	Y	none-seen	1	1	Page: first public celebration 1928; govt later set holiday.
+E04248	White Lotus Day	https://www.theosophy.world/encyclopedia/white-lotus-day	institution	H. S. Olcott	1892	Y	Y	none-seen	1	1	Page quotes Olcott's order; first meeting May 8, 1892.
+E04251	World Religion Day	https://bahaipedia.org/World_Religion_Day	institution	National Spiritual Assembly of the Bahá'ís of the United States	1950	Y	Y	none-seen	1	1	Encyclopedia says that body initiated it in 1950.
+E04253	Yom Yerushalayim	https://en.wikipedia.org/wiki/Jerusalem_Day	wikipedia	Government of Israel (1968 proclamation)	1968	Y	Y	none-seen	1	1	Government proclaimed 1968; Knesset law 1998 made it a holiday.
+E04255	Belmont Stakes	https://www.nyra.com/belmont-stakes/history/	none	unknown		Y	?	none-seen	1	1	Page gives 1867 first run; names no founder.
+E04258	Kentucky Derby	https://www.kentuckyderby.com/about/	institution	Meriwether Lewis Clark Jr. (Louisville Jockey Club)	1875	Y	?	none-seen	1	1	Page credits Clark's Louisville Jockey Club; first race 1875.
+E04268	New York City Marathon	https://en.wikipedia.org/wiki/New_York_City_Marathon	wikipedia	Fred Lebow	1970	Y	Y	none-seen	1	2	Page says Lebow founded it; George Spitz credited with the idea.
+E04270	Preakness Stakes	https://en.wikipedia.org/wiki/Preakness_Stakes	wikipedia	Pimlico	1873	Y	Y	none-seen	1	1	Page says Pimlico introduced it 1873; fourth Sunday from 2027.
+E04271	Rose Bowl Game	https://en.wikipedia.org/wiki/Rose_Bowl_Game	none	unknown		Y	Y	none-seen	1	1	Page: game added 1902 to fund parade; no founder named.
+E04293	International Children's Day		none	unknown		N	?	none-seen	1	2	Both source pages failed to load; origin not verified.
+E04314	International Day for the Abolition of Slavery	https://lordslibrary.parliament.uk/research-briefings/lif-2016-0065/	none	unknown		Y	?	none-seen	1	2	UN page failed; Lords brief gives no origin for day.
+E04324	International Day for the Remembrance of the Slave Trade and its Abolition	https://whc.unesco.org/en/news/1874	founder	UNESCO	1998	Y	Y	none-seen	1	1	Page says UNESCO established it; "since 1998"; 23 August.
+E04395	International Equal Pay Day	https://www.equalpayinternationalcoalition.org/en/whats-new	institution	United Nations (Third Committee)	2019	Y	Y	none-seen	1	1	Page says UN resolution proclaimed it 2019; first held 2020.
+E04433	World Day to Combat Desertification and Drought	https://www.un.org/en/observances/desertification-day/background	un-resolution	UN General Assembly	1994	Y	Y	none-seen	1	1	UN page cites GA resolution 49/115 for 17 June.

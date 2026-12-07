@@ -1,0 +1,43 @@
+id	name	attest_url	attest_kind	originator	year	names_day	date_match	rights_claim	searches	fetches	note
+E04434	World Development Information Day	https://unctad.org/news/world-development-information-day-october-24	government-page	UN General Assembly	1972	Y	Y	none-seen	2	1	UNCTAD page: GA resolution 3038 (XXVII), 1972; date tied to UN Day
+E04455	World Mental Health Day	https://www.wfmh.org/wmhday/about.html	founder	World Federation for Mental Health	1992	Y	Y	none-seen	1	1	Founder page credits its deputy secretary general; first observed 1992
+E04464	World Poetry Day	https://news.un.org/en/story/2014/03/464342	news	UNESCO	1999	Y	Y	none-seen	1	2	UN News says UNESCO proclaimed it; UNESCO's own page unreadable
+E04468	World Press Freedom Day	https://www.un.org/en/observances/press-freedom-day	government-page	UN General Assembly	1993	Y	Y	none-seen	1	1	UN page: GA proclaimed Dec 1993 on UNESCO recommendation
+E04499	Army Birthday	https://www.army.mil/article/283996/14_june_1775_250th_anniversary_of_the_infantry_and_the_u_s_army	government-page	Second Continental Congress	1775	Y	Y	none-seen	1	1	Army page ties June 14 to 1775 act; no designation stated
+E04515	Cyber Monday	https://en.wikipedia.org/wiki/Cyber_Monday	wikipedia	National Retail Federation	2005	Y	?	none-seen	1	1	Article credits NRF's Ellen Davis with 2005 coinage; no date rule
+E04527	General Pulaski Memorial Day	https://en.wikipedia.org/wiki/General_Pulaski_Memorial_Day	wikipedia	US Congress	1929	Y	Y	none-seen	1	1	Wikipedia: Congress set Oct 11 by 1929 public resolution
+E04529	Giving Tuesday	https://en.wikipedia.org/wiki/GivingTuesday	wikipedia	92nd Street Y (Henry Timms)	2012	Y	Y	none-seen	1	1	Wikipedia credits 92nd Street Y and Henry Timms; Tuesday after Thanksgiving
+E04533	Hawaii Statehood Day	https://en.wikipedia.org/wiki/Statehood_Day_(Hawaii)	wikipedia	unknown		Y	Y	none-seen	1	1	Page gives third-Friday rule; no establishing act named
+E04568	Nevada Day	https://www.gov.nv.gov/proclamations/nevada-day/	government-page	unknown		Y	N	none-seen	1	1	Proclamation gives Oct 31 2026; column's 2027 date differs
+E04571	Patriots' Day	https://www.boston.com/culture/boston-marathon/2023/04/16/how-patriots-day-became-holiday-massachusetts-battle-lexington-concord-boston-marathon-red-sox/	news	Massachusetts Governor Frederic Greenhalge	1894	Y	Y	none-seen	1	1	News: governor's 1894 decision, not an act; third Monday since 1969
+E04574	Pledge of Allegiance Day	https://en.wikipedia.org/wiki/Pledge_of_Allegiance	wikipedia	unknown		N	?	none-seen	1	1	Wikipedia article does not mention this day; no act named
+E04577	Purple Heart Day	https://history.army.mil/Research/Reference-Topics/Purple-Heart/	government-page	George Washington	1782	N	Y	none-seen	1	1	Army page: Washington created badge Aug 7 1782; no day named
+E04581	Seneca Falls Convention	https://en.wikipedia.org/wiki/Seneca_Falls_Convention	wikipedia	Local Quakers, Elizabeth Cady Stanton, Lucretia Mott	1848	N	?	none-seen	1	1	Article names 1848 organizers; no commemorative day described
+E04597	V-J Day	https://www.war.gov/Multimedia/Experience/VJ-Day/	government-page	unknown		Y	N	none-seen	1	1	Page dates: Aug 14 announcement; Sept 2 only China and Taiwan
+E04602	Victory in Europe Day	https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-time-period/second-world-war/ve-day-8-may-1945/	government-page	unknown		Y	?	none-seen	1	1	UK archives page: announcements described; no establishing act
+E00001	2A Day	https://williams.house.gov/media-center/press-releases/congressman-williams-introduces-resolution-backing-second-amendment	government-page	unknown		Y	Y	none-seen	1	1	Congressman's release names 2A Day, Apr 17; no founder stated
+E00005	Accelerate ACL Awareness Among Young Women Day	https://chhs.source.colostate.edu/save-the-knees-please-exploring-acl-injury-prevention-for-young-women/	institution	unknown		Y	?	none-seen	2	1	University page names day, observed April; no originator
+E00016	Backyard Safety Check Day		none	unknown		N	?	none-seen	2	1	No page found naming the day after two searches
+E00024	Beta Glucan Day		none	unknown		N	?	none-seen	1	1	Founder bio page does not mention the day; no source found
+E00035	Brain Injury Awareness Day		none	unknown		N	?	none-seen	1	1	Organization page redirected; not fetched; no attesting source
+E00047	Check the Chip Day	https://www.avma.org/javma-news/2015-08-01/animated-video-promotes-national-check-chip-day	founder	AVMA and American Animal Hospital Association	2013	Y	?	none-seen	1	1	AVMA page: AVMA and AAHA established it in 2013; no date
+E00049	Child Poverty Day		none	unknown		N	?	none-seen	1	1	UN release covers Poverty Day Oct 17, not Child Poverty Day
+E00051	Children with Alopecia Day	https://www.drlogy.com/day/children-with-alopecia-day	aggregator	Children's Alopecia Project	2010	Y	?	none-seen	1	1	Aggregator: Children's Alopecia Project, 2010; page's dates conflict
+E00054	Cigarettes are Hazardous to Your Health Day		none	unknown		N	?	none-seen	1	1	CDC page dates the 1964 report; does not name the day
+E00058	Coats and Toys for Kids Day	https://www.newscentermaine.com/article/news/community/coats-and-toys-for-kids-campaign-celebrating-35-years/97-513621245	news	unknown		Y	N	none-seen	1	1	Station page: held Dec 2; column's 2027 date differs
+E00074	Doctor Patient Trust Day	https://holidaytoday.org/doctor-patient-trust-day/	aggregator	unknown	2003	Y	?	none-seen	1	1	Aggregator gives 2003 establishment; no originator
+E00080	Endometriosis Awareness Day		none	unknown		N	?	none-seen	1	1	Founder page covers 1993 week and March month, not March 1
+E00118	Herpes Awareness Day	https://holidaytoday.org/national-herpes-awareness-day/	aggregator	Australian Herpes Management Forum	2004	Y	?	none-seen	1	1	Aggregator: Australian Herpes Management Forum, 2004; no date stated
+E00126	IUGR Awareness Day	https://childgrowthfoundation.org/project/iugr-story/	institution	unknown		Y	?	none-seen	1	1	Charity story names the day; no date or origin
+E00128	Inclusion Day	https://www.dcrs.ca/october-10-proclaimed-as-day-of-inclusion/	institution	City of Surrey (mayor)		Y	Y	none-seen	1	1	Org page: Surrey proclamation for 2023 only; origin not stated
+E00129	Independence From Meat Day		none	unknown		N	?	none-seen	1	1	Fetched page does not name the day; no source found
+E00132	Insect Repellent Awareness Day	https://www.sgvmosquito.org/insect-repellent-awareness-day	government-page	London School of Hygiene & Tropical Medicine scientists	2014	Y	Y	none-seen	1	1	Agency page: LSHTM scientists founded it, launched 2014
+E00138	International Birth Registration Day	https://gro.moha.gov.gy/celebrating-international-birth-registration-day-ensuring-every-childs-right-to-identity/	government-page	Johnson's Baby	2018	Y	Y	none-seen	1	1	Guyana GRO page: Johnson's Baby first observed it, 2018
+E00153	International Day of Acceptance	https://eastersealsport.com/ida-2026/	institution	Annie Hopkins		Y	?	none-seen	1	1	Easterseals page: late Annie Hopkins founded it; no year
+E00166	International Donor Conception Awareness Day	https://www.cofertility.com/learn/international-donor-conception-awareness-day	institution	Jana M. Rupnow	2020	Y	?	none-seen	1	2	Fertility site: Jana Rupnow created it, 2020; no date
+E00167	International Dwarfism Awareness Day		none	unknown		Y	Y	none-seen	1	1	Personal blog names day, Oct 25; no originator given
+E00173	International Homeless Animals Day	https://www.thenationalnews.com/lifestyle/2024/08/17/international-homeless-animals-day-explained-help/	news	International Society for Animal Rights	1992	Y	Y	none-seen	1	1	Article: third Saturday of August; column dates match rule
+E00175	International Kangaroo Care Awareness Day	https://kangaroo.care/pages/aboutkcd	founder	Yamile Jackson	2011	Y	Y	trademark	1	1	Founder page: Yamile Jackson, 2011; name is registered trademark
+E00186	International Red Shoe Day	https://feast-magazine.co.uk/on-that-day/international-red-shoe-day-raising-awareness-for-mitochondrial-disease-44684	news	Karen Smith and Lisa Hilton	2014	Y	?	none-seen	1	1	Article: Karen Smith and Lisa Hilton began it 2014; no org
+E00191	International Scurvy Awareness Day		none	unknown		Y	?	none-seen	1	1	Blog names day; sponsor unclear; no originator or year
+E00204	Kyoto Protocol Day		none	unknown		N	?	none-seen	1	2	Two source pages failed to load; no attesting source
