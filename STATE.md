@@ -2,14 +2,14 @@
 
 State only: what is live, where the work stands, what waits on Lief, what is known to be missing. No rules (`CLAUDE.md`), no
 history (git, `decisions/`), no row statuses (`python3 tools/pto orient`). Brought level after every publish; `pto check` caps
-it at 60 lines. Last updated: 12/06/2026, chat 76 (v1.0.a).
+it at 60 lines. Last updated: 12/06/2026, chat 76 (v1.0.b).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v1.0.a**, version id `1796601733-40c0`. The next publish label is **v1.0.b** (the tracking version is 1.0 from chat 76: Lief's "v1.0a").
-- Public site: https://ptomaxxer.com/ serves **v0.8.72** (`deploys.tsv`); v1.0.a is not deployed. "Publish" updates the artifact, "deploy" the site (skill `pto-deploy`).
+- Live version: **v1.0.b**, version id `1796604759-a986`. The next publish label is **v1.0.c** (the tracking version is 1.0 from chat 76: Lief's "v1.0a").
+- Public site: https://ptomaxxer.com/ serves **v0.8.72** (`deploys.tsv`); v1.0.a and v1.0.b are not deployed. "Publish" updates the artifact, "deploy" the site (skill `pto-deploy`).
 - Every publish is in `publishes.tsv`. `v0.4.a` is the fallback page.
 
 ## Where the work stands
@@ -37,11 +37,11 @@ it at 60 lines. Last updated: 12/06/2026, chat 76 (v1.0.a).
    mechanical part (no visible change); its judgment parts (divergences 1-7, C9 terms, icon and share image) go to the project review.
 16. Chat 73: PTO-322, 250 closed; 045 to 1.1 (Ko-fi, Free mode, Stripe and PayPal; waits on his page URL). v0.8.70: PTO-032 (fonts,
    jsPDF in the page) and 028 (head; no og:image) built. PTO-029 Done (Cloudflare Worker, _headers policy; NEL headers kept on his word),
-   301 Done. v0.8.72: 345 (Export: no Outlook CSV), 346 (no version label), deployed. PTO-122 is chat 74's (at 1.0). 17. Chat 76 (v1.0.a): PTO-328 (Open asks for a Confirm; a bad years refused), 337 (hygiene; 041 closed) Done; 329 In progress (afterprint, Latin-1 PDF built); 031 Done: `build/static/` (robots.txt, sitemap.xml, llms.txt, faq.html) and JSON-LD, live only at a deploy; 033 Done (`docs/reviews/mobile-performance-1.0.md`); 331 In progress (`mockups/pto-331-icon-options.png`); 034 to 2.0; 339 abandoned; 338 a third kind in Special PTO, rule proposed in its decisions file, not built.
+   301 Done. v0.8.72: 345 (Export: no Outlook CSV), 346 (no version label), deployed. PTO-122 is chat 74's (at 1.0). 17. Chat 76 (v1.0.a): PTO-328 (Open asks for a Confirm; a bad years refused), 337 (hygiene; 041 closed) Done; 329 In progress (afterprint, Latin-1 PDF built); 031 Done: `build/static/` (robots.txt, sitemap.xml, llms.txt, faq.html) and JSON-LD, live only at a deploy; 033 Done (`docs/reviews/mobile-performance-1.0.md`); 034 to 2.0; 339 abandoned. v1.0.b: PTO-338 Done at 1.0 to his design (Special PTO is Blackout Dates, one list; the proposed "PTO may not be taken" rule is not built); 331 Done (option A: icons and share image in `build/static/`); 329 Done (his iPhone print test; the grey box was the window's backdrop).
 
 ## Waiting on Lief
 
-The sweep, on his word. PTO-122 held until these settle. The chat 75 project review (`docs/reviews/project-review-1.0.md`): its rows are PTO-328 to 344; open at 1.0 and not built: PTO-330, 332 to 335; PTO-332 and 333 reverse parts of PTO-306 and PTO-095. Chat 76: his pick of icon A, B or C (PTO-331); his word on PTO-338's rule; a read of faq.html, llms.txt and the JSON-LD, then a deploy (PTO-031); Print on iPhone Safari (PTO-329); whether to build "cells written only when changed" (PTO-033: a day tap 187 to 130 ms on a mid phone).
+The sweep, on his word. PTO-122 held until these settle. The chat 75 project review (`docs/reviews/project-review-1.0.md`): its rows are PTO-328 to 344; open at 1.0 and not built: PTO-330, 332 to 335; PTO-332 and 333 reverse parts of PTO-306 and PTO-095. Chat 76: his read of faq.html, llms.txt and the JSON-LD (sent to him), then a deploy (PTO-031, 331); after it, both Print texts on the iPhone with no grey box (PTO-329); his look at Blackout Dates on v1.0.b (PTO-338); whether to build "cells written only when changed" (PTO-033: a day tap 187 to 130 ms on a mid phone).
 
 Build order 1 to 5 done (v0.8.c to v0.8.h); 6. A sweep: `docs/patterns.md`, `docs/ux-invariants.md`, `docs/page-notes.md`, the phone layouts.
 
