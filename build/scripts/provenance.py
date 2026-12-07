@@ -17,6 +17,15 @@ AGG = re.compile(r'//(www\.)?(calendarr|nationaltoday|nationaldaycalendar|daysof
 KIND = {'government-act': 'act', 'un-resolution': 'act', 'government-page': 'official', 'founder': 'founder', 'wikipedia': 'wikipedia',
         'wikipedia-footnote': 'wikipedia', 'news': 'news', 'institution': 'institution', 'aggregator': 'aggregator', 'none': 'none', '': 'none'}
 link = {r['key']: r for r in tsv('links.tsv')}
+LIC = tsv('licenses.tsv')
+def license_of(attest):
+    """The group of the attesting source (licenses.tsv): the longest domain match on a URL, a word match on a citation."""
+    m = re.match(r'https?://([^/]+)', attest)
+    if m:
+        host = m.group(1).lower().split(':')[0]
+        hits = [r for r in LIC if not r['match'].startswith(('word:', '*')) and (host == r['match'].lstrip('.') or host.endswith('.' + r['match'].lstrip('.')) or (r['match'].startswith('.') and host.endswith(r['match'])))]
+        return max(hits, key=lambda r: len(r['match']))['group'] if hits else next(r['group'] for r in LIC if r['match'] == '*')
+    return next((r['group'] for r in LIC if r['match'].startswith('word:') and r['match'][5:] in attest), '')
 status = {}
 for r in tsv('curation.tsv'):
     if r['action'] == 'merge': status.setdefault(r['event'], 'merged ' + r['to'])
@@ -116,6 +125,7 @@ for e in ev:
     if lk and (not r['attest'] or r['kind'] in ('none', 'aggregator', '')):
         r.update(attest=lk['url'], kind='official' if lk['kind'] == 'official' else 'wikipedia')
         flags = [f for f in flags if not f.startswith('added by hand')]
+    if not r['license'] and r['attest'] and r['kind'] not in ('none', ''): r['license'] = license_of(r['attest'])
     r['tier'] = tier(r['kind'], r['origin'])
     if r['tier'] == 'D': flags.append('aggregator only')
     r['flag'] = '; '.join(flags)
@@ -135,7 +145,7 @@ with open('provenance.tsv', 'w', encoding='utf-8') as f:
 #   built from it, news, or an official page that does not show the founder;
 #   D an aggregator only (kept and flagged, Lief chat 74); E unattested. calendarr, where it found a day, is never its attest.
 # license: the attesting source's group in docs/data-sources/reuse-assessment.md (A no copyright ... G rights claimed over the
-#   day); blank = not yet assessed (the domain join, PTO-122 step 5). verified: the date the attest was opened and found to name the
+#   day): the source's own (sources.tsv) or its domain's (licenses.tsv); blank = nothing attests the day. verified: the date the attest was opened and found to name the
 #   day; no = not opened, or it did not name the day.
 # conf: H, M, L from the search; guess. flag: what the review queue reads.
 """)

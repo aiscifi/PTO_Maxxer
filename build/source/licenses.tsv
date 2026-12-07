@@ -1,0 +1,90 @@
+# PTO-122 step 5 (chat 74): the license group of an attesting source, by domain, for provenance.tsv. group: docs/data-sources/reuse-assessment.md,
+#   A no copyright ... G rights claimed over the days. match: a domain, matched on the URL's host or its tail (.gov matches nps.gov);
+#   the longest match wins. word:<text> matches an attest that is a citation, not a URL. * is the default for any other URL.
+#   A domain's terms were read for the reuse-assessment groups only; the rest are by class (government, UN system) or the default. Not legal advice.
+match	group	basis
+*	F	default: no license stated, so all rights reserved; only the name and date are taken, and the page is linked
+.gov	A	US government: a federal work (17 USC 105) or a law or resolution (government edicts); other state pages may hold state copyright
+.mil	A	US government work (17 USC 105)
+presidency.ucsb.edu	A	hosts presidential proclamations, US government works
+law.justia.com	A	hosts statute text (government edicts)
+law.cornell.edu	A	hosts statute text (government edicts)
+colorado.public.law	A	hosts statute text (government edicts)
+wikipedia.org	C	CC BY-SA 4.0
+wikipedia.com	C	Wikipedia, CC BY-SA 4.0
+wikidata.org	A	CC0
+gov.uk	B	Open Government Licence v3
+europa.eu	B	European Commission reuse policy, CC BY 4.0
+gov.au	B	Australian government, CC BY by default
+govt.nz	B	New Zealand government, CC BY by default
+gov.za	D	non-commercial copying only (reuse-assessment)
+canada.ca	D	non-commercial reproduction only (reuse-assessment)
+gc.ca	D	non-commercial reproduction only (reuse-assessment)
+gov.br	E	CC BY-ND 3.0
+un.org	D	UN system: personal, non-commercial use; derived compilations barred (reuse-assessment)
+unesco.org	D	UN system: personal, non-commercial use; derived compilations barred (reuse-assessment)
+who.int	D	UN system: personal, non-commercial use; derived compilations barred (reuse-assessment)
+fao.org	D	UN system: personal, non-commercial use; derived compilations barred (reuse-assessment)
+unicef.org	D	UN system: personal, non-commercial use; derived compilations barred (reuse-assessment)
+unwomen.org	D	UN system: personal, non-commercial use; derived compilations barred (reuse-assessment)
+unep.org	D	UN system: personal, non-commercial use; derived compilations barred (reuse-assessment)
+undp.org	D	UN system: personal, non-commercial use; derived compilations barred (reuse-assessment)
+ilo.org	D	UN system: personal, non-commercial use; derived compilations barred (reuse-assessment)
+wipo.int	D	UN system: personal, non-commercial use; derived compilations barred (reuse-assessment)
+itu.int	D	UN system: personal, non-commercial use; derived compilations barred (reuse-assessment)
+wmo.int	D	UN system: personal, non-commercial use; derived compilations barred (reuse-assessment)
+unhcr.org	D	UN system: personal, non-commercial use; derived compilations barred (reuse-assessment)
+unfpa.org	D	UN system: personal, non-commercial use; derived compilations barred (reuse-assessment)
+unodc.org	D	UN system: personal, non-commercial use; derived compilations barred (reuse-assessment)
+ifad.org	D	UN system: personal, non-commercial use; derived compilations barred (reuse-assessment)
+wfp.org	D	UN system: personal, non-commercial use; derived compilations barred (reuse-assessment)
+imo.org	D	UN system: personal, non-commercial use; derived compilations barred (reuse-assessment)
+icao.int	D	UN system: personal, non-commercial use; derived compilations barred (reuse-assessment)
+iaea.org	D	UN system: personal, non-commercial use; derived compilations barred (reuse-assessment)
+unwto.org	D	UN system: personal, non-commercial use; derived compilations barred (reuse-assessment)
+untourism.int	D	UN system: personal, non-commercial use; derived compilations barred (reuse-assessment)
+unaids.org	D	UN system: personal, non-commercial use; derived compilations barred (reuse-assessment)
+ohchr.org	D	UN system: personal, non-commercial use; derived compilations barred (reuse-assessment)
+unccd.int	D	UN system: personal, non-commercial use; derived compilations barred (reuse-assessment)
+cbd.int	D	UN system: personal, non-commercial use; derived compilations barred (reuse-assessment)
+ramsar.org	D	UN system: personal, non-commercial use; derived compilations barred (reuse-assessment)
+unfccc.int	D	UN system: personal, non-commercial use; derived compilations barred (reuse-assessment)
+upu.int	D	UN system: personal, non-commercial use; derived compilations barred (reuse-assessment)
+unido.org	D	UN system: personal, non-commercial use; derived compilations barred (reuse-assessment)
+un-habitat.org	D	UN system: personal, non-commercial use; derived compilations barred (reuse-assessment)
+unhabitat.org	D	UN system: personal, non-commercial use; derived compilations barred (reuse-assessment)
+unrwa.org	D	UN system: personal, non-commercial use; derived compilations barred (reuse-assessment)
+undrr.org	D	UN system: personal, non-commercial use; derived compilations barred (reuse-assessment)
+nationaltoday.com	G	sells or registers days (reuse-assessment, group G)
+nationaldaycalendar.com	G	sells or registers days (reuse-assessment, group G)
+nationaldayarchives.com	G	sells or registers days (reuse-assessment, group G)
+holidaycalendar.io	G	sells or registers days (reuse-assessment, group G)
+wellcat.com	G	sells or registers days (reuse-assessment, group G)
+daysoftheyear.com	F	observance aggregator: finding aid and link target only (reuse-assessment, group F)
+dayspedia.com	F	observance aggregator: finding aid and link target only (reuse-assessment, group F)
+holidaytoday.org	F	observance aggregator: finding aid and link target only (reuse-assessment, group F)
+daysofobservance.com	F	observance aggregator: finding aid and link target only (reuse-assessment, group F)
+calendar-holidays.com	F	observance aggregator: finding aid and link target only (reuse-assessment, group F)
+eduvast.com	F	observance aggregator: finding aid and link target only (reuse-assessment, group F)
+latestly.com	F	observance aggregator: finding aid and link target only (reuse-assessment, group F)
+drlogy.com	F	observance aggregator: finding aid and link target only (reuse-assessment, group F)
+checkiday.com	F	observance aggregator: finding aid and link target only (reuse-assessment, group F)
+awarenessdays.com	F	observance aggregator: finding aid and link target only (reuse-assessment, group F)
+timeanddate.com	F	observance aggregator: finding aid and link target only (reuse-assessment, group F)
+officeholidays.com	F	observance aggregator: finding aid and link target only (reuse-assessment, group F)
+obscureholidaycalendar.com	F	observance aggregator: finding aid and link target only (reuse-assessment, group F)
+infodatanews.com	F	observance aggregator: finding aid and link target only (reuse-assessment, group F)
+observanceguide.com	F	observance aggregator: finding aid and link target only (reuse-assessment, group F)
+careourearth.com	F	observance aggregator: finding aid and link target only (reuse-assessment, group F)
+nationaldaytoday.com	F	observance aggregator: finding aid and link target only (reuse-assessment, group F)
+anydayguide.com	F	observance aggregator: finding aid and link target only (reuse-assessment, group F)
+brownielocks.com	F	observance aggregator: finding aid and link target only (reuse-assessment, group F)
+holidayinsights.com	F	observance aggregator: finding aid and link target only (reuse-assessment, group F)
+calendarr.com	F	observance aggregator: finding aid and link target only (reuse-assessment, group F)
+word:NASA	A	NASA, US government work
+word:Wikipedia	C	CC BY-SA 4.0
+word:IMO	F	International Meteor Organization; no license stated
+word:NAOJ	F	National Astronomical Observatory of Japan; no license stated
+word:Cambridge	F	no license stated
+word:astropixels	F	Fred Espenak; no license stated
+word:timeanddate	F	reuse barred (reuse-assessment)
