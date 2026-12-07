@@ -84,14 +84,15 @@ const svgIcon = id => `<svg class="i" aria-hidden="true"><use href="#i-${id}"/><
 // PTO-261 (Lief, chat 77): About's Attributions (META.attr, built from provenance.tsv), written when the fold first opens
 const ATTR_T = { A: "Laws, governments and the UN", B: "Founders' and organizations' own pages", C: "Reference works and news" };
 document.getElementById("attrf").addEventListener("toggle", e => { const el = document.getElementById("attr"); if (!e.target.open || el.childElementCount) return;
-  const n = META.attr.reduce((t, g) => t + g[1].reduce((u, h) => u + h[1], 0), 0), s = META.attr.reduce((t, g) => t + g[1].length, 0);
+  const A = META.attr || []; if (!A.length) return; const n = A.reduce((t, g) => t + g[1].reduce((u, h) => u + h[1], 0), 0), s = A.reduce((t, g) => t + g[1].length, 0);
   el.innerHTML = `<p class="sources">The pages that attest an event come from these sites: ${n.toLocaleString()} events, ${s} sites, by kind of source.</p>`
-    + META.attr.filter(g => g[1].length).map(([k, hs]) => `<h4>${ATTR_T[k]} <small>· ${hs.length} sites, ${hs.reduce((u, h) => u + h[1], 0)} events</small></h4><ul>${hs.map(([h, c]) =>
+    + A.filter(g => g[1].length).map(([k, hs]) => `<h4>${ATTR_T[k]} <small>· ${hs.length} sites, ${hs.reduce((u, h) => u + h[1], 0)} events</small></h4><ul>${hs.map(([h, c]) =>
       `<li><a href="https://${esc(h)}/" target="_blank" rel="noopener noreferrer">${esc(h)}</a> <span>${c}</span></li>`).join("")}</ul>`).join(""); });
 // Links in Day details (links.tsv: key = holiday id or day name)
 const LINKS = {}; for (const l of META.links) (LINKS[l.key] = LINKS[l.key] || []).push(l);
 const BANK_BY_ID = Object.fromEntries(BANK.map(h => [h.id, h]));
-const linkOf = e => (e.bank ? LINKS[String(BANK_BY_ID[e.bank].of).replace(/\d+$/, "")] : LINKS[e.n])?.[0];   // PTO-242: a holiday's link by its id without the year, as bankIconOf
+const attLink = e => { const u = e instanceof Ent && META.att && META.att[e.id]; return u ? { url: u, label: "Source: " + u.replace(/^https?:\/\/(www\.)?([^/]+).*$/, "$2") } : undefined; };   // PTO-261: the attesting page
+const linkOf = e => (e.bank ? LINKS[String(BANK_BY_ID[e.bank].of).replace(/\d+$/, "")] : LINKS[e.n])?.[0] || attLink(e);   // PTO-242: a holiday's link by its id without the year, as bankIconOf
 // Wikipedia opens in the page's theme: explicit light/dark when the viewer chose one, otherwise automatic (follows the device).
 const wikiTheme = () => { const t = document.documentElement.dataset.theme; return t === "dark" ? 1 : t === "light" ? 0 : 2; };
 const themed = url => /^https:\/\/[a-z]+\.(m\.)?wikipedia\.org\//.test(url) ? url + (url.includes("?") ? "&" : "?") + `vectornightmode=${wikiTheme()}&minervanightmode=${wikiTheme()}` : url;
@@ -1212,12 +1213,13 @@ function renderDetail() {
   // One link per item: the name itself (links.tsv). Opens in a new tab.
   const stw = e => ST_WORD(visible(e) ? dispTier(e) : T_OFF);
   const li = (e, x) => { const ic = iconFor(e), l = linkOf(e), can = e instanceof Ent, mk = CUR !== null && CURD === i && keyOf(e) === CUR;   // PTO-181: the row marked in an Events list
-    return `<li class="t${visible(e) ? dispTier(e) : e.tier ?? 3}${can ? " step" : ""}${mk ? " cur" : ""}"${can ? ` data-ev="${e.id}"` : ""}${e.al ? ` title="Also listed as: ${esc(e.al.join("; "))}"` : ""}><span class="sw" style="--c:var(${TOPC[e.top]})"></span><span class="en">${ic ? svgIcon(ic) : ""}${l ? aLink(l, esc(e.n)) : esc(e.n)}${srcTag(e)}</span>${e.pers ? "" : `<span class="stw">${stw(e)}</span>`}</li>`; };
+    return `<li class="t${visible(e) ? dispTier(e) : e.tier ?? 3}${can ? " step" : ""}${mk ? " cur" : ""}"${can ? ` data-ev="${e.id}"` : ""}${e.al ? ` title="Also listed as: ${esc(e.al.join("; "))}"` : ""}><span class="sw" style="--c:var(${TOPC[e.top]})"></span><span class="en">${ic ? svgIcon(ic) : ""}${l ? aLink(l, esc(e.n)) : esc(e.n)}${srcTag(e)}</span>${e.pers ? "" : can ? `<button type="button" class="stw" title="Click to step: Off, On Calendar, On Planner, Official">${stw(e)}</button>` : `<span class="stw">${stw(e)}</span>`}</li>`; };
   el.innerHTML = `${vis.length || hid.length ? "" : `<p class="pnote">No events on this day.</p>`}${vis.length ? `<ul class="evs">${vis.map(li).join("")}</ul>` : ""}
     ${hid.length ? `<h4 class="more-h">${hid.length} more, not on the calendar</h4><ul class="evs">${hid.map(li).join("")}</ul>` : ""}`;
-  // PTO-174 (Lief, chat 37), PTO-190: a click on an event's row steps that one event: Off, On calendar, Major, Official, Off. The name is still a link.
-  el.querySelectorAll("li.step").forEach(n => n.addEventListener("click", ev => { if (ev.target.closest("a")) return;
-    stepEv(BY_ID.get(+n.dataset.ev), i => i === selDay); treeDone(); }));
+  // PTO-174 (Lief, chat 37), PTO-190: a click steps one event: Off, On calendar, Major, Official, Off.
+  // PTO-261 (Lief, chat 77, option 1): the state word is the one control that steps; the name is only a link (or plain text).
+  el.querySelectorAll("li.step button.stw").forEach(b => b.addEventListener("click", () => {
+    stepEv(BY_ID.get(+b.closest("li").dataset.ev), i => i === selDay); treeDone(); }));
 }
 
 // ---------- suggestions: ONE engine (PTO-104), an ADDITIVE TWO-SIDED LADDER (PTO-117) ----------
