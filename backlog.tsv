@@ -1,6 +1,6 @@
 ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note
 PTO-122	Calendar	1.0	1	Open	backlog	Event provenance: origin search (done), license column (held), attribution list by source in Sources and Notes (PTO-156 merged), calendarr terms and DATA-SOURCES.md (PTO-026 merged)	High	High		Added by Lief, chat 20. Umbrella for the 0.7 data effort: re-source every entry independently of calendarr.
-PTO-261	UX	1.0	2	In progress	backlog	Event origin on the page: the originator, year and link of origin.tsv shown for an event; with the attribution list (PTO-156)				Lief, chat 56: write it now. The display row PTO-122 named in chat 55; the license column is still held
+PTO-261	UX	1.0	2	Done	backlog	Event origin on the page: the originator, year and link of origin.tsv shown for an event; with the attribution list (PTO-156)				Lief, chat 56: write it now. The display row PTO-122 named in chat 55; the license column is still held
 PTO-332	UX	1.0		Done	backlog	Today on the calendar: a mark, and the page opens on today's month while today is in the year shown				Chat 75 project review (docs/reviews/project-review-1.0.md), U2. Lief, chat 75: added
 PTO-334	UX	1.0		Done	backlog	The plan tab's days off match the summary's; text on a break's band to 4.5:1; payday cells named as they read				Chat 75 project review (docs/reviews/project-review-1.0.md), U1, U4, U7. Lief, chat 75: added
 PTO-045	Release	1.1		Open	backlog	Donations link (Ko-fi / GitHub Sponsors)	Low	Low	R10	Plain footer link, not the embed widget
