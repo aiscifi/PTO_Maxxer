@@ -688,3 +688,8 @@ Head: one `script[type="application/ld+json"]` (WebApplication). `build/static/`
 (teacher, manu); `S.mand.k` is derived (`mandNorm`); the default is an empty list, and a blank row or `k: "custom"` in a stored plan is dropped on load. `MAND_MAX` 24.
 Gone: `#sx-pre`, `#sx-mand`, `SX`, `sxPaint`, `#pre-form`, `#pre-a`, `#pre-b`, `#pre-list`, `#mand`, `#mand-note`, `#mand-add`, `mandChanged`, `pickMand`. `T.pre` in the
 page test types into the entry row. Print: `body.printreq #reqwin::backdrop { display: none }`. Head: `og:image`, `summary_large_image`, three icon links to files of `build/static/`.
+
+**v1.0.c (chat 76, PTO-347, PTO-348, PTO-349).** `refreshYear` writes a cell's class and parts only when their text changed (`btn._c`, `_l`, `_i`, `_d`, `_b`, `_p`); a new
+writer of a cell must go through it or clear those. `goPane(t, now)`: `now` slides without animation; the last line of the script opens a phone on `cal`.
+`#pdef` arms like `#adef` (`disarmSugClr` covers both) and on the second press clears every PTO day not past, Auto-plan's state and `S.auto.n`, then the
+figures. `#aureset` is gone. `build/static/llms.txt` is Lief's text (chat 76).

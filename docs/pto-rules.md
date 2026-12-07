@@ -133,7 +133,7 @@ A click on a card changes that card's days and no other card's (Lief, chat 47).
 | A5 | The centre of a holiday card with no chevron days | Nothing, but the calendar comes to the card (A9). A holiday is never unselected, here or on the calendar. |
 | A9 | Any click on a card's centre (PTO-323, Lief, chat 68) | The calendar brings the card's day to its middle. |
 | A6 | Any click in this pane | **No card is removed from the pane by a click in it**, a chevron that reaches another card included, **except a Hand card by its own centre** (A3) **and a reminder's or an event's card by its x** (A8). A card leaves otherwise only by the calendar, Day details, the Events tab or Inputs (PTO Requests too until v0.8.49). |
-| A7 | Reset in the title line of PTO Maxxer (PTO-275, Lief, chat 61; one Reset for both years since PTO-291) | A confirm click. Every PTO day of that year is cleared as if clicked (K2 to K5), Auto-plan's included; past days, Pre-approved and Leave/Shutdown stay. The one click in this pane that removes cards other than by their own centre or x (A6). |
+| A7 | Reset in the title line of PTO Maxxer (PTO-275, Lief, chat 61; one Reset for both years since PTO-291) | A confirm click. Every PTO day of that year is cleared as if clicked (K2 to K5), Auto-plan's included; past days, Pre-approved and Leave/Shutdown stay. The one click in this pane that removes cards other than by their own centre or x (A6). Reset in the title line of PTO Days (PTO-349, Lief, chat 76) does the same for every year after a confirm click of its own, and puts Days to Use back to All and Days and Carryover back to not entered; Auto Maxxer has no Reset since. |
 | A8 | The x on the title row of a reminder's or an event's card (PTO-210, Lief, chat 67) | That card goes. A reminder's x is the x in Personal Reminders: the reminder is removed and its PTO days released (E8), in every year. An event's x steps it down to On Calendar (E4, K4): its cards go and its PTO days are released, every instance (E6). The other days of the break stay and follow D6. Holiday and Hand cards have no x; nor does a block card anchored by a reminder or event on a regular day off (D3). |
 
 ## 5. Clicks on the calendar
@@ -148,7 +148,7 @@ Workdays only. A day off, a holiday and a past day do nothing.
 | K4 | An Event day | Released. The event steps down to On Calendar and its card goes. It cannot be selected again as the event from the calendar, only from Day details or the Events tab: a new calendar click makes a Hand day. If the event still holds another PTO day (a second year), it stays On Planner and the clicked day's card stays at rest. |
 | K5 | A chevron day | Only that day is released (M7). Days nearer the card stay as that chevron, now shorter (C5). Days beyond it are cut off from their card and become Hand days with a card of their own (D6). |
 | K6 | An Auto-tagged day | As above for its kind, and the rest of that break loses its Auto tag (a break changed by hand is the user's). |
-| K7 | Reset in PTO Maxxer (in PTO Requests until v0.8.41, PTO-113) | Every PTO day of the years shown is cleared as if clicked (K2 to K5). Pre-approved and Leave/Shutdown stay. |
+| K7 | Reset in PTO Maxxer (in PTO Requests until v0.8.41, PTO-113) | Every PTO day of the years shown is cleared as if clicked (K2 to K5). Pre-approved and Leave/Shutdown stay. PTO Days' Reset clears those of every year the same way (A7). |
 | K8 | Retired v0.8.49 (PTO-113, Lief, chat 67): the PTO Requests cards and their x are gone from the Print window. | |
 
 ## 6. Day details, the Events tab and Inputs
@@ -171,7 +171,7 @@ Reminder day outranked everything but the days used.
 
 | # | Rule |
 |---|---|
-| U1 | A run first removes every Auto-tagged day, then plans. It never moves or removes any other day. Undo (clicking the picked strategy pill again since v0.8.p, PTO-284; Reset on the Auto-plan title line from v0.8.l, PTO-278; "Remove Auto-plan's days" before) removes every Auto-tagged day: the page is as it was before Auto-plan placed anything. |
+| U1 | A run first removes every Auto-tagged day, then plans. It never moves or removes any other day. Undo (clicking the picked strategy pill again since v0.8.p, PTO-284; Reset on the Auto-plan title line from v0.8.l to v1.0.b, PTO-278, and PTO Days' Reset since, PTO-349; "Remove Auto-plan's days" before) removes every Auto-tagged day: the page is as it was before Auto-plan placed anything. |
 | U2 | **It builds on Maxxer Days, Hand days included** (M9): it may take the chevrons of every card that is not at rest, from where the card stands outward. A break built on an Event or Reminder day is preferred only between plans that are equal in everything above it in U8 (Lief, chat 48): a lone reminder day stays a single day when a holiday is the better buy. |
 | U3 | It does not use a card at rest, and it never places PTO on a day of a card at rest unless a chevron buys across it (D2, D5). |
 | U4 | A chevron it takes is a chevron day with the Auto tag, and belongs to the card on its side (D6). A long weekend that is no card's chevron is a pair of Hand days with the Auto tag, and so has a card. |

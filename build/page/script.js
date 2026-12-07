@@ -361,18 +361,24 @@ buildMeter();
 $("p-max").append(...YEARS.map(y => { const d = document.createElement("details"); d.className = "fold sugfold"; d.id = "p-sug" + y; d.open = true;   // PTO-315: the first year has no divider; PTO-291: a fold of PTO Maxxer
   d.innerHTML = `<summary class="divlab" title="Click to show or hide the ${y} Maxxer"><span id="h-sug${y}">${y}</span></summary><div class="sugs" id="sugs${y}"></div>`; if (y === YEARS[0]) d.querySelector("summary").hidden = true; return d; }));
 // PTO-275, PTO-291 (Lief, chat 63): PTO Maxxer's Reset clears every PTO day of the years shown as if clicked (K7), Auto-plan's
-// included; a confirm click (PTO-279). With nothing to clear it does nothing. PTO-315 (Lief, chat 68): Days to Use is Auto Maxxer's
-// to set back, with its own Reset: it removes what Auto-plan placed (the picked pill clicked again, PTO-284) and sets Days to Use to All.
-const disarmSugClr = () => { const c = $("adef"); if (c.dataset.arm) { delete c.dataset.arm; c.textContent = "Reset"; c.removeAttribute("aria-label"); clearTimeout(c.t); } };
+// included; a confirm click (PTO-279). With nothing to clear it does nothing. PTO-315 (Lief, chat 68) gave Auto Maxxer a Reset of its own
+// for Days to Use; PTO-349 (Lief, chat 76) moved that to PTO Days' Reset. The picked pill clicked again still removes Auto-plan's days (PTO-284).
+const disarmSugClr = () => { for (const id of ["adef", "pdef"]) { const c = $(id); if (c.dataset.arm) { delete c.dataset.arm; c.textContent = "Reset"; c.removeAttribute("aria-label"); clearTimeout(c.t); } } };
 $("adef").addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); const c = ev.currentTarget, live = liveYears();
   const mine = () => [...PTO].filter(i => !isPast(i) && live.includes(yearOf(i)) && YF.sug.has(yearOf(i)));
   if (!c.dataset.arm && !mine().length && !HOLD.size) { disarmSugClr(); return; }
   if (c.dataset.arm) { autoDrop(); AUTOUNDO = null; S.auto.k = null;
     mine().forEach(unclick); brkPrune(); selDay = null; disarmSugClr(); ptoChanged(); scnKeep(); }
-  else { c.dataset.arm = 1; c.textContent = "Confirm"; c.setAttribute("aria-label", "Confirm resetting PTO Maxxer"); c.t = setTimeout(disarmSugClr, 6000); } });
-$("aureset").addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); for (const y of YEARS) S.auto.n[y] = null; autoUndo(); });
-// PTO-318 (Lief, chat 68): PTO Days has its Reset again (gone since PTO-306): Days and Carryover, and a starting date's two figures, back to not entered
-$("pdef").addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); for (const y of YEARS) S.bal[y] = { grant: null, carry: null }; S.start.bal = null; S.start.per = null; ptoChanged(); scnKeep(); });
+  else { disarmSugClr(); c.dataset.arm = 1; c.textContent = "Confirm"; c.setAttribute("aria-label", "Confirm resetting PTO Maxxer"); c.t = setTimeout(disarmSugClr, 6000); } });
+// PTO-318 (Lief, chat 68): PTO Days has its Reset again (gone since PTO-306): Days and Carryover, and a starting date's two figures, back to not entered.
+// PTO-349 (Lief, chat 76): it also clears the calendar: every PTO day still to come, in every year, as if clicked (K7), Auto-plan's with
+// them and Days to Use back to All (Auto Maxxer's own Reset, #aureset, is gone). A second press confirms, as PTO Maxxer's Reset. Days
+// already past and Blackout Dates stay.
+$("pdef").addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); const c = ev.currentTarget;
+  if (!c.dataset.arm) { disarmSugClr(); c.dataset.arm = 1; c.textContent = "Confirm"; c.setAttribute("aria-label", "Confirm resetting PTO Days and clearing every PTO day on the calendar"); c.t = setTimeout(disarmSugClr, 6000); return; }
+  disarmSugClr(); autoDrop(); AUTOUNDO = null; S.auto.k = null; for (const y of YEARS) S.auto.n[y] = null;
+  [...PTO].filter(i => !isPast(i)).forEach(unclick); brkPrune(); selDay = null;
+  for (const y of YEARS) S.bal[y] = { grant: null, carry: null }; S.start.bal = null; S.start.per = null; ptoChanged(); scnKeep(); });
 document.addEventListener("click", () => disarmSugClr()); document.addEventListener("keydown", ev => { if (ev.key === "Escape") disarmSugClr(); });
 
 // ---------- PTO Days boxes and the Accruals fold (PTO-095; the PTO Inputs panel until PTO-281) ----------
@@ -721,7 +727,7 @@ let goPane = () => {};
     aim = t; clearTimeout(aimT); aimT = setTimeout(() => { aim = null; }, 900);
     DESK.scrollTo({ left: x * DESK.clientWidth, behavior: smooth ? "smooth" : "auto" }); };
   const pick = (t, focus) => { setTab(t, focus); if (NARROW.matches) slide(t, true); };
-  goPane = t => pick(t);
+  goPane = (t, now) => { setTab(t); if (NARROW.matches) slide(t, !now); };
   DESK.addEventListener("scroll", () => { if (!NARROW.matches) return; cancelAnimationFrame(raf); raf = requestAnimationFrame(() => {
     const t = PANES[Math.round(DESK.scrollLeft / DESK.clientWidth)];
     if (aim) { if (t === aim) aim = null; return; }
@@ -1139,6 +1145,9 @@ function cell(i, num, ghost) {
   btn.innerHTML = `<span class="top">${num}<span class="pbag">${svgIcon("moneybag")}</span><span class="ics"></span></span><span class="lbl"></span><span class="dots"></span><span class="badge"></span><span class="pchip"></span>`;
   btn._ics = btn.querySelector(".ics"); if (ghost) { btn._ghost = true; GHOST.set(i, btn); } else CELLS.set(i, btn); return btn;
 }
+// PTO-347 (Lief, chat 76): every change still walks all the cells, but a cell's class and its four parts (names, icons, dots, the
+// streak figure, the payday chip) are written only when their text differs from what was last written there (btn._c, _l, _i, _d, _b,
+// _p), so the browser lays out the cells that changed and not the year. Nothing else writes to a cell.
 function refreshYear() {
   const streakFirst = new Map(), inStreak = new Set();
   for (let i = MINI; i <= MAXI; ) {
@@ -1150,18 +1159,18 @@ function refreshYear() {
   for (const [i, btn] of [...CELLS, ...GHOST]) {
     const bk = holAt(i), cls = ["day"], pd = AC.pay.get(i), pv = pd ? pd.v : undefined, ah = AC.ahead.has(i);
     if (pd) cls.push("pay"); if (ah) cls.push("ahead");
-    btn.children[4].textContent = !pd ? "" : pv < 0 ? `${-pv} short` : `${pv} left`; btn.children[4].className = "pchip" + (pd && pv < 0 ? " r" : "");
+    { const v = !pd ? "" : pv < 0 ? `${-pv} short` : `${pv} left`; if (btn._p !== v) { btn._p = v; btn.children[4].textContent = v; btn.children[4].className = "pchip" + (pd && pv < 0 ? " r" : ""); } }
     const acNote = (ah ? "\nPTO ahead of accrual" : "") + (pd ? `\nPayday: ${plural(pv, "day")} left (${numShow(pd.got)} ${AC.acc ? "accrued" : "available"}, ${pd.used} used)` : "");
     if (bk) cls.push("legal"); else if (dayOff(i)) cls.push("off"); if (!bk && MAND.has(i)) cls.push("leave");
     if (PTO.has(i)) cls.push("pto"); if (PRE.has(i)) cls.push("pre"); if (inStreak.has(i)) { cls.push("str"); if (inStreak.has(i + 1) && isOff(i + 1) && dowOf(i) !== 6 && CELLS.has(i + 1) && dateOf(i).getMonth() === dateOf(i + 1).getMonth()) cls.push("strj"); if (inStreak.has(i - 1) && isOff(i) && dowOf(i - 1) !== 6 && CELLS.has(i - 1) && dateOf(i - 1).getMonth() === dateOf(i).getMonth()) cls.push("strl"); }
     if (at(i).some(e => e.pers)) cls.push("pers");
     if (candDays.has(i)) cls.push("cand"); if (selDay === i) cls.push("sel"); const yx = !YS.has(yearOf(i)); if (viewOnly(i) || yx) cls.push("ctx"); if (yx) cls.push("yx");
-    btn.className = cls.join(" ");
+    { const v = cls.join(" "); if (btn._c !== v) { btn._c = v; btn.className = v; } }
     const ev = at(i).filter(visible), tops = [...new Set(ev.filter(e => !iconFor(e) && !e.bank).map(e => e.top))];  // the cell fill already shows a holiday
-    btn.children[1].innerHTML = ev.slice(0, 3).map(e => `<span class="ln">${esc(e.n)}</span>`).join("") + (ev.length > 3 ? `<span class="more">+${ev.length - 3} more</span>` : "");
-    btn._ics.innerHTML = [...new Set(ev.map(iconFor).filter(Boolean))].slice(0, 2).map(svgIcon).join("");
-    btn.children[2].innerHTML = tops.slice(0, 5).map(t => `<i style="--c:var(${TOPC[t]})"></i>`).join("");
-    btn.children[3].textContent = streakFirst.has(i) ? streakFirst.get(i) + "d" : "";
+    { const v = ev.slice(0, 3).map(e => `<span class="ln">${esc(e.n)}</span>`).join("") + (ev.length > 3 ? `<span class="more">+${ev.length - 3} more</span>` : ""); if (btn._l !== v) { btn._l = v; btn.children[1].innerHTML = v; } }
+    { const v = [...new Set(ev.map(iconFor).filter(Boolean))].slice(0, 2).map(svgIcon).join(""); if (btn._i !== v) { btn._i = v; btn._ics.innerHTML = v; } }
+    { const v = tops.slice(0, 5).map(t => `<i style="--c:var(${TOPC[t]})"></i>`).join(""); if (btn._d !== v) { btn._d = v; btn.children[2].innerHTML = v; } }
+    { const v = streakFirst.has(i) ? streakFirst.get(i) + "d" : ""; if (btn._b !== v) { btn._b = v; btn.children[3].textContent = v; } }
     const state = PTO.has(i) ? "PTO" : PRE.has(i) ? "pre-approved PTO" : bk ? "Holiday" : MAND.has(i) ? "leave or shutdown" : dayOff(i) ? "day off" : "workday";
     const nm = btn._ghost || btn.querySelector(".mon") ? `${dateOf(i).getDate()} ${MSH[dateOf(i).getMonth()]} ${yearOf(i)}` : dy(i);   // PTO-023 (A6): a greyed day reads "31 DEC": its name leads the same way
     btn.setAttribute("aria-label", `${nm}, ${state}${ev.length ? `, ${ev.length} on calendar` : ""}${acNote.replace(/\n/g, ", ")}`);
@@ -2620,3 +2629,4 @@ $("sdef").addEventListener("click", schedDefault);
 $("swapwk").addEventListener("click", () => { if (S.week2) { [S.weekOff, S.week2] = [S.week2, S.weekOff]; schedChanged(); } });
 prune(); buildYear(); buildViewPills(); viewYears([YEAR]); buildPkg(); buildInputs(); buildAuto(); renderStart(); renderSchedule(); renderPersonal(); renderTree(); selDay = homeDay(); ptoChanged();
 scnInit();
+if (NARROW.matches) goPane("cal", true);   // PTO-348 (Lief, chat 76): a phone opens on the Calendar pane (on PTO Maxxer until v1.0.b, PTO-114); from 901px the page opens on PTO Maxxer as before

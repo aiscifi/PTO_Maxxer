@@ -8,16 +8,16 @@ PTO-032	Release	1.0		Done	backlog	Self-host fonts + jsPDF	Medium	Low	R5	Makes "n
 PTO-033	Release	1.0		Done	backlog	Mobile performance check (Lighthouse; lazy-render months)	High	Low to measure, Med-High to fix	R6	Analysis: docs/reviews/mobile-performance-1.0.md (chat 76). Lazy-render does not help; cells written only when changed and PTO-330 do
 PTO-301	Release	1.0		Done	backlog	Test Save to disk and Open from disk on the hosted page: the system Save dialog in Chrome and Edge, the download in Safari and Firefox (ask-where-to-save on and off), a file opened back				Lief, chat 65 (PTO-113; needs PTO-029)
 PTO-328	Planner	1.0		Done	backlog	Open (the menu) asks for a Confirm before it replaces plans that hold data, and refuses a plans file whose years is not a list				Chat 75 project review (docs/reviews/project-review-1.0.md), C1, C5. Lief, chat 75: added
-PTO-329	Export	1.0		Done	backlog	Print: the print-only class leaves on afterprint, not after 400 ms; the PDF fallback's lines in Latin-1; Print checked on iPhone Safari				Built v1.0.a, v1.0.b. Lief printed on iPhone Safari, chat 76; the grey box under the text was the window's backdrop, fixed v1.0.b. Chat 75 review C3, C4
 PTO-330	Release	1.0		Open	backlog	ptomaxxer.com: the Content-Security-Policy header tested in chat 75; the typefaces and jsPDF as files of the same host (with PTO-033)				Chat 75 project review (docs/reviews/project-review-1.0.md), C2, C12. Lief, chat 75: added
-PTO-331	Release	1.0		Done	backlog	App icon and share image: rendered options for his pick, then favicon, apple-touch-icon and og:image				Chat 75 project review (docs/reviews/project-review-1.0.md), U6. Lief, chat 75: added
 PTO-332	UX	1.0		Open	backlog	Today on the calendar: a mark, and the page opens on today's month while today is in the year shown				Chat 75 project review (docs/reviews/project-review-1.0.md), U2. Lief, chat 75: added
 PTO-333	UX	1.0		Open	backlog	Paydays drawn on the calendar only while a pay cycle is picked				Chat 75 project review (docs/reviews/project-review-1.0.md), U3. Lief, chat 75: added
 PTO-334	UX	1.0		Open	backlog	The plan tab's days off match the summary's; text on a break's band to 4.5:1; payday cells named as they read				Chat 75 project review (docs/reviews/project-review-1.0.md), U1, U4, U7. Lief, chat 75: added
 PTO-335	UX	1.0		Open	backlog	The PTO Days empty box names Auto Maxxer as the first step				Chat 75 project review (docs/reviews/project-review-1.0.md), U5. Lief, chat 75: added
-PTO-338	Planner	1.0		Done	backlog	Blackout Dates: Special PTO renamed and made one list, a line a break (name, first day, last day, PTO or not, x), filled in by the Teacher and Manufacturer pills				Built v1.0.b on Lief's design, chat 76. Ranges where PTO may not be taken (the review's F1) are not part of it
 PTO-345	Export	1.0		Done	backlog	Export: drop the Outlook (.csv) file; .ics and Google (.csv) stay				Lief, chat 73
 PTO-346	UX	1.0		Done	backlog	Remove the version label under the title on the live page				Lief, chat 73
+PTO-347	Maintenance	1.0		Done	backlog	The calendar repaint writes only the day cells that changed				PTO-033's finding (docs/reviews/mobile-performance-1.0.md). Lief, chat 76: 'Build item 4'
+PTO-348	UX	1.0		Done	backlog	On a phone the page opens on the Calendar pane, not PTO Maxxer				Lief, chat 76. Reverses the opening pane of PTO-114
+PTO-349	UX	1.0		Done	backlog	PTO Days Reset clears every PTO day after a Confirm and carries Auto Maxxer's Reset; Auto Maxxer's own Reset removed				Lief, chat 76
 PTO-045	Release	1.1		Open	backlog	Donations link (Ko-fi / GitHub Sponsors)	Low	Low	R10	Plain footer link, not the embed widget
 PTO-336	UX	1.1		Open	backlog	One name per thing: the event states (On Planner, Maxxer, Cal), the PTO-day figures (Selected, used), Remaining and left				Chat 75 project review (docs/reviews/project-review-1.0.md), U9. Lief, chat 75: added
 PTO-337	Maintenance	1.1		Done	backlog	Hygiene: Auto-plan's unread result sentence, autoBreak, holKind, the hidden st-note text, #au-msg, the .ics line fold by octets; PTO-041 closed as built				Chat 75 project review (docs/reviews/project-review-1.0.md), C7, C10, C11. Lief, chat 75: added
@@ -344,6 +344,9 @@ PTO-327	UX	0.9		Done	closed	Event Catalog: Event Configuration back on the Event
 PTO-026	Release	1.0		Merged	closed	Data provenance (calendarr terms, DATA-SOURCES.md)	High	Low	R8	Merged into PTO-122 by Lief, chat 71
 PTO-027	Release	1.0		Done	closed	Employer-schedule disclaimer line	Medium	Low	R11	Covers the Friday-alternate ambiguity.
 PTO-030	Release	1.0		Merged	closed	Distinct product name	Medium	Low	R2	Merged into PTO-052 by Lief's naming, chat 70: PTO Maxxer
+PTO-329	Export	1.0		Done	closed	Print: the print-only class leaves on afterprint, not after 400 ms; the PDF fallback's lines in Latin-1; Print checked on iPhone Safari				Built v1.0.a, v1.0.b. Lief printed on iPhone Safari, chat 76; the grey box under the text was the window's backdrop, fixed v1.0.b. Chat 75 review C3, C4
+PTO-331	Release	1.0		Done	closed	App icon and share image: rendered options for his pick, then favicon, apple-touch-icon and og:image				Chat 75 project review (docs/reviews/project-review-1.0.md), U6. Lief, chat 75: added
+PTO-338	Planner	1.0		Done	closed	Blackout Dates: Special PTO renamed and made one list, a line a break (name, first day, last day, PTO or not, x), filled in by the Teacher and Manufacturer pills				Built v1.0.b on Lief's design, chat 76. Ranges where PTO may not be taken (the review's F1) are not part of it
 PTO-339	Export	1.1		Rejected	closed	.ics: each PTO day as its own event, beside the break events				Chat 75 project review (docs/reviews/project-review-1.0.md), F7. Lief, chat 75: added
 PTO-041	Export	2.0		Done	closed	.ics calendar export	High	Medium	C14a	Gets the plan into Outlook
 PTO-158	Calendar	2.0		Merged	closed	Identify all state-specific election days	Low	Medium		Closed by Lief, chat 49: handled through filtering, PTO-185
