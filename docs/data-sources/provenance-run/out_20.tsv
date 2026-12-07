@@ -1,0 +1,43 @@
+id	name	attest_url	attest_kind	originator	year	names_day	date_match	rights_claim	searches	fetches	note
+E00211	Lupus Alert Day	https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=199920000SCR68	government-act	California Legislature (SCR 68, Sen. Monteith)	2000	Y	Y	none-seen	2	2	Concurrent resolution names day, proclaims April 1, 2000.
+E00215	Marine Mammal Rescue Day	https://file.lacounty.gov/SDSInter/bos/supdocs/215540.pdf	government-page	Los Angeles County Board of Supervisors (motion by Horvath and Mitchell)		Y	Y	none-seen	1	1	County motion proclaims April 27, 2026; no founding history.
+E00221	Ménière's Disease Awareness Day		none	unknown		N	?	none-seen	2	1	No usable page; NY resolution covers another observance.
+E00225	National Adopt A Shelter Pet Day	https://www.iloveit.net/event/adopt-a-shelter-pet-day/	aggregator	Pia Salk (per aggregator page)		Y	?	none-seen	2	1	Aggregator credits Pia Salk; no year or proclaiming body.
+E00230	National Amyloidosis Day		none	unknown		N	?	none-seen	1	1	NJ joint resolution covers March, not this day.
+E00233	National Arielle K. Sterrett Day	https://daysofobservance.com/national-arielle-k-sterrett-day/	aggregator	Arielle's mother (per aggregator page)	2018	Y	?	none-seen	1	1	Aggregator credits mother, second-hand; no primary source.
+E00235	National Barber Mental Health Awareness Day	https://www.associatedhairprofessionals.com/updates/blog-posts/national-barber-mental-health-awareness-day	news	Booksy (app company, per trade blog)		Y	Y	none-seen	1	1	Trade blog credits app Booksy with declaring it; no year.
+E00249	National Challenged Champions and Heroes Awareness Day	https://challengedchampionsandheros.com/about-us/	founder	Dr. Robin A. Lococo		Y	Y	none-seen	1	1	Own page names founder Lococo; day year not given.
+E00264	National Day of Community Service		none	unknown		N	?	none-seen	2	1	Fetch refused by site robots rule; no usable page.
+E00267	National Day of Solidarity with Muslim Arab and South Asian Immigrants	https://freepress.org/article/national-day-solidarity-musilim-arab-and-south-asian-immigrants	news	unknown		Y	Y	none-seen	1	1	Article credits Ohio Center for Social Justice; creator not named.
+E00280	National Food Bank Day	https://daysofobservance.com/national-food-bank-day/	aggregator	unknown		Y	?	none-seen	1	1	Prior St. Mary's guess fails; page finds no creator.
+E00282	National Foster Care Day		none	unknown		N	?	none-seen	1	1	Fetch failed; search shows only month-level material.
+E00286	National Grateful Patient Day	https://www.gssagents.org/post/national-grateful-patient-day	news	National Calendar Day registrar (per agent page)	2017	Y	Y	paid-registry	1	1	Secondary page credits a registry, a paid site; 2017.
+E00306	National Infertility Survival Day	https://www.nysenate.gov/legislation/resolutions/2015/2015-j4997	government-act	Beverly Barna (per NY Senate resolution)		Y	Y	none-seen	1	1	NY resolution calls it created by Barna; names May 1.
+E00312	National Lost Dog Awareness Day	https://lostdogsofamerica.org/april-23rd-is-national-lost-dog-awareness-day/	founder	Susan Taney, Kathy Pobloskie, Marilyn Knapp Litt		Y	Y	none-seen	1	1	Org's release names three creators; no founding year.
+E00325	National Nonprofit Day		government-act	unknown		Y	Y	none-seen	1	1	US House resolution names day; creator not given.
+E00329	National Patient Advocacy Day		none	unknown		N	?	none-seen	1	1	NJ resolution names Patient Advocate Day, Nov 15; not this day.
+E00333	National Pet Care for All Day		none	unknown		N	?	none-seen	1	1	NY resolution names National Pet Day, not this day.
+E00346	National Puppy Mill Survivor Day	https://bailingoutbenji.com/puppy-mill-survivor-day/	founder	Bailing Out Benji (rescue group)	2021	Y	Y	none-seen	1	1	Rescue group's own page says it created the day.
+E00352	National SAFE Day		none	unknown		N	?	none-seen	1	1	Proclamation found names a different week; not this day.
+E00355	National Sarcoidosis Day	https://www.presidency.ucsb.edu/documents/proclamation-6322-national-sarcoidosis-awareness-day-1991	government-act	US President George Bush (1991 proclamation)	1991	Y	N	none-seen	1	1	1991 proclamation uses Awareness Day name, Aug 29 date.
+E00359	National Senior UTI Awareness Day	https://pub.njleg.gov/Bills/2024/SJR/135_I1.HTM	government-act	New Jersey Legislature (SJR 135, Sen. McKnight)	2024	Y	Y	none-seen	1	1	Joint resolution designates Oct 24 each year.
+E00360	National Shoe Donation Day		none	unknown		N	?	none-seen	1	0	No search page names this day; none fetched.
+E00361	National Shoe The World Day	https://calendar-holidays.com/national-shoe-the-world-day/	aggregator	Donald Zsemonadi and United Indigenous People (per aggregator page)	2014	Y	?	none-seen	1	2	Aggregator credits two people and a group; March 2014.
+E00370	National Student Volunteer Day	https://holidaytoday.org/national-student-volunteer-day/	aggregator	unknown	2016	Y	?	none-seen	1	1	Aggregator gives 2016 founding year, no originator.
+E00389	National Write to Congress Day	https://patch.com/us/across-america/national-write-congress-day-jan-3-how-why-weigh	news	unknown		Y	?	none-seen	1	1	Credits Rep. Higgins with popularizing it; origin murky.
+E00431	Salvation Army Day		none	unknown		N	?	none-seen	1	1	Fetch refused by site robots rule; no usable page.
+E00437	Sleep Apnea Awareness Day		none	unknown		N	?	none-seen	1	2	Governor page redirect loop; no usable page.
+E00442	Spank Out Day	https://attachmentparenting.org/blog/2014/04/30/stop-hitting-an-interview-with-nadine-block-cofounder-of-the-center-for-effective-discipline/	news	Center for Effective Discipline (Block and Fathman)	1998	Y	Y	none-seen	1	1	Interview with cofounder; says CED established it in 1998.
+E00444	Special Recreation for the Disabled Day	https://celebrationsofthenations.wordpress.com/2025/06/25/special-recreation-for-the-disabled-day-july-2nd-2025/	news	unknown	1984	Y	?	none-seen	1	1	Blog says first observed 1984; no creator named.
+E00451	Take Down Tobacco National Day of Action	https://www.takedowntobacco.org/about	founder	Campaign for Tobacco-Free Kids (predecessor Kick Butts Day)	1996	Y	?	none-seen	1	1	Day site credits Campaign for Tobacco-Free Kids; predecessor 1996.
+E00452	Teach Your Daughter to Volunteer Day		none	unknown		N	?	none-seen	1	0	No search page names this day; none fetched.
+E00453	Teal Talk Day	https://daysofobservance.com/teal-talk-day/	aggregator	Ovarcome nonprofit (per aggregator page)		Y	?	none-seen	1	2	Aggregator credits Ovarcome; year sources conflict, left blank.
+E00455	Therapeutic Massage Awareness Day		none	unknown		N	?	none-seen	1	1	FL resolution names massage days in March; not this day.
+E00459	Trail of Tears Commemoration Day		none	unknown		N	?	none-seen	1	1	Article names Cherokee Nation Remembrance Day; not this day.
+E00462	Turtle Adoption Day		none	unknown		N	?	none-seen	1	1	Congress.gov refused by robots rule; no usable page.
+E00471	Vascular Birthmarks Awareness Day		none	unknown		N	?	none-seen	1	1	Foundation page calls it VBF Day of Awareness; name not matched.
+E00472	Victims of Violence Wholly Day		none	unknown		N	?	none-seen	1	1	UN release names an Aug 22 day; not this day.
+E00476	Volunteer Recognition Day	https://calendareto.com/holiday/volunteer-recognition-day/	aggregator	Richard Nixon (per aggregator page)	1974	Y	?	none-seen	1	1	Aggregator credits Nixon, 1974; not checked against a proclamation.
+E00479	Wear Purple for Peace Day		none	unknown		N	?	none-seen	1	1	Movement page names Purple for Peace, not this day.
+E00494	World Autoimmune Arthritis Day	https://www.the-rheumatologist.org/article/first-world-autoimmune-arthritis-day-will-link-people-in-virtual-convention/	news	unknown		Y	?	none-seen	1	1	Trade article names event host; no creator stated, no year.
+E00501	World Brain Tumor Day	https://www.apollo247.com/health-topics/brain-tumor/world-brain-tumour-day-awareness-and-hope	news	German Brain Tumour Association (per health site)	2000	Y	Y	none-seen	1	1	Health site credits German Brain Tumour Association, 2000; June 8.
