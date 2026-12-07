@@ -81,6 +81,13 @@ const bankIconOf = id => BANK_ICON[String(BANK_BY_ID[id]?.of ?? "").replace(/\d+
 const iconFor = e => e.bank ? bankIconOf(e.bank)
   : ICON_EXACT.get(e.n) || ICON_PREFIX.find(r => e.n.startsWith(r.text))?.icon || null;
 const svgIcon = id => `<svg class="i" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+// PTO-261 (Lief, chat 77): About's Attributions (META.attr, built from provenance.tsv), written when the fold first opens
+const ATTR_T = { A: "Laws, governments and the UN", B: "Founders' and organizations' own pages", C: "Reference works and news" };
+document.getElementById("attrf").addEventListener("toggle", e => { const el = document.getElementById("attr"); if (!e.target.open || el.childElementCount) return;
+  const n = META.attr.reduce((t, g) => t + g[1].reduce((u, h) => u + h[1], 0), 0), s = META.attr.reduce((t, g) => t + g[1].length, 0);
+  el.innerHTML = `<p class="sources">The pages that attest an event come from these sites: ${n.toLocaleString()} events, ${s} sites, by kind of source.</p>`
+    + META.attr.filter(g => g[1].length).map(([k, hs]) => `<h4>${ATTR_T[k]} <small>· ${hs.length} sites, ${hs.reduce((u, h) => u + h[1], 0)} events</small></h4><ul>${hs.map(([h, c]) =>
+      `<li><a href="https://${esc(h)}/" target="_blank" rel="noopener noreferrer">${esc(h)}</a> <span>${c}</span></li>`).join("")}</ul>`).join(""); });
 // Links in Day details (links.tsv: key = holiday id or day name)
 const LINKS = {}; for (const l of META.links) (LINKS[l.key] = LINKS[l.key] || []).push(l);
 const BANK_BY_ID = Object.fromEntries(BANK.map(h => [h.id, h]));
@@ -1164,8 +1171,9 @@ function refreshYear() {
     if (bk) cls.push("legal"); else if (dayOff(i)) cls.push("off"); if (!bk && MAND.has(i)) cls.push("leave");
     if (PTO.has(i)) cls.push("pto"); if (PRE.has(i)) cls.push("pre"); if (inStreak.has(i)) { cls.push("str"); if (inStreak.has(i + 1) && isOff(i + 1) && dowOf(i) !== 6 && CELLS.has(i + 1) && dateOf(i).getMonth() === dateOf(i + 1).getMonth()) cls.push("strj"); if (inStreak.has(i - 1) && isOff(i) && dowOf(i - 1) !== 6 && CELLS.has(i - 1) && dateOf(i - 1).getMonth() === dateOf(i).getMonth()) cls.push("strl"); }
     if (at(i).some(e => e.pers)) cls.push("pers");
-    if (candDays.has(i)) cls.push("cand"); if (selDay === i) cls.push("sel"); const yx = !YS.has(yearOf(i)); if (viewOnly(i) || yx) cls.push("ctx"); if (yx) cls.push("yx");
+    if (candDays.has(i)) cls.push("cand"); if (selDay === i) cls.push("sel"); if (i === TODAY_I) cls.push("today");   // PTO-332 (Lief, chat 77): option A const yx = !YS.has(yearOf(i)); if (viewOnly(i) || yx) cls.push("ctx"); if (yx) cls.push("yx");
     { const v = cls.join(" "); if (btn._c !== v) { btn._c = v; btn.className = v; } }
+    if (i === TODAY_I && !btn._t) { btn._t = 1; btn.setAttribute("aria-current", "date"); }   // PTO-332: today, also by name
     const ev = at(i).filter(visible), tops = [...new Set(ev.filter(e => !iconFor(e) && !e.bank).map(e => e.top))];  // the cell fill already shows a holiday
     { const v = ev.slice(0, 3).map(e => `<span class="ln">${esc(e.n)}</span>`).join("") + (ev.length > 3 ? `<span class="more">+${ev.length - 3} more</span>` : ""); if (btn._l !== v) { btn._l = v; btn.children[1].innerHTML = v; } }
     { const v = [...new Set(ev.map(iconFor).filter(Boolean))].slice(0, 2).map(svgIcon).join(""); if (btn._i !== v) { btn._i = v; btn._ics.innerHTML = v; } }
@@ -2440,7 +2448,7 @@ function scnTake(L, s) {
   if (!s || typeof s !== "object") return;
   L.name = typeof s.name === "string" && s.name.trim() ? s.name.trim().slice(0, 16) : null;
   L.data = s.data && typeof s.data === "object" ? s.data : null;
-  L.sum = L.data && s.sum && Number.isInteger(s.sum.pto) && Number.isInteger(s.sum.off) ? { pto: s.sum.pto, off: s.sum.off, y: s.sum.y && typeof s.sum.y === "object" ? s.sum.y : null } : null;
+  L.sum = L.data && s.sum && Number.isInteger(s.sum.pto) && Number.isInteger(s.sum.off) ? { pto: s.sum.pto, off: s.sum.off, y: s.sum.y && typeof s.sum.y === "object" ? s.sum.y : null, b: Array.isArray(s.sum.b) ? s.sum.b : null } : null;
 }
 // A tab writes only when its own part changed (the plan on screen, its name, which plan shows, the theme), so a tab that
 // only redrew another tab's change never writes it back.
@@ -2474,9 +2482,14 @@ function planSum() {
   const y = {}; YEARS.forEach(k => y[k] = [0, 0]);
   PTO.forEach(i => y[yearOf(i)] && y[yearOf(i)][0]++);
   for (const x of segments()) for (let i = x.a; i <= x.b; i++) if (y[yearOf(i)]) y[yearOf(i)][1]++;
-  return { pto: PTO.size, off: segments().reduce((s, x) => s + (x.b - x.a + 1), 0), y };
+  const b = segments().map(x => [x.b - x.a + 1, ...new Set(x.p.map(yearOf))]);   // PTO-334 U1: each break, whole, with the years of its PTO days
+  return { pto: PTO.size, off: segments().reduce((s, x) => s + (x.b - x.a + 1), 0), y, b };
 }
-const sumShown = S => { if (!S.y) return S; let pto = 0, off = 0; for (const k of YF.sug) { const v = S.y[k]; if (Array.isArray(v)) { pto += v[0] | 0; off += v[1] | 0; } } return { pto, off }; };
+// PTO-334 (Lief, chat 77; review U1): the tab's days off are the summary's: a break counts whole when it holds a PTO day of a
+// year shown (renderSum). A plan saved before v1.0.e has no b and keeps the per-year days off until it is next saved.
+const sumShown = S => { if (!S.y) return S; let pto = 0, off = 0; for (const k of YF.sug) { const v = S.y[k]; if (Array.isArray(v)) { pto += v[0] | 0; off += v[1] | 0; } }
+  if (S.b) off = S.b.reduce((t, x) => t + (Array.isArray(x) && x.slice(1).some(k => YF.sug.has(k)) ? x[0] | 0 : 0), 0);
+  return { pto, off }; };
 // The tabs are built once and repainted in place, so a repaint never takes focus or a half-typed name.
 function paintTabs() {
   SCN_BTN.forEach((b, k) => {
