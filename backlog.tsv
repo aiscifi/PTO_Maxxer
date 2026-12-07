@@ -1,358 +1,358 @@
-ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note
-PTO-122	Calendar	1.0	1	Open	backlog	Event provenance: origin search (done), license column (held), attribution list by source in Sources and Notes (PTO-156 merged), calendarr terms and DATA-SOURCES.md (PTO-026 merged)	High	High		Added by Lief, chat 20. Umbrella for the 0.7 data effort: re-source every entry independently of calendarr.
-PTO-261	UX	1.0	2	Done	backlog	Event origin on the page: the originator, year and link of origin.tsv shown for an event; with the attribution list (PTO-156)				Lief, chat 56: write it now. The display row PTO-122 named in chat 55; the license column is still held
-PTO-332	UX	1.0		Done	backlog	Today on the calendar: a mark, and the page opens on today's month while today is in the year shown				Chat 75 project review (docs/reviews/project-review-1.0.md), U2. Lief, chat 75: added
-PTO-334	UX	1.0		Done	backlog	The plan tab's days off match the summary's; text on a break's band to 4.5:1; payday cells named as they read				Chat 75 project review (docs/reviews/project-review-1.0.md), U1, U4, U7. Lief, chat 75: added
-PTO-045	Release	1.1		Open	backlog	Donations link (Ko-fi / GitHub Sponsors)	Low	Low	R10	Plain footer link, not the embed widget
-PTO-336	UX	1.1		Open	backlog	One name per thing: the event states (On Planner, Maxxer, Cal), the PTO-day figures (Selected, used), Remaining and left				Chat 75 project review (docs/reviews/project-review-1.0.md), U9. Lief, chat 75: added
-PTO-023	UX	2.0		Open	backlog	Full accessibility review	High	Medium	UX5	WCAG 2.1 AA pass over the whole page.
-PTO-034	Release	2.0		Open	backlog	PWA / TWA packaging	Low-Med	Medium	R7	Native rewrite not warranted
-PTO-035	Planner	2.0		Open	backlog	Personal-date types + styling	Medium	Medium	S2	Birthday/anniversary/remembrance; quieter remembrance ring.
-PTO-036	Export	2.0		Open	backlog	Share link encoding the plan	Medium	Medium	C14c	Also unlocks plan comparison.
-PTO-037	Planner	2.0		Open	backlog	Holidays by Country / State / Region	Medium (bank) / High (public)	Medium	C4	Held at 2.0 by Lief, chat 6: non-US use of the tool is non-trivial.
-PTO-038	Planner	2.0		Open	backlog	Use-it-or-lose-it planner	Medium	Medium	C13a	Non-trivial.
-PTO-039	Planner	2.0		Open	backlog	Event-aware breaks (build around chosen categories)	Med-High	Medium	C13c	Only idea that uses the 10k observance layer.
-PTO-040	Planner	2.0		Open	backlog	Plan comparison (two side by side)	Low-Med	High	C13e	Needs the share-link URL state
-PTO-042	Maintenance	2.0		Open	backlog	Monthly scheduled check + calendar horizon	Med-High	Medium	C16	Held at 2.0 by Lief, chat 6: the automation may need to cover items not yet discovered, better evaluated then.
-PTO-043	Calendar	2.0		Open	backlog	Calendar-display features (local table, more sources, per-holiday pages)	Low now; per-holiday pages a later search asset	High	C18	
-PTO-046	Calendar	2.0		Open	backlog	Regional holidays beyond US and Canada	Low	Medium	S5	date-holidays has the data; deferred in chat 2
-PTO-047	Export	2.0		Open	backlog	Share image of the plan	Low-Med	Medium	S10	Vacation Tracker parity
-PTO-050	Planner	2.0		Open	backlog	Hours-based PTO planner (was half-day PTO)	Medium	High	S1	Lief, chat 56: with PTO-225 in 2.0. Excluded as an assumption in chat 1.
-PTO-056	UX	2.0		Open	backlog	Optional guided first-run path over the dense grid	Low-Med	Medium	NEW8	Harvested from ptomaximizer (PTO-051, chat 7).
-PTO-065	Export	2.0		Open	backlog	Date format in Copy/PDF output follows the user geography	Medium	Low-Med	NEW17	Added by Lief, chat 10 as a future item.
-PTO-077	Planner	2.0		Open	backlog	Week start follows the user geography	Low-Med	Low-Med	NEW29	Added by Lief, chat 13 alongside PTO-075: the Sunday-first week is a US convention, and most of Europe and much of Asia start on Monday.
-PTO-086	Planner	2.0		Open	backlog	Multi-holiday-calendar selector	High	High	NEW38	Added by Lief, chat 15, generalising PTO-079: "my employer should not be a factor in building this tool.
-PTO-123	Calendar	2.0		Open	backlog	Non-US countries, part 1: Canada and Mexico (Greenland, as Denmark, perhaps here: TBD)	Medium	High		Added by Lief, chat 20. One country at a time, official sources first, marked complete in a registry.
-PTO-147	Planner	2.0		Open	backlog	Evaluate: truncate a full-year plan into another plan at a specific date, carrying its PTO over as pre-existing	Low	High		Lief, chat 30. May never be used: effort/reward evaluation first
-PTO-150	Export	2.0		Open	backlog	My plan PDF as a formatted plan with boxes and drawings	Medium	High		Lief, chat 30
-PTO-160	Calendar	2.0		Open	backlog	Non-US countries, part 2: outside North America, country by country	Medium	High		Split from PTO-123 by Lief, chat 34
-PTO-173	Calendar	2.0		Open	backlog	Iconography for each subcategory, enabling promotion from Tier 4 to Tier 3	Medium	Medium		Lief, chat 36 close
-PTO-176	Calendar	2.0		Open	backlog	Regional tag on events and subcategories; tiers and sport subcategories by country	Medium	High		Lief, chat 37; comment before implementing
-PTO-182	Calendar	2.0		Open	backlog	Day details: a link in the name for more events, and a short summary of the marked day shown between the item and the not-on-calendar list	Medium	High		Lief, chat 40; version not set; text only where no copyright issue
-PTO-194	UX	2.0		Open	backlog	Personal Reminders label: predictive typing for Birthday and Anniversary		Low		Lief, chat 41
-PTO-212	UX	2.0		Open	backlog	Modifier and right-click actions in all interfaces, the calendar first: Shift selects contiguous days, Alt selects individual days, Ctrl perhaps promotes or demotes (TBD)				Lief, chat 49
-PTO-213	UX	2.0		Open	backlog	The mobile counterpart of the modifier-click actions: long press and the like				Lief, chat 49; follows the modifier-click row
-PTO-214	Calendar	2.0		Open	backlog	Event corrections: an option to modify an existing event, and a way for a user to submit a revision, deletion or change to an email address				Lief, chat 49
-PTO-215	Research	2.0		Open	backlog	A periodic agent that identifies and retrieves each state's designated days from the official state legislative data				Lief, chat 49; follows the PTO-157 harvest
-PTO-216	UX	2.0		Open	backlog	Personal Reminders: a preloaded set of custom icons to choose from when adding a reminder day (cake for a birthday, heart for an anniversary, and the like)				Lief, chat 50
-PTO-217	Calendar	2.0		Open	backlog	Days rooted in slavery or the Confederacy: decide whether and how the tool displays them (the harvested state days are kept in the data)				Lief, chat 50; reopens the chat 34 rule for display
-PTO-218	Maintenance	2.0		Open	backlog	State days: a scheduled task that pulls the state data on a regular basis (statutes, Michigan proclamations, Louisiana resolutions) and reruns the synthesis				Lief, chat 51; follows PTO-157
-PTO-223	Research	2.0		Open	backlog	Evaluate importing "what happened on this day" historic dates from Wikipedia, Tolkien, Star Wars, Star Trek, Blade Runner and Dune; check licensing; research other calendar genres and their dates for possible inclusion				Lief, chat 55
-PTO-225	Planner	2.0		Open	backlog	State closings that are not a plain full day: days a Governor sets each year, half days, Texas's partial-staffing days; with the hours-based planner (PTO-050)				Lief, chat 55; from PTO-221. With PTO-050, both at 2.0 (Lief, chat 56)
-PTO-226	Calendar	2.0		Open	backlog	Find more science and space events (the NASA website and the like)				Lief, chat 55
-PTO-239	UX	2.0		Open	backlog	Cut-off event names in Day Details and the Event Catalog: show the full name on a long press (after PTO-213)				Lief, chat 71: option 4, a long press, after PTO-213's long press on phones
-PTO-253	Maintenance	2.0		Open	backlog	One rollover script: holiday rows, lead-in and lead-out, re-based calendarr list, dropped-year rows, on rows by rule				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md)
-PTO-254	Planner	2.0		Open	backlog	Saved scenarios carried across a rollover, or the user told they were not				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-04 and RO-15
-PTO-255	Planner	2.0		Open	backlog	An On Planner event on a workday in one year and a day off in the other: Christmas Eve and New Year's Eve read On Planner with no PTO day (page test N6)				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-06. Lief, chat 56: both toggle with the Employer Holidays items
-PTO-257	Calendar	2.0		Open	backlog	Dated curation rows (date, undate) and year-named events (Super Bowl) at a rollover: a list the procedure checks				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-13
-PTO-258	Calendar	2.0		Open	backlog	Advent as one event with per-year dates, not a new event each year				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-14
-PTO-259	Maintenance	2.0		Open	backlog	The build warns when a later year's moves file is empty or a dated table has no row for a page year				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-12
-PTO-260	UX	2.0		Open	backlog	Header year groups for a three-year window				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md)
-PTO-299	UX	2.0		Open	backlog	Brief user wizard or visually guided intro				Lief, chat 65. Bears on PTO-056 (guided first-run path; chat 10: no pop-ups, cues in the left pane)
-PTO-302	UX	2.0		Open	backlog	Account: review the options, if any (an account for the plans, save and restore, a login); the menu entry removed v0.8.65				Lief, chats 58 and 65 (PTO-266, PTO-113)
-PTO-312	UX	2.0		Open	backlog	Calendar themes				Lief, chat 68
-PTO-313	Calendar	2.0		Open	backlog	Cultural grouping of events (e.g. Black History)				Lief, chat 68
-PTO-340	Planner	2.0		Open	backlog	A PTO year that starts in a month other than January (fiscal year, hire anniversary); with PTO-038				Chat 75 project review (docs/reviews/project-review-1.0.md), F2. Lief, chat 75: added
-PTO-341	Calendar	2.0		Open	backlog	The whole year on one screen: twelve small months showing the breaks; the base of PTO-047 and PTO-150				Chat 75 project review (docs/reviews/project-review-1.0.md), F3, U14. Lief, chat 75: added
-PTO-342	Planner	2.0		Open	backlog	Check a trip: a typed first and last day, its PTO cost and days off, one click to take it; with PTO-212				Chat 75 project review (docs/reviews/project-review-1.0.md), F4. Lief, chat 75: added
-PTO-343	Planner	2.0		Open	backlog	A second person's plan shown under one's own: a plans file opened as an overlay; with PTO-036				Chat 75 project review (docs/reviews/project-review-1.0.md), F5. Lief, chat 75: added
-PTO-344	Planner	2.0		Open	backlog	School breaks as ranges to plan toward; with PTO-039				Chat 75 project review (docs/reviews/project-review-1.0.md), F6. Lief, chat 75: added
-PTO-048	Planner	3.0		Open	backlog	Accrual timeline	Medium	Medium	C13d	Depends on whether PTO accrues per pay period.
-PTO-049	Release	3.0		Open	backlog	Additional languages	Low	High	C15	US bank niche
-PTO-001	UX	0.2		Done	closed	Collapsible left-panel sections			UX1	Chat 7: built.
-PTO-002	UX	0.2		Done	closed	Make Your schedule days-off items more visible			UX2	Chat 7: built. aria-pressed buttons now get a 135deg hatch (--off/--off-hatch), --muted border, full --ink text and a 2px line-through.
-PTO-003	UX	0.2		Done	closed	Personal dates placeholder -> "B-day/Anniv (optional)"			UX3	Chat 7: built.
-PTO-004	UX	0.2		Done	closed	Revisit UX of Your PTO and Day details panels			UX4	Right column; Lief refers to Day details as Current day.
-PTO-005	Planner	0.2		Done	closed	Past dates become view-only			C11	Chat 7: built.
-PTO-007	UX	0.2		Merged	closed	Decide on the "Total: N PTO days" line in the request			S4	Lief, chat 7: "007 is a subset of 008" - closed as redundant.
-PTO-008	Export	0.2		Done	closed	Improve output data and formatting of PDF and Copy (.txt)			NEW1	Added by Lief, chat 6.
-PTO-051	Research	0.2		Done	closed	Evaluate ptomaximizer.com for ideas worth harvesting			NEW3	Added by Lief, chat 6.
-PTO-059	UX	0.2		Done	closed	Your Schedule title case and subheader			NEW11	Added by Lief, chat 10. (1) 'Your schedule' -> 'Your Schedule'. (2) New subheader: 'Select the days you do not work', using the standard muted subheader style.
-PTO-060	UX	0.2		Done	closed	Personal Reminders panel relabel			NEW12	Added by Lief, chat 10. (1) Title 'Personal dates' -> 'Personal Reminders'. (2) Tally on the title line removed. (3) Subheader now reads 'Does not create a PTO day request'. (4) That subheader is n...
-PTO-061	UX	0.2		Done	closed	Recurring on/off toggle replaces the Yearly year-cycle pill			NEW13	Added by Lief, chat 10 as an on/off toggle; REVISED BY LIEF IN CHAT 11 back to a cycle, with better labels, built from META.years rather than written in code.
-PTO-062	Planner	0.2		Done	closed	Break titles derived from a personal reminder			NEW14	Added by Lief, chat 10.
-PTO-063	UX	0.2		Done	closed	US Federal Reserve Holidays year-title treatment			NEW15	Added by Lief, chat 10, for both the 2027 and 2028 subsections. (a) '2027 calendar' -> '2027 Calendar'. (b) Title positioned over the dates. (c) Font up 1pt, 12px -> 13px. (d) Link restyled to matc...
-PTO-064	UX	0.2		Done	closed	Break outlining and calendar centring			NEW16	Added by Lief, chat 10. (a) Selecting a PTO day on the calendar outlines the resulting break in the PTO Requests panel, and scrolls that card into view. (b) Clicking a break in PTO Requests outline...
-PTO-066	UX	0.2		Done	closed	Occasion names and the break suffix			NEW18	Added by Lief, chat 11.
-PTO-068	UX	0.2		Done	closed	PTO marker obscured by day iconography			NEW20	Reported by Lief, chat 11.
-PTO-069	UX	0.2		Done	closed	Remove a break from the PTO Requests pane			NEW21	Added by Lief, chat 11.
-PTO-070	UX	0.2		Done	closed	Clear all: Confirm can be backed out of			NEW22	Reported by Lief, chat 11 -- once Confirm was showing there was no way to unclick it short of waiting out the 3s timeout.
-PTO-071	UX	0.2		Done	closed	Placement of Expand calendar, Search and the Legend			NEW23	Raised by Lief, chat 11 as five options to choose between; RECOMMENDATION DELIVERED, full record in pto-decisions.md.
-PTO-072	UX	0.2		Done	closed	Selection ring gets its own colour			NEW24	Added by Lief, chat 12: 'When a PTO day is selected and then deselected it leaves a Blue outline.
-PTO-073	UX	0.2		Done	closed	Federal holiday list scrolls on its own			NEW25	Reported by Lief, chat 12: 'The scroll bar inside the US Federal Holidays has gone missing.' MEASURED FIRST: the left column own scrollbar was present and working (15px, 2808px of content in a 618p...
-PTO-074	UX	0.2		Done	closed	Left panels collapsed by default			NEW26	Added by Lief, chat 12: 'Left panel items: All should be collapsed by default.' The open attribute is removed from all six details.panel elements.
-PTO-075	UX	0.2		Done	closed	Your Schedule starts on Sunday, matching the calendar			NEW27	Added by Lief, chat 13: 'Update the display to reflect the US nomenclature for week progression (and the calendar displayed in the main section) to S M T W T F S.' The schedule buttons were built M...
-PTO-076	UX	0.2		Done	closed	Collapse affordance and centred panel titles			NEW28	Raised by Lief, chat 13: 'Can/should the +/- iconography of expand/collapse be removed? Clicking on the pill itself performs that action - I kinda like that, but am not sure if there are other vari...
-PTO-078	UX	0.2		Done	closed	Best uses: the whole card toggles the suggestion			NEW30	Added by Lief, chat 13: 'I like the idea of removing the Add/Remove buttons in favor of just making the whole box selectable / de-selectable.' Each suggestion is now a button element in its own rig...
-PTO-079	Planner	0.2		Merged	closed	Federal holiday schedule: OPM list vs Federal Reserve K.8			NEW31	Added by Lief, chat 14: (a) retitle 'US Federal Reserve Holidays' to 'Federal Holidays' -- DONE in v0.2.5, it is UI copy; (b) populate the table from the OPM federal-holidays calendar for 2027 and...
-PTO-080	Planner	0.2		Done	closed	Best uses: overlapping suggestions within one holiday group			NEW32	Raised by Lief, chat 14 as a 'logic update comment': selecting the 5-PTO-day New Year option also lights the 1-PTO-day option, because the shorter one days are a subset of the longer one; deselecti...
-PTO-081	UX	0.2		Done	closed	Best uses: the group tally no longer shifts the list			NEW33	Reported by Lief, chat 14: picking a break added a tally to the holiday group heading, which grew the heading and moved everything below it.
-PTO-083	UX	0.2		Done	closed	Legend order, wording and placement			NEW35	Added by Lief, chat 14. (a) 'Personal date' -> 'Reminders', matching the Personal Reminders panel. (b) Reordered to Day off, PTO, Federal holiday, Break, Reminders -- planner concepts first, contex...
-PTO-085	Calendar	0.2		Done	closed	Iconography for the Federal holidays			NEW37	Added by Lief, chat 15.
-PTO-087	UX	0.2		Done	closed	Remove all tooltips			NEW39	Added by Lief, chat 15: 'Remove all tooltips.
-PTO-088	UX	0.2		Done	closed	Left pane order and the PTO Maxxer rename			NEW40	Added by Lief, chat 15.
-PTO-089	UX	0.2		Done	closed	Remove the PTO Maxxer group summary; tighten cards to their titles			NEW41	Added by Lief, chat 16: 'Since there are only two options - and they are mutually exclusive - in each month, adding the summary is redundant (and potentially confusing).
-PTO-009	Planner	0.3		Done	closed	Save this scenario (~3 browser slots)	Medium	Medium	C3	Only exception to nothing-persists; needs privacy note.
-PTO-010	Planner	0.3		Merged	closed	Personal dates: bridges + request mention + reminders			C12	Differentiator none of the four competitors have.
-PTO-024	UX	0.3		Done	closed	Manual toggle for dark / light mode			NEW2	Added by Lief, chat 6.
-PTO-053	Planner	0.3		Done	closed	Employer-observed-holiday checklist layered over the Fed K.8 set			NEW5	Harvested from ptomaximizer (PTO-051, chat 7).
-PTO-058	UX	0.3		Done	closed	Non-interruptive warning when the selection exceeds the remaining balance			NEW10	Added by Lief, chat 8.
-PTO-091	Planner	0.3		Done	closed	Personal Reminders: create a PTO day from an entry			NEW43	Added by Lief, chat 17: 'Add a function to the Personal Reminders to "Create a PTO day" for each entry.' OVERLAPS RESOLVED BEFORE BUILDING: PTO-035 (2.0) contained 'the per-entry want-this-day-off...
-PTO-093	UX	0.3		Done	closed	Break card format in PTO Requests			NEW45	Raised by Lief, chat 10 (session 2): 'When a PTO day is selected, the request is displayed as follows: B-day / 2 days off . Aug 14 - Aug 15 / 1 PTO day / Aug 14.
-PTO-094	Planner	0.3		Rejected	closed	Unreproduced: a second PTO request for one date			NEW46	Reported by Lief, chat 10 (session 2): 'There was a scenario in which I was able to add a second PTO request for the same date using only the personal reminders and/or PTO Maxxer, but I am unable t...
-PTO-096	Planner	0.3		Done	closed	Filtering the PTO Maxxer suggestion ladder			NEW48	Raised by Lief, chat 10 (session 2) after reviewing the reminder-anchored ladder shipped in v0.3.f, which offered up to two cards per PTO cost and so 10 to 12 cards for one reminder.
-PTO-098	UX	0.3		Done	closed	Should PTO Maxxer lead with days off rather than PTO cost			NEW50	Raised by Lief, chat 10 (session 2): 'I think that the PTO Maxxer display should lead with the # of consecutive days off, and then the budget of PTO days to yield that result.
-PTO-100	UX	0.3		Done	closed	Swap Personal Reminders and PTO Maxxer in the left pane	Medium	Low	NEW52	Added by Lief, chat 11: "Implement now: Swap the position of Personal Reminders and PTO Maxxer." WHY IT IS MORE THAN A PREFERENCE: PTO-088 set Maxxer-before-Reminders in chat 15, when reminders had...
-PTO-101	Planner	0.3		Done	closed	PTO Inputs placeholder panel	Medium	Low	NEW53	Added by Lief, chat 11: "Implement a placeholder section for the PTO Calculator and change its title to PTO inputs (or similar)." A seventh left-pane panel titled PTO Inputs, positioned directly af...
-PTO-103	UX	0.3		Done	closed	Two tallies in PTO Maxxer, one per year	Medium	Low	NEW55	Added by Lief, chat 11: "Tally: Show two tallies: 2027 and 2028." Replaces the single cross-year figure shipped in v0.3.f.
-PTO-104	Planner	0.3		Done	closed	One holiday grouping engine	High	Med-High	NEW56	Chat 11: there were two suggestion searches and only one had ever been fixed, which is why no 7-day option existed under Wed/Sat and an inefficient 4-day MLK option did.
-PTO-105	UX	0.3		Done	closed	Right-pane panel titles left justified	Low	Low	NEW57	Added by Lief, chat 11: "Right-pane centering: Left justify the titles." Closes the split flagged in chat 10 (session 2), when PTO-076 left-justified the six left-pane titles and their subheads but...
-PTO-107	Planner	0.3		Done	closed	Generate named moves instead of filtering a cost ladder	High	Medium	NEW59	Chat 11: replace the cost ladder with a small set of NAMED MOVES - add a day, this day, the days before, the days after, before and after, the longest break.
-PTO-109	Planner	0.3		Done	closed	A reminder PTO cascade stopped firing when group keys changed	Medium	Low	NEW61	Found by Claude, chat 12 while rebuilding the suggestion engine.
-PTO-110	Planner	0.3		Done	closed	A two-week break option; dangle rule restored	High	Medium	NEW62	Chat 13, Lief: offer a ~2 week break option. v0.3.k removed the PTO-cost ceiling from the named moves and added a span-bounded sixth move. v0.3.l removed marginal gain and restored the chat-10 dang...
-PTO-111	Maintenance	0.3		Done	closed	Engine regression test wired into the pre-commit hook	High	Low-Med		Settled card sets as fixtures; refuses a commit that changes them. See docs/build.md.
-PTO-115	Planner	0.3		Done	closed	PTO Maxxer: a forward-only week card on Monday holidays (MLK Jan 17 to Jan 24)	High	Medium		Lief 11/11: Wed/Sun off. Wanted: 8 days off for 4 PTO, Jan 17 to Jan 24. Rule not chosen.
-PTO-116	Planner	0.3		Done	closed	PTO Maxxer: Veterans Day drops the 3-day card and centres the two-week card (Nov 7 to Nov 21)	High	Medium		Lief 11/11: Wed/Sun off. Wanted: 5 / 5 / 8 / 12 / 15 with the 15 at Nov 7 to Nov 21. Rules not chosen.
-PTO-118	Planner	0.3		Done	closed	PTO Maxxer: a PTO day already taken is a day off, treated like a holiday (Sat/Sun, Tue Aug 10 gets Aug 7 to Aug 10)	High	Low		Lief, chat 16
-PTO-119	Planner	0.3		Done	closed	PTO Maxxer: a 'this week and next' two-week card (Wed/Sun: Aug 15 to Aug 29 for PTO Tue Aug 17)	High	Low		Lief, chat 16
-PTO-X07	Planner	0.3		Rejected	closed	Personal dates: optional mention in the request text			C12b2	Was part (b) of PTO-010.
-PTO-X08	Planner	0.3		Rejected	closed	Personal dates: reminders N weeks ahead to submit the request			C12c	Was part (c) of PTO-010.
-PTO-011	Planner	0.4		Merged	closed	Pre-booked days / company closures			C2	Moved to 0.3 by Lief, chat 6: Available is wrong without it and 1.0 is the public launch.
-PTO-012	Planner	0.4		Done	closed	Work-schedule types (9/80, 4x10, rotations, teachers)	Medium	High	C5	Design pass first; 2-3 configurable patterns.
-PTO-044	Release	0.4		Done	closed	GitHub repo + license + rollover README	Med-High	Medium	R9	How the project survives a gap.
-PTO-054	UX	0.4		Merged	closed	"Reserved / Committed" counter in the balance row			NEW6	Harvested from ptomaximizer (PTO-051, chat 7).
-PTO-057	Planner	0.4		Merged	closed	Evaluate what the Available box means across real PTO accrual models	High	Medium	NEW9	Added by Lief, chat 8, replacing Claude proposed 0.2 removal of the box - Lief reversed that: the box STAYS in the display for now.
-PTO-095	Planner	0.4		Done	closed	PTO Inputs panel (Basic and Advanced) - was PTO Calculator	High	High	NEW47	Added by Lief, chat 10 (session 2), MERGING PTO-011, PTO-054, PTO-057 and PTO-058 into one piece of work and supplying the specification.
-PTO-097	UX	0.4		Done	closed	Personal Reminder rows as blocks	Low-Med	Low-Med	NEW49	Raised by Lief, chat 10 (session 2): "Consider making the Personal Reminder a block - similar to the PTO Maxxer blocks - for consistent UX." Reminder entries are currently a dense table-like list -...
-PTO-102	UX	0.4		Merged	closed	The days-off figure and dates inside a break card	Low-Med	Low-Med	NEW54	Added by Lief, chat 11: "Add to 0.4: Consider removing or creating a more efficient display of the # of days off and dates inside the PTO requests blocks." TRACKING ONLY - nothing decided, no form...
-PTO-112	Planner	0.4		Rejected	closed	Carry base data into a fresh scenario (PTO days, schedule, holidays, reminders)	Medium	Low-Med		Lief, v0.3.m review. Consider only; not decided.
-PTO-117	UX	0.4		Done	closed	PTO Maxxer card UX review: one card per anchor, extend back or forward from the card	High	Medium		Lief's concept, chat 16
-PTO-120	Calendar	0.4		Done	closed	Remove Good Friday and Easter Sunday from the Holiday list				Lief, chat 16
-PTO-126	UX	0.4		Done	closed	Open with two months side by side on a wide screen: PTO Requests gives up width	High	Low		Lief, chat 26: 'Always open the window to a two month side-by-side view on a high-resolution screen. This likely means compressing the width of the PTO Requests screen a bit more.'
-PTO-127	UX	0.4		Done	closed	Left pane cannot be dragged narrower than leaves a break card's centre as wide as a chevron block	Medium	Low		Lief, chat 26: 'a minimum amount of the center card must be visible (say the same as each of the chevron blocks that contain the three chevrons) and the adjustment must not continue past that point.'
-PTO-130	UX	0.4		Done	closed	Mandated days off: Custom pill first and the default, then Teacher and Manufacturer	Low	Low		Added by Lief, chat 27.
-PTO-106	UX	0.5		Done	closed	Avoid a scroll inside a scroll in the left pane	Medium	Low-Med	NEW58	Left-pane tabs, year pills, caps removed, 6px scroll bars; approved by Lief, chat 28 (v0.5.a)
-PTO-108	UX	0.5		Done	closed	A pattern inventory for the page, checked before drawing anything new	Medium	Low	NEW60	docs/patterns.md; approved by Lief, chat 28
-PTO-135	UX	0.5		Done	closed	Collapsible left and right panes: a chevron on each boundary line; replaces Expand calendar	Medium	Medium		Collapsible panes with boundary handles; approved by Lief chat 28 (v0.5.b); drawer shut by the handle from v0.5.c
-PTO-136	UX	0.5		Done	closed	Consistency pass: one type scale, one set of radii, one pill size, one selected look across tabs, pills and segmented controls	Medium	Medium		One selected look (option C), 8 type sizes, 4 radii, one pill size; approved by Lief chat 28 (v0.5.c), open to iteration in 0.8
-PTO-067	Planner	0.6	1	Done	closed	Which anchor names a break when a break holds more than one	Medium	Low-Med	NEW19	Employer Holidays name a break, all of them; else the month. Important set empty until PTO-139 (v0.6.b). Lief, chat 29
-PTO-140	UX	0.6	2	Done	closed	PTO Inputs collapsed by default, now that the left pane is tab driven	Low	Low		PTO Inputs collapsed at load (v0.6.b). Lief, chat 29
-PTO-142	UX	0.6	3	Done	closed	Center pane: the line between the legend/search and the calendar matches the left pane's line under its tabs	Low	Low		One 2px line level across the three panes; legend reads Holiday (v0.6.c). Lief, chat 29
-PTO-141	UX	0.6	4	Done	closed	Tab structure for the right pane, to display the Day details	Medium	Medium		Two tabs, PTO Requests and Day details (v0.6.c). Lief, chat 29
-PTO-015	Planner	0.6	5	Done	closed	Efficiency display (x ratio + totals)	High	Low	C9	Multiplier on the Maxxer card, break card and summary (v0.6.c); the user's text is PTO-137. Lief, chat 29
-PTO-137	Export	0.6	6	Done	closed	Two text versions of the PTO request: the HR request as today, and an explanatory version for the user	Medium	Low		Lief, chat 29. The explanatory version carries the holidays, full dates, PTO used and so on
-PTO-138	Export	0.6	7	Done	closed	Preview both text versions in the page, without copy, paste or print	Medium	Low		Lief, chat 29. Download and email are 2.0
-PTO-020	Planner	0.6	8	Done	closed	Time-period selector + 2028 header + period PTO calculator	High	High	C1	Three parts, one feature.
-PTO-013	Planner	0.6	9	Done	closed	Year pills follow the window: rolling 12-month periods once the window starts today	Medium	Low	C6	2027 / 2028 pills built under PTO-106 at v0.4.y; this row keeps the rolling-window part, with PTO-020
-PTO-132	Planner	0.6	10	Done	closed	Start the plan mid-year from a current balance; pre-booked PTO goes with it	High	Medium		Added by Lief, chat 27. Split from PTO-095; pairs with PTO-020.
-PTO-149	Planner	0.6	10	Done	closed	Special PTO section: Mandated/leave and Pre-existing under pills; both as greyed cards in line in PTO Requests and My plan, mirrored with their entries	High	High		Lief, chat 30. Titles to review. Takes over the pre-existing work from PTO-132
-PTO-092	Planner	0.6	11	Merged	closed	Left-pane section for entering specific PTO dates	Medium	Medium	NEW44	Added by Lief, chat 17: "Create a new section in the Left Pane that the user can enter their PTO days.
-PTO-133	Planner	0.6	12	Rejected	closed	Accrual cap: a maximum balance where accrual stops; how to show and integrate it	Medium	Medium		Added by Lief, chat 27. Split from PTO-095.
-PTO-129	Planner	0.6	13	Done	closed	Accrual rate per payday as a box the user can set in PTO Inputs (was: defaults by work schedule type)	Medium	Medium		Added by Lief, chat 27.
-PTO-022	Planner	0.6	14	Done	closed	Auto-plan button	Med-High	Medium	C8	Competitor parity; candidates stay the default
-PTO-021	Planner	0.6	15	Done	closed	Strategy presets (long weekend / week / extended)	Medium	Medium	C7	Re-ranks existing candidates.
-PTO-016	Planner	0.6		Rejected	closed	Merged multi-holiday breaks	Medium	Medium	C10	Rejected by Lief, chat 29: the cards are functional as-is and stay independent
-PTO-099	Calendar	0.6		Rejected	closed	Christmas Eve and New Year Eve label collisions	Low	Low	NEW51	Rejected by Lief, chat 29: both readings are correct as stated; nobody will perceive it year to year
-PTO-143	Calendar	0.6		Done	closed	Day details: the days in other categories listed in full, no click; astronomical and religious above the fun days	Medium	Low		Other categories listed in full, astronomical and religious first, fun last (v0.6.d). Lief, chat 29
-PTO-148	Planner	0.6		Done	closed	PTO Maxxer builds on pre-existing PTO days	Medium	Medium		Lief, chat 30: log the candidate. Today no card is built across a pre-existing day
-PTO-151	UX	0.6		Done	closed	Tune-ups before PTO-133: Calendar View title, PTO Maxxer as the opening tab with both years on, header follows the year pills, notes and search move to Events, Leave/Shutdown in the legend, legend spacing, larger Copy to and Reset	Medium	Low		Lief, chat 31
-PTO-153	UX	0.6		Done	closed	Header counts pre-approved PTO: Available matches PTO Inputs and Selected includes the pre-approved days				Lief, chat 32
-PTO-195	Planner	0.7	1	Done	closed	One rule for who holds each PTO day, and a behavior matrix test in place of spot checks		High		v0.7.47 fails P1. Superseded by the Maxxer Day model (Lief, 11/27/2026, decisions/PTO-195.md): one card per break. Decided, not built; rules and cases next chat
-PTO-196	Planner	0.7	1	Done	closed	Long weekends redefined: the most contiguous days off using up to two PTO days		Medium		Built v0.7.47; not reviewed. Auto-plan waits until the Maxxer Day model is final (PTO-195, PTO-201)
-PTO-197	Planner	0.7	1	Done	closed	Two cards sharing one break show different PTO counts		Medium		Built v0.7.47; not reviewed. Cannot arise under the Maxxer Day model (one card per break, PTO-195)
-PTO-198	Planner	0.7	1	Done	closed	PTO counts differ across three connected cards (New Year's, promoted event, MLK)		Medium		Built v0.7.47; not reviewed. Cannot arise under the Maxxer Day model (one card per break, PTO-195)
-PTO-199	Planner	0.7	1	Done	closed	Auto-plan ignores a break that joins a holiday card and a promoted event		Medium		Built v0.7.47; not reviewed. Auto-plan to build on Maxxer Days incl. hand days (PTO-195 M9), after the card functions are final
-PTO-018	Calendar	0.7	3	Merged	closed	Split oversized novelty leaf; clean advocacy bucket	Low	Medium	S7	Merged into PTO-017 by Lief, chat 36
-PTO-185	Calendar	0.7	3	Done	closed	State and local: the membership rule, a multi-state tag above two states, and a filter by state (multi-select)	Medium	Medium		Lief, chat 40; built with PTO-157, which stays held for it
-PTO-017	Calendar	0.7	4	Done	closed	Category review by Lief	Low now	Low (your time)	C17	Closed by Lief, chat 55
-PTO-155	Calendar	0.7	4	Done	closed	Event structure: permanent event ids, place tags, dates and a curation table; then category-by-category review with a pre-screen	High	High		Lief, chat 33. Replaces the 200-sample review. Carries the known data defects too.
-PTO-139	Calendar	0.7	5	Done	closed	Break naming by tier, and a user pin of a whole subcategory to a tier	High	Medium		Rescoped by Lief, chat 36. Tiers 0 to 2 name a break; pin sits in Show on calendar, kept with the plan
-PTO-157	Calendar	0.7	5	Done	closed	State list: legal holidays and statehood days for every US state and DC, from each state's statute	Medium	Medium		Lief, chat 33: the State & local list is thin. Includes the Patriots' Day check.
-PTO-159	Planner	0.7	6	Merged	closed	Evaluate asking the user's state, so state day-off holidays can join Employer Holidays, build a PTO Maxxer card, or both	High	Medium		Closed by Lief, chat 49: handled through filtering, PTO-185
-PTO-090	Calendar	0.7	7	Done	closed	Review the Federal holiday iconography	Low-Med	Low-Med	NEW42	Closed by Lief, chat 49, at v0.7.66: all icons approved
-PTO-154	UX	0.7		Done	closed	Auto-plan as its own section in the PTO Maxxer pane, collapsed by default				Lief, chat 32: for simplicity and efficiency
-PTO-162	Calendar	0.7		Done	closed	Sporting events: identify more major events and set their tier (major ones join Popular days)	Medium	Low		Asked by Lief, chat 34. Super Bowl set to tier 2 at v0.7.e; the Preakness is not major
-PTO-163	Calendar	0.7		Done	closed	Event tagging pass: tier definitions, tiers 1 and 2, day-off markers, homes and lists	High	High		Lief, chat 34. Opens chat 35; his items are verbatim in STATE.md
-PTO-164	UX	0.7		Done	closed	US Holidays row in Show on calendar: de-selectable; decide whether it lists every federal holiday	Medium	Low		Lief, chat 34. Built v0.7.g; closed chat 36
-PTO-165	UX	0.7		Done	closed	Days in your selection: a visual cue for an event's tier	Medium	Low		Lief, chat 34. Built v0.7.h to v0.7.k; closed chat 36
-PTO-166	Research	0.7		Rejected	closed	Participation data per tier 1 to 3 event: one search each for the share of Americans who take part		Medium		Closed unrun by Lief, chat 36: tiers 0 to 3 approved as recorded
-PTO-167	UX	0.7		Done	closed	Paydays noted in Day details		Small		Lief, chat 35 (11/22); built at v0.7.j
-PTO-169	UX	0.7		Done	closed	Days in your selection opens with only the 2027 pill selected	Medium	Low		Lief, chat 36. Built v0.7.l
-PTO-170	Maintenance	0.7		Done	closed	Move EXTRA_DEF and PKGS from page code to source tables	Low	Low		Split from PTO-139 by Lief, chat 36
-PTO-172	Calendar	0.7		Done	closed	Renumber tiers 0 to 4 as 1 to 5 and give each its title	Medium	Low		Lief, chat 36. Titles: Official / Employer, Major, Important, Common, All others
-PTO-174	Calendar	0.7		Done	closed	Assign a tier to a single event from Days in your selection	Medium	Medium		Lief, chat 37; a fan builds a break from one event
-PTO-175	Calendar	0.7		Done	closed	Popular Calendar Days as shortcuts; Spiritual; Seasons and Sky category	High	High		Lief, chat 37 review of v0.7.o
-PTO-177	UX	0.7		Done	closed	Show on calendar rework: Days in your selection as its first row, rows that open on a click, events in the selection style	High	High		Lief, chat 38 UX notes
-PTO-178	UX	0.7		Done	closed	Show on calendar: the row title is the pill; clicks step All, None, Reset, then the remembered selections, and close				Lief chat 39; built to test, reversion possible
-PTO-179	UX	0.7		Done	closed	PTO Maxxer pane: the 2027 and 2028 lists collapse on a click of their year heading				Lief chat 39
-PTO-180	UX	0.7		Done	closed	Events tab: no Show on calendar header; the Events Shown row carries its pill and the count; category explainer text removed				Lief chat 39
-PTO-181	UX	0.7		Done	closed	Day details: the event marked in an Events list is outlined in Day details and scrolled into view	Medium	Low		Lief, chat 40: a first click on an Off item showed nothing
-PTO-183	UX	0.7		Done	closed	Search: a result opens its category in the Events lists and marks the row; results follow the Events year pills	Medium	Low		Lief, chat 40
-PTO-184	UX	0.7		Done	closed	Header: Days and Carryover as inputs mirrored with PTO Inputs, four boxes a year in fixed positions; PTO Maxxer title totals removed	High	Medium		Lief, chat 40
-PTO-186	UX	0.7		Done	closed	Events lists: the month heading reads like an Off row in a short list	Low	Low		Lief, chat 40; options A, B, C proposed, mockup offered, no decision yet
-PTO-189	UX	0.7		Done	closed	Events lists: what is on the calendar is listed first, above a thin rule, then the rest in date order	Medium	Low		Lief, chat 40
-PTO-190	Planner	0.7		Done	closed	Official as a state any event can take: an employer's paid day off that is not a US holiday	High	High		Closed by Lief, chat 49; validated through v0.7.45
-PTO-191	UX	0.7		Done	closed	Events lists and search results: the date of an event in the font of its title		Low		Lief, chat 41
-PTO-193	Planner	0.7		Done	closed	A promoted event's PTO day is a block edge to other cards; Auto-plan builds on its card		Medium		Closed by Lief, chat 49: met by the card model (PTO-209, v0.7.58) and Auto-plan (PTO-201, v0.7.63)
-PTO-201	Planner	0.7		Done	closed	Auto-plan: Lief's review of what each strategy selects (two scenarios, holiday priority order)		Large		Lief, chat 43. Record only: no algorithm change until P1 to P9 are resolved and each comment is analyzed for impact
-PTO-202	Calendar	0.7		Merged	closed	The 2028 calendar stays on screen with the 2028 pill in the calendar view deselected		Small		Merged into PTO-204 by Lief, chat 49
-PTO-203	UX	0.7		Done	closed	PTO Maxxer: distinct chevron looks (available, over balance, unavailable) and the over-balance outline without hover		Low		Lief, chat 45
-PTO-205	Maintenance	0.7		Done	closed	Hygiene: the build label on the page, the PTO Requests empty text, dead code and stale comments	Low	Low		chat 46 review, item 4
-PTO-209	Planner	0.7		Done	closed	Cards never merge: each card holds its own days, and the cards of one break sit in a box (replaces mirrors)				Lief, chat 47; rules written, not built
-PTO-219	Calendar	0.7		Done	closed	State days merged into the events: the PTO-157 harvest as a source table read by the build				chat 51
-PTO-221	Calendar	0.7		Done	closed	State days off in Employer Holidays: only the holidays a state recognizes statewide, from the InCorp state closings page				Lief, chat 54; source incorp.com/state-holidays-closings
-PTO-222	Maintenance	0.7		Done	closed	One instruction file: the working agreement folded into CLAUDE.md, STATE.md cut to state, README.md for a reader				Lief, chat 54; documentation drift
-PTO-224	Calendar	0.7		Merged	closed	Evaluate a final Fable curation pass over the events, perhaps the non-novelty days only, after PTO-017 and PTO-122 complete				Lief, chat 55: ordered outright as PTO-227
-PTO-227	Calendar	0.7		Done	closed	Fable evaluation of every category and event, the finalized ones included: move, tag, deduplicate, consolidate or expand without further input				Closed by Lief, chat 55
-PTO-240	Planner	0.7		Done	closed	Two tabs of the page overwrite each other's plans: write only the plan on screen and follow changes from another tab				Chat 56 code review (docs/reviews/code-review.md), CR-01, High, confirmed. Lief, chat 56: 0.7
-PTO-241	Maintenance	0.7		Done	closed	Page test with today inside the window: past PTO days, the HR request and the cards after 01/01/2027; Lief to rule on each				Chat 56 code review (docs/reviews/code-review.md)
-PTO-242	Calendar	0.7		Done	closed	Day details: the 2028 federal holidays have no link; a holiday's link is found by its id without the year				Chat 56 code review (docs/reviews/code-review.md) and rollover dry run RO-08; live today
-PTO-243	Calendar	0.7		Done	closed	Events row pill: a change by hand reads All or None where everything is on or off, and cannot be restored				Chat 56 code review (docs/reviews/code-review.md); contradicts PTO-178
-PTO-244	Planner	0.7		Done	closed	Employer Holidays: the state schedule's second click goes back to another plan's holidays				Chat 56 code review (docs/reviews/code-review.md)
-PTO-246	Maintenance	0.7		Done	closed	Build: stop at the first failed step before the id registry is copied back to events.tsv; refuse a bad date or an extra cell in a source table				Chat 56 code review (docs/reviews/code-review.md) and rollover dry run RO-09
-PTO-247	Maintenance	0.7		Done	closed	Hooks: a new row's decisions file must be in the commit; a record commit may change only the rows it cites; pto set validates before writing; orient reports missing hooks				Chat 56 code review (docs/reviews/code-review.md)
-PTO-251	Maintenance	0.7		Done	closed	The build skips a curation row for an event or a date outside the window, and says so				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-01 and RO-02
-PTO-252	Maintenance	0.7		Done	closed	The page test runs on a frozen 2027-2028 data block, so a rollover does not break it				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-03
-PTO-262	Calendar	0.7		Done	closed	Remediate the flags of the Fable review (PTO-227): dates, names, duplicates and entries that are not a day, each checked before it is changed				Lief, chat 56: 'Remediate all of the Fable flags'
-PTO-263	Calendar	0.7		Done	closed	calendarr days set by an nth weekday carry one month-day in both years: find them and date 2027 and 2028 by the rule				Lief, chat 56; found in PTO-262. cal_moves_2028.tsv moves only the entries calendarr itself moved
-PTO-113	UX	0.8	1	Done	closed	Save Settings (was Save): Save to disk, a greyed Compare for 2.0, Reset gives the plan its name back; Export is Print / Export	Medium	Low-Med		Lief, v0.3.m review. Three open questions.
-PTO-144	UX	0.8	2	Rejected	closed	Header display and PTO Requests need 2027 / 2028 values	Medium	Medium		Lief, chat 29. UX to be determined
-PTO-200	Calendar	0.8	2	Done	closed	Leif Erikson Day: a PTO Maxxer card with no PTO day, and a calendar icon		Medium		Lief, chat 41
-PTO-084	UX	0.8	3	Done	closed	Revisit the calendar toolbar as a whole	Medium	Medium	NEW36	Added by Lief, chat 15: "It is good enough, but create a 0.8 action to revisit the toolbar UX." Filed at 0.8 because that is where the header work already sits (PTO-020, time-period selector) and w...
-PTO-128	UX	0.8	4	Rejected	closed	Left pane as a guided flow: how the block loads, its purpose, titles as clickable pills, step numbers	Medium	Medium		Added by Lief, chat 27.
-PTO-125	UX	0.8	5	Done	closed	Mark the year break in the calendar view so a fast scroll does not pass it unnoticed	Medium	Low		Lief, chat 26: 'a scroll pause or some other kind of artifact'; he scrolled quickly and found himself in 2028 inadvertently. 0.7 or 0.8
-PTO-131	UX	0.8	6	Done	closed	Join the stripe under calendar days across connected days off so a break reads as one run	Medium	Low		Added by Lief, chat 27.
-PTO-014	Calendar	0.8	7	Rejected	closed	Density / heat shading in browse mode	Low	Medium	S6	Proposed chat 2, deferred
-PTO-006	UX	0.8	8	Rejected	closed	Rework "Days in your selection" presentation	Medium	Low-Med	S3	Chat 2: built but disliked. Also: group by month or place; one search result per event; the tier cue (PTO-171)
-PTO-114	UX	0.8	8	Done	closed	Polish the page on all mobile screens	High	High		Lief used v0.3.m on an iPhone: much work to do. No list of defects yet.
-PTO-019	UX	0.8		Done	closed	Open colour questions (Religious dots; green holidays vs break marker)	Low	Low	S8	Deferred in chat 3; you said keep colours as is.
-PTO-055	Planner	0.8		Merged	closed	"Reset balance annually" toggle as a cheap carryover primitive	Medium	Low	NEW7	Merged into PTO-095 by Lief, chat 29: carryover is always open, 0 by default
-PTO-082	UX	0.8		Merged	closed	Keeping Expand/Collapse anchored under the pointer	Low-Med	Low	NEW34	Merged into PTO-135 by Lief, chat 28: the Expand button is gone
-PTO-121	UX	0.8		Merged	closed	Consider a single-month calendar display instead of two months side by side				Merged into PTO-114 by Lief, chat 29: considered there as the phone layout
-PTO-124	UX	0.8		Merged	closed	Review dropping the PTO Maxxer list's cap and inner scroll	Medium	Low		Merged into PTO-106 by Lief, chat 28
-PTO-146	UX	0.8		Rejected	closed	Personal Reminders: an in-field date selector for the reminder date	Medium	Low		Lief, chat 30: consider it
-PTO-152	UX	0.8		Rejected	closed	Each collapsed left-pane section shows its configuration on its title line, as PTO Maxxer shows the PTO days left	Medium	Medium		Lief, chat 31
-PTO-171	UX	0.8		Merged	closed	Days in your selection: review and improve the visual difference between tiers	Medium	Low		Merged into PTO-006 by Lief, chat 36
-PTO-187	UX	0.8		Merged	closed	Review one site-wide 2027 / 2028 filter in place of the year pills in separate sections; it would also limit the calendar to one year	Medium	Low		Merged into PTO-204 by Lief, chat 56
-PTO-188	UX	0.8		Rejected	closed	Header: revisit the Available figure, removed for the Days and Carryover inputs at v0.7.37	Medium	Low		Lief, chat 40
-PTO-192	UX	0.8		Done	closed	Pill UX: a click-through pill always carries an icon; a selected pill is filled		Low		Closed by Lief, chat 55
-PTO-204	UX	0.8		Done	closed	Header: the 2027 and 2028 titles become pills that switch the year's controls across the whole app; every other year pill is removed		Medium		Lief, chat 45. Recorded, not to be built yet
-PTO-206	UX	0.8		Done	closed	PTO Maxxer card: a single day reads one date (Jan 6), not a range (Jan 6 - Jan 6)				Lief, chat 47
-PTO-207	UX	0.8		Done	closed	Calendar: the green dotted chevron preview is obscured by the yellow outline of a selected day				Lief, chat 47
-PTO-208	UX	0.8		Done	closed	Hovering a PTO Maxxer card highlights its PTO Requests card, where one exists				Lief, chat 47
-PTO-210	UX	0.8		Done	closed	PTO Maxxer: evaluate a way other than clicking the centre to remove a card for Personal Reminders and Events				Lief, chat 48
-PTO-211	UX	0.8		Done	closed	PTO Maxxer: a break that crosses the year end is boxed twice, once under each year's heading, each box with the whole break's title and figures				Not reproduced, chat 65
-PTO-220	UX	0.8		Done	closed	Events lists: a state row's name is cut short by its state label				chat 52
-PTO-228	UX	0.8		Done	closed	The page shifts up 8px when a control takes focus or a search result is clicked: the body margin is not reset				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N1; mechanical
-PTO-229	UX	0.8		Done	closed	Header: the over-balance figure is unreadable in the dark theme (1.9:1)				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N2; mechanical
-PTO-230	UX	0.8		Done	closed	Laptop widths (901 to 1320px): PTO Requests and Day details sit under the whole calendar; the header is 173px tall below 1200px				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N3; judgment
-PTO-231	UX	0.8		Done	closed	PTO Requests: the summary box changes height as the figures grow				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N4; mechanical
-PTO-232	UX	0.8		Done	closed	One date and range format across cards, PTO Requests and lists; a year on every date or on none				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N5; judgment; with PTO-206
-PTO-233	UX	0.8		Done	closed	Choice pills: one resting outline for every set (the ink outline of chat 41 reaches the year and strategy pills only)				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N6; judgment
-PTO-234	UX	0.8		Done	closed	Text entries: two heights and one radius in place of six heights				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N7; mechanical
-PTO-235	UX	0.8		Done	closed	PTO Maxxer: the Auto-plan heading in the weight of the year headings				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N8; mechanical
-PTO-236	UX	0.8		Done	closed	Selection amber and the entry border are one color: give the entry border its own				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N9; judgment; with PTO-019
-PTO-237	UX	0.8		Rejected	closed	Auto-plan's result line names its scope (the days Auto-plan placed, not the plan)				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N10; judgment
-PTO-238	UX	0.8		Done	closed	Capitalization and empty-state wording pass: one case for titles, tabs and pills				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N11; mechanical
-PTO-245	Planner	0.8		Done	closed	PDF fallback: wrap request lines that run past the page edge				Chat 56 code review (docs/reviews/code-review.md); likely, jsPDF not loaded in the review
-PTO-249	UX	0.8		Done	closed	Events lists: date column width follows the years shown; search says when more than 60 match; a state schedule equal to Federal is not offered as its own				Chat 56 code review (docs/reviews/code-review.md)
-PTO-256	UX	0.8		Done	closed	The lead-in day's name in a card title (New Year's Eve 2027 Break)				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-07
-PTO-264	Calendar	0.8		Done	closed	Merge two duplicate pairs: Day of the Programmer and Programmers Day; the two Girls and Women in Sports Day entries, on the first Wednesday of February				Lief, chat 58
-PTO-265	UX	0.8		Done	closed	Days, Carryover, Selected and Remaining move from the header to the head of the PTO Maxxer tab, where its year pills are				Lief, chat 58
-PTO-266	UX	0.8		Done	closed	Header: a menu (hamburger) paired with the Dark Mode toggle, right justified; Plans (Schedules, Copy to, Reset) inside it; header about 25% smaller; title PTO Maxxer				Lief, chat 58
-PTO-267	UX	0.8		Done	closed	Remove the right pane: Day Details becomes a subsection of the Events tab, PTO Requests a subsection of the PTO Maxxer tab				Lief, chat 58
-PTO-268	UX	0.8		Done	closed	Calendar opens two months wide beside the left pane, over the old middle and right; the large format only when the left pane is closed				Lief, chat 58
-PTO-269	UX	0.8		Rejected	closed	Evaluate how best to show a day's events when a day is clicked, with no right pane and no tab switch				Lief, chat 58
-PTO-270	UX	0.8		Done	closed	Left pane: PTO Maxxer tab renamed Basic and first; Inputs renamed Advanced; Your Schedule moves to Basic; each year's balance boxes sit under that year's heading in PTO Maxxer				Lief, chat 61
-PTO-271	UX	0.8		Rejected	closed	Split Your Schedule's functions between the Basic and Advanced tabs				Lief, chat 61
-PTO-272	UX	0.8		Done	closed	Basic tab as subsections: PTO Days, Your Schedule, Auto-plan, PTO Maxxer - 2027, PTO Maxxer - 2028, Calendar Legend				Lief, chat 61
-PTO-273	Calendar	0.8		Done	closed	Calendar: no year heading; the year in each month title (January 2027)				Lief, chat 61
-PTO-274	UX	0.8		Done	closed	Basic panels: PTO Days titles only a second year; Your Schedule loses its subhead, Reset on the title line, pills under an Other Shifts fold, second week only when used; Auto-plan without Strategy, Days to Use on the field's line, (Optional), the button on its own row				Lief, chat 61
-PTO-275	Planner	0.8		Done	closed	PTO Maxxer - <year>: Clear on the title line clears every PTO day of that year				Lief, chat 61
-PTO-276	UX	0.8		Rejected	closed	Hovering a PTO Maxxer card: a strong continuous line (probably not green) round the whole break on the calendar, in place of the dotted green preview				Lief, chat 61
-PTO-277	UX	0.8		Done	closed	Break stripe under the calendar days: the upturned ends on the first and last day only, one line through the days between				Lief, chat 61
-PTO-278	Planner	0.8		Done	closed	Auto-plan: a strategy pill runs it, no pill picked on load; Reset on the title line removes its days without a message; the Auto-plan button and Remove Auto-plan's days are gone				Lief, chat 61
-PTO-279	UX	0.8		Done	closed	Auto-plan panel titled Auto Maxxer, room held for its result line; PTO Maxxer - <year> titled Your Maxxer - <year>, its Reset sized as the other Resets				Lief, chat 61
-PTO-280	UX	0.8		Done	closed	Outputs tab renamed Save				Lief, chat 62: tested and approved
-PTO-281	UX	0.8		Done	closed	PTO Days: an Accruals fold (the Other Shifts look); open is Accrued, closed is Granted; it holds the pay-cycle pills, starting payday, accrual rates and payday count; PTO Inputs in Advanced is removed				Lief, chat 62: tested and approved
-PTO-282	UX	0.8		Done	closed	Accruals fold reads Accruals Off, and Accruals On in green while open				Lief, chat 62: tested and approved
-PTO-283	UX	0.8		Done	closed	Auto Maxxer holds room for one line of its result, not three				Lief, chat 62: tested and approved
-PTO-284	Planner	0.8		Done	closed	Auto Maxxer: no Reset button; clicking the picked strategy pill again removes Auto-plan's days				Lief, chat 62: validated
-PTO-285	Planner	0.8		Done	closed	Card chevrons: every chevron buys just the next run; PTO-012's two-workday minimum for the second and third chevron is gone (Auto-plan's offers follow)				Lief, chat 62: tested and approved
-PTO-286	Planner	0.8		Done	closed	Break cards: a fourth chevron a side; the card centre's min-width keeps its text whole; the left pane opens wide enough for it; Auto-plan offers the fourth rung				Lief, chat 62: tested and approved
-PTO-287	Calendar	0.8		Done	closed	Event tiers: Election Day - President drops from Major to On Calendar; Valentine's Day rises to Major				
-PTO-288	UX	0.8		Done	closed	PTO Days: Reset on the title line; Accrual Mode Off / On; Carryover heading in both modes; First payday; payday count removed; rate note under the boxes; more room above 2028; payday box drawn as the rate boxes				
-PTO-289	UX	0.8		Done	closed	PTO Days, Accrual Mode: no note; more room under the pay-cycle pills; 2027 Rate (2028 Rate) boxes under the First payday box; Days accrued per payday				
-PTO-290	UX	0.8		Done	closed	Basic tab: Employer Holidays moved from Advanced (year lists and Your State as folds); Auto Maxxer: Weekends pill, Days to Use fold per year, Reset, bottom trimmed; Your Maxxer Reset drawn as the others				
-PTO-291	UX	0.8		Done	closed	Basic tab: one PTO Maxxer panel (Auto Maxxer and each year's Maxxer as folds, Days to Use sliders, one Reset); Calendar Legend to Events; Employer Holidays Reset and labels				
-PTO-292	UX	0.8		Done	closed	Days to Use sliders: ticks by the days, more room above and between, centered note, year click sets 0, All click sets All				
-PTO-293	UX	0.8		Done	closed	Employer Holidays: the state's own days listed under the state; an Add pill beside the field adds them, then reads Clear (removes them, clears the field, focus back in it)				
-PTO-294	UX	0.8		Done	closed	Employer Holidays: rows read box, date (Jan 1), name; the state field loses its remove mark; the state's list in the same order, its dates under the field's first letter				
-PTO-295	UX	0.8		Done	closed	Left pane: PTO Maxxer its own tab; Calendar View, Special PTO and Personal Reminders in Basic under an Advanced fold (closed at first), no Advanced tab; Event configuration (was Events) and Sources and Notes are menu windows; state field 10px from its pill, 3px more under its divider				
-PTO-296	UX	0.8		Done	closed	Plans and PTO Requests leave the Save tab for the menu: Plans as Save, PTO Requests as Export (windows); no Save tab				
-PTO-297	UX	0.8		Done	closed	Tabs read PTO Maxxer, Config (was Basic), Events; Events shows Calendar Legend, then Day details, both open				
-PTO-298	UX	0.8		Done	closed	The page opens on the PTO Maxxer tab				
-PTO-300	UX	0.8		Done	closed	Compare plans side by side (the Compare button in Save Settings, greyed since v0.8.36)				Lief, chat 65 (PTO-113)
-PTO-303	UX	0.8		Done	closed	Split PTO Days: the figures head the PTO Maxxer tab; the Accrual Mode functions are PTO Accruals in Advanced				Lief, chat 66
-PTO-304	UX	0.8		Done	closed	PTO Accruals: an Off/On pill left of the pay-cycle pills in place of the Accrual Mode fold and its divider				Lief, chat 66
-PTO-305	UX	0.8		Done	closed	Day details: the date on the title line, no status pills; the Events search bar stands out; Config opens with Your Schedule, Employer Holidays and Advanced open, the Advanced panels closed				Lief, chat 66
-PTO-306	UX	0.8		Done	closed	PTO Days and PTO Accruals lose their Reset; the calendar and Day details open on 01/01 of the first year shown or the starting date, and move there when Calendar View changes				Lief, chat 66
-PTO-307	UX	0.8		Done	closed	PTO Accruals: a control that reads as the way to turn accrual on (the Off pill does not); mockup A switch, B checkbox pill				Lief, chat 66
-PTO-308	UX	0.8		Done	closed	Compare: no message after Copy to or Reset				Lief, chat 66
-PTO-309	Maintenance	0.8		Done	closed	Emit a full HTML document so the artifact server does not wrap the page and list_files' sha256 proves the publish				Lief, chat 67
-PTO-310	UX	0.8		Done	closed	PTO Maxxer card centre: the date range carries no year (it overran the centre on a break into the next year)				Lief, chat 68
-PTO-311	UX	0.8		Done	closed	PTO Accruals: the title line opens and closes the panel On or Off; the Off/On pill no longer opens it				Lief, chat 68
-PTO-314	UX	0.8		Done	closed	PTO Accruals: no On/Off pill; the four pay-cycle pills start unselected, picking one turns accrual on (green), clicking the green one turns it off				Lief, chat 68
-PTO-315	UX	0.8		Done	closed	PTO Maxxer year dividers (2027 Maxxer, 2028 Maxxer): new color, larger type, heavier rule				Lief, chat 68
-PTO-316	Planner	0.8		Done	closed	Hand days beside a card make cards of their own (Nov 9 to 14: three cards for Veterans Day and two Hand days); D7 'cards never merge'				Lief, chat 68; reported, reversal offered
-PTO-317	UX	0.8		Done	closed	Auto Maxxer: less room at the bottom; at most five ticks, across the line; the line centered between the year and the figure				Lief, chat 68
-PTO-318	UX	0.8		Done	closed	PTO Days: a Reset again (removed at PTO-306)				Lief, chat 68
-PTO-319	UX	0.8		Done	closed	Auto Maxxer: no result line after a strategy pill				Lief, chat 68
-PTO-320	UX	0.8		Done	closed	PTO Days: the PTO Request Details summary, a click opens the Print window at PTO Request Details				Lief, chat 68
-PTO-321	UX	0.8		Done	closed	PTO Days frozen at the top of the PTO Maxxer tab; Auto Maxxer and PTO Maxxer scroll under it				Lief, chat 68
-PTO-323	UX	0.8		Done	closed	A click on a PTO Maxxer card's centre brings the calendar to that card, a holiday card with nothing to release included				Lief, chat 68
-PTO-324	UX	0.8		Done	closed	Calendar Legend: a compact, unobtrusive key, or none (three alternatives shown chat 69)				Lief, chat 69
-PTO-025	Release	0.9		Done	closed	Privacy policy + contact and other footer sections	High (for public release)	Low-Med	R13	All at the bottom of the page.
-PTO-052	Release	0.9		Done	closed	Rename the tool: PTO Maxxer, domain ptomaxxer.com (Cloudflare)	Medium	Low	NEW4	Added by Lief, chat 6.
-PTO-134	UX	0.9		Merged	closed	Compact style guide: color tokens, type scale, spacing and radii, terminology, brand	Medium	Medium		Merged into PTO-250 by Lief, chat 70
-PTO-145	Maintenance	0.9		Done	closed	Right pane and masthead tools stop responding until the page is refreshed (not reproduced)	High	Medium		Lief, chat 30. Ctrl+Alt+D writes a state report to paste back
-PTO-156	UX	0.9		Merged	closed	Attribution list by source in Sources and Notes on the Events tab, with its own small UX review	Medium	Low		Merged into PTO-122 by Lief, chat 70
-PTO-161	UX	0.9		Done	closed	Search bar in the Events tab reads wider than the left pane: its focus ring is cut at the pane edge	Low	Low		Reported by Lief, chat 34. Neither Lief nor Claude can reproduce it; held for the 0.9 bug review
-PTO-168	UX	0.9		Done	closed	Bug: left pane scroll bar not visible to grab under common, unknown conditions		Unknown		Reported by Lief, chat 35 (11/22)
-PTO-248	Maintenance	0.9		Done	closed	state_merge.py: guard the table and keep the hand edits in a corrections table, or retire the script; retire sample_workbook.py; both read the years from settings.tsv				Chat 56 code review (docs/reviews/code-review.md) and rollover dry run RO-17
-PTO-250	Maintenance	0.9		Done	closed	Hygiene and style: unused CSS, symbols and META fields, stale comments, data-debt.md and rollover.md level with the code, build.sh and .gitignore; the patterns.md divergences and one name per thing (PTO-134 merged); the app icon and the share image				Chat 56 code review (docs/reviews/code-review.md)
-PTO-322	UX	0.9		Done	closed	Event category names: one case (Title Case), in the tables (build/source/)				Lief, chat 68; split from PTO-238 (c)
-PTO-325	Release	0.9		Merged	closed	Tip Jar: implement the menu entry (greyed since v0.8.f)				Deleted by Lief, chat 71: PTO-045 holds the Tip Jar
-PTO-326	Release	0.9		Done	closed	About: the menu entry; brief text with the MIT licenses and the GitHub repository (draft chat 71)				Lief, chat 71. Draft in decisions/PTO-326.md for his review
-PTO-327	UX	0.9		Done	closed	Event Catalog: Event Configuration back on the Events tab as a panel, closed at load, between Search and Day Details				Lief, chat 71. Reverses PTO-295's move to the menu
-PTO-026	Release	1.0		Merged	closed	Data provenance (calendarr terms, DATA-SOURCES.md)	High	Low	R8	Merged into PTO-122 by Lief, chat 71
-PTO-027	Release	1.0		Done	closed	Employer-schedule disclaimer line	Medium	Low	R11	Covers the Friday-alternate ambiguity.
-PTO-028	Release	1.0		Done	closed	Head metadata (lang, description, OG, canonical)	High if published	Low	C19	Blocks indexing
-PTO-029	Release	1.0		Done	closed	Deploy to static host + domain	High	Low-Med	R1	Precondition for every other release item. Domain: ptomaxxer.com, Cloudflare (Lief, chat 70)
-PTO-030	Release	1.0		Merged	closed	Distinct product name	Medium	Low	R2	Merged into PTO-052 by Lief's naming, chat 70: PTO Maxxer
-PTO-031	Release	1.0		Done	closed	SEO package (robots, sitemap, JSON-LD, static FAQ, llms.txt)	High if published	Medium	R3	What AI engines can read and quote
-PTO-032	Release	1.0		Done	closed	Self-host fonts + jsPDF	Medium	Low	R5	Makes "no third-party requests" literally true
-PTO-033	Release	1.0		Done	closed	Mobile performance check (Lighthouse; lazy-render months)	High	Low to measure, Med-High to fix	R6	Analysis: docs/reviews/mobile-performance-1.0.md (chat 76). Lazy-render does not help; cells written only when changed and PTO-330 do
-PTO-301	Release	1.0		Done	closed	Test Save to disk and Open from disk on the hosted page: the system Save dialog in Chrome and Edge, the download in Safari and Firefox (ask-where-to-save on and off), a file opened back				Lief, chat 65 (PTO-113; needs PTO-029)
-PTO-328	Planner	1.0		Done	closed	Open (the menu) asks for a Confirm before it replaces plans that hold data, and refuses a plans file whose years is not a list				Chat 75 project review (docs/reviews/project-review-1.0.md), C1, C5. Lief, chat 75: added
-PTO-329	Export	1.0		Done	closed	Print: the print-only class leaves on afterprint, not after 400 ms; the PDF fallback's lines in Latin-1; Print checked on iPhone Safari				Built v1.0.a, v1.0.b. Lief printed on iPhone Safari, chat 76; the grey box under the text was the window's backdrop, fixed v1.0.b. Chat 75 review C3, C4
-PTO-330	Release	1.0		Done	closed	ptomaxxer.com: the Content-Security-Policy header tested in chat 75; the typefaces and jsPDF as files of the same host (with PTO-033)				Chat 75 project review (docs/reviews/project-review-1.0.md), C2, C12. Lief, chat 75: added
-PTO-331	Release	1.0		Done	closed	App icon and share image: rendered options for his pick, then favicon, apple-touch-icon and og:image				Chat 75 project review (docs/reviews/project-review-1.0.md), U6. Lief, chat 75: added
-PTO-333	UX	1.0		Done	closed	Paydays drawn on the calendar only while a pay cycle is picked				Chat 75 project review (docs/reviews/project-review-1.0.md), U3. Lief, chat 75: added
-PTO-335	UX	1.0		Done	closed	The PTO Days empty box names Auto Maxxer as the first step				Chat 75 project review (docs/reviews/project-review-1.0.md), U5. Lief, chat 75: added
-PTO-338	Planner	1.0		Done	closed	Blackout Dates: Special PTO renamed and made one list, a line a break (name, first day, last day, PTO or not, x), filled in by the Teacher and Manufacturer pills				Built v1.0.b on Lief's design, chat 76. Ranges where PTO may not be taken (the review's F1) are not part of it
-PTO-345	Export	1.0		Done	closed	Export: drop the Outlook (.csv) file; .ics and Google (.csv) stay				Lief, chat 73
-PTO-346	UX	1.0		Done	closed	Remove the version label under the title on the live page				Lief, chat 73
-PTO-347	Maintenance	1.0		Done	closed	The calendar repaint writes only the day cells that changed				PTO-033's finding (docs/reviews/mobile-performance-1.0.md). Lief, chat 76: 'Build item 4'
-PTO-348	UX	1.0		Done	closed	On a phone the page opens on the Calendar pane, not PTO Maxxer				Lief, chat 76. Reverses the opening pane of PTO-114
-PTO-349	UX	1.0		Done	closed	PTO Days Reset clears every PTO day after a Confirm and carries Auto Maxxer's Reset; Auto Maxxer's own Reset removed				Lief, chat 76
-PTO-337	Maintenance	1.1		Done	closed	Hygiene: Auto-plan's unread result sentence, autoBreak, holKind, the hidden st-note text, #au-msg, the .ics line fold by octets; PTO-041 closed as built				Chat 75 project review (docs/reviews/project-review-1.0.md), C7, C10, C11. Lief, chat 75: added
-PTO-339	Export	1.1		Rejected	closed	.ics: each PTO day as its own event, beside the break events				Chat 75 project review (docs/reviews/project-review-1.0.md), F7. Lief, chat 75: added
-PTO-041	Export	2.0		Done	closed	.ics calendar export	High	Medium	C14a	Gets the plan into Outlook
-PTO-158	Calendar	2.0		Merged	closed	Identify all state-specific election days	Low	Medium		Closed by Lief, chat 49: handled through filtering, PTO-185
-PTO-X01	Planner	-		Rejected	closed	Import personal dates from Google Contacts / Calendar			C12b	Lief, chat 6.
-PTO-X02	Export	-		Rejected	closed	CSV download of the request			C14b	Lief, chat 6.
-PTO-X03	Release	-		Rejected	closed	Usefulness test with 3-5 coworkers			R12	Lief, chat 6
-PTO-X04	Planner	-		Rejected	closed	Busy-week flags			C13b	Dropped by Lief in the chat 6 worksheet review.
-PTO-X05	UX	-		Rejected	closed	Background-tab link opening / Ctrl-click hint			S9	Dropped by Lief in the chat 6 worksheet review.
-PTO-X06	UX	-		Merged	closed	Tooltips readable on touch / keyboard			R4	Deleted as a row, chat 6; folded into the full accessibility review (PTO-023).
+ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note	Group	Prelim Value	Prelim Effort
+PTO-122	Calendar	1.0	1	Open	backlog	Event provenance: origin search (done), license column (held), attribution list by source in Sources and Notes (PTO-156 merged), calendarr terms and DATA-SOURCES.md (PTO-026 merged)	High	High		Added by Lief, chat 20. Umbrella for the 0.7 data effort: re-source every entry independently of calendarr.			
+PTO-261	UX	1.0	2	Done	backlog	Event origin on the page: the originator, year and link of origin.tsv shown for an event; with the attribution list (PTO-156)				Lief, chat 56: write it now. The display row PTO-122 named in chat 55; the license column is still held			
+PTO-332	UX	1.0		Done	backlog	Today on the calendar: a mark, and the page opens on today's month while today is in the year shown				Chat 75 project review (docs/reviews/project-review-1.0.md), U2. Lief, chat 75: added			
+PTO-334	UX	1.0		Done	backlog	The plan tab's days off match the summary's; text on a break's band to 4.5:1; payday cells named as they read				Chat 75 project review (docs/reviews/project-review-1.0.md), U1, U4, U7. Lief, chat 75: added			
+PTO-045	Release	1.1		Open	backlog	Donations link (Ko-fi / GitHub Sponsors)	Low	Low	R10	Plain footer link, not the embed widget			
+PTO-336	UX	1.1		Open	backlog	One name per thing: the event states (On Planner, Maxxer, Cal), the PTO-day figures (Selected, used), Remaining and left				Chat 75 project review (docs/reviews/project-review-1.0.md), U9. Lief, chat 75: added			
+PTO-023	UX	2.0		Open	v2_3_features	Full accessibility review	High	Medium	UX5	WCAG 2.1 AA pass over the whole page.	G7 Onboarding, accessibility and look	High	Low-Med
+PTO-034	Release	2.0		Open	v2_3_features	PWA / TWA packaging	Low-Med	Medium	R7	Native rewrite not warranted	G8 Platform	Medium	Low-Med
+PTO-035	Planner	2.0		Open	v2_3_features	Personal-date types + styling	Medium	Medium	S2	Birthday/anniversary/remembrance; quieter remembrance ring.	G6 Interaction	Low-Med	Medium
+PTO-036	Export	2.0		Open	v2_3_features	Share link encoding the plan	Medium	Medium	C14c	Also unlocks plan comparison.	G3 Sharing and output	Medium	Medium
+PTO-037	Planner	2.0		Open	v2_3_features	Holidays by Country / State / Region	Medium (bank) / High (public)	Medium	C4	Held at 2.0 by Lief, chat 6: non-US use of the tool is non-trivial.	G1 Localization	Medium	Medium
+PTO-038	Planner	2.0		Open	v2_3_features	Use-it-or-lose-it planner	Medium	Medium	C13a	Non-trivial.	G2 Planner model	Med-High	Medium
+PTO-039	Planner	2.0		Open	v2_3_features	Event-aware breaks (build around chosen categories)	Med-High	Medium	C13c	Only idea that uses the 10k observance layer.	G2 Planner model	Medium	Med-High
+PTO-040	Planner	2.0		Open	v2_3_features	Plan comparison (two side by side)	Low-Med	High	C13e	Needs the share-link URL state	G3 Sharing and output	Low-Med	High
+PTO-042	Maintenance	2.0		Open	v2_3_features	Monthly scheduled check + calendar horizon	Med-High	Medium	C16	Held at 2.0 by Lief, chat 6: the automation may need to cover items not yet discovered, better evaluated then.	G4 Rollover and data upkeep	Med-High	Medium
+PTO-043	Calendar	2.0		Open	v2_3_features	Calendar-display features (local table, more sources, per-holiday pages)	Low now; per-holiday pages a later search asset	High	C18		G5 Event catalog content	Low	High
+PTO-046	Calendar	2.0		Open	v2_3_features	Regional holidays beyond US and Canada	Low	Medium	S5	date-holidays has the data; deferred in chat 2	G1 Localization	Low	Medium
+PTO-047	Export	2.0		Open	v2_3_features	Share image of the plan	Low-Med	Medium	S10	Vacation Tracker parity	G3 Sharing and output	Low-Med	Low-Med
+PTO-050	Planner	2.0		Open	v2_3_features	Hours-based PTO planner (was half-day PTO)	Medium	High	S1	Lief, chat 56: with PTO-225 in 2.0. Excluded as an assumption in chat 1.	G2 Planner model	Med-High	High
+PTO-056	UX	2.0		Open	v2_3_features	Optional guided first-run path over the dense grid	Low-Med	Medium	NEW8	Harvested from ptomaximizer (PTO-051, chat 7).	G7 Onboarding, accessibility and look	Medium	Medium
+PTO-065	Export	2.0		Open	v2_3_features	Date format in Copy/PDF output follows the user geography	Medium	Low-Med	NEW17	Added by Lief, chat 10 as a future item.	G1 Localization	Low-Med	Low
+PTO-077	Planner	2.0		Open	v2_3_features	Week start follows the user geography	Low-Med	Low-Med	NEW29	Added by Lief, chat 13 alongside PTO-075: the Sunday-first week is a US convention, and most of Europe and much of Asia start on Monday.	G1 Localization	Low-Med	Low-Med
+PTO-086	Planner	2.0		Open	v2_3_features	Multi-holiday-calendar selector	High	High	NEW38	Added by Lief, chat 15, generalising PTO-079: "my employer should not be a factor in building this tool.	G1 Localization	High	Med-High
+PTO-123	Calendar	2.0		Open	v2_3_features	Non-US countries, part 1: Canada and Mexico (Greenland, as Denmark, perhaps here: TBD)	Medium	High		Added by Lief, chat 20. One country at a time, official sources first, marked complete in a registry.	G1 Localization	Medium	High
+PTO-147	Planner	2.0		Open	v2_3_features	Evaluate: truncate a full-year plan into another plan at a specific date, carrying its PTO over as pre-existing	Low	High		Lief, chat 30. May never be used: effort/reward evaluation first	G2 Planner model	Low	High
+PTO-150	Export	2.0		Open	v2_3_features	My plan PDF as a formatted plan with boxes and drawings	Medium	High		Lief, chat 30	G3 Sharing and output	Medium	Medium
+PTO-160	Calendar	2.0		Open	v2_3_features	Non-US countries, part 2: outside North America, country by country	Medium	High		Split from PTO-123 by Lief, chat 34	G1 Localization	Low-Med	High
+PTO-173	Calendar	2.0		Open	v2_3_features	Iconography for each subcategory, enabling promotion from Tier 4 to Tier 3	Medium	Medium		Lief, chat 36 close	G5 Event catalog content	Low-Med	Medium
+PTO-176	Calendar	2.0		Open	v2_3_features	Regional tag on events and subcategories; tiers and sport subcategories by country	Medium	High		Lief, chat 37; comment before implementing	G1 Localization	Medium	Med-High
+PTO-182	Calendar	2.0		Open	v2_3_features	Day details: a link in the name for more events, and a short summary of the marked day shown between the item and the not-on-calendar list	Medium	High		Lief, chat 40; version not set; text only where no copyright issue	G5 Event catalog content	Medium	Med-High
+PTO-194	UX	2.0		Open	v2_3_features	Personal Reminders label: predictive typing for Birthday and Anniversary		Low		Lief, chat 41	G6 Interaction	Low	Low
+PTO-212	UX	2.0		Open	v2_3_features	Modifier and right-click actions in all interfaces, the calendar first: Shift selects contiguous days, Alt selects individual days, Ctrl perhaps promotes or demotes (TBD)				Lief, chat 49	G6 Interaction	Medium	Medium
+PTO-213	UX	2.0		Open	v2_3_features	The mobile counterpart of the modifier-click actions: long press and the like				Lief, chat 49; follows the modifier-click row	G6 Interaction	Medium	Medium
+PTO-214	Calendar	2.0		Open	v2_3_features	Event corrections: an option to modify an existing event, and a way for a user to submit a revision, deletion or change to an email address				Lief, chat 49	G5 Event catalog content	Medium	Medium
+PTO-215	Research	2.0		Open	v2_3_features	A periodic agent that identifies and retrieves each state's designated days from the official state legislative data				Lief, chat 49; follows the PTO-157 harvest	G4 Rollover and data upkeep	Low-Med	Med-High
+PTO-216	UX	2.0		Open	v2_3_features	Personal Reminders: a preloaded set of custom icons to choose from when adding a reminder day (cake for a birthday, heart for an anniversary, and the like)				Lief, chat 50	G6 Interaction	Low-Med	Low-Med
+PTO-217	Calendar	2.0		Open	v2_3_features	Days rooted in slavery or the Confederacy: decide whether and how the tool displays them (the harvested state days are kept in the data)				Lief, chat 50; reopens the chat 34 rule for display	G5 Event catalog content	Medium	Low
+PTO-218	Maintenance	2.0		Open	v2_3_features	State days: a scheduled task that pulls the state data on a regular basis (statutes, Michigan proclamations, Louisiana resolutions) and reruns the synthesis				Lief, chat 51; follows PTO-157	G4 Rollover and data upkeep	Medium	Medium
+PTO-223	Research	2.0		Open	v2_3_features	Evaluate importing "what happened on this day" historic dates from Wikipedia, Tolkien, Star Wars, Star Trek, Blade Runner and Dune; check licensing; research other calendar genres and their dates for possible inclusion				Lief, chat 55	G5 Event catalog content	Low	Medium
+PTO-225	Planner	2.0		Open	v2_3_features	State closings that are not a plain full day: days a Governor sets each year, half days, Texas's partial-staffing days; with the hours-based planner (PTO-050)				Lief, chat 55; from PTO-221. With PTO-050, both at 2.0 (Lief, chat 56)	G2 Planner model	Low	Medium
+PTO-226	Calendar	2.0		Open	v2_3_features	Find more science and space events (the NASA website and the like)				Lief, chat 55	G5 Event catalog content	Low	Low-Med
+PTO-239	UX	2.0		Open	v2_3_features	Cut-off event names in Day Details and the Event Catalog: show the full name on a long press (after PTO-213)				Lief, chat 71: option 4, a long press, after PTO-213's long press on phones	G6 Interaction	Low-Med	Low
+PTO-253	Maintenance	2.0		Open	v2_3_features	One rollover script: holiday rows, lead-in and lead-out, re-based calendarr list, dropped-year rows, on rows by rule				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md)	G4 Rollover and data upkeep	High	Medium
+PTO-254	Planner	2.0		Open	v2_3_features	Saved scenarios carried across a rollover, or the user told they were not				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-04 and RO-15	G4 Rollover and data upkeep	Medium	Low-Med
+PTO-255	Planner	2.0		Open	v2_3_features	An On Planner event on a workday in one year and a day off in the other: Christmas Eve and New Year's Eve read On Planner with no PTO day (page test N6)				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-06. Lief, chat 56: both toggle with the Employer Holidays items	G4 Rollover and data upkeep	Medium	Low
+PTO-257	Calendar	2.0		Open	v2_3_features	Dated curation rows (date, undate) and year-named events (Super Bowl) at a rollover: a list the procedure checks				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-13	G4 Rollover and data upkeep	Medium	Low
+PTO-258	Calendar	2.0		Open	v2_3_features	Advent as one event with per-year dates, not a new event each year				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-14	G4 Rollover and data upkeep	Low	Low
+PTO-259	Maintenance	2.0		Open	v2_3_features	The build warns when a later year's moves file is empty or a dated table has no row for a page year				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-12	G4 Rollover and data upkeep	Medium	Low
+PTO-260	UX	2.0		Open	v2_3_features	Header year groups for a three-year window				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md)	G4 Rollover and data upkeep	Low	Low-Med
+PTO-299	UX	2.0		Open	v2_3_features	Brief user wizard or visually guided intro				Lief, chat 65. Bears on PTO-056 (guided first-run path; chat 10: no pop-ups, cues in the left pane)	G7 Onboarding, accessibility and look	Medium	Medium
+PTO-302	UX	2.0		Open	v2_3_features	Account: review the options, if any (an account for the plans, save and restore, a login); the menu entry removed v0.8.65				Lief, chats 58 and 65 (PTO-266, PTO-113)	G8 Platform	Low	Low
+PTO-312	UX	2.0		Open	v2_3_features	Calendar themes				Lief, chat 68	G7 Onboarding, accessibility and look	Low	Low-Med
+PTO-313	Calendar	2.0		Open	v2_3_features	Cultural grouping of events (e.g. Black History)				Lief, chat 68	G5 Event catalog content	Medium	Medium
+PTO-340	Planner	2.0		Open	v2_3_features	A PTO year that starts in a month other than January (fiscal year, hire anniversary); with PTO-038				Chat 75 project review (docs/reviews/project-review-1.0.md), F2. Lief, chat 75: added	G2 Planner model	Medium	Med-High
+PTO-341	Calendar	2.0		Open	v2_3_features	The whole year on one screen: twelve small months showing the breaks; the base of PTO-047 and PTO-150				Chat 75 project review (docs/reviews/project-review-1.0.md), F3, U14. Lief, chat 75: added	G3 Sharing and output	Med-High	Medium
+PTO-342	Planner	2.0		Open	v2_3_features	Check a trip: a typed first and last day, its PTO cost and days off, one click to take it; with PTO-212				Chat 75 project review (docs/reviews/project-review-1.0.md), F4. Lief, chat 75: added	G2 Planner model	Med-High	Low-Med
+PTO-343	Planner	2.0		Open	v2_3_features	A second person's plan shown under one's own: a plans file opened as an overlay; with PTO-036				Chat 75 project review (docs/reviews/project-review-1.0.md), F5. Lief, chat 75: added	G3 Sharing and output	Medium	Med-High
+PTO-344	Planner	2.0		Open	v2_3_features	School breaks as ranges to plan toward; with PTO-039				Chat 75 project review (docs/reviews/project-review-1.0.md), F6. Lief, chat 75: added	G2 Planner model	Medium	Medium
+PTO-048	Planner	3.0		Open	v2_3_features	Accrual timeline	Medium	Medium	C13d	Depends on whether PTO accrues per pay period.	G2 Planner model	Medium	Low-Med
+PTO-049	Release	3.0		Open	v2_3_features	Additional languages	Low	High	C15	US bank niche	G1 Localization	Low	High
+PTO-001	UX	0.2		Done	closed	Collapsible left-panel sections			UX1	Chat 7: built.			
+PTO-002	UX	0.2		Done	closed	Make Your schedule days-off items more visible			UX2	Chat 7: built. aria-pressed buttons now get a 135deg hatch (--off/--off-hatch), --muted border, full --ink text and a 2px line-through.			
+PTO-003	UX	0.2		Done	closed	Personal dates placeholder -> "B-day/Anniv (optional)"			UX3	Chat 7: built.			
+PTO-004	UX	0.2		Done	closed	Revisit UX of Your PTO and Day details panels			UX4	Right column; Lief refers to Day details as Current day.			
+PTO-005	Planner	0.2		Done	closed	Past dates become view-only			C11	Chat 7: built.			
+PTO-007	UX	0.2		Merged	closed	Decide on the "Total: N PTO days" line in the request			S4	Lief, chat 7: "007 is a subset of 008" - closed as redundant.			
+PTO-008	Export	0.2		Done	closed	Improve output data and formatting of PDF and Copy (.txt)			NEW1	Added by Lief, chat 6.			
+PTO-051	Research	0.2		Done	closed	Evaluate ptomaximizer.com for ideas worth harvesting			NEW3	Added by Lief, chat 6.			
+PTO-059	UX	0.2		Done	closed	Your Schedule title case and subheader			NEW11	Added by Lief, chat 10. (1) 'Your schedule' -> 'Your Schedule'. (2) New subheader: 'Select the days you do not work', using the standard muted subheader style.			
+PTO-060	UX	0.2		Done	closed	Personal Reminders panel relabel			NEW12	Added by Lief, chat 10. (1) Title 'Personal dates' -> 'Personal Reminders'. (2) Tally on the title line removed. (3) Subheader now reads 'Does not create a PTO day request'. (4) That subheader is n...			
+PTO-061	UX	0.2		Done	closed	Recurring on/off toggle replaces the Yearly year-cycle pill			NEW13	Added by Lief, chat 10 as an on/off toggle; REVISED BY LIEF IN CHAT 11 back to a cycle, with better labels, built from META.years rather than written in code.			
+PTO-062	Planner	0.2		Done	closed	Break titles derived from a personal reminder			NEW14	Added by Lief, chat 10.			
+PTO-063	UX	0.2		Done	closed	US Federal Reserve Holidays year-title treatment			NEW15	Added by Lief, chat 10, for both the 2027 and 2028 subsections. (a) '2027 calendar' -> '2027 Calendar'. (b) Title positioned over the dates. (c) Font up 1pt, 12px -> 13px. (d) Link restyled to matc...			
+PTO-064	UX	0.2		Done	closed	Break outlining and calendar centring			NEW16	Added by Lief, chat 10. (a) Selecting a PTO day on the calendar outlines the resulting break in the PTO Requests panel, and scrolls that card into view. (b) Clicking a break in PTO Requests outline...			
+PTO-066	UX	0.2		Done	closed	Occasion names and the break suffix			NEW18	Added by Lief, chat 11.			
+PTO-068	UX	0.2		Done	closed	PTO marker obscured by day iconography			NEW20	Reported by Lief, chat 11.			
+PTO-069	UX	0.2		Done	closed	Remove a break from the PTO Requests pane			NEW21	Added by Lief, chat 11.			
+PTO-070	UX	0.2		Done	closed	Clear all: Confirm can be backed out of			NEW22	Reported by Lief, chat 11 -- once Confirm was showing there was no way to unclick it short of waiting out the 3s timeout.			
+PTO-071	UX	0.2		Done	closed	Placement of Expand calendar, Search and the Legend			NEW23	Raised by Lief, chat 11 as five options to choose between; RECOMMENDATION DELIVERED, full record in pto-decisions.md.			
+PTO-072	UX	0.2		Done	closed	Selection ring gets its own colour			NEW24	Added by Lief, chat 12: 'When a PTO day is selected and then deselected it leaves a Blue outline.			
+PTO-073	UX	0.2		Done	closed	Federal holiday list scrolls on its own			NEW25	Reported by Lief, chat 12: 'The scroll bar inside the US Federal Holidays has gone missing.' MEASURED FIRST: the left column own scrollbar was present and working (15px, 2808px of content in a 618p...			
+PTO-074	UX	0.2		Done	closed	Left panels collapsed by default			NEW26	Added by Lief, chat 12: 'Left panel items: All should be collapsed by default.' The open attribute is removed from all six details.panel elements.			
+PTO-075	UX	0.2		Done	closed	Your Schedule starts on Sunday, matching the calendar			NEW27	Added by Lief, chat 13: 'Update the display to reflect the US nomenclature for week progression (and the calendar displayed in the main section) to S M T W T F S.' The schedule buttons were built M...			
+PTO-076	UX	0.2		Done	closed	Collapse affordance and centred panel titles			NEW28	Raised by Lief, chat 13: 'Can/should the +/- iconography of expand/collapse be removed? Clicking on the pill itself performs that action - I kinda like that, but am not sure if there are other vari...			
+PTO-078	UX	0.2		Done	closed	Best uses: the whole card toggles the suggestion			NEW30	Added by Lief, chat 13: 'I like the idea of removing the Add/Remove buttons in favor of just making the whole box selectable / de-selectable.' Each suggestion is now a button element in its own rig...			
+PTO-079	Planner	0.2		Merged	closed	Federal holiday schedule: OPM list vs Federal Reserve K.8			NEW31	Added by Lief, chat 14: (a) retitle 'US Federal Reserve Holidays' to 'Federal Holidays' -- DONE in v0.2.5, it is UI copy; (b) populate the table from the OPM federal-holidays calendar for 2027 and...			
+PTO-080	Planner	0.2		Done	closed	Best uses: overlapping suggestions within one holiday group			NEW32	Raised by Lief, chat 14 as a 'logic update comment': selecting the 5-PTO-day New Year option also lights the 1-PTO-day option, because the shorter one days are a subset of the longer one; deselecti...			
+PTO-081	UX	0.2		Done	closed	Best uses: the group tally no longer shifts the list			NEW33	Reported by Lief, chat 14: picking a break added a tally to the holiday group heading, which grew the heading and moved everything below it.			
+PTO-083	UX	0.2		Done	closed	Legend order, wording and placement			NEW35	Added by Lief, chat 14. (a) 'Personal date' -> 'Reminders', matching the Personal Reminders panel. (b) Reordered to Day off, PTO, Federal holiday, Break, Reminders -- planner concepts first, contex...			
+PTO-085	Calendar	0.2		Done	closed	Iconography for the Federal holidays			NEW37	Added by Lief, chat 15.			
+PTO-087	UX	0.2		Done	closed	Remove all tooltips			NEW39	Added by Lief, chat 15: 'Remove all tooltips.			
+PTO-088	UX	0.2		Done	closed	Left pane order and the PTO Maxxer rename			NEW40	Added by Lief, chat 15.			
+PTO-089	UX	0.2		Done	closed	Remove the PTO Maxxer group summary; tighten cards to their titles			NEW41	Added by Lief, chat 16: 'Since there are only two options - and they are mutually exclusive - in each month, adding the summary is redundant (and potentially confusing).			
+PTO-009	Planner	0.3		Done	closed	Save this scenario (~3 browser slots)	Medium	Medium	C3	Only exception to nothing-persists; needs privacy note.			
+PTO-010	Planner	0.3		Merged	closed	Personal dates: bridges + request mention + reminders			C12	Differentiator none of the four competitors have.			
+PTO-024	UX	0.3		Done	closed	Manual toggle for dark / light mode			NEW2	Added by Lief, chat 6.			
+PTO-053	Planner	0.3		Done	closed	Employer-observed-holiday checklist layered over the Fed K.8 set			NEW5	Harvested from ptomaximizer (PTO-051, chat 7).			
+PTO-058	UX	0.3		Done	closed	Non-interruptive warning when the selection exceeds the remaining balance			NEW10	Added by Lief, chat 8.			
+PTO-091	Planner	0.3		Done	closed	Personal Reminders: create a PTO day from an entry			NEW43	Added by Lief, chat 17: 'Add a function to the Personal Reminders to "Create a PTO day" for each entry.' OVERLAPS RESOLVED BEFORE BUILDING: PTO-035 (2.0) contained 'the per-entry want-this-day-off...			
+PTO-093	UX	0.3		Done	closed	Break card format in PTO Requests			NEW45	Raised by Lief, chat 10 (session 2): 'When a PTO day is selected, the request is displayed as follows: B-day / 2 days off . Aug 14 - Aug 15 / 1 PTO day / Aug 14.			
+PTO-094	Planner	0.3		Rejected	closed	Unreproduced: a second PTO request for one date			NEW46	Reported by Lief, chat 10 (session 2): 'There was a scenario in which I was able to add a second PTO request for the same date using only the personal reminders and/or PTO Maxxer, but I am unable t...			
+PTO-096	Planner	0.3		Done	closed	Filtering the PTO Maxxer suggestion ladder			NEW48	Raised by Lief, chat 10 (session 2) after reviewing the reminder-anchored ladder shipped in v0.3.f, which offered up to two cards per PTO cost and so 10 to 12 cards for one reminder.			
+PTO-098	UX	0.3		Done	closed	Should PTO Maxxer lead with days off rather than PTO cost			NEW50	Raised by Lief, chat 10 (session 2): 'I think that the PTO Maxxer display should lead with the # of consecutive days off, and then the budget of PTO days to yield that result.			
+PTO-100	UX	0.3		Done	closed	Swap Personal Reminders and PTO Maxxer in the left pane	Medium	Low	NEW52	Added by Lief, chat 11: "Implement now: Swap the position of Personal Reminders and PTO Maxxer." WHY IT IS MORE THAN A PREFERENCE: PTO-088 set Maxxer-before-Reminders in chat 15, when reminders had...			
+PTO-101	Planner	0.3		Done	closed	PTO Inputs placeholder panel	Medium	Low	NEW53	Added by Lief, chat 11: "Implement a placeholder section for the PTO Calculator and change its title to PTO inputs (or similar)." A seventh left-pane panel titled PTO Inputs, positioned directly af...			
+PTO-103	UX	0.3		Done	closed	Two tallies in PTO Maxxer, one per year	Medium	Low	NEW55	Added by Lief, chat 11: "Tally: Show two tallies: 2027 and 2028." Replaces the single cross-year figure shipped in v0.3.f.			
+PTO-104	Planner	0.3		Done	closed	One holiday grouping engine	High	Med-High	NEW56	Chat 11: there were two suggestion searches and only one had ever been fixed, which is why no 7-day option existed under Wed/Sat and an inefficient 4-day MLK option did.			
+PTO-105	UX	0.3		Done	closed	Right-pane panel titles left justified	Low	Low	NEW57	Added by Lief, chat 11: "Right-pane centering: Left justify the titles." Closes the split flagged in chat 10 (session 2), when PTO-076 left-justified the six left-pane titles and their subheads but...			
+PTO-107	Planner	0.3		Done	closed	Generate named moves instead of filtering a cost ladder	High	Medium	NEW59	Chat 11: replace the cost ladder with a small set of NAMED MOVES - add a day, this day, the days before, the days after, before and after, the longest break.			
+PTO-109	Planner	0.3		Done	closed	A reminder PTO cascade stopped firing when group keys changed	Medium	Low	NEW61	Found by Claude, chat 12 while rebuilding the suggestion engine.			
+PTO-110	Planner	0.3		Done	closed	A two-week break option; dangle rule restored	High	Medium	NEW62	Chat 13, Lief: offer a ~2 week break option. v0.3.k removed the PTO-cost ceiling from the named moves and added a span-bounded sixth move. v0.3.l removed marginal gain and restored the chat-10 dang...			
+PTO-111	Maintenance	0.3		Done	closed	Engine regression test wired into the pre-commit hook	High	Low-Med		Settled card sets as fixtures; refuses a commit that changes them. See docs/build.md.			
+PTO-115	Planner	0.3		Done	closed	PTO Maxxer: a forward-only week card on Monday holidays (MLK Jan 17 to Jan 24)	High	Medium		Lief 11/11: Wed/Sun off. Wanted: 8 days off for 4 PTO, Jan 17 to Jan 24. Rule not chosen.			
+PTO-116	Planner	0.3		Done	closed	PTO Maxxer: Veterans Day drops the 3-day card and centres the two-week card (Nov 7 to Nov 21)	High	Medium		Lief 11/11: Wed/Sun off. Wanted: 5 / 5 / 8 / 12 / 15 with the 15 at Nov 7 to Nov 21. Rules not chosen.			
+PTO-118	Planner	0.3		Done	closed	PTO Maxxer: a PTO day already taken is a day off, treated like a holiday (Sat/Sun, Tue Aug 10 gets Aug 7 to Aug 10)	High	Low		Lief, chat 16			
+PTO-119	Planner	0.3		Done	closed	PTO Maxxer: a 'this week and next' two-week card (Wed/Sun: Aug 15 to Aug 29 for PTO Tue Aug 17)	High	Low		Lief, chat 16			
+PTO-X07	Planner	0.3		Rejected	closed	Personal dates: optional mention in the request text			C12b2	Was part (b) of PTO-010.			
+PTO-X08	Planner	0.3		Rejected	closed	Personal dates: reminders N weeks ahead to submit the request			C12c	Was part (c) of PTO-010.			
+PTO-011	Planner	0.4		Merged	closed	Pre-booked days / company closures			C2	Moved to 0.3 by Lief, chat 6: Available is wrong without it and 1.0 is the public launch.			
+PTO-012	Planner	0.4		Done	closed	Work-schedule types (9/80, 4x10, rotations, teachers)	Medium	High	C5	Design pass first; 2-3 configurable patterns.			
+PTO-044	Release	0.4		Done	closed	GitHub repo + license + rollover README	Med-High	Medium	R9	How the project survives a gap.			
+PTO-054	UX	0.4		Merged	closed	"Reserved / Committed" counter in the balance row			NEW6	Harvested from ptomaximizer (PTO-051, chat 7).			
+PTO-057	Planner	0.4		Merged	closed	Evaluate what the Available box means across real PTO accrual models	High	Medium	NEW9	Added by Lief, chat 8, replacing Claude proposed 0.2 removal of the box - Lief reversed that: the box STAYS in the display for now.			
+PTO-095	Planner	0.4		Done	closed	PTO Inputs panel (Basic and Advanced) - was PTO Calculator	High	High	NEW47	Added by Lief, chat 10 (session 2), MERGING PTO-011, PTO-054, PTO-057 and PTO-058 into one piece of work and supplying the specification.			
+PTO-097	UX	0.4		Done	closed	Personal Reminder rows as blocks	Low-Med	Low-Med	NEW49	Raised by Lief, chat 10 (session 2): "Consider making the Personal Reminder a block - similar to the PTO Maxxer blocks - for consistent UX." Reminder entries are currently a dense table-like list -...			
+PTO-102	UX	0.4		Merged	closed	The days-off figure and dates inside a break card	Low-Med	Low-Med	NEW54	Added by Lief, chat 11: "Add to 0.4: Consider removing or creating a more efficient display of the # of days off and dates inside the PTO requests blocks." TRACKING ONLY - nothing decided, no form...			
+PTO-112	Planner	0.4		Rejected	closed	Carry base data into a fresh scenario (PTO days, schedule, holidays, reminders)	Medium	Low-Med		Lief, v0.3.m review. Consider only; not decided.			
+PTO-117	UX	0.4		Done	closed	PTO Maxxer card UX review: one card per anchor, extend back or forward from the card	High	Medium		Lief's concept, chat 16			
+PTO-120	Calendar	0.4		Done	closed	Remove Good Friday and Easter Sunday from the Holiday list				Lief, chat 16			
+PTO-126	UX	0.4		Done	closed	Open with two months side by side on a wide screen: PTO Requests gives up width	High	Low		Lief, chat 26: 'Always open the window to a two month side-by-side view on a high-resolution screen. This likely means compressing the width of the PTO Requests screen a bit more.'			
+PTO-127	UX	0.4		Done	closed	Left pane cannot be dragged narrower than leaves a break card's centre as wide as a chevron block	Medium	Low		Lief, chat 26: 'a minimum amount of the center card must be visible (say the same as each of the chevron blocks that contain the three chevrons) and the adjustment must not continue past that point.'			
+PTO-130	UX	0.4		Done	closed	Mandated days off: Custom pill first and the default, then Teacher and Manufacturer	Low	Low		Added by Lief, chat 27.			
+PTO-106	UX	0.5		Done	closed	Avoid a scroll inside a scroll in the left pane	Medium	Low-Med	NEW58	Left-pane tabs, year pills, caps removed, 6px scroll bars; approved by Lief, chat 28 (v0.5.a)			
+PTO-108	UX	0.5		Done	closed	A pattern inventory for the page, checked before drawing anything new	Medium	Low	NEW60	docs/patterns.md; approved by Lief, chat 28			
+PTO-135	UX	0.5		Done	closed	Collapsible left and right panes: a chevron on each boundary line; replaces Expand calendar	Medium	Medium		Collapsible panes with boundary handles; approved by Lief chat 28 (v0.5.b); drawer shut by the handle from v0.5.c			
+PTO-136	UX	0.5		Done	closed	Consistency pass: one type scale, one set of radii, one pill size, one selected look across tabs, pills and segmented controls	Medium	Medium		One selected look (option C), 8 type sizes, 4 radii, one pill size; approved by Lief chat 28 (v0.5.c), open to iteration in 0.8			
+PTO-067	Planner	0.6	1	Done	closed	Which anchor names a break when a break holds more than one	Medium	Low-Med	NEW19	Employer Holidays name a break, all of them; else the month. Important set empty until PTO-139 (v0.6.b). Lief, chat 29			
+PTO-140	UX	0.6	2	Done	closed	PTO Inputs collapsed by default, now that the left pane is tab driven	Low	Low		PTO Inputs collapsed at load (v0.6.b). Lief, chat 29			
+PTO-142	UX	0.6	3	Done	closed	Center pane: the line between the legend/search and the calendar matches the left pane's line under its tabs	Low	Low		One 2px line level across the three panes; legend reads Holiday (v0.6.c). Lief, chat 29			
+PTO-141	UX	0.6	4	Done	closed	Tab structure for the right pane, to display the Day details	Medium	Medium		Two tabs, PTO Requests and Day details (v0.6.c). Lief, chat 29			
+PTO-015	Planner	0.6	5	Done	closed	Efficiency display (x ratio + totals)	High	Low	C9	Multiplier on the Maxxer card, break card and summary (v0.6.c); the user's text is PTO-137. Lief, chat 29			
+PTO-137	Export	0.6	6	Done	closed	Two text versions of the PTO request: the HR request as today, and an explanatory version for the user	Medium	Low		Lief, chat 29. The explanatory version carries the holidays, full dates, PTO used and so on			
+PTO-138	Export	0.6	7	Done	closed	Preview both text versions in the page, without copy, paste or print	Medium	Low		Lief, chat 29. Download and email are 2.0			
+PTO-020	Planner	0.6	8	Done	closed	Time-period selector + 2028 header + period PTO calculator	High	High	C1	Three parts, one feature.			
+PTO-013	Planner	0.6	9	Done	closed	Year pills follow the window: rolling 12-month periods once the window starts today	Medium	Low	C6	2027 / 2028 pills built under PTO-106 at v0.4.y; this row keeps the rolling-window part, with PTO-020			
+PTO-132	Planner	0.6	10	Done	closed	Start the plan mid-year from a current balance; pre-booked PTO goes with it	High	Medium		Added by Lief, chat 27. Split from PTO-095; pairs with PTO-020.			
+PTO-149	Planner	0.6	10	Done	closed	Special PTO section: Mandated/leave and Pre-existing under pills; both as greyed cards in line in PTO Requests and My plan, mirrored with their entries	High	High		Lief, chat 30. Titles to review. Takes over the pre-existing work from PTO-132			
+PTO-092	Planner	0.6	11	Merged	closed	Left-pane section for entering specific PTO dates	Medium	Medium	NEW44	Added by Lief, chat 17: "Create a new section in the Left Pane that the user can enter their PTO days.			
+PTO-133	Planner	0.6	12	Rejected	closed	Accrual cap: a maximum balance where accrual stops; how to show and integrate it	Medium	Medium		Added by Lief, chat 27. Split from PTO-095.			
+PTO-129	Planner	0.6	13	Done	closed	Accrual rate per payday as a box the user can set in PTO Inputs (was: defaults by work schedule type)	Medium	Medium		Added by Lief, chat 27.			
+PTO-022	Planner	0.6	14	Done	closed	Auto-plan button	Med-High	Medium	C8	Competitor parity; candidates stay the default			
+PTO-021	Planner	0.6	15	Done	closed	Strategy presets (long weekend / week / extended)	Medium	Medium	C7	Re-ranks existing candidates.			
+PTO-016	Planner	0.6		Rejected	closed	Merged multi-holiday breaks	Medium	Medium	C10	Rejected by Lief, chat 29: the cards are functional as-is and stay independent			
+PTO-099	Calendar	0.6		Rejected	closed	Christmas Eve and New Year Eve label collisions	Low	Low	NEW51	Rejected by Lief, chat 29: both readings are correct as stated; nobody will perceive it year to year			
+PTO-143	Calendar	0.6		Done	closed	Day details: the days in other categories listed in full, no click; astronomical and religious above the fun days	Medium	Low		Other categories listed in full, astronomical and religious first, fun last (v0.6.d). Lief, chat 29			
+PTO-148	Planner	0.6		Done	closed	PTO Maxxer builds on pre-existing PTO days	Medium	Medium		Lief, chat 30: log the candidate. Today no card is built across a pre-existing day			
+PTO-151	UX	0.6		Done	closed	Tune-ups before PTO-133: Calendar View title, PTO Maxxer as the opening tab with both years on, header follows the year pills, notes and search move to Events, Leave/Shutdown in the legend, legend spacing, larger Copy to and Reset	Medium	Low		Lief, chat 31			
+PTO-153	UX	0.6		Done	closed	Header counts pre-approved PTO: Available matches PTO Inputs and Selected includes the pre-approved days				Lief, chat 32			
+PTO-195	Planner	0.7	1	Done	closed	One rule for who holds each PTO day, and a behavior matrix test in place of spot checks		High		v0.7.47 fails P1. Superseded by the Maxxer Day model (Lief, 11/27/2026, decisions/PTO-195.md): one card per break. Decided, not built; rules and cases next chat			
+PTO-196	Planner	0.7	1	Done	closed	Long weekends redefined: the most contiguous days off using up to two PTO days		Medium		Built v0.7.47; not reviewed. Auto-plan waits until the Maxxer Day model is final (PTO-195, PTO-201)			
+PTO-197	Planner	0.7	1	Done	closed	Two cards sharing one break show different PTO counts		Medium		Built v0.7.47; not reviewed. Cannot arise under the Maxxer Day model (one card per break, PTO-195)			
+PTO-198	Planner	0.7	1	Done	closed	PTO counts differ across three connected cards (New Year's, promoted event, MLK)		Medium		Built v0.7.47; not reviewed. Cannot arise under the Maxxer Day model (one card per break, PTO-195)			
+PTO-199	Planner	0.7	1	Done	closed	Auto-plan ignores a break that joins a holiday card and a promoted event		Medium		Built v0.7.47; not reviewed. Auto-plan to build on Maxxer Days incl. hand days (PTO-195 M9), after the card functions are final			
+PTO-018	Calendar	0.7	3	Merged	closed	Split oversized novelty leaf; clean advocacy bucket	Low	Medium	S7	Merged into PTO-017 by Lief, chat 36			
+PTO-185	Calendar	0.7	3	Done	closed	State and local: the membership rule, a multi-state tag above two states, and a filter by state (multi-select)	Medium	Medium		Lief, chat 40; built with PTO-157, which stays held for it			
+PTO-017	Calendar	0.7	4	Done	closed	Category review by Lief	Low now	Low (your time)	C17	Closed by Lief, chat 55			
+PTO-155	Calendar	0.7	4	Done	closed	Event structure: permanent event ids, place tags, dates and a curation table; then category-by-category review with a pre-screen	High	High		Lief, chat 33. Replaces the 200-sample review. Carries the known data defects too.			
+PTO-139	Calendar	0.7	5	Done	closed	Break naming by tier, and a user pin of a whole subcategory to a tier	High	Medium		Rescoped by Lief, chat 36. Tiers 0 to 2 name a break; pin sits in Show on calendar, kept with the plan			
+PTO-157	Calendar	0.7	5	Done	closed	State list: legal holidays and statehood days for every US state and DC, from each state's statute	Medium	Medium		Lief, chat 33: the State & local list is thin. Includes the Patriots' Day check.			
+PTO-159	Planner	0.7	6	Merged	closed	Evaluate asking the user's state, so state day-off holidays can join Employer Holidays, build a PTO Maxxer card, or both	High	Medium		Closed by Lief, chat 49: handled through filtering, PTO-185			
+PTO-090	Calendar	0.7	7	Done	closed	Review the Federal holiday iconography	Low-Med	Low-Med	NEW42	Closed by Lief, chat 49, at v0.7.66: all icons approved			
+PTO-154	UX	0.7		Done	closed	Auto-plan as its own section in the PTO Maxxer pane, collapsed by default				Lief, chat 32: for simplicity and efficiency			
+PTO-162	Calendar	0.7		Done	closed	Sporting events: identify more major events and set their tier (major ones join Popular days)	Medium	Low		Asked by Lief, chat 34. Super Bowl set to tier 2 at v0.7.e; the Preakness is not major			
+PTO-163	Calendar	0.7		Done	closed	Event tagging pass: tier definitions, tiers 1 and 2, day-off markers, homes and lists	High	High		Lief, chat 34. Opens chat 35; his items are verbatim in STATE.md			
+PTO-164	UX	0.7		Done	closed	US Holidays row in Show on calendar: de-selectable; decide whether it lists every federal holiday	Medium	Low		Lief, chat 34. Built v0.7.g; closed chat 36			
+PTO-165	UX	0.7		Done	closed	Days in your selection: a visual cue for an event's tier	Medium	Low		Lief, chat 34. Built v0.7.h to v0.7.k; closed chat 36			
+PTO-166	Research	0.7		Rejected	closed	Participation data per tier 1 to 3 event: one search each for the share of Americans who take part		Medium		Closed unrun by Lief, chat 36: tiers 0 to 3 approved as recorded			
+PTO-167	UX	0.7		Done	closed	Paydays noted in Day details		Small		Lief, chat 35 (11/22); built at v0.7.j			
+PTO-169	UX	0.7		Done	closed	Days in your selection opens with only the 2027 pill selected	Medium	Low		Lief, chat 36. Built v0.7.l			
+PTO-170	Maintenance	0.7		Done	closed	Move EXTRA_DEF and PKGS from page code to source tables	Low	Low		Split from PTO-139 by Lief, chat 36			
+PTO-172	Calendar	0.7		Done	closed	Renumber tiers 0 to 4 as 1 to 5 and give each its title	Medium	Low		Lief, chat 36. Titles: Official / Employer, Major, Important, Common, All others			
+PTO-174	Calendar	0.7		Done	closed	Assign a tier to a single event from Days in your selection	Medium	Medium		Lief, chat 37; a fan builds a break from one event			
+PTO-175	Calendar	0.7		Done	closed	Popular Calendar Days as shortcuts; Spiritual; Seasons and Sky category	High	High		Lief, chat 37 review of v0.7.o			
+PTO-177	UX	0.7		Done	closed	Show on calendar rework: Days in your selection as its first row, rows that open on a click, events in the selection style	High	High		Lief, chat 38 UX notes			
+PTO-178	UX	0.7		Done	closed	Show on calendar: the row title is the pill; clicks step All, None, Reset, then the remembered selections, and close				Lief chat 39; built to test, reversion possible			
+PTO-179	UX	0.7		Done	closed	PTO Maxxer pane: the 2027 and 2028 lists collapse on a click of their year heading				Lief chat 39			
+PTO-180	UX	0.7		Done	closed	Events tab: no Show on calendar header; the Events Shown row carries its pill and the count; category explainer text removed				Lief chat 39			
+PTO-181	UX	0.7		Done	closed	Day details: the event marked in an Events list is outlined in Day details and scrolled into view	Medium	Low		Lief, chat 40: a first click on an Off item showed nothing			
+PTO-183	UX	0.7		Done	closed	Search: a result opens its category in the Events lists and marks the row; results follow the Events year pills	Medium	Low		Lief, chat 40			
+PTO-184	UX	0.7		Done	closed	Header: Days and Carryover as inputs mirrored with PTO Inputs, four boxes a year in fixed positions; PTO Maxxer title totals removed	High	Medium		Lief, chat 40			
+PTO-186	UX	0.7		Done	closed	Events lists: the month heading reads like an Off row in a short list	Low	Low		Lief, chat 40; options A, B, C proposed, mockup offered, no decision yet			
+PTO-189	UX	0.7		Done	closed	Events lists: what is on the calendar is listed first, above a thin rule, then the rest in date order	Medium	Low		Lief, chat 40			
+PTO-190	Planner	0.7		Done	closed	Official as a state any event can take: an employer's paid day off that is not a US holiday	High	High		Closed by Lief, chat 49; validated through v0.7.45			
+PTO-191	UX	0.7		Done	closed	Events lists and search results: the date of an event in the font of its title		Low		Lief, chat 41			
+PTO-193	Planner	0.7		Done	closed	A promoted event's PTO day is a block edge to other cards; Auto-plan builds on its card		Medium		Closed by Lief, chat 49: met by the card model (PTO-209, v0.7.58) and Auto-plan (PTO-201, v0.7.63)			
+PTO-201	Planner	0.7		Done	closed	Auto-plan: Lief's review of what each strategy selects (two scenarios, holiday priority order)		Large		Lief, chat 43. Record only: no algorithm change until P1 to P9 are resolved and each comment is analyzed for impact			
+PTO-202	Calendar	0.7		Merged	closed	The 2028 calendar stays on screen with the 2028 pill in the calendar view deselected		Small		Merged into PTO-204 by Lief, chat 49			
+PTO-203	UX	0.7		Done	closed	PTO Maxxer: distinct chevron looks (available, over balance, unavailable) and the over-balance outline without hover		Low		Lief, chat 45			
+PTO-205	Maintenance	0.7		Done	closed	Hygiene: the build label on the page, the PTO Requests empty text, dead code and stale comments	Low	Low		chat 46 review, item 4			
+PTO-209	Planner	0.7		Done	closed	Cards never merge: each card holds its own days, and the cards of one break sit in a box (replaces mirrors)				Lief, chat 47; rules written, not built			
+PTO-219	Calendar	0.7		Done	closed	State days merged into the events: the PTO-157 harvest as a source table read by the build				chat 51			
+PTO-221	Calendar	0.7		Done	closed	State days off in Employer Holidays: only the holidays a state recognizes statewide, from the InCorp state closings page				Lief, chat 54; source incorp.com/state-holidays-closings			
+PTO-222	Maintenance	0.7		Done	closed	One instruction file: the working agreement folded into CLAUDE.md, STATE.md cut to state, README.md for a reader				Lief, chat 54; documentation drift			
+PTO-224	Calendar	0.7		Merged	closed	Evaluate a final Fable curation pass over the events, perhaps the non-novelty days only, after PTO-017 and PTO-122 complete				Lief, chat 55: ordered outright as PTO-227			
+PTO-227	Calendar	0.7		Done	closed	Fable evaluation of every category and event, the finalized ones included: move, tag, deduplicate, consolidate or expand without further input				Closed by Lief, chat 55			
+PTO-240	Planner	0.7		Done	closed	Two tabs of the page overwrite each other's plans: write only the plan on screen and follow changes from another tab				Chat 56 code review (docs/reviews/code-review.md), CR-01, High, confirmed. Lief, chat 56: 0.7			
+PTO-241	Maintenance	0.7		Done	closed	Page test with today inside the window: past PTO days, the HR request and the cards after 01/01/2027; Lief to rule on each				Chat 56 code review (docs/reviews/code-review.md)			
+PTO-242	Calendar	0.7		Done	closed	Day details: the 2028 federal holidays have no link; a holiday's link is found by its id without the year				Chat 56 code review (docs/reviews/code-review.md) and rollover dry run RO-08; live today			
+PTO-243	Calendar	0.7		Done	closed	Events row pill: a change by hand reads All or None where everything is on or off, and cannot be restored				Chat 56 code review (docs/reviews/code-review.md); contradicts PTO-178			
+PTO-244	Planner	0.7		Done	closed	Employer Holidays: the state schedule's second click goes back to another plan's holidays				Chat 56 code review (docs/reviews/code-review.md)			
+PTO-246	Maintenance	0.7		Done	closed	Build: stop at the first failed step before the id registry is copied back to events.tsv; refuse a bad date or an extra cell in a source table				Chat 56 code review (docs/reviews/code-review.md) and rollover dry run RO-09			
+PTO-247	Maintenance	0.7		Done	closed	Hooks: a new row's decisions file must be in the commit; a record commit may change only the rows it cites; pto set validates before writing; orient reports missing hooks				Chat 56 code review (docs/reviews/code-review.md)			
+PTO-251	Maintenance	0.7		Done	closed	The build skips a curation row for an event or a date outside the window, and says so				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-01 and RO-02			
+PTO-252	Maintenance	0.7		Done	closed	The page test runs on a frozen 2027-2028 data block, so a rollover does not break it				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-03			
+PTO-262	Calendar	0.7		Done	closed	Remediate the flags of the Fable review (PTO-227): dates, names, duplicates and entries that are not a day, each checked before it is changed				Lief, chat 56: 'Remediate all of the Fable flags'			
+PTO-263	Calendar	0.7		Done	closed	calendarr days set by an nth weekday carry one month-day in both years: find them and date 2027 and 2028 by the rule				Lief, chat 56; found in PTO-262. cal_moves_2028.tsv moves only the entries calendarr itself moved			
+PTO-113	UX	0.8	1	Done	closed	Save Settings (was Save): Save to disk, a greyed Compare for 2.0, Reset gives the plan its name back; Export is Print / Export	Medium	Low-Med		Lief, v0.3.m review. Three open questions.			
+PTO-144	UX	0.8	2	Rejected	closed	Header display and PTO Requests need 2027 / 2028 values	Medium	Medium		Lief, chat 29. UX to be determined			
+PTO-200	Calendar	0.8	2	Done	closed	Leif Erikson Day: a PTO Maxxer card with no PTO day, and a calendar icon		Medium		Lief, chat 41			
+PTO-084	UX	0.8	3	Done	closed	Revisit the calendar toolbar as a whole	Medium	Medium	NEW36	Added by Lief, chat 15: "It is good enough, but create a 0.8 action to revisit the toolbar UX." Filed at 0.8 because that is where the header work already sits (PTO-020, time-period selector) and w...			
+PTO-128	UX	0.8	4	Rejected	closed	Left pane as a guided flow: how the block loads, its purpose, titles as clickable pills, step numbers	Medium	Medium		Added by Lief, chat 27.			
+PTO-125	UX	0.8	5	Done	closed	Mark the year break in the calendar view so a fast scroll does not pass it unnoticed	Medium	Low		Lief, chat 26: 'a scroll pause or some other kind of artifact'; he scrolled quickly and found himself in 2028 inadvertently. 0.7 or 0.8			
+PTO-131	UX	0.8	6	Done	closed	Join the stripe under calendar days across connected days off so a break reads as one run	Medium	Low		Added by Lief, chat 27.			
+PTO-014	Calendar	0.8	7	Rejected	closed	Density / heat shading in browse mode	Low	Medium	S6	Proposed chat 2, deferred			
+PTO-006	UX	0.8	8	Rejected	closed	Rework "Days in your selection" presentation	Medium	Low-Med	S3	Chat 2: built but disliked. Also: group by month or place; one search result per event; the tier cue (PTO-171)			
+PTO-114	UX	0.8	8	Done	closed	Polish the page on all mobile screens	High	High		Lief used v0.3.m on an iPhone: much work to do. No list of defects yet.			
+PTO-019	UX	0.8		Done	closed	Open colour questions (Religious dots; green holidays vs break marker)	Low	Low	S8	Deferred in chat 3; you said keep colours as is.			
+PTO-055	Planner	0.8		Merged	closed	"Reset balance annually" toggle as a cheap carryover primitive	Medium	Low	NEW7	Merged into PTO-095 by Lief, chat 29: carryover is always open, 0 by default			
+PTO-082	UX	0.8		Merged	closed	Keeping Expand/Collapse anchored under the pointer	Low-Med	Low	NEW34	Merged into PTO-135 by Lief, chat 28: the Expand button is gone			
+PTO-121	UX	0.8		Merged	closed	Consider a single-month calendar display instead of two months side by side				Merged into PTO-114 by Lief, chat 29: considered there as the phone layout			
+PTO-124	UX	0.8		Merged	closed	Review dropping the PTO Maxxer list's cap and inner scroll	Medium	Low		Merged into PTO-106 by Lief, chat 28			
+PTO-146	UX	0.8		Rejected	closed	Personal Reminders: an in-field date selector for the reminder date	Medium	Low		Lief, chat 30: consider it			
+PTO-152	UX	0.8		Rejected	closed	Each collapsed left-pane section shows its configuration on its title line, as PTO Maxxer shows the PTO days left	Medium	Medium		Lief, chat 31			
+PTO-171	UX	0.8		Merged	closed	Days in your selection: review and improve the visual difference between tiers	Medium	Low		Merged into PTO-006 by Lief, chat 36			
+PTO-187	UX	0.8		Merged	closed	Review one site-wide 2027 / 2028 filter in place of the year pills in separate sections; it would also limit the calendar to one year	Medium	Low		Merged into PTO-204 by Lief, chat 56			
+PTO-188	UX	0.8		Rejected	closed	Header: revisit the Available figure, removed for the Days and Carryover inputs at v0.7.37	Medium	Low		Lief, chat 40			
+PTO-192	UX	0.8		Done	closed	Pill UX: a click-through pill always carries an icon; a selected pill is filled		Low		Closed by Lief, chat 55			
+PTO-204	UX	0.8		Done	closed	Header: the 2027 and 2028 titles become pills that switch the year's controls across the whole app; every other year pill is removed		Medium		Lief, chat 45. Recorded, not to be built yet			
+PTO-206	UX	0.8		Done	closed	PTO Maxxer card: a single day reads one date (Jan 6), not a range (Jan 6 - Jan 6)				Lief, chat 47			
+PTO-207	UX	0.8		Done	closed	Calendar: the green dotted chevron preview is obscured by the yellow outline of a selected day				Lief, chat 47			
+PTO-208	UX	0.8		Done	closed	Hovering a PTO Maxxer card highlights its PTO Requests card, where one exists				Lief, chat 47			
+PTO-210	UX	0.8		Done	closed	PTO Maxxer: evaluate a way other than clicking the centre to remove a card for Personal Reminders and Events				Lief, chat 48			
+PTO-211	UX	0.8		Done	closed	PTO Maxxer: a break that crosses the year end is boxed twice, once under each year's heading, each box with the whole break's title and figures				Not reproduced, chat 65			
+PTO-220	UX	0.8		Done	closed	Events lists: a state row's name is cut short by its state label				chat 52			
+PTO-228	UX	0.8		Done	closed	The page shifts up 8px when a control takes focus or a search result is clicked: the body margin is not reset				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N1; mechanical			
+PTO-229	UX	0.8		Done	closed	Header: the over-balance figure is unreadable in the dark theme (1.9:1)				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N2; mechanical			
+PTO-230	UX	0.8		Done	closed	Laptop widths (901 to 1320px): PTO Requests and Day details sit under the whole calendar; the header is 173px tall below 1200px				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N3; judgment			
+PTO-231	UX	0.8		Done	closed	PTO Requests: the summary box changes height as the figures grow				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N4; mechanical			
+PTO-232	UX	0.8		Done	closed	One date and range format across cards, PTO Requests and lists; a year on every date or on none				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N5; judgment; with PTO-206			
+PTO-233	UX	0.8		Done	closed	Choice pills: one resting outline for every set (the ink outline of chat 41 reaches the year and strategy pills only)				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N6; judgment			
+PTO-234	UX	0.8		Done	closed	Text entries: two heights and one radius in place of six heights				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N7; mechanical			
+PTO-235	UX	0.8		Done	closed	PTO Maxxer: the Auto-plan heading in the weight of the year headings				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N8; mechanical			
+PTO-236	UX	0.8		Done	closed	Selection amber and the entry border are one color: give the entry border its own				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N9; judgment; with PTO-019			
+PTO-237	UX	0.8		Rejected	closed	Auto-plan's result line names its scope (the days Auto-plan placed, not the plan)				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N10; judgment			
+PTO-238	UX	0.8		Done	closed	Capitalization and empty-state wording pass: one case for titles, tabs and pills				Chat 56 UI review (docs/reviews/ui-review-0.8.md), N11; mechanical			
+PTO-245	Planner	0.8		Done	closed	PDF fallback: wrap request lines that run past the page edge				Chat 56 code review (docs/reviews/code-review.md); likely, jsPDF not loaded in the review			
+PTO-249	UX	0.8		Done	closed	Events lists: date column width follows the years shown; search says when more than 60 match; a state schedule equal to Federal is not offered as its own				Chat 56 code review (docs/reviews/code-review.md)			
+PTO-256	UX	0.8		Done	closed	The lead-in day's name in a card title (New Year's Eve 2027 Break)				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-07			
+PTO-264	Calendar	0.8		Done	closed	Merge two duplicate pairs: Day of the Programmer and Programmers Day; the two Girls and Women in Sports Day entries, on the first Wednesday of February				Lief, chat 58			
+PTO-265	UX	0.8		Done	closed	Days, Carryover, Selected and Remaining move from the header to the head of the PTO Maxxer tab, where its year pills are				Lief, chat 58			
+PTO-266	UX	0.8		Done	closed	Header: a menu (hamburger) paired with the Dark Mode toggle, right justified; Plans (Schedules, Copy to, Reset) inside it; header about 25% smaller; title PTO Maxxer				Lief, chat 58			
+PTO-267	UX	0.8		Done	closed	Remove the right pane: Day Details becomes a subsection of the Events tab, PTO Requests a subsection of the PTO Maxxer tab				Lief, chat 58			
+PTO-268	UX	0.8		Done	closed	Calendar opens two months wide beside the left pane, over the old middle and right; the large format only when the left pane is closed				Lief, chat 58			
+PTO-269	UX	0.8		Rejected	closed	Evaluate how best to show a day's events when a day is clicked, with no right pane and no tab switch				Lief, chat 58			
+PTO-270	UX	0.8		Done	closed	Left pane: PTO Maxxer tab renamed Basic and first; Inputs renamed Advanced; Your Schedule moves to Basic; each year's balance boxes sit under that year's heading in PTO Maxxer				Lief, chat 61			
+PTO-271	UX	0.8		Rejected	closed	Split Your Schedule's functions between the Basic and Advanced tabs				Lief, chat 61			
+PTO-272	UX	0.8		Done	closed	Basic tab as subsections: PTO Days, Your Schedule, Auto-plan, PTO Maxxer - 2027, PTO Maxxer - 2028, Calendar Legend				Lief, chat 61			
+PTO-273	Calendar	0.8		Done	closed	Calendar: no year heading; the year in each month title (January 2027)				Lief, chat 61			
+PTO-274	UX	0.8		Done	closed	Basic panels: PTO Days titles only a second year; Your Schedule loses its subhead, Reset on the title line, pills under an Other Shifts fold, second week only when used; Auto-plan without Strategy, Days to Use on the field's line, (Optional), the button on its own row				Lief, chat 61			
+PTO-275	Planner	0.8		Done	closed	PTO Maxxer - <year>: Clear on the title line clears every PTO day of that year				Lief, chat 61			
+PTO-276	UX	0.8		Rejected	closed	Hovering a PTO Maxxer card: a strong continuous line (probably not green) round the whole break on the calendar, in place of the dotted green preview				Lief, chat 61			
+PTO-277	UX	0.8		Done	closed	Break stripe under the calendar days: the upturned ends on the first and last day only, one line through the days between				Lief, chat 61			
+PTO-278	Planner	0.8		Done	closed	Auto-plan: a strategy pill runs it, no pill picked on load; Reset on the title line removes its days without a message; the Auto-plan button and Remove Auto-plan's days are gone				Lief, chat 61			
+PTO-279	UX	0.8		Done	closed	Auto-plan panel titled Auto Maxxer, room held for its result line; PTO Maxxer - <year> titled Your Maxxer - <year>, its Reset sized as the other Resets				Lief, chat 61			
+PTO-280	UX	0.8		Done	closed	Outputs tab renamed Save				Lief, chat 62: tested and approved			
+PTO-281	UX	0.8		Done	closed	PTO Days: an Accruals fold (the Other Shifts look); open is Accrued, closed is Granted; it holds the pay-cycle pills, starting payday, accrual rates and payday count; PTO Inputs in Advanced is removed				Lief, chat 62: tested and approved			
+PTO-282	UX	0.8		Done	closed	Accruals fold reads Accruals Off, and Accruals On in green while open				Lief, chat 62: tested and approved			
+PTO-283	UX	0.8		Done	closed	Auto Maxxer holds room for one line of its result, not three				Lief, chat 62: tested and approved			
+PTO-284	Planner	0.8		Done	closed	Auto Maxxer: no Reset button; clicking the picked strategy pill again removes Auto-plan's days				Lief, chat 62: validated			
+PTO-285	Planner	0.8		Done	closed	Card chevrons: every chevron buys just the next run; PTO-012's two-workday minimum for the second and third chevron is gone (Auto-plan's offers follow)				Lief, chat 62: tested and approved			
+PTO-286	Planner	0.8		Done	closed	Break cards: a fourth chevron a side; the card centre's min-width keeps its text whole; the left pane opens wide enough for it; Auto-plan offers the fourth rung				Lief, chat 62: tested and approved			
+PTO-287	Calendar	0.8		Done	closed	Event tiers: Election Day - President drops from Major to On Calendar; Valentine's Day rises to Major							
+PTO-288	UX	0.8		Done	closed	PTO Days: Reset on the title line; Accrual Mode Off / On; Carryover heading in both modes; First payday; payday count removed; rate note under the boxes; more room above 2028; payday box drawn as the rate boxes							
+PTO-289	UX	0.8		Done	closed	PTO Days, Accrual Mode: no note; more room under the pay-cycle pills; 2027 Rate (2028 Rate) boxes under the First payday box; Days accrued per payday							
+PTO-290	UX	0.8		Done	closed	Basic tab: Employer Holidays moved from Advanced (year lists and Your State as folds); Auto Maxxer: Weekends pill, Days to Use fold per year, Reset, bottom trimmed; Your Maxxer Reset drawn as the others							
+PTO-291	UX	0.8		Done	closed	Basic tab: one PTO Maxxer panel (Auto Maxxer and each year's Maxxer as folds, Days to Use sliders, one Reset); Calendar Legend to Events; Employer Holidays Reset and labels							
+PTO-292	UX	0.8		Done	closed	Days to Use sliders: ticks by the days, more room above and between, centered note, year click sets 0, All click sets All							
+PTO-293	UX	0.8		Done	closed	Employer Holidays: the state's own days listed under the state; an Add pill beside the field adds them, then reads Clear (removes them, clears the field, focus back in it)							
+PTO-294	UX	0.8		Done	closed	Employer Holidays: rows read box, date (Jan 1), name; the state field loses its remove mark; the state's list in the same order, its dates under the field's first letter							
+PTO-295	UX	0.8		Done	closed	Left pane: PTO Maxxer its own tab; Calendar View, Special PTO and Personal Reminders in Basic under an Advanced fold (closed at first), no Advanced tab; Event configuration (was Events) and Sources and Notes are menu windows; state field 10px from its pill, 3px more under its divider							
+PTO-296	UX	0.8		Done	closed	Plans and PTO Requests leave the Save tab for the menu: Plans as Save, PTO Requests as Export (windows); no Save tab							
+PTO-297	UX	0.8		Done	closed	Tabs read PTO Maxxer, Config (was Basic), Events; Events shows Calendar Legend, then Day details, both open							
+PTO-298	UX	0.8		Done	closed	The page opens on the PTO Maxxer tab							
+PTO-300	UX	0.8		Done	closed	Compare plans side by side (the Compare button in Save Settings, greyed since v0.8.36)				Lief, chat 65 (PTO-113)			
+PTO-303	UX	0.8		Done	closed	Split PTO Days: the figures head the PTO Maxxer tab; the Accrual Mode functions are PTO Accruals in Advanced				Lief, chat 66			
+PTO-304	UX	0.8		Done	closed	PTO Accruals: an Off/On pill left of the pay-cycle pills in place of the Accrual Mode fold and its divider				Lief, chat 66			
+PTO-305	UX	0.8		Done	closed	Day details: the date on the title line, no status pills; the Events search bar stands out; Config opens with Your Schedule, Employer Holidays and Advanced open, the Advanced panels closed				Lief, chat 66			
+PTO-306	UX	0.8		Done	closed	PTO Days and PTO Accruals lose their Reset; the calendar and Day details open on 01/01 of the first year shown or the starting date, and move there when Calendar View changes				Lief, chat 66			
+PTO-307	UX	0.8		Done	closed	PTO Accruals: a control that reads as the way to turn accrual on (the Off pill does not); mockup A switch, B checkbox pill				Lief, chat 66			
+PTO-308	UX	0.8		Done	closed	Compare: no message after Copy to or Reset				Lief, chat 66			
+PTO-309	Maintenance	0.8		Done	closed	Emit a full HTML document so the artifact server does not wrap the page and list_files' sha256 proves the publish				Lief, chat 67			
+PTO-310	UX	0.8		Done	closed	PTO Maxxer card centre: the date range carries no year (it overran the centre on a break into the next year)				Lief, chat 68			
+PTO-311	UX	0.8		Done	closed	PTO Accruals: the title line opens and closes the panel On or Off; the Off/On pill no longer opens it				Lief, chat 68			
+PTO-314	UX	0.8		Done	closed	PTO Accruals: no On/Off pill; the four pay-cycle pills start unselected, picking one turns accrual on (green), clicking the green one turns it off				Lief, chat 68			
+PTO-315	UX	0.8		Done	closed	PTO Maxxer year dividers (2027 Maxxer, 2028 Maxxer): new color, larger type, heavier rule				Lief, chat 68			
+PTO-316	Planner	0.8		Done	closed	Hand days beside a card make cards of their own (Nov 9 to 14: three cards for Veterans Day and two Hand days); D7 'cards never merge'				Lief, chat 68; reported, reversal offered			
+PTO-317	UX	0.8		Done	closed	Auto Maxxer: less room at the bottom; at most five ticks, across the line; the line centered between the year and the figure				Lief, chat 68			
+PTO-318	UX	0.8		Done	closed	PTO Days: a Reset again (removed at PTO-306)				Lief, chat 68			
+PTO-319	UX	0.8		Done	closed	Auto Maxxer: no result line after a strategy pill				Lief, chat 68			
+PTO-320	UX	0.8		Done	closed	PTO Days: the PTO Request Details summary, a click opens the Print window at PTO Request Details				Lief, chat 68			
+PTO-321	UX	0.8		Done	closed	PTO Days frozen at the top of the PTO Maxxer tab; Auto Maxxer and PTO Maxxer scroll under it				Lief, chat 68			
+PTO-323	UX	0.8		Done	closed	A click on a PTO Maxxer card's centre brings the calendar to that card, a holiday card with nothing to release included				Lief, chat 68			
+PTO-324	UX	0.8		Done	closed	Calendar Legend: a compact, unobtrusive key, or none (three alternatives shown chat 69)				Lief, chat 69			
+PTO-025	Release	0.9		Done	closed	Privacy policy + contact and other footer sections	High (for public release)	Low-Med	R13	All at the bottom of the page.			
+PTO-052	Release	0.9		Done	closed	Rename the tool: PTO Maxxer, domain ptomaxxer.com (Cloudflare)	Medium	Low	NEW4	Added by Lief, chat 6.			
+PTO-134	UX	0.9		Merged	closed	Compact style guide: color tokens, type scale, spacing and radii, terminology, brand	Medium	Medium		Merged into PTO-250 by Lief, chat 70			
+PTO-145	Maintenance	0.9		Done	closed	Right pane and masthead tools stop responding until the page is refreshed (not reproduced)	High	Medium		Lief, chat 30. Ctrl+Alt+D writes a state report to paste back			
+PTO-156	UX	0.9		Merged	closed	Attribution list by source in Sources and Notes on the Events tab, with its own small UX review	Medium	Low		Merged into PTO-122 by Lief, chat 70			
+PTO-161	UX	0.9		Done	closed	Search bar in the Events tab reads wider than the left pane: its focus ring is cut at the pane edge	Low	Low		Reported by Lief, chat 34. Neither Lief nor Claude can reproduce it; held for the 0.9 bug review			
+PTO-168	UX	0.9		Done	closed	Bug: left pane scroll bar not visible to grab under common, unknown conditions		Unknown		Reported by Lief, chat 35 (11/22)			
+PTO-248	Maintenance	0.9		Done	closed	state_merge.py: guard the table and keep the hand edits in a corrections table, or retire the script; retire sample_workbook.py; both read the years from settings.tsv				Chat 56 code review (docs/reviews/code-review.md) and rollover dry run RO-17			
+PTO-250	Maintenance	0.9		Done	closed	Hygiene and style: unused CSS, symbols and META fields, stale comments, data-debt.md and rollover.md level with the code, build.sh and .gitignore; the patterns.md divergences and one name per thing (PTO-134 merged); the app icon and the share image				Chat 56 code review (docs/reviews/code-review.md)			
+PTO-322	UX	0.9		Done	closed	Event category names: one case (Title Case), in the tables (build/source/)				Lief, chat 68; split from PTO-238 (c)			
+PTO-325	Release	0.9		Merged	closed	Tip Jar: implement the menu entry (greyed since v0.8.f)				Deleted by Lief, chat 71: PTO-045 holds the Tip Jar			
+PTO-326	Release	0.9		Done	closed	About: the menu entry; brief text with the MIT licenses and the GitHub repository (draft chat 71)				Lief, chat 71. Draft in decisions/PTO-326.md for his review			
+PTO-327	UX	0.9		Done	closed	Event Catalog: Event Configuration back on the Events tab as a panel, closed at load, between Search and Day Details				Lief, chat 71. Reverses PTO-295's move to the menu			
+PTO-026	Release	1.0		Merged	closed	Data provenance (calendarr terms, DATA-SOURCES.md)	High	Low	R8	Merged into PTO-122 by Lief, chat 71			
+PTO-027	Release	1.0		Done	closed	Employer-schedule disclaimer line	Medium	Low	R11	Covers the Friday-alternate ambiguity.			
+PTO-028	Release	1.0		Done	closed	Head metadata (lang, description, OG, canonical)	High if published	Low	C19	Blocks indexing			
+PTO-029	Release	1.0		Done	closed	Deploy to static host + domain	High	Low-Med	R1	Precondition for every other release item. Domain: ptomaxxer.com, Cloudflare (Lief, chat 70)			
+PTO-030	Release	1.0		Merged	closed	Distinct product name	Medium	Low	R2	Merged into PTO-052 by Lief's naming, chat 70: PTO Maxxer			
+PTO-031	Release	1.0		Done	closed	SEO package (robots, sitemap, JSON-LD, static FAQ, llms.txt)	High if published	Medium	R3	What AI engines can read and quote			
+PTO-032	Release	1.0		Done	closed	Self-host fonts + jsPDF	Medium	Low	R5	Makes "no third-party requests" literally true			
+PTO-033	Release	1.0		Done	closed	Mobile performance check (Lighthouse; lazy-render months)	High	Low to measure, Med-High to fix	R6	Analysis: docs/reviews/mobile-performance-1.0.md (chat 76). Lazy-render does not help; cells written only when changed and PTO-330 do			
+PTO-301	Release	1.0		Done	closed	Test Save to disk and Open from disk on the hosted page: the system Save dialog in Chrome and Edge, the download in Safari and Firefox (ask-where-to-save on and off), a file opened back				Lief, chat 65 (PTO-113; needs PTO-029)			
+PTO-328	Planner	1.0		Done	closed	Open (the menu) asks for a Confirm before it replaces plans that hold data, and refuses a plans file whose years is not a list				Chat 75 project review (docs/reviews/project-review-1.0.md), C1, C5. Lief, chat 75: added			
+PTO-329	Export	1.0		Done	closed	Print: the print-only class leaves on afterprint, not after 400 ms; the PDF fallback's lines in Latin-1; Print checked on iPhone Safari				Built v1.0.a, v1.0.b. Lief printed on iPhone Safari, chat 76; the grey box under the text was the window's backdrop, fixed v1.0.b. Chat 75 review C3, C4			
+PTO-330	Release	1.0		Done	closed	ptomaxxer.com: the Content-Security-Policy header tested in chat 75; the typefaces and jsPDF as files of the same host (with PTO-033)				Chat 75 project review (docs/reviews/project-review-1.0.md), C2, C12. Lief, chat 75: added			
+PTO-331	Release	1.0		Done	closed	App icon and share image: rendered options for his pick, then favicon, apple-touch-icon and og:image				Chat 75 project review (docs/reviews/project-review-1.0.md), U6. Lief, chat 75: added			
+PTO-333	UX	1.0		Done	closed	Paydays drawn on the calendar only while a pay cycle is picked				Chat 75 project review (docs/reviews/project-review-1.0.md), U3. Lief, chat 75: added			
+PTO-335	UX	1.0		Done	closed	The PTO Days empty box names Auto Maxxer as the first step				Chat 75 project review (docs/reviews/project-review-1.0.md), U5. Lief, chat 75: added			
+PTO-338	Planner	1.0		Done	closed	Blackout Dates: Special PTO renamed and made one list, a line a break (name, first day, last day, PTO or not, x), filled in by the Teacher and Manufacturer pills				Built v1.0.b on Lief's design, chat 76. Ranges where PTO may not be taken (the review's F1) are not part of it			
+PTO-345	Export	1.0		Done	closed	Export: drop the Outlook (.csv) file; .ics and Google (.csv) stay				Lief, chat 73			
+PTO-346	UX	1.0		Done	closed	Remove the version label under the title on the live page				Lief, chat 73			
+PTO-347	Maintenance	1.0		Done	closed	The calendar repaint writes only the day cells that changed				PTO-033's finding (docs/reviews/mobile-performance-1.0.md). Lief, chat 76: 'Build item 4'			
+PTO-348	UX	1.0		Done	closed	On a phone the page opens on the Calendar pane, not PTO Maxxer				Lief, chat 76. Reverses the opening pane of PTO-114			
+PTO-349	UX	1.0		Done	closed	PTO Days Reset clears every PTO day after a Confirm and carries Auto Maxxer's Reset; Auto Maxxer's own Reset removed				Lief, chat 76			
+PTO-337	Maintenance	1.1		Done	closed	Hygiene: Auto-plan's unread result sentence, autoBreak, holKind, the hidden st-note text, #au-msg, the .ics line fold by octets; PTO-041 closed as built				Chat 75 project review (docs/reviews/project-review-1.0.md), C7, C10, C11. Lief, chat 75: added			
+PTO-339	Export	1.1		Rejected	closed	.ics: each PTO day as its own event, beside the break events				Chat 75 project review (docs/reviews/project-review-1.0.md), F7. Lief, chat 75: added			
+PTO-041	Export	2.0		Done	closed	.ics calendar export	High	Medium	C14a	Gets the plan into Outlook			
+PTO-158	Calendar	2.0		Merged	closed	Identify all state-specific election days	Low	Medium		Closed by Lief, chat 49: handled through filtering, PTO-185			
+PTO-X01	Planner	-		Rejected	closed	Import personal dates from Google Contacts / Calendar			C12b	Lief, chat 6.			
+PTO-X02	Export	-		Rejected	closed	CSV download of the request			C14b	Lief, chat 6.			
+PTO-X03	Release	-		Rejected	closed	Usefulness test with 3-5 coworkers			R12	Lief, chat 6			
+PTO-X04	Planner	-		Rejected	closed	Busy-week flags			C13b	Dropped by Lief in the chat 6 worksheet review.			
+PTO-X05	UX	-		Rejected	closed	Background-tab link opening / Ctrl-click hint			S9	Dropped by Lief in the chat 6 worksheet review.			
+PTO-X06	UX	-		Merged	closed	Tooltips readable on touch / keyboard			R4	Deleted as a row, chat 6; folded into the full accessibility review (PTO-023).			
