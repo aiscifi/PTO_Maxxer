@@ -1,0 +1,43 @@
+id	name	attest_url	attest_kind	originator	year	names_day	date_match	rights_claim	searches	fetches	note
+E00332	National Pet Carbon Monoxide (CO) Safety Day	https://abc7news.com/pets-pet-safety-fire-carbon-monoxide/6431679/	news	Kidde	2020	Y	Y	none-seen	1	1	Kidde-established North American day; news 2020 names Sept 17.
+E00362	National Silence the Shame Day	https://silencetheshame.com/who-we-are/mission.html	founder	Shanti Das and volunteers	2017	Y	Y	none-seen	1	1	Org page: Das promoted first 2017 day; "founded" not used.
+E00365	National Sorry Day	https://www.reconciliation.org.au/national-sorry-day-2020/	institution	unknown	1998	Y	Y	none-seen	1	1	Page gives first day 1998; names no founder.
+E00367	National Speak Up for Victims of Sexual Abuse Day		none	unknown		N	N	none-seen	2	1	Fetched news covers National Survivors' Day, Nov 15; no attestation found.
+E00380	National Vet Girls ROCK Day	https://www.wearethemighty.com/mighty-trending/this-new-nationally-recognized-day-for-women-veterans-almost-snuck-by-us/	news	Vet Girls RISE	2019	Y	Y	none-seen	1	1	News credits Vet Girls RISE; page lacks later renaming.
+E00388	National Wreaths Across America Day	https://www.govinfo.gov/bulkdata/BILLSUM/117/sres/BILLSUM-117sres476.xml	government-act	Wreaths Across America	2021	Y	Y	none-seen	1	1	Resolution credits WAA project; names Dec 18, 2021 only.
+E00398	Nystagmus Awareness Day	https://nystagmusnetwork.org/nystagmus-awareness-day/	founder	unknown		Y	Y	none-seen	1	1	Org's own page names day, June 20; no founder stated.
+E00416	Purple Day	https://www.cbc.ca/news/canada/nova-scotia/purple-day-2016-cassidy-megan-epilepsy-1.3508615	news	Cassidy Megan	2008	Y	Y	none-seen	1	1	CBC: Cassidy Megan founded it 2008; March 26.
+E00421	Red Hand Day	https://en.wikipedia.org/wiki/Red_Hand_Day	wikipedia	unknown	2002	Y	Y	none-seen	1	1	Wikipedia: observed since 2002; founder not named; cited source not fetched.
+E00422	Red Nose Day (Comic Relief)	https://www.scotsman.com/arts-and-culture/film-and-tv/red-nose-day-2024-when-start-who-comic-relief-lenny-henry-3617834	news	Richard Curtis, Jane Tewson, Lenny Henry	1988	Y	N	none-seen	1	1	Mid-March biennial per news; row's May dates conflict.
+E00425	Restless Legs Awareness Day	http://www.globenewswire.com/news-release/2013/09/23/575102/10049176/en/The-Willis-Ekbom-Disease-Foundation-Announces-RLS-WED-Awareness-Day-Sept-23-2013.html	founder	Willis-Ekbom Disease Foundation	2013	Y	Y	none-seen	1	1	Release dated 2013 announces the day; prior 2012 unsupported.
+E00426	Rheumatoid Arthritis Awareness Day	https://rawarrior.com/first-awareness-day-for-rheumatoid-arthritis-established-by-rheumatoid-patient-foundation/	news	Rheumatoid Patient Foundation		Y	Y	none-seen	1	2	Third-party article on RPF release, Jan 2013; founding year not stated.
+E00433	Self-Injury Awareness Day	https://grokipedia.com/page/Self-injury_Awareness_Day	institution	LifeSIGNS		Y	Y	none-seen	2	2	Grokipedia credits LifeSIGNS, not S.A.F.E.; years conflict.
+E00436	Silver Star Banner Day	https://www.army.mil/article/1515/states_declare_may_1_silver_star_day	government-page	Silver Star Families of America		Y	Y	none-seen	1	1	Article says Silver Star Day; May 1 matches.
+E00440	Soup it Forward Day	https://www.cbc.ca/news/canada/calgary/soup-sisters-anniversary-1.5041346	news	unknown		Y	?	none-seen	2	2	CBC names the day but gives no origin or date.
+E00460	Trans Day Of Visibility	https://www.pbs.org/newshour/nation/the-history-behind-international-transgender-day-of-visibility	news	Rachel Crandall-Crocker	2009	Y	Y	none-seen	1	1	PBS: Crandall-Crocker created it 2009; March 31.
+E00461	Transgender Day of Remembrance	https://glaad.org/tdor/	institution	Gwendolyn Ann Smith	1999	Y	Y	none-seen	1	1	GLAAD page: Smith founded 1999; vigil for Rita Hester.
+E00463	Type 1 Diabetes Day in Honor of Jakya Monique Furtick		none	unknown		N	N	none-seen	1	1	Statute names another day, Monday before Thanksgiving; no Furtick.
+E00464	UNICEF Birthday (Day for Change)		none	unknown		N	Y	none-seen	1	1	UNICEF page gives founding Dec 11, 1946; day not named.
+E00477	War on Poverty Day		none	unknown		N	Y	none-seen	1	1	LBJ page: Johnson declared war on poverty Jan 8; no day named.
+E00484	Women in Military Service for America Memorial Anniversary		none	unknown		N	?	none-seen	1	2	Both fetches failed; no attestation found.
+E00485	Workers' Memorial Day	https://www.wfhathewaylabourexhibitcentre.ca/labour-history/the-origins-of-april-28th-as-the-day-of-mourning/	institution	Canadian Labour Congress	1984	Y	Y	none-seen	1	1	Museum page: CLC 1984 resolution set April 28 Day of Mourning.
+E00486	World AIDS Vaccine Day	https://en.wikipedia.org/wiki/World_AIDS_Vaccine_Day	wikipedia	Bill Clinton	1998	Y	Y	none-seen	1	1	Wikipedia credits Clinton's 1997 speech; prior IAVI unsupported.
+E00487	World Adoption Day	https://consciousmagazine.co/world-adoption-day-hank-fortener/	news	Hank Fortener	2014	Y	?	none-seen	1	1	Article: Fortener launched it 2014; no date given.
+E00502	World Breast Cancer Research Day	https://www.prnewswire.com/news-releases/the-top-ranked-breast-cancer-research-organization-establishes-world-breast-cancer-research-day-on-august-18-301354537.html	founder	Dr. Susan Love Foundation for Breast Cancer Research	2021	Y	Y	none-seen	1	1	Org's release: Susan Love Foundation established it 2021.
+E00525	World Glaucoma Day	https://www.ophthalmologyweb.com/1315-News/32261-World-Glaucoma-Day-Set-For-March-12-2009/	news	unknown		Y	Y	none-seen	1	1	2009 news: WGA and WGPO set 2009 date; second annual.
+E00530	World Hemophilia Day	https://en.wikipedia.org/wiki/World_Hemophilia_Day	wikipedia	World Federation of Hemophilia	1989	Y	Y	none-seen	1	1	Wikipedia: WFH began it 1989; cited sources not fetched.
+E00534	World Hospice and Palliative Care Day	https://thewhpca.org/world-hospice-and-palliative-care-day/about-2/	founder	unknown	2005	Y	?	none-seen	1	1	Org site: marked yearly since 2005; founder not stated.
+E00536	World Hypertension Day	https://en.wikipedia.org/wiki/World_Hypertension_Day	wikipedia	World Hypertension League	2005	Y	Y	none-seen	1	1	Wikipedia: WHL established it; first launch 2005; cited article not fetched.
+E00543	World Lupus Day	https://worldlupusfederation.org/world-lupus-day/	institution	Lupus Foundation of America	2004	Y	Y	none-seen	1	1	WLF page: Lupus Foundation of America created it 2004.
+E00561	World Peace and Understanding Day	https://www.thequint.com/lifestyle/world-understanding-and-peace-day-2024-date-history-significance	news	unknown		Y	Y	none-seen	1	1	News: day commemorates Rotary's first meeting; no founder named.
+E00565	World Polio Day	https://en.wikipedia.org/wiki/World_Polio_Day	wikipedia	Rotary International		Y	Y	none-seen	1	1	Wikipedia: Rotary established it; Salk birthday; year not given.
+E00570	World Rabies Day	https://www.avma.org/news/september-28-world-rabies-day	news	Global Alliance for Rabies Control	2007	Y	Y	none-seen	1	1	AVMA news: GARC established it in 2007.
+E00572	World Schizophrenia Day	https://www.medindia.net/news/healthwatch/world-schizophrenia-awareness-day-celebrating-the-power-of-community-kindness-211922-1.htm	news	WHO with WFSAD and others	1984	Y	Y	none-seen	1	1	News credits WHO with WFSAD; 1984 start.
+E00574	World Sexual Health Day	https://www.worldsexualhealth.net/about-world-sexual-health-day	founder	World Association for Sexual Health	2010	Y	Y	none-seen	1	1	WAS site: WAS started it; 2010 call for members.
+E00581	World Stroke Day	https://en.wikipedia.org/wiki/World_Stroke_Organization	wikipedia	World Stroke Organization		Y	Y	none-seen	1	1	Wikipedia: WSO created it; year not given; cited source not fetched.
+E00583	World Teen Mental Wellness Day	https://www.onmanorama.com/lifestyle/health/2024/03/01/world-teen-mental-wellness-day-lady-gaga-oscar-academy-award.html	news	Born This Way Foundation (Lady Gaga)	2012	Y	Y	none-seen	1	1	News: Born This Way Foundation started it 2012; March 2.
+E00591	World Water Monitoring Day	https://en.wikipedia.org/wiki/World_Water_Monitoring_Day	wikipedia	America's Clean Water Foundation	2003	Y	Y	none-seen	1	1	Wikipedia: ACWF established it 2003; date changed 2007.
+E00608	Accession Day	https://www.dailyexcelsior.com/history-of-accession-day/	news	unknown	2020	Y	Y	none-seen	1	1	First a public holiday 2020; no declarer named.
+E00612	Ada Lovelace Day	https://findingada.com/about/meet-alds-founder/	founder	Suw Charman-Anderson	2009	Y	?	none-seen	1	1	Founder's page: Charman-Anderson founded 2009; no date stated.
+E00617	Air Max Day	https://hypebeast.com/2024/3/air-max-day-timeline	news	unknown	2014	Y	Y	none-seen	1	1	News: began 2014; Nike runs it; creator not named.
+E00767	Camp Fire Girls day		none	unknown		N	Y	none-seen	1	1	Wikipedia: no such day; org incorporated March 17, 1912.
