@@ -2,14 +2,14 @@
 
 State only: what is live, where the work stands, what waits on Lief, what is known to be missing. No rules (`CLAUDE.md`), no
 history (git, `decisions/`), no row statuses (`python3 tools/pto orient`). Brought level after every publish; `pto check` caps
-it at 60 lines. Last updated: 12/06/2026, chat 77 (v1.0.e).
+it at 60 lines. Last updated: 12/06/2026, chat 77 (v1.0.f).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v1.0.e**, version id `1796613964-421c`. The next publish label is **v1.0.f** (the tracking version is 1.0 from chat 76: Lief's "v1.0a").
-- Public site: https://ptomaxxer.com/ serves **v0.8.72** (`deploys.tsv`); v1.0.a to v1.0.e are not deployed. "Publish" updates the artifact, "deploy" the site (skill `pto-deploy`).
+- Live version: **v1.0.f**, version id `1796614624-9a23`. The next publish label is **v1.0.g** (the tracking version is 1.0 from chat 76: Lief's "v1.0a").
+- Public site: https://ptomaxxer.com/ serves **v0.8.72** (`deploys.tsv`); v1.0.a to v1.0.f are not deployed. "Publish" updates the artifact, "deploy" the site (skill `pto-deploy`).
 - Every publish is in `publishes.tsv`. `v0.4.a` is the fallback page.
 
 ## Where the work stands
@@ -37,12 +37,12 @@ it at 60 lines. Last updated: 12/06/2026, chat 77 (v1.0.e).
    mechanical part (no visible change); its judgment parts (divergences 1-7, C9 terms, icon and share image) go to the project review.
 16. Chat 73: PTO-322, 250 closed; 045 to 1.1 (Ko-fi, Free mode, Stripe and PayPal; waits on his page URL). v0.8.70: PTO-032 (fonts,
    jsPDF in the page) and 028 (head; no og:image) built. PTO-029 Done (Cloudflare Worker, _headers policy; NEL headers kept on his word),
-   301 Done. v0.8.72: 345 (Export: no Outlook CSV), 346 (no version label), deployed. PTO-122 is chat 74's (at 1.0). 17. Chat 76 (v1.0.a): PTO-328 (Open asks for a Confirm; a bad years refused), 337 (hygiene; 041 closed) Done; 329 In progress (afterprint, Latin-1 PDF built); 031 Done: `build/static/` (robots.txt, sitemap.xml, llms.txt, faq.html) and JSON-LD, live only at a deploy; 033 Done (`docs/reviews/mobile-performance-1.0.md`); 034 to 2.0; 339 abandoned. v1.0.b: PTO-338 Done at 1.0 to his design (Special PTO is Blackout Dates, one list; the proposed "PTO may not be taken" rule is not built); 331 Done (option A: icons and share image in `build/static/`); 329 Done (his iPhone print test; the grey box was the window's backdrop); all three approved and closed. v1.0.c: PTO-347 (cells written only when changed: a day tap 213 to 157 ms on a mid phone), 348 (a phone opens on Calendar), 349 (PTO Days Reset clears every PTO day after a Confirm and carries Auto Maxxer's; Auto Maxxer has no Reset) Done; `llms.txt` is his text, the FAQ approved. 18. Chat 77 (v1.0.d): every Done row to the closed tab; PTO-330 Done (typefaces and jsPDF as files of the host at a deploy, `build/static/_headers`), 334 U4 and U7 built (U1 explained, open), 335 Done, 333 rejected, 332 opens on 01/01 as built; PTO-122 A, B, D applied (curation 1807 to 1838, `provenance_fix.tsv`). v1.0.e: PTO-332 today disc, 334 U1 (tab = summary), 261 Attributions fold in About; 330, 333, 335 to the closed tab.
+   301 Done. v0.8.72: 345 (Export: no Outlook CSV), 346 (no version label), deployed. PTO-122 is chat 74's (at 1.0). 17. Chat 76 (v1.0.a): PTO-328 (Open asks for a Confirm; a bad years refused), 337 (hygiene; 041 closed) Done; 329 In progress (afterprint, Latin-1 PDF built); 031 Done: `build/static/` (robots.txt, sitemap.xml, llms.txt, faq.html) and JSON-LD, live only at a deploy; 033 Done (`docs/reviews/mobile-performance-1.0.md`); 034 to 2.0; 339 abandoned. v1.0.b: PTO-338 Done at 1.0 to his design (Special PTO is Blackout Dates, one list; the proposed "PTO may not be taken" rule is not built); 331 Done (option A: icons and share image in `build/static/`); 329 Done (his iPhone print test; the grey box was the window's backdrop); all three approved and closed. v1.0.c: PTO-347 (cells written only when changed: a day tap 213 to 157 ms on a mid phone), 348 (a phone opens on Calendar), 349 (PTO Days Reset clears every PTO day after a Confirm and carries Auto Maxxer's; Auto Maxxer has no Reset) Done; `llms.txt` is his text, the FAQ approved. 18. Chat 77 (v1.0.d): every Done row to the closed tab; PTO-330 Done (typefaces and jsPDF as files of the host at a deploy, `build/static/_headers`), 334 U4 and U7 built (U1 explained, open), 335 Done, 333 rejected, 332 opens on 01/01 as built; PTO-122 A, B, D applied (curation 1807 to 1838, `provenance_fix.tsv`). v1.0.e: PTO-332 today disc, 334 U1 (tab = summary), 261 Attributions fold in About; 330, 333, 335 to the closed tab. v1.0.f: PTO-261 option 1 (state pill steps; name links to the attesting page).
 
 ## Waiting on Lief
 
-The sweep, on his word. The chat 75 project review (`docs/reviews/project-review-1.0.md`): its rows are PTO-328 to 344; open at 1.0: PTO-122, 261 (Day details). Chat 77: PTO-261 (A), his pick among the Day details proposals (step control and link). Chat 76: his word to deploy v1.0.c (the page and `build/static/`); after it, both Print texts on the iPhone with no grey box (PTO-329), Rich Results Test and the sitemap in Search Console (PTO-031). Offered: PTO Maxxer's own Reset removed (PTO-349); "verified" and "set" in llms.txt's catalog line (PTO-031).
-PTO-261: Day details links not built; proposals given chat 77.
+The sweep, on his word. The chat 75 project review (`docs/reviews/project-review-1.0.md`): its rows are PTO-328 to 344; open at 1.0: PTO-122. Chat 76: his word to deploy v1.0.c (the page and `build/static/`); after it, both Print texts on the iPhone with no grey box (PTO-329), Rich Results Test and the sitemap in Search Console (PTO-031). Offered: PTO Maxxer's own Reset removed (PTO-349); "verified" and "set" in llms.txt's catalog line (PTO-031).
+PTO-122: the long-term aim, a source for every event (chat 74), stands.
 
 Build order 1 to 5 done (v0.8.c to v0.8.h); 6. A sweep: `docs/patterns.md`, `docs/ux-invariants.md`, `docs/page-notes.md`, the phone layouts.
 Behind these: steps 2 to 12 of `docs/reviews/external-review-0.8.md` and its eight step-3 answers. PTO-230 ended with PTO-267 (Done).
