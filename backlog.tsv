@@ -5,12 +5,12 @@ PTO-028	Release	1.0		Done	backlog	Head metadata (lang, description, OG, canonica
 PTO-029	Release	1.0		Done	backlog	Deploy to static host + domain	High	Low-Med	R1	Precondition for every other release item. Domain: ptomaxxer.com, Cloudflare (Lief, chat 70)
 PTO-031	Release	1.0		Open	backlog	SEO package (robots, sitemap, JSON-LD, static FAQ, llms.txt)	High if published	Medium	R3	What AI engines can read and quote
 PTO-032	Release	1.0		Done	backlog	Self-host fonts + jsPDF	Medium	Low	R5	Makes "no third-party requests" literally true
-PTO-033	Release	1.0		Open	backlog	Mobile performance check (Lighthouse; lazy-render months)	High	Low to measure, Med-High to fix	R6	24 grids x 10k events unmeasured
+PTO-033	Release	1.0		Done	backlog	Mobile performance check (Lighthouse; lazy-render months)	High	Low to measure, Med-High to fix	R6	Analysis: docs/reviews/mobile-performance-1.0.md (chat 76). Lazy-render does not help; cells written only when changed and PTO-330 do
 PTO-301	Release	1.0		Done	backlog	Test Save to disk and Open from disk on the hosted page: the system Save dialog in Chrome and Edge, the download in Safari and Firefox (ask-where-to-save on and off), a file opened back				Lief, chat 65 (PTO-113; needs PTO-029)
 PTO-328	Planner	1.0		Open	backlog	Open (the menu) asks for a Confirm before it replaces plans that hold data, and refuses a plans file whose years is not a list				Chat 75 project review (docs/reviews/project-review-1.0.md), C1, C5. Lief, chat 75: added
 PTO-329	Export	1.0		Open	backlog	Print: the print-only class leaves on afterprint, not after 400 ms; the PDF fallback's lines in Latin-1; Print checked on iPhone Safari				Chat 75 project review (docs/reviews/project-review-1.0.md), C3, C4. Lief, chat 75: added
 PTO-330	Release	1.0		Open	backlog	ptomaxxer.com: the Content-Security-Policy header tested in chat 75; the typefaces and jsPDF as files of the same host (with PTO-033)				Chat 75 project review (docs/reviews/project-review-1.0.md), C2, C12. Lief, chat 75: added
-PTO-331	Release	1.0		Open	backlog	App icon and share image: rendered options for his pick, then favicon, apple-touch-icon and og:image				Chat 75 project review (docs/reviews/project-review-1.0.md), U6. Lief, chat 75: added
+PTO-331	Release	1.0		In progress	backlog	App icon and share image: rendered options for his pick, then favicon, apple-touch-icon and og:image				Chat 75 project review (docs/reviews/project-review-1.0.md), U6. Lief, chat 75: added
 PTO-332	UX	1.0		Open	backlog	Today on the calendar: a mark, and the page opens on today's month while today is in the year shown				Chat 75 project review (docs/reviews/project-review-1.0.md), U2. Lief, chat 75: added
 PTO-333	UX	1.0		Open	backlog	Paydays drawn on the calendar only while a pay cycle is picked				Chat 75 project review (docs/reviews/project-review-1.0.md), U3. Lief, chat 75: added
 PTO-334	UX	1.0		Open	backlog	The plan tab's days off match the summary's; text on a break's band to 4.5:1; payday cells named as they read				Chat 75 project review (docs/reviews/project-review-1.0.md), U1, U4, U7. Lief, chat 75: added
@@ -29,7 +29,6 @@ PTO-037	Planner	2.0		Open	backlog	Holidays by Country / State / Region	Medium (b
 PTO-038	Planner	2.0		Open	backlog	Use-it-or-lose-it planner	Medium	Medium	C13a	Non-trivial.
 PTO-039	Planner	2.0		Open	backlog	Event-aware breaks (build around chosen categories)	Med-High	Medium	C13c	Only idea that uses the 10k observance layer.
 PTO-040	Planner	2.0		Open	backlog	Plan comparison (two side by side)	Low-Med	High	C13e	Needs the share-link URL state
-PTO-041	Export	2.0		Open	backlog	.ics calendar export	High	Medium	C14a	Gets the plan into Outlook
 PTO-042	Maintenance	2.0		Open	backlog	Monthly scheduled check + calendar horizon	Med-High	Medium	C16	Held at 2.0 by Lief, chat 6: the automation may need to cover items not yet discovered, better evaluated then.
 PTO-043	Calendar	2.0		Open	backlog	Calendar-display features (local table, more sources, per-holiday pages)	Low now; per-holiday pages a later search asset	High	C18	
 PTO-046	Calendar	2.0		Open	backlog	Regional holidays beyond US and Canada	Low	Medium	S5	date-holidays has the data; deferred in chat 2
@@ -346,6 +345,7 @@ PTO-026	Release	1.0		Merged	closed	Data provenance (calendarr terms, DATA-SOURCE
 PTO-027	Release	1.0		Done	closed	Employer-schedule disclaimer line	Medium	Low	R11	Covers the Friday-alternate ambiguity.
 PTO-030	Release	1.0		Merged	closed	Distinct product name	Medium	Low	R2	Merged into PTO-052 by Lief's naming, chat 70: PTO Maxxer
 PTO-339	Export	1.1		Rejected	closed	.ics: each PTO day as its own event, beside the break events				Chat 75 project review (docs/reviews/project-review-1.0.md), F7. Lief, chat 75: added
+PTO-041	Export	2.0		Done	closed	.ics calendar export	High	Medium	C14a	Gets the plan into Outlook
 PTO-158	Calendar	2.0		Merged	closed	Identify all state-specific election days	Low	Medium		Closed by Lief, chat 49: handled through filtering, PTO-185
 PTO-X01	Planner	-		Rejected	closed	Import personal dates from Google Contacts / Calendar			C12b	Lief, chat 6.
 PTO-X02	Export	-		Rejected	closed	CSV download of the request			C14b	Lief, chat 6.
