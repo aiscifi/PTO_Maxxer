@@ -10,23 +10,12 @@
 - Live tiers: A 1,925, B 376, C 995, D 96, E 3,210 (almost all E are the 3,021 novelty days, labeled only).
 - Live licenses: A 1,843, B 7, C 542, D 178, F 876, G 46, none 3,110 (nothing attests the day).
 
-## Waiting on Lief
+## Decided (Lief, chat 77)
 
-1. Date conflicts (54): `date-check/adjudication.tsv`. Claude recommends: apply the 9 `change` rows as curation date rows
-   (World Fish Migration Day: undate 2027); rename the 7 `identity` rows (Chaco Armistice Day (Paraguay), Coronation Day
-   (Bhutan), National Prayer Day (Zambia) and its Dec 29 holiday from 2026, European 112 Day, Library Workers Day or April 16;
-   Indiana and Carolina as registry days); mark the 14 `unresolved` rows provisional, or drop those with no source; keep 24.
-2. Rights claims (24, flag `rights claimed` in provenance.tsv): 12 paid registry (National Day Calendar's state days
-   Minnesota, Mississippi, Missouri, Nebraska, North Carolina, Pennsylvania; Heroes', Pokemon, Red Sneakers, First Ladies,
-   Grateful Patient, Supply Chain Professionals), 9 trademark (Kangaroo Care, Cancer Survivors, Pet Choking Prevention,
-   Shades for Migraine, "Just Do It", Accounting, Day on Writing, Trails, No Shave November), 3 copyright notices on the
-   day's own site that claim nothing over the name (Special Education Day, World Benzodiazepine Awareness Day, Simplot
-   Games: likely false positives). Recorded handling (reuse-assessment): a registry day is attested elsewhere or excluded;
-   a trademarked name is stated as fact, with no branding and no "official".
-3. Step 6, the display (PTO-261): the origin line in Day details (originator, year, link, or "origin not researched") and
-   the attribution list by source in About > Sources and Notes; DATA-SOURCES.md for the repository. UI work: starts from
-   `docs/patterns.md`, screenshots light and dark.
-4. Long term (Lief, chat 74): a source for every event, the 3,021 novelty days included; the 173 "no page found on check"
-   rows (mostly robots-blocked congress.gov and state legislature pages) need the built-in browser or another source.
+1. Date conflicts (54) and rights claims (24): applied, `decisions/PTO-122.md` (chat 77), curation rows 1807 to 1838, `build/source/provenance_fix.tsv`.
+2. Step 6 (PTO-261): Day details shows an item's name as a link to its attesting page, or no link; nothing else there. The
+   attribution list by source goes in About > Sources and Notes. Rendered for his review, not built.
+3. The 9 congress.gov, US Code and state legislature rows link to the site's home page. The other 164 'no page found on check'
+   rows had no page at all and stay as they are; the long-term aim (a source for every event, chat 74) stands.
 
 Not legal advice. Assumption: a state `.gov` page is license A (true of law text; other state pages may carry copyright).

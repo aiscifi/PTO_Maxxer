@@ -1,0 +1,64 @@
+# PTO-122 (Lief, chat 77): fixes to provenance.tsv that the step-3 check could not make. Read by scripts/provenance.py.
+# kind date: value resolved (the date conflict was adjudicated and applied in curation.tsv, or kept) or provisional (unresolved:
+#   the date stands until a source is found). kind home: value is the home page of a congress.gov, US Code or state
+#   legislature site the check could not read; Lief knows these sites, and the home page is the link (chat 77).
+id	name	kind	value	decided	note
+E00058	Coats and Toys for Kids Day	date	resolved	Lief, chat 77	keep: first Saturday in December; both dates fit
+E00156	International Day of Action for Elephants in Zoos	date	resolved	Lief, chat 77	keep: June 8 per a secondary source; check read a June 28 event
+E00160	International Day of Pink	date	resolved	Lief, chat 77	keep: second Wednesday in April; both dates fit
+E00178	International Mobile Phone Recycling Day	date	resolved	Lief, chat 77	keep: January 24 per the Jane Goodall Institute
+E00188	International Repetitive Strain Injury Awareness Day	date	resolved	Lief, chat 77	keep: last day of February, Feb 29 in leap years; both dates fit
+E00232	National Animal Disaster Preparedness Day	date	resolved	Lief, chat 77	keep: second Saturday in May; both dates fit
+E00367	National Speak Up for Victims of Sexual Violence Day	date	resolved	Lief, chat 77	keep: check read a different day (National Survivors' Day)
+E00422	Red Nose Day (Comic Relief)	date	resolved	Lief, chat 77	keep: the US Red Nose Day is a late-May Thursday; the March one is the UK's
+E00463	Type 1 Diabetes Day in Honor of Jakya Moore Furtick	date	resolved	Lief, chat 77	keep: April 15 per a hospital post; check read another statute
+E00516	World Day for Animals in Laboratories	date	resolved	Lief, chat 77	keep: April 24 on the day's own site
+E00800	Chester Greenwood Day	date	resolved	Lief, chat 77	keep: ours is Farmington's first-Saturday parade; Maine statute day is Dec 21 (could be added)
+E00858	Dare Day	date	resolved	Lief, chat 77	keep: a June 1 fun day; the 1999 proclamation is D.A.R.E. Day, another day
+E01045	Global Running Day	date	resolved	Lief, chat 77	keep: first Wednesday in June; both dates fit
+E01126	IEEE Global Engineering Day	date	resolved	Lief, chat 77	keep: May 13; check read IEEE Day (October), another day
+E02633	National Paralegal Day	date	resolved	Lief, chat 77	keep: October 23 per a 2025 proclamation
+E04491	Alamo Day	date	resolved	Lief, chat 77	keep: March 6, the 1836 assault; check read a city's day
+E04494	American Citizenship Day	date	resolved	Lief, chat 77	keep: Puerto Rico holiday, March 2 (Jones-Shafroth Act, 1917); check read the federal Sept 17 day
+E04497	Arbor Day	date	resolved	Lief, chat 77	keep: state dates; check compared one state's to the national
+E04503	Assassination of Abraham Lincoln	date	resolved	Lief, chat 77	keep: April 15 anniversary; check read an 1865 one-time proclamation
+E04528	George Washington's Birthday	date	resolved	Lief, chat 77	keep: Feb 22 birth anniversary; the federal Monday holiday is a separate event
+E04548	Martin Luther King's Birthday	date	resolved	Lief, chat 77	keep: Jan 15 birth anniversary; the federal Monday holiday is a separate event
+E04568	Nevada Day	date	resolved	Lief, chat 77	keep: last Friday in October; both dates fit
+E04579	Rosa Parks Day	date	resolved	Lief, chat 77	keep: February 4 in California and Missouri; Michigan's is the Monday after
+E04597	V-J Day	date	resolved	Lief, chat 77	keep: September 2, the formal surrender, as the US marks it
+E00478	Wear BLUE Day	date	resolved	Lief, chat 77	change: Friday before Father's Day; our 2028 date is Father's Day itself
+E03849	Administrative Professionals Day	date	resolved	Lief, chat 77	change: Wednesday of the last full week of April
+E04453	World Maritime Day	date	resolved	Lief, chat 77	change: last Thursday of September (IMO); our 2028 date is a Saturday
+E00381	National Voter Registration Day	date	resolved	Lief, chat 77	change: third Tuesday of September per the day's site; ours are fourth Tuesdays
+E00823	Colorado Day	date	resolved	Lief, chat 77	change: statute: first Monday of August; August 1 is the statehood anniversary
+E01093	Herbert Hoover Day	date	resolved	Lief, chat 77	change: Iowa Code 1C.8: the Sunday nearest August 10
+E02096	National First Ladies Day	date	resolved	Lief, chat 77	change: last Saturday in April; also a registry day (rights list)
+E03647	Whooping Crane Festival	date	provisional	Lief, chat 77	change: 2027 festival runs Feb 25-28; 2028 not announced
+E03714	World Fish Migration Day	date	provisional	Lief, chat 77	change: biennial in even years; 2028 date not announced
+E00410	Peace Day	date	resolved	Lief, chat 77	identity: June 12 is Chaco Armistice (Peace) Day, Paraguay; the UN Day of Peace is Sept 21
+E00830	Coronation Day of His Majesty the King	date	resolved	Lief, chat 77	identity: November 1 is Bhutan's (2008); Thailand's is May 4
+E04184	National Prayer Day	date	resolved	Lief, chat 77	identity: Zambia, October 18 since 2015; from 2026 Oct 18 is a working day and Dec 29 the holiday
+E00276	National Emergency Number Day	date	resolved	Lief, chat 77	identity: February 11 is European 112 Day; the US 9-1-1 Day is September
+E02435	National Librarian Day	date	resolved	Lief, chat 77	identity: ours is the Tuesday of National Library Week (Library Workers Day); Librarian Day is April 16
+E00096	Global Day to End Child Sexual Abuse	date	provisional	Lief, chat 77	unresolved: founder launched April 14, 2013; no annual rule found; ours is April 11
+E00355	National Sarcoidosis Day	date	provisional	Lief, chat 77	unresolved: only a 1991 law (August 29); no standing date found
+E00392	Native Women's Equal Pay Day	date	provisional	Lief, chat 77	unresolved: set each year from pay data (2026: Nov 19); 2027 not announced
+E00427	Ride To Work Day	date	provisional	Lief, chat 77	unresolved: US motorcycle day is in summer; Australia's is in October on a Wednesday; ours is a Monday
+E00524	World Give Day	date	provisional	Lief, chat 77	unresolved: first event May 4; later years not stated
+E01077	Guinness World Records Day	date	provisional	Lief, chat 77	unresolved: set each year (2026: Nov 19, a Thursday); ours are a Wednesday and a Friday
+E01160	International Can-It Forward Day	date	provisional	Lief, chat 77	unresolved: 2014 event Aug 16; aggregators say Aug 1; no originator
+E01321	Jamestown Day	date	provisional	Lief, chat 77	unresolved: the settlement's event weekend near May 13-14; 2027 date not found
+E02630	National Pancake Day (US)	date	provisional	Lief, chat 77	unresolved: IHOP sets it each year (late Feb to early March); ours is a Sunday
+E02964	National Sports Day	date	provisional	Lief, chat 77	unresolved: country unknown; Malaysia's is the second Saturday of October
+E03074	National Tourism Day	date	provisional	Lief, chat 77	unresolved: India's is January 25; the US marks a tourism week in May
+E03308	Poem In Your Pocket Day	date	provisional	Lief, chat 77	unresolved: set each year, a late-April Thursday; our 2028 date is a Saturday (Apr 27 likely)
+E00302	National Human Trafficking Awareness Day	home	https://www.congress.gov/	Lief, chat 77	GovTrack and Congress.gov pages not read
+E00462	Turtle Adoption Day	home	https://www.congress.gov/	Lief, chat 77	Congress.gov refused by robots
+E04530	Gold Star Spouses Day	home	https://www.congress.gov/	Lief, chat 77	Congress.gov pages blocked to fetch
+E04493	Alvin C. York Day	home	https://www.capitol.tn.gov/	Lief, chat 77	Congress and Tennessee capitol pages blocked to fetch
+E01968	National Defense Transportation Day	home	https://uscode.house.gov/	Lief, chat 77	US Code pages refused (robots)
+E04544	Loyalty Day	home	https://uscode.house.gov/	Lief, chat 77	bill and statute pages failed to load
+E03236	Oklahoma Day	home	https://www.oklegislature.gov/	Lief, chat 77	legislature fetches refused
+E04122	Father Damien Day	home	https://www.capitol.hawaii.gov/	Lief, chat 77	Hawaii legislature pages failed to load
+E04541	Lei Day	home	https://www.capitol.hawaii.gov/	Lief, chat 77	Hawaii statute pages failed to load
