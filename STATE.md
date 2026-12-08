@@ -8,8 +8,8 @@ it at 60 lines. Last updated: 12/06/2026, chat 77 (v1.0.f).
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v1.0.f**, version id `1796614624-9a23`. The next publish label is **v1.0.g** (the tracking version is 1.0 from chat 76: Lief's "v1.0a").
-- Public site: https://ptomaxxer.com/ serves **v1.0.f** (`deploys.tsv`, 12/08/2026, chat 77), with `build/static/` (FAQ, llms.txt, robots, sitemap, icons) and the typefaces and jsPDF as files of the host. "Publish" updates the artifact, "deploy" the site (skill `pto-deploy`).
+- Live version: **v1.0.g**, version id `1796735553-cc18`. The next publish label is **v1.0.h** (the tracking version is 1.0 from chat 76: Lief's "v1.0a").
+- Public site: https://ptomaxxer.com/ serves **v1.0.g** (`deploys.tsv`, 12/08/2026, chat 77; v1.0.f plus HSTS), with `build/static/` (FAQ, llms.txt, robots, sitemap, icons) and the typefaces and jsPDF as files of the host. "Publish" updates the artifact, "deploy" the site (skill `pto-deploy`).
 - Every publish is in `publishes.tsv`. `v0.4.a` is the fallback page.
 
 ## Where the work stands
@@ -41,7 +41,7 @@ it at 60 lines. Last updated: 12/06/2026, chat 77 (v1.0.f).
 
 ## Waiting on Lief
 
-The sweep, on his word. The chat 75 project review (`docs/reviews/project-review-1.0.md`): its rows are PTO-328 to 344; open at 1.0: PTO-122. Chat 77: Cloudflare injects its Web Analytics beacon for browsers; the CSP blocks it (one console error); off in the dashboard on his word. After the v1.0.f deploy, both Print texts on the iPhone with no grey box (PTO-329), Rich Results Test and the sitemap in Search Console (PTO-031). Offered: PTO Maxxer's own Reset removed (PTO-349); "verified" and "set" in llms.txt's catalog line (PTO-031).
+The sweep, on his word. The chat 75 project review (`docs/reviews/project-review-1.0.md`): its rows are PTO-328 to 344; open at 1.0: PTO-122. Chat 77 Cloudflare (PTO-029): RUM off (its beacon is gone), SPF and DMARC reject records, minimum TLS 1.2, CT monitoring to his account email, HSTS. After the v1.0.f deploy, both Print texts on the iPhone with no grey box (PTO-329), Rich Results Test and the sitemap in Search Console (PTO-031). Offered: PTO Maxxer's own Reset removed (PTO-349); "verified" and "set" in llms.txt's catalog line (PTO-031).
 PTO-122: the long-term aim, a source for every event (chat 74), stands.
 
 Build order 1 to 5 done (v0.8.c to v0.8.h); 6. A sweep: `docs/patterns.md`, `docs/ux-invariants.md`, `docs/page-notes.md`, the phone layouts.
