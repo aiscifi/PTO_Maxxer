@@ -5,6 +5,8 @@ PTO-332	UX	1.0		Done	backlog	Today on the calendar: a mark, and the page opens o
 PTO-334	UX	1.0		Done	backlog	The plan tab's days off match the summary's; text on a break's band to 4.5:1; payday cells named as they read				Chat 75 project review (docs/reviews/project-review-1.0.md), U1, U4, U7. Lief, chat 75: added			
 PTO-045	Release	1.1		Open	backlog	Donations link (Ko-fi / GitHub Sponsors)	Low	Low	R10	Plain footer link, not the embed widget			
 PTO-336	UX	1.1		Open	backlog	One name per thing: the event states (On Planner, Maxxer, Cal), the PTO-day figures (Selected, used), Remaining and left				Chat 75 project review (docs/reviews/project-review-1.0.md), U9. Lief, chat 75: added			
+PTO-361	UX	1.1		Open	backlog	Event links reachable from within the tool: each event's source or search link opens from the Event Catalog and Day details				Lief, chat 78: all links accessible from within the tool; needs UI/UX effort. The display side of PTO-122			
+PTO-362	UX	1.1		Open	backlog	Event Catalog review: its UI/UX compared with the tool's other elements; the click-through is awkward, and other items				Lief, chat 78			
 PTO-023	UX	2.0		Open	v2_3_features	Full accessibility review	High	Medium	UX5	WCAG 2.1 AA pass over the whole page.	G7 Onboarding, accessibility and look	High	Low-Med
 PTO-034	Release	2.0		Open	v2_3_features	PWA / TWA packaging	Low-Med	Medium	R7	Native rewrite not warranted	G8 Platform	Medium	Low-Med
 PTO-035	Planner	2.0		Open	v2_3_features	Personal-date types + styling	Medium	Medium	S2	Birthday/anniversary/remembrance; quieter remembrance ring.	G6 Interaction	Low-Med	Medium
