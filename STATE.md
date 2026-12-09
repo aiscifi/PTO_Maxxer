@@ -2,7 +2,7 @@
 
 State only: what is live, where the work stands, what waits on Lief, what is known to be missing. No rules (`CLAUDE.md`), no
 history (git, `decisions/`), no row statuses (`python3 tools/pto orient`). Brought level after every publish; `pto check` caps
-it at 60 lines. Last updated: 12/06/2026, chat 77 (v1.0.f).
+it at 60 lines. Last updated: 12/08/2026, close of chat 77 (v1.0.g).
 
 ## The live page
 
@@ -54,7 +54,7 @@ Behind these: steps 2 to 12 of `docs/reviews/external-review-0.8.md` and its eig
    state where it is Christmas Eve.
 2. `on` rows of `state_days_added.tsv` and `state_closings.tsv` need dates at a rollover (`docs/rollover.md`).
 3. The page test (25 named cases, T-01 and T-02 with today inside the window, on the frozen block `tools/tests/data-2027-2028.js`; `PTO_DATA=source` for the tables) covers PTO days, cards, events, reminders and Auto-plan. Nothing tests the state's days,
-   the Events lists' look, the icons, the Advanced fold, the menu windows (Open's Confirm), Blackout Dates' rows and pills, the Resets' confirm, the phone's opening pane, accrual, the request texts or the layout; chat 76 checked its builds with real clicks only.
+   the Events lists' look, the icons, the Advanced fold, the menu windows (Open's Confirm), Blackout Dates' rows and pills, the Resets' confirm, the phone's opening pane, accrual, the request texts, the layout, or Day details' source links and About's Attributions (the frozen block has no META.att or attr); chat 76 checked its builds with real clicks only.
 4. `docs/layout.md`, `public-release.md`, `build.md`, `data-tables.md`, `what-it-is.md` and `competitors.md` date from chat 13;
    correct one when it is next touched. `data-tables.md` lists neither the `auto_*` settings nor the `holiday` rows of `icons.tsv`.
 5. The two-icon cell on 10/11/2027 is cut at the edge, left on his word.
