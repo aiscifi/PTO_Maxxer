@@ -1,7 +1,4 @@
 ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note	Group	Prelim Value	Prelim Effort
-PTO-261	UX	1.0	2	Done	backlog	Event origin on the page: the originator, year and link of origin.tsv shown for an event; with the attribution list (PTO-156)				Lief, chat 56: write it now. The display row PTO-122 named in chat 55; the license column is still held			
-PTO-332	UX	1.0		Done	backlog	Today on the calendar: a mark, and the page opens on today's month while today is in the year shown				Chat 75 project review (docs/reviews/project-review-1.0.md), U2. Lief, chat 75: added			
-PTO-334	UX	1.0		Done	backlog	The plan tab's days off match the summary's; text on a break's band to 4.5:1; payday cells named as they read				Chat 75 project review (docs/reviews/project-review-1.0.md), U1, U4, U7. Lief, chat 75: added			
 PTO-045	Release	1.1		Open	backlog	Donations link (Ko-fi / GitHub Sponsors)	Low	Low	R10	Plain footer link, not the embed widget			
 PTO-336	UX	1.1		Open	backlog	One name per thing: the event states (On Planner, Maxxer, Cal), the PTO-day figures (Selected, used), Remaining and left				Chat 75 project review (docs/reviews/project-review-1.0.md), U9. Lief, chat 75: added			
 PTO-361	UX	1.1		Open	backlog	Event links reachable from within the tool: each event's source or search link opens from the Event Catalog and Day details				Lief, chat 78: all links accessible from within the tool; needs UI/UX effort. The display side of PTO-122			
@@ -344,6 +341,7 @@ PTO-322	UX	0.9		Done	closed	Event category names: one case (Title Case), in the 
 PTO-325	Release	0.9		Merged	closed	Tip Jar: implement the menu entry (greyed since v0.8.f)				Deleted by Lief, chat 71: PTO-045 holds the Tip Jar			
 PTO-326	Release	0.9		Done	closed	About: the menu entry; brief text with the MIT licenses and the GitHub repository (draft chat 71)				Lief, chat 71. Draft in decisions/PTO-326.md for his review			
 PTO-327	UX	0.9		Done	closed	Event Catalog: Event Configuration back on the Events tab as a panel, closed at load, between Search and Day Details				Lief, chat 71. Reverses PTO-295's move to the menu			
+PTO-261	UX	1.0	2	Done	closed	Event origin on the page: the originator, year and link of origin.tsv shown for an event; with the attribution list (PTO-156)				Lief, chat 56: write it now. The display row PTO-122 named in chat 55; the license column is still held			
 PTO-026	Release	1.0		Merged	closed	Data provenance (calendarr terms, DATA-SOURCES.md)	High	Low	R8	Merged into PTO-122 by Lief, chat 71			
 PTO-027	Release	1.0		Done	closed	Employer-schedule disclaimer line	Medium	Low	R11	Covers the Friday-alternate ambiguity.			
 PTO-028	Release	1.0		Done	closed	Head metadata (lang, description, OG, canonical)	High if published	Low	C19	Blocks indexing			
@@ -357,7 +355,9 @@ PTO-328	Planner	1.0		Done	closed	Open (the menu) asks for a Confirm before it re
 PTO-329	Export	1.0		Done	closed	Print: the print-only class leaves on afterprint, not after 400 ms; the PDF fallback's lines in Latin-1; Print checked on iPhone Safari				Built v1.0.a, v1.0.b. Lief printed on iPhone Safari, chat 76; the grey box under the text was the window's backdrop, fixed v1.0.b. Chat 75 review C3, C4			
 PTO-330	Release	1.0		Done	closed	ptomaxxer.com: the Content-Security-Policy header tested in chat 75; the typefaces and jsPDF as files of the same host (with PTO-033)				Chat 75 project review (docs/reviews/project-review-1.0.md), C2, C12. Lief, chat 75: added			
 PTO-331	Release	1.0		Done	closed	App icon and share image: rendered options for his pick, then favicon, apple-touch-icon and og:image				Chat 75 project review (docs/reviews/project-review-1.0.md), U6. Lief, chat 75: added			
+PTO-332	UX	1.0		Done	closed	Today on the calendar: a mark, and the page opens on today's month while today is in the year shown				Chat 75 project review (docs/reviews/project-review-1.0.md), U2. Lief, chat 75: added			
 PTO-333	UX	1.0		Done	closed	Paydays drawn on the calendar only while a pay cycle is picked				Chat 75 project review (docs/reviews/project-review-1.0.md), U3. Lief, chat 75: added			
+PTO-334	UX	1.0		Done	closed	The plan tab's days off match the summary's; text on a break's band to 4.5:1; payday cells named as they read				Chat 75 project review (docs/reviews/project-review-1.0.md), U1, U4, U7. Lief, chat 75: added			
 PTO-335	UX	1.0		Done	closed	The PTO Days empty box names Auto Maxxer as the first step				Chat 75 project review (docs/reviews/project-review-1.0.md), U5. Lief, chat 75: added			
 PTO-338	Planner	1.0		Done	closed	Blackout Dates: Special PTO renamed and made one list, a line a break (name, first day, last day, PTO or not, x), filled in by the Teacher and Manufacturer pills				Built v1.0.b on Lief's design, chat 76. Ranges where PTO may not be taken (the review's F1) are not part of it			
 PTO-345	Export	1.0		Done	closed	Export: drop the Outlook (.csv) file; .ics and Google (.csv) stay				Lief, chat 73			
