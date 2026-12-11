@@ -2160,16 +2160,16 @@ $("theme").addEventListener("click", () => { ROOT.dataset.theme = isDark() ? "li
   // PTO-374 (Lief, chat 79): Contact & Privacy and About open under their entry; one at a time; the entry keeps the focus and closes it
   const PANES = ["menu-priv", "menu-about"];
   const pane = (id, on) => { const b = $(id), p = $(id + "-p"); p.hidden = !on; b.setAttribute("aria-expanded", on); };
-  const panesShut = () => { PANES.forEach(id => pane(id, false)); M.classList.remove("wide"); };
+  const panesShut = () => PANES.forEach(id => pane(id, false));
   const shut = focus => { if (M.hidden) return; M.hidden = true; B.setAttribute("aria-expanded", "false"); panesShut(); if (focus) B.focus(); };
   const open = (first = true) => { if (first) panesShut(); M.hidden = false; B.setAttribute("aria-expanded", "true"); if (first) items()[0].focus(); };
-  const show = id => { const on = $(id + "-p").hidden; panesShut(); if (on) { pane(id, true); M.classList.add("wide"); } $(id).focus(); };
+  const show = id => { const on = $(id + "-p").hidden; panesShut(); if (on) pane(id, true); $(id).focus(); };
   PANES.forEach(id => $(id).addEventListener("click", () => show(id)));
   // the attributions open below their line, which keeps the focus
   $("attrf").querySelector("summary").addEventListener("click", ev => { const t = ev.currentTarget; requestAnimationFrame(() => t.focus({ preventScroll: true })); });
-  // PTO-025 (Lief, chat 70): an address ending /contact or /privacy (#contact, #privacy) opens the menu at Contact & Privacy
-  const pvAt = () => /\/(contact|privacy)\/?$/i.test(location.pathname) || /^#(contact|privacy)$/i.test(location.hash);
-  const pvGo = () => { if (!pvAt()) return; open(false); if ($("menu-priv-p").hidden) show("menu-priv"); };
+  // PTO-025 (Lief, chat 70): an address ending /privacy (#privacy) opens the menu at Privacy; /contact (#contact) at About, which holds the address (PTO-375)
+  const at = w => new RegExp(`/${w}/?$`, "i").test(location.pathname) || location.hash.toLowerCase() === "#" + w;
+  const pvGo = () => { const id = at("privacy") ? "menu-priv" : at("contact") ? "menu-about" : null; if (!id) return; open(false); if ($(id + "-p").hidden) show(id); };
   addEventListener("hashchange", pvGo); setTimeout(pvGo, 0);
   B.addEventListener("click", () => M.hidden ? open() : shut(false));
   M.addEventListener("keydown", ev => { const l = items(), i = l.indexOf(document.activeElement);
