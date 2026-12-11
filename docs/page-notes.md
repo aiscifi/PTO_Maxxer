@@ -695,3 +695,5 @@ writer of a cell must go through it or clear those. `goPane(t, now)`: `now` slid
 figures. `#aureset` is gone. `build/static/llms.txt` is Lief's text (chat 76).
 
 **v1.1.c (chat 79, PTO-045).** The Tip Jar menu entry is live (`#menu-tip`, `data-href` https://ko-fi.com/ptomaxxer): a click closes the menu and opens Ko-fi in a new tab (`noopener,noreferrer`); a top-level navigation, so `_headers` needs no line for it.
+
+**v1.1.f (chat 79, PTO-374).** `#aboutwin` and `#privwin` are gone: their bodies are `#menu-about-p` and `#menu-priv-p` (`.mpane`) in `#menu`, opened by their entry (`aria-expanded`), one at a time; `.menu.wide` while one is open. Arrow keys move among the entries only (`:scope > button`); Tab may enter a pane; the menu closes when focus leaves `#mnav`. `/contact`, `/privacy`, `#contact`, `#privacy` open the menu at Contact & Privacy. The Attributions summary keeps the focus on a click.

@@ -941,12 +941,7 @@ addEventListener("resize", fixTops); $("p-cats").addEventListener("toggle", fixT
   { const cw = $("cmpwin"); cw.querySelector(".win-x").addEventListener("click", () => cw.close());   // PTO-300: Compare in the header opens the plans
     cw.addEventListener("click", ev => { if (ev.target === cw) cw.close(); }); cw.addEventListener("close", () => $("cmp-b").focus());
     $("cmp-b").addEventListener("click", () => { $("menu").hidden = true; $("menu-b").setAttribute("aria-expanded", "false"); cw.showModal(); }); }
-  menu("menu-about", win("aboutwin"));   // PTO-326 (Lief, chat 71): About holds the Sources and Notes text
-  // PTO-025 (Lief, chat 70): Contact & Privacy, from the menu or from an address ending /contact or /privacy (#contact, #privacy)
-  const pv = win("privwin"); menu("menu-priv", pv);
-  const pvAt = () => /\/(contact|privacy)\/?$/i.test(location.pathname) || /^#(contact|privacy)$/i.test(location.hash);
-  const pvGo = () => { if (pvAt() && !pv.open) pv.showModal(); };
-  addEventListener("hashchange", pvGo); setTimeout(pvGo, 0); }
+}
 function renderTree() {
   for (const k of [...TOPSET.keys()]) if (!OPEN.has(k)) TOPSET.delete(k);   // a closed list regroups when it opens again
   const el = $("tree"), fx = $("tree-top"); el.innerHTML = ""; fx.innerHTML = "";
@@ -2161,14 +2156,27 @@ function paintTheme() {
 $("theme").addEventListener("click", () => { ROOT.dataset.theme = isDark() ? "light" : "dark"; paintTheme(); renderDetail(); });
 // PTO-266: the header menu. Opens below its button; closes on a second click, Escape, a click outside or a live entry.
 // The greyed entries (aria-disabled) do nothing until v0.9. Dark Mode left the menu at chat 66 (PTO-113): the toggle beside it carries it.
-{ const B = $("menu-b"), M = $("menu"), items = () => [...M.querySelectorAll("button")];
-  const shut = focus => { if (M.hidden) return; M.hidden = true; B.setAttribute("aria-expanded", "false"); if (focus) B.focus(); };
-  const open = () => { M.hidden = false; B.setAttribute("aria-expanded", "true"); items()[0].focus(); };
+{ const B = $("menu-b"), M = $("menu"), items = () => [...M.querySelectorAll(":scope > button")];
+  // PTO-374 (Lief, chat 79): Contact & Privacy and About open under their entry; one at a time; the entry keeps the focus and closes it
+  const PANES = ["menu-priv", "menu-about"];
+  const pane = (id, on) => { const b = $(id), p = $(id + "-p"); p.hidden = !on; b.setAttribute("aria-expanded", on); };
+  const panesShut = () => { PANES.forEach(id => pane(id, false)); M.classList.remove("wide"); };
+  const shut = focus => { if (M.hidden) return; M.hidden = true; B.setAttribute("aria-expanded", "false"); panesShut(); if (focus) B.focus(); };
+  const open = (first = true) => { if (first) panesShut(); M.hidden = false; B.setAttribute("aria-expanded", "true"); if (first) items()[0].focus(); };
+  const show = id => { const on = $(id + "-p").hidden; panesShut(); if (on) { pane(id, true); M.classList.add("wide"); } $(id).focus(); };
+  PANES.forEach(id => $(id).addEventListener("click", () => show(id)));
+  // the attributions open below their line, which keeps the focus
+  $("attrf").querySelector("summary").addEventListener("click", ev => { const t = ev.currentTarget; requestAnimationFrame(() => t.focus({ preventScroll: true })); });
+  // PTO-025 (Lief, chat 70): an address ending /contact or /privacy (#contact, #privacy) opens the menu at Contact & Privacy
+  const pvAt = () => /\/(contact|privacy)\/?$/i.test(location.pathname) || /^#(contact|privacy)$/i.test(location.hash);
+  const pvGo = () => { if (!pvAt()) return; open(false); if ($("menu-priv-p").hidden) show("menu-priv"); };
+  addEventListener("hashchange", pvGo); setTimeout(pvGo, 0);
   B.addEventListener("click", () => M.hidden ? open() : shut(false));
   M.addEventListener("keydown", ev => { const l = items(), i = l.indexOf(document.activeElement);
     if (ev.key === "Escape") { ev.preventDefault(); shut(true); }
     else if (ev.key === "ArrowDown" || ev.key === "ArrowUp") { ev.preventDefault(); l[(i + (ev.key === "ArrowDown" ? 1 : l.length - 1)) % l.length].focus(); }
-    else if (ev.key === "Tab") shut(false); });
+    });
+  M.addEventListener("focusout", ev => { if (ev.relatedTarget && !$("mnav").contains(ev.relatedTarget)) shut(false); });
   document.addEventListener("pointerdown", ev => { if (!$("mnav").contains(ev.target)) shut(false); });
 }
 // PTO-324: the Key button opens and closes the Calendar Legend; Escape, or a click or tap outside it, closes it.
