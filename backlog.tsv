@@ -6,6 +6,7 @@ PTO-362	UX	1.1		Open	backlog	Event Catalog review: its UI/UX compared with the t
 PTO-369	UX	1.1		In progress	backlog	The version number in About							
 PTO-370	UX	1.1		In progress	backlog	About in titled sections							
 PTO-371	Planner	1.1		Open	backlog	Employer Holidays restructure: country drop-down, US then Canada, a divider, then A to Z; evaluate moving it to the PTO Maxxer pane							
+PTO-372	UX	1.1		In progress	backlog	Privacy: no Children section; Cloudflare a sentence, not a bullet							
 PTO-122	Calendar	2.0	1	Open	v2_3_features	Event provenance: origin search (done), license column (held), attribution list by source in Sources and Notes (PTO-156 merged), calendarr terms and DATA-SOURCES.md (PTO-026 merged)	High	High		Added by Lief, chat 20. Umbrella for the 0.7 data effort: re-source every entry independently of calendarr.	G5 Event catalog content	High	High
 PTO-023	UX	2.0		Open	v2_3_features	Full accessibility review	High	Medium	UX5	WCAG 2.1 AA pass over the whole page.	G7 Onboarding, accessibility and look	High	Low-Med
 PTO-034	Release	2.0		Open	v2_3_features	PWA / TWA packaging	Low-Med	Medium	R7	Native rewrite not warranted	G8 Platform	Medium	Low-Med
@@ -68,6 +69,7 @@ PTO-365	Calendar	2.0		Open	v2_3_features	PTO-122 C: source links by URL pattern 
 PTO-366	Maintenance	2.0		Open	v2_3_features	PTO-122 E: one link checker - every event URL opened, the verified date written, a broken page flagged; at each build and on a schedule				Lief, chat 78: segment E. Used by C and F	G4 Rollover and data upkeep	Med-High	Low-Med
 PTO-367	Research	2.0		Open	v2_3_features	PTO-122 D: research upgrades in agent batches - Awareness, Spiritual, Fun and Novelty; anchored or invented for each novelty day (was PTO-351)				Lief, chat 78: segment D. About 3,100 events; batches checked as chat 74's were	G5 Event catalog content	Medium	High
 PTO-368	Maintenance	2.0		Open	v2_3_features	PTO-122 F: recurring agent for events whose date changes and for the 50 state sources; reports a broken source (was PTO-042, 215, 218)				Lief, chat 78: segment F. Moving dates, yearly proclamations, state legislative data	G4 Rollover and data upkeep	Med-High	Medium
+PTO-373	Export	2.0		Open	v2_3_features	Download all event data							
 PTO-048	Planner	3.0		Open	v2_3_features	Accrual timeline	Medium	Medium	C13d	Depends on whether PTO accrues per pay period.	G2 Planner model	Medium	Low-Med
 PTO-049	Release	3.0		Open	v2_3_features	Additional languages	Low	High	C15	US bank niche	G1 Localization	Low	High
 PTO-353	Planner	3.0		Open	v2_3_features	Plan with friends: several people collaborate on one PTO plan in real time				Lief, chat 78, a possible paid function. Real time needs a server: reverses nothing-leaves-the-browser. Overlaps PTO-343, PTO-036	G3 Sharing and output	Medium	High
