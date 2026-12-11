@@ -936,6 +936,7 @@ addEventListener("resize", fixTops); $("p-cats").addEventListener("toggle", fixT
   const shut = () => { $("menu").hidden = true; $("menu-b").setAttribute("aria-expanded", "false"); };
   $("menu-save").addEventListener("click", () => { shut(); diskSave(); });
   $("menu-open").addEventListener("click", () => { shut(); $("disk-file").value = ""; $("disk-file").click(); });
+  $("menu-tip").addEventListener("click", ev => { shut(); window.open(ev.currentTarget.dataset.href, "_blank", "noopener,noreferrer"); });   // PTO-045 (Lief, chat 79): Ko-fi in a new tab; nothing is sent from the page
   $("menu-print").addEventListener("click", () => { shut(); openReq(); });   // PTO-113 (Lief, chat 66): the Print window; each text prints from its own button
   { const cw = $("cmpwin"); cw.querySelector(".win-x").addEventListener("click", () => cw.close());   // PTO-300: Compare in the header opens the plans
     cw.addEventListener("click", ev => { if (ev.target === cw) cw.close(); }); cw.addEventListener("close", () => $("cmp-b").focus());

@@ -693,3 +693,5 @@ page test types into the entry row. Print: `body.printreq #reqwin::backdrop { di
 writer of a cell must go through it or clear those. `goPane(t, now)`: `now` slides without animation; the last line of the script opens a phone on `cal`.
 `#pdef` arms like `#adef` (`disarmSugClr` covers both) and on the second press clears every PTO day not past, Auto-plan's state and `S.auto.n`, then the
 figures. `#aureset` is gone. `build/static/llms.txt` is Lief's text (chat 76).
+
+**v1.1.c (chat 79, PTO-045).** The Tip Jar menu entry is live (`#menu-tip`, `data-href` https://ko-fi.com/ptomaxxer): a click closes the menu and opens Ko-fi in a new tab (`noopener,noreferrer`); a top-level navigation, so `_headers` needs no line for it.
