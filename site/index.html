@@ -436,7 +436,7 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .sel-list.in-tree button { display: flex; gap: 10px; align-items: baseline; padding: 3px 4px; }
 .sel-list.in-tree .dt { flex: none; width: 46px; white-space: nowrap; } .sel-list.in-tree.yr .dt { width: 88px; }
 .sel-list.in-tree .en { flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sel-list.in-tree .src { flex: none; max-width: 7em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }   /* PTO-220: a long label is cut, not the name; its hover title has it whole */ .sel-list.in-tree .ri { margin-left: auto; } .sel-list.in-tree .chg { margin-left: auto; flex: none; width: 84px; box-sizing: border-box; text-align: center; white-space: nowrap; } .sel-list.in-tree .chg + .ri { margin-left: 0; }   /* the chip is one size and sits against the icons */
+.sel-list.in-tree .src { flex: none; max-width: 7em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }   /* PTO-220: a long label is cut, not the name; its hover title has it whole */ .sel-list.in-tree .ri { margin-left: auto; } .sel-list.in-tree .chg { margin-left: auto; flex: none; width: 106px; box-sizing: border-box; text-align: center; white-space: nowrap; } .sel-list.in-tree .chg + .ri { margin-left: 0; }   /* the chip is one size and sits against the icons */
 .sel-list.in-tree hr.cut { border: 0; border-top: 1px solid var(--line); margin: 5px 4px; width: auto; align-self: stretch; }
 .sel-list.in-tree h4 { position: static; z-index: auto; margin: 6px 0 2px; }   /* z-index auto: as a flex item the heading painted over the third pinned row (found at PTO-183) */ .sel-list.in-tree .note { margin: 2px 0; }
 .sel-list .t4 .en, .sel-list .t4 .dt { color: var(--muted); } .sel-list .t4 .sw { background: none; border: 1.500px solid var(--muted); } .sel-list .t4 .i { opacity: .45; }   /* Off: faint */
@@ -933,7 +933,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
   <div class="desk">
     <aside class="left" id="lpane" data-tab="max">
       <div class="ltabs" id="ltabs" role="tablist" aria-label="Left pane">
-        <button type="button" role="tab" data-t="max" aria-selected="true">PTO Maxxer</button>   <!-- PTO-298: shown on load -->
+        <button type="button" role="tab" data-t="max" aria-selected="true">Planner</button>   <!-- PTO-298: shown on load; PTO-336 (chat 79): labeled Planner -->
         <button type="button" role="tab" data-t="cal" aria-selected="false" tabindex="-1">Calendar</button>   <!-- PTO-114: phones only -->
         <button type="button" role="tab" data-t="maxxer" aria-selected="false" tabindex="-1">Config</button>
         <button type="button" role="tab" data-t="events" aria-selected="false" tabindex="-1">Events</button>
@@ -1027,7 +1027,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
       <div class="pane" data-p="max">
       <!-- PTO-303 (Lief, chat 66): PTO Days heads the PTO Maxxer tab; its accrual fold is PTO Accruals in Advanced -->
       <details class="panel" data-g="max" id="p-days" open>
-        <summary><h2 class="ph"><span class="pht"><span id="h-days">PTO Days</span></span><span class="sctl phr"><button type="button" class="sdef" id="pdef" title="Reset PTO Days: clear every PTO day on the calendar, and put Days, Carryover and Days to Use back as the page opens">Reset</button></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht"><span id="h-days">PTO Days</span></span><span class="sctl phr"><button type="button" class="sdef" id="pdef" title="Reset PTO Days: clear every PTO day on the calendar, and put Available, Carryover and Days to Use back as the page opens">Reset</button></span></h2></summary>
         <div class="meter" id="meter" role="group" aria-label="PTO balance"></div>
         <p class="pnote" id="pin-startn" hidden></p>
         <button type="button" class="sumline sumbtn" id="sumpd" title="Open PTO Request Details"></button>   <!-- PTO-320 (Lief, chat 68): the summary of PTO Request Details; a click opens the Print window there -->
@@ -1127,6 +1127,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
     <p>PTO Maxxer is free and open source under the <a href="https://github.com/aiscifi/PTO_Maxxer/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>. Source code: <a href="https://github.com/aiscifi/PTO_Maxxer" target="_blank" rel="noopener">github.com/aiscifi/PTO_Maxxer</a></p>
     <p>Built with: <a href="https://github.com/parallax/jsPDF/blob/master/LICENSE" target="_blank" rel="noopener">jsPDF</a> (MIT License) for PDF export; Familjen Grotesk, Public Sans and IBM Plex Mono (<a href="https://openfontlicense.org" target="_blank" rel="noopener">SIL Open Font License 1.1</a>); holiday data in part from <a href="https://github.com/commenthol/date-holidays" target="_blank" rel="noopener">date-holidays</a> (CC BY-SA 3.0).</p>
     <p>Questions or corrections: <a href="mailto:ptomaxxer@gmail.com">ptomaxxer@gmail.com</a></p>
+    <p>Version <span id="about-ver"></span></p>   <!-- PTO-369 (Lief, chat 79) -->
     <h3>Sources and Notes</h3>
     <p class="sources">Dates come from the calendarr.com <a href="https://www.calendarr.com/united-states/observances-2027/" target="_blank" rel="noopener">2027</a> and <a href="https://www.calendarr.com/united-states/observances-2028/" target="_blank" rel="noopener">2028</a> lists, the <a href="https://www.un.org/en/observances/list-days-weeks" target="_blank" rel="noopener">UN list of international days</a> (days calendarr lacks are tagged UN) and a short set of religious and cultural dates calendarr lacks (tagged added; Hindu dates are approximate). Holidays abroad and state or provincial holidays come from the open-source date-holidays dataset; the UK uses England's list, and Washington's Native American Heritage Day was added by hand. Observance months come from Wikipedia's <a href="https://en.wikipedia.org/wiki/List_of_month-long_observances" target="_blank" rel="noopener">list of month-long observances</a> and its list of US presidential proclamations. Sporting events come from league and NCAA announcements; dates marked projected are not yet announced. Astronomical events come from IMO, NAOJ and timeanddate.com eclipse lists; supermoons use the 90%-of-perigee rule. Same-day duplicates are merged into one entry; search still finds the other names. Categories were assigned by keyword and then reviewed by hand; a few days may still be misfiled.</p>
     <p class="sources">Future events subject to date confirmation and/or cancellation by the event organizer.</p>
@@ -1190,7 +1191,7 @@ const META={"years": [2027, 2028], "leadIn": {"i": -1, "name": "New Year's Eve"}
 // PTO-009: three scenarios and the theme are kept in this browser's localStorage. Nothing leaves the browser.
 // Several years in a row (META.years); day numbers count from Jan 1 of the first. Lead-in day before, lead-out days after: view only.
 // PTO-205: the publish label, written in by build/scripts/assemble.py from PTO_LABEL (tools/publish-prep). A build without one, the page test included, reads "dev".
-const BUILD_RAW = "v1.0.g", BUILD = BUILD_RAW[0] === "/" ? "dev" : BUILD_RAW;   // PTO-346: not shown on the page; publish-prep and tools/deploy check the label here
+const BUILD_RAW = "v1.1.b", BUILD = BUILD_RAW[0] === "/" ? "dev" : BUILD_RAW;   // PTO-346: not shown on the page; publish-prep and tools/deploy check the label here
 const YEARS = META.years, YEAR = YEARS[0], YLAST = YEARS[YEARS.length - 1];
 const D0 = new Date(YEAR, 0, 1);
 const NDAYS = Math.round((new Date(YLAST + 1, 0, 1) - D0) / 864e5), LEADOUT = META.leadOut;
@@ -1540,14 +1541,14 @@ function accrual() {
   return { pay, ahead, acc };
 }
 function buildMeter() {
-  $("meter").innerHTML = YEARS.map(y => `<div class="mgrp" id="mg${y}" role="group" aria-label="PTO balance ${y}"><span class="myr" id="myr${y}"></span><span class="mh" data-s="Days" id="mhg${y}">Days</span><span class="mh" data-s="Carry" id="mhc${y}">Carryover</span><span class="mh" data-s="Used">Selected</span><span class="mh" data-s="Left">Remaining</span>`
+  $("meter").innerHTML = YEARS.map(y => `<div class="mgrp" id="mg${y}" role="group" aria-label="PTO balance ${y}"><span class="myr" id="myr${y}"></span><span class="mh" data-s="Days" id="mhg${y}">Available</span><span class="mh" data-s="Carry" id="mhc${y}">Carryover</span><span class="mh" data-s="Used">Used</span><span class="mh" data-s="Left">Remaining</span>`
     + `<span class="cell entry" id="mcg${y}"></span><span class="cell entry" id="mcc${y}"></span><span class="cell"><span class="v" id="used${y}"></span></span><span class="cell big"><span class="v" id="left${y}"></span></span></div>`).join("");
 }
 function renderMeter() {
   const B = balance(), live = liveYears();
   const first = YEARS.find(y => live.includes(y) && YF.sug.has(y));   // PTO-274 (Lief, chat 61): only a year under another has its line and title
   for (const y of YEARS) { const b = B[y]; $("mg" + y).classList.toggle("gone", !live.includes(y) || !YF.sug.has(y)); $("myr" + y).textContent = y; $("myr" + y).hidden = y === first;   // PTO-184; PTO-272: in the PTO Days panel, a group per year shown
-    $("myr" + y).title = `PTO for ${y}${y === startYear() ? ", from " + idxShow(ST) : ""}. Type Days and Carryover in their boxes.`;
+    $("myr" + y).title = `PTO for ${y}${y === startYear() ? ", from " + idxShow(ST) : ""}. Type Available and Carryover in their boxes.`;
     $("used" + y).textContent = b.used + b.pre;   // PTO-153: pre-approved days count as selected
     $("used" + y).parentNode.title = b.pre ? `${plural(b.used, "day")} in this request and ${plural(b.pre, "pre-approved day")}` : ""; $("left" + y).textContent = b.left; $("left" + y).classList.toggle("over", b.left < 0); }
 }
@@ -2062,7 +2063,6 @@ const allOf = evs => ({ on: evs.length > 0 && evs.every(e => e.tier < T_OFF), eq
 // PTO-186, PTO-189 (Lief, chat 40): one line a row, date then name, no dot, no category, no month headings; and what is on the
 // calendar comes first, above a thin rule. TOPSET holds that first group as it stood when the list was opened, so a row does not
 // jump when its state changes (ux-invariants 4); it is rebuilt the next time the list opens. Current List ("sel") is all on.
-const CHIP_WORD = { [T_MAJOR]: "Maxxer", [T_ON]: "Cal" };   // Lief, chat 40: short words in the chip, which keeps one size
 const TOPSET = new Map();
 function topFirst(key, rows) { if (key === "sel") return [rows, 0];
   if (!TOPSET.has(key)) TOPSET.set(key, new Set(rows.filter(r => (visible(r[1]) ? r[1].tier ?? 3 : T_OFF) < T_OFF).map(r => keyOf(r[1]))));
@@ -2080,7 +2080,7 @@ function evList(el, level, key, rows0, empty, stf) {
     const t = visible(e) ? dispTier(e) : T_OFF, cat = e.top === "bank" ? US_HOL : e.path.split("/").slice(1).join(" \u203a ");
     if (cut && x++ === cut) { html += `<hr class="cut">`; if (!bar) { html += stBar(); bar = true; } }
     const cur = selDay === i && CUR === keyOf(e);
-    html += `<button type="button" data-i="${i}" data-k="${keyOf(e)}" class="t${t}${cur ? " cur" : ""}" title="${esc(e.n)}. ${ST_WORD(t)}${cat ? ". " + esc(cat) : ""}. ${cur ? "Click to change" : "Click to show this day; click again to change"}"><span class="dt">${dy(i)}</span><span class="en">${esc(e.n)}</span>${chipTag(e)}${cur ? `<span class="chg">${CHIP_WORD[t] || ST_WORD(t)} \u21bb</span>` : ""}<span class="ri">${iconFor(e) ? svgIcon(iconFor(e)) : ""}${solTag(e)}</span></button>`;
+    html += `<button type="button" data-i="${i}" data-k="${keyOf(e)}" class="t${t}${cur ? " cur" : ""}" title="${esc(e.n)}. ${ST_WORD(t)}${cat ? ". " + esc(cat) : ""}. ${cur ? "Click to change" : "Click to show this day; click again to change"}"><span class="dt">${dy(i)}</span><span class="en">${esc(e.n)}</span>${chipTag(e)}${cur ? `<span class="chg">${ST_WORD(t)} \u21bb</span>` : ""}<span class="ri">${iconFor(e) ? svgIcon(iconFor(e)) : ""}${solTag(e)}</span></button>`;
   }
   if (!bar && rows.length <= lim) html += `<hr class="cut">` + stBar();
   if (stf && SF.size && rows.length === cut) html += `<p class="note">No days for the states selected, in the years selected.</p>`;
@@ -2662,7 +2662,7 @@ function cardX(G, hd) {
   if (kind === "p") { const p = PERS.find(x => x.id === +G.key.split(":")[1]); if (!p) return;
     what = `Remove the reminder ${p.name}`; go = () => persDrop(p); }
   else { const c = claimOf(G.day); if (!c || c.k !== "e") return;
-    what = "Take this event off the planner (On Calendar)";
+    what = "Take this event from On Planner to On Calendar";   // PTO-336 (Lief, chat 79): one name per state
     go = () => { if (typeof c.id === "string") { cycDrop(null); US_CAL.add(c.id.slice(1)); } else { const e = BY_ID.get(c.id); if (e) setEv(e, T_ON); }
       treeDone(); }; }
   const x = document.createElement("button"); x.type = "button"; x.className = "x"; x.textContent = "\u00d7"; x.title = what; x.setAttribute("aria-label", `${what}: ${G.label}`);
@@ -3048,13 +3048,14 @@ function renderSum() {
   const offDays = bl.reduce((s, x) => s + (x.b - x.a + 1), 0);
   const stat = (n, w, cap) => `<span class="st"><span class="n">${n}</span><span class="l">${n === 1 ? w : w + "s"}${cap || ""}</span></span>`;
   const B2 = balance(), over = YEARS.filter(y => YF.sug.has(y) && B2[y].left < 0), AH = accrual().ahead, nAhead = [...AH].filter(inShown).length, nPto = [...PTO].filter(inShown).length;
-  sum.innerHTML = bl.length
-    ? stat(nPto, "PTO day") + stat(offDays, "day", " off") + stat(bl.length, "Break")
+  const rest = bl.length
+    ? stat(offDays, "day", " off") + stat(bl.length, "Break")
       + `<span class="st" title="Days off per PTO day"><span class="n">${mult(offDays, nPto)}</span><span class="l">per PTO day</span></span>`
       + (over.length ? `<span class="sub warn">${over.map(y => `${plural(-B2[y].left, "PTO day")} over your ${y} balance`).join(" \u00b7 ")}</span>` : "")
       + (nAhead ? `<span class="sub warn">${plural(nAhead, "PTO day")} ${nAhead === 1 ? "is" : "are"} ahead of accrual</span>` : "")
     : `<span class="sub">Pick a strategy in Auto Maxxer, or pick workdays on the calendar. Your totals show here.</span>`;   // PTO-335 (Lief, chat 77)
-  sum.classList.toggle("over", over.length > 0 || nAhead > 0); pd.innerHTML = sum.innerHTML; pd.classList.toggle("over", sum.classList.contains("over"));
+  sum.innerHTML = (bl.length ? stat(nPto, "PTO day", " used") : "") + rest; pd.innerHTML = rest;   // PTO-336 (Lief, chat 79): N PTO days used in the Print window's box, not in PTO Days (Used there)
+  sum.classList.toggle("over", over.length > 0 || nAhead > 0); pd.classList.toggle("over", sum.classList.contains("over"));
   for (const id of ["req-copy-me", "req-print-me"]) $(id).disabled = !bl.length;
 }
 const DFULL = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
@@ -3089,7 +3090,7 @@ const multTxt = (off, pto) => mult(off, pto).replace("×", "x");
 function planLines() {
   const bl = shownBreaks(); if (!bl.length) return [];
   const B = balance(), AH = accrual().ahead, acc = S.pin.mode === "accrued", off = bl.reduce((n, x) => n + (x.b - x.a + 1), 0), nP = [...PTO].filter(inShown).length;
-  const lines = ["My PTO plan", "", `${plural(nP, "PTO day")}: ${plural(off, "day")} off in ${plural(bl.length, "break")} (${multTxt(off, nP)} per PTO day)`];
+  const lines = ["My PTO plan", "", `${plural(nP, "PTO day")} used: ${plural(off, "day")} off in ${plural(bl.length, "break")} (${multTxt(off, nP)} per PTO day)`];
   for (const y of YEARS.filter(y => usedIn(y) && YF.sug.has(y))) {
     const over = B[y].left < 0 ? `${plural(-B[y].left, "PTO day")} over your ${y} balance` : "", part = startPart(y);
     const head = `${y} PTO${part ? ", from " + startLong() : ""}`, pre = B[y].pre ? `, ${B[y].pre} pre-approved` : "";
@@ -3136,7 +3137,8 @@ function openReq(at) { fillReq(); renderSum(); $("req-msg").textContent = "";
   REQ_FROM = document.activeElement && document.activeElement.closest("#menu") ? $("menu-b") : document.activeElement;   // PTO-023 (A3): focus goes back here on close
   const w = $("reqwin"); if (w.showModal) w.showModal(); else w.setAttribute("open", "");
   if (at) w.querySelector(`section[data-s="${at}"]`).scrollIntoView({ block: "start" }); }
-$("sumpd").addEventListener("click", () => openReq("me"));   // PTO-320: opens on PTO Request Details
+$("sumpd").addEventListener("click", () => openReq("me"));
+$("about-ver").textContent = BUILD;   // PTO-369 (Lief, chat 79): the version in About   // PTO-320: opens on PTO Request Details
 let REQ_FROM = null;
 const printOff = () => { document.body.classList.remove("printreq"); delete document.body.dataset.ps; };
 $("reqwin").addEventListener("close", () => { printOff(); const f = REQ_FROM; REQ_FROM = null; if (f && f.isConnected && f.offsetParent !== null) f.focus(); else $("menu-b").focus(); });
@@ -3683,7 +3685,7 @@ const sumShown = S => { if (!S.y) return S; let pto = 0, off = 0; for (const k o
 function paintTabs() {
   SCN_BTN.forEach((b, k) => {
     const L = SCN.list[k], on = k === SCN.cur, tgt = SCN.arm && !on;
-    const sub = tgt ? (L.data ? "Replace" : "Copy here") : !L.data ? "Empty" : L.sum ? `${sumShown(L.sum).pto} PTO · ${sumShown(L.sum).off} off` : "Saved";
+    const sub = tgt ? (L.data ? "Replace" : "Copy here") : !L.data ? "Empty" : L.sum ? `${plural(sumShown(L.sum).pto, "PTO day")} used · ${plural(sumShown(L.sum).off, "day")} off` : "Saved";
     const tip = tgt ? `Copy ${scnName(SCN.cur)} into ${scnName(k)}${L.data ? ", replacing what it holds" : ""}`
       : on ? `${scnName(k)}, showing now. Click to rename` : `Show ${scnName(k)}`;
     b.children[0].textContent = scnName(k); b.children[1].textContent = sub;
