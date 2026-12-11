@@ -2442,8 +2442,8 @@ const scnSerial = () => JSON.stringify({ v: 1, years: YEARS, cur: SCN.cur, theme
 // an interruption). It changes only if this browser refuses storage, because then it would be untrue.
 function scnNote(kept) {
   $("keepnote").textContent = kept
-    ? "Your three scenarios and the theme are kept in this browser only. Nothing is sent anywhere."
-    : "This browser is not keeping your scenarios, so they last only until this page is closed. Nothing is sent anywhere.";
+    ? "Nothing you enter is sent anywhere. Your three plans and the theme are kept in this browser only."
+    : "Nothing you enter is sent anywhere. This browser is not keeping your plans, so they last only until this page is closed.";
 }
 // PTO-240: another tab of the page may have changed the other two plans since this one last read them, so the stored
 // list is read first and only the plan on screen (with the theme and which plan shows) is written over it.
