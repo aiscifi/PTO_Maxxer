@@ -9,7 +9,7 @@ it at 60 lines. Last updated: 12/11/2026, chat 79 (v1.1.b).
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
 - Live version: **v1.1.b**, version id `1796999472-5371`. The next publish label is **v1.1.c** (the tracking version is 1.1 from chat 79).
-- Public site: https://ptomaxxer.com/ serves **v1.0.g** (`deploys.tsv`, 12/08/2026, chat 77; v1.0.f plus HSTS), with `build/static/` (FAQ, llms.txt, robots, sitemap, icons) and the typefaces and jsPDF as files of the host. "Publish" updates the artifact, "deploy" the site (skill `pto-deploy`).
+- Public site: https://ptomaxxer.com/ serves **v1.1.b** (`deploys.tsv`, 12/11/2026, chat 79), with `build/static/` (FAQ, llms.txt, robots, sitemap, icons, `_headers`) and the typefaces and jsPDF as files of the host. "Publish" updates the artifact, "deploy" the site (skill `pto-deploy`).
 - Every publish is in `publishes.tsv`. `v0.4.a` is the fallback page.
 
 ## Where the work stands
