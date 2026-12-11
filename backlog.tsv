@@ -3,6 +3,7 @@ PTO-045	Release	1.1		Open	backlog	Donations link (Ko-fi / GitHub Sponsors)	Low	L
 PTO-336	UX	1.1		In progress	backlog	One name per thing: the event states (On Planner, Maxxer, Cal), the PTO-day figures (Selected, used), Remaining and left				Chat 75 project review (docs/reviews/project-review-1.0.md), U9. Lief, chat 75: added			
 PTO-361	UX	1.1		Open	backlog	Event links reachable from within the tool: each event's source or search link opens from the Event Catalog and Day details				Lief, chat 78: all links accessible from within the tool; needs UI/UX effort. The display side of PTO-122			
 PTO-362	UX	1.1		Open	backlog	Event Catalog review: its UI/UX compared with the tool's other elements; the click-through is awkward, and other items				Lief, chat 78			
+PTO-369	UX	1.1		In progress	backlog	The version number in About							
 PTO-122	Calendar	2.0	1	Open	v2_3_features	Event provenance: origin search (done), license column (held), attribution list by source in Sources and Notes (PTO-156 merged), calendarr terms and DATA-SOURCES.md (PTO-026 merged)	High	High		Added by Lief, chat 20. Umbrella for the 0.7 data effort: re-source every entry independently of calendarr.	G5 Event catalog content	High	High
 PTO-023	UX	2.0		Open	v2_3_features	Full accessibility review	High	Medium	UX5	WCAG 2.1 AA pass over the whole page.	G7 Onboarding, accessibility and look	High	Low-Med
 PTO-034	Release	2.0		Open	v2_3_features	PWA / TWA packaging	Low-Med	Medium	R7	Native rewrite not warranted	G8 Platform	Medium	Low-Med
