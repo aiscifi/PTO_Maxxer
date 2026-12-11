@@ -353,14 +353,14 @@ function accrual() {
   return { pay, ahead, acc };
 }
 function buildMeter() {
-  $("meter").innerHTML = YEARS.map(y => `<div class="mgrp" id="mg${y}" role="group" aria-label="PTO balance ${y}"><span class="myr" id="myr${y}"></span><span class="mh" data-s="Days" id="mhg${y}">Days</span><span class="mh" data-s="Carry" id="mhc${y}">Carryover</span><span class="mh" data-s="Used">Selected</span><span class="mh" data-s="Left">Remaining</span>`
+  $("meter").innerHTML = YEARS.map(y => `<div class="mgrp" id="mg${y}" role="group" aria-label="PTO balance ${y}"><span class="myr" id="myr${y}"></span><span class="mh" data-s="Days" id="mhg${y}">Available</span><span class="mh" data-s="Carry" id="mhc${y}">Carryover</span><span class="mh" data-s="Used">Used</span><span class="mh" data-s="Left">Remaining</span>`
     + `<span class="cell entry" id="mcg${y}"></span><span class="cell entry" id="mcc${y}"></span><span class="cell"><span class="v" id="used${y}"></span></span><span class="cell big"><span class="v" id="left${y}"></span></span></div>`).join("");
 }
 function renderMeter() {
   const B = balance(), live = liveYears();
   const first = YEARS.find(y => live.includes(y) && YF.sug.has(y));   // PTO-274 (Lief, chat 61): only a year under another has its line and title
   for (const y of YEARS) { const b = B[y]; $("mg" + y).classList.toggle("gone", !live.includes(y) || !YF.sug.has(y)); $("myr" + y).textContent = y; $("myr" + y).hidden = y === first;   // PTO-184; PTO-272: in the PTO Days panel, a group per year shown
-    $("myr" + y).title = `PTO for ${y}${y === startYear() ? ", from " + idxShow(ST) : ""}. Type Days and Carryover in their boxes.`;
+    $("myr" + y).title = `PTO for ${y}${y === startYear() ? ", from " + idxShow(ST) : ""}. Type Available and Carryover in their boxes.`;
     $("used" + y).textContent = b.used + b.pre;   // PTO-153: pre-approved days count as selected
     $("used" + y).parentNode.title = b.pre ? `${plural(b.used, "day")} in this request and ${plural(b.pre, "pre-approved day")}` : ""; $("left" + y).textContent = b.left; $("left" + y).classList.toggle("over", b.left < 0); }
 }
@@ -1861,7 +1861,7 @@ function renderSum() {
   const stat = (n, w, cap) => `<span class="st"><span class="n">${n}</span><span class="l">${n === 1 ? w : w + "s"}${cap || ""}</span></span>`;
   const B2 = balance(), over = YEARS.filter(y => YF.sug.has(y) && B2[y].left < 0), AH = accrual().ahead, nAhead = [...AH].filter(inShown).length, nPto = [...PTO].filter(inShown).length;
   sum.innerHTML = bl.length
-    ? stat(nPto, "PTO day") + stat(offDays, "day", " off") + stat(bl.length, "Break")
+    ? stat(offDays, "day", " off") + stat(bl.length, "Break")
       + `<span class="st" title="Days off per PTO day"><span class="n">${mult(offDays, nPto)}</span><span class="l">per PTO day</span></span>`
       + (over.length ? `<span class="sub warn">${over.map(y => `${plural(-B2[y].left, "PTO day")} over your ${y} balance`).join(" \u00b7 ")}</span>` : "")
       + (nAhead ? `<span class="sub warn">${plural(nAhead, "PTO day")} ${nAhead === 1 ? "is" : "are"} ahead of accrual</span>` : "")
@@ -1901,7 +1901,7 @@ const multTxt = (off, pto) => mult(off, pto).replace("×", "x");
 function planLines() {
   const bl = shownBreaks(); if (!bl.length) return [];
   const B = balance(), AH = accrual().ahead, acc = S.pin.mode === "accrued", off = bl.reduce((n, x) => n + (x.b - x.a + 1), 0), nP = [...PTO].filter(inShown).length;
-  const lines = ["My PTO plan", "", `${plural(nP, "PTO day")}: ${plural(off, "day")} off in ${plural(bl.length, "break")} (${multTxt(off, nP)} per PTO day)`];
+  const lines = ["My PTO plan", "", `${plural(nP, "PTO day")} used: ${plural(off, "day")} off in ${plural(bl.length, "break")} (${multTxt(off, nP)} per PTO day)`];
   for (const y of YEARS.filter(y => usedIn(y) && YF.sug.has(y))) {
     const over = B[y].left < 0 ? `${plural(-B[y].left, "PTO day")} over your ${y} balance` : "", part = startPart(y);
     const head = `${y} PTO${part ? ", from " + startLong() : ""}`, pre = B[y].pre ? `, ${B[y].pre} pre-approved` : "";
@@ -1948,7 +1948,8 @@ function openReq(at) { fillReq(); renderSum(); $("req-msg").textContent = "";
   REQ_FROM = document.activeElement && document.activeElement.closest("#menu") ? $("menu-b") : document.activeElement;   // PTO-023 (A3): focus goes back here on close
   const w = $("reqwin"); if (w.showModal) w.showModal(); else w.setAttribute("open", "");
   if (at) w.querySelector(`section[data-s="${at}"]`).scrollIntoView({ block: "start" }); }
-$("sumpd").addEventListener("click", () => openReq("me"));   // PTO-320: opens on PTO Request Details
+$("sumpd").addEventListener("click", () => openReq("me"));
+$("about-ver").textContent = BUILD;   // PTO-369 (Lief, chat 79): the version in About   // PTO-320: opens on PTO Request Details
 let REQ_FROM = null;
 const printOff = () => { document.body.classList.remove("printreq"); delete document.body.dataset.ps; };
 $("reqwin").addEventListener("close", () => { printOff(); const f = REQ_FROM; REQ_FROM = null; if (f && f.isConnected && f.offsetParent !== null) f.focus(); else $("menu-b").focus(); });
@@ -2495,7 +2496,7 @@ const sumShown = S => { if (!S.y) return S; let pto = 0, off = 0; for (const k o
 function paintTabs() {
   SCN_BTN.forEach((b, k) => {
     const L = SCN.list[k], on = k === SCN.cur, tgt = SCN.arm && !on;
-    const sub = tgt ? (L.data ? "Replace" : "Copy here") : !L.data ? "Empty" : L.sum ? `${sumShown(L.sum).pto} PTO · ${sumShown(L.sum).off} off` : "Saved";
+    const sub = tgt ? (L.data ? "Replace" : "Copy here") : !L.data ? "Empty" : L.sum ? `${plural(sumShown(L.sum).pto, "PTO day")} used · ${plural(sumShown(L.sum).off, "day")} off` : "Saved";
     const tip = tgt ? `Copy ${scnName(SCN.cur)} into ${scnName(k)}${L.data ? ", replacing what it holds" : ""}`
       : on ? `${scnName(k)}, showing now. Click to rename` : `Show ${scnName(k)}`;
     b.children[0].textContent = scnName(k); b.children[1].textContent = sub;
