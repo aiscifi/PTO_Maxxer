@@ -2438,13 +2438,6 @@ function applyScenario(d) {
   viewYears(ST !== null ? [startYear()] : [...YS]); selDay = homeDay(); PGL.clear(); KEEP.clear(); prune(); renderStart(); renderSchedule(); ptoChanged(); filtersChanged(); requestAnimationFrame(startShow);
 }
 const scnSerial = () => JSON.stringify({ v: 1, years: YEARS, cur: SCN.cur, theme: ROOT.dataset.theme || null, list: SCN.list });
-// The one line at the foot of the page that says what is kept (Lief, chat 13: a disclaimer, never
-// an interruption). It changes only if this browser refuses storage, because then it would be untrue.
-function scnNote(kept) {
-  $("keepnote").textContent = kept
-    ? "Nothing you enter is sent anywhere. Your three plans and the theme are kept in this browser only."
-    : "Nothing you enter is sent anywhere. This browser is not keeping your plans, so they last only until this page is closed.";
-}
 // PTO-240: another tab of the page may have changed the other two plans since this one last read them, so the stored
 // list is read first and only the plan on screen (with the theme and which plan shows) is written over it.
 const scnStored = () => { let o = null; try { o = JSON.parse(localStorage.getItem(SCN_KEY)); } catch (e) { o = null; } return o && o.v === 1 && Array.isArray(o.list) ? o : null; };
@@ -2461,7 +2454,7 @@ function scnWrite() {
   if (scnMine() === SCN.last) return;
   const o = scnStored(); if (o) SCN.list.forEach((L, k) => { if (k !== SCN.cur) scnTake(L, o.list[k]); });
   SCN.last = scnMine();
-  try { localStorage.setItem(SCN_KEY, scnSerial()); scnNote(true); } catch (e) { scnNote(false); }
+  try { localStorage.setItem(SCN_KEY, scnSerial()); } catch (e) {}
 }
 // Fold what is on screen into the current scenario, then write. A scenario identical to the
 // defaults is stored as nothing at all, which is what "Empty" on its tab means.
@@ -2473,7 +2466,7 @@ function scnKeep() {
 }
 function scnLoad() {
   let raw = null, o = null;
-  try { raw = localStorage.getItem(SCN_KEY); scnNote(true); } catch (e) { scnNote(false); }
+  try { raw = localStorage.getItem(SCN_KEY); } catch (e) {}
   try { o = raw && JSON.parse(raw); } catch (e) { o = null; }
   if (!o || o.v !== 1 || !Array.isArray(o.list)) return;
   SCN.list.forEach((L, k) => scnTake(L, o.list[k]));
@@ -2599,7 +2592,7 @@ function openTake(o, name) {
   SCN.cur = [0, 1, 2].includes(o.cur) ? o.cur : 0;
   if (o.theme === "dark" || o.theme === "light") { ROOT.dataset.theme = o.theme; paintTheme(); }
   try { applyScenario(SCN.list[SCN.cur].data); } catch (e) { applyScenario(null); }
-  SCN.last = scnMine(); try { localStorage.setItem(SCN_KEY, scnSerial()); scnNote(true); } catch (e) { scnNote(false); }   // not scnWrite: it would take the other plans back from storage
+  SCN.last = scnMine(); try { localStorage.setItem(SCN_KEY, scnSerial()); } catch (e) {}   // not scnWrite: it would take the other plans back from storage
   paintTabs(); cmpSay(`Opened ${name}.`);
 }
 $("open-ok").addEventListener("click", ev => { ev.stopPropagation(); const p = openPend; openUnask(); if (p) openTake(p.o, p.name); });
