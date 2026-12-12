@@ -1843,3 +1843,4 @@ n	action	event	name	to	value	decided	note
 1836	drop	E02679	National Pennsylvania Day			Lief, chat 77 (PTO-122)	created by a paid registry; no other origin (B)
 1837	drop	E02261	National Heroes’ Day			Lief, chat 77 (PTO-122)	created by a paid registry; aggregator only (B)
 1838	drop	E00286	National Grateful Patient Day			Lief, chat 77 (PTO-122)	credited to a paid registry; no other origin (B)
+1839	rename	E05946	Luther Burbank birthday / Arbor Day	Arbor Day / Luther Burbank birthday		Lief, chat 80 (PTO-378)	Arbor Day first; the old name stays an alias

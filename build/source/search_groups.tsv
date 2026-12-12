@@ -1,0 +1,6 @@
+# PTO-378 (Lief, chat 80): a catalog search lists each of these state observances under the national event named in `under`,
+# indented, with the state observances that carry the national name itself. Read by taxonomy.py into META.groups.
+name	under
+Arbor and Bird Day	Arbor Day
+Arbor Week	Arbor Day
+Arbor Day / Luther Burbank birthday	Arbor Day

@@ -96,6 +96,8 @@ const linkOf = e => (e.bank ? LINKS[String(BANK_BY_ID[e.bank].of).replace(/\d+$/
 // Wikipedia opens in the page's theme: explicit light/dark when the viewer chose one, otherwise automatic (follows the device).
 const wikiTheme = () => { const t = document.documentElement.dataset.theme; return t === "dark" ? 1 : t === "light" ? 0 : 2; };
 const themed = url => /^https:\/\/[a-z]+\.(m\.)?wikipedia\.org\//.test(url) ? url + (url.includes("?") ? "&" : "?") + `vectornightmode=${wikiTheme()}&minervanightmode=${wikiTheme()}` : url;
+// PTO-381: an outside page as the new-tab mark (#i-ext, the menu's Ko-fi mark)
+const extLink = (l, name) => `<a class="ext" href="${esc(themed(l.url))}" target="_blank" rel="noopener noreferrer" title="${esc(l.label)} (opens a new tab)" aria-label="${esc(name)}: ${esc(l.label)} (opens a new tab)"><svg class="i" aria-hidden="true"><use href="#i-ext"/></svg></a>`;
 const aLink = (l, text) => `<a href="${esc(themed(l.url))}" target="_blank" rel="noopener noreferrer" title="${esc(l.label)}">${text}</a>`;
 
 // ---------- state (the scenario on screen; kept by the scenarios section at the end) ----------
@@ -1219,13 +1221,14 @@ function renderDetail() {
   // One link per item: the name itself (links.tsv). Opens in a new tab.
   const stw = e => ST_WORD(visible(e) ? dispTier(e) : T_OFF);
   const li = (e, x) => { const ic = iconFor(e), l = linkOf(e), can = e instanceof Ent, mk = CUR !== null && CURD === i && keyOf(e) === CUR;   // PTO-181: the row marked in an Events list
-    return `<li class="t${visible(e) ? dispTier(e) : e.tier ?? 3}${can ? " step" : ""}${mk ? " cur" : ""}"${can ? ` data-ev="${e.id}"` : ""}${e.al ? ` title="Also listed as: ${esc(e.al.join("; "))}"` : ""}><span class="sw" style="--c:var(${TOPC[e.top]})"></span><span class="en">${ic ? svgIcon(ic) : ""}${l ? aLink(l, esc(e.n)) : esc(e.n)}${srcTag(e)}</span>${e.pers ? "" : can ? `<button type="button" class="stw" title="Click to step: ${stepsOf(e)}">${stw(e)}</button>` : `<span class="stw">${stw(e)}</span>`}</li>`; };
+    return `<li class="t${visible(e) ? dispTier(e) : e.tier ?? 3}${can ? " step" : ""}${mk ? " cur" : ""}"${can ? ` data-ev="${e.id}"` : ""}${e.al ? ` title="Also listed as: ${esc(e.al.join("; "))}"` : ""}><span class="sw" style="--c:var(${TOPC[e.top]})"></span><span class="en">${ic ? svgIcon(ic) : ""}<span class="nm">${esc(e.n)}</span>${l ? extLink(l, e.n) : ""}${srcTag(e)}</span>${e.pers ? "" : can ? `<button type="button" class="stw" title="Click to step: ${stepsOf(e)}">${stw(e)}</button>` : `<span class="stw">${stw(e)}</span>`}</li>`; };
   el.innerHTML = `${vis.length || hid.length ? "" : `<p class="pnote">No events on this day.</p>`}${vis.length ? `<ul class="evs">${vis.map(li).join("")}</ul>` : ""}
     ${hid.length ? `${vis.length ? `<hr class="more-cut">` : ""}<h4 class="more-h">Not on calendar</h4><ul class="evs">${hid.map(li).join("")}</ul>` : ""}`;
   // PTO-174 (Lief, chat 37), PTO-190: a click steps one event: Off, On calendar, Major, Official, Off.
-  // PTO-261 (Lief, chat 77, option 1): the state word is the one control that steps; the name is only a link (or plain text).
-  el.querySelectorAll("li.step button.stw").forEach(b => b.addEventListener("click", () => {
-    stepEv(BY_ID.get(+b.closest("li").dataset.ev), i => i === selDay); treeDone(); }));
+  // PTO-381 (Lief, chat 80; was PTO-261 option 1): a click anywhere on the row steps it, the pill included; the new-tab mark after
+  // the name is the one place that opens the outside page, and it does not step.
+  el.querySelectorAll("li.step").forEach(r => r.addEventListener("click", ev => { if (ev.target.closest("a")) return;
+    stepEv(BY_ID.get(+r.dataset.ev), i => i === selDay); treeDone(); }));
 }
 
 // ---------- suggestions: ONE engine (PTO-104), an ADDITIVE TWO-SIDED LADDER (PTO-117) ----------
@@ -2062,10 +2065,12 @@ function calFile(kind) {
 for (const [id, k] of [["cal-ics", "ics"], ["cal-gcsv", "gcsv"]]) $(id).addEventListener("click", () => calFile(k));
 // ---------- search ----------
 const ALL = []; BYDAY.forEach((day, k) => day.forEach(e => ALL.push({ i: k - OFF, e, k: (e.n + " " + (e.al || []).join(" ") + " " + (e.plF || e.plS || placeOf(e))).toLowerCase() })));
-// PTO-378 (Lief, chat 80): where the results hold a national event and state observances of the same name, the national dates
+// PTO-378 (Lief, chat 80): where the results hold a national event and state observances of the same name (or of a name
+// search_groups.tsv puts under it), the national dates
 // come first and the state ones follow, indented, all at the place of the first of them; the rest keep the date order.
 function grp(hits) {
-  const nm = h => h.e instanceof Ent ? h.e.n.toLowerCase() : null, nat = new Set(hits.filter(h => nm(h) && !h.e.pl).map(nm));
+  // search_groups.tsv: other names under a national one
+  const nm = h => h.e instanceof Ent ? (META.groups[h.e.n] || h.e.n).toLowerCase() : null, nat = new Set(hits.filter(h => nm(h) && !h.e.pl).map(nm));
   const st = new Set(hits.filter(h => nm(h) && h.e.pl && nat.has(nm(h))).map(nm)), out = [], done = new Set();
   for (const h of hits) { const n = nm(h);
     if (!st.has(n)) { out.push(h); continue; }
