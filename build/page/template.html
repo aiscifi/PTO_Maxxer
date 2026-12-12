@@ -427,6 +427,13 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .sel-list.in-tree { max-height: none; overflow: visible; margin: 0 0 6px; padding-left: 6px; } .sel-list.in-tree.l1 { padding-left: 24px; } .sel-list.in-tree.l2 { padding-left: 42px; }
 /* PTO-186, PTO-189 (Lief, chat 40): one line a row -- date, name, tags, chip, icons; a thin rule under what is on the calendar */
 .sel-list.in-tree button { display: flex; gap: 10px; align-items: baseline; padding: 3px 4px; }
+/* PTO-382 (Lief, chat 80): an event row as a Day details row, in the catalog header's pill shape, 13px, 3px 10px 3px 6px */
+.sel-list.in-tree .row { display: flex; gap: 8px; align-items: baseline; padding: 3px 10px 3px 6px; border-radius: 999px; font-size: 13px; cursor: pointer; }
+.sel-list.in-tree .row.cur { background: var(--bg); } .sel-list.in-tree .row.t1 { box-shadow: inset 0 0 0 1px var(--muted); }
+.sel-list.in-tree .row .ic, .evs .ic { flex: none; width: 14px; display: inline-flex; justify-content: center; } .sel-list.in-tree .row .ic .i, .evs .ic .i { margin: 0; }
+.sel-list.in-tree .row .stw { flex: none; margin-left: auto; text-align: center; cursor: pointer; white-space: nowrap; }
+.sel-list.in-tree .row .ext { flex: none; width: 14px; color: var(--muted); line-height: 1; text-align: right; } .sel-list.in-tree .row a.ext:hover, .sel-list.in-tree .row a.ext:focus-visible { color: var(--ink); }
+.sel-list.in-tree .row a.ext .i { width: 12px; height: 12px; margin: 0; color: inherit; vertical-align: -1px; }
 .sel-list.in-tree .dt { flex: none; width: 46px; white-space: nowrap; } .sel-list.in-tree.yr .dt { width: 88px; }
 .sel-list.in-tree .en { flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sel-list.in-tree .src { flex: none; max-width: 7em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }   /* PTO-220: a long label is cut, not the name; its hover title has it whole */ .sel-list.in-tree .ri { margin-left: auto; } .sel-list.in-tree .chg { margin-left: auto; flex: none; width: 106px; box-sizing: border-box; text-align: center; white-space: nowrap; } .sel-list.in-tree .chg + .ri { margin-left: 0; }   /* the chip is one size and sits against the icons */
@@ -822,16 +829,16 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .more-cut { border: 0; border-top: 1px solid var(--line); margin: 12px 0 0; }   /* PTO-376: the rule of hr.cut, above Not on calendar */
 .more-h { margin: 12px 0 0; font-family: var(--f-body); font-size: 12px; font-weight: 600; color: var(--muted); }
 .evs { margin: 6px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 3px; }
-.evs li { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto 14px; gap: 8px; align-items: baseline; font-size: 13px; border-radius: 4px; padding: 1px 4px; }
+.evs li { display: grid; grid-template-columns: 10px 14px minmax(0, 1fr) auto 14px; gap: 8px; align-items: baseline; font-size: 13px; border-radius: 999px; padding: 3px 10px 3px 6px; }   /* PTO-382: the catalog header pill: its padding and shape; the icon in a slot of its own, the text at one place */
 /* PTO-261 (Lief, chat 77, option 1): the row no longer steps; its state word is a cycling pill (patterns row 14) */
-.evs button.stw { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 1px 7px; min-width: calc(8ch + 16px); text-align: center; cursor: pointer; font-weight: 600; }   /* PTO-376: one width for Off, Calendar, Maxxer, Holiday (ux-invariants 4) */
-.evs button.stw:hover { border-color: var(--ink); color: var(--ink); } .evs button.stw:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.evs button.stw, .sel-list.in-tree .row .stw { border: 0; background: none; color: var(--muted); font-family: var(--f-data); font-size: 11px; padding: 1px 0; min-width: 8ch; text-align: center; cursor: pointer; font-weight: 600; }   /* PTO-376: one width for Off, Calendar, Maxxer, Holiday (ux-invariants 4) */
+.evs button.stw:hover, .sel-list.in-tree .row .stw:hover { color: var(--ink); } .evs button.stw:focus-visible, .sel-list.in-tree .row .stw:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }   /* PTO-382: no outline on the pill; the row has it */
 .evs li.cur, .evs li.cur:hover { background: var(--bg); box-shadow: inset 0 0 0 1px var(--ink); }
 /* PTO-380 (Lief, chat 80): an event row in the Event Catalog and in Day details answers the pointer with an outline (the 1px ink of a
    catalog header's hover, drawn inside so the row does not move; ux-invariants 4); the marked row keeps its fill. Pointer screens only:
    a tap leaves no outline behind. */
 @media (hover: hover) {
-  .sel-list.in-tree button:hover { background: none; box-shadow: inset 0 0 0 1px var(--ink); } .sel-list.in-tree button.cur:hover { background: var(--bg); }
+  .sel-list.in-tree .row:hover { box-shadow: inset 0 0 0 1px var(--ink); }
   .evs li:hover { box-shadow: inset 0 0 0 1px var(--ink); }
 }   /* PTO-181: the event marked in an Events list, the outline of the last row clicked */
 .evs li.t4 .sw { background: none !important; box-shadow: inset 0 0 0 1.500px var(--muted); } .evs li.t2 .en { font-weight: 700; } .evs li.t1 .en { font-weight: 700; }

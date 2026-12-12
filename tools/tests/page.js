@@ -145,8 +145,8 @@ const CASES = {
     return F; },
   "N7 (E7) a US holiday through Off, On Calendar and On Planner; the centre; the calendar": () => {
     T.reset(); const h = BANK.find(x => x.i === mlk), key = "b" + h.id, M1 = { off: 3, when: "Jan 16 - Jan 18", pto: 1, ratio: "3", on: true, rest: false };
-    const step = () => { if (!document.querySelector(`#tree .sel-list button[data-k="${key}"]`)) $("cat-us-hol").click(); const b = () => document.querySelector(`#tree .sel-list button[data-k="${key}"]`); if (!(selDay === mlk && CUR === key)) b().click(); b().click(); };
-    const word = () => { const b = document.querySelector(`#tree .sel-list button[data-k="${key}"]`); return b ? /\. (Holiday|Maxxer|Calendar|Off)\./.exec(b.title)[1] : null; };
+    const step = () => { if (!document.querySelector(`#tree .sel-list .row[data-k="${key}"]`)) $("cat-us-hol").click(); const b = () => document.querySelector(`#tree .sel-list .row[data-k="${key}"]`); b().click(); };
+    const word = () => { const b = document.querySelector(`#tree .sel-list .row[data-k="${key}"]`); return b ? /\. (Holiday|Maxxer|Calendar|Off)\./.exec(b.title)[1] : null; };
     eq("start", word() || "Holiday", "Holiday"); step(); eq("Off", word(), "Off"); eq("Off, a workday", isWork(mlk), true); step(); eq("On Calendar", word(), "Calendar"); eq("On Calendar, PTO", T.pto(), "");
     step(); eq("On Planner", word(), "Maxxer"); eq("On Planner, PTO", T.pto(), "01/18"); is("On Planner", mlk, M1); inv("On Planner");
     T.centre(T.card(mlk)); eq("centre, PTO", T.pto(), ""); is("centre", mlk, { on: false, rest: true }); inv("centre");
