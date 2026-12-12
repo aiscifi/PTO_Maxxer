@@ -444,6 +444,13 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .sel-list.in-tree { max-height: none; overflow: visible; margin: 0 0 6px; padding-left: 6px; } .sel-list.in-tree.l1 { padding-left: 24px; } .sel-list.in-tree.l2 { padding-left: 42px; }
 /* PTO-186, PTO-189 (Lief, chat 40): one line a row -- date, name, tags, chip, icons; a thin rule under what is on the calendar */
 .sel-list.in-tree button { display: flex; gap: 10px; align-items: baseline; padding: 3px 4px; }
+/* PTO-382 (Lief, chat 80): an event row as a Day details row, in the catalog header's pill shape, 13px, 3px 10px 3px 6px */
+.sel-list.in-tree .row { display: flex; gap: 8px; align-items: baseline; padding: 3px 10px 3px 6px; border-radius: 999px; font-size: 13px; cursor: pointer; }
+.sel-list.in-tree .row.cur { background: var(--bg); } .sel-list.in-tree .row.t1 { box-shadow: inset 0 0 0 1px var(--muted); }
+.sel-list.in-tree .row .ic, .evs .ic { flex: none; width: 14px; display: inline-flex; justify-content: center; } .sel-list.in-tree .row .ic .i, .evs .ic .i { margin: 0; }
+.sel-list.in-tree .row .stw { flex: none; margin-left: auto; text-align: center; cursor: pointer; white-space: nowrap; }
+.sel-list.in-tree .row .ext { flex: none; width: 14px; color: var(--muted); line-height: 1; text-align: right; } .sel-list.in-tree .row a.ext:hover, .sel-list.in-tree .row a.ext:focus-visible { color: var(--ink); }
+.sel-list.in-tree .row a.ext .i { width: 12px; height: 12px; margin: 0; color: inherit; vertical-align: -1px; }
 .sel-list.in-tree .dt { flex: none; width: 46px; white-space: nowrap; } .sel-list.in-tree.yr .dt { width: 88px; }
 .sel-list.in-tree .en { flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sel-list.in-tree .src { flex: none; max-width: 7em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }   /* PTO-220: a long label is cut, not the name; its hover title has it whole */ .sel-list.in-tree .ri { margin-left: auto; } .sel-list.in-tree .chg { margin-left: auto; flex: none; width: 106px; box-sizing: border-box; text-align: center; white-space: nowrap; } .sel-list.in-tree .chg + .ri { margin-left: 0; }   /* the chip is one size and sits against the icons */
@@ -839,16 +846,16 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .more-cut { border: 0; border-top: 1px solid var(--line); margin: 12px 0 0; }   /* PTO-376: the rule of hr.cut, above Not on calendar */
 .more-h { margin: 12px 0 0; font-family: var(--f-body); font-size: 12px; font-weight: 600; color: var(--muted); }
 .evs { margin: 6px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 3px; }
-.evs li { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto 14px; gap: 8px; align-items: baseline; font-size: 13px; border-radius: 4px; padding: 1px 4px; }
+.evs li { display: grid; grid-template-columns: 10px 14px minmax(0, 1fr) auto 14px; gap: 8px; align-items: baseline; font-size: 13px; border-radius: 999px; padding: 3px 10px 3px 6px; }   /* PTO-382: the catalog header pill: its padding and shape; the icon in a slot of its own, the text at one place */
 /* PTO-261 (Lief, chat 77, option 1): the row no longer steps; its state word is a cycling pill (patterns row 14) */
-.evs button.stw { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 1px 7px; min-width: calc(8ch + 16px); text-align: center; cursor: pointer; font-weight: 600; }   /* PTO-376: one width for Off, Calendar, Maxxer, Holiday (ux-invariants 4) */
-.evs button.stw:hover { border-color: var(--ink); color: var(--ink); } .evs button.stw:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.evs button.stw, .sel-list.in-tree .row .stw { border: 0; background: none; color: var(--muted); font-family: var(--f-data); font-size: 11px; padding: 1px 0; min-width: 8ch; text-align: center; cursor: pointer; font-weight: 600; }   /* PTO-376: one width for Off, Calendar, Maxxer, Holiday (ux-invariants 4) */
+.evs button.stw:hover, .sel-list.in-tree .row .stw:hover { color: var(--ink); } .evs button.stw:focus-visible, .sel-list.in-tree .row .stw:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }   /* PTO-382: no outline on the pill; the row has it */
 .evs li.cur, .evs li.cur:hover { background: var(--bg); box-shadow: inset 0 0 0 1px var(--ink); }
 /* PTO-380 (Lief, chat 80): an event row in the Event Catalog and in Day details answers the pointer with an outline (the 1px ink of a
    catalog header's hover, drawn inside so the row does not move; ux-invariants 4); the marked row keeps its fill. Pointer screens only:
    a tap leaves no outline behind. */
 @media (hover: hover) {
-  .sel-list.in-tree button:hover { background: none; box-shadow: inset 0 0 0 1px var(--ink); } .sel-list.in-tree button.cur:hover { background: var(--bg); }
+  .sel-list.in-tree .row:hover { box-shadow: inset 0 0 0 1px var(--ink); }
   .evs li:hover { box-shadow: inset 0 0 0 1px var(--ink); }
 }   /* PTO-181: the event marked in an Events list, the outline of the last row clicked */
 .evs li.t4 .sw { background: none !important; box-shadow: inset 0 0 0 1.500px var(--muted); } .evs li.t2 .en { font-weight: 700; } .evs li.t1 .en { font-weight: 700; }
@@ -1224,7 +1231,7 @@ const META={"years": [2027, 2028], "leadIn": {"i": -1, "name": "New Year's Eve"}
 // PTO-009: three scenarios and the theme are kept in this browser's localStorage. Nothing leaves the browser.
 // Several years in a row (META.years); day numbers count from Jan 1 of the first. Lead-in day before, lead-out days after: view only.
 // PTO-205: the publish label, written in by build/scripts/assemble.py from PTO_LABEL (tools/publish-prep). A build without one, the page test included, reads "dev".
-const BUILD_RAW = "v1.1.n", BUILD = BUILD_RAW[0] === "/" ? "dev" : BUILD_RAW;   // PTO-346: not shown on the page; publish-prep and tools/deploy check the label here
+const BUILD_RAW = "v1.1.o", BUILD = BUILD_RAW[0] === "/" ? "dev" : BUILD_RAW;   // PTO-346: not shown on the page; publish-prep and tools/deploy check the label here
 const YEARS = META.years, YEAR = YEARS[0], YLAST = YEARS[YEARS.length - 1];
 const D0 = new Date(YEAR, 0, 1);
 const NDAYS = Math.round((new Date(YLAST + 1, 0, 1) - D0) / 864e5), LEADOUT = META.leadOut;
@@ -2073,8 +2080,9 @@ const dispTier = e => { const t = e.tier ?? T_ON; if (t !== T_MAJOR) return t; c
 // PTO-376 (Lief, chat 80): on a day that is already a holiday (a US holiday that is on, or another event at Holiday), an event steps
 // Off, Calendar, Off: no Maxxer, no Holiday. The day is the one open in Day details, which is also the marked row's day in a list.
 const holHeld = (i, e) => i !== null && (!!bankAt(i) || (OFFEV.has(i) && OFFEV.get(i).id !== e.id));
-const stepsOf = e => NO_MAJOR.has(topOf(e.home)) || holHeld(selDay, e) ? "Off, Calendar" : "Off, Calendar, Maxxer, Holiday";
-function stepEv(e, days) { const t = e.tier, major = !NO_MAJOR.has(topOf(e.home)) && !holHeld(selDay, e);
+// PTO-382: the day is the row's own in the Event Catalog, the open day in Day details.
+const stepsOf = (e, at = selDay) => NO_MAJOR.has(topOf(e.home)) || holHeld(at, e) ? "Off, Calendar" : "Off, Calendar, Maxxer, Holiday";
+function stepEv(e, days, at = selDay) { const t = e.tier, major = !NO_MAJOR.has(topOf(e.home)) && !holHeld(at, e);
   if (t === T_MAJOR && evAtRest(e.id)) { let n = 0; for (const i of DAYS_OF.get(e.id) || []) if (days(i) && anchorTake(i, "e", e.id)) n++; if (n) return T_MAJOR; }   // E5: On Planner with no PTO day reads On Calendar; the next step takes the day
   const v = t >= T_OFF ? T_ON : t === T_ON ? (major ? T_MAJOR : T_OFF) : t === T_MAJOR && major ? T_OFFICIAL : T_OFF;
   setEv(e, v);
@@ -2118,8 +2126,10 @@ function evList(el, level, key, rows0, empty, stf) {
   for (const [i, e] of rows.slice(0, lim)) {
     const t = visible(e) ? dispTier(e) : T_OFF, cat = e.top === "bank" ? US_HOL : e.path.split("/").slice(1).join(" \u203a ");
     if (cut && x++ === cut) { html += `<hr class="cut">`; if (!bar) { html += stBar(); bar = true; } }
-    const cur = selDay === i && CUR === keyOf(e);
-    html += `<button type="button" data-i="${i}" data-k="${keyOf(e)}" class="t${t}${cur ? " cur" : ""}" title="${esc(e.n)}. ${ST_WORD(t)}${cat ? ". " + esc(cat) : ""}. ${cur ? "Click to change" : "Click to show this day; click again to change"}"><span class="dt">${dy(i)}</span><span class="en">${esc(e.n)}</span>${chipTag(e)}${cur ? `<span class="chg">${ST_WORD(t)} \u21bb</span>` : ""}<span class="ri">${iconFor(e) ? svgIcon(iconFor(e)) : ""}${solTag(e)}</span></button>`;
+    // PTO-382 (Lief, chat 80): a row as a Day details row: the icon in a slot of its own before the text, the state pill, the
+    // new-tab mark right of it; a click anywhere on the row steps it (the mark opens its page) and moves the calendar to the day.
+    const cur = selDay === i && CUR === keyOf(e), ic = iconFor(e), l = linkOf(e), steps = e instanceof Ent ? stepsOf(e, i) : "Off, Calendar, Maxxer, Holiday";
+    html += `<div class="row t${t}${cur ? " cur" : ""}" data-i="${i}" data-k="${keyOf(e)}" title="${esc(e.n)}. ${ST_WORD(t)}${cat ? ". " + esc(cat) : ""}"><span class="ic">${ic ? svgIcon(ic) : ""}</span><span class="dt">${dy(i)}</span><span class="en">${esc(e.n)}</span>${solTag(e)}${chipTag(e)}<button type="button" class="stw" title="Click to step: ${steps}">${ST_WORD(t)}</button>${l ? extLink(l, e.n) : `<span class="ext"></span>`}</div>`;
   }
   if (!bar && rows.length <= lim) html += `<hr class="cut">` + stBar();
   if (stf && SF.size && rows.length === cut) html += `<p class="note">No days for the states selected, in the years selected.</p>`;
@@ -2127,8 +2137,8 @@ function evList(el, level, key, rows0, empty, stf) {
   if (rows.length > lim) html += `<button type="button" class="more-btn">Show ${Math.min(SEL_PAGE, rows.length - lim)} more of ${(rows.length - lim).toLocaleString()}</button>`;
   box.innerHTML = html; el.appendChild(box);
 }
-function stepKey(k) { if (k[0] !== "e") cycDrop(null);
-  if (k[0] === "e") return stepEv(BY_ID.get(+k.slice(1)), i => inYears(i + OFF)) >= T_OFF;
+function stepKey(k, at) { if (k[0] !== "e") cycDrop(null);
+  if (k[0] === "e") return stepEv(BY_ID.get(+k.slice(1)), i => inYears(i + OFF), at) >= T_OFF;
   const id = k.slice(1); if (k[0] === "x") { US_HID.has(id) ? US_HID.delete(id) : US_HID.add(id); return US_HID.has(id); }
   // Off -> On Calendar -> On Planner (both: a federal holiday on its own date only) -> Official -> Off, as an event steps (PTO-190).
   // The observed alternate goes with its holiday.
@@ -2212,11 +2222,11 @@ $("tree").addEventListener("click", ev => {
   const box = ev.target.closest(".sel-list"); if (!box) return;
   if (ev.target.closest(".more-btn")) { PGL.set(box.dataset.key, (PGL.get(box.dataset.key) || SEL_PAGE) + SEL_PAGE); renderTree(); return; }
   const sp = ev.target.closest(".stp"); if (sp) { SF.delete(+sp.dataset.st); PGL.delete(box.dataset.key); renderTree(); return; }
-  const b = ev.target.closest("button[data-i]"); if (!b) return;
-  const i = +b.dataset.i, k = b.dataset.k;
-  if (selDay === i && CUR === k) { const off = stepKey(k); if (box.dataset.key === "sel") off ? KEEP.add(k) : KEEP.delete(k); treeDone(); return; }
-  selDay = i; CUR = k; CURD = i; refreshYear(); renderDetail(); renderTree(); showDetail(); see(CELLS.get(i), { block: "center", behavior: "smooth" });
-  see($("detail").querySelector("li.cur"), { block: "nearest" });   // PTO-181: the marked event shows in Day details
+  // PTO-382 (Lief, chat 80; was PTO-181's first click to show the day): a click on a row steps it and brings the calendar to its day;
+  // Day details is not opened and the pane does not move. The new-tab mark opens its page and does not step.
+  const b = ev.target.closest(".row[data-k]"); if (!b || ev.target.closest("a")) return;
+  const i = +b.dataset.i, k = b.dataset.k, off = stepKey(k, i); if (box.dataset.key === "sel") off ? KEEP.add(k) : KEEP.delete(k);
+  treeDone(); see(CELLS.get(i), { block: "center", behavior: "smooth" });
 });
 
 // PTO-185: the filter field. The list is redrawn when a state is taken, so the field is found again and keeps the focus.
@@ -2442,7 +2452,7 @@ function renderDetail() {
   // One link per item: the name itself (links.tsv). Opens in a new tab.
   const stw = e => ST_WORD(visible(e) ? dispTier(e) : T_OFF);
   const li = (e, x) => { const ic = iconFor(e), l = linkOf(e), can = e instanceof Ent, mk = CUR !== null && CURD === i && keyOf(e) === CUR;   // PTO-181: the row marked in an Events list
-    return `<li class="t${visible(e) ? dispTier(e) : e.tier ?? 3}${can ? " step" : ""}${mk ? " cur" : ""}"${can ? ` data-ev="${e.id}"` : ""}${e.al ? ` title="Also listed as: ${esc(e.al.join("; "))}"` : ""}><span class="sw" style="--c:var(${TOPC[e.top]})"></span><span class="en">${ic ? svgIcon(ic) : ""}<span class="nm">${esc(e.n)}</span>${srcTag(e)}</span>${e.pers ? "<span></span>" : can ? `<button type="button" class="stw" title="Click to step: ${stepsOf(e)}">${stw(e)}</button>` : `<span class="stw">${stw(e)}</span>`}${l ? extLink(l, e.n) : `<span class="ext"></span>`}</li>`; };   // PTO-381: the mark in a column of its own, right of the pill
+    return `<li class="t${visible(e) ? dispTier(e) : e.tier ?? 3}${can ? " step" : ""}${mk ? " cur" : ""}"${can ? ` data-ev="${e.id}"` : ""}${e.al ? ` title="Also listed as: ${esc(e.al.join("; "))}"` : ""}><span class="sw" style="--c:var(${TOPC[e.top]})"></span><span class="ic">${ic ? svgIcon(ic) : ""}</span><span class="en"><span class="nm">${esc(e.n)}</span>${srcTag(e)}</span>${e.pers ? "<span></span>" : can ? `<button type="button" class="stw" title="Click to step: ${stepsOf(e)}">${stw(e)}</button>` : `<span class="stw">${stw(e)}</span>`}${l ? extLink(l, e.n) : `<span class="ext"></span>`}</li>`; };   // PTO-381: the mark in a column of its own, right of the pill
   el.innerHTML = `${vis.length || hid.length ? "" : `<p class="pnote">No events on this day.</p>`}${vis.length ? `<ul class="evs">${vis.map(li).join("")}</ul>` : ""}
     ${hid.length ? `${vis.length ? `<hr class="more-cut">` : ""}<h4 class="more-h">Not on calendar</h4><ul class="evs">${hid.map(li).join("")}</ul>` : ""}`;
   // PTO-174 (Lief, chat 37), PTO-190: a click steps one event: Off, On calendar, Major, Official, Off.
