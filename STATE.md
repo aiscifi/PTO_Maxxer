@@ -2,7 +2,7 @@
 
 State only: what is live, where the work stands, what waits on Lief, what is known to be missing. No rules (`CLAUDE.md`), no
 history (git, `decisions/`), no row statuses (`python3 tools/pto orient`). Brought level after every publish; `pto check` caps
-it at 60 lines. Last updated: 12/12/2026, chat 80 (v1.1.o).
+it at 60 lines. Last updated: 12/12/2026, close of chat 80 (v1.1.o).
 
 ## The live page
 
@@ -41,7 +41,7 @@ it at 60 lines. Last updated: 12/12/2026, chat 80 (v1.1.o).
 
 ## Waiting on Lief
 
-PTO-362: his direction on the described issue. PTO-361 and 371 held on his word (chat 80); 371 still needs his tab decision; whether PTO-363 (Google link) moves to 1.1. PTO-380: his check of v1.1.k. PTO-381: his check of v1.1.n. PTO-382: his check of v1.1.o (published, not deployed). v1.1.n is deployed to ptomaxxer.com (12/12/2026, chat 80). The sweep, on his word. The chat 75 project review (`docs/reviews/project-review-1.0.md`): its rows are PTO-328 to 344; no 1.0 row open; closing 1.0 is his. The chat 78 triage values and the G9 rows wait on his sift. Chat 77 Cloudflare (PTO-029): RUM off (its beacon is gone), SPF and DMARC reject records, minimum TLS 1.2, CT monitoring to his account email, HSTS; notifications: DDoS attack, abuse report, Trust & Safety new and removed blocks. After the v1.0.f deploy, both Print texts on the iPhone with no grey box (PTO-329), Rich Results Test and the sitemap in Search Console (PTO-031). Offered: PTO Maxxer's own Reset removed (PTO-349); "verified" and "set" in llms.txt's catalog line (PTO-031).
+PTO-380, 381 and 382: his check of v1.1.o (published, not deployed; the site serves v1.1.n). PTO-362: PTO-382 answered item 1 (the jump) and items 3 and 5 (one pill shape, the state word without outline); whether anything of it stays open is his. PTO-382: the catalog rows carry no color dot (PTO-186); the dot on his word. PTO-377: Open, its link built, the rest done under 378; closing it is his. PTO-361 and 371 held on his word (chat 80); 371 still needs his tab decision; whether PTO-363 (Google link) moves to 1.1. The sweep, on his word. The chat 75 project review (`docs/reviews/project-review-1.0.md`): its rows are PTO-328 to 344; no 1.0 row open; closing 1.0 is his. The chat 78 triage values and the G9 rows wait on his sift. Chat 77 Cloudflare (PTO-029): RUM off (its beacon is gone), SPF and DMARC reject records, minimum TLS 1.2, CT monitoring to his account email, HSTS; notifications: DDoS attack, abuse report, Trust & Safety new and removed blocks. After the v1.0.f deploy, both Print texts on the iPhone with no grey box (PTO-329), Rich Results Test and the sitemap in Search Console (PTO-031). Offered: PTO Maxxer's own Reset removed (PTO-349); "verified" and "set" in llms.txt's catalog line (PTO-031).
 PTO-122: the long-term aim, a source for every event (chat 74), stands.
 
 Build order 1 to 5 done (v0.8.c to v0.8.h); 6. A sweep: `docs/patterns.md`, `docs/ux-invariants.md`, `docs/page-notes.md`, the phone layouts.
