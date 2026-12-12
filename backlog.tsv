@@ -3,7 +3,6 @@ PTO-361	UX	1.1		Open	backlog	Event links reachable from within the tool: each ev
 PTO-362	UX	1.1		Open	backlog	Event Catalog review: its UI/UX compared with the tool's other elements; the click-through is awkward, and other items				Lief, chat 78			
 PTO-371	Planner	1.1		Open	backlog	Employer Holidays restructure: country drop-down, US then Canada, a divider, then A to Z; evaluate moving it to the PTO Maxxer pane							
 PTO-382	UX	1.1		In progress	backlog	Event Catalog rows as Day details rows: a click steps, pill, link mark, holiday rule; no tie to Day details (the calendar still moves); icon before the text; one pill shape and font for categories, subcategories and events; Day details pill without outline							
-PTO-383	Calendar	1.1		Open	backlog	Moon phases (new, first quarter, last quarter) step one date at a time: each date its own event; other events with several dates a year listed for his word							
 PTO-122	Calendar	2.0	1	Open	v2_3_features	Event provenance: origin search (done), license column (held), attribution list by source in Sources and Notes (PTO-156 merged), calendarr terms and DATA-SOURCES.md (PTO-026 merged)	High	High		Added by Lief, chat 20. Umbrella for the 0.7 data effort: re-source every entry independently of calendarr.	G5 Event catalog content	High	High
 PTO-023	UX	2.0		Open	v2_3_features	Full accessibility review	High	Medium	UX5	WCAG 2.1 AA pass over the whole page.	G7 Onboarding, accessibility and look	High	Low-Med
 PTO-034	Release	2.0		Open	v2_3_features	PWA / TWA packaging	Low-Med	Medium	R7	Native rewrite not warranted	G8 Platform	Medium	Low-Med
@@ -382,6 +381,7 @@ PTO-378	Calendar	1.1		Done	closed	A national event with state observances: a cat
 PTO-379	UX	1.1		Rejected	closed	Find state events in the Event Catalog list							
 PTO-380	UX	1.1		Done	closed	Event Catalog and Day details rows: one hover look, an outline around the row under the pointer							
 PTO-381	UX	1.1		Done	closed	Day details: a click anywhere on an event row steps it, as the pill does; the row keeps a link to the outside page							
+PTO-383	Calendar	1.1		Done	closed	Moon phases (new, first quarter, last quarter) step one date at a time: each date its own event; other events with several dates a year listed for his word							
 PTO-041	Export	2.0		Done	closed	.ics calendar export	High	Medium	C14a	Gets the plan into Outlook			
 PTO-158	Calendar	2.0		Merged	closed	Identify all state-specific election days	Low	Medium		Closed by Lief, chat 49: handled through filtering, PTO-185			
 PTO-X01	Planner	-		Rejected	closed	Import personal dates from Google Contacts / Calendar			C12b	Lief, chat 6.			
