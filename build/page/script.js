@@ -852,8 +852,9 @@ const dispTier = e => { const t = e.tier ?? T_ON; if (t !== T_MAJOR) return t; c
 // PTO-376 (Lief, chat 80): on a day that is already a holiday (a US holiday that is on, or another event at Holiday), an event steps
 // Off, Calendar, Off: no Maxxer, no Holiday. The day is the one open in Day details, which is also the marked row's day in a list.
 const holHeld = (i, e) => i !== null && (!!bankAt(i) || (OFFEV.has(i) && OFFEV.get(i).id !== e.id));
-const stepsOf = e => NO_MAJOR.has(topOf(e.home)) || holHeld(selDay, e) ? "Off, Calendar" : "Off, Calendar, Maxxer, Holiday";
-function stepEv(e, days) { const t = e.tier, major = !NO_MAJOR.has(topOf(e.home)) && !holHeld(selDay, e);
+// PTO-382: the day is the row's own in the Event Catalog, the open day in Day details.
+const stepsOf = (e, at = selDay) => NO_MAJOR.has(topOf(e.home)) || holHeld(at, e) ? "Off, Calendar" : "Off, Calendar, Maxxer, Holiday";
+function stepEv(e, days, at = selDay) { const t = e.tier, major = !NO_MAJOR.has(topOf(e.home)) && !holHeld(at, e);
   if (t === T_MAJOR && evAtRest(e.id)) { let n = 0; for (const i of DAYS_OF.get(e.id) || []) if (days(i) && anchorTake(i, "e", e.id)) n++; if (n) return T_MAJOR; }   // E5: On Planner with no PTO day reads On Calendar; the next step takes the day
   const v = t >= T_OFF ? T_ON : t === T_ON ? (major ? T_MAJOR : T_OFF) : t === T_MAJOR && major ? T_OFFICIAL : T_OFF;
   setEv(e, v);
@@ -897,8 +898,10 @@ function evList(el, level, key, rows0, empty, stf) {
   for (const [i, e] of rows.slice(0, lim)) {
     const t = visible(e) ? dispTier(e) : T_OFF, cat = e.top === "bank" ? US_HOL : e.path.split("/").slice(1).join(" \u203a ");
     if (cut && x++ === cut) { html += `<hr class="cut">`; if (!bar) { html += stBar(); bar = true; } }
-    const cur = selDay === i && CUR === keyOf(e);
-    html += `<button type="button" data-i="${i}" data-k="${keyOf(e)}" class="t${t}${cur ? " cur" : ""}" title="${esc(e.n)}. ${ST_WORD(t)}${cat ? ". " + esc(cat) : ""}. ${cur ? "Click to change" : "Click to show this day; click again to change"}"><span class="dt">${dy(i)}</span><span class="en">${esc(e.n)}</span>${chipTag(e)}${cur ? `<span class="chg">${ST_WORD(t)} \u21bb</span>` : ""}<span class="ri">${iconFor(e) ? svgIcon(iconFor(e)) : ""}${solTag(e)}</span></button>`;
+    // PTO-382 (Lief, chat 80): a row as a Day details row: the icon in a slot of its own before the text, the state pill, the
+    // new-tab mark right of it; a click anywhere on the row steps it (the mark opens its page) and moves the calendar to the day.
+    const cur = selDay === i && CUR === keyOf(e), ic = iconFor(e), l = linkOf(e), steps = e instanceof Ent ? stepsOf(e, i) : "Off, Calendar, Maxxer, Holiday";
+    html += `<div class="row t${t}${cur ? " cur" : ""}" data-i="${i}" data-k="${keyOf(e)}" title="${esc(e.n)}. ${ST_WORD(t)}${cat ? ". " + esc(cat) : ""}"><span class="ic">${ic ? svgIcon(ic) : ""}</span><span class="dt">${dy(i)}</span><span class="en">${esc(e.n)}</span>${solTag(e)}${chipTag(e)}<button type="button" class="stw" title="Click to step: ${steps}">${ST_WORD(t)}</button>${l ? extLink(l, e.n) : `<span class="ext"></span>`}</div>`;
   }
   if (!bar && rows.length <= lim) html += `<hr class="cut">` + stBar();
   if (stf && SF.size && rows.length === cut) html += `<p class="note">No days for the states selected, in the years selected.</p>`;
@@ -906,8 +909,8 @@ function evList(el, level, key, rows0, empty, stf) {
   if (rows.length > lim) html += `<button type="button" class="more-btn">Show ${Math.min(SEL_PAGE, rows.length - lim)} more of ${(rows.length - lim).toLocaleString()}</button>`;
   box.innerHTML = html; el.appendChild(box);
 }
-function stepKey(k) { if (k[0] !== "e") cycDrop(null);
-  if (k[0] === "e") return stepEv(BY_ID.get(+k.slice(1)), i => inYears(i + OFF)) >= T_OFF;
+function stepKey(k, at) { if (k[0] !== "e") cycDrop(null);
+  if (k[0] === "e") return stepEv(BY_ID.get(+k.slice(1)), i => inYears(i + OFF), at) >= T_OFF;
   const id = k.slice(1); if (k[0] === "x") { US_HID.has(id) ? US_HID.delete(id) : US_HID.add(id); return US_HID.has(id); }
   // Off -> On Calendar -> On Planner (both: a federal holiday on its own date only) -> Official -> Off, as an event steps (PTO-190).
   // The observed alternate goes with its holiday.
@@ -991,11 +994,11 @@ $("tree").addEventListener("click", ev => {
   const box = ev.target.closest(".sel-list"); if (!box) return;
   if (ev.target.closest(".more-btn")) { PGL.set(box.dataset.key, (PGL.get(box.dataset.key) || SEL_PAGE) + SEL_PAGE); renderTree(); return; }
   const sp = ev.target.closest(".stp"); if (sp) { SF.delete(+sp.dataset.st); PGL.delete(box.dataset.key); renderTree(); return; }
-  const b = ev.target.closest("button[data-i]"); if (!b) return;
-  const i = +b.dataset.i, k = b.dataset.k;
-  if (selDay === i && CUR === k) { const off = stepKey(k); if (box.dataset.key === "sel") off ? KEEP.add(k) : KEEP.delete(k); treeDone(); return; }
-  selDay = i; CUR = k; CURD = i; refreshYear(); renderDetail(); renderTree(); showDetail(); see(CELLS.get(i), { block: "center", behavior: "smooth" });
-  see($("detail").querySelector("li.cur"), { block: "nearest" });   // PTO-181: the marked event shows in Day details
+  // PTO-382 (Lief, chat 80; was PTO-181's first click to show the day): a click on a row steps it and brings the calendar to its day;
+  // Day details is not opened and the pane does not move. The new-tab mark opens its page and does not step.
+  const b = ev.target.closest(".row[data-k]"); if (!b || ev.target.closest("a")) return;
+  const i = +b.dataset.i, k = b.dataset.k, off = stepKey(k, i); if (box.dataset.key === "sel") off ? KEEP.add(k) : KEEP.delete(k);
+  treeDone(); see(CELLS.get(i), { block: "center", behavior: "smooth" });
 });
 
 // PTO-185: the filter field. The list is redrawn when a state is taken, so the field is found again and keeps the focus.
@@ -1221,7 +1224,7 @@ function renderDetail() {
   // One link per item: the name itself (links.tsv). Opens in a new tab.
   const stw = e => ST_WORD(visible(e) ? dispTier(e) : T_OFF);
   const li = (e, x) => { const ic = iconFor(e), l = linkOf(e), can = e instanceof Ent, mk = CUR !== null && CURD === i && keyOf(e) === CUR;   // PTO-181: the row marked in an Events list
-    return `<li class="t${visible(e) ? dispTier(e) : e.tier ?? 3}${can ? " step" : ""}${mk ? " cur" : ""}"${can ? ` data-ev="${e.id}"` : ""}${e.al ? ` title="Also listed as: ${esc(e.al.join("; "))}"` : ""}><span class="sw" style="--c:var(${TOPC[e.top]})"></span><span class="en">${ic ? svgIcon(ic) : ""}<span class="nm">${esc(e.n)}</span>${srcTag(e)}</span>${e.pers ? "<span></span>" : can ? `<button type="button" class="stw" title="Click to step: ${stepsOf(e)}">${stw(e)}</button>` : `<span class="stw">${stw(e)}</span>`}${l ? extLink(l, e.n) : `<span class="ext"></span>`}</li>`; };   // PTO-381: the mark in a column of its own, right of the pill
+    return `<li class="t${visible(e) ? dispTier(e) : e.tier ?? 3}${can ? " step" : ""}${mk ? " cur" : ""}"${can ? ` data-ev="${e.id}"` : ""}${e.al ? ` title="Also listed as: ${esc(e.al.join("; "))}"` : ""}><span class="sw" style="--c:var(${TOPC[e.top]})"></span><span class="ic">${ic ? svgIcon(ic) : ""}</span><span class="en"><span class="nm">${esc(e.n)}</span>${srcTag(e)}</span>${e.pers ? "<span></span>" : can ? `<button type="button" class="stw" title="Click to step: ${stepsOf(e)}">${stw(e)}</button>` : `<span class="stw">${stw(e)}</span>`}${l ? extLink(l, e.n) : `<span class="ext"></span>`}</li>`; };   // PTO-381: the mark in a column of its own, right of the pill
   el.innerHTML = `${vis.length || hid.length ? "" : `<p class="pnote">No events on this day.</p>`}${vis.length ? `<ul class="evs">${vis.map(li).join("")}</ul>` : ""}
     ${hid.length ? `${vis.length ? `<hr class="more-cut">` : ""}<h4 class="more-h">Not on calendar</h4><ul class="evs">${hid.map(li).join("")}</ul>` : ""}`;
   // PTO-174 (Lief, chat 37), PTO-190: a click steps one event: Off, On calendar, Major, Official, Off.
