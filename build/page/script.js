@@ -202,6 +202,7 @@ const placeOf = e => e.pl || (e.top === "world" ? leafName(e.path) : "");   // p
 const solTag = e => e.solemn ? ` <span class="sol" role="img" aria-label="Solemn day" title="A solemn day">${svgIcon("ribbon")}</span>` : "";
 const chipTag = e => (placeOf(e) ? ` <span class="src${placeOf(e).includes(",") ? " pl" : ""}" title="${esc(e.plF || placeOf(e))}">${esc(placeOf(e))}</span>` : "") + (e.src && e.src.tag ? ` <span class="src">${esc(e.src.tag)}</span>` : "");
 const srcTag = e => chipTag(e) + solTag(e);
+const srcOnly = e => e.src && e.src.tag ? ` <span class="src">${esc(e.src.tag)}</span>` : "";   // PTO-382 (Lief, chat 81): catalog and Day details rows carry no state or region tag; it is in the row's hover text
 
 // ---------- day status ----------
 const bankAt = i => BANK.find(h => h.i === i && S.bank[h.id]);
@@ -802,7 +803,7 @@ function catRow(level, key, label, color, lit, onReset, all, sc) {
   const tip = `${mode === "Default" ? "As it loads" : mode === "All" ? "Everything on the calendar" : mode === "None" ? "Nothing on the calendar" : "Your own selections"}. Click for ${next}: `
     + (next === "All" ? `everything under ${nm} on the calendar` : next === "None" ? `everything under ${nm} off the calendar` : next === "Default" ? (sc.def || `everything under ${nm} back as it loads`) : `your own selections under ${nm} again`);
   r.innerHTML = `<button type="button" class="st" id="${level === 0 ? "cat-" + key : idOf(key)}" aria-expanded="${open}" title="${open ? "Click to close" : "Click to list what it holds"}">${level === 0 ? `<span class="sw"></span>` : ""}<span class="nm">${esc(label)}</span></button>`
-    + (open || sc.always ? `<button type="button" class="clr" data-act="${mode}" title="${tip}">${mode} <span class="cy" aria-hidden="true">\u21bb</span></button>` : "");
+    + (open || sc.always ? `<button type="button" class="clr" data-act="${mode}" title="${tip}">${mode}</button>` : "");
   // One row open per level (Lief, chat 38): opening a row closes its siblings and everything under them.
   r.querySelector(".st").addEventListener("click", () => { LASTROW = key; const par = k => k.includes("/") ? k.slice(0, k.lastIndexOf("/")) : "";
     const shut = k => { for (const o of [...OPEN]) if (o === k || o.startsWith(k + "/")) { OPEN.delete(o); PGL.delete(o); if (o === "sel") KEEP.clear(); } };
@@ -902,7 +903,7 @@ function evList(el, level, key, rows0, empty, stf) {
     const cur = selDay === i && CUR === keyOf(e), ic = iconFor(e), l = linkOf(e), steps = e instanceof Ent ? stepsOf(e, i) : "Off, Calendar, Maxxer, Holiday";
     // PTO-382 (Lief, chat 81): the color dot first; the date without its year; the hover text is the row's tags only (place, source, solemn).
     const tg = [e.plF || placeOf(e), e.src && e.src.tag, e.solemn ? "Solemn day" : ""].filter(Boolean).join(" \u00b7 ");
-    html += `<div class="row t${t}${cur ? " cur" : ""}" data-i="${i}" data-k="${keyOf(e)}"${tg ? ` title="${esc(tg)}"` : ""}><span class="sw" style="--c:var(${TOPC[e.top]})"></span><span class="ic">${ic ? svgIcon(ic) : ""}</span><span class="dt">${monDay(i)}</span><span class="en">${esc(e.n)}</span>${solTag(e)}${chipTag(e)}<button type="button" class="stw" title="Click to step: ${steps}">${ST_WORD(t)}</button>${l ? extLink(l, e.n) : `<span class="ext"></span>`}</div>`;
+    html += `<div class="row t${t}${cur ? " cur" : ""}" data-i="${i}" data-k="${keyOf(e)}"${tg ? ` title="${esc(tg)}"` : ""}><span class="sw" style="--c:var(${TOPC[e.top]})"></span><span class="ic">${ic ? svgIcon(ic) : ""}</span><span class="dt">${monDay(i)}</span><span class="en">${esc(e.n)}</span>${solTag(e)}${srcOnly(e)}<button type="button" class="stw" title="Click to step: ${steps}">${ST_WORD(t)}</button>${l ? extLink(l, e.n) : `<span class="ext"></span>`}</div>`;
   }
   if (!bar && rows.length <= lim) html += `<hr class="cut">` + stBar();
   if (stf && SF.size && rows.length === cut) html += `<p class="note">No days for the states selected, in the years selected.</p>`;
@@ -1224,8 +1225,9 @@ function renderDetail() {
     vis = all.filter(e => DDO.vis.has(ddKey(e))).sort(by); hid = all.filter(e => !DDO.vis.has(ddKey(e))).sort(by); }
   // One link per item: the name itself (links.tsv). Opens in a new tab.
   const stw = e => ST_WORD(visible(e) ? dispTier(e) : T_OFF);
+  const tip = e => [e.plF || placeOf(e), e.al ? "Also listed as: " + e.al.join("; ") : ""].filter(Boolean).join(". ");   // PTO-382: the state or region tag left the row for its hover text
   const li = (e, x) => { const ic = iconFor(e), l = linkOf(e), can = e instanceof Ent, mk = CUR !== null && CURD === i && keyOf(e) === CUR;   // PTO-181: the row marked in an Events list
-    return `<li class="t${visible(e) ? dispTier(e) : e.tier ?? 3}${can ? " step" : ""}${mk ? " cur" : ""}"${can ? ` data-ev="${e.id}"` : ""}${e.al ? ` title="Also listed as: ${esc(e.al.join("; "))}"` : ""}><span class="sw" style="--c:var(${TOPC[e.top]})"></span><span class="ic">${ic ? svgIcon(ic) : ""}</span><span class="en"><span class="nm">${esc(e.n)}</span>${srcTag(e)}</span>${e.pers ? "<span></span>" : can ? `<button type="button" class="stw" title="Click to step: ${stepsOf(e)}">${stw(e)}</button>` : `<span class="stw">${stw(e)}</span>`}${l ? extLink(l, e.n) : `<span class="ext"></span>`}</li>`; };   // PTO-381: the mark in a column of its own, right of the pill
+    return `<li class="t${visible(e) ? dispTier(e) : e.tier ?? 3}${can ? " step" : ""}${mk ? " cur" : ""}"${can ? ` data-ev="${e.id}"` : ""}${tip(e) ? ` title="${esc(tip(e))}"` : ""}><span class="sw" style="--c:var(${TOPC[e.top]})"></span><span class="ic">${ic ? svgIcon(ic) : ""}</span><span class="en"><span class="nm">${esc(e.n)}</span>${srcOnly(e)}${solTag(e)}</span>${e.pers ? "<span></span>" : can ? `<button type="button" class="stw" title="Click to step: ${stepsOf(e)}">${stw(e)}</button>` : `<span class="stw">${stw(e)}</span>`}${l ? extLink(l, e.n) : `<span class="ext"></span>`}</li>`; };   // PTO-381: the mark in a column of its own, right of the pill
   el.innerHTML = `${vis.length || hid.length ? "" : `<p class="pnote">No events on this day.</p>`}${vis.length ? `<ul class="evs">${vis.map(li).join("")}</ul>` : ""}
     ${hid.length ? `${vis.length ? `<hr class="more-cut">` : ""}<h4 class="more-h">Not on calendar</h4><ul class="evs">${hid.map(li).join("")}</ul>` : ""}`;
   // PTO-174 (Lief, chat 37), PTO-190: a click steps one event: Off, On calendar, Major, Official, Off.
