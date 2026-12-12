@@ -5,7 +5,7 @@
   Curation Lief's decisions as rows (curation.tsv), applied after the sources are read, so a re-import cannot undo one.
 Identity: a key of top category, country and name. Place sections fold by name inside a country (region) or stay
 per country (world, until the Abroad review). No data lives in this file."""
-import sys, os
+import sys, os, datetime
 from collections import Counter
 sys.path.insert(0, os.path.dirname(__file__))
 from tables import tsv
@@ -48,6 +48,7 @@ def identify(rows, opt, nooff, country_code):
             place = country_code[parts[2]]; key, cat = f'world|{place}|{name}', path
         else:
             key, cat = f'{top}||{name}', path
+            if key in CFG.get('split_date', ()): key += f"|{CFG['base'] + datetime.timedelta(doy):%Y-%m-%d}"   # PTO-383: one event per date
         e = E.get(key) or E.setdefault(key, Ev(key, name, cat, src))
         if e.cat != cat: raise SystemExit(f'events: {name!r} is read into two categories of one section: {e.cat} and {cat}')
         e.names[name] += 1

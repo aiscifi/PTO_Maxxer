@@ -3880,7 +3880,7 @@ E03862	Easter Sunday	calendarr	live	traditional					E		no	guess	not researched
 E03863	Election Day (presidential election)	added	live	unknown					E		no		added by hand, source not recorded
 E03864	Election Day (state & local elections)	added	live	unknown					E		no		added by hand, source not recorded
 E03865	Father's Day	calendarr	live	organization	Sonora Smart Dodd	1910	https://www.historylink.org/file/9458	institution	C	F	2026-12-06		
-E03866	First quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E03866	First quarter moon	astro	gone	natural			Computed (ephem, Pacific time)	computed	A	A	no		
 E03867	Flag Day	calendarr	live	government	President Woodrow Wilson (1916 proclamation); US Congress (1949 act)	1916	https://en.wikipedia.org/wiki/Flag_Day_(United_States)	wikipedia	C	C	2026-12-06		
 E03868	Full moon (Beaver)	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
 E03869	Full moon (Blue)	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
@@ -3902,11 +3902,11 @@ E03884	Grandparents' Day	calendarr	live	government	US Congress (H.J. Res. 244) a
 E03885	Groundhog Day	calendarr	live	traditional					E		no	guess	not researched
 E03886	Halloween	calendarr	live	traditional					E		no	guess	not researched
 E03887	Kwanzaa	calendarr	live	organization	Maulana Karenga	1966	https://en.wikipedia.com/wiki/Kwanzaa	wikipedia	C	C	no	H	no page found on check
-E03888	Last quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E03888	Last quarter moon	astro	gone	natural			Computed (ephem, Pacific time)	computed	A	A	no		
 E03889	Mardi Gras	calendarr	live	traditional					E		no	guess	not researched
 E03890	Mother's Day	calendarr	live	government	Woodrow Wilson	1914	https://www.history.com/this-day-in-history/may-9/woodrow-wilson-proclaims-the-first-mothers-day-holiday	news	C	F	2026-12-06		
 E03891	New Year's Eve	calendarr	live	traditional					E		no	guess	not researched
-E03892	New moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E03892	New moon	astro	gone	natural			Computed (ephem, Pacific time)	computed	A	A	no		
 E03893	Palm Sunday	calendarr	live	traditional					E		no	guess	not researched
 E03894	Patriot Day	calendarr	live	government	US Congress (Public Law 107-89)	2001	https://www.congress.gov/107/plaws/publ89/PLAW-107publ89.htm	act	A	A	2026-12-06		
 E03895	Pearl Harbor Remembrance Day	calendarr	live	government	US Congress (Public Law 102-68)	1991	https://www.govinfo.gov/content/pkg/STATUTE-105/pdf/STATUTE-105-Pg326.pdf	act	A	A	2026-12-06		
@@ -6808,3 +6808,77 @@ E06790	Arbor Day	state_unv	live	government	State: TX		Tex. Rev. Civ. Stat. art. 
 E06791	Arbor Day	state	live	government	State: AR CA CO FL HI MO ND NM SC TX VT WI WY		Ark. Code s. 1-5-106 | C.R.S. 24-11-104 | Fla. Stat. 683.04 | Gov. Code 6710 | HRS 8-7 | N.D.C.C. 1-03-07 | NM Stat 12-5-1 | RSMo 9.100 | S.C. Code 53-3-10 | Wyo. Stat. s. 8-4-102(a)	statute	A	A	no		
 E06792	Arbor Day	state	live	government	State: AR CA CO FL HI MO ND NM SC TX VT WI WY		Ark. Code s. 1-5-106 | C.R.S. 24-11-104 | Fla. Stat. 683.04 | Gov. Code 6710 | HRS 8-7 | N.D.C.C. 1-03-07 | NM Stat 12-5-1 | RSMo 9.100 | S.C. Code 53-3-10 | Wyo. Stat. s. 8-4-102(a)	statute	A	A	no		
 E06793	Arbor Day	state	live	government	State: AR CA CO FL HI MO ND NM SC TX VT WI WY		Ark. Code s. 1-5-106 | C.R.S. 24-11-104 | Fla. Stat. 683.04 | Gov. Code 6710 | HRS 8-7 | N.D.C.C. 1-03-07 | NM Stat 12-5-1 | RSMo 9.100 | S.C. Code 53-3-10 | Wyo. Stat. s. 8-4-102(a)	statute	A	A	no		
+E06794	First quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06795	First quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06796	First quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06797	First quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06798	First quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06799	First quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06800	First quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06801	First quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06802	First quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06803	First quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06804	First quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06805	First quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06806	First quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06807	First quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06808	First quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06809	First quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06810	First quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06811	First quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06812	First quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06813	First quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06814	First quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06815	First quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06816	First quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06817	First quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06818	First quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06819	Last quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06820	Last quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06821	Last quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06822	Last quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06823	Last quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06824	Last quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06825	Last quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06826	Last quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06827	Last quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06828	Last quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06829	Last quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06830	Last quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06831	Last quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06832	Last quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06833	Last quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06834	Last quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06835	Last quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06836	Last quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06837	Last quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06838	Last quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06839	Last quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06840	Last quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06841	Last quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06842	Last quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06843	New moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06844	New moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06845	New moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06846	New moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06847	New moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06848	New moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06849	New moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06850	New moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06851	New moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06852	New moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06853	New moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06854	New moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06855	New moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06856	New moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06857	New moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06858	New moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06859	New moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06860	New moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06861	New moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06862	New moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06863	New moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06864	New moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06865	New moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06866	New moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06867	New moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		

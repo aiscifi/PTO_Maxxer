@@ -41,6 +41,8 @@ national_tops	usobs
 place_lists	usobs/State & Local
 # PTO-378 (Lief, chat 80): region event keys read as one event per state: each state's observance is its own event and steps alone; comma separated
 split_by_state	region|US|arbor day
+# PTO-383 (Lief, chat 81): event keys read as one event per date: a click on one date steps that date only (a new moon is not every new moon); comma separated
+split_by_date	common||New moon,common||First quarter moon,common||Last quarter moon
 tier_from_2	common/Popular days
 tier_from_3	common/More popular days
 tier_default	4

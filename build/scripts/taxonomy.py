@@ -56,7 +56,7 @@ print('dedup: merged', merged, 'dropped as Federal Reserve duplicates', dropped)
 # PTO-155: events, place tags and dates; then Lief's decisions (curation.tsv)
 events.CFG.update(home=SET['home_country'], national_tops=SET['national_tops'].split(','), place_lists=SET['place_lists'].split('|'),
                   tier_lists={int(k[10:]): v for k, v in SET.items() if k.startswith('tier_list_')},
-                  tier_from={v: int(k[10:]) for k, v in SET.items() if k.startswith('tier_from_')}, tier_default=int(SET['tier_default']), tier_list_except=SET.get('tier_unlisted', '').split(','), split={k for k in SET.get('split_by_state', '').split(',') if k})
+                  tier_from={v: int(k[10:]) for k, v in SET.items() if k.startswith('tier_from_')}, tier_default=int(SET['tier_default']), tier_list_except=SET.get('tier_unlisted', '').split(','), split={k for k in SET.get('split_by_state', '').split(',') if k}, split_date={k for k in SET.get('split_by_date', '').split(',') if k}, base=base)
 E = events.identify(rows, OPT, NOOFF, {c['name']: c['code'] for c in COUNTRY.values()})
 for e in E.values(): e.srcid = SRC[e.src]; e.key_cat = e.cat
 B = events.assign_ids(E)
