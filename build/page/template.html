@@ -394,7 +394,8 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .node .sw { width: 10px; height: 10px; border-radius: 50%; border: 1.500px solid var(--c); background: var(--c); }
 .node .nm { font-size: 13px; font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .node.s-off .sw { background: none; border-color: var(--muted); } .node.s-off .nm { color: var(--muted); }
-.node.l1 { padding-left: 18px; } .node.l2 { padding-left: 36px; }
+.node:not(.sel-row) { padding-left: 6px; } .node.l1 { padding-left: 24px; } .node.l2 { padding-left: 42px; }   /* PTO-382 (Lief, chat 81): a category's pill starts where its events' pills start */
+.node:not(.sel-row) .st { font-size: 13px; padding: 2px 10px 2px 6px; }   /* PTO-382 (Lief, chat 81): the event pill's size: 13px type, 26px high (the 1px border inside the row's 3px) */
 .node.last .st { border-color: var(--ink); }   /* the row last clicked: a breadcrumb back */
 /* PTO-178: the pill at the right of an open row reads the row's state and steps it (a cycling pill, patterns row 14); its width is held */
 .node .clr { border: 1px solid var(--ink); background: var(--surface); color: var(--ink); font-family: var(--f-data); font-size: 13px; font-weight: 600; line-height: inherit; border-radius: 999px; padding: 3px 10px; cursor: pointer; min-width: 9ch; text-align: center; }   /* the size of the row's own pill (Lief, chat 39) */
@@ -432,7 +433,7 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .sel-list.in-tree .row.cur { background: var(--bg); } .sel-list.in-tree .row.t1 { box-shadow: inset 0 0 0 1px var(--muted); }
 .sel-list.in-tree .row .ic, .evs .ic { flex: none; width: 14px; display: inline-flex; justify-content: center; } .sel-list.in-tree .row .ic .i, .evs .ic .i { margin: 0; }
 .sel-list.in-tree .row .stw { flex: none; margin-left: auto; text-align: center; cursor: pointer; white-space: nowrap; }
-.sel-list.in-tree .row .ext { flex: none; width: 14px; color: var(--muted); line-height: 1; text-align: right; } .sel-list.in-tree .row a.ext:hover, .sel-list.in-tree .row a.ext:focus-visible { color: var(--ink); }
+.sel-list.in-tree .row .ext { flex: none; width: 14px; color: inherit; line-height: 1; text-align: right; } .sel-list.in-tree .row a.ext:hover, .sel-list.in-tree .row a.ext:focus-visible { color: var(--ink); }
 .sel-list.in-tree .row a.ext .i { width: 12px; height: 12px; margin: 0; color: inherit; vertical-align: -1px; }
 .sel-list.in-tree .dt { flex: none; width: 46px; white-space: nowrap; } .sel-list.in-tree.yr .dt { width: 88px; }
 .sel-list.in-tree .en { flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -447,7 +448,7 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .sel-list .l2 .dt { flex: none; white-space: nowrap; }   /* the date never wraps; a long category gives way */
 .sel-list .chg { margin-left: auto; flex: none; font-family: var(--f-data); font-size: 11px; font-weight: 600; color: var(--ink); border: 1px solid var(--ink); border-radius: 999px; padding: 0 7px; background: var(--surface); }   /* the marked row: its state, and the hint that the next click changes it (Lief, chat 38) */
 /* PTO-165 (Lief, chat 35): the tier reads from the name. Federal (0) and tier 1 bold and underlined, a federal row outlined too (Lief, 11/22: more recognizable than tier 1); tier 2 semibold; tier 3 regular; untiered muted. */
-.sel-list .t1 .en { font-weight: 700; }   /* no underline: it read as a link (Lief, chat 38) */ .sel-list .t2 .en { font-weight: 700; }
+.sel-list .t1 .en, .sel-list .t1 .stw, .sel-list .t2 .stw { font-weight: 700; } .sel-list.in-tree .row.t4 { color: var(--muted); }   /* no underline: it read as a link (Lief, chat 38) */ .sel-list .t2 .en { font-weight: 700; }
 .sel-list button.t1 { box-shadow: inset 0 0 0 1px var(--muted); }
 .sel-list .ri { flex: none; white-space: nowrap; }   /* icons at the right of the title line (Lief, 11/22) */
 .sel-list .ri .sol .i { width: 14px; height: 14px; } .sol { color: var(--ink); } .sol .i { width: 12px; height: 12px; color: var(--ink) !important; margin: 0 0 0 3px !important; }
@@ -831,8 +832,8 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .evs { margin: 6px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 3px; }
 .evs li { display: grid; grid-template-columns: 10px 14px minmax(0, 1fr) auto 14px; gap: 8px; align-items: baseline; font-size: 13px; border-radius: 999px; padding: 3px 10px 3px 6px; }   /* PTO-382: the catalog header pill: its padding and shape; the icon in a slot of its own, the text at one place */
 /* PTO-261 (Lief, chat 77, option 1): the row no longer steps; its state word is a cycling pill (patterns row 14) */
-.evs button.stw, .sel-list.in-tree .row .stw { border: 0; background: none; color: var(--muted); font-family: var(--f-data); font-size: 11px; padding: 1px 0; min-width: 8ch; text-align: center; cursor: pointer; font-weight: 600; }   /* PTO-376: one width for Off, Calendar, Maxxer, Holiday (ux-invariants 4) */
-.evs button.stw:hover, .sel-list.in-tree .row .stw:hover { color: var(--ink); } .evs button.stw:focus-visible, .sel-list.in-tree .row .stw:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }   /* PTO-382: no outline on the pill; the row has it */
+.evs button.stw, .sel-list.in-tree .row .stw { border: 0; background: none; color: inherit; font: inherit; padding: 0; min-width: 4.6em; text-align: center; cursor: pointer; }   /* PTO-382 (Lief, chat 81): the state word in the event's font (13px Public Sans, its weight and color by state); one width for Off, Calendar, Maxxer, Holiday (ux-invariants 4) */   /* PTO-376: one width for Off, Calendar, Maxxer, Holiday (ux-invariants 4) */
+.evs button.stw:hover, .sel-list.in-tree .row .stw:hover { text-decoration: underline; text-underline-offset: 2px; } .evs button.stw:focus-visible, .sel-list.in-tree .row .stw:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }   /* PTO-382: no outline on the pill; the row has it */
 .evs li.cur, .evs li.cur:hover { background: var(--bg); box-shadow: inset 0 0 0 1px var(--ink); }
 /* PTO-380 (Lief, chat 80): an event row in the Event Catalog and in Day details answers the pointer with an outline (the 1px ink of a
    catalog header's hover, drawn inside so the row does not move; ux-invariants 4); the marked row keeps its fill. Pointer screens only:
@@ -841,14 +842,15 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
   .sel-list.in-tree .row:hover { box-shadow: inset 0 0 0 1px var(--ink); }
   .evs li:hover { box-shadow: inset 0 0 0 1px var(--ink); }
 }   /* PTO-181: the event marked in an Events list, the outline of the last row clicked */
-.evs li.t4 .sw { background: none !important; box-shadow: inset 0 0 0 1.500px var(--muted); } .evs li.t2 .en { font-weight: 700; } .evs li.t1 .en { font-weight: 700; }
+.evs li.t4 .sw { background: none !important; box-shadow: inset 0 0 0 1.500px var(--muted); } .evs li.t2 .en, .evs li.t1 .en, .evs li.t2 .stw, .evs li.t1 .stw { font-weight: 700; }
+.evs li.t4 { color: var(--muted); } .evs li.t4 .ic .i { opacity: .45; } .sel-list .t4 .ext .i { opacity: 1; }   /* PTO-382 (Lief, chat 81): Day details reads a state by the font, as the catalog: bold Holiday and Maxxer, faint Off */
 .evs li .en { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* PTO-381 (Lief, chat 80): the row steps (pointer on the whole row); the new-tab mark after the name opens the outside page */
 .evs li.step { cursor: pointer; }
-.evs .ext { color: var(--muted); display: inline-block; line-height: 1; justify-self: end; }   /* a column of its own, right of the pill, the same place on every row */ .evs a.ext:hover, .evs a.ext:focus-visible { color: var(--ink); }
+.evs .ext { color: inherit; display: inline-block; line-height: 1; justify-self: end; }   /* a column of its own, right of the pill, the same place on every row */ .evs a.ext:hover, .evs a.ext:focus-visible { color: var(--ink); }
 .evs a.ext .i { width: 12px; height: 12px; margin: 0; color: inherit; vertical-align: -1px; }
 @media (pointer: coarse) { .evs a.ext { padding: 6px; margin: -6px; } }   /* a 24px target on a phone, the row height unchanged */   /* one line per item: the name gives way to the state word (Lief, chat 38) */
-.evs .stw { font-family: var(--f-data); font-size: 11px; color: var(--muted); white-space: nowrap; }
+.evs .stw { white-space: nowrap; }
 .evs li .sw { width: 9px; height: 9px; border-radius: 50%; }
 .src { font-size: 10px; font-family: var(--f-data); color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 3px; margin-left: 4px; white-space: nowrap; }
 .src.pl { white-space: normal; -webkit-box-decoration-break: clone; box-decoration-break: clone; }   /* PTO-155: a list of states or provinces wraps */

@@ -894,14 +894,15 @@ function evList(el, level, key, rows0, empty, stf) {
   const box = document.createElement("div"); box.className = `sel-list in-tree l${level}`; box.dataset.key = key;
   let [rows, cut] = topFirst(key, rows0), html = "", x = 0, bar = !stf; const lim = PGL.get(key) || SEL_PAGE;
   if (stf) { const top = TOPSET.get(key); cut = rows.filter(r => top.has(keyOf(r[1]))).length; if (SF.size) rows = rows.filter((r, n) => n < cut || r[1].sts.some(k => SF.has(k))); if (!cut) { html = stBar(); bar = true; } }
-  box.classList.add("yr");   // PTO-232: a year on every row (PTO-249)
   for (const [i, e] of rows.slice(0, lim)) {
-    const t = visible(e) ? dispTier(e) : T_OFF, cat = e.top === "bank" ? US_HOL : e.path.split("/").slice(1).join(" \u203a ");
+    const t = visible(e) ? dispTier(e) : T_OFF;
     if (cut && x++ === cut) { html += `<hr class="cut">`; if (!bar) { html += stBar(); bar = true; } }
     // PTO-382 (Lief, chat 80): a row as a Day details row: the icon in a slot of its own before the text, the state pill, the
     // new-tab mark right of it; a click anywhere on the row steps it (the mark opens its page) and moves the calendar to the day.
     const cur = selDay === i && CUR === keyOf(e), ic = iconFor(e), l = linkOf(e), steps = e instanceof Ent ? stepsOf(e, i) : "Off, Calendar, Maxxer, Holiday";
-    html += `<div class="row t${t}${cur ? " cur" : ""}" data-i="${i}" data-k="${keyOf(e)}" title="${esc(e.n)}. ${ST_WORD(t)}${cat ? ". " + esc(cat) : ""}"><span class="ic">${ic ? svgIcon(ic) : ""}</span><span class="dt">${dy(i)}</span><span class="en">${esc(e.n)}</span>${solTag(e)}${chipTag(e)}<button type="button" class="stw" title="Click to step: ${steps}">${ST_WORD(t)}</button>${l ? extLink(l, e.n) : `<span class="ext"></span>`}</div>`;
+    // PTO-382 (Lief, chat 81): the color dot first; the date without its year; the hover text is the row's tags only (place, source, solemn).
+    const tg = [e.plF || placeOf(e), e.src && e.src.tag, e.solemn ? "Solemn day" : ""].filter(Boolean).join(" \u00b7 ");
+    html += `<div class="row t${t}${cur ? " cur" : ""}" data-i="${i}" data-k="${keyOf(e)}"${tg ? ` title="${esc(tg)}"` : ""}><span class="sw" style="--c:var(${TOPC[e.top]})"></span><span class="ic">${ic ? svgIcon(ic) : ""}</span><span class="dt">${monDay(i)}</span><span class="en">${esc(e.n)}</span>${solTag(e)}${chipTag(e)}<button type="button" class="stw" title="Click to step: ${steps}">${ST_WORD(t)}</button>${l ? extLink(l, e.n) : `<span class="ext"></span>`}</div>`;
   }
   if (!bar && rows.length <= lim) html += `<hr class="cut">` + stBar();
   if (stf && SF.size && rows.length === cut) html += `<p class="note">No days for the states selected, in the years selected.</p>`;

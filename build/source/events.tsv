@@ -3867,7 +3867,7 @@ E03862	common||Easter Sunday	Easter Sunday	common/Popular days	observance	genera
 E03863	common||Election Day (presidential election)	Election Day (presidential election)	common/Popular days	observance	general	2	added		yes
 E03864	common||Election Day (state & local elections)	Election Day (state & local elections)	common/Popular days	observance	general	2	added		yes
 E03865	common||Father's Day	Father's Day	common/Popular days	observance	general	2	calendarr		yes
-E03866	common||First quarter moon	First quarter moon	common/Moon phases	sky	general	4	astro		yes
+E03866	common||First quarter moon	First quarter moon	common/Moon phases	sky	general	4	astro		no
 E03867	common||Flag Day	Flag Day	common/More popular days	observance	general	3	calendarr		yes
 E03868	common||Full moon (Beaver)	Full moon (Beaver)	common/Moon phases	sky	general	4	astro		yes
 E03869	common||Full moon (Blue)	Full moon (Blue)	common/Moon phases	sky	general	4	astro		yes
@@ -3889,11 +3889,11 @@ E03884	common||Grandparents' Day	Grandparents' Day	common/More popular days	obse
 E03885	common||Groundhog Day	Groundhog Day	common/More popular days	observance	general	3	calendarr		yes
 E03886	common||Halloween	Halloween	common/Popular days	observance	general	2	calendarr		yes
 E03887	common||Kwanzaa	Kwanzaa	common/Popular days	observance	general	2	calendarr		yes
-E03888	common||Last quarter moon	Last quarter moon	common/Moon phases	sky	general	4	astro		yes
+E03888	common||Last quarter moon	Last quarter moon	common/Moon phases	sky	general	4	astro		no
 E03889	common||Mardi Gras	Mardi Gras	common/Popular days	observance	general	2	calendarr		yes
 E03890	common||Mother's Day	Mother's Day	common/Popular days	observance	general	2	calendarr		yes
 E03891	common||New Year's Eve	New Year's Eve	common/Popular days	observance	general	2	calendarr		yes
-E03892	common||New moon	New moon	common/Moon phases	sky	general	4	astro		yes
+E03892	common||New moon	New moon	common/Moon phases	sky	general	4	astro		no
 E03893	common||Palm Sunday	Palm Sunday	common/More popular days	observance	general	3	calendarr		yes
 E03894	common||Patriot Day	Patriot Day	common/Popular days	observance	general	2	calendarr		yes
 E03895	common||Pearl Harbor Remembrance Day	Pearl Harbor Remembrance Day	common/Popular days	observance	general	2	calendarr	National Pearl Harbor Day of Remembrance	yes
@@ -6795,3 +6795,77 @@ E06790	region|US|arbor day|US-TX	Arbor Day	region/US	observance	state	4	state_un
 E06791	region|US|arbor day|US-VT	Arbor Day	region/US	observance	state	4	state		yes
 E06792	region|US|arbor day|US-WI	Arbor Day	region/US	observance	state	4	state		yes
 E06793	region|US|arbor day|US-WY	Arbor Day	region/US	observance	state	4	state		yes
+E06794	common||First quarter moon|2027-01-15	First quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06795	common||First quarter moon|2027-02-13	First quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06796	common||First quarter moon|2027-03-15	First quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06797	common||First quarter moon|2027-04-13	First quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06798	common||First quarter moon|2027-05-12	First quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06799	common||First quarter moon|2027-06-11	First quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06800	common||First quarter moon|2027-07-10	First quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06801	common||First quarter moon|2027-08-08	First quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06802	common||First quarter moon|2027-09-07	First quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06803	common||First quarter moon|2027-10-07	First quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06804	common||First quarter moon|2027-11-06	First quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06805	common||First quarter moon|2027-12-05	First quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06806	common||First quarter moon|2028-01-04	First quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06807	common||First quarter moon|2028-02-03	First quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06808	common||First quarter moon|2028-03-04	First quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06809	common||First quarter moon|2028-04-02	First quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06810	common||First quarter moon|2028-05-01	First quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06811	common||First quarter moon|2028-05-31	First quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06812	common||First quarter moon|2028-06-29	First quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06813	common||First quarter moon|2028-07-28	First quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06814	common||First quarter moon|2028-08-26	First quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06815	common||First quarter moon|2028-09-25	First quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06816	common||First quarter moon|2028-10-24	First quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06817	common||First quarter moon|2028-11-23	First quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06818	common||First quarter moon|2028-12-23	First quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06819	common||Last quarter moon|2027-01-29	Last quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06820	common||Last quarter moon|2027-02-27	Last quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06821	common||Last quarter moon|2027-03-29	Last quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06822	common||Last quarter moon|2027-04-28	Last quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06823	common||Last quarter moon|2027-05-28	Last quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06824	common||Last quarter moon|2027-06-26	Last quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06825	common||Last quarter moon|2027-07-26	Last quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06826	common||Last quarter moon|2027-08-24	Last quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06827	common||Last quarter moon|2027-09-23	Last quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06828	common||Last quarter moon|2027-10-22	Last quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06829	common||Last quarter moon|2027-11-20	Last quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06830	common||Last quarter moon|2027-12-20	Last quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06831	common||Last quarter moon|2028-01-18	Last quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06832	common||Last quarter moon|2028-02-17	Last quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06833	common||Last quarter moon|2028-03-17	Last quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06834	common||Last quarter moon|2028-04-16	Last quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06835	common||Last quarter moon|2028-05-16	Last quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06836	common||Last quarter moon|2028-06-14	Last quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06837	common||Last quarter moon|2028-07-14	Last quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06838	common||Last quarter moon|2028-08-13	Last quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06839	common||Last quarter moon|2028-09-11	Last quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06840	common||Last quarter moon|2028-10-11	Last quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06841	common||Last quarter moon|2028-11-09	Last quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06842	common||Last quarter moon|2028-12-08	Last quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06843	common||New moon|2027-01-07	New moon	common/Moon phases	sky	general	4	astro		yes
+E06844	common||New moon|2027-02-06	New moon	common/Moon phases	sky	general	4	astro		yes
+E06845	common||New moon|2027-03-08	New moon	common/Moon phases	sky	general	4	astro		yes
+E06846	common||New moon|2027-04-06	New moon	common/Moon phases	sky	general	4	astro		yes
+E06847	common||New moon|2027-05-06	New moon	common/Moon phases	sky	general	4	astro		yes
+E06848	common||New moon|2027-06-04	New moon	common/Moon phases	sky	general	4	astro		yes
+E06849	common||New moon|2027-07-03	New moon	common/Moon phases	sky	general	4	astro		yes
+E06850	common||New moon|2027-08-02	New moon	common/Moon phases	sky	general	4	astro		yes
+E06851	common||New moon|2027-08-31	New moon	common/Moon phases	sky	general	4	astro		yes
+E06852	common||New moon|2027-09-29	New moon	common/Moon phases	sky	general	4	astro		yes
+E06853	common||New moon|2027-10-29	New moon	common/Moon phases	sky	general	4	astro		yes
+E06854	common||New moon|2027-11-27	New moon	common/Moon phases	sky	general	4	astro		yes
+E06855	common||New moon|2027-12-27	New moon	common/Moon phases	sky	general	4	astro		yes
+E06856	common||New moon|2028-01-26	New moon	common/Moon phases	sky	general	4	astro		yes
+E06857	common||New moon|2028-02-25	New moon	common/Moon phases	sky	general	4	astro		yes
+E06858	common||New moon|2028-03-25	New moon	common/Moon phases	sky	general	4	astro		yes
+E06859	common||New moon|2028-04-24	New moon	common/Moon phases	sky	general	4	astro		yes
+E06860	common||New moon|2028-05-24	New moon	common/Moon phases	sky	general	4	astro		yes
+E06861	common||New moon|2028-06-22	New moon	common/Moon phases	sky	general	4	astro		yes
+E06862	common||New moon|2028-07-21	New moon	common/Moon phases	sky	general	4	astro		yes
+E06863	common||New moon|2028-08-20	New moon	common/Moon phases	sky	general	4	astro		yes
+E06864	common||New moon|2028-09-18	New moon	common/Moon phases	sky	general	4	astro		yes
+E06865	common||New moon|2028-10-17	New moon	common/Moon phases	sky	general	4	astro		yes
+E06866	common||New moon|2028-11-16	New moon	common/Moon phases	sky	general	4	astro		yes
+E06867	common||New moon|2028-12-15	New moon	common/Moon phases	sky	general	4	astro		yes
