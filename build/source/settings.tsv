@@ -39,6 +39,8 @@ home_country	US
 home_country_name	United States
 national_tops	usobs
 place_lists	usobs/State & Local
+# PTO-378 (Lief, chat 80): region event keys read as one event per state: each state's observance is its own event and steps alone; comma separated
+split_by_state	region|US|arbor day
 tier_from_2	common/Popular days
 tier_from_3	common/More popular days
 tier_default	4
