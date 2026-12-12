@@ -823,7 +823,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .evs { margin: 6px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 3px; }
 .evs li { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; gap: 8px; align-items: baseline; font-size: 13px; border-radius: 4px; padding: 1px 4px; }
 /* PTO-261 (Lief, chat 77, option 1): the row no longer steps; its state word is a cycling pill (patterns row 14) */
-.evs button.stw { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 1px 7px; min-width: 9ch; text-align: center; cursor: pointer; font-weight: 600; }
+.evs button.stw { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 1px 7px; min-width: calc(8ch + 16px); text-align: center; cursor: pointer; font-weight: 600; }   /* PTO-376: one width for Off, Calendar, Maxxer, Holiday (ux-invariants 4) */
 .evs button.stw:hover { border-color: var(--ink); color: var(--ink); } .evs button.stw:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
 .evs li.cur, .evs li.cur:hover { background: var(--bg); box-shadow: inset 0 0 0 1px var(--ink); }   /* PTO-181: the event marked in an Events list, the outline of the last row clicked */
 .evs li.t4 .sw { background: none !important; box-shadow: inset 0 0 0 1.500px var(--muted); } .evs li.t2 .en { font-weight: 700; } .evs li.t1 .en { font-weight: 700; }
