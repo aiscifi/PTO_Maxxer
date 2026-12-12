@@ -822,7 +822,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .more-cut { border: 0; border-top: 1px solid var(--line); margin: 12px 0 0; }   /* PTO-376: the rule of hr.cut, above Not on calendar */
 .more-h { margin: 12px 0 0; font-family: var(--f-body); font-size: 12px; font-weight: 600; color: var(--muted); }
 .evs { margin: 6px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 3px; }
-.evs li { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; gap: 8px; align-items: baseline; font-size: 13px; border-radius: 4px; padding: 1px 4px; }
+.evs li { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto 14px; gap: 8px; align-items: baseline; font-size: 13px; border-radius: 4px; padding: 1px 4px; }
 /* PTO-261 (Lief, chat 77, option 1): the row no longer steps; its state word is a cycling pill (patterns row 14) */
 .evs button.stw { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 1px 7px; min-width: calc(8ch + 16px); text-align: center; cursor: pointer; font-weight: 600; }   /* PTO-376: one width for Off, Calendar, Maxxer, Holiday (ux-invariants 4) */
 .evs button.stw:hover { border-color: var(--ink); color: var(--ink); } .evs button.stw:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
@@ -838,11 +838,9 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .evs li .en { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* PTO-381 (Lief, chat 80): the row steps (pointer on the whole row); the new-tab mark after the name opens the outside page */
 .evs li.step { cursor: pointer; }
-.evs li .en { display: flex; align-items: baseline; min-width: 0; } .evs li .en > * { flex: none; }   /* PTO-381: the name gives way, never the mark */
-.evs li .en .nm { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; } .evs li .en > .src { flex: 0 1000 auto; min-width: 2.5em; overflow: hidden; text-overflow: ellipsis; margin-left: 4px; }
-.evs a.ext { color: var(--muted); margin-left: 4px; display: inline-block; line-height: 1; } .evs a.ext:hover, .evs a.ext:focus-visible { color: var(--ink); }
+.evs .ext { color: var(--muted); display: inline-block; line-height: 1; justify-self: end; }   /* a column of its own, right of the pill, the same place on every row */ .evs a.ext:hover, .evs a.ext:focus-visible { color: var(--ink); }
 .evs a.ext .i { width: 12px; height: 12px; margin: 0; color: inherit; vertical-align: -1px; }
-@media (pointer: coarse) { .evs a.ext { padding: 6px; margin: -6px -2px -6px -2px; } }   /* a 24px target on a phone, the row height unchanged */   /* one line per item: the name gives way to the state word (Lief, chat 38) */
+@media (pointer: coarse) { .evs a.ext { padding: 6px; margin: -6px; } }   /* a 24px target on a phone, the row height unchanged */   /* one line per item: the name gives way to the state word (Lief, chat 38) */
 .evs .stw { font-family: var(--f-data); font-size: 11px; color: var(--muted); white-space: nowrap; }
 .evs li .sw { width: 9px; height: 9px; border-radius: 50%; }
 .src { font-size: 10px; font-family: var(--f-data); color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 3px; margin-left: 4px; white-space: nowrap; }
