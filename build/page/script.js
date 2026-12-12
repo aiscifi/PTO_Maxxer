@@ -816,7 +816,7 @@ function catRow(level, key, label, color, lit, onReset, all, sc) {
     finally { BULK = false; } });
   return r;
 }
-const ST_WORD = t => t === 1 ? "Official" : t === T_MAJOR ? "On Planner" : t === T_ON ? "On Calendar" : "Off";   // the four states, his words (Lief, chat 38)
+const ST_WORD = t => t === 1 ? "Holiday" : t === T_MAJOR ? "Maxxer" : t === T_ON ? "Calendar" : "Off";   // the four states, his words (PTO-376, Lief, chat 80)
 const setEv = (e, v) => { if (!BULK) cycDrop(e); if (STD.size) stDrop(e.id); v === e.t0 ? EVS.delete(e.id) : EVS.set(e.id, v); };   // a change by hand: see cycDrop
 
 // Lief, chat 38: stepping an event to Major requests PTO on each of its dates that is a workday; leaving Major (a step, None,
@@ -847,9 +847,13 @@ const liveDays = id => (typeof id === "string" ? [bankDay(id.slice(1))] : DAYS_O
 const evAtRest = id => { const d = liveDays(id); return d.length > 0 && d.every(i => isWork(i) && !PTO.has(i)); };
 const dispTier = e => { const t = e.tier ?? T_ON; if (t !== T_MAJOR) return t; const id = e instanceof Ent ? e.id : e.bank ? "b" + e.bank : null; return id !== null && evAtRest(id) ? T_ON : t; };
 // The steps (PTO-190): Off, On Calendar, On Planner, Official, Off. Observance months stop at On Calendar: no card, no Official (Lief, chat 41).
-function stepEv(e, days) { const t = e.tier, major = !NO_MAJOR.has(topOf(e.home));
+// PTO-376 (Lief, chat 80): on a day that is already a holiday (a US holiday that is on, or another event at Holiday), an event steps
+// Off, Calendar, Off: no Maxxer, no Holiday. The day is the one open in Day details, which is also the marked row's day in a list.
+const holHeld = (i, e) => i !== null && (!!bankAt(i) || (OFFEV.has(i) && OFFEV.get(i).id !== e.id));
+const stepsOf = e => NO_MAJOR.has(topOf(e.home)) || holHeld(selDay, e) ? "Off, Calendar" : "Off, Calendar, Maxxer, Holiday";
+function stepEv(e, days) { const t = e.tier, major = !NO_MAJOR.has(topOf(e.home)) && !holHeld(selDay, e);
   if (t === T_MAJOR && evAtRest(e.id)) { let n = 0; for (const i of DAYS_OF.get(e.id) || []) if (days(i) && anchorTake(i, "e", e.id)) n++; if (n) return T_MAJOR; }   // E5: On Planner with no PTO day reads On Calendar; the next step takes the day
-  const v = t >= T_OFF ? T_ON : t === T_ON ? (major ? T_MAJOR : T_OFF) : t === T_MAJOR ? T_OFFICIAL : T_OFF;
+  const v = t >= T_OFF ? T_ON : t === T_ON ? (major ? T_MAJOR : T_OFF) : t === T_MAJOR && major ? T_OFFICIAL : T_OFF;
   setEv(e, v);
   if (v === T_MAJOR) for (const i of DAYS_OF.get(e.id) || []) if (days(i)) anchorTake(i, "e", e.id);   // E1
   return v; }
@@ -1195,22 +1199,29 @@ $("year").addEventListener("click", ev => {
 // ---------- detail ----------
 // PTO-004: what this day IS, and nothing about the plan — the PTO and break pills restated the break list.
 const SKY = new Set(["sky/Seasons and Sky"]);   // the astronomical leaves, for the order of Day details
+// PTO-376 (Lief, chat 80; ux-invariants 4): the order and the two groups are taken when a day opens, so a stepped row keeps its
+// place; they are taken again the next time a day opens.
+let DDO = null;
+const ddKey = e => keyOf(e) || "n" + e.n;
 function renderDetail() {
   const el = $("detail");
-  if (selDay === null) { el.innerHTML = ""; $("detail-date").textContent = ""; return; }   // no stale day once nothing is selected
+  if (selDay === null) { DDO = null; el.innerHTML = ""; $("detail-date").textContent = ""; return; }   // no stale day once nothing is selected
   const i = selDay;
   $("detail-date").textContent = dy(i);   // PTO-305 (Lief, chat 66): the date on the title line, right justified; the status pills are gone
   const all = at(i).filter(e => !e.bank || bankShown(e.bank));
   // PTO-143 (Lief, chat 29): the days in categories not shown on the calendar are listed in full, no click, with
   // the astronomical and religious ones first and Fun & novelty last; the other categories keep their order.
   const rank = e => SKY.has(e.path) ? 0 : e.top === "relig" ? 1 : e.top === "celeb" ? 99 : 2 + TOP.findIndex(t => t.id === e.top);
-  const vis = all.filter(visible), hid = all.filter(e => !visible(e)).map((e, x) => [rank(e), x, e]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(r => r[2]);
+  let vis = all.filter(visible), hid = all.filter(e => !visible(e)).map((e, x) => [rank(e), x, e]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(r => r[2]);
+  if (!DDO || DDO.i !== i) DDO = { i, vis: new Set(vis.map(ddKey)), ord: new Map(vis.concat(hid).map((e, x) => [ddKey(e), x])) };
+  else { const o = e => DDO.ord.has(ddKey(e)) ? DDO.ord.get(ddKey(e)) : 1e9, by = (a, b) => o(a) - o(b);
+    vis = all.filter(e => DDO.vis.has(ddKey(e))).sort(by); hid = all.filter(e => !DDO.vis.has(ddKey(e))).sort(by); }
   // One link per item: the name itself (links.tsv). Opens in a new tab.
   const stw = e => ST_WORD(visible(e) ? dispTier(e) : T_OFF);
   const li = (e, x) => { const ic = iconFor(e), l = linkOf(e), can = e instanceof Ent, mk = CUR !== null && CURD === i && keyOf(e) === CUR;   // PTO-181: the row marked in an Events list
-    return `<li class="t${visible(e) ? dispTier(e) : e.tier ?? 3}${can ? " step" : ""}${mk ? " cur" : ""}"${can ? ` data-ev="${e.id}"` : ""}${e.al ? ` title="Also listed as: ${esc(e.al.join("; "))}"` : ""}><span class="sw" style="--c:var(${TOPC[e.top]})"></span><span class="en">${ic ? svgIcon(ic) : ""}${l ? aLink(l, esc(e.n)) : esc(e.n)}${srcTag(e)}</span>${e.pers ? "" : can ? `<button type="button" class="stw" title="Click to step: Off, On Calendar, On Planner, Official">${stw(e)}</button>` : `<span class="stw">${stw(e)}</span>`}</li>`; };
+    return `<li class="t${visible(e) ? dispTier(e) : e.tier ?? 3}${can ? " step" : ""}${mk ? " cur" : ""}"${can ? ` data-ev="${e.id}"` : ""}${e.al ? ` title="Also listed as: ${esc(e.al.join("; "))}"` : ""}><span class="sw" style="--c:var(${TOPC[e.top]})"></span><span class="en">${ic ? svgIcon(ic) : ""}${l ? aLink(l, esc(e.n)) : esc(e.n)}${srcTag(e)}</span>${e.pers ? "" : can ? `<button type="button" class="stw" title="Click to step: ${stepsOf(e)}">${stw(e)}</button>` : `<span class="stw">${stw(e)}</span>`}</li>`; };
   el.innerHTML = `${vis.length || hid.length ? "" : `<p class="pnote">No events on this day.</p>`}${vis.length ? `<ul class="evs">${vis.map(li).join("")}</ul>` : ""}
-    ${hid.length ? `<h4 class="more-h">${hid.length} more, not on the calendar</h4><ul class="evs">${hid.map(li).join("")}</ul>` : ""}`;
+    ${hid.length ? `${vis.length ? `<hr class="more-cut">` : ""}<h4 class="more-h">Not on calendar</h4><ul class="evs">${hid.map(li).join("")}</ul>` : ""}`;
   // PTO-174 (Lief, chat 37), PTO-190: a click steps one event: Off, On calendar, Major, Official, Off.
   // PTO-261 (Lief, chat 77, option 1): the state word is the one control that steps; the name is only a link (or plain text).
   el.querySelectorAll("li.step button.stw").forEach(b => b.addEventListener("click", () => {
@@ -1470,7 +1481,7 @@ function cardX(G, hd) {
   if (kind === "p") { const p = PERS.find(x => x.id === +G.key.split(":")[1]); if (!p) return;
     what = `Remove the reminder ${p.name}`; go = () => persDrop(p); }
   else { const c = claimOf(G.day); if (!c || c.k !== "e") return;
-    what = "Take this event from On Planner to On Calendar";   // PTO-336 (Lief, chat 79): one name per state
+    what = "Take this event from Maxxer to Calendar";   // PTO-336 (Lief, chat 79): one name per state; the words, PTO-376
     go = () => { if (typeof c.id === "string") { cycDrop(null); US_CAL.add(c.id.slice(1)); } else { const e = BY_ID.get(c.id); if (e) setEv(e, T_ON); }
       treeDone(); }; }
   const x = document.createElement("button"); x.type = "button"; x.className = "x"; x.textContent = "\u00d7"; x.title = what; x.setAttribute("aria-label", `${what}: ${G.label}`);

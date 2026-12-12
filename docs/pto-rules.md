@@ -23,7 +23,7 @@ its tier. Numbers are the values in `events.tsv`, `curation.tsv` and the page (`
 | Calendar: name and icon in the cell | Yes | Yes | Yes | No |
 | Counts as a day off (streaks, balance, engine) | Yes | No | No | No |
 | Days in your selection | Listed, bold | Listed, bold | Listed, regular | Not listed |
-| Day details | Main list, "Official" | Main list, "Major" | Main list, "On calendar" | Under "more, not on the calendar", "Off" |
+| Day details | Main list, "Holiday" | Main list, "Maxxer" | Main list, "Calendar" | Under "Not on calendar", "Off" |
 | Show on calendar event row look | Bold, outlined (no underline, v0.7.w: it read as a link) | Bold | Regular | Faint, hollow swatch |
 | PTO Maxxer card | In the card of its block of days off | On a regular day off: in the card of its block of days off. On a workday: always; active while the day is PTO, at rest while it is not (section 2, D4) | None | None |
 | Names a card and a break | Yes, first | Yes, after Official | No | No |
@@ -49,8 +49,16 @@ Rules that sit beside the table:
    Events. Default returns Employer Holidays to the set last made in Inputs (v0.7.32); the US Holidays and Current List rows have no All. An observed alternate follows its holiday. The day before the
    window is label only.
 
-**Words on the page (Lief, chat 38, v0.7.x).** Day details and the list hover text name the four states Official, On Planner (Major),
-On Calendar, and Off (not on the calendar). The record and the code keep "Major".
+**Words on the page (PTO-376, Lief, chat 80).** Day details, the marked row and the list hover text name the four states Holiday
+(Official), Maxxer (Major), Calendar (On calendar) and Off. The record and the code keep "Official" and "Major".
+
+**Day details holds its order (PTO-376, Lief, chat 80).** The order of a day's rows and which of them sit under "Not on calendar" (a
+rule above it) are taken when the day opens; a step changes a row's pill and nothing moves (ux-invariants 4). They are taken again the
+next time a day opens.
+
+**A holiday's day (PTO-376, Lief, chat 80).** On a day that is already a holiday (a US holiday that is on, or another event at
+Official), an event steps Off, Calendar, Off, in Day details and in a list: none steps to Maxxer or Holiday. An event already at Maxxer
+or Holiday there keeps it until stepped, and its next step is Off. US holidays step as rule 3 says.
 
 **Official for any event (PTO-190; Lief, chat 40; built v0.7.42).** An event stepped to Official is an employer's paid day off: its
 day is a day off (shaded as a holiday, no PTO, counted in streaks and by the engine), it anchors a PTO Maxxer card and names a break
