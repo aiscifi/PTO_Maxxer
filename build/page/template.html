@@ -839,7 +839,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 /* PTO-381 (Lief, chat 80): the row steps (pointer on the whole row); the new-tab mark after the name opens the outside page */
 .evs li.step { cursor: pointer; }
 .evs li .en { display: flex; align-items: baseline; min-width: 0; } .evs li .en > * { flex: none; }   /* PTO-381: the name gives way, never the mark */
-.evs li .en .nm { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; } .evs li .en > .src { flex: 0 10 auto; min-width: 2.5em; overflow: hidden; text-overflow: ellipsis; margin-left: 4px; }
+.evs li .en .nm { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; } .evs li .en > .src { flex: 0 1000 auto; min-width: 2.5em; overflow: hidden; text-overflow: ellipsis; margin-left: 4px; }
 .evs a.ext { color: var(--muted); margin-left: 4px; display: inline-block; line-height: 1; } .evs a.ext:hover, .evs a.ext:focus-visible { color: var(--ink); }
 .evs a.ext .i { width: 12px; height: 12px; margin: 0; color: inherit; vertical-align: -1px; }
 @media (pointer: coarse) { .evs a.ext { padding: 6px; margin: -6px -2px -6px -2px; } }   /* a 24px target on a phone, the row height unchanged */   /* one line per item: the name gives way to the state word (Lief, chat 38) */
