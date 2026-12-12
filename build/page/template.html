@@ -838,7 +838,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .pol h3:not(:first-child) { margin-top: 16px; } .pol a { color: var(--focus); }
 /* PTO-370 (Lief, chat 79): About in titled sections; headings in the panel title's bold (row 1), 17px, ink */
 .pol.about h3 { font-size: 17px; font-weight: 700; text-transform: none; letter-spacing: 0; color: var(--ink); margin: 20px 0 6px; }
-.pol.about .lead { font-size: 14px; }
+.pol.about .lead { font-size: 14px; } .pol.about h3:first-child { margin-top: 8px; }
 .pol.about .srcl { font-size: 12px; color: var(--muted); }
 .pol.about .srcl li { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
 .pol.about .srcl a { color: var(--focus); }
@@ -950,6 +950,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         </div>
         <button type="button" role="menuitem" id="menu-about" aria-expanded="false" aria-controls="menu-about-p">About</button>   <!-- PTO-326 (Lief, chat 71): Sources and Notes moved inside -->
         <div class="mpane pol about" id="menu-about-p" hidden>
+    <h3>Overview</h3>   <!-- PTO-370 (Lief, chat 80): a title above the lead -->
     <p class="lead">PTO Maxxer turns your paid time off into the longest breaks it can, by planning around weekends, holidays and your employer&rsquo;s days off.</p>
     <h3>License and Credits</h3>
     <p>Free and open source under the <a href="https://github.com/aiscifi/PTO_Maxxer/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>. Source code: <a href="https://github.com/aiscifi/PTO_Maxxer" target="_blank" rel="noopener">github.com/aiscifi/PTO_Maxxer</a></p>
