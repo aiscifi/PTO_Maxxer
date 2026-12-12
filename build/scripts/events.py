@@ -43,6 +43,7 @@ def identify(rows, opt, nooff, country_code):
         if top == 'region':                                  # region/<country>/<country>-<subdivision>
             if name.endswith(SUB): name, as_ = name[:-len(SUB)], 'substitute'
             key, cat, place = f'region|{parts[1]}|{name.lower()}', f'region/{parts[1]}', parts[2]
+            if key in CFG.get('split', ()): key += f'|{place}'   # PTO-378: one event per state
         elif top == 'world':
             place = country_code[parts[2]]; key, cat = f'world|{place}|{name}', path
         else:

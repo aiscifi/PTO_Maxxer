@@ -3,7 +3,7 @@ PTO-361	UX	1.1		Open	backlog	Event links reachable from within the tool: each ev
 PTO-362	UX	1.1		Open	backlog	Event Catalog review: its UI/UX compared with the tool's other elements; the click-through is awkward, and other items				Lief, chat 78			
 PTO-371	Planner	1.1		Open	backlog	Employer Holidays restructure: country drop-down, US then Canada, a divider, then A to Z; evaluate moving it to the PTO Maxxer pane							
 PTO-377	Calendar	1.1		Open	backlog	Arbor Day: one national day with a national link; a click on one state's Arbor Day steps every state's							
-PTO-378	Calendar	1.1		Open	backlog	A national event with state observances: a catalog search for it finds the national date only; a search for a state finds that state's observances							
+PTO-378	Calendar	1.1		In progress	backlog	A national event with state observances: a catalog search for it finds the national date only; a search for a state finds that state's observances							
 PTO-380	UX	1.1		In progress	backlog	Event Catalog and Day details rows: one hover look, an outline around the row under the pointer							
 PTO-122	Calendar	2.0	1	Open	v2_3_features	Event provenance: origin search (done), license column (held), attribution list by source in Sources and Notes (PTO-156 merged), calendarr terms and DATA-SOURCES.md (PTO-026 merged)	High	High		Added by Lief, chat 20. Umbrella for the 0.7 data effort: re-source every entry independently of calendarr.	G5 Event catalog content	High	High
 PTO-023	UX	2.0		Open	v2_3_features	Full accessibility review	High	Medium	UX5	WCAG 2.1 AA pass over the whole page.	G7 Onboarding, accessibility and look	High	Low-Med

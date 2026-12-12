@@ -4058,7 +4058,7 @@ E04053	region|CA|terry fox day	Terry Fox Day	region/CA	observance	state	4	region
 E04054	region|CA|thanksgiving	Thanksgiving	region/CA	observance	state	4	regional		yes
 E04055	region|CA|victoria day	Victoria Day	region/CA	observance	state	4	regional		yes
 E04056	region|US|alaska day	Alaska Day	region/US	observance	state	4	regional		yes
-E04057	region|US|arbor day	Arbor Day	region/US	observance	state	4	regional		yes
+E04057	region|US|arbor day	Arbor Day	region/US	observance	state	4	regional		no
 E04058	region|US|bennington battle day	Bennington Battle Day	region/US	observance	state	4	regional		yes
 E04059	region|US|boxing day	Boxing Day	region/US	observance	state	4	regional		yes
 E04060	region|US|bunker hill day	Bunker Hill Day	region/US	observance	state	4	regional		yes
@@ -6781,3 +6781,17 @@ E06776	region|US|speech-language-hearing awareness week	Speech-Language-Hearing 
 E06777	region|US|utah fallen heroes days	Utah Fallen Heroes Days	region/US	observance	state	4	state		yes
 E06778	region|US|washington's birthday observed	Washington's Birthday observed	region/US	observance	state	4	state		yes
 E06779	region|US|wyoming cowboy and cowgirl legacy week	Wyoming Cowboy and Cowgirl Legacy Week	region/US	observance	state	4	state		yes
+E06780	region|US|arbor day|US-AR	Arbor Day	region/US	observance	state	4	state		yes
+E06781	region|US|arbor day|US-CA	Arbor Day	region/US	observance	state	4	state		yes
+E06782	region|US|arbor day|US-CO	Arbor Day	region/US	observance	state	4	state		yes
+E06783	region|US|arbor day|US-FL	Arbor Day	region/US	observance	state	4	state		yes
+E06784	region|US|arbor day|US-HI	Arbor Day	region/US	observance	state	4	state		yes
+E06785	region|US|arbor day|US-MO	Arbor Day	region/US	observance	state	4	state		yes
+E06786	region|US|arbor day|US-ND	Arbor Day	region/US	observance	state	4	state		yes
+E06787	region|US|arbor day|US-NE	Arbor Day	region/US	observance	state	4	regional		yes
+E06788	region|US|arbor day|US-NM	Arbor Day	region/US	observance	state	4	state		yes
+E06789	region|US|arbor day|US-SC	Arbor Day	region/US	observance	state	4	state		yes
+E06790	region|US|arbor day|US-TX	Arbor Day	region/US	observance	state	4	state_unv		yes
+E06791	region|US|arbor day|US-VT	Arbor Day	region/US	observance	state	4	state		yes
+E06792	region|US|arbor day|US-WI	Arbor Day	region/US	observance	state	4	state		yes
+E06793	region|US|arbor day|US-WY	Arbor Day	region/US	observance	state	4	state		yes

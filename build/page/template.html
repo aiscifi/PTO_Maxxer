@@ -523,6 +523,7 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .results { position: absolute; z-index: 20; top: calc(100% + 4px); left: 0; right: 0; max-height: 320px; overflow: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 8px 24px rgba(0,0,0,.14); }
 .results button { display: grid; grid-template-columns: 52px 10px 1fr; gap: 8px; align-items: center; width: 100%; text-align: left; padding: 6px 10px; border: none; background: none; cursor: pointer; font-size: 13px; }
 .results button:hover, .results button:focus-visible { background: var(--bg); }
+.results button.sub { padding-left: 28px; }   /* PTO-378: a state observance under its national event, indented */
 .results.yr button { grid-template-columns: 92px 10px 1fr; }   /* PTO-183: room for the year */
 /* PTO-191: .results .dt as the title */
 .results .empty { padding: 10px; color: var(--muted); font-size: 13px; }

@@ -2062,13 +2062,24 @@ function calFile(kind) {
 for (const [id, k] of [["cal-ics", "ics"], ["cal-gcsv", "gcsv"]]) $(id).addEventListener("click", () => calFile(k));
 // ---------- search ----------
 const ALL = []; BYDAY.forEach((day, k) => day.forEach(e => ALL.push({ i: k - OFF, e, k: (e.n + " " + (e.al || []).join(" ") + " " + (e.plF || e.plS || placeOf(e))).toLowerCase() })));
+// PTO-378 (Lief, chat 80): where the results hold a national event and state observances of the same name, the national dates
+// come first and the state ones follow, indented, all at the place of the first of them; the rest keep the date order.
+function grp(hits) {
+  const nm = h => h.e instanceof Ent ? h.e.n.toLowerCase() : null, nat = new Set(hits.filter(h => nm(h) && !h.e.pl).map(nm));
+  const st = new Set(hits.filter(h => nm(h) && h.e.pl && nat.has(nm(h))).map(nm)), out = [], done = new Set();
+  for (const h of hits) { const n = nm(h);
+    if (!st.has(n)) { out.push(h); continue; }
+    if (done.has(n)) continue; done.add(n);
+    for (const g of hits) if (nm(g) === n && !g.e.pl) out.push(g);
+    for (const g of hits) if (nm(g) === n && g.e.pl) out.push({ ...g, sub: true }); }
+  return out; }
 $("q").addEventListener("input", () => {
   const v = $("q").value.trim().toLowerCase(), r = $("results");
   if (v.length < 2) { r.hidden = true; return; }
   const pool = PERS.flatMap(p => p.ev.map(([i, e]) => ({ i, e, k: p.name.toLowerCase() }))).concat(ALL);
   // PTO-183: results follow the Events year pills, and name the year on every row when more than one is on
-  const all = pool.filter(x => x.k.includes(v) && inYears(x.i + OFF) && !(x.e.bank && !bankShown(x.e.bank))), more = all.length - 60, hits = all.slice(0, 60), yr = true; HITS = hits; r.classList.toggle("yr", yr);   // PTO-232: a year on every row
-  r.innerHTML = hits.length ? hits.map((h, x) => `<button type="button" data-i="${h.i}" data-x="${x}"><span class="dt">${dy(h.i)}</span><span class="sw" style="--c:var(${TOPC[h.e.top]})"></span><span>${esc(h.e.n)}${srcTag(h.e)}</span></button>`).join("") + (more > 0 ? `<div class="empty">First 60 of ${all.length.toLocaleString("en-US")}. Type more to narrow.</div>` : "")
+  const all = grp(pool.filter(x => x.k.includes(v) && inYears(x.i + OFF) && !(x.e.bank && !bankShown(x.e.bank)))), more = all.length - 60, hits = all.slice(0, 60), yr = true; HITS = hits; r.classList.toggle("yr", yr);   // PTO-232: a year on every row
+  r.innerHTML = hits.length ? hits.map((h, x) => `<button type="button"${h.sub ? ` class="sub"` : ""} data-i="${h.i}" data-x="${x}"><span class="dt">${dy(h.i)}</span><span class="sw" style="--c:var(${TOPC[h.e.top]})"></span><span>${esc(h.e.n)}${srcTag(h.e)}</span></button>`).join("") + (more > 0 ? `<div class="empty">First 60 of ${all.length.toLocaleString("en-US")}. Type more to narrow.</div>` : "")
     : `<div class="empty">No days match “${esc(v)}”.</div>`;
   r.hidden = false;
 });

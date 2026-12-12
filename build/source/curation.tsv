@@ -21,7 +21,6 @@ n	action	event	name	to	value	decided	note
 11	merge	E04516	César Chávez Day	E02076		Lief, chat 34	
 12	move	E02076	National Farm Workers Day	usobs/Civil Rights & Heritage		Lief, chat 34	where Cesar Chavez Day sat
 13	rescope	E02076	National Farm Workers Day	national		Lief, chat 33	
-14	merge	E04057	Arbor Day	E04497		Lief, chat 33	national, not state
 15	merge	E04079	Malcolm X Day	E04545		Lief, chat 33	national, not state
 16	date	E04545	Malcolm X Day	2027-05-19		Lief, chat 34	05/19 both years, the Illinois date; the 05/21/2027 copy goes
 17	merge	E04071	Flag Day	E03867		Lief, chat 33	national, not state

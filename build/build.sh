@@ -9,4 +9,5 @@ mkdir -p work && find work -mindepth 1 ! -name data2.js -delete && cp source/* w
 cp work/events.tsv source/events.tsv   # PTO-155: the id registry is kept
 (cd source && python3 ../scripts/provenance.py)   # PTO-122: provenance.tsv, one row per event; PTO-261: About's Attributions read it
 (cd work && python3 ../scripts/taxonomy.py | tail -1)
+cp work/events.tsv source/events.tsv   # PTO-378: the ids taxonomy.py assigns are kept too (the copy above keeps the last build's; provenance.tsv takes new ids one build later)
 python3 scripts/assemble.py

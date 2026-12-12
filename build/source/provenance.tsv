@@ -4071,7 +4071,7 @@ E04053	Terry Fox Day	regional	live	government	CA		date-holidays (state/province)
 E04054	Thanksgiving	regional	live	government	CA		date-holidays (state/province)	data set	C	C	no		
 E04055	Victoria Day	regional	live	government	CA		date-holidays (state/province)	data set	C	C	no		
 E04056	Alaska Day	regional	merged E04492	government	US		date-holidays (state/province)	data set	C	C	no		
-E04057	Arbor Day	regional	merged E04497	government	US		date-holidays (state/province)	data set	C	C	no		
+E04057	Arbor Day	regional	gone	government	US		date-holidays (state/province)	data set	C	C	no		
 E04058	Bennington Battle Day	regional	live	government	US		date-holidays (state/province)	data set	C	C	no		
 E04059	Boxing Day	regional	merged E04065	government	US		date-holidays (state/province)	data set	C	C	no		
 E04060	Bunker Hill Day	regional	merged E04506	government	US		date-holidays (state/province)	data set	C	C	no		
@@ -6794,3 +6794,17 @@ E06776	Speech-Language-Hearing Awareness Week	state	live	government	State: RI		R
 E06777	Utah Fallen Heroes Days	state	live	government	State: UT		63G-1-401(10)	statute	A	A	no		
 E06778	Washington's Birthday observed	state	merged E04094	government	State: GA			none	E	A	no		no citation
 E06779	Wyoming Cowboy and Cowgirl Legacy Week	state	live	government	State: WY		Wyo. Stat. s. 8-4-113(a)	statute	A	A	no		
+E06780	Arbor Day	state	live	government	State: AR CA CO FL HI MO ND NM SC TX VT WI WY		Ark. Code s. 1-5-106 | C.R.S. 24-11-104 | Fla. Stat. 683.04 | Gov. Code 6710 | HRS 8-7 | N.D.C.C. 1-03-07 | NM Stat 12-5-1 | RSMo 9.100 | S.C. Code 53-3-10 | Wyo. Stat. s. 8-4-102(a)	statute	A	A	no		
+E06781	Arbor Day	state	live	government	State: AR CA CO FL HI MO ND NM SC TX VT WI WY		Ark. Code s. 1-5-106 | C.R.S. 24-11-104 | Fla. Stat. 683.04 | Gov. Code 6710 | HRS 8-7 | N.D.C.C. 1-03-07 | NM Stat 12-5-1 | RSMo 9.100 | S.C. Code 53-3-10 | Wyo. Stat. s. 8-4-102(a)	statute	A	A	no		
+E06782	Arbor Day	state	live	government	State: AR CA CO FL HI MO ND NM SC TX VT WI WY		Ark. Code s. 1-5-106 | C.R.S. 24-11-104 | Fla. Stat. 683.04 | Gov. Code 6710 | HRS 8-7 | N.D.C.C. 1-03-07 | NM Stat 12-5-1 | RSMo 9.100 | S.C. Code 53-3-10 | Wyo. Stat. s. 8-4-102(a)	statute	A	A	no		
+E06783	Arbor Day	state	live	government	State: AR CA CO FL HI MO ND NM SC TX VT WI WY		Ark. Code s. 1-5-106 | C.R.S. 24-11-104 | Fla. Stat. 683.04 | Gov. Code 6710 | HRS 8-7 | N.D.C.C. 1-03-07 | NM Stat 12-5-1 | RSMo 9.100 | S.C. Code 53-3-10 | Wyo. Stat. s. 8-4-102(a)	statute	A	A	no		
+E06784	Arbor Day	state	live	government	State: AR CA CO FL HI MO ND NM SC TX VT WI WY		Ark. Code s. 1-5-106 | C.R.S. 24-11-104 | Fla. Stat. 683.04 | Gov. Code 6710 | HRS 8-7 | N.D.C.C. 1-03-07 | NM Stat 12-5-1 | RSMo 9.100 | S.C. Code 53-3-10 | Wyo. Stat. s. 8-4-102(a)	statute	A	A	no		
+E06785	Arbor Day	state	live	government	State: AR CA CO FL HI MO ND NM SC TX VT WI WY		Ark. Code s. 1-5-106 | C.R.S. 24-11-104 | Fla. Stat. 683.04 | Gov. Code 6710 | HRS 8-7 | N.D.C.C. 1-03-07 | NM Stat 12-5-1 | RSMo 9.100 | S.C. Code 53-3-10 | Wyo. Stat. s. 8-4-102(a)	statute	A	A	no		
+E06786	Arbor Day	state	live	government	State: AR CA CO FL HI MO ND NM SC TX VT WI WY		Ark. Code s. 1-5-106 | C.R.S. 24-11-104 | Fla. Stat. 683.04 | Gov. Code 6710 | HRS 8-7 | N.D.C.C. 1-03-07 | NM Stat 12-5-1 | RSMo 9.100 | S.C. Code 53-3-10 | Wyo. Stat. s. 8-4-102(a)	statute	A	A	no		
+E06787	Arbor Day	regional	live	government	US		date-holidays (state/province)	data set	C	C	no		
+E06788	Arbor Day	state	live	government	State: AR CA CO FL HI MO ND NM SC TX VT WI WY		Ark. Code s. 1-5-106 | C.R.S. 24-11-104 | Fla. Stat. 683.04 | Gov. Code 6710 | HRS 8-7 | N.D.C.C. 1-03-07 | NM Stat 12-5-1 | RSMo 9.100 | S.C. Code 53-3-10 | Wyo. Stat. s. 8-4-102(a)	statute	A	A	no		
+E06789	Arbor Day	state	live	government	State: AR CA CO FL HI MO ND NM SC TX VT WI WY		Ark. Code s. 1-5-106 | C.R.S. 24-11-104 | Fla. Stat. 683.04 | Gov. Code 6710 | HRS 8-7 | N.D.C.C. 1-03-07 | NM Stat 12-5-1 | RSMo 9.100 | S.C. Code 53-3-10 | Wyo. Stat. s. 8-4-102(a)	statute	A	A	no		
+E06790	Arbor Day	state_unv	live	government	State: TX		Tex. Rev. Civ. Stat. art. 4607	act	A	A	no		one-year act or another state's date
+E06791	Arbor Day	state	live	government	State: AR CA CO FL HI MO ND NM SC TX VT WI WY		Ark. Code s. 1-5-106 | C.R.S. 24-11-104 | Fla. Stat. 683.04 | Gov. Code 6710 | HRS 8-7 | N.D.C.C. 1-03-07 | NM Stat 12-5-1 | RSMo 9.100 | S.C. Code 53-3-10 | Wyo. Stat. s. 8-4-102(a)	statute	A	A	no		
+E06792	Arbor Day	state	live	government	State: AR CA CO FL HI MO ND NM SC TX VT WI WY		Ark. Code s. 1-5-106 | C.R.S. 24-11-104 | Fla. Stat. 683.04 | Gov. Code 6710 | HRS 8-7 | N.D.C.C. 1-03-07 | NM Stat 12-5-1 | RSMo 9.100 | S.C. Code 53-3-10 | Wyo. Stat. s. 8-4-102(a)	statute	A	A	no		
+E06793	Arbor Day	state	live	government	State: AR CA CO FL HI MO ND NM SC TX VT WI WY		Ark. Code s. 1-5-106 | C.R.S. 24-11-104 | Fla. Stat. 683.04 | Gov. Code 6710 | HRS 8-7 | N.D.C.C. 1-03-07 | NM Stat 12-5-1 | RSMo 9.100 | S.C. Code 53-3-10 | Wyo. Stat. s. 8-4-102(a)	statute	A	A	no		
