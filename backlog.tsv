@@ -4,8 +4,7 @@ PTO-362	UX	1.1		Open	backlog	Event Catalog review: its UI/UX compared with the t
 PTO-371	Planner	1.1		Open	backlog	Employer Holidays restructure: country drop-down, US then Canada, a divider, then A to Z; evaluate moving it to the PTO Maxxer pane							
 PTO-377	Calendar	1.1		Open	backlog	Arbor Day: one national day with a national link; a click on one state's Arbor Day steps every state's							
 PTO-378	Calendar	1.1		Open	backlog	A national event with state observances: a catalog search for it finds the national date only; a search for a state finds that state's observances							
-PTO-379	UX	1.1		Open	backlog	Find state events in the Event Catalog list							
-PTO-380	UX	1.1		Open	backlog	Event Catalog and Day details rows: one hover look, an outline around the row under the pointer							
+PTO-380	UX	1.1		In progress	backlog	Event Catalog and Day details rows: one hover look, an outline around the row under the pointer							
 PTO-122	Calendar	2.0	1	Open	v2_3_features	Event provenance: origin search (done), license column (held), attribution list by source in Sources and Notes (PTO-156 merged), calendarr terms and DATA-SOURCES.md (PTO-026 merged)	High	High		Added by Lief, chat 20. Umbrella for the 0.7 data effort: re-source every entry independently of calendarr.	G5 Event catalog content	High	High
 PTO-023	UX	2.0		Open	v2_3_features	Full accessibility review	High	Medium	UX5	WCAG 2.1 AA pass over the whole page.	G7 Onboarding, accessibility and look	High	Low-Med
 PTO-034	Release	2.0		Open	v2_3_features	PWA / TWA packaging	Low-Med	Medium	R7	Native rewrite not warranted	G8 Platform	Medium	Low-Med
@@ -379,6 +378,7 @@ PTO-372	UX	1.1		Done	closed	Privacy: no Children section; Cloudflare a sentence,
 PTO-374	UX	1.1		Done	closed	Contact & Privacy and About open in the menu, not as windows; the Attributions line keeps the focus; Privacy headings as About's							
 PTO-375	UX	1.1		Done	closed	Menu: Privacy and About open beside the menu; Privacy without Contact; Buy me a Coffee with a new-tab mark							
 PTO-376	UX	1.1		Done	closed	Day details: state words Off, Calendar, Maxxer, Holiday; a row holds its place when stepped; on a holiday's day no event steps to Maxxer or Holiday; Not on calendar under a rule							
+PTO-379	UX	1.1		Rejected	closed	Find state events in the Event Catalog list							
 PTO-041	Export	2.0		Done	closed	.ics calendar export	High	Medium	C14a	Gets the plan into Outlook			
 PTO-158	Calendar	2.0		Merged	closed	Identify all state-specific election days	Low	Medium		Closed by Lief, chat 49: handled through filtering, PTO-185			
 PTO-X01	Planner	-		Rejected	closed	Import personal dates from Google Contacts / Calendar			C12b	Lief, chat 6.			
