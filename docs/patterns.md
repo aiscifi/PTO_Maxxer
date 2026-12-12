@@ -54,7 +54,7 @@ from "Divergences" at the foot of this file. Correct a row when the page changes
 | 22 | Icon button | One glyph, one action | rest, hover | Swap the two weeks | `.swapwk` |
 | 23 | Text button | A low-weight action in link color | - | "+ Add a break"; "Show N more" | `.madd`, `.more-btn` |
 | 24 | Remove mark | Delete one row or card | rest, hover | Mandated row, reminder box, the title row of a reminder's or an event's PTO Maxxer card (v0.8.51, PTO-210, the reminder box's look); break card until v0.8.49 | `.mdel`, `.plist .x`, `.sughead .x` |
-| 25 | Link | Go to a day or an outside page | underlined, thicker on hover | Day details, sources | `.evs a`, `.sources a` |
+| 25 | Link | Go to a day or an outside page | underlined, thicker on hover; in Day details the new-tab mark (#i-ext) after the name, muted, ink on hover, 24px target on a phone (v1.1.m, PTO-381; the name was the link until then) | Day details, sources | `.evs a.ext`, `.sources a` |
 
 ## Entering
 

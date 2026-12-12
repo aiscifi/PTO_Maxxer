@@ -82,6 +82,7 @@ meta = {
     'cats': [{'id': c['id'], 'name': c['name'], 'c': c['color']} for c in tsv('categories.tsv')],
     'src': [{'tag': s['tag']} for s in tsv('sources.tsv')],
     'links': [{'key': l['key'], 'label': l['label'], 'url': l['url']} for l in tsv('links.tsv')],
+    'groups': {g['name']: g['under'] for g in tsv('search_groups.tsv')},   # PTO-378
     'icons': [{'match': i['match'], 'text': i['text'], 'icon': i['icon']} for i in tsv('icons.tsv')],
     'mandated': [{'set': m['set'], 'name': m['name'], 'a': m['from'], 'b': m['to']} for m in tsv('mandated.tsv')],
     'short': {r['name']: r['short'] for r in tsv('short_names.tsv')},
