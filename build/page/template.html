@@ -431,7 +431,7 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .sel-list.in-tree button { display: flex; gap: 10px; align-items: baseline; padding: 3px 4px; }
 /* PTO-382 (Lief, chat 80): an event row as a Day details row, in the catalog header's pill shape, 13px, 3px 10px 3px 6px */
 .sel-list.in-tree .row { display: flex; gap: 8px; align-items: baseline; padding: 3px 10px 3px 6px; border-radius: 999px; font-size: 13px; cursor: pointer; }
-.sel-list.in-tree .row.cur { background: var(--bg); } .sel-list.in-tree .row.t1 { box-shadow: inset 0 0 0 1px var(--muted); }
+.sel-list.in-tree .row.cur { background: var(--bg); }   /* PTO-382 (Lief, chat 82): a Holiday row at rest has no outline; the font alone tells its state, as every state's */
 .sel-list.in-tree .row .ic, .evs .ic { flex: none; width: 14px; display: inline-flex; justify-content: center; } .sel-list.in-tree .row .ic .i, .evs .ic .i { margin: 0; }
 .sel-list.in-tree .row .stw { flex: none; margin-left: auto; display: block; text-align: center; cursor: pointer; white-space: nowrap; }   /* PTO-382 (Lief, chat 82): centered in its box, where Day details puts it (a flex button ignored text-align) */
 .sel-list.in-tree .row .ext { flex: none; width: 14px; color: inherit; line-height: 1; text-align: right; } .sel-list.in-tree .row a.ext:hover, .sel-list.in-tree .row a.ext:focus-visible { color: var(--ink); }
@@ -851,7 +851,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .evs .ext { color: inherit; display: inline-block; line-height: 1; justify-self: end; }   /* a column of its own, right of the pill, the same place on every row */ .evs a.ext:hover, .evs a.ext:focus-visible { color: var(--ink); }
 .evs a.ext .i { width: 12px; height: 12px; margin: 0; color: inherit; vertical-align: -1px; }
 @media (pointer: coarse) { .evs a.ext { padding: 6px; margin: -6px; } }   /* a 24px target on a phone, the row height unchanged */   /* one line per item: the name gives way to the state word (Lief, chat 38) */
-.evs .stw { white-space: nowrap; }
+.evs .stw { white-space: nowrap; } .evs span.stw { min-width: 4.6em; text-align: center; }   /* PTO-382 (Lief, chat 82): a word that does not step (a holiday of the Employer Holidays set) is centered in the same width as one that does */
 .evs li .sw { width: 9px; height: 9px; border-radius: 50%; }
 .src { font-size: 10px; font-family: var(--f-data); color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 3px; margin-left: 4px; white-space: nowrap; }
 .src.pl { white-space: normal; -webkit-box-decoration-break: clone; box-decoration-break: clone; }   /* PTO-155: a list of states or provinces wraps */
