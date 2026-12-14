@@ -411,7 +411,7 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .node .sw { width: 10px; height: 10px; border-radius: 50%; border: 1.500px solid var(--c); background: var(--c); }
 .node .nm { font-size: 13px; font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .node.s-off .sw { background: none; border-color: var(--muted); } .node.s-off .nm { color: var(--muted); }
-.node:not(.sel-row) { padding-left: 6px; } .node.l1 { padding-left: 24px; } .node.l2 { padding-left: 42px; }   /* PTO-382 (Lief, chat 81): a category's pill starts where its events' pills start */
+.node.l1 { padding-left: 24px; } .node.l2 { padding-left: 42px; }   /* PTO-382 (Lief, chat 81): a subcategory's pill starts where its events' pills start */ .node.l0:not(.sel-row) .st { padding-left: 5px; }   /* PTO-382 (Lief, chat 82): a category's dot at Day details' dots, x 39 (pill at the row's left edge, 1px border + 5px) */
 .node:not(.sel-row) .st { font-size: 13px; padding: 2px 10px 2px 6px; }   /* PTO-382 (Lief, chat 81): the event pill's size: 13px type, 26px high (the 1px border inside the row's 3px) */
 .node.last .st { border-color: var(--ink); }   /* the row last clicked: a breadcrumb back */
 /* PTO-178: the pill at the right of an open row reads the row's state and steps it (a cycling pill, patterns row 14); its width is held */
@@ -425,7 +425,7 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .node.sel-row .clr { justify-self: stretch; }   /* the width of the 2028 pill above it (Lief, chat 41) */
 #vis-count { font-family: var(--f-data); font-size: 13px; font-weight: 600; color: var(--ink); }
 .node .clr:hover { background: var(--pick); }
-.node:not(.sel-row) .clr { min-width: 0; width: calc(7ch + 22px); box-sizing: border-box; }   /* PTO-382 (Lief, chat 81): one width for All, Default, Custom, None, so the pill under the pointer keeps its place */
+.node:not(.sel-row) .clr { min-width: 0; width: 77px; box-sizing: border-box; font-family: var(--f-body); font-weight: 400; }   /* PTO-382 (Lief, chat 82): the pill's word in the category's font, 13px Public Sans; 77px as before (was 7ch of the mono) */   /* PTO-382 (Lief, chat 81): one width for All, Default, Custom, None, so the pill under the pointer keeps its place */
 .sec { display: flex; flex-direction: column; gap: 1px; }
 .node.open { position: sticky; z-index: 3; background: var(--surface); } .node.open.l1 { z-index: 2; } .node.open.l2 { z-index: 1; }   /* a deeper row leaves beneath its parent */   /* top set by fixTops */
 .tree-rule { border-top: 1px solid var(--line); margin: 5px 0 0; }
@@ -448,9 +448,9 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .sel-list.in-tree button { display: flex; gap: 10px; align-items: baseline; padding: 3px 4px; }
 /* PTO-382 (Lief, chat 80): an event row as a Day details row, in the catalog header's pill shape, 13px, 3px 10px 3px 6px */
 .sel-list.in-tree .row { display: flex; gap: 8px; align-items: baseline; padding: 3px 10px 3px 6px; border-radius: 999px; font-size: 13px; cursor: pointer; }
-.sel-list.in-tree .row.cur { background: var(--bg); } .sel-list.in-tree .row.t1 { box-shadow: inset 0 0 0 1px var(--muted); }
+.sel-list.in-tree .row.cur { background: var(--bg); }   /* PTO-382 (Lief, chat 82): a Holiday row at rest has no outline; the font alone tells its state, as every state's */
 .sel-list.in-tree .row .ic, .evs .ic { flex: none; width: 14px; display: inline-flex; justify-content: center; } .sel-list.in-tree .row .ic .i, .evs .ic .i { margin: 0; }
-.sel-list.in-tree .row .stw { flex: none; margin-left: auto; text-align: center; cursor: pointer; white-space: nowrap; }
+.sel-list.in-tree .row .stw { flex: none; margin-left: auto; display: block; text-align: center; cursor: pointer; white-space: nowrap; }   /* PTO-382 (Lief, chat 82): centered in its box, where Day details puts it (a flex button ignored text-align) */
 .sel-list.in-tree .row .ext { flex: none; width: 14px; color: inherit; line-height: 1; text-align: right; } .sel-list.in-tree .row a.ext:hover, .sel-list.in-tree .row a.ext:focus-visible { color: var(--ink); }
 .sel-list.in-tree .row a.ext .i { width: 12px; height: 12px; margin: 0; color: inherit; vertical-align: -1px; }
 .sel-list.in-tree .dt { flex: none; width: 46px; white-space: nowrap; } .sel-list.in-tree.yr .dt { width: 88px; }
@@ -847,11 +847,11 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .tag.str { border-color: var(--streak); color: var(--streak); }
 .more-cut { border: 0; border-top: 1px solid var(--line); margin: 12px 0 0; }   /* PTO-376: the rule of hr.cut, above Not on calendar */
 .more-h { margin: 12px 0 0; font-family: var(--f-body); font-size: 12px; font-weight: 600; color: var(--muted); }
-.evs { margin: 6px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 3px; }
+.evs { margin: 6px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0; }   /* PTO-382 (Lief, chat 82): rows touch, as the catalog's (gap 3px before) */
 .evs li { display: grid; grid-template-columns: 10px 14px minmax(0, 1fr) auto 14px; gap: 8px; align-items: baseline; font-size: 13px; border-radius: 999px; padding: 3px 10px 3px 6px; }   /* PTO-382: the catalog header pill: its padding and shape; the icon in a slot of its own, the text at one place */
 /* PTO-261 (Lief, chat 77, option 1): the row no longer steps; its state word is a cycling pill (patterns row 14) */
-.evs button.stw, .sel-list.in-tree .row .stw { border: 0; background: none; color: inherit; font: inherit; padding: 0; min-width: 4.6em; text-align: center; cursor: pointer; }   /* PTO-382 (Lief, chat 81): the state word in the event's font (13px Public Sans, its weight and color by state); one width for Off, Calendar, Maxxer, Holiday (ux-invariants 4) */   /* PTO-376: one width for Off, Calendar, Maxxer, Holiday (ux-invariants 4) */
-.sel-list .t1 .en, .sel-list .t1 .stw, .evs li.t1 .nm, .evs li.t1 .stw { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }   /* PTO-382 (Lief, chat 81): a holiday, and an event promoted to Holiday, bold and underlined, its state word too (reverses chat 38's no underline) */ .evs button.stw:focus-visible, .sel-list.in-tree .row .stw:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }   /* PTO-382: no outline on the pill; the row has it */
+.evs button.stw, .sel-list.in-tree .row .stw { border: 0; background: none; color: inherit; font: inherit; padding: 0; min-width: calc(13px * 4.6); text-align: center; cursor: pointer; }   /* PTO-382 (chat 82): the 13px width at every size, so a larger Holiday word stays centered where the others are */   /* PTO-382 (Lief, chat 81): the state word in the event's font (13px Public Sans, its weight and color by state); one width for Off, Calendar, Maxxer, Holiday (ux-invariants 4) */   /* PTO-376: one width for Off, Calendar, Maxxer, Holiday (ux-invariants 4) */
+.sel-list.in-tree .row.t1 .en, .sel-list.in-tree .row.t1 .stw, .evs li.t1 .nm, .evs li.t1 .stw { font-size: calc(13px + 1pt); line-height: 18px; }   /* PTO-382 (Lief, chat 82): a holiday, and an event promoted to Holiday, bold and 1pt larger, not underlined (the underline is a link's); line-height 18px holds the row at 25px (ux-invariants 4) */ .evs button.stw:focus-visible, .sel-list.in-tree .row .stw:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }   /* PTO-382: no outline on the pill; the row has it */
 .evs li.cur, .evs li.cur:hover { background: var(--bg); box-shadow: inset 0 0 0 1px var(--ink); }
 /* PTO-380 (Lief, chat 80): an event row in the Event Catalog and in Day details answers the pointer with an outline (the 1px ink of a
    catalog header's hover, drawn inside so the row does not move; ux-invariants 4); the marked row keeps its fill. Pointer screens only:
@@ -868,7 +868,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .evs .ext { color: inherit; display: inline-block; line-height: 1; justify-self: end; }   /* a column of its own, right of the pill, the same place on every row */ .evs a.ext:hover, .evs a.ext:focus-visible { color: var(--ink); }
 .evs a.ext .i { width: 12px; height: 12px; margin: 0; color: inherit; vertical-align: -1px; }
 @media (pointer: coarse) { .evs a.ext { padding: 6px; margin: -6px; } }   /* a 24px target on a phone, the row height unchanged */   /* one line per item: the name gives way to the state word (Lief, chat 38) */
-.evs .stw { white-space: nowrap; }
+.evs .stw { white-space: nowrap; } .evs span.stw { min-width: calc(13px * 4.6); text-align: center; }   /* PTO-382 (Lief, chat 82): a word that does not step (a holiday of the Employer Holidays set) is centered in the same width as one that does */
 .evs li .sw { width: 9px; height: 9px; border-radius: 50%; }
 .src { font-size: 10px; font-family: var(--f-data); color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 3px; margin-left: 4px; white-space: nowrap; }
 .src.pl { white-space: normal; -webkit-box-decoration-break: clone; box-decoration-break: clone; }   /* PTO-155: a list of states or provinces wraps */
@@ -1234,7 +1234,7 @@ const META={"years": [2027, 2028], "leadIn": {"i": -1, "name": "New Year's Eve"}
 // PTO-009: three scenarios and the theme are kept in this browser's localStorage. Nothing leaves the browser.
 // Several years in a row (META.years); day numbers count from Jan 1 of the first. Lead-in day before, lead-out days after: view only.
 // PTO-205: the publish label, written in by build/scripts/assemble.py from PTO_LABEL (tools/publish-prep). A build without one, the page test included, reads "dev".
-const BUILD_RAW = "v1.1.q", BUILD = BUILD_RAW[0] === "/" ? "dev" : BUILD_RAW;   // PTO-346: not shown on the page; publish-prep and tools/deploy check the label here
+const BUILD_RAW = "v1.1.u", BUILD = BUILD_RAW[0] === "/" ? "dev" : BUILD_RAW;   // PTO-346: not shown on the page; publish-prep and tools/deploy check the label here
 const YEARS = META.years, YEAR = YEARS[0], YLAST = YEARS[YEARS.length - 1];
 const D0 = new Date(YEAR, 0, 1);
 const NDAYS = Math.round((new Date(YLAST + 1, 0, 1) - D0) / 864e5), LEADOUT = META.leadOut;
@@ -2132,9 +2132,9 @@ function evList(el, level, key, rows0, empty, stf) {
     // PTO-382 (Lief, chat 80): a row as a Day details row: the icon in a slot of its own before the text, the state pill, the
     // new-tab mark right of it; a click anywhere on the row steps it (the mark opens its page) and moves the calendar to the day.
     const cur = selDay === i && CUR === keyOf(e), ic = iconFor(e), l = linkOf(e), steps = e instanceof Ent ? stepsOf(e, i) : "Off, Calendar, Maxxer, Holiday";
-    // PTO-382 (Lief, chat 81): the color dot first; the date without its year; the hover text is the row's tags only (place, source, solemn).
+    // PTO-382 (Lief, chat 81): the date without its year (chat 82: no color dot); the hover text is the row's tags only (place, source, solemn).
     const tg = [e.plF || placeOf(e), e.src && e.src.tag, e.solemn ? "Solemn day" : ""].filter(Boolean).join(" \u00b7 ");
-    html += `<div class="row t${t}${cur ? " cur" : ""}" data-i="${i}" data-k="${keyOf(e)}"${tg ? ` title="${esc(tg)}"` : ""}><span class="sw" style="--c:var(${TOPC[e.top]})"></span><span class="ic">${ic ? svgIcon(ic) : ""}</span><span class="dt">${monDay(i)}</span><span class="en">${esc(e.n)}</span>${solTag(e)}${srcOnly(e)}<button type="button" class="stw" title="Click to step: ${steps}">${ST_WORD(t)}</button>${l ? extLink(l, e.n) : `<span class="ext"></span>`}</div>`;
+    html += `<div class="row t${t}${cur ? " cur" : ""}" data-i="${i}" data-k="${keyOf(e)}"${tg ? ` title="${esc(tg)}"` : ""}><span class="ic">${ic ? svgIcon(ic) : ""}</span><span class="dt">${monDay(i)}</span><span class="en">${esc(e.n)}</span>${solTag(e)}${srcOnly(e)}<button type="button" class="stw" title="Click to step: ${steps}">${ST_WORD(t)}</button>${l ? extLink(l, e.n) : `<span class="ext"></span>`}</div>`;
   }
   if (!bar && rows.length <= lim) html += `<hr class="cut">` + stBar();
   if (stf && SF.size && rows.length === cut) html += `<p class="note">No days for the states selected, in the years selected.</p>`;
