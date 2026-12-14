@@ -1,7 +1,4 @@
 ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note	Group	Prelim Value	Prelim Effort
-PTO-371	Planner	1.1		In progress	backlog	Employer Holidays restructure: country drop-down, US then Canada, a divider, then A to Z; evaluate moving it to the PTO Maxxer pane							
-PTO-384	Calendar	1.1		In progress	backlog	New Year's Eve 2026 (the lead-in day) out of the US Holidays list in the Event Catalog				Lief, chat 82: should not be in US Holidays. Recorded rule (chat 38, script.js): the day before the window belongs to the US Holidays list of the nearest year. Reversal offered.			
-PTO-385	UX	1.1		In progress	backlog	Setup tab: Advanced divider larger with more space above; a clear mark in the state field; Employer Holidays packages and Your Schedule days in the PTO Days box shape; Essential renamed Core				Lief, chat 82 (12/14/2026)			
 PTO-122	Calendar	2.0	1	Open	v2_3_features	Event provenance: origin search (done), license column (held), attribution list by source in Sources and Notes (PTO-156 merged), calendarr terms and DATA-SOURCES.md (PTO-026 merged)	High	High		Added by Lief, chat 20. Umbrella for the 0.7 data effort: re-source every entry independently of calendarr.	G5 Event catalog content	High	High
 PTO-023	UX	2.0		Open	v2_3_features	Full accessibility review	High	Medium	UX5	WCAG 2.1 AA pass over the whole page.	G7 Onboarding, accessibility and look	High	Low-Med
 PTO-034	Release	2.0		Open	v2_3_features	PWA / TWA packaging	Low-Med	Medium	R7	Native rewrite not warranted	G8 Platform	Medium	Low-Med
@@ -65,6 +62,7 @@ PTO-366	Maintenance	2.0		Open	v2_3_features	PTO-122 E: one link checker - every 
 PTO-367	Research	2.0		Open	v2_3_features	PTO-122 D: research upgrades in agent batches - Awareness, Spiritual, Fun and Novelty; anchored or invented for each novelty day (was PTO-351)				Lief, chat 78: segment D. About 3,100 events; batches checked as chat 74's were	G5 Event catalog content	Medium	High
 PTO-368	Maintenance	2.0		Open	v2_3_features	PTO-122 F: recurring agent for events whose date changes and for the 50 state sources; reports a broken source (was PTO-042, 215, 218)				Lief, chat 78: segment F. Moving dates, yearly proclamations, state legislative data	G4 Rollover and data upkeep	Med-High	Medium
 PTO-373	Export	2.0		Open	v2_3_features	Download all event data							
+PTO-386	UX	2.0		Open	v2_3_features	Employer Holidays country drop-down: US, then Canada, a divider, then every other country A to Z; each country's national public holidays from date-holidays; a State field for regional holidays (Quebec)				Split from PTO-371, chat 82: the content part moved to 2.0			
 PTO-048	Planner	3.0		Open	v2_3_features	Accrual timeline	Medium	Medium	C13d	Depends on whether PTO accrues per pay period.	G2 Planner model	Medium	Low-Med
 PTO-049	Release	3.0		Open	v2_3_features	Additional languages	Low	High	C15	US bank niche	G1 Localization	Low	High
 PTO-353	Planner	3.0		Open	v2_3_features	Plan with friends: several people collaborate on one PTO plan in real time				Lief, chat 78, a possible paid function. Real time needs a server: reverses nothing-leaves-the-browser. Overlaps PTO-343, PTO-036	G3 Sharing and output	Medium	High
@@ -373,6 +371,7 @@ PTO-361	UX	1.1		Done	closed	Event links reachable from within the tool: each eve
 PTO-362	UX	1.1		Done	closed	Event Catalog review: its UI/UX compared with the tool's other elements; the click-through is awkward, and other items				Lief, chat 78			
 PTO-369	UX	1.1		Done	closed	The version number in About							
 PTO-370	UX	1.1		Done	closed	About in titled sections							
+PTO-371	Planner	1.1		Done	closed	Employer Holidays restructure: country drop-down, US then Canada, a divider, then A to Z; evaluate moving it to the PTO Maxxer pane							
 PTO-372	UX	1.1		Done	closed	Privacy: no Children section; Cloudflare a sentence, not a bullet							
 PTO-374	UX	1.1		Done	closed	Contact & Privacy and About open in the menu, not as windows; the Attributions line keeps the focus; Privacy headings as About's							
 PTO-375	UX	1.1		Done	closed	Menu: Privacy and About open beside the menu; Privacy without Contact; Buy me a Coffee with a new-tab mark							
@@ -384,6 +383,8 @@ PTO-380	UX	1.1		Done	closed	Event Catalog and Day details rows: one hover look, 
 PTO-381	UX	1.1		Done	closed	Day details: a click anywhere on an event row steps it, as the pill does; the row keeps a link to the outside page							
 PTO-382	UX	1.1		Done	closed	Event Catalog rows as Day details rows: a click steps, pill, link mark, holiday rule; no tie to Day details (the calendar still moves); icon before the text; one pill shape and font for categories, subcategories and events; Day details pill without outline							
 PTO-383	Calendar	1.1		Done	closed	Moon phases (new, first quarter, last quarter) step one date at a time: each date its own event; other events with several dates a year listed for his word							
+PTO-384	Calendar	1.1		Done	closed	New Year's Eve 2026 (the lead-in day) out of the US Holidays list in the Event Catalog				Lief, chat 82: should not be in US Holidays. Recorded rule (chat 38, script.js): the day before the window belongs to the US Holidays list of the nearest year. Reversal offered.			
+PTO-385	UX	1.1		Done	closed	Setup tab: Advanced divider larger with more space above; a clear mark in the state field; Employer Holidays packages and Your Schedule days in the PTO Days box shape; Essential renamed Core				Lief, chat 82 (12/14/2026)			
 PTO-041	Export	2.0		Done	closed	.ics calendar export	High	Medium	C14a	Gets the plan into Outlook			
 PTO-158	Calendar	2.0		Merged	closed	Identify all state-specific election days	Low	Medium		Closed by Lief, chat 49: handled through filtering, PTO-185			
 PTO-X01	Planner	-		Rejected	closed	Import personal dates from Google Contacts / Calendar			C12b	Lief, chat 6.			
