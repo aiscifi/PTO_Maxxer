@@ -189,7 +189,7 @@ for (const [i, ei, dpl, sub, soft] of DT) { const v = EVT[ei], home = PATHS[v[2]
   at(i).push(Object.assign(new Ent(), { id: v[0], di: i, n: sub ? v[1] + " (substitute day)" : v[1], home, ps, t0: v[3], src: SRC[v[4]], al: v[5] ? v[5].split("|") : null,
     pl, plF, plS: pl ? "" : placeLabel(v, soft || null), solemn: !!v[9], sts: tg.length ? tg.map(t => t[0]) : NONE })); }
 for (const h of BANK) at(h.i).unshift({ n: bankLabel(h), path: "bank", top: "bank", p: 1, get tier() { const of = BANK_BY_ID[this.bank].of; return BANK.some(x => x.of === of && S.bank[x.id]) ? 1 : US_CAL.has(this.bank) ? T_ON : 2; }   /* outside the set: Major (Lief, chat 37) */, src: { tag: "" }, bank: h.id, al: h.al ? h.al.split("|") : null, solemn: !!h.sol });
-// The day before the window and New Year's Day after it belong to the US Holidays list of the nearest year (Lief, chat 38).
+// New Year's Day after the window belongs to the US Holidays list of the nearest year (Lief, chat 38); the day before it is on no list (PTO-384, chat 82).
 at(META.leadIn.i).push({ n: META.leadIn.name, path: "bank", top: "bank", p: 1, edge: "in", get tier() { return US_HID.has("in") ? T_OFF : 2; }, src: { tag: "" } });
 if (LEADOUT > 0 && !at(NDAYS).some(e => e.bank)) at(NDAYS).unshift({ n: "New Year's Day", path: "bank", top: "bank", p: 1, edge: "out", get tier() { return US_HID.has("out") ? T_OFF : 2; }, src: { tag: "" } });
 // One representative entry per event, by list and by id: the tree reads states from these.
@@ -772,7 +772,8 @@ const treeDone = () => { offBuild(); evSync(); renderTree(); ptoChanged(); scnKe
 const SEL_PAGE = 100, US_HOL = "US Holidays", PGL = new Map(), KEEP = new Set();   // KEEP: rows stepped Off in Days in your selection stay, faint, until it closes
 const keyOf = e => e instanceof Ent ? "e" + e.id : e.bank ? "b" + e.bank : e.edge ? "x" + e.edge : null;
 const inYears = k => YF.sel.has(Math.min(Math.max(yearOf(k - OFF), YEARS[0]), YEARS[YEARS.length - 1]));   // a day outside the window counts with its nearest year
-function rowsOf(test) { const rows = []; for (let k = 0; k < BYDAY.length; k++) if (inYears(k)) for (const e of BYDAY[k]) if (!e.pers && test(e)) rows.push([k - OFF, e]); return rows; }
+// PTO-384 (Lief, chat 82): New Year's Eve before the window (the lead-in) is off the catalog entirely, every list and the count; it stays on the calendar and in Day details.
+function rowsOf(test) { const rows = []; for (let k = 0; k < BYDAY.length; k++) if (inYears(k)) for (const e of BYDAY[k]) if (!e.pers && e.edge !== "in" && test(e)) rows.push([k - OFF, e]); return rows; }
 const usRow = e => (e.bank && (bankShown(e.bank) || US_HID.has(e.bank))) || !!e.edge;   // a holiday stepped Off stays listed, faint
 // The count in the title: everything shown in the years the pills have on.
 const VC = document.createElement("span"); VC.id = "vis-count";   // PTO-180: the count sits at the right of the Current List row, which renderTree rebuilds
@@ -927,8 +928,9 @@ function stepKey(k, at) { if (k[0] !== "e") cycDrop(null);
 }
 function PKG0() { return pkgMap(PKGS[0]); }   // Federal, the set the page loads with
 function bankSync() { prune(); renderSchedule(); syncPkg(); }   // Employer Holidays follows a change made in Events
-const usReset = () => { US_HID.clear(); US_CAL.clear(); for (const h of BANK) S.bank[h.id] = !!INBANK[h.id]; bankSync(); };   // back to the set made in Inputs (Lief, chat 39)
-const usNone = () => { US_CAL.clear(); for (const h of BANK) { S.bank[h.id] = false; US_HID.add(h.id); } US_HID.add("in"); bankSync(); };
+const usReset = () => { const inOff = US_HID.has("in"); US_HID.clear(); if (inOff) US_HID.add("in"); US_CAL.clear();   // PTO-384: the lead-in is not US Holidays', its pill leaves it
+  for (const h of BANK) S.bank[h.id] = !!INBANK[h.id]; bankSync(); };   // back to the set made in Inputs (Lief, chat 39)
+const usNone = () => { US_CAL.clear(); for (const h of BANK) { S.bank[h.id] = false; US_HID.add(h.id); } bankSync(); };   // PTO-384: not the lead-in
 // The fixed header of the Events tab: each piece sticks just under the one above it.
 // The search bar sits under the tabs, then the Event Catalog's title and the lists' head (tree-fix) when it is open (PTO-327).
 function fixTops() { let top = NARROW.matches ? 0 : $("ltabs").offsetHeight;   // PTO-114: on a phone the tabs sit above the pane
@@ -2097,7 +2099,7 @@ $("q").addEventListener("input", () => {
 let HITS = [];
 // PTO-183 (Lief, chat 40): a result opens the event's own category and subcategory, marks its row there and in Day details.
 function openTo(i, e) {
-  const k = keyOf(e); if (!k) return;   // a personal reminder has no list
+  const k = keyOf(e); if (!k || k === "xin") return;   // a personal reminder, and the lead-in (PTO-384), have no list
   let leaf, test;
   if (k[0] !== "e") { leaf = "us-hol"; test = usRow; OPEN.clear(); OPEN.add(leaf); }
   else { const p = e.ps.includes(e.path) ? e.path : e.ps[0], t = p.split("/")[0], node = TREE[t]; if (!node) return;
