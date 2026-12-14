@@ -723,7 +723,7 @@ const calTop = () => see($("year").querySelector(".month:not([hidden])"), { bloc
 // Each tab keeps its own place in the pane.
 // PTO-114: below 901px the tabs are panes of the sideways row .desk, in the order PANES (Calendar is a tab there alone). A tap on a
 // tab slides the row to its pane; a swipe that settles on a pane selects its tab. From 901px Calendar is hidden and the pane shows one group.
-const PANES = ["max", "cal", "maxxer", "events"];
+const PANES = ["basic", "max", "cal", "maxxer", "events"];   // PTO-371 (Lief, chat 82): Basic first
 let goPane = () => {};
 { const LEFT = $("lpane"), TABS = [...$("ltabs").children], FIRST = {}, top = {}, DESK = document.querySelector(".desk");
   let aim = null, aimT = 0, raf = 0;
@@ -744,7 +744,7 @@ let goPane = () => {};
     if (aim) { if (t === aim) aim = null; return; }
     if (t) setTab(t); }); }, { passive: true });
   addEventListener("resize", () => { if (NARROW.matches) slide(LEFT.dataset.tab, false); });
-  NARROW.addEventListener("change", () => { if (NARROW.matches) slide(LEFT.dataset.tab, false); else if (LEFT.dataset.tab === "cal") setTab("max"); });
+  NARROW.addEventListener("change", () => { if (NARROW.matches) slide(LEFT.dataset.tab, false); else if (LEFT.dataset.tab === "cal") setTab("basic"); });   // PTO-371: the page's first tab
   const shown = () => TABS.filter(b => getComputedStyle(b).display !== "none");
   TABS.forEach(b => {
     b.addEventListener("click", () => pick(b.dataset.t));
