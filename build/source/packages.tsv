@@ -4,5 +4,5 @@
 id	name	days	opm	every
 fed	Federal	ny,mlk,pres,mem,jun,ind,lab,ipd,vet,thx,xmas	yes	
 bank	Bank	ny,mlk,pres,mem,jun,ind,lab,ipd,vet,thx,xmas		
-ess	Essential	ny,mem,ind,lab,thx,xmas		
+ess	Core	ny,mem,ind,lab,thx,xmas		
 all	All	ny,mlk,pres,mem,jun,ind,lab,ipd,vet,thx,xmas,dat,ce,nye		yes
