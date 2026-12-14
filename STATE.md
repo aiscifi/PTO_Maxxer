@@ -2,14 +2,14 @@
 
 State only: what is live, where the work stands, what waits on Lief, what is known to be missing. No rules (`CLAUDE.md`), no
 history (git, `decisions/`), no row statuses (`python3 tools/pto orient`). Brought level after every publish; `pto check` caps
-it at 60 lines. Last updated: 12/12/2026, chat 82 (v1.1.u).
+it at 60 lines. Last updated: 12/13/2026, chat 82 (v1.1.u, deployed).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
 - Live version: **v1.1.u**, version id `1797122844-42b9`. The next publish label is **v1.1.v** (the tracking version is 1.1 from chat 79).
-- Public site: https://ptomaxxer.com/ serves **v1.1.q** (`deploys.tsv`, 12/12/2026, chat 81), with `build/static/` (FAQ, llms.txt, robots, sitemap, icons, `_headers`) and the typefaces and jsPDF as files of the host. "Publish" updates the artifact, "deploy" the site (skill `pto-deploy`).
+- Public site: https://ptomaxxer.com/ serves **v1.1.u** (`deploys.tsv`, 12/13/2026, chat 82), with `build/static/` (FAQ, llms.txt, robots, sitemap, icons, `_headers`) and the typefaces and jsPDF as files of the host. "Publish" updates the artifact, "deploy" the site (skill `pto-deploy`).
 - Every publish is in `publishes.tsv`. `v0.4.a` is the fallback page.
 
 ## Where the work stands
@@ -41,7 +41,7 @@ it at 60 lines. Last updated: 12/12/2026, chat 82 (v1.1.u).
 
 ## Waiting on Lief
 
-PTO-382: his check of v1.1.u (published, not deployed). PTO-383's other linked events (its decisions file) were not ordered. PTO-362: PTO-382 answered item 1 (the jump) and items 3 and 5 (one pill shape, the state word without outline); whether anything of it stays open is his. PTO-361 and 371 held on his word (chat 80); 371 still needs his tab decision; The sweep, on his word. The chat 75 project review (`docs/reviews/project-review-1.0.md`): its rows are PTO-328 to 344; no 1.0 row open; closing 1.0 is his. The chat 78 triage values and the G9 rows wait on his sift. Chat 77 Cloudflare (PTO-029): RUM off (its beacon is gone), SPF and DMARC reject records, minimum TLS 1.2, CT monitoring to his account email, HSTS; notifications: DDoS attack, abuse report, Trust & Safety new and removed blocks. After the v1.0.f deploy, both Print texts on the iPhone with no grey box (PTO-329), Rich Results Test and the sitemap in Search Console (PTO-031). Offered: PTO Maxxer's own Reset removed (PTO-349); "verified" and "set" in llms.txt's catalog line (PTO-031).
+PTO-382: his check of v1.1.u (deployed 12/13/2026). PTO-383's other linked events (its decisions file) were not ordered. PTO-362: PTO-382 answered item 1 (the jump) and items 3 and 5 (one pill shape, the state word without outline); whether anything of it stays open is his. PTO-361 and 371 held on his word (chat 80); 371 still needs his tab decision; The sweep, on his word. The chat 75 project review (`docs/reviews/project-review-1.0.md`): its rows are PTO-328 to 344; no 1.0 row open; closing 1.0 is his. The chat 78 triage values and the G9 rows wait on his sift. Chat 77 Cloudflare (PTO-029): RUM off (its beacon is gone), SPF and DMARC reject records, minimum TLS 1.2, CT monitoring to his account email, HSTS; notifications: DDoS attack, abuse report, Trust & Safety new and removed blocks. After the v1.0.f deploy, both Print texts on the iPhone with no grey box (PTO-329), Rich Results Test and the sitemap in Search Console (PTO-031). Offered: PTO Maxxer's own Reset removed (PTO-349); "verified" and "set" in llms.txt's catalog line (PTO-031).
 PTO-122: the long-term aim, a source for every event (chat 74), stands.
 
 Build order 1 to 5 done (v0.8.c to v0.8.h); 6. A sweep: `docs/patterns.md`, `docs/ux-invariants.md`, `docs/page-notes.md`, the phone layouts.
