@@ -160,7 +160,7 @@ button, input, select { font: inherit; color: inherit; }
 .phandle svg { width: 8px; height: 12px; display: block; }
 .phandle.flip svg { transform: scaleX(-1); }
 @media (max-width: 900px) { .desk { grid-template-columns: minmax(0, 1fr); grid-template-areas: "main" "left"; } .gcol { display: none; } }
-/* PTO-114 (Lief, chats 68 and 69): a phone swipes between four panes one screen wide, PTO Maxxer, Calendar, Config and Events, and opens
+/* PTO-114 (Lief, chats 68 and 69): a phone swipes between four panes one screen wide, Setup, Planner, Calendar and Events (PTO-371, chat 82), and opens
    on Calendar (PTO-348, chat 76; on PTO Maxxer until v1.0.b). .desk is the row of panes, a sideways scroller with CSS scroll snap; the tab row sticks at its left edge and follows the
    pane in view, and a tap on a tab goes there. Each pane scrolls up and down on its own; the page itself does not scroll. Screen only: a
    printed page keeps the stacked layout. */
@@ -168,7 +168,7 @@ button, input, select { font: inherit; color: inherit; }
   html, body { height: 100%; overflow: hidden; }
   .wrap { height: 100%; height: 100dvh; display: flex; flex-direction: column; padding-block: 14px 0; padding-inline: 0; }
   .mast { flex: none; margin-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); }
-  .desk { flex: 1 1 auto; min-height: 0; margin-top: 4px; gap: 0; align-items: stretch; grid-template-columns: repeat(5, 100%);
+  .desk { flex: 1 1 auto; min-height: 0; margin-top: 4px; gap: 0; align-items: stretch; grid-template-columns: repeat(4, 100%);
     grid-template-rows: auto minmax(0, 1fr); grid-template-areas: none; overflow-x: auto; overflow-y: hidden;
     scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
   .desk::-webkit-scrollbar { display: none; }
@@ -177,7 +177,7 @@ button, input, select { font: inherit; color: inherit; }
   .pane, .main { grid-row: 2; min-width: 0; overflow-y: auto; overscroll-behavior-y: contain; scroll-snap-align: start; scroll-snap-stop: always;
     padding: 14px 16px 40px; }
   .pane { display: flex; flex-direction: column; gap: 14px; }
-  .pane[data-p="basic"] { grid-column: 1; } .pane[data-p="max"] { grid-column: 2; } .main { grid-column: 3; } .pane[data-p="maxxer"] { grid-column: 4; } .pane[data-p="events"] { grid-column: 5; }   /* PTO-371: Basic first */
+  .pane[data-p="basic"] { grid-column: 1; } .pane[data-p="max"] { grid-column: 2; } .main { grid-column: 3; } .pane[data-p="events"] { grid-column: 4; }   /* PTO-371: Setup first; no Config pane */
   #legal, .sugs, .sel-list { max-height: none; overflow: visible; padding-right: 0; }   /* the pane scrolls: no inner caps, as from 901px */
 }
 /* Wide screens: header stays put and each column scrolls independently */
@@ -476,7 +476,7 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
   /* PTO-142: the tabs of both side panes and the calendar's toolbar are one bar: the same height (--bar) and the same 2px line under it, so the line runs level across the three panes. */
   .detail:empty::before { content: "Select a day on the calendar to see its details."; font-size: 13px; color: var(--muted); }
   .pane { display: contents; }
-  .ltabs [data-t="cal"], .left[data-tab="basic"] > .pane:not([data-p="basic"]), .left[data-tab="max"] > .pane:not([data-p="max"]), .left[data-tab="maxxer"] > .pane:not([data-p="maxxer"]), .left[data-tab="events"] > .pane:not([data-p="events"]) { display: none; }
+  .ltabs [data-t="cal"], .left[data-tab="basic"] > .pane:not([data-p="basic"]), .left[data-tab="max"] > .pane:not([data-p="max"]), .left[data-tab="events"] > .pane:not([data-p="events"]) { display: none; }
   #legal, .sugs, .sel-list { max-height: none; overflow: visible; padding-right: 0; }
   .sel-list h4 { top: 37px; }   /* under the tabs, which are the pane's sticky head now */
   /* PTO-321 (Lief, chat 68): PTO Days stays at the top of the PTO Maxxer tab; Auto Maxxer and PTO Maxxer scroll under it */
@@ -1005,13 +1005,12 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
   <div class="desk">
     <aside class="left" id="lpane" data-tab="basic">
       <div class="ltabs" id="ltabs" role="tablist" aria-label="Left pane">
-        <button type="button" role="tab" data-t="basic" aria-selected="true">Basic</button>   <!-- PTO-371 (Lief, chat 82): first, shown on load -->
+        <button type="button" role="tab" data-t="basic" aria-selected="true">Setup</button>   <!-- PTO-371 (Lief, chat 82): first, shown on load; labeled Setup, Config's panels in it -->
         <button type="button" role="tab" data-t="max" aria-selected="false" tabindex="-1">Planner</button>   <!-- PTO-336 (chat 79): labeled Planner -->
         <button type="button" role="tab" data-t="cal" aria-selected="false" tabindex="-1">Calendar</button>   <!-- PTO-114: phones only -->
-        <button type="button" role="tab" data-t="maxxer" aria-selected="false" tabindex="-1">Config</button>
         <button type="button" role="tab" data-t="events" aria-selected="false" tabindex="-1">Events</button>
       </div>
-      <div class="pane" data-p="basic">   <!-- PTO-371 (Lief, chat 82): PTO Days, Your Schedule and Employer Holidays -->
+      <div class="pane" data-p="basic">   <!-- PTO-371 (Lief, chat 82): Setup: PTO Days, Your Schedule, Employer Holidays, then the Advanced fold -->
       <!-- PTO-303 (Lief, chat 66): its accrual fold is PTO Accruals in Advanced. PTO-371 (Lief, chat 82): PTO Days heads the Basic tab -->
       <details class="panel" data-g="basic" id="p-days" open>
         <summary><h2 class="ph"><span class="pht"><span id="h-days">PTO Days</span></span><span class="sctl phr"><button type="button" class="sdef" id="pdef" title="Reset PTO Days: clear every PTO day on the calendar, and put Available, Carryover and Days to Use back as the page opens">Reset</button></span></h2></summary>
@@ -1048,15 +1047,13 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         </details>
       </details>
 
-      </div>
 
-      <div class="pane" data-p="maxxer">   <!-- PTO-114: a pane per tab; display: contents from 901px -->
-      <!-- PTO-295 (Lief, chat 63): the Advanced panels in Config under Employer Holidays; no Advanced tab. PTO-305 (Lief, chat 66): the fold opens
+      <!-- PTO-295 (Lief, chat 63): the Advanced panels under Employer Holidays; no Advanced tab. PTO-371 (Lief, chat 82): in Setup, no Config tab. PTO-305 (Lief, chat 66): the fold opens
            on load with its panels closed; Your Schedule and Employer Holidays open, their folds closed -->
-      <details class="advf" id="advf" data-g="maxxer" open>
+      <details class="advf" id="advf" data-g="basic" open>
         <summary class="divlab" title="Click to show or hide PTO Accruals, Calendar View, Blackout Dates and Personal Reminders"><span>Advanced</span></summary>
         <div class="advb">
-        <details class="panel" data-g="maxxer" id="p-acc">
+        <details class="panel" data-g="basic" id="p-acc">
           <summary><h2 class="ph"><span class="pht"><span id="h-acc">PTO Accruals</span></span></h2></summary>
           <!-- PTO-314 (Lief, chat 68): no Off/On pill; picking a pay cycle turns accrual on, clicking the picked one turns it off -->
           <div id="pin-acc">
@@ -1070,7 +1067,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
             <div class="mrow pin-pay pin-rates" id="pin-raterow" hidden><span class="prb" id="pin-rates"></span><span class="prt">Days Accrued per Payday</span></div>
           </div>
         </details>
-        <details class="panel" data-g="maxxer" id="p-start">
+        <details class="panel" data-g="basic" id="p-start">
           <summary><h2 class="ph"><span class="pht"><span id="h-start">Calendar View</span></span></h2></summary>
           <div class="spills start-mode" id="st-pills" role="group" aria-label="The year shown, or where the plan starts">
             <button type="button" id="st-date" title="Plan from a date you choose">Specific Date</button>
@@ -1081,7 +1078,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
           </div>
           <div class="start-ask" id="st-ask" hidden><span id="st-askt" role="status"></span><button type="button" class="btn" id="st-ok">Confirm</button></div>
         </details>
-        <details class="panel" data-g="maxxer" id="p-special">
+        <details class="panel" data-g="basic" id="p-special">
           <summary><h2 class="ph"><span class="pht"><span id="h-special">Blackout Dates</span></span></h2></summary>
           <!-- PTO-338 (Lief, chat 76): Special PTO until v1.0.a. No subheader text, no Pre-approved and Leave/Shutdown pills, no Custom pill, no Add a Break line.
                One list (#mand-list, drawn by renderPre): a line a break, its last line the entry row -->
@@ -1093,7 +1090,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
           <p class="perr" id="pre-err" role="status"></p>
         </details>
 
-        <details class="panel" data-g="maxxer" id="p-pers">
+        <details class="panel" data-g="basic" id="p-pers">
           <summary><h2 class="ph"><span class="pht"><span id="h-pers">Personal Reminders</span></span></h2></summary>
           <p class="pnote">Reminders only. Click PTO to add to calendar.</p>
           <form class="padd" id="pers-form" data-default="Personal reminder" autocomplete="off">
