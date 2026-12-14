@@ -1,6 +1,7 @@
 ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note	Group	Prelim Value	Prelim Effort
 PTO-371	Planner	1.1		In progress	backlog	Employer Holidays restructure: country drop-down, US then Canada, a divider, then A to Z; evaluate moving it to the PTO Maxxer pane							
 PTO-384	Calendar	1.1		In progress	backlog	New Year's Eve 2026 (the lead-in day) out of the US Holidays list in the Event Catalog				Lief, chat 82: should not be in US Holidays. Recorded rule (chat 38, script.js): the day before the window belongs to the US Holidays list of the nearest year. Reversal offered.			
+PTO-385	UX	1.1		In progress	backlog	Setup tab: Advanced divider larger with more space above; a clear mark in the state field; Employer Holidays packages and Your Schedule days in the PTO Days box shape; Essential renamed Core				Lief, chat 82 (12/14/2026)			
 PTO-122	Calendar	2.0	1	Open	v2_3_features	Event provenance: origin search (done), license column (held), attribution list by source in Sources and Notes (PTO-156 merged), calendarr terms and DATA-SOURCES.md (PTO-026 merged)	High	High		Added by Lief, chat 20. Umbrella for the 0.7 data effort: re-source every entry independently of calendarr.	G5 Event catalog content	High	High
 PTO-023	UX	2.0		Open	v2_3_features	Full accessibility review	High	Medium	UX5	WCAG 2.1 AA pass over the whole page.	G7 Onboarding, accessibility and look	High	Low-Med
 PTO-034	Release	2.0		Open	v2_3_features	PWA / TWA packaging	Low-Med	Medium	R7	Native rewrite not warranted	G8 Platform	Medium	Low-Med

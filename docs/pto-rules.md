@@ -68,7 +68,7 @@ is the day off (`OFFEV`); Blackout Dates covers more. Unticking its row in Emplo
 returns the event to how it loads. PTO placed by hand on the day comes back when the event leaves Official (`OFFKEPT`, session memory).
 
 **A state's days off (PTO-185, PTO-221; Lief, chats 53 and 54; v0.7.72).** Employer Holidays takes one state, none by default. Choosing it
-offers that state's days off: one more schedule beside Federal, Bank, Essential and All, named for the state, and an unticked row for each
+offers that state's days off: one more schedule beside Federal, Bank, Core and All, named for the state, and an unticked row for each
 day the state adds that is not already a holiday row. The source is the closings of the state's own offices (`state_closings.tsv`, read from
 InCorp's state closings page): only what the state recognizes statewide as a full day. The state's schedule is the federal holidays, less
 those its offices stay open on, with a Saturday holiday moved to Friday or left on the Saturday as the state does, plus the holiday rows

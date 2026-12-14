@@ -550,6 +550,7 @@ function buildPkg() {
   si.addEventListener("input", ev => { const f = stFill(si, ev); if (f) stSet(f.code); else if (!si.value.trim()) stSet(""); });
   si.addEventListener("change", () => { const f = stFind(si.value); if (f) stSet(f.code); si.value = S.st ? ST_BY[S.st].name : ""; });
   si.addEventListener("keydown", ev => { if (ev.key === "Enter") si.blur(); });
+  $("usst-clr").addEventListener("click", () => { si.value = ""; stSet(""); si.focus(); });   // PTO-385 (Lief, chat 82): the field emptied, as deleting its text does
   // PTO-293 (Lief, chat 63): Add takes the state's schedule, as its segment does; Clear removes its days (Employer Holidays as it
   // stood before the Add, Federal where that is not known), clears the field and puts the cursor in it
   $("usst-add").addEventListener("click", () => {
