@@ -871,6 +871,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .pol.about .srcp { font-size: 12px; color: var(--muted); margin-top: 8px; }
 .attrf { margin-top: 20px; } .attrf > .divlab { margin-top: 0; }   /* PTO-261 */
 #attr h4 { font-size: 12px; font-weight: 700; margin: 12px 0 4px; } #attr h4 small { font-weight: 500; color: var(--muted); }
+#expwin .actions + .pnote { margin-top: 16px; }   /* PTO-047: the picture under the calendar files */
 #attr ul { columns: 2; column-gap: 20px; margin: 0; padding-left: 18px; font-size: 12px; } #attr li { break-inside: avoid; overflow-wrap: anywhere; } #attr li span { color: var(--muted); }
 .sources { font-size: 12px; color: var(--muted); max-width: 100ch; margin-top: 16px; }
 .sources a { color: var(--focus); }
@@ -949,7 +950,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <button type="button" role="menuitem" id="menu-save" aria-haspopup="dialog" title="Save your three plans and the theme to a file">Save As</button>
         <button type="button" role="menuitem" id="menu-open" aria-haspopup="dialog" title="Open plans saved to a file; they replace the three plans here">Open</button>
         <button type="button" role="menuitem" id="menu-print" aria-haspopup="dialog" title="The HR request and the PTO request details, to copy or print">Print</button>
-        <button type="button" role="menuitem" id="menu-exp" aria-haspopup="dialog" title="Your breaks as a calendar file">Export</button>
+        <button type="button" role="menuitem" id="menu-exp" aria-haspopup="dialog" title="Your breaks as a calendar file or a picture">Export</button>
         <button type="button" role="menuitem" id="menu-tip" data-href="https://ko-fi.com/ptomaxxer" title="Buy me a coffee on Ko-fi (opens a new tab)">Buy me a Coffee<small>Ko-fi <svg class="i ext" aria-hidden="true"><use href="#i-ext"/></svg></small></button>   <!-- PTO-045 (Lief, chat 79): a plain link to Ko-fi; PTO-375: renamed, the new-tab mark -->
         <button type="button" role="menuitem" id="menu-priv" aria-expanded="false" aria-controls="menu-priv-p">Privacy</button>   <!-- PTO-025 (Lief, chat 70): Privacy Policy until v0.8.64 -->
         <!-- PTO-374 (Lief, chat 79): Contact & Privacy and About open under their entry in the menu, not as windows; the entry keeps the focus and closes them -->
@@ -1187,6 +1188,11 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <div class="actions" id="cal-exp">
           <button class="btn" id="cal-ics" type="button" title="iCalendar file: Apple Calendar, Outlook, Google Calendar and most others">iCalendar (.ics)</button>
           <button class="btn" id="cal-gcsv" type="button" title="CSV in Google Calendar's import columns">Google (.csv)</button>
+        </div>
+        <p class="pnote">Your plan as a picture, to post or send.</p>   <!-- PTO-047 (Lief, chat 83) -->
+        <div class="actions" id="img-exp">
+          <button class="btn" id="img-png" type="button" title="A picture of the plan: the months, the breaks and the totals of the years shown">Image (.png)</button>
+          <button class="btn" id="img-share" type="button" title="Send the picture with your device's share sheet" hidden>Share…</button>
         </div>
         <div class="toast" id="toast" role="status"></div>
   </div>

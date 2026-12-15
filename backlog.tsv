@@ -11,7 +11,7 @@ PTO-040	Planner	2.0		Open	v2_3_features	Plan comparison (two side by side)	Low-M
 PTO-042	Maintenance	2.0		Merged	v2_3_features	Monthly scheduled check + calendar horizon	Med-High	Medium	C16	Merged into PTO-368 (PTO-122 segment F), Lief chat 78	G4 Rollover and data upkeep	Med-High	Medium
 PTO-043	Calendar	2.0		Open	v2_3_features	Calendar-display features (local table, more sources, per-holiday pages)	Low now; per-holiday pages a later search asset	High	C18		G5 Event catalog content	Low	High
 PTO-046	Calendar	2.0		Open	v2_3_features	Regional holidays beyond US and Canada	Low	Medium	S5	date-holidays has the data; deferred in chat 2	G1 Localization	Low	Medium
-PTO-047	Export	2.0		Open	v2_3_features	Share image of the plan	Low-Med	Medium	S10	Vacation Tracker parity	G3 Sharing and output	Low-Med	Low-Med
+PTO-047	Export	2.0		Done	v2_3_features	Share image of the plan	Low-Med	Medium	S10	Vacation Tracker parity	G3 Sharing and output	Low-Med	Low-Med
 PTO-050	Planner	2.0		Open	v2_3_features	Hours-based PTO planner (was half-day PTO)	Medium	High	S1	Lief, chat 56: with PTO-225 in 2.0. Excluded as an assumption in chat 1.	G2 Planner model	Med-High	High
 PTO-056	UX	2.0		Open	v2_3_features	Optional guided first-run path over the dense grid	Low-Med	Medium	NEW8	Harvested from ptomaximizer (PTO-051, chat 7).	G7 Onboarding, accessibility and look	Medium	Medium
 PTO-065	Export	2.0		Open	v2_3_features	Date format in Copy/PDF output follows the user geography	Medium	Low-Med	NEW17	Added by Lief, chat 10 as a future item.	G1 Localization	Low-Med	Low
