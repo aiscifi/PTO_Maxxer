@@ -3907,8 +3907,8 @@ E03902	common||Winter solstice	Winter solstice	common/Seasons & clock changes	sk
 E03903	months||ALS Awareness Month	ALS Awareness Month	months/Other US Observances/Health & Medical	month	general	4	months		yes
 E03904	months||ALS Awareness Month (Canada)	ALS Awareness Month (Canada)	months/International & Other Countries/Health & Medical	month	general	4	months		yes
 E03905	months||Academic Writing Month	Academic Writing Month	months/Other US Observances/Community, Work & Learning	month	general	4	months		yes
-E03906	months||Advent (Dec 3 – Dec 24)	Advent (Dec 3 – Dec 24)	months/Other US Observances/Religious	month	general	4	months		yes
-E03907	months||Advent (Nov 28 – Dec 24)	Advent (Nov 28 – Dec 24)	months/Other US Observances/Religious	month	general	4	months		yes
+E03906	months||Advent (Dec 3 – Dec 24)	Advent (Dec 3 – Dec 24)	months/Other US Observances/Religious	month	general	4	months		no
+E03907	months||Advent (Nov 28 – Dec 24)	Advent (Nov 28 – Dec 24)	months/Other US Observances/Religious	month	general	4	months		no
 E03908	months||African-American Music Appreciation Month	African-American Music Appreciation Month	months/Federally Proclaimed (US)/Arts & Culture	month	general	4	months		yes
 E03909	months||American Archives Month	American Archives Month	months/Other US Observances/Arts & Culture	month	general	4	months		yes
 E03910	months||American Heart Month	American Heart Month	months/Federally Proclaimed (US)/Health & Medical	month	general	4	months		yes
@@ -6869,3 +6869,4 @@ E06864	common||New moon|2028-09-18	New moon	common/Moon phases	sky	general	4	ast
 E06865	common||New moon|2028-10-17	New moon	common/Moon phases	sky	general	4	astro		yes
 E06866	common||New moon|2028-11-16	New moon	common/Moon phases	sky	general	4	astro		yes
 E06867	common||New moon|2028-12-15	New moon	common/Moon phases	sky	general	4	astro		yes
+E06868	months||Advent	Advent	months/Other US Observances/Religious	month	general	4	months		yes
