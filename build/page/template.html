@@ -86,7 +86,7 @@ button, input, select { font: inherit; color: inherit; }
 /* PTO-374 (Lief, chat 79): Contact & Privacy and About open in the menu under their entry; the menu widens and scrolls */
 .menu button[aria-expanded="true"] { background: var(--pick); }
 .menu small { white-space: nowrap; } .menu small .ext { width: 11px; height: 11px; vertical-align: -1px; margin-left: 2px; }
-.menu { min-width: 236px; }   /* PTO-375: Buy me a Coffee and its Ko-fi mark on one line */
+.menu { min-width: 236px; } .menu-l { display: flex; flex-direction: column; }   /* PTO-375: Buy me a Coffee and its Ko-fi mark on one line */
 /* PTO-375 (Lief, chat 79): the text opens beside the menu, to its left, on the menu's surface; below it on a narrow screen */
 .mpane { position: absolute; top: -1px; right: calc(100% + 8px); width: min(480px, calc(100vw - 260px)); max-height: calc(100vh - 80px); overflow-y: auto; padding: 4px 16px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 8px 24px rgba(0,0,0,.14); }
 @media (max-width: 760px) { .mpane { top: calc(100% + 6px); right: -1px; width: calc(100vw - 24px); max-height: calc(100dvh - 370px); } }
@@ -946,7 +946,8 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
     <div class="brand"><h1 id="title">PTO Maxxer</h1></div>   <!-- PTO-346 (chat 73): no version label on the page -->
     <div class="mright"><button class="cmpb" id="cmp-b" type="button" aria-haspopup="dialog" title="Your three plans: show one, copy one to another, reset">Compare</button>
     <div class="mnav" id="mnav"><button class="nbtn" id="menu-b" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="menu" title="Menu" aria-label="Menu"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button><button class="nbtn" id="theme" type="button"><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg></button>
-      <div class="menu" id="menu" role="menu" aria-label="Menu" hidden>
+      <div class="menu" id="menu" hidden>   <!-- PTO-023 (chat 83): the list is the menu; the Privacy and About panes sit beside it, outside role="menu" -->
+        <div class="menu-l" role="menu" aria-label="Menu">
         <button type="button" role="menuitem" id="menu-save" aria-haspopup="dialog" title="Save your three plans and the theme to a file">Save As</button>
         <button type="button" role="menuitem" id="menu-open" aria-haspopup="dialog" title="Open plans saved to a file; they replace the three plans here">Open</button>
         <button type="button" role="menuitem" id="menu-print" aria-haspopup="dialog" title="The HR request and the PTO request details, to copy or print">Print</button>
@@ -954,6 +955,8 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <button type="button" role="menuitem" id="menu-tip" data-href="https://ko-fi.com/ptomaxxer" title="Buy me a coffee on Ko-fi (opens a new tab)">Buy me a Coffee<small>Ko-fi <svg class="i ext" aria-hidden="true"><use href="#i-ext"/></svg></small></button>   <!-- PTO-045 (Lief, chat 79): a plain link to Ko-fi; PTO-375: renamed, the new-tab mark -->
         <button type="button" role="menuitem" id="menu-priv" aria-expanded="false" aria-controls="menu-priv-p">Privacy</button>   <!-- PTO-025 (Lief, chat 70): Privacy Policy until v0.8.64 -->
         <!-- PTO-374 (Lief, chat 79): Contact & Privacy and About open under their entry in the menu, not as windows; the entry keeps the focus and closes them -->
+        <button type="button" role="menuitem" id="menu-about" aria-expanded="false" aria-controls="menu-about-p">About</button>   <!-- PTO-326 (Lief, chat 71): Sources and Notes moved inside -->
+        </div>
         <div class="mpane pol" id="menu-priv-p" hidden>
         <h3>Privacy Policy</h3>
     <p>Last updated: December 11, 2026</p>
@@ -974,7 +977,6 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
     <h3>Changes to this Privacy Policy</h3>
     <p>We may update this Privacy Policy from time to time. Changes are posted here, with the &ldquo;Last updated&rdquo; date above, and are effective when posted.</p>
         </div>
-        <button type="button" role="menuitem" id="menu-about" aria-expanded="false" aria-controls="menu-about-p">About</button>   <!-- PTO-326 (Lief, chat 71): Sources and Notes moved inside -->
         <div class="mpane pol about" id="menu-about-p" hidden>
     <h3>Overview</h3>   <!-- PTO-370 (Lief, chat 80): a title above the lead -->
     <p class="lead">PTO Maxxer turns your paid time off into the longest breaks it can, by planning around weekends, holidays and your employer&rsquo;s days off.</p>

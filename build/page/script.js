@@ -2272,7 +2272,7 @@ function paintTheme() {
 $("theme").addEventListener("click", () => { ROOT.dataset.theme = isDark() ? "light" : "dark"; paintTheme(); renderDetail(); });
 // PTO-266: the header menu. Opens below its button; closes on a second click, Escape, a click outside or a live entry.
 // The greyed entries (aria-disabled) do nothing until v0.9. Dark Mode left the menu at chat 66 (PTO-113): the toggle beside it carries it.
-{ const B = $("menu-b"), M = $("menu"), items = () => [...M.querySelectorAll(":scope > button")];
+{ const B = $("menu-b"), M = $("menu"), items = () => [...M.querySelectorAll('[role="menuitem"]')];
   // PTO-374 (Lief, chat 79): Contact & Privacy and About open under their entry; one at a time; the entry keeps the focus and closes it
   const PANES = ["menu-priv", "menu-about"];
   const pane = (id, on) => { const b = $(id), p = $(id + "-p"); p.hidden = !on; b.setAttribute("aria-expanded", on); };
@@ -2290,6 +2290,8 @@ $("theme").addEventListener("click", () => { ROOT.dataset.theme = isDark() ? "li
   B.addEventListener("click", () => M.hidden ? open() : shut(false));
   M.addEventListener("keydown", ev => { const l = items(), i = l.indexOf(document.activeElement);
     if (ev.key === "Escape") { ev.preventDefault(); shut(true); }
+    else if (ev.key === "Tab" && !ev.shiftKey && PANES.includes(document.activeElement.id) && !$(document.activeElement.id + "-p").hidden) {   // PTO-023 (chat 83): the panes sit outside the list; Tab from an open entry goes into its pane, as when it followed the entry
+      const f = $(document.activeElement.id + "-p").querySelector("a[href], button, summary, [tabindex]:not([tabindex='-1'])"); if (f) { ev.preventDefault(); f.focus(); } }
     else if (ev.key === "ArrowDown" || ev.key === "ArrowUp") { ev.preventDefault(); l[(i + (ev.key === "ArrowDown" ? 1 : l.length - 1)) % l.length].focus(); }
     });
   M.addEventListener("focusout", ev => { if (ev.relatedTarget && !$("mnav").contains(ev.relatedTarget)) shut(false); });
