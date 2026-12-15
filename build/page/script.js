@@ -952,7 +952,7 @@ addEventListener("resize", fixTops); $("p-cats").addEventListener("toggle", fixT
   $("menu-save").addEventListener("click", () => { shut(); diskSave(); });
   $("menu-open").addEventListener("click", () => { shut(); $("disk-file").value = ""; $("disk-file").click(); });
   $("menu-tip").addEventListener("click", ev => { shut(); window.open(ev.currentTarget.dataset.href, "_blank", "noopener,noreferrer"); });   // PTO-045 (Lief, chat 79): Ko-fi in a new tab; nothing is sent from the page
-  $("menu-print").addEventListener("click", () => { shut(); openReq(); });   // PTO-113 (Lief, chat 66): the Print window; each text prints from its own button
+  for (const [id, k] of [["menu-pr-hr", "hr"], ["menu-pr-me", "me"], ["menu-pr-cal", "cal"]]) $(id).addEventListener("click", () => { shut(); openReq(k); });   // PTO-047 (Lief, chat 83): Print's three entries; PTO-113: the Print window
   { const cw = $("cmpwin"); cw.querySelector(".win-x").addEventListener("click", () => cw.close());   // PTO-300: Compare in the header opens the plans
     cw.addEventListener("click", ev => { if (ev.target === cw) cw.close(); }); cw.addEventListener("close", () => $("cmp-b").focus());
     $("cmp-b").addEventListener("click", () => { $("menu").hidden = true; $("menu-b").setAttribute("aria-expanded", "false"); cw.showModal(); }); }
@@ -1959,16 +1959,18 @@ function planLines() {
 // text); the PTO Requests cards went at v0.8.49 (Lief, chat 67). Each text has its own Copy and Print. Print opens the print dialog with only that text on the
 // page; where the viewer swallows window.print() (the Claude artifact frame does: no beforeprint fires), it saves a PDF instead.
 const SECT = { hr: { lines: () => requestLines(), head: "HR REQUEST", file: "pto-request" },
-  me: { lines: () => planLines().slice(2), head: "PTO REQUEST DETAILS", file: "pto-request-details" } };
+  me: { lines: () => planLines().slice(2), head: "EVENT PLAN", file: "event-plan" },   // PTO-047 (Lief, chat 83): PTO Request Details until v2.0.a
+  cal: { file: "pto-calendar" } };
 const reqMsg = m => { const e = $("req-msg"); e.textContent = m; clearTimeout(reqMsg.t); reqMsg.t = setTimeout(() => e.textContent = "", 5000); };
 function fillReq() { const r = requestLines();
   $("req-hr").textContent = r.length ? r.join("\n") : "No PTO days from today on in the year shown.";
   $("req-me").textContent = planLines().slice(3).join("\n");
   for (const id of ["req-copy-hr", "req-print-hr"]) $(id).disabled = !r.length; }
-function openReq(at) { fillReq(); renderSum(); $("req-msg").textContent = "";
+// PTO-047 (Lief, chat 83): Print opens HR Request, Event Plan or Calendar, each alone in the window.
+function openReq(at = "hr") { fillReq(); renderSum(); $("req-msg").textContent = ""; $("reqwin").dataset.show = at; if (at === "cal") fillCal();
   REQ_FROM = document.activeElement && document.activeElement.closest("#menu") ? $("menu-b") : document.activeElement;   // PTO-023 (A3): focus goes back here on close
   const w = $("reqwin"); if (w.showModal) w.showModal(); else w.setAttribute("open", "");
-  if (at) w.querySelector(`section[data-s="${at}"]`).scrollIntoView({ block: "start" }); }
+}
 $("sumpd").addEventListener("click", () => openReq("me"));
 $("about-ver").textContent = BUILD;   // PTO-369 (Lief, chat 79): the version in About   // PTO-320: opens on PTO Request Details
 let REQ_FROM = null;
@@ -1978,9 +1980,9 @@ const closeReq = () => { const w = $("reqwin"); if (w.close) w.close(); else w.r
 $("reqwin-x").addEventListener("click", closeReq);
 $("reqwin").addEventListener("click", ev => { if (ev.target === $("reqwin")) closeReq(); });   // a click on the backdrop
 for (const k of Object.keys(SECT)) {
-  for (const id of [`req-copy-${k}`, `req-print-${k}`]) $(id).addEventListener("click", ev => { if (ev.detail) ev.currentTarget.blur(); }, true);   // a pointer click leaves no focus ring behind
-  $(`req-copy-${k}`).addEventListener("click", () => {
-    const txt = SECT[k].lines().join("\n"), name = k === "hr" ? "The HR request" : "The PTO request details";
+  for (const id of [`req-copy-${k}`, `req-print-${k}`, `req-save-${k}`, `req-share-${k}`]) $(id)?.addEventListener("click", ev => { if (ev.detail) ev.currentTarget.blur(); }, true);   // a pointer click leaves no focus ring behind
+  if (k !== "cal") $(`req-copy-${k}`).addEventListener("click", () => {
+    const txt = SECT[k].lines().join("\n"), name = k === "hr" ? "The HR request" : "The event plan";
     const fallback = () => { const r = document.createRange(); r.selectNodeContents($(`req-${k}`)); const g = getSelection(); g.removeAllRanges(); g.addRange(r); reqMsg(`${name} is selected. Press Ctrl+C (or Cmd+C) to copy.`); };
     try { navigator.clipboard.writeText(txt).then(() => reqMsg(`${name} is copied.`), fallback); } catch (e) { fallback(); }
   });
@@ -2032,6 +2034,11 @@ function loadPdfLib() {
 async function printPdf(k) {
   try {
     const { jsPDF } = await loadPdfLib(), doc = new jsPDF({ unit: "pt", format: "letter" }); let y = 72;
+    if (k === "cal") {   // PTO-047: one picture a page, inside half-inch margins
+      shownYears().map(yr => planCanvas([yr])).filter(Boolean).forEach((c, n) => { if (n) doc.addPage();
+        const f = Math.min(540 / c.width, 720 / c.height), w = c.width * f, h = c.height * f; doc.addImage(c, "PNG", (612 - w) / 2, 36, w, h); });
+      await offer(`${SECT[k].file}-${shownYears().join("-")}.pdf`, doc.output("arraybuffer"), "The print dialog isn't available here, so a PDF was saved. Open it to print.");
+      return; }
     doc.setFontSize(11);
     for (const l of [SECT[k].head, "", ...SECT[k].lines()]) {
       if (y > 720) { doc.addPage(); y = 72; }
@@ -2073,20 +2080,23 @@ function calFile(kind) {
   offer(name, new TextEncoder().encode(data).buffer, `Saved ${name}: ${plural(ev.length, "break")}.`, type);
 }
 for (const [id, k] of [["cal-ics", "ics"], ["cal-gcsv", "gcsv"]]) $(id).addEventListener("click", () => calFile(k));
-// PTO-047 (Lief, chat 83): the plan as a picture to post or send. The years and breaks the summary covers (YF.sug, invariant 18),
-// twelve small months a year in the calendar's marks (PTO ink fill, holiday blue, hatched day off, the green break stripe), the
-// summary figures, the breaks listed, in the theme in force. Drawn in the browser; it leaves only as the file saved or the share the user picks.
-async function planImage() {
-  const bl = shownBreaks(), ys = YEARS.filter(y => YF.sug.has(y)); if (!bl.length) return null;
-  try { await document.fonts.ready; } catch (e) {}
-  const cs = getComputedStyle(document.documentElement), v = n => cs.getPropertyValue(n).trim();
-  const FD = v("--f-display") || "sans-serif", FB = v("--f-body") || "sans-serif", FM = v("--f-data") || "monospace";
-  const W = 1200, P = 48, G = 28, CW = 36, CH = 30, MW = CW * 7, MH = 26 + 20 + 6 * CH, X0 = (W - (4 * MW + 3 * G)) / 2;
+// PTO-047 (Lief, chat 83): the plan as a picture, Print > Calendar. The breaks the summary covers (YF.sug, invariant 18), twelve
+// months a year, 3 across and 4 down, in the calendar's marks (PTO ink fill, holiday blue, hatched day off, the green break stripe),
+// the figures and the breaks under them. Drawn light, a page to print. One picture a year in the window and on paper; Save and Share
+// take every year shown in one. Drawn in the browser; it leaves only as the file saved or the share the user picks.
+function planCanvas(ys) {
+  const bl = shownBreaks().filter(x => ys.includes(dateOf(x.a).getFullYear())); if (!bl.length) return null;
+  const root = document.documentElement, was = root.dataset.theme; root.dataset.theme = "light";   // read the light tokens, then put the theme back before a frame is drawn
+  const cs = getComputedStyle(root), tok = {};
+  for (const n of ["--f-display", "--f-body", "--f-data", "--surface", "--ink", "--muted", "--line", "--off", "--off-hatch", "--pto", "--pto-ink", "--c-legal", "--legal-ink", "--pre", "--leave", "--streak"]) tok[n] = cs.getPropertyValue(n).trim();
+  if (was === undefined) delete root.dataset.theme; else root.dataset.theme = was;
+  const v = n => tok[n], FD = v("--f-display") || "sans-serif", FB = v("--f-body") || "sans-serif", FM = v("--f-data") || "monospace";
+  const W = 1200, P = 48, G = 40, CW = 48, CH = 36, MW = CW * 7, MH = 28 + 22 + 6 * CH, X0 = (W - (3 * MW + 2 * G)) / 2;
   const brk = new Map(); for (const x of bl) for (let k = x.a; k <= x.b; k++) brk.set(k, x);
-  const nPto = [...PTO].filter(inShown).length, offDays = bl.reduce((n, x) => n + (x.b - x.a + 1), 0);
+  const inYs = i => ys.includes(dateOf(i).getFullYear()), nPto = [...PTO].filter(i => inShown(i) && inYs(i)).length, offDays = bl.reduce((n, x) => n + (x.b - x.a + 1), 0);
   const md = i => { const d = dateOf(i); return `${MNAMES[d.getMonth()].slice(0, 3)} ${d.getDate()}`; };
   const rows = Math.ceil(bl.length / 2), listH = 40 + rows * 46;
-  const H = P + 40 + 34 + 30 + 28 + ys.length * (34 + 3 * MH + 2 * G) + listH + 40 + P;
+  const H = P + 40 + 34 + 30 + 28 + ys.length * (34 + 4 * MH + 3 * G) + listH + 40 + P;
   const S2 = 2, c = document.createElement("canvas"); c.width = W * S2; c.height = H * S2;
   const g = c.getContext("2d"); g.scale(S2, S2); g.textBaseline = "alphabetic";
   const hatch = (() => { const t = document.createElement("canvas"); t.width = t.height = 7; const h = t.getContext("2d");
@@ -2096,6 +2106,12 @@ async function planImage() {
   const hex = h => { h = h.replace("#", ""); if (h.length === 3) h = [...h].map(q => q + q).join(""); return [0, 2, 4].map(k => parseInt(h.slice(k, k + 2), 16)); };
   const mix = (a, b, p) => { const A = hex(a), B = hex(b); return `rgb(${A.map((q, k) => Math.round(q * p + B[k] * (1 - p))).join(",")})`; };   // the tokens are hex; .day.pre and .day.leave's color-mix
   const txt = (t, x, y, font, col, al = "left") => { g.font = font; g.fillStyle = col; g.textAlign = al; g.fillText(t, x, y); };
+  function swatch(k, sx, sy, w, h) {
+    if (k === "str") { g.fillStyle = v("--surface"); rr(sx, sy, w, h, 4); g.fill(); g.strokeStyle = v("--line"); g.lineWidth = 1; g.stroke(); g.fillStyle = v("--streak"); rr(sx, sy + h - 4, w, 4, [0, 0, 4, 4]); g.fill(); return; }
+    g.fillStyle = { pto: v("--pto"), legal: v("--c-legal"), off: hatch, pre: mix(v("--pre"), v("--surface"), .38), leave: mix(v("--leave"), v("--surface"), .3), work: v("--surface") }[k]; rr(sx, sy, w, h, 4); g.fill();
+    g.strokeStyle = { pto: v("--pto"), legal: v("--c-legal"), off: v("--off-hatch"), pre: v("--pre"), leave: v("--leave"), work: v("--line") }[k];
+    g.lineWidth = k === "pre" || k === "leave" ? 2 : 1; rr(sx + .5, sy + .5, w - 1, h - 1, 4); g.stroke();
+  }
   g.fillStyle = v("--surface"); g.fillRect(0, 0, W, H);
   let y = P + 30;
   txt("PTO Maxxer", P, y, `700 30px ${FD}`, v("--ink")); txt(`${scnName(SCN.cur)} · ${ys.join(" and ")}`, W - P, y, `600 18px ${FB}`, v("--muted"), "right");
@@ -2104,54 +2120,57 @@ async function planImage() {
   let x = P; for (const [n, l] of stats) { txt(String(n), x, y, `600 24px ${FM}`, v("--ink")); x += g.measureText(String(n)).width + 8; txt(l, x, y, `500 15px ${FB}`, v("--muted")); x += g.measureText(l).width + 28; }
   y += 30;
   const lg = [["pto", "PTO day"], ["legal", "Holiday"], ["off", "Day off"]];
-  if ([...PRE].some(inShown)) lg.push(["pre", "Pre-approved"]); if ([...MAND].some(inShown)) lg.push(["leave", "Leave/Shutdown"]); lg.push(["str", "Break"]);
+  if ([...PRE].some(i => inShown(i) && inYs(i))) lg.push(["pre", "Pre-approved"]); if ([...MAND].some(i => inShown(i) && inYs(i))) lg.push(["leave", "Leave/Shutdown"]); lg.push(["str", "Break"]);
   x = P; for (const [k, l] of lg) { swatch(k, x, y - 13, 18, 16); txt(l, x + 26, y, `500 13px ${FB}`, v("--muted")); x += 26 + g.measureText(l).width + 24; }
   y += 28;
-  function swatch(k, sx, sy, w, h) {
-    if (k === "str") { g.fillStyle = v("--surface"); rr(sx, sy, w, h, 4); g.fill(); g.strokeStyle = v("--line"); g.lineWidth = 1; g.stroke(); g.fillStyle = v("--streak"); rr(sx, sy + h - 4, w, 4, [0, 0, 4, 4]); g.fill(); return; }
-    const fill = { pto: v("--pto"), legal: v("--c-legal"), off: hatch, pre: mix(v("--pre"), v("--surface"), .38), leave: mix(v("--leave"), v("--surface"), .3), work: v("--surface") }[k];
-    g.fillStyle = fill; rr(sx, sy, w, h, 4); g.fill();
-    const edge = { pto: v("--pto"), legal: v("--c-legal"), off: v("--off-hatch"), pre: v("--pre"), leave: v("--leave"), work: v("--line") }[k];
-    g.strokeStyle = edge; g.lineWidth = k === "pre" || k === "leave" ? 2 : 1; rr(sx + .5, sy + .5, w - 1, h - 1, 4); g.stroke();
-  }
   for (const yr of ys) {
     y += 8; g.fillStyle = v("--line"); g.fillRect(P, y, W - 2 * P, 1); txt(String(yr), W / 2, y + 26, `600 15px ${FM}`, v("--ink"), "center"); y += 34;
     for (let m = 0; m < 12; m++) {
-      const mx = X0 + (m % 4) * (MW + G), my = y + Math.floor(m / 4) * (MH + G);
-      txt(MNAMES[m], mx + 1, my + 18, `700 15px ${FD}`, v("--ink"));
-      DAYNAMES.forEach((d, k) => txt(d[0], mx + k * CW + CW / 2, my + 40, `600 11px ${FM}`, v("--muted"), "center"));
+      const mx = X0 + (m % 3) * (MW + G), my = y + Math.floor(m / 3) * (MH + G);
+      txt(MNAMES[m], mx + 1, my + 19, `700 17px ${FD}`, v("--ink"));
+      DAYNAMES.forEach((d, k) => txt(d[0], mx + k * CW + CW / 2, my + 44, `600 12px ${FM}`, v("--muted"), "center"));
       const first = dayIndex(yr, m, 1), n = new Date(yr, m + 1, 0).getDate(), lead = dowOf(first);
       for (let d = 0; d < n; d++) {
-        const i = first + d, col = (lead + d) % 7, row = Math.floor((lead + d) / 7), cx = mx + col * CW, cy = my + 46 + row * CH, w = CW - 3, h = CH - 3;
+        const i = first + d, col = (lead + d) % 7, row = Math.floor((lead + d) / 7), cx = mx + col * CW, cy = my + 50 + row * CH, w = CW - 4, h = CH - 4;
         const k = PTO.has(i) ? "pto" : PRE.has(i) ? "pre" : holAt(i) ? "legal" : MAND.has(i) ? "leave" : dayOff(i) ? "off" : "work";
         swatch(k, cx, cy, w, h);
         const ink = k === "pto" ? v("--pto-ink") : k === "legal" ? v("--legal-ink") : k === "off" ? v("--muted") : v("--ink");
-        txt(String(d + 1), cx + 4, cy + 12, `${k === "pto" || k === "legal" ? 700 : 500} 10px ${FM}`, ink);
-        if (brk.has(i)) { const on = brk.get(i) === brk.get(i + 1) && col < 6 && d + 1 < n; g.fillStyle = v("--streak"); rr(cx, cy + h - 4, on ? CW : w, 4, on ? [0, 0, 0, 4] : [0, 0, 4, 4]); g.fill(); }
+        txt(String(d + 1), cx + 5, cy + 14, `${k === "pto" || k === "legal" ? 700 : 500} 12px ${FM}`, ink);
+        if (brk.has(i)) { const on = brk.get(i) === brk.get(i + 1) && col < 6 && d + 1 < n; g.fillStyle = v("--streak"); rr(cx, cy + h - 5, on ? CW : w, 5, on ? [0, 0, 0, 4] : [0, 0, 4, 4]); g.fill(); }
       }
     }
-    y += 3 * MH + 2 * G;
+    y += 4 * MH + 3 * G;
   }
   y += 12; txt("Breaks", P, y + 18, `700 18px ${FD}`, v("--ink")); y += 40;
   const LW = (W - 2 * P - G) / 2;
-  bl.forEach((xb, k) => { const lx = P + (k >= rows ? LW + G : 0), ly = y + (k % rows) * 46, nOff = xb.b - xb.a + 1;
+  bl.forEach((xb, k) => { const lx = P + (k >= rows ? LW + G : 0), ly = y + (k % rows) * 46, nOff = xb.b - xb.a + 1;   // down the left column, then the right
     g.fillStyle = v("--streak"); g.fillRect(lx, ly + 2, 4, 36);
     g.font = `700 15px ${FB}`; let t = brkTitle(xb); while (t.length > 4 && g.measureText(t).width > LW - 16) t = t.slice(0, -2) + "…";
     txt(t, lx + 14, ly + 17, `700 15px ${FB}`, v("--ink"));
     txt(`${md(xb.a)} – ${md(xb.b)} · ${plural(xb.p.length, "PTO day")} · ${plural(nOff, "day")} off`, lx + 14, ly + 36, `500 13px ${FB}`, v("--muted")); });
-  y += rows * 46 + 24;
   txt("ptomaxxer.com", W - P, H - P + 8, `600 13px ${FM}`, v("--muted"), "right");
-  return new Promise(ok => c.toBlob(b => ok(b), "image/png"));
+  return c;
 }
-const imgName = () => `PTO Maxxer ${scnName(SCN.cur)} ${[...YF.sug].sort().join("-")}.png`.replace(/[^\p{L}\p{N} ._-]/gu, "").replace(/ {2,}/g, " ");
-const noBreaks = () => `No breaks in ${[...YF.sug].sort().join(" and ")} to show.`;
-$("img-png").addEventListener("click", async () => { const b = await planImage(); if (!b) { toast(noBreaks()); return; }
+const shownYears = () => YEARS.filter(y => YF.sug.has(y));
+async function planImage(ys = shownYears()) { try { await document.fonts.ready; } catch (e) {}
+  const c = planCanvas(ys); return c ? new Promise(ok => c.toBlob(b => ok(b), "image/png")) : null; }
+const imgName = () => `PTO Maxxer ${scnName(SCN.cur)} ${shownYears().join("-")}.png`.replace(/[^\p{L}\p{N} ._-]/gu, "").replace(/ {2,}/g, " ");
+const noBreaks = () => `No breaks in ${shownYears().join(" and ")} to show.`;
+// The window's pictures, one a year with breaks; redrawn each time the window opens on Calendar.
+async function fillCal() { const box = $("req-cal"), tk = fillCal.n = (fillCal.n || 0) + 1;   // a newer opening wins over one still drawing
+  for (const im of box.querySelectorAll("img")) URL.revokeObjectURL(im.src); box.textContent = "";
+  try { await document.fonts.ready; } catch (e) {} if (tk !== fillCal.n) return;
+  const ys = shownYears().filter(y => planCanvas([y])), any = ys.length > 0;
+  for (const id of ["req-save-cal", "req-share-cal", "req-print-cal"]) $(id).disabled = !any;
+  if (!any) { const q = document.createElement("pre"); q.textContent = noBreaks(); box.append(q); return; }
+  for (const yr of ys) { const b = await planImage([yr]); if (tk !== fillCal.n) return; const im = new Image(); im.src = URL.createObjectURL(b); im.alt = `Calendar of ${scnName(SCN.cur)}, ${yr}: its PTO days, holidays and breaks`; box.append(im); } }
+$("req-save-cal").addEventListener("click", async () => { const b = await planImage(); if (!b) { reqMsg(noBreaks()); return; }
   offer(imgName(), await b.arrayBuffer(), `Saved ${imgName()}.`, "image/png"); });
 // The share sheet where the device has one for files (phones, Windows and macOS browsers); hidden where it has not.
 { let ok = false; try { ok = !!(navigator.canShare && navigator.canShare({ files: [new File([""], "t.png", { type: "image/png" })] })); } catch (e) {}
-  $("img-share").hidden = !ok;
-  $("img-share").addEventListener("click", async () => { const b = await planImage(); if (!b) { toast(noBreaks()); return; }
-    try { await navigator.share({ files: [new File([b], imgName(), { type: "image/png" })], title: "My PTO plan" }); } catch (e) { if (e && e.name !== "AbortError") toast("Sharing isn't available here. Use Image."); } }); }
+  $("req-share-cal").hidden = !ok;
+  $("req-share-cal").addEventListener("click", async () => { const b = await planImage(); if (!b) { reqMsg(noBreaks()); return; }
+    try { await navigator.share({ files: [new File([b], imgName(), { type: "image/png" })], title: "My PTO plan" }); } catch (e) { if (e && e.name !== "AbortError") reqMsg("Sharing isn't available here. Use Save."); } }); }
 // ---------- search ----------
 const ALL = []; BYDAY.forEach((day, k) => day.forEach(e => ALL.push({ i: k - OFF, e, k: (e.n + " " + (e.al || []).join(" ") + " " + (e.plF || e.plS || placeOf(e))).toLowerCase() })));
 // PTO-378 (Lief, chat 80): where the results hold a national event and state observances of the same name (or of a name
@@ -2272,13 +2291,16 @@ function paintTheme() {
 $("theme").addEventListener("click", () => { ROOT.dataset.theme = isDark() ? "light" : "dark"; paintTheme(); renderDetail(); });
 // PTO-266: the header menu. Opens below its button; closes on a second click, Escape, a click outside or a live entry.
 // The greyed entries (aria-disabled) do nothing until v0.9. Dark Mode left the menu at chat 66 (PTO-113): the toggle beside it carries it.
-{ const B = $("menu-b"), M = $("menu"), items = () => [...M.querySelectorAll('[role="menuitem"]')];
+{ const B = $("menu-b"), M = $("menu"), items = () => [...M.querySelectorAll('[role="menuitem"]')].filter(b => b.offsetParent !== null);
+  // PTO-047 (Lief, chat 83): Print opens its three entries under it, in the list; a keyboard lands on the first
+  const prt = on => { $("menu-print-g").hidden = !on; $("menu-print").setAttribute("aria-expanded", on); };
+  $("menu-print").addEventListener("click", ev => { const on = $("menu-print-g").hidden; prt(on); if (on && !ev.detail) $("menu-pr-hr").focus(); else $("menu-print").focus(); });
   // PTO-374 (Lief, chat 79): Contact & Privacy and About open under their entry; one at a time; the entry keeps the focus and closes it
   const PANES = ["menu-priv", "menu-about"];
   const pane = (id, on) => { const b = $(id), p = $(id + "-p"); p.hidden = !on; b.setAttribute("aria-expanded", on); };
   const panesShut = () => PANES.forEach(id => pane(id, false));
-  const shut = focus => { if (M.hidden) return; M.hidden = true; B.setAttribute("aria-expanded", "false"); panesShut(); if (focus) B.focus(); };
-  const open = (first = true) => { if (first) panesShut(); M.hidden = false; B.setAttribute("aria-expanded", "true"); if (first) items()[0].focus(); };
+  const shut = focus => { if (M.hidden) return; M.hidden = true; B.setAttribute("aria-expanded", "false"); panesShut(); prt(false); if (focus) B.focus(); };
+  const open = (first = true) => { if (first) { panesShut(); prt(false); } M.hidden = false; B.setAttribute("aria-expanded", "true"); if (first) items()[0].focus(); };
   const show = id => { const on = $(id + "-p").hidden; panesShut(); if (on) pane(id, true); $(id).focus(); };
   PANES.forEach(id => $(id).addEventListener("click", () => show(id)));
   // the attributions open below their line, which keeps the focus
