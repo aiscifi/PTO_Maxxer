@@ -143,6 +143,14 @@ const CASES = {
     for (const e of BY_ID.values()) { if (e.t0 !== 2) continue; for (const i of DAYS_OF.get(e.id) || []) { if (!isWork(i)) continue; n++; is(e.n, i, { on: false, rest: true, pto: 1 }); eq(e.n + ", Day details", T.word(e.id, i), "Calendar"); } }
     inv("");
     return F; },
+  "N6b (E5, PTO-255) an On Planner event with a workday in one year and a day off in the other": () => {
+    T.reset(); $("pk-bank").click(); const ev = n => [...BY_ID.values()].find(e => e.n === n && e.t0 === 2), ce = ev("Christmas Eve"), nye = ev("New Year's Eve"), a = T.day("12/24/2027"), b = T.day("12/31/2027"), h = BANK.find(x => x.i === a);
+    eq("Bank, Christmas Eve", T.word(ce.id, a), "Calendar"); eq("Bank, New Year's Eve", T.word(nye.id, b), "Calendar"); eq("Bank, PTO", T.pto(), "");
+    T.holiday(h.id, true); eq("Christmas (observed) ticked, Christmas Eve", T.word(ce.id, a), "Maxxer"); T.holiday(h.id, false);
+    T.stepAt(ce.id, a); eq("stepped, Christmas Eve", T.word(ce.id, a), "Maxxer"); eq("stepped, PTO", T.pto(), "12/24");
+    T.reset(); eq("Federal, Christmas Eve", T.word(ce.id, a), "Maxxer"); eq("Federal, PTO", T.pto(), "");
+    inv("");
+    return F; },
   "N7 (E7) a US holiday through Off, On Calendar and On Planner; the centre; the calendar": () => {
     T.reset(); const h = BANK.find(x => x.i === mlk), key = "b" + h.id, M1 = { off: 3, when: "Jan 16 - Jan 18", pto: 1, ratio: "3", on: true, rest: false };
     const step = () => { if (!document.querySelector(`#tree .sel-list .row[data-k="${key}"]`)) $("cat-us-hol").click(); const b = () => document.querySelector(`#tree .sel-list .row[data-k="${key}"]`); b().click(); };
