@@ -690,8 +690,29 @@ function viewYears(ys) {
   YS.clear(); ys.forEach(y => YS.add(y)); for (const k in YF) { YF[k].clear(); ys.forEach(y => YF[k].add(y)); }
   for (const el of $("year").children) if (el.dataset.y) el.hidden = !YS.has(+el.dataset.y); else if (el.dataset.yb) el.hidden = !(YS.has(+el.dataset.yb) && YS.has(+el.dataset.yb - 1));
   for (const [i, b] of GHOST) b.style.visibility = YS.has(yearOf(i)) ? "hidden" : "";
-  paintYearPills();
+  paintYearPills(); rove();
 }
+// PTO-023 (A7, Lief, chat 83): the calendar is one Tab stop. The day that holds it is the last one focused while its year is shown,
+// else the day selected, today or the first day shown. Arrows move a day or a week, Home and End to the month's first and last day,
+// Page Up and Page Down a month; Enter and Space act as a click. Nothing on the page looks different.
+let ROVE = null;
+const dayLive = b => !!b && !b._ghost && !b.closest(".month").hidden;
+function rove(b) {
+  if (!dayLive(b)) b = dayLive(ROVE) ? ROVE : [selDay, TODAY_I].map(i => CELLS.get(i)).find(dayLive) || [...CELLS.values()].find(dayLive);
+  if (ROVE && ROVE !== b) ROVE.tabIndex = -1; ROVE = b || null; if (ROVE) ROVE.tabIndex = 0; return ROVE;
+}
+$("year").addEventListener("focusin", ev => { const b = ev.target.closest("button[data-i]"); if (b && dayLive(b) && b !== ROVE) rove(b); });
+$("year").addEventListener("keydown", ev => {
+  const b = ev.target.closest("button[data-i]"); if (!b || ev.altKey || ev.ctrlKey || ev.metaKey) return;
+  const i = +b.dataset.i, d = dateOf(i), len = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+  const t = { ArrowLeft: i - 1, ArrowRight: i + 1, ArrowUp: i - 7, ArrowDown: i + 7, Home: i - d.getDate() + 1, End: i + len - d.getDate(),
+    PageUp: i - new Date(d.getFullYear(), d.getMonth(), 0).getDate(), PageDown: i + len }[ev.key];
+  if (t === undefined) return; ev.preventDefault();
+  const c = CELLS.get(t); if (dayLive(c)) { rove(c); c.focus(); }
+});
+for (const id of ["skip-top", "skip-lp"]) $(id).addEventListener("click", ev => { ev.preventDefault();
+  if (NARROW.matches) goPane("cal");   // phones: the calendar has its own pane
+  const c = rove(); if (c) { c.focus({ preventScroll: true }); see(c, { block: "center" }); } });
 // A year pill turns its year on or off; the last year on stays on. With a starting date set it goes back to the whole year,
 // that year alone, as Full Year did (with the Confirm when something would be lost).
 function yearPick(y) {
@@ -1159,7 +1180,7 @@ function buildYear() {
   });
 }
 function cell(i, num, ghost) {
-  const btn = document.createElement("button"); btn.type = "button"; btn.dataset.i = i;
+  const btn = document.createElement("button"); btn.type = "button"; btn.dataset.i = i; btn.tabIndex = -1;   // PTO-023 (A7): one day at a time takes the Tab stop (rove)
   btn.innerHTML = `<span class="top">${num}<span class="pbag">${svgIcon("moneybag")}</span><span class="ics"></span></span><span class="lbl"></span><span class="dots"></span><span class="badge"></span><span class="pchip"></span>`;
   btn._ics = btn.querySelector(".ics"); if (ghost) { btn._ghost = true; GHOST.set(i, btn); } else CELLS.set(i, btn); return btn;
 }
@@ -2786,6 +2807,6 @@ $("sdef").addEventListener("click", schedDefault);
 // "not entered", Accrual Mode Off, the pay cycle and first payday as the page opens. The starting date itself is Calendar View's.
 // PTO-306 (Lief, chat 66): PTO Days and PTO Accruals have no Reset (PTO-288 drew one; PTO-303 split it in two).
 $("swapwk").addEventListener("click", () => { if (S.week2) { [S.weekOff, S.week2] = [S.week2, S.weekOff]; schedChanged(); } });
-prune(); buildYear(); buildViewPills(); viewYears([YEAR]); buildPkg(); buildInputs(); buildAuto(); renderStart(); renderSchedule(); renderPersonal(); renderTree(); selDay = homeDay(); ptoChanged();
+prune(); buildYear(); buildViewPills(); viewYears([YEAR]); buildPkg(); buildInputs(); buildAuto(); renderStart(); renderSchedule(); renderPersonal(); renderTree(); selDay = homeDay(); rove(CELLS.get(selDay)); ptoChanged();
 scnInit();
 if (NARROW.matches) goPane("cal", true);   // PTO-348 (Lief, chat 76): a phone opens on the Calendar pane (on PTO Maxxer until v1.0.b, PTO-114); from 901px the page opens on PTO Maxxer as before

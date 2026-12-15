@@ -1,5 +1,5 @@
 ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note	Group	Prelim Value	Prelim Effort
-PTO-023	UX	2.0		In progress	v2_3_features	Full accessibility review	High	Medium	UX5	WCAG 2.1 AA pass over the whole page.	G7 Onboarding, accessibility and look	High	Low-Med
+PTO-023	UX	2.0		Done	v2_3_features	Full accessibility review	High	Medium	UX5	WCAG 2.1 AA pass over the whole page.	G7 Onboarding, accessibility and look	High	Low-Med
 PTO-038	Planner	2.0		Open	v2_3_features	Use-it-or-lose-it planner	Medium	Medium	C13a	Non-trivial.	G2 Planner model	Med-High	Medium
 PTO-042	Maintenance	2.0		Merged	v2_3_features	Monthly scheduled check + calendar horizon	Med-High	Medium	C16	Merged into PTO-368 (PTO-122 segment F), Lief chat 78	G4 Rollover and data upkeep	Med-High	Medium
 PTO-047	Export	2.0		Done	v2_3_features	Share image of the plan	Low-Med	Medium	S10	Vacation Tracker parity	G3 Sharing and output	Low-Med	Low-Med

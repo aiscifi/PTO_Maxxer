@@ -61,6 +61,9 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f
 h1, h2, h3, h4 { font-family: var(--f-display); text-wrap: balance; margin: 0; }
 button, input, select { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+/* PTO-023 (A7, Lief, chat 83): the skip links take no space and show nothing until a keyboard focuses one */
+.skip { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip:focus { position: fixed; z-index: 200; top: 8px; left: 16px; width: auto; height: auto; overflow: visible; clip-path: none; padding: 8px 12px; border-radius: var(--r); background: var(--ink); color: var(--surface); font-weight: 600; text-decoration: none; }
 
 /* ---- masthead ---- */
 /* PTO-266 (Lief, chats 58 and 60): the menu and the theme toggle, one pair at the right of the header, near the title's size.
@@ -887,6 +890,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 </style>
 </head>
 <body>
+<a class="skip" href="#year" id="skip-top">Skip to calendar</a>   <!-- PTO-023 (A7, Lief, chat 83): seen only when a keyboard reaches it -->
 
 <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <!-- moons: lit part is filled (full = solid disc, new = outline) -->
@@ -1025,6 +1029,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <button type="button" role="tab" data-t="cal" aria-selected="false" tabindex="-1">Calendar</button>   <!-- PTO-114: phones only -->
         <button type="button" role="tab" data-t="events" aria-selected="false" tabindex="-1">Events</button>
       </div>
+      <a class="skip" href="#year" id="skip-lp">Skip to calendar</a>   <!-- PTO-023 (A7): past the tab's panels (Planner's cards: 219 stops) -->
       <div class="pane" data-p="basic">   <!-- PTO-371 (Lief, chat 82): Setup: PTO Days, Your Schedule, Employer Holidays, then the Advanced fold -->
       <!-- PTO-303 (Lief, chat 66): its accrual fold is PTO Accruals in Advanced. PTO-371 (Lief, chat 82): PTO Days heads the Basic tab -->
       <details class="panel" data-g="basic" id="p-days" open>
