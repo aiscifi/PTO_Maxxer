@@ -2073,6 +2073,85 @@ function calFile(kind) {
   offer(name, new TextEncoder().encode(data).buffer, `Saved ${name}: ${plural(ev.length, "break")}.`, type);
 }
 for (const [id, k] of [["cal-ics", "ics"], ["cal-gcsv", "gcsv"]]) $(id).addEventListener("click", () => calFile(k));
+// PTO-047 (Lief, chat 83): the plan as a picture to post or send. The years and breaks the summary covers (YF.sug, invariant 18),
+// twelve small months a year in the calendar's marks (PTO ink fill, holiday blue, hatched day off, the green break stripe), the
+// summary figures, the breaks listed, in the theme in force. Drawn in the browser; it leaves only as the file saved or the share the user picks.
+async function planImage() {
+  const bl = shownBreaks(), ys = YEARS.filter(y => YF.sug.has(y)); if (!bl.length) return null;
+  try { await document.fonts.ready; } catch (e) {}
+  const cs = getComputedStyle(document.documentElement), v = n => cs.getPropertyValue(n).trim();
+  const FD = v("--f-display") || "sans-serif", FB = v("--f-body") || "sans-serif", FM = v("--f-data") || "monospace";
+  const W = 1200, P = 48, G = 28, CW = 36, CH = 30, MW = CW * 7, MH = 26 + 20 + 6 * CH, X0 = (W - (4 * MW + 3 * G)) / 2;
+  const brk = new Map(); for (const x of bl) for (let k = x.a; k <= x.b; k++) brk.set(k, x);
+  const nPto = [...PTO].filter(inShown).length, offDays = bl.reduce((n, x) => n + (x.b - x.a + 1), 0);
+  const md = i => { const d = dateOf(i); return `${MNAMES[d.getMonth()].slice(0, 3)} ${d.getDate()}`; };
+  const rows = Math.ceil(bl.length / 2), listH = 40 + rows * 46;
+  const H = P + 40 + 34 + 30 + 28 + ys.length * (34 + 3 * MH + 2 * G) + listH + 40 + P;
+  const S2 = 2, c = document.createElement("canvas"); c.width = W * S2; c.height = H * S2;
+  const g = c.getContext("2d"); g.scale(S2, S2); g.textBaseline = "alphabetic";
+  const hatch = (() => { const t = document.createElement("canvas"); t.width = t.height = 7; const h = t.getContext("2d");
+    h.fillStyle = v("--off"); h.fillRect(0, 0, 7, 7); h.strokeStyle = v("--off-hatch"); h.lineWidth = 2;
+    for (const o of [-7, 0, 7]) { h.beginPath(); h.moveTo(o, 0); h.lineTo(o + 7, 7); h.stroke(); } return g.createPattern(t, "repeat"); })();
+  const rr = (x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); };
+  const hex = h => { h = h.replace("#", ""); if (h.length === 3) h = [...h].map(q => q + q).join(""); return [0, 2, 4].map(k => parseInt(h.slice(k, k + 2), 16)); };
+  const mix = (a, b, p) => { const A = hex(a), B = hex(b); return `rgb(${A.map((q, k) => Math.round(q * p + B[k] * (1 - p))).join(",")})`; };   // the tokens are hex; .day.pre and .day.leave's color-mix
+  const txt = (t, x, y, font, col, al = "left") => { g.font = font; g.fillStyle = col; g.textAlign = al; g.fillText(t, x, y); };
+  g.fillStyle = v("--surface"); g.fillRect(0, 0, W, H);
+  let y = P + 30;
+  txt("PTO Maxxer", P, y, `700 30px ${FD}`, v("--ink")); txt(`${scnName(SCN.cur)} · ${ys.join(" and ")}`, W - P, y, `600 18px ${FB}`, v("--muted"), "right");
+  y += 40;
+  const stats = [[nPto, nPto === 1 ? "PTO day used" : "PTO days used"], [offDays, offDays === 1 ? "day off" : "days off"], [bl.length, bl.length === 1 ? "break" : "breaks"], [mult(offDays, nPto), "per PTO day"]];
+  let x = P; for (const [n, l] of stats) { txt(String(n), x, y, `600 24px ${FM}`, v("--ink")); x += g.measureText(String(n)).width + 8; txt(l, x, y, `500 15px ${FB}`, v("--muted")); x += g.measureText(l).width + 28; }
+  y += 30;
+  const lg = [["pto", "PTO day"], ["legal", "Holiday"], ["off", "Day off"]];
+  if ([...PRE].some(inShown)) lg.push(["pre", "Pre-approved"]); if ([...MAND].some(inShown)) lg.push(["leave", "Leave/Shutdown"]); lg.push(["str", "Break"]);
+  x = P; for (const [k, l] of lg) { swatch(k, x, y - 13, 18, 16); txt(l, x + 26, y, `500 13px ${FB}`, v("--muted")); x += 26 + g.measureText(l).width + 24; }
+  y += 28;
+  function swatch(k, sx, sy, w, h) {
+    if (k === "str") { g.fillStyle = v("--surface"); rr(sx, sy, w, h, 4); g.fill(); g.strokeStyle = v("--line"); g.lineWidth = 1; g.stroke(); g.fillStyle = v("--streak"); rr(sx, sy + h - 4, w, 4, [0, 0, 4, 4]); g.fill(); return; }
+    const fill = { pto: v("--pto"), legal: v("--c-legal"), off: hatch, pre: mix(v("--pre"), v("--surface"), .38), leave: mix(v("--leave"), v("--surface"), .3), work: v("--surface") }[k];
+    g.fillStyle = fill; rr(sx, sy, w, h, 4); g.fill();
+    const edge = { pto: v("--pto"), legal: v("--c-legal"), off: v("--off-hatch"), pre: v("--pre"), leave: v("--leave"), work: v("--line") }[k];
+    g.strokeStyle = edge; g.lineWidth = k === "pre" || k === "leave" ? 2 : 1; rr(sx + .5, sy + .5, w - 1, h - 1, 4); g.stroke();
+  }
+  for (const yr of ys) {
+    y += 8; g.fillStyle = v("--line"); g.fillRect(P, y, W - 2 * P, 1); txt(String(yr), W / 2, y + 26, `600 15px ${FM}`, v("--ink"), "center"); y += 34;
+    for (let m = 0; m < 12; m++) {
+      const mx = X0 + (m % 4) * (MW + G), my = y + Math.floor(m / 4) * (MH + G);
+      txt(MNAMES[m], mx + 1, my + 18, `700 15px ${FD}`, v("--ink"));
+      DAYNAMES.forEach((d, k) => txt(d[0], mx + k * CW + CW / 2, my + 40, `600 11px ${FM}`, v("--muted"), "center"));
+      const first = dayIndex(yr, m, 1), n = new Date(yr, m + 1, 0).getDate(), lead = dowOf(first);
+      for (let d = 0; d < n; d++) {
+        const i = first + d, col = (lead + d) % 7, row = Math.floor((lead + d) / 7), cx = mx + col * CW, cy = my + 46 + row * CH, w = CW - 3, h = CH - 3;
+        const k = PTO.has(i) ? "pto" : PRE.has(i) ? "pre" : holAt(i) ? "legal" : MAND.has(i) ? "leave" : dayOff(i) ? "off" : "work";
+        swatch(k, cx, cy, w, h);
+        const ink = k === "pto" ? v("--pto-ink") : k === "legal" ? v("--legal-ink") : k === "off" ? v("--muted") : v("--ink");
+        txt(String(d + 1), cx + 4, cy + 12, `${k === "pto" || k === "legal" ? 700 : 500} 10px ${FM}`, ink);
+        if (brk.has(i)) { const on = brk.get(i) === brk.get(i + 1) && col < 6 && d + 1 < n; g.fillStyle = v("--streak"); rr(cx, cy + h - 4, on ? CW : w, 4, on ? [0, 0, 0, 4] : [0, 0, 4, 4]); g.fill(); }
+      }
+    }
+    y += 3 * MH + 2 * G;
+  }
+  y += 12; txt("Breaks", P, y + 18, `700 18px ${FD}`, v("--ink")); y += 40;
+  const LW = (W - 2 * P - G) / 2;
+  bl.forEach((xb, k) => { const lx = P + (k >= rows ? LW + G : 0), ly = y + (k % rows) * 46, nOff = xb.b - xb.a + 1;
+    g.fillStyle = v("--streak"); g.fillRect(lx, ly + 2, 4, 36);
+    g.font = `700 15px ${FB}`; let t = brkTitle(xb); while (t.length > 4 && g.measureText(t).width > LW - 16) t = t.slice(0, -2) + "…";
+    txt(t, lx + 14, ly + 17, `700 15px ${FB}`, v("--ink"));
+    txt(`${md(xb.a)} – ${md(xb.b)} · ${plural(xb.p.length, "PTO day")} · ${plural(nOff, "day")} off`, lx + 14, ly + 36, `500 13px ${FB}`, v("--muted")); });
+  y += rows * 46 + 24;
+  txt("ptomaxxer.com", W - P, H - P + 8, `600 13px ${FM}`, v("--muted"), "right");
+  return new Promise(ok => c.toBlob(b => ok(b), "image/png"));
+}
+const imgName = () => `PTO Maxxer ${scnName(SCN.cur)} ${[...YF.sug].sort().join("-")}.png`.replace(/[^\p{L}\p{N} ._-]/gu, "").replace(/ {2,}/g, " ");
+const noBreaks = () => `No breaks in ${[...YF.sug].sort().join(" and ")} to show.`;
+$("img-png").addEventListener("click", async () => { const b = await planImage(); if (!b) { toast(noBreaks()); return; }
+  offer(imgName(), await b.arrayBuffer(), `Saved ${imgName()}.`, "image/png"); });
+// The share sheet where the device has one for files (phones, Windows and macOS browsers); hidden where it has not.
+{ let ok = false; try { ok = !!(navigator.canShare && navigator.canShare({ files: [new File([""], "t.png", { type: "image/png" })] })); } catch (e) {}
+  $("img-share").hidden = !ok;
+  $("img-share").addEventListener("click", async () => { const b = await planImage(); if (!b) { toast(noBreaks()); return; }
+    try { await navigator.share({ files: [new File([b], imgName(), { type: "image/png" })], title: "My PTO plan" }); } catch (e) { if (e && e.name !== "AbortError") toast("Sharing isn't available here. Use Image."); } }); }
 // ---------- search ----------
 const ALL = []; BYDAY.forEach((day, k) => day.forEach(e => ALL.push({ i: k - OFF, e, k: (e.n + " " + (e.al || []).join(" ") + " " + (e.plF || e.plS || placeOf(e))).toLowerCase() })));
 // PTO-378 (Lief, chat 80): where the results hold a national event and state observances of the same name (or of a name
