@@ -142,10 +142,14 @@ def clean(value, field):
 
 
 def home_tab(r):
-    """The tab an unfinished row belongs on: 2.0 and later on v2_3_features, the rest on backlog."""
+    """The tab a row belongs on: 2.1 and later on v2_3_features (2.0 is current work, on backlog: Lief, chat 83), the rest on
+    backlog. A finished row never stays on v2_3_features (Lief, chat 83): Done at 2.0 sits on backlog, anything later on closed."""
     if r["Status"] in FINISHED and r["Tab"] == "closed":
         return "closed"
-    return FUTURE_TAB if r["Version"] != "-" and ver_key(r["Version"])[0] >= 2 else "backlog"
+    future = r["Version"] != "-" and ver_key(r["Version"]) >= (2, 1)
+    if future and (r["Status"] in FINISHED):
+        return "closed"
+    return FUTURE_TAB if future else "backlog"
 
 
 def find(rows, pid):
@@ -455,7 +459,7 @@ def col_letter(i):
     return s
 
 
-def sheet_xml(header, data, widths):
+def sheet_xml(header, data, widths, sort_col=None):
     out = ['<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',
            '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">',
            '<sheetViews><sheetView workbookViewId="0">'
@@ -473,7 +477,13 @@ def sheet_xml(header, data, widths):
         out.append('<row r="%d">%s</row>' % (rn, "".join(cells)))
     out.append("</sheetData>")
     if header:
-        out.append('<autoFilter ref="A1:%s%d"/>' % (col_letter(len(header) - 1), len(data) + 1))
+        last, n = col_letter(len(header) - 1), len(data) + 1
+        if sort_col is None or not data:
+            out.append('<autoFilter ref="A1:%s%d"/>' % (last, n))
+        else:   # Lief, chat 83: the sheet opens marked as sorted on this column, ascending
+            c = col_letter(sort_col)
+            out.append('<autoFilter ref="A1:%s%d"><sortState ref="A2:%s%d"><sortCondition ref="%s2:%s%d"/></sortState></autoFilter>'
+                       % (last, n, last, n, c, c, n))
     out.append("</worksheet>")
     return "".join(out)
 
@@ -524,8 +534,8 @@ def write_xlsx(path, sheets):
         '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1">'
         '<alignment vertical="top" wrapText="1"/></xf></cellXfs>'
         "</styleSheet>")
-    for i, (name, header, data, widths) in enumerate(sheets, start=1):
-        files["xl/worksheets/sheet%d.xml" % i] = sheet_xml(header, data, widths)
+    for i, sh in enumerate(sheets, start=1):
+        files["xl/worksheets/sheet%d.xml" % i] = sheet_xml(*sh[1:4], sort_col=sh[4] if len(sh) > 4 else None)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
         for name in files:
@@ -552,8 +562,8 @@ def cmd_report(a):
             ["Generated %s. Current version: %s. Last publish: %s."
              % (today(), cur or "none", latest_tag() or "none")],
             ["The record is backlog.tsv plus decisions/<ID>.md in the repository; this workbook is a view of it."],
-            ["Backlog tab: current work, sorted by version, then Lief's order of work (Order), then ID. Done rows move to the Closed tab when their version closes or on Lief's word (chat 65)."],
-            ["v2_3_features tab: open rows at 2.0 and later (Lief, chat 78), by Group. Group, Prelim Value and Prelim Effort are Claude's preliminary triage (docs/reviews/triage-2.0-3.0.md); Usefulness and Effort are the earlier ratings."],
+            ["Backlog tab: current work, 2.0 included (Lief, chat 83), sorted ascending on Version, then Lief's order of work (Order), then ID. Done rows move to the Closed tab when their version closes or on Lief's word (chat 65)."],
+            ["v2_3_features tab: open rows at 2.1 and later (Lief, chats 78 and 83), by Group; no Done or Merged row. Group, Prelim Value and Prelim Effort are Claude's preliminary triage (docs/reviews/triage-2.0-3.0.md); Usefulness and Effort are the earlier ratings."],
             ["Closed tab: Done rows, and rejected and merged rows."],
             ["Changes tab: every feature commit, oldest first. Type is add, update, remove or record."],
             ["Detail column: the file holding the options considered, the decision, and what was rejected."]]
@@ -567,7 +577,7 @@ def cmd_report(a):
                 "decisions/%s.md" % r["ID"], r["Legacy ID"]]
     future = sorted([r for r in rows if r["Tab"] == FUTURE_TAB], key=lambda r: (r["Group"] or "~", sort_key(r)))
     sheets = [
-        ("Backlog", head, [line(r) for r in rows if r["Tab"] == "backlog"], widths),
+        ("Backlog", head, [line(r) for r in sorted((r for r in rows if r["Tab"] == "backlog"), key=sort_key)], widths, 2),
         (FUTURE_TAB, fhead, [fline(r) for r in future], fwidths),
         ("Closed", head, [line(r) for r in rows if r["Tab"] == "closed"], widths),
         ("Changes", ["Date", "Publish", "ID", "Type", "Change"],
