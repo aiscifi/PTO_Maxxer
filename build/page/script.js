@@ -630,7 +630,7 @@ function renderSchedule() {
   // PTO-274 (Lief, chat 61): the second week shows only on a two-week schedule; nothing is held for it. Other Shifts opens when the
   // schedule in use becomes one of its own (a click there, a plan or a load), so the pill in use is in view; otherwise it stays as left.
   $("week2").hidden = !two;
-  { const sig = rot ? rot.k : two ? "980" : "week"; if (sig !== schedSig) { if (sig !== "week") $("oshift").open = true; schedSig = sig; } }
+  schedSig = rot ? rot.k : two ? "980" : "week";   // PTO-388 (Lief, chat 84): Other Shifts is a drop now; it opens on a click only (it opened on a change of schedule from PTO-274)
   $("sp-week").setAttribute("aria-pressed", !two); $("sp-980").setAttribute("aria-pressed", two && !rot);
   for (const k in ROT) $("sp-" + k).setAttribute("aria-pressed", !!rot && rot.k === k);
   $("swapwk").style.visibility = two && !rot ? "" : "hidden"; $("swapwk").inert = !two || !!rot;
@@ -638,7 +638,8 @@ function renderSchedule() {
   // PTO-290 (Lief, chat 63): each year's list is a fold, as Other Shifts, closed until opened; it stays as left across redraws
   const head = y => { if (y !== lastY) { const f = document.createElement("details"), s = document.createElement("summary"), t = document.createElement("span");
     f.className = "fold lfold"; f.open = LOPEN.has(y); s.className = "divlab"; s.title = `Click to show or hide the ${y} holidays`; t.textContent = `${y} Holidays${yearFrom(y)}`;   // PTO-291 (Lief, chat 63)
-    s.append(t); f.append(s); f.addEventListener("toggle", () => { if (f.open) LOPEN.add(y); else LOPEN.delete(y); }); lg.appendChild(f); cur = f; lastY = y; } };
+    const dp = document.createElement("div"); dp.className = "drop";   // PTO-388 (Lief, chat 84): the rows drop under the Employer Holidays box
+    s.append(t); f.append(s, dp); f.addEventListener("toggle", () => { if (f.open) LOPEN.add(y); else LOPEN.delete(y); }); lg.appendChild(f); cur = dp; lastY = y; } };
   // PTO-190 (Lief, chat 40): an event made Official is listed here with the holidays, in date order. Unticking it steps it down
   // to On Planner with no PTO (On Calendar where a list has no On Planner), as unticking a holiday does, and the row goes.
   // PTO-185: the chosen state's days off are listed with them, unticked until taken; a tick makes that day a day off (STD). PTO-293: only once Add (or the state's segment) has added them
@@ -656,7 +657,7 @@ function renderSchedule() {
     head(y);
     const l = document.createElement("label");
     const gone = ST !== null && h.i < ST; if (gone) l.className = "before";   // PTO-020: listed, greyed and not for changing before the starting date
-    if (yearOf(h.i) !== y) cur.classList.add("yr");   // PTO-294: a date in the other year carries its year, and the fold's dates widen as the Events lists' do
+    if (yearOf(h.i) !== y) cur.parentNode.classList.add("yr");   // PTO-294: a date in the other year carries its year, and the fold's dates widen as the Events lists' do
     l.innerHTML = `<input type="checkbox" id="bk-${h.id}" ${S.bank[h.id] ? "checked" : ""}${gone ? " disabled" : ""}><span class="d">${monDay(h.i)}${yearOf(h.i) !== y ? ", " + yearOf(h.i) : ""}</span><span>${esc(bankLabel(h))}</span>`;
     l.querySelector("input").addEventListener("change", ev => { S.bank[h.id] = INBANK[h.id] = ev.target.checked; cycDrop(null); if (ev.target.checked) { US_HID.delete(h.id); US_CAL.delete(h.id); } prune(); syncPkg(); baseChanged(); renderTree(); });
     cur.appendChild(l);
@@ -745,7 +746,7 @@ const calTop = () => see($("year").querySelector(".month:not([hidden])"), { bloc
 // Each tab keeps its own place in the pane.
 // PTO-114: below 901px the tabs are panes of the sideways row .desk, in the order PANES (Calendar is a tab there alone). A tap on a
 // tab slides the row to its pane; a swipe that settles on a pane selects its tab. From 901px Calendar is hidden and the pane shows one group.
-const PANES = ["basic", "max", "cal", "events"];   // PTO-371 (Lief, chat 82): Setup first; no Config tab
+const PANES = ["max", "cal", "events", "basic"];   // PTO-388 (Lief, chat 84): Planner, Calendar, Events, Advanced (Setup first from PTO-371)
 let goPane = () => {};
 { const LEFT = $("lpane"), TABS = [...$("ltabs").children], FIRST = {}, top = {}, DESK = document.querySelector(".desk");
   let aim = null, aimT = 0, raf = 0;
@@ -766,7 +767,7 @@ let goPane = () => {};
     if (aim) { if (t === aim) aim = null; return; }
     if (t) setTab(t); }); }, { passive: true });
   addEventListener("resize", () => { if (NARROW.matches) slide(LEFT.dataset.tab, false); });
-  NARROW.addEventListener("change", () => { if (NARROW.matches) slide(LEFT.dataset.tab, false); else if (LEFT.dataset.tab === "cal") setTab("basic"); });   // PTO-371: the page's first tab
+  NARROW.addEventListener("change", () => { if (NARROW.matches) slide(LEFT.dataset.tab, false); else if (LEFT.dataset.tab === "cal") setTab("max"); });   // PTO-388: the page's first tab
   const shown = () => TABS.filter(b => getComputedStyle(b).display !== "none");
   TABS.forEach(b => {
     b.addEventListener("click", () => pick(b.dataset.t));
@@ -954,6 +955,17 @@ function bankSync() { prune(); renderSchedule(); syncPkg(); }   // Employer Holi
 const usReset = () => { const inOff = US_HID.has("in"); US_HID.clear(); if (inOff) US_HID.add("in"); US_CAL.clear();   // PTO-384: the lead-in is not US Holidays', its pill leaves it
   for (const h of BANK) S.bank[h.id] = !!INBANK[h.id]; bankSync(); };   // back to the set made in Inputs (Lief, chat 39)
 const usNone = () => { US_CAL.clear(); for (const h of BANK) { S.bank[h.id] = false; US_HID.add(h.id); } bankSync(); };   // PTO-384: not the lead-in
+// PTO-388 (Lief, chat 84): the settings row. Its boxes do not fold. Other Shifts and each year's holidays drop under their box, one at a
+// time, fixed so the box's scrolling does not cut them: placeDrops() sets each box's --dt, --dl, --dw and --dh. Escape or a click
+// outside closes the open one; a sideways scroll of the row or a resize places it again.
+function placeDrops() { for (const b of $("strip").children) { const r = b.getBoundingClientRect(), t = r.bottom + 6;
+  b.style.setProperty("--dt", t + "px"); b.style.setProperty("--dl", r.left + "px"); b.style.setProperty("--dw", r.width + "px"); b.style.setProperty("--dh", Math.max(160, innerHeight - t - 16) + "px"); } }
+{ const ST_ = $("strip"), openDrops = () => [...ST_.querySelectorAll(".oshift[open], .lfold[open]")];
+  for (const sm of ST_.querySelectorAll(":scope > .panel > summary")) sm.addEventListener("click", ev => ev.preventDefault());
+  ST_.addEventListener("toggle", ev => { const d = ev.target; if (!d.open || !d.matches?.(".oshift, .lfold")) return; placeDrops(); for (const o of openDrops()) if (o !== d) o.open = false; }, true);
+  document.addEventListener("pointerdown", ev => { for (const o of openDrops()) if (!o.contains(ev.target)) o.open = false; });
+  document.addEventListener("keydown", ev => { if (ev.key !== "Escape") return; const o = openDrops(); if (!o.length) return; for (const d of o) { d.open = false; d.querySelector("summary").focus(); } });
+  ST_.addEventListener("scroll", placeDrops, { passive: true }); addEventListener("resize", placeDrops); placeDrops(); }
 // The fixed header of the Events tab: each piece sticks just under the one above it.
 // The search bar sits under the tabs, then the Event Catalog's title and the lists' head (tree-fix) when it is open (PTO-327).
 function fixTops() { let top = NARROW.matches ? 0 : $("ltabs").offsetHeight;   // PTO-114: on a phone the tabs sit above the pane

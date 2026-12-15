@@ -185,7 +185,7 @@ button, input, select { font: inherit; color: inherit; }
   .pane, .main { grid-row: 2; min-width: 0; overflow-y: auto; overscroll-behavior-y: contain; scroll-snap-align: start; scroll-snap-stop: always;
     padding: 14px 16px 40px; }
   .pane { display: flex; flex-direction: column; gap: 14px; }
-  .pane[data-p="basic"] { grid-column: 1; } .pane[data-p="max"] { grid-column: 2; } .main { grid-column: 3; } .pane[data-p="events"] { grid-column: 4; }   /* PTO-371: Setup first; no Config pane */
+  .pane[data-p="max"] { grid-column: 1; } .main { grid-column: 2; } .pane[data-p="events"] { grid-column: 3; } .pane[data-p="basic"] { grid-column: 4; }   /* PTO-388 (Lief, chat 84): Planner, Calendar, Events, Advanced */
   #legal, .sugs, .sel-list { max-height: none; overflow: visible; padding-right: 0; }   /* the pane scrolls: no inner caps, as from 901px */
 }
 /* Wide screens: header stays put and each column scrolls independently */
@@ -887,6 +887,55 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); } html { scroll-padding-top: env(safe-area-inset-top, 0px); }   /* PTO-309: from the server's wrapper */
 [hidden]:not([hidden=until-found i]) { display: none !important; }   /* PTO-309: from the server's wrapper; the page was built against it since v0.8.h */
+/* ---- PTO-388 (Lief, chat 84): the settings row, and Country and State / Region in the header ---- */
+/* The row: PTO Days, Your Schedule, Employer Holidays and PTO Calculations, four boxes of one height under the header, across both
+   panes. A box keeps its height: a second or third year (PTO Days' groups, Employer Holidays' year lines) scrolls inside it, so with
+   2028 added only its divider line and year show under 2027. Below 1200px the row scrolls sideways, a box at a time. */
+:root { --sh: 124px; }
+.strip { flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.strip > .panel { height: var(--sh); overflow-y: auto; overscroll-behavior: contain; padding: 10px 14px; scrollbar-width: thin; }
+.strip > .panel > summary { cursor: default; }   /* a box does not fold: its title is a title */
+.strip .meter { gap: 4px; }
+.strip .mgrp .myr { margin-top: 6px; padding-top: 4px; line-height: 1.2; }   /* the next year's line and year, as compact as they can be */
+.strip .pkgs { margin-top: 8px; }
+.strip .divlab { margin-top: 10px; }
+.strip #legal { max-height: none; overflow: visible; padding-right: 0; margin-top: 0; }
+.strip .lfold:first-child > .divlab { margin-top: 10px; }
+.strip .lfold + .lfold > .divlab { margin-top: 6px; }
+/* PTO Calculations: three figures across, each label under its figure */
+.strip #sumpd { margin-top: 8px; min-height: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px 8px; padding: 6px 8px; text-align: center; }
+.strip #sumpd .st { flex-direction: column; align-items: center; gap: 0; }
+.strip #sumpd .l { font-size: 12px; line-height: 1.2; }
+.strip #sumpd .sub { text-align: left; }
+.strip #sumpd .sub:only-child { grid-column: 1 / -1; }
+@media (max-width: 1199px) {
+  .strip { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 300px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: thin; padding-bottom: 4px; }
+  .strip > .panel { scroll-snap-align: start; }
+}
+@media screen and (max-width: 900px) { .strip { margin-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); grid-auto-columns: min(300px, calc(100vw - 56px)); } }
+@media print { .strip .drop { display: none; } }
+/* A drop: Other Shifts and each year's holidays open under their box, over the panes, on the menu's surface (pattern 42), the box's
+   width; the rows as the left pane drew them. One at a time; Escape or a click outside closes it. Placed by placeDrops() (fixed, so
+   the box's own scrolling does not cut it). */
+.strip .drop { display: none; }
+.strip details[open] > .drop { display: block; position: fixed; z-index: 40; top: var(--dt, 0); left: var(--dl, 0); width: var(--dw, 300px); max-height: var(--dh, 60vh); overflow-y: auto;
+  padding: 6px 14px 10px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 8px 24px rgba(0,0,0,.14); }
+.strip .oshift .drop .spills { margin-top: 4px; }
+.strip .lfold .drop label:first-of-type { border-top: none; }
+/* The header: Country (a placeholder, one entry, until PTO-386) and State / Region, between the title and Compare */
+.mast { grid-template-columns: auto minmax(0, 1fr) auto; }
+.mreg { justify-self: end; display: flex; align-items: center; gap: 10px; min-width: 0; }
+.mreg select { height: 33px; padding: 0 28px 0 9px; border: 1px solid var(--field); border-radius: 4px; background: var(--surface); color: var(--ink); font-size: 13px; }
+.mreg .stbox { position: relative; width: 300px; }
+.mreg .stsel { margin-top: 0; }
+.mreg .stsel input { height: 33px; }
+.mreg .stlist { display: none; }
+.mreg .stbox:focus-within .stlist:not(:empty) { display: flex; position: absolute; z-index: 35; top: calc(100% + 6px); left: 0; right: 0; max-height: 60vh; overflow-y: auto; margin: 0;
+  padding: 6px 8px 8px 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 8px 24px rgba(0,0,0,.14); outline: none; }
+@media (max-width: 1099px) { .mast { grid-template-columns: minmax(0, 1fr) auto; } .mreg { grid-row: 2; grid-column: 1 / -1; justify-self: stretch; } .mreg select { flex: 0 1 auto; min-width: 0; max-width: 40%; } .mreg .stbox { flex: 1 1 0; min-width: 0; width: auto; } }
+@media print { .mreg { display: none; } }
+/* The Advanced tab holds the Advanced panels; the fold's own divider is not drawn there */
+#advf { margin-top: 0; } #advf > .divlab { display: none; } #advf > .advb { margin-top: 0; }
 </style>
 </head>
 <body>
@@ -954,6 +1003,15 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 <div class="wrap">
   <header class="mast">
     <div class="brand"><h1 id="title">PTO Maxxer</h1></div>   <!-- PTO-346 (chat 73): no version label on the page -->
+    <!-- PTO-388 (Lief, chat 84): Country and State / Region in the header. Country is a placeholder until PTO-386; the state field and its
+         Add / Clear came from Employer Holidays' State Specific Holidays fold; the state's own days drop under the field while it has the focus -->
+    <div class="mreg" id="mreg">
+      <select id="ctry" aria-label="Country" title="Country. More countries come with PTO-386"><option value="US" selected>United States</option></select>
+      <div class="stbox" id="stbox" title="State specific holidays: type your state, then Add">
+        <div class="stsel"><span class="stin"><input type="text" id="usst-in" placeholder="State / Region (optional)" aria-label="Your state, optional: type its name" autocomplete="off" spellcheck="false"><button type="button" class="mdel stclr" id="usst-clr" title="Clear the field" aria-label="Clear the state field">&times;</button></span><button type="button" class="sdef stadd" id="usst-add">Add</button></div>
+        <div class="stlist" id="stlist" tabindex="-1"></div>
+      </div>
+    </div>
     <div class="mright"><button class="cmpb" id="cmp-b" type="button" aria-haspopup="dialog" title="Your three plans: show one, copy one to another, reset">Compare</button>
     <div class="mnav" id="mnav"><button class="nbtn" id="menu-b" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="menu" title="Menu" aria-label="Menu"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button><button class="nbtn" id="theme" type="button"><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg></button>
       <div class="menu" id="menu" hidden>   <!-- PTO-023 (chat 83): the list is the menu; the Privacy and About panes sit beside it, outside role="menu" -->
@@ -1021,53 +1079,92 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
     </div></div>
   </header>
 
-  <div class="desk">
-    <aside class="left" id="lpane" data-tab="basic">
-      <div class="ltabs" id="ltabs" role="tablist" aria-label="Left pane">
-        <button type="button" role="tab" data-t="basic" aria-selected="true">Setup</button>   <!-- PTO-371 (Lief, chat 82): first, shown on load; labeled Setup, Config's panels in it -->
-        <button type="button" role="tab" data-t="max" aria-selected="false" tabindex="-1">Planner</button>   <!-- PTO-336 (chat 79): labeled Planner -->
-        <button type="button" role="tab" data-t="cal" aria-selected="false" tabindex="-1">Calendar</button>   <!-- PTO-114: phones only -->
-        <button type="button" role="tab" data-t="events" aria-selected="false" tabindex="-1">Events</button>
-      </div>
-      <a class="skip" href="#year" id="skip-lp">Skip to calendar</a>   <!-- PTO-023 (A7): past the tab's panels (Planner's cards: 219 stops) -->
-      <div class="pane" data-p="basic">   <!-- PTO-371 (Lief, chat 82): Setup: PTO Days, Your Schedule, Employer Holidays, then the Advanced fold -->
+  <!-- PTO-388 (Lief, chat 84): the settings row under the header, across both panes: PTO Days, Your Schedule, Employer Holidays,
+       PTO Calculations. Each box is one height and scrolls a second or third year inside itself; Other Shifts and each year's
+       holidays drop under their box. Below 1200px the row scrolls sideways -->
+  <div class="strip" id="strip" role="region" aria-label="Your PTO settings">
       <!-- PTO-303 (Lief, chat 66): its accrual fold is PTO Accruals in Advanced. PTO-371 (Lief, chat 82): PTO Days heads the Basic tab -->
-      <details class="panel" data-g="basic" id="p-days" open>
+      <details class="panel" id="p-days" open>
         <summary><h2 class="ph"><span class="pht"><span id="h-days">PTO Days</span></span><span class="sctl phr"><button type="button" class="sdef" id="pdef" title="Reset PTO Days: clear every PTO day on the calendar, and put Available, Carryover and Days to Use back as the page opens">Reset</button></span></h2></summary>
         <div class="meter" id="meter" role="group" aria-label="PTO balance"></div>
         <p class="pnote" id="pin-startn" hidden></p>
-        <button type="button" class="sumline sumbtn" id="sumpd" title="Open Event Plan"></button>   <!-- PTO-320 (Lief, chat 68): the summary of PTO Request Details; a click opens the Print window there -->
         </details>
-      <details class="panel" data-g="basic" id="p-sched" open>
+      <details class="panel" id="p-sched" open>
         <summary><h2 class="ph"><span class="pht"><span id="h-sched">Your Schedule</span></span><span class="sctl phr"><button type="button" class="swapwk" id="swapwk" title="Swap the two weeks" aria-label="Swap the two weeks">&#8645;</button><button type="button" class="sdef" id="sdef" title="Put Your Schedule back to the schedule the page opens with">Reset</button></span></h2></summary>
         <div class="week" id="week"></div>
         <div class="week week2" id="week2" hidden></div>
         <details class="oshift" id="oshift">
           <summary class="divlab" title="Click to show or hide the other shifts"><span>Other Shifts</span></summary>
-        <div class="spills" id="spills" role="group" aria-label="Schedule type">
+        <div class="drop"><div class="spills" id="spills" role="group" aria-label="Schedule type">
           <button type="button" id="sp-week" title="The same days off every week">Weekly</button>
           <button type="button" id="sp-980" title="Two weeks that repeat: every other Friday off">9/80</button>
           <button type="button" id="sp-223" title="Two weeks that repeat: 2 on, 2 off, 3 on, 2 off, 2 on, 3 off">2-2-3</button>
           <button type="button" id="sp-44" title="4 days on, then 4 days off">4/4</button>
           <button type="button" id="sp-2448" title="24 hours on, 48 off: 1 day on, then 2 days off">24/48</button>
           <button type="button" id="sp-4896" title="48 hours on, 96 off: 2 days on, then 4 days off">48/96</button>
-        </div>
+        </div></div>
         </details>
       </details>
 
       <!-- PTO-290 (Lief, chat 63): Employer Holidays after Your Schedule; each year's list and Your State are folds -->
-      <details class="panel" data-g="basic" id="p-legal" open>
+      <details class="panel" id="p-legal" open>
         <summary><h2 class="ph"><span class="pht"><span id="h-legal">Employer Holidays</span></span><span class="sctl phr"><button type="button" class="sdef" id="hdef" title="Put Employer Holidays back to Federal with no state, as the page opens">Reset</button></span></h2></summary>
         <div class="pkgs" id="hpkg" role="group" aria-label="Employer holiday package"></div>
         <div class="legal" id="legal"></div>
-        <details class="fold" id="stfold">
-          <summary class="divlab" title="Click to show or hide the state field"><span>State Specific Holidays</span></summary>
-        <div class="stsel"><span class="stin"><input type="text" id="usst-in" placeholder="Your state (optional)" aria-label="Your state, optional: type its name" autocomplete="off" spellcheck="false"><button type="button" class="mdel stclr" id="usst-clr" title="Clear the field" aria-label="Clear the state field">&times;</button></span><button type="button" class="sdef stadd" id="usst-add">Add</button></div>
-        <div class="stlist" id="stlist"></div>
-        </details>
       </details>
 
 
+      <!-- PTO-388 (Lief, chat 84): out of PTO Days into a box of its own; each figure's label under it -->
+      <details class="panel" id="p-calc" open>
+        <summary><h2 class="ph"><span class="pht"><span id="h-calc">PTO Calculations</span></span></h2></summary>
+        <button type="button" class="sumline sumbtn" id="sumpd" title="Open Event Plan"></button>   <!-- PTO-320 (Lief, chat 68): the summary of PTO Request Details; a click opens the Print window there -->
+      </details>
+  </div>
+
+  <div class="desk">
+    <aside class="left" id="lpane" data-tab="max">
+      <div class="ltabs" id="ltabs" role="tablist" aria-label="Left pane">
+        <button type="button" role="tab" data-t="max" aria-selected="true">Planner</button>   <!-- PTO-336 (chat 79): labeled Planner. PTO-388 (Lief, chat 84): first, shown on load -->
+        <button type="button" role="tab" data-t="cal" aria-selected="false" tabindex="-1">Calendar</button>   <!-- PTO-114: phones only -->
+        <button type="button" role="tab" data-t="events" aria-selected="false" tabindex="-1">Events</button>
+        <button type="button" role="tab" data-t="basic" aria-selected="false" tabindex="-1">Advanced</button>   <!-- PTO-388 (Lief, chat 84): Setup until v2.0.b; its first three panels are the settings row -->
+      </div>
+      <a class="skip" href="#year" id="skip-lp">Skip to calendar</a>   <!-- PTO-023 (A7): past the tab's panels (Planner's cards: 219 stops) -->
+      <div class="pane" data-p="max">
+      <!-- PTO-315 (Lief, chat 68): Auto Maxxer and PTO Maxxer are panels of their own, each with its Reset (one panel with folds since PTO-291).
+           PTO Maxxer holds the cards; the first year has no divider, each later year shown has a divider with its year (p-sug<year>, made by the script) -->
+      <details class="panel auto" data-g="max" id="auto" open>
+        <summary><h2 class="ph"><span class="pht"><span id="h-auto">Auto Maxxer</span></span></h2></summary>
+        <div class="ypills au4" id="au-strat" role="group" aria-label="Strategy"></div>
+        <div class="aun" id="au-ns"></div>
+      </details>
+      <details class="panel" data-g="max" id="p-max" open>
+        <summary><h2 class="ph"><span class="pht"><span id="h-max">PTO Maxxer</span></span><span class="sctl phr"><button type="button" class="sdef" id="adef" title="Reset PTO Maxxer: remove every PTO day placed in the years shown">Reset</button></span></h2></summary>
+      </details>
+      </div>
+
+      <div class="pane" data-p="events">
+      <div class="search" data-g="events">
+        <svg class="sq" aria-hidden="true" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.4 10.4 14 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <input id="q" type="search" placeholder="Find a day: pizza, Diwali, Japan…" aria-label="Search all days" autocomplete="off">
+        <div class="results" id="results" hidden></div>
+      </div>
+      <!-- PTO-327 (Lief, chat 71): the Event Catalog, back on the Events tab from the menu window (PTO-295), closed at load -->
+      <details class="panel" data-g="events" id="p-cats">
+        <summary><h2 class="ph"><span class="pht"><span id="h-cats">Event Catalog</span></span></h2></summary>
+        <div class="tree-fix" id="tree-fix">
+          <div class="tree" id="tree-top"></div>
+        </div>
+        <div class="tree" id="tree"></div>
+      </details>
+      <!-- PTO-297 (Lief, chat 63): Day details, open (the Calendar Legend above it moved to the Legend button, PTO-324) -->
+      <details class="panel" data-g="events" id="p-detail" open>
+        <summary><h2 class="ph"><span class="pht"><span id="h-detail">Day Details</span></span><span class="phr ddate" id="detail-date"></span></h2></summary>
+        <section class="detail" id="detail" aria-live="polite"></section>
+      </details>
+      </div>
+
+      <div class="pane" data-p="basic">   <!-- PTO-388 (Lief, chat 84): the Advanced tab, last; Setup until v2.0.b (PTO-371): its PTO Days, Your Schedule and Employer Holidays are the settings row -->
       <!-- PTO-295 (Lief, chat 63): the Advanced panels under Employer Holidays; no Advanced tab. PTO-371 (Lief, chat 82): in Setup, no Config tab. PTO-305 (Lief, chat 66): the fold opens
            on load with its panels closed; Your Schedule and Employer Holidays open, their folds closed -->
       <details class="advf" id="advf" data-g="basic" open>
@@ -1121,40 +1218,6 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
           <ul class="plist" id="pers-list"></ul>
         </details>
         </div>
-      </details>
-      </div>
-
-      <div class="pane" data-p="max">
-      <!-- PTO-315 (Lief, chat 68): Auto Maxxer and PTO Maxxer are panels of their own, each with its Reset (one panel with folds since PTO-291).
-           PTO Maxxer holds the cards; the first year has no divider, each later year shown has a divider with its year (p-sug<year>, made by the script) -->
-      <details class="panel auto" data-g="max" id="auto" open>
-        <summary><h2 class="ph"><span class="pht"><span id="h-auto">Auto Maxxer</span></span></h2></summary>
-        <div class="ypills au4" id="au-strat" role="group" aria-label="Strategy"></div>
-        <div class="aun" id="au-ns"></div>
-      </details>
-      <details class="panel" data-g="max" id="p-max" open>
-        <summary><h2 class="ph"><span class="pht"><span id="h-max">PTO Maxxer</span></span><span class="sctl phr"><button type="button" class="sdef" id="adef" title="Reset PTO Maxxer: remove every PTO day placed in the years shown">Reset</button></span></h2></summary>
-      </details>
-      </div>
-
-      <div class="pane" data-p="events">
-      <div class="search" data-g="events">
-        <svg class="sq" aria-hidden="true" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.4 10.4 14 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-        <input id="q" type="search" placeholder="Find a day: pizza, Diwali, Japan…" aria-label="Search all days" autocomplete="off">
-        <div class="results" id="results" hidden></div>
-      </div>
-      <!-- PTO-327 (Lief, chat 71): the Event Catalog, back on the Events tab from the menu window (PTO-295), closed at load -->
-      <details class="panel" data-g="events" id="p-cats">
-        <summary><h2 class="ph"><span class="pht"><span id="h-cats">Event Catalog</span></span></h2></summary>
-        <div class="tree-fix" id="tree-fix">
-          <div class="tree" id="tree-top"></div>
-        </div>
-        <div class="tree" id="tree"></div>
-      </details>
-      <!-- PTO-297 (Lief, chat 63): Day details, open (the Calendar Legend above it moved to the Legend button, PTO-324) -->
-      <details class="panel" data-g="events" id="p-detail" open>
-        <summary><h2 class="ph"><span class="pht"><span id="h-detail">Day Details</span></span><span class="phr ddate" id="detail-date"></span></h2></summary>
-        <section class="detail" id="detail" aria-live="polite"></section>
       </details>
       </div>
     </aside>
