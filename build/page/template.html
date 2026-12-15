@@ -86,7 +86,12 @@ button, input, select { font: inherit; color: inherit; }
 /* PTO-374 (Lief, chat 79): Contact & Privacy and About open in the menu under their entry; the menu widens and scrolls */
 .menu button[aria-expanded="true"] { background: var(--pick); }
 .menu small { white-space: nowrap; } .menu small .ext { width: 11px; height: 11px; vertical-align: -1px; margin-left: 2px; }
-.menu { min-width: 236px; } .menu-l { display: flex; flex-direction: column; }   /* PTO-375: Buy me a Coffee and its Ko-fi mark on one line */
+.menu { min-width: 236px; } .menu-l { display: flex; flex-direction: column; }
+/* PTO-047 (Lief, chat 83): Print's entries under it, set in; the Print window shows the one asked for */
+.msub { display: flex; flex-direction: column; } .msub[hidden] { display: none; } .menu .msub button { padding-left: 26px; font-weight: 500; }
+#reqwin[data-show] { width: min(720px, calc(100vw - 32px)); } #reqwin[data-show] .win-b { grid-template-columns: minmax(0, 1fr); }   /* one section, one column */
+#reqwin[data-show="hr"] section:not([data-s="hr"]), #reqwin[data-show="me"] section:not([data-s="me"]), #reqwin[data-show="cal"] section:not([data-s="cal"]) { display: none; }
+.rqimg img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; } .rqimg img + img { margin-top: 12px; }   /* PTO-375: Buy me a Coffee and its Ko-fi mark on one line */
 /* PTO-375 (Lief, chat 79): the text opens beside the menu, to its left, on the menu's surface; below it on a narrow screen */
 .mpane { position: absolute; top: -1px; right: calc(100% + 8px); width: min(480px, calc(100vw - 260px)); max-height: calc(100vh - 80px); overflow-y: auto; padding: 4px 16px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 8px 24px rgba(0,0,0,.14); }
 @media (max-width: 760px) { .mpane { top: calc(100% + 6px); right: -1px; width: calc(100vw - 24px); max-height: calc(100dvh - 370px); } }
@@ -815,7 +820,9 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
   body.printreq #reqwin { position: static; display: block; margin: 0; width: auto; max-height: none; border: none; box-shadow: none; background: #fff; color: #000; }
   body.printreq #reqwin::backdrop { display: none; }   /* PTO-329 (Lief, chat 76): the window's dimmed backdrop printed as a grey box under the text on iPhone Safari */
   body.printreq .win-h, body.printreq .win-f, body.printreq .rqt { display: none; }
-  body.printreq[data-ps="hr"] #reqwin section:not([data-s="hr"]), body.printreq[data-ps="me"] #reqwin section:not([data-s="me"]) { display: none; }
+  body.printreq[data-ps="hr"] #reqwin section:not([data-s="hr"]), body.printreq[data-ps="me"] #reqwin section:not([data-s="me"]), body.printreq[data-ps="cal"] #reqwin section:not([data-s="cal"]) { display: none !important; }
+  body.printreq[data-ps="cal"] .rqh { display: none; }
+  body.printreq .rqimg img { display: block; width: auto; max-width: 100%; max-height: 9.6in; margin: 0 auto; border: none; break-after: page; }   /* PTO-047: one picture a page */
   body.printreq .sumline { background: none; box-shadow: none; padding: 0; color: #000; } body.printreq .sumline .l, body.printreq .sumline .sub { color: #000; }
   body.printreq .win-b { display: block; overflow: visible; padding: 0; }
   body.printreq .win-b section + section { margin-top: 28px; }
@@ -871,7 +878,6 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .pol.about .srcp { font-size: 12px; color: var(--muted); margin-top: 8px; }
 .attrf { margin-top: 20px; } .attrf > .divlab { margin-top: 0; }   /* PTO-261 */
 #attr h4 { font-size: 12px; font-weight: 700; margin: 12px 0 4px; } #attr h4 small { font-weight: 500; color: var(--muted); }
-#expwin .actions + .pnote { margin-top: 16px; }   /* PTO-047: the picture under the calendar files */
 #attr ul { columns: 2; column-gap: 20px; margin: 0; padding-left: 18px; font-size: 12px; } #attr li { break-inside: avoid; overflow-wrap: anywhere; } #attr li span { color: var(--muted); }
 .sources { font-size: 12px; color: var(--muted); max-width: 100ch; margin-top: 16px; }
 .sources a { color: var(--focus); }
@@ -950,8 +956,13 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <div class="menu-l" role="menu" aria-label="Menu">
         <button type="button" role="menuitem" id="menu-save" aria-haspopup="dialog" title="Save your three plans and the theme to a file">Save As</button>
         <button type="button" role="menuitem" id="menu-open" aria-haspopup="dialog" title="Open plans saved to a file; they replace the three plans here">Open</button>
-        <button type="button" role="menuitem" id="menu-print" aria-haspopup="dialog" title="The HR request and the PTO request details, to copy or print">Print</button>
-        <button type="button" role="menuitem" id="menu-exp" aria-haspopup="dialog" title="Your breaks as a calendar file or a picture">Export</button>
+        <button type="button" role="menuitem" id="menu-print" aria-expanded="false" aria-controls="menu-print-g" title="The HR request, the event plan or the calendar, to copy, save or print">Print</button>
+        <div class="msub" id="menu-print-g" role="group" aria-label="Print" hidden>   <!-- PTO-047 (Lief, chat 83): Print's three entries, under it -->
+          <button type="button" role="menuitem" id="menu-pr-hr" aria-haspopup="dialog" title="The request to send HR, to copy or print">HR Request</button>
+          <button type="button" role="menuitem" id="menu-pr-me" aria-haspopup="dialog" title="Each break: its dates, its PTO days and its events, to copy or print">Event Plan</button>
+          <button type="button" role="menuitem" id="menu-pr-cal" aria-haspopup="dialog" title="The plan as a calendar picture, to save, share or print">Calendar</button>
+        </div>
+        <button type="button" role="menuitem" id="menu-exp" aria-haspopup="dialog" title="Your breaks as a calendar file">Export</button>
         <button type="button" role="menuitem" id="menu-tip" data-href="https://ko-fi.com/ptomaxxer" title="Buy me a coffee on Ko-fi (opens a new tab)">Buy me a Coffee<small>Ko-fi <svg class="i ext" aria-hidden="true"><use href="#i-ext"/></svg></small></button>   <!-- PTO-045 (Lief, chat 79): a plain link to Ko-fi; PTO-375: renamed, the new-tab mark -->
         <button type="button" role="menuitem" id="menu-priv" aria-expanded="false" aria-controls="menu-priv-p">Privacy</button>   <!-- PTO-025 (Lief, chat 70): Privacy Policy until v0.8.64 -->
         <!-- PTO-374 (Lief, chat 79): Contact & Privacy and About open under their entry in the menu, not as windows; the entry keeps the focus and closes them -->
@@ -1020,7 +1031,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <summary><h2 class="ph"><span class="pht"><span id="h-days">PTO Days</span></span><span class="sctl phr"><button type="button" class="sdef" id="pdef" title="Reset PTO Days: clear every PTO day on the calendar, and put Available, Carryover and Days to Use back as the page opens">Reset</button></span></h2></summary>
         <div class="meter" id="meter" role="group" aria-label="PTO balance"></div>
         <p class="pnote" id="pin-startn" hidden></p>
-        <button type="button" class="sumline sumbtn" id="sumpd" title="Open PTO Request Details"></button>   <!-- PTO-320 (Lief, chat 68): the summary of PTO Request Details; a click opens the Print window there -->
+        <button type="button" class="sumline sumbtn" id="sumpd" title="Open Event Plan"></button>   <!-- PTO-320 (Lief, chat 68): the summary of PTO Request Details; a click opens the Print window there -->
         </details>
       <details class="panel" data-g="basic" id="p-sched" open>
         <summary><h2 class="ph"><span class="pht"><span id="h-sched">Your Schedule</span></span><span class="sctl phr"><button type="button" class="swapwk" id="swapwk" title="Swap the two weeks" aria-label="Swap the two weeks">&#8645;</button><button type="button" class="sdef" id="sdef" title="Put Your Schedule back to the schedule the page opens with">Reset</button></span></h2></summary>
@@ -1191,11 +1202,6 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
           <button class="btn" id="cal-ics" type="button" title="iCalendar file: Apple Calendar, Outlook, Google Calendar and most others">iCalendar (.ics)</button>
           <button class="btn" id="cal-gcsv" type="button" title="CSV in Google Calendar's import columns">Google (.csv)</button>
         </div>
-        <p class="pnote">Your plan as a picture, to post or send.</p>   <!-- PTO-047 (Lief, chat 83) -->
-        <div class="actions" id="img-exp">
-          <button class="btn" id="img-png" type="button" title="A picture of the plan: the months, the breaks and the totals of the years shown">Image (.png)</button>
-          <button class="btn" id="img-share" type="button" title="Send the picture with your device's share sheet" hidden>Share…</button>
-        </div>
         <div class="toast" id="toast" role="status"></div>
   </div>
 </dialog>
@@ -1208,7 +1214,8 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 <dialog class="win rq" id="reqwin" aria-label="Print">
   <div class="win-b" id="reqwin-b">
     <section data-s="hr"><div class="rqh"><h3>HR Request</h3><span class="rqt"><button class="cmpb" id="req-copy-hr" type="button">Copy</button><button class="cmpb" id="req-print-hr" type="button">Print</button></span></div><pre id="req-hr"></pre></section>
-    <section data-s="me"><div class="rqh"><h3>PTO Request Details</h3><span class="rqt"><button class="cmpb" id="req-copy-me" type="button">Copy</button><button class="cmpb" id="req-print-me" type="button">Print</button></span></div><div class="sumline" id="sumline"></div><pre id="req-me"></pre></section>
+    <section data-s="me"><div class="rqh"><h3>Event Plan</h3><span class="rqt"><button class="cmpb" id="req-copy-me" type="button">Copy</button><button class="cmpb" id="req-print-me" type="button">Print</button></span></div><div class="sumline" id="sumline"></div><pre id="req-me"></pre></section>
+    <section data-s="cal"><div class="rqh"><h3>Calendar</h3><span class="rqt"><button class="cmpb" id="req-save-cal" type="button" title="Save the picture as a PNG file">Save</button><button class="cmpb" id="req-share-cal" type="button" title="Send the picture with your device's share sheet" hidden>Share</button><button class="cmpb" id="req-print-cal" type="button">Print</button></span></div><div class="rqimg" id="req-cal"></div></section>   <!-- PTO-047 (Lief, chat 83) -->
   </div>
   <div class="win-f">
     <div class="toast" id="req-msg" role="status"></div>
