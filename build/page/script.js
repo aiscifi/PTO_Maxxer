@@ -847,9 +847,10 @@ function offBuild(quiet) { const was = new Set(OFFEV.keys()); OFFEV.clear();
   renderSchedule(); }
 // E1, D2: an event stepped to On Planner, or a reminder whose day is taken, makes that workday its Maxxer Day, whatever was there.
 function anchorTake(i, k, id) { if (!inRange(i) || isPast(i) || !isWork(i)) return false; const h = HOLD.get(i); put(i, { k, id, a: !!(h && h.a) }); return true; }
-// E5: an On Planner event (or US holiday) none of whose days in the window holds PTO, all of them workdays. It reads On Calendar.
+// E5: an On Planner event (or US holiday) with a workday in the window and no PTO on any of its workdays. It reads On Calendar.
+// PTO-255 (Lief, chats 56 and 57): only the workdays count, so Christmas Eve and New Year's Eve follow the Employer Holidays items that make them days off.
 const liveDays = id => (typeof id === "string" ? [bankDay(id.slice(1))] : DAYS_OF.get(id) || []).filter(i => i !== null && inRange(i) && !isPast(i));
-const evAtRest = id => { const d = liveDays(id); return d.length > 0 && d.every(i => isWork(i) && !PTO.has(i)); };
+const evAtRest = id => { const d = liveDays(id).filter(isWork); return d.length > 0 && d.every(i => !PTO.has(i)); };
 const dispTier = e => { const t = e.tier ?? T_ON; if (t !== T_MAJOR) return t; const id = e instanceof Ent ? e.id : e.bank ? "b" + e.bank : null; return id !== null && evAtRest(id) ? T_ON : t; };
 // The steps (PTO-190): Off, On Calendar, On Planner, Official, Off. Observance months stop at On Calendar: no card, no Official (Lief, chat 41).
 // PTO-376 (Lief, chat 80): on a day that is already a holiday (a US holiday that is on, or another event at Holiday), an event steps
