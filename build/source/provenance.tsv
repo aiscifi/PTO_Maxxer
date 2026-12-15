@@ -3920,8 +3920,8 @@ E03902	Winter solstice	astro	live	natural			Computed (ephem, Pacific time)	compu
 E03903	ALS Awareness Month	months	live	unknown			Wikipedia month-long observance lists	wikipedia	C	C	no		
 E03904	ALS Awareness Month (Canada)	months	live	unknown			Wikipedia month-long observance lists	wikipedia	C	C	no		
 E03905	Academic Writing Month	months	live	unknown			Wikipedia month-long observance lists	wikipedia	C	C	no		
-E03906	Advent (Dec 3 – Dec 24)	months	live	unknown			Wikipedia month-long observance lists	wikipedia	C	C	no		
-E03907	Advent (Nov 28 – Dec 24)	months	live	unknown			Wikipedia month-long observance lists	wikipedia	C	C	no		
+E03906	Advent (Dec 3 – Dec 24)	months	gone	unknown			Wikipedia month-long observance lists	wikipedia	C	C	no		
+E03907	Advent (Nov 28 – Dec 24)	months	gone	unknown			Wikipedia month-long observance lists	wikipedia	C	C	no		
 E03908	African-American Music Appreciation Month	months	live	unknown			Wikipedia month-long observance lists	wikipedia	C	C	no		
 E03909	American Archives Month	months	live	unknown			Wikipedia month-long observance lists	wikipedia	C	C	no		
 E03910	American Heart Month	months	live	unknown			Wikipedia month-long observance lists	wikipedia	C	C	no		
@@ -6882,3 +6882,4 @@ E06864	New moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A
 E06865	New moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
 E06866	New moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
 E06867	New moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06868	Advent	months	live	unknown			Wikipedia month-long observance lists	wikipedia	C	C	no		
