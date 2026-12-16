@@ -916,17 +916,14 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 /* The row: PTO Days, Your Schedule, Employer Holidays and PTO Calculations, four boxes of one height under the header, across both
    panes. A box keeps its height: a second or third year (PTO Days' groups, Employer Holidays' year lines) scrolls inside it, so with
    2028 added only its divider line and year show under 2027. Below 1200px the row scrolls sideways, a box at a time. */
-:root { --sh: 124px; }
+:root { --sh: 144px; }   /* PTO-390 (Lief, chat 85): two weeks and Other Shifts fit without a scroll (124px until v2.0.d) */
 .strip { flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
 .strip > .panel { height: var(--sh); overflow-y: auto; overscroll-behavior: contain; padding: 10px 14px; scrollbar-width: thin; }
 .strip > .panel > summary { cursor: default; }   /* a box does not fold: its title is a title */
 .strip .meter { gap: 4px; }
 .strip .mgrp .myr { margin-top: 6px; padding-top: 4px; line-height: 1.2; }   /* the next year's line and year, as compact as they can be */
 .strip .pkgs { margin-top: 8px; }
-.strip .divlab { margin-top: 10px; }
 .strip #legal { max-height: none; overflow: visible; padding-right: 0; margin-top: 0; }
-.strip .lfold:first-child > .divlab { margin-top: 10px; }
-.strip .lfold + .lfold > .divlab { margin-top: 6px; }
 /* PTO Calculations: three figures across, each label under its figure */
 .strip #sumpd { margin-top: 8px; min-height: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px 8px; padding: 6px 8px; text-align: center; }
 .strip #sumpd .st { flex-direction: column; align-items: center; gap: 0; }
@@ -934,10 +931,10 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .strip #sumpd .sub { text-align: left; }
 .strip #sumpd .sub:only-child { grid-column: 1 / -1; }
 @media (max-width: 1199px) {
-  .strip { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 300px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: thin; padding-bottom: 4px; }
+  .strip { grid-template-columns: var(--lw); grid-auto-flow: column; grid-auto-columns: 300px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: thin; padding-bottom: 4px; }
   .strip > .panel { scroll-snap-align: start; }
 }
-@media screen and (max-width: 900px) { .strip { margin-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); grid-auto-columns: min(300px, calc(100vw - 56px)); } }
+@media screen and (max-width: 900px) { .strip { margin-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); grid-template-columns: min(var(--lw), calc(100vw - 56px)); grid-auto-columns: min(300px, calc(100vw - 56px)); } }
 @media print { .strip .drop { display: none; } }
 /* A drop: Other Shifts and each year's holidays open under their box, over the panes, on the menu's surface (pattern 42), the box's
    width; the rows as the left pane drew them. One at a time; Escape or a click outside closes it. Placed by placeDrops() (fixed, so
@@ -947,14 +944,38 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
   padding: 6px 14px 10px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 8px 24px rgba(0,0,0,.14); }
 .strip .oshift .drop .spills { margin-top: 4px; }
 .strip .lfold .drop label:first-of-type { border-top: none; }
-/* PTO-389 (Lief, chat 84): PTO Days' boxes in the shape of Your Schedule's days and Employer Holidays' packages (28px high, radius 6px,
-   6px apart); each label under its box. The grid's rows: the year line (a second year only), the boxes, the labels. */
-.strip .mgrp { gap: 0 6px; grid-template-rows: auto 28px auto; }
-.strip .mgrp .myr { grid-row: 1; }
-.strip .mgrp .cell { grid-row: 2; box-sizing: border-box; height: 28px; padding: 0 4px; border-width: 1px; }
+/* PTO-389 (Lief, chats 84 and 85): PTO Days' boxes in the shape of Your Schedule's days and Employer Holidays' packages (28px high,
+   radius 6px), each label under its box; a - and a + either side of Available and Carryover, in the same shape, 18px wide. Fifteen
+   columns: four groups of step, box, step (Used and Remaining leave their steps empty, so the four boxes are one width), 6px apart.
+   At the box's 384px the four boxes come to a schedule day's width. Rows: the year line (a second year only), the boxes, the labels. */
+.strip .mgrp { gap: 0 2px; grid-template-rows: auto 28px auto;
+  grid-template-columns: 18px minmax(0, 1fr) 18px 4px 18px minmax(0, 1fr) 18px 4px 18px minmax(0, 1fr) 18px 4px 18px minmax(0, 1fr) 18px; }
+.strip .mgrp .myr { grid-row: 1; grid-column: 1 / -1; }
+.strip .mgrp .cell { grid-row: 2; box-sizing: border-box; height: 28px; padding: 0 2px; border-width: 1px; }
 .strip .mgrp .cell .v, .strip .mgrp .cell.entry input { font-size: 15px; line-height: 1; }
 .strip .mgrp .mh { grid-row: 3; align-self: start; margin-top: 3px; }
+.strip .mgrp .cell.g1 { grid-column: 2; } .strip .mgrp .cell.g2 { grid-column: 6; } .strip .mgrp .cell.g3 { grid-column: 10; } .strip .mgrp .cell.g4 { grid-column: 14; }
+.strip .mgrp .mh.g1 { grid-column: 1 / 4; } .strip .mgrp .mh.g2 { grid-column: 5 / 8; } .strip .mgrp .mh.g3 { grid-column: 9 / 12; } .strip .mgrp .mh.g4 { grid-column: 13 / 16; }
+.strip .mgrp .dn.g1 { grid-column: 1; } .strip .mgrp .up.g1 { grid-column: 3; } .strip .mgrp .dn.g2 { grid-column: 5; } .strip .mgrp .up.g2 { grid-column: 7; }
+.mstep { grid-row: 2; box-sizing: border-box; height: 28px; padding: 0; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--muted);
+  font-family: var(--f-data); font-size: 13px; font-weight: 700; line-height: 1; cursor: pointer; }
+.mstep:hover { border-color: var(--ink); color: var(--ink); } .mstep:disabled { opacity: .45; cursor: default; border-color: var(--line); color: var(--muted); }
+.mstep:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
 .strip .meter { margin-top: 8px; }
+/* PTO-390 (Lief, chat 85): PTO Days is the left pane's width (--lw, the left boundary line moves both); the other three share the rest.
+   Your Schedule: a box is a column and its folds sit at its foot, so Other Shifts, PTO Accruals and the year holidays stand level in
+   every box, and a second week fills the space above Other Shifts without a scroll. Each fold's divider carries a chevron, down
+   while closed and up while open. */
+@media (min-width: 1200px) { .strip { grid-template-columns: var(--lw) repeat(3, minmax(0, 1fr)); } }
+.strip > .panel[open] { display: flex; flex-direction: column; } .strip > .panel[open]::details-content { display: contents; }
+.strip #p-days > #accf, .strip #p-sched > #oshift, .strip #p-legal > #legal { margin-top: auto; }
+.strip #legal { display: flex; flex-direction: column; }
+.strip .divlab { margin-top: 8px; }
+.strip .lfold:first-child > .divlab, .strip .lfold + .lfold > .divlab { margin-top: 6px; }
+.strip .divlab > span { display: inline-flex; align-items: center; gap: 7px; }
+.strip .divlab > span::after { content: ""; width: 5px; height: 5px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+.strip details[open] > .divlab > span::after { transform: translateY(1px) rotate(-135deg); }
+#pin-acc.off .pin-pay { opacity: .55; }   /* PTO-390: shown while accrual is off, muted */
 /* PTO-390: the PTO Accruals drop holds the panel's rows as Advanced drew them */
 .strip #accf .drop #pin-acc { padding-top: 6px; }
 /* The header: Country (a placeholder, one entry, until PTO-386) and State / Region, between the title and Compare */
@@ -1339,7 +1360,7 @@ const META={"years": [2027, 2028], "leadIn": {"i": -1, "name": "New Year's Eve"}
 // PTO-009: three scenarios and the theme are kept in this browser's localStorage. Nothing leaves the browser.
 // Several years in a row (META.years); day numbers count from Jan 1 of the first. Lead-in day before, lead-out days after: view only.
 // PTO-205: the publish label, written in by build/scripts/assemble.py from PTO_LABEL (tools/publish-prep). A build without one, the page test included, reads "dev".
-const BUILD_RAW = "v2.0.d", BUILD = BUILD_RAW[0] === "/" ? "dev" : BUILD_RAW;   // PTO-346: not shown on the page; publish-prep and tools/deploy check the label here
+const BUILD_RAW = "v2.0.e", BUILD = BUILD_RAW[0] === "/" ? "dev" : BUILD_RAW;   // PTO-346: not shown on the page; publish-prep and tools/deploy check the label here
 const YEARS = META.years, YEAR = YEARS[0], YLAST = YEARS[YEARS.length - 1];
 const D0 = new Date(YEAR, 0, 1);
 const NDAYS = Math.round((new Date(YLAST + 1, 0, 1) - D0) / 864e5), LEADOUT = META.leadOut;
@@ -1692,8 +1713,14 @@ function accrual() {
   return { pay, ahead, acc };
 }
 function buildMeter() {
-  $("meter").innerHTML = YEARS.map(y => `<div class="mgrp" id="mg${y}" role="group" aria-label="PTO balance ${y}"><span class="myr" id="myr${y}"></span><span class="mh" data-s="Days" id="mhg${y}">Available</span><span class="mh" data-s="Carry" id="mhc${y}">Carryover</span><span class="mh" data-s="Used">Used</span><span class="mh" data-s="Left">Remaining</span>`
-    + `<span class="cell entry" id="mcg${y}"></span><span class="cell entry" id="mcc${y}"></span><span class="cell"><span class="v" id="used${y}"></span></span><span class="cell big"><span class="v" id="left${y}"></span></span></div>`).join("");
+  // PTO-389 (Lief, chat 85): a - and a + either side of Available and Carryover; g1 to g4 place each figure's pieces in the grid
+  const stp = (y, k, d, g) => `<button type="button" class="mstep ${d < 0 ? "dn" : "up"} ${g}" data-y="${y}" data-k="${k}" data-d="${d}" aria-label="${d < 0 ? "One day less" : "One day more"}, ${k === "grant" ? "Available" : "Carryover"} ${y}">${d < 0 ? "&minus;" : "+"}</button>`;
+  $("meter").innerHTML = YEARS.map(y => `<div class="mgrp" id="mg${y}" role="group" aria-label="PTO balance ${y}"><span class="myr" id="myr${y}"></span><span class="mh g1" data-s="Days" id="mhg${y}">Available</span><span class="mh g2" data-s="Carry" id="mhc${y}">Carryover</span><span class="mh g3" data-s="Used">Used</span><span class="mh g4" data-s="Left">Remaining</span>`
+    + `${stp(y, "grant", -1, "g1")}<span class="cell entry g1" id="mcg${y}"></span>${stp(y, "grant", 1, "g1")}${stp(y, "carry", -1, "g2")}<span class="cell entry g2" id="mcc${y}"></span>${stp(y, "carry", 1, "g2")}<span class="cell g3"><span class="v" id="used${y}"></span></span><span class="cell big g4"><span class="v" id="left${y}"></span></span></div>`).join("");
+  // A step adds or takes one day from the figure shown (the box's own, or the one it follows), as if typed: 0 to 366
+  $("meter").addEventListener("click", ev => { const b = ev.target.closest(".mstep"); if (!b) return; const r = PIN_IN.find(x => x.y === +b.dataset.y && x.k === b.dataset.k);
+    if (!r || r.inp.disabled) return; const v = parseFloat(r.inp.value) || 0; r.inp.value = numShow(Math.min(366, Math.max(0, Math.round((v + +b.dataset.d) * 100) / 100)));
+    r.inp.dispatchEvent(new Event("input")); renderInputs(); scnKeep(); });
 }
 function renderMeter() {
   const B = balance(), live = liveYears();
@@ -1778,11 +1805,12 @@ function renderInputs() {
   $("pin-startn").hidden = ys === null;
   if (ys !== null) { const est = ["per", "bal"].filter(k => S.start[k] === null).map(k => k === "bal" ? "carryover" : "future PTO days");
     $("pin-startn").textContent = `From ${idxShow(ST)}: the PTO days still to come before ${ys} ends, and the balance you carry in.` + (est.length ? ` Estimated: ${est.join(" and ")}. Type your own.` : ""); }
-  $("pin-payrow").hidden = !acc;   // PTO-304: while Off no pay cycle is in effect, so none reads chosen; PTO-311: the pay-cycle pills show open, On or Off
+  $("pin-acc").classList.toggle("off", !acc);   // PTO-390 (Lief, chat 85): First Payday and the rates always shown, muted while accrual is off (hidden while off since PTO-304)
+  // PTO-304: while Off no pay cycle is in effect, so none reads chosen; PTO-311: the pay-cycle pills show open, On or Off
   for (const r of PIN_IN) {
     const own = S.bal[r.y][r.k] !== null, p = YEARS[r.x - 1], what = r.k === "grant" ? "Days per year" : "Carryover";   // PTO-288: Carryover in both modes (Balance when accrued until v0.8.s)
     // PTO-132: a year before the start has no part; the start year's row holds the period's two figures
-    const dead = ys !== null && r.y < ys; r.inp.disabled = dead;
+    const dead = ys !== null && r.y < ys; r.inp.disabled = dead; for (const b of document.querySelectorAll(`.mstep[data-y="${r.y}"][data-k="${r.k}"]`)) b.disabled = dead;
     if (dead) { r.inp.value = ""; r.inp.title = `${r.y} is before your starting date`; r.inp.setAttribute("aria-label", r.inp.title); if (r.note) r.note.textContent = ""; continue; }
     if (r.y === ys) { const sk = r.k === "grant" ? "per" : "bal", lbl = (sk === "per" ? "Future PTO days" : "Carryover") + ` from ${idxShow(ST)}`;
       if (act !== r.inp) r.inp.value = numShow(startVal(sk));
@@ -1803,7 +1831,7 @@ function renderInputs() {
   if (act !== pi || fixed) { pi.value = idxShow(fixed ? (payDays(planYear()).find(p => ST === null || p > ST) ?? payDays(planYear())[0]) : payAnchor()); pi.removeAttribute("aria-invalid");
     pi.title = fixed ? "Set by the pay cycle" : S.pin.pay ? "Entered by you. Clear the box to go back to the first Friday of the year." : "The first Friday of the year. Type any one of your paydays to change it."; }
   const rate = y => { const from = y === ys, n = from ? startPays() : payDays(y).length, g = from ? startPer() : balIn(y, "grant"); return n ? g / n : 0; };
-  const live = liveYears(); $("pin-raterow").hidden = !acc;
+  const live = liveYears(); $("pin-raterow").hidden = false;
   for (const y of YEARS) { const ri = $("pin-rate" + y); $("pin-ratel" + y).hidden = !live.includes(y) || !YF.sug.has(y); if (act === ri) continue;
     ri.value = String(Math.round(rate(y) * 1000) / 1000); ri.removeAttribute("aria-invalid"); ri.setAttribute("aria-label", `Accrual rate for ${y}, days on each payday`);
     ri.title = `Days earned on each payday in ${y}, worked out from the days above. Type your own rate to set them.`; }
