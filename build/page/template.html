@@ -195,7 +195,16 @@ button, input, select { font: inherit; color: inherit; }
   .mast { flex: none; }
   .desk { flex: 1 1 auto; min-height: 0; align-items: stretch; margin-top: 14px; }
   .left, .main { overflow-y: auto; overscroll-behavior: contain; padding-bottom: 32px; padding-right: 4px; scrollbar-gutter: stable; }
+  /* PTO-395 (Lief, chat 86, look B): one group outline in --muted round the settings row, the left pane and the calendar; the panes
+     scroll inside theirs, so the outline stays put. 12px under the panes so their outlines close. */
+  .wrap { padding-bottom: 12px; }
+  .strip, .left, .main { border: 2px solid var(--muted); border-radius: 10px; }
+  .strip { padding: 8px; }
+  .left, .main { padding: 8px 4px 32px 8px; }
 }
+/* PTO-396 (Lief, chat 86): the first-load cue, a passing outline in the focus blue; an outline takes no space */
+@keyframes cue { 0% { outline-color: transparent; } 19%, 69% { outline-color: var(--focus); } 100% { outline-color: transparent; } }
+.cue { outline: 3px solid transparent; outline-offset: 3px; animation: cue 1300ms ease both; animation-delay: var(--cue-d, 0ms); }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; min-width: 0; }
 .panel > h2, .ph { font-size: 15px; font-weight: 700; display: flex; justify-content: flex-start; align-items: baseline; gap: 8px; position: relative; }
 .ph small, .panel > h2 small { font-family: var(--f-body); font-weight: 500; font-size: 12px; color: var(--muted); }
@@ -908,7 +917,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .strip .pkgs { margin-top: 8px; }
 .strip #legal { max-height: none; overflow: visible; padding-right: 0; margin-top: 0; }
 /* PTO Calculations: three figures across, each label under its figure */
-.strip #sumpd { margin-top: 8px; min-height: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px 8px; padding: 6px 8px; text-align: center; }
+.strip #sumpd { margin-top: 8px; min-height: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px 8px; padding: 6px 4px; text-align: center; }   /* PTO-395: 4px at the sides (8px until v2.0.l): the group outline takes 20px; the note keeps two lines from 1420px */
 .strip #sumpd .st { flex-direction: column; align-items: center; gap: 0; }
 .strip #sumpd .l { font-size: 12px; line-height: 1.2; }
 .strip #sumpd .sub { text-align: left; }
