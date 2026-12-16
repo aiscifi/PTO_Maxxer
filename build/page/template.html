@@ -899,17 +899,14 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 /* The row: PTO Days, Your Schedule, Employer Holidays and PTO Calculations, four boxes of one height under the header, across both
    panes. A box keeps its height: a second or third year (PTO Days' groups, Employer Holidays' year lines) scrolls inside it, so with
    2028 added only its divider line and year show under 2027. Below 1200px the row scrolls sideways, a box at a time. */
-:root { --sh: 124px; }
+:root { --sh: 144px; }   /* PTO-390 (Lief, chat 85): two weeks and Other Shifts fit without a scroll (124px until v2.0.d) */
 .strip { flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
 .strip > .panel { height: var(--sh); overflow-y: auto; overscroll-behavior: contain; padding: 10px 14px; scrollbar-width: thin; }
 .strip > .panel > summary { cursor: default; }   /* a box does not fold: its title is a title */
 .strip .meter { gap: 4px; }
 .strip .mgrp .myr { margin-top: 6px; padding-top: 4px; line-height: 1.2; }   /* the next year's line and year, as compact as they can be */
 .strip .pkgs { margin-top: 8px; }
-.strip .divlab { margin-top: 10px; }
 .strip #legal { max-height: none; overflow: visible; padding-right: 0; margin-top: 0; }
-.strip .lfold:first-child > .divlab { margin-top: 10px; }
-.strip .lfold + .lfold > .divlab { margin-top: 6px; }
 /* PTO Calculations: three figures across, each label under its figure */
 .strip #sumpd { margin-top: 8px; min-height: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px 8px; padding: 6px 8px; text-align: center; }
 .strip #sumpd .st { flex-direction: column; align-items: center; gap: 0; }
@@ -917,10 +914,10 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .strip #sumpd .sub { text-align: left; }
 .strip #sumpd .sub:only-child { grid-column: 1 / -1; }
 @media (max-width: 1199px) {
-  .strip { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 300px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: thin; padding-bottom: 4px; }
+  .strip { grid-template-columns: var(--lw); grid-auto-flow: column; grid-auto-columns: 300px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: thin; padding-bottom: 4px; }
   .strip > .panel { scroll-snap-align: start; }
 }
-@media screen and (max-width: 900px) { .strip { margin-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); grid-auto-columns: min(300px, calc(100vw - 56px)); } }
+@media screen and (max-width: 900px) { .strip { margin-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); grid-template-columns: min(var(--lw), calc(100vw - 56px)); grid-auto-columns: min(300px, calc(100vw - 56px)); } }
 @media print { .strip .drop { display: none; } }
 /* A drop: Other Shifts and each year's holidays open under their box, over the panes, on the menu's surface (pattern 42), the box's
    width; the rows as the left pane drew them. One at a time; Escape or a click outside closes it. Placed by placeDrops() (fixed, so
@@ -930,14 +927,38 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
   padding: 6px 14px 10px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 8px 24px rgba(0,0,0,.14); }
 .strip .oshift .drop .spills { margin-top: 4px; }
 .strip .lfold .drop label:first-of-type { border-top: none; }
-/* PTO-389 (Lief, chat 84): PTO Days' boxes in the shape of Your Schedule's days and Employer Holidays' packages (28px high, radius 6px,
-   6px apart); each label under its box. The grid's rows: the year line (a second year only), the boxes, the labels. */
-.strip .mgrp { gap: 0 6px; grid-template-rows: auto 28px auto; }
-.strip .mgrp .myr { grid-row: 1; }
-.strip .mgrp .cell { grid-row: 2; box-sizing: border-box; height: 28px; padding: 0 4px; border-width: 1px; }
+/* PTO-389 (Lief, chats 84 and 85): PTO Days' boxes in the shape of Your Schedule's days and Employer Holidays' packages (28px high,
+   radius 6px), each label under its box; a - and a + either side of Available and Carryover, in the same shape, 18px wide. Fifteen
+   columns: four groups of step, box, step (Used and Remaining leave their steps empty, so the four boxes are one width), 6px apart.
+   At the box's 384px the four boxes come to a schedule day's width. Rows: the year line (a second year only), the boxes, the labels. */
+.strip .mgrp { gap: 0 2px; grid-template-rows: auto 28px auto;
+  grid-template-columns: 18px minmax(0, 1fr) 18px 4px 18px minmax(0, 1fr) 18px 4px 18px minmax(0, 1fr) 18px 4px 18px minmax(0, 1fr) 18px; }
+.strip .mgrp .myr { grid-row: 1; grid-column: 1 / -1; }
+.strip .mgrp .cell { grid-row: 2; box-sizing: border-box; height: 28px; padding: 0 2px; border-width: 1px; }
 .strip .mgrp .cell .v, .strip .mgrp .cell.entry input { font-size: 15px; line-height: 1; }
 .strip .mgrp .mh { grid-row: 3; align-self: start; margin-top: 3px; }
+.strip .mgrp .cell.g1 { grid-column: 2; } .strip .mgrp .cell.g2 { grid-column: 6; } .strip .mgrp .cell.g3 { grid-column: 10; } .strip .mgrp .cell.g4 { grid-column: 14; }
+.strip .mgrp .mh.g1 { grid-column: 1 / 4; } .strip .mgrp .mh.g2 { grid-column: 5 / 8; } .strip .mgrp .mh.g3 { grid-column: 9 / 12; } .strip .mgrp .mh.g4 { grid-column: 13 / 16; }
+.strip .mgrp .dn.g1 { grid-column: 1; } .strip .mgrp .up.g1 { grid-column: 3; } .strip .mgrp .dn.g2 { grid-column: 5; } .strip .mgrp .up.g2 { grid-column: 7; }
+.mstep { grid-row: 2; box-sizing: border-box; height: 28px; padding: 0; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--muted);
+  font-family: var(--f-data); font-size: 13px; font-weight: 700; line-height: 1; cursor: pointer; }
+.mstep:hover { border-color: var(--ink); color: var(--ink); } .mstep:disabled { opacity: .45; cursor: default; border-color: var(--line); color: var(--muted); }
+.mstep:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
 .strip .meter { margin-top: 8px; }
+/* PTO-390 (Lief, chat 85): PTO Days is the left pane's width (--lw, the left boundary line moves both); the other three share the rest.
+   Your Schedule: a box is a column and its folds sit at its foot, so Other Shifts, PTO Accruals and the year holidays stand level in
+   every box, and a second week fills the space above Other Shifts without a scroll. Each fold's divider carries a chevron, down
+   while closed and up while open. */
+@media (min-width: 1200px) { .strip { grid-template-columns: var(--lw) repeat(3, minmax(0, 1fr)); } }
+.strip > .panel[open] { display: flex; flex-direction: column; } .strip > .panel[open]::details-content { display: contents; }
+.strip #p-days > #accf, .strip #p-sched > #oshift, .strip #p-legal > #legal { margin-top: auto; }
+.strip #legal { display: flex; flex-direction: column; }
+.strip .divlab { margin-top: 8px; }
+.strip .lfold:first-child > .divlab, .strip .lfold + .lfold > .divlab { margin-top: 6px; }
+.strip .divlab > span { display: inline-flex; align-items: center; gap: 7px; }
+.strip .divlab > span::after { content: ""; width: 5px; height: 5px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+.strip details[open] > .divlab > span::after { transform: translateY(1px) rotate(-135deg); }
+#pin-acc.off .pin-pay { opacity: .55; }   /* PTO-390: shown while accrual is off, muted */
 /* PTO-390: the PTO Accruals drop holds the panel's rows as Advanced drew them */
 .strip #accf .drop #pin-acc { padding-top: 6px; }
 /* The header: Country (a placeholder, one entry, until PTO-386) and State / Region, between the title and Compare */

@@ -356,8 +356,14 @@ function accrual() {
   return { pay, ahead, acc };
 }
 function buildMeter() {
-  $("meter").innerHTML = YEARS.map(y => `<div class="mgrp" id="mg${y}" role="group" aria-label="PTO balance ${y}"><span class="myr" id="myr${y}"></span><span class="mh" data-s="Days" id="mhg${y}">Available</span><span class="mh" data-s="Carry" id="mhc${y}">Carryover</span><span class="mh" data-s="Used">Used</span><span class="mh" data-s="Left">Remaining</span>`
-    + `<span class="cell entry" id="mcg${y}"></span><span class="cell entry" id="mcc${y}"></span><span class="cell"><span class="v" id="used${y}"></span></span><span class="cell big"><span class="v" id="left${y}"></span></span></div>`).join("");
+  // PTO-389 (Lief, chat 85): a - and a + either side of Available and Carryover; g1 to g4 place each figure's pieces in the grid
+  const stp = (y, k, d, g) => `<button type="button" class="mstep ${d < 0 ? "dn" : "up"} ${g}" data-y="${y}" data-k="${k}" data-d="${d}" aria-label="${d < 0 ? "One day less" : "One day more"}, ${k === "grant" ? "Available" : "Carryover"} ${y}">${d < 0 ? "&minus;" : "+"}</button>`;
+  $("meter").innerHTML = YEARS.map(y => `<div class="mgrp" id="mg${y}" role="group" aria-label="PTO balance ${y}"><span class="myr" id="myr${y}"></span><span class="mh g1" data-s="Days" id="mhg${y}">Available</span><span class="mh g2" data-s="Carry" id="mhc${y}">Carryover</span><span class="mh g3" data-s="Used">Used</span><span class="mh g4" data-s="Left">Remaining</span>`
+    + `${stp(y, "grant", -1, "g1")}<span class="cell entry g1" id="mcg${y}"></span>${stp(y, "grant", 1, "g1")}${stp(y, "carry", -1, "g2")}<span class="cell entry g2" id="mcc${y}"></span>${stp(y, "carry", 1, "g2")}<span class="cell g3"><span class="v" id="used${y}"></span></span><span class="cell big g4"><span class="v" id="left${y}"></span></span></div>`).join("");
+  // A step adds or takes one day from the figure shown (the box's own, or the one it follows), as if typed: 0 to 366
+  $("meter").addEventListener("click", ev => { const b = ev.target.closest(".mstep"); if (!b) return; const r = PIN_IN.find(x => x.y === +b.dataset.y && x.k === b.dataset.k);
+    if (!r || r.inp.disabled) return; const v = parseFloat(r.inp.value) || 0; r.inp.value = numShow(Math.min(366, Math.max(0, Math.round((v + +b.dataset.d) * 100) / 100)));
+    r.inp.dispatchEvent(new Event("input")); renderInputs(); scnKeep(); });
 }
 function renderMeter() {
   const B = balance(), live = liveYears();
@@ -442,11 +448,12 @@ function renderInputs() {
   $("pin-startn").hidden = ys === null;
   if (ys !== null) { const est = ["per", "bal"].filter(k => S.start[k] === null).map(k => k === "bal" ? "carryover" : "future PTO days");
     $("pin-startn").textContent = `From ${idxShow(ST)}: the PTO days still to come before ${ys} ends, and the balance you carry in.` + (est.length ? ` Estimated: ${est.join(" and ")}. Type your own.` : ""); }
-  $("pin-payrow").hidden = !acc;   // PTO-304: while Off no pay cycle is in effect, so none reads chosen; PTO-311: the pay-cycle pills show open, On or Off
+  $("pin-acc").classList.toggle("off", !acc);   // PTO-390 (Lief, chat 85): First Payday and the rates always shown, muted while accrual is off (hidden while off since PTO-304)
+  // PTO-304: while Off no pay cycle is in effect, so none reads chosen; PTO-311: the pay-cycle pills show open, On or Off
   for (const r of PIN_IN) {
     const own = S.bal[r.y][r.k] !== null, p = YEARS[r.x - 1], what = r.k === "grant" ? "Days per year" : "Carryover";   // PTO-288: Carryover in both modes (Balance when accrued until v0.8.s)
     // PTO-132: a year before the start has no part; the start year's row holds the period's two figures
-    const dead = ys !== null && r.y < ys; r.inp.disabled = dead;
+    const dead = ys !== null && r.y < ys; r.inp.disabled = dead; for (const b of document.querySelectorAll(`.mstep[data-y="${r.y}"][data-k="${r.k}"]`)) b.disabled = dead;
     if (dead) { r.inp.value = ""; r.inp.title = `${r.y} is before your starting date`; r.inp.setAttribute("aria-label", r.inp.title); if (r.note) r.note.textContent = ""; continue; }
     if (r.y === ys) { const sk = r.k === "grant" ? "per" : "bal", lbl = (sk === "per" ? "Future PTO days" : "Carryover") + ` from ${idxShow(ST)}`;
       if (act !== r.inp) r.inp.value = numShow(startVal(sk));
@@ -467,7 +474,7 @@ function renderInputs() {
   if (act !== pi || fixed) { pi.value = idxShow(fixed ? (payDays(planYear()).find(p => ST === null || p > ST) ?? payDays(planYear())[0]) : payAnchor()); pi.removeAttribute("aria-invalid");
     pi.title = fixed ? "Set by the pay cycle" : S.pin.pay ? "Entered by you. Clear the box to go back to the first Friday of the year." : "The first Friday of the year. Type any one of your paydays to change it."; }
   const rate = y => { const from = y === ys, n = from ? startPays() : payDays(y).length, g = from ? startPer() : balIn(y, "grant"); return n ? g / n : 0; };
-  const live = liveYears(); $("pin-raterow").hidden = !acc;
+  const live = liveYears(); $("pin-raterow").hidden = false;
   for (const y of YEARS) { const ri = $("pin-rate" + y); $("pin-ratel" + y).hidden = !live.includes(y) || !YF.sug.has(y); if (act === ri) continue;
     ri.value = String(Math.round(rate(y) * 1000) / 1000); ri.removeAttribute("aria-invalid"); ri.setAttribute("aria-label", `Accrual rate for ${y}, days on each payday`);
     ri.title = `Days earned on each payday in ${y}, worked out from the days above. Type your own rate to set them.`; }
