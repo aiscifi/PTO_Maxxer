@@ -2,14 +2,14 @@
 
 State only: what is live, where the work stands, what waits on Lief, what is known to be missing. No rules (`CLAUDE.md`), no
 history (git, `decisions/`), no row statuses (`python3 tools/pto orient`). Brought level after every publish; `pto check` caps
-it at 60 lines. Last updated: 12/15/2026, chat 84 (v2.0.c, not deployed).
+it at 60 lines. Last updated: 12/15/2026, chat 84 (v2.0.c, deployed).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
 - Live version: **v2.0.c**, version id `1797378423-8c42`. The next publish label is **v2.0.d**.
-- Public site: https://ptomaxxer.com/ serves **v1.1.y** (`deploys.tsv`, 12/14/2026, chat 82), with `build/static/` (FAQ, llms.txt, robots, sitemap, icons, `_headers`) and the typefaces and jsPDF as files of the host. "Publish" updates the artifact, "deploy" the site (skill `pto-deploy`).
+- Public site: https://ptomaxxer.com/ serves **v2.0.c** (`deploys.tsv`, 12/15/2026, chat 84), with `build/static/` (FAQ, llms.txt, robots, sitemap, icons, `_headers`) and the typefaces and jsPDF as files of the host. "Publish" updates the artifact, "deploy" the site (skill `pto-deploy`).
 - Every publish is in `publishes.tsv`. `v0.4.a` is the fallback page.
 
 ## Where the work stands
