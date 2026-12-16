@@ -9,7 +9,6 @@ PTO-255	Planner	2.0		Done	backlog	An On Planner event on a workday in one year a
 PTO-260	UX	2.0		Open	backlog	Header year groups for a three-year window				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md)	G4 Rollover and data upkeep	Low	Low-Med
 PTO-340	Planner	2.0		Open	backlog	A PTO year that starts in a month other than January (fiscal year, hire anniversary); with PTO-038				Chat 75 project review (docs/reviews/project-review-1.0.md), F2. Lief, chat 75: added	G2 Planner model	Medium	Med-High
 PTO-386	UX	2.0		Open	backlog	Employer Holidays country drop-down: US, then Canada, a divider, then every other country A to Z; each country's national public holidays from date-holidays; a State field for regional holidays (Quebec)				Split from PTO-371, chat 82: the content part moved to 2.0			
-PTO-388	UX	2.0		In progress	backlog	Settings row under the header, across both panes: PTO Days, Your Schedule, Employer Holidays and PTO Calculations (the summary out of PTO Days); Other Shifts and the holiday folds drop over the content				Lief, chat 84: proposed; commented with a mockup, not built			
 PTO-389	UX	2.0		Open	backlog	PTO Days: the entry and display boxes the size of Your Schedule's and Employer Holidays' boxes; the labels under the boxes				Lief, chat 84: added			
 PTO-390	UX	2.0		Open	backlog	PTO Accruals moves into PTO Days as a fold drawn as a dividing line, as Other Shifts and the year holidays				Lief, chat 84: added			
 PTO-391	UX	2.0		Open	backlog	Employer Holidays: the holiday list drop stays open when another package pill is picked				Lief, chat 84: added			
@@ -397,6 +396,7 @@ PTO-218	Maintenance	2.0		Merged	closed	State days: a scheduled task that pulls t
 PTO-258	Calendar	2.0		Done	closed	Advent as one event with per-year dates, not a new event each year				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-14	G4 Rollover and data upkeep	Low	Low
 PTO-344	Planner	2.0		Rejected	closed	School breaks as ranges to plan toward; with PTO-039				Chat 75 project review (docs/reviews/project-review-1.0.md), F6. Lief, chat 75: added	G2 Planner model	Medium	Medium
 PTO-351	Research	2.0		Merged	closed	Novelty days: bulk review separating days invented with no background from days anchored in a real event (a founding, a birth, a first); extends PTO-122's origin research				Merged into PTO-367 (PTO-122 segment D), Lief chat 78	G5 Event catalog content	Medium	Med-High
+PTO-388	UX	2.0		Done	closed	Settings row under the header, across both panes: PTO Days, Your Schedule, Employer Holidays and PTO Calculations (the summary out of PTO Days); Other Shifts and the holiday folds drop over the content				Lief, chat 84: proposed; commented with a mockup, not built			
 PTO-X01	Planner	-		Rejected	closed	Import personal dates from Google Contacts / Calendar			C12b	Lief, chat 6.			
 PTO-X02	Export	-		Rejected	closed	CSV download of the request			C14b	Lief, chat 6.			
 PTO-X03	Release	-		Rejected	closed	Usefulness test with 3-5 coworkers			R12	Lief, chat 6			
