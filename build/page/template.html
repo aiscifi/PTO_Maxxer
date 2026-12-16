@@ -927,6 +927,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
   padding: 6px 14px 10px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 8px 24px rgba(0,0,0,.14); }
 .strip .oshift .drop .spills { margin-top: 4px; }
 .strip .lfold .drop label:first-of-type { border-top: none; }
+.sttag { display: inline-block; margin-right: 6px; padding: 0 4px; border: 1px solid var(--line); border-radius: 4px; font-size: 10px; font-weight: 700; line-height: 15px; color: var(--muted); }   /* PTO-386: a row the state added */
 /* PTO-389 (Lief, chats 84 and 85): PTO Days' four boxes are one width, 6px apart, in the settings row's one pill look (below); the
    - and + sit inside Available's and Carryover's boxes, either side of the figure, 18px each, unbordered. Rows: the year line (a second
    year only), the boxes, the labels under them. */
@@ -975,18 +976,23 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .mreg .cbox { position: relative; width: 200px; flex: none; }   /* PTO-386 (Lief, chat 85): Country and State / Province one width, the placeholder's (300px and 142px until v2.0.f) */
 .mreg #ctry { box-sizing: border-box; width: 100%; height: 33px; padding: 0 28px 0 9px; border: 1px solid var(--field); border-radius: 4px; background: var(--surface); color: var(--ink); font-size: 13px; }
 .mreg .cchev { position: absolute; right: 11px; top: 12px; width: 6px; height: 6px; border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: rotate(45deg); pointer-events: none; }
-.mreg .clist { position: absolute; z-index: 36; top: calc(100% + 6px); left: 0; min-width: 100%; max-height: 50vh; overflow-y: auto; box-sizing: border-box; padding: 4px 0;
+.mreg .clist { position: absolute; z-index: 36; top: calc(100% + 6px); left: 0; min-width: 100%; display: flex; box-sizing: border-box;
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 8px 24px rgba(0,0,0,.14); font-size: 13px; }
+.mreg .copts { flex: 1 1 auto; min-width: 0; max-height: 50vh; overflow-y: auto; padding: 4px 0; }
+/* PTO-386 (Lief, chat 85): the state list's preview: the days the state hovered or arrowed to adds, beside the states (above them on a phone) */
+.mreg #st-list { left: auto; right: 0; width: auto; flex-direction: row; } .mreg #st-list .copts { flex: none; width: 200px; }
+.mreg .cprev { width: 300px; box-sizing: border-box; padding: 8px 8px 8px 0; border-right: 1px solid var(--line); max-height: 50vh; overflow-y: auto; }
+.mreg .cprev[hidden] { display: none; } .mreg .cprev .ct { font-size: 12px; font-weight: 700; padding: 0 0 4px 10px; } .mreg .cprev .stlist { display: flex; margin: 0; }
 .mreg .clist[hidden] { display: none; }
 .mreg .copt { padding: 5px 12px; white-space: nowrap; cursor: pointer; } .mreg .copt:hover, .mreg .copt.act { background: var(--pick); } .mreg .copt[aria-selected="true"] { font-weight: 700; }
 .mreg .csep { height: 0; margin: 4px 10px; border-top: 1px solid var(--line); }
 .mreg .stbox > .stlist { display: none !important; }   /* PTO-386: the state's own days (PTO-293) head its drop, above the states */
-.mreg #st-list { left: auto; right: 0; width: 320px; } .mreg .clist .chead { display: flex; margin: 2px 8px 0 0; cursor: default; }
+
 .mreg .stbox.off .stin { opacity: .5; }
 .mreg .stsel { margin-top: 0; }
 .mreg .stsel input { height: 33px; }
 .mreg .stlist { display: none; }
-@media (max-width: 1099px) { .mast { grid-template-columns: minmax(0, 1fr) auto; } .mreg { grid-row: 2; grid-column: 1 / -1; justify-self: stretch; } .mreg .cbox { flex: 1 1 0; min-width: 0; width: auto; } .mreg #st-list { left: 0; right: auto; width: min(320px, calc(100vw - 32px)); } }
+@media (max-width: 1099px) { .mast { grid-template-columns: minmax(0, 1fr) auto; } .mreg { grid-row: 2; grid-column: 1 / -1; justify-self: stretch; } .mreg .cbox { flex: 1 1 0; min-width: 0; width: auto; } .mreg #st-list { left: 0; right: auto; flex-direction: column; width: min(300px, calc(100vw - 32px)); } .mreg #st-list .copts { width: auto; max-height: 30vh; } .mreg .cprev { width: auto; max-height: 30vh; border-right: none; border-bottom: 1px solid var(--line); } }
 @media print { .mreg { display: none; } }
 /* The Advanced tab holds the Advanced panels; the fold's own divider is not drawn there */
 #advf { margin-top: 0; } #advf > .divlab { display: none; } #advf > .advb { margin-top: 0; }

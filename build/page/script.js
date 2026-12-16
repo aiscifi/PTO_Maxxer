@@ -510,19 +510,20 @@ function pkgOf() { if (stOwn()) { const m = stMap(), f = stFree(); if (STD.size 
 // which is the truthful reading -- there is no "Custom" package to point at.
 function syncPkg() { const k = pkgOf(); S.pkg = k;
   for (const pk of PKGS) if ($("pk-" + pk.k)) $("pk-" + pk.k).checked = pk.k === k; if ($("pk-st")) $("pk-st").checked = k === "st";
-  const an = $("pk-an"); if (an) { an.checked = AN_K.includes(k); $("pk-anl").textContent = k === "none" ? "None" : "All"; } }
+  const an = $("pk-an"); if (an) { an.checked = AN_K.includes(k); $("pk-anl").textContent = k === "none" ? "None" : "All"; }
+  if (ANOFF && BANK.every(h => !!S.bank[h.id] === !!ANOFF[h.id])) { for (const r of $("hpkg").querySelectorAll("input")) r.checked = false; } else ANOFF = null; }
 // PTO-397 (Lief, chat 85): All and None are one pill that clicks through: off (reads All, unfilled), None (filled), All (filled), off
 // again (Lief's order, 12/16/2026; All before None until v2.0.g). Off puts back what
 // Employer Holidays held before the first click (Federal where that is not known); any other pill also leaves the cycle.
 const AN_K = ["all", "none"];
-let ANPREV = null;
+let ANPREV = null, ANOFF = null;   // ANOFF (Lief, chat 85): the holidays as the third click left them; while they stand, no pill is lit
 const bankSnap = () => ({ bank: { ...S.bank }, inb: { ...INBANK }, uh: [...US_HID], uc: [...US_CAL], std: [...STD] });
 function bankBack(p) { Object.assign(S.bank, p.bank); Object.assign(INBANK, p.inb); US_HID.clear(); for (const k of p.uh) US_HID.add(k); US_CAL.clear(); for (const k of p.uc) US_CAL.add(k);
   STD.clear(); for (const [i, id] of p.std) STD.set(i, id); cycDrop(null); offBuild(); prune(); renderSchedule(); baseChanged(); renderTree(); }
 function bankTake(m) { STD.clear(); SADD = false; STPREV = null; Object.assign(S.bank, m); Object.assign(INBANK, S.bank); cycDrop(null); US_HID.clear(); US_CAL.clear(); offBuild(); prune(); renderSchedule(); baseChanged(); renderTree(); }
 function anStep() { const k = pkgOf();
   if (k === "none") { bankTake(pkgMap(PKGS.find(x => x.k === "all"))); return; }
-  if (k === "all") { const p = ANPREV; ANPREV = null; if (p) bankBack(p); else bankTake(pkgMap(PKGS[0])); return; }
+  if (k === "all") { const p = ANPREV; ANPREV = null; ANOFF = p ? { ...p.bank } : pkgMap(PKGS[0]); if (p) bankBack(p); else bankTake(pkgMap(PKGS[0])); return; }
   ANPREV = bankSnap(); bankTake(pkgMap(PKGS.find(x => x.k === "none"))); }
 // PTO-185: the schedules, and one more for the state chosen above them, named for it. It is offered, not applied: a click takes it.
 function drawPkg() { const st = ST_BY[S.st], si = $("usst-in"), fid = $("hpkg").contains(document.activeElement) ? document.activeElement.id : null;   // PTO-023 (A2): the focus survives the redraw
@@ -533,8 +534,11 @@ function drawPkg() { const st = ST_BY[S.st], si = $("usst-in"), fid = $("hpkg").
   if (document.activeElement !== si) si.value = st ? st.name : "";
   syncPkg(); drawStList(st, !!st && stOwn()); }
 // PTO-293 (Lief, chat 63): under the state, the days its offices close that Federal does not, for the years shown, and the federal holidays they stay open on
-function drawStList(st, own) { const el = $("stlist"); el.innerHTML = ""; if (!st) return;
-  if (!own) { el.innerHTML = `<div class="sn">The Federal days: nothing of its own.</div>`; return; }
+function drawStList(st, own) { $("stlist").innerHTML = st ? stHtml(st.code) : ""; }
+// PTO-386 (Lief, chat 85): a state's own days as HTML, for any state (the list's preview), read with S.st set to it for the moment
+function stHtml(code) { const keep = S.st; S.st = code; try { return stHtml0(ST_BY[code], stOwn()); } finally { S.st = keep; } }
+function stHtml0(st, own) {
+  if (!own) return `<div class="sn">The Federal days: nothing of its own.</div>`;
   const m = stMap(), f = pkgMap(PKGS[0]), rows = [];
   for (const d of stFree()) rows.push({ i: d.i, n: d.n });
   for (const h of BANK) if (m[h.id] && !f[h.id] && !FED11.includes(baseId(h))) rows.push({ i: h.i, n: stDays().find(d => d.i === h.i)?.n || bankLabel(h) });
@@ -544,33 +548,40 @@ function drawStList(st, own) { const el = $("stlist"); el.innerHTML = ""; if (!s
   const c = META.closings[S.st], open = (c ? c.open : []).map(k => BANK.find(h => baseId(h) === k && !h.obs)?.name).filter(Boolean);
   if (open.length) html += `<div class="sn">Open on ${esc(open.join(", "))}.</div>`;
   if (c && !c.sat) html += `<div class="sn">A holiday on a Saturday is not moved to the Friday.</div>`;
-  el.innerHTML = html || `<div class="sn">No days of its own in the years shown.</div>`; }
+  return html || `<div class="sn">No days of its own in the years shown.</div>`; }
 // The state chosen, or none (""). A change of state takes the days of the one before with it; where its schedule was the one
 // chosen, Employer Holidays goes back to Federal.
-function stSet(code) { if (code === S.st) return; const was = pkgOf() === "st"; STD.clear(); STPREV = null; SADD = false; S.st = code;
-  if (was) { Object.assign(S.bank, PKG0()); Object.assign(INBANK, S.bank); US_HID.clear(); US_CAL.clear(); }
+function stSet(code) { if (code === S.st) return; const was = pkgOf() === "st", p = was ? STPREV : null; STD.clear(); STPREV = null; SADD = false; S.st = code;
+  if (p) { Object.assign(S.bank, p.bank); Object.assign(INBANK, p.inb); US_HID.clear(); for (const k of p.uh) US_HID.add(k); US_CAL.clear(); for (const k of p.uc) US_CAL.add(k); }   // PTO-386 (chat 85): what was held before the state's schedule
+  else if (was) { Object.assign(S.bank, PKG0()); Object.assign(INBANK, S.bank); US_HID.clear(); US_CAL.clear(); }
   cycDrop(null); offBuild(); prune(); renderSchedule(); baseChanged(); renderTree(); }
 // PTO-386 (Lief, chat 85): Country and State / Province are typed or clicked. The list under a field narrows to the entries that
 // start with what is typed (all of them while the field holds its choice whole); Up and Down move through it; a click or Enter takes
 // an entry (Enter the first shown when none is marked); Escape empties the field. Leaving it puts back the choice it holds.
-function combo(inp, list, items, cur, pick, esc0, head = () => "") {
-  let act = -1;
+function combo(inp, list, items, cur, pick, esc0, prev = null) {
+  let act = -1, hov = null;
+  list.innerHTML = (prev ? `<div class="cprev" aria-live="polite"></div>` : "") + `<div class="copts"></div>`;
+  const opts = list.querySelector(".copts"), pv = list.querySelector(".cprev");
+  // PTO-386 (Lief, chat 85): beside the states, the days the state hovered or arrowed to would add (the chosen one while none is)
+  const showPrev = () => { if (!pv) return; const a = opts.querySelector(".copt.act"), v = hov || a?.dataset.v || (inp.value === cur().name ? cur().v : "");
+    pv.innerHTML = v ? prev(v) : ""; pv.hidden = !v; };
   const shown = () => { const t = inp.value.trim().toLowerCase(), all = !t || inp.value === cur().name;
     return items().filter(x => x.sep ? all : all || x.name.toLowerCase().startsWith(t) || (x.alt || "").toLowerCase() === t); };
   const draw = open => { const xs = open ? shown() : [], c = cur().v; let j = -1;
-    const h = open && xs.length && inp.value === cur().name && cur().v ? head() : "";   // the state's own days above the states, while it is chosen whole
-    list.innerHTML = (h ? `<div class="stlist chead">${h}</div><div class="csep" role="separator"></div>` : "") + xs.map(x => x.sep ? `<div class="csep" role="separator"></div>` : `<div class="copt${++j === act ? " act" : ""}" role="option" data-v="${x.v}" aria-selected="${x.v === c}">${esc(x.name)}</div>`).join("");
-    list.hidden = !xs.length; inp.setAttribute("aria-expanded", String(!list.hidden)); };
-  const take = v => { const x = items().find(y => y.v === v); if (!x) return; act = -1; draw(false); pick(x); inp.value = cur().name; };
-  inp.addEventListener("focus", () => { act = -1; draw(true); list.scrollTop = 0; inp.select(); });
-  inp.addEventListener("input", () => { act = -1; draw(true); list.scrollTop = 0; });
-  inp.addEventListener("blur", () => { act = -1; draw(false); inp.value = cur().name; });
-  inp.addEventListener("keydown", ev => { const os = [...list.querySelectorAll(".copt")];
-    if (ev.key === "ArrowDown" || ev.key === "ArrowUp") { ev.preventDefault(); if (list.hidden) { draw(true); return; } act = Math.max(0, Math.min(os.length - 1, act + (ev.key === "ArrowDown" ? 1 : -1))); draw(true); list.querySelector(".copt.act")?.scrollIntoView({ block: "nearest" }); return; }
+    opts.innerHTML = xs.map(x => x.sep ? `<div class="csep" role="separator"></div>` : `<div class="copt${++j === act ? " act" : ""}" role="option" data-v="${x.v}" aria-selected="${x.v === c}">${esc(x.name)}</div>`).join("");
+    list.hidden = !xs.length; inp.setAttribute("aria-expanded", String(!list.hidden)); showPrev(); };
+  const take = v => { const x = items().find(y => y.v === v); if (!x) return; act = -1; hov = null; draw(false); pick(x); inp.value = cur().name; };
+  inp.addEventListener("focus", () => { act = -1; hov = null; draw(true); opts.scrollTop = 0; inp.select(); });
+  inp.addEventListener("input", () => { act = -1; draw(true); opts.scrollTop = 0; });
+  inp.addEventListener("blur", () => { act = -1; hov = null; draw(false); inp.value = cur().name; });
+  inp.addEventListener("keydown", ev => { const os = [...opts.querySelectorAll(".copt")];
+    if (ev.key === "ArrowDown" || ev.key === "ArrowUp") { ev.preventDefault(); if (list.hidden) { draw(true); return; } hov = null; act = Math.max(0, Math.min(os.length - 1, act + (ev.key === "ArrowDown" ? 1 : -1))); draw(true); opts.querySelector(".copt.act")?.scrollIntoView({ block: "nearest" }); return; }
     if (ev.key === "Enter") { ev.preventDefault(); const o = os[act] || os[0]; if (o) take(o.dataset.v); inp.blur(); return; }
     if (ev.key === "Escape") { ev.preventDefault(); ev.stopPropagation(); inp.value = ""; act = -1; esc0(); draw(true); } });
   list.addEventListener("pointerdown", ev => ev.preventDefault());   // the field keeps the focus
   list.addEventListener("click", ev => { const o = ev.target.closest(".copt"); if (o) { take(o.dataset.v); inp.blur(); } });
+  opts.addEventListener("mouseover", ev => { const v = ev.target.closest(".copt")?.dataset.v || null; if (v && v !== hov) { hov = v; showPrev(); } });
+  list.addEventListener("mouseleave", () => { if (hov) { hov = null; showPrev(); } });
 }
 // The countries: the United States, Canada, a line, then the rest A to Z (countries.tsv). Until PTO-386 brings their holidays, a country
 // other than the United States is held in the field only (not kept with a plan); the state field waits for it.
@@ -585,7 +596,7 @@ function stFill(inp, ev) { if (ev.inputType && ev.inputType.startsWith("delete")
 function buildPkg() {
   const s = $("hpkg"), si = $("usst-in");
   s.addEventListener("change", ev => { if (ev.target.value === "an") { anStep(); return; }   // PTO-397: arrowed onto, the first step
-    ANPREV = null; const st = ev.target.value === "st", pk = PKGS.find(x => x.k === ev.target.value); if (!pk && !st) return;
+    ANPREV = null; ANOFF = null; const st = ev.target.value === "st", pk = PKGS.find(x => x.k === ev.target.value); if (!pk && !st) return;
     STPREV = st ? { bank: { ...S.bank }, inb: { ...INBANK }, uh: [...US_HID], uc: [...US_CAL], std: [...STD] } : null;
     STD.clear(); SADD = st; if (st) for (const d of stFree()) STD.set(d.i, d.e.id);
     Object.assign(S.bank, st ? stMap() : pkgMap(pk)); Object.assign(INBANK, S.bank); cycDrop(null); US_HID.clear(); US_CAL.clear(); offBuild(); prune(); renderSchedule(); baseChanged(); renderTree(); });
@@ -598,14 +609,20 @@ function buildPkg() {
     STD.clear(); for (const [i, id] of p.std) STD.set(i, id); cycDrop(null); offBuild(); prune(); renderSchedule(); baseChanged(); renderTree(); });
   // PTO-386 (Lief, chat 85): the state is typed or clicked (combo); Escape or the clear mark empties it. Add is gone: the state's pill in
   // Employer Holidays takes its schedule. A state cleared while its schedule is chosen puts back what was held before (Add's Clear, PTO-293).
-  const stClear = () => { const p = pkgOf() === "st" ? STPREV : null; stSet(""); if (p) bankBack(p); };
-  combo(si, $("st-list"), () => STATES.map(x => ({ v: x.code, name: x.name, alt: x.code.slice(3) })), () => S.st ? { v: S.st, name: ST_BY[S.st].name } : { v: "", name: "" }, x => stSet(x.v), stClear, () => $("stlist").innerHTML);
+  const stClear = () => stSet("");   // stSet puts back what was held before the state's schedule
+  combo(si, $("st-list"), () => STATES.map(x => ({ v: x.code, name: x.name, alt: x.code.slice(3) })), () => S.st ? { v: S.st, name: ST_BY[S.st].name } : { v: "", name: "" }, x => stPick(x.v), stClear, v => `<div class="ct">${esc(ST_BY[v].name)}</div><div class="stlist">${stHtml(v)}</div>`);
+  // PTO-386 (Lief, chat 85): a pick adds the state's days (its pill chosen, as Add did), and the year's holiday list opens under
+  // Employer Holidays with the added rows tagged; it closes on the next click elsewhere
+  function stPick(code) { stSet(code); const pk = $("pk-st"); if (!pk) return; if (!pk.checked) pk.click();
+    const y = YEARS.find(y => YF.legal.has(y)); if (y === undefined) return; LOPEN.clear(); LOPEN.add(y); renderSchedule();
+    requestAnimationFrame(() => { const t = document.querySelector("#legal .lfold[open] .sttag"), d = t?.closest(".drop"); if (!t || !d) return;   // the first added row in sight
+      const r = t.closest("label").getBoundingClientRect(), q = d.getBoundingClientRect(); if (r.bottom > q.bottom || r.top < q.top) d.scrollTop += r.top - q.top - 8; }); }
   $("usst-clr").addEventListener("click", () => { si.value = ""; stClear(); si.focus(); });   // PTO-385 (Lief, chat 82): the field emptied, as deleting its text does
   const ci = $("ctry"), cname = () => CTRYS().find(x => x.v === CTRY)?.name || "United States";
   combo(ci, $("ctry-list"), CTRYS, () => ({ v: CTRY, name: cname() }), x => { CTRY = x.v; const us = CTRY === "US"; if (!us && S.st) stClear();
     si.disabled = !us; $("stbox").classList.toggle("off", !us); }, () => {});
   // PTO-291 (Lief, chat 63): Employer Holidays Reset, the Your Schedule Reset's look: Federal, no state, every row as Federal has it
-  $("hdef").addEventListener("click", () => { si.value = ""; STD.clear(); STPREV = null; SADD = false; S.st = ""; Object.assign(S.bank, PKG0()); Object.assign(INBANK, S.bank);
+  $("hdef").addEventListener("click", () => { si.value = ""; ANOFF = null; ANPREV = null; STD.clear(); STPREV = null; SADD = false; S.st = ""; Object.assign(S.bank, PKG0()); Object.assign(INBANK, S.bank);
     cycDrop(null); US_HID.clear(); US_CAL.clear(); offBuild(); prune(); renderSchedule(); baseChanged(); renderTree(); });
   S.st = ""; Object.assign(S.bank, pkgMap(PKGS[0])); Object.assign(INBANK, S.bank);   // Federal is the default schedule; no state
 }
@@ -691,8 +708,10 @@ function renderSchedule() {
   const offs = [...[...OFFEV].map(([i, e]) => ({ i, e, on: true })), ...(SADD ? stFree() : []).filter(d => !OFFEV.has(d.i)).map(d => ({ i: d.i, e: d.e, on: false }))]
     .map(o => ({ ...o, n: (STD.has(o.i) || !o.on) && stDays().find(d => d.i === o.i)?.n || o.e.n }))
     .map(o => ({ ...o, y: Math.min(Math.max(yearOf(o.i), YEARS[0]), YEARS[YEARS.length - 1]) })).filter(o => YF.legal.has(o.y)).sort((a, b) => a.i - b.i);
+  // PTO-386 (Lief, chat 85): while the state's schedule is chosen, the rows it added carry its postal code
+  const tag = pkgOf() === "st" ? `<b class="sttag" title="Added by ${esc(ST_BY[S.st].name)}">${S.st.slice(3)}</b>` : "", stm = tag ? stMap() : {}, fdm = tag ? pkgMap(PKGS[0]) : {};
   const putOff = o => { head(o.y); const l = document.createElement("label"), gone = ST !== null && o.i < ST; l.className = "offev" + (gone ? " before" : "");
-    l.innerHTML = `<input type="checkbox" id="bk-e${o.e.id}-${o.i}"${o.on ? " checked" : ""}${gone ? " disabled" : ""}><span class="d">${monDay(o.i)}</span><span>${esc(o.n)}</span>`;
+    l.innerHTML = `<input type="checkbox" id="bk-e${o.e.id}-${o.i}"${o.on ? " checked" : ""}${gone ? " disabled" : ""}><span class="d">${monDay(o.i)}</span><span>${tag && STD.has(o.i) ? tag : ""}${esc(o.n)}</span>`;
     l.querySelector("input").addEventListener("change", () => { if (!o.on) { cycDrop(o.e); STD.set(o.i, o.e.id); } else if (STD.get(o.i) === o.e.id) { cycDrop(o.e); STD.delete(o.i); } else setEv(o.e, NO_MAJOR.has(topOf(o.e.home)) ? T_ON : T_MAJOR); treeDone(); });
     cur.appendChild(l); };
   for (const h of BANK) {
@@ -703,7 +722,7 @@ function renderSchedule() {
     const l = document.createElement("label");
     const gone = ST !== null && h.i < ST; if (gone) l.className = "before";   // PTO-020: listed, greyed and not for changing before the starting date
     if (yearOf(h.i) !== y) cur.parentNode.classList.add("yr");   // PTO-294: a date in the other year carries its year, and the fold's dates widen as the Events lists' do
-    l.innerHTML = `<input type="checkbox" id="bk-${h.id}" ${S.bank[h.id] ? "checked" : ""}${gone ? " disabled" : ""}><span class="d">${monDay(h.i)}${yearOf(h.i) !== y ? ", " + yearOf(h.i) : ""}</span><span>${esc(bankLabel(h))}</span>`;
+    l.innerHTML = `<input type="checkbox" id="bk-${h.id}" ${S.bank[h.id] ? "checked" : ""}${gone ? " disabled" : ""}><span class="d">${monDay(h.i)}${yearOf(h.i) !== y ? ", " + yearOf(h.i) : ""}</span><span>${tag && S.bank[h.id] && stm[h.id] && !fdm[h.id] ? tag : ""}${esc(bankLabel(h))}</span>`;
     l.querySelector("input").addEventListener("change", ev => { S.bank[h.id] = INBANK[h.id] = ev.target.checked; cycDrop(null); if (ev.target.checked) { US_HID.delete(h.id); US_CAL.delete(h.id); } prune(); syncPkg(); baseChanged(); renderTree(); });
     cur.appendChild(l);
   }
@@ -2595,7 +2614,7 @@ function snapshot() {
 }
 // Draw a stored scenario, or the defaults when it holds nothing. Everything read from storage is
 // checked on the way in: a damaged entry costs that entry, never the page.
-function applyScenario(d) {
+function applyScenario(d) { ANOFF = null; ANPREV = null;
   const def = JSON.parse(SCN_DEFAULT), arr = v => Array.isArray(v) ? v : [], obj = v => v && typeof v === "object" ? v : {};
   d = obj(d || def);
   const wk = Array.isArray(d.weekOff) ? d.weekOff : def.weekOff, bank = obj(d.bank), grant = obj(d.grant);
