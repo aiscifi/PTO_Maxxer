@@ -374,7 +374,7 @@ $("p-max").append(...YEARS.map(y => { const d = document.createElement("details"
 // PTO-275, PTO-291 (Lief, chat 63): PTO Maxxer's Reset clears every PTO day of the years shown as if clicked (K7), Auto-plan's
 // included; a confirm click (PTO-279). With nothing to clear it does nothing. PTO-315 (Lief, chat 68) gave Auto Maxxer a Reset of its own
 // for Days to Use; PTO-349 (Lief, chat 76) moved that to PTO Days' Reset. The picked pill clicked again still removes Auto-plan's days (PTO-284).
-const disarmSugClr = () => { for (const id of ["adef", "pdef"]) { const c = $(id); if (c.dataset.arm) { delete c.dataset.arm; c.textContent = "Reset"; c.removeAttribute("aria-label"); clearTimeout(c.t); } } };
+const disarmSugClr = () => { for (const id of ["adef", "pdef", "calcdef"]) { const c = $(id); if (c.dataset.arm) { delete c.dataset.arm; c.textContent = id === "calcdef" ? "Reset All" : "Reset"; c.removeAttribute("aria-label"); clearTimeout(c.t); } } };
 $("adef").addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); const c = ev.currentTarget, live = liveYears();
   const mine = () => [...PTO].filter(i => !isPast(i) && live.includes(yearOf(i)) && YF.sug.has(yearOf(i)));
   if (!c.dataset.arm && !mine().length && !HOLD.size) { disarmSugClr(); return; }
@@ -963,7 +963,7 @@ function placeDrops() { for (const b of $("strip").children) { const r = b.getBo
 { const ST_ = $("strip"), openDrops = () => [...ST_.querySelectorAll(".oshift[open], .lfold[open]")];
   for (const sm of ST_.querySelectorAll(":scope > .panel > summary")) sm.addEventListener("click", ev => ev.preventDefault());
   ST_.addEventListener("toggle", ev => { const d = ev.target; if (!d.open || !d.matches?.(".oshift, .lfold")) return; placeDrops(); for (const o of openDrops()) if (o !== d) o.open = false; }, true);
-  document.addEventListener("pointerdown", ev => { for (const o of openDrops()) if (!o.contains(ev.target)) o.open = false; });
+  document.addEventListener("pointerdown", ev => { for (const o of openDrops()) if (!o.contains(ev.target) && !(o.matches(".lfold") && ev.target.closest?.("#hpkg"))) o.open = false; });   // PTO-391 (Lief, chat 84): a package pill keeps the holiday list open
   document.addEventListener("keydown", ev => { if (ev.key !== "Escape") return; const o = openDrops(); if (!o.length) return; for (const d of o) { d.open = false; d.querySelector("summary").focus(); } });
   ST_.addEventListener("scroll", placeDrops, { passive: true }); addEventListener("resize", placeDrops); placeDrops(); }
 // The fixed header of the Events tab: each piece sticks just under the one above it.
@@ -1817,29 +1817,32 @@ function buildAuto() {
   // PTO-292 (Lief, chat 63): a click on the year sets 0, a click on the figure sets All
   for (const y of YEARS) { const lab = document.createElement("div"), ri = document.createElement("input"), pl = document.createElement("span"), out = document.createElement("output"),
       tr = document.createElement("div"), tk = document.createElement("div");
-    lab.className = "aunr"; lab.id = "au-nl" + y; pl.className = "auny"; pl.textContent = String(y); pl.title = `Set ${y} to 0 days`;
+    lab.className = "aunr"; lab.id = "au-nl" + y; pl.className = "auny"; pl.textContent = "None"; pl.title = `Set ${y} to 0 days`;   // PTO-394 (Lief, chat 84): None, was the year
     ri.type = "range"; ri.id = "au-n" + y; ri.min = 0; ri.step = 1; out.id = "au-no" + y; out.title = `Set ${y} to All`; tr.className = "aunt"; tk.className = "aunk"; tk.id = "au-nk" + y;
     ri.setAttribute("aria-label", `PTO days for Auto-plan to use in ${y}`);
     const set = v => { const mx = +ri.max; S.auto.n[y] = v >= mx ? null : v; aunShow(y); scnKeep(); };
     ri.addEventListener("input", () => set(+ri.value));
     pl.addEventListener("click", () => { if (ri.disabled) return; ri.value = 0; set(0); });
     out.addEventListener("click", () => { if (ri.disabled) return; ri.value = ri.max; set(+ri.max); });
-    tr.append(tk, ri); lab.append(pl, tr, out); n.appendChild(lab); }
-  const note = document.createElement("span"); note.className = "prt"; note.textContent = "Days to Use"; n.appendChild(note);
+    const note = document.createElement("span"); note.className = "prt"; note.id = "au-nt" + y; note.textContent = "Days to Use";   // PTO-394: each slider's note under it
+    tr.append(tk, ri); lab.append(pl, tr, out, note); n.appendChild(lab); }
 }
 // All, for the slider: the days left in the year with Auto-plan's own days given back, as Auto-plan counts them when it runs
 const aunMax = y => Math.max(0, Math.floor(balance()[y].left + [...HOLD.keys()].filter(i => autoTag(i) && yearOf(i) === y).length + 1e-9));
 // PTO-317 (Lief, chat 68): at most five ticks, at a whole step of days: 5 days ticks every day, 10 every 2 days; none at 0
 function aunTicks(y, mx) { const k = $("au-nk" + y); if (+k.dataset.mx === mx) return; k.dataset.mx = mx; k.innerHTML = ""; if (!mx) return;
   const st = Math.ceil(mx / 5);
-  for (let v = st; v <= mx; v += st) k.insertAdjacentHTML("beforeend", `<i style="left:${v / mx * 100}%"></i>`); }
-function aunShow(y) { const ri = $("au-n" + y), v = S.auto.n[y]; $("au-no" + y).textContent = v === null ? "All" : String(v);
+  for (let v = st; v < mx; v += st) k.insertAdjacentHTML("beforeend", `<i style="left:${v / mx * 100}%"></i>`); }
+function aunShow(y) { const ri = $("au-n" + y), v = S.auto.n[y], mx = +ri.max, at = v === null ? mx : Math.min(v, mx); $("au-no" + y).textContent = v === null ? "All" : String(v);
+  ri.parentNode.style.setProperty("--fr", mx ? at / mx : 0);   // PTO-394: the thermometer filled to the thumb
+  $("au-nl" + y).classList.toggle("off", ri.disabled); $("au-nl" + y).querySelector(".auny").classList.toggle("on", !ri.disabled && at === 0); $("au-no" + y).classList.toggle("on", !ri.disabled && v === null);
   ri.title = v === null ? `All the days left in ${y}` : `${v} of ${ri.max} days in ${y}`; ri.setAttribute("aria-valuetext", v === null ? "All" : `${v} days`); }
 function renderAuto() {
   const has = [...HOLD.keys()].some(autoTag);   // PTO-278: a pill shows picked, and Reset is live, only while Auto-plan days are in the plan
   for (const b of $("au-strat").children) { const on = has && b.dataset.k === S.auto.k; b.setAttribute("aria-pressed", on); b.title = b.dataset.t + (on ? ". Click again to remove the days Auto-plan placed" : ". Click to plan"); }
-  const live = liveYears();
+  const live = liveYears(), many = YEARS.filter(y => live.includes(y) && YF.sug.has(y)).length > 1;
   for (const y of YEARS) { const on = live.includes(y) && YF.sug.has(y); $("au-nl" + y).hidden = !on; if (!on) continue;
+    $("au-nt" + y).textContent = many ? `${y} Days to Use` : "Days to Use";   // PTO-394: the year was the left label; with two years it names its slider here
     const ri = $("au-n" + y), mx = aunMax(y); ri.max = mx; ri.disabled = mx === 0; aunTicks(y, mx); ri.value = S.auto.n[y] === null ? mx : Math.min(S.auto.n[y], mx); aunShow(y); }
 }
 
@@ -2729,6 +2732,12 @@ $("scn-reset").addEventListener("click", ev => {
     scnKeep(); }   // PTO-308: no message
   else { r.dataset.arm = 1; r.setAttribute("aria-label", `Confirm resetting ${scnName(SCN.cur)} to the defaults`); clearTimeout(r.t); r.t = setTimeout(disarmReset, 6000); }
 });
+// PTO-393 (Lief, chat 84): Reset All on PTO Calculations' title line puts every value in the tool back as the page opens: the plan
+// showing takes the defaults (as the Compare window's Reset) and the Calendar View years go back to the first year. The other two plans
+// and the theme stay. A second press confirms, as PTO Days' Reset; only one of the Resets is armed at a time.
+$("calcdef").addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); const c = ev.currentTarget;
+  if (!c.dataset.arm) { disarmSugClr(); disarmReset(); c.dataset.arm = 1; c.textContent = "Confirm"; c.setAttribute("aria-label", "Confirm putting every value back to its default"); c.t = setTimeout(disarmSugClr, 6000); return; }
+  disarmSugClr(); YS.clear(); YS.add(YEAR); SCN.list[SCN.cur].data = null; SCN.list[SCN.cur].name = null; applyScenario(null); scnKeep(); });
 document.addEventListener("click", ev => { disarmReset(); if (SCN.arm && !ev.target.closest("#scn")) scnArm(false); });
 document.addEventListener("keydown", ev => { if (ev.key === "Escape") { disarmReset(); if (SCN.arm) scnArm(false); } });
 // PTO-113: Save Settings says what its buttons did in its own status line (they wrote to the Export window's until v0.8.36)

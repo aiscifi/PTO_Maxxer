@@ -251,6 +251,7 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .sctl { display: flex; align-items: center; gap: 6px; }
 .sdef { border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-family: var(--f-data); font-size: 11px; font-weight: 600; border-radius: 999px; padding: 4px 10px; cursor: pointer; }
 .sdef:hover { border-color: var(--ink); color: var(--ink); }
+#calcdef { min-width: calc(9ch + 22px); }   /* PTO-393: Reset All keeps its width while it reads Confirm (invariant 4) */
 .spills { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1fr 1fr 1fr; gap: 5px; margin-top: 10px; }   /* Weekly is the longest label */
 /* PTO-233 (Lief, chat 68, option A): every choice pill rests in the 1px ink outline chat 41 gave the year pills, so it reads as
    selectable; hover adds the --pick tint and ink text. */
@@ -727,7 +728,7 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .month.before > h3, .month.before > .dow { opacity: .45; }   /* a month wholly before the starting date */
 .legal label.before { opacity: .45; cursor: default; }
 .pin-cad { grid-template-columns: 1.5fr 1.15fr 1fr 1.05fr; margin-top: 4px; } .pin-cad[hidden] { display: none; }
-#p-acc .pin-cad button[aria-pressed="true"] { background: var(--streak); border-color: var(--streak); color: var(--surface); box-shadow: none; }   /* PTO-314 (Lief, chat 68): the pay cycle is the switch; the one picked is green, accrual on */
+#pin-acc .pin-cad button[aria-pressed="true"] { background: var(--streak); border-color: var(--streak); color: var(--surface); box-shadow: none; }   /* PTO-314 (Lief, chat 68): the pay cycle is the switch; the one picked is green, accrual on */
 .pin-h { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; }
 .pin-pay { gap: 8px; font-size: 12px; margin-top: 8px; } #pin-payrow { margin-top: 16px; }   /* PTO-289 (Lief, chat 63): more room under the pay-cycle pills */
 .pin-pay .pl { flex: none; width: 76px; font-family: var(--f-body); }   /* PTO-289: one label column, so the 2027 Rate box stands under the First payday box */
@@ -737,20 +738,27 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 /* PTO-022, PTO-021: Auto-plan, under the year pills. Label over pills (rows 4 and 12), a text entry (27), a button (18), a status line (36), a text button (23). */
 .auto .pin-h { margin-top: 8px; } .auto .ypills { margin-top: 8px; }
 .auto .au4 { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); }   /* PTO-290: Weekends; the four pills share the line evenly */
-/* PTO-291 (Lief, chat 63): Days to Use is a slider a year, 0 to All, one fixed length whatever the days; the figure at its right */
-.aun { margin-top: 14px; display: grid; gap: 12px; } .aunr { display: grid; grid-template-columns: auto 1fr 3.5ch; align-items: center; gap: 10px; font-size: 12px; }
-.aunr[hidden] { display: none; } .aun .prt { font-size: 11px; color: var(--muted); justify-self: center; margin-top: -4px; }   /* PTO-292: more room above and between; the note centered */
-/* PTO-292 (Lief, chat 63): the slider drawn by the page: a 2px track, a 14px thumb; the year sets 0 and the figure sets All on a click.
-   PTO-317 (Lief, chat 68): at most five ticks, across the line, and the line centered on the year and the figure */
-.aunt { position: relative; padding: 0 7px; height: 14px; } .aunt input[type=range] { -webkit-appearance: none; appearance: none; position: absolute; inset: 0; width: 100%; height: 14px; margin: 0; background: none; cursor: pointer; }
-.aunt input[type=range]::-webkit-slider-runnable-track { height: 2px; background: var(--ink); border-radius: 1px; }
-.aunt input[type=range]::-moz-range-track { height: 2px; background: var(--ink); border-radius: 1px; }
-.aunt input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -6px; border-radius: 50%; background: var(--ink); border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--ink); }
-.aunt input[type=range]::-moz-range-thumb { width: 10px; height: 10px; border-radius: 50%; background: var(--ink); border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--ink); }
-.aunt input[type=range]:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; } .aunt input[type=range]:disabled { cursor: default; opacity: .45; }
-.aunk { position: absolute; left: 7px; right: 7px; top: 2px; height: 10px; pointer-events: none; } .aunk i { position: absolute; top: 0; width: 2px; height: 10px; border-radius: 1px; background: var(--ink); transform: translateX(-1px); }   /* PTO-317 (Lief, chat 68): on the line, at most five */
-.aunr .auny, .aunr output { cursor: pointer; } .aunr .auny:hover, .aunr output:hover { text-decoration: underline; }
-.aunr output { font-family: var(--f-data); font-size: 12px; text-align: right; }
+/* PTO-291 (Lief, chat 63): Days to Use is a slider a year, 0 to All, one fixed length whatever the days. PTO-394 (Lief, chat 84): the ends are
+   choice pills (row 12), None at the left (the year until v2.0.c) and the figure or All at the right, each in the selected look while the
+   slider stands at it; the track is a pill thermometer, a 12px pill in a 1.5px ink outline filled to the thumb, cut by vertical lines at the
+   tick steps of PTO-317. Each slider's note is under it, the year in it when more than one year is shown. */
+.aun { margin-top: 14px; display: grid; gap: 10px; } .aunr { display: grid; grid-template-columns: 6.5ch 1fr 6.5ch; align-items: center; gap: 2px 10px; font-size: 12px; }
+.aunr[hidden] { display: none; } .aunr .prt { grid-column: 2; font-size: 11px; color: var(--muted); justify-self: center; }
+.aunr .auny, .aunr output { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; width: 100%; border: 1px solid var(--ink); border-radius: 999px; padding: 4px 0;
+  font-family: var(--f-data); font-size: 11px; font-weight: 600; line-height: 1.2; color: var(--muted); background: var(--surface); cursor: pointer; user-select: none; }
+.aunr .auny:hover, .aunr output:hover { background: var(--pick); color: var(--ink); }
+.aunr .auny.on, .aunr output.on { background: var(--pick); color: var(--ink); font-weight: 700; box-shadow: inset 0 0 0 1px var(--ink); }
+.aunr.off .auny, .aunr.off output { opacity: .45; cursor: default; }
+.aunt { position: relative; height: 16px; }
+.aunt::before { content: ""; position: absolute; left: 0; right: 0; top: 2px; height: 12px; box-sizing: border-box; border: 1.5px solid var(--ink); border-radius: 999px;
+  background: linear-gradient(to right, color-mix(in srgb, var(--ink) 32%, var(--surface)) calc(8px + (100% - 16px) * var(--fr, 1)), transparent 0); }
+.aunt input[type=range] { -webkit-appearance: none; appearance: none; position: absolute; inset: 0; width: 100%; height: 16px; margin: 0; background: none; cursor: pointer; }
+.aunt input[type=range]::-webkit-slider-runnable-track { height: 16px; background: none; }
+.aunt input[type=range]::-moz-range-track { height: 16px; background: none; }
+.aunt input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: 0; border-radius: 50%; background: var(--ink); border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--ink); }
+.aunt input[type=range]::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--ink); border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--ink); }
+.aunt input[type=range]:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 999px; } .aunt input[type=range]:disabled { cursor: default; } .aunr.off .aunt { opacity: .45; }
+.aunk { position: absolute; left: 8px; right: 8px; top: 3.5px; height: 9px; pointer-events: none; } .aunk i { position: absolute; top: 0; width: 1px; height: 9px; background: var(--ink); transform: translateX(-.5px); }   /* PTO-317: at most five; PTO-394: inside the pill */
 .sugfold > summary[hidden] { display: none; } .sugfold > .sugs { margin-top: 6px; }
 /* PTO-315 (Lief, chat 68): the year dividers of PTO Maxxer in the calendar year break's color and data font (.yrule), at 18px and a 3px rule */
 .sugfold > .divlab { font-family: var(--f-data); font-size: 18px; font-weight: 800; letter-spacing: .1em; color: var(--c-legal); }
@@ -922,6 +930,16 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
   padding: 6px 14px 10px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 8px 24px rgba(0,0,0,.14); }
 .strip .oshift .drop .spills { margin-top: 4px; }
 .strip .lfold .drop label:first-of-type { border-top: none; }
+/* PTO-389 (Lief, chat 84): PTO Days' boxes in the shape of Your Schedule's days and Employer Holidays' packages (28px high, radius 6px,
+   6px apart); each label under its box. The grid's rows: the year line (a second year only), the boxes, the labels. */
+.strip .mgrp { gap: 0 6px; grid-template-rows: auto 28px auto; }
+.strip .mgrp .myr { grid-row: 1; }
+.strip .mgrp .cell { grid-row: 2; box-sizing: border-box; height: 28px; padding: 0 4px; border-width: 1px; }
+.strip .mgrp .cell .v, .strip .mgrp .cell.entry input { font-size: 15px; line-height: 1; }
+.strip .mgrp .mh { grid-row: 3; align-self: start; margin-top: 3px; }
+.strip .meter { margin-top: 8px; }
+/* PTO-390: the PTO Accruals drop holds the panel's rows as Advanced drew them */
+.strip #accf .drop #pin-acc { padding-top: 6px; }
 /* The header: Country (a placeholder, one entry, until PTO-386) and State / Region, between the title and Compare */
 .mast { grid-template-columns: auto minmax(0, 1fr) auto; }
 .mreg { justify-self: end; display: flex; align-items: center; gap: 10px; min-width: 0; }
@@ -1088,6 +1106,22 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <summary><h2 class="ph"><span class="pht"><span id="h-days">PTO Days</span></span><span class="sctl phr"><button type="button" class="sdef" id="pdef" title="Reset PTO Days: clear every PTO day on the calendar, and put Available, Carryover and Days to Use back as the page opens">Reset</button></span></h2></summary>
         <div class="meter" id="meter" role="group" aria-label="PTO balance"></div>
         <p class="pnote" id="pin-startn" hidden></p>
+        <!-- PTO-390 (Lief, chat 84): PTO Accruals is a fold of PTO Days, as Other Shifts and the year holidays (a panel in Advanced until v2.0.c) -->
+        <details class="oshift" id="accf">
+          <summary class="divlab" title="Click to show or hide PTO Accruals"><span>PTO Accruals</span></summary>
+        <div class="drop">
+          <div id="pin-acc">
+            <div class="spills pin-cad" role="group" aria-label="Accrual and how often you are paid">
+              <button type="button" id="pc-semi" title="Paid on the 15th and the last day of each month, or the business day before a weekend or Federal holiday">Semi-monthly</button>
+              <button type="button" id="pc-biweekly" title="Paid every two weeks">Bi-weekly</button>
+              <button type="button" id="pc-weekly" title="Paid every week">Weekly</button>
+              <button type="button" id="pc-monthly" title="Paid on the last day of each month, or the business day before a weekend or Federal holiday">Monthly</button>
+            </div>
+            <label class="mrow pin-pay" id="pin-payrow"><span class="pl">First Payday</span><input type="text" class="mdate" id="pin-pay" maxlength="10" placeholder="mm/dd/yy" inputmode="numeric" autocomplete="off"></label>
+            <div class="mrow pin-pay pin-rates" id="pin-raterow" hidden><span class="prb" id="pin-rates"></span><span class="prt">Days Accrued per Payday</span></div>
+          </div>
+        </div>
+        </details>
         </details>
       <details class="panel" id="p-sched" open>
         <summary><h2 class="ph"><span class="pht"><span id="h-sched">Your Schedule</span></span><span class="sctl phr"><button type="button" class="swapwk" id="swapwk" title="Swap the two weeks" aria-label="Swap the two weeks">&#8645;</button><button type="button" class="sdef" id="sdef" title="Put Your Schedule back to the schedule the page opens with">Reset</button></span></h2></summary>
@@ -1116,7 +1150,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 
       <!-- PTO-388 (Lief, chat 84): out of PTO Days into a box of its own; each figure's label under it -->
       <details class="panel" id="p-calc" open>
-        <summary><h2 class="ph"><span class="pht"><span id="h-calc">PTO Calculations</span></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht"><span id="h-calc">PTO Calculations</span></span><span class="sctl phr"><button type="button" class="sdef" id="calcdef" title="Reset All: put every value in the tool back to its default (this plan only; the other plans and the theme stay)">Reset All</button></span></h2></summary>
         <button type="button" class="sumline sumbtn" id="sumpd" title="Open Event Plan"></button>   <!-- PTO-320 (Lief, chat 68): the summary of PTO Request Details; a click opens the Print window there -->
       </details>
   </div>
@@ -1168,22 +1202,8 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
       <!-- PTO-295 (Lief, chat 63): the Advanced panels under Employer Holidays; no Advanced tab. PTO-371 (Lief, chat 82): in Setup, no Config tab. PTO-305 (Lief, chat 66): the fold opens
            on load with its panels closed; Your Schedule and Employer Holidays open, their folds closed -->
       <details class="advf" id="advf" data-g="basic" open>
-        <summary class="divlab" title="Click to show or hide PTO Accruals, Calendar View, Blackout Dates and Personal Reminders"><span>Advanced</span></summary>
+        <summary class="divlab" title="Click to show or hide Calendar View, Blackout Dates and Personal Reminders"><span>Advanced</span></summary>
         <div class="advb">
-        <details class="panel" data-g="basic" id="p-acc">
-          <summary><h2 class="ph"><span class="pht"><span id="h-acc">PTO Accruals</span></span></h2></summary>
-          <!-- PTO-314 (Lief, chat 68): no Off/On pill; picking a pay cycle turns accrual on, clicking the picked one turns it off -->
-          <div id="pin-acc">
-            <div class="spills pin-cad" role="group" aria-label="Accrual and how often you are paid">
-              <button type="button" id="pc-semi" title="Paid on the 15th and the last day of each month, or the business day before a weekend or Federal holiday">Semi-monthly</button>
-              <button type="button" id="pc-biweekly" title="Paid every two weeks">Bi-weekly</button>
-              <button type="button" id="pc-weekly" title="Paid every week">Weekly</button>
-              <button type="button" id="pc-monthly" title="Paid on the last day of each month, or the business day before a weekend or Federal holiday">Monthly</button>
-            </div>
-            <label class="mrow pin-pay" id="pin-payrow"><span class="pl">First Payday</span><input type="text" class="mdate" id="pin-pay" maxlength="10" placeholder="mm/dd/yy" inputmode="numeric" autocomplete="off"></label>
-            <div class="mrow pin-pay pin-rates" id="pin-raterow" hidden><span class="prb" id="pin-rates"></span><span class="prt">Days Accrued per Payday</span></div>
-          </div>
-        </details>
         <details class="panel" data-g="basic" id="p-start">
           <summary><h2 class="ph"><span class="pht"><span id="h-start">Calendar View</span></span></h2></summary>
           <div class="spills start-mode" id="st-pills" role="group" aria-label="The year shown, or where the plan starts">
