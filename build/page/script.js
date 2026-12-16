@@ -1880,7 +1880,7 @@ function buildAuto() {
     ri.addEventListener("input", () => set(+ri.value));
     pl.addEventListener("click", () => { if (ri.disabled) return; ri.value = 0; set(0); });
     out.addEventListener("click", () => { if (ri.disabled) return; ri.value = ri.max; set(+ri.max); });
-    const note = document.createElement("span"); note.className = "prt"; note.id = "au-nt" + y; note.textContent = "Days to Use";   // PTO-394: each slider's note under it
+    const note = document.createElement("span"); note.className = "prt"; note.id = "au-nt" + y; note.textContent = "";   // PTO-394: each slider's note under it (aunShow)
     tr.append(tk, ri); lab.append(pl, tr, out, note); n.appendChild(lab); }
 }
 // All, for the slider: the days left in the year with Auto-plan's own days given back, as Auto-plan counts them when it runs
@@ -1889,7 +1889,11 @@ const aunMax = y => Math.max(0, Math.floor(balance()[y].left + [...HOLD.keys()].
 function aunTicks(y, mx) { const k = $("au-nk" + y); if (+k.dataset.mx === mx) return; k.dataset.mx = mx; k.innerHTML = ""; if (!mx) return;
   const st = Math.ceil(mx / 5);
   for (let v = st; v < mx; v += st) k.insertAdjacentHTML("beforeend", `<i style="left:${v / mx * 100}%"></i>`); }
-function aunShow(y) { const ri = $("au-n" + y), v = S.auto.n[y], mx = +ri.max, at = v === null ? mx : Math.min(v, mx); $("au-no" + y).textContent = v === null ? "All" : String(v);
+// PTO-394 (Lief, chat 85): the right pill reads All and sets All; the count is the note under the slider, "N Days Used" (the year first
+// when two are shown). The pill held the count until v2.0.j, the note "Days to Use".
+let AUN_MANY = false;
+function aunShow(y) { const ri = $("au-n" + y), v = S.auto.n[y], mx = +ri.max, at = v === null ? mx : Math.min(v, mx); $("au-no" + y).textContent = "All";
+  $("au-nt" + y).textContent = `${AUN_MANY ? y + ": " : ""}${at} Day${at === 1 ? "" : "s"} Used`;
   ri.parentNode.style.setProperty("--fr", mx ? at / mx : 0);   // PTO-394: the thermometer filled to the thumb
   $("au-nl" + y).classList.toggle("off", ri.disabled); $("au-nl" + y).querySelector(".auny").classList.toggle("on", !ri.disabled && at === 0); $("au-no" + y).classList.toggle("on", !ri.disabled && v === null);
   ri.title = v === null ? `All the days left in ${y}` : `${v} of ${ri.max} days in ${y}`; ri.setAttribute("aria-valuetext", v === null ? "All" : `${v} days`); }
@@ -1898,7 +1902,7 @@ function renderAuto() {
   for (const b of $("au-strat").children) { const on = has && b.dataset.k === S.auto.k; b.setAttribute("aria-pressed", on); b.title = b.dataset.t + (on ? ". Click again to remove the days Auto-plan placed" : ". Click to plan"); }
   const live = liveYears(), many = YEARS.filter(y => live.includes(y) && YF.sug.has(y)).length > 1;
   for (const y of YEARS) { const on = live.includes(y) && YF.sug.has(y); $("au-nl" + y).hidden = !on; if (!on) continue;
-    $("au-nt" + y).textContent = many ? `${y} Days to Use` : "Days to Use";   // PTO-394: the year was the left label; with two years it names its slider here
+    AUN_MANY = many;
     const ri = $("au-n" + y), mx = aunMax(y); ri.max = mx; ri.disabled = mx === 0; aunTicks(y, mx); ri.value = S.auto.n[y] === null ? mx : Math.min(S.auto.n[y], mx); aunShow(y); }
 }
 
