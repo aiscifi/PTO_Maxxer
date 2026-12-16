@@ -356,10 +356,10 @@ function accrual() {
   return { pay, ahead, acc };
 }
 function buildMeter() {
-  // PTO-389 (Lief, chat 85): a - and a + either side of Available and Carryover; g1 to g4 place each figure's pieces in the grid
+  // PTO-389 (Lief, chat 85): a - and a + inside Available's and Carryover's boxes, either side of the figure
   const stp = (y, k, d, g) => `<button type="button" class="mstep ${d < 0 ? "dn" : "up"} ${g}" data-y="${y}" data-k="${k}" data-d="${d}" aria-label="${d < 0 ? "One day less" : "One day more"}, ${k === "grant" ? "Available" : "Carryover"} ${y}">${d < 0 ? "&minus;" : "+"}</button>`;
   $("meter").innerHTML = YEARS.map(y => `<div class="mgrp" id="mg${y}" role="group" aria-label="PTO balance ${y}"><span class="myr" id="myr${y}"></span><span class="mh g1" data-s="Days" id="mhg${y}">Available</span><span class="mh g2" data-s="Carry" id="mhc${y}">Carryover</span><span class="mh g3" data-s="Used">Used</span><span class="mh g4" data-s="Left">Remaining</span>`
-    + `${stp(y, "grant", -1, "g1")}<span class="cell entry g1" id="mcg${y}"></span>${stp(y, "grant", 1, "g1")}${stp(y, "carry", -1, "g2")}<span class="cell entry g2" id="mcc${y}"></span>${stp(y, "carry", 1, "g2")}<span class="cell g3"><span class="v" id="used${y}"></span></span><span class="cell big g4"><span class="v" id="left${y}"></span></span></div>`).join("");
+    + `<span class="cell entry g1" id="mcg${y}">${stp(y, "grant", -1, "g1")}${stp(y, "grant", 1, "g1")}</span><span class="cell entry g2" id="mcc${y}">${stp(y, "carry", -1, "g2")}${stp(y, "carry", 1, "g2")}</span><span class="cell g3"><span class="v" id="used${y}"></span></span><span class="cell big g4"><span class="v" id="left${y}"></span></span></div>`).join("");
   // A step adds or takes one day from the figure shown (the box's own, or the one it follows), as if typed: 0 to 366
   $("meter").addEventListener("click", ev => { const b = ev.target.closest(".mstep"); if (!b) return; const r = PIN_IN.find(x => x.y === +b.dataset.y && x.k === b.dataset.k);
     if (!r || r.inp.disabled) return; const v = parseFloat(r.inp.value) || 0; r.inp.value = numShow(Math.min(366, Math.max(0, Math.round((v + +b.dataset.d) * 100) / 100)));
@@ -414,7 +414,7 @@ function buildInputs() {
       inp.addEventListener("keydown", e => { if (e.key === "Enter") inp.blur(); });
       inp.addEventListener("blur", () => renderInputs());
       inp.addEventListener("focus", () => inp.select()); inp.addEventListener("mouseup", e => e.preventDefault());
-      $((k === "grant" ? "mcg" : "mcc") + y).appendChild(inp); PIN_IN.push({ y, k, x, inp, note: null });
+      { const c = $((k === "grant" ? "mcg" : "mcc") + y); c.insertBefore(inp, c.querySelector(".up")); } PIN_IN.push({ y, k, x, inp, note: null });
     }
   });
   // PTO-314 (Lief, chat 68): no Off/On pill. The pay-cycle pills are the switch: picking one turns accrual on with that cycle (green);
