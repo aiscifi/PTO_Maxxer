@@ -10,6 +10,14 @@ PTO-260	UX	2.0		Open	backlog	Header year groups for a three-year window				Chat 
 PTO-340	Planner	2.0		Open	backlog	A PTO year that starts in a month other than January (fiscal year, hire anniversary); with PTO-038				Chat 75 project review (docs/reviews/project-review-1.0.md), F2. Lief, chat 75: added	G2 Planner model	Medium	Med-High
 PTO-386	UX	2.0		Open	backlog	Employer Holidays country drop-down: US, then Canada, a divider, then every other country A to Z; each country's national public holidays from date-holidays; a State field for regional holidays (Quebec)				Split from PTO-371, chat 82: the content part moved to 2.0			
 PTO-388	UX	2.0		In progress	backlog	Settings row under the header, across both panes: PTO Days, Your Schedule, Employer Holidays and PTO Calculations (the summary out of PTO Days); Other Shifts and the holiday folds drop over the content				Lief, chat 84: proposed; commented with a mockup, not built			
+PTO-389	UX	2.0		Open	backlog	PTO Days: the entry and display boxes the size of Your Schedule's and Employer Holidays' boxes; the labels under the boxes				Lief, chat 84: added			
+PTO-390	UX	2.0		Open	backlog	PTO Accruals moves into PTO Days as a fold drawn as a dividing line, as Other Shifts and the year holidays				Lief, chat 84: added			
+PTO-391	UX	2.0		Open	backlog	Employer Holidays: the holiday list drop stays open when another package pill is picked				Lief, chat 84: added			
+PTO-392	UX	2.0		Open	backlog	Employer Holidays: a None pill				Lief, chat 84: added			
+PTO-393	UX	2.0		Open	backlog	PTO Calculations: a Reset All button that puts every value in the tool back to its default				Lief, chat 84: added			
+PTO-394	UX	2.0		Open	backlog	Auto Maxxer's Days to Use slider: pills round the left and right values, the left reading None (was the year); a horizontal pill thermometer in place of the line and ticks, with vertical lines inside it at the current tick steps				Lief, chat 84: added			
+PTO-395	UX	2.0		Open	backlog	Group outlines, one color: the settings row, the left pane and the calendar				Lief, chat 84: added			
+PTO-396	UX	2.0		Open	backlog	First load: a passing outline on PTO Days, Your Schedule, Employer Holidays, then Auto Maxxer and PTO Maxxer, in turn left to right, showing the order of input; it does not interrupt input				Lief, chat 84: added			
 PTO-035	Planner	2.1		Open	v2_3_features	Personal-date types + styling	Medium	Medium	S2	Birthday/anniversary/remembrance; quieter remembrance ring.	G6 Interaction	Low-Med	Medium
 PTO-056	UX	2.1		Open	v2_3_features	Optional guided first-run path over the dense grid	Low-Med	Medium	NEW8	Harvested from ptomaximizer (PTO-051, chat 7).	G7 Onboarding, accessibility and look	Medium	Medium
 PTO-150	Export	2.1		Open	v2_3_features	My plan PDF as a formatted plan with boxes and drawings	Medium	High		Lief, chat 30	G3 Sharing and output	Medium	Medium
