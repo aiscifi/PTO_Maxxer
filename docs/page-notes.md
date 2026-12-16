@@ -710,3 +710,5 @@ figures. `#aureset` is gone. `build/static/llms.txt` is Lief's text (chat 76).
 
 **v2.0.i (chat 85, PTO-386, PTO-397).** `combo` builds `.cprev` (when given `prev(v)`) and `.copts` inside the list once; `showPrev` reads `hov`, the arrowed row, or the choice. `stHtml(code)` gives any state's own days (S.st set to it for the read); `drawStList` uses it. `stPick` = `stSet`, then `pk-st` clicked, the first shown year's fold opened (`LOPEN`), the first `.sttag` row scrolled into the drop. `stSet` puts back `STPREV` when the state's schedule was chosen. `renderSchedule` tags rows (`.sttag`) while `pkgOf()` is `st`: STD days, and holiday rows on in `stMap()` but not in Federal. `ANOFF` (All / None off): `syncPkg` unchecks every pill while `S.bank` equals it; any pill, Employer Holidays Reset or a plan read clears it.
 
+**v2.0.j (chat 85).** `pk-an`, `anStep`, `ANPREV`, `ANOFF` and `AN_K` are gone; `drawPkg` draws every package but `none`; the `#hpkg` click handler turns a checked pill off with `pkgNone()` (`bankTake` of the `none` package), the state's pill included. `combo`: Escape calls `draw(false)`; `showPrev` takes the only row left.
+
