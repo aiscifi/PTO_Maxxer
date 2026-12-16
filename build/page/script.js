@@ -510,8 +510,9 @@ function pkgOf() { if (stOwn()) { const m = stMap(), f = stFree(); if (STD.size 
 // which is the truthful reading -- there is no "Custom" package to point at.
 function syncPkg() { const k = pkgOf(); S.pkg = k;
   for (const pk of PKGS) if ($("pk-" + pk.k)) $("pk-" + pk.k).checked = pk.k === k; if ($("pk-st")) $("pk-st").checked = k === "st";
-  const an = $("pk-an"); if (an) { an.checked = AN_K.includes(k); $("pk-anl").textContent = k === "all" ? "All" : k === "none" ? "None" : "All / None"; } }
-// PTO-397 (Lief, chat 85): All and None are one pill that clicks through: off (All / None), All, None, off again. Off puts back what
+  const an = $("pk-an"); if (an) { an.checked = AN_K.includes(k); $("pk-anl").textContent = k === "none" ? "None" : "All"; } }
+// PTO-397 (Lief, chat 85): All and None are one pill that clicks through: off (reads All, unfilled), None (filled), All (filled), off
+// again (Lief's order, 12/16/2026; All before None until v2.0.g). Off puts back what
 // Employer Holidays held before the first click (Federal where that is not known); any other pill also leaves the cycle.
 const AN_K = ["all", "none"];
 let ANPREV = null;
@@ -520,13 +521,13 @@ function bankBack(p) { Object.assign(S.bank, p.bank); Object.assign(INBANK, p.in
   STD.clear(); for (const [i, id] of p.std) STD.set(i, id); cycDrop(null); offBuild(); prune(); renderSchedule(); baseChanged(); renderTree(); }
 function bankTake(m) { STD.clear(); SADD = false; STPREV = null; Object.assign(S.bank, m); Object.assign(INBANK, S.bank); cycDrop(null); US_HID.clear(); US_CAL.clear(); offBuild(); prune(); renderSchedule(); baseChanged(); renderTree(); }
 function anStep() { const k = pkgOf();
-  if (k === "all") { bankTake(pkgMap(PKGS.find(x => x.k === "none"))); return; }
-  if (k === "none") { const p = ANPREV; ANPREV = null; if (p) bankBack(p); else bankTake(pkgMap(PKGS[0])); return; }
-  ANPREV = bankSnap(); bankTake(pkgMap(PKGS.find(x => x.k === "all"))); }
+  if (k === "none") { bankTake(pkgMap(PKGS.find(x => x.k === "all"))); return; }
+  if (k === "all") { const p = ANPREV; ANPREV = null; if (p) bankBack(p); else bankTake(pkgMap(PKGS[0])); return; }
+  ANPREV = bankSnap(); bankTake(pkgMap(PKGS.find(x => x.k === "none"))); }
 // PTO-185: the schedules, and one more for the state chosen above them, named for it. It is offered, not applied: a click takes it.
 function drawPkg() { const st = ST_BY[S.st], si = $("usst-in"), fid = $("hpkg").contains(document.activeElement) ? document.activeElement.id : null;   // PTO-023 (A2): the focus survives the redraw
   $("hpkg").innerHTML = PKGS.filter(pk => !AN_K.includes(pk.k)).map(pk => `<input type="radio" name="hpkg" id="pk-${pk.k}" value="${pk.k}"><label for="pk-${pk.k}">${esc(pk.name)}</label>`).join("")
-    + `<input type="radio" name="hpkg" id="pk-an" value="an"><label for="pk-an" id="pk-anl" title="Click through: All, None, then back to what was chosen before">All / None</label>`
+    + `<input type="radio" name="hpkg" id="pk-an" value="an"><label for="pk-an" id="pk-anl" title="Click through: None, All, then back to what was chosen before">All</label>`
     + (st && stOwn() ? `<input type="radio" name="hpkg" id="pk-st" value="st"><label for="pk-st" class="st" title="The days ${esc(st.name)}'s state offices close. Click again to go back">${esc(st.name)}</label>` : "");
   if (fid && $(fid)) $(fid).focus({ preventScroll: true });
   if (document.activeElement !== si) si.value = st ? st.name : "";
