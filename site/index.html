@@ -212,7 +212,20 @@ button, input, select { font: inherit; color: inherit; }
   .mast { flex: none; }
   .desk { flex: 1 1 auto; min-height: 0; align-items: stretch; margin-top: 14px; }
   .left, .main { overflow-y: auto; overscroll-behavior: contain; padding-bottom: 32px; padding-right: 4px; scrollbar-gutter: stable; }
+  /* PTO-395 (Lief, chat 86, look B): one group outline in --muted round the settings row, the left pane and the calendar; the panes
+     scroll inside theirs, so the outline stays put. 12px under the panes so their outlines close. */
+  .wrap { padding-bottom: 12px; }
+  .strip, .left, .main { border: 2px solid var(--muted); border-radius: 10px; }
+  .strip { padding: 8px; }
+  .left, .main { padding: 8px 4px 32px 8px; }
+  .ltabs { box-shadow: 0 -8px 0 0 var(--bg); }   /* PTO-395 (Lief, chat 86): the pane's 8px inside the outline, above the sticky tabs, hides what scrolls there */
+  /* PTO-395 (Lief, chat 86): an open drop hangs from the group outline under its box, in the outline's line, so it reads as part of the box.
+     placeDrops() sets its top on the outline's line; the drop's surface covers that stretch of it. */
+  .strip .panel details[open] > .drop { border: 2px solid var(--muted); border-top: 0; border-radius: 0 0 10px 10px; }
 }
+/* PTO-396 (Lief, chat 86): the first-load cue, a passing outline in the focus blue; an outline takes no space */
+@keyframes cue { 0% { outline-color: transparent; } 19%, 69% { outline-color: var(--focus); } 100% { outline-color: transparent; } }
+.cue { outline: 3px solid transparent; outline-offset: 3px; animation: cue 1300ms ease both; animation-delay: var(--cue-d, 0ms); }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; min-width: 0; }
 .panel > h2, .ph { font-size: 15px; font-weight: 700; display: flex; justify-content: flex-start; align-items: baseline; gap: 8px; position: relative; }
 .ph small, .panel > h2 small { font-family: var(--f-body); font-weight: 500; font-size: 12px; color: var(--muted); }
@@ -925,7 +938,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .strip .pkgs { margin-top: 8px; }
 .strip #legal { max-height: none; overflow: visible; padding-right: 0; margin-top: 0; }
 /* PTO Calculations: three figures across, each label under its figure */
-.strip #sumpd { margin-top: 8px; min-height: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px 8px; padding: 6px 8px; text-align: center; }
+.strip #sumpd { margin-top: 8px; min-height: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px 8px; padding: 6px 4px; text-align: center; }   /* PTO-395: 4px at the sides (8px until v2.0.l): the group outline takes 20px; the note keeps two lines from 1420px */
 .strip #sumpd .st { flex-direction: column; align-items: center; gap: 0; }
 .strip #sumpd .l { font-size: 12px; line-height: 1.2; }
 .strip #sumpd .sub { text-align: left; }
@@ -968,8 +981,8 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .strip .mgrp .cell.big .v.over { color: var(--warn); }
 .strip .pkgs label { font-weight: 700; color: var(--ink); }
 .strip .pkgs input:checked + label { box-shadow: none; }   /* PTO-389 (Lief, chat 85): the chosen package is the --pick fill in the 1px outline of Your Schedule's days; a 2px ink outline until v2.0.f */
-.strip .pkgs { flex-wrap: wrap; row-gap: 6px; } .strip .pkgs label.st { flex: 1 0 100%; text-align: center; } .strip .pkgs:has(.st) label:not(.st) { flex: 1 1 0; }   /* PTO-397 (Lief, chat 85): the state's pill on a row of its own, its name whole
-.strip .meter { margin-top: 8px; }
+.strip .pkgs { flex-wrap: wrap; row-gap: 6px; } .strip .pkgs label.st { flex: 1 0 100%; text-align: center; } .strip .pkgs:has(.st) label:not(.st) { flex: 1 1 0; }   /* PTO-397 (Lief, chat 85): the state's pill on a row of its own, its name whole */
+.strip .meter { margin-top: 8px; }   /* PTO-389: level with Your Schedule's days and the packages; an unclosed comment above hid this rule until v2.0.m */
 /* PTO-390 (Lief, chats 85 and 86): PTO Days opens at the left pane's width and does not follow its drag (--pdw); the other three share the rest.
    Your Schedule: a box is a column and its folds sit at its foot, so Other Shifts, PTO Accruals and the year holidays stand level in
    every box, and a second week fills the space above Other Shifts without a scroll. Each fold's divider carries a chevron, down
@@ -1384,7 +1397,7 @@ const META={"years": [2027, 2028], "leadIn": {"i": -1, "name": "New Year's Eve"}
 // PTO-009: three scenarios and the theme are kept in this browser's localStorage. Nothing leaves the browser.
 // Several years in a row (META.years); day numbers count from Jan 1 of the first. Lead-in day before, lead-out days after: view only.
 // PTO-205: the publish label, written in by build/scripts/assemble.py from PTO_LABEL (tools/publish-prep). A build without one, the page test included, reads "dev".
-const BUILD_RAW = "v2.0.k", BUILD = BUILD_RAW[0] === "/" ? "dev" : BUILD_RAW;   // PTO-346: not shown on the page; publish-prep and tools/deploy check the label here
+const BUILD_RAW = "v2.0.m", BUILD = BUILD_RAW[0] === "/" ? "dev" : BUILD_RAW;   // PTO-346: not shown on the page; publish-prep and tools/deploy check the label here
 const YEARS = META.years, YEAR = YEARS[0], YLAST = YEARS[YEARS.length - 1];
 const D0 = new Date(YEAR, 0, 1);
 const NDAYS = Math.round((new Date(YLAST + 1, 0, 1) - D0) / 864e5), LEADOUT = META.leadOut;
@@ -2395,7 +2408,8 @@ const usNone = () => { US_CAL.clear(); for (const h of BANK) { S.bank[h.id] = fa
 // PTO-388 (Lief, chat 84): the settings row. Its boxes do not fold. Other Shifts and each year's holidays drop under their box, one at a
 // time, fixed so the box's scrolling does not cut them: placeDrops() sets each box's --dt, --dl, --dw and --dh. Escape or a click
 // outside closes the open one; a sideways scroll of the row or a resize places it again.
-function placeDrops() { for (const b of $("strip").children) { const r = b.getBoundingClientRect(), t = r.bottom + 6;
+function placeDrops() { const sb = $("strip").getBoundingClientRect().bottom;   // PTO-395: from 901px a drop hangs from the group outline's line (2px)
+  for (const b of $("strip").children) { const r = b.getBoundingClientRect(), t = NARROW.matches ? r.bottom + 6 : sb - 2;
   b.style.setProperty("--dt", t + "px"); b.style.setProperty("--dl", r.left + "px"); b.style.setProperty("--dw", r.width + "px"); b.style.setProperty("--dh", Math.max(160, innerHeight - t - 16) + "px"); } }
 { const ST_ = $("strip"), openDrops = () => [...ST_.querySelectorAll(".oshift[open], .lfold[open]")];
   for (const sm of ST_.querySelectorAll(":scope > .panel > summary")) sm.addEventListener("click", ev => ev.preventDefault());
@@ -4272,6 +4286,20 @@ $("swapwk").addEventListener("click", () => { if (S.week2) { [S.weekOff, S.week2
 prune(); buildYear(); buildViewPills(); viewYears([YEAR]); buildPkg(); buildInputs(); buildAuto(); renderStart(); renderSchedule(); renderPersonal(); renderTree(); selDay = homeDay(); rove(CELLS.get(selDay)); ptoChanged();
 scnInit();
 if (NARROW.matches) goPane("cal", true);   // PTO-348 (Lief, chat 76): a phone opens on the Calendar pane (on PTO Maxxer until v1.0.b, PTO-114); from 901px the page opens on PTO Maxxer as before
+// PTO-396 (Lief, chat 86): on the first load a passing outline (the focus blue) shows the order of input: PTO Days, Your Schedule,
+// Employer Holidays, Auto Maxxer, PTO Maxxer, left to right, about 4s in all. It never takes the focus or space and stops at the first
+// click, key or typing. Played once in this browser (the flag is written when it plays); not on a phone (<901px) or under reduced motion.
+(function cue() {
+  const KEY = "pto-planner.cue.v1", IDS = ["p-days", "p-sched", "p-legal", "auto", "p-max"], STEP = 675, LEN = 1300;
+  let seen = null; try { seen = localStorage.getItem(KEY); } catch (e) {}
+  if (seen || NARROW.matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  try { localStorage.setItem(KEY, "1"); } catch (e) {}
+  const els = IDS.map(id => $(id)).filter(Boolean), EV = ["pointerdown", "keydown", "input", "wheel"];
+  const stop = () => { clearTimeout(t); els.forEach(e => { e.classList.remove("cue"); e.style.removeProperty("--cue-d"); }); EV.forEach(n => removeEventListener(n, stop, true)); };
+  els.forEach((e, k) => { e.style.setProperty("--cue-d", k * STEP + "ms"); e.classList.add("cue"); });
+  EV.forEach(n => addEventListener(n, stop, { capture: true, passive: true }));
+  const t = setTimeout(stop, (els.length - 1) * STEP + LEN + 100);
+})();
 </script>
 </body>
 </html>
