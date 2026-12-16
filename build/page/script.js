@@ -509,16 +509,28 @@ function pkgOf() { if (stOwn()) { const m = stMap(), f = stFree(); if (STD.size 
 // Ticking a row by hand can land on a state no package describes. Nothing is then shown as chosen,
 // which is the truthful reading -- there is no "Custom" package to point at.
 function syncPkg() { const k = pkgOf(); S.pkg = k;
-  for (const pk of PKGS) $("pk-" + pk.k).checked = pk.k === k; if ($("pk-st")) $("pk-st").checked = k === "st"; }
+  for (const pk of PKGS) if ($("pk-" + pk.k)) $("pk-" + pk.k).checked = pk.k === k; if ($("pk-st")) $("pk-st").checked = k === "st";
+  const an = $("pk-an"); if (an) { an.checked = AN_K.includes(k); $("pk-anl").textContent = k === "all" ? "All" : k === "none" ? "None" : "All / None"; } }
+// PTO-397 (Lief, chat 85): All and None are one pill that clicks through: off (All / None), All, None, off again. Off puts back what
+// Employer Holidays held before the first click (Federal where that is not known); any other pill also leaves the cycle.
+const AN_K = ["all", "none"];
+let ANPREV = null;
+const bankSnap = () => ({ bank: { ...S.bank }, inb: { ...INBANK }, uh: [...US_HID], uc: [...US_CAL], std: [...STD] });
+function bankBack(p) { Object.assign(S.bank, p.bank); Object.assign(INBANK, p.inb); US_HID.clear(); for (const k of p.uh) US_HID.add(k); US_CAL.clear(); for (const k of p.uc) US_CAL.add(k);
+  STD.clear(); for (const [i, id] of p.std) STD.set(i, id); cycDrop(null); offBuild(); prune(); renderSchedule(); baseChanged(); renderTree(); }
+function bankTake(m) { STD.clear(); SADD = false; STPREV = null; Object.assign(S.bank, m); Object.assign(INBANK, S.bank); cycDrop(null); US_HID.clear(); US_CAL.clear(); offBuild(); prune(); renderSchedule(); baseChanged(); renderTree(); }
+function anStep() { const k = pkgOf();
+  if (k === "all") { bankTake(pkgMap(PKGS.find(x => x.k === "none"))); return; }
+  if (k === "none") { const p = ANPREV; ANPREV = null; if (p) bankBack(p); else bankTake(pkgMap(PKGS[0])); return; }
+  ANPREV = bankSnap(); bankTake(pkgMap(PKGS.find(x => x.k === "all"))); }
 // PTO-185: the schedules, and one more for the state chosen above them, named for it. It is offered, not applied: a click takes it.
 function drawPkg() { const st = ST_BY[S.st], si = $("usst-in"), fid = $("hpkg").contains(document.activeElement) ? document.activeElement.id : null;   // PTO-023 (A2): the focus survives the redraw
-  $("hpkg").innerHTML = PKGS.map(pk => `<input type="radio" name="hpkg" id="pk-${pk.k}" value="${pk.k}"><label for="pk-${pk.k}">${esc(pk.name)}</label>`).join("")
+  $("hpkg").innerHTML = PKGS.filter(pk => !AN_K.includes(pk.k)).map(pk => `<input type="radio" name="hpkg" id="pk-${pk.k}" value="${pk.k}"><label for="pk-${pk.k}">${esc(pk.name)}</label>`).join("")
+    + `<input type="radio" name="hpkg" id="pk-an" value="an"><label for="pk-an" id="pk-anl" title="Click through: All, None, then back to what was chosen before">All / None</label>`
     + (st && stOwn() ? `<input type="radio" name="hpkg" id="pk-st" value="st"><label for="pk-st" class="st" title="The days ${esc(st.name)}'s state offices close. Click again to go back">${esc(st.name)}</label>` : "");
   if (fid && $(fid)) $(fid).focus({ preventScroll: true });
   if (document.activeElement !== si) si.value = st ? st.name : "";
-  const ad = $("usst-add"), own = !!st && stOwn(); ad.textContent = SADD ? "Clear" : "Add"; ad.disabled = !SADD && !own;
-  ad.title = SADD ? `Remove ${st ? st.name + "'s" : "the state's"} days from Employer Holidays and clear the state` : own ? `Add ${st.name}'s days to Employer Holidays` : st ? `${st.name}'s offices close on the Federal days: nothing to add` : "Type your state first";
-  drawStList(st, own); }
+  syncPkg(); drawStList(st, !!st && stOwn()); }
 // PTO-293 (Lief, chat 63): under the state, the days its offices close that Federal does not, for the years shown, and the federal holidays they stay open on
 function drawStList(st, own) { const el = $("stlist"); el.innerHTML = ""; if (!st) return;
   if (!own) { el.innerHTML = `<div class="sn">The Federal days: nothing of its own.</div>`; return; }
@@ -537,6 +549,33 @@ function drawStList(st, own) { const el = $("stlist"); el.innerHTML = ""; if (!s
 function stSet(code) { if (code === S.st) return; const was = pkgOf() === "st"; STD.clear(); STPREV = null; SADD = false; S.st = code;
   if (was) { Object.assign(S.bank, PKG0()); Object.assign(INBANK, S.bank); US_HID.clear(); US_CAL.clear(); }
   cycDrop(null); offBuild(); prune(); renderSchedule(); baseChanged(); renderTree(); }
+// PTO-386 (Lief, chat 85): Country and State / Province are typed or clicked. The list under a field narrows to the entries that
+// start with what is typed (all of them while the field holds its choice whole); Up and Down move through it; a click or Enter takes
+// an entry (Enter the first shown when none is marked); Escape empties the field. Leaving it puts back the choice it holds.
+function combo(inp, list, items, cur, pick, esc0, head = () => "") {
+  let act = -1;
+  const shown = () => { const t = inp.value.trim().toLowerCase(), all = !t || inp.value === cur().name;
+    return items().filter(x => x.sep ? all : all || x.name.toLowerCase().startsWith(t) || (x.alt || "").toLowerCase() === t); };
+  const draw = open => { const xs = open ? shown() : [], c = cur().v; let j = -1;
+    const h = open && xs.length && inp.value === cur().name && cur().v ? head() : "";   // the state's own days above the states, while it is chosen whole
+    list.innerHTML = (h ? `<div class="stlist chead">${h}</div><div class="csep" role="separator"></div>` : "") + xs.map(x => x.sep ? `<div class="csep" role="separator"></div>` : `<div class="copt${++j === act ? " act" : ""}" role="option" data-v="${x.v}" aria-selected="${x.v === c}">${esc(x.name)}</div>`).join("");
+    list.hidden = !xs.length; inp.setAttribute("aria-expanded", String(!list.hidden)); };
+  const take = v => { const x = items().find(y => y.v === v); if (!x) return; act = -1; draw(false); pick(x); inp.value = cur().name; };
+  inp.addEventListener("focus", () => { act = -1; draw(true); list.scrollTop = 0; inp.select(); });
+  inp.addEventListener("input", () => { act = -1; draw(true); list.scrollTop = 0; });
+  inp.addEventListener("blur", () => { act = -1; draw(false); inp.value = cur().name; });
+  inp.addEventListener("keydown", ev => { const os = [...list.querySelectorAll(".copt")];
+    if (ev.key === "ArrowDown" || ev.key === "ArrowUp") { ev.preventDefault(); if (list.hidden) { draw(true); return; } act = Math.max(0, Math.min(os.length - 1, act + (ev.key === "ArrowDown" ? 1 : -1))); draw(true); list.querySelector(".copt.act")?.scrollIntoView({ block: "nearest" }); return; }
+    if (ev.key === "Enter") { ev.preventDefault(); const o = os[act] || os[0]; if (o) take(o.dataset.v); inp.blur(); return; }
+    if (ev.key === "Escape") { ev.preventDefault(); ev.stopPropagation(); inp.value = ""; act = -1; esc0(); draw(true); } });
+  list.addEventListener("pointerdown", ev => ev.preventDefault());   // the field keeps the focus
+  list.addEventListener("click", ev => { const o = ev.target.closest(".copt"); if (o) { take(o.dataset.v); inp.blur(); } });
+}
+// The countries: the United States, Canada, a line, then the rest A to Z (countries.tsv). Until PTO-386 brings their holidays, a country
+// other than the United States is held in the field only (not kept with a plan); the state field waits for it.
+let CTRY = "US";
+const CTRYS = () => { const o = (META.countries || []).filter(c => c.code !== "CA").map(c => ({ v: c.code, name: c.name })).sort((a, b) => a.name.localeCompare(b.name));
+  const ca = (META.countries || []).find(c => c.code === "CA"); return [{ v: "US", name: "United States" }, ...(ca ? [{ v: "CA", name: ca.name }] : []), { sep: 1 }, ...o]; };
 // A state field fills in as the user types: the first state whose name starts with what is typed, the rest of it selected so
 // the next letter replaces it. Two letters that start no name are read as a postal code (DC).
 const stFind = t => { t = t.trim().toLowerCase(); return !t ? null : STATES.find(s => s.name.toLowerCase().startsWith(t)) || STATES.find(s => s.code.slice(3).toLowerCase() === t) || null; };
@@ -544,28 +583,26 @@ function stFill(inp, ev) { if (ev.inputType && ev.inputType.startsWith("delete")
   if (s.name.toLowerCase().startsWith(t.toLowerCase())) { inp.value = s.name; inp.setSelectionRange(t.length, s.name.length); } return s; }
 function buildPkg() {
   const s = $("hpkg"), si = $("usst-in");
-  s.addEventListener("change", ev => { const st = ev.target.value === "st", pk = PKGS.find(x => x.k === ev.target.value); if (!pk && !st) return;
+  s.addEventListener("change", ev => { if (ev.target.value === "an") { anStep(); return; }   // PTO-397: arrowed onto, the first step
+    ANPREV = null; const st = ev.target.value === "st", pk = PKGS.find(x => x.k === ev.target.value); if (!pk && !st) return;
     STPREV = st ? { bank: { ...S.bank }, inb: { ...INBANK }, uh: [...US_HID], uc: [...US_CAL], std: [...STD] } : null;
     STD.clear(); SADD = st; if (st) for (const d of stFree()) STD.set(d.i, d.e.id);
     Object.assign(S.bank, st ? stMap() : pkgMap(pk)); Object.assign(INBANK, S.bank); cycDrop(null); US_HID.clear(); US_CAL.clear(); offBuild(); prune(); renderSchedule(); baseChanged(); renderTree(); });
   // Lief, chat 54: a second click on the state's segment goes back to what Employer Holidays held before the first (Federal where
   // that is not known: a plan read with the state's schedule on). A click on a chosen radio fires no change, so it is read here.
-  s.addEventListener("click", ev => { if (!ev.target.closest("label.st") || !$("pk-st").checked) return; ev.preventDefault(); const p = STPREV; STPREV = null;
+  s.addEventListener("click", ev => { if (ev.target.closest("#pk-anl")) { ev.preventDefault(); anStep(); return; }   // PTO-397: each click a step
+    if (!ev.target.closest("label.st") || !$("pk-st").checked) return; ev.preventDefault(); const p = STPREV; STPREV = null;
     SADD = false; if (!p) { $("pk-" + PKGS[0].k).click(); return; }
     Object.assign(S.bank, p.bank); Object.assign(INBANK, p.inb); US_HID.clear(); for (const k of p.uh) US_HID.add(k); US_CAL.clear(); for (const k of p.uc) US_CAL.add(k);
     STD.clear(); for (const [i, id] of p.std) STD.set(i, id); cycDrop(null); offBuild(); prune(); renderSchedule(); baseChanged(); renderTree(); });
-  si.addEventListener("input", ev => { const f = stFill(si, ev); if (f) stSet(f.code); else if (!si.value.trim()) stSet(""); });
-  si.addEventListener("change", () => { const f = stFind(si.value); if (f) stSet(f.code); si.value = S.st ? ST_BY[S.st].name : ""; });
-  si.addEventListener("keydown", ev => { if (ev.key === "Enter") si.blur(); });
-  $("usst-clr").addEventListener("click", () => { si.value = ""; stSet(""); si.focus(); });   // PTO-385 (Lief, chat 82): the field emptied, as deleting its text does
-  // PTO-293 (Lief, chat 63): Add takes the state's schedule, as its segment does; Clear removes its days (Employer Holidays as it
-  // stood before the Add, Federal where that is not known), clears the field and puts the cursor in it
-  $("usst-add").addEventListener("click", () => {
-    if (!SADD) { const pk = $("pk-st"); if (!pk) return; if (!pk.checked) pk.click(); else { SADD = true; renderSchedule(); } return; }
-    const p = pkgOf() === "st" ? STPREV : null; si.value = ""; stSet("");
-    if (p) { Object.assign(S.bank, p.bank); Object.assign(INBANK, p.inb); US_HID.clear(); for (const k of p.uh) US_HID.add(k); US_CAL.clear(); for (const k of p.uc) US_CAL.add(k);
-      cycDrop(null); offBuild(); prune(); renderSchedule(); baseChanged(); renderTree(); }
-    si.focus(); });
+  // PTO-386 (Lief, chat 85): the state is typed or clicked (combo); Escape or the clear mark empties it. Add is gone: the state's pill in
+  // Employer Holidays takes its schedule. A state cleared while its schedule is chosen puts back what was held before (Add's Clear, PTO-293).
+  const stClear = () => { const p = pkgOf() === "st" ? STPREV : null; stSet(""); if (p) bankBack(p); };
+  combo(si, $("st-list"), () => STATES.map(x => ({ v: x.code, name: x.name, alt: x.code.slice(3) })), () => S.st ? { v: S.st, name: ST_BY[S.st].name } : { v: "", name: "" }, x => stSet(x.v), stClear, () => $("stlist").innerHTML);
+  $("usst-clr").addEventListener("click", () => { si.value = ""; stClear(); si.focus(); });   // PTO-385 (Lief, chat 82): the field emptied, as deleting its text does
+  const ci = $("ctry"), cname = () => CTRYS().find(x => x.v === CTRY)?.name || "United States";
+  combo(ci, $("ctry-list"), CTRYS, () => ({ v: CTRY, name: cname() }), x => { CTRY = x.v; const us = CTRY === "US"; if (!us && S.st) stClear();
+    si.disabled = !us; $("stbox").classList.toggle("off", !us); }, () => {});
   // PTO-291 (Lief, chat 63): Employer Holidays Reset, the Your Schedule Reset's look: Federal, no state, every row as Federal has it
   $("hdef").addEventListener("click", () => { si.value = ""; STD.clear(); STPREV = null; SADD = false; S.st = ""; Object.assign(S.bank, PKG0()); Object.assign(INBANK, S.bank);
     cycDrop(null); US_HID.clear(); US_CAL.clear(); offBuild(); prune(); renderSchedule(); baseChanged(); renderTree(); });
