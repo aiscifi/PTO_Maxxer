@@ -1014,7 +1014,8 @@ const usNone = () => { US_CAL.clear(); for (const h of BANK) { S.bank[h.id] = fa
 // PTO-388 (Lief, chat 84): the settings row. Its boxes do not fold. Other Shifts and each year's holidays drop under their box, one at a
 // time, fixed so the box's scrolling does not cut them: placeDrops() sets each box's --dt, --dl, --dw and --dh. Escape or a click
 // outside closes the open one; a sideways scroll of the row or a resize places it again.
-function placeDrops() { for (const b of $("strip").children) { const r = b.getBoundingClientRect(), t = r.bottom + 6;
+function placeDrops() { const sb = $("strip").getBoundingClientRect().bottom;   // PTO-395: from 901px a drop hangs from the group outline's line (2px)
+  for (const b of $("strip").children) { const r = b.getBoundingClientRect(), t = NARROW.matches ? r.bottom + 6 : sb - 2;
   b.style.setProperty("--dt", t + "px"); b.style.setProperty("--dl", r.left + "px"); b.style.setProperty("--dw", r.width + "px"); b.style.setProperty("--dh", Math.max(160, innerHeight - t - 16) + "px"); } }
 { const ST_ = $("strip"), openDrops = () => [...ST_.querySelectorAll(".oshift[open], .lfold[open]")];
   for (const sm of ST_.querySelectorAll(":scope > .panel > summary")) sm.addEventListener("click", ev => ev.preventDefault());

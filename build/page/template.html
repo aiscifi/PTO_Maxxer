@@ -201,6 +201,10 @@ button, input, select { font: inherit; color: inherit; }
   .strip, .left, .main { border: 2px solid var(--muted); border-radius: 10px; }
   .strip { padding: 8px; }
   .left, .main { padding: 8px 4px 32px 8px; }
+  .ltabs { box-shadow: 0 -8px 0 0 var(--bg); }   /* PTO-395 (Lief, chat 86): the pane's 8px inside the outline, above the sticky tabs, hides what scrolls there */
+  /* PTO-395 (Lief, chat 86): an open drop hangs from the group outline under its box, in the outline's line, so it reads as part of the box.
+     placeDrops() sets its top on the outline's line; the drop's surface covers that stretch of it. */
+  .strip .panel details[open] > .drop { border: 2px solid var(--muted); border-top: 0; border-radius: 0 0 10px 10px; }
 }
 /* PTO-396 (Lief, chat 86): the first-load cue, a passing outline in the focus blue; an outline takes no space */
 @keyframes cue { 0% { outline-color: transparent; } 19%, 69% { outline-color: var(--focus); } 100% { outline-color: transparent; } }
@@ -960,8 +964,8 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .strip .mgrp .cell.big .v.over { color: var(--warn); }
 .strip .pkgs label { font-weight: 700; color: var(--ink); }
 .strip .pkgs input:checked + label { box-shadow: none; }   /* PTO-389 (Lief, chat 85): the chosen package is the --pick fill in the 1px outline of Your Schedule's days; a 2px ink outline until v2.0.f */
-.strip .pkgs { flex-wrap: wrap; row-gap: 6px; } .strip .pkgs label.st { flex: 1 0 100%; text-align: center; } .strip .pkgs:has(.st) label:not(.st) { flex: 1 1 0; }   /* PTO-397 (Lief, chat 85): the state's pill on a row of its own, its name whole
-.strip .meter { margin-top: 8px; }
+.strip .pkgs { flex-wrap: wrap; row-gap: 6px; } .strip .pkgs label.st { flex: 1 0 100%; text-align: center; } .strip .pkgs:has(.st) label:not(.st) { flex: 1 1 0; }   /* PTO-397 (Lief, chat 85): the state's pill on a row of its own, its name whole */
+.strip .meter { margin-top: 8px; }   /* PTO-389: level with Your Schedule's days and the packages; an unclosed comment above hid this rule until v2.0.m */
 /* PTO-390 (Lief, chats 85 and 86): PTO Days opens at the left pane's width and does not follow its drag (--pdw); the other three share the rest.
    Your Schedule: a box is a column and its folds sit at its foot, so Other Shifts, PTO Accruals and the year holidays stand level in
    every box, and a second week fills the space above Other Shifts without a scroll. Each fold's divider carries a chevron, down
