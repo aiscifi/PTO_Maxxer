@@ -1014,13 +1014,13 @@ const usNone = () => { US_CAL.clear(); for (const h of BANK) { S.bank[h.id] = fa
 // PTO-388 (Lief, chat 84): the settings row. Its boxes do not fold. Other Shifts and each year's holidays drop under their box, one at a
 // time, fixed so the box's scrolling does not cut them: placeDrops() sets each box's --dt, --dl, --dw and --dh. Escape or a click
 // outside closes the open one; a sideways scroll of the row or a resize places it again.
-function placeDrops() { const sb = $("strip").getBoundingClientRect().bottom;   // PTO-395: from 901px a drop hangs from the group outline's line (2px)
-  for (const b of $("strip").children) { const r = b.getBoundingClientRect(), t = NARROW.matches ? r.bottom + 6 : sb - 2;
-  b.style.setProperty("--dt", t + "px"); b.style.setProperty("--dl", r.left + "px"); b.style.setProperty("--dw", r.width + "px"); b.style.setProperty("--dh", Math.max(160, innerHeight - t - 16) + "px"); } }
+function placeDrops() {   // PTO-395 (Lief, chat 87): a drop hangs from its box's foot, 1px wider each side, inside one blue outline with it
+  for (const b of $("strip").children) { const r = b.getBoundingClientRect(), t = r.bottom - 1;
+  b.style.setProperty("--dt", t + "px"); b.style.setProperty("--dl", r.left - 1 + "px"); b.style.setProperty("--dw", r.width + 2 + "px"); b.style.setProperty("--dh", Math.max(160, innerHeight - t - 16) + "px"); } }
 { const ST_ = $("strip"), openDrops = () => [...ST_.querySelectorAll(".oshift[open], .lfold[open]")];
   for (const sm of ST_.querySelectorAll(":scope > .panel > summary")) sm.addEventListener("click", ev => ev.preventDefault());
   ST_.addEventListener("toggle", ev => { const d = ev.target; if (!d.open || !d.matches?.(".oshift, .lfold")) return; placeDrops(); for (const o of openDrops()) if (o !== d) o.open = false; }, true);
-  document.addEventListener("pointerdown", ev => { for (const o of openDrops()) if (!o.contains(ev.target) && !(o.matches(".lfold") && ev.target.closest?.("#hpkg"))) o.open = false; });   // PTO-391 (Lief, chat 84): a package pill keeps the holiday list open
+  document.addEventListener("pointerdown", ev => { for (const o of openDrops()) if (!o.closest(".panel").contains(ev.target)) o.open = false; });   // PTO-391, PTO-399 (Lief, chats 84, 87): work in a drop's own box keeps it open
   document.addEventListener("keydown", ev => { if (ev.key !== "Escape") return; const o = openDrops(); if (!o.length) return; for (const d of o) { d.open = false; d.querySelector("summary").focus(); } });
   ST_.addEventListener("scroll", placeDrops, { passive: true }); addEventListener("resize", placeDrops); placeDrops(); }
 // The fixed header of the Events tab: each piece sticks just under the one above it.
@@ -1042,7 +1042,7 @@ addEventListener("resize", fixTops); $("p-cats").addEventListener("toggle", fixT
   $("menu-save").addEventListener("click", () => { shut(); diskSave(); });
   $("menu-open").addEventListener("click", () => { shut(); $("disk-file").value = ""; $("disk-file").click(); });
   $("menu-tip").addEventListener("click", ev => { shut(); window.open(ev.currentTarget.dataset.href, "_blank", "noopener,noreferrer"); });   // PTO-045 (Lief, chat 79): Ko-fi in a new tab; nothing is sent from the page
-  for (const [id, k] of [["menu-pr-hr", "hr"], ["menu-pr-me", "me"], ["menu-pr-cal", "cal"]]) $(id).addEventListener("click", () => { shut(); openReq(k); });   // PTO-047 (Lief, chat 83): Print's three entries; PTO-113: the Print window
+  $("menu-print").addEventListener("click", () => { shut(); openReq("cal"); });   // PTO-400 (Lief, chat 87): Print makes the full-year calendar only
   { const cw = $("cmpwin"); cw.querySelector(".win-x").addEventListener("click", () => cw.close());   // PTO-300: Compare in the header opens the plans
     cw.addEventListener("click", ev => { if (ev.target === cw) cw.close(); }); cw.addEventListener("close", () => $("cmp-b").focus());
     $("cmp-b").addEventListener("click", () => { $("menu").hidden = true; $("menu-b").setAttribute("aria-expanded", "false"); cw.showModal(); }); }
@@ -2069,6 +2069,8 @@ function openReq(at = "hr") { fillReq(); renderSum(); $("req-msg").textContent =
   const w = $("reqwin"); if (w.showModal) w.showModal(); else w.setAttribute("open", "");
 }
 $("sumpd").addEventListener("click", () => openReq("me"));
+$("calc-hr").addEventListener("click", () => openReq("hr")); $("calc-me").addEventListener("click", () => openReq("me"));   // PTO-400 (Lief, chat 87)
+$("title-a").addEventListener("click", ev => { ev.preventDefault(); location.reload(); });   // PTO-401 (Lief, chat 87): reload where the page is served
 $("about-ver").textContent = BUILD;   // PTO-369 (Lief, chat 79): the version in About   // PTO-320: opens on PTO Request Details
 let REQ_FROM = null;
 const printOff = () => { document.body.classList.remove("printreq"); delete document.body.dataset.ps; };
@@ -2390,14 +2392,13 @@ $("theme").addEventListener("click", () => { ROOT.dataset.theme = isDark() ? "li
 // The greyed entries (aria-disabled) do nothing until v0.9. Dark Mode left the menu at chat 66 (PTO-113): the toggle beside it carries it.
 { const B = $("menu-b"), M = $("menu"), items = () => [...M.querySelectorAll('[role="menuitem"]')].filter(b => b.offsetParent !== null);
   // PTO-047 (Lief, chat 83): Print opens its three entries under it, in the list; a keyboard lands on the first
-  const prt = on => { $("menu-print-g").hidden = !on; $("menu-print").setAttribute("aria-expanded", on); };
-  $("menu-print").addEventListener("click", ev => { const on = $("menu-print-g").hidden; prt(on); if (on && !ev.detail) $("menu-pr-hr").focus(); else $("menu-print").focus(); });
+
   // PTO-374 (Lief, chat 79): Contact & Privacy and About open under their entry; one at a time; the entry keeps the focus and closes it
   const PANES = ["menu-priv", "menu-about"];
   const pane = (id, on) => { const b = $(id), p = $(id + "-p"); p.hidden = !on; b.setAttribute("aria-expanded", on); };
   const panesShut = () => PANES.forEach(id => pane(id, false));
-  const shut = focus => { if (M.hidden) return; M.hidden = true; B.setAttribute("aria-expanded", "false"); panesShut(); prt(false); if (focus) B.focus(); };
-  const open = (first = true) => { if (first) { panesShut(); prt(false); } M.hidden = false; B.setAttribute("aria-expanded", "true"); if (first) items()[0].focus(); };
+  const shut = focus => { if (M.hidden) return; M.hidden = true; B.setAttribute("aria-expanded", "false"); panesShut(); if (focus) B.focus(); };
+  const open = (first = true) => { if (first) { panesShut(); } M.hidden = false; B.setAttribute("aria-expanded", "true"); if (first) items()[0].focus(); };
   const show = id => { const on = $(id + "-p").hidden; panesShut(); if (on) pane(id, true); $(id).focus(); };
   PANES.forEach(id => $(id).addEventListener("click", () => show(id)));
   // the attributions open below their line, which keeps the focus
