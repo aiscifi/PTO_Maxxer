@@ -76,6 +76,7 @@
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.45; }
 .wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 18px 40px; max-width: 1760px; margin: 0 auto; }
 h1, h2, h3, h4 { font-family: var(--f-display); text-wrap: balance; margin: 0; }
+#title-a { color: inherit; text-decoration: none; }   /* PTO-401 (Lief, chat 87): the title reloads the page */
 button, input, select { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 /* PTO-023 (A7, Lief, chat 83): the skip links take no space and show nothing until a keyboard focuses one */
@@ -219,13 +220,14 @@ button, input, select { font: inherit; color: inherit; }
   .strip { padding: 8px; }
   .left, .main { padding: 8px 4px 32px 8px; }
   .ltabs { box-shadow: 0 -8px 0 0 var(--bg); }   /* PTO-395 (Lief, chat 86): the pane's 8px inside the outline, above the sticky tabs, hides what scrolls there */
-  /* PTO-395 (Lief, chat 86): an open drop hangs from the group outline under its box, in the outline's line, so it reads as part of the box.
-     placeDrops() sets its top on the outline's line; the drop's surface covers that stretch of it. */
-  .strip .panel details[open] > .drop { border: 2px solid var(--muted); border-top: 0; border-radius: 0 0 10px 10px; }
 }
-/* PTO-396 (Lief, chat 86): the first-load cue, a passing outline in the focus blue; an outline takes no space */
-@keyframes cue { 0% { outline-color: transparent; } 19%, 69% { outline-color: var(--focus); } 100% { outline-color: transparent; } }
-.cue { outline: 3px solid transparent; outline-offset: 3px; animation: cue 1300ms ease both; animation-delay: var(--cue-d, 0ms); }
+/* PTO-396 (Lief, chat 87): a box the pointer is over, or that holds the focus, takes the 2px --focus outline of PTO-395's open drop;
+   a hover on its title shows #hovtip, what to do there (the menu's surface, 13px) */
+:is(.strip > .panel, #auto, #p-max):is(:hover, :focus-within) { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }
+.pht[data-tip] { cursor: help; }
+#hovtip { position: fixed; z-index: 60; max-width: 300px; padding: 8px 10px; font-size: 13px; font-weight: 400; line-height: 1.4; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,.14); pointer-events: none; }
+#hovtip[hidden] { display: none; }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; min-width: 0; }
 .panel > h2, .ph { font-size: 15px; font-weight: 700; display: flex; justify-content: flex-start; align-items: baseline; gap: 8px; position: relative; }
 .ph small, .panel > h2 small { font-family: var(--f-body); font-weight: 500; font-size: 12px; color: var(--muted); }
@@ -312,8 +314,8 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
    without opening anything. Real radios underneath, so arrow keys and screen readers work. */
 .pkgs { display: flex; gap: 6px; margin: 8px 0 2px; }   /* PTO-385 (Lief, chat 82): separate boxes, the PTO Days cells' shape (6px apart, radius 6px, 28px high) */
 .pkgs input { position: absolute; opacity: 0; width: 0; height: 0; }
-.pkgs label { flex: 1 1 0; display: flex; align-items: center; justify-content: center; box-sizing: border-box; height: 28px; padding: 0 4px; font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
-.pkgs label:hover { color: var(--ink); background: var(--bg); }
+.pkgs label, .pkgs > button { flex: 1 1 0; display: flex; align-items: center; justify-content: center; box-sizing: border-box; height: 28px; padding: 0 4px; font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
+.pkgs > button { font-family: inherit; } .pkgs label:hover, .pkgs > button:hover { color: var(--ink); background: var(--bg); }
 .pkgs input:checked + label { background: var(--pick); color: var(--ink); font-weight: 700; box-shadow: inset 0 0 0 2px var(--ink); }
 .pkgs input:focus-visible + label { outline: 2px solid var(--focus); outline-offset: 1px; }
 #legal { display: flex; flex-direction: column; margin-top: 6px; max-height: 460px; overflow-y: auto; scrollbar-gutter: stable; padding-right: 4px; } /* id, not .legal: holiday cells also carry .legal */
@@ -935,7 +937,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .strip > .panel > summary { cursor: default; }   /* a box does not fold: its title is a title */
 .strip .meter { gap: 4px; }
 .strip .mgrp .myr { margin-top: 6px; padding-top: 4px; line-height: 1.2; }   /* the next year's line and year, as compact as they can be */
-.strip .pkgs { margin-top: 8px; }
+.strip .pkgs { margin-top: 8px; } .strip .calcp { margin: 8px 0 0; }   /* PTO-400: the pills' foot level with the folds' */
 .strip #legal { max-height: none; overflow: visible; padding-right: 0; margin-top: 0; }
 /* PTO Calculations: three figures across, each label under its figure */
 .strip #sumpd { margin-top: 8px; min-height: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px 8px; padding: 6px 4px; text-align: center; }   /* PTO-395: 4px at the sides (8px until v2.0.l): the group outline takes 20px; the note keeps two lines from 1420px */
@@ -955,6 +957,10 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .strip .drop { display: none; }
 .strip details[open] > .drop { display: block; position: fixed; z-index: 40; top: var(--dt, 0); left: var(--dl, 0); width: var(--dw, 300px); max-height: var(--dh, 60vh); overflow-y: auto;
   padding: 6px 14px 10px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 8px 24px rgba(0,0,0,.14); }
+/* PTO-395 (Lief, chat 87): while its drop is open a box and its drop share one 2px --focus outline: the box's 1px line turns blue with a
+   1px ring outside it, its foot square; the drop hangs from the box's foot, 1px wider each side, with no top line (placeDrops()). */
+.strip > .panel:has(details[open] > .drop) { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.strip details[open] > .drop { border: 2px solid var(--focus); border-top: 0; border-radius: 0 0 var(--r) var(--r); }
 .strip .oshift .drop .spills { margin-top: 4px; }
 .strip .lfold .drop label:first-of-type { border-top: none; }
 .sttag { display: inline-block; margin-right: 6px; padding: 0 4px; border: 1px solid var(--line); border-radius: 4px; font-size: 10px; font-weight: 700; line-height: 15px; color: var(--muted); }   /* PTO-386: a row the state added */
@@ -1092,7 +1098,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 </defs></svg>
 <div class="wrap">
   <header class="mast">
-    <div class="brand"><h1 id="title">PTO Maxxer</h1></div>   <!-- PTO-346 (chat 73): no version label on the page -->
+    <div class="brand"><h1 id="title"><a href="/" id="title-a" title="Reload the page">PTO Maxxer</a></h1></div>   <!-- PTO-346 (chat 73): no version label on the page -->
     <!-- PTO-388 (Lief, chat 84): Country and State / Region in the header. Country is a placeholder until PTO-386; the state field and its
          Add / Clear came from Employer Holidays' State Specific Holidays fold; the state's own days drop under the field while it has the focus -->
     <div class="mreg" id="mreg">
@@ -1111,12 +1117,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <div class="menu-l" role="menu" aria-label="Menu">
         <button type="button" role="menuitem" id="menu-save" aria-haspopup="dialog" title="Save your three plans and the theme to a file">Save As</button>
         <button type="button" role="menuitem" id="menu-open" aria-haspopup="dialog" title="Open plans saved to a file; they replace the three plans here">Open</button>
-        <button type="button" role="menuitem" id="menu-print" aria-expanded="false" aria-controls="menu-print-g" title="The HR request, the event plan or the calendar, to copy, save or print">Print</button>
-        <div class="msub" id="menu-print-g" role="group" aria-label="Print" hidden>   <!-- PTO-047 (Lief, chat 83): Print's three entries, under it -->
-          <button type="button" role="menuitem" id="menu-pr-hr" aria-haspopup="dialog" title="The request to send HR, to copy or print">HR Request</button>
-          <button type="button" role="menuitem" id="menu-pr-me" aria-haspopup="dialog" title="Each break: its dates, its PTO days and its events, to copy or print">Event Plan</button>
-          <button type="button" role="menuitem" id="menu-pr-cal" aria-haspopup="dialog" title="The plan as a calendar picture, to save, share or print">Calendar</button>
-        </div>
+        <button type="button" role="menuitem" id="menu-print" aria-haspopup="dialog" title="The plan as a full-year calendar, to save, share or print">Print</button>   <!-- PTO-400 (Lief, chat 87): the calendar only; HR Request and Event Plan are pills in PTO Calculations -->
         <button type="button" role="menuitem" id="menu-exp" aria-haspopup="dialog" title="Your breaks as a calendar file">Export</button>
         <button type="button" role="menuitem" id="menu-tip" data-href="https://ko-fi.com/ptomaxxer" title="Buy me a coffee on Ko-fi (opens a new tab)">Buy me a Coffee<small>Ko-fi <svg class="i ext" aria-hidden="true"><use href="#i-ext"/></svg></small></button>   <!-- PTO-045 (Lief, chat 79): a plain link to Ko-fi; PTO-375: renamed, the new-tab mark -->
         <button type="button" role="menuitem" id="menu-priv" aria-expanded="false" aria-controls="menu-priv-p">Privacy</button>   <!-- PTO-025 (Lief, chat 70): Privacy Policy until v0.8.64 -->
@@ -1178,7 +1179,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
   <div class="strip" id="strip" role="region" aria-label="Your PTO settings">
       <!-- PTO-303 (Lief, chat 66): its accrual fold is PTO Accruals in Advanced. PTO-371 (Lief, chat 82): PTO Days heads the Basic tab -->
       <details class="panel" id="p-days" open>
-        <summary><h2 class="ph"><span class="pht"><span id="h-days">PTO Days</span></span><span class="sctl phr"><button type="button" class="sdef" id="pdef" title="Reset PTO Days: clear every PTO day on the calendar, and put Available, Carryover and Days to Use back as the page opens">Reset</button></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht" data-tip="Start here. Enter the PTO days you have this year and any you carry over. Earn PTO each payday? Open PTO Accruals."><span id="h-days">PTO Days</span></span><span class="sctl phr"><button type="button" class="sdef" id="pdef" title="Reset PTO Days: clear every PTO day on the calendar, and put Available, Carryover and Days to Use back as the page opens">Reset</button></span></h2></summary>
         <div class="meter" id="meter" role="group" aria-label="PTO balance"></div>
         <p class="pnote" id="pin-startn" hidden></p>
         <!-- PTO-390 (Lief, chat 84): PTO Accruals is a fold of PTO Days, as Other Shifts and the year holidays (a panel in Advanced until v2.0.c) -->
@@ -1199,7 +1200,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         </details>
         </details>
       <details class="panel" id="p-sched" open>
-        <summary><h2 class="ph"><span class="pht"><span id="h-sched">Your Schedule</span></span><span class="sctl phr"><button type="button" class="swapwk" id="swapwk" title="Swap the two weeks" aria-label="Swap the two weeks">&#8645;</button><button type="button" class="sdef" id="sdef" title="Put Your Schedule back to the schedule the page opens with">Reset</button></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht" data-tip="Mark the days you work; a crossed-out day is a day off. On a 9/80, 4/4 or other rotation? Open Other Shifts."><span id="h-sched">Your Schedule</span></span><span class="sctl phr"><button type="button" class="swapwk" id="swapwk" title="Swap the two weeks" aria-label="Swap the two weeks">&#8645;</button><button type="button" class="sdef" id="sdef" title="Put Your Schedule back to the schedule the page opens with">Reset</button></span></h2></summary>
         <div class="week" id="week"></div>
         <div class="week week2" id="week2" hidden></div>
         <details class="oshift" id="oshift">
@@ -1217,7 +1218,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 
       <!-- PTO-290 (Lief, chat 63): Employer Holidays after Your Schedule; each year's list and Your State are folds -->
       <details class="panel" id="p-legal" open>
-        <summary><h2 class="ph"><span class="pht"><span id="h-legal">Employer Holidays</span></span><span class="sctl phr"><button type="button" class="sdef" id="hdef" title="Put Employer Holidays back to Federal with no state, as the page opens">Reset</button></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht" data-tip="Pick the holiday set your employer gives you. Add your state's days in the State field at the top. Open the holiday list to turn single days on or off."><span id="h-legal">Employer Holidays</span></span><span class="sctl phr"><button type="button" class="sdef" id="hdef" title="Put Employer Holidays back to Federal with no state, as the page opens">Reset</button></span></h2></summary>
         <div class="pkgs" id="hpkg" role="group" aria-label="Employer holiday package"></div>
         <div class="legal" id="legal"></div>
       </details>
@@ -1225,8 +1226,9 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 
       <!-- PTO-388 (Lief, chat 84): out of PTO Days into a box of its own; each figure's label under it -->
       <details class="panel" id="p-calc" open>
-        <summary><h2 class="ph"><span class="pht"><span id="h-calc">PTO Calculations</span></span><span class="sctl phr"><button type="button" class="sdef" id="calcdef" title="Reset All: put every value in the tool back to its default (this plan only; the other plans and the theme stay)">Reset All</button></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht" data-tip="Your plan's totals: days off, breaks and days off per PTO day. HR Request and Event Plan open the plan to copy or print."><span id="h-calc">PTO Calculations</span></span><span class="sctl phr"><button type="button" class="sdef" id="calcdef" title="Reset All: put every value in the tool back to its default (this plan only; the other plans and the theme stay)">Reset All</button></span></h2></summary>
         <button type="button" class="sumline sumbtn" id="sumpd" title="Open Event Plan"></button>   <!-- PTO-320 (Lief, chat 68): the summary of PTO Request Details; a click opens the Print window there -->
+        <div class="pkgs calcp" role="group" aria-label="Print"><button type="button" id="calc-hr" aria-haspopup="dialog" title="The request to send HR, to copy or print">HR Request</button><button type="button" id="calc-me" aria-haspopup="dialog" title="Each break: its dates, its PTO days and its events, to copy or print">Event Plan</button></div>   <!-- PTO-400 (Lief, chat 87): out of the Print menu -->
       </details>
   </div>
 
@@ -1243,12 +1245,12 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
       <!-- PTO-315 (Lief, chat 68): Auto Maxxer and PTO Maxxer are panels of their own, each with its Reset (one panel with folds since PTO-291).
            PTO Maxxer holds the cards; the first year has no divider, each later year shown has a divider with its year (p-sug<year>, made by the script) -->
       <details class="panel auto" data-g="max" id="auto" open>
-        <summary><h2 class="ph"><span class="pht"><span id="h-auto">Auto Maxxer</span></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht" data-tip="Pick a strategy and Auto Maxxer places your PTO days for you; pick it again to undo. The slider sets how many days it uses."><span id="h-auto">Auto Maxxer</span></span></h2></summary>
         <div class="ypills au4" id="au-strat" role="group" aria-label="Strategy"></div>
         <div class="aun" id="au-ns"></div>
       </details>
       <details class="panel" data-g="max" id="p-max" open>
-        <summary><h2 class="ph"><span class="pht"><span id="h-max">PTO Maxxer</span></span><span class="sctl phr"><button type="button" class="sdef" id="adef" title="Reset PTO Maxxer: remove every PTO day placed in the years shown">Reset</button></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht" data-tip="Your breaks, one card each. Click a card's center to take its day off, its chevrons to stretch the break. Click a center again to release that break's PTO days."><span id="h-max">PTO Maxxer</span></span><span class="sctl phr"><button type="button" class="sdef" id="adef" title="Reset PTO Maxxer: remove every PTO day placed in the years shown">Reset</button></span></h2></summary>
       </details>
       </div>
 
@@ -1397,7 +1399,7 @@ const META={"years": [2027, 2028], "leadIn": {"i": -1, "name": "New Year's Eve"}
 // PTO-009: three scenarios and the theme are kept in this browser's localStorage. Nothing leaves the browser.
 // Several years in a row (META.years); day numbers count from Jan 1 of the first. Lead-in day before, lead-out days after: view only.
 // PTO-205: the publish label, written in by build/scripts/assemble.py from PTO_LABEL (tools/publish-prep). A build without one, the page test included, reads "dev".
-const BUILD_RAW = "v2.0.m", BUILD = BUILD_RAW[0] === "/" ? "dev" : BUILD_RAW;   // PTO-346: not shown on the page; publish-prep and tools/deploy check the label here
+const BUILD_RAW = "v2.0.o", BUILD = BUILD_RAW[0] === "/" ? "dev" : BUILD_RAW;   // PTO-346: not shown on the page; publish-prep and tools/deploy check the label here
 const YEARS = META.years, YEAR = YEARS[0], YLAST = YEARS[YEARS.length - 1];
 const D0 = new Date(YEAR, 0, 1);
 const NDAYS = Math.round((new Date(YLAST + 1, 0, 1) - D0) / 864e5), LEADOUT = META.leadOut;
@@ -2408,13 +2410,13 @@ const usNone = () => { US_CAL.clear(); for (const h of BANK) { S.bank[h.id] = fa
 // PTO-388 (Lief, chat 84): the settings row. Its boxes do not fold. Other Shifts and each year's holidays drop under their box, one at a
 // time, fixed so the box's scrolling does not cut them: placeDrops() sets each box's --dt, --dl, --dw and --dh. Escape or a click
 // outside closes the open one; a sideways scroll of the row or a resize places it again.
-function placeDrops() { const sb = $("strip").getBoundingClientRect().bottom;   // PTO-395: from 901px a drop hangs from the group outline's line (2px)
-  for (const b of $("strip").children) { const r = b.getBoundingClientRect(), t = NARROW.matches ? r.bottom + 6 : sb - 2;
-  b.style.setProperty("--dt", t + "px"); b.style.setProperty("--dl", r.left + "px"); b.style.setProperty("--dw", r.width + "px"); b.style.setProperty("--dh", Math.max(160, innerHeight - t - 16) + "px"); } }
+function placeDrops() {   // PTO-395 (Lief, chat 87): a drop hangs from its box's foot, 1px wider each side, inside one blue outline with it
+  for (const b of $("strip").children) { const r = b.getBoundingClientRect(), t = r.bottom - 1;
+  b.style.setProperty("--dt", t + "px"); b.style.setProperty("--dl", r.left - 1 + "px"); b.style.setProperty("--dw", r.width + 2 + "px"); b.style.setProperty("--dh", Math.max(160, innerHeight - t - 16) + "px"); } }
 { const ST_ = $("strip"), openDrops = () => [...ST_.querySelectorAll(".oshift[open], .lfold[open]")];
   for (const sm of ST_.querySelectorAll(":scope > .panel > summary")) sm.addEventListener("click", ev => ev.preventDefault());
   ST_.addEventListener("toggle", ev => { const d = ev.target; if (!d.open || !d.matches?.(".oshift, .lfold")) return; placeDrops(); for (const o of openDrops()) if (o !== d) o.open = false; }, true);
-  document.addEventListener("pointerdown", ev => { for (const o of openDrops()) if (!o.contains(ev.target) && !(o.matches(".lfold") && ev.target.closest?.("#hpkg"))) o.open = false; });   // PTO-391 (Lief, chat 84): a package pill keeps the holiday list open
+  document.addEventListener("pointerdown", ev => { for (const o of openDrops()) if (!o.closest(".panel").contains(ev.target)) o.open = false; });   // PTO-391, PTO-399 (Lief, chats 84, 87): work in a drop's own box keeps it open
   document.addEventListener("keydown", ev => { if (ev.key !== "Escape") return; const o = openDrops(); if (!o.length) return; for (const d of o) { d.open = false; d.querySelector("summary").focus(); } });
   ST_.addEventListener("scroll", placeDrops, { passive: true }); addEventListener("resize", placeDrops); placeDrops(); }
 // The fixed header of the Events tab: each piece sticks just under the one above it.
@@ -2436,7 +2438,7 @@ addEventListener("resize", fixTops); $("p-cats").addEventListener("toggle", fixT
   $("menu-save").addEventListener("click", () => { shut(); diskSave(); });
   $("menu-open").addEventListener("click", () => { shut(); $("disk-file").value = ""; $("disk-file").click(); });
   $("menu-tip").addEventListener("click", ev => { shut(); window.open(ev.currentTarget.dataset.href, "_blank", "noopener,noreferrer"); });   // PTO-045 (Lief, chat 79): Ko-fi in a new tab; nothing is sent from the page
-  for (const [id, k] of [["menu-pr-hr", "hr"], ["menu-pr-me", "me"], ["menu-pr-cal", "cal"]]) $(id).addEventListener("click", () => { shut(); openReq(k); });   // PTO-047 (Lief, chat 83): Print's three entries; PTO-113: the Print window
+  $("menu-print").addEventListener("click", () => { shut(); openReq("cal"); });   // PTO-400 (Lief, chat 87): Print makes the full-year calendar only
   { const cw = $("cmpwin"); cw.querySelector(".win-x").addEventListener("click", () => cw.close());   // PTO-300: Compare in the header opens the plans
     cw.addEventListener("click", ev => { if (ev.target === cw) cw.close(); }); cw.addEventListener("close", () => $("cmp-b").focus());
     $("cmp-b").addEventListener("click", () => { $("menu").hidden = true; $("menu-b").setAttribute("aria-expanded", "false"); cw.showModal(); }); }
@@ -3463,6 +3465,8 @@ function openReq(at = "hr") { fillReq(); renderSum(); $("req-msg").textContent =
   const w = $("reqwin"); if (w.showModal) w.showModal(); else w.setAttribute("open", "");
 }
 $("sumpd").addEventListener("click", () => openReq("me"));
+$("calc-hr").addEventListener("click", () => openReq("hr")); $("calc-me").addEventListener("click", () => openReq("me"));   // PTO-400 (Lief, chat 87)
+$("title-a").addEventListener("click", ev => { ev.preventDefault(); location.reload(); });   // PTO-401 (Lief, chat 87): reload where the page is served
 $("about-ver").textContent = BUILD;   // PTO-369 (Lief, chat 79): the version in About   // PTO-320: opens on PTO Request Details
 let REQ_FROM = null;
 const printOff = () => { document.body.classList.remove("printreq"); delete document.body.dataset.ps; };
@@ -3784,14 +3788,13 @@ $("theme").addEventListener("click", () => { ROOT.dataset.theme = isDark() ? "li
 // The greyed entries (aria-disabled) do nothing until v0.9. Dark Mode left the menu at chat 66 (PTO-113): the toggle beside it carries it.
 { const B = $("menu-b"), M = $("menu"), items = () => [...M.querySelectorAll('[role="menuitem"]')].filter(b => b.offsetParent !== null);
   // PTO-047 (Lief, chat 83): Print opens its three entries under it, in the list; a keyboard lands on the first
-  const prt = on => { $("menu-print-g").hidden = !on; $("menu-print").setAttribute("aria-expanded", on); };
-  $("menu-print").addEventListener("click", ev => { const on = $("menu-print-g").hidden; prt(on); if (on && !ev.detail) $("menu-pr-hr").focus(); else $("menu-print").focus(); });
+
   // PTO-374 (Lief, chat 79): Contact & Privacy and About open under their entry; one at a time; the entry keeps the focus and closes it
   const PANES = ["menu-priv", "menu-about"];
   const pane = (id, on) => { const b = $(id), p = $(id + "-p"); p.hidden = !on; b.setAttribute("aria-expanded", on); };
   const panesShut = () => PANES.forEach(id => pane(id, false));
-  const shut = focus => { if (M.hidden) return; M.hidden = true; B.setAttribute("aria-expanded", "false"); panesShut(); prt(false); if (focus) B.focus(); };
-  const open = (first = true) => { if (first) { panesShut(); prt(false); } M.hidden = false; B.setAttribute("aria-expanded", "true"); if (first) items()[0].focus(); };
+  const shut = focus => { if (M.hidden) return; M.hidden = true; B.setAttribute("aria-expanded", "false"); panesShut(); if (focus) B.focus(); };
+  const open = (first = true) => { if (first) { panesShut(); } M.hidden = false; B.setAttribute("aria-expanded", "true"); if (first) items()[0].focus(); };
   const show = id => { const on = $(id + "-p").hidden; panesShut(); if (on) pane(id, true); $(id).focus(); };
   PANES.forEach(id => $(id).addEventListener("click", () => show(id)));
   // the attributions open below their line, which keeps the focus
@@ -4286,20 +4289,17 @@ $("swapwk").addEventListener("click", () => { if (S.week2) { [S.weekOff, S.week2
 prune(); buildYear(); buildViewPills(); viewYears([YEAR]); buildPkg(); buildInputs(); buildAuto(); renderStart(); renderSchedule(); renderPersonal(); renderTree(); selDay = homeDay(); rove(CELLS.get(selDay)); ptoChanged();
 scnInit();
 if (NARROW.matches) goPane("cal", true);   // PTO-348 (Lief, chat 76): a phone opens on the Calendar pane (on PTO Maxxer until v1.0.b, PTO-114); from 901px the page opens on PTO Maxxer as before
-// PTO-396 (Lief, chat 86): on the first load a passing outline (the focus blue) shows the order of input: PTO Days, Your Schedule,
-// Employer Holidays, Auto Maxxer, PTO Maxxer, left to right, about 4s in all. It never takes the focus or space and stops at the first
-// click, key or typing. Played once in this browser (the flag is written when it plays); not on a phone (<901px) or under reduced motion.
-(function cue() {
-  const KEY = "pto-planner.cue.v1", IDS = ["p-days", "p-sched", "p-legal", "auto", "p-max"], STEP = 675, LEN = 1300;
-  let seen = null; try { seen = localStorage.getItem(KEY); } catch (e) {}
-  if (seen || NARROW.matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  try { localStorage.setItem(KEY, "1"); } catch (e) {}
-  const els = IDS.map(id => $(id)).filter(Boolean), EV = ["pointerdown", "keydown", "input", "wheel"];
-  const stop = () => { clearTimeout(t); els.forEach(e => { e.classList.remove("cue"); e.style.removeProperty("--cue-d"); }); EV.forEach(n => removeEventListener(n, stop, true)); };
-  els.forEach((e, k) => { e.style.setProperty("--cue-d", k * STEP + "ms"); e.classList.add("cue"); });
-  EV.forEach(n => addEventListener(n, stop, { capture: true, passive: true }));
-  const t = setTimeout(stop, (els.length - 1) * STEP + LEN + 100);
-})();
+// PTO-396 (Lief, chat 87): the cascade is gone. A hover on a box's title shows what to do there: one tip, fixed (the settings row's
+// boxes scroll and would cut it), under the title, after 250ms; it goes when the pointer leaves the title.
+{ const tip = document.createElement("div"); tip.id = "hovtip"; tip.setAttribute("role", "tooltip"); tip.hidden = true; document.body.appendChild(tip);
+  let tm = 0;
+  const hide = () => { clearTimeout(tm); tip.hidden = true; };
+  for (const el of document.querySelectorAll(".pht[data-tip]")) {
+    el.addEventListener("pointerenter", () => { clearTimeout(tm); tm = setTimeout(() => { const r = el.getBoundingClientRect();
+      tip.textContent = el.dataset.tip; tip.hidden = false;
+      const w = tip.offsetWidth, x = Math.max(8, Math.min(r.left, innerWidth - w - 8)); tip.style.left = x + "px"; tip.style.top = r.bottom + 6 + "px"; }, 250); });
+    el.addEventListener("pointerleave", hide); }
+  addEventListener("scroll", hide, true); addEventListener("pointerdown", hide, true); }
 </script>
 </body>
 </html>
