@@ -204,9 +204,13 @@ button, input, select { font: inherit; color: inherit; }
   .left, .main { padding: 8px 4px 32px 8px; }
   .ltabs { box-shadow: 0 -8px 0 0 var(--bg); }   /* PTO-395 (Lief, chat 86): the pane's 8px inside the outline, above the sticky tabs, hides what scrolls there */
 }
-/* PTO-396 (Lief, chat 86): the first-load cue, a passing outline in the focus blue; an outline takes no space */
-@keyframes cue { 0% { outline-color: transparent; } 19%, 69% { outline-color: var(--focus); } 100% { outline-color: transparent; } }
-.cue { outline: 3px solid transparent; outline-offset: 3px; animation: cue 1300ms ease both; animation-delay: var(--cue-d, 0ms); }
+/* PTO-396 (Lief, chat 87): a box the pointer is over, or that holds the focus, takes the 2px --focus outline of PTO-395's open drop;
+   a hover on its title shows #hovtip, what to do there (the menu's surface, 13px) */
+:is(.strip > .panel, #auto, #p-max):is(:hover, :focus-within) { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }
+.pht[data-tip] { cursor: help; }
+#hovtip { position: fixed; z-index: 60; max-width: 300px; padding: 8px 10px; font-size: 13px; font-weight: 400; line-height: 1.4; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,.14); pointer-events: none; }
+#hovtip[hidden] { display: none; }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; min-width: 0; }
 .panel > h2, .ph { font-size: 15px; font-weight: 700; display: flex; justify-content: flex-start; align-items: baseline; gap: 8px; position: relative; }
 .ph small, .panel > h2 small { font-family: var(--f-body); font-weight: 500; font-size: 12px; color: var(--muted); }
@@ -1158,7 +1162,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
   <div class="strip" id="strip" role="region" aria-label="Your PTO settings">
       <!-- PTO-303 (Lief, chat 66): its accrual fold is PTO Accruals in Advanced. PTO-371 (Lief, chat 82): PTO Days heads the Basic tab -->
       <details class="panel" id="p-days" open>
-        <summary><h2 class="ph"><span class="pht"><span id="h-days">PTO Days</span></span><span class="sctl phr"><button type="button" class="sdef" id="pdef" title="Reset PTO Days: clear every PTO day on the calendar, and put Available, Carryover and Days to Use back as the page opens">Reset</button></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht" data-tip="Start here. Enter the PTO days you have this year and any you carry over. Earn PTO each payday? Open PTO Accruals."><span id="h-days">PTO Days</span></span><span class="sctl phr"><button type="button" class="sdef" id="pdef" title="Reset PTO Days: clear every PTO day on the calendar, and put Available, Carryover and Days to Use back as the page opens">Reset</button></span></h2></summary>
         <div class="meter" id="meter" role="group" aria-label="PTO balance"></div>
         <p class="pnote" id="pin-startn" hidden></p>
         <!-- PTO-390 (Lief, chat 84): PTO Accruals is a fold of PTO Days, as Other Shifts and the year holidays (a panel in Advanced until v2.0.c) -->
@@ -1179,7 +1183,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         </details>
         </details>
       <details class="panel" id="p-sched" open>
-        <summary><h2 class="ph"><span class="pht"><span id="h-sched">Your Schedule</span></span><span class="sctl phr"><button type="button" class="swapwk" id="swapwk" title="Swap the two weeks" aria-label="Swap the two weeks">&#8645;</button><button type="button" class="sdef" id="sdef" title="Put Your Schedule back to the schedule the page opens with">Reset</button></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht" data-tip="Mark the days you work; a crossed-out day is a day off. On a 9/80, 4/4 or other rotation? Open Other Shifts."><span id="h-sched">Your Schedule</span></span><span class="sctl phr"><button type="button" class="swapwk" id="swapwk" title="Swap the two weeks" aria-label="Swap the two weeks">&#8645;</button><button type="button" class="sdef" id="sdef" title="Put Your Schedule back to the schedule the page opens with">Reset</button></span></h2></summary>
         <div class="week" id="week"></div>
         <div class="week week2" id="week2" hidden></div>
         <details class="oshift" id="oshift">
@@ -1197,7 +1201,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 
       <!-- PTO-290 (Lief, chat 63): Employer Holidays after Your Schedule; each year's list and Your State are folds -->
       <details class="panel" id="p-legal" open>
-        <summary><h2 class="ph"><span class="pht"><span id="h-legal">Employer Holidays</span></span><span class="sctl phr"><button type="button" class="sdef" id="hdef" title="Put Employer Holidays back to Federal with no state, as the page opens">Reset</button></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht" data-tip="Pick the holiday set your employer gives you. Add your state's days in the State field at the top. Open the holiday list to turn single days on or off."><span id="h-legal">Employer Holidays</span></span><span class="sctl phr"><button type="button" class="sdef" id="hdef" title="Put Employer Holidays back to Federal with no state, as the page opens">Reset</button></span></h2></summary>
         <div class="pkgs" id="hpkg" role="group" aria-label="Employer holiday package"></div>
         <div class="legal" id="legal"></div>
       </details>
@@ -1205,7 +1209,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 
       <!-- PTO-388 (Lief, chat 84): out of PTO Days into a box of its own; each figure's label under it -->
       <details class="panel" id="p-calc" open>
-        <summary><h2 class="ph"><span class="pht"><span id="h-calc">PTO Calculations</span></span><span class="sctl phr"><button type="button" class="sdef" id="calcdef" title="Reset All: put every value in the tool back to its default (this plan only; the other plans and the theme stay)">Reset All</button></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht" data-tip="Your plan's totals: days off, breaks and days off per PTO day. HR Request and Event Plan open the plan to copy or print."><span id="h-calc">PTO Calculations</span></span><span class="sctl phr"><button type="button" class="sdef" id="calcdef" title="Reset All: put every value in the tool back to its default (this plan only; the other plans and the theme stay)">Reset All</button></span></h2></summary>
         <button type="button" class="sumline sumbtn" id="sumpd" title="Open Event Plan"></button>   <!-- PTO-320 (Lief, chat 68): the summary of PTO Request Details; a click opens the Print window there -->
         <div class="pkgs calcp" role="group" aria-label="Print"><button type="button" id="calc-hr" aria-haspopup="dialog" title="The request to send HR, to copy or print">HR Request</button><button type="button" id="calc-me" aria-haspopup="dialog" title="Each break: its dates, its PTO days and its events, to copy or print">Event Plan</button></div>   <!-- PTO-400 (Lief, chat 87): out of the Print menu -->
       </details>
@@ -1224,12 +1228,12 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
       <!-- PTO-315 (Lief, chat 68): Auto Maxxer and PTO Maxxer are panels of their own, each with its Reset (one panel with folds since PTO-291).
            PTO Maxxer holds the cards; the first year has no divider, each later year shown has a divider with its year (p-sug<year>, made by the script) -->
       <details class="panel auto" data-g="max" id="auto" open>
-        <summary><h2 class="ph"><span class="pht"><span id="h-auto">Auto Maxxer</span></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht" data-tip="Pick a strategy and Auto Maxxer places your PTO days for you; pick it again to undo. The slider sets how many days it uses."><span id="h-auto">Auto Maxxer</span></span></h2></summary>
         <div class="ypills au4" id="au-strat" role="group" aria-label="Strategy"></div>
         <div class="aun" id="au-ns"></div>
       </details>
       <details class="panel" data-g="max" id="p-max" open>
-        <summary><h2 class="ph"><span class="pht"><span id="h-max">PTO Maxxer</span></span><span class="sctl phr"><button type="button" class="sdef" id="adef" title="Reset PTO Maxxer: remove every PTO day placed in the years shown">Reset</button></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht" data-tip="Your breaks, one card each. Click a card's center to take its day off, its chevrons to stretch the break. Click a center again to release that break's PTO days."><span id="h-max">PTO Maxxer</span></span><span class="sctl phr"><button type="button" class="sdef" id="adef" title="Reset PTO Maxxer: remove every PTO day placed in the years shown">Reset</button></span></h2></summary>
       </details>
       </div>
 

@@ -2893,17 +2893,14 @@ $("swapwk").addEventListener("click", () => { if (S.week2) { [S.weekOff, S.week2
 prune(); buildYear(); buildViewPills(); viewYears([YEAR]); buildPkg(); buildInputs(); buildAuto(); renderStart(); renderSchedule(); renderPersonal(); renderTree(); selDay = homeDay(); rove(CELLS.get(selDay)); ptoChanged();
 scnInit();
 if (NARROW.matches) goPane("cal", true);   // PTO-348 (Lief, chat 76): a phone opens on the Calendar pane (on PTO Maxxer until v1.0.b, PTO-114); from 901px the page opens on PTO Maxxer as before
-// PTO-396 (Lief, chat 86): on the first load a passing outline (the focus blue) shows the order of input: PTO Days, Your Schedule,
-// Employer Holidays, Auto Maxxer, PTO Maxxer, left to right, about 4s in all. It never takes the focus or space and stops at the first
-// click, key or typing. Played once in this browser (the flag is written when it plays); not on a phone (<901px) or under reduced motion.
-(function cue() {
-  const KEY = "pto-planner.cue.v1", IDS = ["p-days", "p-sched", "p-legal", "auto", "p-max"], STEP = 675, LEN = 1300;
-  let seen = null; try { seen = localStorage.getItem(KEY); } catch (e) {}
-  if (seen || NARROW.matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  try { localStorage.setItem(KEY, "1"); } catch (e) {}
-  const els = IDS.map(id => $(id)).filter(Boolean), EV = ["pointerdown", "keydown", "input", "wheel"];
-  const stop = () => { clearTimeout(t); els.forEach(e => { e.classList.remove("cue"); e.style.removeProperty("--cue-d"); }); EV.forEach(n => removeEventListener(n, stop, true)); };
-  els.forEach((e, k) => { e.style.setProperty("--cue-d", k * STEP + "ms"); e.classList.add("cue"); });
-  EV.forEach(n => addEventListener(n, stop, { capture: true, passive: true }));
-  const t = setTimeout(stop, (els.length - 1) * STEP + LEN + 100);
-})();
+// PTO-396 (Lief, chat 87): the cascade is gone. A hover on a box's title shows what to do there: one tip, fixed (the settings row's
+// boxes scroll and would cut it), under the title, after 250ms; it goes when the pointer leaves the title.
+{ const tip = document.createElement("div"); tip.id = "hovtip"; tip.setAttribute("role", "tooltip"); tip.hidden = true; document.body.appendChild(tip);
+  let tm = 0;
+  const hide = () => { clearTimeout(tm); tip.hidden = true; };
+  for (const el of document.querySelectorAll(".pht[data-tip]")) {
+    el.addEventListener("pointerenter", () => { clearTimeout(tm); tm = setTimeout(() => { const r = el.getBoundingClientRect();
+      tip.textContent = el.dataset.tip; tip.hidden = false;
+      const w = tip.offsetWidth, x = Math.max(8, Math.min(r.left, innerWidth - w - 8)); tip.style.left = x + "px"; tip.style.top = r.bottom + 6 + "px"; }, 250); });
+    el.addEventListener("pointerleave", hide); }
+  addEventListener("scroll", hide, true); addEventListener("pointerdown", hide, true); }
