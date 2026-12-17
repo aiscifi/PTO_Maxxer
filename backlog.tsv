@@ -12,6 +12,14 @@ PTO-396	UX	2.0		In progress	backlog	First load: a passing outline on PTO Days, Y
 PTO-399	UX	2.0		Done	backlog	PTO Days and Your Schedule drops stay open while the user works in their box, as Employer Holidays' does (PTO-391)				Lief, chat 87: added			
 PTO-400	UX	2.0		Done	backlog	HR Request and Event Plan as pills in PTO Calculations; Print makes the full-year calendar only				Lief, chat 87: added			
 PTO-401	UX	2.0		Done	backlog	Clicking the PTO Maxxer title reloads the page				Lief, chat 87: added			
+PTO-402	UX	2.0		Open	backlog	PTO Days' fold: 'Accruals Off' (same font), 'Accruals On' while an accrual pill is picked; was 'PTO Accruals'				Lief, chat 87: added			
+PTO-403	UX	2.0		Open	backlog	Employer Holidays' fold: '2027 Holiday List' for '2027 Holidays'				Lief, chat 87: added			
+PTO-404	UX	2.0		Open	backlog	Auto Maxxer: the line under the slider reads 'Use [N] days', present tense, for 'N Days Used'				Lief, chat 87: added			
+PTO-405	UX	2.0		Open	backlog	Remove the dividing line between the masthead and the sections				Lief, chat 87: added			
+PTO-406	UX	2.0		Open	backlog	Masthead: its pills, drop-down and input field one height and one outline style				Lief, chat 87: added			
+PTO-407	UX	2.0		Open	backlog	Advanced, Calendar: more space between the title and the pills; Specific Date renamed Future Date, its field the PTO Days field's shape and style; a Today pill				Lief, chat 87: added			
+PTO-408	UX	2.0		Open	backlog	Advanced, Blackout Dates: more space between the title and the pills and between the pills and the fields; the fields the PTO Days field's shape and style; Teacher or Manufacturer shows only the year picked (now both 2027 and 2028)				Lief, chat 87: added			
+PTO-409	UX	2.0		Open	backlog	Advanced, Personal Reminders: the field the PTO Days field's shape and style; the helper subtext becomes a tooltip				Lief, chat 87: added			
 PTO-035	Planner	2.1		Open	v2_3_features	Personal-date types + styling	Medium	Medium	S2	Birthday/anniversary/remembrance; quieter remembrance ring.	G6 Interaction	Low-Med	Medium
 PTO-056	UX	2.1		Open	v2_3_features	Optional guided first-run path over the dense grid	Low-Med	Medium	NEW8	Harvested from ptomaximizer (PTO-051, chat 7).	G7 Onboarding, accessibility and look	Medium	Medium
 PTO-150	Export	2.1		Open	v2_3_features	My plan PDF as a formatted plan with boxes and drawings	Medium	High		Lief, chat 30	G3 Sharing and output	Medium	Medium
@@ -22,6 +30,7 @@ PTO-239	UX	2.1		Open	v2_3_features	Cut-off event names in Day Details and the Ev
 PTO-299	UX	2.1		Open	v2_3_features	Brief user wizard or visually guided intro				Lief, chat 65. Bears on PTO-056 (guided first-run path; chat 10: no pop-ups, cues in the left pane)	G7 Onboarding, accessibility and look	Medium	Medium
 PTO-342	Planner	2.1		Open	v2_3_features	Check a trip: a typed first and last day, its PTO cost and days off, one click to take it; with PTO-212				Chat 75 project review (docs/reviews/project-review-1.0.md), F4. Lief, chat 75: added. Lief, chat 83: depends on PTO-212 and PTO-213 (right click and long press)	G6 Interaction	Med-High	Low-Med
 PTO-373	Export	2.1		Open	v2_3_features	Download all event data							
+PTO-410	Planner	2.1		Open	v2_3_features	Auto Maxxer: a Reset; picking a strategy again (or another control) plans a different set of days, not strictly chronological, so a strategy does not return the same days each time				Lief, chat 87: added as a V2.X feature; 2.1 taken as the nearest 2.x after 2.0. Changes Auto-plan (U1: picking the picked strategy again now undoes).			
 PTO-034	Release	2.2		Open	v2_3_features	PWA / TWA packaging	Low-Med	Medium	R7	Native rewrite not warranted	G8 Platform	Medium	Low-Med
 PTO-216	UX	2.2		Open	v2_3_features	Personal Reminders: a preloaded set of custom icons to choose from when adding a reminder day (cake for a birthday, heart for an anniversary, and the like)				Lief, chat 50	G6 Interaction	Low-Med	Low-Med
 PTO-312	UX	2.2		Open	v2_3_features	Calendar themes				Lief, chat 68	G7 Onboarding, accessibility and look	Low	Low-Med
