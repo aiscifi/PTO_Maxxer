@@ -103,7 +103,7 @@ button, input, select { font: inherit; color: inherit; }
 .mpane h3 { font-family: var(--f-body); font-size: 17px; font-weight: 700; text-transform: none; letter-spacing: 0; color: var(--ink); margin: 16px 0 6px; }
 .mpane h3:first-child { margin-top: 8px; }
 @media print { .mnav { display: none; } }
-.mast { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 20px; align-items: center; padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
+.mast { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 20px; align-items: center; padding-bottom: 10px; }   /* PTO-405 (Lief, chat 87): no line under the masthead (2px ink until v2.0.o) */
 /* PTO-009: scenario tabs. The segmented look is the holiday-package control's; the swap buttons are Clear all's. */
 /* The row shrinks before it wraps: 80px a tab is the floor, 98px the resting width. Below that the two buttons and the theme toggle drop to a second line. */
 .scn { display: flex; flex: 1 1 240px; max-width: 294px; min-width: 0; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
@@ -234,7 +234,8 @@ details.panel > summary { padding: 1px 0; border-radius: 4px; }
 details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
 .pht { display: flex; align-items: baseline; gap: 8px; min-width: 0; flex-wrap: wrap; }
-.pht > span { white-space: nowrap; }   /* the panel title never breaks: with two tallies beside it, "PTO Maxxer" wrapped to two lines */
+.pht > span { white-space: nowrap; }
+.strip .pht > span { white-space: normal; }   /* PTO-396 (Lief, chat 87): the numbered titles wrap in a narrow box rather than run under Reset */   /* the panel title never breaks: with two tallies beside it, "PTO Maxxer" wrapped to two lines */
 /* The -2px pull here made a collapsed panel 15px above its title and 13px below it -- measured,
    and the asymmetry Lief spotted. The title now sits centred in the card at 15px either side. */
 
@@ -705,7 +706,7 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .lg.pers { background: var(--surface); border: 2px solid var(--c-personal); }
 /* PTO-095: accrual (the Accruals fold in PTO Days since PTO-281), and paydays on the calendar */
 /* PTO-020, PTO-132: the Starting Date panel, and the balance on that date in PTO Days */
-.start-mode { grid-template-columns: repeat(var(--ny, 2), 1fr) 1.6fr; margin-top: 2px; }   /* PTO-204: a pill a year, then Specific Date */
+.start-mode { grid-template-columns: repeat(var(--ny, 2), 1fr) 1.15fr 1.9fr; margin-top: 10px; }   /* PTO-204: a pill a year, then Specific Date. PTO-407 (Lief, chat 87): then Today and Future Date; 10px under the title (2px until v2.0.o) */
 .start-mode button:disabled { opacity: .35; cursor: not-allowed; border-color: var(--line); color: var(--muted); }   /* PTO-204: the year after the window, inactive */
 /* PTO-338 (Lief, chat 76): Blackout Dates (Special PTO until v1.0.a). A line a break: name, first day, last day, the PTO pill (the reminder's), x. The left edge is the day's calendar color: teal uses PTO, violet costs none */
 .mlist { margin-top: 4px; } .mlist .mrow { border-left: 3px solid var(--leave); padding-left: 5px; } .mlist .mrow.pre { border-left-color: var(--pre); }
@@ -1015,6 +1016,24 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 @media print { .mreg { display: none; } }
 /* The Advanced tab holds the Advanced panels; the fold's own divider is not drawn there */
 #advf { margin-top: 0; } #advf > .divlab { display: none; } #advf > .advb { margin-top: 0; }
+/* PTO-407, 408, 409 (Lief, chat 87): Advanced's fields take PTO Days' field shape and style (PTO-389): 28px high, radius --r, a 1px line
+   outline on the surface, the body font at 12px bold in ink; a placeholder regular and muted. 10px between a title and its pills, and
+   between Blackout Dates' pills and its rows. */
+#st-in, #pers-date, #pers-name, .mlist .mrow input { box-sizing: border-box; height: 28px; padding-top: 0; padding-bottom: 0; border: 1px solid var(--line); border-radius: var(--r);
+  background: var(--surface); color: var(--ink); font-family: var(--f-body); font-size: 12px; font-weight: 700; letter-spacing: 0; }
+#st-in::placeholder, #pers-date::placeholder, #pers-name::placeholder, .mlist .mrow input::placeholder { font-weight: 400; color: var(--muted); }
+#st-in[aria-invalid="true"], #pers-date[aria-invalid="true"], .mlist .mrow input[aria-invalid="true"] { border-color: var(--warn); }
+#st-in { width: calc(9ch + 40px); padding-left: 9px; padding-right: 34px; }
+#st-today { width: 28px; border-radius: 0 calc(var(--r) - 1px) calc(var(--r) - 1px) 0; }
+#pers-date { width: calc(5ch + 42px); padding-left: 9px; padding-right: 28px; } #pers-name { padding-left: 9px; padding-right: 9px; }
+#pers-go { width: 26px; font-size: 15px; border-radius: 0 calc(var(--r) - 1px) calc(var(--r) - 1px) 0; }
+.mlist .mrow .mname { padding-left: 7px; padding-right: 7px; } .mlist .mrow .mdate { width: calc(8ch + 12px); padding-left: 2px; padding-right: 2px; }
+#p-special .mpills { margin-top: 10px; } #p-special .mlist { margin-top: 10px; } #p-pers .padd { margin-top: 10px; }
+/* PTO-406 (Lief, chat 87): the masthead's controls one height (38px, the icon pair's) and one outline (1px --field, radius --r): Country,
+   State / Province, Compare and the icon pair. Was 33px fields in --field at 4px beside 38px buttons in --line at 6px. */
+.mast .mreg #ctry, .mast .mreg .stsel input { height: 38px; border: 1px solid var(--field); border-radius: var(--r); }
+.mast .cmpb, .mast .mnav { border-color: var(--field); }
+.mast .nbtn + .nbtn { border-left-color: var(--field); }
 </style>
 </head>
 <body>
@@ -1162,12 +1181,12 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
   <div class="strip" id="strip" role="region" aria-label="Your PTO settings">
       <!-- PTO-303 (Lief, chat 66): its accrual fold is PTO Accruals in Advanced. PTO-371 (Lief, chat 82): PTO Days heads the Basic tab -->
       <details class="panel" id="p-days" open>
-        <summary><h2 class="ph"><span class="pht" data-tip="Start here. Enter the PTO days you have this year and any you carry over. Earn PTO each payday? Open PTO Accruals."><span id="h-days">PTO Days</span></span><span class="sctl phr"><button type="button" class="sdef" id="pdef" title="Reset PTO Days: clear every PTO day on the calendar, and put Available, Carryover and Days to Use back as the page opens">Reset</button></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht" data-tip="Enter the PTO days you have available and any carryover. If PTO is only available the more days you work, click Accruals"><span id="h-days">1. Input your available PTO Days</span></span><span class="sctl phr"><button type="button" class="sdef" id="pdef" title="Reset PTO Days: clear every PTO day on the calendar, and put Available, Carryover and Days to Use back as the page opens">Reset</button></span></h2></summary>
         <div class="meter" id="meter" role="group" aria-label="PTO balance"></div>
         <p class="pnote" id="pin-startn" hidden></p>
         <!-- PTO-390 (Lief, chat 84): PTO Accruals is a fold of PTO Days, as Other Shifts and the year holidays (a panel in Advanced until v2.0.c) -->
         <details class="oshift" id="accf">
-          <summary class="divlab" title="Click to show or hide PTO Accruals"><span>PTO Accruals</span></summary>
+          <summary class="divlab" title="Click to show or hide Accruals"><span id="accf-l">Accruals Off</span></summary>
         <div class="drop">
           <div id="pin-acc">
             <div class="spills pin-cad" role="group" aria-label="Accrual and how often you are paid">
@@ -1183,7 +1202,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         </details>
         </details>
       <details class="panel" id="p-sched" open>
-        <summary><h2 class="ph"><span class="pht" data-tip="Mark the days you work; a crossed-out day is a day off. On a 9/80, 4/4 or other rotation? Open Other Shifts."><span id="h-sched">Your Schedule</span></span><span class="sctl phr"><button type="button" class="swapwk" id="swapwk" title="Swap the two weeks" aria-label="Swap the two weeks">&#8645;</button><button type="button" class="sdef" id="sdef" title="Put Your Schedule back to the schedule the page opens with">Reset</button></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht" data-tip="Select the days you _don't_ work"><span id="h-sched">2. Select the days you don't work</span></span><span class="sctl phr"><button type="button" class="swapwk" id="swapwk" title="Swap the two weeks" aria-label="Swap the two weeks">&#8645;</button><button type="button" class="sdef" id="sdef" title="Put Your Schedule back to the schedule the page opens with">Reset</button></span></h2></summary>
         <div class="week" id="week"></div>
         <div class="week week2" id="week2" hidden></div>
         <details class="oshift" id="oshift">
@@ -1201,7 +1220,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 
       <!-- PTO-290 (Lief, chat 63): Employer Holidays after Your Schedule; each year's list and Your State are folds -->
       <details class="panel" id="p-legal" open>
-        <summary><h2 class="ph"><span class="pht" data-tip="Pick the holiday set your employer gives you. Add your state's days in the State field at the top. Open the holiday list to turn single days on or off."><span id="h-legal">Employer Holidays</span></span><span class="sctl phr"><button type="button" class="sdef" id="hdef" title="Put Employer Holidays back to Federal with no state, as the page opens">Reset</button></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht" data-tip="Which paid holidays does your employer provide? Select your Country and State above for region-specific days. Open the Holiday List to select or deselect individual days"><span id="h-legal">3. Select Your Company's Holidays</span></span><span class="sctl phr"><button type="button" class="sdef" id="hdef" title="Put Employer Holidays back to Federal with no state, as the page opens">Reset</button></span></h2></summary>
         <div class="pkgs" id="hpkg" role="group" aria-label="Employer holiday package"></div>
         <div class="legal" id="legal"></div>
       </details>
@@ -1267,7 +1286,8 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <details class="panel" data-g="basic" id="p-start">
           <summary><h2 class="ph"><span class="pht"><span id="h-start">Calendar View</span></span></h2></summary>
           <div class="spills start-mode" id="st-pills" role="group" aria-label="The year shown, or where the plan starts">
-            <button type="button" id="st-date" title="Plan from a date you choose">Specific Date</button>
+            <button type="button" id="st-tdy" title="Plan from today's date">Today</button>
+            <button type="button" id="st-date" title="Plan from a date you choose">Future Date</button>
           </div>
           <div class="start-row" id="st-row" hidden>
             <span class="start-l">Start On</span>
@@ -1288,8 +1308,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         </details>
 
         <details class="panel" data-g="basic" id="p-pers">
-          <summary><h2 class="ph"><span class="pht"><span id="h-pers">Personal Reminders</span></span></h2></summary>
-          <p class="pnote">Reminders only. Click PTO to add to calendar.</p>
+          <summary><h2 class="ph"><span class="pht" data-tip="Reminders only. Click PTO to add to calendar."><span id="h-pers">Personal Reminders</span></span></h2></summary>
           <form class="padd" id="pers-form" data-default="Personal reminder" autocomplete="off">
             <span class="pdate"><input type="text" id="pers-date" inputmode="numeric" placeholder="mm/dd" maxlength="5" aria-label="Month and day, mm/dd" aria-describedby="pers-err"><button type="submit" id="pers-go" tabindex="-1" aria-label="Add this date" title="Press Enter to add">⏎</button></span>
             <input type="text" id="pers-name" maxlength="60" placeholder="B-day/Anniv (optional)" aria-label="What it is (optional)">

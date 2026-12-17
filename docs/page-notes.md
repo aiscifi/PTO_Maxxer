@@ -712,3 +712,4 @@ figures. `#aureset` is gone. `build/static/llms.txt` is Lief's text (chat 76).
 
 **v2.0.j (chat 85).** `pk-an`, `anStep`, `ANPREV`, `ANOFF` and `AN_K` are gone; `drawPkg` draws every package but `none`; the `#hpkg` click handler turns a checked pill off with `pkgNone()` (`bankTake` of the `none` package), the state's pill included. `combo`: Escape calls `draw(false)`; `showPrev` takes the only row left.
 
+**v2.0.p (chat 88, PTO-396, 402 to 409).** `#hovtip` splits `data-tip` on `_` and wraps odd parts in `<u>`. `#accf-l` is set in `renderInputs`. `#st-tdy` (Today) calls `startToday`; `#st-date` (Future Date) sets `FD_OPEN` (a `var`: `paintYearPills` can run before its line) and focuses `#st-in`; `renderStart` reads `todayStart()`; `yearPick` and `startSet(null)` clear `FD_OPEN`. `renderPre` lists a row with `t` (Teacher, Manufacturer) only while its first day's year is shown (`YS`, or the start's year).

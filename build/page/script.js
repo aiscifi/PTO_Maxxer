@@ -448,6 +448,7 @@ function renderInputs() {
   $("pin-startn").hidden = ys === null;
   if (ys !== null) { const est = ["per", "bal"].filter(k => S.start[k] === null).map(k => k === "bal" ? "carryover" : "future PTO days");
     $("pin-startn").textContent = `From ${idxShow(ST)}: the PTO days still to come before ${ys} ends, and the balance you carry in.` + (est.length ? ` Estimated: ${est.join(" and ")}. Type your own.` : ""); }
+  $("accf-l").textContent = acc ? "Accruals On" : "Accruals Off";   // PTO-402 (Lief, chat 87): the fold reads the mode (PTO Accruals until v2.0.o)
   $("pin-acc").classList.toggle("off", !acc);   // PTO-390 (Lief, chat 85): First Payday and the rates always shown, muted while accrual is off (hidden while off since PTO-304)
   // PTO-304: while Off no pay cycle is in effect, so none reads chosen; PTO-311: the pay-cycle pills show open, On or Off
   for (const r of PIN_IN) {
@@ -691,7 +692,7 @@ function renderSchedule() {
   const lg = $("legal"); lg.innerHTML = ""; let lastY = null, cur = null;
   // PTO-290 (Lief, chat 63): each year's list is a fold, as Other Shifts, closed until opened; it stays as left across redraws
   const head = y => { if (y !== lastY) { const f = document.createElement("details"), s = document.createElement("summary"), t = document.createElement("span");
-    f.className = "fold lfold"; f.open = LOPEN.has(y); s.className = "divlab"; s.title = `Click to show or hide the ${y} holidays`; t.textContent = `${y} Holidays${yearFrom(y)}`;   // PTO-291 (Lief, chat 63)
+    f.className = "fold lfold"; f.open = LOPEN.has(y); s.className = "divlab"; s.title = `Click to show or hide the ${y} Holiday List`; t.textContent = `${y} Holiday List${yearFrom(y)}`;   // PTO-291 (Lief, chat 63); PTO-403 (Lief, chat 87): Holiday List (Holidays until v2.0.o)
     const dp = document.createElement("div"); dp.className = "drop";   // PTO-388 (Lief, chat 84): the rows drop under the Employer Holidays box
     s.append(t); f.append(s, dp); f.addEventListener("toggle", () => { if (f.open) LOPEN.add(y); else LOPEN.delete(y); }); lg.appendChild(f); cur = dp; lastY = y; } };
   // PTO-190 (Lief, chat 40): an event made Official is listed here with the holidays, in date order. Unticking it steps it down
@@ -737,10 +738,10 @@ function buildViewPills() {
   for (const y of [...YEARS, YNEXT]) { const b = document.createElement("button"); b.type = "button"; b.dataset.y = y; b.textContent = y;
     if (y === YNEXT) { b.disabled = true; b.title = `${y} is not available yet`; }
     else { b.title = `Show ${y}`; b.addEventListener("click", ev => { ev.stopPropagation(); yearPick(y); }); }
-    box.insertBefore(b, sd); }
+    box.insertBefore(b, $("st-tdy")); }   // PTO-407: the years, then Today and Future Date
   box.style.setProperty("--ny", YEARS.length + 1);
 }
-function paintYearPills() { for (const b of $("st-pills").querySelectorAll("button[data-y]")) b.setAttribute("aria-pressed", ST === null && YS.has(+b.dataset.y)); }
+function paintYearPills() { for (const b of $("st-pills").querySelectorAll("button[data-y]")) b.setAttribute("aria-pressed", ST === null && !FD_OPEN && YS.has(+b.dataset.y)); }
 // The calendar shows the months of the years shown; the day before and the day after a year shown sit greyed at its ends,
 // unless that day's own year is shown too.
 function viewYears(ys) {
@@ -774,6 +775,7 @@ for (const id of ["skip-top", "skip-lp"]) $(id).addEventListener("click", ev => 
 // that year alone, as Full Year did (with the Confirm when something would be lost).
 function yearPick(y) {
   if (ST !== null) return startAsk(null, y);
+  if (FD_OPEN) { FD_OPEN = false; renderStart(); }   // PTO-407: a year pill closes an empty Future Date
   if (YS.has(y) && YS.size === 1) return;
   viewYears(YEARS.filter(x => x === y ? !YS.has(x) : YS.has(x))); viewChanged();
 }
@@ -1894,7 +1896,7 @@ function aunTicks(y, mx) { const k = $("au-nk" + y); if (+k.dataset.mx === mx) r
 // when two are shown). The pill held the count until v2.0.j, the note "Days to Use".
 let AUN_MANY = false;
 function aunShow(y) { const ri = $("au-n" + y), v = S.auto.n[y], mx = +ri.max, at = v === null ? mx : Math.min(v, mx); $("au-no" + y).textContent = "All";
-  $("au-nt" + y).textContent = `${AUN_MANY ? y + ": " : ""}${at} Day${at === 1 ? "" : "s"} Used`;
+  $("au-nt" + y).textContent = `${AUN_MANY ? y + ": " : ""}Use ${at} day${at === 1 ? "" : "s"}`;   // PTO-404 (Lief, chat 87): present tense (N Days Used until v2.0.o)
   ri.parentNode.style.setProperty("--fr", mx ? at / mx : 0);   // PTO-394: the thermometer filled to the thumb
   $("au-nl" + y).classList.toggle("off", ri.disabled); $("au-nl" + y).querySelector(".auny").classList.toggle("on", !ri.disabled && at === 0); $("au-no" + y).classList.toggle("on", !ri.disabled && v === null);
   ri.title = v === null ? `All the days left in ${y}` : `${v} of ${ri.max} days in ${y}`; ri.setAttribute("aria-valuetext", v === null ? "All" : `${v} days`); }
@@ -2435,11 +2437,13 @@ const startIdx = v => { const i = mandIdx(v); return i !== null && inRange(i) ? 
 const isoOf = i => { const d = dateOf(i); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 function startSync() { ST = S.start.d ? startIdx(S.start.d) : null; if (ST === null) { S.start.d = null; S.start.bal = null; S.start.per = null; } }
 function startSet(iso, y) {
+  if (!iso) FD_OPEN = false;   // PTO-407: back to a whole year
   S.start.d = iso; S.start.bal = null; S.start.per = null; startSync();
   viewYears(ST !== null ? [startYear()] : y != null ? [y] : [...YS]); selDay = homeDay(); PGL.clear(); KEEP.clear();   // PTO-204: a date shows its own year; PTO-306: Day details on it
   prune(); renderStart(); renderSchedule(); renderTree(); baseChanged(); if (ST !== null) startShow(); else calTop();
 }
-const startToday = () => { const t = Math.min(Math.max(TODAY_I, 0), NDAYS - 1); startAsk(isoOf(t)); };
+const todayStart = () => Math.min(Math.max(TODAY_I, 0), NDAYS - 1), startToday = () => startAsk(isoOf(todayStart()));
+var FD_OPEN = false;   // PTO-407: Future Date chosen: its field shows (empty while no date is set) and Future Date reads picked, today's date included
 // Lief, chat 30: a new starting date removes the PTO picked before it and clears the typed figures, so when
 // there is something to lose the change waits for a Confirm click; a click anywhere else drops it.
 let startPend = null;
@@ -2457,7 +2461,8 @@ $("st-ok").addEventListener("click", ev => { ev.stopPropagation(); const p = sta
 document.addEventListener("click", ev => { if (startPend && Date.now() - startPend.t > 400 && !ev.target.closest("#st-ask")) startUnask(); });   // not the click that left the date field
 function renderStart() {
   const on = ST !== null, inp = $("st-in");
-  paintYearPills(); $("st-date").setAttribute("aria-pressed", on); $("st-row").hidden = !on;
+  const tdy = on && !FD_OPEN && ST === todayStart();   // PTO-407 (Lief, chat 87): Today is picked while the plan starts today; Future Date while it starts on another day, or was chosen
+  paintYearPills(); $("st-tdy").setAttribute("aria-pressed", tdy); $("st-date").setAttribute("aria-pressed", (on && !tdy) || FD_OPEN); $("st-row").hidden = !on && !FD_OPEN;
   $("st-ask").hidden = !startPend;
   if (startPend && startPend.iso) inp.value = idxShow(startIdx(startPend.iso));   // the date being asked about stays in the box
   else if (document.activeElement !== inp) { inp.value = on ? idxShow(ST) : ""; inp.removeAttribute("aria-invalid"); }
@@ -2465,7 +2470,9 @@ function renderStart() {
 }
 // The calendar opens on the starting date: its month is brought to the top of the view.
 function startShow() { if (ST === null) return; const x = MONTHS.findIndex(M => ST >= M.start && ST < M.start + M.len); see($("m" + x), { block: "start" }); }
-$("st-date").addEventListener("click", ev => { ev.stopPropagation(); if (ST === null) startToday(); });
+// PTO-407 (Lief, chat 87): Specific Date is Future Date; it opens its field for a date (it stamped today until v2.0.o, which the Today pill does now)
+$("st-date").addEventListener("click", ev => { ev.stopPropagation(); FD_OPEN = true; renderStart(); const i = $("st-in"); i.focus(); i.select(); });
+$("st-tdy").addEventListener("click", ev => { ev.stopPropagation(); FD_OPEN = false; if (ST === todayStart()) renderStart(); else startToday(); });
 $("st-today").addEventListener("click", ev => { ev.stopPropagation(); startToday(); });
 { const inp = $("st-in");
   inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); inp.blur(); } });
@@ -2505,7 +2512,9 @@ function preDays(a, b, own) {
 function renderPre() {
   const el = $("mand-list"), runs = preRuns(); el.innerHTML = "";
   for (const k of [...PRENAME.keys()]) if (!runs.some(r => r.a === k)) PRENAME.delete(k);   // a title goes with its run
-  const rows = [...runs.map(r => ({ pto: true, r, a: r.a, name: preName(r) })), ...S.mand.list.map(r => ({ pto: false, r, a: mandIdx(r.a), name: r.name }))]
+  // PTO-408 (Lief, chat 87): a Teacher or Manufacturer row is listed only in the year shown (its first day's); it stays in the plan
+  const shown = r => !r.t || (mandIdx(r.a) === null ? true : (ST !== null ? yearOf(ST) === yearOf(mandIdx(r.a)) : YS.has(yearOf(mandIdx(r.a)))));
+  const rows = [...runs.map(r => ({ pto: true, r, a: r.a, name: preName(r) })), ...S.mand.list.filter(shown).map(r => ({ pto: false, r, a: mandIdx(r.a), name: r.name }))]
     .sort((x, y) => (x.a ?? Infinity) - (y.a ?? Infinity));   // by first day; a row with no first day last
   const field = (cls, label, val, ph) => { const i = document.createElement("input"); i.type = "text"; i.className = cls; i.setAttribute("aria-label", label); i.value = val;
     if (cls === "mname") { i.maxLength = 24; i.placeholder = ph; } else { i.maxLength = 10; i.placeholder = "mm/dd/yy"; i.inputMode = "numeric"; maskOn(i); }   // the slashes go in as you type (Lief, chat 30)
@@ -2900,7 +2909,7 @@ if (NARROW.matches) goPane("cal", true);   // PTO-348 (Lief, chat 76): a phone o
   const hide = () => { clearTimeout(tm); tip.hidden = true; };
   for (const el of document.querySelectorAll(".pht[data-tip]")) {
     el.addEventListener("pointerenter", () => { clearTimeout(tm); tm = setTimeout(() => { const r = el.getBoundingClientRect();
-      tip.textContent = el.dataset.tip; tip.hidden = false;
+      tip.replaceChildren(...el.dataset.tip.split("_").map((t, k) => { if (!(k % 2)) return t; const u = document.createElement("u"); u.textContent = t; return u; })); tip.hidden = false;   // PTO-396 (Lief, chat 87): _word_ is underlined
       const w = tip.offsetWidth, x = Math.max(8, Math.min(r.left, innerWidth - w - 8)); tip.style.left = x + "px"; tip.style.top = r.bottom + 6 + "px"; }, 250); });
     el.addEventListener("pointerleave", hide); }
   addEventListener("scroll", hide, true); addEventListener("pointerdown", hide, true); }
