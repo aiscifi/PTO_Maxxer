@@ -9,9 +9,9 @@ PTO-260	UX	2.0		Open	backlog	Header year groups for a three-year window				Chat 
 PTO-340	Planner	2.0		Open	backlog	A PTO year that starts in a month other than January (fiscal year, hire anniversary); with PTO-038				Chat 75 project review (docs/reviews/project-review-1.0.md), F2. Lief, chat 75: added	G2 Planner model	Medium	Med-High
 PTO-395	UX	2.0		In progress	backlog	Group outlines, one color: the settings row, the left pane and the calendar				Lief, chat 84: added			
 PTO-396	UX	2.0		In progress	backlog	First load: a passing outline on PTO Days, Your Schedule, Employer Holidays, then Auto Maxxer and PTO Maxxer, in turn left to right, showing the order of input; it does not interrupt input				Lief, chat 84: added			
-PTO-399	UX	2.0		Open	backlog	PTO Days and Your Schedule drops stay open while the user works in their box, as Employer Holidays' does (PTO-391)				Lief, chat 87: added			
-PTO-400	UX	2.0		Open	backlog	HR Request and Event Plan as pills in PTO Calculations; Print makes the full-year calendar only				Lief, chat 87: added			
-PTO-401	UX	2.0		Open	backlog	Clicking the PTO Maxxer title reloads the page				Lief, chat 87: added			
+PTO-399	UX	2.0		In progress	backlog	PTO Days and Your Schedule drops stay open while the user works in their box, as Employer Holidays' does (PTO-391)				Lief, chat 87: added			
+PTO-400	UX	2.0		In progress	backlog	HR Request and Event Plan as pills in PTO Calculations; Print makes the full-year calendar only				Lief, chat 87: added			
+PTO-401	UX	2.0		In progress	backlog	Clicking the PTO Maxxer title reloads the page				Lief, chat 87: added			
 PTO-035	Planner	2.1		Open	v2_3_features	Personal-date types + styling	Medium	Medium	S2	Birthday/anniversary/remembrance; quieter remembrance ring.	G6 Interaction	Low-Med	Medium
 PTO-056	UX	2.1		Open	v2_3_features	Optional guided first-run path over the dense grid	Low-Med	Medium	NEW8	Harvested from ptomaximizer (PTO-051, chat 7).	G7 Onboarding, accessibility and look	Medium	Medium
 PTO-150	Export	2.1		Open	v2_3_features	My plan PDF as a formatted plan with boxes and drawings	Medium	High		Lief, chat 30	G3 Sharing and output	Medium	Medium
