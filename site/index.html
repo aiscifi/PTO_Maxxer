@@ -49,28 +49,29 @@
 :root {
   --bg: #F2F4F7; --surface: #FFFFFF; --ink: #131A2B; --muted: #5A6377; --line: #D7DCE5;
   --off: #D9DFE9; --off-hatch: #C9D0DC; --field: #858D9F; --entry: #FFF6D6; --entry-line: #8A6D1F;   /* PTO-236 (Lief, chat 66): its own bronze, not the selection amber; 4.5:1 on the fill (2.4:1 before) */
-  --pto: #131A2B; --pto-ink: #FFFFFF; --pre: #0B7A75; --leave: #6B46C1; --streak: #1E7B4E; --warn: #B4231B; --focus: #2F5DA8; --sel: #9E7800;
+  --pto: #131A2B; --pto-ink: #FFFFFF; --pre: #0B7A75; --leave: #6B46C1; --streak: #1E7B4E; --warn: #B4231B; --ovr: #FFD21F; --ovr-on: #131A2B; --ovr-ed: #131A2B; --focus: #2F5DA8; --sel: #9E7800;
   --c-legal: #41689C; --legal-ink: #FFFFFF; --c-personal: #C2366F; --c-usobs: #2F5DA8; --c-relig: #7A4FB5; --c-un: #0A88B5; --c-celeb: #C26A12;
   --c-months: #6F7890; --c-common: #4A3F8F; --c-world: #1B7F7A; --c-aware: #A33A5B; --c-region: #8A6A00; --c-sport: #A0522D;
   --f-display: "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif;
   --f-body: "Public Sans", "Segoe UI", system-ui, sans-serif;
   --f-data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --r: 6px;
-  --over-ink: #FF8A80;   /* PTO-229: the over-balance figure on the ink box; --warn is too dark there in light, too light in dark */
+  /* PTO-416 (Lief, chat 89, mockup B): beyond the balance or ahead of accrual is yellow with a dark edge (pale in dark): --ovr the fill, --ovr-on what is
+     written on it, --ovr-ed the edge. Red (--warn) is a Confirm, an invalid entry or an error only. --over-ink (PTO-229) is gone. */
   --bar: 50px;   /* PTO-142: the height of the bar at the top of each pane (side-pane tabs, calendar toolbar) */
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #0E121A; --surface: #161C27; --ink: #E7EBF3; --muted: #9AA3B6; --line: #2A3344;
   --off: #252E3F; --off-hatch: #2F3A4F; --field: #646E86; --entry: #2E2711; --entry-line: #A88B4A;
-  --pto: #E7EBF3; --pto-ink: #0E121A; --pre: #4FD1C5; --leave: #B9A2FF; --streak: #52CF8E; --warn: #FF6B5E; --focus: #7FA7EE; --sel: #E2B52C;
+  --pto: #E7EBF3; --pto-ink: #0E121A; --pre: #4FD1C5; --leave: #B9A2FF; --streak: #52CF8E; --warn: #FF6B5E; --ovr: #FFD21F; --ovr-on: #131A2B; --ovr-ed: #FFF3B8; --focus: #7FA7EE; --sel: #E2B52C;
   --c-legal: #8DB0E6; --legal-ink: #0E121A; --c-personal: #F07BA6; --c-usobs: #6E9BEA; --c-relig: #AE8BE6; --c-un: #3BBDE6; --c-celeb: #F0A04B;
-  --c-months: #98A1B4; --c-common: #A79BEA; --c-world: #43C2BB; --c-aware: #E78AA8; --c-region: #E2B93B; --c-sport: #E39A6E; --over-ink: #B4231B; color-scheme: dark } }
+  --c-months: #98A1B4; --c-common: #A79BEA; --c-world: #43C2BB; --c-aware: #E78AA8; --c-region: #E2B93B; --c-sport: #E39A6E; color-scheme: dark } }
 :root[data-theme="dark"] {
   --bg: #0E121A; --surface: #161C27; --ink: #E7EBF3; --muted: #9AA3B6; --line: #2A3344;
   --off: #252E3F; --off-hatch: #2F3A4F; --field: #646E86; --entry: #2E2711; --entry-line: #A88B4A;
-  --pto: #E7EBF3; --pto-ink: #0E121A; --pre: #4FD1C5; --leave: #B9A2FF; --streak: #52CF8E; --warn: #FF6B5E; --focus: #7FA7EE; --sel: #E2B52C;
+  --pto: #E7EBF3; --pto-ink: #0E121A; --pre: #4FD1C5; --leave: #B9A2FF; --streak: #52CF8E; --warn: #FF6B5E; --ovr: #FFD21F; --ovr-on: #131A2B; --ovr-ed: #FFF3B8; --focus: #7FA7EE; --sel: #E2B52C;
   --c-legal: #8DB0E6; --legal-ink: #0E121A; --c-personal: #F07BA6; --c-usobs: #6E9BEA; --c-relig: #AE8BE6; --c-un: #3BBDE6; --c-celeb: #F0A04B;
-  --c-months: #98A1B4; --c-common: #A79BEA; --c-world: #43C2BB; --c-aware: #E78AA8; --c-region: #E2B93B; --c-sport: #E39A6E; --over-ink: #B4231B; color-scheme: dark }
+  --c-months: #98A1B4; --c-common: #A79BEA; --c-world: #43C2BB; --c-aware: #E78AA8; --c-region: #E2B93B; --c-sport: #E39A6E; color-scheme: dark }
 
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.45; }
@@ -149,7 +150,6 @@ button, input, select { font: inherit; color: inherit; }
 .cell .v { font-family: var(--f-data); font-size: 30px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .cell.big { background: var(--ink); border-color: var(--ink); }
 .cell.big .k, .cell.big .v { color: var(--surface); }
-.cell.big .v.over { color: var(--over-ink); }
 .cell.entry input.auto { color: var(--muted); font-style: italic; }
 .day.ctx.legal { background: var(--c-legal); border-color: var(--c-legal); opacity: .7; }
 /* PTO-265 (Lief, chat 58): Days, Carryover, Selected and Remaining head the PTO Maxxer tab, one group per year shown, stacked.
@@ -351,7 +351,7 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .sughead .x:hover { background: var(--off); color: var(--ink); }
 /* PTO-209 (Lief, chat 47): the cards of one break sit in a tinted band, under the break's title and its figures (patterns row 41) */
 .sugrun { margin: 12px -6px 0; padding: 6px 6px 8px; border-radius: var(--r); background: color-mix(in srgb, var(--streak) 24%, var(--surface)); box-shadow: inset 0 0 0 2px var(--streak); }   /* PTO-316 (Lief, chat 68): the box reads as one set: tint 24% (was 12%) and a 2px break-green outline */
-.sugrun .sughead:first-of-type { margin-top: 8px; }
+.sugrun .sughead:first-of-type, .sugrun .runh + .sug { margin-top: 8px; }
 /* PTO-334 (Lief, chat 77; review U4): text on the band to 4.5:1. A quarter of --ink is mixed into each color: light 5.1 to 5.7:1, dark 5.0 to 5.9:1 (it was 3.75 to 4.3, dark 4.04) */
 .sugrun .runh span, .sugrun .sughead .x { color: color-mix(in srgb, var(--ink) 25%, var(--muted)); }
 .sugrun .runh span i { color: color-mix(in srgb, var(--ink) 25%, var(--streak)); }
@@ -373,7 +373,7 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .sugc:hover { background: color-mix(in srgb, var(--streak) 50%, var(--surface)); }   /* v0.4.e: the centre answers the pointer as a chevron does */
 .sugc:hover .ratio, .sugc:hover .cost { color: var(--ink); }
 .sug.on .sugc:hover { background: color-mix(in srgb, var(--streak) 78%, var(--ink)); }
-.sug.on.over .sugc:hover { background: color-mix(in srgb, var(--warn) 78%, var(--ink)); }
+.sug.on.over .sugc:hover { background: color-mix(in srgb, var(--ovr) 84%, var(--ovr-on)); }
 .sugc .ratio { font-family: var(--f-data); font-size: 13px; font-weight: 700; color: var(--streak); white-space: nowrap; }   /* PTO-098: the days-off figure leads the card */
 .sugc .when { font-size: 13px; font-weight: 600; white-space: nowrap; }
 .sugc .cost { font-size: 12px; color: var(--muted); }
@@ -410,21 +410,21 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .pip:focus-visible { outline: none; --edge: var(--focus); }   /* the outline would be clipped away with the shape */
 /* PTO-203: three looks. Available: a light tint of the card's green (the base). More than the balance covers: a light tint of the
    warning colour; still a control (PTO-058). No step here: faint gray (.none, below). */
-.pip.dim:not(.lit) { --fill: color-mix(in srgb, var(--warn) 22%, var(--surface)); }
-.pip.dim:not(.lit):hover, .pip.dim.pv:not(.lit) { --fill: color-mix(in srgb, var(--warn) 50%, var(--surface)); }
+.pip.dim:not(.lit) { --fill: color-mix(in srgb, var(--ovr) 34%, var(--surface)); }
+.pip.dim:not(.lit):hover, .pip.dim.pv:not(.lit) { --fill: color-mix(in srgb, var(--ovr) 65%, var(--surface)); }
 .pip.none { cursor: default; --fill: var(--off); opacity: .3; }   /* no step exists here: the edge of the calendar */
-.sug.on.over .pip.lit { --fill: var(--warn); }
+.sug.on.over .pip.lit { --fill: var(--ovr); --edge: var(--ovr-ed); } .sug.on.over .pip.lit::after { display: block; } .sug.on.over .pip.lit:hover { --fill: color-mix(in srgb, var(--ovr) 84%, var(--ovr-on)); }
+.sug.on.over .pip.lit:focus-visible { --edge: var(--focus); }
 @media (pointer: coarse) { .pip { min-height: 56px; } }
 @media (max-width: 900px) { .pips { --w: 26px; --n: 9px; } .pip { min-height: 56px; } }   /* PTO-286: 26px lets four a side and the 112px centre fit a 390px phone; 38px until v0.8.r */
 @media (max-width: 389px) { .pips { --w: 22px; --n: 8px; } }   /* PTO-286: a 360px phone */
 /* Over budget: the same filled language as a chosen card, in the warning colour rather than green.
    Fill still means "the user chose this"; the colour says the balance will not cover it. */
-.sug.over:not(.on) { border-color: color-mix(in srgb, var(--warn) 55%, transparent); }
-.sug.over:not(.on) .ratio { color: var(--warn); }
-.sug.on.over { border-color: var(--warn); }
-.sug.on.short:not(.over) { border-color: color-mix(in srgb, var(--warn) 55%, transparent); }   /* PTO-203: untaken, and every first chevron is beyond the balance */
-.sug.on.over .sugc { background: var(--warn); }
-.sug.on.over .sugc .ratio { color: var(--pto-ink); }   /* on the solid warning colour since v0.4.f */
+.sug.over:not(.on), .sug.on.short:not(.over) { border-color: var(--ovr-ed); box-shadow: inset 0 0 0 2px var(--ovr); }
+.sug.over:not(.on) .ratio { color: var(--ink); }
+.sug.on.over { border-color: var(--ovr-ed); box-shadow: 0 0 0 1px var(--ovr-ed); }   /* PTO-203: untaken, and every first chevron is beyond the balance */
+.sug.on.over .sugc { background: var(--ovr); color: var(--ovr-on); box-shadow: inset 0 0 0 1.5px var(--ovr-ed); }
+.sug.on.over .sugc .ratio, .sug.on.over .sugc .cost, .sug.on.over .sugc .pnote2, .sug.on.over .sugc .tag, .sug.on.over .sugc:hover .ratio, .sug.on.over .sugc:hover .cost { color: var(--ovr-on); }   /* on the solid warning colour since v0.4.f */
 .sug.over:not(.on) .sugc:hover .ratio { color: var(--ink); }
 
 /* Show on calendar (PTO-177): a row opens on a click; Reset holds its place at the right so nothing moves */
@@ -731,7 +731,7 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .day.part::after { content: attr(data-h); position: absolute; right: 3px; top: 3px; font-family: var(--f-data); font-size: 9px; font-weight: 700; color: var(--ink); }
 .day.part .top { padding-right: 24px; } .day { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 body:not(.xp) .day.part .ics, body:not(.xp) .day.part .pbag { display: none; }
-.partrow { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; padding: 5px 8px; border: 1px solid var(--line); border-left: 3px solid var(--pto); border-radius: 4px; background: var(--surface); font-size: 12px; }
+.partrow { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; padding: 5px 8px; border: 1px solid var(--streak); border-radius: 4px; background: var(--surface); font-size: 12px; }   /* PTO-420 (Lief, chat 88): outlined as a taken card is, in the break green or the over-balance color (an ink left edge until v2.0.u) */ .partrow.over { border-color: var(--ovr-ed); box-shadow: inset 0 0 0 2px var(--ovr); }
 .partrow .pd { flex: none; padding: 0; border: none; background: none; font: inherit; font-weight: 700; color: var(--ink); cursor: pointer; } .partrow .pd:hover { text-decoration: underline; }
 .partrow .ph1 { flex: 1 1 auto; min-width: 0; color: var(--muted); } .partrow .sdef { flex: none; padding: 3px 8px; }
 .partrow .sdef[aria-pressed="true"], .unitp button[aria-pressed="true"] { background: var(--pick); color: var(--ink); font-weight: 700; } .partrow .sdef[aria-pressed="true"] { border-color: var(--ink); }
@@ -824,8 +824,8 @@ body:not(.xp) .day.part .ics, body:not(.xp) .day.part .pbag { display: none; }
 .sugc .pnote2 { font-size: 11px; color: var(--muted); } .sugc .pnote2:empty { display: none; } .sug.on .sugc .pnote2 { color: var(--pto-ink); }
 .pchip { display: none; position: absolute; left: 0; right: 0; top: 17px; font-family: var(--f-data); font-size: 8.5px; font-weight: 700; line-height: 1.25; text-align: center; white-space: nowrap; background: color-mix(in srgb, var(--pto) 14%, var(--surface)); color: var(--ink); }
 .day.pay .pchip { display: block; }
-.pchip.r { background: var(--warn); color: var(--surface); }
-.day.pto .pchip { background: color-mix(in srgb, var(--pto-ink) 22%, var(--pto)); color: var(--pto-ink); } .day.pto .pchip.r { background: var(--warn); color: var(--surface); }
+.pchip.r { background: var(--ovr); color: var(--ovr-on); box-shadow: 0 -1px 0 var(--ovr-ed), 0 1px 0 var(--ovr-ed); }
+.day.pto .pchip:not(.r) { background: color-mix(in srgb, var(--pto-ink) 22%, var(--pto)); color: var(--pto-ink); }
 /* PTO-204 (Lief, chat 58): the day before and the day after the year shown are greyed, whatever they hold */
 .day.yx, .day.yx.legal, .day.yx.pto, .day.yx.pre, .day.yx.leave, .day.yx.off { background: repeating-linear-gradient(135deg, var(--off) 0 5px, var(--off-hatch) 5px 7px); border: 1px solid var(--off-hatch); opacity: .7; }
 .day.yx .n, .day.yx .top, .day.yx .lbl, .day.yx .mon { color: var(--ink); }   /* PTO-023 (A9): ink at .7, 4.7:1 or more on the hatch; muted at .6 (2.6:1) until v0.8.64 */ .day.yx::after { content: none; }
@@ -834,7 +834,7 @@ body:not(.xp) .day.part .ics, body:not(.xp) .day.part .pbag { display: none; }
 /* a compact day has room for the date and one mark: on a payday the bag takes it, from the event icons and from the PTO label (the fill still says PTO) */
 body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after { content: none; } body:not(.xp) .day.pto.pay .top { padding-right: 0; }
 @media (min-width: 901px) { body.xp .day .top { order: -2; } body.xp .pchip { position: static; order: -1; margin: 0 -4px; flex: none; } }
-.day.ahead { box-shadow: inset 0 0 0 2px var(--warn); }
+.day.ahead { box-shadow: inset 0 0 0 2px var(--ovr), inset 0 0 0 3px var(--ovr-on); }
 .legend .pbag { display: inline-flex; } .legend .pbag .i { width: 14px; height: 14px; }
 .pin-pay input[readonly] { cursor: default; }   /* PTO-288 (Lief, chat 63): the payday box is drawn as the rate boxes, set by the cycle or typed */
 .day .mon { font-family: var(--f-data); font-size: 8px; font-weight: 600; letter-spacing: .06em; color: var(--muted); }
@@ -843,9 +843,9 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .sumline .n { font-family: var(--f-data); font-size: 24px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .sumline .l { font-family: var(--f-body); font-size: 13px; font-weight: 600; color: var(--muted); } /* body font: PTO reads with a letter O, not a mono zero */
 .sumline .sub { grid-column: 1 / -1; font-size: 12px; color: var(--muted); }
-.sumline .sub.warn { color: var(--warn); font-weight: 600; }
-.sumline.over { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--warn) 45%, transparent); }
-.sumbtn { width: 100%; margin-top: 12px; border: 1px solid var(--line); text-align: left; font: inherit; color: var(--ink); cursor: pointer; } .sumbtn:hover { border-color: var(--ink); } .sumbtn.over { border-color: color-mix(in srgb, var(--warn) 45%, transparent); }   /* PTO-320 */
+.sumline .sub.warn { justify-self: start; padding: 1px 6px; border: 1px solid var(--ovr-ed); border-radius: 4px; background: var(--ovr); color: var(--ovr-on); font-weight: 600; }
+.sumline.over { box-shadow: inset 0 0 0 1px var(--ovr-ed), inset 0 0 0 3px var(--ovr); }
+.sumbtn { width: 100%; margin-top: 12px; border: 1px solid var(--line); text-align: left; font: inherit; color: var(--ink); cursor: pointer; } .sumbtn:hover { border-color: var(--ink); } .sumbtn.over { border-color: var(--ovr-ed); }   /* PTO-320 */
 /* ---- right rail ---- */
 .actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; } #p-req > .actions > .btn { flex: 1 1 0; } #p-req > .pnote { margin: 0 0 10px; }
 .btn { border: 1.5px solid var(--ink); background: var(--surface); border-radius: 4px; padding: 6px 10px; font-weight: 700; font-size: 13px; cursor: pointer; }
@@ -954,8 +954,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 /* The row: PTO Days, Your Schedule, Employer Holidays and PTO Calculations, four boxes of one height under the header, across both
    panes. A box keeps its height: a second or third year (PTO Days' groups, Employer Holidays' year lines) scrolls inside it, so with
    2028 added only its divider line and year show under 2027. Below 1200px the row scrolls sideways, a box at a time. */
-:root { --sh: 144px; }   /* PTO-390 (Lief, chat 85): two weeks and Other Shifts fit without a scroll (124px until v2.0.d) */
-@media (max-width: 1399px) { :root { --sh: 162px; } }   /* PTO-415: where Employer Holidays' title takes two lines, its state field and its fold still fit */
+:root { --sh: 144px; }   /* PTO-390 (Lief, chat 85): two weeks and Other Shifts fit without a scroll (124px until v2.0.d). 162px under 1400px from v2.0.t to v2.0.u, while the holidays title took two lines (PTO-419) */
 .strip { flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
 .strip > .panel { height: var(--sh); overflow-y: auto; overscroll-behavior: contain; padding: 10px 14px; scrollbar-width: thin; }
 .strip > .panel > summary { cursor: default; }   /* a box does not fold: its title is a title */
@@ -987,7 +986,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .strip details[open] > .drop { border: 2px solid var(--focus); border-top: 0; border-radius: 0 0 var(--r) var(--r); }
 .strip .oshift .drop .spills { margin-top: 4px; }
 .strip .lfold .drop label:first-of-type { border-top: none; }
-#sumpd { cursor: default; } #sumpd:hover { border-color: var(--line); } #sumpd.over:hover { border-color: color-mix(in srgb, var(--warn) 45%, transparent); }   /* PTO-414 */
+#sumpd { cursor: default; } #sumpd:hover { border-color: var(--line); } #sumpd.over, #sumpd.over:hover { border-color: var(--ovr-ed); box-shadow: inset 0 0 0 2px var(--ovr); cursor: help; } #sumpd:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }   /* PTO-414; PTO-417 (Lief, chat 88): the warning is a tip, so the outline at full strength is the cue at rest */
 #legal label.stday { outline: 1px solid var(--c-legal); outline-offset: -1px; border-radius: var(--r); }   /* PTO-413 (Lief, chat 87): a state's own day in the Holiday List, outlined, ticked or not, while the state is chosen */
 .sttag { display: inline-block; margin-right: 6px; padding: 0 4px; border: 1px solid var(--line); border-radius: 4px; font-size: 10px; font-weight: 700; line-height: 15px; color: var(--muted); }   /* PTO-386: a row the state added */
 /* PTO-389 (Lief, chats 84 and 85): PTO Days' four boxes are one width, 6px apart, in the settings row's one pill look (below); the
@@ -1006,11 +1005,11 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 /* PTO-389 (Lief, chat 85): one pill look in PTO Days, Your Schedule and Employer Holidays. At rest: a 1px line outline, the surface fill,
    the body font at 12px bold in ink. A package chosen adds the selected look (the --pick fill, a 2px ink outline). A day off keeps its X
    and muted text. PTO Days' figures take the rest look: no bronze entry fill (PTO-236) and no ink fill on Remaining (an optical illusion
-   of size beside the others, Lief). A figure that follows another stays italic and muted; Remaining over the balance is in --warn. */
+   of size beside the others, Lief). A figure that follows another stays italic and muted; Remaining over the balance is yellow (PTO-416). */
 .strip .mgrp .cell, .strip .mgrp .cell.entry, .strip .mgrp .cell.big { background: var(--surface); border: 1px solid var(--line); }
 .strip .mgrp .cell .v, .strip .mgrp .cell.entry input { font-family: var(--f-body); font-size: 12px; font-weight: 700; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
 .strip .mgrp .cell.entry input.auto { color: var(--muted); } .strip .mgrp .cell.entry input:disabled { color: var(--muted); }
-.strip .mgrp .cell.big .v.over { color: var(--warn); }
+.strip .mgrp .cell.big:has(.v.over) { background: var(--ovr); border-color: var(--ovr-ed); } .strip .mgrp .cell.big .v.over { color: var(--ovr-on); }
 .strip .pkgs label { font-weight: 700; color: var(--ink); }
 .strip .pkgs input:checked + label { box-shadow: none; }   /* PTO-389 (Lief, chat 85): the chosen package is the --pick fill in the 1px outline of Your Schedule's days; a 2px ink outline until v2.0.f */
 .strip .pkgs { flex-wrap: wrap; row-gap: 6px; }
@@ -1047,6 +1046,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .cprev[hidden] { display: none; } .cprev .ct { font-size: 12px; font-weight: 700; padding: 0 0 4px 10px; } .cprev .stlist { display: flex; margin: 0; }
 .clist[hidden] { display: none; }
 .copt { padding: 5px 12px; white-space: nowrap; cursor: pointer; } .copt:hover, .copt.act { background: var(--pick); } .copt[aria-selected="true"] { font-weight: 700; }
+.copt[aria-disabled="true"], .copt[aria-disabled="true"]:hover { color: var(--muted); opacity: .6; background: none; cursor: default; }   /* PTO-426 (Lief, chat 89): a country not offered yet */
 .csep { height: 0; margin: 4px 10px; border-top: 1px solid var(--line); }
 #st-list.lf .cprev { border-left: none; border-right: 1px solid var(--line); }
 @media (max-width: 699px) { .mast { grid-template-columns: minmax(0, 1fr) auto; } .mreg { grid-row: 2; grid-column: 1 / -1; justify-self: stretch; } .mreg .cbox { flex: 1 1 0; min-width: 0; width: auto; }
@@ -1141,7 +1141,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
     <div class="brand"><h1 id="title"><a href="/" id="title-a" title="Reload the page">PTO Maxxer</a></h1></div>   <!-- PTO-346 (chat 73): no version label on the page -->
     <!-- PTO-388 (Lief, chat 84): Country in the header; the state field left it for Employer Holidays at PTO-415 -->
     <div class="mreg" id="mreg">
-      <div class="cbox" id="ctbox"><input type="text" id="ctry" role="combobox" aria-expanded="false" aria-controls="ctry-list" aria-autocomplete="list" aria-label="Country: type or pick" autocomplete="off" spellcheck="false" value="United States" title="Country. Holidays for countries other than the United States come with PTO-386"><span class="cchev" aria-hidden="true"></span>
+      <div class="cbox" id="ctbox"><input type="text" id="ctry" role="combobox" aria-expanded="false" aria-controls="ctry-list" aria-autocomplete="list" aria-label="Country: type or pick" autocomplete="off" spellcheck="false" value="United States" title="Country. Only the United States is available now"><span class="cchev" aria-hidden="true"></span>
         <div class="clist" id="ctry-list" role="listbox" aria-label="Countries" hidden></div></div>
     </div>
     <div class="mright"><button class="cmpb" id="cmp-b" type="button" aria-haspopup="dialog" title="Your three plans: show one, copy one to another, reset">Compare</button>
@@ -1253,8 +1253,8 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 
       <!-- PTO-290 (Lief, chat 63): Employer Holidays after Your Schedule; each year's list and Your State are folds -->
       <details class="panel" id="p-legal" open>
-        <summary><h2 class="ph"><span class="pht" data-tip="Which paid holidays does your employer provide? Select your Country above and your State below for region-specific days. Open the Holiday List to select or deselect individual days"><span id="h-legal">Select Your Company's Holidays</span></span><span class="sctl phr"><button type="button" class="sdef" id="hdef" title="Put Employer Holidays back to Federal with no state, as the page opens">Reset</button></span></h2></summary>
-        <div class="pkgs" id="hpkg" role="group" aria-label="Employer holiday package"></div>
+        <summary><h2 class="ph"><span class="pht" data-tip="Which paid holidays does your employer provide? Select your Country above and your State below for region-specific days. Open the Holiday List to select or deselect individual days"><span id="h-legal">Company Holidays</span></span><span class="sctl phr"><button type="button" class="sdef" id="hdef" title="Put Company Holidays back to Federal with no state, as the page opens">Reset</button></span></h2></summary>
+        <div class="pkgs" id="hpkg" role="group" aria-label="Company holiday package"></div>
         <!-- PTO-415 (Lief, chat 88): the state field, in the header until v2.0.r, where the state's pill stood -->
         <div class="stbox" id="stbox" title="State specific holidays: type or pick your state to add its own days; clear it to take them out">
           <span class="stin"><input type="text" id="usst-in" role="combobox" aria-expanded="false" aria-controls="st-list" aria-autocomplete="list" placeholder="State / Province (optional)" aria-label="Your state, optional: type or pick" autocomplete="off" spellcheck="false"><button type="button" class="mdel stclr" id="usst-clr" title="Clear the field" aria-label="Clear the state field">&times;</button></span>
@@ -1446,7 +1446,7 @@ const META={"years": [2027, 2028], "leadIn": {"i": -1, "name": "New Year's Eve"}
 // PTO-009: three scenarios and the theme are kept in this browser's localStorage. Nothing leaves the browser.
 // Several years in a row (META.years); day numbers count from Jan 1 of the first. Lead-in day before, lead-out days after: view only.
 // PTO-205: the publish label, written in by build/scripts/assemble.py from PTO_LABEL (tools/publish-prep). A build without one, the page test included, reads "dev".
-const BUILD_RAW = "v2.0.u", BUILD = BUILD_RAW[0] === "/" ? "dev" : BUILD_RAW;   // PTO-346: not shown on the page; publish-prep and tools/deploy check the label here
+const BUILD_RAW = "v2.0.w", BUILD = BUILD_RAW[0] === "/" ? "dev" : BUILD_RAW;   // PTO-346: not shown on the page; publish-prep and tools/deploy check the label here
 const YEARS = META.years, YEAR = YEARS[0], YLAST = YEARS[YEARS.length - 1];
 const D0 = new Date(YEAR, 0, 1);
 const NDAYS = Math.round((new Date(YLAST + 1, 0, 1) - D0) / 864e5), LEADOUT = META.leadOut;
@@ -1753,7 +1753,7 @@ const dayFrac = i => PTO.has(i) ? 1 : PART.has(i) ? PART.get(i).h / lenOf(i) : 0
 const bal = v => numShow(S.hrs.on ? v * dayLen() : v), balAmt = v => plural(+bal(v), S.hrs.on ? "hour" : "day"), hrTxt = h => plural(nd(h), "hour");
 const usedIn = y => sumOf(ptoDays().filter(i => yearOf(i) === y), dayCost);
 const preIn = y => sumOf([...PRE].filter(i => yearOf(i) === y), wholeCost);
-const RB = v => S.hrs.on || PART.size ? RN(v) : R0(v);   // the accrual forecast: whole days until hours are in play
+const RB = RN;   // PTO-422 (Lief, chat 89, "Keep the rule"): the accrual forecast is exact in Days as in Hours (whole days in Days until v2.0.v), so a day is covered by what is in hand that date or is ahead
 function balIn(y, k) {
   const v = S.bal[y][k]; if (v !== null) return S.bal[y][k + "H"] ? v / dayLen() : v;
   const x = YEARS.indexOf(y);
@@ -1812,7 +1812,7 @@ function payDays(y) {
 // used }. When granted the whole year is in hand from January 1. ahead: when accrued, the PTO days
 // that take the balance below zero on the day they are taken. v is the header's Remaining as of that day.
 function accrual() {
-  const pay = new Map(), ahead = new Set(), acc = S.pin.mode === "accrued";
+  const pay = new Map(), ahead = new Set(), at = new Map(), acc = S.pin.mode === "accrued";
   const ys = startYear();
   for (const y of liveYears()) {
     const from = y === ys, days = new Set(payDays(y)), n = from ? startPays() : days.size, g = from ? startPer() : balIn(y, "grant"), c = from ? startBal() : balIn(y, "carry");
@@ -1823,9 +1823,10 @@ function accrual() {
       const got = c + (acc ? (n ? g * k / n : 0) : g), v = RB(got - u);
       if (acc && t && v < 0) ahead.add(i);
       if (p) pay.set(i, { v, got, used: u });
+      at.set(i, { v, used: u, add: acc && p && n ? g / n : 0 });   // PTO-423: the same figures on any day; add: what that day's payday brings
     }
   }
-  return { pay, ahead, acc };
+  return { pay, ahead, at, acc };
 }
 function buildMeter() {
   // PTO-389 (Lief, chat 85): a - and a + inside Available's and Carryover's boxes, either side of the figure
@@ -1994,11 +1995,18 @@ let STPREV = null;   // Employer Holidays as it stood when the state's schedule 
 const stDrop = id => { for (const [i, v] of STD) if (v === id) STD.delete(i); };
 function pkgOf() { if (stOwn()) { const m = stMap(), f = stFree(); if (STD.size === f.length && f.every(d => STD.get(d.i) === d.e.id) && BANK.every(h => !!S.bank[h.id] === m[h.id])) return "st"; }
   for (const k of PKG_MATCH) { const m = pkgMap(PKGS.find(x => x.k === k)); if (BANK.every(h => !!S.bank[h.id] === m[h.id])) return k; } return ""; }
+// PTO-418 (Lief, chat 88): a package keeps the state's own days as they are ticked, so a pill is read without them: it is on when every
+// other row is as the package has it. An exact match comes first; the state field is on while all of the state's own days are ticked.
+const stRow = h => SADD && stOwn() && !!stMap()[h.id] && !pkgMap(PKGS[0])[h.id];   // a holiday row that only the state's schedule ticks
+const stKept = () => new Set(BANK.filter(h => S.bank[h.id] && stRow(h)).map(h => h.id));
+const pillOf = () => { const own = new Set(BANK.filter(stRow).map(h => h.id)), fit = loose => PKG_MATCH.find(k => { const m = pkgMap(PKGS.find(x => x.k === k)); return BANK.every(h => !!S.bank[h.id] === !!m[h.id] || (loose && own.has(h.id) && S.bank[h.id])); }) || "";
+  return fit(false) || (SADD && stOwn() ? fit(true) : ""); };
+const stAll = () => { if (!SADD || !stOwn()) return false; const f = stFree(); return f.every(d => STD.get(d.i) === d.e.id) && BANK.every(h => S.bank[h.id] || !stRow(h)); };
 // Ticking a row by hand can land on a state no package describes. Nothing is then shown as chosen,
 // which is the truthful reading -- there is no "Custom" package to point at.
-function syncPkg() { const k = pkgOf(); S.pkg = k;
+function syncPkg() { const k = pillOf(); S.pkg = pkgOf();
   for (const pk of PKGS) if ($("pk-" + pk.k)) $("pk-" + pk.k).checked = pk.k === k;
-  $("stbox").classList.toggle("on", k === "st");   // PTO-415 (Lief, chat 88): the state field stands where the state's pill stood and takes the chosen look while its schedule is on
+  $("stbox").classList.toggle("on", S.pkg === "st" || stAll());   // PTO-415 (Lief, chat 88): the state field stands where the state's pill stood and takes the chosen look while its schedule is on
 }
 // PTO-397 (Lief, chat 85): each pill is on or off. A click on a pill that is off turns it on (one at a time, as before); a click on
 // the pill that is on turns it off, and off is None: no holiday ticked. None has no pill (PTO-392's pill and the All / None
@@ -2006,7 +2014,8 @@ function syncPkg() { const k = pkgOf(); S.pkg = k;
 const bankSnap = () => ({ bank: { ...S.bank }, inb: { ...INBANK }, uh: [...US_HID], uc: [...US_CAL], std: [...STD] });
 function bankBack(p) { Object.assign(S.bank, p.bank); Object.assign(INBANK, p.inb); US_HID.clear(); for (const k of p.uh) US_HID.add(k); US_CAL.clear(); for (const k of p.uc) US_CAL.add(k);
   STD.clear(); for (const [i, id] of p.std) STD.set(i, id); cycDrop(null); offBuild(); prune(); renderSchedule(); baseChanged(); renderTree(); }
-function bankTake(m) { STD.clear(); SADD = false; STPREV = null; Object.assign(S.bank, m); Object.assign(INBANK, S.bank); cycDrop(null); US_HID.clear(); US_CAL.clear(); offBuild(); prune(); renderSchedule(); baseChanged(); renderTree(); }
+function bankTake(m) { const own = stKept(); STPREV = null; Object.assign(S.bank, m); for (const id of own) S.bank[id] = true;   // PTO-418: STD and the state's holiday rows stay
+  Object.assign(INBANK, S.bank); cycDrop(null); US_HID.clear(); US_CAL.clear(); offBuild(); prune(); renderSchedule(); baseChanged(); renderTree(); }
 const pkgNone = () => bankTake(pkgMap(PKGS.find(x => x.k === "none")));
 // PTO-185: the schedules. The state's own is taken by the state field under them (PTO-415; a pill named for the state until v2.0.r).
 function drawPkg() { const st = ST_BY[S.st], si = $("usst-in"), fid = $("hpkg").contains(document.activeElement) ? document.activeElement.id : null;   // PTO-023 (A2): the focus survives the redraw
@@ -2031,8 +2040,9 @@ function stHtml0(st, own) {
   return html || `<div class="sn">No days of its own in the years shown.</div>`; }
 // The state chosen, or none (""). A change of state takes the days of the one before with it; where its schedule was the one
 // chosen, Employer Holidays goes back to Federal.
-function stSet(code) { if (code === S.st) return; const was = pkgOf() === "st", p = was ? STPREV : null, SADD0 = SADD, m0 = stMap(), f0 = PKG0(); STD.clear(); STPREV = null; SADD = false; S.st = code;
+function stSet(code) { if (code === S.st) return; const was = pkgOf() === "st", p = was ? STPREV : null, SADD0 = SADD, m0 = stMap(), f0 = PKG0(), pk0 = SADD ? PKGS.find(x => x.k === pillOf()) : null; STD.clear(); STPREV = null; SADD = false; S.st = code;
   if (p) { Object.assign(S.bank, p.bank); Object.assign(INBANK, p.inb); US_HID.clear(); for (const k of p.uh) US_HID.add(k); US_CAL.clear(); for (const k of p.uc) US_CAL.add(k); }   // PTO-386 (chat 85): what was held before the state's schedule
+  else if (pk0) { Object.assign(S.bank, pkgMap(pk0)); Object.assign(INBANK, S.bank); }   // PTO-418: the package picked since stays, without the state's days
   else if (!was && SADD0) { for (const h of BANK) if (m0[h.id] && !f0[h.id]) S.bank[h.id] = INBANK[h.id] = false; }   // PTO-412, PTO-415: a schedule since changed by hand loses only the state's own days
   else if (was) { Object.assign(S.bank, PKG0()); Object.assign(INBANK, S.bank); US_HID.clear(); US_CAL.clear(); }
   cycDrop(null); offBuild(); prune(); renderSchedule(); baseChanged(); renderTree(); }
@@ -2050,27 +2060,27 @@ function combo(inp, list, items, cur, pick, prev = null, place = null) {
   const shown = () => { const t = inp.value.trim().toLowerCase(), all = !t || inp.value === cur().name;
     return items().filter(x => x.sep ? all : all || x.name.toLowerCase().startsWith(t) || (x.alt || "").toLowerCase() === t); };
   const draw = open => { const xs = open ? shown() : [], c = cur().v; let j = -1;
-    opts.innerHTML = xs.map(x => x.sep ? `<div class="csep" role="separator"></div>` : `<div class="copt${++j === act ? " act" : ""}" role="option" data-v="${x.v}" aria-selected="${x.v === c}">${esc(x.name)}</div>`).join("");
+    opts.innerHTML = xs.map(x => x.sep ? `<div class="csep" role="separator"></div>` : `<div class="copt${!x.off && ++j === act ? " act" : ""}" role="option" data-v="${x.v}" aria-selected="${x.v === c}"${x.off ? ` aria-disabled="true"` : ""}>${esc(x.name)}</div>`).join("");
     list.hidden = !xs.length; inp.setAttribute("aria-expanded", String(!list.hidden)); showPrev(); if (place) place(); };
-  const take = v => { const x = items().find(y => y.v === v); if (!x) return; act = -1; hov = null; draw(false); pick(x); inp.value = cur().name; };
+  const take = v => { const x = items().find(y => y.v === v); if (!x || x.off) return; act = -1; hov = null; draw(false); pick(x); inp.value = cur().name; };
   inp.addEventListener("focus", () => { if (inp._quiet) { inp._quiet = false; return; } act = -1; hov = null; draw(true); opts.scrollTop = 0; inp.select(); });
   inp.addEventListener("click", () => { if (list.hidden) { act = -1; draw(true); opts.scrollTop = 0; inp.select(); } });   // the field still has the focus after Escape: a click opens its list again
   inp.addEventListener("input", () => { act = -1; draw(true); opts.scrollTop = 0; });
   inp.addEventListener("blur", () => { act = -1; hov = null; draw(false); inp.value = cur().name; });
-  inp.addEventListener("keydown", ev => { const os = [...opts.querySelectorAll(".copt")];
+  inp.addEventListener("keydown", ev => { const os = [...opts.querySelectorAll(".copt:not([aria-disabled])")];
     if (ev.key === "ArrowDown" || ev.key === "ArrowUp") { ev.preventDefault(); if (list.hidden) { draw(true); return; } hov = null; act = Math.max(0, Math.min(os.length - 1, act + (ev.key === "ArrowDown" ? 1 : -1))); draw(true); opts.querySelector(".copt.act")?.scrollIntoView({ block: "nearest" }); return; }
     if (ev.key === "Enter") { ev.preventDefault(); const c = cur(), o = os[act] || (c.v && inp.value === c.name ? { dataset: { v: c.v } } : os[0]); if (o) take(o.dataset.v); inp.blur(); return; }   // PTO-415: Enter on the field's own choice takes it again (the first entry until v2.0.r)
     if (ev.key === "Escape") { ev.preventDefault(); ev.stopPropagation(); act = -1; hov = null; inp.value = cur().name; draw(false); } });   // PTO-415 (Lief, chat 88): Escape closes the list and keeps the choice; only the clear mark empties the field (Escape emptied it from v2.0.g)
   list.addEventListener("pointerdown", ev => ev.preventDefault());   // the field keeps the focus
-  list.addEventListener("click", ev => { const o = ev.target.closest(".copt"); if (o) { take(o.dataset.v); inp.blur(); } });
+  list.addEventListener("click", ev => { const o = ev.target.closest(".copt:not([aria-disabled])"); if (o) { take(o.dataset.v); inp.blur(); } });
   opts.addEventListener("mouseover", ev => { const v = ev.target.closest(".copt")?.dataset.v || null; if (v && v !== hov) { hov = v; showPrev(); } });
   list.addEventListener("mouseleave", () => { if (hov) { hov = null; showPrev(); } });
 }
-// The countries: the United States, Canada, a line, then the rest A to Z (countries.tsv). Until PTO-386 brings their holidays, a country
-// other than the United States is held in the field only (not kept with a plan); the state field waits for it.
+// The countries: the United States, Canada, a line, then the rest A to Z (countries.tsv). PTO-426 (Lief, chat 89): every country but the United
+// States is listed grayed and cannot be taken until its holidays are in the tables (off).
 let CTRY = "US";
-const CTRYS = () => { const o = (META.countries || []).filter(c => c.code !== "CA").map(c => ({ v: c.code, name: c.name })).sort((a, b) => a.name.localeCompare(b.name));
-  const ca = (META.countries || []).find(c => c.code === "CA"); return [{ v: "US", name: "United States" }, ...(ca ? [{ v: "CA", name: ca.name }] : []), { sep: 1 }, ...o]; };
+const CTRYS = () => { const o = (META.countries || []).filter(c => c.code !== "CA").map(c => ({ v: c.code, name: c.name, off: 1 })).sort((a, b) => a.name.localeCompare(b.name));
+  const ca = (META.countries || []).find(c => c.code === "CA"); return [{ v: "US", name: "United States" }, ...(ca ? [{ v: "CA", name: ca.name, off: 1 }] : []), { sep: 1 }, ...o]; };
 // A state field fills in as the user types: the first state whose name starts with what is typed, the rest of it selected so
 // the next letter replaces it. Two letters that start no name are read as a postal code (DC).
 const stFind = t => { t = t.trim().toLowerCase(); return !t ? null : STATES.find(s => s.name.toLowerCase().startsWith(t)) || STATES.find(s => s.code.slice(3).toLowerCase() === t) || null; };
@@ -2564,7 +2574,7 @@ function renderTree() {
   { const hr = document.createElement("div"); hr.className = "tree-rule"; fx.appendChild(hr); }   // Current List is a summary of the rows below, not one of them
   const us = rowsOf(usRow);
   let sec = add(el, "us-hol", catRow(0, "us-hol", US_HOL, TOPC.bank, us.some(r => visible(r[1])), () => { usReset(); treeDone(); },
-    { on: false, noAll: true, run: usNone }, { evs: [], bank: true, def: "the US Holidays back to the set made in Employer Holidays" }));   // no All: it would change Employer Holidays (PTO-178)
+    { on: false, noAll: true, run: usNone }, { evs: [], bank: true, def: "the US Holidays back to the set made in Company Holidays" }));   // no All: it would change Employer Holidays (PTO-178)
   if (sec) evList(sec, 0, "us-hol", us);
   sec = add(el, "popular", catRow(0, "popular", "Popular Calendar Days", "--c-common", POP.some(e => e.tier < T_OFF), () => { resetEvs(POP); treeDone(); }, allOf(POP), { evs: POP }));
   if (sec) evList(sec, 0, "popular", rowsOf(e => e instanceof Ent && e.t0 < T_OFF));
@@ -2769,6 +2779,9 @@ function refreshYear() {
     const bk = holAt(i), cls = ["day"], pd = AC.pay.get(i), pv = pd ? pd.v : undefined, ah = AC.ahead.has(i);
     if (pd) cls.push("pay"); if (ah) cls.push("ahead");
     { const v = !pd ? "" : pv < 0 ? `${pay1(pv)} short` : `${pay1(pv)} left`; if (btn._p !== v) { btn._p = v; btn.children[4].textContent = v; btn.children[4].className = "pchip" + (pd && pv < 0 ? " r" : ""); } }
+    // PTO-423 (Lief, chat 88): a hover on a day reads what is used and what remains as of that day, in the unit on screen
+    const as = AC.at.get(i), left = as && (as.v < 0 ? `${balAmt(-as.v)} short` : `${balAmt(as.v)} remaining`);
+    const asNote = !as || btn._ghost ? "" : `${ah ? "\nPTO ahead of accrual" : ""}${pd ? "\nPayday" + (as.add ? `: ${balAmt(as.add)} added` : "") : ""}\n${balAmt(as.used)} used, ${left}`;
     const acNote = (ah ? "\nPTO ahead of accrual" : "") + (pd ? `\nPayday: ${pv < 0 ? `${pay1(pv)} short` : `${pay1(pv)} left`} (${bal(pd.got)} ${AC.acc ? "accrued" : "available"}, ${bal(pd.used)} used)` : "");
     const pt = PART.get(i), ptNote = !pt ? "" : PTO.has(i) ? `\nPTO: ${hrTxt(pt.h)} and ${hrTxt(lenOf(i) - pt.h)} of fill` : `\n${nd(pt.h)} of ${hrTxt(lenOf(i))} PTO`;   // PTO-050
     { const v = pt && !PTO.has(i) ? `${nd(pt.h)}h` : ""; if (btn._h !== v) { btn._h = v; if (v) btn.dataset.h = v; else delete btn.dataset.h; } }
@@ -2787,7 +2800,7 @@ function refreshYear() {
     const nm = btn._ghost || btn.querySelector(".mon") ? `${dateOf(i).getDate()} ${MSH[dateOf(i).getMonth()]} ${yearOf(i)}` : dy(i);   // PTO-023 (A6): a greyed day reads "31 DEC": its name leads the same way
     btn.setAttribute("aria-label", `${nm}, ${state}${ev.length ? `, ${ev.length} on calendar` : ""}${(ptNote + acNote).replace(/\n/g, ", ")}`);
     btn.setAttribute("aria-pressed", PTO.has(i));
-    btn.title = `${dy(i)}${ptNote}${acNote}${ev.length ? "\n" + ev.slice(0, 6).map(e => "• " + e.n).join("\n") + (ev.length > 6 ? `\n+${ev.length - 6} more` : "") : ""}`;
+    btn.title = `${dy(i)}${ptNote}${as && !btn._ghost ? asNote : acNote}${ev.length ? "\n" + ev.slice(0, 6).map(e => "• " + e.n).join("\n") + (ev.length > 6 ? `\n+${ev.length - 6} more` : "") : ""}`;
   }
   MONTHS.forEach((M, x) => { let n = 0; for (let d = 0; d < M.len; d++) n += dayFrac(M.start + d); const mm = $("mm" + x); if (mm) mm.textContent = n ? `${nd(n)} PTO` : ""; });
   $("lg-part").hidden = !PART.size && !S.hrs.on;
@@ -2832,7 +2845,7 @@ for (const [id, d] of [["hr-dn", -.5], ["hr-up", .5]]) $(id).addEventListener("c
 $("hr-use").addEventListener("click", () => { const v = hrVal(); if (v !== null) hrTake(v); }); $("hr-all").addEventListener("click", () => hrTake(lenOf(HR_I))); $("hr-none").addEventListener("click", () => hrTake(0));
 // A part day's row in PTO Maxxer: its date and hours. Filled by a click, a card or Auto Maxxer it reads both parts, with Keep (the fill is
 // the user's: an undo or a release leaves the whole day) and Clear (the fill goes, the hours stay). Not filled, Clear takes the hours away.
-function partRow(i, y) { const p = PART.get(i), full = PTO.has(i), r = document.createElement("div"), d = document.createElement("button"), tx = document.createElement("span"); r.className = "partrow" + (full ? " full" : ""); r.dataset.i = i;
+function partRow(i, y) { const p = PART.get(i), full = PTO.has(i), r = document.createElement("div"), d = document.createElement("button"), tx = document.createElement("span"); r.className = "partrow" + (full ? " full" : "") + ((balance()[yearOf(i)]?.left ?? 0) < 0 ? " over" : ""); r.dataset.i = i;
   d.type = "button"; d.className = "pd"; d.textContent = dh(i, y); d.title = "Show on the calendar"; d.addEventListener("click", () => calTo(i));
   tx.className = "ph1"; tx.textContent = full ? `${nd(p.h)} h + ${nd(lenOf(i) - p.h)} h fill` : `${hrTxt(p.h)} PTO`; r.append(d, tx);
   const btn = (t, tip, go, on) => { const b = document.createElement("button"); b.type = "button"; b.className = "sdef"; b.textContent = t; b.title = tip; b.setAttribute("aria-label", `${t}, ${dy(i)}: ${tip}`); if (on !== undefined) b.setAttribute("aria-pressed", on); b.addEventListener("click", () => { go(); ptoChanged(); scnKeep(); }); r.append(b); };
@@ -3099,11 +3112,14 @@ function renderSugs() {
   for (const i of parts) { if (PTO.has(i)) { const G = list.find(G => G.p.includes(i)); if (G) add(below, G, i); continue; }
     const b = meets(i, -1), f = meets(i, 1), P = b === null ? null : list.filter(G => G.a <= b && G.b >= b).pop(), N = f === null ? null : list.find(G => G.a <= f && G.b >= f);
     if (P) add(below, P, i); else if (N) add(above, N, i); }
+  // PTO-421 (Lief, chat 88): a part day that touches a break with PTO days is in that break's box, so a break of one card gets a box too
+  const held = new Map(); for (const m of [above, below]) for (const [G, ks] of m) held.set(G.a, (held.get(G.a) || []).concat(ks));
+  const segOf = G => segs.find(s => s.a <= G.at && s.b >= G.at), boxed = G => !G.rest && (G.n > 1 || (held.has(G.a) && !!segOf(G)));
   const rowsTo = (el, y, lim) => { for (const i of parts) if (!gone.has(i) && i < lim && clampY(yearOf(i)) === y) { gone.add(i); el.appendChild(partRow(i, y)); } };
   // PTO-211 (Lief, chat 68): a break of more than one card is listed once, all its cards in one box, under the year of its first
   // day; under the year of its last day while the first is not shown. A card alone in its break stays under its own year.
   const shown = y => YF.sug.has(y) && live.includes(y), clampY = y => Math.min(Math.max(y, YEARS[0]), YEARS[YEARS.length - 1]);
-  const listY = G => { if (G.rest || G.n <= 1) return cardYear(G); const x = segs.find(s => s.a <= G.at && s.b >= G.at); if (!x) return cardYear(G);
+  const listY = G => { if (!boxed(G)) return cardYear(G); const x = segs.find(s => s.a <= G.at && s.b >= G.at); if (!x) return cardYear(G);
     const a = clampY(yearOf(x.a)), z = clampY(yearOf(x.b)); return shown(a) ? a : shown(z) ? z : cardYear(G); };
   for (const G of SUGS) {
     const y = listY(G), el = $("sugs" + y);
@@ -3111,19 +3127,20 @@ function renderSugs() {
     if (sugPast(G)) continue;   // PTO-241 (Lief, chat 57): a card whose break is wholly past is not listed; it keeps what it holds
     listed[y] = (listed[y] || 0) + 1;
     if (y !== lastY) { lastY = y; band = null; }
-    if (!(band && !G.rest && G.n > 1 && bandOf === G.a)) rowsTo(el, y, G.at);
+    if (!(band && boxed(G) && bandOf === G.a)) rowsTo(el, y, G.at);
     // D10 (PTO-209, Lief, chat 47): the cards of a break that has more than one card sit in one band, under the break's title and figures
     let into = el;
-    if (!G.rest && G.n > 1) {
+    if (boxed(G)) {
       if (!band || bandOf !== G.a) { const x = segs.find(s => s.a <= G.at && s.b >= G.at); band = document.createElement("div"); band.className = "sugrun"; bandOf = G.a; band.setAttribute("role", "group");
         if (x) { const h = document.createElement("div"), t = document.createElement("b"), f = document.createElement("span"), o = document.createElement("i"); h.className = "runh";
           t.textContent = brkTitle(x); o.textContent = `${plural(x.b - x.a + 1, "day")} off`; band.setAttribute("aria-label", brkTitle(x));
-          f.append(o, ` · ${rng(x.a, x.b, i => dh(i, y))} · ${plural(x.p.length, "PTO day")}${x.p.length ? " · " + mult(x.b - x.a + 1, x.p.length) : ""}`); h.append(t, f); band.appendChild(h); }
+          const un = (held.get(G.a) || []).filter(open), hrs = un.reduce((n, i) => n + PART.get(i).h, 0), cost = x.p.length + un.reduce((n, i) => n + dayFrac(i), 0);   // PTO-421: hours not filled are listed and paid for, and are no day off
+          f.append(o, ` · ${rng(x.a, x.b, i => dh(i, y))} · ${plural(x.p.length, "PTO day")}${hrs ? ` + ${hrTxt(hrs)}` : ""}${x.p.length ? " · " + mult(x.b - x.a + 1, cost) : ""}`); h.append(t, f); band.appendChild(h); }
         el.appendChild(band); }
       into = band; } else band = null;
     for (const i of above.get(G) || []) into.appendChild(partRow(i, y));
     const hd = document.createElement("h3"); hd.className = "sughead";
-    hd.textContent = G.label; cardX(G, hd); into.appendChild(hd);
+    hd.textContent = G.label; cardX(G, hd); if (!(into !== el && G.n <= 1 && !hd.querySelector(".x") && into.querySelector(".runh b")?.textContent === G.label)) into.appendChild(hd);   // PTO-421: a box of one card reads the name once
     into.appendChild(sugCard(G, B)); for (const i of below.get(G) || []) into.appendChild(partRow(i, y));
   }
   for (const y of YEARS) if (shown(y)) { const n = parts.filter(i => !gone.has(i) && clampY(yearOf(i)) === y).length; if (n) { listed[y] = (listed[y] || 0) + n; rowsTo($("sugs" + y), y, Infinity); } }
@@ -3543,13 +3560,14 @@ function renderSum() {
   const offDays = bl.reduce((s, x) => s + (x.b - x.a + 1), 0);
   const stat = (n, w, cap) => `<span class="st"><span class="n">${n}</span><span class="l">${n === 1 ? w : w + "s"}${cap || ""}</span></span>`;
   const B2 = balance(), over = YEARS.filter(y => YF.sug.has(y) && B2[y].left < 0), AH = accrual().ahead, nAhead = [...AH].filter(inShown).length, nPto = nd(ptoDays().filter(inShown).reduce((n, i) => n + dayFrac(i), 0));
+  const warn = [...over.map(y => `${plural(nd(-B2[y].left), "PTO day")} over your ${y} balance`), ...(nAhead ? [`${plural(nAhead, "PTO day")} ${nAhead === 1 ? "is" : "are"} ahead of accrual`] : [])];
   const rest = bl.length
     ? stat(offDays, "day", " off") + stat(bl.length, "Break")
       + `<span class="st" title="Days off per PTO day"><span class="n">${mult(offDays, nPto)}</span><span class="l">per PTO day</span></span>`
-      + (over.length ? `<span class="sub warn">${over.map(y => `${plural(nd(-B2[y].left), "PTO day")} over your ${y} balance`).join(" \u00b7 ")}</span>` : "")
-      + (nAhead ? `<span class="sub warn">${plural(nAhead, "PTO day")} ${nAhead === 1 ? "is" : "are"} ahead of accrual</span>` : "")
     : `<span class="sub">Pick a strategy in Auto Maxxer, or pick workdays on the calendar. Your totals show here.</span>`;   // PTO-335 (Lief, chat 77)
-  sum.innerHTML = (bl.length ? stat(nPto, "PTO day", " used") : "") + rest; pd.innerHTML = rest;   // PTO-336 (Lief, chat 79): N PTO days used in the Print window's box, not in PTO Days (Used there)
+  const wl = bl.length ? warn.map(x => `<span class="sub warn">${x}</span>`).join("") : "";
+  sum.innerHTML = (bl.length ? stat(nPto, "PTO day", " used") : "") + rest + wl; pd.innerHTML = rest;   // PTO-417 (Lief, chat 88): in PTO Calculations the warning is a tip (the line was cut off); the Print window, which scrolls, keeps its line
+  if (warn.length) { pd.dataset.tip = warn.join(". ") + "."; pd.tabIndex = 0; pd.setAttribute("role", "note"); pd.setAttribute("aria-label", pd.dataset.tip); } else { delete pd.dataset.tip; pd.removeAttribute("tabindex"); pd.removeAttribute("role"); pd.removeAttribute("aria-label"); }   // PTO-336 (Lief, chat 79): N PTO days used in the Print window's box, not in PTO Days (Used there)
   sum.classList.toggle("over", over.length > 0 || nAhead > 0); pd.classList.toggle("over", sum.classList.contains("over"));
   for (const id of ["req-copy-me", "req-print-me"]) $(id).disabled = !bl.length;
 }
@@ -4484,11 +4502,12 @@ if (NARROW.matches) goPane("cal", true);   // PTO-348 (Lief, chat 76): a phone o
 { const tip = document.createElement("div"); tip.id = "hovtip"; tip.setAttribute("role", "tooltip"); tip.hidden = true; document.body.appendChild(tip);
   let tm = 0;
   const hide = () => { clearTimeout(tm); tip.hidden = true; };
-  for (const el of document.querySelectorAll(".pht[data-tip]")) {
-    el.addEventListener("pointerenter", () => { clearTimeout(tm); tm = setTimeout(() => { const r = el.getBoundingClientRect();
+  for (const el of document.querySelectorAll(".pht[data-tip], #sumpd")) {
+    const show = wait => { clearTimeout(tm); if (!el.dataset.tip) return; tm = setTimeout(() => { const r = el.getBoundingClientRect();
       tip.replaceChildren(...el.dataset.tip.split("_").map((t, k) => { if (!(k % 2)) return t; const u = document.createElement("u"); u.textContent = t; return u; })); tip.hidden = false;   // PTO-396 (Lief, chat 87): _word_ is underlined
-      const w = tip.offsetWidth, x = Math.max(8, Math.min(r.left, innerWidth - w - 8)); tip.style.left = x + "px"; tip.style.top = r.bottom + 6 + "px"; }, 250); });
-    el.addEventListener("pointerleave", hide); }
+      const w = tip.offsetWidth, x = Math.max(8, Math.min(r.left, innerWidth - w - 8)); tip.style.left = x + "px"; tip.style.top = r.bottom + 6 + "px"; }, wait); };
+    el.addEventListener("pointerenter", ev => { if (ev.pointerType !== "touch") show(250); }); el.addEventListener("pointerleave", ev => { if (ev.pointerType !== "touch") hide(); });
+    if (el.id === "sumpd") { el.addEventListener("click", () => show(0)); el.addEventListener("focus", () => { if (el.matches(":focus-visible")) show(0); }); el.addEventListener("blur", hide); } }   // PTO-417: a press or the keyboard shows the warning too
   addEventListener("scroll", hide, true); addEventListener("pointerdown", hide, true); }
 </script>
 </body>
