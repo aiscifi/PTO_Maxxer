@@ -21,6 +21,14 @@ PTO-407	UX	2.0		Done	backlog	Advanced, Calendar: more space between the title an
 PTO-408	UX	2.0		Done	backlog	Advanced, Blackout Dates: more space between the title and the pills and between the pills and the fields; the fields the PTO Days field's shape and style; Teacher or Manufacturer shows only the year picked (now both 2027 and 2028)				Lief, chat 87: added			
 PTO-409	UX	2.0		Done	backlog	Advanced, Personal Reminders: the field the PTO Days field's shape and style; the helper subtext becomes a tooltip				Lief, chat 87: added			
 PTO-415	UX	2.0		In progress	backlog	The State selector moves from the header to Employer Holidays, in the place of the state's pill							
+PTO-416	UX	2.0		Open	backlog	Breaks that exceed the days or hours available: yellow in place of red, everywhere; a mockup of PTO Maxxer and a calendar day first							
+PTO-417	UX	2.0		Open	backlog	PTO Calculations: the warning line is cut off; make it a tooltip							
+PTO-418	Planner	2.0		Open	backlog	Company Holidays: Federal, Bank, Core or All keeps the state's selected days in the Holiday List							
+PTO-419	UX	2.0		Open	backlog	The holidays box is titled Company Holidays							
+PTO-420	Planner	2.0		Open	backlog	A part day's PTO Maxxer card is outlined as a standard card: green, or the over-balance color							
+PTO-421	Planner	2.0		Open	backlog	A part day's PTO Maxxer card becomes part of the break when a break of several PTO days is made around it, by hand or by Auto Maxxer							
+PTO-422	Planner	2.0		Open	backlog	Accruals on, Hours: a day taken just before a payday reads ahead of accrual though the payday shows enough left							
+PTO-423	UX	2.0		Open	backlog	Hovering a calendar day shows the days or hours consumed and remaining							
 PTO-035	Planner	2.1		Open	v2_3_features	Personal-date types + styling	Medium	Medium	S2	Birthday/anniversary/remembrance; quieter remembrance ring.	G6 Interaction	Low-Med	Medium
 PTO-056	UX	2.1		Open	v2_3_features	Optional guided first-run path over the dense grid	Low-Med	Medium	NEW8	Harvested from ptomaximizer (PTO-051, chat 7).	G7 Onboarding, accessibility and look	Medium	Medium
 PTO-150	Export	2.1		Open	v2_3_features	My plan PDF as a formatted plan with boxes and drawings	Medium	High		Lief, chat 30	G3 Sharing and output	Medium	Medium
