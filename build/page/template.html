@@ -235,7 +235,7 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 
 .pht { display: flex; align-items: baseline; gap: 8px; min-width: 0; flex-wrap: wrap; }
 .pht > span { white-space: nowrap; }
-.strip .pht > span { white-space: normal; }   /* PTO-396 (Lief, chat 88): the titles wrap in a narrow box rather than run under Reset */   /* the panel title never breaks: with two tallies beside it, "PTO Maxxer" wrapped to two lines */
+.strip .pht > span { white-space: normal; }   /* PTO-396 (Lief, chat 87): the titles wrap in a narrow box rather than run under Reset */   /* the panel title never breaks: with two tallies beside it, "PTO Maxxer" wrapped to two lines */
 /* The -2px pull here made a collapsed panel 15px above its title and 13px below it -- measured,
    and the asymmetry Lief spotted. The title now sits centred in the card at 15px either side. */
 
@@ -947,6 +947,8 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .strip details[open] > .drop { border: 2px solid var(--focus); border-top: 0; border-radius: 0 0 var(--r) var(--r); }
 .strip .oshift .drop .spills { margin-top: 4px; }
 .strip .lfold .drop label:first-of-type { border-top: none; }
+#sumpd { cursor: default; } #sumpd:hover { border-color: var(--line); } #sumpd.over:hover { border-color: color-mix(in srgb, var(--warn) 45%, transparent); }   /* PTO-414 */
+#legal label.stday { outline: 1px solid var(--c-legal); outline-offset: -1px; border-radius: var(--r); }   /* PTO-413 (Lief, chat 87): a state's own day in the Holiday List, outlined, ticked or not, while the state is chosen */
 .sttag { display: inline-block; margin-right: 6px; padding: 0 4px; border: 1px solid var(--line); border-radius: 4px; font-size: 10px; font-weight: 700; line-height: 15px; color: var(--muted); }   /* PTO-386: a row the state added */
 /* PTO-389 (Lief, chats 84 and 85): PTO Days' four boxes are one width, 6px apart, in the settings row's one pill look (below); the
    - and + sit inside Available's and Carryover's boxes, either side of the figure, 18px each, unbordered. Rows: the year line (a second
@@ -1229,7 +1231,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
       <!-- PTO-388 (Lief, chat 84): out of PTO Days into a box of its own; each figure's label under it -->
       <details class="panel" id="p-calc" open>
         <summary><h2 class="ph"><span class="pht" data-tip="Your plan's totals: days off, breaks and days off per PTO day. HR Request and Event Plan open the plan to copy or print."><span id="h-calc">PTO Calculations</span></span><span class="sctl phr"><button type="button" class="sdef" id="calcdef" title="Reset All: put every value in the tool back to its default (this plan only; the other plans and the theme stay)">Reset All</button></span></h2></summary>
-        <button type="button" class="sumline sumbtn" id="sumpd" title="Open Event Plan"></button>   <!-- PTO-320 (Lief, chat 68): the summary of PTO Request Details; a click opens the Print window there -->
+        <div class="sumline sumbtn" id="sumpd"></div>   <!-- PTO-320 (Lief, chat 68): the summary of PTO Request Details. PTO-414 (Lief, chat 87): not clickable; the pills open Event Plan and HR Request (a click opened Event Plan until v2.0.q) -->
         <div class="pkgs calcp" role="group" aria-label="Print"><button type="button" id="calc-hr" aria-haspopup="dialog" title="The request to send HR, to copy or print">HR Request</button><button type="button" id="calc-me" aria-haspopup="dialog" title="Each break: its dates, its PTO days and its events, to copy or print">Event Plan</button></div>   <!-- PTO-400 (Lief, chat 87): out of the Print menu -->
       </details>
   </div>
@@ -1284,7 +1286,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <summary class="divlab" title="Click to show or hide Calendar View, Blackout Dates and Personal Reminders"><span>Advanced</span></summary>
         <div class="advb">
         <details class="panel" data-g="basic" id="p-start">
-          <summary><h2 class="ph"><span class="pht"><span id="h-start">Calendar View</span></span></h2></summary>
+          <summary><h2 class="ph"><span class="pht" data-tip="Show one year or both, or start the calendar today or on a future date."><span id="h-start">Calendar View</span></span></h2></summary>
           <div class="spills start-mode" id="st-pills" role="group" aria-label="The year shown, or where the plan starts">
             <button type="button" id="st-tdy" title="Plan from today's date">Today</button>
             <button type="button" id="st-date" title="Plan from a date you choose">Future Date</button>
@@ -1296,7 +1298,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
           <div class="start-ask" id="st-ask" hidden><span id="st-askt" role="status"></span><button type="button" class="btn" id="st-ok">Confirm</button></div>
         </details>
         <details class="panel" data-g="basic" id="p-special">
-          <summary><h2 class="ph"><span class="pht"><span id="h-special">Blackout Dates</span></span></h2></summary>
+          <summary><h2 class="ph"><span class="pht" data-tip="Breaks your employer sets, like school breaks or plant shutdowns. Mark whether each uses PTO."><span id="h-special">Blackout Dates</span></span></h2></summary>
           <!-- PTO-338 (Lief, chat 76): Special PTO until v1.0.a. No subheader text, no Pre-approved and Leave/Shutdown pills, no Custom pill, no Add a Break line.
                One list (#mand-list, drawn by renderPre): a line a break, its last line the entry row -->
           <div class="mpills" role="group" aria-label="Fill in a set of breaks">

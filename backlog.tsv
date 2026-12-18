@@ -20,10 +20,10 @@ PTO-406	UX	2.0		Done	backlog	Masthead: its pills, drop-down and input field one 
 PTO-407	UX	2.0		Done	backlog	Advanced, Calendar: more space between the title and the pills; Specific Date renamed Future Date, its field the PTO Days field's shape and style; a Today pill				Lief, chat 87: added			
 PTO-408	UX	2.0		Done	backlog	Advanced, Blackout Dates: more space between the title and the pills and between the pills and the fields; the fields the PTO Days field's shape and style; Teacher or Manufacturer shows only the year picked (now both 2027 and 2028)				Lief, chat 87: added			
 PTO-409	UX	2.0		Done	backlog	Advanced, Personal Reminders: the field the PTO Days field's shape and style; the helper subtext becomes a tooltip				Lief, chat 87: added			
-PTO-411	UX	2.0		Open	backlog	Advanced, Blackout Dates: Teacher and Manufacturer mutually exclusive, not additive; a brief hover tip on Blackout Dates and on Calendar View							
-PTO-412	Planner	2.0		Open	backlog	Employer Holidays: the state's pill clicked off turns off only the state's own days (now it turns every holiday off: None)							
-PTO-413	UX	2.0		Open	backlog	Holiday List: a visual cue on the state's own days (suggestions welcome; an outline, perhaps)							
-PTO-414	UX	2.0		Open	backlog	PTO Calculations: the body of the figures is not clickable (it opens Event Plan now); only the pills open content							
+PTO-411	UX	2.0		In progress	backlog	Advanced, Blackout Dates: Teacher and Manufacturer mutually exclusive, not additive; a brief hover tip on Blackout Dates and on Calendar View							
+PTO-412	Planner	2.0		In progress	backlog	Employer Holidays: the state's pill clicked off turns off only the state's own days (now it turns every holiday off: None)							
+PTO-413	UX	2.0		In progress	backlog	Holiday List: a visual cue on the state's own days (suggestions welcome; an outline, perhaps)							
+PTO-414	UX	2.0		In progress	backlog	PTO Calculations: the body of the figures is not clickable (it opens Event Plan now); only the pills open content							
 PTO-035	Planner	2.1		Open	v2_3_features	Personal-date types + styling	Medium	Medium	S2	Birthday/anniversary/remembrance; quieter remembrance ring.	G6 Interaction	Low-Med	Medium
 PTO-056	UX	2.1		Open	v2_3_features	Optional guided first-run path over the dense grid	Low-Med	Medium	NEW8	Harvested from ptomaximizer (PTO-051, chat 7).	G7 Onboarding, accessibility and look	Medium	Medium
 PTO-150	Export	2.1		Open	v2_3_features	My plan PDF as a formatted plan with boxes and drawings	Medium	High		Lief, chat 30	G3 Sharing and output	Medium	Medium

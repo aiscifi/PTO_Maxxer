@@ -599,7 +599,10 @@ function buildPkg() {
   // PTO-397 (Lief, chat 85): a click on the pill that is on turns it off: None. (The state's pill went back to what was held before
   // its first click until v2.0.i, Lief chat 54.) A click on a chosen radio fires no change, so it is read here.
   s.addEventListener("click", ev => { const l = ev.target.closest("label"); if (!l) return; const r = $(l.htmlFor); if (!r || !r.checked) return;
-    ev.preventDefault(); pkgNone(); });
+    ev.preventDefault(); if (r.value === "st") stOff(); else pkgNone(); });
+  // PTO-412 (Lief, chat 87): the state's pill clicked off turns off only the state's own days (its free days, and its holidays Federal lacks); the rest stays ticked and its days stay listed (SADD). It went to None until v2.0.q.
+  function stOff() { const m = stMap(), f = pkgMap(PKGS[0]); STD.clear(); STPREV = null; for (const h of BANK) if (m[h.id] && !f[h.id]) S.bank[h.id] = INBANK[h.id] = false;
+    cycDrop(null); offBuild(); prune(); renderSchedule(); baseChanged(); renderTree(); }
   // PTO-386 (Lief, chat 85): the state is typed or clicked (combo); Escape or the clear mark empties it. Add is gone: the state's pill in
   // Employer Holidays takes its schedule. A state cleared while its schedule is chosen puts back what was held before (Add's Clear, PTO-293).
   const stClear = () => stSet("");   // stSet puts back what was held before the state's schedule
@@ -646,7 +649,8 @@ function mandClick(k, ev) {
   const b = $("mp-" + k), on = mandOn(k), armed = !!b.dataset.arm;
   disarmMand();
   if (on && !armed) { b.dataset.arm = 1; b.setAttribute("aria-label", `Confirm removing the ${k === "teacher" ? "Teacher" : "Manufacturer"} breaks`); b.t = setTimeout(disarmMand, 6000); return; }
-  S.mand.list = on ? S.mand.list.filter(r => r.t !== k) : [...S.mand.list, ...mandPreset(k)].slice(0, MAND_MAX);
+  // PTO-411 (Lief, chat 87): Teacher and Manufacturer are one or the other: a press takes the other set's rows out (they added up until v2.0.q)
+  S.mand.list = on ? S.mand.list.filter(r => r.t !== k) : [...S.mand.list.filter(r => !r.t || r.t === k), ...mandPreset(k)].slice(0, MAND_MAX);
   schedChanged();
 }
 const MAND_MAX = 24;
@@ -702,9 +706,11 @@ function renderSchedule() {
     .map(o => ({ ...o, n: (STD.has(o.i) || !o.on) && stDays().find(d => d.i === o.i)?.n || o.e.n }))
     .map(o => ({ ...o, y: Math.min(Math.max(yearOf(o.i), YEARS[0]), YEARS[YEARS.length - 1]) })).filter(o => YF.legal.has(o.y)).sort((a, b) => a.i - b.i);
   // PTO-386 (Lief, chat 85): while the state's schedule is chosen, the rows it added carry its postal code
-  const tag = pkgOf() === "st" ? `<b class="sttag" title="Added by ${esc(ST_BY[S.st].name)}">${S.st.slice(3)}</b>` : "", stm = tag ? stMap() : {}, fdm = tag ? pkgMap(PKGS[0]) : {};
+  // PTO-413 (Lief, chat 87): while a state with days of its own is chosen, its days carry the code and an outline (.stday), ticked or not (the code only on ticked rows while its pill was on until v2.0.q)
+  const tag = S.st && stOwn() ? `<b class="sttag" title="${esc(ST_BY[S.st].name)}'s own day">${S.st.slice(3)}</b>` : "", stm = tag ? stMap() : {}, fdm = tag ? pkgMap(PKGS[0]) : {}, stFi = new Set(tag ? stFree().map(d => d.i) : []);
   const putOff = o => { head(o.y); const l = document.createElement("label"), gone = ST !== null && o.i < ST; l.className = "offev" + (gone ? " before" : "");
-    l.innerHTML = `<input type="checkbox" id="bk-e${o.e.id}-${o.i}"${o.on ? " checked" : ""}${gone ? " disabled" : ""}><span class="d">${monDay(o.i)}</span><span>${tag && STD.has(o.i) ? tag : ""}${esc(o.n)}</span>`;
+    const sd = tag && stFi.has(o.i) && (STD.has(o.i) || !o.on); if (sd) l.classList.add("stday");
+    l.innerHTML = `<input type="checkbox" id="bk-e${o.e.id}-${o.i}"${o.on ? " checked" : ""}${gone ? " disabled" : ""}><span class="d">${monDay(o.i)}</span><span>${sd ? tag : ""}${esc(o.n)}</span>`;
     l.querySelector("input").addEventListener("change", () => { if (!o.on) { cycDrop(o.e); STD.set(o.i, o.e.id); } else if (STD.get(o.i) === o.e.id) { cycDrop(o.e); STD.delete(o.i); } else setEv(o.e, NO_MAJOR.has(topOf(o.e.home)) ? T_ON : T_MAJOR); treeDone(); });
     cur.appendChild(l); };
   for (const h of BANK) {
@@ -715,7 +721,7 @@ function renderSchedule() {
     const l = document.createElement("label");
     const gone = ST !== null && h.i < ST; if (gone) l.className = "before";   // PTO-020: listed, greyed and not for changing before the starting date
     if (yearOf(h.i) !== y) cur.parentNode.classList.add("yr");   // PTO-294: a date in the other year carries its year, and the fold's dates widen as the Events lists' do
-    l.innerHTML = `<input type="checkbox" id="bk-${h.id}" ${S.bank[h.id] ? "checked" : ""}${gone ? " disabled" : ""}><span class="d">${monDay(h.i)}${yearOf(h.i) !== y ? ", " + yearOf(h.i) : ""}</span><span>${tag && S.bank[h.id] && stm[h.id] && !fdm[h.id] ? tag : ""}${esc(bankLabel(h))}</span>`;
+    l.innerHTML = `<input type="checkbox" id="bk-${h.id}" ${S.bank[h.id] ? "checked" : ""}${gone ? " disabled" : ""}><span class="d">${monDay(h.i)}${yearOf(h.i) !== y ? ", " + yearOf(h.i) : ""}</span><span>${tag && stm[h.id] && !fdm[h.id] ? tag : ""}${esc(bankLabel(h))}</span>`; if (tag && stm[h.id] && !fdm[h.id]) l.classList.add("stday");
     l.querySelector("input").addEventListener("change", ev => { S.bank[h.id] = INBANK[h.id] = ev.target.checked; cycDrop(null); if (ev.target.checked) { US_HID.delete(h.id); US_CAL.delete(h.id); } prune(); syncPkg(); baseChanged(); renderTree(); });
     cur.appendChild(l);
   }
@@ -2070,7 +2076,6 @@ function openReq(at = "hr") { fillReq(); renderSum(); $("req-msg").textContent =
   REQ_FROM = document.activeElement && document.activeElement.closest("#menu") ? $("menu-b") : document.activeElement;   // PTO-023 (A3): focus goes back here on close
   const w = $("reqwin"); if (w.showModal) w.showModal(); else w.setAttribute("open", "");
 }
-$("sumpd").addEventListener("click", () => openReq("me"));
 $("calc-hr").addEventListener("click", () => openReq("hr")); $("calc-me").addEventListener("click", () => openReq("me"));   // PTO-400 (Lief, chat 87)
 $("title-a").addEventListener("click", ev => { ev.preventDefault(); location.reload(); });   // PTO-401 (Lief, chat 87): reload where the page is served
 $("about-ver").textContent = BUILD;   // PTO-369 (Lief, chat 79): the version in About   // PTO-320: opens on PTO Request Details
