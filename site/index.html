@@ -252,7 +252,7 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 
 .pht { display: flex; align-items: baseline; gap: 8px; min-width: 0; flex-wrap: wrap; }
 .pht > span { white-space: nowrap; }
-.strip .pht > span { white-space: normal; }   /* PTO-396 (Lief, chat 87): the numbered titles wrap in a narrow box rather than run under Reset */   /* the panel title never breaks: with two tallies beside it, "PTO Maxxer" wrapped to two lines */
+.strip .pht > span { white-space: normal; }   /* PTO-396 (Lief, chat 87): the titles wrap in a narrow box rather than run under Reset */   /* the panel title never breaks: with two tallies beside it, "PTO Maxxer" wrapped to two lines */
 /* The -2px pull here made a collapsed panel 15px above its title and 13px below it -- measured,
    and the asymmetry Lief spotted. The title now sits centred in the card at 15px either side. */
 
@@ -964,6 +964,8 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .strip details[open] > .drop { border: 2px solid var(--focus); border-top: 0; border-radius: 0 0 var(--r) var(--r); }
 .strip .oshift .drop .spills { margin-top: 4px; }
 .strip .lfold .drop label:first-of-type { border-top: none; }
+#sumpd { cursor: default; } #sumpd:hover { border-color: var(--line); } #sumpd.over:hover { border-color: color-mix(in srgb, var(--warn) 45%, transparent); }   /* PTO-414 */
+#legal label.stday { outline: 1px solid var(--c-legal); outline-offset: -1px; border-radius: var(--r); }   /* PTO-413 (Lief, chat 87): a state's own day in the Holiday List, outlined, ticked or not, while the state is chosen */
 .sttag { display: inline-block; margin-right: 6px; padding: 0 4px; border: 1px solid var(--line); border-radius: 4px; font-size: 10px; font-weight: 700; line-height: 15px; color: var(--muted); }   /* PTO-386: a row the state added */
 /* PTO-389 (Lief, chats 84 and 85): PTO Days' four boxes are one width, 6px apart, in the settings row's one pill look (below); the
    - and + sit inside Available's and Carryover's boxes, either side of the figure, 18px each, unbordered. Rows: the year line (a second
@@ -1198,7 +1200,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
   <div class="strip" id="strip" role="region" aria-label="Your PTO settings">
       <!-- PTO-303 (Lief, chat 66): its accrual fold is PTO Accruals in Advanced. PTO-371 (Lief, chat 82): PTO Days heads the Basic tab -->
       <details class="panel" id="p-days" open>
-        <summary><h2 class="ph"><span class="pht" data-tip="Enter the PTO days you have available and any carryover. If PTO is only available the more days you work, click Accruals"><span id="h-days">1. Input your available PTO Days</span></span><span class="sctl phr"><button type="button" class="sdef" id="pdef" title="Reset PTO Days: clear every PTO day on the calendar, and put Available, Carryover and Days to Use back as the page opens">Reset</button></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht" data-tip="Enter the PTO days you have available and any carryover. If PTO is only available the more days you work, click Accruals"><span id="h-days">Input your available PTO Days</span></span><span class="sctl phr"><button type="button" class="sdef" id="pdef" title="Reset PTO Days: clear every PTO day on the calendar, and put Available, Carryover and Days to Use back as the page opens">Reset</button></span></h2></summary>
         <div class="meter" id="meter" role="group" aria-label="PTO balance"></div>
         <p class="pnote" id="pin-startn" hidden></p>
         <!-- PTO-390 (Lief, chat 84): PTO Accruals is a fold of PTO Days, as Other Shifts and the year holidays (a panel in Advanced until v2.0.c) -->
@@ -1219,7 +1221,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         </details>
         </details>
       <details class="panel" id="p-sched" open>
-        <summary><h2 class="ph"><span class="pht" data-tip="Select the days you _don't_ work"><span id="h-sched">2. Select the days you don't work</span></span><span class="sctl phr"><button type="button" class="swapwk" id="swapwk" title="Swap the two weeks" aria-label="Swap the two weeks">&#8645;</button><button type="button" class="sdef" id="sdef" title="Put Your Schedule back to the schedule the page opens with">Reset</button></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht" data-tip="Select the days you _don't_ work"><span id="h-sched">Select the days you don't work</span></span><span class="sctl phr"><button type="button" class="swapwk" id="swapwk" title="Swap the two weeks" aria-label="Swap the two weeks">&#8645;</button><button type="button" class="sdef" id="sdef" title="Put Your Schedule back to the schedule the page opens with">Reset</button></span></h2></summary>
         <div class="week" id="week"></div>
         <div class="week week2" id="week2" hidden></div>
         <details class="oshift" id="oshift">
@@ -1237,7 +1239,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 
       <!-- PTO-290 (Lief, chat 63): Employer Holidays after Your Schedule; each year's list and Your State are folds -->
       <details class="panel" id="p-legal" open>
-        <summary><h2 class="ph"><span class="pht" data-tip="Which paid holidays does your employer provide? Select your Country and State above for region-specific days. Open the Holiday List to select or deselect individual days"><span id="h-legal">3. Select Your Company's Holidays</span></span><span class="sctl phr"><button type="button" class="sdef" id="hdef" title="Put Employer Holidays back to Federal with no state, as the page opens">Reset</button></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht" data-tip="Which paid holidays does your employer provide? Select your Country and State above for region-specific days. Open the Holiday List to select or deselect individual days"><span id="h-legal">Select Your Company's Holidays</span></span><span class="sctl phr"><button type="button" class="sdef" id="hdef" title="Put Employer Holidays back to Federal with no state, as the page opens">Reset</button></span></h2></summary>
         <div class="pkgs" id="hpkg" role="group" aria-label="Employer holiday package"></div>
         <div class="legal" id="legal"></div>
       </details>
@@ -1246,7 +1248,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
       <!-- PTO-388 (Lief, chat 84): out of PTO Days into a box of its own; each figure's label under it -->
       <details class="panel" id="p-calc" open>
         <summary><h2 class="ph"><span class="pht" data-tip="Your plan's totals: days off, breaks and days off per PTO day. HR Request and Event Plan open the plan to copy or print."><span id="h-calc">PTO Calculations</span></span><span class="sctl phr"><button type="button" class="sdef" id="calcdef" title="Reset All: put every value in the tool back to its default (this plan only; the other plans and the theme stay)">Reset All</button></span></h2></summary>
-        <button type="button" class="sumline sumbtn" id="sumpd" title="Open Event Plan"></button>   <!-- PTO-320 (Lief, chat 68): the summary of PTO Request Details; a click opens the Print window there -->
+        <div class="sumline sumbtn" id="sumpd"></div>   <!-- PTO-320 (Lief, chat 68): the summary of PTO Request Details. PTO-414 (Lief, chat 87): not clickable; the pills open Event Plan and HR Request (a click opened Event Plan until v2.0.q) -->
         <div class="pkgs calcp" role="group" aria-label="Print"><button type="button" id="calc-hr" aria-haspopup="dialog" title="The request to send HR, to copy or print">HR Request</button><button type="button" id="calc-me" aria-haspopup="dialog" title="Each break: its dates, its PTO days and its events, to copy or print">Event Plan</button></div>   <!-- PTO-400 (Lief, chat 87): out of the Print menu -->
       </details>
   </div>
@@ -1301,7 +1303,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <summary class="divlab" title="Click to show or hide Calendar View, Blackout Dates and Personal Reminders"><span>Advanced</span></summary>
         <div class="advb">
         <details class="panel" data-g="basic" id="p-start">
-          <summary><h2 class="ph"><span class="pht"><span id="h-start">Calendar View</span></span></h2></summary>
+          <summary><h2 class="ph"><span class="pht" data-tip="Show one year or both, or start the calendar today or on a future date."><span id="h-start">Calendar View</span></span></h2></summary>
           <div class="spills start-mode" id="st-pills" role="group" aria-label="The year shown, or where the plan starts">
             <button type="button" id="st-tdy" title="Plan from today's date">Today</button>
             <button type="button" id="st-date" title="Plan from a date you choose">Future Date</button>
@@ -1313,7 +1315,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
           <div class="start-ask" id="st-ask" hidden><span id="st-askt" role="status"></span><button type="button" class="btn" id="st-ok">Confirm</button></div>
         </details>
         <details class="panel" data-g="basic" id="p-special">
-          <summary><h2 class="ph"><span class="pht"><span id="h-special">Blackout Dates</span></span></h2></summary>
+          <summary><h2 class="ph"><span class="pht" data-tip="Breaks your employer sets, like school breaks or plant shutdowns. Mark whether each uses PTO."><span id="h-special">Blackout Dates</span></span></h2></summary>
           <!-- PTO-338 (Lief, chat 76): Special PTO until v1.0.a. No subheader text, no Pre-approved and Leave/Shutdown pills, no Custom pill, no Add a Break line.
                One list (#mand-list, drawn by renderPre): a line a break, its last line the entry row -->
           <div class="mpills" role="group" aria-label="Fill in a set of breaks">
@@ -1418,7 +1420,7 @@ const META={"years": [2027, 2028], "leadIn": {"i": -1, "name": "New Year's Eve"}
 // PTO-009: three scenarios and the theme are kept in this browser's localStorage. Nothing leaves the browser.
 // Several years in a row (META.years); day numbers count from Jan 1 of the first. Lead-in day before, lead-out days after: view only.
 // PTO-205: the publish label, written in by build/scripts/assemble.py from PTO_LABEL (tools/publish-prep). A build without one, the page test included, reads "dev".
-const BUILD_RAW = "v2.0.p", BUILD = BUILD_RAW[0] === "/" ? "dev" : BUILD_RAW;   // PTO-346: not shown on the page; publish-prep and tools/deploy check the label here
+const BUILD_RAW = "v2.0.r", BUILD = BUILD_RAW[0] === "/" ? "dev" : BUILD_RAW;   // PTO-346: not shown on the page; publish-prep and tools/deploy check the label here
 const YEARS = META.years, YEAR = YEARS[0], YLAST = YEARS[YEARS.length - 1];
 const D0 = new Date(YEAR, 0, 1);
 const NDAYS = Math.round((new Date(YLAST + 1, 0, 1) - D0) / 864e5), LEADOUT = META.leadOut;
@@ -2014,7 +2016,10 @@ function buildPkg() {
   // PTO-397 (Lief, chat 85): a click on the pill that is on turns it off: None. (The state's pill went back to what was held before
   // its first click until v2.0.i, Lief chat 54.) A click on a chosen radio fires no change, so it is read here.
   s.addEventListener("click", ev => { const l = ev.target.closest("label"); if (!l) return; const r = $(l.htmlFor); if (!r || !r.checked) return;
-    ev.preventDefault(); pkgNone(); });
+    ev.preventDefault(); if (r.value === "st") stOff(); else pkgNone(); });
+  // PTO-412 (Lief, chat 87): the state's pill clicked off turns off only the state's own days (its free days, and its holidays Federal lacks); the rest stays ticked and its days stay listed (SADD). It went to None until v2.0.q.
+  function stOff() { const m = stMap(), f = pkgMap(PKGS[0]); STD.clear(); STPREV = null; for (const h of BANK) if (m[h.id] && !f[h.id]) S.bank[h.id] = INBANK[h.id] = false;
+    cycDrop(null); offBuild(); prune(); renderSchedule(); baseChanged(); renderTree(); }
   // PTO-386 (Lief, chat 85): the state is typed or clicked (combo); Escape or the clear mark empties it. Add is gone: the state's pill in
   // Employer Holidays takes its schedule. A state cleared while its schedule is chosen puts back what was held before (Add's Clear, PTO-293).
   const stClear = () => stSet("");   // stSet puts back what was held before the state's schedule
@@ -2061,7 +2066,8 @@ function mandClick(k, ev) {
   const b = $("mp-" + k), on = mandOn(k), armed = !!b.dataset.arm;
   disarmMand();
   if (on && !armed) { b.dataset.arm = 1; b.setAttribute("aria-label", `Confirm removing the ${k === "teacher" ? "Teacher" : "Manufacturer"} breaks`); b.t = setTimeout(disarmMand, 6000); return; }
-  S.mand.list = on ? S.mand.list.filter(r => r.t !== k) : [...S.mand.list, ...mandPreset(k)].slice(0, MAND_MAX);
+  // PTO-411 (Lief, chat 87): Teacher and Manufacturer are one or the other: a press takes the other set's rows out (they added up until v2.0.q)
+  S.mand.list = on ? S.mand.list.filter(r => r.t !== k) : [...S.mand.list.filter(r => !r.t || r.t === k), ...mandPreset(k)].slice(0, MAND_MAX);
   schedChanged();
 }
 const MAND_MAX = 24;
@@ -2117,9 +2123,11 @@ function renderSchedule() {
     .map(o => ({ ...o, n: (STD.has(o.i) || !o.on) && stDays().find(d => d.i === o.i)?.n || o.e.n }))
     .map(o => ({ ...o, y: Math.min(Math.max(yearOf(o.i), YEARS[0]), YEARS[YEARS.length - 1]) })).filter(o => YF.legal.has(o.y)).sort((a, b) => a.i - b.i);
   // PTO-386 (Lief, chat 85): while the state's schedule is chosen, the rows it added carry its postal code
-  const tag = pkgOf() === "st" ? `<b class="sttag" title="Added by ${esc(ST_BY[S.st].name)}">${S.st.slice(3)}</b>` : "", stm = tag ? stMap() : {}, fdm = tag ? pkgMap(PKGS[0]) : {};
+  // PTO-413 (Lief, chat 87): while a state with days of its own is chosen, its days carry the code and an outline (.stday), ticked or not (the code only on ticked rows while its pill was on until v2.0.q)
+  const tag = S.st && stOwn() ? `<b class="sttag" title="${esc(ST_BY[S.st].name)}'s own day">${S.st.slice(3)}</b>` : "", stm = tag ? stMap() : {}, fdm = tag ? pkgMap(PKGS[0]) : {}, stFi = new Set(tag ? stFree().map(d => d.i) : []);
   const putOff = o => { head(o.y); const l = document.createElement("label"), gone = ST !== null && o.i < ST; l.className = "offev" + (gone ? " before" : "");
-    l.innerHTML = `<input type="checkbox" id="bk-e${o.e.id}-${o.i}"${o.on ? " checked" : ""}${gone ? " disabled" : ""}><span class="d">${monDay(o.i)}</span><span>${tag && STD.has(o.i) ? tag : ""}${esc(o.n)}</span>`;
+    const sd = tag && stFi.has(o.i) && (STD.has(o.i) || !o.on); if (sd) l.classList.add("stday");
+    l.innerHTML = `<input type="checkbox" id="bk-e${o.e.id}-${o.i}"${o.on ? " checked" : ""}${gone ? " disabled" : ""}><span class="d">${monDay(o.i)}</span><span>${sd ? tag : ""}${esc(o.n)}</span>`;
     l.querySelector("input").addEventListener("change", () => { if (!o.on) { cycDrop(o.e); STD.set(o.i, o.e.id); } else if (STD.get(o.i) === o.e.id) { cycDrop(o.e); STD.delete(o.i); } else setEv(o.e, NO_MAJOR.has(topOf(o.e.home)) ? T_ON : T_MAJOR); treeDone(); });
     cur.appendChild(l); };
   for (const h of BANK) {
@@ -2130,7 +2138,7 @@ function renderSchedule() {
     const l = document.createElement("label");
     const gone = ST !== null && h.i < ST; if (gone) l.className = "before";   // PTO-020: listed, greyed and not for changing before the starting date
     if (yearOf(h.i) !== y) cur.parentNode.classList.add("yr");   // PTO-294: a date in the other year carries its year, and the fold's dates widen as the Events lists' do
-    l.innerHTML = `<input type="checkbox" id="bk-${h.id}" ${S.bank[h.id] ? "checked" : ""}${gone ? " disabled" : ""}><span class="d">${monDay(h.i)}${yearOf(h.i) !== y ? ", " + yearOf(h.i) : ""}</span><span>${tag && S.bank[h.id] && stm[h.id] && !fdm[h.id] ? tag : ""}${esc(bankLabel(h))}</span>`;
+    l.innerHTML = `<input type="checkbox" id="bk-${h.id}" ${S.bank[h.id] ? "checked" : ""}${gone ? " disabled" : ""}><span class="d">${monDay(h.i)}${yearOf(h.i) !== y ? ", " + yearOf(h.i) : ""}</span><span>${tag && stm[h.id] && !fdm[h.id] ? tag : ""}${esc(bankLabel(h))}</span>`; if (tag && stm[h.id] && !fdm[h.id]) l.classList.add("stday");
     l.querySelector("input").addEventListener("change", ev => { S.bank[h.id] = INBANK[h.id] = ev.target.checked; cycDrop(null); if (ev.target.checked) { US_HID.delete(h.id); US_CAL.delete(h.id); } prune(); syncPkg(); baseChanged(); renderTree(); });
     cur.appendChild(l);
   }
@@ -3485,7 +3493,6 @@ function openReq(at = "hr") { fillReq(); renderSum(); $("req-msg").textContent =
   REQ_FROM = document.activeElement && document.activeElement.closest("#menu") ? $("menu-b") : document.activeElement;   // PTO-023 (A3): focus goes back here on close
   const w = $("reqwin"); if (w.showModal) w.showModal(); else w.setAttribute("open", "");
 }
-$("sumpd").addEventListener("click", () => openReq("me"));
 $("calc-hr").addEventListener("click", () => openReq("hr")); $("calc-me").addEventListener("click", () => openReq("me"));   // PTO-400 (Lief, chat 87)
 $("title-a").addEventListener("click", ev => { ev.preventDefault(); location.reload(); });   // PTO-401 (Lief, chat 87): reload where the page is served
 $("about-ver").textContent = BUILD;   // PTO-369 (Lief, chat 79): the version in About   // PTO-320: opens on PTO Request Details
