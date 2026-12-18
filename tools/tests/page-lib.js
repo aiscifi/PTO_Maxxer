@@ -145,7 +145,8 @@ function install() {
     for (const b of document.querySelectorAll(".sugs .sugrun")) { const G0 = SUGS.find(G => G.key === b.querySelector(".pip").dataset.g), all = SUGS.filter(G => !G.rest && G.a === G0.a); if (all.some(G => !T.cardEl(G.key))) continue;
       const rs = all.map(G => T.read(G.key)), r = T.band(G0.at);
       const off = rs.reduce((s, x) => s + x.off, 0), pto = rs.reduce((s, x) => s + x.pto, 0); if (off !== r.off || pto !== r.pto) bad.push(`I3: the cards of the band ${r.title} add up to ${off} days off and ${pto} PTO days; the band reads ${r.off} and ${r.pto}`); }
-    for (const y of YEARS) { const n = [...PTO, ...PRE].filter(i => yearOf(i) === y).length; if (+$("used" + y).textContent !== n) bad.push(`I5: header Selected ${y} reads ${$("used" + y).textContent}; PTO plus pre-approved is ${n}`); }
+    for (const y of YEARS) { const inY = [...PTO, ...PRE].filter(i => yearOf(i) === y), part = [...PART].filter(([i]) => yearOf(i) === y && !PTO.has(i));   // PTO-050: in Hours, the hours of those days and of the part days
+      const n = S.hrs.on ? inY.reduce((t, i) => t + lenOf(i), 0) + part.reduce((t, [, q]) => t + q.h, 0) : Math.round((inY.length + part.reduce((t, [i, q]) => t + q.h / lenOf(i), 0)) * 100) / 100; if (+$("used" + y).textContent !== n) bad.push(`I5: header Selected ${y} reads ${$("used" + y).textContent}; PTO plus pre-approved is ${n}`); }
     { let n = 0; for (const x of shownBreaks()) n += x.p.length; if (n !== PTO.size) bad.push(`I5: the breaks hold ${n} PTO days; the plan has ${PTO.size}`); }
     for (const p of PERS) { const w = p.ev.map(e => e[0]).filter(i => isWork(i)), b = document.querySelector(`#pers-list .ptoadd[data-id="${p.id}"]`); if (!b || !w.length) continue;
       const box = b.getAttribute("aria-pressed") === "true", all = w.every(i => PTO.has(i)); if (box !== all) bad.push(`I6: the PTO box of ${p.name} is ${box ? "on" : "off"} and its workdays are ${all ? "" : "not "}PTO`); }

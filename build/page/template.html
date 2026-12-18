@@ -709,6 +709,30 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 /* PTO-338 (Lief, chat 76): Blackout Dates (Special PTO until v1.0.a). A line a break: name, first day, last day, the PTO pill (the reminder's), x. The left edge is the day's calendar color: teal uses PTO, violet costs none */
 .mlist { margin-top: 4px; } .mlist .mrow { border-left: 3px solid var(--leave); padding-left: 5px; } .mlist .mrow.pre { border-left-color: var(--pre); }
 .mlist .ptoadd { flex: none; padding: 3px 7px; } .mlist .mdel { flex: none; width: 20px; padding: 2px 0; text-align: center; } .mlist .mgo { font-size: 13px; color: var(--focus); }
+/* PTO-050 (Lief, chat 88): a part day: the pre-approved day's mark in the PTO ink, its hours where PTO reads; and its row in PTO Maxxer */
+.lg.part, .day.part { background: color-mix(in srgb, var(--pto) 16%, var(--surface)); border: 2px solid var(--pto); } .day.part .n { color: var(--ink); }
+.day.part::after { content: attr(data-h); position: absolute; right: 3px; top: 3px; font-family: var(--f-data); font-size: 9px; font-weight: 700; color: var(--ink); }
+.day.part .top { padding-right: 24px; } .day { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+body:not(.xp) .day.part .ics, body:not(.xp) .day.part .pbag { display: none; }
+.partrow { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; padding: 5px 8px; border: 1px solid var(--line); border-left: 3px solid var(--pto); border-radius: 4px; background: var(--surface); font-size: 12px; }
+.partrow .pd { flex: none; padding: 0; border: none; background: none; font: inherit; font-weight: 700; color: var(--ink); cursor: pointer; } .partrow .pd:hover { text-decoration: underline; }
+.partrow .ph1 { flex: 1 1 auto; min-width: 0; color: var(--muted); } .partrow .sdef { flex: none; padding: 3px 8px; }
+.partrow .sdef[aria-pressed="true"], .unitp button[aria-pressed="true"] { background: var(--pick); color: var(--ink); font-weight: 700; } .partrow .sdef[aria-pressed="true"] { border-color: var(--ink); }
+/* the Days / Hours pill: the Reset's size, in two halves */
+.unitp { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--surface); }
+.unitp button { border: none; background: none; color: var(--muted); font-family: var(--f-data); font-size: 11px; font-weight: 600; padding: 4px 10px; cursor: pointer; } .unitp button + button { border-left: 1px solid var(--line); }
+.unitp button:hover { color: var(--ink); } .unitp button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; border-radius: 999px; }
+.hrow { display: flex; align-items: center; gap: 14px; margin-top: 2px; font-size: 12px; color: var(--muted); } .hrow label { display: inline-flex; align-items: center; gap: 6px; } .hrow label[hidden] { display: none; }
+.hrow input { box-sizing: border-box; width: 40px; height: 20px; padding: 0; text-align: center; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--ink); font-family: var(--f-body); font-size: 12px; font-weight: 700; }
+.hrow:not([hidden]) ~ #accf > .divlab { margin-top: 2px; }
+.hrow input[aria-invalid="true"] { border-color: var(--warn); }
+/* the hours of one day: the menu's surface (pattern 42) at the cell */
+.hrpop { position: fixed; z-index: 60; box-sizing: border-box; width: 232px; padding: 12px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 8px 24px rgba(0,0,0,.14); }
+.hrpop .hd { font-size: 13px; font-weight: 700; } .hrpop .hn { display: flex; align-items: center; gap: 8px; margin: 10px 0; font-size: 13px; color: var(--muted); }
+.hrpop .hbox { display: flex; width: 104px; height: 32px; border: 1px solid var(--line); border-radius: var(--r); } .hrpop .hbox input { flex: 1 1 0; min-width: 0; border: none; background: none; text-align: center; color: var(--ink); font-family: var(--f-body); font-size: 14px; font-weight: 700; } .hrpop .mstep { flex-basis: 30px; font-size: 15px; }
+.hrpop .hbs { display: flex; flex-wrap: wrap; gap: 6px; } .hrpop .sdef { padding: 6px 10px; } .hrpop #hr-use { flex: 1 0 100%; border-color: var(--ink); background: var(--pick); color: var(--ink); } .hrpop .sdef:disabled { opacity: .45; cursor: default; } .hrpop #hr-all, .hrpop #hr-none { flex: 1 1 0; }
+@media (pointer: coarse) { .hrpop { width: 264px; } .hrpop .sdef { padding: 10px; } .hrpop .hbox { height: 40px; width: 128px; } .hrpop .mstep { flex-basis: 40px; } }
+@media print { .hrpop { display: none; } }
 /* PTO-151: leave/shutdown days carry the pre-approved mark in a violet of their own */
 .lg.leave, .day.leave { background: color-mix(in srgb, var(--leave) 30%, var(--surface)); border: 2px solid var(--leave); } .day.leave .n { color: var(--ink); }
 /* PTO-151: search heads the Events tab; the page's notes are a panel there */
@@ -1171,8 +1195,10 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
   <div class="strip" id="strip" role="region" aria-label="Your PTO settings">
       <!-- PTO-303 (Lief, chat 66): its accrual fold is PTO Accruals in Advanced. PTO-371 (Lief, chat 82): PTO Days heads the Basic tab -->
       <details class="panel" id="p-days" open>
-        <summary><h2 class="ph"><span class="pht" data-tip="Enter the PTO days you have available and any carryover. If PTO is only available the more days you work, click Accruals"><span id="h-days">Input your available PTO Days</span></span><span class="sctl phr"><button type="button" class="sdef" id="pdef" title="Reset PTO Days: clear every PTO day on the calendar, and put Available, Carryover and Days to Use back as the page opens">Reset</button></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht" data-tip="How much PTO do you have? Enter the days or hours you have available and any carryover. If PTO is only available the more days you work, click Accruals"><span id="h-days">PTO Balance</span></span><span class="sctl phr"><span class="unitp" role="group" aria-label="Count PTO in"><button type="button" id="u-days" aria-pressed="true" title="Count PTO in whole days">Days</button><button type="button" id="u-hours" aria-pressed="false" title="Count PTO in hours. Right-click a workday (press and hold on a phone) to use part of it">Hours</button></span><button type="button" class="sdef" id="pdef" title="Reset PTO Days: clear every PTO day on the calendar, and put Available, Carryover and Days to Use back as the page opens">Reset</button></span></h2></summary>
         <div class="meter" id="meter" role="group" aria-label="PTO balance"></div>
+        <!-- PTO-050 (Lief, chat 88): shown in Hours: the hours of a workday, and on a 9/80 those of its short day -->
+        <div class="hrow" id="hrow" hidden><label>Hours per day <input type="text" id="hr-len" inputmode="decimal" maxlength="4" autocomplete="off"></label><label id="hr-shortl" hidden><span id="hr-shortn">Friday</span> <input type="text" id="hr-short" inputmode="decimal" maxlength="4" autocomplete="off"></label></div>
         <p class="pnote" id="pin-startn" hidden></p>
         <!-- PTO-390 (Lief, chat 84): PTO Accruals is a fold of PTO Days, as Other Shifts and the year holidays (a panel in Advanced until v2.0.c) -->
         <details class="oshift" id="accf">
@@ -1186,7 +1212,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
               <button type="button" id="pc-monthly" title="Paid on the last day of each month, or the business day before a weekend or Federal holiday">Monthly</button>
             </div>
             <label class="mrow pin-pay" id="pin-payrow"><span class="pl">First Payday</span><input type="text" class="mdate" id="pin-pay" maxlength="10" placeholder="mm/dd/yy" inputmode="numeric" autocomplete="off"></label>
-            <div class="mrow pin-pay pin-rates" id="pin-raterow" hidden><span class="prb" id="pin-rates"></span><span class="prt">Days Accrued per Payday</span></div>
+            <div class="mrow pin-pay pin-rates" id="pin-raterow" hidden><span class="prb" id="pin-rates"></span><span class="prt" id="pin-rateu">Days Accrued per Payday</span></div>
           </div>
         </div>
         </details>
@@ -1327,6 +1353,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
           <div class="legend" aria-label="Legend">
             <span><i class="lg off"></i>Day Off</span>
             <span><i class="lg pto"></i>PTO</span>
+            <span id="lg-part" hidden><i class="lg part"></i>Part-day PTO</span>
             <span><i class="lg pre"></i>Pre-approved</span>
             <span><i class="lg leave"></i>Leave/Shutdown</span>
             <span><i class="lg legal"></i>Holiday</span>
@@ -1347,6 +1374,12 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 <!-- PTO-296 (Lief, chat 63): Save (Plans until v0.8.28) and Export (PTO Requests until v0.8.28) are windows opened from the menu; no Save tab.
      PTO-113 (Lief, chat 65): the menu reads Save as, Open, Print, Export; each opens its dialog; Save Settings is gone -->
 <!-- PTO-300 (Lief, chat 65): the plans, Copy to, Compare (greyed until 2.0) and Reset moved from Save Settings to a window opened by Compare in the header -->
+<!-- PTO-050 (Lief, chat 88): the hours of PTO on one day, opened at its cell by a right click or a press and hold -->
+<div class="hrpop" id="hrpop" role="dialog" aria-labelledby="hr-day" hidden>
+  <div class="hd" id="hr-day"></div>
+  <div class="hn"><span class="hbox"><button type="button" class="mstep" id="hr-dn" aria-label="Half an hour less">&minus;</button><input type="text" id="hr-n" inputmode="decimal" maxlength="4" autocomplete="off" aria-label="Hours of PTO"><button type="button" class="mstep" id="hr-up" aria-label="Half an hour more">+</button></span><span id="hr-of"></span></div>
+  <div class="hbs"><button type="button" class="sdef" id="hr-use">Use hours</button><button type="button" class="sdef" id="hr-all">Whole day</button><button type="button" class="sdef" id="hr-none">Clear</button></div>
+</div>
 <dialog class="win wn" id="cmpwin" aria-labelledby="cmpwin-h">
   <div class="win-h"><h2 id="cmpwin-h">Compare</h2><button class="win-x" type="button" aria-label="Close">×</button></div>
   <div class="win-b">

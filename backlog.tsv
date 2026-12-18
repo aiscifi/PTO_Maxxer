@@ -1,7 +1,7 @@
 ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note	Group	Prelim Value	Prelim Effort
 PTO-038	Planner	2.0		Open	backlog	Use-it-or-lose-it planner	Medium	Medium	C13a	Non-trivial.	G2 Planner model	Med-High	Medium
 PTO-048	Planner	2.0		Open	backlog	Accrual timeline	Medium	Medium	C13d	Depends on whether PTO accrues per pay period.	G2 Planner model	Medium	Low-Med
-PTO-050	Planner	2.0		Open	backlog	Hours-based PTO planner (was half-day PTO)	Medium	High	S1	Lief, chat 56: with PTO-225 in 2.0. Excluded as an assumption in chat 1.	G2 Planner model	Med-High	High
+PTO-050	Planner	2.0		In progress	backlog	Hours-based PTO planner (was half-day PTO)	Medium	High	S1	Lief, chat 56: with PTO-225 in 2.0. Excluded as an assumption in chat 1.	G2 Planner model	Med-High	High
 PTO-225	Planner	2.0		Done	backlog	State closings that are not a plain full day: days a Governor sets each year, half days, Texas's partial-staffing days; with the hours-based planner (PTO-050)				Lief, chat 55; from PTO-221. With PTO-050, both at 2.0 (Lief, chat 56)	G2 Planner model	Low	Medium
 PTO-254	Planner	2.0		Open	backlog	Saved scenarios carried across a rollover, or the user told they were not				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-04 and RO-15	G4 Rollover and data upkeep	Medium	Low-Med
 PTO-255	Planner	2.0		Done	backlog	An On Planner event on a workday in one year and a day off in the other: Christmas Eve and New Year's Eve read On Planner with no PTO day (page test N6)				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-06. Lief, chat 56: both toggle with the Employer Holidays items	G4 Rollover and data upkeep	Medium	Low

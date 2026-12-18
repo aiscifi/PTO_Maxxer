@@ -192,6 +192,25 @@ Reminder day outranked everything but the days used.
 | U11 | **What is on offer** (Lief, chat 48, v0.7.62). Each card's own chevrons, as the pane shows them, and the whole-break ladder for a break that runs through more than one card. Before, only the whole-break ladder was read, and where a workday stood alone beside a holiday (a Tuesday-off schedule and a Thursday holiday) the Friday could not be bought by itself. |
 | U10 | **Time balance** (Lief, chat 48, v0.7.61; first raised in chat 32, PTO-021: "avoid taking everything inside about two months"). In Weeks and Balanced, two week-length breaks closer than 60 days lose score, the same at any distance inside the 60 days (v0.7.63: where two weeks must stand that close, the holiday order chooses which, so Thanksgiving is taken before Veterans Day), whatever lies between them: with a week in November or December the next falls earlier in the year. Between week-length breaks it outranks days off, up to three (v0.7.62; under v0.7.61 it ranked after days off, and on a Tuesday-off schedule two 11-day weeks stood side by side in November); for every other break spread stays the last tie-break. The spread of U8 is squared, so a break with no holiday goes to the widest gap in the year and not to the first weekend that fits. |
 
+## 7a. Days, hours and part days (PTO-050, Lief, chat 88)
+
+| # | Rule |
+|---|---|
+| H1 | PTO Balance counts in Days (the default) or Hours. A workday is 8 hours until typed, 1 to 24 in half hours; on a 9/80 it is 9, and a second field holds the short day (the workday that is off the other week), 8. |
+| H2 | **The unit typed stays.** A figure typed in hours is kept in hours and one typed in days in days; the other follows the hours of a day. The balance is exact, shown to hundredths. The accrual forecast keeps whole days until Hours is on or a part day stands. |
+| H3 | In Hours each day costs its own hours. In Days a whole day costs 1 and a part day its share. Cards, PTO Calculations and the Event Plan read in days in both; the balance, accrual rate, payday balances, Auto Maxxer's slider (whole-day steps) and the HR Request read in hours. |
+| H4 | **A part day** is set in Hours by a right click on a workday from today on (the menu key; a press and hold on a phone), in half hours; reminder and event days included, pre-approved days not. A whole PTO day cut to hours is released first, as K2 to K5. |
+| H5 | It is not a day off, makes no break, has no card and is no stop (C4). It draws on the balance and is in the HR Request; a calendar file holds it as its own entry, "PTO, 4 hours". |
+| H6 | **It joins a break in date order**: one that touches a break is a row above or below that break's cards (the earlier break when it touches two), any other a row between the cards. |
+| H7 | **The fill.** A calendar click, a card or Auto Maxxer that takes the day adds the rest of its hours and pays for those only. The day is then a whole PTO day in every rule, and its row has Keep and Clear. |
+| H8 | A release by a centre, a chevron or Auto Maxxer (its undo, or a new run) takes the fill and leaves the hours. **Keep**: the day stays whole, as a Hand day. A calendar click's fill is the user's, so it is kept. **Clear** takes the fill of that day as K5, and the break splits there. |
+| H9 | A click on a part day fills it; the next click clears the day, its hours too. The Resets clear part days; PTO Balance's puts Days back. |
+| H10 | Auto Maxxer ranks and counts in whole days (U6 to U11 unchanged). Where fills or short days leave a whole day or more of the balance, it chooses again with those days added, while the plan fits. Hours short of a day stay in Remaining. |
+
+Cases H1 to H4 of `tools/tests/page.js` pin these.
+
+## 8. The cases
+
 ### P7 (PTO-199). Auto-plan from P5
 
 From P1 after click 3, each of the four strategies has 01/07 and 01/08 on offer as the event's card's first forward chevron (U11). Whether it takes them is U8's (until v0.7.59 every strategy took them). 01/04, 01/05
