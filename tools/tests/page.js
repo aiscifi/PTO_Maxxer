@@ -202,6 +202,31 @@ const CASES = {
     T.load(old); eq("PTO", T.pto(), "01/04 01/05 01/06 02/03 03/11 03/12"); is("New Year's", ny, NY5); is("the event", w, ONE); band("", ny, B6); eq("kinds", [a, w, h, au].map(T.holder), ["c", "e:" + W.id, "h", "h+auto"]); is("given back from a centre", g, { on: false, rest: true }); inv("");
     T.reset(); T.click(w); nyR1(); wR1(); const v56 = T.save(); v56.hold = v56.hold.map(r => r.slice(0, 4)); T.load(v56); eq("v0.7.56 plan, PTO", T.pto(), "01/04 01/05 01/06 01/07 01/08"); is("v0.7.56 plan", ny, NY5); is("v0.7.56 plan", w, FIVE); inv("v0.7.56 plan");
     return F; },
+  "H1 (PTO-050) a part day: filled by a click, cleared by the next": () => {
+    T.reset(); S.hrs.on = true; ptoChanged(); const i = d("03/10/2027"), L = y => [bal(balance()[y].used), bal(balance()[y].left)].join(" "); eq("start", L(2027), "0 80");
+    PART.set(i, { h: 4, keep: false }); ptoChanged(); eq("4 hours", L(2027), "4 76"); eq("4 hours, PTO", T.pto(), ""); eq("4 hours, no day off", isOff(i), false); eq("4 hours, no card", T.card(i), null);
+    eq("its row", document.querySelectorAll(".partrow").length, 1); eq("the request", requestLines()[2], "Wednesday, March 10, 2027: 4 hours"); eq("the calendar file", calEvents().filter(e => e.part).map(e => e.t), ["PTO, 4 hours"]);
+    S.hrs.on = false; ptoChanged(); eq("in Days", [balance()[2027].used, balance()[2027].left], [0.5, 9.5]); S.hrs.on = true; ptoChanged();
+    T.click(i); eq("click, PTO", T.pto(), "03/10"); eq("click", L(2027), "8 72"); inv("click"); T.click(i); eq("second click", L(2027), "0 80"); eq("second click, no part day", PART.size, 0); inv("second click");
+    return F; },
+  "H2 (PTO-050) a card fills a part day and gives back the fill only": () => {
+    T.reset(); S.hrs.on = true; const i = d("01/19/2027"); PART.set(i, { h: 4, keep: false }); ptoChanged(); eq("touching MLK, no PTO", T.pto(), ""); is("MLK", mlk, { off: 3, when: "Jan 16 - Jan 18", pto: 0 });
+    T.pip(T.card(mlk), "R", 1); eq("chevron", T.pto(), "01/19 01/20 01/21 01/22"); eq("chevron, hours", bal(balance()[2027].used), "32"); is("chevron", mlk, { off: 9, when: "Jan 16 - Jan 24", pto: 4 }); inv("chevron");
+    T.centre(T.card(mlk)); eq("centre", T.pto(), ""); eq("centre, hours", bal(balance()[2027].used), "4"); inv("centre");
+    T.pip(T.card(mlk), "R", 1); const b = [...document.querySelectorAll(".partrow .sdef")]; eq("Keep and Clear", b.map(x => x.textContent), ["Keep", "Clear"]); b[1].click(); eq("Clear", T.pto(), "01/20 01/21 01/22"); eq("Clear, hours", bal(balance()[2027].used), "28"); is("Clear, MLK", mlk, { off: 3, pto: 0 }); inv("Clear");
+    return F; },
+  "H3 (PTO-050) Auto Maxxer and part days: the undo takes the fills back but a kept one": () => {
+    T.reset(); YF.sug = new Set([2027]); paintYearPills(); S.hrs.on = true; const i = d("06/01/2027"), j = d("11/26/2027"); PART.set(i, { h: 2.5, keep: false }); PART.set(j, { h: 3, keep: false }); ptoChanged();
+    T.auto("week"); eq("Weeks fills both", [PTO.has(i), PTO.has(j)], [true, true]); eq("within the balance", balance()[2027].left >= 0, true); inv("Weeks");
+    PART.get(i).keep = true; ptoChanged(); autoUndo(); eq("undo", T.pto(), "06/01"); eq("undo, hours", bal(balance()[2027].used), "11"); eq("the hours stay", [...PART.values()].map(p => p.h).sort(), [2.5, 3]); inv("undo");
+    T.auto("long"); eq("Weekends makes no week", segments().every(x => x.p.filter(autoTag).length <= 2), true); inv("Weekends");
+    return F; },
+  "H4 (PTO-050) the unit typed stays, and a 9/80's short day": () => {
+    T.reset(); S.hrs.on = true; ptoChanged(); const A = () => bal(balance()[2027].avail), typ = v => { const x = PIN_IN.find(r => r.y === 2027 && r.k === "grant").inp; x.value = v; x.dispatchEvent(new Event("input")); };
+    S.hrs.len = 10; ptoChanged(); eq("10 days at 10 hours", A(), "100"); typ("80"); S.hrs.len = 8; ptoChanged(); eq("80 hours stay", A(), "80"); const sv = JSON.parse(JSON.stringify(snapshot())); applyScenario(sv); eq("saved and read", A(), "80"); S.hrs.len = 10; ptoChanged(); eq("read as hours", A(), "80");
+    S.hrs.on = false; ptoChanged(); eq("in Days", A(), "8"); typ("12"); S.hrs.on = true; S.hrs.len = 7.5; ptoChanged(); eq("12 days stay", A(), "90");
+    T.reset(); S.hrs.on = true; pickSched("980"); eq("9/80", [dayLen(), shortLen(), A()], [9, 8, "90"]); const f = [...Array(60).keys()].find(k => isWork(k) && isShort(k)); eq("the short day is a Friday", dowOf(f), 5); T.click(f); eq("it costs 8 hours", bal(balance()[2027].used), "8"); inv("9/80");
+    return F; },
 };
 for (const k of Object.keys(CASES)) { const body = CASES[k].toString().replace(/^\(\) => \{/, "").replace(/\}$/, ""); CASES[k] = new Function(PRE + body); }
 const PINNED = {};
