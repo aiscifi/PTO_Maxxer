@@ -310,7 +310,7 @@ const dayFrac = i => PTO.has(i) ? 1 : PART.has(i) ? PART.get(i).h / lenOf(i) : 0
 const bal = v => numShow(S.hrs.on ? v * dayLen() : v), balAmt = v => plural(+bal(v), S.hrs.on ? "hour" : "day"), hrTxt = h => plural(nd(h), "hour");
 const usedIn = y => sumOf(ptoDays().filter(i => yearOf(i) === y), dayCost);
 const preIn = y => sumOf([...PRE].filter(i => yearOf(i) === y), wholeCost);
-const RB = v => S.hrs.on || PART.size ? RN(v) : R0(v);   // the accrual forecast: whole days until hours are in play
+const RB = RN;   // PTO-422 (Lief, chat 89, "Keep the rule"): the accrual forecast is exact in Days as in Hours (whole days in Days until v2.0.v), so a day is covered by what is in hand that date or is ahead
 function balIn(y, k) {
   const v = S.bal[y][k]; if (v !== null) return S.bal[y][k + "H"] ? v / dayLen() : v;
   const x = YEARS.indexOf(y);
@@ -617,27 +617,27 @@ function combo(inp, list, items, cur, pick, prev = null, place = null) {
   const shown = () => { const t = inp.value.trim().toLowerCase(), all = !t || inp.value === cur().name;
     return items().filter(x => x.sep ? all : all || x.name.toLowerCase().startsWith(t) || (x.alt || "").toLowerCase() === t); };
   const draw = open => { const xs = open ? shown() : [], c = cur().v; let j = -1;
-    opts.innerHTML = xs.map(x => x.sep ? `<div class="csep" role="separator"></div>` : `<div class="copt${++j === act ? " act" : ""}" role="option" data-v="${x.v}" aria-selected="${x.v === c}">${esc(x.name)}</div>`).join("");
+    opts.innerHTML = xs.map(x => x.sep ? `<div class="csep" role="separator"></div>` : `<div class="copt${!x.off && ++j === act ? " act" : ""}" role="option" data-v="${x.v}" aria-selected="${x.v === c}"${x.off ? ` aria-disabled="true"` : ""}>${esc(x.name)}</div>`).join("");
     list.hidden = !xs.length; inp.setAttribute("aria-expanded", String(!list.hidden)); showPrev(); if (place) place(); };
-  const take = v => { const x = items().find(y => y.v === v); if (!x) return; act = -1; hov = null; draw(false); pick(x); inp.value = cur().name; };
+  const take = v => { const x = items().find(y => y.v === v); if (!x || x.off) return; act = -1; hov = null; draw(false); pick(x); inp.value = cur().name; };
   inp.addEventListener("focus", () => { if (inp._quiet) { inp._quiet = false; return; } act = -1; hov = null; draw(true); opts.scrollTop = 0; inp.select(); });
   inp.addEventListener("click", () => { if (list.hidden) { act = -1; draw(true); opts.scrollTop = 0; inp.select(); } });   // the field still has the focus after Escape: a click opens its list again
   inp.addEventListener("input", () => { act = -1; draw(true); opts.scrollTop = 0; });
   inp.addEventListener("blur", () => { act = -1; hov = null; draw(false); inp.value = cur().name; });
-  inp.addEventListener("keydown", ev => { const os = [...opts.querySelectorAll(".copt")];
+  inp.addEventListener("keydown", ev => { const os = [...opts.querySelectorAll(".copt:not([aria-disabled])")];
     if (ev.key === "ArrowDown" || ev.key === "ArrowUp") { ev.preventDefault(); if (list.hidden) { draw(true); return; } hov = null; act = Math.max(0, Math.min(os.length - 1, act + (ev.key === "ArrowDown" ? 1 : -1))); draw(true); opts.querySelector(".copt.act")?.scrollIntoView({ block: "nearest" }); return; }
     if (ev.key === "Enter") { ev.preventDefault(); const c = cur(), o = os[act] || (c.v && inp.value === c.name ? { dataset: { v: c.v } } : os[0]); if (o) take(o.dataset.v); inp.blur(); return; }   // PTO-415: Enter on the field's own choice takes it again (the first entry until v2.0.r)
     if (ev.key === "Escape") { ev.preventDefault(); ev.stopPropagation(); act = -1; hov = null; inp.value = cur().name; draw(false); } });   // PTO-415 (Lief, chat 88): Escape closes the list and keeps the choice; only the clear mark empties the field (Escape emptied it from v2.0.g)
   list.addEventListener("pointerdown", ev => ev.preventDefault());   // the field keeps the focus
-  list.addEventListener("click", ev => { const o = ev.target.closest(".copt"); if (o) { take(o.dataset.v); inp.blur(); } });
+  list.addEventListener("click", ev => { const o = ev.target.closest(".copt:not([aria-disabled])"); if (o) { take(o.dataset.v); inp.blur(); } });
   opts.addEventListener("mouseover", ev => { const v = ev.target.closest(".copt")?.dataset.v || null; if (v && v !== hov) { hov = v; showPrev(); } });
   list.addEventListener("mouseleave", () => { if (hov) { hov = null; showPrev(); } });
 }
-// The countries: the United States, Canada, a line, then the rest A to Z (countries.tsv). Until PTO-386 brings their holidays, a country
-// other than the United States is held in the field only (not kept with a plan); the state field waits for it.
+// The countries: the United States, Canada, a line, then the rest A to Z (countries.tsv). PTO-426 (Lief, chat 89): every country but the United
+// States is listed grayed and cannot be taken until its holidays are in the tables (off).
 let CTRY = "US";
-const CTRYS = () => { const o = (META.countries || []).filter(c => c.code !== "CA").map(c => ({ v: c.code, name: c.name })).sort((a, b) => a.name.localeCompare(b.name));
-  const ca = (META.countries || []).find(c => c.code === "CA"); return [{ v: "US", name: "United States" }, ...(ca ? [{ v: "CA", name: ca.name }] : []), { sep: 1 }, ...o]; };
+const CTRYS = () => { const o = (META.countries || []).filter(c => c.code !== "CA").map(c => ({ v: c.code, name: c.name, off: 1 })).sort((a, b) => a.name.localeCompare(b.name));
+  const ca = (META.countries || []).find(c => c.code === "CA"); return [{ v: "US", name: "United States" }, ...(ca ? [{ v: "CA", name: ca.name, off: 1 }] : []), { sep: 1 }, ...o]; };
 // A state field fills in as the user types: the first state whose name starts with what is typed, the rest of it selected so
 // the next letter replaces it. Two letters that start no name are read as a postal code (DC).
 const stFind = t => { t = t.trim().toLowerCase(); return !t ? null : STATES.find(s => s.name.toLowerCase().startsWith(t)) || STATES.find(s => s.code.slice(3).toLowerCase() === t) || null; };
