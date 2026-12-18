@@ -128,7 +128,10 @@ function install() {
       const h = HOLD.get(i); if (h.k !== "c" && n.filter(G => G.own.includes(i)).length !== 1) bad.push(`I2: the Maxxer Day ${T.md(i)} is the own day of ${n.filter(G => G.own.includes(i)).length} cards`);
       if (h.k === "c" && h.s !== "L" && h.s !== "R") bad.push(`I2: the chevron day ${T.md(i)} keeps no side`); }
     { const keys = new Set(); for (const G of SUGS) { if (keys.has(G.key)) bad.push(`I2: two cards with the key ${G.key}`); keys.add(G.key); const el = T.cardEl(G.key); if (!el) continue; const inBand = !!el.closest(".sugrun"), n = G.rest ? 1 : SUGS.filter(H => !H.rest && H.a === G.a).length;
-        if (inBand !== (n > 1)) bad.push(`I2: ${G.label} is ${inBand ? "" : "not "}in a band and its break has ${n} card(s)`); } }
+        // H6 (PTO-421): a break with a PTO day also has a box where a part day stands in it, or touches it (an earlier break takes a part day that touches two)
+        let part = false; if (!G.rest && !isPast(G.at)) { const [s, z] = streakAround(G.at), open = i => PART.has(i) && !PTO.has(i); let pto = false; for (let i = s; i <= z; i++) { if (PTO.has(i)) pto = true; if (PART.has(i)) part = true; }
+          if (open(z + 1)) part = true; let k = s - 1; while (open(k)) k--; if (k < s - 1 && !(isOff(k) && SUGS.some(H => !H.rest && T.cardEl(H.key) && H.a <= k && H.b >= k))) part = true; part = part && pto; }
+        if (inBand !== (n > 1 || part)) bad.push(`I2: ${G.label} is ${inBand ? "" : "not "}in a band and its break has ${n} card(s)`); } }
     for (const b of document.querySelectorAll(".sugs .sugrun")) { const g = b.querySelector(".pip").dataset.g, G = SUGS.find(G => G.key === g), r = T.band(G.at), d = T.drawnBreak(G.p.length ? G.p[0] : G.at), ratio = d.pto ? (d.total / d.pto).toFixed(1).replace(/\.0$/, "") : "";
       if (r.off !== d.total || r.pto !== d.pto || r.ratio !== ratio) bad.push(`I3: the band ${r.title} reads ${r.off} days off, ${r.pto} PTO, ${r.ratio}x; the calendar shows ${d.total}, ${d.pto}, ${ratio}x`); }
     for (const G of SUGS) { const r = T.read(G.key); if (!r) continue;

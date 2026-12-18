@@ -334,7 +334,7 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .sughead .x:hover { background: var(--off); color: var(--ink); }
 /* PTO-209 (Lief, chat 47): the cards of one break sit in a tinted band, under the break's title and its figures (patterns row 41) */
 .sugrun { margin: 12px -6px 0; padding: 6px 6px 8px; border-radius: var(--r); background: color-mix(in srgb, var(--streak) 24%, var(--surface)); box-shadow: inset 0 0 0 2px var(--streak); }   /* PTO-316 (Lief, chat 68): the box reads as one set: tint 24% (was 12%) and a 2px break-green outline */
-.sugrun .sughead:first-of-type { margin-top: 8px; }
+.sugrun .sughead:first-of-type, .sugrun .runh + .sug { margin-top: 8px; }
 /* PTO-334 (Lief, chat 77; review U4): text on the band to 4.5:1. A quarter of --ink is mixed into each color: light 5.1 to 5.7:1, dark 5.0 to 5.9:1 (it was 3.75 to 4.3, dark 4.04) */
 .sugrun .runh span, .sugrun .sughead .x { color: color-mix(in srgb, var(--ink) 25%, var(--muted)); }
 .sugrun .runh span i { color: color-mix(in srgb, var(--ink) 25%, var(--streak)); }
@@ -714,7 +714,7 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 .day.part::after { content: attr(data-h); position: absolute; right: 3px; top: 3px; font-family: var(--f-data); font-size: 9px; font-weight: 700; color: var(--ink); }
 .day.part .top { padding-right: 24px; } .day { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 body:not(.xp) .day.part .ics, body:not(.xp) .day.part .pbag { display: none; }
-.partrow { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; padding: 5px 8px; border: 1px solid var(--line); border-left: 3px solid var(--pto); border-radius: 4px; background: var(--surface); font-size: 12px; }
+.partrow { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; padding: 5px 8px; border: 1px solid var(--streak); border-radius: 4px; background: var(--surface); font-size: 12px; }   /* PTO-420 (Lief, chat 88): outlined as a taken card is, in the break green or the over-balance color (an ink left edge until v2.0.u) */ .partrow.over { border-color: var(--warn); }
 .partrow .pd { flex: none; padding: 0; border: none; background: none; font: inherit; font-weight: 700; color: var(--ink); cursor: pointer; } .partrow .pd:hover { text-decoration: underline; }
 .partrow .ph1 { flex: 1 1 auto; min-width: 0; color: var(--muted); } .partrow .sdef { flex: none; padding: 3px 8px; }
 .partrow .sdef[aria-pressed="true"], .unitp button[aria-pressed="true"] { background: var(--pick); color: var(--ink); font-weight: 700; } .partrow .sdef[aria-pressed="true"] { border-color: var(--ink); }
@@ -937,8 +937,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 /* The row: PTO Days, Your Schedule, Employer Holidays and PTO Calculations, four boxes of one height under the header, across both
    panes. A box keeps its height: a second or third year (PTO Days' groups, Employer Holidays' year lines) scrolls inside it, so with
    2028 added only its divider line and year show under 2027. Below 1200px the row scrolls sideways, a box at a time. */
-:root { --sh: 144px; }   /* PTO-390 (Lief, chat 85): two weeks and Other Shifts fit without a scroll (124px until v2.0.d) */
-@media (max-width: 1399px) { :root { --sh: 162px; } }   /* PTO-415: where Employer Holidays' title takes two lines, its state field and its fold still fit */
+:root { --sh: 144px; }   /* PTO-390 (Lief, chat 85): two weeks and Other Shifts fit without a scroll (124px until v2.0.d). 162px under 1400px from v2.0.t to v2.0.u, while the holidays title took two lines (PTO-419) */
 .strip { flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
 .strip > .panel { height: var(--sh); overflow-y: auto; overscroll-behavior: contain; padding: 10px 14px; scrollbar-width: thin; }
 .strip > .panel > summary { cursor: default; }   /* a box does not fold: its title is a title */
@@ -970,7 +969,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .strip details[open] > .drop { border: 2px solid var(--focus); border-top: 0; border-radius: 0 0 var(--r) var(--r); }
 .strip .oshift .drop .spills { margin-top: 4px; }
 .strip .lfold .drop label:first-of-type { border-top: none; }
-#sumpd { cursor: default; } #sumpd:hover { border-color: var(--line); } #sumpd.over:hover { border-color: color-mix(in srgb, var(--warn) 45%, transparent); }   /* PTO-414 */
+#sumpd { cursor: default; } #sumpd:hover { border-color: var(--line); } #sumpd.over, #sumpd.over:hover { border-color: var(--warn); box-shadow: inset 0 0 0 1px var(--warn); cursor: help; } #sumpd:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }   /* PTO-414; PTO-417 (Lief, chat 88): the warning is a tip, so the outline at full strength is the cue at rest */
 #legal label.stday { outline: 1px solid var(--c-legal); outline-offset: -1px; border-radius: var(--r); }   /* PTO-413 (Lief, chat 87): a state's own day in the Holiday List, outlined, ticked or not, while the state is chosen */
 .sttag { display: inline-block; margin-right: 6px; padding: 0 4px; border: 1px solid var(--line); border-radius: 4px; font-size: 10px; font-weight: 700; line-height: 15px; color: var(--muted); }   /* PTO-386: a row the state added */
 /* PTO-389 (Lief, chats 84 and 85): PTO Days' four boxes are one width, 6px apart, in the settings row's one pill look (below); the
@@ -1236,8 +1235,8 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 
       <!-- PTO-290 (Lief, chat 63): Employer Holidays after Your Schedule; each year's list and Your State are folds -->
       <details class="panel" id="p-legal" open>
-        <summary><h2 class="ph"><span class="pht" data-tip="Which paid holidays does your employer provide? Select your Country above and your State below for region-specific days. Open the Holiday List to select or deselect individual days"><span id="h-legal">Select Your Company's Holidays</span></span><span class="sctl phr"><button type="button" class="sdef" id="hdef" title="Put Employer Holidays back to Federal with no state, as the page opens">Reset</button></span></h2></summary>
-        <div class="pkgs" id="hpkg" role="group" aria-label="Employer holiday package"></div>
+        <summary><h2 class="ph"><span class="pht" data-tip="Which paid holidays does your employer provide? Select your Country above and your State below for region-specific days. Open the Holiday List to select or deselect individual days"><span id="h-legal">Company Holidays</span></span><span class="sctl phr"><button type="button" class="sdef" id="hdef" title="Put Company Holidays back to Federal with no state, as the page opens">Reset</button></span></h2></summary>
+        <div class="pkgs" id="hpkg" role="group" aria-label="Company holiday package"></div>
         <!-- PTO-415 (Lief, chat 88): the state field, in the header until v2.0.r, where the state's pill stood -->
         <div class="stbox" id="stbox" title="State specific holidays: type or pick your state to add its own days; clear it to take them out">
           <span class="stin"><input type="text" id="usst-in" role="combobox" aria-expanded="false" aria-controls="st-list" aria-autocomplete="list" placeholder="State / Province (optional)" aria-label="Your state, optional: type or pick" autocomplete="off" spellcheck="false"><button type="button" class="mdel stclr" id="usst-clr" title="Clear the field" aria-label="Clear the state field">&times;</button></span>

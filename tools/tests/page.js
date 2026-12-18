@@ -221,6 +221,15 @@ const CASES = {
     PART.get(i).keep = true; ptoChanged(); autoUndo(); eq("undo", T.pto(), "06/01"); eq("undo, hours", bal(balance()[2027].used), "11"); eq("the hours stay", [...PART.values()].map(p => p.h).sort(), [2.5, 3]); inv("undo");
     T.auto("long"); eq("Weekends makes no week", segments().every(x => x.p.filter(autoTag).length <= 2), true); inv("Weekends");
     return F; },
+  "H5 (PTO-420, PTO-421) a part day's row: its outline, and the box of the break it touches": () => {
+    T.reset(); S.hrs.on = true; const i = d("01/19/2027"), k = d("02/01/2027"), rows = () => [...document.querySelectorAll(".partrow")].map(r => [+r.dataset.i, !!r.closest(".sugrun"), r.classList.contains("over")].join(" ")); PART.set(i, { h: 4, keep: false }); ptoChanged();
+    eq("touching MLK, no PTO", rows(), [`${i} false false`]); T.pip(T.card(mlk), "R", 1); eq("in MLK's break", rows(), [`${i} true false`]); T.click(d("01/29/2027")); PART.set(k, { h: 3, keep: false }); ptoChanged();
+    eq("beside a break of one day", rows(), [`${i} true false`, `${k} true false`]); eq("the box's figures", [...document.querySelectorAll(".sugrun .runh span")].pop().textContent.split(" · ").slice(2), ["1 PTO day + 3 hours", "2.2×"]);
+    for (const x of ["06/01", "06/02", "06/03", "06/04", "06/07"]) T.click(d(x + "/2027")); eq("over the balance", rows(), [`${i} true true`, `${k} true true`]); return F; },
+  "S1 (PTO-418) a package keeps the state's days, and the x leaves the package": () => {
+    T.reset(); stSet("US-AK"); SADD = true; for (const x of stFree()) STD.set(x.i, x.e.id); Object.assign(S.bank, stMap()); const n = STD.size; eq("Alaska adds days", n > 0, true);
+    for (const k of ["fed", "bank", "ess", "all"]) { bankTake(pkgMap(PKGS.find(x => x.k === k))); eq(k, [pillOf(), STD.size, stAll()], [k, n, true]); }
+    bankTake(pkgMap(PKGS.find(x => x.k === "bank"))); stSet(""); eq("the x", [pillOf(), STD.size], ["bank", 0]); T.reset(); return F; },
   "H4 (PTO-050) the unit typed stays, and a 9/80's short day": () => {
     T.reset(); S.hrs.on = true; ptoChanged(); const A = () => bal(balance()[2027].avail), typ = v => { const x = PIN_IN.find(r => r.y === 2027 && r.k === "grant").inp; x.value = v; x.dispatchEvent(new Event("input")); };
     S.hrs.len = 10; ptoChanged(); eq("10 days at 10 hours", A(), "100"); typ("80"); S.hrs.len = 8; ptoChanged(); eq("80 hours stay", A(), "80"); const sv = JSON.parse(JSON.stringify(snapshot())); applyScenario(sv); eq("saved and read", A(), "80"); S.hrs.len = 10; ptoChanged(); eq("read as hours", A(), "80");
