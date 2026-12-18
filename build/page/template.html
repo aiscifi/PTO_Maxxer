@@ -235,7 +235,7 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 
 .pht { display: flex; align-items: baseline; gap: 8px; min-width: 0; flex-wrap: wrap; }
 .pht > span { white-space: nowrap; }
-.strip .pht > span { white-space: normal; }   /* PTO-396 (Lief, chat 87): the numbered titles wrap in a narrow box rather than run under Reset */   /* the panel title never breaks: with two tallies beside it, "PTO Maxxer" wrapped to two lines */
+.strip .pht > span { white-space: normal; }   /* PTO-396 (Lief, chat 88): the titles wrap in a narrow box rather than run under Reset */   /* the panel title never breaks: with two tallies beside it, "PTO Maxxer" wrapped to two lines */
 /* The -2px pull here made a collapsed panel 15px above its title and 13px below it -- measured,
    and the asymmetry Lief spotted. The title now sits centred in the card at 15px either side. */
 
@@ -1181,7 +1181,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
   <div class="strip" id="strip" role="region" aria-label="Your PTO settings">
       <!-- PTO-303 (Lief, chat 66): its accrual fold is PTO Accruals in Advanced. PTO-371 (Lief, chat 82): PTO Days heads the Basic tab -->
       <details class="panel" id="p-days" open>
-        <summary><h2 class="ph"><span class="pht" data-tip="Enter the PTO days you have available and any carryover. If PTO is only available the more days you work, click Accruals"><span id="h-days">1. Input your available PTO Days</span></span><span class="sctl phr"><button type="button" class="sdef" id="pdef" title="Reset PTO Days: clear every PTO day on the calendar, and put Available, Carryover and Days to Use back as the page opens">Reset</button></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht" data-tip="Enter the PTO days you have available and any carryover. If PTO is only available the more days you work, click Accruals"><span id="h-days">Input your available PTO Days</span></span><span class="sctl phr"><button type="button" class="sdef" id="pdef" title="Reset PTO Days: clear every PTO day on the calendar, and put Available, Carryover and Days to Use back as the page opens">Reset</button></span></h2></summary>
         <div class="meter" id="meter" role="group" aria-label="PTO balance"></div>
         <p class="pnote" id="pin-startn" hidden></p>
         <!-- PTO-390 (Lief, chat 84): PTO Accruals is a fold of PTO Days, as Other Shifts and the year holidays (a panel in Advanced until v2.0.c) -->
@@ -1202,7 +1202,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         </details>
         </details>
       <details class="panel" id="p-sched" open>
-        <summary><h2 class="ph"><span class="pht" data-tip="Select the days you _don't_ work"><span id="h-sched">2. Select the days you don't work</span></span><span class="sctl phr"><button type="button" class="swapwk" id="swapwk" title="Swap the two weeks" aria-label="Swap the two weeks">&#8645;</button><button type="button" class="sdef" id="sdef" title="Put Your Schedule back to the schedule the page opens with">Reset</button></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht" data-tip="Select the days you _don't_ work"><span id="h-sched">Select the days you don't work</span></span><span class="sctl phr"><button type="button" class="swapwk" id="swapwk" title="Swap the two weeks" aria-label="Swap the two weeks">&#8645;</button><button type="button" class="sdef" id="sdef" title="Put Your Schedule back to the schedule the page opens with">Reset</button></span></h2></summary>
         <div class="week" id="week"></div>
         <div class="week week2" id="week2" hidden></div>
         <details class="oshift" id="oshift">
@@ -1220,7 +1220,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 
       <!-- PTO-290 (Lief, chat 63): Employer Holidays after Your Schedule; each year's list and Your State are folds -->
       <details class="panel" id="p-legal" open>
-        <summary><h2 class="ph"><span class="pht" data-tip="Which paid holidays does your employer provide? Select your Country and State above for region-specific days. Open the Holiday List to select or deselect individual days"><span id="h-legal">3. Select Your Company's Holidays</span></span><span class="sctl phr"><button type="button" class="sdef" id="hdef" title="Put Employer Holidays back to Federal with no state, as the page opens">Reset</button></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht" data-tip="Which paid holidays does your employer provide? Select your Country and State above for region-specific days. Open the Holiday List to select or deselect individual days"><span id="h-legal">Select Your Company's Holidays</span></span><span class="sctl phr"><button type="button" class="sdef" id="hdef" title="Put Employer Holidays back to Federal with no state, as the page opens">Reset</button></span></h2></summary>
         <div class="pkgs" id="hpkg" role="group" aria-label="Employer holiday package"></div>
         <div class="legal" id="legal"></div>
       </details>
