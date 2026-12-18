@@ -303,18 +303,16 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .pkgs input:checked + label { background: var(--pick); color: var(--ink); font-weight: 700; box-shadow: inset 0 0 0 2px var(--ink); }
 .pkgs input:focus-visible + label { outline: 2px solid var(--focus); outline-offset: 1px; }
 #legal { display: flex; flex-direction: column; margin-top: 6px; max-height: 460px; overflow-y: auto; scrollbar-gutter: stable; padding-right: 4px; } /* id, not .legal: holiday cells also carry .legal */
-/* PTO-185: the state field (text entry, row 27); the state's schedule is one more segment. PTO-293/294: no remove mark; the Add / Clear pill */
-.stsel { display: flex; align-items: center; gap: 10px; margin-top: 11px; }   /* PTO-295: 10px to the pill, 3px more under the divider */
-.stsel input, .stf input { flex: 1 1 0; min-width: 0; padding: 6px 9px; border: 1px solid var(--field); border-radius: 4px; background: var(--surface); color: var(--ink); font-size: 13px; }
-/* PTO-293 (Lief, chat 63): an Add / Clear pill (row 21) after the field, its width held; the state's own days listed under it */
-.stsel .stin { flex: 1 1 0; min-width: 0; position: relative; display: flex; } .stsel .stin input { padding-right: 28px; }   /* PTO-385 (Lief, chat 82): a clear mark inside the field (row 24), shown while it holds text */
+/* PTO-185, PTO-415: the state field (text entry, row 27), under the packages, in Advanced's field look (PTO-407); the --pick fill while its schedule is on */
+.stf input { flex: 1 1 0; min-width: 0; padding: 6px 9px; border: 1px solid var(--field); border-radius: 4px; background: var(--surface); color: var(--ink); font-size: 13px; }
+.stbox { margin-top: 6px; } .stbox .stin { position: relative; display: flex; } .stbox.off .stin { opacity: .5; }
+.stbox input { flex: 1 1 0; min-width: 0; box-sizing: border-box; height: 28px; padding: 0 28px 0 9px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--ink); font-family: var(--f-body); font-size: 12px; font-weight: 700; }
+.stbox input::placeholder { font-weight: 400; color: var(--muted); } .stbox.on input { background: var(--pick); }
 .stclr { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 22px; padding: 2px 0; text-align: center; } .stin:has(input:placeholder-shown) .stclr { display: none; }
-.stsel .stadd { flex: none; min-width: 52px; } .stsel .stadd:disabled { opacity: .35; cursor: default; border-color: var(--line); color: var(--muted); }
 .stlist { display: flex; flex-direction: column; margin: 6px 0 2px; font-size: 13px; }
 .stlist .sr { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 10px; padding: 4px 0 4px 10px; border-top: 1px solid var(--line); }   /* PTO-294: the date under the field's first letter (1px border, 9px padding) */
 .stlist .sr:first-child, .stlist .sy + .sr { border-top: none; } .stlist .sr .d { white-space: nowrap; }   /* the dates as the Employer Holidays list draws them (PTO-191) */
 .stlist .sy { font-size: 11px; font-weight: 700; color: var(--muted); padding: 6px 0 2px 10px; } .stlist .sn { color: var(--muted); font-size: 12px; padding: 4px 0 2px 10px; }
-.pkgs label.st { flex: 0 1 auto; min-width: 0; display: block; line-height: 26px; padding: 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .pkgs:has(.st) label:not(.st) { flex: 1 0 auto; }   /* a long name gives way, the four schedules do not */
 /* the State and local filter: the field, then a pill (row 12, the selected look) for each state taken */
 .stf { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 2px 4px 5px; } .stf input { flex: 1 1 120px; }
 .sel-list.in-tree .stf .stp { display: inline-block; width: auto; flex: none; padding: 4px 10px; border: 1px solid var(--ink); border-radius: 999px; background: var(--pick); color: var(--ink); font-family: var(--f-data); font-size: 11px; font-weight: 700; box-shadow: inset 0 0 0 1px var(--ink); cursor: pointer; white-space: nowrap; }
@@ -911,11 +909,12 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); } html { scroll-padding-top: env(safe-area-inset-top, 0px); }   /* PTO-309: from the server's wrapper */
 [hidden]:not([hidden=until-found i]) { display: none !important; }   /* PTO-309: from the server's wrapper; the page was built against it since v0.8.h */
-/* ---- PTO-388 (Lief, chat 84): the settings row, and Country and State / Region in the header ---- */
+/* ---- PTO-388 (Lief, chat 84): the settings row, and Country in the header ---- */
 /* The row: PTO Days, Your Schedule, Employer Holidays and PTO Calculations, four boxes of one height under the header, across both
    panes. A box keeps its height: a second or third year (PTO Days' groups, Employer Holidays' year lines) scrolls inside it, so with
    2028 added only its divider line and year show under 2027. Below 1200px the row scrolls sideways, a box at a time. */
 :root { --sh: 144px; }   /* PTO-390 (Lief, chat 85): two weeks and Other Shifts fit without a scroll (124px until v2.0.d) */
+@media (max-width: 1479px) { :root { --sh: 162px; } } @media (min-width: 1200px) and (max-width: 1279px) { :root { --sh: 184px; } }   /* PTO-415: where Employer Holidays' title takes two lines (three under 1280px), its state field and its fold still fit */
 .strip { flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
 .strip > .panel { height: var(--sh); overflow-y: auto; overscroll-behavior: contain; padding: 10px 14px; scrollbar-width: thin; }
 .strip > .panel > summary { cursor: default; }   /* a box does not fold: its title is a title */
@@ -973,7 +972,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .strip .mgrp .cell.big .v.over { color: var(--warn); }
 .strip .pkgs label { font-weight: 700; color: var(--ink); }
 .strip .pkgs input:checked + label { box-shadow: none; }   /* PTO-389 (Lief, chat 85): the chosen package is the --pick fill in the 1px outline of Your Schedule's days; a 2px ink outline until v2.0.f */
-.strip .pkgs { flex-wrap: wrap; row-gap: 6px; } .strip .pkgs label.st { flex: 1 0 100%; text-align: center; } .strip .pkgs:has(.st) label:not(.st) { flex: 1 1 0; }   /* PTO-397 (Lief, chat 85): the state's pill on a row of its own, its name whole */
+.strip .pkgs { flex-wrap: wrap; row-gap: 6px; }
 .strip .meter { margin-top: 8px; }   /* PTO-389: level with Your Schedule's days and the packages; an unclosed comment above hid this rule until v2.0.m */
 /* PTO-390 (Lief, chats 85 and 86): PTO Days opens at the left pane's width and does not follow its drag (--pdw); the other three share the rest.
    Your Schedule: a box is a column and its folds sit at its foot, so Other Shifts, PTO Accruals and the year holidays stand level in
@@ -992,29 +991,25 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 #pin-acc.off .pin-pay { opacity: .55; }   /* PTO-390: shown while accrual is off, muted */
 /* PTO-390: the PTO Accruals drop holds the panel's rows as Advanced drew them */
 .strip #accf .drop #pin-acc { padding-top: 6px; }
-/* The header: Country (a placeholder, one entry, until PTO-386) and State / Region, between the title and Compare */
+/* The header: Country, between the title and Compare (the state field beside it until v2.0.r, PTO-415) */
 .mast { grid-template-columns: auto minmax(0, 1fr) auto; }
 .mreg { justify-self: end; display: flex; align-items: center; gap: 10px; min-width: 0; }
 .mreg .cbox { position: relative; width: 200px; flex: none; }   /* PTO-386 (Lief, chat 85): Country and State / Province one width, the placeholder's (300px and 142px until v2.0.f) */
 .mreg #ctry { box-sizing: border-box; width: 100%; height: 33px; padding: 0 28px 0 9px; border: 1px solid var(--field); border-radius: 4px; background: var(--surface); color: var(--ink); font-size: 13px; }
 .mreg .cchev { position: absolute; right: 11px; top: 12px; width: 6px; height: 6px; border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: rotate(45deg); pointer-events: none; }
-.mreg .clist { position: absolute; z-index: 36; top: calc(100% + 6px); left: 0; min-width: 100%; display: flex; box-sizing: border-box;
+.clist { position: absolute; z-index: 36; top: calc(100% + 6px); left: 0; min-width: 100%; display: flex; box-sizing: border-box;
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 8px 24px rgba(0,0,0,.14); font-size: 13px; }
-.mreg .copts { flex: 1 1 auto; min-width: 0; max-height: 50vh; overflow-y: auto; padding: 4px 0; }
+.copts { flex: 1 1 auto; min-width: 0; max-height: 50vh; overflow-y: auto; padding: 4px 0; }
 /* PTO-386 (Lief, chat 85): the state list's preview: the days the state hovered or arrowed to adds, beside the states (above them on a phone) */
-.mreg #st-list { left: auto; right: 0; width: auto; flex-direction: row; } .mreg #st-list .copts { flex: none; width: 200px; }
-.mreg .cprev { width: 300px; box-sizing: border-box; padding: 8px 8px 8px 0; border-right: 1px solid var(--line); max-height: 50vh; overflow-y: auto; }
-.mreg .cprev[hidden] { display: none; } .mreg .cprev .ct { font-size: 12px; font-weight: 700; padding: 0 0 4px 10px; } .mreg .cprev .stlist { display: flex; margin: 0; }
-.mreg .clist[hidden] { display: none; }
-.mreg .copt { padding: 5px 12px; white-space: nowrap; cursor: pointer; } .mreg .copt:hover, .mreg .copt.act { background: var(--pick); } .mreg .copt[aria-selected="true"] { font-weight: 700; }
-.mreg .csep { height: 0; margin: 4px 10px; border-top: 1px solid var(--line); }
-.mreg .stbox > .stlist { display: none !important; }   /* PTO-386: the state's own days (PTO-293) head its drop, above the states */
-
-.mreg .stbox.off .stin { opacity: .5; }
-.mreg .stsel { margin-top: 0; }
-.mreg .stsel input { height: 33px; }
-.mreg .stlist { display: none; }
-@media (max-width: 1099px) { .mast { grid-template-columns: minmax(0, 1fr) auto; } .mreg { grid-row: 2; grid-column: 1 / -1; justify-self: stretch; } .mreg .cbox { flex: 1 1 0; min-width: 0; width: auto; } .mreg #st-list { left: 0; right: auto; flex-direction: column; width: min(300px, calc(100vw - 32px)); } .mreg #st-list .copts { width: auto; max-height: 30vh; } .mreg .cprev { width: auto; max-height: 30vh; border-right: none; border-bottom: 1px solid var(--line); } }
+#st-list { position: fixed; z-index: 45; min-width: 0; flex-direction: row-reverse; justify-content: flex-end; } #st-list.lf { flex-direction: row; } #st-list .copts { flex: none; width: var(--lw, 200px); }   /* PTO-415: placeSt() */
+.cprev { width: 300px; box-sizing: border-box; padding: 8px 8px 8px 0; border-left: 1px solid var(--line); max-height: 50vh; overflow-y: auto; }
+.cprev[hidden] { display: none; } .cprev .ct { font-size: 12px; font-weight: 700; padding: 0 0 4px 10px; } .cprev .stlist { display: flex; margin: 0; }
+.clist[hidden] { display: none; }
+.copt { padding: 5px 12px; white-space: nowrap; cursor: pointer; } .copt:hover, .copt.act { background: var(--pick); } .copt[aria-selected="true"] { font-weight: 700; }
+.csep { height: 0; margin: 4px 10px; border-top: 1px solid var(--line); }
+#st-list.lf .cprev { border-left: none; border-right: 1px solid var(--line); }
+@media (max-width: 699px) { .mast { grid-template-columns: minmax(0, 1fr) auto; } .mreg { grid-row: 2; grid-column: 1 / -1; justify-self: stretch; } .mreg .cbox { flex: 1 1 0; min-width: 0; width: auto; }
+  #st-list { flex-direction: column; width: min(300px, calc(100vw - 16px)); } #st-list .copts { width: auto; max-height: 30vh; } #st-list .cprev { width: auto; max-height: 30vh; border-left: none; border-bottom: 1px solid var(--line); } }
 @media print { .mreg { display: none; } }
 /* The Advanced tab holds the Advanced panels; the fold's own divider is not drawn there */
 #advf { margin-top: 0; } #advf > .divlab { display: none; } #advf > .advb { margin-top: 0; }
@@ -1032,8 +1027,8 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .mlist .mrow .mname { padding-left: 7px; padding-right: 7px; } .mlist .mrow .mdate { width: calc(8ch + 12px); padding-left: 2px; padding-right: 2px; }
 #p-special .mpills { margin-top: 10px; } #p-special .mlist { margin-top: 10px; } #p-pers .padd { margin-top: 10px; }
 /* PTO-406 (Lief, chat 87): the masthead's controls one height (38px, the icon pair's) and one outline (1px --field, radius --r): Country,
-   State / Province, Compare and the icon pair. Was 33px fields in --field at 4px beside 38px buttons in --line at 6px. */
-.mast .mreg #ctry, .mast .mreg .stsel input { height: 38px; border: 1px solid var(--field); border-radius: var(--r); }
+   Compare and the icon pair. Was 33px fields in --field at 4px beside 38px buttons in --line at 6px. */
+.mast .mreg #ctry { height: 38px; border: 1px solid var(--field); border-radius: var(--r); }
 .mast .cmpb, .mast .mnav { border-color: var(--field); }
 .mast .nbtn + .nbtn { border-left-color: var(--field); }
 </style>
@@ -1103,17 +1098,10 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 <div class="wrap">
   <header class="mast">
     <div class="brand"><h1 id="title"><a href="/" id="title-a" title="Reload the page">PTO Maxxer</a></h1></div>   <!-- PTO-346 (chat 73): no version label on the page -->
-    <!-- PTO-388 (Lief, chat 84): Country and State / Region in the header. Country is a placeholder until PTO-386; the state field and its
-         Add / Clear came from Employer Holidays' State Specific Holidays fold; the state's own days drop under the field while it has the focus -->
+    <!-- PTO-388 (Lief, chat 84): Country in the header; the state field left it for Employer Holidays at PTO-415 -->
     <div class="mreg" id="mreg">
-      <!-- PTO-386 (Lief, chat 85): both fields are typed or clicked; Add is gone (the state's pill in Employer Holidays takes its schedule) -->
       <div class="cbox" id="ctbox"><input type="text" id="ctry" role="combobox" aria-expanded="false" aria-controls="ctry-list" aria-autocomplete="list" aria-label="Country: type or pick" autocomplete="off" spellcheck="false" value="United States" title="Country. Holidays for countries other than the United States come with PTO-386"><span class="cchev" aria-hidden="true"></span>
         <div class="clist" id="ctry-list" role="listbox" aria-label="Countries" hidden></div></div>
-      <div class="stbox cbox" id="stbox" title="State specific holidays: type or pick your state; its own days drop under the field">
-        <div class="stsel"><span class="stin"><input type="text" id="usst-in" role="combobox" aria-expanded="false" aria-controls="st-list" aria-autocomplete="list" placeholder="State / Province (optional)" aria-label="Your state, optional: type or pick" autocomplete="off" spellcheck="false"><button type="button" class="mdel stclr" id="usst-clr" title="Clear the field" aria-label="Clear the state field">&times;</button></span></div>
-        <div class="clist" id="st-list" role="listbox" aria-label="States" hidden></div>
-        <div class="stlist" id="stlist" tabindex="-1"></div>
-      </div>
     </div>
     <div class="mright"><button class="cmpb" id="cmp-b" type="button" aria-haspopup="dialog" title="Your three plans: show one, copy one to another, reset">Compare</button>
     <div class="mnav" id="mnav"><button class="nbtn" id="menu-b" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="menu" title="Menu" aria-label="Menu"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button><button class="nbtn" id="theme" type="button"><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg></button>
@@ -1222,8 +1210,13 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 
       <!-- PTO-290 (Lief, chat 63): Employer Holidays after Your Schedule; each year's list and Your State are folds -->
       <details class="panel" id="p-legal" open>
-        <summary><h2 class="ph"><span class="pht" data-tip="Which paid holidays does your employer provide? Select your Country and State above for region-specific days. Open the Holiday List to select or deselect individual days"><span id="h-legal">Select Your Company's Holidays</span></span><span class="sctl phr"><button type="button" class="sdef" id="hdef" title="Put Employer Holidays back to Federal with no state, as the page opens">Reset</button></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht" data-tip="Which paid holidays does your employer provide? Select your Country above and your State below for region-specific days. Open the Holiday List to select or deselect individual days"><span id="h-legal">Select Your Company's Holidays</span></span><span class="sctl phr"><button type="button" class="sdef" id="hdef" title="Put Employer Holidays back to Federal with no state, as the page opens">Reset</button></span></h2></summary>
         <div class="pkgs" id="hpkg" role="group" aria-label="Employer holiday package"></div>
+        <!-- PTO-415 (Lief, chat 88): the state field, in the header until v2.0.r, where the state's pill stood -->
+        <div class="stbox" id="stbox" title="State specific holidays: type or pick your state to add its own days; clear it to take them out">
+          <span class="stin"><input type="text" id="usst-in" role="combobox" aria-expanded="false" aria-controls="st-list" aria-autocomplete="list" placeholder="State / Province (optional)" aria-label="Your state, optional: type or pick" autocomplete="off" spellcheck="false"><button type="button" class="mdel stclr" id="usst-clr" title="Clear the field" aria-label="Clear the state field">&times;</button></span>
+          <div class="clist" id="st-list" role="listbox" aria-label="States" hidden></div>
+        </div>
         <div class="legal" id="legal"></div>
       </details>
 

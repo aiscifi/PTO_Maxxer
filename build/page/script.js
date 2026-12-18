@@ -104,7 +104,7 @@ const aLink = (l, text) => `<a href="${esc(themed(l.url))}" target="_blank" rel=
 const S = {
   weekOff: DAYNAMES.map(d => META.defaults.weekOff.includes(d)),
   week2: null,   // PTO-012: null on a weekly schedule; on a two-week one, the days off of the odd weeks (weekOff holds the even weeks)
-  mand: { k: null, list: [] },   // PTO-012: leave and shutdown breaks. list holds { name, a, b, t }: a and b as yyyy-mm-dd or "", t the pill that filled the row in (teacher, manu) or absent; k is the first pill that is on (mandNorm), kept for files of v1.0.a and before
+  mand: { k: null, list: [], kept: {} },   // PTO-411: kept holds the rows, as the user left them, of the pill (teacher, manu) last switched away from; PTO-012: leave and shutdown breaks. list holds { name, a, b, t }: a and b as yyyy-mm-dd or "", t the pill that filled the row in (teacher, manu) or absent; k is the first pill that is on (mandNorm), kept for files of v1.0.a and before
   rot: null,     // PTO-012: null, or a rotation { k: a key of ROT, start: the day number of a first day on }; while set it replaces the weeks
   bank: Object.fromEntries(BANK.map(h => [h.id, h.def])),
   // PTO-095: each year keeps its own ledger: days for the year and an opening carryover. null is "not entered" (see balIn).
@@ -510,7 +510,8 @@ function pkgOf() { if (stOwn()) { const m = stMap(), f = stFree(); if (STD.size 
 // Ticking a row by hand can land on a state no package describes. Nothing is then shown as chosen,
 // which is the truthful reading -- there is no "Custom" package to point at.
 function syncPkg() { const k = pkgOf(); S.pkg = k;
-  for (const pk of PKGS) if ($("pk-" + pk.k)) $("pk-" + pk.k).checked = pk.k === k; if ($("pk-st")) $("pk-st").checked = k === "st";
+  for (const pk of PKGS) if ($("pk-" + pk.k)) $("pk-" + pk.k).checked = pk.k === k;
+  $("stbox").classList.toggle("on", k === "st");   // PTO-415 (Lief, chat 88): the state field stands where the state's pill stood and takes the chosen look while its schedule is on
 }
 // PTO-397 (Lief, chat 85): each pill is on or off. A click on a pill that is off turns it on (one at a time, as before); a click on
 // the pill that is on turns it off, and off is None: no holiday ticked. None has no pill (PTO-392's pill and the All / None
@@ -520,15 +521,13 @@ function bankBack(p) { Object.assign(S.bank, p.bank); Object.assign(INBANK, p.in
   STD.clear(); for (const [i, id] of p.std) STD.set(i, id); cycDrop(null); offBuild(); prune(); renderSchedule(); baseChanged(); renderTree(); }
 function bankTake(m) { STD.clear(); SADD = false; STPREV = null; Object.assign(S.bank, m); Object.assign(INBANK, S.bank); cycDrop(null); US_HID.clear(); US_CAL.clear(); offBuild(); prune(); renderSchedule(); baseChanged(); renderTree(); }
 const pkgNone = () => bankTake(pkgMap(PKGS.find(x => x.k === "none")));
-// PTO-185: the schedules, and one more for the state chosen above them, named for it. It is offered, not applied: a click takes it.
+// PTO-185: the schedules. The state's own is taken by the state field under them (PTO-415; a pill named for the state until v2.0.r).
 function drawPkg() { const st = ST_BY[S.st], si = $("usst-in"), fid = $("hpkg").contains(document.activeElement) ? document.activeElement.id : null;   // PTO-023 (A2): the focus survives the redraw
-  $("hpkg").innerHTML = PKGS.filter(pk => pk.k !== "none").map(pk => `<input type="radio" name="hpkg" id="pk-${pk.k}" value="${pk.k}"><label for="pk-${pk.k}" title="Click again to turn it off (no holidays)">${esc(pk.name)}</label>`).join("")
-    + (st && stOwn() ? `<input type="radio" name="hpkg" id="pk-st" value="st"><label for="pk-st" class="st" title="The days ${esc(st.name)}'s state offices close. Click again to go back">${esc(st.name)}</label>` : "");
+  $("hpkg").innerHTML = PKGS.filter(pk => pk.k !== "none").map(pk => `<input type="radio" name="hpkg" id="pk-${pk.k}" value="${pk.k}"><label for="pk-${pk.k}" title="Click again to turn it off (no holidays)">${esc(pk.name)}</label>`).join("");
   if (fid && $(fid)) $(fid).focus({ preventScroll: true });
   if (document.activeElement !== si) si.value = st ? st.name : "";
-  syncPkg(); drawStList(st, !!st && stOwn()); }
-// PTO-293 (Lief, chat 63): under the state, the days its offices close that Federal does not, for the years shown, and the federal holidays they stay open on
-function drawStList(st, own) { $("stlist").innerHTML = st ? stHtml(st.code) : ""; }
+  syncPkg(); }
+// PTO-293 (Lief, chat 63): the days a state's offices close that Federal does not, for the years shown, and the federal holidays they stay open on
 // PTO-386 (Lief, chat 85): a state's own days as HTML, for any state (the list's preview), read with S.st set to it for the moment
 function stHtml(code) { const keep = S.st; S.st = code; try { return stHtml0(ST_BY[code], stOwn()); } finally { S.st = keep; } }
 function stHtml0(st, own) {
@@ -545,14 +544,15 @@ function stHtml0(st, own) {
   return html || `<div class="sn">No days of its own in the years shown.</div>`; }
 // The state chosen, or none (""). A change of state takes the days of the one before with it; where its schedule was the one
 // chosen, Employer Holidays goes back to Federal.
-function stSet(code) { if (code === S.st) return; const was = pkgOf() === "st", p = was ? STPREV : null; STD.clear(); STPREV = null; SADD = false; S.st = code;
+function stSet(code) { if (code === S.st) return; const was = pkgOf() === "st", p = was ? STPREV : null, SADD0 = SADD, m0 = stMap(), f0 = PKG0(); STD.clear(); STPREV = null; SADD = false; S.st = code;
   if (p) { Object.assign(S.bank, p.bank); Object.assign(INBANK, p.inb); US_HID.clear(); for (const k of p.uh) US_HID.add(k); US_CAL.clear(); for (const k of p.uc) US_CAL.add(k); }   // PTO-386 (chat 85): what was held before the state's schedule
+  else if (!was && SADD0) { for (const h of BANK) if (m0[h.id] && !f0[h.id]) S.bank[h.id] = INBANK[h.id] = false; }   // PTO-412, PTO-415: a schedule since changed by hand loses only the state's own days
   else if (was) { Object.assign(S.bank, PKG0()); Object.assign(INBANK, S.bank); US_HID.clear(); US_CAL.clear(); }
   cycDrop(null); offBuild(); prune(); renderSchedule(); baseChanged(); renderTree(); }
 // PTO-386 (Lief, chat 85): Country and State / Province are typed or clicked. The list under a field narrows to the entries that
 // start with what is typed (all of them while the field holds its choice whole); Up and Down move through it; a click or Enter takes
 // an entry (Enter the first shown when none is marked); Escape empties the field. Leaving it puts back the choice it holds.
-function combo(inp, list, items, cur, pick, esc0, prev = null) {
+function combo(inp, list, items, cur, pick, esc0, prev = null, place = null) {
   let act = -1, hov = null;
   list.innerHTML = (prev ? `<div class="cprev" aria-live="polite"></div>` : "") + `<div class="copts"></div>`;
   const opts = list.querySelector(".copts"), pv = list.querySelector(".cprev");
@@ -564,14 +564,14 @@ function combo(inp, list, items, cur, pick, esc0, prev = null) {
     return items().filter(x => x.sep ? all : all || x.name.toLowerCase().startsWith(t) || (x.alt || "").toLowerCase() === t); };
   const draw = open => { const xs = open ? shown() : [], c = cur().v; let j = -1;
     opts.innerHTML = xs.map(x => x.sep ? `<div class="csep" role="separator"></div>` : `<div class="copt${++j === act ? " act" : ""}" role="option" data-v="${x.v}" aria-selected="${x.v === c}">${esc(x.name)}</div>`).join("");
-    list.hidden = !xs.length; inp.setAttribute("aria-expanded", String(!list.hidden)); showPrev(); };
+    list.hidden = !xs.length; inp.setAttribute("aria-expanded", String(!list.hidden)); showPrev(); if (place) place(); };
   const take = v => { const x = items().find(y => y.v === v); if (!x) return; act = -1; hov = null; draw(false); pick(x); inp.value = cur().name; };
   inp.addEventListener("focus", () => { act = -1; hov = null; draw(true); opts.scrollTop = 0; inp.select(); });
   inp.addEventListener("input", () => { act = -1; draw(true); opts.scrollTop = 0; });
   inp.addEventListener("blur", () => { act = -1; hov = null; draw(false); inp.value = cur().name; });
   inp.addEventListener("keydown", ev => { const os = [...opts.querySelectorAll(".copt")];
     if (ev.key === "ArrowDown" || ev.key === "ArrowUp") { ev.preventDefault(); if (list.hidden) { draw(true); return; } hov = null; act = Math.max(0, Math.min(os.length - 1, act + (ev.key === "ArrowDown" ? 1 : -1))); draw(true); opts.querySelector(".copt.act")?.scrollIntoView({ block: "nearest" }); return; }
-    if (ev.key === "Enter") { ev.preventDefault(); const o = os[act] || os[0]; if (o) take(o.dataset.v); inp.blur(); return; }
+    if (ev.key === "Enter") { ev.preventDefault(); const c = cur(), o = os[act] || (c.v && inp.value === c.name ? { dataset: { v: c.v } } : os[0]); if (o) take(o.dataset.v); inp.blur(); return; }   // PTO-415: Enter on the field's own choice takes it again (the first entry until v2.0.r)
     if (ev.key === "Escape") { ev.preventDefault(); ev.stopPropagation(); inp.value = ""; act = -1; hov = null; esc0(); draw(false); } });   // Lief, chat 85: Escape empties the field and closes the list
   list.addEventListener("pointerdown", ev => ev.preventDefault());   // the field keeps the focus
   list.addEventListener("click", ev => { const o = ev.target.closest(".copt"); if (o) { take(o.dataset.v); inp.blur(); } });
@@ -588,28 +588,27 @@ const CTRYS = () => { const o = (META.countries || []).filter(c => c.code !== "C
 const stFind = t => { t = t.trim().toLowerCase(); return !t ? null : STATES.find(s => s.name.toLowerCase().startsWith(t)) || STATES.find(s => s.code.slice(3).toLowerCase() === t) || null; };
 function stFill(inp, ev) { if (ev.inputType && ev.inputType.startsWith("delete")) return null; const t = inp.value, s = stFind(t); if (!s) return null;
   if (s.name.toLowerCase().startsWith(t.toLowerCase())) { inp.value = s.name; inp.setSelectionRange(t.length, s.name.length); } return s; }
+// PTO-415 (Lief, chat 88): the state list is fixed, as the settings row's drops are, since the box scrolls and would cut it. The states stand
+// under the field at its width, the preview beside them: right of them, or left where the window ends (.lf); above them on a phone.
+function placeSt() { const l = $("st-list"); if (l.hidden) return; const r = $("usst-in").getBoundingClientRect(), nar = innerWidth < 700, w = Math.max(200, r.width), lf = !nar && r.left + w + 300 > innerWidth - 8;
+  l.classList.toggle("lf", lf); l.style.setProperty("--lw", w + "px"); l.style.top = r.bottom + 6 + "px"; l.style.left = lf ? "auto" : Math.max(8, Math.min(r.left, innerWidth - (nar ? 308 : 0))) + "px"; l.style.right = lf ? document.documentElement.clientWidth - r.right + "px" : "auto"; }
 function buildPkg() {
   const s = $("hpkg"), si = $("usst-in");
-  s.addEventListener("change", ev => { const st = ev.target.value === "st", pk = PKGS.find(x => x.k === ev.target.value); if (!pk && !st) return;
-    STPREV = st ? { bank: { ...S.bank }, inb: { ...INBANK }, uh: [...US_HID], uc: [...US_CAL], std: [...STD] } : null;
-    STD.clear(); SADD = st; if (st) for (const d of stFree()) STD.set(d.i, d.e.id);
-    Object.assign(S.bank, st ? stMap() : pkgMap(pk)); Object.assign(INBANK, S.bank); cycDrop(null); US_HID.clear(); US_CAL.clear(); offBuild(); prune(); renderSchedule(); baseChanged(); renderTree(); });
-  // Lief, chat 54: a second click on the state's segment goes back to what Employer Holidays held before the first (Federal where
-  // that is not known: a plan read with the state's schedule on). A click on a chosen radio fires no change, so it is read here.
-  // PTO-397 (Lief, chat 85): a click on the pill that is on turns it off: None. (The state's pill went back to what was held before
-  // its first click until v2.0.i, Lief chat 54.) A click on a chosen radio fires no change, so it is read here.
+  s.addEventListener("change", ev => { const pk = PKGS.find(x => x.k === ev.target.value); if (pk) bankTake(pkgMap(pk)); });
+  // PTO-415 (Lief, chat 88): the state's schedule, taken when the state is picked
+  function stTake() { STPREV = bankSnap(); STD.clear(); SADD = true; for (const d of stFree()) STD.set(d.i, d.e.id);
+    Object.assign(S.bank, stMap()); Object.assign(INBANK, S.bank); cycDrop(null); US_HID.clear(); US_CAL.clear(); offBuild(); prune(); renderSchedule(); baseChanged(); renderTree(); }
+  // PTO-397 (Lief, chat 85): a click on the pill that is on turns it off: None. A click on a chosen radio fires no change, so it is read here.
   s.addEventListener("click", ev => { const l = ev.target.closest("label"); if (!l) return; const r = $(l.htmlFor); if (!r || !r.checked) return;
-    ev.preventDefault(); if (r.value === "st") stOff(); else pkgNone(); });
-  // PTO-412 (Lief, chat 87): the state's pill clicked off turns off only the state's own days (its free days, and its holidays Federal lacks); the rest stays ticked and its days stay listed (SADD). It went to None until v2.0.q.
-  function stOff() { const m = stMap(), f = pkgMap(PKGS[0]); STD.clear(); STPREV = null; for (const h of BANK) if (m[h.id] && !f[h.id]) S.bank[h.id] = INBANK[h.id] = false;
-    cycDrop(null); offBuild(); prune(); renderSchedule(); baseChanged(); renderTree(); }
-  // PTO-386 (Lief, chat 85): the state is typed or clicked (combo); Escape or the clear mark empties it. Add is gone: the state's pill in
-  // Employer Holidays takes its schedule. A state cleared while its schedule is chosen puts back what was held before (Add's Clear, PTO-293).
+    ev.preventDefault(); pkgNone(); });
+  // PTO-386 (Lief, chat 85): the state is typed or clicked (combo); Escape or the clear mark empties it.
+  // A state cleared while its schedule is chosen puts back what was held before (PTO-293); one changed by hand since loses the state's own days only (PTO-412).
   const stClear = () => stSet("");   // stSet puts back what was held before the state's schedule
-  combo(si, $("st-list"), () => STATES.map(x => ({ v: x.code, name: x.name, alt: x.code.slice(3) })), () => S.st ? { v: S.st, name: ST_BY[S.st].name } : { v: "", name: "" }, x => stPick(x.v), stClear, v => `<div class="ct">${esc(ST_BY[v].name)}</div><div class="stlist">${stHtml(v)}</div>`);
-  // PTO-386 (Lief, chat 85): a pick adds the state's days (its pill chosen, as Add did), and the year's holiday list opens under
+  combo(si, $("st-list"), () => STATES.map(x => ({ v: x.code, name: x.name, alt: x.code.slice(3) })), () => S.st ? { v: S.st, name: ST_BY[S.st].name } : { v: "", name: "" }, x => stPick(x.v), stClear, v => `<div class="ct">${esc(ST_BY[v].name)}</div><div class="stlist">${stHtml(v)}</div>`, placeSt);
+  $("strip").addEventListener("scroll", placeSt, { passive: true }); addEventListener("scroll", placeSt, { passive: true }); addEventListener("resize", placeSt);
+  // PTO-386 (Lief, chat 85): a pick adds the state's days, and the year's holiday list opens under
   // Employer Holidays with the added rows tagged; it closes on the next click elsewhere
-  function stPick(code) { stSet(code); const pk = $("pk-st"); if (!pk) return; if (!pk.checked) pk.click();
+  function stPick(code) { stSet(code); if (!stOwn()) return; if (pkgOf() !== "st") stTake();
     const y = YEARS.find(y => YF.legal.has(y)); if (y === undefined) return; LOPEN.clear(); LOPEN.add(y); renderSchedule();
     requestAnimationFrame(() => { const t = document.querySelector("#legal .lfold[open] .sttag"), d = t?.closest(".drop"); if (!t || !d) return;   // the first added row in sight
       const r = t.closest("label").getBoundingClientRect(), q = d.getBoundingClientRect(); if (r.bottom > q.bottom || r.top < q.top) d.scrollTop += r.top - q.top - 8; }); }
@@ -649,8 +648,13 @@ function mandClick(k, ev) {
   const b = $("mp-" + k), on = mandOn(k), armed = !!b.dataset.arm;
   disarmMand();
   if (on && !armed) { b.dataset.arm = 1; b.setAttribute("aria-label", `Confirm removing the ${k === "teacher" ? "Teacher" : "Manufacturer"} breaks`); b.t = setTimeout(disarmMand, 6000); return; }
-  // PTO-411 (Lief, chat 87): Teacher and Manufacturer are one or the other: a press takes the other set's rows out (they added up until v2.0.q)
-  S.mand.list = on ? S.mand.list.filter(r => r.t !== k) : [...S.mand.list.filter(r => !r.t || r.t === k), ...mandPreset(k)].slice(0, MAND_MAX);
+  // PTO-411 (Lief, chats 87 and 88): Teacher and Manufacturer are one or the other. A press on the other pill takes this set's rows out and
+  // keeps them as they stand (S.mand.kept), so a press back brings the user's own dates; a confirmed clear forgets them.
+  const o = k === "teacher" ? "manu" : "teacher", kept = S.mand.kept;
+  if (on) S.mand.list = S.mand.list.filter(r => r.t !== k);
+  else { if (mandOn(o)) kept[o] = S.mand.list.filter(r => r.t === o);
+    S.mand.list = [...S.mand.list.filter(r => !r.t), ...(kept[k] || mandPreset(k))].slice(0, MAND_MAX); }
+  delete kept[k];
   schedChanged();
 }
 const MAND_MAX = 24;
@@ -2608,10 +2612,11 @@ const SCN = { cur: 0, arm: false, last: "", list: SCN_NAMES.map(() => ({ name: n
 const SCN_BTN = [];
 let SCN_DEFAULT = "";
 const scnName = k => SCN.list[k].name || SCN_NAMES[k];
+const mandRow = r => ({ name: r.name, a: r.a, b: r.b, ...(r.t ? { t: r.t } : {}) });
 function snapshot() {
   return { years: YEARS.slice(), weekOff: S.weekOff.map(Boolean), week2: S.week2 ? S.week2.map(Boolean) : null,
     rot: S.rot ? { k: S.rot.k, start: S.rot.start } : null,
-    mand: { k: S.mand.k, list: S.mand.list.map(r => ({ name: r.name, a: r.a, b: r.b, ...(r.t ? { t: r.t } : {}) })) },
+    mand: { k: S.mand.k, list: S.mand.list.map(mandRow), ...(Object.keys(S.mand.kept).length ? { kept: Object.fromEntries(Object.entries(S.mand.kept).map(([k, l]) => [k, l.map(mandRow)])) } : {}) },
     bank: Object.fromEntries(BANK.map(h => [h.id, !!S.bank[h.id]])),
     grant: Object.fromEntries(YEARS.map(y => [y, S.bal[y].grant])), carry: Object.fromEntries(YEARS.map(y => [y, S.bal[y].carry])),
     pin: { mode: S.pin.mode, cad: S.pin.cad, pay: S.pin.pay },
@@ -2637,7 +2642,9 @@ function applyScenario(d) {
   const md = obj(d.mand), day = v => typeof v === "string" && mandIdx(v) !== null ? v : "";
   // PTO-338: a row with neither day is dropped (the blank row of v1.0.a and before); in a file of that time a Teacher or Manufacturer list was all the pill's
   const pills = ["teacher", "manu"], mrows = arr(md.list).filter(r => r && typeof r === "object"), old = pills.includes(md.k) && !mrows.some(r => pills.includes(r.t)) ? md.k : null;
-  S.mand = { k: null, list: mrows.slice(0, MAND_MAX).map(r => { const t = pills.includes(r.t) ? r.t : old; return { name: String(r.name || "Break").slice(0, 24), a: day(r.a), b: day(r.b), ...(t ? { t } : {}) }; }).filter(r => r.a || r.b) };
+  const mread = (l, tag) => l.slice(0, MAND_MAX).map(r => { const t = tag(r); return { name: String(r.name || "Break").slice(0, 24), a: day(r.a), b: day(r.b), ...(t ? { t } : {}) }; }).filter(r => r.a || r.b);
+  S.mand = { k: null, list: mread(mrows, r => pills.includes(r.t) ? r.t : old), kept: {} };
+  for (const k of pills) { const l = mread(arr(obj(md.kept)[k]).filter(r => r && typeof r === "object"), () => k); if (l.length && !S.mand.list.some(r => r.t === k)) S.mand.kept[k] = l; }   // PTO-411
   mandNorm();
   mandBuild();
   for (const h of BANK) S.bank[h.id] = h.id in bank ? !!bank[h.id] : def.bank[h.id];
