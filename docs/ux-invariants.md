@@ -10,8 +10,7 @@ should not grow into one.
 2. **Fill means "the user chose this", not "this is on".** Equivalent states look alike; a default and
    an explicit choice do not.
 3. **One concept, one colour.** Holiday slate, personal pink, break green, PTO fill, selection amber.
-   `--warn` now carries two meanings, which is the first violation to have survived — ruled to wait for
-   PTO-019.
+   Beyond the balance is yellow with a dark edge (`--ovr`, PTO-416); red (`--warn`) is a Confirm, an invalid entry or an error.
 4. **Nothing moves when state changes.** Reserve the space, fix the width, or remove the element.
    *(The tally box's `min-width` is this rule as much as it is legibility.)*
 5. **Ask whether an element should exist before refining it.** Two rounds went into making the group

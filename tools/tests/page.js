@@ -230,6 +230,11 @@ const CASES = {
     T.reset(); stSet("US-AK"); SADD = true; for (const x of stFree()) STD.set(x.i, x.e.id); Object.assign(S.bank, stMap()); const n = STD.size; eq("Alaska adds days", n > 0, true);
     for (const k of ["fed", "bank", "ess", "all"]) { bankTake(pkgMap(PKGS.find(x => x.k === k))); eq(k, [pillOf(), STD.size, stAll()], [k, n, true]); }
     bankTake(pkgMap(PKGS.find(x => x.k === "bank"))); stSet(""); eq("the x", [pillOf(), STD.size], ["bank", 0]); T.reset(); return F; },
+  "H6 (PTO-422) ahead of accrual is exact, and the same in Days and Hours": () => {
+    T.reset(); document.querySelector("#pc-semi").click(); const g = [...accrual().at], i = g.find(([i, x]) => isWork(i) && x.v > 0.5 && x.v < 1)?.[0], k = g.find(([i, x]) => isWork(i) && x.v >= 1)?.[0]; eq("a day short of one in hand, a day with it", [i > 0, k > i], [true, true]);
+    for (const h of [false, true]) { S.hrs.on = h; T.click(i); eq(`the first, hours ${h}`, accrual().ahead.has(i), true); T.click(i); T.click(k); eq(`the second, hours ${h}`, accrual().ahead.has(k), false); T.click(k); } T.reset(); return F; },
+  "S2 (PTO-426) only the United States can be taken in Country": () => {
+    T.reset(); eq("off", CTRYS().filter(x => !x.sep && !x.off).map(x => x.v), ["US"]); return F; },
   "H4 (PTO-050) the unit typed stays, and a 9/80's short day": () => {
     T.reset(); S.hrs.on = true; ptoChanged(); const A = () => bal(balance()[2027].avail), typ = v => { const x = PIN_IN.find(r => r.y === 2027 && r.k === "grant").inp; x.value = v; x.dispatchEvent(new Event("input")); };
     S.hrs.len = 10; ptoChanged(); eq("10 days at 10 hours", A(), "100"); typ("80"); S.hrs.len = 8; ptoChanged(); eq("80 hours stay", A(), "80"); const sv = JSON.parse(JSON.stringify(snapshot())); applyScenario(sv); eq("saved and read", A(), "80"); S.hrs.len = 10; ptoChanged(); eq("read as hours", A(), "80");
