@@ -7,7 +7,7 @@ What it does:
 - PTO Maxxer shows a card for each holiday break; the chevrons on a card extend the break by the next run of workdays and show the days off gained for the PTO days spent.
 - Any workday on the calendar can be picked by hand.
 - PTO is counted in days or in hours. In hours, part of a workday can be used, in half-hour steps.
-- Employer Holidays start from a Federal, Bank, Essential or All schedule, with a state's own office closings as an option; any event can be marked as a day the employer gives off.
+- Company Holidays start from a Federal, Bank, Core or All schedule, with a state's own office closings as an option; any event can be marked as a day the employer gives off.
 - Work schedules: a weekly pattern with any days off, 9/80, 2-2-3, 4/4, 24/48 and 48/96.
 - PTO Accruals follow a pay cycle (semi-monthly, bi-weekly, weekly or monthly) and flag days planned ahead of accrual. Carryover between the two years is counted.
 - Blackout Dates holds time off that is already set: days already approved, which use PTO, and leave or shutdown days, which cost none.
