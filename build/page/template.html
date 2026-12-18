@@ -914,7 +914,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
    panes. A box keeps its height: a second or third year (PTO Days' groups, Employer Holidays' year lines) scrolls inside it, so with
    2028 added only its divider line and year show under 2027. Below 1200px the row scrolls sideways, a box at a time. */
 :root { --sh: 144px; }   /* PTO-390 (Lief, chat 85): two weeks and Other Shifts fit without a scroll (124px until v2.0.d) */
-@media (max-width: 1479px) { :root { --sh: 162px; } } @media (min-width: 1200px) and (max-width: 1279px) { :root { --sh: 184px; } }   /* PTO-415: where Employer Holidays' title takes two lines (three under 1280px), its state field and its fold still fit */
+@media (max-width: 1399px) { :root { --sh: 162px; } }   /* PTO-415: where Employer Holidays' title takes two lines, its state field and its fold still fit */
 .strip { flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
 .strip > .panel { height: var(--sh); overflow-y: auto; overscroll-behavior: contain; padding: 10px 14px; scrollbar-width: thin; }
 .strip > .panel > summary { cursor: default; }   /* a box does not fold: its title is a title */
