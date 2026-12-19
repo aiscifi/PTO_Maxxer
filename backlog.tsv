@@ -26,6 +26,11 @@ PTO-424	UX	2.0		In progress	backlog	Phone: a break's box in PTO Maxxer is cut 6p
 PTO-427	UX	2.0		Open	backlog	PTO-048B: the Timeline's breaks clickable: show a break's days, there or in a window of their own (evaluate)				Lief, chat 90: an optional addition to PTO-048, for evaluation	G3 Sharing and output		
 PTO-428	UX	2.0		Open	backlog	PTO-048C: the Timeline's holiday labels clickable: show the PTO Maxxer options of that holiday (evaluate)				Lief, chat 90: an optional addition to PTO-048, for evaluation	G3 Sharing and output		
 PTO-429	UX	2.0		Open	backlog	PTO-048D: plan from the Timeline: pick new dates, Auto Maxxer's controls, Day details with the outside links for a holiday or a date, and the like (evaluate)				Lief, chat 90: an optional addition to PTO-048, for evaluation	G3 Sharing and output		
+PTO-431	Planner	2.0		Open	backlog	A fourth plan (Plan D): four people is the most common family				Lief, chat 91	G3 Sharing and output		
+PTO-432	Calendar	2.0		Open	backlog	The calendar shows several plans at the same time				Lief, chat 91	G3 Sharing and output		
+PTO-433	Planner	2.0		Open	backlog	Plans as a multi-select, not one at a time; while more than one is on, the functions that belong to one plan (days you don't work, PTO balance and the like) are off				Lief, chat 91	G3 Sharing and output		
+PTO-434	UX	2.0		Open	backlog	A full-screen option for the calendar and the Timeline that hides the Planner, Events and Advanced tabs, more obvious than the pane's chevron handle				Lief, chat 91	G6 Interaction		
+PTO-435	UX	2.0		Open	backlog	Mark an event or reminder as important, from Events and perhaps by a right click in the calendar and the Timeline; with PTO-212				Lief, chat 91	G6 Interaction		
 PTO-035	Planner	2.1		Open	v2_3_features	Personal-date types + styling	Medium	Medium	S2	Birthday/anniversary/remembrance; quieter remembrance ring.	G6 Interaction	Low-Med	Medium
 PTO-056	UX	2.1		Open	v2_3_features	Optional guided first-run path over the dense grid	Low-Med	Medium	NEW8	Harvested from ptomaximizer (PTO-051, chat 7).	G7 Onboarding, accessibility and look	Medium	Medium
 PTO-150	Export	2.1		Open	v2_3_features	My plan PDF as a formatted plan with boxes and drawings	Medium	High		Lief, chat 30	G3 Sharing and output	Medium	Medium
