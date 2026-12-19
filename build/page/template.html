@@ -334,6 +334,7 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .sughead .x:hover { background: var(--off); color: var(--ink); }
 /* PTO-209 (Lief, chat 47): the cards of one break sit in a tinted band, under the break's title and its figures (patterns row 41) */
 .sugrun { margin: 12px -6px 0; padding: 6px 6px 8px; border-radius: var(--r); background: color-mix(in srgb, var(--streak) 24%, var(--surface)); box-shadow: inset 0 0 0 2px var(--streak); }   /* PTO-316 (Lief, chat 68): the box reads as one set: tint 24% (was 12%) and a 2px break-green outline */
+@media (max-width: 900px) { .sugs { max-height: none; overflow: visible; padding-right: 0; } }   /* PTO-424: the phone's rule above came before .sugs and lost to it, so the list scrolled inside the pane and cut the box's left edge */
 .sugrun .sughead:first-of-type, .sugrun .runh + .sug { margin-top: 8px; }
 /* PTO-334 (Lief, chat 77; review U4): text on the band to 4.5:1. A quarter of --ink is mixed into each color: light 5.1 to 5.7:1, dark 5.0 to 5.9:1 (it was 3.75 to 4.3, dark 4.04) */
 .sugrun .runh span, .sugrun .sughead .x { color: color-mix(in srgb, var(--ink) 25%, var(--muted)); }
@@ -807,6 +808,12 @@ body:not(.xp) .day.part .ics, body:not(.xp) .day.part .pbag { display: none; }
 .sugc .pnote2 { font-size: 11px; color: var(--muted); } .sugc .pnote2:empty { display: none; } .sug.on .sugc .pnote2 { color: var(--pto-ink); }
 .pchip { display: none; position: absolute; left: 0; right: 0; top: 17px; font-family: var(--f-data); font-size: 8.5px; font-weight: 700; line-height: 1.25; text-align: center; white-space: nowrap; background: color-mix(in srgb, var(--pto) 14%, var(--surface)); color: var(--ink); }
 .day.pay .pchip { display: block; }
+.pchip { container-type: inline-size; } .pchip i { font-style: normal; white-space: pre; } .pchip .pm { display: none; }   /* PTO-050 (chat 89): quarter hours are wider than a narrow day, so the word gives way to the figure */
+@container (max-width: 41px) { .l8 .pw { display: none; } .l8 .pm { display: inline; } }
+@container (max-width: 46px) { .l9 .pw { display: none; } .l9 .pm { display: inline; } }
+@container (max-width: 51px) { .l10 .pw { display: none; } .l10 .pm { display: inline; } }
+@container (max-width: 56px) { .l11 .pw { display: none; } .l11 .pm { display: inline; } }
+@container (max-width: 61px) { .l12 .pw { display: none; } .l12 .pm { display: inline; } }
 .pchip.r { background: var(--ovr); color: var(--ovr-on); box-shadow: 0 -1px 0 var(--ovr-ed), 0 1px 0 var(--ovr-ed); }
 .day.pto .pchip:not(.r) { background: color-mix(in srgb, var(--pto-ink) 22%, var(--pto)); color: var(--pto-ink); }
 /* PTO-204 (Lief, chat 58): the day before and the day after the year shown are greyed, whatever they hold */
@@ -1198,7 +1205,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <summary><h2 class="ph"><span class="pht" data-tip="How much PTO do you have? Enter the days or hours you have available and any carryover. If PTO is only available the more days you work, click Accruals"><span id="h-days">PTO Balance</span></span><span class="sctl phr"><span class="unitp" role="group" aria-label="Count PTO in"><button type="button" id="u-days" aria-pressed="true" title="Count PTO in whole days">Days</button><button type="button" id="u-hours" aria-pressed="false" title="Count PTO in hours. Right-click a workday (press and hold on a phone) to use part of it">Hours</button></span><button type="button" class="sdef" id="pdef" title="Reset PTO Days: clear every PTO day on the calendar, and put Available, Carryover and Days to Use back as the page opens">Reset</button></span></h2></summary>
         <div class="meter" id="meter" role="group" aria-label="PTO balance"></div>
         <!-- PTO-050 (Lief, chat 88): shown in Hours: the hours of a workday, and on a 9/80 those of its short day -->
-        <div class="hrow" id="hrow" hidden><label>Hours per day <input type="text" id="hr-len" inputmode="decimal" maxlength="4" autocomplete="off"></label><label id="hr-shortl" hidden><span id="hr-shortn">Friday</span> <input type="text" id="hr-short" inputmode="decimal" maxlength="4" autocomplete="off"></label></div>
+        <div class="hrow" id="hrow" hidden><label>Hours per day <input type="text" id="hr-len" inputmode="decimal" maxlength="5" autocomplete="off"></label><label id="hr-shortl" hidden><span id="hr-shortn">Friday</span> <input type="text" id="hr-short" inputmode="decimal" maxlength="5" autocomplete="off"></label></div>
         <p class="pnote" id="pin-startn" hidden></p>
         <!-- PTO-390 (Lief, chat 84): PTO Accruals is a fold of PTO Days, as Other Shifts and the year holidays (a panel in Advanced until v2.0.c) -->
         <details class="oshift" id="accf">
@@ -1377,7 +1384,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 <!-- PTO-050 (Lief, chat 88): the hours of PTO on one day, opened at its cell by a right click or a press and hold -->
 <div class="hrpop" id="hrpop" role="dialog" aria-labelledby="hr-day" hidden>
   <div class="hd" id="hr-day"></div>
-  <div class="hn"><span class="hbox"><button type="button" class="mstep" id="hr-dn" aria-label="Half an hour less">&minus;</button><input type="text" id="hr-n" inputmode="decimal" maxlength="4" autocomplete="off" aria-label="Hours of PTO"><button type="button" class="mstep" id="hr-up" aria-label="Half an hour more">+</button></span><span id="hr-of"></span></div>
+  <div class="hn"><span class="hbox"><button type="button" class="mstep" id="hr-dn" aria-label="A quarter hour less">&minus;</button><input type="text" id="hr-n" inputmode="decimal" maxlength="5" autocomplete="off" aria-label="Hours of PTO"><button type="button" class="mstep" id="hr-up" aria-label="A quarter hour more">+</button></span><span id="hr-of"></span></div>
   <div class="hbs"><button type="button" class="sdef" id="hr-use">Use hours</button><button type="button" class="sdef" id="hr-all">Whole day</button><button type="button" class="sdef" id="hr-none">Clear</button></div>
 </div>
 <dialog class="win wn" id="cmpwin" aria-labelledby="cmpwin-h">

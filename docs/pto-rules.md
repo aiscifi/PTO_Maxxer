@@ -197,10 +197,10 @@ Reminder day outranked everything but the days used.
 
 | # | Rule |
 |---|---|
-| H1 | PTO Balance counts in Days (the default) or Hours. A workday is 8 hours until typed, 1 to 24 in half hours; on a 9/80 it is 9, and a second field holds the short day (the workday that is off the other week), 8. |
-| H2 | **The unit typed stays.** A figure typed in hours is kept in hours and one typed in days in days; the other follows the hours of a day. The balance is exact, shown to hundredths. The accrual forecast is exact too, in Days as in Hours (PTO-422, Lief, chat 89, "Keep the rule"): a day is covered by what is in hand on its own date, that date's payday included, or it is ahead of accrual (in Days the forecast rounded to whole days until v2.0.v). |
+| H1 | PTO Balance counts in Days (the default) or Hours. A workday is 8 hours until typed, 1 to 24 in quarter hours; on a 9/80 it is 9, and a second field holds the short day (the workday that is off the other week), 8. |
+| H2 | **The unit typed stays.** A figure typed in hours is kept in hours and one typed in days in days; the other follows the hours of a day. **In Hours every amount is rounded to the nearest quarter hour** (Lief, chat 89): a figure as it is typed, and what has accrued by a day, so the figures shown add up and a year still brings its whole amount. The accrual rate of a payday alone is shown as it is (3.333). In Days the balance is exact, shown to hundredths. The accrual forecast is exact too, in Days as in Hours (PTO-422, Lief, chat 89, "Keep the rule"): a day is covered by what is in hand on its own date, that date's payday included, or it is ahead of accrual (in Days the forecast rounded to whole days until v2.0.v). |
 | H3 | In Hours each day costs its own hours. In Days a whole day costs 1 and a part day its share. Cards, PTO Calculations and the Event Plan read in days in both; the balance, accrual rate, payday balances, Auto Maxxer's slider (whole-day steps) and the HR Request read in hours. |
-| H4 | **A part day** is set in Hours by a right click on a workday from today on (the menu key; a press and hold on a phone), in half hours; reminder and event days included, pre-approved days not. A whole PTO day cut to hours is released first, as K2 to K5. |
+| H4 | **A part day** is set in Hours by a right click on a workday from today on (the menu key; a press and hold on a phone), in quarter hours; reminder and event days included, pre-approved days not. A whole PTO day cut to hours is released first, as K2 to K5. |
 | H5 | It is not a day off, makes no break and is no stop (C4). Its card in the pane is one row, outlined as a taken card is: the break green, or the over-balance color while its year is over (PTO-420). It draws on the balance and is in the HR Request; a calendar file holds it as its own entry, "PTO, 4 hours". |
 | H6 | **It joins a break in date order**: one that touches a break is a row above or below that break's cards (the earlier break when it touches two), any other a row between the cards. **Where the break has a PTO day the row is in its box, and a break of one card gets a box for it** (PTO-421, Lief, chat 88). The box's figures list hours not filled after the PTO days ("1 PTO day + 3 hours") and count them in the days off per PTO day; they are no day off. |
 | H7 | **The fill.** A calendar click, a card or Auto Maxxer that takes the day adds the rest of its hours and pays for those only. The day is then a whole PTO day in every rule, and its row has Keep and Clear. |
@@ -208,7 +208,7 @@ Reminder day outranked everything but the days used.
 | H9 | A click on a part day fills it; the next click clears the day, its hours too. The Resets clear part days; PTO Balance's puts Days back. |
 | H10 | Auto Maxxer ranks and counts in whole days (U6 to U11 unchanged). Where fills or short days leave a whole day or more of the balance, it chooses again with those days added, while the plan fits. Hours short of a day stay in Remaining. |
 
-Cases H1 to H4 of `tools/tests/page.js` pin these.
+Cases H1 to H7 of `tools/tests/page.js` pin these.
 
 ## 8. The cases
 
