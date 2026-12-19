@@ -512,13 +512,13 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
      (Firefox) takes its own thin bar. Setting scrollbar-width where ::-webkit exists would switch
      the 6px rules off, hence the two @supports blocks. */
   @supports selector(::-webkit-scrollbar) {
-    .left::-webkit-scrollbar, .main::-webkit-scrollbar, .center::-webkit-scrollbar, .tlv::-webkit-scrollbar { width: 6px; height: 6px; }
-    .left::-webkit-scrollbar-track, .main::-webkit-scrollbar-track, .center::-webkit-scrollbar-track, .tlv::-webkit-scrollbar-track { background: transparent; }
-    .main::-webkit-scrollbar-thumb, .center::-webkit-scrollbar-thumb, .tlv::-webkit-scrollbar-thumb, .left:hover::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--muted) 55%, transparent); border-radius: 999px; }
+    .left::-webkit-scrollbar, .main::-webkit-scrollbar, .center::-webkit-scrollbar { width: 6px; }
+    .left::-webkit-scrollbar-track, .main::-webkit-scrollbar-track, .center::-webkit-scrollbar-track { background: transparent; }
+    .main::-webkit-scrollbar-thumb, .center::-webkit-scrollbar-thumb, .left:hover::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--muted) 55%, transparent); border-radius: 999px; }
     .left::-webkit-scrollbar-thumb { background: transparent; border-radius: 999px; }
   }
   @supports not selector(::-webkit-scrollbar) {
-    .left, .main, .center, .tlv { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--muted) 55%, transparent) transparent; }
+    .left, .main, .center { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--muted) 55%, transparent) transparent; }
     .left:not(:hover) { scrollbar-color: transparent transparent; }
   }
 }
@@ -729,9 +729,9 @@ body:not(.xp) .day.part .ics, body:not(.xp) .day.part .pbag { display: none; }
 /* PTO-038 (Lief, chat 91): the head of the drop: Carryover, Use by and Used in one row, drawn as the balance boxes above; the fold's line names what is on, in green */
 .carryg { padding-bottom: 6px; } .carryg.off .mgrp > :not(.myr) { opacity: .55; } .strip .mgrp .cell.entry input::placeholder { color: var(--muted); font-weight: 400; opacity: 1; } .strip .mgrp .cell:has([aria-invalid="true"]) { border-color: var(--warn); }
 .divlab > .fs, .fs { color: var(--muted); } .divlab > .fs.on, .fs.on { color: var(--streak); }
-/* a part of the fold with a switch for its heading: the fold's rule, the name in an outlined pill, its state in words and color */
-.subl { display: flex; align-items: center; gap: 10px; margin: 4px 0 6px; } .carryg + .subl { margin-top: 8px; } .subl::before, .subl::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
-.subt { min-width: 124px; padding: 4px 12px; border: 1px solid currentColor; border-radius: 999px; background: var(--surface); font-family: inherit; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; } @media (hover: hover) { .subt:hover { background: var(--pick); } } .subt:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+/* a part of the fold with a switch for its heading: the name at the left of the rule, its state in words and color (in a pill on the rule until v2.0.29) */
+.subl { display: flex; align-items: center; gap: 10px; margin: 4px 0 6px; } .carryg + .subl { margin-top: 8px; } .subl::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
+.subt { padding: 4px 0; border: none; background: none; font-family: inherit; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; cursor: pointer; } @media (hover: hover) { .subt:hover { text-decoration: underline; text-underline-offset: 3px; } } .subt:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
 .hrow input[aria-invalid="true"] { border-color: var(--warn); }
 /* the hours of one day: the menu's surface (pattern 42) at the cell */
 .hrpop { position: fixed; z-index: 60; box-sizing: border-box; width: 232px; padding: 12px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 8px 24px rgba(0,0,0,.14); }
@@ -964,7 +964,8 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .vtog button { border: none; background: none; padding: 0 14px; font-size: 14px; font-weight: 600; color: var(--muted); cursor: pointer; } .vtog button + button { border-left: 1px solid var(--field); }
 .vtog button:hover { color: var(--ink); } .vtog button[aria-pressed="true"] { background: var(--pick); color: var(--ink); font-weight: 700; } .vtog button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; border-radius: var(--r); }
 .vtog button::after { content: attr(data-w); display: block; height: 0; overflow: hidden; visibility: hidden; font-weight: 700; }
-.tlv { container-type: inline-size; flex: 1 1 auto; min-height: 0; overflow: scroll hidden; overscroll-behavior: contain; border-top: 1px solid var(--line); background: var(--bg); touch-action: pan-x; user-select: none; -webkit-user-select: none; }
+.tlv { container-type: inline-size; flex: 1 1 auto; min-height: 0; overflow: scroll hidden; scrollbar-width: thin; padding-bottom: 4px; overscroll-behavior: contain; border-top: 1px solid var(--line); background: var(--bg); touch-action: pan-x; user-select: none; -webkit-user-select: none; }
+.tlv.onbar .tlnow { opacity: 0; }   /* PTO-048 (Lief, chat 91): the bar and its 4px of space are the settings row's; over them the reading line goes: the bar moves the year, not the line */
 .tlv.tall { overflow-y: auto; touch-action: pan-x pan-y; } .tlv.pan { cursor: grab; } .tlv.grab { cursor: grabbing; } .tlv:focus-visible { outline-offset: -3px; }
 .tlc { position: relative; display: flow-root; overflow: clip; } .tlc > svg { position: absolute; left: 0; top: 0; display: block; pointer-events: none; } .tlc > svg .tlhill { pointer-events: auto; } .tlc ol, .tlc ul { list-style: none; margin: 0; padding: 0; }
 .tlmt { position: absolute; padding-left: 11px; font-size: 12px; line-height: 16px; color: var(--muted); white-space: nowrap; }   /* a month's totals, under the plan's figures */
