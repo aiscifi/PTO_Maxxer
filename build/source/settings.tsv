@@ -7,6 +7,8 @@ lead_in_name	New Year's Eve
 lead_out_days	6
 default_grant	10
 default_carryover	0
+# PTO-038 (Lief, chat 91): the last day to use the carryover, mm/dd, until the user types another
+default_use_by	12/31
 default_week_off	Sat,Sun
 supermoon_pct	90
 # PTO-012: an unbroken run of mandated days longer than this many days is a long break: no break counts it, no PTO Maxxer card crosses it, and a day inside it anchors no card.

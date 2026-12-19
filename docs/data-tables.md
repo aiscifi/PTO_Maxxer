@@ -8,7 +8,7 @@
 - **Every year alike:** `months.tsv`, `un_days.txt`. Generated per year: `world.json`, `regional.json`
   (date-holidays 3.38.0), `astro.json` (ephem 4.2.1).
 - `dedup.tsv`, `drop.txt`, `icons.tsv`, `links.tsv`, `categories.tsv`, `settings.tsv`
-  (`years`, `lead_out_days`, `supermoon_pct`, `default_bridge`, `default_grant`), `sources.tsv`.
+  (`years`, `lead_out_days`, `supermoon_pct`, `default_bridge`, `default_grant`, `default_use_by`), `sources.tsv`.
 - **Classification:** `names.tsv`, `rules.tsv`, `patterns.tsv`, `first_names.txt`. A names.tsv path of
   `-` drops that exact name from every year.
 - **added.tsv rows outside the displayed window are inert** — used for the 2029 inauguration rows.
