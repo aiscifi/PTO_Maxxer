@@ -725,7 +725,8 @@ body:not(.xp) .day.part .ics, body:not(.xp) .day.part .pbag { display: none; }
 .unitp button:hover { color: var(--ink); } .unitp button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; border-radius: 999px; }
 .hrow { display: flex; align-items: center; gap: 14px; margin-top: 2px; font-size: 12px; color: var(--muted); } .hrow label { display: inline-flex; align-items: center; gap: 6px; } .hrow label[hidden] { display: none; }
 .hrow input { box-sizing: border-box; width: 40px; height: 20px; padding: 0; text-align: center; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--ink); font-family: var(--f-body); font-size: 12px; font-weight: 700; }
-.hrow:not([hidden]) ~ #accf > .divlab { margin-top: 2px; }
+.hubr { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 14px; margin-top: 1px; } .hubr .hrow { margin-top: 0; gap: 10px; min-width: 0; } .strip .hubr ~ #accf > .divlab { margin-top: 2px; }
+.ubrow label { white-space: nowrap; } .ubrow input { width: 50px; } .ubrow input::placeholder { color: var(--muted); font-weight: 500; opacity: 1; } #ub-say { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .hrow:not([hidden]) + .ubrow #ub-say { display: none; }   /* PTO-038: in Hours the line is shared and its hover says the rest */
 .hrow input[aria-invalid="true"] { border-color: var(--warn); }
 /* the hours of one day: the menu's surface (pattern 42) at the cell */
 .hrpop { position: fixed; z-index: 60; box-sizing: border-box; width: 232px; padding: 12px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 8px 24px rgba(0,0,0,.14); }
@@ -820,12 +821,12 @@ body:not(.xp) .day.part .ics, body:not(.xp) .day.part .pbag { display: none; }
 .day.yx, .day.yx.legal, .day.yx.pto, .day.yx.pre, .day.yx.leave, .day.yx.off { background: repeating-linear-gradient(135deg, var(--off) 0 5px, var(--off-hatch) 5px 7px); border: 1px solid var(--off-hatch); opacity: .7; }
 .day.yx .n, .day.yx .top, .day.yx .lbl, .day.yx .mon { color: var(--ink); }   /* PTO-023 (A9): ink at .7, 4.7:1 or more on the hatch; muted at .6 (2.6:1) until v0.8.64 */ .day.yx::after { content: none; }
 .pbag { display: none; color: var(--sel); line-height: 0; } .pbag .i { width: 11px; height: 11px; vertical-align: 0; }
-.day.pay .pbag { display: inline-flex; }
+.day.pay .pbag { display: inline-flex; } .day.useby .pchip { display: block; }   /* PTO-038: the last day to use the carryover; on a payday its band takes the balance's place */
 /* a compact day has room for the date and one mark: on a payday the bag takes it, from the event icons and from the PTO label (the fill still says PTO) */
 body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after { content: none; } body:not(.xp) .day.pto.pay .top { padding-right: 0; }
 @media (min-width: 901px) { body.xp .day .top { order: -2; } body.xp .pchip { position: static; order: -1; margin: 0 -4px; flex: none; } }
 .day.ahead { box-shadow: inset 0 0 0 2px var(--ovr), inset 0 0 0 3px var(--ovr-on); }
-.legend .pbag { display: inline-flex; } .legend .pbag .i { width: 14px; height: 14px; }
+.legend .lg.ubk { width: auto; height: auto; padding: 1px 3px; border: none; font: 700 8.5px/1.25 var(--f-data); font-style: normal; background: color-mix(in srgb, var(--pto) 14%, var(--surface)); color: var(--ink); } .legend .pbag { display: inline-flex; } .legend .pbag .i { width: 14px; height: 14px; }
 .pin-pay input[readonly] { cursor: default; }   /* PTO-288 (Lief, chat 63): the payday box is drawn as the rate boxes, set by the cycle or typed */
 .day .mon { font-family: var(--f-data); font-size: 8px; font-weight: 600; letter-spacing: .06em; color: var(--muted); }
 .sumline { display: grid; grid-template-columns: 1fr 1fr; align-content: start; min-height: 82px; gap: 6px 20px; margin-top: 8px; padding: 10px 12px; border-radius: var(--r); background: var(--bg); }
@@ -1239,7 +1240,10 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <summary><h2 class="ph"><span class="pht" data-tip="How much PTO do you have? Enter the days or hours you have available and any carryover. If PTO is only available the more days you work, click Accruals"><span id="h-days">PTO Balance</span></span><span class="sctl phr"><span class="unitp" role="group" aria-label="Count PTO in"><button type="button" id="u-days" aria-pressed="true" title="Count PTO in whole days">Days</button><button type="button" id="u-hours" aria-pressed="false" title="Count PTO in hours. Right-click a workday (press and hold on a phone) to use part of it">Hours</button></span><button type="button" class="sdef" id="pdef" title="Reset PTO Days: clear every PTO day on the calendar, and put Available, Carryover and Days to Use back as the page opens">Reset</button></span></h2></summary>
         <div class="meter" id="meter" role="group" aria-label="PTO balance"></div>
         <!-- PTO-050 (Lief, chat 88): shown in Hours: the hours of a workday, and on a 9/80 those of its short day -->
+        <div class="hubr"><!-- PTO-038 (Lief, chat 90): the last day to use the carryover -->
         <div class="hrow" id="hrow" hidden><label>Hours per day <input type="text" id="hr-len" inputmode="decimal" maxlength="5" autocomplete="off"></label><label id="hr-shortl" hidden><span id="hr-shortn">Friday</span> <input type="text" id="hr-short" inputmode="decimal" maxlength="5" autocomplete="off"></label></div>
+        <div class="hrow ubrow" id="ubrow"><label>Use carryover by <input type="text" id="ub-in" inputmode="numeric" maxlength="5" placeholder="mm/dd" autocomplete="off"></label><span id="ub-say" role="status"></span></div>
+        </div>
         <p class="pnote" id="pin-startn" hidden></p>
         <!-- PTO-390 (Lief, chat 84): PTO Accruals is a fold of PTO Days, as Other Shifts and the year holidays (a panel in Advanced until v2.0.c) -->
         <details class="oshift" id="accf">
@@ -1395,6 +1399,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
             <span><i class="lg off"></i>Day Off</span>
             <span><i class="lg pto"></i>PTO</span>
             <span id="lg-part" hidden><i class="lg part"></i>Part-day PTO</span>
+            <span id="lg-useby" hidden><i class="lg ubk">3 expire</i>Last day for carryover</span>
             <span><i class="lg pre"></i>Pre-approved</span>
             <span><i class="lg leave"></i>Leave/Shutdown</span>
             <span><i class="lg legal"></i>Holiday</span>

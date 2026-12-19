@@ -246,6 +246,16 @@ const CASES = {
     S.hrs.on = false; ptoChanged(); eq("in Days", A(), "8"); typ("12"); S.hrs.on = true; S.hrs.len = 7.5; ptoChanged(); eq("12 days stay", A(), "90");
     T.reset(); S.hrs.on = true; pickSched("980"); eq("9/80", [dayLen(), shortLen(), A()], [9, 8, "90"]); const f = [...Array(60).keys()].find(k => isWork(k) && isShort(k)); eq("the short day is a Friday", dowOf(f), 5); T.click(f); eq("it costs 8 hours", bal(balance()[2027].used), "8"); inv("9/80");
     return F; },
+  "L1 (PTO-038) a use-by date: PTO on or before it draws on the carryover first, the rest of the carryover goes the day after": () => {
+    T.reset(); const typ = (k, v) => { const x = PIN_IN.find(r => r.y === 2027 && r.k === k).inp; x.value = v; x.dispatchEvent(new Event("input")); }, by = v => { const i = document.getElementById("ub-in"); i.value = v; i.dispatchEvent(new Event("change")); }, b = () => balance()[2027], rem = () => document.getElementById("left2027").textContent, over = () => document.getElementById("left2027").classList.contains("over");
+    typ("carry", "5"); eq("no date: all of it", [b().left, rem()], [15, "15"]); by("03/31"); eq("the date", [S.useBy.m, S.useBy.d], [3, 31]); eq("what later PTO can use, and Remaining", [b().left, b().lost, rem()], [10, 5, "15"]);
+    T.click(d("02/10/2027")); T.click(d("03/31/2027")); eq("two used by the date", [b().left, b().lost, rem()], [10, 3, "13"]); const c = CELLS.get(d("03/31/2027")); eq("the day's band", c.querySelector(".pchip").textContent, "3 expire"); eq("the day before the cut", accrual().at.get(d("03/31/2027")).v, 13); eq("the day after", accrual().at.get(d("04/01/2027")).v, 10);
+    for (const x of ["04/05", "04/06", "04/07", "04/08", "04/09", "04/12", "04/13", "04/14", "04/15", "04/16"]) T.click(d(x + "/2027")); eq("ten after it fit", [b().left, rem(), over()], [0, "3", false]);
+    T.click(d("04/19/2027")); eq("the eleventh is over", [b().left, rem(), over()], [-1, "-1", true]); T.click(d("03/30/2027")); eq("one more before the date does not help", b().left, -1); T.click(d("04/19/2027"));
+    const sv = JSON.parse(JSON.stringify(snapshot())); applyScenario(sv); eq("saved and read", [S.useBy, b().left], [{ m: 3, d: 31 }, 0]); by(""); eq("cleared: as without a date", [S.useBy, b().left, "useBy" in snapshot()], [null, 2, false]);
+    by("13/40"); eq("no such date is not taken", [S.useBy, document.getElementById("ub-in").getAttribute("aria-invalid")], [null, "true"]);
+    T.reset(); typ("carry", "5"); by("03/31"); T.auto("week"); eq("Auto Maxxer stays within", b().left >= 0, true); eq("and uses the days that keep", b().used, 10); eq("no yellow card", document.querySelectorAll(".sug.on.over").length, 0); document.getElementById("pdef").click(); document.getElementById("pdef").click(); eq("PTO Balance's Reset", S.useBy, null);
+    return F; },
 };
 for (const k of Object.keys(CASES)) { const body = CASES[k].toString().replace(/^\(\) => \{/, "").replace(/\}$/, ""); CASES[k] = new Function(PRE + body); }
 const PINNED = {};
