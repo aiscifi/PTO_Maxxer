@@ -2320,7 +2320,7 @@ const tlRoom = (q, L, done, W) => Math.min(W - 4, ...done.filter(d => d.x !== q.
 // its share. PTO days are solid, the days off around them light, the days past the balance yellow (Lief, chat 90).
 function tlBars(a, b, X, gap, base, H, free, over) { let o = ""; for (let i = a; i <= b; i++) { const pt = PTO.has(i) || PART.has(i), h = pt && !PTO.has(i) ? Math.max(4, H * PART.get(i).h / lenOf(i)) : H, w = TL.P - 2 * gap;
   o += `<rect class="tlbar ${pt ? over(i) ? "v" : "p" : free ? "f" : "o"}${w < 5 ? " thin" : ""}" x="${X(i) + gap}" y="${base - h}" width="${w}" height="${h}" rx="${Math.min(3, w / 3)}"/>`; } return o; }
-const TL_MO = 34, TL_ROW = 48, TL_FLAG = 22, TL_LINE = 18, TL_NUM = 38;   // a break's label is never narrower than its number
+const TL_PB = 4, TL_MO = 34, TL_ROW = 48, TL_FLAG = 22, TL_LINE = 18, TL_NUM = 38;   // a break's label is never narrower than its number
 const tlSpan = (a, b) => a === b ? monDay(a) : dateOf(a).getMonth() === dateOf(b).getMonth() ? `${monDay(a)}–${dateOf(b).getDate()}` : `${monDay(a)} – ${monDay(b)}`;
 const tlNum = q => { if (q.w < 84) { q.w = TL_NUM; if (q.r) q.l = q.x - q.w; } return q; };
 const tlUps = (D, X) => D.brk.map(x => { const sub = `${tlSpan(x.a, x.b)} · ${x.p.length} PTO`; return { f: { tip: (x.hs.length ? `\nHolidays: ${x.hs.join(", ")}` : "") + (x.od.length ? `\nPast your balance: ${x.od.map(monDay).join(", ")}` : "") }, b: x, sub, x: (X(x.a) + X(x.b + 1)) / 2, w: 56 + Math.max(tlW(TLF.b, x.title), tlW(TLF.d, sub)) }; });
@@ -2347,7 +2347,7 @@ function tlDraw(still) {
   $("tl-3").setAttribute("aria-pressed", P > hi - .01 && hi > lo); $("tl-12").setAttribute("aria-pressed", P < lo + .01); $("tl-in").disabled = P > hi - .01; $("tl-out").disabled = P < lo + .01; $("tl-3").textContent = NARROW.matches ? "2 Months" : "3 Months";
   // the rows the whole year needs, the most any zoom does, are kept at every zoom, so the window holds its height
   { const sx = v.scrollLeft; c.innerHTML = band; TL.ph = $("tl-p").offsetHeight; v.scrollLeft = sx; }
-  const XY = i => (i - TL.a) * lo, MH = TL_MO + TL.ph + 24, room = v.clientHeight, rows = (n, it, w) => Math.max(1, tlPlace(it(D, XY), vw, n, w).rows, tlPlace(it(D, X), W, n, w).rows), most3 = room < 440 ? 2 : 3;
+  const XY = i => (i - TL.a) * lo, MH = TL_MO + TL.ph + 24, room = v.clientHeight - TL_PB, rows = (n, it, w) => Math.max(1, tlPlace(it(D, XY), vw, n, w).rows, tlPlace(it(D, X), W, n, w).rows), most3 = room < 440 ? 2 : 3;
   const rowsUp = rows(most3, tlUps, TL_NUM), rowsDn = rows(3, tlDowns, 24), hill = Math.max(40, Math.min(180, room - MH - 8 - 4 - TL_LINE - 12 - rowsDn * TL_FLAG - rowsUp * TL_ROW));
   const tr = tlTrack(D, W, X, MH, hill, rowsUp, rowsDn), H = Math.max(MH + tr.h, room);
   let mo = "", mt = ""; for (let d = dateOf(TL.a), m = new Date(d.getFullYear(), d.getMonth(), 1); ; m = new Date(m.getFullYear(), m.getMonth() + 1, 1)) {
@@ -2359,7 +2359,7 @@ function tlDraw(still) {
   c.style.cssText = `width:${W}px;height:${H}px;--ty:${tr.base + 4 + TL_LINE / 2 - 5}px`; c.classList.toggle("still", !!still);
   c.innerHTML = `<div aria-hidden="true">${mo}${mt}</div>${band}<svg width="${W}" height="${H}" aria-hidden="true"><defs>${g("tl-gp", 1, .72)}${g("tl-go", .5, .24)}${g("tl-gf", .26, .1)}</defs>${tr.svg}</svg><div class="tlnow" id="tl-now"></div><ol aria-label="Breaks">${tr.up}</ol><ul aria-label="Holidays, events and reminders">${tr.dn}</ul>`;
   TL.off = new Map(); let n = 0; for (let i = y0; i < y1; i++) { if (brk.some(x => i >= x.a && i <= x.b)) n++; TL.off.set(i, n); }   // days off in breaks so far
-  v.classList.remove("tall"); v.classList.toggle("tall", v.clientHeight < H - 1); v.classList.toggle("pan", W > v.clientWidth + 1);
+  v.classList.remove("tall"); v.classList.toggle("tall", v.clientHeight - TL_PB < H - 1); v.classList.toggle("pan", W > v.clientWidth + 1);
   const its = c.querySelectorAll(".tlfl, .tlhill"); TL.io?.disconnect(); if (still) { for (const e of its) e.classList.add("in"); return; }
   TL.io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add("in"); TL.io.unobserve(e.target); } }, { root: v, rootMargin: "200% -24px 200% 400px" }); for (const e of its) TL.io.observe(e);
 }
@@ -2391,7 +2391,7 @@ function setView(tl) { const m = document.querySelector(".main"); if (tl !== TLO
   goPane0(); if (tl) tlSync(); else m.scrollTop = TL.top || 0; }
 const goPane0 = () => { if (NARROW.matches) goPane("cal"); };
 $("vw-cal").addEventListener("click", () => setView(false)); $("vw-tl").addEventListener("click", () => setView(true));
-{ const v = $("tl-view"), px = e => e.clientX - v.getBoundingClientRect().left; let pend = null, drag = null, pin = null;
+{ const v = $("tl-view"), onBar = e => e.clientY > v.getBoundingClientRect().top + v.clientTop + v.clientHeight - TL_PB, px = e => e.clientX - v.getBoundingClientRect().left; let pend = null, drag = null, pin = null;
   $("tl-yp").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b || +b.dataset.y === TL.y) return; TL.y = +b.dataset.y; tlShow(); $("tl-yp").querySelector('[aria-pressed="true"]').focus(); });
   $("tl-3").addEventListener("click", () => tlZoom("3")); $("tl-12").addEventListener("click", () => tlZoom("y")); $("tl-in").addEventListener("click", () => tlZoom(1.5)); $("tl-out").addEventListener("click", () => tlZoom(1 / 1.5));
   v.addEventListener("scroll", () => tlRead(), { passive: true });
@@ -2399,9 +2399,9 @@ $("vw-cal").addEventListener("click", () => setView(false)); $("vw-tl").addEvent
   v.addEventListener("wheel", ev => { if (ev.shiftKey || Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) { if (ev.shiftKey && !ev.deltaX) { ev.preventDefault(); v.scrollLeft += ev.deltaY; } return; }
     ev.preventDefault(); pend = { k: (pend?.k || 1) * Math.exp(-ev.deltaY * (ev.deltaMode ? 32 : 1) * (ev.ctrlKey ? .01 : .0018)), x: px(ev) }; if (!pend.q) { pend.q = 1; requestAnimationFrame(() => { const p = pend; pend = null; if (p && TLON) tlZoom(p.k, p.x); }); } }, { passive: false });
   // a mouse drags the year along; the line follows the mouse
-  v.addEventListener("pointerdown", ev => { if (ev.pointerType !== "mouse" || ev.button || !v.classList.contains("pan") || ev.offsetY > v.clientHeight) return; drag = { x: ev.clientX, s: v.scrollLeft }; v.setPointerCapture(ev.pointerId); v.classList.add("grab"); });
-  v.addEventListener("pointermove", ev => { if (ev.pointerType !== "mouse") return; TL.swipe = false; TL.mx = px(ev); if (drag) v.scrollLeft = drag.s - (ev.clientX - drag.x); tlRead(); });
-  const up = () => { drag = null; v.classList.remove("grab"); }; v.addEventListener("pointerup", up); v.addEventListener("pointercancel", up); v.addEventListener("pointerleave", () => { TL.mx = null; });
+  v.addEventListener("pointerdown", ev => { if (ev.pointerType !== "mouse" || ev.button || !v.classList.contains("pan") || onBar(ev)) return; drag = { x: ev.clientX, s: v.scrollLeft }; v.setPointerCapture(ev.pointerId); v.classList.add("grab"); });
+  v.addEventListener("pointermove", ev => { if (ev.pointerType !== "mouse") return; TL.swipe = false; const bar = !drag && onBar(ev); v.classList.toggle("onbar", bar); if (bar) { TL.mx = null; return; } TL.mx = px(ev); if (drag) v.scrollLeft = drag.s - (ev.clientX - drag.x); tlRead(); });
+  const up = () => { drag = null; v.classList.remove("grab"); }; v.addEventListener("pointerup", up); v.addEventListener("pointercancel", up); v.addEventListener("pointerleave", () => { TL.mx = null; v.classList.remove("onbar"); });
   // two fingers zoom; one swipes (the browser's own scroll); a tap puts the line on a day
   const gap = e => Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY), mid = e => (e.touches[0].clientX + e.touches[1].clientX) / 2 - v.getBoundingClientRect().left;
   v.addEventListener("touchstart", ev => { TL.mx = null; TL.swipe = true; if (ev.touches.length === 2) { ev.preventDefault(); pin = { d: gap(ev) }; } }, { passive: false });
