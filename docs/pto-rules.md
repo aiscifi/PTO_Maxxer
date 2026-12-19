@@ -210,6 +210,19 @@ Reminder day outranked everything but the days used.
 
 Cases H1 to H7 of `tools/tests/page.js` pin these.
 
+## 7b. Use it or lose it (PTO-038, Lief, chat 90)
+
+| # | Rule |
+|---|---|
+| L1 | PTO Balance holds one date, month and day, "Use carryover by". Blank (the default) the carryover keeps, as before. It stands for each year's Carryover; a plan that starts after it in a year has none that year. |
+| L2 | **PTO on or before the date uses the carryover first**, Pre-approved and part days with it. What is left of the carryover goes the day after. |
+| L3 | **What later PTO can use is the balance less the carryover that goes unused.** Beyond it the year is over its balance, and every rule and color of that applies (cards, box, Part days, Timeline). A step of a card on or before the date is paid from the carryover still unused. |
+| L4 | Remaining counts the carried days still to use until the date has gone by, then no longer; over the balance it reads the shortfall. The line by the date says how many are still to use. |
+| L5 | The calendar's last day to use it has a band, "3 expire", in the place of a payday's balance if it is one. A day's hover, the paydays and the Timeline read the balance without them from the day after. |
+| L6 | Auto Maxxer is unchanged: it does not seek the carried days. It plans within L3, so it never places a day that the unused carryover would have to pay for. |
+
+Case L1 of `tools/tests/page.js` pins these.
+
 ## 8. The cases
 
 ### P7 (PTO-199). Auto-plan from P5

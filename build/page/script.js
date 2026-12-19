@@ -115,6 +115,7 @@ const S = {
   // PTO-050: grantH, carryH, balH and perH beside a figure: it was typed in hours, and is kept in hours (Lief, chat 88: "The unit typed stays the same")
   // PTO-050 (Lief, chat 88): the PTO Balance in Days or Hours. on: Hours; len: the hours of a workday, null until typed (8, or 9 on a 9/80); short: those of a 9/80's short day, null until typed (8).
   hrs: { on: false, len: null, short: null },
+  useBy: null,   // PTO-038: { m, d }, the last day to use the carryover, the same month and day each year; null while not entered
   start: { d: null, bal: null, per: null },   // per: the days still to come in the start period, null while not entered
   // PTO-021, PTO-022: how Auto-plan chooses. k is the strategy (bal, long, week, ext); n is the PTO days to use in each year, null for all that are left.
   auto: { k: null, n: Object.fromEntries(YEARS.map(y => [y, null])) },   // PTO-278: no strategy until a pill is clicked
@@ -320,12 +321,23 @@ function balIn(y, k) {
   if (k === "grant" && x && startScaled(YEARS[x - 1]) !== null) return startScaled(YEARS[x - 1]);
   return k === "carry" || !x ? META.defaults[k] : balIn(YEARS[x - 1], "grant");
 }
+// PTO-038 (Lief, chat 90): use it or lose it. S.useBy is a month and day, or null (the carryover keeps: as before). PTO on or before it draws on the
+// carryover first; what is left of the carryover leaves the balance the day after. useDay: that day in a year, null where the plan starts after it.
+const useDay = y => { const u = S.useBy; if (!u) return null; const i = dayIndex(y, u.m - 1, Math.min(u.d, new Date(y, u.m, 0).getDate())); return ST !== null && (y < startYear() || (y === startYear() && i < ST)) ? null : i; };
+// The carried days the date is about: the year's Carryover; on a start year the figure typed for that date, or no more than the year's own while it is estimated.
+const useCarry = y => y !== startYear() ? balIn(y, "carry") : S.start.bal !== null ? startBal() : Math.min(startBal(), balIn(y, "carry"));
+// What a year holds once its PTO changes by `all`, `by` of it on or before the date. net: the balance less the carryover that goes unused.
+const netWith = (b, all = 0, by = 0) => RN(b.gross - all - Math.max(0, b.exp - (b.by + by)));
+const byDay = (b, y, ks, f) => b.day === null ? 0 : sumOf(ks.filter(i => yearOf(i) === y && i <= b.day), f);
 function balance() {
   const out = {};
   const ys = startYear();
   for (const y of YEARS) { const used = usedIn(y);
     const avail = ys !== null && y < ys ? 0 : y === ys ? RN(startBal() + startPer()) : RN(balIn(y, "carry") + balIn(y, "grant"));
-    const pre = preIn(y); out[y] = { avail: RN(avail - pre), used, left: RN(avail - pre - used), pre }; }   // PTO-132: pre-existing PTO comes off Available
+    const pre = preIn(y), b = out[y] = { avail: RN(avail - pre), used, left: 0, pre, gross: RN(avail - pre - used), day: useDay(y), exp: 0, by: 0 };   // PTO-132: pre-existing PTO comes off Available
+    // PTO-038: left is what later PTO can use (every "over your balance" reads it); rem is the Remaining on screen, the carried days still to use included until their date has gone by
+    if (b.day !== null) { b.exp = useCarry(y); b.by = RN(sumOf(ptoDays().filter(i => yearOf(i) === y && i <= b.day), dayCost) + sumOf([...PRE].filter(i => yearOf(i) === y && i <= b.day), wholeCost)); }
+    b.left = netWith(b); b.lost = RN(b.gross - b.left); b.rem = b.left < 0 || (b.day !== null && b.day < TODAY_I) ? b.left : b.gross; }
   return out;
 }
 // PTO-132: the start year runs from the start date on two figures (Lief, chat 30): the Current Balance on that
@@ -372,7 +384,7 @@ function payDays(y) {
 // used }. When granted the whole year is in hand from January 1. ahead: when accrued, the PTO days
 // that take the balance below zero on the day they are taken. v is the header's Remaining as of that day.
 function accrual() {
-  const pay = new Map(), ahead = new Set(), at = new Map(), acc = S.pin.mode === "accrued";
+  const pay = new Map(), ahead = new Set(), at = new Map(), acc = S.pin.mode === "accrued", BL = balance();
   const ys = startYear();
   for (const y of liveYears()) {
     const from = y === ys, days = new Set(payDays(y)), n = from ? startPays() : days.size, g = from ? startPer() : balIn(y, "grant"), c = from ? startBal() : balIn(y, "carry");
@@ -380,7 +392,7 @@ function accrual() {
     for (let i = from ? ST : dayIndex(y, 0, 1), b = dayIndex(y + 1, 0, 1); i < b; i++) {
       const p = days.has(i) && !(from && i === ST); if (p) k++;   // a payday on the start date is already in the balance
       const t = PTO.has(i) || PART.has(i); if (t || PRE.has(i)) u += dayCost(i);
-      const got = c + (acc ? (n ? hq(g * k / n) : 0) : g), v = RB(got - u);
+      const got = c + (acc ? (n ? hq(g * k / n) : 0) : g), v = RB(got - u - (BL[y].day !== null && i > BL[y].day ? BL[y].lost : 0));   // PTO-038
       if (acc && t && v < 0) ahead.add(i);
       if (p) pay.set(i, { v, got, used: u });
       at.set(i, { v, used: u, add: acc && p ? RN(got - was) : 0 }); was = got;   // PTO-423: the same figures on any day; add: what that day's payday brings
@@ -404,7 +416,7 @@ function renderMeter() {
   for (const y of YEARS) { const b = B[y]; $("mg" + y).classList.toggle("gone", !live.includes(y) || !YF.sug.has(y)); $("myr" + y).textContent = y; $("myr" + y).hidden = y === first;   // PTO-184; PTO-272: in the PTO Days panel, a group per year shown
     $("myr" + y).title = `PTO for ${y}${y === startYear() ? ", from " + idxShow(ST) : ""}. Type Available and Carryover in their boxes.`;
     $("used" + y).textContent = bal(b.used + b.pre);   // PTO-153: pre-approved days count as selected
-    $("used" + y).parentNode.title = b.pre ? `${balAmt(b.used)} in this request and ${balAmt(b.pre)} pre-approved` : ""; $("left" + y).textContent = bal(b.left); $("left" + y).classList.toggle("over", b.left < 0); }
+    $("used" + y).parentNode.title = b.pre ? `${balAmt(b.used)} in this request and ${balAmt(b.pre)} pre-approved` : ""; $("left" + y).textContent = bal(b.rem); $("left" + y).classList.toggle("over", b.left < 0); }
 }
 buildMeter();
 // PTO-272: a PTO Maxxer panel per year, after Auto-plan in the Basic tab; hidden while its year is off
@@ -427,7 +439,7 @@ $("adef").addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagat
 $("pdef").addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); const c = ev.currentTarget;
   if (!c.dataset.arm) { disarmSugClr(); c.dataset.arm = 1; c.textContent = "Confirm"; c.setAttribute("aria-label", "Confirm resetting PTO Days and clearing every PTO day on the calendar"); c.t = setTimeout(disarmSugClr, 6000); return; }
   disarmSugClr(); autoDrop(); AUTOUNDO = null; S.auto.k = null; for (const y of YEARS) S.auto.n[y] = null;
-  ptoDays().filter(i => !isPast(i)).forEach(unclick); brkPrune(); selDay = null; S.hrs = { on: false, len: null, short: null };
+  ptoDays().filter(i => !isPast(i)).forEach(unclick); brkPrune(); selDay = null; S.hrs = { on: false, len: null, short: null }; S.useBy = null;
   for (const y of YEARS) S.bal[y] = { grant: null, carry: null }; S.start.bal = null; S.start.per = null; delete S.start.balH; delete S.start.perH; ptoChanged(); scnKeep(); });
 document.addEventListener("click", () => disarmSugClr()); document.addEventListener("keydown", ev => { if (ev.key === "Escape") disarmSugClr(); });
 
@@ -490,8 +502,21 @@ function renderHrs() { const H = S.hrs, two = is980(), act = document.activeElem
   if (two) { const d = [0, 1, 2, 3, 4, 5, 6].find(k => S.weekOff[k] !== S.week2[k]); $("hr-shortn").textContent = d === undefined ? "Short day" : DFULL[d]; }
   for (const [id, v, tip] of [["hr-len", dayLen(), "The hours in one of your workdays, 1 to 24"], ["hr-short", shortLen(), "The hours of the day you work every other week on your 9/80, 1 to 24"]]) { const i = $(id); if (act === i) continue; i.value = numShow(v); i.removeAttribute("aria-invalid"); i.title = tip; }
   $("pin-rateu").textContent = H.on ? "Hours Accrued per Payday" : "Days Accrued per Payday"; }
+// PTO-038: the use-by date under the balance boxes, mm/dd, the slash put in as you type. useParse: { m, d }, null for an empty box, undefined for no date.
+const useParse = v => { v = v.trim(); if (!v) return null; const r = /^(\d{1,2})\/?(\d{1,2})$/.exec(v); if (!r) return undefined; const m = +r[1], d = +r[2]; return m >= 1 && m <= 12 && d >= 1 && d <= new Date(2028, m, 0).getDate() ? { m, d } : undefined; };
+const useShow = u => u ? `${String(u.m).padStart(2, "0")}/${String(u.d).padStart(2, "0")}` : "";
+const useSays = (y, b) => b.day < TODAY_I ? `${balAmt(b.exp - b.lost)} of ${bal(b.exp)} used by ${monDay(b.day)}, ${bal(b.lost)} expired` : b.lost ? `${bal(b.lost)} of ${balAmt(b.exp)} still to use by ${monDay(b.day)}` : `all ${balAmt(b.exp)} used by ${monDay(b.day)}`;
+{ const i = $("ub-in"); i.addEventListener("input", ev => { const del = (ev.inputType || "").startsWith("delete"); if (!del && /^\d{2}$/.test(i.value)) i.value += "/"; else if (!del && /^\d{3,4}$/.test(i.value)) i.value = i.value.slice(0, 2) + "/" + i.value.slice(2); });
+  i.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); i.blur(); } }); i.addEventListener("focus", () => i.select()); i.addEventListener("mouseup", e => e.preventDefault());
+  i.addEventListener("change", () => { const u = useParse(i.value.replace(/\/$/, "")); if (u === undefined) { i.setAttribute("aria-invalid", "true"); i.title = "Enter a month and day as mm/dd"; return; } S.useBy = u; i.removeAttribute("aria-invalid"); ptoChanged(); scnKeep(); });
+  i.addEventListener("blur", () => { if (!i.hasAttribute("aria-invalid")) renderUse(); }); }
+function renderUse() { const i = $("ub-in"), B = balance(), ys = liveYears().filter(y => YF.sug.has(y)), on = ys.filter(y => B[y].day !== null && B[y].exp > 0), say = $("ub-say");
+  if (document.activeElement !== i) { i.value = useShow(S.useBy); i.removeAttribute("aria-invalid"); }
+  i.title = S.useBy ? "The last day to use your carryover, the same date each year. PTO on or before it uses the carryover first. Clear the box if your carryover does not expire." : "If your carryover expires, the last day to use it, as mm/dd";
+  say.textContent = !S.useBy ? "" : !on.length ? "No carryover to use" : on.map(y => { const b = B[y]; return (ys.length > 1 ? y + ": " : "") + (b.day < TODAY_I ? `${bal(b.lost)} of ${bal(b.exp)} expired` : `${bal(b.lost)} of ${bal(b.exp)}${on.length > 1 ? "" : " still to use"}`); }).join(", ");
+  say.title = on.map(y => `${y} carryover: ${useSays(y, B[y])}`).join("\n"); }
 function renderInputs() {
-  renderHrs();
+  renderHrs(); renderUse();
   const acc = S.pin.mode === "accrued", act = document.activeElement, ys = startYear();
   $("pin-startn").hidden = ys === null;
   if (ys !== null) { const est = ["per", "bal"].filter(k => S.start[k] === null).map(k => k === "bal" ? "carryover" : `future PTO ${S.hrs.on ? "hours" : "days"}`);
@@ -1238,7 +1263,7 @@ function persPtoBtn(p) {
     : "Not a workday: a weekend, a regular day off or a Federal holiday";
   else { tip = (on ? "Remove " : "Create ") + plural(w.length, "PTO day") + ": " + w.map(dy).join(", ")
     + (w.length < occ.length ? " (its other dates aren't workdays)" : "");
-    const yrs = [...new Set(w.map(yearOf))].filter(y => (balance()[y]?.left ?? 0) < (on ? 0 : sumOf(w.filter(i => yearOf(i) === y && !PTO.has(i)), addCost)));
+    const yrs = [...new Set(w.map(yearOf))].filter(y => { const b = balance()[y], nw = on ? [] : w.filter(i => yearOf(i) === y && !PTO.has(i)); return !!b && netWith(b, sumOf(nw, addCost), byDay(b, y, nw, addCost)) < 0; });
     if (yrs.length) tip += ` -- over your ${yrs.join(" and ")} balance`; }
   return `<button type="button" class="ptoadd${on ? " on" : ""}" data-id="${p.id}"${w.length ? "" : " disabled"} aria-pressed="${on}" title="${esc(tip)}" aria-label="${esc(tip)}">PTO</button>`;
 }
@@ -1334,16 +1359,17 @@ function refreshYear() {
       i = b + 1; } else i++;
   }
   const pay1 = v => S.hrs.on ? bal(Math.abs(v)) : String(Math.round(Math.abs(v) * 10) / 10);   // PTO-050: a payday's balance: quarter hours, or tenths of a day: the band is narrow
-  const AC = accrual();   // PTO-095: paydays, and when accrued the PTO days ahead of accrual
+  const AC = accrual(), BU = balance(), UB = new Map(S.useBy ? liveYears().filter(y => BU[y].day !== null && BU[y].exp > 0).map(y => [BU[y].day, BU[y]]) : []);   // PTO-095: paydays, and when accrued the PTO days ahead of accrual; PTO-038: the last day to use the carryover
   for (const [i, btn] of [...CELLS, ...GHOST]) {
-    const bk = holAt(i), cls = ["day"], pd = AC.pay.get(i), pv = pd ? pd.v : undefined, ah = AC.ahead.has(i);
-    if (pd) cls.push("pay"); if (ah) cls.push("ahead");
-    { const v = !pd ? "" : pv < 0 ? `${pay1(pv)} short` : `${pay1(pv)} left`; if (btn._p !== v) { btn._p = v; const c = btn.children[4], [n, w] = v.split(" "); c.replaceChildren(); if (v) { const m = document.createElement("i"), u = document.createElement("i"); m.className = "pm"; m.textContent = w === "short" ? "-" : ""; u.className = "pw"; u.textContent = " " + w; c.append(m, n, u); }
-        c.className = "pchip" + (pd && pv < 0 ? " r" : "") + (v ? " l" + Math.min(12, Math.max(8, v.length)) : ""); } }   // PTO-050: the word goes where the band is too narrow for it (l8 to l12: the characters), and a shortfall then has a minus
+    const bk = holAt(i), cls = ["day"], pd = AC.pay.get(i), pv = pd ? pd.v : undefined, ah = AC.ahead.has(i), ub = UB.get(i);
+    if (pd) cls.push("pay"); if (ub) cls.push("useby"); if (ah) cls.push("ahead");
+    { const v = ub ? `${pay1(ub.lost)} expire` : !pd ? "" : pv < 0 ? `${pay1(pv)} short` : `${pay1(pv)} left`; if (btn._p !== v) { btn._p = v; const c = btn.children[4], [n, w] = v.split(" "); c.replaceChildren(); if (v) { const m = document.createElement("i"), u = document.createElement("i"); m.className = "pm"; m.textContent = w === "short" ? "-" : ""; u.className = "pw"; u.textContent = " " + w; c.append(m, n, u); }
+        c.className = "pchip" + (!ub && pd && pv < 0 ? " r" : "") + (v ? " l" + Math.min(12, Math.max(8, v.length)) : ""); } }   // PTO-050: the word goes where the band is too narrow for it (l8 to l12: the characters), and a shortfall then has a minus
     // PTO-423 (Lief, chat 88): a hover on a day reads what is used and what remains as of that day, in the unit on screen
     const as = AC.at.get(i), left = as && (as.v < 0 ? `${balAmt(-as.v)} short` : `${balAmt(as.v)} remaining`);
     const asNote = !as || btn._ghost ? "" : `${ah ? "\nPTO ahead of accrual" : ""}${pd ? "\nPayday" + (as.add ? `: ${balAmt(as.add)} added` : "") : ""}\n${balAmt(as.used)} used, ${left}`;
     const acNote = (ah ? "\nPTO ahead of accrual" : "") + (pd ? `\nPayday: ${pv < 0 ? `${pay1(pv)} short` : `${pay1(pv)} left`} (${bal(pd.got)} ${AC.acc ? "accrued" : "available"}, ${bal(pd.used)} used)` : "");
+    const ubNote = ub ? `\nLast day to use your carryover: ${ub.lost ? `${balAmt(ub.lost)} of ${bal(ub.exp)} not used` : "all used"}` : "";   // PTO-038
     const pt = PART.get(i), ptNote = !pt ? "" : PTO.has(i) ? `\nPTO: ${hrTxt(pt.h)} and ${hrTxt(lenOf(i) - pt.h)} of fill` : `\n${nd(pt.h)} of ${hrTxt(lenOf(i))} PTO`;   // PTO-050
     { const v = pt && !PTO.has(i) ? `${nd(pt.h)}h` : ""; if (btn._h !== v) { btn._h = v; if (v) btn.dataset.h = v; else delete btn.dataset.h; } }
     if (bk) cls.push("legal"); else if (dayOff(i)) cls.push("off"); if (!bk && MAND.has(i)) cls.push("leave");
@@ -1359,12 +1385,12 @@ function refreshYear() {
     { const v = streakFirst.has(i) ? streakFirst.get(i) + "d" : ""; if (btn._b !== v) { btn._b = v; btn.children[3].textContent = v; } }
     const state = PTO.has(i) ? "PTO" : pt ? "part-day PTO" : PRE.has(i) ? "pre-approved PTO" : bk ? "Holiday" : MAND.has(i) ? "leave or shutdown" : dayOff(i) ? "day off" : "workday";
     const nm = btn._ghost || btn.querySelector(".mon") ? `${dateOf(i).getDate()} ${MSH[dateOf(i).getMonth()]} ${yearOf(i)}` : dy(i);   // PTO-023 (A6): a greyed day reads "31 DEC": its name leads the same way
-    btn.setAttribute("aria-label", `${nm}, ${state}${ev.length ? `, ${ev.length} on calendar` : ""}${(ptNote + acNote).replace(/\n/g, ", ")}`);
+    btn.setAttribute("aria-label", `${nm}, ${state}${ev.length ? `, ${ev.length} on calendar` : ""}${(ptNote + ubNote + acNote).replace(/\n/g, ", ")}`);
     btn.setAttribute("aria-pressed", PTO.has(i));
-    btn.title = `${dy(i)}${ptNote}${as && !btn._ghost ? asNote : acNote}${ev.length ? "\n" + ev.slice(0, 6).map(e => "• " + e.n).join("\n") + (ev.length > 6 ? `\n+${ev.length - 6} more` : "") : ""}`;
+    btn.title = `${dy(i)}${ptNote}${ubNote}${as && !btn._ghost ? asNote : acNote}${ev.length ? "\n" + ev.slice(0, 6).map(e => "• " + e.n).join("\n") + (ev.length > 6 ? `\n+${ev.length - 6} more` : "") : ""}`;
   }
   MONTHS.forEach((M, x) => { let n = 0; for (let d = 0; d < M.len; d++) n += dayFrac(M.start + d); const mm = $("mm" + x); if (mm) mm.textContent = n ? `${nd(n)} PTO` : ""; });
-  $("lg-part").hidden = !PART.size && !S.hrs.on;
+  $("lg-useby").hidden = !UB.size; $("lg-part").hidden = !PART.size && !S.hrs.on;
   selRows();
 }
 $("year").addEventListener("click", ev => {
@@ -1758,7 +1784,8 @@ function sugCard(G, B) {
   const now = fig(G.rest ? G.own : [], []);
   // What the year's balance makes of a step: only the days it would add, crediting the days it hands back.
   const cost = w => { const sy = yearOf(w.add.length ? w.add[0] : G.day), left = B[sy]?.left ?? 0;
-    const need = sumOf(w.add, addCost); return { need, left, sy, over: need > left + sumOf(w.gone.filter(k => yearOf(k) === sy), goneCost) + 1e-6 }; };   // PTO-050: a part day costs its fill
+    const need = sumOf(w.add, addCost); const back = w.gone.filter(k => yearOf(k) === sy), b = B[sy];
+    return { need, left, sy, over: !b ? need > 1e-6 : netWith(b, need - sumOf(back, goneCost), byDay(b, sy, w.add, addCost) - byDay(b, sy, back, goneCost)) < -1e-6 }; };   // PTO-050: a part day costs its fill
   const cy = cardYear(G), when = (a, z) => rng(a, z, i => dh(i, cy));   // PTO-232: the card sits under its year heading
   const say = f => `${when(f.a, f.z)}, ${plural(f.total, "day")} off, ${plural(f.n, "PTO day")}`;
   const mid = document.createElement("button"); mid.type = "button"; mid.className = "sugc";
@@ -1895,12 +1922,12 @@ function autoUndo() { if (AUTOUNDO && AUTOUNDO.sig === holdSig()) holdLoad(AUTOU
 // room any later hand-placed day of its year has. A pick must leave every day it takes, and every such later day, at zero or above.
 function autoRoom() {
   if (S.pin.mode !== "accrued") return null;
-  const ys = startYear(), room = new Map(), after = new Map();
+  const ys = startYear(), room = new Map(), after = new Map(), BL = balance();
   for (const y of liveYears()) {
     const from = y === ys, days = new Set(payDays(y)), n = from ? startPays() : days.size, g = from ? startPer() : balIn(y, "grant"), c = from ? startBal() : balIn(y, "carry");
     const a = from ? ST : dayIndex(y, 0, 1), b = dayIndex(y + 1, 0, 1); let k = 0, u = 0;
     for (let i = a; i < b; i++) { if (days.has(i) && !(from && i === ST)) k++; u += dayCost(i);
-      room.set(i, c + (n ? hq(g * k / n) : 0) - u); }
+      room.set(i, c + (n ? hq(g * k / n) : 0) - u - (BL[y].day !== null && i > BL[y].day ? BL[y].lost : 0)); }   // PTO-038
     let m = Infinity; for (let i = b - 1; i >= a; i--) { after.set(i, m); if ((PTO.has(i) || PART.has(i)) && RB(room.get(i)) >= 0) m = Math.min(m, room.get(i)); }
   }
   return (c, before) => { const seen = {};
@@ -2029,7 +2056,7 @@ function buildAuto() {
     tr.append(tk, ri); lab.append(pl, tr, out, note); n.appendChild(lab); }
 }
 // All, for the slider: the days left in the year with Auto-plan's own days given back, as Auto-plan counts them when it runs
-const aunMax = y => Math.max(0, Math.floor(balance()[y].left + sumOf([...HOLD.keys()].filter(i => autoTag(i) && yearOf(i) === y), goneCost) + 1e-6));
+const aunMax = y => { const b = balance()[y], mine = [...HOLD.keys()].filter(i => autoTag(i) && yearOf(i) === y); return Math.max(0, Math.floor(netWith(b, -sumOf(mine, goneCost), -byDay(b, y, mine, goneCost)) + 1e-6)); };
 // PTO-317 (Lief, chat 68): at most five ticks, at a whole step of days: 5 days ticks every day, 10 every 2 days; none at 0
 function aunTicks(y, mx) { const k = $("au-nk" + y); if (+k.dataset.mx === mx) return; k.dataset.mx = mx; k.innerHTML = ""; if (!mx) return;
   const st = Math.ceil(mx / 5);
@@ -2171,7 +2198,8 @@ function planLines() {
     const over = B[y].left < 0 ? `${plural(nd(-B[y].left), "PTO day")} over your ${y} balance` : "", part = startPart(y);
     const head = `${y} PTO${part ? ", from " + startLong() : ""}`, pre = B[y].pre ? `, ${nd(B[y].pre)} pre-approved` : "";
     lines.push(acc ? `${head}: ${part ? `${nd(RB(startBal()))} on hand, ${nd(RB(startPer()))} still to accrue` : `${nd(RB(balIn(y, "grant")))} accrued over the year`}, ${nd(B[y].used)} used in this plan${pre}${over ? ", " + over : ""}`
-      : `${head}: ${nd(B[y].avail)} available${B[y].pre ? ` (after ${plural(nd(B[y].pre), "pre-approved PTO day")})` : ""}, ${nd(B[y].used)} used in this plan, ${over || nd(B[y].left) + " remaining"}`);
+      : `${head}: ${nd(B[y].avail)} available${B[y].pre ? ` (after ${plural(nd(B[y].pre), "pre-approved PTO day")})` : ""}, ${nd(B[y].used)} used in this plan, ${over || nd(B[y].rem) + " remaining"}`);
+    if (B[y].exp) lines.push(`Carryover: ${useSays(y, B[y])}`);   // PTO-038
   }
   lines.push("");
   // PTO-020 step 3, PTO-149: pre-approved PTO and leave/shutdown that touch no break are listed in date order among
@@ -2847,7 +2875,7 @@ function snapshot() {
     brk: [...BRKNAME].map(([k, r]) => [k, { name: r.name, days: (r.days || []).slice(), user: !!r.user, pers: !!r.pers }]),
     hold: holdRows(),   // PTO-195: each PTO day and its kind
     ...(S.hrs.on || S.hrs.len !== null || S.hrs.short !== null ? { hrs: { ...S.hrs } } : {}), ...(PART.size ? { part: [...PART].sort((a, b) => a[0] - b[0]).map(([i, p]) => [i, p.h, p.keep ? 1 : 0]) } : {}),   // PTO-050
-    ...(hKeys().length ? { hunit: hKeys() } : {}),
+    ...(hKeys().length ? { hunit: hKeys() } : {}), ...(S.useBy ? { useBy: { m: S.useBy.m, d: S.useBy.d } } : {}),
     auto: { k: S.auto.k, n: { ...S.auto.n } } };
 }
 // Draw a stored scenario, or the defaults when it holds nothing. Everything read from storage is
@@ -2880,6 +2908,7 @@ function applyScenario(d) {
   const sd = obj(d.start); S.start = { d: typeof sd.d === "string" && startIdx(sd.d) !== null ? sd.d : null, bal: null, per: null }; if (S.start.d) { S.start.bal = num(sd.bal); S.start.per = num(sd.per); } startSync();
   { const h = obj(d.hrs), ok = v => typeof v === "number" && v >= 1 && v <= 24 ? v : null; S.hrs = { on: !!h.on, len: ok(h.len), short: ok(h.short) };   // PTO-050
     for (const k of arr(d.hunit)) { const m = /^(grant|carry)(\d{4})$/.exec(k); if (m && S.bal[m[2]] && S.bal[m[2]][m[1]] !== null) S.bal[m[2]][m[1] + "H"] = true; else if ((k === "bal" || k === "per") && S.start[k] !== null) S.start[k + "H"] = true; } }
+  { const u = obj(d.useBy); S.useBy = Number.isInteger(u.m) && Number.isInteger(u.d) ? useParse(`${u.m}/${u.d}`) || null : null; }   // PTO-038
   LEAF.clear(); EVS.clear(); const okT = v => v === T_MAJOR || v === T_ON || v === T_OFF, cal = obj(d.cal);
   for (const p of arr(d.major).map(leafCI)) if (p) LEAF.set(p, T_MAJOR);   // plans saved before chat 37
   for (const r of arr(cal.leaf)) if (Array.isArray(r) && leafCI(r[0]) && okT(r[1])) LEAF.set(leafCI(r[0]), r[1]);
