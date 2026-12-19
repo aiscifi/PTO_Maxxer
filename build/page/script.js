@@ -2293,7 +2293,7 @@ function tlShape(x, w, b, h, brk) { const p = `M${x} ${b}C${x + w * .24} ${b} ${
 const TL_ROW = 48, TL_FLAG = 22, TL_LINE = 18, TL_NUM = 38;   // a break's label is never narrower than its number
 const tlSpan = (a, b) => a === b ? monDay(a) : dateOf(a).getMonth() === dateOf(b).getMonth() ? `${monDay(a)}–${dateOf(b).getDate()}` : `${monDay(a)} – ${monDay(b)}`;
 const tlNum = q => { if (q.w < 84) { q.w = TL_NUM; if (q.r) q.l = q.x - q.w; } return q; };
-const tlUps = (D, X) => D.brk.map(x => { const sub = `${tlSpan(x.a, x.b)} · ${x.p.length} PTO`; return { f: { tip: "" }, b: x, sub, x: (X(x.a) + X(x.b + 1)) / 2, w: 56 + Math.max(tlW(TLF.b, x.title), tlW(TLF.d, sub)) }; });
+const tlUps = (D, X) => D.brk.map(x => { const sub = `${tlSpan(x.a, x.b)} · ${x.p.length} PTO`; const hs = [...new Set(Array.from({ length: x.n }, (_, j) => holAt(x.a + j) && bankAt(x.a + j) ? holShort(BANK_BY_ID[bankAt(x.a + j).of].name) : "").filter(Boolean))]; return { f: { tip: hs.length ? `\nHolidays: ${hs.join(", ")}` : "" }, b: x, sub, x: (X(x.a) + X(x.b + 1)) / 2, w: 56 + Math.max(tlW(TLF.b, x.title), tlW(TLF.d, sub)) }; });
 const tlDowns = (D, X) => D.flags.map(f => ({ f: { ...f }, x: (X(f.i) + X(f.i + 1)) / 2, w: 26 + (f.ic ? 18 : 12) + tlW(TLF.t, f.n + (f.more ? ` +${f.more}` : "")) + tlW(TLF.d, f.w) }));
 function tlTrack(D, W, X, top, hill, rowsUp, rowsDn) {   // one plan's line, its breaks over it and its flags under it; returns the parts and the height it takes
   const P = TL.P, base = top + rowsUp * TL_ROW + 8 + hill, most = Math.max(9, ...D.brk.map(x => x.n)), tall = x => Math.round(hill * (x.n + 3) / (most + 3)), gap = P > 6 ? 1.5 : P > 2.5 ? .6 : .2;
@@ -2319,8 +2319,8 @@ function tlDraw(still) {
   const tr = tlTrack(D, W, X, MH, hill, rowsUp, rowsDn), H = MH + tr.h;
   let mo = ""; for (let d = dateOf(TL.a), m = new Date(d.getFullYear(), d.getMonth(), 1); ; m = new Date(m.getFullYear(), m.getMonth() + 1, 1)) {
     const my = m.getFullYear(), mm = m.getMonth(), a = Math.max(TL.a, dayIndex(my, mm, 1)), b = Math.min(TL.b + 1, dayIndex(my, mm + 1, 1)), w = (b - a) * P; if (a > TL.b) break;
-    const inY = my === y, off = inY ? brk.reduce((n, x) => n + Math.max(0, Math.min(x.b + 1, b) - Math.max(x.a, a)), 0) : 0, pn = inY ? nd(ptoDays().filter(i => i >= a && i < b).reduce((n, i) => n + dayFrac(i), 0)) : 0, N = w > 104 ? MNAMES[mm] : w > 46 ? MSH[mm] : MSH[mm][0];
-    mo += `<div class="tlmo${inY ? "" : " out"}${w < 104 ? " s" : ""}" style="left:${X(a)}px;width:${w}px"><b>${inY ? N : w > 84 ? `${MSH[mm]} ${my}` : ""}</b>${(off || pn) && w > 100 ? `<span>${off ? `${off} off` : ""}${off && pn ? " · " : ""}${pn ? pn + " PTO" : ""}</span>` : ""}</div>`; }
+    const inY = my === y, off = inY ? brk.reduce((n, x) => n + Math.max(0, Math.min(x.b + 1, b) - Math.max(x.a, a)), 0) : 0, pn = inY ? nd(ptoDays().filter(i => i >= a && i < b).reduce((n, i) => n + dayFrac(i), 0)) : 0, mw = 28 * P, N = mw > 94 ? MNAMES[mm] : mw > 42 ? MSH[mm] : MSH[mm][0];
+    mo += `<div class="tlmo${inY ? "" : " out"}${mw < 94 ? " s" : ""}" style="left:${X(a)}px;width:${w}px"><b>${inY ? N : w > 84 ? `${MSH[mm]} ${my}` : ""}</b>${(off || pn) && mw > 90 ? `<span>${off ? `${off} off` : ""}${off && pn ? " · " : ""}${pn ? pn + " PTO" : ""}</span>` : ""}</div>`; }
   const c = $("tl-c"), g = id => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".62"/><stop offset="1" stop-opacity=".1"/></linearGradient>`;
   c.style.cssText = `width:${W}px;height:${H}px;--ty:${tr.base + 4 + TL_LINE / 2 - 5}px`; c.classList.toggle("still", !!still);
   c.innerHTML = `<div aria-hidden="true">${mo}</div><svg width="${W}" height="${H}" aria-hidden="true"><defs>${g("tl-g")}${g("tl-go")}</defs>${tr.svg}</svg><div class="tlnow" id="tl-now"></div><ol aria-label="Breaks">${tr.up}</ol><ul aria-label="Holidays, events and reminders">${tr.dn}</ul>`;
