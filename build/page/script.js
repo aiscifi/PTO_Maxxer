@@ -406,7 +406,7 @@ function buildMeter() {
   $("meter").innerHTML = YEARS.map(y => `<div class="mgrp" id="mg${y}" role="group" aria-label="PTO balance ${y}"><span class="myr" id="myr${y}"></span><span class="mh g1" data-s="Days" id="mhg${y}">Available</span><span class="mh g2" data-s="Carry" id="mhc${y}">Carryover</span><span class="mh g3" data-s="Used">Used</span><span class="mh g4" data-s="Left">Remaining</span>`
     + `<span class="cell entry g1" id="mcg${y}">${stp(y, "grant", -1, "g1")}${stp(y, "grant", 1, "g1")}</span><span class="cell entry g2" id="mcc${y}">${stp(y, "carry", -1, "g2")}${stp(y, "carry", 1, "g2")}</span><span class="cell g3"><span class="v" id="used${y}"></span></span><span class="cell big g4"><span class="v" id="left${y}"></span></span></div>`).join("");
   // A step adds or takes one day (one hour in Hours) from the figure shown (the box's own, or the one it follows), as if typed: 0 to 366
-  $("meter").addEventListener("click", ev => { const b = ev.target.closest(".mstep"); if (!b) return; const r = PIN_IN.find(x => x.y === +b.dataset.y && x.k === b.dataset.k);
+  $("p-days").addEventListener("click", ev => { const b = ev.target.closest(".mstep[data-y]"); if (!b) return; const r = PIN_IN.find(x => x.y === +b.dataset.y && x.k === b.dataset.k);
     if (!r || r.inp.disabled) return; const v = parseFloat(r.inp.value) || 0; r.inp.value = numShow(Math.min(balMax(), Math.max(0, Math.round((v + +b.dataset.d) * 100) / 100)));
     r.inp.dispatchEvent(new Event("input")); renderInputs(); scnKeep(); });
 }
@@ -418,6 +418,13 @@ function renderMeter() {
     $("used" + y).textContent = bal(b.used + b.pre);   // PTO-153: pre-approved days count as selected
     $("used" + y).parentNode.title = b.pre ? `${balAmt(b.used)} in this request and ${balAmt(b.pre)} pre-approved` : ""; $("left" + y).textContent = bal(b.rem); $("left" + y).classList.toggle("over", b.left < 0); }
 }
+// PTO-038 (Lief, chat 90): each year's Carryover box stands in the fold with Accruals. On the year a starting date falls in it is the balance on that date, so it stands in the row.
+function placeCarry() { const g = $("carryg"), ys = startYear(); let n = 0;
+  for (const y of YEARS) { const c = $("mcc" + y), l = $("mhc" + y), m = $("mg" + y), row = y === ys, on = !row && liveYears().includes(y) && YF.sug.has(y);
+    if (row !== m.contains(c)) { if (row) { m.insertBefore(l, m.querySelector(".mh.g3")); m.insertBefore(c, m.querySelector(".cell.g3")); } else { g.append(l, c); } }
+    m.classList.toggle("c4", row); l.className = row ? "mh g2" : "cyr"; l.textContent = row ? "Carryover" : y; c.classList.remove("y0", "y1"); c.hidden = !row && !on; l.hidden = !row && !on; if (on) { c.classList.add("y" + n); l.classList.add("y" + n); n++; } }
+  for (const l of g.querySelectorAll(".cyr")) if (n < 2) l.hidden = true;
+  $("carry-l").hidden = !n; return n; }
 buildMeter();
 // PTO-272: a PTO Maxxer panel per year, after Auto-plan in the Basic tab; hidden while its year is off
 $("p-max").append(...YEARS.map(y => { const d = document.createElement("details"); d.className = "fold sugfold"; d.id = "p-sug" + y; d.open = true;   // PTO-315: the first year has no divider; PTO-291: a fold of PTO Maxxer
@@ -510,18 +517,21 @@ const useSays = (y, b) => b.day < TODAY_I ? `${balAmt(b.exp - b.lost)} of ${bal(
   i.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); i.blur(); } }); i.addEventListener("focus", () => i.select()); i.addEventListener("mouseup", e => e.preventDefault());
   i.addEventListener("change", () => { const u = useParse(i.value.replace(/\/$/, "")); if (u === undefined) { i.setAttribute("aria-invalid", "true"); i.title = "Enter a month and day as mm/dd"; return; } S.useBy = u; i.removeAttribute("aria-invalid"); ptoChanged(); scnKeep(); });
   i.addEventListener("blur", () => { if (!i.hasAttribute("aria-invalid")) renderUse(); }); }
-function renderUse() { const i = $("ub-in"), B = balance(), ys = liveYears().filter(y => YF.sug.has(y)), on = ys.filter(y => B[y].day !== null && B[y].exp > 0), say = $("ub-say");
-  if (document.activeElement !== i) { i.value = useShow(S.useBy); i.removeAttribute("aria-invalid"); }
+function renderUse() { const i = $("ub-in"), B = balance(), ys = liveYears().filter(y => YF.sug.has(y)), n = placeCarry(), has = ys.filter(y => useCarry(y) > 0), on = ys.filter(y => B[y].day !== null && B[y].exp > 0), act = document.activeElement === i;
+  const show = has.length > 0 || act; $("ubrow").hidden = !show; $("ub-l").hidden = !show; $("carryg").classList.toggle("none", !n && !show);   // the date is asked for once there is carryover
+  if (!act) { i.value = useShow(S.useBy); i.removeAttribute("aria-invalid"); }
   i.title = S.useBy ? "The last day to use your carryover, the same date each year. PTO on or before it uses the carryover first. Clear the box if your carryover does not expire." : "If your carryover expires, the last day to use it, as mm/dd";
-  say.textContent = !S.useBy ? "" : !on.length ? "No carryover to use" : on.map(y => { const b = B[y]; return (ys.length > 1 ? y + ": " : "") + (b.day < TODAY_I ? `${bal(b.lost)} of ${bal(b.exp)} expired` : `${bal(b.lost)} of ${bal(b.exp)}${on.length > 1 ? "" : " still to use"}`); }).join(", ");
-  say.title = on.map(y => `${y} carryover: ${useSays(y, B[y])}`).join("\n"); }
+  const say = $("ub-say"); say.textContent = !show || !S.useBy ? "" : on.map(y => { const b = B[y]; return (on.length > 1 ? y + ": " : "") + (b.day < TODAY_I ? `${bal(b.lost)} of ${bal(b.exp)} expired` : `${bal(b.lost)} of ${bal(b.exp)}${on.length > 1 ? "" : " still to use"}`); }).join(", ") + (on.length > 1 ? " to use" : "");
+  say.title = on.map(y => `${y} carryover: ${useSays(y, B[y])}`).join("\n");
+  // the fold's line reads what is in it while it is closed
+  const cy = ys.filter(y => y !== startYear()), cs = cy.map(y => bal(balIn(y, "carry")));
+  $("accf-l").textContent = (cy.length ? `Carryover ${cs.join(", ")}${S.useBy && cy.some(y => B[y].exp > 0) ? ` by ${useShow(S.useBy)}` : ""} · ` : "") + (S.pin.mode === "accrued" ? "Accruals On" : "Accruals Off"); }
 function renderInputs() {
   renderHrs(); renderUse();
   const acc = S.pin.mode === "accrued", act = document.activeElement, ys = startYear();
   $("pin-startn").hidden = ys === null;
   if (ys !== null) { const est = ["per", "bal"].filter(k => S.start[k] === null).map(k => k === "bal" ? "carryover" : `future PTO ${S.hrs.on ? "hours" : "days"}`);
     $("pin-startn").textContent = `From ${idxShow(ST)}: the PTO ${S.hrs.on ? "hours" : "days"} still to come before ${ys} ends, and the balance you carry in.` + (est.length ? ` Estimated: ${est.join(" and ")}. Type your own.` : ""); }
-  $("accf-l").textContent = acc ? "Accruals On" : "Accruals Off";   // PTO-402 (Lief, chat 87): the fold reads the mode (PTO Accruals until v2.0.o)
   $("pin-acc").classList.toggle("off", !acc);   // PTO-390 (Lief, chat 85): First Payday and the rates always shown, muted while accrual is off (hidden while off since PTO-304)
   // PTO-304: while Off no pay cycle is in effect, so none reads chosen; PTO-311: the pay-cycle pills show open, On or Off
   for (const r of PIN_IN) {
@@ -2265,10 +2275,13 @@ function tlFlags(y0, y1, brk) {   // under the line: holidays (days off), events
   const by = new Map(); for (const f of out.sort((p, q) => p.i - q.i)) { const o = by.get(f.i); if (!o) { by.set(f.i, f); continue; } o.tip += `\n${f.tip}`; o.more = (o.more || 0) + 1; if (!o.ic) o.ic = f.ic; }   // one flag a day
   return [...by.values()]; }
 function tlData(y) {   // what one plan shows in a year
-  const y0 = dayIndex(y, 0, 1), y1 = dayIndex(y + 1, 0, 1), B = balance(), AC = accrual(); syncTitles(segments());
-  const over = x => x.p.some(i => B[yearOf(i)].left < 0 || AC.ahead.has(i)), brk = segments().filter(x => x.p.some(i => yearOf(i) === y)).map(x => ({ ...x, n: x.b - x.a + 1, over: over(x), title: brkTitle(x).replace(/ Break$/, "") }));
+  const y0 = dayIndex(y, 0, 1), y1 = dayIndex(y + 1, 0, 1), AC = accrual(); syncTitles(segments());
+  // the exact days the plan is past what it has: the balance on that day, accruals and an expired carryover counted, is below zero
+  const over = i => (PTO.has(i) || PART.has(i)) && (AC.at.get(i)?.v ?? 0) < -1e-6, names = x => { const o = []; for (let i = x.a; i <= x.b; i++) { const h = bankAt(i), n = h ? holShort(BANK_BY_ID[h.of].name) : OFFEV.has(i) ? impName(OFFEV.get(i).n) : ""; if (n && !o.includes(n)) o.push(n); } return o; };
+  const brk = segments().filter(x => x.p.some(i => yearOf(i) === y)).map(x => { const hs = names(x), t = brkTitle(x).replace(/ Break$/, "");   // a break titled by its month for want of room (D8) reads its holidays here (Lief, chat 90)
+    return { ...x, n: x.b - x.a + 1, od: x.p.filter(over), over: x.p.some(over), hs, title: hs.length && !BRKNAME.get(x.a)?.user && t === monthSpan(x) ? hs.join(" + ") : t }; });
   const free = []; for (let i = y0; i < y1; i++) if (holAt(i) && !brk.some(x => i >= x.a && i <= x.b)) { const [a, b] = streakAround(i); if (b - a > 1 && !free.some(x => x.a === a)) free.push({ a, b, n: b - a + 1 }); }   // a holiday's own long weekend, with no PTO in it
-  return { y, y0, y1, brk, free, flags: tlFlags(y0, y1, brk), AC, pto: nd(ptoDays().filter(i => yearOf(i) === y).reduce((n, i) => n + dayFrac(i), 0)), off: brk.reduce((n, x) => n + x.n, 0) }; }
+  return { y, y0, y1, brk, free, over, part: [...PART.keys()].filter(i => !PTO.has(i) && i >= y0 && i < y1), flags: tlFlags(y0, y1, brk), AC, pto: nd(ptoDays().filter(i => yearOf(i) === y).reduce((n, i) => n + dayFrac(i), 0)), off: brk.reduce((n, x) => n + x.n, 0) }; }
 // Labels stand at the right of their stems (at the left where the window ends), on at most `max` rows; no label covers another or a stem. Every label gets a
 // place first, as narrow as `lo` if it must, then widens into the room that is left; one with none joins the next label's hover. it: { x, w } in date order, w the
 // width it wants. Several widths are tried and the one that places the most, then shows the most, is kept.
@@ -2288,20 +2301,22 @@ function tlPlace(it, W, max, lo) { let win = null;
   for (const [q, near] of win.lost) if (near) { near.f.more = (near.f.more || 0) + 1 + (q.f.more || 0); near.f.tip = `${q.f.tip}\n${near.f.tip}`; }
   return { list: win.done.reverse(), rows: Math.max(0, ...win.done.map(q => q.row + 1)) }; }
 const tlRoom = (q, L, done, W) => Math.min(W - 4, ...done.filter(d => d.x !== q.x && (d.row === L ? d.e > q.x : d.row > L && d.x > q.x)).map(d => (d.row === L ? Math.min(d.l, d.x) : d.x) - 8)) - q.x;   // the room right of a stem on row L
-// The look of a break over the line: a curve from its first day to its last. x and w in pixels, b the base line, h the height.
-function tlShape(x, w, b, h, brk) { const p = `M${x} ${b}C${x + w * .24} ${b} ${x + w * .22} ${b - h} ${x + w / 2} ${b - h}S${x + w * .76} ${b} ${x + w} ${b}`; return `<path class="f" d="${p}Z"/><path class="s" d="${p}"/>`; }
+// A break over the line is a bar for each of its days, on the day's own cell. A bar's height is the hours off that day: a whole day the full height, a part day
+// its share. PTO days are solid, the days off around them light, the days past the balance yellow (Lief, chat 90).
+function tlBars(a, b, X, gap, base, H, free, over) { let o = ""; for (let i = a; i <= b; i++) { const pt = PTO.has(i) || PART.has(i), h = pt && !PTO.has(i) ? Math.max(4, H * PART.get(i).h / lenOf(i)) : H, w = TL.P - 2 * gap;
+  o += `<rect class="tlbar ${pt ? over(i) ? "v" : "p" : free ? "f" : "o"}${w < 5 ? " thin" : ""}" x="${X(i) + gap}" y="${base - h}" width="${w}" height="${h}" rx="${Math.min(3, w / 3)}"/>`; } return o; }
 const TL_ROW = 48, TL_FLAG = 22, TL_LINE = 18, TL_NUM = 38;   // a break's label is never narrower than its number
 const tlSpan = (a, b) => a === b ? monDay(a) : dateOf(a).getMonth() === dateOf(b).getMonth() ? `${monDay(a)}–${dateOf(b).getDate()}` : `${monDay(a)} – ${monDay(b)}`;
 const tlNum = q => { if (q.w < 84) { q.w = TL_NUM; if (q.r) q.l = q.x - q.w; } return q; };
-const tlUps = (D, X) => D.brk.map(x => { const sub = `${tlSpan(x.a, x.b)} · ${x.p.length} PTO`; const hs = [...new Set(Array.from({ length: x.n }, (_, j) => holAt(x.a + j) && bankAt(x.a + j) ? holShort(BANK_BY_ID[bankAt(x.a + j).of].name) : "").filter(Boolean))]; return { f: { tip: hs.length ? `\nHolidays: ${hs.join(", ")}` : "" }, b: x, sub, x: (X(x.a) + X(x.b + 1)) / 2, w: 56 + Math.max(tlW(TLF.b, x.title), tlW(TLF.d, sub)) }; });
+const tlUps = (D, X) => D.brk.map(x => { const sub = `${tlSpan(x.a, x.b)} · ${x.p.length} PTO`; return { f: { tip: (x.hs.length ? `\nHolidays: ${x.hs.join(", ")}` : "") + (x.od.length ? `\nPast your balance: ${x.od.map(monDay).join(", ")}` : "") }, b: x, sub, x: (X(x.a) + X(x.b + 1)) / 2, w: 56 + Math.max(tlW(TLF.b, x.title), tlW(TLF.d, sub)) }; });
 const tlDowns = (D, X) => D.flags.map(f => ({ f: { ...f }, x: (X(f.i) + X(f.i + 1)) / 2, w: 26 + (f.ic ? 18 : 12) + tlW(TLF.t, f.n + (f.more ? ` +${f.more}` : "")) + tlW(TLF.d, f.w) }));
 function tlTrack(D, W, X, top, hill, rowsUp, rowsDn) {   // one plan's line, its breaks over it and its flags under it; returns the parts and the height it takes
-  const P = TL.P, base = top + rowsUp * TL_ROW + 8 + hill, most = Math.max(9, ...D.brk.map(x => x.n)), tall = x => Math.round(hill * (x.n + 3) / (most + 3)), gap = P > 6 ? 1.5 : P > 2.5 ? .6 : .2;
+  const P = TL.P, base = top + rowsUp * TL_ROW + 8 + hill, gap = P > 6 ? 1.5 : P > 2.5 ? .6 : .2;
   let cells = ""; for (let i = TL.a; i <= TL.b; i++) { const c = PTO.has(i) ? "p" : PRE.has(i) ? "e" : holAt(i) ? "h" : MAND.has(i) ? "l" : dayOff(i) ? "o" : "w", q = i < D.y0 || i >= D.y1 || isPast(i) ? " past" : "", w = P - 2 * gap, r = P > 6 ? 2 : 1;
     cells += `<rect class="tlday ${c}${q}" x="${X(i) + gap}" y="${base + 4.5}" width="${w}" height="${TL_LINE - 1}" rx="${r}"/>`; if (c === "w" && PART.has(i)) cells += `<rect class="tlday p${q}" x="${X(i) + gap}" y="${base + 4 + TL_LINE / 2}" width="${w}" height="${TL_LINE / 2 - .5}" rx="${r}"/>`; }
-  const hills = [...D.free, ...D.brk].map(x => `<g class="tlhill${!x.p ? " free" : x.over ? " over" : ""}">${tlShape(X(x.a), x.n * P, base, tall(x), x)}<title>${esc(x.p ? `${x.title}: ${monDay(x.a)} – ${monDay(x.b)}, ${plural(x.n, "day")} off, ${plural(x.p.length, "PTO day")}` : `Long weekend: ${monDay(x.a)} – ${monDay(x.b)}, ${plural(x.n, "day")} off, no PTO`)}</title></g>`).join("");
+  const hills = [...D.free, ...D.brk].map(x => `<g class="tlhill">${tlBars(x.a, x.b, X, gap, base, hill, !x.p, D.over)}<title>${esc(x.p ? `${x.title}: ${monDay(x.a)} – ${monDay(x.b)}, ${plural(x.n, "day")} off, ${plural(x.p.length, "PTO day")}` : `Long weekend: ${monDay(x.a)} – ${monDay(x.b)}, ${plural(x.n, "day")} off, no PTO`)}</title></g>`).join("") + D.part.map(i => `<g class="tlhill">${tlBars(i, i, X, gap, base, hill, false, D.over)}<title>${esc(`Part-day PTO: ${monDay(i)}, ${hrTxt(PART.get(i).h)}`)}</title></g>`).join("");
   const up = tlPlace(tlUps(D, X), W, rowsUp, TL_NUM).list.map(tlNum).map(q => { const x = q.b, y = base - hill - 8 - TL_ROW * q.row - 40;
-    return `<li class="tlfl tlb${x.over ? " over" : ""}${isPast(x.b) ? " past" : ""}${q.r ? " rt" : ""}${q.w < 84 ? " num" : ""}" style="left:${q.l}px;top:${y}px;width:${q.w}px;--st:${base - tall(x) - y - 40}px"><div class="bx" title="${esc(`${x.title}: ${plural(x.n, "day")} off, ${q.sub}, ${mult(x.n, x.p.length)} per PTO day${q.f.tip}`)}"><span class="d">${x.n}<small>off</small></span><span class="tx"><span class="t">${esc(x.title)}</span><span class="w">${esc(q.sub)}</span></span></div></li>`; }).join("");
+    return `<li class="tlfl tlb${x.over ? " over" : ""}${isPast(x.b) ? " past" : ""}${q.r ? " rt" : ""}${q.w < 84 ? " num" : ""}" style="left:${q.l}px;top:${y}px;width:${q.w}px;--st:${base - hill - y - 40}px"><div class="bx" title="${esc(`${x.title}: ${plural(x.n, "day")} off, ${q.sub}, ${mult(x.n, x.p.length)} per PTO day${q.f.tip}`)}"><span class="d">${x.n}<small>off</small></span><span class="tx"><span class="t">${esc(x.title)}</span><span class="w">${esc(q.sub)}</span></span></div></li>`; }).join("");
   const dn = tlPlace(tlDowns(D, X), W, 3, 24).list.map(q => { const f = q.f, y = base + 4 + TL_LINE + 6 + TL_FLAG * q.row;
     return `<li class="tlfl tld ${f.cls}${isPast(f.i) ? " past" : ""}${q.r ? " rt" : ""}${q.w < q.full - 1 ? " nd" : ""}${q.w < 46 ? " ico" : ""}" style="left:${q.l}px;top:${y}px;width:${q.w}px;--st:${6 + TL_FLAG * q.row}px"><div class="bx" title="${esc(f.tip)}"><span class="m">${f.ic ? svgIcon(f.ic) : ""}</span><span class="t">${esc(f.n)}${f.more ? ` +${f.more}` : ""}</span><span class="w">${esc(f.w)}</span></div></li>`; }).join("");
   return { svg: hills + cells, up, dn, base, h: base + 4 + TL_LINE + 6 + rowsDn * TL_FLAG + 6 - top }; }
@@ -2315,18 +2330,18 @@ function tlDraw(still) {
   $("tl-3").setAttribute("aria-pressed", P > hi - .01 && hi > lo); $("tl-12").setAttribute("aria-pressed", P < lo + .01); $("tl-in").disabled = P > hi - .01; $("tl-out").disabled = P < lo + .01; $("tl-3").textContent = NARROW.matches ? "2 Months" : "3 Months";
   // the rows the whole year needs, the most any zoom does, are kept at every zoom, so the window holds its height
   const vw = v.clientWidth, XY = i => (i - TL.a) * lo, MH = 46, room = innerHeight - (NARROW.matches ? 232 : 178), rows = (n, it, w) => Math.max(1, tlPlace(it(D, XY), vw, n, w).rows, tlPlace(it(D, X), W, n, w).rows), most3 = room < 400 ? 2 : 3;
-  const rowsUp = rows(most3, tlUps, TL_NUM), rowsDn = rows(3, tlDowns, 24), hill = Math.max(40, Math.min(170, room - MH - 8 - 4 - TL_LINE - 12 - rowsDn * TL_FLAG - rowsUp * TL_ROW));
+  const rowsUp = rows(most3, tlUps, TL_NUM), rowsDn = rows(3, tlDowns, 24), hill = Math.max(40, Math.min(120, room - MH - 8 - 4 - TL_LINE - 12 - rowsDn * TL_FLAG - rowsUp * TL_ROW));
   const tr = tlTrack(D, W, X, MH, hill, rowsUp, rowsDn), H = MH + tr.h;
   let mo = ""; for (let d = dateOf(TL.a), m = new Date(d.getFullYear(), d.getMonth(), 1); ; m = new Date(m.getFullYear(), m.getMonth() + 1, 1)) {
     const my = m.getFullYear(), mm = m.getMonth(), a = Math.max(TL.a, dayIndex(my, mm, 1)), b = Math.min(TL.b + 1, dayIndex(my, mm + 1, 1)), w = (b - a) * P; if (a > TL.b) break;
     const inY = my === y, off = inY ? brk.reduce((n, x) => n + Math.max(0, Math.min(x.b + 1, b) - Math.max(x.a, a)), 0) : 0, pn = inY ? nd(ptoDays().filter(i => i >= a && i < b).reduce((n, i) => n + dayFrac(i), 0)) : 0, mw = 28 * P, N = mw > 94 ? MNAMES[mm] : mw > 42 ? MSH[mm] : MSH[mm][0];
     mo += `<div class="tlmo${inY ? "" : " out"}${mw < 94 ? " s" : ""}" style="left:${X(a)}px;width:${w}px"><b>${inY ? N : w > 84 ? `${MSH[mm]} ${my}` : ""}</b>${(off || pn) && mw > 90 ? `<span>${off ? `${off} off` : ""}${off && pn ? " · " : ""}${pn ? pn + " PTO" : ""}</span>` : ""}</div>`; }
-  const c = $("tl-c"), g = id => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".62"/><stop offset="1" stop-opacity=".1"/></linearGradient>`;
+  const c = $("tl-c"), g = (id, p, q) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity="${p}"/><stop offset="1" stop-opacity="${q}"/></linearGradient>`;
   c.style.cssText = `width:${W}px;height:${H}px;--ty:${tr.base + 4 + TL_LINE / 2 - 5}px`; c.classList.toggle("still", !!still);
-  c.innerHTML = `<div aria-hidden="true">${mo}</div><svg width="${W}" height="${H}" aria-hidden="true"><defs>${g("tl-g")}${g("tl-go")}</defs>${tr.svg}</svg><div class="tlnow" id="tl-now"></div><ol aria-label="Breaks">${tr.up}</ol><ul aria-label="Holidays, events and reminders">${tr.dn}</ul>`;
+  c.innerHTML = `<div aria-hidden="true">${mo}</div><svg width="${W}" height="${H}" aria-hidden="true"><defs>${g("tl-gp", 1, .72)}${g("tl-go", .5, .24)}${g("tl-gf", .26, .1)}</defs>${tr.svg}</svg><div class="tlnow" id="tl-now"></div><ol aria-label="Breaks">${tr.up}</ol><ul aria-label="Holidays, events and reminders">${tr.dn}</ul>`;
   // the year in small, with the part on screen framed
-  const N = y1 - y0, mr = i => `<rect x="${i - y0}" y="17" width="1" height="5" fill="var(--c-legal)"/>`, most = Math.max(9, ...brk.map(x => x.n));
-  $("tl-map").innerHTML = `<svg viewBox="0 0 ${N} 24" preserveAspectRatio="none"><rect x="0" y="17" width="${N}" height="2" fill="var(--line)"/>${brk.map(x => `<g fill="var(${x.over ? "--ovr" : "--streak"})">${tlShape(x.a - y0 - 1, x.n + 2, 18, 4 + 12 * x.n / most)}</g>`).join("")}${BANK.filter(h => S.bank[h.id] && h.i >= y0 && h.i < y1).map(h => mr(h.i)).join("")}</svg><div class="mls">${MSH.map(m => `<span>${m[0]}</span>`).join("")}</div><div class="fr" id="tl-fr"></div>`;
+  const N = y1 - y0, mr = i => `<rect x="${i - y0}" y="17" width="1" height="5" fill="var(--c-legal)"/>`;
+  $("tl-map").innerHTML = `<svg viewBox="0 0 ${N} 24" preserveAspectRatio="none"><rect x="0" y="17" width="${N}" height="2" fill="var(--line)"/>${brk.map(x => `<rect x="${x.a - y0}" y="4" width="${x.n}" height="13" fill="var(--streak)"/>${x.od.map(i => `<rect x="${i - y0}" y="4" width="1" height="13" fill="var(--ovr)"/>`).join("")}`).join("")}${BANK.filter(h => S.bank[h.id] && h.i >= y0 && h.i < y1).map(h => mr(h.i)).join("")}</svg><div class="mls">${MSH.map(m => `<span>${m[0]}</span>`).join("")}</div><div class="fr" id="tl-fr"></div>`;
   TL.off = new Map(); let n = 0; for (let i = y0; i < y1; i++) { if (brk.some(x => i >= x.a && i <= x.b)) n++; TL.off.set(i, n); }   // days off in breaks so far
   v.classList.remove("tall"); v.classList.toggle("tall", v.clientHeight < H - 1); v.classList.toggle("pan", W > v.clientWidth + 1);
   const its = c.querySelectorAll(".tlfl, .tlhill"); TL.io?.disconnect(); if (still) { for (const e of its) e.classList.add("in"); return; }
@@ -3034,7 +3049,7 @@ function scnLoad() {
   try { raw = localStorage.getItem(SCN_KEY); } catch (e) {}
   try { o = raw && JSON.parse(raw); } catch (e) { o = null; }
   if (!o || o.v !== 1 || !Array.isArray(o.list)) return;
-  SCN.list.forEach((L, k) => scnTake(L, o.list[k]));
+  SCN.list.forEach((L, k) => { scnTake(L, o.list[k]); if (L.data && L.data.hrs && L.data.hrs.on) L.data.hrs.on = false; });   // Lief, chat 90: the page opens in Days; figures typed in hours stay as typed (H2)
   SCN.cur = [0, 1, 2].includes(o.cur) ? o.cur : 0;
   if (o.theme === "dark" || o.theme === "light") { ROOT.dataset.theme = o.theme; paintTheme(); }
 }

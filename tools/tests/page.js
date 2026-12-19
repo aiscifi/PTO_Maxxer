@@ -256,6 +256,16 @@ const CASES = {
     by("13/40"); eq("no such date is not taken", [S.useBy, document.getElementById("ub-in").getAttribute("aria-invalid")], [null, "true"]);
     T.reset(); typ("carry", "5"); by("03/31"); T.auto("week"); eq("Auto Maxxer stays within", b().left >= 0, true); eq("and uses the days that keep", b().used, 10); eq("no yellow card", document.querySelectorAll(".sug.on.over").length, 0); document.getElementById("pdef").click(); document.getElementById("pdef").click(); eq("PTO Balance's Reset", S.useBy, null);
     return F; },
+  "L2 (PTO-038) Carryover is in the fold with Accruals; Use by asks for its date once there is a figure; the page opens in Days": () => {
+    T.reset(); const $ = id => document.getElementById(id), typ = v => { const x = PIN_IN.find(r => r.y === 2027 && r.k === "carry").inp; x.value = v; x.dispatchEvent(new Event("input")); };
+    eq("no figure: no date", [$("ubrow").hidden, $("accf-l").textContent, $("accf").contains($("mcc2027"))], [true, "Carryover 0, 0 · Accruals Off", true]); typ("5"); eq("a figure: the date", [$("ubrow").hidden, $("accf-l").textContent], [false, "Carryover 5, 0 · Accruals Off"]);
+    $("ub-in").value = "3/31"; $("ub-in").dispatchEvent(new Event("change")); eq("the closed line", $("accf-l").textContent, "Carryover 5, 0 by 03/31 · Accruals Off"); typ("0"); eq("no figure again", $("ubrow").hidden, true);
+    T.reset(); S.hrs.on = true; ptoChanged(); typ("40"); SCN.list[0].data = JSON.parse(JSON.stringify(snapshot())); const was = localStorage.getItem(SCN_KEY); localStorage.setItem(SCN_KEY, JSON.stringify({ v: 1, years: YEARS, cur: 0, theme: null, list: SCN.list })); scnLoad(); applyScenario(SCN.list[0].data);
+    eq("a plan left in Hours opens in Days, its figure kept", [S.hrs.on, bal(balIn(2027, "carry")), S.bal[2027].carryH], [false, "5", true]); if (was === null) localStorage.removeItem(SCN_KEY); else localStorage.setItem(SCN_KEY, was); T.reset(); return F; },
+  "M1 (PTO-048) the Timeline shows the exact days past the balance, and a part day by its hours": () => {
+    T.reset(); for (const x of ["04/05", "04/06", "04/07", "04/08", "04/09", "05/03", "05/04", "05/05", "05/06", "05/07", "06/08", "06/09"]) T.click(d(x + "/2027")); const D = tlData(2027), days = D.brk.flatMap(x => x.od);
+    eq("twelve days on ten: the last two", days, [d("06/08/2027"), d("06/09/2027")]); eq("only that break is marked", D.brk.map(x => x.over), [false, false, true]); eq("the year's figures", [D.pto, D.off, D.brk.length], [12, D.brk.reduce((n, x) => n + x.n, 0), 3]);
+    T.reset(); T.auto("week"); const x = tlData(2027).brk.pop(); eq("a break titled by its month reads its holidays", [brkTitle(x), x.title], ["December-January Break", "Christmas + New Year's"]); T.reset(); return F; },
 };
 for (const k of Object.keys(CASES)) { const body = CASES[k].toString().replace(/^\(\) => \{/, "").replace(/\}$/, ""); CASES[k] = new Function(PRE + body); }
 const PINNED = {};
