@@ -2246,85 +2246,130 @@ function openReq(at = "hr") { fillReq(); renderSum(); $("req-msg").textContent =
 }
 $("calc-hr").addEventListener("click", () => openReq("hr")); $("calc-me").addEventListener("click", () => openReq("me"));   // PTO-400 (Lief, chat 87)
 // ---------- PTO-048 (Lief, chat 90): the Timeline window ----------
-// It draws what the plan already holds and changes nothing: segments(), bankAt, at() and accrual(). TL.a and TL.b are the first and last day drawn,
-// so a plan period (PTO-038, PTO-340) can take the year's place. Cards and flags stand right of their stems and are placed from the year's end back,
-// the earlier one farther from the line, so no stem runs through a card.
-const TL = { y: null, a: 0, b: 0, P: 11, off: null };
+// It draws what the plan already holds and changes nothing: segments(), bankAt, at(), balance() and accrual(). One plan is one track (tlData, tlTrack), so
+// Compare (PTO-040) can stack the tracks of several plans on the same days. The view runs from three months across the window to the whole year.
+const TL = { y: null, a: 0, b: 0, P: 0, view: "3", r: null, mx: null };   // y the year; a, b the first and last day drawn; P pixels a day; r the day the line stands on; mx the mouse over the year
+const TLF = { t: "600 12px ", b: "700 13px ", d: "400 12px " }, tlCv = document.createElement("canvas").getContext("2d"), tlW = (f, x) => { tlCv.font = f + getComputedStyle(document.body).fontFamily; return Math.ceil(tlCv.measureText(x).width); };
 function tlFlags(y0, y1, brk) {   // under the line: holidays (days off), events at Official or On Planner, reminders, Blackout Dates and part days
-  const out = [], add = (i, cls, n, ic, w) => out.push({ i, cls, n, ic, w: w || monDay(i) }), inBrk = i => brk.some(x => i >= x.a && i <= x.b);
-  for (let i = TL.a; i <= TL.b; i++) { if ((i < y0 || i >= y1) && !inBrk(i)) continue;
-    const h = bankAt(i), seen = new Set(); if (h) { const n = holShort(BANK_BY_ID[h.of].name) + (h.obs ? " (observed)" : ""); seen.add(h.of); add(i, "hol", n, bankIconOf(h.id)); }
+  let out = []; const inBrk = i => brk.some(x => i >= x.a && i <= x.b), add = (i, cls, n, ic, w) => out.push({ i, cls, n, ic, w: w || monDay(i), tip: `${n}: ${w || dy(i)}` });
+  for (let i = y0; i < y1; i++) { const h = bankAt(i);
+    if (!inBrk(i)) { if (h) add(i, "hol", holShort(BANK_BY_ID[h.of].name), bankIconOf(h.id)); if (h && h.obs) out[out.length - 1].obs = true; }   // a holiday in a break is the break's (Lief, chat 90)
     for (const e of at(i)) { if (!visible(e)) continue;
       if (e.pers) { const p = PERS.find(q => q.id === e.pers); add(i, "pers", p && p.named ? p.name : "Personal Reminder", null); }
-      else if (e.tier <= T_NAMES && !(e.bank && seen.has(BANK_BY_ID[e.bank].of))) add(i, OFFEV.has(i) && OFFEV.get(i).n === e.n ? "hol" : "ev", e.bank ? holShort(BANK_BY_ID[BANK_BY_ID[e.bank].of].name) : impName(e.n), iconFor(e)); }
+      else if (!inBrk(i) && e.tier <= T_NAMES && !(e.bank && h && BANK_BY_ID[e.bank].of === h.of)) add(i, OFFEV.has(i) && OFFEV.get(i).n === e.n ? "hol" : "ev", e.bank ? holShort(BANK_BY_ID[BANK_BY_ID[e.bank].of].name) : impName(e.n), iconFor(e)); }
     if (PART.has(i) && !PTO.has(i)) add(i, "part", "Part-day PTO", null, `${monDay(i)} · ${hrTxt(PART.get(i).h)}`); }
-  const span = (a, b) => a === b ? monDay(a) : `${monDay(a)} – ${monDay(b)}`, meets = r => r.b >= y0 && r.a < y1;
-  for (const r of preRuns().filter(meets)) add(Math.max(r.a, TL.a), "pre", preName(r), null, span(r.a, r.b));
-  for (const r of S.mand.list.filter(mandOk).map(r => ({ a: mandIdx(r.a), b: mandIdx(r.b), n: r.name })).filter(meets)) add(Math.max(r.a, TL.a), "leave", r.n, null, span(r.a, r.b));
-  const by = new Map(); for (const f of out.sort((p, q) => p.i - q.i)) { const o = by.get(f.i); if (!o) { by.set(f.i, f); continue; } o.n2 = [...(o.n2 || []), f.n]; o.w += ` · ${f.n}`; if (!o.ic) o.ic = f.ic; }   // one flag a day: its first name, the others after the date
+  for (const f of out.filter(f => f.obs)) { out = out.filter(g => g === f || g.n !== f.n || Math.abs(g.i - f.i) > 3); f.tip = `${f.n}, observed: ${dy(f.i)}`; }   // a holiday and its observed day are one flag, on the day off
+  const span = tlSpan, meets = r => r.b >= y0 && r.a < y1;
+  for (const r of preRuns().filter(meets)) add(Math.max(r.a, y0), "pre", preName(r), null, span(r.a, r.b));
+  for (const r of S.mand.list.filter(mandOk).map(r => ({ a: mandIdx(r.a), b: mandIdx(r.b), n: r.name })).filter(meets)) add(Math.max(r.a, y0), "leave", r.n, null, span(r.a, r.b));
+  const by = new Map(); for (const f of out.sort((p, q) => p.i - q.i)) { const o = by.get(f.i); if (!o) { by.set(f.i, f); continue; } o.tip += `\n${f.tip}`; o.more = (o.more || 0) + 1; if (!o.ic) o.ic = f.ic; }   // one flag a day
   return [...by.values()]; }
-function tlLanes(xs, W) { const left = []; let n = 0;   // xs in date order, W each one's width; returns each one's lane, 0 nearest the line
-  const lane = xs.map(() => 0); for (let k = xs.length - 1; k >= 0; k--) { let l = 0; while (left[l] !== undefined && xs[k] + W[k] > left[l]) l++; left[l] = xs[k]; lane[k] = l; n = Math.max(n, l + 1); } return { lane, n }; }
-function tlDraw() {
-  const y = TL.y, y0 = dayIndex(y, 0, 1), y1 = dayIndex(y + 1, 0, 1), P = TL.P = NARROW.matches ? 9 : 11, B = balance(), AC = accrual();
-  syncTitles(segments()); const brk = segments().filter(x => x.p.some(i => yearOf(i) === y));
-  TL.a = Math.min(y0 - 4, ...brk.map(x => x.a - 2)); TL.b = Math.max(y1 + 16, ...brk.map(x => x.b + 4));
-  const X = i => (i - TL.a) * P, over = x => x.p.some(i => B[yearOf(i)].left < 0 || AC.ahead.has(i));
-  // a holiday's own long weekend, with no PTO in it: a faint hill, no card, outside the totals
-  const free = []; for (let i = y0; i < y1; i++) if (holAt(i) && !brk.some(x => i >= x.a && i <= x.b)) { const [a, b] = streakAround(i); if (b - a > 1 && !free.some(x => x.a === a)) free.push({ a, b }); }
-  // the head: the year's totals, as PTO Calculations counts them
-  const nPto = nd(ptoDays().filter(i => yearOf(i) === y).reduce((n, i) => n + dayFrac(i), 0)), offD = brk.reduce((n, x) => n + x.b - x.a + 1, 0);
-  const st = (n, w, c = "") => `<span class="st ${c}"><span class="n">${n}</span><span class="l">${w}</span></span>`;
-  $("tl-sum").innerHTML = brk.length || nPto ? st(nPto, nPto === 1 ? "PTO day" : "PTO days") + st(offD, offD === 1 ? "day off" : "days off", "g") + st(brk.length, brk.length === 1 ? "break" : "breaks") + (brk.length ? st(mult(offD, nPto), "per PTO day") : "")
-    : `<span class="sub">No PTO days in ${y} yet. Your breaks will rise from this line.</span>`;
-  const ly = liveYears(); $("tl-h").textContent = ly.length > 1 ? "Timeline" : y + " Timeline"; $("tl-yp").innerHTML = ly.length > 1 ? ly.map(k => `<button type="button" data-y="${k}" aria-pressed="${k === y}">${k}</button>`).join("") : "";
-  // the rows: months, break cards, hills, the line, flags
-  const title = x => brkTitle(x).replace(/ Break$/, ""), wide = (n, c, lo, hi) => Math.max(lo, Math.min(hi, Math.round(n * c))), cw = brk.map(x => 76 + wide(title(x).length, 7.6, 112, 160)), cl = tlLanes(brk.map(x => X(x.a) + (x.b - x.a + 1) * P / 2), cw.map(w => w + 14)),
-    fl = tlFlags(y0, y1, brk), fw = fl.map(f => 26 + wide(Math.max(f.n.length * 1.05, f.w.length * .9), 6.8, 44, 168)), dl = tlLanes(fl.map(f => X(f.i) + P / 2), fw.map(w => w + 10)),
-    last = Math.max(0, ...brk.map((x, k) => X(x.a) + (x.b - x.a + 1) * P / 2 + cw[k] + 16), ...fl.map((f, k) => X(f.i) + fw[k] + 16)); TL.b = Math.max(TL.b, TL.a + Math.ceil(last / P)); const W = X(TL.b + 1);
-  const CH = 64, MH = 58, TH = 18, FH = 42, cards = Math.max(1, cl.n) * (CH + 12), rest = MH + cards + 10 + TH + 16 + Math.max(2, dl.n) * FH + 8, room = innerHeight - (NARROW.matches ? 218 : 178);
-  const hill = Math.max(56, Math.min(190, room - rest)), most = Math.max(9, ...brk.map(x => x.b - x.a + 1)), tall = x => Math.round(hill * (x.b - x.a + 3) / (most + 2));   // the longest break is the tallest hill, and the hills take the height there is
-  const up = Math.max(0, Math.min(room, 700) - rest - hill), H = rest + hill + up, Y = MH + cards + 10 + hill + Math.round(up * .6), FY = Y + TH + 16;
+function tlData(y) {   // what one plan shows in a year
+  const y0 = dayIndex(y, 0, 1), y1 = dayIndex(y + 1, 0, 1), B = balance(), AC = accrual(); syncTitles(segments());
+  const over = x => x.p.some(i => B[yearOf(i)].left < 0 || AC.ahead.has(i)), brk = segments().filter(x => x.p.some(i => yearOf(i) === y)).map(x => ({ ...x, n: x.b - x.a + 1, over: over(x), title: brkTitle(x).replace(/ Break$/, "") }));
+  const free = []; for (let i = y0; i < y1; i++) if (holAt(i) && !brk.some(x => i >= x.a && i <= x.b)) { const [a, b] = streakAround(i); if (b - a > 1 && !free.some(x => x.a === a)) free.push({ a, b, n: b - a + 1 }); }   // a holiday's own long weekend, with no PTO in it
+  return { y, y0, y1, brk, free, flags: tlFlags(y0, y1, brk), AC, pto: nd(ptoDays().filter(i => yearOf(i) === y).reduce((n, i) => n + dayFrac(i), 0)), off: brk.reduce((n, x) => n + x.n, 0) }; }
+// Labels stand at the right of their stems (at the left where the window ends), on at most `max` rows; no label covers another or a stem. Every label gets a
+// place first, as narrow as `lo` if it must, then widens into the room that is left; one with none joins the next label's hover. it: { x, w } in date order, w the
+// width it wants. Several widths are tried and the one that places the most, then shows the most, is kept.
+function tlPlace(it, W, max, lo) { let win = null;
+  const run = (cap, flipTop) => { const done = [], lost = [];
+    for (const q of it.slice().reverse()) { const want = Math.max(lo, Math.min(q.w, cap)); let best = null;
+      const free = L => !done.some(d => d.row < L && q.x > d.l - 2 && q.x < d.e + 2);   // its stem would run through a label nearer the line
+      for (let L = 0; L < max; L++) { if (!free(L)) continue; const w = Math.min(want, tlRoom(q, L, done, W)); if (w >= lo && (!best || w > best.w + 10)) best = { row: L, l: q.x, e: q.x + w, w, r: false }; if (best && best.w >= want) break; }
+      if ((!best || best.w < want) && q.x + q.w > W - 4) for (let k = 0; k < max; k++) { const L = flipTop ? max - 1 - k : k; if (!free(L) || done.some(d => (d.row === L && d.l < q.x + 2) || (d.row > L && d.x < q.x + 2))) continue; const w = Math.min(want, q.x - 4); if (w >= lo && (!best || w > best.w + 10)) { best = { row: L, l: q.x - w, e: q.x, w, r: true }; break; } }
+      if (best) done.push({ ...q, ...best }); else lost.push([q, done[done.length - 1]]); }
+    for (const q of done) if (q.w < q.full && !q.r) { const rest = done.filter(d => d !== q);   // one cut short moves to a row where it has more room
+      for (let L = 0; L < max; L++) { if (L === q.row || rest.some(d => d.row < L && q.x > d.l - 2 && q.x < d.e + 2)) continue; const w = Math.min(q.full, tlRoom(q, L, rest, W)); if (w > Math.max(q.w, Math.min(q.full, tlRoom(q, q.row, rest, W))) + 10) { q.row = L; q.w = w; q.e = q.l + w; } } }
+    for (const q of done) if (q.w < q.full) { if (!q.r) { q.w = Math.min(q.full, Math.max(q.w, tlRoom(q, q.row, done, W))); q.e = q.l + q.w; }
+      else { const lt = Math.max(4, ...done.filter(d => d !== q && (d.row === q.row ? d.x < q.x : d.row > q.row && d.x < q.x)).map(d => (d.row === q.row ? Math.max(d.e, d.x) : d.x) + 8)); q.w = Math.min(q.full, Math.max(q.w, q.x - lt)); q.l = q.x - q.w; } }
+    const score = done.length * 1000 + done.reduce((n, q) => n + 40 * Math.sqrt(q.w / q.full) - (q.w < q.full - 1 ? 10 : 0) - (q.w < q.full * .48 ? 40 : 0) - q.row, 0); if (!win || score > win.score) win = { score, done, lost }; };
+  it = it.map(q => ({ ...q, full: q.w })); for (const cap of [9999, 180, 140, 110, 85, 60, lo]) for (const top of [false, true]) run(cap, top);
+  for (const [q, near] of win.lost) if (near) { near.f.more = (near.f.more || 0) + 1 + (q.f.more || 0); near.f.tip = `${q.f.tip}\n${near.f.tip}`; }
+  return { list: win.done.reverse(), rows: Math.max(0, ...win.done.map(q => q.row + 1)) }; }
+const tlRoom = (q, L, done, W) => Math.min(W - 4, ...done.filter(d => d.x !== q.x && (d.row === L ? d.e > q.x : d.row > L && d.x > q.x)).map(d => (d.row === L ? Math.min(d.l, d.x) : d.x) - 8)) - q.x;   // the room right of a stem on row L
+// The look of a break over the line: a curve from its first day to its last. x and w in pixels, b the base line, h the height.
+function tlShape(x, w, b, h, brk) { const p = `M${x} ${b}C${x + w * .24} ${b} ${x + w * .22} ${b - h} ${x + w / 2} ${b - h}S${x + w * .76} ${b} ${x + w} ${b}`; return `<path class="f" d="${p}Z"/><path class="s" d="${p}"/>`; }
+const TL_ROW = 48, TL_FLAG = 22, TL_LINE = 18, TL_NUM = 38;   // a break's label is never narrower than its number
+const tlSpan = (a, b) => a === b ? monDay(a) : dateOf(a).getMonth() === dateOf(b).getMonth() ? `${monDay(a)}–${dateOf(b).getDate()}` : `${monDay(a)} – ${monDay(b)}`;
+const tlNum = q => { if (q.w < 84) { q.w = TL_NUM; if (q.r) q.l = q.x - q.w; } return q; };
+const tlUps = (D, X) => D.brk.map(x => { const sub = `${tlSpan(x.a, x.b)} · ${x.p.length} PTO`; return { f: { tip: "" }, b: x, sub, x: (X(x.a) + X(x.b + 1)) / 2, w: 56 + Math.max(tlW(TLF.b, x.title), tlW(TLF.d, sub)) }; });
+const tlDowns = (D, X) => D.flags.map(f => ({ f: { ...f }, x: (X(f.i) + X(f.i + 1)) / 2, w: 26 + (f.ic ? 18 : 12) + tlW(TLF.t, f.n + (f.more ? ` +${f.more}` : "")) + tlW(TLF.d, f.w) }));
+function tlTrack(D, W, X, top, hill, rowsUp, rowsDn) {   // one plan's line, its breaks over it and its flags under it; returns the parts and the height it takes
+  const P = TL.P, base = top + rowsUp * TL_ROW + 8 + hill, most = Math.max(9, ...D.brk.map(x => x.n)), tall = x => Math.round(hill * (x.n + 3) / (most + 3)), gap = P > 6 ? 1.5 : P > 2.5 ? .6 : .2;
+  let cells = ""; for (let i = TL.a; i <= TL.b; i++) { const c = PTO.has(i) ? "p" : PRE.has(i) ? "e" : holAt(i) ? "h" : MAND.has(i) ? "l" : dayOff(i) ? "o" : "w", q = i < D.y0 || i >= D.y1 || isPast(i) ? " past" : "", w = P - 2 * gap, r = P > 6 ? 2 : 1;
+    cells += `<rect class="tlday ${c}${q}" x="${X(i) + gap}" y="${base + 4.5}" width="${w}" height="${TL_LINE - 1}" rx="${r}"/>`; if (c === "w" && PART.has(i)) cells += `<rect class="tlday p${q}" x="${X(i) + gap}" y="${base + 4 + TL_LINE / 2}" width="${w}" height="${TL_LINE / 2 - .5}" rx="${r}"/>`; }
+  const hills = [...D.free, ...D.brk].map(x => `<g class="tlhill${!x.p ? " free" : x.over ? " over" : ""}">${tlShape(X(x.a), x.n * P, base, tall(x), x)}<title>${esc(x.p ? `${x.title}: ${monDay(x.a)} – ${monDay(x.b)}, ${plural(x.n, "day")} off, ${plural(x.p.length, "PTO day")}` : `Long weekend: ${monDay(x.a)} – ${monDay(x.b)}, ${plural(x.n, "day")} off, no PTO`)}</title></g>`).join("");
+  const up = tlPlace(tlUps(D, X), W, rowsUp, TL_NUM).list.map(tlNum).map(q => { const x = q.b, y = base - hill - 8 - TL_ROW * q.row - 40;
+    return `<li class="tlfl tlb${x.over ? " over" : ""}${isPast(x.b) ? " past" : ""}${q.r ? " rt" : ""}${q.w < 84 ? " num" : ""}" style="left:${q.l}px;top:${y}px;width:${q.w}px;--st:${base - tall(x) - y - 40}px"><div class="bx" title="${esc(`${x.title}: ${plural(x.n, "day")} off, ${q.sub}, ${mult(x.n, x.p.length)} per PTO day${q.f.tip}`)}"><span class="d">${x.n}<small>off</small></span><span class="tx"><span class="t">${esc(x.title)}</span><span class="w">${esc(q.sub)}</span></span></div></li>`; }).join("");
+  const dn = tlPlace(tlDowns(D, X), W, 3, 24).list.map(q => { const f = q.f, y = base + 4 + TL_LINE + 6 + TL_FLAG * q.row;
+    return `<li class="tlfl tld ${f.cls}${isPast(f.i) ? " past" : ""}${q.r ? " rt" : ""}${q.w < q.full - 1 ? " nd" : ""}${q.w < 46 ? " ico" : ""}" style="left:${q.l}px;top:${y}px;width:${q.w}px;--st:${6 + TL_FLAG * q.row}px"><div class="bx" title="${esc(f.tip)}"><span class="m">${f.ic ? svgIcon(f.ic) : ""}</span><span class="t">${esc(f.n)}${f.more ? ` +${f.more}` : ""}</span><span class="w">${esc(f.w)}</span></div></li>`; }).join("");
+  return { svg: hills + cells, up, dn, base, h: base + 4 + TL_LINE + 6 + rowsDn * TL_FLAG + 6 - top }; }
+const tlMin = () => $("tl-view").clientWidth / (TL.b - TL.a + 1), tlMax = () => $("tl-view").clientWidth / (NARROW.matches ? 62 : 92);   // the whole year; three months (two on a phone)
+function tlDraw(still) {
+  const v = $("tl-view"), D = TL.D = tlData(TL.y), { y, y0, y1, brk } = D; TL.y0 = y0; TL.y1 = y1; TL.a = Math.min(y0 - 2, ...brk.map(x => x.a - 1)); TL.b = Math.max(y1 + 2, ...brk.map(x => x.b + 1));
+  const lo = tlMin(), hi = Math.max(lo, tlMax()); TL.P = TL.view === "y" ? lo : TL.view === "3" ? hi : Math.min(hi, Math.max(lo, TL.P)); const P = TL.P, X = TL.X = i => (i - TL.a) * P, W = X(TL.b + 1);
+  const st = (n, w, c = "") => `<span class="st ${c}"><span class="n">${n}</span><span class="l">${w}</span></span>`, lw = D.free.length ? st(D.free.length, D.free.length === 1 ? "long weekend, no PTO" : "long weekends, no PTO") : "", ly = liveYears();
+  $("tl-sum").innerHTML = brk.length || D.pto ? st(D.pto, D.pto === 1 ? "PTO day" : "PTO days") + st(D.off, D.off === 1 ? "day off" : "days off", "g") + st(brk.length, brk.length === 1 ? "break" : "breaks") + (brk.length ? st(mult(D.off, D.pto), "per PTO day") : "") + lw : `<span class="sub">No PTO days in ${y} yet.</span>` + lw;   // the head: the year's totals, as PTO Calculations counts them
+  $("tl-h").textContent = ly.length > 1 ? "Timeline" : y + " Timeline"; $("tl-yp").innerHTML = ly.length > 1 ? ly.map(k => `<button type="button" data-y="${k}" aria-pressed="${k === y}">${k}</button>`).join("") : "";
+  $("tl-3").setAttribute("aria-pressed", P > hi - .01 && hi > lo); $("tl-12").setAttribute("aria-pressed", P < lo + .01); $("tl-in").disabled = P > hi - .01; $("tl-out").disabled = P < lo + .01; $("tl-3").textContent = NARROW.matches ? "2 Months" : "3 Months";
+  // the rows the whole year needs, the most any zoom does, are kept at every zoom, so the window holds its height
+  const vw = v.clientWidth, XY = i => (i - TL.a) * lo, MH = 46, room = innerHeight - (NARROW.matches ? 232 : 178), rows = (n, it, w) => Math.max(1, tlPlace(it(D, XY), vw, n, w).rows, tlPlace(it(D, X), W, n, w).rows), most3 = room < 400 ? 2 : 3;
+  const rowsUp = rows(most3, tlUps, TL_NUM), rowsDn = rows(3, tlDowns, 24), hill = Math.max(40, Math.min(170, room - MH - 8 - 4 - TL_LINE - 12 - rowsDn * TL_FLAG - rowsUp * TL_ROW));
+  const tr = tlTrack(D, W, X, MH, hill, rowsUp, rowsDn), H = MH + tr.h;
   let mo = ""; for (let d = dateOf(TL.a), m = new Date(d.getFullYear(), d.getMonth(), 1); ; m = new Date(m.getFullYear(), m.getMonth() + 1, 1)) {
-    const my = m.getFullYear(), mm = m.getMonth(), a = Math.max(TL.a, dayIndex(my, mm, 1)), b = Math.min(TL.b + 1, dayIndex(my, mm + 1, 1)); if (a > TL.b) break;
-    const inY = my === y, off = inY ? brk.reduce((n, x) => n + Math.max(0, Math.min(x.b + 1, b) - Math.max(x.a, a)), 0) : 0, pn = inY ? nd(ptoDays().filter(i => i >= a && i < b).reduce((n, i) => n + dayFrac(i), 0)) : 0;
-    mo += `<div class="tlmo${inY ? "" : " out"}" style="left:${X(a)}px;width:${X(b) - X(a)}px"><b>${inY ? MNAMES[mm] : (b - a) * P > 60 ? `${MSH[mm]} ${my}` : ""}</b>${off || pn ? `<span>${off ? plural(off, "day") + " off" : ""}${off && pn ? " · " : ""}${pn ? pn + " PTO" : ""}</span>` : ""}</div>`; }
-  let cells = ""; for (let i = TL.a; i <= TL.b; i++) { const c = PTO.has(i) ? "p" : PRE.has(i) ? "e" : holAt(i) ? "h" : MAND.has(i) ? "l" : dayOff(i) ? "o" : "w", q = i < y0 || i >= y1 || isPast(i) ? " past" : "";
-    cells += `<rect class="tlday ${c}${q}" x="${X(i) + 1.5}" y="${Y + .5}" width="${P - 3}" height="${TH - 1}" rx="2"/>`; if (c === "w" && PART.has(i)) cells += `<rect class="tlday p${q}" x="${X(i) + 1.5}" y="${Y + TH / 2}" width="${P - 3}" height="${TH / 2 - .5}" rx="2"/>`; }
-  const hills = [...free, ...brk].map(x => { const a = X(x.a), w = (x.b - x.a + 1) * P, h = tall(x), b = Y - 4, p = `M${a} ${b}C${a + w * .24} ${b} ${a + w * .22} ${b - h} ${a + w / 2} ${b - h}S${a + w * .76} ${b} ${a + w} ${b}`;
-    return `<g class="tlhill${!x.p ? " free" : over(x) ? " over" : ""}" data-x="${a}"><path class="f" d="${p}Z"/><path class="s" d="${p}"/></g>`; }).join("");
-  const g = id => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".62"/><stop offset="1" stop-opacity=".1"/></linearGradient>`;
-  const ol = brk.map((x, k) => { const n = x.b - x.a + 1, top = Y - 4 - hill - 10 - CH - cl.lane[k] * (CH + 12), bot = top + CH, cx = X(x.a) + n * P / 2, T = title(x), np = x.p.length;
-    return `<li class="tlfl tlb${over(x) ? " over" : ""}${isPast(x.b) ? " past" : ""}" style="left:${cx}px;top:${top}px;width:${cw[k]}px;--st:${Y - 4 - tall(x) - bot}px"><div class="bx" title="${esc(T)}"><span class="d">${n}<small>${n === 1 ? "day off" : "days off"}</small></span><span><span class="t">${esc(T)}</span><span class="w">${x.a === x.b ? monDay(x.a) : `${monDay(x.a)} – ${monDay(x.b)}`}</span><span class="w">${plural(np, "PTO day")} · ${mult(n, np)}</span></span></div></li>`; }).join("");
-  const ul = fl.map((f, k) => { const top = FY + dl.lane[k] * FH; return `<li class="tlfl tld ${f.cls}${isPast(f.i) ? " past" : ""}" style="left:${X(f.i) + P / 2}px;top:${top}px;width:${fw[k]}px;--st:${top + 22 - Y - TH - 2}px"><div class="bx" title="${esc([f.n, ...(f.n2 || [])].join(", "))}"><span class="m">${f.ic ? svgIcon(f.ic) : ""}</span><span class="tx"><span class="t">${esc(f.n)}</span><span class="w">${esc(f.w)}</span></span></div></li>`; }).join("");
-  const c = $("tl-c"); c.style.cssText = `width:${W}px;height:${H}px;--ty:${Y + TH / 2 - 5}px`;
-  c.innerHTML = `<div aria-hidden="true">${mo}</div><svg width="${W}" height="${H}" aria-hidden="true"><defs>${g("tl-g")}${g("tl-go")}</defs>${hills}${cells}</svg><div class="tlnow" id="tl-now"></div><ol aria-label="Breaks">${ol}</ol><ul aria-label="Holidays, events and reminders">${ul}</ul>`;
+    const my = m.getFullYear(), mm = m.getMonth(), a = Math.max(TL.a, dayIndex(my, mm, 1)), b = Math.min(TL.b + 1, dayIndex(my, mm + 1, 1)), w = (b - a) * P; if (a > TL.b) break;
+    const inY = my === y, off = inY ? brk.reduce((n, x) => n + Math.max(0, Math.min(x.b + 1, b) - Math.max(x.a, a)), 0) : 0, pn = inY ? nd(ptoDays().filter(i => i >= a && i < b).reduce((n, i) => n + dayFrac(i), 0)) : 0, N = w > 104 ? MNAMES[mm] : w > 46 ? MSH[mm] : MSH[mm][0];
+    mo += `<div class="tlmo${inY ? "" : " out"}${w < 104 ? " s" : ""}" style="left:${X(a)}px;width:${w}px"><b>${inY ? N : w > 84 ? `${MSH[mm]} ${my}` : ""}</b>${(off || pn) && w > 100 ? `<span>${off ? `${off} off` : ""}${off && pn ? " · " : ""}${pn ? pn + " PTO" : ""}</span>` : ""}</div>`; }
+  const c = $("tl-c"), g = id => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".62"/><stop offset="1" stop-opacity=".1"/></linearGradient>`;
+  c.style.cssText = `width:${W}px;height:${H}px;--ty:${tr.base + 4 + TL_LINE / 2 - 5}px`; c.classList.toggle("still", !!still);
+  c.innerHTML = `<div aria-hidden="true">${mo}</div><svg width="${W}" height="${H}" aria-hidden="true"><defs>${g("tl-g")}${g("tl-go")}</defs>${tr.svg}</svg><div class="tlnow" id="tl-now"></div><ol aria-label="Breaks">${tr.up}</ol><ul aria-label="Holidays, events and reminders">${tr.dn}</ul>`;
   // the year in small, with the part on screen framed
-  const N = y1 - y0, mr = (a, b, f, yy, h) => { a = Math.max(a, y0); b = Math.min(b, y1 - 1); return b < a ? "" : `<rect x="${a - y0}" y="${yy}" width="${b - a + 1}" height="${h}" fill="${f}"/>`; };
-  $("tl-map").innerHTML = `<svg viewBox="0 0 ${N} 24" preserveAspectRatio="none"><rect x="0" y="17" width="${N}" height="2" fill="var(--line)"/>${brk.map(x => { const h = 5 + 12 * tall(x) / hill, a = x.a - y0 - 1, w = x.b - x.a + 3; return `<path d="M${a} 18C${a + w * .24} 18 ${a + w * .22} ${18 - h} ${a + w / 2} ${18 - h}S${a + w * .76} 18 ${a + w} 18Z" fill="var(${over(x) ? "--ovr" : "--streak"})"/>`; }).join("")}${fl.filter(f => f.cls === "hol").map(f => mr(f.i, f.i, "var(--c-legal)", 17, 5)).join("")}</svg><div class="mls">${MSH.map(m => `<span>${m[0]}</span>`).join("")}</div><div class="fr" id="tl-fr"></div>`;
-  // the totals at each date: days off in breaks so far
-  TL.off = new Map(); let n = 0; for (let i = y0; i < y1; i++) { if (brk.some(x => i >= x.a && i <= x.b)) n++; TL.off.set(i, n); } TL.ac = AC; TL.y0 = y0; TL.y1 = y1; TL.X = X;
-  const v = $("tl-view"); v.classList.remove("tall"); v.classList.toggle("tall", v.clientHeight < H - 1);
-  TL.io?.disconnect(); TL.io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add("in"); TL.io.unobserve(e.target); } }, { root: v, rootMargin: "200% -24px 200% 400px" });
-  for (const e of c.querySelectorAll(".tlfl, .tlhill")) TL.io.observe(e);
+  const N = y1 - y0, mr = i => `<rect x="${i - y0}" y="17" width="1" height="5" fill="var(--c-legal)"/>`, most = Math.max(9, ...brk.map(x => x.n));
+  $("tl-map").innerHTML = `<svg viewBox="0 0 ${N} 24" preserveAspectRatio="none"><rect x="0" y="17" width="${N}" height="2" fill="var(--line)"/>${brk.map(x => `<g fill="var(${x.over ? "--ovr" : "--streak"})">${tlShape(x.a - y0 - 1, x.n + 2, 18, 4 + 12 * x.n / most)}</g>`).join("")}${BANK.filter(h => S.bank[h.id] && h.i >= y0 && h.i < y1).map(h => mr(h.i)).join("")}</svg><div class="mls">${MSH.map(m => `<span>${m[0]}</span>`).join("")}</div><div class="fr" id="tl-fr"></div>`;
+  TL.off = new Map(); let n = 0; for (let i = y0; i < y1; i++) { if (brk.some(x => i >= x.a && i <= x.b)) n++; TL.off.set(i, n); }   // days off in breaks so far
+  v.classList.remove("tall"); v.classList.toggle("tall", v.clientHeight < H - 1); v.classList.toggle("pan", W > v.clientWidth + 1);
+  const its = c.querySelectorAll(".tlfl, .tlhill"); TL.io?.disconnect(); if (still) { for (const e of its) e.classList.add("in"); return; }
+  TL.io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add("in"); TL.io.unobserve(e.target); } }, { root: v, rootMargin: "200% -24px 200% 400px" }); for (const e of its) TL.io.observe(e);
 }
-// The reading line crosses the window as the year scrolls: January 1 with the line at the left, December 31 at the right.
-function tlRead() { const v = $("tl-view"), mx = v.scrollWidth - v.clientWidth, f = mx > 0 ? Math.min(1, Math.max(0, v.scrollLeft / mx)) : 0, N = TL.y1 - TL.y0, i = Math.min(TL.y1 - 1, TL.y0 + Math.floor(f * N)), x = TL.X(TL.y0) + f * N * TL.P;
-  $("tl-now").style.transform = `translateX(${Math.min(x, TL.X(TL.y1) - 1)}px)`;
-  const r = TL.ac.at.get(i), d = dateOf(i), u = S.hrs.on ? " hours" : "", w = S.hrs.on ? 6 : 4;
-  const key = i + "|" + TL.y; if (TL.key !== key) { TL.key = key; $("tl-read").innerHTML = `<span class="dt">${DAYNAMES[d.getDay()]}, ${MSH[d.getMonth()]} ${d.getDate()}</span><span>Days off <b style="min-width:3ch">${TL.off.get(i)}</b></span>` + (r ? `<span>PTO${u} used <b style="min-width:${w}ch">${bal(r.used)}</b></span><span class="${r.v < 0 ? "ov" : ""}">PTO${u} left <b style="min-width:${w + 1}ch">${bal(r.v)}</b></span>` : ""); }
+// The line stands on one day and the foot gives that day's totals. It follows the mouse; the arrow keys move it; on a swipe it crosses the window with the year.
+function tlRead() { const v = $("tl-view"), mx = v.scrollWidth - v.clientWidth, N = TL.y1 - TL.y0, cl = i => Math.min(TL.y1 - 1, Math.max(TL.y0, i));
+  if (TL.mx !== null) TL.r = cl(TL.a + Math.floor((v.scrollLeft + TL.mx) / TL.P)); else if (TL.swipe && mx > 1) TL.r = cl(TL.y0 + Math.floor(v.scrollLeft / mx * N)); const i = TL.r;
+  $("tl-now").style.transform = `translateX(${TL.X(i) + TL.P / 2}px)`;
+  const r = TL.D.AC.at.get(i), d = dateOf(i), u = S.hrs.on ? " hours" : "", w = S.hrs.on ? 6 : 4;
+  $("tl-read").innerHTML = `<span class="dt">${DAYNAMES[d.getDay()]}, ${MSH[d.getMonth()]} ${d.getDate()}</span><span>Days off <b style="min-width:3ch">${TL.off.get(i)}</b></span>` + (r ? `<span>PTO${u} used <b style="min-width:${w}ch">${bal(r.used)}</b></span><span class="${r.v < 0 ? "ov" : ""}">PTO${u} left <b style="min-width:${w + 1}ch">${bal(r.v)}</b></span>` : "");
   const fr = $("tl-fr"), a = (v.scrollLeft / TL.P + TL.a - TL.y0) / N, b = a + v.clientWidth / TL.P / N, l = Math.max(0, a), q = Math.min(1, b); fr.style.left = l * 100 + "%"; fr.style.width = Math.max(0, q - l) * 100 + "%"; }
-const tlTo = i => { const v = $("tl-view"); v.scrollLeft = (i + .5 - TL.y0) / (TL.y1 - TL.y0) * (v.scrollWidth - v.clientWidth); };   // the reading line stands on that day
-function tlOpen() { const ly = liveYears(); TL.y = ly.find(y => YF.sug.has(y)) ?? ly[0]; TL.key = null; const w = $("tlwin"); w.showModal(); tlShow(); $("tl-view").focus({ preventScroll: true }); }
-function tlShow() { tlDraw(); TL.key = null; $("tl-view").scrollLeft = 0; if (TODAY_I > TL.y0 && TODAY_I < TL.y1) tlTo(TODAY_I); tlRead(); }   // a year under way opens at today
-{ const w = $("tlwin"), v = $("tl-view"), m = $("tl-map");
+const tlTo = i => { const v = $("tl-view"); v.scrollLeft = TL.X(i) + TL.P / 2 - v.clientWidth / 2; };
+// Zoom: k times closer (or a view, "3" or "y"), the day at px (from the view's left edge) keeping its place
+function tlZoom(k, px) { const v = $("tl-view"), at = px ?? (TL.r !== null && TL.X(TL.r) >= v.scrollLeft && TL.X(TL.r) <= v.scrollLeft + v.clientWidth ? TL.X(TL.r) - v.scrollLeft : v.clientWidth / 2), day = (v.scrollLeft + at) / TL.P, was = TL.P;
+  if (typeof k === "string") TL.view = k; else { TL.view = ""; TL.P *= k; const lo = tlMin(), hi = Math.max(lo, tlMax()); if (TL.P <= lo * 1.02) TL.view = "y"; else if (TL.P >= hi / 1.02) TL.view = "3"; }
+  if (typeof k !== "string" && ((TL.view === "y" && was <= tlMin() + .001) || (TL.view === "3" && was >= tlMax() - .001))) { TL.P = was; return; }
+  tlDraw(true); v.scrollLeft = day * TL.P - at; tlRead(); }
+function tlShow() { tlDraw(); const v = $("tl-view"); TL.mx = null; TL.swipe = false; TL.r = TODAY_I > TL.y0 && TODAY_I < TL.y1 ? TODAY_I : TL.y0; v.scrollLeft = 0; if (TL.r !== TL.y0) tlTo(TL.r); tlRead(); }   // a year under way opens at today
+function tlOpen() { const ly = liveYears(); TL.y = ly.find(y => YF.sug.has(y)) ?? ly[0]; $("tlwin").showModal(); tlShow(); $("tl-view").focus({ preventScroll: true }); }
+{ const w = $("tlwin"), v = $("tl-view"), m = $("tl-map"), px = e => e.clientX - v.getBoundingClientRect().left; let pend = null, drag = null, pin = null;
   $("calc-tl").addEventListener("click", tlOpen); w.querySelector(".win-x").addEventListener("click", () => w.close()); w.addEventListener("click", ev => { if (ev.target === w) w.close(); });
   $("tl-yp").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b || +b.dataset.y === TL.y) return; TL.y = +b.dataset.y; tlShow(); $("tl-yp").querySelector('[aria-pressed="true"]').focus(); });
-  v.addEventListener("scroll", tlRead, { passive: true });
-  v.addEventListener("wheel", ev => { if (ev.ctrlKey || ev.shiftKey || Math.abs(ev.deltaX) > Math.abs(ev.deltaY) || v.classList.contains("tall")) return; ev.preventDefault(); v.scrollLeft += ev.deltaY * (ev.deltaMode ? 32 : 1); }, { passive: false });   // a wheel turns the year sideways
-  const go = ev => { const r = m.getBoundingClientRect(); tlTo(TL.y0 - .5 + Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width)) * (TL.y1 - TL.y0)); };
+  $("tl-3").addEventListener("click", () => tlZoom("3")); $("tl-12").addEventListener("click", () => tlZoom("y")); $("tl-in").addEventListener("click", () => tlZoom(1.5)); $("tl-out").addEventListener("click", () => tlZoom(1 / 1.5));
+  v.addEventListener("scroll", () => tlRead(), { passive: true });
+  // the wheel (and a trackpad's pinch) zooms at the pointer; sideways, or with Shift, it moves along the year
+  v.addEventListener("wheel", ev => { if (ev.shiftKey || Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) { if (ev.shiftKey && !ev.deltaX) { ev.preventDefault(); v.scrollLeft += ev.deltaY; } return; }
+    ev.preventDefault(); pend = { k: (pend?.k || 1) * Math.exp(-ev.deltaY * (ev.deltaMode ? 32 : 1) * (ev.ctrlKey ? .01 : .0018)), x: px(ev) }; if (!pend.q) { pend.q = 1; requestAnimationFrame(() => { const p = pend; pend = null; if (p && w.open) tlZoom(p.k, p.x); }); } }, { passive: false });
+  // a mouse drags the year along; the line follows the mouse
+  v.addEventListener("pointerdown", ev => { if (ev.pointerType !== "mouse" || ev.button || !v.classList.contains("pan") || ev.offsetY > v.clientHeight) return; drag = { x: ev.clientX, s: v.scrollLeft }; v.setPointerCapture(ev.pointerId); v.classList.add("grab"); });
+  v.addEventListener("pointermove", ev => { if (ev.pointerType !== "mouse") return; TL.swipe = false; TL.mx = px(ev); if (drag) v.scrollLeft = drag.s - (ev.clientX - drag.x); tlRead(); });
+  const up = () => { drag = null; v.classList.remove("grab"); }; v.addEventListener("pointerup", up); v.addEventListener("pointercancel", up); v.addEventListener("pointerleave", () => { TL.mx = null; });
+  // two fingers zoom; one swipes (the browser's own scroll); a tap puts the line on a day
+  const gap = e => Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY), mid = e => (e.touches[0].clientX + e.touches[1].clientX) / 2 - v.getBoundingClientRect().left;
+  v.addEventListener("touchstart", ev => { TL.mx = null; TL.swipe = true; if (ev.touches.length === 2) { ev.preventDefault(); pin = { d: gap(ev) }; } }, { passive: false });
+  v.addEventListener("touchmove", ev => { if (!pin || ev.touches.length !== 2) return; ev.preventDefault(); const d = gap(ev), x = mid(ev); if (Math.abs(d / pin.d - 1) < .015) return; const k = d / pin.d; pin.d = d; tlZoom(k, x); }, { passive: false });
+  v.addEventListener("touchend", ev => { if (ev.touches.length < 2) pin = null; }); v.addEventListener("gesturestart", ev => ev.preventDefault());
+  v.addEventListener("click", ev => { if (ev.pointerType !== "touch") return; TL.swipe = false; TL.r = Math.min(TL.y1 - 1, Math.max(TL.y0, TL.a + Math.floor((v.scrollLeft + px(ev)) / TL.P))); tlRead(); });
+  v.addEventListener("keydown", ev => { const k = ev.key; if (ev.ctrlKey || ev.metaKey || ev.altKey) return; if (k === "+" || k === "=") { ev.preventDefault(); return tlZoom(1.5); } if (k === "-") { ev.preventDefault(); return tlZoom(1 / 1.5); }
+    const st = { ArrowRight: 1, ArrowLeft: -1, PageDown: 30, PageUp: -30, Home: -999, End: 999 }[k]; if (!st) return; ev.preventDefault(); TL.mx = null; TL.swipe = false; TL.r = Math.min(TL.y1 - 1, Math.max(TL.y0, TL.r + st)); const x = TL.X(TL.r); if (x < v.scrollLeft + 24 || x > v.scrollLeft + v.clientWidth - 24) tlTo(TL.r); tlRead(); });
+  const go = ev => { const r = m.getBoundingClientRect(); TL.mx = null; TL.swipe = false; TL.r = Math.min(TL.y1 - 1, TL.y0 + Math.floor(Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width)) * (TL.y1 - TL.y0))); tlTo(TL.r); tlRead(); };
   m.addEventListener("pointerdown", ev => { m.setPointerCapture(ev.pointerId); go(ev); }); m.addEventListener("pointermove", ev => { if (m.hasPointerCapture(ev.pointerId)) go(ev); });
-  addEventListener("resize", () => { if (!w.open) return; const f = v.scrollLeft / TL.P; tlDraw(); TL.key = null; v.scrollLeft = f * TL.P; tlRead(); }); }
+  addEventListener("resize", () => { if (w.open) tlZoom(TL.view || 1); }); }
 $("title-a").addEventListener("click", ev => { ev.preventDefault(); location.reload(); });   // PTO-401 (Lief, chat 87): reload where the page is served
 $("about-ver").textContent = BUILD;   // PTO-369 (Lief, chat 79): the version in About   // PTO-320: opens on PTO Request Details
 let REQ_FROM = null;
