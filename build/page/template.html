@@ -725,8 +725,11 @@ body:not(.xp) .day.part .ics, body:not(.xp) .day.part .pbag { display: none; }
 .unitp button:hover { color: var(--ink); } .unitp button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; border-radius: 999px; }
 .hrow { display: flex; align-items: center; gap: 14px; margin-top: 2px; font-size: 12px; color: var(--muted); } .hrow label { display: inline-flex; align-items: center; gap: 6px; } .hrow label[hidden] { display: none; }
 .hrow input { box-sizing: border-box; width: 40px; height: 20px; padding: 0; text-align: center; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--ink); font-family: var(--f-body); font-size: 12px; font-weight: 700; }
-.hubr { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 14px; margin-top: 1px; } .hubr .hrow { margin-top: 0; gap: 10px; min-width: 0; } .strip .hubr ~ #accf > .divlab { margin-top: 2px; }
-.ubrow label { white-space: nowrap; } .ubrow input { width: 50px; } .ubrow input::placeholder { color: var(--muted); font-weight: 500; opacity: 1; } #ub-say { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .hrow:not([hidden]) + .ubrow #ub-say { display: none; }   /* PTO-038: in Hours the line is shared and its hover says the rest */
+.hrow:not([hidden]) ~ #accf > .divlab { margin-top: 2px; }
+/* PTO-038 (Lief, chat 90): the head of the drop: Carryover, a box a year, and Use by directly under the first box */
+.strip .carryg.mgrp { display: grid; grid-template-columns: 64px 92px 92px minmax(0, 1fr); grid-template-rows: auto auto auto; align-items: center; gap: 4px 8px; padding: 4px 0 10px; margin-bottom: 10px; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--muted); } .strip .carryg.mgrp.none { display: none; }
+.strip .carryg.mgrp .cell { grid-row: 2; width: 92px; } .strip .carryg .cpl { grid-row: 2; grid-column: 1; font-weight: 600; } .strip .carryg .ub { grid-row: 3; } .strip .carryg .cyr { grid-row: 1; font: 600 11px/1.2 var(--f-data); text-align: center; color: var(--ink); } .strip .carryg .y0 { grid-column: 2; } .strip .carryg .y1 { grid-column: 3; }
+.ubc { grid-row: 3; grid-column: 2; } .ubc input { box-sizing: border-box; width: 92px; height: 28px; padding: 0; text-align: center; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--ink); font-family: var(--f-body); font-size: 12px; font-weight: 700; } .ubc input::placeholder { color: var(--muted); font-weight: 500; opacity: 1; } .ubc input[aria-invalid="true"] { border-color: var(--warn); } #ub-say { grid-row: 3; grid-column: 3 / -1; line-height: 1.25; }
 .hrow input[aria-invalid="true"] { border-color: var(--warn); }
 /* the hours of one day: the menu's surface (pattern 42) at the cell */
 .hrpop { position: fixed; z-index: 60; box-sizing: border-box; width: 232px; padding: 12px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 8px 24px rgba(0,0,0,.14); }
@@ -957,8 +960,8 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .tlmo b { display: block; font: 700 15px/1.2 var(--f-display); } .tlmo span { font-size: 12px; line-height: 1.2; color: var(--muted); } .tlmo.out { background: none; } .tlmo.out b { color: var(--muted); font-weight: 500; } .tlmo.s { padding-left: 5px; } .tlmo.s b { font-size: 13px; }
 .tlday { stroke: none; fill: var(--surface); } .tlday.w { stroke: var(--line); stroke-width: 1; } .tlday.o { fill: var(--off-hatch); } .tlday.h { fill: var(--c-legal); } .tlday.p { fill: var(--pto); } .tlday.e { fill: var(--pre); } .tlday.l { fill: var(--leave); } .tlday.past { opacity: .45; }
 .tlhill { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); transition: transform .7s cubic-bezier(.2, .8, .25, 1); } .tlhill.in { transform: none; }
-.tlhill .f { fill: url(#tl-g); } .tlhill.over .f { fill: url(#tl-go); } .tlhill .s { fill: none; stroke: var(--streak); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .tlhill.free .f { opacity: .42; } .tlhill.free .s { opacity: .5; stroke-width: 1.5; } .tlhill.over .s { stroke: var(--ovr-ed); }
-#tl-g stop { stop-color: var(--streak); } #tl-go stop { stop-color: var(--ovr); }
+.tlbar.p { fill: url(#tl-gp); } .tlbar.o { fill: url(#tl-go); } .tlbar.f { fill: url(#tl-gf); } .tlbar.v { fill: var(--ovr); stroke: var(--ovr-ed); stroke-width: 1; } .tlbar.v.thin { stroke: none; }
+#tl-gp stop, #tl-go stop, #tl-gf stop { stop-color: var(--streak); }
 .tlfl { position: absolute; box-sizing: border-box; --tc: var(--c-legal); opacity: 0; transition: opacity .45s .15s, transform .55s .15s cubic-bezier(.2, .8, .25, 1); } .tlfl.in { opacity: 1; transform: none !important; }
 .tlc.still .tlfl, .tlc.still .tlhill { transition: none; }
 .tlfl::before { content: ""; position: absolute; left: 0; width: 1px; background: var(--tc); opacity: .6; } .tlfl.rt::before { left: auto; right: 0; }
@@ -1018,7 +1021,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 /* PTO-389 (Lief, chats 84 and 85): PTO Days' four boxes are one width, 6px apart, in the settings row's one pill look (below); the
    - and + sit inside Available's and Carryover's boxes, either side of the figure, 18px each, unbordered. Rows: the year line (a second
    year only), the boxes, the labels under them. */
-.strip .mgrp { gap: 0 6px; grid-template-rows: auto 28px auto; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.strip .mgrp { gap: 0 6px; grid-template-rows: auto 28px auto; grid-template-columns: repeat(3, minmax(0, 1fr)); } .strip .mgrp.c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }   /* PTO-038 (Lief, chat 90): three boxes; Carryover is the fourth on a starting date only, where it is the balance on that date */
 .strip .mgrp .myr { grid-row: 1; grid-column: 1 / -1; }
 .strip .mgrp .cell { grid-row: 2; box-sizing: border-box; height: 28px; padding: 0; }
 .strip .mgrp .cell.entry { flex-direction: row; align-items: stretch; gap: 0; }
@@ -1238,18 +1241,17 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
   <div class="strip" id="strip" role="region" aria-label="Your PTO settings">
       <!-- PTO-303 (Lief, chat 66): its accrual fold is PTO Accruals in Advanced. PTO-371 (Lief, chat 82): PTO Days heads the Basic tab -->
       <details class="panel" id="p-days" open>
-        <summary><h2 class="ph"><span class="pht" data-tip="How much PTO do you have? Enter the days or hours you have available and any carryover. If PTO is only available the more days you work, click Accruals"><span id="h-days">PTO Balance</span></span><span class="sctl phr"><span class="unitp" role="group" aria-label="Count PTO in"><button type="button" id="u-days" aria-pressed="true" title="Count PTO in whole days">Days</button><button type="button" id="u-hours" aria-pressed="false" title="Count PTO in hours. Right-click a workday (press and hold on a phone) to use part of it">Hours</button></span><button type="button" class="sdef" id="pdef" title="Reset PTO Days: clear every PTO day on the calendar, and put Available, Carryover and Days to Use back as the page opens">Reset</button></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht" data-tip="How much PTO do you have? Enter the days or hours you have available. Open the line below for any carryover and, if PTO is only available the more days you work, for Accruals"><span id="h-days">PTO Balance</span></span><span class="sctl phr"><span class="unitp" role="group" aria-label="Count PTO in"><button type="button" id="u-days" aria-pressed="true" title="Count PTO in whole days">Days</button><button type="button" id="u-hours" aria-pressed="false" title="Count PTO in hours. Right-click a workday (press and hold on a phone) to use part of it">Hours</button></span><button type="button" class="sdef" id="pdef" title="Reset PTO Days: clear every PTO day on the calendar, and put Available, Carryover and Days to Use back as the page opens">Reset</button></span></h2></summary>
         <div class="meter" id="meter" role="group" aria-label="PTO balance"></div>
         <!-- PTO-050 (Lief, chat 88): shown in Hours: the hours of a workday, and on a 9/80 those of its short day -->
-        <div class="hubr"><!-- PTO-038 (Lief, chat 90): the last day to use the carryover -->
         <div class="hrow" id="hrow" hidden><label>Hours per day <input type="text" id="hr-len" inputmode="decimal" maxlength="5" autocomplete="off"></label><label id="hr-shortl" hidden><span id="hr-shortn">Friday</span> <input type="text" id="hr-short" inputmode="decimal" maxlength="5" autocomplete="off"></label></div>
-        <div class="hrow ubrow" id="ubrow"><label>Use carryover by <input type="text" id="ub-in" inputmode="numeric" maxlength="5" placeholder="mm/dd" autocomplete="off"></label><span id="ub-say" role="status"></span></div>
-        </div>
         <p class="pnote" id="pin-startn" hidden></p>
         <!-- PTO-390 (Lief, chat 84): PTO Accruals is a fold of PTO Days, as Other Shifts and the year holidays (a panel in Advanced until v2.0.c) -->
         <details class="oshift" id="accf">
-          <summary class="divlab" title="Click to show or hide Accruals"><span id="accf-l">Accruals Off</span></summary>
+          <summary class="divlab" title="Click to show or hide Carryover and Accruals"><span id="accf-l">Carryover 0 · Accruals Off</span></summary>
         <div class="drop">
+          <!-- PTO-038 (Lief, chat 90): Carryover out of the crowded row, its last day right under it once there is a figure -->
+          <div class="carryg mgrp" id="carryg"><span class="cpl" id="carry-l">Carryover</span><span class="cpl ub" id="ub-l" hidden>Use by</span><span class="ubc" id="ubrow" hidden><input type="text" id="ub-in" inputmode="numeric" maxlength="5" placeholder="mm/dd" autocomplete="off" aria-label="Use the carryover by, month and day"></span><span id="ub-say" role="status"></span></div>
           <div id="pin-acc">
             <div class="spills pin-cad" role="group" aria-label="Accrual and how often you are paid">
               <button type="button" id="pc-semi" title="Paid on the 15th and the last day of each month, or the business day before a weekend or Federal holiday">Semi-monthly</button>

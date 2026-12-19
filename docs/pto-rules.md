@@ -197,7 +197,7 @@ Reminder day outranked everything but the days used.
 
 | # | Rule |
 |---|---|
-| H1 | PTO Balance counts in Days (the default) or Hours. A workday is 8 hours until typed, 1 to 24 in quarter hours; on a 9/80 it is 9, and a second field holds the short day (the workday that is off the other week), 8. |
+| H1 | PTO Balance counts in Days (the default) or Hours. **The page opens in Days**, a plan left in Hours included (Lief, chat 90); its figures stay as typed. A workday is 8 hours until typed, 1 to 24 in quarter hours; on a 9/80 it is 9, and a second field holds the short day (the workday that is off the other week), 8. |
 | H2 | **The unit typed stays.** A figure typed in hours is kept in hours and one typed in days in days; the other follows the hours of a day. **In Hours every amount is rounded to the nearest quarter hour** (Lief, chat 89): a figure as it is typed, and what has accrued by a day, so the figures shown add up and a year still brings its whole amount. The accrual rate of a payday alone stays exact (3.333). In Days the balance is exact, shown to hundredths. The accrual forecast is exact too, in Days as in Hours (PTO-422, Lief, chat 89, "Keep the rule"): a day is covered by what is in hand on its own date, that date's payday included, or it is ahead of accrual (in Days the forecast rounded to whole days until v2.0.v). |
 | H3 | In Hours each day costs its own hours. In Days a whole day costs 1 and a part day its share. Cards, PTO Calculations and the Event Plan read in days in both; the balance, accrual rate, payday balances, Auto Maxxer's slider (whole-day steps) and the HR Request read in hours. |
 | H4 | **A part day** is set in Hours by a right click on a workday from today on (the menu key; a press and hold on a phone), in quarter hours; reminder and event days included, pre-approved days not. A whole PTO day cut to hours is released first, as K2 to K5. |
@@ -214,14 +214,14 @@ Cases H1 to H7 of `tools/tests/page.js` pin these.
 
 | # | Rule |
 |---|---|
-| L1 | PTO Balance holds one date, month and day, "Use carryover by". Blank (the default) the carryover keeps, as before. It stands for each year's Carryover; a plan that starts after it in a year has none that year. |
+| L1 | Carryover is in the fold with Accruals, and the fold's line reads both while closed ("Carryover 5 by 03/31 · Accruals Off"); on a starting date it is the balance on that date and stands in the row. Under the Carryover box, once there is a figure, "Use by" holds one date, month and day. Blank (the default) the carryover keeps, as before. It stands for each year's Carryover; a plan that starts after it in a year has none that year. |
 | L2 | **PTO on or before the date uses the carryover first**, Pre-approved and part days with it. What is left of the carryover goes the day after. |
 | L3 | **What later PTO can use is the balance less the carryover that goes unused.** Beyond it the year is over its balance, and every rule and color of that applies (cards, box, Part days, Timeline). A step of a card on or before the date is paid from the carryover still unused. |
-| L4 | Remaining counts the carried days still to use until the date has gone by, then no longer; over the balance it reads the shortfall. The line by the date says how many are still to use. |
+| L4 | Remaining counts the carried days still to use until the date has gone by, then no longer; over the balance it reads the shortfall. The words by the date say how many are still to use. |
 | L5 | The calendar's last day to use it has a band, "3 expire", in the place of a payday's balance if it is one. A day's hover, the paydays and the Timeline read the balance without them from the day after. |
 | L6 | Auto Maxxer is unchanged: it does not seek the carried days. It plans within L3, so it never places a day that the unused carryover would have to pay for. |
 
-Case L1 of `tools/tests/page.js` pins these.
+Cases L1 and L2 of `tools/tests/page.js` pin these. The Timeline (PTO-048) marks the exact days past the balance, where a card is over with its whole year (case M1).
 
 ## 8. The cases
 
