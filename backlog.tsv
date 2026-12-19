@@ -23,6 +23,9 @@ PTO-407	UX	2.0		Done	backlog	Advanced, Calendar: more space between the title an
 PTO-408	UX	2.0		Done	backlog	Advanced, Blackout Dates: more space between the title and the pills and between the pills and the fields; the fields the PTO Days field's shape and style; Teacher or Manufacturer shows only the year picked (now both 2027 and 2028)				Lief, chat 87: added			
 PTO-409	UX	2.0		Done	backlog	Advanced, Personal Reminders: the field the PTO Days field's shape and style; the helper subtext becomes a tooltip				Lief, chat 87: added			
 PTO-424	UX	2.0		In progress	backlog	Phone: a break's box in PTO Maxxer is cut 6px at its left edge							
+PTO-427	UX	2.0		Open	backlog	PTO-048B: the Timeline's breaks clickable: show a break's days, there or in a window of their own (evaluate)				Lief, chat 90: an optional addition to PTO-048, for evaluation	G3 Sharing and output		
+PTO-428	UX	2.0		Open	backlog	PTO-048C: the Timeline's holiday labels clickable: show the PTO Maxxer options of that holiday (evaluate)				Lief, chat 90: an optional addition to PTO-048, for evaluation	G3 Sharing and output		
+PTO-429	UX	2.0		Open	backlog	PTO-048D: plan from the Timeline: pick new dates, Auto Maxxer's controls, Day details with the outside links for a holiday or a date, and the like (evaluate)				Lief, chat 90: an optional addition to PTO-048, for evaluation	G3 Sharing and output		
 PTO-035	Planner	2.1		Open	v2_3_features	Personal-date types + styling	Medium	Medium	S2	Birthday/anniversary/remembrance; quieter remembrance ring.	G6 Interaction	Low-Med	Medium
 PTO-056	UX	2.1		Open	v2_3_features	Optional guided first-run path over the dense grid	Low-Med	Medium	NEW8	Harvested from ptomaximizer (PTO-051, chat 7).	G7 Onboarding, accessibility and look	Medium	Medium
 PTO-150	Export	2.1		Open	v2_3_features	My plan PDF as a formatted plan with boxes and drawings	Medium	High		Lief, chat 30	G3 Sharing and output	Medium	Medium
