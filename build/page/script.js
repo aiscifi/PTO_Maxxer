@@ -310,9 +310,12 @@ const dayFrac = i => PTO.has(i) ? 1 : PART.has(i) ? PART.get(i).h / lenOf(i) : 0
 const bal = v => numShow(S.hrs.on ? v * dayLen() : v), balAmt = v => plural(+bal(v), S.hrs.on ? "hour" : "day"), hrTxt = h => plural(nd(h), "hour");
 const usedIn = y => sumOf(ptoDays().filter(i => yearOf(i) === y), dayCost);
 const preIn = y => sumOf([...PRE].filter(i => yearOf(i) === y), wholeCost);
+// PTO-050 (Lief, chat 89): "All hours should be rounded to the nearest .25 value." In Hours every amount that enters the ledger (a typed figure, what has
+// accrued by a day) is rounded here to a quarter hour, so the figures shown add up. Not rounded again as RN does: a day's cost must compare exactly.
+const qh = h => Math.round(h * 4 + 1e-6) / 4, hq = v => S.hrs.on ? qh(v * dayLen()) / dayLen() : v;
 const RB = RN;   // PTO-422 (Lief, chat 89, "Keep the rule"): the accrual forecast is exact in Days as in Hours (whole days in Days until v2.0.v), so a day is covered by what is in hand that date or is ahead
 function balIn(y, k) {
-  const v = S.bal[y][k]; if (v !== null) return S.bal[y][k + "H"] ? v / dayLen() : v;
+  const v = S.bal[y][k]; if (v !== null) return hq(S.bal[y][k + "H"] ? v / dayLen() : v);
   const x = YEARS.indexOf(y);
   if (k === "grant" && x && startScaled(YEARS[x - 1]) !== null) return startScaled(YEARS[x - 1]);
   return k === "carry" || !x ? META.defaults[k] : balIn(YEARS[x - 1], "grant");
@@ -332,9 +335,9 @@ function balance() {
 // that date with no PTO taken: granted, everything is already in the balance and nothing is still to come.
 const startYear = () => ST === null ? null : yearOf(ST);
 const startPays = () => payDays(startYear()).filter(p => p > ST).length;   // a payday on the start date is already in the balance
-const startEst = k => { const y = startYear(), n = payDays(y).length, g = balIn(y, "grant"), acc = S.pin.mode === "accrued", later = acc && n ? g * startPays() / n : 0;
+const startEst = k => { const y = startYear(), n = payDays(y).length, g = balIn(y, "grant"), acc = S.pin.mode === "accrued", later = acc && n ? hq(g * startPays() / n) : 0;
   return k === "per" ? later : balIn(y, "carry") + g - later; };
-const startVal = k => S.start[k] !== null ? (S.start[k + "H"] ? S.start[k] / dayLen() : S.start[k]) : startEst(k);
+const startVal = k => S.start[k] !== null ? hq(S.start[k + "H"] ? S.start[k] / dayLen() : S.start[k]) : startEst(k);
 const startBal = () => startVal("bal"), startPer = () => startVal("per");
 // Lief, chat 30: once the days still to come are typed for the start year, the next year's days follow from them
 // until it is given its own: the same rate over a whole year, to the nearest whole day. The part of the year left
@@ -373,14 +376,14 @@ function accrual() {
   const ys = startYear();
   for (const y of liveYears()) {
     const from = y === ys, days = new Set(payDays(y)), n = from ? startPays() : days.size, g = from ? startPer() : balIn(y, "grant"), c = from ? startBal() : balIn(y, "carry");
-    let k = 0, u = 0;
+    let k = 0, u = 0, was = c;
     for (let i = from ? ST : dayIndex(y, 0, 1), b = dayIndex(y + 1, 0, 1); i < b; i++) {
       const p = days.has(i) && !(from && i === ST); if (p) k++;   // a payday on the start date is already in the balance
       const t = PTO.has(i) || PART.has(i); if (t || PRE.has(i)) u += dayCost(i);
-      const got = c + (acc ? (n ? g * k / n : 0) : g), v = RB(got - u);
+      const got = c + (acc ? (n ? hq(g * k / n) : 0) : g), v = RB(got - u);
       if (acc && t && v < 0) ahead.add(i);
       if (p) pay.set(i, { v, got, used: u });
-      at.set(i, { v, used: u, add: acc && p && n ? g / n : 0 });   // PTO-423: the same figures on any day; add: what that day's payday brings
+      at.set(i, { v, used: u, add: acc && p ? RN(got - was) : 0 }); was = got;   // PTO-423: the same figures on any day; add: what that day's payday brings
     }
   }
   return { pay, ahead, at, acc };
@@ -440,7 +443,7 @@ function buildInputs() {
       const inp = document.createElement("input"); inp.type = "text"; inp.inputMode = "decimal"; inp.maxLength = 6; inp.autocomplete = "off";
       // an empty box is "not entered", which puts the default back
       // PTO-132: on the start year's row the two boxes hold the period's figures, not the year's
-      inp.addEventListener("input", () => { const t = inp.value.trim(), v = parseFloat(t), val = t === "" || isNaN(v) ? null : Math.min(balMax(), Math.max(0, v));
+      inp.addEventListener("input", () => { const t = inp.value.trim(), v = parseFloat(t), val = t === "" || isNaN(v) ? null : Math.min(balMax(), Math.max(0, S.hrs.on ? qh(v) : v));
         const o = y === startYear() ? S.start : S.bal[y], f = o === S.start ? (k === "grant" ? "per" : "bal") : k; o[f] = val; if (val !== null && S.hrs.on) o[f + "H"] = true; else delete o[f + "H"]; ptoChanged(); });
       inp.addEventListener("keydown", e => { if (e.key === "Enter") inp.blur(); });
       inp.addEventListener("blur", () => renderInputs());
@@ -469,7 +472,7 @@ function buildInputs() {
     ri.addEventListener("change", () => { const v = ri.value.trim(), r = Number(v), from = y === startYear(), n = from ? startPays() : payDays(y).length;
       if (!v) { ri.removeAttribute("aria-invalid"); renderInputs(); return; }
       if (!(r >= 0) || r * n > balMax()) { ri.setAttribute("aria-invalid", "true"); ri.title = S.hrs.on ? "Enter the hours you earn on each payday, such as 3.33" : "Enter the days you earn on each payday, such as 0.42"; return; }
-      const d = Math.round(r * n * 100) / 100, o = from ? S.start : S.bal[y], f = from ? "per" : "grant"; o[f] = d; if (S.hrs.on) o[f + "H"] = true; else delete o[f + "H"];
+      const d = S.hrs.on ? qh(r * n) : Math.round(r * n * 100) / 100, o = from ? S.start : S.bal[y], f = from ? "per" : "grant"; o[f] = d; if (S.hrs.on) o[f + "H"] = true; else delete o[f + "H"];
       ri.removeAttribute("aria-invalid"); ptoChanged(); });
     ri.addEventListener("blur", () => { if (!ri.hasAttribute("aria-invalid")) renderInputs(); });
   }
@@ -480,7 +483,7 @@ $("u-days").addEventListener("click", ev => { ev.preventDefault(); hrsSet(false)
 for (const [id, k] of [["hr-len", "len"], ["hr-short", "short"]]) { const inp = $(id);
   inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); inp.blur(); } }); inp.addEventListener("focus", () => inp.select()); inp.addEventListener("mouseup", e => e.preventDefault());
   inp.addEventListener("change", () => { const v = inp.value.trim(), n = Number(v); if (v && !(n >= 1 && n <= 24)) { inp.setAttribute("aria-invalid", "true"); inp.title = "Enter 1 to 24 hours"; return; }
-    S.hrs[k] = v ? Math.round(n * 2) / 2 : null; inp.removeAttribute("aria-invalid"); ptoChanged(); scnKeep(); });
+    S.hrs[k] = v ? qh(n) : null; inp.removeAttribute("aria-invalid"); ptoChanged(); scnKeep(); });
   inp.addEventListener("blur", () => { if (!inp.hasAttribute("aria-invalid")) renderHrs(); }); }
 function renderHrs() { const H = S.hrs, two = is980(), act = document.activeElement; $("u-days").setAttribute("aria-pressed", !H.on); $("u-hours").setAttribute("aria-pressed", H.on);
   $("hrow").hidden = !H.on; $("hr-shortl").hidden = !two;
@@ -1330,12 +1333,13 @@ function refreshYear() {
       if (len >= 3) { for (let k = a; k <= b; k++) inStreak.add(k); streakFirst.set(a, len); }
       i = b + 1; } else i++;
   }
-  const pay1 = v => String(Math.round(Math.abs(v) * (S.hrs.on ? dayLen() : 1) * 10) / 10);   // PTO-050: a payday's balance, to a tenth: the band is narrow
+  const pay1 = v => S.hrs.on ? bal(Math.abs(v)) : String(Math.round(Math.abs(v) * 10) / 10);   // PTO-050: a payday's balance: quarter hours, or tenths of a day: the band is narrow
   const AC = accrual();   // PTO-095: paydays, and when accrued the PTO days ahead of accrual
   for (const [i, btn] of [...CELLS, ...GHOST]) {
     const bk = holAt(i), cls = ["day"], pd = AC.pay.get(i), pv = pd ? pd.v : undefined, ah = AC.ahead.has(i);
     if (pd) cls.push("pay"); if (ah) cls.push("ahead");
-    { const v = !pd ? "" : pv < 0 ? `${pay1(pv)} short` : `${pay1(pv)} left`; if (btn._p !== v) { btn._p = v; btn.children[4].textContent = v; btn.children[4].className = "pchip" + (pd && pv < 0 ? " r" : ""); } }
+    { const v = !pd ? "" : pv < 0 ? `${pay1(pv)} short` : `${pay1(pv)} left`; if (btn._p !== v) { btn._p = v; const c = btn.children[4], [n, w] = v.split(" "); c.replaceChildren(); if (v) { const m = document.createElement("i"), u = document.createElement("i"); m.className = "pm"; m.textContent = w === "short" ? "-" : ""; u.className = "pw"; u.textContent = " " + w; c.append(m, n, u); }
+        c.className = "pchip" + (pd && pv < 0 ? " r" : "") + (v ? " l" + Math.min(12, Math.max(8, v.length)) : ""); } }   // PTO-050: the word goes where the band is too narrow for it (l8 to l12: the characters), and a shortfall then has a minus
     // PTO-423 (Lief, chat 88): a hover on a day reads what is used and what remains as of that day, in the unit on screen
     const as = AC.at.get(i), left = as && (as.v < 0 ? `${balAmt(-as.v)} short` : `${balAmt(as.v)} remaining`);
     const asNote = !as || btn._ghost ? "" : `${ah ? "\nPTO ahead of accrual" : ""}${pd ? "\nPayday" + (as.add ? `: ${balAmt(as.add)} added` : "") : ""}\n${balAmt(as.used)} used, ${left}`;
@@ -1373,16 +1377,16 @@ $("year").addEventListener("click", ev => {
 
 // ---------- PTO-050 (Lief, chat 88): part days ----------
 // In Hours, a right click on a workday from today on (the menu key, or a press and hold on a phone) opens the hours of that day: a count
-// in half hours, the whole day, or none. Nothing changes until one is pressed. A whole PTO day cut to hours is released as a click would.
+// in quarter hours, the whole day, or none. Nothing changes until one is pressed. A whole PTO day cut to hours is released as a click would.
 let HR_HELD = false, HR_I = null;
 const hrAble = b => b && S.hrs.on && !b._ghost && YS.has(yearOf(+b.dataset.i)) && isWork(+b.dataset.i);
 function hrPopShut(back) { const w = $("hrpop"); if (w.hidden) return; w.hidden = true; const c = CELLS.get(HR_I); HR_I = null; if (back && c) c.focus({ preventScroll: true }); }
 function hrPopAt() { const w = $("hrpop"), c = CELLS.get(HR_I); if (w.hidden || !c) return; const r = c.getBoundingClientRect(), W = w.offsetWidth, H = w.offsetHeight;
   w.style.left = Math.max(8, Math.min(r.left, innerWidth - W - 8)) + "px"; w.style.top = Math.max(8, r.bottom + 6 + H > innerHeight - 8 ? r.top - H - 6 : r.bottom + 6) + "px"; }
-const hrVal = () => { const n = Number($("hr-n").value); return n > 0 ? Math.min(lenOf(HR_I), Math.max(.5, Math.round(n * 2) / 2)) : null; };
+const hrVal = () => { const n = Number($("hr-n").value); return n > 0 ? Math.min(lenOf(HR_I), Math.max(.25, qh(n))) : null; };
 function hrPaint() { const v = hrVal(); $("hr-use").textContent = v === null ? "Use hours" : `Use ${hrTxt(v)}`; $("hr-use").disabled = v === null; }
 function hrPopOpen(i, touch) { const L = lenOf(i), p = PART.get(i), w = $("hrpop"); HR_I = i;
-  $("hr-day").textContent = dy(i); $("hr-of").textContent = `of ${hrTxt(L)}`; $("hr-n").value = numShow(p ? p.h : PTO.has(i) ? L : Math.max(.5, Math.round(L) / 2));
+  $("hr-day").textContent = dy(i); $("hr-of").textContent = `of ${hrTxt(L)}`; $("hr-n").value = numShow(p ? p.h : PTO.has(i) ? L : Math.max(.25, qh(L / 2)));
   $("hr-none").hidden = !p && !PTO.has(i); w.hidden = false; hrPaint(); hrPopAt(); if (touch) $("hr-use").focus({ preventScroll: true }); else { $("hr-n").focus({ preventScroll: true }); $("hr-n").select(); } }
 function hrTake(h) { const i = HR_I; if (i === null || !isWork(i)) return hrPopShut();
   if (h >= lenOf(i)) { PART.delete(i); if (!PTO.has(i)) put(i, claimOf(i) || { k: "h" }); } else { unclick(i); if (h > 0) PART.set(i, { h, keep: false }); }
@@ -1398,7 +1402,7 @@ document.addEventListener("pointerdown", ev => { if (!$("hrpop").contains(ev.tar
 $("hrpop").addEventListener("keydown", ev => { if (ev.key === "Escape") { ev.preventDefault(); ev.stopPropagation(); hrPopShut(true); } else if (ev.key === "Enter" && ev.target === $("hr-n")) { ev.preventDefault(); const v = hrVal(); if (v !== null) hrTake(v); } });
 $("hrpop").addEventListener("focusout", ev => { if (!HR_HELD && ev.relatedTarget && !$("hrpop").contains(ev.relatedTarget)) hrPopShut(); });
 $("hr-n").addEventListener("input", hrPaint);
-for (const [id, d] of [["hr-dn", -.5], ["hr-up", .5]]) $(id).addEventListener("click", () => { const v = hrVal() ?? 0; $("hr-n").value = numShow(Math.min(lenOf(HR_I), Math.max(.5, v + d))); hrPaint(); });
+for (const [id, d] of [["hr-dn", -.25], ["hr-up", .25]]) $(id).addEventListener("click", () => { const v = hrVal() ?? 0; $("hr-n").value = numShow(Math.min(lenOf(HR_I), Math.max(.25, v + d))); hrPaint(); });
 $("hr-use").addEventListener("click", () => { const v = hrVal(); if (v !== null) hrTake(v); }); $("hr-all").addEventListener("click", () => hrTake(lenOf(HR_I))); $("hr-none").addEventListener("click", () => hrTake(0));
 // A part day's row in PTO Maxxer: its date and hours. Filled by a click, a card or Auto Maxxer it reads both parts, with Keep (the fill is
 // the user's: an undo or a release leaves the whole day) and Clear (the fill goes, the hours stay). Not filled, Clear takes the hours away.
@@ -1896,7 +1900,7 @@ function autoRoom() {
     const from = y === ys, days = new Set(payDays(y)), n = from ? startPays() : days.size, g = from ? startPer() : balIn(y, "grant"), c = from ? startBal() : balIn(y, "carry");
     const a = from ? ST : dayIndex(y, 0, 1), b = dayIndex(y + 1, 0, 1); let k = 0, u = 0;
     for (let i = a; i < b; i++) { if (days.has(i) && !(from && i === ST)) k++; u += dayCost(i);
-      room.set(i, c + (n ? g * k / n : 0) - u); }
+      room.set(i, c + (n ? hq(g * k / n) : 0) - u); }
     let m = Infinity; for (let i = b - 1; i >= a; i--) { after.set(i, m); if ((PTO.has(i) || PART.has(i)) && RB(room.get(i)) >= 0) m = Math.min(m, room.get(i)); }
   }
   return (c, before) => { const seen = {};

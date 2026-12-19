@@ -233,6 +233,11 @@ const CASES = {
   "H6 (PTO-422) ahead of accrual is exact, and the same in Days and Hours": () => {
     T.reset(); document.querySelector("#pc-semi").click(); const g = [...accrual().at], i = g.find(([i, x]) => isWork(i) && x.v > 0.5 && x.v < 1)?.[0], k = g.find(([i, x]) => isWork(i) && x.v >= 1)?.[0]; eq("a day short of one in hand, a day with it", [i > 0, k > i], [true, true]);
     for (const h of [false, true]) { S.hrs.on = h; T.click(i); eq(`the first, hours ${h}`, accrual().ahead.has(i), true); T.click(i); T.click(k); eq(`the second, hours ${h}`, accrual().ahead.has(k), false); T.click(k); } T.reset(); return F; },
+  "H7 (PTO-050) in Hours every figure is a quarter hour, and the year brings its whole amount": () => {
+    T.reset(); document.querySelector("#pc-semi").click(); S.hrs.on = true; const q = x => Math.abs(x * 4 - Math.round(x * 4)) < 1e-3, y = YEARS[0];
+    for (const [len, g] of [[null, null], [7.5, 100.5], [8.25, 133.1]]) { S.hrs.len = len; S.bal[y].grant = g; if (g) S.bal[y].grantH = true; const A = [...accrual().at].filter(([i]) => yearOf(i) === y), D = dayLen();
+      eq(`quarters, ${len} ${g}`, A.every(([, x]) => q(x.v * D) && q(x.add * D)), true); eq(`the year, ${len} ${g}`, nd(A.reduce((n, [, x]) => n + x.add, 0) * D), nd(balIn(y, "grant") * D)); }
+    S.hrs.len = null; S.bal[y].grant = null; delete S.bal[y].grantH; T.reset(); return F; },
   "S2 (PTO-426) only the United States can be taken in Country": () => {
     T.reset(); eq("off", CTRYS().filter(x => !x.sep && !x.off).map(x => x.v), ["US"]); return F; },
   "H4 (PTO-050) the unit typed stays, and a 9/80's short day": () => {
