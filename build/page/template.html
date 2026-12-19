@@ -512,13 +512,13 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
      (Firefox) takes its own thin bar. Setting scrollbar-width where ::-webkit exists would switch
      the 6px rules off, hence the two @supports blocks. */
   @supports selector(::-webkit-scrollbar) {
-    .left::-webkit-scrollbar, .main::-webkit-scrollbar, .center::-webkit-scrollbar { width: 6px; }
-    .left::-webkit-scrollbar-track, .main::-webkit-scrollbar-track, .center::-webkit-scrollbar-track { background: transparent; }
-    .main::-webkit-scrollbar-thumb, .center::-webkit-scrollbar-thumb, .left:hover::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--muted) 55%, transparent); border-radius: 999px; }
+    .left::-webkit-scrollbar, .main::-webkit-scrollbar, .center::-webkit-scrollbar, .tlv::-webkit-scrollbar { width: 6px; height: 6px; }
+    .left::-webkit-scrollbar-track, .main::-webkit-scrollbar-track, .center::-webkit-scrollbar-track, .tlv::-webkit-scrollbar-track { background: transparent; }
+    .main::-webkit-scrollbar-thumb, .center::-webkit-scrollbar-thumb, .tlv::-webkit-scrollbar-thumb, .left:hover::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--muted) 55%, transparent); border-radius: 999px; }
     .left::-webkit-scrollbar-thumb { background: transparent; border-radius: 999px; }
   }
   @supports not selector(::-webkit-scrollbar) {
-    .left, .main, .center { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--muted) 55%, transparent) transparent; }
+    .left, .main, .center, .tlv { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--muted) 55%, transparent) transparent; }
     .left:not(:hover) { scrollbar-color: transparent transparent; }
   }
 }
@@ -726,9 +726,12 @@ body:not(.xp) .day.part .ics, body:not(.xp) .day.part .pbag { display: none; }
 .hrow { display: flex; align-items: center; gap: 14px; margin-top: 2px; font-size: 12px; color: var(--muted); } .hrow label { display: inline-flex; align-items: center; gap: 6px; } .hrow label[hidden] { display: none; }
 .hrow input { box-sizing: border-box; width: 40px; height: 20px; padding: 0; text-align: center; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--ink); font-family: var(--f-body); font-size: 12px; font-weight: 700; }
 .hrow:not([hidden]) ~ #accf > .divlab { margin-top: 2px; }
-/* PTO-038 (Lief, chat 91): the head of the drop: Carryover, Use by and Used in one row, drawn as the balance boxes above; the fold's line reads each On (green) or Off */
-.carryg { padding: 4px 0 10px; margin-bottom: 10px; border-bottom: 1px solid var(--line); } .strip .mgrp .cell.entry input::placeholder { color: var(--muted); font-weight: 400; opacity: 1; } .strip .mgrp .cell:has([aria-invalid="true"]) { border-color: var(--warn); }
-.fs { color: var(--muted); } .fs.on { color: var(--streak); }
+/* PTO-038 (Lief, chat 91): the head of the drop: Carryover, Use by and Used in one row, drawn as the balance boxes above; the fold's line names what is on, in green */
+.carryg { padding-bottom: 6px; } .carryg.off .mgrp > :not(.myr) { opacity: .55; } .strip .mgrp .cell.entry input::placeholder { color: var(--muted); font-weight: 400; opacity: 1; } .strip .mgrp .cell:has([aria-invalid="true"]) { border-color: var(--warn); }
+.divlab > .fs, .fs { color: var(--muted); } .divlab > .fs.on, .fs.on { color: var(--streak); }
+/* a part of the fold with a switch for its heading: the fold's rule, the name in an outlined pill, its state in words and color */
+.subl { display: flex; align-items: center; gap: 10px; margin: 4px 0 6px; } .carryg + .subl { margin-top: 8px; } .subl::before, .subl::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
+.subt { min-width: 124px; padding: 4px 12px; border: 1px solid currentColor; border-radius: 999px; background: var(--surface); font-family: inherit; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; } @media (hover: hover) { .subt:hover { background: var(--pick); } } .subt:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .hrow input[aria-invalid="true"] { border-color: var(--warn); }
 /* the hours of one day: the menu's surface (pattern 42) at the cell */
 .hrpop { position: fixed; z-index: 60; box-sizing: border-box; width: 232px; padding: 12px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 8px 24px rgba(0,0,0,.14); }
@@ -961,8 +964,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .vtog button { border: none; background: none; padding: 0 14px; font-size: 14px; font-weight: 600; color: var(--muted); cursor: pointer; } .vtog button + button { border-left: 1px solid var(--field); }
 .vtog button:hover { color: var(--ink); } .vtog button[aria-pressed="true"] { background: var(--pick); color: var(--ink); font-weight: 700; } .vtog button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; border-radius: var(--r); }
 .vtog button::after { content: attr(data-w); display: block; height: 0; overflow: hidden; visibility: hidden; font-weight: 700; }
-.calcp button[aria-pressed="true"] { background: var(--pick); font-weight: 700; color: var(--ink); }
-.tlv { container-type: inline-size; flex: 1 1 auto; min-height: 0; overflow: auto hidden; overscroll-behavior: contain; scrollbar-width: none; border-block: 1px solid var(--line); background: var(--bg); touch-action: pan-x; user-select: none; -webkit-user-select: none; } .tlv::-webkit-scrollbar { display: none; }
+.tlv { container-type: inline-size; flex: 1 1 auto; min-height: 0; overflow: scroll hidden; overscroll-behavior: contain; border-top: 1px solid var(--line); background: var(--bg); touch-action: pan-x; user-select: none; -webkit-user-select: none; }
 .tlv.tall { overflow-y: auto; touch-action: pan-x pan-y; } .tlv.pan { cursor: grab; } .tlv.grab { cursor: grabbing; } .tlv:focus-visible { outline-offset: -3px; }
 .tlc { position: relative; display: flow-root; overflow: clip; } .tlc > svg { position: absolute; left: 0; top: 0; display: block; pointer-events: none; } .tlc > svg .tlhill { pointer-events: auto; } .tlc ol, .tlc ul { list-style: none; margin: 0; padding: 0; }
 .tlmt { position: absolute; padding-left: 11px; font-size: 12px; line-height: 16px; color: var(--muted); white-space: nowrap; }   /* a month's totals, under the plan's figures */
@@ -984,13 +986,9 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .tld .m { flex: none; display: grid; place-items: center; color: var(--tc); } .tld .m .i { width: 13px; height: 13px; } .tld .m:empty { width: 7px; height: 7px; border-radius: 50%; background: var(--tc); } .tld .t { min-width: 0; font-size: 12px; font-weight: 600; line-height: 18px; overflow: hidden; text-overflow: ellipsis; } .tld .w { flex: none; font-size: 12px; line-height: 18px; color: var(--muted); } .tld.nd .w, .tld.ico .t, .tlb.num .tx { display: none; } .tlb.num .bx { padding: 0 4px; justify-content: center; }
 .tlfl.past { filter: saturate(.4); } .tlfl.past.in { opacity: .6; }
 .tlnow { position: absolute; top: 0; bottom: 0; left: 0; width: 1px; background: var(--ink); opacity: .45; pointer-events: none; will-change: transform; } .tlnow::after { content: ""; position: absolute; left: -5px; top: var(--ty); width: 11px; height: 11px; border-radius: 50%; background: var(--ink); border: 2px solid var(--bg); box-sizing: border-box; }
-.tlf { flex: none; padding: 10px 14px 8px; }
 .tlr { display: flex; align-items: baseline; gap: 4px 18px; min-height: 18px; font-size: 12px; color: var(--muted); white-space: nowrap; } .tlr b { display: inline-block; margin-left: 5px; font: 600 15px/1.2 var(--f-data); color: var(--ink); font-variant-numeric: tabular-nums; } .tlr .dt { min-width: 92px; font: 700 15px/1.2 var(--f-display); color: var(--ink); } .tlr .ov b { background: var(--ovr); color: var(--ovr-on); border-radius: 4px; }
-.tlm { position: relative; height: 36px; cursor: pointer; touch-action: none; } .tlm svg { display: block; width: 100%; height: 24px; overflow: visible; } .tlm .mls { display: flex; font: 500 10px/12px var(--f-data); color: var(--muted); } .tlm .mls span { flex: 1 1 0; }
-.tlm .fr { position: absolute; top: -2px; height: 28px; left: 0; box-sizing: border-box; border: 1.5px solid var(--ink); border-radius: 4px; background: color-mix(in srgb, var(--ink) 7%, transparent); }
 @container (max-width: 640px) { .tlp { grid-template-columns: minmax(0, 1fr); padding: 6px 12px; } .tlp .nm { grid-row: auto; font-size: 15px; } .tls { gap: 0 12px; } .tls .n { font-size: 15px; } .tls .st { gap: 4px; } .tlr { justify-content: space-between; gap: 4px 8px; } .tlr .dt { min-width: 78px; } .tlr b { min-width: 0 !important; margin-left: 3px; } }
-@media (max-width: 900px) { .tlh { padding: 8px 12px; gap: 8px; } .tlh .ypills { gap: 4px; } .tlh .ypills button { padding-inline: 9px; } .tlh .tlz button:first-child, .tlh .tlz button:last-child { width: 34px; } .tlf { padding: 8px 12px 10px; } }
-@media (max-width: 900px) and (max-height: 700px) { .tlf { display: none; } }   /* a short phone gives the height to the line */
+@media (max-width: 900px) { .tlh { padding: 8px 12px; gap: 8px; } .tlh .ypills { gap: 4px; } .tlh .ypills button { padding-inline: 9px; } .tlh .tlz button:first-child, .tlh .tlz button:last-child { width: 34px; } }
 /* ---- PTO-388 (Lief, chat 84): the settings row, and Country in the header ---- */
 /* The row: PTO Days, Your Schedule, Employer Holidays and PTO Results (PTO Calculations until v2.0.27), four boxes of one height under the header, across both
    panes. A box keeps its height: a second or third year (PTO Days' groups, Employer Holidays' year lines) scrolls inside it, so with
@@ -1255,17 +1253,19 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
   <div class="strip" id="strip" role="region" aria-label="Your PTO settings">
       <!-- PTO-303 (Lief, chat 66): its accrual fold is PTO Accruals in Advanced. PTO-371 (Lief, chat 82): PTO Days heads the Basic tab -->
       <details class="panel" id="p-days" open>
-        <summary><h2 class="ph"><span class="pht" data-tip="How much PTO do you have? Enter the days or hours you have available. Open the line below for any carryover and, if PTO is only available the more days you work, for Accruals"><span id="h-days">PTO Balance</span></span><span class="sctl phr"><span class="unitp" role="group" aria-label="Count PTO in"><button type="button" id="u-days" aria-pressed="true" title="Count PTO in whole days">Days</button><button type="button" id="u-hours" aria-pressed="false" title="Count PTO in hours. Right-click a workday (press and hold on a phone) to use part of it">Hours</button></span><button type="button" class="sdef" id="pdef" title="Reset PTO Days: clear every PTO day on the calendar, and put Available, Carryover and Days to Use back as the page opens">Reset</button></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht" data-tip="How much PTO do you have? Enter the days or hours you have available. Open More for any carryover and, if PTO is only available the more days you work, for accruals"><span id="h-days">PTO Balance</span></span><span class="sctl phr"><span class="unitp" role="group" aria-label="Count PTO in"><button type="button" id="u-days" aria-pressed="true" title="Count PTO in whole days">Days</button><button type="button" id="u-hours" aria-pressed="false" title="Count PTO in hours. Right-click a workday (press and hold on a phone) to use part of it">Hours</button></span><button type="button" class="sdef" id="pdef" title="Reset PTO Days: clear every PTO day on the calendar, and put Available, Carryover and Days to Use back as the page opens">Reset</button></span></h2></summary>
         <div class="meter" id="meter" role="group" aria-label="PTO balance"></div>
         <!-- PTO-050 (Lief, chat 88): shown in Hours: the hours of a workday, and on a 9/80 those of its short day -->
         <div class="hrow" id="hrow" hidden><label>Hours per day <input type="text" id="hr-len" inputmode="decimal" maxlength="5" autocomplete="off"></label><label id="hr-shortl" hidden><span id="hr-shortn">Friday</span> <input type="text" id="hr-short" inputmode="decimal" maxlength="5" autocomplete="off"></label></div>
         <p class="pnote" id="pin-startn" hidden></p>
         <!-- PTO-390 (Lief, chat 84): PTO Accruals is a fold of PTO Days, as Other Shifts and the year holidays (a panel in Advanced until v2.0.c) -->
         <details class="oshift" id="accf">
-          <summary class="divlab" title="Click to show or hide Carryover and Accruals"><span id="accf-l">Carryover Off · Accruals Off</span></summary>
+          <summary class="divlab" title="Click to show or hide Carryover and Accruals"><span class="fs" id="accf-l">More</span></summary>
         <div class="drop">
           <!-- PTO-038 (Lief, chat 91): Carryover, Use by and Used in one row, a row a year shown (buildMeter) -->
+          <div class="subl"><button type="button" class="subt fs" id="co-t">Carryover Off</button></div>
           <div class="carryg" id="carryg"></div>
+          <div class="subl"><button type="button" class="subt fs" id="ac-t">Accruals Off</button></div>
           <div id="pin-acc">
             <div class="spills pin-cad" role="group" aria-label="Accrual and how often you are paid">
               <button type="button" id="pc-semi" title="Paid on the 15th and the last day of each month, or the business day before a weekend or Federal holiday">Semi-monthly</button>
@@ -1311,9 +1311,9 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 
       <!-- PTO-388 (Lief, chat 84): out of PTO Days into a box of its own; each figure's label under it -->
       <details class="panel" id="p-calc" open>
-        <summary><h2 class="ph"><span class="pht" data-tip="Your plan's totals: days off, breaks and days off per PTO day. HR Request and Event Plan open the plan to copy or print. Timeline shows the year in one line, in the calendar's place."><span id="h-calc">PTO Results</span></span><span class="sctl phr"><button type="button" class="sdef" id="calcdef" title="Reset All: put every value in the tool back to its default (this plan only; the other plans and the theme stay)">Reset All</button></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht" data-tip="Your plan's totals: days off, breaks and days off per PTO day. HR Request and Event Plan open the plan to copy or print."><span id="h-calc">PTO Results</span></span><span class="sctl phr"><button type="button" class="sdef" id="calcdef" title="Reset All: put every value in the tool back to its default (this plan only; the other plans and the theme stay)">Reset All</button></span></h2></summary>
         <div class="sumline sumbtn" id="sumpd"></div>   <!-- PTO-320 (Lief, chat 68): the summary of PTO Request Details. PTO-414 (Lief, chat 87): not clickable; the pills open Event Plan and HR Request (a click opened Event Plan until v2.0.q) -->
-        <div class="pkgs calcp" role="group" aria-label="Print"><button type="button" id="calc-hr" aria-haspopup="dialog" title="The request to send HR, to copy or print">HR Request</button><button type="button" id="calc-me" aria-haspopup="dialog" title="Each break: its dates, its PTO days and its events, to copy or print">Event Plan</button><button type="button" id="calc-tl" aria-pressed="false" title="The year in one line, in the calendar's place. Click again for the calendar">Timeline</button></div>   <!-- PTO-048 (Lief, chat 90): Timeline. PTO-400 (Lief, chat 87): out of the Print menu -->
+        <div class="pkgs calcp" role="group" aria-label="Print"><button type="button" id="calc-hr" aria-haspopup="dialog" title="The request to send HR, to copy or print">HR Request</button><button type="button" id="calc-me" aria-haspopup="dialog" title="Each break: its dates, its PTO days and its events, to copy or print">Event Plan</button></div>   <!-- PTO-400 (Lief, chat 87): out of the Print menu -->
       </details>
   </div>
 
@@ -1431,7 +1431,6 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
       <section class="tl" id="tlsec" aria-label="Timeline" hidden>
         <div class="tlh"><div class="ypills" id="tl-yp" role="group" aria-label="Year"></div><div class="ypills tlz" role="group" aria-label="Zoom"><button type="button" id="tl-out" aria-label="Zoom out" title="Show more of the year (the mouse wheel, a pinch, or the - key)">&minus;</button><button type="button" id="tl-3" title="Three months across the window">3 Months</button><button type="button" id="tl-12" title="The whole year in the window">Year</button><button type="button" id="tl-in" aria-label="Zoom in" title="Show fewer days, larger (the mouse wheel, a pinch, or the + key)">+</button></div></div>
         <div class="tlv" id="tl-view" tabindex="0" role="region" aria-label="Timeline of the year. The arrow keys move along the days, plus and minus zoom."><div class="tlc" id="tl-c"></div></div>
-        <div class="tlf"><div class="tlm" id="tl-map" aria-hidden="true"></div></div>
       </section>
     </main>
 
