@@ -2217,6 +2217,86 @@ function openReq(at = "hr") { fillReq(); renderSum(); $("req-msg").textContent =
   const w = $("reqwin"); if (w.showModal) w.showModal(); else w.setAttribute("open", "");
 }
 $("calc-hr").addEventListener("click", () => openReq("hr")); $("calc-me").addEventListener("click", () => openReq("me"));   // PTO-400 (Lief, chat 87)
+// ---------- PTO-048 (Lief, chat 90): the Timeline window ----------
+// It draws what the plan already holds and changes nothing: segments(), bankAt, at() and accrual(). TL.a and TL.b are the first and last day drawn,
+// so a plan period (PTO-038, PTO-340) can take the year's place. Cards and flags stand right of their stems and are placed from the year's end back,
+// the earlier one farther from the line, so no stem runs through a card.
+const TL = { y: null, a: 0, b: 0, P: 11, off: null };
+function tlFlags(y0, y1, brk) {   // under the line: holidays (days off), events at Official or On Planner, reminders, Blackout Dates and part days
+  const out = [], add = (i, cls, n, ic, w) => out.push({ i, cls, n, ic, w: w || monDay(i) }), inBrk = i => brk.some(x => i >= x.a && i <= x.b);
+  for (let i = TL.a; i <= TL.b; i++) { if ((i < y0 || i >= y1) && !inBrk(i)) continue;
+    const h = bankAt(i), seen = new Set(); if (h) { const n = holShort(BANK_BY_ID[h.of].name) + (h.obs ? " (observed)" : ""); seen.add(h.of); add(i, "hol", n, bankIconOf(h.id)); }
+    for (const e of at(i)) { if (!visible(e)) continue;
+      if (e.pers) { const p = PERS.find(q => q.id === e.pers); add(i, "pers", p && p.named ? p.name : "Personal Reminder", null); }
+      else if (e.tier <= T_NAMES && !(e.bank && seen.has(BANK_BY_ID[e.bank].of))) add(i, OFFEV.has(i) && OFFEV.get(i).n === e.n ? "hol" : "ev", e.bank ? holShort(BANK_BY_ID[BANK_BY_ID[e.bank].of].name) : impName(e.n), iconFor(e)); }
+    if (PART.has(i) && !PTO.has(i)) add(i, "part", "Part-day PTO", null, `${monDay(i)} · ${hrTxt(PART.get(i).h)}`); }
+  const span = (a, b) => a === b ? monDay(a) : `${monDay(a)} – ${monDay(b)}`, meets = r => r.b >= y0 && r.a < y1;
+  for (const r of preRuns().filter(meets)) add(Math.max(r.a, TL.a), "pre", preName(r), null, span(r.a, r.b));
+  for (const r of S.mand.list.filter(mandOk).map(r => ({ a: mandIdx(r.a), b: mandIdx(r.b), n: r.name })).filter(meets)) add(Math.max(r.a, TL.a), "leave", r.n, null, span(r.a, r.b));
+  const by = new Map(); for (const f of out.sort((p, q) => p.i - q.i)) { const o = by.get(f.i); if (!o) { by.set(f.i, f); continue; } o.n2 = [...(o.n2 || []), f.n]; o.w += ` · ${f.n}`; if (!o.ic) o.ic = f.ic; }   // one flag a day: its first name, the others after the date
+  return [...by.values()]; }
+function tlLanes(xs, W) { const left = []; let n = 0;   // xs in date order, W each one's width; returns each one's lane, 0 nearest the line
+  const lane = xs.map(() => 0); for (let k = xs.length - 1; k >= 0; k--) { let l = 0; while (left[l] !== undefined && xs[k] + W[k] > left[l]) l++; left[l] = xs[k]; lane[k] = l; n = Math.max(n, l + 1); } return { lane, n }; }
+function tlDraw() {
+  const y = TL.y, y0 = dayIndex(y, 0, 1), y1 = dayIndex(y + 1, 0, 1), P = TL.P = NARROW.matches ? 9 : 11, B = balance(), AC = accrual();
+  syncTitles(segments()); const brk = segments().filter(x => x.p.some(i => yearOf(i) === y));
+  TL.a = Math.min(y0 - 4, ...brk.map(x => x.a - 2)); TL.b = Math.max(y1 + 16, ...brk.map(x => x.b + 4));
+  const X = i => (i - TL.a) * P, over = x => x.p.some(i => B[yearOf(i)].left < 0 || AC.ahead.has(i));
+  // a holiday's own long weekend, with no PTO in it: a faint hill, no card, outside the totals
+  const free = []; for (let i = y0; i < y1; i++) if (holAt(i) && !brk.some(x => i >= x.a && i <= x.b)) { const [a, b] = streakAround(i); if (b - a > 1 && !free.some(x => x.a === a)) free.push({ a, b }); }
+  // the head: the year's totals, as PTO Calculations counts them
+  const nPto = nd(ptoDays().filter(i => yearOf(i) === y).reduce((n, i) => n + dayFrac(i), 0)), offD = brk.reduce((n, x) => n + x.b - x.a + 1, 0);
+  const st = (n, w, c = "") => `<span class="st ${c}"><span class="n">${n}</span><span class="l">${w}</span></span>`;
+  $("tl-sum").innerHTML = brk.length || nPto ? st(nPto, nPto === 1 ? "PTO day" : "PTO days") + st(offD, offD === 1 ? "day off" : "days off", "g") + st(brk.length, brk.length === 1 ? "break" : "breaks") + (brk.length ? st(mult(offD, nPto), "per PTO day") : "")
+    : `<span class="sub">No PTO days in ${y} yet. Your breaks will rise from this line.</span>`;
+  const ly = liveYears(); $("tl-h").textContent = ly.length > 1 ? "Timeline" : y + " Timeline"; $("tl-yp").innerHTML = ly.length > 1 ? ly.map(k => `<button type="button" data-y="${k}" aria-pressed="${k === y}">${k}</button>`).join("") : "";
+  // the rows: months, break cards, hills, the line, flags
+  const title = x => brkTitle(x).replace(/ Break$/, ""), wide = (n, c, lo, hi) => Math.max(lo, Math.min(hi, Math.round(n * c))), cw = brk.map(x => 76 + wide(title(x).length, 7.6, 112, 160)), cl = tlLanes(brk.map(x => X(x.a) + (x.b - x.a + 1) * P / 2), cw.map(w => w + 14)),
+    fl = tlFlags(y0, y1, brk), fw = fl.map(f => 26 + wide(Math.max(f.n.length * 1.05, f.w.length * .9), 6.8, 44, 168)), dl = tlLanes(fl.map(f => X(f.i) + P / 2), fw.map(w => w + 10)),
+    last = Math.max(0, ...brk.map((x, k) => X(x.a) + (x.b - x.a + 1) * P / 2 + cw[k] + 16), ...fl.map((f, k) => X(f.i) + fw[k] + 16)); TL.b = Math.max(TL.b, TL.a + Math.ceil(last / P)); const W = X(TL.b + 1);
+  const CH = 64, MH = 58, TH = 18, FH = 42, cards = Math.max(1, cl.n) * (CH + 12), rest = MH + cards + 10 + TH + 16 + Math.max(2, dl.n) * FH + 8, room = innerHeight - (NARROW.matches ? 218 : 178);
+  const hill = Math.max(56, Math.min(190, room - rest)), most = Math.max(9, ...brk.map(x => x.b - x.a + 1)), tall = x => Math.round(hill * (x.b - x.a + 3) / (most + 2));   // the longest break is the tallest hill, and the hills take the height there is
+  const up = Math.max(0, Math.min(room, 700) - rest - hill), H = rest + hill + up, Y = MH + cards + 10 + hill + Math.round(up * .6), FY = Y + TH + 16;
+  let mo = ""; for (let d = dateOf(TL.a), m = new Date(d.getFullYear(), d.getMonth(), 1); ; m = new Date(m.getFullYear(), m.getMonth() + 1, 1)) {
+    const my = m.getFullYear(), mm = m.getMonth(), a = Math.max(TL.a, dayIndex(my, mm, 1)), b = Math.min(TL.b + 1, dayIndex(my, mm + 1, 1)); if (a > TL.b) break;
+    const inY = my === y, off = inY ? brk.reduce((n, x) => n + Math.max(0, Math.min(x.b + 1, b) - Math.max(x.a, a)), 0) : 0, pn = inY ? nd(ptoDays().filter(i => i >= a && i < b).reduce((n, i) => n + dayFrac(i), 0)) : 0;
+    mo += `<div class="tlmo${inY ? "" : " out"}" style="left:${X(a)}px;width:${X(b) - X(a)}px"><b>${inY ? MNAMES[mm] : (b - a) * P > 60 ? `${MSH[mm]} ${my}` : ""}</b>${off || pn ? `<span>${off ? plural(off, "day") + " off" : ""}${off && pn ? " · " : ""}${pn ? pn + " PTO" : ""}</span>` : ""}</div>`; }
+  let cells = ""; for (let i = TL.a; i <= TL.b; i++) { const c = PTO.has(i) ? "p" : PRE.has(i) ? "e" : holAt(i) ? "h" : MAND.has(i) ? "l" : dayOff(i) ? "o" : "w", q = i < y0 || i >= y1 || isPast(i) ? " past" : "";
+    cells += `<rect class="tlday ${c}${q}" x="${X(i) + 1.5}" y="${Y + .5}" width="${P - 3}" height="${TH - 1}" rx="2"/>`; if (c === "w" && PART.has(i)) cells += `<rect class="tlday p${q}" x="${X(i) + 1.5}" y="${Y + TH / 2}" width="${P - 3}" height="${TH / 2 - .5}" rx="2"/>`; }
+  const hills = [...free, ...brk].map(x => { const a = X(x.a), w = (x.b - x.a + 1) * P, h = tall(x), b = Y - 4, p = `M${a} ${b}C${a + w * .24} ${b} ${a + w * .22} ${b - h} ${a + w / 2} ${b - h}S${a + w * .76} ${b} ${a + w} ${b}`;
+    return `<g class="tlhill${!x.p ? " free" : over(x) ? " over" : ""}" data-x="${a}"><path class="f" d="${p}Z"/><path class="s" d="${p}"/></g>`; }).join("");
+  const g = id => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".62"/><stop offset="1" stop-opacity=".1"/></linearGradient>`;
+  const ol = brk.map((x, k) => { const n = x.b - x.a + 1, top = Y - 4 - hill - 10 - CH - cl.lane[k] * (CH + 12), bot = top + CH, cx = X(x.a) + n * P / 2, T = title(x), np = x.p.length;
+    return `<li class="tlfl tlb${over(x) ? " over" : ""}${isPast(x.b) ? " past" : ""}" style="left:${cx}px;top:${top}px;width:${cw[k]}px;--st:${Y - 4 - tall(x) - bot}px"><div class="bx" title="${esc(T)}"><span class="d">${n}<small>${n === 1 ? "day off" : "days off"}</small></span><span><span class="t">${esc(T)}</span><span class="w">${x.a === x.b ? monDay(x.a) : `${monDay(x.a)} – ${monDay(x.b)}`}</span><span class="w">${plural(np, "PTO day")} · ${mult(n, np)}</span></span></div></li>`; }).join("");
+  const ul = fl.map((f, k) => { const top = FY + dl.lane[k] * FH; return `<li class="tlfl tld ${f.cls}${isPast(f.i) ? " past" : ""}" style="left:${X(f.i) + P / 2}px;top:${top}px;width:${fw[k]}px;--st:${top + 22 - Y - TH - 2}px"><div class="bx" title="${esc([f.n, ...(f.n2 || [])].join(", "))}"><span class="m">${f.ic ? svgIcon(f.ic) : ""}</span><span class="tx"><span class="t">${esc(f.n)}</span><span class="w">${esc(f.w)}</span></span></div></li>`; }).join("");
+  const c = $("tl-c"); c.style.cssText = `width:${W}px;height:${H}px;--ty:${Y + TH / 2 - 5}px`;
+  c.innerHTML = `<div aria-hidden="true">${mo}</div><svg width="${W}" height="${H}" aria-hidden="true"><defs>${g("tl-g")}${g("tl-go")}</defs>${hills}${cells}</svg><div class="tlnow" id="tl-now"></div><ol aria-label="Breaks">${ol}</ol><ul aria-label="Holidays, events and reminders">${ul}</ul>`;
+  // the year in small, with the part on screen framed
+  const N = y1 - y0, mr = (a, b, f, yy, h) => { a = Math.max(a, y0); b = Math.min(b, y1 - 1); return b < a ? "" : `<rect x="${a - y0}" y="${yy}" width="${b - a + 1}" height="${h}" fill="${f}"/>`; };
+  $("tl-map").innerHTML = `<svg viewBox="0 0 ${N} 24" preserveAspectRatio="none"><rect x="0" y="17" width="${N}" height="2" fill="var(--line)"/>${brk.map(x => { const h = 5 + 12 * tall(x) / hill, a = x.a - y0 - 1, w = x.b - x.a + 3; return `<path d="M${a} 18C${a + w * .24} 18 ${a + w * .22} ${18 - h} ${a + w / 2} ${18 - h}S${a + w * .76} 18 ${a + w} 18Z" fill="var(${over(x) ? "--ovr" : "--streak"})"/>`; }).join("")}${fl.filter(f => f.cls === "hol").map(f => mr(f.i, f.i, "var(--c-legal)", 17, 5)).join("")}</svg><div class="mls">${MSH.map(m => `<span>${m[0]}</span>`).join("")}</div><div class="fr" id="tl-fr"></div>`;
+  // the totals at each date: days off in breaks so far
+  TL.off = new Map(); let n = 0; for (let i = y0; i < y1; i++) { if (brk.some(x => i >= x.a && i <= x.b)) n++; TL.off.set(i, n); } TL.ac = AC; TL.y0 = y0; TL.y1 = y1; TL.X = X;
+  const v = $("tl-view"); v.classList.remove("tall"); v.classList.toggle("tall", v.clientHeight < H - 1);
+  TL.io?.disconnect(); TL.io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add("in"); TL.io.unobserve(e.target); } }, { root: v, rootMargin: "200% -24px 200% 400px" });
+  for (const e of c.querySelectorAll(".tlfl, .tlhill")) TL.io.observe(e);
+}
+// The reading line crosses the window as the year scrolls: January 1 with the line at the left, December 31 at the right.
+function tlRead() { const v = $("tl-view"), mx = v.scrollWidth - v.clientWidth, f = mx > 0 ? Math.min(1, Math.max(0, v.scrollLeft / mx)) : 0, N = TL.y1 - TL.y0, i = Math.min(TL.y1 - 1, TL.y0 + Math.floor(f * N)), x = TL.X(TL.y0) + f * N * TL.P;
+  $("tl-now").style.transform = `translateX(${Math.min(x, TL.X(TL.y1) - 1)}px)`;
+  const r = TL.ac.at.get(i), d = dateOf(i), u = S.hrs.on ? " hours" : "", w = S.hrs.on ? 6 : 4;
+  const key = i + "|" + TL.y; if (TL.key !== key) { TL.key = key; $("tl-read").innerHTML = `<span class="dt">${DAYNAMES[d.getDay()]}, ${MSH[d.getMonth()]} ${d.getDate()}</span><span>Days off <b style="min-width:3ch">${TL.off.get(i)}</b></span>` + (r ? `<span>PTO${u} used <b style="min-width:${w}ch">${bal(r.used)}</b></span><span class="${r.v < 0 ? "ov" : ""}">PTO${u} left <b style="min-width:${w + 1}ch">${bal(r.v)}</b></span>` : ""); }
+  const fr = $("tl-fr"), a = (v.scrollLeft / TL.P + TL.a - TL.y0) / N, b = a + v.clientWidth / TL.P / N, l = Math.max(0, a), q = Math.min(1, b); fr.style.left = l * 100 + "%"; fr.style.width = Math.max(0, q - l) * 100 + "%"; }
+const tlTo = i => { const v = $("tl-view"); v.scrollLeft = (i + .5 - TL.y0) / (TL.y1 - TL.y0) * (v.scrollWidth - v.clientWidth); };   // the reading line stands on that day
+function tlOpen() { const ly = liveYears(); TL.y = ly.find(y => YF.sug.has(y)) ?? ly[0]; TL.key = null; const w = $("tlwin"); w.showModal(); tlShow(); $("tl-view").focus({ preventScroll: true }); }
+function tlShow() { tlDraw(); TL.key = null; $("tl-view").scrollLeft = 0; if (TODAY_I > TL.y0 && TODAY_I < TL.y1) tlTo(TODAY_I); tlRead(); }   // a year under way opens at today
+{ const w = $("tlwin"), v = $("tl-view"), m = $("tl-map");
+  $("calc-tl").addEventListener("click", tlOpen); w.querySelector(".win-x").addEventListener("click", () => w.close()); w.addEventListener("click", ev => { if (ev.target === w) w.close(); });
+  $("tl-yp").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b || +b.dataset.y === TL.y) return; TL.y = +b.dataset.y; tlShow(); $("tl-yp").querySelector('[aria-pressed="true"]').focus(); });
+  v.addEventListener("scroll", tlRead, { passive: true });
+  v.addEventListener("wheel", ev => { if (ev.ctrlKey || ev.shiftKey || Math.abs(ev.deltaX) > Math.abs(ev.deltaY) || v.classList.contains("tall")) return; ev.preventDefault(); v.scrollLeft += ev.deltaY * (ev.deltaMode ? 32 : 1); }, { passive: false });   // a wheel turns the year sideways
+  const go = ev => { const r = m.getBoundingClientRect(); tlTo(TL.y0 - .5 + Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width)) * (TL.y1 - TL.y0)); };
+  m.addEventListener("pointerdown", ev => { m.setPointerCapture(ev.pointerId); go(ev); }); m.addEventListener("pointermove", ev => { if (m.hasPointerCapture(ev.pointerId)) go(ev); });
+  addEventListener("resize", () => { if (!w.open) return; const f = v.scrollLeft / TL.P; tlDraw(); TL.key = null; v.scrollLeft = f * TL.P; tlRead(); }); }
 $("title-a").addEventListener("click", ev => { ev.preventDefault(); location.reload(); });   // PTO-401 (Lief, chat 87): reload where the page is served
 $("about-ver").textContent = BUILD;   // PTO-369 (Lief, chat 79): the version in About   // PTO-320: opens on PTO Request Details
 let REQ_FROM = null;

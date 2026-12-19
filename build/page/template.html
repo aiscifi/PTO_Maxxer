@@ -940,6 +940,40 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); } html { scroll-padding-top: env(safe-area-inset-top, 0px); }   /* PTO-309: from the server's wrapper */
 [hidden]:not([hidden=until-found i]) { display: none !important; }   /* PTO-309: from the server's wrapper; the page was built against it since v0.8.h */
+/* PTO-048 (Lief, chat 90): the Timeline window (pattern 46). One line of day cells in the calendar's own colors; a break is a hill over it, a holiday, event
+   or reminder a flag under it; the reading line moves from January to December as the year scrolls and the foot gives the totals on its date. */
+.win.tl { width: min(1480px, calc(100vw - 32px)); max-width: none; overflow: hidden; }
+.tlh { display: flex; align-items: center; gap: 6px 20px; flex-wrap: wrap; padding: 14px 20px 12px; }
+.tlh h2 { font-size: 30px; line-height: 1.1; letter-spacing: -.01em; } .tlh .win-x { order: 2; margin-left: 4px; }
+.tlh .ypills { display: flex; gap: 6px; } .tlh .ypills button { padding-inline: 12px; } .tlh .ypills:empty { display: none; }
+.tls { order: 1; margin-left: auto; display: flex; flex-wrap: wrap; gap: 2px 22px; } .tls .st { display: flex; align-items: baseline; gap: 6px; white-space: nowrap; }
+.tls .n { font: 600 24px/1.1 var(--f-data); font-variant-numeric: tabular-nums; } .tls .l { font-size: 13px; font-weight: 600; color: var(--muted); } .tls .st.g .n { color: var(--streak); }
+.tls .sub { font-size: 13px; color: var(--muted); }
+.tlv { flex: 1 1 auto; min-height: 0; overflow: auto hidden; overscroll-behavior: contain; scrollbar-width: none; border-block: 1px solid var(--line); background: var(--bg); } .tlv::-webkit-scrollbar { display: none; }
+.tlv.tall { overflow-y: auto; } .tlv:focus-visible { outline-offset: -3px; }
+.tlc { position: relative; } .tlc > svg { position: absolute; left: 0; top: 0; display: block; } .tlc ol, .tlc ul { list-style: none; margin: 0; padding: 0; }
+.tlmo { position: absolute; top: 0; bottom: 0; padding: 12px 0 0 12px; border-left: 1px solid var(--line); white-space: nowrap; overflow: hidden; } .tlmo:nth-child(even) { background: color-mix(in srgb, var(--surface) 62%, transparent); }
+.tlmo b { display: block; font: 700 18px/1.2 var(--f-display); } .tlmo span { font-size: 12px; color: var(--muted); } .tlmo.out { background: none; } .tlmo.out b { color: var(--muted); font-weight: 500; }
+.tlday { stroke: none; fill: var(--surface); } .tlday.w { stroke: var(--line); stroke-width: 1; } .tlday.o { fill: var(--off-hatch); } .tlday.h { fill: var(--c-legal); } .tlday.p { fill: var(--pto); } .tlday.e { fill: var(--pre); } .tlday.l { fill: var(--leave); } .tlday.past { opacity: .45; }
+.tlhill { --hc: var(--streak); transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); transition: transform .7s cubic-bezier(.2, .8, .25, 1); } .tlhill.over { --hc: var(--ovr); }
+.tlhill .f { fill: url(#tl-g); } .tlhill.over .f { fill: url(#tl-go); } .tlhill .s { fill: none; stroke: var(--hc); stroke-width: 2; stroke-linecap: round; } .tlhill.in { transform: none; } .tlhill.free .f { opacity: .42; } .tlhill.free .s { opacity: .5; stroke-width: 1.5; }
+.tlhill.over .s { stroke: var(--ovr-ed); } #tl-g stop { stop-color: var(--streak); } #tl-go stop { stop-color: var(--ovr); }
+.tlfl { position: absolute; --tc: var(--c-legal); opacity: 0; transition: opacity .45s .15s, transform .55s .15s cubic-bezier(.2, .8, .25, 1); } .tlfl.in { opacity: 1; transform: none !important; }
+.tlfl::before { content: ""; position: absolute; left: 0; width: 1px; background: var(--tc); opacity: .6; }
+.tlb { --tc: var(--streak); transform: translateY(12px); } .tlb::before { top: 100%; height: var(--st); } .tlb.over { --tc: var(--ovr-ed); }
+.tlb .bx { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 10px; height: 64px; padding: 0 12px 0 10px; border-left: 3px solid var(--tc); border-radius: 0 var(--r) var(--r) 0; background: var(--surface); box-shadow: 0 1px 2px rgba(0, 0, 0, .08), 0 6px 18px rgba(0, 0, 0, .09); }
+.tlb .d { min-width: 30px; text-align: center; font: 600 24px/1 var(--f-data); color: var(--streak); } .tlb .d small { display: block; margin-top: 3px; font: 600 10px/1 var(--f-body); color: var(--muted); } .tlb.over .d { color: var(--ink); } .tlb.over .bx { background: var(--ovr); color: var(--ovr-on); } .tlb.over .bx * { color: var(--ovr-on); }
+.tlb .t { display: block; font-size: 13px; font-weight: 700; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .tlb .w { display: block; font-size: 12px; line-height: 1.35; color: var(--muted); white-space: nowrap; }
+.tld { transform: translateY(-10px); } .tld::before { bottom: calc(100% - 22px); height: var(--st); } .tld.pers { --tc: var(--c-personal); } .tld.ev { --tc: var(--muted); } .tld.pre { --tc: var(--pre); } .tld.leave { --tc: var(--leave); } .tld.part { --tc: var(--pto); }
+.tld .bx { display: flex; align-items: flex-start; gap: 7px; } .tld .m { flex: none; width: 22px; height: 22px; margin-left: -11px; display: grid; place-items: center; border-radius: 50%; background: var(--surface); border: 1.5px solid var(--tc); color: var(--tc); position: relative; } .tld .m .i { width: 13px; height: 13px; } .tld .m:empty::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--tc); }
+.tld .t { display: block; font-size: 12px; font-weight: 600; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .tld .w { display: block; font-size: 11px; line-height: 1.3; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .tld .tx { min-width: 0; padding-top: 1px; }
+.tlfl.past { filter: saturate(.4); } .tlfl.past.in { opacity: .6; }
+.tlnow { position: absolute; top: 0; bottom: 0; left: 0; width: 1px; background: var(--ink); opacity: .45; pointer-events: none; will-change: transform; } .tlnow::after { content: ""; position: absolute; left: -5px; top: var(--ty); width: 11px; height: 11px; border-radius: 50%; background: var(--ink); border: 2px solid var(--bg); box-sizing: border-box; }
+.tlf { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 8px 28px; padding: 10px 20px 12px; }
+.tlr { display: flex; align-items: baseline; gap: 4px 18px; font-size: 12px; color: var(--muted); white-space: nowrap; } .tlr b { display: inline-block; margin-left: 5px; font: 600 15px/1.2 var(--f-data); color: var(--ink); font-variant-numeric: tabular-nums; } .tlr .dt { min-width: 92px; font: 700 15px/1.2 var(--f-display); color: var(--ink); } .tlr .ov b { background: var(--ovr); color: var(--ovr-on); border-radius: 4px; }
+.tlm { position: relative; height: 36px; cursor: pointer; touch-action: none; } .tlm svg { display: block; width: 100%; height: 24px; overflow: visible; } .tlm .mls { display: flex; font: 500 10px/12px var(--f-data); color: var(--muted); } .tlm .mls span { flex: 1 1 0; }
+.tlm .fr { position: absolute; top: -2px; height: 28px; left: 0; border: 1.5px solid var(--ink); border-radius: 4px; background: color-mix(in srgb, var(--ink) 7%, transparent); }
+@media (max-width: 900px) { .win.tl { width: 100vw; max-height: 100dvh; margin: auto 0 0; border-radius: var(--r) var(--r) 0 0; } .tlh { position: relative; padding: 12px 14px 10px; } .tlh h2 { font-size: 24px; } .tlh .win-x { position: absolute; top: 8px; right: 8px; min-width: 32px; min-height: 32px; } .tls { order: 3; margin-left: 0; width: 100%; display: grid; grid-template-columns: repeat(2, max-content); gap: 2px 24px; } .tls .sub { white-space: normal; grid-column: 1 / -1; } .tls .n { font-size: 18px; } .tls .l { font-size: 12px; } .tlf { grid-template-columns: minmax(0, 1fr); padding: 10px 14px 14px; } .tlr { justify-content: space-between; gap: 4px 8px; } .tlr .dt { min-width: 78px; } .tlr b { min-width: 0 !important; margin-left: 3px; } }
 /* ---- PTO-388 (Lief, chat 84): the settings row, and Country in the header ---- */
 /* The row: PTO Days, Your Schedule, Employer Holidays and PTO Calculations, four boxes of one height under the header, across both
    panes. A box keeps its height: a second or third year (PTO Days' groups, Employer Holidays' year lines) scrolls inside it, so with
@@ -1256,9 +1290,9 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 
       <!-- PTO-388 (Lief, chat 84): out of PTO Days into a box of its own; each figure's label under it -->
       <details class="panel" id="p-calc" open>
-        <summary><h2 class="ph"><span class="pht" data-tip="Your plan's totals: days off, breaks and days off per PTO day. HR Request and Event Plan open the plan to copy or print."><span id="h-calc">PTO Calculations</span></span><span class="sctl phr"><button type="button" class="sdef" id="calcdef" title="Reset All: put every value in the tool back to its default (this plan only; the other plans and the theme stay)">Reset All</button></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht" data-tip="Your plan's totals: days off, breaks and days off per PTO day. HR Request and Event Plan open the plan to copy or print. Timeline shows the year in one line."><span id="h-calc">PTO Calculations</span></span><span class="sctl phr"><button type="button" class="sdef" id="calcdef" title="Reset All: put every value in the tool back to its default (this plan only; the other plans and the theme stay)">Reset All</button></span></h2></summary>
         <div class="sumline sumbtn" id="sumpd"></div>   <!-- PTO-320 (Lief, chat 68): the summary of PTO Request Details. PTO-414 (Lief, chat 87): not clickable; the pills open Event Plan and HR Request (a click opened Event Plan until v2.0.q) -->
-        <div class="pkgs calcp" role="group" aria-label="Print"><button type="button" id="calc-hr" aria-haspopup="dialog" title="The request to send HR, to copy or print">HR Request</button><button type="button" id="calc-me" aria-haspopup="dialog" title="Each break: its dates, its PTO days and its events, to copy or print">Event Plan</button></div>   <!-- PTO-400 (Lief, chat 87): out of the Print menu -->
+        <div class="pkgs calcp" role="group" aria-label="Print"><button type="button" id="calc-hr" aria-haspopup="dialog" title="The request to send HR, to copy or print">HR Request</button><button type="button" id="calc-me" aria-haspopup="dialog" title="Each break: its dates, its PTO days and its events, to copy or print">Event Plan</button><button type="button" id="calc-tl" aria-haspopup="dialog" title="The year in one line: your breaks, the holidays and your totals">Timeline</button></div>   <!-- PTO-048 (Lief, chat 90): Timeline. PTO-400 (Lief, chat 87): out of the Print menu -->
       </details>
   </div>
 
@@ -1423,6 +1457,12 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
     <div class="toast" id="req-msg" role="status"></div>
     <button class="btn" id="reqwin-x" type="button">Close</button>
   </div>
+</dialog>
+<!-- PTO-048 (Lief, chat 90): the year as a line that scrolls sideways (pattern 46) -->
+<dialog class="win tl" id="tlwin" aria-labelledby="tl-h">
+  <div class="tlh"><h2 id="tl-h">Timeline</h2><div class="ypills" id="tl-yp" role="group" aria-label="Year"></div><div class="tls" id="tl-sum"></div><button class="win-x" type="button" aria-label="Close">×</button></div>
+  <div class="tlv" id="tl-view" tabindex="0" role="region" aria-label="Timeline of the year. The arrow keys scroll it."><div class="tlc" id="tl-c"></div></div>
+  <div class="tlf"><div class="tlr" id="tl-read"></div><div class="tlm" id="tl-map" aria-hidden="true"></div></div>
 </dialog>
 <!-- PTO-032 (chat 73): jsPDF 2.5.1 (build/vendor), inert text until a PDF is made (loadPdfLib). -->
 <script type="text/plain" id="lib-jspdf">/*JSPDF*/</script>
