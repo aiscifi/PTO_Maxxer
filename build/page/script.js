@@ -2318,7 +2318,7 @@ function tlData(y) {   // what one plan shows in a year
   const cls = new Map(), fr = new Map(), pm = Array(12).fill(0), cum = new Map(), ov = new Set(), hm = S.hrs.on ? dayLen() : 1, ub = balance()[y], ut = loseSays(ub); let n = 0;
   for (let i = y0; i < y1; i++) { cls.set(i, PTO.has(i) ? "p" : PRE.has(i) ? "e" : holAt(i) ? "h" : MAND.has(i) ? "l" : dayOff(i) ? "o" : "w"); if (PTO.has(i)) fr.set(i, 1); else if (PART.has(i)) fr.set(i, PART.get(i).h / lenOf(i));
     if (over(i)) ov.add(i); if (brk.some(x => i >= x.a && i <= x.b)) n++; cum.set(i, n); pm[dateOf(i).getMonth()] += dayFrac(i); }   // cum: days off in breaks so far
-  return { y, y0, y1, brk, free, over: i => ov.has(i), rem: ub.rem, ob: Math.max(0, RN(-ub.left)), cls, fr, pm, cum, hrs: S.hrs.on, show: v => numShow(v * hm), ub: ut ? { i: ub.day, t: ut, s: loseAmt(ub), tip: `${useSays(y, ub)}. PTO on or before that day uses the carryover first.` } : null,
+  return { y, y0, y1, brk, free, over: i => ov.has(i), rem: ub.rem, used: RN(ub.used + ub.pre), tot: RN(ub.rem + ub.used + ub.pre), cls, fr, pm, cum, hrs: S.hrs.on, show: v => numShow(v * hm), ub: ut ? { i: ub.day, t: ut, s: loseAmt(ub), tip: `${useSays(y, ub)}. PTO on or before that day uses the carryover first.` } : null,
     part: [...PART.keys()].filter(i => !PTO.has(i) && i >= y0 && i < y1).map(i => [i, hrTxt(PART.get(i).h)]), marks: tlMarks(y0, y1), sel: i => brk.some(x => i >= x.a && i <= x.b), AC, pto: nd(ptoDays().filter(i => yearOf(i) === y).reduce((n, i) => n + dayFrac(i), 0)), off: brk.reduce((n, x) => n + x.n, 0) }; }
 // PTO-040 (Lief, chat 92): the plans the Timeline shows, each as tlData gives it: the one the page works on, with the others that are on beside it. Another plan's state is put in
 // place unseen, read, and the page's own put back, all before anything else runs; what was read is kept until that plan or the year changes.
@@ -2365,21 +2365,22 @@ function tlTrack(D, W, X, top, hill, rowsUp, foot) {   // one plan's line and it
   return { svg: hills + cells, up, base, h: base + 4 + TL_LINE + foot }; }
 const tlMin = () => $("tl-view").clientWidth / (TL.b - TL.a + 1), tlMax = () => $("tl-view").clientWidth / (NARROW.matches ? 62 : 92);   // the whole year; three months (two on a phone)
 const tlSt = (n, w, c = "") => `<span class="st ${c}"><span class="n">${n}</span><span class="l">${w}</span></span>`;
-// The Plan subheader (PTO-440, Lief, chat 93): PTO Days in the plan, PTO Left on the day the line stands on, PTO Remaining at the year's end as PTO Balance reads it, Breaks, Over Balance. The days off, the
-// ratio and the long weekends are in its hover. While several plans are on the name is a button: that plan alone.
+// The Plan subheader (PTO-440, Lief, chat 93; his order at v2.0.40): Total PTO Available (Available, plus Carryover while it is on, as PTO Balance's row shows them), PTO Used and PTO Remaining for
+// the year, so Total less Used is Remaining, as in PTO Balance; Remaining is shaded yellow below 0; then Breaks. The days off, the ratio and the long weekends are in its hover. While several plans are on
+// the name is a button: that plan alone.
 const tlLeft = (D, i) => D.AC.at.get(i)?.v ?? 0;
-const tlBand = (D, j, many, vw, i) => { const n = D.brk.length, u = D.hrs ? "PTO Hours" : "PTO", l = tlLeft(D, i), tip = `${D.y}: ${plural(D.off, "day")} off in breaks${D.pto ? `, ${mult(D.off, D.pto)} per PTO day` : ""}; ${plural(D.free.length, "long weekend")} with no PTO. PTO Left is on the day the line is on, PTO Remaining at the end of the year.`;
+const tlBand = (D, j, many, vw) => { const n = D.brk.length, u = D.hrs ? "PTO Hours" : "PTO", tip = `${D.y}: ${plural(D.off, "day")} off in breaks${D.pto ? `, ${mult(D.off, D.pto)} per PTO day` : ""}; ${plural(D.free.length, "long weekend")} with no PTO. Total ${u} Available less ${u} Used is ${u} Remaining, as in PTO Balance.`;
   return `<div class="tlp"${j ? "" : ' id="tl-p"'} style="width:${vw}px;top:${TL_MO}px">` + (many ? `<button type="button" class="nm" title="Show ${esc(D.name)} alone, to change it">${esc(D.name)}</button>` : `<span class="nm">${esc(D.name)}</span>`) + `<div class="tls"${j ? "" : ' id="tl-sum"'} title="${esc(tip)}">`
-    + tlSt(D.pto, D.pto === 1 ? "PTO Day" : "PTO Days") + `<span class="st dy${l < 0 ? " ov" : ""}"><span class="n" style="min-width:${D.hrs ? 6 : 4}ch">${D.show(l)}</span><span class="l">${u} Left</span></span>` + tlSt(D.show(D.rem), `${u} Remaining`) + tlSt(n, n === 1 ? "Break" : "Breaks") + tlSt(D.show(D.ob), D.hrs ? "Hours Over Balance" : "Over Balance", D.ob > 0 ? "ov" : "") + `</div></div>`; };
+    + tlSt(D.show(D.tot), `Total ${u} Available`) + tlSt(D.show(D.used), `${u} Used`) + tlSt(D.show(D.rem), `${u} Remaining`, D.rem < 0 ? "ov" : "") + tlSt(n, n === 1 ? "Break" : "Breaks") + `</div></div>`; };
 // beside the selector line, under the plan's cells, where it covers nothing: the length of the break the day is in, and the PTO left that day (PTO-440)
 const tlTag = (D, i) => { const x = D.brk.find(x => i >= x.a && i <= x.b), l = tlLeft(D, i), n = D.show(l); return (x ? `<b>${x.n}</b> Day Break · ` : "") + `<b>${n}</b> PTO ${D.hrs ? "Hour" : "Day"}${+n === 1 ? "" : "s"} Left`; };
 // the figures of several plans stand in columns: each part takes the width of its widest
 function tlEven(c) { const all = q => [...c.querySelectorAll(".tlp")].map(p => p.querySelector(q)).filter(Boolean), even = es => { const w = Math.max(0, ...es.map(e => e.getBoundingClientRect().width)); for (const e of es) e.style.minWidth = Math.ceil(w) + "px"; };
-  if (c.parentNode.clientWidth <= 640) return; even(all(".nm")); for (let n = 1; n <= 5; n++) { even(all(`.st:nth-child(${n}) .n`)); even(all(`.st:nth-child(${n})`)); } even(all(".tls")); }
+  if (c.parentNode.clientWidth <= 640) return; even(all(".nm")); for (let n = 1; n <= 4; n++) { even(all(`.st:nth-child(${n}) .n`)); even(all(`.st:nth-child(${n})`)); } even(all(".tls")); }
 function tlDraw(still) {
   const v = $("tl-view"), Ds = TL.Ds = tlPlans(TL.y), D = TL.D = Ds.find(x => x.k === SCN.cur), many = Ds.length > 1, { y, y0, y1 } = D; TL.y0 = y0; TL.y1 = y1; TL.a = y0; TL.b = y1 - 1;   // the year alone, edge to edge: a break that runs over its end is cut there, its label keeps its dates (Lief, chat 92)
   const lo = tlMin(), hi = Math.max(lo, tlMax()); TL.P = TL.view === "y" ? lo : TL.view === "3" ? hi : Math.min(hi, Math.max(lo, TL.P)); const P = TL.P, X = TL.X = i => (i - TL.a) * P, W = X(TL.b + 1);
-  const ly = liveYears(), vw = TL.vw = v.clientWidth, c = $("tl-c"), at = TL.r !== null && TL.r >= y0 && TL.r < y1 ? TL.r : y0, bands = Ds.map((d, j) => tlBand(d, j, many, vw, at));
+  const ly = liveYears(), vw = TL.vw = v.clientWidth, c = $("tl-c"), bands = Ds.map((d, j) => tlBand(d, j, many, vw));
   $("tl-yp").innerHTML = ly.length > 1 ? ly.map(k => `<button type="button" data-y="${k}" aria-pressed="${k === y}">${k}</button>`).join("") : "";
   $("tl-3").setAttribute("aria-pressed", P > hi - .01 && hi > lo); $("tl-12").setAttribute("aria-pressed", P < lo + .01); $("tl-in").disabled = P > hi - .01; $("tl-out").disabled = P < lo + .01; $("tl-3").textContent = NARROW.matches ? "2 Months" : "3 Months";
   { const sx = v.scrollLeft, sy = v.scrollTop; c.innerHTML = bands.join(""); if (many) tlEven(c); TL.ph = Math.max(...[...c.children].map(e => e.offsetHeight)); v.scrollLeft = sx; v.scrollTop = sy; }
@@ -2397,7 +2398,7 @@ function tlDraw(still) {
   c.style.width = W + "px"; c.style.height = H + "px"; c.classList.toggle("still", !!still);
   c.innerHTML = `<div aria-hidden="true">${mo}</div><div aria-hidden="true">${mt}</div><div class="tlmh" aria-hidden="true" style="height:${TL_MO}px">${mh}</div><svg class="tldf" width="0" height="0" aria-hidden="true"><defs>${g("tl-gp", 1, .72)}${g("tl-go", .5, .24)}${g("tl-gf", .26, .1)}</defs></svg>`
     + Ds.map((d, j) => `<section data-k="${d.k}" aria-label="${esc(d.name)}" style="height:${trs[j].h}px">${bands[j]}<svg width="${W}" height="${trs[j].h}" aria-hidden="true">${trs[j].svg}${us(d, trs[j])}</svg><i class="tldot" style="top:${trs[j].base + 4 + TL_LINE / 2 - 5}px"></i><div class="tltag" style="top:${trs[j].base + 5 + TL_LINE}px"></div><ol aria-label="Breaks">${trs[j].up}</ol><ul class="sro" aria-label="Holidays, events and reminders">${[...d.marks].sort((p, q) => p[0] - q[0]).map(([i, o]) => `<li>${monDay(i)}: ${esc(o.l.map(x => x.n).join(", "))}</li>`).join("")}</ul></section>`).join("") + `<div class="tlnow" id="tl-now"></div>`;
-  if (many) tlEven(c); TL.rd = [...c.querySelectorAll(".st.dy")]; TL.tg = [...c.querySelectorAll(".tltag")];
+  if (many) tlEven(c); TL.tg = [...c.querySelectorAll(".tltag")];
   { const tall = v.clientHeight - TL_PB < H - 1; v.classList.toggle("tall", tall); v.classList.toggle("pan", tall || W > v.clientWidth + 1); }
   const its = c.querySelectorAll(".tlb, .tlhill"); TL.io?.disconnect(); if (still) { for (const e of its) e.classList.add("in"); return; }
   TL.io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add("in"); TL.io.unobserve(e.target); } }, { root: v, rootMargin: "200% -24px 200% 400px" }); for (const e of its) TL.io.observe(e);
@@ -2412,7 +2413,6 @@ function tlRead() { const v = $("tl-view"), mx = v.scrollWidth - v.clientWidth, 
   { const N = new Map(); for (const D of TL.Ds) for (const x of D.marks.get(i)?.l || []) { const o = N.get(x.n) || { x, un: true, who: [] }; o.who.push(D.name); if (D.sel(i)) o.un = false; N.set(x.n, o); }
     const l = [...N.values()].map(o => ({ ...o, n: o.x.n + (o.x.cls !== "hol" && o.who.length < TL.Ds.length ? ` (${o.who.join(", ")})` : "") }));
     $("tl-names").innerHTML = l.map(o => `<span class="dn ${o.x.cls}${o.un ? " un" : ""}"><span class="m">${o.x.ic ? svgIcon(o.x.ic) : ""}</span><span class="t">${esc(o.n)}</span></span>`).join(""); $("tl-names").title = l.map(o => o.n).join(", "); }
-  TL.rd.forEach((e, j) => { const D = TL.Ds[j], l = tlLeft(D, i); e.firstChild.textContent = D.show(l); e.classList.toggle("ov", l < 0); });
   const x = TL.X(i) + TL.P / 2 - v.scrollLeft; TL.tg.forEach((e, j) => { const D = TL.Ds[j]; e.innerHTML = tlTag(D, i); e.classList.toggle("ov", tlLeft(D, i) < 0); e.classList.toggle("lf", x + 12 + tlW("500 11px ", e.textContent) > TL.vw); }); }   // at the line's left where the window ends
 // PTO-438 (Lief, chat 92): a press on the day the reading line stands on is a press on that day of the calendar: PTO, or no longer PTO. A year the calendar does not show is put on
 // it first, so that PTO Balance and PTO Maxxer show what was taken; with a starting date the other years stay view only, as they are there.
