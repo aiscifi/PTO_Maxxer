@@ -563,7 +563,7 @@ def cmd_report(a):
              % (today(), cur or "none", latest_tag() or "none")],
             ["The record is backlog.tsv plus decisions/<ID>.md in the repository; this workbook is a view of it."],
             ["Backlog tab: current work, 2.0 included (Lief, chat 83), sorted ascending on Version, then Lief's order of work (Order), then ID. Done rows move to the Closed tab when their version closes or on Lief's word (chat 65)."],
-            ["v2_3_features tab: open rows at 2.1 and later (Lief, chats 78 and 83), by Group; no Done or Merged row. Group, Prelim Value and Prelim Effort are Claude's preliminary triage (docs/reviews/triage-2.0-3.0.md); Usefulness and Effort are the earlier ratings."],
+            ["v2_3_features tab: open rows at 2.1 and later (Lief, chats 78 and 83), sorted ascending on Version (Lief, chat 91); no Done or Merged row. Group, Prelim Value and Prelim Effort are Claude's preliminary triage (docs/reviews/triage-2.0-3.0.md); Usefulness and Effort are the earlier ratings."],
             ["Closed tab: Done rows, and rejected and merged rows."],
             ["Changes tab: every feature commit, oldest first. Type is add, update, remove or record."],
             ["Detail column: the file holding the options considered, the decision, and what was rejected."]]
@@ -575,10 +575,10 @@ def cmd_report(a):
         return [r["ID"], r["Category"], r["Version"], r["Status"], r["Group"], r["Prelim Value"],
                 r["Prelim Effort"], r["Item"], r["Usefulness"], r["Effort"], r["Note"],
                 "decisions/%s.md" % r["ID"], r["Legacy ID"]]
-    future = sorted([r for r in rows if r["Tab"] == FUTURE_TAB], key=lambda r: (r["Group"] or "~", sort_key(r)))
+    future = sorted([r for r in rows if r["Tab"] == FUTURE_TAB], key=sort_key)   # Lief, chat 91: by Version, lowest first (by Group until then)
     sheets = [
         ("Backlog", head, [line(r) for r in sorted((r for r in rows if r["Tab"] == "backlog"), key=sort_key)], widths, 2),
-        (FUTURE_TAB, fhead, [fline(r) for r in future], fwidths),
+        (FUTURE_TAB, fhead, [fline(r) for r in future], fwidths, 2),
         ("Closed", head, [line(r) for r in rows if r["Tab"] == "closed"], widths),
         ("Changes", ["Date", "Publish", "ID", "Type", "Change"],
          [list(c) for c in ch], [12, 12, 10, 9, 90]),
