@@ -13,7 +13,7 @@ PTO-453	UX	2.0		Open	backlog	Timeline: the month columns' background shading, li
 PTO-454	UX	2.0		Open	backlog	Timeline: the PTO left words at the top of the selector line, under the plan's row				Lief, chat 94			
 PTO-455	UX	2.0		Open	backlog	Settings row: smooth curved connectors where an open label's tab meets its drop's outline				Lief, chat 94			
 PTO-456	UX	2.0		Open	backlog	Timeline: no year pills; the year is the one set in Advanced, Calendar View				Lief, chat 94			
-PTO-457	UX	2.0		Open	backlog	The data font's zero drawn plain, without the dot				Lief, chat 94			
+PTO-457	UX	2.0		In progress	backlog	The data font's zero drawn plain, without the dot				Lief, chat 94			
 PTO-035	Planner	2.1		Open	v2_3_features	Personal-date types + styling	Medium	Medium	S2	Birthday/anniversary/remembrance; quieter remembrance ring.	G6 Interaction	Low-Med	Medium
 PTO-150	Export	2.1		Open	v2_3_features	My plan PDF as a formatted plan with boxes and drawings	Medium	High		Lief, chat 30	G3 Sharing and output	Medium	Medium
 PTO-194	UX	2.1		Open	v2_3_features	Personal Reminders label: predictive typing for Birthday and Anniversary		Low		Lief, chat 41	G6 Interaction	Low	Low
