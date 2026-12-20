@@ -969,6 +969,9 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .tldn { display: flex; align-items: center; gap: 12px; flex: 1 1 0; min-width: 0; height: 20px; align-self: center; overflow: hidden; } .dn { --tc: var(--c-legal); display: inline-flex; align-items: center; gap: 5px; min-width: 0; font-size: 13px; font-weight: 700; white-space: nowrap; } .dn.un { --tc: var(--unsel); } .dn.pers { --tc: var(--c-personal); } .dn.pre { --tc: var(--pre); } .dn.leave { --tc: var(--leave); } .dn.part { --tc: var(--pto); }
 .dn .m { flex: none; display: grid; place-items: center; color: var(--tc); } .dn .m .i { width: 14px; height: 14px; } .dn .m:empty { width: 8px; height: 8px; border-radius: 50%; background: var(--tc); }
 .dn .t { overflow: hidden; text-overflow: ellipsis; }
+/* PTO-428 (Lief, chat 94): a holiday's name that leads to its PTO Maxxer card reads as the plan name button (button.nm): ink, underlined on hover. The card it opens wears the focus outline for a moment. */
+button.dn { padding: 0; border: none; background: none; color: var(--ink); font-family: inherit; cursor: pointer; } @media (hover: hover) { button.dn:hover .t { text-decoration: underline; text-underline-offset: 3px; } }
+.sug.seek { outline: 2px solid var(--focus); outline-offset: 2px; transition: outline-color .4s; }
 .tlx { flex: 0 1 auto; min-width: 0; font-size: 13px; font-weight: 700; color: var(--warn); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tldt { min-width: 96px; font: 700 15px/1.2 var(--f-display); white-space: nowrap; }
 /* the header's toggle: what the calendar's pane shows. The icon pair's box with words, the choice in the selected fill (pattern 47) */
