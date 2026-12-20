@@ -11,7 +11,7 @@ What it does:
 - Work schedules: a weekly pattern with any days off, 9/80, 2-2-3, 4/4, 24/48 and 48/96.
 - PTO Accruals follow a pay cycle (semi-monthly, bi-weekly, weekly or monthly) and flag days planned ahead of accrual. Carryover between the two years is counted.
 - Blackout Dates holds time off that is already set: days already approved, which use PTO, and leave or shutdown days, which cost none.
-- Three plans are kept side by side. Save As writes them to a file and Open reads one back.
+- Four plans are kept, and any of them can be stacked on one timeline to compare. Save As writes them to a file and Open reads one back.
 - Print gives an HR request and the request details to copy or print. Export writes the breaks as an iCalendar (.ics) file or a Google Calendar CSV.
 - The calendar can also show holidays, observances, sporting and astronomical events from an event catalog.
 - The event catalog has over 5000 items - one of the largest unified verified set of dates on the web.

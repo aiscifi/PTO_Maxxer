@@ -280,6 +280,15 @@ const CASES = {
     on("05/28/2027"); hit(v.clientHeight - 30); await fr(); eq("taken, and in PTO Maxxer", [PTO.has(d("05/28/2027")), $("used2027").textContent, $("tl-c").querySelectorAll(".tlb").length, document.querySelectorAll(".sug.on").length > 0], [true, "1", 1, true]); eq("Memorial Day is in a break now", un(), n - 1);
     eq("names", [on("05/31/2027"), $("tl-names").querySelectorAll(".un").length, on("09/06/2027"), $("tl-names").querySelectorAll(".un").length, on("09/07/2027")], ["Memorial Day", 0, "Labor Day", 1, ""]); on("05/28/2027"); hit(45); await fr(); eq("not from a plan's line", PTO.size, 1); hit(v.clientHeight - 30); await fr(); eq("given back", [PTO.size, un()], [0, n]);
     on("05/29/2027"); hit(v.clientHeight - 30); await fr(); eq("a Saturday is only selected, as on the calendar", [PTO.size, selDay], [0, d("05/29/2027")]); $("vw-cal").click(); T.reset(); return F; },
+  "M4 (PTO-431, PTO-433, PTO-040) four plans, any number on: the Timeline stacks them and what belongs to one plan is off; a plan's name shows it alone; a click takes the day in the plan pressed": async () => {
+    T.reset(); scnKeep(); const $ = id => document.getElementById(id), fr = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))), v = $("tl-view"), secs = () => [...$("tl-c").querySelectorAll("section")], nums = () => secs().map(e => e.querySelector(".n").textContent).join(), tab = k => document.querySelector(`.scb[data-k="${k}"]`);
+    eq("four", SCN_BTN.map(b => b.children[0].textContent).join(), "Plan A,Plan B,Plan C,Plan D"); T.click(d("05/28/2027")); scnKeep(); scnShow(1); T.click(d("02/12/2027")); T.click(d("02/16/2027")); scnKeep(); scnShow(0); const was = JSON.stringify(snapshot());
+    tab(1).click(); tab(3).click(); eq("on, with Compare", [[...SCN.on].join(), SCN.cur, $("scn-cmp").disabled, $("scn-copy").disabled, $("p-days").inert], ["0,1,3", 0, false, true, false]); $("scn-cmp").click(); await fr();
+    eq("stacked, the plan on screen untouched", [secs().map(e => e.dataset.k).join(), nums().startsWith("1,2,"), JSON.stringify(snapshot()) === was, $("p-days").inert, $("ltabs").inert, $("multi-n").hidden], ["0,1,3", true, true, true, false, false]);
+    TL.mx = null; TL.r = d("02/15/2027"); tlRead(); eq("the name once, blue where a plan has the day in a break", [$("tl-names").textContent, $("tl-names").querySelectorAll(".un").length], ["Presidents' Day", 0]); TL.r = d("02/17/2027"); tlRead();
+    v.scrollTop = 0; { const q = secs()[1].getBoundingClientRect(); v.dispatchEvent(new MouseEvent("click", { bubbles: true, clientX: q.left + 200, clientY: q.top + TL.ph + 12 })); } await fr(); eq("taken in Plan B alone", [SCN.cur, PTO.has(d("02/17/2027")), nums().startsWith("1,3,"), [...SCN.on].join()], [1, true, true, "0,1,3"]);
+    secs()[0].querySelector("button.nm").click(); await fr(); eq("Plan A alone", [[...SCN.on].join(), SCN.cur, secs().length, $("p-days").inert, JSON.stringify(snapshot()) === was], ["0", 0, 1, false, true]);
+    $("vw-cal").click(); for (const k of [3, 1, 0]) { scnShow(k); T.reset(); scnKeep(); } return F; },
   "M2 (PTO-048) the header's toggle puts the Timeline in the calendar's place; it follows the plan; a card's centre brings its day there": async () => {
     T.reset(); const $ = id => document.getElementById(id), fr = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))), seen = id => getComputedStyle($(id)).display !== "none"; eq("opens on the calendar", [seen("year"), seen("tlsec"), $("vw-cal").getAttribute("aria-pressed")], [true, false, "true"]);
     $("vw-tl").click(); await fr(); eq("the Timeline", [seen("year"), seen("tlsec"), $("vw-tl").getAttribute("aria-pressed"), $("tl-p").querySelector(".nm").textContent], [false, true, "true", scnName(SCN.cur)]);
@@ -392,8 +401,8 @@ function runSpec(spec) {
     await tw(p2, () => { T.click(T.day("03/03/2027")); T.click(T.day("03/10/2027")); scnKeep(); });
     await tw(p1, () => { T.click(T.day("04/07/2027")); scnKeep(); });
     const st = await tw(p1, () => JSON.parse(localStorage.getItem(SCN_KEY)).list.map(L => L && L.data ? L.data.pto.length : 0).join(","));
-    if (st !== "2,2,0") fails.push(`PTO-240: two tabs, the stored plans hold ${st} PTO days; tab 1 placed 2 in Plan A and tab 2 placed 2 in Plan B`);
-    const s2 = await n(p2); if (s2 !== "2,2,0") fails.push(`PTO-240: tab 2 does not follow tab 1's Plan A (${s2})`);
+    if (st !== "2,2,0,0") fails.push(`PTO-240: two tabs, the stored plans hold ${st} PTO days; tab 1 placed 2 in Plan A and tab 2 placed 2 in Plan B`);
+    const s2 = await n(p2); if (s2 !== "2,2,0,0") fails.push(`PTO-240: tab 2 does not follow tab 1's Plan A (${s2})`);
     await tw(p1, () => { scnShow(1); }); const b1 = await tw(p1, () => PTO.size); if (b1 !== 2) fails.push(`PTO-240: tab 1 opens Plan B with ${b1} PTO days; tab 2 placed 2`);
     await tw(p2, () => { T.click(T.day("05/05/2027")); scnKeep(); });
     const b2 = await tw(p1, () => PTO.size); if (b2 !== 3) fails.push(`PTO-240: both tabs on Plan B, tab 1 shows ${b2} PTO days after tab 2 placed a third`);
