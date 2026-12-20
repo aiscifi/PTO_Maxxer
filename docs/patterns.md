@@ -144,7 +144,7 @@ pill sizes and the selected look. What is left:
 8. ~~Two identical chips~~: `.links .k` was unused and is removed (PTO-250); `.src` is the one chip.
 9. **One color outside the tokens:** `#FF8A80`, the over-budget figure on the ink box. It appears to exist because
     `--warn` is too dark to read on the ink box in the light theme.
-10. ~~`--warn` carries two meanings~~: over budget is yellow (`--ovr`) since v2.0.w (PTO-416); `--warn` is a Confirm, an invalid entry or an error; since v2.0.32 also a carryover figure with days that will expire (PTO-038).
+10. ~~`--warn` carries two meanings~~: over budget is yellow (`--ovr`) since v2.0.w (PTO-416); `--warn` is a Confirm, an invalid entry or an error; since v2.0.36 also the clock by a carryover figure with days that will expire (PTO-038; the figure itself from v2.0.32).
 
 v0.6.r (PTO-151): leave/shutdown days carry the pre-approved calendar mark in violet (`--leave`, `.day.leave`, `.lg.leave`), and the leave card's left edge matches. The legend spreads its items across the toolbar. Search heads the Events tab (`.left > .search`); the page's notes are the Sources and Notes panel there (`#p-notes`). Masthead tool buttons stand as tall as the plan boxes.
 
@@ -232,3 +232,5 @@ v2.0.32 (PTO-038, PTO-048): no new pattern. The Balance notice (v2.0.31) is the 
 v2.0.33 (PTO-038, PTO-048, PTO-438): no new pattern; the **Balance notice** (v2.0.31) is gone. Carryover that will expire is red: the figure, the day's outline and band on the calendar, a 4px line on the Timeline with its words in the pane's head (`.tlx`). One new color, `--unsel`: a holiday or an important date outside every break, on the Timeline alone.
 
 v2.0.34 (PTO-431, PTO-433, PTO-040): no new pattern. The plans in Compare are choice pills (pattern 4's selected look) two by two, on or off, each with a pencil (`i-pencil`) at its right that renames it; the segmented tabs are gone. Several Year lines stack in the Timeline, each under its plan's line of figures, the figures in columns from plan to plan; the plan's name is then a button. What is off while several plans are on is drawn at 40% and inert, with a note (`.multin`, a plain bordered line) that says why.
+
+v2.0.36 (PTO-038, PTO-442, PTO-443): no new pattern. The **Switch heading** (v2.0.29) is gone. PTO Balance's line holds three folds (row 5) side by side, `.folds3`, each with its chevron, the rule at the ends and between; a phone drops the rules. A fold's label says its state (`.fs`, green while on) and never switches it; the Days / Hours pill's look (`.unitp`) is the switch at the head of each fold (`.swr`). A mark before a figure (`.clk`, the page's clock, red) stands outside the figure's width, so the figure does not move when it comes; the figure keeps its ink. An asterisk (`.sus`) after an entry points to one line under it (`.susn`).

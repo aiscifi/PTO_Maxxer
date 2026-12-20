@@ -10,7 +10,7 @@ should not grow into one.
 2. **Fill means "the user chose this", not "this is on".** Equivalent states look alike; a default and
    an explicit choice do not.
 3. **One concept, one colour.** Holiday slate, personal pink, break green, PTO fill, selection amber.
-   Beyond the balance is yellow with a dark edge (`--ovr`, PTO-416); red (`--warn`) is a Confirm, an invalid entry or an error, and carryover that will expire: its figures, its day on the calendar, its line on the Timeline (PTO-038, Lief, chat 92).
+   Beyond the balance is yellow with a dark edge (`--ovr`, PTO-416); red (`--warn`) is a Confirm, an invalid entry or an error, and carryover that will expire: the clock before its figures (the figures themselves until v2.0.35; Lief, chat 93: a red figure reads as a defect), its day on the calendar, its line on the Timeline (PTO-038, Lief, chat 92).
 4. **Nothing moves when state changes.** Reserve the space, fix the width, or remove the element.
    *(The tally box's `min-width` is this rule as much as it is legibility.)*
 5. **Ask whether an element should exist before refining it.** Two rounds went into making the group
