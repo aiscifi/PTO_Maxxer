@@ -1,9 +1,7 @@
 ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note	Group	Prelim Value	Prelim Effort
 PTO-440	UX	2.0	1	In progress	backlog	Timeline: review what the Plan subheader holds; too much is shown there for a user to take in at once				Lief, chat 93; from PTO-048	G6 Interaction		
-PTO-432	Calendar	2.0	2	Open	backlog	The calendar shows several plans at the same time				Lief, chat 91	G3 Sharing and output		
 PTO-441	UX	2.0	3	Open	backlog	Timeline: add or remove a plan there, without opening Compare				Lief, chat 93; from PTO-433	G3 Sharing and output		
 PTO-434	UX	2.0	4	Open	backlog	A full-screen option for the calendar and the Timeline that hides the Planner, Events and Advanced tabs, more obvious than the pane's chevron handle				Lief, chat 91	G6 Interaction		
-PTO-427	UX	2.0	5	Open	backlog	PTO-048B: the Timeline's breaks clickable: show a break's days, there or in a window of their own (evaluate)				Lief, chat 90: an optional addition to PTO-048, for evaluation	G3 Sharing and output		
 PTO-428	UX	2.0	6	Open	backlog	PTO-048C: the Timeline's holiday labels clickable: show the PTO Maxxer options of that holiday (evaluate)				Lief, chat 90: an optional addition to PTO-048, for evaluation	G3 Sharing and output		
 PTO-341	Calendar	2.0	7	Open	backlog	The whole year on one screen: twelve small months showing the breaks; the base of PTO-047 and PTO-150				Chat 75 project review (docs/reviews/project-review-1.0.md), F3, U14. Lief, chat 75: added	G3 Sharing and output	Med-High	Medium
 PTO-254	Planner	2.0	8	Open	backlog	Saved scenarios carried across a rollover, or the user told they were not				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-04 and RO-15	G4 Rollover and data upkeep	Medium	Low-Med
@@ -11,7 +9,6 @@ PTO-036	Export	2.0	9	Open	backlog	Share link encoding the plan	Medium	Medium	C14
 PTO-437	UX	2.0	10	Open	backlog	PTO Maxxer updates the Timeline view the same as the calendar view				Lief, chat 92; not to be built yet	G3 Sharing and output		
 PTO-439	Planner	2.0	11	Open	backlog	Auto Maxxer aware of several plans at once, chosen from the left pane or within the Timeline				Lief, chat 92; with PTO-433 and 040	G3 Sharing and output		
 PTO-340	Planner	2.0		Open	backlog	A PTO year that starts in a month other than January (fiscal year, hire anniversary); with PTO-038				On hold, a separate project (Lief, chat 93)	G2 Planner model	Medium	Med-High
-PTO-450	UX	2.0		In progress	backlog	PTO Results: the Event Plan pill reads Detailed Plan				Lief, chat 93	G7 Onboarding, accessibility and look		
 PTO-035	Planner	2.1		Open	v2_3_features	Personal-date types + styling	Medium	Medium	S2	Birthday/anniversary/remembrance; quieter remembrance ring.	G6 Interaction	Low-Med	Medium
 PTO-056	UX	2.1		Open	v2_3_features	Optional guided first-run path over the dense grid	Low-Med	Medium	NEW8	Harvested from ptomaximizer (PTO-051, chat 7).	G7 Onboarding, accessibility and look	Medium	Medium
 PTO-150	Export	2.1		Open	v2_3_features	My plan PDF as a formatted plan with boxes and drawings	Medium	High		Lief, chat 30	G3 Sharing and output	Medium	Medium
@@ -29,6 +26,7 @@ PTO-435	UX	2.1		Open	v2_3_features	Mark an event or reminder as important, from 
 PTO-034	Release	2.2		Open	v2_3_features	PWA / TWA packaging	Low-Med	Medium	R7	Native rewrite not warranted	G8 Platform	Medium	Low-Med
 PTO-216	UX	2.2		Open	v2_3_features	Personal Reminders: a preloaded set of custom icons to choose from when adding a reminder day (cake for a birthday, heart for an anniversary, and the like)				Lief, chat 50	G6 Interaction	Low-Med	Low-Med
 PTO-312	UX	2.2		Open	v2_3_features	Calendar themes				Lief, chat 68	G7 Onboarding, accessibility and look	Low	Low-Med
+PTO-432	Calendar	2.3		Open	v2_3_features	The calendar shows several plans at the same time				Lief, chat 91	G3 Sharing and output		
 PTO-039	Planner	2.4		Open	v2_3_features	Event-aware breaks (build around chosen categories)	Med-High	Medium	C13c	Only idea that uses the 10k observance layer.	G2 Planner model	Medium	Med-High
 PTO-253	Maintenance	2.5		Open	v2_3_features	One rollover script: holiday rows, lead-in and lead-out, re-based calendarr list, dropped-year rows, on rows by rule				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md)	G4 Rollover and data upkeep	High	Medium
 PTO-257	Calendar	2.5		Open	v2_3_features	Dated curation rows (date, undate) and year-named events (Super Bowl) at a rollover: a list the procedure checks				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-13	G4 Rollover and data upkeep	Medium	Low
@@ -439,6 +437,7 @@ PTO-422	Planner	2.0		Done	closed	Accruals on, Hours: a day taken just before a p
 PTO-423	UX	2.0		Done	closed	Hovering a calendar day shows the days or hours consumed and remaining							
 PTO-424	UX	2.0		Done	closed	Phone: a break's box in PTO Maxxer is cut 6px at its left edge							
 PTO-426	UX	2.0		Done	closed	Country: every country but the United States is grayed out in the list							
+PTO-427	UX	2.0		Rejected	closed	PTO-048B: the Timeline's breaks clickable: show a break's days, there or in a window of their own (evaluate)				Lief, chat 90: an optional addition to PTO-048, for evaluation	G3 Sharing and output		
 PTO-430	UX	2.0		Done	closed	Settings row titles: 'Days you don't work' (don't underlined) for 'Select the days you don't work'; 'PTO Results' for 'PTO Calculations'				Lief, chat 91	G6 Interaction		
 PTO-431	Planner	2.0		Done	closed	A fourth plan (Plan D): four people is the most common family				Lief, chat 91	G3 Sharing and output		
 PTO-433	Planner	2.0		Done	closed	Plans as a multi-select, not one at a time; while more than one is on, the functions that belong to one plan (days you don't work, PTO balance and the like) are off				Lief, chat 91	G3 Sharing and output		
@@ -451,6 +450,7 @@ PTO-446	UX	2.0		Done	closed	Timeline: a zoom by the mouse wheel keeps the select
 PTO-447	UX	2.0		Done	closed	Other Shifts: the label says On or Off; no Weekly option; a click on the shift that is on turns it off				Lief, chat 93	G2 Planner model		
 PTO-448	UX	2.0		Done	closed	Holiday List: the label says Default in gray, or Custom in green when its days are not one of the four packages				Lief, chat 93	G2 Planner model		
 PTO-449	UX	2.0		Done	closed	PTO Balance: a visual cue that ties an open drop to the label it belongs to				Lief, chat 93; with PTO-442	G6 Interaction		
+PTO-450	UX	2.0		Done	closed	PTO Results: the Event Plan pill reads Detailed Plan				Lief, chat 93	G7 Onboarding, accessibility and look		
 PTO-451	UX	2.0		Done	closed	LastPass offers to fill the accrual rate field				Lief, chat 93; after PTO-443	G8 Platform		
 PTO-X01	Planner	-		Rejected	closed	Import personal dates from Google Contacts / Calendar			C12b	Lief, chat 6.			
 PTO-X02	Export	-		Rejected	closed	CSV download of the request			C14b	Lief, chat 6.			
