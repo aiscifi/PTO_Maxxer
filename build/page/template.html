@@ -729,7 +729,11 @@ body:not(.xp) .day.part .ics, body:not(.xp) .day.part .pbag { display: none; }
 /* PTO-455 (Lief, chat 94): the tab meets the line over the drop in two curves of 8px, not square corners: its sides stop 8px over the line's foot (--lb, placeDrops()), and a quarter ring each side joins them to the line */
 .tabft .folds3 > details[open] > .divlab::before { bottom: calc(8px - var(--lb, 12px)); }
 .tabft .folds3 > details[open] > .divlab::after { content: ""; display: block; border: none; position: absolute; left: calc(-1 * var(--tabx) - 6px); right: calc(-1 * var(--tabx) - 6px); bottom: calc(-1 * var(--lb, 12px)); height: 8px; pointer-events: none;
-  background: radial-gradient(circle at 0 0, transparent 5.5px, var(--focus) 6px 7.5px, transparent 8px) left bottom / 8px 8px no-repeat, radial-gradient(circle at 100% 0, transparent 5.5px, var(--focus) 6px 7.5px, transparent 8px) right bottom / 8px 8px no-repeat; }
+  --jl: radial-gradient(circle at 0 0, transparent 5.5px, var(--focus) 6px 7.5px, transparent 8px) left bottom / 8px 8px no-repeat; --jr: radial-gradient(circle at 100% 0, transparent 5.5px, var(--focus) 6px 7.5px, transparent 8px) right bottom / 8px 8px no-repeat; background: var(--jl), var(--jr); }
+/* a tab near the drop's edge is flush with it: that side straight down, no curve (chat 94) */
+.tabfl .folds3 > details[open] > .divlab::before { left: calc(-1 * var(--tabx) - var(--el, 0px)); } .tabfr .folds3 > details[open] > .divlab::before { right: calc(-1 * var(--tabx) - var(--er, 0px)); }
+.tabfl .folds3 > details[open] > .divlab::after { left: calc(-1 * var(--tabx) - var(--el, 0px)); --jl: linear-gradient(var(--focus), var(--focus)) left bottom / 2px 8px no-repeat; }
+.tabfr .folds3 > details[open] > .divlab::after { right: calc(-1 * var(--tabx) - var(--er, 0px)); --jr: linear-gradient(var(--focus), var(--focus)) right bottom / 2px 8px no-repeat; }
 .strip .folds3 > details[open] > .drop { background: linear-gradient(to right, var(--focus) var(--tx, 0), transparent 0 calc(var(--tx, 0px) + var(--tw, 0px)), var(--focus) 0) 0 0 / 100% 2px no-repeat var(--surface); padding-top: 12px; }
 /* one size for the entries of Accruals and Hours (Lief, chat 93) */
 .strip .acr-first .pl { width: 78px; white-space: nowrap; } .strip #accf .drop #acr-acc { padding-top: 0; } .strip .acr-first .mdate { box-sizing: border-box; width: 88px; height: 28px; } .strip #hrf .acr-first { margin: 6px 0 4px; } .strip .acr-rates .prb { flex-direction: column; gap: 8px; width: 100%; }
@@ -963,6 +967,21 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .tl { display: flex; flex-direction: column; height: 100%; min-height: 0; }
 @media screen { body.tlon .main { overflow: hidden; padding: 0; scrollbar-gutter: auto; } body.tlon .main > :not(#tlsec) { display: none; } }
 @media print { #tlsec, #yrsec, .vtog { display: none !important; } }
+/* PTO-341 (Lief, chat 94): the calendar's head bar, Advanced only: Months | Year, sticky at the top of the calendar's pane, drawn as the Timeline's head but thinner */
+.calh { position: sticky; top: 0; z-index: 6; padding: 6px 14px; margin: 0 0 6px; background: var(--bg); border-bottom: 1px solid var(--line); } .calv button { min-width: 72px; }
+@media print { .calh { display: none !important; } }
+/* PTO-434 (Lief, chat 94): Basic and Advanced. The toggle sits after the title in the header's two-part look; the notice is a quiet text button beside it while settings made in Advanced still apply.
+   Basic hides the view toggle, Compare, PTO Balance's three folds, Other Shifts, the state field, the calendar's head bar and the whole left pane: the calendar takes the row's width.
+   In Basic, PTO Balance is split: the balance above, Auto Maxxer's four strategies below a line, all days used. On a phone Basic is the calendar alone. */
+.brand { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; min-width: 0; } .mtog { height: 32px; } .mtog button { padding: 0 12px; font-size: 13px; }
+.advn { padding: 0; border: none; background: none; font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer; white-space: nowrap; } @media (hover: hover) { .advn:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; } }
+.bauto { display: none; } body.basic .bauto { display: block; margin-top: 6px; }
+.bauto .bah { display: flex; align-items: center; gap: 10px; margin-bottom: 7px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); } .bauto .bah::before, .bauto .bah::after { content: ""; flex: 1; border-top: 1px solid var(--line); }   /* the split: a divider with its label, as the folds' (.divlab) */
+.bauto .ypills { margin-top: 0; } body.basic { --sh: 160px; }   /* the row takes Auto Maxxer's line (144px in Advanced) */
+body.basic #vtog, body.basic #cmp-b, body.basic #p-days .folds3, body.basic #oshift, body.basic #stbox, body.basic .calh, body.basic .left, body.basic .gcol { display: none !important; }
+body.basic .desk { --lcol: 0px; grid-template-columns: minmax(0, 1fr); grid-template-areas: "main"; column-gap: 0; }
+@media screen and (max-width: 900px) { body.basic .desk { grid-template-columns: 100%; overflow-x: hidden; } body.basic .main { grid-column: 1; } }
+@media (max-width: 699px) { .mtog button { padding: 0 9px; } .advn { font-size: 11px; } }
 /* PTO-341 (Lief, chat 94): Year, twelve small months on one screen in the calendar's marks (PTO ink fill, holiday blue, hatched day off, the green break stripe, the over-balance yellow,
    an event's or a reminder's dot). The months take 4 columns, 3 or 2 as the pane narrows; the cells' height is set so the twelve fit the pane (yrDraw), 18px at least, then it scrolls.
    A day's click is the calendar's; a month's name opens the calendar on that month. The head is the Timeline's: year pills, the plan's name, its four figures (PTO-440). */
@@ -1007,8 +1026,8 @@ button.dn { padding: 0; border: none; background: none; color: var(--ink); font-
 .tlv.tall { touch-action: pan-x pan-y; } .tlv { cursor: pointer; } .tlv.grab { cursor: grabbing; } .tlv:focus-visible { outline-offset: -3px; }
 .tlc { position: relative; display: flow-root; overflow: clip; } .tlc section { position: relative; } .tlc section > svg { position: absolute; left: 0; top: 0; display: block; pointer-events: none; } .tlc .tldf { position: absolute; } .tlc section > svg .tlhill { pointer-events: auto; } .tlc ol, .tlc ul { list-style: none; margin: 0; padding: 0; }
 .tlmt { position: absolute; padding-left: 11px; font-size: 12px; line-height: 16px; color: var(--muted); white-space: nowrap; }   /* a month's totals, under the plan's figures */
-.tlmo { position: absolute; top: 0; bottom: 0; box-sizing: border-box; border-left: 1px solid var(--line); } .tlmo:nth-child(even), .tlmn:nth-child(even) { background: color-mix(in srgb, var(--surface) 62%, transparent); }
-.tlmh, .tlp { cursor: default; } .tlmh { position: sticky; top: 0; z-index: 2; background: var(--bg); } .tlmn { position: absolute; top: 0; bottom: 0; box-sizing: border-box; padding: 8px 0 0 10px; border-left: 1px solid var(--line); font: 700 15px/1.2 var(--f-display); white-space: nowrap; overflow: hidden; } .tlmn.s { padding-left: 5px; font-size: 13px; }
+.tlmo { position: absolute; top: 0; bottom: 0; box-sizing: border-box; border-left: 1px solid color-mix(in srgb, var(--muted) 45%, var(--line)); }   /* PTO-453 (Lief, chat 94): lines only, a little darker; no fill on every second month (until v2.0.41) */
+.tlmh, .tlp { cursor: default; } .tlmh { position: sticky; top: 0; z-index: 2; background: var(--bg); } .tlmn { position: absolute; top: 0; bottom: 0; box-sizing: border-box; padding: 8px 0 0 10px; border-left: 1px solid color-mix(in srgb, var(--muted) 45%, var(--line)); font: 700 15px/1.2 var(--f-display); white-space: nowrap; overflow: hidden; } .tlmn.s { padding-left: 5px; font-size: 13px; }
 .tlmo:first-child, .tlmn:first-child { border-left: none; }
 .tlday { stroke: none; fill: var(--surface); } .tlday.w { stroke: var(--line); stroke-width: 1; } .tlday.o { fill: var(--off-hatch); } .tlday.h { fill: var(--c-legal); } .tlday.p { fill: var(--pto); } .tlday.e { fill: var(--pre); } .tlday.l { fill: var(--leave); } .tlday.h.un, .tlday.m.ev.un { fill: var(--unsel); } .tlday.m.ev { fill: var(--c-legal); } .tlday.m.pers { fill: var(--c-personal); } .tlday.past { opacity: .45; }
 .tlhill { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); transition: transform .7s cubic-bezier(.2, .8, .25, 1); } .tlhill.in { transform: none; }
@@ -1223,13 +1242,16 @@ body.multi .strip > .panel, body.multi .pane > * { opacity: .4; }
 </defs></svg>
 <div class="wrap">
   <header class="mast">
-    <div class="brand"><h1 id="title"><a href="/" id="title-a" title="Reload the page">PTO Maxxer</a></h1></div>   <!-- PTO-346 (chat 73): no version label on the page -->
+    <div class="brand"><h1 id="title"><a href="/" id="title-a" title="Reload the page">PTO Maxxer</a></h1>
+      <!-- PTO-434 (Lief, chat 94): Basic and Advanced. The page opens in Basic; the choice is kept in this browser. Basic shows the plan's core: PTO Balance with Auto Maxxer under it, the days not worked, the holiday list, PTO Results and the calendar of the window's first year -->
+      <div class="vtog mtog" id="mtog" role="group" aria-label="Mode"><button type="button" id="md-b" data-w="Basic" aria-pressed="true" title="The plan's core on one screen: your PTO, Auto Maxxer, your days off, holidays and the calendar">Basic</button><button type="button" id="md-a" data-w="Advanced" aria-pressed="false" title="Everything: carryover, accruals, hours, other shifts, states, events, reminders, the Timeline and Compare">Advanced</button></div>
+      <button type="button" class="advn" id="adv-n" hidden>Advanced settings in use</button></div>   <!-- PTO-346 (chat 73): no version label on the page -->
     <!-- PTO-388 (Lief, chat 84): Country in the header; the state field left it for Employer Holidays at PTO-415 -->
     <div class="mreg" id="mreg">
       <div class="cbox" id="ctbox"><input type="text" id="ctry" role="combobox" aria-expanded="false" aria-controls="ctry-list" aria-autocomplete="list" aria-label="Country: type or pick" autocomplete="off" spellcheck="false" value="United States" title="Country. Only the United States is available now"><span class="cchev" aria-hidden="true"></span>
         <div class="clist" id="ctry-list" role="listbox" aria-label="Countries" hidden></div></div>
       <!-- PTO-048 (Lief, chat 91): what the calendar's pane shows -->
-      <div class="vtog" id="vtog" role="group" aria-label="View"><button type="button" id="vw-cal" data-w="Calendar" aria-pressed="true" title="Show the calendar">Calendar</button><button type="button" id="vw-yr" data-w="Year" aria-pressed="false" title="Show the whole year on one screen: twelve small months with your breaks">Year</button><button type="button" id="vw-tl" data-w="Timeline" aria-pressed="false" title="Show the year in one line: your breaks, the holidays and your totals">Timeline</button></div>
+      <div class="vtog" id="vtog" role="group" aria-label="View"><button type="button" id="vw-cal" data-w="Calendar" aria-pressed="true" title="Show the calendar">Calendar</button><button type="button" id="vw-tl" data-w="Timeline" aria-pressed="false" title="Show the year in one line: your breaks, the holidays and your totals">Timeline</button></div>
     </div>
     <div class="mright"><button class="cmpb" id="cmp-b" type="button" aria-haspopup="dialog" title="Your four plans: turn them on or off, name, copy or reset one, compare several">Compare</button>
     <div class="mnav" id="mnav"><button class="nbtn" id="menu-b" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="menu" title="Menu" aria-label="Menu"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button><button class="nbtn" id="theme" type="button"><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg></button>
@@ -1303,6 +1325,7 @@ body.multi .strip > .panel, body.multi .pane > * { opacity: .4; }
         <div class="meter" id="meter" role="group" aria-label="PTO balance"></div>
         <p class="pnote" id="acr-startn" hidden></p>
         <!-- PTO-442 (Lief, chat 93): three folds on one line, each with its state in its label: a carryover or a pay cycle turns the first two on, the Hours label is its own switch (one fold, Carryover | Accruals, from v2.0.28 to v2.0.35) -->
+        <div class="bauto" id="b-auto" role="group" aria-label="Auto Maxxer"><span class="bah">Auto Maxxer</span></div>   <!-- PTO-434 (Lief, chat 94): in Basic the box is split, Auto Maxxer's strategies in its lower half, all days used -->
         <div class="folds3">
         <details class="oshift" id="cof">
           <summary class="divlab" title="Click to show or hide Carryover"><span class="fs" id="cof-l">Carryover Off</span></summary>
@@ -1465,6 +1488,8 @@ body.multi .strip > .panel, body.multi .pane > * { opacity: .4; }
 
     <div class="center">
     <main class="main">
+      <!-- PTO-341 (Lief, chat 94): in Advanced, a thin head bar over the calendar picks its span, Months or Year (Year was in the header's toggle at v2.0.40 and v2.0.41); none in Basic -->
+      <div class="tlh calh" id="calh"><div class="ypills calv" role="group" aria-label="Calendar span"><button type="button" data-v="m" aria-pressed="true" title="The calendar month by month">Months</button><button type="button" data-v="y" aria-pressed="false" title="The whole year on one screen: twelve small months with your breaks">Year</button></div></div>
       <div class="year" id="year"></div>
       <!-- PTO-324 (Lief, chat 69): the Calendar Legend on demand. A Legend button (Key until v0.8.63) rides the calendar's lower right; it opens the legend above it. -->
       <div class="keyfab" id="keyfab">
@@ -1488,7 +1513,7 @@ body.multi .strip > .panel, body.multi .pane > * { opacity: .4; }
       <!-- PTO-048 (Lief, chat 91): the Timeline, in the calendar's place while the header's toggle reads Timeline (a window until v2.0.27). The head holds controls only; each plan's figures stand in a line of its own over its track (#tl-p) -->
       <!-- PTO-341 (Lief, chat 94): the whole year on one screen, twelve small months in the calendar's marks, in the calendar's place while the header's toggle reads Year -->
       <section class="tl yr" id="yrsec" aria-label="The year" hidden>
-        <div class="tlh"><div class="ypills" id="yr-yp" role="group" aria-label="Year"></div><span class="tldt" id="yr-nm"></span><div class="tls" id="yr-sum"></div></div>
+        <div class="tlh"><div class="ypills calv" role="group" aria-label="Calendar span"><button type="button" data-v="m" aria-pressed="false" title="The calendar month by month">Months</button><button type="button" data-v="y" aria-pressed="true" title="The whole year on one screen: twelve small months with your breaks">Year</button></div><div class="ypills" id="yr-yp" role="group" aria-label="Year"></div><span class="tldt" id="yr-nm"></span><div class="tls" id="yr-sum"></div></div>
         <div class="yrv" id="yr-v" tabindex="0" role="region" aria-label="The year's months. The arrow keys move along the days, Enter takes the day as PTO or gives it back."><div class="yrc" id="yr-c"></div></div>
       </section>
       <section class="tl" id="tlsec" aria-label="Timeline" hidden>
