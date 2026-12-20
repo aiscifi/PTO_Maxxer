@@ -41,6 +41,7 @@ const NOW = "2026-11-26T12:00:00", URL = "http://pto.test/";
 // Everything below this line runs inside the page.
 function install() {
   const T = window.T = {};
+  if (typeof setMode === "function") setMode(false, false);   // PTO-434: the cases run in Advanced, where every control is on screen; Basic has its own case
   const pad = n => String(n).padStart(2, "0");
   T.day = s => { const [m, d, y] = s.split("/").map(Number); return dayIndex(y, m - 1, d); };
   T.md = i => { const d = dateOf(i); return `${pad(d.getMonth() + 1)}/${pad(d.getDate())}/${d.getFullYear()}`; };
