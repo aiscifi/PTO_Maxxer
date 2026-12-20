@@ -12,7 +12,6 @@ PTO-437	UX	2.0	10	Open	backlog	PTO Maxxer updates the Timeline view the same as 
 PTO-439	Planner	2.0	11	Open	backlog	Auto Maxxer aware of several plans at once, chosen from the left pane or within the Timeline				Lief, chat 92; with PTO-433 and 040	G3 Sharing and output		
 PTO-340	Planner	2.0		Open	backlog	A PTO year that starts in a month other than January (fiscal year, hire anniversary); with PTO-038				On hold, a separate project (Lief, chat 93)	G2 Planner model	Medium	Med-High
 PTO-450	UX	2.0		In progress	backlog	PTO Results: the Event Plan pill reads Detailed Plan				Lief, chat 93	G7 Onboarding, accessibility and look		
-PTO-451	UX	2.0		In progress	backlog	LastPass offers to fill the accrual rate field				Lief, chat 93; after PTO-443	G8 Platform		
 PTO-035	Planner	2.1		Open	v2_3_features	Personal-date types + styling	Medium	Medium	S2	Birthday/anniversary/remembrance; quieter remembrance ring.	G6 Interaction	Low-Med	Medium
 PTO-056	UX	2.1		Open	v2_3_features	Optional guided first-run path over the dense grid	Low-Med	Medium	NEW8	Harvested from ptomaximizer (PTO-051, chat 7).	G7 Onboarding, accessibility and look	Medium	Medium
 PTO-150	Export	2.1		Open	v2_3_features	My plan PDF as a formatted plan with boxes and drawings	Medium	High		Lief, chat 30	G3 Sharing and output	Medium	Medium
@@ -452,6 +451,7 @@ PTO-446	UX	2.0		Done	closed	Timeline: a zoom by the mouse wheel keeps the select
 PTO-447	UX	2.0		Done	closed	Other Shifts: the label says On or Off; no Weekly option; a click on the shift that is on turns it off				Lief, chat 93	G2 Planner model		
 PTO-448	UX	2.0		Done	closed	Holiday List: the label says Default in gray, or Custom in green when its days are not one of the four packages				Lief, chat 93	G2 Planner model		
 PTO-449	UX	2.0		Done	closed	PTO Balance: a visual cue that ties an open drop to the label it belongs to				Lief, chat 93; with PTO-442	G6 Interaction		
+PTO-451	UX	2.0		Done	closed	LastPass offers to fill the accrual rate field				Lief, chat 93; after PTO-443	G8 Platform		
 PTO-X01	Planner	-		Rejected	closed	Import personal dates from Google Contacts / Calendar			C12b	Lief, chat 6.			
 PTO-X02	Export	-		Rejected	closed	CSV download of the request			C14b	Lief, chat 6.			
 PTO-X03	Release	-		Rejected	closed	Usefulness test with 3-5 coworkers			R12	Lief, chat 6			
