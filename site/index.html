@@ -743,9 +743,15 @@ body:not(.xp) .day.part .ics, body:not(.xp) .day.part .pbag { display: none; }
 .hrow { display: flex; align-items: center; gap: 14px; margin-top: 2px; font-size: 12px; color: var(--muted); } .hrow label { display: inline-flex; align-items: center; gap: 6px; } .hrow label[hidden] { display: none; }
 .hrow input { box-sizing: border-box; width: 40px; height: 20px; padding: 0; text-align: center; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--ink); font-family: var(--f-body); font-size: 12px; font-weight: 700; }
 .hrow:not([hidden]) ~ #accf > .divlab { margin-top: 2px; }
-/* PTO-038 (Lief, chat 91): the head of the drop: Carryover, Use by and Used in one row, drawn as the balance boxes above; the fold's line names what is on, in green */
+/* PTO-038 (Lief, chat 91): the head of the drop: Carryover, Use by and Used in one row, drawn as the balance boxes above; the fold's line reads both names, each green with a check while on */
 .carryg { padding-bottom: 6px; } .carryg.off .mgrp > :not(.myr) { opacity: .55; } .strip .mgrp .cell.entry input::placeholder { color: var(--muted); font-weight: 400; opacity: 1; } .strip .mgrp .cell:has([aria-invalid="true"]) { border-color: var(--warn); }
-.divlab > .fs, .fs { color: var(--muted); } .divlab > .fs.on, .fs.on { color: var(--streak); }
+.fs, .divlab .fs { color: var(--muted); } .fs.on, .divlab .fs.on { color: var(--streak); } .divlab .fs { display: inline-flex; align-items: center; gap: 4px; } .divlab .fs svg { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; } .fsb { color: var(--muted); font-weight: 400; }
+/* PTO-038 (Lief, chat 91): carryover not used by its date, in the balance's yellow wherever it shows: the balance box, the month's heading and the day, the Timeline */
+.sro { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ubn, .ubm, .tlub { background: var(--ovr); color: var(--ovr-on); border: 1px solid var(--ovr-ed); border-radius: 4px; font-family: var(--f-body); font-weight: 700; letter-spacing: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ubn[hidden], .ubm[hidden] { display: none; }
+.mgrp .ubn { grid-column: 1 / -1; grid-row: 4; margin-top: 4px; padding: 0 8px; font-size: 12px; line-height: 16px; text-align: center; } .hrow .ubn { margin-left: auto; min-width: 0; padding: 0 8px; font-size: 12px; line-height: 16px; } .hrow label { flex: none; white-space: nowrap; } #hr-shortl:not([hidden]) ~ .ubn .uw { display: none; } .hrow:has(#hr-shortl:not([hidden])) { gap: 8px; } #hr-shortl:not([hidden]) ~ .ubn { padding: 0 5px; font-size: 11px; } @media (max-width: 900px) { .hrow .ubn .uw { display: none; } } .strip .meter:has(.ubn:not([hidden])) ~ #accf > .divlab { margin-top: 2px; }
+.month h3 .mm:empty { display: none; } .month h3 .ubm { margin-left: auto; min-width: 0; padding: 0 6px; font-size: 11px; line-height: 16px; }
+.strip .mgrp .cell.lose { background: var(--ovr); border-color: var(--ovr-ed); } .strip .mgrp .cell.lose .v { color: var(--ovr-on); }
 /* a part of the fold with a switch for its heading: the name at the left of the rule, its state in words and color (in a pill on the rule until v2.0.29) */
 .subl { display: flex; align-items: center; gap: 10px; margin: 4px 0 6px; } .carryg + .subl { margin-top: 8px; } .subl::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
 .subt { padding: 4px 0; border: none; background: none; font-family: inherit; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; cursor: pointer; } @media (hover: hover) { .subt:hover { text-decoration: underline; text-underline-offset: 3px; } } .subt:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
@@ -838,6 +844,7 @@ body:not(.xp) .day.part .ics, body:not(.xp) .day.part .pbag { display: none; }
 @container (max-width: 56px) { .l11 .pw { display: none; } .l11 .pm { display: inline; } }
 @container (max-width: 61px) { .l12 .pw { display: none; } .l12 .pm { display: inline; } }
 .pchip.r { background: var(--ovr); color: var(--ovr-on); box-shadow: 0 -1px 0 var(--ovr-ed), 0 1px 0 var(--ovr-ed); }
+.day.lose .pchip i { font-size: clamp(8.5px, calc(96cqw / 4.8), 12px); } .day.lose .pchip.l9 i { font-size: clamp(8.5px, calc(96cqw / 5.4), 12px); } .day.lose .pchip.l10 i { font-size: clamp(8.5px, calc(96cqw / 6), 12px); } .day.lose .pchip.l11 i { font-size: clamp(8.5px, calc(96cqw / 6.6), 12px); } .day.lose .pchip.l12 i { font-size: clamp(8.5px, calc(96cqw / 7.2), 12px); }   /* PTO-038: as large as the day allows, 12px at most */
 .day.pto .pchip:not(.r) { background: color-mix(in srgb, var(--pto-ink) 22%, var(--pto)); color: var(--pto-ink); }
 /* PTO-204 (Lief, chat 58): the day before and the day after the year shown are greyed, whatever they hold */
 .day.yx, .day.yx.legal, .day.yx.pto, .day.yx.pre, .day.yx.leave, .day.yx.off { background: repeating-linear-gradient(135deg, var(--off) 0 5px, var(--off-hatch) 5px 7px); border: 1px solid var(--off-hatch); opacity: .7; }
@@ -847,8 +854,8 @@ body:not(.xp) .day.part .ics, body:not(.xp) .day.part .pbag { display: none; }
 /* a compact day has room for the date and one mark: on a payday the bag takes it, from the event icons and from the PTO label (the fill still says PTO) */
 body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after { content: none; } body:not(.xp) .day.pto.pay .top { padding-right: 0; }
 @media (min-width: 901px) { body.xp .day .top { order: -2; } body.xp .pchip { position: static; order: -1; margin: 0 -4px; flex: none; } }
-.day.ahead { box-shadow: inset 0 0 0 2px var(--ovr), inset 0 0 0 3px var(--ovr-on); }
-.legend .lg.ubk { width: auto; height: auto; padding: 1px 3px; border: none; font: 700 8.5px/1.25 var(--f-data); font-style: normal; background: color-mix(in srgb, var(--pto) 14%, var(--surface)); color: var(--ink); } .legend .pbag { display: inline-flex; } .legend .pbag .i { width: 14px; height: 14px; }
+.day.lose, .day.ahead { box-shadow: inset 0 0 0 2px var(--ovr), inset 0 0 0 3px var(--ovr-on); }
+.legend .lg.ubk { width: auto; height: auto; padding: 1px 3px; border: 1px solid var(--ovr-ed); font: 700 8.5px/1.25 var(--f-data); font-style: normal; background: var(--ovr); color: var(--ovr-on); } .legend .pbag { display: inline-flex; } .legend .pbag .i { width: 14px; height: 14px; }
 .pin-pay input[readonly] { cursor: default; }   /* PTO-288 (Lief, chat 63): the payday box is drawn as the rate boxes, set by the cycle or typed */
 .day .mon { font-family: var(--f-data); font-size: 8px; font-weight: 600; letter-spacing: .06em; color: var(--muted); }
 .sumline { display: grid; grid-template-columns: 1fr 1fr; align-content: start; min-height: 82px; gap: 6px 20px; margin-top: 8px; padding: 10px 12px; border-radius: var(--r); background: var(--bg); }
@@ -992,6 +999,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .tlhill { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); transition: transform .7s cubic-bezier(.2, .8, .25, 1); } .tlhill.in { transform: none; }
 .tlbar.p { fill: url(#tl-gp); } .tlbar.o { fill: url(#tl-go); } .tlbar.f { fill: url(#tl-gf); } .tlbar.v { fill: var(--ovr); stroke: var(--ovr-ed); stroke-width: 1; } .tlbar.v.thin { stroke: none; }
 #tl-gp stop, #tl-go stop, #tl-gf stop { stop-color: var(--streak); }
+.tlub { position: absolute; z-index: 2; box-sizing: border-box; height: 19px; padding: 0 8px; font-size: 13px; line-height: 17px; text-align: center; } .tlubl rect { fill: var(--ovr); stroke: var(--ovr-ed); stroke-width: 1; }
 .tlfl { position: absolute; box-sizing: border-box; --tc: var(--c-legal); opacity: 0; transition: opacity .45s .15s, transform .55s .15s cubic-bezier(.2, .8, .25, 1); } .tlfl.in { opacity: 1; transform: none !important; }
 .tlc.still .tlfl, .tlc.still .tlhill { transition: none; }
 .tlfl::before { content: ""; position: absolute; left: 0; width: 1px; background: var(--tc); opacity: .6; } .tlfl.rt::before { left: auto; right: 0; }
@@ -1271,14 +1279,14 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
   <div class="strip" id="strip" role="region" aria-label="Your PTO settings">
       <!-- PTO-303 (Lief, chat 66): its accrual fold is PTO Accruals in Advanced. PTO-371 (Lief, chat 82): PTO Days heads the Basic tab -->
       <details class="panel" id="p-days" open>
-        <summary><h2 class="ph"><span class="pht" data-tip="How much PTO do you have? Enter the days or hours you have available. Open More for any carryover and, if PTO is only available the more days you work, for accruals"><span id="h-days">PTO Balance</span></span><span class="sctl phr"><span class="unitp" role="group" aria-label="Count PTO in"><button type="button" id="u-days" aria-pressed="true" title="Count PTO in whole days">Days</button><button type="button" id="u-hours" aria-pressed="false" title="Count PTO in hours. Right-click a workday (press and hold on a phone) to use part of it">Hours</button></span><button type="button" class="sdef" id="pdef" title="Reset PTO Days: clear every PTO day on the calendar, and put Available, Carryover and Days to Use back as the page opens">Reset</button></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht" data-tip="How much PTO do you have? Enter the days or hours you have available. Open Carryover | Accruals for days carried over from last year and, if PTO is only available the more days you work, for accruals"><span id="h-days">PTO Balance</span></span><span class="sctl phr"><span class="unitp" role="group" aria-label="Count PTO in"><button type="button" id="u-days" aria-pressed="true" title="Count PTO in whole days">Days</button><button type="button" id="u-hours" aria-pressed="false" title="Count PTO in hours. Right-click a workday (press and hold on a phone) to use part of it">Hours</button></span><button type="button" class="sdef" id="pdef" title="Reset PTO Days: clear every PTO day on the calendar, and put Available, Carryover and Days to Use back as the page opens">Reset</button></span></h2></summary>
         <div class="meter" id="meter" role="group" aria-label="PTO balance"></div>
         <!-- PTO-050 (Lief, chat 88): shown in Hours: the hours of a workday, and on a 9/80 those of its short day -->
-        <div class="hrow" id="hrow" hidden><label>Hours per day <input type="text" id="hr-len" inputmode="decimal" maxlength="5" autocomplete="off"></label><label id="hr-shortl" hidden><span id="hr-shortn">Friday</span> <input type="text" id="hr-short" inputmode="decimal" maxlength="5" autocomplete="off"></label></div>
+        <div class="hrow" id="hrow" hidden><label>Hours per day <input type="text" id="hr-len" inputmode="decimal" maxlength="5" autocomplete="off"></label><label id="hr-shortl" hidden><span id="hr-shortn">Friday</span> <input type="text" id="hr-short" inputmode="decimal" maxlength="5" autocomplete="off"></label><span class="ubn" id="hr-ubn" hidden></span></div>
         <p class="pnote" id="pin-startn" hidden></p>
         <!-- PTO-390 (Lief, chat 84): PTO Accruals is a fold of PTO Days, as Other Shifts and the year holidays (a panel in Advanced until v2.0.c) -->
         <details class="oshift" id="accf">
-          <summary class="divlab" title="Click to show or hide Carryover and Accruals"><span class="fs" id="accf-l">More</span></summary>
+          <summary class="divlab" title="Click to show or hide Carryover and Accruals"><span id="accf-l">Carryover | Accruals</span></summary>
         <div class="drop">
           <!-- PTO-038 (Lief, chat 91): Carryover, Use by and Used in one row, a row a year shown (buildMeter) -->
           <div class="subl"><button type="button" class="subt fs" id="co-t">Carryover Off</button></div>
@@ -1434,7 +1442,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
             <span><i class="lg off"></i>Day Off</span>
             <span><i class="lg pto"></i>PTO</span>
             <span id="lg-part" hidden><i class="lg part"></i>Part-day PTO</span>
-            <span id="lg-useby" hidden><i class="lg ubk">3 expire</i>Last day for carryover</span>
+            <span id="lg-useby" hidden><i class="lg ubk">3 expire</i>Last day for carryover, some not used</span>
             <span><i class="lg pre"></i>Pre-approved</span>
             <span><i class="lg leave"></i>Leave/Shutdown</span>
             <span><i class="lg legal"></i>Holiday</span>
@@ -1516,7 +1524,7 @@ const META={"years": [2027, 2028], "leadIn": {"i": -1, "name": "New Year's Eve"}
 // PTO-009: three scenarios and the theme are kept in this browser's localStorage. Nothing leaves the browser.
 // Several years in a row (META.years); day numbers count from Jan 1 of the first. Lead-in day before, lead-out days after: view only.
 // PTO-205: the publish label, written in by build/scripts/assemble.py from PTO_LABEL (tools/publish-prep). A build without one, the page test included, reads "dev".
-const BUILD_RAW = "v2.0.30", BUILD = BUILD_RAW[0] === "/" ? "dev" : BUILD_RAW;   // PTO-346: not shown on the page; publish-prep and tools/deploy check the label here
+const BUILD_RAW = "v2.0.31", BUILD = BUILD_RAW[0] === "/" ? "dev" : BUILD_RAW;   // PTO-346: not shown on the page; publish-prep and tools/deploy check the label here
 const YEARS = META.years, YEAR = YEARS[0], YLAST = YEARS[YEARS.length - 1];
 const D0 = new Date(YEAR, 0, 1);
 const NDAYS = Math.round((new Date(YLAST + 1, 0, 1) - D0) / 864e5), LEADOUT = META.leadOut;
@@ -1924,7 +1932,7 @@ function buildMeter() {
   // PTO-389 (Lief, chat 85): a - and a + inside Available's and Carryover's boxes, either side of the figure
   const stp = (y, k, d, g) => `<button type="button" class="mstep ${d < 0 ? "dn" : "up"} ${g}" data-y="${y}" data-k="${k}" data-d="${d}" aria-label="${d < 0 ? "One less" : "One more"}, ${k === "grant" ? "Available" : "Carryover"} ${y}">${d < 0 ? "&minus;" : "+"}</button>`;
   $("meter").innerHTML = YEARS.map(y => `<div class="mgrp" id="mg${y}" role="group" aria-label="PTO balance ${y}"><span class="myr" id="myr${y}"></span><span class="mh g1" data-s="Days" id="mhg${y}">Available</span><span class="mh g2" data-s="Carry" id="cryl${y}">Carryover</span><span class="mh g3" data-s="Used">Used</span><span class="mh g4" data-s="Left">Remaining</span>`
-    + `<span class="cell entry g1" id="mcg${y}">${stp(y, "grant", -1, "g1")}${stp(y, "grant", 1, "g1")}</span><span class="cell g2" id="cryb${y}"><span class="v" id="cry${y}"></span></span><span class="cell g3"><span class="v" id="used${y}"></span></span><span class="cell big g4"><span class="v" id="left${y}"></span></span></div>`).join("");
+    + `<span class="cell entry g1" id="mcg${y}">${stp(y, "grant", -1, "g1")}${stp(y, "grant", 1, "g1")}</span><span class="cell g2" id="cryb${y}"><span class="v" id="cry${y}"></span></span><span class="cell g3"><span class="v" id="used${y}"></span></span><span class="cell big g4"><span class="v" id="left${y}"></span></span><span class="ubn" id="ubn${y}" hidden></span></div>`).join("");
   // PTO-038 (Lief, chat 91): the fold's Carryover row, one a year shown: the entry, the last day to use it and what is used of it, side by side
   $("carryg").innerHTML = YEARS.map(y => `<div class="mgrp" id="cg${y}" role="group" aria-label="Carryover ${y}"><span class="myr" id="cyr${y}">${y}</span><span class="mh">Carryover</span><span class="mh" id="ubl${y}">Use by</span><span class="mh" id="cul${y}">Used</span>`
     + `<span class="cell entry" id="mcc${y}">${stp(y, "carry", -1, "")}${stp(y, "carry", 1, "")}</span><span class="cell entry" id="ubb${y}"><input type="text" id="ub-in${y}" inputmode="numeric" maxlength="5" placeholder="mm/dd" autocomplete="off" aria-label="Use the ${y} carryover by, month and day"></span><span class="cell" id="cub${y}"><span class="v" id="cu${y}"></span></span></div>`).join("");
@@ -1942,7 +1950,9 @@ function renderMeter() {
     $("used" + y).parentNode.title = b.pre ? `${balAmt(b.used)} in this request and ${balAmt(b.pre)} pre-approved` : ""; $("left" + y).textContent = bal(b.rem); $("left" + y).classList.toggle("over", b.left < 0);
     // PTO-038 (Lief, chat 91): a Carryover typed in the fold shows in the row, to read only, so Available + Carryover - Used = Remaining. What has expired, or cannot pay for later PTO, is out of it as it is out of Remaining.
     const c = carryOf(y), n = RN(c - (b.gross - b.rem)), on = live.includes(y) && c > 0; $("mg" + y).classList.toggle("c4", on); $("cryl" + y).hidden = $("cryb" + y).hidden = !on; $("cry" + y).textContent = bal(n);
-    $("cryb" + y).title = n < c ? `${balAmt(c)} carried over; ${bal(RN(c - n))} not used by ${monDay(b.day)}` : `${balAmt(c)} carried over. Change it in the line below.`; }
+    $("cryb" + y).title = n < c ? `${balAmt(c)} carried over; ${bal(RN(c - n))} not used by ${monDay(b.day)}` : `${balAmt(c)} carried over. Change it in the line below.`;
+    const t = on ? loseSays(b) : "", hr = S.hrs.on && YEARS.filter(k => live.includes(k) && YF.sug.has(k)).length === 1, e = $(hr && y === first ? "hr-ubn" : "ubn" + y);   // in Hours, one year shown, the Hours per day row holds it: the box has no other line to give
+    if (y === first) $("hr-ubn").hidden = true; $("ubn" + y).hidden = true; e.hidden = !t; e.innerHTML = t.replace(/ (carryover hours?)/, ' <span class="uw">$1</span>'); e.title = t && `${useSays(y, b)}. PTO on or before that day uses the carryover first.`; $("cryb" + y).classList.toggle("lose", !!t); $("cub" + y).classList.toggle("lose", !!t); }
 }
 const carryOf = y => y === startYear() ? startBal() : balIn(y, "carry");   // the Carryover on screen: a start year's is the balance on that date
 buildMeter();
@@ -2034,6 +2044,9 @@ function renderHrs() { const H = S.hrs, two = is980(), act = document.activeElem
 const useParse = v => { v = v.trim(); if (!v) return null; const r = /^(\d{1,2})\/?(\d{1,2})$/.exec(v); if (!r) return undefined; const m = +r[1], d = +r[2]; return m >= 1 && m <= 12 && d >= 1 && d <= new Date(2028, m, 0).getDate() ? { m, d } : undefined; };
 const useShow = u => u ? `${String(u.m).padStart(2, "0")}/${String(u.d).padStart(2, "0")}` : "";
 const useSays = (y, b) => b.day < TODAY_I ? `${balAmt(b.exp - b.lost)} of ${bal(b.exp)} used by ${monDay(b.day)}, ${bal(b.lost)} expired` : b.lost ? `${bal(b.lost)} of ${balAmt(b.exp)} still to use by ${monDay(b.day)}` : `all ${balAmt(b.exp)} used by ${monDay(b.day)}`;
+// PTO-038 (Lief, chat 91): what the notice of unused carryover reads; "" while there is none. b: a year of balance()
+const loseAmt = b => b.day === null || !(b.exp > 0) || !(b.lost > 0) ? "" : `${bal(b.lost)} carryover ${S.hrs.on ? "hour" : "day"}${bal(b.lost) === "1" ? "" : "s"} ${b.day < TODAY_I ? "expired" : bal(b.lost) === "1" ? "expires" : "expire"}`;
+const loseSays = b => { const t = loseAmt(b); return t && `${t} ${monDay(b.day)}`; };
 for (const y of YEARS) { const i = $("ub-in" + y); i.addEventListener("input", ev => { const del = (ev.inputType || "").startsWith("delete"); if (!del && /^\d{2}$/.test(i.value)) i.value += "/"; else if (!del && /^\d{3,4}$/.test(i.value)) i.value = i.value.slice(0, 2) + "/" + i.value.slice(2); });
   i.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); i.blur(); } }); i.addEventListener("focus", () => i.select()); i.addEventListener("mouseup", e => e.preventDefault());
   i.addEventListener("change", () => { const u = useParse(i.value.replace(/\/$/, "")); if (u === undefined) { i.setAttribute("aria-invalid", "true"); i.title = "Enter a month and day as mm/dd"; return; } S.useBy = u && !useIsDef(u) ? u : null; S.co = true; i.removeAttribute("aria-invalid"); ptoChanged(); scnKeep(); });
@@ -2048,9 +2061,9 @@ function renderUse() { const B = balance(), ys = liveYears().filter(y => YF.sug.
     i.title = "The last day to use your carryover, the same date each year. PTO on or before it uses the carryover first. Clear the box to go back to " + useShow(USE_DEF) + ".";
     const dt = b.day !== null && b.exp > 0; $("cu" + y).textContent = bal(dt ? RN(b.exp - b.lost) : Math.min(c, RN(b.used + b.pre)));   // PTO draws on the carryover first
     $("cub" + y).title = dt ? `${y} carryover: ${useSays(y, b)}` : `PTO uses the ${y} carryover first`; }
-  // the line of the fold names what is on, in green; with nothing on it reads More
+  // the line of the fold reads Carryover | Accruals (Lief, chat 91): each green with a check while it is on, muted while off
   for (const [id, n, on] of [["co-t", "Carryover", co], ["ac-t", "Accruals", acc]]) { const e = $(id); e.textContent = `${n} ${on ? "On" : "Off"}`; e.classList.toggle("on", on); e.title = `Click to turn ${n} ${on ? "off" : "on"}`; }
-  const on = [co && "Carryover", acc && "Accruals"].filter(Boolean), l = $("accf-l"); l.textContent = on.length ? `More: ${on.join(" + ")}` : "More"; l.classList.toggle("on", on.length > 0); }
+  const w = (n, on) => `<span class="fs${on ? " on" : ""}">${on ? '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.6 4.8 9.4 10 3"/></svg>' : ""}${n}<span class="sro"> ${on ? "on" : "off"}</span></span>`; $("accf-l").innerHTML = `${w("Carryover", co)}<span class="fsb" aria-hidden="true">|</span>${w("Accruals", acc)}`; }
 function renderInputs() {
   renderHrs(); renderUse();
   const acc = S.pin.mode === "accrued", act = document.activeElement, ys = startYear();
@@ -2866,7 +2879,7 @@ function buildYear() {
   MONTHS.forEach((M, x) => {
     if (M.m === 0 && x > 0) { const yb = document.createElement("div"); yb.className = "yrule"; yb.dataset.yb = M.y; yb.setAttribute("role", "separator"); yb.setAttribute("aria-label", String(M.y)); yb.innerHTML = `<span>${M.y}</span>`; el.appendChild(yb); }   // PTO-125: the year break, while both years show
     const box = document.createElement("section"); box.className = "month"; box.id = "m" + x; box.dataset.y = M.y;
-    box.innerHTML = `<h3>${MNAMES[M.m]} ${M.y}<span class="mm" id="mm${x}"></span></h3><div class="dow">${["S","M","T","W","T","F","S"].map(x => `<div>${x}</div>`).join("")}</div>`;
+    box.innerHTML = `<h3>${MNAMES[M.m]} ${M.y}<span class="ubm" id="ubm${x}" hidden></span><span class="mm" id="mm${x}"></span></h3><div class="dow">${["S","M","T","W","T","F","S"].map(x => `<div>${x}</div>`).join("")}</div>`;
     const g = document.createElement("div"); g.className = "grid";
     const lead = dowOf(M.start);
     for (let k = 0; k < lead; k++) {
@@ -2900,9 +2913,9 @@ function refreshYear() {
   const AC = accrual(), BU = balance(), UB = new Map(liveYears().filter(y => BU[y].day !== null && BU[y].exp > 0).map(y => [BU[y].day, BU[y]]));   // PTO-095: paydays, and when accrued the PTO days ahead of accrual; PTO-038: the last day to use the carryover
   for (const [i, btn] of [...CELLS, ...GHOST]) {
     const bk = holAt(i), cls = ["day"], pd = AC.pay.get(i), pv = pd ? pd.v : undefined, ah = AC.ahead.has(i), ub = UB.get(i);
-    if (pd) cls.push("pay"); if (ub) cls.push("useby"); if (ah) cls.push("ahead");
-    { const v = ub ? `${pay1(ub.lost)} expire` : !pd ? "" : pv < 0 ? `${pay1(pv)} short` : `${pay1(pv)} left`; if (btn._p !== v) { btn._p = v; const c = btn.children[4], [n, w] = v.split(" "); c.replaceChildren(); if (v) { const m = document.createElement("i"), u = document.createElement("i"); m.className = "pm"; m.textContent = w === "short" ? "-" : ""; u.className = "pw"; u.textContent = " " + w; c.append(m, n, u); }
-        c.className = "pchip" + (!ub && pd && pv < 0 ? " r" : "") + (v ? " l" + Math.min(12, Math.max(8, v.length)) : ""); } }   // PTO-050: the word goes where the band is too narrow for it (l8 to l12: the characters), and a shortfall then has a minus
+    if (pd) cls.push("pay"); if (ub) cls.push("useby"); if (ub && ub.lost) cls.push("lose"); if (ah) cls.push("ahead");
+    { const v = ub ? `${pay1(ub.lost)} ${i < TODAY_I ? "expired" : "expire"}` : !pd ? "" : pv < 0 ? `${pay1(pv)} short` : `${pay1(pv)} left`; if (btn._p !== v) { btn._p = v; const c = btn.children[4], [n, w] = v.split(" "); c.replaceChildren(); if (v) { const m = document.createElement("i"), f = document.createElement("i"), u = document.createElement("i"); f.textContent = n; m.className = "pm"; m.textContent = w === "short" ? "-" : ""; u.className = "pw"; u.textContent = " " + w; c.append(m, f, u); }
+        c.className = "pchip" + ((ub ? ub.lost > 0 : pd && pv < 0) ? " r" : "") + (v ? " l" + Math.min(12, Math.max(8, v.length)) : ""); } }   // PTO-050: the word goes where the band is too narrow for it (l8 to l12: the characters), and a shortfall then has a minus
     // PTO-423 (Lief, chat 88): a hover on a day reads what is used and what remains as of that day, in the unit on screen
     const as = AC.at.get(i), left = as && (as.v < 0 ? `${balAmt(-as.v)} short` : `${balAmt(as.v)} remaining`);
     const asNote = !as || btn._ghost ? "" : `${ah ? "\nPTO ahead of accrual" : ""}${pd ? "\nPayday" + (as.add ? `: ${balAmt(as.add)} added` : "") : ""}\n${balAmt(as.used)} used, ${left}`;
@@ -2927,8 +2940,9 @@ function refreshYear() {
     btn.setAttribute("aria-pressed", PTO.has(i));
     btn.title = `${dy(i)}${ptNote}${ubNote}${as && !btn._ghost ? asNote : acNote}${ev.length ? "\n" + ev.slice(0, 6).map(e => "• " + e.n).join("\n") + (ev.length > 6 ? `\n+${ev.length - 6} more` : "") : ""}`;
   }
-  MONTHS.forEach((M, x) => { let n = 0; for (let d = 0; d < M.len; d++) n += dayFrac(M.start + d); const mm = $("mm" + x); if (mm) mm.textContent = n ? `${nd(n)} PTO` : ""; });
-  $("lg-useby").hidden = !UB.size; $("lg-part").hidden = !PART.size && !S.hrs.on;
+  MONTHS.forEach((M, x) => { let n = 0; for (let d = 0; d < M.len; d++) n += dayFrac(M.start + d); const mm = $("mm" + x); if (mm) mm.textContent = n ? `${nd(n)} PTO` : "";
+    const u = [...UB].find(([i]) => i >= M.start && i < M.start + M.len), t = u ? loseAmt(u[1]) : "", um = $("ubm" + x); if (um._t !== t) { um._t = t; um.textContent = t; um.hidden = !t; um.title = u ? loseSays(u[1]) : ""; } });
+  $("lg-useby").hidden = ![...UB.values()].some(b => b.lost > 0); $("lg-part").hidden = !PART.size && !S.hrs.on;
   selRows();
 }
 $("year").addEventListener("click", ev => {
@@ -3863,14 +3877,17 @@ function tlDraw(still) {
   const XY = i => (i - TL.a) * lo, MH = TL_MO + TL.ph + 24, room = v.clientHeight - TL_PB, rows = (n, it, w) => Math.max(1, tlPlace(it(D, XY), vw, n, w).rows, tlPlace(it(D, X), W, n, w).rows), most3 = room < 440 ? 2 : 3;
   const rowsUp = rows(most3, tlUps, TL_NUM), rowsDn = rows(3, tlDowns, 24), hill = Math.max(40, Math.min(180, room - MH - 8 - 4 - TL_LINE - 12 - rowsDn * TL_FLAG - rowsUp * TL_ROW));
   const tr = tlTrack(D, W, X, MH, hill, rowsUp, rowsDn), H = Math.max(MH + tr.h, room);
+  // PTO-038 (Lief, chat 91): carryover not used by its date: a notice in the months' totals' row, and a yellow line from it down to the day
+  const ub = balance()[y], ut = loseSays(ub), ux = ut ? X(ub.day) + P / 2 : 0, uw = ut ? Math.ceil(tlW(TLF.b, ut)) + 22 : 0, ul = !ut ? 0 : ux - uw >= 4 ? ux - uw + 2 : Math.min(ux - 2, W - 4 - uw), uy = TL_MO + TL.ph + 4, cw = Math.max(P, 4);
+  const us = ut ? `<g class="tlubl"><rect x="${ux - 2}" y="${uy + 18}" width="4" height="${tr.base + 4 - uy - 18}"/><rect x="${ux - cw / 2}" y="${tr.base + 2.5}" width="${cw}" height="${TL_LINE + 3}" rx="2"/></g>` : "", un = ut ? `<div class="tlub${ub.day < TODAY_I ? " past" : ""}" style="left:${ul}px;top:${uy}px;width:${uw}px" title="${esc(`${useSays(y, ub)}. PTO on or before that day uses the carryover first.`)}">${esc(ut)}</div>` : "";
   let mo = "", mt = ""; for (let d = dateOf(TL.a), m = new Date(d.getFullYear(), d.getMonth(), 1); ; m = new Date(m.getFullYear(), m.getMonth() + 1, 1)) {
     const my = m.getFullYear(), mm = m.getMonth(), a = Math.max(TL.a, dayIndex(my, mm, 1)), b = Math.min(TL.b + 1, dayIndex(my, mm + 1, 1)), w = (b - a) * P; if (a > TL.b) break;
     const inY = my === y, off = inY ? brk.reduce((n, x) => n + Math.max(0, Math.min(x.b + 1, b) - Math.max(x.a, a)), 0) : 0, pn = inY ? nd(ptoDays().filter(i => i >= a && i < b).reduce((n, i) => n + dayFrac(i), 0)) : 0, mw = 28 * P, N = mw > 94 ? MNAMES[mm] : mw > 42 ? MSH[mm] : MSH[mm][0];
     mo += `<div class="tlmo${inY ? "" : " out"}${mw < 94 ? " s" : ""}" style="left:${X(a)}px;width:${w}px"><b>${inY ? N : w > 84 ? `${MSH[mm]} ${my}` : ""}</b></div>`;
-    if ((off || pn) && mw > 90) mt += `<div class="tlmt" style="left:${X(a)}px;top:${TL_MO + TL.ph + 6}px">${off ? `${off} off` : ""}${off && pn ? " · " : ""}${pn ? pn + " PTO" : ""}</div>`; }
+    if ((off || pn) && mw > 90 && !(ut && ul < X(a) + 125 && ul + uw > X(a) + 6)) mt += `<div class="tlmt" style="left:${X(a)}px;top:${TL_MO + TL.ph + 6}px">${off ? `${off} off` : ""}${off && pn ? " · " : ""}${pn ? pn + " PTO" : ""}</div>`; }
   const g = (id, p, q) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity="${p}"/><stop offset="1" stop-opacity="${q}"/></linearGradient>`;
   c.style.cssText = `width:${W}px;height:${H}px;--ty:${tr.base + 4 + TL_LINE / 2 - 5}px`; c.classList.toggle("still", !!still);
-  c.innerHTML = `<div aria-hidden="true">${mo}${mt}</div>${band}<svg width="${W}" height="${H}" aria-hidden="true"><defs>${g("tl-gp", 1, .72)}${g("tl-go", .5, .24)}${g("tl-gf", .26, .1)}</defs>${tr.svg}</svg><div class="tlnow" id="tl-now"></div><ol aria-label="Breaks">${tr.up}</ol><ul aria-label="Holidays, events and reminders">${tr.dn}</ul>`;
+  c.innerHTML = `<div aria-hidden="true">${mo}${mt}</div>${band}<svg width="${W}" height="${H}" aria-hidden="true"><defs>${g("tl-gp", 1, .72)}${g("tl-go", .5, .24)}${g("tl-gf", .26, .1)}</defs>${tr.svg}${us}</svg>${un}<div class="tlnow" id="tl-now"></div><ol aria-label="Breaks">${tr.up}</ol><ul aria-label="Holidays, events and reminders">${tr.dn}</ul>`;
   TL.off = new Map(); let n = 0; for (let i = y0; i < y1; i++) { if (brk.some(x => i >= x.a && i <= x.b)) n++; TL.off.set(i, n); }   // days off in breaks so far
   v.classList.remove("tall"); v.classList.toggle("tall", v.clientHeight - TL_PB < H - 1); v.classList.toggle("pan", W > v.clientWidth + 1);
   const its = c.querySelectorAll(".tlfl, .tlhill"); TL.io?.disconnect(); if (still) { for (const e of its) e.classList.add("in"); return; }
