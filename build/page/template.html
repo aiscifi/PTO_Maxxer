@@ -728,7 +728,7 @@ body:not(.xp) .day.part .ics, body:not(.xp) .day.part .pbag { display: none; }
 #p-days { --tabx: 8px; } @media screen and (max-width: 420px) { #p-days { --tabx: 4px; } } .folds3 > details[open] > .divlab { position: relative; } .folds3 > details[open] > .divlab::before { content: ""; display: block; position: absolute; inset: -7px calc(-1 * var(--tabx)) -10px; border: 2px solid var(--focus); border-bottom: none; border-radius: 6px 6px 0 0; pointer-events: none; }
 .strip .folds3 > details[open] > .drop { background: linear-gradient(to right, var(--focus) var(--tx, 0), transparent 0 calc(var(--tx, 0px) + var(--tw, 0px)), var(--focus) 0) 0 0 / 100% 2px no-repeat var(--surface); padding-top: 12px; }
 /* one size for the entries of Accruals and Hours (Lief, chat 93) */
-.strip .pin-pay .pl { width: 78px; white-space: nowrap; } .strip #accf .drop #pin-acc { padding-top: 0; } .strip .pin-pay .mdate { box-sizing: border-box; width: 88px; height: 28px; } .strip #hrf .pin-pay { margin: 6px 0 4px; } .strip .pin-rates .prb { flex-direction: column; gap: 8px; width: 100%; }
+.strip .acr-first .pl { width: 78px; white-space: nowrap; } .strip #accf .drop #acr-acc { padding-top: 0; } .strip .acr-first .mdate { box-sizing: border-box; width: 88px; height: 28px; } .strip #hrf .acr-first { margin: 6px 0 4px; } .strip .acr-rates .prb { flex-direction: column; gap: 8px; width: 100%; }
 /* PTO-038 (Lief, chat 91): the head of the drop: Carryover, Use by and Used in one row, drawn as the balance boxes above; the fold's line reads both names with On or Off, green while on */
 .carryg { padding-bottom: 6px; } .strip .mgrp .cell.entry input::placeholder { color: var(--muted); font-weight: 400; opacity: 1; } .strip .mgrp .cell:has([aria-invalid="true"]) { border-color: var(--warn); }
 .fs, .divlab .fs { color: var(--muted); } .fs.on, .divlab .fs.on { color: var(--streak); }
@@ -775,16 +775,16 @@ body:not(.xp) .day.part .ics, body:not(.xp) .day.part .pbag { display: none; }
 .day.pre .top { padding-right: 22px; } body:not(.xp) .day.pre.pay::after { content: none; } body:not(.xp) .day.pre.pay .top { padding-right: 0; }
 .month.before > h3, .month.before > .dow { opacity: .45; }   /* a month wholly before the starting date */
 .legal label.before { opacity: .45; cursor: default; }
-.pin-cad { grid-template-columns: 1.5fr 1.15fr 1fr 1.05fr; margin-top: 4px; } .pin-cad[hidden] { display: none; }
-#pin-acc .pin-cad button[aria-pressed="true"] { background: var(--streak); border-color: var(--streak); color: var(--surface); box-shadow: none; }   /* PTO-314 (Lief, chat 68): the pay cycle is the switch; the one picked is green, accrual on */
-.pin-h { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; }
-.pin-pay { gap: 8px; font-size: 12px; margin-top: 8px; } #pin-payrow { margin-top: 16px; }   /* PTO-289 (Lief, chat 63): more room under the pay-cycle pills */
-.pin-pay .pl { flex: none; width: 76px; font-family: var(--f-body); }   /* PTO-289: one label column, so the 2027 Rate box stands under the First payday box */
+.acr-cad { grid-template-columns: 1.5fr 1.15fr 1fr 1.05fr; margin-top: 4px; } .acr-cad[hidden] { display: none; }
+#acr-acc .acr-cad button[aria-pressed="true"] { background: var(--streak); border-color: var(--streak); color: var(--surface); box-shadow: none; }   /* PTO-314 (Lief, chat 68): the pay cycle is the switch; the one picked is green, accrual on */
+.acr-h { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; }
+.acr-first { gap: 8px; font-size: 12px; margin-top: 8px; } #acr-firstrow { margin-top: 16px; }   /* PTO-289 (Lief, chat 63): more room under the pay-cycle pills */
+.acr-first .pl { flex: none; width: 76px; font-family: var(--f-body); }   /* PTO-289: one label column, so the 2027 Rate box stands under the First payday box */
 .mrow[hidden] { display: none; }
 /* PTO-129: one accrual rate box per year */
-.pin-rates { flex-wrap: wrap; } .pin-rates[hidden] { display: none; } .pin-rates .prt { flex: 1 0 100%; } .pin-rates .prb { display: flex; gap: 28px; }   /* PTO-288: the note under the boxes; more room between the years */ .pin-rates label { display: inline-flex; align-items: center; gap: 8px; } .pin-rates label[hidden] { display: none; }
+.acr-rates { flex-wrap: wrap; } .acr-rates[hidden] { display: none; } .acr-rates .prt { flex: 1 0 100%; } .acr-rates .prb { display: flex; gap: 28px; }   /* PTO-288: the note under the boxes; more room between the years */ .acr-rates label { display: inline-flex; align-items: center; gap: 8px; } .acr-rates label[hidden] { display: none; }
 /* PTO-022, PTO-021: Auto-plan, under the year pills. Label over pills (rows 4 and 12), a text entry (27), a button (18), a status line (36), a text button (23). */
-.auto .pin-h { margin-top: 8px; } .auto .ypills { margin-top: 8px; }
+.auto .acr-h { margin-top: 8px; } .auto .ypills { margin-top: 8px; }
 .auto .au4 { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); }   /* PTO-290: Weekends; the four pills share the line evenly */
 /* PTO-291 (Lief, chat 63): Days to Use is a slider a year, 0 to All, one fixed length whatever the days. PTO-394 (Lief, chat 84): the ends are
    choice pills (row 12), None at the left (the year until v2.0.c) and the figure or All at the right, each in the selected look while the
@@ -837,7 +837,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .day.ahead { box-shadow: inset 0 0 0 2px var(--ovr), inset 0 0 0 3px var(--ovr-on); }
 .day.lose { box-shadow: inset 0 0 0 2px var(--warn); } .day.lose .pchip.r { background: var(--warn); color: var(--surface); box-shadow: none; }   /* PTO-038 (Lief, chat 92): red, yellow until v2.0.32 */
 .legend .lg.ubk { width: auto; height: auto; padding: 1px 3px; border: 1px solid var(--warn); font: 700 8.5px/1.25 var(--f-data); font-style: normal; background: var(--warn); color: var(--surface); } .legend .pbag { display: inline-flex; } .legend .pbag .i { width: 14px; height: 14px; }
-.pin-pay input[readonly] { cursor: default; }   /* PTO-288 (Lief, chat 63): the payday box is drawn as the rate boxes, set by the cycle or typed */
+.acr-first input[readonly] { cursor: default; }   /* PTO-288 (Lief, chat 63): the payday box is drawn as the rate boxes, set by the cycle or typed */
 .day .mon { font-family: var(--f-data); font-size: 8px; font-weight: 600; letter-spacing: .06em; color: var(--muted); }
 .sumline { display: grid; grid-template-columns: 1fr 1fr; align-content: start; min-height: 82px; gap: 6px 20px; margin-top: 8px; padding: 10px 12px; border-radius: var(--r); background: var(--bg); }
 .sumline .st { display: flex; align-items: baseline; gap: 6px; min-width: 0; white-space: nowrap; }
@@ -965,7 +965,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .tlp { position: sticky; left: 0; z-index: 4; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; padding: 4px 14px; background: var(--surface); border-block: 1px solid var(--line); }
 .tlp .nm { font: 700 15px/1.3 var(--f-display); max-width: 10em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tls { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; } .tls .st { display: flex; align-items: baseline; gap: 5px; white-space: nowrap; }
-.tls .n { font: 600 15px/1.3 var(--f-data); font-variant-numeric: tabular-nums; } .tls .l, .tls .sub { font-size: 12px; font-weight: 600; color: var(--muted); } .tls .st.g .n { color: var(--streak); }
+.tls .n { font: 600 15px/1.3 var(--f-data); font-variant-numeric: tabular-nums; } .tls .l { font-size: 12px; font-weight: 600; color: var(--muted); }
 .tldn { display: flex; align-items: center; gap: 12px; flex: 1 1 0; min-width: 0; height: 20px; align-self: center; overflow: hidden; } .dn { --tc: var(--c-legal); display: inline-flex; align-items: center; gap: 5px; min-width: 0; font-size: 13px; font-weight: 700; white-space: nowrap; } .dn.un { --tc: var(--unsel); } .dn.pers { --tc: var(--c-personal); } .dn.pre { --tc: var(--pre); } .dn.leave { --tc: var(--leave); } .dn.part { --tc: var(--pto); }
 .dn .m { flex: none; display: grid; place-items: center; color: var(--tc); } .dn .m .i { width: 14px; height: 14px; } .dn .m:empty { width: 8px; height: 8px; border-radius: 50%; background: var(--tc); }
 .dn .t { overflow: hidden; text-overflow: ellipsis; }
@@ -997,11 +997,12 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .tlb .t { min-width: 0; font-size: 13px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; } .tlb .w { flex: none; font-size: 12px; color: var(--muted); } .tlb.nd .w { display: none; } .tlb.over .bx { background: var(--ovr); } .tlb.over .bx * { color: var(--ovr-on); }
 .tlfl.past { filter: saturate(.4); } .tlfl.past.in { opacity: .6; }
 .tlnow { position: absolute; z-index: 3; top: 0; bottom: 0; left: 0; transform: translateX(var(--tx, 0)); width: 1px; background: var(--ink); opacity: .45; pointer-events: none; will-change: transform; } .tldot { position: absolute; z-index: 3; left: -5px; width: 11px; height: 11px; border-radius: 50%; background: var(--ink); border: 2px solid var(--bg); box-sizing: border-box; pointer-events: none; transform: translateX(var(--tx, 0)); }
-.tlr { display: flex; align-items: baseline; gap: 2px 16px; min-height: 20px; padding-left: 18px; border-left: 1px solid var(--line); font-size: 12px; color: var(--muted); white-space: nowrap; } .tlr b { display: inline-block; margin-left: 5px; font: 600 15px/1.3 var(--f-data); color: var(--ink); font-variant-numeric: tabular-nums; } .tlr .ov b { background: var(--ovr); color: var(--ovr-on); border-radius: 4px; }
+.tls .st.ov .n { padding: 0 4px; border-radius: 4px; background: var(--ovr); color: var(--ovr-on); }
+/* PTO-440 (Lief, chat 93): the day's figures beside the selector line, kept quiet: small, muted, no box */
+.tltag { position: absolute; left: 0; z-index: 1; transform: translateX(calc(var(--tx, 0px) + 7px)); font-size: 11px; font-weight: 500; line-height: 14px; color: var(--muted); white-space: nowrap; pointer-events: none; } .tltag.lf { transform: translateX(calc(var(--tx, 0px) - 7px - 100%)); }
+.tltag b { font-weight: 600; font-variant-numeric: tabular-nums; } .tltag.ov b:last-child { padding: 0 3px; border-radius: 3px; background: var(--ovr); color: var(--ovr-on); } .tlv.onbar .tltag { opacity: 0; }
 button.nm { padding: 0; border: none; background: none; color: var(--ink); text-align: left; cursor: pointer; } @media (hover: hover) { button.nm:hover { text-decoration: underline; text-underline-offset: 3px; } } .tlp .n { text-align: right; }
-@container (max-width: 1080px) { .tlp { column-gap: 10px; } .tls, .tlr { column-gap: 9px; } .tlr { padding-left: 10px; } .tls .st { gap: 4px; } .tlr b { margin-left: 4px; } }
-@container (max-width: 975px) { .tlr { flex: 1 0 100%; padding: 0; border: none; } }   /* the day's figures take a second line */
-@container (max-width: 640px) { .tlp { padding: 4px 12px; gap: 0 12px; } .tls { display: contents; } .tlr { justify-content: space-between; } .tlr.h { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 0 24px; } .tlr b { min-width: 0 !important; margin-left: 3px; } }
+@container (max-width: 720px) { .tlp { padding: 4px 12px; column-gap: 12px; } .tls { column-gap: 12px; } .tls .st { gap: 4px; } }
 /* PTO-433: several plans on, the settings row and the left pane are off; the note says why */
 body.multi .strip > .panel, body.multi .pane > * { opacity: .4; }
 .multin { margin: 10px 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); font-size: 13px; line-height: 1.4; } .multin[hidden], .multin.mph { display: none; }
@@ -1086,7 +1087,7 @@ body.multi .strip > .panel, body.multi .pane > * { opacity: .4; }
 .strip .divlab > span { display: inline-flex; align-items: center; gap: 7px; }
 .strip .divlab > span::after { content: ""; width: 5px; height: 5px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); }
 .strip details[open] > .divlab > span::after { transform: translateY(1px) rotate(-135deg); }
-#pin-acc.off .pin-pay { opacity: .55; }   /* PTO-390: shown while accrual is off, muted */
+#acr-acc.off .acr-first { opacity: .55; }   /* PTO-390: shown while accrual is off, muted */
 /* PTO-390: the PTO Accruals drop holds the panel's rows as Advanced drew them */
 /* The header: Country, between the title and Compare (the state field beside it until v2.0.r, PTO-415) */
 .mast { grid-template-columns: auto minmax(0, 1fr) auto; }
@@ -1274,7 +1275,7 @@ body.multi .strip > .panel, body.multi .pane > * { opacity: .4; }
       <details class="panel" id="p-days" open>
         <summary><h2 class="ph"><span class="pht" data-tip="How much PTO do you have? Enter the days or hours you have available. Open Carryover for days carried over from last year, Accruals if PTO is only available the more days you work, and Hours to count in hours"><span id="h-days">PTO Balance</span></span><span class="sctl phr"><button type="button" class="sdef" id="pdef" title="Reset PTO Days: clear every PTO day on the calendar, and put Available, Carryover and Days to Use back as the page opens">Reset</button></span></h2></summary>
         <div class="meter" id="meter" role="group" aria-label="PTO balance"></div>
-        <p class="pnote" id="pin-startn" hidden></p>
+        <p class="pnote" id="acr-startn" hidden></p>
         <!-- PTO-442 (Lief, chat 93): three folds on one line, each with its state in its label: a carryover or a pay cycle turns the first two on, the Hours label is its own switch (one fold, Carryover | Accruals, from v2.0.28 to v2.0.35) -->
         <div class="folds3">
         <details class="oshift" id="cof">
@@ -1287,15 +1288,15 @@ body.multi .strip > .panel, body.multi .pane > * { opacity: .4; }
         <details class="oshift" id="accf">
           <summary class="divlab" title="Click to show or hide Accruals"><span class="fs" id="acf-l">Accruals Off</span></summary>
         <div class="drop">
-          <div id="pin-acc">
-            <div class="spills pin-cad" role="group" aria-label="Accrual and how often you are paid">
+          <div id="acr-acc">
+            <div class="spills acr-cad" role="group" aria-label="Accrual and how often you are paid">
               <button type="button" id="pc-semi" title="Paid on the 15th and the last day of each month, or the business day before a weekend or Federal holiday">Semi-monthly</button>
               <button type="button" id="pc-biweekly" title="Paid every two weeks">Bi-weekly</button>
               <button type="button" id="pc-weekly" title="Paid every week">Weekly</button>
               <button type="button" id="pc-monthly" title="Paid on the last day of each month, or the business day before a weekend or Federal holiday">Monthly</button>
             </div>
-            <label class="mrow pin-pay" id="pin-payrow"><span class="pl">First Payday</span><input type="text" class="mdate" id="pin-pay" maxlength="10" placeholder="mm/dd/yy" inputmode="numeric" autocomplete="off"></label>
-            <div class="mrow pin-pay pin-rates" id="pin-raterow" hidden><span class="prb" id="pin-rates"></span><span class="prt" id="pin-rateu">Days Accrued per Payday</span></div>
+            <label class="mrow acr-first" id="acr-firstrow"><span class="pl">First Payday</span><input type="text" class="mdate" id="acr-first" maxlength="10" placeholder="mm/dd/yy" inputmode="numeric" autocomplete="off"></label>
+            <div class="mrow acr-first acr-rates" id="acr-raterow" hidden><span class="prb" id="acr-rates"></span><span class="prt" id="acr-rateu">Days Accrued per Payday</span></div>
           </div>
         </div>
         </details>
@@ -1303,8 +1304,8 @@ body.multi .strip > .panel, body.multi .pane > * { opacity: .4; }
         <details class="oshift" id="hrf">
           <summary class="divlab" title="Click to count PTO in hours, and again to count in days. In hours, right-click a workday (press and hold on a phone) to use part of it"><span class="fs" id="hrf-l">Hours Off</span></summary>
         <div class="drop">
-          <label class="mrow pin-pay"><span class="pl">Hours per Day</span><input type="text" class="mdate" id="hr-len" inputmode="decimal" maxlength="5" autocomplete="off"></label>
-          <label class="mrow pin-pay" id="hr-shortl" hidden><span class="pl" id="hr-shortn">Friday</span><input type="text" class="mdate" id="hr-short" inputmode="decimal" maxlength="5" autocomplete="off"></label>
+          <label class="mrow acr-first"><span class="pl">Hours per Day</span><input type="text" class="mdate" id="hr-len" inputmode="decimal" maxlength="5" autocomplete="off"></label>
+          <label class="mrow acr-first" id="hr-shortl" hidden><span class="pl" id="hr-shortn">Friday</span><input type="text" class="mdate" id="hr-short" inputmode="decimal" maxlength="5" autocomplete="off"></label>
         </div>
         </details>
         </div>
