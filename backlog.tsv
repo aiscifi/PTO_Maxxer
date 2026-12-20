@@ -2,19 +2,16 @@ ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note	Group
 PTO-036	Export	2.0		Open	backlog	Share link encoding the plan	Medium	Medium	C14c	Also unlocks plan comparison.	G3 Sharing and output	Medium	Medium
 PTO-040	Planner	2.0		Open	backlog	Plan comparison (two side by side)	Low-Med	High	C13e	Needs the share-link URL state	G3 Sharing and output	Low-Med	High
 PTO-048	Planner	2.0		In progress	backlog	Timeline: a window from PTO Calculations that shows the year as one line, with the holidays, the PTO breaks and the totals	Medium	Medium	C13d	Depends on whether PTO accrues per pay period.	G2 Planner model	Medium	Low-Med
-PTO-147	Planner	2.0		Open	backlog	Evaluate: truncate a full-year plan into another plan at a specific date, carrying its PTO over as pre-existing	Low	High		Lief, chat 30. May never be used: effort/reward evaluation first	G2 Planner model	Low	High
 PTO-254	Planner	2.0		Open	backlog	Saved scenarios carried across a rollover, or the user told they were not				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-04 and RO-15	G4 Rollover and data upkeep	Medium	Low-Med
 PTO-340	Planner	2.0		Open	backlog	A PTO year that starts in a month other than January (fiscal year, hire anniversary); with PTO-038				Chat 75 project review (docs/reviews/project-review-1.0.md), F2. Lief, chat 75: added	G2 Planner model	Medium	Med-High
 PTO-341	Calendar	2.0		Open	backlog	The whole year on one screen: twelve small months showing the breaks; the base of PTO-047 and PTO-150				Chat 75 project review (docs/reviews/project-review-1.0.md), F3, U14. Lief, chat 75: added	G3 Sharing and output	Med-High	Medium
-PTO-424	UX	2.0		In progress	backlog	Phone: a break's box in PTO Maxxer is cut 6px at its left edge							
 PTO-427	UX	2.0		Open	backlog	PTO-048B: the Timeline's breaks clickable: show a break's days, there or in a window of their own (evaluate)				Lief, chat 90: an optional addition to PTO-048, for evaluation	G3 Sharing and output		
 PTO-428	UX	2.0		Open	backlog	PTO-048C: the Timeline's holiday labels clickable: show the PTO Maxxer options of that holiday (evaluate)				Lief, chat 90: an optional addition to PTO-048, for evaluation	G3 Sharing and output		
-PTO-429	UX	2.0		Open	backlog	PTO-048D: plan from the Timeline: pick new dates, Auto Maxxer's controls, Day details with the outside links for a holiday or a date, and the like (evaluate)				Lief, chat 90: an optional addition to PTO-048, for evaluation	G3 Sharing and output		
 PTO-431	Planner	2.0		Open	backlog	A fourth plan (Plan D): four people is the most common family				Lief, chat 91	G3 Sharing and output		
 PTO-432	Calendar	2.0		Open	backlog	The calendar shows several plans at the same time				Lief, chat 91	G3 Sharing and output		
 PTO-433	Planner	2.0		Open	backlog	Plans as a multi-select, not one at a time; while more than one is on, the functions that belong to one plan (days you don't work, PTO balance and the like) are off				Lief, chat 91	G3 Sharing and output		
 PTO-434	UX	2.0		Open	backlog	A full-screen option for the calendar and the Timeline that hides the Planner, Events and Advanced tabs, more obvious than the pane's chevron handle				Lief, chat 91	G6 Interaction		
-PTO-435	UX	2.0		Open	backlog	Mark an event or reminder as important, from Events and perhaps by a right click in the calendar and the Timeline; with PTO-212				Lief, chat 91	G6 Interaction		
+PTO-437	UX	2.0		Open	backlog	PTO Maxxer updates the Timeline view the same as the calendar view				Lief, chat 92; not to be built yet	G3 Sharing and output		
 PTO-035	Planner	2.1		Open	v2_3_features	Personal-date types + styling	Medium	Medium	S2	Birthday/anniversary/remembrance; quieter remembrance ring.	G6 Interaction	Low-Med	Medium
 PTO-056	UX	2.1		Open	v2_3_features	Optional guided first-run path over the dense grid	Low-Med	Medium	NEW8	Harvested from ptomaximizer (PTO-051, chat 7).	G7 Onboarding, accessibility and look	Medium	Medium
 PTO-150	Export	2.1		Open	v2_3_features	My plan PDF as a formatted plan with boxes and drawings	Medium	High		Lief, chat 30	G3 Sharing and output	Medium	Medium
@@ -27,6 +24,8 @@ PTO-342	Planner	2.1		Open	v2_3_features	Check a trip: a typed first and last day
 PTO-373	Export	2.1		Open	v2_3_features	Download all event data							
 PTO-410	Planner	2.1		Open	v2_3_features	Auto Maxxer: a Reset; picking a strategy again (or another control) plans a different set of days, not strictly chronological, so a strategy does not return the same days each time				Lief, chat 87: added as a V2.X feature; 2.1 taken as the nearest 2.x after 2.0. Changes Auto-plan (U1: picking the picked strategy again now undoes).			
 PTO-425	Release	2.1		Open	v2_3_features	Update the FAQ and llms.txt files							
+PTO-429	UX	2.1		Open	v2_3_features	PTO-048D: plan from the Timeline: pick new dates, Auto Maxxer's controls, Day details with the outside links for a holiday or a date, and the like (evaluate)				Lief, chat 90: an optional addition to PTO-048, for evaluation	G3 Sharing and output		
+PTO-435	UX	2.1		Open	v2_3_features	Mark an event or reminder as important, from Events and perhaps by a right click in the calendar and the Timeline; with PTO-212				Lief, chat 91	G6 Interaction		
 PTO-034	Release	2.2		Open	v2_3_features	PWA / TWA packaging	Low-Med	Medium	R7	Native rewrite not warranted	G8 Platform	Medium	Low-Med
 PTO-216	UX	2.2		Open	v2_3_features	Personal Reminders: a preloaded set of custom icons to choose from when adding a reminder day (cake for a birthday, heart for an anniversary, and the like)				Lief, chat 50	G6 Interaction	Low-Med	Low-Med
 PTO-312	UX	2.2		Open	v2_3_features	Calendar themes				Lief, chat 68	G7 Onboarding, accessibility and look	Low	Low-Med
@@ -37,6 +36,7 @@ PTO-259	Maintenance	2.5		Open	v2_3_features	The build warns when a later year's 
 PTO-260	UX	2.5		Open	v2_3_features	Header year groups for a three-year window				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md)	G4 Rollover and data upkeep	Low	Low-Med
 PTO-366	Maintenance	2.5		Open	v2_3_features	PTO-122 E: one link checker - every event URL opened, the verified date written, a broken page flagged; at each build and on a schedule				Lief, chat 78: segment E. Used by C and F	G4 Rollover and data upkeep	Med-High	Low-Med
 PTO-368	Maintenance	2.5		Open	v2_3_features	PTO-122 F: recurring agent for events whose date changes and for the 50 state sources; reports a broken source (was PTO-042, 215, 218)				Lief, chat 78: segment F. Moving dates, yearly proclamations, state legislative data	G4 Rollover and data upkeep	Med-High	Medium
+PTO-436	UX	2.5		Open	v2_3_features	How to mark an event as 'important'				Lief, chat 92; with PTO-435	G6 Interaction		
 PTO-122	Calendar	2.6	1	Open	v2_3_features	Event provenance: origin search (done), license column (held), attribution list by source in Sources and Notes (PTO-156 merged), calendarr terms and DATA-SOURCES.md (PTO-026 merged)	High	High		Added by Lief, chat 20. Umbrella for the 0.7 data effort: re-source every entry independently of calendarr.	G5 Event catalog content	High	High
 PTO-043	Calendar	2.6		Open	v2_3_features	Calendar-display features (local table, more sources, per-holiday pages)	Low now; per-holiday pages a later search asset	High	C18		G5 Event catalog content	Low	High
 PTO-173	Calendar	2.6		Open	v2_3_features	Iconography for each subcategory, enabling promotion from Tier 4 to Tier 3	Medium	Medium		Lief, chat 36 close	G5 Event catalog content	Low-Med	Medium
@@ -391,6 +391,7 @@ PTO-041	Export	2.0		Done	closed	.ics calendar export	High	Medium	C14a	Gets the p
 PTO-042	Maintenance	2.0		Merged	closed	Monthly scheduled check + calendar horizon	Med-High	Medium	C16	Merged into PTO-368 (PTO-122 segment F), Lief chat 78	G4 Rollover and data upkeep	Med-High	Medium
 PTO-047	Export	2.0		Done	closed	Share image of the plan	Low-Med	Medium	S10	Vacation Tracker parity	G3 Sharing and output	Low-Med	Low-Med
 PTO-050	Planner	2.0		Done	closed	Hours-based PTO planner (was half-day PTO)	Medium	High	S1	Lief, chat 56: with PTO-225 in 2.0. Excluded as an assumption in chat 1.	G2 Planner model	Med-High	High
+PTO-147	Planner	2.0		Rejected	closed	Evaluate: truncate a full-year plan into another plan at a specific date, carrying its PTO over as pre-existing	Low	High		Lief, chat 30. May never be used: effort/reward evaluation first	G2 Planner model	Low	High
 PTO-158	Calendar	2.0		Merged	closed	Identify all state-specific election days	Low	Medium		Closed by Lief, chat 49: handled through filtering, PTO-185			
 PTO-215	Research	2.0		Merged	closed	A periodic agent that identifies and retrieves each state's designated days from the official state legislative data				Merged into PTO-368 (PTO-122 segment F), Lief chat 78	G4 Rollover and data upkeep	Low-Med	Med-High
 PTO-218	Maintenance	2.0		Merged	closed	State days: a scheduled task that pulls the state data on a regular basis (statutes, Michigan proclamations, Louisiana resolutions) and reruns the synthesis				Merged into PTO-368 (PTO-122 segment F), Lief chat 78	G4 Rollover and data upkeep	Medium	Medium
@@ -434,6 +435,7 @@ PTO-420	Planner	2.0		Done	closed	A part day's PTO Maxxer card is outlined as a s
 PTO-421	Planner	2.0		Done	closed	A part day's PTO Maxxer card becomes part of the break when a break of several PTO days is made around it, by hand or by Auto Maxxer							
 PTO-422	Planner	2.0		Done	closed	Accruals on, Hours: a day taken just before a payday reads ahead of accrual though the payday shows enough left							
 PTO-423	UX	2.0		Done	closed	Hovering a calendar day shows the days or hours consumed and remaining							
+PTO-424	UX	2.0		Done	closed	Phone: a break's box in PTO Maxxer is cut 6px at its left edge							
 PTO-426	UX	2.0		Done	closed	Country: every country but the United States is grayed out in the list							
 PTO-430	UX	2.0		Done	closed	Settings row titles: 'Days you don't work' (don't underlined) for 'Select the days you don't work'; 'PTO Results' for 'PTO Calculations'				Lief, chat 91	G6 Interaction		
 PTO-X01	Planner	-		Rejected	closed	Import personal dates from Google Contacts / Calendar			C12b	Lief, chat 6.			
