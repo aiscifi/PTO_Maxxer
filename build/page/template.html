@@ -1340,9 +1340,9 @@ body.multi .strip > .panel, body.multi .pane > * { opacity: .4; }
 
       <!-- PTO-388 (Lief, chat 84): out of PTO Days into a box of its own; each figure's label under it -->
       <details class="panel" id="p-calc" open>
-        <summary><h2 class="ph"><span class="pht" data-tip="Your plan's totals: days off, breaks and days off per PTO day. HR Request and Event Plan open the plan to copy or print."><span id="h-calc">PTO Results</span></span><span class="sctl phr"><button type="button" class="sdef" id="calcdef" title="Reset All: put every value in the tool back to its default (this plan only; the other plans and the theme stay)">Reset All</button></span></h2></summary>
-        <div class="sumline sumbtn" id="sumpd"></div>   <!-- PTO-320 (Lief, chat 68): the summary of PTO Request Details. PTO-414 (Lief, chat 87): not clickable; the pills open Event Plan and HR Request (a click opened Event Plan until v2.0.q) -->
-        <div class="pkgs calcp" role="group" aria-label="Print"><button type="button" id="calc-hr" aria-haspopup="dialog" title="The request to send HR, to copy or print">HR Request</button><button type="button" id="calc-me" aria-haspopup="dialog" title="Each break: its dates, its PTO days and its events, to copy or print">Event Plan</button></div>   <!-- PTO-400 (Lief, chat 87): out of the Print menu -->
+        <summary><h2 class="ph"><span class="pht" data-tip="Your plan's totals: days off, breaks and days off per PTO day. HR Request and Detailed Plan open the plan to copy or print."><span id="h-calc">PTO Results</span></span><span class="sctl phr"><button type="button" class="sdef" id="calcdef" title="Reset All: put every value in the tool back to its default (this plan only; the other plans and the theme stay)">Reset All</button></span></h2></summary>
+        <div class="sumline sumbtn" id="sumpd"></div>   <!-- PTO-320 (Lief, chat 68): the summary of PTO Request Details. PTO-414 (Lief, chat 87): not clickable; the pills open Detailed Plan (Event Plan until v2.0.37) and HR Request (a click opened Event Plan until v2.0.q) -->
+        <div class="pkgs calcp" role="group" aria-label="Print"><button type="button" id="calc-hr" aria-haspopup="dialog" title="The request to send HR, to copy or print">HR Request</button><button type="button" id="calc-me" aria-haspopup="dialog" title="Each break: its dates, its PTO days and its events, to copy or print">Detailed Plan</button></div>   <!-- PTO-400 (Lief, chat 87): out of the Print menu -->
       </details>
   </div>
 
@@ -1509,7 +1509,7 @@ body.multi .strip > .panel, body.multi .pane > * { opacity: .4; }
 <dialog class="win rq" id="reqwin" aria-label="Print">
   <div class="win-b" id="reqwin-b">
     <section data-s="hr"><div class="rqh"><h3>HR Request</h3><span class="rqt"><button class="cmpb" id="req-copy-hr" type="button">Copy</button><button class="cmpb" id="req-print-hr" type="button">Print</button></span></div><pre id="req-hr"></pre></section>
-    <section data-s="me"><div class="rqh"><h3>Event Plan</h3><span class="rqt"><button class="cmpb" id="req-copy-me" type="button">Copy</button><button class="cmpb" id="req-print-me" type="button">Print</button></span></div><div class="sumline" id="sumline"></div><pre id="req-me"></pre></section>
+    <section data-s="me"><div class="rqh"><h3>Detailed Plan</h3><span class="rqt"><button class="cmpb" id="req-copy-me" type="button">Copy</button><button class="cmpb" id="req-print-me" type="button">Print</button></span></div><div class="sumline" id="sumline"></div><pre id="req-me"></pre></section>
     <section data-s="cal"><div class="rqh"><h3>Calendar</h3><span class="rqt"><button class="cmpb" id="req-save-cal" type="button" title="Save the picture as a PNG file">Save</button><button class="cmpb" id="req-share-cal" type="button" title="Send the picture with your device's share sheet" hidden>Share</button><button class="cmpb" id="req-print-cal" type="button">Print</button></span></div><div class="rqimg" id="req-cal"></div></section>   <!-- PTO-047 (Lief, chat 83) -->
   </div>
   <div class="win-f">
