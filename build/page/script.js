@@ -921,7 +921,9 @@ function viewChanged() {
 // view by scrolling its own pane up or down; the native scrollIntoView would also slide the row to that pane. From 901px it is the native call.
 const NARROW = matchMedia("(max-width: 900px)");
 let TLON = false;   // PTO-048 (Lief, chat 91): the Timeline stands in the calendar's place (setView)
+let YRON = false; const YR = { y: null, f: null, q: 0, top: null };   // PTO-341 (Lief, chat 94): Year stands in the calendar's place (setYr)
 function see(el, o = {}) {
+  if (YRON && el && $("year").contains(el)) return;   // PTO-341: the whole year is on screen already
   if (TLON && el && $("year").contains(el)) { if (el.dataset.i) { TL.go = +el.dataset.i; tlSync(); } else TL.top = 0; return; }   // a day asked for shows on the Timeline
   if (!el) return; const sc = NARROW.matches && el.closest(".main, .pane"); if (!sc) return el.scrollIntoView(o);
   const r = el.getBoundingClientRect(), b = sc.getBoundingClientRect(), pad = parseFloat(getComputedStyle(sc).paddingTop) || 0;
@@ -2446,11 +2448,43 @@ function tlSync() { if (!TLON || TL.q) return; TL.q = requestAnimationFrame(() =
   if (fresh || y !== TL.y) { TL.y = y; tlShow(); } else tlAgain();
   if (g !== null && g >= TL.y0 && g < TL.y1) { TL.mx = null; TL.swipe = false; TL.r = g; const v = $("tl-view"); v.scrollTo({ left: TL.X(g) + TL.P / 2 - v.clientWidth / 2, behavior: "smooth" }); tlRead(); } }); }
 // PTO-048 (Lief, chat 91): the header's toggle. The Timeline takes the calendar's pane (on a phone the Calendar tab, which reads Timeline); the page opens on the calendar.
-function setView(tl) { const m = document.querySelector(".main"); if (tl !== TLON) { if (tl) TL.top = m.scrollTop; TLON = tl; hrPopShut(); scnMulti(); $("key-b").getAttribute("aria-expanded") === "true" && $("key-b").click();
-    document.body.classList.toggle("tlon", tl); $("tlsec").hidden = !tl; $("vw-cal").setAttribute("aria-pressed", !tl); $("vw-tl").setAttribute("aria-pressed", tl); $("ltabs").querySelector('[data-t="cal"]').textContent = tl ? "Timeline" : "Calendar"; }
+function setView(tl) { const m = document.querySelector(".main"); if (tl && YRON) yrOff(); if (tl !== TLON) { if (tl) TL.top = YR.top ?? m.scrollTop; YR.top = null; TLON = tl; hrPopShut(); scnMulti(); $("key-b").getAttribute("aria-expanded") === "true" && $("key-b").click();
+    document.body.classList.toggle("tlon", tl); $("tlsec").hidden = !tl; paintVtog(); }
   goPane0(); if (tl) tlSync(); else m.scrollTop = TL.top || 0; }
+const paintVtog = () => { $("vw-cal").setAttribute("aria-pressed", !TLON && !YRON); $("vw-yr").setAttribute("aria-pressed", YRON); $("vw-tl").setAttribute("aria-pressed", TLON); $("ltabs").querySelector('[data-t="cal"]').textContent = TLON ? "Timeline" : YRON ? "Year" : "Calendar"; };
+// PTO-341 (Lief, chat 94): Year, the whole year on one screen in the calendar's place: twelve small months in the calendar's marks, from tlData (one plan, the one the page works on).
+// A day's click is the calendar's (dayPick); a month's name opens the calendar there; the arrow keys move a day, Enter or Space takes it. YR.top keeps the calendar's place.
+function yrOff() { YRON = false; document.body.classList.remove("yron"); $("yrsec").hidden = true; }
+function setYr(on) { const m = document.querySelector(".main"); if (on === YRON) { if (on) yrSync(); return; }
+  if (on) { if (TLON) setView(false); YR.top = m.scrollTop; YRON = true; hrPopShut(); $("key-b").getAttribute("aria-expanded") === "true" && $("key-b").click(); document.body.classList.add("yron"); $("yrsec").hidden = false; YR.y = null; paintVtog(); goPane0(); yrSync(); }
+  else { yrOff(); paintVtog(); goPane0(); m.scrollTop = YR.top || 0; YR.top = null; } }
+function yrSync() { if (!YRON || YR.q) return; YR.q = requestAnimationFrame(() => { YR.q = 0; if (YRON) yrDraw(); }); }
+function yrDraw() { const ly = liveYears(); if (!ly.includes(YR.y)) YR.y = tlYear(); const y = YR.y, D = tlData(y), v = $("yr-v"), c = $("yr-c"), u = D.hrs ? "PTO Hours" : "PTO", n = D.brk.length;
+  $("yr-yp").innerHTML = ly.length > 1 ? ly.map(k => `<button type="button" data-y="${k}" aria-pressed="${k === y}">${k}</button>`).join("") : "";
+  $("yr-nm").textContent = scnName(SCN.cur);
+  $("yr-sum").innerHTML = tlSt(D.show(D.tot), `Total ${u} Available`) + tlSt(D.show(D.used), `${u} Used`) + tlSt(D.show(D.rem), `${u} Remaining`, D.rem < 0 ? "ov" : "") + tlSt(n, n === 1 ? "Break" : "Breaks");
+  // the months fill the pane: 4 columns, 3 or 2 as it narrows; the cells as high as lets the twelve fit, 18px at least (then the pane scrolls), 40px at most
+  const w = v.clientWidth - 28, cols = w >= 760 ? 4 : w >= 470 ? 3 : 2, rows = 12 / cols, h = v.clientHeight - 16, ch = Math.max(18, Math.min(40, Math.floor((h - rows * (23 + 16) - (rows - 1) * 12) / (rows * 6)) - 2));
+  c.style.setProperty("--yc", cols); c.style.setProperty("--ych", ch + "px");
+  const what = i => { const k = D.cls.get(i), l = [k === "p" ? (D.over(i) ? "PTO, past your balance" : "PTO") : k === "e" ? "Pre-approved" : k === "l" ? "Leave/Shutdown" : k === "o" ? "Day off" : k === "w" && D.fr.has(i) ? "Part-day PTO" : ""];
+    for (const x of D.marks.get(i)?.l || []) if (!l.includes(x.n)) l.push(x.n); const b = D.brk.find(x => i >= x.a && i <= x.b); if (b) l.push(b.title); return l.filter(Boolean).join(" · "); };
+  let o = ""; for (let mm = 0; mm < 12; mm++) { const a = dayIndex(y, mm, 1), b = dayIndex(y, mm + 1, 1); let g = DAYNAMES.map(d => `<b>${d[0]}</b>`).join("") + "<span></span>".repeat(dowOf(a));
+    for (let i = a; i < b; i++) { const k = D.cls.get(i), cl = { p: "pto", e: "pre", h: "legal", l: "leave", o: "off", w: D.fr.has(i) ? "part" : "" }[k], m = D.marks.get(i)?.m, t = what(i), d = dateOf(i);
+      g += `<i class="yd ${cl}${(k === "p" || D.fr.has(i)) && D.over(i) ? " ov" : ""}${D.sel(i) ? " str" : ""}${m ? " mk " + m : ""}${isPast(i) ? " past" : ""}${i === TODAY_I ? " today" : ""}${i === YR.f ? " kf" : ""}" data-i="${i}" title="${esc(`${DAYNAMES[d.getDay()]}, ${monDay(i)}${t ? ": " + t : ""}`)}">${d.getDate()}</i>`; }
+    o += `<section class="yrm" aria-label="${MNAMES[mm]} ${y}"><button type="button" class="yrmt" data-m="${mm}" title="Show ${MNAMES[mm]} on the calendar">${MNAMES[mm]}</button><div class="yrg">${g}</div></section>`; }
+  c.innerHTML = o; }
+const yrPick = i => { if (ST === null && !YS.has(yearOf(i)) && isWork(i)) yearPick(yearOf(i)); dayPick(i, !YS.has(yearOf(i))); yrSync(); };
+$("vw-yr").addEventListener("click", () => setYr(true));
+$("yr-yp").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b || +b.dataset.y === YR.y) return; YR.y = +b.dataset.y; YR.f = null; yrDraw(); $("yr-yp").querySelector('[aria-pressed="true"]').focus(); });
+$("yr-c").addEventListener("click", ev => { const d = ev.target.closest(".yd"); if (d) return yrPick(+d.dataset.i); const t = ev.target.closest(".yrmt"); if (!t) return;
+  const y = YR.y, i = dayIndex(y, +t.dataset.m, 1); if (ST === null && !YS.has(y)) yearPick(y); setYr(false); selDay = i; requestAnimationFrame(() => see(CELLS.get(i)?.closest(".month"), { block: "start" })); });
+$("yr-v").addEventListener("keydown", ev => { const st = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[ev.key], a = dayIndex(YR.y, 0, 1), z = dayIndex(YR.y + 1, 0, 1) - 1;
+  if (st) { ev.preventDefault(); YR.f = Math.min(z, Math.max(a, (YR.f ?? (TODAY_I >= a && TODAY_I <= z ? TODAY_I : a) - st) + st)); yrDraw(); $("yr-c").querySelector(".kf")?.scrollIntoView({ block: "nearest" }); }
+  else if ((ev.key === "Enter" || ev.key === " ") && YR.f !== null) { ev.preventDefault(); yrPick(YR.f); } });
+$("yr-v").addEventListener("blur", () => { if (YR.f !== null) { YR.f = null; $("yr-c").querySelector(".kf")?.classList.remove("kf"); } });
+new ResizeObserver(() => { if (YRON) yrSync(); }).observe($("yr-v"));
 const goPane0 = () => { if (NARROW.matches) goPane("cal"); };
-$("vw-cal").addEventListener("click", () => setView(false)); $("vw-tl").addEventListener("click", () => setView(true));
+$("vw-cal").addEventListener("click", () => { if (YRON) setYr(false); else setView(false); }); $("vw-tl").addEventListener("click", () => setView(true));
 { const v = $("tl-view"), onBar = e => { const q = v.getBoundingClientRect(); return e.clientY > q.top + v.clientTop + v.clientHeight - TL_PB || e.clientX >= q.left + v.clientLeft + v.clientWidth; }, px = e => e.clientX - v.getBoundingClientRect().left; let pend = null, drag = null, pin = null;
   $("tl-yp").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b || +b.dataset.y === TL.y) return; TL.y = +b.dataset.y; tlShow(); $("tl-yp").querySelector('[aria-pressed="true"]').focus(); });
   $("tl-names").addEventListener("click", ev => { const b = ev.target.closest("button[data-g]"); if (b) tlCard(b.dataset.g); });
@@ -2990,7 +3024,7 @@ function renderPre() {
 }
 
 // ---------- wiring ----------
-function ptoChanged() { preBuild(); holdSync(); if (TREE_DIRTY) { TREE_DIRTY = false; renderTree(); } renderAuto(); refreshYear(); renderDetail(); renderSugs(); renderPre(); renderSum(); renderMeter(); renderPersonal(); renderInputs(); tlSync(); }
+function ptoChanged() { preBuild(); holdSync(); if (TREE_DIRTY) { TREE_DIRTY = false; renderTree(); } renderAuto(); refreshYear(); renderDetail(); renderSugs(); renderPre(); renderSum(); renderMeter(); renderPersonal(); renderInputs(); tlSync(); yrSync(); }
 function baseChanged() { ptoChanged(); }   // the cards are built inside ptoChanged (holdSync): personal anchors depend on the PTO set
 function filtersChanged() { ptoChanged(); renderTree(); }   // what is shown decides the anchors, so the holders are settled again; renderSum: a break is named from what is shown (PTO-139)
 
