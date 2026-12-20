@@ -269,7 +269,7 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .sdef { border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-family: var(--f-data); font-size: 11px; font-weight: 600; border-radius: 999px; padding: 4px 10px; cursor: pointer; }
 .sdef:hover { border-color: var(--ink); color: var(--ink); }
 #calcdef { min-width: calc(9ch + 22px); }   /* PTO-393: Reset All keeps its width while it reads Confirm (invariant 4) */
-.spills { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1fr 1fr 1fr; gap: 5px; margin-top: 10px; }   /* Weekly is the longest label */
+.spills { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1fr 1fr 1fr; gap: 5px; margin-top: 10px; }
 /* PTO-233 (Lief, chat 68, option A): every choice pill rests in the 1px ink outline chat 41 gave the year pills, so it reads as
    selectable; hover adds the --pick tint and ink text. */
 .spills button, .ypills button { border: 1px solid var(--ink); background: var(--surface); color: var(--muted); font-family: var(--f-data); font-size: 11px; font-weight: 600; border-radius: 999px; padding: 4px 0; cursor: pointer; white-space: nowrap; min-width: 0; }
@@ -719,30 +719,23 @@ body:not(.xp) .day.part .ics, body:not(.xp) .day.part .pbag { display: none; }
 .partrow { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; padding: 5px 8px; border: 1px solid var(--streak); border-radius: 4px; background: var(--surface); font-size: 12px; }   /* PTO-420 (Lief, chat 88): outlined as a taken card is, in the break green or the over-balance color (an ink left edge until v2.0.u) */ .partrow.over { border-color: var(--ovr-ed); box-shadow: inset 0 0 0 2px var(--ovr); }
 .partrow .pd { flex: none; padding: 0; border: none; background: none; font: inherit; font-weight: 700; color: var(--ink); cursor: pointer; } .partrow .pd:hover { text-decoration: underline; }
 .partrow .ph1 { flex: 1 1 auto; min-width: 0; color: var(--muted); } .partrow .sdef { flex: none; padding: 3px 8px; }
-.partrow .sdef[aria-pressed="true"], .unitp button[aria-pressed="true"] { background: var(--pick); color: var(--ink); font-weight: 700; } .partrow .sdef[aria-pressed="true"] { border-color: var(--ink); }
-/* the Days / Hours pill: the Reset's size, in two halves */
-.unitp { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--surface); }
-.unitp button { border: none; background: none; color: var(--muted); font-family: var(--f-data); font-size: 11px; font-weight: 600; padding: 4px 10px; cursor: pointer; } .unitp button + button { border-left: 1px solid var(--line); }
-.unitp button:hover { color: var(--ink); } .unitp button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; border-radius: 999px; }
-.hrow { display: flex; align-items: center; gap: 14px; margin-top: 2px; font-size: 12px; color: var(--muted); } .hrow label { display: inline-flex; align-items: center; gap: 6px; } .hrow label[hidden] { display: none; }
-.hrow input { box-sizing: border-box; width: 40px; height: 20px; padding: 0; text-align: center; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--ink); font-family: var(--f-body); font-size: 12px; font-weight: 700; }
-.hrow.off { opacity: .55; } .strip .drop .hrow { margin: 2px 0 6px; } .hrow input:disabled { cursor: default; }
-/* PTO-442 (Lief, chat 93): PTO Balance's three folds on one line: the rule runs at both ends and between them */
-.strip #p-days > .folds3 { display: flex; align-items: center; gap: 8px; margin-top: auto; } .folds3::before, .folds3::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
-.folds3 > details { flex: none; } .folds3 > details + details { display: flex; align-items: center; gap: 8px; } .folds3 > details + details::before { content: ""; width: 8px; border-top: 1px solid var(--line); margin-top: 8px; } .folds3 .divlab::before, .folds3 .divlab::after { display: none; }
-.folds3::before, .folds3::after { margin-top: 8px; } .folds3 .divlab { white-space: nowrap; }
-@media screen and (max-width: 420px) { .strip #p-days > .folds3 { gap: 0; justify-content: space-between; } .folds3::before, .folds3::after, .folds3 > details + details::before { display: none; } .folds3 .divlab { letter-spacing: 0; } .strip .folds3 .divlab > span { gap: 5px; } }   /* a phone has no room for the rules */
-.swr { display: flex; padding-top: 2px; margin-bottom: 8px; }   /* the pill that turns a fold's part on or off */
-.sus { align-self: center; margin-left: 3px; font-size: 15px; font-weight: 700; line-height: 1; color: var(--ink); cursor: help; } .susn { margin: 6px 0 0; font-size: 12px; color: var(--ink); }   /* PTO-443 */
+.partrow .sdef[aria-pressed="true"] { background: var(--pick); color: var(--ink); font-weight: 700; } .partrow .sdef[aria-pressed="true"] { border-color: var(--ink); }
+/* PTO-442 (Lief, chat 93): PTO Balance's three folds on one line; three labels with their states leave no room for the rule the other boxes' folds have */
+.strip #p-days > .folds3 { display: flex; align-items: center; justify-content: space-between; margin-top: auto; } .folds3 > details { flex: none; } .folds3 .divlab { white-space: nowrap; } .folds3 .divlab::before, .folds3 .divlab::after { display: none; }
+@media screen and (max-width: 420px) { .folds3 .divlab { letter-spacing: 0; } .strip .folds3 .divlab > span { gap: 5px; } } @media screen and (max-width: 380px) { .folds3 .divlab { font-size: 10px; } }
+.sus { flex: 1 1 0; min-width: 0; font-size: 12px; line-height: 1.25; color: var(--ink); }   /* PTO-443: the words beside the rate */
+/* PTO-449 (Lief, chat 93): the open fold's label is the tab of its drop: the blue outline the box and the drop share rises round the label, and the line over the drop is open under it (--tx, --tw: placeDrops()) */
+#p-days { --tabx: 8px; } @media screen and (max-width: 420px) { #p-days { --tabx: 4px; } } .folds3 > details[open] > .divlab { position: relative; } .folds3 > details[open] > .divlab::before { content: ""; display: block; position: absolute; inset: -7px calc(-1 * var(--tabx)) -10px; border: 2px solid var(--focus); border-bottom: none; border-radius: 6px 6px 0 0; pointer-events: none; }
+.strip .folds3 > details[open] > .drop { background: linear-gradient(to right, var(--focus) var(--tx, 0), transparent 0 calc(var(--tx, 0px) + var(--tw, 0px)), var(--focus) 0) 0 0 / 100% 2px no-repeat var(--surface); padding-top: 12px; }
+/* one size for the entries of Accruals and Hours (Lief, chat 93) */
+.strip .pin-pay .pl { width: 78px; white-space: nowrap; } .strip #accf .drop #pin-acc { padding-top: 0; } .strip .pin-pay .mdate { box-sizing: border-box; width: 88px; height: 28px; } .strip #hrf .pin-pay { margin: 6px 0 4px; } .strip .pin-rates .prb { flex-direction: column; gap: 8px; width: 100%; }
 /* PTO-038 (Lief, chat 91): the head of the drop: Carryover, Use by and Used in one row, drawn as the balance boxes above; the fold's line reads both names with On or Off, green while on */
-.carryg { padding-bottom: 6px; } .carryg.off .mgrp > :not(.myr) { opacity: .55; } .strip .mgrp .cell.entry input::placeholder { color: var(--muted); font-weight: 400; opacity: 1; } .strip .mgrp .cell:has([aria-invalid="true"]) { border-color: var(--warn); }
+.carryg { padding-bottom: 6px; } .strip .mgrp .cell.entry input::placeholder { color: var(--muted); font-weight: 400; opacity: 1; } .strip .mgrp .cell:has([aria-invalid="true"]) { border-color: var(--warn); }
 .fs, .divlab .fs { color: var(--muted); } .fs.on, .divlab .fs.on { color: var(--streak); }
 /* PTO-038 (Lief, chats 91 and 92): carryover not used by its date is red: its figures in PTO Balance (Carryover, and Used in the fold), the day on the calendar, the line to the day on the Timeline */
 .sro { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.hrow label { flex: none; white-space: nowrap; }
 /* PTO-038 (Lief, chat 93): a red clock before the figure, which keeps its place and its ink; the label names the date */
 .strip .mgrp .cell .v { position: relative; } .clk { position: absolute; right: calc(100% + 5px); top: 50%; width: 13px; height: 13px; margin-top: -6.5px; color: var(--warn); } .mgrp .mh.by { color: var(--ink); } .strip .mgrp .cell .v .of { font-weight: 400; color: var(--muted); }
-.hrow input[aria-invalid="true"] { border-color: var(--warn); }
 /* the hours of one day: the menu's surface (pattern 42) at the cell */
 .hrpop { position: fixed; z-index: 60; box-sizing: border-box; width: 232px; padding: 12px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 8px 24px rgba(0,0,0,.14); }
 .hrpop .hd { font-size: 13px; font-weight: 700; } .hrpop .hn { display: flex; align-items: center; gap: 8px; margin: 10px 0; font-size: 13px; color: var(--muted); }
@@ -1049,7 +1042,7 @@ body.multi .strip > .panel, body.multi .pane > * { opacity: .4; }
    1px ring outside it, its foot square; the drop hangs from the box's foot, 1px wider each side, with no top line (placeDrops()). */
 .strip > .panel:has(details[open] > .drop) { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
 .strip details[open] > .drop { border: 2px solid var(--focus); border-top: 0; border-radius: 0 0 var(--r) var(--r); }
-.strip .oshift .drop .spills { margin-top: 4px; }
+.strip .oshift .drop .spills { margin-top: 4px; } .strip #spills { grid-template-columns: repeat(auto-fit, minmax(50px, 1fr)); }   /* five shifts, on two rows in a narrow box */
 .strip .lfold .drop label:first-of-type { border-top: none; }
 #sumpd { cursor: default; } #sumpd:hover { border-color: var(--line); } #sumpd.over, #sumpd.over:hover { border-color: var(--ovr-ed); box-shadow: inset 0 0 0 2px var(--ovr); cursor: help; } #sumpd:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }   /* PTO-414; PTO-417 (Lief, chat 88): the warning is a tip, so the outline at full strength is the cue at rest */
 #legal label.stday { outline: 1px solid var(--c-legal); outline-offset: -1px; border-radius: var(--r); }   /* PTO-413 (Lief, chat 87): a state's own day in the Holiday List, outlined, ticked or not, while the state is chosen */
@@ -1095,7 +1088,6 @@ body.multi .strip > .panel, body.multi .pane > * { opacity: .4; }
 .strip details[open] > .divlab > span::after { transform: translateY(1px) rotate(-135deg); }
 #pin-acc.off .pin-pay { opacity: .55; }   /* PTO-390: shown while accrual is off, muted */
 /* PTO-390: the PTO Accruals drop holds the panel's rows as Advanced drew them */
-.strip #accf .drop #pin-acc { padding-top: 6px; }
 /* The header: Country, between the title and Compare (the state field beside it until v2.0.r, PTO-415) */
 .mast { grid-template-columns: auto minmax(0, 1fr) auto; }
 .mreg { justify-self: end; display: flex; align-items: center; gap: 10px; min-width: 0; }
@@ -1280,15 +1272,14 @@ body.multi .strip > .panel, body.multi .pane > * { opacity: .4; }
   <div class="strip" id="strip" role="region" aria-label="Your PTO settings">
       <!-- PTO-303 (Lief, chat 66): its accrual fold is PTO Accruals in Advanced. PTO-371 (Lief, chat 82): PTO Days heads the Basic tab -->
       <details class="panel" id="p-days" open>
-        <summary><h2 class="ph"><span class="pht" data-tip="How much PTO do you have? Enter the days or hours you have available. Open Carryover for days carried over from last year, Accruals if PTO is only available the more days you work, and Days to count in hours"><span id="h-days">PTO Balance</span></span><span class="sctl phr"><button type="button" class="sdef" id="pdef" title="Reset PTO Days: clear every PTO day on the calendar, and put Available, Carryover and Days to Use back as the page opens">Reset</button></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht" data-tip="How much PTO do you have? Enter the days or hours you have available. Open Carryover for days carried over from last year, Accruals if PTO is only available the more days you work, and Hours to count in hours"><span id="h-days">PTO Balance</span></span><span class="sctl phr"><button type="button" class="sdef" id="pdef" title="Reset PTO Days: clear every PTO day on the calendar, and put Available, Carryover and Days to Use back as the page opens">Reset</button></span></h2></summary>
         <div class="meter" id="meter" role="group" aria-label="PTO balance"></div>
         <p class="pnote" id="pin-startn" hidden></p>
-        <!-- PTO-442 (Lief, chat 93): three folds on one line, each opened and closed by its label as Other Shifts; the pill in each turns it on or off (one fold, Carryover | Accruals, from v2.0.28 to v2.0.35) -->
+        <!-- PTO-442 (Lief, chat 93): three folds on one line, each with its state in its label: a carryover or a pay cycle turns the first two on, the Hours label is its own switch (one fold, Carryover | Accruals, from v2.0.28 to v2.0.35) -->
         <div class="folds3">
         <details class="oshift" id="cof">
           <summary class="divlab" title="Click to show or hide Carryover"><span class="fs" id="cof-l">Carryover Off</span></summary>
         <div class="drop">
-          <div class="swr"><span class="unitp" role="group" aria-label="Carryover"><button type="button" id="co-off" aria-pressed="true" title="No days are carried over; the figures below are kept">Off</button><button type="button" id="co-on" aria-pressed="false" title="Count the days carried over">On</button></span></div>
           <!-- PTO-038 (Lief, chat 91): Carryover, Use by and Used in one row, a row a year shown (buildMeter) -->
           <div class="carryg" id="carryg"></div>
         </div>
@@ -1296,7 +1287,6 @@ body.multi .strip > .panel, body.multi .pane > * { opacity: .4; }
         <details class="oshift" id="accf">
           <summary class="divlab" title="Click to show or hide Accruals"><span class="fs" id="acf-l">Accruals Off</span></summary>
         <div class="drop">
-          <div class="swr"><span class="unitp" role="group" aria-label="Accruals"><button type="button" id="ac-off" aria-pressed="true" title="All of the year's PTO is available from January 1">Off</button><button type="button" id="ac-on" aria-pressed="false" title="PTO is earned payday by payday">On</button></span></div>
           <div id="pin-acc">
             <div class="spills pin-cad" role="group" aria-label="Accrual and how often you are paid">
               <button type="button" id="pc-semi" title="Paid on the 15th and the last day of each month, or the business day before a weekend or Federal holiday">Semi-monthly</button>
@@ -1306,16 +1296,15 @@ body.multi .strip > .panel, body.multi .pane > * { opacity: .4; }
             </div>
             <label class="mrow pin-pay" id="pin-payrow"><span class="pl">First Payday</span><input type="text" class="mdate" id="pin-pay" maxlength="10" placeholder="mm/dd/yy" inputmode="numeric" autocomplete="off"></label>
             <div class="mrow pin-pay pin-rates" id="pin-raterow" hidden><span class="prb" id="pin-rates"></span><span class="prt" id="pin-rateu">Days Accrued per Payday</span></div>
-            <p class="susn" id="pin-susn" hidden>* Higher: Blackout Dates accrue no PTO</p>
           </div>
         </div>
         </details>
         <!-- PTO-050 (Lief, chat 88): Days or Hours; the hours of a workday, and on a 9/80 those of its short day -->
         <details class="oshift" id="hrf">
-          <summary class="divlab" title="Click to show or hide Days / Hours"><span class="fs" id="hrf-l">Days</span></summary>
+          <summary class="divlab" title="Click to count PTO in hours, and again to count in days. In hours, right-click a workday (press and hold on a phone) to use part of it"><span class="fs" id="hrf-l">Hours Off</span></summary>
         <div class="drop">
-          <div class="swr"><span class="unitp" role="group" aria-label="Count PTO in"><button type="button" id="u-days" aria-pressed="true" title="Count PTO in whole days">Days</button><button type="button" id="u-hours" aria-pressed="false" title="Count PTO in hours. Right-click a workday (press and hold on a phone) to use part of it">Hours</button></span></div>
-          <div class="hrow" id="hrow"><label>Hours per Day <input type="text" id="hr-len" inputmode="decimal" maxlength="5" autocomplete="off"></label><label id="hr-shortl" hidden><span id="hr-shortn">Friday</span> <input type="text" id="hr-short" inputmode="decimal" maxlength="5" autocomplete="off"></label></div>
+          <label class="mrow pin-pay"><span class="pl">Hours per Day</span><input type="text" class="mdate" id="hr-len" inputmode="decimal" maxlength="5" autocomplete="off"></label>
+          <label class="mrow pin-pay" id="hr-shortl" hidden><span class="pl" id="hr-shortn">Friday</span><input type="text" class="mdate" id="hr-short" inputmode="decimal" maxlength="5" autocomplete="off"></label>
         </div>
         </details>
         </div>
@@ -1325,9 +1314,8 @@ body.multi .strip > .panel, body.multi .pane > * { opacity: .4; }
         <div class="week" id="week"></div>
         <div class="week week2" id="week2" hidden></div>
         <details class="oshift" id="oshift">
-          <summary class="divlab" title="Click to show or hide the other shifts"><span>Other Shifts</span></summary>
+          <summary class="divlab" title="Click to show or hide the other shifts"><span class="fs" id="osh-l">Other Shifts Off</span></summary>
         <div class="drop"><div class="spills" id="spills" role="group" aria-label="Schedule type">
-          <button type="button" id="sp-week" title="The same days off every week">Weekly</button>
           <button type="button" id="sp-980" title="Two weeks that repeat: every other Friday off">9/80</button>
           <button type="button" id="sp-223" title="Two weeks that repeat: 2 on, 2 off, 3 on, 2 off, 2 on, 3 off">2-2-3</button>
           <button type="button" id="sp-44" title="4 days on, then 4 days off">4/4</button>
