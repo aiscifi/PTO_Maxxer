@@ -411,7 +411,7 @@ function buildMeter() {
   // PTO-389 (Lief, chat 85): a - and a + inside Available's and Carryover's boxes, either side of the figure
   const stp = (y, k, d, g) => `<button type="button" class="mstep ${d < 0 ? "dn" : "up"} ${g}" data-y="${y}" data-k="${k}" data-d="${d}" aria-label="${d < 0 ? "One less" : "One more"}, ${k === "grant" ? "Available" : "Carryover"} ${y}">${d < 0 ? "&minus;" : "+"}</button>`;
   $("meter").innerHTML = YEARS.map(y => `<div class="mgrp" id="mg${y}" role="group" aria-label="PTO balance ${y}"><span class="myr" id="myr${y}"></span><span class="mh g1" data-s="Days" id="mhg${y}">Available</span><span class="mh g2" data-s="Carry" id="cryl${y}">Carryover</span><span class="mh g3" data-s="Used">Used</span><span class="mh g4" data-s="Left">Remaining</span>`
-    + `<span class="cell entry g1" id="mcg${y}">${stp(y, "grant", -1, "g1")}${stp(y, "grant", 1, "g1")}</span><span class="cell g2" id="cryb${y}"><span class="v" id="cry${y}"></span></span><span class="cell g3"><span class="v" id="used${y}"></span></span><span class="cell big g4"><span class="v" id="left${y}"></span></span></div>`).join("");
+    + `<span class="cell entry g1" id="mcg${y}">${stp(y, "grant", -1, "g1")}${stp(y, "grant", 1, "g1")}</span><span class="cell g2" id="cryb${y}"><span class="v" id="cry${y}"></span></span><span class="cell g3"><span class="v" id="used${y}"></span></span><span class="cell big g4"><span class="v" id="left${y}"></span></span><span class="ubn" id="ubn${y}" hidden></span></div>`).join("");
   // PTO-038 (Lief, chat 91): the fold's Carryover row, one a year shown: the entry, the last day to use it and what is used of it, side by side
   $("carryg").innerHTML = YEARS.map(y => `<div class="mgrp" id="cg${y}" role="group" aria-label="Carryover ${y}"><span class="myr" id="cyr${y}">${y}</span><span class="mh">Carryover</span><span class="mh" id="ubl${y}">Use by</span><span class="mh" id="cul${y}">Used</span>`
     + `<span class="cell entry" id="mcc${y}">${stp(y, "carry", -1, "")}${stp(y, "carry", 1, "")}</span><span class="cell entry" id="ubb${y}"><input type="text" id="ub-in${y}" inputmode="numeric" maxlength="5" placeholder="mm/dd" autocomplete="off" aria-label="Use the ${y} carryover by, month and day"></span><span class="cell" id="cub${y}"><span class="v" id="cu${y}"></span></span></div>`).join("");
@@ -429,7 +429,9 @@ function renderMeter() {
     $("used" + y).parentNode.title = b.pre ? `${balAmt(b.used)} in this request and ${balAmt(b.pre)} pre-approved` : ""; $("left" + y).textContent = bal(b.rem); $("left" + y).classList.toggle("over", b.left < 0);
     // PTO-038 (Lief, chat 91): a Carryover typed in the fold shows in the row, to read only, so Available + Carryover - Used = Remaining. What has expired, or cannot pay for later PTO, is out of it as it is out of Remaining.
     const c = carryOf(y), n = RN(c - (b.gross - b.rem)), on = live.includes(y) && c > 0; $("mg" + y).classList.toggle("c4", on); $("cryl" + y).hidden = $("cryb" + y).hidden = !on; $("cry" + y).textContent = bal(n);
-    $("cryb" + y).title = n < c ? `${balAmt(c)} carried over; ${bal(RN(c - n))} not used by ${monDay(b.day)}` : `${balAmt(c)} carried over. Change it in the line below.`; }
+    $("cryb" + y).title = n < c ? `${balAmt(c)} carried over; ${bal(RN(c - n))} not used by ${monDay(b.day)}` : `${balAmt(c)} carried over. Change it in the line below.`;
+    const t = on ? loseSays(b) : "", hr = S.hrs.on && YEARS.filter(k => live.includes(k) && YF.sug.has(k)).length === 1, e = $(hr && y === first ? "hr-ubn" : "ubn" + y);   // in Hours, one year shown, the Hours per day row holds it: the box has no other line to give
+    if (y === first) $("hr-ubn").hidden = true; $("ubn" + y).hidden = true; e.hidden = !t; e.innerHTML = t.replace(/ (carryover hours?)/, ' <span class="uw">$1</span>'); e.title = t && `${useSays(y, b)}. PTO on or before that day uses the carryover first.`; $("cryb" + y).classList.toggle("lose", !!t); $("cub" + y).classList.toggle("lose", !!t); }
 }
 const carryOf = y => y === startYear() ? startBal() : balIn(y, "carry");   // the Carryover on screen: a start year's is the balance on that date
 buildMeter();
@@ -521,6 +523,9 @@ function renderHrs() { const H = S.hrs, two = is980(), act = document.activeElem
 const useParse = v => { v = v.trim(); if (!v) return null; const r = /^(\d{1,2})\/?(\d{1,2})$/.exec(v); if (!r) return undefined; const m = +r[1], d = +r[2]; return m >= 1 && m <= 12 && d >= 1 && d <= new Date(2028, m, 0).getDate() ? { m, d } : undefined; };
 const useShow = u => u ? `${String(u.m).padStart(2, "0")}/${String(u.d).padStart(2, "0")}` : "";
 const useSays = (y, b) => b.day < TODAY_I ? `${balAmt(b.exp - b.lost)} of ${bal(b.exp)} used by ${monDay(b.day)}, ${bal(b.lost)} expired` : b.lost ? `${bal(b.lost)} of ${balAmt(b.exp)} still to use by ${monDay(b.day)}` : `all ${balAmt(b.exp)} used by ${monDay(b.day)}`;
+// PTO-038 (Lief, chat 91): what the notice of unused carryover reads; "" while there is none. b: a year of balance()
+const loseAmt = b => b.day === null || !(b.exp > 0) || !(b.lost > 0) ? "" : `${bal(b.lost)} carryover ${S.hrs.on ? "hour" : "day"}${bal(b.lost) === "1" ? "" : "s"} ${b.day < TODAY_I ? "expired" : bal(b.lost) === "1" ? "expires" : "expire"}`;
+const loseSays = b => { const t = loseAmt(b); return t && `${t} ${monDay(b.day)}`; };
 for (const y of YEARS) { const i = $("ub-in" + y); i.addEventListener("input", ev => { const del = (ev.inputType || "").startsWith("delete"); if (!del && /^\d{2}$/.test(i.value)) i.value += "/"; else if (!del && /^\d{3,4}$/.test(i.value)) i.value = i.value.slice(0, 2) + "/" + i.value.slice(2); });
   i.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); i.blur(); } }); i.addEventListener("focus", () => i.select()); i.addEventListener("mouseup", e => e.preventDefault());
   i.addEventListener("change", () => { const u = useParse(i.value.replace(/\/$/, "")); if (u === undefined) { i.setAttribute("aria-invalid", "true"); i.title = "Enter a month and day as mm/dd"; return; } S.useBy = u && !useIsDef(u) ? u : null; S.co = true; i.removeAttribute("aria-invalid"); ptoChanged(); scnKeep(); });
@@ -535,9 +540,9 @@ function renderUse() { const B = balance(), ys = liveYears().filter(y => YF.sug.
     i.title = "The last day to use your carryover, the same date each year. PTO on or before it uses the carryover first. Clear the box to go back to " + useShow(USE_DEF) + ".";
     const dt = b.day !== null && b.exp > 0; $("cu" + y).textContent = bal(dt ? RN(b.exp - b.lost) : Math.min(c, RN(b.used + b.pre)));   // PTO draws on the carryover first
     $("cub" + y).title = dt ? `${y} carryover: ${useSays(y, b)}` : `PTO uses the ${y} carryover first`; }
-  // the line of the fold names what is on, in green; with nothing on it reads More
+  // the line of the fold reads Carryover | Accruals (Lief, chat 91): each green with a check while it is on, muted while off
   for (const [id, n, on] of [["co-t", "Carryover", co], ["ac-t", "Accruals", acc]]) { const e = $(id); e.textContent = `${n} ${on ? "On" : "Off"}`; e.classList.toggle("on", on); e.title = `Click to turn ${n} ${on ? "off" : "on"}`; }
-  const on = [co && "Carryover", acc && "Accruals"].filter(Boolean), l = $("accf-l"); l.textContent = on.length ? `More: ${on.join(" + ")}` : "More"; l.classList.toggle("on", on.length > 0); }
+  const w = (n, on) => `<span class="fs${on ? " on" : ""}">${on ? '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.6 4.8 9.4 10 3"/></svg>' : ""}${n}<span class="sro"> ${on ? "on" : "off"}</span></span>`; $("accf-l").innerHTML = `${w("Carryover", co)}<span class="fsb" aria-hidden="true">|</span>${w("Accruals", acc)}`; }
 function renderInputs() {
   renderHrs(); renderUse();
   const acc = S.pin.mode === "accrued", act = document.activeElement, ys = startYear();
@@ -1353,7 +1358,7 @@ function buildYear() {
   MONTHS.forEach((M, x) => {
     if (M.m === 0 && x > 0) { const yb = document.createElement("div"); yb.className = "yrule"; yb.dataset.yb = M.y; yb.setAttribute("role", "separator"); yb.setAttribute("aria-label", String(M.y)); yb.innerHTML = `<span>${M.y}</span>`; el.appendChild(yb); }   // PTO-125: the year break, while both years show
     const box = document.createElement("section"); box.className = "month"; box.id = "m" + x; box.dataset.y = M.y;
-    box.innerHTML = `<h3>${MNAMES[M.m]} ${M.y}<span class="mm" id="mm${x}"></span></h3><div class="dow">${["S","M","T","W","T","F","S"].map(x => `<div>${x}</div>`).join("")}</div>`;
+    box.innerHTML = `<h3>${MNAMES[M.m]} ${M.y}<span class="ubm" id="ubm${x}" hidden></span><span class="mm" id="mm${x}"></span></h3><div class="dow">${["S","M","T","W","T","F","S"].map(x => `<div>${x}</div>`).join("")}</div>`;
     const g = document.createElement("div"); g.className = "grid";
     const lead = dowOf(M.start);
     for (let k = 0; k < lead; k++) {
@@ -1387,9 +1392,9 @@ function refreshYear() {
   const AC = accrual(), BU = balance(), UB = new Map(liveYears().filter(y => BU[y].day !== null && BU[y].exp > 0).map(y => [BU[y].day, BU[y]]));   // PTO-095: paydays, and when accrued the PTO days ahead of accrual; PTO-038: the last day to use the carryover
   for (const [i, btn] of [...CELLS, ...GHOST]) {
     const bk = holAt(i), cls = ["day"], pd = AC.pay.get(i), pv = pd ? pd.v : undefined, ah = AC.ahead.has(i), ub = UB.get(i);
-    if (pd) cls.push("pay"); if (ub) cls.push("useby"); if (ah) cls.push("ahead");
-    { const v = ub ? `${pay1(ub.lost)} expire` : !pd ? "" : pv < 0 ? `${pay1(pv)} short` : `${pay1(pv)} left`; if (btn._p !== v) { btn._p = v; const c = btn.children[4], [n, w] = v.split(" "); c.replaceChildren(); if (v) { const m = document.createElement("i"), u = document.createElement("i"); m.className = "pm"; m.textContent = w === "short" ? "-" : ""; u.className = "pw"; u.textContent = " " + w; c.append(m, n, u); }
-        c.className = "pchip" + (!ub && pd && pv < 0 ? " r" : "") + (v ? " l" + Math.min(12, Math.max(8, v.length)) : ""); } }   // PTO-050: the word goes where the band is too narrow for it (l8 to l12: the characters), and a shortfall then has a minus
+    if (pd) cls.push("pay"); if (ub) cls.push("useby"); if (ub && ub.lost) cls.push("lose"); if (ah) cls.push("ahead");
+    { const v = ub ? `${pay1(ub.lost)} ${i < TODAY_I ? "expired" : "expire"}` : !pd ? "" : pv < 0 ? `${pay1(pv)} short` : `${pay1(pv)} left`; if (btn._p !== v) { btn._p = v; const c = btn.children[4], [n, w] = v.split(" "); c.replaceChildren(); if (v) { const m = document.createElement("i"), f = document.createElement("i"), u = document.createElement("i"); f.textContent = n; m.className = "pm"; m.textContent = w === "short" ? "-" : ""; u.className = "pw"; u.textContent = " " + w; c.append(m, f, u); }
+        c.className = "pchip" + ((ub ? ub.lost > 0 : pd && pv < 0) ? " r" : "") + (v ? " l" + Math.min(12, Math.max(8, v.length)) : ""); } }   // PTO-050: the word goes where the band is too narrow for it (l8 to l12: the characters), and a shortfall then has a minus
     // PTO-423 (Lief, chat 88): a hover on a day reads what is used and what remains as of that day, in the unit on screen
     const as = AC.at.get(i), left = as && (as.v < 0 ? `${balAmt(-as.v)} short` : `${balAmt(as.v)} remaining`);
     const asNote = !as || btn._ghost ? "" : `${ah ? "\nPTO ahead of accrual" : ""}${pd ? "\nPayday" + (as.add ? `: ${balAmt(as.add)} added` : "") : ""}\n${balAmt(as.used)} used, ${left}`;
@@ -1414,8 +1419,9 @@ function refreshYear() {
     btn.setAttribute("aria-pressed", PTO.has(i));
     btn.title = `${dy(i)}${ptNote}${ubNote}${as && !btn._ghost ? asNote : acNote}${ev.length ? "\n" + ev.slice(0, 6).map(e => "• " + e.n).join("\n") + (ev.length > 6 ? `\n+${ev.length - 6} more` : "") : ""}`;
   }
-  MONTHS.forEach((M, x) => { let n = 0; for (let d = 0; d < M.len; d++) n += dayFrac(M.start + d); const mm = $("mm" + x); if (mm) mm.textContent = n ? `${nd(n)} PTO` : ""; });
-  $("lg-useby").hidden = !UB.size; $("lg-part").hidden = !PART.size && !S.hrs.on;
+  MONTHS.forEach((M, x) => { let n = 0; for (let d = 0; d < M.len; d++) n += dayFrac(M.start + d); const mm = $("mm" + x); if (mm) mm.textContent = n ? `${nd(n)} PTO` : "";
+    const u = [...UB].find(([i]) => i >= M.start && i < M.start + M.len), t = u ? loseAmt(u[1]) : "", um = $("ubm" + x); if (um._t !== t) { um._t = t; um.textContent = t; um.hidden = !t; um.title = u ? loseSays(u[1]) : ""; } });
+  $("lg-useby").hidden = ![...UB.values()].some(b => b.lost > 0); $("lg-part").hidden = !PART.size && !S.hrs.on;
   selRows();
 }
 $("year").addEventListener("click", ev => {
@@ -2350,14 +2356,17 @@ function tlDraw(still) {
   const XY = i => (i - TL.a) * lo, MH = TL_MO + TL.ph + 24, room = v.clientHeight - TL_PB, rows = (n, it, w) => Math.max(1, tlPlace(it(D, XY), vw, n, w).rows, tlPlace(it(D, X), W, n, w).rows), most3 = room < 440 ? 2 : 3;
   const rowsUp = rows(most3, tlUps, TL_NUM), rowsDn = rows(3, tlDowns, 24), hill = Math.max(40, Math.min(180, room - MH - 8 - 4 - TL_LINE - 12 - rowsDn * TL_FLAG - rowsUp * TL_ROW));
   const tr = tlTrack(D, W, X, MH, hill, rowsUp, rowsDn), H = Math.max(MH + tr.h, room);
+  // PTO-038 (Lief, chat 91): carryover not used by its date: a notice in the months' totals' row, and a yellow line from it down to the day
+  const ub = balance()[y], ut = loseSays(ub), ux = ut ? X(ub.day) + P / 2 : 0, uw = ut ? Math.ceil(tlW(TLF.b, ut)) + 22 : 0, ul = !ut ? 0 : ux - uw >= 4 ? ux - uw + 2 : Math.min(ux - 2, W - 4 - uw), uy = TL_MO + TL.ph + 4, cw = Math.max(P, 4);
+  const us = ut ? `<g class="tlubl"><rect x="${ux - 2}" y="${uy + 18}" width="4" height="${tr.base + 4 - uy - 18}"/><rect x="${ux - cw / 2}" y="${tr.base + 2.5}" width="${cw}" height="${TL_LINE + 3}" rx="2"/></g>` : "", un = ut ? `<div class="tlub${ub.day < TODAY_I ? " past" : ""}" style="left:${ul}px;top:${uy}px;width:${uw}px" title="${esc(`${useSays(y, ub)}. PTO on or before that day uses the carryover first.`)}">${esc(ut)}</div>` : "";
   let mo = "", mt = ""; for (let d = dateOf(TL.a), m = new Date(d.getFullYear(), d.getMonth(), 1); ; m = new Date(m.getFullYear(), m.getMonth() + 1, 1)) {
     const my = m.getFullYear(), mm = m.getMonth(), a = Math.max(TL.a, dayIndex(my, mm, 1)), b = Math.min(TL.b + 1, dayIndex(my, mm + 1, 1)), w = (b - a) * P; if (a > TL.b) break;
     const inY = my === y, off = inY ? brk.reduce((n, x) => n + Math.max(0, Math.min(x.b + 1, b) - Math.max(x.a, a)), 0) : 0, pn = inY ? nd(ptoDays().filter(i => i >= a && i < b).reduce((n, i) => n + dayFrac(i), 0)) : 0, mw = 28 * P, N = mw > 94 ? MNAMES[mm] : mw > 42 ? MSH[mm] : MSH[mm][0];
     mo += `<div class="tlmo${inY ? "" : " out"}${mw < 94 ? " s" : ""}" style="left:${X(a)}px;width:${w}px"><b>${inY ? N : w > 84 ? `${MSH[mm]} ${my}` : ""}</b></div>`;
-    if ((off || pn) && mw > 90) mt += `<div class="tlmt" style="left:${X(a)}px;top:${TL_MO + TL.ph + 6}px">${off ? `${off} off` : ""}${off && pn ? " · " : ""}${pn ? pn + " PTO" : ""}</div>`; }
+    if ((off || pn) && mw > 90 && !(ut && ul < X(a) + 125 && ul + uw > X(a) + 6)) mt += `<div class="tlmt" style="left:${X(a)}px;top:${TL_MO + TL.ph + 6}px">${off ? `${off} off` : ""}${off && pn ? " · " : ""}${pn ? pn + " PTO" : ""}</div>`; }
   const g = (id, p, q) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity="${p}"/><stop offset="1" stop-opacity="${q}"/></linearGradient>`;
   c.style.cssText = `width:${W}px;height:${H}px;--ty:${tr.base + 4 + TL_LINE / 2 - 5}px`; c.classList.toggle("still", !!still);
-  c.innerHTML = `<div aria-hidden="true">${mo}${mt}</div>${band}<svg width="${W}" height="${H}" aria-hidden="true"><defs>${g("tl-gp", 1, .72)}${g("tl-go", .5, .24)}${g("tl-gf", .26, .1)}</defs>${tr.svg}</svg><div class="tlnow" id="tl-now"></div><ol aria-label="Breaks">${tr.up}</ol><ul aria-label="Holidays, events and reminders">${tr.dn}</ul>`;
+  c.innerHTML = `<div aria-hidden="true">${mo}${mt}</div>${band}<svg width="${W}" height="${H}" aria-hidden="true"><defs>${g("tl-gp", 1, .72)}${g("tl-go", .5, .24)}${g("tl-gf", .26, .1)}</defs>${tr.svg}${us}</svg>${un}<div class="tlnow" id="tl-now"></div><ol aria-label="Breaks">${tr.up}</ol><ul aria-label="Holidays, events and reminders">${tr.dn}</ul>`;
   TL.off = new Map(); let n = 0; for (let i = y0; i < y1; i++) { if (brk.some(x => i >= x.a && i <= x.b)) n++; TL.off.set(i, n); }   // days off in breaks so far
   v.classList.remove("tall"); v.classList.toggle("tall", v.clientHeight - TL_PB < H - 1); v.classList.toggle("pan", W > v.clientWidth + 1);
   const its = c.querySelectorAll(".tlfl, .tlhill"); TL.io?.disconnect(); if (still) { for (const e of its) e.classList.add("in"); return; }

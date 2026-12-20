@@ -726,9 +726,15 @@ body:not(.xp) .day.part .ics, body:not(.xp) .day.part .pbag { display: none; }
 .hrow { display: flex; align-items: center; gap: 14px; margin-top: 2px; font-size: 12px; color: var(--muted); } .hrow label { display: inline-flex; align-items: center; gap: 6px; } .hrow label[hidden] { display: none; }
 .hrow input { box-sizing: border-box; width: 40px; height: 20px; padding: 0; text-align: center; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--ink); font-family: var(--f-body); font-size: 12px; font-weight: 700; }
 .hrow:not([hidden]) ~ #accf > .divlab { margin-top: 2px; }
-/* PTO-038 (Lief, chat 91): the head of the drop: Carryover, Use by and Used in one row, drawn as the balance boxes above; the fold's line names what is on, in green */
+/* PTO-038 (Lief, chat 91): the head of the drop: Carryover, Use by and Used in one row, drawn as the balance boxes above; the fold's line reads both names, each green with a check while on */
 .carryg { padding-bottom: 6px; } .carryg.off .mgrp > :not(.myr) { opacity: .55; } .strip .mgrp .cell.entry input::placeholder { color: var(--muted); font-weight: 400; opacity: 1; } .strip .mgrp .cell:has([aria-invalid="true"]) { border-color: var(--warn); }
-.divlab > .fs, .fs { color: var(--muted); } .divlab > .fs.on, .fs.on { color: var(--streak); }
+.fs, .divlab .fs { color: var(--muted); } .fs.on, .divlab .fs.on { color: var(--streak); } .divlab .fs { display: inline-flex; align-items: center; gap: 4px; } .divlab .fs svg { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; } .fsb { color: var(--muted); font-weight: 400; }
+/* PTO-038 (Lief, chat 91): carryover not used by its date, in the balance's yellow wherever it shows: the balance box, the month's heading and the day, the Timeline */
+.sro { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ubn, .ubm, .tlub { background: var(--ovr); color: var(--ovr-on); border: 1px solid var(--ovr-ed); border-radius: 4px; font-family: var(--f-body); font-weight: 700; letter-spacing: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ubn[hidden], .ubm[hidden] { display: none; }
+.mgrp .ubn { grid-column: 1 / -1; grid-row: 4; margin-top: 4px; padding: 0 8px; font-size: 12px; line-height: 16px; text-align: center; } .hrow .ubn { margin-left: auto; min-width: 0; padding: 0 8px; font-size: 12px; line-height: 16px; } .hrow label { flex: none; white-space: nowrap; } #hr-shortl:not([hidden]) ~ .ubn .uw { display: none; } .hrow:has(#hr-shortl:not([hidden])) { gap: 8px; } #hr-shortl:not([hidden]) ~ .ubn { padding: 0 5px; font-size: 11px; } @media (max-width: 900px) { .hrow .ubn .uw { display: none; } } .strip .meter:has(.ubn:not([hidden])) ~ #accf > .divlab { margin-top: 2px; }
+.month h3 .mm:empty { display: none; } .month h3 .ubm { margin-left: auto; min-width: 0; padding: 0 6px; font-size: 11px; line-height: 16px; }
+.strip .mgrp .cell.lose { background: var(--ovr); border-color: var(--ovr-ed); } .strip .mgrp .cell.lose .v { color: var(--ovr-on); }
 /* a part of the fold with a switch for its heading: the name at the left of the rule, its state in words and color (in a pill on the rule until v2.0.29) */
 .subl { display: flex; align-items: center; gap: 10px; margin: 4px 0 6px; } .carryg + .subl { margin-top: 8px; } .subl::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
 .subt { padding: 4px 0; border: none; background: none; font-family: inherit; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; cursor: pointer; } @media (hover: hover) { .subt:hover { text-decoration: underline; text-underline-offset: 3px; } } .subt:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
@@ -821,6 +827,7 @@ body:not(.xp) .day.part .ics, body:not(.xp) .day.part .pbag { display: none; }
 @container (max-width: 56px) { .l11 .pw { display: none; } .l11 .pm { display: inline; } }
 @container (max-width: 61px) { .l12 .pw { display: none; } .l12 .pm { display: inline; } }
 .pchip.r { background: var(--ovr); color: var(--ovr-on); box-shadow: 0 -1px 0 var(--ovr-ed), 0 1px 0 var(--ovr-ed); }
+.day.lose .pchip i { font-size: clamp(8.5px, calc(96cqw / 4.8), 12px); } .day.lose .pchip.l9 i { font-size: clamp(8.5px, calc(96cqw / 5.4), 12px); } .day.lose .pchip.l10 i { font-size: clamp(8.5px, calc(96cqw / 6), 12px); } .day.lose .pchip.l11 i { font-size: clamp(8.5px, calc(96cqw / 6.6), 12px); } .day.lose .pchip.l12 i { font-size: clamp(8.5px, calc(96cqw / 7.2), 12px); }   /* PTO-038: as large as the day allows, 12px at most */
 .day.pto .pchip:not(.r) { background: color-mix(in srgb, var(--pto-ink) 22%, var(--pto)); color: var(--pto-ink); }
 /* PTO-204 (Lief, chat 58): the day before and the day after the year shown are greyed, whatever they hold */
 .day.yx, .day.yx.legal, .day.yx.pto, .day.yx.pre, .day.yx.leave, .day.yx.off { background: repeating-linear-gradient(135deg, var(--off) 0 5px, var(--off-hatch) 5px 7px); border: 1px solid var(--off-hatch); opacity: .7; }
@@ -830,8 +837,8 @@ body:not(.xp) .day.part .ics, body:not(.xp) .day.part .pbag { display: none; }
 /* a compact day has room for the date and one mark: on a payday the bag takes it, from the event icons and from the PTO label (the fill still says PTO) */
 body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after { content: none; } body:not(.xp) .day.pto.pay .top { padding-right: 0; }
 @media (min-width: 901px) { body.xp .day .top { order: -2; } body.xp .pchip { position: static; order: -1; margin: 0 -4px; flex: none; } }
-.day.ahead { box-shadow: inset 0 0 0 2px var(--ovr), inset 0 0 0 3px var(--ovr-on); }
-.legend .lg.ubk { width: auto; height: auto; padding: 1px 3px; border: none; font: 700 8.5px/1.25 var(--f-data); font-style: normal; background: color-mix(in srgb, var(--pto) 14%, var(--surface)); color: var(--ink); } .legend .pbag { display: inline-flex; } .legend .pbag .i { width: 14px; height: 14px; }
+.day.lose, .day.ahead { box-shadow: inset 0 0 0 2px var(--ovr), inset 0 0 0 3px var(--ovr-on); }
+.legend .lg.ubk { width: auto; height: auto; padding: 1px 3px; border: 1px solid var(--ovr-ed); font: 700 8.5px/1.25 var(--f-data); font-style: normal; background: var(--ovr); color: var(--ovr-on); } .legend .pbag { display: inline-flex; } .legend .pbag .i { width: 14px; height: 14px; }
 .pin-pay input[readonly] { cursor: default; }   /* PTO-288 (Lief, chat 63): the payday box is drawn as the rate boxes, set by the cycle or typed */
 .day .mon { font-family: var(--f-data); font-size: 8px; font-weight: 600; letter-spacing: .06em; color: var(--muted); }
 .sumline { display: grid; grid-template-columns: 1fr 1fr; align-content: start; min-height: 82px; gap: 6px 20px; margin-top: 8px; padding: 10px 12px; border-radius: var(--r); background: var(--bg); }
@@ -975,6 +982,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .tlhill { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); transition: transform .7s cubic-bezier(.2, .8, .25, 1); } .tlhill.in { transform: none; }
 .tlbar.p { fill: url(#tl-gp); } .tlbar.o { fill: url(#tl-go); } .tlbar.f { fill: url(#tl-gf); } .tlbar.v { fill: var(--ovr); stroke: var(--ovr-ed); stroke-width: 1; } .tlbar.v.thin { stroke: none; }
 #tl-gp stop, #tl-go stop, #tl-gf stop { stop-color: var(--streak); }
+.tlub { position: absolute; z-index: 2; box-sizing: border-box; height: 19px; padding: 0 8px; font-size: 13px; line-height: 17px; text-align: center; } .tlubl rect { fill: var(--ovr); stroke: var(--ovr-ed); stroke-width: 1; }
 .tlfl { position: absolute; box-sizing: border-box; --tc: var(--c-legal); opacity: 0; transition: opacity .45s .15s, transform .55s .15s cubic-bezier(.2, .8, .25, 1); } .tlfl.in { opacity: 1; transform: none !important; }
 .tlc.still .tlfl, .tlc.still .tlhill { transition: none; }
 .tlfl::before { content: ""; position: absolute; left: 0; width: 1px; background: var(--tc); opacity: .6; } .tlfl.rt::before { left: auto; right: 0; }
@@ -1254,14 +1262,14 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
   <div class="strip" id="strip" role="region" aria-label="Your PTO settings">
       <!-- PTO-303 (Lief, chat 66): its accrual fold is PTO Accruals in Advanced. PTO-371 (Lief, chat 82): PTO Days heads the Basic tab -->
       <details class="panel" id="p-days" open>
-        <summary><h2 class="ph"><span class="pht" data-tip="How much PTO do you have? Enter the days or hours you have available. Open More for any carryover and, if PTO is only available the more days you work, for accruals"><span id="h-days">PTO Balance</span></span><span class="sctl phr"><span class="unitp" role="group" aria-label="Count PTO in"><button type="button" id="u-days" aria-pressed="true" title="Count PTO in whole days">Days</button><button type="button" id="u-hours" aria-pressed="false" title="Count PTO in hours. Right-click a workday (press and hold on a phone) to use part of it">Hours</button></span><button type="button" class="sdef" id="pdef" title="Reset PTO Days: clear every PTO day on the calendar, and put Available, Carryover and Days to Use back as the page opens">Reset</button></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht" data-tip="How much PTO do you have? Enter the days or hours you have available. Open Carryover | Accruals for days carried over from last year and, if PTO is only available the more days you work, for accruals"><span id="h-days">PTO Balance</span></span><span class="sctl phr"><span class="unitp" role="group" aria-label="Count PTO in"><button type="button" id="u-days" aria-pressed="true" title="Count PTO in whole days">Days</button><button type="button" id="u-hours" aria-pressed="false" title="Count PTO in hours. Right-click a workday (press and hold on a phone) to use part of it">Hours</button></span><button type="button" class="sdef" id="pdef" title="Reset PTO Days: clear every PTO day on the calendar, and put Available, Carryover and Days to Use back as the page opens">Reset</button></span></h2></summary>
         <div class="meter" id="meter" role="group" aria-label="PTO balance"></div>
         <!-- PTO-050 (Lief, chat 88): shown in Hours: the hours of a workday, and on a 9/80 those of its short day -->
-        <div class="hrow" id="hrow" hidden><label>Hours per day <input type="text" id="hr-len" inputmode="decimal" maxlength="5" autocomplete="off"></label><label id="hr-shortl" hidden><span id="hr-shortn">Friday</span> <input type="text" id="hr-short" inputmode="decimal" maxlength="5" autocomplete="off"></label></div>
+        <div class="hrow" id="hrow" hidden><label>Hours per day <input type="text" id="hr-len" inputmode="decimal" maxlength="5" autocomplete="off"></label><label id="hr-shortl" hidden><span id="hr-shortn">Friday</span> <input type="text" id="hr-short" inputmode="decimal" maxlength="5" autocomplete="off"></label><span class="ubn" id="hr-ubn" hidden></span></div>
         <p class="pnote" id="pin-startn" hidden></p>
         <!-- PTO-390 (Lief, chat 84): PTO Accruals is a fold of PTO Days, as Other Shifts and the year holidays (a panel in Advanced until v2.0.c) -->
         <details class="oshift" id="accf">
-          <summary class="divlab" title="Click to show or hide Carryover and Accruals"><span class="fs" id="accf-l">More</span></summary>
+          <summary class="divlab" title="Click to show or hide Carryover and Accruals"><span id="accf-l">Carryover | Accruals</span></summary>
         <div class="drop">
           <!-- PTO-038 (Lief, chat 91): Carryover, Use by and Used in one row, a row a year shown (buildMeter) -->
           <div class="subl"><button type="button" class="subt fs" id="co-t">Carryover Off</button></div>
@@ -1417,7 +1425,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
             <span><i class="lg off"></i>Day Off</span>
             <span><i class="lg pto"></i>PTO</span>
             <span id="lg-part" hidden><i class="lg part"></i>Part-day PTO</span>
-            <span id="lg-useby" hidden><i class="lg ubk">3 expire</i>Last day for carryover</span>
+            <span id="lg-useby" hidden><i class="lg ubk">3 expire</i>Last day for carryover, some not used</span>
             <span><i class="lg pre"></i>Pre-approved</span>
             <span><i class="lg leave"></i>Leave/Shutdown</span>
             <span><i class="lg legal"></i>Holiday</span>
