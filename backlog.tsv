@@ -14,6 +14,7 @@ PTO-433	Planner	2.0		In progress	backlog	Plans as a multi-select, not one at a t
 PTO-434	UX	2.0		Open	backlog	A full-screen option for the calendar and the Timeline that hides the Planner, Events and Advanced tabs, more obvious than the pane's chevron handle				Lief, chat 91	G6 Interaction		
 PTO-437	UX	2.0		Open	backlog	PTO Maxxer updates the Timeline view the same as the calendar view				Lief, chat 92; not to be built yet	G3 Sharing and output		
 PTO-438	UX	2.0		In progress	backlog	A click on the Timeline takes the date under the selector line as PTO, as on the calendar; a second click gives it back				Lief, chat 92; with PTO-429	G3 Sharing and output		
+PTO-439	Planner	2.0		Open	backlog	Auto Maxxer aware of several plans at once, chosen from the left pane or within the Timeline				Lief, chat 92; with PTO-433 and 040	G3 Sharing and output		
 PTO-035	Planner	2.1		Open	v2_3_features	Personal-date types + styling	Medium	Medium	S2	Birthday/anniversary/remembrance; quieter remembrance ring.	G6 Interaction	Low-Med	Medium
 PTO-056	UX	2.1		Open	v2_3_features	Optional guided first-run path over the dense grid	Low-Med	Medium	NEW8	Harvested from ptomaximizer (PTO-051, chat 7).	G7 Onboarding, accessibility and look	Medium	Medium
 PTO-150	Export	2.1		Open	v2_3_features	My plan PDF as a formatted plan with boxes and drawings	Medium	High		Lief, chat 30	G3 Sharing and output	Medium	Medium
