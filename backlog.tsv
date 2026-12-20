@@ -8,11 +8,11 @@ PTO-036	Export	2.0	9	Open	backlog	Share link encoding the plan	Medium	Medium	C14
 PTO-437	UX	2.0	10	Open	backlog	PTO Maxxer updates the Timeline view the same as the calendar view				Lief, chat 92; not to be built yet	G3 Sharing and output		
 PTO-439	Planner	2.0	11	Open	backlog	Auto Maxxer aware of several plans at once, chosen from the left pane or within the Timeline				Lief, chat 92; with PTO-433 and 040	G3 Sharing and output		
 PTO-340	Planner	2.0		Open	backlog	A PTO year that starts in a month other than January (fiscal year, hire anniversary); with PTO-038				On hold, a separate project (Lief, chat 93)	G2 Planner model	Medium	Med-High
-PTO-452	UX	2.0		Open	backlog	Plan names read Plan 1, 2, 3, 4 (Plan A to D until v2.0.40)				Lief, chat 94			
+PTO-452	UX	2.0		In progress	backlog	Plan names read Plan 1, 2, 3, 4 (Plan A to D until v2.0.40)				Lief, chat 94			
 PTO-453	UX	2.0		Open	backlog	Timeline: the month columns' background shading, lines only (comment)				Lief, chat 94			
-PTO-454	UX	2.0		Open	backlog	Timeline: the PTO left words at the top of the selector line, under the plan's row				Lief, chat 94			
-PTO-455	UX	2.0		Open	backlog	Settings row: smooth curved connectors where an open label's tab meets its drop's outline				Lief, chat 94			
-PTO-456	UX	2.0		Open	backlog	Timeline: no year pills; the year is the one set in Advanced, Calendar View				Lief, chat 94			
+PTO-454	UX	2.0		In progress	backlog	Timeline: the PTO left words at the top of the selector line, under the plan's row				Lief, chat 94			
+PTO-455	UX	2.0		In progress	backlog	Settings row: smooth curved connectors where an open label's tab meets its drop's outline				Lief, chat 94			
+PTO-456	UX	2.0		In progress	backlog	Timeline: no year pills; the year is the one set in Advanced, Calendar View				Lief, chat 94			
 PTO-457	UX	2.0		In progress	backlog	The data font's zero drawn plain, without the dot				Lief, chat 94			
 PTO-035	Planner	2.1		Open	v2_3_features	Personal-date types + styling	Medium	Medium	S2	Birthday/anniversary/remembrance; quieter remembrance ring.	G6 Interaction	Low-Med	Medium
 PTO-150	Export	2.1		Open	v2_3_features	My plan PDF as a formatted plan with boxes and drawings	Medium	High		Lief, chat 30	G3 Sharing and output	Medium	Medium
