@@ -1,31 +1,15 @@
 ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note	Group	Prelim Value	Prelim Effort
+PTO-036	Export	2.0		Open	backlog	Share link encoding the plan	Medium	Medium	C14c	Also unlocks plan comparison.	G3 Sharing and output	Medium	Medium
+PTO-040	Planner	2.0		Open	backlog	Plan comparison (two side by side)	Low-Med	High	C13e	Needs the share-link URL state	G3 Sharing and output	Low-Med	High
 PTO-048	Planner	2.0		In progress	backlog	Timeline: a window from PTO Calculations that shows the year as one line, with the holidays, the PTO breaks and the totals	Medium	Medium	C13d	Depends on whether PTO accrues per pay period.	G2 Planner model	Medium	Low-Med
-PTO-225	Planner	2.0		Done	backlog	State closings that are not a plain full day: days a Governor sets each year, half days, Texas's partial-staffing days; with the hours-based planner (PTO-050)				Lief, chat 55; from PTO-221. With PTO-050, both at 2.0 (Lief, chat 56)	G2 Planner model	Low	Medium
-PTO-253	Maintenance	2.0		Open	backlog	One rollover script: holiday rows, lead-in and lead-out, re-based calendarr list, dropped-year rows, on rows by rule				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md)	G4 Rollover and data upkeep	High	Medium
+PTO-147	Planner	2.0		Open	backlog	Evaluate: truncate a full-year plan into another plan at a specific date, carrying its PTO over as pre-existing	Low	High		Lief, chat 30. May never be used: effort/reward evaluation first	G2 Planner model	Low	High
 PTO-254	Planner	2.0		Open	backlog	Saved scenarios carried across a rollover, or the user told they were not				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-04 and RO-15	G4 Rollover and data upkeep	Medium	Low-Med
-PTO-255	Planner	2.0		Done	backlog	An On Planner event on a workday in one year and a day off in the other: Christmas Eve and New Year's Eve read On Planner with no PTO day (page test N6)				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-06. Lief, chat 56: both toggle with the Employer Holidays items	G4 Rollover and data upkeep	Medium	Low
-PTO-257	Calendar	2.0		Open	backlog	Dated curation rows (date, undate) and year-named events (Super Bowl) at a rollover: a list the procedure checks				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-13	G4 Rollover and data upkeep	Medium	Low
-PTO-259	Maintenance	2.0		Open	backlog	The build warns when a later year's moves file is empty or a dated table has no row for a page year				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-12	G4 Rollover and data upkeep	Medium	Low
-PTO-260	UX	2.0		Open	backlog	Header year groups for a three-year window				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md)	G4 Rollover and data upkeep	Low	Low-Med
 PTO-340	Planner	2.0		Open	backlog	A PTO year that starts in a month other than January (fiscal year, hire anniversary); with PTO-038				Chat 75 project review (docs/reviews/project-review-1.0.md), F2. Lief, chat 75: added	G2 Planner model	Medium	Med-High
-PTO-395	UX	2.0		Done	backlog	Group outlines, one color: the settings row, the left pane and the calendar				Lief, chat 84: added			
-PTO-396	UX	2.0		Done	backlog	First load: a passing outline on PTO Days, Your Schedule, Employer Holidays, then Auto Maxxer and PTO Maxxer, in turn left to right, showing the order of input; it does not interrupt input				Lief, chat 84: added			
-PTO-399	UX	2.0		Done	backlog	PTO Days and Your Schedule drops stay open while the user works in their box, as Employer Holidays' does (PTO-391)				Lief, chat 87: added			
-PTO-400	UX	2.0		Done	backlog	HR Request and Event Plan as pills in PTO Calculations; Print makes the full-year calendar only				Lief, chat 87: added			
-PTO-401	UX	2.0		Done	backlog	Clicking the PTO Maxxer title reloads the page				Lief, chat 87: added			
-PTO-402	UX	2.0		Done	backlog	PTO Days' fold: 'Accruals Off' (same font), 'Accruals On' while an accrual pill is picked; was 'PTO Accruals'				Lief, chat 87: added			
-PTO-403	UX	2.0		Done	backlog	Employer Holidays' fold: '2027 Holiday List' for '2027 Holidays'				Lief, chat 87: added			
-PTO-404	UX	2.0		Done	backlog	Auto Maxxer: the line under the slider reads 'Use [N] days', present tense, for 'N Days Used'				Lief, chat 87: added			
-PTO-405	UX	2.0		Done	backlog	Remove the dividing line between the masthead and the sections				Lief, chat 87: added			
-PTO-406	UX	2.0		Done	backlog	Masthead: its pills, drop-down and input field one height and one outline style				Lief, chat 87: added			
-PTO-407	UX	2.0		Done	backlog	Advanced, Calendar: more space between the title and the pills; Specific Date renamed Future Date, its field the PTO Days field's shape and style; a Today pill				Lief, chat 87: added			
-PTO-408	UX	2.0		Done	backlog	Advanced, Blackout Dates: more space between the title and the pills and between the pills and the fields; the fields the PTO Days field's shape and style; Teacher or Manufacturer shows only the year picked (now both 2027 and 2028)				Lief, chat 87: added			
-PTO-409	UX	2.0		Done	backlog	Advanced, Personal Reminders: the field the PTO Days field's shape and style; the helper subtext becomes a tooltip				Lief, chat 87: added			
+PTO-341	Calendar	2.0		Open	backlog	The whole year on one screen: twelve small months showing the breaks; the base of PTO-047 and PTO-150				Chat 75 project review (docs/reviews/project-review-1.0.md), F3, U14. Lief, chat 75: added	G3 Sharing and output	Med-High	Medium
 PTO-424	UX	2.0		In progress	backlog	Phone: a break's box in PTO Maxxer is cut 6px at its left edge							
 PTO-427	UX	2.0		Open	backlog	PTO-048B: the Timeline's breaks clickable: show a break's days, there or in a window of their own (evaluate)				Lief, chat 90: an optional addition to PTO-048, for evaluation	G3 Sharing and output		
 PTO-428	UX	2.0		Open	backlog	PTO-048C: the Timeline's holiday labels clickable: show the PTO Maxxer options of that holiday (evaluate)				Lief, chat 90: an optional addition to PTO-048, for evaluation	G3 Sharing and output		
 PTO-429	UX	2.0		Open	backlog	PTO-048D: plan from the Timeline: pick new dates, Auto Maxxer's controls, Day details with the outside links for a holiday or a date, and the like (evaluate)				Lief, chat 90: an optional addition to PTO-048, for evaluation	G3 Sharing and output		
-PTO-430	UX	2.0		Done	backlog	Settings row titles: 'Days you don't work' (don't underlined) for 'Select the days you don't work'; 'PTO Results' for 'PTO Calculations'				Lief, chat 91	G6 Interaction		
 PTO-431	Planner	2.0		Open	backlog	A fourth plan (Plan D): four people is the most common family				Lief, chat 91	G3 Sharing and output		
 PTO-432	Calendar	2.0		Open	backlog	The calendar shows several plans at the same time				Lief, chat 91	G3 Sharing and output		
 PTO-433	Planner	2.0		Open	backlog	Plans as a multi-select, not one at a time; while more than one is on, the functions that belong to one plan (days you don't work, PTO balance and the like) are off				Lief, chat 91	G3 Sharing and output		
@@ -46,8 +30,11 @@ PTO-425	Release	2.1		Open	v2_3_features	Update the FAQ and llms.txt files
 PTO-034	Release	2.2		Open	v2_3_features	PWA / TWA packaging	Low-Med	Medium	R7	Native rewrite not warranted	G8 Platform	Medium	Low-Med
 PTO-216	UX	2.2		Open	v2_3_features	Personal Reminders: a preloaded set of custom icons to choose from when adding a reminder day (cake for a birthday, heart for an anniversary, and the like)				Lief, chat 50	G6 Interaction	Low-Med	Low-Med
 PTO-312	UX	2.2		Open	v2_3_features	Calendar themes				Lief, chat 68	G7 Onboarding, accessibility and look	Low	Low-Med
-PTO-341	Calendar	2.2		Open	v2_3_features	The whole year on one screen: twelve small months showing the breaks; the base of PTO-047 and PTO-150				Chat 75 project review (docs/reviews/project-review-1.0.md), F3, U14. Lief, chat 75: added	G3 Sharing and output	Med-High	Medium
 PTO-039	Planner	2.4		Open	v2_3_features	Event-aware breaks (build around chosen categories)	Med-High	Medium	C13c	Only idea that uses the 10k observance layer.	G2 Planner model	Medium	Med-High
+PTO-253	Maintenance	2.5		Open	v2_3_features	One rollover script: holiday rows, lead-in and lead-out, re-based calendarr list, dropped-year rows, on rows by rule				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md)	G4 Rollover and data upkeep	High	Medium
+PTO-257	Calendar	2.5		Open	v2_3_features	Dated curation rows (date, undate) and year-named events (Super Bowl) at a rollover: a list the procedure checks				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-13	G4 Rollover and data upkeep	Medium	Low
+PTO-259	Maintenance	2.5		Open	v2_3_features	The build warns when a later year's moves file is empty or a dated table has no row for a page year				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-12	G4 Rollover and data upkeep	Medium	Low
+PTO-260	UX	2.5		Open	v2_3_features	Header year groups for a three-year window				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md)	G4 Rollover and data upkeep	Low	Low-Med
 PTO-366	Maintenance	2.5		Open	v2_3_features	PTO-122 E: one link checker - every event URL opened, the verified date written, a broken page flagged; at each build and on a schedule				Lief, chat 78: segment E. Used by C and F	G4 Rollover and data upkeep	Med-High	Low-Med
 PTO-368	Maintenance	2.5		Open	v2_3_features	PTO-122 F: recurring agent for events whose date changes and for the 50 state sources; reports a broken source (was PTO-042, 215, 218)				Lief, chat 78: segment F. Moving dates, yearly proclamations, state legislative data	G4 Rollover and data upkeep	Med-High	Medium
 PTO-122	Calendar	2.6	1	Open	v2_3_features	Event provenance: origin search (done), license column (held), attribution list by source in Sources and Notes (PTO-156 merged), calendarr terms and DATA-SOURCES.md (PTO-026 merged)	High	High		Added by Lief, chat 20. Umbrella for the 0.7 data effort: re-source every entry independently of calendarr.	G5 Event catalog content	High	High
@@ -65,8 +52,6 @@ PTO-363	Calendar	2.6		Open	v2_3_features	PTO-122 A: every event gets a Google se
 PTO-364	Calendar	2.6		Open	v2_3_features	PTO-122 B: US Holidays and US Observances and History (not State and Local) events without a source get one, by hand				Lief, chat 78: segment B. About 13 events (chat 77 counts)	G5 Event catalog content	Medium	Low
 PTO-365	Calendar	2.6		Open	v2_3_features	PTO-122 C: source links by URL pattern - state statute citations (one pattern per state), observance months (proclamations), UN days, holidays abroad, sports				Lief, chat 78: segment C. About 2,400 events, one pattern per source	G5 Event catalog content	Med-High	Medium
 PTO-367	Research	2.6		Open	v2_3_features	PTO-122 D: research upgrades in agent batches - Awareness, Spiritual, Fun and Novelty; anchored or invented for each novelty day (was PTO-351)				Lief, chat 78: segment D. About 3,100 events; batches checked as chat 74's were	G5 Event catalog content	Medium	High
-PTO-036	Export	2.7		Open	v2_3_features	Share link encoding the plan	Medium	Medium	C14c	Also unlocks plan comparison.	G3 Sharing and output	Medium	Medium
-PTO-040	Planner	2.7		Open	v2_3_features	Plan comparison (two side by side)	Low-Med	High	C13e	Needs the share-link URL state	G3 Sharing and output	Low-Med	High
 PTO-037	Planner	2.8		Open	v2_3_features	Holidays by Country / State / Region	Medium (bank) / High (public)	Medium	C4	Held at 2.0 by Lief, chat 6: non-US use of the tool is non-trivial.	G1 Localization	Medium	Medium
 PTO-046	Calendar	2.8		Open	v2_3_features	Regional holidays beyond US and Canada	Low	Medium	S5	date-holidays has the data; deferred in chat 2	G1 Localization	Low	Medium
 PTO-049	Release	2.8		Open	v2_3_features	Additional languages	Low	High	C15	US bank niche	G1 Localization	Low	High
@@ -74,7 +59,6 @@ PTO-065	Export	2.8		Open	v2_3_features	Date format in Copy/PDF output follows th
 PTO-077	Planner	2.8		Open	v2_3_features	Week start follows the user geography	Low-Med	Low-Med	NEW29	Added by Lief, chat 13 alongside PTO-075: the Sunday-first week is a US convention, and most of Europe and much of Asia start on Monday.	G1 Localization	Low-Med	Low-Med
 PTO-086	Planner	2.8		Open	v2_3_features	Multi-holiday-calendar selector	High	High	NEW38	Added by Lief, chat 15, generalising PTO-079: "my employer should not be a factor in building this tool.	G1 Localization	High	Med-High
 PTO-123	Calendar	2.8		Open	v2_3_features	Non-US countries, part 1: Canada and Mexico (Greenland, as Denmark, perhaps here: TBD)	Medium	High		Added by Lief, chat 20. One country at a time, official sources first, marked complete in a registry.	G1 Localization	Medium	High
-PTO-147	Planner	2.8		Open	v2_3_features	Evaluate: truncate a full-year plan into another plan at a specific date, carrying its PTO over as pre-existing	Low	High		Lief, chat 30. May never be used: effort/reward evaluation first	G2 Planner model	Low	High
 PTO-160	Calendar	2.8		Open	v2_3_features	Non-US countries, part 2: outside North America, country by country	Medium	High		Split from PTO-123 by Lief, chat 34	G1 Localization	Low-Med	High
 PTO-176	Calendar	2.8		Open	v2_3_features	Regional tag on events and subcategories; tiers and sport subcategories by country	Medium	High		Lief, chat 37; comment before implementing	G1 Localization	Medium	Med-High
 PTO-398	UX	2.8		Open	v2_3_features	Country holidays: each country's national public holidays from date-holidays for the Country field (Canada first), the State / Province field for provinces and regions (Quebec), measured for page size before building; split from PTO-386							
@@ -410,6 +394,8 @@ PTO-050	Planner	2.0		Done	closed	Hours-based PTO planner (was half-day PTO)	Medi
 PTO-158	Calendar	2.0		Merged	closed	Identify all state-specific election days	Low	Medium		Closed by Lief, chat 49: handled through filtering, PTO-185			
 PTO-215	Research	2.0		Merged	closed	A periodic agent that identifies and retrieves each state's designated days from the official state legislative data				Merged into PTO-368 (PTO-122 segment F), Lief chat 78	G4 Rollover and data upkeep	Low-Med	Med-High
 PTO-218	Maintenance	2.0		Merged	closed	State days: a scheduled task that pulls the state data on a regular basis (statutes, Michigan proclamations, Louisiana resolutions) and reruns the synthesis				Merged into PTO-368 (PTO-122 segment F), Lief chat 78	G4 Rollover and data upkeep	Medium	Medium
+PTO-225	Planner	2.0		Done	closed	State closings that are not a plain full day: days a Governor sets each year, half days, Texas's partial-staffing days; with the hours-based planner (PTO-050)				Lief, chat 55; from PTO-221. With PTO-050, both at 2.0 (Lief, chat 56)	G2 Planner model	Low	Medium
+PTO-255	Planner	2.0		Done	closed	An On Planner event on a workday in one year and a day off in the other: Christmas Eve and New Year's Eve read On Planner with no PTO day (page test N6)				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-06. Lief, chat 56: both toggle with the Employer Holidays items	G4 Rollover and data upkeep	Medium	Low
 PTO-258	Calendar	2.0		Done	closed	Advent as one event with per-year dates, not a new event each year				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-14	G4 Rollover and data upkeep	Low	Low
 PTO-344	Planner	2.0		Rejected	closed	School breaks as ranges to plan toward; with PTO-039				Chat 75 project review (docs/reviews/project-review-1.0.md), F6. Lief, chat 75: added	G2 Planner model	Medium	Medium
 PTO-351	Research	2.0		Merged	closed	Novelty days: bulk review separating days invented with no background from days anchored in a real event (a founding, a birth, a first); extends PTO-122's origin research				Merged into PTO-367 (PTO-122 segment D), Lief chat 78	G5 Event catalog content	Medium	Med-High
@@ -421,7 +407,20 @@ PTO-391	UX	2.0		Done	closed	Employer Holidays: the holiday list drop stays open 
 PTO-392	UX	2.0		Done	closed	Employer Holidays: a None pill				Lief, chat 84: added			
 PTO-393	UX	2.0		Done	closed	PTO Calculations: a Reset All button that puts every value in the tool back to its default				Lief, chat 84: added			
 PTO-394	UX	2.0		Done	closed	Auto Maxxer's Days to Use slider: pills round the left and right values, the left reading None (was the year); a horizontal pill thermometer in place of the line and ticks, with vertical lines inside it at the current tick steps				Lief, chat 84: added			
+PTO-395	UX	2.0		Done	closed	Group outlines, one color: the settings row, the left pane and the calendar				Lief, chat 84: added			
+PTO-396	UX	2.0		Done	closed	First load: a passing outline on PTO Days, Your Schedule, Employer Holidays, then Auto Maxxer and PTO Maxxer, in turn left to right, showing the order of input; it does not interrupt input				Lief, chat 84: added			
 PTO-397	UX	2.0		Done	closed	Employer Holidays: the state's pill on a second row; All and None one click-through pill (off, All, None, off)							
+PTO-399	UX	2.0		Done	closed	PTO Days and Your Schedule drops stay open while the user works in their box, as Employer Holidays' does (PTO-391)				Lief, chat 87: added			
+PTO-400	UX	2.0		Done	closed	HR Request and Event Plan as pills in PTO Calculations; Print makes the full-year calendar only				Lief, chat 87: added			
+PTO-401	UX	2.0		Done	closed	Clicking the PTO Maxxer title reloads the page				Lief, chat 87: added			
+PTO-402	UX	2.0		Done	closed	PTO Days' fold: 'Accruals Off' (same font), 'Accruals On' while an accrual pill is picked; was 'PTO Accruals'				Lief, chat 87: added			
+PTO-403	UX	2.0		Done	closed	Employer Holidays' fold: '2027 Holiday List' for '2027 Holidays'				Lief, chat 87: added			
+PTO-404	UX	2.0		Done	closed	Auto Maxxer: the line under the slider reads 'Use [N] days', present tense, for 'N Days Used'				Lief, chat 87: added			
+PTO-405	UX	2.0		Done	closed	Remove the dividing line between the masthead and the sections				Lief, chat 87: added			
+PTO-406	UX	2.0		Done	closed	Masthead: its pills, drop-down and input field one height and one outline style				Lief, chat 87: added			
+PTO-407	UX	2.0		Done	closed	Advanced, Calendar: more space between the title and the pills; Specific Date renamed Future Date, its field the PTO Days field's shape and style; a Today pill				Lief, chat 87: added			
+PTO-408	UX	2.0		Done	closed	Advanced, Blackout Dates: more space between the title and the pills and between the pills and the fields; the fields the PTO Days field's shape and style; Teacher or Manufacturer shows only the year picked (now both 2027 and 2028)				Lief, chat 87: added			
+PTO-409	UX	2.0		Done	closed	Advanced, Personal Reminders: the field the PTO Days field's shape and style; the helper subtext becomes a tooltip				Lief, chat 87: added			
 PTO-411	UX	2.0		Done	closed	Advanced, Blackout Dates: Teacher and Manufacturer mutually exclusive, not additive; a brief hover tip on Blackout Dates and on Calendar View							
 PTO-412	Planner	2.0		Done	closed	Employer Holidays: the state's pill clicked off turns off only the state's own days (now it turns every holiday off: None)							
 PTO-413	UX	2.0		Done	closed	Holiday List: a visual cue on the state's own days (suggestions welcome; an outline, perhaps)							
@@ -436,6 +435,7 @@ PTO-421	Planner	2.0		Done	closed	A part day's PTO Maxxer card becomes part of th
 PTO-422	Planner	2.0		Done	closed	Accruals on, Hours: a day taken just before a payday reads ahead of accrual though the payday shows enough left							
 PTO-423	UX	2.0		Done	closed	Hovering a calendar day shows the days or hours consumed and remaining							
 PTO-426	UX	2.0		Done	closed	Country: every country but the United States is grayed out in the list							
+PTO-430	UX	2.0		Done	closed	Settings row titles: 'Days you don't work' (don't underlined) for 'Select the days you don't work'; 'PTO Results' for 'PTO Calculations'				Lief, chat 91	G6 Interaction		
 PTO-X01	Planner	-		Rejected	closed	Import personal dates from Google Contacts / Calendar			C12b	Lief, chat 6.			
 PTO-X02	Export	-		Rejected	closed	CSV download of the request			C14b	Lief, chat 6.			
 PTO-X03	Release	-		Rejected	closed	Usefulness test with 3-5 coworkers			R12	Lief, chat 6			
