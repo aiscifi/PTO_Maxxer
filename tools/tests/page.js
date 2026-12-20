@@ -302,6 +302,7 @@ const CASES = {
     eq("stacked, the plan on screen untouched", [secs().map(e => e.dataset.k).join(), nums().startsWith("1,2,"), JSON.stringify(snapshot()) === was, $("p-days").inert, $("ltabs").inert, $("multi-n").hidden], ["0,1,3", true, true, true, false, false]);
     TL.mx = null; TL.r = d("02/15/2027"); tlRead(); eq("the name once, blue where a plan has the day in a break", [$("tl-names").textContent, $("tl-names").querySelectorAll(".un").length], ["Presidents' Day", 0]); TL.r = d("02/17/2027"); tlRead();
     v.scrollTop = 0; { const q = secs()[1].getBoundingClientRect(); v.dispatchEvent(new MouseEvent("click", { bubbles: true, clientX: q.left + 200, clientY: q.top + TL.ph + 12 })); } await fr(); eq("taken in Plan B alone", [SCN.cur, PTO.has(d("02/17/2027")), nums().startsWith("1,3,"), [...SCN.on].join()], [1, true, true, "0,1,3"]);
+    $("tl-pl").querySelector('[data-k="3"]').click(); await fr(); eq("PTO-441: a plan off from the Timeline's head", [[...SCN.on].join(), secs().length, $("tl-pl").querySelector('[data-k="3"]').getAttribute("aria-pressed")], ["0,1", 2, "false"]);
     secs()[0].querySelector("button.nm").click(); await fr(); eq("Plan A alone", [[...SCN.on].join(), SCN.cur, secs().length, $("p-days").inert, JSON.stringify(snapshot()) === was], ["0", 0, 1, false, true]);
     $("vw-cal").click(); for (const k of [3, 1, 0]) { scnShow(k); T.reset(); scnKeep(); } return F; },
   "M2 (PTO-048) the header's toggle puts the Timeline in the calendar's place; it follows the plan; a card's centre brings its day there": async () => {
