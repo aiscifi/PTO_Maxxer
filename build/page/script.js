@@ -1358,7 +1358,7 @@ function buildYear() {
   MONTHS.forEach((M, x) => {
     if (M.m === 0 && x > 0) { const yb = document.createElement("div"); yb.className = "yrule"; yb.dataset.yb = M.y; yb.setAttribute("role", "separator"); yb.setAttribute("aria-label", String(M.y)); yb.innerHTML = `<span>${M.y}</span>`; el.appendChild(yb); }   // PTO-125: the year break, while both years show
     const box = document.createElement("section"); box.className = "month"; box.id = "m" + x; box.dataset.y = M.y;
-    box.innerHTML = `<h3>${MNAMES[M.m]} ${M.y}<span class="ubm" id="ubm${x}" hidden></span><span class="mm" id="mm${x}"></span></h3><div class="dow">${["S","M","T","W","T","F","S"].map(x => `<div>${x}</div>`).join("")}</div>`;
+    box.innerHTML = `<h3>${MNAMES[M.m]} ${M.y}<span class="mm" id="mm${x}"></span></h3><div class="dow">${["S","M","T","W","T","F","S"].map(x => `<div>${x}</div>`).join("")}</div>`;
     const g = document.createElement("div"); g.className = "grid";
     const lead = dowOf(M.start);
     for (let k = 0; k < lead; k++) {
@@ -1419,18 +1419,19 @@ function refreshYear() {
     btn.setAttribute("aria-pressed", PTO.has(i));
     btn.title = `${dy(i)}${ptNote}${ubNote}${as && !btn._ghost ? asNote : acNote}${ev.length ? "\n" + ev.slice(0, 6).map(e => "• " + e.n).join("\n") + (ev.length > 6 ? `\n+${ev.length - 6} more` : "") : ""}`;
   }
-  MONTHS.forEach((M, x) => { let n = 0; for (let d = 0; d < M.len; d++) n += dayFrac(M.start + d); const mm = $("mm" + x); if (mm) mm.textContent = n ? `${nd(n)} PTO` : "";
-    const u = [...UB].find(([i]) => i >= M.start && i < M.start + M.len), t = u ? loseAmt(u[1]) : "", um = $("ubm" + x); if (um._t !== t) { um._t = t; um.textContent = t; um.hidden = !t; um.title = u ? loseSays(u[1]) : ""; } });
+  MONTHS.forEach((M, x) => { let n = 0; for (let d = 0; d < M.len; d++) n += dayFrac(M.start + d); const mm = $("mm" + x); if (mm) mm.textContent = n ? `${nd(n)} PTO` : ""; });
   $("lg-useby").hidden = ![...UB.values()].some(b => b.lost > 0); $("lg-part").hidden = !PART.size && !S.hrs.on;
   selRows();
 }
 $("year").addEventListener("click", ev => {
   const b = ev.target.closest(".day"); if (!b) return; if (HR_HELD) { HR_HELD = false; return; }   // PTO-050: the click that ends a long press
-  const i = +b.dataset.i, gh = !!b._ghost || !YS.has(yearOf(i)); selDay = i;   // PTO-204: a greyed day of another year is view only
+  dayPick(+b.dataset.i, !!b._ghost || !YS.has(yearOf(+b.dataset.i)));   // PTO-204: a greyed day of another year is view only
+});
+function dayPick(i, gh) { selDay = i;   // a day pressed, on the calendar or on the Timeline (PTO-438)
   if (isWork(i) && !gh) { if (PTO.has(i)) unclick(i); else { put(i, claimOf(i) || { k: "h" }); const p = PART.get(i); if (p) p.keep = true; } }   // PTO-050: a click fills a part day, the next clears the day. K1 to K6. D2: a click on the workday of a reminder or an On Planner event takes that day as its own
   if (!gh && (isWork(i) || PTO.has(i))) ptoChanged();
   else { refreshYear(); renderDetail(); renderSum(); }   // the tab stays where it is (Lief, chat 58)
-});
+}
 
 // ---------- PTO-050 (Lief, chat 88): part days ----------
 // In Hours, a right click on a workday from today on (the menu key, or a press and hold on a phone) opens the hours of that day: a count
@@ -2280,21 +2281,20 @@ $("calc-hr").addEventListener("click", () => openReq("hr")); $("calc-me").addEve
 // It draws what the plan already holds and changes nothing: segments(), bankAt, at(), balance() and accrual(). One plan is one track (tlData, tlTrack), so
 // Compare (PTO-040) can stack the tracks of several plans on the same days. The view runs from three months across the window to the whole year.
 const TL = { y: null, ys: "", a: 0, b: 0, P: 0, view: "3", r: null, mx: null, go: null, q: 0 };   // ys the years the calendar showed at the last draw; go a day to bring into view after the next one; y the year; a, b the first and last day drawn; P pixels a day; r the day the line stands on; mx the mouse over the year
-const TLF = { t: "600 12px ", b: "700 13px ", d: "400 12px " }, tlCv = document.createElement("canvas").getContext("2d"), tlW = (f, x) => { tlCv.font = f + getComputedStyle(document.body).fontFamily; return Math.ceil(tlCv.measureText(x).width); };
-function tlFlags(y0, y1, brk) {   // under the line: holidays (days off), events at Official or On Planner, reminders, Blackout Dates and part days
-  let out = []; const inBrk = i => brk.some(x => i >= x.a && i <= x.b), add = (i, cls, n, ic, w) => out.push({ i, cls, n, ic, w: w || monDay(i), tip: `${n}: ${w || dy(i)}` });
-  for (let i = y0; i < y1; i++) { const h = bankAt(i);
-    if (!inBrk(i)) { if (h) add(i, "hol", holShort(BANK_BY_ID[h.of].name), bankIconOf(h.id)); if (h && h.obs) out[out.length - 1].obs = true; }   // a holiday in a break is the break's (Lief, chat 90)
+const TLF = { b: "700 13px ", d: "400 12px " }, tlCv = document.createElement("canvas").getContext("2d"), tlW = (f, x) => { tlCv.font = f + getComputedStyle(document.body).fontFamily; return Math.ceil(tlCv.measureText(x).width); };
+// What a day is, by name: a holiday, an event at Official or On Planner, a reminder, Blackout Dates, a part day. Nothing is written under the line (Lief, chat 92): the
+// day's own cell is marked, and the plan's line of figures names the day the reading line stands on. m: a mark in the upper half of the cell, for a date that is no day off.
+function tlMarks(y0, y1) {
+  const M = new Map(), add = (i, cls, n, ic) => { if (i < y0 || i >= y1) return; const o = M.get(i) || { l: [], m: "" }; if (!o.l.some(x => x.n === n)) o.l.push({ cls, n, ic }); M.set(i, o); return o; }, name = id => holShort(BANK_BY_ID[BANK_BY_ID[id].of].name);
+  for (let i = y0; i < y1; i++) { const h = bankAt(i); if (h) add(i, "hol", name(h.id) + (h.obs ? ", observed" : ""), bankIconOf(h.id));
     for (const e of at(i)) { if (!visible(e)) continue;
-      if (e.pers) { const p = PERS.find(q => q.id === e.pers); add(i, "pers", p && p.named ? p.name : "Personal Reminder", null); }
-      else if (!inBrk(i) && e.tier <= T_NAMES && !(e.bank && h && BANK_BY_ID[e.bank].of === h.of)) add(i, OFFEV.has(i) && OFFEV.get(i).n === e.n ? "hol" : "ev", e.bank ? holShort(BANK_BY_ID[BANK_BY_ID[e.bank].of].name) : impName(e.n), iconFor(e)); }
-    if (PART.has(i) && !PTO.has(i)) add(i, "part", "Part-day PTO", null, `${monDay(i)} · ${hrTxt(PART.get(i).h)}`); }
-  for (const f of out.filter(f => f.obs)) { out = out.filter(g => g === f || g.n !== f.n || Math.abs(g.i - f.i) > 3); f.tip = `${f.n}, observed: ${dy(f.i)}`; }   // a holiday and its observed day are one flag, on the day off
-  const span = tlSpan, meets = r => r.b >= y0 && r.a < y1;
-  for (const r of preRuns().filter(meets)) add(Math.max(r.a, y0), "pre", preName(r), null, span(r.a, r.b));
-  for (const r of S.mand.list.filter(mandOk).map(r => ({ a: mandIdx(r.a), b: mandIdx(r.b), n: r.name })).filter(meets)) add(Math.max(r.a, y0), "leave", r.n, null, span(r.a, r.b));
-  const by = new Map(); for (const f of out.sort((p, q) => p.i - q.i)) { const o = by.get(f.i); if (!o) { by.set(f.i, f); continue; } o.tip += `\n${f.tip}`; o.more = (o.more || 0) + 1; if (!o.ic) o.ic = f.ic; }   // one flag a day
-  return [...by.values()]; }
+      if (e.pers) { const p = PERS.find(q => q.id === e.pers); add(i, "pers", p && p.named ? p.name : "Personal Reminder", null).m = "pers"; }
+      else if (e.tier <= T_NAMES && !(e.bank && h && BANK_BY_ID[e.bank].of === h.of)) { const off = OFFEV.has(i) && OFFEV.get(i).n === e.n, o = add(i, "hol", e.bank ? name(e.bank) : impName(e.n), iconFor(e));
+        if (!off && !holAt(i) && !o.m && !(e.bank && [-3, -2, -1, 1, 2, 3].some(k => { const b = bankAt(i + k); return b && b.of === BANK_BY_ID[e.bank].of; }))) o.m = "ev"; } }   // a holiday given on another day is marked there
+    if (PART.has(i) && !PTO.has(i)) add(i, "part", `Part-day PTO, ${hrTxt(PART.get(i).h)}`, null); }
+  const run = (a, b, cls, n) => { for (let i = Math.max(a, y0); i <= b && i < y1; i++) add(i, cls, n, null); };
+  for (const r of preRuns()) run(r.a, r.b, "pre", preName(r)); for (const r of S.mand.list.filter(mandOk)) run(mandIdx(r.a), mandIdx(r.b), "leave", r.name);
+  return M; }
 function tlData(y) {   // what one plan shows in a year
   const y0 = dayIndex(y, 0, 1), y1 = dayIndex(y + 1, 0, 1), AC = accrual(); syncTitles(segments());
   // the exact days the plan is past what it has: the balance on that day, accruals and an expired carryover counted, is below zero
@@ -2302,7 +2302,7 @@ function tlData(y) {   // what one plan shows in a year
   const brk = segments().filter(x => x.p.some(i => yearOf(i) === y)).map(x => { const hs = names(x), t = brkTitle(x).replace(/ Break$/, "");   // a break titled by its month for want of room (D8) reads its holidays here (Lief, chat 90)
     return { ...x, n: x.b - x.a + 1, od: x.p.filter(over), over: x.p.some(over), hs, title: hs.length && !BRKNAME.get(x.a)?.user && t === monthSpan(x) ? hs.join(" + ") : t }; });
   const free = []; for (let i = y0; i < y1; i++) if (holAt(i) && !brk.some(x => i >= x.a && i <= x.b)) { const [a, b] = streakAround(i); if (b - a > 1 && !free.some(x => x.a === a)) free.push({ a, b, n: b - a + 1 }); }   // a holiday's own long weekend, with no PTO in it
-  return { y, y0, y1, brk, free, over, part: [...PART.keys()].filter(i => !PTO.has(i) && i >= y0 && i < y1), flags: tlFlags(y0, y1, brk), AC, pto: nd(ptoDays().filter(i => yearOf(i) === y).reduce((n, i) => n + dayFrac(i), 0)), off: brk.reduce((n, x) => n + x.n, 0) }; }
+  return { y, y0, y1, brk, free, over, part: [...PART.keys()].filter(i => !PTO.has(i) && i >= y0 && i < y1), marks: tlMarks(y0, y1), sel: i => brk.some(x => i >= x.a && i <= x.b), AC, pto: nd(ptoDays().filter(i => yearOf(i) === y).reduce((n, i) => n + dayFrac(i), 0)), off: brk.reduce((n, x) => n + x.n, 0) }; }
 // Labels stand at the right of their stems (at the left where the window ends), on at most `max` rows; no label covers another or a stem. Every label gets a
 // place first, as narrow as `lo` if it must, then widens into the room that is left; one with none joins the next label's hover. it: { x, w } in date order, w the
 // width it wants. Several widths are tried and the one that places the most, then shows the most, is kept.
@@ -2326,20 +2326,19 @@ const tlRoom = (q, L, done, W) => Math.min(W - 4, ...done.filter(d => d.x !== q.
 // its share. PTO days are solid, the days off around them light, the days past the balance yellow (Lief, chat 90).
 function tlBars(a, b, X, gap, base, H, free, over) { let o = ""; for (let i = a; i <= b; i++) { const pt = PTO.has(i) || PART.has(i), h = pt && !PTO.has(i) ? Math.max(4, H * PART.get(i).h / lenOf(i)) : H, w = TL.P - 2 * gap;
   o += `<rect class="tlbar ${pt ? over(i) ? "v" : "p" : free ? "f" : "o"}${w < 5 ? " thin" : ""}" x="${X(i) + gap}" y="${base - h}" width="${w}" height="${h}" rx="${Math.min(3, w / 3)}"/>`; } return o; }
-const TL_PB = 4, TL_MO = 34, TL_ROW = 27, TL_LAB = 22, TL_FLAG = 22, TL_LINE = 18, TL_NUM = 44;   // a break's label: one line, TL_LAB high in a row of TL_ROW, never narrower than TL_NUM (Lief, chat 92)
+const TL_PB = 4, TL_MO = 34, TL_ROW = 27, TL_LAB = 22, TL_LINE = 18, TL_NUM = 44;   // a break's label: one line, TL_LAB high in a row of TL_ROW, never narrower than TL_NUM (Lief, chat 92)
 const tlSpan = (a, b) => a === b ? monDay(a) : dateOf(a).getMonth() === dateOf(b).getMonth() ? `${monDay(a)}–${dateOf(b).getDate()}` : `${monDay(a)} – ${monDay(b)}`;
 const tlUps = (D, X) => D.brk.map(x => { const sub = `${tlSpan(x.a, x.b)} · ${x.p.length} PTO`; return { f: { tip: (x.hs.length ? `\nHolidays: ${x.hs.join(", ")}` : "") + (x.od.length ? `\nPast your balance: ${x.od.map(monDay).join(", ")}` : "") }, b: x, sub, x: (X(Math.max(x.a, TL.a)) + X(Math.min(x.b, TL.b) + 1)) / 2, w: 27 + tlW(TLF.b, x.title) + tlW(TLF.d, sub) }; });
-const tlDowns = (D, X) => D.flags.map(f => ({ f: { ...f }, x: (X(f.i) + X(f.i + 1)) / 2, w: 26 + (f.ic ? 18 : 12) + tlW(TLF.t, f.n + (f.more ? ` +${f.more}` : "")) + tlW(TLF.d, f.w) }));
-function tlTrack(D, W, X, top, hill, rowsUp, rowsDn) {   // one plan's line, its breaks over it and its flags under it; returns the parts and the height it takes
+function tlTrack(D, W, X, top, hill, rowsUp) {   // one plan's line and its breaks over it; returns the parts and the height it takes
   const P = TL.P, base = top + rowsUp * TL_ROW + 8 + hill, gap = P > 6 ? 1.5 : P > 2.5 ? .6 : .2;
   let cells = ""; for (let i = TL.a; i <= TL.b; i++) { const c = PTO.has(i) ? "p" : PRE.has(i) ? "e" : holAt(i) ? "h" : MAND.has(i) ? "l" : dayOff(i) ? "o" : "w", q = isPast(i) ? " past" : "", w = P - 2 * gap, r = P > 6 ? 2 : 1;
-    cells += `<rect class="tlday ${c}${q}" x="${X(i) + gap}" y="${base + 4.5}" width="${w}" height="${TL_LINE - 1}" rx="${r}"/>`; if (c === "w" && PART.has(i)) cells += `<rect class="tlday p${q}" x="${X(i) + gap}" y="${base + 4 + TL_LINE / 2}" width="${w}" height="${TL_LINE / 2 - .5}" rx="${r}"/>`; }
+    cells += `<rect class="tlday ${c}${c === "h" && !D.sel(i) ? " un" : ""}${q}" x="${X(i) + gap}" y="${base + 4.5}" width="${w}" height="${TL_LINE - 1}" rx="${r}"/>`;
+    { const m = D.marks.get(i)?.m; if (m) cells += `<rect class="tlday m ${m}${D.sel(i) ? "" : " un"}${q}" x="${X(i) + gap}" y="${base + 4.5}" width="${w}" height="${TL_LINE / 2 - 1}" rx="${r}"/>`; }   // a holiday in a break is blue, one outside every break orange (Lief, chat 92)
+    if (c === "w" && PART.has(i)) cells += `<rect class="tlday p${q}" x="${X(i) + gap}" y="${base + 4 + TL_LINE / 2}" width="${w}" height="${TL_LINE / 2 - .5}" rx="${r}"/>`; }
   const hills = [...D.free, ...D.brk].map(x => `<g class="tlhill">${tlBars(Math.max(x.a, TL.a), Math.min(x.b, TL.b), X, gap, base, hill, !x.p, D.over)}<title>${esc(x.p ? `${x.title}: ${monDay(x.a)} – ${monDay(x.b)}, ${plural(x.n, "day")} off, ${plural(x.p.length, "PTO day")}` : `Long weekend: ${monDay(x.a)} – ${monDay(x.b)}, ${plural(x.n, "day")} off, no PTO`)}</title></g>`).join("") + D.part.map(i => `<g class="tlhill">${tlBars(i, i, X, gap, base, hill, false, D.over)}<title>${esc(`Part-day PTO: ${monDay(i)}, ${hrTxt(PART.get(i).h)}`)}</title></g>`).join("");
   const up = tlPlace(tlUps(D, X), W, rowsUp, TL_NUM).list.map(q => { const x = q.b, y = base - hill - 8 - TL_ROW * q.row - TL_LAB;
     return `<li class="tlfl tlb${x.over ? " over" : ""}${isPast(x.b) ? " past" : ""}${q.r ? " rt" : ""}${q.w < q.full - 1 ? " nd" : ""}" style="left:${q.l}px;top:${y}px;width:${q.w}px;--st:${base - hill - y - TL_LAB}px"><div class="bx" title="${esc(`${x.title}: ${plural(x.n, "day")} off, ${q.sub}, ${mult(x.n, x.p.length)} per PTO day${q.f.tip}`)}"><span class="t">${esc(x.title)}</span><span class="w">${esc(q.sub)}</span></div></li>`; }).join("");
-  const dn = tlPlace(tlDowns(D, X), W, 3, 24).list.map(q => { const f = q.f, y = base + 4 + TL_LINE + 6 + TL_FLAG * q.row;
-    return `<li class="tlfl tld ${f.cls}${isPast(f.i) ? " past" : ""}${q.r ? " rt" : ""}${q.w < q.full - 1 ? " nd" : ""}${q.w < 46 ? " ico" : ""}" style="left:${q.l}px;top:${y}px;width:${q.w}px;--st:${6 + TL_FLAG * q.row}px"><div class="bx" title="${esc(f.tip)}"><span class="m">${f.ic ? svgIcon(f.ic) : ""}</span><span class="t">${esc(f.n)}${f.more ? ` +${f.more}` : ""}</span><span class="w">${esc(f.w)}</span></div></li>`; }).join("");
-  return { svg: hills + cells, up, dn, base, h: base + 4 + TL_LINE + 6 + rowsDn * TL_FLAG + 6 - top }; }
+  return { svg: hills + cells, up, base, h: base + 4 + TL_LINE + 10 - top }; }
 const tlMin = () => $("tl-view").clientWidth / (TL.b - TL.a + 1), tlMax = () => $("tl-view").clientWidth / (NARROW.matches ? 62 : 92);   // the whole year; three months (two on a phone)
 function tlDraw(still) {
   const v = $("tl-view"), D = TL.D = tlData(TL.y), { y, y0, y1, brk } = D; TL.y0 = y0; TL.y1 = y1; TL.a = y0; TL.b = y1 - 1;   // the year alone, edge to edge: a break that runs over its end is cut there, its label keeps its dates (Lief, chat 92; two days or more of the years beside it until v2.0.31)
@@ -2348,28 +2347,28 @@ function tlDraw(still) {
   const st = (n, w, c = "") => `<span class="st ${c}"><span class="n">${n}</span><span class="l">${w}</span></span>`, lw = D.free.length ? st(D.free.length, D.free.length === 1 ? "long weekend, no PTO" : "long weekends, no PTO") : "", ly = liveYears();
   // the plan's line of figures (Lief, chats 91 and 92): its name, the year's totals as PTO Results counts them, and tlRead's figures of the day in the pane's head
   const vw = TL.vw = v.clientWidth, c = $("tl-c"), band = `<div class="tlp" id="tl-p" style="width:${vw}px;top:${TL_MO}px"><span class="nm">${esc(scnName(SCN.cur))}</span><div class="tls" id="tl-sum">`
-    + (brk.length || D.pto ? st(D.pto, D.pto === 1 ? "PTO day" : "PTO days") + st(D.off, D.off === 1 ? "day off" : "days off", "g") + st(brk.length, brk.length === 1 ? "break" : "breaks") + (brk.length ? st(mult(D.off, D.pto), "per PTO day") : "") + lw : `<span class="sub">No PTO days in ${y} yet.</span>` + lw) + `</div><div class="tlr" id="tl-read" title="Up to the day shown above"></div></div>`;
+    + (brk.length || D.pto ? st(D.pto, D.pto === 1 ? "PTO day" : "PTO days") + st(D.off, D.off === 1 ? "day off" : "days off", "g") + st(brk.length, brk.length === 1 ? "break" : "breaks") + (brk.length ? st(mult(D.off, D.pto), "per PTO day") : "") + lw : `<span class="sub">No PTO days in ${y} yet.</span>` + lw) + `</div><div class="tlq"><div class="tlr" id="tl-read" title="Up to the day shown above"></div><div class="tldn" id="tl-names"></div></div></div>`;
   $("tl-yp").innerHTML = ly.length > 1 ? ly.map(k => `<button type="button" data-y="${k}" aria-pressed="${k === y}">${k}</button>`).join("") : "";
   $("tl-3").setAttribute("aria-pressed", P > hi - .01 && hi > lo); $("tl-12").setAttribute("aria-pressed", P < lo + .01); $("tl-in").disabled = P > hi - .01; $("tl-out").disabled = P < lo + .01; $("tl-3").textContent = NARROW.matches ? "2 Months" : "3 Months";
   // the rows the whole year needs, the most any zoom does, are kept at every zoom, so the window holds its height
   { const sx = v.scrollLeft, sy = v.scrollTop; c.innerHTML = band; TL.ph = $("tl-p").offsetHeight; v.scrollLeft = sx; v.scrollTop = sy; }
   const XY = i => (i - TL.a) * lo, MH = TL_MO + TL.ph + 24, room = v.clientHeight - TL_PB, rows = (n, it, w) => Math.max(1, tlPlace(it(D, XY), vw, n, w).rows, tlPlace(it(D, X), W, n, w).rows), most3 = room < 330 ? 2 : 3;
-  const rowsUp = rows(most3, tlUps, TL_NUM), rowsDn = rows(3, tlDowns, 24), hill = Math.max(40, Math.min(180, room - MH - 8 - 4 - TL_LINE - 12 - rowsDn * TL_FLAG - rowsUp * TL_ROW));
-  const tr = tlTrack(D, W, X, MH, hill, rowsUp, rowsDn), H = Math.max(MH + tr.h, room);
-  // PTO-038 (Lief, chat 91): carryover not used by its date: a notice in the months' totals' row, and a yellow line from it down to the day
-  const ub = balance()[y], ut = loseSays(ub), ux = ut ? X(ub.day) + P / 2 : 0, uw = ut ? Math.ceil(tlW(TLF.b, ut)) + 22 : 0, ul = !ut ? 0 : ux - uw >= 4 ? ux - uw + 2 : Math.min(ux - 2, W - 4 - uw), uy = TL_MO + TL.ph + 4, cw = Math.max(P, 4);
-  const us = ut ? `<g class="tlubl"><rect x="${ux - 2}" y="${uy + 18}" width="4" height="${tr.base + 4 - uy - 18}"/><rect x="${ux - cw / 2}" y="${tr.base + 2.5}" width="${cw}" height="${TL_LINE + 3}" rx="2"/></g>` : "", un = ut ? `<div class="tlub${ub.day < TODAY_I ? " past" : ""}" style="left:${ul}px;top:${uy}px;width:${uw}px" title="${esc(`${useSays(y, ub)}. PTO on or before that day uses the carryover first.`)}">${esc(ut)}</div>` : "";
+  const rowsUp = rows(most3, tlUps, TL_NUM), hill = Math.max(40, Math.min(180, room - MH - 8 - 4 - TL_LINE - 10 - rowsUp * TL_ROW));
+  const tr = tlTrack(D, W, X, MH, hill, rowsUp), H = Math.max(MH + tr.h, room);
+  // PTO-038 (Lief, chat 92): carryover not used by its date: a red line down to the day; the pane's head says it while the reading line is on it (tlRead)
+  const ub = balance()[y], ut = loseSays(ub), ux = ut ? X(ub.day) + P / 2 : 0, uy = TL_MO + TL.ph, cw = Math.max(P, 4); TL.ub = ut ? { i: ub.day, t: NARROW.matches ? loseAmt(ub) : ut, tip: `${useSays(y, ub)}. PTO on or before that day uses the carryover first.` } : null;
+  const us = ut ? `<g class="tlubl"><rect x="${ux - 2}" y="${uy}" width="4" height="${tr.base + 4 - uy}"/><rect x="${ux - cw / 2}" y="${tr.base + 2.5}" width="${cw}" height="${TL_LINE + 3}" rx="2"/></g>` : "";
   let mo = "", mh = "", mt = ""; for (let d = dateOf(TL.a), m = new Date(d.getFullYear(), d.getMonth(), 1); ; m = new Date(m.getFullYear(), m.getMonth() + 1, 1)) {
     const my = m.getFullYear(), mm = m.getMonth(), a = Math.max(TL.a, dayIndex(my, mm, 1)), b = Math.min(TL.b + 1, dayIndex(my, mm + 1, 1)), w = (b - a) * P; if (a > TL.b) break;
     const off = brk.reduce((n, x) => n + Math.max(0, Math.min(x.b + 1, b) - Math.max(x.a, a)), 0), pn = nd(ptoDays().filter(i => i >= a && i < b).reduce((n, i) => n + dayFrac(i), 0)), mw = 28 * P, N = mw > 94 ? MNAMES[mm] : mw > 42 ? MSH[mm] : MSH[mm][0], at = `style="left:${X(a)}px;width:${w}px"`;
     mo += `<div class="tlmo" ${at}></div>`; mh += `<b class="tlmn${mw < 94 ? " s" : ""}" ${at}>${N}</b>`;
-    if ((off || pn) && mw > 90 && !(ut && ul < X(a) + 125 && ul + uw > X(a) + 6)) mt += `<div class="tlmt" style="left:${X(a)}px;top:${TL_MO + TL.ph + 6}px">${off ? `${off} off` : ""}${off && pn ? " · " : ""}${pn ? pn + " PTO" : ""}</div>`; }
+    if ((off || pn) && mw > 90) mt += `<div class="tlmt" style="left:${X(a)}px;top:${TL_MO + TL.ph + 6}px">${off ? `${off} off` : ""}${off && pn ? " · " : ""}${pn ? pn + " PTO" : ""}</div>`; }
   const g = (id, p, q) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity="${p}"/><stop offset="1" stop-opacity="${q}"/></linearGradient>`;
   c.style.cssText = `width:${W}px;height:${H}px;--ty:${tr.base + 4 + TL_LINE / 2 - 5}px`; c.classList.toggle("still", !!still);
-  c.innerHTML = `<div aria-hidden="true">${mo}</div><div aria-hidden="true">${mt}</div><div class="tlmh" aria-hidden="true" style="height:${TL_MO}px">${mh}</div>${band}<svg width="${W}" height="${H}" aria-hidden="true"><defs>${g("tl-gp", 1, .72)}${g("tl-go", .5, .24)}${g("tl-gf", .26, .1)}</defs>${tr.svg}${us}</svg>${un}<div class="tlnow" id="tl-now"></div><ol aria-label="Breaks">${tr.up}</ol><ul aria-label="Holidays, events and reminders">${tr.dn}</ul>`;
+  c.innerHTML = `<div aria-hidden="true">${mo}</div><div aria-hidden="true">${mt}</div><div class="tlmh" aria-hidden="true" style="height:${TL_MO}px">${mh}</div>${band}<svg width="${W}" height="${H}" aria-hidden="true"><defs>${g("tl-gp", 1, .72)}${g("tl-go", .5, .24)}${g("tl-gf", .26, .1)}</defs>${tr.svg}${us}</svg><div class="tlnow" id="tl-now"></div><ol aria-label="Breaks">${tr.up}</ol><ul class="sro" aria-label="Holidays, events and reminders">${[...D.marks].sort((p, q) => p[0] - q[0]).map(([i, o]) => `<li>${monDay(i)}: ${esc(o.l.map(x => x.n).join(", "))}</li>`).join("")}</ul>`;
   TL.off = new Map(); let n = 0; for (let i = y0; i < y1; i++) { if (brk.some(x => i >= x.a && i <= x.b)) n++; TL.off.set(i, n); }   // days off in breaks so far
   { const tall = v.clientHeight - TL_PB < H - 1; v.classList.toggle("tall", tall); v.classList.toggle("pan", tall || W > v.clientWidth + 1); }
-  const its = c.querySelectorAll(".tlfl, .tlhill"); TL.io?.disconnect(); if (still) { for (const e of its) e.classList.add("in"); return; }
+  const its = c.querySelectorAll(".tlb, .tlhill"); TL.io?.disconnect(); if (still) { for (const e of its) e.classList.add("in"); return; }
   TL.io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add("in"); TL.io.unobserve(e.target); } }, { root: v, rootMargin: "200% -24px 200% 400px" }); for (const e of its) TL.io.observe(e);
 }
 // The line stands on one day and the plan's figures give that day's totals. It follows the mouse; the arrow keys move it; on a swipe it crosses the window with the year.
@@ -2378,7 +2377,12 @@ function tlRead() { const v = $("tl-view"), mx = v.scrollWidth - v.clientWidth, 
   $("tl-now").style.transform = `translateX(${TL.X(i) + TL.P / 2}px)`;
   const r = TL.D.AC.at.get(i), d = dateOf(i), u = S.hrs.on ? " hours" : "", w = S.hrs.on ? 6 : 4;
   $("tl-date").textContent = `${DAYNAMES[d.getDay()]}, ${MSH[d.getMonth()]} ${d.getDate()}`;   // one for every plan, in the pane's head (Lief, chat 92)
+  { const u = TL.ub, on = u && Math.abs(u.i - i) * TL.P <= 3, e = $("tl-exp"), t = on ? u.t : ""; if (e.textContent !== t) { e.textContent = t; e.title = on ? u.tip : ""; } }   // the line is 4px wide: over any of it counts
+  { const o = TL.D.marks.get(i), un = !TL.D.sel(i); $("tl-names").innerHTML = o ? o.l.map(x => `<span class="dn ${x.cls}${un ? " un" : ""}"><span class="m">${x.ic ? svgIcon(x.ic) : ""}</span>${esc(x.n)}</span>`).join("") : ""; $("tl-names").title = o ? o.l.map(x => x.n).join(", ") : ""; }
   $("tl-read").innerHTML = `<span>Days off <b style="min-width:3ch">${TL.off.get(i)}</b></span>` + (r ? `<span>PTO${u} used <b style="min-width:${w}ch">${bal(r.used)}</b></span><span class="${r.v < 0 ? "ov" : ""}">PTO${u} left <b style="min-width:${w + 1}ch">${bal(r.v)}</b></span>` : ""); }
+// PTO-438 (Lief, chat 92): a press on the day the reading line stands on is a press on that day of the calendar: PTO, or no longer PTO. A year the calendar does not show is put on
+// it first, so that PTO Balance and PTO Maxxer show what was taken; with a starting date the other years stay view only, as they are there.
+function tlPick() { const i = TL.r; if (i === null || i < TL.y0 || i >= TL.y1) return; if (ST === null && !YS.has(yearOf(i)) && isWork(i)) yearPick(yearOf(i)); dayPick(i, !YS.has(yearOf(i))); }
 const tlTo = i => { const v = $("tl-view"); v.scrollLeft = TL.X(i) + TL.P / 2 - v.clientWidth / 2; };
 // Zoom: k times closer (or a view, "3" or "y"), the day at px (from the view's left edge) keeping its place
 function tlZoom(k, px) { const v = $("tl-view"), at = px ?? (TL.r !== null && TL.X(TL.r) >= v.scrollLeft && TL.X(TL.r) <= v.scrollLeft + v.clientWidth ? TL.X(TL.r) - v.scrollLeft : v.clientWidth / 2), day = (v.scrollLeft + at) / TL.P, was = TL.P;
@@ -2409,16 +2413,19 @@ $("vw-cal").addEventListener("click", () => setView(false)); $("vw-tl").addEvent
   v.addEventListener("wheel", ev => { if (ev.shiftKey || Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) { if (ev.shiftKey && !ev.deltaX) { ev.preventDefault(); v.scrollLeft += ev.deltaY; } return; }
     ev.preventDefault(); pend = { k: (pend?.k || 1) * Math.exp(-ev.deltaY * (ev.deltaMode ? 32 : 1) * (ev.ctrlKey ? .01 : .0018)), x: px(ev) }; if (!pend.q) { pend.q = 1; requestAnimationFrame(() => { const p = pend; pend = null; if (p && TLON) tlZoom(p.k, p.x); }); } }, { passive: false });
   // a mouse drags the year along; the line follows the mouse
-  v.addEventListener("pointerdown", ev => { if (ev.pointerType !== "mouse" || ev.button || !v.classList.contains("pan") || onBar(ev)) return; drag = { x: ev.clientX, s: v.scrollLeft, y: ev.clientY, t: v.scrollTop }; v.setPointerCapture(ev.pointerId); v.classList.add("grab"); });
-  v.addEventListener("pointermove", ev => { if (ev.pointerType !== "mouse") return; TL.swipe = false; const bar = !drag && onBar(ev); v.classList.toggle("onbar", bar); if (bar) { TL.mx = null; return; } TL.mx = px(ev); if (drag) { v.scrollLeft = drag.s - (ev.clientX - drag.x); v.scrollTop = drag.t - (ev.clientY - drag.y); } tlRead(); });
-  const up = () => { drag = null; v.classList.remove("grab"); }; v.addEventListener("pointerup", up); v.addEventListener("pointercancel", up); v.addEventListener("pointerleave", () => { TL.mx = null; v.classList.remove("onbar"); });
+  v.addEventListener("pointerdown", ev => { if (ev.pointerType !== "mouse" || ev.button || !v.classList.contains("pan") || onBar(ev)) return; drag = { x: ev.clientX, s: v.scrollLeft, y: ev.clientY, t: v.scrollTop }; v.setPointerCapture(ev.pointerId); });
+  v.addEventListener("pointermove", ev => { if (ev.pointerType !== "mouse") return; TL.swipe = false; const bar = !drag && onBar(ev); v.classList.toggle("onbar", bar); if (bar) { TL.mx = null; return; } TL.mx = px(ev); if (drag && (drag.on || Math.hypot(ev.clientX - drag.x, ev.clientY - drag.y) > 4)) { drag.on = true; v.classList.add("grab"); v.scrollLeft = drag.s - (ev.clientX - drag.x); v.scrollTop = drag.t - (ev.clientY - drag.y); } tlRead(); });
+  let slid = false; const up = () => { slid = !!(drag && drag.on); drag = null; v.classList.remove("grab"); }; v.addEventListener("pointerup", up); v.addEventListener("pointercancel", up); v.addEventListener("pointerleave", () => { TL.mx = null; v.classList.remove("onbar"); });
   // two fingers zoom; one swipes (the browser's own scroll); a tap puts the line on a day
   const gap = e => Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY), mid = e => (e.touches[0].clientX + e.touches[1].clientX) / 2 - v.getBoundingClientRect().left;
   v.addEventListener("touchstart", ev => { TL.mx = null; TL.swipe = true; if (ev.touches.length === 2) { ev.preventDefault(); pin = { d: gap(ev) }; } }, { passive: false });
   v.addEventListener("touchmove", ev => { if (!pin || ev.touches.length !== 2) return; ev.preventDefault(); const d = gap(ev), x = mid(ev); if (Math.abs(d / pin.d - 1) < .015) return; const k = d / pin.d; pin.d = d; tlZoom(k, x); }, { passive: false });
   v.addEventListener("touchend", ev => { if (ev.touches.length < 2) pin = null; }); v.addEventListener("gesturestart", ev => ev.preventDefault());
-  v.addEventListener("click", ev => { if (ev.pointerType !== "touch") return; TL.swipe = false; TL.r = Math.min(TL.y1 - 1, Math.max(TL.y0, TL.a + Math.floor((v.scrollLeft + px(ev)) / TL.P))); tlRead(); });
-  v.addEventListener("keydown", ev => { const k = ev.key; if (ev.ctrlKey || ev.metaKey || ev.altKey) return; if (k === "+" || k === "=") { ev.preventDefault(); return tlZoom(1.5); } if (k === "-") { ev.preventDefault(); return tlZoom(1 / 1.5); }
+  // a click takes the day under the line; a tap puts the line on a day, and a tap on the line takes that day. Not after a drag, nor on the months, a plan's line of figures or the bars.
+  v.addEventListener("click", ev => { const was = slid, el = document.elementFromPoint(ev.clientX, ev.clientY); slid = false; if (was || onBar(ev) || !el || el.closest(".tlmh, .tlp")) return;
+    if (ev.pointerType === "touch") { TL.swipe = false; const x = v.scrollLeft + px(ev); if (Math.abs(x - TL.X(TL.r) - TL.P / 2) > Math.max(TL.P / 2, 10)) { TL.r = Math.min(TL.y1 - 1, Math.max(TL.y0, TL.a + Math.floor(x / TL.P))); return tlRead(); } }
+    tlPick(); });
+  v.addEventListener("keydown", ev => { const k = ev.key; if (ev.ctrlKey || ev.metaKey || ev.altKey) return; if (k === "+" || k === "=") { ev.preventDefault(); return tlZoom(1.5); } if (k === "-") { ev.preventDefault(); return tlZoom(1 / 1.5); } if (k === "Enter" || k === " ") { ev.preventDefault(); return tlPick(); }
     const st = { ArrowRight: 1, ArrowLeft: -1, PageDown: 30, PageUp: -30, Home: -999, End: 999 }[k]; if (!st) return; ev.preventDefault(); TL.mx = null; TL.swipe = false; TL.r = Math.min(TL.y1 - 1, Math.max(TL.y0, TL.r + st)); const x = TL.X(TL.r); if (x < v.scrollLeft + 24 || x > v.scrollLeft + v.clientWidth - 24) tlTo(TL.r); tlRead(); });
   let was = ""; new ResizeObserver(() => { const k = v.clientWidth + "x" + v.clientHeight; if (k === was) return; was = k; if (TLON && TL.y !== null && v.clientWidth) tlSync(); }).observe(v); }   // the window, the left pane's edge, its handle
 $("title-a").addEventListener("click", ev => { ev.preventDefault(); location.reload(); });   // PTO-401 (Lief, chat 87): reload where the page is served

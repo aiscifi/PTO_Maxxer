@@ -32,7 +32,7 @@
 :root {
   --bg: #F2F4F7; --surface: #FFFFFF; --ink: #131A2B; --muted: #5A6377; --line: #D7DCE5;
   --off: #D9DFE9; --off-hatch: #C9D0DC; --field: #858D9F; --entry: #FFF6D6; --entry-line: #8A6D1F;   /* PTO-236 (Lief, chat 66): its own bronze, not the selection amber; 4.5:1 on the fill (2.4:1 before) */
-  --pto: #131A2B; --pto-ink: #FFFFFF; --pre: #0B7A75; --leave: #6B46C1; --streak: #1E7B4E; --warn: #B4231B; --ovr: #FFD21F; --ovr-on: #131A2B; --ovr-ed: #131A2B; --focus: #2F5DA8; --sel: #9E7800;
+  --pto: #131A2B; --pto-ink: #FFFFFF; --pre: #0B7A75; --leave: #6B46C1; --streak: #1E7B4E; --warn: #B4231B; --ovr: #FFD21F; --ovr-on: #131A2B; --ovr-ed: #131A2B; --unsel: #C26A12; --focus: #2F5DA8; --sel: #9E7800;
   --c-legal: #41689C; --legal-ink: #FFFFFF; --c-personal: #C2366F; --c-usobs: #2F5DA8; --c-relig: #7A4FB5; --c-un: #0A88B5; --c-celeb: #C26A12;
   --c-months: #6F7890; --c-common: #4A3F8F; --c-world: #1B7F7A; --c-aware: #A33A5B; --c-region: #8A6A00; --c-sport: #A0522D;
   --f-display: "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif;
@@ -40,19 +40,19 @@
   --f-data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --r: 6px;
   /* PTO-416 (Lief, chat 89, mockup B): beyond the balance or ahead of accrual is yellow with a dark edge (pale in dark): --ovr the fill, --ovr-on what is
-     written on it, --ovr-ed the edge. Red (--warn) is a Confirm, an invalid entry or an error only. --over-ink (PTO-229) is gone. */
+     written on it, --ovr-ed the edge. Red (--warn) is a Confirm, an invalid entry, an error, or carryover that will expire (PTO-038). --unsel (PTO-048): on the Timeline, a holiday or an important date outside every break. --over-ink (PTO-229) is gone. */
   --bar: 50px;   /* PTO-142: the height of the bar at the top of each pane (side-pane tabs, calendar toolbar) */
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #0E121A; --surface: #161C27; --ink: #E7EBF3; --muted: #9AA3B6; --line: #2A3344;
   --off: #252E3F; --off-hatch: #2F3A4F; --field: #646E86; --entry: #2E2711; --entry-line: #A88B4A;
-  --pto: #E7EBF3; --pto-ink: #0E121A; --pre: #4FD1C5; --leave: #B9A2FF; --streak: #52CF8E; --warn: #FF6B5E; --ovr: #FFD21F; --ovr-on: #131A2B; --ovr-ed: #FFF3B8; --focus: #7FA7EE; --sel: #E2B52C;
+  --pto: #E7EBF3; --pto-ink: #0E121A; --pre: #4FD1C5; --leave: #B9A2FF; --streak: #52CF8E; --warn: #FF6B5E; --ovr: #FFD21F; --ovr-on: #131A2B; --ovr-ed: #FFF3B8; --unsel: #F0A04B; --focus: #7FA7EE; --sel: #E2B52C;
   --c-legal: #8DB0E6; --legal-ink: #0E121A; --c-personal: #F07BA6; --c-usobs: #6E9BEA; --c-relig: #AE8BE6; --c-un: #3BBDE6; --c-celeb: #F0A04B;
   --c-months: #98A1B4; --c-common: #A79BEA; --c-world: #43C2BB; --c-aware: #E78AA8; --c-region: #E2B93B; --c-sport: #E39A6E; color-scheme: dark } }
 :root[data-theme="dark"] {
   --bg: #0E121A; --surface: #161C27; --ink: #E7EBF3; --muted: #9AA3B6; --line: #2A3344;
   --off: #252E3F; --off-hatch: #2F3A4F; --field: #646E86; --entry: #2E2711; --entry-line: #A88B4A;
-  --pto: #E7EBF3; --pto-ink: #0E121A; --pre: #4FD1C5; --leave: #B9A2FF; --streak: #52CF8E; --warn: #FF6B5E; --ovr: #FFD21F; --ovr-on: #131A2B; --ovr-ed: #FFF3B8; --focus: #7FA7EE; --sel: #E2B52C;
+  --pto: #E7EBF3; --pto-ink: #0E121A; --pre: #4FD1C5; --leave: #B9A2FF; --streak: #52CF8E; --warn: #FF6B5E; --ovr: #FFD21F; --ovr-on: #131A2B; --ovr-ed: #FFF3B8; --unsel: #F0A04B; --focus: #7FA7EE; --sel: #E2B52C;
   --c-legal: #8DB0E6; --legal-ink: #0E121A; --c-personal: #F07BA6; --c-usobs: #6E9BEA; --c-relig: #AE8BE6; --c-un: #3BBDE6; --c-celeb: #F0A04B;
   --c-months: #98A1B4; --c-common: #A79BEA; --c-world: #43C2BB; --c-aware: #E78AA8; --c-region: #E2B93B; --c-sport: #E39A6E; color-scheme: dark }
 
@@ -729,10 +729,9 @@ body:not(.xp) .day.part .ics, body:not(.xp) .day.part .pbag { display: none; }
 /* PTO-038 (Lief, chat 91): the head of the drop: Carryover, Use by and Used in one row, drawn as the balance boxes above; the fold's line reads both names with On or Off, green while on */
 .carryg { padding-bottom: 6px; } .carryg.off .mgrp > :not(.myr) { opacity: .55; } .strip .mgrp .cell.entry input::placeholder { color: var(--muted); font-weight: 400; opacity: 1; } .strip .mgrp .cell:has([aria-invalid="true"]) { border-color: var(--warn); }
 .fs, .divlab .fs { color: var(--muted); } .fs.on, .divlab .fs.on { color: var(--streak); } .fsb { color: var(--muted); font-weight: 400; }
-/* PTO-038 (Lief, chats 91 and 92): carryover not used by its date: its figures are red in PTO Balance (Carryover, and Used in the fold); on the calendar (the month's heading, the day) and the Timeline the notice is the balance's yellow */
-.ubm, .tlub { background: var(--ovr); color: var(--ovr-on); border: 1px solid var(--ovr-ed); border-radius: 4px; font-family: var(--f-body); font-weight: 700; letter-spacing: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ubm[hidden] { display: none; }
+/* PTO-038 (Lief, chats 91 and 92): carryover not used by its date is red: its figures in PTO Balance (Carryover, and Used in the fold), the day on the calendar, the line to the day on the Timeline */
+.sro { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .hrow label { flex: none; white-space: nowrap; }
-.month h3 .mm:empty { display: none; } .month h3 .ubm { margin-left: auto; min-width: 0; padding: 0 6px; font-size: 11px; line-height: 16px; }
 .strip .mgrp .cell.lose .v { color: var(--warn); }
 /* a part of the fold with a switch for its heading: the name at the left of the rule, green while on; the fold's line says On or Off */
 .subl { display: flex; align-items: center; gap: 10px; margin: 4px 0 6px; } .carryg + .subl { margin-top: 8px; } .subl::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
@@ -836,8 +835,9 @@ body:not(.xp) .day.part .ics, body:not(.xp) .day.part .pbag { display: none; }
 /* a compact day has room for the date and one mark: on a payday the bag takes it, from the event icons and from the PTO label (the fill still says PTO) */
 body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after { content: none; } body:not(.xp) .day.pto.pay .top { padding-right: 0; }
 @media (min-width: 901px) { body.xp .day .top { order: -2; } body.xp .pchip { position: static; order: -1; margin: 0 -4px; flex: none; } }
-.day.lose, .day.ahead { box-shadow: inset 0 0 0 2px var(--ovr), inset 0 0 0 3px var(--ovr-on); }
-.legend .lg.ubk { width: auto; height: auto; padding: 1px 3px; border: 1px solid var(--ovr-ed); font: 700 8.5px/1.25 var(--f-data); font-style: normal; background: var(--ovr); color: var(--ovr-on); } .legend .pbag { display: inline-flex; } .legend .pbag .i { width: 14px; height: 14px; }
+.day.ahead { box-shadow: inset 0 0 0 2px var(--ovr), inset 0 0 0 3px var(--ovr-on); }
+.day.lose { box-shadow: inset 0 0 0 2px var(--warn); } .day.lose .pchip.r { background: var(--warn); color: var(--surface); box-shadow: none; }   /* PTO-038 (Lief, chat 92): red, yellow until v2.0.32 */
+.legend .lg.ubk { width: auto; height: auto; padding: 1px 3px; border: 1px solid var(--warn); font: 700 8.5px/1.25 var(--f-data); font-style: normal; background: var(--warn); color: var(--surface); } .legend .pbag { display: inline-flex; } .legend .pbag .i { width: 14px; height: 14px; }
 .pin-pay input[readonly] { cursor: default; }   /* PTO-288 (Lief, chat 63): the payday box is drawn as the rate boxes, set by the cycle or typed */
 .day .mon { font-family: var(--f-data); font-size: 8px; font-weight: 600; letter-spacing: .06em; color: var(--muted); }
 .sumline { display: grid; grid-template-columns: 1fr 1fr; align-content: start; min-height: 82px; gap: 6px 20px; margin-top: 8px; padding: 10px 12px; border-radius: var(--r); background: var(--bg); }
@@ -953,7 +953,8 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); } html { scroll-padding-top: env(safe-area-inset-top, 0px); }   /* PTO-309: from the server's wrapper */
 [hidden]:not([hidden=until-found i]) { display: none !important; }   /* PTO-309: from the server's wrapper; the page was built against it since v0.8.h */
 /* PTO-048 (Lief, chats 90 and 91): the Timeline (pattern 46), in the calendar's pane. One line of day cells in the calendar's own colors, three months to a year across the window; a break
-   rises over it with its label, holidays, events and reminders hang under it on three rows at most; no label covers another (tlPlace cuts them short).
+   rises over it with its label; no label covers another (tlPlace cuts them short). Nothing hangs under the line (Lief, chat 92): a holiday's cell is blue in a break and orange outside one,
+   an important date that is no day off marks the upper half of its cell, and the plan's line of figures names the day the reading line stands on. A click takes that day (PTO-438).
    Months head the pane and stay at its top; under them each plan has its own line of figures (.tlp: the year's totals, then those of the day the reading line stands on) over its track.
    The day itself is in the pane's head, one for every plan (PTO-048, Lief, chat 92). */
 .tl { display: flex; flex-direction: column; height: 100%; min-height: 0; }
@@ -966,6 +967,10 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .tlp .nm { font: 700 15px/1.3 var(--f-display); max-width: 10em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tls { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; } .tls .st { display: flex; align-items: baseline; gap: 5px; white-space: nowrap; }
 .tls .n { font: 600 15px/1.3 var(--f-data); font-variant-numeric: tabular-nums; } .tls .l, .tls .sub { font-size: 12px; font-weight: 600; color: var(--muted); } .tls .st.g .n { color: var(--streak); }
+.tlq { display: flex; align-items: baseline; flex: 1 1 0; min-width: 0; gap: 2px 18px; }
+.tldn { display: flex; align-items: center; gap: 12px; flex: 1 1 0; min-width: 0; height: 20px; align-self: center; overflow: hidden; } .dn { --tc: var(--c-legal); display: inline-flex; align-items: center; gap: 5px; min-width: 0; font-size: 13px; font-weight: 700; white-space: nowrap; } .dn.un { --tc: var(--unsel); } .dn.pers { --tc: var(--c-personal); } .dn.pre { --tc: var(--pre); } .dn.leave { --tc: var(--leave); } .dn.part { --tc: var(--pto); }
+.dn .m { flex: none; display: grid; place-items: center; color: var(--tc); } .dn .m .i { width: 14px; height: 14px; } .dn .m:empty { width: 8px; height: 8px; border-radius: 50%; background: var(--tc); }
+.tlx { flex: 1 1 0; min-width: 0; font-size: 13px; font-weight: 700; color: var(--warn); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tldt { min-width: 96px; font: 700 15px/1.2 var(--f-display); white-space: nowrap; }
 /* the header's toggle: what the calendar's pane shows. The icon pair's box with words, the choice in the selected fill (pattern 47) */
 .vtog { flex: none; display: flex; height: 38px; box-sizing: border-box; border: 1px solid var(--field); border-radius: var(--r); background: var(--surface); overflow: hidden; }
@@ -974,32 +979,29 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .vtog button::after { content: attr(data-w); display: block; height: 0; overflow: hidden; visibility: hidden; font-weight: 700; }
 .tlv { container-type: inline-size; flex: 1 1 auto; min-height: 0; overflow: scroll; scrollbar-width: thin; padding-bottom: 4px; overscroll-behavior: contain; border-top: 1px solid var(--line); background: var(--bg); touch-action: pan-x; user-select: none; -webkit-user-select: none; }
 .tlv.onbar .tlnow { opacity: 0; }   /* PTO-048 (Lief, chat 91): the bar and its 4px of space are the settings row's; over them the reading line goes: the bar moves the year, not the line */
-.tlv.tall { touch-action: pan-x pan-y; } .tlv.pan { cursor: grab; } .tlv.grab { cursor: grabbing; } .tlv:focus-visible { outline-offset: -3px; }
+.tlv.tall { touch-action: pan-x pan-y; } .tlv { cursor: pointer; } .tlv.grab { cursor: grabbing; } .tlv:focus-visible { outline-offset: -3px; }
 .tlc { position: relative; display: flow-root; overflow: clip; } .tlc > svg { position: absolute; left: 0; top: 0; display: block; pointer-events: none; } .tlc > svg .tlhill { pointer-events: auto; } .tlc ol, .tlc ul { list-style: none; margin: 0; padding: 0; }
 .tlmt { position: absolute; padding-left: 11px; font-size: 12px; line-height: 16px; color: var(--muted); white-space: nowrap; }   /* a month's totals, under the plan's figures */
 .tlmo { position: absolute; top: 0; bottom: 0; box-sizing: border-box; border-left: 1px solid var(--line); } .tlmo:nth-child(even), .tlmn:nth-child(even) { background: color-mix(in srgb, var(--surface) 62%, transparent); }
-.tlmh { position: sticky; top: 0; z-index: 2; background: var(--bg); } .tlmn { position: absolute; top: 0; bottom: 0; box-sizing: border-box; padding: 8px 0 0 10px; border-left: 1px solid var(--line); font: 700 15px/1.2 var(--f-display); white-space: nowrap; overflow: hidden; } .tlmn.s { padding-left: 5px; font-size: 13px; }
+.tlmh, .tlp { cursor: default; } .tlmh { position: sticky; top: 0; z-index: 2; background: var(--bg); } .tlmn { position: absolute; top: 0; bottom: 0; box-sizing: border-box; padding: 8px 0 0 10px; border-left: 1px solid var(--line); font: 700 15px/1.2 var(--f-display); white-space: nowrap; overflow: hidden; } .tlmn.s { padding-left: 5px; font-size: 13px; }
 .tlmo:first-child, .tlmn:first-child { border-left: none; }
-.tlday { stroke: none; fill: var(--surface); } .tlday.w { stroke: var(--line); stroke-width: 1; } .tlday.o { fill: var(--off-hatch); } .tlday.h { fill: var(--c-legal); } .tlday.p { fill: var(--pto); } .tlday.e { fill: var(--pre); } .tlday.l { fill: var(--leave); } .tlday.past { opacity: .45; }
+.tlday { stroke: none; fill: var(--surface); } .tlday.w { stroke: var(--line); stroke-width: 1; } .tlday.o { fill: var(--off-hatch); } .tlday.h { fill: var(--c-legal); } .tlday.p { fill: var(--pto); } .tlday.e { fill: var(--pre); } .tlday.l { fill: var(--leave); } .tlday.h.un, .tlday.m.ev.un { fill: var(--unsel); } .tlday.m.ev { fill: var(--c-legal); } .tlday.m.pers { fill: var(--c-personal); } .tlday.past { opacity: .45; }
 .tlhill { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); transition: transform .7s cubic-bezier(.2, .8, .25, 1); } .tlhill.in { transform: none; }
 .tlbar.p { fill: url(#tl-gp); } .tlbar.o { fill: url(#tl-go); } .tlbar.f { fill: url(#tl-gf); } .tlbar.v { fill: var(--ovr); stroke: var(--ovr-ed); stroke-width: 1; } .tlbar.v.thin { stroke: none; }
 #tl-gp stop, #tl-go stop, #tl-gf stop { stop-color: var(--streak); }
-.tlub { position: absolute; z-index: 1; box-sizing: border-box; height: 19px; padding: 0 8px; font-size: 13px; line-height: 17px; text-align: center; } .tlubl rect { fill: var(--ovr); stroke: var(--ovr-ed); stroke-width: 1; }
+.tlubl rect { fill: var(--warn); }
 .tlfl { position: absolute; box-sizing: border-box; --tc: var(--c-legal); opacity: 0; transition: opacity .45s .15s, transform .55s .15s cubic-bezier(.2, .8, .25, 1); } .tlfl.in { opacity: 1; transform: none !important; }
 .tlc.still .tlfl, .tlc.still .tlhill { transition: none; }
 .tlfl::before { content: ""; position: absolute; left: 0; width: 1px; background: var(--tc); opacity: .6; } .tlfl.rt::before { left: auto; right: 0; }
 .tlb { --tc: var(--streak); height: 22px; transform: translateY(12px); } .tlb::before { top: 100%; height: var(--st); } .tlb.over { --tc: var(--ovr-ed); }
 .tlb .bx { display: flex; align-items: baseline; gap: 7px; width: fit-content; max-width: 100%; height: 22px; box-sizing: border-box; padding: 0 8px 0 7px; border-left: 3px solid var(--tc); border-radius: 0 4px 4px 0; background: var(--surface); box-shadow: 0 1px 2px rgba(0, 0, 0, .08), 0 4px 12px rgba(0, 0, 0, .08); line-height: 22px; white-space: nowrap; overflow: hidden; } .tlb.rt .bx { margin-left: auto; border-left: none; border-right: 3px solid var(--tc); border-radius: 4px 0 0 4px; }
 .tlb .t { min-width: 0; font-size: 13px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; } .tlb .w { flex: none; font-size: 12px; color: var(--muted); } .tlb.nd .w { display: none; } .tlb.over .bx { background: var(--ovr); } .tlb.over .bx * { color: var(--ovr-on); }
-.tld { height: 18px; transform: translateY(-8px); } .tld::before { bottom: 0; height: calc(var(--st) + 18px); } .tld.pers { --tc: var(--c-personal); } .tld.ev { --tc: var(--muted); } .tld.pre { --tc: var(--pre); } .tld.leave { --tc: var(--leave); } .tld.part { --tc: var(--pto); }
-.tld .bx { display: flex; align-items: center; gap: 5px; height: 18px; padding-left: 5px; white-space: nowrap; overflow: hidden; } .tld.rt .bx { padding: 0 5px 0 0; justify-content: flex-end; }
-.tld .m { flex: none; display: grid; place-items: center; color: var(--tc); } .tld .m .i { width: 13px; height: 13px; } .tld .m:empty { width: 7px; height: 7px; border-radius: 50%; background: var(--tc); } .tld .t { min-width: 0; font-size: 12px; font-weight: 600; line-height: 18px; overflow: hidden; text-overflow: ellipsis; } .tld .w { flex: none; font-size: 12px; line-height: 18px; color: var(--muted); } .tld.nd .w, .tld.ico .t { display: none; }
 .tlfl.past { filter: saturate(.4); } .tlfl.past.in { opacity: .6; }
 .tlnow { position: absolute; z-index: 3; top: 0; bottom: 0; left: 0; width: 1px; background: var(--ink); opacity: .45; pointer-events: none; will-change: transform; } .tlnow::after { content: ""; position: absolute; left: -5px; top: var(--ty); width: 11px; height: 11px; border-radius: 50%; background: var(--ink); border: 2px solid var(--bg); box-sizing: border-box; }
 .tlr { display: flex; align-items: baseline; gap: 2px 16px; min-height: 20px; padding-left: 18px; border-left: 1px solid var(--line); font-size: 12px; color: var(--muted); white-space: nowrap; } .tlr b { display: inline-block; margin-left: 5px; font: 600 15px/1.3 var(--f-data); color: var(--ink); font-variant-numeric: tabular-nums; } .tlr .ov b { background: var(--ovr); color: var(--ovr-on); border-radius: 4px; }
-@container (max-width: 1000px) { .tlp { column-gap: 12px; } .tls, .tlr { column-gap: 11px; } .tlr { padding-left: 12px; } .tls .st { gap: 4px; } .tlr b { margin-left: 4px; } }
-@container (max-width: 860px) { .tlr { width: 100%; padding: 0; border: none; } }   /* the day's figures take a second line */
-@container (max-width: 640px) { .tlp { padding: 4px 12px; gap: 0 12px; } .tls { display: contents; } .tlr { justify-content: space-between; } .tlr b { min-width: 0 !important; margin-left: 3px; } }
+@container (max-width: 1180px) { .tlp, .tlq { column-gap: 12px; } .tls, .tlr { column-gap: 11px; } .tlr { padding-left: 12px; } .tls .st { gap: 4px; } .tlr b { margin-left: 4px; } }
+@container (max-width: 1080px) { .tlq { flex: 1 0 100%; } .tlr { padding: 0; border: none; } }   /* the day's figures and names take a second line */
+@container (max-width: 640px) { .tlp { padding: 4px 12px; gap: 0 12px; } .tls { display: contents; } .tlq { flex-wrap: wrap; } .tlr { width: 100%; justify-content: space-between; } .tlr b { min-width: 0 !important; margin-left: 3px; } .tldn { flex-basis: 100%; } }
 @media (max-width: 900px) { .tlh { padding: 8px 12px; gap: 8px; } .tlh .ypills { gap: 4px; } .tlh .ypills button { padding-inline: 9px; } .tlh .tlz button:first-child, .tlh .tlz button:last-child { width: 34px; } }
 /* ---- PTO-388 (Lief, chat 84): the settings row, and Country in the header ---- */
 /* The row: PTO Days, Your Schedule, Employer Holidays and PTO Results (PTO Calculations until v2.0.27), four boxes of one height under the header, across both
@@ -1441,8 +1443,8 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
       </div>
       <!-- PTO-048 (Lief, chat 91): the Timeline, in the calendar's place while the header's toggle reads Timeline (a window until v2.0.27). The head holds controls only; each plan's figures stand in a line of its own over its track (#tl-p) -->
       <section class="tl" id="tlsec" aria-label="Timeline" hidden>
-        <div class="tlh"><div class="ypills" id="tl-yp" role="group" aria-label="Year"></div><span class="tldt" id="tl-date"></span><div class="ypills tlz" role="group" aria-label="Zoom"><button type="button" id="tl-out" aria-label="Zoom out" title="Show more of the year (the mouse wheel, a pinch, or the - key)">&minus;</button><button type="button" id="tl-3" title="Three months across the window">3 Months</button><button type="button" id="tl-12" title="The whole year in the window">Year</button><button type="button" id="tl-in" aria-label="Zoom in" title="Show fewer days, larger (the mouse wheel, a pinch, or the + key)">+</button></div></div>
-        <div class="tlv" id="tl-view" tabindex="0" role="region" aria-label="Timeline of the year. The arrow keys move along the days, plus and minus zoom."><div class="tlc" id="tl-c"></div></div>
+        <div class="tlh"><div class="ypills" id="tl-yp" role="group" aria-label="Year"></div><span class="tldt" id="tl-date"></span><span class="tlx" id="tl-exp" role="status"></span><div class="ypills tlz" role="group" aria-label="Zoom"><button type="button" id="tl-out" aria-label="Zoom out" title="Show more of the year (the mouse wheel, a pinch, or the - key)">&minus;</button><button type="button" id="tl-3" title="Three months across the window">3 Months</button><button type="button" id="tl-12" title="The whole year in the window">Year</button><button type="button" id="tl-in" aria-label="Zoom in" title="Show fewer days, larger (the mouse wheel, a pinch, or the + key)">+</button></div></div>
+        <div class="tlv" id="tl-view" tabindex="0" role="region" aria-label="Timeline of the year. The arrow keys move along the days, Enter takes the day as PTO or gives it back, plus and minus zoom."><div class="tlc" id="tl-c"></div></div>
       </section>
     </main>
 
