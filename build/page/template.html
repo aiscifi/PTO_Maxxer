@@ -107,16 +107,17 @@ button, input, select { font: inherit; color: inherit; }
 .mast { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 20px; align-items: center; padding-bottom: 10px; }   /* PTO-405 (Lief, chat 87): no line under the masthead (2px ink until v2.0.o) */
 /* PTO-009: scenario tabs. The segmented look is the holiday-package control's; the swap buttons are Clear all's. */
 /* The row shrinks before it wraps: 80px a tab is the floor, 98px the resting width. Below that the two buttons and the theme toggle drop to a second line. */
-.scn { display: flex; flex: 1 1 240px; max-width: 294px; min-width: 0; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
-.scn .scb { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; flex: 1 1 0; min-width: 0; padding: 4px 6px; border: none; border-left: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer; text-align: left; }
-.scn .scb[hidden] { display: none; }
-.scn .scb:first-child { border-left: none; }
+/* PTO-431, PTO-433 (Lief, chat 92): four plans, two by two; each is a pill that is on or off (pattern 4's selected look) with a pencil at its right that renames it */
+.scn { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.scn .scw { position: relative; display: flex; min-width: 0; min-height: 44px; }
+.scn .scb { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; flex: 1 1 0; min-width: 0; padding: 6px 34px 6px 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--muted); cursor: pointer; text-align: left; }
+.scn .scb[hidden], .scn .sed[hidden] { display: none; }
 .scn .scb:hover { color: var(--ink); background: var(--bg); }
-.scn .scb[aria-pressed="true"] { background: var(--pick); color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
-.scn .scb[aria-pressed="true"] .sn { cursor: text; }
-.scn .scb:focus-visible { outline-offset: -2px; }
-.scn .sn { max-width: 100%; font-size: 12px; font-weight: 700; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.scn .ss { max-width: 100%; font-size: 10px; line-height: 1.25; font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.scn .scb[aria-pressed="true"] { background: var(--pick); color: var(--ink); border-color: transparent; box-shadow: inset 0 0 0 2px var(--ink); }
+.scn .sed { position: absolute; right: 4px; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: none; border-radius: var(--r); background: none; color: var(--muted); cursor: pointer; } .scn .sed:hover { color: var(--ink); } .scn .sed .i { width: 14px; height: 14px; }
+.scn .scb:focus-visible, .scn .sed:focus-visible { outline-offset: -2px; }
+.scn .sn { max-width: 100%; font-size: 13px; font-weight: 700; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.scn .ss { max-width: 100%; font-size: 11px; line-height: 1.25; font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .scn .scb.tgt { color: var(--ink); box-shadow: inset 0 0 0 2px var(--focus); }
 .scn .sname { flex: 1 1 0; width: 0; min-width: 0; padding: 4px 6px; font-size: 12px; font-weight: 700; border: 1px solid var(--focus); background: var(--surface); }
 #scn-reset[data-arm] { background: var(--warn); border-color: var(--warn); }
@@ -653,7 +654,7 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 
 /* PTO-267 (Lief, chat 58): Plans, a subsection of Outputs. The plan tabs keep their segmented look (pattern 11) across the panel;
    Copy to and Reset share the width under them as View and Reset do in PTO Requests (pattern 18). Copy to arms in ink. */
-.plans { margin-top: 0; } .plans .scn { max-width: none; } .plans .scn .scb { padding: 6px 8px; } .plans .actions > .btn { flex: 1 1 0; }
+.plans { margin-top: 0; } .plans .scn { margin-bottom: 10px; } .cmpn { margin: 0 0 10px; } .plans .actions > .btn { flex: 1 1 0; }
 #scn-copy[data-arm] { background: var(--ink); border-color: var(--ink); }
 
 /* personal dates: one at a time; ring + dot on the calendar */
@@ -960,17 +961,17 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .tl { display: flex; flex-direction: column; height: 100%; min-height: 0; }
 @media screen { body.tlon .main { overflow: hidden; padding: 0; scrollbar-gutter: auto; } body.tlon .main > :not(#tlsec) { display: none; } }
 @media print { #tlsec, .vtog { display: none !important; } }
-.tlh { flex: none; display: flex; align-items: center; gap: 6px 20px; flex-wrap: wrap; padding: 10px 14px; }
+.tlh { flex: none; display: flex; align-items: center; gap: 6px 16px; flex-wrap: wrap; padding: 10px 14px; }
 .tlh .ypills { display: flex; gap: 6px; margin: 0; } .tlh .ypills button { padding-inline: 12px; } .tlh .ypills:empty { display: none; } .tlh .tlz { margin-left: auto; } .tlh .tlz button:first-child, .tlh .tlz button:last-child { padding-inline: 0; width: 26px; } .tlh .ypills button:disabled { opacity: .4; cursor: default; }
 /* a plan's line of figures: it stays at the window's left while the year moves under it */
 .tlp { position: sticky; left: 0; z-index: 4; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; padding: 4px 14px; background: var(--surface); border-block: 1px solid var(--line); }
 .tlp .nm { font: 700 15px/1.3 var(--f-display); max-width: 10em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tls { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; } .tls .st { display: flex; align-items: baseline; gap: 5px; white-space: nowrap; }
 .tls .n { font: 600 15px/1.3 var(--f-data); font-variant-numeric: tabular-nums; } .tls .l, .tls .sub { font-size: 12px; font-weight: 600; color: var(--muted); } .tls .st.g .n { color: var(--streak); }
-.tlq { display: flex; align-items: baseline; flex: 1 1 0; min-width: 0; gap: 2px 18px; }
 .tldn { display: flex; align-items: center; gap: 12px; flex: 1 1 0; min-width: 0; height: 20px; align-self: center; overflow: hidden; } .dn { --tc: var(--c-legal); display: inline-flex; align-items: center; gap: 5px; min-width: 0; font-size: 13px; font-weight: 700; white-space: nowrap; } .dn.un { --tc: var(--unsel); } .dn.pers { --tc: var(--c-personal); } .dn.pre { --tc: var(--pre); } .dn.leave { --tc: var(--leave); } .dn.part { --tc: var(--pto); }
 .dn .m { flex: none; display: grid; place-items: center; color: var(--tc); } .dn .m .i { width: 14px; height: 14px; } .dn .m:empty { width: 8px; height: 8px; border-radius: 50%; background: var(--tc); }
-.tlx { flex: 1 1 0; min-width: 0; font-size: 13px; font-weight: 700; color: var(--warn); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dn .t { overflow: hidden; text-overflow: ellipsis; }
+.tlx { flex: 0 1 auto; min-width: 0; font-size: 13px; font-weight: 700; color: var(--warn); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tldt { min-width: 96px; font: 700 15px/1.2 var(--f-display); white-space: nowrap; }
 /* the header's toggle: what the calendar's pane shows. The icon pair's box with words, the choice in the selected fill (pattern 47) */
 .vtog { flex: none; display: flex; height: 38px; box-sizing: border-box; border: 1px solid var(--field); border-radius: var(--r); background: var(--surface); overflow: hidden; }
@@ -978,9 +979,9 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .vtog button:hover { color: var(--ink); } .vtog button[aria-pressed="true"] { background: var(--pick); color: var(--ink); font-weight: 700; } .vtog button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; border-radius: var(--r); }
 .vtog button::after { content: attr(data-w); display: block; height: 0; overflow: hidden; visibility: hidden; font-weight: 700; }
 .tlv { container-type: inline-size; flex: 1 1 auto; min-height: 0; overflow: scroll; scrollbar-width: thin; padding-bottom: 4px; overscroll-behavior: contain; border-top: 1px solid var(--line); background: var(--bg); touch-action: pan-x; user-select: none; -webkit-user-select: none; }
-.tlv.onbar .tlnow { opacity: 0; }   /* PTO-048 (Lief, chat 91): the bar and its 4px of space are the settings row's; over them the reading line goes: the bar moves the year, not the line */
+.tlv.onbar .tlnow, .tlv.onbar .tldot { opacity: 0; }   /* PTO-048 (Lief, chat 91): the bar and its 4px of space are the settings row's; over them the reading line goes: the bar moves the year, not the line */
 .tlv.tall { touch-action: pan-x pan-y; } .tlv { cursor: pointer; } .tlv.grab { cursor: grabbing; } .tlv:focus-visible { outline-offset: -3px; }
-.tlc { position: relative; display: flow-root; overflow: clip; } .tlc > svg { position: absolute; left: 0; top: 0; display: block; pointer-events: none; } .tlc > svg .tlhill { pointer-events: auto; } .tlc ol, .tlc ul { list-style: none; margin: 0; padding: 0; }
+.tlc { position: relative; display: flow-root; overflow: clip; } .tlc section { position: relative; } .tlc section > svg { position: absolute; left: 0; top: 0; display: block; pointer-events: none; } .tlc .tldf { position: absolute; } .tlc section > svg .tlhill { pointer-events: auto; } .tlc ol, .tlc ul { list-style: none; margin: 0; padding: 0; }
 .tlmt { position: absolute; padding-left: 11px; font-size: 12px; line-height: 16px; color: var(--muted); white-space: nowrap; }   /* a month's totals, under the plan's figures */
 .tlmo { position: absolute; top: 0; bottom: 0; box-sizing: border-box; border-left: 1px solid var(--line); } .tlmo:nth-child(even), .tlmn:nth-child(even) { background: color-mix(in srgb, var(--surface) 62%, transparent); }
 .tlmh, .tlp { cursor: default; } .tlmh { position: sticky; top: 0; z-index: 2; background: var(--bg); } .tlmn { position: absolute; top: 0; bottom: 0; box-sizing: border-box; padding: 8px 0 0 10px; border-left: 1px solid var(--line); font: 700 15px/1.2 var(--f-display); white-space: nowrap; overflow: hidden; } .tlmn.s { padding-left: 5px; font-size: 13px; }
@@ -997,12 +998,18 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .tlb .bx { display: flex; align-items: baseline; gap: 7px; width: fit-content; max-width: 100%; height: 22px; box-sizing: border-box; padding: 0 8px 0 7px; border-left: 3px solid var(--tc); border-radius: 0 4px 4px 0; background: var(--surface); box-shadow: 0 1px 2px rgba(0, 0, 0, .08), 0 4px 12px rgba(0, 0, 0, .08); line-height: 22px; white-space: nowrap; overflow: hidden; } .tlb.rt .bx { margin-left: auto; border-left: none; border-right: 3px solid var(--tc); border-radius: 4px 0 0 4px; }
 .tlb .t { min-width: 0; font-size: 13px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; } .tlb .w { flex: none; font-size: 12px; color: var(--muted); } .tlb.nd .w { display: none; } .tlb.over .bx { background: var(--ovr); } .tlb.over .bx * { color: var(--ovr-on); }
 .tlfl.past { filter: saturate(.4); } .tlfl.past.in { opacity: .6; }
-.tlnow { position: absolute; z-index: 3; top: 0; bottom: 0; left: 0; width: 1px; background: var(--ink); opacity: .45; pointer-events: none; will-change: transform; } .tlnow::after { content: ""; position: absolute; left: -5px; top: var(--ty); width: 11px; height: 11px; border-radius: 50%; background: var(--ink); border: 2px solid var(--bg); box-sizing: border-box; }
+.tlnow { position: absolute; z-index: 3; top: 0; bottom: 0; left: 0; transform: translateX(var(--tx, 0)); width: 1px; background: var(--ink); opacity: .45; pointer-events: none; will-change: transform; } .tldot { position: absolute; z-index: 3; left: -5px; width: 11px; height: 11px; border-radius: 50%; background: var(--ink); border: 2px solid var(--bg); box-sizing: border-box; pointer-events: none; transform: translateX(var(--tx, 0)); }
 .tlr { display: flex; align-items: baseline; gap: 2px 16px; min-height: 20px; padding-left: 18px; border-left: 1px solid var(--line); font-size: 12px; color: var(--muted); white-space: nowrap; } .tlr b { display: inline-block; margin-left: 5px; font: 600 15px/1.3 var(--f-data); color: var(--ink); font-variant-numeric: tabular-nums; } .tlr .ov b { background: var(--ovr); color: var(--ovr-on); border-radius: 4px; }
-@container (max-width: 1180px) { .tlp, .tlq { column-gap: 12px; } .tls, .tlr { column-gap: 11px; } .tlr { padding-left: 12px; } .tls .st { gap: 4px; } .tlr b { margin-left: 4px; } }
-@container (max-width: 1080px) { .tlq { flex: 1 0 100%; } .tlr { padding: 0; border: none; } }   /* the day's figures and names take a second line */
-@container (max-width: 640px) { .tlp { padding: 4px 12px; gap: 0 12px; } .tls { display: contents; } .tlq { flex-wrap: wrap; } .tlr { width: 100%; justify-content: space-between; } .tlr b { min-width: 0 !important; margin-left: 3px; } .tldn { flex-basis: 100%; } }
-@media (max-width: 900px) { .tlh { padding: 8px 12px; gap: 8px; } .tlh .ypills { gap: 4px; } .tlh .ypills button { padding-inline: 9px; } .tlh .tlz button:first-child, .tlh .tlz button:last-child { width: 34px; } }
+button.nm { padding: 0; border: none; background: none; color: var(--ink); text-align: left; cursor: pointer; } @media (hover: hover) { button.nm:hover { text-decoration: underline; text-underline-offset: 3px; } } .tlp .n { text-align: right; }
+@container (max-width: 1040px) { .tlp { column-gap: 12px; } .tls, .tlr { column-gap: 11px; } .tlr { padding-left: 12px; } .tls .st { gap: 4px; } .tlr b { margin-left: 4px; } }
+@container (max-width: 880px) { .tlr { flex: 1 0 100%; padding: 0; border: none; } }   /* the day's figures take a second line */
+@container (max-width: 640px) { .tlp { padding: 4px 12px; gap: 0 12px; } .tls { display: contents; } .tlr { justify-content: space-between; } .tlr b { min-width: 0 !important; margin-left: 3px; } }
+/* PTO-433: several plans on, the settings row and the left pane are off; the note says why */
+body.multi .strip > .panel, body.multi .pane > * { opacity: .4; }
+.multin { margin: 10px 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); font-size: 13px; line-height: 1.4; } .multin[hidden], .multin.mph { display: none; }
+@media screen and (max-width: 900px) { body.multi .strip, #multi-n { display: none; } .multin.mph:not([hidden]) { display: block; margin: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); } }
+@media (max-width: 480px) { .scn .ss { white-space: normal; } }
+@media (max-width: 900px) { .tlh { padding: 8px 12px; gap: 8px; } .tldn { order: 9; flex: 1 0 100%; } .tlh .ypills { gap: 4px; } .tlh .ypills button { padding-inline: 9px; } .tlh .tlz button:first-child, .tlh .tlz button:last-child { width: 34px; } }
 /* ---- PTO-388 (Lief, chat 84): the settings row, and Country in the header ---- */
 /* The row: PTO Days, Your Schedule, Employer Holidays and PTO Results (PTO Calculations until v2.0.27), four boxes of one height under the header, across both
    panes. A box keeps its height: a second or third year (PTO Days' groups, Employer Holidays' year lines) scrolls inside it, so with
@@ -1183,6 +1190,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 <symbol id="i-burst" viewBox="0 0 16 16"><path d="M8 1.4l1.5 3.4 3.5-1.3-1.3 3.5 3.4 1.5-3.4 1.5 1.3 3.5-3.5-1.3L8 15.6l-1.5-3.4-3.5 1.3 1.3-3.5L.9 8.5l3.4-1.5L3 3.5l3.5 1.3z" fill="currentColor"/></symbol>
 <symbol id="i-medal" viewBox="0 0 16 16"><path d="M5.2 1.6l1.6 4M10.8 1.6l-1.6 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="10" r="4.1" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="10" r="1.3" fill="currentColor"/></symbol>
 <symbol id="i-ext" viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M13.5 2.5l-6 6M11.5 9.5v3.3c0 .4-.3.7-.7.7H3.2c-.4 0-.7-.3-.7-.7V5.2c0-.4.3-.7.7-.7h3.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>   <!-- PTO-375 (chat 79): opens a new tab -->
+<symbol id="i-pencil" viewBox="0 0 16 16"><path d="M3 13l.7-3L10.600 3.100a1 1 0 0 1 1.400 0l.9.9a1 1 0 0 1 0 1.400L6 12.300z M9.500 4.200l2.300 2.300" fill="none" stroke="currentColor" stroke-width="1.400" stroke-linejoin="round"/></symbol>
 <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2 4h12M2 8h12M2 12h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
 <symbol id="i-sun" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><path d="M8 1.2v1.8M8 13v1.8M1.2 8h1.8M13 8h1.8M3.2 3.2l1.3 1.3M11.5 11.5l1.3 1.3M3.2 12.8l1.3-1.3M11.5 4.5l1.3-1.3"/></g></symbol>
 <symbol id="i-moon" viewBox="0 0 16 16"><path d="M13.8 10.3A6.2 6.2 0 0 1 5.7 2.2a6.2 6.2 0 1 0 8.1 8.1z" fill="currentColor"/></symbol>
@@ -1199,12 +1207,12 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
       <!-- PTO-048 (Lief, chat 91): what the calendar's pane shows -->
       <div class="vtog" id="vtog" role="group" aria-label="View"><button type="button" id="vw-cal" data-w="Calendar" aria-pressed="true" title="Show the calendar">Calendar</button><button type="button" id="vw-tl" data-w="Timeline" aria-pressed="false" title="Show the year in one line: your breaks, the holidays and your totals">Timeline</button></div>
     </div>
-    <div class="mright"><button class="cmpb" id="cmp-b" type="button" aria-haspopup="dialog" title="Your three plans: show one, copy one to another, reset">Compare</button>
+    <div class="mright"><button class="cmpb" id="cmp-b" type="button" aria-haspopup="dialog" title="Your four plans: turn them on or off, name, copy or reset one, compare several">Compare</button>
     <div class="mnav" id="mnav"><button class="nbtn" id="menu-b" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="menu" title="Menu" aria-label="Menu"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button><button class="nbtn" id="theme" type="button"><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg></button>
       <div class="menu" id="menu" hidden>   <!-- PTO-023 (chat 83): the list is the menu; the Privacy and About panes sit beside it, outside role="menu" -->
         <div class="menu-l" role="menu" aria-label="Menu">
-        <button type="button" role="menuitem" id="menu-save" aria-haspopup="dialog" title="Save your three plans and the theme to a file">Save As</button>
-        <button type="button" role="menuitem" id="menu-open" aria-haspopup="dialog" title="Open plans saved to a file; they replace the three plans here">Open</button>
+        <button type="button" role="menuitem" id="menu-save" aria-haspopup="dialog" title="Save your four plans and the theme to a file">Save As</button>
+        <button type="button" role="menuitem" id="menu-open" aria-haspopup="dialog" title="Open plans saved to a file; they replace the plans here">Open</button>
         <button type="button" role="menuitem" id="menu-print" aria-haspopup="dialog" title="The plan as a full-year calendar, to save, share or print">Print</button>   <!-- PTO-400 (Lief, chat 87): the calendar only; HR Request and Event Plan are pills in PTO Calculations -->
         <button type="button" role="menuitem" id="menu-exp" aria-haspopup="dialog" title="Your breaks as a calendar file">Export</button>
         <button type="button" role="menuitem" id="menu-tip" data-href="https://ko-fi.com/ptomaxxer" title="Buy me a coffee on Ko-fi (opens a new tab)">Buy me a Coffee<small>Ko-fi <svg class="i ext" aria-hidden="true"><use href="#i-ext"/></svg></small></button>   <!-- PTO-045 (Lief, chat 79): a plain link to Ko-fi; PTO-375: renamed, the new-tab mark -->
@@ -1214,12 +1222,12 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         </div>
         <div class="mpane pol" id="menu-priv-p" hidden>
         <h3>Privacy Policy</h3>
-    <p>Last updated: December 11, 2026</p>
+    <p>Last updated: December 19, 2026</p>
     <p>This Privacy Policy describes how PTO Maxxer (&ldquo;We&rdquo;, &ldquo;Us&rdquo; or &ldquo;Our&rdquo;), Oregon, United States, handles information when You use the website at ptomaxxer.com (the &ldquo;Service&rdquo;). In short: the Service collects no Personal Data, meaning information that relates to an identified or identifiable person. This Privacy Policy was created with the help of the <a href="https://www.termsfeed.com/privacy-policy-generator/" target="_blank" rel="noopener">Privacy Policy Generator</a>.</p>
     <h3>What We collect</h3>
     <p>Nothing. The Service has no account or sign-in, sets no cookies, and uses no analytics, advertising, web beacons or other tracking. Your plans are worked out in Your browser and are not sent to Us. We do not sell or share Personal Data.</p>
     <h3>What stays on Your device</h3>
-    <p>The page keeps Your three plans and Your theme in Your browser&rsquo;s local storage, so they are there when You return. They never leave Your device and We cannot see them. Clearing this site&rsquo;s data in Your browser removes them. Save As writes a file to Your device and Open reads one back; neither sends anything.</p>
+    <p>The page keeps Your plans and Your theme in Your browser&rsquo;s local storage, so they are there when You return. They never leave Your device and We cannot see them. Clearing this site&rsquo;s data in Your browser removes them. Save As writes a file to Your device and Open reads one back; neither sends anything.</p>
     <h3>Services the page uses</h3>
     <p>Like any website, the Service reaches You through a host, which receives Your IP address and browser details with each request. The page loads nothing from anyone else: its typefaces and PDF library are part of the page.</p>
     <p>Cloudflare, Inc. serves the site and may keep server logs (<a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">its privacy policy</a>).</p>
@@ -1331,6 +1339,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
       </details>
   </div>
 
+  <p class="multin mph" id="multi-p" hidden></p>   <!-- PTO-433: the note on a phone, in the settings row's place -->
   <div class="desk">
     <aside class="left" id="lpane" data-tab="max">
       <div class="ltabs" id="ltabs" role="tablist" aria-label="Left pane">
@@ -1339,6 +1348,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
         <button type="button" role="tab" data-t="events" aria-selected="false" tabindex="-1">Events</button>
         <button type="button" role="tab" data-t="basic" aria-selected="false" tabindex="-1">Advanced</button>   <!-- PTO-388 (Lief, chat 84): Setup until v2.0.b; its first three panels are the settings row -->
       </div>
+      <p class="multin" id="multi-n" role="status" hidden></p>   <!-- PTO-433: while several plans are on -->
       <a class="skip" href="#year" id="skip-lp">Skip to calendar</a>   <!-- PTO-023 (A7): past the tab's panels (Planner's cards: 219 stops) -->
       <div class="pane" data-p="max">
       <!-- PTO-315 (Lief, chat 68): Auto Maxxer and PTO Maxxer are panels of their own, each with its Reset (one panel with folds since PTO-291).
@@ -1443,7 +1453,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
       </div>
       <!-- PTO-048 (Lief, chat 91): the Timeline, in the calendar's place while the header's toggle reads Timeline (a window until v2.0.27). The head holds controls only; each plan's figures stand in a line of its own over its track (#tl-p) -->
       <section class="tl" id="tlsec" aria-label="Timeline" hidden>
-        <div class="tlh"><div class="ypills" id="tl-yp" role="group" aria-label="Year"></div><span class="tldt" id="tl-date"></span><span class="tlx" id="tl-exp" role="status"></span><div class="ypills tlz" role="group" aria-label="Zoom"><button type="button" id="tl-out" aria-label="Zoom out" title="Show more of the year (the mouse wheel, a pinch, or the - key)">&minus;</button><button type="button" id="tl-3" title="Three months across the window">3 Months</button><button type="button" id="tl-12" title="The whole year in the window">Year</button><button type="button" id="tl-in" aria-label="Zoom in" title="Show fewer days, larger (the mouse wheel, a pinch, or the + key)">+</button></div></div>
+        <div class="tlh"><div class="ypills" id="tl-yp" role="group" aria-label="Year"></div><span class="tldt" id="tl-date"></span><div class="tldn" id="tl-names"></div><span class="tlx" id="tl-exp" role="status"></span><div class="ypills tlz" role="group" aria-label="Zoom"><button type="button" id="tl-out" aria-label="Zoom out" title="Show more of the year (the mouse wheel, a pinch, or the - key)">&minus;</button><button type="button" id="tl-3" title="Three months across the window">3 Months</button><button type="button" id="tl-12" title="The whole year in the window">Year</button><button type="button" id="tl-in" aria-label="Zoom in" title="Show fewer days, larger (the mouse wheel, a pinch, or the + key)">+</button></div></div>
         <div class="tlv" id="tl-view" tabindex="0" role="region" aria-label="Timeline of the year. The arrow keys move along the days, Enter takes the day as PTO or gives it back, plus and minus zoom."><div class="tlc" id="tl-c"></div></div>
       </section>
     </main>
@@ -1465,7 +1475,8 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 <dialog class="win wn" id="cmpwin" aria-labelledby="cmpwin-h">
   <div class="win-h"><h2 id="cmpwin-h">Compare</h2><button class="win-x" type="button" aria-label="Close">×</button></div>
   <div class="win-b">
-        <div class="plans"><div class="scn" id="scn" role="group" aria-label="Scenarios"></div><div class="actions"><button class="btn swap" id="scn-copy" type="button" title="Copy this scenario into another one"><span class="sw-a">Copy to…</span><span class="sw-b" aria-hidden="true">Cancel</span></button><button class="btn" id="scn-cmp" type="button" disabled title="Compare plans side by side: coming in 2.0">Compare</button><button class="btn swap" id="scn-reset" type="button" title="Put this scenario back to the defaults"><span class="sw-a">Reset</span><span class="sw-b" aria-hidden="true">Confirm</span></button></div></div>
+        <p class="pnote cmpn">Turn on two or more plans, then Compare stacks them in the Timeline. Copy and Reset work with one plan on.</p>
+        <div class="plans"><div class="scn" id="scn" role="group" aria-label="Plans"></div><div class="actions"><button class="btn swap" id="scn-copy" type="button" title="Copy this plan into another one"><span class="sw-a">Copy to…</span><span class="sw-b" aria-hidden="true">Cancel</span></button><button class="btn" id="scn-cmp" type="button" disabled title="Show the plans that are on together in the Timeline">Compare</button><button class="btn swap" id="scn-reset" type="button" title="Put this plan back to the defaults"><span class="sw-a">Reset</span><span class="sw-b" aria-hidden="true">Confirm</span></button></div></div>
         <div class="start-ask" id="open-ask" hidden><span id="open-askt" role="status"></span><button type="button" class="btn" id="open-ok">Confirm</button></div>   <!-- PTO-328: the Start On ask line, for Open -->
         <div class="toast scn-toast" id="cmp-toast" role="status"></div>
   </div>

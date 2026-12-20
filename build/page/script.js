@@ -2302,7 +2302,18 @@ function tlData(y) {   // what one plan shows in a year
   const brk = segments().filter(x => x.p.some(i => yearOf(i) === y)).map(x => { const hs = names(x), t = brkTitle(x).replace(/ Break$/, "");   // a break titled by its month for want of room (D8) reads its holidays here (Lief, chat 90)
     return { ...x, n: x.b - x.a + 1, od: x.p.filter(over), over: x.p.some(over), hs, title: hs.length && !BRKNAME.get(x.a)?.user && t === monthSpan(x) ? hs.join(" + ") : t }; });
   const free = []; for (let i = y0; i < y1; i++) if (holAt(i) && !brk.some(x => i >= x.a && i <= x.b)) { const [a, b] = streakAround(i); if (b - a > 1 && !free.some(x => x.a === a)) free.push({ a, b, n: b - a + 1 }); }   // a holiday's own long weekend, with no PTO in it
-  return { y, y0, y1, brk, free, over, part: [...PART.keys()].filter(i => !PTO.has(i) && i >= y0 && i < y1), marks: tlMarks(y0, y1), sel: i => brk.some(x => i >= x.a && i <= x.b), AC, pto: nd(ptoDays().filter(i => yearOf(i) === y).reduce((n, i) => n + dayFrac(i), 0)), off: brk.reduce((n, x) => n + x.n, 0) }; }
+  const cls = new Map(), fr = new Map(), pm = Array(12).fill(0), cum = new Map(), ov = new Set(), hm = S.hrs.on ? dayLen() : 1, ub = balance()[y], ut = loseSays(ub); let n = 0;
+  for (let i = y0; i < y1; i++) { cls.set(i, PTO.has(i) ? "p" : PRE.has(i) ? "e" : holAt(i) ? "h" : MAND.has(i) ? "l" : dayOff(i) ? "o" : "w"); if (PTO.has(i)) fr.set(i, 1); else if (PART.has(i)) fr.set(i, PART.get(i).h / lenOf(i));
+    if (over(i)) ov.add(i); if (brk.some(x => i >= x.a && i <= x.b)) n++; cum.set(i, n); pm[dateOf(i).getMonth()] += dayFrac(i); }   // cum: days off in breaks so far
+  return { y, y0, y1, brk, free, over: i => ov.has(i), cls, fr, pm, cum, hrs: S.hrs.on, show: v => numShow(v * hm), ub: ut ? { i: ub.day, t: ut, s: loseAmt(ub), tip: `${useSays(y, ub)}. PTO on or before that day uses the carryover first.` } : null,
+    part: [...PART.keys()].filter(i => !PTO.has(i) && i >= y0 && i < y1).map(i => [i, hrTxt(PART.get(i).h)]), marks: tlMarks(y0, y1), sel: i => brk.some(x => i >= x.a && i <= x.b), AC, pto: nd(ptoDays().filter(i => yearOf(i) === y).reduce((n, i) => n + dayFrac(i), 0)), off: brk.reduce((n, x) => n + x.n, 0) }; }
+// PTO-040 (Lief, chat 92): the plans the Timeline shows, each as tlData gives it: the one the page works on, with the others that are on beside it. Another plan's state is put in
+// place unseen, read, and the page's own put back, all before anything else runs; what was read is kept until that plan or the year changes.
+const TLC = new Map(), tlSettle = d => { try { scnApply(d); } catch (e) { scnApply(null); } prune(); preBuild(); holdSync(); };
+function tlPlans(y) { const own = () => ({ ...tlData(y), k: SCN.cur, name: scnName(SCN.cur) }); if (!scnMany()) return [own()];
+  const key = k => y + JSON.stringify(SCN.list[k].data), miss = [...SCN.on].filter(k => k !== SCN.cur && TLC.get(k)?.key !== key(k)), mine = own();
+  if (miss.length) { const d = snapshot(); try { for (const k of miss) { tlSettle(SCN.list[k].data); TLC.set(k, { key: key(k), D: tlData(y) }); } } finally { tlSettle(d); } }
+  return [...SCN.on].sort().map(k => k === SCN.cur ? mine : { ...TLC.get(k).D, k, name: scnName(k) }); }
 // Labels stand at the right of their stems (at the left where the window ends), on at most `max` rows; no label covers another or a stem. Every label gets a
 // place first, as narrow as `lo` if it must, then widens into the room that is left; one with none joins the next label's hover. it: { x, w } in date order, w the
 // width it wants. Several widths are tried and the one that places the most, then shows the most, is kept.
@@ -2324,49 +2335,56 @@ function tlPlace(it, W, max, lo) { let win = null;
 const tlRoom = (q, L, done, W) => Math.min(W - 4, ...done.filter(d => d.x !== q.x && (d.row === L ? d.e > q.x : d.row > L && d.x > q.x)).map(d => (d.row === L ? Math.min(d.l, d.x) : d.x) - 8)) - q.x;   // the room right of a stem on row L
 // A break over the line is a bar for each of its days, on the day's own cell. A bar's height is the hours off that day: a whole day the full height, a part day
 // its share. PTO days are solid, the days off around them light, the days past the balance yellow (Lief, chat 90).
-function tlBars(a, b, X, gap, base, H, free, over) { let o = ""; for (let i = a; i <= b; i++) { const pt = PTO.has(i) || PART.has(i), h = pt && !PTO.has(i) ? Math.max(4, H * PART.get(i).h / lenOf(i)) : H, w = TL.P - 2 * gap;
-  o += `<rect class="tlbar ${pt ? over(i) ? "v" : "p" : free ? "f" : "o"}${w < 5 ? " thin" : ""}" x="${X(i) + gap}" y="${base - h}" width="${w}" height="${h}" rx="${Math.min(3, w / 3)}"/>`; } return o; }
+function tlBars(D, a, b, X, gap, base, H, free) { let o = ""; for (let i = a; i <= b; i++) { const f = D.fr.get(i), pt = f !== undefined, h = pt && f < 1 ? Math.max(4, H * f) : H, w = TL.P - 2 * gap;
+  o += `<rect class="tlbar ${pt ? D.over(i) ? "v" : "p" : free ? "f" : "o"}${w < 5 ? " thin" : ""}" x="${X(i) + gap}" y="${base - h}" width="${w}" height="${h}" rx="${Math.min(3, w / 3)}"/>`; } return o; }
 const TL_PB = 4, TL_MO = 34, TL_ROW = 27, TL_LAB = 22, TL_LINE = 18, TL_NUM = 44;   // a break's label: one line, TL_LAB high in a row of TL_ROW, never narrower than TL_NUM (Lief, chat 92)
 const tlSpan = (a, b) => a === b ? monDay(a) : dateOf(a).getMonth() === dateOf(b).getMonth() ? `${monDay(a)}–${dateOf(b).getDate()}` : `${monDay(a)} – ${monDay(b)}`;
 const tlUps = (D, X) => D.brk.map(x => { const sub = `${tlSpan(x.a, x.b)} · ${x.p.length} PTO`; return { f: { tip: (x.hs.length ? `\nHolidays: ${x.hs.join(", ")}` : "") + (x.od.length ? `\nPast your balance: ${x.od.map(monDay).join(", ")}` : "") }, b: x, sub, x: (X(Math.max(x.a, TL.a)) + X(Math.min(x.b, TL.b) + 1)) / 2, w: 27 + tlW(TLF.b, x.title) + tlW(TLF.d, sub) }; });
-function tlTrack(D, W, X, top, hill, rowsUp) {   // one plan's line and its breaks over it; returns the parts and the height it takes
+function tlTrack(D, W, X, top, hill, rowsUp, foot) {   // one plan's line and its breaks over it; returns the parts and the height it takes
   const P = TL.P, base = top + rowsUp * TL_ROW + 8 + hill, gap = P > 6 ? 1.5 : P > 2.5 ? .6 : .2;
-  let cells = ""; for (let i = TL.a; i <= TL.b; i++) { const c = PTO.has(i) ? "p" : PRE.has(i) ? "e" : holAt(i) ? "h" : MAND.has(i) ? "l" : dayOff(i) ? "o" : "w", q = isPast(i) ? " past" : "", w = P - 2 * gap, r = P > 6 ? 2 : 1;
+  let cells = ""; for (let i = TL.a; i <= TL.b; i++) { const c = D.cls.get(i), q = isPast(i) ? " past" : "", w = P - 2 * gap, r = P > 6 ? 2 : 1;
     cells += `<rect class="tlday ${c}${c === "h" && !D.sel(i) ? " un" : ""}${q}" x="${X(i) + gap}" y="${base + 4.5}" width="${w}" height="${TL_LINE - 1}" rx="${r}"/>`;
     { const m = D.marks.get(i)?.m; if (m) cells += `<rect class="tlday m ${m}${D.sel(i) ? "" : " un"}${q}" x="${X(i) + gap}" y="${base + 4.5}" width="${w}" height="${TL_LINE / 2 - 1}" rx="${r}"/>`; }   // a holiday in a break is blue, one outside every break orange (Lief, chat 92)
-    if (c === "w" && PART.has(i)) cells += `<rect class="tlday p${q}" x="${X(i) + gap}" y="${base + 4 + TL_LINE / 2}" width="${w}" height="${TL_LINE / 2 - .5}" rx="${r}"/>`; }
-  const hills = [...D.free, ...D.brk].map(x => `<g class="tlhill">${tlBars(Math.max(x.a, TL.a), Math.min(x.b, TL.b), X, gap, base, hill, !x.p, D.over)}<title>${esc(x.p ? `${x.title}: ${monDay(x.a)} – ${monDay(x.b)}, ${plural(x.n, "day")} off, ${plural(x.p.length, "PTO day")}` : `Long weekend: ${monDay(x.a)} – ${monDay(x.b)}, ${plural(x.n, "day")} off, no PTO`)}</title></g>`).join("") + D.part.map(i => `<g class="tlhill">${tlBars(i, i, X, gap, base, hill, false, D.over)}<title>${esc(`Part-day PTO: ${monDay(i)}, ${hrTxt(PART.get(i).h)}`)}</title></g>`).join("");
+    if (c === "w" && D.fr.has(i)) cells += `<rect class="tlday p${q}" x="${X(i) + gap}" y="${base + 4 + TL_LINE / 2}" width="${w}" height="${TL_LINE / 2 - .5}" rx="${r}"/>`; }
+  const hills = [...D.free, ...D.brk].map(x => `<g class="tlhill">${tlBars(D, Math.max(x.a, TL.a), Math.min(x.b, TL.b), X, gap, base, hill, !x.p)}<title>${esc(x.p ? `${x.title}: ${monDay(x.a)} – ${monDay(x.b)}, ${plural(x.n, "day")} off, ${plural(x.p.length, "PTO day")}` : `Long weekend: ${monDay(x.a)} – ${monDay(x.b)}, ${plural(x.n, "day")} off, no PTO`)}</title></g>`).join("") + D.part.map(([i, t]) => `<g class="tlhill">${tlBars(D, i, i, X, gap, base, hill, false)}<title>${esc(`Part-day PTO: ${monDay(i)}, ${t}`)}</title></g>`).join("");
   const up = tlPlace(tlUps(D, X), W, rowsUp, TL_NUM).list.map(q => { const x = q.b, y = base - hill - 8 - TL_ROW * q.row - TL_LAB;
     return `<li class="tlfl tlb${x.over ? " over" : ""}${isPast(x.b) ? " past" : ""}${q.r ? " rt" : ""}${q.w < q.full - 1 ? " nd" : ""}" style="left:${q.l}px;top:${y}px;width:${q.w}px;--st:${base - hill - y - TL_LAB}px"><div class="bx" title="${esc(`${x.title}: ${plural(x.n, "day")} off, ${q.sub}, ${mult(x.n, x.p.length)} per PTO day${q.f.tip}`)}"><span class="t">${esc(x.title)}</span><span class="w">${esc(q.sub)}</span></div></li>`; }).join("");
-  return { svg: hills + cells, up, base, h: base + 4 + TL_LINE + 10 - top }; }
+  return { svg: hills + cells, up, base, h: base + 4 + TL_LINE + foot }; }
 const tlMin = () => $("tl-view").clientWidth / (TL.b - TL.a + 1), tlMax = () => $("tl-view").clientWidth / (NARROW.matches ? 62 : 92);   // the whole year; three months (two on a phone)
+const tlSt = (n, w, c = "") => `<span class="st ${c}"><span class="n">${n}</span><span class="l">${w}</span></span>`;
+// the figures of one day: what the plan has had off, used and left by then
+const tlDay = (D, i) => { const r = D.AC.at.get(i), u = D.hrs ? " hours" : "", w = D.hrs ? 6 : 4; return `<span>Days off <b style="min-width:3ch">${D.cum.get(i)}</b></span>`
+  + (r ? `<span>PTO${u} used <b style="min-width:${w}ch">${D.show(r.used)}</b></span><span class="${r.v < 0 ? "ov" : ""}">PTO${u} left <b style="min-width:${w + 1}ch">${D.show(r.v)}</b></span>` : ""); };
+// a plan's line of figures (Lief, chats 91 and 92): its name, the year's totals as PTO Results counts them, then the day's. While several plans are on the name is a button: that plan alone
+const tlBand = (D, j, many, vw, i) => { const n = D.brk.length, lw = D.free.length ? tlSt(D.free.length, D.free.length === 1 ? "long weekend, no PTO" : "long weekends, no PTO") : "";
+  return `<div class="tlp"${j ? "" : ' id="tl-p"'} style="width:${vw}px;top:${TL_MO}px">` + (many ? `<button type="button" class="nm" title="Show ${esc(D.name)} alone, to change it">${esc(D.name)}</button>` : `<span class="nm">${esc(D.name)}</span>`) + `<div class="tls"${j ? "" : ' id="tl-sum"'}>`
+    + (n || D.pto ? tlSt(D.pto, D.pto === 1 ? "PTO day" : "PTO days") + tlSt(D.off, D.off === 1 ? "day off" : "days off", "g") + tlSt(n, n === 1 ? "break" : "breaks") + (n ? tlSt(mult(D.off, D.pto), "per PTO day") : "") + lw : `<span class="sub">No PTO days in ${D.y} yet.</span>` + lw)
+    + `</div><div class="tlr"${j ? "" : ' id="tl-read"'} title="Up to the day shown above">${tlDay(D, i)}</div></div>`; };
+// the figures of several plans stand in columns: each part takes the width of its widest
+function tlEven(c) { const all = q => [...c.querySelectorAll(".tlp")].map(p => p.querySelector(q)).filter(Boolean), even = es => { const w = Math.max(0, ...es.map(e => e.getBoundingClientRect().width)); for (const e of es) e.style.minWidth = Math.ceil(w) + "px"; };
+  if (c.parentNode.clientWidth <= 640) return; even(all(".nm")); for (let n = 1; n <= 5; n++) { even(all(`.st:nth-child(${n}) .n`)); even(all(`.st:nth-child(${n})`)); } even(all(".tls")); }
 function tlDraw(still) {
-  const v = $("tl-view"), D = TL.D = tlData(TL.y), { y, y0, y1, brk } = D; TL.y0 = y0; TL.y1 = y1; TL.a = y0; TL.b = y1 - 1;   // the year alone, edge to edge: a break that runs over its end is cut there, its label keeps its dates (Lief, chat 92; two days or more of the years beside it until v2.0.31)
- 
+  const v = $("tl-view"), Ds = TL.Ds = tlPlans(TL.y), D = TL.D = Ds.find(x => x.k === SCN.cur), many = Ds.length > 1, { y, y0, y1 } = D; TL.y0 = y0; TL.y1 = y1; TL.a = y0; TL.b = y1 - 1;   // the year alone, edge to edge: a break that runs over its end is cut there, its label keeps its dates (Lief, chat 92)
   const lo = tlMin(), hi = Math.max(lo, tlMax()); TL.P = TL.view === "y" ? lo : TL.view === "3" ? hi : Math.min(hi, Math.max(lo, TL.P)); const P = TL.P, X = TL.X = i => (i - TL.a) * P, W = X(TL.b + 1);
-  const st = (n, w, c = "") => `<span class="st ${c}"><span class="n">${n}</span><span class="l">${w}</span></span>`, lw = D.free.length ? st(D.free.length, D.free.length === 1 ? "long weekend, no PTO" : "long weekends, no PTO") : "", ly = liveYears();
-  // the plan's line of figures (Lief, chats 91 and 92): its name, the year's totals as PTO Results counts them, and tlRead's figures of the day in the pane's head
-  const vw = TL.vw = v.clientWidth, c = $("tl-c"), band = `<div class="tlp" id="tl-p" style="width:${vw}px;top:${TL_MO}px"><span class="nm">${esc(scnName(SCN.cur))}</span><div class="tls" id="tl-sum">`
-    + (brk.length || D.pto ? st(D.pto, D.pto === 1 ? "PTO day" : "PTO days") + st(D.off, D.off === 1 ? "day off" : "days off", "g") + st(brk.length, brk.length === 1 ? "break" : "breaks") + (brk.length ? st(mult(D.off, D.pto), "per PTO day") : "") + lw : `<span class="sub">No PTO days in ${y} yet.</span>` + lw) + `</div><div class="tlq"><div class="tlr" id="tl-read" title="Up to the day shown above"></div><div class="tldn" id="tl-names"></div></div></div>`;
+  const ly = liveYears(), vw = TL.vw = v.clientWidth, c = $("tl-c"), at = TL.r !== null && TL.r >= y0 && TL.r < y1 ? TL.r : y0, bands = Ds.map((d, j) => tlBand(d, j, many, vw, at));
   $("tl-yp").innerHTML = ly.length > 1 ? ly.map(k => `<button type="button" data-y="${k}" aria-pressed="${k === y}">${k}</button>`).join("") : "";
   $("tl-3").setAttribute("aria-pressed", P > hi - .01 && hi > lo); $("tl-12").setAttribute("aria-pressed", P < lo + .01); $("tl-in").disabled = P > hi - .01; $("tl-out").disabled = P < lo + .01; $("tl-3").textContent = NARROW.matches ? "2 Months" : "3 Months";
-  // the rows the whole year needs, the most any zoom does, are kept at every zoom, so the window holds its height
-  { const sx = v.scrollLeft, sy = v.scrollTop; c.innerHTML = band; TL.ph = $("tl-p").offsetHeight; v.scrollLeft = sx; v.scrollTop = sy; }
-  const XY = i => (i - TL.a) * lo, MH = TL_MO + TL.ph + 24, room = v.clientHeight - TL_PB, rows = (n, it, w) => Math.max(1, tlPlace(it(D, XY), vw, n, w).rows, tlPlace(it(D, X), W, n, w).rows), most3 = room < 330 ? 2 : 3;
-  const rowsUp = rows(most3, tlUps, TL_NUM), hill = Math.max(40, Math.min(180, room - MH - 8 - 4 - TL_LINE - 10 - rowsUp * TL_ROW));
-  const tr = tlTrack(D, W, X, MH, hill, rowsUp), H = Math.max(MH + tr.h, room);
+  { const sx = v.scrollLeft, sy = v.scrollTop; c.innerHTML = bands.join(""); if (many) tlEven(c); TL.ph = Math.max(...[...c.children].map(e => e.offsetHeight)); v.scrollLeft = sx; v.scrollTop = sy; }
+  // the rows the whole year needs, the most any zoom does, are kept at every zoom, so the window holds its height. Several plans share it, two rows of labels at most each, and scroll where they do not fit
+  const XY = i => (i - TL.a) * lo, room = v.clientHeight - TL_PB, most = many || room < 330 ? 2 : 3, top = TL.ph + (many ? 2 : 24), foot = many ? 6 : 10, rows = Ds.map(d => Math.max(1, tlPlace(tlUps(d, XY), vw, most, TL_NUM).rows, tlPlace(tlUps(d, X), W, most, TL_NUM).rows));
+  const hill = Math.max(many ? 30 : 40, Math.min(180, Math.floor((room - TL_MO - rows.reduce((n, k) => n + top + k * TL_ROW + 8 + 4 + TL_LINE + foot, 0)) / Ds.length)));
+  const trs = Ds.map((d, j) => tlTrack(d, W, X, top, hill, rows[j], foot)), H = Math.max(TL_MO + trs.reduce((n, t) => n + t.h, 0), room), cw = Math.max(P, 4);
   // PTO-038 (Lief, chat 92): carryover not used by its date: a red line down to the day; the pane's head says it while the reading line is on it (tlRead)
-  const ub = balance()[y], ut = loseSays(ub), ux = ut ? X(ub.day) + P / 2 : 0, uy = TL_MO + TL.ph, cw = Math.max(P, 4); TL.ub = ut ? { i: ub.day, t: NARROW.matches ? loseAmt(ub) : ut, tip: `${useSays(y, ub)}. PTO on or before that day uses the carryover first.` } : null;
-  const us = ut ? `<g class="tlubl"><rect x="${ux - 2}" y="${uy}" width="4" height="${tr.base + 4 - uy}"/><rect x="${ux - cw / 2}" y="${tr.base + 2.5}" width="${cw}" height="${TL_LINE + 3}" rx="2"/></g>` : "";
-  let mo = "", mh = "", mt = ""; for (let d = dateOf(TL.a), m = new Date(d.getFullYear(), d.getMonth(), 1); ; m = new Date(m.getFullYear(), m.getMonth() + 1, 1)) {
-    const my = m.getFullYear(), mm = m.getMonth(), a = Math.max(TL.a, dayIndex(my, mm, 1)), b = Math.min(TL.b + 1, dayIndex(my, mm + 1, 1)), w = (b - a) * P; if (a > TL.b) break;
-    const off = brk.reduce((n, x) => n + Math.max(0, Math.min(x.b + 1, b) - Math.max(x.a, a)), 0), pn = nd(ptoDays().filter(i => i >= a && i < b).reduce((n, i) => n + dayFrac(i), 0)), mw = 28 * P, N = mw > 94 ? MNAMES[mm] : mw > 42 ? MSH[mm] : MSH[mm][0], at = `style="left:${X(a)}px;width:${w}px"`;
-    mo += `<div class="tlmo" ${at}></div>`; mh += `<b class="tlmn${mw < 94 ? " s" : ""}" ${at}>${N}</b>`;
-    if ((off || pn) && mw > 90) mt += `<div class="tlmt" style="left:${X(a)}px;top:${TL_MO + TL.ph + 6}px">${off ? `${off} off` : ""}${off && pn ? " · " : ""}${pn ? pn + " PTO" : ""}</div>`; }
+  const us = (d, t) => { if (!d.ub) return ""; const x = X(d.ub.i) + P / 2; return `<g class="tlubl"><rect x="${x - 2}" y="${TL.ph}" width="4" height="${t.base + 4 - TL.ph}"/><rect x="${x - cw / 2}" y="${t.base + 2.5}" width="${cw}" height="${TL_LINE + 3}" rx="2"/></g>`; };
+  let mo = "", mh = "", mt = ""; for (let mm = 0; mm < 12; mm++) { const a = dayIndex(y, mm, 1), b = dayIndex(y, mm + 1, 1), mw = 28 * P, N = mw > 94 ? MNAMES[mm] : mw > 42 ? MSH[mm] : MSH[mm][0], w = `style="left:${X(a)}px;width:${(b - a) * P}px"`;
+    mo += `<div class="tlmo" ${w}></div>`; mh += `<b class="tlmn${mw < 94 ? " s" : ""}" ${w}>${N}</b>`; if (many || mw <= 90) continue;
+    const off = D.brk.reduce((n, x) => n + Math.max(0, Math.min(x.b + 1, b) - Math.max(x.a, a)), 0), pn = nd(D.pm[mm]);   // the months' totals, for one plan
+    if (off || pn) mt += `<div class="tlmt" style="left:${X(a)}px;top:${TL_MO + TL.ph + 6}px">${off ? `${off} off` : ""}${off && pn ? " · " : ""}${pn ? pn + " PTO" : ""}</div>`; }
   const g = (id, p, q) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity="${p}"/><stop offset="1" stop-opacity="${q}"/></linearGradient>`;
-  c.style.cssText = `width:${W}px;height:${H}px;--ty:${tr.base + 4 + TL_LINE / 2 - 5}px`; c.classList.toggle("still", !!still);
-  c.innerHTML = `<div aria-hidden="true">${mo}</div><div aria-hidden="true">${mt}</div><div class="tlmh" aria-hidden="true" style="height:${TL_MO}px">${mh}</div>${band}<svg width="${W}" height="${H}" aria-hidden="true"><defs>${g("tl-gp", 1, .72)}${g("tl-go", .5, .24)}${g("tl-gf", .26, .1)}</defs>${tr.svg}${us}</svg><div class="tlnow" id="tl-now"></div><ol aria-label="Breaks">${tr.up}</ol><ul class="sro" aria-label="Holidays, events and reminders">${[...D.marks].sort((p, q) => p[0] - q[0]).map(([i, o]) => `<li>${monDay(i)}: ${esc(o.l.map(x => x.n).join(", "))}</li>`).join("")}</ul>`;
-  TL.off = new Map(); let n = 0; for (let i = y0; i < y1; i++) { if (brk.some(x => i >= x.a && i <= x.b)) n++; TL.off.set(i, n); }   // days off in breaks so far
+  c.style.width = W + "px"; c.style.height = H + "px"; c.classList.toggle("still", !!still);
+  c.innerHTML = `<div aria-hidden="true">${mo}</div><div aria-hidden="true">${mt}</div><div class="tlmh" aria-hidden="true" style="height:${TL_MO}px">${mh}</div><svg class="tldf" width="0" height="0" aria-hidden="true"><defs>${g("tl-gp", 1, .72)}${g("tl-go", .5, .24)}${g("tl-gf", .26, .1)}</defs></svg>`
+    + Ds.map((d, j) => `<section data-k="${d.k}" aria-label="${esc(d.name)}" style="height:${trs[j].h}px">${bands[j]}<svg width="${W}" height="${trs[j].h}" aria-hidden="true">${trs[j].svg}${us(d, trs[j])}</svg><i class="tldot" style="top:${trs[j].base + 4 + TL_LINE / 2 - 5}px"></i><ol aria-label="Breaks">${trs[j].up}</ol><ul class="sro" aria-label="Holidays, events and reminders">${[...d.marks].sort((p, q) => p[0] - q[0]).map(([i, o]) => `<li>${monDay(i)}: ${esc(o.l.map(x => x.n).join(", "))}</li>`).join("")}</ul></section>`).join("") + `<div class="tlnow" id="tl-now"></div>`;
+  if (many) tlEven(c); TL.rd = [...c.querySelectorAll(".tlr")];
   { const tall = v.clientHeight - TL_PB < H - 1; v.classList.toggle("tall", tall); v.classList.toggle("pan", tall || W > v.clientWidth + 1); }
   const its = c.querySelectorAll(".tlb, .tlhill"); TL.io?.disconnect(); if (still) { for (const e of its) e.classList.add("in"); return; }
   TL.io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add("in"); TL.io.unobserve(e.target); } }, { root: v, rootMargin: "200% -24px 200% 400px" }); for (const e of its) TL.io.observe(e);
@@ -2374,15 +2392,18 @@ function tlDraw(still) {
 // The line stands on one day and the plan's figures give that day's totals. It follows the mouse; the arrow keys move it; on a swipe it crosses the window with the year.
 function tlRead() { const v = $("tl-view"), mx = v.scrollWidth - v.clientWidth, N = TL.y1 - TL.y0, cl = i => Math.min(TL.y1 - 1, Math.max(TL.y0, i));
   if (TL.mx !== null) TL.r = cl(TL.a + Math.floor((v.scrollLeft + TL.mx) / TL.P)); else if (TL.swipe && mx > 1) TL.r = cl(TL.y0 + Math.floor(v.scrollLeft / mx * N)); const i = TL.r;
-  $("tl-now").style.transform = `translateX(${TL.X(i) + TL.P / 2}px)`;
-  const r = TL.D.AC.at.get(i), d = dateOf(i), u = S.hrs.on ? " hours" : "", w = S.hrs.on ? 6 : 4;
+  $("tl-c").style.setProperty("--tx", `${TL.X(i) + TL.P / 2}px`); const d = dateOf(i), many = TL.Ds.length > 1;
   $("tl-date").textContent = `${DAYNAMES[d.getDay()]}, ${MSH[d.getMonth()]} ${d.getDate()}`;   // one for every plan, in the pane's head (Lief, chat 92)
-  { const u = TL.ub, on = u && Math.abs(u.i - i) * TL.P <= 3, e = $("tl-exp"), t = on ? u.t : ""; if (e.textContent !== t) { e.textContent = t; e.title = on ? u.tip : ""; } }   // the line is 4px wide: over any of it counts
-  { const o = TL.D.marks.get(i), un = !TL.D.sel(i); $("tl-names").innerHTML = o ? o.l.map(x => `<span class="dn ${x.cls}${un ? " un" : ""}"><span class="m">${x.ic ? svgIcon(x.ic) : ""}</span>${esc(x.n)}</span>`).join("") : ""; $("tl-names").title = o ? o.l.map(x => x.n).join(", ") : ""; }
-  $("tl-read").innerHTML = `<span>Days off <b style="min-width:3ch">${TL.off.get(i)}</b></span>` + (r ? `<span>PTO${u} used <b style="min-width:${w}ch">${bal(r.used)}</b></span><span class="${r.v < 0 ? "ov" : ""}">PTO${u} left <b style="min-width:${w + 1}ch">${bal(r.v)}</b></span>` : ""); }
+  { const us = TL.Ds.filter(D => D.ub && Math.abs(D.ub.i - i) * TL.P <= 3), e = $("tl-exp"), t = us.map(D => (many ? D.name + ": " : "") + (NARROW.matches ? D.ub.s : D.ub.t)).join("; "); if (e.textContent !== t) { e.textContent = t; e.title = us.map(D => (many ? D.name + ": " : "") + D.ub.tip).join("\n"); } }   // the line is 4px wide: over any of it counts
+  // the day's names, once for every plan (Lief, chat 92): blue where a plan has the day in a break, orange where none has; what only some plans hold of their own (a reminder, Blackout Dates) says whose it is
+  { const N = new Map(); for (const D of TL.Ds) for (const x of D.marks.get(i)?.l || []) { const o = N.get(x.n) || { x, un: true, who: [] }; o.who.push(D.name); if (D.sel(i)) o.un = false; N.set(x.n, o); }
+    const l = [...N.values()].map(o => ({ ...o, n: o.x.n + (o.x.cls !== "hol" && o.who.length < TL.Ds.length ? ` (${o.who.join(", ")})` : "") }));
+    $("tl-names").innerHTML = l.map(o => `<span class="dn ${o.x.cls}${o.un ? " un" : ""}"><span class="m">${o.x.ic ? svgIcon(o.x.ic) : ""}</span><span class="t">${esc(o.n)}</span></span>`).join(""); $("tl-names").title = l.map(o => o.n).join(", "); }
+  TL.rd.forEach((e, j) => { e.innerHTML = tlDay(TL.Ds[j], i); }); }
 // PTO-438 (Lief, chat 92): a press on the day the reading line stands on is a press on that day of the calendar: PTO, or no longer PTO. A year the calendar does not show is put on
 // it first, so that PTO Balance and PTO Maxxer show what was taken; with a starting date the other years stay view only, as they are there.
-function tlPick() { const i = TL.r; if (i === null || i < TL.y0 || i >= TL.y1) return; if (ST === null && !YS.has(yearOf(i)) && isWork(i)) yearPick(yearOf(i)); dayPick(i, !YS.has(yearOf(i))); }
+// With several plans on, it is the plan whose track was pressed that takes the day: the page works on that plan from then on.
+function tlPick(k = SCN.cur) { const i = TL.r; if (i === null || i < TL.y0 || i >= TL.y1) return; if (k !== SCN.cur) { scnKeep(); scnGo(k); } if (ST === null && !YS.has(yearOf(i)) && isWork(i)) yearPick(yearOf(i)); dayPick(i, !YS.has(yearOf(i))); }
 const tlTo = i => { const v = $("tl-view"); v.scrollLeft = TL.X(i) + TL.P / 2 - v.clientWidth / 2; };
 // Zoom: k times closer (or a view, "3" or "y"), the day at px (from the view's left edge) keeping its place
 function tlZoom(k, px) { const v = $("tl-view"), at = px ?? (TL.r !== null && TL.X(TL.r) >= v.scrollLeft && TL.X(TL.r) <= v.scrollLeft + v.clientWidth ? TL.X(TL.r) - v.scrollLeft : v.clientWidth / 2), day = (v.scrollLeft + at) / TL.P, was = TL.P;
@@ -2400,7 +2421,7 @@ function tlSync() { if (!TLON || TL.q) return; TL.q = requestAnimationFrame(() =
   if (fresh || y !== TL.y) { TL.y = y; tlShow(); } else tlAgain();
   if (g !== null && g >= TL.y0 && g < TL.y1) { TL.mx = null; TL.swipe = false; TL.r = g; const v = $("tl-view"); v.scrollTo({ left: TL.X(g) + TL.P / 2 - v.clientWidth / 2, behavior: "smooth" }); tlRead(); } }); }
 // PTO-048 (Lief, chat 91): the header's toggle. The Timeline takes the calendar's pane (on a phone the Calendar tab, which reads Timeline); the page opens on the calendar.
-function setView(tl) { const m = document.querySelector(".main"); if (tl !== TLON) { if (tl) TL.top = m.scrollTop; TLON = tl; hrPopShut(); $("key-b").getAttribute("aria-expanded") === "true" && $("key-b").click();
+function setView(tl) { const m = document.querySelector(".main"); if (tl !== TLON) { if (tl) TL.top = m.scrollTop; TLON = tl; hrPopShut(); scnMulti(); $("key-b").getAttribute("aria-expanded") === "true" && $("key-b").click();
     document.body.classList.toggle("tlon", tl); $("tlsec").hidden = !tl; $("vw-cal").setAttribute("aria-pressed", !tl); $("vw-tl").setAttribute("aria-pressed", tl); $("ltabs").querySelector('[data-t="cal"]').textContent = tl ? "Timeline" : "Calendar"; }
   goPane0(); if (tl) tlSync(); else m.scrollTop = TL.top || 0; }
 const goPane0 = () => { if (NARROW.matches) goPane("cal"); };
@@ -2422,10 +2443,11 @@ $("vw-cal").addEventListener("click", () => setView(false)); $("vw-tl").addEvent
   v.addEventListener("touchmove", ev => { if (!pin || ev.touches.length !== 2) return; ev.preventDefault(); const d = gap(ev), x = mid(ev); if (Math.abs(d / pin.d - 1) < .015) return; const k = d / pin.d; pin.d = d; tlZoom(k, x); }, { passive: false });
   v.addEventListener("touchend", ev => { if (ev.touches.length < 2) pin = null; }); v.addEventListener("gesturestart", ev => ev.preventDefault());
   // a click takes the day under the line; a tap puts the line on a day, and a tap on the line takes that day. Not after a drag, nor on the months, a plan's line of figures or the bars.
-  v.addEventListener("click", ev => { const was = slid, el = document.elementFromPoint(ev.clientX, ev.clientY); slid = false; if (was || onBar(ev) || !el || el.closest(".tlmh, .tlp")) return;
+  v.addEventListener("click", ev => { const was = slid, nm = ev.target.closest?.("button.nm"), el = nm || document.elementFromPoint(ev.clientX, ev.clientY), se = el?.closest("section[data-k]"); slid = false; if (was || !el) return;
+    if (el.closest("button.nm")) return scnShow(+se.dataset.k); if (onBar(ev) || !se || el.closest(".tlp")) { if (se || onBar(ev) || TL.Ds.length > 1 || el.closest(".tlmh")) return; }
     if (ev.pointerType === "touch") { TL.swipe = false; const x = v.scrollLeft + px(ev); if (Math.abs(x - TL.X(TL.r) - TL.P / 2) > Math.max(TL.P / 2, 10)) { TL.r = Math.min(TL.y1 - 1, Math.max(TL.y0, TL.a + Math.floor(x / TL.P))); return tlRead(); } }
-    tlPick(); });
-  v.addEventListener("keydown", ev => { const k = ev.key; if (ev.ctrlKey || ev.metaKey || ev.altKey) return; if (k === "+" || k === "=") { ev.preventDefault(); return tlZoom(1.5); } if (k === "-") { ev.preventDefault(); return tlZoom(1 / 1.5); } if (k === "Enter" || k === " ") { ev.preventDefault(); return tlPick(); }
+    tlPick(se ? +se.dataset.k : undefined); });
+  v.addEventListener("keydown", ev => { const k = ev.key; if (ev.ctrlKey || ev.metaKey || ev.altKey) return; if (k === "+" || k === "=") { ev.preventDefault(); return tlZoom(1.5); } if (k === "-") { ev.preventDefault(); return tlZoom(1 / 1.5); } if (k === "Enter" || k === " ") { if (ev.target !== v) return; ev.preventDefault(); return TL.Ds.length > 1 ? undefined : tlPick(); }
     const st = { ArrowRight: 1, ArrowLeft: -1, PageDown: 30, PageUp: -30, Home: -999, End: 999 }[k]; if (!st) return; ev.preventDefault(); TL.mx = null; TL.swipe = false; TL.r = Math.min(TL.y1 - 1, Math.max(TL.y0, TL.r + st)); const x = TL.X(TL.r); if (x < v.scrollLeft + 24 || x > v.scrollLeft + v.clientWidth - 24) tlTo(TL.r); tlRead(); });
   let was = ""; new ResizeObserver(() => { const k = v.clientWidth + "x" + v.clientHeight; if (k === was) return; was = k; if (TLON && TL.y !== null && v.clientWidth) tlSync(); }).observe(v); }   // the window, the left pane's edge, its handle
 $("title-a").addEventListener("click", ev => { ev.preventDefault(); location.reload(); });   // PTO-401 (Lief, chat 87): reload where the page is served
@@ -2944,20 +2966,20 @@ function baseChanged() { ptoChanged(); }   // the cards are built inside ptoChan
 function filtersChanged() { ptoChanged(); renderTree(); }   // what is shown decides the anchors, so the holders are settled again; renderSum: a break is named from what is shown (PTO-139)
 
 // ---------- scenarios (PTO-009) ----------
-// Three scenarios, drawn as tabs in the header. Each is a whole plan: PTO days per year, the weekly
+// Four scenarios, the plans of the Compare window. Each is a whole plan: PTO days per year, the weekly
 // schedule, the holiday rows, the PTO days, break names, reminders and the picks in PTO Maxxer.
 // There is no save step and no restore step. What is on screen IS the current scenario and is
 // written to this browser's localStorage after every change; switching tabs writes the one being
 // left and draws the other, so nothing is ever loaded on top of unsaved work. Two actions overwrite
-// another scenario: "Copy to", which takes two deliberate clicks, and Open (the menu), which replaces all
-// three and asks for a Confirm when any holds data (PTO-328).
+// another scenario: "Copy to", which takes two deliberate clicks, and Open (the menu), which replaces them
+// all and asks for a Confirm when any holds data (PTO-328).
 // Column widths, open panels and the calendar categories are form, not substance, and are not part
 // of a scenario. The theme is kept once, for the page. The storage key carries the calendar's
 // years, and so does the stored object, so a later year window starts clean instead of misreading
 // day numbers saved under this one.
 const SCN_KEY = "pto-planner.scenarios.v1." + YEARS.join("-");
-const SCN_NAMES = ["Plan A", "Plan B", "Plan C"];
-const SCN = { cur: 0, arm: false, last: "", list: SCN_NAMES.map(() => ({ name: null, data: null, sum: null })) };
+const SCN_NAMES = ["Plan A", "Plan B", "Plan C", "Plan D"];   // PTO-431 (Lief, chat 91): four, the most common family
+const SCN = { cur: 0, on: new Set([0]), arm: false, last: "", list: SCN_NAMES.map(() => ({ name: null, data: null, sum: null })) };
 const SCN_BTN = [];
 let SCN_DEFAULT = "";
 const scnName = k => SCN.list[k].name || SCN_NAMES[k];
@@ -2983,7 +3005,7 @@ function snapshot() {
 }
 // Draw a stored scenario, or the defaults when it holds nothing. Everything read from storage is
 // checked on the way in: a damaged entry costs that entry, never the page.
-function applyScenario(d) {
+function scnApply(d) {   // the state alone, nothing drawn: tlPlans reads the other plans through it
   const def = JSON.parse(SCN_DEFAULT), arr = v => Array.isArray(v) ? v : [], obj = v => v && typeof v === "object" ? v : {};
   d = obj(d || def);
   const wk = Array.isArray(d.weekOff) ? d.weekOff : def.weekOff, bank = obj(d.bank), grant = obj(d.grant);
@@ -3022,7 +3044,7 @@ function applyScenario(d) {
   if (LEAF.size) { const was = [...BY_ID.values()].map(e => [e, e.tier]); LEAF.clear(); for (const [e, t] of was) t === e.t0 ? EVS.delete(e.id) : EVS.set(e.id, t); }   // PTO-177: a subcategory no longer holds a state
   S.st = typeof cal.st === "string" && ST_BY[cal.st] ? cal.st : ""; STD.clear();   // PTO-185: the state, and its days that are ticked
   if (S.st) for (const r of arr(cal.sd)) if (Array.isArray(r) && stFree().some(d => d.i === r[0] && d.e.id === r[1])) STD.set(r[0], r[1]);
-  STPREV = null; SADD = STD.size > 0 || (!!S.st && pkgOf() === "st");   // PTO-293: a plan with the state's days ticked reads as added
+  SADD = STD.size > 0 || (!!S.st && pkgOf() === "st");   // PTO-293: a plan with the state's days ticked reads as added
   offBuild(true);   // PTO-190: the days the Official events make days off
   PRE.clear(); for (const i of arr(d.pre)) if (Number.isInteger(i) && inRange(i)) PRE.add(i);
   PRENAME.clear(); for (const e of arr(d.prename)) if (Array.isArray(e) && Number.isInteger(e[0]) && typeof e[1] === "string") PRENAME.set(e[0], e[1].slice(0, 40));
@@ -3056,12 +3078,15 @@ function applyScenario(d) {
   PERS.sort((a, b) => a.m - b.m || a.d - b.d);
   BRKNAME.clear(); for (const e of arr(d.brk)) if (Array.isArray(e) && e[1] && typeof e[1].name === "string")
     BRKNAME.set(e[0], { name: e[1].name, days: arr(e[1].days).slice(), user: !!e[1].user, pers: !!e[1].pers });
-  AUTOUNDO = null; STPREV = null;   // PTO-244: the state schedule's way back belongs to the plan it was taken in
+}
+function applyScenario(d) {
+  scnApply(d); AUTOUNDO = null; STPREV = null;   // PTO-244: the state schedule's way back belongs to the plan it was taken in
   candDays = new Set();
   viewYears(ST !== null ? [startYear()] : [...YS]); selDay = homeDay(); PGL.clear(); KEEP.clear(); prune(); renderStart(); renderSchedule(); ptoChanged(); filtersChanged(); requestAnimationFrame(startShow);
 }
-const scnSerial = () => JSON.stringify({ v: 1, years: YEARS, cur: SCN.cur, theme: ROOT.dataset.theme || null, list: SCN.list });
-// PTO-240: another tab of the page may have changed the other two plans since this one last read them, so the stored
+const scnSerial = () => JSON.stringify({ v: 1, years: YEARS, cur: SCN.cur, on: [...SCN.on].sort(), theme: ROOT.dataset.theme || null, list: SCN.list });
+const scnAt = o => { SCN.cur = Number.isInteger(o.cur) && SCN.list[o.cur] ? o.cur : 0; SCN.on = new Set([SCN.cur, ...(Array.isArray(o.on) ? o.on.filter(k => Number.isInteger(k) && SCN.list[k]) : [])]); };   // which plan is worked on, and which are on
+// PTO-240: another tab of the page may have changed the other plans since this one last read them, so the stored
 // list is read first and only the plan on screen (with the theme and which plan shows) is written over it.
 const scnStored = () => { let o = null; try { o = JSON.parse(localStorage.getItem(SCN_KEY)); } catch (e) { o = null; } return o && o.v === 1 && Array.isArray(o.list) ? o : null; };
 function scnTake(L, s) {
@@ -3072,10 +3097,10 @@ function scnTake(L, s) {
 }
 // A tab writes only when its own part changed (the plan on screen, its name, which plan shows, the theme), so a tab that
 // only redrew another tab's change never writes it back.
-const scnMine = () => JSON.stringify([SCN.cur, SCN.list[SCN.cur], ROOT.dataset.theme || null]);
-function scnWrite() {
-  if (scnMine() === SCN.last) return;
-  const o = scnStored(); if (o) SCN.list.forEach((L, k) => { if (k !== SCN.cur) scnTake(L, o.list[k]); });
+const scnMine = () => JSON.stringify([SCN.cur, [...SCN.on].sort(), SCN.list[SCN.cur], ROOT.dataset.theme || null]);
+function scnWrite(nk) {   // nk: a plan renamed here, which need not be the one on screen: its name is this tab's
+  if (nk === undefined && scnMine() === SCN.last) return;
+  const o = scnStored(), nm = nk === undefined ? null : SCN.list[nk].name; if (o) SCN.list.forEach((L, k) => { if (k !== SCN.cur) scnTake(L, o.list[k]); }); if (nk !== undefined) SCN.list[nk].name = nm;
   SCN.last = scnMine();
   try { localStorage.setItem(SCN_KEY, scnSerial()); } catch (e) {}
 }
@@ -3093,7 +3118,7 @@ function scnLoad() {
   try { o = raw && JSON.parse(raw); } catch (e) { o = null; }
   if (!o || o.v !== 1 || !Array.isArray(o.list)) return;
   SCN.list.forEach((L, k) => { scnTake(L, o.list[k]); if (L.data && L.data.hrs && L.data.hrs.on) L.data.hrs.on = false; });   // Lief, chat 90: the page opens in Days; figures typed in hours stay as typed (H2)
-  SCN.cur = [0, 1, 2].includes(o.cur) ? o.cur : 0;
+  scnAt(o);
   if (o.theme === "dark" || o.theme === "light") { ROOT.dataset.theme = o.theme; paintTheme(); }
 }
 // PTO-204 (Lief, chat 59): a plan tab counts the years shown. The sum keeps each year's PTO days and days off (a break's
@@ -3113,20 +3138,35 @@ const sumShown = S => { if (!S.y) return S; let pto = 0, off = 0; for (const k o
 // The tabs are built once and repainted in place, so a repaint never takes focus or a half-typed name.
 function paintTabs() {
   SCN_BTN.forEach((b, k) => {
-    const L = SCN.list[k], on = k === SCN.cur, tgt = SCN.arm && !on;
+    const L = SCN.list[k], on = SCN.on.has(k), tgt = SCN.arm && k !== SCN.cur, many = SCN.on.size > 1;
     const sub = tgt ? (L.data ? "Replace" : "Copy here") : !L.data ? "Empty" : L.sum ? `${plural(sumShown(L.sum).pto, "PTO day")} used · ${plural(sumShown(L.sum).off, "day")} off` : "Saved";
     const tip = tgt ? `Copy ${scnName(SCN.cur)} into ${scnName(k)}${L.data ? ", replacing what it holds" : ""}`
-      : on ? `${scnName(k)}, showing now. Click to rename` : `Show ${scnName(k)}`;
+      : on ? many ? `Turn ${scnName(k)} off` : `${scnName(k)}, showing now. Click to rename` : `Turn ${scnName(k)} on too`;
     b.children[0].textContent = scnName(k); b.children[1].textContent = sub;
-    b.setAttribute("aria-pressed", on); b.classList.toggle("tgt", tgt);
+    b.setAttribute("aria-pressed", on); b.classList.toggle("tgt", tgt); b.nextElementSibling.title = `Rename ${scnName(k)}`; b.nextElementSibling.setAttribute("aria-label", `Rename ${scnName(k)}`);
     b.title = tip; b.setAttribute("aria-label", `${tip}. ${sub}`);
   });
+  scnMulti();
 }
-function scnShow(k) {
-  if (k === SCN.cur) return;
-  scnKeep(); SCN.cur = k;
-  try { applyScenario(SCN.list[k].data); } catch (e) { applyScenario(null); }
-  scnKeep();
+// PTO-433 (Lief, chats 91 and 92): the plans are a multi-select. SCN.on holds those that are on, never none; SCN.cur is the one of them the page works on: the calendar shows it.
+// While several are on the Timeline stacks them (tlDraw), and what belongs to one plan is off: the settings row and the left pane (scnMulti).
+function scnShow(k) {   // one plan alone
+  if (k === SCN.cur && SCN.on.size === 1) return;
+  scnKeep(); SCN.on = new Set([k]); if (k !== SCN.cur) scnGo(k); scnKeep(); tlSync();
+}
+function scnGo(k) { SCN.cur = k; try { applyScenario(SCN.list[k].data); } catch (e) { applyScenario(null); } }
+function scnFlip(k) {   // a plan on or off; the last one on stays
+  scnKeep(); if (!SCN.on.has(k)) SCN.on.add(k); else if (SCN.on.size > 1) { SCN.on.delete(k); if (k === SCN.cur) scnGo(Math.min(...SCN.on)); }
+  scnKeep(); tlSync();
+}
+const scnMany = () => TLON && SCN.on.size > 1;
+function scnMulti() {
+  const m = scnMany(), was = document.body.classList.contains("multi"), t = `${["", "", "Two", "Three", "Four"][SCN.on.size] || ""} plans are on, so what belongs to one plan is off here. Select a plan\u2019s name in the Timeline to show it alone.`;
+  document.body.classList.toggle("multi", m); for (const e of [...$("strip").children, ...$("lpane").children]) if (e.id !== "ltabs" && e.id !== "multi-n") e.inert = m;
+  for (const id of ["multi-n", "multi-p"]) { $(id).hidden = !m; $(id).textContent = m ? t : ""; } if (m) $("strip").title = t; else $("strip").removeAttribute("title");
+  $("h-calc").textContent = "PTO Results" + (SCN.on.size > 1 ? ` \u00b7 ${scnName(SCN.cur)}` : "");
+  const two = SCN.on.size > 1; $("scn-cmp").disabled = !two; $("scn-copy").disabled = $("scn-reset").disabled = two;
+  if (was && !m) ptoChanged();   // the cards are drawn again on the plan the page works on
 }
 function scnArm(on) {
   SCN.arm = on; const c = $("scn-copy");
@@ -3136,7 +3176,7 @@ function scnArm(on) {
 }
 function scnCopyTo(k) {
   scnKeep(); const A = SCN.list[SCN.cur], from = scnName(SCN.cur), data = A.data ? JSON.parse(JSON.stringify(A.data)) : null;
-  scnArm(false); SCN.cur = k;   // PTO-240: plan k becomes the plan on screen before it is written, so the write keeps the copy
+  scnArm(false); SCN.cur = k; SCN.on = new Set([k]);   // PTO-240: plan k becomes the plan on screen before it is written, so the write keeps the copy
   try { applyScenario(data); } catch (e) { applyScenario(null); }
   scnKeep();   // PTO-308 (Lief, chat 66): no message; the plan on screen says it
 }
@@ -3146,22 +3186,24 @@ function scnRename(k) {
   const b = SCN_BTN[k], inp = document.createElement("input");
   inp.type = "text"; inp.className = "sname"; inp.value = scnName(k); inp.maxLength = 16;
   inp.setAttribute("aria-label", "Name this scenario");
-  b.hidden = true; b.before(inp); inp.focus(); inp.select();
+  const ed = b.nextElementSibling; b.hidden = ed.hidden = true; b.before(inp); inp.focus(); inp.select();
   let settled = false;
   const done = keep => {
     if (settled) return; settled = true;
     if (keep) SCN.list[k].name = inp.value.trim() || null; tlSync();
-    inp.remove(); b.hidden = false; scnKeep();
+    inp.remove(); b.hidden = ed.hidden = false; if (keep) scnWrite(k); scnKeep();
   };
   inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); done(true); b.focus(); } else if (e.key === "Escape") { e.preventDefault(); done(false); b.focus(); } });
   inp.addEventListener("blur", () => done(true));
 }
 const disarmReset = () => { const r = $("scn-reset"); if (!r.dataset.arm) return; delete r.dataset.arm; r.removeAttribute("aria-label"); clearTimeout(r.t); };
 $("scn").addEventListener("click", ev => {
+  const e = ev.target.closest(".sed"); if (e) { scnArm(false); return scnRename(+e.dataset.k); }
   const b = ev.target.closest(".scb"); if (!b) return; const k = +b.dataset.k;
   if (SCN.arm) { if (k !== SCN.cur) scnCopyTo(k); else scnArm(false); return; }
-  if (k === SCN.cur) scnRename(k); else scnShow(k);
+  if (SCN.on.size === 1 && k === SCN.cur) scnRename(k); else scnFlip(k);
 });
+$("scn-cmp").addEventListener("click", () => { $("cmpwin").close(); setView(true); });   // PTO-040: the plans that are on, stacked in the Timeline
 $("scn-copy").addEventListener("click", ev => { ev.stopPropagation(); disarmReset(); scnArm(!SCN.arm); });
 // Reset uses the Clear all pattern: the button asks once, and a second press does it.
 $("scn-reset").addEventListener("click", ev => {
@@ -3172,7 +3214,7 @@ $("scn-reset").addEventListener("click", ev => {
   else { r.dataset.arm = 1; r.setAttribute("aria-label", `Confirm resetting ${scnName(SCN.cur)} to the defaults`); clearTimeout(r.t); r.t = setTimeout(disarmReset, 6000); }
 });
 // PTO-393 (Lief, chat 84): Reset All on PTO Results' title line puts every value in the tool back as the page opens: the plan
-// showing takes the defaults (as the Compare window's Reset) and the Calendar View years go back to the first year. The other two plans
+// showing takes the defaults (as the Compare window's Reset) and the Calendar View years go back to the first year. The other plans
 // and the theme stay. A second press confirms, as PTO Days' Reset; only one of the Resets is armed at a time.
 $("calcdef").addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); const c = ev.currentTarget;
   if (!c.dataset.arm) { disarmSugClr(); disarmReset(); c.dataset.arm = 1; c.textContent = "Confirm"; c.setAttribute("aria-label", "Confirm putting every value back to its default"); c.t = setTimeout(disarmSugClr, 6000); return; }
@@ -3181,10 +3223,10 @@ document.addEventListener("click", ev => { disarmReset(); if (SCN.arm && !ev.tar
 document.addEventListener("keydown", ev => { if (ev.key === "Escape") { disarmReset(); if (SCN.arm) scnArm(false); } });
 // PTO-113: Save Settings says what its buttons did in its own status line (they wrote to the Export window's until v0.8.36)
 const scnToast = m => { const es = document.querySelectorAll("dialog[open] .scn-toast"); es.forEach(e => e.textContent = m); clearTimeout(scnToast.t); scnToast.t = setTimeout(() => es.forEach(e => e.textContent = ""), 5000); };   // PTO-300: Save Settings and Compare each have one; the open window's says it
-// PTO-113 (Lief, chat 65): Save as (the menu) writes the three plans, which plan shows and the theme (what this browser keeps) to
+// PTO-113 (Lief, chat 65): Save as (the menu) writes the plans, which of them are on and the theme (what this browser keeps) to
 // a file: the system Save dialog (showSaveFilePicker) where the browser has it and the page is not inside another site's frame;
 // in the Claude viewer, its downloads capability (the viewer confirms, then saves); elsewhere the browser's ordinary download.
-// Open (the menu) opens the system file chooser; a plans file of the page's years replaces the three plans, and the Compare
+// Open (the menu) opens the system file chooser; a plans file of the page's years replaces the plans, and the Compare
 // window opens on them with a line saying what was opened, or why the file was refused. Nothing is sent anywhere.
 const diskDefault = () => { const t = new Date(), pad = n => String(n).padStart(2, "0"); return `PTO Maxxer plans ${YEARS.join("-")} ${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}.json`; };
 const topLevel = () => { try { return window.self === window.top; } catch (e) { return false; } };
@@ -3209,7 +3251,7 @@ $("disk-file").addEventListener("change", async () => {
   scnKeep(); const held = SCN.list.map((L, k) => L.data ? scnName(k) : "").filter(Boolean);
   if (!held.length) return openTake(o, f.name);
   openPend = { o, name: f.name, t: Date.now() };
-  $("open-askt").textContent = `Opening ${f.name} replaces ${held.length === 3 ? "all three plans" : held.join(" and ")}.`;
+  $("open-askt").textContent = `Opening ${f.name} replaces ${held.length === SCN.list.length ? "all four plans" : held.join(" and ")}.`;
   $("open-ask").hidden = false; cmpSay("");
 });
 // PTO-328 (Lief, chat 76): a plans file is taken at once only when no plan here holds data. Otherwise the Compare window asks, as
@@ -3218,7 +3260,7 @@ let openPend = null;
 function openUnask() { openPend = null; $("open-ask").hidden = true; }
 function openTake(o, name) {
   clearTimeout(scnT); SCN.list.forEach((L, k) => { L.name = null; L.data = null; L.sum = null; scnTake(L, o.list[k]); });
-  SCN.cur = [0, 1, 2].includes(o.cur) ? o.cur : 0;
+  scnAt(o);
   if (o.theme === "dark" || o.theme === "light") { ROOT.dataset.theme = o.theme; paintTheme(); }
   try { applyScenario(SCN.list[SCN.cur].data); } catch (e) { applyScenario(null); }
   SCN.last = scnMine(); try { localStorage.setItem(SCN_KEY, scnSerial()); } catch (e) {}   // not scnWrite: it would take the other plans back from storage
@@ -3234,7 +3276,7 @@ let scnT = 0;
 const scnSoon = () => { clearTimeout(scnT); scnT = setTimeout(scnKeep, 150); };
 for (const t of ["click", "input", "change", "keydown", "focusout"]) document.addEventListener(t, scnSoon, true);
 window.addEventListener("pagehide", scnKeep);
-// PTO-240: a change written by another tab of the page. The other two plans are taken as stored; the plan on screen is
+// PTO-240: a change written by another tab of the page. The other plans are taken as stored; the plan on screen is
 // drawn again when the other tab changed it; the theme follows.
 window.addEventListener("storage", ev => {
   if (ev.key !== SCN_KEY || ev.newValue == null) return;
@@ -3244,14 +3286,15 @@ window.addEventListener("storage", ev => {
   if (JSON.stringify(L.data) !== was) { clearTimeout(scnT); try { applyScenario(L.data); } catch (e) { applyScenario(null); }
     const d = snapshot(), empty = JSON.stringify(d) === SCN_DEFAULT;   // what is drawn, folded without a write
     L.data = empty ? null : d; L.sum = empty ? null : planSum(); }
+  if (scnMany()) tlSync();
   if ((o.theme === "dark" || o.theme === "light") && o.theme !== ROOT.dataset.theme) { ROOT.dataset.theme = o.theme; paintTheme(); }
   SCN.last = scnMine(); paintTabs();
 });
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") scnKeep(); });
 function scnInit() {
   SCN_DEFAULT = JSON.stringify(snapshot());               // taken before anything stored is drawn
-  SCN_NAMES.forEach((_, k) => { const b = document.createElement("button"); b.type = "button"; b.className = "scb"; b.dataset.k = k;
-    b.innerHTML = `<span class="sn"></span><span class="ss"></span>`; SCN_BTN.push(b); $("scn").appendChild(b); });
+  SCN_NAMES.forEach((_, k) => { const w = document.createElement("div"), b = document.createElement("button"), e = document.createElement("button"); w.className = "scw"; b.type = e.type = "button"; b.className = "scb"; e.className = "sed"; b.dataset.k = e.dataset.k = k;
+    b.innerHTML = `<span class="sn"></span><span class="ss"></span>`; e.innerHTML = svgIcon("pencil"); SCN_BTN.push(b); w.append(b, e); $("scn").appendChild(w); });
   scnLoad();
   if (SCN.list[SCN.cur].data) { try { applyScenario(SCN.list[SCN.cur].data); } catch (e) { applyScenario(null); } }
   SCN.last = scnMine(); paintTabs();
