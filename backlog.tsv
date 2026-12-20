@@ -1,17 +1,17 @@
 ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note	Group	Prelim Value	Prelim Effort
-PTO-036	Export	2.0		Open	backlog	Share link encoding the plan	Medium	Medium	C14c	Also unlocks plan comparison.	G3 Sharing and output	Medium	Medium
+PTO-440	UX	2.0	1	Open	backlog	Timeline: review what the Plan subheader holds; too much is shown there for a user to take in at once				Lief, chat 93; from PTO-048	G6 Interaction		
+PTO-432	Calendar	2.0	2	Open	backlog	The calendar shows several plans at the same time				Lief, chat 91	G3 Sharing and output		
+PTO-441	UX	2.0	3	Open	backlog	Timeline: add or remove a plan there, without opening Compare				Lief, chat 93; from PTO-433	G3 Sharing and output		
+PTO-434	UX	2.0	4	Open	backlog	A full-screen option for the calendar and the Timeline that hides the Planner, Events and Advanced tabs, more obvious than the pane's chevron handle				Lief, chat 91	G6 Interaction		
+PTO-427	UX	2.0	5	Open	backlog	PTO-048B: the Timeline's breaks clickable: show a break's days, there or in a window of their own (evaluate)				Lief, chat 90: an optional addition to PTO-048, for evaluation	G3 Sharing and output		
+PTO-428	UX	2.0	6	Open	backlog	PTO-048C: the Timeline's holiday labels clickable: show the PTO Maxxer options of that holiday (evaluate)				Lief, chat 90: an optional addition to PTO-048, for evaluation	G3 Sharing and output		
+PTO-341	Calendar	2.0	7	Open	backlog	The whole year on one screen: twelve small months showing the breaks; the base of PTO-047 and PTO-150				Chat 75 project review (docs/reviews/project-review-1.0.md), F3, U14. Lief, chat 75: added	G3 Sharing and output	Med-High	Medium
+PTO-254	Planner	2.0	8	Open	backlog	Saved scenarios carried across a rollover, or the user told they were not				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-04 and RO-15	G4 Rollover and data upkeep	Medium	Low-Med
+PTO-036	Export	2.0	9	Open	backlog	Share link encoding the plan	Medium	Medium	C14c	Also unlocks plan comparison.	G3 Sharing and output	Medium	Medium
+PTO-437	UX	2.0	10	Open	backlog	PTO Maxxer updates the Timeline view the same as the calendar view				Lief, chat 92; not to be built yet	G3 Sharing and output		
+PTO-439	Planner	2.0	11	Open	backlog	Auto Maxxer aware of several plans at once, chosen from the left pane or within the Timeline				Lief, chat 92; with PTO-433 and 040	G3 Sharing and output		
 PTO-038	Planner	2.0		In progress	backlog	Use-it-or-lose-it planner	Medium	Medium	C13a	Non-trivial.	G2 Planner model	Med-High	Medium
-PTO-254	Planner	2.0		Open	backlog	Saved scenarios carried across a rollover, or the user told they were not				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-04 and RO-15	G4 Rollover and data upkeep	Medium	Low-Med
 PTO-340	Planner	2.0		Open	backlog	A PTO year that starts in a month other than January (fiscal year, hire anniversary); with PTO-038				On hold, a separate project (Lief, chat 93)	G2 Planner model	Medium	Med-High
-PTO-341	Calendar	2.0		Open	backlog	The whole year on one screen: twelve small months showing the breaks; the base of PTO-047 and PTO-150				Chat 75 project review (docs/reviews/project-review-1.0.md), F3, U14. Lief, chat 75: added	G3 Sharing and output	Med-High	Medium
-PTO-427	UX	2.0		Open	backlog	PTO-048B: the Timeline's breaks clickable: show a break's days, there or in a window of their own (evaluate)				Lief, chat 90: an optional addition to PTO-048, for evaluation	G3 Sharing and output		
-PTO-428	UX	2.0		Open	backlog	PTO-048C: the Timeline's holiday labels clickable: show the PTO Maxxer options of that holiday (evaluate)				Lief, chat 90: an optional addition to PTO-048, for evaluation	G3 Sharing and output		
-PTO-432	Calendar	2.0		Open	backlog	The calendar shows several plans at the same time				Lief, chat 91	G3 Sharing and output		
-PTO-434	UX	2.0		Open	backlog	A full-screen option for the calendar and the Timeline that hides the Planner, Events and Advanced tabs, more obvious than the pane's chevron handle				Lief, chat 91	G6 Interaction		
-PTO-437	UX	2.0		Open	backlog	PTO Maxxer updates the Timeline view the same as the calendar view				Lief, chat 92; not to be built yet	G3 Sharing and output		
-PTO-439	Planner	2.0		Open	backlog	Auto Maxxer aware of several plans at once, chosen from the left pane or within the Timeline				Lief, chat 92; with PTO-433 and 040	G3 Sharing and output		
-PTO-440	UX	2.0		Open	backlog	Timeline: review what the Plan subheader holds; too much is shown there for a user to take in at once				Lief, chat 93; from PTO-048	G6 Interaction		
-PTO-441	UX	2.0		Open	backlog	Timeline: add or remove a plan there, without opening Compare				Lief, chat 93; from PTO-433	G3 Sharing and output		
 PTO-442	UX	2.0		In progress	backlog	PTO Balance: Carryover, Accruals and Hours/Days each a fold of its own; a click on its label turns it on or off, green while on; Hours per Day moves into Hours/Days				Lief, chat 93	G2 Planner model		
 PTO-443	Planner	2.0		In progress	backlog	PTO accrual suspended during Blackout Dates, with a mark by the accrual rate while that is so				Lief, chat 93	G2 Planner model		
 PTO-444	Planner	2.0		In progress	backlog	Company Holidays: a state's holidays are added to the package chosen, whose button stays on				Lief, chat 93; after PTO-418	G2 Planner model		
