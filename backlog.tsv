@@ -1,5 +1,6 @@
 ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note	Group	Prelim Value	Prelim Effort
 PTO-036	Export	2.0		Open	backlog	Share link encoding the plan	Medium	Medium	C14c	Also unlocks plan comparison.	G3 Sharing and output	Medium	Medium
+PTO-038	Planner	2.0		In progress	backlog	Use-it-or-lose-it planner	Medium	Medium	C13a	Non-trivial.	G2 Planner model	Med-High	Medium
 PTO-040	Planner	2.0		Open	backlog	Plan comparison (two side by side)	Low-Med	High	C13e	Needs the share-link URL state	G3 Sharing and output	Low-Med	High
 PTO-048	Planner	2.0		In progress	backlog	Timeline: a window from PTO Calculations that shows the year as one line, with the holidays, the PTO breaks and the totals	Medium	Medium	C13d	Depends on whether PTO accrues per pay period.	G2 Planner model	Medium	Low-Med
 PTO-254	Planner	2.0		Open	backlog	Saved scenarios carried across a rollover, or the user told they were not				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-04 and RO-15	G4 Rollover and data upkeep	Medium	Low-Med
@@ -386,7 +387,6 @@ PTO-383	Calendar	1.1		Done	closed	Moon phases (new, first quarter, last quarter)
 PTO-384	Calendar	1.1		Done	closed	New Year's Eve 2026 (the lead-in day) out of the US Holidays list in the Event Catalog				Lief, chat 82: should not be in US Holidays. Recorded rule (chat 38, script.js): the day before the window belongs to the US Holidays list of the nearest year. Reversal offered.			
 PTO-385	UX	1.1		Done	closed	Setup tab: Advanced divider larger with more space above; a clear mark in the state field; Employer Holidays packages and Your Schedule days in the PTO Days box shape; Essential renamed Core				Lief, chat 82 (12/14/2026)			
 PTO-023	UX	2.0		Done	closed	Full accessibility review	High	Medium	UX5	WCAG 2.1 AA pass over the whole page.	G7 Onboarding, accessibility and look	High	Low-Med
-PTO-038	Planner	2.0		Done	closed	Use-it-or-lose-it planner	Medium	Medium	C13a	Non-trivial.	G2 Planner model	Med-High	Medium
 PTO-041	Export	2.0		Done	closed	.ics calendar export	High	Medium	C14a	Gets the plan into Outlook			
 PTO-042	Maintenance	2.0		Merged	closed	Monthly scheduled check + calendar horizon	Med-High	Medium	C16	Merged into PTO-368 (PTO-122 segment F), Lief chat 78	G4 Rollover and data upkeep	Med-High	Medium
 PTO-047	Export	2.0		Done	closed	Share image of the plan	Low-Med	Medium	S10	Vacation Tracker parity	G3 Sharing and output	Low-Med	Low-Med
