@@ -1,5 +1,5 @@
 ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note	Group	Prelim Value	Prelim Effort
-PTO-440	UX	2.0	1	Open	backlog	Timeline: review what the Plan subheader holds; too much is shown there for a user to take in at once				Lief, chat 93; from PTO-048	G6 Interaction		
+PTO-440	UX	2.0	1	In progress	backlog	Timeline: review what the Plan subheader holds; too much is shown there for a user to take in at once				Lief, chat 93; from PTO-048	G6 Interaction		
 PTO-432	Calendar	2.0	2	Open	backlog	The calendar shows several plans at the same time				Lief, chat 91	G3 Sharing and output		
 PTO-441	UX	2.0	3	Open	backlog	Timeline: add or remove a plan there, without opening Compare				Lief, chat 93; from PTO-433	G3 Sharing and output		
 PTO-434	UX	2.0	4	Open	backlog	A full-screen option for the calendar and the Timeline that hides the Planner, Events and Advanced tabs, more obvious than the pane's chevron handle				Lief, chat 91	G6 Interaction		
@@ -11,7 +11,7 @@ PTO-036	Export	2.0	9	Open	backlog	Share link encoding the plan	Medium	Medium	C14
 PTO-437	UX	2.0	10	Open	backlog	PTO Maxxer updates the Timeline view the same as the calendar view				Lief, chat 92; not to be built yet	G3 Sharing and output		
 PTO-439	Planner	2.0	11	Open	backlog	Auto Maxxer aware of several plans at once, chosen from the left pane or within the Timeline				Lief, chat 92; with PTO-433 and 040	G3 Sharing and output		
 PTO-340	Planner	2.0		Open	backlog	A PTO year that starts in a month other than January (fiscal year, hire anniversary); with PTO-038				On hold, a separate project (Lief, chat 93)	G2 Planner model	Medium	Med-High
-PTO-450	UX	2.0		Open	backlog	PTO Results: the Event Plan pill reads Detailed Plan				Lief, chat 93	G7 Onboarding, accessibility and look		
+PTO-450	UX	2.0		In progress	backlog	PTO Results: the Event Plan pill reads Detailed Plan				Lief, chat 93	G7 Onboarding, accessibility and look		
 PTO-451	UX	2.0		Open	backlog	LastPass offers to fill the accrual rate field				Lief, chat 93; after PTO-443	G8 Platform		
 PTO-035	Planner	2.1		Open	v2_3_features	Personal-date types + styling	Medium	Medium	S2	Birthday/anniversary/remembrance; quieter remembrance ring.	G6 Interaction	Low-Med	Medium
 PTO-056	UX	2.1		Open	v2_3_features	Optional guided first-run path over the dense grid	Low-Med	Medium	NEW8	Harvested from ptomaximizer (PTO-051, chat 7).	G7 Onboarding, accessibility and look	Medium	Medium
