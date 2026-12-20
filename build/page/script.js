@@ -1154,7 +1154,10 @@ const usNone = () => { US_CAL.clear(); for (const h of BANK) { S.bank[h.id] = fa
 function placeDrops() {   // PTO-395 (Lief, chat 87): a drop hangs from its box's foot, 1px wider each side, inside one blue outline with it
   for (const b of $("strip").children) { const r = b.getBoundingClientRect(), t = r.bottom - 1;
   b.style.setProperty("--dt", t + "px"); b.style.setProperty("--dl", r.left - 1 + "px"); b.style.setProperty("--dw", r.width + 2 + "px"); b.style.setProperty("--dh", Math.max(160, innerHeight - t - 16) + "px");
-  const o = b.querySelector(".folds3 > details[open] > summary"); if (o) { const q = o.getBoundingClientRect(), v = getComputedStyle(b), p = parseFloat(v.getPropertyValue("--tabx")) || 0; b.style.setProperty("--tx", q.left - p - r.left - 1 + "px"); b.style.setProperty("--tw", Math.abs(q.bottom + 10 - r.bottom) < 4 ? q.width + 2 * p - 4 + "px" : "0px"); } } }   // PTO-449: the gap of the line over the drop, under its label's tab; none while the box is scrolled and the tab is not at its foot
+  const o = b.querySelector(".folds3 > details[open] > summary"); if (o) { const q = o.getBoundingClientRect(), v = getComputedStyle(b), p = parseFloat(v.getPropertyValue("--tabx")) || 0, d = o.parentNode.querySelector(".drop")?.getBoundingClientRect(), foot = d && Math.abs(q.bottom + 10 - r.bottom) < 4;
+    // PTO-449: the gap of the line over the drop, under its label's tab; none while the box is scrolled and the tab is not at its foot. PTO-455 (Lief, chat 94): the gap is the tab's width and the two
+    // curved joins' (6px each side), measured from the drop's own left edge; --lb is from the label's foot to the line's foot, where the joins end (2px off and 4px over until v2.0.40)
+    b.style.setProperty("--tx", q.left - p - 6 - (d ? d.left : r.left - 1) + "px"); b.style.setProperty("--tw", foot ? q.width + 2 * p + 12 + "px" : "0px"); b.classList.toggle("tabft", !!foot); if (foot) b.style.setProperty("--lb", d.top + 2 - q.bottom + "px"); } } }
 { const ST_ = $("strip"), openDrops = () => [...ST_.querySelectorAll(".oshift[open], .lfold[open]")];
   for (const sm of ST_.querySelectorAll(":scope > .panel > summary")) sm.addEventListener("click", ev => ev.preventDefault());
   ST_.addEventListener("toggle", ev => { const d = ev.target; if (!d.open || !d.matches?.(".oshift, .lfold")) return; for (const o of openDrops()) if (o !== d) o.open = false; placeDrops(); }, true);
@@ -2367,14 +2370,14 @@ function tlTrack(D, W, X, top, hill, rowsUp, foot) {   // one plan's line and it
   return { svg: hills + cells, up, base, h: base + 4 + TL_LINE + foot }; }
 const tlMin = () => $("tl-view").clientWidth / (TL.b - TL.a + 1), tlMax = () => $("tl-view").clientWidth / (NARROW.matches ? 62 : 92);   // the whole year; three months (two on a phone)
 const tlSt = (n, w, c = "") => `<span class="st ${c}"><span class="n">${n}</span><span class="l">${w}</span></span>`;
-// The Plan subheader (PTO-440, Lief, chat 93; his order at v2.0.40): Total PTO Available (Available, plus Carryover while it is on, as PTO Balance's row shows them), PTO Used and PTO Remaining for
+// The Plan subheader (PTO-440, Lief, chat 93; his order at v2.0.40, 'Total' gone at v2.0.41): PTO Available (Available, plus Carryover while it is on, as PTO Balance's row shows them), PTO Used and PTO Remaining for
 // the year, so Total less Used is Remaining, as in PTO Balance; Remaining is shaded yellow below 0; then Breaks. The days off, the ratio and the long weekends are in its hover. While several plans are on
 // the name is a button: that plan alone.
 const tlLeft = (D, i) => D.AC.at.get(i)?.v ?? 0;
-const tlBand = (D, j, many, vw) => { const n = D.brk.length, u = D.hrs ? "PTO Hours" : "PTO", tip = `${D.y}: ${plural(D.off, "day")} off in breaks${D.pto ? `, ${mult(D.off, D.pto)} per PTO day` : ""}; ${plural(D.free.length, "long weekend")} with no PTO. Total ${u} Available less ${u} Used is ${u} Remaining, as in PTO Balance.`;
+const tlBand = (D, j, many, vw) => { const n = D.brk.length, u = D.hrs ? "PTO Hours" : "PTO", tip = `${D.y}: ${plural(D.off, "day")} off in breaks${D.pto ? `, ${mult(D.off, D.pto)} per PTO day` : ""}; ${plural(D.free.length, "long weekend")} with no PTO. ${u} Available less ${u} Used is ${u} Remaining, as in PTO Balance.`;
   return `<div class="tlp"${j ? "" : ' id="tl-p"'} style="width:${vw}px;top:${TL_MO}px">` + (many ? `<button type="button" class="nm" title="Show ${esc(D.name)} alone, to change it">${esc(D.name)}</button>` : `<span class="nm">${esc(D.name)}</span>`) + `<div class="tls"${j ? "" : ' id="tl-sum"'} title="${esc(tip)}">`
-    + tlSt(D.show(D.tot), `Total ${u} Available`) + tlSt(D.show(D.used), `${u} Used`) + tlSt(D.show(D.rem), `${u} Remaining`, D.rem < 0 ? "ov" : "") + tlSt(n, n === 1 ? "Break" : "Breaks") + `</div></div>`; };
-// beside the selector line, under the plan's cells, where it covers nothing: the length of the break the day is in, and the PTO left that day (PTO-440)
+    + tlSt(D.show(D.tot), `${u} Available`) + tlSt(D.show(D.used), `${u} Used`) + tlSt(D.show(D.rem), `${u} Remaining`, D.rem < 0 ? "ov" : "") + tlSt(n, n === 1 ? "Break" : "Breaks") + `</div></div>`; };
+// beside the selector line, at its top under the plan's row (PTO-454, Lief, chat 94; under the plan's cells until v2.0.40): the length of the break the day is in, and the PTO left that day (PTO-440)
 const tlTag = (D, i) => { const x = D.brk.find(x => i >= x.a && i <= x.b), l = tlLeft(D, i), n = D.show(l); return (x ? `<b>${x.n}</b> Day Break · ` : "") + `<b>${n}</b> PTO ${D.hrs ? "Hour" : "Day"}${+n === 1 ? "" : "s"} Left`; };
 // the figures of several plans stand in columns: each part takes the width of its widest
 function tlEven(c) { const all = q => [...c.querySelectorAll(".tlp")].map(p => p.querySelector(q)).filter(Boolean), even = es => { const w = Math.max(0, ...es.map(e => e.getBoundingClientRect().width)); for (const e of es) e.style.minWidth = Math.ceil(w) + "px"; };
@@ -2384,7 +2387,6 @@ function tlDraw(still) {
   const lo = tlMin(), hi = Math.max(lo, tlMax()); TL.P = TL.view === "y" ? lo : TL.view === "3" ? hi : Math.min(hi, Math.max(lo, TL.P)); const P = TL.P, X = TL.X = i => (i - TL.a) * P, W = X(TL.b + 1);
   const ly = liveYears(), vw = TL.vw = v.clientWidth, c = $("tl-c"), bands = Ds.map((d, j) => tlBand(d, j, many, vw));
   $("tl-pl").innerHTML = SCN.list.map((L, k) => { const on = SCN.on.has(k), n = esc(scnName(k)), t = on ? SCN.on.size > 1 ? `Turn ${n} off` : `${n} is the only plan on` : `Turn ${n} on too`; return `<button type="button" data-k="${k}" aria-pressed="${on}" title="${t}">${n}</button>`; }).join("");   // PTO-441 (Lief, chat 94): a plan on or off without Compare
-  $("tl-yp").innerHTML = ly.length > 1 ? ly.map(k => `<button type="button" data-y="${k}" aria-pressed="${k === y}">${k}</button>`).join("") : "";
   $("tl-3").setAttribute("aria-pressed", P > hi - .01 && hi > lo); $("tl-12").setAttribute("aria-pressed", P < lo + .01); $("tl-in").disabled = P > hi - .01; $("tl-out").disabled = P < lo + .01; $("tl-3").textContent = NARROW.matches ? "2 Months" : "3 Months";
   { const sx = v.scrollLeft, sy = v.scrollTop; c.innerHTML = bands.join(""); if (many) tlEven(c); TL.ph = Math.max(...[...c.children].map(e => e.offsetHeight)); v.scrollLeft = sx; v.scrollTop = sy; }
   // the rows the whole year needs, the most any zoom does, are kept at every zoom, so the window holds its height. Several plans share it, two rows of labels at most each, and scroll where they do not fit
@@ -2400,7 +2402,7 @@ function tlDraw(still) {
   const g = (id, p, q) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity="${p}"/><stop offset="1" stop-opacity="${q}"/></linearGradient>`;
   c.style.width = W + "px"; c.style.height = H + "px"; c.classList.toggle("still", !!still);
   c.innerHTML = `<div aria-hidden="true">${mo}</div><div aria-hidden="true">${mt}</div><div class="tlmh" aria-hidden="true" style="height:${TL_MO}px">${mh}</div><svg class="tldf" width="0" height="0" aria-hidden="true"><defs>${g("tl-gp", 1, .72)}${g("tl-go", .5, .24)}${g("tl-gf", .26, .1)}</defs></svg>`
-    + Ds.map((d, j) => `<section data-k="${d.k}" aria-label="${esc(d.name)}" style="height:${trs[j].h}px">${bands[j]}<svg width="${W}" height="${trs[j].h}" aria-hidden="true">${trs[j].svg}${us(d, trs[j])}</svg><i class="tldot" style="top:${trs[j].base + 4 + TL_LINE / 2 - 5}px"></i><div class="tltag" style="top:${trs[j].base + 5 + TL_LINE}px"></div><ol aria-label="Breaks">${trs[j].up}</ol><ul class="sro" aria-label="Holidays, events and reminders">${[...d.marks].sort((p, q) => p[0] - q[0]).map(([i, o]) => `<li>${monDay(i)}: ${esc(o.l.map(x => x.n).join(", "))}</li>`).join("")}</ul></section>`).join("") + `<div class="tlnow" id="tl-now"></div>`;
+    + Ds.map((d, j) => `<section data-k="${d.k}" aria-label="${esc(d.name)}" style="height:${trs[j].h}px">${bands[j]}<svg width="${W}" height="${trs[j].h}" aria-hidden="true">${trs[j].svg}${us(d, trs[j])}</svg><i class="tldot" style="top:${trs[j].base + 4 + TL_LINE / 2 - 5}px"></i><div class="tltag" style="top:${TL.ph + 3}px"></div><ol aria-label="Breaks">${trs[j].up}</ol><ul class="sro" aria-label="Holidays, events and reminders">${[...d.marks].sort((p, q) => p[0] - q[0]).map(([i, o]) => `<li>${monDay(i)}: ${esc(o.l.map(x => x.n).join(", "))}</li>`).join("")}</ul></section>`).join("") + `<div class="tlnow" id="tl-now"></div>`;
   if (many) tlEven(c); TL.tg = [...c.querySelectorAll(".tltag")];
   { const tall = v.clientHeight - TL_PB < H - 1; v.classList.toggle("tall", tall); v.classList.toggle("pan", tall || W > v.clientWidth + 1); }
   const its = c.querySelectorAll(".tlb, .tlhill"); TL.io?.disconnect(); if (still) { for (const e of its) e.classList.add("in"); return; }
@@ -2442,9 +2444,10 @@ function tlShow() { tlDraw(); const v = $("tl-view"); TL.mx = null; TL.swipe = f
 function tlAgain() { const v = $("tl-view"), day = TL.a + (v.scrollLeft + TL.vw / 2) / TL.P; tlDraw(true); v.scrollLeft = (day - TL.a) * TL.P - TL.vw / 2; tlRead(); }
 // The pane follows the plan: every change draws it once, in the next frame. The year changes with the years the calendar shows; a day asked for (TL.go: a
 // card's centre, a step, Day details) is brought to the middle, as on the calendar.
-const tlYear = () => { const ly = liveYears(); return ly.find(y => YF.sug.has(y)) ?? ly[0]; };
-function tlSync() { if (!TLON || TL.q) return; TL.q = requestAnimationFrame(() => { TL.q = 0; if (!TLON) return; const k = [...YF.sug].sort().join(), g = TL.go; TL.go = null;
-  let y = TL.y, fresh = y === null; if (!liveYears().includes(y) || (k !== TL.ys && !YF.sug.has(y))) y = tlYear(); if (g !== null && liveYears().includes(yearOf(g))) y = yearOf(g); TL.ys = k;
+// PTO-456 (Lief, chat 94): the Timeline has no year pills; its year is the one Calendar View (Advanced) shows, the first where it shows two. A day asked for in another year it shows (a card's centre) moves it there.
+const tlYear = () => { const ly = liveYears(); return [...YS].sort().find(y => ly.includes(y)) ?? ly[0]; }, tlYearOk = y => liveYears().includes(y) && YS.has(y);
+function tlSync() { if (!TLON || TL.q) return; TL.q = requestAnimationFrame(() => { TL.q = 0; if (!TLON) return; const k = [...YS].sort().join(), g = TL.go; TL.go = null;
+  let y = TL.y, fresh = y === null; if (!tlYearOk(y) || k !== TL.ys) y = tlYear(); if (g !== null && tlYearOk(yearOf(g))) y = yearOf(g); TL.ys = k;
   if (fresh || y !== TL.y) { TL.y = y; tlShow(); } else tlAgain();
   if (g !== null && g >= TL.y0 && g < TL.y1) { TL.mx = null; TL.swipe = false; TL.r = g; const v = $("tl-view"); v.scrollTo({ left: TL.X(g) + TL.P / 2 - v.clientWidth / 2, behavior: "smooth" }); tlRead(); } }); }
 // PTO-048 (Lief, chat 91): the header's toggle. The Timeline takes the calendar's pane (on a phone the Calendar tab, which reads Timeline); the page opens on the calendar.
@@ -2462,7 +2465,7 @@ function yrSync() { if (!YRON || YR.q) return; YR.q = requestAnimationFrame(() =
 function yrDraw() { const ly = liveYears(); if (!ly.includes(YR.y)) YR.y = tlYear(); const y = YR.y, D = tlData(y), v = $("yr-v"), c = $("yr-c"), u = D.hrs ? "PTO Hours" : "PTO", n = D.brk.length;
   $("yr-yp").innerHTML = ly.length > 1 ? ly.map(k => `<button type="button" data-y="${k}" aria-pressed="${k === y}">${k}</button>`).join("") : "";
   $("yr-nm").textContent = scnName(SCN.cur);
-  $("yr-sum").innerHTML = tlSt(D.show(D.tot), `Total ${u} Available`) + tlSt(D.show(D.used), `${u} Used`) + tlSt(D.show(D.rem), `${u} Remaining`, D.rem < 0 ? "ov" : "") + tlSt(n, n === 1 ? "Break" : "Breaks");
+  $("yr-sum").innerHTML = tlSt(D.show(D.tot), `${u} Available`) + tlSt(D.show(D.used), `${u} Used`) + tlSt(D.show(D.rem), `${u} Remaining`, D.rem < 0 ? "ov" : "") + tlSt(n, n === 1 ? "Break" : "Breaks");
   // the months fill the pane: 4 columns, 3 or 2 as it narrows; the cells as high as lets the twelve fit, 18px at least (then the pane scrolls), 40px at most
   const w = v.clientWidth - 28, cols = w >= 760 ? 4 : w >= 470 ? 3 : 2, rows = 12 / cols, h = v.clientHeight - 16, ch = Math.max(18, Math.min(40, Math.floor((h - rows * (23 + 16) - (rows - 1) * 12) / (rows * 6)) - 2));
   c.style.setProperty("--yc", cols); c.style.setProperty("--ych", ch + "px");
@@ -2486,7 +2489,6 @@ new ResizeObserver(() => { if (YRON) yrSync(); }).observe($("yr-v"));
 const goPane0 = () => { if (NARROW.matches) goPane("cal"); };
 $("vw-cal").addEventListener("click", () => { if (YRON) setYr(false); else setView(false); }); $("vw-tl").addEventListener("click", () => setView(true));
 { const v = $("tl-view"), onBar = e => { const q = v.getBoundingClientRect(); return e.clientY > q.top + v.clientTop + v.clientHeight - TL_PB || e.clientX >= q.left + v.clientLeft + v.clientWidth; }, px = e => e.clientX - v.getBoundingClientRect().left; let pend = null, drag = null, pin = null;
-  $("tl-yp").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b || +b.dataset.y === TL.y) return; TL.y = +b.dataset.y; tlShow(); $("tl-yp").querySelector('[aria-pressed="true"]').focus(); });
   $("tl-names").addEventListener("click", ev => { const b = ev.target.closest("button[data-g]"); if (b) tlCard(b.dataset.g); });
   $("tl-pl").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; const k = +b.dataset.k; scnFlip(k); requestAnimationFrame(() => requestAnimationFrame(() => $("tl-pl").querySelector(`[data-k="${k}"]`)?.focus())); });
   $("tl-3").addEventListener("click", () => tlZoom("3")); $("tl-12").addEventListener("click", () => tlZoom("y")); $("tl-in").addEventListener("click", () => tlZoom(1.5)); $("tl-out").addEventListener("click", () => tlZoom(1 / 1.5));
@@ -3041,7 +3043,7 @@ function filtersChanged() { ptoChanged(); renderTree(); }   // what is shown dec
 // years, and so does the stored object, so a later year window starts clean instead of misreading
 // day numbers saved under this one.
 const SCN_KEY = "pto-planner.scenarios.v1." + YEARS.join("-");
-const SCN_NAMES = ["Plan A", "Plan B", "Plan C", "Plan D"];   // PTO-431 (Lief, chat 91): four, the most common family
+const SCN_NAMES = ["Plan 1", "Plan 2", "Plan 3", "Plan 4"];   // PTO-452 (Lief, chat 94): numbered (A to D until v2.0.40)   // PTO-431 (Lief, chat 91): four, the most common family
 const SCN = { cur: 0, on: new Set([0]), arm: false, last: "", list: SCN_NAMES.map(() => ({ name: null, data: null, sum: null })) };
 const SCN_BTN = [];
 let SCN_DEFAULT = "";
