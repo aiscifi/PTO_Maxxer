@@ -64,7 +64,7 @@ or Holiday there keeps it until stepped, and its next step is Off. US holidays s
 **Official for any event (PTO-190; Lief, chat 40; built v0.7.42).** An event stepped to Official is an employer's paid day off: its
 day is a day off (shaded as a holiday, no PTO, counted in streaks and by the engine), it anchors a PTO Maxxer card and names a break
 with the holidays, and it is listed in Employer Holidays on the Inputs tab in date order. Only the first day of each run of its dates
-is the day off (`OFFEV`); Blackout Dates covers more. Unticking its row in Employer Holidays steps it down to On Planner with no PTO and the row goes. No row pill sets Official: All leaves it alone, None takes it off, Default
+is the day off (`OFFEV`); Blackout covers more. Unticking its row in Employer Holidays steps it down to On Planner with no PTO and the row goes. No row pill sets Official: All leaves it alone, None takes it off, Default
 returns the event to how it loads. PTO placed by hand on the day comes back when the event leaves Official (`OFFKEPT`, session memory).
 
 **A state's days off (PTO-185, PTO-221, PTO-418; PTO-444, Lief, chat 93, v2.0.36).** Company Holidays takes one state, none by default. **Picking it adds the state's own days, ticked, to whatever Company Holidays
@@ -88,12 +88,12 @@ Every day in the window is exactly one of these. Kinds 1 to 6 are "days off".
 | 1 | Schedule day off | Your Schedule | No |
 | 2 | Holiday | A US holiday that is on in Employer Holidays | No |
 | 3 | Official event day | An event stepped to Official (first day of each run) | No |
-| 4 | Leave/Shutdown | Blackout Dates, a row with PTO off | No |
-| 5 | Pre-approved | Blackout Dates, a row with PTO on | Yes |
+| 4 | Leave/Shutdown | Blackout, a row with PTO off | No |
+| 5 | Pre-approved | Blackout, a row with PTO on | Yes |
 | 6 | PTO day | A Maxxer Day or a chevron day (section 2) | Yes |
 | 7 | Workday | None of the above | - |
 
-Past days and days before the Starting Date are outside every rule: nothing is placed on them. A PTO day that has passed stays in the plan
+Past days and days before the starting date are outside every rule: nothing is placed on them. **The calendar, the Timeline and Year begin today, or on the starting date where that is later, and no field takes a date before it** (PTO-460, Lief, chat 95); the Range in the header says which years follow, this year and the next two at most. A range that holds this year begins today. PTO taken earlier in the year still counts in PTO Balance. A PTO day that has passed stays in the plan
 and in Selected: a click, a break's x and Reset leave it; the HR request lists today and later only; a PTO Maxxer card whose
 break is wholly past is not listed (PTO-241, Lief, chat 57).
 
@@ -216,7 +216,7 @@ Cases H1 to H7 of `tools/tests/page.js` pin these.
 | L6 | **Four plans, any number on** (PTO-431, PTO-433, PTO-040, Lief, chat 92). A plan is turned on or off in Compare; the last one on stays. The page works on one of them: the calendar, the settings row and PTO Maxxer show it, and PTO Results names it while others are on. With two or more on, the Timeline stacks them on the same days, and the settings row and the left pane are off; a plan's name in its Plan header shows it alone. A click on a track takes the day in that track's plan. Copy to and Reset work with one plan on. Nothing of one plan changes another. Case M4 pins these. |
 | L7 | **Auto Maxxer uses the carried days by their date, and the rest of the balance after it or before it** (PTO-463, Lief, chat 95; it did not seek them until v2.0.49). The days it may use are what is left plus the carried days still unused, so with 160 hours and 30 carried it places 190. It keeps L3: what it places after the date is never paid for by carried days that went unused. Not all can be used where the date leaves too few workdays, accrual or no-stranding is in the way, or less than a whole day is carried. With Days to Use below that total the carried days come first; where they cannot be placed, days that keep make up the count. Within that U8 decides as before, so a plan with 12/31 or no carryover is unchanged. |
 
-| L8 | **No PTO accrues in Blackout Dates that use none** (PTO-443, Lief, chat 93); those that use PTO change nothing. The year still brings its whole amount, so the other paydays bring more: 10 days on 24 paydays with July out is 0.455 a payday, not 0.417. A payday counts by the share of its pay period's workdays, by Your Schedule, outside those dates; a period wholly out brings none. With a starting date, the days still to come are shared the same way. A rate typed sets the year's days as before. "Blackout Dates accrue no PTO" stands beside the rate while it is raised. With every period out the paydays share the year evenly. |
+| L8 | **No PTO accrues in Blackout that use none** (PTO-443, Lief, chat 93); those that use PTO change nothing. The year still brings its whole amount, so the other paydays bring more: 10 days on 24 paydays with July out is 0.455 a payday, not 0.417. A payday counts by the share of its pay period's workdays, by Your Schedule, outside those dates; a period wholly out brings none. With a starting date, the days still to come are shared the same way. A rate typed sets the year's days as before. "Blackout accrue no PTO" stands beside the rate while it is raised. With every period out the paydays share the year evenly. |
 
 Cases L1 to L3 and A1 of `tools/tests/page.js` pin these. **A click on the Timeline (PTO-438, Lief, chat 92)** is a click on that day of the calendar, for the day the reading line stands on: every rule of K1 to K6 holds. A year the calendar does not show is put on it first; with a starting date the other years stay view only (case M3). The Timeline (PTO-048) marks the exact days past the balance, where a card is over with its whole year (case M1).
 
