@@ -962,7 +962,11 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 @media screen { body.tlon .main { overflow: hidden; padding: 0; scrollbar-gutter: auto; } body.tlon .main > :not(#tlsec) { display: none; } }
 @media print { #tlsec, #yrsec, .vtog { display: none !important; } }
 /* PTO-341 (Lief, chat 94): the floaters stand 12px over the pane's foot in both spans: the sticky bottom of -20px is measured inside the pane's 32px foot padding (14px until v2.0.45, which put them 34px higher on the months than in Year). The calendar's span, Months | Year, floats beside the Legend button in the header toggle's two-part look, Advanced only */
-.kfr { display: flex; align-items: center; gap: 8px; } .fspan { height: 34px; flex: none; box-shadow: 0 2px 8px rgba(0,0,0,.18); } .fspan button { font-size: 13px; padding: 0 12px; } body.basic .fspan { display: none; }
+.kfr { display: flex; align-items: center; gap: 8px; } 
+/* PTO-470 (Lief, chat 96): the two view toggles (pattern 47) head PTO Maxxer, side by side, equal halves, 32px; they stay under the tabs while the cards scroll */
+.views { display: grid; grid-template-columns: repeat(auto-fit, minmax(142px, 1fr)); gap: 8px; position: sticky; top: var(--bar); z-index: 3; margin: 0 -16px 4px; padding: 10px 16px; background: var(--surface); }
+.views .vtog { height: 32px; display: grid; grid-template-columns: 1fr 1fr; } .views .vtog button { padding: 0 2px; font-size: 13px; } .views .vtog button:disabled { opacity: .5; cursor: default; }
+@media screen and (max-width: 900px) { .views { top: 0; } } @media print { .views { display: none; } }
 /* PTO-434 (Lief, chat 94): Basic and Advanced. The toggle sits after the title in the header's two-part look; the notice is a quiet text button beside it while settings made in Advanced still apply.
    Basic hides the view toggle, Compare, PTO Balance's three folds, Other Shifts, the state field, the calendar's head bar and the whole left pane: the calendar takes the row's width.
    In Basic, PTO Balance is split: the balance above, Auto Maxxer's four strategies below a line, all days used. On a phone Basic is the calendar alone. */
@@ -980,7 +984,7 @@ body.basic #auf { display: none; }
 .sdots { display: flex; justify-content: center; gap: 2px; margin: 4px 0 0; } .sdots[hidden] { display: none; }
 .sdots button { width: 20px; height: 20px; padding: 0; border: none; background: none; display: grid; place-items: center; cursor: pointer; } .sdots button::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
 .sdots button[aria-current="true"]::before { background: var(--ink); } @media print { .sdots { display: none !important; } }
-body.basic #vtog, body.basic #cmp-b, body.basic #p-days .folds3, body.basic #p-sched .folds3, body.basic #stbox, body.basic #rbox, body.basic .left, body.basic .gcol { display: none !important; }
+body.basic #cmp-b, body.basic #p-days .folds3, body.basic #p-sched .folds3, body.basic #stbox, body.basic #rbox, body.basic .left, body.basic .gcol { display: none !important; }
 body.basic .desk { --lcol: 0px; grid-template-columns: minmax(0, 1fr); grid-template-areas: "main"; column-gap: 0; }
 @media screen and (max-width: 900px) { body.basic .desk { grid-template-columns: 100%; overflow-x: hidden; } body.basic .main { grid-column: 1; } }
 @media (max-width: 699px) { .mtog button { padding: 0 9px; } .advn { font-size: 11px; } }
@@ -1002,7 +1006,7 @@ body.basic .desk { --lcol: 0px; grid-template-columns: minmax(0, 1fr); grid-temp
 .yd.ov { background: var(--ovr); border-color: var(--ovr-ed); color: var(--ovr-on); }
 .yd.str::after { content: ""; position: absolute; left: -1px; right: -1px; bottom: -1px; height: 3px; background: var(--streak); border-radius: 0 0 3px 3px; pointer-events: none; }
 .yd.mk::before { content: ""; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: var(--c-legal); } .yd.mk.pers::before { background: var(--c-personal); }
-.yd.past { opacity: .45; } .yd.today { box-shadow: inset 0 0 0 2px var(--ink); } .yd.kf { outline: 2px solid var(--focus); outline-offset: 1px; z-index: 1; }
+.yd.past { opacity: .45; filter: grayscale(1); } .yd.today { box-shadow: inset 0 0 0 2px var(--ink); } .yd.kf { outline: 2px solid var(--focus); outline-offset: 1px; z-index: 1; }
 @media (hover: hover) { .yd:hover { outline: 2px solid var(--ink); outline-offset: 0; z-index: 1; } .yrmt:hover { text-decoration: underline; text-underline-offset: 3px; } }
 .yr .tlh .tls { margin-left: 6px; }
 .tlh { flex: none; display: flex; align-items: center; gap: 6px 16px; flex-wrap: wrap; padding: 10px 14px; }
@@ -1023,7 +1027,7 @@ button.dn { padding: 0; border: none; background: none; color: var(--ink); font-
 /* the header's toggle: what the calendar's pane shows. The icon pair's box with words, the choice in the selected fill (pattern 47) */
 .vtog { flex: none; display: flex; height: 38px; box-sizing: border-box; border: 1px solid var(--field); border-radius: var(--r); background: var(--surface); overflow: hidden; }
 .vtog button { border: none; background: none; padding: 0 14px; font-size: 14px; font-weight: 600; color: var(--muted); cursor: pointer; } .vtog button + button { border-left: 1px solid var(--field); }
-.vtog button:hover { color: var(--ink); } .vtog button[aria-pressed="true"] { background: var(--pick); color: var(--ink); font-weight: 700; } .vtog button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; border-radius: var(--r); }
+.vtog button:hover { color: var(--ink); } .vtog button:is([aria-pressed="true"], [aria-checked="true"]) { background: var(--pick); color: var(--ink); font-weight: 700; } .vtog button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; border-radius: var(--r); }
 .vtog button::after { content: attr(data-w); display: block; height: 0; overflow: hidden; visibility: hidden; font-weight: 700; }
 .tlv { container-type: inline-size; flex: 1 1 auto; min-height: 0; overflow: scroll; scrollbar-width: thin; padding-bottom: 4px; overscroll-behavior: contain; border-top: 1px solid var(--line); background: var(--bg); touch-action: pan-x; user-select: none; -webkit-user-select: none; }
 .tlv.onbar .tlnow, .tlv.onbar .tldot { opacity: 0; }   /* PTO-048 (Lief, chat 91): the bar and its 4px of space are the settings row's; over them the reading line goes: the bar moves the year, not the line */
@@ -1033,7 +1037,7 @@ button.dn { padding: 0; border: none; background: none; color: var(--ink); font-
 .tlmo { position: absolute; top: 0; bottom: 0; box-sizing: border-box; border-left: 1px solid color-mix(in srgb, var(--muted) 18%, var(--line)); }   /* PTO-453 (Lief, chat 94): lines only, no fill on every second month (until v2.0.41); a shade over --line, fainter than the selector line (45% muted at v2.0.42) */
 .tlmh, .tlp { cursor: default; } .tlmh { position: sticky; top: 0; z-index: 2; background: var(--bg); } .tlmn { position: absolute; top: 0; bottom: 0; box-sizing: border-box; padding: 8px 0 0 10px; border-left: 1px solid color-mix(in srgb, var(--muted) 18%, var(--line)); font: 700 15px/1.2 var(--f-display); white-space: nowrap; overflow: hidden; } .tlmn.s { padding-left: 5px; font-size: 13px; }
 .tlmo:first-child, .tlmn:first-child { border-left: none; }
-.tlday { stroke: none; fill: var(--surface); } .tlday.w { stroke: var(--line); stroke-width: 1; } .tlday.o { fill: var(--off-hatch); } .tlday.h { fill: var(--c-legal); } .tlday.p { fill: var(--pto); } .tlday.e { fill: var(--pre); } .tlday.l { fill: var(--leave); } .tlday.h.un, .tlday.m.ev.un { fill: var(--unsel); } .tlday.m.ev { fill: var(--c-legal); } .tlday.m.pers { fill: var(--c-personal); } .tlday.past { opacity: .45; }
+.tlday { stroke: none; fill: var(--surface); } .tlday.w { stroke: var(--line); stroke-width: 1; } .tlday.o { fill: var(--off-hatch); } .tlday.h { fill: var(--c-legal); } .tlday.p { fill: var(--pto); } .tlday.e { fill: var(--pre); } .tlday.l { fill: var(--leave); } .tlday.h.un, .tlday.m.ev.un { fill: var(--unsel); } .tlday.m.ev { fill: var(--c-legal); } .tlday.m.pers { fill: var(--c-personal); } .tlday.past { opacity: .45; } .tlday.past:is(.h, .m, .h.un, .m.ev.un) { fill: var(--muted); } .tlhill.past, .tlhill.past.in { opacity: .35; filter: grayscale(1); }
 .tlhill { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); transition: transform .7s cubic-bezier(.2, .8, .25, 1); } .tlhill.in { transform: none; }
 .tlbar.p { fill: url(#tl-gp); } .tlbar.o { fill: url(#tl-go); } .tlbar.f { fill: url(#tl-gf); } .tlbar.h { fill: url(#tl-gh); } .tlbar.e { fill: url(#tl-ge); } .tlbar.l { fill: url(#tl-gl); } .tlbar.v { fill: var(--ovr); stroke: var(--ovr-ed); stroke-width: 1; } .tlbar.v.thin { stroke: none; }
 #tl-gp stop { stop-color: var(--streak); } #tl-go stop, #tl-gf stop { stop-color: var(--off-hatch); } #tl-gh stop { stop-color: var(--c-legal); } #tl-ge stop { stop-color: var(--pre); } #tl-gl stop { stop-color: var(--leave); }
@@ -1053,7 +1057,7 @@ button.dn { padding: 0; border: none; background: none; color: var(--ink); font-
 button.nm { padding: 0; border: none; background: none; color: var(--ink); text-align: left; cursor: pointer; } @media (hover: hover) { button.nm:hover { text-decoration: underline; text-underline-offset: 3px; } } .tlp .n { text-align: right; }
 @container (max-width: 720px) { .tlp { padding: 4px 12px; column-gap: 12px; } .tls { column-gap: 12px; } .tls .st { gap: 4px; } }
 /* PTO-433: several plans on, the settings row and the left pane are off; the note says why */
-body.multi .strip > .panel, body.multi .pane > * { opacity: .4; }
+body.multi .strip > .panel, body.multi .pane > :not(#p-max), body.multi #p-max > :not(#views) { opacity: .4; }
 .multin { margin: 10px 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); font-size: 13px; line-height: 1.4; } .multin[hidden], .multin.mph { display: none; }
 @media screen and (max-width: 900px) { body.multi .strip, #multi-n { display: none; } .multin.mph:not([hidden]) { display: block; margin: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); } }
 @media (max-width: 480px) { .scn .ss { white-space: normal; } }
@@ -1136,8 +1140,8 @@ body.multi .strip > .panel, body.multi .pane > * { opacity: .4; }
    every box, and a second week fills the space above Other Shifts without a scroll. Each fold's divider carries a chevron, down
    while closed and up while open. */
 :root { --pdw: 384px; }   /* PTO-390 (Lief, chat 85): PTO Days opens at the left pane's opening width and keeps it when the pane is dragged */
-@media (min-width: 1200px) { .strip { grid-template-columns: minmax(226px, var(--pdw)) minmax(226px, var(--pdw)) minmax(234px, 1fr) minmax(172px, .7fr) minmax(234px, 1fr); } } @media (min-width: 1200px) and (max-width: 1419px) { .strip #sumpd .sub:only-child { font-size: 11px; line-height: 1.3; } } @media (min-width: 1420px) { .strip { grid-template-columns: var(--pdw) minmax(240px, var(--pdw)) minmax(252px, 1fr) minmax(176px, .7fr) minmax(262px, 1fr); } }   /* PTO-465, PTO-466: five boxes; the two with three folds have the left pane's width, less as the window narrows */
-@media (max-width: 1199px) { .strip { grid-template-columns: var(--pdw) var(--pdw) 300px 260px 300px; } } @media screen and (max-width: 900px) { .strip { grid-template-columns: repeat(2, min(var(--pdw), calc(100vw - 56px))) repeat(3, min(300px, calc(100vw - 56px))); } }
+@media (min-width: 1200px) { .strip { grid-template-columns: repeat(5, minmax(0, 1fr)); } } @media (min-width: 1200px) and (max-width: 1419px) { .strip #sumpd .sub:only-child { font-size: 11px; line-height: 1.3; } }   /* PTO-468 (Lief, chat 96): five boxes, one width, in Advanced as in Basic */
+@media (max-width: 1199px) { .strip { grid-template-columns: repeat(5, min(320px, calc(100vw - 56px))); } }
 .strip > .panel[open] { display: flex; flex-direction: column; } .strip > .panel[open]::details-content { display: contents; }
 .strip #p-sched > #oshift, .strip #p-legal > #legal { margin-top: auto; }
 .strip #legal { display: flex; flex-direction: column; }
@@ -1160,10 +1164,12 @@ body.multi .strip > .panel, body.multi .pane > * { opacity: .4; }
 .rmenu { position: absolute; z-index: 45; top: calc(100% + 6px); left: 0; width: 300px; box-sizing: border-box; padding: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 8px 24px rgba(0,0,0,.14); } .rmenu[hidden] { display: none; }
 .rlist { display: flex; flex-direction: column; } .rlist button { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 8px 10px; border: none; border-radius: 4px; background: none; color: var(--ink); font-size: 14px; font-weight: 600; text-align: left; cursor: pointer; } .rlist small { font: 500 12px var(--f-body); color: var(--muted); white-space: nowrap; }
 .rlist button:hover, .rlist button:focus-visible { background: var(--bg); outline: none; } .rlist button:focus-visible { box-shadow: inset 0 0 0 2px var(--focus); } .rlist button[aria-checked="true"] { background: var(--pick); } .rlist button[aria-checked="true"] small { color: var(--ink); }
-.rfut { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; padding: 6px 10px; border-top: 1px solid var(--line); font-size: 14px; font-weight: 600; } .rfut.on { background: var(--pick); border-radius: 4px; } .rmenu .start-ask { margin: 4px 0; padding: 0 10px 4px; }
+.rfut { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 9px; padding: 4px 10px; border-radius: 4px; font-size: 14px; font-weight: 600; cursor: pointer; } .rfut::before { content: ""; position: absolute; left: 0; right: 0; top: -5px; border-top: 1px solid var(--line); } .rfut label { flex: 1 1 auto; cursor: pointer; }
+.rfut:hover, .rfut:focus-within { background: var(--bg); } .rfut.on { background: var(--pick); }   /* PTO-460 (Lief, chat 96): a line under the ranges highlights as a range does, under the pointer and while it is the choice */ .rmenu .start-ask { margin: 4px 0; padding: 0 10px 4px; }
 .rpro { flex-wrap: wrap; gap: 2px 12px; } .rpro label, #rn-row label { flex: 1 1 auto; cursor: pointer; } .rpro input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--streak); cursor: pointer; } .rpro small { flex: 1 0 100%; font: 500 12px/1.35 var(--f-body); color: var(--muted); } .rpro.on small { color: var(--ink); }
 .moved { display: flex; align-items: center; gap: 12px; margin: 8px 0 0; padding: 6px 12px; border-radius: 4px; background: var(--ovr); color: var(--ovr-on); font-size: 13px; font-weight: 600; } .moved[hidden] { display: none; } .moved .btn { flex: none; margin-left: auto; } @media print { .moved { display: none; } }
 @media print { .rbox { display: none; } } @media (max-width: 699px) { .rbox { flex: 1 1 0; min-width: 0; } .mast .rngb { width: 100%; } .rngb .rl { display: none; } .rngb .rv { overflow: hidden; text-overflow: ellipsis; } .rmenu { left: auto; right: 0; } }
+.day.bef { cursor: default; opacity: .45; filter: grayscale(1); }   /* PTO-460 (Lief, chat 96): a day of the year before the Future date: drawn, greyed as the Timeline and Year draw a day gone by */
 .day.gone { visibility: hidden; } .day.gonew, .month.cut .empty-day { display: none; } #h-sched { white-space: nowrap; }   /* PTO-460: a day before today, or before the date the calendar starts on */
 .mreg .cbox { position: relative; width: 200px; flex: none; }   /* PTO-386 (Lief, chat 85): Country and State / Province one width, the placeholder's (300px and 142px until v2.0.f) */
 .mreg #ctry { box-sizing: border-box; width: 100%; height: 33px; padding: 0 28px 0 9px; border: 1px solid var(--field); border-radius: 4px; background: var(--surface); color: var(--ink); font-size: 13px; }
@@ -1183,7 +1189,7 @@ body.multi .strip > .panel, body.multi .pane > * { opacity: .4; }
 @media (max-width: 1279px) { .mreg .cbox { width: 156px; } } @media (min-width: 700px) and (max-width: 1199px) { body:not(.basic) .mast { grid-template-columns: minmax(0, 1fr) auto; } body:not(.basic) .mreg { grid-row: 2; grid-column: 1 / -1; justify-self: start; } }   /* PTO-460: Range beside Country and the toggle takes a second line under 1200px */
 /* PTO-467 (chat 95): on a phone the title and the page's buttons share the first line; the two toggles, then Country and Range, stand under them two by two (Compare lay over Advanced until v2.0.50) */
 @media (max-width: 699px) { .mast { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 10px; } .brand, .mreg { display: contents; } .mast h1 { grid-area: 1 / 1; } .mright { grid-area: 1 / 2; }
-  #mtog { order: 1; } #vtog { order: 2; } #ctbox { order: 3; } #rbox { order: 4; } #adv-n { order: 5; grid-column: 1 / -1; justify-self: start; } .mast .vtog { height: 36px; display: grid; grid-template-columns: 1fr 1fr; } .mast .vtog button { padding: 0 2px; font-size: 13px; } .mreg .cbox { min-width: 0; width: auto; }
+  #mtog { order: 1; } #ctbox { order: 2; } #rbox { order: 3; grid-column: 1 / -1; } #adv-n { order: 5; grid-column: 1 / -1; justify-self: start; } .mast .vtog { height: 36px; display: grid; grid-template-columns: 1fr 1fr; } .mast .vtog button { padding: 0 2px; font-size: 13px; } .mreg .cbox { min-width: 0; width: auto; }
   #st-list { flex-direction: column; width: min(300px, calc(100vw - 16px)); } #st-list .copts { width: auto; max-height: 30vh; } #st-list .cprev { width: auto; max-height: 30vh; border-left: none; border-bottom: 1px solid var(--line); } }
 @media print { .mreg { display: none; } }
 /* The Advanced tab holds the Advanced panels; the fold's own divider is not drawn there */
@@ -1288,8 +1294,6 @@ body.multi .strip > .panel, body.multi .pane > * { opacity: .4; }
           <div class="rfut rpro" id="pro-row"><label for="pro-c" title="For a job or a plan that starts part way through the year">Prorate PTO</label><input type="checkbox" id="pro-c" aria-describedby="pro-t"><small id="pro-t" role="status"></small></div>
           <div class="rfut" id="rn-row"><label for="rn-in" title="The day your PTO year begins">PTO renews on</label><input type="text" id="rn-in" maxlength="5" placeholder="mm/dd" inputmode="numeric" autocomplete="off" aria-label="PTO renews on, month and day" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other"></div>
         </div></div>
-      <!-- PTO-048 (Lief, chat 91): what the calendar's pane shows -->
-      <div class="vtog" id="vtog" role="group" aria-label="View"><button type="button" id="vw-cal" data-w="Calendar" aria-pressed="true" title="Show the calendar">Calendar</button><button type="button" id="vw-tl" data-w="Timeline" aria-pressed="false" title="Show the year in one line: your breaks, the holidays and your totals">Timeline</button></div>
     </div>
     <div class="mright"><button class="cmpb" id="cmp-b" type="button" aria-haspopup="dialog" title="Your four plans: turn them on or off, name, copy or reset one, compare several">Compare</button>
     <div class="mnav" id="mnav"><button class="nbtn" id="menu-b" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="menu" title="Menu" aria-label="Menu"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button><button class="nbtn" id="theme" type="button"><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg></button>
@@ -1441,7 +1445,7 @@ body.multi .strip > .panel, body.multi .pane > * { opacity: .4; }
 
       <!-- PTO-290 (Lief, chat 63): Employer Holidays after Your Schedule; each year's list and Your State are folds -->
       <details class="panel" id="p-legal" open>
-        <summary><h2 class="ph"><span class="pht" data-tip="Which paid holidays does your employer provide? Select your Country above and your State below for region-specific days. Open the Holiday List to select or deselect individual days"><span id="h-legal">Company Holidays</span></span><span class="sctl phr"><button type="button" class="sdef" id="hdef" title="Put Company Holidays back to Federal with no state, as the page opens">Reset</button></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht" data-tip="Which paid holidays does your employer provide? Select your Country above and your State below for region-specific days. Open the year's Holidays to select or deselect individual days"><span id="h-legal">Company Holidays</span></span><span class="sctl phr"><button type="button" class="sdef" id="hdef" title="Put Company Holidays back to Federal with no state, as the page opens">Reset</button></span></h2></summary>
         <div class="pkgs" id="hpkg" role="group" aria-label="Company holiday package"></div>
         <!-- PTO-415 (Lief, chat 88): the state field, in the header until v2.0.r, where the state's pill stood -->
         <div class="stbox" id="stbox" title="State specific holidays: type or pick your state to add its own days; clear it to take them out">
@@ -1458,7 +1462,7 @@ body.multi .strip > .panel, body.multi .pane > * { opacity: .4; }
         <div class="amxb" id="amx-b"><div class="ypills au4" id="au-strat" role="group" aria-label="Strategy"></div></div>
         <!-- PTO-465 (Lief, chat 95): Auto Maxxer is here in Advanced too, out of the left pane; the days it may use (Advanced only) are its fold -->
         <details class="oshift" id="auf">
-          <summary class="divlab" title="Click to show or hide how many days Auto Maxxer may use"><span class="fs" id="auf-l">Day Limit Off</span></summary>
+          <summary class="divlab" title="Click to show or hide how many days Auto Maxxer may use"><span class="fs" id="auf-l">Days to Use Off</span></summary>
         <div class="drop"><div class="aun" id="au-ns"></div></div>
         </details>
       </details>
@@ -1486,6 +1490,9 @@ body.multi .strip > .panel, body.multi .pane > * { opacity: .4; }
            PTO Maxxer holds the cards; the first year has no divider, each later year shown has a divider with its year (p-sug<year>, made by the script) -->
       <details class="panel" data-g="max" id="p-max" open>
         <summary><h2 class="ph"><span class="pht" data-tip="Your breaks, one card each. Click a card's center to take its day off, its chevrons to stretch the break. Click a center again to release that break's PTO days."><span id="h-max">PTO Maxxer</span></span><span class="sctl phr"><button type="button" class="sdef" id="adef" title="Reset PTO Maxxer: remove every PTO day placed in the years shown">Reset</button></span></h2></summary>
+        <!-- PTO-470 (Lief, chat 96): what the calendar's pane shows, two sets of two: Calendar or Timeline (in the header until v2.0.52), and the calendar's span (beside Legend until then) -->
+        <div class="views" id="views"><div class="vtog" id="vtog" role="radiogroup" aria-label="View"><button type="button" role="radio" id="vw-cal" data-w="Calendar" aria-checked="true" title="Show the calendar">Calendar</button><button type="button" role="radio" id="vw-tl" data-w="Timeline" aria-checked="false" title="Show the year in one line: your breaks, the holidays and your totals">Timeline</button></div>
+          <div class="vtog calv" id="fspan" role="radiogroup" aria-label="Calendar span"><button type="button" role="radio" data-v="m" data-w="Months" aria-checked="true" title="The calendar month by month">Months</button><button type="button" role="radio" data-v="y" data-w="Year" aria-checked="false" title="The whole year on one screen: twelve small months with your breaks">Year</button></div></div>
       </details>
       </div>
 
@@ -1533,8 +1540,7 @@ body.multi .strip > .panel, body.multi .pane > * { opacity: .4; }
             <span id="lg-pay"><span class="pbag"><svg class="i" aria-hidden="true"><use href="#i-moneybag"/></svg></span>Payday</span>
           </div>
         </div>
-        <div class="kfr"><div class="vtog calv fspan" id="fspan" role="group" aria-label="Calendar span"><button type="button" data-v="m" data-w="Months" aria-pressed="true" title="The calendar month by month">Months</button><button type="button" data-v="y" data-w="Year" aria-pressed="false" title="The whole year on one screen: twelve small months with your breaks">Year</button></div>   <!-- PTO-341 (Lief, chat 94): the calendar's span, floating beside Legend, Advanced only (a head bar over the calendar at v2.0.42 and v2.0.43) -->
-        <button class="cmpb" id="key-b" type="button" aria-expanded="false" aria-controls="keypop" title="Calendar Legend">Legend</button></div>
+        <div class="kfr"><button class="cmpb" id="key-b" type="button" aria-expanded="false" aria-controls="keypop" title="Calendar Legend">Legend</button></div>
       </div>
       <!-- PTO-048 (Lief, chat 91): the Timeline, in the calendar's place while the header's toggle reads Timeline (a window until v2.0.27). The head holds controls only; each plan's figures stand in a line of its own over its track (#tl-p) -->
       <!-- PTO-341 (Lief, chat 94): the whole year on one screen, twelve small months in the calendar's marks, in the calendar's place while the header's toggle reads Year -->
