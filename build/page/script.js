@@ -271,6 +271,7 @@ const TODAY_I = (() => { const n = new Date(); return dayIndex(n.getFullYear(), 
 // PTO-020: a plan that starts on a date treats every day before it the same way. ST is that day's number, or null.
 let ST = null;
 const isPast = i => i < TODAY_I || (ST !== null && i < ST);
+const floorI = () => ST !== null ? Math.max(ST, TODAY_I) : TODAY_I;   // PTO-460 (Lief, chat 95): the first day the calendar and the Timeline show
 const isWork = i => inRange(i) && !isPast(i) && !dayOff(i) && !PRE.has(i);
 const MINI = META.leadIn.i, MAXI = NDAYS + LEADOUT - 1;
 const viewOnly = i => !inRange(i) || isPast(i);
@@ -547,7 +548,9 @@ for (const y of YEARS) { const i = $("ub-in" + y); i.addEventListener("input", e
 $("hr-off").addEventListener("click", () => hrsSet(false)); $("hr-on").addEventListener("click", () => hrsSet(true));
 for (const b of $("hrg").querySelectorAll(".mstep")) b.addEventListener("click", () => { const k = b.dataset.h, v = k === "len" ? dayLen() : shortLen(); S.hrs[k] = Math.min(24, Math.max(1, qh(v + +b.dataset.d))); $(k === "len" ? "hr-len" : "hr-short").removeAttribute("aria-invalid"); ptoChanged(); scnKeep(); });
 // The fold: a row a year shown. Use by is one date for every year.
-const foldSay = (e, n, w, on) => { e.textContent = `${n} ${w}`; e.classList.toggle("on", on); };   // a fold's label: its name and its state, green while on
+const foldSay = (e, n, w, on) => { e.innerHTML = `<span>${n}<span class="${on ? "fn" : "fo"}"> ${w}</span></span>`; e.classList.toggle("on", on); foldFit(); };
+// PTO-466: three labels that do not fit on their line drop "Other", then "Off", then letter spacing
+function foldFit() { if (foldFit.q) return; foldFit.q = requestAnimationFrame(() => { foldFit.q = 0; for (const f of document.querySelectorAll(".folds3")) { const over = () => f.scrollWidth > f.clientWidth + 1 || [...f.children].reduce((n, d) => n + d.offsetWidth, 0) > f.clientWidth - 16; f.classList.remove("nar0", "nar", "nar2"); if (!f.offsetParent) continue; for (const c of ["nar0", "nar", "nar2"]) if (over()) f.classList.add(c); } if (document.querySelector(".folds3 > details[open]")) placeDrops(); }); }   // a fold's label: its name and its state, green while on
 function renderUse() { const B = balance(), ys = liveYears().filter(y => YF.sug.has(y)), act = document.activeElement, co = carryOn(), acc = S.pin.mode === "accrued";
   for (const y of YEARS) { const b = B[y], c = carryOf(y), i = $("ub-in" + y); $("cg" + y).hidden = !ys.includes(y); $("cyr" + y).hidden = y === ys[0];
     if (act !== i) { i.value = useShow(useBy()); i.removeAttribute("aria-invalid"); }
@@ -590,11 +593,11 @@ function renderInputs() {
   const RR = Object.fromEntries(YEARS.map(y => [y, payRun(y)])), rate = (y, n = RR[y].s) => { const g = y === ys ? startPer() : balIn(y, "grant"); return n ? g / n : 0; };
   const live = liveYears(); $("acr-raterow").hidden = false;
   for (const y of YEARS) { const ri = $(rateId(y)); $("acr-ratel" + y).hidden = !live.includes(y) || !YF.sug.has(y); if (act === ri) continue;
-    ri.value = String(Math.round(rate(y) * (S.hrs.on ? dayLen() : 1) * 1000) / 1000); ri.removeAttribute("aria-invalid"); ri.setAttribute("aria-label", `Accrual rate for ${y}, ${S.hrs.on ? "hours" : "days"} on each payday` + (RR[y].off ? ", higher because none accrues in Blackout Dates" : ""));
+    ri.value = String(Math.round(rate(y) * (S.hrs.on ? dayLen() : 1) * 1000) / 1000); ri.removeAttribute("aria-invalid"); ri.setAttribute("aria-label", `Accrual rate for ${y}, ${S.hrs.on ? "hours" : "days"} on each payday` + (RR[y].off ? ", higher because none accrues in Blackout" : ""));
     ri.title = `${S.hrs.on ? "Hours" : "Days"} earned on each payday in ${y}, worked out from Available above. Type your own rate to set them.`; }
   // PTO-443 (Lief, chat 93): the words beside a rate that Blackout Dates raise
   { const un = S.hrs.on ? dayLen() : 1, r3 = v => Math.round(v * un * 1000) / 1000;
-    for (const y of YEARS) { const m = $("acr-sus" + y); m.hidden = !RR[y].off; m.textContent = RR[y].off ? "Blackout Dates accrue no PTO" : ""; m.title = RR[y].off ? `No PTO accrues on the ${plural(RR[y].off, "workday")} of your Blackout Dates in ${y} that use no PTO, so the other paydays bring ${r3(rate(y))} each in place of ${r3(rate(y, RR[y].n))} and the year still brings all of it. A pay period partly blacked out brings its share.` : ""; } }
+    for (const y of YEARS) { const m = $("acr-sus" + y); m.hidden = !RR[y].off; m.textContent = RR[y].off ? "Blackout accrues no PTO" : ""; m.title = RR[y].off ? `No PTO accrues on the ${plural(RR[y].off, "workday")} of your Blackout in ${y} that use no PTO, so the other paydays bring ${r3(rate(y))} each in place of ${r3(rate(y, RR[y].n))} and the year still brings all of it. A pay period partly blacked out brings its share.` : ""; } }
 }
 
 // ---------- schedule + bank holidays ----------
@@ -639,7 +642,7 @@ function listOwn(y) { const own = new Set(BANK.filter(stRow).map(h => h.id)), ro
 // which is the truthful reading -- there is no "Custom" package to point at.
 function syncPkg() { const k = pillOf(); S.pkg = pkgOf();
   for (const pk of PKGS) if ($("pk-" + pk.k)) $("pk-" + pk.k).checked = pk.k === k;
-  for (const y of YEARS) if ($("hl-l" + y)) { const c = listOwn(y); foldSay($("hl-l" + y), `${y} Holiday List${yearFrom(y)}`, c ? "Custom" : "Default", c); }
+  for (const y of YEARS) if ($("hl-l" + y)) { const c = listOwn(y); foldSay($("hl-l" + y), `${y} Holiday List`, c ? "Custom" : "Default", c); }
   $("stbox").classList.toggle("on", S.pkg === "st" || stAll());   // PTO-415 (Lief, chat 88): the state field stands where the state's pill stood and takes the chosen look while its schedule is on
 }
 // PTO-397 (Lief, chat 85): each pill is on or off. A click on a pill that is off turns it on (one at a time, as before); a click on
@@ -823,7 +826,7 @@ function renderSchedule() {
   // schedule in use becomes one of its own (a click there, a plan or a load), so the pill in use is in view; otherwise it stays as left.
   $("week2").hidden = !two;
   schedSig = rot ? rot.k : two ? "980" : "week";   // PTO-388 (Lief, chat 84): Other Shifts is a drop now; it opens on a click only (it opened on a change of schedule from PTO-274)
-  foldSay($("osh-l"), "Other Shifts", two ? "On" : "Off", two);   // Lief, chat 93
+  foldSay($("osh-l"), `<span class="ot">Other </span>Shifts`, two ? "On" : "Off", two);   // Lief, chat 93
   $("sp-980").setAttribute("aria-pressed", two && !rot);
   for (const k in ROT) $("sp-" + k).setAttribute("aria-pressed", !!rot && rot.k === k);
   $("swapwk").style.visibility = two && !rot ? "" : "hidden"; $("swapwk").inert = !two || !!rot;
@@ -842,7 +845,7 @@ function renderSchedule() {
   // PTO-386 (Lief, chat 85): while the state's schedule is chosen, the rows it added carry its postal code
   // PTO-413 (Lief, chat 87): while a state with days of its own is chosen, its days carry the code and an outline (.stday), ticked or not (the code only on ticked rows while its pill was on until v2.0.q)
   const tag = S.st && stOwn() ? `<b class="sttag" title="${esc(ST_BY[S.st].name)}'s own day">${S.st.slice(3)}</b>` : "", stm = tag ? stMap() : {}, fdm = tag ? pkgMap(PKGS[0]) : {}, stFi = new Set(tag ? stFree().map(d => d.i) : []);
-  const putOff = o => { head(o.y); const l = document.createElement("label"), gone = ST !== null && o.i < ST; l.className = "offev" + (gone ? " before" : "");
+  const putOff = o => { head(o.y); const l = document.createElement("label"), gone = o.i < floorI(); l.className = "offev" + (gone ? " before" : "");
     const sd = tag && stFi.has(o.i) && (STD.has(o.i) || !o.on); if (sd) l.classList.add("stday");
     l.innerHTML = `<input type="checkbox" id="bk-e${o.e.id}-${o.i}"${o.on ? " checked" : ""}${gone ? " disabled" : ""}><span class="d">${monDay(o.i)}</span><span>${sd ? tag : ""}${esc(o.n)}</span>`;
     l.querySelector("input").addEventListener("change", () => { if (!o.on) { cycDrop(o.e); STD.set(o.i, o.e.id); } else if (STD.get(o.i) === o.e.id) { cycDrop(o.e); STD.delete(o.i); } else setEv(o.e, NO_MAJOR.has(topOf(o.e.home)) ? T_ON : T_MAJOR); treeDone(); });
@@ -853,7 +856,7 @@ function renderSchedule() {
     while (offs.length && (offs[0].y < y || (offs[0].y === y && offs[0].i < h.i))) putOff(offs.shift());
     head(y);
     const l = document.createElement("label");
-    const gone = ST !== null && h.i < ST; if (gone) l.className = "before";   // PTO-020: listed, greyed and not for changing before the starting date
+    const gone = h.i < floorI(); if (gone) l.className = "before";   // PTO-020: listed, greyed and not for changing before the starting date
     if (yearOf(h.i) !== y) cur.parentNode.classList.add("yr");   // PTO-294: a date in the other year carries its year, and the fold's dates widen as the Events lists' do
     l.innerHTML = `<input type="checkbox" id="bk-${h.id}" ${S.bank[h.id] ? "checked" : ""}${gone ? " disabled" : ""}><span class="d">${monDay(h.i)}${yearOf(h.i) !== y ? ", " + yearOf(h.i) : ""}</span><span>${tag && stm[h.id] && !fdm[h.id] ? tag : ""}${esc(bankLabel(h))}</span>`; if (tag && stm[h.id] && !fdm[h.id]) l.classList.add("stday");
     l.querySelector("input").addEventListener("change", ev => { S.bank[h.id] = INBANK[h.id] = ev.target.checked; cycDrop(null); if (ev.target.checked) { US_HID.delete(h.id); US_CAL.delete(h.id); } prune(); syncPkg(); baseChanged(); renderTree(); });
@@ -871,22 +874,35 @@ function renderSchedule() {
 // kept. The page test may widen YF to every year to read both at once.
 const YS = new Set([YEAR]);
 const homeY = () => Math.min(...YS);   // the year a reminder is in when Recurring is off
+const persY = (m, d) => [...YS].sort().find(y => dayIndex(y, m - 1, d) >= floorI()) ?? homeY();   // PTO-460: its next date shown
 const YF = { legal: new Set([YEAR]), sug: new Set([YEAR]), sel: new Set([YEAR]) };
-const YNEXT = YLAST + 1;   // the year after the window: a pill, inactive (Lief, chat 58)
-function buildViewPills() {
-  const box = $("st-pills"), sd = $("st-date");
-  for (const y of [...YEARS, YNEXT]) { const b = document.createElement("button"); b.type = "button"; b.dataset.y = y; b.textContent = y;
-    if (y === YNEXT) { b.disabled = true; b.title = `${y} is not available yet`; }
-    else { b.title = `Show ${y}`; b.addEventListener("click", ev => { ev.stopPropagation(); yearPick(y); }); }
-    box.insertBefore(b, $("st-tdy")); }   // PTO-407: the years, then Today and Future Date
-  box.style.setProperty("--ny", YEARS.length + 1);
-}
-function paintYearPills() { for (const b of $("st-pills").querySelectorAll("button[data-y]")) b.setAttribute("aria-pressed", ST === null && !FD_OPEN && YS.has(+b.dataset.y)); }
+
+// PTO-460 (Lief, chat 95): Range, in the header, in place of the year pills, Today and Future Date of Calendar View. A range is this year, the next ones or a run of them, three
+// at most; the calendar starts today where it holds this year. The choice is kept in this browser as steps from this year, so it moves with the calendar; a date to start on is
+// the plan's (S.start). A range whose years the page does not hold is not listed.
+const RNG_KEY = "pto-planner.range.v1", Y0 = () => Math.min(YLAST, Math.max(YEAR, dateOf(TODAY_I).getFullYear())), RSETS = [["This year", 0, 0], ["Next year", 1, 1], ["This year + next", 0, 1], ["This year + next 2", 0, 2], ["Next 2 years", 1, 2]];
+const rngYears = (a, b) => YEARS.filter(y => y >= Y0() + a && y <= Y0() + b), rngSays = (a, b) => { const p = Y0() + a, q = Y0() + b; return a === 0 && TODAY_I > dayIndex(p, 0, 1) ? `Today – Dec ${q}` : p === q ? `${p}` : `${p} – ${q}`; };
+const rngAt = () => ST !== null ? -1 : RSETS.findIndex(([, a, b]) => YS.size === b - a + 1 && Math.min(...YS) === Y0() + a && Math.max(...YS) === Y0() + b);
+function rngKeep() { try { localStorage.setItem(RNG_KEY, JSON.stringify([Math.min(...YS) - Y0(), Math.max(...YS) - Y0()])); } catch (e) {} }
+function rngLoad() { try { const [a, b] = JSON.parse(localStorage.getItem(RNG_KEY)); const l = a >= 0 && b >= a && b <= 2 ? rngYears(a, b) : []; if (l.length) return l; } catch (e) {} return [Y0()]; }
+function paintYearPills() { const at = rngAt(); if (!$("rng-l").childElementCount) $("rng-l").innerHTML = RSETS.map(([n, a, b], k) => b > YLAST - Y0() ? "" : `<button type="button" role="radio" data-k="${k}">${n}<small>${rngSays(a, b)}</small></button>`).join("");
+  for (const b of $("rng-l").children) { const on = +b.dataset.k === at; b.setAttribute("aria-checked", on); b.tabIndex = on || (at < 0 && b === $("rng-l").firstChild) ? 0 : -1; }
+  const q = Math.max(...YS); $("rng-v").textContent = ST !== null ? `${idxShow(ST)} – Dec ${q}` : at >= 0 ? rngSays(RSETS[at][1], RSETS[at][2]) : [...YS].join(", "); $("rng-b").setAttribute("aria-label", "Range: " + $("rng-v").textContent); $("st-row").classList.toggle("on", ST !== null); }
+function rngPick(ys) { if (ST !== null) return startAsk(null, ys); if (!(ys.length === YS.size && ys.every(y => YS.has(y)))) { viewYears(ys); viewChanged(); } rngKeep(); rngShut(true); }
+const rngShut = back => { if ($("rng").hidden) return; $("rng").hidden = true; $("rng-b").setAttribute("aria-expanded", "false"); startUnask(); if (back) $("rng-b").focus(); };
+{ const B = $("rng-b"), M = $("rng"), L = $("rng-l");
+  B.addEventListener("click", () => { if (!M.hidden) return rngShut(true); M.hidden = false; B.setAttribute("aria-expanded", "true"); paintYearPills(); (L.querySelector('[aria-checked="true"]') || L.firstChild)?.focus({ preventScroll: true }); });
+  L.addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; const [, p, q] = RSETS[+b.dataset.k]; rngPick(rngYears(p, q)); });
+  M.addEventListener("keydown", ev => { if (ev.key === "Escape") { ev.preventDefault(); ev.stopPropagation(); return rngShut(true); } if (ev.key !== "ArrowDown" && ev.key !== "ArrowUp") return;
+    const l = [...L.children, $("st-in")], i = l.indexOf(document.activeElement); ev.preventDefault(); l[(i + (ev.key === "ArrowDown" ? 1 : l.length - 1)) % l.length].focus(); });
+  document.addEventListener("pointerdown", ev => { if (!$("rbox").contains(ev.target)) rngShut(); }); }
 // The calendar shows the months of the years shown; the day before and the day after a year shown sit greyed at its ends,
 // unless that day's own year is shown too.
 function viewYears(ys) {
   YS.clear(); ys.forEach(y => YS.add(y)); for (const k in YF) { YF[k].clear(); ys.forEach(y => YF[k].add(y)); }
-  for (const el of $("year").children) if (el.dataset.y) el.hidden = !YS.has(+el.dataset.y); else if (el.dataset.yb) el.hidden = !(YS.has(+el.dataset.yb) && YS.has(+el.dataset.yb - 1));
+  const fl = floorI(), over = new Map(MONTHS.map((M, x) => ["m" + x, M.start + M.len <= fl]));   // PTO-460: a month wholly gone by is not shown
+  MONTHS.forEach((M, x) => $("m" + x).classList.toggle("cut", M.start < fl - dowOf(fl) && fl < M.start + M.len));   // the weeks gone by take no room
+  for (const el of $("year").children) if (el.dataset.y) el.hidden = !YS.has(+el.dataset.y) || !!over.get(el.id); else if (el.dataset.yb) el.hidden = !(YS.has(+el.dataset.yb) && YS.has(+el.dataset.yb - 1) && dayIndex(+el.dataset.yb, 0, 1) > fl);
   for (const [i, b] of GHOST) b.style.visibility = YS.has(yearOf(i)) ? "hidden" : "";
   paintYearPills(); rove();
 }
@@ -894,7 +910,7 @@ function viewYears(ys) {
 // else the day selected, today or the first day shown. Arrows move a day or a week, Home and End to the month's first and last day,
 // Page Up and Page Down a month; Enter and Space act as a click. Nothing on the page looks different.
 let ROVE = null;
-const dayLive = b => !!b && !b._ghost && !b.closest(".month").hidden;
+const dayLive = b => !!b && !b._ghost && !b.closest(".month").hidden && +b.dataset.i >= floorI();
 function rove(b) {
   if (!dayLive(b)) b = dayLive(ROVE) ? ROVE : [selDay, TODAY_I].map(i => CELLS.get(i)).find(dayLive) || [...CELLS.values()].find(dayLive);
   if (ROVE && ROVE !== b) ROVE.tabIndex = -1; ROVE = b || null; if (ROVE) ROVE.tabIndex = 0; return ROVE;
@@ -912,17 +928,9 @@ for (const id of ["skip-top", "skip-lp"]) $(id).addEventListener("click", ev => 
   if (NARROW.matches) goPane("cal");   // phones: the calendar has its own pane
   if (TLON) return $("tl-view").focus({ preventScroll: true });
   const c = rove(); if (c) { c.focus({ preventScroll: true }); see(c, { block: "center" }); } });
-// A year pill turns its year on or off; the last year on stays on. With a starting date set it goes back to the whole year,
-// that year alone, as Full Year did (with the Confirm when something would be lost).
-function yearPick(y) {
-  if (ST !== null) return startAsk(null, y);
-  if (FD_OPEN) { FD_OPEN = false; renderStart(); }   // PTO-407: a year pill closes an empty Future Date
-  if (YS.has(y) && YS.size === 1) return;
-  viewYears(YEARS.filter(x => x === y ? !YS.has(x) : YS.has(x))); viewChanged();
-}
 // PTO-306 (Lief, chat 66): the calendar and Day details open on January 1 of the first year shown, or on the starting date, and move
 // there when Calendar View changes.
-const homeDay = () => ST !== null ? ST : startIdx(`${Math.min(...YS)}-01-01`);
+const homeDay = () => Math.max(floorI(), startIdx(`${Math.min(...YS)}-01-01`));
 function viewChanged() {
   selDay = homeDay();
   PGL.clear(); KEEP.clear(); renderStart(); renderSchedule(); renderTree(); ptoChanged(); paintTabs(); calTop();
@@ -949,7 +957,7 @@ const calTop = () => see($("year").querySelector(".month:not([hidden])"), { bloc
 // Each tab keeps its own place in the pane.
 // PTO-114: below 901px the tabs are panes of the sideways row .desk, in the order PANES (Calendar is a tab there alone). A tap on a
 // tab slides the row to its pane; a swipe that settles on a pane selects its tab. From 901px Calendar is hidden and the pane shows one group.
-const PANES = ["max", "cal", "events", "basic"];   // PTO-388 (Lief, chat 84): Planner, Calendar, Events, Advanced (Setup first from PTO-371)
+const PANES = ["max", "cal", "events"];   // PTO-388 (Lief, chat 84): Planner, Calendar, Events (Advanced last until PTO-466)
 let goPane = () => {};
 { const LEFT = $("lpane"), TABS = [...$("ltabs").children], FIRST = {}, top = {}, DESK = document.querySelector(".desk");
   let aim = null, aimT = 0, raf = 0;
@@ -1188,7 +1196,7 @@ function tabDraw(t) { let g = $("tabo"); if (!g) { g = document.createElementNS(
   document.addEventListener("pointerdown", ev => { for (const o of openDrops()) if (!o.closest(".panel").contains(ev.target)) o.open = false; });   // PTO-391, PTO-399 (Lief, chats 84, 87): work in a drop's own box keeps it open
   document.addEventListener("keydown", ev => { if (ev.key !== "Escape") return; const o = openDrops(); if (!o.length) return; for (const d of o) { d.open = false; d.querySelector("summary").focus(); } });
   ST_.addEventListener("scroll", placeDrops, { passive: true, capture: true });   // a box's own scroll too
-  addEventListener("resize", placeDrops); placeDrops(); }
+  addEventListener("resize", () => { placeDrops(); foldFit(); }); placeDrops(); }
 // The fixed header of the Events tab: each piece sticks just under the one above it.
 // The search bar sits under the tabs, then the Event Catalog's title and the lists' head (tree-fix) when it is open (PTO-327).
 function fixTops() { let top = NARROW.matches ? 0 : $("ltabs").offsetHeight;   // PTO-114: on a phone the tabs sit above the pane
@@ -1338,8 +1346,8 @@ function persPtoBtn(p) {
     if (yrs.length) tip += ` -- over your ${yrs.join(" and ")} balance`; }
   return `<button type="button" class="ptoadd${on ? " on" : ""}" data-id="${p.id}"${w.length ? "" : " disabled"} aria-pressed="${on}" title="${esc(tip)}" aria-label="${esc(tip)}">PTO</button>`;
 }
-function renderPersonal() {
-  $("pers-list").innerHTML = PERS.filter(persShown).map(p => { const idle = !persDirty(p), clr = idle ? "Nothing to clear." : "Clear: PTO off, and back to " + homeY() + " only";
+function renderPersonal() { foldSay($("ref-l"), "Reminders", PERS.length ? "On" : "Off", PERS.length > 0);
+  $("pers-list").innerHTML = PERS.filter(persShown).map(p => { const idle = !persDirty(p), clr = idle ? "Nothing to clear." : "Clear: PTO off, and back to " + persY(p.m, p.d) + " only";
     return `<li><div class="pl1"><button type="button" class="pd" data-id="${p.id}" title="Show on the calendar">${MSH[p.m - 1]} ${p.d}</button><button type="button" class="pn" data-id="${p.id}" title="${esc(p.name)}">${esc(p.name)}</button><button type="button" class="x" data-id="${p.id}" aria-label="Remove ${esc(p.name)}" title="Remove">×</button></div>`
       + `<div class="pl2">${persPtoBtn(p)}<button type="button" class="rep${p.mode === "rec" ? " yr" : ""}" data-id="${p.id}" aria-label="${esc(modeAria(p.mode))}. Change" title="Click to change">Recurring</button><button type="button" class="clr" data-id="${p.id}" title="${esc(clr)}" aria-label="${esc(clr)}">Clear</button></div></li>`; }).join("");
   const ok = !!persValid($("pers-date").value); $("pers-go").classList.toggle("ready", ok);
@@ -1352,8 +1360,9 @@ $("pers-form").addEventListener("submit", ev => {
   if (!d.value) return persErr("Type a month and day first, like 03/12.", d);
   if (!v) return persErr(`${d.value} isn't a date. Use mm/dd, like 03/12.`, d);
   if (PERS.some(p => p.m === v.m && p.d === v.d && persShown(p))) return persErr(`${mmdd(v.m, v.d)} is already in your list.`, d);
+  if (dayIndex(persY(v.m, v.d), v.m - 1, v.d) < floorI()) return persErr(`${d.value} has gone by in the dates shown. Show next year in Range first.`, d);
   const typed = nm.value.trim();
-  const p = { id: ++persSeq, m: v.m, d: v.d, name: typed || $("pers-form").dataset.default, named: !!typed, mode: oneMode(homeY()), ev: [] };
+  const p = { id: ++persSeq, m: v.m, d: v.d, name: typed || $("pers-form").dataset.default, named: !!typed, mode: oneMode(persY(v.m, v.d)), ev: [] };
   place(p); PERS.push(p); for (const [i] of p.ev) if (PTO.has(i)) anchorTake(i, "r", p.id);   /* D2: a day already PTO is the reminder's now */ PERS.sort((a, b) => a.m - b.m || a.d - b.d);
   d.removeAttribute("aria-invalid"); $("pers-err").textContent = ""; d.value = ""; nm.value = "";
   renderPersonal(); filtersChanged(); d.focus();          // not selDay: the day keeps its pink ring and gains no blue outline
@@ -1377,11 +1386,11 @@ $("pers-list").addEventListener("click", ev => {
   // reminder itself stays.
   if (b.classList.contains("clr")) { if (!persDirty(p)) return;
     for (const [i] of p.ev) persLet(p, i);
-    unplace(p); p.mode = oneMode(homeY()); place(p);
+    unplace(p); p.mode = oneMode(persY(p.m, p.d)); place(p);
     ptoChanged(); filtersChanged();
     $("pers-list").querySelector(`.clr[data-id="${p.id}"]`)?.focus(); return; }
   if (b.classList.contains("rep")) { const was = p.ev.map(([i]) => i), wasOn = persOn(p);
-    unplace(p); p.mode = p.mode === "rec" ? oneMode(homeY()) : "rec"; place(p);
+    unplace(p); p.mode = p.mode === "rec" ? oneMode(persY(p.m, p.d)) : "rec"; place(p);
     const now = new Set(p.ev.map(([i]) => i));
     was.forEach(i => { if (!now.has(i)) persLet(p, i); });   // a dropped occurrence takes its PTO day with it
     if (wasOn) persWork(p).forEach(i => anchorTake(i, "r", p.id));         // and a gained one arrives already requested
@@ -1431,8 +1440,9 @@ function refreshYear() {
   }
   const pay1 = v => S.hrs.on ? bal(Math.abs(v)) : String(Math.round(Math.abs(v) * 10) / 10);   // PTO-050: a payday's balance: quarter hours, or tenths of a day: the band is narrow
   const AC = accrual(), BU = balance(), UB = new Map(liveYears().filter(y => BU[y].day !== null && BU[y].exp > 0).map(y => [BU[y].day, BU[y]]));   // PTO-095: paydays, and when accrued the PTO days ahead of accrual; PTO-038: the last day to use the carryover
+  const FL = floorI();
   for (const [i, btn] of [...CELLS, ...GHOST]) {
-    const bk = holAt(i), cls = ["day"], pd = AC.pay.get(i), pv = pd ? pd.v : undefined, ah = AC.ahead.has(i), ub = UB.get(i);
+    const bk = holAt(i), cls = i >= FL ? ["day"] : ["day", i < FL - dowOf(FL) ? "gonew" : "gone"], pd = AC.pay.get(i), pv = pd ? pd.v : undefined, ah = AC.ahead.has(i), ub = UB.get(i);
     if (pd) cls.push("pay"); if (ub) cls.push("useby"); if (ub && ub.lost) cls.push("lose"); if (ah) cls.push("ahead");
     { const v = ub ? `${pay1(ub.lost)} ${i < TODAY_I ? "expired" : "expire"}` : !pd ? "" : pv < 0 ? `${pay1(pv)} short` : `${pay1(pv)} left`; if (btn._p !== v) { btn._p = v; const c = btn.children[4], [n, w] = v.split(" "); c.replaceChildren(); if (v) { const m = document.createElement("i"), f = document.createElement("i"), u = document.createElement("i"); f.textContent = n; m.className = "pm"; m.textContent = w === "short" ? "-" : ""; u.className = "pw"; u.textContent = " " + w; c.append(m, f, u); }
         c.className = "pchip" + ((ub ? ub.lost > 0 : pd && pv < 0) ? " r" : "") + (v ? " l" + Math.min(12, Math.max(8, v.length)) : ""); } }   // PTO-050: the word goes where the band is too narrow for it (l8 to l12: the characters), and a shortfall then has a minus
@@ -1479,8 +1489,8 @@ function dayPick(i, gh) { selDay = i;   // a day pressed, on the calendar or on 
 // by a quiet notice beside the toggle (advUsed). Basic shows the window's first year alone: the years Calendar View had are put back on leaving it (BAS). Auto Maxxer's strategies
 // move into a box of their own in the settings row (#p-amx, #amx-b) and back; their day count is not shown, all days unless Advanced set another. The left pane, the Timeline, Year and Compare are Advanced.
 const MODE_KEY = "pto-planner.mode.v1"; let BASIC = false; const BAS = { ys: null, yf: null };
-const ADV = [["week2", "Other Shifts"], ["rot", "Other Shifts"], ["carry", "Carryover"], ["useBy", "Carryover"], ["pin", "Accruals"], ["hrs", "Hours"], ["part", "Hours"], ["hunit", "Hours"], ["start", "Calendar View"],
-  ["mand", "Blackout Dates"], ["pre", "Pre-approved PTO"], ["pers", "Personal Reminders"], ["cal.st", "State holidays"], ["cal.sd", "State holidays"], ["cal.leaf", "Events"], ["cal.ev", "Events"], ["cal.uh", "Events"], ["cal.uc", "Events"], ["auto.n", "Auto Maxxer's day count"]];
+const ADV = [["week2", "Other Shifts"], ["rot", "Other Shifts"], ["carry", "Carryover"], ["useBy", "Carryover"], ["pin", "Accruals"], ["hrs", "Hours"], ["part", "Hours"], ["hunit", "Hours"], ["start", "Range"],
+  ["mand", "Blackout"], ["pre", "Pre-approved PTO"], ["pers", "Reminders"], ["cal.st", "State holidays"], ["cal.sd", "State holidays"], ["cal.leaf", "Events"], ["cal.ev", "Events"], ["cal.uh", "Events"], ["cal.uc", "Events"], ["auto.n", "Auto Maxxer's day count"]];
 function advUsed() { if (!SCN_DEFAULT) return []; const d = JSON.parse(SCN_DEFAULT), n = snapshot(), at = (o, k) => k.split(".").reduce((v, q) => v == null ? v : v[q], o), out = [];
   for (const [k, w] of ADV) if (JSON.stringify(at(n, k) ?? null) !== JSON.stringify(at(d, k) ?? null) && !out.includes(w)) out.push(w); return out; }
 function paintMode() { $("md-b").setAttribute("aria-pressed", BASIC); $("md-a").setAttribute("aria-pressed", !BASIC); const u = BASIC ? advUsed() : [], e = $("adv-n");
@@ -1488,10 +1498,8 @@ function paintMode() { $("md-b").setAttribute("aria-pressed", BASIC); $("md-a").
 function setMode(basic, keep = true) { const B = document.body.classList;
   if (basic !== BASIC) { BASIC = basic;
     if (basic) { if (TLON) setView(false); if (YRON) { setYr(false); YR.want = true; }
-      if (ST === null) { BAS.ys = [...YS]; BAS.yf = Object.fromEntries(Object.entries(YF).map(([k, v]) => [k, [...v]])); const y0 = YEARS[0]; if (!(YS.size === 1 && YS.has(y0) && Object.values(YF).every(v => v.size === 1 && v.has(y0)))) { viewYears([y0]); viewChanged(); } }
-      $("amx-b").append($("au-strat")); }
-    else { $("au-ns").before($("au-strat"));
-      if (BAS.ys && ST === null) { viewYears(BAS.ys); for (const k in BAS.yf) { YF[k].clear(); BAS.yf[k].forEach(y => YF[k].add(y)); } viewChanged(); } BAS.ys = BAS.yf = null; if (YR.want) setYr(true); }
+      if (ST === null) { BAS.ys = [...YS]; BAS.yf = Object.fromEntries(Object.entries(YF).map(([k, v]) => [k, [...v]])); const y0 = Y0(); if (!(YS.size === 1 && YS.has(y0) && Object.values(YF).every(v => v.size === 1 && v.has(y0)))) { viewYears([y0]); viewChanged(); } } }
+    else { if (BAS.ys && ST === null) { viewYears(BAS.ys); for (const k in BAS.yf) { YF[k].clear(); BAS.yf[k].forEach(y => YF[k].add(y)); } viewChanged(); } BAS.ys = BAS.yf = null; if (YR.want) setYr(true); }
     B.toggle("basic", basic); paintPanes(); if (NARROW.matches) goPane("cal", true); requestAnimationFrame(sdots); }
   paintMode(); if (keep) try { localStorage.setItem(MODE_KEY, basic ? "basic" : "adv"); } catch (e) {} }
 // PTO-434 (Lief, chat 94): the dots under the settings row while it scrolls sideways: one a box shown, the box whose left edge is nearest the row's own filled; a press brings its box in
@@ -1784,7 +1792,7 @@ function holdSync() {
   const segs = segments(); syncTitles(segs); for (const G of SUGS) G.label = cardName(G);
 }
 let sugFocus = null, sugQuiet = null;
-const sugPast = G => Math.max(G.b ?? G.to, G.to) < TODAY_I;
+const sugPast = G => Math.max(G.b ?? G.to, G.to) < floorI();
 function renderSugs() {
   // PTO-272: each year's cards in its own panel, PTO Maxxer - <year>; the panel's title carries the year and its starting date
   const B = balance(), live = liveYears(), listed = {};
@@ -2169,7 +2177,7 @@ function buildAuto() {
     lab.className = "aunr"; lab.id = "au-nl" + y; pl.className = "auny"; pl.textContent = "None"; pl.title = `Set ${y} to 0 days`;   // PTO-394 (Lief, chat 84): None, was the year
     ri.type = "range"; ri.id = "au-n" + y; ri.min = 0; ri.step = 1; out.id = "au-no" + y; out.title = `Set ${y} to All`; tr.className = "aunt"; tk.className = "aunk"; tk.id = "au-nk" + y;
     ri.setAttribute("aria-label", `PTO days for Auto-plan to use in ${y}`);
-    const set = v => { const mx = +ri.max; S.auto.n[y] = v >= mx ? null : v; aunShow(y); scnKeep(); };
+    const set = v => { const mx = +ri.max; S.auto.n[y] = v >= mx ? null : v; renderAuto(); scnKeep(); };
     ri.addEventListener("input", () => set(+ri.value));
     pl.addEventListener("click", () => { if (ri.disabled) return; ri.value = 0; set(0); });
     out.addEventListener("click", () => { if (ri.disabled) return; ri.value = ri.max; set(+ri.max); });
@@ -2193,7 +2201,7 @@ function aunShow(y) { const ri = $("au-n" + y), v = S.auto.n[y], mx = +ri.max, a
 function renderAuto() {
   const has = [...HOLD.keys()].some(autoTag);   // PTO-278: a pill shows picked, and Reset is live, only while Auto-plan days are in the plan
   for (const b of $("au-strat").children) { const on = has && b.dataset.k === S.auto.k; b.setAttribute("aria-pressed", on); b.title = b.dataset.t + (on ? ". Click again to remove the days Auto-plan placed" : ". Click to plan"); }
-  const live = liveYears(), many = YEARS.filter(y => live.includes(y) && YF.sug.has(y)).length > 1;
+  const live = liveYears(), many = YEARS.filter(y => live.includes(y) && YF.sug.has(y)).length > 1, lim = YEARS.some(y => live.includes(y) && YF.sug.has(y) && S.auto.n[y] !== null); foldSay($("auf-l"), "Day Limit", lim ? "On" : "Off", lim);
   for (const y of YEARS) { const on = live.includes(y) && YF.sug.has(y); $("au-nl" + y).hidden = !on; if (!on) continue;
     AUN_MANY = many;
     const ri = $("au-n" + y), mx = aunMax(y); ri.max = mx; ri.disabled = mx === 0; aunTicks(y, mx); ri.value = S.auto.n[y] === null ? mx : Math.min(S.auto.n[y], mx); aunShow(y); }
@@ -2384,25 +2392,29 @@ function tlMarks(y0, y1) {
   const run = (a, b, cls, n) => { for (let i = Math.max(a, y0); i <= b && i < y1; i++) add(i, cls, n, null); };
   for (const r of preRuns()) run(r.a, r.b, "pre", preName(r)); for (const r of S.mand.list.filter(mandOk)) run(mandIdx(r.a), mandIdx(r.b), "leave", r.name);
   return M; }
-function tlData(y) {   // what one plan shows in a year
-  const y0 = dayIndex(y, 0, 1), y1 = dayIndex(y + 1, 0, 1), AC = accrual(); syncTitles(segments());
+function tlData(y, z = y) {   // what one plan shows from year y to year z (PTO-460, Lief, chat 95: the whole range, from today or the starting date; a year alone until v2.0.50)
+  const y1 = dayIndex(z + 1, 0, 1), y0 = Math.min(y1 - 1, Math.max(dayIndex(y, 0, 1), floorI())), AC = accrual(); syncTitles(segments());
   // the exact days the plan is past what it has: the balance on that day, accruals and an expired carryover counted, is below zero
   const over = i => (PTO.has(i) || PART.has(i)) && (AC.at.get(i)?.v ?? 0) < -1e-6, names = x => { const o = []; for (let i = x.a; i <= x.b; i++) { const h = bankAt(i), n = h ? holShort(BANK_BY_ID[h.of].name) : OFFEV.has(i) ? impName(OFFEV.get(i).n) : ""; if (n && !o.includes(n)) o.push(n); } return o; };
-  const brk = segments().filter(x => x.p.some(i => yearOf(i) === y)).map(x => { const hs = names(x), t = brkTitle(x).replace(/ Break$/, "");   // a break titled by its month for want of room (D8) reads its holidays here (Lief, chat 90)
+  const brk = segments().filter(x => x.b >= y0 && x.p.some(i => yearOf(i) >= y && yearOf(i) <= z)).map(x => { const hs = names(x), t = brkTitle(x).replace(/ Break$/, "");   // a break titled by its month for want of room (D8) reads its holidays here (Lief, chat 90)
     const ti = hs.length && !BRKNAME.get(x.a)?.user && t === monthSpan(x) ? hs.join(" + ") : t, mon = ti.split(" + ").some(p => p.split("-").every(q => MNAMES.includes(q)));   // a title that holds a month says Break (PTO-445, Lief, chat 93)
     return { ...x, n: x.b - x.a + 1, c: x.p.reduce((n, i) => n + dayCost(i), 0), od: x.p.filter(over), over: x.p.some(over), hs, title: mon ? ti + " Break" : ti }; });
   const free = []; for (let i = y0; i < y1; i++) if (holAt(i) && !brk.some(x => i >= x.a && i <= x.b)) { const [a, b] = streakAround(i); if (b - a > 1 && !free.some(x => x.a === a)) free.push({ a, b, n: b - a + 1 }); }   // a holiday's own long weekend, with no PTO in it
-  const cls = new Map(), fr = new Map(), pm = Array(12).fill(0), cum = new Map(), ov = new Set(), hm = S.hrs.on ? dayLen() : 1, ub = balance()[y], ut = loseSays(ub); let n = 0;
+  const cls = new Map(), fr = new Map(), pm = new Map(), cum = new Map(), ov = new Set(), hm = S.hrs.on ? dayLen() : 1, BL = balance(); let n = 0;
   for (let i = y0; i < y1; i++) { cls.set(i, PTO.has(i) ? "p" : PRE.has(i) ? "e" : holAt(i) ? "h" : MAND.has(i) ? "l" : dayOff(i) ? "o" : "w"); if (PTO.has(i)) fr.set(i, 1); else if (PART.has(i)) fr.set(i, PART.get(i).h / lenOf(i));
-    if (over(i)) ov.add(i); if (brk.some(x => i >= x.a && i <= x.b)) n++; cum.set(i, n); pm[dateOf(i).getMonth()] += dayFrac(i); }   // cum: days off in breaks so far
-  return { y, y0, y1, brk, free, over: i => ov.has(i), rem: ub.rem, used: RN(ub.used + ub.pre), tot: RN(ub.rem + ub.used + ub.pre), cls, fr, pm, cum, hrs: S.hrs.on, show: v => numShow(v * hm), ub: ut ? { i: ub.day, t: ut, s: loseAmt(ub), tip: `${useSays(y, ub)}. PTO on or before that day uses the carryover first.` } : null,
-    part: [...PART.keys()].filter(i => !PTO.has(i) && i >= y0 && i < y1).map(i => [i, hrTxt(PART.get(i).h)]), marks: tlMarks(y0, y1), sel: i => brk.some(x => i >= x.a && i <= x.b), AC, pto: nd(ptoDays().filter(i => yearOf(i) === y).reduce((n, i) => n + dayFrac(i), 0)), off: brk.reduce((n, x) => n + x.n, 0) }; }
+    if (over(i)) ov.add(i); if (brk.some(x => i >= x.a && i <= x.b)) n++; cum.set(i, n); { const k = moKey(i); pm.set(k, (pm.get(k) || 0) + dayFrac(i)); } }   // cum: days off in breaks so far
+  // the figures of each year: the pane shows those of the year the reading line stands in
+  const yrs = new Map(); for (let k = y; k <= z; k++) { const ub = BL[k], ut = loseSays(ub), bs = brk.filter(x => x.p.some(i => yearOf(i) === k)); yrs.set(k, { y: k, rem: ub.rem, used: RN(ub.used + ub.pre), tot: RN(ub.rem + ub.used + ub.pre), n: bs.length, off: bs.reduce((n, x) => n + x.n, 0), free: free.filter(x => yearOf(x.a) === k).length, pto: nd(ptoDays().filter(i => yearOf(i) === k).reduce((n, i) => n + dayFrac(i), 0)),
+    ub: ut && ub.day >= y0 ? { i: ub.day, t: ut, s: loseAmt(ub), tip: `${useSays(k, ub)}. PTO on or before that day uses the carryover first.` } : null }); }
+  return { y, z, y0, y1, brk, free, over: i => ov.has(i), yrs, ...yrs.get(y), y, cls, fr, pm, cum, hrs: S.hrs.on, show: v => numShow(v * hm), ubs: [...yrs.values()].map(q => q.ub).filter(Boolean),
+    part: [...PART.keys()].filter(i => !PTO.has(i) && i >= y0 && i < y1).map(i => [i, hrTxt(PART.get(i).h)]), marks: tlMarks(y0, y1), sel: i => brk.some(x => i >= x.a && i <= x.b), AC, free }; }
+const moKey = i => { const d = dateOf(i); return d.getFullYear() * 12 + d.getMonth(); };
 // PTO-040 (Lief, chat 92): the plans the Timeline shows, each as tlData gives it: the one the page works on, with the others that are on beside it. Another plan's state is put in
 // place unseen, read, and the page's own put back, all before anything else runs; what was read is kept until that plan or the year changes.
 const TLC = new Map(), tlSettle = d => { try { scnApply(d); } catch (e) { scnApply(null); } prune(); preBuild(); holdSync(); };
-function tlPlans(y) { const own = () => ({ ...tlData(y), k: SCN.cur, name: scnName(SCN.cur) }); if (!scnMany()) return [own()];
-  const key = k => y + JSON.stringify(SCN.list[k].data), miss = [...SCN.on].filter(k => k !== SCN.cur && TLC.get(k)?.key !== key(k)), mine = own();
-  if (miss.length) { const d = snapshot(); try { for (const k of miss) { tlSettle(SCN.list[k].data); TLC.set(k, { key: key(k), D: tlData(y) }); } } finally { tlSettle(d); } }
+function tlPlans(y, z = y) { const own = () => ({ ...tlData(y, z), k: SCN.cur, name: scnName(SCN.cur) }); if (!scnMany()) return [own()];
+  const key = k => `${y}-${z}-${floorI()}-` + JSON.stringify(SCN.list[k].data), miss = [...SCN.on].filter(k => k !== SCN.cur && TLC.get(k)?.key !== key(k)), mine = own();
+  if (miss.length) { const d = snapshot(); try { for (const k of miss) { tlSettle(SCN.list[k].data); TLC.set(k, { key: key(k), D: tlData(y, z) }); } } finally { tlSettle(d); } }
   return [...SCN.on].sort().map(k => k === SCN.cur ? mine : { ...TLC.get(k).D, k, name: scnName(k) }); }
 // Labels stand at the right of their stems (at the left where the window ends), on at most `max` rows; no label covers another or a stem. Every label gets a
 // place first, as narrow as `lo` if it must, then widens into the room that is left; one with none joins the next label's hover. it: { x, w } in date order, w the
@@ -2441,7 +2453,7 @@ function tlTrack(D, W, X, top, hill, rowsUp, foot) {   // one plan's line and it
   const up = tlPlace(tlUps(D, X), W, rowsUp, TL_NUM).list.map(q => { const x = q.b, y = base - hill - 8 - TL_ROW * q.row - TL_LAB;
     return `<li class="tlfl tlb${x.over ? " over" : ""}${isPast(x.b) ? " past" : ""}${q.r ? " rt" : ""}${q.w < q.full - 1 ? " nd" : ""}" style="left:${q.l}px;top:${y}px;width:${q.w}px;--st:${base - hill - y - TL_LAB}px"><div class="bx" title="${esc(`${x.title}: ${plural(x.n, "day")} off, ${q.sub}, ${plural(x.p.length, "PTO day")}, ${mult(x.n, x.p.length)} per PTO day${q.f.tip}`)}"><span class="t">${esc(x.title)}</span><span class="w">${esc(q.sub)}</span></div></li>`; }).join("");
   return { svg: hills + cells, up, base, h: base + 4 + TL_LINE + foot }; }
-const tlMin = () => $("tl-view").clientWidth / (TL.b - TL.a + 1), tlMax = () => $("tl-view").clientWidth / (NARROW.matches ? 62 : 92);   // the whole year; three months (two on a phone)
+const tlMin = () => $("tl-view").clientWidth / Math.min(366, TL.b - TL.a + 1), tlMax = () => $("tl-view").clientWidth / (NARROW.matches ? 62 : 92);   // the whole year; three months (two on a phone)
 const tlSt = (n, w, c = "") => `<span class="st ${c}"><span class="n">${n}</span><span class="l">${w}</span></span>`;
 // The Plan subheader (PTO-440, Lief, chat 93; his order at v2.0.40, 'Total' gone at v2.0.41): PTO Available (Available, plus Carryover while it is on, as PTO Balance's row shows them), PTO Used and PTO Remaining for
 // the year, so Total less Used is Remaining, as in PTO Balance; Remaining is shaded yellow below 0; then Breaks. The days off, the ratio and the long weekends are in its hover. While several plans are on
@@ -2449,31 +2461,32 @@ const tlSt = (n, w, c = "") => `<span class="st ${c}"><span class="n">${n}</span
 const tlLeft = (D, i) => D.AC.at.get(i)?.v ?? 0;
 // PTO-459 (Lief, chat 94): each figure says its unit, Days or Hours ('PTO' until v2.0.45), so the reader knows which is on screen
 const tlU = (D, v) => (D.hrs ? "Hour" : "Day") + (v === "1" ? "" : "s");
-const tlFig = D => { const a = D.show(D.tot), b = D.show(D.used), c = D.show(D.rem), n = D.brk.length; return tlSt(a, `${tlU(D, a)} Available`) + tlSt(b, `${tlU(D, b)} Used`) + tlSt(c, `${tlU(D, c)} Remaining`, D.rem < 0 ? "ov" : "") + tlSt(n, n === 1 ? "Break" : "Breaks"); };
-const tlBand = (D, j, many, vw) => { const tip = `${D.y}: ${plural(D.off, "day")} off in breaks${D.pto ? `, ${mult(D.off, D.pto)} per PTO day` : ""}; ${plural(D.free.length, "long weekend")} with no PTO. Available less Used is Remaining, as in PTO Balance.`;
+const tlFig = (D, k = D.y) => { const q = D.yrs.get(k), a = D.show(q.tot), b = D.show(q.used), c = D.show(q.rem), n = q.n; return (D.z > D.y ? `<span class="st yy"><span class="n">${k}</span></span>` : "") + tlSt(a, `${tlU(D, a)} Available`) + tlSt(b, `${tlU(D, b)} Used`) + tlSt(c, `${tlU(D, c)} Remaining`, q.rem < 0 ? "ov" : "") + tlSt(n, n === 1 ? "Break" : "Breaks"); };
+const tlTip = (D, k) => { const q = D.yrs.get(k); return `${k}: ${plural(q.off, "day")} off in breaks${q.pto ? `, ${mult(q.off, q.pto)} per PTO day` : ""}; ${plural(q.free, "long weekend")} with no PTO. Available less Used is Remaining, as in PTO Balance.`; };
+const tlBand = (D, j, many, vw) => { const fy = TL.fy, tip = tlTip(D, fy);
   return `<div class="tlp"${j ? "" : ' id="tl-p"'} style="width:${vw}px;top:${TL_MO}px">` + (many ? `<button type="button" class="nm" title="Show ${esc(D.name)} alone, to change it">${esc(D.name)}</button>` : `<span class="nm">${esc(D.name)}</span>`) + `<div class="tls"${j ? "" : ' id="tl-sum"'} title="${esc(tip)}">`
-    + tlFig(D) + `</div></div>`; };
+    + tlFig(D, fy) + `</div></div>`; };
 // beside the selector line, at its top under the plan's row (PTO-454, Lief, chat 94; under the plan's cells until v2.0.40): the length of the break the day is in, and the PTO left that day (PTO-440)
 const tlTag = (D, i) => { const x = D.brk.find(x => i >= x.a && i <= x.b), l = tlLeft(D, i), n = D.show(l); return (x ? `<b>${x.n}</b> Day Break · ` : "") + `<b>${n}</b> PTO ${D.hrs ? "Hour" : "Day"}${+n === 1 ? "" : "s"} Left`; };
 // the figures of several plans stand in columns: each part takes the width of its widest
 function tlEven(c) { const all = q => [...c.querySelectorAll(".tlp")].map(p => p.querySelector(q)).filter(Boolean), even = es => { const w = Math.max(0, ...es.map(e => e.getBoundingClientRect().width)); for (const e of es) e.style.minWidth = Math.ceil(w) + "px"; };
   if (c.parentNode.clientWidth <= 640) return; even(all(".nm")); for (let n = 1; n <= 4; n++) { even(all(`.st:nth-child(${n}) .n`)); even(all(`.st:nth-child(${n})`)); } even(all(".tls")); }
 function tlDraw(still) {
-  const v = $("tl-view"), Ds = TL.Ds = tlPlans(TL.y), D = TL.D = Ds.find(x => x.k === SCN.cur), many = Ds.length > 1, { y, y0, y1 } = D; TL.y0 = y0; TL.y1 = y1; TL.a = y0; TL.b = y1 - 1;   // the year alone, edge to edge: a break that runs over its end is cut there, its label keeps its dates (Lief, chat 92)
+  const v = $("tl-view"), Ds = TL.Ds = tlPlans(TL.y, TL.z), D = TL.D = Ds.find(x => x.k === SCN.cur), many = Ds.length > 1, { y, y0, y1 } = D; TL.y0 = y0; TL.y1 = y1; TL.a = y0; TL.b = y1 - 1; if (TL.r === null || TL.r < y0 || TL.r >= y1) TL.r = y0; TL.fy = yearOf(TL.r);   // the range alone, edge to edge: a break that runs over its end is cut there, its label keeps its dates (Lief, chat 92)
   const lo = tlMin(), hi = Math.max(lo, tlMax()); TL.P = TL.view === "y" ? lo : TL.view === "3" ? hi : Math.min(hi, Math.max(lo, TL.P)); const P = TL.P, X = TL.X = i => (i - TL.a) * P, W = X(TL.b + 1);
   const ly = liveYears(), vw = TL.vw = v.clientWidth, c = $("tl-c"), bands = Ds.map((d, j) => tlBand(d, j, many, vw));
   $("tl-pl").innerHTML = SCN.list.map((L, k) => { const on = SCN.on.has(k), n = esc(scnName(k)), t = on ? SCN.on.size > 1 ? `Turn ${n} off` : `${n} is the only plan on` : `Turn ${n} on too`; return `<button type="button" data-k="${k}" aria-pressed="${on}" title="${t}">${n}</button>`; }).join("");   // PTO-441 (Lief, chat 94): a plan on or off without Compare
   $("tl-3").setAttribute("aria-pressed", P > hi - .01 && hi > lo); $("tl-12").setAttribute("aria-pressed", P < lo + .01); $("tl-in").disabled = P > hi - .01; $("tl-out").disabled = P < lo + .01; $("tl-3").textContent = NARROW.matches ? "2 Months" : "3 Months";
   { const sx = v.scrollLeft, sy = v.scrollTop; c.innerHTML = bands.join(""); if (many) tlEven(c); TL.ph = Math.max(...[...c.children].map(e => e.offsetHeight)); v.scrollLeft = sx; v.scrollTop = sy; }
   // the rows the whole year needs, the most any zoom does, are kept at every zoom, so the window holds its height. Several plans share it, two rows of labels at most each, and scroll where they do not fit
-  const XY = i => (i - TL.a) * lo, room = v.clientHeight - TL_PB, most = many || room < 330 ? 2 : 3, top = TL.ph + (many ? 2 : 24), foot = many ? 15 : 20, rows = Ds.map(d => Math.max(1, tlPlace(tlUps(d, XY), vw, most, TL_NUM).rows, tlPlace(tlUps(d, X), W, most, TL_NUM).rows));
+  const XY = i => (i - TL.a) * lo, room = v.clientHeight - TL_PB, most = many || room < 330 ? 2 : 3, top = TL.ph + (many ? 2 : 24), foot = many ? 15 : 20, rows = Ds.map(d => Math.max(1, tlPlace(tlUps(d, XY), Math.max(vw, XY(TL.b + 1)), most, TL_NUM).rows, tlPlace(tlUps(d, X), W, most, TL_NUM).rows));
   const hill = Math.max(many ? 22 : 40, Math.min(180, Math.floor((room - TL_MO - rows.reduce((n, k) => n + top + k * TL_ROW + 8 + 4 + TL_LINE + foot, 0)) / Ds.length)));
   const trs = Ds.map((d, j) => tlTrack(d, W, X, top, hill, rows[j], foot)), H = Math.max(TL_MO + trs.reduce((n, t) => n + t.h, 0), room), cw = Math.max(P, 4);
   // PTO-038 (Lief, chat 92): carryover not used by its date: a red line down to the day; the pane's head says it while the reading line is on it (tlRead)
-  const us = (d, t) => { if (!d.ub) return ""; const x = X(d.ub.i) + P / 2; return `<g class="tlubl"><rect x="${x - 2}" y="${TL.ph}" width="4" height="${t.base + 4 - TL.ph}"/><rect x="${x - cw / 2}" y="${t.base + 2.5}" width="${cw}" height="${TL_LINE + 3}" rx="2"/></g>`; };
-  let mo = "", mh = "", mt = ""; for (let mm = 0; mm < 12; mm++) { const a = dayIndex(y, mm, 1), b = dayIndex(y, mm + 1, 1), mw = 28 * P, N = mw > 94 ? MNAMES[mm] : mw > 42 ? MSH[mm] : MSH[mm][0], w = `style="left:${X(a)}px;width:${(b - a) * P}px"`;
+  const us = (d, t) => d.ubs.map(u => { const x = X(u.i) + P / 2; return `<g class="tlubl"><rect x="${x - 2}" y="${TL.ph}" width="4" height="${t.base + 4 - TL.ph}"/><rect x="${x - cw / 2}" y="${t.base + 2.5}" width="${cw}" height="${TL_LINE + 3}" rx="2"/></g>`; }).join("");
+  let mo = "", mh = "", mt = ""; for (const M of MONTHS) { const mm = M.m, a = Math.max(M.start, TL.a), b = M.start + M.len; if (M.y < y || M.y > D.z || b <= TL.a) continue; const mw = Math.min(28, b - a) * P, yy = D.z > y && (mm === 0 || a === TL.a) ? ` ${M.y}` : "", N = mw > 94 + (yy ? 30 : 0) ? MNAMES[mm] + yy : mw > 42 + (yy ? 30 : 0) ? MSH[mm] + yy : mw > 30 ? MSH[mm] : mw > 12 ? MSH[mm][0] : "", w = `style="left:${X(a)}px;width:${(b - a) * P}px"`;
     mo += `<div class="tlmo" ${w}></div>`; mh += `<b class="tlmn${mw < 94 ? " s" : ""}" ${w}>${N}</b>`; if (many || mw <= 90) continue;
-    const off = D.brk.reduce((n, x) => n + Math.max(0, Math.min(x.b + 1, b) - Math.max(x.a, a)), 0), pn = nd(D.pm[mm]);   // the months' totals, for one plan
+    const off = D.brk.reduce((n, x) => n + Math.max(0, Math.min(x.b + 1, b) - Math.max(x.a, a)), 0), pn = nd(D.pm.get(M.y * 12 + mm) || 0);   // the months' totals, for one plan
     if (off || pn) mt += `<div class="tlmt" style="left:${X(a)}px;top:${TL_MO + TL.ph + 6}px">${off ? `${off} off` : ""}${off && pn ? " · " : ""}${pn ? pn + " PTO" : ""}</div>`; }
   const g = (id, p, q) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity="${p}"/><stop offset="1" stop-opacity="${q}"/></linearGradient>`;
   c.style.width = W + "px"; c.style.height = H + "px"; c.classList.toggle("still", !!still);
@@ -2492,8 +2505,9 @@ function tlCand() { if (!TLON || !TL.X) return; const g = document.querySelector
 function tlRead() { const v = $("tl-view"), mx = v.scrollWidth - v.clientWidth, N = TL.y1 - TL.y0, cl = i => Math.min(TL.y1 - 1, Math.max(TL.y0, i));
   if (TL.mx !== null) TL.r = cl(TL.a + Math.floor((v.scrollLeft + TL.mx) / TL.P)); else if (TL.swipe && mx > 1) TL.r = cl(TL.y0 + Math.floor(v.scrollLeft / mx * N)); const i = TL.r;
   $("tl-c").style.setProperty("--tx", `${TL.X(i) + TL.P / 2}px`); const d = dateOf(i), many = TL.Ds.length > 1;
-  $("tl-date").textContent = `${DAYNAMES[d.getDay()]}, ${MSH[d.getMonth()]} ${d.getDate()}`;   // one for every plan, in the pane's head (Lief, chat 92)
-  { const us = TL.Ds.filter(D => D.ub && Math.abs(D.ub.i - i) * TL.P <= 3), e = $("tl-exp"), t = us.map(D => (many ? D.name + ": " : "") + (NARROW.matches ? D.ub.s : D.ub.t)).join("; "); if (e.textContent !== t) { e.textContent = t; e.title = us.map(D => (many ? D.name + ": " : "") + D.ub.tip).join("\n"); } }   // the line is 4px wide: over any of it counts
+  if (yearOf(i) !== TL.fy) { TL.fy = yearOf(i); document.querySelectorAll("#tl-c .tlp").forEach((e, j) => { const q = e.querySelector(".tls"); q.innerHTML = tlFig(TL.Ds[j], TL.fy); q.title = tlTip(TL.Ds[j], TL.fy); }); if (many) tlEven($("tl-c")); }   // PTO-460: the figures of the year the line is in
+  $("tl-date").textContent = `${DAYNAMES[d.getDay()]}, ${MSH[d.getMonth()]} ${d.getDate()}${TL.Ds[0].z > TL.Ds[0].y ? ", " + d.getFullYear() : ""}`;   // one for every plan, in the pane's head (Lief, chat 92)
+  { const us = TL.Ds.flatMap(D => D.ubs.filter(u => Math.abs(u.i - i) * TL.P <= 3).map(u => [D, u])), e = $("tl-exp"), t = us.map(([D, u]) => (many ? D.name + ": " : "") + (NARROW.matches ? u.s : u.t)).join("; "); if (e.textContent !== t) { e.textContent = t; e.title = us.map(([D, u]) => (many ? D.name + ": " : "") + u.tip).join("\n"); } }   // the line is 4px wide: over any of it counts
   // the day's names, once for every plan (Lief, chat 92): blue where a plan has the day in a break, orange where none has; what only some plans hold of their own (a reminder, Blackout Dates) says whose it is
   { const N = new Map(); for (const D of TL.Ds) for (const x of D.marks.get(i)?.l || []) { const o = N.get(x.n) || { x, un: true, who: [] }; o.who.push(D.name); if (D.sel(i)) o.un = false; N.set(x.n, o); }
     const l = [...N.values()].map(o => ({ ...o, n: o.x.n + (o.x.cls !== "hol" && o.who.length < TL.Ds.length ? ` (${o.who.join(", ")})` : "") }));
@@ -2505,7 +2519,7 @@ function tlRead() { const v = $("tl-view"), mx = v.scrollWidth - v.clientWidth, 
 // PTO-438 (Lief, chat 92): a press on the day the reading line stands on is a press on that day of the calendar: PTO, or no longer PTO. A year the calendar does not show is put on
 // it first, so that PTO Balance and PTO Maxxer show what was taken; with a starting date the other years stay view only, as they are there.
 // With several plans on, it is the plan whose track was pressed that takes the day: the page works on that plan from then on.
-function tlPick(k = SCN.cur) { const i = TL.r; if (i === null || i < TL.y0 || i >= TL.y1) return; if (k !== SCN.cur) { scnKeep(); scnGo(k); } if (ST === null && !YS.has(yearOf(i)) && isWork(i)) yearPick(yearOf(i)); dayPick(i, !YS.has(yearOf(i))); }
+function tlPick(k = SCN.cur) { const i = TL.r; if (i === null || i < TL.y0 || i >= TL.y1) return; if (k !== SCN.cur) { scnKeep(); scnGo(k); } dayPick(i, !YS.has(yearOf(i))); }
 // PTO-428 (Lief, chat 94): the PTO Maxxer card of a holiday named in the Timeline's head: the left pane opens on Planner, the card's year is shown, and the card is
 // brought into view with the focus outline for a moment; its centre takes the keyboard focus. The Timeline stays as it is (on a phone the Planner pane slides in).
 function tlCard(g) { if (document.body.classList.contains("lc")) { document.body.classList.remove("lc"); paintPanes(); } goPane("max");
@@ -2519,16 +2533,15 @@ function tlZoom(k, px, dy) { const v = $("tl-view"), at = px ?? (TL.r !== null &
   if (typeof k === "string") TL.view = k; else { TL.view = ""; TL.P *= k; const lo = tlMin(), hi = Math.max(lo, tlMax()); if (TL.P <= lo * 1.02) TL.view = "y"; else if (TL.P >= hi / 1.02) TL.view = "3"; }
   if (typeof k !== "string" && ((TL.view === "y" && was <= tlMin() + .001) || (TL.view === "3" && was >= tlMax() - .001))) { TL.P = was; return; }
   tlDraw(true); v.scrollLeft = day * TL.P - at; tlRead(); }
-function tlShow() { tlDraw(); const v = $("tl-view"); TL.mx = null; TL.swipe = false; TL.r = TODAY_I > TL.y0 && TODAY_I < TL.y1 ? TODAY_I : TL.y0; v.scrollLeft = 0; if (TL.r !== TL.y0) tlTo(TL.r); tlRead(); }   // a year under way opens at today
+function tlShow() { TL.r = null; tlDraw(); const v = $("tl-view"); TL.mx = null; TL.swipe = false; TL.r = TL.y0; v.scrollLeft = 0; tlRead(); }
 // Draw again where it stands: the plan, the zoom's limits or the pane's width have changed
 function tlAgain() { const v = $("tl-view"), day = TL.a + (v.scrollLeft + TL.vw / 2) / TL.P; tlDraw(true); v.scrollLeft = (day - TL.a) * TL.P - TL.vw / 2; tlRead(); }
 // The pane follows the plan: every change draws it once, in the next frame. The year changes with the years the calendar shows; a day asked for (TL.go: a
 // card's centre, a step, Day details) is brought to the middle, as on the calendar.
-// PTO-456 (Lief, chat 94): the Timeline has no year pills; its year is the one Calendar View (Advanced) shows, the first where it shows two. A day asked for in another year it shows (a card's centre) moves it there.
-const tlYear = () => { const ly = liveYears(); return [...YS].sort().find(y => ly.includes(y)) ?? ly[0]; }, tlYearOk = y => liveYears().includes(y) && YS.has(y);
-function tlSync() { if (!TLON || TL.q) return; TL.q = requestAnimationFrame(() => { TL.q = 0; if (!TLON) return; const k = [...YS].sort().join(), g = TL.go; TL.go = null;
-  let y = TL.y, fresh = y === null; if (!tlYearOk(y) || k !== TL.ys) y = tlYear(); if (g !== null && tlYearOk(yearOf(g))) y = yearOf(g); TL.ys = k;
-  if (fresh || y !== TL.y) { TL.y = y; tlShow(); } else tlAgain();
+// PTO-456 (Lief, chat 94): the Timeline has no year pills. PTO-460 (Lief, chat 95): it runs over the whole Range, from today or the starting date.
+const tlYears = () => { const l = liveYears(), k = YEARS.filter(y => YS.has(y) && l.includes(y)); return k.length ? k : [l[0]]; }, tlYear = () => tlYears()[0];
+function tlSync() { if (!TLON || TL.q) return; TL.q = requestAnimationFrame(() => { TL.q = 0; if (!TLON) return; const l = tlYears(), k = l.join() + "/" + floorI(), g = TL.go; TL.go = null; const fresh = TL.y === null || k !== TL.ys; TL.ys = k; TL.y = l[0]; TL.z = l[l.length - 1];
+  if (fresh) tlShow(); else tlAgain();
   if (g !== null && g >= TL.y0 && g < TL.y1) { TL.mx = null; TL.swipe = false; TL.r = g; const v = $("tl-view"); v.scrollTo({ left: TL.X(g) + TL.P / 2 - v.clientWidth / 2, behavior: "smooth" }); tlRead(); } }); }
 // PTO-048 (Lief, chat 91): the header's toggle. The Timeline takes the calendar's pane (on a phone the Calendar tab, which reads Timeline); the page opens on the calendar.
 function setView(tl) { const m = document.querySelector(".main"); if (tl && YRON) yrOff(); if (tl !== TLON) { if (tl) TL.top = YR.top ?? m.scrollTop; YR.top = null; TLON = tl; hrPopShut(); scnMulti(); $("key-b").getAttribute("aria-expanded") === "true" && $("key-b").click();
@@ -2543,26 +2556,26 @@ function setYr(on) { const m = document.querySelector(".main"); YR.want = on; if
   if (on) { if (TLON) setView(false); YR.top = m.scrollTop; YRON = true; hrPopShut(); $("key-b").getAttribute("aria-expanded") === "true" && $("key-b").click(); document.body.classList.add("yron"); $("yrsec").hidden = false; YR.y = null; paintVtog(); goPane0(); yrSync(); }
   else { yrOff(); paintVtog(); goPane0(); m.scrollTop = YR.top || 0; YR.top = null; } }
 function yrSync() { if (!YRON || YR.q) return; YR.q = requestAnimationFrame(() => { YR.q = 0; if (YRON) yrDraw(); }); }
-function yrDraw() { const ly = liveYears(); if (!ly.includes(YR.y)) YR.y = tlYear(); const y = YR.y, D = tlData(y), v = $("yr-v"), c = $("yr-c"), u = D.hrs ? "PTO Hours" : "PTO", n = D.brk.length;
+function yrDraw() { const ly = tlYears(); if (!ly.includes(YR.y)) YR.y = tlYear(); const y = YR.y, D = tlData(y), v = $("yr-v"), c = $("yr-c"), u = D.hrs ? "PTO Hours" : "PTO", n = D.brk.length;
   $("yr-yp").innerHTML = ly.length > 1 ? ly.map(k => `<button type="button" data-y="${k}" aria-pressed="${k === y}">${k}</button>`).join("") : "";
   $("yr-nm").textContent = scnName(SCN.cur);
   $("yr-sum").innerHTML = tlFig(D);
   // the months fill the pane: 4 columns, 3 or 2 as it narrows; the cells as high as lets the twelve fit, 18px at least (then the pane scrolls), 40px at most
-  const w = v.clientWidth - 28, cols = w >= 760 ? 4 : w >= 470 ? 3 : 2, rows = 12 / cols, h = v.clientHeight - 58,   /* 56px under the months for the floaters (PTO-341) */ ch = Math.max(18, Math.min(40, Math.floor((h - rows * (23 + 16) - (rows - 1) * 12) / (rows * 6)) - 2));
+  const w = v.clientWidth - 28, cols = w >= 760 ? 4 : w >= 470 ? 3 : 2, ms = [...Array(12).keys()].filter(m => dayIndex(y, m + 1, 1) > D.y0), rows = Math.ceil(ms.length / cols), h = v.clientHeight - 58,   /* 56px under the months for the floaters (PTO-341) */ ch = Math.max(18, Math.min(40, Math.floor((h - rows * (23 + 16) - (rows - 1) * 12) / (rows * 6)) - 2));
   c.style.setProperty("--yc", cols); c.style.setProperty("--ych", ch + "px");
   const what = i => { const k = D.cls.get(i), l = [k === "p" ? (D.over(i) ? "PTO, past your balance" : "PTO") : k === "e" ? "Pre-approved" : k === "l" ? "Leave/Shutdown" : k === "o" ? "Day off" : k === "w" && D.fr.has(i) ? "Part-day PTO" : ""];
     for (const x of D.marks.get(i)?.l || []) if (!l.includes(x.n)) l.push(x.n); const b = D.brk.find(x => i >= x.a && i <= x.b); if (b) l.push(b.title); return l.filter(Boolean).join(" · "); };
-  let o = ""; for (let mm = 0; mm < 12; mm++) { const a = dayIndex(y, mm, 1), b = dayIndex(y, mm + 1, 1); let g = DAYNAMES.map(d => `<b>${d[0]}</b>`).join("") + "<span></span>".repeat(dowOf(a));
-    for (let i = a; i < b; i++) { const k = D.cls.get(i), cl = { p: "pto", e: "pre", h: "legal", l: "leave", o: "off", w: D.fr.has(i) ? "part" : "" }[k], m = D.marks.get(i)?.m, t = what(i), d = dateOf(i);
+  let o = ""; for (const mm of ms) { const a = dayIndex(y, mm, 1), b = dayIndex(y, mm + 1, 1); let g = DAYNAMES.map(d => `<b>${d[0]}</b>`).join("") + "<span></span>".repeat(D.y0 > a + 6 - dowOf(a) && D.y0 < b ? 0 : dowOf(a));
+    for (let i = D.y0 > a + 6 - dowOf(a) && D.y0 < b ? D.y0 - dowOf(D.y0) : a; i < b; i++) { if (i < D.y0) { g += "<span></span>"; continue; } const k = D.cls.get(i), cl = { p: "pto", e: "pre", h: "legal", l: "leave", o: "off", w: D.fr.has(i) ? "part" : "" }[k], m = D.marks.get(i)?.m, t = what(i), d = dateOf(i);
       g += `<i class="yd ${cl}${(k === "p" || D.fr.has(i)) && D.over(i) ? " ov" : ""}${D.sel(i) ? " str" : ""}${m ? " mk " + m : ""}${isPast(i) ? " past" : ""}${i === TODAY_I ? " today" : ""}${i === YR.f ? " kf" : ""}" data-i="${i}" title="${esc(`${DAYNAMES[d.getDay()]}, ${monDay(i)}${t ? ": " + t : ""}`)}">${d.getDate()}</i>`; }
     o += `<section class="yrm" aria-label="${MNAMES[mm]} ${y}"><button type="button" class="yrmt" data-m="${mm}" title="Show ${MNAMES[mm]} on the calendar">${MNAMES[mm]}</button><div class="yrg">${g}</div></section>`; }
   c.innerHTML = o; }
-const yrPick = i => { if (ST === null && !YS.has(yearOf(i)) && isWork(i)) yearPick(yearOf(i)); dayPick(i, !YS.has(yearOf(i))); yrSync(); };
+const yrPick = i => { dayPick(i, !YS.has(yearOf(i))); yrSync(); };
 document.addEventListener("click", ev => { const b = ev.target.closest(".calv button"); if (b) setYr(b.dataset.v === "y"); });   // PTO-341: the calendar's head bar, in both spans
 $("yr-yp").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b || +b.dataset.y === YR.y) return; YR.y = +b.dataset.y; YR.f = null; yrDraw(); $("yr-yp").querySelector('[aria-pressed="true"]').focus(); });
 $("yr-c").addEventListener("click", ev => { const d = ev.target.closest(".yd"); if (d) return yrPick(+d.dataset.i); const t = ev.target.closest(".yrmt"); if (!t) return;
-  const y = YR.y, i = dayIndex(y, +t.dataset.m, 1); if (ST === null && !YS.has(y)) yearPick(y); setYr(false); selDay = i; requestAnimationFrame(() => see(CELLS.get(i)?.closest(".month"), { block: "start" })); });
-$("yr-v").addEventListener("keydown", ev => { const st = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[ev.key], a = dayIndex(YR.y, 0, 1), z = dayIndex(YR.y + 1, 0, 1) - 1;
+  const y = YR.y, i = Math.max(floorI(), dayIndex(y, +t.dataset.m, 1)); setYr(false); selDay = i; requestAnimationFrame(() => see(CELLS.get(i)?.closest(".month"), { block: "start" })); });
+$("yr-v").addEventListener("keydown", ev => { const st = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[ev.key], a = Math.max(floorI(), dayIndex(YR.y, 0, 1)), z = dayIndex(YR.y + 1, 0, 1) - 1;
   if (st) { ev.preventDefault(); YR.f = Math.min(z, Math.max(a, (YR.f ?? (TODAY_I >= a && TODAY_I <= z ? TODAY_I : a) - st) + st)); yrDraw(); $("yr-c").querySelector(".kf")?.scrollIntoView({ block: "nearest" }); }
   else if ((ev.key === "Enter" || ev.key === " ") && YR.f !== null) { ev.preventDefault(); yrPick(YR.f); } });
 $("yr-v").addEventListener("blur", () => { if (YR.f !== null) { YR.f = null; $("yr-c").querySelector(".kf")?.classList.remove("kf"); } });
@@ -2964,47 +2977,40 @@ const isoOf = i => { const d = dateOf(i); return `${d.getFullYear()}-${String(d.
 function startSync() { ST = S.start.d ? startIdx(S.start.d) : null; if (ST === null) { S.start.d = null; S.start.bal = null; S.start.per = null; } }
 function startSet(iso, y) {
   delete S.start.balH; delete S.start.perH;
-  if (!iso) FD_OPEN = false;   // PTO-407: back to a whole year
   S.start.d = iso; S.start.bal = null; S.start.per = null; startSync();
-  viewYears(ST !== null ? [startYear()] : y != null ? [y] : [...YS]); selDay = homeDay(); PGL.clear(); KEEP.clear();   // PTO-204: a date shows its own year; PTO-306: Day details on it
+  viewYears(ST !== null ? rngFrom() : y != null ? [].concat(y) : [...YS]); if (ST === null) rngKeep(); selDay = homeDay(); PGL.clear(); KEEP.clear();   // PTO-306: Day details on it
   prune(); renderStart(); renderSchedule(); renderTree(); baseChanged(); if (ST !== null) startShow(); else calTop();
 }
-const todayStart = () => Math.min(Math.max(TODAY_I, 0), NDAYS - 1), startToday = () => startAsk(isoOf(todayStart()));
-var FD_OPEN = false;   // PTO-407: Future Date chosen: its field shows (empty while no date is set) and Future Date reads picked, today's date included
+const rngFrom = () => { const a = startYear(), b = Math.max(a, ...YS); return YEARS.filter(y => y >= a && y <= b); };   // PTO-460: from a date on, the last year shown stays
 // Lief, chat 30: a new starting date removes the PTO picked before it and clears the typed figures, so when
 // there is something to lose the change waits for a Confirm click; a click anywhere else drops it.
 let startPend = null;
 function startAsk(iso, y) {
   const i = iso ? startIdx(iso) : null, n = i === null ? 0 : ptoDays().filter(k => k < i).length, m = i === null ? 0 : [...PRE].filter(k => k < i).length, typed = S.start.bal !== null || S.start.per !== null;
-  if (iso === S.start.d) { startUnask(); return; }
-  if (!n && !m && !typed) { startPend = null; return startSet(iso, y); }
+  if (iso === S.start.d) { startUnask(); return rngShut(true); }
+  if (!n && !m && !typed) { startPend = null; startSet(iso, y); return rngShut(true); }
   const gone = [n ? plural(n, "PTO day") : "", m ? plural(m, "pre-approved day") : ""].filter(Boolean).join(" and ");
   startPend = { iso, y, t: Date.now() };
-  $("st-askt").textContent = (i === null ? `All of ${y ?? [...YS].join(" and ")}` : `Starting ${idxShow(i)}`) + [gone ? ` removes ${gone} before it` : "", typed ? ` clears the PTO figures you typed` : ""].filter(Boolean).join(" and") + ".";
+  $("st-askt").textContent = (i === null ? `Going back to ${y ? rngSays(Math.min(...y) - Y0(), Math.max(...y) - Y0()) : "whole years"}` : `Starting ${idxShow(i)}`) + [gone ? ` removes ${gone} before it` : "", typed ? ` clears the PTO figures you typed` : ""].filter(Boolean).join(" and") + ".";
   renderStart();
 }
 function startUnask() { if (!startPend) return; startPend = null; renderStart(); }
-$("st-ok").addEventListener("click", ev => { ev.stopPropagation(); const p = startPend; startPend = null; if (p) startSet(p.iso, p.y); });
+$("st-ok").addEventListener("click", ev => { ev.stopPropagation(); const p = startPend; startPend = null; if (p) { startSet(p.iso, p.y); rngShut(true); } });
 document.addEventListener("click", ev => { if (startPend && Date.now() - startPend.t > 400 && !ev.target.closest("#st-ask")) startUnask(); });   // not the click that left the date field
 function renderStart() {
   const on = ST !== null, inp = $("st-in");
-  const tdy = on && !FD_OPEN && ST === todayStart();   // PTO-407 (Lief, chat 87): Today is picked while the plan starts today; Future Date while it starts on another day, or was chosen
-  paintYearPills(); $("st-tdy").setAttribute("aria-pressed", tdy); $("st-date").setAttribute("aria-pressed", (on && !tdy) || FD_OPEN); $("st-row").hidden = !on && !FD_OPEN;
+  paintYearPills();
   $("st-ask").hidden = !startPend;
   if (startPend && startPend.iso) inp.value = idxShow(startIdx(startPend.iso));   // the date being asked about stays in the box
   else if (document.activeElement !== inp) { inp.value = on ? idxShow(ST) : ""; inp.removeAttribute("aria-invalid"); }
-  MONTHS.forEach((M, x) => $("m" + x)?.classList.toggle("before", on && M.start + M.len - 1 < ST));   // shown, greyed (Lief, chat 30)
 }
 // The calendar opens on the starting date: its month is brought to the top of the view.
 function startShow() { if (ST === null) return; const x = MONTHS.findIndex(M => ST >= M.start && ST < M.start + M.len); see($("m" + x), { block: "start" }); }
-// PTO-407 (Lief, chat 87): Specific Date is Future Date; it opens its field for a date (it stamped today until v2.0.o, which the Today pill does now)
-$("st-date").addEventListener("click", ev => { ev.stopPropagation(); FD_OPEN = true; renderStart(); const i = $("st-in"); i.focus(); i.select(); });
-$("st-tdy").addEventListener("click", ev => { ev.stopPropagation(); FD_OPEN = false; if (ST === todayStart()) renderStart(); else startToday(); });
-$("st-today").addEventListener("click", ev => { ev.stopPropagation(); startToday(); });
 { const inp = $("st-in");
   inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); inp.blur(); } });
   inp.addEventListener("change", () => { const v = inp.value.trim(), iso = v ? mandParse(v) : null;
-    if (!iso || startIdx(iso) === null) { inp.setAttribute("aria-invalid", "true"); inp.title = `Enter a date from ${idxShow(0)} to ${idxShow(NDAYS - 1)}, as mm/dd/yy`; return; }
+    if (!v && ST !== null) return startAsk(null, YEARS.filter(y => YS.has(y)));   // emptied: whole years again
+    if (!iso || startIdx(iso) === null || startIdx(iso) < TODAY_I) { inp.setAttribute("aria-invalid", "true"); inp.title = `Enter a date from ${idxShow(Math.max(0, TODAY_I))} to ${idxShow(NDAYS - 1)}, as mm/dd/yy`; return; }
     inp.removeAttribute("aria-invalid"); inp.title = ""; startAsk(iso); });
   maskOn(inp);
   inp.addEventListener("blur", () => { if (!inp.hasAttribute("aria-invalid")) renderStart(); }); }
@@ -3024,23 +3030,24 @@ function preRuns() {
 }
 // The workdays a range (two yyyy-mm-dd) would add as pre-approved, or why it adds none and which field says so. own: the days
 // of the run being re-dated, which do not count as already entered.
+const before = () => ST !== null && ST >= TODAY_I ? `Nothing before your starting date, ${idxShow(ST)}.` : `Nothing before today, ${idxShow(TODAY_I)}.`;   // PTO-460 (Lief, chat 95): no date before the first one shown
 function preDays(a, b, own) {
   if (!a) return { err: "Enter the first day as mm/dd/yy.", f: "a" };
   if (!b) return { err: "Enter the last day as mm/dd/yy, or leave it empty for a single day.", f: "b" };
   const ia = startIdx(a), ib = startIdx(b);
   if (ia === null || ib === null) return { err: `The calendar runs ${idxShow(0)} to ${idxShow(NDAYS - 1)}.`, f: ia === null ? "a" : "b" };
   if (ib < ia) return { err: "The last day is before the first.", f: "b" };
-  if (ST !== null && ia < ST) return { err: `Nothing before your starting date, ${idxShow(ST)}.`, f: "a" };
+  if (ia < floorI()) return { err: before(), f: "a" };
   if (ib - ia > 184) return { err: "A range can cover six months at most.", f: "b" };
   const days = []; for (let k = ia; k <= ib; k++) if (!dayOff(k) && (!PRE.has(k) || (own && own.has(k)))) days.push(k);
   if (!days.length) return { err: ia === ib && PRE.has(ia) ? "That day is already entered." : "No workdays there: non-workdays, holidays, or days already entered.", f: "a" };
   return { days };
 }
-function renderPre() {
+function renderPre() { const bo = S.mand.list.length > 0 || PRE.size > 0; foldSay($("bof-l"), "Blackout", bo ? "On" : "Off", bo);
   const el = $("mand-list"), runs = preRuns(); el.innerHTML = "";
   for (const k of [...PRENAME.keys()]) if (!runs.some(r => r.a === k)) PRENAME.delete(k);   // a title goes with its run
   // PTO-408 (Lief, chat 87): a Teacher or Manufacturer row is listed only in the year shown (its first day's); it stays in the plan
-  const shown = r => !r.t || (mandIdx(r.a) === null ? true : (ST !== null ? yearOf(ST) === yearOf(mandIdx(r.a)) : YS.has(yearOf(mandIdx(r.a)))));
+  const shown = r => !r.t || (mandIdx(r.a) === null ? true : (YS.has(yearOf(mandIdx(r.a))) && (mandIdx(r.b) ?? Infinity) >= floorI()));   // PTO-460: one gone by is not listed
   const rows = [...runs.map(r => ({ pto: true, r, a: r.a, name: preName(r) })), ...S.mand.list.filter(shown).map(r => ({ pto: false, r, a: mandIdx(r.a), name: r.name }))]
     .sort((x, y) => (x.a ?? Infinity) - (y.a ?? Infinity));   // by first day; a row with no first day last
   const field = (cls, label, val, ph) => { const i = noFill(document.createElement("input")); i.type = "text"; i.className = cls; i.setAttribute("aria-label", label); i.value = val;
@@ -3093,7 +3100,7 @@ function renderPre() {
       if (SXD.pto) { const res = preDays(a, b); if (res.err) return fail(res.err, res.f);
         res.days.forEach(k => { PRE.add(k); unput(k); }); if (name && name !== PRE_T) PRENAME.set(res.days[0], name.slice(0, 40)); first = res.days[0]; }
       else { if (!a) return fail("Enter the first day as mm/dd/yy.", "a"); if (!b) return fail("Enter the last day as mm/dd/yy, or leave it empty for a single day.", "b");
-        if (mandIdx(b) < mandIdx(a)) return fail("The last day is before the first.", "b");
+        if (mandIdx(b) < mandIdx(a)) return fail("The last day is before the first.", "b"); if (mandIdx(a) < floorI()) return fail(before(), "a");
         if (S.mand.list.length >= MAND_MAX) return fail(`${MAND_MAX} breaks that cost no PTO at most.`, "a");
         S.mand.list.push({ name: name || "Break", a, b }); first = mandIdx(a); }
       SXD.name = SXD.a = SXD.b = ""; sxFocus = "bo-name"; preErr("");
@@ -3230,7 +3237,7 @@ function scnApply(d) {   // the state alone, nothing drawn: tlPlans reads the ot
 function applyScenario(d) {
   scnApply(d); AUTOUNDO = null;
   candDays = new Set();
-  viewYears(ST !== null ? [startYear()] : [...YS]); selDay = homeDay(); PGL.clear(); KEEP.clear(); prune(); renderStart(); renderSchedule(); ptoChanged(); filtersChanged(); requestAnimationFrame(startShow);
+  viewYears(ST !== null ? rngFrom() : [...YS]); selDay = homeDay(); PGL.clear(); KEEP.clear(); prune(); renderStart(); renderSchedule(); ptoChanged(); filtersChanged(); requestAnimationFrame(startShow);
 }
 const scnSerial = () => JSON.stringify({ v: 1, years: YEARS, cur: SCN.cur, on: [...SCN.on].sort(), theme: ROOT.dataset.theme || null, list: SCN.list });
 const scnAt = o => { SCN.cur = Number.isInteger(o.cur) && SCN.list[o.cur] ? o.cur : 0; SCN.on = new Set([SCN.cur, ...(Array.isArray(o.on) ? o.on.filter(k => Number.isInteger(k) && SCN.list[k]) : [])]); };   // which plan is worked on, and which are on
@@ -3366,7 +3373,7 @@ $("scn-reset").addEventListener("click", ev => {
 // and the theme stay. A second press confirms, as PTO Days' Reset; only one of the Resets is armed at a time.
 $("calcdef").addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); const c = ev.currentTarget;
   if (!c.dataset.arm) { disarmSugClr(); disarmReset(); c.dataset.arm = 1; c.textContent = "Confirm"; c.setAttribute("aria-label", "Confirm putting every value back to its default"); c.t = setTimeout(disarmSugClr, 6000); return; }
-  disarmSugClr(); YS.clear(); YS.add(YEAR); SCN.list[SCN.cur].data = null; SCN.list[SCN.cur].name = null; applyScenario(null); scnKeep(); });
+  disarmSugClr(); YS.clear(); YS.add(Y0()); rngKeep(); SCN.list[SCN.cur].data = null; SCN.list[SCN.cur].name = null; applyScenario(null); scnKeep(); });
 document.addEventListener("click", ev => { disarmReset(); if (SCN.arm && !ev.target.closest("#scn")) scnArm(false); });
 document.addEventListener("keydown", ev => { if (ev.key === "Escape") { disarmReset(); if (SCN.arm) scnArm(false); } });
 // PTO-113: Save Settings says what its buttons did in its own status line (they wrote to the Export window's until v0.8.36)
@@ -3457,7 +3464,7 @@ $("sdef").addEventListener("click", schedDefault);
 // "not entered", Accrual Mode Off, the pay cycle and first payday as the page opens. The starting date itself is Calendar View's.
 // PTO-306 (Lief, chat 66): PTO Days and PTO Accruals have no Reset (PTO-288 drew one; PTO-303 split it in two).
 $("swapwk").addEventListener("click", () => { if (S.week2) { [S.weekOff, S.week2] = [S.week2, S.weekOff]; schedChanged(); } });
-prune(); buildYear(); buildViewPills(); viewYears([YEAR]); buildPkg(); buildInputs(); buildAuto(); renderStart(); renderSchedule(); renderPersonal(); renderTree(); selDay = homeDay(); rove(CELLS.get(selDay)); ptoChanged();
+prune(); buildYear(); viewYears(rngLoad()); buildPkg(); buildInputs(); buildAuto(); renderStart(); renderSchedule(); renderPersonal(); renderTree(); selDay = homeDay(); rove(CELLS.get(selDay)); ptoChanged();
 scnInit();
 { let m = null; try { m = localStorage.getItem(MODE_KEY); } catch (e) {} setMode(m !== "adv", false); requestAnimationFrame(sdots); }   // PTO-434 (Lief, chat 94): Basic on a first visit, then the mode last picked here
 if (NARROW.matches) goPane("cal", true);   // PTO-348 (Lief, chat 76): a phone opens on the Calendar pane (on PTO Maxxer until v1.0.b, PTO-114); from 901px the page opens on PTO Maxxer as before
