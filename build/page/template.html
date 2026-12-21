@@ -24,7 +24,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <!-- PTO-031 (chat 76): what a search or AI engine reads without running the page. A data block: nothing runs, nothing is fetched. The FAQ, robots.txt, sitemap.xml and llms.txt are build/static/. -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PTO Maxxer","url":"https://ptomaxxer.com/","description":"PTO Maxxer turns your paid time off into the longest breaks it can, by planning around weekends, holidays and your employer's days off. Free, and it runs entirely in your browser.","image":"https://ptomaxxer.com/og-image.png","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"en-US","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["One-click plans from four strategies: Balanced, Weekends, Weeks and Extended","Holiday break cards that show the days off gained for each PTO day","US federal holidays, bank and state office schedules for 2027 and 2028","Weekly, 9/80, 2-2-3, 4/4, 24/48 and 48/96 work schedules","PTO accrual by pay cycle, with carryover","Three plans kept side by side, saved to a file","HR request text, iCalendar and Google Calendar export","No account; nothing entered is sent anywhere"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PTO Maxxer","url":"https://ptomaxxer.com/","description":"PTO Maxxer turns your paid time off into the longest breaks it can, by planning around weekends, holidays and your employer's days off. Free, and it runs entirely in your browser.","image":"https://ptomaxxer.com/og-image.png","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"en-US","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["One-click plans from four strategies: Balanced, Weekends, Weeks and Extended","Holiday break cards that show the days off gained for each PTO day","US federal holidays, bank and state office schedules for 2027 to 2029","Weekly, 9/80, 2-2-3, 4/4, 24/48 and 48/96 work schedules","PTO accrual by pay cycle, with carryover","Four plans kept side by side, saved to a file","HR request text, iCalendar and Google Calendar export","No account; nothing entered is sent anywhere"]}</script>
 <!-- PTO-032 (chat 73): the typefaces are in the page (build/vendor/fonts, written in by assemble.py); nothing is fetched. PTO-330: on ptomaxxer.com they are files of the same host. -->
 <style>/*FONTS*/</style>
 <style>
@@ -765,7 +765,7 @@ body:not(.xp) .day.part .ics, body:not(.xp) .day.part .pbag { display: none; }
 .panel .sources { margin-top: 8px; max-width: none; }
 /* PTO-151: Copy to, Reset and the theme button stand as tall as the plan boxes, with more room between */
 /* the date field with its Today mark attached, the Personal Reminders field's make (Lief, chat 30) */
-#st-in { width: calc(8ch + 56px); padding: 9px 38px 9px 9px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--ink); font-family: var(--f-data); font-size: 15px; letter-spacing: .02em; }
+#st-in, #rn-in { width: calc(8ch + 56px); padding: 9px 38px 9px 9px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--ink); font-family: var(--f-data); font-size: 15px; letter-spacing: .02em; }
 #st-in[aria-invalid="true"] { border-color: var(--warn); }
 /* PTO-132: pre-existing PTO, entered under the starting date */
 /* a change of starting date that would remove something waits for a second click */
@@ -1064,6 +1064,7 @@ body.multi .strip > .panel, body.multi .pane > * { opacity: .4; }
    2028 added only its divider line and year show under 2027. Below 1200px the row scrolls sideways, a box at a time. */
 :root { --sh: 144px; }   /* PTO-390 (Lief, chat 85): two weeks and Other Shifts fit without a scroll (124px until v2.0.d). 162px under 1400px from v2.0.t to v2.0.u, while the holidays title took two lines (PTO-419) */
 .strip { flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.strip { --sh: calc(144px + 31px * (var(--rows, 1) - 1)); }   /* PTO-260 (Lief, chat 95): a row more for each year more in PTO Balance */
 .strip > .panel { height: var(--sh); overflow-y: auto; overscroll-behavior: contain; padding: 10px 14px; scrollbar-width: thin; }
 .strip > .panel > summary { cursor: default; }   /* a box does not fold: its title is a title */
 .strip .meter { gap: 4px; }
@@ -1115,6 +1116,14 @@ body.multi .strip > .panel, body.multi .pane > * { opacity: .4; }
    and muted text. PTO Days' figures take the rest look: no bronze entry fill (PTO-236) and no ink fill on Remaining (an optical illusion
    of size beside the others, Lief). A figure that follows another stays italic and muted; Remaining over the balance is yellow (PTO-416). */
 .strip .mgrp .cell, .strip .mgrp .cell.entry, .strip .mgrp .cell.big { background: var(--surface); border: 1px solid var(--line); }
+/* PTO-260: two years or more: a row each, its year at its left, the words once under the last row */
+.strip .yrs .mgrp { grid-template-columns: var(--yw, 36px) repeat(3, minmax(0, 1fr)); grid-template-rows: 28px auto; } .strip .yrs .mgrp.c4 { grid-template-columns: var(--yw, 36px) repeat(4, minmax(0, 1fr)); } .strip .yrs :is(.meter, .carryg) { display: flex; flex-direction: column; gap: 3px; }
+.strip .yrs .mgrp .myr { grid-row: 1; grid-column: 1; align-self: center; margin: 0; padding: 0; border: none; font-family: var(--f-body); font-size: 12px; font-weight: 700; text-align: left; white-space: nowrap; }
+.strip .yrs .mgrp .cell { grid-row: 1; } .strip .yrs .mgrp .mh { grid-row: 2; } .strip .yrs .mgrp:not(.last) .mh { display: none; } .strip .yrs .meter .g1, .strip .yrs .carryg .mh:nth-child(2) { grid-column: 2; } .strip .yrs .meter .g2, .strip .yrs .meter .g3, .strip .yrs .carryg .mh:nth-child(3) { grid-column: 3; } .strip .yrs .meter .g4, .strip .yrs .carryg .mh:nth-child(4) { grid-column: 4; } .strip .yrs .meter .c4 .g3 { grid-column: 4; } .strip .yrs .meter .c4 .g4 { grid-column: 5; }
+/* four boxes and a year in a narrow row: no - and +, short words */
+.strip :is(#meter, #carryg) { container-type: inline-size; } @container (max-width: 300px) { .strip .yrs .c4 .mstep { display: none; } .strip .yrs .c4 .mh { font-size: 0; letter-spacing: 0; } .strip .yrs .c4 .mh::after { content: attr(data-s); font-size: 10px; } } @container (max-width: 240px) { .strip .yrs .mstep { display: none; } .strip .yrs .c4 { column-gap: 4px; } .strip .yrs .mh { font-size: 0; letter-spacing: 0; } .strip .yrs .mh::after { content: attr(data-s); font-size: 10px; } }
+.strip #acr-startn { margin: 5px 0 0; line-height: 1.2; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink); }
+#p-legal { --tabx: 8px; } .strip #legal.folds3 { flex-direction: row; } .strip #legal.folds3 > .lfold > .divlab { margin-top: 8px; }
 .strip .mgrp .cell .v, .strip .mgrp .cell.entry input { font-family: var(--f-body); font-size: 12px; font-weight: 700; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
 .strip .mgrp .cell.entry input.auto { color: var(--muted); } .strip .mgrp .cell.entry input:disabled { color: var(--muted); }
 .strip .mgrp .cell.big:has(.v.over) { background: var(--ovr); border-color: var(--ovr-ed); } .strip .mgrp .cell.big .v.over { color: var(--ovr-on); }
@@ -1152,6 +1161,8 @@ body.multi .strip > .panel, body.multi .pane > * { opacity: .4; }
 .rlist { display: flex; flex-direction: column; } .rlist button { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 8px 10px; border: none; border-radius: 4px; background: none; color: var(--ink); font-size: 14px; font-weight: 600; text-align: left; cursor: pointer; } .rlist small { font: 500 12px var(--f-body); color: var(--muted); white-space: nowrap; }
 .rlist button:hover, .rlist button:focus-visible { background: var(--bg); outline: none; } .rlist button:focus-visible { box-shadow: inset 0 0 0 2px var(--focus); } .rlist button[aria-checked="true"] { background: var(--pick); } .rlist button[aria-checked="true"] small { color: var(--ink); }
 .rfut { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; padding: 6px 10px; border-top: 1px solid var(--line); font-size: 14px; font-weight: 600; } .rfut.on { background: var(--pick); border-radius: 4px; } .rmenu .start-ask { margin: 4px 0; padding: 0 10px 4px; }
+.rpro { flex-wrap: wrap; gap: 2px 12px; } .rpro label, #rn-row label { flex: 1 1 auto; cursor: pointer; } .rpro input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--streak); cursor: pointer; } .rpro small { flex: 1 0 100%; font: 500 12px/1.35 var(--f-body); color: var(--muted); } .rpro.on small { color: var(--ink); }
+.moved { display: flex; align-items: center; gap: 12px; margin: 8px 0 0; padding: 6px 12px; border-radius: 4px; background: var(--ovr); color: var(--ovr-on); font-size: 13px; font-weight: 600; } .moved[hidden] { display: none; } .moved .btn { flex: none; margin-left: auto; } @media print { .moved { display: none; } }
 @media print { .rbox { display: none; } } @media (max-width: 699px) { .rbox { flex: 1 1 0; min-width: 0; } .mast .rngb { width: 100%; } .rngb .rl { display: none; } .rngb .rv { overflow: hidden; text-overflow: ellipsis; } .rmenu { left: auto; right: 0; } }
 .day.gone { visibility: hidden; } .day.gonew, .month.cut .empty-day { display: none; } #h-sched { white-space: nowrap; }   /* PTO-460: a day before today, or before the date the calendar starts on */
 .mreg .cbox { position: relative; width: 200px; flex: none; }   /* PTO-386 (Lief, chat 85): Country and State / Province one width, the placeholder's (300px and 142px until v2.0.f) */
@@ -1179,11 +1190,11 @@ body.multi .strip > .panel, body.multi .pane > * { opacity: .4; }
 /* PTO-407, 408, 409 (Lief, chat 87): Advanced's fields take PTO Days' field shape and style (PTO-389): 28px high, radius --r, a 1px line
    outline on the surface, the body font at 12px bold in ink; a placeholder regular and muted. 10px between a title and its pills, and
    between Blackout Dates' pills and its rows. */
-#st-in, #pers-date, #pers-name, .mlist .mrow input { box-sizing: border-box; height: 28px; padding-top: 0; padding-bottom: 0; border: 1px solid var(--line); border-radius: var(--r);
+#st-in, #rn-in, #pers-date, #pers-name, .mlist .mrow input { box-sizing: border-box; height: 28px; padding-top: 0; padding-bottom: 0; border: 1px solid var(--line); border-radius: var(--r);
   background: var(--surface); color: var(--ink); font-family: var(--f-body); font-size: 12px; font-weight: 700; letter-spacing: 0; }
-#st-in::placeholder, #pers-date::placeholder, #pers-name::placeholder, .mlist .mrow input::placeholder { font-weight: 400; color: var(--muted); }
-#st-in[aria-invalid="true"], #pers-date[aria-invalid="true"], .mlist .mrow input[aria-invalid="true"] { border-color: var(--warn); }
-#st-in { width: calc(9ch + 12px); padding: 0 4px; text-align: center; }
+#st-in::placeholder, #rn-in::placeholder, #pers-date::placeholder, #pers-name::placeholder, .mlist .mrow input::placeholder { font-weight: 400; color: var(--muted); }
+#st-in[aria-invalid="true"], #rn-in[aria-invalid="true"], #pers-date[aria-invalid="true"], .mlist .mrow input[aria-invalid="true"] { border-color: var(--warn); }
+#st-in, #rn-in { width: calc(9ch + 12px); padding: 0 4px; text-align: center; }
 #pers-date { width: calc(5ch + 42px); padding-left: 9px; padding-right: 28px; } #pers-name { padding-left: 9px; padding-right: 9px; }
 #pers-go { width: 26px; font-size: 15px; border-radius: 0 calc(var(--r) - 1px) calc(var(--r) - 1px) 0; }
 .mlist .mrow .mname { padding-left: 7px; padding-right: 7px; } .mlist .mrow :is(.mdate, .mnum) { width: calc(8ch + 12px); padding-left: 2px; padding-right: 2px; }
@@ -1274,6 +1285,8 @@ body.multi .strip > .panel, body.multi .pane > * { opacity: .4; }
           <div class="rlist" id="rng-l" role="radiogroup" aria-label="Range"></div>
           <div class="rfut" id="st-row"><label for="st-in" title="Start the calendar on a date to come. The last year shown stays">Future date</label><input type="text" id="st-in" maxlength="10" placeholder="mm/dd/yy" inputmode="numeric" autocomplete="off" aria-label="Start date, mm/dd/yy" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other"></div>
           <div class="start-ask" id="st-ask" hidden><span id="st-askt" role="status"></span><button type="button" class="btn" id="st-ok">Confirm</button></div>
+          <div class="rfut rpro" id="pro-row"><label for="pro-c" title="For a job or a plan that starts part way through the year">Prorate PTO</label><input type="checkbox" id="pro-c" aria-describedby="pro-t"><small id="pro-t" role="status"></small></div>
+          <div class="rfut" id="rn-row"><label for="rn-in" title="The day your PTO year begins">PTO renews on</label><input type="text" id="rn-in" maxlength="5" placeholder="mm/dd" inputmode="numeric" autocomplete="off" aria-label="PTO renews on, month and day" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other"></div>
         </div></div>
       <!-- PTO-048 (Lief, chat 91): what the calendar's pane shows -->
       <div class="vtog" id="vtog" role="group" aria-label="View"><button type="button" id="vw-cal" data-w="Calendar" aria-pressed="true" title="Show the calendar">Calendar</button><button type="button" id="vw-tl" data-w="Timeline" aria-pressed="false" title="Show the year in one line: your breaks, the holidays and your totals">Timeline</button></div>
@@ -1326,7 +1339,7 @@ body.multi .strip > .panel, body.multi .pane > * { opacity: .4; }
     <details class="attrf" id="attrf"><summary class="divlab" title="Click to show or hide the attributions"><span>Attributions</span></summary>
     <p class="srcp">Holiday packages are starting points. Check your employer&rsquo;s holiday schedule before requesting time off. Future events are subject to date confirmation or cancellation by the event organizer.</p>
     <ul class="srcl">
-      <li>Dates come from the calendarr.com <a href="https://www.calendarr.com/united-states/observances-2027/" target="_blank" rel="noopener">2027</a> and <a href="https://www.calendarr.com/united-states/observances-2028/" target="_blank" rel="noopener">2028</a> lists, the <a href="https://www.un.org/en/observances/list-days-weeks" target="_blank" rel="noopener">UN list of international days</a> (days calendarr lacks are tagged UN) and a short set of religious and cultural dates calendarr lacks (tagged added; Hindu dates are approximate).</li>
+      <li>Dates come from the calendarr.com <a href="https://www.calendarr.com/united-states/observances-2027/" target="_blank" rel="noopener">2027</a>, <a href="https://www.calendarr.com/united-states/observances-2028/" target="_blank" rel="noopener">2028</a> and <a href="https://www.calendarr.com/united-states/observances-2029/" target="_blank" rel="noopener">2029</a> lists, the <a href="https://www.un.org/en/observances/list-days-weeks" target="_blank" rel="noopener">UN list of international days</a> (days calendarr lacks are tagged UN) and a short set of religious and cultural dates calendarr lacks (tagged added; Hindu dates are approximate).</li>
       <li>Holidays abroad and state or provincial holidays come from the open-source date-holidays dataset; the UK uses England's list, and Washington's Native American Heritage Day was added by hand.</li>
       <li>Observance months come from Wikipedia's <a href="https://en.wikipedia.org/wiki/List_of_month-long_observances" target="_blank" rel="noopener">list of month-long observances</a> and its list of US presidential proclamations.</li>
       <li>Sporting events come from league and NCAA announcements; dates marked projected are not yet announced.</li>
@@ -1343,6 +1356,7 @@ body.multi .strip > .panel, body.multi .pane > * { opacity: .4; }
   <!-- PTO-388 (Lief, chat 84): the settings row under the header, across both panes: PTO Days, Your Schedule, Employer Holidays,
        PTO Results. Each box is one height and scrolls a second or third year inside itself; Other Shifts and each year's
        holidays drop under their box. Below 1200px the row scrolls sideways -->
+  <p class="moved" id="moved" role="status" hidden><span id="moved-t"></span><button type="button" class="btn" id="moved-x">OK</button></p>   <!-- PTO-254: once, when the calendar's years have changed since the plans were kept -->
   <div class="strip" id="strip" role="region" aria-label="Your PTO settings">
       <!-- PTO-303 (Lief, chat 66): its accrual fold is PTO Accruals in Advanced. PTO-371 (Lief, chat 82): PTO Days heads the Basic tab -->
       <details class="panel" id="p-days" open>

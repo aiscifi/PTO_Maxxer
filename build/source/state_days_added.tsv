@@ -3,7 +3,7 @@
 # no other rule gives (a week counted from the start of the year, an odd or even year, the Sunday before a date). An `on` row needs
 # its dates added at a rollover (docs/rollover.md). wording: the date as Lief wrote it in the review.
 name	rule	span	states	dayoff	src	wording	cite
-22q Awareness Week	on 2027-05-23 2028-05-21	week	MO		state	Sunday of the twenty-second week of year	RSMo 9.230
+22q Awareness Week	on 2027-05-23 2028-05-21 2029-05-27	week	MO		state	Sunday of the twenty-second week of year	RSMo 9.230
 African-American legislative day	nth 2 4 2 0	day	AZ		state	Second Thursday and Friday of February	41-534
 African-American legislative day	nth 2 4 2 1	day	AZ		state	Second Thursday and Friday of February	41-534
 Alzheimer's Awareness Week	nth 9 1 1 6	week	MA		state	Sunday after the first Monday in September	M.G.L. c.6 s.15GGG
@@ -41,26 +41,26 @@ Family Reunion Day	nth 8 6 1 2	day	ME		state	Monday after first full weekend of 
 Farmer Suicide Prevention Day	nth 9 0 3 3	day	KY		state	Wednesday of National Farm Safety Week	KRS 2.149
 FFA Week	nth 2 6 9 -7	week	OH		state	The Saturday before the last Saturday of February	R.C. 5.2411
 Fire Prevention Day	date 10 9	day	CT		state	October 9th	10-29a(a)(12)
-Freedom Walk Day	on 2027-09-05 2028-09-10	day	NJ		state	Sunday before September 11	N.J. Stat. s. 36:2-130
+Freedom Walk Day	on 2027-09-05 2028-09-10 2029-09-09	day	NJ		state	Sunday before September 11	N.J. Stat. s. 36:2-130
 Garden Week	week 6 1 1	week	OR		state	First Sunday of the first full week in June	ORS 187.200
 Gaspee Days	nth 6 6 2 0	day	RI		state	second Saturday in June and the following Sunday	R.I. Gen. Laws 25-2-38
 Gaspee Days	nth 6 6 2 1	day	RI		state	second Saturday in June and the following Sunday	R.I. Gen. Laws 25-2-38
 Gold Star families recognition; landmark illumination on Memorial Day	nth 5 1 9 0	day	MA		state	Memorial Day	M.G.L. c.6 s.15CCCCCCC
-Hispanic culture day	on 2027-02-09	day	NM		state	second Tuesday of February of each odd-numbered year	NM Stat 12-5-13
+Hispanic culture day	on 2027-02-09 2029-02-13	day	NM		state	second Tuesday of February of each odd-numbered year	NM Stat 12-5-13
 Human Trafficking Awareness Week	nth 4 2 2 0	week	MO		state	Ssecond Tuesday in April	RSMo 9.389
 Hunting heritage week	nth 9 1 3 0	week	MT		state	Third Monday in September	MCA 1-1-226
 In-Demand Jobs Week	nth 5 1 1 0	week	OH		state	First Monday in May	R.C. 5.281
-Independence Sunday	on 2027-06-27 2028-07-02	day	IA		state	Sunday preceding July 4	Iowa Code ch. 1C
+Independence Sunday	on 2027-06-27 2028-07-02 2029-07-01	day	IA		state	Sunday preceding July 4	Iowa Code ch. 1C
 Landowner Recognition Day	nth 9 6 3 0	day	ME		state	3rd Saturday of September	1 M.R.S. s.133
-Law Week	on 2027-04-25 2028-04-30	week	FL		state	First Sunday of the the week prior to May 1	Fla. Stat. 683.22(1)
-Licensed Practical Nurse Week	on 2027-04-11 2028-04-16	week	MA		state	Sunday of second-to-last full week of April	M.G.L. c.6 s.15LL
-Lithuanian Day	on 2027-07-25 2028-07-23	day	CT		state	7/25/2027, 07/23/2028	10-29a(a)(18)
+Law Week	on 2027-04-25 2028-04-30 2029-04-29	week	FL		state	First Sunday of the the week prior to May 1	Fla. Stat. 683.22(1)
+Licensed Practical Nurse Week	on 2027-04-11 2028-04-16 2029-04-15	week	MA		state	Sunday of second-to-last full week of April	M.G.L. c.6 s.15LL
+Lithuanian Day	on 2027-07-25 2028-07-23 2029-07-22	day	CT		state	7/25/2027, 07/23/2028	10-29a(a)(18)
 Little League Baseball Challenger Week	week 5 1 1	week	VA		state	Sunday of first full week of May preceding Mother's Day	s. 2.2-3304.1
-Maine Aviation and Aerospace Education Week	on 2027-04-11 2028-04-09	week	ME		state	Sunday of 3rd week in April	1 M.R.S. s.147
+Maine Aviation and Aerospace Education Week	on 2027-04-11 2028-04-09 2029-04-15	week	ME		state	Sunday of 3rd week in April	1 M.R.S. s.147
 Maine Business Women's Week	week 10 3 1	week	ME		state	Sunday of 3rd full week in October	1 M.R.S. s.124
 Maine Lighthouse Week	week 6 3 1	week	ME		state	Sunday of 3rd full week in June	1 M.R.S. s.139
 Maine Seniors Day	nth 9 6 2 0	day	ME		state	Sunday of 2nd Saturday in September	1 M.R.S. s.150-K
-Maine Small Business Week	on 2027-05-09 2028-05-14	week	ME		state	Sunday of 3rd week in May	1 M.R.S. s.143
+Maine Small Business Week	on 2027-05-09 2028-05-14 2029-05-13	week	ME		state	Sunday of 3rd week in May	1 M.R.S. s.143
 Maine Youth Field and Stream Day	nth 9 6 2 0	day	ME		state	2nd Saturday in September	1 M.R.S. s.140
 Massachusetts National Guard Week	nth 5 6 3 -13	week	MA		state	Sunday of the week before Armed Forces Day	M.G.L. c.6 s.15BB
 Native American Day	nth 9 1 1 5	day	DE		state	first Saturday of September that is after Labor Day	1 Del. C. 603
@@ -68,7 +68,7 @@ Native American Indian Heritage Week	nth 11 4 4 -4	week	WV		state	Sunday before 
 New Year's second day	date 1 2	day	KY	KY	state	January 2, 2027 & 2028	
 Peace Week	nth 1 1 3 0	week	NV		state	Sunday of week beginning with Martin Luther King Jr. Day	NRS 236.063
 Prisoner of War - Missing in Action Recognition Day	nth 9 5 3 0	day	ME		state	3rd Friday in September	1 M.R.S. s.136
-Retired Teachers' Day	on 2027-11-14 2028-11-12	day	FL		state	Sunday commencing the third week of November	Fla. Stat. s. 683.16
+Retired Teachers' Day	on 2027-11-14 2028-11-12 2029-11-11	day	FL		state	Sunday commencing the third week of November	Fla. Stat. s. 683.16
 Return Day	on 2028-11-09	day	DE	DE	state	Thursday after general election, even years	
 Speech-Language-Hearing Awareness Week	date 5 1	week	RI		state	May 1st	R.I. Gen. Laws 25-2-36
 Sailors' Memorial Day	nth 6 0 2 0	day	ME		state	2nd Sunday in June	1 M.R.S. s.123
@@ -77,4 +77,4 @@ Teacher Appreciation Day	nth 5 0 1 2	day	OH		state	first Tuesday of the first fu
 Utah Fallen Heroes Days	nth 8 5 2 0	day	UT		state	second Friday and Saturday in August	63G-1-401(10)
 Utah Fallen Heroes Days	nth 8 5 2 1	day	UT		state	second Friday and Saturday in August	63G-1-401(10)
 Washington's Birthday observed	date 12 24	day	GA	GA	state	December 24 (if Wednesday, observed Friday December 26)	
-Wyoming Cowboy and Cowgirl Legacy Week	on 2027-09-12 2028-09-10	week	WY		state	Sunday of third calendar week of September	Wyo. Stat. s. 8-4-113(a)
+Wyoming Cowboy and Cowgirl Legacy Week	on 2027-09-12 2028-09-10 2029-09-09	week	WY		state	Sunday of third calendar week of September	Wyo. Stat. s. 8-4-113(a)

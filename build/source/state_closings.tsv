@@ -107,8 +107,8 @@ MT	add	State General Election Day	nth 11 1 1 1	-	even
 MT	open	Juneteenth	jun			
 NC	add	Good Friday	easter -2	-	all	
 NC	add	Day after Thanksgiving	nth 11 4 4 1	-	all	
-NC	add	Christmas holiday	on 2027-12-23 2028-12-26	-	all	
-NC	add	Christmas holiday	on 2027-12-27 2028-12-27	-	all	
+NC	add	Christmas holiday	on 2027-12-23 2028-12-26 2029-12-24	-	all	
+NC	add	Christmas holiday	on 2027-12-27 2028-12-27 2029-12-26	-	all	
 NC	open	Washington's Birthday	pres			
 NC	open	Juneteenth	jun			
 NC	open	Columbus Day	ipd			
@@ -146,7 +146,7 @@ SC	add	Confederate Memorial Day	date 5 10	mm	all
 SC	add	Day after Thanksgiving	nth 11 4 4 1	-	all	
 SC	add	Christmas Eve	date 12 24	-	all	
 SC	add	Christmas Day (observed)	on 2027-12-27	-	all	
-SC	add	Day after Christmas	on 2027-12-28 2028-12-26	-	all	
+SC	add	Day after Christmas	on 2027-12-28 2028-12-26 2029-12-26	-	all	
 SC	open	Juneteenth	jun			
 SC	open	Columbus Day	ipd			
 SC	sat	Saturday holidays	none			

@@ -6883,3 +6883,74 @@ E06865	New moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A
 E06866	New moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
 E06867	New moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
 E06868	Advent	months	live	unknown			Wikipedia month-long observance lists	wikipedia	C	C	no		
+E06869	First quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06870	First quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06871	First quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06872	First quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06873	First quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06874	First quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06875	First quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06876	First quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06877	First quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06878	First quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06879	First quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06880	First quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06881	Full moon (Flower & Super)	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06882	Last quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06883	Last quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06884	Last quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06885	Last quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06886	Last quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06887	Last quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06888	Last quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06889	Last quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06890	Last quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06891	Last quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06892	Last quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06893	Last quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06894	Last quarter moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06895	New moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06896	New moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06897	New moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06898	New moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06899	New moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06900	New moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06901	New moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06902	New moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06903	New moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06904	New moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06905	New moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06906	New moon	astro	live	natural			Computed (ephem, Pacific time)	computed	A	A	no		
+E06907	Hanukkah begins (first candle at sundown 12/1)	added	live	traditional					E		no		added by hand, source not recorded
+E06908	Partial solar eclipse (Alaska; not the rest of the US)	sky	live	natural			timeanddate.com US list; NASA: Jun 12 04h UT	official	B	A	no		
+E06909	Partial solar eclipse (visible from much of the US)	sky	live	natural			timeanddate.com US list; NASA: greatest Jan 14 17:13 UT	official	B	A	no		
+E06910	Purim (begins at sundown 2/28)	added	live	traditional					E		no		added by hand, source not recorded
+E06911	Quadrantid meteor shower peak (night of Jan 2–3)	sky	live	natural			Cambridge 2029 calendar: Jan 3 16h UT	official	B	F	no		
+E06912	Total lunar eclipse (visible from the US)	sky	live	natural			timeanddate.com US list; NASA: greatest Jun 26 03:22 UT	official	B	A	no		
+E06913	Boston Marathon (projected; date TBD)	sports	live	organization			Pattern: Patriots' Day, third Monday of April	none	E	F	no		projected date
+E06914	ICC Men's Champions Trophy begins (India)	sports	live	organization			https://www.wisden.com/cricket-news/icc-mens-tournament-calendar-2035-key-takeaways	official	B	F	no		reported date
+E06915	ICC Men's Champions Trophy ends (India)	sports	live	organization			https://www.wisden.com/cricket-news/icc-mens-tournament-calendar-2035-key-takeaways	official	B	F	no		reported date
+E06916	IIHF Men's World Championship begins (Slovakia)	sports	live	organization			https://en.wikipedia.org/wiki/2029_IIHF_World_Championship	official	B	F	no		reported date
+E06917	IIHF Men's World Championship final day (Slovakia)	sports	live	organization			https://en.wikipedia.org/wiki/2029_IIHF_World_Championship	official	B	F	no		reported date
+E06918	Isle of Man TT begins (projected; date TBD)	sports	live	organization			Pattern: the last Monday of May (May 31, 2027; May 29, 2028)	none	E	F	no		projected date
+E06919	Isle of Man TT ends (projected; date TBD)	sports	live	organization			Pattern: the Saturday twelve days after the start	none	E	F	no		projected date
+E06920	London Marathon (projected; date TBD)	sports	live	organization			Pattern: late-April Sunday (Apr 25, 2027; Apr 23, 2028)	none	E	F	no		projected date
+E06921	NCAA Men's championship game (Indianapolis)	sports	live	organization			https://www.lucasoilstadium.com/event/2029-ncaa-final-four/	official	B	F	no		
+E06922	NCAA Women's championship game (San Antonio)	sports	live	organization			https://goutsa.com/news/2022/11/21/ncaa-womens-final-four-to-return-to-san-antonio-in-2029	official	B	F	no		
+E06923	Rose Bowl Game (projected; date TBD)	sports	live	organization			Pattern: January 1	none	E	F	no		projected date
+E06924	Ryder Cup final day (projected; date TBD)	sports	live	organization			Pattern: late-September Sunday; Hazeltine, date not announced	none	E	F	no		projected date
+E06925	Super Bowl LXIII (Las Vegas)	sports	live	organization			https://fbschedules.com/super-bowl-lxiii-to-be-played-at-allegiant-stadium-in-las-vegas/	official	B	F	no		reported date
+E06926	The Open Championship final round (projected; date TBD)	sports	live	organization			Pattern: back to mid-July in 2029 (R&A); host Carnoustie	none	E	F	no		projected date
+E06927	Tour de France begins (projected; date TBD)	sports	live	organization			Pattern: the Saturday nearest July 1	none	E	F	no		projected date
+E06928	Tour de France ends (projected; date TBD)	sports	live	organization			Pattern: the Sunday three weeks after the start	none	E	F	no		projected date
+E06929	U.S. Women's Open final round (projected; date TBD)	sports	live	organization			Pattern: first Sunday of June	none	E	F	no		projected date
+E06930	UCI Road World Championships begin (projected; date TBD)	sports	live	organization			Pattern: September 2029, Denmark; the last week of the month, date not announced	none	E	F	no		projected date
+E06931	UCI Road World Championships end (projected; date TBD)	sports	live	organization			Pattern: September 2029, Denmark; the last week of the month, date not announced	none	E	F	no		projected date
+E06932	UEFA Champions League final (projected; date TBD)	sports	live	organization			Pattern: last Saturday of May	none	E	F	no		projected date
+E06933	World Athletics Championships begin (Nairobi)	sports	live	organization			https://worldathletics.org/news/press-release/baku-host-2028-world-u20-championships-243-council-meeting	official	B	F	no		
+E06934	World Athletics Championships end (Nairobi)	sports	live	organization			https://worldathletics.org/news/press-release/baku-host-2028-world-u20-championships-243-council-meeting	official	B	F	no		
+E06935	Autumnal Equinox Day (substitute day)	world	live	government	JP		date-holidays (national)	data set	C	C	no		
+E06936	Foundation Day (substitute day)	world	live	government	JP		date-holidays (national)	data set	C	C	no		
+E06937	Showa Day (substitute day)	world	live	government	JP		date-holidays (national)	data set	C	C	no		
+E06938	Buddha's Birthday (substitute day)	world	live	government	KR		date-holidays (national)	data set	C	C	no		
+E06939	Children's Day (substitute day)	world	live	government	KR		date-holidays (national)	data set	C	C	no		

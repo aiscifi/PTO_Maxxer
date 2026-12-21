@@ -1,8 +1,8 @@
 ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note	Group	Prelim Value	Prelim Effort
-PTO-254	Planner	2.0	8	Open	backlog	Saved scenarios carried across a rollover, or the user told they were not				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-04 and RO-15	Flexible calendar	Medium	Low-Med
+PTO-254	Planner	2.0	8	In progress	backlog	Saved scenarios carried across a rollover, or the user told they were not				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-04 and RO-15	Flexible calendar	Medium	Low-Med
 PTO-253	Maintenance	2.0		Open	backlog	One rollover script: holiday rows, lead-in and lead-out, re-based calendarr list, dropped-year rows, on rows by rule				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md)	Flexible calendar	High	Medium
-PTO-259	Maintenance	2.0		Open	backlog	The build warns when a later year's moves file is empty or a dated table has no row for a page year				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-12	Flexible calendar	Medium	Low
-PTO-260	UX	2.0		Open	backlog	Header year groups for a three-year window				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md)	Flexible calendar	Low	Low-Med
+PTO-259	Maintenance	2.0		In progress	backlog	The build warns when a later year's moves file is empty or a dated table has no row for a page year				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-12	Flexible calendar	Medium	Low
+PTO-260	UX	2.0		In progress	backlog	Header year groups for a three-year window				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md)	Flexible calendar	Low	Low-Med
 PTO-460	Planner	2.0		In progress	backlog	Flexible calendar: a calendar that can start on any date and run any length, not tied to calendar years; the lead row of PTO-253, 254, 257, 259, 260 and 340				Lief, chat 95; the design is proposed first, his review is next	Flexible calendar		
 PTO-465	UX	2.0		In progress	backlog	Advanced: Auto Maxxer moves from the left pane to the main control row, as Basic has it				Lief, chat 95; recorded, not to be built yet			
 PTO-466	UX	2.0		In progress	backlog	No Advanced tab in the side panel: Blackout Dates and Personal Reminders become folds of Your Schedule, named Blackout and Reminders (final names TBD)				Lief, chat 95; recorded, not to be built yet			

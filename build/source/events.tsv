@@ -6870,3 +6870,74 @@ E06865	common||New moon|2028-10-17	New moon	common/Moon phases	sky	general	4	ast
 E06866	common||New moon|2028-11-16	New moon	common/Moon phases	sky	general	4	astro		yes
 E06867	common||New moon|2028-12-15	New moon	common/Moon phases	sky	general	4	astro		yes
 E06868	months||Advent	Advent	months/Other US Observances/Religious	month	general	4	months		yes
+E06869	common||First quarter moon|2029-01-22	First quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06870	common||First quarter moon|2029-02-21	First quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06871	common||First quarter moon|2029-03-23	First quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06872	common||First quarter moon|2029-04-21	First quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06873	common||First quarter moon|2029-05-20	First quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06874	common||First quarter moon|2029-06-19	First quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06875	common||First quarter moon|2029-07-18	First quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06876	common||First quarter moon|2029-08-16	First quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06877	common||First quarter moon|2029-09-14	First quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06878	common||First quarter moon|2029-10-14	First quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06879	common||First quarter moon|2029-11-12	First quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06880	common||First quarter moon|2029-12-12	First quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06881	common||Full moon (Flower & Super)	Full moon (Flower & Super)	common/Moon phases	sky	general	4	astro		yes
+E06882	common||Last quarter moon|2029-01-07	Last quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06883	common||Last quarter moon|2029-02-05	Last quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06884	common||Last quarter moon|2029-03-06	Last quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06885	common||Last quarter moon|2029-04-05	Last quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06886	common||Last quarter moon|2029-05-05	Last quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06887	common||Last quarter moon|2029-06-03	Last quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06888	common||Last quarter moon|2029-07-03	Last quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06889	common||Last quarter moon|2029-08-02	Last quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06890	common||Last quarter moon|2029-08-31	Last quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06891	common||Last quarter moon|2029-09-30	Last quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06892	common||Last quarter moon|2029-10-30	Last quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06893	common||Last quarter moon|2029-11-28	Last quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06894	common||Last quarter moon|2029-12-28	Last quarter moon	common/Moon phases	sky	general	4	astro		yes
+E06895	common||New moon|2029-01-14	New moon	common/Moon phases	sky	general	4	astro		yes
+E06896	common||New moon|2029-02-13	New moon	common/Moon phases	sky	general	4	astro		yes
+E06897	common||New moon|2029-03-14	New moon	common/Moon phases	sky	general	4	astro		yes
+E06898	common||New moon|2029-04-13	New moon	common/Moon phases	sky	general	4	astro		yes
+E06899	common||New moon|2029-05-13	New moon	common/Moon phases	sky	general	4	astro		yes
+E06900	common||New moon|2029-06-11	New moon	common/Moon phases	sky	general	4	astro		yes
+E06901	common||New moon|2029-07-11	New moon	common/Moon phases	sky	general	4	astro		yes
+E06902	common||New moon|2029-08-09	New moon	common/Moon phases	sky	general	4	astro		yes
+E06903	common||New moon|2029-09-08	New moon	common/Moon phases	sky	general	4	astro		yes
+E06904	common||New moon|2029-10-07	New moon	common/Moon phases	sky	general	4	astro		yes
+E06905	common||New moon|2029-11-05	New moon	common/Moon phases	sky	general	4	astro		yes
+E06906	common||New moon|2029-12-05	New moon	common/Moon phases	sky	general	4	astro		yes
+E06907	relig||Hanukkah begins (first candle at sundown 12/1)	Hanukkah begins (first candle at sundown 12/1)	relig/Jewish	religious	general	4	added		yes
+E06908	relig||Partial solar eclipse (Alaska; not the rest of the US)	Partial solar eclipse (Alaska; not the rest of the US)	relig/Astronomical Events	religious	general	4	sky		yes
+E06909	relig||Partial solar eclipse (visible from much of the US)	Partial solar eclipse (visible from much of the US)	relig/Astronomical Events	religious	general	4	sky		yes
+E06910	relig||Purim (begins at sundown 2/28)	Purim (begins at sundown 2/28)	relig/Jewish	religious	general	4	added		yes
+E06911	relig||Quadrantid meteor shower peak (night of Jan 2–3)	Quadrantid meteor shower peak (night of Jan 2–3)	relig/Astronomical Events	religious	general	4	sky		yes
+E06912	relig||Total lunar eclipse (visible from the US)	Total lunar eclipse (visible from the US)	relig/Astronomical Events	religious	general	4	sky		yes
+E06913	sport||Boston Marathon (projected; date TBD)	Boston Marathon (projected; date TBD)	sport/Running & Athletics	sport	general	4	sports		yes
+E06914	sport||ICC Men's Champions Trophy begins (India)	ICC Men's Champions Trophy begins (India)	sport/More Sports ...	sport	general	4	sports		yes
+E06915	sport||ICC Men's Champions Trophy ends (India)	ICC Men's Champions Trophy ends (India)	sport/More Sports ...	sport	general	4	sports		yes
+E06916	sport||IIHF Men's World Championship begins (Slovakia)	IIHF Men's World Championship begins (Slovakia)	sport/Hockey	sport	general	4	sports		yes
+E06917	sport||IIHF Men's World Championship final day (Slovakia)	IIHF Men's World Championship final day (Slovakia)	sport/Hockey	sport	general	4	sports		yes
+E06918	sport||Isle of Man TT begins (projected; date TBD)	Isle of Man TT begins (projected; date TBD)	sport/Motorsport	sport	general	4	sports		yes
+E06919	sport||Isle of Man TT ends (projected; date TBD)	Isle of Man TT ends (projected; date TBD)	sport/Motorsport	sport	general	4	sports		yes
+E06920	sport||London Marathon (projected; date TBD)	London Marathon (projected; date TBD)	sport/Running & Athletics	sport	general	4	sports		yes
+E06921	sport||NCAA Men's championship game (Indianapolis)	NCAA Men's championship game (Indianapolis)	sport/Basketball	sport	general	4	sports		yes
+E06922	sport||NCAA Women's championship game (San Antonio)	NCAA Women's championship game (San Antonio)	sport/Basketball	sport	general	4	sports		yes
+E06923	sport||Rose Bowl Game (projected; date TBD)	Rose Bowl Game (projected; date TBD)	sport/Football	sport	general	4	sports		yes
+E06924	sport||Ryder Cup final day (projected; date TBD)	Ryder Cup final day (projected; date TBD)	sport/Golf	sport	general	4	sports		yes
+E06925	sport||Super Bowl LXIII (Las Vegas)	Super Bowl LXIII (Las Vegas)	sport/Football	sport	general	4	sports		yes
+E06926	sport||The Open Championship final round (projected; date TBD)	The Open Championship final round (projected; date TBD)	sport/Golf	sport	general	4	sports		yes
+E06927	sport||Tour de France begins (projected; date TBD)	Tour de France begins (projected; date TBD)	sport/Cycling	sport	general	4	sports		yes
+E06928	sport||Tour de France ends (projected; date TBD)	Tour de France ends (projected; date TBD)	sport/Cycling	sport	general	4	sports		yes
+E06929	sport||U.S. Women's Open final round (projected; date TBD)	U.S. Women's Open final round (projected; date TBD)	sport/Golf	sport	general	4	sports		yes
+E06930	sport||UCI Road World Championships begin (projected; date TBD)	UCI Road World Championships begin (projected; date TBD)	sport/Cycling	sport	general	4	sports		yes
+E06931	sport||UCI Road World Championships end (projected; date TBD)	UCI Road World Championships end (projected; date TBD)	sport/Cycling	sport	general	4	sports		yes
+E06932	sport||UEFA Champions League final (projected; date TBD)	UEFA Champions League final (projected; date TBD)	sport/Soccer	sport	general	4	sports		yes
+E06933	sport||World Athletics Championships begin (Nairobi)	World Athletics Championships begin (Nairobi)	sport/Running & Athletics	sport	general	4	sports		yes
+E06934	sport||World Athletics Championships end (Nairobi)	World Athletics Championships end (Nairobi)	sport/Running & Athletics	sport	general	4	sports		yes
+E06935	world|JP|Autumnal Equinox Day (substitute day)	Autumnal Equinox Day (substitute day)	world/Asia-Pacific/Japan	observance	abroad	4	world		yes
+E06936	world|JP|Foundation Day (substitute day)	Foundation Day (substitute day)	world/Asia-Pacific/Japan	observance	abroad	4	world		yes
+E06937	world|JP|Showa Day (substitute day)	Showa Day (substitute day)	world/Asia-Pacific/Japan	observance	abroad	4	world		yes
+E06938	world|KR|Buddha's Birthday (substitute day)	Buddha's Birthday (substitute day)	world/Asia-Pacific/South Korea	observance	abroad	4	world		yes
+E06939	world|KR|Children's Day (substitute day)	Children's Day (substitute day)	world/Asia-Pacific/South Korea	observance	abroad	4	world		yes
