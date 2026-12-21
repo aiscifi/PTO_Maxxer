@@ -1,9 +1,11 @@
 ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note	Group	Prelim Value	Prelim Effort
-PTO-254	Planner	2.0	8	Open	backlog	Saved scenarios carried across a rollover, or the user told they were not				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-04 and RO-15	G4 Rollover and data upkeep	Medium	Low-Med
-PTO-036	Export	2.0	9	Open	backlog	Share link encoding the plan	Medium	Medium	C14c	Also unlocks plan comparison.	G3 Sharing and output	Medium	Medium
+PTO-254	Planner	2.0	8	Open	backlog	Saved scenarios carried across a rollover, or the user told they were not				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-04 and RO-15	Flexible calendar	Medium	Low-Med
 PTO-437	UX	2.0	10	Open	backlog	PTO Maxxer updates the Timeline view the same as the calendar view				Lief, chat 92; not to be built yet	G3 Sharing and output		
-PTO-439	Planner	2.0	11	Open	backlog	Auto Maxxer aware of several plans at once, chosen from the left pane or within the Timeline				Lief, chat 92; with PTO-433 and 040	G3 Sharing and output		
-PTO-340	Planner	2.0		Open	backlog	A PTO year that starts in a month other than January (fiscal year, hire anniversary); with PTO-038				On hold, a separate project (Lief, chat 93)	G2 Planner model	Medium	Med-High
+PTO-253	Maintenance	2.0		Open	backlog	One rollover script: holiday rows, lead-in and lead-out, re-based calendarr list, dropped-year rows, on rows by rule				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md)	Flexible calendar	High	Medium
+PTO-257	Calendar	2.0		Open	backlog	Dated curation rows (date, undate) and year-named events (Super Bowl) at a rollover: a list the procedure checks				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-13	Flexible calendar	Medium	Low
+PTO-259	Maintenance	2.0		Open	backlog	The build warns when a later year's moves file is empty or a dated table has no row for a page year				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-12	Flexible calendar	Medium	Low
+PTO-260	UX	2.0		Open	backlog	Header year groups for a three-year window				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md)	Flexible calendar	Low	Low-Med
+PTO-340	Planner	2.0		Open	backlog	A PTO year that starts in a month other than January (fiscal year, hire anniversary); with PTO-038				With the flexible calendar group (Lief, chat 95); on hold in chat 93	Flexible calendar	Medium	Med-High
 PTO-459	UX	2.0		In progress	backlog	Timeline: the Plan subheader says Days or Hours in each figure's label (N Days Available, N Hours Used ...)				Lief, chat 94			
 PTO-035	Planner	2.1		Open	v2_3_features	Personal-date types + styling	Medium	Medium	S2	Birthday/anniversary/remembrance; quieter remembrance ring.	G6 Interaction	Low-Med	Medium
 PTO-150	Export	2.1		Open	v2_3_features	My plan PDF as a formatted plan with boxes and drawings	Medium	High		Lief, chat 30	G3 Sharing and output	Medium	Medium
@@ -23,10 +25,6 @@ PTO-216	UX	2.2		Open	v2_3_features	Personal Reminders: a preloaded set of custom
 PTO-312	UX	2.2		Open	v2_3_features	Calendar themes				Lief, chat 68	G7 Onboarding, accessibility and look	Low	Low-Med
 PTO-432	Calendar	2.3		Open	v2_3_features	The calendar shows several plans at the same time				Lief, chat 91	G3 Sharing and output		
 PTO-039	Planner	2.4		Open	v2_3_features	Event-aware breaks (build around chosen categories)	Med-High	Medium	C13c	Only idea that uses the 10k observance layer.	G2 Planner model	Medium	Med-High
-PTO-253	Maintenance	2.5		Open	v2_3_features	One rollover script: holiday rows, lead-in and lead-out, re-based calendarr list, dropped-year rows, on rows by rule				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md)	G4 Rollover and data upkeep	High	Medium
-PTO-257	Calendar	2.5		Open	v2_3_features	Dated curation rows (date, undate) and year-named events (Super Bowl) at a rollover: a list the procedure checks				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-13	G4 Rollover and data upkeep	Medium	Low
-PTO-259	Maintenance	2.5		Open	v2_3_features	The build warns when a later year's moves file is empty or a dated table has no row for a page year				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-12	G4 Rollover and data upkeep	Medium	Low
-PTO-260	UX	2.5		Open	v2_3_features	Header year groups for a three-year window				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md)	G4 Rollover and data upkeep	Low	Low-Med
 PTO-366	Maintenance	2.5		Open	v2_3_features	PTO-122 E: one link checker - every event URL opened, the verified date written, a broken page flagged; at each build and on a schedule				Lief, chat 78: segment E. Used by C and F	G4 Rollover and data upkeep	Med-High	Low-Med
 PTO-368	Maintenance	2.5		Open	v2_3_features	PTO-122 F: recurring agent for events whose date changes and for the 50 state sources; reports a broken source (was PTO-042, 215, 218)				Lief, chat 78: segment F. Moving dates, yearly proclamations, state legislative data	G4 Rollover and data upkeep	Med-High	Medium
 PTO-436	UX	2.5		Open	v2_3_features	How to mark an event as 'important'				Lief, chat 92; with PTO-435	G6 Interaction		
@@ -55,6 +53,8 @@ PTO-123	Calendar	2.8		Open	v2_3_features	Non-US countries, part 1: Canada and Me
 PTO-160	Calendar	2.8		Open	v2_3_features	Non-US countries, part 2: outside North America, country by country	Medium	High		Split from PTO-123 by Lief, chat 34	G1 Localization	Low-Med	High
 PTO-176	Calendar	2.8		Open	v2_3_features	Regional tag on events and subcategories; tiers and sport subcategories by country	Medium	High		Lief, chat 37; comment before implementing	G1 Localization	Medium	Med-High
 PTO-398	UX	2.8		Open	v2_3_features	Country holidays: each country's national public holidays from date-holidays for the Country field (Canada first), the State / Province field for provinces and regions (Quebec), measured for page size before building; split from PTO-386							
+PTO-036	Export	2.9	9	Open	v2_3_features	Share link encoding the plan	Medium	Medium	C14c	Also unlocks plan comparison.	G3 Sharing and output	Medium	Medium
+PTO-439	Planner	2.9	11	Open	v2_3_features	Auto Maxxer aware of several plans at once, chosen from the left pane or within the Timeline				Lief, chat 92; with PTO-433 and 040	G3 Sharing and output		
 PTO-302	UX	2.9		Open	v2_3_features	Account: review the options, if any (an account for the plans, save and restore, a login); the menu entry removed v0.8.65				Lief, chats 58 and 65 (PTO-266, PTO-113)	G8 Platform	Low	Low
 PTO-343	Planner	2.9		Open	v2_3_features	A second person's plan shown under one's own: a plans file opened as an overlay; with PTO-036				Chat 75 project review (docs/reviews/project-review-1.0.md), F5. Lief, chat 75: added	G3 Sharing and output	Medium	Med-High
 PTO-353	Planner	2.9		Open	v2_3_features	Plan with friends: several people collaborate on one PTO plan in real time				Lief, chat 78, a possible paid function. Real time needs a server: reverses nothing-leaves-the-browser. Overlaps PTO-343, PTO-036	G3 Sharing and output	Medium	High
