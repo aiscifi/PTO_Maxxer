@@ -582,7 +582,7 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 
 /* PTO-268: two months across at most. A month is at least 320px (620px in the large format, --mw) and at least half the row,
    so the row holds one month or two, never three. */
-.year { --mw: 320px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, max(var(--mw), calc((100% - 14px) / 2))), 1fr)); gap: 14px; }
+.year { --mw: 418px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, max(var(--mw), calc((100% - 28px) / 3))), 1fr)); gap: 14px; }   /* PTO-434 (Lief, chat 94): width decides, 1 to 3 months across: 3 from 1,282px of pane, 2 from 850px (2 at most, from 654px, until v2.0.43) */
 /* PTO-125 (Lief, chat 65): the year break in the calendar: a rule across the grid with the new year in the middle, large, bold and in the
    section-title blue (.sughead's --c-legal), so a fast scroll does not pass it unnoticed. Not a month heading: PTO-273 */
 .yrule { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; margin: 16px 0 6px; font-family: var(--f-data); font-size: 28px; font-weight: 800; letter-spacing: .14em; line-height: 1; color: var(--c-legal); }
@@ -657,7 +657,7 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
   body.lc .desk { --lcol: 0px; } body.lc .left { display: none; } body.lc #g-left { cursor: default; }
 }
 @media (min-width: 901px) {
-  body.xp .year { --mw: 620px; }
+
   body.xp .day, body.xp .empty-day { aspect-ratio: auto; min-height: 96px; justify-content: flex-start; gap: 3px; }
   body.xp .day .dots { margin-top: auto; }
   body.xp .day.pto .ics { display: inline-flex; }
@@ -743,6 +743,11 @@ body:not(.xp) .day.part .ics, body:not(.xp) .day.part .pbag { display: none; }
 .sus { flex: 1 1 0; min-width: 0; font-size: 12px; line-height: 1.25; color: var(--ink); }   /* PTO-443: the words beside the rate */
 /* PTO-449 (Lief, chat 93): the open fold's label is the tab of its drop: the blue outline the box and the drop share rises round the label, and the line over the drop is open under it (--tx, --tw: placeDrops()) */
 #p-days { --tabx: 8px; } @media screen and (max-width: 420px) { #p-days { --tabx: 4px; } } .folds3 > details[open] > .divlab { position: relative; } .folds3 > details[open] > .divlab::before { content: ""; display: block; position: absolute; inset: -7px calc(-1 * var(--tabx)) -10px; border: 2px solid var(--focus); border-bottom: none; border-radius: 6px 6px 0 0; pointer-events: none; }
+/* PTO-455 (Lief, chat 94): while the tab stands at the box's foot, the tab, its joins and the line over the drop are one SVG path (#tabo, tabDraw()); the label's border and the drop's top line step aside */
+.tabft .folds3 > details[open] > .divlab::before { display: none; } .strip .tabft .folds3 > details[open] > .drop { background: var(--surface); }
+#strip > .panel.tabft:has(details[open] > .drop) { border-bottom-color: transparent; box-shadow: -1px 0 0 0 var(--focus), 1px 0 0 0 var(--focus), 0 -1px 0 0 var(--focus); }   /* its own foot line would show at 125% and 150% */
+#tabo { position: fixed; z-index: 41; display: none; overflow: visible; pointer-events: none; } #tabo path { fill: none; stroke: var(--focus); stroke-width: 2; stroke-linejoin: round; }
+@media print { #tabo { display: none !important; } }
 .strip .folds3 > details[open] > .drop { background: linear-gradient(to right, var(--focus) var(--tx, 0), transparent 0 calc(var(--tx, 0px) + var(--tw, 0px)), var(--focus) 0) 0 0 / 100% 2px no-repeat var(--surface); padding-top: 12px; }
 /* one size for the entries of Accruals and Hours (Lief, chat 93) */
 .strip .acr-first .pl { width: 78px; white-space: nowrap; } .strip #accf .drop #acr-acc { padding-top: 0; } .strip .acr-first .mdate { box-sizing: border-box; width: 88px; height: 28px; } .strip #hrf .acr-first { margin: 6px 0 4px; } .strip .acr-rates .prb { flex-direction: column; gap: 8px; width: 100%; }
@@ -975,9 +980,50 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
    The day itself is in the pane's head, one for every plan (PTO-048, Lief, chat 92). */
 .tl { display: flex; flex-direction: column; height: 100%; min-height: 0; }
 @media screen { body.tlon .main { overflow: hidden; padding: 0; scrollbar-gutter: auto; } body.tlon .main > :not(#tlsec) { display: none; } }
-@media print { #tlsec, .vtog { display: none !important; } }
+@media print { #tlsec, #yrsec, .vtog { display: none !important; } }
+/* PTO-341 (Lief, chat 94): the calendar's span, Months | Year, floats beside the Legend button in the header toggle's two-part look, Advanced only */
+.kfr { display: flex; align-items: center; gap: 8px; } .fspan { height: 34px; box-shadow: 0 2px 8px rgba(0,0,0,.18); } .fspan button { font-size: 13px; padding: 0 12px; } body.basic .fspan { display: none; }
+/* PTO-434 (Lief, chat 94): Basic and Advanced. The toggle sits after the title in the header's two-part look; the notice is a quiet text button beside it while settings made in Advanced still apply.
+   Basic hides the view toggle, Compare, PTO Balance's three folds, Other Shifts, the state field, the calendar's head bar and the whole left pane: the calendar takes the row's width.
+   In Basic, PTO Balance is split: the balance above, Auto Maxxer's four strategies below a line, all days used. On a phone Basic is the calendar alone. */
+.brand { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; min-width: 0; } .vtog.mtog { height: 32px; display: grid; grid-template-columns: 1fr 1fr; } .mtog button { padding: 0 12px; font-size: 13px; }   /* two equal halves, the width of the longer word (unequal at v2.0.42) */
+.advn { padding: 1px 6px; border-radius: 4px; background: var(--ovr); color: var(--ovr-on); font-size: 12px; font-weight: 700; white-space: nowrap; cursor: default; }   /* Lief, chat 94: no link, yellow; on the light page yellow text does not read, so it is the over-balance chip there */
+:root[data-theme="dark"] .advn { padding: 0; background: none; color: var(--ovr); } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .advn { padding: 0; background: none; color: var(--ovr); } }
+/* Auto Maxxer's box (Basic only): the strategies two by two, drawn as the settings row's fields (.pkgs: 28px, radius 6px, 1px line; picked: the --pick fill); the five boxes share the row equally */
+#p-amx { display: none; } body.basic #p-amx { display: block; }
+#amx-b #au-strat { display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: row; gap: 6px; margin-top: 8px; }
+#amx-b #au-strat button { height: 28px; padding: 0 4px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); font: 700 12px var(--f-body); letter-spacing: 0; color: var(--ink); }
+#amx-b #au-strat button:hover { background: var(--bg); } #amx-b #au-strat button[aria-pressed="true"] { background: var(--pick); border-color: var(--line); box-shadow: none; }   /* the row's picked look: the --pick fill in the 1px line (PTO-389) */
+@media (min-width: 1200px) { body.basic .strip { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+/* PTO-434 (Lief, chat 94): the dots under a settings row that scrolls sideways (under 1200px), one a box, the box in view filled; a press goes to its box */
+.sdots { display: flex; justify-content: center; gap: 2px; margin: 4px 0 0; } .sdots[hidden] { display: none; }
+.sdots button { width: 20px; height: 20px; padding: 0; border: none; background: none; display: grid; place-items: center; cursor: pointer; } .sdots button::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+.sdots button[aria-current="true"]::before { background: var(--ink); } @media print { .sdots { display: none !important; } }
+body.basic #vtog, body.basic #cmp-b, body.basic #p-days .folds3, body.basic #oshift, body.basic #stbox, body.basic .left, body.basic .gcol { display: none !important; }
+body.basic .desk { --lcol: 0px; grid-template-columns: minmax(0, 1fr); grid-template-areas: "main"; column-gap: 0; }
+@media screen and (max-width: 900px) { body.basic .desk { grid-template-columns: 100%; overflow-x: hidden; } body.basic .main { grid-column: 1; } }
+@media (max-width: 699px) { .mtog button { padding: 0 9px; } .advn { font-size: 11px; } }
+/* PTO-341 (Lief, chat 94): Year, twelve small months on one screen in the calendar's marks (PTO ink fill, holiday blue, hatched day off, the green break stripe, the over-balance yellow,
+   an event's or a reminder's dot). The months take 4 columns, 3 or 2 as the pane narrows; the cells' height is set so the twelve fit the pane (yrDraw), 18px at least, then it scrolls.
+   A day's click is the calendar's; a month's name opens the calendar on that month. The head is the Timeline's: year pills, the plan's name, its four figures (PTO-440). */
+@media screen { body.yron .main { overflow: hidden; padding: 0; scrollbar-gutter: auto; } body.yron .main > :not(#yrsec) { display: none; } }
+.yrv { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 2px 14px 14px; outline: none; } .yrv:focus-visible { box-shadow: inset 0 0 0 2px var(--focus); }
+.yrc { display: grid; grid-template-columns: repeat(var(--yc, 4), minmax(0, 1fr)); gap: 12px 20px; }
+.yrm { min-width: 0; } .yrmt { display: block; padding: 0 0 4px; border: none; background: none; font: 700 15px/1.2 var(--f-display); color: var(--ink); text-align: left; cursor: pointer; }
+.yrg { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: 14px repeat(6, var(--ych, 22px)); gap: 2px; }
+.yrg b { font: 600 10px/14px var(--f-data); color: var(--muted); text-align: center; }
+.yd { position: relative; display: flex; align-items: center; justify-content: center; min-width: 0; border: 1px solid var(--line); border-radius: 3px; background: var(--surface); font: 500 11px/1 var(--f-data); font-style: normal; font-variant-numeric: tabular-nums; color: var(--ink); cursor: pointer; }
+.yd.off { background: repeating-linear-gradient(135deg, var(--off) 0 4px, var(--off-hatch) 4px 6px); border-color: var(--off-hatch); color: var(--muted); }
+.yd.legal { background: var(--c-legal); border-color: var(--c-legal); color: var(--legal-ink); } .yd.pto { background: var(--pto); border-color: var(--pto); color: var(--pto-ink); font-weight: 700; }
+.yd.part { background: color-mix(in srgb, var(--pto) 16%, var(--surface)); border: 2px solid var(--pto); } .yd.pre { background: color-mix(in srgb, var(--pre) 38%, var(--surface)); border: 2px solid var(--pre); } .yd.leave { background: color-mix(in srgb, var(--leave) 30%, var(--surface)); border: 2px solid var(--leave); }
+.yd.ov { background: var(--ovr); border-color: var(--ovr-ed); color: var(--ovr-on); }
+.yd.str::after { content: ""; position: absolute; left: -1px; right: -1px; bottom: -1px; height: 3px; background: var(--streak); border-radius: 0 0 3px 3px; pointer-events: none; }
+.yd.mk::before { content: ""; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: var(--c-legal); } .yd.mk.pers::before { background: var(--c-personal); }
+.yd.past { opacity: .45; } .yd.today { box-shadow: inset 0 0 0 2px var(--ink); } .yd.kf { outline: 2px solid var(--focus); outline-offset: 1px; z-index: 1; }
+@media (hover: hover) { .yd:hover { outline: 2px solid var(--ink); outline-offset: 0; z-index: 1; } .yrmt:hover { text-decoration: underline; text-underline-offset: 3px; } }
+.yr .tlh .tls { margin-left: 6px; }
 .tlh { flex: none; display: flex; align-items: center; gap: 6px 16px; flex-wrap: wrap; padding: 10px 14px; }
-.tlh .ypills { display: flex; gap: 6px; margin: 0; } .tlh .ypills button { padding-inline: 12px; } .tlh .ypills:empty { display: none; } .tlh .tlz { margin-left: auto; } .tlh .tlz button:first-child, .tlh .tlz button:last-child { padding-inline: 0; width: 26px; } .tlh .ypills button:disabled { opacity: .4; cursor: default; }
+.tlh .ypills { display: flex; gap: 6px; margin: 0; } .tlh .ypills button { padding-inline: 12px; } .tlh .ypills:empty { display: none; } .tlh .tlpl button { max-width: 9em; overflow: hidden; text-overflow: ellipsis; } .tlh .ypills:not(:empty) + .tlpl { margin-left: 14px; }   /* PTO-441 (chat 94): more room after a year pill */   /* PTO-441 (Lief, chat 94): each plan on or off here, as in Compare */ .tlh .tlz { margin-left: auto; } .tlh .tlz button:first-child, .tlh .tlz button:last-child { padding-inline: 0; width: 26px; } .tlh .ypills button:disabled { opacity: .4; cursor: default; }
 /* a plan's line of figures: it stays at the window's left while the year moves under it */
 .tlp { position: sticky; left: 0; z-index: 4; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; padding: 4px 14px; background: var(--surface); border-block: 1px solid var(--line); }
 .tlp .nm { font: 700 15px/1.3 var(--f-display); max-width: 10em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -986,6 +1032,9 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .tldn { display: flex; align-items: center; gap: 12px; flex: 1 1 0; min-width: 0; height: 20px; align-self: center; overflow: hidden; } .dn { --tc: var(--c-legal); display: inline-flex; align-items: center; gap: 5px; min-width: 0; font-size: 13px; font-weight: 700; white-space: nowrap; } .dn.un { --tc: var(--unsel); } .dn.pers { --tc: var(--c-personal); } .dn.pre { --tc: var(--pre); } .dn.leave { --tc: var(--leave); } .dn.part { --tc: var(--pto); }
 .dn .m { flex: none; display: grid; place-items: center; color: var(--tc); } .dn .m .i { width: 14px; height: 14px; } .dn .m:empty { width: 8px; height: 8px; border-radius: 50%; background: var(--tc); }
 .dn .t { overflow: hidden; text-overflow: ellipsis; }
+/* PTO-428 (Lief, chat 94): a holiday's name that leads to its PTO Maxxer card reads as the plan name button (button.nm): ink, underlined on hover. The card it opens wears the focus outline for a moment. */
+button.dn { padding: 0; border: none; background: none; color: var(--ink); font-family: inherit; cursor: pointer; } @media (hover: hover) { button.dn:hover .t { text-decoration: underline; text-underline-offset: 3px; } }
+.sug.seek { outline: 2px solid var(--focus); outline-offset: 2px; transition: outline-color .4s; }
 .tlx { flex: 0 1 auto; min-width: 0; font-size: 13px; font-weight: 700; color: var(--warn); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tldt { min-width: 96px; font: 700 15px/1.2 var(--f-display); white-space: nowrap; }
 /* the header's toggle: what the calendar's pane shows. The icon pair's box with words, the choice in the selected fill (pattern 47) */
@@ -998,8 +1047,8 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .tlv.tall { touch-action: pan-x pan-y; } .tlv { cursor: pointer; } .tlv.grab { cursor: grabbing; } .tlv:focus-visible { outline-offset: -3px; }
 .tlc { position: relative; display: flow-root; overflow: clip; } .tlc section { position: relative; } .tlc section > svg { position: absolute; left: 0; top: 0; display: block; pointer-events: none; } .tlc .tldf { position: absolute; } .tlc section > svg .tlhill { pointer-events: auto; } .tlc ol, .tlc ul { list-style: none; margin: 0; padding: 0; }
 .tlmt { position: absolute; padding-left: 11px; font-size: 12px; line-height: 16px; color: var(--muted); white-space: nowrap; }   /* a month's totals, under the plan's figures */
-.tlmo { position: absolute; top: 0; bottom: 0; box-sizing: border-box; border-left: 1px solid var(--line); } .tlmo:nth-child(even), .tlmn:nth-child(even) { background: color-mix(in srgb, var(--surface) 62%, transparent); }
-.tlmh, .tlp { cursor: default; } .tlmh { position: sticky; top: 0; z-index: 2; background: var(--bg); } .tlmn { position: absolute; top: 0; bottom: 0; box-sizing: border-box; padding: 8px 0 0 10px; border-left: 1px solid var(--line); font: 700 15px/1.2 var(--f-display); white-space: nowrap; overflow: hidden; } .tlmn.s { padding-left: 5px; font-size: 13px; }
+.tlmo { position: absolute; top: 0; bottom: 0; box-sizing: border-box; border-left: 1px solid color-mix(in srgb, var(--muted) 18%, var(--line)); }   /* PTO-453 (Lief, chat 94): lines only, no fill on every second month (until v2.0.41); a shade over --line, fainter than the selector line (45% muted at v2.0.42) */
+.tlmh, .tlp { cursor: default; } .tlmh { position: sticky; top: 0; z-index: 2; background: var(--bg); } .tlmn { position: absolute; top: 0; bottom: 0; box-sizing: border-box; padding: 8px 0 0 10px; border-left: 1px solid color-mix(in srgb, var(--muted) 18%, var(--line)); font: 700 15px/1.2 var(--f-display); white-space: nowrap; overflow: hidden; } .tlmn.s { padding-left: 5px; font-size: 13px; }
 .tlmo:first-child, .tlmn:first-child { border-left: none; }
 .tlday { stroke: none; fill: var(--surface); } .tlday.w { stroke: var(--line); stroke-width: 1; } .tlday.o { fill: var(--off-hatch); } .tlday.h { fill: var(--c-legal); } .tlday.p { fill: var(--pto); } .tlday.e { fill: var(--pre); } .tlday.l { fill: var(--leave); } .tlday.h.un, .tlday.m.ev.un { fill: var(--unsel); } .tlday.m.ev { fill: var(--c-legal); } .tlday.m.pers { fill: var(--c-personal); } .tlday.past { opacity: .45; }
 .tlhill { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); transition: transform .7s cubic-bezier(.2, .8, .25, 1); } .tlhill.in { transform: none; }
@@ -1016,7 +1065,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .tlnow { position: absolute; z-index: 3; top: 0; bottom: 0; left: 0; transform: translateX(var(--tx, 0)); width: 1px; background: var(--ink); opacity: .45; pointer-events: none; will-change: transform; } .tldot { position: absolute; z-index: 3; left: -5px; width: 11px; height: 11px; border-radius: 50%; background: var(--ink); border: 2px solid var(--bg); box-sizing: border-box; pointer-events: none; transform: translateX(var(--tx, 0)); }
 .tls .st.ov .n { padding: 0 4px; border-radius: 4px; background: var(--ovr); color: var(--ovr-on); }
 /* PTO-440 (Lief, chat 93): the day's figures beside the selector line, kept quiet: small, muted, no box */
-.tltag { position: absolute; left: 0; z-index: 1; transform: translateX(calc(var(--tx, 0px) + 7px)); font-size: 11px; font-weight: 500; line-height: 14px; color: var(--muted); white-space: nowrap; pointer-events: none; } .tltag.lf { transform: translateX(calc(var(--tx, 0px) - 7px - 100%)); }
+.tltag { position: absolute; left: 0; z-index: 3; padding: 0 3px; border-radius: 3px; background: var(--bg); transform: translateX(calc(var(--tx, 0px) + 7px)); font-size: 11px; font-weight: 500; line-height: 14px; color: var(--muted); white-space: nowrap; pointer-events: none; } .tltag.lf { transform: translateX(calc(var(--tx, 0px) - 7px - 100%)); }
 .tltag b { font-weight: 600; font-variant-numeric: tabular-nums; } .tltag.ov b:last-child { padding: 0 3px; border-radius: 3px; background: var(--ovr); color: var(--ovr-on); } .tlv.onbar .tltag { opacity: 0; }
 button.nm { padding: 0; border: none; background: none; color: var(--ink); text-align: left; cursor: pointer; } @media (hover: hover) { button.nm:hover { text-decoration: underline; text-underline-offset: 3px; } } .tlp .n { text-align: right; }
 @container (max-width: 720px) { .tlp { padding: 4px 12px; column-gap: 12px; } .tls { column-gap: 12px; } .tls .st { gap: 4px; } }
@@ -1214,7 +1263,10 @@ body.multi .strip > .panel, body.multi .pane > * { opacity: .4; }
 </defs></svg>
 <div class="wrap">
   <header class="mast">
-    <div class="brand"><h1 id="title"><a href="/" id="title-a" title="Reload the page">PTO Maxxer</a></h1></div>   <!-- PTO-346 (chat 73): no version label on the page -->
+    <div class="brand"><h1 id="title"><a href="/" id="title-a" title="Reload the page">PTO Maxxer</a></h1>
+      <!-- PTO-434 (Lief, chat 94): Basic and Advanced. The page opens in Basic; the choice is kept in this browser. Basic shows the plan's core: PTO Balance with Auto Maxxer under it, the days not worked, the holiday list, PTO Results and the calendar of the window's first year -->
+      <div class="vtog mtog" id="mtog" role="group" aria-label="Mode"><button type="button" id="md-b" data-w="Basic" aria-pressed="true" title="The plan's core on one screen: your PTO, Auto Maxxer, your days off, holidays and the calendar">Basic</button><button type="button" id="md-a" data-w="Advanced" aria-pressed="false" title="Everything: carryover, accruals, hours, other shifts, states, events, reminders, the Timeline and Compare">Advanced</button></div>
+      <span class="advn" id="adv-n" role="status" hidden>Advanced settings in use</span></div>   <!-- PTO-346 (chat 73): no version label on the page -->
     <!-- PTO-388 (Lief, chat 84): Country in the header; the state field left it for Employer Holidays at PTO-415 -->
     <div class="mreg" id="mreg">
       <div class="cbox" id="ctbox"><input type="text" id="ctry" role="combobox" aria-expanded="false" aria-controls="ctry-list" aria-autocomplete="list" aria-label="Country: type or pick" autocomplete="off" spellcheck="false" value="United States" title="Country. Only the United States is available now"><span class="cchev" aria-hidden="true"></span>
@@ -1327,8 +1379,13 @@ body.multi .strip > .panel, body.multi .pane > * { opacity: .4; }
         </details>
         </div>
         </details>
+      <!-- PTO-434 (Lief, chat 94): in Basic, Auto Maxxer is a box of its own in the settings row: its four strategies, all days used; in Advanced it is in the Planner tab as before -->
+      <details class="panel" id="p-amx" open>
+        <summary><h2 class="ph"><span class="pht" data-tip="Pick a strategy and Auto Maxxer places your PTO days for you, all of them; pick it again to undo."><span id="h-amx">Auto Maxxer</span></span></h2></summary>
+        <div class="amxb" id="amx-b"></div>
+      </details>
       <details class="panel" id="p-sched" open>
-        <summary><h2 class="ph"><span class="pht" data-tip="Select the days you _don't_ work"><span id="h-sched">Days you <u>don't</u> work</span></span><span class="sctl phr"><button type="button" class="swapwk" id="swapwk" title="Swap the two weeks" aria-label="Swap the two weeks">&#8645;</button><button type="button" class="sdef" id="sdef" title="Put Your Schedule back to the schedule the page opens with">Reset</button></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht" data-tip="Select the days you _don't_ work"><span id="h-sched">Your Schedule</span></span><span class="sctl phr"><button type="button" class="swapwk" id="swapwk" title="Swap the two weeks" aria-label="Swap the two weeks">&#8645;</button><button type="button" class="sdef" id="sdef" title="Put Your Schedule back to the schedule the page opens with">Reset</button></span></h2></summary>
         <div class="week" id="week"></div>
         <div class="week week2" id="week2" hidden></div>
         <details class="oshift" id="oshift">
@@ -1363,6 +1420,7 @@ body.multi .strip > .panel, body.multi .pane > * { opacity: .4; }
         <div class="pkgs calcp" role="group" aria-label="Print"><button type="button" id="calc-hr" aria-haspopup="dialog" title="The request to send HR, to copy or print">HR Request</button><button type="button" id="calc-me" aria-haspopup="dialog" title="Each break: its dates, its PTO days and its events, to copy or print">Detailed Plan</button></div>   <!-- PTO-400 (Lief, chat 87): out of the Print menu -->
       </details>
   </div>
+  <div class="sdots" id="sdots" role="group" aria-label="Settings boxes" hidden></div>   <!-- PTO-434 (Lief, chat 94): while the settings row scrolls sideways, a dot a box; the box in view is filled -->
 
   <p class="multin mph" id="multi-p" hidden></p>   <!-- PTO-433: the note on a phone, in the settings row's place -->
   <div class="desk">
@@ -1474,11 +1532,17 @@ body.multi .strip > .panel, body.multi .pane > * { opacity: .4; }
             <span id="lg-pay"><span class="pbag"><svg class="i" aria-hidden="true"><use href="#i-moneybag"/></svg></span>Payday</span>
           </div>
         </div>
-        <button class="cmpb" id="key-b" type="button" aria-expanded="false" aria-controls="keypop" title="Calendar Legend">Legend</button>
+        <div class="kfr"><div class="vtog calv fspan" id="fspan" role="group" aria-label="Calendar span"><button type="button" data-v="m" data-w="Months" aria-pressed="true" title="The calendar month by month">Months</button><button type="button" data-v="y" data-w="Year" aria-pressed="false" title="The whole year on one screen: twelve small months with your breaks">Year</button></div>   <!-- PTO-341 (Lief, chat 94): the calendar's span, floating beside Legend, Advanced only (a head bar over the calendar at v2.0.42 and v2.0.43) -->
+        <button class="cmpb" id="key-b" type="button" aria-expanded="false" aria-controls="keypop" title="Calendar Legend">Legend</button></div>
       </div>
       <!-- PTO-048 (Lief, chat 91): the Timeline, in the calendar's place while the header's toggle reads Timeline (a window until v2.0.27). The head holds controls only; each plan's figures stand in a line of its own over its track (#tl-p) -->
+      <!-- PTO-341 (Lief, chat 94): the whole year on one screen, twelve small months in the calendar's marks, in the calendar's place while the header's toggle reads Year -->
+      <section class="tl yr" id="yrsec" aria-label="The year" hidden>
+        <div class="tlh"><div class="ypills calv" role="group" aria-label="Calendar span"><button type="button" data-v="m" aria-pressed="false" title="The calendar month by month">Months</button><button type="button" data-v="y" aria-pressed="true" title="The whole year on one screen: twelve small months with your breaks">Year</button></div><div class="ypills" id="yr-yp" role="group" aria-label="Year"></div><span class="tldt" id="yr-nm"></span><div class="tls" id="yr-sum"></div></div>
+        <div class="yrv" id="yr-v" tabindex="0" role="region" aria-label="The year's months. The arrow keys move along the days, Enter takes the day as PTO or gives it back."><div class="yrc" id="yr-c"></div></div>
+      </section>
       <section class="tl" id="tlsec" aria-label="Timeline" hidden>
-        <div class="tlh"><div class="ypills" id="tl-yp" role="group" aria-label="Year"></div><span class="tldt" id="tl-date"></span><div class="tldn" id="tl-names"></div><span class="tlx" id="tl-exp" role="status"></span><div class="ypills tlz" role="group" aria-label="Zoom"><button type="button" id="tl-out" aria-label="Zoom out" title="Show more of the year (the mouse wheel, a pinch, or the - key)">&minus;</button><button type="button" id="tl-3" title="Three months across the window">3 Months</button><button type="button" id="tl-12" title="The whole year in the window">Year</button><button type="button" id="tl-in" aria-label="Zoom in" title="Show fewer days, larger (the mouse wheel, a pinch, or the + key)">+</button></div></div>
+        <div class="tlh"><div class="ypills tlpl" id="tl-pl" role="group" aria-label="Plans on the Timeline"></div><span class="tldt" id="tl-date"></span><div class="tldn" id="tl-names"></div><span class="tlx" id="tl-exp" role="status"></span><div class="ypills tlz" role="group" aria-label="Zoom"><button type="button" id="tl-out" aria-label="Zoom out" title="Show more of the year (the mouse wheel, a pinch, or the - key)">&minus;</button><button type="button" id="tl-3" title="Three months across the window">3 Months</button><button type="button" id="tl-12" title="The whole year in the window">Year</button><button type="button" id="tl-in" aria-label="Zoom in" title="Show fewer days, larger (the mouse wheel, a pinch, or the + key)">+</button></div></div>
         <div class="tlv" id="tl-view" tabindex="0" role="region" aria-label="Timeline of the year. The arrow keys move along the days, Enter takes the day as PTO or gives it back, plus and minus zoom."><div class="tlc" id="tl-c"></div></div>
       </section>
     </main>
@@ -1548,7 +1612,7 @@ const META={"years": [2027, 2028], "leadIn": {"i": -1, "name": "New Year's Eve"}
 // PTO-009: three scenarios and the theme are kept in this browser's localStorage. Nothing leaves the browser.
 // Several years in a row (META.years); day numbers count from Jan 1 of the first. Lead-in day before, lead-out days after: view only.
 // PTO-205: the publish label, written in by build/scripts/assemble.py from PTO_LABEL (tools/publish-prep). A build without one, the page test included, reads "dev".
-const BUILD_RAW = "v2.0.39", BUILD = BUILD_RAW[0] === "/" ? "dev" : BUILD_RAW;   // PTO-346: not shown on the page; publish-prep and tools/deploy check the label here
+const BUILD_RAW = "v2.0.44", BUILD = BUILD_RAW[0] === "/" ? "dev" : BUILD_RAW;   // PTO-346: not shown on the page; publish-prep and tools/deploy check the label here
 const YEARS = META.years, YEAR = YEARS[0], YLAST = YEARS[YEARS.length - 1];
 const D0 = new Date(YEAR, 0, 1);
 const NDAYS = Math.round((new Date(YLAST + 1, 0, 1) - D0) / 864e5), LEADOUT = META.leadOut;
@@ -2466,7 +2530,9 @@ function viewChanged() {
 // view by scrolling its own pane up or down; the native scrollIntoView would also slide the row to that pane. From 901px it is the native call.
 const NARROW = matchMedia("(max-width: 900px)");
 let TLON = false;   // PTO-048 (Lief, chat 91): the Timeline stands in the calendar's place (setView)
+let YRON = false; const YR = { y: null, f: null, q: 0, top: null, want: false };   // PTO-341 (Lief, chat 94): Year stands in the calendar's place (setYr)
 function see(el, o = {}) {
+  if (YRON && el && $("year").contains(el)) return;   // PTO-341: the whole year is on screen already
   if (TLON && el && $("year").contains(el)) { if (el.dataset.i) { TL.go = +el.dataset.i; tlSync(); } else TL.top = 0; return; }   // a day asked for shows on the Timeline
   if (!el) return; const sc = NARROW.matches && el.closest(".main, .pane"); if (!sc) return el.scrollIntoView(o);
   const r = el.getBoundingClientRect(), b = sc.getBoundingClientRect(), pad = parseFloat(getComputedStyle(sc).paddingTop) || 0;
@@ -2695,12 +2761,29 @@ const usNone = () => { US_CAL.clear(); for (const h of BANK) { S.bank[h.id] = fa
 // time, fixed so the box's scrolling does not cut them: placeDrops() sets each box's --dt, --dl, --dw and --dh. Escape or a click
 // outside closes the open one; a sideways scroll of the row or a resize places it again.
 function placeDrops() {   // PTO-395 (Lief, chat 87): a drop hangs from its box's foot, 1px wider each side, inside one blue outline with it
+  let tabPath = null;
   for (const b of $("strip").children) { const r = b.getBoundingClientRect(), t = r.bottom - 1;
   b.style.setProperty("--dt", t + "px"); b.style.setProperty("--dl", r.left - 1 + "px"); b.style.setProperty("--dw", r.width + 2 + "px"); b.style.setProperty("--dh", Math.max(160, innerHeight - t - 16) + "px");
-  const o = b.querySelector(".folds3 > details[open] > summary"); if (o) { const q = o.getBoundingClientRect(), v = getComputedStyle(b), p = parseFloat(v.getPropertyValue("--tabx")) || 0; b.style.setProperty("--tx", q.left - p - r.left - 1 + "px"); b.style.setProperty("--tw", Math.abs(q.bottom + 10 - r.bottom) < 4 ? q.width + 2 * p - 4 + "px" : "0px"); } } }   // PTO-449: the gap of the line over the drop, under its label's tab; none while the box is scrolled and the tab is not at its foot
+  const o = b.querySelector(".folds3 > details[open] > summary"); if (o) { const q = o.getBoundingClientRect(), v = getComputedStyle(b), p = parseFloat(v.getPropertyValue("--tabx")) || 0, d = o.parentNode.querySelector(".drop")?.getBoundingClientRect(), foot = d && Math.abs(q.bottom + 10 - r.bottom) < 4;
+    // PTO-449: the gap of the line over the drop, under its label's tab; none while the box is scrolled and the tab is not at its foot. PTO-455 (Lief, chat 94): the gap is the tab's width and the two
+    // curved joins' (6px each side), measured from the drop's own left edge; --lb is from the label's foot to the line's foot, where the joins end (2px off and 4px over until v2.0.40)
+    // A tab within 16px of the drop's edge (Carryover at the left, Hours at the right) is drawn flush with it: its side runs straight down into the drop's edge, with no curve (a hook there until v2.0.41)
+    const dl = d ? d.left : r.left - 1, dr = d ? d.right : r.right + 1, tl = q.left - p, tr = q.right + p, fl = foot && tl - dl < 16, fr = foot && dr - tr < 16, gl = fl ? dl : tl - 6, gr = fr ? dr : tr + 6;
+    b.style.setProperty("--tx", gl - dl + "px"); b.style.setProperty("--tw", foot ? gr - gl + "px" : "0px"); b.classList.toggle("tabft", !!foot); b.classList.toggle("tabfl", fl); b.classList.toggle("tabfr", fr);
+    if (foot) { tabPath = { d, q, tl: fl ? dl : tl, tr: fr ? dr : tr, fl, fr }; } } }
+  tabDraw(tabPath); }
+// PTO-455 (Lief, chat 94): the open tab, its two joins and the line over the drop are one stroke of one SVG path, fixed over the page, so nothing has to meet at the joins.
+// Until v2.0.42 they were three pieces (the label's border, the drop's top line, two quarter rings) placed from fractional positions: they met at 100% zoom and drifted apart
+// by a pixel or two at other display scales. Its points are rounded to the screen's own pixels. A tab within 16px of the drop's edge is flush with it: no join on that side.
+function tabDraw(t) { let g = $("tabo"); if (!g) { g = document.createElementNS("http://www.w3.org/2000/svg", "svg"); g.id = "tabo"; g.setAttribute("aria-hidden", "true"); document.body.appendChild(g); }
+  if (!t) { g.style.display = "none"; return; } const k = devicePixelRatio || 1, px = v => Math.round(v * k) / k, R = 8, r = 6, { d, q } = t;
+  const x0 = px(d.left), x1 = px(d.right), y0 = px(d.top + 1), xl = px(t.tl + 1), xr = px(t.tr - 1), yt = px(q.top - 6), top = yt - 2;
+  const L = t.fl ? `M${xl} ${y0 + 1}` : `M${x0} ${y0}H${xl - R}A${R} ${R} 0 0 0 ${xl} ${y0 - R}`, Rt = t.fr ? `V${y0 + 1}` : `V${y0 - R}A${R} ${R} 0 0 0 ${xr + R} ${y0}H${x1}`;
+  g.style.cssText = `display:block;left:${x0}px;top:${top}px;width:${x1 - x0}px;height:${y0 + 2 - top}px`; g.setAttribute("viewBox", `${x0} ${top} ${x1 - x0} ${y0 + 2 - top}`);
+  g.innerHTML = `<path d="${L}V${yt + r}A${r} ${r} 0 0 1 ${xl + r} ${yt}H${xr - r}A${r} ${r} 0 0 1 ${xr} ${yt + r}${Rt}"/>`; }
 { const ST_ = $("strip"), openDrops = () => [...ST_.querySelectorAll(".oshift[open], .lfold[open]")];
   for (const sm of ST_.querySelectorAll(":scope > .panel > summary")) sm.addEventListener("click", ev => ev.preventDefault());
-  ST_.addEventListener("toggle", ev => { const d = ev.target; if (!d.open || !d.matches?.(".oshift, .lfold")) return; for (const o of openDrops()) if (o !== d) o.open = false; placeDrops(); }, true);
+  ST_.addEventListener("toggle", ev => { const d = ev.target; if (!d.matches?.(".oshift, .lfold")) return; if (d.open) for (const o of openDrops()) if (o !== d) o.open = false; placeDrops(); }, true);   // a close too: the tab's outline goes
   document.addEventListener("pointerdown", ev => { for (const o of openDrops()) if (!o.closest(".panel").contains(ev.target)) o.open = false; });   // PTO-391, PTO-399 (Lief, chats 84, 87): work in a drop's own box keeps it open
   document.addEventListener("keydown", ev => { if (ev.key !== "Escape") return; const o = openDrops(); if (!o.length) return; for (const d of o) { d.open = false; d.querySelector("summary").focus(); } });
   ST_.addEventListener("scroll", placeDrops, { passive: true, capture: true });   // a box's own scroll too
@@ -2989,6 +3072,34 @@ function dayPick(i, gh) { selDay = i;   // a day pressed, on the calendar or on 
   if (!gh && (isWork(i) || PTO.has(i))) ptoChanged();
   else { refreshYear(); renderDetail(); renderSum(); }   // the tab stays where it is (Lief, chat 58)
 }
+
+// ---------- PTO-434 (Lief, chat 94): Basic and Advanced ----------
+// The page opens in Basic; the choice is kept in this browser (MODE_KEY). Basic is a view: every setting keeps applying, and settings made in Advanced that it hides are named
+// by a quiet notice beside the toggle (advUsed). Basic shows the window's first year alone: the years Calendar View had are put back on leaving it (BAS). Auto Maxxer's strategies
+// move into a box of their own in the settings row (#p-amx, #amx-b) and back; their day count is not shown, all days unless Advanced set another. The left pane, the Timeline, Year and Compare are Advanced.
+const MODE_KEY = "pto-planner.mode.v1"; let BASIC = false; const BAS = { ys: null, yf: null };
+const ADV = [["week2", "Other Shifts"], ["rot", "Other Shifts"], ["carry", "Carryover"], ["useBy", "Carryover"], ["pin", "Accruals"], ["hrs", "Hours"], ["part", "Hours"], ["hunit", "Hours"], ["start", "Calendar View"],
+  ["mand", "Blackout Dates"], ["pre", "Pre-approved PTO"], ["pers", "Personal Reminders"], ["cal.st", "State holidays"], ["cal.sd", "State holidays"], ["cal.leaf", "Events"], ["cal.ev", "Events"], ["cal.uh", "Events"], ["cal.uc", "Events"], ["auto.n", "Auto Maxxer's day count"]];
+function advUsed() { if (!SCN_DEFAULT) return []; const d = JSON.parse(SCN_DEFAULT), n = snapshot(), at = (o, k) => k.split(".").reduce((v, q) => v == null ? v : v[q], o), out = [];
+  for (const [k, w] of ADV) if (JSON.stringify(at(n, k) ?? null) !== JSON.stringify(at(d, k) ?? null) && !out.includes(w)) out.push(w); return out; }
+function paintMode() { $("md-b").setAttribute("aria-pressed", BASIC); $("md-a").setAttribute("aria-pressed", !BASIC); const u = BASIC ? advUsed() : [], e = $("adv-n");
+  e.hidden = !u.length; e.title = u.length ? `Set in Advanced and still applied here: ${u.join(", ")}.` : ""; }
+function setMode(basic, keep = true) { const B = document.body.classList;
+  if (basic !== BASIC) { BASIC = basic;
+    if (basic) { if (TLON) setView(false); if (YRON) { setYr(false); YR.want = true; }
+      if (ST === null) { BAS.ys = [...YS]; BAS.yf = Object.fromEntries(Object.entries(YF).map(([k, v]) => [k, [...v]])); const y0 = YEARS[0]; if (!(YS.size === 1 && YS.has(y0) && Object.values(YF).every(v => v.size === 1 && v.has(y0)))) { viewYears([y0]); viewChanged(); } }
+      $("amx-b").append($("au-strat")); }
+    else { $("au-ns").before($("au-strat"));
+      if (BAS.ys && ST === null) { viewYears(BAS.ys); for (const k in BAS.yf) { YF[k].clear(); BAS.yf[k].forEach(y => YF[k].add(y)); } viewChanged(); } BAS.ys = BAS.yf = null; if (YR.want) setYr(true); }
+    B.toggle("basic", basic); paintPanes(); if (NARROW.matches) goPane("cal", true); requestAnimationFrame(sdots); }
+  paintMode(); if (keep) try { localStorage.setItem(MODE_KEY, basic ? "basic" : "adv"); } catch (e) {} }
+// PTO-434 (Lief, chat 94): the dots under the settings row while it scrolls sideways: one a box shown, the box whose left edge is nearest the row's own filled; a press brings its box in
+function sdots() { const st = $("strip"), e = $("sdots"), bx = [...st.children].filter(b => b.offsetParent !== null), on = st.scrollWidth > st.clientWidth + 2; e.hidden = !on; if (!on) return;
+  const pad = parseFloat(getComputedStyle(st).paddingLeft) || 0, k = bx.reduce((m, b, j) => Math.abs(b.offsetLeft - pad - st.scrollLeft) < Math.abs(bx[m].offsetLeft - pad - st.scrollLeft) ? j : m, 0), at = st.scrollLeft + st.clientWidth >= st.scrollWidth - 2 ? bx.length - 1 : k;
+  if (e.childElementCount !== bx.length) e.innerHTML = bx.map(b => `<button type="button" aria-label="${esc(b.querySelector("h2")?.textContent.trim() || "Box")}"></button>`).join("");
+  [...e.children].forEach((d, j) => { d.setAttribute("aria-current", j === at); d.onclick = () => st.scrollTo({ left: bx[j].offsetLeft - pad, behavior: "smooth" }); }); }
+$("strip").addEventListener("scroll", () => requestAnimationFrame(sdots), { passive: true }); addEventListener("resize", () => requestAnimationFrame(sdots));
+$("md-b").addEventListener("click", () => setMode(true)); $("md-a").addEventListener("click", () => setMode(false));
 
 // ---------- PTO-050 (Lief, chat 88): part days ----------
 // In Hours, a right click on a workday from today on (the menu key, or a press and hold on a phone) opens the hours of that day: a count
@@ -3863,7 +3974,7 @@ function tlData(y) {   // what one plan shows in a year
   const cls = new Map(), fr = new Map(), pm = Array(12).fill(0), cum = new Map(), ov = new Set(), hm = S.hrs.on ? dayLen() : 1, ub = balance()[y], ut = loseSays(ub); let n = 0;
   for (let i = y0; i < y1; i++) { cls.set(i, PTO.has(i) ? "p" : PRE.has(i) ? "e" : holAt(i) ? "h" : MAND.has(i) ? "l" : dayOff(i) ? "o" : "w"); if (PTO.has(i)) fr.set(i, 1); else if (PART.has(i)) fr.set(i, PART.get(i).h / lenOf(i));
     if (over(i)) ov.add(i); if (brk.some(x => i >= x.a && i <= x.b)) n++; cum.set(i, n); pm[dateOf(i).getMonth()] += dayFrac(i); }   // cum: days off in breaks so far
-  return { y, y0, y1, brk, free, over: i => ov.has(i), rem: ub.rem, ob: Math.max(0, RN(-ub.left)), cls, fr, pm, cum, hrs: S.hrs.on, show: v => numShow(v * hm), ub: ut ? { i: ub.day, t: ut, s: loseAmt(ub), tip: `${useSays(y, ub)}. PTO on or before that day uses the carryover first.` } : null,
+  return { y, y0, y1, brk, free, over: i => ov.has(i), rem: ub.rem, used: RN(ub.used + ub.pre), tot: RN(ub.rem + ub.used + ub.pre), cls, fr, pm, cum, hrs: S.hrs.on, show: v => numShow(v * hm), ub: ut ? { i: ub.day, t: ut, s: loseAmt(ub), tip: `${useSays(y, ub)}. PTO on or before that day uses the carryover first.` } : null,
     part: [...PART.keys()].filter(i => !PTO.has(i) && i >= y0 && i < y1).map(i => [i, hrTxt(PART.get(i).h)]), marks: tlMarks(y0, y1), sel: i => brk.some(x => i >= x.a && i <= x.b), AC, pto: nd(ptoDays().filter(i => yearOf(i) === y).reduce((n, i) => n + dayFrac(i), 0)), off: brk.reduce((n, x) => n + x.n, 0) }; }
 // PTO-040 (Lief, chat 92): the plans the Timeline shows, each as tlData gives it: the one the page works on, with the others that are on beside it. Another plan's state is put in
 // place unseen, read, and the page's own put back, all before anything else runs; what was read is kept until that plan or the year changes.
@@ -3910,22 +4021,23 @@ function tlTrack(D, W, X, top, hill, rowsUp, foot) {   // one plan's line and it
   return { svg: hills + cells, up, base, h: base + 4 + TL_LINE + foot }; }
 const tlMin = () => $("tl-view").clientWidth / (TL.b - TL.a + 1), tlMax = () => $("tl-view").clientWidth / (NARROW.matches ? 62 : 92);   // the whole year; three months (two on a phone)
 const tlSt = (n, w, c = "") => `<span class="st ${c}"><span class="n">${n}</span><span class="l">${w}</span></span>`;
-// The Plan subheader (PTO-440, Lief, chat 93): PTO Days in the plan, PTO Left on the day the line stands on, PTO Remaining at the year's end as PTO Balance reads it, Breaks, Over Balance. The days off, the
-// ratio and the long weekends are in its hover. While several plans are on the name is a button: that plan alone.
+// The Plan subheader (PTO-440, Lief, chat 93; his order at v2.0.40, 'Total' gone at v2.0.41): PTO Available (Available, plus Carryover while it is on, as PTO Balance's row shows them), PTO Used and PTO Remaining for
+// the year, so Total less Used is Remaining, as in PTO Balance; Remaining is shaded yellow below 0; then Breaks. The days off, the ratio and the long weekends are in its hover. While several plans are on
+// the name is a button: that plan alone.
 const tlLeft = (D, i) => D.AC.at.get(i)?.v ?? 0;
-const tlBand = (D, j, many, vw, i) => { const n = D.brk.length, u = D.hrs ? "PTO Hours" : "PTO", l = tlLeft(D, i), tip = `${D.y}: ${plural(D.off, "day")} off in breaks${D.pto ? `, ${mult(D.off, D.pto)} per PTO day` : ""}; ${plural(D.free.length, "long weekend")} with no PTO. PTO Left is on the day the line is on, PTO Remaining at the end of the year.`;
+const tlBand = (D, j, many, vw) => { const n = D.brk.length, u = D.hrs ? "PTO Hours" : "PTO", tip = `${D.y}: ${plural(D.off, "day")} off in breaks${D.pto ? `, ${mult(D.off, D.pto)} per PTO day` : ""}; ${plural(D.free.length, "long weekend")} with no PTO. ${u} Available less ${u} Used is ${u} Remaining, as in PTO Balance.`;
   return `<div class="tlp"${j ? "" : ' id="tl-p"'} style="width:${vw}px;top:${TL_MO}px">` + (many ? `<button type="button" class="nm" title="Show ${esc(D.name)} alone, to change it">${esc(D.name)}</button>` : `<span class="nm">${esc(D.name)}</span>`) + `<div class="tls"${j ? "" : ' id="tl-sum"'} title="${esc(tip)}">`
-    + tlSt(D.pto, D.pto === 1 ? "PTO Day" : "PTO Days") + `<span class="st dy${l < 0 ? " ov" : ""}"><span class="n" style="min-width:${D.hrs ? 6 : 4}ch">${D.show(l)}</span><span class="l">${u} Left</span></span>` + tlSt(D.show(D.rem), `${u} Remaining`) + tlSt(n, n === 1 ? "Break" : "Breaks") + tlSt(D.show(D.ob), D.hrs ? "Hours Over Balance" : "Over Balance", D.ob > 0 ? "ov" : "") + `</div></div>`; };
-// beside the selector line, under the plan's cells, where it covers nothing: the length of the break the day is in, and the PTO left that day (PTO-440)
+    + tlSt(D.show(D.tot), `${u} Available`) + tlSt(D.show(D.used), `${u} Used`) + tlSt(D.show(D.rem), `${u} Remaining`, D.rem < 0 ? "ov" : "") + tlSt(n, n === 1 ? "Break" : "Breaks") + `</div></div>`; };
+// beside the selector line, at its top under the plan's row (PTO-454, Lief, chat 94; under the plan's cells until v2.0.40): the length of the break the day is in, and the PTO left that day (PTO-440)
 const tlTag = (D, i) => { const x = D.brk.find(x => i >= x.a && i <= x.b), l = tlLeft(D, i), n = D.show(l); return (x ? `<b>${x.n}</b> Day Break · ` : "") + `<b>${n}</b> PTO ${D.hrs ? "Hour" : "Day"}${+n === 1 ? "" : "s"} Left`; };
 // the figures of several plans stand in columns: each part takes the width of its widest
 function tlEven(c) { const all = q => [...c.querySelectorAll(".tlp")].map(p => p.querySelector(q)).filter(Boolean), even = es => { const w = Math.max(0, ...es.map(e => e.getBoundingClientRect().width)); for (const e of es) e.style.minWidth = Math.ceil(w) + "px"; };
-  if (c.parentNode.clientWidth <= 640) return; even(all(".nm")); for (let n = 1; n <= 5; n++) { even(all(`.st:nth-child(${n}) .n`)); even(all(`.st:nth-child(${n})`)); } even(all(".tls")); }
+  if (c.parentNode.clientWidth <= 640) return; even(all(".nm")); for (let n = 1; n <= 4; n++) { even(all(`.st:nth-child(${n}) .n`)); even(all(`.st:nth-child(${n})`)); } even(all(".tls")); }
 function tlDraw(still) {
   const v = $("tl-view"), Ds = TL.Ds = tlPlans(TL.y), D = TL.D = Ds.find(x => x.k === SCN.cur), many = Ds.length > 1, { y, y0, y1 } = D; TL.y0 = y0; TL.y1 = y1; TL.a = y0; TL.b = y1 - 1;   // the year alone, edge to edge: a break that runs over its end is cut there, its label keeps its dates (Lief, chat 92)
   const lo = tlMin(), hi = Math.max(lo, tlMax()); TL.P = TL.view === "y" ? lo : TL.view === "3" ? hi : Math.min(hi, Math.max(lo, TL.P)); const P = TL.P, X = TL.X = i => (i - TL.a) * P, W = X(TL.b + 1);
-  const ly = liveYears(), vw = TL.vw = v.clientWidth, c = $("tl-c"), at = TL.r !== null && TL.r >= y0 && TL.r < y1 ? TL.r : y0, bands = Ds.map((d, j) => tlBand(d, j, many, vw, at));
-  $("tl-yp").innerHTML = ly.length > 1 ? ly.map(k => `<button type="button" data-y="${k}" aria-pressed="${k === y}">${k}</button>`).join("") : "";
+  const ly = liveYears(), vw = TL.vw = v.clientWidth, c = $("tl-c"), bands = Ds.map((d, j) => tlBand(d, j, many, vw));
+  $("tl-pl").innerHTML = SCN.list.map((L, k) => { const on = SCN.on.has(k), n = esc(scnName(k)), t = on ? SCN.on.size > 1 ? `Turn ${n} off` : `${n} is the only plan on` : `Turn ${n} on too`; return `<button type="button" data-k="${k}" aria-pressed="${on}" title="${t}">${n}</button>`; }).join("");   // PTO-441 (Lief, chat 94): a plan on or off without Compare
   $("tl-3").setAttribute("aria-pressed", P > hi - .01 && hi > lo); $("tl-12").setAttribute("aria-pressed", P < lo + .01); $("tl-in").disabled = P > hi - .01; $("tl-out").disabled = P < lo + .01; $("tl-3").textContent = NARROW.matches ? "2 Months" : "3 Months";
   { const sx = v.scrollLeft, sy = v.scrollTop; c.innerHTML = bands.join(""); if (many) tlEven(c); TL.ph = Math.max(...[...c.children].map(e => e.offsetHeight)); v.scrollLeft = sx; v.scrollTop = sy; }
   // the rows the whole year needs, the most any zoom does, are kept at every zoom, so the window holds its height. Several plans share it, two rows of labels at most each, and scroll where they do not fit
@@ -3941,8 +4053,8 @@ function tlDraw(still) {
   const g = (id, p, q) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity="${p}"/><stop offset="1" stop-opacity="${q}"/></linearGradient>`;
   c.style.width = W + "px"; c.style.height = H + "px"; c.classList.toggle("still", !!still);
   c.innerHTML = `<div aria-hidden="true">${mo}</div><div aria-hidden="true">${mt}</div><div class="tlmh" aria-hidden="true" style="height:${TL_MO}px">${mh}</div><svg class="tldf" width="0" height="0" aria-hidden="true"><defs>${g("tl-gp", 1, .72)}${g("tl-go", .5, .24)}${g("tl-gf", .26, .1)}</defs></svg>`
-    + Ds.map((d, j) => `<section data-k="${d.k}" aria-label="${esc(d.name)}" style="height:${trs[j].h}px">${bands[j]}<svg width="${W}" height="${trs[j].h}" aria-hidden="true">${trs[j].svg}${us(d, trs[j])}</svg><i class="tldot" style="top:${trs[j].base + 4 + TL_LINE / 2 - 5}px"></i><div class="tltag" style="top:${trs[j].base + 5 + TL_LINE}px"></div><ol aria-label="Breaks">${trs[j].up}</ol><ul class="sro" aria-label="Holidays, events and reminders">${[...d.marks].sort((p, q) => p[0] - q[0]).map(([i, o]) => `<li>${monDay(i)}: ${esc(o.l.map(x => x.n).join(", "))}</li>`).join("")}</ul></section>`).join("") + `<div class="tlnow" id="tl-now"></div>`;
-  if (many) tlEven(c); TL.rd = [...c.querySelectorAll(".st.dy")]; TL.tg = [...c.querySelectorAll(".tltag")];
+    + Ds.map((d, j) => `<section data-k="${d.k}" aria-label="${esc(d.name)}" style="height:${trs[j].h}px">${bands[j]}<svg width="${W}" height="${trs[j].h}" aria-hidden="true">${trs[j].svg}${us(d, trs[j])}</svg><i class="tldot" style="top:${trs[j].base + 4 + TL_LINE / 2 - 5}px"></i><div class="tltag" style="top:${TL.ph + 3}px"></div><ol aria-label="Breaks">${trs[j].up}</ol><ul class="sro" aria-label="Holidays, events and reminders">${[...d.marks].sort((p, q) => p[0] - q[0]).map(([i, o]) => `<li>${monDay(i)}: ${esc(o.l.map(x => x.n).join(", "))}</li>`).join("")}</ul></section>`).join("") + `<div class="tlnow" id="tl-now"></div>`;
+  if (many) tlEven(c); TL.tg = [...c.querySelectorAll(".tltag")];
   { const tall = v.clientHeight - TL_PB < H - 1; v.classList.toggle("tall", tall); v.classList.toggle("pan", tall || W > v.clientWidth + 1); }
   const its = c.querySelectorAll(".tlb, .tlhill"); TL.io?.disconnect(); if (still) { for (const e of its) e.classList.add("in"); return; }
   TL.io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add("in"); TL.io.unobserve(e.target); } }, { root: v, rootMargin: "200% -24px 200% 400px" }); for (const e of its) TL.io.observe(e);
@@ -3956,13 +4068,22 @@ function tlRead() { const v = $("tl-view"), mx = v.scrollWidth - v.clientWidth, 
   // the day's names, once for every plan (Lief, chat 92): blue where a plan has the day in a break, orange where none has; what only some plans hold of their own (a reminder, Blackout Dates) says whose it is
   { const N = new Map(); for (const D of TL.Ds) for (const x of D.marks.get(i)?.l || []) { const o = N.get(x.n) || { x, un: true, who: [] }; o.who.push(D.name); if (D.sel(i)) o.un = false; N.set(x.n, o); }
     const l = [...N.values()].map(o => ({ ...o, n: o.x.n + (o.x.cls !== "hol" && o.who.length < TL.Ds.length ? ` (${o.who.join(", ")})` : "") }));
-    $("tl-names").innerHTML = l.map(o => `<span class="dn ${o.x.cls}${o.un ? " un" : ""}"><span class="m">${o.x.ic ? svgIcon(o.x.ic) : ""}</span><span class="t">${esc(o.n)}</span></span>`).join(""); $("tl-names").title = l.map(o => o.n).join(", "); }
-  TL.rd.forEach((e, j) => { const D = TL.Ds[j], l = tlLeft(D, i); e.firstChild.textContent = D.show(l); e.classList.toggle("ov", l < 0); });
+    // PTO-428 (Lief, chat 94): a holiday's name is a button to its PTO Maxxer card, while one plan is on and the card is listed
+    const card = o => o.x.cls === "hol" && !many ? SUGS.find(G => !G.rest && G.at <= i && G.to >= i && !sugPast(G)) : null;
+    $("tl-names").innerHTML = l.map(o => { const G = card(o), c = `class="dn ${o.x.cls}${o.un ? " un" : ""}"`, b = `<span class="m">${o.x.ic ? svgIcon(o.x.ic) : ""}</span><span class="t">${esc(o.n)}</span>`;
+      return G ? `<button type="button" ${c} data-g="${esc(G.key)}" title="${esc(`${o.n}: its PTO Maxxer card, in the Planner tab`)}">${b}</button>` : `<span ${c}>${b}</span>`; }).join(""); $("tl-names").title = l.map(o => o.n).join(", "); }
   const x = TL.X(i) + TL.P / 2 - v.scrollLeft; TL.tg.forEach((e, j) => { const D = TL.Ds[j]; e.innerHTML = tlTag(D, i); e.classList.toggle("ov", tlLeft(D, i) < 0); e.classList.toggle("lf", x + 12 + tlW("500 11px ", e.textContent) > TL.vw); }); }   // at the line's left where the window ends
 // PTO-438 (Lief, chat 92): a press on the day the reading line stands on is a press on that day of the calendar: PTO, or no longer PTO. A year the calendar does not show is put on
 // it first, so that PTO Balance and PTO Maxxer show what was taken; with a starting date the other years stay view only, as they are there.
 // With several plans on, it is the plan whose track was pressed that takes the day: the page works on that plan from then on.
 function tlPick(k = SCN.cur) { const i = TL.r; if (i === null || i < TL.y0 || i >= TL.y1) return; if (k !== SCN.cur) { scnKeep(); scnGo(k); } if (ST === null && !YS.has(yearOf(i)) && isWork(i)) yearPick(yearOf(i)); dayPick(i, !YS.has(yearOf(i))); }
+// PTO-428 (Lief, chat 94): the PTO Maxxer card of a holiday named in the Timeline's head: the left pane opens on Planner, the card's year is shown, and the card is
+// brought into view with the focus outline for a moment; its centre takes the keyboard focus. The Timeline stays as it is (on a phone the Planner pane slides in).
+function tlCard(g) { if (document.body.classList.contains("lc")) { document.body.classList.remove("lc"); paintPanes(); } goPane("max");
+  const p = [...document.querySelectorAll(".sugs .pip")].find(p => p.dataset.g === g), c = p && p.closest(".sug"); if (!c) return;
+  for (const f of [$("p-max"), c.closest("details")]) if (f && f.tagName === "DETAILS") f.open = true;
+  c.scrollIntoView({ block: "center", behavior: "smooth" }); c.classList.remove("seek"); void c.offsetWidth; c.classList.add("seek"); clearTimeout(c.seekT); c.seekT = setTimeout(() => c.classList.remove("seek"), 1800);
+  c.querySelector(".sugc")?.focus({ preventScroll: true }); }
 const tlTo = i => { const v = $("tl-view"); v.scrollLeft = TL.X(i) + TL.P / 2 - v.clientWidth / 2; };
 // Zoom: k times closer (or a view, "3" or "y"), the day at px (from the view's left edge) keeping its place; dy: that day, where it is not the one now at px (TL.hold)
 function tlZoom(k, px, dy) { const v = $("tl-view"), at = px ?? (TL.r !== null && TL.X(TL.r) >= v.scrollLeft && TL.X(TL.r) <= v.scrollLeft + v.clientWidth ? TL.X(TL.r) - v.scrollLeft : v.clientWidth / 2), day = dy ?? (v.scrollLeft + at) / TL.P, was = TL.P;
@@ -3974,19 +4095,55 @@ function tlShow() { tlDraw(); const v = $("tl-view"); TL.mx = null; TL.swipe = f
 function tlAgain() { const v = $("tl-view"), day = TL.a + (v.scrollLeft + TL.vw / 2) / TL.P; tlDraw(true); v.scrollLeft = (day - TL.a) * TL.P - TL.vw / 2; tlRead(); }
 // The pane follows the plan: every change draws it once, in the next frame. The year changes with the years the calendar shows; a day asked for (TL.go: a
 // card's centre, a step, Day details) is brought to the middle, as on the calendar.
-const tlYear = () => { const ly = liveYears(); return ly.find(y => YF.sug.has(y)) ?? ly[0]; };
-function tlSync() { if (!TLON || TL.q) return; TL.q = requestAnimationFrame(() => { TL.q = 0; if (!TLON) return; const k = [...YF.sug].sort().join(), g = TL.go; TL.go = null;
-  let y = TL.y, fresh = y === null; if (!liveYears().includes(y) || (k !== TL.ys && !YF.sug.has(y))) y = tlYear(); if (g !== null && liveYears().includes(yearOf(g))) y = yearOf(g); TL.ys = k;
+// PTO-456 (Lief, chat 94): the Timeline has no year pills; its year is the one Calendar View (Advanced) shows, the first where it shows two. A day asked for in another year it shows (a card's centre) moves it there.
+const tlYear = () => { const ly = liveYears(); return [...YS].sort().find(y => ly.includes(y)) ?? ly[0]; }, tlYearOk = y => liveYears().includes(y) && YS.has(y);
+function tlSync() { if (!TLON || TL.q) return; TL.q = requestAnimationFrame(() => { TL.q = 0; if (!TLON) return; const k = [...YS].sort().join(), g = TL.go; TL.go = null;
+  let y = TL.y, fresh = y === null; if (!tlYearOk(y) || k !== TL.ys) y = tlYear(); if (g !== null && tlYearOk(yearOf(g))) y = yearOf(g); TL.ys = k;
   if (fresh || y !== TL.y) { TL.y = y; tlShow(); } else tlAgain();
   if (g !== null && g >= TL.y0 && g < TL.y1) { TL.mx = null; TL.swipe = false; TL.r = g; const v = $("tl-view"); v.scrollTo({ left: TL.X(g) + TL.P / 2 - v.clientWidth / 2, behavior: "smooth" }); tlRead(); } }); }
 // PTO-048 (Lief, chat 91): the header's toggle. The Timeline takes the calendar's pane (on a phone the Calendar tab, which reads Timeline); the page opens on the calendar.
-function setView(tl) { const m = document.querySelector(".main"); if (tl !== TLON) { if (tl) TL.top = m.scrollTop; TLON = tl; hrPopShut(); scnMulti(); $("key-b").getAttribute("aria-expanded") === "true" && $("key-b").click();
-    document.body.classList.toggle("tlon", tl); $("tlsec").hidden = !tl; $("vw-cal").setAttribute("aria-pressed", !tl); $("vw-tl").setAttribute("aria-pressed", tl); $("ltabs").querySelector('[data-t="cal"]').textContent = tl ? "Timeline" : "Calendar"; }
+function setView(tl) { const m = document.querySelector(".main"); if (tl && YRON) yrOff(); if (tl !== TLON) { if (tl) TL.top = YR.top ?? m.scrollTop; YR.top = null; TLON = tl; hrPopShut(); scnMulti(); $("key-b").getAttribute("aria-expanded") === "true" && $("key-b").click();
+    document.body.classList.toggle("tlon", tl); $("tlsec").hidden = !tl; paintVtog(); }
   goPane0(); if (tl) tlSync(); else m.scrollTop = TL.top || 0; }
+const paintVtog = () => { $("vw-cal").setAttribute("aria-pressed", !TLON); $("vw-tl").setAttribute("aria-pressed", TLON); $("ltabs").querySelector('[data-t="cal"]').textContent = TLON ? "Timeline" : "Calendar";
+  for (const b of document.querySelectorAll(".calv button")) b.setAttribute("aria-pressed", (b.dataset.v === "y") === YRON); };   // PTO-341 (Lief, chat 94): Months | Year in the calendar's head bar, not the header
+// PTO-341 (Lief, chat 94): Year, the whole year on one screen in the calendar's place: twelve small months in the calendar's marks, from tlData (one plan, the one the page works on).
+// A day's click is the calendar's (dayPick); a month's name opens the calendar there; the arrow keys move a day, Enter or Space takes it. YR.top keeps the calendar's place.
+function yrOff() { YRON = false; document.body.classList.remove("yron"); $("yrsec").hidden = true; }
+function setYr(on) { const m = document.querySelector(".main"); YR.want = on; if (on === YRON) { if (on) yrSync(); return; }
+  if (on) { if (TLON) setView(false); YR.top = m.scrollTop; YRON = true; hrPopShut(); $("key-b").getAttribute("aria-expanded") === "true" && $("key-b").click(); document.body.classList.add("yron"); $("yrsec").hidden = false; YR.y = null; paintVtog(); goPane0(); yrSync(); }
+  else { yrOff(); paintVtog(); goPane0(); m.scrollTop = YR.top || 0; YR.top = null; } }
+function yrSync() { if (!YRON || YR.q) return; YR.q = requestAnimationFrame(() => { YR.q = 0; if (YRON) yrDraw(); }); }
+function yrDraw() { const ly = liveYears(); if (!ly.includes(YR.y)) YR.y = tlYear(); const y = YR.y, D = tlData(y), v = $("yr-v"), c = $("yr-c"), u = D.hrs ? "PTO Hours" : "PTO", n = D.brk.length;
+  $("yr-yp").innerHTML = ly.length > 1 ? ly.map(k => `<button type="button" data-y="${k}" aria-pressed="${k === y}">${k}</button>`).join("") : "";
+  $("yr-nm").textContent = scnName(SCN.cur);
+  $("yr-sum").innerHTML = tlSt(D.show(D.tot), `${u} Available`) + tlSt(D.show(D.used), `${u} Used`) + tlSt(D.show(D.rem), `${u} Remaining`, D.rem < 0 ? "ov" : "") + tlSt(n, n === 1 ? "Break" : "Breaks");
+  // the months fill the pane: 4 columns, 3 or 2 as it narrows; the cells as high as lets the twelve fit, 18px at least (then the pane scrolls), 40px at most
+  const w = v.clientWidth - 28, cols = w >= 760 ? 4 : w >= 470 ? 3 : 2, rows = 12 / cols, h = v.clientHeight - 16, ch = Math.max(18, Math.min(40, Math.floor((h - rows * (23 + 16) - (rows - 1) * 12) / (rows * 6)) - 2));
+  c.style.setProperty("--yc", cols); c.style.setProperty("--ych", ch + "px");
+  const what = i => { const k = D.cls.get(i), l = [k === "p" ? (D.over(i) ? "PTO, past your balance" : "PTO") : k === "e" ? "Pre-approved" : k === "l" ? "Leave/Shutdown" : k === "o" ? "Day off" : k === "w" && D.fr.has(i) ? "Part-day PTO" : ""];
+    for (const x of D.marks.get(i)?.l || []) if (!l.includes(x.n)) l.push(x.n); const b = D.brk.find(x => i >= x.a && i <= x.b); if (b) l.push(b.title); return l.filter(Boolean).join(" · "); };
+  let o = ""; for (let mm = 0; mm < 12; mm++) { const a = dayIndex(y, mm, 1), b = dayIndex(y, mm + 1, 1); let g = DAYNAMES.map(d => `<b>${d[0]}</b>`).join("") + "<span></span>".repeat(dowOf(a));
+    for (let i = a; i < b; i++) { const k = D.cls.get(i), cl = { p: "pto", e: "pre", h: "legal", l: "leave", o: "off", w: D.fr.has(i) ? "part" : "" }[k], m = D.marks.get(i)?.m, t = what(i), d = dateOf(i);
+      g += `<i class="yd ${cl}${(k === "p" || D.fr.has(i)) && D.over(i) ? " ov" : ""}${D.sel(i) ? " str" : ""}${m ? " mk " + m : ""}${isPast(i) ? " past" : ""}${i === TODAY_I ? " today" : ""}${i === YR.f ? " kf" : ""}" data-i="${i}" title="${esc(`${DAYNAMES[d.getDay()]}, ${monDay(i)}${t ? ": " + t : ""}`)}">${d.getDate()}</i>`; }
+    o += `<section class="yrm" aria-label="${MNAMES[mm]} ${y}"><button type="button" class="yrmt" data-m="${mm}" title="Show ${MNAMES[mm]} on the calendar">${MNAMES[mm]}</button><div class="yrg">${g}</div></section>`; }
+  c.innerHTML = o; }
+const yrPick = i => { if (ST === null && !YS.has(yearOf(i)) && isWork(i)) yearPick(yearOf(i)); dayPick(i, !YS.has(yearOf(i))); yrSync(); };
+document.addEventListener("click", ev => { const b = ev.target.closest(".calv button"); if (b) setYr(b.dataset.v === "y"); });   // PTO-341: the calendar's head bar, in both spans
+$("yr-yp").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b || +b.dataset.y === YR.y) return; YR.y = +b.dataset.y; YR.f = null; yrDraw(); $("yr-yp").querySelector('[aria-pressed="true"]').focus(); });
+$("yr-c").addEventListener("click", ev => { const d = ev.target.closest(".yd"); if (d) return yrPick(+d.dataset.i); const t = ev.target.closest(".yrmt"); if (!t) return;
+  const y = YR.y, i = dayIndex(y, +t.dataset.m, 1); if (ST === null && !YS.has(y)) yearPick(y); setYr(false); selDay = i; requestAnimationFrame(() => see(CELLS.get(i)?.closest(".month"), { block: "start" })); });
+$("yr-v").addEventListener("keydown", ev => { const st = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[ev.key], a = dayIndex(YR.y, 0, 1), z = dayIndex(YR.y + 1, 0, 1) - 1;
+  if (st) { ev.preventDefault(); YR.f = Math.min(z, Math.max(a, (YR.f ?? (TODAY_I >= a && TODAY_I <= z ? TODAY_I : a) - st) + st)); yrDraw(); $("yr-c").querySelector(".kf")?.scrollIntoView({ block: "nearest" }); }
+  else if ((ev.key === "Enter" || ev.key === " ") && YR.f !== null) { ev.preventDefault(); yrPick(YR.f); } });
+$("yr-v").addEventListener("blur", () => { if (YR.f !== null) { YR.f = null; $("yr-c").querySelector(".kf")?.classList.remove("kf"); } });
+new ResizeObserver(() => { if (YRON) yrSync(); }).observe($("yr-v"));
 const goPane0 = () => { if (NARROW.matches) goPane("cal"); };
-$("vw-cal").addEventListener("click", () => setView(false)); $("vw-tl").addEventListener("click", () => setView(true));
+$("vw-cal").addEventListener("click", () => { if (YR.want) setYr(true); else setView(false); });   // Calendar comes back on the span last picked
+$("vw-tl").addEventListener("click", () => setView(true));
 { const v = $("tl-view"), onBar = e => { const q = v.getBoundingClientRect(); return e.clientY > q.top + v.clientTop + v.clientHeight - TL_PB || e.clientX >= q.left + v.clientLeft + v.clientWidth; }, px = e => e.clientX - v.getBoundingClientRect().left; let pend = null, drag = null, pin = null;
-  $("tl-yp").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b || +b.dataset.y === TL.y) return; TL.y = +b.dataset.y; tlShow(); $("tl-yp").querySelector('[aria-pressed="true"]').focus(); });
+  $("tl-names").addEventListener("click", ev => { const b = ev.target.closest("button[data-g]"); if (b) tlCard(b.dataset.g); });
+  $("tl-pl").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; const k = +b.dataset.k; scnFlip(k); requestAnimationFrame(() => requestAnimationFrame(() => $("tl-pl").querySelector(`[data-k="${k}"]`)?.focus())); });
   $("tl-3").addEventListener("click", () => tlZoom("3")); $("tl-12").addEventListener("click", () => tlZoom("y")); $("tl-in").addEventListener("click", () => tlZoom(1.5)); $("tl-out").addEventListener("click", () => tlZoom(1 / 1.5));
   v.addEventListener("scroll", () => tlRead(), { passive: true });
   // the wheel (and a trackpad's pinch) zooms at the pointer; sideways, or with Shift, it moves along the year
@@ -4265,7 +4422,7 @@ $("q").addEventListener("keydown", ev => { if (ev.key === "Escape") $("results")
 const WIDE = matchMedia("(min-width: 901px)");
 function paintPanes() {
   const B = document.body.classList, lc = B.contains("lc");
-  const was = B.contains("xp"), now = lc && WIDE.matches;
+  const was = B.contains("xp"), now = (lc || B.contains("basic")) && WIDE.matches;   // PTO-434: Basic has no left pane
   let keep = null;
   if (was !== now) { const sc = document.querySelector(".main");
     const edge = sc ? sc.getBoundingClientRect().top : 0;   // PTO-272: no toolbar since v0.8.j
@@ -4522,7 +4679,7 @@ function renderPre() {
 }
 
 // ---------- wiring ----------
-function ptoChanged() { preBuild(); holdSync(); if (TREE_DIRTY) { TREE_DIRTY = false; renderTree(); } renderAuto(); refreshYear(); renderDetail(); renderSugs(); renderPre(); renderSum(); renderMeter(); renderPersonal(); renderInputs(); tlSync(); }
+function ptoChanged() { preBuild(); holdSync(); if (TREE_DIRTY) { TREE_DIRTY = false; renderTree(); } renderAuto(); refreshYear(); renderDetail(); renderSugs(); renderPre(); renderSum(); renderMeter(); renderPersonal(); renderInputs(); tlSync(); yrSync(); if (BASIC) paintMode(); }
 function baseChanged() { ptoChanged(); }   // the cards are built inside ptoChanged (holdSync): personal anchors depend on the PTO set
 function filtersChanged() { ptoChanged(); renderTree(); }   // what is shown decides the anchors, so the holders are settled again; renderSum: a break is named from what is shown (PTO-139)
 
@@ -4539,7 +4696,7 @@ function filtersChanged() { ptoChanged(); renderTree(); }   // what is shown dec
 // years, and so does the stored object, so a later year window starts clean instead of misreading
 // day numbers saved under this one.
 const SCN_KEY = "pto-planner.scenarios.v1." + YEARS.join("-");
-const SCN_NAMES = ["Plan A", "Plan B", "Plan C", "Plan D"];   // PTO-431 (Lief, chat 91): four, the most common family
+const SCN_NAMES = ["Plan 1", "Plan 2", "Plan 3", "Plan 4"];   // PTO-452 (Lief, chat 94): numbered (A to D until v2.0.40)   // PTO-431 (Lief, chat 91): four, the most common family
 const SCN = { cur: 0, on: new Set([0]), arm: false, last: "", list: SCN_NAMES.map(() => ({ name: null, data: null, sum: null })) };
 const SCN_BTN = [];
 let SCN_DEFAULT = "";
@@ -4873,6 +5030,7 @@ $("sdef").addEventListener("click", schedDefault);
 $("swapwk").addEventListener("click", () => { if (S.week2) { [S.weekOff, S.week2] = [S.week2, S.weekOff]; schedChanged(); } });
 prune(); buildYear(); buildViewPills(); viewYears([YEAR]); buildPkg(); buildInputs(); buildAuto(); renderStart(); renderSchedule(); renderPersonal(); renderTree(); selDay = homeDay(); rove(CELLS.get(selDay)); ptoChanged();
 scnInit();
+{ let m = null; try { m = localStorage.getItem(MODE_KEY); } catch (e) {} setMode(m !== "adv", false); requestAnimationFrame(sdots); }   // PTO-434 (Lief, chat 94): Basic on a first visit, then the mode last picked here
 if (NARROW.matches) goPane("cal", true);   // PTO-348 (Lief, chat 76): a phone opens on the Calendar pane (on PTO Maxxer until v1.0.b, PTO-114); from 901px the page opens on PTO Maxxer as before
 // PTO-396 (Lief, chat 87): the cascade is gone. A hover on a box's title shows what to do there: one tip, fixed (the settings row's
 // boxes scroll and would cut it), under the title, after 250ms; it goes when the pointer leaves the title.
