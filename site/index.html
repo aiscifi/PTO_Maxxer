@@ -556,7 +556,7 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 /* PTO-324 (Lief, chat 69): the legend opens from a Legend button (the Compare box, row 43) that sticks to the lower right of the calendar
    as it scrolls; the drop is the Menu's surface (row 42) and opens upward, two columns. At the end of the calendar it rests under the last
    month, so it covers no day there. */
-.keyfab { position: sticky; bottom: 14px; z-index: 20; width: max-content; margin: 10px 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; pointer-events: none; }
+.keyfab { position: sticky; bottom: -20px; z-index: 20; width: max-content; margin: 10px 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; pointer-events: none; }
 .keyfab > * { pointer-events: auto; }
 .keyfab .cmpb { box-shadow: 0 2px 8px rgba(0,0,0,.18); background: var(--ink); border-color: var(--ink); color: var(--bg); }   /* PTO-084 (Lief, chat 69): ink fill, to be seen over the calendar */
 .keyfab .cmpb:hover, .keyfab .cmpb[aria-expanded="true"] { background: color-mix(in srgb, var(--ink) 85%, var(--bg)); color: var(--bg); }
@@ -983,7 +983,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .tl { display: flex; flex-direction: column; height: 100%; min-height: 0; }
 @media screen { body.tlon .main { overflow: hidden; padding: 0; scrollbar-gutter: auto; } body.tlon .main > :not(#tlsec) { display: none; } }
 @media print { #tlsec, #yrsec, .vtog { display: none !important; } }
-/* PTO-341 (Lief, chat 94): the calendar's span, Months | Year, floats beside the Legend button in the header toggle's two-part look, Advanced only */
+/* PTO-341 (Lief, chat 94): the floaters stand 12px over the pane's foot in both spans: the sticky bottom of -20px is measured inside the pane's 32px foot padding (14px until v2.0.45, which put them 34px higher on the months than in Year). The calendar's span, Months | Year, floats beside the Legend button in the header toggle's two-part look, Advanced only */
 .kfr { display: flex; align-items: center; gap: 8px; } .fspan { height: 34px; flex: none; box-shadow: 0 2px 8px rgba(0,0,0,.18); } .fspan button { font-size: 13px; padding: 0 12px; } body.basic .fspan { display: none; }
 /* PTO-434 (Lief, chat 94): Basic and Advanced. The toggle sits after the title in the header's two-part look; the notice is a quiet text button beside it while settings made in Advanced still apply.
    Basic hides the view toggle, Compare, PTO Balance's three folds, Other Shifts, the state field, the calendar's head bar and the whole left pane: the calendar takes the row's width.
@@ -1008,9 +1008,9 @@ body.basic .desk { --lcol: 0px; grid-template-columns: minmax(0, 1fr); grid-temp
 /* PTO-341 (Lief, chat 94): Year, twelve small months on one screen in the calendar's marks (PTO ink fill, holiday blue, hatched day off, the green break stripe, the over-balance yellow,
    an event's or a reminder's dot). The months take 4 columns, 3 or 2 as the pane narrows; the cells' height is set so the twelve fit the pane (yrDraw), 18px at least, then it scrolls.
    A day's click is the calendar's; a month's name opens the calendar on that month. The head is the Timeline's: year pills, the plan's name, its four figures (PTO-440). */
-@media screen { body.yron .main { position: relative; overflow: hidden; padding: 0; scrollbar-gutter: auto; } body.yron .main > :not(#yrsec):not(#keyfab) { display: none; } }
+@media screen { body.yron .main { position: relative; overflow: hidden; padding: 0 4px 0 0; scrollbar-gutter: stable; } body.yron .main > :not(#yrsec):not(#keyfab) { display: none; } }
 /* PTO-341 (Lief, chat 94): Months | Year and the Legend float in Year too, at the pane's lower right; the months leave them a band of their own (yrDraw), so no day is under them */
-@media screen { body.yron #keyfab { position: absolute; right: 14px; bottom: 12px; margin: 0; } } .yr .yrv { padding-bottom: 56px; }
+@media screen { body.yron #keyfab { position: absolute; right: 4px; bottom: 12px; margin: 0; } }   /* the same spot as on the months: the pane keeps its scroll bar's room and 4px, so the buttons do not move between the two (4px apart until v2.0.45) */ .yr .yrv { padding-bottom: 56px; }
 .yrv { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 2px 14px 14px; outline: none; } .yrv:focus-visible { box-shadow: inset 0 0 0 2px var(--focus); }
 .yrc { display: grid; grid-template-columns: repeat(var(--yc, 4), minmax(0, 1fr)); gap: 12px 20px; }
 .yrm { min-width: 0; } .yrmt { display: block; padding: 0 0 4px; border: none; background: none; font: 700 15px/1.2 var(--f-display); color: var(--ink); text-align: left; cursor: pointer; }
@@ -1616,7 +1616,7 @@ const META={"years": [2027, 2028], "leadIn": {"i": -1, "name": "New Year's Eve"}
 // PTO-009: three scenarios and the theme are kept in this browser's localStorage. Nothing leaves the browser.
 // Several years in a row (META.years); day numbers count from Jan 1 of the first. Lead-in day before, lead-out days after: view only.
 // PTO-205: the publish label, written in by build/scripts/assemble.py from PTO_LABEL (tools/publish-prep). A build without one, the page test included, reads "dev".
-const BUILD_RAW = "v2.0.45", BUILD = BUILD_RAW[0] === "/" ? "dev" : BUILD_RAW;   // PTO-346: not shown on the page; publish-prep and tools/deploy check the label here
+const BUILD_RAW = "v2.0.46", BUILD = BUILD_RAW[0] === "/" ? "dev" : BUILD_RAW;   // PTO-346: not shown on the page; publish-prep and tools/deploy check the label here
 const YEARS = META.years, YEAR = YEARS[0], YLAST = YEARS[YEARS.length - 1];
 const D0 = new Date(YEAR, 0, 1);
 const NDAYS = Math.round((new Date(YLAST + 1, 0, 1) - D0) / 864e5), LEADOUT = META.leadOut;
@@ -4029,9 +4029,12 @@ const tlSt = (n, w, c = "") => `<span class="st ${c}"><span class="n">${n}</span
 // the year, so Total less Used is Remaining, as in PTO Balance; Remaining is shaded yellow below 0; then Breaks. The days off, the ratio and the long weekends are in its hover. While several plans are on
 // the name is a button: that plan alone.
 const tlLeft = (D, i) => D.AC.at.get(i)?.v ?? 0;
-const tlBand = (D, j, many, vw) => { const n = D.brk.length, u = D.hrs ? "PTO Hours" : "PTO", tip = `${D.y}: ${plural(D.off, "day")} off in breaks${D.pto ? `, ${mult(D.off, D.pto)} per PTO day` : ""}; ${plural(D.free.length, "long weekend")} with no PTO. ${u} Available less ${u} Used is ${u} Remaining, as in PTO Balance.`;
+// PTO-459 (Lief, chat 94): each figure says its unit, Days or Hours ('PTO' until v2.0.45), so the reader knows which is on screen
+const tlU = (D, v) => (D.hrs ? "Hour" : "Day") + (v === "1" ? "" : "s");
+const tlFig = D => { const a = D.show(D.tot), b = D.show(D.used), c = D.show(D.rem), n = D.brk.length; return tlSt(a, `${tlU(D, a)} Available`) + tlSt(b, `${tlU(D, b)} Used`) + tlSt(c, `${tlU(D, c)} Remaining`, D.rem < 0 ? "ov" : "") + tlSt(n, n === 1 ? "Break" : "Breaks"); };
+const tlBand = (D, j, many, vw) => { const tip = `${D.y}: ${plural(D.off, "day")} off in breaks${D.pto ? `, ${mult(D.off, D.pto)} per PTO day` : ""}; ${plural(D.free.length, "long weekend")} with no PTO. Available less Used is Remaining, as in PTO Balance.`;
   return `<div class="tlp"${j ? "" : ' id="tl-p"'} style="width:${vw}px;top:${TL_MO}px">` + (many ? `<button type="button" class="nm" title="Show ${esc(D.name)} alone, to change it">${esc(D.name)}</button>` : `<span class="nm">${esc(D.name)}</span>`) + `<div class="tls"${j ? "" : ' id="tl-sum"'} title="${esc(tip)}">`
-    + tlSt(D.show(D.tot), `${u} Available`) + tlSt(D.show(D.used), `${u} Used`) + tlSt(D.show(D.rem), `${u} Remaining`, D.rem < 0 ? "ov" : "") + tlSt(n, n === 1 ? "Break" : "Breaks") + `</div></div>`; };
+    + tlFig(D) + `</div></div>`; };
 // beside the selector line, at its top under the plan's row (PTO-454, Lief, chat 94; under the plan's cells until v2.0.40): the length of the break the day is in, and the PTO left that day (PTO-440)
 const tlTag = (D, i) => { const x = D.brk.find(x => i >= x.a && i <= x.b), l = tlLeft(D, i), n = D.show(l); return (x ? `<b>${x.n}</b> Day Break · ` : "") + `<b>${n}</b> PTO ${D.hrs ? "Hour" : "Day"}${+n === 1 ? "" : "s"} Left`; };
 // the figures of several plans stand in columns: each part takes the width of its widest
@@ -4121,7 +4124,7 @@ function yrSync() { if (!YRON || YR.q) return; YR.q = requestAnimationFrame(() =
 function yrDraw() { const ly = liveYears(); if (!ly.includes(YR.y)) YR.y = tlYear(); const y = YR.y, D = tlData(y), v = $("yr-v"), c = $("yr-c"), u = D.hrs ? "PTO Hours" : "PTO", n = D.brk.length;
   $("yr-yp").innerHTML = ly.length > 1 ? ly.map(k => `<button type="button" data-y="${k}" aria-pressed="${k === y}">${k}</button>`).join("") : "";
   $("yr-nm").textContent = scnName(SCN.cur);
-  $("yr-sum").innerHTML = tlSt(D.show(D.tot), `${u} Available`) + tlSt(D.show(D.used), `${u} Used`) + tlSt(D.show(D.rem), `${u} Remaining`, D.rem < 0 ? "ov" : "") + tlSt(n, n === 1 ? "Break" : "Breaks");
+  $("yr-sum").innerHTML = tlFig(D);
   // the months fill the pane: 4 columns, 3 or 2 as it narrows; the cells as high as lets the twelve fit, 18px at least (then the pane scrolls), 40px at most
   const w = v.clientWidth - 28, cols = w >= 760 ? 4 : w >= 470 ? 3 : 2, rows = 12 / cols, h = v.clientHeight - 58,   /* 56px under the months for the floaters (PTO-341) */ ch = Math.max(18, Math.min(40, Math.floor((h - rows * (23 + 16) - (rows - 1) * 12) / (rows * 6)) - 2));
   c.style.setProperty("--yc", cols); c.style.setProperty("--ych", ch + "px");
