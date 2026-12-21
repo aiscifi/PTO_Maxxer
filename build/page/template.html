@@ -737,7 +737,10 @@ body:not(.xp) .day.part .ics, body:not(.xp) .day.part .pbag { display: none; }
 @media print { #tabo { display: none !important; } }
 .strip .folds3 > details[open] > .drop { background: linear-gradient(to right, var(--focus) var(--tx, 0), transparent 0 calc(var(--tx, 0px) + var(--tw, 0px)), var(--focus) 0) 0 0 / 100% 2px no-repeat var(--surface); padding-top: 12px; }
 /* one size for the entries of Accruals and Hours (Lief, chat 93) */
-.strip .acr-first .pl { width: 78px; white-space: nowrap; } .strip #accf .drop #acr-acc { padding-top: 0; } .strip .acr-first :is(.mdate, .mnum) { box-sizing: border-box; width: 88px; height: 28px; } .strip #hrf .acr-first { margin: 6px 0 4px; } .strip .acr-rates .prb { flex-direction: column; gap: 8px; width: 100%; }
+.strip .acr-first .pl { width: 78px; white-space: nowrap; } .strip #accf .drop #acr-acc { padding-top: 0; } .strip .acr-first :is(.mdate, .mnum) { box-sizing: border-box; width: 88px; height: 28px; } .strip .mgrp.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* PTO-464: Off / On, one box in two halves, at the size of the entry boxes beside it; the half in use takes the chosen fill */
+.strip .mgrp .ontog { flex-direction: row; align-items: stretch; justify-content: stretch; gap: 0; overflow: hidden; } .ontog button { flex: 1 1 0; padding: 0; border: none; background: none; color: var(--muted); font-family: var(--f-body); font-size: 12px; font-weight: 700; cursor: pointer; } .ontog button + button { border-left: 1px solid var(--line); } .ontog button:hover { color: var(--ink); } .ontog button[aria-pressed="true"] { background: var(--pick); color: var(--ink); } .ontog button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+ .strip .acr-rates .prb { flex-direction: column; gap: 8px; width: 100%; }
 /* PTO-038 (Lief, chat 91): the head of the drop: Carryover, Use by and Used in one row, drawn as the balance boxes above; the fold's line reads both names with On or Off, green while on */
 .carryg { padding-bottom: 6px; } .strip .mgrp .cell.entry input::placeholder { color: var(--muted); font-weight: 400; opacity: 1; } .strip .mgrp .cell:has([aria-invalid="true"]) { border-color: var(--warn); }
 .fs, .divlab .fs { color: var(--muted); } .fs.on, .divlab .fs.on { color: var(--streak); }
@@ -1360,10 +1363,11 @@ body.multi .strip > .panel, body.multi .pane > * { opacity: .4; }
         </details>
         <!-- PTO-050 (Lief, chat 88): Days or Hours; the hours of a workday, and on a 9/80 those of its short day -->
         <details class="oshift" id="hrf">
-          <summary class="divlab" title="Click to count PTO in hours, and again to count in days. In hours, right-click a workday (press and hold on a phone) to use part of it"><span class="fs" id="hrf-l">Hours Off</span></summary>
+          <summary class="divlab" title="Click to show or hide Hours"><span class="fs" id="hrf-l">Hours Off</span></summary>
         <div class="drop">
-          <label class="mrow acr-first"><span class="pl">Hours per Day</span><input type="text" class="mnum" id="hr-len" inputmode="decimal" maxlength="5" autocomplete="off" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other"></label>
-          <label class="mrow acr-first" id="hr-shortl" hidden><span class="pl" id="hr-shortn">Friday</span><input type="text" class="mnum" id="hr-short" inputmode="decimal" maxlength="5" autocomplete="off" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other"></label>
+          <!-- PTO-464 (Lief, chat 95): the toggle left of the hours of a day, laid out as the Carryover row -->
+          <div class="carryg"><div class="mgrp" id="hrg" role="group" aria-label="Hours"><span class="mh">Count in Hours</span><span class="mh">Hours per Day</span><span class="mh" id="hr-shortn" hidden>Friday</span>
+            <span class="cell ontog" role="group" aria-label="Count PTO in hours"><button type="button" id="hr-off" aria-pressed="true" title="Count PTO in days">Off</button><button type="button" id="hr-on" aria-pressed="false" title="Count PTO in hours. Right-click a workday (press and hold on a phone) to use part of it">On</button></span><span class="cell entry"><button type="button" class="mstep dn" data-h="len" data-d="-0.5" aria-label="Half an hour less, Hours per Day">&minus;</button><input type="text" id="hr-len" inputmode="decimal" maxlength="5" autocomplete="off" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other" aria-label="Hours per Day"><button type="button" class="mstep up" data-h="len" data-d="0.5" aria-label="Half an hour more, Hours per Day">+</button></span><span class="cell entry" id="hr-shortl" hidden><button type="button" class="mstep dn" data-h="short" data-d="-0.5" aria-label="Half an hour less, Hours on the short day">&minus;</button><input type="text" id="hr-short" inputmode="decimal" maxlength="5" autocomplete="off" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other" aria-label="Hours on the short day"><button type="button" class="mstep up" data-h="short" data-d="0.5" aria-label="Half an hour more, Hours on the short day">+</button></span></div></div>
         </div>
         </details>
         </div>
