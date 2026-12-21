@@ -539,7 +539,7 @@ div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !impor
 /* PTO-324 (Lief, chat 69): the legend opens from a Legend button (the Compare box, row 43) that sticks to the lower right of the calendar
    as it scrolls; the drop is the Menu's surface (row 42) and opens upward, two columns. At the end of the calendar it rests under the last
    month, so it covers no day there. */
-.keyfab { position: sticky; bottom: 14px; z-index: 20; width: max-content; margin: 10px 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; pointer-events: none; }
+.keyfab { position: sticky; bottom: -20px; z-index: 20; width: max-content; margin: 10px 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; pointer-events: none; }
 .keyfab > * { pointer-events: auto; }
 .keyfab .cmpb { box-shadow: 0 2px 8px rgba(0,0,0,.18); background: var(--ink); border-color: var(--ink); color: var(--bg); }   /* PTO-084 (Lief, chat 69): ink fill, to be seen over the calendar */
 .keyfab .cmpb:hover, .keyfab .cmpb[aria-expanded="true"] { background: color-mix(in srgb, var(--ink) 85%, var(--bg)); color: var(--bg); }
@@ -966,7 +966,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .tl { display: flex; flex-direction: column; height: 100%; min-height: 0; }
 @media screen { body.tlon .main { overflow: hidden; padding: 0; scrollbar-gutter: auto; } body.tlon .main > :not(#tlsec) { display: none; } }
 @media print { #tlsec, #yrsec, .vtog { display: none !important; } }
-/* PTO-341 (Lief, chat 94): the calendar's span, Months | Year, floats beside the Legend button in the header toggle's two-part look, Advanced only */
+/* PTO-341 (Lief, chat 94): the floaters stand 12px over the pane's foot in both spans: the sticky bottom of -20px is measured inside the pane's 32px foot padding (14px until v2.0.45, which put them 34px higher on the months than in Year). The calendar's span, Months | Year, floats beside the Legend button in the header toggle's two-part look, Advanced only */
 .kfr { display: flex; align-items: center; gap: 8px; } .fspan { height: 34px; flex: none; box-shadow: 0 2px 8px rgba(0,0,0,.18); } .fspan button { font-size: 13px; padding: 0 12px; } body.basic .fspan { display: none; }
 /* PTO-434 (Lief, chat 94): Basic and Advanced. The toggle sits after the title in the header's two-part look; the notice is a quiet text button beside it while settings made in Advanced still apply.
    Basic hides the view toggle, Compare, PTO Balance's three folds, Other Shifts, the state field, the calendar's head bar and the whole left pane: the calendar takes the row's width.
@@ -991,9 +991,9 @@ body.basic .desk { --lcol: 0px; grid-template-columns: minmax(0, 1fr); grid-temp
 /* PTO-341 (Lief, chat 94): Year, twelve small months on one screen in the calendar's marks (PTO ink fill, holiday blue, hatched day off, the green break stripe, the over-balance yellow,
    an event's or a reminder's dot). The months take 4 columns, 3 or 2 as the pane narrows; the cells' height is set so the twelve fit the pane (yrDraw), 18px at least, then it scrolls.
    A day's click is the calendar's; a month's name opens the calendar on that month. The head is the Timeline's: year pills, the plan's name, its four figures (PTO-440). */
-@media screen { body.yron .main { position: relative; overflow: hidden; padding: 0; scrollbar-gutter: auto; } body.yron .main > :not(#yrsec):not(#keyfab) { display: none; } }
+@media screen { body.yron .main { position: relative; overflow: hidden; padding: 0 4px 0 0; scrollbar-gutter: stable; } body.yron .main > :not(#yrsec):not(#keyfab) { display: none; } }
 /* PTO-341 (Lief, chat 94): Months | Year and the Legend float in Year too, at the pane's lower right; the months leave them a band of their own (yrDraw), so no day is under them */
-@media screen { body.yron #keyfab { position: absolute; right: 14px; bottom: 12px; margin: 0; } } .yr .yrv { padding-bottom: 56px; }
+@media screen { body.yron #keyfab { position: absolute; right: 4px; bottom: 12px; margin: 0; } }   /* the same spot as on the months: the pane keeps its scroll bar's room and 4px, so the buttons do not move between the two (4px apart until v2.0.45) */ .yr .yrv { padding-bottom: 56px; }
 .yrv { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 2px 14px 14px; outline: none; } .yrv:focus-visible { box-shadow: inset 0 0 0 2px var(--focus); }
 .yrc { display: grid; grid-template-columns: repeat(var(--yc, 4), minmax(0, 1fr)); gap: 12px 20px; }
 .yrm { min-width: 0; } .yrmt { display: block; padding: 0 0 4px; border: none; background: none; font: 700 15px/1.2 var(--f-display); color: var(--ink); text-align: left; cursor: pointer; }
