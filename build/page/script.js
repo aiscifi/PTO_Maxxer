@@ -1467,7 +1467,7 @@ function dayPick(i, gh) { selDay = i;   // a day pressed, on the calendar or on 
 // ---------- PTO-434 (Lief, chat 94): Basic and Advanced ----------
 // The page opens in Basic; the choice is kept in this browser (MODE_KEY). Basic is a view: every setting keeps applying, and settings made in Advanced that it hides are named
 // by a quiet notice beside the toggle (advUsed). Basic shows the window's first year alone: the years Calendar View had are put back on leaving it (BAS). Auto Maxxer's strategies
-// move into PTO Balance's lower half (#b-auto) and back; their day count is not shown, all days unless Advanced set another. The left pane, the Timeline, Year and Compare are Advanced.
+// move into a box of their own in the settings row (#p-amx, #amx-b) and back; their day count is not shown, all days unless Advanced set another. The left pane, the Timeline, Year and Compare are Advanced.
 const MODE_KEY = "pto-planner.mode.v1"; let BASIC = false; const BAS = { ys: null, yf: null };
 const ADV = [["week2", "Other Shifts"], ["rot", "Other Shifts"], ["carry", "Carryover"], ["useBy", "Carryover"], ["pin", "Accruals"], ["hrs", "Hours"], ["part", "Hours"], ["hunit", "Hours"], ["start", "Calendar View"],
   ["mand", "Blackout Dates"], ["pre", "Pre-approved PTO"], ["pers", "Personal Reminders"], ["cal.st", "State holidays"], ["cal.sd", "State holidays"], ["cal.leaf", "Events"], ["cal.ev", "Events"], ["cal.uh", "Events"], ["cal.uc", "Events"], ["auto.n", "Auto Maxxer's day count"]];
@@ -1479,11 +1479,17 @@ function setMode(basic, keep = true) { const B = document.body.classList;
   if (basic !== BASIC) { BASIC = basic;
     if (basic) { if (TLON) setView(false); if (YRON) { setYr(false); YR.want = true; }
       if (ST === null) { BAS.ys = [...YS]; BAS.yf = Object.fromEntries(Object.entries(YF).map(([k, v]) => [k, [...v]])); const y0 = YEARS[0]; if (!(YS.size === 1 && YS.has(y0) && Object.values(YF).every(v => v.size === 1 && v.has(y0)))) { viewYears([y0]); viewChanged(); } }
-      $("b-auto").append($("au-strat")); }
+      $("amx-b").append($("au-strat")); }
     else { $("au-ns").before($("au-strat"));
       if (BAS.ys && ST === null) { viewYears(BAS.ys); for (const k in BAS.yf) { YF[k].clear(); BAS.yf[k].forEach(y => YF[k].add(y)); } viewChanged(); } BAS.ys = BAS.yf = null; if (YR.want) setYr(true); }
-    B.toggle("basic", basic); paintPanes(); if (NARROW.matches) goPane("cal", true); }
+    B.toggle("basic", basic); paintPanes(); if (NARROW.matches) goPane("cal", true); requestAnimationFrame(sdots); }
   paintMode(); if (keep) try { localStorage.setItem(MODE_KEY, basic ? "basic" : "adv"); } catch (e) {} }
+// PTO-434 (Lief, chat 94): the dots under the settings row while it scrolls sideways: one a box shown, the box whose left edge is nearest the row's own filled; a press brings its box in
+function sdots() { const st = $("strip"), e = $("sdots"), bx = [...st.children].filter(b => b.offsetParent !== null), on = st.scrollWidth > st.clientWidth + 2; e.hidden = !on; if (!on) return;
+  const pad = parseFloat(getComputedStyle(st).paddingLeft) || 0, k = bx.reduce((m, b, j) => Math.abs(b.offsetLeft - pad - st.scrollLeft) < Math.abs(bx[m].offsetLeft - pad - st.scrollLeft) ? j : m, 0), at = st.scrollLeft + st.clientWidth >= st.scrollWidth - 2 ? bx.length - 1 : k;
+  if (e.childElementCount !== bx.length) e.innerHTML = bx.map(b => `<button type="button" aria-label="${esc(b.querySelector("h2")?.textContent.trim() || "Box")}"></button>`).join("");
+  [...e.children].forEach((d, j) => { d.setAttribute("aria-current", j === at); d.onclick = () => st.scrollTo({ left: bx[j].offsetLeft - pad, behavior: "smooth" }); }); }
+$("strip").addEventListener("scroll", () => requestAnimationFrame(sdots), { passive: true }); addEventListener("resize", () => requestAnimationFrame(sdots));
 $("md-b").addEventListener("click", () => setMode(true)); $("md-a").addEventListener("click", () => setMode(false));
 
 // ---------- PTO-050 (Lief, chat 88): part days ----------
@@ -3415,7 +3421,7 @@ $("sdef").addEventListener("click", schedDefault);
 $("swapwk").addEventListener("click", () => { if (S.week2) { [S.weekOff, S.week2] = [S.week2, S.weekOff]; schedChanged(); } });
 prune(); buildYear(); buildViewPills(); viewYears([YEAR]); buildPkg(); buildInputs(); buildAuto(); renderStart(); renderSchedule(); renderPersonal(); renderTree(); selDay = homeDay(); rove(CELLS.get(selDay)); ptoChanged();
 scnInit();
-{ let m = null; try { m = localStorage.getItem(MODE_KEY); } catch (e) {} setMode(m !== "adv", false); }   // PTO-434 (Lief, chat 94): Basic on a first visit, then the mode last picked here
+{ let m = null; try { m = localStorage.getItem(MODE_KEY); } catch (e) {} setMode(m !== "adv", false); requestAnimationFrame(sdots); }   // PTO-434 (Lief, chat 94): Basic on a first visit, then the mode last picked here
 if (NARROW.matches) goPane("cal", true);   // PTO-348 (Lief, chat 76): a phone opens on the Calendar pane (on PTO Maxxer until v1.0.b, PTO-114); from 901px the page opens on PTO Maxxer as before
 // PTO-396 (Lief, chat 87): the cascade is gone. A hover on a box's title shows what to do there: one tip, fixed (the settings row's
 // boxes scroll and would cut it), under the title, after 250ms; it goes when the pointer leaves the title.
