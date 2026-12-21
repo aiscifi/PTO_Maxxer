@@ -1,0 +1,283 @@
+# calendarr 2029 = calendarr 2027 (cal_q1–4.tsv) with these entries moved. Every other entry keeps its 2027 month-day.
+# Written by tools/rollover/cal_moves.py from the two observances pages. dates: comma-separated MM-DD, in order; the k-th 2027 date becomes the k-th 2029 date.
+name	dates_2027	dates_2029
+National Thank God It's Monday Day	01-04	01-01
+Unknown Citizens’ Day	01-10	01-14
+National Sunday Supper Day	01-10	01-14
+National Gluten-Free Day	01-11	01-08
+National Fourth Graders Day	01-11	01-08
+World Religion Day	01-16	01-20
+World Snow Day	01-17	01-21
+Martin Luther King Day	01-18	01-15
+Civil Rights Day	01-18	01-15
+Idaho Human Rights Day	01-18	01-15
+Museum Selfie Day	01-20	01-17
+Tu Bishvat	01-22	01-30
+Mahayana New Year	01-22	01-30
+National Bubble Wrap Appreciation Day	01-25	01-29
+National Fun at Work Day	01-29	01-26
+National Signing Day	02-03	02-07
+National Wear Red Day	02-05	02-02
+Give Kids A Smile Day	02-05	02-02
+Take Your Child To The Library Day	02-06	02-03
+First Day of Ramadan	02-07	01-15
+Lunar New Year	02-07	02-13
+Grammy Awards Day	02-07	02-04
+International Epilepsy Day	02-08	02-12
+Mardi Gras	02-09	02-13
+Safer Internet Day	02-09	02-13
+Ash Wednesday	02-10	02-14
+Super Bowl Sunday	02-14	02-11
+Presidents' Day	02-15	02-19
+Daisy Gatson Bates Day	02-15	02-19
+World Anthropology Day	02-18	02-15
+World Spay Day	02-23	02-27
+National Chili Day	02-25	02-22
+International Tongue Twister Contest Day	02-27	02-24
+Casimir Pulaski Day	03-01	03-05
+Vermont Town Meeting Day	03-02	03-06
+Organize Your Home Office Day	03-02	03-06
+Employee Appreciation Day	03-05	03-02
+National Day of Unplugging	03-05	03-02
+National Dress in Blue Day	03-05	03-02
+Denim Day For Dementia	03-05	03-02
+Eid al-Fitr	03-09	02-14
+Last Day of Ramadan	03-09	02-14
+World Kidney Day	03-11	03-08
+National Popcorn Lover's Day	03-11	03-08
+International Fanny Pack Day	03-13	03-10
+Daylight Saving Time Starts	03-14	03-11
+National Poison Prevention Week	03-14	03-18
+National Napping Day	03-15	03-12
+World Social Work Day	03-16	03-20
+National Corn Dog Day	03-20	03-17
+Palm Sunday	03-21	03-25
+Holi	03-22	03-01
+Holy Thursday	03-25	03-29
+Maundy Thursday	03-25	03-29
+Earth Hour	03-27	03-31
+Holy Saturday	03-27	03-31
+Easter Sunday	03-28	04-01
+Easter Monday	03-29	04-02
+Dyngus Day	03-29	04-02
+National Burrito Day	04-01	04-05
+National Handmade Day	04-03	04-07
+National Love Our Children Day	04-03	04-07
+International Pillow Fight Day	04-03	04-07
+Community Garden Week (1st Week Of April)	04-05	04-02
+National Walking Day	04-07	04-04
+National Alcohol Screening Day	04-08	04-12
+Day of Silence	04-09	04-13
+National High Five Day	04-15	04-19
+Husband Appreciation Day	04-17	04-21
+Patriots' Day	04-19	04-16
+National Librarian Day	04-20	04-17
+Hanuman Jayanti	04-20	04-28
+Passover	04-21	03-30
+Administrative Professionals Day	04-21	04-18
+Take our Daughters and Sons to Work Day	04-22	04-26
+National Rebuilding Day	04-24	04-28
+International Sculpture Day	04-24	04-28
+World Veterinary Day	04-24	04-28
+International Guide Dog Day	04-28	04-25
+Arbor Day	04-30	04-27
+Kentucky Derby	05-01	05-05
+National Explosive Ordnance Disposal (EOD) Day	05-01	05-05
+Join Hands Day	05-01	05-05
+Free Comic Book Day	05-01	05-05
+National Lemonade Day	05-02	05-06
+World Laughter Day	05-02	05-06
+Teacher Appreciation Week	05-03	05-07
+Teacher’s Day	05-04	05-01
+National Foster Care Day	05-04	05-01
+World Password Day	05-06	05-03
+National Day of Prayer	05-06	05-03
+Ascension Day	05-06	05-10
+National No Pants Day	05-07	05-04
+Military Spouse Appreciation Day	05-07	05-11
+National Space Day	05-07	05-04
+National Provider Day	05-07	05-11
+Fair Trade Day	05-08	05-12
+World Migratory Bird Day	05-08	05-12
+Mother's Day	05-09	05-13
+National Third Shift Workers Day	05-10	05-14
+National Receptionists Day	05-12	05-09
+Armed Forces Day	05-15	05-19
+Preakness Stakes	05-15	05-19
+National Learn to Swim Day	05-15	05-19
+World Whisky (Whiskey) Day	05-15	05-19
+Day of Arafah	05-15	04-22
+World Baking Day	05-16	05-20
+Pentecost	05-16	05-20
+Whit Monday	05-17	05-21
+Eid al-Adha	05-17	04-24
+Buddha Day (Vesak)	05-20	05-27
+Malcolm X Day	05-21	05-18
+National Pizza Party Day	05-21	05-18
+Endangered Species Day	05-21	05-18
+Bike-to-Work Day	05-21	05-18
+Trinity Sunday	05-23	05-27
+Corpus Christi	05-27	05-31
+Red Nose Day (Comic Relief)	05-27	05-31
+Memorial Day	05-31	05-28
+Global Running Day	06-02	06-06
+Yom Yerushalayim	06-03	05-12
+National Donut Day	06-04	06-01
+Islamic New Year	06-05	05-14
+Belmont Stakes	06-05	06-02
+Muharram	06-05	05-14
+National Trails Day	06-05	06-02
+National Cancer Survivor’s Day	06-06	06-03
+Jefferson Davis' Birthday	06-07	06-04
+National Call Your Doctor Day	06-08	06-12
+Shavuot	06-10	05-19
+Global Wellness Day	06-12	06-09
+Odunde Festival	06-13	06-10
+National Children’s Day	06-13	06-10
+Ganga Dussehra	06-13	06-21
+Ashura	06-15	05-23
+Take A Road Trip Day	06-18	06-15
+World Juggling Day	06-19	06-16
+Father's Day	06-20	06-17
+National Take Your Cat to Work Day	06-21	06-18
+National Work From Home Day	06-24	06-28
+National Handshake Day	06-24	06-28
+Take Your Dog to Work Day	06-25	06-22
+Please Take My Children To Work Day	06-28	06-25
+International Day of Cooperatives	07-03	07-07
+International Town Criers Day	07-12	07-09
+Cow Appreciation Day	07-13	07-10
+National Ice Cream Day	07-18	07-15
+National Hot Dog Day	07-21	07-18
+Parents' Day	07-25	07-22
+National Intern Day	07-29	07-26
+Sisters' Day	08-01	08-05
+National Friendship Day	08-01	08-05
+American Family Day	08-01	08-05
+International Beer Day	08-06	08-03
+National Sunflower Day	08-07	08-04
+Victory Day	08-09	08-13
+Tisha B'Av	08-11	07-21
+National Garage Sale Day	08-14	08-11
+National Bowling Day	08-14	08-11
+World Sanskrit Day	08-17	08-24
+Hawaii Statehood Day	08-20	08-17
+International Geocaching Day	08-21	08-18
+Janmashtami	08-25	09-01
+National Lazy Mom’s Day	09-03	09-07
+National Food Bank Day	09-03	09-07
+Bring Your Manners To Work Day	09-03	09-07
+World Beard Day	09-04	09-01
+Ganesh Chaturthi	09-04	09-11
+Labor Day	09-06	09-03
+West Indian Day Parade	09-06	09-03
+Telephone Tuesday	09-07	09-04
+National School Picture Day	09-09	09-13
+National 401(k) Day	09-10	09-07
+Carl Garner Federal Lands Cleanup Day	09-11	09-08
+National Pet Memorial Day	09-11	09-08
+Grandparents' Day	09-12	09-09
+National Hug Your Hound Day	09-12	09-09
+National POW/MIA Recognition Day	09-17	09-21
+Locate An Old Friend Day	09-18	09-15
+National CleanUp Day	09-18	09-15
+Oktoberfest	09-18	09-15
+National Gymnastics Day	09-18	09-15
+Batman Day	09-18	09-15
+International Coastal CleanUp Day	09-18	09-15
+International Eat an Apple Day	09-18	09-15
+Big Whopper Liar Day	09-18	09-15
+Wife Appreciation Day (National Wife Day)	09-19	09-16
+National IT Professionals Day	09-21	09-18
+Native American Day (CA and NV)	09-24	09-28
+National Family Health & Fitness Day USA	09-25	09-29
+National Ghost Hunting Day	09-25	09-29
+National Singles Day	09-25	09-22
+National Hunting and Fishing Day	09-25	09-22
+National Public Lands Day	09-25	09-22
+International Rabbit Day	09-25	09-29
+Gold Star Mother's Day	09-26	09-30
+International Daughters' Day	09-26	09-23
+World Rivers Day	09-26	09-23
+National Family Day	09-27	09-24
+National Voter Registration Day	09-28	09-25
+World Smile Day	10-01	10-05
+Rosh Hashanah	10-01	09-09
+National Body Language Day	10-01	10-05
+Child Health Day	10-04	10-01
+World Habitat Day	10-04	10-01
+World Architecture Day	10-04	10-01
+National Kale Day	10-06	10-03
+National Walk and Bike to School Day	10-06	10-03
+World Financial Planning Day	10-06	10-03
+Random Acts of Poetry Day	10-06	10-03
+World Egg Day	10-08	10-12
+World Hospice and Palliative Care Day	10-09	10-13
+National Chess Day	10-09	10-13
+Vijaya Dashami	10-09	10-17
+Native Americans' Day	10-11	10-08
+Ada Lovelace Day	10-12	10-09
+National Emergency Nurses Day	10-13	10-10
+National Stop Bullying Day	10-13	10-10
+World Sight Day	10-14	10-11
+Sukkot	10-15	09-29
+National Mammography Day	10-15	10-19
+Sweetest Day	10-16	10-20
+National Fetch Day	10-16	10-20
+International Archaeology Day	10-16	10-20
+National Clean Your Virtual Desktop Day	10-18	10-15
+National Medical Assistants Day	10-20	10-17
+Global Dignity Day	10-20	10-17
+Shemini Atzeret	10-22	10-30
+National Make A Difference Day	10-23	10-27
+National Mother-in-Law Day	10-24	10-28
+Dhanteras	10-27	11-03
+Nevada Day	10-29	10-26
+Diwali	10-29	11-06
+National Breadstick Day	10-29	10-26
+Job Action Day	11-01	11-05
+Recreation Day	11-01	11-05
+Melbourne Cup	11-02	11-06
+National Stress Awareness Day	11-03	11-07
+National Men Make Dinner Day	11-04	11-01
+Daylight Saving Time Ends	11-07	11-04
+New York City Marathon	11-07	11-04
+Kartik Purnima	11-14	11-21
+Odd Socks Day	11-15	11-19
+National Entrepreneurs' Day	11-16	11-20
+World COPD (Chronic Obstructive Pulmonary Disease) Day	11-17	11-21
+World Philosophy Day	11-18	11-15
+Great American Smokeout	11-18	11-15
+National Rural Health Day	11-18	11-15
+World Pancreatic Cancer Day	11-18	11-15
+National Adoption Day	11-20	11-17
+International Survivors of Suicide Loss Day	11-20	11-17
+Aura Awareness Day	11-20	11-17
+Family Volunteer Day	11-20	11-17
+World Day of Remembrance for Road Traffic Victims	11-21	11-18
+Thanksgiving Day	11-25	11-22
+National Day of Mourning	11-25	11-22
+Black Friday	11-26	11-30
+American Indian Heritage Day	11-26	11-23
+Buy Nothing Day	11-26	11-23
+Small Business Saturday	11-27	11-24
+Cyber Monday	11-29	11-26
+Giving Tuesday	11-30	11-27
+National Bartender Day	12-03	12-07
+Candle Day	12-04	12-01
+World Pear Day	12-04	12-01
+Chester Greenwood Day	12-04	12-01
+Coats and Toys for Kids Day	12-04	12-01
+Crate Day	12-04	12-01
+Global Fat Bike Day	12-04	12-01
+Tree Dressing Day	12-04	12-01
+Worldwide Candle Lighting Day	12-12	12-09
+Green Monday	12-13	12-10
+National Ugly Sweater Day	12-17	12-21
+National Underdog Day	12-17	12-21
+National Wreaths Across America Day	12-18	12-15
+No Interruptions Day	12-31	12-28
+Good Friday	03-26	03-30
+Paczki Day (Shrove Tuesday, Fat Tuesday)	02-09	02-13
+Mawlid an-Nabi (Eid-e-Milad an-Nabi)	08-14	07-23
+Yom Kippur	10-11	09-19

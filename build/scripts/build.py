@@ -98,6 +98,20 @@ for a in tsv('added.tsv'):
 
 regional += states.rows(tsv('state_days.tsv') + tsv('state_days_added.tsv'), YEARS)   # PTO-219: the state days, one row per state and year
 
+# PTO-259: a year of the window with no dates of its own in a dated table shows fewer days, or shows movable days on another year's date, and nothing on the page says so
+def missing(y):
+    out = [t for t, rows, k in [(f, tsv(f + '.tsv'), k) for f, k in (('bank_holidays', 'date'), ('added', 'date'), ('sports', 'date'), ('sky', 'date'), ('mandated', 'from'))]
+           + [(f, json.load(open(f + '.json')), 'd') for f in ('world', 'regional')] if not any(str(r[k]).startswith(str(y)) for r in rows)]
+    if str(y) not in open('astro.json', encoding='utf-8').read(): out.append('astro')
+    if y != YEARS[0]:
+        if not tsv(f'cal_moves_{y}.tsv'): out.append(f'cal_moves_{y}')
+        if ('Advent', y) not in over: out.append('months_years')
+    cur = [r for r in tsv('curation.tsv') if r['action'] == 'date']; had = {r['event'] for r in cur if r['to'].startswith(str(y - 1))}; gone = had - {r['event'] for r in cur if r['to'].startswith(str(y))}
+    if y != YEARS[0] and len(gone) > len(had) / 4: out.append(f'curation ({len(gone)} events dated by hand in {y - 1} only)')
+    return out
+for y in YEARS:
+    for t in missing(y): print(f'WARNING: {y} has no dates in {t} (docs/rollover.md)', file=sys.stderr)
+
 json.dump({'entries': entries, 'world': json.load(open('world.json')), 'regional': regional, 'astro': json.load(open('astro.json'))},
           open('caldata.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 from collections import Counter

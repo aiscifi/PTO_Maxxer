@@ -1844,3 +1844,87 @@ n	action	event	name	to	value	decided	note
 1837	drop	E02261	National Heroes’ Day			Lief, chat 77 (PTO-122)	created by a paid registry; aggregator only (B)
 1838	drop	E00286	National Grateful Patient Day			Lief, chat 77 (PTO-122)	credited to a paid registry; no other origin (B)
 1839	rename	E05946	Luther Burbank birthday / Arbor Day	Arbor Day / Luther Burbank birthday		Lief, chat 80 (PTO-378)	Arbor Day first; the old name stays an alias
+1840	date	E04270	Preakness Stakes	2029-05-27		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1841	date	E04545	Malcolm X Day	2029-05-19		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1842	date	E04114	Declaration of the Bab	2029-05-23		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1843	date	E04133	Festival of Ridvan	2029-04-20		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1844	date	E04096	12th Day of Ridvan	2029-05-01		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1845	date	E04101	Ascension of Bahá'u'lláh	2029-05-28		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1846	date	E04251	World Religion Day	2029-01-21		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1847	date	E04116	Diwali	2029-11-05		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1848	date	E04244	Vijaya Dashami	2029-10-16		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1849	date	E04135	First Day of Ramadan	2029-01-16		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1850	date	E04161	Last Day of Ramadan	2029-02-13		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1851	date	E04112	Day of Arafah	2029-04-23		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1852	date	E04174	Mawlid an-Nabi (Eid-e-Milad an-Nabi)	2029-07-24		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1853	date	E04103	Ashura	2029-05-23		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1854	date	E04153	Islamic New Year	2029-05-14		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1855	date	E04241	Tu Bishvat	2029-01-31		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1856	date	E04198	Passover	2029-03-31		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1857	date	E04253	Yom Yerushalayim	2029-05-13		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1858	date	E04216	Shavuot	2029-05-20		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1859	date	E04236	Tisha B'Av	2029-07-22		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1860	date	E04210	Rosh Hashanah	2029-09-10		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1861	date	E04232	Sukkot	2029-09-24		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1862	date	E04217	Shemini Atzeret	2029-10-01		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1863	date	E00447	Stop Food Waste Day	2029-04-25		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1864	date	E00173	International Homeless Animals Day	2029-08-18		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1865	date	E00181	International Noise Awareness Day	2029-04-25		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1866	date	E00278	National Family Health History Day	2029-11-22		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1867	date	E00269	National Depression Screening Day	2029-10-11		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1868	date	E00160	International Day of Pink	2029-04-11		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1869	date	E01129	Iditarod Trail Sled Dog Race	2029-03-03		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1870	date	E01946	National Dance Day	2029-09-15		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1871	date	E03817	World TB-303 Appreciation Day	2029-03-03		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1872	date	E00890	DiscoverE Girl Day	2029-02-22		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1873	date	E02120	National Fossil Day	2029-10-10		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1874	date	E03013	National Taco Day	2029-10-02		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1875	date	E02133	National French Fry Day	2029-07-13		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1876	date	E02741	National Pork Rind Day	2029-02-11		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1877	date	E02116	National Football Hangover Day	2029-02-12		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1878	date	E02700	National Pharmacy Technician Day	2029-10-16		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1879	date	E00741	Boston Tea Party Anniversary	2029-12-16		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1880	date	E03815	World Tai Chi and Qigong Day	2029-04-28		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1881	date	E01291	International Surfing Day	2029-06-16		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1882	date	E00822	College Colors Day	2029-08-31		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1883	date	E04454	World Meditation Day	2029-12-21		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1884	date	E01968	National Defense Transportation Day	2029-05-18		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1885	date	E06086	National Cancer Survivors Day	2029-06-03		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1886	date	E06102	National Rural Health Day	2029-11-15		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1887	date	E06210	Ombuds Day	2029-10-11		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1888	date	E06231	Ostomy Awareness Day	2029-10-06		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1889	date	E06464	Shrove Tuesday / Mardi Gras	2029-02-13		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1890	date	E06353	Rare Disease Day	2029-02-28		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1891	date	E04781	Korean Thanksgiving	2029-09-22		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1892	date	E05855	John Jordan "Buck" O'Neil Day	2029-11-13		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1893	date	E00029	Black Marriage Day	2029-03-25		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1894	date	E02047	National Employee Benefits Day	2029-04-05		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1895	date	E03265	Paraprofessional Appreciation Day	2029-04-04		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1896	date	E00232	National Animal Disaster Preparedness Day	2029-05-12		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1897	date	E00275	National Dump the Pump Day	2029-06-21		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1898	date	E00692	Balloons Around the World Day	2029-10-03		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1899	date	E01029	Get to Know Your Customers Day	2029-10-18		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1900	date	E03847	Zinfandel Day	2029-11-21		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1901	date	E02868	National Salesperson Day	2029-12-14		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1902	date	E02804	National Re-gifting Day	2029-12-20		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1903	date	E06094	National Girls and Women in Sports Day	2029-02-07		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1904	date	E00478	Wear BLUE Day	2029-06-15		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1905	date	E03849	Administrative Professionals Day	2029-04-25		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1906	date	E04453	World Maritime Day	2029-09-27		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1907	date	E00381	National Voter Registration Day	2029-09-18		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1908	date	E00823	Colorado Day	2029-08-06		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1909	date	E01093	Herbert Hoover Day	2029-08-12		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1910	date	E02096	National First Ladies Day	2029-04-28		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1911	date	E04184	National Day of Prayer and Christian Heritage (Zambia)	2029-12-29		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1912	date	E00670	Astronomy Day	2029-04-21		Lief, chat 95 (PTO-253)	the 2029 date, by the rule or source of the earlier years' rows
+1913	undate	E04088	State Holiday	2029-04-30		Lief, chat 95 (PTO-253)	as the earlier years' rows
+1914	undate	E02229	National Haiku Poetry Day	2029-04-18		Lief, chat 95 (PTO-253)	as the earlier years' rows
+1915	undate	E02429	National Leon Day	2029-11-08		Lief, chat 95 (PTO-253)	as the earlier years' rows
+1916	undate	E06247	Partisan Primary Election Day	2029-08-14		Lief, chat 95 (PTO-253)	as the earlier years' rows
+1917	undate	E04085	Primary Election Day	2029-09-11		Lief, chat 95 (PTO-253)	as the earlier years' rows
+1918	undate	E00451	Take Down Tobacco National Day of Action	2029-03-20		Lief, chat 95 (PTO-253)	as the earlier years' rows
+1919	undate	E03714	World Fish Migration Day	2029-05-21		Lief, chat 95 (PTO-253)	as the earlier years' rows
+1920	date	E04505	Black Friday	2029-11-23		Lief, chat 95 (PTO-253)	the Friday after Thanksgiving (11/22/2029); calendarr has 11/30
+1921	date	E00422	Red Nose Day (Comic Relief)	2029-05-24		Lief, chat 95 (PTO-253)	the Thursday before Memorial Day (05/28/2029); calendarr has 05/31
+1922	undate	E04255	Belmont Stakes	2029-06-02		Lief, chat 95 (PTO-253)	as row 347: the year is carried by the projected row in sports.tsv (06/09)
+1923	tier	E06925	Super Bowl LXIII (Las Vegas)	3		Lief, chat 95 (PTO-253)	as rows 283 and 284: On calendar

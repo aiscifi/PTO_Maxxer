@@ -8,9 +8,17 @@ can move it. Everything needed is in this repository, except the data named in "
 **Status of this document.** Every step was run in the dry run unless it is marked **not run**. Examples use the dry run's
 years: old base 2027, new base 2028, new last year 2029. The record of the run is `docs/reviews/rollover-dry-run.md`.
 
-**Scripts.** The dry run wrote six one-off scripts: `bank_rows.py`, `rebase_cal.py`, `on_rows.py`, `cal_moves.py`,
-`dated_rows.py`, `infer.py`. They are not in the repository yet; commit them as `tools/rollover/` with this file. Each step
-below also says what its script does, so the step can be done without it.
+**2029 was added in chat 95 (12/21/2026) by steps 1 to 6**, from sources, not stand-ins. 2027 and 2028 kept every dated row
+(6,646 and 6,599); 2029 has 6,585. The page now holds this year and two more, which is its limit (PTO-260). **The next move is on
+01/01/2028: drop 2027 (steps 7 to 12) and add 2030 (steps 1 to 6).**
+
+**calendarr errs.** In 2029 it had Black Friday and Red Nose Day a week late. Compare each moved entry's weekday and week with the
+years before; a wrong one is corrected by a `date` row in `curation.tsv`, not in the moves file.
+
+**Scripts.** `tools/rollover/cal_moves.py` compares two calendarr pages and writes the moves file; it reproduces
+`cal_moves_2028.tsv` row for row, and names on stderr what needs a hand (eleven renamed entries). `tools/rollover/add_2029.py` is the
+record of how every 2029 row was made, by rule or from its source; copy it for the next year. `rebase_cal.py` (step 7) was a one-off
+of the dry run and is not in the repository: PTO-253, at 2.0, waits on Lief's word.
 
 ## How the window works
 
@@ -108,7 +116,7 @@ Work in a scratch copy first. Build after each numbered group; the expected resu
 5. Each `on` row of `state_days_added.tsv` and `state_closings.tsv`: add the new year's date. The `wording` column of the
    first gives the rule; `on_rows.py` computes it and checks the rule against the dates already there. Even-year rows
    (Return Day, Susan B. Anthony Day) get none in an odd year. Lithuanian Day (CT) has no rule on file.
-6. **Not run** (the packages could not be installed in the dry run). Regenerate the three JSON files in a copy of
+6. Run in chat 95; the earlier years came out identical. Regenerate the three JSON files in a copy of
    `build/source/` and copy them back; `years` must be set first:
    ```
    npm i date-holidays@3.38.0
@@ -172,13 +180,10 @@ Work in a scratch copy first. Build after each numbered group; the expected resu
 16. **Not run.** Then follow `README.md`: a row first (`pto new`: "Roll the window to <years>"), commit, publish
     (`tools/publish-prep`, skill `pto-publish`), ledger line (`pto tag`), push.
 
-## Saved scenarios
+## Saved plans
 
-The storage key carries the years (`pto-planner.scenarios.v1.2028-2029`), so the rolled page starts empty: all three plans,
-the reminders, days per year, carryover and the theme are not read, the days of the year still on the page included. No
-error. The old key stays in the browser, unread. The page tells the user nothing. Confirmed by saving on the old page and
-opening the new one in the same profile. Copying the old data under the new key is no fix: every day lands a year late.
-What users are told, and whether plans are carried over, is Lief's to decide before a rollover is published.
+Kept by calendar date since v2.0.52 (PTO-254), under a key with no year in it: the page reads them whatever years it holds, drops
+the days of a year that has gone, and says so once (`docs/pto-rules.md`, Y5; case Y3 of the page test). Nothing to do at a rollover.
 
 ## If the rollover is late
 
@@ -188,8 +193,8 @@ window builds and renders, its header taller by one row of boxes; nobody has rev
 
 ## Things that can go stale without anyone noticing
 
-- **A missing moves file or a missing year of rows makes no noise.** The page shows fewer days, or shows movable days on
-  last year's date. Step 13 and the last check of step 15 are the only guards.
+- **A year with no rows in a dated table**: the build prints a WARNING line for each (PTO-259). A few missing rows still make no
+  noise; step 13 and the last check of step 15 are the guards.
 - **date-holidays** and **ephem** versions are pinned. A newer date-holidays may carry corrected holidays for the new
   year; changing the pin also changes earlier years, so compare the output.
 - **calendarr.com** is read by hand, has no guarantee of staying online, and lists Jewish holidays on eve dates, which is
