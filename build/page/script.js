@@ -2243,7 +2243,7 @@ function renderSum() {
   const rest = bl.length
     ? stat(offDays, "day", " off") + stat(bl.length, "Break")
       + `<span class="st" title="Days off per PTO day"><span class="n">${mult(offDays, nPto)}</span><span class="l">per PTO day</span></span>`
-    : `<span class="sub">Pick a strategy in Auto Maxxer, or pick workdays on the calendar. Your totals show here.</span>`;   // PTO-335 (Lief, chat 77)
+    : `<span class="sub">Pick workdays on the Calendar or use Auto Maxxer. Totals shown here.</span>`;   // PTO-335 (Lief, chat 77); his words, chat 94
   const wl = bl.length ? warn.map(x => `<span class="sub warn">${x}</span>`).join("") : "";
   sum.innerHTML = (bl.length ? stat(nPto, "PTO day", " used") : "") + rest + wl; pd.innerHTML = rest;   // PTO-417 (Lief, chat 88): in PTO Results the warning is a tip (the line was cut off); the Print window, which scrolls, keeps its line
   if (warn.length) { pd.dataset.tip = warn.join(". ") + "."; pd.tabIndex = 0; pd.setAttribute("role", "note"); pd.setAttribute("aria-label", pd.dataset.tip); } else { delete pd.dataset.tip; pd.removeAttribute("tabindex"); pd.removeAttribute("role"); pd.removeAttribute("aria-label"); }   // PTO-336 (Lief, chat 79): N PTO days used in the Print window's box, not in PTO Days (Used there)
@@ -2510,7 +2510,7 @@ function yrDraw() { const ly = liveYears(); if (!ly.includes(YR.y)) YR.y = tlYea
   $("yr-nm").textContent = scnName(SCN.cur);
   $("yr-sum").innerHTML = tlSt(D.show(D.tot), `${u} Available`) + tlSt(D.show(D.used), `${u} Used`) + tlSt(D.show(D.rem), `${u} Remaining`, D.rem < 0 ? "ov" : "") + tlSt(n, n === 1 ? "Break" : "Breaks");
   // the months fill the pane: 4 columns, 3 or 2 as it narrows; the cells as high as lets the twelve fit, 18px at least (then the pane scrolls), 40px at most
-  const w = v.clientWidth - 28, cols = w >= 760 ? 4 : w >= 470 ? 3 : 2, rows = 12 / cols, h = v.clientHeight - 16, ch = Math.max(18, Math.min(40, Math.floor((h - rows * (23 + 16) - (rows - 1) * 12) / (rows * 6)) - 2));
+  const w = v.clientWidth - 28, cols = w >= 760 ? 4 : w >= 470 ? 3 : 2, rows = 12 / cols, h = v.clientHeight - 58,   /* 56px under the months for the floaters (PTO-341) */ ch = Math.max(18, Math.min(40, Math.floor((h - rows * (23 + 16) - (rows - 1) * 12) / (rows * 6)) - 2));
   c.style.setProperty("--yc", cols); c.style.setProperty("--ych", ch + "px");
   const what = i => { const k = D.cls.get(i), l = [k === "p" ? (D.over(i) ? "PTO, past your balance" : "PTO") : k === "e" ? "Pre-approved" : k === "l" ? "Leave/Shutdown" : k === "o" ? "Day off" : k === "w" && D.fr.has(i) ? "Part-day PTO" : ""];
     for (const x of D.marks.get(i)?.l || []) if (!l.includes(x.n)) l.push(x.n); const b = D.brk.find(x => i >= x.a && i <= x.b); if (b) l.push(b.title); return l.filter(Boolean).join(" · "); };
