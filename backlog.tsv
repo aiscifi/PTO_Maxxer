@@ -1,12 +1,12 @@
 ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note	Group	Prelim Value	Prelim Effort
 PTO-254	Planner	2.0	8	Open	backlog	Saved scenarios carried across a rollover, or the user told they were not				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-04 and RO-15	Flexible calendar	Medium	Low-Med
-PTO-437	UX	2.0	10	In progress	backlog	PTO Maxxer updates the Timeline view the same as the calendar view				Lief, chat 92; built v2.0.47	G3 Sharing and output		
 PTO-253	Maintenance	2.0		Open	backlog	One rollover script: holiday rows, lead-in and lead-out, re-based calendarr list, dropped-year rows, on rows by rule				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md)	Flexible calendar	High	Medium
 PTO-257	Calendar	2.0		Open	backlog	Dated curation rows (date, undate) and year-named events (Super Bowl) at a rollover: a list the procedure checks				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-13	Flexible calendar	Medium	Low
 PTO-259	Maintenance	2.0		Open	backlog	The build warns when a later year's moves file is empty or a dated table has no row for a page year				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-12	Flexible calendar	Medium	Low
 PTO-260	UX	2.0		Open	backlog	Header year groups for a three-year window				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md)	Flexible calendar	Low	Low-Med
 PTO-340	Planner	2.0		Open	backlog	A PTO year that starts in a month other than January (fiscal year, hire anniversary); with PTO-038				With the flexible calendar group (Lief, chat 95); on hold in chat 93	Flexible calendar	Medium	Med-High
-PTO-459	UX	2.0		In progress	backlog	Timeline: the Plan subheader says Days or Hours in each figure's label (N Days Available, N Hours Used ...)				Lief, chat 94			
+PTO-460	Planner	2.0		Open	backlog	Flexible calendar: a calendar that can start on any date and run any length, not tied to calendar years; the lead row of PTO-253, 254, 257, 259, 260 and 340				Lief, chat 95; the design is proposed first, his review is next	Flexible calendar		
+PTO-461	UX	2.0		Open	backlog	Timeline: a break past the balance alternates yellow PTO days and green days off, which reads as later days covered by PTO; the riser over a day off to be told apart from PTO				Lief, chat 95; mockups first			
 PTO-035	Planner	2.1		Open	v2_3_features	Personal-date types + styling	Medium	Medium	S2	Birthday/anniversary/remembrance; quieter remembrance ring.	G6 Interaction	Low-Med	Medium
 PTO-150	Export	2.1		Open	v2_3_features	My plan PDF as a formatted plan with boxes and drawings	Medium	High		Lief, chat 30	G3 Sharing and output	Medium	Medium
 PTO-194	UX	2.1		Open	v2_3_features	Personal Reminders label: predictive typing for Birthday and Anniversary		Low		Lief, chat 41	G6 Interaction	Low	Low
@@ -383,6 +383,7 @@ PTO-441	UX	2.0	3	Done	closed	Timeline: add or remove a plan there, without openi
 PTO-434	UX	2.0	4	Done	closed	A full-screen option for the calendar and the Timeline that hides the Planner, Events and Advanced tabs, more obvious than the pane's chevron handle				Lief, chat 91	G6 Interaction		
 PTO-428	UX	2.0	6	Done	closed	PTO-048C: the Timeline's holiday labels clickable: show the PTO Maxxer options of that holiday (evaluate)				Lief, chat 90: an optional addition to PTO-048, for evaluation	G3 Sharing and output		
 PTO-341	Calendar	2.0	7	Done	closed	The whole year on one screen: twelve small months showing the breaks; the base of PTO-047 and PTO-150				Chat 75 project review (docs/reviews/project-review-1.0.md), F3, U14. Lief, chat 75: added	G3 Sharing and output	Med-High	Medium
+PTO-437	UX	2.0	10	Done	closed	PTO Maxxer updates the Timeline view the same as the calendar view				Lief, chat 92; built v2.0.47	G3 Sharing and output		
 PTO-023	UX	2.0		Done	closed	Full accessibility review	High	Medium	UX5	WCAG 2.1 AA pass over the whole page.	G7 Onboarding, accessibility and look	High	Low-Med
 PTO-038	Planner	2.0		Done	closed	Use-it-or-lose-it planner	Medium	Medium	C13a	Non-trivial.	G2 Planner model	Med-High	Medium
 PTO-040	Planner	2.0		Done	closed	Plan comparison (two side by side)	Low-Med	High	C13e	Needs the share-link URL state	G3 Sharing and output	Low-Med	High
@@ -459,6 +460,7 @@ PTO-455	UX	2.0		Done	closed	Settings row: smooth curved connectors where an open
 PTO-456	UX	2.0		Done	closed	Timeline: no year pills; the year is the one set in Advanced, Calendar View				Lief, chat 94			
 PTO-457	UX	2.0		Done	closed	The data font's zero drawn plain, without the dot				Lief, chat 94			
 PTO-458	UX	2.0		Done	closed	Your Schedule: the box's title back from Days you don't work				Lief, chat 94			
+PTO-459	UX	2.0		Done	closed	Timeline: the Plan subheader says Days or Hours in each figure's label (N Days Available, N Hours Used ...)				Lief, chat 94			
 PTO-056	UX	2.1		Merged	closed	Optional guided first-run path over the dense grid	Low-Med	Medium	NEW8	Merged into PTO-299 (Help Menu), Lief, chat 94	G7 Onboarding, accessibility and look	Medium	Medium
 PTO-X01	Planner	-		Rejected	closed	Import personal dates from Google Contacts / Calendar			C12b	Lief, chat 6.			
 PTO-X02	Export	-		Rejected	closed	CSV download of the request			C14b	Lief, chat 6.			
