@@ -1914,7 +1914,7 @@ function sugCard(G, B) {
       p.title = lit && n === lvl(side) ? `Step back to ${say(fig(t.add, t.gone))}` : (lit ? "" : "Take ") + say(fx) + (cx.over ? `. More than the ${plural(nd(Math.max(0, cx.left)), "PTO day")} left in ${cx.sy}` : "");
     }
   }
-  const cand = days => { candDays = new Set(days || []); refreshYear(); };
+  const cand = days => { candDays = new Set(days || []); refreshYear(); tlCand(); };
   const gL = group("L"), gR = group("R");             // built before the wiring below, which walks pips
   for (const { p, side, n } of pips) {
     const quiet = () => sugQuiet && sugQuiet[0] === of && sugQuiet[1] === side && sugQuiet[2] === n;
@@ -2447,12 +2447,16 @@ function tlDraw(still) {
   const g = (id, p, q) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity="${p}"/><stop offset="1" stop-opacity="${q}"/></linearGradient>`;
   c.style.width = W + "px"; c.style.height = H + "px"; c.classList.toggle("still", !!still);
   c.innerHTML = `<div aria-hidden="true">${mo}</div><div aria-hidden="true">${mt}</div><div class="tlmh" aria-hidden="true" style="height:${TL_MO}px">${mh}</div><svg class="tldf" width="0" height="0" aria-hidden="true"><defs>${g("tl-gp", 1, .72)}${g("tl-go", .5, .24)}${g("tl-gf", .26, .1)}</defs></svg>`
-    + Ds.map((d, j) => `<section data-k="${d.k}" aria-label="${esc(d.name)}" style="height:${trs[j].h}px">${bands[j]}<svg width="${W}" height="${trs[j].h}" aria-hidden="true">${trs[j].svg}${us(d, trs[j])}</svg><i class="tldot" style="top:${trs[j].base + 4 + TL_LINE / 2 - 5}px"></i><div class="tltag" style="top:${TL.ph + 3}px"></div><ol aria-label="Breaks">${trs[j].up}</ol><ul class="sro" aria-label="Holidays, events and reminders">${[...d.marks].sort((p, q) => p[0] - q[0]).map(([i, o]) => `<li>${monDay(i)}: ${esc(o.l.map(x => x.n).join(", "))}</li>`).join("")}</ul></section>`).join("") + `<div class="tlnow" id="tl-now"></div>`;
-  if (many) tlEven(c); TL.tg = [...c.querySelectorAll(".tltag")];
+    + Ds.map((d, j) => `<section data-k="${d.k}" aria-label="${esc(d.name)}" style="height:${trs[j].h}px">${bands[j]}<svg width="${W}" height="${trs[j].h}" aria-hidden="true">${trs[j].svg}${us(d, trs[j])}<g class="tlcand" data-y="${trs[j].base + 4}"></g></svg><i class="tldot" style="top:${trs[j].base + 4 + TL_LINE / 2 - 5}px"></i><div class="tltag" style="top:${TL.ph + 3}px"></div><ol aria-label="Breaks">${trs[j].up}</ol><ul class="sro" aria-label="Holidays, events and reminders">${[...d.marks].sort((p, q) => p[0] - q[0]).map(([i, o]) => `<li>${monDay(i)}: ${esc(o.l.map(x => x.n).join(", "))}</li>`).join("")}</ul></section>`).join("") + `<div class="tlnow" id="tl-now"></div>`;
+  if (many) tlEven(c); TL.tg = [...c.querySelectorAll(".tltag")]; tlCand();
   { const tall = v.clientHeight - TL_PB < H - 1; v.classList.toggle("tall", tall); v.classList.toggle("pan", tall || W > v.clientWidth + 1); }
   const its = c.querySelectorAll(".tlb, .tlhill"); TL.io?.disconnect(); if (still) { for (const e of its) e.classList.add("in"); return; }
   TL.io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add("in"); TL.io.unobserve(e.target); } }, { root: v, rootMargin: "200% -24px 200% 400px" }); for (const e of its) TL.io.observe(e);
 }
+// PTO-437 (Lief, chat 95): the days a PTO Maxxer card offers under the pointer (candDays) are outlined on the plan's line as they are on the calendar; days side by side share one outline, 5px wide at least
+function tlCand() { if (!TLON || !TL.X) return; const g = document.querySelector(`#tl-c section[data-k="${SCN.cur}"] .tlcand`); if (!g) return; const y = +g.dataset.y, l = [...candDays].filter(i => i >= TL.a && i <= TL.b).sort((a, b) => a - b), R = [];
+  for (const i of l) R.length && R[R.length - 1][1] === i - 1 ? R[R.length - 1][1] = i : R.push([i, i]);
+  g.innerHTML = R.map(([a, b]) => { const w = Math.max(5, (b - a + 1) * TL.P), x = (TL.X(a) + TL.X(b + 1) - w) / 2; return `<rect x="${x}" y="${y - 3}" width="${w}" height="${TL_LINE + 6}" rx="3"/>`; }).join(""); }
 // The line stands on one day and the plan's figures give that day's totals. It follows the mouse; the arrow keys move it; on a swipe it crosses the window with the year.
 function tlRead() { const v = $("tl-view"), mx = v.scrollWidth - v.clientWidth, N = TL.y1 - TL.y0, cl = i => Math.min(TL.y1 - 1, Math.max(TL.y0, i));
   if (TL.mx !== null) TL.r = cl(TL.a + Math.floor((v.scrollLeft + TL.mx) / TL.P)); else if (TL.swipe && mx > 1) TL.r = cl(TL.y0 + Math.floor(v.scrollLeft / mx * N)); const i = TL.r;

@@ -1,6 +1,6 @@
 ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note	Group	Prelim Value	Prelim Effort
 PTO-254	Planner	2.0	8	Open	backlog	Saved scenarios carried across a rollover, or the user told they were not				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-04 and RO-15	Flexible calendar	Medium	Low-Med
-PTO-437	UX	2.0	10	Open	backlog	PTO Maxxer updates the Timeline view the same as the calendar view				Lief, chat 92; not to be built yet	G3 Sharing and output		
+PTO-437	UX	2.0	10	In progress	backlog	PTO Maxxer updates the Timeline view the same as the calendar view				Lief, chat 92; built v2.0.47	G3 Sharing and output		
 PTO-253	Maintenance	2.0		Open	backlog	One rollover script: holiday rows, lead-in and lead-out, re-based calendarr list, dropped-year rows, on rows by rule				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md)	Flexible calendar	High	Medium
 PTO-257	Calendar	2.0		Open	backlog	Dated curation rows (date, undate) and year-named events (Super Bowl) at a rollover: a list the procedure checks				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-13	Flexible calendar	Medium	Low
 PTO-259	Maintenance	2.0		Open	backlog	The build warns when a later year's moves file is empty or a dated table has no row for a page year				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-12	Flexible calendar	Medium	Low

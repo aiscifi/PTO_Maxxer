@@ -1041,7 +1041,7 @@ button.dn { padding: 0; border: none; background: none; color: var(--ink); font-
 .tlhill { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); transition: transform .7s cubic-bezier(.2, .8, .25, 1); } .tlhill.in { transform: none; }
 .tlbar.p { fill: url(#tl-gp); } .tlbar.o { fill: url(#tl-go); } .tlbar.f { fill: url(#tl-gf); } .tlbar.v { fill: var(--ovr); stroke: var(--ovr-ed); stroke-width: 1; } .tlbar.v.thin { stroke: none; }
 #tl-gp stop, #tl-go stop, #tl-gf stop { stop-color: var(--streak); }
-.tlubl rect { fill: var(--warn); }
+.tlubl rect { fill: var(--warn); } .tlcand rect { fill: none; stroke: var(--streak); stroke-width: 2; stroke-dasharray: 4 3; }   /* PTO-437: the calendar's .day.cand */
 .tlfl { position: absolute; box-sizing: border-box; --tc: var(--c-legal); opacity: 0; transition: opacity .45s .15s, transform .55s .15s cubic-bezier(.2, .8, .25, 1); } .tlfl.in { opacity: 1; transform: none !important; }
 .tlc.still .tlfl, .tlc.still .tlhill { transition: none; }
 .tlfl::before { content: ""; position: absolute; left: 0; width: 1px; background: var(--tc); opacity: .6; } .tlfl.rt::before { left: auto; right: 0; }
