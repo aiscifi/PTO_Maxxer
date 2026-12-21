@@ -1039,8 +1039,8 @@ button.dn { padding: 0; border: none; background: none; color: var(--ink); font-
 .tlmo:first-child, .tlmn:first-child { border-left: none; }
 .tlday { stroke: none; fill: var(--surface); } .tlday.w { stroke: var(--line); stroke-width: 1; } .tlday.o { fill: var(--off-hatch); } .tlday.h { fill: var(--c-legal); } .tlday.p { fill: var(--pto); } .tlday.e { fill: var(--pre); } .tlday.l { fill: var(--leave); } .tlday.h.un, .tlday.m.ev.un { fill: var(--unsel); } .tlday.m.ev { fill: var(--c-legal); } .tlday.m.pers { fill: var(--c-personal); } .tlday.past { opacity: .45; }
 .tlhill { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); transition: transform .7s cubic-bezier(.2, .8, .25, 1); } .tlhill.in { transform: none; }
-.tlbar.p { fill: url(#tl-gp); } .tlbar.o { fill: url(#tl-go); } .tlbar.f { fill: url(#tl-gf); } .tlbar.v { fill: var(--ovr); stroke: var(--ovr-ed); stroke-width: 1; } .tlbar.v.thin { stroke: none; }
-#tl-gp stop, #tl-go stop, #tl-gf stop { stop-color: var(--streak); }
+.tlbar.p { fill: url(#tl-gp); } .tlbar.o { fill: url(#tl-go); } .tlbar.f { fill: url(#tl-gf); } .tlbar.h { fill: url(#tl-gh); } .tlbar.e { fill: url(#tl-ge); } .tlbar.l { fill: url(#tl-gl); } .tlbar.v { fill: var(--ovr); stroke: var(--ovr-ed); stroke-width: 1; } .tlbar.v.thin { stroke: none; }
+#tl-gp stop { stop-color: var(--streak); } #tl-go stop, #tl-gf stop { stop-color: var(--off-hatch); } #tl-gh stop { stop-color: var(--c-legal); } #tl-ge stop { stop-color: var(--pre); } #tl-gl stop { stop-color: var(--leave); }
 .tlubl rect { fill: var(--warn); } .tlcand rect { fill: none; stroke: var(--streak); stroke-width: 2; stroke-dasharray: 4 3; }   /* PTO-437: the calendar's .day.cand */
 .tlfl { position: absolute; box-sizing: border-box; --tc: var(--c-legal); opacity: 0; transition: opacity .45s .15s, transform .55s .15s cubic-bezier(.2, .8, .25, 1); } .tlfl.in { opacity: 1; transform: none !important; }
 .tlc.still .tlfl, .tlc.still .tlhill { transition: none; }
