@@ -5,6 +5,10 @@
 // PTO-205: the publish label, written in by build/scripts/assemble.py from PTO_LABEL (tools/publish-prep). A build without one, the page test included, reads "dev".
 const BUILD_RAW = "/*LABEL*/", BUILD = BUILD_RAW[0] === "/" ? "dev" : BUILD_RAW;   // PTO-346: not shown on the page; publish-prep and tools/deploy check the label here
 const YEARS = META.years, YEAR = YEARS[0], YLAST = YEARS[YEARS.length - 1];
+// PTO-451 (Lief, chat 95): no field here is a login or a card. Each carries the marks LastPass, 1Password, Bitwarden and Dashlane read as "leave alone" (the template's fields carry them in the markup)
+function noFill(i) { i.autocomplete = "off"; i.setAttribute("data-lpignore", "true"); i.setAttribute("data-1p-ignore", ""); i.setAttribute("data-bwignore", ""); i.setAttribute("data-form-type", "other"); return i; }
+const NOFILL = 'autocomplete="off" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other"';
+const rateId = y => "acr-each" + YEARS.indexOf(y);   // no year in a rate field's id, and no "date" in its class: beside "2027" they read as a card's expiration date
 const D0 = new Date(YEAR, 0, 1);
 const NDAYS = Math.round((new Date(YLAST + 1, 0, 1) - D0) / 864e5), LEADOUT = META.leadOut;
 const dateOf = i => new Date(YEAR, 0, 1 + i);
@@ -418,7 +422,7 @@ function buildMeter() {
     + `<span class="cell entry g1" id="mcg${y}">${stp(y, "grant", -1, "g1")}${stp(y, "grant", 1, "g1")}</span><span class="cell g2" id="cryb${y}"><span class="v" id="cry${y}"></span></span><span class="cell g3"><span class="v" id="used${y}"></span></span><span class="cell big g4"><span class="v" id="left${y}"></span></span></div>`).join("");
   // PTO-038 (Lief, chat 91): the fold's Carryover row, one a year shown: the entry, the last day to use it and what is used of it, side by side
   $("carryg").innerHTML = YEARS.map(y => `<div class="mgrp" id="cg${y}" role="group" aria-label="Carryover ${y}"><span class="myr" id="cyr${y}">${y}</span><span class="mh">Carryover</span><span class="mh" id="ubl${y}">Use by</span><span class="mh" id="cul${y}">Used</span>`
-    + `<span class="cell entry" id="mcc${y}">${stp(y, "carry", -1, "")}${stp(y, "carry", 1, "")}</span><span class="cell entry" id="ubb${y}"><input type="text" id="ub-in${y}" inputmode="numeric" maxlength="5" placeholder="mm/dd" autocomplete="off" aria-label="Use the ${y} carryover by, month and day"></span><span class="cell" id="cub${y}"><span class="v" id="cu${y}"></span></span></div>`).join("");
+    + `<span class="cell entry" id="mcc${y}">${stp(y, "carry", -1, "")}${stp(y, "carry", 1, "")}</span><span class="cell entry" id="ubb${y}"><input type="text" id="ub-in${y}" inputmode="numeric" maxlength="5" placeholder="mm/dd" ${NOFILL} aria-label="Use the ${y} carryover by, month and day"></span><span class="cell" id="cub${y}"><span class="v" id="cu${y}"></span></span></div>`).join("");
   // A step adds or takes one day (one hour in Hours) from the figure shown (the box's own, or the one it follows), as if typed: 0 to 366
   $("p-days").addEventListener("click", ev => { const b = ev.target.closest(".mstep[data-y]"); if (!b) return; const r = PIN_IN.find(x => x.y === +b.dataset.y && x.k === b.dataset.k);
     if (!r || r.inp.disabled) return; const v = parseFloat(r.inp.value) || 0; r.inp.value = numShow(Math.min(balMax(), Math.max(0, Math.round((v + +b.dataset.d) * 100) / 100)));
@@ -474,7 +478,7 @@ const idxShow = i => { const d = dateOf(i); return `${String(d.getMonth() + 1).p
 function buildInputs() {
   YEARS.forEach((y, x) => {
     for (const k of ["grant", "carry"]) {   // PTO-281 (Lief, chat 62): the boxes in PTO Days are the only ones; the PTO Inputs grid is gone
-      const inp = document.createElement("input"); inp.type = "text"; inp.inputMode = "decimal"; inp.maxLength = 6; inp.autocomplete = "off";
+      const inp = document.createElement("input"); inp.type = "text"; inp.inputMode = "decimal"; inp.maxLength = 6; noFill(inp);
       // an empty box is "not entered", which puts the default back
       // PTO-132: on the start year's row the two boxes hold the period's figures, not the year's
       inp.addEventListener("input", () => { const t = inp.value.trim(), v = parseFloat(t), val = t === "" || isNaN(v) ? null : Math.min(balMax(), Math.max(0, S.hrs.on ? qh(v) : v));
@@ -500,8 +504,8 @@ function buildInputs() {
   // the rate; it holds no state of its own, so the next figure typed above simply takes over, and a year with no
   // figure of its own still follows the year before.
   for (const y of YEARS) {
-    const lab = document.createElement("label"), ri = document.createElement("input"); lab.id = "acr-ratel" + y; const pl = document.createElement("span"); pl.className = "pl"; pl.textContent = `${y} Rate`; const sm = document.createElement("span"); sm.className = "sus"; sm.id = "acr-sus" + y; sm.textContent = "Blackout Dates accrue no PTO"; sm.hidden = true; lab.append(pl, ri, sm);   // PTO-289 (Lief, chat 63)
-    ri.type = "text"; ri.className = "mdate"; ri.id = "acr-rate" + y; ri.maxLength = 6; ri.inputMode = "decimal"; ri.autocomplete = "off"; $("acr-rates").appendChild(lab);
+    const lab = document.createElement("label"), ri = document.createElement("input"); lab.id = "acr-ratel" + y; const pl = document.createElement("span"); pl.className = "pl"; pl.textContent = `${y} Rate`; const sm = document.createElement("span"); sm.className = "sus"; sm.id = "acr-sus" + y; sm.hidden = true; lab.append(pl, ri, sm);   // PTO-289 (Lief, chat 63)
+    ri.type = "text"; ri.className = "mnum"; ri.id = rateId(y); ri.maxLength = 6; ri.inputMode = "decimal"; noFill(ri); $("acr-rates").appendChild(lab);
     ri.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); ri.blur(); } });
     ri.addEventListener("focus", () => ri.select()); ri.addEventListener("mouseup", e => e.preventDefault());
     ri.addEventListener("change", () => { const v = ri.value.trim(), r = Number(v), from = y === startYear(), n = payRun(y).s;
@@ -581,12 +585,12 @@ function renderInputs() {
     pi.title = fixed ? "Set by the pay cycle" : S.pin.pay ? "Entered by you. Clear the box to go back to the first Friday of the year." : "The first Friday of the year. Type any one of your paydays to change it."; }
   const RR = Object.fromEntries(YEARS.map(y => [y, payRun(y)])), rate = (y, n = RR[y].s) => { const g = y === ys ? startPer() : balIn(y, "grant"); return n ? g / n : 0; };
   const live = liveYears(); $("acr-raterow").hidden = false;
-  for (const y of YEARS) { const ri = $("acr-rate" + y); $("acr-ratel" + y).hidden = !live.includes(y) || !YF.sug.has(y); if (act === ri) continue;
+  for (const y of YEARS) { const ri = $(rateId(y)); $("acr-ratel" + y).hidden = !live.includes(y) || !YF.sug.has(y); if (act === ri) continue;
     ri.value = String(Math.round(rate(y) * (S.hrs.on ? dayLen() : 1) * 1000) / 1000); ri.removeAttribute("aria-invalid"); ri.setAttribute("aria-label", `Accrual rate for ${y}, ${S.hrs.on ? "hours" : "days"} on each payday` + (RR[y].off ? ", higher because none accrues in Blackout Dates" : ""));
     ri.title = `${S.hrs.on ? "Hours" : "Days"} earned on each payday in ${y}, worked out from Available above. Type your own rate to set them.`; }
   // PTO-443 (Lief, chat 93): the words beside a rate that Blackout Dates raise
   { const un = S.hrs.on ? dayLen() : 1, r3 = v => Math.round(v * un * 1000) / 1000;
-    for (const y of YEARS) { const m = $("acr-sus" + y); m.hidden = !RR[y].off; m.title = RR[y].off ? `No PTO accrues on the ${plural(RR[y].off, "workday")} of your Blackout Dates in ${y} that use no PTO, so the other paydays bring ${r3(rate(y))} each in place of ${r3(rate(y, RR[y].n))} and the year still brings all of it. A pay period partly blacked out brings its share.` : ""; } }
+    for (const y of YEARS) { const m = $("acr-sus" + y); m.hidden = !RR[y].off; m.textContent = RR[y].off ? "Blackout Dates accrue no PTO" : ""; m.title = RR[y].off ? `No PTO accrues on the ${plural(RR[y].off, "workday")} of your Blackout Dates in ${y} that use no PTO, so the other paydays bring ${r3(rate(y))} each in place of ${r3(rate(y, RR[y].n))} and the year still brings all of it. A pay period partly blacked out brings its share.` : ""; } }
 }
 
 // ---------- schedule + bank holidays ----------
@@ -758,15 +762,17 @@ function pickSched(k) {
 }
 // PTO-012, PTO-338 (Lief, chat 76): the Teacher and Manufacturer pills. A press fills in that set's breaks from mandated.tsv,
 // each row marked as the set's (t); the user then edits them. A press on a pill that is on takes its rows out again, after a
-// second press to confirm. Rows the user typed, and rows turned to PTO, are not the pill's and stay.
+// second press to confirm where the user changed them (PTO-462). Rows the user typed, and rows turned to PTO, are not the pill's and stay.
 const mandPreset = k => META.mandated.filter(m => m.set === k).map(m => ({ name: m.name, a: m.a, b: m.b, t: k }));
 const mandOn = k => S.mand.list.some(r => r.t === k);
+const mandSig = l => JSON.stringify(l.map(r => [r.a, r.b, r.name]).sort()), mandChanged = k => mandSig(S.mand.list.filter(r => r.t === k)) !== mandSig(mandPreset(k));   // PTO-462: the set is no longer the standard one
 const disarmMand = () => { for (const k of ["teacher", "manu"]) { const b = $("mp-" + k); if (!b.dataset.arm) continue; delete b.dataset.arm; b.removeAttribute("aria-label"); clearTimeout(b.t); } };
 function mandClick(k, ev) {
   ev.stopPropagation();
   const b = $("mp-" + k), on = mandOn(k), armed = !!b.dataset.arm;
   disarmMand();
-  if (on && !armed) { b.dataset.arm = 1; b.setAttribute("aria-label", `Confirm removing the ${k === "teacher" ? "Teacher" : "Manufacturer"} breaks`); b.t = setTimeout(disarmMand, 6000); return; }
+  // PTO-462 (Lief, chat 95): a set as it was filled in goes at once; one the user changed asks first
+  if (on && !armed && mandChanged(k)) { b.dataset.arm = 1; b.setAttribute("aria-label", `Confirm removing the ${k === "teacher" ? "Teaching" : "Manufacturing"} breaks and your changes to them`); b.t = setTimeout(disarmMand, 6000); return; }
   // PTO-411 (Lief, chats 87 and 88): Teacher and Manufacturer are one or the other. A press on the other pill takes this set's rows out and
   // keeps them as they stand (S.mand.kept), so a press back brings the user's own dates; a confirmed clear forgets them.
   const o = k === "teacher" ? "manu" : "teacher", kept = S.mand.kept;
@@ -1108,7 +1114,7 @@ function topFirst(key, rows) { if (key === "sel") return [rows, 0];
   return [a.concat(b), a.length && b.length ? a.length : 0]; }
 // PTO-185 (Lief, chat 53): stf, the State and local list: a filter by state under the rule, for what is below it. The field fills in
 // as he types and Enter takes the state; each state taken is a pill, and a click on it lets it go.
-const stBar = () => `<div class="stf"><input type="text" id="stf-in" placeholder="Filter by state" aria-label="Filter by state: type a state and press Enter" autocomplete="off" spellcheck="false">${STATES.filter(s => SF.has(s.k)).map(s => `<button type="button" class="stp" data-st="${s.k}" aria-pressed="true" title="Stop filtering by ${esc(s.name)}">${esc(s.name)} \u00d7</button>`).join("")}</div>`;
+const stBar = () => `<div class="stf"><input type="text" id="stf-in" placeholder="Filter by state" aria-label="Filter by state: type a state and press Enter" ${NOFILL} spellcheck="false">${STATES.filter(s => SF.has(s.k)).map(s => `<button type="button" class="stp" data-st="${s.k}" aria-pressed="true" title="Stop filtering by ${esc(s.name)}">${esc(s.name)} \u00d7</button>`).join("")}</div>`;
 function evList(el, level, key, rows0, empty, stf) {
   const box = document.createElement("div"); box.className = `sel-list in-tree l${level}`; box.dataset.key = key;
   let [rows, cut] = topFirst(key, rows0), html = "", x = 0, bar = !stf; const lim = PGL.get(key) || SEL_PAGE;
@@ -3013,7 +3019,7 @@ function renderPre() {
   const shown = r => !r.t || (mandIdx(r.a) === null ? true : (ST !== null ? yearOf(ST) === yearOf(mandIdx(r.a)) : YS.has(yearOf(mandIdx(r.a)))));
   const rows = [...runs.map(r => ({ pto: true, r, a: r.a, name: preName(r) })), ...S.mand.list.filter(shown).map(r => ({ pto: false, r, a: mandIdx(r.a), name: r.name }))]
     .sort((x, y) => (x.a ?? Infinity) - (y.a ?? Infinity));   // by first day; a row with no first day last
-  const field = (cls, label, val, ph) => { const i = document.createElement("input"); i.type = "text"; i.className = cls; i.setAttribute("aria-label", label); i.value = val;
+  const field = (cls, label, val, ph) => { const i = noFill(document.createElement("input")); i.type = "text"; i.className = cls; i.setAttribute("aria-label", label); i.value = val;
     if (cls === "mname") { i.maxLength = 24; i.placeholder = ph; } else { i.maxLength = 10; i.placeholder = "mm/dd/yy"; i.inputMode = "numeric"; maskOn(i); }   // the slashes go in as you type (Lief, chat 30)
     return i; };
   const pill = (on, what) => { const b = document.createElement("button"); b.type = "button"; b.className = "ptoadd" + (on ? " on" : ""); b.textContent = "PTO"; b.setAttribute("aria-pressed", on);
@@ -3039,9 +3045,9 @@ function renderPre() {
     } else {
       nm.addEventListener("change", () => { r.name = nm.value.trim() || "Break"; schedChanged(); });
       for (const [key, inp] of [["a", A], ["b", B]]) inp.addEventListener("change", () => { const v = inp.value.trim();   // not a date, or a first day after the last: outlined, left as typed and not applied
-        const iso = v ? mandParse(v) : "", other = mandIdx(key === "a" ? r.b : r.a), me = iso ? mandIdx(iso) : null;
+        const iso = v ? mandParse(v) : "", o = key === "a" ? "b" : "a", oi = key === "a" ? B : A, ov = oi.value.trim(), oiso = ov ? mandParse(ov) : "", held = oiso === null ? r[o] : oiso, other = mandIdx(held), me = iso ? mandIdx(iso) : null;   // PTO-462: the other day as it stands in its field, so a break moved later, first day first, is taken once both are typed
         if (iso === null) return bad(inp, "Enter a date as mm/dd/yy."); if (me !== null && other !== null && (key === "a" ? me > other : me < other)) return bad(inp, "The first day must be on or before the last day.");
-        r[key] = iso; preErr(""); schedChanged(); });
+        r[key] = iso; r[o] = held; preErr(""); schedChanged(); });
       // To PTO: the row leaves the breaks first, so its workdays are workdays again; if none can be taken it goes back as it was.
       P.addEventListener("click", () => { if (!mandOk(r)) return preErr("Enter both days first.");
         const at = S.mand.list.indexOf(r); S.mand.list.splice(at, 1); mandBuild(); const res = preDays(r.a, r.b);
@@ -3302,7 +3308,7 @@ function scnCopyTo(k) {
 // click away to keep, Escape to cancel, clear it to get the default name back.
 function scnRename(k) {
   const b = SCN_BTN[k], inp = document.createElement("input");
-  inp.type = "text"; inp.className = "sname"; inp.value = scnName(k); inp.maxLength = 16;
+  noFill(inp); inp.type = "text"; inp.className = "sname"; inp.value = scnName(k); inp.maxLength = 16;
   inp.setAttribute("aria-label", "Name this scenario");
   const ed = b.nextElementSibling; b.hidden = ed.hidden = true; b.before(inp); inp.focus(); inp.select();
   let settled = false;
