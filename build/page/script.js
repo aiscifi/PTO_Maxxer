@@ -1152,6 +1152,7 @@ const usNone = () => { US_CAL.clear(); for (const h of BANK) { S.bank[h.id] = fa
 // time, fixed so the box's scrolling does not cut them: placeDrops() sets each box's --dt, --dl, --dw and --dh. Escape or a click
 // outside closes the open one; a sideways scroll of the row or a resize places it again.
 function placeDrops() {   // PTO-395 (Lief, chat 87): a drop hangs from its box's foot, 1px wider each side, inside one blue outline with it
+  let tabPath = null;
   for (const b of $("strip").children) { const r = b.getBoundingClientRect(), t = r.bottom - 1;
   b.style.setProperty("--dt", t + "px"); b.style.setProperty("--dl", r.left - 1 + "px"); b.style.setProperty("--dw", r.width + 2 + "px"); b.style.setProperty("--dh", Math.max(160, innerHeight - t - 16) + "px");
   const o = b.querySelector(".folds3 > details[open] > summary"); if (o) { const q = o.getBoundingClientRect(), v = getComputedStyle(b), p = parseFloat(v.getPropertyValue("--tabx")) || 0, d = o.parentNode.querySelector(".drop")?.getBoundingClientRect(), foot = d && Math.abs(q.bottom + 10 - r.bottom) < 4;
@@ -1160,10 +1161,20 @@ function placeDrops() {   // PTO-395 (Lief, chat 87): a drop hangs from its box'
     // A tab within 16px of the drop's edge (Carryover at the left, Hours at the right) is drawn flush with it: its side runs straight down into the drop's edge, with no curve (a hook there until v2.0.41)
     const dl = d ? d.left : r.left - 1, dr = d ? d.right : r.right + 1, tl = q.left - p, tr = q.right + p, fl = foot && tl - dl < 16, fr = foot && dr - tr < 16, gl = fl ? dl : tl - 6, gr = fr ? dr : tr + 6;
     b.style.setProperty("--tx", gl - dl + "px"); b.style.setProperty("--tw", foot ? gr - gl + "px" : "0px"); b.classList.toggle("tabft", !!foot); b.classList.toggle("tabfl", fl); b.classList.toggle("tabfr", fr);
-    if (foot) { b.style.setProperty("--lb", d.top + 2 - q.bottom + "px"); b.style.setProperty("--el", tl - dl + "px"); b.style.setProperty("--er", dr - tr + "px"); } } } }
+    if (foot) { tabPath = { d, q, tl: fl ? dl : tl, tr: fr ? dr : tr, fl, fr }; } } }
+  tabDraw(tabPath); }
+// PTO-455 (Lief, chat 94): the open tab, its two joins and the line over the drop are one stroke of one SVG path, fixed over the page, so nothing has to meet at the joins.
+// Until v2.0.42 they were three pieces (the label's border, the drop's top line, two quarter rings) placed from fractional positions: they met at 100% zoom and drifted apart
+// by a pixel or two at other display scales. Its points are rounded to the screen's own pixels. A tab within 16px of the drop's edge is flush with it: no join on that side.
+function tabDraw(t) { let g = $("tabo"); if (!g) { g = document.createElementNS("http://www.w3.org/2000/svg", "svg"); g.id = "tabo"; g.setAttribute("aria-hidden", "true"); document.body.appendChild(g); }
+  if (!t) { g.style.display = "none"; return; } const k = devicePixelRatio || 1, px = v => Math.round(v * k) / k, R = 8, r = 6, { d, q } = t;
+  const x0 = px(d.left), x1 = px(d.right), y0 = px(d.top + 1), xl = px(t.tl + 1), xr = px(t.tr - 1), yt = px(q.top - 6), top = yt - 2;
+  const L = t.fl ? `M${xl} ${y0 + 1}` : `M${x0} ${y0}H${xl - R}A${R} ${R} 0 0 0 ${xl} ${y0 - R}`, Rt = t.fr ? `V${y0 + 1}` : `V${y0 - R}A${R} ${R} 0 0 0 ${xr + R} ${y0}H${x1}`;
+  g.style.cssText = `display:block;left:${x0}px;top:${top}px;width:${x1 - x0}px;height:${y0 + 2 - top}px`; g.setAttribute("viewBox", `${x0} ${top} ${x1 - x0} ${y0 + 2 - top}`);
+  g.innerHTML = `<path d="${L}V${yt + r}A${r} ${r} 0 0 1 ${xl + r} ${yt}H${xr - r}A${r} ${r} 0 0 1 ${xr} ${yt + r}${Rt}"/>`; }
 { const ST_ = $("strip"), openDrops = () => [...ST_.querySelectorAll(".oshift[open], .lfold[open]")];
   for (const sm of ST_.querySelectorAll(":scope > .panel > summary")) sm.addEventListener("click", ev => ev.preventDefault());
-  ST_.addEventListener("toggle", ev => { const d = ev.target; if (!d.open || !d.matches?.(".oshift, .lfold")) return; for (const o of openDrops()) if (o !== d) o.open = false; placeDrops(); }, true);
+  ST_.addEventListener("toggle", ev => { const d = ev.target; if (!d.matches?.(".oshift, .lfold")) return; if (d.open) for (const o of openDrops()) if (o !== d) o.open = false; placeDrops(); }, true);   // a close too: the tab's outline goes
   document.addEventListener("pointerdown", ev => { for (const o of openDrops()) if (!o.closest(".panel").contains(ev.target)) o.open = false; });   // PTO-391, PTO-399 (Lief, chats 84, 87): work in a drop's own box keeps it open
   document.addEventListener("keydown", ev => { if (ev.key !== "Escape") return; const o = openDrops(); if (!o.length) return; for (const d of o) { d.open = false; d.querySelector("summary").focus(); } });
   ST_.addEventListener("scroll", placeDrops, { passive: true, capture: true });   // a box's own scroll too
@@ -1463,7 +1474,7 @@ const ADV = [["week2", "Other Shifts"], ["rot", "Other Shifts"], ["carry", "Carr
 function advUsed() { if (!SCN_DEFAULT) return []; const d = JSON.parse(SCN_DEFAULT), n = snapshot(), at = (o, k) => k.split(".").reduce((v, q) => v == null ? v : v[q], o), out = [];
   for (const [k, w] of ADV) if (JSON.stringify(at(n, k) ?? null) !== JSON.stringify(at(d, k) ?? null) && !out.includes(w)) out.push(w); return out; }
 function paintMode() { $("md-b").setAttribute("aria-pressed", BASIC); $("md-a").setAttribute("aria-pressed", !BASIC); const u = BASIC ? advUsed() : [], e = $("adv-n");
-  e.hidden = !u.length; e.title = u.length ? `Set in Advanced and still applied here: ${u.join(", ")}. Click to open Advanced.` : ""; }
+  e.hidden = !u.length; e.title = u.length ? `Set in Advanced and still applied here: ${u.join(", ")}.` : ""; }
 function setMode(basic, keep = true) { const B = document.body.classList;
   if (basic !== BASIC) { BASIC = basic;
     if (basic) { if (TLON) setView(false); if (YRON) { setYr(false); YR.want = true; }
@@ -1473,7 +1484,7 @@ function setMode(basic, keep = true) { const B = document.body.classList;
       if (BAS.ys && ST === null) { viewYears(BAS.ys); for (const k in BAS.yf) { YF[k].clear(); BAS.yf[k].forEach(y => YF[k].add(y)); } viewChanged(); } BAS.ys = BAS.yf = null; if (YR.want) setYr(true); }
     B.toggle("basic", basic); paintPanes(); if (NARROW.matches) goPane("cal", true); }
   paintMode(); if (keep) try { localStorage.setItem(MODE_KEY, basic ? "basic" : "adv"); } catch (e) {} }
-$("md-b").addEventListener("click", () => setMode(true)); $("md-a").addEventListener("click", () => setMode(false)); $("adv-n").addEventListener("click", () => setMode(false));
+$("md-b").addEventListener("click", () => setMode(true)); $("md-a").addEventListener("click", () => setMode(false));
 
 // ---------- PTO-050 (Lief, chat 88): part days ----------
 // In Hours, a right click on a workday from today on (the menu key, or a press and hold on a phone) opens the hours of that day: a count
