@@ -523,9 +523,11 @@ for (const [id, k] of [["hr-len", "len"], ["hr-short", "short"]]) { const inp = 
   inp.addEventListener("change", () => { const v = inp.value.trim(), n = Number(v); if (v && !(n >= 1 && n <= 24)) { inp.setAttribute("aria-invalid", "true"); inp.title = "Enter 1 to 24 hours"; return; }
     S.hrs[k] = v ? qh(n) : null; inp.removeAttribute("aria-invalid"); ptoChanged(); scnKeep(); });
   inp.addEventListener("blur", () => { if (!inp.hasAttribute("aria-invalid")) renderHrs(); }); }
-function renderHrs() { const H = S.hrs, two = is980(), act = document.activeElement; if (!H.on) $("hrf").open = false;   // a Reset, or a plan in Days
-  $("hr-shortl").hidden = !two;
-  if (two) { const d = [0, 1, 2, 3, 4, 5, 6].find(k => S.weekOff[k] !== S.week2[k]); $("hr-shortn").textContent = d === undefined ? "Short day" : DFULL[d]; }
+function renderHrs() { const H = S.hrs, two = is980(), act = document.activeElement;
+  for (const [id, on] of [["hr-off", !H.on], ["hr-on", H.on]]) $(id).setAttribute("aria-pressed", on);
+  $("hrg").classList.toggle("c2", !two); $("hrg").classList.toggle("off", !H.on); for (const e of $("hrg").querySelectorAll("input, .mstep")) e.disabled = !H.on;
+  $("hr-shortl").hidden = $("hr-shortn").hidden = !two;
+  if (two) { const d = [0, 1, 2, 3, 4, 5, 6].find(k => S.weekOff[k] !== S.week2[k]); $("hr-shortn").textContent = d === undefined ? "Short Day" : DFULL[d]; }
   for (const [id, v, tip] of [["hr-len", dayLen(), "The hours in one of your workdays, 1 to 24"], ["hr-short", shortLen(), "The hours of the day you work every other week on your 9/80, 1 to 24"]]) { const i = $(id); if (act === i) continue; i.value = numShow(v); i.removeAttribute("aria-invalid"); i.title = tip; }
   $("acr-rateu").textContent = H.on ? "Hours Accrued per Payday" : "Days Accrued per Payday"; }
 // PTO-038: the use-by date beside the Carryover box, mm/dd, the slash put in as you type. useParse: { m, d }, null for an empty box, undefined for no date.
@@ -541,7 +543,9 @@ for (const y of YEARS) { const i = $("ub-in" + y); i.addEventListener("input", e
   i.addEventListener("blur", () => { if (!i.hasAttribute("aria-invalid")) renderUse(); }); }
 // PTO-442 (Lief, chat 93): Carryover, Accruals and Hours are folds of their own, and the label of each says whether it is on. A carryover above 0 turns Carryover on, a pay cycle Accruals; their labels only
 // open and close. The Hours label is the switch itself: a click turns Hours on and opens the fold, the next closes it and goes back to Days. Where Hours is on and the fold was closed by a click elsewhere, a click opens it again.
-$("hrf").querySelector("summary").addEventListener("click", ev => { ev.preventDefault(); const f = $("hrf"); if (f.open) { hrsSet(false); f.open = false; } else { hrsSet(true); f.open = true; } });
+// PTO-464 (Lief, chat 95): the Off / On toggle in the fold counts in Hours or Days; the label only opens and closes, as the other two. The - and + step half an hour, 1 to 24
+$("hr-off").addEventListener("click", () => hrsSet(false)); $("hr-on").addEventListener("click", () => hrsSet(true));
+for (const b of $("hrg").querySelectorAll(".mstep")) b.addEventListener("click", () => { const k = b.dataset.h, v = k === "len" ? dayLen() : shortLen(); S.hrs[k] = Math.min(24, Math.max(1, qh(v + +b.dataset.d))); $(k === "len" ? "hr-len" : "hr-short").removeAttribute("aria-invalid"); ptoChanged(); scnKeep(); });
 // The fold: a row a year shown. Use by is one date for every year.
 const foldSay = (e, n, w, on) => { e.textContent = `${n} ${w}`; e.classList.toggle("on", on); };   // a fold's label: its name and its state, green while on
 function renderUse() { const B = balance(), ys = liveYears().filter(y => YF.sug.has(y)), act = document.activeElement, co = carryOn(), acc = S.pin.mode === "accrued";
@@ -1971,7 +1975,8 @@ const calTo = i => { if (NARROW.matches) goPane("cal"); see(CELLS.get(i) || GHOS
 // first and last day off, score, the year of the first PTO day and the days it costs there, and the same for a second
 // year when the PTO days cross into one (else y1 = y0, c1 = 0). budget: year -> days. o.gap, o.gapW: two picks whose
 // days off stand closer than gap days lose up to gapW of score. o.ok(c, before): may c be taken when `before` days
-// are already picked in its first year (the accrual rule); absent, always. Two picks keep two workdays between them,
+// are already picked in its first year (the accrual rule); absent, always. o.run(c, y, before) (PTO-463): what year y has used once c is taken, where that is
+// not before + c's days there: carried days not used by their date count as used from then on. Two picks keep two workdays between them,
 // so they stay two breaks and strand nothing. The gap preference is not capped (v0.6.w capped it at half a pick; a
 // capped penalty is cheapest inside a cluster, and made clusters). autoPlan adds a large sum per PTO day to v, so a
 // plan that uses more days always wins and the preference only chooses among plans that use the same days. Dynamic programme in date order: the state is the last pick and the
@@ -1986,9 +1991,10 @@ function autoSolve(cands, budget, o) {
   C.forEach((c, i) => {
     const mine = wk && wk(c);
     const put = (before, score, from, lw) => {
-      if (before + c.c0 > (budget[c.y0] || 0) || (c.c1 && c.c1 > (budget[c.y1] || 0))) return;
+      const u0 = o.run ? o.run(c, c.y0, before) : before + c.c0, u1 = !c.c1 ? 0 : o.run ? o.run(c, c.y1, 0) : c.c1;
+      if (u0 > (budget[c.y0] || 0) + 1e-6 || u1 > (budget[c.y1] || 0) + 1e-6) return;
       if (o.ok && !o.ok(c, before)) return;
-      const u = c.c1 ? c.c1 : before + c.c0, key = u + "|" + lw, had = T[i].get(key);
+      const u = c.c1 ? u1 : u0, key = u + "|" + lw, had = T[i].get(key);
       if (!had || score > had.s + 1e-6) T[i].set(key, { s: score, from, u, lw });
     };
     put(0, c.v, null, mine ? i : -1);
@@ -2017,20 +2023,23 @@ function autoUndo() { if (AUTOUNDO && AUTOUNDO.sig === holdSig()) holdLoad(AUTOU
   AUTOUNDO = null; S.auto.k = null; ptoChanged(); scnKeep(); }   // PTO-278: Reset says nothing and leaves no pill picked; since PTO-284 the picked pill, clicked again, is Reset
 // On Accrued: what each day has in hand and has used before Auto-plan adds anything, and for each day the least
 // room any later hand-placed day of its year has. A pick must leave every day it takes, and every such later day, at zero or above.
-function autoRoom() {
+// F (PTO-463): year -> the carried days a plan is to use by their date. Where it is 0 the ones unused today are out of the room after the date, as before;
+// else they stay in it, and what the plan takes counts as F at least from the day after.
+function autoRoom(F) {
   if (S.pin.mode !== "accrued") return null;
-  const ys = startYear(), room = new Map(), after = new Map(), BL = balance();
+  const ys = startYear(), room = new Map(), after = new Map(), aftBy = new Map(), BL = balance();   // aftBy: the least room of the later hand-placed days on or before the date
   for (const y of liveYears()) {
     const from = y === ys, R = payRun(y), n = R.s, g = from ? startPer() : balIn(y, "grant"), c = from ? startBal() : balIn(y, "carry");
     const a = from ? ST : dayIndex(y, 0, 1), b = dayIndex(y + 1, 0, 1); let k = 0, u = 0;
     for (let i = a; i < b; i++) { if (R.cum.has(i)) k = R.cum.get(i); u += dayCost(i);
-      room.set(i, c + (n ? hq(g * k / n) : 0) - u - (BL[y].day !== null && i > BL[y].day ? BL[y].lost : 0)); }   // PTO-038
-    let m = Infinity; for (let i = b - 1; i >= a; i--) { after.set(i, m); if ((PTO.has(i) || PART.has(i)) && RB(room.get(i)) >= 0) m = Math.min(m, room.get(i)); }
+      room.set(i, c + (n ? hq(g * k / n) : 0) - u - (BL[y].day !== null && i > BL[y].day && !F[y] ? BL[y].lost : 0)); }   // PTO-038
+    let m = Infinity, m1 = Infinity; for (let i = b - 1; i >= a; i--) { after.set(i, m); aftBy.set(i, m1); if (!PTO.has(i) && !PART.has(i)) continue;
+      const by = F[y] && i <= BL[y].day; if (RB(room.get(i) - (F[y] && !by ? F[y] : 0)) >= 0) by ? m1 = Math.min(m1, room.get(i)) : m = Math.min(m, room.get(i)); }
   }
   return (c, before) => { const seen = {};
-    for (const d of c.days) { const y = yearOf(d), n = seen[y] = (seen[y] ?? (y === c.y0 ? before : 0)) + addCost(d);
+    for (const d of c.days) { const y = yearOf(d), n0 = seen[y] ?? (y === c.y0 ? before : 0), n = seen[y] = (F[y] && d > BL[y].day ? Math.max(n0, F[y]) : n0) + addCost(d);
       if (RB(room.get(d) - n) < 0) return false; }
-    for (const y in seen) { const last = c.days.filter(d => yearOf(d) === +y).pop(); if (RB(after.get(last) - seen[y]) < 0) return false; }
+    for (const y in seen) { const last = c.days.filter(d => yearOf(d) === +y).pop(); if (RB(aftBy.get(last) - seen[y]) < 0 || RB(after.get(last) - (F[y] ? Math.max(seen[y], F[y]) : seen[y])) < 0) return false; }
     return true; };
 }
 // What decides a plan, in this order (PTO-201, Lief, chat 48), and the sums keep the order: the PTO days it uses (AUTO_USE each);
@@ -2042,12 +2051,17 @@ function autoRoom() {
 // Long weekends: breaks made with auto_long_pto days or fewer. Weeks: breaks in the week band of days off; what is left goes to long
 // weekends. Extended: three-week breaks, then two-week, then one-week (whole Monday-to-Friday weeks, up to the cap of auto_band_ext), then long weekends.
 // Balanced: weeks with about half the days, then long weekends. (v0.7.61: the weeks are time-balanced, and Extended is capped.)
+// PTO-463: the carried days Auto Maxxer is to use by their date: those still unused, no more than the workdays left to take them on. None with 12/31 (they are in the days that keep), once the date has gone by, or while the year is over its balance.
+const autoSeek = (y, left, unused) => { const b = balance()[y]; if (b.day === null || b.end || left < 0 || !(unused > 0)) return 0; let n = 0; for (let i = Math.max(0, dayIndex(y, 0, 1)); i <= b.day && n < unused; i++) if (isWork(i) && !isPast(i) && (!PTO.has(i) || autoTag(i))) n += addCost(i); return RN(Math.min(unused, n)); };
 const AUTO_USE = 1e8, AUTO_SHAPE = 1e6, AUTO_OFF = 1e3, AUTO_HOL = 5, AUTO_ON = 0.5, AUTO_GAP = 0.03, AUTO_BAL = 3000, AUTO_COST = 1e5, AUTO_MUST = 1e11;
 function autoPlan() {
   const was = { rows: holdRows() };
   autoDrop(); preBuild(); holdSync();
   const A = S.auto, M = META.auto, B = balance(), live = liveYears(), [wlo, whi] = M.bands.week, budget = {};
-  for (const y of YEARS) budget[y] = live.includes(y) && YF.sug.has(y) ? Math.max(0, Math.min(B[y].left, A.n[y] ?? Infinity)) : 0;   // PTO-290: Days to Use is set for each year
+  // PTO-463 (Lief, chat 95): the days a year has are its carried days still to use by their date (seek) and the days that keep (keep). Days to Use is set for each year (PTO-290)
+  const seek = {}, keep = {};
+  for (const y of YEARS) { const on = live.includes(y) && YF.sug.has(y), n = A.n[y] ?? Infinity, u = on ? autoSeek(y, B[y].left, B[y].exp - B[y].by) : 0;
+    budget[y] = on ? Math.max(0, Math.min(B[y].left + u, n)) : 0; keep[y] = on ? Math.max(0, Math.min(B[y].left, n)) : 0; seek[y] = Math.min(u, budget[y]); }
   const segs = segments(), fixed = segs.filter(x => x.p.some(k => !isAnchor(k)));
   const cands = [], seen = new Set(), holRank = {}; M.hol.forEach((grp, r) => grp.forEach(id => { holRank[id] = M.hol.length - r; }));
   // One break on offer: the PTO days it adds, and the card whose step it is (none for a long weekend). Its first and last day
@@ -2095,13 +2109,16 @@ function autoPlan() {
     i = b;
   }
   AUTOCANDS = cands;
-  const ok = autoRoom(), isLong = c => c.days.length <= M.longPto, isWeek = c => c.total >= wlo && (!whi || c.total <= whi);
+  const isLong = c => c.days.length <= M.longPto, isWeek = c => c.total >= wlo && (!whi || c.total <= whi);
   // One pass. `shape`: the shape that is counted. `must`: what earlier passes chose. `wk`: the breaks that are time-balanced among
   // themselves (U10). `use`: every day is used (AUTO_USE a day); without it the pass counts its shape first and then spends the
   // fewest PTO days (AUTO_USE a break of the shape, AUTO_COST a day), which is how Extended buys its weeks (U7).
-  const solve = (list, bud, shape, must, wk, use = true) => { must = must || [];
+  let ok = null, F = seek;   // F: what the plan in hand is to use of the carried days by their date
+  for (const c of cands) for (const [y, k] of [[c.y0, "b0"], [c.y1, "b1"]]) c[k] = B[y].day === null ? 0 : c.days.filter(d => yearOf(d) === y && d <= B[y].day).length;   // its days on or before the date, in each year
+  const run = (c, y, before) => { const f = F[y] || 0, n = y === c.y0 ? c.c0 : c.c1, by = y === c.y0 ? c.b0 : c.b1; return !f || n === by || before + by >= f ? before + n : RN(f + n - by); };
+  const solve = (list, bud, shape, must, wk, use = true, all = true) => { must = must || [];
     for (const c of list) c.v = (use ? AUTO_USE * c.days.length + (shape(c) ? AUTO_SHAPE : 0) : (shape(c) ? AUTO_USE : 0) - AUTO_COST * c.days.length) + AUTO_OFF * c.gain + AUTO_HOL * c.hol * (shape(c) ? 2 : 1) + (c.on ? AUTO_ON : 0) - AUTO_GAP * c.near + (must.includes(c) ? AUTO_MUST : 0);
-    return autoSolve(list, bud, { gap: M.gap, gapW: AUTO_GAP, ok, wk: wk || null, wkW: AUTO_BAL }); };
+    return autoSolve(list, bud, { gap: M.gap, gapW: AUTO_GAP, ok, run: all ? run : null, wk: wk || null, wkW: AUTO_BAL }); };
   const choose = budget => { let picks;
   if (A.k === "long") picks = solve(cands, budget, isLong);
   else if (A.k === "week") picks = solve(cands, budget, isWeek, null, isWeek);
@@ -2112,18 +2129,25 @@ function autoPlan() {
     for (let n = M.extWeeks; n >= 1; n--) must = solve(cands.filter(c => size.get(c) === n || must.includes(c)), budget, c => size.get(c) === n, must, long, false);
     picks = solve(cands, budget, isLong, must);
   } else {   // Balanced: weeks with about half the days of each year, then long weekends with the rest
-    const half = {}; for (const y of YEARS) half[y] = Math.min(budget[y], Math.round(budget[y] / 2 / M.balWeek) * M.balWeek);
-    picks = solve(cands, budget, isLong, solve(cands.filter(isWeek), half, isWeek, null, isWeek));
+    const half = {}; for (const y of YEARS) { const n = Math.floor(budget[y] + 1e-6); half[y] = Math.min(n, Math.round(n / 2 / M.balWeek) * M.balWeek); }
+    picks = solve(cands, budget, isLong, solve(cands.filter(isWeek), half, isWeek, null, isWeek, true, false));   // half is the weeks' own share: the carried days are the whole plan's
   }
   return picks; };
   // PTO-050 (Lief, chat 88): breaks are ranked and counted in whole days, as before. A part day costs only its fill (and a 9/80's short day its
   // own hours), so a plan can leave a day or more of the balance: the choice is then made again with those days added, while it fits.
-  const whole = Object.fromEntries(YEARS.map(y => [y, Math.floor(budget[y] + 1e-6)])), spent = (ps, y) => sumOf(ps.flatMap(c => c.days).filter(k => yearOf(k) === y), addCost);
-  let picks = choose(whole);
-  for (let turn = 0; turn < 4; turn++) { const more = YEARS.map(y => Math.floor(budget[y] - spent(picks, y) + 1e-6)), full = YEARS.map(y => picks.flatMap(c => c.days).filter(k => yearOf(k) === y).length >= whole[y]);
-    if (!more.some((n, x) => n > 0 && full[x])) break;   // days nothing could use are not days a fill saved
-    const next = { ...whole }; YEARS.forEach((y, x) => { if (full[x]) next[y] += more[x]; }); const ps = choose(next);
-    if (YEARS.some(y => spent(ps, y) > budget[y] + 1e-6)) break; picks = ps; Object.assign(whole, next); }
+  const count = (ps, y) => ps.flatMap(c => c.days).filter(k => yearOf(k) === y).length;
+  const plan = (budget, need) => { F = need; ok = autoRoom(F);
+    const whole = Object.fromEntries(YEARS.map(y => [y, Math.floor(budget[y] + 1e-6)])), part = y => F[y] ? budget[y] - Math.floor(budget[y] + 1e-6) : 0, pick = w => choose(Object.fromEntries(YEARS.map(y => [y, w[y] + part(y)])));
+    const spent = (ps, y) => { const ks = ps.flatMap(c => c.days).filter(k => yearOf(k) === y), by = F[y] ? ks.filter(k => k <= B[y].day) : []; return RN(Math.max(sumOf(by, addCost), F[y] && by.length < ks.length ? F[y] : 0) + sumOf(ks.filter(k => !by.includes(k)), addCost)); };
+    let picks = pick(whole);
+    for (let turn = 0; turn < 4; turn++) { const more = YEARS.map(y => Math.floor(budget[y] - spent(picks, y) + 1e-6)), full = YEARS.map(y => count(picks, y) >= whole[y]);
+      if (!more.some((n, x) => n > 0 && full[x])) break;   // days nothing could use are not days a fill saved
+      const next = { ...whole }; YEARS.forEach((y, x) => { if (full[x]) next[y] += more[x]; }); const ps = pick(next);
+      if (YEARS.some(y => spent(ps, y) > budget[y] + 1e-6)) break; picks = ps; Object.assign(whole, next); }
+    return picks; };
+  let picks = plan(budget, seek);
+  // Where Days to Use is less than the year has and the carried days cannot all be placed by their date, days that keep make up the count
+  if (YEARS.some(y => seek[y] && A.n[y] !== null && count(picks, y) < Math.floor(budget[y] + 1e-6))) { const ps = plan(keep, {}), n = l => YEARS.reduce((t, y) => t + count(l, y), 0); if (n(ps) > n(picks)) picks = ps; }
   // U4: a chevron Auto-plan takes is chevron days with the Auto tag; a long weekend is Hand days with the Auto tag, and so has a card.
   for (const c of picks) c.days.forEach(k => put(k, c.g ? { k: "c", a: true, s: k < c.lo ? "L" : "R" } : { k: "h", a: true }));
   selDay = null; candDays = new Set(); ptoChanged();
@@ -2153,7 +2177,7 @@ function buildAuto() {
     tr.append(tk, ri); lab.append(pl, tr, out, note); n.appendChild(lab); }
 }
 // All, for the slider: the days left in the year with Auto-plan's own days given back, as Auto-plan counts them when it runs
-const aunMax = y => { const b = balance()[y], mine = [...HOLD.keys()].filter(i => autoTag(i) && yearOf(i) === y); return Math.max(0, Math.floor(netWith(b, -sumOf(mine, goneCost), -byDay(b, y, mine, goneCost)) + 1e-6)); };
+const aunMax = y => { const b = balance()[y], mine = [...HOLD.keys()].filter(i => autoTag(i) && yearOf(i) === y), by = byDay(b, y, mine, goneCost), left = netWith(b, -sumOf(mine, goneCost), -by); return Math.max(0, Math.floor(left + autoSeek(y, left, b.exp - b.by + by) + 1e-6)); };
 // PTO-317 (Lief, chat 68): at most five ticks, at a whole step of days: 5 days ticks every day, 10 every 2 days; none at 0
 function aunTicks(y, mx) { const k = $("au-nk" + y); if (+k.dataset.mx === mx) return; k.dataset.mx = mx; k.innerHTML = ""; if (!mx) return;
   const st = Math.ceil(mx / 5);

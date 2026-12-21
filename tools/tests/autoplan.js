@@ -41,5 +41,9 @@ same("ok() sees the days already used", autoSolve(SET, { 1: 10 }, { gap: 60, gap
 { const wk = k => k.v >= 9, B = [c(100, 108, 4), c(120, 123, 1), c(140, 148, 4), c(300, 308, 4)];
   same("without time balance the tie goes to the earlier weeks", autoSolve(B, { 1: 9 }, NO), "100-108 120-123 140-148");
   same("time balance moves the second week away, across a long weekend", autoSolve(B, { 1: 9 }, { gap: 60, gapW: 0, wk, wkW: 3 }), "100-108 120-123 300-308"); }
+// carried days with a use-by date (PTO-463): day 50 is the date, 3 are carried, 10 in all; what is unused then counts as used after it
+{ const run = (k, y, before) => k.a > 50 ? Math.max(before, 3) + k.c0 : before + k.c0, Q = [c(5, 8, 1, 1, { v: 101 }), c(20, 25, 3, 1, { v: 302 }), c(100, 108, 7, 1, { v: 705 }), c(200, 212, 10, 1, { v: 1003 })];
+  same("a plan uses the carried days first", autoSolve(Q, { 1: 10 }, { gap: 60, gapW: 0, run }), "20-25 100-108");
+  same("days that keep are never spent on the carried ones", autoSolve(Q.slice(3), { 1: 10 }, { gap: 60, gapW: 0, run }), "none"); }
 if (fails.length) { console.error(`autoplan test: ${fails.length} FAILED`); fails.forEach(f => console.error("  " + f)); process.exit(1); }
 console.log(`autoplan test: ${n} settled cases pass`);
