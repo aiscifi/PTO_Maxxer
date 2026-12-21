@@ -1,11 +1,5 @@
 ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note	Group	Prelim Value	Prelim Effort
-PTO-254	Planner	2.0	8	Done	backlog	Saved scenarios carried across a rollover, or the user told they were not				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-04 and RO-15	Flexible calendar	Medium	Low-Med
-PTO-259	Maintenance	2.0		Done	backlog	The build warns when a later year's moves file is empty or a dated table has no row for a page year				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-12	Flexible calendar	Medium	Low
-PTO-260	UX	2.0		Done	backlog	Header year groups for a three-year window				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md)	Flexible calendar	Low	Low-Med
 PTO-460	Planner	2.0		In progress	backlog	Flexible calendar: a calendar that can start on any date and run any length, not tied to calendar years; the lead row of PTO-253, 254, 257, 259, 260 and 340				Lief, chat 95; the design is proposed first, his review is next	Flexible calendar		
-PTO-465	UX	2.0		Done	backlog	Advanced: Auto Maxxer moves from the left pane to the main control row, as Basic has it				Lief, chat 95; recorded, not to be built yet			
-PTO-466	UX	2.0		Done	backlog	No Advanced tab in the side panel: Blackout Dates and Personal Reminders become folds of Your Schedule, named Blackout and Reminders (final names TBD)				Lief, chat 95; recorded, not to be built yet			
-PTO-467	UX	2.0		Done	backlog	Phone (390px): Compare covers the end of the Advanced half of Basic / Advanced by 16px				Claude, chat 95; seen while testing, there before v2.0.50			
 PTO-468	UX	2.0		In progress	backlog	Advanced: the settings row's five boxes one width, as in Basic; the holiday fold reads [YEAR] Holidays [STATUS]							
 PTO-469	UX	2.0		In progress	backlog	Auto Maxxer: Day Limit On / Off reads Days to Use On / Off							
 PTO-470	UX	2.0		In progress	backlog	Calendar / Timeline and Months / Year move to the PTO Maxxer panel in the left pane, two sets of two radio buttons							
@@ -387,6 +381,7 @@ PTO-441	UX	2.0	3	Done	closed	Timeline: add or remove a plan there, without openi
 PTO-434	UX	2.0	4	Done	closed	A full-screen option for the calendar and the Timeline that hides the Planner, Events and Advanced tabs, more obvious than the pane's chevron handle				Lief, chat 91	G6 Interaction		
 PTO-428	UX	2.0	6	Done	closed	PTO-048C: the Timeline's holiday labels clickable: show the PTO Maxxer options of that holiday (evaluate)				Lief, chat 90: an optional addition to PTO-048, for evaluation	G3 Sharing and output		
 PTO-341	Calendar	2.0	7	Done	closed	The whole year on one screen: twelve small months showing the breaks; the base of PTO-047 and PTO-150				Chat 75 project review (docs/reviews/project-review-1.0.md), F3, U14. Lief, chat 75: added	G3 Sharing and output	Med-High	Medium
+PTO-254	Planner	2.0	8	Done	closed	Saved scenarios carried across a rollover, or the user told they were not				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-04 and RO-15	Flexible calendar	Medium	Low-Med
 PTO-437	UX	2.0	10	Done	closed	PTO Maxxer updates the Timeline view the same as the calendar view				Lief, chat 92; built v2.0.47	G3 Sharing and output		
 PTO-023	UX	2.0		Done	closed	Full accessibility review	High	Medium	UX5	WCAG 2.1 AA pass over the whole page.	G7 Onboarding, accessibility and look	High	Low-Med
 PTO-038	Planner	2.0		Done	closed	Use-it-or-lose-it planner	Medium	Medium	C13a	Non-trivial.	G2 Planner model	Med-High	Medium
@@ -403,6 +398,8 @@ PTO-218	Maintenance	2.0		Merged	closed	State days: a scheduled task that pulls t
 PTO-225	Planner	2.0		Done	closed	State closings that are not a plain full day: days a Governor sets each year, half days, Texas's partial-staffing days; with the hours-based planner (PTO-050)				Lief, chat 55; from PTO-221. With PTO-050, both at 2.0 (Lief, chat 56)	G2 Planner model	Low	Medium
 PTO-255	Planner	2.0		Done	closed	An On Planner event on a workday in one year and a day off in the other: Christmas Eve and New Year's Eve read On Planner with no PTO day (page test N6)				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-06. Lief, chat 56: both toggle with the Employer Holidays items	G4 Rollover and data upkeep	Medium	Low
 PTO-258	Calendar	2.0		Done	closed	Advent as one event with per-year dates, not a new event each year				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-14	G4 Rollover and data upkeep	Low	Low
+PTO-259	Maintenance	2.0		Done	closed	The build warns when a later year's moves file is empty or a dated table has no row for a page year				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-12	Flexible calendar	Medium	Low
+PTO-260	UX	2.0		Done	closed	Header year groups for a three-year window				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md)	Flexible calendar	Low	Low-Med
 PTO-340	Planner	2.0		Merged	closed	A PTO year that starts in a month other than January (fiscal year, hire anniversary); with PTO-038				Merged into PTO-460 (Lief, chat 95)	Flexible calendar	Medium	Med-High
 PTO-344	Planner	2.0		Rejected	closed	School breaks as ranges to plan toward; with PTO-039				Chat 75 project review (docs/reviews/project-review-1.0.md), F6. Lief, chat 75: added	G2 Planner model	Medium	Medium
 PTO-351	Research	2.0		Merged	closed	Novelty days: bulk review separating days invented with no background from days anchored in a real event (a founding, a birth, a first); extends PTO-122's origin research				Merged into PTO-367 (PTO-122 segment D), Lief chat 78	G5 Event catalog content	Medium	Med-High
@@ -470,6 +467,9 @@ PTO-461	UX	2.0		Done	closed	Timeline: a break past the balance alternates yellow
 PTO-462	UX	2.0		Done	closed	Blackout Dates: Teaching and Manufacturing (were Teacher and Manufacturer); a switch keeps the user's dates, a clear asks only where the user changed the set				Lief, chat 95; follows PTO-411			
 PTO-463	Planner	2.0		Done	closed	Auto Maxxer uses the carryover by its use-by date (160 hours + 30 carried left 30 unused)				Lief, chat 95; reverses L7 of PTO-038			
 PTO-464	UX	2.0		Done	closed	PTO Balance, Hours: an Off / On toggle in the fold, left of Hours per Day, which gets - and +; the label only opens and closes				Lief, chat 95; reverses the label switch of PTO-442			
+PTO-465	UX	2.0		Done	closed	Advanced: Auto Maxxer moves from the left pane to the main control row, as Basic has it				Lief, chat 95; recorded, not to be built yet			
+PTO-466	UX	2.0		Done	closed	No Advanced tab in the side panel: Blackout Dates and Personal Reminders become folds of Your Schedule, named Blackout and Reminders (final names TBD)				Lief, chat 95; recorded, not to be built yet			
+PTO-467	UX	2.0		Done	closed	Phone (390px): Compare covers the end of the Advanced half of Basic / Advanced by 16px				Claude, chat 95; seen while testing, there before v2.0.50			
 PTO-056	UX	2.1		Merged	closed	Optional guided first-run path over the dense grid	Low-Med	Medium	NEW8	Merged into PTO-299 (Help Menu), Lief, chat 94	G7 Onboarding, accessibility and look	Medium	Medium
 PTO-X01	Planner	-		Rejected	closed	Import personal dates from Google Contacts / Calendar			C12b	Lief, chat 6.			
 PTO-X02	Export	-		Rejected	closed	CSV download of the request			C14b	Lief, chat 6.			
