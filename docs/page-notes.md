@@ -772,3 +772,5 @@ Timeline: `#tlwin` is gone; `#tlsec` sits in `.main`. `setView(tl)` sets `TLON`,
 **v2.0.47 (chat 95, PTO-437).** `tlCand()` draws `candDays` in the worked plan's `.tlcand` group (last in its track's svg): one dashed rect a run of days, 5px wide at least; called by a card's `cand` and at the end of `tlDraw`.
 
 **v2.0.48 (chat 95, PTO-461).** `tlBars` classes: `p` PTO, `v` past the balance, `o` a day off (gray), `h` a holiday in a break, `e` pre-approved, `l` leave, `f` a long weekend with no PTO (gray, faint); gradients `#tl-gp`, `-go`, `-gh`, `-ge`, `-gl`, `-gf`.
+
+**v2.0.49 (chat 95, PTO-451, PTO-462).** `noFill(i)` and `NOFILL` put `autocomplete="off"` and the marks of LastPass, 1Password, Bitwarden and Dashlane on every text field (the template's carry them in the markup): a new field needs them too, and case S4 says so. A rate field is `rateId(y)`, `#acr-each0` (first year) and on, class `.mnum`, as the Hours fields are; `#acr-sus<year>` has its words only while it shows. LastPass's own roots are `display: none`. `mandChanged(k)`: the set differs from `mandPreset(k)`, so a clear asks. A Blackout row's date change reads both of its fields.

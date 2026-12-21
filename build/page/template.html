@@ -290,7 +290,7 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .mrow { display: flex; align-items: center; gap: 4px; margin-top: 6px; font-size: 11px; color: var(--muted); }
 .mrow input { border: 1px solid var(--field); background: var(--surface); color: var(--ink); border-radius: 4px; padding: 4px 6px; font-size: 12px; min-width: 0; }
 .mrow .mname { flex: 1 1 0; padding: 4px 5px; }
-.mrow .mdate { flex: 0 0 auto; width: calc(8ch + 8px); padding: 4px 2px; font-family: var(--f-data); text-align: center; }
+.mrow :is(.mdate, .mnum) { flex: 0 0 auto; width: calc(8ch + 8px); padding: 4px 2px; font-family: var(--f-data); text-align: center; }
 .mrow input[aria-invalid="true"] { border-color: var(--warn); }
 .mdel { border: none; background: none; color: var(--muted); font-size: 15px; line-height: 1; padding: 2px 4px; cursor: pointer; }
 .mdel:hover { color: var(--ink); }
@@ -368,6 +368,8 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
    found lying over the right pane and taking the clicks (Lief's Ctrl+Alt+D report, 11/27/2026). The page has no sign-in fields,
    so that layer takes no clicks here. pointer-events is inherited, so it reaches inside the extension's shadow tree too. */
 div[data-lastpass-root], div[data-lastpass-root] * { pointer-events: none !important; }
+/* PTO-451 (chat 95): nothing here is a login or a card, so its icon in a field and its offer are not shown, should it pass over the fields' marks */
+div[data-lastpass-root], div[data-lastpass-icon-root] { display: none !important; }
 .pips { display: flex; align-items: stretch; }
 /* v0.4.d (Lief, chat 18): the bars were thin and still asked for precision, so a step is now a CHEVRON
    that fills its column and interlocks with its neighbours, pointing the way the break grows.
@@ -735,7 +737,7 @@ body:not(.xp) .day.part .ics, body:not(.xp) .day.part .pbag { display: none; }
 @media print { #tabo { display: none !important; } }
 .strip .folds3 > details[open] > .drop { background: linear-gradient(to right, var(--focus) var(--tx, 0), transparent 0 calc(var(--tx, 0px) + var(--tw, 0px)), var(--focus) 0) 0 0 / 100% 2px no-repeat var(--surface); padding-top: 12px; }
 /* one size for the entries of Accruals and Hours (Lief, chat 93) */
-.strip .acr-first .pl { width: 78px; white-space: nowrap; } .strip #accf .drop #acr-acc { padding-top: 0; } .strip .acr-first .mdate { box-sizing: border-box; width: 88px; height: 28px; } .strip #hrf .acr-first { margin: 6px 0 4px; } .strip .acr-rates .prb { flex-direction: column; gap: 8px; width: 100%; }
+.strip .acr-first .pl { width: 78px; white-space: nowrap; } .strip #accf .drop #acr-acc { padding-top: 0; } .strip .acr-first :is(.mdate, .mnum) { box-sizing: border-box; width: 88px; height: 28px; } .strip #hrf .acr-first { margin: 6px 0 4px; } .strip .acr-rates .prb { flex-direction: column; gap: 8px; width: 100%; }
 /* PTO-038 (Lief, chat 91): the head of the drop: Carryover, Use by and Used in one row, drawn as the balance boxes above; the fold's line reads both names with On or Off, green while on */
 .carryg { padding-bottom: 6px; } .strip .mgrp .cell.entry input::placeholder { color: var(--muted); font-weight: 400; opacity: 1; } .strip .mgrp .cell:has([aria-invalid="true"]) { border-color: var(--warn); }
 .fs, .divlab .fs { color: var(--muted); } .fs.on, .divlab .fs.on { color: var(--streak); }
@@ -1176,7 +1178,7 @@ body.multi .strip > .panel, body.multi .pane > * { opacity: .4; }
 #st-today { width: 28px; border-radius: 0 calc(var(--r) - 1px) calc(var(--r) - 1px) 0; }
 #pers-date { width: calc(5ch + 42px); padding-left: 9px; padding-right: 28px; } #pers-name { padding-left: 9px; padding-right: 9px; }
 #pers-go { width: 26px; font-size: 15px; border-radius: 0 calc(var(--r) - 1px) calc(var(--r) - 1px) 0; }
-.mlist .mrow .mname { padding-left: 7px; padding-right: 7px; } .mlist .mrow .mdate { width: calc(8ch + 12px); padding-left: 2px; padding-right: 2px; }
+.mlist .mrow .mname { padding-left: 7px; padding-right: 7px; } .mlist .mrow :is(.mdate, .mnum) { width: calc(8ch + 12px); padding-left: 2px; padding-right: 2px; }
 #p-special .mpills { margin-top: 10px; } #p-special .mlist { margin-top: 10px; } #p-pers .padd { margin-top: 10px; }
 /* PTO-406 (Lief, chat 87): the masthead's controls one height (38px, the icon pair's) and one outline (1px --field, radius --r): Country,
    Compare and the icon pair. Was 33px fields in --field at 4px beside 38px buttons in --line at 6px. */
@@ -1256,7 +1258,7 @@ body.multi .strip > .panel, body.multi .pane > * { opacity: .4; }
       <span class="advn" id="adv-n" role="status" hidden>Advanced settings in use</span></div>   <!-- PTO-346 (chat 73): no version label on the page -->
     <!-- PTO-388 (Lief, chat 84): Country in the header; the state field left it for Employer Holidays at PTO-415 -->
     <div class="mreg" id="mreg">
-      <div class="cbox" id="ctbox"><input type="text" id="ctry" role="combobox" aria-expanded="false" aria-controls="ctry-list" aria-autocomplete="list" aria-label="Country: type or pick" autocomplete="off" spellcheck="false" value="United States" title="Country. Only the United States is available now"><span class="cchev" aria-hidden="true"></span>
+      <div class="cbox" id="ctbox"><input type="text" id="ctry" role="combobox" aria-expanded="false" aria-controls="ctry-list" aria-autocomplete="list" aria-label="Country: type or pick" autocomplete="off" spellcheck="false" value="United States" title="Country. Only the United States is available now" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other"><span class="cchev" aria-hidden="true"></span>
         <div class="clist" id="ctry-list" role="listbox" aria-label="Countries" hidden></div></div>
       <!-- PTO-048 (Lief, chat 91): what the calendar's pane shows -->
       <div class="vtog" id="vtog" role="group" aria-label="View"><button type="button" id="vw-cal" data-w="Calendar" aria-pressed="true" title="Show the calendar">Calendar</button><button type="button" id="vw-tl" data-w="Timeline" aria-pressed="false" title="Show the year in one line: your breaks, the holidays and your totals">Timeline</button></div>
@@ -1351,7 +1353,7 @@ body.multi .strip > .panel, body.multi .pane > * { opacity: .4; }
               <button type="button" id="pc-weekly" title="Paid every week">Weekly</button>
               <button type="button" id="pc-monthly" title="Paid on the last day of each month, or the business day before a weekend or Federal holiday">Monthly</button>
             </div>
-            <label class="mrow acr-first" id="acr-firstrow"><span class="pl">First Payday</span><input type="text" class="mdate" id="acr-first" maxlength="10" placeholder="mm/dd/yy" inputmode="numeric" autocomplete="off"></label>
+            <label class="mrow acr-first" id="acr-firstrow"><span class="pl">First Payday</span><input type="text" class="mdate" id="acr-first" maxlength="10" placeholder="mm/dd/yy" inputmode="numeric" autocomplete="off" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other"></label>
             <div class="mrow acr-first acr-rates" id="acr-raterow" hidden><span class="prb" id="acr-rates"></span><span class="prt" id="acr-rateu">Days Accrued per Payday</span></div>
           </div>
         </div>
@@ -1360,8 +1362,8 @@ body.multi .strip > .panel, body.multi .pane > * { opacity: .4; }
         <details class="oshift" id="hrf">
           <summary class="divlab" title="Click to count PTO in hours, and again to count in days. In hours, right-click a workday (press and hold on a phone) to use part of it"><span class="fs" id="hrf-l">Hours Off</span></summary>
         <div class="drop">
-          <label class="mrow acr-first"><span class="pl">Hours per Day</span><input type="text" class="mdate" id="hr-len" inputmode="decimal" maxlength="5" autocomplete="off"></label>
-          <label class="mrow acr-first" id="hr-shortl" hidden><span class="pl" id="hr-shortn">Friday</span><input type="text" class="mdate" id="hr-short" inputmode="decimal" maxlength="5" autocomplete="off"></label>
+          <label class="mrow acr-first"><span class="pl">Hours per Day</span><input type="text" class="mnum" id="hr-len" inputmode="decimal" maxlength="5" autocomplete="off" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other"></label>
+          <label class="mrow acr-first" id="hr-shortl" hidden><span class="pl" id="hr-shortn">Friday</span><input type="text" class="mnum" id="hr-short" inputmode="decimal" maxlength="5" autocomplete="off" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other"></label>
         </div>
         </details>
         </div>
@@ -1388,7 +1390,7 @@ body.multi .strip > .panel, body.multi .pane > * { opacity: .4; }
         <div class="pkgs" id="hpkg" role="group" aria-label="Company holiday package"></div>
         <!-- PTO-415 (Lief, chat 88): the state field, in the header until v2.0.r, where the state's pill stood -->
         <div class="stbox" id="stbox" title="State specific holidays: type or pick your state to add its own days; clear it to take them out">
-          <span class="stin"><input type="text" id="usst-in" role="combobox" aria-expanded="false" aria-controls="st-list" aria-autocomplete="list" placeholder="State / Province (optional)" aria-label="Your state, optional: type or pick" autocomplete="off" spellcheck="false"><button type="button" class="mdel stclr" id="usst-clr" title="Clear the field" aria-label="Clear the state field">&times;</button></span>
+          <span class="stin"><input type="text" id="usst-in" role="combobox" aria-expanded="false" aria-controls="st-list" aria-autocomplete="list" placeholder="State / Province (optional)" aria-label="Your state, optional: type or pick" autocomplete="off" spellcheck="false" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other"><button type="button" class="mdel stclr" id="usst-clr" title="Clear the field" aria-label="Clear the state field">&times;</button></span>
           <div class="clist" id="st-list" role="listbox" aria-label="States" hidden></div>
         </div>
         <div class="legal" id="legal"></div>
@@ -1436,7 +1438,7 @@ body.multi .strip > .panel, body.multi .pane > * { opacity: .4; }
       <div class="pane" data-p="events">
       <div class="search" data-g="events">
         <svg class="sq" aria-hidden="true" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.4 10.4 14 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-        <input id="q" type="search" placeholder="Find a day: pizza, Diwali, Japan…" aria-label="Search all days" autocomplete="off">
+        <input id="q" type="search" placeholder="Find a day: pizza, Diwali, Japan…" aria-label="Search all days" autocomplete="off" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other">
         <div class="results" id="results" hidden></div>
       </div>
       <!-- PTO-327 (Lief, chat 71): the Event Catalog, back on the Events tab from the menu window (PTO-295), closed at load -->
@@ -1468,7 +1470,7 @@ body.multi .strip > .panel, body.multi .pane > * { opacity: .4; }
           </div>
           <div class="start-row" id="st-row" hidden>
             <span class="start-l">Start On</span>
-            <span class="pdate"><input type="text" id="st-in" maxlength="10" placeholder="mm/dd/yy" inputmode="numeric" autocomplete="off" aria-label="Start date, mm/dd/yy"><button type="button" id="st-today" title="Use today's date" aria-label="Use today's date"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5 1.5v3M11 1.5v3"/><circle cx="8" cy="10.2" r="1.7" fill="currentColor" stroke="none"/></svg></button></span>
+            <span class="pdate"><input type="text" id="st-in" maxlength="10" placeholder="mm/dd/yy" inputmode="numeric" autocomplete="off" aria-label="Start date, mm/dd/yy" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other"><button type="button" id="st-today" title="Use today's date" aria-label="Use today's date"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5 1.5v3M11 1.5v3"/><circle cx="8" cy="10.2" r="1.7" fill="currentColor" stroke="none"/></svg></button></span>
           </div>
           <div class="start-ask" id="st-ask" hidden><span id="st-askt" role="status"></span><button type="button" class="btn" id="st-ok">Confirm</button></div>
         </details>
@@ -1477,8 +1479,8 @@ body.multi .strip > .panel, body.multi .pane > * { opacity: .4; }
           <!-- PTO-338 (Lief, chat 76): Special PTO until v1.0.a. No subheader text, no Pre-approved and Leave/Shutdown pills, no Custom pill, no Add a Break line.
                One list (#mand-list, drawn by renderPre): a line a break, its last line the entry row -->
           <div class="mpills" role="group" aria-label="Fill in a set of breaks">
-            <button type="button" class="swap" id="mp-teacher" title="Fill in a school year's breaks, then edit the dates. Click again to remove them"><span class="sw-a">Teacher</span><span class="sw-b" aria-hidden="true">Confirm</span></button>
-            <button type="button" class="swap" id="mp-manu" title="Fill in plant shutdowns, then edit the dates. Click again to remove them"><span class="sw-a">Manufacturer</span><span class="sw-b" aria-hidden="true">Confirm</span></button>
+            <button type="button" class="swap" id="mp-teacher" title="Fill in a school year's breaks, then edit the dates. Click again to remove them"><span class="sw-a">Teaching</span><span class="sw-b" aria-hidden="true">Confirm</span></button>
+            <button type="button" class="swap" id="mp-manu" title="Fill in plant shutdowns, then edit the dates. Click again to remove them"><span class="sw-a">Manufacturing</span><span class="sw-b" aria-hidden="true">Confirm</span></button>
           </div>
           <div class="mlist" id="mand-list"></div>
           <p class="perr" id="pre-err" role="status"></p>
@@ -1487,8 +1489,8 @@ body.multi .strip > .panel, body.multi .pane > * { opacity: .4; }
         <details class="panel" data-g="basic" id="p-pers">
           <summary><h2 class="ph"><span class="pht" data-tip="Reminders only. Click PTO to add to calendar."><span id="h-pers">Personal Reminders</span></span></h2></summary>
           <form class="padd" id="pers-form" data-default="Personal reminder" autocomplete="off">
-            <span class="pdate"><input type="text" id="pers-date" inputmode="numeric" placeholder="mm/dd" maxlength="5" aria-label="Month and day, mm/dd" aria-describedby="pers-err"><button type="submit" id="pers-go" tabindex="-1" aria-label="Add this date" title="Press Enter to add">⏎</button></span>
-            <input type="text" id="pers-name" maxlength="60" placeholder="B-day/Anniv (optional)" aria-label="What it is (optional)">
+            <span class="pdate"><input type="text" id="pers-date" inputmode="numeric" placeholder="mm/dd" maxlength="5" aria-label="Month and day, mm/dd" aria-describedby="pers-err" autocomplete="off" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other"><button type="submit" id="pers-go" tabindex="-1" aria-label="Add this date" title="Press Enter to add">⏎</button></span>
+            <input type="text" id="pers-name" maxlength="60" placeholder="B-day/Anniv (optional)" aria-label="What it is (optional)" autocomplete="off" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other">
           </form>
           <p class="perr" id="pers-err" role="status"></p>
           <ul class="plist" id="pers-list"></ul>
@@ -1545,7 +1547,7 @@ body.multi .strip > .panel, body.multi .pane > * { opacity: .4; }
 <!-- PTO-050 (Lief, chat 88): the hours of PTO on one day, opened at its cell by a right click or a press and hold -->
 <div class="hrpop" id="hrpop" role="dialog" aria-labelledby="hr-day" hidden>
   <div class="hd" id="hr-day"></div>
-  <div class="hn"><span class="hbox"><button type="button" class="mstep" id="hr-dn" aria-label="A quarter hour less">&minus;</button><input type="text" id="hr-n" inputmode="decimal" maxlength="5" autocomplete="off" aria-label="Hours of PTO"><button type="button" class="mstep" id="hr-up" aria-label="A quarter hour more">+</button></span><span id="hr-of"></span></div>
+  <div class="hn"><span class="hbox"><button type="button" class="mstep" id="hr-dn" aria-label="A quarter hour less">&minus;</button><input type="text" id="hr-n" inputmode="decimal" maxlength="5" autocomplete="off" aria-label="Hours of PTO" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other"><button type="button" class="mstep" id="hr-up" aria-label="A quarter hour more">+</button></span><span id="hr-of"></span></div>
   <div class="hbs"><button type="button" class="sdef" id="hr-use">Use hours</button><button type="button" class="sdef" id="hr-all">Whole day</button><button type="button" class="sdef" id="hr-none">Clear</button></div>
 </div>
 <dialog class="win wn" id="cmpwin" aria-labelledby="cmpwin-h">
