@@ -6,7 +6,7 @@ PTO-259	Maintenance	2.0		Open	backlog	The build warns when a later year's moves 
 PTO-260	UX	2.0		Open	backlog	Header year groups for a three-year window				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md)	Flexible calendar	Low	Low-Med
 PTO-340	Planner	2.0		Open	backlog	A PTO year that starts in a month other than January (fiscal year, hire anniversary); with PTO-038				With the flexible calendar group (Lief, chat 95); on hold in chat 93	Flexible calendar	Medium	Med-High
 PTO-460	Planner	2.0		Open	backlog	Flexible calendar: a calendar that can start on any date and run any length, not tied to calendar years; the lead row of PTO-253, 254, 257, 259, 260 and 340				Lief, chat 95; the design is proposed first, his review is next	Flexible calendar		
-PTO-461	UX	2.0		Open	backlog	Timeline: a break past the balance alternates yellow PTO days and green days off, which reads as later days covered by PTO; the riser over a day off to be told apart from PTO				Lief, chat 95; mockups first			
+PTO-461	UX	2.0		In progress	backlog	Timeline: a break past the balance alternates yellow PTO days and green days off, which reads as later days covered by PTO; the riser over a day off to be told apart from PTO				Lief, chat 95; mockups first			
 PTO-035	Planner	2.1		Open	v2_3_features	Personal-date types + styling	Medium	Medium	S2	Birthday/anniversary/remembrance; quieter remembrance ring.	G6 Interaction	Low-Med	Medium
 PTO-150	Export	2.1		Open	v2_3_features	My plan PDF as a formatted plan with boxes and drawings	Medium	High		Lief, chat 30	G3 Sharing and output	Medium	Medium
 PTO-194	UX	2.1		Open	v2_3_features	Personal Reminders label: predictive typing for Birthday and Anniversary		Low		Lief, chat 41	G6 Interaction	Low	Low

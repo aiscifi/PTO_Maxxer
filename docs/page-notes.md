@@ -770,3 +770,5 @@ Timeline: `#tlwin` is gone; `#tlsec` sits in `.main`. `setView(tl)` sets `TLON`,
 **v2.0.45 to v2.0.46 (chat 94, PTO-434, PTO-341, PTO-459).** `#p-amx` follows `#p-legal`. xp cells: `aspect-ratio: 1 / 1`, `max-height: 96px`; `.month` is container `mo` (under 600px one name, two lines; `.day:has(.mon)` one line). In Year `#keyfab` is absolute (right 4px, bottom 12px) and `.main` keeps its gutter and 4px, `.keyfab` is sticky at bottom -20px, so both spans put it on the same spot; `.yrv` leaves 56px at its foot. `tlFig(D)` writes the four figures for `tlBand` and `yrDraw`; `tlU(D, v)` is Day(s) or Hour(s).
 
 **v2.0.47 (chat 95, PTO-437).** `tlCand()` draws `candDays` in the worked plan's `.tlcand` group (last in its track's svg): one dashed rect a run of days, 5px wide at least; called by a card's `cand` and at the end of `tlDraw`.
+
+**v2.0.48 (chat 95, PTO-461).** `tlBars` classes: `p` PTO, `v` past the balance, `o` a day off (gray), `h` a holiday in a break, `e` pre-approved, `l` leave, `f` a long weekend with no PTO (gray, faint); gradients `#tl-gp`, `-go`, `-gh`, `-ge`, `-gl`, `-gf`.
