@@ -93,7 +93,7 @@ One cell, many marks. Each mark has one meaning and one place (UX invariant 3).
 | Teal outline and teal tint (`--pre`, a colour no other mark uses), "PTO" top right | Pre-approved PTO ("Pre-existing" until v0.6.q): already approved, not part of the request (v0.6.m) | `.day.pre` |
 | Green stripe, bottom edge; one line across the gaps between days of the same break in the same week, flush with the cell's bottom edge, only its leftmost and rightmost ends swept up (PTO-131, PTO-277) | Part of a break | `.day.str`, `.day.strj`, `.day.strl` |
 | Green badge, bottom left ("3d") | First day of a break, with its length | `.badge` |
-| Dashed green outline; on the selected day the amber is drawn as a ring round it (v0.8.b, PTO-207) | A break on offer, under the pointer | `.day.cand` |
+| Dashed green outline; on the selected day the amber is drawn as a ring round it (v0.8.b, PTO-207) | A break on offer, under the pointer; on the Timeline round each run of its days (PTO-437) | `.day.cand`, `.tlcand` |
 | Amber outline | The selected day | `.day.sel` |
 | Ink disc behind the date (surface disc on a PTO or holiday fill; PTO-332, v1.0.e) | Today | `.day.today` |
 | Pink inset ring | Personal reminder | `.day.pers` |
