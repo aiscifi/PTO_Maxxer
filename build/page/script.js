@@ -1457,6 +1457,7 @@ function refreshYear() {
     if (PTO.has(i)) cls.push("pto"); else if (pt) cls.push("part"); if (PRE.has(i)) cls.push("pre"); if (inStreak.has(i)) { cls.push("str"); if (inStreak.has(i + 1) && isOff(i + 1) && dowOf(i) !== 6 && CELLS.has(i + 1) && dateOf(i).getMonth() === dateOf(i + 1).getMonth()) cls.push("strj"); if (inStreak.has(i - 1) && isOff(i) && dowOf(i - 1) !== 6 && CELLS.has(i - 1) && dateOf(i - 1).getMonth() === dateOf(i).getMonth()) cls.push("strl"); }
     if (at(i).some(e => e.pers)) cls.push("pers");
     if (candDays.has(i)) cls.push("cand"); if (selDay === i) cls.push("sel"); if (i === TODAY_I) cls.push("today");   // PTO-332 (Lief, chat 77): option A
+    if (!YS.has(yearOf(i))) cls.push("ctx", "yx");   // PTO-502 (Lief, chat 102): a lead-in or lead-out day of a year not shown is greyed again (lost at v1.0.d)
     { const v = cls.join(" "); if (btn._c !== v) { btn._c = v; btn.className = v; } }
     if (i === TODAY_I && !btn._t) { btn._t = 1; btn.setAttribute("aria-current", "date"); }   // PTO-332: today, also by name
     const ev = at(i).filter(visible), tops = [...new Set(ev.filter(e => !iconFor(e) && !e.bank).map(e => e.top))];  // the cell fill already shows a holiday
