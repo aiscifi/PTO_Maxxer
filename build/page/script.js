@@ -779,6 +779,7 @@ const mandSig = l => JSON.stringify(l.map(r => [r.a, r.b, r.name]).sort()), mand
 const disarmMand = () => { for (const k of ["teacher", "manu"]) { const b = $("mp-" + k); if (!b.dataset.arm) continue; delete b.dataset.arm; b.removeAttribute("aria-label"); clearTimeout(b.t); } };
 function mandClick(k, ev) {
   ev.stopPropagation();
+  if (leaveOn()) { SXD.name = ""; leavePaint(); }   // PTO-477: Teaching or Manufacturing puts Leave off
   const b = $("mp-" + k), on = mandOn(k), armed = !!b.dataset.arm;
   disarmMand();
   // PTO-462 (Lief, chat 95): a set as it was filled in goes at once; one the user changed asks first
@@ -802,9 +803,11 @@ const SXD = { name: "", a: "", b: "", pto: false };   // PTO off until pressed (
 let sxFocus = "";
 function renderMand() { for (const k of ["teacher", "manu"]) $("mp-" + k).setAttribute("aria-pressed", mandOn(k)); leavePaint(); }
 // PTO-477 (Lief, chat 97): Leave, a third pill. It has no dates of its own: a press names the entry row's break Leave (PTO off) and puts the caret in its first day.
-// It is lit while a break named Leave is listed or the entry row holds the name. It takes nothing out.
-const LEAVE = "Leave", leavePaint = () => $("mp-leave").setAttribute("aria-pressed", SXD.name.trim() === LEAVE || S.mand.list.some(r => r.name === LEAVE) || [...PRENAME.values()].includes(LEAVE));
-function leaveClick(ev) { ev.stopPropagation(); disarmMand(); SXD.name = LEAVE; SXD.pto = false; sxFocus = SXD.a ? "bo-b" : "bo-a"; preErr(""); renderPre(); }
+// It takes nothing out.
+// v2.0.58 (Lief, chat 97): lit only while the entry row holds the name, so it can be pressed off: a second press empties the name; Teaching or Manufacturing
+// pressed puts it off too. Leave breaks already listed stay.
+const LEAVE = "Leave", leaveOn = () => SXD.name.trim() === LEAVE, leavePaint = () => $("mp-leave").setAttribute("aria-pressed", leaveOn());
+function leaveClick(ev) { ev.stopPropagation(); disarmMand(); if (leaveOn()) { SXD.name = ""; sxFocus = "bo-name"; } else { SXD.name = LEAVE; SXD.pto = false; sxFocus = SXD.a ? "bo-b" : "bo-a"; } preErr(""); renderPre(); }
 let schedSig = "week";
 const LOPEN = new Set();   // PTO-290: the Employer Holidays year folds open
 function renderSchedule() {
@@ -2467,7 +2470,7 @@ function tlTrack(D, W, X, top, hill, rowsUp, foot) {   // one plan's line and it
   const up = tlPlace(tlUps(D, X), W, rowsUp, TL_NUM).list.map(q => { const x = q.b, y = base - hill - 8 - TL_ROW * q.row - TL_LAB;
     return `<li class="tlfl tlb${x.over ? " over" : ""}${isPast(x.b) ? " past" : ""}${q.r ? " rt" : ""}${q.w < q.full - 1 ? " nd" : ""}" style="left:${q.l}px;top:${y}px;width:${q.w}px;--st:${base - hill - y - TL_LAB}px"><div class="bx" title="${esc(`${x.title}: ${plural(x.n, "day")} off, ${q.sub}, ${plural(x.p.length, "PTO day")}, ${mult(x.n, x.p.length)} per PTO day${q.f.tip}`)}"><span class="t">${esc(x.title)}</span><span class="w">${esc(q.sub)}</span></div></li>`; }).join("");
   return { svg: hills + cells, up, base, h: base + 4 + TL_LINE + foot }; }
-const tlMin = () => $("tl-view").clientWidth / Math.min(366, TL.b - TL.a + 1), tl3 = () => $("tl-view").clientWidth / (NARROW.matches ? 62 : 92), tlMax = () => $("tl-view").clientWidth / 31;   // the whole year; three months (two on a phone), the 3 Months pill; one month, the closest (PTO-484, Lief, chat 97; three months until v2.0.56)
+const tlMin = () => $("tl-view").clientWidth / Math.min(366, TL.b - TL.a + 1), tl3 = () => $("tl-view").clientWidth / 92, tlMax = () => $("tl-view").clientWidth / 31;   // the whole year; a quarter, the Quarter pill (3 Months, two on a phone, until v2.0.57; PTO-485); one month, the closest (PTO-484, Lief, chat 97; three months until v2.0.56)
 const tlSt = (n, w, c = "") => `<span class="st ${c}"><span class="n">${n}</span><span class="l">${w}</span></span>`;
 // The Plan subheader (PTO-440, Lief, chat 93; his order at v2.0.40, 'Total' gone at v2.0.41): PTO Available (Available, plus Carryover while it is on, as PTO Balance's row shows them), PTO Used and PTO Remaining for
 // the year, so Total less Used is Remaining, as in PTO Balance; Remaining is shaded yellow below 0; then Breaks. The days off, the ratio and the long weekends are in its hover. While several plans are on
@@ -2492,7 +2495,7 @@ function tlDraw(still) {
   const lo = tlMin(), hi = Math.max(lo, tlMax()); TL.P = TL.view === "y" ? lo : TL.view === "m" ? hi : TL.view === "3" ? Math.min(hi, Math.max(lo, tl3())) : Math.min(hi, Math.max(lo, TL.P)); const P = TL.P, X = TL.X = i => (i - TL.a) * P, W = X(TL.b + 1);
   const ly = liveYears(), vw = TL.vw = v.clientWidth, c = $("tl-c"), bands = Ds.map((d, j) => tlBand(d, j, many, vw));
   $("tl-pl").innerHTML = SCN.list.map((L, k) => { const on = SCN.on.has(k), n = esc(scnName(k)), t = on ? SCN.on.size > 1 ? `Turn ${n} off` : `${n} is the only plan on` : `Turn ${n} on too`; return `<button type="button" data-k="${k}" aria-pressed="${on}" title="${t}">${n}</button>`; }).join("");   // PTO-441 (Lief, chat 94): a plan on or off without Compare
-  $("tl-3").setAttribute("aria-pressed", TL.view === "3" && hi > lo); $("tl-12").setAttribute("aria-pressed", P < lo + .01); $("tl-in").disabled = P > hi - .01; $("tl-out").disabled = P < lo + .01; $("tl-3").textContent = NARROW.matches ? "2 Months" : "3 Months";
+  $("tl-3").setAttribute("aria-pressed", TL.view === "3" && hi > lo); $("tl-1").setAttribute("aria-pressed", P > hi - .01 && hi > lo); $("tl-12").setAttribute("aria-pressed", P < lo + .01); $("tl-in").disabled = P > hi - .01; $("tl-out").disabled = P < lo + .01;
   { const sx = v.scrollLeft, sy = v.scrollTop; c.innerHTML = bands.join(""); if (many) tlEven(c); TL.ph = Math.max(...[...c.children].map(e => e.offsetHeight)); v.scrollLeft = sx; v.scrollTop = sy; }
   // the rows the whole year needs, the most any zoom does, are kept at every zoom, so the window holds its height. Several plans share it, two rows of labels at most each, and scroll where they do not fit
   const XY = i => (i - TL.a) * lo, room = v.clientHeight - TL_PB, most = many || room < 330 ? 2 : 3, top = TL.ph + (many ? 2 : 24), foot = many ? 15 : 20, rows = Ds.map(d => Math.max(1, tlPlace(tlUps(d, XY), Math.max(vw, XY(TL.b + 1)), most, TL_NUM).rows, tlPlace(tlUps(d, X), W, most, TL_NUM).rows));
@@ -2604,7 +2607,7 @@ $("vw-tl").addEventListener("click", () => setView(true));
 { const v = $("tl-view"), onBar = e => { const q = v.getBoundingClientRect(); return e.clientY > q.top + v.clientTop + v.clientHeight - TL_PB || e.clientX >= q.left + v.clientLeft + v.clientWidth; }, px = e => e.clientX - v.getBoundingClientRect().left; let pend = null, drag = null, pin = null;
   $("tl-names").addEventListener("click", ev => { const b = ev.target.closest("button[data-g]"); if (b) tlCard(b.dataset.g); });
   $("tl-pl").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; const k = +b.dataset.k; scnFlip(k); requestAnimationFrame(() => requestAnimationFrame(() => $("tl-pl").querySelector(`[data-k="${k}"]`)?.focus())); });
-  $("tl-3").addEventListener("click", () => tlZoom("3")); $("tl-12").addEventListener("click", () => tlZoom("y")); $("tl-in").addEventListener("click", () => tlZoom(1.5)); $("tl-out").addEventListener("click", () => tlZoom(1 / 1.5));
+  $("tl-3").addEventListener("click", () => tlZoom("3")); $("tl-1").addEventListener("click", () => tlZoom("m"));   // PTO-485 (Lief, chat 97): Month, Quarter, Year $("tl-12").addEventListener("click", () => tlZoom("y")); $("tl-in").addEventListener("click", () => tlZoom(1.5)); $("tl-out").addEventListener("click", () => tlZoom(1 / 1.5));
   v.addEventListener("scroll", () => tlRead(), { passive: true });
   // the wheel (and a trackpad's pinch) zooms at the pointer; sideways, or with Shift, it moves along the year
   // PTO-446 (Lief, chat 93): through a zoom the line keeps its date, though the year, which ends at the window's edges, may slide that day from under the mouse. TL.hold: the day, and where the mouse stood;
