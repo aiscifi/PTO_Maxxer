@@ -2718,10 +2718,11 @@ function calEvents() { return [...PART.keys()].filter(i => !PTO.has(i) && inShow
 function calFile(kind) {
   const ev = calEvents(), yrs = [...YF.sug].sort().join("-");
   if (!ev.length) { toast(`No breaks in ${[...YF.sug].sort().join(" and ")} to export.`); return; }
-  const csv = rows => rows.map(r => r.map(v => /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v).join(",")).join("\r\n") + "\r\n";
+  // PTO-489: a cell that starts with =, +, -, @, a tab or a return is read by Excel and Sheets as a formula; a ' first keeps it text
+  const csv = rows => rows.map(r => r.map(v => (/^[=+\-@\t\r]/.test(v) ? "'" + v : v)).map(v => /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v).join(",")).join("\r\n") + "\r\n";
   let name, data, type = "text/csv";
   if (kind === "ics") {
-    const esc = t => t.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+    const esc = t => t.replace(/\r/g, "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
     const enc = new TextEncoder(), fold = l => { const o = []; let cur = "", n = 0;   // PTO-337: 75 octets a line (RFC 5545), counted in UTF-8 and never inside a character; 74 characters until v0.8.72
       for (const ch of l) { const b = enc.encode(ch).length; if (n + b > 75) { o.push(cur); cur = " "; n = 1; } cur += ch; n += b; }
       o.push(cur); return o.join("\r\n"); };
@@ -3239,6 +3240,9 @@ function scnIn(o) {
 }
 // Draw a stored scenario, or the defaults when it holds nothing. Everything read from storage is
 // checked on the way in: a damaged entry costs that entry, never the page.
+// PTO-489: a name read from a plans file is held to its field's length (a reminder 60; a break has no field and takes the same) and
+// loses control characters, which the page's own fields cannot enter
+const fileName = (v, n) => String(v ?? "").slice(0, 4 * n).replace(/[\x00-\x1f\x7f]/g, " ").trim().slice(0, n);
 function scnApply(d) {   // the state alone, nothing drawn: tlPlans reads the other plans through it
   const def = JSON.parse(SCN_DEFAULT), arr = v => Array.isArray(v) ? v : [], obj = v => v && typeof v === "object" ? v : {};
   d = obj(d || def);
@@ -3310,13 +3314,13 @@ function scnApply(d) {   // the state alone, nothing drawn: tlPlans reads the ot
     S.auto = { k: AUTO_K.some(x => x[0] === a.k) ? a.k : null, n: Object.fromEntries(PYS.map(y => [y, okN(Number.isInteger(a.n) ? a.n : obj(a.n)[y])])) }; }
   for (const r of arr(d.pers)) {
     if (!r || !persValid(mmdd(r.m, r.d)) || PERS.some(p => p.m === r.m && p.d === r.d)) continue;
-    const p = { id: +r.id || ++persSeq, m: r.m, d: r.d, name: String(r.name || $("pers-form").dataset.default), named: !!r.named,
+    const p = { id: +r.id || ++persSeq, m: r.m, d: r.d, name: fileName(r.name, 60) || $("pers-form").dataset.default, named: !!r.named,
       mode: MODES.includes(r.mode) ? r.mode : MODES[0], ev: [] };
     persSeq = Math.max(persSeq, p.id); place(p); PERS.push(p);
   }
   PERS.sort((a, b) => a.m - b.m || a.d - b.d);
   BRKNAME.clear(); for (const e of arr(d.brk)) if (Array.isArray(e) && e[1] && typeof e[1].name === "string")
-    BRKNAME.set(e[0], { name: e[1].name, days: arr(e[1].days).slice(), user: !!e[1].user, pers: !!e[1].pers });
+    BRKNAME.set(e[0], { name: fileName(e[1].name, 60) || "Break", days: arr(e[1].days).slice(), user: !!e[1].user, pers: !!e[1].pers });
 }
 // A plan of v2.0.51 or before with a starting date and a figure typed for it: what was in the balance that day (bal) and what was still to come that year (per). It keeps its totals: granted, as
 // the year's Carryover and Available; accrued, as Prorate PTO with what is in hand. The next year keeps the figure it showed.
