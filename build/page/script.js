@@ -1229,7 +1229,7 @@ addEventListener("resize", fixTops); $("p-cats").addEventListener("toggle", fixT
   const shut = () => { $("menu").hidden = true; $("menu-b").setAttribute("aria-expanded", "false"); };
   $("menu-save").addEventListener("click", () => { shut(); diskSave(); });
   $("menu-open").addEventListener("click", () => { shut(); $("disk-file").value = ""; $("disk-file").click(); });
-  $("menu-tip").addEventListener("click", ev => { shut(); window.open(ev.currentTarget.dataset.href, "_blank", "noopener,noreferrer"); });   // PTO-045 (Lief, chat 79): Ko-fi in a new tab; nothing is sent from the page
+  ["menu-tip", "menu-blog"].forEach(id => $(id).addEventListener("click", ev => { shut(); window.open(ev.currentTarget.dataset.href, "_blank", "noopener,noreferrer"); }));   // PTO-045 (Lief, chat 79): Ko-fi in a new tab; nothing is sent from the page. PTO-507: the Blog the same way
   $("menu-print").addEventListener("click", () => { shut(); openReq("cal"); });   // PTO-400 (Lief, chat 87): Print makes the full-year calendar only
   { const cw = $("cmpwin"); cw.querySelector(".win-x").addEventListener("click", () => cw.close());   // PTO-300: Compare in the header opens the plans
     cw.addEventListener("click", ev => { if (ev.target === cw) cw.close(); }); cw.addEventListener("close", () => $("cmp-b").focus());
