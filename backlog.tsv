@@ -1,4 +1,5 @@
 ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note	Group	Prelim Value	Prelim Effort
+PTO-031	Release	2.1		Open	v2_3_features	SEO package (robots, sitemap, JSON-LD, static FAQ, llms.txt)	High if published	Medium	R3	What AI engines can read and quote			
 PTO-035	Planner	2.1		Open	v2_3_features	Personal-date types + styling	Medium	Medium	S2	Birthday/anniversary/remembrance; quieter remembrance ring.	G6 Interaction	Low-Med	Medium
 PTO-150	Export	2.1		Open	v2_3_features	My plan PDF as a formatted plan with boxes and drawings	Medium	High		Lief, chat 30	G3 Sharing and output	Medium	Medium
 PTO-194	UX	2.1		Open	v2_3_features	Personal Reminders label: predictive typing for Birthday and Anniversary		Low		Lief, chat 41	G6 Interaction	Low	Low
@@ -12,6 +13,11 @@ PTO-410	Planner	2.1		Open	v2_3_features	Auto Maxxer: a Reset; picking a strategy
 PTO-425	Release	2.1		Open	v2_3_features	Update the FAQ and llms.txt files							
 PTO-429	UX	2.1		Open	v2_3_features	PTO-048D: plan from the Timeline: pick new dates, Auto Maxxer's controls, Day details with the outside links for a holiday or a date, and the like (evaluate)				Lief, chat 90: an optional addition to PTO-048, for evaluation	G3 Sharing and output		
 PTO-435	UX	2.1		Open	v2_3_features	Mark an event or reminder as important, from Events and perhaps by a right click in the calendar and the Timeline; with PTO-212				Lief, chat 91	G6 Interaction		
+PTO-498	Maintenance	2.1		Open	v2_3_features	Rule on chat 78's preliminary triage (group, value, effort) of the 2.x and 3.x rows, docs/reviews/triage-2.0-3.0.md: adopt, change or drop							
+PTO-499	Calendar	2.1		Open	v2_3_features	Other events with several dates a year (PTO-383's record): moon-like events, monthly one-state events (Buddy Check Day, Buddy Check 22) and 64 events whose states keep different dates, each split by date or by state, or dropped							
+PTO-500	UX	2.1		Open	v2_3_features	PTO Maxxer's own Reset removed, which overlaps PTO Days Reset (offered at PTO-349, chat 77)							
+PTO-501	Release	2.1		Open	v2_3_features	docs/reviews/external-review-0.8.md: steps 2 to 12 and its eight step-3 answers, taken up or dropped							
+PTO-502	UX	2.1		Open	v2_3_features	Lead-in and lead-out days (Dec 31 and Jan 1 outside the years shown) greyed again, as before v1.0.d							
 PTO-034	Release	2.2		Open	v2_3_features	PWA / TWA packaging	Low-Med	Medium	R7	Native rewrite not warranted	G8 Platform	Medium	Low-Med
 PTO-216	UX	2.2		Open	v2_3_features	Personal Reminders: a preloaded set of custom icons to choose from when adding a reminder day (cake for a birthday, heart for an anniversary, and the like)				Lief, chat 50	G6 Interaction	Low-Med	Low-Med
 PTO-312	UX	2.2		Open	v2_3_features	Calendar themes				Lief, chat 68	G7 Onboarding, accessibility and look	Low	Low-Med
@@ -333,7 +339,6 @@ PTO-027	Release	1.0		Done	closed	Employer-schedule disclaimer line	Medium	Low	R1
 PTO-028	Release	1.0		Done	closed	Head metadata (lang, description, OG, canonical)	High if published	Low	C19	Blocks indexing			
 PTO-029	Release	1.0		Done	closed	Deploy to static host + domain	High	Low-Med	R1	Precondition for every other release item. Domain: ptomaxxer.com, Cloudflare (Lief, chat 70)			
 PTO-030	Release	1.0		Merged	closed	Distinct product name	Medium	Low	R2	Merged into PTO-052 by Lief's naming, chat 70: PTO Maxxer			
-PTO-031	Release	1.0		Done	closed	SEO package (robots, sitemap, JSON-LD, static FAQ, llms.txt)	High if published	Medium	R3	What AI engines can read and quote			
 PTO-032	Release	1.0		Done	closed	Self-host fonts + jsPDF	Medium	Low	R5	Makes "no third-party requests" literally true			
 PTO-033	Release	1.0		Done	closed	Mobile performance check (Lighthouse; lazy-render months)	High	Low to measure, Med-High to fix	R6	Analysis: docs/reviews/mobile-performance-1.0.md (chat 76). Lazy-render does not help; cells written only when changed and PTO-330 do			
 PTO-301	Release	1.0		Done	closed	Test Save to disk and Open from disk on the hosted page: the system Save dialog in Chrome and Edge, the download in Safari and Firefox (ask-where-to-save on and off), a file opened back				Lief, chat 65 (PTO-113; needs PTO-029)			
