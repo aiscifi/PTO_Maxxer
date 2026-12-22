@@ -1,10 +1,6 @@
 ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note	Group	Prelim Value	Prelim Effort
 PTO-477	UX	2.0		In progress	backlog	Blackout: a third pill, Leave; its break is named Leave				Lief, chat 97			
-PTO-478	UX	2.0		In progress	backlog	Timeline: the month labels at the foot of the pane				Lief, chat 97			
-PTO-479	UX	2.0		In progress	backlog	Events: the third state of the click-through reads Planner, not Maxxer				Lief, chat 97			
-PTO-481	UX	2.0		In progress	backlog	Left pane: no title row (PTO Maxxer); the Planner tab names the pane; its Reset kept in little space				Lief, chat 97			
-PTO-482	UX	2.0		In progress	backlog	Events, Day details: chevrons either side step one day back or forward; the calendar and the Timeline follow				Lief, chat 97			
-PTO-483	UX	2.0		In progress	backlog	Events shown on the calendar and the Timeline while several plans are selected				Lief, chat 97			
+PTO-484	UX	2.0		In progress	backlog	Timeline: zoom in to a single month				Lief, chat 97			
 PTO-035	Planner	2.1		Open	v2_3_features	Personal-date types + styling	Medium	Medium	S2	Birthday/anniversary/remembrance; quieter remembrance ring.	G6 Interaction	Low-Med	Medium
 PTO-150	Export	2.1		Open	v2_3_features	My plan PDF as a formatted plan with boxes and drawings	Medium	High		Lief, chat 30	G3 Sharing and output	Medium	Medium
 PTO-194	UX	2.1		Open	v2_3_features	Personal Reminders label: predictive typing for Birthday and Anniversary		Low		Lief, chat 41	G6 Interaction	Low	Low
@@ -482,7 +478,12 @@ PTO-473	UX	2.0		Done	closed	Your Schedule: a wider Break name and PTO off by def
 PTO-474	UX	2.0		Done	closed	Auto Maxxer: a Reset that removes only the days Auto Maxxer placed							
 PTO-475	UX	2.0		Done	closed	The collapsed left pane's line and handle in green							
 PTO-476	UX	2.0		Done	closed	PTO Balance, Hours: with two years or more shown the hours box lay over the Hours / Days toggle							
+PTO-478	UX	2.0		Done	closed	Timeline: the month labels at the foot of the pane				Lief, chat 97			
+PTO-479	UX	2.0		Done	closed	Events: the third state of the click-through reads Planner, not Maxxer				Lief, chat 97			
 PTO-480	UX	2.0		Rejected	closed	Auto Maxxer: Reset asks for a Confirm, the strategy radio buttons do not; he prefers the mismatch, doubts it is good practice (evaluate)				Lief, chat 97; kept as built, his preference			
+PTO-481	UX	2.0		Done	closed	Left pane: no title row (PTO Maxxer); the Planner tab names the pane; its Reset kept in little space				Lief, chat 97			
+PTO-482	UX	2.0		Done	closed	Events, Day details: chevrons either side step one day back or forward; the calendar and the Timeline follow				Lief, chat 97			
+PTO-483	UX	2.0		Done	closed	Events shown on the calendar and the Timeline while several plans are selected				Lief, chat 97			
 PTO-056	UX	2.1		Merged	closed	Optional guided first-run path over the dense grid	Low-Med	Medium	NEW8	Merged into PTO-299 (Help Menu), Lief, chat 94	G7 Onboarding, accessibility and look	Medium	Medium
 PTO-X01	Planner	-		Rejected	closed	Import personal dates from Google Contacts / Calendar			C12b	Lief, chat 6.			
 PTO-X02	Export	-		Rejected	closed	CSV download of the request			C14b	Lief, chat 6.			
