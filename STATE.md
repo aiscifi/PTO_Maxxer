@@ -8,8 +8,8 @@ history (git, `decisions/`, `docs/page-notes.md`), no row statuses (`python3 too
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v2.1.c** (chat 102, on top of v2.3.b), version id `1797976865-1a1a`; the artifact reads public (shared_live and artifact_title on every publish). The next 2.1 label is **v2.1.d**; 2.3P publishes are labeled v2.3.x (TAG_RE takes no P); the next is **v2.3.c**.
-- Public site: https://ptomaxxer.com/ serves **v2.1.c** (`deploys.tsv`, 12/22/2026, chat 102; with v2.3.b's blog), with `build/static/` (FAQ, llms.txt, robots, sitemap, icons, `_headers`) and the typefaces and jsPDF as files of the host. "Publish" updates the artifact, "deploy" the site (skill `pto-deploy`).
+- Live version: **v2.3.c** (chat 101, on top of v2.1.c), version id `1797978217-1a3e`; the artifact reads public (shared_live and artifact_title on every publish). The next 2.1 label is **v2.1.d**; 2.3P publishes are labeled v2.3.x (TAG_RE takes no P); the next is **v2.3.d**.
+- Public site: https://ptomaxxer.com/ serves **v2.3.c** (`deploys.tsv`, 12/22/2026, chat 101; the first blog post at /blog), with `build/static/` (FAQ, llms.txt, robots, sitemap, icons, `_headers`) and the typefaces and jsPDF as files of the host. "Publish" updates the artifact, "deploy" the site (skill `pto-deploy`).
 - Every publish is in `publishes.tsv`; `list_files`' sha256 equals publish-prep's (PTO-309). `v0.4.a` is the fallback page. The artifact's title, "PTO Maxxer: Free PTO Planner, Private, No Ads, No Account" (PTO-425, PTO-518), must match the template's `<title>`, or the server rewrites it.
 
 ## Where the work stands
@@ -34,7 +34,7 @@ history (git, `decisions/`, `docs/page-notes.md`), no row statuses (`python3 too
   design), PTO-498 (chat 78 triage), PTO-499 (PTO-383's other linked events), PTO-500 (PTO Maxxer's own Reset), PTO-501 (the
   0.8 external review's steps), PTO-502 (lead-in greying), PTO-253 (2.5, the rollover script; next move 01/01/2028; 2029's
   Teaching breaks are stand-ins), PTO-356 to 360 (3.0, monetization; 360 not yet, chat 90). The sweep runs only on his word.
-- 2.3P (chat 101): the first blog post is approved and in `build/static/blog.html` (in the sitemap); it and the Blog menu entry (below Buy me a Coffee, same tab) go live at the next deploy. Deploying v2.3.b also ships 2.1.a and 2.1.b: Lief's call. PTO-513's list approved (`docs/launch/similar-sites.md`); notes to write. His review: `docs/launch/drafts.md` (three posts, Show HN, Axios and press pitches); the Axios pitch goes first, this
+- 2.3P (chat 101): the first blog post is live at /blog (PTO-512, PTO-507 done); PTO-522 (2.1) vets its claims. PTO-513's list is approved (`docs/launch/similar-sites.md`); notes to write. His review: `docs/launch/drafts.md` (three posts, Show HN, Axios and press pitches); the Axios pitch goes first, this
   week. The 2.3P rows (promotion, 503 to 516) run beside 2.1; the 2.1 rows wait on his order. Deploy only when he says deploy. Cloudflare as set in PTO-029 (chat 77), NEL off since chat 99.
 
 ## Known gaps
