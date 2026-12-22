@@ -1490,7 +1490,7 @@ body.basic .prow, .prow[hidden] { display: none; }
         <div class="drop" id="p-pers">
           <form class="padd" id="pers-form" data-default="Personal reminder" autocomplete="off">
             <span class="pdate"><input type="text" id="pers-date" inputmode="numeric" placeholder="mm/dd/yy" maxlength="10" title="Press Enter to add" aria-label="Date, mm/dd/yy" aria-describedby="pers-err" autocomplete="off" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other"><button type="submit" id="pers-go" hidden>Add</button></span>
-            <input type="text" id="pers-name" maxlength="60" placeholder="B-day/Anniv (optional)" aria-label="What it is (optional)" autocomplete="off" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other">
+            <input type="text" id="pers-name" maxlength="60" data-words="Birthday|Anniversary" placeholder="B-day/Anniv (optional)" aria-label="What it is (optional)" autocomplete="off" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other">
           </form>
           <p class="perr" id="pers-err" role="status"></p>
           <ul class="plist" id="pers-list"></ul>
