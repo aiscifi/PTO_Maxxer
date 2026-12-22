@@ -1,7 +1,6 @@
 ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note	Group	Prelim Value	Prelim Effort
 PTO-518	UX	2.1	1	Done	v2_3_features	Favicon: PTO in green	Medium	Low		Lief, chat 100: soon			
-PTO-502	UX	2.1	2	Done	v2_3_features	Lead-in and lead-out days (Dec 31 and Jan 1 outside the years shown) greyed again, as before v1.0.d							
-PTO-517	UX	2.1	3	Done	v2_3_features	Planned features: a greyed-out menu entry listing planned 2.x features, ahead of a review where Lief votes on what comes next	Medium	Low		Lief, chat 100: soon			
+PTO-517	UX	2.1	3	In progress	v2_3_features	Planned features: a greyed-out menu entry listing planned 2.x features, ahead of a review where Lief votes on what comes next	Medium	Low		Lief, chat 100: soon			
 PTO-194	UX	2.1	4	Done	v2_3_features	Personal Reminders label: predictive typing for Birthday and Anniversary		Low		Lief, chat 41	G6 Interaction	Low	Low
 PTO-212	UX	2.1	5	Open	v2_3_features	Modifier and right-click actions in all interfaces, the calendar first: Shift selects contiguous days, Alt selects individual days, Ctrl perhaps promotes or demotes (TBD)				Lief, chat 49	G6 Interaction	Medium	Medium
 PTO-213	UX	2.1	6	Open	v2_3_features	The mobile counterpart of the modifier-click actions: long press and the like				Lief, chat 49; follows the modifier-click row	G6 Interaction	Medium	Medium
@@ -15,7 +14,6 @@ PTO-410	Planner	2.1	13	Open	v2_3_features	Auto Maxxer: a Reset; picking a strate
 PTO-498	Maintenance	2.1	14	Open	v2_3_features	Rule on chat 78's preliminary triage (group, value, effort) of the 2.x and 3.x rows, docs/reviews/triage-2.0-3.0.md: adopt, change or drop							
 PTO-499	Calendar	2.1	15	Open	v2_3_features	Other events with several dates a year (PTO-383's record): moon-like events, monthly one-state events (Buddy Check Day, Buddy Check 22) and 64 events whose states keep different dates, each split by date or by state, or dropped							
 PTO-501	Release	2.1	16	Open	v2_3_features	docs/reviews/external-review-0.8.md: steps 2 to 12 and its eight step-3 answers, taken up or dropped							
-PTO-035	Planner	2.1		Open	v2_3_features	Personal-date types + styling	Medium	Medium	S2	Birthday/anniversary/remembrance; quieter remembrance ring.	G6 Interaction	Low-Med	Medium
 PTO-425	Release	2.1		Done	v2_3_features	Update the FAQ and llms.txt files							
 PTO-435	UX	2.1		Open	v2_3_features	Mark an event or reminder as important, from Events and perhaps by a right click in the calendar and the Timeline; with PTO-212				Lief, chat 91	G6 Interaction		
 PTO-506	Release	2.1		Done	v2_3_features	Open-source decision: license and a public repo, before or after the launch	Medium	Low		Awareness plan, chat 100; ties to his GitHub account or organization question			
@@ -521,6 +519,8 @@ PTO-492	Maintenance	2.0R		Done	closed	jsPDF 2.5.1 to 4.2.1; the PDF fallback run
 PTO-493	Maintenance	2.0R		Done	closed	Named page cases for Open, Save As, .ics, CSV, the PDF, the plan picture and the planner's details	High	Medium		Chat 98 review, T2			
 PTO-494	Maintenance	2.0R		Done	closed	A data pass in the commit hook on the tables as built; the four window-bound named cases made window-aware	High	Medium		Chat 98 review, T1			
 PTO-495	Maintenance	2.0R		Done	closed	A linter in tools/tests/run; the ten unused symbols and the repeated key out	Low	Low		Chat 98 review, C1, C2			
+PTO-502	UX	2.1	2	Done	closed	Lead-in and lead-out days (Dec 31 and Jan 1 outside the years shown) greyed again, as before v1.0.d							
+PTO-035	Planner	2.1		Rejected	closed	Personal-date types + styling	Medium	Medium	S2	Birthday/anniversary/remembrance; quieter remembrance ring.	G6 Interaction	Low-Med	Medium
 PTO-056	UX	2.1		Merged	closed	Optional guided first-run path over the dense grid	Low-Med	Medium	NEW8	Merged into PTO-299 (Help Menu), Lief, chat 94	G7 Onboarding, accessibility and look	Medium	Medium
 PTO-X01	Planner	-		Rejected	closed	Import personal dates from Google Contacts / Calendar			C12b	Lief, chat 6.			
 PTO-X02	Export	-		Rejected	closed	CSV download of the request			C14b	Lief, chat 6.			

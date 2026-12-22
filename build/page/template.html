@@ -5,7 +5,7 @@
      publish-prep's. The charset, viewport, safe-area padding and [hidden] rule are the ones the server's wrapper supplied from v0.8.h. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>PTO Maxxer: Free PTO Planner, Private, No Account</title>
+<title>PTO Maxxer: Free PTO Planner, Private, No Ads, No Account</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <!-- PTO-028 (chat 73): head metadata. PTO-331 (Lief, chat 76: option A, the card): the icon and the share image are files of the site (build/static), not in this document. -->
 <meta name="description" content="Free PTO planner that works from your employer&#x27;s holidays, your work schedule and your accruals. Large events catalog. No account; nothing leaves your browser.">
@@ -87,7 +87,6 @@ button, input, select { font: inherit; color: inherit; }
 .menu button { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 8px 10px; border: none; border-radius: 4px; background: none; color: var(--ink); font-size: 14px; font-weight: 600; text-align: left; cursor: pointer; }
 .menu button:hover:not([aria-disabled="true"]), .menu button:focus-visible { background: var(--pick); outline: none; }
 .menu button[aria-disabled="true"] { color: var(--muted); font-weight: 500; cursor: default; }
-.menu button.soon { color: var(--muted); font-weight: 500; }   /* PTO-517 (Lief, chat 102): Planned Features wears the greyed look of an entry not yet built, and opens */
 .menu small { font: 500 11px var(--f-data); color: var(--muted); }
 /* PTO-374 (Lief, chat 79): Contact & Privacy and About open in the menu under their entry; the menu widens and scrolls */
 .menu button[aria-expanded="true"] { background: var(--pick); }
@@ -1336,7 +1335,7 @@ body.basic .prow, .prow[hidden] { display: none; }
         <button type="button" role="menuitem" id="menu-priv" aria-expanded="false" aria-controls="menu-priv-p">Privacy</button>   <!-- PTO-025 (Lief, chat 70): Privacy Policy until v0.8.64 -->
         <!-- PTO-374 (Lief, chat 79): Contact & Privacy and About open under their entry in the menu, not as windows; the entry keeps the focus and closes them -->
         <button type="button" role="menuitem" id="menu-about" aria-expanded="false" aria-controls="menu-about-p">About</button>   <!-- PTO-326 (Lief, chat 71): Sources and Notes moved inside -->
-        <button type="button" role="menuitem" id="menu-plan" class="soon" aria-expanded="false" aria-controls="menu-plan-p">Planned Features</button>   <!-- PTO-517 (Lief, chat 102): in the greyed look of an entry not yet built; it opens as About does -->
+        <button type="button" role="menuitem" id="menu-plan" aria-disabled="true" title="Coming soon">Planned Features</button>   <!-- PTO-517 (Lief, chat 102): greyed and shut until he vets the list (#menu-plan-p, kept below) -->
         </div>
         <div class="mpane pol" id="menu-priv-p" hidden>
         <h3>Privacy Policy</h3>
