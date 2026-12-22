@@ -34,7 +34,8 @@ function dataBlock() {
 function assemble(scriptPath) {
   const t = fs.readFileSync(path.join(top, "build/page/template.html"), "utf8");
   const s = fs.readFileSync(scriptPath || path.join(top, "build/page/script.js"), "utf8"), d = dataBlock();
-  return t.replace("/*SCRIPT*/", () => s).replace("/*DATA*/", () => d);
+  const pdf = fs.readFileSync(path.join(top, "build/vendor/jspdf.umd.min.js"), "utf8");   // PTO-493: jsPDF in the page, as the artifact has it, so case F3 can print
+  return t.replace("/*JSPDF*/", () => pdf).replace("/*SCRIPT*/", () => s).replace("/*DATA*/", () => d);
 }
 const NOW = "2026-11-26T12:00:00", URL = "http://pto.test/";
 
