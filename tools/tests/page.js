@@ -145,10 +145,13 @@ const CASES = {
     return F; },
   "N6b (E5, PTO-255) an On Planner event with a workday in one year and a day off in the other": () => {
     T.reset(); $("pk-bank").click(); const ev = n => [...BY_ID.values()].find(e => e.n === n && e.t0 === 2), ce = ev("Christmas Eve"), nye = ev("New Year's Eve"), a = T.day("12/24/2027"), b = T.day("12/31/2027"), h = BANK.find(x => x.i === a);
-    eq("Bank, Christmas Eve", T.word(ce.id, a), "Calendar"); eq("Bank, New Year's Eve", T.word(nye.id, b), "Calendar"); eq("Bank, PTO", T.pto(), "");
-    T.holiday(h.id, true); eq("Christmas (observed) ticked, Christmas Eve", T.word(ce.id, a), "Planner"); T.holiday(h.id, false);
+    // PTO-494: E5 counts the event's workdays in every year shown, so what Christmas Eve reads follows the window: Planner only where
+    // 12/24 is a day off in each year (a weekend; under Federal also Christmas on a Saturday, observed on the 24th; ticked: 2027's)
+    const wkend = y => [0, 6].includes(new Date(y, 11, 24).getDay()), says = off => YEARS.every(off) ? "Planner" : "Calendar";
+    eq("Bank, Christmas Eve", T.word(ce.id, a), says(wkend)); eq("Bank, New Year's Eve", T.word(nye.id, b), "Calendar"); eq("Bank, PTO", T.pto(), "");
+    T.holiday(h.id, true); eq("Christmas (observed) ticked, Christmas Eve", T.word(ce.id, a), says(y => y === 2027 || wkend(y))); T.holiday(h.id, false);
     T.stepAt(ce.id, a); eq("stepped, Christmas Eve", T.word(ce.id, a), "Planner"); eq("stepped, PTO", T.pto(), "12/24");
-    T.reset(); eq("Federal, Christmas Eve", T.word(ce.id, a), "Planner"); eq("Federal, PTO", T.pto(), "");
+    T.reset(); eq("Federal, Christmas Eve", T.word(ce.id, a), says(y => wkend(y) || new Date(y, 11, 25).getDay() === 6)); eq("Federal, PTO", T.pto(), "");
     inv("");
     return F; },
   "N7 (E7) a US holiday through Off, On Calendar and On Planner; the centre; the calendar": () => {
@@ -251,7 +254,7 @@ const CASES = {
     const nw = scnIn(old); applyScenario(nw.list[0].data); eq("the days of the year that stays", [...PTO], [d("03/03/2027")]); eq("the figure it followed", [balIn(2027, "grant"), balIn(2027, "carry"), balIn(2028, "grant")], [15, 1, 15]); eq("reminders", PERS.map(p => [p.name, p.mode]), [["Kept", "rec"], ["In 2027", "off"]]); eq("the paydays run on", payDays(2027).slice(0, 2).map(T.md), ["01/08/2027", "01/22/2027"]);
     const w26 = i => Math.floor((n(2027, 1, i) + new Date(2026, 0, 1).getDay()) / 7) % 2 ? Z : A; eq("the two weeks of a 9/80", [1, 8, 15, 22].map(i => !!patFor(weekPar(dayIndex(2027, 0, i)))[5]), [1, 8, 15, 22].map(i => w26(i)[5]));
     eq("not a set of plans", [scnIn(null), scnIn({ v: 3, years: [2027], list: [] }), scnIn({ v: 2, list: [] })], [null, null, null]);
-    localStorage.clear(); localStorage.setItem(SCN_OLD + "2026-2027", JSON.stringify(old)); const th = document.documentElement.dataset.theme; SCN.list.forEach(L => { L.data = null; }); scnLoad(); eq("the last window's plans are found, and one line says so", [SCN.list[0].name, SCN.list[0].data.pto.length, $("moved").hidden, $("moved-t").textContent], ["Trip", 2, false, "The calendar now runs 2027 to 2028. Your plans came with it; what was in 2026 is no longer shown."]);
+    localStorage.clear(); localStorage.setItem(SCN_OLD + "2026-2027", JSON.stringify(old)); const th = document.documentElement.dataset.theme; SCN.list.forEach(L => { L.data = null; }); scnLoad(); eq("the last window's plans are found, and one line says so", [SCN.list[0].name, SCN.list[0].data.pto.length, $("moved").hidden, $("moved-t").textContent], ["Trip", 2, false, `The calendar now runs ${YEARS[0]} to ${YEARS[YEARS.length - 1]}. Your plans came with it; what was in 2026 is no longer shown.`]);
     $("moved-x").click(); if (th) document.documentElement.dataset.theme = th; else delete document.documentElement.dataset.theme; SCN.list.forEach(L => { L.name = L.data = L.sum = null; }); T.reset(); scnKeep(); return F; },
   "S1 (PTO-418, PTO-444) a state adds its own days to the package and takes none away, a package keeps the state's days, and the x takes out what the state added": () => {
     const inp = document.getElementById("usst-in"), pick = st => { inp.blur(); inp.value = ""; inp.focus(); [...document.querySelectorAll("#st-list .copt")].find(x => x.dataset.v === st).click(); }, x = () => document.getElementById("usst-clr").click(), take = k => bankTake(pkgMap(PKGS.find(x => x.k === k))), on = () => BANK.filter(h => S.bank[h.id]).map(h => h.id).join();
@@ -515,12 +518,12 @@ function runSpec(spec) {
       T.click(fut); if (PTO.has(fut)) F.push("T-01: a click on 09/08/2027 did not release it"); T.click(fut);
       T.clear(); if (PTO.size !== 1 || !PTO.has(past)) F.push(`T-01: Reset left ${[...PTO].map(T.md)}; only 03/03/2027 should stay`);
       return F; })) fails.push(f);
-    const p2 = await at("2029-01-05T12:00:00");
-    for (const f of await p2.evaluate(() => { const F = [];
+    const ly = await p0.evaluate(() => YEARS[YEARS.length - 1]), p2 = await at(`${ly + 1}-01-05T12:00:00`);   // PTO-494: after the window, whatever its last year
+    for (const f of await p2.evaluate(ly => { const F = [];
       if (document.querySelector(".sugs .sug")) F.push("T-02: a card is listed after the window has passed");
-      T.click(T.day("12/27/2028")); if (PTO.has(T.day("12/27/2028"))) F.push("T-02: a click placed PTO after the window has passed");
+      T.click(T.day(`12/27/${ly}`)); if (PTO.has(T.day(`12/27/${ly}`))) F.push("T-02: a click placed PTO after the window has passed");
       if (requestLines().length) F.push("T-02: the HR request lists days after the window has passed");
-      return F; })) fails.push(f);
+      return F; }, ly)) fails.push(f);
     for (const p of [p1, p2]) { for (const e of p.errors) if (!/Failed to load resource/.test(e)) fails.push("PTO-241 page error: " + e); await p.close(); } }
   const pinned = ran;
   let list = specs(); if (!FULL) list = list.filter((_, k) => k % QUICK_STEP === 0); if (only) list = list.filter(s => s.name.includes(only)); if (args.includes("--named")) list = [];
