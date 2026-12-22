@@ -1,6 +1,5 @@
 ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note	Group	Prelim Value	Prelim Effort
 PTO-194	UX	2.1	4	Done	v2_3_features	Personal Reminders label: predictive typing for Birthday and Anniversary		Low		Lief, chat 41	G6 Interaction	Low	Low
-PTO-212	UX	2.1	5	Done	v2_3_features	Modifier and right-click actions in all interfaces, the calendar first: Shift selects contiguous days, Alt selects individual days, Ctrl perhaps promotes or demotes (TBD)				Lief, chat 49	G6 Interaction	Medium	Medium
 PTO-429	UX	2.1	8	Open	v2_3_features	PTO-048D: plan from the Timeline: pick new dates, Auto Maxxer's controls, Day details with the outside links for a holiday or a date, and the like (evaluate)				Lief, chat 90: an optional addition to PTO-048, for evaluation	G3 Sharing and output		
 PTO-299	UX	2.1	9	Open	v2_3_features	Help Menu: a help function in the menu, holding the guided walkthrough and the help text (yet to be written)				Lief, chat 65. Bears on PTO-056 (guided first-run path; chat 10: no pop-ups, cues in the left pane)	G7 Onboarding, accessibility and look	Medium	Medium
 PTO-150	Export	2.1	10	Open	v2_3_features	My plan PDF as a formatted plan with boxes and drawings	Medium	High		Lief, chat 30	G3 Sharing and output	Medium	Medium
@@ -520,6 +519,7 @@ PTO-495	Maintenance	2.0R		Done	closed	A linter in tools/tests/run; the ten unuse
 PTO-518	UX	2.1	1	Done	closed	Favicon: PTO in green	Medium	Low		Lief, chat 100: soon			
 PTO-502	UX	2.1	2	Done	closed	Lead-in and lead-out days (Dec 31 and Jan 1 outside the years shown) greyed again, as before v1.0.d							
 PTO-517	UX	2.1	3	Done	closed	Planned features: a greyed-out menu entry listing planned 2.x features, ahead of a review where Lief votes on what comes next	Medium	Low		Lief, chat 100: soon			
+PTO-212	UX	2.1	5	Done	closed	Modifier and right-click actions in all interfaces, the calendar first: Shift selects contiguous days, Alt selects individual days, Ctrl perhaps promotes or demotes (TBD)				Lief, chat 49	G6 Interaction	Medium	Medium
 PTO-213	UX	2.1	6	Done	closed	The mobile counterpart of the modifier-click actions: long press and the like				Lief, chat 49; follows the modifier-click row	G6 Interaction	Medium	Medium
 PTO-239	UX	2.1	7	Done	closed	Cut-off event names in Day Details and the Event Catalog: show the full name on a long press (after PTO-213)				Lief, chat 71: option 4, a long press, after PTO-213's long press on phones	G6 Interaction	Low-Med	Low
 PTO-035	Planner	2.1		Rejected	closed	Personal-date types + styling	Medium	Medium	S2	Birthday/anniversary/remembrance; quieter remembrance ring.	G6 Interaction	Low-Med	Medium
