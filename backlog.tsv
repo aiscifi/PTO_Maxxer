@@ -2,7 +2,7 @@ ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note	Group
 PTO-486	UX	2.0		In progress	backlog	Calendar: the break's green line one even line under a day marker, a reminder or a Blackout date; a day's dot clear of the line				Lief, chat 97; built without further input, on his word			
 PTO-487	Maintenance	2.0R		Done	backlog	Deploy guard: pto check holds site/index.html to the last line of deploys.tsv; a change under site/ only in a 'chore: deploy' commit with deploys.tsv	High	Low		Chat 98 review, S1			
 PTO-488	Maintenance	2.0R		Done	backlog	The offline mirror's hourly task runs from outside the clone, or runs git alone, so a commit cannot change what it runs	High	Low		Chat 98 review, S2			
-PTO-489	Export	2.0R		Open	backlog	Google CSV cells made inert; a reminder's and a break's name from a plans file capped and cleaned; the .ics drops a carriage return	Medium	Low		Chat 98 review, S3, S4			
+PTO-489	Export	2.0R		In progress	backlog	Google CSV cells made inert; a reminder's and a break's name from a plans file capped and cleaned; the .ics drops a carriage return	Medium	Low		Chat 98 review, S3, S4			
 PTO-490	UX	2.0R		Open	backlog	One line when the browser is not keeping the plans (storage refused or full)	Medium	Low		Chat 98 review, S5; STATE gap 6			
 PTO-491	Release	2.0R		Open	backlog	Hosting: _headers without interest-cohort; Network Error Logging off in Cloudflare (Lief's dashboard); a security.txt	Low	Low		Chat 98 review, S6, S7, S9			
 PTO-492	Maintenance	2.0R		Open	backlog	jsPDF 2.5.1 to 4.2.1; the PDF fallback run by hand after	Low	Low		Chat 98 review, S8			
