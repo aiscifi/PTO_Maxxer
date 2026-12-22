@@ -44,7 +44,7 @@ FUTURE_TAB = "v2_3_features"   # Lief, chat 78: open rows at 2.0 and later live 
 NOTE_MAX = 200
 ID_PAT = r"PTO-(?:\d{3}|X\d{2})"
 ID_RE = re.compile("^" + ID_PAT + "$")
-VER_RE = re.compile(r"^(\d+\.\d+|-)$")
+VER_RE = re.compile(r"^(\d+\.\d+R?|-)$")   # N.N; N.NR is the remediation set of N.N (Lief, chat 98), worked after it and before the next
 TAG_RE = re.compile(r"^v\d+\.\d+\.[a-z0-9]+$")
 SUBJECT_RE = re.compile(
     r"^(?P<ids>" + ID_PAT + r"(?:," + ID_PAT + r")*) "
@@ -101,17 +101,17 @@ def load():
 def ver_key(v):
     """Version order; '-' (never scheduled) sorts last."""
     if v == "-":
-        return (999, 0)
-    major, minor = v.split(".")
-    return (int(major), int(minor))
+        return (999, 0, 0)
+    major, minor = v.rstrip("R").split(".")
+    return (int(major), int(minor), 1 if v.endswith("R") else 0)
 
 
 def sort_key(r):
-    major, minor = ver_key(r["Version"])
+    major, minor, rem = ver_key(r["Version"])
     num = r["ID"][4:]
     # Order is Lief's order of work inside a version; rows without one follow, by ID.
     order = int(r["Order"]) if r["Order"].isdigit() else 9999
-    return (TABS.index(r["Tab"]), major, minor, order,
+    return (TABS.index(r["Tab"]), major, minor, rem, order,
             1 if num.startswith("X") else 0, num)
 
 
@@ -186,7 +186,7 @@ def check_errors(rows=None):
         if r["Tab"] not in TABS:
             errs.append("%s: Tab '%s' not in %s" % (where, r["Tab"], TABS))
         if not VER_RE.match(r["Version"]):
-            errs.append("%s: Version '%s' is not N.N (or - for never scheduled)" % (where, r["Version"]))
+            errs.append("%s: Version '%s' is not N.N or N.NR (or - for never scheduled)" % (where, r["Version"]))
         if not r["Item"]:
             errs.append("%s: Item is empty" % where)
         if len(r["Note"]) > NOTE_MAX:
@@ -255,7 +255,7 @@ def cmd_new(a):
     if a.cat not in CATS:
         die("--cat must be one of %s" % CATS)
     if not VER_RE.match(a.ver):
-        die("--ver must look like 0.4")
+        die("--ver must look like 0.4 (or 2.0R)")
     r = {"ID": pid, "Category": a.cat, "Version": a.ver, "Order": "", "Status": "Open",
          "Tab": "backlog", "Item": clean(a.item, "item"),
          "Usefulness": clean(a.use, "usefulness"), "Effort": clean(a.effort, "effort"),
@@ -299,7 +299,7 @@ def cmd_set(a):
         r["Tab"] = home_tab(r)
     # PTO-247: the row is checked before anything is written, so a bad value never reaches backlog.tsv
     bad = [m for m, ok in (("Status '%s' not in %s" % (r["Status"], STATUSES), r["Status"] in STATUSES),
-                           ("Version '%s' is not N.N (or -)" % r["Version"], bool(VER_RE.match(r["Version"]))),
+                           ("Version '%s' is not N.N or N.NR (or -)" % r["Version"], bool(VER_RE.match(r["Version"]))),
                            ("Category '%s' not in %s" % (r["Category"], CATS), r["Category"] in CATS),
                            ("Tab '%s' not in %s" % (r["Tab"], TABS), r["Tab"] in TABS),
                            ("Item is empty", bool(r["Item"])),

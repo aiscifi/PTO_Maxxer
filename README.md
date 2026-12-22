@@ -115,7 +115,7 @@ python3 tools/pto install        # once per clone, so at every session open
 ```
 
 Fields: Category is UX, Planner, Calendar, Export, Release, Maintenance or Research. Status is
-Open, In progress, Done, Rejected or Merged. Version is N.N, or `-` for a row never scheduled.
+Open, In progress, Done, Rejected or Merged. Version is N.N, N.NR for the remediation rows of N.N (Lief, chat 98; they sort after N.N), or `-` for a row never scheduled.
 Order is Lief's order of work inside a version (`pto set PTO-016 order=1`; `order=` clears it); rows sort by it,
 then by ID.
 Tab is `backlog`, `v2_3_features` or `closed`. An open row at 2.0 or later lives on `v2_3_features` (Lief, chat 78);
