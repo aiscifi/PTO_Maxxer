@@ -15,7 +15,7 @@ history (git, `decisions/`, `docs/page-notes.md`), no row statuses (`python3 too
 ## Where the work stands
 
 1. Version 2.0 is current. Every 2.0 row is closed but PTO-486 (v2.0.60). Next, on Lief's plan (chats 97 and 98): the ten 2.0R rows, PTO-487 to 496, the remediation of the chat 98 review (`docs/reviews/project-review-2.0.md`; a version N.NR sorts after N.N), then the 2.1 rows.
-2. 2.0R, worked in ID order (chat 99): PTO-486, 487, 488, 489 and 497 closed; PTO-491's files built, live at the next deploy; PTO-490 waits on his read of the proposal (answered in chat 99); then PTO-492. PTO-497 (2.0, chat 99): the reminder's Clear removed (v2.0.62). The review's scripts are in `docs/reviews/review-2.0-exp/` (`PTO_SITE_DIR` points them at a build).
+2. 2.0R, worked in ID order (chat 99): PTO-486 to 489, 491 and 497 closed (491's files go live at the next deploy); PTO-490 waits on his read of the proposal (answered in chat 99); then PTO-492. PTO-497 (2.0, chat 99): the reminder's Clear removed (v2.0.62). The review's scripts are in `docs/reviews/review-2.0-exp/` (`PTO_SITE_DIR` points them at a build).
 3. The page opens in Basic on a first visit (PTO-434), then in the mode last chosen (`MODE_KEY`). The page test runs in Advanced
    (`install`); case B1 is Basic.
 4. PTO-460 (closed chat 97): the Range in the header (This year, Next year, This year + next, Three years, Custom Range with a
@@ -26,7 +26,7 @@ history (git, `decisions/`, `docs/page-notes.md`), no row statuses (`python3 too
 
 ## Waiting on Lief
 
-- PTO-491: NEL is off (checked); the deploy that carries its files waits on his word. From the chat 98 review, offered and not ruled: deploy only on his acceptance of a label (G1); the waiting items below ruled or rejected in one sitting (G3).
+- The next deploy carries PTO-491's _headers and security.txt (NEL off, checked). From the chat 98 review, offered and not ruled: deploy only on his acceptance of a label (G1); the waiting items below ruled or rejected in one sitting (G3).
 - PTO-253 (2.5): the rollover script; the next move, 2027 out and 2030 in, falls on 01/01/2028. The Teaching breaks of 2029 are
   stand-ins by the pattern of 2027 and 2028 (`mandated.tsv`).
 - PTO-212 (2.1): a PTO Maxxer menu of the page's own on calendar days and the Timeline, proposed in chat 91 (a page cannot add
