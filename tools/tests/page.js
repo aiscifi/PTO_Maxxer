@@ -377,7 +377,39 @@ const CASES = {
   "M1 (PTO-048) the Timeline shows the exact days past the balance, and a part day by its hours": () => {
     T.reset(); for (const x of ["04/05", "04/06", "04/07", "04/08", "04/09", "05/03", "05/04", "05/05", "05/06", "05/07", "06/08", "06/09"]) T.click(d(x + "/2027")); const D = tlData(2027), days = D.brk.flatMap(x => x.od);
     eq("twelve days on ten: the last two", days, [d("06/08/2027"), d("06/09/2027")]); eq("only that break is marked", D.brk.map(x => x.over), [false, false, true]); eq("the year's figures", [D.yrs.get(2027).pto, D.yrs.get(2027).off, D.brk.length], [12, D.brk.reduce((n, x) => n + x.n, 0), 3]);
-    T.reset(); T.auto("week"); const x = tlData(2027).brk.pop(); eq("a break titled by its month reads its holidays", [brkTitle(x), x.title], ["December-January Break", "Christmas + New Year's"]); T.reset(); return F; },
+    T.reset(); T.auto("week"); const x = tlData(2027).brk.pop(); eq("a break titled by its month reads its holidays", [brkTitle(x), x.title], ["December-January Break", "Christmas + New Year's"]); T.reset(); return F; },  // PTO-493 (chat 99): the files the page makes and reads. blobSave is where every file leaves the page (offer, diskSave), so the
+  // cases take the file there; nothing is downloaded. No value below is a rule of docs/pto-rules.md: they are the file formats.
+  "F1 (PTO-493) Save As then Open reads back the same plan; a file that is not plans, or plans of other years, says why and opens nothing": async () => {
+    const $ = id => document.getElementById(id), got = [], was = blobSave, pk = window.showSaveFilePicker, wait = async c => { for (let k = 0; k < 40 && !c(); k++) await new Promise(r => setTimeout(r, 25)); };
+    const clean = () => { SCN.list.forEach(L => { L.name = L.data = L.sum = null; }); T.reset(); }, say = () => [...document.querySelectorAll(".scn-toast")].map(e => e.textContent).join("|");
+    const feed = async (name, text) => { const t = new DataTransfer(); t.items.add(new File([text], name)); $("disk-file").files = t.files; $("disk-file").dispatchEvent(new Event("change")); await wait(() => say().includes(name)); };
+    window.showSaveFilePicker = undefined; blobSave = (filename, data, type) => got.push({ filename, type, text: new TextDecoder().decode(data) });
+    try { clean(); T.click(d("03/03/2027")); T.click(d("09/08/2027")); const want = [...PTO].sort((a, b) => a - b); await diskSave();
+      eq("Save As writes one plans file", [got.length, /\.json$/.test(got[0] && got[0].filename), got[0] && got[0].type], [1, true, "application/json"]);
+      clean(); await feed("plans.json", got[0].text); eq("Open reads it back", [[...PTO].sort((a, b) => a - b), say().includes("Opened plans.json.")], [want, true]);
+      clean(); await feed("notes.json", "not a plans file"); eq("a file that is not plans", [say().includes("notes.json is not a PTO Maxxer plans file; nothing was opened."), PTO.size], [true, 0]);
+      await feed("old.json", JSON.stringify({ v: 2, years: [2031], cur: 0, on: [0], theme: null, list: [{ name: "A", data: null, sum: null }, null, null, null] }));
+      eq("plans of other years", [/old\.json holds plans for 2031; this page plans .+\. Nothing was opened\./.test(say()), PTO.size], [true, 0]); }
+    finally { blobSave = was; window.showSaveFilePicker = pk; if ($("cmpwin").open) $("cmpwin").close(); clean(); }
+    return F; },
+  "F2 (PTO-493, PTO-489) Export: the .ics ends each line in CRLF, folds at 75 octets and escapes a name; the Google CSV keeps a formula as text": () => {
+    const got = [], was = blobSave; blobSave = (filename, data) => got.push({ filename, text: new TextDecoder().decode(data) });
+    try { T.reset(); T.click(d("05/28/2027")); const x = shownBreaks()[0], name = '=SUM(1;2), a\\b "q" ' + "\u00e9".repeat(40); BRKNAME.set(x.a, { name, days: x.p.slice(), user: true, pers: false });
+      calFile("ics"); calFile("gcsv"); const ics = got[0] ? got[0].text : "", csv = got[1] ? got[1].text : "", L = ics.split("\r\n"), enc = new TextEncoder();
+      eq("two files", got.map(g => /\.(ics|csv)$/.exec(g.filename)[1]), ["ics", "csv"]);
+      eq(".ics: CRLF, 75 octets, one event", [ics.endsWith("\r\n"), L.every(l => !/[\r\n]/.test(l)), L.every(l => enc.encode(l).length <= 75), L.filter(l => l === "BEGIN:VEVENT").length], [true, true, true, 1]);
+      const sum = ics.replace(/\r\n /g, "").split("\r\n").find(l => l.startsWith("SUMMARY:"));
+      eq(".ics: the name escaped", sum, "SUMMARY:" + name.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,"));
+      eq("CSV: the formula is text", /^"'=SUM\(1;2\)/.test(csv.split("\r\n")[1]), true); }
+    finally { blobSave = was; T.reset(); }
+    return F; },
+  "F3 (PTO-493, PTO-492) Print's PDF fallback: the HR request, the event plan and the plan picture each make a PDF; the planner's details read the plan": async () => {
+    const got = [], was = blobSave; blobSave = (filename, data, type) => got.push({ filename, type, head: new TextDecoder().decode(new Uint8Array(data).slice(0, 5)) });
+    try { T.reset(); T.click(d("05/28/2027")); eq("the planner's details", planLines().slice(0, 3), ["My PTO plan", "", "1 PTO day used: 4 days off in 1 break (4x per PTO day)"]);
+      const c = planCanvas([2027]); eq("the plan picture draws", !!c && c.width > 0 && c.height > 0, true);
+      for (const k of ["hr", "me", "cal"]) { got.length = 0; await printPdf(k); eq(`${k}: a PDF`, got.map(g => [/\.pdf$/.test(g.filename), g.type, g.head]), [[true, "application/pdf", "%PDF-"]]); } }
+    finally { blobSave = was; T.reset(); }
+    return F; },
 };
 for (const k of Object.keys(CASES)) { const src = CASES[k].toString(), body = src.replace(/^(?:async )?\(\) => \{/, "").replace(/\}$/, ""); CASES[k] = new (src.startsWith("async") ? (async () => {}).constructor : Function)(PRE + body); }   // an async case waits for the page's next frame
 const PINNED = {};
