@@ -14,8 +14,8 @@ history (git, `decisions/`, `docs/page-notes.md`), no row statuses (`python3 too
 
 ## Where the work stands
 
-1. Version 2.0 is current. Every 2.0 row is closed but PTO-486 (v2.0.60). The 2.1 rows are next, in the order `pto orient` lists. 2. Lief's plan (chat 97): chat 98 is a status review of the project and its code by Claude Fable 5.2; the chats after it remediate
-   what that review finds, then take up the 2.1 rows.
+1. Version 2.0 is current. Every 2.0 row is closed but PTO-486 (v2.0.60). The 2.1 rows are next, in the order `pto orient` lists. 2. Lief's plan (chat 97): the chats after chat 98 remediate what its review finds, then take up the 2.1 rows.
+   The review (chat 98, at v2.0.60) is `docs/reviews/project-review-2.0.md`; its proposed rows are not added and wait on his word.
 3. The page opens in Basic on a first visit (PTO-434), then in the mode last chosen (`MODE_KEY`). The page test runs in Advanced
    (`install`); case B1 is Basic.
 4. PTO-460 (closed chat 97): the Range in the header (This year, Next year, This year + next, Three years, Custom Range with a
