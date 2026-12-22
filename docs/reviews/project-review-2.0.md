@@ -228,7 +228,8 @@ has now (git holds what each version built).
 
 ## Proposed rows
 
-None is added; the order is a suggestion. All but the last could stand at 2.0, ahead of the 2.1 rows.
+Added on Lief's word, chat 98 (12/21/2026), as PTO-487 to PTO-496 at version 2.0R, in the order below; the About point is a
+row of its own (PTO-496), not a note on PTO-122. The last line is no row.
 
 | Area | Title | From |
 |---|---|---|
