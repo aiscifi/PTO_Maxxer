@@ -1,4 +1,23 @@
-# PTO Planner — how this repository is managed
+# PTO Maxxer
+
+PTO Maxxer is a free PTO planner: it turns paid time off into the longest breaks it can, by planning around weekends,
+holidays and an employer's days off. It runs entirely in the browser, with no account, and nothing a person enters is sent
+anywhere. Use it at **https://ptomaxxer.com**.
+
+**License.** The code is under the PolyForm Noncommercial License 1.0.0 (`LICENSE`); the event text and data are under
+CC BY-NC 4.0, except where a source's own license applies (`LICENSE-DATA.md`). Anyone may use, study, share and change PTO
+Maxxer for a noncommercial purpose. No one may sell it or run it for profit.
+
+**A pledge.** PTO Maxxer is free and will stay free. Its author takes no income from it beyond the optional "Buy me a Coffee"
+link (https://ko-fi.com/ptomaxxer): no ads, no paid tier, no sale of data, and no data to sell.
+
+**Contact.** Questions, corrections to an event, or suggestions: ptomaxxer@gmail.com.
+
+The rest of this file is for a reader of the repository: how it is built and managed.
+
+---
+
+# How this repository is managed
 
 For a reader: what each file is and what the commit hooks enforce. It holds no instructions for a session; those are in
 `CLAUDE.md` and the two skills, and nowhere else (PTO-222, chat 54).
@@ -19,7 +38,8 @@ no fact about the project should exist only in a chat.
 | `docs/pto-rules.md` | the one source for behavior: the four event states and what each shows, and how PTO days, cards, events, reminders and Auto-plan act on one another (PTO-172, PTO-195); read before changing any of them | edit, with the code it governs |
 | `docs/rollover.md` | how to move the page to a new year. Read this first after a long gap | edit |
 | `publishes.tsv` | one line per publish: label, commit, artifact version id, date. Replaces git tags | `tools/pto tag` only |
-| `LICENSE` | MIT | - |
+| `LICENSE` | PolyForm Noncommercial 1.0.0, the code (PTO-506) | - |
+| `LICENSE-DATA.md` | CC BY-NC 4.0, the event text and data, with the sources' own licenses kept (PTO-506) | edit |
 | `mockups/` | standalone design mockups for review; never part of the page or the build | edit |
 | `STATE.md` | state only: the live page and its ids, where the work stands, what waits on Lief, known gaps. No rules | edit, after every publish |
 | `CLAUDE.md` | the one instruction file: the open, Lief's standing rules, how to work, who decides, reports, publish and close. Loaded by itself in every session | edit, on Lief's word |
