@@ -757,7 +757,7 @@ function buildPkg() {
 // PTO-012: Your Schedule. Weekly shows one row. 9/80 shows two: the top row is always the week
 // that holds today, the bottom row the week after, and the pattern repeats every two weeks.
 // PTO-338: a pill is on while a row it filled in is in the list. (PTO-130's Custom pill and its blank row are gone: the entry row is not in the list.)
-function mandNorm() { S.mand.k = ["teacher", "manu"].find(k => S.mand.list.some(r => r.t === k)) || null; }
+function mandNorm() { S.mand.k = MSETS.find(k => S.mand.list.some(r => r.t === k)) || null; }
 function schedChanged() { mandNorm(); mandBuild(); prune(); renderSchedule(); baseChanged(); }
 function schedDefault() { S.weekOff = DAYNAMES.map(d => META.defaults.weekOff.includes(d)); S.week2 = null; S.rot = null; schedChanged(); }   // PTO-149: Leave/Shutdown lives in Blackout Dates and is not this Reset's to clear
 function pickSched(k) {
@@ -774,22 +774,25 @@ function pickSched(k) {
 // each row marked as the set's (t); the user then edits them. A press on a pill that is on takes its rows out again, after a
 // second press to confirm where the user changed them (PTO-462). Rows the user typed, and rows turned to PTO, are not the pill's and stay.
 const mandPreset = k => META.mandated.filter(m => m.set === k).map(m => ({ name: m.name, a: m.a, b: m.b, t: k }));
-const mandOn = k => S.mand.list.some(r => r.t === k);
+const MSETS = ["leave", "teacher", "manu"], MNAME = { leave: "Leave", teacher: "Teaching", manu: "Manufacturing" };
+// PTO-477 (Lief, chat 97): Leave is the third of the one-of-three pills and works as the other two (his word, v2.0.59). Its set has no preset dates: on, the entry
+// row is named Leave and each break added there while it is on is Leave's (t: "leave"); it is on from the press, before any break is added (SXD.lv, in memory).
+const mandOn = k => S.mand.list.some(r => r.t === k) || (k === "leave" && SXD.lv);
 const mandSig = l => JSON.stringify(l.map(r => [r.a, r.b, r.name]).sort()), mandChanged = k => mandSig(S.mand.list.filter(r => r.t === k)) !== mandSig(mandPreset(k));   // PTO-462: the set is no longer the standard one
-const disarmMand = () => { for (const k of ["teacher", "manu"]) { const b = $("mp-" + k); if (!b.dataset.arm) continue; delete b.dataset.arm; b.removeAttribute("aria-label"); clearTimeout(b.t); } };
+const disarmMand = () => { for (const k of MSETS) { const b = $("mp-" + k); if (!b.dataset.arm) continue; delete b.dataset.arm; b.removeAttribute("aria-label"); clearTimeout(b.t); } };
 function mandClick(k, ev) {
   ev.stopPropagation();
-  if (leaveOn()) { SXD.name = ""; leavePaint(); }   // PTO-477: Teaching or Manufacturing puts Leave off
   const b = $("mp-" + k), on = mandOn(k), armed = !!b.dataset.arm;
   disarmMand();
-  // PTO-462 (Lief, chat 95): a set as it was filled in goes at once; one the user changed asks first
-  if (on && !armed && mandChanged(k)) { b.dataset.arm = 1; b.setAttribute("aria-label", `Confirm removing the ${k === "teacher" ? "Teaching" : "Manufacturing"} breaks and your changes to them`); b.t = setTimeout(disarmMand, 6000); return; }
-  // PTO-411 (Lief, chats 87 and 88): Teacher and Manufacturer are one or the other. A press on the other pill takes this set's rows out and
-  // keeps them as they stand (S.mand.kept), so a press back brings the user's own dates; a confirmed clear forgets them.
-  const o = k === "teacher" ? "manu" : "teacher", kept = S.mand.kept;
-  if (on) S.mand.list = S.mand.list.filter(r => r.t !== k);
-  else { if (mandOn(o)) kept[o] = S.mand.list.filter(r => r.t === o);
-    S.mand.list = [...S.mand.list.filter(r => !r.t), ...(kept[k] || mandPreset(k))].slice(0, MAND_MAX); }
+  // PTO-462 (Lief, chat 95): a set as it was filled in goes at once; one the user changed asks first (Leave: any break of its own)
+  if (on && !armed && mandChanged(k)) { b.dataset.arm = 1; b.setAttribute("aria-label", `Confirm removing the ${MNAME[k]} breaks and your changes to them`); b.t = setTimeout(disarmMand, 6000); return; }
+  // PTO-411 (Lief, chats 87 and 88): the pills are one of a kind. A press on another pill takes this set's rows out and keeps them as they
+  // stand (S.mand.kept), so a press back brings the user's own dates; a confirmed clear forgets them.
+  const kept = S.mand.kept, lvOff = () => { SXD.lv = false; if (SXD.name.trim() === LEAVE) SXD.name = ""; };
+  if (on) { S.mand.list = S.mand.list.filter(r => r.t !== k); if (k === "leave") lvOff(); }
+  else { for (const o of MSETS) if (o !== k && S.mand.list.some(r => r.t === o)) kept[o] = S.mand.list.filter(r => r.t === o);
+    lvOff(); S.mand.list = [...S.mand.list.filter(r => !r.t), ...(kept[k] || mandPreset(k))].slice(0, MAND_MAX);
+    if (k === "leave") { SXD.lv = true; SXD.name = LEAVE; SXD.pto = false; sxFocus = SXD.a ? "bo-b" : "bo-a"; } }
   delete kept[k];
   schedChanged();
 }
@@ -799,15 +802,10 @@ const MAND_MAX = 24;
 // PTO on is a run of pre-approved days (PRE, PTO-132: the workdays of the range; its name is PRENAME). PTO off is a leave or a
 // shutdown (S.mand.list, PTO-012). The PTO pill moves a row from one to the other. The last row is the entry row (SXD, in
 // memory only): Enter, or its button, adds it and leaves a new empty row.
-const SXD = { name: "", a: "", b: "", pto: false };   // PTO off until pressed (Lief, chat 96)
+const SXD = { name: "", a: "", b: "", pto: false, lv: false };   // PTO off until pressed (Lief, chat 96)
 let sxFocus = "";
-function renderMand() { for (const k of ["teacher", "manu"]) $("mp-" + k).setAttribute("aria-pressed", mandOn(k)); leavePaint(); }
-// PTO-477 (Lief, chat 97): Leave, a third pill. It has no dates of its own: a press names the entry row's break Leave (PTO off) and puts the caret in its first day.
-// It takes nothing out.
-// v2.0.58 (Lief, chat 97): lit only while the entry row holds the name, so it can be pressed off: a second press empties the name; Teaching or Manufacturing
-// pressed puts it off too. Leave breaks already listed stay.
-const LEAVE = "Leave", leaveOn = () => SXD.name.trim() === LEAVE, leavePaint = () => $("mp-leave").setAttribute("aria-pressed", leaveOn());
-function leaveClick(ev) { ev.stopPropagation(); disarmMand(); if (leaveOn()) { SXD.name = ""; sxFocus = "bo-name"; } else { SXD.name = LEAVE; SXD.pto = false; sxFocus = SXD.a ? "bo-b" : "bo-a"; } preErr(""); renderPre(); }
+function renderMand() { for (const k of MSETS) $("mp-" + k).setAttribute("aria-pressed", mandOn(k)); }
+const LEAVE = "Leave";
 let schedSig = "week";
 const LOPEN = new Set();   // PTO-290: the Employer Holidays year folds open
 function renderSchedule() {
@@ -2607,7 +2605,7 @@ $("vw-tl").addEventListener("click", () => setView(true));
 { const v = $("tl-view"), onBar = e => { const q = v.getBoundingClientRect(); return e.clientY > q.top + v.clientTop + v.clientHeight - TL_PB || e.clientX >= q.left + v.clientLeft + v.clientWidth; }, px = e => e.clientX - v.getBoundingClientRect().left; let pend = null, drag = null, pin = null;
   $("tl-names").addEventListener("click", ev => { const b = ev.target.closest("button[data-g]"); if (b) tlCard(b.dataset.g); });
   $("tl-pl").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; const k = +b.dataset.k; scnFlip(k); requestAnimationFrame(() => requestAnimationFrame(() => $("tl-pl").querySelector(`[data-k="${k}"]`)?.focus())); });
-  $("tl-3").addEventListener("click", () => tlZoom("3")); $("tl-1").addEventListener("click", () => tlZoom("m"));   // PTO-485 (Lief, chat 97): Month, Quarter, Year $("tl-12").addEventListener("click", () => tlZoom("y")); $("tl-in").addEventListener("click", () => tlZoom(1.5)); $("tl-out").addEventListener("click", () => tlZoom(1 / 1.5));
+  $("tl-3").addEventListener("click", () => tlZoom("3")); $("tl-1").addEventListener("click", () => tlZoom("m")); $("tl-12").addEventListener("click", () => tlZoom("y")); $("tl-in").addEventListener("click", () => tlZoom(1.5)); $("tl-out").addEventListener("click", () => tlZoom(1 / 1.5));   // PTO-485 (Lief, chat 97): Month, Quarter, Year
   v.addEventListener("scroll", () => tlRead(), { passive: true });
   // the wheel (and a trackpad's pinch) zooms at the pointer; sideways, or with Shift, it moves along the year
   // PTO-446 (Lief, chat 93): through a zoom the line keeps its date, though the year, which ends at the window's edges, may slide that day from under the mouse. TL.hold: the day, and where the mouse stood;
@@ -3097,7 +3095,7 @@ function preDays(a, b, own) {
   if (!days.length) return { err: ia === ib && PRE.has(ia) ? "That day is already entered." : "No workdays there: non-workdays, holidays, or days already entered.", f: "a" };
   return { days };
 }
-function renderPre() { const bo = S.mand.list.length > 0 || PRE.size > 0; foldSay($("bof-l"), "Blackout", bo); leavePaint();
+function renderPre() { const bo = S.mand.list.length > 0 || PRE.size > 0; foldSay($("bof-l"), "Blackout", bo); renderMand();
   const el = $("mand-list"), runs = preRuns(); el.innerHTML = "";
   for (const k of [...PRENAME.keys()]) if (!runs.some(r => r.a === k)) PRENAME.delete(k);   // a title goes with its run
   // PTO-408 (Lief, chat 87): a Teacher or Manufacturer row is listed only in the year shown (its first day's); it stays in the plan
@@ -3156,11 +3154,11 @@ function renderPre() { const bo = S.mand.list.length > 0 || PRE.size > 0; foldSa
       else { if (!a) return fail("Enter the first day as mm/dd/yy.", "a"); if (!b) return fail("Enter the last day as mm/dd/yy, or leave it empty for a single day.", "b");
         if (mandIdx(b) < mandIdx(a)) return fail("The last day is before the first.", "b"); if (mandIdx(a) < floorI()) return fail(before(), "a");
         if (S.mand.list.length >= MAND_MAX) return fail(`${MAND_MAX} breaks that cost no PTO at most.`, "a");
-        S.mand.list.push({ name: name || "Break", a, b }); first = mandIdx(a); }
-      const pto = SXD.pto; SXD.name = SXD.a = SXD.b = ""; SXD.pto = false; sxFocus = "bo-name"; preErr("");
+        S.mand.list.push({ name: name || "Break", a, b, ...(SXD.lv ? { t: "leave" } : {}) }); first = mandIdx(a); }
+      const pto = SXD.pto; SXD.name = SXD.lv ? LEAVE : ""; SXD.a = SXD.b = ""; SXD.pto = false; sxFocus = "bo-name"; preErr("");
       if (pto) ptoChanged(); else schedChanged();
       if (CELLS.get(first)) see(CELLS.get(first), { block: "center", behavior: "smooth" }); };
-    for (const [k, i] of [["name", nm], ["a", A], ["b", B]]) { i.addEventListener("input", () => { SXD[k] = i.value; if (k === "name") leavePaint(); if ($("pre-err").textContent) { preErr(""); for (const j of [A, B]) j.removeAttribute("aria-invalid"); } });
+    for (const [k, i] of [["name", nm], ["a", A], ["b", B]]) { i.addEventListener("input", () => { SXD[k] = i.value; if ($("pre-err").textContent) { preErr(""); for (const j of [A, B]) j.removeAttribute("aria-invalid"); } });
       i.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); add(); } }); }
     P.addEventListener("click", () => { SXD.pto = !SXD.pto; sxFocus = "bo-pto"; renderPre(); });
     go.addEventListener("click", add);
@@ -3253,8 +3251,8 @@ function scnApply(d) {   // the state alone, nothing drawn: tlPlans reads the ot
   // PTO-338: a row with neither day is dropped (the blank row of v1.0.a and before); in a file of that time a Teacher or Manufacturer list was all the pill's
   const pills = ["teacher", "manu"], mrows = arr(md.list).filter(r => r && typeof r === "object"), old = pills.includes(md.k) && !mrows.some(r => pills.includes(r.t)) ? md.k : null;
   const mread = (l, tag) => l.slice(0, MAND_MAX).map(r => { const t = tag(r); return { name: String(r.name || "Break").slice(0, 24), a: day(r.a), b: day(r.b), ...(t ? { t } : {}) }; }).filter(r => r.a || r.b);
-  S.mand = { k: null, list: mread(mrows, r => pills.includes(r.t) ? r.t : old), kept: {} };
-  for (const k of pills) { const l = mread(arr(obj(md.kept)[k]).filter(r => r && typeof r === "object"), () => k); if (l.length && !S.mand.list.some(r => r.t === k)) S.mand.kept[k] = l; }   // PTO-411
+  S.mand = { k: null, list: mread(mrows, r => MSETS.includes(r.t) ? r.t : old), kept: {} }; SXD.lv = false;
+  for (const k of MSETS) { const l = mread(arr(obj(md.kept)[k]).filter(r => r && typeof r === "object"), () => k); if (l.length && !S.mand.list.some(r => r.t === k)) S.mand.kept[k] = l; }   // PTO-411
   mandNorm();
   mandBuild();
   for (const h of BANK) S.bank[h.id] = h.id in bank ? !!bank[h.id] : def.bank[h.id];
@@ -3560,7 +3558,7 @@ function scnInit() {
 
 // a click on a shift takes it, a click on the one that is on goes back to the weekly days (Lief, chat 93; a Weekly pill until v2.0.36)
 for (const k of ["980", ...Object.keys(ROT)]) $("sp-" + k).addEventListener("click", () => pickSched($("sp-" + k).getAttribute("aria-pressed") === "true" ? "week" : k));
-for (const k of ["teacher", "manu"]) $("mp-" + k).addEventListener("click", ev => mandClick(k, ev)); $("mp-leave").addEventListener("click", leaveClick);
+for (const k of MSETS) $("mp-" + k).addEventListener("click", ev => mandClick(k, ev));
 document.addEventListener("click", disarmMand);
 askReset("sdef", "Your Schedule", schedDefault);
 // PTO-288 (Lief, chat 63): PTO Days Reset, the Your Schedule Reset's look and behavior: Days and Carryover (and a starting date's two figures) back to
