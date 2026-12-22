@@ -2,7 +2,7 @@
 
 State only: what is live, where the work stands, what waits on Lief, what is known to be missing. No rules (`CLAUDE.md`), no
 history (git, `decisions/`, `docs/page-notes.md`), no row statuses (`python3 tools/pto orient`). Brought level after every publish;
-`pto check` caps it at 60 lines. Last updated: 12/21/2026, at the close of chat 97 (v2.0.60, published and deployed).
+`pto check` caps it at 60 lines. Last updated: 12/21/2026, at the close of chat 98 (v2.0.60, published and deployed; chat 98 built nothing).
 
 ## The live page
 
@@ -14,8 +14,8 @@ history (git, `decisions/`, `docs/page-notes.md`), no row statuses (`python3 too
 
 ## Where the work stands
 
-1. Version 2.0 is current. Every 2.0 row is closed but PTO-486 (v2.0.60). The 2.1 rows are next, in the order `pto orient` lists. 2. Lief's plan (chat 97): the chats after chat 98 remediate what its review finds, then take up the 2.1 rows.
-   The review (chat 98, at v2.0.60) is `docs/reviews/project-review-2.0.md`; its proposed rows are not added and wait on his word.
+1. Version 2.0 is current. Every 2.0 row is closed but PTO-486 (v2.0.60). Next, on Lief's plan (chats 97 and 98): the ten 2.0R rows, PTO-487 to 496, the remediation of the chat 98 review (`docs/reviews/project-review-2.0.md`; a version N.NR sorts after N.N), then the 2.1 rows.
+2. The 2.0R rows carry no order of his yet; `pto orient` lists them by ID, the review's suggested order (deploy guard and mirror first). Its scripts are in `docs/reviews/review-2.0-exp/`.
 3. The page opens in Basic on a first visit (PTO-434), then in the mode last chosen (`MODE_KEY`). The page test runs in Advanced
    (`install`); case B1 is Basic.
 4. PTO-460 (closed chat 97): the Range in the header (This year, Next year, This year + next, Three years, Custom Range with a
@@ -26,7 +26,7 @@ history (git, `decisions/`, `docs/page-notes.md`), no row statuses (`python3 too
 
 ## Waiting on Lief
 
-- His check of PTO-486 (v2.0.60).
+- His check of PTO-486 (v2.0.60). From the chat 98 review, offered and not ruled: deploy only on his acceptance of a label (G1); the waiting items below ruled or rejected in one sitting (G3); PTO-488 and PTO-491 each need a step of his own (the task on his computer, the Cloudflare dashboard).
 - PTO-253 (2.5): the rollover script; the next move, 2027 out and 2030 in, falls on 01/01/2028. The Teaching breaks of 2029 are
   stand-ins by the pattern of 2027 and 2028 (`mandated.tsv`).
 - PTO-212 (2.1): a PTO Maxxer menu of the page's own on calendar days and the Timeline, proposed in chat 91 (a page cannot add
