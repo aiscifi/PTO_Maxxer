@@ -87,6 +87,7 @@ button, input, select { font: inherit; color: inherit; }
 .menu button { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 8px 10px; border: none; border-radius: 4px; background: none; color: var(--ink); font-size: 14px; font-weight: 600; text-align: left; cursor: pointer; }
 .menu button:hover:not([aria-disabled="true"]), .menu button:focus-visible { background: var(--pick); outline: none; }
 .menu button[aria-disabled="true"] { color: var(--muted); font-weight: 500; cursor: default; }
+.menu button.soon { color: var(--muted); font-weight: 500; }   /* PTO-517 (Lief, chat 102): Planned Features wears the greyed look of an entry not yet built, and opens */
 .menu small { font: 500 11px var(--f-data); color: var(--muted); }
 /* PTO-374 (Lief, chat 79): Contact & Privacy and About open in the menu under their entry; the menu widens and scrolls */
 .menu button[aria-expanded="true"] { background: var(--pick); }
@@ -1334,6 +1335,7 @@ body.basic .prow, .prow[hidden] { display: none; }
         <button type="button" role="menuitem" id="menu-priv" aria-expanded="false" aria-controls="menu-priv-p">Privacy</button>   <!-- PTO-025 (Lief, chat 70): Privacy Policy until v0.8.64 -->
         <!-- PTO-374 (Lief, chat 79): Contact & Privacy and About open under their entry in the menu, not as windows; the entry keeps the focus and closes them -->
         <button type="button" role="menuitem" id="menu-about" aria-expanded="false" aria-controls="menu-about-p">About</button>   <!-- PTO-326 (Lief, chat 71): Sources and Notes moved inside -->
+        <button type="button" role="menuitem" id="menu-plan" class="soon" aria-expanded="false" aria-controls="menu-plan-p">Planned Features</button>   <!-- PTO-517 (Lief, chat 102): in the greyed look of an entry not yet built; it opens as About does -->
         </div>
         <div class="mpane pol" id="menu-priv-p" hidden>
         <h3>Privacy Policy</h3>
@@ -1354,6 +1356,30 @@ body.basic .prow, .prow[hidden] { display: none; }
     <p>Events link to the websites that describe them, which We do not operate. We have no control over, and assume no responsibility for, their content or privacy practices; review the privacy policy of every site You visit.</p>
     <h3>Changes to this Privacy Policy</h3>
     <p>We may update this Privacy Policy from time to time. Changes are posted here, with the &ldquo;Last updated&rdquo; date above, and are effective when posted.</p>
+        </div>
+        <div class="mpane pol plan" id="menu-plan-p" hidden>   <!-- PTO-517: the open 2.x rows a visitor would notice, in plain words; Lief reviews and votes on them. Not yet built. -->
+    <h3>Planned Features</h3>
+    <p>Ideas for coming versions, not yet built. Their order is not set.</p>
+    <ul>
+      <li data-row="PTO-035">Birthdays, anniversaries and remembrances, each with its own look on the calendar</li>
+      <li data-row="PTO-299">Help in the menu, with a guided walkthrough</li>
+      <li data-row="PTO-150">A plan PDF laid out with boxes and drawings</li>
+      <li data-row="PTO-312">Calendar themes, with a month view like a printed wall calendar</li>
+      <li data-row="PTO-429">Planning from the Timeline</li>
+      <li data-row="PTO-435">Marking an event or reminder as important</li>
+      <li data-row="PTO-410">Auto Maxxer offering a different set of days each time a strategy is picked</li>
+      <li data-row="PTO-342">Check a trip: type its first and last day to see its PTO cost and days off</li>
+      <li data-row="PTO-432">Several plans on the calendar at once</li>
+      <li data-row="PTO-034">Install PTO Maxxer as an app on a phone</li>
+      <li data-row="PTO-216 PTO-521">Icons for reminders, such as a cake for a birthday</li>
+      <li data-row="PTO-039">Breaks built around the events you choose</li>
+      <li data-row="PTO-520">Handwriting to text in the input fields</li>
+      <li data-row="PTO-373">Download all event data</li>
+      <li data-row="PTO-123 PTO-398">Holidays of other countries, Canada and Mexico first</li>
+      <li data-row="PTO-049">Other languages</li>
+      <li data-row="PTO-036">A link that shares a plan</li>
+      <li data-row="PTO-343 PTO-353">Planning with friends and family</li>
+    </ul>
         </div>
         <div class="mpane pol about" id="menu-about-p" hidden>
     <h3>Overview</h3>   <!-- PTO-370 (Lief, chat 80): a title above the lead -->
