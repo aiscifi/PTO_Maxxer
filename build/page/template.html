@@ -757,8 +757,7 @@ body:not(.xp) .day.part .ics, body:not(.xp) .day.part .pbag { display: none; }
 .strip .mgrp .cell .v { position: relative; } .clk { position: absolute; right: calc(100% + 5px); top: 50%; width: 13px; height: 13px; margin-top: -6.5px; color: var(--warn); } .mgrp .mh.by { color: var(--ink); } .strip .mgrp .cell .v .of { font-weight: 400; color: var(--muted); }
 /* the hours of one day: the menu's surface (pattern 42) at the cell */
 /* PTO-212 (Lief, chat 102): Day Status is the Menu's surface (pattern 42) beside the day, fixed as the hours window is; the day's status in the selected fill */
-.dsmenu { position: fixed; top: 0; left: 0; right: auto; z-index: 61; min-width: 200px; } .dsmenu .ds-hd { display: flex; flex-direction: column; padding: 6px 10px 6px; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
-.dsmenu #ds-h { font-size: 14px; font-weight: 700; } .dsmenu .ds-hd small { margin-top: 2px; white-space: nowrap; }
+.dsmenu { position: fixed; top: 0; left: 0; right: auto; z-index: 61; min-width: 180px; }
 .dsmenu button[aria-checked="true"] { background: var(--pick); } .dsmenu .ds-sep { border-top: 1px solid var(--line); margin: 4px 0; } .dsmenu [hidden] { display: none; }
 /* PTO-212: a day in the selection (Ctrl+click, Cmd+click on a Mac, or Select Days on a phone): the selection amber, inside the day's edge */
 .day.msel { outline: 2px solid var(--sel); outline-offset: -2px; } #year.shsel .day { user-select: none; -webkit-user-select: none; }
@@ -1059,6 +1058,7 @@ button.dn { padding: 0; border: none; background: none; color: var(--ink); font-
 .tlhill { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); transition: transform .7s cubic-bezier(.2, .8, .25, 1); } .tlhill.in { transform: none; }
 .tlbar.p { fill: url(#tl-gp); } .tlbar.o { fill: url(#tl-go); } .tlbar.f { fill: url(#tl-gf); } .tlbar.h { fill: url(#tl-gh); } .tlbar.e { fill: url(#tl-ge); } .tlbar.l { fill: url(#tl-gl); } .tlbar.v { fill: var(--ovr); stroke: var(--ovr-ed); stroke-width: 1; } .tlbar.v.thin { stroke: none; }
 #tl-gp stop { stop-color: var(--streak); } #tl-go stop, #tl-gf stop { stop-color: var(--off-hatch); } #tl-gh stop { stop-color: var(--c-legal); } #tl-ge stop { stop-color: var(--pre); } #tl-gl stop { stop-color: var(--leave); }
+.tlsel rect { fill: none; stroke: var(--sel); stroke-width: 2; }   /* PTO-212: the selection on the Timeline, the calendar's .day.msel */
 .tlubl rect { fill: var(--warn); } .tlcand rect { fill: none; stroke: var(--streak); stroke-width: 2; stroke-dasharray: 4 3; }   /* PTO-437: the calendar's .day.cand */
 .tlfl { position: absolute; box-sizing: border-box; --tc: var(--c-legal); opacity: 0; transition: opacity .45s .15s, transform .55s .15s cubic-bezier(.2, .8, .25, 1); } .tlfl.in { opacity: 1; transform: none !important; }
 .tlc.still .tlfl, .tlc.still .tlhill { transition: none; }
@@ -1630,9 +1630,8 @@ body.basic .prow, .prow[hidden] { display: none; }
 <!-- PTO-050 (Lief, chat 88): the hours of PTO on one day, opened at its cell by a right click or a press and hold -->
 <div class="namepop" id="namepop" role="tooltip" hidden></div>   <!-- PTO-239 (Lief, chat 71 and 102): a cut-off name in Day details or the Event Catalog, whole, on a long press -->
 <!-- PTO-212, PTO-213 (Lief, chat 102): Day Status, the page's own menu on a day of the calendar or the Timeline (a right click; a long press on a phone) -->
-<div class="menu dsmenu" id="dsmenu" role="menu" aria-labelledby="ds-h" hidden>
-  <div class="ds-hd"><span id="ds-h">Day Status</span><small id="ds-d"></small></div>
-  <button type="button" role="menuitemradio" data-s="rem" aria-checked="false">Reminder Only</button>
+<div class="menu dsmenu" id="dsmenu" role="menu" aria-label="Day Status" hidden>   <!-- PTO-212 (Lief, chat 102): the entries only, no title -->
+  <button type="button" role="menuitemradio" data-s="rem" aria-checked="false">Reminder</button>
   <button type="button" role="menuitemradio" data-s="pto" aria-checked="false">PTO Day</button>
   <button type="button" role="menuitemradio" data-s="hol" aria-checked="false">Company Holiday</button>
   <button type="button" role="menuitemradio" data-s="blk" aria-checked="false">Blackout Date</button>

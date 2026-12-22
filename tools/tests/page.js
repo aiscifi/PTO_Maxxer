@@ -385,7 +385,7 @@ const CASES = {
     dsOpen(d("03/17/2027"), { left: 0, right: 0, top: 0, bottom: 0 }); dsApply("blk", [d("03/17/2027")]); c("03/15/2027"); c("03/19/2027", { shiftKey: true }); eq("the run stops before Blackout", md([...PTO].filter(i => i >= d("03/15/2027"))), "03/15/2027 03/16/2027");
     c("04/06/2027", ctl); c("04/08/2027", ctl); c("04/07/2027", { ...ctl, shiftKey: true }); eq("Ctrl selects, nothing taken", [md(SELD), [...PTO].some(i => i >= d("04/01/2027"))], ["04/06/2027 04/07/2027 04/08/2027", false]);
     c("04/09/2027", { altKey: true }); eq("Alt does nothing", PTO.has(d("04/09/2027")), false);
-    dsOpen(d("04/07/2027"), { left: 0, right: 0, top: 0, bottom: 0 }); eq("Day Status for the selection", document.getElementById("ds-d").textContent, "3 days selected"); dsApply("hol", DS.days); dsShut();
+    dsOpen(d("04/07/2027"), { left: 0, right: 0, top: 0, bottom: 0 }); eq("Day Status for the selection, no title", [DS.days.length, !!document.getElementById("ds-d")], [3, false]); dsApply("hol", DS.days); dsShut();
     eq("Company Holiday", [md(CO), dayOff(d("04/07/2027")), snapshot().cal.co.length, SELD.size], ["04/06/2027 04/07/2027 04/08/2027", true, 3, 0]);
     dsApply("rem", [d("05/05/2027")]); eq("Reminder Only", [dsOf(d("05/05/2027")), PTO.has(d("05/05/2027"))], ["rem", false]);
     for (const x of ["04/07/2027", "05/05/2027", "03/17/2027"]) dsApply("clr", [d(x)]); eq("Clear", [dsOf(d("04/07/2027")), dsOf(d("05/05/2027")), dsOf(d("03/17/2027")), CO.size], ["clr", "clr", "clr", 2]);
