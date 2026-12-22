@@ -223,6 +223,11 @@ recovery address. The mirror on his disk is a good second copy of the repository
 
 **G3.** Offered: one sitting to rule or reject each waiting item; a rejected one leaves the list and STATE gets shorter.
 
+Ruled by Lief, chat 99 (12/22/2026). G1: deploy only when he says deploy (CLAUDE.md already holds it). G2: two-factor
+sign-in is on for GitHub and Cloudflare; he alone can renew ptomaxxer.com; `ptomaxxer@gmail.com` has a recovery address
+(the registrar is his Cloudflare account, PTO-052; the Claude account not answered). G3: done in that sitting: each waiting item is an open row at 2.1 or
+later (PTO-031, 212, 253, 356 to 360, 410, 498 to 502), to be decided as the 2.x work reaches it.
+
 **G5.** The cost is paid at every open and before every page change. Offered: `page-notes.md` cut to the names the code
 has now (git holds what each version built).
 

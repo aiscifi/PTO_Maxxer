@@ -2,7 +2,7 @@
 
 State only: what is live, where the work stands, what waits on Lief, what is known to be missing. No rules (`CLAUDE.md`), no
 history (git, `decisions/`, `docs/page-notes.md`), no row statuses (`python3 tools/pto orient`). Brought level after every publish;
-`pto check` caps it at 60 lines. Last updated: 12/21/2026, chat 99 (v2.0.63 published and deployed).
+`pto check` caps it at 60 lines. Last updated: 12/22/2026, at the close of chat 99 (v2.0.63 published and deployed).
 
 ## The live page
 
@@ -14,8 +14,9 @@ history (git, `decisions/`, `docs/page-notes.md`), no row statuses (`python3 too
 
 ## Where the work stands
 
-1. Version 2.0 is current. Every 2.0 row is closed but PTO-486 (v2.0.60). Next, on Lief's plan (chats 97 and 98): the ten 2.0R rows, PTO-487 to 496, the remediation of the chat 98 review (`docs/reviews/project-review-2.0.md`; a version N.NR sorts after N.N), then the 2.1 rows.
-2. 2.0R (chat 99): PTO-486 to 495 and 497 closed, rejected or Done (PTO-490 rejected); PTO-492 to 495 Done at v2.0.63 for his close. PTO-496 moved to 2.5 (his GitHub organization question). Review scripts: `docs/reviews/review-2.0-exp/` (`PTO_SITE_DIR` points them at a build).
+1. Versions 2.0 and 2.0R are done: every row closed or rejected (chat 99); PTO-496 moved to 2.5. Next: the 2.1 rows, in his order.
+2. The chat 98 review (`docs/reviews/project-review-2.0.md`) is worked; its G1 to G3 ruled in chat 99. Its scripts:
+   `docs/reviews/review-2.0-exp/` (`PTO_SITE_DIR` points them at a build).
 3. The page opens in Basic on a first visit (PTO-434), then in the mode last chosen (`MODE_KEY`). The page test runs in Advanced
    (`install`); case B1 is Basic.
 4. PTO-460 (closed chat 97): the Range in the header (This year, Next year, This year + next, Three years, Custom Range with a
@@ -26,17 +27,12 @@ history (git, `decisions/`, `docs/page-notes.md`), no row statuses (`python3 too
 
 ## Waiting on Lief
 
-- From the chat 98 review, offered and not ruled: deploy only on his acceptance of a label (G1); the waiting items below ruled or rejected in one sitting (G3).
-- PTO-253 (2.5): the rollover script; the next move, 2027 out and 2030 in, falls on 01/01/2028. The Teaching breaks of 2029 are
-  stand-ins by the pattern of 2027 and 2028 (`mandated.tsv`).
-- PTO-212 (2.1): a PTO Maxxer menu of the page's own on calendar days and the Timeline, proposed in chat 91 (a page cannot add
-  to the browser's menu). PTO-410 (2.1) changes Auto-plan, final for shipping, so its design is his. PTO-360: not yet (chat 90).
-- PTO-383's other linked events (its decisions file) were not ordered. The sweep runs only on his word. The chat 78 triage values and the
-  G9 rows wait on his sift.
-- Cloudflare (PTO-029, chat 77): RUM off, SPF and DMARC reject records, minimum TLS 1.2, CT monitoring to his account email, HSTS;
-  notifications: DDoS attack, abuse report, Trust & Safety blocks. His checks after the v1.0.f deploy: both Print texts on the
-  iPhone (PTO-329), Rich Results Test and the sitemap in Search Console (PTO-031).
-- Offered, not answered: PTO Maxxer's own Reset removed (PTO-349); "verified" and "set" in llms.txt's catalog line (PTO-031). Not taken up: steps 2 to 12 of `docs/reviews/external-review-0.8.md` and its eight step-3 answers.
+- Each waiting item is an open row at 2.1 or later, decided as the 2.x work reaches it (chat 99): PTO-031 (his Rich Results
+  and Search Console check; llms.txt's 'verified' and 'set'), PTO-212 (the page's own menu, chat 91), PTO-410 (Auto-plan, his
+  design), PTO-498 (chat 78 triage), PTO-499 (PTO-383's other linked events), PTO-500 (PTO Maxxer's own Reset), PTO-501 (the
+  0.8 external review's steps), PTO-502 (lead-in greying), PTO-253 (2.5, the rollover script; next move 01/01/2028; 2029's
+  Teaching breaks are stand-ins), PTO-356 to 360 (3.0, monetization; 360 not yet, chat 90). The sweep runs only on his word.
+- Deploy only when he says deploy. Cloudflare as set in PTO-029 (chat 77), NEL off since chat 99.
 
 ## Known gaps
 
@@ -51,10 +47,10 @@ history (git, `decisions/`, `docs/page-notes.md`), no row statuses (`python3 too
    Attributions; those are checked with real clicks only.
 4. `docs/layout.md`, `public-release.md`, `build.md`, `data-tables.md`, `what-it-is.md` and `competitors.md` date from chat 13;
    correct one when it is next touched. `data-tables.md` lists neither the `auto_*` settings nor the `holiday` rows of `icons.tsv`.
-5. The two-icon cell on 10/11/2027 is cut at the edge, left on his word. 6. No notice tells a visitor when the browser refuses storage; plans then last until the page closes.
+5. The two-icon cell on 10/11/2027 is cut at the edge, left on his word. 6. No notice tells a visitor when the browser refuses storage (PTO-490 rejected, chat 99); plans then last until the page closes.
 7. 2029: 81 sports dates are projected, four meteor peaks are computed until the IMO publishes, and North and South Carolina's
    Christmas days are by pattern.
-8. The greyed look of the lead-in and lead-out days (Dec 31, Jan 1 of a year not shown) has been lost since v1.0.d; only a Custom
-   Range greys days. Not put to Lief as a row.
+8. PTO-502: the greyed look of the lead-in and lead-out days (Dec 31, Jan 1 of a year not shown) has been lost since v1.0.d; only a Custom
+   Range greys days.
 9. PTO accrued on a fiscal year is counted by the calendar year (chat 96: Fiscal Start is not offered with accruals); the code of
    In Hand stands unused (`docs/page-notes.md`, v2.0.55).
