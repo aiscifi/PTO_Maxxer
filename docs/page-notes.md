@@ -792,3 +792,5 @@ Storage: `SCN_KEY` is `pto-planner.plans.v2`, with no year in it. In memory a pl
 **v2.0.57 (chat 97, PTO-477, PTO-484).** `#mp-leave` is the first pill. `tlMax()` is one month (pane width / 31); `tl3()` the 3 Months pill's (/ 92, / 62 on a phone). `TL.view`: `y`, `3`, `m` (the month, the closest), `""` between; `tlZoom` snaps to `3` within 2%.
 
 **v2.0.58 (chat 97, PTO-477, PTO-485).** `leaveOn()`: the entry row's name is Leave; `leaveClick` toggles it, `mandClick` clears it. Timeline pills `#tl-1` Month (`tlZoom("m")`), `#tl-3` Quarter (`tl3()`, 92 days at every width), `#tl-12` Year.
+
+**v2.0.59 (chat 97, PTO-477, PTO-485).** `MSETS` (`leave`, `teacher`, `manu`), `MNAME`; `mandClick(k)` serves all three; `mandOn("leave")` is a `leave` row or `SXD.lv` (on before any break). A break added while `SXD.lv` carries `t: "leave"`. `leaveClick`, `leaveOn`, `leavePaint` are gone. A line comment ends a line: v2.0.58's comment after `#tl-1`'s listener cut off those of Year, + and - (page test Z1; Z1 sets Quarter and the scroll back for the cases after it).

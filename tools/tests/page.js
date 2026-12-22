@@ -323,6 +323,18 @@ const CASES = {
     on("05/28/2027"); hit(v.clientHeight - 30 - TL_MO); await fr(); eq("taken, and in PTO Maxxer", [PTO.has(d("05/28/2027")), $("used2027").textContent, $("tl-c").querySelectorAll(".tlb").length, document.querySelectorAll(".sug.on").length > 0], [true, "1", 1, true]); eq("Memorial Day is in a break now", un(), n - 1);
     eq("names", [on("05/31/2027"), $("tl-names").querySelectorAll(".un").length, on("09/06/2027"), $("tl-names").querySelectorAll(".un").length, on("09/07/2027")], ["Memorial Day", 0, "Labor Day", 1, ""]); on("05/28/2027"); hit(15); await fr(); eq("not from a plan's line", PTO.size, 1); hit(v.clientHeight - 30 - TL_MO); await fr(); eq("given back", [PTO.size, un()], [0, n]);
     on("05/29/2027"); hit(v.clientHeight - 30 - TL_MO); await fr(); eq("a Saturday is only selected, as on the calendar", [PTO.size, selDay], [0, d("05/29/2027")]); $("vw-cal").click(); T.reset(); return F; },
+  "Z1 (PTO-484, PTO-485) the Timeline's zoom: Month, Quarter, Year and - + each act": async () => {
+    T.reset(); const $ = id => document.getElementById(id), fr = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))), n = () => Math.round($("tl-view").clientWidth / TL.P), lit = () => ["tl-1", "tl-3", "tl-12"].map(i => $(i).getAttribute("aria-pressed")[0]).join("");
+    $("vw-tl").click(); await fr(); const o = [];
+    for (const id of ["tl-12", "tl-1", "tl-3", "tl-out", "tl-in"]) { $(id).click(); await fr(); o.push(n(), lit()); }
+    eq("Year, Month, Quarter, -, +", [o[0], o[1], o[2], o[3], o[4], o[5], o[6] > 92, o[8] < o[6]], [365, "fft", 31, "tff", 92, "ftf", true, true]); $("tl-3").click(); await fr(); $("tl-view").scrollLeft = 0; await fr(); $("vw-cal").click(); T.reset(); return F; },
+  "BO1 (PTO-477) Blackout: Leave, Teaching and Manufacturing are one of three; Leave's breaks are kept while another is on": () => {
+    T.reset(); const $ = id => document.getElementById(id), lit = () => ["leave", "teacher", "manu"].map(k => $("mp-" + k).getAttribute("aria-pressed")[0]).join(""), lv = () => S.mand.list.filter(r => r.t === "leave").length;
+    $("mp-manu").click(); const m = lit(); $("mp-leave").click(); const l = [lit(), $("bo-name").value];
+    $("bo-a").value = "03/01/27"; $("bo-a").dispatchEvent(new Event("input")); $("bo-a").dispatchEvent(new KeyboardEvent("keydown", { key: "Enter" })); const added = lv();
+    $("mp-teacher").click(); const t = [lit(), lv()]; $("mp-leave").click(); const back = [lit(), lv()]; $("mp-leave").click(); $("mp-leave").click(); const off = [lit(), lv()];
+    eq("Manufacturing, Leave, a break, Teaching, Leave back, Leave off", [m, ...l, added, ...t, ...back, ...off], ["fft", "tff", "Leave", 1, "ftf", 0, "tff", 1, "fff", 0]);
+    S.mand.list = []; S.mand.kept = {}; SXD.lv = false; SXD.name = SXD.a = SXD.b = ""; schedChanged(); T.reset(); return F; },
   "B1 (PTO-434) Basic: one year, no left pane, Auto Maxxer in PTO Balance, the notice for Advanced settings, the choice kept; Advanced puts the years back": async () => {
     T.reset(); const $ = id => document.getElementById(id), fr = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))), seen = id => !!$(id) && getComputedStyle($(id)).display !== "none" && $(id).offsetParent !== null;
     viewYears([2027, 2028]); viewChanged(); $("md-b").click(); await fr();
