@@ -1,6 +1,5 @@
 ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note	Group	Prelim Value	Prelim Effort
 PTO-490	UX	2.0R		Open	backlog	One line when the browser is not keeping the plans (storage refused or full)	Medium	Low		Chat 98 review, S5; STATE gap 6			
-PTO-491	Release	2.0R		In progress	backlog	Hosting: _headers without interest-cohort; Network Error Logging off in Cloudflare (Lief's dashboard); a security.txt	Low	Low		Chat 98 review, S6, S7, S9			
 PTO-492	Maintenance	2.0R		Open	backlog	jsPDF 2.5.1 to 4.2.1; the PDF fallback run by hand after	Low	Low		Chat 98 review, S8			
 PTO-493	Maintenance	2.0R		Open	backlog	Named page cases for Open, Save As, .ics, CSV, the PDF, the plan picture and the planner's details	High	Medium		Chat 98 review, T2			
 PTO-494	Maintenance	2.0R		Open	backlog	A data pass in the commit hook on the tables as built; the four window-bound named cases made window-aware	High	Medium		Chat 98 review, T1			
@@ -497,6 +496,7 @@ PTO-497	UX	2.0		Done	closed	Advanced > Your Schedule > Reminders: the Clear pill
 PTO-487	Maintenance	2.0R		Done	closed	Deploy guard: pto check holds site/index.html to the last line of deploys.tsv; a change under site/ only in a 'chore: deploy' commit with deploys.tsv	High	Low		Chat 98 review, S1			
 PTO-488	Maintenance	2.0R		Done	closed	The offline mirror's hourly task runs from outside the clone, or runs git alone, so a commit cannot change what it runs	High	Low		Chat 98 review, S2			
 PTO-489	Export	2.0R		Done	closed	Google CSV cells made inert; a reminder's and a break's name from a plans file capped and cleaned; the .ics drops a carriage return	Medium	Low		Chat 98 review, S3, S4			
+PTO-491	Release	2.0R		Done	closed	Hosting: _headers without interest-cohort; Network Error Logging off in Cloudflare (Lief's dashboard); a security.txt	Low	Low		Chat 98 review, S6, S7, S9			
 PTO-056	UX	2.1		Merged	closed	Optional guided first-run path over the dense grid	Low-Med	Medium	NEW8	Merged into PTO-299 (Help Menu), Lief, chat 94	G7 Onboarding, accessibility and look	Medium	Medium
 PTO-X01	Planner	-		Rejected	closed	Import personal dates from Google Contacts / Calendar			C12b	Lief, chat 6.			
 PTO-X02	Export	-		Rejected	closed	CSV download of the request			C14b	Lief, chat 6.			
