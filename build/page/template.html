@@ -602,12 +602,13 @@ div[data-lastpass-root], div[data-lastpass-icon-root] { display: none !important
    the cell's outer edge at every width; the selected day's ring is a shadow (it was an outline, which is painted over the stripe), under the stripe and under a neighbor's join
    (a day with a join, strj, stands above the selected day); a day's inset marks (reminder, ahead of accrual, carryover lost) are --ins, so they combine with the ring. */
 .day { --bw: 1px; box-shadow: var(--ins, 0 0 #0000), var(--ring, 0 0 #0000); }
-.day.sel { --ring: 0 0 0 1px var(--surface), 0 0 0 3px var(--sel); z-index: 1; }
+.day.sel { --ring: 0 0 0 2px var(--sel); z-index: 1; }   /* PTO-486 (Lief, chat 99): against the day's edge, so it meets a reminder's or a Blackout day's outline (a 1px surface gap until v2.0.61) */
+.day.str.sel { clip-path: inset(-4px -4px 0 -4px); }   /* PTO-486 (Lief, chat 99): on a break the ring stops at the line; nothing of it below */
 .day.strj:not(.sel) { z-index: 2; }
 .day .dots { margin-bottom: 4px; }   /* a dot stands clear of the stripe, on every day, so it does not move when a break forms */
 @media (forced-colors: active) { .day.sel { outline: 2px solid CanvasText; outline-offset: 1px; } }   /* shadows are not drawn there */
 /* PTO-207: on the selected day the preview keeps the outline and the selection is drawn as a ring of the same size */
-.day.sel.cand { outline: 2px dashed var(--streak); outline-offset: -3px; box-shadow: 0 0 0 1px var(--surface), 0 0 0 3px var(--sel); }
+.day.sel.cand { outline: 2px dashed var(--streak); outline-offset: -3px; box-shadow: 0 0 0 2px var(--sel); }
 /* PTO-131: the stripe runs on across the gap to the next day of the same break in the same week (strj), and over the left border of
    the day it reaches (strl, the -1px of the base rule); a joined side is square */
 .day.strj::before { right: calc(-3px - var(--bw, 1px)); border-bottom-right-radius: 0; }
@@ -701,7 +702,7 @@ div[data-lastpass-root], div[data-lastpass-icon-root] { display: none !important
 .plist li { flex: 0 0 auto; display: flex; flex-direction: column; gap: 6px; padding: 6px 6px 7px 8px; font-size: 13px; border: 1px solid var(--line); border-left: 3px solid var(--c-personal); border-radius: 4px; background: var(--surface); }
 .plist li:hover { border-color: var(--ink); border-left-color: var(--c-personal); }
 .plist .pl1 { display: grid; grid-template-columns: auto minmax(0, 1fr) 22px; gap: 8px; align-items: center; }
-.plist .pl2 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; align-items: center; }
+.plist .pl2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-items: center; }
 .plist .pl2 > button { padding: 4px 7px; min-width: 0; }   /* spread across the box; the one pill size (PTO-136) */
 .plist .pd, .plist .pn { border: none; background: none; padding: 0; text-align: left; cursor: pointer; color: inherit; }
 .plist .pd, .plist .pn { font-family: inherit; font-size: 15px; font-weight: 600; }   /* v0.4.h: date and name in one style */
@@ -711,9 +712,8 @@ div[data-lastpass-root], div[data-lastpass-icon-root] { display: none !important
 .plist .x { border: none; background: none; color: var(--muted); font-size: 15px; line-height: 1; cursor: pointer; border-radius: 4px; padding: 2px 0; }
 .plist .x:hover { background: var(--off); color: var(--ink); }
 /* Clear puts both pills back to rest. v0.4.h: always drawn live; with nothing to clear a click does nothing. */
-.plist .clr { border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-family: var(--f-data); font-size: 11px; font-weight: 600; border-radius: 999px; padding: 1px 7px; cursor: pointer; white-space: nowrap; min-width: 6ch; text-align: center; }
-.plist .clr:hover { border-color: var(--ink); color: var(--ink); }
 .day.pers { --ins: inset 0 0 0 2px var(--c-personal); }
+.day.pers:not(.ahead, .lose, .leave, .pre, .part) { border-color: var(--c-personal); --ins: inset 0 0 0 1px var(--c-personal); }   /* PTO-486 (Lief, chat 99): the pink takes the day's 1px border, so no fill or border shows outside it and the selected ring meets it; 2px as before. A 2px border of its own (Blackout, pre-approved, part day) stays */
 /* a personal date keeps its pink inset ring; the amber outline means "selected". Two rings, two meanings, two colours. */
 .lg.pers { background: var(--surface); border: 2px solid var(--c-personal); }
 /* PTO-095: accrual (the Accruals fold in PTO Days since PTO-281), and paydays on the calendar */
