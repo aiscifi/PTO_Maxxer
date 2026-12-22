@@ -794,3 +794,5 @@ Storage: `SCN_KEY` is `pto-planner.plans.v2`, with no year in it. In memory a pl
 **v2.0.58 (chat 97, PTO-477, PTO-485).** `leaveOn()`: the entry row's name is Leave; `leaveClick` toggles it, `mandClick` clears it. Timeline pills `#tl-1` Month (`tlZoom("m")`), `#tl-3` Quarter (`tl3()`, 92 days at every width), `#tl-12` Year.
 
 **v2.0.59 (chat 97, PTO-477, PTO-485).** `MSETS` (`leave`, `teacher`, `manu`), `MNAME`; `mandClick(k)` serves all three; `mandOn("leave")` is a `leave` row or `SXD.lv` (on before any break). A break added while `SXD.lv` carries `t: "leave"`. `leaveClick`, `leaveOn`, `leavePaint` are gone. A line comment ends a line: v2.0.58's comment after `#tl-1`'s listener cut off those of Year, + and - (page test Z1; Z1 sets Quarter and the scroll back for the cases after it).
+
+**v2.0.60 (chat 97, PTO-486).** `.day` carries `--bw` (2px on `leave`, `pre`, `part`) and `box-shadow: var(--ins), var(--ring)`: `.pers`, `.ahead`, `.lose` set `--ins`, `.sel` sets `--ring` (no outline but under `forced-colors`); `.day.strj:not(.sel)` is z-index 2. `.day .dots` has a 4px foot margin. A new inset mark on a day sets `--ins`, not `box-shadow`.
