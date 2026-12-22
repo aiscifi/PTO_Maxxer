@@ -4,10 +4,11 @@
 # and styles and its embedded fonts; it may not connect, fetch, load or submit anywhere. Save, Open, Copy, Print, PDF, Export,
 # the mailto link and outside links are downloads, file reads, the clipboard or navigation, which this policy does not block.
 # HSTS (Lief, chat 77): browsers use https for 180 days; no preload.
+# PTO-491 (Lief, chat 99): interest-cohort dropped from Permissions-Policy (the feature was withdrawn; Chrome logged an error on every load).
 /*
   Content-Security-Policy: default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; manifest-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
   Strict-Transport-Security: max-age=15552000; includeSubDomains
   Cache-Control: no-cache

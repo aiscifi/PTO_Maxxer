@@ -1,0 +1,5 @@
+# PTO Maxxer. Report a security problem with ptomaxxer.com or the page to the address below.
+Contact: mailto:ptomaxxer@gmail.com
+Expires: 2027-12-15T08:00:00.000Z
+Preferred-Languages: en
+Canonical: https://ptomaxxer.com/.well-known/security.txt
