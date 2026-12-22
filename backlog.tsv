@@ -18,6 +18,8 @@ PTO-425	Release	2.1		Done	v2_3_features	Update the FAQ and llms.txt files
 PTO-435	UX	2.1		Open	v2_3_features	Mark an event or reminder as important, from Events and perhaps by a right click in the calendar and the Timeline; with PTO-212				Lief, chat 91	G6 Interaction		
 PTO-506	Release	2.1		Done	v2_3_features	Open-source decision: license and a public repo, before or after the launch	Medium	Low		Awareness plan, chat 100; ties to his GitHub account or organization question			
 PTO-519	Release	2.1		Done	v2_3_features	Fonts: no typeface in use that is copyrighted or creates legal exposure	High	Low		Lief, chat 100: now			
+PTO-522	Release	2.1		Open	v2_3_features	Vet the features and claims in the first blog post (PTO-512) and the FAQ it follows against the build	High	Low		Lief, chat 101: all still to be vetted			
+PTO-523	UX	2.1		Open	v2_3_features	Menu: Save As reads Save	Medium	Low		Lief, chat 101: implement now			
 PTO-034	Release	2.2		Open	v2_3_features	PWA / TWA packaging	Low-Med	Medium	R7	Native rewrite not warranted	G8 Platform	Medium	Low-Med
 PTO-216	UX	2.2		Open	v2_3_features	Personal Reminders: a preloaded set of custom icons to choose from when adding a reminder day (cake for a birthday, heart for an anniversary, and the like)				Lief, chat 50	G6 Interaction	Low-Med	Low-Med
 PTO-342	Planner	2.2		Open	v2_3_features	Check a trip: a typed first and last day, its PTO cost and days off, one click to take it; with PTO-212				Chat 75 project review (docs/reviews/project-review-1.0.md), F4. Lief, chat 75: added. Lief, chat 83: depends on PTO-212 and PTO-213 (right click and long press)	G6 Interaction	Med-High	Low-Med

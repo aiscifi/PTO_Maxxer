@@ -4,7 +4,7 @@ Compiled in chat 101 (12/22/2026) from the record (chat 5 `docs/competitors.md`,
 `docs/reviews/project-review-1.0.md`, chat 100 `docs/launch/go-live.md`) and a web check the same day. "Shaped" names the
 PTO Maxxer feature the site's idea fed; ideas only, no code or text was taken. Owners are found in PTO-513.
 
-## Acknowledged in the first post
+## Acknowledged in the first post (approved by Lief, chat 101; `build/static/blog.html`)
 
 | Site | Address | Kind | Shaped | Owner (as published) |
 |---|---|---|---|---|

@@ -398,13 +398,13 @@ const CASES = {
     nm.value = "Bi"; nm.setSelectionRange(2, 2); nm.dispatchEvent(new InputEvent("input", { inputType: "deleteContentBackward" })); eq("no fill on a deletion", got(), ["Bi", 2, 2]);
     nm.value = ""; type("Birthday"); eq("the whole word stands", got(), ["Birthday", 8, 8]); nm.value = ""; return F; },
   // cases take the file there; nothing is downloaded. No value below is a rule of docs/pto-rules.md: they are the file formats.
-  "F1 (PTO-493) Save As then Open reads back the same plan; a file that is not plans, or plans of other years, says why and opens nothing": async () => {
+  "F1 (PTO-493) Save then Open reads back the same plan; a file that is not plans, or plans of other years, says why and opens nothing": async () => {
     const $ = id => document.getElementById(id), got = [], was = blobSave, pk = window.showSaveFilePicker, wait = async c => { for (let k = 0; k < 40 && !c(); k++) await new Promise(r => setTimeout(r, 25)); };
     const clean = () => { SCN.list.forEach(L => { L.name = L.data = L.sum = null; }); T.reset(); }, say = () => [...document.querySelectorAll(".scn-toast")].map(e => e.textContent).join("|");
     const feed = async (name, text) => { const t = new DataTransfer(); t.items.add(new File([text], name)); $("disk-file").files = t.files; $("disk-file").dispatchEvent(new Event("change")); await wait(() => say().includes(name)); };
     window.showSaveFilePicker = undefined; blobSave = (filename, data, type) => got.push({ filename, type, text: new TextDecoder().decode(data) });
     try { clean(); T.click(d("03/03/2027")); T.click(d("09/08/2027")); const want = [...PTO].sort((a, b) => a - b); await diskSave();
-      eq("Save As writes one plans file", [got.length, /\.json$/.test(got[0] && got[0].filename), got[0] && got[0].type], [1, true, "application/json"]);
+      eq("Save writes one plans file", [got.length, /\.json$/.test(got[0] && got[0].filename), got[0] && got[0].type], [1, true, "application/json"]);
       clean(); await feed("plans.json", got[0].text); eq("Open reads it back", [[...PTO].sort((a, b) => a - b), say().includes("Opened plans.json.")], [want, true]);
       clean(); await feed("notes.json", "not a plans file"); eq("a file that is not plans", [say().includes("notes.json is not a PTO Maxxer plans file; nothing was opened."), PTO.size], [true, 0]);
       await feed("old.json", JSON.stringify({ v: 2, years: [2031], cur: 0, on: [0], theme: null, list: [{ name: "A", data: null, sum: null }, null, null, null] }));

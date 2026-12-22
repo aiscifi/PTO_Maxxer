@@ -23,7 +23,7 @@ A list of "the best days to take off" assumes the federal holidays and a Monday-
 - PTO Accruals follow a pay cycle (semi-monthly, bi-weekly, weekly or monthly): the balance shows at each payday and, on hover, on any day, and days planned ahead of accrual are flagged. Carryover is counted. With a custom range, Prorate works out the PTO available in that range, and PTO renews on sets a PTO year that begins on another date, for fiscal years.
 - Range, in the header: this year, next year, both, three years, or a custom range of dates through the end of 2029 (some 2029 events are not published yet).
 - Blackout holds time off that is already set: approved days, which use PTO, and leave or shutdown days, which cost none.
-- Four named plans (for family members, say) are kept; each is a whole plan, one can be copied into another, and two or more stack on one timeline in Compare. Save As writes them to a file and Open reads one back.
+- Four named plans (for family members, say) are kept; each is a whole plan, one can be copied into another, and two or more stack on one timeline in Compare. Save writes them to a file and Open reads one back.
 - Print gives a basic HR request and a more descriptive list, to copy or print. Export writes the breaks as all-day events in an iCalendar (.ics) file (Apple Calendar, Outlook, Google Calendar) or a Google Calendar CSV. PTO Maxxer does not submit requests.
 - The planner opens in Basic (PTO balance, work schedule, employer's holidays, Auto Maxxer and the calendar); Advanced adds every setting, Compare and the timeline view.
 - An event catalog of thousands of dated holidays, observances, sporting, astronomical and novelty events, some of them outside the US, can be shown on the calendar; Day details links to a source for an event where the catalog has one.
@@ -32,6 +32,7 @@ A list of "the best days to take off" assumes the federal holidays and a Monday-
 
 - [PTO Maxxer](https://ptomaxxer.com/): the planner itself, one page
 - [Questions and Answers](https://ptomaxxer.com/faq): what it does, how to start, privacy and limits, as plain text
+- [Blog](https://ptomaxxer.com/blog): why PTO Maxxer was built, what it does, and the tools that came first
 - [Contact and Privacy](https://ptomaxxer.com/privacy): the contact address and the privacy policy
 
 ## Notes
