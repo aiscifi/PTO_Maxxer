@@ -58,6 +58,7 @@ Hooks in `tools/hooks` refuse a commit that breaks any of these. They are not ad
    or `tools/tests/`. It reads the frozen 2027-2028 data block `tools/tests/data-2027-2028.js` (PTO-252; `PTO_DATA=source`
    builds the block from `build/source` instead). The page test needs node, playwright and Chrome, which the cloud workspace has. The generated sweep is
    `tools/tests/run --page` for a sample and `--full` for all of it; no commit runs it.
+   A commit that changes the page also runs ESLint on `script.js` (`tools/tests/eslint.config.mjs`, under a second; PTO-495).
 8. **`site/` is production** (Cloudflare deploys a push that changes it). It and `deploys.tsv` change only in a
    `chore: deploy <label>` commit made by `tools/deploy`: nothing else in it, its label the last line of `deploys.tsv`, and the
    staged page the one that line records (PTO-487). A clone without hooks is not stopped: the guard is local.
