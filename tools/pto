@@ -17,6 +17,7 @@ and the git hooks in tools/hooks refuse a commit that breaks its rules.
 """
 import argparse
 import datetime
+import hashlib
 import os
 import re
 import subprocess
@@ -224,7 +225,30 @@ def check_errors(rows=None):
                 errs.append("%s has %d lines, over its cap of %d: cut it, do not add a second file" % (name, n, cap))
     if os.path.exists(os.path.join(ROOT, "docs", "working-agreement.md")):
         errs.append("docs/working-agreement.md is back: a rule for a session lives in CLAUDE.md or a skill only")
+    # PTO-487: the page in site/ is the one deploys.tsv last recorded, so a push to main cannot put an unrecorded page live.
+    page = os.path.join(ROOT, "site", "index.html")
+    if os.path.exists(page):
+        with open(page, "rb") as f:
+            sha = hashlib.sha256(f.read()).hexdigest()
+        last = deploy_last()
+        if last is None:
+            errs.append("site/index.html exists but deploys.tsv has no deploy line")
+        elif sha != last[2]:
+            errs.append("site/index.html (sha256 %s...) is not the page deploys.tsv last recorded (%s, %s...): "
+                        "deploy with tools/deploy" % (sha[:12], last[0], last[2][:12]))
     return errs
+
+
+def deploy_last(text=None):
+    """The last line of deploys.tsv as [label, commit, sha256, date], or None."""
+    if text is None:
+        path = os.path.join(ROOT, "deploys.tsv")
+        if not os.path.exists(path):
+            return None
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
+    lines = [l.split("\t") for l in text.splitlines()[1:] if l.strip()]
+    return lines[-1] if lines and len(lines[-1]) >= 3 else None
 
 
 def cmd_check(a):
@@ -640,6 +664,28 @@ def cmd_verify_commit(a):
     code = [p for p in staged if p.startswith(CODE_PREFIX)]
     record = [p for p in staged if p == "backlog.tsv" or re.match(r"^decisions/" + ID_PAT + r"\.md$", p)]
     problems = []
+
+    # PTO-487: site/ is production (Cloudflare deploys a push that changes it), so it changes only in a deploy commit, which
+    # carries its deploys.tsv line and nothing else, and whose staged page is the one that line records.
+    site = [p for p in staged if p.startswith("site/") or p == "deploys.tsv"]
+    if site:
+        dm = re.match(r"^chore: deploy (v\S+)$", subject)
+        if not dm:
+            problems.append("%s changes only in a 'chore: deploy <label>' commit made by tools/deploy" % site[0])
+        else:
+            if "deploys.tsv" not in staged:
+                problems.append("a deploy commit carries its line in deploys.tsv")
+            other = [p for p in staged if p not in site]
+            if other:
+                problems.append("a deploy commit changes only site/ and deploys.tsv (%s)" % other[0])
+            r = subprocess.run(["git", "-C", ROOT, "show", ":deploys.tsv"], capture_output=True, text=True)
+            last = deploy_last(r.stdout) if r.returncode == 0 else None
+            p = subprocess.run(["git", "-C", ROOT, "show", ":site/index.html"], capture_output=True)
+            sha = hashlib.sha256(p.stdout).hexdigest() if p.returncode == 0 else ""
+            if last is None or last[0] != dm.group(1):
+                problems.append("the last line of deploys.tsv is not %s" % dm.group(1))
+            elif last[2] != sha:
+                problems.append("the staged site/index.html is not the page deploys.tsv records for %s" % last[0])
 
     if subject.startswith("import: "):
         if publish_sha("baseline") or git("tag", "-l", "baseline").strip():

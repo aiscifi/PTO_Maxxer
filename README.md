@@ -51,12 +51,16 @@ Hooks in `tools/hooks` refuse a commit that breaks any of these. They are not ad
 5. **Every cited ID must already be a row.** `pto new` comes first, and a new row's decisions file is in the commit that adds it.
 6. **The record must pass `pto check`** — unique IDs, allowed categories and statuses, a decisions
    file for every row whose first line matches the row, plain ASCII, sorted. It also holds the instruction files to their
-   shape: `CLAUDE.md` at most 100 lines, `STATE.md` at most 60, and no `docs/working-agreement.md`.
+   shape: `CLAUDE.md` at most 100 lines, `STATE.md` at most 60, and no `docs/working-agreement.md`. It fails when the sha256 of
+   `site/index.html` is not the last line of `deploys.tsv` (PTO-487).
 7. **If `tools/tests/run` exists it must pass.** It runs the engine and Auto-plan tests on every commit, and the named cases of the
    headless page test (`tools/tests/page.js`, PTO-195; seconds) when the commit changes `build/page/`, `build/source/`, `build/scripts/`
    or `tools/tests/`. It reads the frozen 2027-2028 data block `tools/tests/data-2027-2028.js` (PTO-252; `PTO_DATA=source`
    builds the block from `build/source` instead). The page test needs node, playwright and Chrome, which the cloud workspace has. The generated sweep is
    `tools/tests/run --page` for a sample and `--full` for all of it; no commit runs it.
+8. **`site/` is production** (Cloudflare deploys a push that changes it). It and `deploys.tsv` change only in a
+   `chore: deploy <label>` commit made by `tools/deploy`: nothing else in it, its label the last line of `deploys.tsv`, and the
+   staged page the one that line records (PTO-487). A clone without hooks is not stopped: the guard is local.
 
 `git commit --no-verify` bypasses all of this and is never used. A clone without `pto install` has no hooks at all;
 `pto orient` says so on its second line.
