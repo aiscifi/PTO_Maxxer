@@ -378,6 +378,18 @@ const CASES = {
     T.reset(); for (const x of ["04/05", "04/06", "04/07", "04/08", "04/09", "05/03", "05/04", "05/05", "05/06", "05/07", "06/08", "06/09"]) T.click(d(x + "/2027")); const D = tlData(2027), days = D.brk.flatMap(x => x.od);
     eq("twelve days on ten: the last two", days, [d("06/08/2027"), d("06/09/2027")]); eq("only that break is marked", D.brk.map(x => x.over), [false, false, true]); eq("the year's figures", [D.yrs.get(2027).pto, D.yrs.get(2027).off, D.brk.length], [12, D.brk.reduce((n, x) => n + x.n, 0), 3]);
     T.reset(); T.auto("week"); const x = tlData(2027).brk.pop(); eq("a break titled by its month reads its holidays", [brkTitle(x), x.title], ["December-January Break", "Christmas + New Year's"]); T.reset(); return F; },  // PTO-493 (chat 99): the files the page makes and reads. blobSave is where every file leaves the page (offer, diskSave), so the
+  "K9 (PTO-212, PTO-213) Shift+click runs, stopping before a Blackout day; Ctrl+click selects; Day Status sets each status and Clear takes it off": () => {
+    T.reset(); const c = (s, o) => CELLS.get(d(s)).dispatchEvent(new MouseEvent("click", { bubbles: true, ...o })), md = l => [...l].sort((a, b) => a - b).map(T.md).join(" "), ctl = MACK ? { metaKey: true } : { ctrlKey: true };
+    c("03/01/2027"); c("03/10/2027", { shiftKey: true }); eq("a run of workdays", md(PTO), "03/01/2027 03/02/2027 03/03/2027 03/04/2027 03/05/2027 03/08/2027 03/09/2027 03/10/2027");
+    c("03/05/2027", { shiftKey: true }); eq("back over PTO releases", md(PTO), "03/01/2027 03/02/2027 03/03/2027 03/04/2027");
+    dsOpen(d("03/17/2027"), { left: 0, right: 0, top: 0, bottom: 0 }); dsApply("blk", [d("03/17/2027")]); c("03/15/2027"); c("03/19/2027", { shiftKey: true }); eq("the run stops before Blackout", md([...PTO].filter(i => i >= d("03/15/2027"))), "03/15/2027 03/16/2027");
+    c("04/06/2027", ctl); c("04/08/2027", ctl); c("04/07/2027", { ...ctl, shiftKey: true }); eq("Ctrl selects, nothing taken", [md(SELD), [...PTO].some(i => i >= d("04/01/2027"))], ["04/06/2027 04/07/2027 04/08/2027", false]);
+    c("04/09/2027", { altKey: true }); eq("Alt does nothing", PTO.has(d("04/09/2027")), false);
+    dsOpen(d("04/07/2027"), { left: 0, right: 0, top: 0, bottom: 0 }); eq("Day Status for the selection", document.getElementById("ds-d").textContent, "3 days selected"); dsApply("hol", DS.days); dsShut();
+    eq("Company Holiday", [md(CO), dayOff(d("04/07/2027")), snapshot().cal.co.length, SELD.size], ["04/06/2027 04/07/2027 04/08/2027", true, 3, 0]);
+    dsApply("rem", [d("05/05/2027")]); eq("Reminder Only", [dsOf(d("05/05/2027")), PTO.has(d("05/05/2027"))], ["rem", false]);
+    for (const x of ["04/07/2027", "05/05/2027", "03/17/2027"]) dsApply("clr", [d(x)]); eq("Clear", [dsOf(d("04/07/2027")), dsOf(d("05/05/2027")), dsOf(d("03/17/2027")), CO.size], ["clr", "clr", "clr", 2]);
+    CO.clear(); offBuild(); T.reset(); return F; },
   "R1 (PTO-194) the reminder's label completes Birthday and Anniversary as a letter is typed, not on a deletion": () => {
     const nm = document.getElementById("pers-name"), type = t => { const v = nm.value.slice(0, nm.selectionStart) + t; nm.value = v; nm.setSelectionRange(v.length, v.length); nm.dispatchEvent(new InputEvent("input", { inputType: "insertText", data: t })); }, got = () => [nm.value, nm.selectionStart, nm.selectionEnd];
     nm.value = ""; type("b"); eq("b fills Birthday, the rest selected", got(), ["Birthday", 1, 8]);

@@ -756,6 +756,14 @@ body:not(.xp) .day.part .ics, body:not(.xp) .day.part .pbag { display: none; }
 /* PTO-038 (Lief, chat 93): a red clock before the figure, which keeps its place and its ink; the label names the date */
 .strip .mgrp .cell .v { position: relative; } .clk { position: absolute; right: calc(100% + 5px); top: 50%; width: 13px; height: 13px; margin-top: -6.5px; color: var(--warn); } .mgrp .mh.by { color: var(--ink); } .strip .mgrp .cell .v .of { font-weight: 400; color: var(--muted); }
 /* the hours of one day: the menu's surface (pattern 42) at the cell */
+/* PTO-212 (Lief, chat 102): Day Status is the Menu's surface (pattern 42) beside the day, fixed as the hours window is; the day's status in the selected fill */
+.dsmenu { position: fixed; top: 0; left: 0; right: auto; z-index: 61; min-width: 200px; } .dsmenu .ds-hd { display: flex; flex-direction: column; padding: 6px 10px 6px; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
+.dsmenu #ds-h { font-size: 14px; font-weight: 700; } .dsmenu .ds-hd small { margin-top: 2px; white-space: nowrap; }
+.dsmenu button[aria-checked="true"] { background: var(--pick); } .dsmenu .ds-sep { border-top: 1px solid var(--line); margin: 4px 0; } .dsmenu [hidden] { display: none; }
+/* PTO-212: a day in the selection (Ctrl+click, Cmd+click on a Mac, or Select Days on a phone): the selection amber, inside the day's edge */
+.day.msel { outline: 2px solid var(--sel); outline-offset: -2px; } #year.shsel .day { user-select: none; -webkit-user-select: none; }
+.namepop { position: fixed; z-index: 62; max-width: min(320px, calc(100vw - 16px)); padding: 6px 10px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 8px 24px rgba(0,0,0,.14); font-size: 13px; line-height: 1.35; }   /* PTO-239: the Menu's surface (pattern 42) */
+.namepop[hidden] { display: none; }
 .hrpop { position: fixed; z-index: 60; box-sizing: border-box; width: 232px; padding: 12px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 8px 24px rgba(0,0,0,.14); }
 .hrpop .hd { font-size: 13px; font-weight: 700; } .hrpop .hn { display: flex; align-items: center; gap: 8px; margin: 10px 0; font-size: 13px; color: var(--muted); }
 .hrpop .hbox { display: flex; width: 104px; height: 32px; border: 1px solid var(--line); border-radius: var(--r); } .hrpop .hbox input { flex: 1 1 0; min-width: 0; border: none; background: none; text-align: center; color: var(--ink); font-family: var(--f-body); font-size: 14px; font-weight: 700; } .hrpop .mstep { flex-basis: 30px; font-size: 15px; }
@@ -1620,6 +1628,19 @@ body.basic .prow, .prow[hidden] { display: none; }
      PTO-113 (Lief, chat 65): the menu reads Save as, Open, Print, Export; each opens its dialog; Save Settings is gone -->
 <!-- PTO-300 (Lief, chat 65): the plans, Copy to, Compare (greyed until 2.0) and Reset moved from Save Settings to a window opened by Compare in the header -->
 <!-- PTO-050 (Lief, chat 88): the hours of PTO on one day, opened at its cell by a right click or a press and hold -->
+<div class="namepop" id="namepop" role="tooltip" hidden></div>   <!-- PTO-239 (Lief, chat 71 and 102): a cut-off name in Day details or the Event Catalog, whole, on a long press -->
+<!-- PTO-212, PTO-213 (Lief, chat 102): Day Status, the page's own menu on a day of the calendar or the Timeline (a right click; a long press on a phone) -->
+<div class="menu dsmenu" id="dsmenu" role="menu" aria-labelledby="ds-h" hidden>
+  <div class="ds-hd"><span id="ds-h">Day Status</span><small id="ds-d"></small></div>
+  <button type="button" role="menuitemradio" data-s="rem" aria-checked="false">Reminder Only</button>
+  <button type="button" role="menuitemradio" data-s="pto" aria-checked="false">PTO Day</button>
+  <button type="button" role="menuitemradio" data-s="hol" aria-checked="false">Company Holiday</button>
+  <button type="button" role="menuitemradio" data-s="blk" aria-checked="false">Blackout Date</button>
+  <button type="button" role="menuitemradio" data-s="clr" aria-checked="false">Clear</button>
+  <div class="ds-sep" role="separator" id="ds-sep"></div>
+  <button type="button" role="menuitem" data-s="hrs" id="ds-hrs">Hours&hellip;</button>
+  <button type="button" role="menuitem" data-s="sel" id="ds-sel">Select Days</button>
+</div>
 <div class="hrpop" id="hrpop" role="dialog" aria-labelledby="hr-day" hidden>
   <div class="hd" id="hr-day"></div>
   <div class="hn"><span class="hbox"><button type="button" class="mstep" id="hr-dn" aria-label="A quarter hour less">&minus;</button><input type="text" id="hr-n" inputmode="decimal" maxlength="5" autocomplete="off" aria-label="Hours of PTO" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other"><button type="button" class="mstep" id="hr-up" aria-label="A quarter hour more">+</button></span><span id="hr-of"></span></div>
