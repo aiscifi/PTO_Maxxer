@@ -1,5 +1,4 @@
 ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note	Group	Prelim Value	Prelim Effort
-PTO-031	Release	2.1		Open	v2_3_features	SEO package (robots, sitemap, JSON-LD, static FAQ, llms.txt)	High if published	Medium	R3	What AI engines can read and quote			
 PTO-035	Planner	2.1		Open	v2_3_features	Personal-date types + styling	Medium	Medium	S2	Birthday/anniversary/remembrance; quieter remembrance ring.	G6 Interaction	Low-Med	Medium
 PTO-150	Export	2.1		Open	v2_3_features	My plan PDF as a formatted plan with boxes and drawings	Medium	High		Lief, chat 30	G3 Sharing and output	Medium	Medium
 PTO-194	UX	2.1		Open	v2_3_features	Personal Reminders label: predictive typing for Birthday and Anniversary		Low		Lief, chat 41	G6 Interaction	Low	Low
@@ -7,6 +6,7 @@ PTO-212	UX	2.1		Open	v2_3_features	Modifier and right-click actions in all inter
 PTO-213	UX	2.1		Open	v2_3_features	The mobile counterpart of the modifier-click actions: long press and the like				Lief, chat 49; follows the modifier-click row	G6 Interaction	Medium	Medium
 PTO-239	UX	2.1		Open	v2_3_features	Cut-off event names in Day Details and the Event Catalog: show the full name on a long press (after PTO-213)				Lief, chat 71: option 4, a long press, after PTO-213's long press on phones	G6 Interaction	Low-Med	Low
 PTO-299	UX	2.1		Open	v2_3_features	Help Menu: a help function in the menu, holding the guided walkthrough and the help text (yet to be written)				Lief, chat 65. Bears on PTO-056 (guided first-run path; chat 10: no pop-ups, cues in the left pane)	G7 Onboarding, accessibility and look	Medium	Medium
+PTO-312	UX	2.1		Open	v2_3_features	Calendar themes, with a one-month view that looks like a printed wall calendar				Lief, chat 68	G7 Onboarding, accessibility and look	Low	Low-Med
 PTO-342	Planner	2.1		Open	v2_3_features	Check a trip: a typed first and last day, its PTO cost and days off, one click to take it; with PTO-212				Chat 75 project review (docs/reviews/project-review-1.0.md), F4. Lief, chat 75: added. Lief, chat 83: depends on PTO-212 and PTO-213 (right click and long press)	G6 Interaction	Med-High	Low-Med
 PTO-373	Export	2.1		Open	v2_3_features	Download all event data							
 PTO-410	Planner	2.1		Open	v2_3_features	Auto Maxxer: a Reset; picking a strategy again (or another control) plans a different set of days, not strictly chronological, so a strategy does not return the same days each time				Lief, chat 87: added as a V2.X feature; 2.1 taken as the nearest 2.x after 2.0. Changes Auto-plan (U1: picking the picked strategy again now undoes).			
@@ -18,17 +18,28 @@ PTO-499	Calendar	2.1		Open	v2_3_features	Other events with several dates a year 
 PTO-500	UX	2.1		Open	v2_3_features	PTO Maxxer's own Reset removed, which overlaps PTO Days Reset (offered at PTO-349, chat 77)							
 PTO-501	Release	2.1		Open	v2_3_features	docs/reviews/external-review-0.8.md: steps 2 to 12 and its eight step-3 answers, taken up or dropped							
 PTO-502	UX	2.1		Open	v2_3_features	Lead-in and lead-out days (Dec 31 and Jan 1 outside the years shown) greyed again, as before v1.0.d							
-PTO-503	Release	2.1		Open	v2_3_features	Best-days-to-take-off pages: static HTML plans for 2027 and 2028 generated from Auto-plan (Federal, Bank first; each state later), linking to the planner	High	Medium		Awareness plan, chat 100; scope (Federal+Bank or all states) is Lief's call			
-PTO-504	Release	2.1		Open	v2_3_features	Launch posts: Show HN, a dev.to post, AlternativeTo, Product Hunt, Reddit where allowed; drafted by Claude, posted by Lief	High	Low		Awareness plan, chat 100; launch as soon as possible			
-PTO-505	Release	2.1		Open	v2_3_features	Press pitch to the writers who covered PTO-maxxing (Fortune, Fast Company, Allwork), sent with the launch	Medium	Low		Awareness plan, chat 100; nothing sent without Lief's yes			
 PTO-506	Release	2.1		Open	v2_3_features	Open-source decision: license and a public repo, before or after the launch	Medium	Low		Awareness plan, chat 100; ties to his GitHub account or organization question			
-PTO-507	Release	2.1		Open	v2_3_features	Blog: a Blog entry in the menu and a /blog section on ptomaxxer.com that holds the content pages (PTO-503 first)	High	Medium		Lief, chat 100: 'Add a Blog to the menu.'			
 PTO-509	Release	2.1		Open	v2_3_features	Copycat watch: a scheduled search for sites re-hosting PTO Maxxer or its catalog, beside the data upkeep; findings reported, takedowns only on Lief's word	Medium	Low		Lief, chat 100			
+PTO-517	UX	2.1		Open	v2_3_features	Planned features: a greyed-out menu entry listing planned 2.x features, ahead of a review where Lief votes on what comes next	Medium	Low		Lief, chat 100: soon			
+PTO-518	UX	2.1		Open	v2_3_features	Favicon: PTO in green	Medium	Low		Lief, chat 100: soon			
+PTO-519	Release	2.1		Done	v2_3_features	Fonts: no typeface in use that is copyrighted or creates legal exposure	High	Low		Lief, chat 100: now			
 PTO-034	Release	2.2		Open	v2_3_features	PWA / TWA packaging	Low-Med	Medium	R7	Native rewrite not warranted	G8 Platform	Medium	Low-Med
 PTO-216	UX	2.2		Open	v2_3_features	Personal Reminders: a preloaded set of custom icons to choose from when adding a reminder day (cake for a birthday, heart for an anniversary, and the like)				Lief, chat 50	G6 Interaction	Low-Med	Low-Med
-PTO-312	UX	2.2		Open	v2_3_features	Calendar themes				Lief, chat 68	G7 Onboarding, accessibility and look	Low	Low-Med
-PTO-432	Calendar	2.3		Open	v2_3_features	The calendar shows several plans at the same time				Lief, chat 91	G3 Sharing and output		
+PTO-432	Calendar	2.2		Open	v2_3_features	The calendar shows several plans at the same time				Lief, chat 91	G3 Sharing and output		
+PTO-031	Release	2.3P		Open	v2_3_features	SEO package (robots, sitemap, JSON-LD, static FAQ, llms.txt)	High if published	Medium	R3	What AI engines can read and quote			
+PTO-503	Release	2.3P		Open	v2_3_features	Best-days-to-take-off pages: static HTML plans for 2027 and 2028 generated from Auto-plan (Federal, Bank first; each state later), linking to the planner	High	Medium		Awareness plan, chat 100; scope (Federal+Bank or all states) is Lief's call			
+PTO-504	Release	2.3P		Open	v2_3_features	Launch posts: Show HN, a dev.to post, AlternativeTo, Product Hunt, Reddit where allowed; drafted by Claude, posted by Lief	High	Low		Awareness plan, chat 100; launch as soon as possible			
+PTO-505	Release	2.3P		Open	v2_3_features	Press pitch to the writers who covered PTO-maxxing (Fortune, Fast Company, Allwork), sent with the launch	Medium	Low		Awareness plan, chat 100; nothing sent without Lief's yes			
+PTO-507	Release	2.3P		Open	v2_3_features	Blog: a Blog entry in the menu and a /blog section on ptomaxxer.com that holds the content pages (PTO-503 first)	High	Medium		Lief, chat 100: 'Add a Blog to the menu.'			
+PTO-511	Release	2.3P		Open	v2_3_features	Claude Explore: PTO Maxxer listed in claude.ai's public catalog of artifacts, if its rules allow	Medium	Low		Lief, chat 100			
+PTO-512	Release	2.3P		Open	v2_3_features	Blog: an introductory post on the genesis of PTO Maxxer that graciously acknowledges the similar sites	High	Low		Lief, chat 100: now			
+PTO-513	Release	2.3P		Open	v2_3_features	Thank-you notes: find the owners of similar sites and draft grateful emails acknowledging their influence, offering a link back	Medium	Low		Lief, chat 100: now; mindful of copyright claims			
+PTO-514	Release	2.3P		Open	v2_3_features	Social media: accounts and posts on TikTok, Instagram, Facebook, X, Mastodon and others worth it; influencers on employee support and wellness	Medium	Medium		Lief, chat 100: soon			
+PTO-515	Release	2.3P		Open	v2_3_features	Press, second list: outlets friendlier to workers (CNN and others) and employee-focused organizations	Medium	Low		Lief, chat 100: soon			
+PTO-516	Release	2.3P		Open	v2_3_features	Competitor search terms: what drives search traffic to the similar sites, and whether any buy paid search	Low	Low		Lief, chat 100			
 PTO-039	Planner	2.4		Open	v2_3_features	Event-aware breaks (build around chosen categories)	Med-High	Medium	C13c	Only idea that uses the 10k observance layer.	G2 Planner model	Medium	Med-High
+PTO-520	UX	2.4		Open	v2_3_features	Handwriting to text in the input fields: reminders, breaks and other free-text fields	Low	High		Lief, chat 100: 2.4 or later			
+PTO-521	UX	2.4		Open	v2_3_features	Icons and emoji: a catalog of free icons matched to hand-entered text (a cake for a birthday)	Low	Medium		Lief, chat 100: 2.4 or later			
 PTO-253	Maintenance	2.5		Open	v2_3_features	One rollover script: holiday rows, lead-in and lead-out, re-based calendarr list, dropped-year rows, on rows by rule				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md)	Flexible calendar	High	Medium
 PTO-257	Calendar	2.5		Open	v2_3_features	Dated curation rows (date, undate) and year-named events (Super Bowl) at a rollover: a list the procedure checks				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-13	Flexible calendar	Medium	Low
 PTO-366	Maintenance	2.5		Open	v2_3_features	PTO-122 E: one link checker - every event URL opened, the verified date written, a broken page flagged; at each build and on a schedule				Lief, chat 78: segment E. Used by C and F	G4 Rollover and data upkeep	Med-High	Low-Med
