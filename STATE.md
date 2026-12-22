@@ -31,7 +31,7 @@ history (git, `decisions/`, `docs/page-notes.md`), no row statuses (`python3 too
   stand-ins by the pattern of 2027 and 2028 (`mandated.tsv`).
 - PTO-212 (2.1): a PTO Maxxer menu of the page's own on calendar days and the Timeline, proposed in chat 91 (a page cannot add
   to the browser's menu). PTO-410 (2.1) changes Auto-plan, final for shipping, so its design is his. PTO-360: not yet (chat 90).
-- PTO-383's other linked events (its decisions file) were not ordered. The sweep runs only on his word. Closing 1.0 is his (the chat 75 review, `docs/reviews/project-review-1.0.md`, rows 328 to 344). The chat 78 triage values and the
+- PTO-383's other linked events (its decisions file) were not ordered. The sweep runs only on his word. The chat 78 triage values and the
   G9 rows wait on his sift.
 - Cloudflare (PTO-029, chat 77): RUM off, SPF and DMARC reject records, minimum TLS 1.2, CT monitoring to his account email, HSTS;
   notifications: DDoS attack, abuse report, Trust & Safety blocks. His checks after the v1.0.f deploy: both Print texts on the
