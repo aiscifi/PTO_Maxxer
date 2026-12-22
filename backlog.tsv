@@ -2,7 +2,7 @@ ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note	Group
 PTO-492	Maintenance	2.0R		Done	backlog	jsPDF 2.5.1 to 4.2.1; the PDF fallback run by hand after	Low	Low		Chat 98 review, S8			
 PTO-493	Maintenance	2.0R		Open	backlog	Named page cases for Open, Save As, .ics, CSV, the PDF, the plan picture and the planner's details	High	Medium		Chat 98 review, T2			
 PTO-494	Maintenance	2.0R		Open	backlog	A data pass in the commit hook on the tables as built; the four window-bound named cases made window-aware	High	Medium		Chat 98 review, T1			
-PTO-495	Maintenance	2.0R		Open	backlog	A linter in tools/tests/run; the ten unused symbols and the repeated key out	Low	Low		Chat 98 review, C1, C2			
+PTO-495	Maintenance	2.0R		Done	backlog	A linter in tools/tests/run; the ten unused symbols and the repeated key out	Low	Low		Chat 98 review, C1, C2			
 PTO-496	Release	2.0R		Open	backlog	About names the MIT License without the repository link until the repository opens (PTO-122)	Medium	Low		Chat 98 review, section 5; R1 of chat 75			
 PTO-035	Planner	2.1		Open	v2_3_features	Personal-date types + styling	Medium	Medium	S2	Birthday/anniversary/remembrance; quieter remembrance ring.	G6 Interaction	Low-Med	Medium
 PTO-150	Export	2.1		Open	v2_3_features	My plan PDF as a formatted plan with boxes and drawings	Medium	High		Lief, chat 30	G3 Sharing and output	Medium	Medium

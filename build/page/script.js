@@ -102,7 +102,6 @@ const wikiTheme = () => { const t = document.documentElement.dataset.theme; retu
 const themed = url => /^https:\/\/[a-z]+\.(m\.)?wikipedia\.org\//.test(url) ? url + (url.includes("?") ? "&" : "?") + `vectornightmode=${wikiTheme()}&minervanightmode=${wikiTheme()}` : url;
 // PTO-381: an outside page as the new-tab mark (#i-ext, the menu's Ko-fi mark)
 const extLink = (l, name) => `<a class="ext" href="${esc(themed(l.url))}" target="_blank" rel="noopener noreferrer" title="${esc(l.label)} (opens a new tab)" aria-label="${esc(name)}: ${esc(l.label)} (opens a new tab)"><svg class="i" aria-hidden="true"><use href="#i-ext"/></svg></a>`;
-const aLink = (l, text) => `<a href="${esc(themed(l.url))}" target="_blank" rel="noopener noreferrer" title="${esc(l.label)}">${text}</a>`;
 
 // ---------- state (the scenario on screen; kept by the scenarios section at the end) ----------
 const S = {
@@ -282,7 +281,6 @@ const floorI = () => ST !== null ? Math.max(ST, TODAY_I) : TODAY_I;   // PTO-460
 const showI = () => ST !== null ? Math.min(dayIndex(yearOf(ST), 0, 1), floorI()) : TODAY_I;
 const isWork = i => inRange(i) && !isPast(i) && !dayOff(i) && !PRE.has(i);
 const MINI = META.leadIn.i, MAXI = NDAYS + LEADOUT - 1;
-const viewOnly = i => !inRange(i) || isPast(i);
 function runAround(i, offFn) { let a = i, b = i; while (a - 1 >= MINI && offFn(a - 1)) a--; while (b + 1 <= MAXI && offFn(b + 1)) b++; return [a, b]; }
 const streakAround = i => runAround(i, isOff);
 // A part day goes when its day stops being a workday, is pre-approved or falls before the start; one that reaches the whole day is a whole PTO day.
@@ -806,7 +804,6 @@ const SXD = { name: "", a: "", b: "", pto: false, lv: false };   // PTO off unti
 let sxFocus = "";
 function renderMand() { for (const k of MSETS) $("mp-" + k).setAttribute("aria-pressed", mandOn(k)); }
 const LEAVE = "Leave";
-let schedSig = "week";
 const LOPEN = new Set();   // PTO-290: the Employer Holidays year folds open
 function renderSchedule() {
   renderMand();
@@ -833,7 +830,7 @@ function renderSchedule() {
   // PTO-274 (Lief, chat 61): the second week shows only on a two-week schedule; nothing is held for it. Other Shifts opens when the
   // schedule in use becomes one of its own (a click there, a plan or a load), so the pill in use is in view; otherwise it stays as left.
   $("week2").hidden = !two;
-  schedSig = rot ? rot.k : two ? "980" : "week";   // PTO-388 (Lief, chat 84): Other Shifts is a drop now; it opens on a click only (it opened on a change of schedule from PTO-274)
+  // PTO-388 (Lief, chat 84): Other Shifts is a drop now; it opens on a click only (it opened on a change of schedule from PTO-274)
   foldSay($("osh-l"), `<span class="ot">Other </span>Shifts`, two);   // Lief, chat 93
   $("sp-980").setAttribute("aria-pressed", two && !rot);
   for (const k in ROT) $("sp-" + k).setAttribute("aria-pressed", !!rot && rot.k === k);
@@ -1663,7 +1660,7 @@ function ladderFor(A) {
   return { core, L, R, rest, keep: A.keep, ev: !!A.ev };   // ev: an event's own PTO day is the break; the card shows it taken and its centre gives it back
 }
 // The break a ladder gives at left level l and right level r.
-function breakAt(lad, l, r) {
+function breakAt(lad, l, r) {   /* exported breakAt */   // the engine test calls it
   const a = l ? lad.L[l - 1] : null, b = r ? lad.R[r - 1] : null;
   const days = lad.core.days.concat(a ? a.days : [], b ? b.days : []).sort((x, y) => x - y);
   const start = a ? a.edge : lad.core.lo, end = b ? b.edge : lad.core.hi;
@@ -1888,7 +1885,7 @@ function sugCard(G, B) {
   // from its first own day to its last. Plain days off beyond its last day are its own, up to the next card; plain days off
   // before its first day are its own only when no card stands before them (they are that card's). Another card's PTO day or
   // block of days off is never counted.
-  const mine = new Set(G.p), isK = of[0] === "k";
+  const isK = of[0] === "k";
   const fig = (add, gone) => { const X = new Set(gone), M = new Set([...add, ...G.p.filter(k => !X.has(k))]), other = k => (PTO.has(k) && !M.has(k)) || (ANCBLK.has(k) && !(isK && k >= G.at && k <= G.to));
     let a = G.at, z = G.to; for (const k of M) { if (k < a) a = k; if (k > z) z = k; }
     { let k = a - 1; while (k >= MINI && regOff(k) && !other(k)) k--; if (!(k >= MINI && other(k))) a = k + 1; }
@@ -2027,7 +2024,7 @@ const AUTO_K = [["bal", "Balanced", "About half your days in weeks, the rest in 
 function autoDrop() { for (const i of [...HOLD.keys()]) if (autoTag(i)) letGo(i); }
 // I8: Undo ("Remove Auto-plan's days") puts back the days as they stood before the last run, while nothing has changed
 // since, and removes every day that is still Auto-tagged: the page is as it was before Auto-plan placed anything.
-let AUTOUNDO = null, AUTOCANDS = [];
+let AUTOUNDO = null, AUTOCANDS = [];   /* exported AUTOCANDS */   // the page test reads the offers
 const holdSig = () => JSON.stringify([holdRows(), [...PART].map(([i, p]) => [i, p.h, p.keep])]);
 function holdLoad(rows) { PTO.clear(); HOLD.clear();
   for (const r of rows) if (isWork(r[0])) put(r[0], { k: r[1], id: r[2] ?? undefined, a: !!r[3], s: r[4] ?? undefined }); }
@@ -2413,7 +2410,7 @@ function tlData(y, z = y, fl = showI()) {   // what one plan shows from year y t
   const yrs = new Map(); for (const k of S.renew ? pyLive().filter(k => pyA(k) < y1 && pyB(k) > y0) : YEARS.filter(k => k >= y && k <= z)) { const ub = BL[k], ut = loseSays(ub), bs = brk.filter(x => x.p.some(i => pyOf(i) === k)); yrs.set(k, { y: k, nm: pyName(k), a: pyA(k), rem: ub.rem, used: RN(ub.used + ub.pre), tot: RN(ub.rem + ub.used + ub.pre), n: bs.length, off: bs.reduce((n, x) => n + x.n, 0), free: free.filter(x => pyOf(x.a) === k).length, pto: nd(ptoDays().filter(i => pyOf(i) === k).reduce((n, i) => n + dayFrac(i), 0)),
     ub: ut && ub.day >= y0 && ub.day < y1 ? { i: ub.day, t: ut, s: loseAmt(ub), tip: `${useSays(k, ub)}. PTO on or before that day uses the carryover first.` } : null }); }
   return { y, z, y0, y1, brk, free, over: i => ov.has(i), yrs, cls, fr, pm, cum, hrs: S.hrs.on, show: v => numShow(v * hm), ubs: [...yrs.values()].map(q => q.ub).filter(Boolean),
-    part: [...PART.keys()].filter(i => !PTO.has(i) && i >= y0 && i < y1).map(i => [i, hrTxt(PART.get(i).h)]), marks: tlMarks(y0, y1), sel: i => brk.some(x => i >= x.a && i <= x.b), AC, free }; }
+    part: [...PART.keys()].filter(i => !PTO.has(i) && i >= y0 && i < y1).map(i => [i, hrTxt(PART.get(i).h)]), marks: tlMarks(y0, y1), sel: i => brk.some(x => i >= x.a && i <= x.b), AC }; }
 const moKey = i => { const d = dateOf(i); return d.getFullYear() * 12 + d.getMonth(); };
 // PTO-040 (Lief, chat 92): the plans the Timeline shows, each as tlData gives it: the one the page works on, with the others that are on beside it. Another plan's state is put in
 // place unseen, read, and the page's own put back, all before anything else runs; what was read is kept until that plan or the year changes.
@@ -2482,7 +2479,7 @@ function tlEven(c) { const all = q => [...c.querySelectorAll(".tlp")].map(p => p
 function tlDraw(still) {
   const v = $("tl-view"), Ds = TL.Ds = tlPlans(TL.y, TL.z), D = TL.D = Ds.find(x => x.k === SCN.cur), many = Ds.length > 1, { y, y0, y1 } = D; TL.y0 = y0; TL.y1 = y1; TL.a = y0; TL.b = y1 - 1; if (TL.r === null || TL.r < y0 || TL.r >= y1) TL.r = y0; TL.fy = tlFy(TL.r);   // the range alone, edge to edge: a break that runs over its end is cut there, its label keeps its dates (Lief, chat 92)
   const lo = tlMin(), hi = Math.max(lo, tlMax()); TL.P = TL.view === "y" ? lo : TL.view === "m" ? hi : TL.view === "3" ? Math.min(hi, Math.max(lo, tl3())) : Math.min(hi, Math.max(lo, TL.P)); const P = TL.P, X = TL.X = i => (i - TL.a) * P, W = X(TL.b + 1);
-  const ly = liveYears(), vw = TL.vw = v.clientWidth, c = $("tl-c"), bands = Ds.map((d, j) => tlBand(d, j, many, vw));
+  const vw = TL.vw = v.clientWidth, c = $("tl-c"), bands = Ds.map((d, j) => tlBand(d, j, many, vw));
   $("tl-pl").innerHTML = SCN.list.map((L, k) => { const on = SCN.on.has(k), n = esc(scnName(k)), t = on ? SCN.on.size > 1 ? `Turn ${n} off` : `${n} is the only plan on` : `Turn ${n} on too`; return `<button type="button" data-k="${k}" aria-pressed="${on}" title="${t}">${n}</button>`; }).join("");   // PTO-441 (Lief, chat 94): a plan on or off without Compare
   $("tl-3").setAttribute("aria-pressed", TL.view === "3" && hi > lo); $("tl-1").setAttribute("aria-pressed", P > hi - .01 && hi > lo); $("tl-12").setAttribute("aria-pressed", P < lo + .01); $("tl-in").disabled = P > hi - .01; $("tl-out").disabled = P < lo + .01;
   { const sx = v.scrollLeft, sy = v.scrollTop; c.innerHTML = bands.join(""); if (many) tlEven(c); TL.ph = Math.max(...[...c.children].map(e => e.offsetHeight)); v.scrollLeft = sx; v.scrollTop = sy; }
@@ -2566,7 +2563,7 @@ function setYr(on) { const m = document.querySelector(".main"); YR.want = on; if
   if (on) { if (TLON) setView(false); YR.top = m.scrollTop; YRON = true; hrPopShut(); $("key-b").getAttribute("aria-expanded") === "true" && $("key-b").click(); document.body.classList.add("yron"); $("yrsec").hidden = false; YR.y = null; paintVtog(); goPane0(); yrSync(); }
   else { yrOff(); paintVtog(); goPane0(); m.scrollTop = YR.top || 0; YR.top = null; } }
 function yrSync() { if (!YRON || YR.q) return; YR.q = requestAnimationFrame(() => { YR.q = 0; if (YRON) yrDraw(); }); }
-function yrDraw() { const ly = tlYears(); if (!ly.includes(YR.y)) YR.y = tlYear(); const y = YR.y, D = tlData(y), v = $("yr-v"), c = $("yr-c"), u = D.hrs ? "PTO Hours" : "PTO", n = D.brk.length;
+function yrDraw() { const ly = tlYears(); if (!ly.includes(YR.y)) YR.y = tlYear(); const y = YR.y, D = tlData(y), v = $("yr-v"), c = $("yr-c");
   $("yr-yp").innerHTML = ly.length > 1 ? ly.map(k => `<button type="button" data-y="${k}" aria-pressed="${k === y}">${k}</button>`).join("") : "";
   $("yr-nm").textContent = scnName(SCN.cur);
   $("yr-sum").innerHTML = tlFig(D);
@@ -3425,7 +3422,7 @@ function scnArm(on) {
   paintTabs();
 }
 function scnCopyTo(k) {
-  scnKeep(); const A = SCN.list[SCN.cur], from = scnName(SCN.cur), data = A.data ? JSON.parse(JSON.stringify(A.data)) : null;
+  scnKeep(); const A = SCN.list[SCN.cur], data = A.data ? JSON.parse(JSON.stringify(A.data)) : null;
   scnArm(false); SCN.cur = k; SCN.on = new Set([k]);   // PTO-240: plan k becomes the plan on screen before it is written, so the write keeps the copy
   try { applyScenario(data); } catch (e) { applyScenario(null); }
   scnKeep();   // PTO-308 (Lief, chat 66): no message; the plan on screen says it
