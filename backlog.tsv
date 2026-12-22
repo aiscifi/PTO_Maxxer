@@ -1,8 +1,6 @@
 ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note	Group	Prelim Value	Prelim Effort
 PTO-486	UX	2.0		In progress	backlog	Calendar: the break's green line one even line under a day marker, a reminder or a Blackout date; a day's dot clear of the line				Lief, chat 97; built without further input, on his word			
-PTO-487	Maintenance	2.0R		Done	backlog	Deploy guard: pto check holds site/index.html to the last line of deploys.tsv; a change under site/ only in a 'chore: deploy' commit with deploys.tsv	High	Low		Chat 98 review, S1			
 PTO-488	Maintenance	2.0R		Done	backlog	The offline mirror's hourly task runs from outside the clone, or runs git alone, so a commit cannot change what it runs	High	Low		Chat 98 review, S2			
-PTO-489	Export	2.0R		In progress	backlog	Google CSV cells made inert; a reminder's and a break's name from a plans file capped and cleaned; the .ics drops a carriage return	Medium	Low		Chat 98 review, S3, S4			
 PTO-490	UX	2.0R		Open	backlog	One line when the browser is not keeping the plans (storage refused or full)	Medium	Low		Chat 98 review, S5; STATE gap 6			
 PTO-491	Release	2.0R		Open	backlog	Hosting: _headers without interest-cohort; Network Error Logging off in Cloudflare (Lief's dashboard); a security.txt	Low	Low		Chat 98 review, S6, S7, S9			
 PTO-492	Maintenance	2.0R		Open	backlog	jsPDF 2.5.1 to 4.2.1; the PDF fallback run by hand after	Low	Low		Chat 98 review, S8			
@@ -496,6 +494,8 @@ PTO-482	UX	2.0		Done	closed	Events, Day details: chevrons either side step one d
 PTO-483	UX	2.0		Done	closed	Events shown on the calendar and the Timeline while several plans are selected				Lief, chat 97			
 PTO-484	UX	2.0		Done	closed	Timeline: zoom in to a single month				Lief, chat 97			
 PTO-485	UX	2.0		Done	closed	Timeline: the 3 Months pill reads Quarter; a Month pill				Lief, chat 97			
+PTO-487	Maintenance	2.0R		Done	closed	Deploy guard: pto check holds site/index.html to the last line of deploys.tsv; a change under site/ only in a 'chore: deploy' commit with deploys.tsv	High	Low		Chat 98 review, S1			
+PTO-489	Export	2.0R		Done	closed	Google CSV cells made inert; a reminder's and a break's name from a plans file capped and cleaned; the .ics drops a carriage return	Medium	Low		Chat 98 review, S3, S4			
 PTO-056	UX	2.1		Merged	closed	Optional guided first-run path over the dense grid	Low-Med	Medium	NEW8	Merged into PTO-299 (Help Menu), Lief, chat 94	G7 Onboarding, accessibility and look	Medium	Medium
 PTO-X01	Planner	-		Rejected	closed	Import personal dates from Google Contacts / Calendar			C12b	Lief, chat 6.			
 PTO-X02	Export	-		Rejected	closed	CSV download of the request			C14b	Lief, chat 6.			
