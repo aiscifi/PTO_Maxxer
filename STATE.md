@@ -2,7 +2,7 @@
 
 State only: what is live, where the work stands, what waits on Lief, what is known to be missing. No rules (`CLAUDE.md`), no
 history (git, `decisions/`, `docs/page-notes.md`), no row statuses (`python3 tools/pto orient`). Brought level after every publish;
-`pto check` caps it at 60 lines. Last updated: 12/22/2026, chat 100 (v2.0.65 published and deployed).
+`pto check` caps it at 60 lines. Last updated: 12/22/2026, at the close of chat 100 (v2.0.65 published and deployed).
 
 ## The live page
 
@@ -30,12 +30,12 @@ history (git, `decisions/`, `docs/page-notes.md`), no row statuses (`python3 too
 
 ## Waiting on Lief
 
-- Each waiting item is an open row at 2.1 or later, decided as the 2.x work reaches it (chat 99): PTO-031 (his Rich Results
-  and Search Console check; llms.txt's 'verified' and 'set'), PTO-212 (the page's own menu, chat 91), PTO-410 (Auto-plan, his
+- Each waiting item is an open row at 2.1 or later, decided as the 2.x work reaches it (chat 99): PTO-212 (the page's own menu, chat 91), PTO-410 (Auto-plan, his
   design), PTO-498 (chat 78 triage), PTO-499 (PTO-383's other linked events), PTO-500 (PTO Maxxer's own Reset), PTO-501 (the
   0.8 external review's steps), PTO-502 (lead-in greying), PTO-253 (2.5, the rollover script; next move 01/01/2028; 2029's
   Teaching breaks are stand-ins), PTO-356 to 360 (3.0, monetization; 360 not yet, chat 90). The sweep runs only on his word.
-- His review: `docs/launch/drafts.md` (three posts, Show HN, Axios and press pitches). Deploy only when he says deploy. Cloudflare as set in PTO-029 (chat 77), NEL off since chat 99.
+- His review: `docs/launch/drafts.md` (three posts, Show HN, Axios and press pitches); the Axios pitch goes first, this
+  week. The 2.3P rows (promotion, 503 to 516) run beside 2.1; the 2.1 rows wait on his order. Deploy only when he says deploy. Cloudflare as set in PTO-029 (chat 77), NEL off since chat 99.
 
 ## Known gaps
 
