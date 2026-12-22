@@ -1359,6 +1359,14 @@ function renderPersonal() { foldSay($("ref-l"), `Remind<span class="lw">ers</spa
 
 }
 const persErr = (msg, el) => { $("pers-err").textContent = msg; if (el) { el.setAttribute("aria-invalid", "true"); el.focus(); } };
+// PTO-194 (Lief, chat 41 and 102): the label completes Birthday or Anniversary as it is typed: a typed B fills in Birthday, the
+// part not typed selected, so the next letter replaces it and Backspace takes it away. Only on a typed letter, never on a deletion.
+{ const nm = $("pers-name"), W = nm.dataset.words.split("|");
+  const fill = () => { const v = nm.value, c = nm.selectionStart; if (!v || c !== v.length || nm.selectionEnd !== c) return;
+    const w = W.find(w => w.length > v.length && w.toLowerCase().startsWith(v.toLowerCase())); if (!w) return;
+    nm.value = w; nm.setSelectionRange(v.length, w.length); };
+  nm.addEventListener("input", ev => { if (ev.inputType === "insertText" && !ev.isComposing) fill(); });
+  nm.addEventListener("compositionend", () => setTimeout(fill, 0)); }
 maskOn($("pers-date")); $("pers-date").addEventListener("input", ev => { ev.target.removeAttribute("aria-invalid"); $("pers-err").textContent = ""; });
 $("pers-form").addEventListener("submit", ev => {
   ev.preventDefault(); const d = $("pers-date"), nm = $("pers-name"), v = persValid(d.value);

@@ -378,6 +378,13 @@ const CASES = {
     T.reset(); for (const x of ["04/05", "04/06", "04/07", "04/08", "04/09", "05/03", "05/04", "05/05", "05/06", "05/07", "06/08", "06/09"]) T.click(d(x + "/2027")); const D = tlData(2027), days = D.brk.flatMap(x => x.od);
     eq("twelve days on ten: the last two", days, [d("06/08/2027"), d("06/09/2027")]); eq("only that break is marked", D.brk.map(x => x.over), [false, false, true]); eq("the year's figures", [D.yrs.get(2027).pto, D.yrs.get(2027).off, D.brk.length], [12, D.brk.reduce((n, x) => n + x.n, 0), 3]);
     T.reset(); T.auto("week"); const x = tlData(2027).brk.pop(); eq("a break titled by its month reads its holidays", [brkTitle(x), x.title], ["December-January Break", "Christmas + New Year's"]); T.reset(); return F; },  // PTO-493 (chat 99): the files the page makes and reads. blobSave is where every file leaves the page (offer, diskSave), so the
+  "R1 (PTO-194) the reminder's label completes Birthday and Anniversary as a letter is typed, not on a deletion": () => {
+    const nm = document.getElementById("pers-name"), type = t => { const v = nm.value.slice(0, nm.selectionStart) + t; nm.value = v; nm.setSelectionRange(v.length, v.length); nm.dispatchEvent(new InputEvent("input", { inputType: "insertText", data: t })); }, got = () => [nm.value, nm.selectionStart, nm.selectionEnd];
+    nm.value = ""; type("b"); eq("b fills Birthday, the rest selected", got(), ["Birthday", 1, 8]);
+    type("o"); eq("a letter that leaves the word stops it (the B stays capital)", got(), ["Bo", 2, 2]);
+    nm.value = ""; type("A"); type("n"); eq("An keeps Anniversary", got(), ["Anniversary", 2, 11]);
+    nm.value = "Bi"; nm.setSelectionRange(2, 2); nm.dispatchEvent(new InputEvent("input", { inputType: "deleteContentBackward" })); eq("no fill on a deletion", got(), ["Bi", 2, 2]);
+    nm.value = ""; type("Birthday"); eq("the whole word stands", got(), ["Birthday", 8, 8]); nm.value = ""; return F; },
   // cases take the file there; nothing is downloaded. No value below is a rule of docs/pto-rules.md: they are the file formats.
   "F1 (PTO-493) Save As then Open reads back the same plan; a file that is not plans, or plans of other years, says why and opens nothing": async () => {
     const $ = id => document.getElementById(id), got = [], was = blobSave, pk = window.showSaveFilePicker, wait = async c => { for (let k = 0; k < 40 && !c(); k++) await new Promise(r => setTimeout(r, 25)); };
