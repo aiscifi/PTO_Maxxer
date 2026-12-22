@@ -2,7 +2,7 @@
 
 State only: what is live, where the work stands, what waits on Lief, what is known to be missing. No rules (`CLAUDE.md`), no
 history (git, `decisions/`, `docs/page-notes.md`), no row statuses (`python3 tools/pto orient`). Brought level after every publish;
-`pto check` caps it at 60 lines. Last updated: 12/22/2026, chat 102 (v2.1.c published and deployed).
+`pto check` caps it at 60 lines. Last updated: 12/22/2026, at the close of chat 102 (v2.1.c published and deployed).
 
 ## The live page
 
@@ -17,7 +17,7 @@ history (git, `decisions/`, `docs/page-notes.md`), no row statuses (`python3 too
 1. Versions 2.0 and 2.0R are done (chat 99). Chat 100: the marketing go-live. Promotion rows are **2.3P**, worked in parallel
    (`pto` accepts N.NP); `docs/launch/go-live.md` is the checklist, `drafts.md` the posts and pitches for his review. v2.0.65
    carries his title, descriptions, FAQ and llms.txt; the repo is public under PolyForm Noncommercial / CC BY-NC, GitHub set
-   up (PTO-506). The 2.1 rows run in his order (Order column, chat 102): 518, 502, 517, 194, 213, 239 closed; 212 built (v2.1.c), his review; 429, 299, 150, 312 next on his word; 500, 410, 498, 499, 501 held after them. PTO-035 rejected.
+   up (PTO-506). The 2.1 rows run in his order (Order column, chat 102): 518, 502, 517, 194, 212, 213, 239 closed (v2.1.c); 429, 299, 150, 312 next on his word (PTO-435 has no order); the Planned Features list (PTO-517) stays shut until he vets it; 500, 410, 498, 499, 501 held after them. PTO-035 rejected.
 2. The chat 98 review (`docs/reviews/project-review-2.0.md`) is worked; its G1 to G3 ruled in chat 99. Its scripts:
    `docs/reviews/review-2.0-exp/` (`PTO_SITE_DIR` points them at a build).
 3. The page opens in Basic on a first visit (PTO-434), then in the mode last chosen (`MODE_KEY`). The page test runs in Advanced
