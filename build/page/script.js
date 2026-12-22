@@ -2952,7 +2952,7 @@ $("theme").addEventListener("click", () => { ROOT.dataset.theme = isDark() ? "li
   // PTO-047 (Lief, chat 83): Print opens its three entries under it, in the list; a keyboard lands on the first
 
   // PTO-374 (Lief, chat 79): Contact & Privacy and About open under their entry; one at a time; the entry keeps the focus and closes it
-  const PANES = ["menu-priv", "menu-about", "menu-plan"];   // PTO-517: Planned Features
+  const PANES = ["menu-priv", "menu-about"];   // PTO-517: Planned Features ("menu-plan") joins when Lief has vetted its list
   const pane = (id, on) => { const b = $(id), p = $(id + "-p"); p.hidden = !on; b.setAttribute("aria-expanded", on); };
   const panesShut = () => PANES.forEach(id => pane(id, false));
   const shut = focus => { if (M.hidden) return; M.hidden = true; B.setAttribute("aria-expanded", "false"); panesShut(); if (focus) B.focus(); };
