@@ -94,9 +94,11 @@ not a git tag. The tags up to `v0.4.g` still exist on Lief's disk and are all in
 ## The offline mirror
 
 `Downloads\PTO_Maxxer` is kept level by a Windows scheduled task, "PTO_Maxxer mirror pull", which runs
-`tools/mirror/mirror.cmd pull` every hour through `hidden.vbs` (no window). It fast-forwards only, never
+`mirror.cmd pull` every hour through `hidden.vbs` (no window). It fast-forwards only, never
 prompts, and writes its last result to `out\mirror.log` on that disk. A session never touches the mirror.
-Set up once by double-clicking `tools\mirror\mirror.cmd`; `mirror.cmd remove` deletes the task.
+Set up by double-clicking `tools\mirror\mirror.cmd`: it copies the two files to `%LOCALAPPDATA%\PTO_Maxxer_mirror`
+and points the task at the copies (PTO-488), so a commit to either file runs on that computer only after install is run
+again by hand. `mirror.cmd remove` deletes the task.
 
 ## One thread (since chat 33, 11/21/2026)
 
