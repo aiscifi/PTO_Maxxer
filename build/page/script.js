@@ -1338,7 +1338,6 @@ const persDays = p => p.ev.map(([i]) => i);
 const persWork = p => persDays(p).filter(isWork);
 const persOn = p => { const w = persWork(p); return w.length > 0 && w.every(i => PTO.has(i)); };   // D2: PTO on its workday is its own day
 // PTO-097: Clear has something to do when either pill is off its resting state.
-const persDirty = p => p.mode === "rec" || persDays(p).some(i => PTO.has(i));
 // A reminder's PTO days, and any bridge taken from its own card, live and die with the anchor
 // (Lief, chat 10). Cards are keyed per OCCURRENCE -- "p:<id>:<day>" -- so a recurring reminder has
 // one card per year; this drops what every one of them holds.
@@ -1357,9 +1356,9 @@ function persPtoBtn(p) {
   return `<button type="button" class="ptoadd${on ? " on" : ""}" data-id="${p.id}"${w.length ? "" : " disabled"} aria-pressed="${on}" title="${esc(tip)}" aria-label="${esc(tip)}">PTO</button>`;
 }
 function renderPersonal() { foldSay($("ref-l"), `Remind<span class="lw">ers</span>`, PERS.length > 0);
-  $("pers-list").innerHTML = PERS.filter(persShown).map(p => { const idle = !persDirty(p), clr = idle ? "Nothing to clear." : "Clear: PTO off, and back to " + persY(p.m, p.d) + " only";
+  $("pers-list").innerHTML = PERS.filter(persShown).map(p => {   // PTO-497 (Lief, chat 99): no Clear pill (PTO-097, chat 19, until v2.0.61)
     return `<li><div class="pl1"><button type="button" class="pd" data-id="${p.id}" title="Show on the calendar">${MSH[p.m - 1]} ${p.d}</button><button type="button" class="pn" data-id="${p.id}" title="${esc(p.name)}">${esc(p.name)}</button><button type="button" class="x" data-id="${p.id}" aria-label="Remove ${esc(p.name)}" title="Remove">×</button></div>`
-      + `<div class="pl2">${persPtoBtn(p)}<button type="button" class="rep${p.mode === "rec" ? " yr" : ""}" data-id="${p.id}" aria-label="${esc(modeAria(p.mode))}. Change" title="Click to change">Recurring</button><button type="button" class="clr" data-id="${p.id}" title="${esc(clr)}" aria-label="${esc(clr)}">Clear</button></div></li>`; }).join("");
+      + `<div class="pl2">${persPtoBtn(p)}<button type="button" class="rep${p.mode === "rec" ? " yr" : ""}" data-id="${p.id}" aria-label="${esc(modeAria(p.mode))}. Change" title="Click to change">Recurring</button></div></li>`; }).join("");
 
 }
 const persErr = (msg, el) => { $("pers-err").textContent = msg; if (el) { el.setAttribute("aria-invalid", "true"); el.focus(); } };
@@ -1393,14 +1392,6 @@ $("pers-list").addEventListener("click", ev => {
     selDay = w[0];                                          // the highlighted day moves to the reminder
     ptoChanged(); $("pers-list").querySelector(`.ptoadd[data-id="${p.id}"]`)?.focus();
     see(CELLS.get(w[0]), { block: "center", behavior: "smooth" }); return; }
-  // PTO-097 (Lief, chat 19): Clear resets both pills -- PTO off, Recurring back to its resting state.
-  // It gives back what switching PTO off gives back (the days and any bridge from its own group); the
-  // reminder itself stays.
-  if (b.classList.contains("clr")) { if (!persDirty(p)) return;
-    for (const [i] of p.ev) persLet(p, i);
-    unplace(p); p.mode = oneMode(persY(p.m, p.d)); place(p);
-    ptoChanged(); filtersChanged();
-    $("pers-list").querySelector(`.clr[data-id="${p.id}"]`)?.focus(); return; }
   if (b.classList.contains("rep")) { const was = p.ev.map(([i]) => i), wasOn = persOn(p);
     unplace(p); p.mode = p.mode === "rec" ? oneMode(persY(p.m, p.d)) : "rec"; place(p);
     const now = new Set(p.ev.map(([i]) => i));
