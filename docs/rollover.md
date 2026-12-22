@@ -12,6 +12,9 @@ years: old base 2027, new base 2028, new last year 2029. The record of the run i
 (6,646 and 6,599); 2029 has 6,585. The page now holds this year and two more, which is its limit (PTO-260). **The next move is on
 01/01/2028: drop 2027 (steps 7 to 12) and add 2030 (steps 1 to 6).**
 
+**security.txt (PTO-491) expires.** `build/static/.well-known/security.txt` carries `Expires`, set less than a year ahead (RFC 9116).
+Each December, before it passes, move it a year on and deploy; it is not tied to the window.
+
 **calendarr errs.** In 2029 it had Black Friday and Red Nose Day a week late. Compare each moved entry's weekday and week with the
 years before; a wrong one is corrected by a `date` row in `curation.tsv`, not in the moves file.
 
