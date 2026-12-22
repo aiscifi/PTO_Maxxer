@@ -2,7 +2,7 @@
 
 State only: what is live, where the work stands, what waits on Lief, what is known to be missing. No rules (`CLAUDE.md`), no
 history (git, `decisions/`), no row statuses (`python3 tools/pto orient`). Brought level after every publish; `pto check` caps
-it at 60 lines. Last updated: 12/21/2026, chat 96 (v2.0.55, published and deployed).
+it at 60 lines. Last updated: 12/21/2026, at the close of chat 96 (v2.0.55, published and deployed).
 
 ## The live page
 
@@ -57,4 +57,4 @@ Behind these: steps 2 to 12 of `docs/reviews/external-review-0.8.md` and its eig
    the Events lists' look, the icons, the Advanced fold, the menu windows (Open's Confirm), the menu's Privacy and About panes, Blackout Dates' rows and pills, the Resets' confirm, the phone's opening pane, accrual, the request texts, the layout, the Timeline's drawing and zoom, or Day details' source links and About's Attributions (the frozen block has no META.att or attr); chat 76 checked its builds with real clicks only.
 4. `docs/layout.md`, `public-release.md`, `build.md`, `data-tables.md`, `what-it-is.md` and `competitors.md` date from chat 13;
    correct one when it is next touched. `data-tables.md` lists neither the `auto_*` settings nor the `holiday` rows of `icons.tsv`.
-5. The two-icon cell on 10/11/2027 is cut at the edge, left on his word. 6. No notice tells a visitor when the browser refuses storage (it went with About's Your Data, v1.1.e); plans then last until the page closes. 7. 2029: 81 sports dates are projected, four meteor peaks are computed until the IMO publishes, and North and South Carolina's Christmas days are by pattern.
+5. The two-icon cell on 10/11/2027 is cut at the edge, left on his word. 6. No notice tells a visitor when the browser refuses storage (it went with About's Your Data, v1.1.e); plans then last until the page closes. 7. 2029: 81 sports dates are projected, four meteor peaks are computed until the IMO publishes, and North and South Carolina's Christmas days are by pattern. 8. The greyed look of the lead-in and lead-out days (Dec 31, Jan 1 of a year not shown) has been lost since v1.0.d (chat 77: its code ended up in a comment); only a Custom Range greys days. Not put to Lief as a row. 9. PTO accrued on a fiscal year is counted by the calendar year (his decision, chat 96: Fiscal Start is not offered with accruals); the code of In Hand stands unused (`docs/page-notes.md`, v2.0.55).
