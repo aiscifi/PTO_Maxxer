@@ -26,7 +26,7 @@ history (git, `decisions/`, `docs/page-notes.md`), no row statuses (`python3 too
 
 ## Waiting on Lief
 
-- PTO-491: NEL is off (checked); the deploy that carries its files waits on his word. From the chat 98 review, offered and not ruled: deploy only on his acceptance of a label (G1); the waiting items below ruled or rejected in one sitting (G3); PTO-488 and PTO-491 each need a step of his own (the task on his computer, the Cloudflare dashboard).
+- PTO-491: NEL is off (checked); the deploy that carries its files waits on his word. From the chat 98 review, offered and not ruled: deploy only on his acceptance of a label (G1); the waiting items below ruled or rejected in one sitting (G3).
 - PTO-253 (2.5): the rollover script; the next move, 2027 out and 2030 in, falls on 01/01/2028. The Teaching breaks of 2029 are
   stand-ins by the pattern of 2027 and 2028 (`mandated.tsv`).
 - PTO-212 (2.1): a PTO Maxxer menu of the page's own on calendar days and the Timeline, proposed in chat 91 (a page cannot add
