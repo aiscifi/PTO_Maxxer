@@ -2,7 +2,7 @@
 
 State only: what is live, where the work stands, what waits on Lief, what is known to be missing. No rules (`CLAUDE.md`), no
 history (git, `decisions/`, `docs/page-notes.md`), no row statuses (`python3 tools/pto orient`). Brought level after every publish;
-`pto check` caps it at 60 lines. Last updated: 12/22/2026, at the close of chat 102 (v2.1.c published and deployed).
+`pto check` caps it at 60 lines. Last updated: 12/22/2026, at the close of chat 101 (v2.3.c published and deployed; chat 102 closed before it).
 
 ## The live page
 
