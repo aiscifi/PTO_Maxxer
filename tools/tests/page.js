@@ -28,14 +28,14 @@ const CASES = {
   "P1 (PTO-193) an event promoted on Wed 01/06 (Lief's sequence 3)": () => {
     T.reset(); is("0", ny, NY0); is("0", w, null); band("0", ny, null); inv("0");
     T.stepAt(W.id, w); eq("1 Day details", T.word(W.id, w), "Calendar"); eq("1 PTO", T.pto(), ""); is("1", w, null); inv("1");
-    T.stepAt(W.id, w); eq("2 Day details", T.word(W.id, w), "Maxxer"); eq("2 PTO", T.pto(), "01/06"); eq("2 Selected", T.selected(), 1); eq("2 PTO Requests", T.requests(), "1"); is("2", w, ONE); is("2", ny, NY0); band("2", ny, null); band("2", w, null);
+    T.stepAt(W.id, w); eq("2 Day details", T.word(W.id, w), "Planner"); eq("2 PTO", T.pto(), "01/06"); eq("2 Selected", T.selected(), 1); eq("2 PTO Requests", T.requests(), "1"); is("2", w, ONE); is("2", ny, NY0); band("2", ny, null); band("2", w, null);
     eq("2 forward chevrons of the New Year's card", T.pipsN(T.card(ny), "R"), 1); eq("2 that chevron", T.pipSays(T.card(ny), "R", 1), "Take Jan 1 - Jan 5, 5 days off, 2 PTO days"); inv("2");
     let ids = T.ids(); nyR1(); eq("3 PTO", T.pto(), "01/04 01/05 01/06"); is("3", ny, NY5); eq("3 New Year's has no further forward chevron", T.pipsN(T.card(ny), "R"), 1); is("3", w, ONE); eq("3 the event's card: back chevrons", T.pipsN(T.card(w), "L"), 0); eq("3 the event's card: forward chevrons", T.pipsN(T.card(w), "R"), 2);
     band("3", ny, B6); eq("3 one band", T.band(ny).title === T.band(w).title && /^New Year's \+ /.test(T.band(ny).title), true); eq("3 PTO Requests", T.requests(), "3"); eq("3 the request has the band's title", reqTitle(), T.band(ny).title); kept("3", ids); inv("3");
     ids = T.ids(); wR1(); eq("4 PTO", T.pto(), "01/04 01/05 01/06 01/07 01/08"); is("4", w, FIVE); is("4", ny, NY5); band("4", ny, B10); eq("4 PTO Requests", T.requests(), "5"); kept("4", ids); inv("4");
-    ids = T.ids(); T.centre(T.card(ny)); eq("5 PTO", T.pto(), "01/06 01/07 01/08"); is("5", ny, NY0); is("5", w, FIVE); eq("5 the event's card: back chevrons", T.pipsN(T.card(w), "L"), 1); band("5", ny, null); band("5", w, null); eq("5 Day details", T.word(W.id, w), "Maxxer"); kept("5", ids); inv("5");
+    ids = T.ids(); T.centre(T.card(ny)); eq("5 PTO", T.pto(), "01/06 01/07 01/08"); is("5", ny, NY0); is("5", w, FIVE); eq("5 the event's card: back chevrons", T.pipsN(T.card(w), "L"), 1); band("5", ny, null); band("5", w, null); eq("5 Day details", T.word(W.id, w), "Planner"); kept("5", ids); inv("5");
     ids = T.ids(); T.centre(T.card(w)); eq("6 PTO", T.pto(), ""); eq("6 Selected", T.selected(), 0); eq("6 PTO Requests", T.requests(), ""); is("6", ny, NY0); is("6", w, ATREST); eq("6 Day details", T.word(W.id, w), "Calendar"); kept("6", ids); inv("6");
-    T.centre(T.card(w)); eq("7 PTO", T.pto(), "01/06"); eq("7 Day details", T.word(W.id, w), "Maxxer"); is("7", w, ONE); is("7", ny, NY0); inv("7");
+    T.centre(T.card(w)); eq("7 PTO", T.pto(), "01/06"); eq("7 Day details", T.word(W.id, w), "Planner"); is("7", w, ONE); is("7", ny, NY0); inv("7");
     T.click(w); eq("8 PTO", T.pto(), ""); eq("8 Day details", T.word(W.id, w), "Calendar"); is("8", w, null); inv("8");
     T.click(w); eq("9 PTO", T.pto(), "01/06"); eq("9 kind", T.holder(w), "h"); is("9", w, ONE); eq("9 Day details", T.word(W.id, w), "Calendar"); inv("9");
     return F; },
@@ -68,7 +68,7 @@ const CASES = {
     T.reset(); promote(); nyR1(); band("setup", ny, B6);
     let ids = T.ids(); T.centre(T.card(w)); eq("the event's centre, PTO", T.pto(), "01/04 01/05"); is("the event's centre", ny, NY5); is("the event's centre", w, ATREST); band("the event's centre", ny, null); eq("the event's centre, Day details", T.word(W.id, w), "Calendar"); kept("the event's centre", ids); inv("the event's centre");
     T.centre(T.card(w)); eq("the event's centre again, PTO", T.pto(), "01/04 01/05 01/06"); is("the event's centre again", w, ONE); inv("the event's centre again");
-    T.reset(); promote(); nyR1(); ids = T.ids(); T.centre(T.card(ny)); eq("the holiday's centre, PTO", T.pto(), "01/06"); is("the holiday's centre", ny, NY0); is("the holiday's centre", w, ONE); eq("the holiday's centre, Day details", T.word(W.id, w), "Maxxer"); kept("the holiday's centre", ids); inv("the holiday's centre");
+    T.reset(); promote(); nyR1(); ids = T.ids(); T.centre(T.card(ny)); eq("the holiday's centre, PTO", T.pto(), "01/06"); is("the holiday's centre", ny, NY0); is("the holiday's centre", w, ONE); eq("the holiday's centre, Day details", T.word(W.id, w), "Planner"); kept("the holiday's centre", ids); inv("the holiday's centre");
     T.centre(T.card(ny)); eq("the holiday's centre with nothing bought, PTO", T.pto(), "01/06"); inv("the holiday's centre with nothing bought");
     return F; },
   "P5 (PTO-197) a card reads its own days; the band and the request read the break": () => {
@@ -146,9 +146,9 @@ const CASES = {
   "N6b (E5, PTO-255) an On Planner event with a workday in one year and a day off in the other": () => {
     T.reset(); $("pk-bank").click(); const ev = n => [...BY_ID.values()].find(e => e.n === n && e.t0 === 2), ce = ev("Christmas Eve"), nye = ev("New Year's Eve"), a = T.day("12/24/2027"), b = T.day("12/31/2027"), h = BANK.find(x => x.i === a);
     eq("Bank, Christmas Eve", T.word(ce.id, a), "Calendar"); eq("Bank, New Year's Eve", T.word(nye.id, b), "Calendar"); eq("Bank, PTO", T.pto(), "");
-    T.holiday(h.id, true); eq("Christmas (observed) ticked, Christmas Eve", T.word(ce.id, a), "Maxxer"); T.holiday(h.id, false);
-    T.stepAt(ce.id, a); eq("stepped, Christmas Eve", T.word(ce.id, a), "Maxxer"); eq("stepped, PTO", T.pto(), "12/24");
-    T.reset(); eq("Federal, Christmas Eve", T.word(ce.id, a), "Maxxer"); eq("Federal, PTO", T.pto(), "");
+    T.holiday(h.id, true); eq("Christmas (observed) ticked, Christmas Eve", T.word(ce.id, a), "Planner"); T.holiday(h.id, false);
+    T.stepAt(ce.id, a); eq("stepped, Christmas Eve", T.word(ce.id, a), "Planner"); eq("stepped, PTO", T.pto(), "12/24");
+    T.reset(); eq("Federal, Christmas Eve", T.word(ce.id, a), "Planner"); eq("Federal, PTO", T.pto(), "");
     inv("");
     return F; },
   "N7 (E7) a US holiday through Off, On Calendar and On Planner; the centre; the calendar": () => {
@@ -156,7 +156,7 @@ const CASES = {
     const step = () => { if (!document.querySelector(`#tree .sel-list .row[data-k="${key}"]`)) $("cat-us-hol").click(); const b = () => document.querySelector(`#tree .sel-list .row[data-k="${key}"]`); b().click(); };
     const word = () => { const b = document.querySelector(`#tree .sel-list .row[data-k="${key}"]`); return b ? b.querySelector(".stw").textContent : null; };   // PTO-382: the row's hover text is its tags; the state is the word
     eq("start", word() || "Holiday", "Holiday"); step(); eq("Off", word(), "Off"); eq("Off, a workday", isWork(mlk), true); step(); eq("On Calendar", word(), "Calendar"); eq("On Calendar, PTO", T.pto(), "");
-    step(); eq("On Planner", word(), "Maxxer"); eq("On Planner, PTO", T.pto(), "01/18"); is("On Planner", mlk, M1); inv("On Planner");
+    step(); eq("On Planner", word(), "Planner"); eq("On Planner, PTO", T.pto(), "01/18"); is("On Planner", mlk, M1); inv("On Planner");
     T.centre(T.card(mlk)); eq("centre, PTO", T.pto(), ""); is("centre", mlk, { on: false, rest: true }); inv("centre");
     T.click(mlk); eq("calendar, PTO", T.pto(), "01/18"); is("calendar", mlk, M1); inv("calendar");
     T.click(mlk); eq("calendar again, PTO", T.pto(), ""); renderTree(); eq("calendar again", word(), "Calendar"); eq("calendar again, cards at rest for 01/18", SUGS.filter(G => G.rest && G.own.includes(mlk)).length, 0); inv("calendar again");
@@ -319,10 +319,10 @@ const CASES = {
   "M3 (PTO-438, PTO-048) a click on the Timeline takes the day under the line as PTO and the next gives it back; the plan's line names the day; a holiday outside every break has a color of its own": async () => {
     T.reset(); for (const e of document.querySelectorAll(".strip details:has(> .drop)[open]")) e.open = false;   // a drop an earlier case left open would lie over the Timeline
     const $ = id => document.getElementById(id), fr = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))), v = $("tl-view"), on = x => { TL.mx = null; TL.r = d(x); tlRead(); return $("tl-names").textContent; };
-    const hit = dy => { const q = v.getBoundingClientRect(); v.dispatchEvent(new MouseEvent("click", { bubbles: true, clientX: q.left + 200, clientY: q.top + dy })); }, un = () => $("tl-c").querySelectorAll(".tlday.h.un").length; $("vw-tl").click(); await fr(); const n = un();
-    on("05/28/2027"); hit(v.clientHeight - 30); await fr(); eq("taken, and in PTO Maxxer", [PTO.has(d("05/28/2027")), $("used2027").textContent, $("tl-c").querySelectorAll(".tlb").length, document.querySelectorAll(".sug.on").length > 0], [true, "1", 1, true]); eq("Memorial Day is in a break now", un(), n - 1);
-    eq("names", [on("05/31/2027"), $("tl-names").querySelectorAll(".un").length, on("09/06/2027"), $("tl-names").querySelectorAll(".un").length, on("09/07/2027")], ["Memorial Day", 0, "Labor Day", 1, ""]); on("05/28/2027"); hit(45); await fr(); eq("not from a plan's line", PTO.size, 1); hit(v.clientHeight - 30); await fr(); eq("given back", [PTO.size, un()], [0, n]);
-    on("05/29/2027"); hit(v.clientHeight - 30); await fr(); eq("a Saturday is only selected, as on the calendar", [PTO.size, selDay], [0, d("05/29/2027")]); $("vw-cal").click(); T.reset(); return F; },
+    const hit = dy => { const q = v.getBoundingClientRect(); v.dispatchEvent(new MouseEvent("click", { bubbles: true, clientX: q.left + 200, clientY: q.top + dy })); }, un = () => $("tl-c").querySelectorAll(".tlday.h.un").length; $("vw-tl").click(); await fr(); const n = un();   // PTO-478 (chat 97): the months' names stand at the foot, TL_MO high; a track is pressed above them, the plan's line at the top
+    on("05/28/2027"); hit(v.clientHeight - 30 - TL_MO); await fr(); eq("taken, and in PTO Maxxer", [PTO.has(d("05/28/2027")), $("used2027").textContent, $("tl-c").querySelectorAll(".tlb").length, document.querySelectorAll(".sug.on").length > 0], [true, "1", 1, true]); eq("Memorial Day is in a break now", un(), n - 1);
+    eq("names", [on("05/31/2027"), $("tl-names").querySelectorAll(".un").length, on("09/06/2027"), $("tl-names").querySelectorAll(".un").length, on("09/07/2027")], ["Memorial Day", 0, "Labor Day", 1, ""]); on("05/28/2027"); hit(15); await fr(); eq("not from a plan's line", PTO.size, 1); hit(v.clientHeight - 30 - TL_MO); await fr(); eq("given back", [PTO.size, un()], [0, n]);
+    on("05/29/2027"); hit(v.clientHeight - 30 - TL_MO); await fr(); eq("a Saturday is only selected, as on the calendar", [PTO.size, selDay], [0, d("05/29/2027")]); $("vw-cal").click(); T.reset(); return F; },
   "B1 (PTO-434) Basic: one year, no left pane, Auto Maxxer in PTO Balance, the notice for Advanced settings, the choice kept; Advanced puts the years back": async () => {
     T.reset(); const $ = id => document.getElementById(id), fr = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))), seen = id => !!$(id) && getComputedStyle($(id)).display !== "none" && $(id).offsetParent !== null;
     viewYears([2027, 2028]); viewChanged(); $("md-b").click(); await fr();
