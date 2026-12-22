@@ -15,7 +15,7 @@ history (git, `decisions/`, `docs/page-notes.md`), no row statuses (`python3 too
 ## Where the work stands
 
 1. Version 2.0 is current. Every 2.0 row is closed but PTO-486 (v2.0.60). Next, on Lief's plan (chats 97 and 98): the ten 2.0R rows, PTO-487 to 496, the remediation of the chat 98 review (`docs/reviews/project-review-2.0.md`; a version N.NR sorts after N.N), then the 2.1 rows.
-2. 2.0R, worked in ID order (chat 99): PTO-487 and 489 closed; PTO-488 Done (his install step below); PTO-491's files built, live at the next deploy; PTO-490 waits on his read of the proposal (answered in chat 99); then PTO-492. PTO-497 (2.0, chat 99): the reminder's Clear removed (v2.0.62). The review's scripts are in `docs/reviews/review-2.0-exp/` (`PTO_SITE_DIR` points them at a build).
+2. 2.0R, worked in ID order (chat 99): PTO-486, 487, 488, 489 and 497 closed; PTO-491's files built, live at the next deploy; PTO-490 waits on his read of the proposal (answered in chat 99); then PTO-492. PTO-497 (2.0, chat 99): the reminder's Clear removed (v2.0.62). The review's scripts are in `docs/reviews/review-2.0-exp/` (`PTO_SITE_DIR` points them at a build).
 3. The page opens in Basic on a first visit (PTO-434), then in the mode last chosen (`MODE_KEY`). The page test runs in Advanced
    (`install`); case B1 is Basic.
 4. PTO-460 (closed chat 97): the Range in the header (This year, Next year, This year + next, Three years, Custom Range with a
