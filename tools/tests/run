@@ -4,6 +4,7 @@
 #   PTO-022  autoplan.js: the Auto-plan choice
 #   PTO-195  page.js: the page itself in headless Chrome, against docs/pto-rules.md (pinned cases, generated matrix, invariants)
 #   PTO-495  eslint on script.js (tools/tests/eslint.config.mjs), with the page cases
+#   PTO-494  data-pass.js: the page on the tables as built, when they change
 # A commit that changes the page, its data or the tests runs the named cases of the page test (seconds). Nothing else runs on a commit.
 # The generated sweep is not part of a commit, a publish or any automation (Lief, chats 45 and 46): run it only when he asks.
 #   tools/tests/run --page   the named cases and a sample of the sweep
@@ -23,6 +24,10 @@ if git -C "$top" diff --cached --name-only 2>/dev/null | grep -qE '^(build/page/
   # PTO-495 (chat 99): the linter, under a second; eslint is in the cloud workspace
   command -v eslint >/dev/null 2>&1 || { echo "tools/tests/run: eslint is not installed, the linter cannot run" >&2; exit 1; }
   (cd "$top" && eslint --no-warn-ignored -c tools/tests/eslint.config.mjs "$script") || { echo "tools/tests/run: the linter failed" >&2; exit 1; }
+  # PTO-494 (chat 99): a change to the tables, or to the scripts that build them, loads the page once on the tables as built (seconds)
+  if git -C "$top" diff --cached --name-only 2>/dev/null | grep -qE '^(build/source/|build/scripts/)'; then
+    node "$top/tools/tests/data-pass.js" --script "$script" || exit 1
+  fi
   exec node "$top/tools/tests/page.js" --named --script "$script"
 fi
 exit 0
