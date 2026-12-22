@@ -136,3 +136,4 @@ Find each reporter's address on the outlet's author page or contact page; do not
 | Allwork.Space | Republished the Fortune piece; future-of-work beat | Early January |
 | Daily Astorian / Seaside Signal | Local maker story | Any time |
 | HR trade press (SHRM, HR Dive) | The employer-schedule and accrual angle | January |
+| USA Today, The Washington Post, Forbes, The Points Guy | Rank on Bing for "maximize pto" with 2027 pieces (USA Today 11/23/2026, The Washington Post 12/09/2026) | Second wave, January |
