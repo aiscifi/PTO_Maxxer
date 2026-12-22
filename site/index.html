@@ -619,12 +619,13 @@ div[data-lastpass-root], div[data-lastpass-icon-root] { display: none !important
    the cell's outer edge at every width; the selected day's ring is a shadow (it was an outline, which is painted over the stripe), under the stripe and under a neighbor's join
    (a day with a join, strj, stands above the selected day); a day's inset marks (reminder, ahead of accrual, carryover lost) are --ins, so they combine with the ring. */
 .day { --bw: 1px; box-shadow: var(--ins, 0 0 #0000), var(--ring, 0 0 #0000); }
-.day.sel { --ring: 0 0 0 1px var(--surface), 0 0 0 3px var(--sel); z-index: 1; }
+.day.sel { --ring: 0 0 0 2px var(--sel); z-index: 1; }   /* PTO-486 (Lief, chat 99): against the day's edge, so it meets a reminder's or a Blackout day's outline (a 1px surface gap until v2.0.61) */
+.day.str.sel { clip-path: inset(-4px -4px 0 -4px); }   /* PTO-486 (Lief, chat 99): on a break the ring stops at the line; nothing of it below */
 .day.strj:not(.sel) { z-index: 2; }
 .day .dots { margin-bottom: 4px; }   /* a dot stands clear of the stripe, on every day, so it does not move when a break forms */
 @media (forced-colors: active) { .day.sel { outline: 2px solid CanvasText; outline-offset: 1px; } }   /* shadows are not drawn there */
 /* PTO-207: on the selected day the preview keeps the outline and the selection is drawn as a ring of the same size */
-.day.sel.cand { outline: 2px dashed var(--streak); outline-offset: -3px; box-shadow: 0 0 0 1px var(--surface), 0 0 0 3px var(--sel); }
+.day.sel.cand { outline: 2px dashed var(--streak); outline-offset: -3px; box-shadow: 0 0 0 2px var(--sel); }
 /* PTO-131: the stripe runs on across the gap to the next day of the same break in the same week (strj), and over the left border of
    the day it reaches (strl, the -1px of the base rule); a joined side is square */
 .day.strj::before { right: calc(-3px - var(--bw, 1px)); border-bottom-right-radius: 0; }
@@ -718,7 +719,7 @@ div[data-lastpass-root], div[data-lastpass-icon-root] { display: none !important
 .plist li { flex: 0 0 auto; display: flex; flex-direction: column; gap: 6px; padding: 6px 6px 7px 8px; font-size: 13px; border: 1px solid var(--line); border-left: 3px solid var(--c-personal); border-radius: 4px; background: var(--surface); }
 .plist li:hover { border-color: var(--ink); border-left-color: var(--c-personal); }
 .plist .pl1 { display: grid; grid-template-columns: auto minmax(0, 1fr) 22px; gap: 8px; align-items: center; }
-.plist .pl2 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; align-items: center; }
+.plist .pl2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-items: center; }
 .plist .pl2 > button { padding: 4px 7px; min-width: 0; }   /* spread across the box; the one pill size (PTO-136) */
 .plist .pd, .plist .pn { border: none; background: none; padding: 0; text-align: left; cursor: pointer; color: inherit; }
 .plist .pd, .plist .pn { font-family: inherit; font-size: 15px; font-weight: 600; }   /* v0.4.h: date and name in one style */
@@ -728,9 +729,8 @@ div[data-lastpass-root], div[data-lastpass-icon-root] { display: none !important
 .plist .x { border: none; background: none; color: var(--muted); font-size: 15px; line-height: 1; cursor: pointer; border-radius: 4px; padding: 2px 0; }
 .plist .x:hover { background: var(--off); color: var(--ink); }
 /* Clear puts both pills back to rest. v0.4.h: always drawn live; with nothing to clear a click does nothing. */
-.plist .clr { border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-family: var(--f-data); font-size: 11px; font-weight: 600; border-radius: 999px; padding: 1px 7px; cursor: pointer; white-space: nowrap; min-width: 6ch; text-align: center; }
-.plist .clr:hover { border-color: var(--ink); color: var(--ink); }
 .day.pers { --ins: inset 0 0 0 2px var(--c-personal); }
+.day.pers:not(.ahead, .lose, .leave, .pre, .part) { border-color: var(--c-personal); --ins: inset 0 0 0 1px var(--c-personal); }   /* PTO-486 (Lief, chat 99): the pink takes the day's 1px border, so no fill or border shows outside it and the selected ring meets it; 2px as before. A 2px border of its own (Blackout, pre-approved, part day) stays */
 /* a personal date keeps its pink inset ring; the amber outline means "selected". Two rings, two meanings, two colours. */
 .lg.pers { background: var(--surface); border: 2px solid var(--c-personal); }
 /* PTO-095: accrual (the Accruals fold in PTO Days since PTO-281), and paydays on the calendar */
@@ -1655,7 +1655,7 @@ body.basic .prow, .prow[hidden] { display: none; }
   </div>
 </dialog>
 <!-- PTO-048 (Lief, chat 90): the year as a line that scrolls sideways (pattern 46) -->
-<!-- PTO-032 (chat 73): jsPDF 2.5.1 (build/vendor), inert text until a PDF is made (loadPdfLib). -->
+<!-- PTO-032 (chat 73): jsPDF (build/vendor; 4.2.1 since PTO-492, chat 99, 2.5.1 before), inert text until a PDF is made (loadPdfLib). -->
 <script type="text/plain" id="lib-jspdf" data-src="/jspdf.umd.min.js"></script>
 <script>
 const PATHS=["aware/Causes and Giving", "aware/Health and Medical", "aware/History and Remembrance", "aware/Mental Health and Recovery", "aware/Rights, Identity and Advocacy", "aware/Safety and Prevention", "celeb/Animals and Nature/Dogs and Cats", "celeb/Animals and Nature/Pets and Farm Animals", "celeb/Animals and Nature/Plants, Weather and Outdoors", "celeb/Animals and Nature/Wildlife", "celeb/Arts and Entertainment/Art, Crafts and Photography", "celeb/Arts and Entertainment/Film, TV and Pop Culture", "celeb/Arts and Entertainment/Music and Dance", "celeb/Books, Learning and Science/Books, Words and School", "celeb/Books, Learning and Science/Computers, Internet and Gadgets", "celeb/Books, Learning and Science/Ideas and Philosophy", "celeb/Books, Learning and Science/Science, Math and Space", "celeb/Food and Drink/Beer, Wine and Spirits", "celeb/Food and Drink/Breads and Baked Goods", "celeb/Food and Drink/Burgers, Hot Dogs and Sandwiches", "celeb/Food and Drink/Cakes and Pies", "celeb/Food and Drink/Candy and Chocolate", "celeb/Food and Drink/Coffee, Tea and Soft Drinks", "celeb/Food and Drink/Cookies and Brownies", "celeb/Food and Drink/Fruits, Vegetables and Nuts", "celeb/Food and Drink/Ice Cream and Frozen Treats", "celeb/Food and Drink/Meals and Mains", "celeb/Food and Drink/Meat and Poultry", "celeb/Food and Drink/Pizza and Pasta", "celeb/Food and Drink/Seafood", "celeb/Food and Drink/Snacks and Sides", "celeb/Food and Drink/Sweets and Desserts", "celeb/Home and Lifestyle/Fashion and Beauty", "celeb/Home and Lifestyle/Holidays and Seasons", "celeb/Home and Lifestyle/Home and Everyday Things", "celeb/Home and Lifestyle/Money and Shopping", "celeb/Just for Fun/Myths, Magic and Paranormal", "celeb/Just for Fun/Quirky and Offbeat", "celeb/People and Appreciation/Family and Friends", "celeb/People and Appreciation/Healthcare Professions", "celeb/People and Appreciation/Jobs and Professions", "celeb/People and Appreciation/Kindness and Positivity", "celeb/People and Appreciation/Love and Romance", "celeb/People and Appreciation/Names", "celeb/People and Appreciation/Workplace and Office Life", "celeb/Places and History/Anniversaries and History", "celeb/Places and History/State Days", "celeb/Sports, Games and Hobbies/Games, Toys and Puzzles", "celeb/Sports, Games and Hobbies/Hobbies and Collecting", "celeb/Sports, Games and Hobbies/Sports and Fitness", "celeb/Sports, Games and Hobbies/Travel and Transport", "months/Federally Proclaimed (US)/Arts and Culture", "months/Federally Proclaimed (US)/Community, Work and Learning", "months/Federally Proclaimed (US)/Health and Medical", "months/Federally Proclaimed (US)/Heritage and History", "months/Federally Proclaimed (US)/Nature, Food and Fun", "months/Federally Proclaimed (US)/Safety and Social Causes", "months/International and Other Countries/Arts and Culture", "months/International and Other Countries/Health and Medical", "months/International and Other Countries/Heritage and History", "months/International and Other Countries/Nature, Food and Fun", "months/International and Other Countries/Religious", "months/Other US Observances/Arts and Culture", "months/Other US Observances/Community, Work and Learning", "months/Other US Observances/Health and Medical", "months/Other US Observances/Heritage and History", "months/Other US Observances/Nature, Food and Fun", "months/Other US Observances/Religious", "months/Other US Observances/Safety and Social Causes", "relig/Bahá'í", "relig/Buddhist", "relig/Christian", "relig/Hindu and Sikh", "relig/Islamic", "relig/Jewish", "relig/Other and Interfaith", "relig/Pagan and Folk", "sky/Seasons and Sky", "sport/Baseball", "sport/Basketball", "sport/Cycling", "sport/Football", "sport/Golf", "sport/Hockey", "sport/Horse Racing", "sport/More Sports ...", "sport/Motorsport", "sport/Multi-sport Games", "sport/Olympics", "sport/Running and Athletics", "sport/Soccer", "sport/Tennis", "sport/Winter Sports", "un/Culture, Language and Education", "un/Economy, Work and Development", "un/Environment and Nature", "un/Health, Food and Wellbeing", "un/Human Rights and Society", "un/Peace, Security and Justice", "un/Science and Technology", "usobs/Civic and Government", "usobs/Civil Rights and Heritage", "usobs/Cultural Celebrations", "usobs/Military and Patriotic", "usobs/State and Local", "world/Americas/Canada", "world/Asia-Pacific/Australia", "world/Asia-Pacific/China", "world/Asia-Pacific/Japan", "world/Asia-Pacific/New Zealand", "world/Asia-Pacific/South Korea", "world/Nordic and Central Europe/Denmark", "world/Nordic and Central Europe/Finland", "world/Nordic and Central Europe/Iceland", "world/Nordic and Central Europe/Norway", "world/Nordic and Central Europe/Poland", "world/Nordic and Central Europe/Sweden", "world/Southern Europe/Italy", "world/Southern Europe/Spain", "world/Western Europe/Belgium", "world/Western Europe/France", "world/Western Europe/Germany", "world/Western Europe/Ireland", "world/Western Europe/Netherlands", "world/Western Europe/Switzerland", "world/Western Europe/United Kingdom"];
@@ -1667,7 +1667,7 @@ const META={"years": [2027, 2028, 2029], "leadIn": {"i": -1, "name": "New Year's
 // PTO-009: three scenarios and the theme are kept in this browser's localStorage. Nothing leaves the browser.
 // Several years in a row (META.years); day numbers count from Jan 1 of the first. Lead-in day before, lead-out days after: view only.
 // PTO-205: the publish label, written in by build/scripts/assemble.py from PTO_LABEL (tools/publish-prep). A build without one, the page test included, reads "dev".
-const BUILD_RAW = "v2.0.60", BUILD = BUILD_RAW[0] === "/" ? "dev" : BUILD_RAW;   // PTO-346: not shown on the page; publish-prep and tools/deploy check the label here
+const BUILD_RAW = "v2.0.63", BUILD = BUILD_RAW[0] === "/" ? "dev" : BUILD_RAW;   // PTO-346: not shown on the page; publish-prep and tools/deploy check the label here
 const YEARS = META.years, YEAR = YEARS[0], YLAST = YEARS[YEARS.length - 1];
 // PTO-451 (Lief, chat 95): no field here is a login or a card. Each carries the marks LastPass, 1Password, Bitwarden and Dashlane read as "leave alone" (the template's fields carry them in the markup)
 function noFill(i) { i.autocomplete = "off"; i.setAttribute("data-lpignore", "true"); i.setAttribute("data-1p-ignore", ""); i.setAttribute("data-bwignore", ""); i.setAttribute("data-form-type", "other"); return i; }
@@ -1766,7 +1766,6 @@ const wikiTheme = () => { const t = document.documentElement.dataset.theme; retu
 const themed = url => /^https:\/\/[a-z]+\.(m\.)?wikipedia\.org\//.test(url) ? url + (url.includes("?") ? "&" : "?") + `vectornightmode=${wikiTheme()}&minervanightmode=${wikiTheme()}` : url;
 // PTO-381: an outside page as the new-tab mark (#i-ext, the menu's Ko-fi mark)
 const extLink = (l, name) => `<a class="ext" href="${esc(themed(l.url))}" target="_blank" rel="noopener noreferrer" title="${esc(l.label)} (opens a new tab)" aria-label="${esc(name)}: ${esc(l.label)} (opens a new tab)"><svg class="i" aria-hidden="true"><use href="#i-ext"/></svg></a>`;
-const aLink = (l, text) => `<a href="${esc(themed(l.url))}" target="_blank" rel="noopener noreferrer" title="${esc(l.label)}">${text}</a>`;
 
 // ---------- state (the scenario on screen; kept by the scenarios section at the end) ----------
 const S = {
@@ -1946,7 +1945,6 @@ const floorI = () => ST !== null ? Math.max(ST, TODAY_I) : TODAY_I;   // PTO-460
 const showI = () => ST !== null ? Math.min(dayIndex(yearOf(ST), 0, 1), floorI()) : TODAY_I;
 const isWork = i => inRange(i) && !isPast(i) && !dayOff(i) && !PRE.has(i);
 const MINI = META.leadIn.i, MAXI = NDAYS + LEADOUT - 1;
-const viewOnly = i => !inRange(i) || isPast(i);
 function runAround(i, offFn) { let a = i, b = i; while (a - 1 >= MINI && offFn(a - 1)) a--; while (b + 1 <= MAXI && offFn(b + 1)) b++; return [a, b]; }
 const streakAround = i => runAround(i, isOff);
 // A part day goes when its day stops being a workday, is pre-approved or falls before the start; one that reaches the whole day is a whole PTO day.
@@ -2470,7 +2468,6 @@ const SXD = { name: "", a: "", b: "", pto: false, lv: false };   // PTO off unti
 let sxFocus = "";
 function renderMand() { for (const k of MSETS) $("mp-" + k).setAttribute("aria-pressed", mandOn(k)); }
 const LEAVE = "Leave";
-let schedSig = "week";
 const LOPEN = new Set();   // PTO-290: the Employer Holidays year folds open
 function renderSchedule() {
   renderMand();
@@ -2497,7 +2494,7 @@ function renderSchedule() {
   // PTO-274 (Lief, chat 61): the second week shows only on a two-week schedule; nothing is held for it. Other Shifts opens when the
   // schedule in use becomes one of its own (a click there, a plan or a load), so the pill in use is in view; otherwise it stays as left.
   $("week2").hidden = !two;
-  schedSig = rot ? rot.k : two ? "980" : "week";   // PTO-388 (Lief, chat 84): Other Shifts is a drop now; it opens on a click only (it opened on a change of schedule from PTO-274)
+  // PTO-388 (Lief, chat 84): Other Shifts is a drop now; it opens on a click only (it opened on a change of schedule from PTO-274)
   foldSay($("osh-l"), `<span class="ot">Other </span>Shifts`, two);   // Lief, chat 93
   $("sp-980").setAttribute("aria-pressed", two && !rot);
   for (const k in ROT) $("sp-" + k).setAttribute("aria-pressed", !!rot && rot.k === k);
@@ -3002,7 +2999,6 @@ const persDays = p => p.ev.map(([i]) => i);
 const persWork = p => persDays(p).filter(isWork);
 const persOn = p => { const w = persWork(p); return w.length > 0 && w.every(i => PTO.has(i)); };   // D2: PTO on its workday is its own day
 // PTO-097: Clear has something to do when either pill is off its resting state.
-const persDirty = p => p.mode === "rec" || persDays(p).some(i => PTO.has(i));
 // A reminder's PTO days, and any bridge taken from its own card, live and die with the anchor
 // (Lief, chat 10). Cards are keyed per OCCURRENCE -- "p:<id>:<day>" -- so a recurring reminder has
 // one card per year; this drops what every one of them holds.
@@ -3021,9 +3017,9 @@ function persPtoBtn(p) {
   return `<button type="button" class="ptoadd${on ? " on" : ""}" data-id="${p.id}"${w.length ? "" : " disabled"} aria-pressed="${on}" title="${esc(tip)}" aria-label="${esc(tip)}">PTO</button>`;
 }
 function renderPersonal() { foldSay($("ref-l"), `Remind<span class="lw">ers</span>`, PERS.length > 0);
-  $("pers-list").innerHTML = PERS.filter(persShown).map(p => { const idle = !persDirty(p), clr = idle ? "Nothing to clear." : "Clear: PTO off, and back to " + persY(p.m, p.d) + " only";
+  $("pers-list").innerHTML = PERS.filter(persShown).map(p => {   // PTO-497 (Lief, chat 99): no Clear pill (PTO-097, chat 19, until v2.0.61)
     return `<li><div class="pl1"><button type="button" class="pd" data-id="${p.id}" title="Show on the calendar">${MSH[p.m - 1]} ${p.d}</button><button type="button" class="pn" data-id="${p.id}" title="${esc(p.name)}">${esc(p.name)}</button><button type="button" class="x" data-id="${p.id}" aria-label="Remove ${esc(p.name)}" title="Remove">×</button></div>`
-      + `<div class="pl2">${persPtoBtn(p)}<button type="button" class="rep${p.mode === "rec" ? " yr" : ""}" data-id="${p.id}" aria-label="${esc(modeAria(p.mode))}. Change" title="Click to change">Recurring</button><button type="button" class="clr" data-id="${p.id}" title="${esc(clr)}" aria-label="${esc(clr)}">Clear</button></div></li>`; }).join("");
+      + `<div class="pl2">${persPtoBtn(p)}<button type="button" class="rep${p.mode === "rec" ? " yr" : ""}" data-id="${p.id}" aria-label="${esc(modeAria(p.mode))}. Change" title="Click to change">Recurring</button></div></li>`; }).join("");
 
 }
 const persErr = (msg, el) => { $("pers-err").textContent = msg; if (el) { el.setAttribute("aria-invalid", "true"); el.focus(); } };
@@ -3057,14 +3053,6 @@ $("pers-list").addEventListener("click", ev => {
     selDay = w[0];                                          // the highlighted day moves to the reminder
     ptoChanged(); $("pers-list").querySelector(`.ptoadd[data-id="${p.id}"]`)?.focus();
     see(CELLS.get(w[0]), { block: "center", behavior: "smooth" }); return; }
-  // PTO-097 (Lief, chat 19): Clear resets both pills -- PTO off, Recurring back to its resting state.
-  // It gives back what switching PTO off gives back (the days and any bridge from its own group); the
-  // reminder itself stays.
-  if (b.classList.contains("clr")) { if (!persDirty(p)) return;
-    for (const [i] of p.ev) persLet(p, i);
-    unplace(p); p.mode = oneMode(persY(p.m, p.d)); place(p);
-    ptoChanged(); filtersChanged();
-    $("pers-list").querySelector(`.clr[data-id="${p.id}"]`)?.focus(); return; }
   if (b.classList.contains("rep")) { const was = p.ev.map(([i]) => i), wasOn = persOn(p);
     unplace(p); p.mode = p.mode === "rec" ? oneMode(persY(p.m, p.d)) : "rec"; place(p);
     const now = new Set(p.ev.map(([i]) => i));
@@ -3336,7 +3324,7 @@ function ladderFor(A) {
   return { core, L, R, rest, keep: A.keep, ev: !!A.ev };   // ev: an event's own PTO day is the break; the card shows it taken and its centre gives it back
 }
 // The break a ladder gives at left level l and right level r.
-function breakAt(lad, l, r) {
+function breakAt(lad, l, r) {   /* exported breakAt */   // the engine test calls it
   const a = l ? lad.L[l - 1] : null, b = r ? lad.R[r - 1] : null;
   const days = lad.core.days.concat(a ? a.days : [], b ? b.days : []).sort((x, y) => x - y);
   const start = a ? a.edge : lad.core.lo, end = b ? b.edge : lad.core.hi;
@@ -3561,7 +3549,7 @@ function sugCard(G, B) {
   // from its first own day to its last. Plain days off beyond its last day are its own, up to the next card; plain days off
   // before its first day are its own only when no card stands before them (they are that card's). Another card's PTO day or
   // block of days off is never counted.
-  const mine = new Set(G.p), isK = of[0] === "k";
+  const isK = of[0] === "k";
   const fig = (add, gone) => { const X = new Set(gone), M = new Set([...add, ...G.p.filter(k => !X.has(k))]), other = k => (PTO.has(k) && !M.has(k)) || (ANCBLK.has(k) && !(isK && k >= G.at && k <= G.to));
     let a = G.at, z = G.to; for (const k of M) { if (k < a) a = k; if (k > z) z = k; }
     { let k = a - 1; while (k >= MINI && regOff(k) && !other(k)) k--; if (!(k >= MINI && other(k))) a = k + 1; }
@@ -3700,7 +3688,7 @@ const AUTO_K = [["bal", "Balanced", "About half your days in weeks, the rest in 
 function autoDrop() { for (const i of [...HOLD.keys()]) if (autoTag(i)) letGo(i); }
 // I8: Undo ("Remove Auto-plan's days") puts back the days as they stood before the last run, while nothing has changed
 // since, and removes every day that is still Auto-tagged: the page is as it was before Auto-plan placed anything.
-let AUTOUNDO = null, AUTOCANDS = [];
+let AUTOUNDO = null, AUTOCANDS = [];   /* exported AUTOCANDS */   // the page test reads the offers
 const holdSig = () => JSON.stringify([holdRows(), [...PART].map(([i, p]) => [i, p.h, p.keep])]);
 function holdLoad(rows) { PTO.clear(); HOLD.clear();
   for (const r of rows) if (isWork(r[0])) put(r[0], { k: r[1], id: r[2] ?? undefined, a: !!r[3], s: r[4] ?? undefined }); }
@@ -4086,7 +4074,7 @@ function tlData(y, z = y, fl = showI()) {   // what one plan shows from year y t
   const yrs = new Map(); for (const k of S.renew ? pyLive().filter(k => pyA(k) < y1 && pyB(k) > y0) : YEARS.filter(k => k >= y && k <= z)) { const ub = BL[k], ut = loseSays(ub), bs = brk.filter(x => x.p.some(i => pyOf(i) === k)); yrs.set(k, { y: k, nm: pyName(k), a: pyA(k), rem: ub.rem, used: RN(ub.used + ub.pre), tot: RN(ub.rem + ub.used + ub.pre), n: bs.length, off: bs.reduce((n, x) => n + x.n, 0), free: free.filter(x => pyOf(x.a) === k).length, pto: nd(ptoDays().filter(i => pyOf(i) === k).reduce((n, i) => n + dayFrac(i), 0)),
     ub: ut && ub.day >= y0 && ub.day < y1 ? { i: ub.day, t: ut, s: loseAmt(ub), tip: `${useSays(k, ub)}. PTO on or before that day uses the carryover first.` } : null }); }
   return { y, z, y0, y1, brk, free, over: i => ov.has(i), yrs, cls, fr, pm, cum, hrs: S.hrs.on, show: v => numShow(v * hm), ubs: [...yrs.values()].map(q => q.ub).filter(Boolean),
-    part: [...PART.keys()].filter(i => !PTO.has(i) && i >= y0 && i < y1).map(i => [i, hrTxt(PART.get(i).h)]), marks: tlMarks(y0, y1), sel: i => brk.some(x => i >= x.a && i <= x.b), AC, free }; }
+    part: [...PART.keys()].filter(i => !PTO.has(i) && i >= y0 && i < y1).map(i => [i, hrTxt(PART.get(i).h)]), marks: tlMarks(y0, y1), sel: i => brk.some(x => i >= x.a && i <= x.b), AC }; }
 const moKey = i => { const d = dateOf(i); return d.getFullYear() * 12 + d.getMonth(); };
 // PTO-040 (Lief, chat 92): the plans the Timeline shows, each as tlData gives it: the one the page works on, with the others that are on beside it. Another plan's state is put in
 // place unseen, read, and the page's own put back, all before anything else runs; what was read is kept until that plan or the year changes.
@@ -4155,7 +4143,7 @@ function tlEven(c) { const all = q => [...c.querySelectorAll(".tlp")].map(p => p
 function tlDraw(still) {
   const v = $("tl-view"), Ds = TL.Ds = tlPlans(TL.y, TL.z), D = TL.D = Ds.find(x => x.k === SCN.cur), many = Ds.length > 1, { y, y0, y1 } = D; TL.y0 = y0; TL.y1 = y1; TL.a = y0; TL.b = y1 - 1; if (TL.r === null || TL.r < y0 || TL.r >= y1) TL.r = y0; TL.fy = tlFy(TL.r);   // the range alone, edge to edge: a break that runs over its end is cut there, its label keeps its dates (Lief, chat 92)
   const lo = tlMin(), hi = Math.max(lo, tlMax()); TL.P = TL.view === "y" ? lo : TL.view === "m" ? hi : TL.view === "3" ? Math.min(hi, Math.max(lo, tl3())) : Math.min(hi, Math.max(lo, TL.P)); const P = TL.P, X = TL.X = i => (i - TL.a) * P, W = X(TL.b + 1);
-  const ly = liveYears(), vw = TL.vw = v.clientWidth, c = $("tl-c"), bands = Ds.map((d, j) => tlBand(d, j, many, vw));
+  const vw = TL.vw = v.clientWidth, c = $("tl-c"), bands = Ds.map((d, j) => tlBand(d, j, many, vw));
   $("tl-pl").innerHTML = SCN.list.map((L, k) => { const on = SCN.on.has(k), n = esc(scnName(k)), t = on ? SCN.on.size > 1 ? `Turn ${n} off` : `${n} is the only plan on` : `Turn ${n} on too`; return `<button type="button" data-k="${k}" aria-pressed="${on}" title="${t}">${n}</button>`; }).join("");   // PTO-441 (Lief, chat 94): a plan on or off without Compare
   $("tl-3").setAttribute("aria-pressed", TL.view === "3" && hi > lo); $("tl-1").setAttribute("aria-pressed", P > hi - .01 && hi > lo); $("tl-12").setAttribute("aria-pressed", P < lo + .01); $("tl-in").disabled = P > hi - .01; $("tl-out").disabled = P < lo + .01;
   { const sx = v.scrollLeft, sy = v.scrollTop; c.innerHTML = bands.join(""); if (many) tlEven(c); TL.ph = Math.max(...[...c.children].map(e => e.offsetHeight)); v.scrollLeft = sx; v.scrollTop = sy; }
@@ -4239,7 +4227,7 @@ function setYr(on) { const m = document.querySelector(".main"); YR.want = on; if
   if (on) { if (TLON) setView(false); YR.top = m.scrollTop; YRON = true; hrPopShut(); $("key-b").getAttribute("aria-expanded") === "true" && $("key-b").click(); document.body.classList.add("yron"); $("yrsec").hidden = false; YR.y = null; paintVtog(); goPane0(); yrSync(); }
   else { yrOff(); paintVtog(); goPane0(); m.scrollTop = YR.top || 0; YR.top = null; } }
 function yrSync() { if (!YRON || YR.q) return; YR.q = requestAnimationFrame(() => { YR.q = 0; if (YRON) yrDraw(); }); }
-function yrDraw() { const ly = tlYears(); if (!ly.includes(YR.y)) YR.y = tlYear(); const y = YR.y, D = tlData(y), v = $("yr-v"), c = $("yr-c"), u = D.hrs ? "PTO Hours" : "PTO", n = D.brk.length;
+function yrDraw() { const ly = tlYears(); if (!ly.includes(YR.y)) YR.y = tlYear(); const y = YR.y, D = tlData(y), v = $("yr-v"), c = $("yr-c");
   $("yr-yp").innerHTML = ly.length > 1 ? ly.map(k => `<button type="button" data-y="${k}" aria-pressed="${k === y}">${k}</button>`).join("") : "";
   $("yr-nm").textContent = scnName(SCN.cur);
   $("yr-sum").innerHTML = tlFig(D);
@@ -4382,10 +4370,11 @@ function calEvents() { return [...PART.keys()].filter(i => !PTO.has(i) && inShow
 function calFile(kind) {
   const ev = calEvents(), yrs = [...YF.sug].sort().join("-");
   if (!ev.length) { toast(`No breaks in ${[...YF.sug].sort().join(" and ")} to export.`); return; }
-  const csv = rows => rows.map(r => r.map(v => /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v).join(",")).join("\r\n") + "\r\n";
+  // PTO-489: a cell that starts with =, +, -, @, a tab or a return is read by Excel and Sheets as a formula; a ' first keeps it text
+  const csv = rows => rows.map(r => r.map(v => (/^[=+\-@\t\r]/.test(v) ? "'" + v : v)).map(v => /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v).join(",")).join("\r\n") + "\r\n";
   let name, data, type = "text/csv";
   if (kind === "ics") {
-    const esc = t => t.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+    const esc = t => t.replace(/\r/g, "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
     const enc = new TextEncoder(), fold = l => { const o = []; let cur = "", n = 0;   // PTO-337: 75 octets a line (RFC 5545), counted in UTF-8 and never inside a character; 74 characters until v0.8.72
       for (const ch of l) { const b = enc.encode(ch).length; if (n + b > 75) { o.push(cur); cur = " "; n = 1; } cur += ch; n += b; }
       o.push(cur); return o.join("\r\n"); };
@@ -4903,6 +4892,9 @@ function scnIn(o) {
 }
 // Draw a stored scenario, or the defaults when it holds nothing. Everything read from storage is
 // checked on the way in: a damaged entry costs that entry, never the page.
+// PTO-489: a name read from a plans file is held to its field's length (a reminder 60; a break has no field and takes the same) and
+// loses control characters, which the page's own fields cannot enter
+const fileName = (v, n) => String(v ?? "").slice(0, 4 * n).replace(/[\x00-\x1f\x7f]/g, " ").trim().slice(0, n);
 function scnApply(d) {   // the state alone, nothing drawn: tlPlans reads the other plans through it
   const def = JSON.parse(SCN_DEFAULT), arr = v => Array.isArray(v) ? v : [], obj = v => v && typeof v === "object" ? v : {};
   d = obj(d || def);
@@ -4974,13 +4966,13 @@ function scnApply(d) {   // the state alone, nothing drawn: tlPlans reads the ot
     S.auto = { k: AUTO_K.some(x => x[0] === a.k) ? a.k : null, n: Object.fromEntries(PYS.map(y => [y, okN(Number.isInteger(a.n) ? a.n : obj(a.n)[y])])) }; }
   for (const r of arr(d.pers)) {
     if (!r || !persValid(mmdd(r.m, r.d)) || PERS.some(p => p.m === r.m && p.d === r.d)) continue;
-    const p = { id: +r.id || ++persSeq, m: r.m, d: r.d, name: String(r.name || $("pers-form").dataset.default), named: !!r.named,
+    const p = { id: +r.id || ++persSeq, m: r.m, d: r.d, name: fileName(r.name, 60) || $("pers-form").dataset.default, named: !!r.named,
       mode: MODES.includes(r.mode) ? r.mode : MODES[0], ev: [] };
     persSeq = Math.max(persSeq, p.id); place(p); PERS.push(p);
   }
   PERS.sort((a, b) => a.m - b.m || a.d - b.d);
   BRKNAME.clear(); for (const e of arr(d.brk)) if (Array.isArray(e) && e[1] && typeof e[1].name === "string")
-    BRKNAME.set(e[0], { name: e[1].name, days: arr(e[1].days).slice(), user: !!e[1].user, pers: !!e[1].pers });
+    BRKNAME.set(e[0], { name: fileName(e[1].name, 60) || "Break", days: arr(e[1].days).slice(), user: !!e[1].user, pers: !!e[1].pers });
 }
 // A plan of v2.0.51 or before with a starting date and a figure typed for it: what was in the balance that day (bal) and what was still to come that year (per). It keeps its totals: granted, as
 // the year's Carryover and Available; accrued, as Prorate PTO with what is in hand. The next year keeps the figure it showed.
@@ -5094,7 +5086,7 @@ function scnArm(on) {
   paintTabs();
 }
 function scnCopyTo(k) {
-  scnKeep(); const A = SCN.list[SCN.cur], from = scnName(SCN.cur), data = A.data ? JSON.parse(JSON.stringify(A.data)) : null;
+  scnKeep(); const A = SCN.list[SCN.cur], data = A.data ? JSON.parse(JSON.stringify(A.data)) : null;
   scnArm(false); SCN.cur = k; SCN.on = new Set([k]);   // PTO-240: plan k becomes the plan on screen before it is written, so the write keeps the copy
   try { applyScenario(data); } catch (e) { applyScenario(null); }
   scnKeep();   // PTO-308 (Lief, chat 66): no message; the plan on screen says it
