@@ -2,21 +2,22 @@
 
 State only: what is live, where the work stands, what waits on Lief, what is known to be missing. No rules (`CLAUDE.md`), no
 history (git, `decisions/`, `docs/page-notes.md`), no row statuses (`python3 tools/pto orient`). Brought level after every publish;
-`pto check` caps it at 60 lines. Last updated: 12/22/2026, chat 100 (v2.0.64 published, not deployed).
+`pto check` caps it at 60 lines. Last updated: 12/22/2026, chat 100 (v2.0.65 published and deployed).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v2.0.64**, version id `1797954821-5ecc`; the artifact reads public (shared_live and artifact_title on every publish). The next publish label is **v2.0.65**.
-- Public site: https://ptomaxxer.com/ serves **v2.0.63** (`deploys.tsv`, 12/21/2026, chat 99; `/.well-known/security.txt` since then), with `build/static/` (FAQ, llms.txt, robots, sitemap, icons, `_headers`) and the typefaces and jsPDF as files of the host. "Publish" updates the artifact, "deploy" the site (skill `pto-deploy`).
+- Live version: **v2.0.65**, version id `1797965621-7922`; the artifact reads public (shared_live and artifact_title on every publish). The next publish label is **v2.0.66**.
+- Public site: https://ptomaxxer.com/ serves **v2.0.65** (`deploys.tsv`, 12/22/2026, chat 100), with `build/static/` (FAQ, llms.txt, robots, sitemap, icons, `_headers`) and the typefaces and jsPDF as files of the host. "Publish" updates the artifact, "deploy" the site (skill `pto-deploy`).
 - Every publish is in `publishes.tsv`; `list_files`' sha256 equals publish-prep's (PTO-309). `v0.4.a` is the fallback page. The artifact's title, "PTO Maxxer: Free PTO Planner, Private, No Account" (PTO-425), must match the template's `<title>`, or the server rewrites it.
 
 ## Where the work stands
 
-1. Versions 2.0 and 2.0R are done (chat 99). 2.1 opened with the marketing go-live (chat 100, PTO-031, 425, 503 to 510):
-   `docs/launch/go-live.md` is the checklist; Search Console and Bing are set up; v2.0.64 carries the new title and the PolyForm
-   Noncommercial / CC BY-NC licenses. Then the other 2.1 rows, in his order.
+1. Versions 2.0 and 2.0R are done (chat 99). Chat 100: the marketing go-live. Promotion rows are **2.3P**, worked in parallel
+   (`pto` accepts N.NP); `docs/launch/go-live.md` is the checklist, `drafts.md` the posts and pitches for his review. v2.0.65
+   carries his title, descriptions, FAQ and llms.txt; the repo is public under PolyForm Noncommercial / CC BY-NC, GitHub set
+   up (PTO-506). Then the 2.1 rows, in his order.
 2. The chat 98 review (`docs/reviews/project-review-2.0.md`) is worked; its G1 to G3 ruled in chat 99. Its scripts:
    `docs/reviews/review-2.0-exp/` (`PTO_SITE_DIR` points them at a build).
 3. The page opens in Basic on a first visit (PTO-434), then in the mode last chosen (`MODE_KEY`). The page test runs in Advanced
@@ -34,8 +35,7 @@ history (git, `decisions/`, `docs/page-notes.md`), no row statuses (`python3 too
   design), PTO-498 (chat 78 triage), PTO-499 (PTO-383's other linked events), PTO-500 (PTO Maxxer's own Reset), PTO-501 (the
   0.8 external review's steps), PTO-502 (lead-in greying), PTO-253 (2.5, the rollover script; next move 01/01/2028; 2029's
   Teaching breaks are stand-ins), PTO-356 to 360 (3.0, monetization; 360 not yet, chat 90). The sweep runs only on his word.
-- His review: `docs/launch/drafts.md` (three posts, press pitch) and `docs/launch/review/` (descriptions, FAQ, llms.txt).
-  He makes the repository public himself. Deploy only when he says deploy. Cloudflare as set in PTO-029 (chat 77), NEL off since chat 99.
+- His review: `docs/launch/drafts.md` (three posts, Show HN, Axios and press pitches). Deploy only when he says deploy. Cloudflare as set in PTO-029 (chat 77), NEL off since chat 99.
 
 ## Known gaps
 
