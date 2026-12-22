@@ -2,20 +2,20 @@
 
 State only: what is live, where the work stands, what waits on Lief, what is known to be missing. No rules (`CLAUDE.md`), no
 history (git, `decisions/`, `docs/page-notes.md`), no row statuses (`python3 tools/pto orient`). Brought level after every publish;
-`pto check` caps it at 60 lines. Last updated: 12/21/2026, chat 99 (v2.0.62 published; the site serves v2.0.60).
+`pto check` caps it at 60 lines. Last updated: 12/21/2026, chat 99 (v2.0.63 published; the site serves v2.0.60).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v2.0.62**, version id `1797912570-7116`; the artifact reads public (shared_live and artifact_title on every publish). The next publish label is **v2.0.63**.
+- Live version: **v2.0.63**, version id `1797915207-7e91`; the artifact reads public (shared_live and artifact_title on every publish). The next publish label is **v2.0.64**.
 - Public site: https://ptomaxxer.com/ serves **v2.0.60** (`deploys.tsv`, 12/21/2026, chat 97), with `build/static/` (FAQ, llms.txt, robots, sitemap, icons, `_headers`) and the typefaces and jsPDF as files of the host. "Publish" updates the artifact, "deploy" the site (skill `pto-deploy`).
 - Every publish is in `publishes.tsv`; `list_files`' sha256 equals publish-prep's (PTO-309). `v0.4.a` is the fallback page. The artifact's title, PTO Maxxer, must match the template's `<title>`, or the server rewrites it.
 
 ## Where the work stands
 
 1. Version 2.0 is current. Every 2.0 row is closed but PTO-486 (v2.0.60). Next, on Lief's plan (chats 97 and 98): the ten 2.0R rows, PTO-487 to 496, the remediation of the chat 98 review (`docs/reviews/project-review-2.0.md`; a version N.NR sorts after N.N), then the 2.1 rows.
-2. 2.0R, worked in ID order (chat 99): PTO-486 to 489, 491 and 497 closed (491's files go live at the next deploy); PTO-490 waits on his read of the proposal (answered in chat 99); then PTO-492. PTO-497 (2.0, chat 99): the reminder's Clear removed (v2.0.62). The review's scripts are in `docs/reviews/review-2.0-exp/` (`PTO_SITE_DIR` points them at a build).
+2. 2.0R (chat 99): PTO-486 to 495 and 497 closed, rejected or Done (PTO-490 rejected); PTO-492 to 495 Done at v2.0.63 for his close. Left: PTO-496 (About without the repository link), on his question of a separate GitHub account. The next deploy carries jsPDF 4.2.1 and PTO-491's files. Review scripts: `docs/reviews/review-2.0-exp/` (`PTO_SITE_DIR` points them at a build).
 3. The page opens in Basic on a first visit (PTO-434), then in the mode last chosen (`MODE_KEY`). The page test runs in Advanced
    (`install`); case B1 is Basic.
 4. PTO-460 (closed chat 97): the Range in the header (This year, Next year, This year + next, Three years, Custom Range with a
@@ -44,8 +44,8 @@ history (git, `decisions/`, `docs/page-notes.md`), no row statuses (`python3 too
    state day with no event on its date shows no name in Day details. Dec 24, 2027 reads "Christmas Day (observed)" in a
    state where it is Christmas Eve.
 2. `on` rows of `state_days_added.tsv` and `state_closings.tsv` need dates at a rollover (`docs/rollover.md`).
-3. The page test (53 named cases, on the frozen block `tools/tests/data-2027-2028.js`; `PTO_DATA=source` for the tables) covers
-   PTO days, cards, events, reminders, Auto-plan, the Timeline's zoom (Z1) and Blackout's three pills (BO1). Nothing tests the
+3. The page test (56 named cases, on the frozen block `tools/tests/data-2027-2028.js`; `tools/tests/data-pass.js` loads the tables when they change; ESLint on the page) covers
+   Save As and Open, the .ics and CSV, Print's PDFs (F1 to F3), PTO days, cards, events, reminders, Auto-plan, the Timeline's zoom (Z1) and Blackout's three pills (BO1). Nothing tests the
    state's days, the Events lists' look, the icons, the menu windows and panes, Blackout's rows, the Resets' confirm, the phone's
    opening pane, accrual, the request texts, the layout, the Timeline's drawing, Day details' source links or About's
    Attributions; those are checked with real clicks only.
