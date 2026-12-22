@@ -1,11 +1,16 @@
 @echo off
 rem Keeps Lief's offline copy (this folder) level with GitHub. See README.md, "The offline mirror".
-rem   mirror.cmd install   (or a double-click) create the hourly Windows task and run one visible fetch (sign in once if asked)
+rem   mirror.cmd install   (or a double-click) copy this file and hidden.vbs to %LOCALAPPDATA%\PTO_Maxxer_mirror, point the
+rem                        hourly Windows task at those copies and run one visible fetch (sign in once if asked)
 rem   mirror.cmd pull      what the task runs: fast-forward only, never prompts, never overwrites local edits
 rem   mirror.cmd remove    delete the task
+rem PTO-488: the task runs the copies outside the clone, so a commit to these files changes nothing that runs until install
+rem is run again by hand. The copies find the clone through repo.txt beside them.
 setlocal
 set "TASK=PTO_Maxxer mirror pull"
+set "MIR=%LOCALAPPDATA%\PTO_Maxxer_mirror"
 for %%I in ("%~dp0..\..") do set "REPO=%%~fI"
+if exist "%~dp0repo.txt" set /p REPO=<"%~dp0repo.txt"
 if not exist "%REPO%\out" mkdir "%REPO%\out"
 set "LOG=%REPO%\out\mirror.log"
 
@@ -36,10 +41,17 @@ if not defined GIT (>> "%LOG%" echo RESULT: FAILED - git.exe not found& echo git
 >> "%LOG%" echo git: %GIT%
 "%GIT%" --version >> "%LOG%" 2>&1
 "%GIT%" -C "%REPO%" config --show-origin --get-all credential.helper >> "%LOG%" 2>&1
+if not exist "%MIR%" mkdir "%MIR%"
+if /i not "%~dp0"=="%MIR%\" (
+  copy /Y "%~dp0mirror.cmd" "%MIR%\mirror.cmd" >> "%LOG%" 2>&1
+  copy /Y "%~dp0hidden.vbs" "%MIR%\hidden.vbs" >> "%LOG%" 2>&1
+)
+> "%MIR%\repo.txt" echo %REPO%
+>> "%LOG%" echo scripts: %MIR%
 echo Fetching once from GitHub. If a sign-in window opens, sign in; it is asked only this once.
 "%GIT%" -C "%REPO%" fetch origin >> "%LOG%" 2>&1
 if errorlevel 1 (>> "%LOG%" echo FETCH: FAILED) else (>> "%LOG%" echo FETCH: OK)
-schtasks /Create /F /TN "%TASK%" /SC HOURLY /TR "wscript.exe \"%~dp0hidden.vbs\"" >> "%LOG%" 2>&1
+schtasks /Create /F /TN "%TASK%" /SC HOURLY /TR "wscript.exe \"%MIR%\hidden.vbs\"" >> "%LOG%" 2>&1
 if errorlevel 1 (>> "%LOG%" echo TASK: FAILED) else (>> "%LOG%" echo TASK: OK)
 schtasks /Query /TN "%TASK%" /FO LIST >> "%LOG%" 2>&1
 type "%LOG%"
