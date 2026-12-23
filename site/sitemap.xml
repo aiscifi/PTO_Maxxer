@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- PTO-031: /contact and /privacy serve the planner page, whose canonical address is /, so they are not listed. lastmod is the day the text of that page last changed. -->
+<!-- PTO-031: lastmod is the day the text of that page last changed. PTO-561: /about and /privacy are pages of their own (they served the planner page until v2.1.q); /contact goes to /about. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://ptomaxxer.com/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://ptomaxxer.com/faq</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://ptomaxxer.com/blog</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://ptomaxxer.com/about</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ptomaxxer.com/privacy</loc><lastmod>2026-12-23</lastmod></url>
 </urlset>
