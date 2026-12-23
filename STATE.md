@@ -45,7 +45,7 @@ history (git, `decisions/`, `docs/page-notes.md`), no row statuses (`python3 too
 2. `on` rows of `state_days_added.tsv` and `state_closings.tsv` need dates at a rollover (`docs/rollover.md`).
 3. The page test (56 named cases, on the frozen block `tools/tests/data-2027-2028.js`; `tools/tests/data-pass.js` loads the tables when they change; ESLint on the page) covers
    Save As and Open, the .ics and CSV, Print's PDFs (F1 to F3), PTO days, cards, events, reminders, Auto-plan, the Timeline's zoom (Z1) and Blackout's three pills (BO1). Nothing tests the
-   state's days, the Events lists' look, the icons, the menu windows and panes, Blackout's rows, the Resets' confirm, the phone's
+   Month view, the themes, the state's days, the Events lists' look, the icons, the menu windows and panes, Blackout's rows, the Resets' confirm, the phone's
    opening pane, accrual, the request texts, the layout, the Timeline's drawing, Day details' source links or About's
    Attributions; those are checked with real clicks only.
 4. `docs/layout.md`, `public-release.md`, `build.md`, `data-tables.md`, `what-it-is.md` and `competitors.md` date from chat 13;
