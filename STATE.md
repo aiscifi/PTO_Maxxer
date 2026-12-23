@@ -2,13 +2,13 @@
 
 State only: what is live, where the work stands, what waits on Lief, what is known to be missing. No rules (`CLAUDE.md`), no
 history (git, `decisions/`, `docs/page-notes.md`), no row statuses (`python3 tools/pto orient`). Brought level after every publish;
-`pto check` caps it at 60 lines. Last updated: 12/22/2026, at the close of chat 104 (v2.1.i published and deployed).
+`pto check` caps it at 60 lines. Last updated: 12/22/2026, chat 105 (v2.1.j published; ptomaxxer.com still serves v2.1.i).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v2.1.i** (chat 104), version id `1797999305-c979`; the artifact reads public (shared_live and artifact_title on every publish). The next 2.1 label is **v2.1.j**; 2.3P publishes are labeled v2.3.x (TAG_RE takes no P); the next is **v2.3.d**.
+- Live version: **v2.1.j** (chat 105), version id `1798000912-09c5`, with the themes' pictures as files under `themes/` (PTO-532); the artifact reads public (shared_live and artifact_title on every publish). The next 2.1 label is **v2.1.k**; 2.3P publishes are labeled v2.3.x (TAG_RE takes no P); the next is **v2.3.d**.
 - Public site: https://ptomaxxer.com/ serves **v2.1.i** (`deploys.tsv`, 12/22/2026, chat 104; with v2.3.c's blog), with `build/static/` (FAQ, llms.txt, robots, sitemap, icons, `_headers`) and the typefaces and jsPDF as files of the host. "Publish" updates the artifact, "deploy" the site (skill `pto-deploy`).
 - Every publish is in `publishes.tsv`; `list_files`' sha256 equals publish-prep's (PTO-309). `v0.4.a` is the fallback page. The artifact's title, "PTO Maxxer: Free PTO Planner, Private, No Ads, No Account" (PTO-425, PTO-518), must match the template's `<title>`, or the server rewrites it.
 
@@ -17,7 +17,7 @@ history (git, `decisions/`, `docs/page-notes.md`), no row statuses (`python3 too
 1. Versions 2.0 and 2.0R are done (chat 99). Chat 100: the marketing go-live. Promotion rows are **2.3P**, worked in parallel
    (`pto` accepts N.NP); `docs/launch/go-live.md` is the checklist, `drafts.md` the posts and pitches for his review. v2.0.65
    carries his title, descriptions, FAQ and llms.txt; the repo is public under PolyForm Noncommercial / CC BY-NC, GitHub set
-   up (PTO-506). The 2.1 rows run in his order (Order column, chat 102): 518, 502, 517, 194, 212, 213, 239 closed (v2.1.c); 312 closed (v2.1.d to v2.1.h: the calendar's zoom - + at the pane's upper right in place of the span pills; Month fits the pane with room; themes, the first Hiroshige, its paper on menus, drops and windows); 525 to 531 closed (v2.1.h, v2.1.i: the Timeline's - + step Week to Year, its track holds still; Artwork by the Legend shows the print at full strength); 429, 299, 150 next on his word (PTO-435 has no order; 524 rejected); the Planned Features list (PTO-517) stays shut until he vets it; 500, 410, 498, 499, 501 held after them. PTO-035 rejected.
+   up (PTO-506). The 2.1 rows run in his order (Order column, chat 102): 518, 502, 517, 194, 212, 213, 239 closed (v2.1.c); 312 closed (v2.1.d to v2.1.h: the calendar's zoom - + at the pane's upper right in place of the span pills; Month fits the pane with room; themes, the first Hiroshige, its paper on menus, drops and windows); 525 to 531 closed (v2.1.h, v2.1.i: the Timeline's - + step Week to Year, its track holds still; Artwork by the Legend shows the print at full strength); 532 to 534 closed (v2.1.j: themes as data, light or dark, pictures loaded when chosen; Merian and Cosmic Cliffs; adding one: `docs/themes.md`); 429, 299, 150 next on his word (PTO-435 has no order; 524 rejected); the Planned Features list (PTO-517) stays shut until he vets it; 500, 410, 498, 499, 501 held after them. PTO-035 rejected.
 2. The chat 98 review (`docs/reviews/project-review-2.0.md`) is worked; its G1 to G3 ruled in chat 99. Its scripts:
    `docs/reviews/review-2.0-exp/` (`PTO_SITE_DIR` points them at a build).
 3. The page opens in Basic on a first visit (PTO-434), then in the mode last chosen (`MODE_KEY`). The page test runs in Advanced
@@ -45,7 +45,7 @@ history (git, `decisions/`, `docs/page-notes.md`), no row statuses (`python3 too
 2. `on` rows of `state_days_added.tsv` and `state_closings.tsv` need dates at a rollover (`docs/rollover.md`).
 3. The page test (58 named cases, on the frozen block `tools/tests/data-2027-2028.js`; `tools/tests/data-pass.js` loads the tables when they change; ESLint on the page) covers
    Save As and Open, the .ics and CSV, Print's PDFs (F1 to F3), PTO days, cards, events, reminders, Auto-plan, the Timeline's zoom and its still track (Z1), the calendar's zoom (M2, B1) and Blackout's three pills (BO1). Nothing tests the
-   Month view, the themes, Artwork, the state's days, the Events lists' look, the icons, the menu windows and panes, Blackout's rows, the Resets' confirm, the phone's
+   Month view, the themes' look (data-pass.js checks their rows), Artwork, the state's days, the Events lists' look, the icons, the menu windows and panes, Blackout's rows, the Resets' confirm, the phone's
    opening pane, accrual, the request texts, the layout, the Timeline's drawing, Day details' source links or About's
    Attributions; those are checked with real clicks only.
 4. `docs/layout.md`, `public-release.md`, `build.md`, `data-tables.md`, `what-it-is.md` and `competitors.md` date from chat 13;
