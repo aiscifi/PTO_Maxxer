@@ -1051,6 +1051,7 @@ body:not(.art) #art-b { display: none; }
 .thp .thg button:hover { background: var(--pick); } .thp .thg button[aria-checked="true"] { background: var(--pick); box-shadow: inset 0 0 0 2px var(--ink); font-weight: 700; }
 .thp .thg button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .thp .thg i { display: block; align-self: stretch; height: 68px; margin-bottom: 3px; border-radius: 4px; border: 1px solid var(--line); background: #fbf8f1 center / cover no-repeat; }
+.thp .thg .thm { grid-column: 1 / -1; margin: 2px 0 -4px; cursor: default; color: var(--muted); }   /* PTO-535: Light and Dark, row 5's hairline as a label, not a fold */
 .thp .thg small { font-family: var(--f-data); font-size: 10px; font-weight: 500; color: var(--muted); } .thp .thd { color: var(--muted); }
 /* PTO-341 (Lief, chat 94): Months | Year and the Legend float in Year too, at the pane's lower right; the months leave them a band of their own (yrDraw), so no day is under them */
 @media screen { body.yron #keyfab { position: absolute; right: 4px; bottom: 12px; margin: 0; } }   /* the same spot as on the months: the pane keeps its scroll bar's room and 4px, so the buttons do not move between the two (4px apart until v2.0.45) */ .yr .yrv { padding-bottom: 56px; }
@@ -1382,7 +1383,7 @@ body.basic .prow, .prow[hidden] { display: none; }
         <button type="button" role="menuitem" id="menu-open" aria-haspopup="dialog" title="Open plans saved to a file; they replace the plans here">Open</button>
         <button type="button" role="menuitem" id="menu-print" aria-haspopup="dialog" title="The plan as a full-year calendar, to save, share or print">Print</button>   <!-- PTO-400 (Lief, chat 87): the calendar only; HR Request and Event Plan are pills in PTO Calculations -->
         <button type="button" role="menuitem" id="menu-exp" aria-haspopup="dialog" title="Your breaks as a calendar file">Export</button>
-        <button type="button" role="menuitem" id="menu-theme" aria-expanded="false" aria-controls="menu-theme-p">Theme<small id="theme-v">None</small></button>   <!-- PTO-312 (Lief, chat 103): the theme, chosen in a pane beside the menu as Privacy and About; many themes may come -->
+        <button type="button" role="menuitem" id="menu-theme" aria-expanded="false" aria-controls="menu-theme-p">Theme<small id="theme-v">Default</small></button>   <!-- PTO-312 (Lief, chat 103): the theme, chosen in a pane beside the menu as Privacy and About; many themes may come -->
         <button type="button" role="menuitem" id="menu-tip" data-href="https://ko-fi.com/ptomaxxer" title="Buy me a coffee on Ko-fi (opens a new tab)">Buy me a Coffee<small>Ko-fi <svg class="i ext" aria-hidden="true"><use href="#i-ext"/></svg></small></button>   <!-- PTO-045 (Lief, chat 79): a plain link to Ko-fi; PTO-375: renamed, the new-tab mark -->
         <button type="button" role="menuitem" id="menu-blog" data-href="https://ptomaxxer.com/blog" title="The PTO Maxxer blog">Blog</button>   <!-- PTO-507 (Lief, chat 101): the blog at ptomaxxer.com/blog, below Buy me a Coffee; same tab on the site (plans are kept after every change), a new tab only inside a frame -->
         <button type="button" role="menuitem" id="menu-priv" aria-expanded="false" aria-controls="menu-priv-p">Privacy</button>   <!-- PTO-025 (Lief, chat 70): Privacy Policy until v0.8.64 -->
@@ -1447,7 +1448,6 @@ body.basic .prow, .prow[hidden] { display: none; }
     <h3>License and Credits</h3>
     <p>Free under the <a href="https://github.com/aiscifi/PTO_Maxxer/blob/main/LICENSE" target="_blank" rel="noopener">PolyForm Noncommercial License 1.0.0</a>: anyone may use, share and change it for a noncommercial purpose, and no one may sell it. Event text and data: <a href="https://github.com/aiscifi/PTO_Maxxer/blob/main/LICENSE-DATA.md" target="_blank" rel="noopener">CC BY-NC 4.0</a>, except where a source's own license applies. Source code: <a href="https://github.com/aiscifi/PTO_Maxxer" target="_blank" rel="noopener">github.com/aiscifi/PTO_Maxxer</a></p>
     <p>Built with <a href="https://github.com/parallax/jsPDF/blob/master/LICENSE" target="_blank" rel="noopener">jsPDF</a> (MIT License) for PDF export; Familjen Grotesk, Public Sans and IBM Plex Mono (<a href="https://openfontlicense.org" target="_blank" rel="noopener">SIL Open Font License 1.1</a>); holiday data in part from <a href="https://github.com/commenthol/date-holidays" target="_blank" rel="noopener">date-holidays</a> (CC BY-SA 3.0).</p>
-    <p id="about-art"></p>   <!-- PTO-312 (Lief, chat 103): the themes' pictures, credited from themes.tsv -->
     <h3>Contact</h3>
     <p>Questions, corrections to an event, or suggestions: <a href="mailto:ptomaxxer@gmail.com">ptomaxxer@gmail.com</a></p>
     <h3>Version</h3>
@@ -1466,6 +1466,9 @@ body.basic .prow, .prow[hidden] { display: none; }
       <li>Categories were assigned by keyword and then reviewed by hand; a few days may still be misfiled.</li>
     </ul>
     <div id="attr"></div></details>
+    <!-- PTO-312 (Lief, chat 103): the themes' pictures, credited from themes.tsv. PTO-535 (Lief, chat 105): a fold like Attributions, closed at first -->
+    <details class="attrf" id="artf"><summary class="divlab" title="Click to show or hide the themes' licenses"><span>Theme Licenses</span></summary>
+    <ul class="srcl" id="about-art"></ul></details>
         </div>
       </div>
     </div></div>

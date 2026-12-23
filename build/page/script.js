@@ -3068,9 +3068,9 @@ function paintArt() { const on = artOn(), B = document.body, t = ART.t || {}; B.
   for (const k of [...ART_TOK, ...ART_MIX]) { const v = "--" + k.replace("_", "-"); if (on && t[k]) B.style.setProperty(v, t[k]); else B.style.removeProperty(v); }
   if (on && t.fiber) B.style.setProperty("--fiber", fiberOf(t.fiber)); else B.style.removeProperty("--fiber");
   if (on) { B.style.setProperty("--art", `url("${THEME_DIR}${t.img}")`); B.style.setProperty("--artpos", t.position); } else { B.style.removeProperty("--art"); B.style.removeProperty("--artpos"); }
-  $("theme-v").textContent = ART.t ? ART.t.name : "None";
+  $("theme-v").textContent = ART.t ? ART.t.name : "Default";
   $("theme-dk").hidden = !ART.t || on; if (ART.t) $("theme-dk").textContent = `${ART.t.name} shows in ${ART.t.mode} mode. Your choice is kept for when you switch back.`;
-  for (const b of $("theme-g").children) b.setAttribute("aria-checked", (b.dataset.id || null) === ART.id);
+  for (const b of $("theme-g").querySelectorAll("button")) b.setAttribute("aria-checked", (b.dataset.id || null) === ART.id);
   if (on) B.style.setProperty("--artcap", JSON.stringify(ART.t.caption)); else B.style.removeProperty("--artcap"); }
 // PTO-312 (Lief, chat 103): a theme brings its mode: a light theme turns the page light (a dark theme, when there is one, the reverse)
 function setArt(id, keep = true) { ART.t = (META.themes || []).find(t => t.id === id) || null; ART.id = ART.t ? id : null;
@@ -3084,14 +3084,17 @@ function artShut() { if ($("artv").hidden) return; $("artv").hidden = true; $("a
 $("art-b").addEventListener("click", artOpen); $("artv").addEventListener("click", artShut);
 document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !$("artv").hidden) { ev.preventDefault(); artShut(); $("art-b").focus(); } });
 addEventListener("scroll", artShut, { passive: true }); addEventListener("resize", artShut);
-$("theme-g").innerHTML = `<button type="button" role="radio" data-id="" aria-checked="true"><i></i>None</button>`   /* PTO-312 (Lief, chat 104): the name alone, no second line */
-  + (META.themes || []).map(t => `<button type="button" role="radio" data-id="${esc(t.id)}" aria-checked="false"><i style="background-image:url('${t.thumb}')"></i>${esc(t.name)}</button>`).join("");
+// PTO-312 (Lief, chat 104): a tile is the name alone, no second line. PTO-535 (Lief, chat 105): Default (no theme) first, then the themes under Light and Dark
+const thTile = t => `<button type="button" role="radio" data-id="${esc(t.id)}" aria-checked="false"><i style="background-image:url('${t.thumb}')"></i>${esc(t.name)}</button>`;
+$("theme-g").innerHTML = `<button type="button" role="radio" data-id="" aria-checked="true"><i></i>Default</button>`
+  + ["light", "dark"].map(m => { const ts = (META.themes || []).filter(t => t.mode === m);
+    return ts.length ? `<div class="divlab thm" role="presentation"><span>${m === "light" ? "Light" : "Dark"}</span></div>` + ts.map(thTile).join("") : ""; }).join("");
 // PTO-532 (Lief, chat 105): where the pictures come from, said in the pane
 $("theme-src").textContent = `A theme\u2019s picture loads from ${location.host || "this page\u2019s folder"} only when you choose it; the previews are part of the page. Nothing is sent.`;
 $("theme-g").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) setArt(b.dataset.id || null); });
 { let a = null; try { a = localStorage.getItem(ART_KEY); } catch (e) {} setArt(a, false); }
-// PTO-312: About credits each theme's picture (themes.tsv: credit, source, license)
-$("about-art").innerHTML = (META.themes || []).map(t => `Theme ${esc(t.name)}: ${esc(t.credit)} (<a href="${esc(t.source)}" target="_blank" rel="noopener">${esc(t.source.replace(/^https?:\/\//, ""))}</a>), ${esc(t.license)}.`).join(" ");
+// PTO-312: About credits each theme's picture (themes.tsv: credit, source, license). PTO-535 (Lief, chat 105): in a fold of its own, Theme Licenses, closed at first
+$("about-art").innerHTML = (META.themes || []).map(t => `<li><b>${esc(t.name)}</b>: ${esc(t.credit)} (<a href="${esc(t.source)}" target="_blank" rel="noopener">${esc(t.source.replace(/^https?:\/\//, ""))}</a>), ${esc(t.license)}.</li>`).join("");
 // PTO-266: the header menu. Opens below its button; closes on a second click, Escape, a click outside or a live entry.
 // The greyed entries (aria-disabled) do nothing until v0.9. Dark Mode left the menu at chat 66 (PTO-113): the toggle beside it carries it.
 { const B = $("menu-b"), M = $("menu"), items = () => [...M.querySelectorAll('[role="menuitem"]')].filter(b => b.offsetParent !== null);
