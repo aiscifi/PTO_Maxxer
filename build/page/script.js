@@ -456,22 +456,17 @@ function renderMeter() {
 const carryOf = y => !inHand(y) ? balIn(y, "carry") : S.hand.v === null ? 0 : hq(S.hand.H ? S.hand.v / dayLen() : S.hand.v);   // the Carryover on screen
 buildMeter();
 // PTO-272: a PTO Maxxer panel per year, after Auto-plan in the Basic tab; hidden while its year is off
-$("p-max").append(...YEARS.map(y => { const d = document.createElement("details"); d.className = "fold sugfold"; d.id = "p-sug" + y; d.open = true;   // PTO-315: the first year has no divider; PTO-291: a fold of PTO Maxxer
-  d.innerHTML = `<summary class="divlab yrow"><span class="ypill" id="h-sug${y}" title="Show or hide ${y}'s cards">${y}</span><button type="button" class="yrst" id="adef${y}" data-y="${y}" title="Reset ${y}: remove every PTO day placed in ${y}">Reset</button></summary><div class="sugs" id="sugs${y}"></div>`; return d; }));   // PTO-546 (Lief, chat 106, option C): every year shown has its row, the year a pill that folds it and its own Reset (the first year had no row, and one Reset for all stood in the views row, until v2.1.p)
+$("sugscroll").append(...YEARS.map(y => { const d = document.createElement("details"); d.className = "fold sugfold"; d.id = "p-sug" + y; d.open = true;   // PTO-315: the first year has no divider; PTO-291: a fold of PTO Maxxer
+  d.innerHTML = `<summary class="divlab" title="Click to show or hide the ${y} Maxxer"><span id="h-sug${y}">${y}</span></summary><div class="sugs" id="sugs${y}"></div>`; if (y === YEARS[0]) d.querySelector("summary").hidden = true; return d; }));   // PTO-546 (Lief, chat 107): the year dividers again; the first year has none (a row per year with a year pill and its own Reset at v2.1.p only)
 // PTO-275, PTO-291 (Lief, chat 63): PTO Maxxer's Reset clears every PTO day of the years shown as if clicked (K7), Auto-plan's
 // included; a confirm click (PTO-279). With nothing to clear it does nothing. PTO-315 (Lief, chat 68) gave Auto Maxxer a Reset of its own
 // for Days to Use; PTO-349 (Lief, chat 76) moved that to PTO Days' Reset. The picked pill clicked again still removes Auto-plan's days (PTO-284).
-const disarmSugClr = () => { for (const id of [...YEARS.map(y => "adef" + y), "pdef", "calcdef", "sdef", "hdef", "aureset"]) { const c = $(id); if (c.dataset.arm) { delete c.dataset.arm; c.textContent = id === "calcdef" ? "Reset All" : "Reset"; c.removeAttribute("aria-label"); clearTimeout(c.t); } } };
+const disarmSugClr = () => { for (const id of ["pdef", "calcdef", "sdef", "hdef", "aureset"]) { const c = $(id); if (c.dataset.arm) { delete c.dataset.arm; c.textContent = id === "calcdef" ? "Reset All" : "Reset"; c.removeAttribute("aria-label"); clearTimeout(c.t); } } };
 // PTO-474 (Lief, chat 96): the Resets of Your Schedule, Company Holidays and Auto Maxxer ask too. The first press reads Confirm, the second does it
 const askReset = (id, what, go) => $(id).addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); const c = ev.currentTarget, armed = !!c.dataset.arm; disarmSugClr(); if (armed) return go();
   c.dataset.arm = 1; c.textContent = "Confirm"; c.setAttribute("aria-label", `Confirm resetting ${what}`); c.t = setTimeout(disarmSugClr, 6000); });
 askReset("aureset", "Auto Maxxer", () => autoUndo());   // PTO-474 (Lief, chat 96): the days Auto Maxxer placed go, as a second press on its strategy does; the user's own stay
-for (const y of YEARS) $("adef" + y).addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); const c = ev.currentTarget;   // PTO-546: each year's Reset clears that year alone
-  const mine = () => ptoDays().filter(i => !isPast(i) && yearOf(i) === y), held = () => [...HOLD.keys()].filter(i => yearOf(i) === y);
-  if (!c.dataset.arm && !mine().length && !held().length) { disarmSugClr(); return; }
-  if (c.dataset.arm) { for (const i of held()) if (autoTag(i)) letGo(i); AUTOUNDO = null; S.auto.k = null;
-    mine().forEach(unclick); brkPrune(); selDay = null; disarmSugClr(); ptoChanged(); scnKeep(); }
-  else { disarmSugClr(); c.dataset.arm = 1; c.textContent = "Confirm"; c.setAttribute("aria-label", `Confirm resetting ${y}`); c.t = setTimeout(disarmSugClr, 6000); } });
+// PTO-546, PTO-500 (Lief, chat 107): PTO Maxxer has no Reset; PTO Balance's Reset (#pdef) clears the PTO days (one per year at v2.1.p, one in the views row until then)
 // PTO-318 (Lief, chat 68): PTO Days has its Reset again (gone since PTO-306): Days and Carryover, and a starting date's two figures, back to not entered.
 // PTO-349 (Lief, chat 76): it also clears the calendar: every PTO day still to come, in every year, as if clicked (K7), Auto-plan's with
 // them and Days to Use back to All (Auto Maxxer's own Reset, #aureset, is gone). A second press confirms, as PTO Maxxer's Reset. Days
@@ -956,7 +951,7 @@ let YRON = false; const YR = { y: null, f: null, q: 0, top: null, want: false };
 function see(el, o = {}) {
   if (YRON && el && $("year").contains(el)) return;   // PTO-341: the whole year is on screen already
   if (TLON && el && $("year").contains(el)) { if (el.dataset.i) { TL.go = +el.dataset.i; tlSync(); } else TL.top = 0; return; }   // a day asked for shows on the Timeline
-  if (!el) return; const sc = NARROW.matches && el.closest(".main, .pane"); if (!sc) return el.scrollIntoView(o);
+  if (!el) return; const sc = NARROW.matches && el.closest(".main, .sugscroll, .pane");   /* PTO-558: the cards scroll in #sugscroll */ if (!sc) return el.scrollIntoView(o);
   const r = el.getBoundingClientRect(), b = sc.getBoundingClientRect(), pad = parseFloat(getComputedStyle(sc).paddingTop) || 0;
   let dy;
   if (o.block === "center") dy = r.top - b.top - (sc.clientHeight - r.height) / 2;

@@ -12,3 +12,8 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Strict-Transport-Security: max-age=15552000; includeSubDomains
   Cache-Control: no-cache
+# PTO-550 (Lief, chat 107): the typefaces never change under their names, so the browser keeps them a year and does not ask again on each page;
+# with no-cache the Blog and FAQ drew their header in a fallback face while the fonts were rechecked, then changed size.
+/fonts/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable

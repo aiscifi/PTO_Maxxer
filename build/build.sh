@@ -11,3 +11,4 @@ cp work/events.tsv source/events.tsv   # PTO-155: the id registry is kept
 (cd work && python3 ../scripts/taxonomy.py | tail -1)
 cp work/events.tsv source/events.tsv   # PTO-378: the ids taxonomy.py assigns are kept too (the copy above keeps the last build's; provenance.tsv takes new ids one build later)
 python3 scripts/assemble.py
+python3 scripts/pages.py   # PTO-561: /about and /privacy from the planner's About and Privacy panes
