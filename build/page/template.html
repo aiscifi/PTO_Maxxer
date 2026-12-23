@@ -1018,7 +1018,7 @@ body.mon1 #year .my { font-family: var(--f-data); font-size: 18px; font-weight: 
 body.mon1 #year .grid { gap: 4px; } body.mon1 #year .dow div { font-size: 0; } body.mon1 #year .dow div::after { content: attr(data-d); font-size: 11px; letter-spacing: .1em; }
 body.mon1 #year .day, body.mon1 #year .empty-day { aspect-ratio: 4 / 3; min-height: 0; max-height: none; } body.mon1 #year .day .n { font-size: 15px; }
 body.art.mon1 #year .month > h3::after { content: var(--artcap); flex-basis: 100%; margin-top: 4px; font: 500 12px var(--f-body); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }   /* the theme's caption, Month only */
-/* PTO-312 (Lief, chat 103): a theme (themes.tsv; body.art, light mode only, kept in this browser). Its colors are set on the body; its picture, faded in the file, stands still
+/* PTO-312 (Lief, chat 103): a theme (themes.tsv; body.art in the theme's own mode, kept in this browser; PTO-532: data only, the amounts below are its a_* columns' defaults). Its colors are set on the body; its picture, faded in the file, stands still
    behind the calendar's pane and the Timeline while they scroll; the months lose their cards and the days let the picture through (PTO and holidays at 84% and 80%, the
    hatch of a day off darker); panels, the Planner's cards among them, on paper. Tiles in the Theme pane: the selected look as an inset ring, so nothing moves */
 body.art { background: var(--bg); --fiber: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22300%22%20height%3D%22300%22%3E%3Cfilter%20id%3D%22f%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.9%20.04%22%20numOctaves%3D%222%22%20seed%3D%223%22/%3E%3CfeColorMatrix%20values%3D%220%200%200%200%20.35%20%200%200%200%200%20.30%20%200%200%200%200%20.22%20%200%200%200%20.07%200%22/%3E%3C/filter%3E%3Crect%20width%3D%22300%22%20height%3D%22300%22%20filter%3D%22url%28%23f%29%22/%3E%3C/svg%3E"); }
@@ -1028,10 +1028,10 @@ body.art .panel { background-color: var(--panel); background-image: var(--fiber)
 body.art :is(.views, .strip details[open] > .drop, .strip .tabft .folds3 > details[open] > .drop, .win, .menu, .mpane, .rmenu, .clist, .results, .keypop, #hovtip, .hrpop, .namepop, #p-cats > summary, .tree-fix, .node.open, .multin) { background-color: var(--panel); background-image: var(--fiber); }
 body.art .main { background: var(--paper) var(--art) var(--artpos, center) / cover no-repeat; }
 body.art #year .month { background: transparent; border-color: transparent; }
-body.art .day:not(.legal, .pto, .off, .pre, .ctx, .leave, .part) { background: color-mix(in srgb, var(--surface) 12%, transparent); }
-body.art .day.off, body.art .day.ctx { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--off) 55%, transparent) 0 5px, color-mix(in srgb, var(--off-hatch) 75%, transparent) 5px 7px); }
-body.art .day.legal { background: color-mix(in srgb, var(--c-legal) 80%, transparent); } body.art .day.pto { background: color-mix(in srgb, var(--pto) 84%, transparent); }
-body.art #tlsec, body.art #tl-view, body.art .tlmh { background: transparent; } body.art .tlp { background: color-mix(in srgb, var(--surface) 70%, transparent); }
+body.art .day:not(.legal, .pto, .off, .pre, .ctx, .leave, .part) { background: color-mix(in srgb, var(--surface) var(--a-day, 12%), transparent); }
+body.art .day.off, body.art .day.ctx { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--off) var(--a-off, 55%), transparent) 0 5px, color-mix(in srgb, var(--off-hatch) var(--a-hatch, 75%), transparent) 5px 7px); }
+body.art .day.legal { background: color-mix(in srgb, var(--c-legal) var(--a-hol, 80%), transparent); } body.art .day.pto { background: color-mix(in srgb, var(--pto) var(--a-pto, 84%), transparent); }
+body.art #tlsec, body.art #tl-view, body.art .tlmh { background: transparent; } body.art .tlp { background: color-mix(in srgb, var(--surface) var(--a-tlp, 70%), transparent); }
 @media print { body.art .main { background: none; } }
 /* PTO-312 (Lief, chat 104): the calendar's zoom: the Timeline's - and + circles, held at the pane's upper right by a sticky band of no height, so nothing under it moves.
    The Year view's head leaves it room; the Timeline hides it (body.tlon); a phone shows it in Advanced only */
@@ -1050,7 +1050,6 @@ body:not(.art) #art-b { display: none; }
 .thp .thg button { display: flex; flex-direction: column; gap: 3px; text-align: left; padding: 6px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--ink); font: 500 13px var(--f-body); cursor: pointer; }
 .thp .thg button:hover { background: var(--pick); } .thp .thg button[aria-checked="true"] { background: var(--pick); box-shadow: inset 0 0 0 2px var(--ink); font-weight: 700; }
 .thp .thg button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.thp .thg i[style] { filter: brightness(.55) contrast(10) saturate(.8); }   /* the picture is faded in the file; its tile shows it plain */
 .thp .thg i { display: block; align-self: stretch; height: 68px; margin-bottom: 3px; border-radius: 4px; border: 1px solid var(--line); background: #fbf8f1 center / cover no-repeat; }
 .thp .thg small { font-family: var(--f-data); font-size: 10px; font-weight: 500; color: var(--muted); } .thp .thd { color: var(--muted); }
 /* PTO-341 (Lief, chat 94): Months | Year and the Legend float in Year too, at the pane's lower right; the months leave them a band of their own (yrDraw), so no day is under them */
@@ -1393,9 +1392,10 @@ body.basic .prow, .prow[hidden] { display: none; }
         </div>
         <div class="mpane pol thp" id="menu-theme-p" hidden>   <!-- PTO-312: one tile a theme (themes.tsv), None first; the chosen one in the selected look -->
         <h3>Theme</h3>
-        <p>A faded picture behind the calendar and the Timeline, and the page&rsquo;s colors warmed to it. Your PTO, holidays and breaks keep their colors.</p>
+        <p>A faded picture behind the calendar and the Timeline, and the page&rsquo;s colors matched to it. Your PTO, holidays and breaks keep their colors.</p>
         <p class="thd" id="theme-dk" hidden>Themes show in light mode. Your choice is kept for when you switch back.</p>
         <div class="thg" id="theme-g" role="radiogroup" aria-label="Theme"></div>
+        <p class="thd" id="theme-src"></p>   <!-- PTO-532 (Lief, chat 105): where the pictures load from -->
         </div>
         <div class="mpane pol" id="menu-priv-p" hidden>
         <h3>Privacy Policy</h3>
