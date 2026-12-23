@@ -7,3 +7,5 @@ build/work/*
 !build/work/data2.js
 build/pto-planner.html
 build/themes/
+build/static/about.html
+build/static/privacy.html

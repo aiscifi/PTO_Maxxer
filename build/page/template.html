@@ -162,7 +162,7 @@ button, input, select { font: inherit; color: inherit; }
    at its vertical centre that collapses the pane; collapsed, the chevron points the other way and
    brings it back. The line is still the drag-to-resize gutter. This replaced the Expand calendar
    button: with either pane collapsed the calendar is in its large format (body.xp). */
-.gutter::after { content: ""; position: absolute; top: 0; bottom: 0; left: 4px; width: 2px; border-radius: 999px; background: var(--line); transition: background .15s; }
+.gutter::after { content: ""; position: absolute; top: 0; bottom: 0; left: 4px; width: 2px; border-radius: 999px; background: transparent; transition: background .15s; }   /* PTO-551 (Lief, chat 107): no line at rest, the handle marks the edge; --line until v2.1.q */
 .gutter:hover::after, .gutter:focus-visible::after, .gutter.drag::after { background: var(--focus); }
 .phandle { position: absolute; z-index: 16; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 16px; height: 48px; padding: 0; display: grid; place-items: center;
   border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--muted); cursor: pointer; }
@@ -207,7 +207,7 @@ body.lc .gutter::after { background: var(--streak); } body.lc .phandle { border-
 }
 /* PTO-396 (Lief, chat 87): a box the pointer is over, or that holds the focus, takes the 2px --focus outline of PTO-395's open drop;
    a hover on its title shows #hovtip, what to do there (the menu's surface, 13px) */
-:is(.strip > .panel, #p-max):is(:hover, :focus-within) { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }
+.strip > .panel:is(:hover, :focus-within) { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }
 .pht[data-tip] { cursor: help; }
 #hovtip { position: fixed; z-index: 60; max-width: 300px; padding: 8px 10px; font-size: 13px; font-weight: 400; line-height: 1.4; color: var(--ink);
   background: var(--surface); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,.14); pointer-events: none; }
@@ -515,14 +515,15 @@ div[data-lastpass-root], div[data-lastpass-icon-root] { display: none !important
      (Firefox) takes its own thin bar. Setting scrollbar-width where ::-webkit exists would switch
      the 6px rules off, hence the two @supports blocks. */
   @supports selector(::-webkit-scrollbar) {
-    .left::-webkit-scrollbar, .main::-webkit-scrollbar, .center::-webkit-scrollbar { width: 6px; }
+    .left::-webkit-scrollbar, .main::-webkit-scrollbar, .center::-webkit-scrollbar, .sugscroll::-webkit-scrollbar { width: 6px; }
+    .sugscroll::-webkit-scrollbar-track { background: transparent; } .sugscroll::-webkit-scrollbar-thumb { background: transparent; border-radius: 999px; } .sugscroll:hover::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--muted) 55%, transparent); }
     .left::-webkit-scrollbar-track, .main::-webkit-scrollbar-track, .center::-webkit-scrollbar-track { background: transparent; }
     .main::-webkit-scrollbar-thumb, .center::-webkit-scrollbar-thumb, .left:hover::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--muted) 55%, transparent); border-radius: 999px; }
     .left::-webkit-scrollbar-thumb { background: transparent; border-radius: 999px; }
   }
   @supports not selector(::-webkit-scrollbar) {
     .left, .main, .center { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--muted) 55%, transparent) transparent; }
-    .left:not(:hover) { scrollbar-color: transparent transparent; }
+    .left:not(:hover), .sugscroll:not(:hover) { scrollbar-color: transparent transparent; } .sugscroll { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--muted) 55%, transparent) transparent; }
   }
 }
 
@@ -827,14 +828,6 @@ body:not(.xp) .day.part .ics, body:not(.xp) .day.part .pbag { display: none; }
 .aunt input[type=range]:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 999px; } .aunt input[type=range]:disabled { cursor: default; } .aunr.off .aunt { opacity: .45; }
 .aunk { position: absolute; left: 8px; right: 8px; top: 3.5px; height: 9px; pointer-events: none; } .aunk i { position: absolute; top: 0; width: 1px; height: 9px; background: var(--ink); transform: translateX(-.5px); }   /* PTO-317: at most five; PTO-394: inside the pill */
 .sugfold > summary[hidden] { display: none; } .sugfold > .sugs { margin-top: 6px; }
-/* PTO-546 (Lief, chat 106, option C): each year's row: the year a pill that folds its cards, its own Reset at the right; no rules beside the year */
-.sugfold > .divlab.yrow { justify-content: space-between; gap: 8px; margin: 10px 0 0; } .sugfold > .divlab.yrow::before, .sugfold > .divlab.yrow::after { display: none; }
-.ypill { display: inline-flex; align-items: center; gap: 9px; padding: 4px 12px 4px 14px; border: 2px solid var(--c-legal); border-radius: 999px; background: var(--c-legal); color: var(--legal-ink); font: 800 16px/1.1 var(--f-data); letter-spacing: .08em; }
-.ypill::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(2px) rotate(-135deg); }
-.sugfold:not([open]) > .yrow .ypill { background: var(--surface); color: var(--c-legal); } .sugfold:not([open]) > .yrow .ypill::after { transform: translateY(-2px) rotate(45deg); }
-.yrow:hover .ypill { box-shadow: 0 0 0 2px color-mix(in srgb, var(--c-legal) 35%, transparent); }
-.yrst { flex: none; padding: 4px 12px; border: 2px solid var(--c-legal); border-radius: 999px; background: var(--surface); color: var(--c-legal); font: 700 12px/1.2 var(--f-data); cursor: pointer; }
-.yrst:hover { background: color-mix(in srgb, var(--c-legal) 14%, var(--surface)); } .yrst[data-arm] { background: var(--c-legal); color: var(--legal-ink); }
 /* PTO-315 (Lief, chat 68): the year dividers of PTO Maxxer in the calendar year break's color and data font (.yrule), at 18px and a 3px rule */
 .sugfold > .divlab { font-family: var(--f-data); font-size: 18px; font-weight: 800; letter-spacing: .1em; color: var(--c-legal); }
 .sugfold > .divlab::before, .sugfold > .divlab::after { border-top: 3px solid var(--c-legal); border-radius: 2px; }
@@ -989,9 +982,22 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 /* PTO-341 (Lief, chat 94): the floaters stand 12px over the pane's foot in both spans: the sticky bottom of -20px is measured inside the pane's 32px foot padding (14px until v2.0.45, which put them 34px higher on the months than in Year). The calendar's span, Months | Year, floats beside the Legend button in the header toggle's two-part look, Advanced only */
 .kfr { display: flex; align-items: center; gap: 8px; } 
 /* PTO-470 (Lief, chat 96): the two view toggles (pattern 47) head PTO Maxxer, side by side, equal halves, 32px; they stay under the tabs while the cards scroll */
-.views { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; position: sticky; top: var(--bar); z-index: 3; margin: 0 -16px 4px; padding: 10px 16px; background: var(--surface); }
+.views { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex: none; margin: 0; padding: 0 0 10px; }   /* PTO-558 (Lief, chat 107): it does not scroll; only the cards below it do (#sugscroll). Sticky over the scrolling pane until v2.1.q */
 .views .vtog { flex: 1 1 118px; height: 32px; display: grid; grid-template-columns: 1fr 1fr; } .views .vtog button { padding: 0 2px; font-size: 13px; } .views .vtog button:disabled { opacity: .5; cursor: default; }
-@media screen and (max-width: 900px) { .views { top: 0; } } @media print { .views { display: none; } }
+@media print { .views { display: none; } }
+/* PTO-551, PTO-558 (Lief, chat 107): the Planner tab: no box round the cards (#p-max was a panel); the tabs and the views row hold still and
+   the cards scroll in #sugscroll, whose scroll bar starts under the views row */
+.pmax { min-width: 0; } .sugscroll { min-height: 0; }
+@media screen and (min-width: 901px) {
+  .left[data-tab="max"] { overflow: hidden; padding-bottom: 0; scrollbar-gutter: auto; padding-right: 8px; }
+  .left[data-tab="max"] #p-max { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+  .sugscroll { flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; margin-right: -6px; padding: 0 2px 32px 0; }
+}
+@media screen and (max-width: 900px) {
+  .pane[data-p="max"] { overflow: hidden; padding-bottom: 0; }
+  #p-max { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+  .sugscroll { flex: 1 1 auto; overflow-y: auto; overscroll-behavior-y: contain; padding-bottom: 40px; }
+}
 /* PTO-434 (Lief, chat 94): Basic and Advanced. The toggle sits after the title in the header's two-part look; the notice is a quiet text button beside it while settings made in Advanced still apply.
    Basic hides the view toggle, Compare, PTO Balance's three folds, Other Shifts, the state field, the calendar's head bar and the whole left pane: the calendar takes the row's width.
    In Basic, PTO Balance is split: the balance above, Auto Maxxer's four strategies below a line, all days used. On a phone Basic is the calendar alone. */
@@ -1620,11 +1626,11 @@ body.basic .prow, .prow[hidden] { display: none; }
       <div class="pane" data-p="max">
       <!-- PTO-315 (Lief, chat 68): Auto Maxxer and PTO Maxxer are panels of their own, each with its Reset (one panel with folds since PTO-291).
            PTO Maxxer holds the cards; the first year has no divider, each later year shown has a divider with its year (p-sug<year>, made by the script) -->
-      <details class="panel" data-g="max" id="p-max" open>
-        <summary hidden><h2 class="ph"><span id="h-max">PTO Maxxer</span></h2></summary>   <!-- PTO-481 (Lief, chat 97): no title row; the Planner tab names the pane -->
-        <!-- PTO-470 (Lief, chat 96): what the calendar's pane shows, two sets of two: Calendar or Timeline (in the header until v2.0.52), and the calendar's span (beside Legend until then) -->
+      <div class="pmax" id="p-max">   <!-- PTO-551, PTO-558 (Lief, chat 107): no box round the cards; the views row stays put and only the cards scroll (#sugscroll). A panel (details) until v2.1.q -->
+        <!-- PTO-470 (Lief, chat 96): what the calendar's pane shows: Calendar or Timeline (in the header until v2.0.52) -->
         <div class="views" id="views"><div class="vtog" id="vtog" role="radiogroup" aria-label="View"><button type="button" role="radio" id="vw-cal" data-w="Calendar" aria-checked="true" title="Show the calendar">Calendar</button><button type="button" role="radio" id="vw-tl" data-w="Timeline" aria-checked="false" title="Show the year in one line: your breaks, the holidays and your totals">Timeline</button></div></div>
-      </details>
+        <div class="sugscroll" id="sugscroll"></div>   <!-- the year folds (p-sug<year>), made by the script -->
+      </div>
       </div>
 
       <div class="pane" data-p="events">
