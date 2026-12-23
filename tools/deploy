@@ -18,7 +18,7 @@ git -C "$top" worktree add -q --detach "$tmp" "$commit"
 grep -q "BUILD_RAW = \"$label\"" "$tmp/build/pto-planner.html" || { echo "deploy: the label is not in the built page" >&2; exit 1; }
 cp "$tmp/build/pto-planner.html" "$top/site/index.html"
 # PTO-031: the files beside the page (the FAQ, robots.txt, sitemap.xml, llms.txt) are kept in build/static and reach site/ only here, so they go live with a deploy and not with the commit that writes them.
-if [ -d "$tmp/build/static" ]; then cp "$tmp/build/static/"* "$top/site/"; fi
+if [ -d "$tmp/build/static" ]; then cp -r "$tmp/build/static/"* "$top/site/"; fi   # PTO-562: -r for blog/, the posts
 # PTO-491: /.well-known/security.txt (a dot folder the * above leaves out)
 if [ -d "$tmp/build/static/.well-known" ]; then mkdir -p "$top/site/.well-known"; cp "$tmp/build/static/.well-known/"* "$top/site/.well-known/"; fi
 # PTO-330: the files the page names when built with PTO_SITE=1 (an earlier label writes them into the page and ignores these)

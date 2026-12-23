@@ -35,11 +35,13 @@ function fed(y) {
       for (const k of ["paper", "panel", "surface", "muted"]) if (B.style.getPropertyValue("--" + k) !== t[k]) o.f.push(`--${k} is not ${t[k]}`);
       if (B.style.getPropertyValue("--art") !== `url("${THEME_DIR}${t.img}")`) o.f.push("--art does not name its picture in THEME_DIR");
       if (/^data:/.test(t.img) || /^data:/.test(t.full) || !/^data:image\/webp;base64,/.test(t.thumb)) o.f.push("the picture or print is in the page, or the thumbnail is not");
-      if (!$("about-art").textContent.includes(t.credit)) o.f.push("About does not credit it");
+      o.credit = t.credit;   // PTO-561: About is the site page now; its credit is checked below, in the page pages.py writes
       $("theme").click(); if (B.classList.contains("art")) o.f.push("still shown in the other mode"); if ($("theme-dk").hidden) o.f.push("no note in the other mode"); $("theme").click();
       out.push(o); }
     setArt(null); return out; });
   for (const o of th) for (const f of o.f) F.push(`theme ${o.id}: ${f}`);
+  { const ab = require("path").join(__dirname, "../../build/static/about.html"), fs = require("fs"), esc = x => x.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;");
+    if (fs.existsSync(ab)) { const a = fs.readFileSync(ab, "utf8"); for (const o of th) if (!a.includes(esc(o.credit))) F.push(`theme ${o.id}: /about does not credit it`); } }   // PTO-561 (chat 107): build/build.sh writes it
   for (const e of p.errors) F.push("page error: " + e);
   await H.close();
   const s = `${((Date.now() - t0) / 1000).toFixed(0)}s`;

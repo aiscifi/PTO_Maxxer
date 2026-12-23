@@ -208,6 +208,7 @@ body.lc .gutter::after { background: var(--streak); } body.lc .phandle { border-
 /* PTO-396 (Lief, chat 87): a box the pointer is over, or that holds the focus, takes the 2px --focus outline of PTO-395's open drop;
    a hover on its title shows #hovtip, what to do there (the menu's surface, 13px) */
 .strip > .panel:is(:hover, :focus-within) { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }
+@media screen and (min-width: 901px) { :is(.left, .main):is(:hover, :focus-within) { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); } }   /* PTO-551 (Lief, chat 107): the left pane and the calendar/Timeline pane take the header boxes' outline while the pointer is over them or the focus is in them */
 .pht[data-tip] { cursor: help; }
 #hovtip { position: fixed; z-index: 60; max-width: 300px; padding: 8px 10px; font-size: 13px; font-weight: 400; line-height: 1.4; color: var(--ink);
   background: var(--surface); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,.14); pointer-events: none; }
@@ -956,16 +957,6 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .pol p, .pol li { font-size: 13px; line-height: 1.5; color: var(--ink); margin: 0 0 8px; } .pol ul { margin: 0 0 8px; padding-left: 18px; }
 .pol h3:not(:first-child) { margin-top: 16px; } .pol a { color: var(--focus); }
 /* PTO-370 (Lief, chat 79): About in titled sections; headings in the panel title's bold (row 1), 17px, ink */
-.pol.about h3 { font-size: 17px; font-weight: 700; text-transform: none; letter-spacing: 0; color: var(--ink); margin: 20px 0 6px; }
-.pol.about .lead { font-size: 14px; } .pol.about h3:first-child { margin-top: 8px; }
-.pol.about .srcl { font-size: 12px; color: var(--muted); }
-.pol.about .srcl li { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
-.pol.about .srcl a { color: var(--focus); }
-.pol.about .attrf { margin-top: 4px; }
-.pol.about .srcp { font-size: 12px; color: var(--muted); margin-top: 8px; }
-.attrf { margin-top: 20px; } .attrf > .divlab { margin-top: 0; }   /* PTO-261 */
-#attr h4 { font-size: 12px; font-weight: 700; margin: 12px 0 4px; } #attr h4 small { font-weight: 500; color: var(--muted); }
-#attr ul { columns: 2; column-gap: 20px; margin: 0; padding-left: 18px; font-size: 12px; } #attr li { break-inside: avoid; overflow-wrap: anywhere; } #attr li span { color: var(--muted); }
 .sources { font-size: 12px; color: var(--muted); max-width: 100ch; margin-top: 16px; }
 .sources a { color: var(--focus); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
@@ -1049,7 +1040,7 @@ body.art #tlsec, body.art #tl-view, body.art .tlmh { background: transparent; } 
 @media print { body.art .main { background: none; } }
 /* PTO-312 (Lief, chat 104): the calendar's zoom: the Timeline's - and + circles, held at the pane's upper right by a sticky band of no height, so nothing under it moves.
    The Year view's head leaves it room; the Timeline hides it (body.tlon); a phone shows it in Advanced only */
-.czw { position: sticky; top: 0; z-index: 21; height: 0; display: flex; justify-content: flex-end; pointer-events: none; } .czw .calz { pointer-events: auto; display: flex; gap: 6px; margin: 2px 4px 0 0; }   /* where the Timeline's stand, so they do not move between the views */
+.czw { position: sticky; top: 0; z-index: 21; height: 0; display: flex; justify-content: flex-end; pointer-events: none; } .czw .calz { pointer-events: auto; display: flex; gap: 6px; margin: 9px 13px 0 0; }   /* Lief, chat 107: inside the month's corner, level with its title (2px 4px, on the month's edge, until v2.1.q) */   /* where the Timeline's stand, so they do not move between the views */
 .calz button { width: 26px; height: 26px; padding: 0; line-height: 1; box-shadow: 0 1px 4px rgba(0,0,0,.12); } .calz button:disabled { opacity: .4; cursor: default; background: var(--surface); color: var(--muted); }
 @media screen { body.yron .czw { position: absolute; top: 8px; right: 4px; } body.yron #yrsec .tlh { padding-right: 92px; } } @media (max-width: 900px) { body.basic .czw { display: none; } }
 @media print { .czw { display: none; } }
@@ -1404,9 +1395,9 @@ body.basic .prow, .prow[hidden] { display: none; }
         <button type="button" role="menuitem" id="menu-theme" aria-expanded="false" aria-controls="menu-theme-p">Theme<small id="theme-v">Default</small></button>   <!-- PTO-312 (Lief, chat 103): the theme, chosen in a pane beside the menu as Privacy and About; many themes may come -->
         <button type="button" role="menuitem" id="menu-tip" data-href="https://ko-fi.com/ptomaxxer" title="Buy me a coffee on Ko-fi (opens a new tab)">Buy me a Coffee<small>Ko-fi <svg class="i ext" aria-hidden="true"><use href="#i-ext"/></svg></small></button>   <!-- PTO-045 (Lief, chat 79): a plain link to Ko-fi; PTO-375: renamed, the new-tab mark -->
         <button type="button" role="menuitem" id="menu-blog" data-href="https://ptomaxxer.com/blog" title="The PTO Maxxer blog">Blog</button><button type="button" role="menuitem" id="menu-faq" data-href="https://ptomaxxer.com/faq" title="Questions and answers about PTO Maxxer">FAQ</button>   <!-- PTO-507 (Lief, chat 101): the blog at ptomaxxer.com/blog, below Buy me a Coffee; same tab on the site (plans are kept after every change), a new tab only inside a frame -->
-        <button type="button" role="menuitem" id="menu-priv" aria-expanded="false" aria-controls="menu-priv-p">Privacy</button>   <!-- PTO-025 (Lief, chat 70): Privacy Policy until v0.8.64 -->
+        <button type="button" role="menuitem" id="menu-priv" data-href="https://ptomaxxer.com/privacy" title="The privacy policy">Privacy</button>   <!-- PTO-025 (Lief, chat 70): Privacy Policy until v0.8.64 -->
         <!-- PTO-374 (Lief, chat 79): Contact & Privacy and About open under their entry in the menu, not as windows; the entry keeps the focus and closes them -->
-        <button type="button" role="menuitem" id="menu-about" aria-expanded="false" aria-controls="menu-about-p">About</button>   <!-- PTO-326 (Lief, chat 71): Sources and Notes moved inside -->
+        <button type="button" role="menuitem" id="menu-about" data-href="https://ptomaxxer.com/about" title="About PTO Maxxer: license, credits, contact, sources">About<small id="about-ver"></small></button>   <!-- PTO-561 (Lief, chat 107): About and Privacy open their pages, as Blog and FAQ (panes under their entries until v2.1.q) -->   <!-- PTO-326 (Lief, chat 71): Sources and Notes moved inside -->
         <button type="button" role="menuitem" id="menu-plan" aria-disabled="true" title="Coming soon">Planned Features</button>   <!-- PTO-517 (Lief, chat 102): greyed and shut until he vets the list (#menu-plan-p, kept below) -->
         </div>
         <div class="mpane pol thp" id="menu-theme-p" hidden>   <!-- PTO-312: one tile a theme (themes.tsv), None first; the chosen one in the selected look -->
@@ -1415,26 +1406,6 @@ body.basic .prow, .prow[hidden] { display: none; }
         <p class="thd" id="theme-dk" hidden>Themes show in light mode. Your choice is kept for when you switch back.</p>
         <div class="thg" id="theme-g" role="radiogroup" aria-label="Theme"></div>
         <p class="thd" id="theme-src"></p>   <!-- PTO-532 (Lief, chat 105): where the pictures load from -->
-        </div>
-        <div class="mpane pol" id="menu-priv-p" hidden>
-        <h3>Privacy Policy</h3>
-    <p>Last updated: December 19, 2026</p>
-    <p>This Privacy Policy describes how PTO Maxxer (&ldquo;We&rdquo;, &ldquo;Us&rdquo; or &ldquo;Our&rdquo;), Oregon, United States, handles information when You use the website at ptomaxxer.com (the &ldquo;Service&rdquo;). In short: the Service collects no Personal Data, meaning information that relates to an identified or identifiable person. This Privacy Policy was created with the help of the <a href="https://www.termsfeed.com/privacy-policy-generator/" target="_blank" rel="noopener">Privacy Policy Generator</a>.</p>
-    <h3>What We collect</h3>
-    <p>Nothing. The Service has no account or sign-in, sets no cookies, and uses no analytics, advertising, web beacons or other tracking. Your plans are worked out in Your browser and are not sent to Us. We do not sell or share Personal Data.</p>
-    <h3>What stays on Your device</h3>
-    <p>The page keeps Your plans and Your theme in Your browser&rsquo;s local storage, so they are there when You return. They never leave Your device and We cannot see them. Clearing this site&rsquo;s data in Your browser removes them. Save writes a file to Your device and Open reads one back; neither sends anything.</p>
-    <h3>Services the page uses</h3>
-    <p>Like any website, the Service reaches You through a host, which receives Your IP address and browser details with each request. The page loads nothing from anyone else: its typefaces and PDF library are part of the page.</p>
-    <p>Cloudflare, Inc. serves the site and may keep server logs (<a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">its privacy policy</a>).</p>
-    <h3>If You email Us</h3>
-    <p>Your address and message are kept in Our Gmail mailbox (Google) to answer You. They are not used for marketing or shared, and are deleted on request.</p>
-    <h3>Your rights</h3>
-    <p>We hold no data about You from the Service, so there is nothing there to access, correct or delete. For email You sent Us, write to <a href="mailto:ptomaxxer@gmail.com">ptomaxxer@gmail.com</a> to have it deleted.</p>
-    <h3>Links to other websites</h3>
-    <p>Events link to the websites that describe them, which We do not operate. We have no control over, and assume no responsibility for, their content or privacy practices; review the privacy policy of every site You visit.</p>
-    <h3>Changes to this Privacy Policy</h3>
-    <p>We may update this Privacy Policy from time to time. Changes are posted here, with the &ldquo;Last updated&rdquo; date above, and are effective when posted.</p>
         </div>
         <div class="mpane pol plan" id="menu-plan-p" hidden>   <!-- PTO-517: the open 2.x rows a visitor would notice, in plain words; Lief reviews and votes on them. Not yet built. -->
     <h3>Planned Features</h3>
@@ -1459,34 +1430,6 @@ body.basic .prow, .prow[hidden] { display: none; }
       <li data-row="PTO-036">A link that shares a plan</li>
       <li data-row="PTO-343 PTO-353">Planning with friends and family</li>
     </ul>
-        </div>
-        <div class="mpane pol about" id="menu-about-p" hidden>
-    <h3>Overview</h3>   <!-- PTO-370 (Lief, chat 80): a title above the lead -->
-    <p class="lead">PTO Maxxer turns your paid time off into the longest breaks it can, by planning around weekends, holidays and your employer&rsquo;s days off.</p>
-    <h3>License and Credits</h3>
-    <p>Free under the <a href="https://github.com/aiscifi/PTO_Maxxer/blob/main/LICENSE" target="_blank" rel="noopener">PolyForm Noncommercial License 1.0.0</a>: anyone may use, share and change it for a noncommercial purpose, and no one may sell it. Event text and data: <a href="https://github.com/aiscifi/PTO_Maxxer/blob/main/LICENSE-DATA.md" target="_blank" rel="noopener">CC BY-NC 4.0</a>, except where a source's own license applies. Source code: <a href="https://github.com/aiscifi/PTO_Maxxer" target="_blank" rel="noopener">github.com/aiscifi/PTO_Maxxer</a></p>
-    <p>Built with <a href="https://github.com/parallax/jsPDF/blob/master/LICENSE" target="_blank" rel="noopener">jsPDF</a> (MIT License) for PDF export; Familjen Grotesk, Public Sans and IBM Plex Mono (<a href="https://openfontlicense.org" target="_blank" rel="noopener">SIL Open Font License 1.1</a>); holiday data in part from <a href="https://github.com/commenthol/date-holidays" target="_blank" rel="noopener">date-holidays</a> (CC BY-SA 3.0).</p>
-    <h3>Contact</h3>
-    <p>Questions, corrections to an event, or suggestions: <a href="mailto:ptomaxxer@gmail.com">ptomaxxer@gmail.com</a></p>
-    <h3>Version</h3>
-    <p id="about-ver"></p>   <!-- PTO-369 (Lief, chat 79): a section; the label in the body font -->
-    <!-- PTO-261 (Lief, chat 77): the attributions, a fold drawn as a hairline named Attributions (row 5), closed at first.
-         PTO-370 (Lief, chat 79): the dates and sources open it, without a title -->
-    <details class="attrf" id="attrf"><summary class="divlab" title="Click to show or hide the attributions"><span>Attributions</span></summary>
-    <p class="srcp">Holiday packages are starting points. Check your employer&rsquo;s holiday schedule before requesting time off. Future events are subject to date confirmation or cancellation by the event organizer.</p>
-    <ul class="srcl">
-      <li>Dates come from the calendarr.com <a href="https://www.calendarr.com/united-states/observances-2027/" target="_blank" rel="noopener">2027</a>, <a href="https://www.calendarr.com/united-states/observances-2028/" target="_blank" rel="noopener">2028</a> and <a href="https://www.calendarr.com/united-states/observances-2029/" target="_blank" rel="noopener">2029</a> lists, the <a href="https://www.un.org/en/observances/list-days-weeks" target="_blank" rel="noopener">UN list of international days</a> (days calendarr lacks are tagged UN) and a short set of religious and cultural dates calendarr lacks (tagged added; Hindu dates are approximate).</li>
-      <li>Holidays abroad and state or provincial holidays come from the open-source date-holidays dataset; the UK uses England's list, and Washington's Native American Heritage Day was added by hand.</li>
-      <li>Observance months come from Wikipedia's <a href="https://en.wikipedia.org/wiki/List_of_month-long_observances" target="_blank" rel="noopener">list of month-long observances</a> and its list of US presidential proclamations.</li>
-      <li>Sporting events come from league and NCAA announcements; dates marked projected are not yet announced.</li>
-      <li>Astronomical events come from IMO, NAOJ and timeanddate.com eclipse lists; supermoons use the 90%-of-perigee rule.</li>
-      <li>Same-day duplicates are merged into one entry; search still finds the other names.</li>
-      <li>Categories were assigned by keyword and then reviewed by hand; a few days may still be misfiled.</li>
-    </ul>
-    <div id="attr"></div></details>
-    <!-- PTO-312 (Lief, chat 103): the themes' pictures, credited from themes.tsv. PTO-535 (Lief, chat 105): a fold like Attributions, closed at first -->
-    <details class="attrf" id="artf"><summary class="divlab" title="Click to show or hide the themes' licenses"><span>Theme Licenses</span></summary>
-    <ul class="srcl" id="about-art"></ul></details>
         </div>
       </div>
     </div></div>
