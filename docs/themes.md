@@ -15,16 +15,18 @@ A theme is data: one row of `build/source/themes.tsv`, one row of `build/source/
 - `img` (the faded picture, behind the calendar's pane and the Timeline, `position` as CSS background-position) and `full` (the
   print, for Artwork) are files beside the page, loaded only when chosen (`full` only when Artwork opens): `themes/` beside the
   artifact's page, `/themes/` on ptomaxxer.com. `thumb` (the tile) is written into the page. The Theme pane names the host.
-- `caption` is the artwork's title alone (PTO-535): under each month's name in Month and in bold on Artwork. `credit`, `source` and
-  `license` are Artwork's line and About's Theme Licenses fold (closed at first).
-- The Theme pane lists Default (no theme), then the themes under Light and Dark, by `mode`, in the table's order.
+- `caption` is a short title (PTO-539), shown under each month's name in Month; it should not pass about 125% of the width of the
+  heading "December 2027" (about 29 capitals; the page cuts it with an ellipsis at 130%). `title` is the full title, in bold on Artwork.
+  `credit`, `source` and `license` are Artwork's line and About's Theme Licenses fold (closed at first).
+- The Theme pane lists Light and Dark, each opening with its Default (no theme, that mode; PTO-541), then that mode's themes in the
+  table's order.
 
 ## Adding a theme (mechanical; one agent a theme)
 
 1. **Source (Lief picks).** CC0 or public domain, read from the source's own record, never a third-party site: Cleveland's Open
    Access API (`share_license_status` CC0), The Met or Art Institute open access, NASA/STScI (public domain; not ESA's CC BY copies).
    Landscape (wider than 1.25:1) with open space for the grid; nothing violent or graphic.
-2. **Rows.** `themes.tsv`: id, name, kind, mode, caption (the title alone), the three file names (`theme-<id>.webp`, `-full`, `-thumb`), position,
+2. **Rows.** `themes.tsv`: id, name, kind, mode, caption (a short title), title (the full one), the three file names (`theme-<id>.webp`, `-full`, `-thumb`), position,
    paper, credit, source, license. `theme_prep.tsv`: the image's address, crop (x0 y0 x1 y1 in its pixels, empty for all of it),
    sat 0.75 to 0.8, fade `auto`, the same paper, 1800 and 62, 900 and 35 to 40, thumb `full`, rebuild `yes`.
    Paper: a light theme's is near the picture's ground, lightened; a dark theme's near its darkest sky.
