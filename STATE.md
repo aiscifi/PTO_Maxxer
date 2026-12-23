@@ -36,6 +36,8 @@ history (git, `decisions/`, `docs/page-notes.md`), no row statuses (`python3 too
 - 2.3P (chat 101): the first blog post is live at /blog (PTO-512, PTO-507 done); PTO-513's list is approved (`docs/launch/similar-sites.md`); notes to write. His review: `docs/launch/drafts.md` (three posts, Show HN, Axios and press pitches); the Axios pitch goes first, this
   week. The 2.3P rows (promotion, 503 to 516) run beside 2.1; the 2.1 rows wait on his order. Deploy only when he says deploy. Cloudflare as set in PTO-029 (chat 77), NEL off since chat 99.
 
+- Chat 106, on his word: Blog/FAQ side rails and /about, /privacy pages (PTO-550); Cliffs past 0.153 (PTO-559); PTO-558 if seen.
+
 ## Known gaps
 
 1. `state_closings.tsv` is a small model's reading of one page, checked against its 2027 dates; 2028 and 2029 are computed. A
