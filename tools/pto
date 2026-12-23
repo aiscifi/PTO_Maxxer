@@ -40,8 +40,8 @@ LEGACY_COLS = COLS[:11]
 CATS = ["UX", "Planner", "Calendar", "Export", "Release", "Maintenance", "Research"]
 STATUSES = ["Open", "In progress", "Done", "Rejected", "Merged"]
 FINISHED = ["Done", "Rejected", "Merged"]
-TABS = ["backlog", "v2_3_features", "closed"]
-FUTURE_TAB = "v2_3_features"   # Lief, chat 78: open rows at 2.0 and later live on their own tab
+TABS = ["v2_3_features", "v3", "closed"]
+FUTURE_TAB = "v2_3_features"   # the V2 sheet of the workbook; Lief, chat 104: no Backlog tab, V3 rows on their own, Done and Rejected on Closed
 NOTE_MAX = 200
 ID_PAT = r"PTO-(?:\d{3}|X\d{2})"
 ID_RE = re.compile("^" + ID_PAT + "$")
@@ -143,14 +143,11 @@ def clean(value, field):
 
 
 def home_tab(r):
-    """The tab a row belongs on: 2.1 and later on v2_3_features (2.0 is current work, on backlog: Lief, chat 83), the rest on
-    backlog. A finished row never stays on v2_3_features (Lief, chat 83): Done at 2.0 sits on backlog, anything later on closed."""
-    if r["Status"] in FINISHED and r["Tab"] == "closed":
+    """The tab a row belongs on (Lief, chat 104): a finished row on closed; an open row at 3.0 or later on v3; every other open
+    row on v2_3_features, the workbook's V2 sheet (the Backlog tab, for 2.0 and earlier, is gone)."""
+    if r["Status"] in FINISHED:
         return "closed"
-    future = r["Version"] != "-" and ver_key(r["Version"]) >= (2, 1)
-    if future and (r["Status"] in FINISHED):
-        return "closed"
-    return FUTURE_TAB if future else "backlog"
+    return "v3" if r["Version"] != "-" and ver_key(r["Version"]) >= (3, 0) else FUTURE_TAB
 
 
 def find(rows, pid):
@@ -317,8 +314,8 @@ def cmd_set(a):
         if k == "order" and r["Order"] and not r["Order"].isdigit():
             die("order must be a whole number, or empty to clear it")
     keys = [p.split("=", 1)[0] for p in a.pairs]
-    if r["Status"] not in FINISHED and r["Tab"] == "closed":
-        r["Tab"] = home_tab(r)
+    if (r["Status"] not in FINISHED and r["Tab"] == "closed") or (r["Status"] in FINISHED and "status" in keys and "tab" not in keys):
+        r["Tab"] = home_tab(r)   # Lief, chat 104: a row marked Done, Rejected or Merged goes to closed
     elif "version" in keys and "tab" not in keys and r["Tab"] != "closed":
         r["Tab"] = home_tab(r)
     # PTO-247: the row is checked before anything is written, so a bad value never reaches backlog.tsv
@@ -586,9 +583,8 @@ def cmd_report(a):
             ["Generated %s. Current version: %s. Last publish: %s."
              % (today(), cur or "none", latest_tag() or "none")],
             ["The record is backlog.tsv plus decisions/<ID>.md in the repository; this workbook is a view of it."],
-            ["Backlog tab: current work, 2.0 included (Lief, chat 83), sorted ascending on Version, then Lief's order of work (Order), then ID. Done rows move to the Closed tab when their version closes or on Lief's word (chat 65)."],
-            ["v2_3_features tab: open rows at 2.1 and later (Lief, chats 78 and 83), sorted ascending on Version (Lief, chat 91); no Done or Merged row. Group, Prelim Value and Prelim Effort are Claude's preliminary triage (docs/reviews/triage-2.0-3.0.md); Usefulness and Effort are the earlier ratings."],
-            ["Closed tab: Done rows, and rejected and merged rows."],
+            ["V2 tab: open rows before 3.0, sorted ascending on Version (Lief, chat 91), then Order and ID; V3 tab: open rows at 3.0 and later (Lief, chat 104). Group, Prelim Value and Prelim Effort are Claude's preliminary triage (docs/reviews/triage-2.0-3.0.md); Usefulness and Effort are the earlier ratings."],
+            ["Closed tab: Done, Rejected and Merged rows; a row goes there when it is marked so (Lief, chat 104)."],
             ["Changes tab: every feature commit, oldest first. Type is add, update, remove or record."],
             ["Detail column: the file holding the options considered, the decision, and what was rejected."]]
     fhead = ["ID", "Category", "Version", "Status", "Group", "Prelim Value", "Prelim Effort", "Item",
@@ -601,15 +597,15 @@ def cmd_report(a):
                 "decisions/%s.md" % r["ID"], r["Legacy ID"]]
     future = sorted([r for r in rows if r["Tab"] == FUTURE_TAB], key=sort_key)   # Lief, chat 91: by Version, lowest first (by Group until then)
     sheets = [
-        ("Backlog", head, [line(r) for r in sorted((r for r in rows if r["Tab"] == "backlog"), key=sort_key)], widths, 2),
-        (FUTURE_TAB, fhead, [fline(r) for r in future], fwidths, 2),
+        ("V2", fhead, [fline(r) for r in future], fwidths, 2),
+        ("V3", fhead, [fline(r) for r in sorted([r for r in rows if r["Tab"] == "v3"], key=sort_key)], fwidths, 2),
         ("Closed", head, [line(r) for r in rows if r["Tab"] == "closed"], widths),
         ("Changes", ["Date", "Publish", "ID", "Type", "Change"],
          [list(c) for c in ch], [12, 12, 10, 9, 90]),
         ("How to read", ["About this workbook"], info, [120]),
     ]
     write_xlsx(OUT, sheets)
-    print("wrote out/pto-planner-backlog.xlsx: %d backlog, %d v2_3_features, %d closed, %d change(s)"
+    print("wrote out/pto-planner-backlog.xlsx: %d V2, %d V3, %d closed, %d change(s)"
           % (len(sheets[0][2]), len(sheets[1][2]), len(sheets[2][2]), len(ch)))
     if a.since:
         print("changes since %s:" % a.since)
