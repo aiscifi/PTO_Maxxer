@@ -3057,7 +3057,7 @@ $("theme").addEventListener("click", () => { ROOT.dataset.theme = isDark() ? "li
 // in dark the choice is kept and nothing shows. Its colors are set on the body, so every panel, control and card takes them; its picture (faded in the file) is --art.
 const ART_KEY = "pto-planner.theme-art.v1", ART = { id: null, t: null }, ART_TOK = ["paper", "panel", "bg", "surface", "line", "field", "muted", "off", "off_hatch", "pick"];
 const artOn = () => !!ART.t && !isDark();
-function paintArt() { const on = artOn(), B = document.body; B.classList.toggle("art", on);
+function paintArt() { const on = artOn(), B = document.body; B.classList.toggle("art", on); if (!on) artShut();
   for (const k of ART_TOK) { const v = "--" + k.replace("_", "-"); if (on) B.style.setProperty(v, ART.t[k]); else B.style.removeProperty(v); }
   if (on) { B.style.setProperty("--art", `url("${ART.t.img}")`); B.style.setProperty("--artpos", ART.t.position); } else { B.style.removeProperty("--art"); B.style.removeProperty("--artpos"); }
   $("theme-v").textContent = ART.t ? ART.t.name : "None"; $("theme-dk").hidden = !(ART.t && isDark());
@@ -3067,6 +3067,14 @@ function paintArt() { const on = artOn(), B = document.body; B.classList.toggle(
 function setArt(id, keep = true) { ART.t = (META.themes || []).find(t => t.id === id) || null; ART.id = ART.t ? id : null;
   if (ART.t && (ART.t.mode === "dark") !== isDark()) { ROOT.dataset.theme = ART.t.mode; paintTheme(); }
   paintArt(); if (keep) try { localStorage.setItem(ART_KEY, ART.id || ""); } catch (e) {} }
+// PTO-528 (Lief, chat 104): Artwork: the theme's print at full strength, fixed over the calendar's pane at its size; shut by a click, Esc, the close button, a scroll, or the theme going
+function artOpen() { if (!artOn() || !ART.t.full) return; const q = document.querySelector(".main").getBoundingClientRect(), v = $("artv");
+  Object.assign(v.style, { left: q.left + "px", top: q.top + "px", width: q.width + "px", height: q.height + "px" }); $("artv-i").src = ART.t.full; $("artv-t").textContent = ART.t.caption; $("artv-c").textContent = `${ART.t.credit}. ${ART.t.license}.`;
+  v.hidden = false; $("art-b").setAttribute("aria-expanded", "true"); $("artv-x").focus(); }
+function artShut() { if ($("artv").hidden) return; $("artv").hidden = true; $("art-b").setAttribute("aria-expanded", "false"); }
+$("art-b").addEventListener("click", artOpen); $("artv").addEventListener("click", artShut);
+document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !$("artv").hidden) { ev.preventDefault(); artShut(); $("art-b").focus(); } });
+addEventListener("scroll", artShut, { passive: true }); addEventListener("resize", artShut);
 $("theme-g").innerHTML = `<button type="button" role="radio" data-id="" aria-checked="true"><i></i>None</button>`   /* PTO-312 (Lief, chat 104): the name alone, no second line */
   + (META.themes || []).map(t => `<button type="button" role="radio" data-id="${esc(t.id)}" aria-checked="false"><i style="background-image:url('${t.img}')"></i>${esc(t.name)}</button>`).join("");
 $("theme-g").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) setArt(b.dataset.id || null); });
