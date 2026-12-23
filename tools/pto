@@ -233,6 +233,13 @@ def check_errors(rows=None):
         elif sha != last[2]:
             errs.append("site/index.html (sha256 %s...) is not the page deploys.tsv last recorded (%s, %s...): "
                         "deploy with tools/deploy" % (sha[:12], last[0], last[2][:12]))
+    # PTO-532 (chat 105): every theme's text reads on its paper (4.5:1) and its files and prep row exist (tools/theme-prep check)
+    tp = os.path.join(ROOT, "tools", "theme-prep")
+    if os.path.exists(tp) and os.path.exists(os.path.join(ROOT, "build", "source", "theme_prep.tsv")):
+        import importlib.machinery, importlib.util
+        spec = importlib.util.spec_from_loader("theme_prep", importlib.machinery.SourceFileLoader("theme_prep", tp))
+        mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+        errs += mod.check(quiet=True)
     return errs
 
 

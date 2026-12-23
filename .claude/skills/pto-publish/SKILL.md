@@ -15,10 +15,11 @@ next label.
 3. A visual change is screenshotted from that file in light and in dark before it is published, and checked against
    `docs/ux-invariants.md`.
 4. `get_artifact` with the slug in `STATE.md`: note the live version id and the `read` value. `list_files`. Then
-   `publish_files(slug, base_version, files=[{as: "index.html", path: "/home/claude/pto_publish/index.html"}], label)`,
-   with `shared_live` when `read` is not `owner`.
-5. `list_files` again: its sha256 for `index.html` must equal the one from step 2. That is the proof the live page is the
-   committed code.
+   `publish_files(slug, base_version, files=[{as: "index.html", path: "/home/claude/pto_publish/index.html"}, and one
+   {as: "themes/<file>", path: "/home/claude/pto_publish/themes/<file>"} for each theme file], label, mode: "replace")`,
+   with `shared_live` when `read` is not `owner` (PTO-532: the themes' pictures are files beside the page).
+5. `list_files` again: its sha256 for `index.html` and for each `themes/` file must equal the ones from step 2. That is the
+   proof the live page is the committed code.
 6. `python3 tools/pto tag <label> --artifact <new version id>` writes the ledger line in `publishes.tsv` and commits it.
    `git push origin main`.
 7. Tell Lief the label, what changed in one line each, and the assumptions made.

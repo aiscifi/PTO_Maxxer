@@ -1,0 +1,45 @@
+# Themes (PTO-312, PTO-532)
+
+A theme is data: one row of `build/source/themes.tsv`, one row of `build/source/theme_prep.tsv` and three files made by
+`tools/theme-prep`. No theme has code of its own. Hiroshige (chat 103) is the reference every other theme is measured against.
+
+## What the page does with a row
+
+- A theme shows when its `mode` is the page's: choosing it turns the page to that mode; switching mode by hand hides it and the
+  Theme pane says so. The choice is kept in this browser (`pto-planner.theme-art.v1`), not in the Save file.
+- Colors (`paper` `panel` `bg` `surface` `line` `field` `muted` `off` `off_hatch` `pick`, optional `ink`) are set on the body. The
+  category colors (holidays, PTO, breaks) stay the mode's own.
+- How much each day lets the picture through: `a_day` (plain days, 12%), `a_hol` (holidays, 80%), `a_pto` (PTO, 84%), `a_off` and
+  `a_hatch` (the day-off hatch, 55% and 75%), `a_tlp` (the Timeline's figures line, 70%). Empty takes the default in brackets.
+- `fiber`: the paper's noise. Empty is Hiroshige's washi; `none`; or four numbers, the noise's red, green, blue and opacity.
+- `img` (the faded picture, behind the calendar's pane and the Timeline, `position` as CSS background-position) and `full` (the
+  print, for Artwork) are files beside the page, loaded only when chosen (`full` only when Artwork opens): `themes/` beside the
+  artifact's page, `/themes/` on ptomaxxer.com. `thumb` (the tile) is written into the page. The Theme pane names the host.
+- `caption` shows under each month's name in Month; `credit`, `source` and `license` are About's credit and Artwork's line.
+
+## Adding a theme (mechanical; one agent a theme)
+
+1. **Source (Lief picks).** CC0 or public domain, read from the source's own record, never a third-party site: Cleveland's Open
+   Access API (`share_license_status` CC0), The Met or Art Institute open access, NASA/STScI (public domain; not ESA's CC BY copies).
+   Landscape (wider than 1.25:1) with open space for the grid; nothing violent or graphic.
+2. **Rows.** `themes.tsv`: id, name, kind, mode, caption, the three file names (`theme-<id>.webp`, `-full`, `-thumb`), position,
+   paper, credit, source, license. `theme_prep.tsv`: the image's address, crop (x0 y0 x1 y1 in its pixels, empty for all of it),
+   sat 0.75 to 0.8, fade `auto`, the same paper, 1800 and 62, 900 and 35 to 40, thumb `full`, rebuild `yes`.
+   Paper: a light theme's is near the picture's ground, lightened; a dark theme's near its darkest sky.
+3. `tools/theme-prep prep <id>`: fetches, crops, fades to Hiroshige's strength (fade `auto`: the same contrast between the paper
+   and the picture's 1st-percentile darkness, or 99th-percentile brightness in dark), writes the three files and reports sizes.
+4. `tools/theme-prep derive <id> --write`: the colors, from the paper by the mode's reference (light: Hiroshige's row; dark: the
+   page's dark palette), keeping each token's lightness step from the paper.
+5. `tools/theme-prep check <id>`: text on paper, panel and surface at 4.5:1 or more (`pto check` refuses a commit under it); text
+   on the picture's worst spot is reported for the screenshots.
+6. Build, then screenshot Basic Month, Advanced Months, Year, the Timeline, the Theme pane, Artwork (1440px) and Basic (390px) in
+   the theme's mode; `tools/tests/data-pass.js` checks every theme on a commit that touches the tables. Lief reviews the
+   screenshots; the usual adjustment is `fade` (a number in place of `auto`) or `position`.
+
+Agents return the files and rows; one chat commits them, so `themes.tsv` is not pushed from several places at once.
+
+## Hiroshige
+
+Its picture and print were made by hand in chats 103 and 104 and are kept (`rebuild no`); its prep row records those settings
+(the crop measured in chat 105 against Cleveland's file). `prep hiroshige` makes only its thumbnail, with the brightness,
+contrast and saturation its tile carried in CSS until v2.1.i, so the tile looks as it did.

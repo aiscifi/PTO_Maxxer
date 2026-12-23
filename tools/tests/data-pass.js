@@ -3,6 +3,8 @@
 // loads the page once and checks two things: no page error, and the default (Federal) schedule holds every federal holiday of
 // the window as 5 U.S.C. 6103 observes it (a Saturday holiday on the Friday before, a Sunday one on the Monday after).
 // The schedule may also carry a fixed holiday's own date beside its observed day, and Jan 1 after the window (the lead-out).
+// PTO-532 (chat 105): and every theme of themes.tsv: a tile each, its colors on the body in its own mode, its picture and print named from
+// THEME_DIR (not in the page), nothing shown in the other mode, About's credit.
 // tools/tests/run runs it on a commit that changes build/source or build/scripts. Usage: node data-pass.js [--script <script.js>]
 "use strict";
 process.env.PTO_DATA = process.env.PTO_DATA || "source";
@@ -25,9 +27,22 @@ function fed(y) {
   for (const y of ys) { const f = fed(y); f.want.forEach(d => { if (d >= first) want.add(d); }); f.own.forEach(d => ok.add(d)); }
   for (const d of want) if (!have.has(d)) F.push(`the Federal schedule lacks ${d}`);
   for (const d of have) if (!want.has(d) && !ok.has(d)) F.push(`the Federal schedule holds ${d}, which is no federal holiday`);
+  const th = await p.evaluate(() => { const out = [], B = document.body, tiles = [...$("theme-g").children].map(b => b.dataset.id);
+    for (const t of META.themes || []) { const o = { id: t.id, f: [] }; setArt(t.id);
+      if (!tiles.includes(t.id)) o.f.push("no tile");
+      if (!B.classList.contains("art")) o.f.push(`not shown after choosing it`);
+      if (isDark() !== (t.mode === "dark")) o.f.push(`the page did not turn ${t.mode}`);
+      for (const k of ["paper", "panel", "surface", "muted"]) if (B.style.getPropertyValue("--" + k) !== t[k]) o.f.push(`--${k} is not ${t[k]}`);
+      if (B.style.getPropertyValue("--art") !== `url("${THEME_DIR}${t.img}")`) o.f.push("--art does not name its picture in THEME_DIR");
+      if (/^data:/.test(t.img) || /^data:/.test(t.full) || !/^data:image\/webp;base64,/.test(t.thumb)) o.f.push("the picture or print is in the page, or the thumbnail is not");
+      if (!$("about-art").textContent.includes(t.credit)) o.f.push("About does not credit it");
+      $("theme").click(); if (B.classList.contains("art")) o.f.push("still shown in the other mode"); if ($("theme-dk").hidden) o.f.push("no note in the other mode"); $("theme").click();
+      out.push(o); }
+    setArt(null); return out; });
+  for (const o of th) for (const f of o.f) F.push(`theme ${o.id}: ${f}`);
   for (const e of p.errors) F.push("page error: " + e);
   await H.close();
   const s = `${((Date.now() - t0) / 1000).toFixed(0)}s`;
   if (F.length) { console.log(`data pass: ${F.length} FAILED on the tables as built (${ys.join(", ")}), ${s}`); for (const f of F) console.log("  - " + f); process.exit(1); }
-  console.log(`data pass: the tables as built load without error; the Federal schedule holds the ${want.size} federal holidays of ${ys.join(", ")}; ${s}`);
+  console.log(`data pass: the tables as built load without error; the Federal schedule holds the ${want.size} federal holidays of ${ys.join(", ")}; ${th.length} themes check; ${s}`);
 })().catch(e => { console.error("data pass: " + String(e && e.stack || e).slice(0, 600)); process.exit(1); });

@@ -1,0 +1,4 @@
+id	source	crop	sat	fade	paper	width	q	full_width	full_q	thumb	thumb_filter	rebuild
+hiroshige	https://openaccess-cdn.clevelandart.org/1985.317/1985.317_print.jpg	120 136 3280 2164	0.75	0.13	#f6f2e9	1800	62	900	35	img	0.55 10 0.8	no
+merian	https://openaccess-cdn.clevelandart.org/2019.9/2019.9_print.jpg	170 132 3249 2539	0.75	auto	#f4f3ec	1800	62	900	35	full		yes
+cliffs	https://images-assets.nasa.gov/image/carina_nebula/carina_nebula~orig.png		0.8	auto	#0c1018	1800	62	900	40	full		yes

@@ -1,0 +1,239 @@
+#!/usr/bin/env python3
+"""PTO-532 (Lief, chat 105): a theme is a row of build/source/themes.tsv and three files beside it; this makes the files and checks the row.
+
+  tools/theme-prep prep <id>     fetch the source named in theme_prep.tsv, write build/source/theme-<id>.webp (the faded picture),
+                                 theme-<id>-full.webp (Artwork, full strength) and theme-<id>-thumb.webp (the Theme tile)
+  tools/theme-prep derive <id> [--write]   print (or write into the row) the color columns for themes.tsv, worked out from the row's paper by the mode's reference
+                                 (light: Hiroshige's row; dark: the page's dark palette), to paste and then adjust by eye
+  tools/theme-prep check [id]    contrast of every theme's text on its paper (fails under 4.5:1, WCAG AA) and of its text on
+                                 the faded picture (reported, not failed: a judgment for the screenshots)
+
+theme_prep.tsv, one row a theme:
+  source     the address of the image (a museum's or NASA's own copy, its license read from the source)
+  crop       x0 y0 x1 y1 in the source's pixels, or empty for the whole image
+  sat        color kept, 0 to 1 (0.75: a quarter less saturated)
+  fade       the picture's share over the paper, 0 to 1, or "auto": the share that makes the picture as strong as Hiroshige's
+             (its 1st-percentile darkness from the paper, light; its 99th-percentile brightness, dark)
+  paper      the color the picture fades into (themes.tsv paper)
+  width, q   the faded picture's width in px and WebP quality
+  full_width, full_q   the same for Artwork
+  thumb      the tile's source: img (with thumb_filter) or full
+  thumb_filter   CSS-like brightness contrast saturate applied to the thumb (Hiroshige's tile look, kept), or empty
+  rebuild    yes, or no (the files were made by hand before this tool and are kept as they are)
+Python 3 with Pillow; curl for the download. Downloads are kept in $THEME_CACHE (default /tmp/theme-src)."""
+import colorsys, csv, hashlib, os, subprocess, sys
+
+TOP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.path.join(TOP, 'build', 'source')
+CACHE = os.environ.get('THEME_CACHE', '/tmp/theme-src')
+REF_FADE_ID = 'hiroshige'
+
+
+def rows(name):
+    with open(os.path.join(SRC, name), encoding='utf-8', newline='') as f:
+        return list(csv.DictReader(f, delimiter='\t'))
+
+
+def row(name, tid):
+    for r in rows(name):
+        if r['id'] == tid:
+            return r
+    sys.exit(f'theme-prep: no row {tid} in {name}')
+
+
+def hexrgb(h):
+    h = h.strip().lstrip('#')
+    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def rgbhex(c):
+    return '#%02x%02x%02x' % tuple(max(0, min(255, round(v))) for v in c)
+
+
+def lum(c):
+    def ch(v):
+        v /= 255
+        return v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4
+    r, g, b = c
+    return 0.2126 * ch(r) + 0.7152 * ch(g) + 0.0722 * ch(b)
+
+
+def contrast(a, b):
+    la, lb = sorted((lum(a), lum(b)), reverse=True)
+    return (la + 0.05) / (lb + 0.05)
+
+
+def fetch(url):
+    os.makedirs(CACHE, exist_ok=True)
+    p = os.path.join(CACHE, hashlib.sha1(url.encode()).hexdigest()[:16] + os.path.splitext(url.split('?')[0])[1])
+    if not os.path.exists(p):
+        subprocess.run(['curl', '-sfL', '-m', '300', '-o', p, url], check=True)
+    return p
+
+
+def css_filter(im, spec):
+    """brightness(b) contrast(c) saturate(s), in that order, as CSS applies them to sRGB values"""
+    from PIL import Image
+    b, c, s = (float(x) for x in spec.split())
+    im = im.convert('RGB')
+    lut = [max(0, min(255, round(((v / 255 * b - 0.5) * c + 0.5) * 255))) for v in range(256)]
+    im = im.point(lut * 3)
+    if s != 1:
+        r, g, bl = (ch.astype('float32') for ch in __import__('numpy').asarray(im).transpose(2, 0, 1))
+        np = __import__('numpy')
+        m = [[0.213 + 0.787 * s, 0.715 - 0.715 * s, 0.072 - 0.072 * s],
+             [0.213 - 0.213 * s, 0.715 + 0.285 * s, 0.072 - 0.072 * s],
+             [0.213 - 0.213 * s, 0.715 - 0.715 * s, 0.072 + 0.928 * s]]
+        out = np.stack([m[i][0] * r + m[i][1] * g + m[i][2] * bl for i in range(3)], axis=2)
+        im = Image.fromarray(np.clip(out, 0, 255).round().astype('uint8'))
+    return im
+
+
+def strength(im, paper, mode):
+    """how far the faded picture reaches from its paper, as a contrast ratio: its 1st-percentile darkness (light) or 99th-percentile brightness (dark) against the paper"""
+    import numpy as np
+    a = np.asarray(im.convert('RGB').resize((600, round(600 * im.height / im.width))), dtype='float32') / 255
+    a = np.where(a <= 0.04045, a / 12.92, ((a + 0.055) / 1.055) ** 2.4)
+    L = 0.2126 * a[..., 0] + 0.7152 * a[..., 1] + 0.0722 * a[..., 2]
+    p = lum(paper) + 0.05
+    return p / (float(np.percentile(L, 1)) + 0.05) if mode == 'light' else (float(np.percentile(L, 99)) + 0.05) / p
+
+
+def faded(base, paper, share):
+    from PIL import Image
+    return Image.blend(Image.new('RGB', base.size, paper), base, share)
+
+
+def prep(tid):
+    from PIL import Image, ImageEnhance
+    P, T = row('theme_prep.tsv', tid), row('themes.tsv', tid)
+    if P['rebuild'] == 'no':   # the picture and the print are kept as made; only the tile's thumbnail is made, from the picture
+        img = Image.open(os.path.join(SRC, T['img'])).convert('RGB')
+        th = img.resize((320, round(320 * img.height / img.width)), Image.LANCZOS)
+        if P['thumb_filter'].strip():
+            th = css_filter(th, P['thumb_filter'])
+        th.save(os.path.join(SRC, T['thumb']), 'WEBP', quality=70, method=6)
+        print(f"{T['thumb']:32} {os.path.getsize(os.path.join(SRC, T['thumb'])) // 1024} KB  (picture and print kept: rebuild no)")
+        return
+    src = Image.open(fetch(P['source'])).convert('RGB')
+    if P['crop'].strip():
+        src = src.crop(tuple(int(v) for v in P['crop'].split()))
+    paper = hexrgb(P['paper'])
+    w = int(P['width'])
+    base = ImageEnhance.Color(src).enhance(float(P['sat'])).resize((w, round(w * src.height / src.width)), Image.LANCZOS)
+    if P['fade'] == 'auto':
+        R = row('theme_prep.tsv', REF_FADE_ID)
+        ref = strength(Image.open(os.path.join(SRC, row('themes.tsv', REF_FADE_ID)['img'])), hexrgb(R['paper']), 'light')
+        lo, hi = 0.02, 0.9
+        for _ in range(30):
+            mid = (lo + hi) / 2
+            if strength(faded(base, paper, mid), paper, T['mode']) < ref:
+                lo = mid
+            else:
+                hi = mid
+        share = round((lo + hi) / 2, 3)
+    else:
+        share = float(P['fade'])
+    img = faded(base, paper, share)
+    img.save(os.path.join(SRC, T['img']), 'WEBP', quality=int(P['q']), method=6)
+    fw = int(P['full_width'])
+    full = src.resize((fw, round(fw * src.height / src.width)), Image.LANCZOS)
+    full.save(os.path.join(SRC, T['full']), 'WEBP', quality=int(P['full_q']), method=6)
+    th = (img if P['thumb'] == 'img' else full).resize((320, round(320 * src.height / src.width)), Image.LANCZOS)
+    if P['thumb_filter'].strip():
+        th = css_filter(th, P['thumb_filter'])
+    th.save(os.path.join(SRC, T['thumb']), 'WEBP', quality=70, method=6)
+    for k in ('img', 'full', 'thumb'):
+        print(f"{T[k]:32} {os.path.getsize(os.path.join(SRC, T[k])) // 1024} KB")
+    print(f'fade {share}  (strength {strength(img, paper, T["mode"]):.4f})')
+
+
+# The references: each token's lightness offset from the paper and its saturation relative to the paper's, in HLS.
+LIGHT_REF = dict(paper='#f6f2e9', panel='#f3ecdf', bg='#ebe3d3', surface='#f8f3e9', line='#d8cfbd', field='#8f8572', muted='#6b6354',
+                 off='#e9e2d3', off_hatch='#b9ad96')
+DARK_REF = dict(paper='#10151f', panel='#131924', bg='#0e121a', surface='#161c27', line='#2a3344', field='#646e86', muted='#9aa3b6',
+                off='#252e3f', off_hatch='#3a465e', ink='#e7ebf3')
+TOKENS = ['paper', 'panel', 'bg', 'surface', 'line', 'field', 'muted', 'off', 'off_hatch']
+
+
+def derive(tid, write=False):
+    T = row('themes.tsv', tid)
+    ref = LIGHT_REF if T['mode'] == 'light' else DARK_REF
+    h0, l0, s0 = colorsys.rgb_to_hls(*(v / 255 for v in hexrgb(ref['paper'])))
+    h1, l1, s1 = colorsys.rgb_to_hls(*(v / 255 for v in hexrgb(T['paper'])))
+    out = {}
+    for k in TOKENS + (['ink'] if T['mode'] == 'dark' else []):
+        h, l, s = colorsys.rgb_to_hls(*(v / 255 for v in hexrgb(ref[k])))
+        l2 = max(0, min(1, l1 + (l - l0)))
+        s2 = max(0, min(1, s * (s1 / s0 if s0 else 1)))
+        out[k] = rgbhex(v * 255 for v in colorsys.hls_to_rgb(h1, l2, s2))
+    out['paper'] = T['paper']
+    ink = '#1f2329' if T['mode'] == 'light' else out['ink']
+    out['pick'] = f"color-mix(in srgb, {ink} 12%, {out['surface']})"
+    for k, v in out.items():
+        print(f'{k}\t{v}')
+    if write:   # into the row, over its color columns
+        with open(os.path.join(SRC, 'themes.tsv'), encoding='utf-8', newline='') as f:
+            rd = csv.DictReader(f, delimiter='\t'); cols, all_ = rd.fieldnames, list(rd)
+        for r in all_:
+            if r['id'] == tid:
+                r.update(out)
+        with open(os.path.join(SRC, 'themes.tsv'), 'w', encoding='utf-8', newline='') as f:
+            w = csv.DictWriter(f, cols, delimiter='\t', lineterminator='\n'); w.writeheader(); w.writerows(all_)
+        print(f'written into themes.tsv, row {tid}')
+
+
+PAGE_INK = {'light': '#131a2b', 'dark': '#e7ebf3'}
+PAGE_MUTED = {'light': '#5a6377', 'dark': '#9aa3b6'}
+
+
+def check(only=None, quiet=False):
+    """errors for pto check: text under 4.5:1 on a theme's paper, panel or surface"""
+    errs, report = [], []
+    prep_rows = {r['id']: r for r in rows('theme_prep.tsv')}
+    for T in rows('themes.tsv'):
+        if only and T['id'] != only:
+            continue
+        m = T['mode']
+        ink = hexrgb(T.get('ink') or PAGE_INK[m])
+        muted = hexrgb(T['muted'] or PAGE_MUTED[m])
+        for who, c in (('ink', ink), ('muted', muted)):
+            for on in ('paper', 'panel', 'surface'):
+                r = contrast(c, hexrgb(T[on]))
+                report.append(f"{T['id']:12} {who:6} on {on:8} {r:5.2f}:1")
+                if r < 4.5:
+                    errs.append(f"themes.tsv {T['id']}: {who} on {on} is {r:.2f}:1, under 4.5:1")
+        if T['id'] not in prep_rows:
+            errs.append(f"themes.tsv {T['id']}: no row in theme_prep.tsv")
+        for k in ('img', 'full', 'thumb'):
+            if not T[k] or not os.path.exists(os.path.join(SRC, T[k])):
+                errs.append(f"themes.tsv {T['id']}: {k} file {T[k] or '(empty)'} is missing")
+        if not quiet and T['img'] and os.path.exists(os.path.join(SRC, T['img'])):
+            try:
+                import numpy as np
+                from PIL import Image
+                a = np.asarray(Image.open(os.path.join(SRC, T['img'])).convert('RGB').resize((400, 260)), dtype='float32')
+                flat = a.reshape(-1, 3)
+                L = [lum(tuple(p)) for p in flat[::7]]
+                worst = flat[::7][int(np.argmin(L) if m == 'light' else np.argmax(L))]
+                report.append(f"{T['id']:12} ink on the picture's {'darkest' if m == 'light' else 'brightest'} {contrast(ink, tuple(worst)):5.2f}:1 (reported)")
+            except ImportError:
+                pass
+    if not quiet:
+        print('\n'.join(report))
+    return errs
+
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    if not a or a[0] not in ('prep', 'derive', 'check'):
+        sys.exit(__doc__)
+    if a[0] == 'prep':
+        prep(a[1])
+    elif a[0] == 'derive':
+        derive(a[1], '--write' in a)
+    else:
+        e = check(a[1] if len(a) > 1 else None)
+        for x in e:
+            print('FAIL  ' + x)
+        sys.exit(1 if e else 0)

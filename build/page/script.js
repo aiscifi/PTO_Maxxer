@@ -3053,14 +3053,23 @@ function paintTheme() {
   b.title = tip; b.setAttribute("aria-label", tip);
 }
 $("theme").addEventListener("click", () => { ROOT.dataset.theme = isDark() ? "light" : "dark"; paintTheme(); paintArt(); renderDetail(); });
-// PTO-312 (Lief, chat 103): themes ((META.themes || []), themes.tsv), chosen in the Theme pane of the menu and kept in this browser (ART_KEY). A theme shows in light mode only;
-// in dark the choice is kept and nothing shows. Its colors are set on the body, so every panel, control and card takes them; its picture (faded in the file) is --art.
-const ART_KEY = "pto-planner.theme-art.v1", ART = { id: null, t: null }, ART_TOK = ["paper", "panel", "bg", "surface", "line", "field", "muted", "off", "off_hatch", "pick"];
-const artOn = () => !!ART.t && !isDark();
-function paintArt() { const on = artOn(), B = document.body; B.classList.toggle("art", on); if (!on) artShut();
-  for (const k of ART_TOK) { const v = "--" + k.replace("_", "-"); if (on) B.style.setProperty(v, ART.t[k]); else B.style.removeProperty(v); }
-  if (on) { B.style.setProperty("--art", `url("${ART.t.img}")`); B.style.setProperty("--artpos", ART.t.position); } else { B.style.removeProperty("--art"); B.style.removeProperty("--artpos"); }
-  $("theme-v").textContent = ART.t ? ART.t.name : "None"; $("theme-dk").hidden = !(ART.t && isDark());
+// PTO-312 (Lief, chat 103): themes ((META.themes || []), themes.tsv), chosen in the Theme pane of the menu and kept in this browser (ART_KEY). Its colors are set on the
+// body, so every panel, control and card takes them; its picture (faded in the file) is --art. PTO-532 (Lief, chat 105): a theme is data only. It shows when its mode is the
+// page's (a light theme in light, a dark one in dark); in the other mode the choice is kept and nothing shows. A column left empty keeps the page's value: the colors, the
+// paper's fiber ("none", or four numbers, the color and opacity of the noise) and how much of each day lets the picture through (a_day ... a_tlp, CSS percentages).
+// The picture and the print are files in THEME_DIR (assemble.py: themes/ beside the artifact's page, /themes/ on ptomaxxer.com), loaded only when the theme is chosen
+// (the print only when Artwork opens); the tile's thumbnail is in the page.
+const THEME_DIR = "themes/";
+const ART_KEY = "pto-planner.theme-art.v1", ART = { id: null, t: null }, ART_TOK = ["paper", "panel", "bg", "surface", "line", "field", "muted", "off", "off_hatch", "pick", "ink"],
+  ART_MIX = ["a_day", "a_hol", "a_pto", "a_off", "a_hatch", "a_tlp"];
+const artOn = () => !!ART.t && (ART.t.mode === "dark") === isDark();
+const fiberOf = v => v === "none" ? "none" : (([r, g, b, a]) => `url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22300%22%20height%3D%22300%22%3E%3Cfilter%20id%3D%22f%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.9%20.04%22%20numOctaves%3D%222%22%20seed%3D%223%22/%3E%3CfeColorMatrix%20values%3D%220%200%200%200%20${r}%20%200%200%200%200%20${g}%20%200%200%200%200%20${b}%20%200%200%200%20${a}%200%22/%3E%3C/filter%3E%3Crect%20width%3D%22300%22%20height%3D%22300%22%20filter%3D%22url%28%23f%29%22/%3E%3C/svg%3E")`)(v.split(/\s+/));
+function paintArt() { const on = artOn(), B = document.body, t = ART.t || {}; B.classList.toggle("art", on); if (!on) artShut();
+  for (const k of [...ART_TOK, ...ART_MIX]) { const v = "--" + k.replace("_", "-"); if (on && t[k]) B.style.setProperty(v, t[k]); else B.style.removeProperty(v); }
+  if (on && t.fiber) B.style.setProperty("--fiber", fiberOf(t.fiber)); else B.style.removeProperty("--fiber");
+  if (on) { B.style.setProperty("--art", `url("${THEME_DIR}${t.img}")`); B.style.setProperty("--artpos", t.position); } else { B.style.removeProperty("--art"); B.style.removeProperty("--artpos"); }
+  $("theme-v").textContent = ART.t ? ART.t.name : "None";
+  $("theme-dk").hidden = !ART.t || on; if (ART.t) $("theme-dk").textContent = `${ART.t.name} shows in ${ART.t.mode} mode. Your choice is kept for when you switch back.`;
   for (const b of $("theme-g").children) b.setAttribute("aria-checked", (b.dataset.id || null) === ART.id);
   if (on) B.style.setProperty("--artcap", JSON.stringify(ART.t.caption)); else B.style.removeProperty("--artcap"); }
 // PTO-312 (Lief, chat 103): a theme brings its mode: a light theme turns the page light (a dark theme, when there is one, the reverse)
@@ -3069,14 +3078,16 @@ function setArt(id, keep = true) { ART.t = (META.themes || []).find(t => t.id ==
   paintArt(); if (keep) try { localStorage.setItem(ART_KEY, ART.id || ""); } catch (e) {} }
 // PTO-528 (Lief, chat 104): Artwork: the theme's print at full strength, fixed over the calendar's pane at its size; shut by a click, Esc, the close button, a scroll, or the theme going
 function artOpen() { if (!artOn() || !ART.t.full) return; const q = document.querySelector(".main").getBoundingClientRect(), v = $("artv");
-  Object.assign(v.style, { left: q.left + "px", top: q.top + "px", width: q.width + "px", height: q.height + "px" }); $("artv-i").src = ART.t.full; $("artv-t").textContent = ART.t.caption; $("artv-c").textContent = `${ART.t.credit}. ${ART.t.license}.`;
+  Object.assign(v.style, { left: q.left + "px", top: q.top + "px", width: q.width + "px", height: q.height + "px" }); $("artv-i").src = THEME_DIR + ART.t.full; $("artv-t").textContent = ART.t.caption; $("artv-c").textContent = `${ART.t.credit}. ${ART.t.license}.`;
   v.hidden = false; $("art-b").setAttribute("aria-expanded", "true"); $("artv-x").focus(); }
 function artShut() { if ($("artv").hidden) return; $("artv").hidden = true; $("art-b").setAttribute("aria-expanded", "false"); }
 $("art-b").addEventListener("click", artOpen); $("artv").addEventListener("click", artShut);
 document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !$("artv").hidden) { ev.preventDefault(); artShut(); $("art-b").focus(); } });
 addEventListener("scroll", artShut, { passive: true }); addEventListener("resize", artShut);
 $("theme-g").innerHTML = `<button type="button" role="radio" data-id="" aria-checked="true"><i></i>None</button>`   /* PTO-312 (Lief, chat 104): the name alone, no second line */
-  + (META.themes || []).map(t => `<button type="button" role="radio" data-id="${esc(t.id)}" aria-checked="false"><i style="background-image:url('${t.img}')"></i>${esc(t.name)}</button>`).join("");
+  + (META.themes || []).map(t => `<button type="button" role="radio" data-id="${esc(t.id)}" aria-checked="false"><i style="background-image:url('${t.thumb}')"></i>${esc(t.name)}</button>`).join("");
+// PTO-532 (Lief, chat 105): where the pictures come from, said in the pane
+$("theme-src").textContent = `A theme\u2019s picture loads from ${location.host || "this page\u2019s folder"} only when you choose it; the previews are part of the page. Nothing is sent.`;
 $("theme-g").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) setArt(b.dataset.id || null); });
 { let a = null; try { a = localStorage.getItem(ART_KEY); } catch (e) {} setArt(a, false); }
 // PTO-312: About credits each theme's picture (themes.tsv: credit, source, license)
