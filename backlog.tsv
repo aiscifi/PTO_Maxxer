@@ -6,14 +6,7 @@ PTO-500	UX	2.1	12	Open	v2_3_features	PTO Maxxer's own Reset removed, which overl
 PTO-410	Planner	2.1	13	Open	v2_3_features	Auto Maxxer: a Reset; picking a strategy again (or another control) plans a different set of days, not strictly chronological, so a strategy does not return the same days each time				Lief, chat 87: added as a V2.X feature; 2.1 taken as the nearest 2.x after 2.0. Changes Auto-plan (U1: picking the picked strategy again now undoes).			
 PTO-543	Export	2.1		Open	v2_3_features	Print as a submenu: the HR request, the more descriptive list (Detailed Plan), or the calendar at any view (one month, several months, the full year)				Lief, chat 106 (PTO-522 claim 2)	G3 Sharing and output		
 PTO-545	Release	2.1		Open	v2_3_features	Check the page against GDPR and California's privacy law (CCPA/CPRA), for the privacy claims in the FAQ and blog				Lief, chat 106 (PTO-522 claim 5)			
-PTO-546	UX	2.1		Open	v2_3_features	PTO Maxxer's Reset: a better place than the end of the Planner pane's views row (Calendar | Timeline); alternatives proposed, Lief picks				Lief, chat 105; follows PTO-481	G7 Onboarding, accessibility and look		
-PTO-551	UX	2.1		Open	v2_3_features	Comment: remove the group outlines round the top control rows, the left pane and the calendar/Timeline window, now the screens are simpler				Lief, chat 106	G7 Onboarding, accessibility and look		
-PTO-555	UX	2.1		Open	v2_3_features	Less space between the Planner | Events tabs and the top of the left pane				Lief, chat 106	G7 Onboarding, accessibility and look		
-PTO-556	UX	2.1		Open	v2_3_features	The header holds still when the Range changes: its box keeps one width (two or more years, or a custom range, widened it)				Lief, chat 106	G7 Onboarding, accessibility and look		
-PTO-557	UX	2.1		Open	v2_3_features	Timeline on a phone: it moved up and down, and a day could not be picked for PTO				Lief, chat 106	G7 Onboarding, accessibility and look		
 PTO-558	UX	2.1		Open	v2_3_features	Scrolling PTO Maxxer's cards showed them above the Calendar | Timeline row				Lief, chat 106	G7 Onboarding, accessibility and look		
-PTO-559	UX	2.1		Open	v2_3_features	Cosmic Cliffs: the picture about 10% stronger				Lief, chat 106	G7 Onboarding, accessibility and look		
-PTO-560	UX	2.1		Open	v2_3_features	Picking a theme closes the Theme pane and the menu				Lief, chat 106	G7 Onboarding, accessibility and look		
 PTO-034	Release	2.2		Open	v2_3_features	PWA / TWA packaging	Low-Med	Medium	R7	Native rewrite not warranted	G8 Platform	Medium	Low-Med
 PTO-216	UX	2.2		Open	v2_3_features	Personal Reminders: a preloaded set of custom icons to choose from when adding a reminder day (cake for a birthday, heart for an anniversary, and the like)				Lief, chat 50	G6 Interaction	Low-Med	Low-Med
 PTO-342	Planner	2.2		Open	v2_3_features	Check a trip: a typed first and last day, its PTO cost and days off, one click to take it; with PTO-212				Chat 75 project review (docs/reviews/project-review-1.0.md), F4. Lief, chat 75: added. Lief, chat 83: depends on PTO-212 and PTO-213 (right click and long press)	G6 Interaction	Med-High	Low-Med
@@ -551,13 +544,20 @@ PTO-539	UX	2.1		Done	closed	Theme captions on the calendar short: a short title 
 PTO-540	UX	2.1		Done	closed	Calendar zoom: Month, 2 months, 3 months and Year (12) in Basic and Advanced, each as the pane's width permits (2 from 850px, 3 from 1,282px); was Month, Months (1 to 3 by width) and, in Advanced, Year				Lief, chat 105	G7 Onboarding, accessibility and look		
 PTO-541	UX	2.1		Done	closed	Theme pane: no Default section; Light starts with Default (light, no theme) and Dark with Default (dark, no theme), both always offered				Lief, chat 105	G7 Onboarding, accessibility and look		
 PTO-542	UX	2.1		Done	closed	Timeline: no hover text on the bars by the selector line; the line's tags and the pane's head already say it; with PTO-429				Lief, chat 106	G3 Sharing and output		
+PTO-546	UX	2.1		Done	closed	PTO Maxxer's Reset: a better place than the end of the Planner pane's views row (Calendar | Timeline); alternatives proposed, Lief picks				Lief, chat 105; follows PTO-481	G7 Onboarding, accessibility and look		
 PTO-547	UX	2.1		Done	closed	Basic opens the calendar at two months on a wide screen, one month otherwise				Lief, chat 106	G7 Onboarding, accessibility and look		
 PTO-548	UX	2.1		Done	closed	Escape closes the Theme pane of the menu				Lief, chat 106	G6 Interaction		
 PTO-549	UX	2.1		Done	closed	The theme is forgotten after a visit to the Blog or FAQ: it must hold on the return to the planner				Lief, chat 106	G7 Onboarding, accessibility and look		
 PTO-550	UX	2.1		Done	closed	Blog and FAQ: a header row with the site's name (a link home), the menu and the light/dark switch				Lief, chat 106	G7 Onboarding, accessibility and look		
+PTO-551	UX	2.1		Done	closed	Comment: remove the group outlines round the top control rows, the left pane and the calendar/Timeline window, now the screens are simpler				Lief, chat 106	G7 Onboarding, accessibility and look		
 PTO-552	UX	2.1		Done	closed	Timeline: the pointer and the selector line drift apart when zooming at the extremes				Lief, chat 106	G3 Sharing and output		
 PTO-553	UX	2.1		Done	closed	Timeline: a month's name centered in its segment of the month row, not at its left				Lief, chat 106	G3 Sharing and output		
 PTO-554	UX	2.1		Done	closed	Advanced header: Range and Compare move to the left of the Country drop-down, so Country stands in one place in Basic and Advanced				Lief, chat 106	G7 Onboarding, accessibility and look		
+PTO-555	UX	2.1		Done	closed	Less space between the Planner | Events tabs and the top of the left pane				Lief, chat 106	G7 Onboarding, accessibility and look		
+PTO-556	UX	2.1		Done	closed	The header holds still when the Range changes: its box keeps one width (two or more years, or a custom range, widened it)				Lief, chat 106	G7 Onboarding, accessibility and look		
+PTO-557	UX	2.1		Done	closed	Timeline on a phone: it moved up and down, and a day could not be picked for PTO				Lief, chat 106	G7 Onboarding, accessibility and look		
+PTO-559	UX	2.1		Done	closed	Cosmic Cliffs: the picture about 10% stronger				Lief, chat 106	G7 Onboarding, accessibility and look		
+PTO-560	UX	2.1		Done	closed	Picking a theme closes the Theme pane and the menu				Lief, chat 106	G7 Onboarding, accessibility and look		
 PTO-507	Release	2.3P		Done	closed	Blog: a Blog entry in the menu and a /blog section on ptomaxxer.com that holds the content pages (PTO-503 first)	High	Medium		Lief, chat 100: 'Add a Blog to the menu.'			
 PTO-512	Release	2.3P		Done	closed	Blog: an introductory post on the genesis of PTO Maxxer that graciously acknowledges the similar sites	High	Low		Lief, chat 100: now			
 PTO-436	UX	2.5		Merged	closed	How to mark an event as 'important'				Merged into PTO-435, Lief chat 106	G6 Interaction		
