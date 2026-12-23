@@ -1521,10 +1521,11 @@ function paintMode() { $("md-b").setAttribute("aria-pressed", BASIC); $("md-a").
   e.hidden = !u.length; e.title = u.length ? `Set in Advanced and still applied here: ${u.join(", ")}.` : ""; }
 function setMode(basic, keep = true) { const B = document.body.classList;
   if (basic !== BASIC) { BASIC = basic;
-    if (basic) { if (TLON) setView(false); if (YRON) { setYr(false); YR.want = true; } MO.on = true;   // PTO-312 (Lief, chat 103): Basic opens on Month
+    if (basic) { if (TLON) setView(false); if (YRON) { setYr(false); YR.want = true; } // PTO-312 (Lief, chat 103): Basic opens on Month; on two months where they fit (PTO-547, below)
       if (ST === null) { BAS.ys = [...YS]; BAS.yf = Object.fromEntries(Object.entries(YF).map(([k, v]) => [k, [...v]])); const y0 = Y0(); if (!(YS.size === 1 && YS.has(y0) && Object.values(YF).every(v => v.size === 1 && v.has(y0)))) { viewYears([y0]); viewChanged(); } } }
     else { if (BAS.ys && ST === null) { viewYears(BAS.ys); for (const k in BAS.yf) { YF[k].clear(); BAS.yf[k].forEach(y => YF[k].add(y)); } viewChanged(); } BAS.ys = BAS.yf = null; if (YR.want) setYr(true); }
-    B.toggle("basic", basic); paintPanes(); paintVtog(); if (NARROW.matches) goPane("cal", true); requestAnimationFrame(sdots); }
+    B.toggle("basic", basic); if (basic) { const two = czW() >= 2 * (parseFloat(getComputedStyle($("year")).getPropertyValue("--mw")) || 418) + 14; MO.on = !two; if (two) MO.n = 2; }   // PTO-547 (Lief, chat 106): Basic opens on two months where two fit side by side, else on Month
+    paintPanes(); paintVtog(); if (NARROW.matches) goPane("cal", true); requestAnimationFrame(sdots); }
   paintMode(); if (keep) try { localStorage.setItem(MODE_KEY, basic ? "basic" : "adv"); } catch (e) {} }
 // PTO-434 (Lief, chat 94): the dots under the settings row while it scrolls sideways: one a box shown, the box whose left edge is nearest the row's own filled; a press brings its box in
 function sdots() { const st = $("strip"), e = $("sdots"), bx = [...st.children].filter(b => b.offsetParent !== null), on = st.scrollWidth > st.clientWidth + 2; e.hidden = !on; if (!on) return;
@@ -2593,11 +2594,13 @@ function tlDraw(still) {
   c.style.width = W + "px"; c.style.height = H + "px"; c.classList.toggle("still", !!still);
   c.innerHTML = `<div aria-hidden="true">${mo}</div><svg class="tldf" width="0" height="0" aria-hidden="true"><defs>${g("tl-gp", 1, .72)}${g("tl-go", .95, .6)}${g("tl-gf", .52, .33)}${g("tl-gh", .55, .3)}${g("tl-ge", .6, .3)}${g("tl-gl", .6, .3)}</defs></svg>`
     + Ds.map((d, j) => `<section data-k="${d.k}" aria-label="${esc(d.name)}" style="height:${trs[j].h}px">${bands[j]}<svg width="${W}" height="${trs[j].h}" aria-hidden="true">${trs[j].svg}${us(d, trs[j])}<g class="tlcand" data-y="${trs[j].base + 4}"></g><g class="tlsel" data-y="${trs[j].base + 4}"></g></svg><i class="tldot" style="top:${trs[j].base + 4 + TL_LINE / 2 - 5}px"></i><div class="tltag" style="top:${TL.ph + 3}px"></div><div class="tltag tlk" style="top:${trs[j].base - hill / 2 - 7}px"></div><ol aria-label="Breaks">${trs[j].up}</ol><ul class="sro" aria-label="Holidays, events and reminders">${[...d.marks].sort((p, q) => p[0] - q[0]).map(([i, o]) => `<li>${monDay(i)}: ${esc(o.l.map(x => x.n).join(", "))}</li>`).join("")}</ul></section>`).join("") + `<div class="tlmh" aria-hidden="true" style="height:${TL_MO}px">${mh}</div><div class="tlnow" id="tl-now"></div>`;   // PTO-478 (Lief, chat 97): the months' names at the pane's foot
-  if (many) tlEven(c); TL.tg = [...c.querySelectorAll(".tltag:not(.tlk)")]; TL.tk = [...c.querySelectorAll(".tlk")]; c.style.setProperty("--hp", `${P / 2}px`); tlCand();
+  tlMoC(); if (many) tlEven(c); TL.tg = [...c.querySelectorAll(".tltag:not(.tlk)")]; TL.tk = [...c.querySelectorAll(".tlk")]; c.style.setProperty("--hp", `${P / 2}px`); tlCand();
   { const tall = v.clientHeight - TL_PB < H - 1; v.classList.toggle("tall", tall); v.classList.toggle("pan", tall || W > v.clientWidth + 1); }
   const its = c.querySelectorAll(".tlb, .tlhill"); TL.io?.disconnect(); if (still) { for (const e of its) e.classList.add("in"); return; }
   TL.io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add("in"); TL.io.unobserve(e.target); } }, { root: v, rootMargin: "200% -24px 200% 400px" }); for (const e of its) TL.io.observe(e);
 }
+// PTO-553 (Lief, chat 106): a month's name stands in the middle of the part of its month in view (at its left until v2.1.n)
+function tlMoC() { const v = $("tl-view"), a = v.scrollLeft, z = a + v.clientWidth; for (const e of $("tl-c").querySelectorAll(".tlmn")) { const l = e.offsetLeft, r = l + e.offsetWidth, pl = Math.max(0, Math.min(r, a) - l) + "px", pr = Math.max(0, r - Math.max(l, z)) + "px"; if (e.style.paddingLeft !== pl) e.style.paddingLeft = pl; if (e.style.paddingRight !== pr) e.style.paddingRight = pr; } }
 // PTO-437 (Lief, chat 95): the days a PTO Maxxer card offers under the pointer (candDays) are outlined on the plan's line as they are on the calendar; days side by side share one outline, 5px wide at least
 function tlCand() { if (!TLON || !TL.X) return; for (const [q, set] of [[".tlcand", candDays], [".tlsel", SELD]]) {   // PTO-212: the selection drawn as the candidates are
   const g = document.querySelector(`#tl-c section[data-k="${SCN.cur}"] ${q}`); if (!g) continue; const y = +g.dataset.y, l = [...set].filter(i => i >= TL.a && i <= TL.b).sort((a, b) => a - b), R = [];
@@ -2714,12 +2717,12 @@ $("vw-tl").addEventListener("click", () => setView(true));
   $("tl-names").addEventListener("click", ev => { const b = ev.target.closest("button[data-g]"); if (b) tlCard(b.dataset.g); });
   $("tl-pl").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; const k = +b.dataset.k; scnFlip(k); requestAnimationFrame(() => requestAnimationFrame(() => $("tl-pl").querySelector(`[data-k="${k}"]`)?.focus())); });
   $("tl-in").addEventListener("click", () => tlStep(1)); $("tl-out").addEventListener("click", () => tlStep(-1));   // PTO-527 (Lief, chat 104): - and + only (Month, Quarter and Year pills until v2.1.g)
-  v.addEventListener("scroll", () => tlRead(), { passive: true });
+  v.addEventListener("scroll", () => { tlRead(); tlMoC(); }, { passive: true });
   // the wheel (and a trackpad's pinch) zooms at the pointer; sideways, or with Shift, it moves along the year
   // PTO-446 (Lief, chat 93): through a zoom the line keeps its date, though the year, which ends at the window's edges, may slide that day from under the mouse. TL.hold: the day, and where the mouse stood;
   // a scroll back in brings the day back under the mouse. The line follows the mouse again once it moves.
   v.addEventListener("wheel", ev => { if (ev.shiftKey || Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) { TL.hold = null; if (ev.shiftKey && !ev.deltaX) { ev.preventDefault(); v.scrollLeft += ev.deltaY; } return; }
-    ev.preventDefault(); pend = { k: (pend?.k || 1) * Math.exp(-ev.deltaY * (ev.deltaMode ? 32 : 1) * (ev.ctrlKey ? .01 : .0018)), x: px(ev) }; if (!TL.hold && !onBar(ev)) { TL.hold = { d: (v.scrollLeft + pend.x) / TL.P, x: ev.clientX, y: ev.clientY }; TL.r = Math.min(TL.y1 - 1, Math.max(TL.y0, TL.a + Math.floor(TL.hold.d))); } TL.mx = null; TL.swipe = false; if (!pend.q) { pend.q = 1; requestAnimationFrame(() => { const p = pend; pend = null; if (p && TLON) tlZoom(p.k, p.x, TL.hold?.d); }); } }, { passive: false });
+    ev.preventDefault(); pend = { k: (pend?.k || 1) * Math.exp(-ev.deltaY * (ev.deltaMode ? 32 : 1) * (ev.ctrlKey ? .01 : .0018)), x: px(ev) }; if (!TL.hold && !onBar(ev)) { TL.hold = { d: (v.scrollLeft + pend.x) / TL.P, x: ev.clientX, y: ev.clientY }; TL.r = Math.min(TL.y1 - 1, Math.max(TL.y0, TL.a + Math.floor(TL.hold.d))); } TL.mx = null; TL.swipe = false; if (!pend.q) { pend.q = 1; requestAnimationFrame(() => { const p = pend; pend = null; if (p && TLON) tlZoom(p.k, p.x, TL.hold ? Math.floor(TL.hold.d) + .5 : undefined); }); } }, { passive: false });   // PTO-552 (Lief, chat 106): the zoom holds the middle of the line's day under the pointer, where the line stands (the point under it until v2.1.n)
   // a mouse drags the year along; the line follows the mouse
   v.addEventListener("pointerdown", ev => { if (ev.pointerType !== "mouse" || ev.button || !v.classList.contains("pan") || onBar(ev)) return; drag = { x: ev.clientX, s: v.scrollLeft, y: ev.clientY, t: v.scrollTop }; v.setPointerCapture(ev.pointerId); });
   v.addEventListener("pointermove", ev => { if (ev.pointerType !== "mouse") return; if (TL.hold && Math.hypot(ev.clientX - TL.hold.x, ev.clientY - TL.hold.y) <= 3) return; TL.hold = null; TL.swipe = false; const bar = !drag && onBar(ev); v.classList.toggle("onbar", bar); if (bar) { TL.mx = null; return; } TL.mx = px(ev); if (drag && (drag.on || Math.hypot(ev.clientX - drag.x, ev.clientY - drag.y) > 4)) { drag.on = true; v.classList.add("grab"); v.scrollLeft = drag.s - (ev.clientX - drag.x); v.scrollTop = drag.t - (ev.clientY - drag.y); } tlRead(); });
@@ -3134,6 +3137,7 @@ $("about-art").innerHTML = (META.themes || []).map(t => `<li><b>${esc(t.name)}</
       const f = $(document.activeElement.id + "-p").querySelector("a[href], button, summary, [tabindex]:not([tabindex='-1'])"); if (f) { ev.preventDefault(); f.focus(); } }
     else if (ev.key === "ArrowDown" || ev.key === "ArrowUp") { ev.preventDefault(); l[(i + (ev.key === "ArrowDown" ? 1 : l.length - 1)) % l.length].focus(); }
     });
+  document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !M.hidden && $("artv").hidden && !document.querySelector("dialog[open]")) { ev.preventDefault(); shut(true); } });   // PTO-548 (Lief, chat 106): Escape closes the menu and its Theme pane wherever the focus is
   M.addEventListener("focusout", ev => { if (ev.relatedTarget && !$("mnav").contains(ev.relatedTarget)) shut(false); });
   document.addEventListener("pointerdown", ev => { if (!$("mnav").contains(ev.target)) shut(false); });
 }
@@ -3343,7 +3347,7 @@ function filtersChanged() { ptoChanged(); renderTree(); }   // what is shown dec
 // of a scenario. The theme is kept once, for the page.
 // PTO-254, PTO-460 (Lief, chat 95): every day is kept by its calendar date, so plans and plans files read alike whatever years the page holds. In here a day stays a number counted from
 // 01/01 of the page's first year: scnOut writes dates, scnIn reads them, and reads what v2.0.51 and before kept (v 1: day numbers under a key that carried the years).
-const SCN_KEY = "pto-planner.plans.v2", SCN_OLD = "pto-planner.scenarios.v1.";
+const SCN_KEY = "pto-planner.plans.v2", SCN_OLD = "pto-planner.scenarios.v1.", MODE_ONLY = "pto-planner.light-dark.v1";   // MODE_ONLY: written by the Blog and FAQ (build/static) only where no plans are kept; the plans hold the choice otherwise (theme)
 const SCN_NAMES = ["Plan 1", "Plan 2", "Plan 3", "Plan 4"];   // PTO-452 (Lief, chat 94): numbered (A to D until v2.0.40)   // PTO-431 (Lief, chat 91): four, the most common family
 const SCN = { cur: 0, on: new Set([0]), arm: false, last: "", list: SCN_NAMES.map(() => ({ name: null, data: null, sum: null })) };
 const SCN_BTN = [];
@@ -3534,7 +3538,7 @@ $("moved-x").addEventListener("click", () => { $("moved").hidden = true; });
 function scnLoad() {
   let o = scnStored();
   if (!o) try { const k = Object.keys(localStorage).filter(k => k.startsWith(SCN_OLD)).sort().pop(); o = k ? scnIn(JSON.parse(localStorage.getItem(k))) : null; } catch (e) { o = null; }   // the last window's, kept as it is
-  if (!o) return;
+  if (!o) { let t = null; try { t = localStorage.getItem(MODE_ONLY); } catch (e) {} if (t === "dark" || t === "light") { ROOT.dataset.theme = t; paintTheme(); } return; }   // PTO-549 (Lief, chat 106): light or dark chosen on the Blog or FAQ before any plan was kept
   if (o.list.some(L => L && L.data)) movedSay(o.years);
   SCN.list.forEach((L, k) => { scnTake(L, o.list[k]); if (L.data && L.data.hrs && L.data.hrs.on) L.data.hrs.on = false; });   // Lief, chat 90: the page opens in Days; figures typed in hours stay as typed (H2)
   scnAt(o);
