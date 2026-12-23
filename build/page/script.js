@@ -2684,13 +2684,16 @@ $("yr-v").addEventListener("blur", () => { if (YR.f !== null) { YR.f = null; $("
 new ResizeObserver(() => { if (YRON) yrSync(); }).observe($("yr-v"));
 const goPane0 = () => { if (NARROW.matches) goPane("cal"); };
 // PTO-312 (Lief, chat 103): Month, the months in one column as a printed wall calendar, each as wide as lets a whole month fit the pane's height, its days 4:3;
-// they scroll as Months does (body.mon1). Basic opens on it and holds Month | Months beside the mode (#bspan).
+// they scroll as Months does (body.mon1). Basic opens on it and holds 1m | 2m (or 3m) between Country and the menu (#bspan; chat 104).
 function setSpan(v) { MO.on = v === "1"; if (v === "y") return setYr(true); if (YRON) setYr(false); else { YR.want = false; paintVtog(); } }
 function moPaint() { document.body.classList.toggle("mon1", moOn()); if (moOn()) moFit(); }
 // six weeks of 4:3 days, the month's title and the weekdays fit the pane: the month's width from the pane's height, the pane's width at most
-function moFit() { const m = document.querySelector(".main"), cs = getComputedStyle(m), h = m.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 104;
+function moFit() { const m = document.querySelector(".main"), cs = getComputedStyle(m), h = m.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 104 - (NARROW.matches ? 0 : 38);   /* 38: the room around the month, not on a phone (chat 104) */
   $("year").style.setProperty("--mow", Math.max(320, Math.floor(h / 6 * 4 / 3 * 7 + 24 + 20)) + "px"); }
-new ResizeObserver(() => { if (moOn()) moFit(); }).observe(document.querySelector(".main"));
+// Basic's second pill names the months Months shows across at this width: .year's columns, 3 from 1,282px, 2 from 850px (PTO-434; Lief, chat 104, in place of 2/3m)
+function bsLbl() { const y = $("year"), cs = getComputedStyle(y), w = y.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) + (moOn() && !NARROW.matches ? 48 : 0); if (w <= 0) return;
+  $("bspan").children[1].textContent = (w >= 1282 ? 3 : w >= 850 ? 2 : 1) + "m"; }
+new ResizeObserver(() => { if (moOn()) moFit(); bsLbl(); }).observe(document.querySelector(".main"));
 $("vw-cal").addEventListener("click", () => { if (YR.want) setYr(true); else setView(false); });   // Calendar comes back on the span last picked
 $("vw-tl").addEventListener("click", () => setView(true));
 { const v = $("tl-view"), onBar = e => { const q = v.getBoundingClientRect(); return e.clientY > q.top + v.clientTop + v.clientHeight - TL_PB || e.clientX >= q.left + v.clientLeft + v.clientWidth; }, px = e => e.clientX - v.getBoundingClientRect().left; let pend = null, drag = null, pin = null;
