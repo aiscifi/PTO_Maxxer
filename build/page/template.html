@@ -1009,6 +1009,41 @@ body.basic .desk { --lcol: 0px; grid-template-columns: minmax(0, 1fr); grid-temp
    an event's or a reminder's dot). The months take 4 columns, 3 or 2 as the pane narrows; the cells' height is set so the twelve fit the pane (yrDraw), 18px at least, then it scrolls.
    A day's click is the calendar's; a month's name opens the calendar on that month. The head is the Timeline's: year pills, the plan's name, its four figures (PTO-440). */
 @media screen { body.yron .main { position: relative; overflow: hidden; padding: 0 4px 0 0; scrollbar-gutter: stable; } body.yron .main > :not(#yrsec):not(#keyfab) { display: none; } }
+/* PTO-312 (Lief, chat 103): Month, one month filling the calendar's pane as a printed wall calendar (body.mon1; Basic opens on it). The span is Month | Months | Year
+   in the Planner (the Reset takes the next line), Month | Months in the head of the pane in Basic. The head: a month back and forward (Day Details' chevrons, larger),
+   the month's name at 30px and its year in the data font, the theme's caption under it (never in Months, Year or the Timeline) */
+.views #fspan { grid-template-columns: 1fr 1fr 1fr; flex-basis: 190px; }
+.mohd { display: flex; align-items: center; gap: 12px; margin: 2px 4px 12px; min-height: 44px; } .mohd[hidden] { display: none; }
+.mohd .monav { display: flex; gap: 6px; } .mohd .ddch { width: 32px; height: 32px; border: 1px solid var(--field); border-radius: var(--r); background: var(--surface); } .mohd .ddch svg { width: 9px; height: 14px; }
+.mohd .ddch:hover:not(:disabled) { color: var(--ink); border-color: var(--ink); } .mohd .ddch:disabled { opacity: .35; cursor: default; }
+.mohd .mot { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0; }
+.mohd .mot b { font-family: var(--f-display); font-size: 30px; font-weight: 700; line-height: 1; letter-spacing: -.01em; } .mohd .mot b span { font-family: var(--f-data); font-size: 18px; font-weight: 600; color: var(--muted); margin-left: 10px; letter-spacing: .02em; }
+.mohd .mot i { font-style: normal; font-size: 12px; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; } .mohd .mot i:empty { display: none; }
+.mohd .vtog { height: 32px; display: grid; grid-template-columns: 1fr 1fr; } .mohd .vtog button { font-size: 13px; padding: 0 12px; } body:not(.basic) #bspan { display: none; }
+body:not(.mon1) .mohd .monav, body:not(.mon1) .mohd .mot { visibility: hidden; }
+@media (max-width: 600px) { .mohd { gap: 8px; } .mohd .mot b { font-size: 24px; } .mohd .mot b span { font-size: 15px; margin-left: 6px; } .mohd .vtog button { padding: 0 8px; } }   /* Basic's Months: the head holds the toggle only */
+body.mon1 #year { grid-template-columns: 1fr; } body.mon1 #year > :not(.mo) { display: none; } body.mon1 #year > .mo > h3 { display: none; }
+body.mon1 #year .mo .grid { gap: 4px; } body.mon1 #year .mo .dow div { font-size: 0; } body.mon1 #year .mo .dow div::after { content: attr(data-d); font-size: 11px; letter-spacing: .1em; }
+body.mon1 #year .mo .day, body.mon1 #year .mo .empty-day { aspect-ratio: auto; min-height: var(--moh, 96px); } body.mon1 #year .mo .day .n { font-size: 15px; }
+/* PTO-312 (Lief, chat 103): a theme (themes.tsv; body.art, light mode only, kept in this browser). Its colors are set on the body; its picture, faded in the file, stands still
+   behind the calendar's pane and the Timeline while they scroll; the months lose their cards and the days let the picture through (PTO and holidays at 84% and 80%, the
+   hatch of a day off darker); panels, the Planner's cards among them, on paper. Tiles in the Theme pane: the selected look as an inset ring, so nothing moves */
+body.art { background: var(--bg); --fiber: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22300%22%20height%3D%22300%22%3E%3Cfilter%20id%3D%22f%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.9%20.04%22%20numOctaves%3D%222%22%20seed%3D%223%22/%3E%3CfeColorMatrix%20values%3D%220%200%200%200%20.35%20%200%200%200%200%20.30%20%200%200%200%200%20.22%20%200%200%200%20.07%200%22/%3E%3C/filter%3E%3Crect%20width%3D%22300%22%20height%3D%22300%22%20filter%3D%22url%28%23f%29%22/%3E%3C/svg%3E"); }
+body.art .panel { background-image: var(--fiber); }
+body.art .main { background: var(--paper) var(--art) var(--artpos, center) / cover no-repeat; }
+body.art #year .month { background: transparent; border-color: transparent; }
+body.art .day:not(.legal, .pto, .off, .pre, .ctx, .leave, .part) { background: color-mix(in srgb, var(--surface) 12%, transparent); }
+body.art .day.off, body.art .day.ctx { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--off) 55%, transparent) 0 5px, color-mix(in srgb, var(--off-hatch) 75%, transparent) 5px 7px); }
+body.art .day.legal { background: color-mix(in srgb, var(--c-legal) 80%, transparent); } body.art .day.pto { background: color-mix(in srgb, var(--pto) 84%, transparent); }
+body.art #tlsec, body.art #tl-view, body.art .tlmh { background: transparent; } body.art .tlp { background: color-mix(in srgb, var(--surface) 70%, transparent); }
+@media print { body.art .main { background: none; } }
+.thp .thg { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px; margin: 8px 0 10px; }
+.thp .thg button { display: flex; flex-direction: column; gap: 3px; text-align: left; padding: 6px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--ink); font: 500 13px var(--f-body); cursor: pointer; }
+.thp .thg button:hover { background: var(--pick); } .thp .thg button[aria-checked="true"] { background: var(--pick); box-shadow: inset 0 0 0 2px var(--ink); font-weight: 700; }
+.thp .thg button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.thp .thg i[style] { filter: brightness(.574) contrast(7) saturate(.8); }   /* the picture is faded in the file; its tile shows it plain */
+.thp .thg i { display: block; align-self: stretch; height: 68px; margin-bottom: 3px; border-radius: 4px; border: 1px solid var(--line); background: #fbf8f1 center / cover no-repeat; }
+.thp .thg small { font-family: var(--f-data); font-size: 10px; font-weight: 500; color: var(--muted); } .thp .thd { color: var(--muted); }
 /* PTO-341 (Lief, chat 94): Months | Year and the Legend float in Year too, at the pane's lower right; the months leave them a band of their own (yrDraw), so no day is under them */
 @media screen { body.yron #keyfab { position: absolute; right: 4px; bottom: 12px; margin: 0; } }   /* the same spot as on the months: the pane keeps its scroll bar's room and 4px, so the buttons do not move between the two (4px apart until v2.0.45) */ .yr .yrv { padding-bottom: 56px; }
 .yrv { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 2px 14px 14px; outline: none; } .yrv:focus-visible { box-shadow: inset 0 0 0 2px var(--focus); }
@@ -1338,12 +1373,19 @@ body.basic .prow, .prow[hidden] { display: none; }
         <button type="button" role="menuitem" id="menu-open" aria-haspopup="dialog" title="Open plans saved to a file; they replace the plans here">Open</button>
         <button type="button" role="menuitem" id="menu-print" aria-haspopup="dialog" title="The plan as a full-year calendar, to save, share or print">Print</button>   <!-- PTO-400 (Lief, chat 87): the calendar only; HR Request and Event Plan are pills in PTO Calculations -->
         <button type="button" role="menuitem" id="menu-exp" aria-haspopup="dialog" title="Your breaks as a calendar file">Export</button>
+        <button type="button" role="menuitem" id="menu-theme" aria-expanded="false" aria-controls="menu-theme-p">Theme<small id="theme-v">None</small></button>   <!-- PTO-312 (Lief, chat 103): the theme, chosen in a pane beside the menu as Privacy and About; many themes may come -->
         <button type="button" role="menuitem" id="menu-tip" data-href="https://ko-fi.com/ptomaxxer" title="Buy me a coffee on Ko-fi (opens a new tab)">Buy me a Coffee<small>Ko-fi <svg class="i ext" aria-hidden="true"><use href="#i-ext"/></svg></small></button>   <!-- PTO-045 (Lief, chat 79): a plain link to Ko-fi; PTO-375: renamed, the new-tab mark -->
         <button type="button" role="menuitem" id="menu-blog" data-href="https://ptomaxxer.com/blog" title="The PTO Maxxer blog">Blog</button>   <!-- PTO-507 (Lief, chat 101): the blog at ptomaxxer.com/blog, below Buy me a Coffee; same tab on the site (plans are kept after every change), a new tab only inside a frame -->
         <button type="button" role="menuitem" id="menu-priv" aria-expanded="false" aria-controls="menu-priv-p">Privacy</button>   <!-- PTO-025 (Lief, chat 70): Privacy Policy until v0.8.64 -->
         <!-- PTO-374 (Lief, chat 79): Contact & Privacy and About open under their entry in the menu, not as windows; the entry keeps the focus and closes them -->
         <button type="button" role="menuitem" id="menu-about" aria-expanded="false" aria-controls="menu-about-p">About</button>   <!-- PTO-326 (Lief, chat 71): Sources and Notes moved inside -->
         <button type="button" role="menuitem" id="menu-plan" aria-disabled="true" title="Coming soon">Planned Features</button>   <!-- PTO-517 (Lief, chat 102): greyed and shut until he vets the list (#menu-plan-p, kept below) -->
+        </div>
+        <div class="mpane pol thp" id="menu-theme-p" hidden>   <!-- PTO-312: one tile a theme (themes.tsv), None first; the chosen one in the selected look -->
+        <h3>Theme</h3>
+        <p>A faded picture behind the calendar and the Timeline, and the page&rsquo;s colors warmed to it. Your PTO, holidays and breaks keep their colors.</p>
+        <p class="thd" id="theme-dk" hidden>Themes show in light mode. Your choice is kept for when you switch back.</p>
+        <div class="thg" id="theme-g" role="radiogroup" aria-label="Theme"></div>
         </div>
         <div class="mpane pol" id="menu-priv-p" hidden>
         <h3>Privacy Policy</h3>
@@ -1395,6 +1437,7 @@ body.basic .prow, .prow[hidden] { display: none; }
     <h3>License and Credits</h3>
     <p>Free under the <a href="https://github.com/aiscifi/PTO_Maxxer/blob/main/LICENSE" target="_blank" rel="noopener">PolyForm Noncommercial License 1.0.0</a>: anyone may use, share and change it for a noncommercial purpose, and no one may sell it. Event text and data: <a href="https://github.com/aiscifi/PTO_Maxxer/blob/main/LICENSE-DATA.md" target="_blank" rel="noopener">CC BY-NC 4.0</a>, except where a source's own license applies. Source code: <a href="https://github.com/aiscifi/PTO_Maxxer" target="_blank" rel="noopener">github.com/aiscifi/PTO_Maxxer</a></p>
     <p>Built with <a href="https://github.com/parallax/jsPDF/blob/master/LICENSE" target="_blank" rel="noopener">jsPDF</a> (MIT License) for PDF export; Familjen Grotesk, Public Sans and IBM Plex Mono (<a href="https://openfontlicense.org" target="_blank" rel="noopener">SIL Open Font License 1.1</a>); holiday data in part from <a href="https://github.com/commenthol/date-holidays" target="_blank" rel="noopener">date-holidays</a> (CC BY-SA 3.0).</p>
+    <p id="about-art"></p>   <!-- PTO-312 (Lief, chat 103): the themes' pictures, credited from themes.tsv -->
     <h3>Contact</h3>
     <p>Questions, corrections to an event, or suggestions: <a href="mailto:ptomaxxer@gmail.com">ptomaxxer@gmail.com</a></p>
     <h3>Version</h3>
@@ -1556,7 +1599,7 @@ body.basic .prow, .prow[hidden] { display: none; }
         <summary hidden><h2 class="ph"><span id="h-max">PTO Maxxer</span></h2></summary>   <!-- PTO-481 (Lief, chat 97): no title row; the Planner tab names the pane -->
         <!-- PTO-470 (Lief, chat 96): what the calendar's pane shows, two sets of two: Calendar or Timeline (in the header until v2.0.52), and the calendar's span (beside Legend until then) -->
         <div class="views" id="views"><div class="vtog" id="vtog" role="radiogroup" aria-label="View"><button type="button" role="radio" id="vw-cal" data-w="Calendar" aria-checked="true" title="Show the calendar">Calendar</button><button type="button" role="radio" id="vw-tl" data-w="Timeline" aria-checked="false" title="Show the year in one line: your breaks, the holidays and your totals">Timeline</button></div>
-          <div class="vtog calv" id="fspan" role="radiogroup" aria-label="Calendar span"><button type="button" role="radio" data-v="m" data-w="Months" aria-checked="true" title="The calendar month by month">Months</button><button type="button" role="radio" data-v="y" data-w="Year" aria-checked="false" title="The whole year on one screen: twelve small months with your breaks">Year</button></div>
+          <div class="vtog calv" id="fspan" role="radiogroup" aria-label="Calendar span"><button type="button" role="radio" data-v="1" data-w="Month" aria-checked="false" title="One month, the size of the pane">Month</button><button type="button" role="radio" data-v="m" data-w="Months" aria-checked="true" title="The calendar month by month">Months</button><button type="button" role="radio" data-v="y" data-w="Year" aria-checked="false" title="The whole year on one screen: twelve small months with your breaks">Year</button></div>
           <button type="button" class="sdef" id="adef" title="Reset PTO Maxxer: remove every PTO day placed in the years shown">Reset</button></div>
       </details>
       </div>
@@ -1587,6 +1630,10 @@ body.basic .prow, .prow[hidden] { display: none; }
 
     <div class="center">
     <main class="main">
+      <!-- PTO-312 (Lief, chat 103): Month, one month filling the pane as a printed wall calendar: a month back or forward, its title, the theme's caption; in Basic the span's toggle at the right -->
+      <div class="mohd" id="mohd" hidden><span class="monav"><button type="button" class="ddch flip" id="mo-p" aria-label="The month before" title="The month before"><svg aria-hidden="true"><use href="#i-chev"/></svg></button><button type="button" class="ddch" id="mo-n" aria-label="The month after" title="The month after"><svg aria-hidden="true"><use href="#i-chev"/></svg></button></span>
+        <div class="mot"><b id="mo-t"></b><i id="mo-c"></i></div>
+        <div class="vtog calv" id="bspan" role="radiogroup" aria-label="Calendar span"><button type="button" role="radio" data-v="1" data-w="Month" aria-checked="true" title="One month, the size of the pane">Month</button><button type="button" role="radio" data-v="m" data-w="Months" aria-checked="false" title="The calendar month by month">Months</button></div></div>
       <div class="year" id="year"></div>
       <!-- PTO-324 (Lief, chat 69): the Calendar Legend on demand. A Legend button (Key until v0.8.63) rides the calendar's lower right; it opens the legend above it. -->
       <div class="keyfab" id="keyfab">

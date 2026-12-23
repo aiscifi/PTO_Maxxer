@@ -112,6 +112,9 @@ def closings():
             c['add'].append([r['name'], days])
     return out
 meta['closings'] = closings()
+# PTO-312 (Lief, chat 103): themes.tsv, a faded picture behind the calendar and the Timeline and the page's neutral colors warmed to it; the picture travels inside the page
+import base64
+meta['themes'] = [{**{k: v for k, v in r.items() if k != 'img'}, 'img': 'data:image/webp;base64,' + base64.b64encode(open(r['img'], 'rb').read()).decode()} for r in tsv('themes.tsv')]
 # PTO-261 (Lief, chat 77): About's Attributions, the sites whose pages attest an event (provenance.tsv: live, a URL, not an
 # aggregator), by kind of source and then by count. Tier A is laws, governments and the UN; B an originator's own page; the rest C.
 PROV = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'source', 'provenance.tsv')   # PTO-261: read from source/, wherever the build runs

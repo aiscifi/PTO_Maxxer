@@ -934,7 +934,7 @@ $("year").addEventListener("keydown", ev => {
   const t = { ArrowLeft: i - 1, ArrowRight: i + 1, ArrowUp: i - 7, ArrowDown: i + 7, Home: i - d.getDate() + 1, End: i + len - d.getDate(),
     PageUp: i - new Date(d.getFullYear(), d.getMonth(), 0).getDate(), PageDown: i + len }[ev.key];
   if (t === undefined) return; ev.preventDefault();
-  const c = CELLS.get(t); if (dayLive(c)) { rove(c); c.focus(); }
+  const c = CELLS.get(t); if (dayLive(c)) { if (moOn() && c.closest(".month").id !== MO.id) { MO.id = c.closest(".month").id; moShow(); }   /* PTO-312: Month turns with the keys */ rove(c); c.focus(); }
 });
 for (const id of ["skip-top", "skip-lp"]) $(id).addEventListener("click", ev => { ev.preventDefault();
   if (NARROW.matches) goPane("cal");   // phones: the calendar has its own pane
@@ -951,8 +951,10 @@ function viewChanged() {
 // view by scrolling its own pane up or down; the native scrollIntoView would also slide the row to that pane. From 901px it is the native call.
 const NARROW = matchMedia("(max-width: 900px)");
 let TLON = false;   // PTO-048 (Lief, chat 91): the Timeline stands in the calendar's place (setView)
+const MO = { on: false, id: null }; const moOn = () => MO.on && !TLON && !YRON;   // PTO-312 (Lief, chat 103): Month is the span (MO.on); MO.id, the section of the month shown
 let YRON = false; const YR = { y: null, f: null, q: 0, top: null, want: false };   // PTO-341 (Lief, chat 94): Year stands in the calendar's place (setYr)
 function see(el, o = {}) {
+  if (moOn() && el && $("year").contains(el)) { const s = el.closest(".month"); if (s && !s.hidden && s.id !== MO.id) { MO.id = s.id; moShow(); } }   // PTO-312: Month turns to the month of the day asked for
   if (YRON && el && $("year").contains(el)) return;   // PTO-341: the whole year is on screen already
   if (TLON && el && $("year").contains(el)) { if (el.dataset.i) { TL.go = +el.dataset.i; tlSync(); } else TL.top = 0; return; }   // a day asked for shows on the Timeline
   if (!el) return; const sc = NARROW.matches && el.closest(".main, .pane"); if (!sc) return el.scrollIntoView(o);
@@ -1424,7 +1426,7 @@ function buildYear() {
   MONTHS.forEach((M, x) => {
     if (M.m === 0 && x > 0) { const yb = document.createElement("div"); yb.className = "yrule"; yb.dataset.yb = M.y; yb.setAttribute("role", "separator"); yb.setAttribute("aria-label", String(M.y)); yb.innerHTML = `<span>${M.y}</span>`; el.appendChild(yb); }   // PTO-125: the year break, while both years show
     const box = document.createElement("section"); box.className = "month"; box.id = "m" + x; box.dataset.y = M.y;
-    box.innerHTML = `<h3>${MNAMES[M.m]} ${M.y}<span class="mm" id="mm${x}"></span></h3><div class="dow">${["S","M","T","W","T","F","S"].map(x => `<div>${x}</div>`).join("")}</div>`;
+    box.innerHTML = `<h3>${MNAMES[M.m]} ${M.y}<span class="mm" id="mm${x}"></span></h3><div class="dow">${DAYNAMES.map(d => `<div data-d="${d.slice(0, 3)}">${d[0]}</div>`).join("")}</div>`;   // PTO-312: Month spells the day (data-d)
     const g = document.createElement("div"); g.className = "grid";
     const lead = dowOf(M.start);
     for (let k = 0; k < lead; k++) {
@@ -1520,10 +1522,10 @@ function paintMode() { $("md-b").setAttribute("aria-pressed", BASIC); $("md-a").
   e.hidden = !u.length; e.title = u.length ? `Set in Advanced and still applied here: ${u.join(", ")}.` : ""; }
 function setMode(basic, keep = true) { const B = document.body.classList;
   if (basic !== BASIC) { BASIC = basic;
-    if (basic) { if (TLON) setView(false); if (YRON) { setYr(false); YR.want = true; }
+    if (basic) { if (TLON) setView(false); if (YRON) { setYr(false); YR.want = true; } MO.on = true;   // PTO-312 (Lief, chat 103): Basic opens on Month
       if (ST === null) { BAS.ys = [...YS]; BAS.yf = Object.fromEntries(Object.entries(YF).map(([k, v]) => [k, [...v]])); const y0 = Y0(); if (!(YS.size === 1 && YS.has(y0) && Object.values(YF).every(v => v.size === 1 && v.has(y0)))) { viewYears([y0]); viewChanged(); } } }
     else { if (BAS.ys && ST === null) { viewYears(BAS.ys); for (const k in BAS.yf) { YF[k].clear(); BAS.yf[k].forEach(y => YF[k].add(y)); } viewChanged(); } BAS.ys = BAS.yf = null; if (YR.want) setYr(true); }
-    B.toggle("basic", basic); paintPanes(); if (NARROW.matches) goPane("cal", true); requestAnimationFrame(sdots); }
+    B.toggle("basic", basic); paintPanes(); paintVtog(); if (NARROW.matches) goPane("cal", true); requestAnimationFrame(sdots); }
   paintMode(); if (keep) try { localStorage.setItem(MODE_KEY, basic ? "basic" : "adv"); } catch (e) {} }
 // PTO-434 (Lief, chat 94): the dots under the settings row while it scrolls sideways: one a box shown, the box whose left edge is nearest the row's own filled; a press brings its box in
 function sdots() { const st = $("strip"), e = $("sdots"), bx = [...st.children].filter(b => b.offsetParent !== null), on = st.scrollWidth > st.clientWidth + 2; e.hidden = !on; if (!on) return;
@@ -2647,9 +2649,9 @@ function setView(tl) { const m = document.querySelector(".main"); if (tl && YRON
     document.body.classList.toggle("tlon", tl); $("tlsec").hidden = !tl; paintVtog(); }
   goPane0(); if (tl) tlSync(); else m.scrollTop = TL.top || 0; }
 const paintVtog = () => { const y = TLON ? YR.want : YRON, set = (b, on, off) => { b.setAttribute("aria-checked", on); b.tabIndex = on ? 0 : -1; b.disabled = !!off; };
-  set($("vw-cal"), !TLON); set($("vw-tl"), TLON); for (const b of $("fspan").children) set(b, (b.dataset.v === "y") === y, TLON);   // PTO-470: the span is the calendar's; the Timeline has its own zoom
-  $("ltabs").querySelector('[data-t="cal"]').textContent = TLON ? "Timeline" : "Calendar"; };
-$("views").addEventListener("keydown", ev => { const d = { ArrowLeft: 1, ArrowRight: 1, ArrowUp: 1, ArrowDown: 1 }[ev.key], b = ev.target.closest("button"); if (!d || !b) return; ev.preventDefault(); const o = b.nextElementSibling || b.previousElementSibling; o.click(); o.focus(); });   // two to a set: any arrow takes the other
+  const sp = y ? "y" : MO.on ? "1" : "m"; set($("vw-cal"), !TLON); set($("vw-tl"), TLON); for (const b of [...$("fspan").children, ...$("bspan").children]) set(b, b.dataset.v === sp, TLON);   // PTO-470: the span is the calendar's; the Timeline has its own zoom
+  $("ltabs").querySelector('[data-t="cal"]').textContent = TLON ? "Timeline" : "Calendar"; moPaint(); };
+$("views").addEventListener("keydown", ev => { const d = { ArrowLeft: 1, ArrowRight: 1, ArrowUp: 1, ArrowDown: 1 }[ev.key], b = ev.target.closest("button"); if (!d || !b) return; ev.preventDefault(); const k = ev.key === "ArrowLeft" || ev.key === "ArrowUp" ? -1 : 1, l = [...b.parentElement.children], o = l[(l.indexOf(b) + k + l.length) % l.length]; o.click(); o.focus(); });   // the next or the one before, round the set (PTO-312: three in the span)
 // PTO-341 (Lief, chat 94): Year, the whole year on one screen in the calendar's place: twelve small months in the calendar's marks, from tlData (one plan, the one the page works on).
 // A day's click is the calendar's (dayPick); a month's name opens the calendar there; the arrow keys move a day, Enter or Space takes it. YR.top keeps the calendar's place.
 function yrOff() { YRON = false; document.body.classList.remove("yron"); $("yrsec").hidden = true; }
@@ -2672,7 +2674,7 @@ function yrDraw() { const ly = tlYears(); if (!ly.includes(YR.y)) YR.y = tlYear(
     o += `<section class="yrm" aria-label="${MNAMES[mm]} ${y}"><button type="button" class="yrmt" data-m="${mm}" title="Show ${MNAMES[mm]} on the calendar">${MNAMES[mm]}</button><div class="yrg">${g}</div></section>`; }
   c.innerHTML = o; }
 const yrPick = i => { dayPick(i, !YS.has(yearOf(i))); yrSync(); };
-document.addEventListener("click", ev => { const b = ev.target.closest(".calv button"); if (b) setYr(b.dataset.v === "y"); });   // PTO-341: the calendar's head bar, in both spans
+document.addEventListener("click", ev => { const b = ev.target.closest(".calv button"); if (b) setSpan(b.dataset.v); });   // PTO-341: the calendar's head bar, in both spans
 $("yr-yp").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b || +b.dataset.y === YR.y) return; YR.y = +b.dataset.y; YR.f = null; yrDraw(); $("yr-yp").querySelector('[aria-pressed="true"]').focus(); });
 $("yr-c").addEventListener("click", ev => { const d = ev.target.closest(".yd"); if (d) return yrPick(+d.dataset.i); const t = ev.target.closest(".yrmt"); if (!t) return;
   const y = YR.y, i = Math.max(showI(), dayIndex(y, +t.dataset.m, 1)); setYr(false); selDay = i; requestAnimationFrame(() => see(CELLS.get(i)?.closest(".month"), { block: "start" })); });
@@ -2682,6 +2684,24 @@ $("yr-v").addEventListener("keydown", ev => { const st = { ArrowLeft: -1, ArrowR
 $("yr-v").addEventListener("blur", () => { if (YR.f !== null) { YR.f = null; $("yr-c").querySelector(".kf")?.classList.remove("kf"); } });
 new ResizeObserver(() => { if (YRON) yrSync(); }).observe($("yr-v"));
 const goPane0 = () => { if (NARROW.matches) goPane("cal"); };
+// PTO-312 (Lief, chat 103): Month, one month filling the calendar's pane as a printed wall calendar. The other months are hidden (body.mon1, .mo), so a day, its
+// clicks and its marks are the calendar's own. The month shown follows a day asked for (see); its arrows step through the months shown and take the month's first day.
+function setSpan(v) { MO.on = v === "1"; if (v === "y") return setYr(true); if (YRON) setYr(false); else { YR.want = false; paintVtog(); } }
+const moList = () => [...$("year").children].filter(e => e.classList.contains("month") && !e.hidden);
+function moPaint() { const on = moOn(); document.body.classList.toggle("mon1", on); $("mohd").hidden = !(on || (BASIC && !TLON && !YRON));
+  if (!on) { $("year").querySelector(".mo")?.classList.remove("mo"); return; } moShow(); }
+function moShow() { const l = moList(); if (!l.length) return; let s = l.find(e => e.id === MO.id); if (!s) { const c = CELLS.get(selDay); s = l.find(e => e.contains(c)) || l[0]; MO.id = s.id; }
+  const was = $("year").querySelector(".mo"); if (was !== s) { was?.classList.remove("mo"); s.classList.add("mo"); }
+  const M = MONTHS[+s.id.slice(1)], k = l.indexOf(s); $("mo-t").innerHTML = `${MNAMES[M.m]}<span>${M.y}</span>`; $("mo-p").disabled = k === 0; $("mo-n").disabled = k === l.length - 1;
+  $("mo-c").textContent = artOn() ? ART.t.caption : ""; requestAnimationFrame(moFit); }
+// the weeks share the pane's height, 64px a row at least (then the pane scrolls)
+function moFit() { const s = $("year").querySelector(".mo"); if (!s || !moOn()) return; const g = s.querySelector(".grid"), m = document.querySelector(".main"), n = Math.ceil([...g.children].filter(e => e.offsetParent !== null).length / 7),
+  top = g.getBoundingClientRect().top - m.getBoundingClientRect().top + m.scrollTop, pb = parseFloat(getComputedStyle(m).paddingBottom) || 0;
+  $("year").style.setProperty("--moh", Math.max(64, Math.floor((m.clientHeight - top - pb - 4 - (n - 1) * 4) / n)) + "px"); }
+function moGo(d) { const l = moList(), s = l[l.findIndex(e => e.id === MO.id) + d]; if (!s) return; MO.id = s.id; const c = [...s.querySelectorAll(".day")].find(b => !b._ghost && !b.classList.contains("ctx"));
+  if (c) { selDay = +c.dataset.i; refreshYear(); renderDetail(); renderSum(); } moShow(); document.querySelector(".main").scrollTop = 0; }
+$("mo-p").addEventListener("click", () => moGo(-1)); $("mo-n").addEventListener("click", () => moGo(1));
+new ResizeObserver(() => { if (moOn()) moFit(); }).observe(document.querySelector(".main"));
 $("vw-cal").addEventListener("click", () => { if (YR.want) setYr(true); else setView(false); });   // Calendar comes back on the span last picked
 $("vw-tl").addEventListener("click", () => setView(true));
 { const v = $("tl-view"), onBar = e => { const q = v.getBoundingClientRect(); return e.clientY > q.top + v.clientTop + v.clientHeight - TL_PB || e.clientX >= q.left + v.clientLeft + v.clientWidth; }, px = e => e.clientX - v.getBoundingClientRect().left; let pend = null, drag = null, pin = null;
@@ -3037,14 +3057,31 @@ function paintTheme() {
   b.querySelector("use").setAttribute("href", d ? "#i-moon" : "#i-sun");
   b.title = tip; b.setAttribute("aria-label", tip);
 }
-$("theme").addEventListener("click", () => { ROOT.dataset.theme = isDark() ? "light" : "dark"; paintTheme(); renderDetail(); });
+$("theme").addEventListener("click", () => { ROOT.dataset.theme = isDark() ? "light" : "dark"; paintTheme(); paintArt(); renderDetail(); });
+// PTO-312 (Lief, chat 103): themes ((META.themes || []), themes.tsv), chosen in the Theme pane of the menu and kept in this browser (ART_KEY). A theme shows in light mode only;
+// in dark the choice is kept and nothing shows. Its colors are set on the body, so every panel, control and card takes them; its picture (faded in the file) is --art.
+const ART_KEY = "pto-planner.theme-art.v1", ART = { id: null, t: null }, ART_TOK = ["paper", "bg", "surface", "line", "field", "muted", "off", "off_hatch", "pick"];
+const artOn = () => !!ART.t && !isDark();
+function paintArt() { const on = artOn(), B = document.body; B.classList.toggle("art", on);
+  for (const k of ART_TOK) { const v = "--" + k.replace("_", "-"); if (on) B.style.setProperty(v, ART.t[k]); else B.style.removeProperty(v); }
+  if (on) { B.style.setProperty("--art", `url("${ART.t.img}")`); B.style.setProperty("--artpos", ART.t.position); } else { B.style.removeProperty("--art"); B.style.removeProperty("--artpos"); }
+  $("theme-v").textContent = ART.t ? ART.t.name : "None"; $("theme-dk").hidden = !(ART.t && isDark());
+  for (const b of $("theme-g").children) b.setAttribute("aria-checked", (b.dataset.id || null) === ART.id);
+  if (moOn()) moShow(); }
+function setArt(id, keep = true) { ART.t = (META.themes || []).find(t => t.id === id) || null; ART.id = ART.t ? id : null; paintArt(); if (keep) try { localStorage.setItem(ART_KEY, ART.id || ""); } catch (e) {} }
+$("theme-g").innerHTML = `<button type="button" role="radio" data-id="" aria-checked="true"><i></i>None<small>The page as it is</small></button>`
+  + (META.themes || []).map(t => `<button type="button" role="radio" data-id="${esc(t.id)}" aria-checked="false"><i style="background-image:url('${t.img}')"></i>${esc(t.name)}<small>${esc(t.kind)}</small></button>`).join("");
+$("theme-g").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) setArt(b.dataset.id || null); });
+{ let a = null; try { a = localStorage.getItem(ART_KEY); } catch (e) {} setArt(a, false); }
+// PTO-312: About credits each theme's picture (themes.tsv: credit, source, license)
+$("about-art").innerHTML = (META.themes || []).map(t => `Theme ${esc(t.name)}: ${esc(t.credit)} (<a href="${esc(t.source)}" target="_blank" rel="noopener">${esc(t.source.replace(/^https?:\/\//, ""))}</a>), ${esc(t.license)}.`).join(" ");
 // PTO-266: the header menu. Opens below its button; closes on a second click, Escape, a click outside or a live entry.
 // The greyed entries (aria-disabled) do nothing until v0.9. Dark Mode left the menu at chat 66 (PTO-113): the toggle beside it carries it.
 { const B = $("menu-b"), M = $("menu"), items = () => [...M.querySelectorAll('[role="menuitem"]')].filter(b => b.offsetParent !== null);
   // PTO-047 (Lief, chat 83): Print opens its three entries under it, in the list; a keyboard lands on the first
 
   // PTO-374 (Lief, chat 79): Contact & Privacy and About open under their entry; one at a time; the entry keeps the focus and closes it
-  const PANES = ["menu-priv", "menu-about"];   // PTO-517: Planned Features ("menu-plan") joins when Lief has vetted its list
+  const PANES = ["menu-theme", "menu-priv", "menu-about"];   // PTO-312: Theme   // PTO-517: Planned Features ("menu-plan") joins when Lief has vetted its list
   const pane = (id, on) => { const b = $(id), p = $(id + "-p"); p.hidden = !on; b.setAttribute("aria-expanded", on); };
   const panesShut = () => PANES.forEach(id => pane(id, false));
   const shut = focus => { if (M.hidden) return; M.hidden = true; B.setAttribute("aria-expanded", "false"); panesShut(); if (focus) B.focus(); };
@@ -3074,7 +3111,7 @@ $("theme").addEventListener("click", () => { ROOT.dataset.theme = isDark() ? "li
   B.addEventListener("keydown", ev => { if (ev.key === "Escape" && !K.hidden) { ev.preventDefault(); set(false); } });
   document.addEventListener("pointerdown", ev => { if (!K.hidden && !$("keyfab").contains(ev.target)) set(false); });
 }
-MQ.addEventListener?.("change", () => { if (!ROOT.dataset.theme) paintTheme(); });   // still following the device
+MQ.addEventListener?.("change", () => { if (!ROOT.dataset.theme) { paintTheme(); paintArt(); } });   // still following the device
 paintTheme();
 
 // ---------- PTO-020: Starting Date panel ----------
