@@ -85,13 +85,7 @@ const bankIconOf = id => BANK_ICON[String(BANK_BY_ID[id]?.of ?? "").replace(/\d+
 const iconFor = e => e.bank ? bankIconOf(e.bank)
   : ICON_EXACT.get(e.n) || ICON_PREFIX.find(r => e.n.startsWith(r.text))?.icon || null;
 const svgIcon = id => `<svg class="i" aria-hidden="true"><use href="#i-${id}"/></svg>`;
-// PTO-261 (Lief, chat 77): About's Attributions (META.attr, built from provenance.tsv), written when the fold first opens
-const ATTR_T = { A: "Laws, governments and the UN", B: "Founders' and organizations' own pages", C: "Reference works and news" };
-document.getElementById("attrf").addEventListener("toggle", e => { const el = document.getElementById("attr"); if (!e.target.open || el.childElementCount) return;
-  const A = META.attr || []; if (!A.length) return; const n = A.reduce((t, g) => t + g[1].reduce((u, h) => u + h[1], 0), 0), s = A.reduce((t, g) => t + g[1].length, 0);
-  el.innerHTML = `<p class="sources">The pages that attest an event come from these sites: ${n.toLocaleString()} events, ${s} sites, by kind of source.</p>`
-    + A.filter(g => g[1].length).map(([k, hs]) => `<h4>${ATTR_T[k]} <small>· ${hs.length} sites, ${hs.reduce((u, h) => u + h[1], 0)} events</small></h4><ul>${hs.map(([h, c]) =>
-      `<li><a href="https://${esc(h)}/" target="_blank" rel="noopener noreferrer">${esc(h)}</a> <span>${c}</span></li>`).join("")}</ul>`).join(""); });
+// PTO-261: About's Attributions (META.attr) are drawn on the site's /about page (build/scripts/pages.py) since v2.1.q (PTO-561)
 // Links in Day details (links.tsv: key = holiday id or day name)
 const LINKS = {}; for (const l of META.links) (LINKS[l.key] = LINKS[l.key] || []).push(l);
 const BANK_BY_ID = Object.fromEntries(BANK.map(h => [h.id, h]));
@@ -1231,7 +1225,7 @@ addEventListener("resize", fixTops); $("p-cats").addEventListener("toggle", fixT
   $("menu-save").addEventListener("click", () => { shut(); diskSave(); });
   $("menu-open").addEventListener("click", () => { shut(); $("disk-file").value = ""; $("disk-file").click(); });
   $("menu-tip").addEventListener("click", ev => { shut(); window.open(ev.currentTarget.dataset.href, "_blank", "noopener,noreferrer"); });   // PTO-045 (Lief, chat 79): Ko-fi in a new tab; nothing is sent from the page
-  for (const id of ["menu-blog", "menu-faq"]) $(id).addEventListener("click", ev => { shut(); const u = ev.currentTarget.dataset.href; if (window.self === window.top) location.href = u; else window.open(u, "_blank", "noopener,noreferrer"); });   // PTO-507 (Lief, chat 101): the Blog in the same tab (the plans are in localStorage after every change, Back returns); inside a frame (the artifact) it cannot, so a new tab
+  for (const id of ["menu-blog", "menu-faq", "menu-about", "menu-priv"]) $(id).addEventListener("click", ev => { shut(); const u = ev.currentTarget.dataset.href; if (window.self === window.top) location.href = u; else window.open(u, "_blank", "noopener,noreferrer"); });   // PTO-507 (Lief, chat 101): the Blog in the same tab (the plans are in localStorage after every change, Back returns); inside a frame (the artifact) it cannot, so a new tab
   $("menu-print").addEventListener("click", () => { shut(); openReq("cal"); });   // PTO-400 (Lief, chat 87): Print makes the full-year calendar only
   { const cw = $("cmpwin"); cw.querySelector(".win-x").addEventListener("click", () => cw.close());   // PTO-300: Compare in the header opens the plans
     cw.addEventListener("click", ev => { if (ev.target === cw) cw.close(); }); cw.addEventListener("close", () => $("cmp-b").focus());
@@ -2743,7 +2737,7 @@ $("vw-tl").addEventListener("click", () => setView(true));
     const st = { ArrowRight: 1, ArrowLeft: -1, PageDown: 30, PageUp: -30, Home: -999, End: 999 }[k]; if (!st) return; ev.preventDefault(); TL.mx = null; TL.swipe = false; TL.r = Math.min(TL.y1 - 1, Math.max(TL.y0, TL.r + st)); const x = TL.X(TL.r); if (x < v.scrollLeft + 24 || x > v.scrollLeft + v.clientWidth - 24) tlTo(TL.r); tlRead(); });
   let was = ""; new ResizeObserver(() => { const k = v.clientWidth + "x" + v.clientHeight; if (k === was) return; was = k; if (TLON && TL.y !== null && v.clientWidth) tlSync(); }).observe(v); }   // the window, the left pane's edge, its handle
 $("title-a").addEventListener("click", ev => { ev.preventDefault(); location.reload(); });   // PTO-401 (Lief, chat 87): reload where the page is served
-$("about-ver").textContent = BUILD;   // PTO-369 (Lief, chat 79): the version in About   // PTO-320: opens on PTO Request Details
+$("about-ver").textContent = BUILD;   // PTO-369 (Lief, chat 79): the version; PTO-561 (chat 107): beside About in the menu, as the theme beside Theme (in the About pane until v2.1.q)   // PTO-320: opens on PTO Request Details
 let REQ_FROM = null;
 const printOff = () => { document.body.classList.remove("printreq"); delete document.body.dataset.ps; };
 $("reqwin").addEventListener("close", () => { printOff(); const f = REQ_FROM; REQ_FROM = null; if (f && f.isConnected && f.offsetParent !== null) f.focus(); else $("menu-b").focus(); });
@@ -3062,6 +3056,11 @@ function paintTheme() {
   b.title = tip; b.setAttribute("aria-label", tip);
 }
 $("theme").addEventListener("click", () => { ROOT.dataset.theme = isDark() ? "light" : "dark"; paintTheme(); paintArt(); renderDetail(); });
+// Bug (Lief, chat 107): light or dark taken from storage (the plans, the Blog or FAQ's choice, an opened file, another tab) set the mode and
+// left a theme's colors on: a light theme's paper with dark mode's white ink. Every such change goes through modeTo, which redraws the theme too.
+function modeTo(t) { if (t !== "dark" && t !== "light") return; ROOT.dataset.theme = t; paintTheme(); paintArt(); }
+// Back from the Blog or FAQ the browser may show this page from its cache, without loading it: the mode chosen there is read again
+addEventListener("pageshow", ev => { if (!ev.persisted) return; let t = null; try { const o = JSON.parse(localStorage.getItem("pto-planner.plans.v2") || "null"); t = (o && o.theme) || localStorage.getItem("pto-planner.light-dark.v1"); } catch (e) {} if (t && t !== ROOT.dataset.theme) modeTo(t); });
 // PTO-312 (Lief, chat 103): themes ((META.themes || []), themes.tsv), chosen in the Theme pane of the menu and kept in this browser (ART_KEY). Its colors are set on the
 // body, so every panel, control and card takes them; its picture (faded in the file) is --art. PTO-532 (Lief, chat 105): a theme is data only. It shows when its mode is the
 // page's (a light theme in light, a dark one in dark); in the other mode the choice is kept and nothing shows. A column left empty keeps the page's value: the colors, the
@@ -3105,14 +3104,13 @@ $("theme-g").addEventListener("click", ev => { const b = ev.target.closest("butt
   if (!b.dataset.id && (b.dataset.m === "dark") !== isDark()) $("theme").click(); });
 { let a = null; try { a = localStorage.getItem(ART_KEY); } catch (e) {} setArt(a, false); }
 // PTO-312: About credits each theme's picture (themes.tsv: credit, source, license). PTO-535 (Lief, chat 105): in a fold of its own, Theme Licenses, closed at first
-$("about-art").innerHTML = (META.themes || []).map(t => `<li><b>${esc(t.name)}</b>: ${esc(t.credit)} (<a href="${esc(t.source)}" target="_blank" rel="noopener">${esc(t.source.replace(/^https?:\/\//, ""))}</a>), ${esc(t.license)}.</li>`).join("");
 // PTO-266: the header menu. Opens below its button; closes on a second click, Escape, a click outside or a live entry.
 // The greyed entries (aria-disabled) do nothing until v0.9. Dark Mode left the menu at chat 66 (PTO-113): the toggle beside it carries it.
 { const B = $("menu-b"), M = $("menu"), items = () => [...M.querySelectorAll('[role="menuitem"]')].filter(b => b.offsetParent !== null);
   // PTO-047 (Lief, chat 83): Print opens its three entries under it, in the list; a keyboard lands on the first
 
   // PTO-374 (Lief, chat 79): Contact & Privacy and About open under their entry; one at a time; the entry keeps the focus and closes it
-  const PANES = ["menu-theme", "menu-priv", "menu-about"];   // PTO-312: Theme   // PTO-517: Planned Features ("menu-plan") joins when Lief has vetted its list
+  const PANES = ["menu-theme"];   /* PTO-561 (Lief, chat 107): Privacy and About are pages (panes until v2.1.q) */   // PTO-312: Theme   // PTO-517: Planned Features ("menu-plan") joins when Lief has vetted its list
   const pane = (id, on) => { const b = $(id), p = $(id + "-p"); p.hidden = !on; b.setAttribute("aria-expanded", on); };
   const panesShut = () => PANES.forEach(id => pane(id, false));
   const shut = focus => { if (M.hidden) return; M.hidden = true; B.setAttribute("aria-expanded", "false"); panesShut(); if (focus) B.focus(); };
@@ -3120,12 +3118,7 @@ $("about-art").innerHTML = (META.themes || []).map(t => `<li><b>${esc(t.name)}</
   const open = (first = true) => { if (first) { panesShut(); } M.hidden = false; B.setAttribute("aria-expanded", "true"); if (first) items()[0].focus(); };
   const show = id => { const on = $(id + "-p").hidden; panesShut(); if (on) pane(id, true); $(id).focus(); };
   PANES.forEach(id => $(id).addEventListener("click", () => show(id)));
-  // the attributions open below their line, which keeps the focus
-  $("attrf").querySelector("summary").addEventListener("click", ev => { const t = ev.currentTarget; requestAnimationFrame(() => t.focus({ preventScroll: true })); });
-  // PTO-025 (Lief, chat 70): an address ending /privacy (#privacy) opens the menu at Privacy; /contact (#contact) at About, which holds the address (PTO-375)
-  const at = w => new RegExp(`/${w}/?$`, "i").test(location.pathname) || location.hash.toLowerCase() === "#" + w;
-  const pvGo = () => { const id = at("privacy") ? "menu-priv" : at("contact") ? "menu-about" : null; if (!id) return; open(false); if ($(id + "-p").hidden) show(id); };
-  addEventListener("hashchange", pvGo); setTimeout(pvGo, 0);
+  // PTO-561 (Lief, chat 107): /privacy and /contact are the site's own pages; the menu no longer opens at Privacy or About from the address (PTO-025, until v2.1.q)
   B.addEventListener("click", () => M.hidden ? open() : shut(false));
   M.addEventListener("keydown", ev => { const l = items(), i = l.indexOf(document.activeElement);
     if (ev.key === "Escape") { ev.preventDefault(); shut(true); }
@@ -3534,11 +3527,11 @@ $("moved-x").addEventListener("click", () => { $("moved").hidden = true; });
 function scnLoad() {
   let o = scnStored();
   if (!o) try { const k = Object.keys(localStorage).filter(k => k.startsWith(SCN_OLD)).sort().pop(); o = k ? scnIn(JSON.parse(localStorage.getItem(k))) : null; } catch (e) { o = null; }   // the last window's, kept as it is
-  if (!o) { let t = null; try { t = localStorage.getItem(MODE_ONLY); } catch (e) {} if (t === "dark" || t === "light") { ROOT.dataset.theme = t; paintTheme(); } return; }   // PTO-549 (Lief, chat 106): light or dark chosen on the Blog or FAQ before any plan was kept
+  if (!o) { let t = null; try { t = localStorage.getItem(MODE_ONLY); } catch (e) {} if (t === "dark" || t === "light") { modeTo(t); } return; }   // PTO-549 (Lief, chat 106): light or dark chosen on the Blog or FAQ before any plan was kept
   if (o.list.some(L => L && L.data)) movedSay(o.years);
   SCN.list.forEach((L, k) => { scnTake(L, o.list[k]); if (L.data && L.data.hrs && L.data.hrs.on) L.data.hrs.on = false; });   // Lief, chat 90: the page opens in Days; figures typed in hours stay as typed (H2)
   scnAt(o);
-  if (o.theme === "dark" || o.theme === "light") { ROOT.dataset.theme = o.theme; paintTheme(); }
+  if (o.theme === "dark" || o.theme === "light") { modeTo(o.theme); }
 }
 // PTO-204 (Lief, chat 59): a plan tab counts the years shown. The sum keeps each year's PTO days and days off (a break's
 // days counted in their own years); a plan saved before v0.8.d has only its totals, which show until it is next saved.
@@ -3681,7 +3674,7 @@ function openUnask() { openPend = null; $("open-ask").hidden = true; }
 function openTake(o, name) {
   clearTimeout(scnT); SCN.list.forEach((L, k) => { L.name = null; L.data = null; L.sum = null; scnTake(L, o.list[k]); });
   scnAt(o);
-  if (o.theme === "dark" || o.theme === "light") { ROOT.dataset.theme = o.theme; paintTheme(); }
+  if (o.theme === "dark" || o.theme === "light") { modeTo(o.theme); }
   try { applyScenario(SCN.list[SCN.cur].data); } catch (e) { applyScenario(null); }
   SCN.last = scnMine(); try { localStorage.setItem(SCN_KEY, scnSerial()); } catch (e) {}   // not scnWrite: it would take the other plans back from storage
   { const gone = o.years.filter(y => !YEARS.includes(y)); paintTabs(); cmpSay(`Opened ${name}.` + (gone.length ? ` What was in ${yrSpan(gone)} is not on this calendar.` : "")); }
@@ -3707,7 +3700,7 @@ window.addEventListener("storage", ev => {
     const d = snapshot(), empty = JSON.stringify(d) === SCN_DEFAULT;   // what is drawn, folded without a write
     L.data = empty ? null : d; L.sum = empty ? null : planSum(); }
   if (scnMany()) tlSync();
-  if ((o.theme === "dark" || o.theme === "light") && o.theme !== ROOT.dataset.theme) { ROOT.dataset.theme = o.theme; paintTheme(); }
+  if ((o.theme === "dark" || o.theme === "light") && o.theme !== ROOT.dataset.theme) { modeTo(o.theme); }
   SCN.last = scnMine(); paintTabs();
 });
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") scnKeep(); });

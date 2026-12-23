@@ -1,20 +1,17 @@
 """PTO-561 (Lief, chat 107): the site's About and Privacy pages, /about and /privacy, written into static/ by build.sh.
-Their text is the planner's own About and Privacy panes (page/template.html, #menu-about-p and #menu-priv-p), so it has one source;
+Their text is pages/about.html and pages/privacy.html (the planner's About and Privacy panes until v2.1.q; the menu now opens these pages);
 the shell (head, the header row with the name, the menu and light/dark, the styles) is the FAQ's (static/faq.html, PTO-550).
 About adds what the pane builds when it opens: the attesting sites (META.attr) and the themes' licenses (META.themes), read from
 work/data2.js, and the version (PTO_LABEL, as the page has it). Run from build/ after assemble.py. The two files are not tracked."""
 import html, json, os, re
 
-t = open('page/template.html', encoding='utf-8').read()
 faq = open('static/faq.html', encoding='utf-8').read()
 d = open('work/data2.js', encoding='utf-8').read()
 
 def pane(pid):
-    """The inner HTML of a menu pane: from its opening tag to the next pane or the end of the menu."""
-    a = t.index(f'id="{pid}"'); a = t.index('>', a) + 1
-    b = min(i for i in (t.find('<div class="mpane', a), t.find('\n      </div>\n    </div></div>', a)) if i > 0)
-    s = t[a:b].strip()
-    return s[:-len('</div>')].rstrip() if s.endswith('</div>') else s
+    """The page's text: pages/about.html or pages/privacy.html (the planner's About and Privacy panes until v2.1.q), less its first comment."""
+    s = open({'menu-about-p': 'pages/about.html', 'menu-priv-p': 'pages/privacy.html'}[pid], encoding='utf-8').read()
+    return re.sub(r'^<!--.*?-->\n', '', s, count=1, flags=re.S).strip()
 
 def meta():
     i = d.index('const META=') + len('const META=')
