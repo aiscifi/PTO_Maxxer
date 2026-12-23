@@ -2550,7 +2550,7 @@ function tlTrack(D, W, X, top, hill, rowsUp, foot) {   // one plan's line and it
   const up = tlPlace(tlUps(D, X), W, rowsUp, TL_NUM).list.map(q => { const x = q.b, y = base - hill - 8 - TL_ROW * q.row - TL_LAB;
     return `<li class="tlfl tlb${x.over ? " over" : ""}${isPast(x.b) ? " past" : ""}${q.r ? " rt" : ""}${q.w < q.full - 1 ? " nd" : ""}" style="left:${q.l}px;top:${y}px;width:${q.w}px;--st:${base - hill - y - TL_LAB}px"><div class="bx" title="${esc(`${x.title}: ${plural(x.n, "day")} off, ${q.sub}, ${plural(x.p.length, "PTO day")}, ${mult(x.n, x.p.length)} per PTO day${q.f.tip}`)}"><span class="t">${esc(x.title)}</span><span class="w">${esc(q.sub)}</span></div></li>`; }).join("");
   return { svg: hills + cells, up, base, h: base + 4 + TL_LINE + foot }; }
-const tlMin = () => $("tl-view").clientWidth / Math.min(366, TL.b - TL.a + 1), tl3 = () => $("tl-view").clientWidth / 92, tlMax = () => $("tl-view").clientWidth / 31;   // the whole year; a quarter, the Quarter pill (3 Months, two on a phone, until v2.0.57; PTO-485); one month, the closest (PTO-484, Lief, chat 97; three months until v2.0.56)
+const tlMin = () => $("tl-view").clientWidth / Math.min(366, TL.b - TL.a + 1), tl3 = () => $("tl-view").clientWidth / 92, tlMo = () => $("tl-view").clientWidth / 31, tlMax = () => $("tl-view").clientWidth / 7;   // PTO-527 (Lief, chat 104): a week the closest (a month until v2.1.h); the whole year; a quarter, the Quarter pill (3 Months, two on a phone, until v2.0.57; PTO-485); one month, the closest (PTO-484, Lief, chat 97; three months until v2.0.56)
 const tlSt = (n, w, c = "") => `<span class="st ${c}"><span class="n">${n}</span><span class="l">${w}</span></span>`;
 // The Plan subheader (PTO-440, Lief, chat 93; his order at v2.0.40, 'Total' gone at v2.0.41): PTO Available (Available, plus Carryover while it is on, as PTO Balance's row shows them), PTO Used and PTO Remaining for
 // the year, so Total less Used is Remaining, as in PTO Balance; Remaining is shaded yellow below 0; then Breaks. The days off, the ratio and the long weekends are in its hover. While several plans are on
@@ -2572,13 +2572,13 @@ function tlEven(c) { const all = q => [...c.querySelectorAll(".tlp")].map(p => p
   if (c.parentNode.clientWidth <= 640) return; even(all(".nm")); for (let n = 1; n <= 4; n++) { even(all(`.st:nth-child(${n}) .n`)); even(all(`.st:nth-child(${n})`)); } even(all(".tls")); }
 function tlDraw(still) {
   const v = $("tl-view"), Ds = TL.Ds = tlPlans(TL.y, TL.z), D = TL.D = Ds.find(x => x.k === SCN.cur), many = Ds.length > 1, { y, y0, y1 } = D; TL.y0 = y0; TL.y1 = y1; TL.a = y0; TL.b = y1 - 1; if (TL.r === null || TL.r < y0 || TL.r >= y1) TL.r = y0; TL.fy = tlFy(TL.r);   // the range alone, edge to edge: a break that runs over its end is cut there, its label keeps its dates (Lief, chat 92)
-  const lo = tlMin(), hi = Math.max(lo, tlMax()); TL.P = TL.view === "y" ? lo : TL.view === "m" ? hi : TL.view === "3" ? Math.min(hi, Math.max(lo, tl3())) : Math.min(hi, Math.max(lo, TL.P)); const P = TL.P, X = TL.X = i => (i - TL.a) * P, W = X(TL.b + 1);
+  const lo = tlMin(), hi = Math.max(lo, tlMax()); TL.P = TL.view === "y" ? lo : TL.view === "w" ? hi : TL.view === "m" ? Math.min(hi, Math.max(lo, tlMo())) : TL.view === "3" ? Math.min(hi, Math.max(lo, tl3())) : Math.min(hi, Math.max(lo, TL.P)); const P = TL.P, X = TL.X = i => (i - TL.a) * P, W = X(TL.b + 1);
   const vw = TL.vw = v.clientWidth, c = $("tl-c"), bands = Ds.map((d, j) => tlBand(d, j, many, vw));
   $("tl-pl").innerHTML = SCN.list.map((L, k) => { const on = SCN.on.has(k), n = esc(scnName(k)), t = on ? SCN.on.size > 1 ? `Turn ${n} off` : `${n} is the only plan on` : `Turn ${n} on too`; return `<button type="button" data-k="${k}" aria-pressed="${on}" title="${t}">${n}</button>`; }).join("");   // PTO-441 (Lief, chat 94): a plan on or off without Compare
-  $("tl-3").setAttribute("aria-pressed", TL.view === "3" && hi > lo); $("tl-1").setAttribute("aria-pressed", P > hi - .01 && hi > lo); $("tl-12").setAttribute("aria-pressed", P < lo + .01); $("tl-in").disabled = P > hi - .01; $("tl-out").disabled = P < lo + .01;
+  $("tl-in").disabled = P > hi - .01; $("tl-out").disabled = P < lo + .01;
   { const sx = v.scrollLeft, sy = v.scrollTop; c.innerHTML = bands.join(""); if (many) tlEven(c); TL.ph = Math.max(...[...c.children].map(e => e.offsetHeight)); v.scrollLeft = sx; v.scrollTop = sy; }
-  // the rows the whole year needs, the most any zoom does, are kept at every zoom, so the window holds its height. Several plans share it, two rows of labels at most each, and scroll where they do not fit
-  const XY = i => (i - TL.a) * lo, room = v.clientHeight - TL_PB, most = many || room < 330 ? 2 : 3, top = TL.ph + (many ? 2 : 24), foot = many ? 15 : 20, rows = Ds.map(d => Math.max(1, tlPlace(tlUps(d, XY), Math.max(vw, XY(TL.b + 1)), most, TL_NUM).rows, tlPlace(tlUps(d, X), W, most, TL_NUM).rows));
+  // every track keeps the most label rows it may use (three, or two where plans share the window or it is short), so the window and the track hold still. Plans share it and scroll where they do not fit
+  const room = v.clientHeight - TL_PB, most = many || room < 330 ? 2 : 3, top = TL.ph + (many ? 2 : 24), foot = many ? 15 : 20, rows = Ds.map(() => most);   // PTO-531 (Lief, chat 104): the most label rows a track may use, kept whatever the flags need, so a new flag never moves the track (the year's and the zoom's need until v2.1.g)
   const hill = Math.max(many ? 22 : 40, Math.min(180, Math.floor((room - TL_MO - rows.reduce((n, k) => n + top + k * TL_ROW + 8 + 4 + TL_LINE + foot, 0)) / Ds.length)));
   const trs = Ds.map((d, j) => tlTrack(d, W, X, top, hill, rows[j], foot)), H = Math.max(TL_MO + trs.reduce((n, t) => n + t.h, 0), room), cw = Math.max(P, 4);
   // PTO-038 (Lief, chat 92): carryover not used by its date: a red line down to the day; the pane's head says it while the reading line is on it (tlRead)
@@ -2630,9 +2630,12 @@ function tlCard(g) { if (document.body.classList.contains("lc")) { document.body
 const tlTo = i => { const v = $("tl-view"); v.scrollLeft = TL.X(i) + TL.P / 2 - v.clientWidth / 2; };
 // Zoom: k times closer (or a view, "3" or "y"), the day at px (from the view's left edge) keeping its place; dy: that day, where it is not the one now at px (TL.hold)
 function tlZoom(k, px, dy) { const v = $("tl-view"), at = px ?? (TL.r !== null && TL.X(TL.r) >= v.scrollLeft && TL.X(TL.r) <= v.scrollLeft + v.clientWidth ? TL.X(TL.r) - v.scrollLeft : v.clientWidth / 2), day = dy ?? (v.scrollLeft + at) / TL.P, was = TL.P;
-  if (typeof k === "string") TL.view = k; else { TL.view = ""; TL.P *= k; const lo = tlMin(), hi = Math.max(lo, tlMax()); const t = tl3(); if (TL.P <= lo * 1.02) TL.view = "y"; else if (TL.P >= hi / 1.02) TL.view = "m"; else if (Math.abs(TL.P / t - 1) < .02) TL.view = "3"; }
-  if (typeof k !== "string" && ((TL.view === "y" && was <= tlMin() + .001) || (TL.view === "m" && was >= tlMax() - .001))) { TL.P = was; return; }
+  if (typeof k === "string") TL.view = k; else { TL.view = ""; TL.P *= k; const lo = tlMin(), hi = Math.max(lo, tlMax()); if (TL.P <= lo * 1.02) TL.view = "y"; else if (TL.P >= hi / 1.02) TL.view = "w"; else if (Math.abs(TL.P / tlMo() - 1) < .02) TL.view = "m"; else if (Math.abs(TL.P / tl3() - 1) < .02) TL.view = "3"; }
+  if (typeof k !== "string" && ((TL.view === "y" && was <= tlMin() + .001) || (TL.view === "w" && was >= tlMax() - .001))) { TL.P = was; return; }
   tlDraw(true); v.scrollLeft = day * TL.P - at; tlRead(); }
+// PTO-527 (Lief, chat 104): - and + step Year, Months (a quarter), Month, Week; from between two steps, to the next one that way
+function tlStep(dir) { const lo = tlMin(), hi = Math.max(lo, tlMax()), at = v => Math.min(hi, Math.max(lo, v)), L = [["y", lo], ["3", at(tl3())], ["m", at(tlMo())], ["w", hi]], P = TL.P;
+  const s = dir > 0 ? L.find(([, q]) => q > P * 1.01) : [...L].reverse().find(([, q]) => q < P / 1.01); if (s) tlZoom(s[0]); }
 function tlShow() { TL.r = null; tlDraw(); const v = $("tl-view"); TL.mx = null; TL.swipe = false; TL.r = ST !== null && ST >= TL.y0 && ST < TL.y1 ? ST : TL.y0; v.scrollLeft = 0; if (TL.r > TL.y0) tlTo(TL.r); tlRead(); }   // PTO-460 (Lief, chat 96): the line opens on the Future date, that day in the middle
 // Draw again where it stands: the plan, the zoom's limits or the pane's width have changed
 function tlAgain() { const v = $("tl-view"), day = TL.a + (v.scrollLeft + TL.vw / 2) / TL.P; tlDraw(true); v.scrollLeft = (day - TL.a) * TL.P - TL.vw / 2; tlRead(); }
@@ -2647,8 +2650,8 @@ function tlSync() { if (!TLON || TL.q) return; TL.q = requestAnimationFrame(() =
 function setView(tl) { const m = document.querySelector(".main"); if (tl && YRON) yrOff(); if (tl !== TLON) { if (tl) TL.top = YR.top ?? m.scrollTop; YR.top = null; TLON = tl; hrPopShut(); scnMulti(); $("key-b").getAttribute("aria-expanded") === "true" && $("key-b").click();
     document.body.classList.toggle("tlon", tl); $("tlsec").hidden = !tl; paintVtog(); }
   goPane0(); if (tl) tlSync(); else m.scrollTop = TL.top || 0; }
-const paintVtog = () => { const y = TLON ? YR.want : YRON, set = (b, on, off) => { b.setAttribute("aria-checked", on); b.tabIndex = on ? 0 : -1; b.disabled = !!off; };
-  const sp = y ? "y" : MO.on ? "1" : "m"; set($("vw-cal"), !TLON); set($("vw-tl"), TLON); for (const b of [...$("fspan").children, ...$("bspan").children]) set(b, b.dataset.v === sp, TLON);   // PTO-470: the span is the calendar's; the Timeline has its own zoom
+const paintVtog = () => { const set = (b, on, off) => { b.setAttribute("aria-checked", on); b.tabIndex = on ? 0 : -1; b.disabled = !!off; };
+  set($("vw-cal"), !TLON); set($("vw-tl"), TLON); czPaint();   // PTO-470: the span is the calendar's; the Timeline has its own zoom
   $("ltabs").querySelector('[data-t="cal"]').textContent = TLON ? "Timeline" : "Calendar"; moPaint(); };
 $("views").addEventListener("keydown", ev => { const d = { ArrowLeft: 1, ArrowRight: 1, ArrowUp: 1, ArrowDown: 1 }[ev.key], b = ev.target.closest("button"); if (!d || !b) return; ev.preventDefault(); const k = ev.key === "ArrowLeft" || ev.key === "ArrowUp" ? -1 : 1, l = [...b.parentElement.children], o = l[(l.indexOf(b) + k + l.length) % l.length]; o.click(); o.focus(); });   // the next or the one before, round the set (PTO-312: three in the span)
 // PTO-341 (Lief, chat 94): Year, the whole year on one screen in the calendar's place: twelve small months in the calendar's marks, from tlData (one plan, the one the page works on).
@@ -2673,7 +2676,10 @@ function yrDraw() { const ly = tlYears(); if (!ly.includes(YR.y)) YR.y = tlYear(
     o += `<section class="yrm" aria-label="${MNAMES[mm]} ${y}"><button type="button" class="yrmt" data-m="${mm}" title="Show ${MNAMES[mm]} on the calendar">${MNAMES[mm]}</button><div class="yrg">${g}</div></section>`; }
   c.innerHTML = o; }
 const yrPick = i => { dayPick(i, !YS.has(yearOf(i))); yrSync(); };
-document.addEventListener("click", ev => { const b = ev.target.closest(".calv button"); if (b) setSpan(b.dataset.v); });   // PTO-341: the calendar's head bar, in both spans
+// PTO-312 (Lief, chat 104): the calendar's zoom, - and + at the pane's upper right: Month, Months, Year (Month and Months in Basic); + is closer, - wider, each off at its end
+const czSteps = () => BASIC ? ["1", "m"] : ["1", "m", "y"], czAt = () => { const s = czSteps(), sp = (TLON ? YR.want : YRON) ? "y" : MO.on ? "1" : "m", k = s.indexOf(sp); return k < 0 ? s.length - 1 : k; };
+function czPaint() { const k = czAt(); $("cz-in").disabled = k <= 0; $("cz-out").disabled = k >= czSteps().length - 1; }
+$("cz-in").addEventListener("click", () => { const k = czAt(); if (k > 0) setSpan(czSteps()[k - 1]); }); $("cz-out").addEventListener("click", () => { const k = czAt(), s = czSteps(); if (k < s.length - 1) setSpan(s[k + 1]); });
 $("yr-yp").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b || +b.dataset.y === YR.y) return; YR.y = +b.dataset.y; YR.f = null; yrDraw(); $("yr-yp").querySelector('[aria-pressed="true"]').focus(); });
 $("yr-c").addEventListener("click", ev => { const d = ev.target.closest(".yd"); if (d) return yrPick(+d.dataset.i); const t = ev.target.closest(".yrmt"); if (!t) return;
   const y = YR.y, i = Math.max(showI(), dayIndex(y, +t.dataset.m, 1)); setYr(false); selDay = i; requestAnimationFrame(() => see(CELLS.get(i)?.closest(".month"), { block: "start" })); });
@@ -2684,22 +2690,19 @@ $("yr-v").addEventListener("blur", () => { if (YR.f !== null) { YR.f = null; $("
 new ResizeObserver(() => { if (YRON) yrSync(); }).observe($("yr-v"));
 const goPane0 = () => { if (NARROW.matches) goPane("cal"); };
 // PTO-312 (Lief, chat 103): Month, the months in one column as a printed wall calendar, each as wide as lets a whole month fit the pane's height, its days 4:3;
-// they scroll as Months does (body.mon1). Basic opens on it and holds 1m | 2m (or 3m) between Country and the menu (#bspan; chat 104).
+// they scroll as Months does (body.mon1). Basic opens on it; the calendar's zoom (#calz) reaches it.
 function setSpan(v) { MO.on = v === "1"; if (v === "y") return setYr(true); if (YRON) setYr(false); else { YR.want = false; paintVtog(); } }
 function moPaint() { document.body.classList.toggle("mon1", moOn()); if (moOn()) moFit(); }
 // six weeks of 4:3 days, the month's title and the weekdays fit the pane: the month's width from the pane's height, the pane's width at most
 function moFit() { const m = document.querySelector(".main"), cs = getComputedStyle(m), h = m.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 104 - (NARROW.matches ? 0 : 38);   /* 38: the room around the month, not on a phone (chat 104) */
   $("year").style.setProperty("--mow", Math.max(320, Math.floor(h / 6 * 4 / 3 * 7 + 24 + 20)) + "px"); }
-// Basic's second pill names the months Months shows across at this width: .year's columns, 3 from 1,282px, 2 from 850px (PTO-434; Lief, chat 104, in place of 2/3m)
-function bsLbl() { const y = $("year"), cs = getComputedStyle(y), w = y.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) + (moOn() && !NARROW.matches ? 48 : 0); if (w <= 0) return;
-  $("bspan").children[1].textContent = (w >= 1282 ? 3 : w >= 850 ? 2 : 1) + "m"; }
-new ResizeObserver(() => { if (moOn()) moFit(); bsLbl(); }).observe(document.querySelector(".main"));
+new ResizeObserver(() => { if (moOn()) moFit(); }).observe(document.querySelector(".main"));
 $("vw-cal").addEventListener("click", () => { if (YR.want) setYr(true); else setView(false); });   // Calendar comes back on the span last picked
 $("vw-tl").addEventListener("click", () => setView(true));
 { const v = $("tl-view"), onBar = e => { const q = v.getBoundingClientRect(); return e.clientY > q.top + v.clientTop + v.clientHeight - TL_PB || e.clientX >= q.left + v.clientLeft + v.clientWidth; }, px = e => e.clientX - v.getBoundingClientRect().left; let pend = null, drag = null, pin = null;
   $("tl-names").addEventListener("click", ev => { const b = ev.target.closest("button[data-g]"); if (b) tlCard(b.dataset.g); });
   $("tl-pl").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; const k = +b.dataset.k; scnFlip(k); requestAnimationFrame(() => requestAnimationFrame(() => $("tl-pl").querySelector(`[data-k="${k}"]`)?.focus())); });
-  $("tl-3").addEventListener("click", () => tlZoom("3")); $("tl-1").addEventListener("click", () => tlZoom("m")); $("tl-12").addEventListener("click", () => tlZoom("y")); $("tl-in").addEventListener("click", () => tlZoom(1.5)); $("tl-out").addEventListener("click", () => tlZoom(1 / 1.5));   // PTO-485 (Lief, chat 97): Month, Quarter, Year
+  $("tl-in").addEventListener("click", () => tlStep(1)); $("tl-out").addEventListener("click", () => tlStep(-1));   // PTO-527 (Lief, chat 104): - and + only (Month, Quarter and Year pills until v2.1.g)
   v.addEventListener("scroll", () => tlRead(), { passive: true });
   // the wheel (and a trackpad's pinch) zooms at the pointer; sideways, or with Shift, it moves along the year
   // PTO-446 (Lief, chat 93): through a zoom the line keeps its date, though the year, which ends at the window's edges, may slide that day from under the mouse. TL.hold: the day, and where the mouse stood;
@@ -2727,7 +2730,7 @@ $("vw-tl").addEventListener("click", () => setView(true));
   // PTO-212 (Lief, chat 102): a right click (a press and hold on a phone) on a day of the Timeline opens Day Status there, the line put on that day
   v.addEventListener("contextmenu", ev => { if (onBar(ev)) return; const i = Math.min(TL.y1 - 1, Math.max(TL.y0, TL.a + Math.floor((v.scrollLeft + px(ev)) / TL.P))); if (!pickable(i)) return;
     ev.preventDefault(); TL.r = i; tlRead(); dsOpen(i, { left: ev.clientX, right: ev.clientX, top: ev.clientY, bottom: ev.clientY }, ev.pointerType === "touch" || TL.swipe); });
-  v.addEventListener("keydown", ev => { const k = ev.key; if (ev.ctrlKey || ev.metaKey || ev.altKey) return; if (k === "+" || k === "=") { ev.preventDefault(); return tlZoom(1.5); } if (k === "-") { ev.preventDefault(); return tlZoom(1 / 1.5); } if (k === "Enter" || k === " ") { if (ev.target !== v) return; ev.preventDefault(); return TL.Ds.length > 1 ? undefined : tlPick(); }
+  v.addEventListener("keydown", ev => { const k = ev.key; if (ev.ctrlKey || ev.metaKey || ev.altKey) return; if (k === "+" || k === "=") { ev.preventDefault(); return tlStep(1); } if (k === "-") { ev.preventDefault(); return tlStep(-1); } if (k === "Enter" || k === " ") { if (ev.target !== v) return; ev.preventDefault(); return TL.Ds.length > 1 ? undefined : tlPick(); }
     const st = { ArrowRight: 1, ArrowLeft: -1, PageDown: 30, PageUp: -30, Home: -999, End: 999 }[k]; if (!st) return; ev.preventDefault(); TL.mx = null; TL.swipe = false; TL.r = Math.min(TL.y1 - 1, Math.max(TL.y0, TL.r + st)); const x = TL.X(TL.r); if (x < v.scrollLeft + 24 || x > v.scrollLeft + v.clientWidth - 24) tlTo(TL.r); tlRead(); });
   let was = ""; new ResizeObserver(() => { const k = v.clientWidth + "x" + v.clientHeight; if (k === was) return; was = k; if (TLON && TL.y !== null && v.clientWidth) tlSync(); }).observe(v); }   // the window, the left pane's edge, its handle
 $("title-a").addEventListener("click", ev => { ev.preventDefault(); location.reload(); });   // PTO-401 (Lief, chat 87): reload where the page is served
@@ -3064,8 +3067,8 @@ function paintArt() { const on = artOn(), B = document.body; B.classList.toggle(
 function setArt(id, keep = true) { ART.t = (META.themes || []).find(t => t.id === id) || null; ART.id = ART.t ? id : null;
   if (ART.t && (ART.t.mode === "dark") !== isDark()) { ROOT.dataset.theme = ART.t.mode; paintTheme(); }
   paintArt(); if (keep) try { localStorage.setItem(ART_KEY, ART.id || ""); } catch (e) {} }
-$("theme-g").innerHTML = `<button type="button" role="radio" data-id="" aria-checked="true"><i></i>None<small>The page as it is</small></button>`
-  + (META.themes || []).map(t => `<button type="button" role="radio" data-id="${esc(t.id)}" aria-checked="false"><i style="background-image:url('${t.img}')"></i>${esc(t.name)}<small>${esc(t.kind)}</small></button>`).join("");
+$("theme-g").innerHTML = `<button type="button" role="radio" data-id="" aria-checked="true"><i></i>None</button>`   /* PTO-312 (Lief, chat 104): the name alone, no second line */
+  + (META.themes || []).map(t => `<button type="button" role="radio" data-id="${esc(t.id)}" aria-checked="false"><i style="background-image:url('${t.img}')"></i>${esc(t.name)}</button>`).join("");
 $("theme-g").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) setArt(b.dataset.id || null); });
 { let a = null; try { a = localStorage.getItem(ART_KEY); } catch (e) {} setArt(a, false); }
 // PTO-312: About credits each theme's picture (themes.tsv: credit, source, license)
