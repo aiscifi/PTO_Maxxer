@@ -1039,6 +1039,13 @@ body.art #tlsec, body.art #tl-view, body.art .tlmh { background: transparent; } 
 .calz button { width: 26px; height: 26px; padding: 0; line-height: 1; box-shadow: 0 1px 4px rgba(0,0,0,.12); } .calz button:disabled { opacity: .4; cursor: default; background: var(--surface); color: var(--muted); }
 @media screen { body.yron .czw { position: absolute; top: 8px; right: 4px; } body.yron #yrsec .tlh { padding-right: 92px; } } @media (max-width: 900px) { body.basic .czw { display: none; } }
 @media print { .czw { display: none; } }
+/* PTO-528 (Lief, chat 104): Artwork, left of the Legend while a theme shows: the print at full strength (themes.tsv full), fixed over the calendar's pane at its size
+   (artOpen sets the box from .main), contained on the theme's paper, its title and credit under it; a click, Esc, the close button or a scroll shuts it */
+body:not(.art) #art-b { display: none; }
+.artv { position: fixed; z-index: 50; display: flex; flex-direction: column; box-sizing: border-box; padding: 18px 18px 12px; border-radius: 10px; background: var(--panel) var(--fiber); box-shadow: 0 12px 40px rgba(0,0,0,.22); cursor: zoom-out; } .artv[hidden] { display: none; }
+.artv img { flex: 1 1 auto; min-height: 0; width: 100%; object-fit: contain; } .artc { margin: 10px 40px 0 0; font-size: 13px; color: var(--muted); } .artc b { color: var(--ink); margin-right: 8px; }
+.artx { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; padding: 0; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font-size: 18px; line-height: 1; cursor: pointer; }
+@media print { .artv { display: none; } }
 .thp .thg { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px; margin: 8px 0 10px; }
 .thp .thg button { display: flex; flex-direction: column; gap: 3px; text-align: left; padding: 6px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--ink); font: 500 13px var(--f-body); cursor: pointer; }
 .thp .thg button:hover { background: var(--pick); } .thp .thg button[aria-checked="true"] { background: var(--pick); box-shadow: inset 0 0 0 2px var(--ink); font-weight: 700; }
@@ -1632,6 +1639,8 @@ body.basic .prow, .prow[hidden] { display: none; }
 
     <div class="center">
     <main class="main">
+      <!-- PTO-528 (Lief, chat 104): the theme's print at full strength over the calendar's pane, at the pane's size -->
+      <div class="artv" id="artv" role="dialog" aria-label="Artwork" hidden><img id="artv-i" alt=""><p class="artc"><b id="artv-t"></b><span id="artv-c"></span></p><button type="button" class="artx" id="artv-x" aria-label="Close the artwork" title="Close (Esc)">&times;</button></div>
       <!-- PTO-312 (Lief, chat 104): the calendar's zoom, - and + as the Timeline's, at the pane's upper right: Month, Months and Year (Month and Months in Basic) -->
       <div class="czw" id="czw"><div class="ypills calz" id="calz" role="group" aria-label="Calendar zoom"><button type="button" id="cz-out" aria-label="Zoom out" title="More months at once: Month, Months, Year">&minus;</button><button type="button" id="cz-in" aria-label="Zoom in" title="Fewer months, larger: Year, Months, Month">+</button></div></div>
       <div class="year" id="year"></div>
@@ -1652,7 +1661,7 @@ body.basic .prow, .prow[hidden] { display: none; }
             <span id="lg-pay"><span class="pbag"><svg class="i" aria-hidden="true"><use href="#i-moneybag"/></svg></span>Payday</span>
           </div>
         </div>
-        <div class="kfr"><button class="cmpb" id="key-b" type="button" aria-expanded="false" aria-controls="keypop" title="Calendar Legend">Legend</button></div>
+        <div class="kfr"><button class="cmpb" id="art-b" type="button" aria-haspopup="dialog" aria-controls="artv" title="The theme's print at full strength, the size of this pane">Artwork</button><button class="cmpb" id="key-b" type="button" aria-expanded="false" aria-controls="keypop" title="Calendar Legend">Legend</button></div>
       </div>
       <!-- PTO-048 (Lief, chat 91): the Timeline, in the calendar's place while the header's toggle reads Timeline (a window until v2.0.27). The head holds controls only; each plan's figures stand in a line of its own over its track (#tl-p) -->
       <!-- PTO-341 (Lief, chat 94): the whole year on one screen, twelve small months in the calendar's marks, in the calendar's place while the header's toggle reads Year -->
