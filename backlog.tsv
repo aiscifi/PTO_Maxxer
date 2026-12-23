@@ -4,8 +4,6 @@ PTO-299	UX	2.1	9	Open	v2_3_features	Help Menu: a help function in the menu, hold
 PTO-150	Export	2.1	10	Open	v2_3_features	My plan PDF as a formatted plan with boxes and drawings	Medium	High		Lief, chat 30	G3 Sharing and output	Medium	Medium
 PTO-500	UX	2.1	12	Open	v2_3_features	PTO Maxxer's own Reset removed, which overlaps PTO Days Reset (offered at PTO-349, chat 77)							
 PTO-410	Planner	2.1	13	Open	v2_3_features	Auto Maxxer: a Reset; picking a strategy again (or another control) plans a different set of days, not strictly chronological, so a strategy does not return the same days each time				Lief, chat 87: added as a V2.X feature; 2.1 taken as the nearest 2.x after 2.0. Changes Auto-plan (U1: picking the picked strategy again now undoes).			
-PTO-522	Release	2.1		Open	v2_3_features	Vet the features and claims in the first blog post (PTO-512) and the FAQ it follows against the build	High	Low		Lief, chat 101: all still to be vetted			
-PTO-542	UX	2.1		Open	v2_3_features	Timeline: no hover text on the bars by the selector line; the line's tags and the pane's head already say it; with PTO-429				Lief, chat 106	G3 Sharing and output		
 PTO-543	Export	2.1		Open	v2_3_features	Print as a submenu: the HR request, the more descriptive list (Detailed Plan), or the calendar at any view (one month, several months, the full year)				Lief, chat 106 (PTO-522 claim 2)	G3 Sharing and output		
 PTO-545	Release	2.1		Open	v2_3_features	Check the page against GDPR and California's privacy law (CCPA/CPRA), for the privacy claims in the FAQ and blog				Lief, chat 106 (PTO-522 claim 5)			
 PTO-034	Release	2.2		Open	v2_3_features	PWA / TWA packaging	Low-Med	Medium	R7	Native rewrite not warranted	G8 Platform	Medium	Low-Med
@@ -524,6 +522,7 @@ PTO-425	Release	2.1		Done	closed	Update the FAQ and llms.txt files
 PTO-435	UX	2.1		Rejected	closed	Important days: an event or reminder put on the Planner (a PTO Maxxer card, no PTO day spent), from Events' On Planner and by a Planner entry in the calendar's right-click Day Status menu (PTO-212); PTO-436 merged				Closed, Lief chat 106: On Planner in Events marks a day important; the right-click Planner entry not built	G6 Interaction		
 PTO-506	Release	2.1		Done	closed	Open-source decision: license and a public repo, before or after the launch	Medium	Low		Awareness plan, chat 100; ties to his GitHub account or organization question			
 PTO-519	Release	2.1		Done	closed	Fonts: no typeface in use that is copyrighted or creates legal exposure	High	Low		Lief, chat 100: now			
+PTO-522	Release	2.1		Done	closed	Vet the features and claims in the first blog post (PTO-512) and the FAQ it follows against the build	High	Low		Lief, chat 101: all still to be vetted			
 PTO-523	UX	2.1		Done	closed	Menu: Save As reads Save	Medium	Low		Lief, chat 101: implement now			
 PTO-524	UX	2.1		Rejected	closed	Calendar views: offer Month, Quarter and Year options				Lief, chat 103: 'Add a new PTO-XXX action to offer Month, Quarter, and Year options.'			
 PTO-525	UX	2.1		Done	closed	PTO Balance: the minus (-) control sits against the box's left edge; give it the buffer the plus (+) control has				Lief, chat 103: recorded, not to be built yet			
@@ -543,6 +542,7 @@ PTO-538	UX	2.1		Done	closed	Timeline: the selector line's tag gets a second line
 PTO-539	UX	2.1		Done	closed	Theme captions on the calendar short: a short title per theme (themes.tsv caption; the full title is a new column, title, for Artwork), and the page cuts any caption longer than 125% of the width of 'December 2027' with an ellipsis				Lief, chat 105	G7 Onboarding, accessibility and look		
 PTO-540	UX	2.1		Done	closed	Calendar zoom: Month, 2 months, 3 months and Year (12) in Basic and Advanced, each as the pane's width permits (2 from 850px, 3 from 1,282px); was Month, Months (1 to 3 by width) and, in Advanced, Year				Lief, chat 105	G7 Onboarding, accessibility and look		
 PTO-541	UX	2.1		Done	closed	Theme pane: no Default section; Light starts with Default (light, no theme) and Dark with Default (dark, no theme), both always offered				Lief, chat 105	G7 Onboarding, accessibility and look		
+PTO-542	UX	2.1		Done	closed	Timeline: no hover text on the bars by the selector line; the line's tags and the pane's head already say it; with PTO-429				Lief, chat 106	G3 Sharing and output		
 PTO-507	Release	2.3P		Done	closed	Blog: a Blog entry in the menu and a /blog section on ptomaxxer.com that holds the content pages (PTO-503 first)	High	Medium		Lief, chat 100: 'Add a Blog to the menu.'			
 PTO-512	Release	2.3P		Done	closed	Blog: an introductory post on the genesis of PTO Maxxer that graciously acknowledges the similar sites	High	Low		Lief, chat 100: now			
 PTO-436	UX	2.5		Merged	closed	How to mark an event as 'important'				Merged into PTO-435, Lief chat 106	G6 Interaction		

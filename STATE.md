@@ -2,14 +2,14 @@
 
 State only: what is live, where the work stands, what waits on Lief, what is known to be missing. No rules (`CLAUDE.md`), no
 history (git, `decisions/`, `docs/page-notes.md`), no row statuses (`python3 tools/pto orient`). Brought level after every publish;
-`pto check` caps it at 60 lines. Last updated: 12/23/2026, at the close of chat 105 (v2.1.m published and deployed).
+`pto check` caps it at 60 lines. Last updated: 12/23/2026, chat 106 (v2.1.n published and deployed).
 
 ## The live page
 
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
-- Live version: **v2.1.m** (chat 105), version id `1798034206-5b08`, with the themes' pictures as files under `themes/` (PTO-532); the artifact reads public (shared_live and artifact_title on every publish). The next 2.1 label is **v2.1.n**; 2.3P publishes are labeled v2.3.x (TAG_RE takes no P); the next is **v2.3.d**.
-- Public site: https://ptomaxxer.com/ serves **v2.1.m** (`deploys.tsv`, 12/23/2026, chat 105; with v2.3.c's blog), with `build/static/` (FAQ, llms.txt, robots, sitemap, icons, `_headers`), the typefaces and jsPDF as files of the host, and the themes' pictures at `/themes/`. "Publish" updates the artifact, "deploy" the site (skill `pto-deploy`).
+- Live version: **v2.1.n** (chat 106), version id `1798036198-b10c`, with the themes' pictures as files under `themes/` (PTO-532); the artifact reads public (shared_live and artifact_title on every publish). The next 2.1 label is **v2.1.o**; 2.3P publishes are labeled v2.3.x (TAG_RE takes no P); the next is **v2.3.d**.
+- Public site: https://ptomaxxer.com/ serves **v2.1.n** (`deploys.tsv`, 12/23/2026, chat 106; with v2.3.c's blog), with `build/static/` (FAQ, llms.txt, robots, sitemap, icons, `_headers`), the typefaces and jsPDF as files of the host, and the themes' pictures at `/themes/`. "Publish" updates the artifact, "deploy" the site (skill `pto-deploy`).
 - Every publish is in `publishes.tsv`; `list_files`' sha256 equals publish-prep's (PTO-309). `v0.4.a` is the fallback page. The artifact's title, "PTO Maxxer: Free PTO Planner, Private, No Ads, No Account" (PTO-425, PTO-518), must match the template's `<title>`, or the server rewrites it.
 
 ## Where the work stands
@@ -17,7 +17,7 @@ history (git, `decisions/`, `docs/page-notes.md`), no row statuses (`python3 too
 1. Versions 2.0 and 2.0R are done (chat 99). Chat 100: the marketing go-live. Promotion rows are **2.3P**, worked in parallel
    (`pto` accepts N.NP); `docs/launch/go-live.md` is the checklist, `drafts.md` the posts and pitches for his review. v2.0.65
    carries his title, descriptions, FAQ and llms.txt; the repo is public under PolyForm Noncommercial / CC BY-NC, GitHub set
-   up (PTO-506). The 2.1 rows run in his order (Order column, chat 102): 518, 502, 517, 194, 212, 213, 239 closed (v2.1.c); 312 closed (v2.1.d to v2.1.h: the calendar's zoom - + at the pane's upper right in place of the span pills; Month fits the pane with room; themes, the first Hiroshige, its paper on menus, drops and windows); 525 to 531 closed (v2.1.h, v2.1.i: the Timeline's - + step Week to Year, its track holds still; Artwork by the Legend shows the print at full strength); 532 to 535 closed (v2.1.j, v2.1.k: themes as data, light or dark, pictures loaded when chosen; Merian and Cosmic Cliffs; Theme Licenses in About; adding one: `docs/themes.md`); 539 to 541 done (v2.1.m: short theme captions, cut at 130% of "December 2027"; the zoom Month, 2, 3, Year in both modes; Default light and dark lead the Theme pane's Light and Dark); 536 to 538 done (v2.1.l, with 429: a month's totals in the month row, day names and week lines at Month or closer, the tag's second line names the day); 498 closed and 499 to 2.6 (chat 106); 436 merged into 435 (On Planner from the right-click menu; not built); the next themes wait on Lief's links (he brings them to the next themes chat; sources listed in chat 105); 429, 299, 150 next on his word (PTO-435 has no order; 524 rejected); the Planned Features list (PTO-517) stays shut until he vets it; 500, 410, 501 held after them. PTO-035 rejected.
+   up (PTO-506). The 2.1 rows run in his order (Order column, chat 102): 518, 502, 517, 194, 212, 213, 239 closed (v2.1.c); 312 closed (v2.1.d to v2.1.h: the calendar's zoom - + at the pane's upper right in place of the span pills; Month fits the pane with room; themes, the first Hiroshige, its paper on menus, drops and windows); 525 to 531 closed (v2.1.h, v2.1.i: the Timeline's - + step Week to Year, its track holds still; Artwork by the Legend shows the print at full strength); 532 to 535 closed (v2.1.j, v2.1.k: themes as data, light or dark, pictures loaded when chosen; Merian and Cosmic Cliffs; Theme Licenses in About; adding one: `docs/themes.md`); 539 to 541 done (v2.1.m: short theme captions, cut at 130% of "December 2027"; the zoom Month, 2, 3, Year in both modes; Default light and dark lead the Theme pane's Light and Dark); 536 to 538 and 542 closed (v2.1.l, v2.1.n, with 429: month totals removed, day names and week lines at Month or closer, the day's kind its own tag at the bars' middle, no hover text on the bars); 522 closed (FAQ in the menu; its claims ruled: PTO-543 Print submenu and PTO-545 GDPR/California at 2.1, PTO-544 tides at 2.6); 498, 501 (E1, E6 into 299) and 435 closed, 499 to 2.6 (chat 106); the next themes wait on Lief's links (he brings them to the next themes chat; sources listed in chat 105); 429, 299, 150 next on his word (PTO-435 has no order; 524 rejected); the Planned Features list (PTO-517) stays shut until he vets it; 500, 410 held after them. PTO-035 rejected.
 2. The chat 98 review (`docs/reviews/project-review-2.0.md`) is worked; its G1 to G3 ruled in chat 99. Its scripts:
    `docs/reviews/review-2.0-exp/` (`PTO_SITE_DIR` points them at a build).
 3. The page opens in Basic on a first visit (PTO-434), then in the mode last chosen (`MODE_KEY`). The page test runs in Advanced
@@ -31,10 +31,9 @@ history (git, `decisions/`, `docs/page-notes.md`), no row statuses (`python3 too
 ## Waiting on Lief
 
 - Each waiting item is an open row at 2.1 or later, decided as the 2.x work reaches it (chat 99): PTO-212 (the page's own menu, chat 91), PTO-410 (Auto-plan, his
-  design), PTO-500 (PTO Maxxer's own Reset), PTO-501 (the
-  0.8 external review's steps), PTO-502 (lead-in greying), PTO-253 (2.5, the rollover script; next move 01/01/2028; 2029's
+  design), PTO-500 (PTO Maxxer's own Reset), PTO-502 (lead-in greying), PTO-253 (2.5, the rollover script; next move 01/01/2028; 2029's
   Teaching breaks are stand-ins), PTO-356 to 360 (3.0, monetization; 360 not yet, chat 90). The sweep runs only on his word.
-- 2.3P (chat 101): the first blog post is live at /blog (PTO-512, PTO-507 done); PTO-522 (2.1) vets its claims. PTO-513's list is approved (`docs/launch/similar-sites.md`); notes to write. His review: `docs/launch/drafts.md` (three posts, Show HN, Axios and press pitches); the Axios pitch goes first, this
+- 2.3P (chat 101): the first blog post is live at /blog (PTO-512, PTO-507 done); PTO-513's list is approved (`docs/launch/similar-sites.md`); notes to write. His review: `docs/launch/drafts.md` (three posts, Show HN, Axios and press pitches); the Axios pitch goes first, this
   week. The 2.3P rows (promotion, 503 to 516) run beside 2.1; the 2.1 rows wait on his order. Deploy only when he says deploy. Cloudflare as set in PTO-029 (chat 77), NEL off since chat 99.
 
 ## Known gaps
