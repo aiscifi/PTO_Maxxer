@@ -934,7 +934,7 @@ $("year").addEventListener("keydown", ev => {
   const t = { ArrowLeft: i - 1, ArrowRight: i + 1, ArrowUp: i - 7, ArrowDown: i + 7, Home: i - d.getDate() + 1, End: i + len - d.getDate(),
     PageUp: i - new Date(d.getFullYear(), d.getMonth(), 0).getDate(), PageDown: i + len }[ev.key];
   if (t === undefined) return; ev.preventDefault();
-  const c = CELLS.get(t); if (dayLive(c)) { if (moOn() && c.closest(".month").id !== MO.id) { MO.id = c.closest(".month").id; moShow(); }   /* PTO-312: Month turns with the keys */ rove(c); c.focus(); }
+  const c = CELLS.get(t); if (dayLive(c)) { rove(c); c.focus(); }
 });
 for (const id of ["skip-top", "skip-lp"]) $(id).addEventListener("click", ev => { ev.preventDefault();
   if (NARROW.matches) goPane("cal");   // phones: the calendar has its own pane
@@ -951,10 +951,9 @@ function viewChanged() {
 // view by scrolling its own pane up or down; the native scrollIntoView would also slide the row to that pane. From 901px it is the native call.
 const NARROW = matchMedia("(max-width: 900px)");
 let TLON = false;   // PTO-048 (Lief, chat 91): the Timeline stands in the calendar's place (setView)
-const MO = { on: false, id: null }; const moOn = () => MO.on && !TLON && !YRON;   // PTO-312 (Lief, chat 103): Month is the span (MO.on); MO.id, the section of the month shown
+const MO = { on: false }; const moOn = () => MO.on && !TLON && !YRON;   // PTO-312 (Lief, chat 103): Month is the span
 let YRON = false; const YR = { y: null, f: null, q: 0, top: null, want: false };   // PTO-341 (Lief, chat 94): Year stands in the calendar's place (setYr)
 function see(el, o = {}) {
-  if (moOn() && el && $("year").contains(el)) { const s = el.closest(".month"); if (s && !s.hidden && s.id !== MO.id) { MO.id = s.id; moShow(); } }   // PTO-312: Month turns to the month of the day asked for
   if (YRON && el && $("year").contains(el)) return;   // PTO-341: the whole year is on screen already
   if (TLON && el && $("year").contains(el)) { if (el.dataset.i) { TL.go = +el.dataset.i; tlSync(); } else TL.top = 0; return; }   // a day asked for shows on the Timeline
   if (!el) return; const sc = NARROW.matches && el.closest(".main, .pane"); if (!sc) return el.scrollIntoView(o);
@@ -1426,7 +1425,7 @@ function buildYear() {
   MONTHS.forEach((M, x) => {
     if (M.m === 0 && x > 0) { const yb = document.createElement("div"); yb.className = "yrule"; yb.dataset.yb = M.y; yb.setAttribute("role", "separator"); yb.setAttribute("aria-label", String(M.y)); yb.innerHTML = `<span>${M.y}</span>`; el.appendChild(yb); }   // PTO-125: the year break, while both years show
     const box = document.createElement("section"); box.className = "month"; box.id = "m" + x; box.dataset.y = M.y;
-    box.innerHTML = `<h3>${MNAMES[M.m]} ${M.y}<span class="mm" id="mm${x}"></span></h3><div class="dow">${DAYNAMES.map(d => `<div data-d="${d.slice(0, 3)}">${d[0]}</div>`).join("")}</div>`;   // PTO-312: Month spells the day (data-d)
+    box.innerHTML = `<h3><span class="mt">${MNAMES[M.m]} <span class="my">${M.y}</span></span><span class="mm" id="mm${x}"></span></h3><div class="dow">${DAYNAMES.map(d => `<div data-d="${d.slice(0, 3)}">${d[0]}</div>`).join("")}</div>`;   // PTO-312: Month spells the day (data-d)
     const g = document.createElement("div"); g.className = "grid";
     const lead = dowOf(M.start);
     for (let k = 0; k < lead; k++) {
@@ -2684,23 +2683,13 @@ $("yr-v").addEventListener("keydown", ev => { const st = { ArrowLeft: -1, ArrowR
 $("yr-v").addEventListener("blur", () => { if (YR.f !== null) { YR.f = null; $("yr-c").querySelector(".kf")?.classList.remove("kf"); } });
 new ResizeObserver(() => { if (YRON) yrSync(); }).observe($("yr-v"));
 const goPane0 = () => { if (NARROW.matches) goPane("cal"); };
-// PTO-312 (Lief, chat 103): Month, one month filling the calendar's pane as a printed wall calendar. The other months are hidden (body.mon1, .mo), so a day, its
-// clicks and its marks are the calendar's own. The month shown follows a day asked for (see); its arrows step through the months shown and take the month's first day.
+// PTO-312 (Lief, chat 103): Month, the months in one column as a printed wall calendar, each as wide as lets a whole month fit the pane's height, its days 4:3;
+// they scroll as Months does (body.mon1). Basic opens on it and holds Month | Months beside the mode (#bspan).
 function setSpan(v) { MO.on = v === "1"; if (v === "y") return setYr(true); if (YRON) setYr(false); else { YR.want = false; paintVtog(); } }
-const moList = () => [...$("year").children].filter(e => e.classList.contains("month") && !e.hidden);
-function moPaint() { const on = moOn(); document.body.classList.toggle("mon1", on); $("mohd").hidden = !(on || (BASIC && !TLON && !YRON));
-  if (!on) { $("year").querySelector(".mo")?.classList.remove("mo"); return; } moShow(); }
-function moShow() { const l = moList(); if (!l.length) return; let s = l.find(e => e.id === MO.id); if (!s) { const c = CELLS.get(selDay); s = l.find(e => e.contains(c)) || l[0]; MO.id = s.id; }
-  const was = $("year").querySelector(".mo"); if (was !== s) { was?.classList.remove("mo"); s.classList.add("mo"); }
-  const M = MONTHS[+s.id.slice(1)], k = l.indexOf(s); $("mo-t").innerHTML = `${MNAMES[M.m]}<span>${M.y}</span>`; $("mo-p").disabled = k === 0; $("mo-n").disabled = k === l.length - 1;
-  $("mo-c").textContent = artOn() ? ART.t.caption : ""; requestAnimationFrame(moFit); }
-// the weeks share the pane's height, 64px a row at least (then the pane scrolls)
-function moFit() { const s = $("year").querySelector(".mo"); if (!s || !moOn()) return; const g = s.querySelector(".grid"), m = document.querySelector(".main"), n = Math.ceil([...g.children].filter(e => e.offsetParent !== null).length / 7),
-  top = g.getBoundingClientRect().top - m.getBoundingClientRect().top + m.scrollTop, pb = parseFloat(getComputedStyle(m).paddingBottom) || 0;
-  $("year").style.setProperty("--moh", Math.max(64, Math.floor((m.clientHeight - top - pb - 4 - (n - 1) * 4) / n)) + "px"); }
-function moGo(d) { const l = moList(), s = l[l.findIndex(e => e.id === MO.id) + d]; if (!s) return; MO.id = s.id; const c = [...s.querySelectorAll(".day")].find(b => !b._ghost && !b.classList.contains("ctx"));
-  if (c) { selDay = +c.dataset.i; refreshYear(); renderDetail(); renderSum(); } moShow(); document.querySelector(".main").scrollTop = 0; }
-$("mo-p").addEventListener("click", () => moGo(-1)); $("mo-n").addEventListener("click", () => moGo(1));
+function moPaint() { document.body.classList.toggle("mon1", moOn()); if (moOn()) moFit(); }
+// six weeks of 4:3 days, the month's title and the weekdays fit the pane: the month's width from the pane's height, the pane's width at most
+function moFit() { const m = document.querySelector(".main"), cs = getComputedStyle(m), h = m.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 104;
+  $("year").style.setProperty("--mow", Math.max(320, Math.floor(h / 6 * 4 / 3 * 7 + 24 + 20)) + "px"); }
 new ResizeObserver(() => { if (moOn()) moFit(); }).observe(document.querySelector(".main"));
 $("vw-cal").addEventListener("click", () => { if (YR.want) setYr(true); else setView(false); });   // Calendar comes back on the span last picked
 $("vw-tl").addEventListener("click", () => setView(true));
@@ -3060,15 +3049,18 @@ function paintTheme() {
 $("theme").addEventListener("click", () => { ROOT.dataset.theme = isDark() ? "light" : "dark"; paintTheme(); paintArt(); renderDetail(); });
 // PTO-312 (Lief, chat 103): themes ((META.themes || []), themes.tsv), chosen in the Theme pane of the menu and kept in this browser (ART_KEY). A theme shows in light mode only;
 // in dark the choice is kept and nothing shows. Its colors are set on the body, so every panel, control and card takes them; its picture (faded in the file) is --art.
-const ART_KEY = "pto-planner.theme-art.v1", ART = { id: null, t: null }, ART_TOK = ["paper", "bg", "surface", "line", "field", "muted", "off", "off_hatch", "pick"];
+const ART_KEY = "pto-planner.theme-art.v1", ART = { id: null, t: null }, ART_TOK = ["paper", "panel", "bg", "surface", "line", "field", "muted", "off", "off_hatch", "pick"];
 const artOn = () => !!ART.t && !isDark();
 function paintArt() { const on = artOn(), B = document.body; B.classList.toggle("art", on);
   for (const k of ART_TOK) { const v = "--" + k.replace("_", "-"); if (on) B.style.setProperty(v, ART.t[k]); else B.style.removeProperty(v); }
   if (on) { B.style.setProperty("--art", `url("${ART.t.img}")`); B.style.setProperty("--artpos", ART.t.position); } else { B.style.removeProperty("--art"); B.style.removeProperty("--artpos"); }
   $("theme-v").textContent = ART.t ? ART.t.name : "None"; $("theme-dk").hidden = !(ART.t && isDark());
   for (const b of $("theme-g").children) b.setAttribute("aria-checked", (b.dataset.id || null) === ART.id);
-  if (moOn()) moShow(); }
-function setArt(id, keep = true) { ART.t = (META.themes || []).find(t => t.id === id) || null; ART.id = ART.t ? id : null; paintArt(); if (keep) try { localStorage.setItem(ART_KEY, ART.id || ""); } catch (e) {} }
+  if (on) B.style.setProperty("--artcap", JSON.stringify(ART.t.caption)); else B.style.removeProperty("--artcap"); }
+// PTO-312 (Lief, chat 103): a theme brings its mode: a light theme turns the page light (a dark theme, when there is one, the reverse)
+function setArt(id, keep = true) { ART.t = (META.themes || []).find(t => t.id === id) || null; ART.id = ART.t ? id : null;
+  if (ART.t && (ART.t.mode === "dark") !== isDark()) { ROOT.dataset.theme = ART.t.mode; paintTheme(); }
+  paintArt(); if (keep) try { localStorage.setItem(ART_KEY, ART.id || ""); } catch (e) {} }
 $("theme-g").innerHTML = `<button type="button" role="radio" data-id="" aria-checked="true"><i></i>None<small>The page as it is</small></button>`
   + (META.themes || []).map(t => `<button type="button" role="radio" data-id="${esc(t.id)}" aria-checked="false"><i style="background-image:url('${t.img}')"></i>${esc(t.name)}<small>${esc(t.kind)}</small></button>`).join("");
 $("theme-g").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) setArt(b.dataset.id || null); });
