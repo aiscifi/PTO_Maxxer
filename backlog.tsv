@@ -9,7 +9,6 @@ PTO-499	Calendar	2.1	15	Open	v2_3_features	Other events with several dates a yea
 PTO-501	Release	2.1	16	Open	v2_3_features	docs/reviews/external-review-0.8.md: steps 2 to 12 and its eight step-3 answers, taken up or dropped							
 PTO-435	UX	2.1		Open	v2_3_features	Mark an event or reminder as important, from Events and perhaps by a right click in the calendar and the Timeline; with PTO-212				Lief, chat 91	G6 Interaction		
 PTO-522	Release	2.1		Open	v2_3_features	Vet the features and claims in the first blog post (PTO-512) and the FAQ it follows against the build	High	Low		Lief, chat 101: all still to be vetted			
-PTO-528	UX	2.1		Open	v2_3_features	Theme: a floating control by (or on) the Legend that shows the theme's picture at the scale of the Calendar or Timeline pane, not the full screen				Lief, chat 103: recorded, not to be built yet			
 PTO-034	Release	2.2		Open	v2_3_features	PWA / TWA packaging	Low-Med	Medium	R7	Native rewrite not warranted	G8 Platform	Medium	Low-Med
 PTO-216	UX	2.2		Open	v2_3_features	Personal Reminders: a preloaded set of custom icons to choose from when adding a reminder day (cake for a birthday, heart for an anniversary, and the like)				Lief, chat 50	G6 Interaction	Low-Med	Low-Med
 PTO-342	Planner	2.2		Open	v2_3_features	Check a trip: a typed first and last day, its PTO cost and days off, one click to take it; with PTO-212				Chat 75 project review (docs/reviews/project-review-1.0.md), F4. Lief, chat 75: added. Lief, chat 83: depends on PTO-212 and PTO-213 (right click and long press)	G6 Interaction	Med-High	Low-Med
@@ -527,6 +526,7 @@ PTO-524	UX	2.1		Rejected	closed	Calendar views: offer Month, Quarter and Year op
 PTO-525	UX	2.1		Done	closed	PTO Balance: the minus (-) control sits against the box's left edge; give it the buffer the plus (+) control has				Lief, chat 103: recorded, not to be built yet			
 PTO-526	UX	2.1		Done	closed	PTO Maxxer: the Planner's Reset takes a line of its own for one action; another approach				Lief, chat 103: recorded, not to be built yet			
 PTO-527	UX	2.1		Done	closed	Timeline: the zoom is - and + only, stepping Week, Month, Months (a quarter) and Year				Lief, chat 103: recorded, not to be built yet			
+PTO-528	UX	2.1		Done	closed	Theme: a floating control by (or on) the Legend that shows the theme's picture at the scale of the Calendar or Timeline pane, not the full screen				Lief, chat 103: recorded, not to be built yet			
 PTO-529	UX	2.1		Done	closed	Theme: the pills and controls take a faint tint of the theme in place of stark white in light mode				Lief, chat 103: recorded, not to be built yet			
 PTO-530	UX	2.1		Done	closed	Theme: the Month caption names the print only (Evening Snow at Kambara), without the artist				Lief, chat 104: recorded, not to be built yet			
 PTO-531	UX	2.1		Done	closed	Timeline: room reserved above the track for stacked flag labels, so a click that makes a new holiday group does not move the track under the cursor; a day picks and unpicks in place				Lief, chat 104: recorded, not to be built yet			
