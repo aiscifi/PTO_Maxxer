@@ -1,12 +1,14 @@
 <!doctype html>
 <html lang="en">
 <head>
-<!-- PTO-507 (Lief, chat 101): the Blog, served at /blog. The FAQ's colors and type stacks; no script runs, nothing is fetched.
-     PTO-512 (Lief, chat 101): the first post, his text with spelling fixed only; newest post first. -->
+<!-- PTO-507 (Lief, chat 101): the Blog, served at /blog. PTO-562 (Lief, chat 107): /blog is the list of posts, newest first, each a title,
+     its date and a line, linking to the post's own page, blog/<slug>.html at /blog/<slug> (the one post was /blog itself until v2.1.r).
+     A new post: its page in blog/ (copy a post's head, change its title, description, canonical, og: and JSON-LD), an item at the top of this list,
+     and a line in sitemap.xml. A list, not boxes, until there are more than about six posts (PTO-562). -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Welcome to PTO Maxxer: how a vacation question became a planner | PTO Maxxer Blog</title>
-<meta name="description" content="Why I built PTO Maxxer, a free and private PTO planner, what it does, and the people whose tools came first.">
+<title>PTO Maxxer Blog: notes on planning paid time off</title>
+<meta name="description" content="Notes on planning paid time off from the maker of PTO Maxxer, the free and private PTO planner.">
 <link rel="canonical" href="https://ptomaxxer.com/blog">
 <link rel="preload" href="/fonts/familjen-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/public-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -14,13 +16,13 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta property="og:type" content="article">
+<meta property="og:type" content="website">
 <meta property="og:site_name" content="PTO Maxxer">
-<meta property="og:title" content="Welcome to PTO Maxxer: how a vacation question became a planner">
-<meta property="og:description" content="Why I built PTO Maxxer, a free and private PTO planner, what it does, and the people whose tools came first.">
+<meta property="og:title" content="PTO Maxxer Blog">
+<meta property="og:description" content="Notes on planning paid time off from the maker of PTO Maxxer, the free and private PTO planner.">
 <meta property="og:url" content="https://ptomaxxer.com/blog">
 <meta property="og:image" content="https://ptomaxxer.com/og-image.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Welcome to PTO Maxxer: how a vacation question became a planner","description":"Why I built PTO Maxxer, a free and private PTO planner, what it does, and the people whose tools came first.","datePublished":"2026-12-22","author":{"@type":"Person","name":"Lief"},"publisher":{"@type":"Organization","name":"PTO Maxxer","url":"https://ptomaxxer.com/"},"mainEntityOfPage":"https://ptomaxxer.com/blog","image":"https://ptomaxxer.com/og-image.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","name":"PTO Maxxer Blog","url":"https://ptomaxxer.com/blog","blogPost":[{"@type":"BlogPosting","headline":"Welcome to PTO Maxxer: how a vacation question became a planner","datePublished":"2026-12-22","url":"https://ptomaxxer.com/blog/welcome-to-pto-maxxer"}]}</script>
 <style>
 :root { --field: #858D9F; --bg: #F2F4F7; --surface: #FFFFFF; --ink: #131A2B; --muted: #5A6377; --line: #D7DCE5; --focus: #2F5DA8; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0E121A; --surface: #161C27; --ink: #E7EBF3; --muted: #9AA3B6; --line: #2A3344; --focus: #7FA7EE; --field: #646E86; } }
@@ -57,6 +59,10 @@ footer { margin-top: 24px; color: var(--muted); font-size: 13px; }
 .smenu a { display: block; padding: 8px 10px; border-radius: 4px; color: var(--ink); text-decoration: none; font-size: 14px; }
 .smenu a:hover, .smenu a:focus-visible { background: var(--bg); } .smenu a[aria-current="page"] { font-weight: 700; }
 @media print { .top { display: none; } }
+/* PTO-562: the list of posts */
+.posts { list-style: none; margin: 0; padding: 0; } .posts li { padding: 16px 0; border-bottom: 1px solid var(--line); } .posts li:first-child { padding-top: 4px; }
+.posts h2 { font-size: 22px; line-height: 1.25; font-weight: 700; } .posts h2 a { color: var(--ink); text-decoration: none; } .posts h2 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.posts p { margin: 6px 0 0; } .soon { margin-top: 18px; color: var(--muted); font-size: 14px; }
 </style>
 <script>(function () { var t = null; try { var o = JSON.parse(localStorage.getItem("pto-planner.plans.v2") || "null"); t = (o && o.theme) || localStorage.getItem("pto-planner.light-dark.v1"); } catch (e) {} if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t); })();</script>
 </head>
@@ -79,59 +85,12 @@ footer { margin-top: 24px; color: var(--muted); font-size: 13px; }
     <h1>PTO Maxxer Blog</h1>
     <p>Notes on planning paid time off, from the maker of the free PTO planner. <a href="https://ptomaxxer.com/">Open the planner</a>.</p>
   </header>
-
-  <article>
-    <h2>Welcome to PTO Maxxer: how a vacation question became a planner</h2>
-    <p class="byline">December 22, 2026</p>
-
-    <h3>Why the hubbub about PTO?</h3>
-    <p>Last month my wife asked me about our vacation plans for 2027. Her team shares a schedule, so every December her employer asks everyone for next year&rsquo;s PTO requests and then performs magic to create a coverage plan from all of them. To find the right schedule and request, we needed our own magic to line up the PTO available, holidays, our work schedules, potential vacation dates, planned activities &ndash; and to find where a few days off create the longest breaks. There&rsquo;s a name for that: PTO maxxing. Tools for it already exist, and I tried them. Some did one part well, some were no longer kept up, and most only covered the basics. So, I built the one with <em>all</em> the things and then kept going as is my style.</p>
-
-    <h3>How it was built</h3>
-    <p>I haven&rsquo;t been a programmer in a very, very long time. Then Claude came along &ndash; and got substantially better even over the last few months. The first version of the calendar took about two prompts and it was okie dokie. That early win carried me through the grind that followed: hundreds of iterations, each new feature tested against everything that came before it, because AI will happily invent things, and a planner that gets your days wrong is worse than no planner. For full transparency: I provided guidance (most of the time well-structured), and Claude wrote all the code. Although it has been lint tested and checked to ensure it complies with accessibility and GDPR compliance, everything has been vibe coded and I do not intend to review the code personally.</p>
-
-    <h3>Simple concept &ndash; complexity at every step</h3>
-    <ul>
-      <li><strong>Calendars and algorithms:</strong> Obviously, not everyone works Monday to Friday. Supporting 9/80 schedules, rotating shifts, teachers&rsquo; long breaks, and many other features &ndash; all without breaking the autonomic PTO selection algorithm is not trivial. Updating and testing it at each feature introduction is even more not trivial. Even knowing that there is a bug is like particle physics, without the particles.</li>
-      <li><strong>User Interfaces and experiences are hard.</strong> Like very hard. Online calendars are well solved constructs. Online calendars that are designed for PTO selection don&rsquo;t really exist &ndash; so lots of invention was needed. Perhaps a plug-in to Google calendar or Outlook calendars might have been (or might still be) a good idea, but those come with their own hassles.</li>
-      <li><strong>Of Holidays and Observances:</strong> Filling the calendar with observances beyond the major holidays was mind numbing. Collecting, organizing, and including unique State holidays (like Patriots&rsquo; Day in Maine), religious calendars, solemn occasions, awareness of major sports and cultural events, and some of the whimsical observances was an unexpected task. Some official items are buried in State or Federal proclamations, while other inclusions came with copyright limitations. I built the event catalog with as much care as possible and have attempted to name a source where the catalog has one. And that effort is only for the United States. I anticipate including very limited additional countries (Canada, the UK, and perhaps Iceland &ndash; because Iceland), but attempting to build catalogs with the same depth in other languages and cultures with their own uniqueness is beyond my scope. I am hopeful that someone with more time than sense in the open source community can fill in these gaps over time.</li>
-      <li><strong>Feature drift.</strong> The first design was a simple calendar interface. Claude never once suggested doing less. Passion (or obsession) fueled the rest.</li>
-    </ul>
-
-    <h3>What it does</h3>
-    <p>PTO Maxxer is a free planner that runs entirely in your browser. There is no account, no ads, no tracking, and nothing you enter leaves your device without your explicit command (like a file save or print). Below are some of the features it sports:</p>
-    <ul>
-      <li><strong>Auto Maxxer:</strong> Pick a strategy (Balanced, Weekends, Weeks or Extended) and one click places your PTO where it buys the most time off.</li>
-      <li><strong>Plan by hand:</strong> Use the calendar directly or use the selection aid which visually highlights breaks one workday at a time and shows the PTO each increment costs and buys.</li>
-      <li><strong>Your employer&rsquo;s holidays:</strong> Presets for Federal, Bank, and the big six schedules. State specific office closings, and custom holidays you designate.</li>
-      <li><strong>Your schedule:</strong> Choose the days you work and don&rsquo;t work and presets for non-standard work schedules like 9/80, 2-2-3, 4/4, 24/48 and 48/96. Display PTO in days or in hours, down to 15 minutes.</li>
-      <li><strong>How your PTO really works:</strong> Select accruals instead of all up front, configure pay cycles, carryover days, and fiscal PTO years that start on any date. It includes support for days already approved, leave, or shutdown days that cost no PTO, and personal blackout dates.</li>
-      <li><strong>More than one year:</strong> This year, next year, both, or a custom range through 2029. Astronomical events, tides, and other fixed holidays are well known. Other major or important events that are designated on an annual basis aren&rsquo;t shown or are estimated.</li>
-      <li><strong>Compare four plans at once:</strong> Families, friends, co-workers, random strangers, and all the pets&rsquo; schedules can be checked and double checked in one visual timeline.</li>
-      <li><strong>Thousands of events:</strong> Holidays, observances, sports, astronomy, and fun days &ndash; all categorized and selectable individually or as a group. Find what you like and make it a trip &ndash; and optimize your PTO along the way.</li>
-      <li><strong>Ready to plan:</strong> Create an HR request to copy or e-mail, export your schedule as calendar events (.ics or a Google Calendar CSV). Even print it if that&rsquo;s your jig.</li>
-    </ul>
-
-    <h3>Free and private</h3>
-    <p>It isn&rsquo;t ad-supported because recipe sites suck, and it&rsquo;s private because creating an account for a single-purpose function also sucks. Also, the security hassles that come along with that are nonsensical these days. Aside from the dozens of dollars a year I might make from the optional Buy me a Coffee link, the real payoff was/is the learning experience and the knowledge that it might be useful to other folks. The source is on GitHub for anyone to use, study and change for noncommercial purposes.</p>
-
-    <h3>Thank you</h3>
-    <p>PTO Maxxer exists because others built flavors and shared their work for free. Some of PTO Maxxer&rsquo;s features began as an idea I saw in one of them:</p>
-    <ul>
-      <li><strong><a href="https://holiday-optimizer.com/">Holiday Optimizer</a>:</strong> Offers a choice of strategies and merged holiday breaks that shaped my earliest design.</li>
-      <li><strong><a href="https://stretchmytimeoff.com/">Stretch My Time Off</a>:</strong> An open-source tool that inspired some design elements appears to have been someone&rsquo;s experiment in building with AI.</li>
-      <li><strong><a href="https://vacationtracker.io/tools/pto-planner/">Vacation Tracker&rsquo;s PTO Planner</a>:</strong> Shows a whole year at a time and provides a calendar export.</li>
-      <li><strong><a href="https://www.calamari.io/maximize-vacation-days">Calamari&rsquo;s Maximize Vacation Days</a>:</strong> A reminder that employers have blackout periods.</li>
-      <li><strong><a href="https://www.timetrex.com/?p=73647">TimeTrex&rsquo;s USA PTO Maximizer</a>:</strong> The inspiration for individual date reservations.</li>
-      <li>Some phone apps were useful as well: <a href="https://apps.apple.com/us/app/id1639946640">Long Weekends</a>, <a href="https://apps.apple.com/us/app/id6758438106">Vacation Maximizer</a>, <a href="https://apps.apple.com/us/app/id6755303830">HolidayStack</a> and <a href="https://apps.apple.com/us/app/id6504374876">WannDay</a>.</li>
-    </ul>
-    <p>If you build in this space and I&rsquo;ve missed you, write to me at <a href="mailto:ptomaxxer@gmail.com">ptomaxxer@gmail.com</a> and I&rsquo;ll add you here.</p>
-
-    <h3>What&rsquo;s next</h3>
-    <p>More options listed in the Planned Features menu item &ndash; and continuing until I find my next passion. In all cases, I intend on keeping the event catalog fresh with a scheduled search that looks for new schedules for sports events, state and federal observances, and lots of other knicks and knacks. Until then, <a href="https://ptomaxxer.com/">open the planner</a> and see what your PTO can do.</p>
-    <p>If you use the tool and find it beneficial, or if you have suggestions and corrections, they are all welcome at <a href="mailto:ptomaxxer@gmail.com">ptomaxxer@gmail.com</a>. I&rsquo;m human (just what an AI would say), and I&rsquo;ll answer every message that isn&rsquo;t mean.</p>
-    <p class="signoff">Lief</p>
-  </article>
+  <ol class="posts" reversed>
+    <li><h2><a href="https://ptomaxxer.com/blog/welcome-to-pto-maxxer">Welcome to PTO Maxxer: how a vacation question became a planner</a></h2>
+      <p class="byline"><time datetime="2026-12-22">December 22, 2026</time></p>
+      <p>Why I built PTO Maxxer, a free and private PTO planner, what it does, and the people whose tools came first.</p></li>
+  </ol>
+  <p class="soon">More posts are coming soon.</p>
 
   <footer><a href="https://ptomaxxer.com/">PTO Maxxer</a> &middot; <a href="https://ptomaxxer.com/faq">Questions and Answers</a> &middot; <a href="https://ptomaxxer.com/about">About</a> &middot; <a href="https://ptomaxxer.com/privacy">Privacy</a></footer>
 </main>
