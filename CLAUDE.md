@@ -27,6 +27,7 @@ If `add_repo` or the clone is refused, stop and tell Lief. Never work from the p
 | changing or testing the page | `docs/page-notes.md` |
 | drawing or restyling anything, a mockup included | `docs/patterns.md` and `docs/ux-invariants.md` |
 | moving the page to a new year | `docs/rollover.md` |
+| adding or changing a theme | `docs/themes.md` |
 | harvesting data from the web, or running agents | `docs/data-sources/harvest-notes.md` |
 | a commit the hooks refuse | `README.md`, "The rules git enforces" |
 
