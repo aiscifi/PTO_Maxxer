@@ -93,7 +93,7 @@ function install() {
     for (const [id, v] of [["bo-a", f(a)], ["bo-b", b == null ? "" : f(b)]]) { $(id).value = v; $(id).dispatchEvent(new Event("input", { bubbles: true })); } $("bo-go").click(); };
   T.auto = (k, n) => { for (const y of YEARS) { const inp = $("au-n" + y); inp.value = n == null ? inp.max : String(n); inp.dispatchEvent(new Event("input", { bubbles: true })); } document.querySelector(`#au-strat button[data-k="${k}"]`).click(); };   // PTO-319: no result line to return   // PTO-278: the pill runs it
   T.undo = () => { const p = document.querySelector('#au-strat button[aria-pressed="true"]'); if (!p) return false; p.click(); return true; };   // PTO-284: the picked pill, clicked again, is Reset
-  T.clear = () => { const c = $("adef"); c.click(); if (!c.dataset.arm) return false; c.click(); return true; };   // K7: the PTO Maxxer Reset, armed then confirmed (the PTO Requests Reset is gone since v0.8.41, PTO-113)
+  T.clear = () => { let any = false; for (const c of document.querySelectorAll(".sugfold:not([hidden]) .yrst")) { c.click(); if (!c.dataset.arm) continue; c.click(); any = true; } return any; };   // PTO-546: every year shown, by its own Reset   // K7: the PTO Maxxer Reset, armed then confirmed (the PTO Requests Reset is gone since v0.8.41, PTO-113)
   T.sched = k => $("sp-" + k).click();
   T.weekOff = names => { S.weekOff = DAYNAMES.map(d => names.includes(d)); S.week2 = null; S.rot = null; schedChanged(); };   // the day buttons toggle one day each; this sets the row
   T.noHolidays = () => { for (const h of BANK) { S.bank[h.id] = false; INBANK[h.id] = false; } bankSync(); ptoChanged(); renderTree(); };   // Employer Holidays all unticked in Inputs

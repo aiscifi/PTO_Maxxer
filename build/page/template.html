@@ -201,10 +201,9 @@ body.lc .gutter::after { background: var(--streak); } body.lc .phandle { border-
   /* PTO-395 (Lief, chat 86, look B): one group outline in --muted round the settings row, the left pane and the calendar; the panes
      scroll inside theirs, so the outline stays put. 12px under the panes so their outlines close. */
   .wrap { padding-bottom: 12px; }
-  .strip, .left, .main { border: 2px solid var(--muted); border-radius: 10px; }
-  .strip { padding: 8px; }
-  .left, .main { padding: 8px 4px 32px 8px; }
-  .ltabs { box-shadow: 0 -8px 0 0 var(--bg); }   /* PTO-395 (Lief, chat 86): the pane's 8px inside the outline, above the sticky tabs, hides what scrolls there */
+  .left, .main { border: 1px solid var(--line); border-radius: 10px; }   /* PTO-551 (Lief, chat 106): no outline round the settings row; a 1px edge round the panes (2px --muted round all three until v2.1.p) */
+  .left, .main { padding: 8px 4px 32px 8px; } .left { padding-top: 2px; }   /* PTO-555 (Lief, chat 106): 2px over the Planner | Events tabs (8px until v2.1.p) */
+  .ltabs { box-shadow: 0 -2px 0 0 var(--bg); }   /* PTO-395 (Lief, chat 86): the pane's 8px inside the outline, above the sticky tabs, hides what scrolls there */
 }
 /* PTO-396 (Lief, chat 87): a box the pointer is over, or that holds the focus, takes the 2px --focus outline of PTO-395's open drop;
    a hover on its title shows #hovtip, what to do there (the menu's surface, 13px) */
@@ -828,6 +827,14 @@ body:not(.xp) .day.part .ics, body:not(.xp) .day.part .pbag { display: none; }
 .aunt input[type=range]:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 999px; } .aunt input[type=range]:disabled { cursor: default; } .aunr.off .aunt { opacity: .45; }
 .aunk { position: absolute; left: 8px; right: 8px; top: 3.5px; height: 9px; pointer-events: none; } .aunk i { position: absolute; top: 0; width: 1px; height: 9px; background: var(--ink); transform: translateX(-.5px); }   /* PTO-317: at most five; PTO-394: inside the pill */
 .sugfold > summary[hidden] { display: none; } .sugfold > .sugs { margin-top: 6px; }
+/* PTO-546 (Lief, chat 106, option C): each year's row: the year a pill that folds its cards, its own Reset at the right; no rules beside the year */
+.sugfold > .divlab.yrow { justify-content: space-between; gap: 8px; margin: 10px 0 0; } .sugfold > .divlab.yrow::before, .sugfold > .divlab.yrow::after { display: none; }
+.ypill { display: inline-flex; align-items: center; gap: 9px; padding: 4px 12px 4px 14px; border: 2px solid var(--c-legal); border-radius: 999px; background: var(--c-legal); color: var(--legal-ink); font: 800 16px/1.1 var(--f-data); letter-spacing: .08em; }
+.ypill::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(2px) rotate(-135deg); }
+.sugfold:not([open]) > .yrow .ypill { background: var(--surface); color: var(--c-legal); } .sugfold:not([open]) > .yrow .ypill::after { transform: translateY(-2px) rotate(45deg); }
+.yrow:hover .ypill { box-shadow: 0 0 0 2px color-mix(in srgb, var(--c-legal) 35%, transparent); }
+.yrst { flex: none; padding: 4px 12px; border: 2px solid var(--c-legal); border-radius: 999px; background: var(--surface); color: var(--c-legal); font: 700 12px/1.2 var(--f-data); cursor: pointer; }
+.yrst:hover { background: color-mix(in srgb, var(--c-legal) 14%, var(--surface)); } .yrst[data-arm] { background: var(--c-legal); color: var(--legal-ink); }
 /* PTO-315 (Lief, chat 68): the year dividers of PTO Maxxer in the calendar year break's color and data font (.yrule), at 18px and a 3px rule */
 .sugfold > .divlab { font-family: var(--f-data); font-size: 18px; font-weight: 800; letter-spacing: .1em; color: var(--c-legal); }
 .sugfold > .divlab::before, .sugfold > .divlab::after { border-top: 3px solid var(--c-legal); border-radius: 2px; }
@@ -983,7 +990,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .kfr { display: flex; align-items: center; gap: 8px; } 
 /* PTO-470 (Lief, chat 96): the two view toggles (pattern 47) head PTO Maxxer, side by side, equal halves, 32px; they stay under the tabs while the cards scroll */
 .views { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; position: sticky; top: var(--bar); z-index: 3; margin: 0 -16px 4px; padding: 10px 16px; background: var(--surface); }
-.views .vtog { flex: 1 1 118px; height: 32px; display: grid; grid-template-columns: 1fr 1fr; } .views #adef { flex: none; }   /* PTO-481 (Lief, chat 97): the Planner's Reset at the row's end */ .views .vtog button { padding: 0 2px; font-size: 13px; } .views .vtog button:disabled { opacity: .5; cursor: default; }
+.views .vtog { flex: 1 1 118px; height: 32px; display: grid; grid-template-columns: 1fr 1fr; } .views .vtog button { padding: 0 2px; font-size: 13px; } .views .vtog button:disabled { opacity: .5; cursor: default; }
 @media screen and (max-width: 900px) { .views { top: 0; } } @media print { .views { display: none; } }
 /* PTO-434 (Lief, chat 94): Basic and Advanced. The toggle sits after the title in the header's two-part look; the notice is a quiet text button beside it while settings made in Advanced still apply.
    Basic hides the view toggle, Compare, PTO Balance's three folds, Other Shifts, the state field, the calendar's head bar and the whole left pane: the calendar takes the row's width.
@@ -1093,7 +1100,7 @@ button.dn { padding: 0; border: none; background: none; color: var(--ink); font-
 .vtog button::after { content: attr(data-w); display: block; height: 0; overflow: hidden; visibility: hidden; font-weight: 700; }
 .tlv { container-type: inline-size; flex: 1 1 auto; min-height: 0; overflow: scroll; scrollbar-width: thin; padding-bottom: 4px; overscroll-behavior: contain; border-top: 1px solid var(--line); background: var(--bg); touch-action: pan-x; user-select: none; -webkit-user-select: none; }
 .tlv.onbar .tlnow, .tlv.onbar .tldot { opacity: 0; }   /* PTO-048 (Lief, chat 91): the bar and its 4px of space are the settings row's; over them the reading line goes: the bar moves the year, not the line */
-.tlv.tall { touch-action: pan-x pan-y; } .tlv { cursor: pointer; } .tlv.grab { cursor: grabbing; } .tlv:focus-visible { outline-offset: -3px; }
+.tlv.tall { touch-action: pan-x pan-y; } @media (max-width: 699px) { .tlv.tall { touch-action: pan-x; overflow-y: hidden; } }   /* PTO-557 (Lief, chat 106) */ .tlv { cursor: pointer; } .tlv.grab { cursor: grabbing; } .tlv:focus-visible { outline-offset: -3px; }
 .tlc { position: relative; display: flex; flex-direction: column; overflow: clip; } .tlc > section { flex: none; } .tlc section { position: relative; } .tlc section > svg { position: absolute; left: 0; top: 0; display: block; pointer-events: none; } .tlc .tldf { position: absolute; } .tlc section > svg .tlhill { pointer-events: auto; } .tlc ol, .tlc ul { list-style: none; margin: 0; padding: 0; }
 .tlmo { position: absolute; top: 0; bottom: 0; box-sizing: border-box; border-left: 1px solid color-mix(in srgb, var(--muted) 18%, var(--line)); }   /* PTO-453 (Lief, chat 94): lines only, no fill on every second month (until v2.0.41); a shade over --line, fainter than the selector line (45% muted at v2.0.42) */
 .tlmh, .tlp { cursor: default; } .tlmh { position: sticky; bottom: 0; z-index: 2; flex: none; margin-top: auto; background: var(--bg); border-top: 1px solid var(--line); box-sizing: border-box; } .tlmn { position: absolute; top: 0; bottom: 0; box-sizing: border-box; padding: 7px 0 0; text-align: center; border-left: 1px solid color-mix(in srgb, var(--muted) 18%, var(--line)); font: 700 15px/1.2 var(--f-display); white-space: nowrap; overflow: hidden; } .tlmn.s { font-size: 13px; }   /* PTO-553 (Lief, chat 106): centered in the part of the month in view (tlMoC sets the side padding) */
@@ -1121,7 +1128,7 @@ button.dn { padding: 0; border: none; background: none; color: var(--ink); font-
 button.nm { padding: 0; border: none; background: none; color: var(--ink); text-align: left; cursor: pointer; } @media (hover: hover) { button.nm:hover { text-decoration: underline; text-underline-offset: 3px; } } .tlp .n { text-align: right; }
 @container (max-width: 720px) { .tlp { padding: 4px 12px; column-gap: 12px; } .tls { column-gap: 12px; } .tls .st { gap: 4px; } }
 /* PTO-433: several plans on, the settings row and the left pane are off; the note says why */
-body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.multi #p-max > :not(#views), body.multi #adef { opacity: .4; }   /* PTO-483: not the Events tab */
+body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.multi #p-max > :not(#views) { opacity: .4; }   /* PTO-483: not the Events tab */
 .multin { margin: 10px 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); font-size: 13px; line-height: 1.4; } .multin[hidden], .multin.mph { display: none; }
 @media screen and (max-width: 900px) { body.multi .strip, #multi-n { display: none; } .multin.mph:not([hidden]) { display: block; margin: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); } }
 @media (max-width: 480px) { .scn .ss { white-space: normal; } }
@@ -1271,6 +1278,7 @@ body.basic .prow, .prow[hidden] { display: none; }
   #mtog { order: 1; } #ctbox { order: 2; } #rbox { order: 3; grid-column: 1 / -1; } #adv-n { order: 5; grid-column: 1 / -1; justify-self: start; } .mast .vtog { height: 36px; display: grid; grid-template-columns: 1fr 1fr; } .mast .vtog button { padding: 0 2px; font-size: 13px; } .mreg .cbox { min-width: 0; width: auto; }
   #st-list { flex-direction: column; width: min(300px, calc(100vw - 16px)); } #st-list .copts { width: auto; max-height: 30vh; } #st-list .cprev { width: auto; max-height: 30vh; border-left: none; border-bottom: 1px solid var(--line); } }
 @media print { .mreg { display: none; } }
+@media (min-width: 700px) { .mast .rngb { box-sizing: border-box; width: 212px; } }   /* PTO-556 (Lief, chat 106): Range keeps one width, its widest (a custom range), so the header holds still */
 /* PTO-554 (Lief, chat 106): on a wide screen Range and Compare stand left of Country, so Country keeps its place in Basic and Advanced (right of it until v2.1.n) */
 @media screen and (min-width: 1200px) { .mast { display: flex; align-items: center; gap: 10px; } .mast > .brand { margin-right: auto; } .mast .mreg, .mast .mright { display: contents; } #rbox { order: 1; } #cmp-b { order: 2; } #ctbox { order: 3; } #mnav { order: 4; } }
 /* The Advanced tab holds the Advanced panels; the fold's own divider is not drawn there */
@@ -1615,8 +1623,7 @@ body.basic .prow, .prow[hidden] { display: none; }
       <details class="panel" data-g="max" id="p-max" open>
         <summary hidden><h2 class="ph"><span id="h-max">PTO Maxxer</span></h2></summary>   <!-- PTO-481 (Lief, chat 97): no title row; the Planner tab names the pane -->
         <!-- PTO-470 (Lief, chat 96): what the calendar's pane shows, two sets of two: Calendar or Timeline (in the header until v2.0.52), and the calendar's span (beside Legend until then) -->
-        <div class="views" id="views"><div class="vtog" id="vtog" role="radiogroup" aria-label="View"><button type="button" role="radio" id="vw-cal" data-w="Calendar" aria-checked="true" title="Show the calendar">Calendar</button><button type="button" role="radio" id="vw-tl" data-w="Timeline" aria-checked="false" title="Show the year in one line: your breaks, the holidays and your totals">Timeline</button></div>
-          <button type="button" class="sdef" id="adef" title="Reset PTO Maxxer: remove every PTO day placed in the years shown">Reset</button></div>
+        <div class="views" id="views"><div class="vtog" id="vtog" role="radiogroup" aria-label="View"><button type="button" role="radio" id="vw-cal" data-w="Calendar" aria-checked="true" title="Show the calendar">Calendar</button><button type="button" role="radio" id="vw-tl" data-w="Timeline" aria-checked="false" title="Show the year in one line: your breaks, the holidays and your totals">Timeline</button></div></div>
       </details>
       </div>
 
