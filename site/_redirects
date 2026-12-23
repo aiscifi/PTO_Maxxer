@@ -1,5 +1,4 @@
-# PTO-025: the page opens Contact & Privacy at /contact and /privacy (pvAt in script.js); both serve the page.
-/contact / 200
-/privacy / 200
-/contact/ / 200
-/privacy/ / 200
+# PTO-025: /contact opened the planner's About (pvAt in script.js). PTO-561 (Lief, chat 107): /about and /privacy are pages of their own
+# (about.html, privacy.html, written by build/scripts/pages.py); /contact goes to /about. Kept in build/static so a change goes live with a deploy.
+/contact /about 301
+/contact/ /about 301

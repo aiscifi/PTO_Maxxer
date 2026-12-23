@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <!-- PTO-031 (chat 76): the questions and answers as plain HTML, for a reader or an engine that does not run the planner page.
-     The page's own colors and type stacks; no script runs, nothing is fetched (the typefaces fall back to the system's). -->
+     The page's own colors and type stacks; no script runs, nothing is fetched (the typefaces are the site's own, from /fonts). -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PTO Maxxer: Questions and Answers</title>
@@ -13,6 +13,9 @@
 <meta property="og:title" content="PTO Maxxer: Questions and Answers">
 <meta property="og:url" content="https://ptomaxxer.com/faq">
 <meta property="og:image" content="https://ptomaxxer.com/og-image.png">
+<link rel="preload" href="/fonts/familjen-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/public-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/public-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>   <!-- PTO-550 (Lief, chat 107): the typefaces load before the text is drawn, so the header does not change size as the page opens (font-display: swap until v2.1.q) -->
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -34,9 +37,9 @@ a { color: var(--focus); }
 footer { margin-top: 24px; color: var(--muted); font-size: 13px; }
 /* PTO-550 (Lief, chat 106): the planner's header row: the name (home), the menu, light or dark. PTO-549: the choice is the planner's (the plans' theme, or pto-planner.light-dark.v1) */
 :root[data-theme="dark"] { --bg: #0E121A; --surface: #161C27; --ink: #E7EBF3; --muted: #9AA3B6; --line: #2A3344; --focus: #7FA7EE; --field: #646E86; }
-@font-face { font-family: "Familjen Grotesk"; font-weight: 700; font-display: swap; src: url(/fonts/familjen-grotesk-latin-700-normal.woff2) format("woff2"); }
-@font-face { font-family: "Public Sans"; font-weight: 400; font-display: swap; src: url(/fonts/public-sans-latin-400-normal.woff2) format("woff2"); }
-@font-face { font-family: "Public Sans"; font-weight: 700; font-display: swap; src: url(/fonts/public-sans-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Familjen Grotesk"; font-weight: 700; font-display: block; src: url(/fonts/familjen-grotesk-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Public Sans"; font-weight: 400; font-display: block; src: url(/fonts/public-sans-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Public Sans"; font-weight: 700; font-display: block; src: url(/fonts/public-sans-latin-700-normal.woff2) format("woff2"); }
 .top { display: flex; align-items: center; gap: 10px; max-width: 1760px; margin: 0 auto; box-sizing: border-box; padding: 14px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); }   /* the planner's .wrap and .mast: the same place for the title, the menu and light/dark */
 .top .nm { margin-right: auto; font: 700 clamp(22px, 2.55vw, 30px)/1 "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif; letter-spacing: -.02em; color: var(--ink); text-decoration: none; }
 .mnav { position: relative; display: flex; border: 1px solid var(--field); border-radius: 6px; background: var(--surface); }
@@ -53,7 +56,7 @@ footer { margin-top: 24px; color: var(--muted); font-size: 13px; }
 <body>
 <div class="top"><a class="nm" href="https://ptomaxxer.com/" title="Open the planner">PTO Maxxer</a>
   <div class="mnav"><button class="nbtn" id="menu-b" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="smenu" aria-label="Menu" title="Menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><button class="nbtn" id="theme" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><g id="ic-sun" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><path d="M8 1.2v1.8M8 13v1.8M1.2 8h1.8M13 8h1.8M3.2 3.2l1.3 1.3M11.5 11.5l1.3 1.3M3.2 12.8l1.3-1.3M11.5 4.5l1.3-1.3"/></g><path id="ic-moon" d="M13.8 10.3A6.2 6.2 0 0 1 5.7 2.2a6.2 6.2 0 1 0 8.1 8.1z" fill="currentColor"/></svg></button>
-    <div class="smenu" id="smenu" role="menu" aria-label="Menu" hidden><a role="menuitem" href="https://ptomaxxer.com/">Planner</a><a role="menuitem" href="https://ptomaxxer.com/blog">Blog</a><a role="menuitem" href="https://ptomaxxer.com/faq" aria-current="page">FAQ</a><a role="menuitem" href="https://ko-fi.com/ptomaxxer" target="_blank" rel="noopener noreferrer">Buy me a Coffee</a><a role="menuitem" href="https://ptomaxxer.com/privacy">Contact and Privacy</a></div></div></div>
+    <div class="smenu" id="smenu" role="menu" aria-label="Menu" hidden><a role="menuitem" href="https://ptomaxxer.com/">Planner</a><a role="menuitem" href="https://ptomaxxer.com/blog">Blog</a><a role="menuitem" href="https://ptomaxxer.com/faq" aria-current="page">FAQ</a><a role="menuitem" href="https://ko-fi.com/ptomaxxer" target="_blank" rel="noopener noreferrer">Buy me a Coffee</a><a role="menuitem" href="https://ptomaxxer.com/about">About</a><a role="menuitem" href="https://ptomaxxer.com/privacy">Privacy</a></div></div></div>
 <script>(function () { var R = document.documentElement, MQ = matchMedia("(prefers-color-scheme: dark)"), b = document.getElementById("theme"), mb = document.getElementById("menu-b"), m = document.getElementById("smenu");
   function dark() { return (R.getAttribute("data-theme") || (MQ.matches ? "dark" : "light")) === "dark"; }
   function paint() { var d = dark(), t = (d ? "Dark" : "Light") + " theme. Switch to " + (d ? "light" : "dark") + "."; document.getElementById("ic-sun").style.display = d ? "none" : ""; document.getElementById("ic-moon").style.display = d ? "" : "none"; b.title = t; b.setAttribute("aria-label", t); }
@@ -87,7 +90,7 @@ footer { margin-top: 24px; color: var(--muted); font-size: 13px; }
   <section><h2>Is PTO Maxxer open source?</h2><p>Its source code is on GitHub under the PolyForm Noncommercial License 1.0.0: anyone may use, study, share and change it for a noncommercial purpose. Don&rsquo;t sell it or run it for profit, because that&rsquo;s not cool. The event text and data are under CC BY-NC 4.0, except where a source&rsquo;s own license applies.</p></section>
   <section><h2>Does it work on a phone?</h2><p>Yes, though it is built for a wide screen for now. On a phone the planner, the calendar, the settings and the events all swipe. A mobile app is being considered, but is not in development yet.</p></section>
   <section><h2>Who do I contact with a suggestion, a question or a correction?</h2><p>Write to ptomaxxer@gmail.com. I&rsquo;m human, and I answer every message that isn&rsquo;t mean.</p></section>
-  <footer><a href="https://ptomaxxer.com/">PTO Maxxer</a> &middot; <a href="https://ptomaxxer.com/privacy">Contact and Privacy</a></footer>
+  <footer><a href="https://ptomaxxer.com/">PTO Maxxer</a> &middot; <a href="https://ptomaxxer.com/about">About</a> &middot; <a href="https://ptomaxxer.com/privacy">Privacy</a></footer>
 </main>
 </body>
 </html>
