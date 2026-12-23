@@ -4,10 +4,8 @@ PTO-299	UX	2.1	9	Open	v2_3_features	Help Menu: a help function in the menu, hold
 PTO-150	Export	2.1	10	Open	v2_3_features	My plan PDF as a formatted plan with boxes and drawings	Medium	High		Lief, chat 30	G3 Sharing and output	Medium	Medium
 PTO-500	UX	2.1	12	Open	v2_3_features	PTO Maxxer's own Reset removed, which overlaps PTO Days Reset (offered at PTO-349, chat 77)							
 PTO-410	Planner	2.1	13	Open	v2_3_features	Auto Maxxer: a Reset; picking a strategy again (or another control) plans a different set of days, not strictly chronological, so a strategy does not return the same days each time				Lief, chat 87: added as a V2.X feature; 2.1 taken as the nearest 2.x after 2.0. Changes Auto-plan (U1: picking the picked strategy again now undoes).			
-PTO-498	Maintenance	2.1	14	Open	v2_3_features	Rule on chat 78's preliminary triage (group, value, effort) of the 2.x and 3.x rows, docs/reviews/triage-2.0-3.0.md: adopt, change or drop							
-PTO-499	Calendar	2.1	15	Open	v2_3_features	Other events with several dates a year (PTO-383's record): moon-like events, monthly one-state events (Buddy Check Day, Buddy Check 22) and 64 events whose states keep different dates, each split by date or by state, or dropped							
 PTO-501	Release	2.1	16	Open	v2_3_features	docs/reviews/external-review-0.8.md: steps 2 to 12 and its eight step-3 answers, taken up or dropped							
-PTO-435	UX	2.1		Open	v2_3_features	Mark an event or reminder as important, from Events and perhaps by a right click in the calendar and the Timeline; with PTO-212				Lief, chat 91	G6 Interaction		
+PTO-435	UX	2.1		Open	v2_3_features	Important days: an event or reminder put on the Planner (a PTO Maxxer card, no PTO day spent), from Events' On Planner and by a Planner entry in the calendar's right-click Day Status menu (PTO-212); PTO-436 merged				Lief, chat 91	G6 Interaction		
 PTO-522	Release	2.1		Open	v2_3_features	Vet the features and claims in the first blog post (PTO-512) and the FAQ it follows against the build	High	Low		Lief, chat 101: all still to be vetted			
 PTO-034	Release	2.2		Open	v2_3_features	PWA / TWA packaging	Low-Med	Medium	R7	Native rewrite not warranted	G8 Platform	Medium	Low-Med
 PTO-216	UX	2.2		Open	v2_3_features	Personal Reminders: a preloaded set of custom icons to choose from when adding a reminder day (cake for a birthday, heart for an anniversary, and the like)				Lief, chat 50	G6 Interaction	Low-Med	Low-Med
@@ -29,7 +27,6 @@ PTO-253	Maintenance	2.5		Open	v2_3_features	One rollover script: holiday rows, l
 PTO-257	Calendar	2.5		Open	v2_3_features	Dated curation rows (date, undate) and year-named events (Super Bowl) at a rollover: a list the procedure checks				Chat 56 rollover dry run (docs/reviews/rollover-dry-run.md), RO-13	Flexible calendar	Medium	Low
 PTO-366	Maintenance	2.5		Open	v2_3_features	PTO-122 E: one link checker - every event URL opened, the verified date written, a broken page flagged; at each build and on a schedule				Lief, chat 78: segment E. Used by C and F	G4 Rollover and data upkeep	Med-High	Low-Med
 PTO-368	Maintenance	2.5		Open	v2_3_features	PTO-122 F: recurring agent for events whose date changes and for the 50 state sources; reports a broken source (was PTO-042, 215, 218)				Lief, chat 78: segment F. Moving dates, yearly proclamations, state legislative data	G4 Rollover and data upkeep	Med-High	Medium
-PTO-436	UX	2.5		Open	v2_3_features	How to mark an event as 'important'				Lief, chat 92; with PTO-435	G6 Interaction		
 PTO-496	Release	2.5		Open	v2_3_features	About names the MIT License without the repository link until the repository opens (PTO-122)	Medium	Low		Chat 98 review, section 5; R1 of chat 75			
 PTO-509	Release	2.5		Open	v2_3_features	Copycat watch: a scheduled search for sites re-hosting PTO Maxxer or its catalog, beside the data upkeep; findings reported, takedowns only on Lief's word	Medium	Low		With PTO-366 (link checker) and PTO-368			
 PTO-122	Calendar	2.6	1	Open	v2_3_features	Event provenance: origin search (done), license column (held), attribution list by source in Sources and Notes (PTO-156 merged), calendarr terms and DATA-SOURCES.md (PTO-026 merged)	High	High		Added by Lief, chat 20. Umbrella for the 0.7 data effort: re-source every entry independently of calendarr.	G5 Event catalog content	High	High
@@ -48,6 +45,7 @@ PTO-364	Calendar	2.6		Open	v2_3_features	PTO-122 B: US Holidays and US Observanc
 PTO-365	Calendar	2.6		Open	v2_3_features	PTO-122 C: source links by URL pattern - state statute citations (one pattern per state), observance months (proclamations), UN days, holidays abroad, sports				Lief, chat 78: segment C. About 2,400 events, one pattern per source	G5 Event catalog content	Med-High	Medium
 PTO-367	Research	2.6		Open	v2_3_features	PTO-122 D: research upgrades in agent batches - Awareness, Spiritual, Fun and Novelty; anchored or invented for each novelty day (was PTO-351)				Lief, chat 78: segment D. About 3,100 events; batches checked as chat 74's were	G5 Event catalog content	Medium	High
 PTO-373	Export	2.6		Open	v2_3_features	Download all event data							
+PTO-499	Calendar	2.6		Open	v2_3_features	Other events with several dates a year (PTO-383's record): moon-like events, monthly one-state events (Buddy Check Day, Buddy Check 22) and 64 events whose states keep different dates, each split by date or by state, or dropped							
 PTO-508	Release	2.6		Open	v2_3_features	Best-dates pages, continued: refined, and widened to spiritual, sports and astronomy dates and others as chosen	Medium	Medium		Lief, chat 100: ongoing from PTO-503, fully refined in 2.6			
 PTO-510	Release	2.7		Open	v2_3_features	Copyright Office registration (if appropriate)	Low	Low		Lief, chat 100; Claude's view: not worth it while he will never sue (registration's main use is a lawsuit)			
 PTO-037	Planner	2.8		Open	v2_3_features	Holidays by Country / State / Region	Medium (bank) / High (public)	Medium	C4	Held at 2.0 by Lief, chat 6: non-US use of the tool is non-trivial.	G1 Localization	Medium	Medium
@@ -516,6 +514,7 @@ PTO-212	UX	2.1	5	Done	closed	Modifier and right-click actions in all interfaces,
 PTO-213	UX	2.1	6	Done	closed	The mobile counterpart of the modifier-click actions: long press and the like				Lief, chat 49; follows the modifier-click row	G6 Interaction	Medium	Medium
 PTO-239	UX	2.1	7	Done	closed	Cut-off event names in Day Details and the Event Catalog: show the full name on a long press (after PTO-213)				Lief, chat 71: option 4, a long press, after PTO-213's long press on phones	G6 Interaction	Low-Med	Low
 PTO-312	UX	2.1	11	Done	closed	Calendar themes, with a one-month view that looks like a printed wall calendar				Lief, chat 68	G7 Onboarding, accessibility and look	Low	Low-Med
+PTO-498	Maintenance	2.1	14	Done	closed	Rule on chat 78's preliminary triage (group, value, effort) of the 2.x and 3.x rows, docs/reviews/triage-2.0-3.0.md: adopt, change or drop				Closed, Lief chat 106: the triage is done (docs/reviews/triage-2.0-3.0.md)			
 PTO-035	Planner	2.1		Rejected	closed	Personal-date types + styling	Medium	Medium	S2	Birthday/anniversary/remembrance; quieter remembrance ring.	G6 Interaction	Low-Med	Medium
 PTO-056	UX	2.1		Merged	closed	Optional guided first-run path over the dense grid	Low-Med	Medium	NEW8	Merged into PTO-299 (Help Menu), Lief, chat 94	G7 Onboarding, accessibility and look	Medium	Medium
 PTO-425	Release	2.1		Done	closed	Update the FAQ and llms.txt files							
@@ -536,6 +535,7 @@ PTO-534	UX	2.1		Done	closed	Theme Cosmic Cliffs: Webb NIRCam, the Cosmic Cliffs 
 PTO-535	UX	2.1		Done	closed	Themes: the calendar's caption is the artwork's title alone (Artwork and About give the rest); About's theme credits in a fold of their own, Theme Licenses, closed at first; the Theme pane's tiles in Light and Dark, None renamed Default				Lief, chat 105; follows PTO-532	G7 Onboarding, accessibility and look		
 PTO-507	Release	2.3P		Done	closed	Blog: a Blog entry in the menu and a /blog section on ptomaxxer.com that holds the content pages (PTO-503 first)	High	Medium		Lief, chat 100: 'Add a Blog to the menu.'			
 PTO-512	Release	2.3P		Done	closed	Blog: an introductory post on the genesis of PTO Maxxer that graciously acknowledges the similar sites	High	Low		Lief, chat 100: now			
+PTO-436	UX	2.5		Merged	closed	How to mark an event as 'important'				Merged into PTO-435, Lief chat 106	G6 Interaction		
 PTO-X01	Planner	-		Rejected	closed	Import personal dates from Google Contacts / Calendar			C12b	Lief, chat 6.			
 PTO-X02	Export	-		Rejected	closed	CSV download of the request			C14b	Lief, chat 6.			
 PTO-X03	Release	-		Rejected	closed	Usefulness test with 3-5 coworkers			R12	Lief, chat 6			
