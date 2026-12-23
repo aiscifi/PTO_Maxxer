@@ -569,6 +569,7 @@ div[data-lastpass-root], div[data-lastpass-icon-root] { display: none !important
 /* PTO-268: two months across at most. A month is at least 320px (620px in the large format, --mw) and at least half the row,
    so the row holds one month or two, never three. */
 .year { --mw: 418px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, max(var(--mw), calc((100% - 28px) / 3))), 1fr)); gap: 14px; }   /* PTO-434 (Lief, chat 94): width decides, 1 to 3 months across: 3 from 1,282px of pane, 2 from 850px (2 at most, from 654px, until v2.0.43) */
+body.mo2 #year { grid-template-columns: repeat(auto-fill, minmax(min(100%, max(var(--mw), calc((100% - 14px) / 2))), 1fr)); }   /* PTO-540 (Lief, chat 105): 2 months, 1 where two do not fit */
 /* PTO-125 (Lief, chat 65): the year break in the calendar: a rule across the grid with the new year in the middle, large, bold and in the
    section-title blue (.sughead's --c-legal), so a fast scroll does not pass it unnoticed. Not a month heading: PTO-273 */
 .yrule { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; margin: 16px 0 6px; font-family: var(--f-data); font-size: 28px; font-weight: 800; letter-spacing: .14em; line-height: 1; color: var(--c-legal); }
@@ -1017,7 +1018,7 @@ body.mon1 #year .month > h3 { flex-wrap: wrap; align-items: baseline; margin-bot
 body.mon1 #year .my { font-family: var(--f-data); font-size: 18px; font-weight: 600; color: var(--muted); margin-left: 6px; }
 body.mon1 #year .grid { gap: 4px; } body.mon1 #year .dow div { font-size: 0; } body.mon1 #year .dow div::after { content: attr(data-d); font-size: 11px; letter-spacing: .1em; }
 body.mon1 #year .day, body.mon1 #year .empty-day { aspect-ratio: 4 / 3; min-height: 0; max-height: none; } body.mon1 #year .day .n { font-size: 15px; }
-body.art.mon1 #year .month > h3::after { content: var(--artcap); flex-basis: 100%; margin-top: 4px; font: 500 12px var(--f-body); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }   /* the theme's caption, Month only */
+body.art.mon1 #year .month > h3::after { content: var(--artcap); flex-basis: 100%; box-sizing: border-box; padding-right: max(0px, calc(100% - var(--capw, 100%))); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; margin-top: 4px; font: 500 12px var(--f-body); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }   /* the theme's caption, Month only */
 /* PTO-312 (Lief, chat 103): a theme (themes.tsv; body.art in the theme's own mode, kept in this browser; PTO-532: data only, the amounts below are its a_* columns' defaults). Its colors are set on the body; its picture, faded in the file, stands still
    behind the calendar's pane and the Timeline while they scroll; the months lose their cards and the days let the picture through (PTO and holidays at 84% and 80%, the
    hatch of a day off darker); panels, the Planner's cards among them, on paper. Tiles in the Theme pane: the selected look as an inset ring, so nothing moves */
@@ -1051,7 +1052,7 @@ body:not(.art) #art-b { display: none; }
 .thp .thg button:hover { background: var(--pick); } .thp .thg button[aria-checked="true"] { background: var(--pick); box-shadow: inset 0 0 0 2px var(--ink); font-weight: 700; }
 .thp .thg button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .thp .thg i { display: block; align-self: stretch; height: 68px; margin-bottom: 3px; border-radius: 4px; border: 1px solid var(--line); background: #fbf8f1 center / cover no-repeat; }
-.thp .thg .thm { grid-column: 1 / -1; margin: 2px 0 -4px; cursor: default; color: var(--muted); }   /* PTO-535: Light and Dark, row 5's hairline as a label, not a fold */
+.thp .thg .thm { grid-column: 1 / -1; margin: 2px 0 -4px; cursor: default; color: var(--muted); } .thp .thg i.th0.dk { background: #0e121a; }   /* PTO-541: Default dark, the dark page's ground */   /* PTO-535: Light and Dark, row 5's hairline as a label, not a fold */
 .thp .thg small { font-family: var(--f-data); font-size: 10px; font-weight: 500; color: var(--muted); } .thp .thd { color: var(--muted); }
 /* PTO-341 (Lief, chat 94): Months | Year and the Legend float in Year too, at the pane's lower right; the months leave them a band of their own (yrDraw), so no day is under them */
 @media screen { body.yron #keyfab { position: absolute; right: 4px; bottom: 12px; margin: 0; } }   /* the same spot as on the months: the pane keeps its scroll bar's room and 4px, so the buttons do not move between the two (4px apart until v2.0.45) */ .yr .yrv { padding-bottom: 56px; }
@@ -1647,7 +1648,7 @@ body.basic .prow, .prow[hidden] { display: none; }
       <!-- PTO-528 (Lief, chat 104): the theme's print at full strength over the calendar's pane, at the pane's size -->
       <div class="artv" id="artv" role="dialog" aria-label="Artwork" hidden><img id="artv-i" alt=""><p class="artc"><b id="artv-t"></b><span id="artv-c"></span></p><button type="button" class="artx" id="artv-x" aria-label="Close the artwork" title="Close (Esc)">&times;</button></div>
       <!-- PTO-312 (Lief, chat 104): the calendar's zoom, - and + as the Timeline's, at the pane's upper right: Month, Months and Year (Month and Months in Basic) -->
-      <div class="czw" id="czw"><div class="ypills calz" id="calz" role="group" aria-label="Calendar zoom"><button type="button" id="cz-out" aria-label="Zoom out" title="More months at once: Month, Months, Year">&minus;</button><button type="button" id="cz-in" aria-label="Zoom in" title="Fewer months, larger: Year, Months, Month">+</button></div></div>
+      <div class="czw" id="czw"><div class="ypills calz" id="calz" role="group" aria-label="Calendar zoom"><button type="button" id="cz-out" aria-label="Zoom out" title="More months at once: Month, 2 months, 3 months, Year">&minus;</button><button type="button" id="cz-in" aria-label="Zoom in" title="Fewer months, larger: Year, 3 months, 2 months, Month">+</button></div></div>
       <div class="year" id="year"></div>
       <!-- PTO-324 (Lief, chat 69): the Calendar Legend on demand. A Legend button (Key until v0.8.63) rides the calendar's lower right; it opens the legend above it. -->
       <div class="keyfab" id="keyfab">

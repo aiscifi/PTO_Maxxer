@@ -951,7 +951,7 @@ function viewChanged() {
 // view by scrolling its own pane up or down; the native scrollIntoView would also slide the row to that pane. From 901px it is the native call.
 const NARROW = matchMedia("(max-width: 900px)");
 let TLON = false;   // PTO-048 (Lief, chat 91): the Timeline stands in the calendar's place (setView)
-const MO = { on: false }; const moOn = () => MO.on && !TLON && !YRON;   // PTO-312 (Lief, chat 103): Month is the span
+const MO = { on: false, n: 3 }; const moOn = () => MO.on && !TLON && !YRON;   // PTO-312 (Lief, chat 103): Month is the span
 let YRON = false; const YR = { y: null, f: null, q: 0, top: null, want: false };   // PTO-341 (Lief, chat 94): Year stands in the calendar's place (setYr)
 function see(el, o = {}) {
   if (YRON && el && $("year").contains(el)) return;   // PTO-341: the whole year is on screen already
@@ -2682,7 +2682,10 @@ function yrDraw() { const ly = tlYears(); if (!ly.includes(YR.y)) YR.y = tlYear(
   c.innerHTML = o; }
 const yrPick = i => { dayPick(i, !YS.has(yearOf(i))); yrSync(); };
 // PTO-312 (Lief, chat 104): the calendar's zoom, - and + at the pane's upper right: Month, Months, Year (Month and Months in Basic); + is closer, - wider, each off at its end
-const czSteps = () => BASIC ? ["1", "m"] : ["1", "m", "y"], czAt = () => { const s = czSteps(), sp = (TLON ? YR.want : YRON) ? "y" : MO.on ? "1" : "m", k = s.indexOf(sp); return k < 0 ? s.length - 1 : k; };
+// PTO-540 (Lief, chat 105): Month, 2 months, 3 months and Year (12), in Basic and Advanced, as the pane's width permits: three 418px months from 1,282px
+// (.year's columns); 2 is always offered and shows one month across where two do not fit (Months on a phone, as before)
+const czW = () => { const m = document.querySelector(".main"); return m.clientWidth - 12; };
+const czSteps = () => ["1", "2", ...(czW() >= 1282 ? ["3"] : []), "y"], czAt = () => { const s = czSteps(), sp = (TLON ? YR.want : YRON) ? "y" : MO.on ? "1" : MO.n === 3 && s.includes("3") ? "3" : "2", k = s.indexOf(sp); return k < 0 ? s.length - 1 : k; };
 function czPaint() { const k = czAt(); $("cz-in").disabled = k <= 0; $("cz-out").disabled = k >= czSteps().length - 1; }
 $("cz-in").addEventListener("click", () => { const k = czAt(); if (k > 0) setSpan(czSteps()[k - 1]); }); $("cz-out").addEventListener("click", () => { const k = czAt(), s = czSteps(); if (k < s.length - 1) setSpan(s[k + 1]); });
 $("yr-yp").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b || +b.dataset.y === YR.y) return; YR.y = +b.dataset.y; YR.f = null; yrDraw(); $("yr-yp").querySelector('[aria-pressed="true"]').focus(); });
@@ -2696,12 +2699,17 @@ new ResizeObserver(() => { if (YRON) yrSync(); }).observe($("yr-v"));
 const goPane0 = () => { if (NARROW.matches) goPane("cal"); };
 // PTO-312 (Lief, chat 103): Month, the months in one column as a printed wall calendar, each as wide as lets a whole month fit the pane's height, its days 4:3;
 // they scroll as Months does (body.mon1). Basic opens on it; the calendar's zoom (#calz) reaches it.
-function setSpan(v) { MO.on = v === "1"; if (v === "y") return setYr(true); if (YRON) setYr(false); else { YR.want = false; paintVtog(); } }
-function moPaint() { document.body.classList.toggle("mon1", moOn()); if (moOn()) moFit(); }
+function setSpan(v) { MO.on = v === "1"; if (v === "2" || v === "3") MO.n = +v; if (v === "y") return setYr(true); if (YRON) setYr(false); else { YR.want = false; paintVtog(); } }
+function moPaint() { document.body.classList.toggle("mon1", moOn()); document.body.classList.toggle("mo2", !MO.on && MO.n === 2); if (moOn()) moFit(); }
 // six weeks of 4:3 days, the month's title and the weekdays fit the pane: the month's width from the pane's height, the pane's width at most
-function moFit() { const m = document.querySelector(".main"), cs = getComputedStyle(m), h = m.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 104 - (NARROW.matches ? 0 : 38);   /* 38: the room around the month, not on a phone (chat 104) */
+function moFit() { capFit(); const m = document.querySelector(".main"), cs = getComputedStyle(m), h = m.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 104 - (NARROW.matches ? 0 : 38);   /* 38: the room around the month, not on a phone (chat 104) */
   $("year").style.setProperty("--mow", Math.max(320, Math.floor(h / 6 * 4 / 3 * 7 + 24 + 20)) + "px"); }
-new ResizeObserver(() => { if (moOn()) moFit(); }).observe(document.querySelector(".main"));
+new ResizeObserver(() => { if (moOn()) moFit(); czPaint(); }).observe(document.querySelector(".main"));
+// PTO-539 (Lief, chat 105): a theme's caption under the month is cut, with an ellipsis, past about 25% more than the width of the heading "December 2027" (130%, so his
+// example, Merian's "Convolvulus and Metamorphosis" at 125.2%, shows whole); themes.tsv's captions are short enough not to be cut
+function capFit() { const t = document.querySelector("#year .month .mt"); if (!t) return; const c = t.cloneNode(false); c.innerHTML = `${MNAMES[11]} <span class="my">2027</span>`;
+  c.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap"; t.parentNode.appendChild(c); const w = c.getBoundingClientRect().width; c.remove();
+  if (w) $("year").style.setProperty("--capw", Math.round(w * 1.3) + "px"); }
 $("vw-cal").addEventListener("click", () => { if (YR.want) setYr(true); else setView(false); });   // Calendar comes back on the span last picked
 $("vw-tl").addEventListener("click", () => setView(true));
 { const v = $("tl-view"), onBar = e => { const q = v.getBoundingClientRect(); return e.clientY > q.top + v.clientTop + v.clientHeight - TL_PB || e.clientX >= q.left + v.clientLeft + v.clientWidth; }, px = e => e.clientX - v.getBoundingClientRect().left; let pend = null, drag = null, pin = null;
@@ -3075,7 +3083,7 @@ function paintArt() { const on = artOn(), B = document.body, t = ART.t || {}; B.
   if (on) { B.style.setProperty("--art", `url("${THEME_DIR}${t.img}")`); B.style.setProperty("--artpos", t.position); } else { B.style.removeProperty("--art"); B.style.removeProperty("--artpos"); }
   $("theme-v").textContent = ART.t ? ART.t.name : "Default";
   $("theme-dk").hidden = !ART.t || on; if (ART.t) $("theme-dk").textContent = `${ART.t.name} shows in ${ART.t.mode} mode. Your choice is kept for when you switch back.`;
-  for (const b of $("theme-g").querySelectorAll("button")) b.setAttribute("aria-checked", (b.dataset.id || null) === ART.id);
+  for (const b of $("theme-g").querySelectorAll("button")) b.setAttribute("aria-checked", b.dataset.id ? b.dataset.id === ART.id : !ART.id && (b.dataset.m === "dark") === isDark());
   if (on) B.style.setProperty("--artcap", JSON.stringify(ART.t.caption)); else B.style.removeProperty("--artcap"); }
 // PTO-312 (Lief, chat 103): a theme brings its mode: a light theme turns the page light (a dark theme, when there is one, the reverse)
 function setArt(id, keep = true) { ART.t = (META.themes || []).find(t => t.id === id) || null; ART.id = ART.t ? id : null;
@@ -3083,20 +3091,22 @@ function setArt(id, keep = true) { ART.t = (META.themes || []).find(t => t.id ==
   paintArt(); if (keep) try { localStorage.setItem(ART_KEY, ART.id || ""); } catch (e) {} }
 // PTO-528 (Lief, chat 104): Artwork: the theme's print at full strength, fixed over the calendar's pane at its size; shut by a click, Esc, the close button, a scroll, or the theme going
 function artOpen() { if (!artOn() || !ART.t.full) return; const q = document.querySelector(".main").getBoundingClientRect(), v = $("artv");
-  Object.assign(v.style, { left: q.left + "px", top: q.top + "px", width: q.width + "px", height: q.height + "px" }); $("artv-i").src = THEME_DIR + ART.t.full; $("artv-t").textContent = ART.t.caption; $("artv-c").textContent = `${ART.t.credit}. ${ART.t.license}.`;
+  Object.assign(v.style, { left: q.left + "px", top: q.top + "px", width: q.width + "px", height: q.height + "px" }); $("artv-i").src = THEME_DIR + ART.t.full; $("artv-t").textContent = ART.t.title || ART.t.caption; $("artv-c").textContent = `${ART.t.credit}. ${ART.t.license}.`;
   v.hidden = false; $("art-b").setAttribute("aria-expanded", "true"); $("artv-x").focus(); }
 function artShut() { if ($("artv").hidden) return; $("artv").hidden = true; $("art-b").setAttribute("aria-expanded", "false"); }
 $("art-b").addEventListener("click", artOpen); $("artv").addEventListener("click", artShut);
 document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !$("artv").hidden) { ev.preventDefault(); artShut(); $("art-b").focus(); } });
 addEventListener("scroll", artShut, { passive: true }); addEventListener("resize", artShut);
-// PTO-312 (Lief, chat 104): a tile is the name alone, no second line. PTO-535 (Lief, chat 105): Default (no theme) first, then the themes under Light and Dark
+// PTO-312 (Lief, chat 104): a tile is the name alone, no second line. PTO-535 (Lief, chat 105): the themes under Light and Dark. PTO-541 (chat 105): each opens
+// with its Default (no theme, that mode), offered always; choosing it clears the theme and sets the mode
 const thTile = t => `<button type="button" role="radio" data-id="${esc(t.id)}" aria-checked="false"><i style="background-image:url('${t.thumb}')"></i>${esc(t.name)}</button>`;
-$("theme-g").innerHTML = `<button type="button" role="radio" data-id="" aria-checked="true"><i></i>Default</button>`
-  + ["light", "dark"].map(m => { const ts = (META.themes || []).filter(t => t.mode === m);
-    return ts.length ? `<div class="divlab thm" role="presentation"><span>${m === "light" ? "Light" : "Dark"}</span></div>` + ts.map(thTile).join("") : ""; }).join("");
+$("theme-g").innerHTML = ["light", "dark"].map(m => `<div class="divlab thm" role="presentation"><span>${m === "light" ? "Light" : "Dark"}</span></div>`
+  + `<button type="button" role="radio" data-id="" data-m="${m}" aria-checked="false"><i class="th0${m === "dark" ? " dk" : ""}"></i>Default</button>`
+  + (META.themes || []).filter(t => t.mode === m).map(thTile).join("")).join("");
 // PTO-532 (Lief, chat 105): where the pictures come from, said in the pane
 $("theme-src").textContent = `A theme\u2019s picture loads from ${location.host || "this page\u2019s folder"} only when you choose it; the previews are part of the page. Nothing is sent.`;
-$("theme-g").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) setArt(b.dataset.id || null); });
+$("theme-g").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; setArt(b.dataset.id || null);
+  if (!b.dataset.id && (b.dataset.m === "dark") !== isDark()) $("theme").click(); });
 { let a = null; try { a = localStorage.getItem(ART_KEY); } catch (e) {} setArt(a, false); }
 // PTO-312: About credits each theme's picture (themes.tsv: credit, source, license). PTO-535 (Lief, chat 105): in a fold of its own, Theme Licenses, closed at first
 $("about-art").innerHTML = (META.themes || []).map(t => `<li><b>${esc(t.name)}</b>: ${esc(t.credit)} (<a href="${esc(t.source)}" target="_blank" rel="noopener">${esc(t.source.replace(/^https?:\/\//, ""))}</a>), ${esc(t.license)}.</li>`).join("");
