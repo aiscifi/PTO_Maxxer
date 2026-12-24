@@ -36,7 +36,7 @@ history (git, `decisions/`, `docs/page-notes.md`), no row statuses (`python3 too
 - 2.3P (chat 101): the first blog post is live at /blog (PTO-512, PTO-507 done); PTO-513's list is approved (`docs/launch/similar-sites.md`); notes to write. His review: `docs/launch/drafts.md` (three posts, Show HN, Axios and press pitches); the Axios pitch goes first, this
   week. The 2.3P rows (promotion, 503 to 516) run beside 2.1; the 2.1 rows wait on his order. Deploy only when he says deploy. Cloudflare as set in PTO-029 (chat 77), NEL off since chat 99.
 
-- Chat 108: PTO-572 built at v2.1.u, waiting on his check. Chat 109: v2.1.t validated, not deployed; PTO-545's check under way. Blog/FAQ side rails on his word. A new blog post: `build/static/blog.html` comment (PTO-562); `docs/page-notes.md` v2.1.q to v2.1.s.
+- Chat 108: PTO-572 built at v2.1.u, waiting on his check. Chat 109: v2.1.t validated, not deployed; PTO-545 done at 179b258 (Privacy: controller, legal bases, Cloudflare and Google as recipients, DPF transfers, retention, rights, CCPA not applicable, DNT/GPC), live with the next deploy, for his review. Blog/FAQ side rails on his word. A new blog post: `build/static/blog.html` comment (PTO-562); `docs/page-notes.md` v2.1.q to v2.1.s.
 
 ## Known gaps
 
