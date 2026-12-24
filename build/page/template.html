@@ -918,9 +918,9 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
   body.printreq #reqwin::backdrop { display: none; }   /* PTO-329 (Lief, chat 76): the window's dimmed backdrop printed as a grey box under the text on iPhone Safari */
   body.printreq .win-h, body.printreq .win-f, body.printreq .rqt { display: none; }
   body.printreq[data-ps="hr"] #reqwin section:not([data-s="hr"]), body.printreq[data-ps="me"] #reqwin section:not([data-s="me"]), body.printreq[data-ps="cal"] #reqwin section:not([data-s="cal"]) { display: none !important; }
-  body.printreq[data-ps="cal"] .rqh { display: none; }
+  body.printreq[data-ps="cal"] .rqh, body.printreq[data-ps="me"] .rqh, body.printreq[data-ps="me"] .sumline, body.printreq[data-ps="me"] #req-me { display: none !important; }
   body.printreq .rqimg img { display: block; width: 100%; height: var(--prn-h, 10.95in); max-width: none; max-height: none; object-fit: contain; margin: 0; border: none; border-radius: 0; break-after: page; }   /* PTO-047: one picture a page; PTO-543 (chat 110): the whole sheet, no margin (@page set at print, prnPage) */
-  body.printreq .rqimg img:last-child { break-after: auto; } body.printreq .rqimg img + img { margin-top: 0; } body.printreq[data-ps="cal"] .win-b section { margin-top: 0; }   /* the window's 28px between sections pushed the first sheet onto a second page */
+  body.printreq .rqimg img:last-child { break-after: auto; } body.printreq .rqimg img + img { margin-top: 0; } body.printreq[data-ps="cal"] .win-b section, body.printreq[data-ps="me"] .win-b section { margin-top: 0; }   /* the window's 28px between sections pushed the first sheet onto a second page */
   body.printreq .sumline { background: none; box-shadow: none; padding: 0; color: #000; } body.printreq .sumline .l, body.printreq .sumline .sub { color: #000; }
   body.printreq .win-b { display: block; overflow: visible; padding: 0; }
   body.printreq .win-b section + section { margin-top: 28px; }
@@ -1740,7 +1740,7 @@ body.basic .prow, .prow[hidden] { display: none; }
 <dialog class="win rq" id="reqwin" aria-label="Print">
   <div class="win-b" id="reqwin-b">
     <section data-s="hr"><div class="rqh"><h3>HR Request</h3><span class="rqt"><button class="cmpb" id="req-copy-hr" type="button">Copy</button><button class="cmpb" id="req-print-hr" type="button">Print</button></span></div><pre id="req-hr"></pre></section>
-    <section data-s="me"><div class="rqh"><h3>Detailed Plan</h3><span class="rqt"><button class="cmpb" id="req-copy-me" type="button">Copy</button><button class="cmpb" id="req-print-me" type="button">Print</button></span></div><div class="sumline" id="sumline"></div><pre id="req-me"></pre></section>
+    <section data-s="me"><div class="rqh"><h3>Detailed Plan</h3><span class="rqt"><button class="cmpb" id="req-copy-me" type="button">Copy</button><button class="cmpb" id="req-print-me" type="button">Print</button></span></div><div class="sumline" id="sumline"></div><pre id="req-me" hidden></pre><div class="rqimg" id="req-me-img"></div></section>   <!-- PTO-150 (Lief, chat 111, mockup C2): the pages to print; the text stays for Copy -->
     <section data-s="cal"><div class="rqh"><h3 id="req-cal-h">Calendar</h3><span class="rqt"><button class="cmpb" id="req-save-cal" type="button" title="Save the picture as a PNG file">Save</button><button class="cmpb" id="req-share-cal" type="button" title="Send the picture with your device's share sheet" hidden>Share</button><button class="cmpb" id="req-print-cal" type="button">Print</button></span></div><div class="rqimg" id="req-cal"></div></section>   <!-- PTO-047 (Lief, chat 83) -->
   </div>
   <div class="win-f">
