@@ -919,7 +919,8 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
   body.printreq .win-h, body.printreq .win-f, body.printreq .rqt { display: none; }
   body.printreq[data-ps="hr"] #reqwin section:not([data-s="hr"]), body.printreq[data-ps="me"] #reqwin section:not([data-s="me"]), body.printreq[data-ps="cal"] #reqwin section:not([data-s="cal"]) { display: none !important; }
   body.printreq[data-ps="cal"] .rqh { display: none; }
-  body.printreq .rqimg img { display: block; width: auto; max-width: 100%; max-height: 9.6in; margin: 0 auto; border: none; break-after: page; }   /* PTO-047: one picture a page */
+  body.printreq .rqimg img { display: block; width: 100%; height: var(--prn-h, 10.95in); max-width: none; max-height: none; object-fit: contain; margin: 0; border: none; border-radius: 0; break-after: page; }   /* PTO-047: one picture a page; PTO-543 (chat 110): the whole sheet, no margin (@page set at print, prnPage) */
+  body.printreq .rqimg img:last-child { break-after: auto; } body.printreq .rqimg img + img { margin-top: 0; }
   body.printreq .sumline { background: none; box-shadow: none; padding: 0; color: #000; } body.printreq .sumline .l, body.printreq .sumline .sub { color: #000; }
   body.printreq .win-b { display: block; overflow: visible; padding: 0; }
   body.printreq .win-b section + section { margin-top: 28px; }
@@ -1418,9 +1419,8 @@ body.basic .prow, .prow[hidden] { display: none; }
         <div class="menu-l" role="menu" aria-label="Menu">
         <button type="button" role="menuitem" id="menu-save" aria-haspopup="dialog" title="Save your four plans and the theme to a file">Save</button>   <!-- PTO-523 (Lief, chat 101): Save As reads Save -->
         <button type="button" role="menuitem" id="menu-open" aria-haspopup="dialog" title="Open plans saved to a file; they replace the plans here">Open</button>
-        <button type="button" role="menuitem" id="menu-print" aria-expanded="false" aria-controls="menu-print-s" title="Print the HR request, the detailed plan or the calendar">Print</button>   <!-- PTO-543 (Lief, chats 106 and 109): a submenu under it (row 42, .msub); the full-year calendar only from PTO-400 (chat 87) until v2.1.y -->
+        <button type="button" role="menuitem" id="menu-print" aria-expanded="false" aria-controls="menu-print-s" title="Print the detailed plan or the calendar">Print</button>   <!-- PTO-543 (Lief, chats 106, 109 and 110): a submenu under it (row 42, .msub); HR Request left it at v2.1.27 (it prints from PTO Results); the full-year calendar only from PTO-400 (chat 87) until v2.1.y -->
         <div class="msub" id="menu-print-s" hidden>
-          <button type="button" role="menuitem" data-k="hr" aria-haspopup="dialog" title="The request to send your manager or HR">HR Request</button>
           <button type="button" role="menuitem" data-k="me" aria-haspopup="dialog" title="The plan, break by break, with its events">Detailed Plan</button>
           <button type="button" role="menuitem" data-span="1" aria-haspopup="dialog" title="The calendar, a month a page">Calendar: Month</button>
           <button type="button" role="menuitem" data-span="2" aria-haspopup="dialog" title="The calendar, two months a page">Calendar: 2 Months</button>

@@ -2748,7 +2748,10 @@ new MutationObserver(() => requestAnimationFrame(czMark)).observe($("year"), { c
 $("title-a").addEventListener("click", ev => { ev.preventDefault(); location.reload(); });   // PTO-401 (Lief, chat 87): reload where the page is served
 $("about-ver").textContent = BUILD;   // PTO-369 (Lief, chat 79): the version; PTO-561 (chat 107): beside About in the menu, as the theme beside Theme (in the About pane until v2.1.q)   // PTO-320: opens on PTO Request Details
 let REQ_FROM = null;
-const printOff = () => { document.body.classList.remove("printreq"); delete document.body.dataset.ps; };
+// PTO-543 (Lief, chat 110): the sheet for the browser's print: the calendar to the paper's edges (landscape at 2 and 3 Months), the texts inside half an inch
+const prnPage = k => { let e = $("prn-page"); if (!e) { e = document.createElement("style"); e.id = "prn-page"; document.head.appendChild(e); } const land = k === "cal" && prnLand(PRN.span);
+  e.textContent = k === "cal" ? `@page { size: letter ${land ? "landscape" : "portrait"}; margin: 0; } body.printreq { --prn-h: ${land ? "8.45in" : "10.95in"}; }` : "@page { size: letter; margin: 0.5in; }"; };
+const printOff = () => { document.body.classList.remove("printreq"); delete document.body.dataset.ps; $("prn-page")?.remove(); };
 $("reqwin").addEventListener("close", () => { printOff(); const f = REQ_FROM; REQ_FROM = null; if (f && f.isConnected && f.offsetParent !== null) f.focus(); else $("menu-b").focus(); });
 const closeReq = () => { const w = $("reqwin"); if (w.close) w.close(); else w.removeAttribute("open"); };
 $("reqwin-x").addEventListener("click", closeReq);
@@ -2765,7 +2768,7 @@ for (const k of Object.keys(SECT)) {
     // still prints the one text; it left 400 ms after the call until v0.8.72. Where no dialog opens (the Claude viewer) the PDF is built.
     const b = $(`req-print-${k}`); let fired = false; const mark = () => { fired = true; };
     window.addEventListener("beforeprint", mark, { once: true }); window.addEventListener("afterprint", printOff, { once: true });
-    document.body.classList.add("printreq"); document.body.dataset.ps = k;
+    document.body.classList.add("printreq"); document.body.dataset.ps = k; prnPage(k);
     try { window.print(); } catch (e) {}
     await new Promise(r => setTimeout(r, 400));
     window.removeEventListener("beforeprint", mark);
@@ -2807,16 +2810,16 @@ function loadPdfLib() {
 }
 async function printPdf(k) {
   try {
-    if (k === "cal") {   // PTO-047: one picture a page, inside half-inch margins; PTO-543: the pages of PRN.span (calPdf)
+    if (k === "cal") {   // PTO-047: one picture a page; PTO-543: the pages of PRN.span (calPdf), each the whole sheet
       const d = await calPdf(); if (!d) { reqMsg(noBreaks()); return; }
       await offer(`${SECT[k].file}-${shownYears().join("-")}${PRN.span === 12 ? "" : "-" + PRN.span + "mo"}.pdf`, d, "The print dialog isn't available here, so a PDF was saved. Open it to print.");
       return; }
-    const { jsPDF } = await loadPdfLib(), doc = new jsPDF({ unit: "pt", format: "letter" }); let y = 72;
+    const { jsPDF } = await loadPdfLib(), doc = new jsPDF({ unit: "pt", format: "letter" }); let y = 48;
     doc.setFontSize(11);
     for (const l of [SECT[k].head, "", ...SECT[k].lines()]) {
-      if (y > 720) { doc.addPage(); y = 72; }
+      if (y > 756) { doc.addPage(); y = 48; }
       doc.setFont("helvetica", l === SECT[k].head ? "bold" : "normal");
-      for (const w of l ? doc.splitTextToSize(latin1(l), 468) : [""]) { if (y > 720) { doc.addPage(); y = 72; } if (w) doc.text(w, 72, y); y += w ? 16 : 10; }   // PTO-245: a long line wraps inside the 1-inch margins
+      for (const w of l ? doc.splitTextToSize(latin1(l), 540) : [""]) { if (y > 756) { doc.addPage(); y = 48; } if (w) doc.text(w, 36, y); y += w ? 16 : 10; }   // PTO-245: a long line wraps inside the margins; PTO-543 (chat 110): half an inch (an inch until v2.1.27)
     }
     await offer(`${SECT[k].file}-${[...YF.sug].sort().join("-")}.pdf`, doc.output("arraybuffer"), "The print dialog isn't available here, so a PDF was saved. Open it to print.");
   } catch (e) { reqMsg("Couldn't print here. Use Copy."); }
@@ -2861,7 +2864,7 @@ for (const [id, k] of [["cal-ics", "ics"], ["cal-gcsv", "gcsv"]]) $(id).addEvent
 // PTO-543 (Lief, chats 106 and 109): Print is a submenu; the calendar prints at Month, 2 Months, 3 Months or 12 Months (PRN.span), a page each, the
 // months of a page in one column at the page's width; with a theme shown, its picture behind the days (PRN.art), drawn in the theme's colors as on screen.
 // A page of fewer than 12 months carries its own breaks and no year figures (invariant 18). Without the picture it is drawn light, as before.
-const PRN = { span: 12, art: true }, SPAN_LBL = { 1: "Month", 2: "2 Months", 3: "3 Months", 12: "12 Months" };
+const PRN = { span: 12, art: true }, SPAN_LBL = { 1: "Month", 2: "2 Months", 3: "3 Months", 12: "12 Months" }, prnLand = n => n === 2 || n === 3;   // PTO-543 (chat 110): 2 and 3 Months print landscape
 let ARTIMG = { src: null, p: null };
 function artImage() { if (!PRN.art || !artOn() || !ART.t.img) return Promise.resolve(null); const src = THEME_DIR + ART.t.img;   // the faded picture the pane shows, loaded once
   if (ARTIMG.src !== src) ARTIMG = { src, p: new Promise(ok => { const im = new Image(); im.onerror = () => ok(null);
@@ -2879,14 +2882,17 @@ function planCanvas(ys, o = {}) {
     const cs = getComputedStyle(root); for (const n of NAMES) tok[n] = cs.getPropertyValue(n).trim();
     if (was === undefined) delete root.dataset.theme; else root.dataset.theme = was; }
   const v = n => tok[n], FD = v("--f-display") || "sans-serif", FB = v("--f-body") || "sans-serif", FM = v("--f-data") || "monospace";
-  const big = span < 12, W = 1200, P = 48, G = big ? 36 : 40, CW = big ? 156 : 48, CH = { 1: 140, 2: 86, 3: 58, 12: 36 }[span], MT = big ? 34 : 28, MD = big ? 26 : 22, MW = CW * 7, MH = MT + MD + 6 * CH, X0 = (W - (big ? MW : 3 * MW + 2 * G)) / 2;
+  // PTO-543 (Lief, chat 110): every page fills its sheet: Month and 12 Months portrait, 2 and 3 Months landscape with the months side by side; no title or address on the page
+  const big = span < 12, land = prnLand(span), W = land ? 1600 : 1200, P = 28, G = 40, CW = { 1: 156, 2: 104, 3: 68, 12: 48 }[span], CH = { 1: 170, 2: 96, 3: 84, 12: 36 }[span], MT = big ? 34 : 28, MD = big ? 26 : 22, MW = CW * 7, MH = MT + MD + 6 * CH, X0 = (W - (big ? span * MW + (span - 1) * G : 3 * MW + 2 * G)) / 2;
   const brk = new Map(); for (const x of bl) for (let k = x.a; k <= x.b; k++) brk.set(k, x);
   const inYs = i => ys.includes(dateOf(i).getFullYear()), onPg = i => big ? i >= pa && i <= pb : inYs(i);
   const nPto = nd(ptoDays().filter(i => inShown(i) && inYs(i)).reduce((n, i) => n + dayFrac(i), 0)), offDays = bl.reduce((n, x) => n + (x.b - x.a + 1), 0);
   const md = i => { const d = dateOf(i); return `${MNAMES[d.getMonth()].slice(0, 3)} ${d.getDate()}`; };
-  const rows = Math.ceil(bl.length / 2), listH = bl.length ? 40 + rows * 46 : 0;
-  const H = big ? P + 40 + 30 + 28 + 8 + span * MH + (span - 1) * G + 24 + listH + 40 + P : P + 40 + 34 + 30 + 28 + ys.length * (34 + 4 * MH + 3 * G) + listH + 40 + P;
-  const S2 = 2, c = document.createElement("canvas"); c.width = W * S2; c.height = H * S2;
+  const rows = Math.ceil(bl.length / 2), listH = bl.length ? 12 + 40 + rows * 46 : 0;
+  const H = big ? P + 40 + 30 + 28 + 8 + MH + 24 + listH + P : P + 40 + 34 + 30 + 28 + ys.length * (8 + 34 + 4 * MH + 3 * G) + listH + P;
+  // the sheet's shape (Letter): the page is widened or lengthened to it, the drawing centered on it, the paper and the picture to its edges
+  const asp = land ? 11 / 8.5 : 8.5 / 11, WC = Math.max(W, Math.ceil(H * asp)), HC = Math.max(H, Math.ceil(W / asp)), ox = (WC - W) / 2, oy = (HC - H) / 2;
+  const S2 = 2, c = document.createElement("canvas"); c.width = WC * S2; c.height = HC * S2;
   const g = c.getContext("2d"); g.scale(S2, S2); g.textBaseline = "alphabetic";
   const nc = (() => { const q = document.createElement("canvas").getContext("2d"); return col => { q.fillStyle = "#000"; try { q.fillStyle = col; } catch (e) {} return q.fillStyle; }; })();
   const rgb = col => { col = nc(col); if (col[0] === "#") return [1, 3, 5].map(k => parseInt(col.slice(k, k + 2), 16)); return (col.match(/[\d.]+/g) || [0, 0, 0]).slice(0, 3).map(Number); };
@@ -2906,18 +2912,19 @@ function planCanvas(ys, o = {}) {
     g.strokeStyle = { pto: v("--pto"), part: v("--pto"), legal: v("--c-legal"), off: v("--off-hatch"), pre: v("--pre"), leave: v("--leave"), work: v("--line") }[k];
     g.lineWidth = k === "pre" || k === "leave" || k === "part" ? 2 : 1; rr(sx + .5, sy + .5, w - 1, h - 1, 4); g.stroke();
   }
-  g.fillStyle = img ? v("--paper") || v("--surface") : v("--surface"); g.fillRect(0, 0, W, H);
+  g.fillStyle = img ? v("--paper") || v("--surface") : v("--surface"); g.fillRect(0, 0, WC, HC);
   if (img) { const pos = (ART.t?.position || "center").split(/\s+/), at = (t, d) => t === "left" || t === "top" ? 0 : t === "right" || t === "bottom" ? 1 : /%$/.test(t || "") ? parseFloat(t) / 100 : d;   // cover, at the theme's position
-    const s = Math.max(W / img.naturalWidth, H / img.naturalHeight), dw = img.naturalWidth * s, dh = img.naturalHeight * s;
-    g.drawImage(img, (W - dw) * at(pos[0], .5), (H - dh) * at(pos[1], .5), dw, dh); }
-  const band = (y0, y1) => { if (!img) return; g.fillStyle = fade(v("--paper") || v("--surface"), .82); g.fillRect(0, y0, W, y1 - y0); };   // the heading and the breaks on the theme's paper, to be read over the picture
+    const s = Math.max(WC / img.naturalWidth, HC / img.naturalHeight), dw = img.naturalWidth * s, dh = img.naturalHeight * s;
+    g.drawImage(img, (WC - dw) * at(pos[0], .5), (HC - dh) * at(pos[1], .5), dw, dh); }
+  g.translate(ox, oy);
+  const band = (y0, y1) => { if (!img) return; if (y0 <= 0) y0 = -oy; if (y1 >= H) y1 = HC - oy; g.fillStyle = fade(v("--paper") || v("--surface"), .82); g.fillRect(-ox, y0, WC, y1 - y0); };   // the heading and the breaks on the theme's paper, to be read over the picture, edge to edge
   const pgName = big ? (span === 1 ? `${MNAMES[m0]} ${yr0}` : `${MNAMES[m0]} – ${MNAMES[m0 + span - 1]} ${yr0}`) : ys.join(" and ");
   const lg = [["pto", "PTO day"], ["legal", "Holiday"], ["off", "Day off"]];
   if ([...PART.keys()].some(i => !PTO.has(i) && inShown(i) && onPg(i))) lg.splice(1, 0, ["part", "Part-day PTO"]);
   if ([...PRE].some(i => inShown(i) && onPg(i))) lg.push(["pre", "Pre-approved"]); if ([...MAND].some(i => inShown(i) && onPg(i))) lg.push(["leave", "Leave/Shutdown"]); lg.push(["str", "Break"]);
   band(0, P + 40 + (big ? 0 : 34) + 30 + 14);
   let y = P + 30;
-  txt("PTO Maxxer", P, y, `700 30px ${FD}`, v("--ink")); txt(`${scnName(SCN.cur)} · ${pgName}`, W - P, y, `600 18px ${FB}`, v("--muted"), "right");
+  txt(pgName, P, y, `700 30px ${FD}`, v("--ink")); txt(scnName(SCN.cur), W - P, y, `600 18px ${FB}`, v("--muted"), "right");   // PTO-543 (chat 110): the page's months and the plan's name; PTO Maxxer and ptomaxxer.com left the page
   y += 40;
   if (!big) { const stats = [[nPto, nPto === 1 ? "PTO day used" : "PTO days used"], [offDays, offDays === 1 ? "day off" : "days off"], [bl.length, bl.length === 1 ? "break" : "breaks"], [mult(offDays, nPto), "per PTO day"]];
     let x = P; for (const [n, l] of stats) { txt(String(n), x, y, `600 24px ${FM}`, v("--ink")); x += g.measureText(String(n)).width + 8; txt(l, x, y, `500 15px ${FB}`, v("--muted")); x += g.measureText(l).width + 28; }
@@ -2938,7 +2945,7 @@ function planCanvas(ys, o = {}) {
       const hol = fH && holAt(i); if (hol) { g.font = `600 ${fH}px ${FB}`; let t = occName(hol.name || hol.n || ""); while (t.length > 2 && g.measureText(t).width > w - 14) t = t.slice(0, -2) + "…"; txt(t, cx + 8, cy + h - 12, `600 ${fH}px ${FB}`, ink); }
       if (brk.has(i)) { const on = brk.get(i) === brk.get(i + 1) && col < 6 && d + 1 < n, sh = big ? 6 : 5; g.fillStyle = v("--streak"); rr(cx, cy + h - sh, on ? CW : w, sh, on ? [0, 0, 0, 4] : [0, 0, 4, 4]); g.fill(); }
     } };
-  if (big) { y += 8; for (const m of ms) { month(yr0, m, X0, y); y += MH + G; } y += 24 - G; }
+  if (big) { y += 8; ms.forEach((m, k) => month(yr0, m, X0 + k * (MW + G), y)); y += MH + 24; }   // side by side
   else for (const yr of ys) {
     y += 8; g.fillStyle = v("--line"); g.fillRect(P, y, W - 2 * P, 1); txt(String(yr), W / 2, y + 26, `600 15px ${FM}`, v("--ink"), "center"); y += 34;
     for (let m = 0; m < 12; m++) month(yr, m, X0 + (m % 3) * (MW + G), y + Math.floor(m / 3) * (MH + G));
@@ -2952,7 +2959,6 @@ function planCanvas(ys, o = {}) {
     g.font = `700 15px ${FB}`; let t = brkTitle(xb); while (t.length > 4 && g.measureText(t).width > LW - 16) t = t.slice(0, -2) + "…";
     txt(t, lx + 14, ly + 17, `700 15px ${FB}`, v("--ink"));
     txt(`${md(xb.a)} – ${md(xb.b)} · ${plural(xb.p.length, "PTO day")} · ${plural(nOff, "day")} off`, lx + 14, ly + 36, `500 13px ${FB}`, v("--muted")); });
-  txt("ptomaxxer.com", W - P, H - P + 8, `600 13px ${FM}`, v("--muted"), "right");
   return c;
 }
 const shownYears = () => YEARS.filter(y => YF.sug.has(y));
@@ -2964,10 +2970,10 @@ async function planImage(ys = shownYears(), o = {}) { try { await document.fonts
 const calStem = () => `PTO Maxxer ${scnName(SCN.cur)} ${shownYears().join("-")}${PRN.span === 12 ? "" : " " + SPAN_LBL[PRN.span]}`.replace(/[^\p{L}\p{N} ._-]/gu, "").replace(/ {2,}/g, " ");
 const imgName = () => calStem() + ".png";
 const noBreaks = () => `No breaks in ${shownYears().join(" and ")} to show.`;
-// PTO-543: every page of the span, one to a sheet of Letter inside half-inch margins (the Print button's PDF, and Save and Share below 12 months)
-async function calPdf() { const { jsPDF } = await loadPdfLib(), doc = new jsPDF({ unit: "pt", format: "letter" }); try { await document.fonts.ready; } catch (e) {}
+// PTO-543: every page of the span, one to a sheet of Letter, to its edges (the Print button's PDF, and Save and Share below 12 months)
+async function calPdf() { const land = prnLand(PRN.span), PW = land ? 792 : 612, PH = land ? 612 : 792, { jsPDF } = await loadPdfLib(), doc = new jsPDF({ unit: "pt", format: "letter", orientation: land ? "landscape" : "portrait" }); try { await document.fonts.ready; } catch (e) {}
   const img = await artImage(), cs = printPages().map(p => planCanvas(p.ys, { ...p, img })).filter(Boolean); if (!cs.length) return null;
-  cs.forEach((c, n) => { if (n) doc.addPage(); const f = Math.min(540 / c.width, 720 / c.height), w = c.width * f, h = c.height * f; doc.addImage(img ? c.toDataURL("image/jpeg", .82) : c, img ? "JPEG" : "PNG", (612 - w) / 2, 36, w, h, undefined, "FAST"); });   // a page with the picture as JPEG, without it a deflated PNG (24.6 MB the year page uncompressed until v2.1.x)
+  cs.forEach((c, n) => { if (n) doc.addPage("letter", land ? "landscape" : "portrait"); const f = Math.min(PW / c.width, PH / c.height), w = c.width * f, h = c.height * f; doc.addImage(img ? c.toDataURL("image/jpeg", .82) : c, img ? "JPEG" : "PNG", (PW - w) / 2, (PH - h) / 2, w, h, undefined, "FAST"); });   // PTO-543 (chat 110): the whole sheet, no margin   // a page with the picture as JPEG, without it a deflated PNG (24.6 MB the year page uncompressed until v2.1.x)
   return doc.output("arraybuffer"); }
 // The window's pictures, one a page; redrawn each time the window opens on Calendar or its Artwork is turned.
 async function fillCal() { const box = $("req-cal"), tk = fillCal.n = (fillCal.n || 0) + 1;   // a newer opening wins over one still drawing
