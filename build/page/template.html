@@ -1243,6 +1243,15 @@ body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.
 .strip .mpills button[data-arm] { height: 28px; border-radius: var(--r); font: 600 12px var(--f-body); } .strip .mpills button.swap { align-content: center; }
 .strip :is(.spills, .mpills) button:not([data-arm]):hover:not(:disabled), .strip .aunr :is(.auny, output):hover { background: var(--bg); color: var(--ink); }
 .strip :is(.spills, .mpills) button[aria-pressed="true"]:not([data-arm]), .strip .aunr :is(.auny, output).on { background: var(--pick); border-color: var(--line); color: var(--ink); font-weight: 700; box-shadow: none; }
+/* PTO-575 (Lief, chat 109): no oval pills anywhere. The Timeline's plan and zoom pills take the drops' squared box; every other pill-shaped
+   control or badge (the Resets, PTO and Recurring on a row, the Events picker, its Default, a tag, a highlighted row) keeps its size and face
+   and takes the --r corner. Circles stay round: the calendar's zoom, the close mark, swatches, dots. Round (999px) until v2.1.x */
+.ypills:not(.calz) button { box-sizing: border-box; height: 28px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--muted); font: 600 12px var(--f-body); box-shadow: none; }
+.ypills:not(.calz) button:hover { background: var(--bg); color: var(--ink); }
+.ypills:not(.calz) button[aria-pressed="true"] { background: var(--pick); border-color: var(--line); color: var(--ink); font-weight: 700; box-shadow: none; }
+:is(.sdef, .plist .rep, .plist .ptoadd, .mlist .ptoadd, .sel-list.in-tree .stf .stp, .node .st, .node .clr, .sel-list .chg, .sel-list.in-tree .row, .tag, .evs li) { border-radius: var(--r); }
+/* PTO-575 (Lief, chat 109): no lines either side of a lone fold's name (the year's holidays, Days to Use); the name stays centered */
+.strip #legal .lfold > .divlab, .strip #auf > .divlab { justify-content: center; } .strip #legal .lfold > .divlab::before, .strip #legal .lfold > .divlab::after, .strip #auf > .divlab::before, .strip #auf > .divlab::after { display: none; }
 #acr-acc.off .acr-first { opacity: .55; }   /* PTO-390: shown while accrual is off, muted */
 /* PTO-390: the PTO Accruals drop holds the panel's rows as Advanced drew them */
 /* The header: Country, between the title and Compare (the state field beside it until v2.0.r, PTO-415) */
