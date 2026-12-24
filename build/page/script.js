@@ -2862,11 +2862,11 @@ for (const [id, k] of [["cal-ics", "ics"], ["cal-gcsv", "gcsv"]]) $(id).addEvent
 // the figures and the breaks under them. Drawn light, a page to print. One picture a year in the window and on paper; Save and Share
 // take every year shown in one. Drawn in the browser; it leaves only as the file saved or the share the user picks.
 // PTO-543 (Lief, chats 106 and 109): Print is a submenu; the calendar prints at Month, 2 Months, 3 Months or 12 Months (PRN.span), a page each, the
-// months of a page in one column at the page's width; with a theme shown, its picture behind the days (PRN.art), drawn in the theme's colors as on screen.
-// A page of fewer than 12 months carries its own breaks and no year figures (invariant 18). Without the picture it is drawn light, as before.
-const PRN = { span: 12, art: true }, SPAN_LBL = { 1: "Month", 2: "2 Months", 3: "3 Months", 12: "12 Months" }, prnLand = n => n === 2 || n === 3;   // PTO-543 (chat 110): 2 and 3 Months print landscape
+// months of a page in one column at the page's width; with a theme shown, its picture behind the days, drawn in the theme's colors as on screen.
+// A page of fewer than 12 months carries its own breaks and no year figures (invariant 18). PTO-583 (Lief, chat 111): no Artwork toggle; the print is the page's look when printed (Default dark prints dark).
+const PRN = { span: 12 }, SPAN_LBL = { 1: "Month", 2: "2 Months", 3: "3 Months", 12: "12 Months" }, prnLand = n => n === 2 || n === 3;   // PTO-543 (chat 110): 2 and 3 Months print landscape
 const ARTIMG = {};
-function artImage(port = false) { const f = ART.t && (port ? ART.t.pimg : ART.t.img); if (!PRN.art || !artOn() || !f) return Promise.resolve(null); const src = THEME_DIR + f;   // the faded picture the pane shows, loaded once
+function artImage(port = false) { const f = ART.t && (port ? ART.t.pimg : ART.t.img); if (!artOn() || !f) return Promise.resolve(null); const src = THEME_DIR + f;   // the faded picture the pane shows, loaded once
   if (ARTIMG[src]) return ARTIMG[src];   // PTO-579 (Lief, chat 112): and the portrait picture, for a page taller than wide
   return ARTIMG[src] = new Promise(ok => { const im = new Image(); im.onerror = () => ok(null);
     im.onload = () => { try { const t = document.createElement("canvas").getContext("2d"); t.drawImage(im, 0, 0, 1, 1); t.getImageData(0, 0, 1, 1); ok(im); } catch (e) { ok(null); } };   // a picture the browser will not let the page read back is left out
@@ -2876,11 +2876,8 @@ function planCanvas(ys, o = {}) {
   const pa = dayIndex(yr0, m0, 1), pb = dayIndex(yr0, m0 + span - 1, new Date(yr0, m0 + span, 0).getDate());   // a page of fewer than 12 months: its first and last day
   const yrBl = shownBreaks().filter(x => ys.includes(dateOf(x.a).getFullYear())); if (!yrBl.length) return null;
   const bl = span === 12 ? yrBl : shownBreaks().filter(x => x.b >= pa && x.a <= pb), img = o.img || null;
-  const root = document.documentElement, tok = {}, NAMES = ["--f-display", "--f-body", "--f-data", "--surface", "--paper", "--ink", "--muted", "--line", "--off", "--off-hatch", "--pto", "--pto-ink", "--c-legal", "--legal-ink", "--pre", "--leave", "--streak", "--a-day", "--a-hol", "--a-pto", "--a-off", "--a-hatch"];
-  if (img) { const cs = getComputedStyle(document.body); for (const n of NAMES) tok[n] = cs.getPropertyValue(n).trim(); }   // PTO-543: the theme's own tokens, in its mode
-  else { const was = root.dataset.theme; root.dataset.theme = "light";   // read the light tokens, then put the theme back before a frame is drawn
-    const cs = getComputedStyle(root); for (const n of NAMES) tok[n] = cs.getPropertyValue(n).trim();
-    if (was === undefined) delete root.dataset.theme; else root.dataset.theme = was; }
+  const tok = {}, NAMES = ["--f-display", "--f-body", "--f-data", "--surface", "--paper", "--ink", "--muted", "--line", "--off", "--off-hatch", "--pto", "--pto-ink", "--c-legal", "--legal-ink", "--pre", "--leave", "--streak", "--a-day", "--a-hol", "--a-pto", "--a-off", "--a-hatch"];
+  { const cs = getComputedStyle(document.body); for (const n of NAMES) tok[n] = cs.getPropertyValue(n).trim(); }   // PTO-543, PTO-583: the page's own tokens, in its mode (light tokens where no picture showed, through v2.1.29)
   const v = n => tok[n], FD = v("--f-display") || "sans-serif", FB = v("--f-body") || "sans-serif", FM = v("--f-data") || "monospace";
   // PTO-543 (Lief, chat 110): every page fills its sheet: Month and 12 Months portrait, 2 and 3 Months landscape with the months side by side; no title or address on the page
   const big = span < 12, land = prnLand(span), W = land ? 1600 : 1200, P = 28, G = 40, CW = { 1: 156, 2: 104, 3: 68, 12: 48 }[span], MT = big ? 34 : 28, MD = big ? 26 : 22, MW = CW * 7, X0 = (W - (big ? span * MW + (span - 1) * G : 3 * MW + 2 * G)) / 2;
@@ -2977,11 +2974,10 @@ async function calPdf() { const land = prnLand(PRN.span), PW = land ? 792 : 612,
   const img = await artImage(), pimg = await artImage(true), cs = printPages().map(p => planCanvas(p.ys, { ...p, img, pimg })).filter(Boolean); if (!cs.length) return null;
   cs.forEach((c, n) => { if (n) doc.addPage("letter", land ? "landscape" : "portrait"); const f = Math.min(PW / c.width, PH / c.height), w = c.width * f, h = c.height * f; doc.addImage(img ? c.toDataURL("image/jpeg", .82) : c, img ? "JPEG" : "PNG", (PW - w) / 2, (PH - h) / 2, w, h, undefined, "FAST"); });   // PTO-543 (chat 110): the whole sheet, no margin   // a page with the picture as JPEG, without it a deflated PNG (24.6 MB the year page uncompressed until v2.1.x)
   return doc.output("arraybuffer"); }
-// The window's pictures, one a page; redrawn each time the window opens on Calendar or its Artwork is turned.
+// The window's pictures, one a page; redrawn each time the window opens on Calendar.
 async function fillCal() { const box = $("req-cal"), tk = fillCal.n = (fillCal.n || 0) + 1;   // a newer opening wins over one still drawing
   for (const im of box.querySelectorAll("img")) URL.revokeObjectURL(im.src); box.textContent = "";
   $("req-cal-h").textContent = `Calendar: ${SPAN_LBL[PRN.span]}`;
-  const ab = $("req-art-cal"); ab.hidden = !artOn(); ab.setAttribute("aria-pressed", String(PRN.art)); if (artOn()) ab.title = `${PRN.art ? "Print without" : "Print with"} ${ART.t.name}\u2019s picture behind the days`;
   $("req-save-cal").title = PRN.span === 12 ? "Save the picture as a PNG file" : "Save the pages as a PDF file";
   try { await document.fonts.ready; } catch (e) {} if (tk !== fillCal.n) return;
   const pg = printPages(), any = pg.length > 0;
@@ -2989,7 +2985,6 @@ async function fillCal() { const box = $("req-cal"), tk = fillCal.n = (fillCal.n
   if (!any) { const q = document.createElement("pre"); q.textContent = noBreaks(); box.append(q); return; }
   for (const p of pg) { const b = await planImage(p.ys, p); if (tk !== fillCal.n) return; if (!b) continue; const im = new Image(); im.src = URL.createObjectURL(b);
     im.alt = `Calendar of ${scnName(SCN.cur)}, ${p.span ? (p.span === 1 ? MNAMES[p.m0] : `${MNAMES[p.m0]} to ${MNAMES[p.m0 + p.span - 1]}`) + " " : ""}${p.ys[0]}: its PTO days, holidays and breaks`; box.append(im); } }
-$("req-art-cal").addEventListener("click", () => { PRN.art = !PRN.art; fillCal(); });
 // Save and Share: the picture at 12 months; below it, the pages as one PDF
 const calFileOf = async () => { if (PRN.span === 12) { const b = await planImage(); return b && { name: imgName(), data: await b.arrayBuffer(), type: "image/png" }; }
   const d = await calPdf(); return d && { name: calStem() + ".pdf", data: d, type: "application/pdf" }; };
