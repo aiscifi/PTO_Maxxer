@@ -2865,12 +2865,12 @@ for (const [id, k] of [["cal-ics", "ics"], ["cal-gcsv", "gcsv"]]) $(id).addEvent
 // months of a page in one column at the page's width; with a theme shown, its picture behind the days (PRN.art), drawn in the theme's colors as on screen.
 // A page of fewer than 12 months carries its own breaks and no year figures (invariant 18). Without the picture it is drawn light, as before.
 const PRN = { span: 12, art: true }, SPAN_LBL = { 1: "Month", 2: "2 Months", 3: "3 Months", 12: "12 Months" }, prnLand = n => n === 2 || n === 3;   // PTO-543 (chat 110): 2 and 3 Months print landscape
-let ARTIMG = { src: null, p: null };
-function artImage() { if (!PRN.art || !artOn() || !ART.t.img) return Promise.resolve(null); const src = THEME_DIR + ART.t.img;   // the faded picture the pane shows, loaded once
-  if (ARTIMG.src !== src) ARTIMG = { src, p: new Promise(ok => { const im = new Image(); im.onerror = () => ok(null);
+const ARTIMG = {};
+function artImage(port = false) { const f = ART.t && (port ? ART.t.pimg : ART.t.img); if (!PRN.art || !artOn() || !f) return Promise.resolve(null); const src = THEME_DIR + f;   // the faded picture the pane shows, loaded once
+  if (ARTIMG[src]) return ARTIMG[src];   // PTO-579 (Lief, chat 112): and the portrait picture, for a page taller than wide
+  return ARTIMG[src] = new Promise(ok => { const im = new Image(); im.onerror = () => ok(null);
     im.onload = () => { try { const t = document.createElement("canvas").getContext("2d"); t.drawImage(im, 0, 0, 1, 1); t.getImageData(0, 0, 1, 1); ok(im); } catch (e) { ok(null); } };   // a picture the browser will not let the page read back is left out
-    im.src = src; }) };
-  return ARTIMG.p; }
+    im.src = src; }); }
 function planCanvas(ys, o = {}) {
   const span = o.span || 12, m0 = span === 12 ? 0 : o.m0 || 0, ms = Array.from({ length: span }, (_, k) => m0 + k), yr0 = ys[0];
   const pa = dayIndex(yr0, m0, 1), pb = dayIndex(yr0, m0 + span - 1, new Date(yr0, m0 + span, 0).getDate());   // a page of fewer than 12 months: its first and last day
@@ -2914,9 +2914,10 @@ function planCanvas(ys, o = {}) {
     g.lineWidth = k === "pre" || k === "leave" || k === "part" ? 2 : 1; rr(sx + .5, sy + .5, w - 1, h - 1, 4); g.stroke();
   }
   g.fillStyle = img ? v("--paper") || v("--surface") : v("--surface"); g.fillRect(0, 0, WC, HC);
-  if (img) { const pos = (ART.t?.position || "center").split(/\s+/), at = (t, d) => t === "left" || t === "top" ? 0 : t === "right" || t === "bottom" ? 1 : /%$/.test(t || "") ? parseFloat(t) / 100 : d;   // cover, at the theme's position
-    const s = Math.max(WC / img.naturalWidth, HC / img.naturalHeight), dw = img.naturalWidth * s, dh = img.naturalHeight * s;
-    g.drawImage(img, (WC - dw) * at(pos[0], .5), (HC - dh) * at(pos[1], .5), dw, dh); }
+  const port = img && o.pimg && HC > WC, pic = port ? o.pimg : img;   // PTO-579: a page taller than wide takes the portrait picture, when the theme has one
+  if (img) { const pos = ((port ? ART.t?.pposition : ART.t?.position) || "center").split(/\s+/), at = (t, d) => t === "left" || t === "top" ? 0 : t === "right" || t === "bottom" ? 1 : /%$/.test(t || "") ? parseFloat(t) / 100 : d;   // cover, at the theme's position
+    const s = Math.max(WC / pic.naturalWidth, HC / pic.naturalHeight), dw = pic.naturalWidth * s, dh = pic.naturalHeight * s;
+    g.drawImage(pic, (WC - dw) * at(pos[0], .5), (HC - dh) * at(pos[1], .5), dw, dh); }
   g.translate(ox, oy);
   const band = (y0, y1) => { if (!img) return; if (y0 <= 0) y0 = -oy; if (y1 >= H) y1 = HC - oy; g.fillStyle = fade(v("--paper") || v("--surface"), .82); g.fillRect(-ox, y0, WC, y1 - y0); };   // the heading and the breaks on the theme's paper, to be read over the picture, edge to edge
   const pgName = big ? (span === 1 ? `${MNAMES[m0]} ${yr0}` : `${MNAMES[m0]} – ${MNAMES[m0 + span - 1]} ${yr0}`) : ys.join(" and ");
@@ -2967,13 +2968,13 @@ const shownYears = () => YEARS.filter(y => YF.sug.has(y));
 const printPages = () => shownYears().filter(yr => shownBreaks().some(x => dateOf(x.a).getFullYear() === yr))
   .flatMap(yr => PRN.span === 12 ? [{ ys: [yr] }] : Array.from({ length: 12 / PRN.span }, (_, k) => ({ ys: [yr], span: PRN.span, m0: k * PRN.span })));
 async function planImage(ys = shownYears(), o = {}) { try { await document.fonts.ready; } catch (e) {}
-  const c = planCanvas(ys, { ...o, img: await artImage() }); return c ? new Promise(ok => c.toBlob(b => ok(b), "image/png")) : null; }
+  const c = planCanvas(ys, { ...o, img: await artImage(), pimg: await artImage(true) }); return c ? new Promise(ok => c.toBlob(b => ok(b), "image/png")) : null; }
 const calStem = () => `PTO Maxxer ${scnName(SCN.cur)} ${shownYears().join("-")}${PRN.span === 12 ? "" : " " + SPAN_LBL[PRN.span]}`.replace(/[^\p{L}\p{N} ._-]/gu, "").replace(/ {2,}/g, " ");
 const imgName = () => calStem() + ".png";
 const noBreaks = () => `No breaks in ${shownYears().join(" and ")} to show.`;
 // PTO-543: every page of the span, one to a sheet of Letter, to its edges (the Print button's PDF, and Save and Share below 12 months)
 async function calPdf() { const land = prnLand(PRN.span), PW = land ? 792 : 612, PH = land ? 612 : 792, { jsPDF } = await loadPdfLib(), doc = new jsPDF({ unit: "pt", format: "letter", orientation: land ? "landscape" : "portrait" }); try { await document.fonts.ready; } catch (e) {}
-  const img = await artImage(), cs = printPages().map(p => planCanvas(p.ys, { ...p, img })).filter(Boolean); if (!cs.length) return null;
+  const img = await artImage(), pimg = await artImage(true), cs = printPages().map(p => planCanvas(p.ys, { ...p, img, pimg })).filter(Boolean); if (!cs.length) return null;
   cs.forEach((c, n) => { if (n) doc.addPage("letter", land ? "landscape" : "portrait"); const f = Math.min(PW / c.width, PH / c.height), w = c.width * f, h = c.height * f; doc.addImage(img ? c.toDataURL("image/jpeg", .82) : c, img ? "JPEG" : "PNG", (PW - w) / 2, (PH - h) / 2, w, h, undefined, "FAST"); });   // PTO-543 (chat 110): the whole sheet, no margin   // a page with the picture as JPEG, without it a deflated PNG (24.6 MB the year page uncompressed until v2.1.x)
   return doc.output("arraybuffer"); }
 // The window's pictures, one a page; redrawn each time the window opens on Calendar or its Artwork is turned.
@@ -3138,10 +3139,16 @@ function paintArt() { const on = artOn(), B = document.body, t = ART.t || {}; B.
   for (const k of [...ART_TOK, ...ART_MIX]) { const v = "--" + k.replace("_", "-"); if (on && t[k]) B.style.setProperty(v, t[k]); else B.style.removeProperty(v); }
   if (on && t.fiber) B.style.setProperty("--fiber", fiberOf(t.fiber)); else B.style.removeProperty("--fiber");
   if (on) { B.style.setProperty("--art", `url("${THEME_DIR}${t.img}")`); B.style.setProperty("--artpos", t.position); } else { B.style.removeProperty("--art"); B.style.removeProperty("--artpos"); }
+  if (on && t.pimg) { B.style.setProperty("--artp", `url("${THEME_DIR}${t.pimg}")`); B.style.setProperty("--artpp", t.pposition || "center"); } else { B.style.removeProperty("--artp"); B.style.removeProperty("--artpp"); }
+  artTall();
+  if (!on || $("artv-i").dataset.id !== t.id) { $("artv-i").removeAttribute("src"); delete $("artv-i").dataset.id; }   // PTO-581 (Lief, chat 112): no earlier theme's print left to show first
   $("theme-v").textContent = ART.t ? ART.t.name : "Default";
   $("theme-dk").hidden = !ART.t || on; if (ART.t) $("theme-dk").textContent = `${ART.t.name} shows in ${ART.t.mode} mode. Your choice is kept for when you switch back.`;
   for (const b of $("theme-g").querySelectorAll("button")) b.setAttribute("aria-checked", b.dataset.id ? b.dataset.id === ART.id : !ART.id && (b.dataset.m === "dark") === isDark());
   if (on) B.style.setProperty("--artcap", JSON.stringify(ART.t.caption)); else B.style.removeProperty("--artcap"); }
+// PTO-579 (Lief, chat 112): the portrait picture while the calendar's pane is taller than wide (body.artp), the landscape picture otherwise
+function artTall() { const m = document.querySelector(".main"); document.body.classList.toggle("artp", !!(m && artOn() && ART.t.pimg && m.clientHeight > m.clientWidth)); }
+if (window.ResizeObserver) new ResizeObserver(artTall).observe(document.querySelector(".main"));
 // PTO-312 (Lief, chat 103): a theme brings its mode: a light theme turns the page light (a dark theme, when there is one, the reverse)
 function setArt(id, keep = true) { ART.t = (META.themes || []).find(t => t.id === id) || null; ART.id = ART.t ? id : null;
   if (ART.t && (ART.t.mode === "dark") !== isDark()) { ROOT.dataset.theme = ART.t.mode; paintTheme(); }
@@ -3149,7 +3156,7 @@ function setArt(id, keep = true) { ART.t = (META.themes || []).find(t => t.id ==
 // PTO-528 (Lief, chat 104): Artwork: the theme's print at full strength, fixed over the calendar's pane at its size; shut by a click, Esc, the close button, a scroll, or the theme going
 function artOpen() { if (!artOn() || !ART.t.full) return; const m = document.querySelector(".main"), q = m.getBoundingClientRect(), v = $("artv");   // PTO-568 (Lief, chat 109): the print at full strength (the full file), faded up in the background's framing
   clearTimeout(artOpen.t); Object.assign(v.style, { left: q.left + "px", top: q.top + "px", width: q.width + "px", height: q.height + "px", borderRadius: getComputedStyle(m).borderRadius });
-  $("artv-i").src = THEME_DIR + ART.t.full; $("artv-t").textContent = ART.t.title || ART.t.caption; $("artv-c").textContent = `${ART.t.credit}. ${ART.t.license}.`;
+  const im = $("artv-i"); if (im.dataset.id !== ART.t.id) { im.src = THEME_DIR + ART.t.full; im.dataset.id = ART.t.id; } $("artv-s").scrollTop = 0; $("artv-t").textContent = ART.t.title || ART.t.caption; $("artv-c").textContent = `${ART.t.credit}. ${ART.t.license}.`;
   v.hidden = false; void v.offsetWidth; v.classList.add("on"); $("art-b").setAttribute("aria-expanded", "true"); $("artv-x").focus(); }
 function artShut() { const v = $("artv"); if (v.hidden || !v.classList.contains("on")) return; v.classList.remove("on"); $("art-b").setAttribute("aria-expanded", "false");
   clearTimeout(artOpen.t); artOpen.t = setTimeout(() => { if (!v.classList.contains("on")) v.hidden = true; }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1000); }

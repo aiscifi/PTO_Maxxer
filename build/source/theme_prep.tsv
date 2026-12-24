@@ -1,16 +1,17 @@
-id	source	crop	sat	fade	paper	width	q	full_width	full_q	thumb	thumb_filter	rebuild
-hiroshige	https://openaccess-cdn.clevelandart.org/1985.317/1985.317_print.jpg	120 136 3280 2164	0.75	0.13	#f6f2e9	1800	62	900	35	img	0.55 10 0.8	no
-merian	https://openaccess-cdn.clevelandart.org/2019.9/2019.9_print.jpg	170 132 3249 2539	0.75	auto	#f4f3ec	1800	62	900	35	full		yes
-cliffs	https://images-assets.nasa.gov/image/carina_nebula/carina_nebula~orig.png		0.8	0.153	#0c1018	1800	62	900	40	full		yes
-delft	https://iiif.micr.io/llGDA/full/5000,/0/default.jpg	110 100 4900 2900	1.5	auto	#eff2f7	1800	62	900	38	full		yes
-hokusai	https://www.artic.edu/iiif/2/2fa24f36-cc26-41b6-4b49-12bba2a6c1c8/full/3000,/0/default.jpg	85 80 2915 1995	0.75	auto	#f6efe3	1800	62	900	38	full		yes
-earthset	https://images-assets.nasa.gov/image/art002e009289/art002e009289~orig.jpg		0.8	auto	#0b0d11	1800	62	900	40	full		yes
-falls	https://photos.smugmug.com/BestOf/i-Hmq64ST/1/MjfhjMpxmgwjvMcWQG8vxq2nDH4s3Mbs336rs7v7z/X3/9N2A7127-X3.jpg		0.8	auto	#f1f1f1	1800	62	900	38	full		yes
-platform	https://photos.smugmug.com/photos/i-tB3nKKf/0/KcdKwH2J8M8H6JHHdDJ37JxQ3GPSCjCWSwJ7tjKXj/O/i-tB3nKKf-O.jpg		0.8	auto	#f1f1f1	1800	62	900	38	full		yes
-winterstreet	https://photos.smugmug.com/photos/i-jwTrN6q/0/MpWNZcjDpP4bLQTkT9HpdxC58bSgNzq9GBpNpdd6D/X3/i-jwTrN6q-X3.jpg		0.8	auto	#f5f0ed	1800	62	900	38	full		yes
-nave	https://photos.smugmug.com/photos/i-vcCFr83/0/K5ks94Qh2ncFN4pb7NvFBn8LsBB7GQDHZ4C4HqtJH/X3/i-vcCFr83-X3.jpg		0.8	auto	#f4f1ee	1800	62	900	38	full		yes
-kandinsky	https://www.artic.edu/iiif/2/a45e5f55-d02b-ce98-8bab-3af549684f58/full/3000,/0/default.jpg	130 130 2870 2070	0.75	auto	#f6efe0	1800	62	900	38	full		yes
-vesuvius	https://openaccess-cdn.clevelandart.org/1949.541/1949.541_print.jpg	10 10 3390 2384	0.75	auto	#161313	1800	62	900	40	full		yes
-nightlights	https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001637/GSFC_20171208_Archive_e001637~orig.jpg		0.8	auto	#0b0b0c	1800	62	900	40	full		yes
-lightning	https://s3.amazonaws.com/s3-east-testmedia-noaa.woc.noaa.gov/dam/Photos/legacy/pl23_nssl0010.jpg	0 0 1808 1205	0.8	auto	#07080d	1800	62	900	40	full		yes
-aresix	https://images-assets.nasa.gov/image/KSC-2009-5857/KSC-2009-5857~orig.jpg		0.8	auto	#0a0a0c	1800	62	900	40	full		yes
+id	source	crop	sat	fade	paper	width	q	full_width	full_q	thumb	thumb_filter	rebuild	pcrop
+hiroshige	https://openaccess-cdn.clevelandart.org/1985.317/1985.317_print.jpg	120 136 3280 2164	0.75	0.13	#f6f2e9	1800	62	900	35	img	0.55 10 0.8	no	948 136 2300 2164
+merian	https://openaccess-cdn.clevelandart.org/2019.9/2019.9_print.jpg	170 132 3249 2539	0.75	0.172	#f4f3ec	1800	62	900	35	full		yes	755 132 2360 2539
+cliffs	https://images-assets.nasa.gov/image/carina_nebula/carina_nebula~orig.png		0.8	0.153	#0c1018	1800	62	900	40	full		yes	540 0 1312 1158
+delft	https://iiif.micr.io/llGDA/full/5000,/0/default.jpg	110 100 4900 2900	1.5	auto	#eff2f7	1800	62	900	38	full		yes	1715 100 3582 2900
+hokusai	https://www.artic.edu/iiif/2/2fa24f36-cc26-41b6-4b49-12bba2a6c1c8/full/3000,/0/default.jpg	85 80 2915 1995	0.75	auto	#f6efe3	1800	62	900	38	full		yes	835 80 2112 1995
+earthset	https://images-assets.nasa.gov/image/art002e009289/art002e009289~orig.jpg		0.8	auto	#0b0d11	1800	62	900	40	full		yes	1364 0 3839 3712
+falls	https://photos.smugmug.com/BestOf/i-Hmq64ST/1/MjfhjMpxmgwjvMcWQG8vxq2nDH4s3Mbs336rs7v7z/O/9N2A7127-O.jpg		0.8	0.119	#f1f1f1	1800	62	2400	80	full		yes	376 0 937 842
+platform	https://photos.smugmug.com/photos/i-tB3nKKf/0/KcdKwH2J8M8H6JHHdDJ37JxQ3GPSCjCWSwJ7tjKXj/O/i-tB3nKKf-O.jpg		0.8	0.119	#f1f1f1	1800	62	2400	80	full		yes	1050 0 2778 2592
+winterstreet	https://photos.smugmug.com/photos/i-jwTrN6q/0/MpWNZcjDpP4bLQTkT9HpdxC58bSgNzq9GBpNpdd6D/O/i-jwTrN6q-O.jpg		0.8	0.124	#f5f0ed	1800	62	2400	80	full		yes	120 0 829 1063
+nave	https://photos.smugmug.com/photos/i-vcCFr83/0/K5ks94Qh2ncFN4pb7NvFBn8LsBB7GQDHZ4C4HqtJH/O/i-vcCFr83-O.jpg		0.8	0.119	#f4f1ee	1800	62	2400	80	full		yes	592 0 1215 934
+kandinsky	https://www.artic.edu/iiif/2/a45e5f55-d02b-ce98-8bab-3af549684f58/full/3000,/0/default.jpg	130 130 2870 2070	0.75	0.149	#edcdc9	1800	62	900	38	full		yes	130 130 1423 2070
+vesuvius	https://openaccess-cdn.clevelandart.org/1949.541/1949.541_print.jpg	10 10 3390 2384	0.75	0.211	#161313	1800	62	900	40	full		yes	247 10 1830 2384
+nightlights	https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001637/GSFC_20171208_Archive_e001637~orig.jpg		0.8	auto	#0b0b0c	1800	62	900	40	full		yes	1008 0 1728 1080
+lightning	https://s3.amazonaws.com/s3-east-testmedia-noaa.woc.noaa.gov/dam/Photos/legacy/pl23_nssl0010.jpg	0 0 1808 1205	0.8	auto	#07080d	1800	62	900	40	full		yes	217 0 1020 1205
+aresix	https://images-assets.nasa.gov/image/KSC-2009-5857/KSC-2009-5857~orig.jpg		0.8	auto	#0a0a0c	1800	62	900	40	full		yes	720 0 2059 2008
+nightcity	docs/data-sources/themes/stocksnap-H01L2BILXC.jpg		0.8	auto	#0b0e14	1800	62	2400	70	full		yes	640 0 1785 1717
