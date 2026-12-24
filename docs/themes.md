@@ -24,7 +24,8 @@ A theme is data: one row of `build/source/themes.tsv`, one row of `build/source/
 ## Adding a theme (mechanical; one agent a theme)
 
 1. **Source (Lief picks).** CC0 or public domain, read from the source's own record, never a third-party site: Cleveland's Open
-   Access API (`share_license_status` CC0), The Met or Art Institute open access, NASA/STScI (public domain; not ESA's CC BY copies).
+   Access API (`share_license_status` CC0), The Met or Art Institute open access, the Rijksmuseum and the Biodiversity Heritage
+   Library (Public Domain Mark on their own records; PTO-572), NASA/STScI (public domain; not ESA's CC BY copies, nor NOIRLab's CC BY).
    Landscape (wider than 1.25:1) with open space for the grid; nothing violent or graphic.
 2. **Rows.** `themes.tsv`: id, name, kind, mode, caption (a short title), title (the full one), the three file names (`theme-<id>.webp`, `-full`, `-thumb`), position,
    paper, credit, source, license. `theme_prep.tsv`: the image's address, crop (x0 y0 x1 y1 in its pixels, empty for all of it),
