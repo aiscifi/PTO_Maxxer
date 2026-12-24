@@ -43,6 +43,9 @@ A theme is data: one row of `build/source/themes.tsv`, one row of `build/source/
 
 Agents return the files and rows; one chat commits them, so `themes.tsv` is not pushed from several places at once.
 
+The queue (PTO-576): `docs/theme-queue.tsv`, one line a picture. `queued` is approved for processing, `proposed` waits on Lief's pick;
+a line leaves the queue when its theme is committed. Lief's own photographs are CC0 on his word (the row names the chat).
+
 ## Hiroshige
 
 Its picture and print were made by hand in chats 103 and 104 and are kept (`rebuild no`); its prep row records those settings
