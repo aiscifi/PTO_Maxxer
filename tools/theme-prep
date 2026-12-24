@@ -5,6 +5,7 @@
                                  theme-<id>-full.webp (Artwork, full strength) and theme-<id>-thumb.webp (the Theme tile)
   tools/theme-prep derive <id> [--write]   print (or write into the row) the color columns for themes.tsv, worked out from the row's paper by the mode's reference
                                  (light: Hiroshige's row; dark: the page's dark palette), to paste and then adjust by eye
+  tools/theme-prep thumb [id]    remake the tile's thumbnail (200px, from the saved picture or print), one theme or all
   tools/theme-prep check [id]    contrast of every theme's text on its paper (fails under 4.5:1, WCAG AA) and of its text on
                                  the faded picture (reported, not failed: a judgment for the screenshots)
 
@@ -108,12 +109,8 @@ def prep(tid):
     from PIL import Image, ImageEnhance
     P, T = row('theme_prep.tsv', tid), row('themes.tsv', tid)
     if P['rebuild'] == 'no':   # the picture and the print are kept as made; only the tile's thumbnail is made, from the picture
-        img = Image.open(os.path.join(SRC, T['img'])).convert('RGB')
-        th = img.resize((320, round(320 * img.height / img.width)), Image.LANCZOS)
-        if P['thumb_filter'].strip():
-            th = css_filter(th, P['thumb_filter'])
-        th.save(os.path.join(SRC, T['thumb']), 'WEBP', quality=70, method=6)
-        print(f"{T['thumb']:32} {os.path.getsize(os.path.join(SRC, T['thumb'])) // 1024} KB  (picture and print kept: rebuild no)")
+        thumb(tid)
+        print('(picture and print kept: rebuild no)')
         return
     src = Image.open(fetch(P['source'])).convert('RGB')
     if P['crop'].strip():
@@ -139,13 +136,26 @@ def prep(tid):
     fw = int(P['full_width'])
     full = src.resize((fw, round(fw * src.height / src.width)), Image.LANCZOS)
     full.save(os.path.join(SRC, T['full']), 'WEBP', quality=int(P['full_q']), method=6)
-    th = (img if P['thumb'] == 'img' else full).resize((320, round(320 * src.height / src.width)), Image.LANCZOS)
-    if P['thumb_filter'].strip():
-        th = css_filter(th, P['thumb_filter'])
-    th.save(os.path.join(SRC, T['thumb']), 'WEBP', quality=70, method=6)
-    for k in ('img', 'full', 'thumb'):
+    thumb(tid)
+    for k in ('img', 'full'):
         print(f"{T[k]:32} {os.path.getsize(os.path.join(SRC, T[k])) // 1024} KB")
     print(f'fade {share}  (strength {strength(img, paper, T["mode"]):.4f})')
+
+
+# PTO-577 (Lief, chat 108: keep the page's weight down): the tile is 68px tall in the Theme pane, so its thumbnail, written into the
+# page, is 200px wide (about twice the tile's width, for sharp screens) at WebP quality 62; made from the saved picture or print
+THUMB_W, THUMB_Q = 200, 62
+
+
+def thumb(tid):
+    from PIL import Image
+    P, T = row('theme_prep.tsv', tid), row('themes.tsv', tid)
+    base = Image.open(os.path.join(SRC, T['img'] if P['thumb'] == 'img' else T['full'])).convert('RGB')
+    th = base.resize((THUMB_W, round(THUMB_W * base.height / base.width)), Image.LANCZOS)
+    if P['thumb_filter'].strip():
+        th = css_filter(th, P['thumb_filter'])
+    th.save(os.path.join(SRC, T['thumb']), 'WEBP', quality=THUMB_Q, method=6)
+    print(f"{T['thumb']:32} {os.path.getsize(os.path.join(SRC, T['thumb'])) / 1024:.1f} KB")
 
 
 # The references: each token's lightness offset from the paper and its saturation relative to the paper's, in HLS.
@@ -226,10 +236,13 @@ def check(only=None, quiet=False):
 
 if __name__ == '__main__':
     a = sys.argv[1:]
-    if not a or a[0] not in ('prep', 'derive', 'check'):
+    if not a or a[0] not in ('prep', 'derive', 'check', 'thumb'):
         sys.exit(__doc__)
     if a[0] == 'prep':
         prep(a[1])
+    elif a[0] == 'thumb':
+        for t in ([a[1]] if len(a) > 1 else [r['id'] for r in rows('themes.tsv')]):
+            thumb(t)
     elif a[0] == 'derive':
         derive(a[1], '--write' in a)
     else:
