@@ -40,7 +40,6 @@ If `add_repo` or the clone is refused, stop and tell Lief. Never work from the p
 - Auto-plan and the card functions are final for shipping. Do not propose changes to them; act only on what he reports:
   reproduce it (cards: real mouse clicks and hover), check it against `docs/pto-rules.md` (cards: section 8), state the
   rule and what would change, and build on his word.
-- All UI/UX work is 0.8. A UI observation made during 0.7 becomes a backlog row, not a build, unless he orders it.
 - The generated test sweep is not run or proposed before the public release; run it only when he asks. PTO-145: do not ask.
 
 ## Work
