@@ -31,6 +31,8 @@ A theme is data: one row of `build/source/themes.tsv`, one row of `build/source/
    paper, credit, source, license. `theme_prep.tsv`: the image's address, crop (x0 y0 x1 y1 in its pixels, empty for all of it),
    sat 0.75 to 0.8, fade `auto`, the same paper, 1800 and 62, 900 and 35 to 40, thumb `full`, rebuild `yes`.
    Paper: a light theme's is near the picture's ground, lightened; a dark theme's near its darkest sky.
+   Keep a dark paper near neutral: `derive` scales each color's saturation by the paper's, so a reddish near-black
+   (#040000) turns the ink pink (PTO-578).
 3. `tools/theme-prep prep <id>`: fetches, crops, fades to Hiroshige's strength (fade `auto`: the same contrast between the paper
    and the picture's 1st-percentile darkness, or 99th-percentile brightness in dark), writes the three files and reports sizes.
 4. `tools/theme-prep derive <id> --write`: the colors, from the paper by the mode's reference (light: Hiroshige's row; dark: the
