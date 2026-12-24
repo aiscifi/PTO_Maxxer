@@ -3092,12 +3092,14 @@ function setArt(id, keep = true) { ART.t = (META.themes || []).find(t => t.id ==
   if (ART.t && (ART.t.mode === "dark") !== isDark()) { ROOT.dataset.theme = ART.t.mode; paintTheme(); }
   paintArt(); if (keep) try { localStorage.setItem(ART_KEY, ART.id || ""); } catch (e) {} }
 // PTO-528 (Lief, chat 104): Artwork: the theme's print at full strength, fixed over the calendar's pane at its size; shut by a click, Esc, the close button, a scroll, or the theme going
-function artOpen() { if (!artOn() || !ART.t.full) return; const q = document.querySelector(".main").getBoundingClientRect(), v = $("artv");
-  Object.assign(v.style, { left: q.left + "px", top: q.top + "px", width: q.width + "px", height: q.height + "px" }); $("artv-i").src = THEME_DIR + ART.t.full; $("artv-t").textContent = ART.t.title || ART.t.caption; $("artv-c").textContent = `${ART.t.credit}. ${ART.t.license}.`;
-  v.hidden = false; $("art-b").setAttribute("aria-expanded", "true"); $("artv-x").focus(); }
-function artShut() { if ($("artv").hidden) return; $("artv").hidden = true; $("art-b").setAttribute("aria-expanded", "false"); }
+function artOpen() { if (!artOn() || !ART.t.full) return; const m = document.querySelector(".main"), q = m.getBoundingClientRect(), v = $("artv");   // PTO-568 (Lief, chat 109): the print at full strength (the full file), faded up in the background's framing
+  clearTimeout(artOpen.t); Object.assign(v.style, { left: q.left + "px", top: q.top + "px", width: q.width + "px", height: q.height + "px", borderRadius: getComputedStyle(m).borderRadius });
+  $("artv-i").src = THEME_DIR + ART.t.full; $("artv-t").textContent = ART.t.title || ART.t.caption; $("artv-c").textContent = `${ART.t.credit}. ${ART.t.license}.`;
+  v.hidden = false; void v.offsetWidth; v.classList.add("on"); $("art-b").setAttribute("aria-expanded", "true"); $("artv-x").focus(); }
+function artShut() { const v = $("artv"); if (v.hidden || !v.classList.contains("on")) return; v.classList.remove("on"); $("art-b").setAttribute("aria-expanded", "false");
+  clearTimeout(artOpen.t); artOpen.t = setTimeout(() => { if (!v.classList.contains("on")) v.hidden = true; }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1000); }
 $("art-b").addEventListener("click", artOpen); $("artv").addEventListener("click", artShut);
-document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !$("artv").hidden) { ev.preventDefault(); artShut(); $("art-b").focus(); } });
+document.addEventListener("keydown", ev => { if (ev.key === "Escape" && $("artv").classList.contains("on")) { ev.preventDefault(); artShut(); $("art-b").focus(); } });
 addEventListener("scroll", artShut, { passive: true }); addEventListener("resize", artShut);
 // PTO-312 (Lief, chat 104): a tile is the name alone, no second line. PTO-535 (Lief, chat 105): the themes under Light and Dark. PTO-541 (chat 105): each opens
 // with its Default (no theme, that mode), offered always; choosing it clears the theme and sets the mode
@@ -3133,7 +3135,7 @@ $("theme-g").addEventListener("click", ev => { const b = ev.target.closest("butt
       const f = $(document.activeElement.id + "-p").querySelector("a[href], button, summary, [tabindex]:not([tabindex='-1'])"); if (f) { ev.preventDefault(); f.focus(); } }
     else if (ev.key === "ArrowDown" || ev.key === "ArrowUp") { ev.preventDefault(); l[(i + (ev.key === "ArrowDown" ? 1 : l.length - 1)) % l.length].focus(); }
     });
-  document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !M.hidden && $("artv").hidden && !document.querySelector("dialog[open]")) { ev.preventDefault(); shut(true); } });   // PTO-548 (Lief, chat 106): Escape closes the menu and its Theme pane wherever the focus is
+  document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !M.hidden && !$("artv").classList.contains("on") && !document.querySelector("dialog[open]")) { ev.preventDefault(); shut(true); } });   // PTO-548 (Lief, chat 106): Escape closes the menu and its Theme pane wherever the focus is
   M.addEventListener("focusout", ev => { if (ev.relatedTarget && !$("mnav").contains(ev.relatedTarget)) shut(false); });
   document.addEventListener("pointerdown", ev => { if (!$("mnav").contains(ev.target)) shut(false); });
 }
