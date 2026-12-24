@@ -8,7 +8,8 @@
                                  (light: Hiroshige's row; dark: the page's dark palette), to paste and then adjust by eye
   tools/theme-prep thumb [id]    remake the tile's thumbnail (200px, from the saved picture or print), one theme or all
   tools/theme-prep check [id]    contrast of every theme's text on its paper (fails under 4.5:1, WCAG AA) and of its text on
-                                 the faded picture (reported, not failed: a judgment for the screenshots)
+                                 the faded picture and of muted text on a settings box over it (PTO-584) (reported, not failed: a judgment
+                                 for the screenshots)
 
 theme_prep.tsv, one row a theme:
   source     the address of the image (a museum's or NASA's own copy, its license read from the source), or a file in the repository
@@ -281,6 +282,9 @@ def check(only=None, quiet=False):
                 L = [lum(tuple(p)) for p in flat[::7]]
                 worst = flat[::7][int(np.argmin(L) if m == 'light' else np.argmax(L))]
                 report.append(f"{T['id']:12} ink on the picture's {'darkest' if m == 'light' else 'brightest'} {contrast(ink, tuple(worst)):5.2f}:1 (reported)")
+                ap = float((T.get('a_panel') or '72%').rstrip('%')) / 100   # PTO-584: a settings box lets the picture through
+                box = tuple(ap * c + (1 - ap) * w for c, w in zip(hexrgb(T['panel']), worst))
+                report.append(f"{T['id']:12} muted on a box over that spot {contrast(muted, box):5.2f}:1 (reported)")
             except ImportError:
                 pass
     if not quiet:
