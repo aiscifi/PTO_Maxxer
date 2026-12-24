@@ -3,6 +3,7 @@
 
   tools/theme-prep prep <id>     fetch the source named in theme_prep.tsv, write build/source/theme-<id>.webp (the faded picture),
                                  theme-<id>-full.webp (Artwork, full strength) and theme-<id>-thumb.webp (the Theme tile)
+  tools/theme-prep portrait <id> the portrait picture alone (pcrop, pimg; PTO-579), the other files left as they are
   tools/theme-prep derive <id> [--write]   print (or write into the row) the color columns for themes.tsv, worked out from the row's paper by the mode's reference
                                  (light: Hiroshige's row; dark: the page's dark palette), to paste and then adjust by eye
   tools/theme-prep thumb [id]    remake the tile's thumbnail (200px, from the saved picture or print), one theme or all
@@ -10,7 +11,8 @@
                                  the faded picture (reported, not failed: a judgment for the screenshots)
 
 theme_prep.tsv, one row a theme:
-  source     the address of the image (a museum's or NASA's own copy, its license read from the source)
+  source     the address of the image (a museum's or NASA's own copy, its license read from the source), or a file in the repository
+             (a path from its top, for a picture Lief attached: PTO-582)
   crop       x0 y0 x1 y1 in the source's pixels, or empty for the whole image
   sat        color kept, 0 to 1 (0.75: a quarter less saturated)
   fade       the picture's share over the paper, 0 to 1, or "auto": the share that makes the picture as strong as Hiroshige's
@@ -18,6 +20,8 @@ theme_prep.tsv, one row a theme:
   paper      the color the picture fades into (themes.tsv paper)
   width, q   the faded picture's width in px and WebP quality
   full_width, full_q   the same for Artwork
+  pcrop      PTO-579 (chat 112): x0 y0 x1 y1 in the source's pixels for the theme's portrait picture (theme-<id>-p.webp, faded as the
+             picture, 2/3 of `width` wide), used when the calendar or the printed page is taller than wide; empty for none
   thumb      the tile's source: img (with thumb_filter) or full
   thumb_filter   CSS-like brightness contrast saturate applied to the thumb (Hiroshige's tile look, kept), or empty
   rebuild    yes, or no (the files were made by hand before this tool and are kept as they are)
@@ -65,6 +69,8 @@ def contrast(a, b):
 
 
 def fetch(url):
+    if not url.startswith('http'):   # PTO-582: a file kept in the repository
+        return os.path.join(TOP, url)
     os.makedirs(CACHE, exist_ok=True)
     p = os.path.join(CACHE, hashlib.sha1(url.encode()).hexdigest()[:16] + os.path.splitext(url.split('?')[0])[1])
     if not os.path.exists(p):
@@ -100,46 +106,87 @@ def strength(im, paper, mode):
     return p / (float(np.percentile(L, 1)) + 0.05) if mode == 'light' else (float(np.percentile(L, 99)) + 0.05) / p
 
 
+def load(path):
+    """the source as sRGB: its EXIF rotation applied, its color profile (if any) converted once"""
+    from PIL import Image, ImageCms, ImageOps
+    import io
+    im = ImageOps.exif_transpose(Image.open(path))
+    icc = im.info.get('icc_profile')
+    if icc:
+        try:
+            im = ImageCms.profileToProfile(im.convert('RGB'), ImageCms.ImageCmsProfile(io.BytesIO(icc)), ImageCms.createProfile('sRGB'), outputMode='RGB')
+        except Exception:
+            pass
+    return im.convert('RGB')
+
+
 def faded(base, paper, share):
     from PIL import Image
     return Image.blend(Image.new('RGB', base.size, paper), base, share)
 
 
-def prep(tid):
+def fade_share(P, T, base, paper):
+    if P['fade'] != 'auto':
+        return float(P['fade'])
+    from PIL import Image
+    R = row('theme_prep.tsv', REF_FADE_ID)
+    ref = strength(Image.open(os.path.join(SRC, row('themes.tsv', REF_FADE_ID)['img'])), hexrgb(R['paper']), 'light')
+    lo, hi = 0.02, 0.9
+    for _ in range(30):
+        mid = (lo + hi) / 2
+        if strength(faded(base, paper, mid), paper, T['mode']) < ref:
+            lo = mid
+        else:
+            hi = mid
+    return round((lo + hi) / 2, 3)
+
+
+def prep(tid, only_portrait=False):
     from PIL import Image, ImageEnhance
     P, T = row('theme_prep.tsv', tid), row('themes.tsv', tid)
+    if only_portrait and not (P.get('pcrop', '').strip() and T.get('pimg')):
+        sys.exit(f'theme-prep: {tid} has no pcrop or pimg')
     if P['rebuild'] == 'no':   # the picture and the print are kept as made; only the tile's thumbnail is made, from the picture
-        thumb(tid)
+        if not only_portrait:
+            thumb(tid)
+        if P.get('pcrop', '').strip() and T.get('pimg'):   # PTO-579: and its portrait picture, by the row's recorded settings
+            portrait(P, T, load(fetch(P['source'])), int(P['width']), float(P['fade']))
         print('(picture and print kept: rebuild no)')
         return
-    src = Image.open(fetch(P['source'])).convert('RGB')
+    whole = load(fetch(P['source']))
+    src = whole
     if P['crop'].strip():
-        src = src.crop(tuple(int(v) for v in P['crop'].split()))
+        src = whole.crop(tuple(int(v) for v in P['crop'].split()))
     paper = hexrgb(P['paper'])
     w = int(P['width'])
     base = ImageEnhance.Color(src).enhance(float(P['sat'])).resize((w, round(w * src.height / src.width)), Image.LANCZOS)
-    if P['fade'] == 'auto':
-        R = row('theme_prep.tsv', REF_FADE_ID)
-        ref = strength(Image.open(os.path.join(SRC, row('themes.tsv', REF_FADE_ID)['img'])), hexrgb(R['paper']), 'light')
-        lo, hi = 0.02, 0.9
-        for _ in range(30):
-            mid = (lo + hi) / 2
-            if strength(faded(base, paper, mid), paper, T['mode']) < ref:
-                lo = mid
-            else:
-                hi = mid
-        share = round((lo + hi) / 2, 3)
-    else:
-        share = float(P['fade'])
+    share = fade_share(P, T, base, paper)
+    if only_portrait:   # PTO-579: the portrait picture alone, the landscape files left as they are
+        portrait(P, T, whole, w, share)
+        print(f"{T['pimg']:32} {os.path.getsize(os.path.join(SRC, T['pimg'])) // 1024} KB  fade {share}")
+        return
     img = faded(base, paper, share)
     img.save(os.path.join(SRC, T['img']), 'WEBP', quality=int(P['q']), method=6)
-    fw = int(P['full_width'])
+    if P.get('pcrop', '').strip() and T.get('pimg'):
+        portrait(P, T, whole, w, share)
+    fw = min(int(P['full_width']), src.width)   # PTO-580: never wider than the source
     full = src.resize((fw, round(fw * src.height / src.width)), Image.LANCZOS)
     full.save(os.path.join(SRC, T['full']), 'WEBP', quality=int(P['full_q']), method=6)
     thumb(tid)
-    for k in ('img', 'full'):
+    for k in ('img', 'full', 'pimg'):
+        if not T.get(k) or not os.path.exists(os.path.join(SRC, T[k])):
+            continue
         print(f"{T[k]:32} {os.path.getsize(os.path.join(SRC, T[k])) // 1024} KB")
     print(f'fade {share}  (strength {strength(img, paper, T["mode"]):.4f})')
+
+
+def portrait(P, T, whole, w, share):
+    """PTO-579 (Lief, chat 112): the portrait picture, cut from the source at pcrop, 2/3 of the picture's width, faded by the same share"""
+    from PIL import Image, ImageEnhance
+    pc = whole.crop(tuple(int(v) for v in P['pcrop'].split()))
+    pw = min(round(w * 2 / 3), pc.width)   # never wider than the cut: the browser scales it up as it would the landscape picture
+    pb = ImageEnhance.Color(pc).enhance(float(P['sat'])).resize((pw, round(pw * pc.height / pc.width)), Image.LANCZOS)
+    faded(pb, hexrgb(P['paper']), share).save(os.path.join(SRC, T['pimg']), 'WEBP', quality=int(P['q']), method=6)
 
 
 # PTO-577 (Lief, chat 108: keep the page's weight down): the tile is 68px tall in the Theme pane, so its thumbnail, written into the
@@ -215,7 +262,7 @@ def check(only=None, quiet=False):
                     errs.append(f"themes.tsv {T['id']}: {who} on {on} is {r:.2f}:1, under 4.5:1")
         if T['id'] not in prep_rows:
             errs.append(f"themes.tsv {T['id']}: no row in theme_prep.tsv")
-        for k in ('img', 'full', 'thumb'):
+        for k in ('img', 'full', 'thumb') + (('pimg',) if T.get('pimg') else ()):
             if not T[k] or not os.path.exists(os.path.join(SRC, T[k])):
                 errs.append(f"themes.tsv {T['id']}: {k} file {T[k] or '(empty)'} is missing")
         if not quiet and T['img'] and os.path.exists(os.path.join(SRC, T['img'])):
@@ -236,10 +283,10 @@ def check(only=None, quiet=False):
 
 if __name__ == '__main__':
     a = sys.argv[1:]
-    if not a or a[0] not in ('prep', 'derive', 'check', 'thumb'):
+    if not a or a[0] not in ('prep', 'portrait', 'derive', 'check', 'thumb'):
         sys.exit(__doc__)
-    if a[0] == 'prep':
-        prep(a[1])
+    if a[0] in ('prep', 'portrait'):
+        prep(a[1], a[0] == 'portrait')
     elif a[0] == 'thumb':
         for t in ([a[1]] if len(a) > 1 else [r['id'] for r in rows('themes.tsv')]):
             thumb(t)

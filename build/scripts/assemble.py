@@ -28,8 +28,8 @@ page = page.replace('const THEME_DIR = "themes/"', 'const THEME_DIR = "/themes/"
 shutil.rmtree('themes', ignore_errors=True); os.makedirs('themes')
 with open('source/themes.tsv', encoding='utf-8', newline='') as f:
     for r in csv.DictReader(f, delimiter='\t'):
-        for k in ('img', 'full'):
-            shutil.copy(os.path.join('source', r[k]), 'themes')
+        for k in ('img', 'full', 'pimg'):   # PTO-579: and the portrait picture, when the theme has one
+            if r.get(k): shutil.copy(os.path.join('source', r[k]), 'themes')
 label = os.environ.get('PTO_LABEL', '').strip()
 if label: page = page.replace('/*LABEL*/', label)
 open('pto-planner.html', 'w').write(page)

@@ -1043,6 +1043,8 @@ body.art .panel { background-color: var(--panel); background-image: var(--fiber)
    and the floating lists and tips; pills and entry boxes keep their fill (PTO-529) */
 body.art :is(.views, .strip details[open] > .drop, .strip .tabft .folds3 > details[open] > .drop, .win, .menu, .mpane, .rmenu, .clist, .results, .keypop, #hovtip, .hrpop, .namepop, #p-cats > summary, .tree-fix, .node.open, .multin) { background-color: var(--panel); background-image: var(--fiber); }
 body.art .main { background: var(--paper) var(--art) var(--artpos, center) / cover no-repeat; }
+/* PTO-579 (Lief, chat 112): a theme's portrait picture (themes.tsv pimg, pposition) while the pane is taller than wide (the Year in a tall window, a phone); without one, the landscape picture cropped as before */
+body.art.artp .main { background-image: var(--artp); background-position: var(--artpp, center); }
 body.art #year .month { background: transparent; border-color: transparent; }
 body.art .day:not(.legal, .pto, .off, .pre, .ctx, .leave, .part) { background: color-mix(in srgb, var(--surface) var(--a-day, 12%), transparent); }
 body.art .day.off, body.art .day.ctx { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--off) var(--a-off, 55%), transparent) 0 5px, color-mix(in srgb, var(--off-hatch) var(--a-hatch, 75%), transparent) 5px 7px); }
@@ -1063,7 +1065,8 @@ body:not(.art) #art-b { display: none; }
    and a click or Esc fades it back (1s each way, none under reduced motion). A panel over the pane, the whole print inside it, until v2.1.w */
 .artv { position: fixed; z-index: 50; overflow: hidden; background: var(--paper); opacity: 0; transition: opacity 1s ease; cursor: zoom-out; } .artv.on { opacity: 1; } .artv[hidden] { display: none; }
 @media (prefers-reduced-motion: reduce) { .artv { transition: none; } }
-.artv img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--artpos, center); } .artc { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 8px 48px 8px 14px; font-size: 13px; color: var(--muted); background: color-mix(in srgb, var(--panel) 85%, transparent); } .artc b { color: var(--ink); margin-right: 8px; }
+/* PTO-581 (Lief, chat 112): Image shows the whole print across the pane's width, scrolling inside it when the print is taller than the pane (centered when shorter); the scroll stays in the box */
+.artsc { position: absolute; inset: 0; overflow: auto; overscroll-behavior: contain; display: flex; flex-direction: column; } .artsc img { display: block; flex: none; width: 100%; height: auto; margin: auto 0; padding-bottom: 36px; box-sizing: content-box; } .artc { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 8px 48px 8px 14px; font-size: 13px; color: var(--muted); background: color-mix(in srgb, var(--panel) 85%, transparent); } .artc b { color: var(--ink); margin-right: 8px; }
 .artx { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; padding: 0; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font-size: 18px; line-height: 1; cursor: pointer; }
 @media print { .artv { display: none; } }
 .thp .thg { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px; margin: 8px 0 10px; }
@@ -1642,7 +1645,7 @@ body.basic .prow, .prow[hidden] { display: none; }
     <div class="center">
     <main class="main">
       <!-- PTO-528 (Lief, chat 104): the theme's print at full strength over the calendar's pane, at the pane's size -->
-      <div class="artv" id="artv" role="dialog" aria-label="Artwork" hidden><img id="artv-i" alt=""><p class="artc"><b id="artv-t"></b><span id="artv-c"></span></p><button type="button" class="artx" id="artv-x" aria-label="Close the artwork" title="Close (Esc)">&times;</button></div>
+      <div class="artv" id="artv" role="dialog" aria-label="Image" hidden><div class="artsc" id="artv-s"><img id="artv-i" alt=""></div><p class="artc"><b id="artv-t"></b><span id="artv-c"></span></p><button type="button" class="artx" id="artv-x" aria-label="Close the artwork" title="Close (Esc)">&times;</button></div>
       <!-- PTO-312 (Lief, chat 104): the calendar's zoom, - and + as the Timeline's, at the pane's upper right: Month, Months and Year (Month and Months in Basic) -->
       <div class="czw" id="czw"><div class="ypills calz" id="calz" role="group" aria-label="Calendar zoom"><button type="button" id="cz-out" aria-label="Zoom out" title="More months at once: Month, 2 months, 3 months, Year">&minus;</button><button type="button" id="cz-in" aria-label="Zoom in" title="Fewer months, larger: Year, 3 months, 2 months, Month">+</button></div></div>
       <div class="year" id="year"></div>
@@ -1663,7 +1666,7 @@ body.basic .prow, .prow[hidden] { display: none; }
             <span id="lg-pay"><span class="pbag"><svg class="i" aria-hidden="true"><use href="#i-moneybag"/></svg></span>Payday</span>
           </div>
         </div>
-        <div class="kfr"><button class="cmpb" id="art-b" type="button" aria-haspopup="dialog" aria-controls="artv" title="Fade the theme's print up to full strength; click it or press Esc to fade it back">Artwork</button><button class="cmpb" id="key-b" type="button" aria-expanded="false" aria-controls="keypop" title="Calendar Legend">Legend</button></div>
+        <div class="kfr"><button class="cmpb" id="art-b" type="button" aria-haspopup="dialog" aria-controls="artv" title="The theme's whole picture at full strength; click it or press Esc to close">Image</button><button class="cmpb" id="key-b" type="button" aria-expanded="false" aria-controls="keypop" title="Calendar Legend">Legend</button></div>
       </div>
       <!-- PTO-048 (Lief, chat 91): the Timeline, in the calendar's place while the header's toggle reads Timeline (a window until v2.0.27). The head holds controls only; each plan's figures stand in a line of its own over its track (#tl-p) -->
       <!-- PTO-341 (Lief, chat 94): the whole year on one screen, twelve small months in the calendar's marks, in the calendar's place while the header's toggle reads Year -->

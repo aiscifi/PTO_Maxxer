@@ -15,6 +15,10 @@ A theme is data: one row of `build/source/themes.tsv`, one row of `build/source/
 - `img` (the faded picture, behind the calendar's pane and the Timeline, `position` as CSS background-position) and `full` (the
   print, for Artwork) are files beside the page, loaded only when chosen (`full` only when Artwork opens): `themes/` beside the
   artifact's page, `/themes/` on ptomaxxer.com. `thumb` (the tile) is written into the page. The Theme pane names the host.
+- `pimg` and `pposition` (PTO-579, chat 112): an optional portrait picture (`theme-<id>-p.webp`, cut at `theme_prep.tsv`'s `pcrop`, a
+  2:3 box chosen by eye, faded as the picture) and its position. The page takes it while the calendar's pane is taller than wide (the
+  Year in a tall window, phones) and on a printed page taller than wide; a theme without one crops the landscape picture.
+- Image (PTO-581; Artwork until v2.1.29) shows `full` whole across the pane's width, scrolling inside the pane when it is taller.
 - `caption` is a short title (PTO-539), shown under each month's name in Month; it should not pass about 125% of the width of the
   heading "December 2027" (about 29 capitals; the page cuts it with an ellipsis at 130%). `title` is the full title, in bold on Artwork.
   `credit`, `source` and `license` are Artwork's line and About's Theme Licenses fold (closed at first).
@@ -33,6 +37,9 @@ A theme is data: one row of `build/source/themes.tsv`, one row of `build/source/
    Paper: a light theme's is near the picture's ground, lightened; a dark theme's near its darkest sky.
    Keep a dark paper near neutral: `derive` scales each color's saturation by the paper's, so a reddish near-black
    (#040000) turns the ink pink (PTO-578).
+   A picture Lief attaches (not reachable from the workspace) is kept under `docs/data-sources/themes/` and `source` names that path
+   (PTO-582). `pcrop`: x0 y0 x1 y1 in the source's pixels, 2:3, the source's full height; `tools/theme-prep portrait <id>` writes only the
+   portrait picture.
 3. `tools/theme-prep prep <id>`: fetches, crops, fades to Hiroshige's strength (fade `auto`: the same contrast between the paper
    and the picture's 1st-percentile darkness, or 99th-percentile brightness in dark), writes the three files and reports sizes.
 4. `tools/theme-prep derive <id> --write`: the colors, from the paper by the mode's reference (light: Hiroshige's row; dark: the
