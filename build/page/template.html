@@ -1042,15 +1042,19 @@ body.art .panel { background-color: var(--panel); background-image: var(--fiber)
 /* PTO-312 (Lief, chat 104): the theme's paper also under the Planner's view row, the settings drops, the windows, the menu and its panes, the Event Catalog's head and sticky rows,
    and the floating lists and tips; pills and entry boxes keep their fill (PTO-529) */
 body.art :is(.views, .strip details[open] > .drop, .strip .tabft .folds3 > details[open] > .drop, .win, .menu, .mpane, .rmenu, .clist, .results, .keypop, #hovtip, .hrpop, .namepop, #p-cats > summary, .tree-fix, .node.open, .multin) { background-color: var(--panel); background-image: var(--fiber); }
-body.art .main { background: var(--paper) var(--art) var(--artpos, center) / cover no-repeat; }
-/* PTO-579 (Lief, chat 112): a theme's portrait picture (themes.tsv pimg, pposition) while the pane is taller than wide (the Year in a tall window, a phone); without one, the landscape picture cropped as before */
-body.art.artp .main { background-image: var(--artp); background-position: var(--artpp, center); }
+/* PTO-584 (Lief, chat 112): the picture behind the whole page, on a layer fixed to the window (the calendar's pane alone until v2.1.31); the pane is clear,
+   the settings boxes let it through (a_panel, 72%); the menu, windows and floating lists keep their paper */
+body.art::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--paper) var(--art) var(--artpos, center) / cover no-repeat; }
+body.art .main { background: transparent; }
+body.art .panel { background-color: color-mix(in srgb, var(--panel) var(--a-panel, 72%), transparent); }
+/* PTO-579 (Lief, chat 112): a theme's portrait picture (themes.tsv pimg, pposition) while the window is taller than wide (phones, a tall window); without one, the landscape picture cropped */
+body.art.artp::before { background-image: var(--artp); background-position: var(--artpp, center); }
 body.art #year .month { background: transparent; border-color: transparent; }
 body.art .day:not(.legal, .pto, .off, .pre, .ctx, .leave, .part) { background: color-mix(in srgb, var(--surface) var(--a-day, 12%), transparent); }
 body.art .day.off, body.art .day.ctx { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--off) var(--a-off, 55%), transparent) 0 5px, color-mix(in srgb, var(--off-hatch) var(--a-hatch, 75%), transparent) 5px 7px); }
 body.art .day.legal { background: color-mix(in srgb, var(--c-legal) var(--a-hol, 80%), transparent); } body.art .day.pto { background: color-mix(in srgb, var(--pto) var(--a-pto, 84%), transparent); }
 body.art #tlsec, body.art #tl-view, body.art .tlmh { background: transparent; } body.art .tlp { background: color-mix(in srgb, var(--surface) var(--a-tlp, 70%), transparent); }
-@media print { body.art .main { background: none; } }
+@media print { body.art .main { background: none; } body.art::before { display: none; } }
 /* PTO-312 (Lief, chat 104): the calendar's zoom: the Timeline's - and + circles, held at the pane's upper right by a sticky band of no height, so nothing under it moves.
    The Year view's head leaves it room; the Timeline hides it (body.tlon); a phone shows it in Advanced only */
 .czw { position: sticky; top: 0; z-index: 21; height: 0; display: flex; justify-content: flex-end; pointer-events: none; } .czw .calz { pointer-events: auto; display: flex; gap: 6px; margin: 9px 13px 0 0; }   /* Lief, chat 107: inside the month's corner, level with its title (2px 4px, on the month's edge, until v2.1.q) */   /* where the Timeline's stand, so they do not move between the views */

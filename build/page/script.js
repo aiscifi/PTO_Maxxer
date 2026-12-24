@@ -3127,7 +3127,7 @@ addEventListener("pageshow", ev => { if (!ev.persisted) return; let t = null; tr
 // (the print only when Artwork opens); the tile's thumbnail is in the page.
 const THEME_DIR = "themes/";
 const ART_KEY = "pto-planner.theme-art.v1", ART = { id: null, t: null }, ART_TOK = ["paper", "panel", "bg", "surface", "line", "field", "muted", "off", "off_hatch", "pick", "ink"],
-  ART_MIX = ["a_day", "a_hol", "a_pto", "a_off", "a_hatch", "a_tlp"];
+  ART_MIX = ["a_day", "a_hol", "a_pto", "a_off", "a_hatch", "a_tlp", "a_panel"];
 const artOn = () => !!ART.t && (ART.t.mode === "dark") === isDark();
 const fiberOf = v => v === "none" ? "none" : (([r, g, b, a]) => `url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22300%22%20height%3D%22300%22%3E%3Cfilter%20id%3D%22f%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.9%20.04%22%20numOctaves%3D%222%22%20seed%3D%223%22/%3E%3CfeColorMatrix%20values%3D%220%200%200%200%20${r}%20%200%200%200%200%20${g}%20%200%200%200%200%20${b}%20%200%200%200%20${a}%200%22/%3E%3C/filter%3E%3Crect%20width%3D%22300%22%20height%3D%22300%22%20filter%3D%22url%28%23f%29%22/%3E%3C/svg%3E")`)(v.split(/\s+/));
 function paintArt() { const on = artOn(), B = document.body, t = ART.t || {}; B.classList.toggle("art", on); if (!on) artShut();
@@ -3141,9 +3141,9 @@ function paintArt() { const on = artOn(), B = document.body, t = ART.t || {}; B.
   $("theme-dk").hidden = !ART.t || on; if (ART.t) $("theme-dk").textContent = `${ART.t.name} shows in ${ART.t.mode} mode. Your choice is kept for when you switch back.`;
   for (const b of $("theme-g").querySelectorAll("button")) b.setAttribute("aria-checked", b.dataset.id ? b.dataset.id === ART.id : !ART.id && (b.dataset.m === "dark") === isDark());
   if (on) B.style.setProperty("--artcap", JSON.stringify(ART.t.caption)); else B.style.removeProperty("--artcap"); }
-// PTO-579 (Lief, chat 112): the portrait picture while the calendar's pane is taller than wide (body.artp), the landscape picture otherwise
-function artTall() { const m = document.querySelector(".main"); document.body.classList.toggle("artp", !!(m && artOn() && ART.t.pimg && m.clientHeight > m.clientWidth)); }
-if (window.ResizeObserver) new ResizeObserver(artTall).observe(document.querySelector(".main"));
+// PTO-579 (Lief, chat 112): the portrait picture while the window is taller than wide (body.artp; PTO-584: the picture is behind the whole page), the landscape picture otherwise
+function artTall() { document.body.classList.toggle("artp", !!(artOn() && ART.t.pimg && innerHeight > innerWidth)); }
+addEventListener("resize", artTall);
 // PTO-312 (Lief, chat 103): a theme brings its mode: a light theme turns the page light (a dark theme, when there is one, the reverse)
 function setArt(id, keep = true) { ART.t = (META.themes || []).find(t => t.id === id) || null; ART.id = ART.t ? id : null;
   if (ART.t && (ART.t.mode === "dark") !== isDark()) { ROOT.dataset.theme = ART.t.mode; paintTheme(); }
