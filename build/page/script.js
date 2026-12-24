@@ -2883,15 +2883,16 @@ function planCanvas(ys, o = {}) {
     if (was === undefined) delete root.dataset.theme; else root.dataset.theme = was; }
   const v = n => tok[n], FD = v("--f-display") || "sans-serif", FB = v("--f-body") || "sans-serif", FM = v("--f-data") || "monospace";
   // PTO-543 (Lief, chat 110): every page fills its sheet: Month and 12 Months portrait, 2 and 3 Months landscape with the months side by side; no title or address on the page
-  const big = span < 12, land = prnLand(span), W = land ? 1600 : 1200, P = 28, G = 40, CW = { 1: 156, 2: 104, 3: 68, 12: 48 }[span], CH = { 1: 170, 2: 96, 3: 84, 12: 36 }[span], MT = big ? 34 : 28, MD = big ? 26 : 22, MW = CW * 7, MH = MT + MD + 6 * CH, X0 = (W - (big ? span * MW + (span - 1) * G : 3 * MW + 2 * G)) / 2;
+  const big = span < 12, land = prnLand(span), W = land ? 1600 : 1200, P = 28, G = 40, CW = { 1: 156, 2: 104, 3: 68, 12: 48 }[span], MT = big ? 34 : 28, MD = big ? 26 : 22, MW = CW * 7, X0 = (W - (big ? span * MW + (span - 1) * G : 3 * MW + 2 * G)) / 2;
   const brk = new Map(); for (const x of bl) for (let k = x.a; k <= x.b; k++) brk.set(k, x);
   const inYs = i => ys.includes(dateOf(i).getFullYear()), onPg = i => big ? i >= pa && i <= pb : inYs(i);
   const nPto = nd(ptoDays().filter(i => inShown(i) && inYs(i)).reduce((n, i) => n + dayFrac(i), 0)), offDays = bl.reduce((n, x) => n + (x.b - x.a + 1), 0);
   const md = i => { const d = dateOf(i); return `${MNAMES[d.getMonth()].slice(0, 3)} ${d.getDate()}`; };
   const rows = Math.ceil(bl.length / 2), listH = bl.length ? 12 + 40 + rows * 46 : 0;
+  const asp = land ? 11 / 8.5 : 8.5 / 11, CH = big ? Math.max({ 1: 170, 2: 96, 3: 84 }[span], Math.min(Math.round(1.3 * CW), Math.floor((W / asp - (P + 106) - 24 - listH - P - MT - MD) / 6))) : 36, MH = MT + MD + 6 * CH;   // below 12 the days grow down the sheet, to 1.3 times their width
   const H = big ? P + 40 + 30 + 28 + 8 + MH + 24 + listH + P : P + 40 + 34 + 30 + 28 + ys.length * (8 + 34 + 4 * MH + 3 * G) + listH + P;
   // the sheet's shape (Letter): the page is widened or lengthened to it, the drawing centered on it, the paper and the picture to its edges
-  const asp = land ? 11 / 8.5 : 8.5 / 11, WC = Math.max(W, Math.ceil(H * asp)), HC = Math.max(H, Math.ceil(W / asp)), ox = (WC - W) / 2, oy = (HC - H) / 2;
+  const WC = Math.max(W, Math.ceil(H * asp)), HC = Math.max(H, Math.ceil(W / asp)), ox = (WC - W) / 2, oy = (HC - H) / 2;
   const S2 = 2, c = document.createElement("canvas"); c.width = WC * S2; c.height = HC * S2;
   const g = c.getContext("2d"); g.scale(S2, S2); g.textBaseline = "alphabetic";
   const nc = (() => { const q = document.createElement("canvas").getContext("2d"); return col => { q.fillStyle = "#000"; try { q.fillStyle = col; } catch (e) {} return q.fillStyle; }; })();
