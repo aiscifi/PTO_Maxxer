@@ -2450,7 +2450,7 @@ function planLines() {
 // text); the PTO Requests cards went at v0.8.49 (Lief, chat 67). Each text has its own Copy and Print. Print opens the print dialog with only that text on the
 // page; where the viewer swallows window.print() (the Claude artifact frame does: no beforeprint fires), it saves a PDF instead.
 const SECT = { hr: { lines: () => requestLines(), head: "HR REQUEST", file: "pto-request" },
-  me: { lines: () => planLines().slice(2), head: "EVENT PLAN", file: "event-plan" },   // PTO-047 (Lief, chat 83): PTO Request Details until v2.0.a
+  me: { lines: () => planLines().slice(2), head: "EVENT PLAN", file: "pto-plan" },   // PTO-150: prints as pages (docPages); the text is Copy's   // PTO-047 (Lief, chat 83): PTO Request Details until v2.0.a
   cal: { file: "pto-calendar" } };
 const reqMsg = m => { const e = $("req-msg"); e.textContent = m; clearTimeout(reqMsg.t); reqMsg.t = setTimeout(() => e.textContent = "", 5000); };
 function fillReq() { const r = requestLines();
@@ -2458,7 +2458,7 @@ function fillReq() { const r = requestLines();
   $("req-me").textContent = planLines().slice(3).join("\n");
   for (const id of ["req-copy-hr", "req-print-hr"]) $(id).disabled = !r.length; }
 // PTO-047 (Lief, chat 83): Print opens HR Request, Event Plan or Calendar, each alone in the window.
-function openReq(at = "hr") { fillReq(); renderSum(); $("req-msg").textContent = ""; $("reqwin").dataset.show = at; if (at === "cal") fillCal();
+function openReq(at = "hr") { fillReq(); renderSum(); $("req-msg").textContent = ""; $("reqwin").dataset.show = at; if (at === "cal") fillCal(); if (at === "me") fillDoc();
   REQ_FROM = document.activeElement && document.activeElement.closest("#menu") ? $("menu-b") : document.activeElement;   // PTO-023 (A3): focus goes back here on close
   const w = $("reqwin"); if (w.showModal) w.showModal(); else w.setAttribute("open", "");
 }
@@ -2750,7 +2750,7 @@ $("about-ver").textContent = BUILD;   // PTO-369 (Lief, chat 79): the version; P
 let REQ_FROM = null;
 // PTO-543 (Lief, chat 110): the sheet for the browser's print: the calendar to the paper's edges (landscape at 2 and 3 Months), the texts inside half an inch
 const prnPage = k => { let e = $("prn-page"); if (!e) { e = document.createElement("style"); e.id = "prn-page"; document.head.appendChild(e); } const land = k === "cal" && prnLand(PRN.span);
-  e.textContent = k === "cal" ? `@page { size: letter ${land ? "landscape" : "portrait"}; margin: 0; } body.printreq { --prn-h: ${land ? "8.45in" : "10.95in"}; }` : "@page { size: letter; margin: 0.5in; }"; };
+  e.textContent = k === "me" ? "@page { size: letter portrait; margin: 0; } body.printreq { --prn-h: 10.95in; }" : k === "cal" ? `@page { size: letter ${land ? "landscape" : "portrait"}; margin: 0; } body.printreq { --prn-h: ${land ? "8.45in" : "10.95in"}; }` : "@page { size: letter; margin: 0.5in; }"; };
 const printOff = () => { document.body.classList.remove("printreq"); delete document.body.dataset.ps; $("prn-page")?.remove(); };
 $("reqwin").addEventListener("close", () => { printOff(); const f = REQ_FROM; REQ_FROM = null; if (f && f.isConnected && f.offsetParent !== null) f.focus(); else $("menu-b").focus(); });
 const closeReq = () => { const w = $("reqwin"); if (w.close) w.close(); else w.removeAttribute("open"); };
@@ -2760,7 +2760,7 @@ for (const k of Object.keys(SECT)) {
   for (const id of [`req-copy-${k}`, `req-print-${k}`, `req-save-${k}`, `req-share-${k}`]) $(id)?.addEventListener("click", ev => { if (ev.detail) ev.currentTarget.blur(); }, true);   // a pointer click leaves no focus ring behind
   if (k !== "cal") $(`req-copy-${k}`).addEventListener("click", () => {
     const txt = SECT[k].lines().join("\n"), name = k === "hr" ? "The HR request" : "The event plan";
-    const fallback = () => { const r = document.createRange(); r.selectNodeContents($(`req-${k}`)); const g = getSelection(); g.removeAllRanges(); g.addRange(r); reqMsg(`${name} is selected. Press Ctrl+C (or Cmd+C) to copy.`); };
+    const fallback = () => { if (k === "me") $("req-me").hidden = false; const r = document.createRange(); r.selectNodeContents($(`req-${k}`)); const g = getSelection(); g.removeAllRanges(); g.addRange(r); reqMsg(`${name} is selected. Press Ctrl+C (or Cmd+C) to copy.`); };
     try { navigator.clipboard.writeText(txt).then(() => reqMsg(`${name} is copied.`), fallback); } catch (e) { fallback(); }
   });
   $(`req-print-${k}`).addEventListener("click", async () => {
@@ -2814,6 +2814,8 @@ async function printPdf(k) {
       const d = await calPdf(); if (!d) { reqMsg(noBreaks()); return; }
       await offer(`${SECT[k].file}-${shownYears().join("-")}${PRN.span === 12 ? "" : "-" + PRN.span + "mo"}.pdf`, d, "The print dialog isn't available here, so a PDF was saved. Open it to print.");
       return; }
+    if (k === "me") { const d = await docPdf(); if (!d) return;   // PTO-150: the Detailed Plan's pages
+      await offer(`${SECT[k].file}-${shownYears().join("-")}.pdf`, d, "The print dialog isn't available here, so a PDF was saved. Open it to print."); return; }
     const { jsPDF } = await loadPdfLib(), doc = new jsPDF({ unit: "pt", format: "letter" }); let y = 48;
     doc.setFontSize(11);
     for (const l of [SECT[k].head, "", ...SECT[k].lines()]) {
@@ -2996,6 +2998,115 @@ $("req-save-cal").addEventListener("click", async () => { const f = await calFil
   $("req-share-cal").addEventListener("click", async () => { const f = await calFileOf(); if (!f) { reqMsg(noBreaks()); return; }
     const file = new File([f.data], f.name, { type: f.type });
     try { if (navigator.canShare && !navigator.canShare({ files: [file] })) throw { name: "NotAllowedError" }; await navigator.share({ files: [file], title: "My PTO plan" }); } catch (e) { if (e && e.name !== "AbortError") reqMsg("Sharing isn't available here. Use Save."); } }); }
+// PTO-150 (Lief, chat 111, mockup C2): the Detailed Plan prints as pages of Letter: "<year> PTO Plan" on every page of a year, a year starting a new page;
+// under the title on a year's first page its figures (PTO days used, days off, breaks, per PTO day; spread across the width) and the year's ribbon of breaks;
+// then the breaks down a timeline, a month's label once, each break a card with its dates, what it holds, its figures and its weeks drawn as the calendar draws them.
+// A break is under the year of its first day (D10). Drawn light, on paper, whatever the page's theme. Copy keeps the text (planLines).
+const DOC = { W: 816, H: 1056, S: 2.5 };
+function docItems() {
+  const bl = shownBreaks(); if (!bl.length) return [];
+  const AH = accrual().ahead, sdow = i => DAYNAMES[dowOf(i)].slice(0, 3), sd = i => { const d = dateOf(i); return `${sdow(i)} ${MNAMES[d.getMonth()].slice(0, 3)} ${d.getDate()}`; };
+  const out = x => !bl.some(q => x.a <= q.b && x.b >= q.a);
+  const alone = [...preRuns().filter(out).map(r => ({ a: r.a, b: r.b, t: preName(r), fig: `${plural(r.days.length, "day")}, pre-approved: not part of this request`, edge: "pre" })),
+    ...S.mand.list.filter(mandOk).map(r => ({ a: mandIdx(r.a), b: mandIdx(r.b), t: r.name })).filter(out).map(r => ({ ...r, fig: `${plural(r.b - r.a + 1, "day")} off, leave/shutdown: no PTO used`, edge: "leave" })),
+    ...[...PART.keys()].filter(i => !PTO.has(i)).map(i => ({ a: i, b: i, t: "Part-day PTO", fig: `${hrTxt(PART.get(i).h)} of PTO`, edge: "pto" }))].filter(r => inShown(r.a)).map(r => ({ ...r, an: [], p: [] }));
+  const items = bl.map(x => { const an = [], n = x.b - x.a + 1;
+    for (let k = x.a; k <= x.b; k++) { const h = bankAt(k); if (h) an.push({ k: "legal", t: `${bankLabel(h)} · ${sd(k)}` }); if (OFFEV.has(k)) an.push({ k: "legal", t: `${OFFEV.get(k).n} · ${sd(k)}` });
+      for (const e of at(k)) if (e.pers) an.push({ k: "pers", t: `${e.n} · ${sd(k)}` }); }
+    for (let k = x.a; k <= x.b; k++) { if (!MAND.has(k)) continue; let j = k; while (j < x.b && MAND.has(j + 1) && MAND.get(j + 1) === MAND.get(k)) j++; an.push({ k: "leave", t: `${MAND.get(k)} · ${k === j ? sd(k) : sd(k) + " – " + sd(j)}` }); k = j; }
+    for (let k = x.a; k <= x.b; k++) if (PRE.has(k)) an.push({ k: "pre", t: `${preName(preRuns().find(r => r.days.includes(k)))} · ${sd(k)}` });
+    const nA = x.p.filter(k => AH.has(k)).length; if (nA) an.push({ k: "ovr", t: `${plural(nA, "PTO day")} ${nA === 1 ? "is" : "are"} ahead of accrual` });
+    return { a: x.a, b: x.b, t: brkTitle(x), an, p: x.p, n, edge: "streak", fig: [[String(x.p.length), x.p.length === 1 ? " PTO day → " : " PTO days → "], [String(n), " days off · "], [mult(n, x.p.length), ""]] }; });
+  return items.concat(alone).sort((p, q) => p.a - q.a);
+}
+function docPages() {
+  const items = docItems(); if (!items.length) return [];
+  const { W, H, S: SC } = DOC, tok = {}, NAMES = ["--f-display", "--f-body", "--f-data", "--ink", "--muted", "--line", "--off", "--off-hatch", "--pto", "--pto-ink", "--c-legal", "--legal-ink", "--c-personal", "--pre", "--leave", "--streak", "--ovr"];
+  { const root = document.documentElement, was = root.dataset.theme; root.dataset.theme = "light"; const b = document.body, keep = b.getAttribute("style"); b.removeAttribute("style");   // the light tokens, then the theme back before a frame is drawn
+    const cs = getComputedStyle(b); for (const n of NAMES) tok[n] = cs.getPropertyValue(n).trim();
+    if (keep !== null) b.setAttribute("style", keep); if (was === undefined) delete root.dataset.theme; else root.dataset.theme = was; }
+  const v = n => tok[n], FD = v("--f-display") || "sans-serif", FB = v("--f-body") || "sans-serif", FM = v("--f-data") || "monospace";
+  const PX = 53, X1 = W - PX, IX = PX + 64, CALW = 7 * 22 + 6 * 3, KEYT = H - 37 - 9 - 13, LIM = KEYT - 12;
+  const byYear = new Map(); for (const it of items) { const y = dateOf(it.a).getFullYear(); if (!byYear.has(y)) byYear.set(y, []); byYear.get(y).push(it); }
+  const meas = document.createElement("canvas").getContext("2d"), tw = (t, f) => { meas.font = f; return meas.measureText(t).width; };
+  const fit = (t, f, w) => { if (tw(t, f) <= w) return t; while (t.length > 2 && tw(t + "…", f) > w) t = t.slice(0, -1); return t + "…"; };
+  const DOW2 = ["M", "T", "W", "T", "F", "S", "S"], mon0 = i => i - ((dowOf(i) + 6) % 7);   // the mockup's weeks start on Monday
+  const weeks = it => Math.round((mon0(it.b) + 7 - mon0(it.a)) / 7), cardH = it => Math.max(10 + 18 + 18 + it.an.length * 15.75 + 19 + 11, 10 + 12 + weeks(it) * 23 + 11);
+  const pages = [];   // { y, first, cards: [{ it, mo }] }
+  for (const [y, list] of byYear) { let pg = { y, first: true, cards: [] }, top = 48 + 34 + 14 + 2 + 74 + 16 + 42 + 4 + 18; pages.push(pg); let lastM = -1;
+    for (const it of list) { const h = cardH(it), m = dateOf(it.a).getMonth();
+      if (top + h > LIM && pg.cards.length) { pg = { y, first: false, cards: [] }; pages.push(pg); top = 48 + 34 + 14 + 2 + 18; lastM = -1; }
+      pg.cards.push({ it, mo: m !== lastM ? MNAMES[m].slice(0, 3).toUpperCase() : "", h, top }); lastM = m; top += h + 9; } }
+  return pages.map((pg, pn) => {
+    const c = document.createElement("canvas"); c.width = W * SC; c.height = H * SC; const g = c.getContext("2d"); g.scale(SC, SC); g.textBaseline = "alphabetic";
+    const txt = (t, x, y, f, col, al = "left") => { g.font = f; g.fillStyle = col; g.textAlign = al; g.fillText(t, x, y); return g.measureText(t).width; };
+    const rr = (x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); };
+    const hatch = (() => { const t = document.createElement("canvas"); t.width = t.height = 7; const h = t.getContext("2d"); h.fillStyle = v("--off"); h.fillRect(0, 0, 7, 7); h.strokeStyle = v("--off-hatch"); h.lineWidth = 2;
+      for (const q of [-7, 0, 7]) { h.beginPath(); h.moveTo(q, 0); h.lineTo(q + 7, 7); h.stroke(); } return g.createPattern(t, "repeat"); })();
+    const cell = (k, x, y, w, h) => { g.fillStyle = k === "off" ? hatch : k === "pto" ? v("--pto") : k === "legal" ? v("--c-legal") : k === "pre" ? v("--pre") : k === "leave" ? v("--leave") : "#fff"; rr(x, y, w, h, 3); g.fill();
+      if (k === "work" || k === "e") { g.strokeStyle = k === "e" ? "#EDF0F4" : v("--line"); g.lineWidth = 1; rr(x + .5, y + .5, w - 1, h - 1, 3); g.stroke(); } };
+    g.fillStyle = "#fff"; g.fillRect(0, 0, W, H);
+    txt(`${pg.y} PTO Plan`, PX, 48 + 27, `700 34px ${FD}`, v("--ink")); g.fillStyle = v("--ink"); g.fillRect(PX, 48 + 34 + 14, X1 - PX, 2);
+    let y = 48 + 34 + 14 + 2;
+    if (pg.first) { const yi = byYear.get(pg.y).filter(it => it.edge === "streak"), nP = nd(yi.reduce((s, it) => s + it.p.reduce((n, i) => n + dayFrac(i), 0), 0)), nO = yi.reduce((s, it) => s + it.n, 0);
+      const figs = [[String(nP), nP === 1 ? "PTO day used" : "PTO days used"], [String(nO), "days off"], [String(yi.length), yi.length === 1 ? "break" : "breaks"], [mult(nO, nP), "per PTO day"]];
+      const ws = figs.map(([n, l]) => Math.max(tw(n, `600 30px ${FM}`), tw(l, `500 11px ${FB}`))), gap = (X1 - PX - ws.reduce((a, b) => a + b, 0)) / 3;
+      let x = PX; figs.forEach(([n, l], k) => { const al = k === 3 ? "right" : "left", xx = k === 3 ? X1 : x; txt(n, xx, y + 14 + 25, `600 30px ${FM}`, v("--ink"), al); txt(l, xx, y + 14 + 30 + 13, `500 11px ${FB}`, v("--muted"), al); x += ws[k] + gap; });
+      y += 74; g.fillStyle = v("--line"); g.fillRect(PX, y, X1 - PX, 1); y += 16;
+      const y0 = dayIndex(pg.y, 0, 1), y1 = dayIndex(pg.y, 11, 31), N = y1 - y0 + 1, px = i => PX + (X1 - PX) * Math.max(0, Math.min(N, i - y0)) / N;
+      g.fillRect(PX, y + 18, X1 - PX, 1);
+      for (let m = 0; m < 12; m++) { const a = dayIndex(pg.y, m, 1); g.fillStyle = v("--line"); g.fillRect(px(a), y + 14, 1, 9); g.font = `500 9px ${FM}`; g.fillStyle = v("--muted"); g.textAlign = "center"; g.fillText(MNAMES[m].slice(0, 3).toUpperCase(), px(dayIndex(pg.y, m, 15)), y + 37); }
+      for (const it of yi) { g.fillStyle = v("--streak"); rr(px(it.a), y + 12, Math.max(4, px(Math.min(it.b, y1) + 1) - px(it.a)), 13, 3); g.fill();
+        for (const i of it.p) if (i >= y0 && i <= y1) { g.fillStyle = v("--pto"); g.fillRect(px(i) + 1, y + 4, 3, 6); } }
+      y += 42 + 4; }
+    y += 18;
+    const sx = PX + 40; g.fillStyle = v("--line"); g.fillRect(sx, y + 6, 2, pg.cards.reduce((s, q) => s + q.h + 9, -9) - 12);
+    for (const { it, mo, h } of pg.cards) {
+      const x0 = IX, w = X1 - IX, edge = v("--" + it.edge) || v("--streak");
+      g.fillStyle = "#fff"; rr(x0, y, w, h, 6); g.fill(); g.strokeStyle = v("--line"); g.lineWidth = 1; rr(x0 + .5, y + .5, w - 1, h - 1, 6); g.stroke();
+      g.fillStyle = edge; rr(x0, y, 4, h, [6, 0, 0, 6]); g.fill();
+      g.beginPath(); g.arc(sx + 1, y + 21, 5, 0, 2 * Math.PI); g.fillStyle = "#fff"; g.fill(); g.lineWidth = 2.5; g.strokeStyle = edge; g.stroke();
+      if (mo) txt(mo, IX - 40, y + 24, `600 9.5px ${FM}`, v("--muted"), "right");
+      const tx = x0 + 18, tW = w - 18 - 14 - CALW - 14, yr = dateOf(it.b).getFullYear() !== dateOf(it.a).getFullYear() ? `, ${dateOf(it.b).getFullYear()}` : "";
+      const lday = i => { const d = dateOf(i); return `${DFULL[d.getDay()]}, ${MNAMES[d.getMonth()]} ${d.getDate()}`; };
+      let ty = y + 10 + 14; txt(fit(it.t, `700 14px ${FD}`, tW), tx, ty, `700 14px ${FD}`, v("--ink"));
+      ty += 17; txt(fit(it.a === it.b ? lday(it.a) : `${lday(it.a)} – ${lday(it.b)}${yr}`, `400 10.5px ${FM}`, tW), tx, ty, `400 10.5px ${FM}`, v("--muted"));
+      ty += 5;
+      for (const a of it.an) { ty += 15.75; g.beginPath(); g.arc(tx + 3.5, ty - 4, 3.5, 0, 2 * Math.PI); g.fillStyle = v({ legal: "--c-legal", pers: "--c-personal", leave: "--leave", pre: "--pre", ovr: "--ovr" }[a.k]); g.fill();
+        txt(fit(a.t, `400 10.5px ${FB}`, tW - 13), tx + 13, ty, `400 10.5px ${FB}`, v("--ink")); }
+      ty += 19;
+      if (typeof it.fig === "string") txt(fit(it.fig, `400 10.5px ${FB}`, tW), tx, ty, `400 10.5px ${FB}`, v("--muted"));
+      else { let fx = tx; for (const [b, l] of it.fig) { fx += txt(b, fx, ty, `600 12px ${FM}`, v("--ink")); fx += txt(l, fx, ty, `400 10.5px ${FB}`, v("--muted")); } }
+      const cx = X1 - 14 - CALW, cy = y + 10; DOW2.forEach((d, k) => txt(d, cx + k * 25 + 11, cy + 8, `500 7.5px ${FM}`, v("--muted"), "center"));
+      const s0 = mon0(it.a), nW = weeks(it);
+      for (let k = 0; k < nW * 7; k++) { const i = s0 + k, inb = i >= it.a && i <= it.b, col = k % 7, row = Math.floor(k / 7), x = cx + col * 25, yy = cy + 12 + row * 23;
+        const kd = !inb ? "e" : PTO.has(i) ? "pto" : PRE.has(i) ? "pre" : holAt(i) ? "legal" : MAND.has(i) ? "leave" : dayOff(i) ? "off" : "work";
+        cell(kd, x, yy, 22, 20);
+        if (inb && at(i).some(e => e.pers)) { g.strokeStyle = v("--c-personal"); g.lineWidth = 2; rr(x + 1, yy + 1, 20, 18, 3); g.stroke(); }
+        if (inb) { txt(String(dateOf(i).getDate()), x + 3, yy + 9, `${kd === "pto" || kd === "legal" ? 700 : 500} 8px ${FM}`, kd === "pto" ? v("--pto-ink") : kd === "legal" ? v("--legal-ink") : v("--ink"));
+          if (it.edge === "streak") { g.fillStyle = v("--streak"); g.fillRect(x, yy + 20, i === it.b || col === 6 ? 22 : 25, 3); } } }
+      y += h + 9; }
+    g.fillStyle = v("--line"); g.fillRect(PX, KEYT - 9, X1 - PX, 1);
+    let kx = PX; const ky = KEYT + 7;
+    for (const [k, l] of [["pto", "PTO day"], ["legal", "Holiday"], ["off", "Day off"], ["rem", "Reminder"], ["brk", "Break"]]) {
+      if (k === "brk") { g.fillStyle = v("--streak"); g.fillRect(kx, ky - 4, 16, 3); kx += 21; }
+      else if (k === "rem") { g.strokeStyle = v("--c-personal"); g.lineWidth = 2; rr(kx + 1, ky - 9, 8, 8, 2); g.stroke(); kx += 15; }
+      else { cell(k, kx, ky - 10, 10, 10); kx += 15; }
+      kx += txt(l, kx, ky, `500 9.5px ${FB}`, v("--muted")) + 16; }
+    txt(`${scnName(SCN.cur)} · ${pn + 1} of ${pages.length}`, X1, ky, `500 9.5px ${FM}`, v("--muted"), "right");
+    return c; });
+}
+// The window's pages of the Detailed Plan, as the calendar's; Print and the PDF use the same pages
+async function fillDoc() { const box = $("req-me-img"), tk = fillDoc.n = (fillDoc.n || 0) + 1;
+  for (const im of box.querySelectorAll("img")) URL.revokeObjectURL(im.src); box.textContent = "";
+  try { await document.fonts.ready; } catch (e) {} if (tk !== fillDoc.n) return;
+  const cs = docPages();
+  for (const [k, c] of cs.entries()) { const b = await new Promise(ok => c.toBlob(ok, "image/png")); if (tk !== fillDoc.n) return; if (!b) continue;
+    const im = new Image(); im.src = URL.createObjectURL(b); im.alt = `Detailed Plan, page ${k + 1} of ${cs.length}`; box.append(im); } }
+async function docPdf() { const { jsPDF } = await loadPdfLib(), doc = new jsPDF({ unit: "pt", format: "letter" }); try { await document.fonts.ready; } catch (e) {}
+  const cs = docPages(); if (!cs.length) return null;
+  cs.forEach((c, n) => { if (n) doc.addPage(); doc.addImage(c, "PNG", 0, 0, 612, 792, undefined, "FAST"); });   // the whole sheet
+  return doc.output("arraybuffer"); }
 // ---------- search ----------
 const ALL = []; BYDAY.forEach((day, k) => day.forEach(e => ALL.push({ i: k - OFF, e, k: (e.n + " " + (e.al || []).join(" ") + " " + (e.plF || e.plS || placeOf(e))).toLowerCase() })));
 // PTO-378 (Lief, chat 80): where the results hold a national event and state observances of the same name (or of a name
