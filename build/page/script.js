@@ -1225,7 +1225,8 @@ addEventListener("resize", fixTops); $("p-cats").addEventListener("toggle", fixT
   $("menu-save").addEventListener("click", () => { shut(); diskSave(); });
   $("menu-open").addEventListener("click", () => { shut(); $("disk-file").value = ""; $("disk-file").click(); });
   $("menu-tip").addEventListener("click", ev => { shut(); window.open(ev.currentTarget.dataset.href, "_blank", "noopener,noreferrer"); });   // PTO-045 (Lief, chat 79): Ko-fi in a new tab; nothing is sent from the page
-  for (const id of ["menu-blog", "menu-faq", "menu-about", "menu-priv"]) $(id).addEventListener("click", ev => { shut(); const u = ev.currentTarget.dataset.href; if (window.self === window.top) location.href = u; else window.open(u, "_blank", "noopener,noreferrer"); });   // PTO-507 (Lief, chat 101): the Blog in the same tab (the plans are in localStorage after every change, Back returns); inside a frame (the artifact) it cannot, so a new tab
+  for (const id of ["menu-blog", "menu-faq", "menu-about", "menu-priv"]) $(id).addEventListener("click", ev => { const u = ev.currentTarget.dataset.href; if (window.self === window.top) location.href = u; else { shut(); window.open(u, "_blank", "noopener,noreferrer"); } });   /* PTO-561 (Lief, chat 107): leaving in the same tab, the menu stays open until the page goes, so the calendar under it does not flash its outline */
+  addEventListener("pageshow", e => { if (e.persisted && !$("menu").hidden) shut(); });   // and is shut when Back shows this page from the browser's cache   // PTO-507 (Lief, chat 101): the Blog in the same tab (the plans are in localStorage after every change, Back returns); inside a frame (the artifact) it cannot, so a new tab
   $("menu-print").addEventListener("click", () => { shut(); openReq("cal"); });   // PTO-400 (Lief, chat 87): Print makes the full-year calendar only
   { const cw = $("cmpwin"); cw.querySelector(".win-x").addEventListener("click", () => cw.close());   // PTO-300: Compare in the header opens the plans
     cw.addEventListener("click", ev => { if (ev.target === cw) cw.close(); }); cw.addEventListener("close", () => $("cmp-b").focus());
@@ -2702,6 +2703,12 @@ function capFit() { const t = document.querySelector("#year .month .mt"); if (!t
   if (w) $("year").style.setProperty("--capw", Math.round(w * 1.3) + "px"); }
 $("vw-cal").addEventListener("click", () => { if (YR.want) setYr(true); else setView(false); });   // Calendar comes back on the span last picked
 $("vw-tl").addEventListener("click", () => setView(true));
+// PTO-565 (Lief, chat 107): the zoom - + stand over the top-right month's title; that month (.zc) keeps its count clear of them
+function czMark() { let b = null; for (const m of $("year").querySelectorAll(".month")) { const r = m.getBoundingClientRect(); if (!r.width) continue;
+    if (!b || r.top < b.r.top - 2 || (Math.abs(r.top - b.r.top) <= 2 && r.right > b.r.right)) b = { m, r }; }
+  for (const m of $("year").querySelectorAll(".month.zc")) if (!b || m !== b.m) m.classList.remove("zc"); if (b) b.m.classList.add("zc"); }
+if (typeof ResizeObserver === "function") new ResizeObserver(() => czMark()).observe($("year"));
+new MutationObserver(() => requestAnimationFrame(czMark)).observe($("year"), { childList: true, attributes: true, attributeFilter: ["hidden"], subtree: true });
 { const v = $("tl-view"), onBar = e => { const q = v.getBoundingClientRect(); return e.clientY > q.top + v.clientTop + v.clientHeight - TL_PB || e.clientX >= q.left + v.clientLeft + v.clientWidth; }, px = e => e.clientX - v.getBoundingClientRect().left; let pend = null, drag = null, pin = null;
   $("tl-names").addEventListener("click", ev => { const b = ev.target.closest("button[data-g]"); if (b) tlCard(b.dataset.g); });
   $("tl-pl").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; const k = +b.dataset.k; scnFlip(k); requestAnimationFrame(() => requestAnimationFrame(() => $("tl-pl").querySelector(`[data-k="${k}"]`)?.focus())); });
