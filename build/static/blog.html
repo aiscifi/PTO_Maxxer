@@ -60,12 +60,12 @@ footer { margin-top: 24px; color: var(--muted); font-size: 13px; }
 .smenu a:hover, .smenu a:focus-visible { background: var(--bg); } .smenu a[aria-current="page"] { font-weight: 700; }
 @media print { .top { display: none; } }
 .top .nm-h { margin: 0 auto 0 0; display: flex; gap: .3em; align-items: baseline; } .top .nm-h .nm { margin: 0; } .top .nm.sect { color: var(--muted); }   /* PTO-562 (Lief, chat 107): Blog after the name on the header line */
-.nbtn:first-child { border-radius: 5px 0 0 5px; } .nbtn:last-child { border-radius: 0 5px 5px 0; }   /* the hover fill follows the round corners */
+.nbtn:first-child { border-radius: 5px 0 0 5px; } .nbtn:last-of-type { border-radius: 0 5px 5px 0; }   /* the hover fill follows the round corners */
 .smenu .msep { height: 1px; margin: 4px 6px; background: var(--line); }   /* PTO-563: the planner's groups */
 /* PTO-562 (Lief, chat 107): the posts as six shaded boxes, three across, the size of a month in the planner's 3-month calendar and shaded as its
    controls boxes; the pointer outlines a box; the newest post top left, its title, date, a thin rule and the start of its text */
-main.grid { max-width: 1060px; padding: 10px 16px 40px; }
-.posts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+main.grid { max-width: 1060px; padding: 20px 16px 40px; }   /* PTO-569 (Lief, chat 107): the space under the header row and between the boxes doubled (10px and 14px until v2.1.t) */
+.posts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 0; list-style: none; }
 .posts > li { position: relative; aspect-ratio: 1 / 1; min-height: 260px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; transition: border-color .15s, box-shadow .15s; }
 .posts > li:hover, .posts > li:has(:focus-visible) { border-color: var(--focus); box-shadow: inset 0 0 0 1px var(--focus); }
 .posts a.post { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; padding: 16px 18px; color: var(--ink); text-decoration: none; }
