@@ -2375,7 +2375,7 @@ function renderSum() {
   sum.innerHTML = (bl.length ? stat(nPto, "PTO day", " used") : "") + rest + wl; pd.innerHTML = rest;   // PTO-417 (Lief, chat 88): in PTO Results the warning is a tip (the line was cut off); the Print window, which scrolls, keeps its line
   if (warn.length) { pd.dataset.tip = warn.join(". ") + "."; pd.tabIndex = 0; pd.setAttribute("role", "note"); pd.setAttribute("aria-label", pd.dataset.tip); } else { delete pd.dataset.tip; pd.removeAttribute("tabindex"); pd.removeAttribute("role"); pd.removeAttribute("aria-label"); }   // PTO-336 (Lief, chat 79): N PTO days used in the Print window's box, not in PTO Days (Used there)
   sum.classList.toggle("over", over.length > 0 || nAhead > 0); pd.classList.toggle("over", sum.classList.contains("over"));
-  for (const id of ["req-copy-me", "req-print-me"]) $(id).disabled = !bl.length;
+  $("req-print-me").disabled = !bl.length;   // PTO-587: no Copy here
 }
 const DFULL = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 // PTO-050: the hours after a date: every day's in Hours; in Days a part day's only, with its share of the day
@@ -2758,9 +2758,9 @@ $("reqwin-x").addEventListener("click", closeReq);
 $("reqwin").addEventListener("click", ev => { if (ev.target === $("reqwin")) closeReq(); });   // a click on the backdrop
 for (const k of Object.keys(SECT)) {
   for (const id of [`req-copy-${k}`, `req-print-${k}`, `req-save-${k}`, `req-share-${k}`]) $(id)?.addEventListener("click", ev => { if (ev.detail) ev.currentTarget.blur(); }, true);   // a pointer click leaves no focus ring behind
-  if (k !== "cal") $(`req-copy-${k}`).addEventListener("click", () => {
-    const txt = SECT[k].lines().join("\n"), name = k === "hr" ? "The HR request" : "The event plan";
-    const fallback = () => { if (k === "me") $("req-me").hidden = false; const r = document.createRange(); r.selectNodeContents($(`req-${k}`)); const g = getSelection(); g.removeAllRanges(); g.addRange(r); reqMsg(`${name} is selected. Press Ctrl+C (or Cmd+C) to copy.`); };
+  if (k === "hr") $(`req-copy-${k}`).addEventListener("click", () => {   // PTO-587 (Lief, chat 111): Copy on the HR Request only
+    const txt = SECT[k].lines().join("\n"), name = "The HR request";
+    const fallback = () => { const r = document.createRange(); r.selectNodeContents($(`req-${k}`)); const g = getSelection(); g.removeAllRanges(); g.addRange(r); reqMsg(`${name} is selected. Press Ctrl+C (or Cmd+C) to copy.`); };
     try { navigator.clipboard.writeText(txt).then(() => reqMsg(`${name} is copied.`), fallback); } catch (e) { fallback(); }
   });
   $(`req-print-${k}`).addEventListener("click", async () => {
