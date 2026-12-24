@@ -902,6 +902,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .win.rq { width: min(1000px, calc(100vw - 32px)); } .win.rq .win-b { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .rqh { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 38px; margin-bottom: 8px; }
 .win-b .rqh h3 { margin: 0; font-family: var(--f-display); font-size: 18px; font-weight: 700; text-transform: none; letter-spacing: 0; color: var(--ink); }
+.rqt .cmpb[aria-pressed="true"] { background: var(--pick); box-shadow: inset 0 0 0 2px var(--ink); color: var(--ink); font-weight: 700; }   /* PTO-543: Artwork, on in the selected look */
 .rqt { display: flex; gap: 6px; } .rqt .cmpb:disabled { opacity: .4; cursor: not-allowed; } .rqt .cmpb:disabled:hover { color: var(--muted); background: var(--surface); }
 .win.rq .sumline { margin: 0 0 8px; }
 .win.rq .win-f { justify-content: space-between; } .win.rq .win-f .toast { margin: 0; }
@@ -1417,7 +1418,15 @@ body.basic .prow, .prow[hidden] { display: none; }
         <div class="menu-l" role="menu" aria-label="Menu">
         <button type="button" role="menuitem" id="menu-save" aria-haspopup="dialog" title="Save your four plans and the theme to a file">Save</button>   <!-- PTO-523 (Lief, chat 101): Save As reads Save -->
         <button type="button" role="menuitem" id="menu-open" aria-haspopup="dialog" title="Open plans saved to a file; they replace the plans here">Open</button>
-        <button type="button" role="menuitem" id="menu-print" aria-haspopup="dialog" title="The plan as a full-year calendar, to save, share or print">Print</button>   <!-- PTO-400 (Lief, chat 87): the calendar only; HR Request and Event Plan are pills in PTO Calculations -->
+        <button type="button" role="menuitem" id="menu-print" aria-expanded="false" aria-controls="menu-print-s" title="Print the HR request, the detailed plan or the calendar">Print</button>   <!-- PTO-543 (Lief, chats 106 and 109): a submenu under it (row 42, .msub); the full-year calendar only from PTO-400 (chat 87) until v2.1.y -->
+        <div class="msub" id="menu-print-s" hidden>
+          <button type="button" role="menuitem" data-k="hr" aria-haspopup="dialog" title="The request to send your manager or HR">HR Request</button>
+          <button type="button" role="menuitem" data-k="me" aria-haspopup="dialog" title="The plan, break by break, with its events">Detailed Plan</button>
+          <button type="button" role="menuitem" data-span="1" aria-haspopup="dialog" title="The calendar, a month a page">Calendar: Month</button>
+          <button type="button" role="menuitem" data-span="2" aria-haspopup="dialog" title="The calendar, two months a page">Calendar: 2 Months</button>
+          <button type="button" role="menuitem" data-span="3" aria-haspopup="dialog" title="The calendar, three months a page">Calendar: 3 Months</button>
+          <button type="button" role="menuitem" data-span="12" aria-haspopup="dialog" title="The calendar, the year on a page">Calendar: 12 Months</button>
+        </div>
         <button type="button" role="menuitem" id="menu-exp" aria-haspopup="dialog" title="Your breaks as a calendar file">Export</button>
         <!-- PTO-563 (Lief, chat 107): four groups: the plan; the site's pages; Theme and Planned Features; Ko-fi last. Help (PTO-299) will be a group after the first. One list until v2.1.s -->
         <div class="msep" role="separator"></div>
@@ -1725,7 +1734,7 @@ body.basic .prow, .prow[hidden] { display: none; }
   <div class="win-b" id="reqwin-b">
     <section data-s="hr"><div class="rqh"><h3>HR Request</h3><span class="rqt"><button class="cmpb" id="req-copy-hr" type="button">Copy</button><button class="cmpb" id="req-print-hr" type="button">Print</button></span></div><pre id="req-hr"></pre></section>
     <section data-s="me"><div class="rqh"><h3>Detailed Plan</h3><span class="rqt"><button class="cmpb" id="req-copy-me" type="button">Copy</button><button class="cmpb" id="req-print-me" type="button">Print</button></span></div><div class="sumline" id="sumline"></div><pre id="req-me"></pre></section>
-    <section data-s="cal"><div class="rqh"><h3>Calendar</h3><span class="rqt"><button class="cmpb" id="req-save-cal" type="button" title="Save the picture as a PNG file">Save</button><button class="cmpb" id="req-share-cal" type="button" title="Send the picture with your device's share sheet" hidden>Share</button><button class="cmpb" id="req-print-cal" type="button">Print</button></span></div><div class="rqimg" id="req-cal"></div></section>   <!-- PTO-047 (Lief, chat 83) -->
+    <section data-s="cal"><div class="rqh"><h3 id="req-cal-h">Calendar</h3><span class="rqt"><button class="cmpb" id="req-art-cal" type="button" aria-pressed="true" hidden>Artwork</button><button class="cmpb" id="req-save-cal" type="button" title="Save the picture as a PNG file">Save</button><button class="cmpb" id="req-share-cal" type="button" title="Send the picture with your device's share sheet" hidden>Share</button><button class="cmpb" id="req-print-cal" type="button">Print</button></span></div><div class="rqimg" id="req-cal"></div></section>   <!-- PTO-047 (Lief, chat 83) -->
   </div>
   <div class="win-f">
     <div class="toast" id="req-msg" role="status"></div>
