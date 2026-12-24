@@ -1510,7 +1510,7 @@ const ADV = [["week2", "Other Shifts"], ["rot", "Other Shifts"], ["carry", "Carr
 function advUsed() { if (!SCN_DEFAULT) return []; const d = JSON.parse(SCN_DEFAULT), n = snapshot(), at = (o, k) => k.split(".").reduce((v, q) => v == null ? v : v[q], o), out = [];
   for (const [k, w] of ADV) if (JSON.stringify(at(n, k) ?? null) !== JSON.stringify(at(d, k) ?? null) && !out.includes(w)) out.push(w); return out; }
 function paintMode() { $("md-b").setAttribute("aria-pressed", BASIC); $("md-a").setAttribute("aria-pressed", !BASIC); const u = BASIC ? advUsed() : [], e = $("adv-n");
-  e.hidden = !u.length; e.title = u.length ? `Set in Advanced and still applied here: ${u.join(", ")}.` : ""; }
+  e.hidden = !u.length; e.title = u.length ? `Set in Advanced and still applied here: ${u.join(", ")}.` : ""; $("mtog").classList.toggle("used", u.length > 0); }   // PTO-585: the Advanced half yellow, Settings In Use under it
 function setMode(basic, keep = true) { const B = document.body.classList;
   if (basic !== BASIC) { BASIC = basic;
     if (basic) { if (TLON) setView(false); if (YRON) { setYr(false); YR.want = true; } // PTO-312 (Lief, chat 103): Basic opens on Month; on two months where they fit (PTO-547, below)

@@ -1004,8 +1004,10 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
    Basic hides the view toggle, Compare, PTO Balance's three folds, Other Shifts, the state field, the calendar's head bar and the whole left pane: the calendar takes the row's width.
    In Basic, PTO Balance is split: the balance above, Auto Maxxer's four strategies below a line, all days used. On a phone Basic is the calendar alone. */
 .brand { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; min-width: 0; } .vtog.mtog { height: 32px; display: grid; grid-template-columns: 1fr 1fr; } .mtog button { padding: 0 12px; font-size: 13px; }   /* two equal halves, the width of the longer word (unequal at v2.0.42) */
-.advn { padding: 1px 6px; border-radius: 4px; background: var(--ovr); color: var(--ovr-on); font-size: 12px; font-weight: 700; white-space: nowrap; cursor: default; }   /* Lief, chat 94: no link, yellow; on the light page yellow text does not read, so it is the over-balance chip there */
-:root[data-theme="dark"] .advn { padding: 0; background: none; color: var(--ovr); } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .advn { padding: 0; background: none; color: var(--ovr); } }
+/* PTO-585 (Lief, chat 111): settings made in Advanced and still applied in Basic fill the Advanced half yellow (the over-balance chip's colors, chat 94), and Settings In Use stands under it,
+   out of the flow so nothing moves; "Advanced settings in use" was a chip beside the toggle until v2.1.33 */
+#mtog { position: relative; overflow: visible; } #md-b { border-radius: calc(var(--r) - 1px) 0 0 calc(var(--r) - 1px); } #md-a { border-radius: 0 calc(var(--r) - 1px) calc(var(--r) - 1px) 0; }   /* visible, for the line under it; the halves keep the corners */ #mtog.used #md-a { background: var(--ovr); color: var(--ovr-on); } #mtog.used #md-a:hover { box-shadow: inset 0 0 0 1px var(--ovr-ed); }
+.advn { position: absolute; top: calc(100% + 2px); left: 50%; right: 0; text-align: center; font-size: 10px; font-weight: 600; line-height: 1.2; color: var(--ink); white-space: nowrap; cursor: default; pointer-events: auto; }
 /* Auto Maxxer's box (Basic only): the strategies two by two, drawn as the settings row's fields (.pkgs: 28px, radius 6px, 1px line; picked: the --pick fill); the five boxes share the row equally */
 body.basic #auf { display: none; }
 #amx-b #au-strat { display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: row; gap: 6px; margin-top: 8px; }
@@ -1020,7 +1022,7 @@ body.basic #auf { display: none; }
 body.basic #cmp-b, body.basic #p-days .folds3, body.basic #p-sched .folds3, body.basic #stbox, body.basic #rbox, body.basic .left, body.basic .gcol { display: none !important; }
 body.basic .desk { --lcol: 0px; grid-template-columns: minmax(0, 1fr); grid-template-areas: "main"; column-gap: 0; }
 @media screen and (max-width: 900px) { body.basic .desk { grid-template-columns: 100%; overflow-x: hidden; } body.basic .main { grid-column: 1; } }
-@media (max-width: 699px) { .mtog button { padding: 0 9px; } .advn { font-size: 11px; } }
+@media (max-width: 699px) { .mtog button { padding: 0 9px; } }
 /* PTO-341 (Lief, chat 94): Year, twelve small months on one screen in the calendar's marks (PTO ink fill, holiday blue, hatched day off, the green break stripe, the over-balance yellow,
    an event's or a reminder's dot). The months take 4 columns, 3 or 2 as the pane narrows; the cells' height is set so the twelve fit the pane (yrDraw), 18px at least, then it scrolls.
    A day's click is the calendar's; a month's name opens the calendar on that month. The head is the Timeline's: year pills, the plan's name, its four figures (PTO-440). */
@@ -1308,7 +1310,7 @@ body.basic .prow, .prow[hidden] { display: none; }
 @media (max-width: 1279px) { .mreg .cbox { width: 156px; } } @media (min-width: 700px) and (max-width: 1199px) { body:not(.basic) .mast { grid-template-columns: minmax(0, 1fr) auto; } body:not(.basic) .mreg { grid-row: 2; grid-column: 1 / -1; justify-self: start; } }   /* PTO-460: Range beside Country and the toggle takes a second line under 1200px */
 /* PTO-467 (chat 95): on a phone the title and the page's buttons share the first line; the two toggles, then Country and Range, stand under them two by two (Compare lay over Advanced until v2.0.50) */
 @media (max-width: 699px) { .mast { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 10px; } .brand, .mreg { display: contents; } .mast h1 { grid-area: 1 / 1; } .mright { grid-area: 1 / 2; }
-  #mtog { order: 1; } #ctbox { order: 2; } #rbox { order: 3; grid-column: 1 / -1; } #adv-n { order: 5; grid-column: 1 / -1; justify-self: start; } .mast .vtog { height: 36px; display: grid; grid-template-columns: 1fr 1fr; } .mast .vtog button { padding: 0 2px; font-size: 13px; } .mreg .cbox { min-width: 0; width: auto; }
+  #mtog { order: 1; } #ctbox { order: 2; } #rbox { order: 3; grid-column: 1 / -1; } .mast .vtog { height: 36px; display: grid; grid-template-columns: 1fr 1fr; } .mast .vtog button { padding: 0 2px; font-size: 13px; } .mreg .cbox { min-width: 0; width: auto; }
   #st-list { flex-direction: column; width: min(300px, calc(100vw - 16px)); } #st-list .copts { width: auto; max-height: 30vh; } #st-list .cprev { width: auto; max-height: 30vh; border-left: none; border-bottom: 1px solid var(--line); } }
 @media print { .mreg { display: none; } }
 @media (min-width: 700px) { .mast .rngb { box-sizing: border-box; width: 212px; } }   /* PTO-556 (Lief, chat 106): Range keeps one width, its widest (a custom range), so the header holds still */
@@ -1401,8 +1403,8 @@ body.basic .prow, .prow[hidden] { display: none; }
   <header class="mast">
     <div class="brand"><h1 id="title"><a href="/" id="title-a" title="Reload the page">PTO Maxxer</a></h1>
       <!-- PTO-434 (Lief, chat 94): Basic and Advanced. The page opens in Basic; the choice is kept in this browser. Basic shows the plan's core: PTO Balance with Auto Maxxer under it, the days not worked, the holiday list, PTO Results and the calendar of the window's first year -->
-      <div class="vtog mtog" id="mtog" role="group" aria-label="Mode"><button type="button" id="md-b" data-w="Basic" aria-pressed="true" title="The plan's core on one screen: your PTO, Auto Maxxer, your days off, holidays and the calendar">Basic</button><button type="button" id="md-a" data-w="Advanced" aria-pressed="false" title="Everything: carryover, accruals, hours, other shifts, states, events, reminders, the Timeline and Compare">Advanced</button></div>   <!-- PTO-312 (Lief, chat 103): Basic's calendar span, beside the mode -->
-      <span class="advn" id="adv-n" role="status" hidden>Advanced settings in use</span></div>   <!-- PTO-346 (chat 73): no version label on the page -->
+      <div class="vtog mtog" id="mtog" role="group" aria-label="Mode"><button type="button" id="md-b" data-w="Basic" aria-pressed="true" title="The plan's core on one screen: your PTO, Auto Maxxer, your days off, holidays and the calendar">Basic</button><button type="button" id="md-a" data-w="Advanced" aria-pressed="false" title="Everything: carryover, accruals, hours, other shifts, states, events, reminders, the Timeline and Compare">Advanced</button><span class="advn" id="adv-n" role="status" hidden>Settings In Use</span></div>   <!-- PTO-312 (Lief, chat 103): Basic's calendar span, beside the mode -->
+      </div>   <!-- PTO-346 (chat 73): no version label on the page -->
     <!-- PTO-388 (Lief, chat 84): Country in the header; the state field left it for Employer Holidays at PTO-415 -->
     <div class="mreg" id="mreg">
       <div class="cbox" id="ctbox"><input type="text" id="ctry" role="combobox" aria-expanded="false" aria-controls="ctry-list" aria-autocomplete="list" aria-label="Country: type or pick" autocomplete="off" spellcheck="false" value="United States" title="Country. Only the United States is available now" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other">
