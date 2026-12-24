@@ -170,8 +170,15 @@ def prep(tid, only_portrait=False):
     if P.get('pcrop', '').strip() and T.get('pimg'):
         portrait(P, T, whole, w, share)
     fw = min(int(P['full_width']), src.width)   # PTO-580: never wider than the source
-    full = src.resize((fw, round(fw * src.height / src.width)), Image.LANCZOS)
-    full.save(os.path.join(SRC, T['full']), 'WEBP', quality=int(P['full_q']), method=6)
+    out = os.path.join(SRC, T['full'])
+    if T['full'].endswith('.jpg'):   # PTO-580 (Lief, chat 112): a photograph's print as a JPEG: the source's own bytes when it needs no cut or
+        if fw == src.width and not P['crop'].strip() and fetch(P['source']).lower().endswith(('.jpg', '.jpeg')):   # scaling, as the photo site serves it
+            import shutil
+            shutil.copyfile(fetch(P['source']), out)
+        else:
+            src.resize((fw, round(fw * src.height / src.width)), Image.LANCZOS).save(out, 'JPEG', quality=int(P['full_q']), optimize=False, progressive=True)
+    else:
+        src.resize((fw, round(fw * src.height / src.width)), Image.LANCZOS).save(out, 'WEBP', quality=int(P['full_q']), method=6)
     thumb(tid)
     for k in ('img', 'full', 'pimg'):
         if not T.get(k) or not os.path.exists(os.path.join(SRC, T[k])):
