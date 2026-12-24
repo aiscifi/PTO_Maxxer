@@ -99,6 +99,7 @@ button, input, select { font: inherit; color: inherit; }
 .nbtn:hover, .nbtn[aria-expanded="true"] { color: var(--ink); background: var(--bg); }
 .nbtn .i { width: 20px; height: 20px; }
 .nbtn:focus-visible { outline-offset: -2px; }
+.nbtn:first-child { border-radius: calc(var(--r) - 1px) 0 0 calc(var(--r) - 1px); } .nbtn:last-child { border-radius: 0 calc(var(--r) - 1px) calc(var(--r) - 1px) 0; }   /* Lief, chat 107: the hover fill and the focus ring follow the round corners (square, clipped by the edge, until v2.1.s) */
 .menu { position: absolute; z-index: 30; top: calc(100% + 6px); right: -1px; min-width: 200px; padding: 4px; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 8px 24px rgba(0,0,0,.14); }
 .menu[hidden] { display: none; }
 .menu button { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 8px 10px; border: none; border-radius: 4px; background: none; color: var(--ink); font-size: 14px; font-weight: 600; text-align: left; cursor: pointer; }
@@ -108,7 +109,7 @@ button, input, select { font: inherit; color: inherit; }
 /* PTO-374 (Lief, chat 79): Contact & Privacy and About open in the menu under their entry; the menu widens and scrolls */
 .menu button[aria-expanded="true"] { background: var(--pick); }
 .menu small { white-space: nowrap; } .menu small .ext { width: 11px; height: 11px; vertical-align: -1px; margin-left: 2px; }
-.menu { min-width: 236px; } .menu-l { display: flex; flex-direction: column; }
+.menu { min-width: 236px; } .menu-l { display: flex; flex-direction: column; } .msep { height: 1px; margin: 4px 6px; background: var(--line); }   /* PTO-563 */
 /* PTO-047 (Lief, chat 83): Print's entries under it, set in; the Print window shows the one asked for */
 .msub { display: flex; flex-direction: column; } .msub[hidden] { display: none; } .menu .msub button { padding-left: 26px; font-weight: 500; }
 #reqwin[data-show] { width: min(720px, calc(100vw - 32px)); } #reqwin[data-show] .win-b { grid-template-columns: minmax(0, 1fr); }   /* one section, one column */
@@ -224,8 +225,15 @@ body.lc .gutter::after { background: var(--streak); } body.lc .phandle { border-
 }
 /* PTO-396 (Lief, chat 87): a box the pointer is over, or that holds the focus, takes the 2px --focus outline of PTO-395's open drop;
    a hover on its title shows #hovtip, what to do there (the menu's surface, 13px) */
-.strip > .panel:is(:hover, :focus-within) { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }
-@media screen and (min-width: 901px) { :is(.left, .main):is(:hover, :focus-within) { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); } }   /* PTO-551 (Lief, chat 107): the left pane and the calendar/Timeline pane take the header boxes' outline while the pointer is over them or the focus is in them */
+.strip > .panel:is(:hover, :has(:focus-visible)) { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }   /* PTO-551 (Lief, chat 107): the outline follows the pointer and leaves with it; keyboard focus inside shows it too (:focus-within kept it after a click until v2.1.s) */
+@media screen and (min-width: 901px) {
+  :is(.left, body:is(.tlon, .yron) .main):is(:hover, :has(:focus-visible)) { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }
+  /* PTO-551 (Lief, chat 107, option b): in the calendar the pane has no edge and the month under the pointer takes the outline, drawn inside it so
+     the pane's edge does not clip it; the months fill the pane's old edge and padding and stand level with the left pane. The Timeline and the Year
+     keep the pane's edge and outline */
+  body:not(.tlon):not(.yron) .main { border-color: transparent; padding: 0 2px 32px 0; }
+  body:not(.tlon):not(.yron) #year .month:is(:hover, :has(:focus-visible)) { border-color: var(--focus); box-shadow: inset 0 0 0 1px var(--focus); }
+}   /* PTO-551 (Lief, chat 107): the left pane and the calendar/Timeline pane take the header boxes' outline while the pointer is over them or the focus is in them */
 .pht[data-tip] { cursor: help; }
 #hovtip { position: fixed; z-index: 60; max-width: 300px; padding: 8px 10px; font-size: 13px; font-weight: 400; line-height: 1.4; color: var(--ink);
   background: var(--surface); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,.14); pointer-events: none; }
@@ -536,6 +544,7 @@ div[data-lastpass-root], div[data-lastpass-icon-root] { display: none !important
     .left::-webkit-scrollbar, .main::-webkit-scrollbar, .center::-webkit-scrollbar, .sugscroll::-webkit-scrollbar { width: 6px; }
     .sugscroll::-webkit-scrollbar-track { background: transparent; } .sugscroll::-webkit-scrollbar-thumb { background: transparent; border-radius: 999px; } .sugscroll:hover::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--muted) 55%, transparent); }
     .left::-webkit-scrollbar-track, .main::-webkit-scrollbar-track, .center::-webkit-scrollbar-track { background: transparent; }
+    .left::-webkit-scrollbar-track, .main::-webkit-scrollbar-track, .sugscroll::-webkit-scrollbar-track { margin-block: 10px; }   /* Lief, chat 107: the bar starts and ends clear of the pane's corners */
     .main::-webkit-scrollbar-thumb, .center::-webkit-scrollbar-thumb, .left:hover::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--muted) 55%, transparent); border-radius: 999px; }
     .left::-webkit-scrollbar-thumb { background: transparent; border-radius: 999px; }
   }
@@ -1061,6 +1070,7 @@ body.art #tlsec, body.art #tl-view, body.art .tlmh { background: transparent; } 
 .calz button { width: 26px; height: 26px; padding: 0; line-height: 1; box-shadow: 0 1px 4px rgba(0,0,0,.12); } .calz button:disabled { opacity: .4; cursor: default; background: var(--surface); color: var(--muted); }
 @media screen { body.yron .czw { position: absolute; top: 8px; right: 4px; } body.yron #yrsec .tlh { padding-right: 92px; } } @media (max-width: 900px) { body.basic .czw { display: none; } }
 @media print { .czw { display: none; } }
+#year .month.zc h3 { padding-right: 74px; }   /* PTO-565 (Lief, chat 107): the month under the zoom - + (top right) moves its count clear of the buttons; it showed between them */
 /* PTO-528 (Lief, chat 104): Artwork, left of the Legend while a theme shows: the print at full strength (themes.tsv full), fixed over the calendar's pane at its size
    (artOpen sets the box from .main), contained on the theme's paper, its title and credit under it; a click, Esc, the close button or a scroll shuts it */
 body:not(.art) #art-b { display: none; }
@@ -1409,13 +1419,16 @@ body.basic .prow, .prow[hidden] { display: none; }
         <button type="button" role="menuitem" id="menu-open" aria-haspopup="dialog" title="Open plans saved to a file; they replace the plans here">Open</button>
         <button type="button" role="menuitem" id="menu-print" aria-haspopup="dialog" title="The plan as a full-year calendar, to save, share or print">Print</button>   <!-- PTO-400 (Lief, chat 87): the calendar only; HR Request and Event Plan are pills in PTO Calculations -->
         <button type="button" role="menuitem" id="menu-exp" aria-haspopup="dialog" title="Your breaks as a calendar file">Export</button>
-        <button type="button" role="menuitem" id="menu-theme" aria-expanded="false" aria-controls="menu-theme-p">Theme<small id="theme-v">Default</small></button>   <!-- PTO-312 (Lief, chat 103): the theme, chosen in a pane beside the menu as Privacy and About; many themes may come -->
-        <button type="button" role="menuitem" id="menu-tip" data-href="https://ko-fi.com/ptomaxxer" title="Buy me a coffee on Ko-fi (opens a new tab)">Buy me a Coffee<small>Ko-fi <svg class="i ext" aria-hidden="true"><use href="#i-ext"/></svg></small></button>   <!-- PTO-045 (Lief, chat 79): a plain link to Ko-fi; PTO-375: renamed, the new-tab mark -->
+        <!-- PTO-563 (Lief, chat 107): four groups: the plan; the site's pages; Theme and Planned Features; Ko-fi last. Help (PTO-299) will be a group after the first. One list until v2.1.s -->
+        <div class="msep" role="separator"></div>
         <button type="button" role="menuitem" id="menu-blog" data-href="https://ptomaxxer.com/blog" title="The PTO Maxxer blog">Blog</button><button type="button" role="menuitem" id="menu-faq" data-href="https://ptomaxxer.com/faq" title="Questions and answers about PTO Maxxer">FAQ</button>   <!-- PTO-507 (Lief, chat 101): the blog at ptomaxxer.com/blog, below Buy me a Coffee; same tab on the site (plans are kept after every change), a new tab only inside a frame -->
-        <button type="button" role="menuitem" id="menu-priv" data-href="https://ptomaxxer.com/privacy" title="The privacy policy">Privacy</button>   <!-- PTO-025 (Lief, chat 70): Privacy Policy until v0.8.64 -->
-        <!-- PTO-374 (Lief, chat 79): Contact & Privacy and About open under their entry in the menu, not as windows; the entry keeps the focus and closes them -->
         <button type="button" role="menuitem" id="menu-about" data-href="https://ptomaxxer.com/about" title="About PTO Maxxer: license, credits, contact, sources">About<small id="about-ver"></small></button>   <!-- PTO-561 (Lief, chat 107): About and Privacy open their pages, as Blog and FAQ (panes under their entries until v2.1.q) -->   <!-- PTO-326 (Lief, chat 71): Sources and Notes moved inside -->
+        <button type="button" role="menuitem" id="menu-priv" data-href="https://ptomaxxer.com/privacy" title="The privacy policy">Privacy</button>   <!-- PTO-025 (Lief, chat 70): Privacy Policy until v0.8.64 -->
+        <div class="msep" role="separator"></div>
+        <button type="button" role="menuitem" id="menu-theme" aria-expanded="false" aria-controls="menu-theme-p">Theme<small id="theme-v">Default</small></button>   <!-- PTO-312 (Lief, chat 103): the theme, chosen in a pane beside the menu as Privacy and About; many themes may come -->
         <button type="button" role="menuitem" id="menu-plan" aria-disabled="true" title="Coming soon">Planned Features</button>   <!-- PTO-517 (Lief, chat 102): greyed and shut until he vets the list (#menu-plan-p, kept below) -->
+        <div class="msep" role="separator"></div>
+        <button type="button" role="menuitem" id="menu-tip" data-href="https://ko-fi.com/ptomaxxer" title="Buy me a coffee on Ko-fi (opens a new tab)">Buy me a Coffee<small>Ko-fi <svg class="i ext" aria-hidden="true"><use href="#i-ext"/></svg></small></button>   <!-- PTO-045 (Lief, chat 79): a plain link to Ko-fi; PTO-375: renamed, the new-tab mark -->
         </div>
         <div class="mpane pol thp" id="menu-theme-p" hidden>   <!-- PTO-312: one tile a theme (themes.tsv), None first; the chosen one in the selected look -->
         <h3>Theme</h3>
@@ -1732,7 +1745,7 @@ const META={"years": [2027, 2028, 2029], "leadIn": {"i": -1, "name": "New Year's
 // PTO-009: three scenarios and the theme are kept in this browser's localStorage. Nothing leaves the browser.
 // Several years in a row (META.years); day numbers count from Jan 1 of the first. Lead-in day before, lead-out days after: view only.
 // PTO-205: the publish label, written in by build/scripts/assemble.py from PTO_LABEL (tools/publish-prep). A build without one, the page test included, reads "dev".
-const BUILD_RAW = "v2.1.r", BUILD = BUILD_RAW[0] === "/" ? "dev" : BUILD_RAW;   // PTO-346: not shown on the page; publish-prep and tools/deploy check the label here
+const BUILD_RAW = "v2.1.s", BUILD = BUILD_RAW[0] === "/" ? "dev" : BUILD_RAW;   // PTO-346: not shown on the page; publish-prep and tools/deploy check the label here
 const YEARS = META.years, YEAR = YEARS[0], YLAST = YEARS[YEARS.length - 1];
 // PTO-451 (Lief, chat 95): no field here is a login or a card. Each carries the marks LastPass, 1Password, Bitwarden and Dashlane read as "leave alone" (the template's fields carry them in the markup)
 function noFill(i) { i.autocomplete = "off"; i.setAttribute("data-lpignore", "true"); i.setAttribute("data-1p-ignore", ""); i.setAttribute("data-bwignore", ""); i.setAttribute("data-form-type", "other"); return i; }
@@ -2954,7 +2967,8 @@ addEventListener("resize", fixTops); $("p-cats").addEventListener("toggle", fixT
   $("menu-save").addEventListener("click", () => { shut(); diskSave(); });
   $("menu-open").addEventListener("click", () => { shut(); $("disk-file").value = ""; $("disk-file").click(); });
   $("menu-tip").addEventListener("click", ev => { shut(); window.open(ev.currentTarget.dataset.href, "_blank", "noopener,noreferrer"); });   // PTO-045 (Lief, chat 79): Ko-fi in a new tab; nothing is sent from the page
-  for (const id of ["menu-blog", "menu-faq", "menu-about", "menu-priv"]) $(id).addEventListener("click", ev => { shut(); const u = ev.currentTarget.dataset.href; if (window.self === window.top) location.href = u; else window.open(u, "_blank", "noopener,noreferrer"); });   // PTO-507 (Lief, chat 101): the Blog in the same tab (the plans are in localStorage after every change, Back returns); inside a frame (the artifact) it cannot, so a new tab
+  for (const id of ["menu-blog", "menu-faq", "menu-about", "menu-priv"]) $(id).addEventListener("click", ev => { const u = ev.currentTarget.dataset.href; if (window.self === window.top) location.href = u; else { shut(); window.open(u, "_blank", "noopener,noreferrer"); } });   /* PTO-561 (Lief, chat 107): leaving in the same tab, the menu stays open until the page goes, so the calendar under it does not flash its outline */
+  addEventListener("pageshow", e => { if (e.persisted && !$("menu").hidden) shut(); });   // and is shut when Back shows this page from the browser's cache   // PTO-507 (Lief, chat 101): the Blog in the same tab (the plans are in localStorage after every change, Back returns); inside a frame (the artifact) it cannot, so a new tab
   $("menu-print").addEventListener("click", () => { shut(); openReq("cal"); });   // PTO-400 (Lief, chat 87): Print makes the full-year calendar only
   { const cw = $("cmpwin"); cw.querySelector(".win-x").addEventListener("click", () => cw.close());   // PTO-300: Compare in the header opens the plans
     cw.addEventListener("click", ev => { if (ev.target === cw) cw.close(); }); cw.addEventListener("close", () => $("cmp-b").focus());
@@ -4431,6 +4445,12 @@ function capFit() { const t = document.querySelector("#year .month .mt"); if (!t
   if (w) $("year").style.setProperty("--capw", Math.round(w * 1.3) + "px"); }
 $("vw-cal").addEventListener("click", () => { if (YR.want) setYr(true); else setView(false); });   // Calendar comes back on the span last picked
 $("vw-tl").addEventListener("click", () => setView(true));
+// PTO-565 (Lief, chat 107): the zoom - + stand over the top-right month's title; that month (.zc) keeps its count clear of them
+function czMark() { let b = null; for (const m of $("year").querySelectorAll(".month")) { const r = m.getBoundingClientRect(); if (!r.width) continue;
+    if (!b || r.top < b.r.top - 2 || (Math.abs(r.top - b.r.top) <= 2 && r.right > b.r.right)) b = { m, r }; }
+  for (const m of $("year").querySelectorAll(".month.zc")) if (!b || m !== b.m) m.classList.remove("zc"); if (b) b.m.classList.add("zc"); }
+if (typeof ResizeObserver === "function") new ResizeObserver(() => czMark()).observe($("year"));
+new MutationObserver(() => requestAnimationFrame(czMark)).observe($("year"), { childList: true, attributes: true, attributeFilter: ["hidden"], subtree: true });
 { const v = $("tl-view"), onBar = e => { const q = v.getBoundingClientRect(); return e.clientY > q.top + v.clientTop + v.clientHeight - TL_PB || e.clientX >= q.left + v.clientLeft + v.clientWidth; }, px = e => e.clientX - v.getBoundingClientRect().left; let pend = null, drag = null, pin = null;
   $("tl-names").addEventListener("click", ev => { const b = ev.target.closest("button[data-g]"); if (b) tlCard(b.dataset.g); });
   $("tl-pl").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; const k = +b.dataset.k; scnFlip(k); requestAnimationFrame(() => requestAnimationFrame(() => $("tl-pl").querySelector(`[data-k="${k}"]`)?.focus())); });

@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en">
 <head>
-<!-- PTO-507 (Lief, chat 101): the Blog, served at /blog. PTO-562 (Lief, chat 107): /blog is the list of posts, newest first, each a title,
+<!-- PTO-507 (Lief, chat 101): the Blog, served at /blog. PTO-562 (Lief, chat 107, v2.1.s): six shaded boxes, newest post top left; each a title,
      its date and a line, linking to the post's own page, blog/<slug>.html at /blog/<slug> (the one post was /blog itself until v2.1.r).
      A new post: its page in blog/ (copy a post's head, change its title, description, canonical, og: and JSON-LD), an item at the top of this list,
-     and a line in sitemap.xml. A list, not boxes, until there are more than about six posts (PTO-562). -->
+     and a line in sitemap.xml. A new post takes the first box and the rest move along; an empty box is a li.empty. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PTO Maxxer Blog: notes on planning paid time off</title>
@@ -22,7 +22,7 @@
 <meta property="og:description" content="Notes on planning paid time off from the maker of PTO Maxxer, the free and private PTO planner.">
 <meta property="og:url" content="https://ptomaxxer.com/blog">
 <meta property="og:image" content="https://ptomaxxer.com/og-image.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","name":"PTO Maxxer Blog","url":"https://ptomaxxer.com/blog","blogPost":[{"@type":"BlogPosting","headline":"Welcome to PTO Maxxer: how a vacation question became a planner","datePublished":"2026-12-22","url":"https://ptomaxxer.com/blog/welcome-to-pto-maxxer"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","name":"PTO Maxxer Blog","url":"https://ptomaxxer.com/blog","blogPost":[{"@type":"BlogPosting","headline":"PTO planning shouldn't be hard","datePublished":"2026-12-22","url":"https://ptomaxxer.com/blog/welcome-to-pto-maxxer"}]}</script>
 <style>
 :root { --field: #858D9F; --bg: #F2F4F7; --surface: #FFFFFF; --ink: #131A2B; --muted: #5A6377; --line: #D7DCE5; --focus: #2F5DA8; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0E121A; --surface: #161C27; --ink: #E7EBF3; --muted: #9AA3B6; --line: #2A3344; --focus: #7FA7EE; --field: #646E86; } }
@@ -59,17 +59,31 @@ footer { margin-top: 24px; color: var(--muted); font-size: 13px; }
 .smenu a { display: block; padding: 8px 10px; border-radius: 4px; color: var(--ink); text-decoration: none; font-size: 14px; }
 .smenu a:hover, .smenu a:focus-visible { background: var(--bg); } .smenu a[aria-current="page"] { font-weight: 700; }
 @media print { .top { display: none; } }
-/* PTO-562: the list of posts */
-.posts { list-style: none; margin: 0; padding: 0; } .posts li { padding: 16px 0; border-bottom: 1px solid var(--line); } .posts li:first-child { padding-top: 4px; }
-.posts h2 { font-size: 22px; line-height: 1.25; font-weight: 700; } .posts h2 a { color: var(--ink); text-decoration: none; } .posts h2 a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.posts p { margin: 6px 0 0; } .soon { margin-top: 18px; color: var(--muted); font-size: 14px; }
+.top .nm-h { margin: 0 auto 0 0; display: flex; gap: .3em; align-items: baseline; } .top .nm-h .nm { margin: 0; } .top .nm.sect { color: var(--muted); }   /* PTO-562 (Lief, chat 107): Blog after the name on the header line */
+.nbtn:first-child { border-radius: 5px 0 0 5px; } .nbtn:last-child { border-radius: 0 5px 5px 0; }   /* the hover fill follows the round corners */
+.smenu .msep { height: 1px; margin: 4px 6px; background: var(--line); }   /* PTO-563: the planner's groups */
+/* PTO-562 (Lief, chat 107): the posts as six shaded boxes, three across, the size of a month in the planner's 3-month calendar and shaded as its
+   controls boxes; the pointer outlines a box; the newest post top left, its title, date, a thin rule and the start of its text */
+main.grid { max-width: 1060px; padding: 10px 16px 40px; }
+.posts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.posts > li { position: relative; aspect-ratio: 1 / 1; min-height: 260px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; transition: border-color .15s, box-shadow .15s; }
+.posts > li:hover, .posts > li:has(:focus-visible) { border-color: var(--focus); box-shadow: inset 0 0 0 1px var(--focus); }
+.posts a.post { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; padding: 16px 18px; color: var(--ink); text-decoration: none; }
+.posts a.post:focus-visible { outline: none; }
+.posts h2 { font: 700 20px/1.25 "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif; margin: 0; }
+.posts .byline { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+.posts hr { border: none; border-top: 1px solid var(--line); margin: 12px 0; width: 100%; }
+.posts .ex { flex: 1; overflow: hidden; font-size: 15px; line-height: 1.5; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+.posts .ex p { margin: 0 0 8px; }
+@media (max-width: 900px) { .posts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .posts { grid-template-columns: minmax(0, 1fr); } .posts > li.empty { display: none; } .posts > li { aspect-ratio: auto; min-height: 300px; } }
 </style>
 <script>(function () { var t = null; try { var o = JSON.parse(localStorage.getItem("pto-planner.plans.v2") || "null"); t = (o && o.theme) || localStorage.getItem("pto-planner.light-dark.v1"); } catch (e) {} if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t); })();</script>
 </head>
 <body>
-<div class="top"><a class="nm" href="https://ptomaxxer.com/" title="Open the planner">PTO Maxxer</a>
+<div class="top"><h1 class="nm-h"><a class="nm" href="https://ptomaxxer.com/" title="Open the planner">PTO Maxxer</a> <a class="nm sect" href="https://ptomaxxer.com/blog" aria-current="page">Blog</a></h1>
   <div class="mnav"><button class="nbtn" id="menu-b" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="smenu" aria-label="Menu" title="Menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><button class="nbtn" id="theme" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><g id="ic-sun" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><path d="M8 1.2v1.8M8 13v1.8M1.2 8h1.8M13 8h1.8M3.2 3.2l1.3 1.3M11.5 11.5l1.3 1.3M3.2 12.8l1.3-1.3M11.5 4.5l1.3-1.3"/></g><path id="ic-moon" d="M13.8 10.3A6.2 6.2 0 0 1 5.7 2.2a6.2 6.2 0 1 0 8.1 8.1z" fill="currentColor"/></svg></button>
-    <div class="smenu" id="smenu" role="menu" aria-label="Menu" hidden><a role="menuitem" href="https://ptomaxxer.com/">Planner</a><a role="menuitem" href="https://ptomaxxer.com/blog" aria-current="page">Blog</a><a role="menuitem" href="https://ptomaxxer.com/faq">FAQ</a><a role="menuitem" href="https://ko-fi.com/ptomaxxer" target="_blank" rel="noopener noreferrer">Buy me a Coffee</a><a role="menuitem" href="https://ptomaxxer.com/about">About</a><a role="menuitem" href="https://ptomaxxer.com/privacy">Privacy</a></div></div></div>
+    <div class="smenu" id="smenu" role="menu" aria-label="Menu" hidden><a role="menuitem" href="https://ptomaxxer.com/">Planner</a><div class="msep" role="separator"></div><a role="menuitem" href="https://ptomaxxer.com/blog" aria-current="page">Blog</a><a role="menuitem" href="https://ptomaxxer.com/faq">FAQ</a><a role="menuitem" href="https://ptomaxxer.com/about">About</a><a role="menuitem" href="https://ptomaxxer.com/privacy">Privacy</a><div class="msep" role="separator"></div><a role="menuitem" href="https://ko-fi.com/ptomaxxer" target="_blank" rel="noopener noreferrer">Buy me a Coffee</a></div></div></div>
 <script>(function () { var R = document.documentElement, MQ = matchMedia("(prefers-color-scheme: dark)"), b = document.getElementById("theme"), mb = document.getElementById("menu-b"), m = document.getElementById("smenu");
   function dark() { return (R.getAttribute("data-theme") || (MQ.matches ? "dark" : "light")) === "dark"; }
   function paint() { var d = dark(), t = (d ? "Dark" : "Light") + " theme. Switch to " + (d ? "light" : "dark") + "."; document.getElementById("ic-sun").style.display = d ? "none" : ""; document.getElementById("ic-moon").style.display = d ? "" : "none"; b.title = t; b.setAttribute("aria-label", t); }
@@ -80,19 +94,19 @@ footer { margin-top: 24px; color: var(--muted); font-size: 13px; }
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") shut(true); else if (!m.hidden && (e.key === "ArrowDown" || e.key === "ArrowUp")) { e.preventDefault(); var l = [].slice.call(m.querySelectorAll("a")), i = l.indexOf(document.activeElement); l[(i + (e.key === "ArrowDown" ? 1 : l.length - 1)) % l.length].focus(); } });
   document.addEventListener("pointerdown", function (e) { if (!m.parentNode.contains(e.target)) shut(false); });
   MQ.addEventListener && MQ.addEventListener("change", paint); paint(); })();</script>
-<main>
-  <header>
-    <h1>PTO Maxxer Blog</h1>
-    <p>Notes on planning paid time off, from the maker of the free PTO planner. <a href="https://ptomaxxer.com/">Open the planner</a>.</p>
-  </header>
-  <ol class="posts" reversed>
-    <li><h2><a href="https://ptomaxxer.com/blog/welcome-to-pto-maxxer">Welcome to PTO Maxxer: how a vacation question became a planner</a></h2>
+<main class="grid">
+  <ol class="posts" reversed aria-label="Posts, newest first">
+    <li><a class="post" href="https://ptomaxxer.com/blog/welcome-to-pto-maxxer">
+      <h2>PTO planning shouldn&rsquo;t be hard</h2>
       <p class="byline"><time datetime="2026-12-22">December 22, 2026</time></p>
-      <p>Why I built PTO Maxxer, a free and private PTO planner, what it does, and the people whose tools came first.</p></li>
+      <hr>
+      <div class="ex"><p>Last month my wife asked me about our vacation plans for 2027. Her team shares a schedule, so every December her employer asks everyone for next year&rsquo;s PTO requests and then performs magic to create a coverage plan from all of them. To find the right schedule and request, we needed our own magic to line up the PTO available, holidays, our work schedules, potential vacation dates, planned activities &ndash; and to find where a few days off create the longest breaks. There&rsquo;s a name for that: PTO maxxing. Tools for it already exist, and I tried them. Some did one part well, some were no longer kept up, and most only covered the basics. So, I built the one with <em>all</em> the things and then kept going as is my style.</p><p>I haven&rsquo;t been a programmer in a very, very long time. Then Claude came along &ndash; and got substantially better even over the last few months. The first version of the calendar took about two prompts and it was okie dokie. That early win carried me through the grind that followed: hundreds of iterations, each new feature tested against everything that came before it, because AI will happily invent things, and a planner that gets your days wrong is worse than no planner. For full transparency: I provided guidance (most of the time well-structured), and Claude wrote all the code. Although it has been lint tested and checked to ensure it complies with accessibility and GDPR compliance, everything has been vibe coded and I do not intend to review the code personally.</p><p>PTO Maxxer is a free planner that runs entirely in your browser. There is no account, no ads, no tracking, and nothing you enter leaves your device without your explicit command (like a file save or print). Below are some of the features it sports:</p></div></a></li>
+    <li class="empty" aria-hidden="true"></li>
+    <li class="empty" aria-hidden="true"></li>
+    <li class="empty" aria-hidden="true"></li>
+    <li class="empty" aria-hidden="true"></li>
+    <li class="empty" aria-hidden="true"></li>
   </ol>
-  <p class="soon">More posts are coming soon.</p>
-
-  <footer><a href="https://ptomaxxer.com/">PTO Maxxer</a> &middot; <a href="https://ptomaxxer.com/faq">Questions and Answers</a> &middot; <a href="https://ptomaxxer.com/about">About</a> &middot; <a href="https://ptomaxxer.com/privacy">Privacy</a></footer>
 </main>
 </body>
 </html>
