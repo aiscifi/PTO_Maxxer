@@ -1227,7 +1227,9 @@ addEventListener("resize", fixTops); $("p-cats").addEventListener("toggle", fixT
   $("menu-tip").addEventListener("click", ev => { shut(); window.open(ev.currentTarget.dataset.href, "_blank", "noopener,noreferrer"); });   // PTO-045 (Lief, chat 79): Ko-fi in a new tab; nothing is sent from the page
   for (const id of ["menu-blog", "menu-faq", "menu-about", "menu-priv"]) $(id).addEventListener("click", ev => { const u = ev.currentTarget.dataset.href; if (window.self === window.top) location.href = u; else { shut(); window.open(u, "_blank", "noopener,noreferrer"); } });   /* PTO-561 (Lief, chat 107): leaving in the same tab, the menu stays open until the page goes, so the calendar under it does not flash its outline */
   addEventListener("pageshow", e => { if (e.persisted && !$("menu").hidden) shut(); });   // and is shut when Back shows this page from the browser's cache   // PTO-507 (Lief, chat 101): the Blog in the same tab (the plans are in localStorage after every change, Back returns); inside a frame (the artifact) it cannot, so a new tab
-  $("menu-print").addEventListener("click", () => { shut(); openReq("cal"); });   // PTO-400 (Lief, chat 87): Print makes the full-year calendar only
+  // PTO-543 (Lief, chats 106 and 109): Print opens its entries under it, in the list (row 42, .msub): HR Request, Detailed Plan, the calendar at four spans
+  $("menu-print").addEventListener("click", () => { const sub = $("menu-print-s"), on = sub.hidden; sub.hidden = !on; $("menu-print").setAttribute("aria-expanded", String(on)); if (on) sub.querySelector("button").focus(); });
+  for (const b of $("menu-print-s").querySelectorAll("button")) b.addEventListener("click", () => { shut(); const s = b.dataset.span; if (s) { PRN.span = +s; openReq("cal"); } else openReq(b.dataset.k); });
   { const cw = $("cmpwin"); cw.querySelector(".win-x").addEventListener("click", () => cw.close());   // PTO-300: Compare in the header opens the plans
     cw.addEventListener("click", ev => { if (ev.target === cw) cw.close(); }); cw.addEventListener("close", () => $("cmp-b").focus());
     $("cmp-b").addEventListener("click", () => { $("menu").hidden = true; $("menu-b").setAttribute("aria-expanded", "false"); cw.showModal(); }); }
@@ -2805,12 +2807,11 @@ function loadPdfLib() {
 }
 async function printPdf(k) {
   try {
-    const { jsPDF } = await loadPdfLib(), doc = new jsPDF({ unit: "pt", format: "letter" }); let y = 72;
-    if (k === "cal") {   // PTO-047: one picture a page, inside half-inch margins
-      shownYears().map(yr => planCanvas([yr])).filter(Boolean).forEach((c, n) => { if (n) doc.addPage();
-        const f = Math.min(540 / c.width, 720 / c.height), w = c.width * f, h = c.height * f; doc.addImage(c, "PNG", (612 - w) / 2, 36, w, h); });
-      await offer(`${SECT[k].file}-${shownYears().join("-")}.pdf`, doc.output("arraybuffer"), "The print dialog isn't available here, so a PDF was saved. Open it to print.");
+    if (k === "cal") {   // PTO-047: one picture a page, inside half-inch margins; PTO-543: the pages of PRN.span (calPdf)
+      const d = await calPdf(); if (!d) { reqMsg(noBreaks()); return; }
+      await offer(`${SECT[k].file}-${shownYears().join("-")}${PRN.span === 12 ? "" : "-" + PRN.span + "mo"}.pdf`, d, "The print dialog isn't available here, so a PDF was saved. Open it to print.");
       return; }
+    const { jsPDF } = await loadPdfLib(), doc = new jsPDF({ unit: "pt", format: "letter" }); let y = 72;
     doc.setFontSize(11);
     for (const l of [SECT[k].head, "", ...SECT[k].lines()]) {
       if (y > 720) { doc.addPage(); y = 72; }
@@ -2857,65 +2858,94 @@ for (const [id, k] of [["cal-ics", "ics"], ["cal-gcsv", "gcsv"]]) $(id).addEvent
 // months a year, 3 across and 4 down, in the calendar's marks (PTO ink fill, holiday blue, hatched day off, the green break stripe),
 // the figures and the breaks under them. Drawn light, a page to print. One picture a year in the window and on paper; Save and Share
 // take every year shown in one. Drawn in the browser; it leaves only as the file saved or the share the user picks.
-function planCanvas(ys) {
-  const bl = shownBreaks().filter(x => ys.includes(dateOf(x.a).getFullYear())); if (!bl.length) return null;
-  const root = document.documentElement, was = root.dataset.theme; root.dataset.theme = "light";   // read the light tokens, then put the theme back before a frame is drawn
-  const cs = getComputedStyle(root), tok = {};
-  for (const n of ["--f-display", "--f-body", "--f-data", "--surface", "--ink", "--muted", "--line", "--off", "--off-hatch", "--pto", "--pto-ink", "--c-legal", "--legal-ink", "--pre", "--leave", "--streak"]) tok[n] = cs.getPropertyValue(n).trim();
-  if (was === undefined) delete root.dataset.theme; else root.dataset.theme = was;
+// PTO-543 (Lief, chats 106 and 109): Print is a submenu; the calendar prints at Month, 2 Months, 3 Months or 12 Months (PRN.span), a page each, the
+// months of a page in one column at the page's width; with a theme shown, its picture behind the days (PRN.art), drawn in the theme's colors as on screen.
+// A page of fewer than 12 months carries its own breaks and no year figures (invariant 18). Without the picture it is drawn light, as before.
+const PRN = { span: 12, art: true }, SPAN_LBL = { 1: "Month", 2: "2 Months", 3: "3 Months", 12: "12 Months" };
+let ARTIMG = { src: null, p: null };
+function artImage() { if (!PRN.art || !artOn() || !ART.t.img) return Promise.resolve(null); const src = THEME_DIR + ART.t.img;   // the faded picture the pane shows, loaded once
+  if (ARTIMG.src !== src) ARTIMG = { src, p: new Promise(ok => { const im = new Image(); im.onerror = () => ok(null);
+    im.onload = () => { try { const t = document.createElement("canvas").getContext("2d"); t.drawImage(im, 0, 0, 1, 1); t.getImageData(0, 0, 1, 1); ok(im); } catch (e) { ok(null); } };   // a picture the browser will not let the page read back is left out
+    im.src = src; }) };
+  return ARTIMG.p; }
+function planCanvas(ys, o = {}) {
+  const span = o.span || 12, m0 = span === 12 ? 0 : o.m0 || 0, ms = Array.from({ length: span }, (_, k) => m0 + k), yr0 = ys[0];
+  const pa = dayIndex(yr0, m0, 1), pb = dayIndex(yr0, m0 + span - 1, new Date(yr0, m0 + span, 0).getDate());   // a page of fewer than 12 months: its first and last day
+  const yrBl = shownBreaks().filter(x => ys.includes(dateOf(x.a).getFullYear())); if (!yrBl.length) return null;
+  const bl = span === 12 ? yrBl : shownBreaks().filter(x => x.b >= pa && x.a <= pb), img = o.img || null;
+  const root = document.documentElement, tok = {}, NAMES = ["--f-display", "--f-body", "--f-data", "--surface", "--paper", "--ink", "--muted", "--line", "--off", "--off-hatch", "--pto", "--pto-ink", "--c-legal", "--legal-ink", "--pre", "--leave", "--streak", "--a-day", "--a-hol", "--a-pto", "--a-off", "--a-hatch"];
+  if (img) { const cs = getComputedStyle(document.body); for (const n of NAMES) tok[n] = cs.getPropertyValue(n).trim(); }   // PTO-543: the theme's own tokens, in its mode
+  else { const was = root.dataset.theme; root.dataset.theme = "light";   // read the light tokens, then put the theme back before a frame is drawn
+    const cs = getComputedStyle(root); for (const n of NAMES) tok[n] = cs.getPropertyValue(n).trim();
+    if (was === undefined) delete root.dataset.theme; else root.dataset.theme = was; }
   const v = n => tok[n], FD = v("--f-display") || "sans-serif", FB = v("--f-body") || "sans-serif", FM = v("--f-data") || "monospace";
-  const W = 1200, P = 48, G = 40, CW = 48, CH = 36, MW = CW * 7, MH = 28 + 22 + 6 * CH, X0 = (W - (3 * MW + 2 * G)) / 2;
+  const big = span < 12, W = 1200, P = 48, G = big ? 36 : 40, CW = big ? 156 : 48, CH = { 1: 140, 2: 86, 3: 58, 12: 36 }[span], MT = big ? 34 : 28, MD = big ? 26 : 22, MW = CW * 7, MH = MT + MD + 6 * CH, X0 = (W - (big ? MW : 3 * MW + 2 * G)) / 2;
   const brk = new Map(); for (const x of bl) for (let k = x.a; k <= x.b; k++) brk.set(k, x);
-  const inYs = i => ys.includes(dateOf(i).getFullYear()), nPto = nd(ptoDays().filter(i => inShown(i) && inYs(i)).reduce((n, i) => n + dayFrac(i), 0)), offDays = bl.reduce((n, x) => n + (x.b - x.a + 1), 0);
+  const inYs = i => ys.includes(dateOf(i).getFullYear()), onPg = i => big ? i >= pa && i <= pb : inYs(i);
+  const nPto = nd(ptoDays().filter(i => inShown(i) && inYs(i)).reduce((n, i) => n + dayFrac(i), 0)), offDays = bl.reduce((n, x) => n + (x.b - x.a + 1), 0);
   const md = i => { const d = dateOf(i); return `${MNAMES[d.getMonth()].slice(0, 3)} ${d.getDate()}`; };
-  const rows = Math.ceil(bl.length / 2), listH = 40 + rows * 46;
-  const H = P + 40 + 34 + 30 + 28 + ys.length * (34 + 4 * MH + 3 * G) + listH + 40 + P;
+  const rows = Math.ceil(bl.length / 2), listH = bl.length ? 40 + rows * 46 : 0;
+  const H = big ? P + 40 + 30 + 28 + 8 + span * MH + (span - 1) * G + 24 + listH + 40 + P : P + 40 + 34 + 30 + 28 + ys.length * (34 + 4 * MH + 3 * G) + listH + 40 + P;
   const S2 = 2, c = document.createElement("canvas"); c.width = W * S2; c.height = H * S2;
   const g = c.getContext("2d"); g.scale(S2, S2); g.textBaseline = "alphabetic";
+  const nc = (() => { const q = document.createElement("canvas").getContext("2d"); return col => { q.fillStyle = "#000"; try { q.fillStyle = col; } catch (e) {} return q.fillStyle; }; })();
+  const rgb = col => { col = nc(col); if (col[0] === "#") return [1, 3, 5].map(k => parseInt(col.slice(k, k + 2), 16)); return (col.match(/[\d.]+/g) || [0, 0, 0]).slice(0, 3).map(Number); };
+  const mix = (a, b, p) => { const A = rgb(a), B = rgb(b); return `rgb(${A.map((q, k) => Math.round(q * p + B[k] * (1 - p))).join(",")})`; };   // .day.pre and .day.leave's color-mix
+  const pct = (n, d) => { const m = /([\d.]+)%/.exec(v(n) || ""); return m ? m[1] / 100 : d; };
+  const A = img ? { day: pct("--a-day", .12), hol: pct("--a-hol", .8), pto: pct("--a-pto", .84), off: pct("--a-off", .55), hatch: pct("--a-hatch", .75), mk: .84 } : null;   // the screen's body.art mixes
+  const fade = (col, a) => A ? `rgba(${rgb(col).join(",")},${a})` : col;
   const hatch = (() => { const t = document.createElement("canvas"); t.width = t.height = 7; const h = t.getContext("2d");
-    h.fillStyle = v("--off"); h.fillRect(0, 0, 7, 7); h.strokeStyle = v("--off-hatch"); h.lineWidth = 2;
-    for (const o of [-7, 0, 7]) { h.beginPath(); h.moveTo(o, 0); h.lineTo(o + 7, 7); h.stroke(); } return g.createPattern(t, "repeat"); })();
+    h.fillStyle = fade(v("--off"), A?.off); h.fillRect(0, 0, 7, 7); h.strokeStyle = fade(v("--off-hatch"), A?.hatch); h.lineWidth = 2;
+    for (const q of [-7, 0, 7]) { h.beginPath(); h.moveTo(q, 0); h.lineTo(q + 7, 7); h.stroke(); } return g.createPattern(t, "repeat"); })();
   const rr = (x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); };
-  const hex = h => { h = h.replace("#", ""); if (h.length === 3) h = [...h].map(q => q + q).join(""); return [0, 2, 4].map(k => parseInt(h.slice(k, k + 2), 16)); };
-  const mix = (a, b, p) => { const A = hex(a), B = hex(b); return `rgb(${A.map((q, k) => Math.round(q * p + B[k] * (1 - p))).join(",")})`; };   // the tokens are hex; .day.pre and .day.leave's color-mix
   const txt = (t, x, y, font, col, al = "left") => { g.font = font; g.fillStyle = col; g.textAlign = al; g.fillText(t, x, y); };
-  function swatch(k, sx, sy, w, h) {
+  function swatch(k, sx, sy, w, h, cell = false) {
+    const fl = col => cell ? fade(col, k === "work" ? A?.day : k === "pto" ? A?.pto : k === "legal" ? A?.hol : A?.mk) : col;
     if (k === "str") { g.fillStyle = v("--surface"); rr(sx, sy, w, h, 4); g.fill(); g.strokeStyle = v("--line"); g.lineWidth = 1; g.stroke(); g.fillStyle = v("--streak"); rr(sx, sy + h - 4, w, 4, [0, 0, 4, 4]); g.fill(); return; }
-    g.fillStyle = { pto: v("--pto"), part: mix(v("--pto"), v("--surface"), .16), legal: v("--c-legal"), off: hatch, pre: mix(v("--pre"), v("--surface"), .38), leave: mix(v("--leave"), v("--surface"), .3), work: v("--surface") }[k]; rr(sx, sy, w, h, 4); g.fill();
+    g.fillStyle = k === "off" ? hatch : fl({ pto: v("--pto"), part: mix(v("--pto"), v("--surface"), .16), legal: v("--c-legal"), pre: mix(v("--pre"), v("--surface"), .38), leave: mix(v("--leave"), v("--surface"), .3), work: v("--surface") }[k]); rr(sx, sy, w, h, 4); g.fill();
     g.strokeStyle = { pto: v("--pto"), part: v("--pto"), legal: v("--c-legal"), off: v("--off-hatch"), pre: v("--pre"), leave: v("--leave"), work: v("--line") }[k];
     g.lineWidth = k === "pre" || k === "leave" || k === "part" ? 2 : 1; rr(sx + .5, sy + .5, w - 1, h - 1, 4); g.stroke();
   }
-  g.fillStyle = v("--surface"); g.fillRect(0, 0, W, H);
-  let y = P + 30;
-  txt("PTO Maxxer", P, y, `700 30px ${FD}`, v("--ink")); txt(`${scnName(SCN.cur)} · ${ys.join(" and ")}`, W - P, y, `600 18px ${FB}`, v("--muted"), "right");
-  y += 40;
-  const stats = [[nPto, nPto === 1 ? "PTO day used" : "PTO days used"], [offDays, offDays === 1 ? "day off" : "days off"], [bl.length, bl.length === 1 ? "break" : "breaks"], [mult(offDays, nPto), "per PTO day"]];
-  let x = P; for (const [n, l] of stats) { txt(String(n), x, y, `600 24px ${FM}`, v("--ink")); x += g.measureText(String(n)).width + 8; txt(l, x, y, `500 15px ${FB}`, v("--muted")); x += g.measureText(l).width + 28; }
-  y += 30;
+  g.fillStyle = img ? v("--paper") || v("--surface") : v("--surface"); g.fillRect(0, 0, W, H);
+  if (img) { const pos = (ART.t?.position || "center").split(/\s+/), at = (t, d) => t === "left" || t === "top" ? 0 : t === "right" || t === "bottom" ? 1 : /%$/.test(t || "") ? parseFloat(t) / 100 : d;   // cover, at the theme's position
+    const s = Math.max(W / img.naturalWidth, H / img.naturalHeight), dw = img.naturalWidth * s, dh = img.naturalHeight * s;
+    g.drawImage(img, (W - dw) * at(pos[0], .5), (H - dh) * at(pos[1], .5), dw, dh); }
+  const band = (y0, y1) => { if (!img) return; g.fillStyle = fade(v("--paper") || v("--surface"), .82); g.fillRect(0, y0, W, y1 - y0); };   // the heading and the breaks on the theme's paper, to be read over the picture
+  const pgName = big ? (span === 1 ? `${MNAMES[m0]} ${yr0}` : `${MNAMES[m0]} – ${MNAMES[m0 + span - 1]} ${yr0}`) : ys.join(" and ");
   const lg = [["pto", "PTO day"], ["legal", "Holiday"], ["off", "Day off"]];
-  if ([...PART.keys()].some(i => !PTO.has(i) && inShown(i) && inYs(i))) lg.splice(1, 0, ["part", "Part-day PTO"]);
-  if ([...PRE].some(i => inShown(i) && inYs(i))) lg.push(["pre", "Pre-approved"]); if ([...MAND].some(i => inShown(i) && inYs(i))) lg.push(["leave", "Leave/Shutdown"]); lg.push(["str", "Break"]);
-  x = P; for (const [k, l] of lg) { swatch(k, x, y - 13, 18, 16); txt(l, x + 26, y, `500 13px ${FB}`, v("--muted")); x += 26 + g.measureText(l).width + 24; }
+  if ([...PART.keys()].some(i => !PTO.has(i) && inShown(i) && onPg(i))) lg.splice(1, 0, ["part", "Part-day PTO"]);
+  if ([...PRE].some(i => inShown(i) && onPg(i))) lg.push(["pre", "Pre-approved"]); if ([...MAND].some(i => inShown(i) && onPg(i))) lg.push(["leave", "Leave/Shutdown"]); lg.push(["str", "Break"]);
+  band(0, P + 40 + (big ? 0 : 34) + 30 + 14);
+  let y = P + 30;
+  txt("PTO Maxxer", P, y, `700 30px ${FD}`, v("--ink")); txt(`${scnName(SCN.cur)} · ${pgName}`, W - P, y, `600 18px ${FB}`, v("--muted"), "right");
+  y += 40;
+  if (!big) { const stats = [[nPto, nPto === 1 ? "PTO day used" : "PTO days used"], [offDays, offDays === 1 ? "day off" : "days off"], [bl.length, bl.length === 1 ? "break" : "breaks"], [mult(offDays, nPto), "per PTO day"]];
+    let x = P; for (const [n, l] of stats) { txt(String(n), x, y, `600 24px ${FM}`, v("--ink")); x += g.measureText(String(n)).width + 8; txt(l, x, y, `500 15px ${FB}`, v("--muted")); x += g.measureText(l).width + 28; }
+    y += 30; }
+  let x = P; for (const [k, l] of lg) { swatch(k, x, y - 13, 18, 16); txt(l, x + 26, y, `500 13px ${FB}`, v("--muted")); x += 26 + g.measureText(l).width + 24; }
   y += 28;
-  for (const yr of ys) {
+  const fN = big ? { 1: 20, 2: 16, 3: 14 }[span] : 12, fH = { 1: 13, 2: 11 }[span];   // the day's figure; a holiday's name in the cell at Month and 2 Months
+  const month = (yr, m, mx, my) => {
+    txt(MNAMES[m], mx + 1, my + (big ? 24 : 19), `700 ${big ? 22 : 17}px ${FD}`, v("--ink"));
+    DAYNAMES.forEach((d, k) => txt(big ? d.slice(0, 3) : d[0], mx + k * CW + CW / 2, my + MT + MD - 6, `600 12px ${FM}`, v("--muted"), "center"));
+    const first = dayIndex(yr, m, 1), n = new Date(yr, m + 1, 0).getDate(), lead = dowOf(first);
+    for (let d = 0; d < n; d++) {
+      const i = first + d, col = (lead + d) % 7, row = Math.floor((lead + d) / 7), cx = mx + col * CW, cy = my + MT + MD + row * CH, w = CW - 4, h = CH - 4;
+      const k = PTO.has(i) ? "pto" : PART.has(i) ? "part" : PRE.has(i) ? "pre" : holAt(i) ? "legal" : MAND.has(i) ? "leave" : dayOff(i) ? "off" : "work";
+      swatch(k, cx, cy, w, h, true);
+      const ink = k === "pto" ? v("--pto-ink") : k === "legal" ? v("--legal-ink") : k === "off" ? v("--muted") : v("--ink");
+      txt(String(d + 1), cx + (big ? 8 : 5), cy + fN + (big ? 6 : 2), `${k === "pto" || k === "legal" ? 700 : 500} ${fN}px ${FM}`, ink); if (k === "part") txt(`${nd(PART.get(i).h)}h`, cx + w - 4, cy + (big ? fN + 6 : 26), `600 ${big ? 12 : 10}px ${FM}`, ink, "right");
+      const hol = fH && holAt(i); if (hol) { g.font = `600 ${fH}px ${FB}`; let t = occName(hol.name || hol.n || ""); while (t.length > 2 && g.measureText(t).width > w - 14) t = t.slice(0, -2) + "…"; txt(t, cx + 8, cy + h - 12, `600 ${fH}px ${FB}`, ink); }
+      if (brk.has(i)) { const on = brk.get(i) === brk.get(i + 1) && col < 6 && d + 1 < n, sh = big ? 6 : 5; g.fillStyle = v("--streak"); rr(cx, cy + h - sh, on ? CW : w, sh, on ? [0, 0, 0, 4] : [0, 0, 4, 4]); g.fill(); }
+    } };
+  if (big) { y += 8; for (const m of ms) { month(yr0, m, X0, y); y += MH + G; } y += 24 - G; }
+  else for (const yr of ys) {
     y += 8; g.fillStyle = v("--line"); g.fillRect(P, y, W - 2 * P, 1); txt(String(yr), W / 2, y + 26, `600 15px ${FM}`, v("--ink"), "center"); y += 34;
-    for (let m = 0; m < 12; m++) {
-      const mx = X0 + (m % 3) * (MW + G), my = y + Math.floor(m / 3) * (MH + G);
-      txt(MNAMES[m], mx + 1, my + 19, `700 17px ${FD}`, v("--ink"));
-      DAYNAMES.forEach((d, k) => txt(d[0], mx + k * CW + CW / 2, my + 44, `600 12px ${FM}`, v("--muted"), "center"));
-      const first = dayIndex(yr, m, 1), n = new Date(yr, m + 1, 0).getDate(), lead = dowOf(first);
-      for (let d = 0; d < n; d++) {
-        const i = first + d, col = (lead + d) % 7, row = Math.floor((lead + d) / 7), cx = mx + col * CW, cy = my + 50 + row * CH, w = CW - 4, h = CH - 4;
-        const k = PTO.has(i) ? "pto" : PART.has(i) ? "part" : PRE.has(i) ? "pre" : holAt(i) ? "legal" : MAND.has(i) ? "leave" : dayOff(i) ? "off" : "work";
-        swatch(k, cx, cy, w, h);
-        const ink = k === "pto" ? v("--pto-ink") : k === "legal" ? v("--legal-ink") : k === "off" ? v("--muted") : v("--ink");
-        txt(String(d + 1), cx + 5, cy + 14, `${k === "pto" || k === "legal" ? 700 : 500} 12px ${FM}`, ink); if (k === "part") txt(`${nd(PART.get(i).h)}h`, cx + w - 4, cy + 26, `600 10px ${FM}`, ink, "right");
-        if (brk.has(i)) { const on = brk.get(i) === brk.get(i + 1) && col < 6 && d + 1 < n; g.fillStyle = v("--streak"); rr(cx, cy + h - 5, on ? CW : w, 5, on ? [0, 0, 0, 4] : [0, 0, 4, 4]); g.fill(); }
-      }
-    }
+    for (let m = 0; m < 12; m++) month(yr, m, X0 + (m % 3) * (MW + G), y + Math.floor(m / 3) * (MH + G));
     y += 4 * MH + 3 * G;
   }
-  y += 12; txt("Breaks", P, y + 18, `700 18px ${FD}`, v("--ink")); y += 40;
+  band(y, H);
+  if (bl.length) { y += 12; txt("Breaks", P, y + 18, `700 18px ${FD}`, v("--ink")); y += 40; }
   const LW = (W - 2 * P - G) / 2;
   bl.forEach((xb, k) => { const lx = P + (k >= rows ? LW + G : 0), ly = y + (k % rows) * 46, nOff = xb.b - xb.a + 1;   // down the left column, then the right
     g.fillStyle = v("--streak"); g.fillRect(lx, ly + 2, 4, 36);
@@ -2926,25 +2956,43 @@ function planCanvas(ys) {
   return c;
 }
 const shownYears = () => YEARS.filter(y => YF.sug.has(y));
-async function planImage(ys = shownYears()) { try { await document.fonts.ready; } catch (e) {}
-  const c = planCanvas(ys); return c ? new Promise(ok => c.toBlob(b => ok(b), "image/png")) : null; }
-const imgName = () => `PTO Maxxer ${scnName(SCN.cur)} ${shownYears().join("-")}.png`.replace(/[^\p{L}\p{N} ._-]/gu, "").replace(/ {2,}/g, " ");
+// PTO-543: the pages PRN asks for: a year with breaks prints all its months, PRN.span to a page
+const printPages = () => shownYears().filter(yr => shownBreaks().some(x => dateOf(x.a).getFullYear() === yr))
+  .flatMap(yr => PRN.span === 12 ? [{ ys: [yr] }] : Array.from({ length: 12 / PRN.span }, (_, k) => ({ ys: [yr], span: PRN.span, m0: k * PRN.span })));
+async function planImage(ys = shownYears(), o = {}) { try { await document.fonts.ready; } catch (e) {}
+  const c = planCanvas(ys, { ...o, img: await artImage() }); return c ? new Promise(ok => c.toBlob(b => ok(b), "image/png")) : null; }
+const calStem = () => `PTO Maxxer ${scnName(SCN.cur)} ${shownYears().join("-")}${PRN.span === 12 ? "" : " " + SPAN_LBL[PRN.span]}`.replace(/[^\p{L}\p{N} ._-]/gu, "").replace(/ {2,}/g, " ");
+const imgName = () => calStem() + ".png";
 const noBreaks = () => `No breaks in ${shownYears().join(" and ")} to show.`;
-// The window's pictures, one a year with breaks; redrawn each time the window opens on Calendar.
+// PTO-543: every page of the span, one to a sheet of Letter inside half-inch margins (the Print button's PDF, and Save and Share below 12 months)
+async function calPdf() { const { jsPDF } = await loadPdfLib(), doc = new jsPDF({ unit: "pt", format: "letter" }); try { await document.fonts.ready; } catch (e) {}
+  const img = await artImage(), cs = printPages().map(p => planCanvas(p.ys, { ...p, img })).filter(Boolean); if (!cs.length) return null;
+  cs.forEach((c, n) => { if (n) doc.addPage(); const f = Math.min(540 / c.width, 720 / c.height), w = c.width * f, h = c.height * f; doc.addImage(img ? c.toDataURL("image/jpeg", .82) : c, img ? "JPEG" : "PNG", (612 - w) / 2, 36, w, h, undefined, "FAST"); });   // a page with the picture as JPEG, without it a deflated PNG (24.6 MB the year page uncompressed until v2.1.x)
+  return doc.output("arraybuffer"); }
+// The window's pictures, one a page; redrawn each time the window opens on Calendar or its Artwork is turned.
 async function fillCal() { const box = $("req-cal"), tk = fillCal.n = (fillCal.n || 0) + 1;   // a newer opening wins over one still drawing
   for (const im of box.querySelectorAll("img")) URL.revokeObjectURL(im.src); box.textContent = "";
+  $("req-cal-h").textContent = `Calendar: ${SPAN_LBL[PRN.span]}`;
+  const ab = $("req-art-cal"); ab.hidden = !artOn(); ab.setAttribute("aria-pressed", String(PRN.art)); if (artOn()) ab.title = `${PRN.art ? "Print without" : "Print with"} ${ART.t.name}\u2019s picture behind the days`;
+  $("req-save-cal").title = PRN.span === 12 ? "Save the picture as a PNG file" : "Save the pages as a PDF file";
   try { await document.fonts.ready; } catch (e) {} if (tk !== fillCal.n) return;
-  const ys = shownYears().filter(y => planCanvas([y])), any = ys.length > 0;
+  const pg = printPages(), any = pg.length > 0;
   for (const id of ["req-save-cal", "req-share-cal", "req-print-cal"]) $(id).disabled = !any;
   if (!any) { const q = document.createElement("pre"); q.textContent = noBreaks(); box.append(q); return; }
-  for (const yr of ys) { const b = await planImage([yr]); if (tk !== fillCal.n) return; const im = new Image(); im.src = URL.createObjectURL(b); im.alt = `Calendar of ${scnName(SCN.cur)}, ${yr}: its PTO days, holidays and breaks`; box.append(im); } }
-$("req-save-cal").addEventListener("click", async () => { const b = await planImage(); if (!b) { reqMsg(noBreaks()); return; }
-  offer(imgName(), await b.arrayBuffer(), `Saved ${imgName()}.`, "image/png"); });
+  for (const p of pg) { const b = await planImage(p.ys, p); if (tk !== fillCal.n) return; if (!b) continue; const im = new Image(); im.src = URL.createObjectURL(b);
+    im.alt = `Calendar of ${scnName(SCN.cur)}, ${p.span ? (p.span === 1 ? MNAMES[p.m0] : `${MNAMES[p.m0]} to ${MNAMES[p.m0 + p.span - 1]}`) + " " : ""}${p.ys[0]}: its PTO days, holidays and breaks`; box.append(im); } }
+$("req-art-cal").addEventListener("click", () => { PRN.art = !PRN.art; fillCal(); });
+// Save and Share: the picture at 12 months; below it, the pages as one PDF
+const calFileOf = async () => { if (PRN.span === 12) { const b = await planImage(); return b && { name: imgName(), data: await b.arrayBuffer(), type: "image/png" }; }
+  const d = await calPdf(); return d && { name: calStem() + ".pdf", data: d, type: "application/pdf" }; };
+$("req-save-cal").addEventListener("click", async () => { const f = await calFileOf(); if (!f) { reqMsg(noBreaks()); return; }
+  offer(f.name, f.data, `Saved ${f.name}.`, f.type); });
 // The share sheet where the device has one for files (phones, Windows and macOS browsers); hidden where it has not.
 { let ok = false; try { ok = !!(navigator.canShare && navigator.canShare({ files: [new File([""], "t.png", { type: "image/png" })] })); } catch (e) {}
   $("req-share-cal").hidden = !ok;
-  $("req-share-cal").addEventListener("click", async () => { const b = await planImage(); if (!b) { reqMsg(noBreaks()); return; }
-    try { await navigator.share({ files: [new File([b], imgName(), { type: "image/png" })], title: "My PTO plan" }); } catch (e) { if (e && e.name !== "AbortError") reqMsg("Sharing isn't available here. Use Save."); } }); }
+  $("req-share-cal").addEventListener("click", async () => { const f = await calFileOf(); if (!f) { reqMsg(noBreaks()); return; }
+    const file = new File([f.data], f.name, { type: f.type });
+    try { if (navigator.canShare && !navigator.canShare({ files: [file] })) throw { name: "NotAllowedError" }; await navigator.share({ files: [file], title: "My PTO plan" }); } catch (e) { if (e && e.name !== "AbortError") reqMsg("Sharing isn't available here. Use Save."); } }); }
 // ---------- search ----------
 const ALL = []; BYDAY.forEach((day, k) => day.forEach(e => ALL.push({ i: k - OFF, e, k: (e.n + " " + (e.al || []).join(" ") + " " + (e.plF || e.plS || placeOf(e))).toLowerCase() })));
 // PTO-378 (Lief, chat 80): where the results hold a national event and state observances of the same name (or of a name
@@ -3124,7 +3172,7 @@ $("theme-g").addEventListener("click", ev => { const b = ev.target.closest("butt
   const panesShut = () => PANES.forEach(id => pane(id, false));
   const shut = focus => { if (M.hidden) return; M.hidden = true; B.setAttribute("aria-expanded", "false"); panesShut(); if (focus) B.focus(); };
   $("theme-g").addEventListener("click", ev => { if (ev.target.closest("button[data-id], button[data-m]")) shut(true); });   // PTO-560 (Lief, chat 106): a theme picked closes the Theme pane and the menu
-  const open = (first = true) => { if (first) { panesShut(); } M.hidden = false; B.setAttribute("aria-expanded", "true"); if (first) items()[0].focus(); };
+  const open = (first = true) => { if (first) { panesShut(); $("menu-print-s").hidden = true; $("menu-print").setAttribute("aria-expanded", "false"); /* PTO-543: the Print submenu shut */ } M.hidden = false; B.setAttribute("aria-expanded", "true"); if (first) items()[0].focus(); };
   const show = id => { const on = $(id + "-p").hidden; panesShut(); if (on) pane(id, true); $(id).focus(); };
   PANES.forEach(id => $(id).addEventListener("click", () => show(id)));
   // PTO-561 (Lief, chat 107): /privacy and /contact are the site's own pages; the menu no longer opens at Privacy or About from the address (PTO-025, until v2.1.q)
