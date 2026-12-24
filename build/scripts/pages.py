@@ -73,6 +73,6 @@ first = re.sub(r'\s+', ' ', first)
 dated = re.search(r'<p>(Last updated:[^<]*)</p>', first).group(1)
 first = first.replace(f'<p>{dated}</p>', '').strip()
 open('static/privacy.html', 'w', encoding='utf-8').write(shell(
-    'PTO Maxxer: Privacy Policy', 'PTO Maxxer collects no personal data: no account, no cookies, no analytics or advertising. Plans stay in your browser.',
+    'PTO Maxxer: Privacy Policy', 'The PTO Maxxer planner collects no personal data: no account, no cookies, no analytics or advertising. Plans stay in your browser.',
     'privacy', 'Privacy', [f'  <section><h2>Privacy Policy</h2><p class="byline">{dated}</p><hr>{first}</section>'] + rest))
 print('wrote static/about.html, static/privacy.html')
