@@ -25,16 +25,19 @@
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0E121A; --surface: #161C27; --ink: #E7EBF3; --muted: #9AA3B6; --line: #2A3344; --focus: #7FA7EE; --field: #646E86; } }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 "Public Sans", "Segoe UI", system-ui, sans-serif; }
-main { max-width: 720px; margin: 0 auto; padding: 28px 20px 48px; }
-header { border-bottom: 2px solid var(--ink); padding-bottom: 12px; margin-bottom: 20px; }
-h1, h2 { font-family: "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif; margin: 0; }
-h1 { font-size: 30px; font-weight: 700; letter-spacing: -.01em; }
-header p { margin: 6px 0 0; color: var(--muted); }
-section { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; margin-top: 12px; }
-h2 { font-size: 18px; font-weight: 700; }
-section p { margin: 6px 0 0; }
-a { color: var(--focus); }
-footer { margin-top: 24px; color: var(--muted); font-size: 13px; }
+/* PTO-569 (Lief, chat 107): the Blog's style (PTO-562): the page's name on the header line, no title block or footer, each question a shaded box
+   with its title, a thin rule and the answer, three across with the Blog's spacing; the pointer outlines a box. About and Privacy take it from here (pages.py) */
+main.grid { max-width: 1060px; margin: 0 auto; padding: 20px 16px 40px; }
+.boxes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.boxes > section { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 16px 18px 18px; min-width: 0; transition: border-color .15s, box-shadow .15s; }
+.boxes > section:hover, .boxes > section:has(:focus-visible) { border-color: var(--focus); box-shadow: inset 0 0 0 1px var(--focus); }
+h2 { font: 700 20px/1.25 "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif; margin: 0; }
+.boxes .byline { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+.boxes hr { border: none; border-top: 1px solid var(--line); margin: 12px 0; }
+section p { margin: 8px 0 0; } section hr + p { margin-top: 0; }
+a { color: var(--focus); overflow-wrap: anywhere; }
+@media (max-width: 900px) { .boxes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .boxes { grid-template-columns: minmax(0, 1fr); } }
 /* PTO-550 (Lief, chat 106): the planner's header row: the name (home), the menu, light or dark. PTO-549: the choice is the planner's (the plans' theme, or pto-planner.light-dark.v1) */
 :root[data-theme="dark"] { --bg: #0E121A; --surface: #161C27; --ink: #E7EBF3; --muted: #9AA3B6; --line: #2A3344; --focus: #7FA7EE; --field: #646E86; }
 @font-face { font-family: "Familjen Grotesk"; font-weight: 700; font-display: block; src: url(/fonts/familjen-grotesk-latin-700-normal.woff2) format("woff2"); }
@@ -50,13 +53,14 @@ footer { margin-top: 24px; color: var(--muted); font-size: 13px; }
 .smenu a { display: block; padding: 8px 10px; border-radius: 4px; color: var(--ink); text-decoration: none; font-size: 14px; }
 .smenu a:hover, .smenu a:focus-visible { background: var(--bg); } .smenu a[aria-current="page"] { font-weight: 700; }
 @media print { .top { display: none; } }
-.nbtn:first-child { border-radius: 5px 0 0 5px; } .nbtn:last-child { border-radius: 0 5px 5px 0; }   /* the hover fill follows the round corners (Lief, chat 107) */
+.nbtn:first-child { border-radius: 5px 0 0 5px; } .nbtn:last-of-type { border-radius: 0 5px 5px 0; }   /* the hover fill follows the round corners (Lief, chat 107) */
 .smenu .msep { height: 1px; margin: 4px 6px; background: var(--line); }   /* PTO-563: the planner's groups */
+.top .nm-h { margin: 0 auto 0 0; display: flex; gap: .3em; align-items: baseline; } .top .nm-h .nm { margin: 0; } .top .nm.sect { color: var(--muted); }   /* PTO-569: the page's name after PTO Maxxer, as the Blog's */
 </style>
 <script>(function () { var t = null; try { var o = JSON.parse(localStorage.getItem("pto-planner.plans.v2") || "null"); t = (o && o.theme) || localStorage.getItem("pto-planner.light-dark.v1"); } catch (e) {} if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t); })();</script>
 </head>
 <body>
-<div class="top"><a class="nm" href="https://ptomaxxer.com/" title="Open the planner">PTO Maxxer</a>
+<div class="top"><h1 class="nm-h"><a class="nm" href="https://ptomaxxer.com/" title="Open the planner">PTO Maxxer</a> <a class="nm sect" href="https://ptomaxxer.com/faq" aria-current="page">FAQ</a></h1>
   <div class="mnav"><button class="nbtn" id="menu-b" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="smenu" aria-label="Menu" title="Menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><button class="nbtn" id="theme" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><g id="ic-sun" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><path d="M8 1.2v1.8M8 13v1.8M1.2 8h1.8M13 8h1.8M3.2 3.2l1.3 1.3M11.5 11.5l1.3 1.3M3.2 12.8l1.3-1.3M11.5 4.5l1.3-1.3"/></g><path id="ic-moon" d="M13.8 10.3A6.2 6.2 0 0 1 5.7 2.2a6.2 6.2 0 1 0 8.1 8.1z" fill="currentColor"/></svg></button>
     <div class="smenu" id="smenu" role="menu" aria-label="Menu" hidden><a role="menuitem" href="https://ptomaxxer.com/">Planner</a><div class="msep" role="separator"></div><a role="menuitem" href="https://ptomaxxer.com/blog">Blog</a><a role="menuitem" href="https://ptomaxxer.com/faq" aria-current="page">FAQ</a><a role="menuitem" href="https://ptomaxxer.com/about">About</a><a role="menuitem" href="https://ptomaxxer.com/privacy">Privacy</a><div class="msep" role="separator"></div><a role="menuitem" href="https://ko-fi.com/ptomaxxer" target="_blank" rel="noopener noreferrer">Buy me a Coffee</a></div></div></div>
 <script>(function () { var R = document.documentElement, MQ = matchMedia("(prefers-color-scheme: dark)"), b = document.getElementById("theme"), mb = document.getElementById("menu-b"), m = document.getElementById("smenu");
@@ -69,30 +73,27 @@ footer { margin-top: 24px; color: var(--muted); font-size: 13px; }
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") shut(true); else if (!m.hidden && (e.key === "ArrowDown" || e.key === "ArrowUp")) { e.preventDefault(); var l = [].slice.call(m.querySelectorAll("a")), i = l.indexOf(document.activeElement); l[(i + (e.key === "ArrowDown" ? 1 : l.length - 1)) % l.length].focus(); } });
   document.addEventListener("pointerdown", function (e) { if (!m.parentNode.contains(e.target)) shut(false); });
   MQ.addEventListener && MQ.addEventListener("change", paint); paint(); })();</script>
-<main>
-  <header>
-    <h1>PTO Maxxer: Questions and Answers</h1>
-    <p>The free PTO planner that turns paid time off into longer breaks. <a href="https://ptomaxxer.com/">Open the planner</a>.</p>
-  </header>
-  <section><h2>What is PTO Maxxer?</h2><p>PTO Maxxer is a free PTO planner that optimizes and customizes your paid time off by letting you plan around weekends, holidays and your employer&rsquo;s days off, either automatically or by hand. It covers 2027 to 2029 and runs entirely in your browser.</p></section>
-  <section><h2>How is it different from a list of the best days to take off?</h2><p>PTO Maxxer is an interactive, option-rich tool built to optimize your PTO quickly. Lists usually give only the holidays and a Monday-to-Friday week. PTO Maxxer works from your employer&rsquo;s holiday schedule, your work pattern, how your PTO accrues and the days already approved, exports the result to your calendar, and has dozens of other features. The plan it helps you build fits your preferences.</p></section>
-  <section><h2>How do I start?</h2><p>Enter your PTO days for the year, your schedule and your employer&rsquo;s holidays, then pick a strategy in Auto Maxxer: Balanced, Weekends, Weeks or Extended. One click places your days where they buy the most time off. You can also build the plan by hand: each holiday has a PTO Maxxer card that extends a break visually and shows, in real time, what it costs from your available PTO.</p></section>
-  <section><h2>What are the Basic and Advanced modes?</h2><p>The planner opens in Basic mode: your PTO balance, work schedule, employer&rsquo;s holidays, Auto Maxxer and the calendar. Advanced adds every setting, such as other work schedules, your state&rsquo;s closings, accruals, the ability to compare plans, and a visually awesome timeline view.</p></section>
-  <section><h2>What does the manual PTO Maxxer interface do?</h2><p>It shows PTO options around your calendar selections and around holidays and other important events: the dates, the days off and the PTO days a break costs, on the calendar or the timeline. Each step adds the next run of workdays, so you can see what one more step buys before you take it.</p></section>
-  <section><h2>Which holidays does it know?</h2><p>All US holidays, with Federal, Bank, Core and All schedules to start from, and each of the 50 states&rsquo; own office closings as an option. Any event on the calendar can be marked as a day your employer gives off. Holiday schedules are a starting point: always check your employer&rsquo;s holiday schedule before requesting time off.</p></section>
-  <section><h2>Does it work with my schedule?</h2><p>Yes. Choose any days off in a standard 40-hour work week, or pick a 9/80, 2-2-3, 4/4, 24/48 or 48/96 schedule. PTO can be counted in hours, in 15-minute steps for partial-day requests.</p></section>
-  <section><h2>Can it follow how I accrue PTO?</h2><p>Yes. Pick your pay cycle (semi-monthly, bi-weekly, weekly or monthly), and the planner shows your balance at each payday (and on any day, on hover) and flags PTO days planned ahead of accrual. Carryover from one year into the next is counted. Select a range of dates to show on the calendar, and Prorate takes your whole-year PTO and works out what is available in that range. PTO renews on sets a PTO year that begins on a day other than January 1, so fiscal years are covered. Days already approved, and leave or shutdown days that cost no PTO (for teachers, manufacturers or a leave of absence), can be set too.</p></section>
-  <section><h2>Can I plan more than one year?</h2><p>Yes. Range, in the header, shows this year, next year, both, three years, or a custom range of dates through the end of 2029. Some 2029 events are not published yet, so they may be missing or estimated.</p></section>
-  <section><h2>Is my information private?</h2><p>Yes. There is no account, no cookies, no analytics and no advertising. Your plans are worked out in your browser and kept in its local storage; nothing you enter is sent anywhere. Save writes your plans to a file on your device, and Open reads one back.</p></section>
-  <section><h2>Can I compare plans?</h2><p>Yes. The planner keeps four plans, which you can name (for family members, say). Each is a whole plan with its own schedule, holidays and PTO days, and you can copy one into another to try a change. Turn on two or more in Compare to see them stacked on one timeline. Several plans in the calendar view are coming soon.</p></section>
-  <section><h2>How do I get the plan to my employer or my calendar?</h2><p>Print creates a basic HR request and a more descriptive list, each to copy or print. Export writes your breaks as all-day events in an iCalendar (.ics) file, which Apple Calendar, Outlook and Google Calendar read, or as a CSV for Google Calendar.</p></section>
-  <section><h2>Does PTO Maxxer automatically submit my time off request?</h2><p>No. PTO Maxxer is a planning guide, not an HR system. You send the request to your employer in the way your employer asks for it.</p></section>
-  <section><h2>Does it work outside the United States?</h2><p>Coming soon. Some non-US holidays are in the event catalog now.</p></section>
-  <section><h2>What does it cost?</h2><p>Nothing. PTO Maxxer is free, and there is nothing to sign up for or install. It is not ad-supported (ads suck). It will stay free: its only income is the completely optional Buy me a Coffee link in the menu. I&rsquo;ve spent hundreds of hours on this project, and drank a lot of coffee.</p></section>
-  <section><h2>Is PTO Maxxer open source?</h2><p>Its source code is on GitHub under the PolyForm Noncommercial License 1.0.0: anyone may use, study, share and change it for a noncommercial purpose. Don&rsquo;t sell it or run it for profit, because that&rsquo;s not cool. The event text and data are under CC BY-NC 4.0, except where a source&rsquo;s own license applies.</p></section>
-  <section><h2>Does it work on a phone?</h2><p>Yes, though it is built for a wide screen for now. On a phone the planner, the calendar, the settings and the events all swipe. A mobile app is being considered, but is not in development yet.</p></section>
-  <section><h2>Who do I contact with a suggestion, a question or a correction?</h2><p>Write to ptomaxxer@gmail.com. I&rsquo;m human, and I answer every message that isn&rsquo;t mean.</p></section>
-  <footer><a href="https://ptomaxxer.com/">PTO Maxxer</a> &middot; <a href="https://ptomaxxer.com/about">About</a> &middot; <a href="https://ptomaxxer.com/privacy">Privacy</a></footer>
+<main class="grid">
+<div class="boxes">
+  <section><h2>What is PTO Maxxer?</h2><hr><p>PTO Maxxer is a free PTO planner that optimizes and customizes your paid time off by letting you plan around weekends, holidays and your employer&rsquo;s days off, either automatically or by hand. It covers 2027 to 2029 and runs entirely in your browser.</p></section>
+  <section><h2>How is it different from a list of the best days to take off?</h2><hr><p>PTO Maxxer is an interactive, option-rich tool built to optimize your PTO quickly. Lists usually give only the holidays and a Monday-to-Friday week. PTO Maxxer works from your employer&rsquo;s holiday schedule, your work pattern, how your PTO accrues and the days already approved, exports the result to your calendar, and has dozens of other features. The plan it helps you build fits your preferences.</p></section>
+  <section><h2>How do I start?</h2><hr><p>Enter your PTO days for the year, your schedule and your employer&rsquo;s holidays, then pick a strategy in Auto Maxxer: Balanced, Weekends, Weeks or Extended. One click places your days where they buy the most time off. You can also build the plan by hand: each holiday has a PTO Maxxer card that extends a break visually and shows, in real time, what it costs from your available PTO.</p></section>
+  <section><h2>What are the Basic and Advanced modes?</h2><hr><p>The planner opens in Basic mode: your PTO balance, work schedule, employer&rsquo;s holidays, Auto Maxxer and the calendar. Advanced adds every setting, such as other work schedules, your state&rsquo;s closings, accruals, the ability to compare plans, and a visually awesome timeline view.</p></section>
+  <section><h2>What does the manual PTO Maxxer interface do?</h2><hr><p>It shows PTO options around your calendar selections and around holidays and other important events: the dates, the days off and the PTO days a break costs, on the calendar or the timeline. Each step adds the next run of workdays, so you can see what one more step buys before you take it.</p></section>
+  <section><h2>Which holidays does it know?</h2><hr><p>All US holidays, with Federal, Bank, Core and All schedules to start from, and each of the 50 states&rsquo; own office closings as an option. Any event on the calendar can be marked as a day your employer gives off. Holiday schedules are a starting point: always check your employer&rsquo;s holiday schedule before requesting time off.</p></section>
+  <section><h2>Does it work with my schedule?</h2><hr><p>Yes. Choose any days off in a standard 40-hour work week, or pick a 9/80, 2-2-3, 4/4, 24/48 or 48/96 schedule. PTO can be counted in hours, in 15-minute steps for partial-day requests.</p></section>
+  <section><h2>Can it follow how I accrue PTO?</h2><hr><p>Yes. Pick your pay cycle (semi-monthly, bi-weekly, weekly or monthly), and the planner shows your balance at each payday (and on any day, on hover) and flags PTO days planned ahead of accrual. Carryover from one year into the next is counted. Select a range of dates to show on the calendar, and Prorate takes your whole-year PTO and works out what is available in that range. PTO renews on sets a PTO year that begins on a day other than January 1, so fiscal years are covered. Days already approved, and leave or shutdown days that cost no PTO (for teachers, manufacturers or a leave of absence), can be set too.</p></section>
+  <section><h2>Can I plan more than one year?</h2><hr><p>Yes. Range, in the header, shows this year, next year, both, three years, or a custom range of dates through the end of 2029. Some 2029 events are not published yet, so they may be missing or estimated.</p></section>
+  <section><h2>Is my information private?</h2><hr><p>Yes. There is no account, no cookies, no analytics and no advertising. Your plans are worked out in your browser and kept in its local storage; nothing you enter is sent anywhere. Save writes your plans to a file on your device, and Open reads one back.</p></section>
+  <section><h2>Can I compare plans?</h2><hr><p>Yes. The planner keeps four plans, which you can name (for family members, say). Each is a whole plan with its own schedule, holidays and PTO days, and you can copy one into another to try a change. Turn on two or more in Compare to see them stacked on one timeline. Several plans in the calendar view are coming soon.</p></section>
+  <section><h2>How do I get the plan to my employer or my calendar?</h2><hr><p>Print creates a basic HR request and a more descriptive list, each to copy or print. Export writes your breaks as all-day events in an iCalendar (.ics) file, which Apple Calendar, Outlook and Google Calendar read, or as a CSV for Google Calendar.</p></section>
+  <section><h2>Does PTO Maxxer automatically submit my time off request?</h2><hr><p>No. PTO Maxxer is a planning guide, not an HR system. You send the request to your employer in the way your employer asks for it.</p></section>
+  <section><h2>Does it work outside the United States?</h2><hr><p>Coming soon. Some non-US holidays are in the event catalog now.</p></section>
+  <section><h2>What does it cost?</h2><hr><p>Nothing. PTO Maxxer is free, and there is nothing to sign up for or install. It is not ad-supported (ads suck). It will stay free: its only income is the completely optional Buy me a Coffee link in the menu. I&rsquo;ve spent hundreds of hours on this project, and drank a lot of coffee.</p></section>
+  <section><h2>Is PTO Maxxer open source?</h2><hr><p>Its source code is on GitHub under the PolyForm Noncommercial License 1.0.0: anyone may use, study, share and change it for a noncommercial purpose. Don&rsquo;t sell it or run it for profit, because that&rsquo;s not cool. The event text and data are under CC BY-NC 4.0, except where a source&rsquo;s own license applies.</p></section>
+  <section><h2>Does it work on a phone?</h2><hr><p>Yes, though it is built for a wide screen for now. On a phone the planner, the calendar, the settings and the events all swipe. A mobile app is being considered, but is not in development yet.</p></section>
+  <section><h2>Who do I contact with a suggestion, a question or a correction?</h2><hr><p>Write to ptomaxxer@gmail.com. I&rsquo;m human, and I answer every message that isn&rsquo;t mean.</p></section>
+</div>
 </main>
 </body>
 </html>
