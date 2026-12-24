@@ -9,7 +9,7 @@ history (git, `decisions/`, `docs/page-notes.md`), no row statuses (`python3 too
 - Private artifact: https://claude.ai/artifact/XqRHkaFR2WitFYTwmHpVJ5
 - Canonical slug for publishing: `f9b4d44b-479c-48c8-a86d-7fb37a307b26`
 - Live version: **v2.1.v** (chat 108), version id `1798079553-2ead`, with the themes' pictures as files under `themes/` (PTO-532); the artifact reads public (shared_live and artifact_title on every publish). The next 2.1 label is **v2.1.w**; 2.3P publishes are labeled v2.3.x (TAG_RE takes no P); the next is **v2.3.d**.
-- Public site: https://ptomaxxer.com/ serves **v2.1.s** (`deploys.tsv`, 12/23/2026, chat 107; with v2.3.c's blog, /about and /privacy), with `build/static/` (FAQ, llms.txt, robots, sitemap, icons, `_headers`), the typefaces and jsPDF as files of the host, and the themes' pictures at `/themes/`. "Publish" updates the artifact, "deploy" the site (skill `pto-deploy`).
+- Public site: https://ptomaxxer.com/ serves **v2.1.v** (`deploys.tsv`, 12/23/2026, chat 109; with v2.3.c's blog, /about and /privacy), with `build/static/` (FAQ, llms.txt, robots, sitemap, icons, `_headers`), the typefaces and jsPDF as files of the host, and the themes' pictures at `/themes/`. "Publish" updates the artifact, "deploy" the site (skill `pto-deploy`).
 - Every publish is in `publishes.tsv`; `list_files`' sha256 equals publish-prep's (PTO-309). `v0.4.a` is the fallback page. The artifact's title, "PTO Maxxer: Free PTO Planner, Private, No Ads, No Account" (PTO-425, PTO-518), must match the template's `<title>`, or the server rewrites it.
 
 ## Where the work stands
@@ -36,7 +36,7 @@ history (git, `decisions/`, `docs/page-notes.md`), no row statuses (`python3 too
 - 2.3P (chat 101): the first blog post is live at /blog (PTO-512, PTO-507 done); PTO-513's list is approved (`docs/launch/similar-sites.md`); notes to write. His review: `docs/launch/drafts.md` (three posts, Show HN, Axios and press pitches); the Axios pitch goes first, this
   week. The 2.3P rows (promotion, 503 to 516) run beside 2.1; the 2.1 rows wait on his order. Deploy only when he says deploy. Cloudflare as set in PTO-029 (chat 77), NEL off since chat 99.
 
-- Chat 108: 572, 574 built at v2.1.v, waiting on his check. Chat 109: v2.1.t validated, not deployed; PTO-545 done at 179b258 (Privacy: controller, legal bases, Cloudflare and Google as recipients, DPF transfers, retention, rights, CCPA not applicable, DNT/GPC), live with the next deploy, for his review. Blog/FAQ side rails on his word. A new blog post: `build/static/blog.html` comment (PTO-562); `docs/page-notes.md` v2.1.q to v2.1.s.
+- Chat 108: 572, 574 built at v2.1.v, waiting on his check. Chat 109: v2.1.t validated; v2.1.v deployed; PTO-545 done at 179b258 (Privacy: controller, legal bases, Cloudflare and Google as recipients, DPF transfers, retention, rights, CCPA not applicable, DNT/GPC), live at v2.1.v, for his review; PTO-410 comments to come. Blog/FAQ side rails on his word. A new blog post: `build/static/blog.html` comment (PTO-562); `docs/page-notes.md` v2.1.q to v2.1.s.
 
 ## Known gaps
 
