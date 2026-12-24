@@ -34,7 +34,7 @@ A list of "the best days to take off" assumes the federal holidays and a Monday-
 - [Questions and Answers](https://ptomaxxer.com/faq): what it does, how to start, privacy and limits, as plain text
 - [Blog](https://ptomaxxer.com/blog): why PTO Maxxer was built, what it does, and the tools that came first
 - [About](https://ptomaxxer.com/about): what it is, its license and credits, the contact address, and where its data come from
-- [Privacy Policy](https://ptomaxxer.com/privacy): what it collects (nothing) and what stays on the device
+- [Privacy Policy](https://ptomaxxer.com/privacy): what it collects (nothing through the planner), what the host and email involve, and what stays on the device
 
 ## Notes
 
