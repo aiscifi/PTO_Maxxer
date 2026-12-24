@@ -58,7 +58,7 @@ footer { margin-top: 24px; color: var(--muted); font-size: 13px; }
 .smenu a:hover, .smenu a:focus-visible { background: var(--bg); } .smenu a[aria-current="page"] { font-weight: 700; }
 @media print { .top { display: none; } }
 .top .nm-h { margin: 0 auto 0 0; display: flex; gap: .3em; align-items: baseline; } .top .nm-h .nm { margin: 0; } .top .nm.sect { color: var(--muted); }   /* PTO-562 (Lief, chat 107): Blog after the name on the header line */
-.nbtn:first-child { border-radius: 5px 0 0 5px; } .nbtn:last-child { border-radius: 0 5px 5px 0; }   /* the hover fill follows the round corners */
+.nbtn:first-child { border-radius: 5px 0 0 5px; } .nbtn:last-of-type { border-radius: 0 5px 5px 0; }   /* the hover fill follows the round corners */
 .smenu .msep { height: 1px; margin: 4px 6px; background: var(--line); }   /* PTO-563: the planner's groups */
 </style>
 <script>(function () { var t = null; try { var o = JSON.parse(localStorage.getItem("pto-planner.plans.v2") || "null"); t = (o && o.theme) || localStorage.getItem("pto-planner.light-dark.v1"); } catch (e) {} if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t); })();</script>

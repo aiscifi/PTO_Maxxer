@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PTO Maxxer: Privacy Policy</title>
-<meta name="description" content="PTO Maxxer collects no personal data: no account, no cookies, no analytics or advertising. Plans stay in your browser.">
+<meta name="description" content="The PTO Maxxer planner collects no personal data: no account, no cookies, no analytics or advertising. Plans stay in your browser.">
 <link rel="canonical" href="https://ptomaxxer.com/privacy" aria-current="page">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PTO Maxxer">
@@ -22,16 +22,19 @@
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0E121A; --surface: #161C27; --ink: #E7EBF3; --muted: #9AA3B6; --line: #2A3344; --focus: #7FA7EE; --field: #646E86; } }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 "Public Sans", "Segoe UI", system-ui, sans-serif; }
-main { max-width: 720px; margin: 0 auto; padding: 28px 20px 48px; }
-header { border-bottom: 2px solid var(--ink); padding-bottom: 12px; margin-bottom: 20px; }
-h1, h2 { font-family: "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif; margin: 0; }
-h1 { font-size: 30px; font-weight: 700; letter-spacing: -.01em; }
-header p { margin: 6px 0 0; color: var(--muted); }
-section { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; margin-top: 12px; }
-h2 { font-size: 18px; font-weight: 700; }
-section p { margin: 6px 0 0; }
-a { color: var(--focus); }
-footer { margin-top: 24px; color: var(--muted); font-size: 13px; }
+/* PTO-569 (Lief, chat 107): the Blog's style (PTO-562): the page's name on the header line, no title block or footer, each question a shaded box
+   with its title, a thin rule and the answer, three across with the Blog's spacing; the pointer outlines a box. About and Privacy take it from here (pages.py) */
+main.grid { max-width: 1060px; margin: 0 auto; padding: 20px 16px 40px; }
+.boxes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.boxes > section { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 16px 18px 18px; min-width: 0; transition: border-color .15s, box-shadow .15s; }
+.boxes > section:hover, .boxes > section:has(:focus-visible) { border-color: var(--focus); box-shadow: inset 0 0 0 1px var(--focus); }
+h2 { font: 700 20px/1.25 "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif; margin: 0; }
+.boxes .byline { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+.boxes hr { border: none; border-top: 1px solid var(--line); margin: 12px 0; }
+section p { margin: 8px 0 0; } section hr + p { margin-top: 0; }
+a { color: var(--focus); overflow-wrap: anywhere; }
+@media (max-width: 900px) { .boxes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .boxes { grid-template-columns: minmax(0, 1fr); } }
 /* PTO-550 (Lief, chat 106): the planner's header row: the name (home), the menu, light or dark. PTO-549: the choice is the planner's (the plans' theme, or pto-planner.light-dark.v1) */
 :root[data-theme="dark"] { --bg: #0E121A; --surface: #161C27; --ink: #E7EBF3; --muted: #9AA3B6; --line: #2A3344; --focus: #7FA7EE; --field: #646E86; }
 @font-face { font-family: "Familjen Grotesk"; font-weight: 700; font-display: block; src: url(/fonts/familjen-grotesk-latin-700-normal.woff2) format("woff2"); }
@@ -47,15 +50,16 @@ footer { margin-top: 24px; color: var(--muted); font-size: 13px; }
 .smenu a { display: block; padding: 8px 10px; border-radius: 4px; color: var(--ink); text-decoration: none; font-size: 14px; }
 .smenu a:hover, .smenu a:focus-visible { background: var(--bg); } .smenu a[aria-current="page"] { font-weight: 700; }
 @media print { .top { display: none; } }
-.nbtn:first-child { border-radius: 5px 0 0 5px; } .nbtn:last-child { border-radius: 0 5px 5px 0; }   /* the hover fill follows the round corners (Lief, chat 107) */
+.nbtn:first-child { border-radius: 5px 0 0 5px; } .nbtn:last-of-type { border-radius: 0 5px 5px 0; }   /* the hover fill follows the round corners (Lief, chat 107) */
 .smenu .msep { height: 1px; margin: 4px 6px; background: var(--line); }   /* PTO-563: the planner's groups */
+.top .nm-h { margin: 0 auto 0 0; display: flex; gap: .3em; align-items: baseline; } .top .nm-h .nm { margin: 0; } .top .nm.sect { color: var(--muted); }   /* PTO-569: the page's name after PTO Maxxer, as the Blog's */
 section h3 { font-family: "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif; font-size: 15px; margin: 12px 0 0; }
 section ul { margin: 6px 0 0; padding-left: 20px; } section li { margin: 3px 0; } details summary { cursor: pointer; font-weight: 700; margin-top: 8px; }
 </style>
 <script>(function () { var t = null; try { var o = JSON.parse(localStorage.getItem("pto-planner.plans.v2") || "null"); t = (o && o.theme) || localStorage.getItem("pto-planner.light-dark.v1"); } catch (e) {} if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t); })();</script>
 </head>
 <body>
-<div class="top"><a class="nm" href="https://ptomaxxer.com/" title="Open the planner">PTO Maxxer</a>
+<div class="top"><h1 class="nm-h"><a class="nm" href="https://ptomaxxer.com/" title="Open the planner">PTO Maxxer</a> <a class="nm sect" href="https://ptomaxxer.com/privacy" aria-current="page">Privacy</a></h1>
   <div class="mnav"><button class="nbtn" id="menu-b" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="smenu" aria-label="Menu" title="Menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><button class="nbtn" id="theme" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><g id="ic-sun" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><path d="M8 1.2v1.8M8 13v1.8M1.2 8h1.8M13 8h1.8M3.2 3.2l1.3 1.3M11.5 11.5l1.3 1.3M3.2 12.8l1.3-1.3M11.5 4.5l1.3-1.3"/></g><path id="ic-moon" d="M13.8 10.3A6.2 6.2 0 0 1 5.7 2.2a6.2 6.2 0 1 0 8.1 8.1z" fill="currentColor"/></svg></button>
     <div class="smenu" id="smenu" role="menu" aria-label="Menu" hidden><a role="menuitem" href="https://ptomaxxer.com/">Planner</a><div class="msep" role="separator"></div><a role="menuitem" href="https://ptomaxxer.com/blog">Blog</a><a role="menuitem" href="https://ptomaxxer.com/faq">FAQ</a><a role="menuitem" href="https://ptomaxxer.com/about">About</a><a role="menuitem" href="https://ptomaxxer.com/privacy" aria-current="page">Privacy</a><div class="msep" role="separator"></div><a role="menuitem" href="https://ko-fi.com/ptomaxxer" target="_blank" rel="noopener noreferrer">Buy me a Coffee</a></div></div></div>
 <script>(function () { var R = document.documentElement, MQ = matchMedia("(prefers-color-scheme: dark)"), b = document.getElementById("theme"), mb = document.getElementById("menu-b"), m = document.getElementById("smenu");
@@ -68,21 +72,21 @@ section ul { margin: 6px 0 0; padding-left: 20px; } section li { margin: 3px 0; 
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") shut(true); else if (!m.hidden && (e.key === "ArrowDown" || e.key === "ArrowUp")) { e.preventDefault(); var l = [].slice.call(m.querySelectorAll("a")), i = l.indexOf(document.activeElement); l[(i + (e.key === "ArrowDown" ? 1 : l.length - 1)) % l.length].focus(); } });
   document.addEventListener("pointerdown", function (e) { if (!m.parentNode.contains(e.target)) shut(false); });
   MQ.addEventListener && MQ.addEventListener("change", paint); paint(); })();</script>
-<main>
-  <header>
-    <h1>Privacy Policy</h1>
-    <p>Last updated: December 19, 2026</p>
-  </header>
-  <section><p>This Privacy Policy describes how PTO Maxxer (&ldquo;We&rdquo;, &ldquo;Us&rdquo; or &ldquo;Our&rdquo;), Oregon, United States, handles information when You use the website at ptomaxxer.com (the &ldquo;Service&rdquo;). In short: the Service collects no Personal Data, meaning information that relates to an identified or identifiable person. This Privacy Policy was created with the help of the <a href="https://www.termsfeed.com/privacy-policy-generator/" target="_blank" rel="noopener">Privacy Policy Generator</a>.</p></section>
-  <section><h2>What We collect</h2><p>Nothing. The Service has no account or sign-in, sets no cookies, and uses no analytics, advertising, web beacons or other tracking. Your plans are worked out in Your browser and are not sent to Us. We do not sell or share Personal Data.</p></section>
-  <section><h2>What stays on Your device</h2><p>The page keeps Your plans and Your theme in Your browser&rsquo;s local storage, so they are there when You return. They never leave Your device and We cannot see them. Clearing this site&rsquo;s data in Your browser removes them. Save writes a file to Your device and Open reads one back; neither sends anything.</p></section>
-  <section><h2>Services the page uses</h2><p>Like any website, the Service reaches You through a host, which receives Your IP address and browser details with each request. The page loads nothing from anyone else: its typefaces and PDF library are part of the page.</p>
-    <p>Cloudflare, Inc. serves the site and may keep server logs (<a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">its privacy policy</a>).</p></section>
-  <section><h2>If You email Us</h2><p>Your address and message are kept in Our Gmail mailbox (Google) to answer You. They are not used for marketing or shared, and are deleted on request.</p></section>
-  <section><h2>Your rights</h2><p>We hold no data about You from the Service, so there is nothing there to access, correct or delete. For email You sent Us, write to <a href="mailto:ptomaxxer@gmail.com">ptomaxxer@gmail.com</a> to have it deleted.</p></section>
-  <section><h2>Links to other websites</h2><p>Events link to the websites that describe them, which We do not operate. We have no control over, and assume no responsibility for, their content or privacy practices; review the privacy policy of every site You visit.</p></section>
-  <section><h2>Changes to this Privacy Policy</h2><p>We may update this Privacy Policy from time to time. Changes are posted here, with the &ldquo;Last updated&rdquo; date above, and are effective when posted.</p></section>
-  <footer><a href="https://ptomaxxer.com/">PTO Maxxer</a> &middot; <a href="https://ptomaxxer.com/faq">Questions and Answers</a> &middot; <a href="https://ptomaxxer.com/about">About</a> &middot; <a href="https://ptomaxxer.com/privacy">Privacy</a></footer>
+<main class="grid">
+<div class="boxes">
+  <section><h2>Privacy Policy</h2><p class="byline">Last updated: December 23, 2026</p><hr><p>This Privacy Policy describes how PTO Maxxer (&ldquo;We&rdquo;, &ldquo;Us&rdquo; or &ldquo;Our&rdquo;) handles information when You use the website at ptomaxxer.com (the &ldquo;Service&rdquo;). PTO Maxxer is made and run by one person in Oregon, United States, who is responsible for the Personal Data described here; write to <a href="mailto:ptomaxxer@gmail.com">ptomaxxer@gmail.com</a>. Personal Data means information that relates to an identified or identifiable person. In short: the planner collects none. The only Personal Data involved is what every website&rsquo;s host receives with a request, and what You put in an email to Us. This Privacy Policy was created with the help of the <a href="https://www.termsfeed.com/privacy-policy-generator/" target="_blank" rel="noopener">Privacy Policy Generator</a>.</p></section>
+  <section><h2>What We collect</h2><hr><p>Nothing through the planner. The Service has no account or sign-in, sets no cookies, and uses no analytics, advertising, web beacons or other tracking. Your plans are worked out in Your browser and are not sent to Us. We do not sell or share Personal Data, and We do not use it for advertising or profiling.</p>
+    <p>Because the Service tracks no one, browser signals such as Do Not Track and Global Privacy Control have nothing to change, and no one collects information about Your activity over time or across websites through the Service.</p></section>
+  <section><h2>What stays on Your device</h2><hr><p>The page keeps five things in Your browser&rsquo;s local storage so they are there when You return: Your plans, Your theme, light or dark, Basic or Advanced, and the range of dates shown. They stay until You clear this site&rsquo;s data in Your browser. They never leave Your device and We cannot see them. They hold only what You chose and serve only the planner You asked for, so the page needs no consent banner for them (EU ePrivacy Directive, Article 5(3)). Save writes a file to Your device and Open reads one back; neither sends anything.</p></section>
+  <section><h2>Services the page uses</h2><hr><p>Like any website, the Service reaches You through a host, Cloudflare, Inc., which receives Your IP address, browser details and the address asked for with each request. Cloudflare processes them for Us to deliver the site and protect it from attacks, which is Our legitimate interest (GDPR Article 6(1)(f)), and keeps them for a limited time under <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">its privacy policy</a>. We have not turned on request logs and keep no record of visitors.</p>
+    <p>The page loads nothing from anyone else: its typefaces and PDF library are part of the page.</p></section>
+  <section><h2>If You email Us</h2><hr><p>Your address, any name Your mail shows, and Your message are kept in Our Gmail mailbox (Google LLC, <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">its privacy policy</a>) to answer You, which is Our legitimate interest in replying to Your request. They are kept as long as the conversation needs and then deleted, or sooner on request. They are not used for marketing or shared with anyone else.</p></section>
+  <section><h2>Where it is handled</h2><hr><p>We are in the United States, and Cloudflare and Google are US companies; Cloudflare may serve a request from a data center near You. Both are certified under the EU-U.S. Data Privacy Framework, with its UK and Swiss parts, which covers their transfers of Personal Data to the United States.</p></section>
+  <section><h2>Your rights</h2><hr><p>You may ask Us to see, correct, delete or export the Personal Data We hold about You, to limit its use, or object to it. Write to <a href="mailto:ptomaxxer@gmail.com">ptomaxxer@gmail.com</a>; We answer within one month. We hold nothing about You from the planner, so for most people there is only the email You sent. You may also complain to the data protection authority where You live or work.</p>
+    <p>California residents: PTO Maxxer is not a business that the California Consumer Privacy Act covers (it is far below the law&rsquo;s revenue threshold, and it buys, sells or shares no one&rsquo;s Personal Data), but the rights above, including to know and to delete, are open to everyone, and no one is treated differently for using them.</p></section>
+  <section><h2>Links to other websites</h2><hr><p>Events link to the websites that describe them, which We do not operate. We have no control over, and assume no responsibility for, their content or privacy practices; review the privacy policy of every site You visit.</p></section>
+  <section><h2>Changes to this Privacy Policy</h2><hr><p>We may update this Privacy Policy from time to time. Changes are posted here, with the &ldquo;Last updated&rdquo; date above, and are effective when posted.</p></section>
+</div>
 </main>
 </body>
 </html>
