@@ -810,7 +810,7 @@ function renderSchedule() {
   [["week", now], ["week2", 1 - now]].forEach(([id, par], r) => {
     const el = $(id), pat = patFor(par); el.innerHTML = "";
     [0,1,2,3,4,5,6].forEach(d => {
-      const b = document.createElement("button"); b.type = "button"; b.id = (r ? "wk2-" : "wk-") + d; b.textContent = DSH[d];
+      const b = document.createElement("button"); b.type = "button"; b.id = (r ? "wk2-" : "wk-") + d; b.textContent = DSH[d][0];   // PTO-590/591 (Lief, chat 113): one letter; the label keeps the name
       const i = sun0 + r * 7 + d, off = rot ? schedOff(i) : !!pat[d];
       b.setAttribute("aria-pressed", off);
       b.setAttribute("aria-label", `${two ? (r ? "Next week, " : "This week, ") : ""}${DSH[d]}: ${off ? "day off" : "workday"}${i === ring ? ", first day on" : ""}`);
