@@ -8,7 +8,6 @@ PTO-583	UX	2.1		Open	v2_3_features	Print window: no Artwork button; the print fo
 PTO-590	UX	2.1		Open	v2_3_features	Your Schedule: larger day pills (mockups)				Lief, chat 111	G6 Interaction		
 PTO-591	UX	2.1		Open	v2_3_features	Your Schedule: day pills as standard on/off toggles (mockup)				Lief, chat 111	G6 Interaction		
 PTO-592	UX	2.1		Open	v2_3_features	Calendar: several plans at once, in place of Compare (mockup)				Lief, chat 111	G6 Interaction		
-PTO-594	UX	2.1		Open	v2_3_features	Events: Catalog and Day Details, the click-through state label reads PTO, not Planner				Lief, chat 113	G3 Sharing and output		
 PTO-034	Release	2.2		Open	v2_3_features	PWA / TWA packaging	Low-Med	Medium	R7	Native rewrite not warranted	G8 Platform	Medium	Low-Med
 PTO-216	UX	2.2		Open	v2_3_features	Personal Reminders: a preloaded set of custom icons to choose from when adding a reminder day (cake for a birthday, heart for an anniversary, and the like)				Lief, chat 50	G6 Interaction	Low-Med	Low-Med
 PTO-342	Planner	2.2		Open	v2_3_features	Check a trip: a typed first and last day, its PTO cost and days off, one click to take it; with PTO-212				Chat 75 project review (docs/reviews/project-review-1.0.md), F4. Lief, chat 75: added. Lief, chat 83: depends on PTO-212 and PTO-213 (right click and long press)	G6 Interaction	Med-High	Low-Med
@@ -591,6 +590,7 @@ PTO-587	UX	2.1		Done	closed	Print window: no Copy except on HR Request (Detailed
 PTO-588	UX	2.1		Done	closed	Calendar view: the hovered month's blue outline is clipped at the pane's top left				Lief, chat 111	G6 Interaction		
 PTO-589	UX	2.1		Done	closed	Grouped breaks: the band's title and labels crowd its left edge				Lief, chat 111	G6 Interaction		
 PTO-593	UX	2.1		Done	closed	Detailed Plan: a month with no PTO takes its label, a green point on the line and a divider between the entries, with a little space				Lief, chat 113	G3 Sharing and output		
+PTO-594	UX	2.1		Done	closed	Events: Catalog and Day Details, the click-through state label reads PTO, not Planner				Lief, chat 113	G3 Sharing and output		
 PTO-507	Release	2.3P		Done	closed	Blog: a Blog entry in the menu and a /blog section on ptomaxxer.com that holds the content pages (PTO-503 first)	High	Medium		Lief, chat 100: 'Add a Blog to the menu.'			
 PTO-512	Release	2.3P		Done	closed	Blog: an introductory post on the genesis of PTO Maxxer that graciously acknowledges the similar sites	High	Low		Lief, chat 100: now			
 PTO-562	Release	2.3P		Done	closed	Blog and FAQ layout for readers and search: a blog index of post boxes (cards) or a list; the FAQ as its own page or inside a Help / quick reference (PTO-299)				Lief, chat 107	G7 Onboarding, accessibility and look		
