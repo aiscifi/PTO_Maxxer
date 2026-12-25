@@ -23,7 +23,7 @@ its tier. Numbers are the values in `events.tsv`, `curation.tsv` and the page (`
 | Calendar: name and icon in the cell | Yes | Yes | Yes | No |
 | Counts as a day off (streaks, balance, engine) | Yes | No | No | No |
 | Days in your selection | Listed, bold | Listed, bold | Listed, regular | Not listed |
-| Day details | Main list, "Holiday" | Main list, "Planner" | Main list, "Calendar" | Under "Not on calendar", "Off" |
+| Day details | Main list, "Holiday" | Main list, "PTO" | Main list, "Calendar" | Under "Not on calendar", "Off" |
 | Show on calendar event row look | Bold, outlined (no underline, v0.7.w: it read as a link) | Bold | Regular | Faint, hollow swatch |
 | PTO Maxxer card | In the card of its block of days off | On a regular day off: in the card of its block of days off. On a workday: always; active while the day is PTO, at rest while it is not (section 2, D4) | None | None |
 | Names a card and a break | Yes, first | Yes, after Official | No | No |
@@ -51,7 +51,7 @@ Rules that sit beside the table:
    window is label only.
 
 **Words on the page (PTO-376, Lief, chat 80).** Day details, the marked row and the list hover text name the four states Holiday
-(Official), Planner (Major; "Maxxer" until v2.0.55, PTO-479, Lief, chat 97), Calendar (On calendar) and Off. The record and the code keep "Official" and "Major".
+(Official), PTO (Major; "PTO" since v2.1.37, PTO-594, Lief, chat 113; "Planner" from v2.0.55, PTO-479; "Maxxer" before), Calendar (On calendar) and Off. The record and the code keep "Official" and "Major".
 
 **Day details holds its order (PTO-376, Lief, chat 80).** The order of a day's rows and which of them sit under "Not on calendar" (a
 rule above it) are taken when the day opens; a step changes a row's pill and nothing moves (ux-invariants 4). They are taken again the
