@@ -39,18 +39,21 @@
   --f-body: "Public Sans", "Segoe UI", system-ui, sans-serif;
   --f-data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --r: 6px;
+  --pl0: #7C4DDB; --pl1: #0A84A6; --pl2: #C9600F; --pl3: #4361D8;   /* PTO-592 (Lief, chat 113): the four plans' colors on the calendar, none of the colors that mean something */
   /* PTO-416 (Lief, chat 89, mockup B): beyond the balance or ahead of accrual is yellow with a dark edge (pale in dark): --ovr the fill, --ovr-on what is
      written on it, --ovr-ed the edge. Red (--warn) is a Confirm, an invalid entry, an error, or carryover that will expire (PTO-038). --unsel (PTO-048): on the Timeline, a holiday or an important date outside every break. --over-ink (PTO-229) is gone. */
   --bar: 50px;   /* PTO-142: the height of the bar at the top of each pane (side-pane tabs, calendar toolbar) */
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #0E121A; --surface: #161C27; --ink: #E7EBF3; --muted: #9AA3B6; --line: #2A3344;
+  --pl0: #B794F6; --pl1: #4FD1E8; --pl2: #F6A15B; --pl3: #7F95FF;
   --off: #252E3F; --off-hatch: #2F3A4F; --field: #646E86; --entry: #2E2711; --entry-line: #A88B4A;
   --pto: #E7EBF3; --pto-ink: #0E121A; --pre: #4FD1C5; --leave: #B9A2FF; --streak: #52CF8E; --warn: #FF6B5E; --ovr: #FFD21F; --ovr-on: #131A2B; --ovr-ed: #FFF3B8; --unsel: #F0A04B; --focus: #7FA7EE; --sel: #E2B52C;
   --c-legal: #8DB0E6; --legal-ink: #0E121A; --c-personal: #F07BA6; --c-usobs: #6E9BEA; --c-relig: #AE8BE6; --c-un: #3BBDE6; --c-celeb: #F0A04B;
   --c-months: #98A1B4; --c-common: #A79BEA; --c-world: #43C2BB; --c-aware: #E78AA8; --c-region: #E2B93B; --c-sport: #E39A6E; color-scheme: dark } }
 :root[data-theme="dark"] {
   --bg: #0E121A; --surface: #161C27; --ink: #E7EBF3; --muted: #9AA3B6; --line: #2A3344;
+  --pl0: #B794F6; --pl1: #4FD1E8; --pl2: #F6A15B; --pl3: #7F95FF;
   --off: #252E3F; --off-hatch: #2F3A4F; --field: #646E86; --entry: #2E2711; --entry-line: #A88B4A;
   --pto: #E7EBF3; --pto-ink: #0E121A; --pre: #4FD1C5; --leave: #B9A2FF; --streak: #52CF8E; --warn: #FF6B5E; --ovr: #FFD21F; --ovr-on: #131A2B; --ovr-ed: #FFF3B8; --unsel: #F0A04B; --focus: #7FA7EE; --sel: #E2B52C;
   --c-legal: #8DB0E6; --legal-ink: #0E121A; --c-personal: #F07BA6; --c-usobs: #6E9BEA; --c-relig: #AE8BE6; --c-un: #3BBDE6; --c-celeb: #F0A04B;
@@ -221,6 +224,39 @@ body.lc .gutter::after { background: var(--streak); } body.lc .phandle { border-
 #hovtip { position: fixed; z-index: 60; max-width: 300px; padding: 8px 10px; font-size: 13px; font-weight: 400; line-height: 1.4; color: var(--ink);
   background: var(--surface); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,.14); pointer-events: none; }
 #hovtip[hidden] { display: none; }
+/* PTO-592 (Lief, chat 113, Option A): several plans on the calendar. A lane a plan in each day, in the plans' order: solid a PTO day, outlined a day of that plan's
+   break, one line across the days of a break (cut at a week's end and a month's end, as the break line); a day that is PTO in every plan is filled as on one calendar.
+   The calendar holds no plan's balance: a payday keeps its bag without a figure, the last day to use the carryover its red band without one. Above it, the plans shown
+   (a chip turns one on or off) and each plan's figures, its days short or remaining at the right. The hover names each plan's balance on the day, a plan short in red. */
+.cmph { margin: 0 0 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel, var(--surface)); }
+.cmph[hidden] { display: none; }
+.cmph .chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; font-size: 13px; }
+.cmph .chips b { font-size: 14px; margin-right: 6px; }
+.cmph .chips button { display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
+.cmph .chips button[aria-pressed="true"] { background: var(--pick); }
+.cmph .chips button s { width: 11px; height: 11px; border-radius: 3px; background: var(--lc); text-decoration: none; }
+.cmph .chips button[aria-pressed="false"] s { background: none; box-shadow: inset 0 0 0 1.5px var(--lc); }
+.cmph .figs { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 8px; }
+body.mon1 .cmph .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cmph .fig { position: relative; min-width: 0; border: 1px solid var(--line); border-top: 3px solid var(--lc); border-radius: var(--r); padding: 6px 10px; font-size: 12px; color: var(--muted); }
+.cmph .fig .fn { display: block; max-width: calc(100% - 90px); padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 700; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; margin-bottom: 3px; }
+.cmph .fig .fn:hover { text-decoration: underline; }
+.cmph .fig .sh { position: absolute; top: 7px; right: 10px; font-weight: 700; color: var(--muted); }
+.cmph .fig .sh.ov { color: var(--warn); }
+.cmph .fig .mx { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; }   /* the four figures spread across the box; two lines where it is narrow */
+.cmph .fig .mx span { white-space: nowrap; }
+.cmph .fig em { font-style: normal; color: var(--ink); font-weight: 700; font-size: 14px; font-family: var(--f-data); }
+body.cmany .day { overflow: visible; }
+body.cmany .day .lbl { overflow: hidden; } body.cmany .day .lbl .ln { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; -webkit-line-clamp: unset; max-height: none; }
+#year .grid { --gap: 3px; } body.mon1 #year .grid { --gap: 4px; }
+.lanes { --lb: 9px; } body.xp .lanes { --lb: 12px; } body.mon1 .lanes { --lb: 16px; }
+.lane { position: absolute; left: 4px; right: 4px; bottom: calc(var(--lb) + var(--x) * 6px); height: 4px; box-sizing: border-box; border-radius: 2px; pointer-events: none; }
+.lane.p { background: var(--lc); } .lane.b { border: 1px solid var(--lc); }
+.lane.cl { left: -1px; border-top-left-radius: 0; border-bottom-left-radius: 0; } .lane.cr { right: calc(-1px - var(--gap)); border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.lane.b.cl { border-left: 0; } .lane.b.cr { border-right: 0; }
+body.cmany .day.pay:not(.useby) .pchip { display: none; }
+body.cmany .day.useby .pchip { line-height: 0; } body.cmany .day.useby .pchip i { display: inline-block; line-height: calc(1.25em - 2.5px); vertical-align: top; }   /* 2.5px lower than the band with its figure */
+#hovtip.cal { max-width: none; white-space: pre; } #hovtip.cal .sh { color: var(--warn); }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; min-width: 0; }
 .panel > h2, .ph { font-size: 15px; font-weight: 700; display: flex; justify-content: flex-start; align-items: baseline; gap: 8px; position: relative; }
 .ph small, .panel > h2 small { font-family: var(--f-body); font-weight: 500; font-size: 12px; color: var(--muted); }
@@ -1657,6 +1693,7 @@ body.basic .prow, .prow[hidden] { display: none; }
       <div class="artv" id="artv" role="dialog" aria-label="Image" hidden><div class="artsc" id="artv-s"><img id="artv-i" alt=""></div><p class="artc"><b id="artv-t"></b><span id="artv-c"></span></p><button type="button" class="artx" id="artv-x" aria-label="Close the artwork" title="Close (Esc)">&times;</button></div>
       <!-- PTO-312 (Lief, chat 104): the calendar's zoom, - and + as the Timeline's, at the pane's upper right: Month, Months and Year (Month and Months in Basic) -->
       <div class="czw" id="czw"><div class="ypills calz" id="calz" role="group" aria-label="Calendar zoom"><button type="button" id="cz-out" aria-label="Zoom out" title="More months at once: Month, 2 months, 3 months, Year">&minus;</button><button type="button" id="cz-in" aria-label="Zoom in" title="Fewer months, larger: Year, 3 months, 2 months, Month">+</button></div></div>
+      <div class="cmph" id="cmph" hidden></div>   <!-- PTO-592 (Lief, chat 113): with several plans on, the plans shown and their figures above the calendar -->
       <div class="year" id="year"></div>
       <!-- PTO-324 (Lief, chat 69): the Calendar Legend on demand. A Legend button (Key until v0.8.63) rides the calendar's lower right; it opens the legend above it. -->
       <div class="keyfab" id="keyfab">
