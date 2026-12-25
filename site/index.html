@@ -231,7 +231,7 @@ body.lc .gutter::after { background: var(--streak); } body.lc .phandle { border-
   /* PTO-551 (Lief, chat 107, option b): in the calendar the pane has no edge and the month under the pointer takes the outline, drawn inside it so
      the pane's edge does not clip it; the months fill the pane's old edge and padding and stand level with the left pane. The Timeline and the Year
      keep the pane's edge and outline */
-  body:not(.tlon):not(.yron) .main { border-color: transparent; padding: 0 2px 32px 0; }
+  body:not(.tlon):not(.yron) .main { border-color: transparent; padding: 2px 2px 32px 2px; }   /* PTO-588 (Lief, chat 111): 2px over and left of the months, so a hovered month's outline is not cut (0 there until v2.1.34) */
   body:not(.tlon):not(.yron) #year .month:is(:hover, :has(:focus-visible)) { border-color: var(--focus); box-shadow: inset 0 0 0 1px var(--focus); }
 }   /* PTO-551 (Lief, chat 107): the left pane and the calendar/Timeline pane take the header boxes' outline while the pointer is over them or the focus is in them */
 .pht[data-tip] { cursor: help; }
@@ -360,7 +360,7 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .sughead .x { flex: none; border: none; background: none; color: var(--muted); font-size: 15px; line-height: 1; cursor: pointer; border-radius: 4px; padding: 2px 4px; text-transform: none; letter-spacing: 0; }
 .sughead .x:hover { background: var(--off); color: var(--ink); }
 /* PTO-209 (Lief, chat 47): the cards of one break sit in a tinted band, under the break's title and its figures (patterns row 41) */
-.sugrun { margin: 12px -6px 0; padding: 6px 6px 8px; border-radius: var(--r); background: color-mix(in srgb, var(--streak) 24%, var(--surface)); box-shadow: inset 0 0 0 2px var(--streak); }   /* PTO-316 (Lief, chat 68): the box reads as one set: tint 24% (was 12%) and a 2px break-green outline */
+.sugrun { margin: 12px 0 0; padding: 8px 10px 10px; border-radius: var(--r); background: color-mix(in srgb, var(--streak) 24%, var(--surface)); box-shadow: inset 0 0 0 2px var(--streak); }   /* PTO-589 (Lief, chat 111): inside the pane, its title and labels 10px from its edge (6px out past the pane, cut by it, until v2.1.34); PTO-316 (Lief, chat 68): the box reads as one set: tint 24% (was 12%) and a 2px break-green outline */
 @media (max-width: 900px) { .sugs { max-height: none; overflow: visible; padding-right: 0; } }   /* PTO-424: the phone's rule above came before .sugs and lost to it, so the list scrolled inside the pane and cut the box's left edge */
 .sugrun .sughead:first-of-type, .sugrun .runh + .sug { margin-top: 8px; }
 /* PTO-334 (Lief, chat 77; review U4): text on the band to 4.5:1. A quarter of --ink is mixed into each color: light 5.1 to 5.7:1, dark 5.0 to 5.9:1 (it was 3.75 to 4.3, dark 4.04) */
@@ -1023,8 +1023,10 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .brand { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; min-width: 0; } .vtog.mtog { height: 32px; display: grid; grid-template-columns: 1fr 1fr; } .mtog button { padding: 0 12px; font-size: 13px; }   /* two equal halves, the width of the longer word (unequal at v2.0.42) */
 /* PTO-585 (Lief, chat 111): settings made in Advanced and still applied in Basic fill the Advanced half yellow (the over-balance chip's colors, chat 94), and Settings In Use stands under it,
    out of the flow so nothing moves; "Advanced settings in use" was a chip beside the toggle until v2.1.33 */
-#mtog { position: relative; overflow: visible; } #md-b { border-radius: calc(var(--r) - 1px) 0 0 calc(var(--r) - 1px); } #md-a { border-radius: 0 calc(var(--r) - 1px) calc(var(--r) - 1px) 0; }   /* visible, for the line under it; the halves keep the corners */ #mtog.used #md-a { background: var(--ovr); color: var(--ovr-on); } #mtog.used #md-a:hover { box-shadow: inset 0 0 0 1px var(--ovr-ed); }
-.advn { position: absolute; top: calc(100% + 2px); left: 50%; right: 0; text-align: center; font-size: 10px; font-weight: 600; line-height: 1.2; color: var(--ink); white-space: nowrap; cursor: default; pointer-events: auto; }
+/* PTO-585, chat 111 second pass: Settings In Use inside the Advanced half, under the word; the yellow faded to 35% so it does not shout (under the toggle at full yellow, v2.1.33) */
+#mtog.used #md-a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; line-height: 1; background: color-mix(in srgb, var(--ovr) 35%, var(--surface)); color: var(--ink); } #mtog.used #md-a:hover { box-shadow: inset 0 0 0 1px var(--ovr-ed); }
+#reqwin [data-s="me"] .sumline { display: none; }   /* PTO-586 (Lief, chat 111): no summary over the Detailed Plan's pages */
+.advn { font-size: 9px; font-weight: 600; line-height: 1; letter-spacing: .01em; color: var(--ink); white-space: nowrap; }
 /* Auto Maxxer's box (Basic only): the strategies two by two, drawn as the settings row's fields (.pkgs: 28px, radius 6px, 1px line; picked: the --pick fill); the five boxes share the row equally */
 body.basic #auf { display: none; }
 #amx-b #au-strat { display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: row; gap: 6px; margin-top: 8px; }
@@ -1420,7 +1422,7 @@ body.basic .prow, .prow[hidden] { display: none; }
   <header class="mast">
     <div class="brand"><h1 id="title"><a href="/" id="title-a" title="Reload the page">PTO Maxxer</a></h1>
       <!-- PTO-434 (Lief, chat 94): Basic and Advanced. The page opens in Basic; the choice is kept in this browser. Basic shows the plan's core: PTO Balance with Auto Maxxer under it, the days not worked, the holiday list, PTO Results and the calendar of the window's first year -->
-      <div class="vtog mtog" id="mtog" role="group" aria-label="Mode"><button type="button" id="md-b" data-w="Basic" aria-pressed="true" title="The plan's core on one screen: your PTO, Auto Maxxer, your days off, holidays and the calendar">Basic</button><button type="button" id="md-a" data-w="Advanced" aria-pressed="false" title="Everything: carryover, accruals, hours, other shifts, states, events, reminders, the Timeline and Compare">Advanced</button><span class="advn" id="adv-n" role="status" hidden>Settings In Use</span></div>   <!-- PTO-312 (Lief, chat 103): Basic's calendar span, beside the mode -->
+      <div class="vtog mtog" id="mtog" role="group" aria-label="Mode"><button type="button" id="md-b" data-w="Basic" aria-pressed="true" title="The plan's core on one screen: your PTO, Auto Maxxer, your days off, holidays and the calendar">Basic</button><button type="button" id="md-a" data-w="Advanced" aria-pressed="false" title="Everything: carryover, accruals, hours, other shifts, states, events, reminders, the Timeline and Compare"><span>Advanced</span><span class="advn" id="adv-n" role="status" hidden>Settings In Use</span></button></div>   <!-- PTO-312 (Lief, chat 103): Basic's calendar span, beside the mode -->
       </div>   <!-- PTO-346 (chat 73): no version label on the page -->
     <!-- PTO-388 (Lief, chat 84): Country in the header; the state field left it for Employer Holidays at PTO-415 -->
     <div class="mreg" id="mreg">
@@ -1759,7 +1761,7 @@ body.basic .prow, .prow[hidden] { display: none; }
 <dialog class="win rq" id="reqwin" aria-label="Print">
   <div class="win-b" id="reqwin-b">
     <section data-s="hr"><div class="rqh"><h3>HR Request</h3><span class="rqt"><button class="cmpb" id="req-copy-hr" type="button">Copy</button><button class="cmpb" id="req-print-hr" type="button">Print</button></span></div><pre id="req-hr"></pre></section>
-    <section data-s="me"><div class="rqh"><h3>Detailed Plan</h3><span class="rqt"><button class="cmpb" id="req-copy-me" type="button">Copy</button><button class="cmpb" id="req-print-me" type="button">Print</button></span></div><div class="sumline" id="sumline"></div><pre id="req-me" hidden></pre><div class="rqimg" id="req-me-img"></div></section>   <!-- PTO-150 (Lief, chat 111, mockup C2): the pages to print; the text stays for Copy -->
+    <section data-s="me"><div class="rqh"><h3>Detailed Plan</h3><span class="rqt"><button class="cmpb" id="req-print-me" type="button">Print</button></span></div><div class="sumline" id="sumline"></div><pre id="req-me" hidden></pre><div class="rqimg" id="req-me-img"></div></section>   <!-- PTO-150 (Lief, chat 111, mockup C2): the pages to print; the text stays for Copy -->
     <section data-s="cal"><div class="rqh"><h3 id="req-cal-h">Calendar</h3><span class="rqt"><button class="cmpb" id="req-save-cal" type="button" title="Save the picture as a PNG file">Save</button><button class="cmpb" id="req-share-cal" type="button" title="Send the picture with your device's share sheet" hidden>Share</button><button class="cmpb" id="req-print-cal" type="button">Print</button></span></div><div class="rqimg" id="req-cal"></div></section>   <!-- PTO-047 (Lief, chat 83) -->
   </div>
   <div class="win-f">
@@ -1780,7 +1782,7 @@ const META={"years": [2027, 2028, 2029], "leadIn": {"i": -1, "name": "New Year's
 // PTO-009: three scenarios and the theme are kept in this browser's localStorage. Nothing leaves the browser.
 // Several years in a row (META.years); day numbers count from Jan 1 of the first. Lead-in day before, lead-out days after: view only.
 // PTO-205: the publish label, written in by build/scripts/assemble.py from PTO_LABEL (tools/publish-prep). A build without one, the page test included, reads "dev".
-const BUILD_RAW = "v2.1.33", BUILD = BUILD_RAW[0] === "/" ? "dev" : BUILD_RAW;   // PTO-346: not shown on the page; publish-prep and tools/deploy check the label here
+const BUILD_RAW = "v2.1.34", BUILD = BUILD_RAW[0] === "/" ? "dev" : BUILD_RAW;   // PTO-346: not shown on the page; publish-prep and tools/deploy check the label here
 const YEARS = META.years, YEAR = YEARS[0], YLAST = YEARS[YEARS.length - 1];
 // PTO-451 (Lief, chat 95): no field here is a login or a card. Each carries the marks LastPass, 1Password, Bitwarden and Dashlane read as "leave alone" (the template's fields carry them in the markup)
 function noFill(i) { i.autocomplete = "off"; i.setAttribute("data-lpignore", "true"); i.setAttribute("data-1p-ignore", ""); i.setAttribute("data-bwignore", ""); i.setAttribute("data-form-type", "other"); return i; }
@@ -4152,7 +4154,7 @@ function renderSum() {
   sum.innerHTML = (bl.length ? stat(nPto, "PTO day", " used") : "") + rest + wl; pd.innerHTML = rest;   // PTO-417 (Lief, chat 88): in PTO Results the warning is a tip (the line was cut off); the Print window, which scrolls, keeps its line
   if (warn.length) { pd.dataset.tip = warn.join(". ") + "."; pd.tabIndex = 0; pd.setAttribute("role", "note"); pd.setAttribute("aria-label", pd.dataset.tip); } else { delete pd.dataset.tip; pd.removeAttribute("tabindex"); pd.removeAttribute("role"); pd.removeAttribute("aria-label"); }   // PTO-336 (Lief, chat 79): N PTO days used in the Print window's box, not in PTO Days (Used there)
   sum.classList.toggle("over", over.length > 0 || nAhead > 0); pd.classList.toggle("over", sum.classList.contains("over"));
-  for (const id of ["req-copy-me", "req-print-me"]) $(id).disabled = !bl.length;
+  $("req-print-me").disabled = !bl.length;   // PTO-587: no Copy here
 }
 const DFULL = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 // PTO-050: the hours after a date: every day's in Hours; in Days a part day's only, with its share of the day
@@ -4535,9 +4537,9 @@ $("reqwin-x").addEventListener("click", closeReq);
 $("reqwin").addEventListener("click", ev => { if (ev.target === $("reqwin")) closeReq(); });   // a click on the backdrop
 for (const k of Object.keys(SECT)) {
   for (const id of [`req-copy-${k}`, `req-print-${k}`, `req-save-${k}`, `req-share-${k}`]) $(id)?.addEventListener("click", ev => { if (ev.detail) ev.currentTarget.blur(); }, true);   // a pointer click leaves no focus ring behind
-  if (k !== "cal") $(`req-copy-${k}`).addEventListener("click", () => {
-    const txt = SECT[k].lines().join("\n"), name = k === "hr" ? "The HR request" : "The event plan";
-    const fallback = () => { if (k === "me") $("req-me").hidden = false; const r = document.createRange(); r.selectNodeContents($(`req-${k}`)); const g = getSelection(); g.removeAllRanges(); g.addRange(r); reqMsg(`${name} is selected. Press Ctrl+C (or Cmd+C) to copy.`); };
+  if (k === "hr") $(`req-copy-${k}`).addEventListener("click", () => {   // PTO-587 (Lief, chat 111): Copy on the HR Request only
+    const txt = SECT[k].lines().join("\n"), name = "The HR request";
+    const fallback = () => { const r = document.createRange(); r.selectNodeContents($(`req-${k}`)); const g = getSelection(); g.removeAllRanges(); g.addRange(r); reqMsg(`${name} is selected. Press Ctrl+C (or Cmd+C) to copy.`); };
     try { navigator.clipboard.writeText(txt).then(() => reqMsg(`${name} is copied.`), fallback); } catch (e) { fallback(); }
   });
   $(`req-print-${k}`).addEventListener("click", async () => {
