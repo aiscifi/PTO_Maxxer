@@ -8,6 +8,7 @@ PTO-583	UX	2.1		Open	v2_3_features	Print window: no Artwork button; the print fo
 PTO-590	UX	2.1		Open	v2_3_features	Your Schedule: larger day pills (mockups)				Lief, chat 111	G6 Interaction		
 PTO-591	UX	2.1		Open	v2_3_features	Your Schedule: day pills as standard on/off toggles (mockup)				Lief, chat 111	G6 Interaction		
 PTO-592	UX	2.1		Open	v2_3_features	Calendar: several plans at once, in place of Compare (mockup)				Lief, chat 111	G6 Interaction		
+PTO-593	UX	2.1		Open	v2_3_features	Detailed Plan: a month with no PTO takes its label, a green point on the line and a divider between the entries, with a little space				Lief, chat 113	G3 Sharing and output		
 PTO-034	Release	2.2		Open	v2_3_features	PWA / TWA packaging	Low-Med	Medium	R7	Native rewrite not warranted	G8 Platform	Medium	Low-Med
 PTO-216	UX	2.2		Open	v2_3_features	Personal Reminders: a preloaded set of custom icons to choose from when adding a reminder day (cake for a birthday, heart for an anniversary, and the like)				Lief, chat 50	G6 Interaction	Low-Med	Low-Med
 PTO-342	Planner	2.2		Open	v2_3_features	Check a trip: a typed first and last day, its PTO cost and days off, one click to take it; with PTO-212				Chat 75 project review (docs/reviews/project-review-1.0.md), F4. Lief, chat 75: added. Lief, chat 83: depends on PTO-212 and PTO-213 (right click and long press)	G6 Interaction	Med-High	Low-Med

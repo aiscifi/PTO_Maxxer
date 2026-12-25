@@ -3033,10 +3033,16 @@ function docPages() {
   const DOW2 = ["M", "T", "W", "T", "F", "S", "S"], mon0 = i => i - ((dowOf(i) + 6) % 7);   // the mockup's weeks start on Monday
   const weeks = it => Math.round((mon0(it.b) + 7 - mon0(it.a)) / 7), cardH = it => Math.max(10 + 18 + 18 + it.an.length * 15.75 + 19 + 11, 10 + 12 + weeks(it) * 23 + 11);
   const pages = [];   // { y, first, cards: [{ it, mo }] }
+  // PTO-593 (Lief, chat 113): a month of the year that no entry touches takes a row of its own: its label, the green point on the line, a divider across the cards' width
+  const GAPH = 24, rows = (y, list) => { const out = [], lo = ST === null ? -Infinity : ST, hi = EN === null ? Infinity : EN;
+    for (let m = 0; m < 12; m++) { const a = dayIndex(y, m, 1), b = dayIndex(y, m + 1, 1) - 1; if (b < lo || a > hi) continue;
+      const here = list.filter(it => dateOf(it.a).getMonth() === m);   // a break is under the month of its first day; one that runs into a month touches it too
+      if (!here.length && !items.some(it => it.a <= b && it.b >= a)) out.push({ gap: m }); else out.push(...here); }
+    return out; };
   for (const [y, list] of byYear) { let pg = { y, first: true, cards: [] }, top = 48 + 34 + 14 + 2 + 74 + 16 + 42 + 4 + 18; pages.push(pg); let lastM = -1;
-    for (const it of list) { const h = cardH(it), m = dateOf(it.a).getMonth();
+    for (const it of rows(y, list)) { const gap = it.gap !== undefined, h = gap ? GAPH : cardH(it), m = gap ? it.gap : dateOf(it.a).getMonth();
       if (top + h > LIM && pg.cards.length) { pg = { y, first: false, cards: [] }; pages.push(pg); top = 48 + 34 + 14 + 2 + 18; lastM = -1; }
-      pg.cards.push({ it, mo: m !== lastM ? MNAMES[m].slice(0, 3).toUpperCase() : "", h, top }); lastM = m; top += h + 9; } }
+      pg.cards.push({ it, mo: m !== lastM ? MNAMES[m].slice(0, 3).toUpperCase() : "", h, top, gap }); lastM = m; top += h + 9; } }
   return pages.map((pg, pn) => {
     const c = document.createElement("canvas"); c.width = W * SC; c.height = H * SC; const g = c.getContext("2d"); g.scale(SC, SC); g.textBaseline = "alphabetic";
     const txt = (t, x, y, f, col, al = "left") => { g.font = f; g.fillStyle = col; g.textAlign = al; g.fillText(t, x, y); return g.measureText(t).width; };
@@ -3061,7 +3067,10 @@ function docPages() {
       y += 42 + 4; }
     y += 18;
     const sx = PX + 40; g.fillStyle = v("--line"); g.fillRect(sx, y + 6, 2, pg.cards.reduce((s, q) => s + q.h + 9, -9) - 12);
-    for (const { it, mo, h } of pg.cards) {
+    for (const { it, mo, h, gap } of pg.cards) {
+      if (gap) { const my = y + h / 2; g.fillStyle = v("--line"); g.fillRect(IX, Math.round(my), X1 - IX, 1);
+        g.beginPath(); g.arc(sx + 1, my, 5, 0, 2 * Math.PI); g.fillStyle = "#fff"; g.fill(); g.lineWidth = 2.5; g.strokeStyle = v("--streak"); g.stroke();
+        txt(mo, IX - 40, my + 3, `600 9.5px ${FM}`, v("--muted"), "right"); y += h + 9; continue; }
       const x0 = IX, w = X1 - IX, edge = v("--" + it.edge) || v("--streak");
       g.fillStyle = "#fff"; rr(x0, y, w, h, 6); g.fill(); g.strokeStyle = v("--line"); g.lineWidth = 1; rr(x0 + .5, y + .5, w - 1, h - 1, 6); g.stroke();
       g.fillStyle = edge; rr(x0, y, 4, h, [6, 0, 0, 6]); g.fill();
