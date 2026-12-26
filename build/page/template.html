@@ -111,20 +111,6 @@ button, input, select { font: inherit; color: inherit; }
 .mast { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 20px; align-items: center; padding-bottom: 10px; }   /* PTO-405 (Lief, chat 87): no line under the masthead (2px ink until v2.0.o) */
 /* PTO-009: scenario tabs. The segmented look is the holiday-package control's; the swap buttons are Clear all's. */
 /* The row shrinks before it wraps: 80px a tab is the floor, 98px the resting width. Below that the two buttons and the theme toggle drop to a second line. */
-/* PTO-431, PTO-433 (Lief, chat 92): four plans, two by two; each is a pill that is on or off (pattern 4's selected look) with a pencil at its right that renames it */
-.scn { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.scn .scw { position: relative; display: flex; min-width: 0; min-height: 44px; }
-.scn .scb { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; flex: 1 1 0; min-width: 0; padding: 6px 34px 6px 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--muted); cursor: pointer; text-align: left; }
-.scn .scb[hidden], .scn .sed[hidden] { display: none; }
-.scn .scb:hover { color: var(--ink); background: var(--bg); }
-.scn .scb[aria-pressed="true"] { background: var(--pick); color: var(--ink); border-color: transparent; box-shadow: inset 0 0 0 2px var(--ink); }
-.scn .sed { position: absolute; right: 4px; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: none; border-radius: var(--r); background: none; color: var(--muted); cursor: pointer; } .scn .sed:hover { color: var(--ink); } .scn .sed .i { width: 14px; height: 14px; }
-.scn .scb:focus-visible, .scn .sed:focus-visible { outline-offset: -2px; }
-.scn .sn { max-width: 100%; font-size: 13px; font-weight: 700; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.scn .ss { max-width: 100%; font-size: 11px; line-height: 1.25; font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.scn .scb.tgt { color: var(--ink); box-shadow: inset 0 0 0 2px var(--focus); }
-.scn .sname { flex: 1 1 0; width: 0; min-width: 0; padding: 4px 6px; font-size: 12px; font-weight: 700; border: 1px solid var(--focus); background: var(--surface); }
-#scn-reset[data-arm] { background: var(--warn); border-color: var(--warn); }
 .mast h1 { font-size: clamp(22px, 2.55vw, 30px); font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
 .mast p { margin: 6px 0 0; color: var(--muted); max-width: 56ch; font-size: 13px; }
 .cell { display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 8px 14px; border-radius: var(--r); background: var(--surface); border: 1px solid var(--line); min-width: 0; }
@@ -230,15 +216,9 @@ body.lc .gutter::after { background: var(--streak); } body.lc .phandle { border-
    remaining at the right. The hover names each plan's balance on the day, a plan short in red. */
 .cmph { margin: 0 0 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel, var(--surface)); }
 .cmph[hidden] { display: none; }
-.cmph .chips { padding-right: 66px;   /* clear of the zoom */ display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; font-size: 13px; }
-.cmph .chips b { font-size: 14px; margin-right: 6px; }
-.cmph .chips button { display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
-.cmph .chips button[aria-pressed="true"] { background: var(--pick); }
-.cmph .chips button s { width: 11px; height: 11px; border-radius: 3px; background: var(--lc); text-decoration: none; }
-.cmph .chips button[aria-pressed="false"] s { background: none; box-shadow: inset 0 0 0 1.5px var(--lc); }
 .cmph .figs { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 8px; }
 body.mon1 .cmph .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-@media (max-width: 900px) { #cmph .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); } #cmph .fig { padding: 6px 8px; } #cmph .chips { gap: 6px 4px; padding-right: 0; } #cmph .chips b { flex: 1 0 100%; line-height: 28px; margin: 0; } #cmph .chips button { gap: 5px; padding: 0 6px; font-size: 12px; } #cmph .fig .fn { max-width: 100%; } #cmph .fig .sh { position: static; display: block; margin-bottom: 3px; } }   /* four across ran over each other on a phone */
+@media (max-width: 900px) { #cmph .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); } #cmph .fig { padding: 6px 8px; } #cmph .fig .fn { max-width: 100%; } #cmph .fig .sh { position: static; display: block; margin-bottom: 3px; } }   /* four across ran over each other on a phone */
 .cmph .fig { position: relative; min-width: 0; border: 1px solid var(--line); border-top: 3px solid var(--lc); border-radius: var(--r); padding: 6px 10px; font-size: 12px; color: var(--muted); }
 .cmph .fig .fn { display: block; max-width: calc(100% - 90px); padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 700; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; margin-bottom: 3px; }
 .cmph .fig .fn:hover { text-decoration: underline; }
@@ -711,11 +691,6 @@ body.mo2 #year { grid-template-columns: repeat(auto-fill, minmax(min(100%, max(v
   body.xp .day.legal .lbl .more, body.xp .day.pto .lbl .more { color: inherit; }
 }
 
-/* PTO-267 (Lief, chat 58): Plans, a subsection of Outputs. The plan tabs keep their segmented look (pattern 11) across the panel;
-   Copy to and Reset share the width under them as View and Reset do in PTO Requests (pattern 18). Copy to arms in ink. */
-.plans { margin-top: 0; } .plans .scn { margin-bottom: 10px; } .cmpn { margin: 0 0 10px; } .plans .actions > .btn { flex: 1 1 0; }
-#scn-copy[data-arm] { background: var(--ink); border-color: var(--ink); }
-
 /* personal dates: one at a time; ring + dot on the calendar */
 .padd { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px; margin-top: 2px; }
 .pdate { position: relative; display: inline-flex; }
@@ -825,13 +800,13 @@ body:not(.xp) .day.part .ics, body:not(.xp) .day.part .pbag { display: none; }
 .pane > .search .sq { position: absolute; left: 11px; top: 13px; width: 16px; height: 16px; color: var(--ink); pointer-events: none; }
 .pane > .search input { padding-left: 34px; border: 1.5px solid var(--ink); }   /* PTO-161: the ring stays inside the bar; outside, the pane edge cut it and it read wider than the panels */
 .panel .sources { margin-top: 8px; max-width: none; }
-/* PTO-151: Copy to, Reset and the theme button stand as tall as the plan boxes, with more room between */
 /* the date field with its Today mark attached, the Personal Reminders field's make (Lief, chat 30) */
 #st-in, #en-in, #rn-in { width: calc(8ch + 56px); padding: 9px 38px 9px 9px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--ink); font-family: var(--f-data); font-size: 15px; letter-spacing: .02em; }
 #st-in[aria-invalid="true"] { border-color: var(--warn); }
 /* PTO-132: pre-existing PTO, entered under the starting date */
 /* a change of starting date that would remove something waits for a second click */
 .start-ask { display: flex; align-items: center; gap: 8px; margin-top: 8px; } .start-ask[hidden] { display: none; }
+.opens { margin: 4px 0; font-size: 14px; } .opens:empty { display: none; }
 .start-ask span { flex: 1 1 auto; font-size: 12px; font-weight: 600; color: var(--warn); }
 .start-ask .btn { flex: none; background: var(--warn); border-color: var(--warn); color: var(--surface); }
 /* its own colour, a teal no other mark uses, bright enough to read at a glance in both themes (Lief, chat 30) */
@@ -1056,7 +1031,7 @@ body.basic #auf { display: none; }
 .sdots { display: flex; justify-content: center; gap: 2px; margin: 4px 0 0; } .sdots[hidden] { display: none; }
 .sdots button { width: 20px; height: 20px; padding: 0; border: none; background: none; display: grid; place-items: center; cursor: pointer; } .sdots button::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
 .sdots button[aria-current="true"]::before { background: var(--ink); } @media print { .sdots { display: none !important; } }
-body.basic #cmp-b, body.basic #p-days .folds3, body.basic #p-sched .folds3, body.basic #stbox, body.basic #rbox, body.basic .left, body.basic .gcol { display: none !important; }
+body.basic #p-days .folds3, body.basic #p-sched .folds3, body.basic #stbox, body.basic #rbox, body.basic .left, body.basic .gcol { display: none !important; }
 body.basic .desk { --lcol: 0px; grid-template-columns: minmax(0, 1fr); grid-template-areas: "main"; column-gap: 0; }
 @media screen and (max-width: 900px) { body.basic .desk { grid-template-columns: 100%; overflow-x: hidden; } body.basic .main { grid-column: 1; } }
 @media (max-width: 699px) { .mtog button { padding: 0 9px; } }
@@ -1094,13 +1069,16 @@ body.art .day.off, body.art .day.ctx { background: repeating-linear-gradient(135
 body.art .day.legal { background: color-mix(in srgb, var(--c-legal) var(--a-hol, 80%), transparent); } body.art .day.pto { background: color-mix(in srgb, var(--pto) var(--a-pto, 84%), transparent); }
 body.art #tlsec, body.art #tl-view, body.art .tlmh { background: transparent; } body.art .tlp { background: color-mix(in srgb, var(--surface) var(--a-tlp, 70%), transparent); }
 @media print { body.art .main { background: none; } body.art::before { display: none; } }
-/* PTO-312 (Lief, chat 104): the calendar's zoom: the Timeline's - and + circles, held at the pane's upper right by a sticky band of no height, so nothing under it moves.
+/* PTO-312 (Lief, chat 104): the calendar's zoom: the Timeline's - and +, held at the pane's upper right by a sticky band of no height, so nothing under it moves.
    The Year view's head leaves it room; the Timeline hides it (body.tlon); a phone shows it in Advanced only */
-.czw { position: sticky; top: 0; z-index: 21; height: 0; display: flex; justify-content: flex-end; pointer-events: none; } .czw .calz { pointer-events: auto; display: flex; gap: 6px; margin: 9px 13px 0 0; }   /* Lief, chat 107: inside the month's corner, level with its title (2px 4px, on the month's edge, until v2.1.q) */   /* where the Timeline's stand, so they do not move between the views */
-.calz button { width: 26px; height: 26px; padding: 0; line-height: 1; box-shadow: 0 1px 4px rgba(0,0,0,.12); } .calz button:disabled { opacity: .4; cursor: default; background: var(--surface); color: var(--muted); }
+.czw { position: sticky; top: 0; z-index: 21; height: 0; display: flex; justify-content: flex-end; pointer-events: none; } .czw .calz { pointer-events: auto; margin: 6px 10px 0 0; }   /* Lief, chat 107: inside the month's corner, level with its title */
+/* PTO-602 (Lief, chat 114): both zooms take the view toggle's box (row 47), - and + in one, a hairline between (26px circles with a shadow until v2.1.44) */
+.zbox { flex: none; display: flex; box-sizing: border-box; height: 32px; border: 1px solid var(--field); border-radius: var(--r); background: var(--surface); overflow: hidden; }
+.zbox button { width: 32px; padding: 0; border: none; background: none; color: var(--ink); font: 600 16px/1 var(--f-body); cursor: pointer; } .zbox button + button { border-left: 1px solid var(--field); }
+.zbox button:hover:not(:disabled) { background: var(--pick); } .zbox button:disabled { color: color-mix(in srgb, var(--muted) 45%, transparent); cursor: default; } .zbox button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; border-radius: var(--r); }
 @media screen { body.yron .czw { position: absolute; top: 8px; right: 4px; } body.yron #yrsec .tlh { padding-right: 92px; } } @media (max-width: 900px) { body.basic .czw { display: none; } }
 @media print { .czw { display: none; } }
-#year .month.zc h3 { padding-right: 74px; }   /* PTO-565 (Lief, chat 107): the month under the zoom - + (top right) moves its count clear of the buttons; it showed between them */
+#year .month.zc h3 { padding-right: 78px; }   /* PTO-565 (Lief, chat 107): the month under the zoom - + (top right) moves its count clear of the buttons; it showed between them */
 /* PTO-528 (Lief, chat 104): Artwork, left of the Legend while a theme shows: the print at full strength (themes.tsv full), fixed over the calendar's pane at its size
    (artOpen sets the box from .main), contained on the theme's paper, its title and credit under it; a click, Esc, the close button or a scroll shuts it */
 body:not(.art) #art-b { display: none; }
@@ -1137,7 +1115,7 @@ body:not(.art) #art-b { display: none; }
 @media (hover: hover) { .yd:hover { outline: 2px solid var(--ink); outline-offset: 0; z-index: 1; } .yrmt:hover { text-decoration: underline; text-underline-offset: 3px; } }
 .yr .tlh .tls { margin-left: 6px; }
 .tlh { flex: none; display: flex; align-items: center; gap: 6px 16px; flex-wrap: wrap; padding: 10px 14px; }
-.tlh .ypills { display: flex; gap: 6px; margin: 0; } .tlh .ypills button { padding-inline: 12px; } .tlh .ypills:empty { display: none; } .tlh .tlpl button { max-width: 9em; overflow: hidden; text-overflow: ellipsis; } .tlh .ypills:not(:empty) + .tlpl { margin-left: 14px; }   /* PTO-441 (chat 94): more room after a year pill */   /* PTO-441 (Lief, chat 94): each plan on or off here, as in Compare */ .tlh .tlz { margin-left: auto; } .tlh .tlz button:first-child, .tlh .tlz button:last-child { padding-inline: 0; width: 26px; } .tlh .ypills button:disabled { opacity: .4; cursor: default; }
+.tlh .ypills { display: flex; gap: 6px; margin: 0; } .tlh .ypills button { padding-inline: 12px; } .tlh .ypills:empty { display: none; } .tlh .tlz { margin-left: auto; } .tlh .ypills button:disabled { opacity: .4; cursor: default; }
 /* a plan's line of figures: it stays at the window's left while the year moves under it */
 .tlp { position: sticky; left: 0; z-index: 4; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; padding: 4px 14px; background: var(--surface); border-block: 1px solid var(--line); }
 .tlp .nm { font: 700 15px/1.3 var(--f-display); max-width: 10em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1161,7 +1139,7 @@ button.dn { padding: 0; border: none; background: none; color: var(--ink); font-
 .tlv.tall { overflow-y: scroll; touch-action: pan-x pan-y; }   /* PTO-599 (Lief, chat 114): the vertical bar only where the plans on do not fit (always there until v2.1.42) */ @media (max-width: 699px) { .tlv.tall { touch-action: pan-x; overflow-y: hidden; } }   /* PTO-557 (Lief, chat 106) */ .tlv { cursor: pointer; } .tlv.grab { cursor: grabbing; } .tlv:focus-visible { outline-offset: -3px; }
 .tlc { position: relative; display: flex; flex-direction: column; overflow: clip; } .tlc > section { flex: none; } .tlc section { position: relative; } .tlc section > svg { position: absolute; left: 0; top: 0; display: block; pointer-events: none; } .tlc .tldf { position: absolute; } .tlc section > svg .tlhill { pointer-events: auto; } .tlc ol, .tlc ul { list-style: none; margin: 0; padding: 0; }
 .tlmo { position: absolute; top: 0; bottom: 0; box-sizing: border-box; border-left: 1px solid color-mix(in srgb, var(--muted) 18%, var(--line)); }   /* PTO-453 (Lief, chat 94): lines only, no fill on every second month (until v2.0.41); a shade over --line, fainter than the selector line (45% muted at v2.0.42) */
-.tlmh, .tlp { cursor: default; } .tlmh { position: sticky; bottom: 0; z-index: 2; flex: none; margin-top: auto; background: var(--bg); border-top: 1px solid var(--line); box-sizing: border-box; } .tlmn { position: absolute; top: 0; bottom: 0; box-sizing: border-box; padding: 7px 0 0; text-align: center; border-left: 1px solid color-mix(in srgb, var(--muted) 18%, var(--line)); font: 700 15px/1.2 var(--f-display); white-space: nowrap; overflow: hidden; } .tlmn.s { font-size: 13px; }   /* PTO-553 (Lief, chat 106): centered in the part of the month in view (tlMoC sets the side padding) */
+.tlmh, .tlp { cursor: default; } .tlmh { position: sticky; bottom: 0; z-index: 3; flex: none; margin-top: auto; background: var(--bg); border-top: 1px solid var(--line); box-sizing: border-box; } .tlmn { position: absolute; top: 0; bottom: 0; box-sizing: border-box; padding: 7px 0 0; text-align: center; border-left: 1px solid color-mix(in srgb, var(--muted) 18%, var(--line)); font: 700 15px/1.2 var(--f-display); white-space: nowrap; overflow: hidden; } .tlmn.s { font-size: 13px; }   /* PTO-553 (Lief, chat 106): centered in the part of the month in view (tlMoC sets the side padding) */
 .tlmo:first-child, .tlmn:first-child { border-left: none; } .tlmo.wk { border-left: 1px dashed color-mix(in srgb, var(--muted) 14%, var(--line)); }   /* PTO-537: where a week begins, at Month or closer; fainter than a month's line */
 .tldw { font: 600 10px var(--f-body); fill: var(--muted); text-anchor: middle; dominant-baseline: central; } .tldw:is(.p, .e, .l) { fill: var(--pto-ink); } .tldw.h { fill: var(--legal-ink); } .tldw.past { opacity: .45; }   /* PTO-537 (Lief, chat 106): the day's short name in its cell */
 .tlday { stroke: none; fill: var(--surface); } .tlday.w { stroke: var(--line); stroke-width: 1; } .tlday.o { fill: var(--off-hatch); } .tlday.h { fill: var(--c-legal); } .tlday.p { fill: var(--pto); } .tlday.e { fill: var(--pre); } .tlday.l { fill: var(--leave); } .tlday.h.un, .tlday.m.ev.un { fill: var(--unsel); } .tlday.m.ev { fill: var(--c-legal); } .tlday.m.pers { fill: var(--c-personal); } .tlday.past { opacity: .45; } .tlday.past:is(.h, .m, .h.un, .m.ev.un) { fill: var(--muted); } .tlhill.past, .tlhill.past.in { opacity: .35; filter: grayscale(1); }
@@ -1180,33 +1158,39 @@ button.dn { padding: 0; border: none; background: none; color: var(--ink); font-
 .tlnow { position: absolute; z-index: 3; top: 0; bottom: 0; left: 0; transform: translateX(var(--tx, 0)); width: 1px; background: var(--ink); opacity: .45; pointer-events: none; will-change: transform; } .tldot { position: absolute; z-index: 3; left: -5px; width: 11px; height: 11px; border-radius: 50%; background: var(--ink); border: 2px solid var(--bg); box-sizing: border-box; pointer-events: none; transform: translateX(var(--tx, 0)); }
 .tls .st.ov .n { padding: 0 4px; border-radius: 4px; background: var(--ovr); color: var(--ovr-on); }
 /* PTO-440 (Lief, chat 93): the day's figures beside the selector line, kept quiet: small, muted, no box */
-.tltag { position: absolute; left: 0; z-index: 3; padding: 0 3px; border-radius: 3px; background: var(--bg); transform: translateX(calc(var(--tx, 0px) + 7px)); font-size: 11px; font-weight: 500; line-height: 14px; color: var(--muted); white-space: nowrap; pointer-events: none; } .tltag.lf { transform: translateX(calc(var(--tx, 0px) - 7px - 100%)); }
-.tltag.tlk { font-weight: 400; transform: translateX(calc(var(--tx, 0px) + max(7px, var(--hp, 0px) + 4px))); } .tltag.tlk.lf { transform: translateX(calc(var(--tx, 0px) - max(7px, var(--hp, 0px) + 4px) - 100%)); }   /* PTO-538 (Lief, chat 106): the day's kind, by the line at the middle of the bars, clear of the day's own bar */
+.tltag { position: absolute; left: 0; z-index: 3; padding: 0 3px; border-radius: 3px; background: var(--bg); transform: translateX(calc(var(--tx, 0px) + max(7px, var(--hp, 0px) + 4px))); font-size: 11px; font-weight: 500; line-height: 14px; color: var(--muted); white-space: nowrap; pointer-events: none; } .tltag.lf { transform: translateX(calc(var(--tx, 0px) - max(7px, var(--hp, 0px) + 4px) - 100%)); }
+.tltag.tlk { font-weight: 400; }   /* PTO-538, PTO-601 (Lief, chats 106, 115): the day's kind level with the foot of the bars, the PTO days left over it, both clear of the day's own bar */
 .tltag b { font-weight: 600; font-variant-numeric: tabular-nums; } .tltag.ov b:last-child { padding: 0 3px; border-radius: 3px; background: var(--ovr); color: var(--ovr-on); } .tlv.onbar .tltag { opacity: 0; }
 button.nm { padding: 0; border: none; background: none; color: var(--ink); text-align: left; cursor: pointer; } @media (hover: hover) { button.nm:hover { text-decoration: underline; text-underline-offset: 3px; } } .tlp .n { text-align: right; }
 @container (max-width: 720px) { .tlp { padding: 4px 12px; column-gap: 12px; } .tls { column-gap: 12px; } .tls .st { gap: 4px; } }
-/* PTO-597 (Lief, chat 114): the Option row. It stands outside the pane that scrolls, so it holds still. Under 940px the day takes a line of its own; its height does not change with what it says */
+/* PTO-597 (Lief, chat 114): the Cal row. It stands outside the pane that scrolls, so it holds still. Under 960px the day takes a line of its own; its height does not change with what it says */
 .optbar { display: none; }
 @media screen and (min-width: 901px) {
   body.optrow .center { grid-area: main; display: flex; flex-direction: column; min-width: 0; min-height: 0; } body.optrow .center > .main { flex: 1 1 0; min-height: 0; }
   body.optrow .optbar { display: block; flex: none; container-type: inline-size; margin-bottom: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
-  body.optrow :is(#views, #czw, #tlsec > .tlh, .cmph .chips) { display: none; } body.optrow #year .month.zc h3 { padding-right: 0; } body.optrow.yron #yrsec .tlh { padding-right: 14px; }
+  body.optrow :is(#views, #czw, #tlsec > .tlh, #cal-pl) { display: none; } body.optrow #year .month.zc h3 { padding-right: 0; } body.optrow.yron #yrsec .tlh { padding-right: 14px; }
 }
 .prw { display: flex; align-items: center; flex-wrap: wrap; gap: 8px clamp(16px, 3.2cqw, 40px); padding: 8px 14px; }
 .prv .vtog { display: grid; grid-template-columns: 1fr 1fr; width: 180px; height: 32px; } .prv .vtog button { padding: 0 4px; font-size: 13px; }
-.prp { display: flex; flex-wrap: wrap; gap: 6px; } .prp button { display: inline-flex; align-items: center; gap: 7px; height: 32px; max-width: 11em; padding: 0 11px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--muted); font: 600 13px var(--f-body); cursor: pointer; }
-.prp button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .prp button[aria-pressed="true"] { background: var(--pick); color: var(--ink); font-weight: 700; } .prp button:hover { color: var(--ink); }
-.prp s { flex: none; width: 11px; height: 11px; border-radius: 3px; background: var(--lc); text-decoration: none; } .prp [aria-pressed="false"] s { background: none; box-shadow: inset 0 0 0 1.5px var(--lc); }
-.prd { flex: 1 1 0; min-width: 0; height: 32px; display: flex; align-items: center; gap: 14px; overflow: hidden; } .prd .tldt { flex: none; min-width: 6.4em; white-space: nowrap; } .prd .tlx:empty { display: none; }
-.prz { flex: none; margin-left: auto; } .prz .ypills { display: flex; gap: 6px; margin: 0; } body.tlon .prz .calz, body:not(.tlon) .prz .tlz { display: none; }
-.prz .ypills.tlz button { width: 26px; height: 26px; padding: 0; border: 1px solid var(--ink); border-radius: 999px; line-height: 1; font: 600 11px var(--f-data); box-shadow: 0 1px 4px rgba(0,0,0,.12); } .prz .ypills.tlz button:disabled { opacity: .4; cursor: default; }   /* one look for both zooms, in one place */
-@container (max-width: 940px) { .prd { order: 9; flex: 1 0 100%; height: 22px; } } @container (max-width: 720px) { .prp { order: 5; flex: 1 0 100%; } }
+/* The Cals (Cal A to Cal D, Lief, chat 115): on or off; the only one on wears the pencil in its swatch's place, a press renames it (PTO-600), the field over the chip. Copy to after them (PTO-604) */
+.prp { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; } .calw { position: relative; display: flex; min-width: 0; }
+.calw button, .prc { box-sizing: border-box; height: 32px; padding: 0 8px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--muted); font: 600 13px var(--f-body); cursor: pointer; } .calw button { display: inline-flex; align-items: center; gap: 6px; max-width: 11em; }
+.calw button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .calw button[aria-pressed="true"] { background: var(--pick); color: var(--ink); font-weight: 700; } .calw button:hover, .prc:hover:not(:disabled) { color: var(--ink); }
+.calw s { flex: none; width: 11px; height: 11px; border-radius: 3px; background: var(--lc); text-decoration: none; } .calw [aria-pressed="false"] s { background: none; box-shadow: inset 0 0 0 1.5px var(--lc); }
+.calw .i { flex: none; display: none; width: 13px; height: 13px; margin: 0 -1px; } .calw .one .i { display: block; } .calw .one s { display: none; } .calw .tgt { color: var(--ink); box-shadow: inset 0 0 0 2px var(--focus); }
+.calw .sname { position: absolute; z-index: 5; left: 0; top: 0; box-sizing: border-box; width: 12em; height: 32px; padding: 0 8px; border: 1px solid var(--focus); border-radius: var(--r); background: var(--surface); color: var(--ink); font: 700 13px var(--f-body); }
+.prc { display: inline-grid; align-items: center; margin-left: 4px; } .prc > span { grid-area: 1 / 1; } .prc .sw-b, .prc[data-arm] .sw-a { visibility: hidden; } .prc[data-arm] .sw-b { visibility: visible; } .prc[data-arm] { background: var(--ink); border-color: var(--ink); color: var(--surface) !important; } .prc:disabled { opacity: .4; cursor: default; }
+.prs { min-width: 0; font-size: 13px; font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .prs:empty { display: none; } body.arming .prd > :not(.prs) { display: none; }
+#cal-pl { margin: 0 0 8px; } body.basic:not(.multi) #cal-pl, body.basic .prc { display: none; } @media print { #cal-pl { display: none; } }
+@media (max-width: 900px) { .prp { gap: 4px; } .calw button, .prc { padding: 0 7px; font-size: 12px; } .prc { margin-left: 0; } .prp .prs { flex: 1 0 100%; } }
+.prd { flex: 1 1 0; min-width: 0; height: 32px; margin-left: clamp(16px, 3.2cqw, 40px);   /* PTO-603 (Lief, chat 114): twice the gap of the row before the date */ display: flex; align-items: center; gap: 14px; overflow: hidden; } .prd .tldt { flex: none; min-width: 6.4em; white-space: nowrap; } .prd .tlx:empty { display: none; }
+.prz { flex: none; margin-left: auto; } body.tlon .prz .calz, body:not(.tlon) .prz .tlz { display: none; }
+@container (max-width: 960px) { .prd { order: 9; flex: 1 0 100%; height: 22px; margin-left: 0; } } @container (max-width: 720px) { .prw > .prp { order: 5; flex: 1 0 100%; } }
 /* PTO-433: several plans on, the settings row and the left pane are off; a hover on them says why */
 body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.multi #p-max > :not(#views) { opacity: .4; }   /* PTO-483: not the Events tab */
 .multin { padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); font-size: 13px; line-height: 1.4; } .multin { display: none; }
 @media screen and (max-width: 900px) { body.multi .strip, body.multi #sdots { display: none; } .multin.mph:not([hidden]) { display: block; margin: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); } }
-@media (max-width: 480px) { .scn .ss { white-space: normal; } }
-@media (max-width: 900px) { .tlh { padding: 8px 12px; gap: 8px; } .tldn { order: 9; flex: 1 0 100%; } .tlh .ypills { gap: 4px; } .tlh .ypills button { padding-inline: 9px; } .tlh .tlz button:first-child, .tlh .tlz button:last-child { width: 34px; } }
+@media (max-width: 900px) { .tlh { padding: 8px 12px; gap: 8px; } .tldn { order: 9; flex: 1 0 100%; } .tlh .ypills { gap: 4px; } .tlh .ypills button { padding-inline: 9px; } }
 /* ---- PTO-388 (Lief, chat 84): the settings row, and Country in the header ---- */
 /* The row: PTO Days, Your Schedule, Employer Holidays and PTO Results (PTO Calculations until v2.0.27), four boxes of one height under the header, across both
    panes. A box keeps its height: a second or third year (PTO Days' groups, Employer Holidays' year lines) scrolls inside it, so with
@@ -1310,9 +1294,9 @@ body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.
 /* PTO-575 (Lief, chat 109): no oval pills anywhere. The Timeline's plan and zoom pills take the drops' squared box; every other pill-shaped
    control or badge (the Resets, PTO and Recurring on a row, the Events picker, its Default, a tag, a highlighted row) keeps its size and face
    and takes the --r corner. Circles stay round: the calendar's zoom, the close mark, swatches, dots. Round (999px) until v2.1.x */
-.ypills:not(.calz) button { box-sizing: border-box; height: 28px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--muted); font: 600 12px var(--f-body); box-shadow: none; }
-.ypills:not(.calz) button:hover { background: var(--bg); color: var(--ink); }
-.ypills:not(.calz) button[aria-pressed="true"] { background: var(--pick); border-color: var(--line); color: var(--ink); font-weight: 700; box-shadow: none; }
+.ypills button { box-sizing: border-box; height: 28px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--muted); font: 600 12px var(--f-body); box-shadow: none; }
+.ypills button:hover { background: var(--bg); color: var(--ink); }
+.ypills button[aria-pressed="true"] { background: var(--pick); border-color: var(--line); color: var(--ink); font-weight: 700; box-shadow: none; }
 :is(.sdef, .plist .rep, .plist .ptoadd, .mlist .ptoadd, .sel-list.in-tree .stf .stp, .node .st, .node .clr, .sel-list .chg, .sel-list.in-tree .row, .tag, .evs li) { border-radius: var(--r); }
 /* PTO-575 (Lief, chat 109): no lines either side of a lone fold's name (the year's holidays, Days to Use); the name stays centered */
 .strip #legal .lfold > .divlab, .strip #auf > .divlab { justify-content: center; } .strip #legal .lfold > .divlab::before, .strip #legal .lfold > .divlab::after, .strip #auf > .divlab::before, .strip #auf > .divlab::after { display: none; }
@@ -1367,7 +1351,7 @@ body.basic .prow, .prow[hidden] { display: none; }
   #st-list { flex-direction: column; width: min(300px, calc(100vw - 16px)); } #st-list .copts { width: auto; max-height: 30vh; } #st-list .cprev { width: auto; max-height: 30vh; border-left: none; border-bottom: 1px solid var(--line); } }
 @media print { .mreg { display: none; } }
 /* PTO-554 (Lief, chat 106): on a wide screen Range and Compare stand left of Country, so Country keeps its place in Basic and Advanced (right of it until v2.1.n) */
-@media screen and (min-width: 1200px) { .mast { display: flex; align-items: center; gap: 10px; } .mast > .brand { margin-right: auto; } .mast .mreg, .mast .mright { display: contents; } #rbox { order: 1; } #cmp-b { order: 2; } #ctbox { order: 3; } #mnav { order: 4; } }
+@media screen and (min-width: 1200px) { .mast { display: flex; align-items: center; gap: 10px; } .mast > .brand { margin-right: auto; } .mast .mreg, .mast .mright { display: contents; } #rbox { order: 1; } #ctbox { order: 3; } #mnav { order: 4; } }
 /* The Advanced tab holds the Advanced panels; the fold's own divider is not drawn there */
 /* PTO-407, 408, 409 (Lief, chat 87): Advanced's fields take PTO Days' field shape and style (PTO-389): 28px high, radius --r, a 1px line
    outline on the surface, the body font at 12px bold in ink; a placeholder regular and muted. 10px between a title and its pills, and
@@ -1474,8 +1458,7 @@ body.basic .prow, .prow[hidden] { display: none; }
           </div>
         </div></div>
     </div>
-    <div class="mright"><button class="cmpb" id="cmp-b" type="button" aria-haspopup="dialog" title="Your four plans: turn them on or off, name, copy or reset one, compare several">Compare</button>
-    <div class="mnav" id="mnav"><button class="nbtn" id="menu-b" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="menu" title="Menu" aria-label="Menu"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button><button class="nbtn" id="theme" type="button"><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg></button>
+    <div class="mright"><div class="mnav" id="mnav"><button class="nbtn" id="menu-b" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="menu" title="Menu" aria-label="Menu"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button><button class="nbtn" id="theme" type="button"><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg></button>
       <div class="menu" id="menu" hidden>   <!-- PTO-023 (chat 83): the list is the menu; the Privacy and About panes sit beside it, outside role="menu" -->
         <div class="menu-l" role="menu" aria-label="Menu">
         <button type="button" role="menuitem" id="menu-save" aria-haspopup="dialog" title="Save your four plans and the theme to a file">Save</button>   <!-- PTO-523 (Lief, chat 101): Save As reads Save -->
@@ -1700,14 +1683,15 @@ body.basic .prow, .prow[hidden] { display: none; }
     <div class="gcol"><div class="gutter" id="g-left" role="separator" aria-orientation="vertical" aria-controls="lpane" aria-valuemin="0" aria-valuemax="520" aria-valuenow="384" tabindex="0" aria-label="Resize the left column. Arrow keys adjust, double-click resets."></div><button class="phandle flip" id="ph-left" type="button" aria-expanded="true" aria-controls="lpane" aria-label="Collapse the left pane"><svg aria-hidden="true"><use href="#i-chev"/></svg></button></div>   <!-- PTO-023 (A4): the handle beside the separator, not in it -->
 
     <div class="center">
-    <!-- PTO-597 (Lief, chat 114): the Option row, over the calendar and the Timeline (Advanced, from 901px; rowPlace() fills it) -->
-    <div class="optbar" id="optbar" role="group" aria-label="View and options"><div class="prw"><div class="prv" id="pr-v"></div><div class="prp" id="pr-pl" role="group" aria-label="Options shown"></div><div class="prd" id="pr-d"></div><div class="prz" id="pr-z"></div></div></div>
+    <!-- PTO-597 (Lief, chat 114): the Cal row, over the calendar and the Timeline (Advanced, from 901px; rowPlace() fills it, and moves the Cals to #cal-pl or #tl-pl elsewhere) -->
+    <div class="optbar" id="optbar" role="group" aria-label="View and Cals"><div class="prw"><div class="prv" id="pr-v"></div><div class="prp" id="pr-w"><div class="prp" id="pr-pl" role="group" aria-label="Cals shown"><button type="button" class="prc" id="scn-copy"><span class="sw-a">Copy to…</span><span class="sw-b" aria-hidden="true">Cancel</span></button><span class="prs" id="pr-s" role="status"></span></div></div><div class="prd" id="pr-d"></div><div class="prz" id="pr-z"></div></div></div>
     <main class="main">
       <!-- PTO-528 (Lief, chat 104): the theme's print at full strength over the calendar's pane, at the pane's size -->
       <div class="artv" id="artv" role="dialog" aria-label="Image" hidden><div class="artsc" id="artv-s"><img id="artv-i" alt=""></div><p class="artc"><b id="artv-t"></b><span id="artv-c"></span></p><button type="button" class="artx" id="artv-x" aria-label="Close the artwork" title="Close (Esc)">&times;</button></div>
       <!-- PTO-312 (Lief, chat 104): the calendar's zoom, - and + as the Timeline's, at the pane's upper right: Month, Months and Year (Month and Months in Basic) -->
-      <div class="czw" id="czw"><div class="ypills calz" id="calz" role="group" aria-label="Calendar zoom"><button type="button" id="cz-out" aria-label="Zoom out" title="More months at once: Month, 2 months, 3 months, Year">&minus;</button><button type="button" id="cz-in" aria-label="Zoom in" title="Fewer months, larger: Year, 3 months, 2 months, Month">+</button></div></div>
-      <div class="cmph" id="cmph" hidden></div>   <!-- PTO-592 (Lief, chat 113): with several plans on, the plans shown and their figures above the calendar -->
+      <div id="cal-pl"></div>
+      <div class="cmph" id="cmph" hidden></div>   <!-- PTO-592 (Lief, chat 113): with several Cals on, their figures above the calendar -->
+      <div class="czw" id="czw"><div class="zbox calz" id="calz" role="group" aria-label="Calendar zoom"><button type="button" id="cz-out" aria-label="Zoom out" title="More months at once: Month, 2 months, 3 months, Year">&minus;</button><button type="button" id="cz-in" aria-label="Zoom in" title="Fewer months, larger: Year, 3 months, 2 months, Month">+</button></div></div>
       <div class="year" id="year"></div>
       <!-- PTO-324 (Lief, chat 69): the Calendar Legend on demand. A Legend button (Key until v0.8.63) rides the calendar's lower right; it opens the legend above it. -->
       <div class="keyfab" id="keyfab">
@@ -1735,7 +1719,7 @@ body.basic .prow, .prow[hidden] { display: none; }
         <div class="yrv" id="yr-v" tabindex="0" role="region" aria-label="The year's months. The arrow keys move along the days, Enter takes the day as PTO or gives it back."><div class="yrc" id="yr-c"></div></div>
       </section>
       <section class="tl" id="tlsec" aria-label="Timeline" hidden>
-        <div class="tlh"><div class="ypills tlpl" id="tl-pl" role="group" aria-label="Options on the Timeline"></div><span class="tldt" id="tl-date"></span><div class="tldn" id="tl-names"></div><span class="tlx" id="tl-exp" role="status"></span><div class="ypills tlz" id="tlz" role="group" aria-label="Zoom"><button type="button" id="tl-out" aria-label="Zoom out" title="Wider: Week, Month, Months, Year (the mouse wheel, a pinch, or the - key)">&minus;</button><button type="button" id="tl-in" aria-label="Zoom in" title="Closer: Year, Months, Month, Week (the mouse wheel, a pinch, or the + key)">+</button></div></div>
+        <div class="tlh"><div id="tl-pl"></div><span class="tldt" id="tl-date"></span><div class="tldn" id="tl-names"></div><span class="tlx" id="tl-exp" role="status"></span><div class="zbox tlz" id="tlz" role="group" aria-label="Zoom"><button type="button" id="tl-out" aria-label="Zoom out" title="Wider: Week, Month, Months, Year (the mouse wheel, a pinch, or the - key)">&minus;</button><button type="button" id="tl-in" aria-label="Zoom in" title="Closer: Year, Months, Month, Week (the mouse wheel, a pinch, or the + key)">+</button></div></div>
         <div class="tlv" id="tl-view" tabindex="0" role="region" aria-label="Timeline of the year. The arrow keys move along the days, Enter takes the day as PTO or gives it back, plus and minus zoom."><div class="tlc" id="tl-c"></div></div>
       </section>
     </main>
@@ -1747,7 +1731,6 @@ body.basic .prow, .prow[hidden] { display: none; }
 <input type="file" id="disk-file" accept=".json,application/json" hidden>   <!-- PTO-113: the menu's Open -->
 <!-- PTO-296 (Lief, chat 63): Save (Plans until v0.8.28) and Export (PTO Requests until v0.8.28) are windows opened from the menu; no Save tab.
      PTO-113 (Lief, chat 65): the menu reads Save as, Open, Print, Export; each opens its dialog; Save Settings is gone -->
-<!-- PTO-300 (Lief, chat 65): the plans, Copy to, Compare (greyed until 2.0) and Reset moved from Save Settings to a window opened by Compare in the header -->
 <!-- PTO-050 (Lief, chat 88): the hours of PTO on one day, opened at its cell by a right click or a press and hold -->
 <div class="namepop" id="namepop" role="tooltip" hidden></div>   <!-- PTO-239 (Lief, chat 71 and 102): a cut-off name in Day details or the Event Catalog, whole, on a long press -->
 <!-- PTO-212, PTO-213 (Lief, chat 102): Day Status, the page's own menu on a day of the calendar or the Timeline (a right click; a long press on a phone) -->
@@ -1766,13 +1749,12 @@ body.basic .prow, .prow[hidden] { display: none; }
   <div class="hn"><span class="hbox"><button type="button" class="mstep" id="hr-dn" aria-label="A quarter hour less">&minus;</button><input type="text" id="hr-n" inputmode="decimal" maxlength="5" autocomplete="off" aria-label="Hours of PTO" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other"><button type="button" class="mstep" id="hr-up" aria-label="A quarter hour more">+</button></span><span id="hr-of"></span></div>
   <div class="hbs"><button type="button" class="sdef" id="hr-use">Use hours</button><button type="button" class="sdef" id="hr-all">Whole day</button><button type="button" class="sdef" id="hr-none">Clear</button></div>
 </div>
-<dialog class="win wn" id="cmpwin" aria-labelledby="cmpwin-h">
-  <div class="win-h"><h2 id="cmpwin-h">Compare</h2><button class="win-x" type="button" aria-label="Close">×</button></div>
+<!-- PTO-328, PTO-604: Open's question and what it opened, or why not (in the Compare window until v2.1.44) -->
+<dialog class="win wn" id="openwin" aria-labelledby="openwin-h">
+  <div class="win-h"><h2 id="openwin-h">Open</h2><button class="win-x" type="button" aria-label="Close">×</button></div>
   <div class="win-b">
-        <p class="pnote cmpn">Turn on two or more options, then Compare stacks them in the Timeline. Copy and Reset work with one option on.</p>
-        <div class="plans"><div class="scn" id="scn" role="group" aria-label="Options"></div><div class="actions"><button class="btn swap" id="scn-copy" type="button" title="Copy this option into another one"><span class="sw-a">Copy to…</span><span class="sw-b" aria-hidden="true">Cancel</span></button><button class="btn" id="scn-cmp" type="button" disabled title="Show the options that are on together in the Timeline">Compare</button><button class="btn swap" id="scn-reset" type="button" title="Put this option back to the defaults"><span class="sw-a">Reset</span><span class="sw-b" aria-hidden="true">Confirm</span></button></div></div>
         <div class="start-ask" id="open-ask" hidden><span id="open-askt" role="status"></span><button type="button" class="btn" id="open-ok">Confirm</button></div>   <!-- PTO-328: the Start On ask line, for Open -->
-        <div class="toast scn-toast" id="cmp-toast" role="status"></div>
+        <p class="opens" id="open-say" role="status"></p>
   </div>
 </dialog>
 <!-- PTO-113 (Lief, chat 66): Export holds the calendar files; View and Reset are gone; the summary and the cards moved to the Print window -->
