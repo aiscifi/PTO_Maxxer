@@ -26,6 +26,7 @@ from "Divergences" at the foot of this file. Correct a row when the page changes
 | 39 | Window | Something to read and take away that does not belong in a pane. A modal over a dimmed page: title row with a close mark and the 2px line under it, a body that scrolls, a foot with buttons (row 18) and a status line (row 36). Closes on the mark, Escape or a click outside. Small uppercase headings (row 7) over text in Arial at 13px, since it is text to paste elsewhere, not page data (v0.6.f, PTO-138) | open, closed | The Print window (the request window until v0.8.41): no title row since v0.8.41 (PTO-113); HR Request and PTO Request Details (My Plan until v0.8.50; the summary line, row 8, over the text) side by side, stacked under 700px (PTO Requests, the break cards of row 32, was the third section until v0.8.49); each text's heading at 18px with Copy and Print at its right in the Compare look (row 43); the foot holds the status line and Close. Export, Compare, Event configuration and Sources and Notes keep the title row | `dialog.win`, `.win-h`, `.win-b`, `.win-f`; `.win.rq`, `.rqh`, `.rqt` |
 | 40 | Build label | Which publish is on screen. One muted line in the data font at 10px under the page title; no control, hidden in print (v0.7.56, PTO-205) | - | Masthead, under the title | `.ver` in `.brand` |
 | 41 | Break band | Cards that stand in one break. A tinted band in the break green (12% over the surface, 6px radius) round the cards, with one line of title (13px bold) and one of figures (12px, the days off in green) above them; no control of its own. It reaches 6px past the cards each side so they keep their width (v0.7.57, PTO-209) | shown only while a break holds more than one card | PTO Maxxer | `.sugrun`, `.runh`; a part day's row `.partrow` (v2.0.v: 1px break-green outline, `.over` in `--ovr`; in the box of its break, PTO-420, 421) |
+| 49 | Plans shown | Several plans on the calendar (PTO-592, v2.1.41). A panel-like box over the months: "Plans shown" and a chip a plan (the selected-pill fill while on, a swatch of its color; a click turns it on or off, the last one on stays), then a box a plan on, its top edge 3px in its color: its name (a click shows it alone), its days short (red) or remaining at the top right, and its four figures spread across the box. A day's hover is the page's tip (`#hovtip.cal`): the day's lines, then a line a plan, a plan short in red | chips on, off | Above the calendar | `.cmph`, `.chips`, `.fig` |
 | 48 | Site box | A piece of the site's own pages (Blog, FAQ, About, Privacy): a post, a question, a section. A `--surface` box with the line border and 6px radius, 16px 18px inside; its title in the display font at 20px, an optional muted 13px byline (a date), a thin rule, then the text. Three across at 1060px wide, 28px apart and 20px under the header row; two under 900px, one under 600px. The site's header line names the page after PTO Maxxer, muted (v2.1.s, PTO-562; FAQ, About, Privacy at v2.1.t, PTO-569) | rest, hover and keyboard focus (the `--focus` outline, inset). A Blog box is square and links to its post, its text fading out; the others take their text's height | /blog, /faq, /about, /privacy | `.posts > li`, `.boxes > section`, `.nm-h .sect` |
 
 ## Choosing
@@ -92,7 +93,7 @@ One cell, many marks. Each mark has one meaning and one place (UX invariant 3).
 | Blue fill | Employer holiday | `.day.legal` |
 | Ink fill, "PTO" top right | PTO day | `.day.pto` |
 | Teal outline and teal tint (`--pre`, a colour no other mark uses), "PTO" top right | Pre-approved PTO ("Pre-existing" until v0.6.q): already approved, not part of the request (v0.6.m) | `.day.pre` |
-| Green stripe, bottom edge; one line across the gaps between days of the same break in the same week, flush with the cell's bottom edge, only its leftmost and rightmost ends swept up (PTO-131, PTO-277) | Part of a break | `.day.str`, `.day.strj`, `.day.strl` |
+| Green line, bottom edge: one piece across a break's days in a week's row, gaps included, flush with the cells' bottom edge, its two ends swept up (PTO-131, PTO-277; laid over the month's grid since v2.1.41, PTO-592). With several plans on, only where every plan shown has the days off | Part of a break | `.brkl` in `.clines`; `.day.str` |
 | Green badge, bottom left ("3d") | First day of a break, with its length | `.badge` |
 | Dashed green outline; on the selected day the amber is drawn as a ring round it (v0.8.b, PTO-207) | A break on offer, under the pointer; on the Timeline round each run of its days (PTO-437) | `.day.cand`, `.tlcand` |
 | Amber outline | The selected day | `.day.sel` |
@@ -100,9 +101,10 @@ One cell, many marks. Each mark has one meaning and one place (UX invariant 3).
 | Pink inset ring | Personal reminder | `.day.pers` |
 | Red inset ring | PTO ahead of accrual | `.day.ahead` |
 | Money bag, and a one-line band across the middle | Payday, and the balance on it | `.pbag`, `.pchip` |
-| Dots, icons, name lines | Events on the day | `.dots`, `.ics`, `.lbl` |
+| Icons, then dots, in the top row after the date and the money bag (the dots stood at the foot of the day until v2.1.41, PTO-592); name lines under it | Events on the day | `.ics`, `.dots`, `.lbl` |
+| A solid line a plan, in the plans' order, over the green line, in the plan's color (`--pl0` to `--pl3`); one piece across the days wherever that plan's own green line would run. 6px with 4px between; in Month up to 9px with 6px, as the day grows (PTO-592, v2.1.41) | Several plans on the calendar; a day PTO in every plan takes the PTO fill, a payday keeps its bag without the balance, the last day to use the carryover its red ring | `.planl` in `.clines`, `calLines()`, `body.cmany` |
 
-The bottom of the cell is reserved for the break marks. The middle is the payday band.
+The bottom of the cell is reserved for the break marks, every icon and dot is in its top row. The middle is the payday band.
 
 ## The selected look (PTO-136, v0.5.c)
 
