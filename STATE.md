@@ -44,7 +44,7 @@ history (git, `decisions/`, `docs/page-notes.md`), no row statuses (`python3 too
    state day with no event on its date shows no name in Day details. Dec 24, 2027 reads "Christmas Day (observed)" in a
    state where it is Christmas Eve.
 2. `on` rows of `state_days_added.tsv` and `state_closings.tsv` need dates at a rollover (`docs/rollover.md`).
-3. The page test (58 named cases, on the frozen block `tools/tests/data-2027-2028.js`; `tools/tests/data-pass.js` loads the tables when they change; ESLint on the page) covers
+3. The page test (59 named cases, on the frozen block `tools/tests/data-2027-2028.js`; `tools/tests/data-pass.js` loads the tables when they change; ESLint on the page) covers
    Save As and Open, the .ics and CSV, Print's PDFs (F1 to F3), PTO days, cards, events, reminders, Auto-plan, the Timeline's zoom and its still track (Z1), the calendar's zoom (M2, B1) and Blackout's three pills (BO1). Nothing tests the
    Month view, the themes' look (data-pass.js checks their rows), Artwork, the state's days, the Events lists' look, the icons, the menu windows and panes, Blackout's rows, the Resets' confirm, the phone's
    opening pane, accrual, the request texts, the layout, the Timeline's drawing, Day details' source links or About's
