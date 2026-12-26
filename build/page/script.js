@@ -938,7 +938,7 @@ for (const id of ["skip-top", "skip-lp"]) $(id).addEventListener("click", ev => 
 const homeDay = () => Math.max(floorI(), startIdx(`${Math.min(...YS)}-01-01`));
 function viewChanged() {
   selDay = homeDay();
-  PGL.clear(); KEEP.clear(); renderStart(); renderSchedule(); renderTree(); ptoChanged(); paintTabs(); calTop();
+  PGL.clear(); KEEP.clear(); renderStart(); renderSchedule(); renderTree(); ptoChanged(); scnMulti(); calTop();
 }
 // PTO-114: below 901px each tab is a pane of the sideways row .desk, and the calendar is the pane .main. A day or a month is brought into
 // view by scrolling its own pane up or down; the native scrollIntoView would also slide the row to that pane. From 901px it is the native call.
@@ -1235,9 +1235,8 @@ addEventListener("resize", fixTops); $("p-cats").addEventListener("toggle", fixT
   // PTO-543 (Lief, chats 106 and 109): Print opens its entries under it, in the list (row 42, .msub): HR Request, Detailed Plan, the calendar at four spans
   $("menu-print").addEventListener("click", () => { const sub = $("menu-print-s"), on = sub.hidden; sub.hidden = !on; $("menu-print").setAttribute("aria-expanded", String(on)); if (on) sub.querySelector("button").focus(); });
   for (const b of $("menu-print-s").querySelectorAll("button")) b.addEventListener("click", () => { shut(); const s = b.dataset.span; if (s) { PRN.span = +s; openReq("cal"); } else openReq(b.dataset.k); });
-  { const cw = $("cmpwin"); cw.querySelector(".win-x").addEventListener("click", () => cw.close());   // PTO-300: Compare in the header opens the plans
-    cw.addEventListener("click", ev => { if (ev.target === cw) cw.close(); }); cw.addEventListener("close", () => $("cmp-b").focus());
-    $("cmp-b").addEventListener("click", () => { $("menu").hidden = true; $("menu-b").setAttribute("aria-expanded", "false"); cw.showModal(); }); }
+  { const w = $("openwin"); w.querySelector(".win-x").addEventListener("click", () => w.close());   // PTO-604: Open's question and messages (in the Compare window until v2.1.44)
+    w.addEventListener("click", ev => { if (ev.target === w) w.close(); }); w.addEventListener("close", () => $("menu-b").focus()); }
 }
 function renderTree() {
   for (const k of [...TOPSET.keys()]) if (!OPEN.has(k)) TOPSET.delete(k);   // a closed list regroups when it opens again
@@ -1515,15 +1514,14 @@ function calFit() { if (!CAL_MP) return; const c = [...CELLS.values()].find(b =>
 new ResizeObserver(calFit).observe($("year"));
 // The plans shown, a chip each (on or off; the last one on stays), and each plan's figures for the first year shown: its name shows it alone
 function paintCmp(MP) { const h = $("cmph"); if (!MP) { if (!h.hidden) { h.hidden = true; h.innerHTML = ""; h._v = ""; } return; }
-  const chips = SCN.list.map((L, k) => { const on = SCN.on.has(k), nm = esc(scnName(k)); return `<button type="button" data-k="${k}" aria-pressed="${on}" style="--lc:var(--pl${k})" title="${on ? `Turn ${nm} off` : `Turn ${nm} on too`}"><s></s>${nm}</button>`; }).join("");
   const figs = MP.map(D => { const q = [...D.yrs.values()][0] || { pto: 0, off: 0, n: 0, rem: 0 }, nm = esc(D.name), u = D.hrs ? "PTO hours" : "PTO days";
     return `<div class="fig" style="--lc:var(--pl${D.k})"><button type="button" class="fn" data-solo="${D.k}" title="Show ${nm} alone, to change it">${nm}</button><span class="sh${q.rem < 0 ? " ov" : ""}">${D.show(Math.abs(q.rem))} ${q.rem < 0 ? "short" : "remaining"}</span>`
       + `<div class="mx"><span><em>${D.show(q.pto)}</em> ${u}</span><span><em>${q.off}</em> days off</span><span><em>${q.n}</em> ${q.n === 1 ? "break" : "breaks"}</span><span><em>${mult(q.off, q.pto) || "0×"}</em> per day</span></div></div>`; }).join("");
-  const v = `<div class="chips"><b>Options shown</b>${chips}</div><div class="figs" style="--n:${MP.length}">${figs}</div>`; if (h._v !== v) { h._v = v; h.innerHTML = v; } h.hidden = false; }
-$("cmph").addEventListener("click", ev => { const s = ev.target.closest("[data-solo]"); if (s) return scnShow(+s.dataset.solo); const b = ev.target.closest("button[data-k]"); if (b) scnFlip(+b.dataset.k); });
+  const v = `<div class="figs" style="--n:${MP.length}">${figs}</div>`; if (h._v !== v) { h._v = v; h.innerHTML = v; } h.hidden = false; }
+$("cmph").addEventListener("click", ev => { const s = ev.target.closest("[data-solo]"); if (s) scnShow(+s.dataset.solo); });
 // The hover on a day while several plans are on: the day, then a line a plan (what it has used and has left that day), a plan short in red
 function calTip(i) { const MP = CAL_MP; if (!MP) return null; const ev = at(i).filter(visible), allP = MP.every(D => D.cls.get(i) === "p"), some = MP.filter(D => D.cls.get(i) === "p");
-  const head = [dy(i), allP ? `PTO in all ${MP.length} options` : some.length ? `PTO in ${some.map(D => D.name).join(", ")}` : "", MP.some(D => D.AC.pay.has(i)) ? "Payday" : "", CELLS.get(i)?.classList.contains("useby") ? "Last day to use your carryover" : "", ...ev.slice(0, 6).map(e => "• " + e.n)].filter(Boolean);
+  const head = [dy(i), allP ? `PTO in all ${MP.length} Cals` : some.length ? `PTO in ${some.map(D => D.name).join(", ")}` : "", MP.some(D => D.AC.pay.has(i)) ? "Payday" : "", CELLS.get(i)?.classList.contains("useby") ? "Last day to use your carryover" : "", ...ev.slice(0, 6).map(e => "• " + e.n)].filter(Boolean);
   const rows = MP.map(D => { const a = D.AC.at.get(i), q = D.ubs.find(x => x.i === i); if (!a) return null; return { t: `${D.name}: ${balAmt(a.used)} used, ${a.v < 0 ? balAmt(-a.v) + " short" : balAmt(a.v) + " remaining"}${D.AC.ahead.has(i) ? ", ahead of accrual" : ""}${q ? `; ${q.s}` : ""}`, sh: a.v < 0 }; }).filter(Boolean);
   return { head, rows }; }
 
@@ -2604,7 +2602,7 @@ const tlFy = i => TL.Ds.map(D => tlYr(D, i).y).join();
 const tlBand = (D, j, many, vw) => { const tip = tlTip(D, TL.r);
   return `<div class="tlp"${j ? "" : ' id="tl-p"'} style="width:${vw}px;top:0">` + (many ? `<button type="button" class="nm" title="Show ${esc(D.name)} alone, to change it">${esc(D.name)}</button>` : `<span class="nm">${esc(D.name)}</span>`) + `<div class="tls"${j ? "" : ' id="tl-sum"'} title="${esc(tip)}">`
     + tlFig(D, TL.r) + `</div></div>`; };
-// beside the selector line, at its top under the plan's row (PTO-454, Lief, chat 94; under the plan's cells until v2.0.40): the length of the break the day is in, and the PTO left that day (PTO-440)
+// beside the selector line, at its foot over the day's kind (PTO-601, Lief, chat 115; at its top from PTO-454 until v2.1.44): the length of the break the day is in, and the PTO left that day (PTO-440)
 // PTO-538 (Lief, chat 106): a second line names what the day is for that plan, and a reminder on it
 const tlKind = (D, i) => { const c = D.cls.get(i); return ({ p: "PTO", e: "Pre-approved PTO", h: "Holiday", l: "Blackout", o: "Day Off" }[c] || (D.fr.has(i) ? "Part-day PTO" : "Work Day")) + (D.marks.get(i)?.l.some(x => x.cls === "pers") ? " · Reminder" : ""); };
 const tlTag = (D, i) => { const x = D.brk.find(x => i >= x.a && i <= x.b), l = tlLeft(D, i), n = D.show(l); return (x ? `<b>${x.n}</b> Day Break · ` : "") + `<b>${n}</b> PTO ${D.hrs ? "Hour" : "Day"}${+n === 1 ? "" : "s"} Left`; };
@@ -2615,13 +2613,12 @@ function tlDraw(still) {
   const v = $("tl-view"), Ds = TL.Ds = tlPlans(TL.y, TL.z), D = TL.D = Ds.find(x => x.k === SCN.cur), many = Ds.length > 1, { y, y0, y1 } = D; TL.y0 = y0; TL.y1 = y1; TL.a = y0; TL.b = y1 - 1; if (TL.r === null || TL.r < y0 || TL.r >= y1) TL.r = y0; TL.fy = tlFy(TL.r);   // the range alone, edge to edge: a break that runs over its end is cut there, its label keeps its dates (Lief, chat 92)
   const lo = tlMin(), hi = Math.max(lo, tlMax()); TL.P = TL.view === "y" ? lo : TL.view === "w" ? hi : TL.view === "m" ? Math.min(hi, Math.max(lo, tlMo())) : TL.view === "3" ? Math.min(hi, Math.max(lo, tl3())) : Math.min(hi, Math.max(lo, TL.P)); const P = TL.P, X = TL.X = i => (i - TL.a) * P, W = X(TL.b + 1); TL.dn = P >= Math.min(hi, Math.max(lo, tlMo())) / 1.02;   // PTO-537: day names and week lines at Month or closer
   const vw = TL.vw = v.clientWidth, c = $("tl-c"), bands = Ds.map((d, j) => tlBand(d, j, many, vw));
-  $("tl-pl").innerHTML = SCN.list.map((L, k) => { const on = SCN.on.has(k), n = esc(scnName(k)), t = on ? SCN.on.size > 1 ? `Turn ${n} off` : `${n} is the only option on` : `Turn ${n} on too`; return `<button type="button" data-k="${k}" aria-pressed="${on}" title="${t}">${n}</button>`; }).join("");   // PTO-441 (Lief, chat 94): a plan on or off without Compare
   $("tl-in").disabled = P > hi - .01; $("tl-out").disabled = P < lo + .01;
   { const sx = v.scrollLeft, sy = v.scrollTop; c.innerHTML = bands.join(""); if (many) tlEven(c); TL.ph = Math.max(...[...c.children].map(e => e.offsetHeight)); v.scrollLeft = sx; v.scrollTop = sy; }
   // every track keeps the most label rows it may use (three, or two where plans share the window or it is short), so the window and the track hold still. Plans share it and scroll where they do not fit
-  const room = v.clientHeight - TL_PB, need = (top, k, foot) => TL_MO + Ds.length * (TL.ph + top + k * TL_ROW + 8 + 22 + 4 + TL_LINE + foot),   // PTO-599: several plans take one label row each, clear of the line's tag, where two rows would need the scroll bar and one does not
-    one = many && room >= 240 && need(2, 2, 15) > room && need(12, 1, 6) <= room,
-    most = room < 240 || one ? 1 : many || room < 330 ? 2 : 3, top = TL.ph + (one ? 12 : many || room < 240 ? 2 : 24), foot = one ? 6 : many ? 15 : 20, rows = Ds.map(() => most);   // PTO-531 (Lief, chat 104): the most label rows a track may use, kept whatever the flags need, so a new flag never moves the track (the year's and the zoom's need until v2.1.g)
+  const room = v.clientHeight - TL_PB, need = (top, k, foot) => TL_MO + Ds.length * (TL.ph + top + k * TL_ROW + 8 + 22 + 4 + TL_LINE + foot),   // PTO-599: several plans take one label row each where two rows would need the scroll bar and one does not
+    one = many && room >= 240 && need(2, 2, 15) > room && need(2, 1, 6) <= room,
+    most = room < 240 || one ? 1 : many || room < 330 ? 2 : 3, top = TL.ph + (many || room < 240 ? 2 : 10), foot = one ? 6 : many ? 15 : 20, rows = Ds.map(() => most);   // PTO-531 (Lief, chat 104): the most label rows a track may use, kept whatever the flags need, so a new flag never moves the track (the year's and the zoom's need until v2.1.g)
   const phone = matchMedia("(max-width: 699px)").matches, hill = Math.max(many || phone ? 22 : 40, Math.min(180, Math.floor((room - TL_MO - rows.reduce((n, k) => n + top + k * TL_ROW + 8 + 4 + TL_LINE + foot, 0)) / Ds.length)));
   const trs = Ds.map((d, j) => tlTrack(d, W, X, top, hill, rows[j], foot)), H = Math.max(TL_MO + trs.reduce((n, t) => n + t.h, 0), room), cw = Math.max(P, 4);
   // PTO-038 (Lief, chat 92): carryover not used by its date: a red line down to the day; the pane's head says it while the reading line is on it (tlRead)
@@ -2632,7 +2629,7 @@ function tlDraw(still) {
   const g = (id, p, q) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity="${p}"/><stop offset="1" stop-opacity="${q}"/></linearGradient>`;
   c.style.width = W + "px"; c.style.height = H + "px"; c.classList.toggle("still", !!still);
   c.innerHTML = `<div aria-hidden="true">${mo}</div><svg class="tldf" width="0" height="0" aria-hidden="true"><defs>${g("tl-gp", 1, .72)}${g("tl-go", .95, .6)}${g("tl-gf", .52, .33)}${g("tl-gh", .55, .3)}${g("tl-ge", .6, .3)}${g("tl-gl", .6, .3)}</defs></svg>`
-    + Ds.map((d, j) => `<section data-k="${d.k}" aria-label="${esc(d.name)}" style="height:${trs[j].h}px">${bands[j]}<svg width="${W}" height="${trs[j].h}" aria-hidden="true">${trs[j].svg}${us(d, trs[j])}<g class="tlcand" data-y="${trs[j].base + 4}"></g><g class="tlsel" data-y="${trs[j].base + 4}"></g></svg><i class="tldot" style="top:${trs[j].base + 4 + TL_LINE / 2 - 5}px"></i><div class="tltag" style="top:${TL.ph + 3}px"></div><div class="tltag tlk" style="top:${trs[j].base - hill / 2 - 7}px"></div><ol aria-label="Breaks">${trs[j].up}</ol><ul class="sro" aria-label="Holidays, events and reminders">${[...d.marks].sort((p, q) => p[0] - q[0]).map(([i, o]) => `<li>${monDay(i)}: ${esc(o.l.map(x => x.n).join(", "))}</li>`).join("")}</ul></section>`).join("") + `<div class="tlmh" aria-hidden="true" style="height:${TL_MO}px">${mh}</div><div class="tlnow" id="tl-now"></div>`;   // PTO-478 (Lief, chat 97): the months' names at the pane's foot
+    + Ds.map((d, j) => `<section data-k="${d.k}" aria-label="${esc(d.name)}" style="height:${trs[j].h}px">${bands[j]}<svg width="${W}" height="${trs[j].h}" aria-hidden="true">${trs[j].svg}${us(d, trs[j])}<g class="tlcand" data-y="${trs[j].base + 4}"></g><g class="tlsel" data-y="${trs[j].base + 4}"></g></svg><i class="tldot" style="top:${trs[j].base + 4 + TL_LINE / 2 - 5}px"></i><div class="tltag" style="top:${trs[j].base - 25}px"></div><div class="tltag tlk" style="top:${trs[j].base - 11}px"></div><ol aria-label="Breaks">${trs[j].up}</ol><ul class="sro" aria-label="Holidays, events and reminders">${[...d.marks].sort((p, q) => p[0] - q[0]).map(([i, o]) => `<li>${monDay(i)}: ${esc(o.l.map(x => x.n).join(", "))}</li>`).join("")}</ul></section>`).join("") + `<div class="tlmh" aria-hidden="true" style="height:${TL_MO}px">${mh}</div><div class="tlnow" id="tl-now"></div>`;   // PTO-478 (Lief, chat 97): the months' names at the pane's foot
   tlMoC(); if (many) tlEven(c); TL.tg = [...c.querySelectorAll(".tltag:not(.tlk)")]; TL.tk = [...c.querySelectorAll(".tlk")]; c.style.setProperty("--hp", `${P / 2}px`); tlCand();
   { const tall = v.clientHeight - TL_PB < H - 1; v.classList.toggle("tall", tall); v.classList.toggle("pan", W > v.clientWidth + 1); if (tall && phone) v.scrollTop = v.scrollHeight; }   // PTO-557 (Lief, chat 106): on a phone the Timeline does not move up and down; too tall, it shows its foot (the days and months)
   const its = c.querySelectorAll(".tlb, .tlhill"); TL.io?.disconnect(); if (still) { for (const e of its) e.classList.add("in"); return; }
@@ -2655,15 +2652,17 @@ function dayNames(Ds, i, more) { const N = new Map(), many = Ds.length > 1; for 
   const v = l.map(o => { const G = card(o), c = `class="dn ${o.x.cls}${o.un ? " un" : ""}"${o.x.c ? ` style="--tc:var(${o.x.c})"` : ""}`, b = `<span class="m">${o.x.ic ? svgIcon(o.x.ic) : ""}</span><span class="t">${esc(o.n)}</span>`;
     return G ? `<button type="button" ${c} data-g="${esc(G.key)}" title="${esc(`${o.n}: its PTO Maxxer card, in the Planner tab`)}">${b}</button>` : `<span ${c}>${b}</span>`; }).join(""), e = $("tl-names"); if (e._v !== v) { e._v = v; e.innerHTML = v; e.title = l.map(o => o.n).join(", "); } }
 const dayTitle = (i, yr) => { const d = dateOf(i); return `${DAYNAMES[d.getDay()]}, ${MSH[d.getMonth()]} ${d.getDate()}${yr ? ", " + d.getFullYear() : ""}`; };
-// PTO-597 (Lief, chat 114): the Option row, Advanced on a wide screen: Calendar or Timeline, the four options, the day and its events, the zoom, in one box over the calendar's pane, which scrolls
-// under it. rowPlace() moves the pieces into it, and back to their old places in Basic and on a phone. The day: on the Timeline the one under the line, on the calendar the one under the pointer or
+// PTO-597 (Lief, chat 114): the Cal row, Advanced on a wide screen: Calendar or Timeline, the four Cals with Copy to, the day and its events, the zoom, in one box over the calendar's pane, which scrolls
+// under it. rowPlace() moves the pieces into it, and back to their old places in Basic and on a phone, where the Cals stand over the months or in the Timeline's head (PTO-604). The day: on the Timeline the one under the line, on the calendar the one under the pointer or
 // the focus, else the one selected
 let ROWON = null;
-function rowPlace() { const on = WIDE.matches && !document.body.classList.contains("basic"); if (on === ROWON) return; ROWON = on; const day = [$("tl-date"), $("tl-names"), $("tl-exp")];
-  if (on) { $("pr-v").append($("vtog")); $("pr-d").append(...day); $("pr-z").append($("calz"), $("tlz")); } else { $("views").append($("vtog")); $("tl-pl").after(...day, $("tlz")); $("czw").append($("calz")); }
+function rowPlace() { const on = WIDE.matches && !document.body.classList.contains("basic"), g = $("pr-pl"), at = $(on ? "pr-w" : TLON ? "tl-pl" : "cal-pl"); if (g.parentNode !== at) at.append(g); if (on === ROWON) return; ROWON = on; const day = [$("tl-date"), $("tl-names"), $("tl-exp")];
+  if (on) { $("pr-v").append($("vtog")); $("pr-d").append(...day); $("pr-z").append($("calz"), $("tlz")); $("pr-d").prepend($("pr-s")); } else { g.append($("pr-s")); $("views").append($("vtog")); $("tl-pl").after(...day, $("tlz")); $("czw").append($("calz")); }
   document.body.classList.toggle("optrow", on); rowDay(); }
-function rowPlans() { const e = $("pr-pl"); if (!e.childElementCount) { e.innerHTML = SCN.list.map((L, k) => `<button type="button" data-k="${k}" style="--lc:var(--pl${k})"><s></s><span></span></button>`).join(""); e.addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) scnFlip(+b.dataset.k); }); }
-  [...e.children].forEach((b, k) => { const n = scnName(k), on = SCN.on.has(k); b.lastChild.textContent = n; b.setAttribute("aria-pressed", on); b.title = !on ? `Turn ${n} on too` : SCN.on.size > 1 ? `Turn ${n} off` : `${n} is the only option on`; }); }
+function rowPlans() { const e = $("pr-pl"), many = SCN.on.size > 1; if (!e.querySelector(".calw")) e.insertAdjacentHTML("afterbegin", SCN.list.map((L, k) => `<span class="calw" style="--lc:var(--pl${k})"><button type="button" data-k="${k}"><s></s>${svgIcon("pencil")}<span></span></button></span>`).join(""));
+  e.querySelectorAll("[data-k]").forEach((b, k) => { const L = SCN.list[k], n = scnName(k), on = SCN.on.has(k), tgt = SCN.arm && k !== SCN.cur, q = L.sum && sumShown(L.sum);
+    const t = tgt ? `Copy ${scnName(SCN.cur)} into ${n}${L.data ? ", replacing what it holds" : ""}` : !on ? `Turn ${n} on too` : many ? `Turn ${n} off` : `${n}, showing now. Click to rename`;
+    b.lastChild.textContent = n; b.setAttribute("aria-pressed", on); b.classList.toggle("one", on && !many && !SCN.arm); b.classList.toggle("tgt", tgt); b.title = `${t}. ${!L.data ? "Empty" : q ? `${plural(q.pto, "PTO day")} used, ${plural(q.off, "day")} off` : "Saved"}`; }); }
 let ROWI = null;   // the calendar's day under the pointer or the focus
 function rowDay() { if (!ROWON || TLON || !CAL_OK) return; const i = ROWI ?? selDay; $("tl-exp").textContent = ""; $("tl-date").textContent = i === null ? "" : dayTitle(i, shownYears().length > 1); if (i === null) return dayNames([], 0, []);
   const Ds = CAL_MP || [{ marks: tlMarks(i, i + 1), name: scnName(SCN.cur) }]; dayNames(Ds.map(D => ({ marks: D.marks, name: D.name, sel: () => true })), i, at(i).filter(e => visible(e) && !e.pers && e.tier > T_NAMES).map(e => ({ cls: "ev", n: e.n, ic: iconFor(e), c: TOPC[e.top] }))); }
@@ -2677,8 +2676,8 @@ function tlRead() { const v = $("tl-view"), mx = v.scrollWidth - v.clientWidth, 
   { const us = TL.Ds.flatMap(D => D.ubs.filter(u => Math.abs(u.i - i) * TL.P <= 3).map(u => [D, u])), e = $("tl-exp"), t = us.map(([D, u]) => (many ? D.name + ": " : "") + (NARROW.matches ? u.s : u.t)).join("; "); if (e.textContent !== t) { e.textContent = t; e.title = us.map(([D, u]) => (many ? D.name + ": " : "") + u.tip).join("\n"); } }   // the line is 4px wide: over any of it counts
   // the day's names, once for every plan (Lief, chat 92): blue where a plan has the day in a break, orange where none has; what only some plans hold of their own (a reminder, Blackout Dates) says whose it is
   dayNames(TL.Ds, i, []);
-  const x = TL.X(i) + TL.P / 2 - v.scrollLeft; TL.tg.forEach((e, j) => { const D = TL.Ds[j]; e.innerHTML = tlTag(D, i); e.classList.toggle("ov", tlLeft(D, i) < 0); e.classList.toggle("lf", x + 12 + tlW("500 11px ", e.textContent) > TL.vw); });
-  TL.tk.forEach((e, j) => { e.textContent = tlKind(TL.Ds[j], i); e.classList.toggle("lf", x + Math.max(7, TL.P / 2 + 4) + 5 + tlW("400 11px ", e.textContent) > TL.vw); });   }   // PTO-538 (Lief, chat 106): the day's kind, its own tag by the line at the middle of the bars; at the line's left where the window ends
+  const x = TL.X(i) + TL.P / 2 - v.scrollLeft; TL.tg.forEach((e, j) => { const D = TL.Ds[j]; e.innerHTML = tlTag(D, i); e.classList.toggle("ov", tlLeft(D, i) < 0); e.classList.toggle("lf", x + Math.max(7, TL.P / 2 + 4) + 5 + tlW("500 11px ", e.textContent) > TL.vw); });
+  TL.tk.forEach((e, j) => { e.textContent = tlKind(TL.Ds[j], i); e.classList.toggle("lf", x + Math.max(7, TL.P / 2 + 4) + 5 + tlW("400 11px ", e.textContent) > TL.vw); });   }   // PTO-538, PTO-601 (Lief, chats 106, 115): the day's kind, its own tag by the line, level with the foot of the bars, the PTO days left over it; at the line's left where the window ends
 // PTO-438 (Lief, chat 92): a press on the day the reading line stands on is a press on that day of the calendar: PTO, or no longer PTO. A year the calendar does not show is put on
 // it first, so that PTO Balance and PTO Maxxer show what was taken; with a starting date the other years stay view only, as they are there.
 // With several plans on, it is the plan whose track was pressed that takes the day: the page works on that plan from then on.
@@ -2712,7 +2711,7 @@ function tlSync() { if (!TLON || TL.q) return; TL.q = requestAnimationFrame(() =
 // PTO-048 (Lief, chat 91): the header's toggle. The Timeline takes the calendar's pane (on a phone the Calendar tab, which reads Timeline); the page opens on the calendar.
 function setView(tl) { const m = document.querySelector(".main"); if (tl && YRON) yrOff(); if (tl !== TLON) { if (tl) TL.top = YR.top ?? m.scrollTop; YR.top = null; TLON = tl; hrPopShut(); scnMulti(); $("key-b").getAttribute("aria-expanded") === "true" && $("key-b").click();
     document.body.classList.toggle("tlon", tl); $("tlsec").hidden = !tl; paintVtog(); if (!tl) refreshYear(); }   // PTO-592: the plans on may have changed there
-  goPane0(); if (tl) tlSync(); else m.scrollTop = TL.top || 0; }
+  rowPlace(); goPane0(); if (tl) tlSync(); else m.scrollTop = TL.top || 0; }
 const paintVtog = () => { const set = (b, on, off) => { b.setAttribute("aria-checked", on); b.tabIndex = on ? 0 : -1; b.disabled = !!off; };
   set($("vw-cal"), !TLON); set($("vw-tl"), TLON); czPaint();   // PTO-470: the span is the calendar's; the Timeline has its own zoom
   $("ltabs").querySelector('[data-t="cal"]').textContent = TLON ? "Timeline" : "Calendar"; moPaint(); };
@@ -2744,7 +2743,7 @@ const yrPick = i => { dayPick(i, !YS.has(yearOf(i))); yrSync(); };
 // (.year's columns); 2 is always offered and shows one month across where two do not fit (Months on a phone, as before)
 const czW = () => { const m = document.querySelector(".main"); return m.clientWidth - 12; };
 const czSteps = () => ["1", "2", ...(czW() >= 1282 ? ["3"] : []), ...(SCN.on.size > 1 ? [] : ["y"])], czAt = () => { const s = czSteps(), sp = (TLON ? YR.want : YRON) ? "y" : MO.on ? "1" : MO.n === 3 && s.includes("3") ? "3" : "2", k = s.indexOf(sp); return k < 0 ? s.length - 1 : k; };
-function czPaint() { const k = czAt(); $("cz-in").disabled = k <= 0; $("cz-out").disabled = k >= czSteps().length - 1; $("cz-out").title = SCN.on.size > 1 ? "More months at once. 12 months shows one option at a time" : "More months at once: Month, 2 months, 3 months, 12 months"; }
+function czPaint() { const k = czAt(); $("cz-in").disabled = k <= 0; $("cz-out").disabled = k >= czSteps().length - 1; $("cz-out").title = SCN.on.size > 1 ? "More months at once. 12 months shows one Cal at a time" : "More months at once: Month, 2 months, 3 months, 12 months"; }
 $("cz-in").addEventListener("click", () => { const k = czAt(); if (k > 0) setSpan(czSteps()[k - 1]); }); $("cz-out").addEventListener("click", () => { const k = czAt(), s = czSteps(); if (k < s.length - 1) setSpan(s[k + 1]); });
 $("yr-yp").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b || +b.dataset.y === YR.y) return; YR.y = +b.dataset.y; YR.f = null; yrDraw(); $("yr-yp").querySelector('[aria-pressed="true"]').focus(); });
 $("yr-c").addEventListener("click", ev => { const d = ev.target.closest(".yd"); if (d) return yrPick(+d.dataset.i); const t = ev.target.closest(".yrmt"); if (!t) return;
@@ -2778,7 +2777,6 @@ if (typeof ResizeObserver === "function") new ResizeObserver(() => czMark()).obs
 new MutationObserver(() => requestAnimationFrame(czMark)).observe($("year"), { childList: true, attributes: true, attributeFilter: ["hidden"], subtree: true });
 { const v = $("tl-view"), onBar = e => { const q = v.getBoundingClientRect(); return e.clientY > q.top + v.clientTop + v.clientHeight - TL_PB || e.clientX >= q.left + v.clientLeft + v.clientWidth; }, px = e => e.clientX - v.getBoundingClientRect().left; let pend = null, drag = null, pin = null;
   $("tl-names").addEventListener("click", ev => { const b = ev.target.closest("button[data-g]"); if (b) tlCard(b.dataset.g); });
-  $("tl-pl").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; const k = +b.dataset.k; scnFlip(k); requestAnimationFrame(() => requestAnimationFrame(() => $("tl-pl").querySelector(`[data-k="${k}"]`)?.focus())); });
   $("tl-in").addEventListener("click", () => tlStep(1)); $("tl-out").addEventListener("click", () => tlStep(-1));   // PTO-527 (Lief, chat 104): - and + only (Month, Quarter and Year pills until v2.1.g)
   v.addEventListener("scroll", () => { tlRead(); tlMoC(); }, { passive: true });
   // the wheel (and a trackpad's pinch) zooms at the pointer; sideways, or with Shift, it moves along the year
@@ -3576,7 +3574,7 @@ function baseChanged() { ptoChanged(); }   // the cards are built inside ptoChan
 function filtersChanged() { ptoChanged(); renderTree(); }   // what is shown decides the anchors, so the holders are settled again; renderSum: a break is named from what is shown (PTO-139)
 
 // ---------- scenarios (PTO-009) ----------
-// Four scenarios, the plans of the Compare window. Each is a whole plan: PTO days per year, the weekly
+// Four scenarios, on screen Cal A to Cal D. Each is a whole plan: PTO days per year, the weekly
 // schedule, the holiday rows, the PTO days, break names, reminders and the picks in PTO Maxxer.
 // There is no save step and no restore step. What is on screen IS the current scenario and is
 // written to this browser's localStorage after every change; switching tabs writes the one being
@@ -3588,9 +3586,8 @@ function filtersChanged() { ptoChanged(); renderTree(); }   // what is shown dec
 // PTO-254, PTO-460 (Lief, chat 95): every day is kept by its calendar date, so plans and plans files read alike whatever years the page holds. In here a day stays a number counted from
 // 01/01 of the page's first year: scnOut writes dates, scnIn reads them, and reads what v2.0.51 and before kept (v 1: day numbers under a key that carried the years).
 const SCN_KEY = "pto-planner.plans.v2", SCN_OLD = "pto-planner.scenarios.v1.", MODE_ONLY = "pto-planner.light-dark.v1";   // MODE_ONLY: written by the Blog and FAQ (build/static) only where no plans are kept; the plans hold the choice otherwise (theme)
-const SCN_NAMES = ["Option A", "Option B", "Option C", "Option D"];   // PTO-597 (Lief, chat 114): Option and a letter (Plan 1 to 4 until v2.1.43, PTO-452)   // PTO-431 (Lief, chat 91): four, the most common family
+const SCN_NAMES = ["Cal A", "Cal B", "Cal C", "Cal D"], SCN_WAS = [["Plan 1", "Option A"], ["Plan 2", "Option B"], ["Plan 3", "Option C"], ["Plan 4", "Option D"]];   // Cal, short for Calendar (Lief, chat 115). SCN_WAS: the default names of old (Plan 1 to 4 until v2.1.43, Option A to D at v2.1.44)   // PTO-431 (Lief, chat 91): four, the most common family
 const SCN = { cur: 0, on: new Set([0]), arm: false, last: "", list: SCN_NAMES.map(() => ({ name: null, data: null, sum: null })) }; CAL_OK = true;
-const SCN_BTN = [];
 let SCN_DEFAULT = "";
 const scnName = k => SCN.list[k].name || SCN_NAMES[k];
 const mandRow = r => ({ name: r.name, a: r.a, b: r.b, ...(r.t ? { t: r.t } : {}) });
@@ -3749,7 +3746,7 @@ const scnAt = o => { SCN.cur = Number.isInteger(o.cur) && SCN.list[o.cur] ? o.cu
 const scnStored = () => { let o = null; try { o = JSON.parse(localStorage.getItem(SCN_KEY)); } catch (e) { o = null; } return scnIn(o); };
 function scnTake(L, s) {
   if (!s || typeof s !== "object") return;
-  L.name = typeof s.name === "string" && s.name.trim() && s.name.trim() !== `Plan ${SCN.list.indexOf(L) + 1}` ? s.name.trim().slice(0, 16) : null;   // PTO-597: the default name of old, kept as typed, takes the new default
+  L.name = typeof s.name === "string" && s.name.trim() && !SCN_WAS[SCN.list.indexOf(L)].includes(s.name.trim()) ? s.name.trim().slice(0, 16) : null;   // PTO-597: a default name of old, kept as typed, takes the new default
   L.data = s.data && typeof s.data === "object" ? s.data : null;
   L.sum = L.data && s.sum && Number.isFinite(s.sum.pto) && Number.isInteger(s.sum.off) ? { pto: s.sum.pto, off: s.sum.off, y: s.sum.y && typeof s.sum.y === "object" ? s.sum.y : null, b: Array.isArray(s.sum.b) ? s.sum.b : null } : null;
 }
@@ -3768,7 +3765,7 @@ function scnKeep() {
   const L = SCN.list[SCN.cur], d = snapshot(), empty = JSON.stringify(d) === SCN_DEFAULT;
   L.data = empty ? null : d;
   L.sum = empty ? null : planSum();
-  scnWrite(); paintTabs();
+  scnWrite(); scnMulti();
 }
 // One line, once, where the calendar's years are not those the plans were last kept with; a press or the next opening ends it
 const yrSpan = l => l.length > 1 ? `${l[0]} to ${l[l.length - 1]}` : String(l[0]);
@@ -3798,19 +3795,6 @@ function planSum() {
 const sumShown = S => { if (!S.y) return S; let pto = 0, off = 0; for (const k of YF.sug) { const v = S.y[k]; if (Array.isArray(v)) { pto += +v[0] || 0; off += v[1] | 0; } }
   if (S.b) off = S.b.reduce((t, x) => t + (Array.isArray(x) && x.slice(1).some(k => YF.sug.has(k)) ? x[0] | 0 : 0), 0);
   return { pto: nd(pto), off }; };
-// The tabs are built once and repainted in place, so a repaint never takes focus or a half-typed name.
-function paintTabs() {
-  SCN_BTN.forEach((b, k) => {
-    const L = SCN.list[k], on = SCN.on.has(k), tgt = SCN.arm && k !== SCN.cur, many = SCN.on.size > 1;
-    const sub = tgt ? (L.data ? "Replace" : "Copy here") : !L.data ? "Empty" : L.sum ? `${plural(sumShown(L.sum).pto, "PTO day")} used · ${plural(sumShown(L.sum).off, "day")} off` : "Saved";
-    const tip = tgt ? `Copy ${scnName(SCN.cur)} into ${scnName(k)}${L.data ? ", replacing what it holds" : ""}`
-      : on ? many ? `Turn ${scnName(k)} off` : `${scnName(k)}, showing now. Click to rename` : `Turn ${scnName(k)} on too`;
-    b.children[0].textContent = scnName(k); b.children[1].textContent = sub;
-    b.setAttribute("aria-pressed", on); b.classList.toggle("tgt", tgt); b.nextElementSibling.title = `Rename ${scnName(k)}`; b.nextElementSibling.setAttribute("aria-label", `Rename ${scnName(k)}`);
-    b.title = tip; b.setAttribute("aria-label", `${tip}. ${sub}`);
-  });
-  scnMulti();
-}
 // PTO-433 (Lief, chats 91 and 92): the plans are a multi-select. SCN.on holds those that are on, never none; SCN.cur is the one of them the page works on: the calendar shows it.
 // While several are on the Timeline stacks them (tlDraw), and what belongs to one plan is off: the settings row and the left pane (scnMulti).
 function scnShow(k) {   // one plan alone
@@ -3826,20 +3810,21 @@ const scnMany = () => SCN.on.size > 1 && (TLON || !YRON);   // PTO-592 (Lief, ch
 
 function scnMulti() {
   if (YRON && SCN.on.size > 1) setYr(false);   // PTO-597 (Lief, chat 114): 12 months is for one option; several take the months as they were
-  const m = scnMany(), was = document.body.classList.contains("multi"), t = `${["", "", "Two", "Three", "Four"][SCN.on.size] || ""} options are on, so what belongs to one option is off here. Select an option\u2019s name ${TLON ? "in the Timeline" : "above the calendar"} to show it alone.`;
+  const m = scnMany(), was = document.body.classList.contains("multi"), t = `${["", "", "Two", "Three", "Four"][SCN.on.size] || ""} Cals are on, so what belongs to one Cal is off here. Select a Cal\u2019s name ${TLON ? "in the Timeline" : "above the months"} to show it alone.`;
   document.body.classList.toggle("multi", m); for (const e of [...$("strip").children, ...$("lpane").querySelectorAll(":scope > .skip, :scope > .pane[data-p='max'] > :not(#p-max), #p-max > :not(#views)")]) e.inert = m;   // PTO-470: the views stay live, the way out of the Timeline. PTO-483 (Lief, chat 97): so does the Events tab; a step there is the plan the page works on
   $("multi-p").hidden = !m; $("multi-p").textContent = m ? t : ""; for (const id of ["strip", "p-max"]) if (m) $(id).title = t; else $(id).removeAttribute("title");   // PTO-597 (Lief, chat 114): the left pane says it on a hover, as the settings row (a box over its cards until v2.1.43)
   $("h-calc").textContent = "PTO Results" + (SCN.on.size > 1 ? ` \u00b7 ${scnName(SCN.cur)}` : "");
-  const two = SCN.on.size > 1; $("scn-cmp").disabled = !two; $("scn-copy").disabled = $("scn-reset").disabled = two;
+  { const c = $("scn-copy"), two = SCN.on.size > 1; c.disabled = two; c.title = two ? "Copy works with one Cal on" : `Copy ${scnName(SCN.cur)} into another Cal`; }
   if (was && !m) ptoChanged();   // the cards are drawn again on the plan the page works on
   if (calMany() !== CAL_ON) { CAL_ON = calMany(); document.body.classList.toggle("cmany", CAL_ON); if (!TLON) refreshYear(); }   // PTO-592: the Timeline redraws the calendar on the way back (setView)
   rowPlans(); czPaint();
 }
+// PTO-604 (Lief, chat 115): Copy to stands after the last Cal. Pressed it reads Cancel and the other Cals are where the copy may go; the row says which of them hold a plan, since a copy replaces it
 function scnArm(on) {
-  SCN.arm = on; const c = $("scn-copy");
-  if (on) { c.dataset.arm = 1; c.setAttribute("aria-label", "Cancel copying this option"); }
-  else { delete c.dataset.arm; c.removeAttribute("aria-label"); }
-  paintTabs();
+  SCN.arm = on; const c = $("scn-copy"), held = SCN.list.map((L, k) => k !== SCN.cur && L.data ? scnName(k) : "").filter(Boolean);
+  if (on) { c.dataset.arm = 1; c.setAttribute("aria-label", "Cancel the copy"); } else { delete c.dataset.arm; c.removeAttribute("aria-label"); }
+  document.body.classList.toggle("arming", on); $("pr-s").textContent = on ? `Press the Cal to copy ${scnName(SCN.cur)} into${held.length ? `. In use: ${held.join(", ")}` : ""}` : "";
+  scnMulti();
 }
 function scnCopyTo(k) {
   scnKeep(); const A = SCN.list[SCN.cur], data = A.data ? JSON.parse(JSON.stringify(A.data)) : null;
@@ -3847,58 +3832,44 @@ function scnCopyTo(k) {
   try { applyScenario(data); } catch (e) { applyScenario(null); }
   scnKeep();   // PTO-308 (Lief, chat 66): no message; the plan on screen says it
 }
-// Renaming is the break card's affordance (PTO-004 decision 4): click the name, type, Enter or
-// click away to keep, Escape to cancel, clear it to get the default name back.
+// Renaming (PTO-600, Lief, chat 115: in the row): a press on the only Cal on, which wears the pencil; type, then Enter or click away to keep, Escape to cancel, clear it to get the
+// default name back. The field stands over the chip, so nothing moves while it is typed in.
 function scnRename(k) {
-  const b = SCN_BTN[k], inp = document.createElement("input");
+  const b = $("pr-pl").querySelector(`[data-k="${k}"]`), inp = document.createElement("input");
   noFill(inp); inp.type = "text"; inp.className = "sname"; inp.value = scnName(k); inp.maxLength = 16;
-  inp.setAttribute("aria-label", "Name this option");
-  const ed = b.nextElementSibling; b.hidden = ed.hidden = true; b.before(inp); inp.focus(); inp.select();
+  inp.setAttribute("aria-label", "Name this Cal"); b.after(inp); inp.focus(); inp.select();
   let settled = false;
   const done = keep => {
     if (settled) return; settled = true;
     if (keep) SCN.list[k].name = inp.value.trim() || null; tlSync();
-    inp.remove(); b.hidden = ed.hidden = false; if (keep) scnWrite(k); scnKeep();
+    inp.remove(); if (keep) scnWrite(k); scnKeep();
   };
   inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); done(true); b.focus(); } else if (e.key === "Escape") { e.preventDefault(); done(false); b.focus(); } });
   inp.addEventListener("blur", () => done(true));
 }
-const disarmReset = () => { const r = $("scn-reset"); if (!r.dataset.arm) return; delete r.dataset.arm; r.removeAttribute("aria-label"); clearTimeout(r.t); };
-$("scn").addEventListener("click", ev => {
-  const e = ev.target.closest(".sed"); if (e) { scnArm(false); return scnRename(+e.dataset.k); }
-  const b = ev.target.closest(".scb"); if (!b) return; const k = +b.dataset.k;
+$("pr-pl").addEventListener("click", ev => {
+  const b = ev.target.closest("[data-k]"); if (!b) return; const k = +b.dataset.k;
   if (SCN.arm) { if (k !== SCN.cur) scnCopyTo(k); else scnArm(false); return; }
   if (SCN.on.size === 1 && k === SCN.cur) scnRename(k); else scnFlip(k);
 });
-$("scn-cmp").addEventListener("click", () => { $("cmpwin").close(); setView(true); });   // PTO-040: the plans that are on, stacked in the Timeline
-$("scn-copy").addEventListener("click", ev => { ev.stopPropagation(); disarmReset(); scnArm(!SCN.arm); });
-// Reset uses the Clear all pattern: the button asks once, and a second press does it.
-$("scn-reset").addEventListener("click", ev => {
-  ev.stopPropagation(); scnArm(false);
-  const r = $("scn-reset");
-  if (r.dataset.arm) { disarmReset(); SCN.list[SCN.cur].data = null; SCN.list[SCN.cur].name = null; applyScenario(null);   // PTO-113 (Lief, chat 65): Reset gives the plan its default name back
-    scnKeep(); }   // PTO-308: no message
-  else { r.dataset.arm = 1; r.setAttribute("aria-label", `Confirm resetting ${scnName(SCN.cur)} to the defaults`); clearTimeout(r.t); r.t = setTimeout(disarmReset, 6000); }
-});
+$("scn-copy").addEventListener("click", () => scnArm(!SCN.arm));
 // PTO-393 (Lief, chat 84): Reset All on PTO Results' title line puts every value in the tool back as the page opens: the plan
-// showing takes the defaults (as the Compare window's Reset) and the Calendar View years go back to the first year. The other plans
+// showing takes the defaults and the Calendar View years go back to the first year. The other plans
 // and the theme stay. A second press confirms, as PTO Days' Reset; only one of the Resets is armed at a time.
 $("calcdef").addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); const c = ev.currentTarget;
-  if (!c.dataset.arm) { disarmSugClr(); disarmReset(); c.dataset.arm = 1; c.textContent = "Confirm"; c.setAttribute("aria-label", "Confirm putting every value back to its default"); c.t = setTimeout(disarmSugClr, 6000); return; }
+  if (!c.dataset.arm) { disarmSugClr(); c.dataset.arm = 1; c.textContent = "Confirm"; c.setAttribute("aria-label", "Confirm putting every value back to its default"); c.t = setTimeout(disarmSugClr, 6000); return; }
   disarmSugClr(); YS.clear(); YS.add(Y0()); rngKeep(); SCN.list[SCN.cur].data = null; SCN.list[SCN.cur].name = null; applyScenario(null); scnKeep(); });
-document.addEventListener("click", ev => { disarmReset(); if (SCN.arm && !ev.target.closest("#scn")) scnArm(false); });
-document.addEventListener("keydown", ev => { if (ev.key === "Escape") { disarmReset(); if (SCN.arm) scnArm(false); } });
-// PTO-113: Save Settings says what its buttons did in its own status line (they wrote to the Export window's until v0.8.36)
-const scnToast = m => { const es = document.querySelectorAll("dialog[open] .scn-toast"); es.forEach(e => e.textContent = m); clearTimeout(scnToast.t); scnToast.t = setTimeout(() => es.forEach(e => e.textContent = ""), 5000); };   // PTO-300: Save Settings and Compare each have one; the open window's says it
+document.addEventListener("click", ev => { if (SCN.arm && !ev.target.closest("#pr-pl")) scnArm(false); });
+document.addEventListener("keydown", ev => { if (ev.key === "Escape") { if (SCN.arm) scnArm(false); } });
 // PTO-113 (Lief, chat 65): Save as (the menu) writes the plans, which of them are on and the theme (what this browser keeps) to
 // a file: the system Save dialog (showSaveFilePicker) where the browser has it and the page is not inside another site's frame;
 // in the Claude viewer, its downloads capability (the viewer confirms, then saves); elsewhere the browser's ordinary download.
-// Open (the menu) opens the system file chooser; a plans file that shares a year with the page replaces the plans, and the Compare
-// window opens on them with a line saying what was opened, or why the file was refused. Nothing is sent anywhere.
+// Open (the menu) opens the system file chooser; a plans file that shares a year with the page replaces the plans, and the Open
+// window opens with a line saying what was opened, or why the file was refused. Nothing is sent anywhere.
 const diskDefault = () => { const t = new Date(), pad = n => String(n).padStart(2, "0"); return `PTO Maxxer plans ${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}.json`; };
 const topLevel = () => { try { return window.self === window.top; } catch (e) { return false; } };
 async function diskSave() {
-  scnArm(false); disarmReset(); scnKeep();
+  scnArm(false); scnKeep();
   if (window.showSaveFilePicker && topLevel()) {
     try { const h = await window.showSaveFilePicker({ suggestedName: diskDefault(), types: [{ description: "PTO Maxxer plans", accept: { "application/json": [".json"] } }] });
       const w = await h.createWritable(); await w.write(scnSerial()); await w.close(); return; }
@@ -3908,22 +3879,22 @@ async function diskSave() {
   if (dl) { try { await dl.save({ filename: diskDefault(), data }); return; } catch (e) { if (e && e.code === "declined") return; } }
   try { blobSave(diskDefault(), data, "application/json"); } catch (e) {}
 }
-const cmpSay = m => { const w = $("cmpwin"); if (!w.open) w.showModal(); scnToast(m); };
+const openSay = m => { const w = $("openwin"); $("open-say").textContent = m; if (!w.open) w.showModal(); };
 $("disk-file").addEventListener("change", async () => {
   const f = $("disk-file").files[0]; if (!f) return;
   let o = null; try { o = JSON.parse(await f.text()); } catch (e) { o = null; }
   openUnask();
   const yrs = o && Array.isArray(o.years) ? o.years : []; o = scnIn(o);
-  if (!o) return cmpSay(`${f.name} is not a PTO Maxxer plans file; nothing was opened.`);   // PTO-328: years that is not a list was an uncaught error
-  if (!yrs.some(y => YEARS.includes(y))) return cmpSay(`${f.name} holds plans for ${yrSpan(yrs)}; this page plans ${yrSpan(YEARS)}. Nothing was opened.`);   // PTO-254: a file that shares a year is taken
+  if (!o) return openSay(`${f.name} is not a PTO Maxxer plans file; nothing was opened.`);   // PTO-328: years that is not a list was an uncaught error
+  if (!yrs.some(y => YEARS.includes(y))) return openSay(`${f.name} holds plans for ${yrSpan(yrs)}; this page plans ${yrSpan(YEARS)}. Nothing was opened.`);   // PTO-254: a file that shares a year is taken
   scnKeep(); const held = SCN.list.map((L, k) => L.data ? scnName(k) : "").filter(Boolean);
   if (!held.length) return openTake(o, f.name);
   openPend = { o, name: f.name, t: Date.now() };
-  $("open-askt").textContent = `Opening ${f.name} replaces ${held.length === SCN.list.length ? "all four options" : held.join(" and ")}.`;
-  $("open-ask").hidden = false; cmpSay("");
+  $("open-askt").textContent = `Opening ${f.name} replaces ${held.length === SCN.list.length ? "all four Cals" : held.join(" and ")}.`;
+  $("open-ask").hidden = false; openSay("");
 });
-// PTO-328 (Lief, chat 76): a plans file is taken at once only when no plan here holds data. Otherwise the Compare window asks, as
-// Start On does: Confirm takes the file; a click anywhere else or closing the window (Escape) drops it.
+// PTO-328 (Lief, chat 76): a plans file is taken at once only when no plan here holds data. Otherwise the Open window asks, as
+// Start On does: Confirm takes the file; a click anywhere else shuts the window, and shutting it drops the file.
 let openPend = null;
 function openUnask() { openPend = null; $("open-ask").hidden = true; }
 function openTake(o, name) {
@@ -3932,11 +3903,11 @@ function openTake(o, name) {
   if (o.theme === "dark" || o.theme === "light") { modeTo(o.theme); }
   try { applyScenario(SCN.list[SCN.cur].data); } catch (e) { applyScenario(null); }
   SCN.last = scnMine(); try { localStorage.setItem(SCN_KEY, scnSerial()); } catch (e) {}   // not scnWrite: it would take the other plans back from storage
-  { const gone = o.years.filter(y => !YEARS.includes(y)); paintTabs(); cmpSay(`Opened ${name}.` + (gone.length ? ` What was in ${yrSpan(gone)} is not on this calendar.` : "")); }
+  { const gone = o.years.filter(y => !YEARS.includes(y)); scnMulti(); openSay(`Opened ${name}.` + (gone.length ? ` What was in ${yrSpan(gone)} is not on this calendar.` : "")); }
 }
 $("open-ok").addEventListener("click", ev => { ev.stopPropagation(); const p = openPend; openUnask(); if (p) openTake(p.o, p.name); });
-document.addEventListener("click", ev => { if (openPend && Date.now() - openPend.t > 400 && !ev.target.closest("#open-ask")) openUnask(); });
-$("cmpwin").addEventListener("close", openUnask);
+document.addEventListener("click", ev => { if (openPend && Date.now() - openPend.t > 400 && !ev.target.closest("#open-ask")) $("openwin").close(); });
+$("openwin").addEventListener("close", openUnask);
 // Every change to a scenario starts with something the user did, so rather than hook each of the
 // thirty-odd places state changes, anything the user does schedules a keep. The listeners sit in the
 // capture phase, so a handler that stops propagation cannot hide a change from them.
@@ -3956,16 +3927,14 @@ window.addEventListener("storage", ev => {
     L.data = empty ? null : d; L.sum = empty ? null : planSum(); }
   if (scnMany()) tlSync();
   if ((o.theme === "dark" || o.theme === "light") && o.theme !== ROOT.dataset.theme) { modeTo(o.theme); }
-  SCN.last = scnMine(); paintTabs();
+  SCN.last = scnMine(); scnMulti();
 });
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") scnKeep(); });
 function scnInit() {
   SCN_DEFAULT = JSON.stringify(snapshot());               // taken before anything stored is drawn
-  SCN_NAMES.forEach((_, k) => { const w = document.createElement("div"), b = document.createElement("button"), e = document.createElement("button"); w.className = "scw"; b.type = e.type = "button"; b.className = "scb"; e.className = "sed"; b.dataset.k = e.dataset.k = k;
-    b.innerHTML = `<span class="sn"></span><span class="ss"></span>`; e.innerHTML = svgIcon("pencil"); SCN_BTN.push(b); w.append(b, e); $("scn").appendChild(w); });
   scnLoad();
   if (SCN.list[SCN.cur].data) { try { applyScenario(SCN.list[SCN.cur].data); } catch (e) { applyScenario(null); } }
-  SCN.last = scnMine(); paintTabs();
+  SCN.last = scnMine(); scnMulti();
 }
 
 // a click on a shift takes it, a click on the one that is on goes back to the weekly days (Lief, chat 93; a Weekly pill until v2.0.36)
