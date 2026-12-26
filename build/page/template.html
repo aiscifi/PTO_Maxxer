@@ -806,7 +806,7 @@ body:not(.xp) .day.part .ics, body:not(.xp) .day.part .pbag { display: none; }
 /* PTO-132: pre-existing PTO, entered under the starting date */
 /* a change of starting date that would remove something waits for a second click */
 .start-ask { display: flex; align-items: center; gap: 8px; margin-top: 8px; } .start-ask[hidden] { display: none; }
-.opens { margin: 4px 0; font-size: 14px; } .opens:empty { display: none; }
+.opens { margin: 4px 0; font-size: 14px; } .opens + .opens { margin-top: 10px; } .rallf { justify-content: flex-end; } .btn.warn { background: var(--warn); border-color: var(--warn); color: var(--surface); } .opens:empty { display: none; }
 .start-ask span { flex: 1 1 auto; font-size: 12px; font-weight: 600; color: var(--warn); }
 .start-ask .btn { flex: none; background: var(--warn); border-color: var(--warn); color: var(--surface); }
 /* its own colour, a teal no other mark uses, bright enough to read at a glance in both themes (Lief, chat 30) */
@@ -1472,6 +1472,7 @@ body.basic .prow, .prow[hidden] { display: none; }
           <button type="button" role="menuitem" data-span="12" aria-haspopup="dialog" title="The calendar, the year on a page">Calendar: 12 Months</button>
         </div>
         <button type="button" role="menuitem" id="menu-exp" aria-haspopup="dialog" title="Your breaks as a calendar file">Export</button>
+        <button type="button" role="menuitem" id="menu-rall" aria-haspopup="dialog" title="Put all four plans back to their defaults; a window asks first">Reset All Plans</button>   <!-- PTO-613 (Lief, chat 115) -->
         <!-- PTO-563 (Lief, chat 107): four groups: the plan; the site's pages; Theme and Planned Features; Ko-fi last. Help (PTO-299) will be a group after the first. One list until v2.1.s -->
         <div class="msep" role="separator"></div>
         <button type="button" role="menuitem" id="menu-blog" data-href="https://ptomaxxer.com/blog" title="The PTO Maxxer blog">Blog</button><button type="button" role="menuitem" id="menu-faq" data-href="https://ptomaxxer.com/faq" title="Questions and answers about PTO Maxxer">FAQ</button>   <!-- PTO-507 (Lief, chat 101): the blog at ptomaxxer.com/blog, below Buy me a Coffee; same tab on the site (plans are kept after every change), a new tab only inside a frame -->
@@ -1756,6 +1757,16 @@ body.basic .prow, .prow[hidden] { display: none; }
         <div class="start-ask" id="open-ask" hidden><span id="open-askt" role="status"></span><button type="button" class="btn" id="open-ok">Confirm</button></div>   <!-- PTO-328: the Start On ask line, for Open -->
         <p class="opens" id="open-say" role="status"></p>
   </div>
+</dialog>
+<!-- PTO-613 (Lief, chat 115): Reset All Plans asks here before it clears the four plans -->
+<dialog class="win wn" id="rallwin" aria-labelledby="rallwin-h" aria-describedby="rall-t">
+  <div class="win-h"><h2 id="rallwin-h">Reset All Plans</h2><button class="win-x" type="button" aria-label="Close">×</button></div>
+  <div class="win-b" id="rall-t">
+        <p class="opens">All four plans go back to their defaults: PTO days, settings, holidays, events, reminders and names.</p>
+        <p class="opens"><b id="rall-in"></b></p>
+        <p class="opens">The dates shown and the theme stay. This cannot be undone. To keep a copy, choose Save in the menu first.</p>
+  </div>
+  <div class="win-f rallf"><button type="button" class="btn" id="rall-no" autofocus>Cancel</button><button type="button" class="btn warn" id="rall-ok">Reset All Plans</button></div>
 </dialog>
 <!-- PTO-113 (Lief, chat 66): Export holds the calendar files; View and Reset are gone; the summary and the cards moved to the Print window -->
 <dialog class="win wn" id="expwin" aria-labelledby="expwin-h">
