@@ -238,7 +238,7 @@ body.lc .gutter::after { background: var(--streak); } body.lc .phandle { border-
 .cmph .chips button[aria-pressed="false"] s { background: none; box-shadow: inset 0 0 0 1.5px var(--lc); }
 .cmph .figs { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 8px; }
 body.mon1 .cmph .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-@media (max-width: 900px) { .cmph .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cmph .fig { padding: 6px 8px; } }   /* four across ran over each other on a phone */
+@media (max-width: 900px) { #cmph .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); } #cmph .fig { padding: 6px 8px; } #cmph .chips { gap: 6px 4px; padding-right: 0; } #cmph .chips b { flex: 1 0 100%; line-height: 28px; margin: 0; } #cmph .chips button { gap: 5px; padding: 0 6px; font-size: 12px; } #cmph .fig .fn { max-width: 100%; } #cmph .fig .sh { position: static; display: block; margin-bottom: 3px; } }   /* four across ran over each other on a phone */
 .cmph .fig { position: relative; min-width: 0; border: 1px solid var(--line); border-top: 3px solid var(--lc); border-radius: var(--r); padding: 6px 10px; font-size: 12px; color: var(--muted); }
 .cmph .fig .fn { display: block; max-width: calc(100% - 90px); padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 700; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; margin-bottom: 3px; }
 .cmph .fig .fn:hover { text-decoration: underline; }
@@ -1080,7 +1080,7 @@ body.art { background: var(--bg); --fiber: url("data:image/svg+xml,%3Csvg%20xmln
 body.art .panel { background-color: var(--panel); background-image: var(--fiber); } body.art .sug { background-color: var(--paper); }   /* the settings boxes and the Planner's cards on the theme's paper */
 /* PTO-312 (Lief, chat 104): the theme's paper also under the Planner's view row, the settings drops, the windows, the menu and its panes, the Event Catalog's head and sticky rows,
    and the floating lists and tips; pills and entry boxes keep their fill (PTO-529) */
-body.art :is(.views, .strip details[open] > .drop, .strip .tabft .folds3 > details[open] > .drop, .win, .menu, .mpane, .rmenu, .clist, .results, .keypop, #hovtip, .hrpop, .namepop, #p-cats > summary, .tree-fix, .node.open, .multin) { background-color: var(--panel); background-image: var(--fiber); }
+body.art :is(.views, .strip details[open] > .drop, .strip .tabft .folds3 > details[open] > .drop, .win, .menu, .mpane, .rmenu, .clist, .results, .keypop, #hovtip, .optbar, .hrpop, .namepop, #p-cats > summary, .tree-fix, .node.open, .multin) { background-color: var(--panel); background-image: var(--fiber); }
 /* PTO-584 (Lief, chat 112): the picture behind the whole page, on a layer fixed to the window (the calendar's pane alone until v2.1.31); the pane is clear,
    the settings boxes let it through (a_panel, 72%); the menu, windows and floating lists keep their paper */
 body.art::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--paper) var(--art) var(--artpos, center) / cover no-repeat; }
@@ -1185,10 +1185,26 @@ button.dn { padding: 0; border: none; background: none; color: var(--ink); font-
 .tltag b { font-weight: 600; font-variant-numeric: tabular-nums; } .tltag.ov b:last-child { padding: 0 3px; border-radius: 3px; background: var(--ovr); color: var(--ovr-on); } .tlv.onbar .tltag { opacity: 0; }
 button.nm { padding: 0; border: none; background: none; color: var(--ink); text-align: left; cursor: pointer; } @media (hover: hover) { button.nm:hover { text-decoration: underline; text-underline-offset: 3px; } } .tlp .n { text-align: right; }
 @container (max-width: 720px) { .tlp { padding: 4px 12px; column-gap: 12px; } .tls { column-gap: 12px; } .tls .st { gap: 4px; } }
-/* PTO-433: several plans on, the settings row and the left pane are off; the note says why */
+/* PTO-597 (Lief, chat 114): the Option row. It stands outside the pane that scrolls, so it holds still. Under 940px the day takes a line of its own; its height does not change with what it says */
+.optbar { display: none; }
+@media screen and (min-width: 901px) {
+  body.optrow .center { grid-area: main; display: flex; flex-direction: column; min-width: 0; min-height: 0; } body.optrow .center > .main { flex: 1 1 0; min-height: 0; }
+  body.optrow .optbar { display: block; flex: none; container-type: inline-size; margin-bottom: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+  body.optrow :is(#views, #czw, #tlsec > .tlh, .cmph .chips) { display: none; } body.optrow #year .month.zc h3 { padding-right: 0; } body.optrow.yron #yrsec .tlh { padding-right: 14px; }
+}
+.prw { display: flex; align-items: center; flex-wrap: wrap; gap: 8px clamp(16px, 3.2cqw, 40px); padding: 8px 14px; }
+.prv .vtog { display: grid; grid-template-columns: 1fr 1fr; width: 180px; height: 32px; } .prv .vtog button { padding: 0 4px; font-size: 13px; }
+.prp { display: flex; flex-wrap: wrap; gap: 6px; } .prp button { display: inline-flex; align-items: center; gap: 7px; height: 32px; max-width: 11em; padding: 0 11px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--muted); font: 600 13px var(--f-body); cursor: pointer; }
+.prp button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .prp button[aria-pressed="true"] { background: var(--pick); color: var(--ink); font-weight: 700; } .prp button:hover { color: var(--ink); }
+.prp s { flex: none; width: 11px; height: 11px; border-radius: 3px; background: var(--lc); text-decoration: none; } .prp [aria-pressed="false"] s { background: none; box-shadow: inset 0 0 0 1.5px var(--lc); }
+.prd { flex: 1 1 0; min-width: 0; height: 32px; display: flex; align-items: center; gap: 14px; overflow: hidden; } .prd .tldt { flex: none; min-width: 6.4em; white-space: nowrap; } .prd .tlx:empty { display: none; }
+.prz { flex: none; margin-left: auto; } .prz .ypills { display: flex; gap: 6px; margin: 0; } body.tlon .prz .calz, body:not(.tlon) .prz .tlz { display: none; }
+.prz .ypills.tlz button { width: 26px; height: 26px; padding: 0; border: 1px solid var(--ink); border-radius: 999px; line-height: 1; font: 600 11px var(--f-data); box-shadow: 0 1px 4px rgba(0,0,0,.12); } .prz .ypills.tlz button:disabled { opacity: .4; cursor: default; }   /* one look for both zooms, in one place */
+@container (max-width: 940px) { .prd { order: 9; flex: 1 0 100%; height: 22px; } } @container (max-width: 720px) { .prp { order: 5; flex: 1 0 100%; } }
+/* PTO-433: several plans on, the settings row and the left pane are off; a hover on them says why */
 body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.multi #p-max > :not(#views) { opacity: .4; }   /* PTO-483: not the Events tab */
-.multin { margin: 10px 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); font-size: 13px; line-height: 1.4; } .multin[hidden], .multin.mph { display: none; }
-@media screen and (max-width: 900px) { body.multi .strip, body.multi #sdots, #multi-n { display: none; } .multin.mph:not([hidden]) { display: block; margin: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); } }
+.multin { padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); font-size: 13px; line-height: 1.4; } .multin { display: none; }
+@media screen and (max-width: 900px) { body.multi .strip, body.multi #sdots { display: none; } .multin.mph:not([hidden]) { display: block; margin: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); } }
 @media (max-width: 480px) { .scn .ss { white-space: normal; } }
 @media (max-width: 900px) { .tlh { padding: 8px 12px; gap: 8px; } .tldn { order: 9; flex: 1 0 100%; } .tlh .ypills { gap: 4px; } .tlh .ypills button { padding-inline: 9px; } .tlh .tlz button:first-child, .tlh .tlz button:last-child { width: 34px; } }
 /* ---- PTO-388 (Lief, chat 84): the settings row, and Country in the header ---- */
@@ -1648,7 +1664,6 @@ body.basic .prow, .prow[hidden] { display: none; }
         <button type="button" role="tab" data-t="cal" aria-selected="false" tabindex="-1">Calendar</button>   <!-- PTO-114: phones only -->
         <button type="button" role="tab" data-t="events" aria-selected="false" tabindex="-1">Events</button>
       </div>
-      <p class="multin" id="multi-n" role="status" hidden></p>   <!-- PTO-433: while several plans are on -->
       <a class="skip" href="#year" id="skip-lp">Skip to calendar</a>   <!-- PTO-023 (A7): past the tab's panels (Planner's cards: 219 stops) -->
       <div class="pane" data-p="max">
       <!-- PTO-315 (Lief, chat 68): Auto Maxxer and PTO Maxxer are panels of their own, each with its Reset (one panel with folds since PTO-291).
@@ -1685,6 +1700,8 @@ body.basic .prow, .prow[hidden] { display: none; }
     <div class="gcol"><div class="gutter" id="g-left" role="separator" aria-orientation="vertical" aria-controls="lpane" aria-valuemin="0" aria-valuemax="520" aria-valuenow="384" tabindex="0" aria-label="Resize the left column. Arrow keys adjust, double-click resets."></div><button class="phandle flip" id="ph-left" type="button" aria-expanded="true" aria-controls="lpane" aria-label="Collapse the left pane"><svg aria-hidden="true"><use href="#i-chev"/></svg></button></div>   <!-- PTO-023 (A4): the handle beside the separator, not in it -->
 
     <div class="center">
+    <!-- PTO-597 (Lief, chat 114): the Option row, over the calendar and the Timeline (Advanced, from 901px; rowPlace() fills it) -->
+    <div class="optbar" id="optbar" role="group" aria-label="View and options"><div class="prw"><div class="prv" id="pr-v"></div><div class="prp" id="pr-pl" role="group" aria-label="Options shown"></div><div class="prd" id="pr-d"></div><div class="prz" id="pr-z"></div></div></div>
     <main class="main">
       <!-- PTO-528 (Lief, chat 104): the theme's print at full strength over the calendar's pane, at the pane's size -->
       <div class="artv" id="artv" role="dialog" aria-label="Image" hidden><div class="artsc" id="artv-s"><img id="artv-i" alt=""></div><p class="artc"><b id="artv-t"></b><span id="artv-c"></span></p><button type="button" class="artx" id="artv-x" aria-label="Close the artwork" title="Close (Esc)">&times;</button></div>
@@ -1718,7 +1735,7 @@ body.basic .prow, .prow[hidden] { display: none; }
         <div class="yrv" id="yr-v" tabindex="0" role="region" aria-label="The year's months. The arrow keys move along the days, Enter takes the day as PTO or gives it back."><div class="yrc" id="yr-c"></div></div>
       </section>
       <section class="tl" id="tlsec" aria-label="Timeline" hidden>
-        <div class="tlh"><div class="ypills tlpl" id="tl-pl" role="group" aria-label="Plans on the Timeline"></div><span class="tldt" id="tl-date"></span><div class="tldn" id="tl-names"></div><span class="tlx" id="tl-exp" role="status"></span><div class="ypills tlz" role="group" aria-label="Zoom"><button type="button" id="tl-out" aria-label="Zoom out" title="Wider: Week, Month, Months, Year (the mouse wheel, a pinch, or the - key)">&minus;</button><button type="button" id="tl-in" aria-label="Zoom in" title="Closer: Year, Months, Month, Week (the mouse wheel, a pinch, or the + key)">+</button></div></div>
+        <div class="tlh"><div class="ypills tlpl" id="tl-pl" role="group" aria-label="Options on the Timeline"></div><span class="tldt" id="tl-date"></span><div class="tldn" id="tl-names"></div><span class="tlx" id="tl-exp" role="status"></span><div class="ypills tlz" id="tlz" role="group" aria-label="Zoom"><button type="button" id="tl-out" aria-label="Zoom out" title="Wider: Week, Month, Months, Year (the mouse wheel, a pinch, or the - key)">&minus;</button><button type="button" id="tl-in" aria-label="Zoom in" title="Closer: Year, Months, Month, Week (the mouse wheel, a pinch, or the + key)">+</button></div></div>
         <div class="tlv" id="tl-view" tabindex="0" role="region" aria-label="Timeline of the year. The arrow keys move along the days, Enter takes the day as PTO or gives it back, plus and minus zoom."><div class="tlc" id="tl-c"></div></div>
       </section>
     </main>
@@ -1752,8 +1769,8 @@ body.basic .prow, .prow[hidden] { display: none; }
 <dialog class="win wn" id="cmpwin" aria-labelledby="cmpwin-h">
   <div class="win-h"><h2 id="cmpwin-h">Compare</h2><button class="win-x" type="button" aria-label="Close">×</button></div>
   <div class="win-b">
-        <p class="pnote cmpn">Turn on two or more plans, then Compare stacks them in the Timeline. Copy and Reset work with one plan on.</p>
-        <div class="plans"><div class="scn" id="scn" role="group" aria-label="Plans"></div><div class="actions"><button class="btn swap" id="scn-copy" type="button" title="Copy this plan into another one"><span class="sw-a">Copy to…</span><span class="sw-b" aria-hidden="true">Cancel</span></button><button class="btn" id="scn-cmp" type="button" disabled title="Show the plans that are on together in the Timeline">Compare</button><button class="btn swap" id="scn-reset" type="button" title="Put this plan back to the defaults"><span class="sw-a">Reset</span><span class="sw-b" aria-hidden="true">Confirm</span></button></div></div>
+        <p class="pnote cmpn">Turn on two or more options, then Compare stacks them in the Timeline. Copy and Reset work with one option on.</p>
+        <div class="plans"><div class="scn" id="scn" role="group" aria-label="Options"></div><div class="actions"><button class="btn swap" id="scn-copy" type="button" title="Copy this option into another one"><span class="sw-a">Copy to…</span><span class="sw-b" aria-hidden="true">Cancel</span></button><button class="btn" id="scn-cmp" type="button" disabled title="Show the options that are on together in the Timeline">Compare</button><button class="btn swap" id="scn-reset" type="button" title="Put this option back to the defaults"><span class="sw-a">Reset</span><span class="sw-b" aria-hidden="true">Confirm</span></button></div></div>
         <div class="start-ask" id="open-ask" hidden><span id="open-askt" role="status"></span><button type="button" class="btn" id="open-ok">Confirm</button></div>   <!-- PTO-328: the Start On ask line, for Open -->
         <div class="toast scn-toast" id="cmp-toast" role="status"></div>
   </div>
