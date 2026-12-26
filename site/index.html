@@ -255,7 +255,7 @@ body.lc .gutter::after { background: var(--streak); } body.lc .phandle { border-
 .cmph .chips button[aria-pressed="false"] s { background: none; box-shadow: inset 0 0 0 1.5px var(--lc); }
 .cmph .figs { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 8px; }
 body.mon1 .cmph .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-@media (max-width: 900px) { .cmph .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cmph .fig { padding: 6px 8px; } }   /* four across ran over each other on a phone */
+@media (max-width: 900px) { #cmph .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); } #cmph .fig { padding: 6px 8px; } #cmph .chips { gap: 6px 4px; padding-right: 0; } #cmph .chips b { flex: 1 0 100%; line-height: 28px; margin: 0; } #cmph .chips button { gap: 5px; padding: 0 6px; font-size: 12px; } #cmph .fig .fn { max-width: 100%; } #cmph .fig .sh { position: static; display: block; margin-bottom: 3px; } }   /* four across ran over each other on a phone */
 .cmph .fig { position: relative; min-width: 0; border: 1px solid var(--line); border-top: 3px solid var(--lc); border-radius: var(--r); padding: 6px 10px; font-size: 12px; color: var(--muted); }
 .cmph .fig .fn { display: block; max-width: calc(100% - 90px); padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 700; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; margin-bottom: 3px; }
 .cmph .fig .fn:hover { text-decoration: underline; }
@@ -1097,7 +1097,7 @@ body.art { background: var(--bg); --fiber: url("data:image/svg+xml,%3Csvg%20xmln
 body.art .panel { background-color: var(--panel); background-image: var(--fiber); } body.art .sug { background-color: var(--paper); }   /* the settings boxes and the Planner's cards on the theme's paper */
 /* PTO-312 (Lief, chat 104): the theme's paper also under the Planner's view row, the settings drops, the windows, the menu and its panes, the Event Catalog's head and sticky rows,
    and the floating lists and tips; pills and entry boxes keep their fill (PTO-529) */
-body.art :is(.views, .strip details[open] > .drop, .strip .tabft .folds3 > details[open] > .drop, .win, .menu, .mpane, .rmenu, .clist, .results, .keypop, #hovtip, .hrpop, .namepop, #p-cats > summary, .tree-fix, .node.open, .multin) { background-color: var(--panel); background-image: var(--fiber); }
+body.art :is(.views, .strip details[open] > .drop, .strip .tabft .folds3 > details[open] > .drop, .win, .menu, .mpane, .rmenu, .clist, .results, .keypop, #hovtip, .optbar, .hrpop, .namepop, #p-cats > summary, .tree-fix, .node.open, .multin) { background-color: var(--panel); background-image: var(--fiber); }
 /* PTO-584 (Lief, chat 112): the picture behind the whole page, on a layer fixed to the window (the calendar's pane alone until v2.1.31); the pane is clear,
    the settings boxes let it through (a_panel, 72%); the menu, windows and floating lists keep their paper */
 body.art::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--paper) var(--art) var(--artpos, center) / cover no-repeat; }
@@ -1173,9 +1173,9 @@ button.dn { padding: 0; border: none; background: none; color: var(--ink); font-
 .vtog button { border: none; background: none; padding: 0 14px; font-size: 14px; font-weight: 600; color: var(--muted); cursor: pointer; } .vtog button + button { border-left: 1px solid var(--field); }
 .vtog button:hover { color: var(--ink); } .vtog button:is([aria-pressed="true"], [aria-checked="true"]) { background: var(--pick); color: var(--ink); font-weight: 700; } .vtog button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; border-radius: var(--r); }
 .vtog button::after { content: attr(data-w); display: block; height: 0; overflow: hidden; visibility: hidden; font-weight: 700; }
-.tlv { container-type: inline-size; flex: 1 1 auto; min-height: 0; overflow: scroll; scrollbar-width: thin; padding-bottom: 4px; overscroll-behavior: contain; border-top: 1px solid var(--line); background: var(--bg); touch-action: pan-x; user-select: none; -webkit-user-select: none; }
+.tlv { container-type: inline-size; flex: 1 1 auto; min-height: 0; overflow: scroll hidden; scrollbar-width: thin; padding-bottom: 4px; overscroll-behavior: contain; border-top: 1px solid var(--line); background: var(--bg); touch-action: pan-x; user-select: none; -webkit-user-select: none; }
 .tlv.onbar .tlnow, .tlv.onbar .tldot { opacity: 0; }   /* PTO-048 (Lief, chat 91): the bar and its 4px of space are the settings row's; over them the reading line goes: the bar moves the year, not the line */
-.tlv.tall { touch-action: pan-x pan-y; } @media (max-width: 699px) { .tlv.tall { touch-action: pan-x; overflow-y: hidden; } }   /* PTO-557 (Lief, chat 106) */ .tlv { cursor: pointer; } .tlv.grab { cursor: grabbing; } .tlv:focus-visible { outline-offset: -3px; }
+.tlv.tall { overflow-y: scroll; touch-action: pan-x pan-y; }   /* PTO-599 (Lief, chat 114): the vertical bar only where the plans on do not fit (always there until v2.1.42) */ @media (max-width: 699px) { .tlv.tall { touch-action: pan-x; overflow-y: hidden; } }   /* PTO-557 (Lief, chat 106) */ .tlv { cursor: pointer; } .tlv.grab { cursor: grabbing; } .tlv:focus-visible { outline-offset: -3px; }
 .tlc { position: relative; display: flex; flex-direction: column; overflow: clip; } .tlc > section { flex: none; } .tlc section { position: relative; } .tlc section > svg { position: absolute; left: 0; top: 0; display: block; pointer-events: none; } .tlc .tldf { position: absolute; } .tlc section > svg .tlhill { pointer-events: auto; } .tlc ol, .tlc ul { list-style: none; margin: 0; padding: 0; }
 .tlmo { position: absolute; top: 0; bottom: 0; box-sizing: border-box; border-left: 1px solid color-mix(in srgb, var(--muted) 18%, var(--line)); }   /* PTO-453 (Lief, chat 94): lines only, no fill on every second month (until v2.0.41); a shade over --line, fainter than the selector line (45% muted at v2.0.42) */
 .tlmh, .tlp { cursor: default; } .tlmh { position: sticky; bottom: 0; z-index: 2; flex: none; margin-top: auto; background: var(--bg); border-top: 1px solid var(--line); box-sizing: border-box; } .tlmn { position: absolute; top: 0; bottom: 0; box-sizing: border-box; padding: 7px 0 0; text-align: center; border-left: 1px solid color-mix(in srgb, var(--muted) 18%, var(--line)); font: 700 15px/1.2 var(--f-display); white-space: nowrap; overflow: hidden; } .tlmn.s { font-size: 13px; }   /* PTO-553 (Lief, chat 106): centered in the part of the month in view (tlMoC sets the side padding) */
@@ -1202,10 +1202,26 @@ button.dn { padding: 0; border: none; background: none; color: var(--ink); font-
 .tltag b { font-weight: 600; font-variant-numeric: tabular-nums; } .tltag.ov b:last-child { padding: 0 3px; border-radius: 3px; background: var(--ovr); color: var(--ovr-on); } .tlv.onbar .tltag { opacity: 0; }
 button.nm { padding: 0; border: none; background: none; color: var(--ink); text-align: left; cursor: pointer; } @media (hover: hover) { button.nm:hover { text-decoration: underline; text-underline-offset: 3px; } } .tlp .n { text-align: right; }
 @container (max-width: 720px) { .tlp { padding: 4px 12px; column-gap: 12px; } .tls { column-gap: 12px; } .tls .st { gap: 4px; } }
-/* PTO-433: several plans on, the settings row and the left pane are off; the note says why */
+/* PTO-597 (Lief, chat 114): the Option row. It stands outside the pane that scrolls, so it holds still. Under 940px the day takes a line of its own; its height does not change with what it says */
+.optbar { display: none; }
+@media screen and (min-width: 901px) {
+  body.optrow .center { grid-area: main; display: flex; flex-direction: column; min-width: 0; min-height: 0; } body.optrow .center > .main { flex: 1 1 0; min-height: 0; }
+  body.optrow .optbar { display: block; flex: none; container-type: inline-size; margin-bottom: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+  body.optrow :is(#views, #czw, #tlsec > .tlh, .cmph .chips) { display: none; } body.optrow #year .month.zc h3 { padding-right: 0; } body.optrow.yron #yrsec .tlh { padding-right: 14px; }
+}
+.prw { display: flex; align-items: center; flex-wrap: wrap; gap: 8px clamp(16px, 3.2cqw, 40px); padding: 8px 14px; }
+.prv .vtog { display: grid; grid-template-columns: 1fr 1fr; width: 180px; height: 32px; } .prv .vtog button { padding: 0 4px; font-size: 13px; }
+.prp { display: flex; flex-wrap: wrap; gap: 6px; } .prp button { display: inline-flex; align-items: center; gap: 7px; height: 32px; max-width: 11em; padding: 0 11px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--muted); font: 600 13px var(--f-body); cursor: pointer; }
+.prp button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .prp button[aria-pressed="true"] { background: var(--pick); color: var(--ink); font-weight: 700; } .prp button:hover { color: var(--ink); }
+.prp s { flex: none; width: 11px; height: 11px; border-radius: 3px; background: var(--lc); text-decoration: none; } .prp [aria-pressed="false"] s { background: none; box-shadow: inset 0 0 0 1.5px var(--lc); }
+.prd { flex: 1 1 0; min-width: 0; height: 32px; display: flex; align-items: center; gap: 14px; overflow: hidden; } .prd .tldt { flex: none; min-width: 6.4em; white-space: nowrap; } .prd .tlx:empty { display: none; }
+.prz { flex: none; margin-left: auto; } .prz .ypills { display: flex; gap: 6px; margin: 0; } body.tlon .prz .calz, body:not(.tlon) .prz .tlz { display: none; }
+.prz .ypills.tlz button { width: 26px; height: 26px; padding: 0; border: 1px solid var(--ink); border-radius: 999px; line-height: 1; font: 600 11px var(--f-data); box-shadow: 0 1px 4px rgba(0,0,0,.12); } .prz .ypills.tlz button:disabled { opacity: .4; cursor: default; }   /* one look for both zooms, in one place */
+@container (max-width: 940px) { .prd { order: 9; flex: 1 0 100%; height: 22px; } } @container (max-width: 720px) { .prp { order: 5; flex: 1 0 100%; } }
+/* PTO-433: several plans on, the settings row and the left pane are off; a hover on them says why */
 body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.multi #p-max > :not(#views) { opacity: .4; }   /* PTO-483: not the Events tab */
-.multin { margin: 10px 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); font-size: 13px; line-height: 1.4; } .multin[hidden], .multin.mph { display: none; }
-@media screen and (max-width: 900px) { body.multi .strip, body.multi #sdots, #multi-n { display: none; } .multin.mph:not([hidden]) { display: block; margin: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); } }
+.multin { padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); font-size: 13px; line-height: 1.4; } .multin { display: none; }
+@media screen and (max-width: 900px) { body.multi .strip, body.multi #sdots { display: none; } .multin.mph:not([hidden]) { display: block; margin: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); } }
 @media (max-width: 480px) { .scn .ss { white-space: normal; } }
 @media (max-width: 900px) { .tlh { padding: 8px 12px; gap: 8px; } .tldn { order: 9; flex: 1 0 100%; } .tlh .ypills { gap: 4px; } .tlh .ypills button { padding-inline: 9px; } .tlh .tlz button:first-child, .tlh .tlz button:last-child { width: 34px; } }
 /* ---- PTO-388 (Lief, chat 84): the settings row, and Country in the header ---- */
@@ -1367,7 +1383,6 @@ body.basic .prow, .prow[hidden] { display: none; }
   #mtog { order: 1; } #ctbox { order: 2; } #rbox { order: 3; grid-column: 1 / -1; } .mast .vtog { height: 36px; display: grid; grid-template-columns: 1fr 1fr; } .mast .vtog button { padding: 0 2px; font-size: 13px; } .mreg .cbox { min-width: 0; width: auto; }
   #st-list { flex-direction: column; width: min(300px, calc(100vw - 16px)); } #st-list .copts { width: auto; max-height: 30vh; } #st-list .cprev { width: auto; max-height: 30vh; border-left: none; border-bottom: 1px solid var(--line); } }
 @media print { .mreg { display: none; } }
-@media (min-width: 700px) { .mast .rngb { box-sizing: border-box; width: 212px; } }   /* PTO-556 (Lief, chat 106): Range keeps one width, its widest (a custom range), so the header holds still */
 /* PTO-554 (Lief, chat 106): on a wide screen Range and Compare stand left of Country, so Country keeps its place in Basic and Advanced (right of it until v2.1.n) */
 @media screen and (min-width: 1200px) { .mast { display: flex; align-items: center; gap: 10px; } .mast > .brand { margin-right: auto; } .mast .mreg, .mast .mright { display: contents; } #rbox { order: 1; } #cmp-b { order: 2; } #ctbox { order: 3; } #mnav { order: 4; } }
 /* The Advanced tab holds the Advanced panels; the fold's own divider is not drawn there */
@@ -1464,9 +1479,9 @@ body.basic .prow, .prow[hidden] { display: none; }
       <div class="cbox" id="ctbox"><input type="text" id="ctry" role="combobox" aria-expanded="false" aria-controls="ctry-list" aria-autocomplete="list" aria-label="Country: type or pick" autocomplete="off" spellcheck="false" value="United States" title="Country. Only the United States is available now" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other">
         <div class="clist" id="ctry-list" role="listbox" aria-label="Countries" hidden></div></div>
       <!-- PTO-460 (Lief, chat 95): the years shown, or a date to start on, out of the left pane's Calendar View. One click on a range picks it and closes the list -->
-      <div class="rbox" id="rbox"><button type="button" class="cmpb rngb" id="rng-b" aria-haspopup="dialog" aria-expanded="false" aria-controls="rng" title="The dates the calendar and the Timeline show"><span class="rl">Range</span><span class="rv" id="rng-v"></span></button>
-        <div class="rmenu" id="rng" role="dialog" aria-label="Range" hidden>
-          <div class="rlist" id="rng-l" role="radiogroup" aria-label="Range"></div>
+      <div class="rbox" id="rbox"><button type="button" class="cmpb rngb" id="rng-b" aria-haspopup="dialog" aria-expanded="false" aria-controls="rng" title="The dates the calendar and the Timeline show"><span class="rl">Year</span><span class="rv" id="rng-v"></span></button>
+        <div class="rmenu" id="rng" role="dialog" aria-label="Year" hidden>
+          <div class="rlist" id="rng-l" role="radiogroup" aria-label="Year"></div>
           <div class="rpk" role="group" aria-label="Custom Range">
             <div class="pkf"><input type="text" id="st-in" maxlength="10" placeholder="mm/dd/yy" inputmode="numeric" autocomplete="off" aria-label="First day, mm/dd/yy" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other"><span aria-hidden="true">&ndash;</span><input type="text" id="en-in" maxlength="10" placeholder="mm/dd/yy" inputmode="numeric" autocomplete="off" aria-label="Last day, mm/dd/yy" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other">
               <span class="pkn" id="pk-nav"><button type="button" data-d="-12" aria-label="A year back" title="A year back">&laquo;</button><button type="button" data-d="-1" aria-label="A month back" title="A month back">&lsaquo;</button><button type="button" data-d="1" aria-label="A month on" title="A month on">&rsaquo;</button><button type="button" data-d="12" aria-label="A year on" title="A year on">&raquo;</button></span></div>
@@ -1666,7 +1681,6 @@ body.basic .prow, .prow[hidden] { display: none; }
         <button type="button" role="tab" data-t="cal" aria-selected="false" tabindex="-1">Calendar</button>   <!-- PTO-114: phones only -->
         <button type="button" role="tab" data-t="events" aria-selected="false" tabindex="-1">Events</button>
       </div>
-      <p class="multin" id="multi-n" role="status" hidden></p>   <!-- PTO-433: while several plans are on -->
       <a class="skip" href="#year" id="skip-lp">Skip to calendar</a>   <!-- PTO-023 (A7): past the tab's panels (Planner's cards: 219 stops) -->
       <div class="pane" data-p="max">
       <!-- PTO-315 (Lief, chat 68): Auto Maxxer and PTO Maxxer are panels of their own, each with its Reset (one panel with folds since PTO-291).
@@ -1703,6 +1717,8 @@ body.basic .prow, .prow[hidden] { display: none; }
     <div class="gcol"><div class="gutter" id="g-left" role="separator" aria-orientation="vertical" aria-controls="lpane" aria-valuemin="0" aria-valuemax="520" aria-valuenow="384" tabindex="0" aria-label="Resize the left column. Arrow keys adjust, double-click resets."></div><button class="phandle flip" id="ph-left" type="button" aria-expanded="true" aria-controls="lpane" aria-label="Collapse the left pane"><svg aria-hidden="true"><use href="#i-chev"/></svg></button></div>   <!-- PTO-023 (A4): the handle beside the separator, not in it -->
 
     <div class="center">
+    <!-- PTO-597 (Lief, chat 114): the Option row, over the calendar and the Timeline (Advanced, from 901px; rowPlace() fills it) -->
+    <div class="optbar" id="optbar" role="group" aria-label="View and options"><div class="prw"><div class="prv" id="pr-v"></div><div class="prp" id="pr-pl" role="group" aria-label="Options shown"></div><div class="prd" id="pr-d"></div><div class="prz" id="pr-z"></div></div></div>
     <main class="main">
       <!-- PTO-528 (Lief, chat 104): the theme's print at full strength over the calendar's pane, at the pane's size -->
       <div class="artv" id="artv" role="dialog" aria-label="Image" hidden><div class="artsc" id="artv-s"><img id="artv-i" alt=""></div><p class="artc"><b id="artv-t"></b><span id="artv-c"></span></p><button type="button" class="artx" id="artv-x" aria-label="Close the artwork" title="Close (Esc)">&times;</button></div>
@@ -1736,7 +1752,7 @@ body.basic .prow, .prow[hidden] { display: none; }
         <div class="yrv" id="yr-v" tabindex="0" role="region" aria-label="The year's months. The arrow keys move along the days, Enter takes the day as PTO or gives it back."><div class="yrc" id="yr-c"></div></div>
       </section>
       <section class="tl" id="tlsec" aria-label="Timeline" hidden>
-        <div class="tlh"><div class="ypills tlpl" id="tl-pl" role="group" aria-label="Plans on the Timeline"></div><span class="tldt" id="tl-date"></span><div class="tldn" id="tl-names"></div><span class="tlx" id="tl-exp" role="status"></span><div class="ypills tlz" role="group" aria-label="Zoom"><button type="button" id="tl-out" aria-label="Zoom out" title="Wider: Week, Month, Months, Year (the mouse wheel, a pinch, or the - key)">&minus;</button><button type="button" id="tl-in" aria-label="Zoom in" title="Closer: Year, Months, Month, Week (the mouse wheel, a pinch, or the + key)">+</button></div></div>
+        <div class="tlh"><div class="ypills tlpl" id="tl-pl" role="group" aria-label="Options on the Timeline"></div><span class="tldt" id="tl-date"></span><div class="tldn" id="tl-names"></div><span class="tlx" id="tl-exp" role="status"></span><div class="ypills tlz" id="tlz" role="group" aria-label="Zoom"><button type="button" id="tl-out" aria-label="Zoom out" title="Wider: Week, Month, Months, Year (the mouse wheel, a pinch, or the - key)">&minus;</button><button type="button" id="tl-in" aria-label="Zoom in" title="Closer: Year, Months, Month, Week (the mouse wheel, a pinch, or the + key)">+</button></div></div>
         <div class="tlv" id="tl-view" tabindex="0" role="region" aria-label="Timeline of the year. The arrow keys move along the days, Enter takes the day as PTO or gives it back, plus and minus zoom."><div class="tlc" id="tl-c"></div></div>
       </section>
     </main>
@@ -1770,8 +1786,8 @@ body.basic .prow, .prow[hidden] { display: none; }
 <dialog class="win wn" id="cmpwin" aria-labelledby="cmpwin-h">
   <div class="win-h"><h2 id="cmpwin-h">Compare</h2><button class="win-x" type="button" aria-label="Close">×</button></div>
   <div class="win-b">
-        <p class="pnote cmpn">Turn on two or more plans, then Compare stacks them in the Timeline. Copy and Reset work with one plan on.</p>
-        <div class="plans"><div class="scn" id="scn" role="group" aria-label="Plans"></div><div class="actions"><button class="btn swap" id="scn-copy" type="button" title="Copy this plan into another one"><span class="sw-a">Copy to…</span><span class="sw-b" aria-hidden="true">Cancel</span></button><button class="btn" id="scn-cmp" type="button" disabled title="Show the plans that are on together in the Timeline">Compare</button><button class="btn swap" id="scn-reset" type="button" title="Put this plan back to the defaults"><span class="sw-a">Reset</span><span class="sw-b" aria-hidden="true">Confirm</span></button></div></div>
+        <p class="pnote cmpn">Turn on two or more options, then Compare stacks them in the Timeline. Copy and Reset work with one option on.</p>
+        <div class="plans"><div class="scn" id="scn" role="group" aria-label="Options"></div><div class="actions"><button class="btn swap" id="scn-copy" type="button" title="Copy this option into another one"><span class="sw-a">Copy to…</span><span class="sw-b" aria-hidden="true">Cancel</span></button><button class="btn" id="scn-cmp" type="button" disabled title="Show the options that are on together in the Timeline">Compare</button><button class="btn swap" id="scn-reset" type="button" title="Put this option back to the defaults"><span class="sw-a">Reset</span><span class="sw-b" aria-hidden="true">Confirm</span></button></div></div>
         <div class="start-ask" id="open-ask" hidden><span id="open-askt" role="status"></span><button type="button" class="btn" id="open-ok">Confirm</button></div>   <!-- PTO-328: the Start On ask line, for Open -->
         <div class="toast scn-toast" id="cmp-toast" role="status"></div>
   </div>
@@ -1818,7 +1834,7 @@ const META={"years": [2027, 2028, 2029], "leadIn": {"i": -1, "name": "New Year's
 // PTO-009: three scenarios and the theme are kept in this browser's localStorage. Nothing leaves the browser.
 // Several years in a row (META.years); day numbers count from Jan 1 of the first. Lead-in day before, lead-out days after: view only.
 // PTO-205: the publish label, written in by build/scripts/assemble.py from PTO_LABEL (tools/publish-prep). A build without one, the page test included, reads "dev".
-const BUILD_RAW = "v2.1.42", BUILD = BUILD_RAW[0] === "/" ? "dev" : BUILD_RAW;   // PTO-346: not shown on the page; publish-prep and tools/deploy check the label here
+const BUILD_RAW = "v2.1.44", BUILD = BUILD_RAW[0] === "/" ? "dev" : BUILD_RAW;   // PTO-346: not shown on the page; publish-prep and tools/deploy check the label here
 const YEARS = META.years, YEAR = YEARS[0], YLAST = YEARS[YEARS.length - 1];
 // PTO-451 (Lief, chat 95): no field here is a login or a card. Each carries the marks LastPass, 1Password, Bitwarden and Dashlane read as "leave alone" (the template's fields carry them in the markup)
 function noFill(i) { i.autocomplete = "off"; i.setAttribute("data-lpignore", "true"); i.setAttribute("data-1p-ignore", ""); i.setAttribute("data-bwignore", ""); i.setAttribute("data-form-type", "other"); return i; }
@@ -2701,12 +2717,16 @@ function rngKeep() { try { localStorage.setItem(RNG_KEY, JSON.stringify([Math.mi
 function rngLoad() { try { const [a, b] = JSON.parse(localStorage.getItem(RNG_KEY)); const l = a >= 0 && b >= a && b <= 2 ? rngYears(a, b) : []; if (l.length) return l; } catch (e) {} return [Y0()]; }
 function paintYearPills() { const at = rngAt(); if (!$("rng-l").childElementCount) $("rng-l").innerHTML = RSETS.map(([n, a, b], k) => b > YLAST - Y0() ? "" : `<button type="button" role="radio" data-k="${k}">${n}<small>${rngSays(a, b)}</small></button>`).join("") + `<button type="button" role="radio" data-k="c" title="Any first and last day, from today on">Custom Range<small id="rng-c"></small></button>`;
   for (const b of $("rng-l").children) { const on = b.dataset.k === "c" ? ST !== null : +b.dataset.k === at; b.setAttribute("aria-checked", on); b.tabIndex = on || (at < 0 && b === $("rng-l").firstChild) ? 0 : -1; }
-  const q = Math.max(...YS), cr = ST === null ? "" : `${idxShow(ST)} – ${EN !== null ? idxShow(EN) : "Dec " + q}`; $("rng-c").textContent = cr; $("rng-v").textContent = ST !== null ? cr : at >= 0 ? rngSays(RSETS[at][1], RSETS[at][2]) : [...YS].join(", "); $("rng-b").setAttribute("aria-label", "Range: " + $("rng-v").textContent); }
+  const q = Math.max(...YS), cr = ST === null ? "" : `${idxShow(ST)} – ${EN !== null ? idxShow(EN) : "Dec " + q}`; $("rng-c").textContent = cr; $("rng-v").textContent = ST !== null ? cr : at >= 0 ? rngSays(RSETS[at][1], RSETS[at][2]) : [...YS].join(", "); $("rng-b").setAttribute("aria-label", "Year: " + $("rng-v").textContent); }
 function rngPick(ys) { if (ST !== null) return startAsk(null, ys); if (!(ys.length === YS.size && ys.every(y => YS.has(y)))) { viewYears(ys); viewChanged(); } rngKeep(); rngShut(true); }
-const rngShut = back => { if ($("rng").hidden) return; $("rng").hidden = true; $("rng-b").setAttribute("aria-expanded", "false"); startUnask(); if (back) $("rng-b").focus(); };
+let CRNG = null;   // PTO-598: what stood before Custom Range was pressed in this window
+const rngShut = back => { if ($("rng").hidden) return; CRNG = null; $("rng").hidden = true; $("rng-b").setAttribute("aria-expanded", "false"); startUnask(); if (back) $("rng-b").focus(); };
 { const B = $("rng-b"), M = $("rng"), L = $("rng-l");
   B.addEventListener("click", () => { if (!M.hidden) return rngShut(true); M.hidden = false; B.setAttribute("aria-expanded", "true"); pkOpen(); paintYearPills(); pkSync(); (L.querySelector('[aria-checked="true"]') || L.firstChild)?.focus({ preventScroll: true }); if (PK.on) pkAim("a"); });
-  L.addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; if (b.dataset.k === "c") { if (ST === null) { PK.a = PK.f = pkMin(); PK.b = Math.min(NDAYS, dayIndex(dateOf(TODAY_I).getFullYear() + 2, 0, 1)) - 1; PK.on = true; pkTo(pkMo(PK.a)); pkSync(); pkTake(true); } return pkAim("a"); }   // Custom Range: today to the end of next year
+  L.addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; if (b.dataset.k === "c") {
+      // PTO-598 (Lief, chat 114): a second click shuts the window and leaves the dates as they are; where the first click only opened the picker and no date was picked, as they were before it
+      if (CRNG || ST !== null) { const c = CRNG; return c && ST !== null && S.start.d === c.d && S.start.e === c.e ? startAsk(null, c.ys) : rngShut(true); }
+      { const ys = [...YS]; PK.a = PK.f = pkMin(); PK.b = Math.min(NDAYS, dayIndex(dateOf(TODAY_I).getFullYear() + 2, 0, 1)) - 1; PK.on = true; pkTo(pkMo(PK.a)); CRNG = { ys, d: isoOf(PK.a), e: isoOf(PK.b) }; pkSync(); pkTake(true); } return pkAim("a"); }   // Custom Range: today to the end of next year
     const [, p, q] = RSETS[+b.dataset.k]; rngPick(rngYears(p, q)); });
   M.addEventListener("keydown", ev => { if (ev.key === "Escape") { ev.preventDefault(); ev.stopPropagation(); return rngShut(true); } if ((ev.key !== "ArrowDown" && ev.key !== "ArrowUp") || !L.contains(ev.target)) return;
     const l = [...L.children], i = l.indexOf(document.activeElement); ev.preventDefault(); l[(i + (ev.key === "ArrowDown" ? 1 : l.length - 1)) % l.length].focus(); });
@@ -3189,7 +3209,7 @@ $("pers-form").addEventListener("submit", ev => {
   if (!v) return persErr(`${d.value} isn't a date. Use mm/dd/yy, like 03/12/27.`, d);
   const y = v.y ?? persY(v.m, v.d);
   if (!YEARS.includes(y)) return persErr(`The calendar runs ${idxShow(0)} to ${idxShow(NDAYS - 1)}.`, d);
-  if (!YS.has(y)) return persErr(`${y} is not shown. Add it in Range first.`, d);
+  if (!YS.has(y)) return persErr(`${y} is not shown. Add it in Year first.`, d);
   if (PERS.some(p => p.m === v.m && p.d === v.d && (p.mode === "rec" || p.mode === oneMode(y)))) return persErr(`${mmdd(v.m, v.d)} is already in your list.`, d);
   { const i = dayIndex(y, v.m - 1, v.d); if (i < floorI()) return persErr(`${d.value} has gone by in the dates shown.`, d); if (isPast(i)) return persErr(`${d.value} is after the last day of your range.`, d); }
   const typed = nm.value.trim();
@@ -3304,7 +3324,7 @@ function refreshYear() {
   }
   MONTHS.forEach((M, x) => { let n = 0; for (let d = 0; d < M.len; d++) n += dayFrac(M.start + d); const mm = $("mm" + x); if (mm) mm.textContent = n ? `${nd(n)} PTO` : ""; });
   $("lg-useby").hidden = ![...UB.values()].some(b => b.lost > 0); $("lg-part").hidden = !PART.size && !S.hrs.on;
-  calLines(inStreak, MP, LN); paintCmp(MP); selRows();
+  calLines(inStreak, MP, LN); paintCmp(MP); rowDay(); selRows();
 }
 // The days a plan has off in a run of three or more, where its break line runs on its own: its breaks, a holiday's long weekend, and any other such run
 function offDays(D) { const o = new Set(), add = (a, b) => { for (let k = a; k <= b; k++) o.add(k); }; let a = null; for (const x of [...D.brk, ...D.free]) add(x.a, x.b);
@@ -3330,11 +3350,11 @@ function paintCmp(MP) { const h = $("cmph"); if (!MP) { if (!h.hidden) { h.hidde
   const figs = MP.map(D => { const q = [...D.yrs.values()][0] || { pto: 0, off: 0, n: 0, rem: 0 }, nm = esc(D.name), u = D.hrs ? "PTO hours" : "PTO days";
     return `<div class="fig" style="--lc:var(--pl${D.k})"><button type="button" class="fn" data-solo="${D.k}" title="Show ${nm} alone, to change it">${nm}</button><span class="sh${q.rem < 0 ? " ov" : ""}">${D.show(Math.abs(q.rem))} ${q.rem < 0 ? "short" : "remaining"}</span>`
       + `<div class="mx"><span><em>${D.show(q.pto)}</em> ${u}</span><span><em>${q.off}</em> days off</span><span><em>${q.n}</em> ${q.n === 1 ? "break" : "breaks"}</span><span><em>${mult(q.off, q.pto) || "0×"}</em> per day</span></div></div>`; }).join("");
-  const v = `<div class="chips"><b>Plans shown</b>${chips}</div><div class="figs" style="--n:${MP.length}">${figs}</div>`; if (h._v !== v) { h._v = v; h.innerHTML = v; } h.hidden = false; }
+  const v = `<div class="chips"><b>Options shown</b>${chips}</div><div class="figs" style="--n:${MP.length}">${figs}</div>`; if (h._v !== v) { h._v = v; h.innerHTML = v; } h.hidden = false; }
 $("cmph").addEventListener("click", ev => { const s = ev.target.closest("[data-solo]"); if (s) return scnShow(+s.dataset.solo); const b = ev.target.closest("button[data-k]"); if (b) scnFlip(+b.dataset.k); });
 // The hover on a day while several plans are on: the day, then a line a plan (what it has used and has left that day), a plan short in red
 function calTip(i) { const MP = CAL_MP; if (!MP) return null; const ev = at(i).filter(visible), allP = MP.every(D => D.cls.get(i) === "p"), some = MP.filter(D => D.cls.get(i) === "p");
-  const head = [dy(i), allP ? `PTO in all ${MP.length} plans` : some.length ? `PTO in ${some.map(D => D.name).join(", ")}` : "", MP.some(D => D.AC.pay.has(i)) ? "Payday" : "", CELLS.get(i)?.classList.contains("useby") ? "Last day to use your carryover" : "", ...ev.slice(0, 6).map(e => "• " + e.n)].filter(Boolean);
+  const head = [dy(i), allP ? `PTO in all ${MP.length} options` : some.length ? `PTO in ${some.map(D => D.name).join(", ")}` : "", MP.some(D => D.AC.pay.has(i)) ? "Payday" : "", CELLS.get(i)?.classList.contains("useby") ? "Last day to use your carryover" : "", ...ev.slice(0, 6).map(e => "• " + e.n)].filter(Boolean);
   const rows = MP.map(D => { const a = D.AC.at.get(i), q = D.ubs.find(x => x.i === i); if (!a) return null; return { t: `${D.name}: ${balAmt(a.used)} used, ${a.v < 0 ? balAmt(-a.v) + " short" : balAmt(a.v) + " remaining"}${D.AC.ahead.has(i) ? ", ahead of accrual" : ""}${q ? `; ${q.s}` : ""}`, sh: a.v < 0 }; }).filter(Boolean);
   return { head, rows }; }
 
@@ -3361,7 +3381,7 @@ function dayPick(i, gh) { selDay = i;   // a day pressed, on the calendar or on 
 // by a quiet notice beside the toggle (advUsed). Basic shows the window's first year alone: the years Calendar View had are put back on leaving it (BAS). Auto Maxxer's strategies
 // move into a box of their own in the settings row (#p-amx, #amx-b) and back; their day count is not shown, all days unless Advanced set another. The left pane, the Timeline, Year and Compare are Advanced.
 const MODE_KEY = "pto-planner.mode.v1"; let BASIC = false; const BAS = { ys: null, yf: null };
-const ADV = [["week2", "Other Shifts"], ["rot", "Other Shifts"], ["carry", "Carryover"], ["useBy", "Carryover"], ["pin", "Accruals"], ["hrs", "Hours"], ["part", "Hours"], ["hunit", "Hours"], ["start", "Range"], ["pro", "Prorate PTO"], ["hand", "Carryover"], ["renew", "PTO renewal date"],
+const ADV = [["week2", "Other Shifts"], ["rot", "Other Shifts"], ["carry", "Carryover"], ["useBy", "Carryover"], ["pin", "Accruals"], ["hrs", "Hours"], ["part", "Hours"], ["hunit", "Hours"], ["start", "Year"], ["pro", "Prorate PTO"], ["hand", "Carryover"], ["renew", "PTO renewal date"],
   ["mand", "Blackout"], ["pre", "Pre-approved PTO"], ["pers", "Reminders"], ["cal.st", "State holidays"], ["cal.sd", "State holidays"], ["cal.leaf", "Events"], ["cal.ev", "Events"], ["cal.uh", "Events"], ["cal.uc", "Events"], ["auto.n", "Auto Maxxer's day count"]];
 function advUsed() { if (!SCN_DEFAULT) return []; const d = JSON.parse(SCN_DEFAULT), n = snapshot(), at = (o, k) => k.split(".").reduce((v, q) => v == null ? v : v[q], o), out = [];
   for (const [k, w] of ADV) if (JSON.stringify(at(n, k) ?? null) !== JSON.stringify(at(d, k) ?? null) && !out.includes(w)) out.push(w); return out; }
@@ -3502,7 +3522,7 @@ let DDO = null;
 const ddKey = e => keyOf(e) || "n" + e.n;
 function renderDetail() {
   const el = $("detail");
-  ddPaint();
+  ddPaint(); rowDay();
   if (selDay === null) { DDO = null; el.innerHTML = ""; $("detail-date").textContent = ""; return; }   // no stale day once nothing is selected
   const i = selDay;
   $("detail-date").textContent = dy(i);   // PTO-305 (Lief, chat 66): the date on the title line, right justified; the status pills are gone
@@ -4426,11 +4446,13 @@ function tlDraw(still) {
   const v = $("tl-view"), Ds = TL.Ds = tlPlans(TL.y, TL.z), D = TL.D = Ds.find(x => x.k === SCN.cur), many = Ds.length > 1, { y, y0, y1 } = D; TL.y0 = y0; TL.y1 = y1; TL.a = y0; TL.b = y1 - 1; if (TL.r === null || TL.r < y0 || TL.r >= y1) TL.r = y0; TL.fy = tlFy(TL.r);   // the range alone, edge to edge: a break that runs over its end is cut there, its label keeps its dates (Lief, chat 92)
   const lo = tlMin(), hi = Math.max(lo, tlMax()); TL.P = TL.view === "y" ? lo : TL.view === "w" ? hi : TL.view === "m" ? Math.min(hi, Math.max(lo, tlMo())) : TL.view === "3" ? Math.min(hi, Math.max(lo, tl3())) : Math.min(hi, Math.max(lo, TL.P)); const P = TL.P, X = TL.X = i => (i - TL.a) * P, W = X(TL.b + 1); TL.dn = P >= Math.min(hi, Math.max(lo, tlMo())) / 1.02;   // PTO-537: day names and week lines at Month or closer
   const vw = TL.vw = v.clientWidth, c = $("tl-c"), bands = Ds.map((d, j) => tlBand(d, j, many, vw));
-  $("tl-pl").innerHTML = SCN.list.map((L, k) => { const on = SCN.on.has(k), n = esc(scnName(k)), t = on ? SCN.on.size > 1 ? `Turn ${n} off` : `${n} is the only plan on` : `Turn ${n} on too`; return `<button type="button" data-k="${k}" aria-pressed="${on}" title="${t}">${n}</button>`; }).join("");   // PTO-441 (Lief, chat 94): a plan on or off without Compare
+  $("tl-pl").innerHTML = SCN.list.map((L, k) => { const on = SCN.on.has(k), n = esc(scnName(k)), t = on ? SCN.on.size > 1 ? `Turn ${n} off` : `${n} is the only option on` : `Turn ${n} on too`; return `<button type="button" data-k="${k}" aria-pressed="${on}" title="${t}">${n}</button>`; }).join("");   // PTO-441 (Lief, chat 94): a plan on or off without Compare
   $("tl-in").disabled = P > hi - .01; $("tl-out").disabled = P < lo + .01;
   { const sx = v.scrollLeft, sy = v.scrollTop; c.innerHTML = bands.join(""); if (many) tlEven(c); TL.ph = Math.max(...[...c.children].map(e => e.offsetHeight)); v.scrollLeft = sx; v.scrollTop = sy; }
   // every track keeps the most label rows it may use (three, or two where plans share the window or it is short), so the window and the track hold still. Plans share it and scroll where they do not fit
-  const room = v.clientHeight - TL_PB, most = room < 240 ? 1 : many || room < 330 ? 2 : 3, top = TL.ph + (many || room < 240 ? 2 : 24), foot = many ? 15 : 20, rows = Ds.map(() => most);   // PTO-531 (Lief, chat 104): the most label rows a track may use, kept whatever the flags need, so a new flag never moves the track (the year's and the zoom's need until v2.1.g)
+  const room = v.clientHeight - TL_PB, need = (top, k, foot) => TL_MO + Ds.length * (TL.ph + top + k * TL_ROW + 8 + 22 + 4 + TL_LINE + foot),   // PTO-599: several plans take one label row each, clear of the line's tag, where two rows would need the scroll bar and one does not
+    one = many && room >= 240 && need(2, 2, 15) > room && need(12, 1, 6) <= room,
+    most = room < 240 || one ? 1 : many || room < 330 ? 2 : 3, top = TL.ph + (one ? 12 : many || room < 240 ? 2 : 24), foot = one ? 6 : many ? 15 : 20, rows = Ds.map(() => most);   // PTO-531 (Lief, chat 104): the most label rows a track may use, kept whatever the flags need, so a new flag never moves the track (the year's and the zoom's need until v2.1.g)
   const phone = matchMedia("(max-width: 699px)").matches, hill = Math.max(many || phone ? 22 : 40, Math.min(180, Math.floor((room - TL_MO - rows.reduce((n, k) => n + top + k * TL_ROW + 8 + 4 + TL_LINE + foot, 0)) / Ds.length)));
   const trs = Ds.map((d, j) => tlTrack(d, W, X, top, hill, rows[j], foot)), H = Math.max(TL_MO + trs.reduce((n, t) => n + t.h, 0), room), cw = Math.max(P, 4);
   // PTO-038 (Lief, chat 92): carryover not used by its date: a red line down to the day; the pane's head says it while the reading line is on it (tlRead)
@@ -4443,7 +4465,7 @@ function tlDraw(still) {
   c.innerHTML = `<div aria-hidden="true">${mo}</div><svg class="tldf" width="0" height="0" aria-hidden="true"><defs>${g("tl-gp", 1, .72)}${g("tl-go", .95, .6)}${g("tl-gf", .52, .33)}${g("tl-gh", .55, .3)}${g("tl-ge", .6, .3)}${g("tl-gl", .6, .3)}</defs></svg>`
     + Ds.map((d, j) => `<section data-k="${d.k}" aria-label="${esc(d.name)}" style="height:${trs[j].h}px">${bands[j]}<svg width="${W}" height="${trs[j].h}" aria-hidden="true">${trs[j].svg}${us(d, trs[j])}<g class="tlcand" data-y="${trs[j].base + 4}"></g><g class="tlsel" data-y="${trs[j].base + 4}"></g></svg><i class="tldot" style="top:${trs[j].base + 4 + TL_LINE / 2 - 5}px"></i><div class="tltag" style="top:${TL.ph + 3}px"></div><div class="tltag tlk" style="top:${trs[j].base - hill / 2 - 7}px"></div><ol aria-label="Breaks">${trs[j].up}</ol><ul class="sro" aria-label="Holidays, events and reminders">${[...d.marks].sort((p, q) => p[0] - q[0]).map(([i, o]) => `<li>${monDay(i)}: ${esc(o.l.map(x => x.n).join(", "))}</li>`).join("")}</ul></section>`).join("") + `<div class="tlmh" aria-hidden="true" style="height:${TL_MO}px">${mh}</div><div class="tlnow" id="tl-now"></div>`;   // PTO-478 (Lief, chat 97): the months' names at the pane's foot
   tlMoC(); if (many) tlEven(c); TL.tg = [...c.querySelectorAll(".tltag:not(.tlk)")]; TL.tk = [...c.querySelectorAll(".tlk")]; c.style.setProperty("--hp", `${P / 2}px`); tlCand();
-  { const tall = v.clientHeight - TL_PB < H - 1; v.classList.toggle("tall", tall); v.classList.toggle("pan", tall || W > v.clientWidth + 1); if (tall && phone) v.scrollTop = v.scrollHeight; }   // PTO-557 (Lief, chat 106): on a phone the Timeline does not move up and down; too tall, it shows its foot (the days and months)
+  { const tall = v.clientHeight - TL_PB < H - 1; v.classList.toggle("tall", tall); v.classList.toggle("pan", W > v.clientWidth + 1); if (tall && phone) v.scrollTop = v.scrollHeight; }   // PTO-557 (Lief, chat 106): on a phone the Timeline does not move up and down; too tall, it shows its foot (the days and months)
   const its = c.querySelectorAll(".tlb, .tlhill"); TL.io?.disconnect(); if (still) { for (const e of its) e.classList.add("in"); return; }
   TL.io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add("in"); TL.io.unobserve(e.target); } }, { root: v, rootMargin: "200% -24px 200% 400px" }); for (const e of its) TL.io.observe(e);
 }
@@ -4455,19 +4477,37 @@ function tlCand() { if (!TLON || !TL.X) return; for (const [q, set] of [[".tlcan
   for (const i of l) R.length && R[R.length - 1][1] === i - 1 ? R[R.length - 1][1] = i : R.push([i, i]);
   g.innerHTML = R.map(([a, b]) => { const w = Math.max(5, (b - a + 1) * TL.P), x = (TL.X(a) + TL.X(b + 1) - w) / 2; return `<rect x="${x}" y="${y - 3}" width="${w}" height="${TL_LINE + 6}" rx="3"/>`; }).join(""); } }
 // The line stands on one day and the plan's figures give that day's totals. It follows the mouse; the arrow keys move it; on a swipe it crosses the window with the year.
+// the day's names, once for every plan (Lief, chat 92): blue where a plan has the day in a break, orange where none has; what only some plans hold of their own (a reminder, Blackout Dates) says whose it is.
+// more: what the view marks besides (the calendar's own events, in their category's color)
+function dayNames(Ds, i, more) { const N = new Map(), many = Ds.length > 1; for (const D of Ds) for (const x of D.marks.get(i)?.l || []) { const o = N.get(x.n) || { x, un: true, who: [] }; o.who.push(D.name); if (D.sel(i)) o.un = false; N.set(x.n, o); }
+  const l = [...N.values()].map(o => ({ ...o, n: o.x.n + (o.x.cls !== "hol" && o.who.length < Ds.length ? ` (${o.who.join(", ")})` : "") })); for (const x of more) if (!N.has(x.n)) l.push({ x, n: x.n });
+  // PTO-428 (Lief, chat 94): a holiday's name is a button to its PTO Maxxer card, while one plan is on and the card is listed
+  const card = o => o.x.cls === "hol" && !many ? SUGS.find(G => !G.rest && G.at <= i && G.to >= i && !sugPast(G)) : null;
+  const v = l.map(o => { const G = card(o), c = `class="dn ${o.x.cls}${o.un ? " un" : ""}"${o.x.c ? ` style="--tc:var(${o.x.c})"` : ""}`, b = `<span class="m">${o.x.ic ? svgIcon(o.x.ic) : ""}</span><span class="t">${esc(o.n)}</span>`;
+    return G ? `<button type="button" ${c} data-g="${esc(G.key)}" title="${esc(`${o.n}: its PTO Maxxer card, in the Planner tab`)}">${b}</button>` : `<span ${c}>${b}</span>`; }).join(""), e = $("tl-names"); if (e._v !== v) { e._v = v; e.innerHTML = v; e.title = l.map(o => o.n).join(", "); } }
+const dayTitle = (i, yr) => { const d = dateOf(i); return `${DAYNAMES[d.getDay()]}, ${MSH[d.getMonth()]} ${d.getDate()}${yr ? ", " + d.getFullYear() : ""}`; };
+// PTO-597 (Lief, chat 114): the Option row, Advanced on a wide screen: Calendar or Timeline, the four options, the day and its events, the zoom, in one box over the calendar's pane, which scrolls
+// under it. rowPlace() moves the pieces into it, and back to their old places in Basic and on a phone. The day: on the Timeline the one under the line, on the calendar the one under the pointer or
+// the focus, else the one selected
+let ROWON = null;
+function rowPlace() { const on = WIDE.matches && !document.body.classList.contains("basic"); if (on === ROWON) return; ROWON = on; const day = [$("tl-date"), $("tl-names"), $("tl-exp")];
+  if (on) { $("pr-v").append($("vtog")); $("pr-d").append(...day); $("pr-z").append($("calz"), $("tlz")); } else { $("views").append($("vtog")); $("tl-pl").after(...day, $("tlz")); $("czw").append($("calz")); }
+  document.body.classList.toggle("optrow", on); rowDay(); }
+function rowPlans() { const e = $("pr-pl"); if (!e.childElementCount) { e.innerHTML = SCN.list.map((L, k) => `<button type="button" data-k="${k}" style="--lc:var(--pl${k})"><s></s><span></span></button>`).join(""); e.addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) scnFlip(+b.dataset.k); }); }
+  [...e.children].forEach((b, k) => { const n = scnName(k), on = SCN.on.has(k); b.lastChild.textContent = n; b.setAttribute("aria-pressed", on); b.title = !on ? `Turn ${n} on too` : SCN.on.size > 1 ? `Turn ${n} off` : `${n} is the only option on`; }); }
+let ROWI = null;   // the calendar's day under the pointer or the focus
+function rowDay() { if (!ROWON || TLON || !CAL_OK) return; const i = ROWI ?? selDay; $("tl-exp").textContent = ""; $("tl-date").textContent = i === null ? "" : dayTitle(i, shownYears().length > 1); if (i === null) return dayNames([], 0, []);
+  const Ds = CAL_MP || [{ marks: tlMarks(i, i + 1), name: scnName(SCN.cur) }]; dayNames(Ds.map(D => ({ marks: D.marks, name: D.name, sel: () => true })), i, at(i).filter(e => visible(e) && !e.pers && e.tier > T_NAMES).map(e => ({ cls: "ev", n: e.n, ic: iconFor(e), c: TOPC[e.top] }))); }
+for (const [id, q] of [["year", ".day"], ["yr-c", ".yd"]]) { const e = $(id), on = ev => { const b = ev.target.closest(q), i = b && !b.classList.contains("gone") ? +b.dataset.i : null; if (i !== ROWI) { ROWI = i; rowDay(); } }, off = () => { if (ROWI !== null) { ROWI = null; rowDay(); } };
+  e.addEventListener("pointerover", on); e.addEventListener("pointerleave", off); e.addEventListener("focusin", ev => { if (ev.target.matches(":focus-visible")) on(ev); }); e.addEventListener("focusout", off); }
 function tlRead() { const v = $("tl-view"), mx = v.scrollWidth - v.clientWidth, N = TL.y1 - TL.y0, cl = i => Math.min(TL.y1 - 1, Math.max(TL.y0, i));
   if (TL.mx !== null) TL.r = cl(TL.a + Math.floor((v.scrollLeft + TL.mx) / TL.P)); else if (TL.swipe && mx > 1) TL.r = cl(TL.y0 + Math.floor(v.scrollLeft / mx * N)); const i = TL.r;
-  $("tl-c").style.setProperty("--tx", `${TL.X(i) + TL.P / 2}px`); const d = dateOf(i), many = TL.Ds.length > 1;
+  $("tl-c").style.setProperty("--tx", `${TL.X(i) + TL.P / 2}px`); const many = TL.Ds.length > 1;
   if (tlFy(i) !== TL.fy) { TL.fy = tlFy(i); document.querySelectorAll("#tl-c .tlp").forEach((e, j) => { const q = e.querySelector(".tls"); q.innerHTML = tlFig(TL.Ds[j], i); q.title = tlTip(TL.Ds[j], i); }); if (many) tlEven($("tl-c")); }   // PTO-460: the figures of the year the line is in
-  $("tl-date").textContent = `${DAYNAMES[d.getDay()]}, ${MSH[d.getMonth()]} ${d.getDate()}${TL.Ds[0].z > TL.Ds[0].y ? ", " + d.getFullYear() : ""}`;   // one for every plan, in the pane's head (Lief, chat 92)
+  $("tl-date").textContent = dayTitle(i, TL.Ds[0].z > TL.Ds[0].y);   // one for every plan, in the pane's head (Lief, chat 92)
   { const us = TL.Ds.flatMap(D => D.ubs.filter(u => Math.abs(u.i - i) * TL.P <= 3).map(u => [D, u])), e = $("tl-exp"), t = us.map(([D, u]) => (many ? D.name + ": " : "") + (NARROW.matches ? u.s : u.t)).join("; "); if (e.textContent !== t) { e.textContent = t; e.title = us.map(([D, u]) => (many ? D.name + ": " : "") + u.tip).join("\n"); } }   // the line is 4px wide: over any of it counts
   // the day's names, once for every plan (Lief, chat 92): blue where a plan has the day in a break, orange where none has; what only some plans hold of their own (a reminder, Blackout Dates) says whose it is
-  { const N = new Map(); for (const D of TL.Ds) for (const x of D.marks.get(i)?.l || []) { const o = N.get(x.n) || { x, un: true, who: [] }; o.who.push(D.name); if (D.sel(i)) o.un = false; N.set(x.n, o); }
-    const l = [...N.values()].map(o => ({ ...o, n: o.x.n + (o.x.cls !== "hol" && o.who.length < TL.Ds.length ? ` (${o.who.join(", ")})` : "") }));
-    // PTO-428 (Lief, chat 94): a holiday's name is a button to its PTO Maxxer card, while one plan is on and the card is listed
-    const card = o => o.x.cls === "hol" && !many ? SUGS.find(G => !G.rest && G.at <= i && G.to >= i && !sugPast(G)) : null;
-    $("tl-names").innerHTML = l.map(o => { const G = card(o), c = `class="dn ${o.x.cls}${o.un ? " un" : ""}"`, b = `<span class="m">${o.x.ic ? svgIcon(o.x.ic) : ""}</span><span class="t">${esc(o.n)}</span>`;
-      return G ? `<button type="button" ${c} data-g="${esc(G.key)}" title="${esc(`${o.n}: its PTO Maxxer card, in the Planner tab`)}">${b}</button>` : `<span ${c}>${b}</span>`; }).join(""); $("tl-names").title = l.map(o => o.n).join(", "); }
+  dayNames(TL.Ds, i, []);
   const x = TL.X(i) + TL.P / 2 - v.scrollLeft; TL.tg.forEach((e, j) => { const D = TL.Ds[j]; e.innerHTML = tlTag(D, i); e.classList.toggle("ov", tlLeft(D, i) < 0); e.classList.toggle("lf", x + 12 + tlW("500 11px ", e.textContent) > TL.vw); });
   TL.tk.forEach((e, j) => { e.textContent = tlKind(TL.Ds[j], i); e.classList.toggle("lf", x + Math.max(7, TL.P / 2 + 4) + 5 + tlW("400 11px ", e.textContent) > TL.vw); });   }   // PTO-538 (Lief, chat 106): the day's kind, its own tag by the line at the middle of the bars; at the line's left where the window ends
 // PTO-438 (Lief, chat 92): a press on the day the reading line stands on is a press on that day of the calendar: PTO, or no longer PTO. A year the calendar does not show is put on
@@ -4507,11 +4547,11 @@ function setView(tl) { const m = document.querySelector(".main"); if (tl && YRON
 const paintVtog = () => { const set = (b, on, off) => { b.setAttribute("aria-checked", on); b.tabIndex = on ? 0 : -1; b.disabled = !!off; };
   set($("vw-cal"), !TLON); set($("vw-tl"), TLON); czPaint();   // PTO-470: the span is the calendar's; the Timeline has its own zoom
   $("ltabs").querySelector('[data-t="cal"]').textContent = TLON ? "Timeline" : "Calendar"; moPaint(); };
-$("views").addEventListener("keydown", ev => { const d = { ArrowLeft: 1, ArrowRight: 1, ArrowUp: 1, ArrowDown: 1 }[ev.key], b = ev.target.closest("button"); if (!d || !b) return; ev.preventDefault(); const k = ev.key === "ArrowLeft" || ev.key === "ArrowUp" ? -1 : 1, l = [...b.parentElement.children], o = l[(l.indexOf(b) + k + l.length) % l.length]; o.click(); o.focus(); });   // the next or the one before, round the set (PTO-312: three in the span)
+$("vtog").addEventListener("keydown", ev => { const d = { ArrowLeft: 1, ArrowRight: 1, ArrowUp: 1, ArrowDown: 1 }[ev.key], b = ev.target.closest("button"); if (!d || !b) return; ev.preventDefault(); const k = ev.key === "ArrowLeft" || ev.key === "ArrowUp" ? -1 : 1, l = [...b.parentElement.children], o = l[(l.indexOf(b) + k + l.length) % l.length]; o.click(); o.focus(); });   // the next or the one before, round the set (PTO-312: three in the span)
 // PTO-341 (Lief, chat 94): Year, the whole year on one screen in the calendar's place: twelve small months in the calendar's marks, from tlData (one plan, the one the page works on).
 // A day's click is the calendar's (dayPick); a month's name opens the calendar there; the arrow keys move a day, Enter or Space takes it. YR.top keeps the calendar's place.
 function yrOff() { YRON = false; document.body.classList.remove("yron"); $("yrsec").hidden = true; scnMulti(); }
-function setYr(on) { const m = document.querySelector(".main"); YR.want = on; if (on === YRON) { if (on) yrSync(); return; }
+function setYr(on) { const m = document.querySelector(".main"); if (SCN.on.size > 1) on = false; YR.want = on; if (on === YRON) { if (on) yrSync(); return; }
   if (on) { if (TLON) setView(false); YR.top = m.scrollTop; YRON = true; scnMulti(); hrPopShut(); $("key-b").getAttribute("aria-expanded") === "true" && $("key-b").click(); document.body.classList.add("yron"); $("yrsec").hidden = false; YR.y = null; paintVtog(); goPane0(); yrSync(); }
   else { yrOff(); paintVtog(); goPane0(); m.scrollTop = YR.top || 0; YR.top = null; } }
 function yrSync() { if (!YRON || YR.q) return; YR.q = requestAnimationFrame(() => { YR.q = 0; if (YRON) yrDraw(); }); }
@@ -4534,8 +4574,8 @@ const yrPick = i => { dayPick(i, !YS.has(yearOf(i))); yrSync(); };
 // PTO-540 (Lief, chat 105): Month, 2 months, 3 months and Year (12), in Basic and Advanced, as the pane's width permits: three 418px months from 1,282px
 // (.year's columns); 2 is always offered and shows one month across where two do not fit (Months on a phone, as before)
 const czW = () => { const m = document.querySelector(".main"); return m.clientWidth - 12; };
-const czSteps = () => ["1", "2", ...(czW() >= 1282 ? ["3"] : []), "y"], czAt = () => { const s = czSteps(), sp = (TLON ? YR.want : YRON) ? "y" : MO.on ? "1" : MO.n === 3 && s.includes("3") ? "3" : "2", k = s.indexOf(sp); return k < 0 ? s.length - 1 : k; };
-function czPaint() { const k = czAt(); $("cz-in").disabled = k <= 0; $("cz-out").disabled = k >= czSteps().length - 1; }
+const czSteps = () => ["1", "2", ...(czW() >= 1282 ? ["3"] : []), ...(SCN.on.size > 1 ? [] : ["y"])], czAt = () => { const s = czSteps(), sp = (TLON ? YR.want : YRON) ? "y" : MO.on ? "1" : MO.n === 3 && s.includes("3") ? "3" : "2", k = s.indexOf(sp); return k < 0 ? s.length - 1 : k; };
+function czPaint() { const k = czAt(); $("cz-in").disabled = k <= 0; $("cz-out").disabled = k >= czSteps().length - 1; $("cz-out").title = SCN.on.size > 1 ? "More months at once. 12 months shows one option at a time" : "More months at once: Month, 2 months, 3 months, 12 months"; }
 $("cz-in").addEventListener("click", () => { const k = czAt(); if (k > 0) setSpan(czSteps()[k - 1]); }); $("cz-out").addEventListener("click", () => { const k = czAt(), s = czSteps(); if (k < s.length - 1) setSpan(s[k + 1]); });
 $("yr-yp").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b || +b.dataset.y === YR.y) return; YR.y = +b.dataset.y; YR.f = null; yrDraw(); $("yr-yp").querySelector('[aria-pressed="true"]').focus(); });
 $("yr-c").addEventListener("click", ev => { const d = ev.target.closest(".yd"); if (d) return yrPick(+d.dataset.i); const t = ev.target.closest(".yrmt"); if (!t) return;
@@ -4559,7 +4599,7 @@ new ResizeObserver(() => { if (moOn()) moFit(); czPaint(); }).observe(document.q
 function capFit() { const t = document.querySelector("#year .month .mt"); if (!t) return; const c = t.cloneNode(false); c.innerHTML = `${MNAMES[11]} <span class="my">2027</span>`;
   c.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap"; t.parentNode.appendChild(c); const w = c.getBoundingClientRect().width; c.remove();
   if (w) $("year").style.setProperty("--capw", Math.round(w * 1.3) + "px"); }
-$("vw-cal").addEventListener("click", () => { if (YR.want) setYr(true); else setView(false); });   // Calendar comes back on the span last picked
+$("vw-cal").addEventListener("click", () => { if (YR.want && SCN.on.size === 1) setYr(true); else setView(false); });   // Calendar comes back on the span last picked
 $("vw-tl").addEventListener("click", () => setView(true));
 // PTO-565 (Lief, chat 107): the zoom - + stand over the top-right month's title; that month (.zc) keeps its count clear of them
 function czMark() { let b = null; for (const m of $("year").querySelectorAll(".month")) { const r = m.getBoundingClientRect(); if (!r.width) continue;
@@ -4577,9 +4617,9 @@ new MutationObserver(() => requestAnimationFrame(czMark)).observe($("year"), { c
   // a scroll back in brings the day back under the mouse. The line follows the mouse again once it moves.
   v.addEventListener("wheel", ev => { if (ev.shiftKey || Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) { TL.hold = null; if (ev.shiftKey && !ev.deltaX) { ev.preventDefault(); v.scrollLeft += ev.deltaY; } return; }
     ev.preventDefault(); pend = { k: (pend?.k || 1) * Math.exp(-ev.deltaY * (ev.deltaMode ? 32 : 1) * (ev.ctrlKey ? .01 : .0018)), x: px(ev) }; if (!TL.hold && !onBar(ev)) { TL.hold = { d: (v.scrollLeft + pend.x) / TL.P, x: ev.clientX, y: ev.clientY }; TL.r = Math.min(TL.y1 - 1, Math.max(TL.y0, TL.a + Math.floor(TL.hold.d))); } TL.mx = null; TL.swipe = false; if (!pend.q) { pend.q = 1; requestAnimationFrame(() => { const p = pend; pend = null; if (p && TLON) tlZoom(p.k, p.x, TL.hold ? Math.floor(TL.hold.d) + .5 : undefined); }); } }, { passive: false });   // PTO-552 (Lief, chat 106): the zoom holds the middle of the line's day under the pointer, where the line stands (the point under it until v2.1.n)
-  // a mouse drags the year along; the line follows the mouse
-  v.addEventListener("pointerdown", ev => { if (ev.pointerType !== "mouse" || ev.button || !v.classList.contains("pan") || onBar(ev)) return; drag = { x: ev.clientX, s: v.scrollLeft, y: ev.clientY, t: v.scrollTop }; v.setPointerCapture(ev.pointerId); });
-  v.addEventListener("pointermove", ev => { if (ev.pointerType !== "mouse") return; if (TL.hold && Math.hypot(ev.clientX - TL.hold.x, ev.clientY - TL.hold.y) <= 3) return; TL.hold = null; TL.swipe = false; const bar = !drag && onBar(ev); v.classList.toggle("onbar", bar); if (bar) { TL.mx = null; return; } TL.mx = px(ev); if (drag && (drag.on || Math.hypot(ev.clientX - drag.x, ev.clientY - drag.y) > 4)) { drag.on = true; v.classList.add("grab"); v.scrollLeft = drag.s - (ev.clientX - drag.x); v.scrollTop = drag.t - (ev.clientY - drag.y); } tlRead(); });
+  // a mouse drags the year along, sideways only (PTO-599, Lief, chat 114); the line follows the mouse
+  v.addEventListener("pointerdown", ev => { if (ev.pointerType !== "mouse" || ev.button || !v.classList.contains("pan") || onBar(ev)) return; drag = { x: ev.clientX, s: v.scrollLeft, y: ev.clientY }; v.setPointerCapture(ev.pointerId); });
+  v.addEventListener("pointermove", ev => { if (ev.pointerType !== "mouse") return; if (TL.hold && Math.hypot(ev.clientX - TL.hold.x, ev.clientY - TL.hold.y) <= 3) return; TL.hold = null; TL.swipe = false; const bar = !drag && onBar(ev); v.classList.toggle("onbar", bar); if (bar) { TL.mx = null; return; } TL.mx = px(ev); if (drag && (drag.on || Math.hypot(ev.clientX - drag.x, ev.clientY - drag.y) > 4)) { drag.on = true; v.classList.add("grab"); v.scrollLeft = drag.s - (ev.clientX - drag.x); } tlRead(); });
   let slid = false; const up = () => { slid = !!(drag && drag.on); drag = null; v.classList.remove("grab"); }; v.addEventListener("pointerup", up); v.addEventListener("pointercancel", up); v.addEventListener("pointerleave", () => { TL.mx = null; TL.hold = null; v.classList.remove("onbar"); });
   // two fingers zoom; one swipes (the browser's own scroll); a tap puts the line on a day
   const gap = e => Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY), mid = e => (e.touches[0].clientX + e.touches[1].clientX) / 2 - v.getBoundingClientRect().left;
@@ -5030,7 +5070,7 @@ function paintPanes() {
   if (was !== now) { const sc = document.querySelector(".main");
     const edge = sc ? sc.getBoundingClientRect().top : 0;   // PTO-272: no toolbar since v0.8.j
     if (sc && getComputedStyle(sc).overflowY === "auto" && sc.scrollTop > 4) keep = MONTHS.map((_, k) => $("m" + k)).find(m => m && m.getBoundingClientRect().bottom > edge + 20) || null; }
-  B.toggle("xp", now);
+  B.toggle("xp", now); rowPlace();
   const b = $("ph-left");
   b.setAttribute("aria-expanded", !lc); b.setAttribute("aria-label", (lc ? "Expand" : "Collapse") + " the left pane");
   b.title = (lc ? "Show" : "Hide") + " the left pane"; b.classList.toggle("flip", !lc);
@@ -5379,7 +5419,7 @@ function filtersChanged() { ptoChanged(); renderTree(); }   // what is shown dec
 // PTO-254, PTO-460 (Lief, chat 95): every day is kept by its calendar date, so plans and plans files read alike whatever years the page holds. In here a day stays a number counted from
 // 01/01 of the page's first year: scnOut writes dates, scnIn reads them, and reads what v2.0.51 and before kept (v 1: day numbers under a key that carried the years).
 const SCN_KEY = "pto-planner.plans.v2", SCN_OLD = "pto-planner.scenarios.v1.", MODE_ONLY = "pto-planner.light-dark.v1";   // MODE_ONLY: written by the Blog and FAQ (build/static) only where no plans are kept; the plans hold the choice otherwise (theme)
-const SCN_NAMES = ["Plan 1", "Plan 2", "Plan 3", "Plan 4"];   // PTO-452 (Lief, chat 94): numbered (A to D until v2.0.40)   // PTO-431 (Lief, chat 91): four, the most common family
+const SCN_NAMES = ["Option A", "Option B", "Option C", "Option D"];   // PTO-597 (Lief, chat 114): Option and a letter (Plan 1 to 4 until v2.1.43, PTO-452)   // PTO-431 (Lief, chat 91): four, the most common family
 const SCN = { cur: 0, on: new Set([0]), arm: false, last: "", list: SCN_NAMES.map(() => ({ name: null, data: null, sum: null })) }; CAL_OK = true;
 const SCN_BTN = [];
 let SCN_DEFAULT = "";
@@ -5540,7 +5580,7 @@ const scnAt = o => { SCN.cur = Number.isInteger(o.cur) && SCN.list[o.cur] ? o.cu
 const scnStored = () => { let o = null; try { o = JSON.parse(localStorage.getItem(SCN_KEY)); } catch (e) { o = null; } return scnIn(o); };
 function scnTake(L, s) {
   if (!s || typeof s !== "object") return;
-  L.name = typeof s.name === "string" && s.name.trim() ? s.name.trim().slice(0, 16) : null;
+  L.name = typeof s.name === "string" && s.name.trim() && s.name.trim() !== `Plan ${SCN.list.indexOf(L) + 1}` ? s.name.trim().slice(0, 16) : null;   // PTO-597: the default name of old, kept as typed, takes the new default
   L.data = s.data && typeof s.data === "object" ? s.data : null;
   L.sum = L.data && s.sum && Number.isFinite(s.sum.pto) && Number.isInteger(s.sum.off) ? { pto: s.sum.pto, off: s.sum.off, y: s.sum.y && typeof s.sum.y === "object" ? s.sum.y : null, b: Array.isArray(s.sum.b) ? s.sum.b : null } : null;
 }
@@ -5616,17 +5656,19 @@ function scnFlip(k) {   // a plan on or off; the last one on stays
 const scnMany = () => SCN.on.size > 1 && (TLON || !YRON);   // PTO-592 (Lief, chat 113): the calendar shows several plans too; Year shows the one the page works on
 
 function scnMulti() {
-  const m = scnMany(), was = document.body.classList.contains("multi"), t = `${["", "", "Two", "Three", "Four"][SCN.on.size] || ""} plans are on, so what belongs to one plan is off here. Select a plan\u2019s name ${TLON ? "in the Timeline" : "above the calendar"} to show it alone.`;
+  if (YRON && SCN.on.size > 1) setYr(false);   // PTO-597 (Lief, chat 114): 12 months is for one option; several take the months as they were
+  const m = scnMany(), was = document.body.classList.contains("multi"), t = `${["", "", "Two", "Three", "Four"][SCN.on.size] || ""} options are on, so what belongs to one option is off here. Select an option\u2019s name ${TLON ? "in the Timeline" : "above the calendar"} to show it alone.`;
   document.body.classList.toggle("multi", m); for (const e of [...$("strip").children, ...$("lpane").querySelectorAll(":scope > .skip, :scope > .pane[data-p='max'] > :not(#p-max), #p-max > :not(#views)")]) e.inert = m;   // PTO-470: the views stay live, the way out of the Timeline. PTO-483 (Lief, chat 97): so does the Events tab; a step there is the plan the page works on
-  for (const id of ["multi-n", "multi-p"]) { $(id).hidden = !m; $(id).textContent = m ? t : ""; } if (m) $("strip").title = t; else $("strip").removeAttribute("title");
+  $("multi-p").hidden = !m; $("multi-p").textContent = m ? t : ""; for (const id of ["strip", "p-max"]) if (m) $(id).title = t; else $(id).removeAttribute("title");   // PTO-597 (Lief, chat 114): the left pane says it on a hover, as the settings row (a box over its cards until v2.1.43)
   $("h-calc").textContent = "PTO Results" + (SCN.on.size > 1 ? ` \u00b7 ${scnName(SCN.cur)}` : "");
   const two = SCN.on.size > 1; $("scn-cmp").disabled = !two; $("scn-copy").disabled = $("scn-reset").disabled = two;
   if (was && !m) ptoChanged();   // the cards are drawn again on the plan the page works on
   if (calMany() !== CAL_ON) { CAL_ON = calMany(); document.body.classList.toggle("cmany", CAL_ON); if (!TLON) refreshYear(); }   // PTO-592: the Timeline redraws the calendar on the way back (setView)
+  rowPlans(); czPaint();
 }
 function scnArm(on) {
   SCN.arm = on; const c = $("scn-copy");
-  if (on) { c.dataset.arm = 1; c.setAttribute("aria-label", "Cancel copying this scenario"); }
+  if (on) { c.dataset.arm = 1; c.setAttribute("aria-label", "Cancel copying this option"); }
   else { delete c.dataset.arm; c.removeAttribute("aria-label"); }
   paintTabs();
 }
@@ -5641,7 +5683,7 @@ function scnCopyTo(k) {
 function scnRename(k) {
   const b = SCN_BTN[k], inp = document.createElement("input");
   noFill(inp); inp.type = "text"; inp.className = "sname"; inp.value = scnName(k); inp.maxLength = 16;
-  inp.setAttribute("aria-label", "Name this scenario");
+  inp.setAttribute("aria-label", "Name this option");
   const ed = b.nextElementSibling; b.hidden = ed.hidden = true; b.before(inp); inp.focus(); inp.select();
   let settled = false;
   const done = keep => {
@@ -5708,7 +5750,7 @@ $("disk-file").addEventListener("change", async () => {
   scnKeep(); const held = SCN.list.map((L, k) => L.data ? scnName(k) : "").filter(Boolean);
   if (!held.length) return openTake(o, f.name);
   openPend = { o, name: f.name, t: Date.now() };
-  $("open-askt").textContent = `Opening ${f.name} replaces ${held.length === SCN.list.length ? "all four plans" : held.join(" and ")}.`;
+  $("open-askt").textContent = `Opening ${f.name} replaces ${held.length === SCN.list.length ? "all four options" : held.join(" and ")}.`;
   $("open-ask").hidden = false; cmpSay("");
 });
 // PTO-328 (Lief, chat 76): a plans file is taken at once only when no plan here holds data. Otherwise the Compare window asks, as
@@ -5766,7 +5808,7 @@ askReset("sdef", "Your Schedule", schedDefault);
 // "not entered", Accrual Mode Off, the pay cycle and first payday as the page opens. The starting date itself is Calendar View's.
 // PTO-306 (Lief, chat 66): PTO Days and PTO Accruals have no Reset (PTO-288 drew one; PTO-303 split it in two).
 $("swapwk").addEventListener("click", () => { if (S.week2) { [S.weekOff, S.week2] = [S.week2, S.weekOff]; schedChanged(); } });
-prune(); buildYear(); viewYears(rngLoad()); buildPkg(); buildInputs(); buildAuto(); renderStart(); renderSchedule(); renderPersonal(); renderTree(); selDay = homeDay(); rove(CELLS.get(selDay)); ptoChanged();
+prune(); buildYear(); viewYears(rngLoad()); buildPkg(); buildInputs(); buildAuto(); renderStart(); renderSchedule(); renderPersonal(); renderTree(); selDay = homeDay(); rowPlace(); rove(CELLS.get(selDay)); ptoChanged();
 scnInit();
 { let m = null; try { m = localStorage.getItem(MODE_KEY); } catch (e) {} setMode(m !== "adv", false); requestAnimationFrame(sdots); }   // PTO-434 (Lief, chat 94): Basic on a first visit, then the mode last picked here
 if (NARROW.matches) goPane("cal", true);   // PTO-348 (Lief, chat 76): a phone opens on the Calendar pane (on PTO Maxxer until v1.0.b, PTO-114); from 901px the page opens on PTO Maxxer as before
