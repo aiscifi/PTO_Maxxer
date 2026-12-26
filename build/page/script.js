@@ -2415,7 +2415,7 @@ function renderSum() {
       + `<span class="st" title="Days off per PTO day"><span class="n">${mult(offDays, nPto)}</span><span class="l">per PTO day</span></span>`
     : `<span class="sub">Pick workdays on the Calendar or use Auto Maxxer. Totals shown here.</span>`;   // PTO-335 (Lief, chat 77); his words, chat 94
   const wl = bl.length ? warn.map(x => `<span class="sub warn">${x}</span>`).join("") : "";
-  sum.innerHTML = (bl.length ? stat(nPto, "PTO day", " used") : "") + rest + wl; pd.innerHTML = rest;   // PTO-417 (Lief, chat 88): in PTO Results the warning is a tip (the line was cut off); the Print window, which scrolls, keeps its line
+  sum.innerHTML = (bl.length ? stat(nPto, "PTO day", " used") : "") + rest + wl; pd.innerHTML = rest;   // PTO-417 (Lief, chat 88): in Maxxed Out the warning is a tip (the line was cut off); the Print window, which scrolls, keeps its line
   if (warn.length) { pd.dataset.tip = warn.join(". ") + "."; pd.tabIndex = 0; pd.setAttribute("role", "note"); pd.setAttribute("aria-label", pd.dataset.tip); } else { delete pd.dataset.tip; pd.removeAttribute("tabindex"); pd.removeAttribute("role"); pd.removeAttribute("aria-label"); }   // PTO-336 (Lief, chat 79): N PTO days used in the Print window's box, not in PTO Days (Used there)
   sum.classList.toggle("over", over.length > 0 || nAhead > 0); pd.classList.toggle("over", sum.classList.contains("over"));
   $("req-print-me").disabled = !bl.length;   // PTO-587: no Copy here
@@ -3853,7 +3853,7 @@ $("pr-pl").addEventListener("click", ev => {
   if (SCN.on.size === 1 && k === SCN.cur) scnRename(k); else scnFlip(k);
 });
 $("scn-copy").addEventListener("click", () => scnArm(!SCN.arm));
-// PTO-393 (Lief, chat 84): Reset All on PTO Results' title line puts every value in the tool back as the page opens: the plan
+// PTO-393 (Lief, chat 84): Reset All on Maxxed Out' title line puts every value in the tool back as the page opens: the plan
 // showing takes the defaults. The dates the calendar shows stay as they are, a Custom Range too (PTO-608, Lief, chat 115; the first year
 // until v2.1.45), as do the other plans and the theme. A second press confirms, as PTO Days' Reset; only one of the Resets is armed at a time.
 $("calcdef").addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); const c = ev.currentTarget;
