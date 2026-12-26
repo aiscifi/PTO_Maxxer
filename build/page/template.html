@@ -225,12 +225,12 @@ body.lc .gutter::after { background: var(--streak); } body.lc .phandle { border-
   background: var(--surface); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,.14); pointer-events: none; }
 #hovtip[hidden] { display: none; }
 /* PTO-592 (Lief, chats 113, 114, Option A): several plans on the calendar. A solid line a plan under the days, in the plans' order, wherever that plan's own break line would
-   run; the green break line only where every plan shown has the days off; a day that is PTO in every plan is filled as on one calendar. The calendar holds no plan's balance:
+   run, and no green break line or month's PTO count; a day that is PTO in every plan is filled as on one calendar. The calendar holds no plan's balance:
    a payday keeps its bag, the last day to use the carryover its red ring. Above it, the plans shown (a chip turns one on or off) and each plan's figures, its days short or
    remaining at the right. The hover names each plan's balance on the day, a plan short in red. */
 .cmph { margin: 0 0 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel, var(--surface)); }
 .cmph[hidden] { display: none; }
-.cmph .chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; font-size: 13px; }
+.cmph .chips { padding-right: 66px;   /* clear of the zoom */ display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; font-size: 13px; }
 .cmph .chips b { font-size: 14px; margin-right: 6px; }
 .cmph .chips button { display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
 .cmph .chips button[aria-pressed="true"] { background: var(--pick); }
@@ -238,6 +238,7 @@ body.lc .gutter::after { background: var(--streak); } body.lc .phandle { border-
 .cmph .chips button[aria-pressed="false"] s { background: none; box-shadow: inset 0 0 0 1.5px var(--lc); }
 .cmph .figs { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 8px; }
 body.mon1 .cmph .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 900px) { .cmph .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cmph .fig { padding: 6px 8px; } }   /* four across ran over each other on a phone */
 .cmph .fig { position: relative; min-width: 0; border: 1px solid var(--line); border-top: 3px solid var(--lc); border-radius: var(--r); padding: 6px 10px; font-size: 12px; color: var(--muted); }
 .cmph .fig .fn { display: block; max-width: calc(100% - 90px); padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 700; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; margin-bottom: 3px; }
 .cmph .fig .fn:hover { text-decoration: underline; }
@@ -249,9 +250,11 @@ body.mon1 .cmph .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 body.cmany .day { overflow: visible; }
 body.cmany .day .lbl { overflow: hidden; } body.cmany .day .lbl .ln { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; -webkit-line-clamp: unset; max-height: none; }
 body.cmany .pchip { display: none !important; }
-/* The lines clear the day's top row and its names: a day has 66px at least, and in the large cells two names at most on a day with a line */
-@container (min-width: 330px) { body.cmany .day, body.cmany .empty-day { min-height: 66px; } }
+body.cmany #year .month .mm { display: none; }
+/* A day is the same size with one plan or several (Lief, chat 114): calFit() sizes the lines to it (--ln, --lg, --lb on #year) and says how many names clear a day's highest line
+   (data-f1 to -f4: 0, 1 or 2, by .ln1 to .ln4); the hover names every event */
 body.xp.cmany .day.pln .lbl :is(.ln:nth-child(n+3), .more) { display: none; }
+body.cmany #year[data-f1="0"] .day.ln1 .lbl, body.cmany #year[data-f1="1"] .day.ln1 .lbl .ln + .ln, body.cmany #year[data-f2="0"] .day.ln2 .lbl, body.cmany #year[data-f2="1"] .day.ln2 .lbl .ln + .ln, body.cmany #year[data-f3="0"] .day.ln3 .lbl, body.cmany #year[data-f3="1"] .day.ln3 .lbl .ln + .ln, body.cmany #year[data-f4="0"] .day.ln4 .lbl, body.cmany #year[data-f4="1"] .day.ln4 .lbl .ln + .ln { display: none; }
 #hovtip.cal { max-width: none; white-space: pre; } #hovtip.cal .sh { color: var(--warn); }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; min-width: 0; }
 .panel > h2, .ph { font-size: 15px; font-weight: 700; display: flex; justify-content: flex-start; align-items: baseline; gap: 8px; position: relative; }
@@ -620,13 +623,14 @@ body.mo2 #year { grid-template-columns: repeat(auto-fill, minmax(min(100%, max(v
 .yrule[hidden] { display: none; }
 .month { scroll-margin-top: 8px;   /* PTO-272: no pinned toolbar since v0.8.j */
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 10px 10px 12px; container-type: inline-size; min-width: 0; }
-.month h3 { font-size: 15px; font-weight: 700; display: flex; justify-content: space-between; align-items: baseline; margin: 0 2px 8px; gap: 8px; }
+.month h3 { font-size: 15px; font-weight: 700; display: flex; align-items: baseline; margin: 0 2px 8px; gap: 10px; }
+.month h3 .mm:not(:empty)::before { content: "\00b7"; margin-right: 10px; }   /* PTO-595 (Lief, chat 114): the count stands beside the month it counts; at the right it read as what the zoom - and + change */
 .month h3 .mm { font-family: var(--f-data); font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: .04em; }
 .dow, .grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
 .dow div { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); text-align: center; padding-bottom: 2px; font-weight: 700; }
 .day { position: relative; aspect-ratio: 1 / 1; max-width: 100%; border-radius: 4px; border: 1px solid var(--line); background: var(--surface); padding: 3px 4px; text-align: left; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; overflow: hidden; min-width: 0; }
 .day:hover { border-color: var(--ink); }
-.day .n { font-family: var(--f-data); font-size: 12px; font-weight: 600; line-height: 1; }
+.day .n { white-space: nowrap; font-family: var(--f-data); font-size: 12px; font-weight: 600; line-height: 1; }
 /* PTO-332 (Lief, chat 77, option A): today's date in an ink disc; on a PTO or holiday fill, a surface disc */
 .day.today .n { display: inline-grid; place-items: center; min-width: 20px; height: 20px; margin: -4px 0 -4px -3px; padding: 0 3px; border-radius: 10px; background: var(--ink); color: var(--surface); font-weight: 700; }
 .day.pto.today .n, .day.legal.today .n { background: var(--surface); color: var(--ink); }
@@ -638,13 +642,13 @@ body.mo2 #year { grid-template-columns: repeat(auto-fill, minmax(min(100%, max(v
 .day.pto .n, .day.pto .lbl { color: var(--pto-ink); }
 .day.pto::after { content: "PTO"; position: absolute; right: 3px; top: 3px; font-family: var(--f-data); font-size: 8px; font-weight: 600; letter-spacing: .06em; color: var(--pto-ink); opacity: .85; }
 /* PTO-277, PTO-592 (Lief, chats 65, 114): a line under a run of days is one piece laid over the month's grid, from its first day to its last in the row, across the gaps; only its two
-   ends sweep up. calLines() places it in the grid (--k: the days it spans). A cell in the large format is at most --capw wide and can be narrower than its column, so
-   the line's end is drawn in by what the last cell leaves (--slack). The break line lies on the cells' bottom edge; a plan's line stands over it (--x: its place from the bottom). */
-#year .grid { --gap: 3px; --capw: 9999px; --ln: 6px; --lg: 4px; --lb: 8px; position: relative; isolation: isolate; } body.mon1 #year .grid { --gap: 4px; --ln: clamp(6px, (10cqw - 60px) * .16, 9px); --lg: clamp(4px, (10cqw - 60px) * .1, 6px); }   /* Month: a line grows with the day, which is about 10cqw high, and leaves room for two names */
+   ends sweep up. calLines() places it in the grid (--k: the days it spans). The break line lies on the cells' bottom edge;
+   a plan's line stands --lb over that edge (--x: its place from the bottom). */
+#year .grid { position: relative; isolation: isolate; }
 .clines { display: contents; }
-.clines i { --slack: max(0px, (100% - (var(--k) - 1) * var(--gap)) / var(--k) - var(--capw)); position: absolute; z-index: 3; pointer-events: none; }
-.brkl { left: 0; right: var(--slack); bottom: 0; height: 4px; background: var(--streak); border-radius: 0 0 4px 4px; }   /* not --focus: blue read as a Federal holiday */
-.planl { left: 4px; right: calc(var(--slack) + 4px); bottom: calc(var(--lb) + var(--x) * (var(--ln) + var(--lg))); height: var(--ln); background: var(--lc); border-radius: 3px; }
+.clines i { position: absolute; z-index: 3; pointer-events: none; }
+.brkl { left: 0; right: 0; bottom: 0; height: 4px; background: var(--streak); border-radius: 0 0 4px 4px; }   /* not --focus: blue read as a Federal holiday */
+.planl { left: 4px; right: 4px; bottom: calc(var(--lb) + var(--x) * (var(--ln) + var(--lg))); height: var(--ln); background: var(--lc); border-radius: 3px; }
 .clines .bef { opacity: .45; filter: grayscale(1); }
 .day.cand { outline: 2px dashed var(--streak); outline-offset: -3px; }
 /* PTO-486 (Lief, chat 97): the selected day's ring is a shadow (it was an outline), under the break line; a day's inset marks (reminder, ahead of accrual, carryover lost)
@@ -667,7 +671,7 @@ body.mo2 #year { grid-template-columns: repeat(auto-fill, minmax(min(100%, max(v
 .lbl { display: none; font-size: 9.5px; line-height: 1.15; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lbl b { font-weight: 700; }
 @container (min-width: 330px) {
-  .day, .empty-day { aspect-ratio: auto; min-height: 54px; }
+  .day, .month .empty-day { aspect-ratio: 4 / 3; min-height: 54px; }   /* PTO-592 (Lief, chat 114): Month's 4:3, so the small cell scales both ways too (54px high at any width until v2.1.41) */
 }
 .empty-day { aspect-ratio: 1 / 1; }
 
@@ -695,8 +699,7 @@ body.mo2 #year { grid-template-columns: repeat(auto-fill, minmax(min(100%, max(v
 }
 @media (min-width: 901px) {
 
-  body.xp #year .grid { --capw: 96px; } body.xp.mon1 #year .grid { --capw: 9999px; }
-  body.xp .day, body.xp .empty-day { aspect-ratio: 1 / 1; min-height: 0; max-height: 96px; justify-content: flex-start; gap: 3px; }   /* PTO-434 (Lief, chat 94): a cell as high as it is wide, 96px at most, so three months across keep the two-wide calendar's proportions (96px high at any width until v2.0.44) */
+  body.xp .day, body.xp .empty-day { aspect-ratio: 1 / 1; min-height: 0; justify-content: flex-start; gap: 3px; }   /* PTO-434, PTO-592 (Lief, chats 94, 114): a cell fills its column and is as high as it is wide, so it scales both ways with the window (96px at most until v2.1.41) */
   body.xp .day.pto .ics { display: inline-flex; }
   body.xp .day.pto .top { padding-right: 26px; }
   body.xp .lbl { display: flex; flex-direction: column; gap: 1px; white-space: normal; }
@@ -704,7 +707,6 @@ body.mo2 #year { grid-template-columns: repeat(auto-fill, minmax(min(100%, max(v
   body.xp .lbl .ln + .ln { -webkit-line-clamp: 1; }
   body.xp .month { container: mo / inline-size; }   /* PTO-434 (Lief, chat 94): a month narrower than 600px (three across) keeps a cell's first name, two lines at most, so no name is cut mid-line */
   @container mo (max-width: 600px) { body.xp .lbl .ln + .ln { display: none; } body.xp .day:has(.mon) .lbl .ln { -webkit-line-clamp: 1; } }   /* a day of the next or last month carries its month's name on a line of its own: one line of name */
-  @container mo (max-width: 600px) { body.xp.cmany .day, body.xp.cmany .empty-day { aspect-ratio: auto; height: 82px; } }   /* PTO-592 (Lief, chat 114): three across with several plans, a name and four lines */
   body.xp .lbl .more { font-weight: 700; font-size: 10px; color: var(--focus); }
   body.xp .day.legal .lbl .more, body.xp .day.pto .lbl .more { color: inherit; }
 }
@@ -1186,7 +1188,7 @@ button.nm { padding: 0; border: none; background: none; color: var(--ink); text-
 /* PTO-433: several plans on, the settings row and the left pane are off; the note says why */
 body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.multi #p-max > :not(#views) { opacity: .4; }   /* PTO-483: not the Events tab */
 .multin { margin: 10px 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); font-size: 13px; line-height: 1.4; } .multin[hidden], .multin.mph { display: none; }
-@media screen and (max-width: 900px) { body.multi .strip, #multi-n { display: none; } .multin.mph:not([hidden]) { display: block; margin: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); } }
+@media screen and (max-width: 900px) { body.multi .strip, body.multi #sdots, #multi-n { display: none; } .multin.mph:not([hidden]) { display: block; margin: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); } }
 @media (max-width: 480px) { .scn .ss { white-space: normal; } }
 @media (max-width: 900px) { .tlh { padding: 8px 12px; gap: 8px; } .tldn { order: 9; flex: 1 0 100%; } .tlh .ypills { gap: 4px; } .tlh .ypills button { padding-inline: 9px; } .tlh .tlz button:first-child, .tlh .tlz button:last-child { width: 34px; } }
 /* ---- PTO-388 (Lief, chat 84): the settings row, and Country in the header ---- */

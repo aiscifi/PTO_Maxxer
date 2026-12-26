@@ -1451,9 +1451,9 @@ function refreshYear() {
   const pay1 = v => S.hrs.on ? bal(Math.abs(v)) : String(Math.round(Math.abs(v) * 10) / 10);   // PTO-050: a payday's balance: quarter hours, or tenths of a day: the band is narrow
   const AC = accrual(), BU = balance(), UB = new Map(pyLive().filter(y => BU[y].day !== null && BU[y].exp > 0).map(y => [BU[y].day, BU[y]]));   // PTO-095: paydays, and when accrued the PTO days ahead of accrual; PTO-038: the last day to use the carryover
   const FL = floorI();
-  // PTO-592 (Lief, chats 113, 114): several plans on the calendar. MP: each plan's days (tlPlans), and where its own break line would run (offDays); the green line only where every plan's does
+  // PTO-592 (Lief, chats 113, 114): several plans on the calendar. MP: each plan's days (tlPlans), and where its own break line would run (offDays); no green line then
   const MP = CAL_MP = calMany() ? tlPlans(Math.min(...YS), Math.max(...YS)) : null, LN = MP && MP.map(offDays);
-  if (MP) { inStreak.clear(); streakFirst.clear(); for (const i of LN[0]) if (LN.every(l => l.has(i))) inStreak.add(i); }
+  if (MP) { inStreak.clear(); streakFirst.clear(); }
   for (const [i, btn] of [...CELLS, ...GHOST]) {
     const bk = holAt(i), cls = i >= FL && !(EN !== null && i > EN) ? ["day"] : ST !== null ? ["day", "bef"] : ["day", i < FL - dowOf(FL) ? "gonew" : "gone"], pd = AC.pay.get(i), pv = pd ? pd.v : undefined, ah = AC.ahead.has(i), ub = UB.get(i);
     if (pd) cls.push("pay"); if (ub) cls.push("useby"); if (ub && ub.lost) cls.push("lose"); if (ah) cls.push("ahead");
@@ -1471,7 +1471,7 @@ function refreshYear() {
     if (at(i).some(e => e.pers)) cls.push("pers");
     if (MP) { for (const c of ["pto", "part", "pre", "ahead", "useby", "lose"]) { const k = cls.indexOf(c); if (k >= 0) cls.splice(k, 1); }   // PTO-592: what belongs to one plan
       if (MP.every(D => D.cls.get(i) === "p")) cls.push("pto"); else if (MP.every(D => D.cls.get(i) === "e")) cls.push("pre");   // PTO in every plan is filled as on one calendar
-      if (MP.some(D => D.AC.ahead.has(i))) cls.push("ahead"); const lost = MP.some(D => D.ubs.some(q => q.i === i)); if (ub || lost) cls.push("useby"); if (lost) cls.push("lose"); if (LN.some(l => l.has(i))) cls.push("pln"); }
+      if (MP.some(D => D.AC.ahead.has(i))) cls.push("ahead"); const lost = MP.some(D => D.ubs.some(q => q.i === i)); if (ub || lost) cls.push("useby"); if (lost) cls.push("lose"); { const t = LN.findIndex(l => l.has(i)); if (t >= 0) cls.push("pln", "ln" + (MP.length - t)); } }
     if (candDays.has(i)) cls.push("cand"); if (selDay === i) cls.push("sel"); if (i === TODAY_I) cls.push("today");   // PTO-332 (Lief, chat 77): option A
     if (!YS.has(yearOf(i))) cls.push("ctx", "yx"); if (SELD.has(i)) cls.push("msel");   // PTO-212: in the selection   // PTO-502 (Lief, chat 102): a lead-in or lead-out day of a year not shown is greyed again (lost at v1.0.d)
     { const v = cls.join(" "); if (btn._c !== v) { btn._c = v; btn.className = v; } }
@@ -1494,14 +1494,21 @@ function refreshYear() {
 // The days a plan has off in a run of three or more, where its break line runs on its own: its breaks, a holiday's long weekend, and any other such run
 function offDays(D) { const o = new Set(), add = (a, b) => { for (let k = a; k <= b; k++) o.add(k); }; let a = null; for (const x of [...D.brk, ...D.free]) add(x.a, x.b);
   for (const [i, c] of [...D.cls, [null, "w"]]) if (c !== "w") a ??= i; else if (a !== null) { const z = i === null ? Math.max(...D.cls.keys()) : i - 1; if (z - a > 1) add(a, z); a = null; } return o; }
-// PTO-592 (Lief, chat 114): the lines under the days, the green break line and a line a plan. Each is one piece from the first to the last of its days in a week's row, laid over
+// PTO-592 (Lief, chat 114): the lines under the days: the green break line with one plan on, a line a plan with several. Each is one piece from the first to the last of its days in a week's row, laid over
 // the month's grid (its cells and the gaps between them), so nothing cuts it from day to day. --k: the days it spans; --x: the plan's place from the bottom
 function calLines(green, MP, LN) { const FL = floorI(), SI = showI(), day = i => CELLS.has(i) || GHOST.has(i), bef = i => ST !== null && (i < FL || (EN !== null && i > EN)), sets = [[green, "brkl", ""], ...(MP || []).map((D, x) => [LN[x], "planl", `--lc:var(--pl${D.k});--x:${MP.length - 1 - x};`])];
   MONTHS.forEach((M, x) => { const g = $("m" + x).querySelector(".grid"), w0 = M.start - dowOf(M.start), end = M.start + M.len, cut = Math.max(0, SI < end ? Math.floor((SI - dowOf(SI) - w0) / 7) : 0); let v = "";
     const from = M.m === 0 && dowOf(M.start) ? M.start - 1 : M.start, to = M.m === 11 && dowOf(end) ? end : end - 1;   // the greyed day at a year's end stands in the row too
     for (const [on, c, st] of sets) for (let i = from; i <= to; i++) { if (!on.has(i) || !day(i) || (ST === null && i < FL)) continue; const a = i; while (i < to && dowOf(i) !== 6 && on.has(i + 1) && day(i + 1) && bef(i + 1) === bef(a)) i++;
       const k = i - a + 1, d = dowOf(a) + 1; v += `<i class="${c}${bef(a) ? " bef" : ""}" style="${st}--k:${k};grid-area:${Math.floor((a - w0) / 7) + 1 - cut}/${d}/span 1/span ${k}"></i>`; }
-    if (g._ln !== v) { g._ln = v; let e = g.querySelector(":scope > .clines"); if (!e) { e = document.createElement("div"); e.className = "clines"; e.setAttribute("aria-hidden", "true"); g.append(e); } e.innerHTML = v; } }); }
+    if (g._ln !== v) { g._ln = v; let e = g.querySelector(":scope > .clines"); if (!e) { e = document.createElement("div"); e.className = "clines"; e.setAttribute("aria-hidden", "true"); g.append(e); } e.innerHTML = v; } }); calFit(); }
+// The lines' size, from the day's: 7px with 5px between, in Month up to 11px and 7px as the day grows; thinner where they would reach the date. Then the names that clear a day's highest line
+function calFit() { if (!CAL_MP) return; const c = [...CELLS.values()].find(b => b.offsetHeight > 0 && !b.classList.contains("gone")); if (!c) return;
+  const y = $("year"), N = CAL_MP.length, H = c.offsetHeight, t = c.querySelector(".top"), room = H - 3 - t.offsetTop - t.offsetHeight, lb = room < 45 ? 2 : 3, cl = (lo, v, hi) => Math.max(lo, Math.min(v, hi)); let w = 7, g = 5;
+  if (moOn()) { w = cl(7, (H - 50) * .17, 11); g = cl(5, (H - 50) * .11, 7); } const f = Math.min(1, (room - lb) / (N * w + (N - 1) * g)); w *= f; g *= f;
+  for (const [k, v] of [["--ln", w], ["--lg", g], ["--lb", lb]]) y.style.setProperty(k, v.toFixed(2) + "px");
+  for (let h = 1; h <= 4; h++) y.dataset["f" + h] = cl(0, Math.floor((room - lb - h * w - (h - 1) * g - 3) / 14.2), 2); }
+new ResizeObserver(calFit).observe($("year"));
 // The plans shown, a chip each (on or off; the last one on stays), and each plan's figures for the first year shown: its name shows it alone
 function paintCmp(MP) { const h = $("cmph"); if (!MP) { if (!h.hidden) { h.hidden = true; h.innerHTML = ""; h._v = ""; } return; }
   const chips = SCN.list.map((L, k) => { const on = SCN.on.has(k), nm = esc(scnName(k)); return `<button type="button" data-k="${k}" aria-pressed="${on}" style="--lc:var(--pl${k})" title="${on ? `Turn ${nm} off` : `Turn ${nm} on too`}"><s></s>${nm}</button>`; }).join("");

@@ -93,7 +93,7 @@ One cell, many marks. Each mark has one meaning and one place (UX invariant 3).
 | Blue fill | Employer holiday | `.day.legal` |
 | Ink fill, "PTO" top right | PTO day | `.day.pto` |
 | Teal outline and teal tint (`--pre`, a colour no other mark uses), "PTO" top right | Pre-approved PTO ("Pre-existing" until v0.6.q): already approved, not part of the request (v0.6.m) | `.day.pre` |
-| Green line, bottom edge: one piece across a break's days in a week's row, gaps included, flush with the cells' bottom edge, its two ends swept up (PTO-131, PTO-277; laid over the month's grid since v2.1.41, PTO-592). With several plans on, only where every plan shown has the days off | Part of a break | `.brkl` in `.clines`; `.day.str` |
+| Green line, bottom edge: one piece across a break's days in a week's row, gaps included, flush with the cells' bottom edge, its two ends swept up (PTO-131, PTO-277; laid over the month's grid since v2.1.41, PTO-592). Not drawn with several plans on (chat 114) | Part of a break | `.brkl` in `.clines`; `.day.str` |
 | Green badge, bottom left ("3d") | First day of a break, with its length | `.badge` |
 | Dashed green outline; on the selected day the amber is drawn as a ring round it (v0.8.b, PTO-207) | A break on offer, under the pointer; on the Timeline round each run of its days (PTO-437) | `.day.cand`, `.tlcand` |
 | Amber outline | The selected day | `.day.sel` |
@@ -102,7 +102,7 @@ One cell, many marks. Each mark has one meaning and one place (UX invariant 3).
 | Red inset ring | PTO ahead of accrual | `.day.ahead` |
 | Money bag, and a one-line band across the middle | Payday, and the balance on it | `.pbag`, `.pchip` |
 | Icons, then dots, in the top row after the date and the money bag (the dots stood at the foot of the day until v2.1.41, PTO-592); name lines under it | Events on the day | `.ics`, `.dots`, `.lbl` |
-| A solid line a plan, in the plans' order, over the green line, in the plan's color (`--pl0` to `--pl3`); one piece across the days wherever that plan's own green line would run. 6px with 4px between; in Month up to 9px with 6px, as the day grows (PTO-592, v2.1.41) | Several plans on the calendar; a day PTO in every plan takes the PTO fill, a payday keeps its bag without the balance, the last day to use the carryover its red ring | `.planl` in `.clines`, `calLines()`, `body.cmany` |
+| A solid line a plan, in the plans' order, 3px over the day's bottom edge, in the plan's color (`--pl0` to `--pl3`); one piece across the days wherever that plan's own green line would run. 7px with 5px between; in Month up to 11px with 7px, as the day grows; thinner where they would reach the date (four plans in the small cells about 6px with 4px), and a name gives way to a line that would cross it (`calFit()`). The day is the same size with one plan or several (PTO-592, v2.1.42) | Several plans on the calendar; a day PTO in every plan takes the PTO fill, a payday keeps its bag without the balance, the last day to use the carryover its red ring | `.planl` in `.clines`, `calLines()`, `body.cmany` |
 
 The bottom of the cell is reserved for the break marks, every icon and dot is in its top row. The middle is the payday band.
 
