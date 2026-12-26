@@ -862,3 +862,5 @@ Storage: `SCN_KEY` is `pto-planner.plans.v2`, with no year in it. In memory a pl
 **v2.1.46 (chat 115, PTO-608 to PTO-610).** `applyScenario(d, stay)`: with `stay` a start date is not brought into view. `scnGo` passes it while the Timeline shows and sets `TL.stay`, so the next `tlSync` draws in place (`tlAgain`) though the range changed (`tlShow` before, and `startShow` scrolled to the start date). Reset All applies the defaults with the plan's own `start` and leaves `YS` alone. `#h-calc` is fixed text. The Timeline's right click goes to the Cal of the track pressed before Day Status opens.
 
 **v2.1.47 (chat 115, PTO-611).** The box PTO Results reads Maxxed Out (`#h-calc`, `#p-calc` unchanged).
+
+**v2.1.48 (chat 115, PTO-613).** Reset All Plans: `#menu-rall`, `#rallwin`, `scnResetAll()`; it writes the store itself, as `openTake` does, since `scnWrite` takes the other plans back from storage.
