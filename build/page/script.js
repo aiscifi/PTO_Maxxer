@@ -2509,7 +2509,7 @@ $("calc-hr").addEventListener("click", () => openReq("hr")); $("calc-me").addEve
 // ---------- PTO-048 (Lief, chats 90 and 91): the Timeline, in the calendar's pane ----------
 // It draws what the plan already holds and changes nothing: segments(), bankAt, at(), balance() and accrual(). One plan is one track (tlData, tlTrack), so
 // Compare (PTO-040) can stack the tracks of several plans on the same days. The view runs from three months across the window to the whole year.
-const TL = { y: null, ys: "", a: 0, b: 0, P: 0, view: "3", r: null, mx: null, go: null, q: 0 };   // ys the years the calendar showed at the last draw; go a day to bring into view after the next one; y the year; a, b the first and last day drawn; P pixels a day; r the day the line stands on; mx the mouse over the year
+const TL = { y: null, ys: "", a: 0, b: 0, P: 0, view: "3", r: null, mx: null, go: null, q: 0, stay: false };   // ys the years the calendar showed at the last draw; go a day to bring into view after the next one; stay: the next one keeps the days in their place whatever changed; y the year; a, b the first and last day drawn; P pixels a day; r the day the line stands on; mx the mouse over the year
 const TLF = { b: "700 13px ", d: "400 12px " }, tlCv = document.createElement("canvas").getContext("2d"), tlW = (f, x) => { tlCv.font = f + getComputedStyle(document.body).fontFamily; return Math.ceil(tlCv.measureText(x).width); };
 // What a day is, by name: a holiday, an event at Official or On Planner, a reminder, Blackout Dates, a part day. Nothing is written under the line (Lief, chat 92): the
 // day's own cell is marked, and the plan's line of figures names the day the reading line stands on. m: a mark in the upper half of the cell, for a date that is no day off.
@@ -2706,7 +2706,7 @@ function tlAgain() { const v = $("tl-view"), day = TL.a + (v.scrollLeft + TL.vw 
 // PTO-456 (Lief, chat 94): the Timeline has no year pills. PTO-460 (Lief, chat 95): it runs over the whole Range, from today or the starting date.
 const tlYears = () => { const l = liveYears(), k = YEARS.filter(y => YS.has(y) && l.includes(y)); return k.length ? k : [l[0]]; }, tlYear = () => tlYears()[0];
 function tlSync() { if (!TLON || TL.q) return; TL.q = requestAnimationFrame(() => { TL.q = 0; if (!TLON) return; const l = tlYears(), k = l.join() + "/" + showI() + "/" + ST + "/" + EN, g = TL.go; TL.go = null; const fresh = TL.y === null || k !== TL.ys; TL.ys = k; TL.y = l[0]; TL.z = l[l.length - 1];
-  if (fresh) tlShow(); else tlAgain();
+  if (fresh && !TL.stay) tlShow(); else tlAgain(); TL.stay = false;
   if (g !== null && g >= TL.y0 && g < TL.y1) { TL.mx = null; TL.swipe = false; TL.r = g; const v = $("tl-view"); v.scrollTo({ left: TL.X(g) + TL.P / 2 - v.clientWidth / 2, behavior: "smooth" }); tlRead(); } }); }
 // PTO-048 (Lief, chat 91): the header's toggle. The Timeline takes the calendar's pane (on a phone the Calendar tab, which reads Timeline); the page opens on the calendar.
 function setView(tl) { const m = document.querySelector(".main"); if (tl && YRON) yrOff(); if (tl !== TLON) { if (tl) TL.top = YR.top ?? m.scrollTop; YR.top = null; TLON = tl; hrPopShut(); scnMulti(); $("key-b").getAttribute("aria-expanded") === "true" && $("key-b").click();
@@ -2804,7 +2804,7 @@ new MutationObserver(() => requestAnimationFrame(czMark)).observe($("year"), { c
   v.addEventListener("mousedown", ev => { if (ev.shiftKey || ev.ctrlKey || ev.metaKey) ev.preventDefault(); });
   // PTO-212 (Lief, chat 102): a right click (a press and hold on a phone) on a day of the Timeline opens Day Status there, the line put on that day
   v.addEventListener("contextmenu", ev => { if (onBar(ev)) return; const i = Math.min(TL.y1 - 1, Math.max(TL.y0, TL.a + Math.floor((v.scrollLeft + px(ev)) / TL.P))); if (!pickable(i)) return;
-    ev.preventDefault(); TL.r = i; tlRead(); dsOpen(i, { left: ev.clientX, right: ev.clientX, top: ev.clientY, bottom: ev.clientY }, ev.pointerType === "touch" || TL.swipe); });
+    ev.preventDefault(); const k = +(ev.target.closest?.("section[data-k]")?.dataset.k ?? SCN.cur); if (k !== SCN.cur) { scnKeep(); scnGo(k); } TL.r = i; tlRead(); dsOpen(i, { left: ev.clientX, right: ev.clientX, top: ev.clientY, bottom: ev.clientY }, ev.pointerType === "touch" || TL.swipe); });
   v.addEventListener("keydown", ev => { const k = ev.key; if (ev.ctrlKey || ev.metaKey || ev.altKey) return; if (k === "+" || k === "=") { ev.preventDefault(); return tlStep(1); } if (k === "-") { ev.preventDefault(); return tlStep(-1); } if (k === "Enter" || k === " ") { if (ev.target !== v) return; ev.preventDefault(); return TL.Ds.length > 1 ? undefined : tlPick(); }
     const st = { ArrowRight: 1, ArrowLeft: -1, PageDown: 30, PageUp: -30, Home: -999, End: 999 }[k]; if (!st) return; ev.preventDefault(); TL.mx = null; TL.swipe = false; TL.r = Math.min(TL.y1 - 1, Math.max(TL.y0, TL.r + st)); const x = TL.X(TL.r); if (x < v.scrollLeft + 24 || x > v.scrollLeft + v.clientWidth - 24) tlTo(TL.r); tlRead(); });
   let was = ""; new ResizeObserver(() => { const k = v.clientWidth + "x" + v.clientHeight; if (k === was) return; was = k; if (TLON && TL.y !== null && v.clientWidth) tlSync(); }).observe(v); }   // the window, the left pane's edge, its handle
@@ -3734,10 +3734,10 @@ function startOld(sd, num, hu) {
   const P = payDays(y), past = P.length ? P.filter(p => p <= ST).length / P.length : 0, had = b === null ? balIn(y, "carry") + g * past : b / un("bal"), to = q === null ? g * (1 - past) : q / un("per"), gr = past < 1 ? to / (1 - past) : 0;
   S.bal[y] = had - gr * past >= 0 ? { grant: r2(gr), carry: r2(had - gr * past) } : { grant: r2(had + to), carry: null };
 }
-function applyScenario(d) {
+function applyScenario(d, stay) {   // stay: the view keeps its place (a start date is brought into view otherwise)
   scnApply(d); AUTOUNDO = null;
   candDays = new Set();
-  viewYears(ST !== null ? rngFrom() : [...YS]); selDay = homeDay(); PGL.clear(); KEEP.clear(); prune(); renderStart(); renderSchedule(); ptoChanged(); filtersChanged(); requestAnimationFrame(startShow);
+  viewYears(ST !== null ? rngFrom() : [...YS]); selDay = homeDay(); PGL.clear(); KEEP.clear(); prune(); renderStart(); renderSchedule(); ptoChanged(); filtersChanged(); if (!stay) requestAnimationFrame(startShow);
 }
 const scnSerial = () => JSON.stringify({ v: 2, years: YEARS, cur: SCN.cur, on: [...SCN.on].sort(), theme: ROOT.dataset.theme || null, list: SCN.list.map(L => ({ ...L, data: scnOut(L.data) })) });
 const scnAt = o => { SCN.cur = Number.isInteger(o.cur) && SCN.list[o.cur] ? o.cur : 0; SCN.on = new Set([SCN.cur, ...(Array.isArray(o.on) ? o.on.filter(k => Number.isInteger(k) && SCN.list[k]) : [])]); };   // which plan is worked on, and which are on
@@ -3801,7 +3801,7 @@ function scnShow(k) {   // one plan alone
   if (k === SCN.cur && SCN.on.size === 1) return;
   scnKeep(); SCN.on = new Set([k]); if (k !== SCN.cur) scnGo(k); scnKeep(); tlSync(); if (!TLON) refreshYear();
 }
-function scnGo(k) { SCN.cur = k; try { applyScenario(SCN.list[k].data); } catch (e) { applyScenario(null); } }
+function scnGo(k) { SCN.cur = k; TL.stay = TLON; try { applyScenario(SCN.list[k].data, TLON); } catch (e) { applyScenario(null, TLON); } }   // PTO-610 (Lief, chat 115): on the Timeline the days hold their place when the page takes another Cal, whatever its range
 function scnFlip(k) {   // a plan on or off; the last one on stays
   scnKeep(); if (!SCN.on.has(k)) SCN.on.add(k); else if (SCN.on.size > 1) { SCN.on.delete(k); if (k === SCN.cur) scnGo(Math.min(...SCN.on)); }
   scnKeep(); tlSync(); if (!TLON) refreshYear();
@@ -3813,7 +3813,7 @@ function scnMulti() {
   const m = scnMany(), was = document.body.classList.contains("multi"), t = `${["", "", "Two", "Three", "Four"][SCN.on.size] || ""} Cals are on, so what belongs to one Cal is off here. Select a Cal\u2019s name ${TLON ? "in the Timeline" : "above the months"} to show it alone.`;
   document.body.classList.toggle("multi", m); for (const e of [...$("strip").children, ...$("lpane").querySelectorAll(":scope > .skip, :scope > .pane[data-p='max'] > :not(#p-max), #p-max > :not(#views)")]) e.inert = m;   // PTO-470: the views stay live, the way out of the Timeline. PTO-483 (Lief, chat 97): so does the Events tab; a step there is the plan the page works on
   $("multi-p").hidden = !m; $("multi-p").textContent = m ? t : ""; for (const id of ["strip", "p-max"]) if (m) $(id).title = t; else $(id).removeAttribute("title");   // PTO-597 (Lief, chat 114): the left pane says it on a hover, as the settings row (a box over its cards until v2.1.43)
-  $("h-calc").textContent = "PTO Results" + (SCN.on.size > 1 ? ` \u00b7 ${scnName(SCN.cur)}` : "");
+  
   { const c = $("scn-copy"), two = SCN.on.size > 1; c.disabled = two; c.title = two ? "Copy works with one Cal on" : `Copy ${scnName(SCN.cur)} into another Cal`; }
   if (was && !m) ptoChanged();   // the cards are drawn again on the plan the page works on
   if (calMany() !== CAL_ON) { CAL_ON = calMany(); document.body.classList.toggle("cmany", CAL_ON); if (!TLON) refreshYear(); }   // PTO-592: the Timeline redraws the calendar on the way back (setView)
@@ -3854,11 +3854,11 @@ $("pr-pl").addEventListener("click", ev => {
 });
 $("scn-copy").addEventListener("click", () => scnArm(!SCN.arm));
 // PTO-393 (Lief, chat 84): Reset All on PTO Results' title line puts every value in the tool back as the page opens: the plan
-// showing takes the defaults and the Calendar View years go back to the first year. The other plans
-// and the theme stay. A second press confirms, as PTO Days' Reset; only one of the Resets is armed at a time.
+// showing takes the defaults. The dates the calendar shows stay as they are, a Custom Range too (PTO-608, Lief, chat 115; the first year
+// until v2.1.45), as do the other plans and the theme. A second press confirms, as PTO Days' Reset; only one of the Resets is armed at a time.
 $("calcdef").addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); const c = ev.currentTarget;
   if (!c.dataset.arm) { disarmSugClr(); c.dataset.arm = 1; c.textContent = "Confirm"; c.setAttribute("aria-label", "Confirm putting every value back to its default"); c.t = setTimeout(disarmSugClr, 6000); return; }
-  disarmSugClr(); YS.clear(); YS.add(Y0()); rngKeep(); SCN.list[SCN.cur].data = null; SCN.list[SCN.cur].name = null; applyScenario(null); scnKeep(); });
+  disarmSugClr(); const start = { ...S.start }; SCN.list[SCN.cur].data = null; SCN.list[SCN.cur].name = null; applyScenario(start.d ? { ...JSON.parse(SCN_DEFAULT), start } : null, true); scnKeep(); });
 document.addEventListener("click", ev => { if (SCN.arm && !ev.target.closest("#pr-pl")) scnArm(false); });
 document.addEventListener("keydown", ev => { if (ev.key === "Escape") { if (SCN.arm) scnArm(false); } });
 // PTO-113 (Lief, chat 65): Save as (the menu) writes the plans, which of them are on and the theme (what this browser keeps) to
