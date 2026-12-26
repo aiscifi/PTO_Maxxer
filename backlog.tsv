@@ -5,14 +5,12 @@ PTO-410	Planner	2.1	13	Open	v2_3_features	Auto Maxxer: a Reset; picking a strate
 PTO-576	UX	2.1		Open	v2_3_features	Theme queue: Lief's eight photographs (his, CC0) for processing, titles to come; eleven candidates from the theme categories for his pick (docs/theme-queue.tsv)							
 PTO-579	UX	2.1		Open	v2_3_features	Themes: Jacksonville removed; Lief's four photographs as light themes; four links checked (StockSnap night city CC0, waiting on its full file; Duk Ling, Statue of Liberty, Beekman declined on license); portrait pictures for the portrait year view and print (proposed)							
 PTO-583	UX	2.1		Open	v2_3_features	Print window: no Artwork button; the print follows the theme selected at that moment				Lief, chat 111 (given under PTO-150)	G3 Sharing and output		
-PTO-590	UX	2.1		Open	v2_3_features	Your Schedule: larger day pills (mockups)				Lief, chat 111	G6 Interaction		
-PTO-591	UX	2.1		Open	v2_3_features	Your Schedule: day pills as standard on/off toggles (mockup)				Lief, chat 111	G6 Interaction		
-PTO-592	UX	2.1		Open	v2_3_features	Calendar: several plans at once, in place of Compare (mockup)				Lief, chat 111	G6 Interaction		
 PTO-595	UX	2.1		Open	v2_3_features	Calendar zoom: the - and + beside the month's PTO count read as if they change the PTO days				Lief, chat 114			
+PTO-596	Planner	2.1		Open	v2_3_features	Several plans at once, one item: the calendar's plan lines and the one-letter day pills (both live, his check), a second person's plan opened as an overlay, and Auto Maxxer for several plans				Lief, chat 114: merges PTO-590, 591, 592, 432, 343, 439; the details are in this row's decision file	G3 Sharing and output		
+PTO-597	UX	2.1		Open	v2_3_features	The Plan title and buttons: reposition and restructure them (Plans shown above the calendar, the plans' names and buttons in Compare and the Timeline)				Lief, chat 114; with PTO-596	G6 Interaction		
 PTO-034	Release	2.2		Open	v2_3_features	PWA / TWA packaging	Low-Med	Medium	R7	Native rewrite not warranted	G8 Platform	Medium	Low-Med
 PTO-216	UX	2.2		Open	v2_3_features	Personal Reminders: a preloaded set of custom icons to choose from when adding a reminder day (cake for a birthday, heart for an anniversary, and the like)				Lief, chat 50	G6 Interaction	Low-Med	Low-Med
 PTO-342	Planner	2.2		Open	v2_3_features	Check a trip: a typed first and last day, its PTO cost and days off, one click to take it; with PTO-212				Chat 75 project review (docs/reviews/project-review-1.0.md), F4. Lief, chat 75: added. Lief, chat 83: depends on PTO-212 and PTO-213 (right click and long press)	G6 Interaction	Med-High	Low-Med
-PTO-432	Calendar	2.2		Open	v2_3_features	The calendar shows several plans at the same time				Lief, chat 91	G3 Sharing and output		
 PTO-573	Planner	2.2		Open	v2_3_features	Random Holidays: ten random non-novelty suggestions from the event catalog, from different categories; pick one and see the events near it in place and time, then build a PTO plan around the chosen items; also user-directed (a place, such as Tennessee: what happens where and when in it and nearby states)				Lief, chat 109: new v2.2 feature	G2 Planner model		
 PTO-031	Release	2.3P		Open	v2_3_features	SEO package (robots, sitemap, JSON-LD, static FAQ, llms.txt)	High if published	Medium	R3	What AI engines can read and quote			
 PTO-503	Release	2.3P		Open	v2_3_features	Best-days-to-take-off pages: static HTML plans for 2027 and 2028 generated from Auto-plan (Federal, Bank first; each state later), linking to the planner	High	Medium		Awareness plan, chat 100; scope (Federal+Bank or all states) is Lief's call			
@@ -31,7 +29,6 @@ PTO-257	Calendar	2.5		Open	v2_3_features	Dated curation rows (date, undate) and 
 PTO-366	Maintenance	2.5		Open	v2_3_features	PTO-122 E: one link checker - every event URL opened, the verified date written, a broken page flagged; at each build and on a schedule				Lief, chat 78: segment E. Used by C and F	G4 Rollover and data upkeep	Med-High	Low-Med
 PTO-368	Maintenance	2.5		Open	v2_3_features	PTO-122 F: recurring agent for events whose date changes and for the 50 state sources; reports a broken source (was PTO-042, 215, 218)				Lief, chat 78: segment F. Moving dates, yearly proclamations, state legislative data	G4 Rollover and data upkeep	Med-High	Medium
 PTO-496	Release	2.5		Open	v2_3_features	About names the MIT License without the repository link until the repository opens (PTO-122)	Medium	Low		Chat 98 review, section 5; R1 of chat 75			
-PTO-509	Release	2.5		Open	v2_3_features	Copycat watch: a scheduled search for sites re-hosting PTO Maxxer or its catalog, beside the data upkeep; findings reported, takedowns only on Lief's word	Medium	Low		With PTO-366 (link checker) and PTO-368			
 PTO-122	Calendar	2.6	1	Open	v2_3_features	Event provenance: origin search (done), license column (held), attribution list by source in Sources and Notes (PTO-156 merged), calendarr terms and DATA-SOURCES.md (PTO-026 merged)	High	High		Added by Lief, chat 20. Umbrella for the 0.7 data effort: re-source every entry independently of calendarr.	G5 Event catalog content	High	High
 PTO-043	Calendar	2.6		Open	v2_3_features	Calendar-display features (local table, more sources, per-holiday pages)	Low now; per-holiday pages a later search asset	High	C18		G5 Event catalog content	Low	High
 PTO-173	Calendar	2.6		Open	v2_3_features	Iconography for each subcategory, enabling promotion from Tier 4 to Tier 3	Medium	Medium		Lief, chat 36 close	G5 Event catalog content	Low-Med	Medium
@@ -51,7 +48,6 @@ PTO-373	Export	2.6		Open	v2_3_features	Download all event data
 PTO-499	Calendar	2.6		Open	v2_3_features	Other events with several dates a year (PTO-383's record): moon-like events, monthly one-state events (Buddy Check Day, Buddy Check 22) and 64 events whose states keep different dates, each split by date or by state, or dropped							
 PTO-508	Release	2.6		Open	v2_3_features	Best-dates pages, continued: refined, and widened to spiritual, sports and astronomy dates and others as chosen	Medium	Medium		Lief, chat 100: ongoing from PTO-503, fully refined in 2.6			
 PTO-544	Calendar	2.6		Open	v2_3_features	Extreme tide events (King Tides and the like) for the US and Canada in the events table, shown by the user's location where one is given, as any other event				Lief, chat 106 (PTO-522 claim 3)			
-PTO-510	Release	2.7		Open	v2_3_features	Copyright Office registration (if appropriate)	Low	Low		Lief, chat 100; Claude's view: not worth it while he will never sue (registration's main use is a lawsuit)			
 PTO-037	Planner	2.8		Open	v2_3_features	Holidays by Country / State / Region	Medium (bank) / High (public)	Medium	C4	Held at 2.0 by Lief, chat 6: non-US use of the tool is non-trivial.	G1 Localization	Medium	Medium
 PTO-046	Calendar	2.8		Open	v2_3_features	Regional holidays beyond US and Canada	Low	Medium	S5	date-holidays has the data; deferred in chat 2	G1 Localization	Low	Medium
 PTO-049	Release	2.8		Open	v2_3_features	Additional languages	Low	High	C15	US bank niche	G1 Localization	Low	High
@@ -62,10 +58,8 @@ PTO-123	Calendar	2.8		Open	v2_3_features	Non-US countries, part 1: Canada and Me
 PTO-160	Calendar	2.8		Open	v2_3_features	Non-US countries, part 2: outside North America, country by country	Medium	High		Split from PTO-123 by Lief, chat 34	G1 Localization	Low-Med	High
 PTO-176	Calendar	2.8		Open	v2_3_features	Regional tag on events and subcategories; tiers and sport subcategories by country	Medium	High		Lief, chat 37; comment before implementing	G1 Localization	Medium	Med-High
 PTO-398	UX	2.8		Open	v2_3_features	Country holidays: each country's national public holidays from date-holidays for the Country field (Canada first), the State / Province field for provinces and regions (Quebec), measured for page size before building; split from PTO-386							
-PTO-036	Export	2.9	9	Open	v2_3_features	Share link encoding the plan	Medium	Medium	C14c	Also unlocks plan comparison.	G3 Sharing and output	Medium	Medium
-PTO-439	Planner	2.9	11	Open	v2_3_features	Auto Maxxer aware of several plans at once, chosen from the left pane or within the Timeline				Lief, chat 92; with PTO-433 and 040	G3 Sharing and output		
+PTO-036	Export	2.9	9	Open	v2_3_features	Share link encoding the plan, with social icons (Facebook, Twitter, Instagram, TikTok, Share, and the like)	Medium	Medium	C14c	Also unlocks plan comparison.	G3 Sharing and output	Medium	Medium
 PTO-302	UX	2.9		Open	v2_3_features	Account: review the options, if any (an account for the plans, save and restore, a login); the menu entry removed v0.8.65				Lief, chats 58 and 65 (PTO-266, PTO-113)	G8 Platform	Low	Low
-PTO-343	Planner	2.9		Open	v2_3_features	A second person's plan shown under one's own: a plans file opened as an overlay; with PTO-036				Chat 75 project review (docs/reviews/project-review-1.0.md), F5. Lief, chat 75: added	G3 Sharing and output	Medium	Med-High
 PTO-353	Planner	2.9		Open	v2_3_features	Plan with friends: several people collaborate on one PTO plan in real time				Lief, chat 78, a possible paid function. Real time needs a server: reverses nothing-leaves-the-browser. Overlaps PTO-343, PTO-036	G3 Sharing and output	Medium	High
 PTO-354	Export	3.0		Open	v3	API / MCP support: the engine and catalog callable by other tools and AI assistants				Lief, chat 78, a possible paid function	G8 Platform	Low-Med	Medium
 PTO-355	Planner	3.0		Open	v3	HR system integrations: balances, accrual and holiday calendars read from, and requests sent to, HR platforms				Lief, chat 78, a possible paid function. Sends data out: reverses nothing-leaves-the-browser	G8 Platform	Medium	High
@@ -590,12 +584,20 @@ PTO-586	UX	2.1		Done	closed	Print window: no summary over the Detailed Plan				L
 PTO-587	UX	2.1		Done	closed	Print window: no Copy except on HR Request (Detailed Plan and the calendar)				Lief, chat 111	G6 Interaction		
 PTO-588	UX	2.1		Done	closed	Calendar view: the hovered month's blue outline is clipped at the pane's top left				Lief, chat 111	G6 Interaction		
 PTO-589	UX	2.1		Done	closed	Grouped breaks: the band's title and labels crowd its left edge				Lief, chat 111	G6 Interaction		
+PTO-590	UX	2.1		Merged	closed	Your Schedule: larger day pills (mockups)				Merged into PTO-596 (Lief, chat 114)	G6 Interaction		
+PTO-591	UX	2.1		Merged	closed	Your Schedule: day pills as standard on/off toggles (mockup)				Merged into PTO-596 (Lief, chat 114)	G6 Interaction		
+PTO-592	UX	2.1		Merged	closed	Calendar: several plans at once, in place of Compare (mockup)				Merged into PTO-596 (Lief, chat 114)	G6 Interaction		
 PTO-593	UX	2.1		Done	closed	Detailed Plan: a month with no PTO takes its label, a green point on the line and a divider between the entries, with a little space				Lief, chat 113	G3 Sharing and output		
 PTO-594	UX	2.1		Done	closed	Events: Catalog and Day Details, the click-through state label reads PTO, not Planner				Lief, chat 113	G3 Sharing and output		
+PTO-432	Calendar	2.2		Merged	closed	The calendar shows several plans at the same time				Merged into PTO-596 (Lief, chat 114)	G3 Sharing and output		
 PTO-507	Release	2.3P		Done	closed	Blog: a Blog entry in the menu and a /blog section on ptomaxxer.com that holds the content pages (PTO-503 first)	High	Medium		Lief, chat 100: 'Add a Blog to the menu.'			
 PTO-512	Release	2.3P		Done	closed	Blog: an introductory post on the genesis of PTO Maxxer that graciously acknowledges the similar sites	High	Low		Lief, chat 100: now			
 PTO-562	Release	2.3P		Done	closed	Blog and FAQ layout for readers and search: a blog index of post boxes (cards) or a list; the FAQ as its own page or inside a Help / quick reference (PTO-299)				Lief, chat 107	G7 Onboarding, accessibility and look		
 PTO-436	UX	2.5		Merged	closed	How to mark an event as 'important'				Merged into PTO-435, Lief chat 106	G6 Interaction		
+PTO-509	Release	2.5		Rejected	closed	Copycat watch: a scheduled search for sites re-hosting PTO Maxxer or its catalog, beside the data upkeep; findings reported, takedowns only on Lief's word	Medium	Low		Abandoned (Lief, chat 114)			
+PTO-510	Release	2.7		Rejected	closed	Copyright Office registration (if appropriate)	Low	Low		Abandoned (Lief, chat 114)			
+PTO-439	Planner	2.9	11	Merged	closed	Auto Maxxer aware of several plans at once, chosen from the left pane or within the Timeline				Merged into PTO-596 (Lief, chat 114)	G3 Sharing and output		
+PTO-343	Planner	2.9		Merged	closed	A second person's plan shown under one's own: a plans file opened as an overlay; with PTO-036				Merged into PTO-596 (Lief, chat 114)	G3 Sharing and output	Medium	Med-High
 PTO-X01	Planner	-		Rejected	closed	Import personal dates from Google Contacts / Calendar			C12b	Lief, chat 6.			
 PTO-X02	Export	-		Rejected	closed	CSV download of the request			C14b	Lief, chat 6.			
 PTO-X03	Release	-		Rejected	closed	Usefulness test with 3-5 coworkers			R12	Lief, chat 6			
