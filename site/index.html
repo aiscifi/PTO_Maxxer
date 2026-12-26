@@ -823,7 +823,7 @@ body:not(.xp) .day.part .ics, body:not(.xp) .day.part .pbag { display: none; }
 /* PTO-132: pre-existing PTO, entered under the starting date */
 /* a change of starting date that would remove something waits for a second click */
 .start-ask { display: flex; align-items: center; gap: 8px; margin-top: 8px; } .start-ask[hidden] { display: none; }
-.opens { margin: 4px 0; font-size: 14px; } .opens:empty { display: none; }
+.opens { margin: 4px 0; font-size: 14px; } .opens + .opens { margin-top: 10px; } .rallf { justify-content: flex-end; } .btn.warn { background: var(--warn); border-color: var(--warn); color: var(--surface); } .opens:empty { display: none; }
 .start-ask span { flex: 1 1 auto; font-size: 12px; font-weight: 600; color: var(--warn); }
 .start-ask .btn { flex: none; background: var(--warn); border-color: var(--warn); color: var(--surface); }
 /* its own colour, a teal no other mark uses, bright enough to read at a glance in both themes (Lief, chat 30) */
@@ -1489,6 +1489,7 @@ body.basic .prow, .prow[hidden] { display: none; }
           <button type="button" role="menuitem" data-span="12" aria-haspopup="dialog" title="The calendar, the year on a page">Calendar: 12 Months</button>
         </div>
         <button type="button" role="menuitem" id="menu-exp" aria-haspopup="dialog" title="Your breaks as a calendar file">Export</button>
+        <button type="button" role="menuitem" id="menu-rall" aria-haspopup="dialog" title="Put all four plans back to their defaults; a window asks first">Reset All Plans</button>   <!-- PTO-613 (Lief, chat 115) -->
         <!-- PTO-563 (Lief, chat 107): four groups: the plan; the site's pages; Theme and Planned Features; Ko-fi last. Help (PTO-299) will be a group after the first. One list until v2.1.s -->
         <div class="msep" role="separator"></div>
         <button type="button" role="menuitem" id="menu-blog" data-href="https://ptomaxxer.com/blog" title="The PTO Maxxer blog">Blog</button><button type="button" role="menuitem" id="menu-faq" data-href="https://ptomaxxer.com/faq" title="Questions and answers about PTO Maxxer">FAQ</button>   <!-- PTO-507 (Lief, chat 101): the blog at ptomaxxer.com/blog, below Buy me a Coffee; same tab on the site (plans are kept after every change), a new tab only inside a frame -->
@@ -1774,6 +1775,16 @@ body.basic .prow, .prow[hidden] { display: none; }
         <p class="opens" id="open-say" role="status"></p>
   </div>
 </dialog>
+<!-- PTO-613 (Lief, chat 115): Reset All Plans asks here before it clears the four plans -->
+<dialog class="win wn" id="rallwin" aria-labelledby="rallwin-h" aria-describedby="rall-t">
+  <div class="win-h"><h2 id="rallwin-h">Reset All Plans</h2><button class="win-x" type="button" aria-label="Close">×</button></div>
+  <div class="win-b" id="rall-t">
+        <p class="opens">All four plans go back to their defaults: PTO days, settings, holidays, events, reminders and names.</p>
+        <p class="opens"><b id="rall-in"></b></p>
+        <p class="opens">The dates shown and the theme stay. This cannot be undone. To keep a copy, choose Save in the menu first.</p>
+  </div>
+  <div class="win-f rallf"><button type="button" class="btn" id="rall-no" autofocus>Cancel</button><button type="button" class="btn warn" id="rall-ok">Reset All Plans</button></div>
+</dialog>
 <!-- PTO-113 (Lief, chat 66): Export holds the calendar files; View and Reset are gone; the summary and the cards moved to the Print window -->
 <dialog class="win wn" id="expwin" aria-labelledby="expwin-h">
   <div class="win-h"><h2 id="expwin-h">Export</h2><button class="win-x" type="button" aria-label="Close">×</button></div>
@@ -1816,7 +1827,7 @@ const META={"years": [2027, 2028, 2029], "leadIn": {"i": -1, "name": "New Year's
 // PTO-009: three scenarios and the theme are kept in this browser's localStorage. Nothing leaves the browser.
 // Several years in a row (META.years); day numbers count from Jan 1 of the first. Lead-in day before, lead-out days after: view only.
 // PTO-205: the publish label, written in by build/scripts/assemble.py from PTO_LABEL (tools/publish-prep). A build without one, the page test included, reads "dev".
-const BUILD_RAW = "v2.1.47", BUILD = BUILD_RAW[0] === "/" ? "dev" : BUILD_RAW;   // PTO-346: not shown on the page; publish-prep and tools/deploy check the label here
+const BUILD_RAW = "v2.1.48", BUILD = BUILD_RAW[0] === "/" ? "dev" : BUILD_RAW;   // PTO-346: not shown on the page; publish-prep and tools/deploy check the label here
 const YEARS = META.years, YEAR = YEARS[0], YLAST = YEARS[YEARS.length - 1];
 // PTO-451 (Lief, chat 95): no field here is a login or a card. Each carries the marks LastPass, 1Password, Bitwarden and Dashlane read as "leave alone" (the template's fields carry them in the markup)
 function noFill(i) { i.autocomplete = "off"; i.setAttribute("data-lpignore", "true"); i.setAttribute("data-1p-ignore", ""); i.setAttribute("data-bwignore", ""); i.setAttribute("data-form-type", "other"); return i; }
@@ -3050,6 +3061,8 @@ addEventListener("resize", fixTops); $("p-cats").addEventListener("toggle", fixT
   for (const b of $("menu-print-s").querySelectorAll("button")) b.addEventListener("click", () => { shut(); const s = b.dataset.span; if (s) { PRN.span = +s; openReq("cal"); } else openReq(b.dataset.k); });
   { const w = $("openwin"); w.querySelector(".win-x").addEventListener("click", () => w.close());   // PTO-604: Open's question and messages (in the Compare window until v2.1.44)
     w.addEventListener("click", ev => { if (ev.target === w) w.close(); }); w.addEventListener("close", () => $("menu-b").focus()); }
+  menu("menu-rall", win("rallwin"), () => { scnKeep(); const l = SCN.list.map((L, k) => L.data ? scnName(k) : "").filter(Boolean); $("rall-in").textContent = l.length ? `In use now: ${l.join(", ")}.` : "No plan is in use now."; });
+  $("rall-no").addEventListener("click", () => $("rallwin").close()); $("rall-ok").addEventListener("click", () => { $("rallwin").close(); scnResetAll(); });
 }
 function renderTree() {
   for (const k of [...TOPSET.keys()]) if (!OPEN.has(k)) TOPSET.delete(k);   // a closed list regroups when it opens again
@@ -5672,6 +5685,10 @@ $("scn-copy").addEventListener("click", () => scnArm(!SCN.arm));
 $("calcdef").addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); const c = ev.currentTarget;
   if (!c.dataset.arm) { disarmSugClr(); c.dataset.arm = 1; c.textContent = "Confirm"; c.setAttribute("aria-label", "Confirm putting every value back to its default"); c.t = setTimeout(disarmSugClr, 6000); return; }
   disarmSugClr(); const start = { ...S.start }; SCN.list[SCN.cur].data = null; SCN.list[SCN.cur].name = null; applyScenario(start.d ? { ...JSON.parse(SCN_DEFAULT), start } : null, true); scnKeep(); });
+// PTO-613 (Lief, chat 115): Reset All Plans (the menu, after its window): the four plans as the page opens, names too, the first one on alone. The dates shown stay, as with Reset All (PTO-608), and the theme
+function scnResetAll() { clearTimeout(scnT); if (SCN.arm) scnArm(false); const start = { ...S.start }; SCN.list.forEach(L => { L.name = L.data = L.sum = null; }); SCN.cur = 0; SCN.on = new Set([0]); TL.stay = TLON;
+  applyScenario(start.d ? { ...JSON.parse(SCN_DEFAULT), start } : null, true); const L = SCN.list[0], d = snapshot(); if (JSON.stringify(d) !== SCN_DEFAULT) { L.data = d; L.sum = planSum(); }
+  scnMulti(); SCN.last = scnMine(); try { localStorage.setItem(SCN_KEY, scnSerial()); } catch (e) {} }   // not scnWrite: it would take the other plans back from storage
 document.addEventListener("click", ev => { if (SCN.arm && !ev.target.closest("#pr-pl")) scnArm(false); });
 document.addEventListener("keydown", ev => { if (ev.key === "Escape") { if (SCN.arm) scnArm(false); } });
 // PTO-113 (Lief, chat 65): Save as (the menu) writes the plans, which of them are on and the theme (what this browser keeps) to
