@@ -1192,7 +1192,7 @@ body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.
 @media screen and (max-width: 900px) { body.multi .strip, body.multi #sdots { display: none; } .multin.mph:not([hidden]) { display: block; margin: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); } }
 @media (max-width: 900px) { .tlh { padding: 8px 12px; gap: 8px; } .tldn { order: 9; flex: 1 0 100%; } .tlh .ypills { gap: 4px; } .tlh .ypills button { padding-inline: 9px; } }
 /* ---- PTO-388 (Lief, chat 84): the settings row, and Country in the header ---- */
-/* The row: PTO Days, Your Schedule, Employer Holidays and PTO Results (PTO Calculations until v2.0.27), four boxes of one height under the header, across both
+/* The row: PTO Days, Your Schedule, Employer Holidays and Maxxed Out (PTO Results until v2.1.46, PTO-611), four boxes of one height under the header, across both
    panes. A box keeps its height: a second or third year (PTO Days' groups, Employer Holidays' year lines) scrolls inside it, so with
    2028 added only its divider line and year show under 2027. Below 1200px the row scrolls sideways, a box at a time. */
 :root { --sh: 144px; }   /* PTO-390 (Lief, chat 85): two weeks and Other Shifts fit without a scroll (124px until v2.0.d). 162px under 1400px from v2.0.t to v2.0.u, while the holidays title took two lines (PTO-419) */
@@ -1204,7 +1204,7 @@ body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.
 .strip .mgrp .myr { margin-top: 6px; padding-top: 4px; line-height: 1.2; }   /* the next year's line and year, as compact as they can be */
 .strip .pkgs { margin-top: 8px; } .strip .calcp { margin: 8px 0 0; }   /* PTO-400: the pills' foot level with the folds' */
 .strip #legal { max-height: none; overflow: visible; padding-right: 0; margin-top: 0; }
-/* PTO Results: three figures across, each label under its figure */
+/* Maxxed Out: three figures across, each label under its figure */
 .strip #sumpd { margin-top: 8px; min-height: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px 8px; padding: 6px 4px; text-align: center; }   /* PTO-395: 4px at the sides (8px until v2.0.l): the group outline takes 20px; the note keeps two lines from 1420px */
 .strip #sumpd .st { flex-direction: column; align-items: center; gap: 0; }
 .strip #sumpd .l { font-size: 12px; line-height: 1.2; }
@@ -1438,7 +1438,7 @@ body.basic .prow, .prow[hidden] { display: none; }
 <div class="wrap">
   <header class="mast">
     <div class="brand"><h1 id="title"><a href="/" id="title-a" title="Reload the page">PTO Maxxer</a></h1>
-      <!-- PTO-434 (Lief, chat 94): Basic and Advanced. The page opens in Basic; the choice is kept in this browser. Basic shows the plan's core: PTO Balance with Auto Maxxer under it, the days not worked, the holiday list, PTO Results and the calendar of the window's first year -->
+      <!-- PTO-434 (Lief, chat 94): Basic and Advanced. The page opens in Basic; the choice is kept in this browser. Basic shows the plan's core: PTO Balance with Auto Maxxer under it, the days not worked, the holiday list, Maxxed Out and the calendar of the window's first year -->
       <div class="vtog mtog" id="mtog" role="group" aria-label="Mode"><button type="button" id="md-b" data-w="Basic" aria-pressed="true" title="The plan's core on one screen: your PTO, Auto Maxxer, your days off, holidays and the calendar">Basic</button><button type="button" id="md-a" data-w="Advanced" aria-pressed="false" title="Everything: carryover, accruals, hours, other shifts, states, events, reminders, the Timeline and Compare"><span>Advanced</span><span class="advn" id="adv-n" role="status" hidden>Settings In Use</span></button></div>   <!-- PTO-312 (Lief, chat 103): Basic's calendar span, beside the mode -->
       </div>   <!-- PTO-346 (chat 73): no version label on the page -->
     <!-- PTO-388 (Lief, chat 84): Country in the header; the state field left it for Employer Holidays at PTO-415 -->
@@ -1463,7 +1463,7 @@ body.basic .prow, .prow[hidden] { display: none; }
         <div class="menu-l" role="menu" aria-label="Menu">
         <button type="button" role="menuitem" id="menu-save" aria-haspopup="dialog" title="Save your four plans and the theme to a file">Save</button>   <!-- PTO-523 (Lief, chat 101): Save As reads Save -->
         <button type="button" role="menuitem" id="menu-open" aria-haspopup="dialog" title="Open plans saved to a file; they replace the plans here">Open</button>
-        <button type="button" role="menuitem" id="menu-print" aria-expanded="false" aria-controls="menu-print-s" title="Print the detailed plan or the calendar">Print</button>   <!-- PTO-543 (Lief, chats 106, 109 and 110): a submenu under it (row 42, .msub); HR Request left it at v2.1.28 (it prints from PTO Results); the full-year calendar only from PTO-400 (chat 87) until v2.1.y -->
+        <button type="button" role="menuitem" id="menu-print" aria-expanded="false" aria-controls="menu-print-s" title="Print the detailed plan or the calendar">Print</button>   <!-- PTO-543 (Lief, chats 106, 109 and 110): a submenu under it (row 42, .msub); HR Request left it at v2.1.28 (it prints from Maxxed Out); the full-year calendar only from PTO-400 (chat 87) until v2.1.y -->
         <div class="msub" id="menu-print-s" hidden>
           <button type="button" role="menuitem" data-k="me" aria-haspopup="dialog" title="The plan, break by break, with its events">Detailed Plan</button>
           <button type="button" role="menuitem" data-span="1" aria-haspopup="dialog" title="The calendar, a month a page">Calendar: Month</button>
@@ -1519,7 +1519,7 @@ body.basic .prow, .prow[hidden] { display: none; }
   </header>
 
   <!-- PTO-388 (Lief, chat 84): the settings row under the header, across both panes: PTO Days, Your Schedule, Employer Holidays,
-       PTO Results. Each box is one height and scrolls a second or third year inside itself; Other Shifts and each year's
+       Maxxed Out. Each box is one height and scrolls a second or third year inside itself; Other Shifts and each year's
        holidays drop under their box. Below 1200px the row scrolls sideways -->
   <p class="moved" id="moved" role="status" hidden><span id="moved-t"></span><button type="button" class="btn" id="moved-x">OK</button></p>   <!-- PTO-254: once, when the calendar's years have changed since the plans were kept -->
   <div class="strip" id="strip" role="region" aria-label="Your PTO settings">
@@ -1632,7 +1632,7 @@ body.basic .prow, .prow[hidden] { display: none; }
       </details>
       <!-- PTO-388 (Lief, chat 84): out of PTO Days into a box of its own; each figure's label under it -->
       <details class="panel" id="p-calc" open>
-        <summary><h2 class="ph"><span class="pht" data-tip="Your plan's totals: days off, breaks and days off per PTO day. HR Request and Detailed Plan open the plan to copy or print."><span id="h-calc">PTO Results</span></span><span class="sctl phr"><button type="button" class="sdef" id="calcdef" title="Reset All: put every value in the tool back to its default (this Cal only; the dates shown, the other Cals and the theme stay)">Reset All</button></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht" data-tip="Your plan's totals: days off, breaks and days off per PTO day. HR Request and Detailed Plan open the plan to copy or print."><span id="h-calc">Maxxed Out</span></span><span class="sctl phr"><button type="button" class="sdef" id="calcdef" title="Reset All: put every value in the tool back to its default (this Cal only; the dates shown, the other Cals and the theme stay)">Reset All</button></span></h2></summary>
         <div class="sumline sumbtn" id="sumpd"></div>   <!-- PTO-320 (Lief, chat 68): the summary of PTO Request Details. PTO-414 (Lief, chat 87): not clickable; the pills open Detailed Plan (Event Plan until v2.0.37) and HR Request (a click opened Event Plan until v2.0.q) -->
         <div class="pkgs calcp" role="group" aria-label="Print"><button type="button" id="calc-hr" aria-haspopup="dialog" title="The request to send HR, to copy or print">HR Request</button><button type="button" id="calc-me" aria-haspopup="dialog" title="Each break: its dates, its PTO days and its events, to copy or print">Detailed Plan</button></div>   <!-- PTO-400 (Lief, chat 87): out of the Print menu -->
       </details>
