@@ -5,11 +5,11 @@ PTO-410	Planner	2.1	13	Open	v2_3_features	Auto Maxxer: a Reset; picking a strate
 PTO-576	UX	2.1		Open	v2_3_features	Theme queue: Lief's eight photographs (his, CC0) for processing, titles to come; eleven candidates from the theme categories for his pick (docs/theme-queue.tsv)							
 PTO-579	UX	2.1		Open	v2_3_features	Themes: Jacksonville removed; Lief's four photographs as light themes; four links checked (StockSnap night city CC0, waiting on its full file; Duk Ling, Statue of Liberty, Beekman declined on license); portrait pictures for the portrait year view and print (proposed)							
 PTO-583	UX	2.1		Open	v2_3_features	Print window: no Artwork button; the print follows the theme selected at that moment				Lief, chat 111 (given under PTO-150)	G3 Sharing and output		
-PTO-600	UX	2.1		Open	v2_3_features	The Option title: let the user change it directly in the row?				Lief, chat 114; recorded, not built	G6 Interaction		
-PTO-601	UX	2.1		Open	v2_3_features	Timeline: the PTO days left and the kind of day stand at the foot of the vertical line in each option, the kind of day last, level with the foot of the bars				Lief, chat 114; recorded, not built	G6 Interaction		
-PTO-602	UX	2.1		Open	v2_3_features	Calendar and Timeline zoom: the - and + take the application's other button styles				Lief, chat 114; recorded, not built; with PTO-595	G6 Interaction		
-PTO-603	UX	2.1		Open	v2_3_features	Option row: more room between the options and the date with its events				Lief, chat 114; recorded, not built; with PTO-597	G6 Interaction		
-PTO-604	UX	2.1		Open	v2_3_features	Header: Compare removed; how or if Copy to moves into the Option row				Lief, chat 114; recorded, not built; with PTO-600	G6 Interaction		
+PTO-608	Planner	2.1		Open	v2_3_features	Reset All keeps the dates the calendar shows				Lief, chat 115	G6 Interaction		
+PTO-609	UX	2.1		Open	v2_3_features	PTO Results: no Cal name in the title while several Cals are on				Lief, chat 115	G6 Interaction		
+PTO-610	UX	2.1		Open	v2_3_features	Timeline: a day changed by a click leaves the days in their place				Lief, chat 115	G6 Interaction		
+PTO-611	UX	2.1		Open	v2_3_features	A better, snazzier name for PTO Results				Lief, chat 115; names proposed, waits on his pick	G6 Interaction		
+PTO-612	UX	2.1		Open	v2_3_features	The settings row's titles centered?				Lief, chat 115; mocked up, Claude advises against, waits on his word	G6 Interaction		
 PTO-034	Release	2.2		Open	v2_3_features	PWA / TWA packaging	Low-Med	Medium	R7	Native rewrite not warranted	G8 Platform	Medium	Low-Med
 PTO-216	UX	2.2		Open	v2_3_features	Personal Reminders: a preloaded set of custom icons to choose from when adding a reminder day (cake for a birthday, heart for an anniversary, and the like)				Lief, chat 50	G6 Interaction	Low-Med	Low-Med
 PTO-342	Planner	2.2		Open	v2_3_features	Check a trip: a typed first and last day, its PTO cost and days off, one click to take it; with PTO-212				Chat 75 project review (docs/reviews/project-review-1.0.md), F4. Lief, chat 75: added. Lief, chat 83: depends on PTO-212 and PTO-213 (right click and long press)	G6 Interaction	Med-High	Low-Med
@@ -65,7 +65,6 @@ PTO-398	UX	2.8		Open	v2_3_features	Country holidays: each country's national pub
 PTO-036	Export	2.9	9	Open	v2_3_features	Share link encoding the plan, with social icons (Facebook, Twitter, Instagram, TikTok, Share, and the like)	Medium	Medium	C14c	Also unlocks plan comparison.	G3 Sharing and output	Medium	Medium
 PTO-302	UX	2.9		Open	v2_3_features	Account: review the options, if any (an account for the plans, save and restore, a login); the menu entry removed v0.8.65				Lief, chats 58 and 65 (PTO-266, PTO-113)	G8 Platform	Low	Low
 PTO-353	Planner	2.9		Open	v2_3_features	Plan with friends: several people collaborate on one PTO plan in real time				Lief, chat 78, a possible paid function. Real time needs a server: reverses nothing-leaves-the-browser. Overlaps PTO-343, PTO-036	G3 Sharing and output	Medium	High
-PTO-606	Planner	2.9		Open	v2_3_features	A second person's plan shown over one's own: a plans file opened as an overlay; with PTO-036				Out of PTO-596 at its close, chat 115 (was PTO-343)	G3 Sharing and output		
 PTO-354	Export	3.0		Open	v3	API / MCP support: the engine and catalog callable by other tools and AI assistants				Lief, chat 78, a possible paid function	G8 Platform	Low-Med	Medium
 PTO-355	Planner	3.0		Open	v3	HR system integrations: balances, accrual and holiday calendars read from, and requests sent to, HR platforms				Lief, chat 78, a possible paid function. Sends data out: reverses nothing-leaves-the-browser	G8 Platform	Medium	High
 PTO-356	Release	3.0		Open	v3	Employer edition: a company's holiday calendar, blackout dates, accrual and carryover rules and logo, shipped as configuration inside the page; licensed per company				Lief, chat 78: monetization idea 1. The one idea with a buyer holding a budget. Needs PTO-086, 038, 340, 050	G9 Monetization	High	High
@@ -599,6 +598,11 @@ PTO-596	Planner	2.1		Done	closed	Several plans at once, one item: the calendar's
 PTO-597	UX	2.1		Done	closed	The Plan title and buttons: reposition and restructure them (Plans shown above the calendar, the plans' names and buttons in Compare and the Timeline)				Lief, chat 114; with PTO-596	G6 Interaction		
 PTO-598	UX	2.1		Done	closed	Header: Range reads Year, its box fits its dates; a second click on Custom Range shuts the window and leaves the dates as they were				Lief, chat 114	G6 Interaction		
 PTO-599	UX	2.1		Done	closed	Timeline: the hand moves it sideways only; no vertical scroll bar where the plans on fit				Lief, chat 114	G6 Interaction		
+PTO-600	UX	2.1		Done	closed	The Option title: let the user change it directly in the row?				Lief, chat 114; recorded, not built	G6 Interaction		
+PTO-601	UX	2.1		Done	closed	Timeline: the PTO days left and the kind of day stand at the foot of the vertical line in each option, the kind of day last, level with the foot of the bars				Lief, chat 114; recorded, not built	G6 Interaction		
+PTO-602	UX	2.1		Done	closed	Calendar and Timeline zoom: the - and + take the application's other button styles				Lief, chat 114; recorded, not built; with PTO-595	G6 Interaction		
+PTO-603	UX	2.1		Done	closed	Option row: more room between the options and the date with its events				Lief, chat 114; recorded, not built; with PTO-597	G6 Interaction		
+PTO-604	UX	2.1		Done	closed	Header: Compare removed; how or if Copy to moves into the Option row				Lief, chat 114; recorded, not built; with PTO-600	G6 Interaction		
 PTO-432	Calendar	2.2		Merged	closed	The calendar shows several plans at the same time				Merged into PTO-596 (Lief, chat 114)	G3 Sharing and output		
 PTO-507	Release	2.3P		Done	closed	Blog: a Blog entry in the menu and a /blog section on ptomaxxer.com that holds the content pages (PTO-503 first)	High	Medium		Lief, chat 100: 'Add a Blog to the menu.'			
 PTO-512	Release	2.3P		Done	closed	Blog: an introductory post on the genesis of PTO Maxxer that graciously acknowledges the similar sites	High	Low		Lief, chat 100: now			
@@ -608,6 +612,7 @@ PTO-509	Release	2.5		Rejected	closed	Copycat watch: a scheduled search for sites
 PTO-510	Release	2.7		Rejected	closed	Copyright Office registration (if appropriate)	Low	Low		Abandoned (Lief, chat 114)			
 PTO-439	Planner	2.9	11	Merged	closed	Auto Maxxer aware of several plans at once, chosen from the left pane or within the Timeline				Merged into PTO-596 (Lief, chat 114)	G3 Sharing and output		
 PTO-343	Planner	2.9		Merged	closed	A second person's plan shown under one's own: a plans file opened as an overlay; with PTO-036				Merged into PTO-596 (Lief, chat 114)	G3 Sharing and output	Medium	Med-High
+PTO-606	Planner	2.9		Rejected	closed	A second person's plan shown over one's own: a plans file opened as an overlay; with PTO-036				Out of PTO-596 at its close, chat 115 (was PTO-343)	G3 Sharing and output		
 PTO-X01	Planner	-		Rejected	closed	Import personal dates from Google Contacts / Calendar			C12b	Lief, chat 6.			
 PTO-X02	Export	-		Rejected	closed	CSV download of the request			C14b	Lief, chat 6.			
 PTO-X03	Release	-		Rejected	closed	Usefulness test with 3-5 coworkers			R12	Lief, chat 6			
