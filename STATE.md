@@ -11,14 +11,14 @@ One at a time in `build/page/`; `orient` shows which row is in progress.
    his photo site's hosts. Lightning is done (v2.1.58).
 2. PTO-607: shared breaks of several Cals, on the branch `pto-607`; it joins the page only after his review.
 
-PTO-626, 620 and 622 (v2.1.56) and PTO-410 with the Bar look he chose (v2.1.57) are built and wait on his check. PTO-299 (Help) follows
+PTO-620 and 622 (v2.1.56), and PTO-410 and 626 with his seven visual changes (v2.1.59), are built and wait on his check. PTO-299 (Help) follows
 PTO-410.
 
 ## Held on his word
 
 - Chat 101 of the original project: paused until he says go, which depends on progress here.
 - Promotion (2.3P posts, press, notes): the site is not ready for general promotion. The tagline is approved.
-- A deploy: v2.1.55 to v2.1.58 wait on his check first, unless he says to deploy now.
+- A deploy: v2.1.55 to v2.1.59 wait on his check first, unless he says to deploy now.
 - PTO-356 to 360 (monetization) wait for 3.0.
 
 ## The artifact
