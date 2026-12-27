@@ -38,10 +38,17 @@ function fed(y) {
       o.credit = t.credit;   // PTO-561: About is the site page now; its credit is checked below, in the page pages.py writes
       $("theme").click(); if (B.classList.contains("art")) o.f.push("still shown in the other mode"); if ($("theme-dk").hidden) o.f.push("no note in the other mode"); $("theme").click();
       out.push(o); }
+    // PTO-626: a color theme (colors.tsv) has a tile and a row for each mode, holds in both, takes a picture theme's place, and every text reads on its ground at 4.5:1
+    const rgb = v => { const c = document.createElement("canvas").getContext("2d"); c.fillStyle = v; c.fillRect(0, 0, 1, 1); return [...c.getImageData(0, 0, 1, 1).data].slice(0, 3); }, lum = v => { const [r, g, b] = rgb(v).map(x => { x /= 255; return x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; }, con = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
+    for (const id of new Set((META.colors || []).map(p => p.id))) { const o = { id, f: [], credit: "" }; setArt((META.themes || [])[0]?.id); setArt(id); if (B.classList.contains("art")) o.f.push("the picture theme is still on");
+      for (const m of ["light", "dark"]) { modeTo(m); const p = META.colors.find(p => p.id === id && p.mode === m); if (!p) { o.f.push(`no ${m} row`); continue; } if (!document.querySelector(`#theme-g [data-id="${id}"][data-m="${m}"][aria-checked="true"]`)) o.f.push(`its ${m} tile is not the chosen one`);
+        const v = k => getComputedStyle(ROOT).getPropertyValue("--" + k).trim(); for (const k in p) if (!["id", "name", "mode"].includes(k) && v(k.replace(/_/g, "-")).toLowerCase() !== p[k].toLowerCase()) o.f.push(`${m}: --${k} is not ${p[k]}`);
+        for (const [a, b] of [["ink", "bg"], ["ink", "surface"], ["ink", "off"], ["muted", "bg"], ["muted", "surface"], ["muted", "off"], ["pto_ink", "pto"], ["legal_ink", "c_legal"], ["onb", "streak"], ["focus", "surface"], ["focus", "bg"], ["warn", "surface"]]) if (con(p[a], p[b]) < 4.5) o.f.push(`${m}: ${a} on ${b} is ${con(p[a], p[b]).toFixed(2)}:1`); }
+      out.push(o); }
     setArt(null); return out; });
   for (const o of th) for (const f of o.f) F.push(`theme ${o.id}: ${f}`);
   { const ab = require("path").join(__dirname, "../../build/static/about.html"), fs = require("fs"), esc = x => x.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;");
-    if (fs.existsSync(ab)) { const a = fs.readFileSync(ab, "utf8"); for (const o of th) if (!a.includes(esc(o.credit))) F.push(`theme ${o.id}: /about does not credit it`); } }   // PTO-561 (chat 107): build/build.sh writes it
+    if (fs.existsSync(ab)) { const a = fs.readFileSync(ab, "utf8"); for (const o of th) if (o.credit && !a.includes(esc(o.credit))) F.push(`theme ${o.id}: /about does not credit it`); } }   // PTO-561 (chat 107): build/build.sh writes it
   for (const e of p.errors) F.push("page error: " + e);
   await H.close();
   const s = `${((Date.now() - t0) / 1000).toFixed(0)}s`;
