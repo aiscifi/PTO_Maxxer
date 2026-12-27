@@ -43,7 +43,8 @@ ground, not a text color: text in it takes `--ink` under a color theme.
    Landscape (wider than 1.25:1) with open space for the grid; nothing violent or graphic.
 2. **Rows.** `themes.tsv`: id, name, kind, mode, caption (a short title), title (the full one), the three file names (`theme-<id>.webp`, `-full`, `-thumb`), position,
    paper, credit, source, license. `theme_prep.tsv`: the image's address, crop (x0 y0 x1 y1 in its pixels, empty for all of it),
-   sat 0.75 to 0.8, fade `auto`, the same paper, 1800 and 62, 900 and 35 to 40, thumb `full`, rebuild `yes`.
+   sat 0.75 to 0.8, fade `auto`, the same paper, 1800 and 62, 2400 and about 62 (900 and 35 to 40 until v2.1.60; `theme-prep full <id>` remakes
+   Image's picture alone), thumb `full`, rebuild `yes`.
    Paper: a light theme's is near the picture's ground, lightened; a dark theme's near its darkest sky.
    Keep a dark paper near neutral: `derive` scales each color's saturation by the paper's, so a reddish near-black
    (#040000) turns the ink pink (PTO-578).
