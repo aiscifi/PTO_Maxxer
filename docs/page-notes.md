@@ -866,3 +866,5 @@ Storage: `SCN_KEY` is `pto-planner.plans.v2`, with no year in it. In memory a pl
 **v2.1.48 (chat 115, PTO-613).** Reset All Plans: `#menu-rall`, `#rallwin`, `scnResetAll()`; it writes the store itself, as `openTake` does, since `scnWrite` takes the other plans back from storage.
 
 **v2.1.49 (chat 116, PTO-410, PTO-614).** `addDays(a, b, has)` is the days off PTO adds to a run and `boost(add, pto)` its percent; they replace `mult` and `multTxt` everywhere. In `autoPlan`, `offer`'s `gain` counts the same way against the days off as they stand, `AUTO_WK` charges a week-length break for its PTO days and `AUTO_LEN` breaks a tie for the longer break. `AUTO_BAL` stays 3000: under a day off, weeks stood 5 days apart. `#h-calc` reads PTO Boost. The test's `boost` field replaces `ratio`; I3 counts it from the calendar as drawn.
+
+**v2.1.50 (chat 116, PTO-616).** `foldSay` keeps the label it last wrote (`e._h`) and writes only a change: rewriting it on a box's blur replaced the label between the press and the release, and Chrome sent no click.
