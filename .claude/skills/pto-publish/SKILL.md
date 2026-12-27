@@ -10,7 +10,7 @@ names the next label. Promotion rows (2.3P) publish as `v2.3.x`.
 
 1. Everything is committed and the working tree is clean. A feature commit carries `build/` and its `decisions/PTO-NNN.md`, and
    sets its row to `Built` (`pto set PTO-NNN status=Built`): live, waiting on Lief's check.
-2. `tools/publish-prep <label>`. It builds with the label written into the page, writes `/home/claude/pto_publish/index.html`,
+2. `sh tools/publish-prep <label>`. It builds with the label written into the page, writes `/home/claude/pto_publish/index.html`,
    restores the tree and prints the sha256. If it stops because the build changed tracked files (new event ids), commit them
    and run it again.
    It first runs every rule of `docs/ui-review.md` (about two minutes).
@@ -19,7 +19,7 @@ names the next label. Promotion rows (2.3P) publish as `v2.3.x`.
 4. `get_artifact` with the slug in `STATE.md`: note the live version id and the `read` value. `list_files`. Then
    `publish_files(slug, base_version, files=[{as: "index.html", path: "/home/claude/pto_publish/index.html"}, and one
    {as: "themes/<file>", path: "/home/claude/pto_publish/themes/<file>"} for each theme file], label, mode: "replace")`,
-   with `shared_live` when `read` is not `owner`, and `artifact_title` when it is `public` (PTO-532: the themes' pictures are files beside the page).
+   with `shared_live` when `read` is not `owner`, and `artifact_title` when it is `public` (only `index.html`, without `mode`, where no theme file changed; if the client will not attach from there, copy the folder beside the clone) (PTO-532: the themes' pictures are files beside the page).
 5. `list_files` again: its sha256 for `index.html` and for each `themes/` file must equal the ones from step 2. That is the
    proof the live page is the committed code.
 6. `python3 tools/pto tag <label> --artifact <new version id>` writes the ledger line in `publishes.tsv` and commits it.
