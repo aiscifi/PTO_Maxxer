@@ -1006,7 +1006,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .cflt { flex: none; display: flex; height: 32px; box-sizing: border-box; margin: 0 0 2px; border: 1px solid var(--field); border-radius: var(--r); background: var(--surface); overflow: hidden; container-type: inline-size; }
 .cflt button { flex: 1 1 auto; min-width: 0; border: 0; border-left: 1px solid var(--field); padding: 0 5px; background: none; font: 700 12px var(--f-body); color: var(--muted); white-space: nowrap; cursor: pointer; } .cflt button:first-child { border-left: 0; }
 .cflt button:hover { background: var(--bg); color: var(--ink); } .cflt button[aria-pressed="true"] { background: var(--pick); color: var(--ink); } .cflt button:focus-visible { outline-offset: -2px; }
-.cflt i { display: inline-block; min-width: 2ch; margin-left: 4px; font: 600 11px var(--f-data); text-align: left; } @container (max-width: 330px) { .cflt i { display: none; } }
+.cflt i { font-style: normal; font-weight: 600; } @container (max-width: 290px) { .cflt i { display: none; } }
 @media screen and (min-width: 901px) {
   .left[data-tab="max"] { overflow: hidden; padding-bottom: 0; scrollbar-gutter: auto; padding-right: 8px; }
   .left[data-tab="max"] #p-max { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
