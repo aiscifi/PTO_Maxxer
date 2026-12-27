@@ -2358,12 +2358,12 @@ function buildAuto() {
       if (p.getAttribute("aria-pressed") === "true") { autoUndo(); return; }   // PTO-284 (Lief, chat 62): deselecting the picked pill is Reset
       autoGo(k); }); st.appendChild(b); }   // PTO-278 (Lief, chat 61): a pill runs Auto-plan
   // PTO-410: the strategy's thermometer, from the shortest breaks to the longest
-  const sr = $("au-s"); sr.max = AUTO_SL.length - 1; $("au-sk").innerHTML = AUTO_SL.slice(1, -1).map((k, i) => `<i style="left:${(i + 1) / (AUTO_SL.length - 1) * 100}%"></i>`).join("");
+  const sr = $("au-s"); sr.max = AUTO_SL.length - 1;
   sr.addEventListener("input", () => { const k = AUTO_SL[+sr.value]; if (k === S.auto.s) return; S.auto.s = k; if (S.auto.k) S.auto.k = k; autoLive(); });
   buildFrame();
   // PTO-291 (Lief, chat 63): a slider a year from 0 to All (every day Auto-plan could use that year), whole days, one length whatever the count
   for (const y of PYS) { const row = document.createElement("div"); row.className = "thr"; row.id = "au-nl" + y;
-    row.innerHTML = `<span class="thl" id="au-nh${y}"></span><span class="thv" id="au-nt${y}"></span><div class="aunt"><div class="aunk" id="au-nk${y}"></div><input type="range" id="au-n${y}" min="0" step="1"></div>`; n.appendChild(row);
+    row.innerHTML = `<span class="thl" id="au-nh${y}"></span><span class="thv" id="au-nt${y}"></span><div class="aunt"><input type="range" id="au-n${y}" min="0" step="1"></div>`; n.appendChild(row);
     const ri = $("au-n" + y); ri.addEventListener("input", () => { S.auto.n[y] = +ri.value >= +ri.max ? null : +ri.value; autoLive(); }); }
 }
 // PTO-410: a thermometer moved while a plan is on makes the plan again, a moment after the last step; with no plan it waits for Generate
@@ -2375,7 +2375,6 @@ const AUTO_SL = ["long", "bal", "week", "ext"];
 const mon3 = m => MNAMES[m].slice(0, 3), frameSay = w => w[1] === 12 ? "All Year" : `${mon3(w[0])} \u2013 ${mon3((w[0] + w[1] - 1) % 12)}`;
 function frameSet(m, n) { n = Math.max(AUTO_MIN, Math.min(12, n)); m = n === 12 ? 0 : ((m % 12) + 12) % 12; if (m === S.auto.w[0] && n === S.auto.w[1]) return; S.auto.w = [m, n]; autoLive(); }
 function buildFrame() { const bar = $("au-w"), ends = [$("au-wa"), $("au-wb")]; let d = null;
-  $("au-wk").innerHTML = Array.from({ length: 11 }, (_, i) => `<i style="left:${(i + 1) / 12 * 100}%"></i>`).join("");
   const at = ev => { const q = bar.getBoundingClientRect(); return (ev.clientX - q.left - 8) / (q.width - 16) * 12; };
   bar.addEventListener("pointerdown", ev => { if (ev.button) return; ev.preventDefault(); let [m, n] = S.auto.w; const x = at(ev), L = m, R = m + n > 12 ? m + n - 12 : m + n, dl = Math.abs(x - L), dr = Math.abs(x - R), px = 12 / (bar.clientWidth - 16);
     let k = Math.min(dl, dr) <= 11 * px ? (dl < dr ? 0 : 1) : 2;
@@ -2395,10 +2394,6 @@ function frameShow() { const [m, n] = S.auto.w, e = m + n, wrap = e > 12, R = wr
   [["au-wa", "First month", m], ["au-wb", "Last month", (e - 1) % 12]].forEach(([id, w, v]) => { const x = $(id); x.setAttribute("aria-label", `Timeframe: ${w.toLowerCase()}`); x.setAttribute("aria-valuenow", v + 1); x.setAttribute("aria-valuetext", MNAMES[v]); }); }
 // All, for the slider: the days left in the year with Auto-plan's own days given back, as Auto-plan counts them when it runs
 const aunMax = y => { const b = balance()[y], mine = [...HOLD.keys()].filter(i => autoTag(i) && pyOf(i) === y), by = byDay(b, y, mine, goneCost), left = netWith(b, -sumOf(mine, goneCost), -by); return Math.max(0, Math.floor(left + autoSeek(y, left, b.exp - b.by + by) + 1e-6)); };
-// PTO-317 (Lief, chat 68): at most five ticks, at a whole step of days: 5 days ticks every day, 10 every 2 days; none at 0
-function aunTicks(y, mx) { const k = $("au-nk" + y); if (+k.dataset.mx === mx) return; k.dataset.mx = mx; k.innerHTML = ""; if (!mx) return;
-  const st = Math.ceil(mx / 5);
-  for (let v = st; v < mx; v += st) k.insertAdjacentHTML("beforeend", `<i style="left:${v / mx * 100}%"></i>`); }
 function renderAuto() {
   const has = autoHas(), A = S.auto, name = AUTO_K.find(x => x[0] === A.s)[1];   // PTO-278: a pill shows picked, and Reset is live, only while Auto-plan days are in the plan
   for (const b of $("au-strat").children) { const on = has && b.dataset.k === A.k; b.setAttribute("aria-pressed", on); b.title = b.dataset.t + (on ? ". Click again to remove the days Auto-plan placed" : ". Click to plan"); }
@@ -2406,8 +2401,8 @@ function renderAuto() {
   frameShow();
   const live = pyOn(); let can = false;
   for (const y of PYS) { const on = live.includes(y); $("au-nl" + y).hidden = !on; if (!on) continue;
-    const ri = $("au-n" + y), mx = aunMax(y), n = A.n[y], v = n === null ? mx : Math.min(n, mx); ri.max = mx; ri.disabled = mx === 0; aunTicks(y, mx); ri.value = v; if (v) can = true;
-    ri.parentNode.style.setProperty("--fr", mx ? v / mx : 0); $("au-nl" + y).classList.toggle("off", ri.disabled);
+    const ri = $("au-n" + y), mx = aunMax(y), n = A.n[y], v = n === null ? mx : Math.min(n, mx); ri.max = mx; ri.disabled = mx === 0; ri.value = v; if (v) can = true;
+    ri.parentNode.style.setProperty("--fr", mx ? v / mx : 0); ri.parentNode.classList.toggle("nil", !v); $("au-nl" + y).classList.toggle("off", ri.disabled);
     $("au-nh" + y).textContent = live.length > 1 ? `Days in ${pyName(y)}` : "Days to Use"; $("au-nt" + y).textContent = !mx ? "None Left" : !v ? "None" : v === mx ? `All ${bal(mx)}` : `${bal(v)} of ${bal(mx)}`;
     ri.title = n === null ? `All the days left in ${pyName(y)}` : `${bal(v)} of ${balAmt(mx)} in ${pyName(y)}`; ri.setAttribute("aria-label", `PTO days for Auto Maxxer to use in ${pyName(y)}`); ri.setAttribute("aria-valuetext", v === mx ? "All" : balAmt(v)); }
   const b = $("aureset"), more = AUTOSEEN.l.length > 0; b.textContent = has ? "Reset" : "Generate"; b.classList.toggle("go", !has); b.disabled = !has && !can;
