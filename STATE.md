@@ -9,14 +9,14 @@ One at a time in `build/page/`; `orient` shows which row is in progress.
 
 1. PTO-607: shared breaks of several Cals, on the branch `pto-607`; it joins the page only after his review.
 
-PTO-620 (v2.1.56), 622 (v2.1.61) and 626 (his seven visual changes validated) wait on his check. PTO-299 (Help) follows
+PTO-620 (v2.1.56), 622 (v2.1.61), 626 (his seven visual changes validated) and 629 (v2.1.62) wait on his check. PTO-299 (Help) follows
 PTO-410, which is done.
 
 ## Held on his word
 
 - Chat 101 of the original project: paused until he says go, which depends on progress here.
 - Promotion (2.3P posts, press, notes): the site is not ready for general promotion. The tagline is approved.
-- A deploy: v2.1.55 to v2.1.61 wait on his check first, unless he says to deploy now.
+- A deploy: v2.1.55 to v2.1.62 wait on his check first, unless he says to deploy now.
 - PTO-356 to 360 (monetization) wait for 3.0.
 
 ## The artifact
@@ -31,8 +31,8 @@ PTO-410, which is done.
    "Christmas Day (observed)" where it is Christmas Eve.
 2. 2029: 81 sports dates are projected, four meteor peaks computed, the Carolinas' Christmas days by pattern, Teaching breaks
    stand-ins. The next rollover is 01/01/2028 (`docs/rollover.md`).
-3. No automated test covers: Month view, themes, Artwork, state days, the Events lists, icons, menus and windows, Blackout's rows,
-   the Resets, the phone's opening pane, accrual, request texts, Timeline drawing, Attributions. Check those by hand.
+3. `ui.js` checks how every state looks and reads, not what it does. No test covers the behavior of: Artwork, state days, the Events
+   lists, windows, Blackout's rows, the Resets, accrual, request texts, Timeline drawing. Check those by hand.
 4. `layout.md`, `public-release.md`, `build.md`, `data-tables.md`, `what-it-is.md` and `competitors.md` in `docs/` date
    from chat 13; correct one when it is next touched. `data-tables.md` lists neither the `auto_*` settings nor the `holiday` rows of
    `icons.tsv`.

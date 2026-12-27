@@ -4,6 +4,7 @@
 #   PTO-022  autoplan.js: the Auto-plan choice
 #   PTO-195  page.js: the page itself in headless Chrome, against docs/pto-rules.md (pinned cases, generated matrix, invariants)
 #   PTO-495  eslint on script.js (tools/tests/eslint.config.mjs), with the page cases
+#   PTO-629  ui.js: every state of the page, on a desktop and a phone, against the rules of look and wording
 #   PTO-494  data-pass.js: the page on the tables as built, when they change
 # A commit that changes the page, its data or the tests runs the named cases of the page test (seconds). Nothing else runs on a commit.
 # The generated sweep is not part of a commit, a publish or any automation (Lief, chats 45 and 46): run it only when he asks.
@@ -28,6 +29,10 @@ if git -C "$top" diff --cached --name-only 2>/dev/null | grep -qE '^(build/page/
   if git -C "$top" diff --cached --name-only 2>/dev/null | grep -qE '^(build/source/|build/scripts/)'; then
     node "$top/tools/tests/data-pass.js" --script "$script" || exit 1
   fi
-  exec node "$top/tools/tests/page.js" --named --script "$script"
+  # PTO-629: the look and the words, on every state of ui-states.js, beside the named cases: plurals, names, title case, cut words, cursors, contrast, alignment (docs/ui-review.md)
+  log="$(mktemp)"; node "$top/tools/tests/ui.js" --at 1440,390 --light --script "$script" >"$log" 2>&1 & ui=$!
+  node "$top/tools/tests/page.js" --named --script "$script"; a=$?
+  wait "$ui"; b=$?; cat "$log"; rm -f "$log"
+  [ "$a" -eq 0 ] && [ "$b" -eq 0 ]; exit
 fi
 exit 0
