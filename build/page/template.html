@@ -548,7 +548,7 @@ div[data-lastpass-root], div[data-lastpass-icon-root] { display: none !important
 .lg { width: 14px; height: 14px; border-radius: 4px; display: inline-block; border: 1px solid var(--line); }
 .lg.off { background: repeating-linear-gradient(135deg, var(--off) 0 4px, var(--off-hatch) 4px 6px); }
 .lg.legal { background: var(--c-legal); border-color: var(--c-legal); }
-.lg.pto { background: var(--pto); border-color: var(--pto); }
+.lg.pto { background: var(--pto); border-color: var(--pto); } .lg.pto.ov { --pto: var(--ovr); border-color: var(--ovr-ed); }
 .lg.str { background: var(--surface); border-bottom: 3px solid var(--streak); }
 .search { position: relative; flex: 1 1 240px; max-width: 380px; }
 .search input { width: 100%; padding: 4px 10px; border: 1px solid var(--field); border-radius: 4px; background: var(--surface); }
@@ -587,7 +587,7 @@ body.mo2 #year { grid-template-columns: repeat(auto-fill, minmax(min(100%, max(v
 .day.legal { background: var(--c-legal); border-color: var(--c-legal); }
 .day.legal .n, .day.legal .lbl { color: var(--legal-ink); }
 .day.pto { background: var(--pto); border-color: var(--pto); }
-.day.pto .n, .day.pto .lbl { color: var(--pto-ink); }
+.day.pto.ov { --pto: var(--ovr); --pto-ink: var(--ovr-on); border-color: var(--ovr-ed); } .day.pto.ov .pbag { color: inherit; } .day.pto .n, .day.pto .lbl { color: var(--pto-ink); }
 .day.pto::after { content: "PTO"; position: absolute; right: 3px; top: 3px; font-family: var(--f-data); font-size: 8px; font-weight: 600; letter-spacing: .06em; color: var(--pto-ink); opacity: .85; }
 /* PTO-277, PTO-592 (Lief, chats 65, 114): a line under a run of days is one piece laid over the month's grid, from its first day to its last in the row, across the gaps; only its two
    ends sweep up. calLines() places it in the grid (--k: the days it spans). The break line lies on the cells' bottom edge;
@@ -1367,7 +1367,7 @@ body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.
 .mast .nbtn + .nbtn { border-left-color: var(--field); }
 /* PTO-629: the settings row's boxes on the same lines: a button at the right ends where the box's content ends, a foot of words stands level with the other boxes' */
 .strip #calcdef:not([data-arm]) { text-align: right; } .strip #aureset:not(.go) { margin-right: -6px; padding-inline: 6px; min-width: 0; } .strip #aureset:not(.go):hover { background: var(--pick); }
-.strip #sumpd { padding-inline: 0; } .strip #p-calc > .calcp { margin-top: auto; justify-content: space-between; } .strip .calcp button { flex: none; min-height: 0; height: 17px; padding-block: 0; line-height: 17px; position: relative; top: 2px; margin-inline: -4px; font-size: 12px; font-weight: 600; }
+.strip #sumpd { padding-inline: 0; } .strip #p-calc > .calcp { margin-top: auto; justify-content: space-between; } .strip .calcp button { flex: none; min-height: 0; height: 17px; padding-block: 0; line-height: 17px; position: relative; top: 0; margin-inline: -4px; font-size: 12px; font-weight: 600; }
 :is(.plist .rep, .plist .ptoadd, .mlist .ptoadd, .node .clr, .node .st, #cat-sel) { font-family: var(--f-body); }   /* words on a button take the page's face; the data face is for figures */
 .legal input[type="checkbox"] { cursor: pointer; } .legal label.before input { cursor: default; }
 .lg.str.free { background: color-mix(in srgb, var(--streak) 26%, var(--surface)); border-color: color-mix(in srgb, var(--streak) 45%, var(--surface)); }
@@ -1381,6 +1381,8 @@ body.basic:not(.multi) #yr-nm { display: none; } body.basic:not(.multi) .yr .tlh
 :root[data-pal] .day:is(.pto, .legal) .pbag { color: currentColor; }   /* a color theme's gold may be dark: on a filled day the bag takes the figure's color */
 @media (max-width: 900px) { body.yron #cal-pl { margin: 6px 12px 0; } body.yron:not(.basic) .czw { top: 48px; } .yr .tlh .tls { margin-left: 0; flex: 1 0 100%; } }   /* the Cals stand over the Year view too */
 @media (max-width: 500px) { .yd { font-size: 10px; } .yd.mk::before { top: 1px; right: 1px; width: 4px; height: 4px; } }
+:root[data-pal] .day.sel:is(.pto, .legal) { --ring: inset 0 0 0 2px var(--surface), 0 0 0 2px var(--sel); }   /* a color theme's ring may be as dark as the day: a light line inside it */
+@media (max-width: 900px) { body.mon1 .day .pchip { top: 19px; } }   /* clear of the 15px figure */
 @media (pointer: coarse) { .win-x, .strip .stclr { min-width: 32px; min-height: 32px; } .strip .mgrp:not(.c4) .mstep { flex-basis: 24px; }
   .strip .fs, #pro-c { position: relative; } :is(.strip .fs, #pro-c, .strip .calcp button)::before { content: ""; position: absolute; inset: -8px -6px; } .sdots button { min-width: 24px; min-height: 24px; } .strip .mlist .mdel { min-width: 28px; min-height: 28px; } 
   .plist :is(.pd, .pn, .x) { min-height: 28px; } .plist .x { min-width: 28px; } #detail .evs .stw, #tree .evs .stw { min-height: 25px; } }
@@ -1750,7 +1752,8 @@ body.basic:not(.multi) #yr-nm { display: none; } body.basic:not(.multi) .yr .tlh
           <div class="legend" aria-label="Legend">
             <span><i class="lg off"></i>Day Off</span>
             <span><i class="lg pto"></i>PTO</span>
-            <span id="lg-part" hidden><i class="lg part"></i>Part-day PTO</span>
+            <span id="lg-ov" hidden><i class="lg pto ov"></i>PTO Over Balance</span>
+            <span id="lg-part" hidden><i class="lg part"></i>Part-Day PTO</span>
             <span id="lg-useby" hidden><i class="lg ubk">3 expire</i>Last day for carryover, some not used</span>
             <span><i class="lg pre"></i>Pre-approved PTO</span>
             <span><i class="lg leave"></i>Blackout</span>

@@ -7,7 +7,7 @@ plural mismatches and inconsistent titles". So a page change passes both steps b
 
 Every state in `tools/tests/ui-states.js` is opened in Chrome and held to 12 rules: singular and plural; a name the page no longer
 uses; title case; words cut or broken; a control covered or past the edge; the pointer; a control without a name or a hover;
-contrast; the settings boxes' alignment; small targets; the typeface on buttons; one name for a submenu at every width.
+contrast; the settings boxes' alignment, their feet included; small targets; the typeface on buttons; one name for a submenu at every width.
 
 - A commit runs it at 1440 and 390 px in light, with the page tests. `tools/publish-prep` runs all of it: four widths, and dark.
 - By hand on the part in work: `node tools/tests/ui.js --only planned,shifts --at 1200`.
