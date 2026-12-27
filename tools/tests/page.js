@@ -139,6 +139,14 @@ const CASES = {
     T.pip(T.card(d("05/31/2027")), "R", 1); const n = PTO.size; ttl(d("05/31/2027")).click(); eq("a title", [hl(), T.md(selDay), PTO.size - n, document.querySelectorAll(".hlb").length > 0], [["05/29/2027", "06/06/2027"], "05/31/2027", 0, true]);
     ttl(d("05/31/2027")).click(); eq("again", hl(), null); ttl(d("05/31/2027")).click(); document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); eq("Escape", hl(), null);
     ttl(d("05/31/2027")).click(); T.click(d("08/11/2027")); eq("a day pressed", hl(), null); return F; },
+  "FT1 (PTO-620) the card filter: Holidays alone at first; Auto Maxxer and Important turn on when the plan uses them; the last one on stays": () => {
+    const all = FLT0, on = () => [...$("cflt").querySelectorAll('[aria-pressed="true"]')].map(b => b.dataset.k || "all").join(), P = k => $("cflt").querySelector(`[data-k="${k}"]`).click(), shown = i => !!T.cardEl(T.card(i)), may = d("05/09/2027");
+    try { FLT0 = ["hol"]; T.reset(); eq("opens on Holidays", [on(), shown(mlk), shown(may)], ["hol", true, false]);
+      P("hol"); eq("the last one on stays", on(), "hol"); T.click(w); eq("a day by hand", [on(), shown(w), shown(may)], ["hol,imp", true, true]); P("imp"); eq("off", [on(), shown(w), shown(mlk)], ["hol", false, true]);
+      T.click(d("03/10/2027")); eq("another day by hand brings it back", on(), "hol,imp"); T.reset(); T.auto("long", 10); eq("Auto Maxxer", on(), "hol,auto");
+      P("hol"); eq("its cards alone", [on(), [...document.querySelectorAll(".sugs .sug")].every(c => c.querySelector(".tag.auto").textContent === "Auto")], ["auto", true]); T.undo(); eq("undone: Holidays again", on(), "hol");
+      P(""); eq("All", [on(), shown(may)], ["all,hol,auto,imp", true]); P(""); eq("All again: Holidays", on(), "hol"); }
+    finally { FLT0 = all; T.reset(); } return F; },
   "N3 (K7) Reset clears every PTO day and its card": () => {
     T.reset(); T.click(w); T.centre(T.card(w)); T.click(d("02/03/2027")); T.clear(); eq("PTO", T.pto(), ""); is("", w, null); is("", d("02/03/2027"), null); inv("");
     return F; },
@@ -247,9 +255,9 @@ const CASES = {
     eq("beside a break of one day", rows(), [`${i} true false`, `${k} true false`]); eq("the box's figures", [...document.querySelectorAll(".sugrun .runh span")].pop().textContent.split(" · ").slice(2), ["1 PTO day + 3 hours", "0%"]);
     for (const x of ["06/01", "06/02", "06/03", "06/04", "06/07"]) T.click(d(x + "/2027")); eq("over the balance", rows(), [`${i} true true`, `${k} true true`]); return F; },
   "Y1 (PTO-340, PTO-460) Prorate PTO: a year's figure typed, what is left of the year from the first day of a Custom Range, all of it after; whole days in Days; not offered and not counted with accruals; a starting date alone changes no figure": () => {
-    T.reset(); const typ = (y, k, v) => { const x = PIN_IN.find(r => r.y === y && r.k === k).inp; x.value = v; x.dispatchEvent(new Event("input")); }, tick = on => { $("pro-c").checked = on; $("pro-c").dispatchEvent(new Event("change")); }, B = y => balance()[y], box = (y, k) => PIN_IN.find(r => r.y === y && r.k === k).inp.value;
+    T.reset(); const typ = (y, k, v) => { const x = PIN_IN.find(r => r.y === y && r.k === k).inp; x.value = v; x.dispatchEvent(new Event("input")); }, tick = on => { if (($("pro-c").getAttribute("aria-pressed") === "true") !== on) $("pro-c").click(); }, B = y => balance()[y], box = (y, k) => PIN_IN.find(r => r.y === y && r.k === k).inp.value;
     viewYears(YEARS); typ(2027, "grant", "20"); eq("whole years", [B(2027).left, B(2028).left, $("pro-row").hidden], [20, 20, true]); startSet("2027-07-15"); eq("a starting date alone", [B(2027).left, box(2027, "grant"), $("pro-row").hidden], [20, "20", false]);
-    tick(true); eq("by calendar days, to a whole day", [B(2027).left, B(2028).left, box(2027, "grant"), $("left2027").textContent, $("pro-t").dataset.tip.endsWith("Now 9 days of 20, from 07/15/27.")], [9, 20, "20", "9", true]); S.hrs.on = true; ptoChanged(); eq("in Hours, to the quarter hour", $("left2027").textContent, "74.5"); S.hrs.on = false; ptoChanged();
+    tick(true); eq("by calendar days, to a whole day", [B(2027).left, B(2028).left, box(2027, "grant"), $("left2027").textContent, $("pro-c").dataset.tip.endsWith("Now 9 days of 20, from 07/15/27.")], [9, 20, "20", "9", true]); S.hrs.on = true; ptoChanged(); eq("in Hours, to the quarter hour", $("left2027").textContent, "74.5"); S.hrs.on = false; ptoChanged();
     typ(2027, "carry", "2"); eq("the carryover is added", [B(2027).left, $("cry2027").textContent], [11, "2"]); T.click(d("08/04/2027")); eq("a day used", [B(2027).left, $("left2027").textContent], [10, "10"]);
     typ(2027, "carry", ""); $("pc-semi").click(); eq("accrued: not offered, the year's paydays bring all of it", [B(2027).left, payRun(2027).n, $("pro-row").hidden, S.pro, !!PYK.pro], [19, 24, true, null, true]); $("pc-semi").click(); eq("and back", [B(2027).left, $("pro-row").hidden], [8, false]);
     const sv = JSON.parse(JSON.stringify(snapshot())); applyScenario(sv); eq("saved and read", [S.pro, B(2027).left], [isoOf(0), 8]); tick(false); eq("off again", B(2027).left, 19); T.reset();
