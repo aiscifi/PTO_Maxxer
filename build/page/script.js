@@ -2006,7 +2006,8 @@ function breakCard(x, segs, B, y) {
   const away = new Set([...own.keys()].filter(i => own.get(i).away)), name = S1.length === 1 && (!away.size || BRKNAME.get(S1[0].a)?.user) ? brkTitle(S1[0]) : S1.length || (act.length && away.size) ? runTitle({ a: x.a, b: x.b, own: away }) : act.length ? act[0].label : x.G[0].label.replace(/ · .*/, "");
   const AT = p.length ? accrual().at : null, past = i => PTO.has(i) && (AT?.get(i)?.v ?? 0) < -1e-6, days = runs.length === 1 ? plural(runs[0][1] - runs[0][0] + 1, "day") : runs.length ? `${runs.map(([a, b]) => b - a + 1).join(" + ")} days` : "", one = runs.length === 1 ? runs[0] : [x.a, x.b];
   const card = el("div", "bk" + (p.length ? "" : act.length ? " fr" : " rest") + (nA ? " auto" : "")); card.setAttribute("role", "group"); card.setAttribute("aria-label", name);
-  const h = el("div", "bkh"), hn = cardTo(name, () => hlTo(x.a, x.b, x.G[0].day)), n1 = el("b", "", days); hn.append(n1); h.append(hn);   // the length ends the title, and wraps with it
+  card.addEventListener("click", ev => { if (!ev.target.closest("button:not(.ttl), input, select, label, a") && getSelection().isCollapsed) hlTo(x.a, x.b, x.G[0].day); });
+  const h = el("div", "bkh"), hn = cardTo(name), n1 = el("b", "", days); hn.append(n1); h.append(hn);   // the length ends the title, and wraps with it
   const hrs = un.reduce((n, i) => n + PART.get(i).h, 0), pre = D.filter(i => PRE.has(i)).length;   // PTO-421: hours not filled are listed and paid for, and are no day off
   const cost = p.length ? plural(p.length, "PTO day") + (hrs ? ` + ${hrTxt(hrs)}` : "") : act.length ? pre ? "" : "No PTO" : "Not taken", hol = !p.length && act.length && D.some(holAt) && !D.some(blkAt), src = p.length || !act.length || hol ? "" : D.some(blkAt) ? "Blackout" : x.G.some(cardMine) ? "" : "Important Date";   // hol: there without a choice of the user's
   const f = el("div", "bkf"), t = el("span", "bkt"), tw = el("span", "", rng(...one, monDay)), tc = el("span", "bkc", cost), ta = el("span", "aut", !nA ? "" : nA === p.length ? "Auto Maxxer" : `${nA} by Auto Maxxer`), th = el("span", "hol", hol ? "Company Holiday" : ""), tp = el("span", "", pre ? `${pre} pre-approved` : "");
@@ -2030,8 +2031,9 @@ function breakCard(x, segs, B, y) {
   const M = x.G.map(G => cardSteps(G, B, say)); x.G.forEach((G, k) => CARDS.set(G.key, { el: card, m: M[k] }));
   w.append(M[0].L, d, M[M.length - 1].R); card.append(h, f, w); for (const i of x.part || []) card.append(partRow(i, y));
   return card; }
-// PTO-619 (Lief, chat 117), A10: a card's title, and a box's, is a button that brings its break to the middle of the calendar and outlines it. It changes nothing else
-function cardTo(text, go) { const b = document.createElement("button"); b.type = "button"; b.className = "ttl"; b.textContent = text; b.title = "Show this break on the calendar"; b.addEventListener("click", go); return b; }
+// PTO-619 (Lief, chat 117), A10: a card's title, and a box's, is a button that brings its break to the middle of the calendar and outlines it. It changes nothing else.
+// The press is the card's (Lief, 12/27/2026): anywhere on it but its other controls does the same; text just selected by dragging is no press
+function cardTo(text) { const b = document.createElement("button"); b.type = "button"; b.className = "ttl"; b.textContent = text; b.title = "Show this break on the calendar"; return b; }
 // A8 (PTO-210, Lief, chat 67): Remove on the card of a reminder's or an event's day with no PTO removes that card. A reminder's is the
 // reminder's x in Personal Reminders (E8: it is removed, its PTO days released); an event's steps it down to On Calendar (E4, K4:
 // its cards go and its PTO days are released; E6, every instance). A day given back in a card is taken off the list (PTO-623).

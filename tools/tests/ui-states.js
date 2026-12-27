@@ -9,6 +9,8 @@ const years = n => new Function(`rngPick(YEARS.slice(0, ${n}))`);
 module.exports = [
   ["empty", "*", []],
   ["planned", "*", [go("bal")]],
+  ["card-pointed-auto", "a", [go("bal"), { hover: ".bk.auto .bkf >> nth=1" }]],
+  ["card-pointed", "a", [go("bal"), { hover: ".bk:not(.auto) .bkf >> nth=0" }]],
   ["one-day", "*", [() => T.click(T.day("04/15/2027"))]],
   ["over", "*", [() => { for (const d of [5, 6, 7, 8]) T.click(T.day(`04/0${d}/2027`)); S.bal[2027].grant = 3; ptoChanged(); }]],
   ["important", "a", [go("week"), "#imp-sw"]],
