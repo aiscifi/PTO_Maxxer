@@ -166,7 +166,9 @@ const CASES = {
     T.centre(T.card(d("05/31/2027"))); eq("a holiday's centre", T.md(selDay), "05/31/2027");
     T.pip(T.card(d("05/31/2027")), "R", 1); const n = PTO.size; ttl(d("05/31/2027")).click(); eq("a title", [hl(), T.md(selDay), PTO.size - n, document.querySelectorAll(".hlb").length > 0], [["05/29/2027", "06/06/2027"], "05/31/2027", 0, true]);
     ttl(d("05/31/2027")).click(); eq("again", hl(), null); ttl(d("05/31/2027")).click(); document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); eq("Escape", hl(), null);
-    ttl(d("05/31/2027")).click(); T.click(d("08/11/2027")); eq("a day pressed", hl(), null); return F; },
+    ttl(d("05/31/2027")).click(); T.click(d("08/11/2027")); eq("a day pressed", hl(), null);
+    const c = T.cardEl(T.card(d("05/31/2027"))), on = [["05/29/2027", "06/06/2027"]], m = PTO.size; for (const q of [".bkf", ".bkd > span", ""]) { const e = q ? c.querySelector(q) : c; e.click(); eq(`the card pressed at ${q || "its edge"}`, [hl(), PTO.size - m], [...on, 0]); e.click(); eq("again", hl(), null); }
+    c.querySelector(".bkd > button").click(); eq("a day of the card is a control: it is given back, no outline", [hl(), PTO.size - m], [null, -1]); return F; },
   "FT1 (PTO-626) the Planner lists breaks, holidays and the user's own days in date order; an important date only with its switch on": () => {
     const shown = i => !!T.cardEl(T.card(i)), may = d("05/09/2027"), sw = $("imp-sw"), days = () => [...document.querySelectorAll(".sugs .bk")].map(c => SUGS.find(G => T.cardEl(G.key) === c).at);
     try { IMP = false; T.reset(); eq("opens off", [sw.getAttribute("aria-checked"), shown(mlk), shown(may), /\(\d+\)$/.test(sw.textContent)], ["false", true, false, true]);

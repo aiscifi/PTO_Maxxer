@@ -27,6 +27,7 @@ async function launch(o = {}) {
       else if (typeof s === "string") await page.locator(s).first().click();
       else if (s.type) { await page.locator(s.type[0]).fill(s.type[1]); }
       else if (s.right) await page.locator(s.right).first().click({ button: "right" });
+      else if (s.hover) { if (!phone) await page.locator(s.hover).first().hover(); }   // a finger does not hover
       else if (s.wait && phone) await page.waitForTimeout(s.wait);
       await page.waitForTimeout(60);
     }

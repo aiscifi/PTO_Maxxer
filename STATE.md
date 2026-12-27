@@ -16,7 +16,6 @@ PTO-410, which is done.
 
 - Chat 101 of the original project: paused until he says go, which depends on progress here.
 - Promotion (2.3P posts, press, notes): the site is not ready for general promotion. The tagline is approved.
-- A deploy: v2.1.55 to v2.1.64 wait on his check first, unless he says to deploy now.
 - PTO-356 to 360 (monetization) wait for 3.0.
 
 ## The artifact

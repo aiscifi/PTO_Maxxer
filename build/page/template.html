@@ -199,7 +199,7 @@ body.lc .gutter::after { background: var(--streak); } body.lc .phandle { border-
    a hover on its title shows #hovtip, what to do there (the menu's surface, 13px) */
 .strip > .panel:is(:hover, :has(:focus-visible)) { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }   /* PTO-551 (Lief, chat 107): the outline follows the pointer and leaves with it; keyboard focus inside shows it too (:focus-within kept it after a click until v2.1.s) */
 @media screen and (min-width: 901px) {
-  :is(.left, body:is(.tlon, .yron) .main):is(:hover, :has(:focus-visible)) { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }
+  :is(.left:not(:has(.bk:is(:hover, :has(:focus-visible)))), body:is(.tlon, .yron) .main):is(:hover, :has(:focus-visible)) { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }   /* a card of the Planner takes the outline from its pane, as a month does from the calendar (PTO-626) */
   /* PTO-551 (Lief, chat 107, option b): in the calendar the pane has no edge and the month under the pointer takes the outline, drawn inside it so
      the pane's edge does not clip it; the months fill the pane's old edge and padding and stand level with the left pane. The Timeline and the Year
      keep the pane's edge and outline */
@@ -350,7 +350,11 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 @media (max-width: 900px) { .sugs { max-height: none; overflow: visible; padding-right: 0; } }   /* PTO-424: the phone's rule above came before .sugs and lost to it, so the list scrolled inside the pane and cut the box's left edge */
 /* PTO-626 (Lief, 12/27/2026): one card a break, drawn as the calendar draws it: a strip of its days on the break's color, the chevrons at its two ends (patterns row 41). A card with no PTO is light;
    a day given back is an outline in its place; a bolt marks a day Auto Maxxer placed. No box round a card: a hairline between two. (A box a card in three lines, and a band round a break of several, until v2.1.55) */
-.bk { padding: 11px 0 13px; border-bottom: 1px solid var(--line); } .bk:last-child { border-bottom: 0; }
+.bk { padding: 11px 8px 13px; border-bottom: 1px solid var(--line); cursor: pointer; } .bk:last-child { border-bottom: 0; }
+/* PTO-626 (Lief, 12/27/2026): the card under the pointer is outlined, "so that the user knows where they are in the list"; the one the keyboard is in, while the pointer is not on the list; the one a click on the calendar found (.seek).
+   Drawn inside the card, so nothing moves and the scroller cuts nothing; every card is 8px wider than its text on each side for it (a plain one had no room until v2.1.64) */
+.bk.seek, .sugscroll:not(:hover) .bk:has(:focus-visible) { outline: 2px solid var(--focus); outline-offset: -2px; border-radius: 8px; border-bottom-color: transparent; }
+@media (hover: hover) { .bk:hover { outline: 2px solid var(--focus); outline-offset: -2px; border-radius: 8px; border-bottom-color: transparent; } }
 .bkh { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; } .bkh b:not(:empty)::before { content: " \2013\a0"; } .bkh b { font-weight: 700; white-space: nowrap; }
 .ttl { border: 0; background: none; padding: 0; margin: 0; font: 600 14px/19px var(--f-body); color: var(--ink); text-align: left; cursor: pointer; overflow-wrap: anywhere; } .ttl:hover { color: var(--focus); }   /* PTO-619 */
 .bkf { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 24px; font: 400 13px/18px var(--f-body); color: var(--muted); } .bkt { min-width: 0; } .bkt > :not(:empty) ~ :not(:empty)::before { content: "\00b7"; margin: 0 5px; font-weight: 400; color: var(--muted); } .bkt span { white-space: nowrap; }
@@ -1111,7 +1115,6 @@ body:not(.art) #art-b { display: none; }
 .dn .t { overflow: hidden; text-overflow: ellipsis; }
 /* PTO-428 (Lief, chat 94): a holiday's name that leads to its PTO Maxxer card reads as the plan name button (button.nm): ink, underlined on hover. The card it opens wears the focus outline for a moment. */
 button.dn { padding: 0; border: none; background: none; color: var(--ink); font-family: inherit; cursor: pointer; } @media (hover: hover) { button.dn:hover .t { text-decoration: underline; text-underline-offset: 3px; } }
-.bk.seek { outline: 2px solid var(--focus); outline-offset: 2px; transition: outline-color .4s; }
 .tlx { flex: 0 1 auto; min-width: 0; font-size: 13px; font-weight: 700; color: var(--warn); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tldt { min-width: 96px; font: 700 15px/1.2 var(--f-display); white-space: nowrap; }
 /* the header's toggle: what the calendar's pane shows. The icon pair's box with words, the choice in the selected fill (pattern 47) */
