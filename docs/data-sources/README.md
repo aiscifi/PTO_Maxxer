@@ -19,7 +19,7 @@ terms_url, evidence, originator_signals, value, notes, verified.
 - Names and dates only are ever taken from a source. No descriptions are copied.
 
 
-Status, what waits on Lief and what is still to do are in the root `STATE.md`, not here. The parallel
+Status, what waits on Lief and what is still to do are in `backlog.tsv` and `decisions/PTO-122.md`, not here. The parallel
 data thread that built this folder (chats 20 to 25) was merged into the one thread on 11/21/2026.
 
 ## Files in this folder

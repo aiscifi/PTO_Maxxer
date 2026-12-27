@@ -14,7 +14,7 @@ assets in `site/`) and deploys on a push to main that changes `site/*` or `wrang
 3. Verify once Cloudflare's build is done (a minute or two): `https://ptomaxxer.com/` serves the printed sha256, the
    `_headers` lines are on the response, `/contact` and `/privacy` serve the page, `www` and `http` redirect to
    `https://ptomaxxer.com/`. The cloud shell may not reach the site; use device_bash (`curl`) or the built-in browser.
-4. Bring `STATE.md` level (the deployed label) and push. Tell Lief the label and the result of step 3.
+4. Tell Lief the label and the result of step 3. `deploys.tsv` holds the deployed label; `STATE.md` is not edited for a deploy.
 
 Rollback: `tools/deploy <earlier label>`, or Cloudflare's dashboard (the Worker, Deployments, roll back).
 `build/static/_headers` (copied to `site/` at a deploy, PTO-330) holds the security policy that enforces "nothing leaves the browser": a change to the page that needs a new

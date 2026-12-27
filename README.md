@@ -20,7 +20,7 @@ The rest of this file is for a reader of the repository: how it is built and man
 # How this repository is managed
 
 For a reader: what each file is and what the commit hooks enforce. It holds no instructions for a session; those are in
-`CLAUDE.md` and the two skills, and nowhere else (PTO-222, chat 54).
+`CLAUDE.md` and the three skills, and nowhere else (PTO-222, chat 54).
 
 This repository is the single home of the project: page code, source tables, the backlog and
 every decision. It replaced the claude.ai project docs in chat 14 (11/10/2026). The page code followed in chat 15 and the
@@ -41,9 +41,9 @@ no fact about the project should exist only in a chat.
 | `LICENSE` | PolyForm Noncommercial 1.0.0, the code (PTO-506) | - |
 | `LICENSE-DATA.md` | CC BY-NC 4.0, the event text and data, with the sources' own licenses kept (PTO-506) | edit |
 | `mockups/` | standalone design mockups for review; never part of the page or the build | edit |
-| `STATE.md` | state only: the live page and its ids, where the work stands, what waits on Lief, known gaps. No rules | edit, after every publish |
-| `CLAUDE.md` | the one instruction file: the open, Lief's standing rules, how to work, who decides, reports, publish and close. Loaded by itself in every session | edit, on Lief's word |
-| `.claude/skills/` | `pto-publish` and `pto-close`: the publish and close steps | edit |
+| `STATE.md` | what `pto orient` cannot show: holds, the artifact's address, known gaps. No rules, no history (PTO-627) | edit, when one of those changes |
+| `CLAUDE.md` | the one instruction file: the open, where to look, what Lief decides, constraints, publish, deploy and close, reports. Loaded by itself in every session | edit, on Lief's word |
+| `.claude/skills/` | `pto-publish`, `pto-deploy` and `pto-close`: the steps of each | edit |
 | `tools/publish-prep` | builds the page for a publish with its label written in, and prints the sha256 to prove it | edit |
 | `docs/data-sources/` | reference for the 0.7 event data (PTO-122, PTO-123): site registry, reuse assessment, origin test | edit |
 | `docs/page-notes.md` | what each version built, with the names in the code and the page-test notes; read before changing or testing the page | edit, when a build adds names |
@@ -71,7 +71,7 @@ Hooks in `tools/hooks` refuse a commit that breaks any of these. They are not ad
 5. **Every cited ID must already be a row.** `pto new` comes first, and a new row's decisions file is in the commit that adds it.
 6. **The record must pass `pto check`** — unique IDs, allowed categories and statuses, a decisions
    file for every row whose first line matches the row, plain ASCII, sorted. It also holds the instruction files to their
-   shape: `CLAUDE.md` at most 100 lines, `STATE.md` at most 60, and no `docs/working-agreement.md`. It fails when the sha256 of
+   shape: `CLAUDE.md` at most 100 lines, `STATE.md` at most 4,000 bytes, and no `docs/working-agreement.md`. It fails when the sha256 of
    `site/index.html` is not the last line of `deploys.tsv` (PTO-487).
 7. **If `tools/tests/run` exists it must pass.** It runs the engine and Auto-plan tests on every commit, and the named cases of the
    headless page test (`tools/tests/page.js`, PTO-195; seconds) when the commit changes `build/page/`, `build/source/`, `build/scripts/`
@@ -104,7 +104,7 @@ judge whether an entry is well written or whether the code is right. That is sti
 
 ## Where the repository lives (since chat 20, 11/13/2026)
 
-**GitHub is the record:** `github.com/aiscifi/PTO_Maxxer`, private, branch `main`. Each session works in
+**GitHub is the record:** `github.com/aiscifi/PTO_Maxxer`, public, branch `main`. Each session works in
 a fresh clone in Claude's cloud workspace and pushes through the GitHub link on Lief's Claude account.
 Nothing runs on Lief's computer, so no folder is attached and no delete permission is asked for.
 `Downloads\PTO_Maxxer` on his disk is a read-only mirror (next section). It is never the source.
@@ -123,11 +123,11 @@ Set up by double-clicking `tools\mirror\mirror.cmd`: it copies the two files to 
 and points the task at the copies (PTO-488), so a commit to either file runs on that computer only after install is run
 again by hand. `mirror.cmd remove` deletes the task.
 
-## One thread (since chat 33, 11/21/2026)
+## Threads
 
-One chat stream works in this repository, with one `CLAUDE.md` and one `STATE.md`. The parallel data thread and its own
-state file (chats 20 to 25) are retired; what it produced is in `docs/data-sources/` and `decisions/PTO-122.md`. The first
-message of a chat carries "Attach aiscifi/PTO_Maxxer with push access"; `add_repo` has been refused without that line.
+Several chats or threads may work in this repository at once, with one `CLAUDE.md` and one `STATE.md`; one at a time changes the
+page or publishes. The first message of a chat carries "Attach aiscifi/PTO_Maxxer with push access"; `add_repo` has been refused
+without that line. The data thread of chats 20 to 25 left its work in `docs/data-sources/` and `decisions/PTO-122.md`.
 
 ## Commands
 
@@ -144,7 +144,7 @@ python3 tools/pto install        # once per clone, so at every session open
 ```
 
 Fields: Category is UX, Planner, Calendar, Export, Release, Maintenance or Research. Status is
-Open, In progress, Done, Rejected or Merged. Version is N.N, N.NR for the remediation rows of N.N (Lief, chat 98; they sort after N.N), or `-` for a row never scheduled.
+Open, In progress, Built (live, waiting on Lief's check), Done, Rejected or Merged. Version is N.N, N.NR for the remediation rows of N.N (Lief, chat 98; they sort after N.N), or `-` for a row never scheduled.
 Order is Lief's order of work inside a version (`pto set PTO-016 order=1`; `order=` clears it); rows sort by it,
 then by ID.
 Tab is `v2_3_features` (the workbook's V2 sheet), `v3` or `closed` (Lief, chat 104; the Backlog tab is gone). An open row at 3.0
