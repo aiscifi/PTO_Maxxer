@@ -2379,12 +2379,13 @@ function buildFrame() { const bar = $("au-w"), ends = [$("au-wa"), $("au-wb")]; 
   bar.addEventListener("pointerdown", ev => { if (ev.button) return; ev.preventDefault(); let [m, n] = S.auto.w; const x = at(ev), L = m, R = m + n > 12 ? m + n - 12 : m + n, dl = Math.abs(x - L), dr = Math.abs(x - R), px = 12 / (bar.clientWidth - 16);
     let k = Math.min(dl, dr) <= 11 * px ? (dl < dr ? 0 : 1) : 2;
     if (k === 2 && n < 12 && ((Math.floor(x) - m) % 12 + 12) % 12 >= n) { frameSet(Math.round(x - n / 2), n); [m, n] = S.auto.w; }   // a press outside it brings it there
-    d = { k, x, m, n }; bar.setPointerCapture(ev.pointerId); bar.classList.toggle("mv", k === 2); ends[k === 1 ? 1 : 0].focus({ preventScroll: true }); });
+    d = { k, x, m, n }; bar.setPointerCapture(ev.pointerId); bar.classList.toggle("mv", k === 2); ends[k === 1 ? 1 : 0].focus({ preventScroll: true }); bar.classList.add("byp"); });
   bar.addEventListener("pointermove", ev => { if (!d) return; const q = Math.round(at(ev) - d.x);
     if (d.k === 2) { if (d.n < 12) frameSet(d.m + q, d.n); } else if (d.k === 1) frameSet(d.m, d.n + q); else { const n = Math.max(AUTO_MIN, Math.min(12, d.n - q)); frameSet(d.m + d.n - n, n); } });
+  bar.addEventListener("focusout", () => bar.classList.remove("byp"));   // .byp: taken by the pointer, so no focus ring until a key is pressed
   for (const t of ["pointerup", "pointercancel"]) bar.addEventListener(t, () => { d = null; bar.classList.remove("mv"); });
   // Keys: the arrows move the end in hand, with Shift the whole timeframe; Home is the whole year again
-  ends.forEach((e, k) => e.addEventListener("keydown", ev => { const q = /^Arrow(Right|Up)$/.test(ev.key) ? 1 : /^Arrow(Left|Down)$/.test(ev.key) ? -1 : 0, [m, n] = S.auto.w; if (ev.key === "Home") { ev.preventDefault(); return frameSet(0, 12); } if (!q) return; ev.preventDefault();
+  ends.forEach((e, k) => e.addEventListener("keydown", ev => { bar.classList.remove("byp"); const q = /^Arrow(Right|Up)$/.test(ev.key) ? 1 : /^Arrow(Left|Down)$/.test(ev.key) ? -1 : 0, [m, n] = S.auto.w; if (ev.key === "Home") { ev.preventDefault(); return frameSet(0, 12); } if (!q) return; ev.preventDefault();
     if (ev.shiftKey) { if (n < 12) frameSet(m + q, n); } else if (k) frameSet(m, n + q); else if (n - q >= AUTO_MIN && n - q <= 12) frameSet(m + q, n - q); }));
 }
 function frameShow() { const [m, n] = S.auto.w, e = m + n, wrap = e > 12, R = wrap ? e - 12 : e, pos = f => `calc(8px + (100% - 16px) * ${f / 12})`, bar = $("au-w"), F = $("au-wf").children;
