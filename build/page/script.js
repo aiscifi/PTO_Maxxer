@@ -137,6 +137,10 @@ const PART = new Map();
 function letGo(i) { const p = PART.get(i), h = HOLD.get(i);
   if (p && p.keep && h && (h.a || h.k === "c")) { HOLD.set(i, { k: h.k === "c" ? "h" : h.k, id: h.id }); return; }
   unput(i); if (p) p.keep = false; }
+// PTO-623 (Lief, chat 117): the cards whose centre gave their days back stay, at rest: d the days, a whether Auto Maxxer had placed them. A card goes when a day of it is PTO
+// again (it is an active card then), by its x, by a Reset, or when none of its days is a free workday any more
+let AWAY = []; const awayOf = i => AWAY.find(g => g.d.includes(i));
+function awayPrune() { AWAY = AWAY.filter(g => { if (g.d.some(i => PTO.has(i))) return false; g.d = g.d.filter(i => inRange(i) && isWork(i) && !isPast(i) && !MANDLONG.has(i) && !claimOf(i)); return g.d.length > 0; }); }
 const isAnchor = i => { const h = HOLD.get(i); return !!h && (h.k === "e" || h.k === "r"); };
 const isMax = i => { const h = HOLD.get(i); return !!h && h.k !== "c"; };
 const autoTag = i => { const h = HOLD.get(i); return !!h && !!h.a; };
@@ -459,7 +463,7 @@ const disarmSugClr = () => { for (const id of ["pdef", "calcdef", "sdef", "hdef"
 // PTO-474 (Lief, chat 96): the Resets of Your Schedule, Company Holidays and Auto Maxxer ask too. The first press reads Confirm, the second does it
 const askReset = (id, what, go) => $(id).addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); const c = ev.currentTarget, armed = !!c.dataset.arm; disarmSugClr(); if (armed) return go();
   c.dataset.arm = 1; c.textContent = "Confirm"; c.setAttribute("aria-label", `Confirm resetting ${what}`); c.t = setTimeout(disarmSugClr, 6000); });
-askReset("aureset", "Auto Maxxer", () => autoUndo());   // PTO-474 (Lief, chat 96): the days Auto Maxxer placed go, as a second press on its strategy does; the user's own stay
+askReset("aureset", "Auto Maxxer", () => { AWAY = AWAY.filter(g => !g.a); autoUndo(); });   // PTO-474 (Lief, chat 96): the days Auto Maxxer placed go, as a second press on its strategy does; the user's own stay
 // PTO-546, PTO-500 (Lief, chat 107): PTO Maxxer has no Reset; PTO Balance's Reset (#pdef) clears the PTO days (one per year at v2.1.p, one in the views row until then)
 // PTO-318 (Lief, chat 68): PTO Days has its Reset again (gone since PTO-306): Days and Carryover, and a starting date's two figures, back to not entered.
 // PTO-349 (Lief, chat 76): it also clears the calendar: every PTO day still to come, in every year, as if clicked (K7), Auto-plan's with
@@ -467,7 +471,7 @@ askReset("aureset", "Auto Maxxer", () => autoUndo());   // PTO-474 (Lief, chat 9
 // already past and Blackout Dates stay.
 $("pdef").addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); const c = ev.currentTarget;
   if (!c.dataset.arm) { disarmSugClr(); c.dataset.arm = 1; c.textContent = "Confirm"; c.setAttribute("aria-label", "Confirm resetting PTO Days and clearing every PTO day on the calendar"); c.t = setTimeout(disarmSugClr, 6000); return; }
-  disarmSugClr(); autoDrop(); AUTOUNDO = null; S.auto.k = null; for (const y of PYS) S.auto.n[y] = null;
+  disarmSugClr(); autoDrop(); AWAY = []; AUTOUNDO = null; S.auto.k = null; for (const y of PYS) S.auto.n[y] = null;
   ptoDays().filter(i => !isPast(i)).forEach(unclick); brkPrune(); selDay = null; S.hrs = { on: false, len: null, short: null }; S.useBy = null;
   for (const y of PYS) S.bal[y] = { grant: null, carry: null }; S.hand = { v: null, H: false }; ptoChanged(); scnKeep(); });
 document.addEventListener("click", () => disarmSugClr()); document.addEventListener("keydown", ev => { if (ev.key === "Escape") disarmSugClr(); });
@@ -1564,7 +1568,7 @@ function dayPick(i, gh) { selDay = i; HLB = null; tlCand();   // a day pressed, 
 // move into a box of their own in the settings row (#p-amx, #amx-b) and back; their day count is not shown, all days unless Advanced set another. The left pane, the Timeline, Year and Compare are Advanced.
 const MODE_KEY = "pto-planner.mode.v1"; let BASIC = false; const BAS = { ys: null, yf: null };
 const ADV = [["week2", "Other Shifts"], ["rot", "Other Shifts"], ["carry", "Carryover"], ["useBy", "Carryover"], ["pin", "Accruals"], ["hrs", "Hours"], ["part", "Hours"], ["hunit", "Hours"], ["start", "Year"], ["pro", "Prorate PTO"], ["hand", "Carryover"], ["renew", "PTO renewal date"],
-  ["mand", "Blackout"], ["pre", "Pre-approved PTO"], ["pers", "Reminders"], ["cal.st", "State holidays"], ["cal.sd", "State holidays"], ["cal.leaf", "Events"], ["cal.ev", "Events"], ["cal.uh", "Events"], ["cal.uc", "Events"], ["auto.n", "Auto Maxxer's day count"]];
+  ["mand", "Blackout"], ["pre", "Pre-approved PTO"], ["pers", "Reminders"], ["cal.st", "State holidays"], ["cal.sd", "State holidays"], ["cal.leaf", "Events"], ["cal.ev", "Events"], ["cal.uh", "Events"], ["cal.uc", "Events"], ["auto.n", "Auto Maxxer's day count"], ["away", "Released cards"]];
 function advUsed() { if (!SCN_DEFAULT) return []; const d = JSON.parse(SCN_DEFAULT), n = snapshot(), at = (o, k) => k.split(".").reduce((v, q) => v == null ? v : v[q], o), out = [];
   for (const [k, w] of ADV) if (JSON.stringify(at(n, k) ?? null) !== JSON.stringify(at(d, k) ?? null) && !out.includes(w)) out.push(w); return out; }
 function paintMode() { $("md-b").setAttribute("aria-pressed", BASIC); $("md-a").setAttribute("aria-pressed", !BASIC); const u = BASIC ? advUsed() : [], e = $("adv-n");
@@ -1852,6 +1856,10 @@ function stopLad(lad, c, anc, held) {
     return o; };
   return { core: lad.core, L: side(lad.L, sL, c.lo, -1), R: side(lad.R, sR, c.hi, 1), rest: null, keep: null, ev: false, stop: [sL, sR] };
 }
+// PTO-623 (Lief, chat 117): "the arrows would need to shift to the outer breaks". Where the middle card of a longer break gave its days back, an outer card holds only the near part of the chevron
+// that now crosses the gap. The part it holds is a chevron of its own then, lit, and the rest, across the card at rest, is the next one, on offer
+function gapStep(rungs, held) { const n = litLevel(rungs, held); if (!n) return; const r = rungs[n - 1], left = r.days.filter(k => !held.includes(k)); if (!left.some(awayOf)) return;
+  const near = r.days.filter(k => held.includes(k)); rungs.splice(n - 1, 0, { edge: near[near.length - 1], days: near }); rungs.length = Math.min(rungs.length, 4); }
 // The anchors of one break, each a card (chat 45): a block of days off that holds an anchor day; a reminder's PTO day; an On
 // Planner event's PTO day; a run of Hand days with nothing but plain days off between them. PTO-209 (Lief, chat 47): cards never
 // merge. A card holds its own Maxxer Days (u.own) and its chevron days (u.L, u.R): a chevron day belongs to the card on the side
@@ -1899,16 +1907,16 @@ function computeSugs() {
     const us = unitsOf(c, anc);
     for (const u of us) {   // PTO-209: each card has its own ladder, from its own anchor to its first stop; every other card's PTO day is a stop (C4)
       const mine = [...u.own, ...u.L, ...u.R].sort((x, y) => x - y), ms = new Set(mine), oth = new Set(all.filter(k => !ms.has(k))), cc = { lo: u.f, hi: u.l };
-      const lad = stopLad(ladderFor({ block: [u.f, u.l], keep: null, held: oth, bare: true }), cc, anc, oth);
+      const lad = stopLad(ladderFor({ block: [u.f, u.l], keep: null, held: oth, bare: true }), cc, anc, oth); gapStep(lad.L, u.L); gapStep(lad.R, u.R);
       out.push({ sides: { L: true, R: true }, key: u.key, at: u.f, to: u.l, lo: u.f, hi: u.l, a: c.a, b: c.b, n: us.length, day: u.day, p: mine, own: u.own, rel: u.rel, max: !!u.max, L: u.L, R: u.R, lv: [litLevel(lad.L, u.L), litLevel(lad.R, u.R)], lad, rest: false }); }
   }
   // D4: the cards at rest. One per reminder day and per On Planner event day with no PTO.
   const rest = new Map(), free = i => inRange(i) && !isPast(i) && !MANDLONG.has(i) && isWork(i) && !PTO.has(i);
   for (const p of PERS) for (const [i] of p.ev) if (free(i)) rest.set(i, "p:" + p.id + ":" + i);
   for (let i = MINI; i <= MAXI; i++) if (free(i) && !rest.has(i)) { const c = claimOf(i); if (c && c.k === "e") rest.set(i, "e:" + i); }
-  const units = [...rest].map(([i, key]) => ({ key, own: [i] }));
+  const units = [...rest].map(([i, key]) => ({ key, own: [i] })); for (const g of AWAY) units.push({ key: "h:" + g.d[0], own: g.d.slice(), away: g });   // PTO-623
   for (const u of units) { const lo = offBlock(u.own[0])[0], hi = offBlock(u.own[u.own.length - 1])[1], c = { lo, hi }, held = new Set(all), lad = stopLad(ladderFor({ block: [lo, hi], keep: null, held, bare: true }), c, anc, held);
-    out.push({ sides: { L: true, R: true }, key: u.key, at: lo, to: hi, lo, hi, a: lad.core.lo, b: lad.core.hi, n: 1, day: u.own[0], p: [], own: u.own, rel: [], L: [], R: [], lv: [0, 0], lad, rest: true }); }
+    out.push({ sides: { L: true, R: true }, key: u.key, at: lo, to: hi, lo, hi, a: lad.core.lo, b: lad.core.hi, n: 1, day: u.own[0], p: [], own: u.own, rel: [], L: [], R: [], lv: [0, 0], lad, rest: true, away: u.away }); }
   SUGS = out.sort((x, y) => x.at - y.at || x.rest - y.rest || x.day - y.day);
 }
 // D8 (PTO-209): a card is named for its own anchor, by the rule that names a break. A card at rest adds its date. The break's
@@ -1920,7 +1928,7 @@ function cardName(G) {
 // no longer On Planner (E4), names each Maxxer Day by what its day carries (D2),
 // turns a chevron day cut off from every anchor into a Hand day (D6), and builds the cards.
 function holdSync() {
-  partPrune();
+  partPrune(); awayPrune();
   for (const i of [...HOLD.keys()]) if (!PTO.has(i)) HOLD.delete(i);
   evSync();
   for (const i of PTO) { const h = HOLD.get(i), c = claimOf(i);
@@ -1943,18 +1951,18 @@ function holdSync() {
 // use it (fltUse), and Auto Maxxer goes off with its last day. Not kept: a plan that is loaded shows Holidays and what it uses. FLT0: what a plan opens on (the page test opens on all).
 const FLK = [["hol", "Holidays"], ["auto", "Auto Maxxer"], ["imp", "Important"]]; let FLT0 = ["hol"], FLT = new Set(FLT0), FLU = { auto: false, mine: new Set() };
 const fltReset = () => { FLT = new Set(FLT0); FLU = { auto: false, mine: new Set() }; };
-function cardKinds(G) { const k = new Set(), auto = G.p.some(autoTag); if (auto) k.add("auto");
+function cardKinds(G) { const k = new Set(), auto = G.p.some(autoTag) || !!(G.away && G.away.a); if (auto) k.add("auto");
   if (G.key[0] === "k") { const D = range(G.at, G.to), ev = D.some(i => at(i).some(e => e.pers || (!e.bank && e.tier === T_MAJOR && visible(e)))); if (ev) k.add("imp"); if (!ev || D.some(holAt)) k.add("hol"); }
   else if (G.key[0] !== "h" || !auto) k.add("imp");
   return k; }
 const cardShown = G => [...cardKinds(G)].some(k => FLT.has(k));
-function fltUse() { const auto = [...HOLD.keys()].some(autoTag), mine = new Set([...PERS.map(p => "r" + p.id), ...[...PART.keys()].map(i => "t" + i), ...SUGS.filter(G => G.key[0] !== "k" && G.p.length && !G.p.some(autoTag)).map(G => G.key)]);
+function fltUse() { const auto = [...HOLD.keys()].some(autoTag) || AWAY.some(g => g.a), mine = new Set([...PERS.map(p => "r" + p.id), ...[...PART.keys()].map(i => "t" + i), ...SUGS.filter(G => G.key[0] !== "k" && G.p.length && !G.p.some(autoTag)).map(G => G.key)]);
   if (auto && !FLU.auto) FLT.add("auto"); if (!auto && FLU.auto && !FLT0.includes("auto")) { FLT.delete("auto"); if (!FLT.size) FLT.add("hol"); }
   if ([...mine].some(k => !FLU.mine.has(k))) FLT.add("imp"); FLU = { auto, mine }; }
-function renderFlt(n) { const e = $("cflt"); if (!e.childElementCount) for (const [k, t] of [["", "All"], ...FLK]) { const b = document.createElement("button"); b.type = "button"; b.dataset.k = k; b.append(t); if (k) b.append(document.createElement("i"));
-    b.title = { "": "Show every card; again, the holidays alone", hol: "The cards of your holidays", auto: "The cards of the days Auto Maxxer placed", imp: "The cards of events at PTO, your reminders and the days you chose" }[k]; b.addEventListener("click", () => fltPick(k)); e.append(b); }
-  for (const b of e.children) { const k = b.dataset.k; b.setAttribute("aria-pressed", k ? FLT.has(k) : FLT.size === FLK.length); if (k) b.lastChild.textContent = n[k]; } }
-function fltPick(k) { if (!k) FLT = new Set(FLT.size === FLK.length ? ["hol"] : FLK.map(x => x[0])); else if (!FLT.has(k)) FLT.add(k); else if (FLT.size > 1) FLT.delete(k);   // the last one on stays, as with the Cals
+function renderFlt(n) { const e = $("cflt"); if (!e.childElementCount) for (const [k, t] of FLK) { const b = document.createElement("button"); b.type = "button"; b.dataset.k = k; b.append(t + " ", document.createElement("i"));
+    b.title = { hol: "The cards of your holidays", auto: "The cards of the days Auto Maxxer placed", imp: "The cards of events at PTO, your reminders and the days you chose" }[k]; b.addEventListener("click", () => fltPick(k)); e.append(b); }
+  for (const b of e.children) { const k = b.dataset.k; b.setAttribute("aria-pressed", FLT.has(k)); b.lastChild.textContent = `(${n[k]})`; } }
+function fltPick(k) { if (!FLT.has(k)) FLT.add(k); else if (FLT.size > 1) FLT.delete(k);   // the last one on stays, as with the Cals
   renderSugs(); $("sugscroll").scrollTop = 0; }
 let sugFocus = null, sugQuiet = null;
 const sugPast = G => Math.max(G.b ?? G.to, G.to) < floorI() || (EN !== null && Math.min(G.a ?? G.at, G.at) > EN);
@@ -2018,9 +2026,10 @@ function cardTo(text, go) { const b = document.createElement("button"); b.type =
 // reminder's x in Personal Reminders (E8: it is removed, its PTO days released); an event's steps it down to On Calendar (E4, K4:
 // its cards go and its PTO days are released; E6, every instance). The other days of the break stay and follow D6.
 function cardX(G, hd) {
-  const kind = G.key[0]; if (kind !== "p" && kind !== "e") return;
+  const kind = G.key[0]; if (kind !== "p" && kind !== "e" && !G.away) return;
   let go, what;
-  if (kind === "p") { const p = PERS.find(x => x.id === +G.key.split(":")[1]); if (!p) return;
+  if (G.away) { what = "Remove this card"; go = () => { AWAY = AWAY.filter(g => g !== G.away); ptoChanged(); scnKeep(); }; }   // PTO-623
+  else if (kind === "p") { const p = PERS.find(x => x.id === +G.key.split(":")[1]); if (!p) return;
     what = `Remove the reminder ${p.name}`; go = () => persDrop(p); }
   else { const c = claimOf(G.day); if (!c || c.k !== "e") return;
     what = "Take this event from Maxxer to Calendar";   // PTO-336 (Lief, chat 79): one name per state; the words, PTO-376
@@ -2045,6 +2054,7 @@ function cardX(G, hd) {
 // Never below 0: hours paid for that take no whole day add no day off.
 const addDays = (a, b, has = k => PTO.has(k)) => { let m = 0, r = 0; for (let k = a; k <= b; k++) { r = has(k) || !(regOff(k) || PRE.has(k)) ? 0 : r + 1; if (r > m) m = r; } return b - a + 1 - m; };
 const boost = (add, pto) => pto ? Math.max(0, Math.round((add / pto - 1) * 100)) + "%" : "";
+const takeBack = G => ({ k: "h", a: !!(G.away && G.away.a && S.auto.k) });   // PTO-623: a day Auto Maxxer had placed is its own again while its strategy is on
 function sugCard(G, B) {
   const of = G.key, lad = G.lad, on = !G.rest, has = G.p.length > 0, lv = G.lv, held = { L: G.L, R: G.R };
   const card = document.createElement("div"); card.setAttribute("role", "group"); card.setAttribute("aria-label", G.label);
@@ -2115,7 +2125,7 @@ function sugCard(G, B) {
     p.addEventListener("click", () => {
       const w = want(side, aim(side, n), aim(side, n) !== n);
       w.gone.forEach(letGo);
-      for (const k of w.add) put(k, claimOf(k) || (G.rest && G.own.includes(k) ? { k: "h" } : { k: "c", s: side }));   // D2: a day that carries a reminder or an On Planner event is that Maxxer Day
+      for (const k of w.add) put(k, claimOf(k) || (G.rest && G.own.includes(k) ? takeBack(G) : awayOf(k) ? { k: "h" } : { k: "c", s: side }));   // D2: a day that carries a reminder or an On Planner event is that Maxxer Day
       // The card is about to be redrawn. sugQuiet keeps the chevron just tapped showing the result, not a preview, until
       // the pointer leaves it; [3] is the live element, handed on by the redraw.
       candDays = new Set(); sugFocus = [of, side, String(n)]; sugQuiet = [of, side, n, null]; ptoChanged();
@@ -2125,10 +2135,13 @@ function sugCard(G, B) {
   mid.addEventListener("mouseleave", () => cand(null));
   mid.addEventListener("click", () => {
     selDay = G.day;   // PTO-618 (Lief, chat 117), A9: the selected day moves to the card's day, one this click releases included
-    if (G.rest) { for (const k of G.own) if (isWork(k) && !PTO.has(k)) put(k, claimOf(k) || { k: "h" }); }                 // A4
-    else if (G.rel.length) G.rel.forEach(letGo);   // A3 (PTO-209; v0.7.58, Lief, chat 47): the card's own days and its chevron days. A Hand card then has no days and leaves the pane, as on a calendar click
+    if (G.rest) { for (const k of G.own) if (isWork(k) && !PTO.has(k)) put(k, claimOf(k) || takeBack(G)); }                 // A4
+    else if (G.rel.length) { const own = G.key[0] === "h" ? G.own.slice() : [], a = own.some(autoTag); G.rel.forEach(letGo); const d = own.filter(k => !PTO.has(k)); if (d.length) AWAY.push({ d, a }); }   // A3 (PTO-209; v0.7.58, Lief, chat 47): the card's own days and its chevron days. A Hand card then has no days and stays, at rest (PTO-623, Lief, chat 117; it left the pane until v2.1.52)
     else { HLB = null; refreshYear(); renderDetail(); renderSum(); tlCand(); yrSync(); calTo(G.day); return; }                                                                                         // A5
-    candDays = new Set(); sugQuiet = null; ptoChanged(); calTo(G.day);
+    // PTO-623: the card stays under the pointer: the cards round it can lose a box or gain a line, so the pane is moved by what the card moved, and the focus stays on it
+    const y = card.getBoundingClientRect().top; candDays = new Set(); sugQuiet = null; ptoChanged(); scnKeep();
+    const c = [...document.querySelectorAll(".sugs .sug")].find(c => c.querySelector(".pip")?.dataset.g === of); if (c) { $("sugscroll").scrollTop += c.getBoundingClientRect().top - y; c.querySelector(".sugc").focus({ preventScroll: true }); }
+    calTo(G.day);
   });
   card.append(gL, mid, gR); paint();
   return card;
@@ -2245,13 +2258,13 @@ function autoPlan() {
   const seek = {}, keep = {};
   for (const y of YRS) { const on = live.includes(y), n = A.n[y] ?? Infinity, u = on ? autoSeek(y, B[y].left, B[y].exp - B[y].by) : 0;
     budget[y] = on ? Math.max(0, Math.min(B[y].left + u, n)) : 0; keep[y] = on ? Math.max(0, Math.min(B[y].left, n)) : 0; seek[y] = Math.min(u, budget[y]); }
-  const segs = segments(), fixed = segs.filter(x => x.p.some(k => !isAnchor(k)));
+  const away = new Set(AWAY.flatMap(g => g.d)), segs = segments(), fixed = segs.filter(x => x.p.some(k => !isAnchor(k)));
   const cands = [], seen = new Set(), holRank = {}; M.hol.forEach((grp, r) => grp.forEach(id => { holRank[id] = M.hol.length - r; }));
   // One break on offer: the PTO days it adds, and the card whose step it is (none for a long weekend). Its first and last day
   // off are those of the whole break it makes, whoever holds the other PTO days in it.
   const offer = (days, g, key, glo) => {
     days = [...new Set(days)];   // a day both a back and a forward step reach is one PTO day (v0.7.60)
-    const id = days.join(","); if (!days.length || seen.has(id)) return;
+    const id = days.join(","); if (!days.length || seen.has(id) || days.some(k => away.has(k))) return;   // PTO-623: never on the days of a card at rest (U3)
     const add = new Set(days), off = k => add.has(k) || isOff(k); let start = days[0], end = days[days.length - 1];
     while (start - 1 >= MINI && off(start - 1)) start--; while (end + 1 <= MAXI && off(end + 1)) end++;
     const total = end - start + 1;
@@ -2279,7 +2292,7 @@ function autoPlan() {
   const freeW = w => isWork(w) && !PTO.has(w);
   const lw = (i, b) => { const out = [];
     for (const [nb, na] of [[0, 1], [1, 0], [1, 1], [0, 2], [2, 0]]) {
-      const days = [...range(i - nb, i - 1), ...range(b + 1, b + na)]; if (!days.every(freeW)) continue;
+      const days = [...range(i - nb, i - 1), ...range(b + 1, b + na)]; if (!days.every(freeW) || days.some(k => away.has(k))) continue;
       const add = new Set(days), off = k => add.has(k) || isOff(k); let s = days[0], e = days[days.length - 1];
       while (s - 1 >= MINI && off(s - 1)) s--; while (e + 1 <= MAXI && off(e + 1)) e++;
       if ([[s - 1, -1], [e + 1, 1]].some(([w, st]) => freeW(w) && !freeW(w + st) && !loneBySched(w))) continue;   // one workday left alone
@@ -3651,6 +3664,7 @@ function snapshot() {
     pers: PERS.map(p => ({ id: p.id, m: p.m, d: p.d, name: p.name, named: !!p.named, mode: p.mode })),
     brk: [...BRKNAME].map(([k, r]) => [k, { name: r.name, days: (r.days || []).slice(), user: !!r.user, pers: !!r.pers }]),
     hold: holdRows(),   // PTO-195: each PTO day and its kind
+    ...(AWAY.length ? { away: AWAY.flatMap((g, n) => g.d.map(i => [i, n, g.a ? 1 : 0])) } : {}),   // PTO-623
     ...(S.hrs.on || S.hrs.len !== null || S.hrs.short !== null ? { hrs: { ...S.hrs } } : {}), ...(PART.size ? { part: [...PART].sort((a, b) => a[0] - b[0]).map(([i, p]) => [i, p.h, p.keep ? 1 : 0]) } : {}),   // PTO-050
     ...(hKeys().length ? { hunit: hKeys() } : {}), ...(S.useBy ? { useBy: { m: S.useBy.m, d: S.useBy.d } } : {}),
     auto: { k: S.auto.k, n: Object.fromEntries(YEARS.concat(S.auto.n[YEAR - 1] === null ? [] : [YEAR - 1]).map(y => [y, S.auto.n[y]])) } };
@@ -3660,7 +3674,7 @@ const pyKept = () => PYS.filter(y => y >= YEAR || S.bal[y].grant !== null || S.b
 function scnDays(d, f, first) {
   if (!d || typeof d !== "object") return d;
   const o = { ...d }, one = l => Array.isArray(l) ? l.map(f) : l, row = l => Array.isArray(l) ? l.map(r => Array.isArray(r) ? [f(r[0]), ...r.slice(1)] : r) : l;
-  for (const k of ["pre", "pto", "autod"]) if (o[k]) o[k] = one(o[k]); for (const k of ["prename", "part", "hold"]) if (o[k]) o[k] = row(o[k]);
+  for (const k of ["pre", "pto", "autod"]) if (o[k]) o[k] = one(o[k]); for (const k of ["prename", "part", "hold", "away"]) if (o[k]) o[k] = row(o[k]);
   if (o.rot && typeof o.rot === "object") o.rot = { ...o.rot, start: f(o.rot.start) };
   if (o.cal && typeof o.cal === "object") { o.cal = { ...o.cal }; for (const k of ["sd", "mp"]) if (o.cal[k]) o.cal[k] = row(o.cal[k]); if (o.cal.co) o.cal.co = one(o.cal.co); }
   if (Array.isArray(o.brk)) o.brk = row(o.brk).map(r => Array.isArray(r) && r[1] && typeof r[1] === "object" ? [r[0], { ...r[1], days: one(r[1].days) }] : r);
@@ -3755,6 +3769,7 @@ function scnApply(d) {   // the state alone, nothing drawn: tlPlans reads the ot
       for (const e of arr(d.pick)) if (Array.isArray(e)) { const own = /^(?:p:\d+:|e:)(\d+)$/.exec(String(e[0]));
         for (const s of String(e[1]).split(",")) { const i = +s, h = HOLD.get(i); if (h && h.k === "h" && !(own && +own[1] === i)) HOLD.set(i, { k: "c", a: !!h.a }); } }
     } }
+  { const m = new Map(); for (const r of arr(d.away)) if (Array.isArray(r) && Number.isInteger(r[0]) && inRange(r[0])) { if (!m.has(r[1])) m.set(r[1], { d: [], a: !!r[2] }); m.get(r[1]).d.push(r[0]); } AWAY = [...m.values()]; for (const g of AWAY) g.d.sort((x, y) => x - y); }   // PTO-623
   PART.clear(); for (const r of arr(d.part)) if (Array.isArray(r) && Number.isInteger(r[0]) && inRange(r[0]) && typeof r[1] === "number" && r[1] > 0 && r[1] < 24) PART.set(r[0], { h: r[1], keep: !!r[2] });
   { const a = obj(d.auto); const okN = v => Number.isInteger(v) && v >= 0 && v <= 366 ? v : null;   // PTO-290: one figure for each year; an older scenario's single figure goes to every year
     S.auto = { k: AUTO_K.some(x => x[0] === a.k) ? a.k : null, n: Object.fromEntries(PYS.map(y => [y, okN(Number.isInteger(a.n) ? a.n : obj(a.n)[y])])) }; }
