@@ -828,17 +828,15 @@ body:not(.xp) .day.part .ics, body:not(.xp) .day.part .pbag { display: none; }
 /* PTO-129: one accrual rate box per year */
 .acr-rates { flex-wrap: wrap; } .acr-rates[hidden] { display: none; } .acr-rates .prt { flex: 1 0 100%; } .acr-rates .prb { display: flex; gap: 28px; }   /* PTO-288: the note under the boxes; more room between the years */ .acr-rates label { display: inline-flex; align-items: center; gap: 8px; } .acr-rates label[hidden] { display: none; }
 /* PTO-022, PTO-021: Auto-plan, under the year pills. Label over pills (rows 4 and 12), a text entry (27), a button (18), a status line (36), a text button (23). */
-/* PTO-291 (Lief, chat 63): Days to Use is a slider a year, 0 to All, one fixed length whatever the days. PTO-394 (Lief, chat 84): the ends are
-   choice pills (row 12), None at the left (the year until v2.0.c) and the figure or All at the right, each in the selected look while the
-   slider stands at it; the track is a pill thermometer, a 12px pill in a 1.5px ink outline filled to the thumb, cut by vertical lines at the
-   tick steps of PTO-317. Each slider's note is under it, the year in it when more than one year is shown. */
-.aun { margin-top: 14px; display: grid; gap: 10px; } .aunr { display: grid; grid-template-columns: 6.5ch 1fr 6.5ch; align-items: center; gap: 2px 10px; font-size: 12px; }
-.aunr[hidden] { display: none; } .aunr .prt { grid-column: 2; font-size: 11px; color: var(--muted); justify-self: center; }
-.aunr .auny, .aunr output { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; width: 100%; border: 1px solid var(--ink); border-radius: 999px; padding: 4px 0;
-  font-family: var(--f-data); font-size: 11px; font-weight: 600; line-height: 1.2; color: var(--muted); background: var(--surface); cursor: pointer; user-select: none; }
-.aunr .auny:hover, .aunr output:hover { background: var(--pick); color: var(--ink); }
-.aunr .auny.on, .aunr output.on { background: var(--pick); color: var(--ink); font-weight: 700; box-shadow: inset 0 0 0 1px var(--ink); }
-.aunr.off .auny, .aunr.off output { opacity: .45; cursor: default; }
+/* PTO-410 (Lief, 12/27/2026): Auto Maxxer's thermometers: the name at the left, what it is set to at the right, the thermometer under them. The track is
+   PTO-394's: a 12px tube in a 1.5px ink outline, filled to the thumb, cut by lines at its steps. The timeframe's (.yrt) is filled between its two ends. */
+.ths, .thn { display: grid; gap: 3px; } .ths { margin-top: 1px; } .thr { display: grid; grid-template-columns: auto 1fr; font-size: 12px; line-height: 13px; } .thr[hidden] { display: none; } .thr .aunt { grid-column: 1 / -1; }
+.thl { color: var(--muted); font-weight: 600; } .thv { justify-self: end; color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+body.basic .ths { display: none; } body:not(.basic) #amx-b #au-strat { display: none; }
+#aureset { min-width: 72px; text-align: center; } #aureset.go { color: var(--ink); font-weight: 700; } #aureset:disabled { opacity: .45; cursor: default; }
+.yrt { touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; } .yrt.mv { cursor: grabbing; } .aunt.yrt::before { background: none; z-index: 1; pointer-events: none; }
+.ywf { position: absolute; left: 0; right: 0; top: 2px; height: 12px; border-radius: 999px; overflow: hidden; } .ywf i { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--ink) 32%, var(--surface)); } .ywf i[hidden] { display: none; }
+.ywh { position: absolute; z-index: 2; top: 0; width: 16px; height: 16px; margin-left: -8px; box-sizing: border-box; border-radius: 50%; background: var(--ink); border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--ink); cursor: ew-resize; } .ywh:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .aunt { position: relative; height: 16px; }
 .aunt::before { content: ""; position: absolute; left: 0; right: 0; top: 2px; height: 12px; box-sizing: border-box; border: 1.5px solid var(--ink); border-radius: 999px;
   background: linear-gradient(to right, color-mix(in srgb, var(--ink) 32%, var(--surface)) calc(8px + (100% - 16px) * var(--fr, 1)), transparent 0); }
@@ -847,7 +845,7 @@ body:not(.xp) .day.part .ics, body:not(.xp) .day.part .pbag { display: none; }
 .aunt input[type=range]::-moz-range-track { height: 16px; background: none; }
 .aunt input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: 0; border-radius: 50%; background: var(--ink); border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--ink); }
 .aunt input[type=range]::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--ink); border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--ink); }
-.aunt input[type=range]:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 999px; } .aunt input[type=range]:disabled { cursor: default; } .aunr.off .aunt { opacity: .45; }
+.aunt input[type=range]:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 999px; } .aunt input[type=range]:disabled { cursor: default; } .thr.off .aunt { opacity: .45; }
 .aunk { position: absolute; left: 8px; right: 8px; top: 3.5px; height: 9px; pointer-events: none; } .aunk i { position: absolute; top: 0; width: 1px; height: 9px; background: var(--ink); transform: translateX(-.5px); }   /* PTO-317: at most five; PTO-394: inside the pill */
 .sugfold > summary[hidden] { display: none; } .sugfold > .sugs { margin-top: 6px; }
 /* PTO-315 (Lief, chat 68): the year dividers of PTO Maxxer in the calendar year break's color and data font (.yrule), at 18px and a 3px rule */
@@ -1028,7 +1026,6 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 #reqwin [data-s="me"] .sumline { display: none; }   /* PTO-586 (Lief, chat 111): no summary over the Detailed Plan's pages */
 .advn { font-size: 9px; font-weight: 600; line-height: 1; letter-spacing: .01em; color: var(--ink); white-space: nowrap; }
 /* Auto Maxxer's box (Basic only): the strategies two by two, drawn as the settings row's fields (.pkgs: 28px, radius 6px, 1px line; picked: the --pick fill); the five boxes share the row equally */
-body.basic #auf { display: none; }
 #amx-b #au-strat { display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: row; gap: 6px; margin-top: 8px; }
 #p-amx > summary { min-height: 26px; } #amx-b #au-strat button { height: 28px; padding: 0 2px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); font: 700 12px var(--f-body); letter-spacing: 0; color: var(--ink); }
 #amx-b #au-strat button:hover { background: var(--bg); } #amx-b #au-strat button[aria-pressed="true"] { background: var(--pick); border-color: var(--line); box-shadow: none; }   /* the row's picked look: the --pick fill in the 1px line (PTO-389) */
@@ -1286,7 +1283,6 @@ body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.
 /* PTO-466: where three folds do not fit on their line, "Off" and "Other" go (foldFit); On stays */
 .folds3.nar0 .ot { display: none; } .strip.mea .fn:empty::after { content: " On"; } .strip:is(.n1, .n2, .n3) .divlab { font-size: 10px; letter-spacing: 0; } .strip:is(.n1, .n2, .n3) .divlab > span { gap: 4px; }
 .strip:is(.n2, .n3) .folds3 .lw { display: none; } .strip.n3 .folds3 .fs.on::after, .strip.n3.mea .folds3 .fs::after { content: none; } @media (min-width: 1200px) and (max-width: 1299px) { body:not(.basic) .strip > .panel { padding-inline: 10px; } }   /* PTO-471 */
-#auf { margin-top: auto; } .strip #auf .drop .aun { margin-top: 10px; } #auf .aunr { grid-template-columns: auto 1fr auto; gap: 6px 0; } #auf .aunt { grid-row: 1; grid-column: 1 / -1; } #auf .auny, #auf output { grid-row: 2; width: 46px; } #auf .auny { grid-column: 1; } #auf output { grid-column: 3; } #auf .prt { grid-row: 3; grid-column: 1 / -1; white-space: nowrap; }   /* the slider the box's width, None, the count and All under it */
 .strip .lone > .drop { min-width: 0; }
 .strip .lfold:first-child > .divlab, .strip .lfold + .lfold > .divlab { margin-top: 6px; }
 .strip .divlab > span { display: inline-flex; align-items: center; gap: 7px; }
@@ -1294,10 +1290,10 @@ body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.
    the holiday packages and Auto Maxxer's strategies (pattern 11's shape): 28px, the 1px line, the radius, the body face at 12px; picked is
    the --pick fill in the same line. Round, in the ink outline and the data face, until v2.1.w. The picked pay cycle stays green (PTO-314),
    an armed Confirm red (pattern 13) */
-.strip :is(.spills, .mpills) button:not([data-arm]), .strip .aunr :is(.auny, output) { box-sizing: border-box; height: 28px; padding: 0 6px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--muted); font: 600 12px var(--f-body); box-shadow: none; }
+.strip :is(.spills, .mpills) button:not([data-arm]) { box-sizing: border-box; height: 28px; padding: 0 6px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--muted); font: 600 12px var(--f-body); box-shadow: none; }
 .strip .mpills button[data-arm] { height: 28px; border-radius: var(--r); font: 600 12px var(--f-body); } .strip .mpills button.swap { align-content: center; }
-.strip :is(.spills, .mpills) button:not([data-arm]):hover:not(:disabled), .strip .aunr :is(.auny, output):hover { background: var(--bg); color: var(--ink); }
-.strip :is(.spills, .mpills) button[aria-pressed="true"]:not([data-arm]), .strip .aunr :is(.auny, output).on { background: var(--pick); border-color: var(--line); color: var(--ink); font-weight: 700; box-shadow: none; }
+.strip :is(.spills, .mpills) button:not([data-arm]):hover:not(:disabled) { background: var(--bg); color: var(--ink); }
+.strip :is(.spills, .mpills) button[aria-pressed="true"]:not([data-arm]) { background: var(--pick); border-color: var(--line); color: var(--ink); font-weight: 700; box-shadow: none; }
 /* PTO-575 (Lief, chat 109): no oval pills anywhere. The Timeline's plan and zoom pills take the drops' squared box; every other pill-shaped
    control or badge (the Resets, PTO and Recurring on a row, the Events picker, its Default, a tag, a highlighted row) keeps its size and face
    and takes the --r corner. Circles stay round: the calendar's zoom, the close mark, swatches, dots. Round (999px) until v2.1.x */
@@ -1306,7 +1302,7 @@ body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.
 .ypills button[aria-pressed="true"] { background: var(--pick); border-color: var(--line); color: var(--ink); font-weight: 700; box-shadow: none; }
 :is(.sdef, .plist .rep, .plist .ptoadd, .mlist .ptoadd, .sel-list.in-tree .stf .stp, .node .st, .node .clr, .sel-list .chg, .sel-list.in-tree .row, .tag, .evs li) { border-radius: var(--r); }
 /* PTO-575 (Lief, chat 109): no lines either side of a lone fold's name (the year's holidays, Days to Use); the name stays centered */
-.strip #legal .lfold > .divlab, .strip #auf > .divlab { justify-content: center; } .strip #legal .lfold > .divlab::before, .strip #legal .lfold > .divlab::after, .strip #auf > .divlab::before, .strip #auf > .divlab::after { display: none; }
+.strip #legal .lfold > .divlab{ justify-content: center; } .strip #legal .lfold > .divlab::before, .strip #legal .lfold > .divlab::after { display: none; }
 #acr-acc.off .acr-first { opacity: .55; }   /* PTO-390: shown while accrual is off, muted */
 /* PTO-390: the PTO Accruals drop holds the panel's rows as Advanced drew them */
 /* The header: Country, between the title and Compare (the state field beside it until v2.0.r, PTO-415) */
@@ -1509,7 +1505,6 @@ body.basic .prow, .prow[hidden] { display: none; }
       <li data-row="PTO-312">Calendar themes, with a month view like a printed wall calendar</li>
       <li data-row="PTO-429">Planning from the Timeline</li>
       <li data-row="PTO-435">Marking an event or reminder as important</li>
-      <li data-row="PTO-410">Auto Maxxer offering a different set of days each time a strategy is picked</li>
       <li data-row="PTO-342">Check a trip: type its first and last day to see its PTO cost and days off</li>
       <li data-row="PTO-432">Several plans on the calendar at once</li>
       <li data-row="PTO-034">Install PTO Maxxer as an app on a phone</li>
@@ -1631,13 +1626,16 @@ body.basic .prow, .prow[hidden] { display: none; }
 
       <!-- PTO-434 (Lief, chat 94): Auto Maxxer is a box of its own in the settings row, right of Company Holidays: its four strategies, all days used; in Advanced too since PTO-465 -->
       <details class="panel" id="p-amx" open>
-        <summary><h2 class="ph"><span class="pht" data-tip="Pick a strategy and Auto Maxxer places your PTO days for you, all of them; pick it again to undo."><span id="h-amx">Auto Maxxer</span></span><span class="sctl phr"><button type="button" class="sdef" id="aureset" title="Remove the PTO days Auto Maxxer placed. Yours stay">Reset</button></span></h2></summary>
-        <div class="amxb" id="amx-b"><div class="ypills au4" id="au-strat" role="group" aria-label="Strategy"></div></div>
-        <!-- PTO-465 (Lief, chat 95): Auto Maxxer is here in Advanced too, out of the left pane; the days it may use (Advanced only) are its fold -->
-        <details class="oshift" id="auf">
-          <summary class="divlab" title="Click to show or hide how many days Auto Maxxer may use"><span class="fs" id="auf-l">Days to Use</span></summary>
-        <div class="drop"><div class="aun" id="au-ns"></div></div>
-        </details>
+        <summary><h2 class="ph"><span class="pht" data-tip="Generate places your PTO days for you. Reset takes them away, and Generate then gives another version."><span id="h-amx">Auto Maxxer</span></span><span class="sctl phr"><button type="button" class="sdef go" id="aureset">Generate</button></span></h2></summary>
+        <div class="amxb" id="amx-b"><div class="ypills au4" id="au-strat" role="group" aria-label="Strategy"></div>   <!-- Basic -->
+          <!-- PTO-410 (Lief, 12/27/2026): Advanced: three thermometers in place of the strategy pills and the Days to Use fold (PTO-465) -->
+          <div class="ths" id="au-th">
+            <div class="thr"><span class="thl">Strategy</span><span class="thv" id="au-sv"></span><div class="aunt"><div class="aunk" id="au-sk"></div><input type="range" id="au-s" min="0" step="1" aria-label="Strategy, from the shortest breaks to the longest"></div></div>
+            <div class="thr"><span class="thl">Timeframe</span><span class="thv" id="au-wv"></span><div class="aunt yrt" id="au-w" role="group" aria-label="Timeframe"><div class="ywf" id="au-wf"><i></i><i></i></div><div class="aunk" id="au-wk"></div><span class="ywh" id="au-wa" role="slider" tabindex="0" aria-valuemin="1" aria-valuemax="12"></span><span class="ywh" id="au-wb" role="slider" tabindex="0" aria-valuemin="1" aria-valuemax="12"></span></div></div>
+            <div class="thn" id="au-ns"></div>
+          </div>
+        </div>
+      </details>
       </details>
       <!-- PTO-388 (Lief, chat 84): out of PTO Days into a box of its own; each figure's label under it -->
       <details class="panel" id="p-calc" open>

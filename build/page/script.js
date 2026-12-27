@@ -116,7 +116,7 @@ const S = {
   start: { d: null, e: null },   // PTO-460: e, the last day of a Custom Range, or null: the end of the last year shown
   pro: null, hand: { v: null, H: false }, renew: null,   // PTO-460: the day Prorate PTO was ticked (yyyy-mm-dd), the PTO in hand on its anchor (H: typed in hours), and the day PTO renews ({ m, d }, null for 01/01)
   // PTO-021, PTO-022: how Auto-plan chooses. k is the strategy (bal, long, week, ext); n is the PTO days to use in each year, null for all that are left.
-  auto: { k: null, n: Object.fromEntries([YEAR - 1, ...YEARS].map(y => [y, null])) },   // PTO-278: no strategy until a pill is clicked
+  auto: { k: null, s: "bal", w: [0, 12], n: Object.fromEntries([YEAR - 1, ...YEARS].map(y => [y, null])) },   // PTO-278: no strategy until a pill is clicked
 };
 const PTO = new Set(), OPEN = new Set();
 // PTO-195, the Maxxer Day model (docs/pto-rules.md, section 2). HOLD: PTO day -> { k, id, a }.
@@ -459,11 +459,12 @@ $("sugscroll").append(...YEARS.map(y => { const d = document.createElement("deta
 // PTO-275, PTO-291 (Lief, chat 63): PTO Maxxer's Reset clears every PTO day of the years shown as if clicked (K7), Auto-plan's
 // included; a confirm click (PTO-279). With nothing to clear it does nothing. PTO-315 (Lief, chat 68) gave Auto Maxxer a Reset of its own
 // for Days to Use; PTO-349 (Lief, chat 76) moved that to PTO Days' Reset. The picked pill clicked again still removes Auto-plan's days (PTO-284).
-const disarmSugClr = () => { for (const id of ["pdef", "calcdef", "sdef", "hdef", "aureset"]) { const c = $(id); if (c.dataset.arm) { delete c.dataset.arm; c.textContent = id === "calcdef" ? "Reset Plan" : "Reset"; c.removeAttribute("aria-label"); clearTimeout(c.t); } } };
-// PTO-474 (Lief, chat 96): the Resets of Your Schedule, Company Holidays and Auto Maxxer ask too. The first press reads Confirm, the second does it
+const disarmSugClr = () => { for (const id of ["pdef", "calcdef", "sdef", "hdef"]) { const c = $(id); if (c.dataset.arm) { delete c.dataset.arm; c.textContent = id === "calcdef" ? "Reset Plan" : "Reset"; c.removeAttribute("aria-label"); clearTimeout(c.t); } } };
+// PTO-474 (Lief, chat 96): the Resets of Your Schedule and Company Holidays ask too (Auto Maxxer's until v2.1.54). The first press reads Confirm, the second does it
 const askReset = (id, what, go) => $(id).addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); const c = ev.currentTarget, armed = !!c.dataset.arm; disarmSugClr(); if (armed) return go();
   c.dataset.arm = 1; c.textContent = "Confirm"; c.setAttribute("aria-label", `Confirm resetting ${what}`); c.t = setTimeout(disarmSugClr, 6000); });
-askReset("aureset", "Auto Maxxer", () => { AWAY = AWAY.filter(g => !g.a); autoUndo(); });   // PTO-474 (Lief, chat 96): the days Auto Maxxer placed go, as a second press on its strategy does; the user's own stay
+// PTO-410 (Lief, 12/27/2026): Auto Maxxer's one pill. Generate places the days and the pill reads Reset; Reset takes them away at once, for the next Generate gives another version
+$("aureset").addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); disarmSugClr(); if (autoHas()) { AWAY = AWAY.filter(g => !g.a); autoUndo(); } else autoGo(S.auto.s); });
 // PTO-546, PTO-500 (Lief, chat 107): PTO Maxxer has no Reset; PTO Balance's Reset (#pdef) clears the PTO days (one per year at v2.1.p, one in the views row until then)
 // PTO-318 (Lief, chat 68): PTO Days has its Reset again (gone since PTO-306): Days and Carryover, and a starting date's two figures, back to not entered.
 // PTO-349 (Lief, chat 76): it also clears the calendar: every PTO day still to come, in every year, as if clicked (K7), Auto-plan's with
@@ -1568,7 +1569,7 @@ function dayPick(i, gh) { selDay = i; HLB = null; tlCand();   // a day pressed, 
 // move into a box of their own in the settings row (#p-amx, #amx-b) and back; their day count is not shown, all days unless Advanced set another. The left pane, the Timeline, Year and Compare are Advanced.
 const MODE_KEY = "pto-planner.mode.v1"; let BASIC = false; const BAS = { ys: null, yf: null };
 const ADV = [["week2", "Other Shifts"], ["rot", "Other Shifts"], ["carry", "Carryover"], ["useBy", "Carryover"], ["pin", "Accruals"], ["hrs", "Hours"], ["part", "Hours"], ["hunit", "Hours"], ["start", "Year"], ["pro", "Prorate PTO"], ["hand", "Carryover"], ["renew", "PTO renewal date"],
-  ["mand", "Blackout"], ["pre", "Pre-approved PTO"], ["pers", "Reminders"], ["cal.st", "State holidays"], ["cal.sd", "State holidays"], ["cal.leaf", "Events"], ["cal.ev", "Events"], ["cal.uh", "Events"], ["cal.uc", "Events"], ["auto.n", "Auto Maxxer's day count"], ["away", "Released cards"]];
+  ["mand", "Blackout"], ["pre", "Pre-approved PTO"], ["pers", "Reminders"], ["cal.st", "State holidays"], ["cal.sd", "State holidays"], ["cal.leaf", "Events"], ["cal.ev", "Events"], ["cal.uh", "Events"], ["cal.uc", "Events"], ["auto.n", "Auto Maxxer's day count"], ["auto.w", "Auto Maxxer's timeframe"], ["away", "Released cards"]];
 function advUsed() { if (!SCN_DEFAULT) return []; const d = JSON.parse(SCN_DEFAULT), n = snapshot(), at = (o, k) => k.split(".").reduce((v, q) => v == null ? v : v[q], o), out = [];
   for (const [k, w] of ADV) if (JSON.stringify(at(n, k) ?? null) !== JSON.stringify(at(d, k) ?? null) && !out.includes(w)) out.push(w); return out; }
 function paintMode() { $("md-b").setAttribute("aria-pressed", BASIC); $("md-a").setAttribute("aria-pressed", !BASIC); const u = BASIC ? advUsed() : [], e = $("adv-n");
@@ -2178,7 +2179,7 @@ const calTo = i => { if (NARROW.matches) goPane("cal"); see(CELLS.get(i) || GHOS
 function autoSolve(cands, budget, o) {
   const C = cands.slice().sort((p, q) => p.a - q.a || p.b - q.b), T = C.map(() => new Map());
   const sq = (w, d) => w && d < o.gap ? w * (1 - d / o.gap) ** 2 : 0;   // squared since v0.7.61: a break goes to the widest gap, not to the first one
-  // o.wk(c), o.wkW (v0.7.61, time balance): two picks that both pass o.wk and stand closer than gap days lose wkW, whatever
+  // o.wk(c), o.wkW (v0.7.61, time balance): two picks that both pass o.wk and stand closer than o.wkGap days (else gap) lose wkW, whatever
   // is picked between them. The state then also carries the last such pick while it is still within gap days.
   const wk = o.wk && o.wkW ? o.wk : null;
   let best = null;
@@ -2195,7 +2196,7 @@ function autoSolve(cands, budget, o) {
     for (let j = 0; j < i; j++) { const p = C[j]; if (c.a < p.b + 3) continue;
       const lastY = p.c1 ? p.y1 : p.y0;
       for (const [key, st] of T[j]) { let lw = st.lw, w = 0;
-        if (lw >= 0) { const d = c.a - C[lw].b - 1; if (d >= o.gap) lw = -1; else if (mine) w = o.wkW; }   // flat since v0.7.63 (Lief, chat 48): inside the window the holiday order chooses, not the distance
+        if (lw >= 0) { const d = c.a - C[lw].b - 1; if (d >= (o.wkGap || o.gap)) lw = -1; else if (mine) w = o.wkW; }   // flat since v0.7.63 (Lief, chat 48): inside the window the holiday order chooses, not the distance
         put(c.y0 === lastY ? st.u : 0, st.s + c.v - sq(o.gapW, c.a - p.b - 1) - w, [j, key], mine ? i : lw); } }
     for (const [key, st] of T[i]) if (!best || st.s > best.s + 1e-6) best = { s: st.s, i, key };
   });
@@ -2209,11 +2210,14 @@ const AUTO_K = [["bal", "Balanced", "About half your days in weeks, the rest in 
 function autoDrop() { for (const i of [...HOLD.keys()]) if (autoTag(i)) letGo(i); }
 // I8: Undo ("Remove Auto-plan's days") puts back the days as they stood before the last run, while nothing has changed
 // since, and removes every day that is still Auto-tagged: the page is as it was before Auto-plan placed anything.
-let AUTOUNDO = null, AUTOCANDS = [];   /* exported AUTOCANDS */   // the page test reads the offers
+let AUTOSEEN = { sig: null, l: [] };   // PTO-410: the versions shown since the settings last changed, each its days
+const AUTO_ALL = [0, 12], AUTO_MIN = 3, autoIn = w => m => (m - w[0] + 12) % 12 < w[1];   // the timeframe: its first month and how many; it can run over the year's end
+let AUTOT = 0, AUTOUNDO = null, AUTOCANDS = [];   /* exported AUTOCANDS */   // the page test reads the offers
 const holdSig = () => JSON.stringify([holdRows(), [...PART].map(([i, p]) => [i, p.h, p.keep])]);
 function holdLoad(rows) { PTO.clear(); HOLD.clear();
   for (const r of rows) if (isWork(r[0])) put(r[0], { k: r[1], id: r[2] ?? undefined, a: !!r[3], s: r[4] ?? undefined }); }
-function autoUndo() { if (AUTOUNDO && AUTOUNDO.sig === holdSig()) holdLoad(AUTOUNDO.rows); autoDrop();
+function autoUndo() { clearTimeout(AUTOT); const mine = [...HOLD.keys()].filter(autoTag).sort((a, b) => a - b).join(); if (mine && !AUTOSEEN.l.length) AUTOSEEN.l.push(mine);   // a plan that came with the page counts as shown
+  if (AUTOUNDO && AUTOUNDO.sig === holdSig()) holdLoad(AUTOUNDO.rows); autoDrop();
   AUTOUNDO = null; S.auto.k = null; ptoChanged(); scnKeep(); }   // PTO-278: Reset says nothing and leaves no pill picked; since PTO-284 the picked pill, clicked again, is Reset
 // On Accrued: what each day has in hand and has used before Auto-plan adds anything, and for each day the least
 // room any later hand-placed day of its year has. A pick must leave every day it takes, and every such later day, at zero or above.
@@ -2240,17 +2244,19 @@ function autoRoom(F) {
 // the breaks of the strategy's shape (AUTO_SHAPE a break, not a PTO day: a costly break earns no more than a cheap one); the days
 // off it adds (AUTO_OFF each: a break's length, less the longest run already off inside it; PTO-410, Lief, chats 110 and 116, v2.1.49), less AUTO_WK for each
 // PTO day of a break as long as a week, so a plain week for 5 days never goes before a holiday week for 4;
+// the longer break (AUTO_LEN a day off) and the even spread (AUTO_GAP at most, a pair that stands closer than the plan's breaks would, spaced evenly in the timeframe) against
 // the holiday order of settings.tsv (AUTO_HOL times the holiday's place from the end, a break, and twice that for a break of the
-// strategy's shape, so a week goes to Christmas or Thanksgiving before a long weekend does); the longer break (AUTO_LEN a day off: the Friday after
-// Thanksgiving before the Wednesday that joins it to a Tuesday off); a break built on an Event or Reminder day
-// (AUTO_ON); then the spread preference (AUTO_GAP at most, a close pair). AUTO_MUST holds a break chosen in a first pass.
+// strategy's shape, so a week goes to Christmas or Thanksgiving before a long weekend does); these three weigh against each other
+// (PTO-410, 12/27/2026; until v2.1.54 one after the other, the spread last); a break built on an Event or Reminder day (AUTO_ON). A PTO day outside the timeframe loses
+// AUTO_OUT, and AUTO_FAR more for each month farther, and its break does not count as the strategy's shape. AUTO_MUST holds a break chosen in a first pass.
 // Long weekends: breaks made with auto_long_pto days or fewer. Weeks: breaks in the week band of days off; what is left goes to long
 // weekends. Extended: three-week breaks, then two-week, then one-week (whole Monday-to-Friday weeks, up to the cap of auto_band_ext), then long weekends.
 // Balanced: weeks with about half the days, then long weekends. (v0.7.61: the weeks are time-balanced, and Extended is capped.)
 // PTO-463: the carried days Auto Maxxer is to use by their date: those still unused, no more than the workdays left to take them on. None with 12/31 (they are in the days that keep), once the date has gone by, or while the year is over its balance.
 const autoSeek = (y, left, unused) => { const b = balance()[y]; if (b.day === null || b.end || left < 0 || !(unused > 0)) return 0; let n = 0; for (let i = Math.max(0, pyA(y)); i <= b.day && n < unused; i++) if (isWork(i) && !isPast(i) && (!PTO.has(i) || autoTag(i))) n += addCost(i); return RN(Math.min(unused, n)); };
-const AUTO_USE = 1e8, AUTO_SHAPE = 1e6, AUTO_OFF = 1e3, AUTO_HOL = 5, AUTO_ON = 0.5, AUTO_GAP = 0.03, AUTO_BAL = 3000, AUTO_COST = 1e5, AUTO_MUST = 1e11, AUTO_WK = 3e3, AUTO_LEN = 0.2;
-function autoPlan() {
+const AUTO_USE = 1e8, AUTO_SHAPE = 1e6, AUTO_OFF = 1e3, AUTO_HOL = 30, AUTO_ON = 0.5, AUTO_GAP = 500, AUTO_BAL = 3000, AUTO_COST = 1e5, AUTO_MUST = 1e11, AUTO_WK = 3e3, AUTO_LEN = 100,
+  AUTO_OUT = 5000, AUTO_FAR = 1000, AUTO_LOSS = 2, AUTO_VARY = [250, 500, 900, 1600], AUTO_KEEP = 400;
+function autoPlan(next) { clearTimeout(AUTOT);
   const was = { rows: holdRows() };
   autoDrop(); preBuild(); holdSync();
   const A = S.auto, M = META.auto, B = balance(), live = pyOn(), YRS = pys(), [wlo, whi] = M.bands.week, budget = {};
@@ -2259,6 +2265,12 @@ function autoPlan() {
   for (const y of YRS) { const on = live.includes(y), n = A.n[y] ?? Infinity, u = on ? autoSeek(y, B[y].left, B[y].exp - B[y].by) : 0;
     budget[y] = on ? Math.max(0, Math.min(B[y].left + u, n)) : 0; keep[y] = on ? Math.max(0, Math.min(B[y].left, n)) : 0; seek[y] = Math.min(u, budget[y]); }
   const away = new Set(AWAY.flatMap(g => g.d)), segs = segments(), fixed = segs.filter(x => x.p.some(k => !isAnchor(k)));
+  // PTO-410 (Lief, 12/27/2026): the timeframe. A day's distance from it is in months, to the nearest month of it among the years planned; a break is in it when
+  // no more than half its PTO days are outside. room: its days still to come, which the breaks share evenly.
+  const inW = autoIn(A.w), mon = i => yearOf(i) * 12 + dateOf(i).getMonth(), mons = new Set(); let room = 0;
+  for (let i = 0; i < NDAYS; i++) if (live.includes(pyOf(i)) && !isPast(i) && inW(dateOf(i).getMonth())) { room++; mons.add(mon(i)); }
+  const farOf = m => mons.size ? Math.min(...[...mons].map(x => Math.abs(x - m))) : 0;
+  const place = days => { let out = 0, n = 0; for (const i of days) { const f = farOf(mon(i)); if (f) { n++; out += AUTO_OUT + AUTO_FAR * (f - 1); } } return { out, inn: n * 2 <= days.length }; };
   const cands = [], seen = new Set(), holRank = {}; M.hol.forEach((grp, r) => grp.forEach(id => { holRank[id] = M.hol.length - r; }));
   // One break on offer: the PTO days it adds, and the card whose step it is (none for a long weekend). Its first and last day
   // off are those of the whole break it makes, whoever holds the other PTO days in it.
@@ -2273,11 +2285,11 @@ function autoPlan() {
     const y0 = pyOf(days[0]), y1 = pyOf(days[days.length - 1]), c0 = days.filter(k => pyOf(k) === y0).length;
     if (!budget[y0] || (y1 !== y0 && !budget[y1])) return;
     seen.add(id);
-    let hol = 0, near = 0, run = 0, was = 0; for (let k = start; k <= end; k++) { run = isOff(k) ? run + 1 : 0; if (run > was) was = run; }
+    let hol = 0, run = 0, was = 0; const near = []; for (let k = start; k <= end; k++) { run = isOff(k) ? run + 1 : 0; if (run > was) was = run; }
     const gain = total - was;
     for (let k = start; k <= end; k++) { const h = bankAt(k); if (h) hol = Math.max(hol, holRank[String(h.of ?? h.id).replace(/\d+$/, "")] || 0); }
-    for (const x of fixed) { if (x.a <= end && x.b >= start) continue; const d = x.b < start ? start - x.b - 1 : x.a - end - 1; if (d < M.gap) near += (1 - Math.max(0, d) / M.gap) ** 2; }
-    cands.push({ a: start, b: end, v: 0, y0, c0, y1, c1: days.length - c0, days, g, key, total, lo: glo, gain, hol, on, near });   // glo: the card's first day (the chevron side, U4)
+    for (const x of fixed) { if (x.a <= end && x.b >= start) continue; const d = x.b < start ? start - x.b - 1 : x.a - end - 1; near.push(Math.max(0, d)); }
+    cands.push({ a: start, b: end, v: 0, y0, c0, y1, c1: days.length - c0, days, g, key, total, lo: glo, gain, hol, on, near, ...place(days) });   // glo: the card's first day (the chevron side, U4)
   };
   // U2 (M9): the chevrons of every card that is not at rest, from where the card stands outward. Hand days are Maxxer Days:
   // Auto-plan builds on them. U3: a card at rest is not used.
@@ -2313,9 +2325,13 @@ function autoPlan() {
   let ok = null, F = seek;   // F: what the plan in hand is to use of the carried days by their date
   for (const c of cands) for (const [y, k] of [[c.y0, "b0"], [c.y1, "b1"]]) c[k] = B[y].day === null ? 0 : c.days.filter(d => pyOf(d) === y && d <= B[y].day).length;   // its days on or before the date, in each year
   const run = (c, y, before) => { const f = F[y] || 0, n = y === c.y0 ? c.c0 : c.c1, by = y === c.y0 ? c.b0 : c.b1; return !f || n === by || before + by >= f ? before + n : RN(f + n - by); };
+  // even: the days between two breaks when the plan's breaks stand evenly in the timeframe. reuse: what a PTO day loses for each version already shown that holds it
+  let even = M.gap, weekGap = M.gap, reuse = 0;
+  const used = new Map(), sq = d => d < even ? (1 - d / even) ** 2 : 0;
   const solve = (list, bud, shape, must, wk, use = true, all = true) => { must = must || [];
-    for (const c of list) c.v = (use ? AUTO_USE * c.days.length + (shape(c) ? AUTO_SHAPE : 0) : (shape(c) ? AUTO_USE : 0) - AUTO_COST * c.days.length) + AUTO_OFF * c.gain - (c.total >= wlo ? AUTO_WK * c.days.length : 0) + AUTO_HOL * c.hol * (shape(c) ? 2 : 1) + AUTO_LEN * c.total + (c.on ? AUTO_ON : 0) - AUTO_GAP * c.near + (must.includes(c) ? AUTO_MUST : 0);
-    return autoSolve(list, bud, { gap: M.gap, gapW: AUTO_GAP, ok, run: all ? run : null, wk: wk || null, wkW: AUTO_BAL }); };
+    for (const c of list) c.v = (use ? AUTO_USE * c.days.length + (shape(c) && c.inn ? AUTO_SHAPE : 0) : (shape(c) ? AUTO_USE : 0) - AUTO_COST * c.days.length) + AUTO_OFF * c.gain - (c.total >= wlo ? AUTO_WK * c.days.length : 0) - c.out + AUTO_HOL * c.hol * (shape(c) ? 2 : 1) + (reuse ? AUTO_KEEP : AUTO_LEN) * c.total + (c.on ? AUTO_ON : 0)
+      - AUTO_GAP * c.near.reduce((t, d) => t + sq(d), 0) - (reuse ? reuse * (use ? 1 : AUTO_COST / AUTO_OFF) * c.days.reduce((t, k) => t + (used.get(k) || 0), 0) : 0) + (must.includes(c) ? AUTO_MUST : 0);
+    return autoSolve(list, bud, { gap: even, gapW: AUTO_GAP, ok, run: all ? run : null, wk: wk || null, wkW: AUTO_BAL, wkGap: weekGap }); };
   const choose = budget => { let picks;
   if (A.k === "long") picks = solve(cands, budget, isLong);
   else if (A.k === "week") picks = solve(cands, budget, isWeek, null, isWeek);
@@ -2323,11 +2339,11 @@ function autoPlan() {
     const cap = M.bands.ext[1], full = c => { let n = 0; for (let k = c.a; k + 4 <= c.b; k++) if (dateOf(k).getDay() === 1) n++; return n; };   // the whole Monday-to-Friday weeks inside the break
     const size = new Map(cands.map(c => [c, !cap || c.total <= cap ? Math.min(full(c), M.extWeeks) : 0])), long = c => size.get(c) > 0;
     let must = [];
-    for (let n = M.extWeeks; n >= 1; n--) must = solve(cands.filter(c => size.get(c) === n || must.includes(c)), budget, c => size.get(c) === n, must, long, false);
+    for (let n = M.extWeeks; n >= 1; n--) must = solve(cands.filter(c => c.inn && size.get(c) === n || must.includes(c)), budget, c => size.get(c) === n, must, long, false);
     picks = solve(cands, budget, isLong, must);
   } else {   // Balanced: weeks with about half the days of each year, then long weekends with the rest
     const half = {}; for (const y of YRS) { const n = Math.floor(budget[y] + 1e-6); half[y] = Math.min(n, Math.round(n / 2 / M.balWeek) * M.balWeek); }
-    picks = solve(cands, budget, isLong, solve(cands.filter(isWeek), half, isWeek, null, isWeek, true, false));   // half is the weeks' own share: the carried days are the whole plan's
+    picks = solve(cands, budget, isLong, solve(cands.filter(c => c.inn && isWeek(c)), half, isWeek, null, isWeek, true, false));   // half is the weeks' own share: the carried days are the whole plan's
   }
   return picks; };
   // PTO-050 (Lief, chat 88): breaks are ranked and counted in whole days, as before. A part day costs only its fill (and a 9/80's short day its
@@ -2342,14 +2358,35 @@ function autoPlan() {
       const next = { ...whole }; YRS.forEach((y, x) => { if (full[x]) next[y] += more[x]; }); const ps = pick(next);
       if (YRS.some(y => spent(ps, y) > budget[y] + 1e-6)) break; picks = ps; Object.assign(whole, next); }
     return picks; };
-  let picks = plan(budget, seek);
-  // Where Days to Use is less than the year has and the carried days cannot all be placed by their date, days that keep make up the count
-  if (YRS.some(y => seek[y] && A.n[y] !== null && count(picks, y) < Math.floor(budget[y] + 1e-6))) { const ps = plan(keep, {}), n = l => YRS.reduce((t, y) => t + count(l, y), 0); if (n(ps) > n(picks)) picks = ps; }
+  const whole1 = () => { let picks = plan(budget, seek);
+    // Where Days to Use is less than the year has and the carried days cannot all be placed by their date, days that keep make up the count
+    if (YRS.some(y => seek[y] && A.n[y] !== null && count(picks, y) < Math.floor(budget[y] + 1e-6))) { const ps = plan(keep, {}), n = l => YRS.reduce((t, y) => t + count(l, y), 0); if (n(ps) > n(picks)) picks = ps; }
+    return picks; };
+  // How far apart the breaks can stand follows from how many there are, so a plan is made, its breaks are counted and it is made again
+  const settle = r => { reuse = r; if (r) { even = AUTOSEEN.top.even; weekGap = AUTOSEEN.top.weekGap; return whole1(); }   // a version stands as far apart as the first
+    even = weekGap = M.gap; let ps = whole1(), n = -1;
+    for (let t = 0; t < 2; t++) { const own = fixed.filter(x => x.p.some(k => inW(dateOf(k).getMonth()))).length, m = ps.filter(c => c.inn).length + own; if (m === n || !m) break;
+      n = m; even = Math.max(1, room / m); weekGap = M.gap * Math.min(1, A.w[1] / 12); ps = whole1(); }
+    return ps; };
+  const idOf = ps => ps.flatMap(c => c.days).sort((x, y) => x - y).join(), gainOf = ps => ps.reduce((t, c) => t + c.gain, 0), sizeOf = ps => ps.reduce((t, c) => t + c.days.length, 0), offOf = ps => ps.reduce((t, c) => t + c.total, 0);
+  // The versions (Lief, 12/27/2026): the first is the best plan. Generate after a Reset, with nothing else changed, gives one not shown yet: the days already shown
+  // lose score, and of the plans that add at most AUTO_LOSS fewer days off than the best, the one that shares least with those shown is taken. With none left it starts over.
+  const sig = JSON.stringify([A.k, A.w, budget, cands.map(c => c.days)]); if (!next || (AUTOSEEN.sig && AUTOSEEN.sig !== sig)) AUTOSEEN = { sig, l: [] }; AUTOSEEN.sig = sig;
+  const best = () => { const ps = settle(0); AUTOSEEN.top = { id: idOf(ps), gain: gainOf(ps), off: offOf(ps), n: sizeOf(ps), even, weekGap }; return ps; };
+  let picks = AUTOSEEN.top ? null : best(); const l = AUTOSEEN.l, top = AUTOSEEN.top;
+  if (l.includes(top.id)) { const last = new Set(l[l.length - 1].split(",").map(Number)); let hit = null;
+    l.forEach(x => x.split(",").forEach(k => used.set(+k, (used.get(+k) || 0) + 1)));
+    for (const r of AUTO_VARY) { const ps = settle(r); if (l.includes(idOf(ps)) || sizeOf(ps) < top.n || gainOf(ps) < top.gain - AUTO_LOSS) continue;
+      const ks = ps.flatMap(c => c.days), same = (ks.filter(k => last.has(k)).length + ks.reduce((t, k) => t + (used.get(k) || 0), 0) / l.length) / ks.length + 4 * Math.max(0, 1 - offOf(ps) / top.off);
+      if (!hit || same < hit.same) hit = { ps, same }; if (same < 0.25) break; }
+    picks = hit ? hit.ps : null; if (!hit) AUTOSEEN.l = []; }
+  picks = picks || best();
+  if (picks.length) AUTOSEEN.l.push(idOf(picks));
   // U4: a chevron Auto-plan takes is chevron days with the Auto tag; a long weekend is Hand days with the Auto tag, and so has a card.
   for (const c of picks) c.days.forEach(k => put(k, c.g ? { k: "c", a: true, s: k < c.lo ? "L" : "R" } : { k: "h", a: true }));
   selDay = null; candDays = new Set(); if (picks.length) FLT.add("auto"); ptoChanged();
   AUTOUNDO = { rows: was.rows, sig: holdSig() };
-  if (picks.length) see(CELLS.get(picks[0].days[0]), { block: "center", behavior: "smooth" });
+  if (picks.length && next && AUTOSEEN.l.length === 1) see(CELLS.get(picks[0].days[0]), { block: "center", behavior: "smooth" });
 }
 function buildAuto() {
   const st = $("au-strat"), n = $("au-ns");
@@ -2358,42 +2395,62 @@ function buildAuto() {
       : k === "week" ? `Prefers breaks of ${lo} to ${hi} days off; days left over go to long weekends` : "Three-week breaks first, then two weeks, then one; days left over go to long weekends";
     b.dataset.t = b.title; b.addEventListener("click", ev => { const p = ev.currentTarget; p.blur();
       if (p.getAttribute("aria-pressed") === "true") { autoUndo(); return; }   // PTO-284 (Lief, chat 62): deselecting the picked pill is Reset
-      S.auto.k = k; autoPlan(); scnKeep(); }); st.appendChild(b); }   // PTO-278 (Lief, chat 61): a pill runs Auto-plan
+      autoGo(k); }); st.appendChild(b); }   // PTO-278 (Lief, chat 61): a pill runs Auto-plan
+  // PTO-410: the strategy's thermometer, from the shortest breaks to the longest
+  const sr = $("au-s"); sr.max = AUTO_SL.length - 1; $("au-sk").innerHTML = AUTO_SL.slice(1, -1).map((k, i) => `<i style="left:${(i + 1) / (AUTO_SL.length - 1) * 100}%"></i>`).join("");
+  sr.addEventListener("input", () => { const k = AUTO_SL[+sr.value]; if (k === S.auto.s) return; S.auto.s = k; if (S.auto.k) S.auto.k = k; autoLive(); });
+  buildFrame();
   // PTO-291 (Lief, chat 63): a slider a year from 0 to All (every day Auto-plan could use that year), whole days, one length whatever the count
-  // PTO-292 (Lief, chat 63): a click on the year sets 0, a click on the figure sets All
-  for (const y of PYS) { const lab = document.createElement("div"), ri = document.createElement("input"), pl = document.createElement("span"), out = document.createElement("output"),
-      tr = document.createElement("div"), tk = document.createElement("div");
-    lab.className = "aunr"; lab.id = "au-nl" + y; pl.className = "auny"; pl.textContent = "None"; pl.title = "Set to 0 days";   // PTO-394 (Lief, chat 84): None, was the year
-    ri.type = "range"; ri.id = "au-n" + y; ri.min = 0; ri.step = 1; out.id = "au-no" + y; out.title = "Set to All"; tr.className = "aunt"; tk.className = "aunk"; tk.id = "au-nk" + y;
-    
-    const set = v => { const mx = +ri.max; S.auto.n[y] = v >= mx ? null : v; renderAuto(); scnKeep(); };
-    ri.addEventListener("input", () => set(+ri.value));
-    pl.addEventListener("click", () => { if (ri.disabled) return; ri.value = 0; set(0); });
-    out.addEventListener("click", () => { if (ri.disabled) return; ri.value = ri.max; set(+ri.max); });
-    const note = document.createElement("span"); note.className = "prt"; note.id = "au-nt" + y; note.textContent = "";   // PTO-394: each slider's note under it (aunShow)
-    tr.append(tk, ri); lab.append(pl, tr, out, note); n.appendChild(lab); }
+  for (const y of PYS) { const row = document.createElement("div"); row.className = "thr"; row.id = "au-nl" + y;
+    row.innerHTML = `<span class="thl" id="au-nh${y}"></span><span class="thv" id="au-nt${y}"></span><div class="aunt"><div class="aunk" id="au-nk${y}"></div><input type="range" id="au-n${y}" min="0" step="1"></div>`; n.appendChild(row);
+    const ri = $("au-n" + y); ri.addEventListener("input", () => { S.auto.n[y] = +ri.value >= +ri.max ? null : +ri.value; autoLive(); }); }
 }
+// PTO-410: a thermometer moved while a plan is on makes the plan again, a moment after the last step; with no plan it waits for Generate
+function autoLive() { renderAuto(); scnKeep(); clearTimeout(AUTOT); if (S.auto.k) AUTOT = setTimeout(() => { if (S.auto.k) { autoPlan(false); scnKeep(); } }, 40); }
+const autoGo = k => { S.auto.s = S.auto.k = k; autoPlan(true); scnKeep(); }, autoHas = () => [...HOLD.keys()].some(autoTag);
+const AUTO_SL = ["long", "bal", "week", "ext"];
+// PTO-410 (Lief, chat 119 and 12/27/2026): the timeframe, one slider over the year, January to December. Its ends resize it (AUTO_MIN months at least), its middle
+// moves it, and past either edge it goes on at the other, so winter is one piece. S.auto.w: its first month and how many; all twelve is the whole year.
+const mon3 = m => MNAMES[m].slice(0, 3), frameSay = w => w[1] === 12 ? "All Year" : `${mon3(w[0])} \u2013 ${mon3((w[0] + w[1] - 1) % 12)}`;
+function frameSet(m, n) { n = Math.max(AUTO_MIN, Math.min(12, n)); m = n === 12 ? 0 : ((m % 12) + 12) % 12; if (m === S.auto.w[0] && n === S.auto.w[1]) return; S.auto.w = [m, n]; autoLive(); }
+function buildFrame() { const bar = $("au-w"), ends = [$("au-wa"), $("au-wb")]; let d = null;
+  $("au-wk").innerHTML = Array.from({ length: 11 }, (_, i) => `<i style="left:${(i + 1) / 12 * 100}%"></i>`).join("");
+  const at = ev => { const q = bar.getBoundingClientRect(); return (ev.clientX - q.left - 8) / (q.width - 16) * 12; };
+  bar.addEventListener("pointerdown", ev => { if (ev.button) return; ev.preventDefault(); let [m, n] = S.auto.w; const x = at(ev), L = m, R = m + n > 12 ? m + n - 12 : m + n, dl = Math.abs(x - L), dr = Math.abs(x - R), px = 12 / (bar.clientWidth - 16);
+    let k = Math.min(dl, dr) <= 11 * px ? (dl < dr ? 0 : 1) : 2;
+    if (k === 2 && n < 12 && ((Math.floor(x) - m) % 12 + 12) % 12 >= n) { frameSet(Math.round(x - n / 2), n); [m, n] = S.auto.w; }   // a press outside it brings it there
+    d = { k, x, m, n }; bar.setPointerCapture(ev.pointerId); bar.classList.toggle("mv", k === 2); ends[k === 1 ? 1 : 0].focus({ preventScroll: true }); });
+  bar.addEventListener("pointermove", ev => { if (!d) return; const q = Math.round(at(ev) - d.x);
+    if (d.k === 2) { if (d.n < 12) frameSet(d.m + q, d.n); } else if (d.k === 1) frameSet(d.m, d.n + q); else { const n = Math.max(AUTO_MIN, Math.min(12, d.n - q)); frameSet(d.m + d.n - n, n); } });
+  for (const t of ["pointerup", "pointercancel"]) bar.addEventListener(t, () => { d = null; bar.classList.remove("mv"); });
+  // Keys: the arrows move the end in hand, with Shift the whole timeframe; Home is the whole year again
+  ends.forEach((e, k) => e.addEventListener("keydown", ev => { const q = /^Arrow(Right|Up)$/.test(ev.key) ? 1 : /^Arrow(Left|Down)$/.test(ev.key) ? -1 : 0, [m, n] = S.auto.w; if (ev.key === "Home") { ev.preventDefault(); return frameSet(0, 12); } if (!q) return; ev.preventDefault();
+    if (ev.shiftKey) { if (n < 12) frameSet(m + q, n); } else if (k) frameSet(m, n + q); else if (n - q >= AUTO_MIN && n - q <= 12) frameSet(m + q, n - q); }));
+}
+function frameShow() { const [m, n] = S.auto.w, e = m + n, wrap = e > 12, R = wrap ? e - 12 : e, pos = f => `calc(8px + (100% - 16px) * ${f / 12})`, bar = $("au-w"), F = $("au-wf").children;
+  $("au-wv").textContent = frameSay(S.auto.w); $("au-wa").style.left = pos(m); $("au-wb").style.left = pos(R);
+  F[0].style.left = m ? pos(m) : 0; F[0].style.right = wrap || e === 12 ? 0 : pos(12 - e); F[1].hidden = !wrap; F[1].style.left = 0; F[1].style.right = pos(12 - R);
+  bar.title = n === 12 ? "Drag either end to favor part of the year" : "Drag the middle to move it, an end to resize it";
+  [["au-wa", "First month", m], ["au-wb", "Last month", (e - 1) % 12]].forEach(([id, w, v]) => { const x = $(id); x.setAttribute("aria-label", `Timeframe: ${w.toLowerCase()}`); x.setAttribute("aria-valuenow", v + 1); x.setAttribute("aria-valuetext", MNAMES[v]); }); }
 // All, for the slider: the days left in the year with Auto-plan's own days given back, as Auto-plan counts them when it runs
 const aunMax = y => { const b = balance()[y], mine = [...HOLD.keys()].filter(i => autoTag(i) && pyOf(i) === y), by = byDay(b, y, mine, goneCost), left = netWith(b, -sumOf(mine, goneCost), -by); return Math.max(0, Math.floor(left + autoSeek(y, left, b.exp - b.by + by) + 1e-6)); };
 // PTO-317 (Lief, chat 68): at most five ticks, at a whole step of days: 5 days ticks every day, 10 every 2 days; none at 0
 function aunTicks(y, mx) { const k = $("au-nk" + y); if (+k.dataset.mx === mx) return; k.dataset.mx = mx; k.innerHTML = ""; if (!mx) return;
   const st = Math.ceil(mx / 5);
   for (let v = st; v < mx; v += st) k.insertAdjacentHTML("beforeend", `<i style="left:${v / mx * 100}%"></i>`); }
-// PTO-394 (Lief, chat 85): the right pill reads All and sets All; the count is the note under the slider, "N Days Used" (the year first
-// when two are shown). The pill held the count until v2.0.j, the note "Days to Use".
-let AUN_MANY = false;
-function aunShow(y) { const ri = $("au-n" + y), v = S.auto.n[y], mx = +ri.max, at = v === null ? mx : Math.min(v, mx); $("au-no" + y).textContent = "All";
-  $("au-nt" + y).textContent = `${AUN_MANY ? pyName(y) + ": " : ""}Use ${balAmt(at)}`;   // PTO-404 (Lief, chat 87): present tense (N Days Used until v2.0.o)
-  ri.parentNode.style.setProperty("--fr", mx ? at / mx : 0);   // PTO-394: the thermometer filled to the thumb
-  $("au-nl" + y).classList.toggle("off", ri.disabled); $("au-nl" + y).querySelector(".auny").classList.toggle("on", !ri.disabled && at === 0); $("au-no" + y).classList.toggle("on", !ri.disabled && v === null);
-  ri.title = v === null ? `All the days left in ${pyName(y)}` : `${bal(v)} of ${balAmt(+ri.max)} in ${pyName(y)}`; ri.setAttribute("aria-label", `PTO days for Auto-plan to use in ${pyName(y)}`); ri.setAttribute("aria-valuetext", v === null ? "All" : balAmt(v)); }
 function renderAuto() {
-  const has = [...HOLD.keys()].some(autoTag);   // PTO-278: a pill shows picked, and Reset is live, only while Auto-plan days are in the plan
-  for (const b of $("au-strat").children) { const on = has && b.dataset.k === S.auto.k; b.setAttribute("aria-pressed", on); b.title = b.dataset.t + (on ? ". Click again to remove the days Auto-plan placed" : ". Click to plan"); }
-  const live = pyOn(), many = live.length > 1, lim = live.some(y => S.auto.n[y] !== null); foldSay($("auf-l"), "Days to Use", lim);
+  const has = autoHas(), A = S.auto, name = AUTO_K.find(x => x[0] === A.s)[1];   // PTO-278: a pill shows picked, and Reset is live, only while Auto-plan days are in the plan
+  for (const b of $("au-strat").children) { const on = has && b.dataset.k === A.k; b.setAttribute("aria-pressed", on); b.title = b.dataset.t + (on ? ". Click again to remove the days Auto-plan placed" : ". Click to plan"); }
+  const sr = $("au-s"), at = AUTO_SL.indexOf(A.s); sr.value = at; sr.parentNode.style.setProperty("--fr", at / (AUTO_SL.length - 1)); sr.title = $("au-strat").querySelector(`[data-k="${A.s}"]`).dataset.t; sr.setAttribute("aria-valuetext", name); $("au-sv").textContent = name;
+  frameShow();
+  const live = pyOn(); let can = false;
   for (const y of PYS) { const on = live.includes(y); $("au-nl" + y).hidden = !on; if (!on) continue;
-    AUN_MANY = many;
-    const ri = $("au-n" + y), mx = aunMax(y); ri.max = mx; ri.disabled = mx === 0; aunTicks(y, mx); ri.value = S.auto.n[y] === null ? mx : Math.min(S.auto.n[y], mx); aunShow(y); }
+    const ri = $("au-n" + y), mx = aunMax(y), n = A.n[y], v = n === null ? mx : Math.min(n, mx); ri.max = mx; ri.disabled = mx === 0; aunTicks(y, mx); ri.value = v; if (v) can = true;
+    ri.parentNode.style.setProperty("--fr", mx ? v / mx : 0); $("au-nl" + y).classList.toggle("off", ri.disabled);
+    $("au-nh" + y).textContent = live.length > 1 ? `Days in ${pyName(y)}` : "Days to Use"; $("au-nt" + y).textContent = !mx ? "None Left" : !v ? "None" : v === mx ? `All ${bal(mx)}` : `${bal(v)} of ${bal(mx)}`;
+    ri.title = n === null ? `All the days left in ${pyName(y)}` : `${bal(v)} of ${balAmt(mx)} in ${pyName(y)}`; ri.setAttribute("aria-label", `PTO days for Auto Maxxer to use in ${pyName(y)}`); ri.setAttribute("aria-valuetext", v === mx ? "All" : balAmt(v)); }
+  const b = $("aureset"), more = AUTOSEEN.l.length > 0; b.textContent = has ? "Reset" : "Generate"; b.classList.toggle("go", !has); b.disabled = !has && !can;
+  b.title = has ? "Remove the PTO days Auto Maxxer placed. Yours stay. Generate then gives another version" : !can ? "No PTO days to place" : more ? `Place your PTO days another way: ${name}` : `Place your PTO days: ${name}`;
 }
 
 // ---------- PTO segments + request ----------
@@ -3667,7 +3724,7 @@ function snapshot() {
     ...(AWAY.length ? { away: AWAY.flatMap((g, n) => g.d.map(i => [i, n, g.a ? 1 : 0])) } : {}),   // PTO-623
     ...(S.hrs.on || S.hrs.len !== null || S.hrs.short !== null ? { hrs: { ...S.hrs } } : {}), ...(PART.size ? { part: [...PART].sort((a, b) => a[0] - b[0]).map(([i, p]) => [i, p.h, p.keep ? 1 : 0]) } : {}),   // PTO-050
     ...(hKeys().length ? { hunit: hKeys() } : {}), ...(S.useBy ? { useBy: { m: S.useBy.m, d: S.useBy.d } } : {}),
-    auto: { k: S.auto.k, n: Object.fromEntries(YEARS.concat(S.auto.n[YEAR - 1] === null ? [] : [YEAR - 1]).map(y => [y, S.auto.n[y]])) } };
+    auto: { k: S.auto.k, s: S.auto.s, w: S.auto.w, n: Object.fromEntries(YEARS.concat(S.auto.n[YEAR - 1] === null ? [] : [YEAR - 1]).map(y => [y, S.auto.n[y]])) } };
 }
 const pyKept = () => PYS.filter(y => y >= YEAR || S.bal[y].grant !== null || S.bal[y].carry !== null);
 // One plan with each of its days passed through f. A reminder in one year alone keeps that year ("off" is the page's first).
@@ -3772,7 +3829,9 @@ function scnApply(d) {   // the state alone, nothing drawn: tlPlans reads the ot
   { const m = new Map(); for (const r of arr(d.away)) if (Array.isArray(r) && Number.isInteger(r[0]) && inRange(r[0])) { if (!m.has(r[1])) m.set(r[1], { d: [], a: !!r[2] }); m.get(r[1]).d.push(r[0]); } AWAY = [...m.values()]; for (const g of AWAY) g.d.sort((x, y) => x - y); }   // PTO-623
   PART.clear(); for (const r of arr(d.part)) if (Array.isArray(r) && Number.isInteger(r[0]) && inRange(r[0]) && typeof r[1] === "number" && r[1] > 0 && r[1] < 24) PART.set(r[0], { h: r[1], keep: !!r[2] });
   { const a = obj(d.auto); const okN = v => Number.isInteger(v) && v >= 0 && v <= 366 ? v : null;   // PTO-290: one figure for each year; an older scenario's single figure goes to every year
-    S.auto = { k: AUTO_K.some(x => x[0] === a.k) ? a.k : null, n: Object.fromEntries(PYS.map(y => [y, okN(Number.isInteger(a.n) ? a.n : obj(a.n)[y])])) }; }
+    clearTimeout(AUTOT); AUTOSEEN = { sig: null, l: [] };
+    const kOk = k => AUTO_K.some(x => x[0] === k) ? k : null, w = a.w;
+    S.auto = { k: kOk(a.k), s: kOk(a.s) || kOk(a.k) || "bal", w: Array.isArray(w) && Number.isInteger(w[0]) && w[0] >= 0 && w[0] < 12 && Number.isInteger(w[1]) && w[1] >= AUTO_MIN && w[1] < 12 ? [w[0], w[1]] : [...AUTO_ALL], n: Object.fromEntries(PYS.map(y => [y, okN(Number.isInteger(a.n) ? a.n : obj(a.n)[y])])) }; }
   for (const r of arr(d.pers)) {
     if (!r || !persValid(mmdd(r.m, r.d)) || PERS.some(p => p.m === r.m && p.d === r.d)) continue;
     const p = { id: +r.id || ++persSeq, m: r.m, d: r.d, name: fileName(r.name, 60) || $("pers-form").dataset.default, named: !!r.named,
