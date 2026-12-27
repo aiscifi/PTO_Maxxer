@@ -2,7 +2,7 @@
 # so a re-import cannot undo a review. Add rows at the end; a reversal is a new row or a removed one, with its reason in decisions/.
 # action: merge (event joins the event in `to`; its name becomes an alias, its places and dates carry over), move (to: category path),
 #   rescope (to: general, national, state, abroad), rename (to: new name), drop, tag (to: place code; value: day_off=yes|optional, city=),
-#   date (to: YYYY-MM-DD, the event's own date that year), unalias (to: one alias, or * for all of them), mark (to: solemn; a day of remembrance or mourning, shown with a ribbon icon after the name; says nothing of the tier), undate (to: YYYY-MM-DD, a date the event no longer keeps), untag (to: a place code the event no longer has; a date kept only there goes too). rename value alias=no: the old name is not kept.
+#   date (to: YYYY-MM-DD, the event's own date that year; value also=yes: beside its others), unalias (to: one alias, or * for all of them), mark (to: solemn; a day of remembrance or mourning, shown with a ribbon icon after the name; says nothing of the tier), undate (to: YYYY-MM-DD, a date the event no longer keeps), untag (to: a place code the event no longer has; a date kept only there goes too). rename value alias=no: the old name is not kept.
 #   tier (to: 2 Major: known nationally, most households take part; 3 Important: known nationally, many take part by choice; 4 Common: known nationally, some take part or the day is only noted;
 #   5 All others: not widely known, the default; 1 is Official / Employer, the federal holidays, which are not events, so no row may set it. Renumbered from 0 to 4 at PTO-172), list (to: a category the event is also listed in; its home stays `category`).
 #   rescope national tags the event with the home country; scope itself is computed from the place tags.
@@ -1928,3 +1928,9 @@ n	action	event	name	to	value	decided	note
 1921	date	E00422	Red Nose Day (Comic Relief)	2029-05-24		Lief, chat 95 (PTO-253)	the Thursday before Memorial Day (05/28/2029); calendarr has 05/31
 1922	undate	E04255	Belmont Stakes	2029-06-02		Lief, chat 95 (PTO-253)	as row 347: the year is carried by the projected row in sports.tsv (06/09)
 1923	tier	E06925	Super Bowl LXIII (Las Vegas)	3		Lief, chat 95 (PTO-253)	as rows 283 and 284: On calendar
+1924	rename	E04113	Day of the Dead	Día de los Muertos (Day of the Dead)		Lief, chat 117 (PTO-621)	his title; the English name stays an alias
+1925	move	E04113	Día de los Muertos (Day of the Dead)	usobs/Cultural Celebrations		Lief, chat 117 (PTO-621)	a cultural celebration, beside Cinco de Mayo and Halloween
+1926	tier	E04113	Día de los Muertos (Day of the Dead)	3		Lief, chat 117 (PTO-621)	On Calendar, as Cinco de Mayo
+1927	date	E04113	Día de los Muertos (Day of the Dead)	2027-11-02	also=yes	Lief, chat 117 (PTO-621)	its second day (Smithsonian: Nov. 1 and Nov. 2)
+1928	date	E04113	Día de los Muertos (Day of the Dead)	2028-11-02	also=yes	Lief, chat 117 (PTO-621)	its second day (Smithsonian: Nov. 1 and Nov. 2)
+1929	date	E04113	Día de los Muertos (Day of the Dead)	2029-11-02	also=yes	Lief, chat 117 (PTO-621)	its second day (Smithsonian: Nov. 1 and Nov. 2)

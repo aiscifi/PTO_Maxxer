@@ -99,6 +99,7 @@ One cell, many marks. Each mark has one meaning and one place (UX invariant 3).
 | Green badge, bottom left ("3d") | First day of a break, with its length | `.badge` |
 | Dashed green outline; on the selected day the amber is drawn as a ring round it (v0.8.b, PTO-207) | A break on offer, under the pointer; on the Timeline round each run of its days (PTO-437) | `.day.cand`, `.tlcand` |
 | Amber outline | The selected day | `.day.sel` |
+| Amber outline round a run of days, one piece a week's row; on the Timeline round its days (PTO-619) | The break whose title was clicked in PTO Maxxer | `.hlb` in `.clines`, `.yd.hl`, `.tlsel` |
 | Ink disc behind the date (surface disc on a PTO or holiday fill; PTO-332, v1.0.e) | Today | `.day.today` |
 | Pink inset ring | Personal reminder | `.day.pers` |
 | Red inset ring | PTO ahead of accrual | `.day.ahead` |

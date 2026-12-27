@@ -133,7 +133,8 @@ def curate(B, year_doy, path='curation.tsv', years=None, registry='events.tsv'):
                     if not e.dates[d][0]: del e.dates[d]
             elif act == 'date':                               # to: YYYY-MM-DD, the event's own date that year
                 y = int(to[:4]); lo, hi = year_doy(y)
-                for d in [d for d, v in e.dates.items() if lo <= d < hi and v[0] is None]: del e.dates[d]
+                if val.get('also') != 'yes':                  # PTO-621: also=yes keeps the year's other dates (a day held on two)
+                    for d in [d for d, v in e.dates.items() if lo <= d < hi and v[0] is None]: del e.dates[d]
                 e.dates[year_doy(to)] = [None, '']
             elif act == 'merge':
                 b = get(to, n)
