@@ -112,6 +112,9 @@ const CASES = {
     tue("bal", 15); eq("Tuesday off, Balanced, 15 days: its weeks", segments().filter(x => x.p.length > 2).map(x => T.md(x.a).slice(0, 5) + "-" + T.md(x.b).slice(0, 5)).join(" "), "06/12-06/22 11/20-11/30");   // PTO-410 (chat 116); 05/22-06/01 at PTO-285, 01/01-01/10 before
     tue("ext", 15); eq("Tuesday off, Extended, 15 days: three weeks, nine days, two long weekends", segments().map(x => `${x.b - x.a + 1}/${x.p.length}`).sort().join(" "), "23/10 5/1 5/1 9/3");   // PTO-286 (chat 62, four chevrons); 10/3 23/11 5/1 at PTO-285, 10/3 23/10 5/1 5/1 before
     return F; },
+  "FL1 (PTO-616) a box of PTO Balance that loses its focus leaves the fold labels in place, so a press on one is a click": () => {
+    T.reset(); const x = PIN_IN.find(r => r.y === 2027 && r.k === "carry").inp, l = ["cof-l", "acf-l", "hrf-l"].map($); x.value = "3"; x.dispatchEvent(new Event("input")); const was = l.map(e => e.firstChild); x.dispatchEvent(new Event("blur"));
+    eq("the labels stay", l.map((e, i) => e.firstChild === was[i]), [true, true, true]); eq("Carryover reads On", l[0].textContent, "Carryover On"); return F; },
   "P11 (PTO-410, PTO-614) the days a PTO day adds decide: the days after Veterans Day and Thanksgiving first, no plain week while a holiday week is open; the boost reads them": () => {
     const set = (off, n) => { T.reset(); YF.sug = new Set([2027]); paintYearPills(); T.weekOff(off); S.bal[2027].grant = n; ptoChanged(); }, WK = ["Sat", "Sun"], fig = () => [...document.querySelectorAll("#sumpd .n")].map(e => e.textContent).join(" ");
     for (const k of ["bal", "long", "week", "ext"]) { set(WK, 2); T.auto(k); eq(`${k}, 2 days`, T.pto(), "11/12 11/26"); eq(`${k}, 2 days, the box`, fig(), "8 2 100%"); is(`${k}, 2 days`, d("11/26/2027"), { off: 4, pto: 1, boost: "100" }); }
