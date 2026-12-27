@@ -353,7 +353,7 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .sugs { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; max-height: 520px; overflow-y: auto; padding-right: 4px; scrollbar-gutter: stable; }
 .pht { flex: 1 1 auto; }
 .sughead { font-family: var(--f-body); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--c-legal); margin: 12px 0 0; }
-.ttl { border: 0; background: none; padding: 0; margin: 0; font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; } .ttl:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }   /* PTO-619 */
+.ttl { border: 0; background: none; padding: 0; margin: 0; font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; } .ttl:hover { color: var(--ink); }   /* PTO-619 */
 .sughead + .sug { margin-top: -3px; }   /* the card sits up against its holiday title */
 /* PTO-210 (Lief, chat 67): a reminder's or an event's card has a remove mark (pattern 24, the reminder box's look) at the right of its title row */
 .sughead:has(> .x) { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
@@ -630,7 +630,7 @@ body.mo2 #year { grid-template-columns: repeat(auto-fill, minmax(min(100%, max(v
 .clines i { position: absolute; z-index: 3; pointer-events: none; }
 .brkl { left: 0; right: 0; bottom: 0; height: 4px; background: var(--streak); border-radius: 0 0 4px 4px; }   /* not --focus: blue read as a Federal holiday */
 .planl { left: 4px; right: 4px; bottom: calc(var(--lb) + var(--x) * (var(--ln) + var(--lg))); height: var(--ln); background: var(--lc); border-radius: 3px; }
-.hlb { inset: 0 -1px; border: 2px solid var(--sel); border-radius: 6px; } .yd.hl { outline: 2px solid var(--sel); outline-offset: -1px; z-index: 1; }   /* PTO-619 (Lief, chat 117): the break whose title was clicked, in the selection amber, one outline a week's row */
+.clines .hlb { --o: 2px; inset: calc(-1 * var(--o)); border: 0 solid var(--sel); } .hlb.t { border-top-width: 2px !important; } .hlb.b { border-bottom-width: 2px !important; } .hlb.l { border-left-width: 2px !important; } .hlb.r { border-right-width: 2px !important; } .hlb.t.l { border-top-left-radius: 6px; } .hlb.t.r { border-top-right-radius: 6px; } .hlb.b.l { border-bottom-left-radius: 6px; } .hlb.b.r { border-bottom-right-radius: 6px; } body.mon1 .hlb { --o: 3px; } .yd.hl { outline: 2px solid var(--sel); outline-offset: -1px; z-index: 1; }   /* PTO-619 (Lief, chat 117): the break whose title was clicked, in the selection amber: one line round all its days, outside them, so the green line stays whole inside it (a box a week's row, under the day's ring and the green line, at v2.1.51) */
 .clines .bef { opacity: .45; filter: grayscale(1); }
 .day.cand { outline: 2px dashed var(--streak); outline-offset: -3px; }
 /* PTO-486 (Lief, chat 97): the selected day's ring is a shadow (it was an outline), under the break line; a day's inset marks (reminder, ahead of accrual, carryover lost)
@@ -1002,6 +1002,11 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 /* PTO-551, PTO-558 (Lief, chat 107): the Planner tab: no box round the cards (#p-max was a panel); the tabs and the views row hold still and
    the cards scroll in #sugscroll, whose scroll bar starts under the views row */
 .pmax { min-width: 0; } .sugscroll { min-height: 0; }
+/* PTO-620 (Lief, chat 117): the card filter: row 47's joined box, any number on; it holds still over the cards */
+.cflt { flex: none; display: flex; height: 32px; box-sizing: border-box; margin: 0 0 2px; border: 1px solid var(--field); border-radius: var(--r); background: var(--surface); overflow: hidden; container-type: inline-size; }
+.cflt button { flex: 1 1 auto; min-width: 0; border: 0; border-left: 1px solid var(--field); padding: 0 5px; background: none; font: 700 12px var(--f-body); color: var(--muted); white-space: nowrap; cursor: pointer; } .cflt button:first-child { border-left: 0; }
+.cflt button:hover { background: var(--bg); color: var(--ink); } .cflt button[aria-pressed="true"] { background: var(--pick); color: var(--ink); } .cflt button:focus-visible { outline-offset: -2px; }
+.cflt i { display: inline-block; min-width: 2ch; margin-left: 4px; font: 600 11px var(--f-data); text-align: left; } @container (max-width: 330px) { .cflt i { display: none; } }
 @media screen and (min-width: 901px) {
   .left[data-tab="max"] { overflow: hidden; padding-bottom: 0; scrollbar-gutter: auto; padding-right: 8px; }
   .left[data-tab="max"] #p-max { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
@@ -1335,7 +1340,7 @@ body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.
 #hrg .mh { letter-spacing: 0; } #hrg:not(.c2) .ontog button { font-size: 11px; } #hrg:not(.c2) .mh { white-space: normal; }
 /* PTO-460 (Lief, chat 96): Prorate PTO and PTO Renews On, one line of PTO Balance while a Custom Range is on and nothing accrues; the row of boxes is 10px taller by it, the rest being room the box has */
 body.basic .prow, .prow[hidden] { display: none; }
-.prow { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; font-size: 12px; font-weight: 600; white-space: nowrap; } body:not(.basic) .strip:has(.prow:not([hidden])) { --sh: calc(154px + 31px * (var(--rows, 1) - 1)); } .prow [data-tip] { text-decoration: underline dotted; text-underline-offset: 3px; } .prow label { display: flex; align-items: center; gap: 6px; cursor: pointer; } .prow i { font-style: normal; } .prow input[type="checkbox"] { flex: none; width: 16px; height: 16px; margin: 0; accent-color: var(--streak); cursor: pointer; } .strip #rn-in { width: 46px; height: 22px; }
+.prow { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; font-size: 12px; font-weight: 600; white-space: nowrap; } body:not(.basic) .strip:has(.prow:not([hidden])) { --sh: calc(154px + 31px * (var(--rows, 1) - 1)); } .prow label { display: flex; align-items: center; gap: 6px; cursor: pointer; } .prow i { font-style: normal; } .prow label, .prow button { font: 700 11px var(--f-body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); } .prow button { height: 22px; padding: 0 8px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); cursor: pointer; } .prow button:hover { background: var(--bg); } .prow button[aria-pressed="true"] { background: var(--pick); color: var(--ink); }   .strip:is(.n1, .n2, .n3) .prow :is(label, button) { font-size: 10px; letter-spacing: 0; } .strip:is(.n1, .n2, .n3) .prow { gap: 4px; } .strip:is(.n1, .n2, .n3) .prow button { padding: 0 5px; } /* PTO-622 (Lief, chat 117): the row's own pill and the labels' capitals */ .strip #rn-in { width: 46px; height: 22px; }
 .prow { container-type: inline-size; } @container (max-width: 225px) { .prow i { display: none; } }
 /* PTO-386 (Lief, chat 85): the state list's preview: the days the state hovered or arrowed to adds, beside the states (above them on a phone) */
 #st-list { position: fixed; z-index: 45; min-width: 0; flex-direction: row-reverse; justify-content: flex-end; } #st-list.lf { flex-direction: row; } #st-list .copts { flex: none; width: var(--lw, 200px); }   /* PTO-415: placeSt() */
@@ -1532,7 +1537,7 @@ body.basic .prow, .prow[hidden] { display: none; }
         <summary><h2 class="ph"><span class="pht" data-tip="How much PTO do you have? Enter the days or hours you have available. Open Carryover for days carried over from last year, Accruals if PTO is only available the more days you work, and Hours to count in hours"><span id="h-days">PTO Balance</span></span><span class="sctl phr"><button type="button" class="sdef" id="pdef" title="Reset PTO Days: clear every PTO day on the calendar, and put Available, Carryover and Days to Use back as the page opens">Reset</button></span></h2></summary>
         <div class="meter" id="meter" role="group" aria-label="PTO balance"></div>
         <!-- PTO-460 (Lief, chat 96): in the Range menu until v2.0.53; offered while a Custom Range is on -->
-        <div class="prow" id="pro-row" hidden><label id="pro-l"><input type="checkbox" id="pro-c"><span id="pro-t" data-tip="">Prorate<i> PTO</i></span></label><label id="rn-l"><span data-tip="For a company whose PTO follows a fiscal year. Type the day that year starts, such as 07/01: your PTO renews on it. Leave 01/01 for a calendar year.">Fiscal Start</span><input type="text" id="rn-in" maxlength="5" placeholder="mm/dd" inputmode="numeric" autocomplete="off" aria-label="Fiscal start: the month and day your PTO year begins" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other"></label></div>
+        <div class="prow" id="pro-row" hidden><button type="button" id="pro-c" aria-pressed="false" data-tip="">Prorate<i> PTO</i></button><label id="rn-l"><span data-tip="For a company whose PTO follows a fiscal year. Type the day that year starts, such as 07/01: your PTO renews on it. Leave 01/01 for a calendar year.">Fiscal Start</span><input type="text" id="rn-in" maxlength="5" placeholder="mm/dd" inputmode="numeric" autocomplete="off" aria-label="Fiscal start: the month and day your PTO year begins" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other"></label></div>
         
         <!-- PTO-442 (Lief, chat 93): three folds on one line, each with its state in its label: a carryover or a pay cycle turns the first two on, the Hours label is its own switch (one fold, Carryover | Accruals, from v2.0.28 to v2.0.35) -->
         <div class="folds3">
@@ -1658,6 +1663,7 @@ body.basic .prow, .prow[hidden] { display: none; }
       <div class="pmax" id="p-max">   <!-- PTO-551, PTO-558 (Lief, chat 107): no box round the cards; the views row stays put and only the cards scroll (#sugscroll). A panel (details) until v2.1.q -->
         <!-- PTO-470 (Lief, chat 96): what the calendar's pane shows: Calendar or Timeline (in the header until v2.0.52) -->
         <div class="views" id="views"><div class="vtog" id="vtog" role="radiogroup" aria-label="View"><button type="button" role="radio" id="vw-cal" data-w="Calendar" aria-checked="true" title="Show the calendar">Calendar</button><button type="button" role="radio" id="vw-tl" data-w="Timeline" aria-checked="false" title="Show the year in one line: your breaks, the holidays and your totals">Timeline</button></div></div>
+        <div class="cflt" id="cflt" role="group" aria-label="Cards shown"></div>   <!-- PTO-620 (Lief, chat 117): the card filter, made by the script (renderFlt) -->
         <div class="sugscroll" id="sugscroll"></div>   <!-- the year folds (p-sug<year>), made by the script -->
       </div>
       </div>

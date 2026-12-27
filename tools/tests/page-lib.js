@@ -42,6 +42,7 @@ const NOW = "2026-11-26T12:00:00", URL = "http://pto.test/";
 // Everything below this line runs inside the page.
 function install() {
   const T = window.T = {};
+  if (typeof FLT0 !== "undefined") { FLT0 = ["hol", "auto", "imp"]; FLT = new Set(FLT0); }   // PTO-620: the cases read every card; the filter has its own case
   if (typeof setMode === "function") setMode(false, false);   // PTO-434: the cases run in Advanced, where every control is on screen; Basic has its own case
   const pad = n => String(n).padStart(2, "0");
   T.day = s => { const [m, d, y] = s.split("/").map(Number); return dayIndex(y, m - 1, d); };

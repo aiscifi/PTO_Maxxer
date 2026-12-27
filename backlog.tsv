@@ -4,11 +4,10 @@ PTO-410	Planner	2.1	13	Open	v2_3_features	Auto Maxxer: a Reset; picking a strate
 PTO-576	UX	2.1		Open	v2_3_features	Theme queue: Lief's eight photographs (his, CC0) for processing, titles to come; eleven candidates from the theme categories for his pick (docs/theme-queue.tsv)							
 PTO-579	UX	2.1		Open	v2_3_features	Themes: Jacksonville removed; Lief's four photographs as light themes; four links checked (StockSnap night city CC0, waiting on its full file; Duk Ling, Statue of Liberty, Beekman declined on license); portrait pictures for the portrait year view and print (proposed)							
 PTO-615	Planner	2.1		Open	v2_3_features	PTO Balance: a carryover entered as 3 days read as 3 hours; not reproduced				Lief, chat 116; his screenshot	G6 Interaction		
-PTO-617	UX	2.1		Open	v2_3_features	PTO Boost: Reset All reads Reset Plan				Lief, chat 117			
-PTO-618	Planner	2.1		Open	v2_3_features	PTO Maxxer cards: a click on a card's center also moves the selected day to the card's day, one it releases included				Lief, chat 117			
 PTO-619	Planner	2.1		Open	v2_3_features	PTO Maxxer cards: a click on a card's title centers the calendar on its break and highlights the break				Lief, chat 117			
 PTO-620	UX	2.1		Open	v2_3_features	PTO Maxxer cards: a filter (Holidays, Auto Maxxer, Important) over the cards				Lief, chat 117			
-PTO-621	Calendar	2.1		Open	v2_3_features	Events: Dia de los Muertos (with its accent) on 11/01 and 11/02, On Calendar; the search finds a name typed without its accents				Lief, chat 117			
+PTO-622	UX	2.1		Open	v2_3_features	PTO Balance: Prorate PTO is a pill, not a checkbox; no dotted underline under Prorate PTO and Fiscal Start; both in capitals as the box's other labels				Lief, chat 117			
+PTO-623	Planner	2.1		Open	v2_3_features	PTO Maxxer cards: a card of days taken by hand or by Auto Maxxer vanishes when its center releases them; keep it, or show where it went (proposed)				Lief, chat 117			
 PTO-034	Release	2.2		Open	v2_3_features	PWA / TWA packaging	Low-Med	Medium	R7	Native rewrite not warranted	G8 Platform	Medium	Low-Med
 PTO-216	UX	2.2		Open	v2_3_features	Personal Reminders: a preloaded set of custom icons to choose from when adding a reminder day (cake for a birthday, heart for an anniversary, and the like)				Lief, chat 50	G6 Interaction	Low-Med	Low-Med
 PTO-342	Planner	2.2		Open	v2_3_features	Check a trip: a typed first and last day, its PTO cost and days off, one click to take it; with PTO-212				Chat 75 project review (docs/reviews/project-review-1.0.md), F4. Lief, chat 75: added. Lief, chat 83: depends on PTO-212 and PTO-213 (right click and long press)	G6 Interaction	Med-High	Low-Med
@@ -612,6 +611,9 @@ PTO-612	UX	2.1		Rejected	closed	The settings row's titles centered?				Lief, cha
 PTO-613	Planner	2.1		Done	closed	Menu: Reset All Plans in the first section, a window asks before it clears				Lief, chat 115	G6 Interaction		
 PTO-614	UX	2.1		Done	closed	Maxxed Out reads PTO Boost; the days off per PTO day become a percentage, the boost				Lief, chat 116	G6 Interaction		
 PTO-616	Planner	2.1		Done	closed	PTO Balance: after typing in Carryover, the first click on Hours does nothing; the second opens it				Found by Claude, chat 116; not fixed	G6 Interaction		
+PTO-617	UX	2.1		Done	closed	PTO Boost: Reset All reads Reset Plan				Lief, chat 117			
+PTO-618	Planner	2.1		Done	closed	PTO Maxxer cards: a click on a card's center also moves the selected day to the card's day, one it releases included				Lief, chat 117			
+PTO-621	Calendar	2.1		Done	closed	Events: Dia de los Muertos (with its accent) on 11/01 and 11/02, On Calendar; the search finds a name typed without its accents				Lief, chat 117			
 PTO-432	Calendar	2.2		Merged	closed	The calendar shows several plans at the same time				Merged into PTO-596 (Lief, chat 114)	G3 Sharing and output		
 PTO-507	Release	2.3P		Done	closed	Blog: a Blog entry in the menu and a /blog section on ptomaxxer.com that holds the content pages (PTO-503 first)	High	Medium		Lief, chat 100: 'Add a Blog to the menu.'			
 PTO-512	Release	2.3P		Done	closed	Blog: an introductory post on the genesis of PTO Maxxer that graciously acknowledges the similar sites	High	Low		Lief, chat 100: now			
