@@ -41,8 +41,8 @@ no fact about the project should exist only in a chat.
 | `LICENSE` | PolyForm Noncommercial 1.0.0, the code (PTO-506) | - |
 | `LICENSE-DATA.md` | CC BY-NC 4.0, the event text and data, with the sources' own licenses kept (PTO-506) | edit |
 | `mockups/` | standalone design mockups for review; never part of the page or the build | edit |
-| `STATE.md` | what `pto orient` cannot show: holds, the artifact's address, known gaps. No rules, no history (PTO-627) | edit, when one of those changes |
-| `CLAUDE.md` | the one instruction file: the open, where to look, what Lief decides, constraints, publish, deploy and close, reports. Loaded by itself in every session | edit, on Lief's word |
+| `STATE.md` | what `pto orient` cannot show: the order of page work, holds, the artifact's address, known gaps. No rules, no history (PTO-627) | edit, when one of those changes |
+| `CLAUDE.md` | the one instruction file: the start, where to look, what Lief decides, parallel threads, constraints, publish and deploy, reports. Loaded by itself in every session | edit, by the project's coordinator or a thread it asks (Lief, 12/27/2026) |
 | `.claude/skills/` | `pto-publish`, `pto-deploy` and `pto-close`: the steps of each | edit |
 | `tools/publish-prep` | builds the page for a publish with its label written in, and prints the sha256 to prove it | edit |
 | `docs/data-sources/` | reference for the 0.7 event data (PTO-122, PTO-123): site registry, reuse assessment, origin test | edit |
@@ -125,9 +125,8 @@ again by hand. `mirror.cmd remove` deletes the task.
 
 ## Threads
 
-Several chats or threads may work in this repository at once, with one `CLAUDE.md` and one `STATE.md`; one at a time changes the
-page or publishes. The first message of a chat carries "Attach aiscifi/PTO_Maxxer with push access"; `add_repo` has been refused
-without that line. The data thread of chats 20 to 25 left its work in `docs/data-sources/` and `decisions/PTO-122.md`.
+Since 12/27/2026 the work runs in a claude.ai project: a coordinator starts threads, and several may work in this repository at once.
+How they share it is in `CLAUDE.md`, "Parallel threads". The numbered chats (1 to 120) that decisions and comments cite came before.
 
 ## Commands
 
@@ -140,7 +139,7 @@ python3 tools/pto log PTO-009 "Entry title" --body "What was decided and why"
 python3 tools/pto close-version 0.3
 python3 tools/pto report [--since v0.3.l]
 python3 tools/pto tag v0.3.m --artifact <version id>
-python3 tools/pto install        # once per clone, so at every session open
+python3 tools/pto install        # once per clone
 ```
 
 Fields: Category is UX, Planner, Calendar, Export, Release, Maintenance or Research. Status is

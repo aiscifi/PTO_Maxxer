@@ -478,6 +478,10 @@ def cmd_orient(a):
     opened = [r for r in rows if r["Status"] not in FINISHED]
     print("rows: %d total, %d open, %d on the closed tab"
           % (len(rows), len(opened), len([r for r in rows if r["Tab"] == "closed"])))
+    doing = [r for r in opened if r["Status"] == "In progress"]   # a thread that changes the page claims it this way (CLAUDE.md)
+    print("in progress: %s" % ("none" if not doing else ""))
+    for r in doing:
+        print("   %-8s %-5s %s" % (r["ID"], r["Version"], r["Item"]))
     built = [r for r in opened if r["Status"] == "Built"]
     print("live, waiting on Lief's check: %s" % ("none" if not built else ""))
     for r in built:

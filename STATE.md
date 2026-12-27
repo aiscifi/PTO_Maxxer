@@ -1,16 +1,26 @@
 # STATE
 
-Only what `tools/pto orient` cannot show: holds, the artifact's address and known gaps. `orient` gives the live, deployed and next
-labels, the open rows and the rows waiting on Lief's check. Finished work is in `decisions/` and git. `pto check` caps this file at
-4,000 bytes.
+Only what `tools/pto orient` cannot show: the order of page work, holds, the artifact's address and known gaps. Finished work is in
+`decisions/` and git. `pto check` caps this file at 4,000 bytes.
+
+## Order of page work (12/27/2026)
+
+One at a time in `build/page/`; `orient` shows which row is in progress.
+
+1. PTO-410: thermometer controls and a Generate / Reset pill in the Auto Maxxer box, with the algorithm update.
+2. PTO-626, with 620 and 622: the design work. From the chat 118 mockup he wants the enlarged view of what is selected and the
+   color themes; the rest did not impress him. Whether pills should stand for five kinds of control is open, so the pill entries in
+   `docs/patterns.md` describe the page and do not settle that work.
+3. PTO-628: the Planned Features list, once he approves the draft in its decisions file. The menu entry stays shut until then.
+
+PTO-299 (Help) follows PTO-410.
 
 ## Held on his word
 
-- Promotion (2.3P posts, press, notes): the site is not ready for general promotion (12/27/2026).
-- PTO-626 (settings row redesign): a mockup, nothing approved; waits on his review. PTO-410's year slider is drawn with it.
-- PTO-299 (Help) follows PTO-410. The Planned Features list (PTO-517) stays shut until he vets it.
-  PTO-356 to 360 (monetization) wait for 3.0.
-- PTO-615 (carryover read as hours): not reproduced; he will try.
+- Chat 101 of the original project: paused until he says go, which depends on progress here.
+- Promotion (2.3P posts, press, notes): the site is not ready for general promotion. The tagline is approved.
+- PTO-607 (several Cals): a proposal and mockup wait on his review. PTO-576: titles and picture choices wait on him.
+- PTO-356 to 360 (monetization) wait for 3.0.
 
 ## The artifact
 
