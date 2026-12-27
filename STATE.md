@@ -7,10 +7,10 @@ Only what `tools/pto orient` cannot show: the order of page work, holds, the art
 
 One at a time in `build/page/`; `orient` shows which row is in progress.
 
-1. PTO-410: the thermometers' new look, which Lief chose 12/27/2026 (`mockups/pto-410-looks/`, look 2, Bar).
-2. PTO-628: the Planned Features list, once he approves the draft in its decisions file. The menu entry stays shut until then.
+1. PTO-628: the Planned Features list, once he approves the draft in its decisions file. The menu entry stays shut until then.
 
-PTO-626, 620 and 622 are built (v2.1.56) and wait on his check. PTO-299 (Help) follows PTO-410. He finds the generator works well (12/27/2026); the thermometers' look needs work.
+PTO-626, 620 and 622 (v2.1.56) and PTO-410 with the Bar look he chose (v2.1.57) are built and wait on his check. PTO-299 (Help) follows
+PTO-410.
 
 ## Held on his word
 
