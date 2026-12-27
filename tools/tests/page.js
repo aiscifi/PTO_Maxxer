@@ -18,10 +18,10 @@ const script = args.includes("--script") ? args[args.indexOf("--script") + 1] : 
 // `step`, which adds the invariants after a click.
 const PRE = `const F = [], d = T.day, ny = d("01/01/2027"), w = d("01/06/2027"), mlk = d("01/18/2027"), W = T.ev("World Day of War Orphans");
   const inv = tag => { for (const b of T.inv()) F.push(tag + ": " + b); }, eq = (tag, got, want) => T.eq(F, tag, got, want), is = (tag, i, want) => T.is(F, tag, i, want), band = (tag, i, want) => T.isBand(F, tag, i, want);
-  const NY0 = { off: 3, when: "Jan 1 - Jan 3", pto: 0, on: true, rest: false, L: 0, R: 0 }, ONE = { off: 1, when: "Jan 6", pto: 1, ratio: "1", on: true, rest: false }, ATREST = { off: 1, when: "Jan 6", pto: 1, on: false, rest: true };
-  const TEN = { off: 10, when: "Jan 1 - Jan 10", pto: 5, ratio: "2", on: true, L: 0, R: 1 }, B6 = { off: 6, when: "Jan 1 - Jan 6", pto: 3, ratio: "2", n: 2 }, B10 = { off: 10, when: "Jan 1 - Jan 10", pto: 5, ratio: "2", n: 2 };
-  const NY5 = { off: 5, when: "Jan 1 - Jan 5", pto: 2, ratio: "2.5", on: true, L: 0, R: 1 }, FOUR = { off: 4, when: "Jan 7 - Jan 10", pto: 2, ratio: "2", on: true, rest: false };
-  const FIVE = { off: 5, when: "Jan 6 - Jan 10", pto: 3, ratio: "1.7", on: true, rest: false, L: 0, R: 1 };
+  const NY0 = { off: 3, when: "Jan 1 - Jan 3", pto: 0, on: true, rest: false, L: 0, R: 0 }, ONE = { off: 1, when: "Jan 6", pto: 1, boost: "0", on: true, rest: false }, ATREST = { off: 1, when: "Jan 6", pto: 1, on: false, rest: true };
+  const TEN = { off: 10, when: "Jan 1 - Jan 10", pto: 5, boost: "40", on: true, L: 0, R: 1 }, B6 = { off: 6, when: "Jan 1 - Jan 6", pto: 3, boost: "0", n: 2 }, B10 = { off: 10, when: "Jan 1 - Jan 10", pto: 5, boost: "40", n: 2 };
+  const NY5 = { off: 5, when: "Jan 1 - Jan 5", pto: 2, boost: "0", on: true, L: 0, R: 1 }, FOUR = { off: 4, when: "Jan 7 - Jan 10", pto: 2, boost: "0", on: true, rest: false };
+  const FIVE = { off: 5, when: "Jan 6 - Jan 10", pto: 3, boost: "0", on: true, rest: false, L: 0, R: 1 };
   const kept = (tag, ids) => T.kept(F, tag, ids), nyR1 = () => T.pip(T.card(ny), "R", 1), wR1 = () => T.pip(T.card(w), "R", 1), reqTitle = () => shownBreaks().map(brkTitle).join(" / ");
   const promote = () => { T.stepAt(W.id, w); T.stepAt(W.id, w); };`;
 const CASES = {
@@ -77,7 +77,7 @@ const CASES = {
   "P6 (PTO-198) New Year's, the event and MLK in one break": () => {
     T.reset(); promote(); nyR1(); wR1(); is("1", mlk, { off: 3, when: "Jan 16 - Jan 18", pto: 0, on: true }); eq("1 forward chevrons end at MLK Day", T.pipsN(T.card(w), "R"), 2); inv("1");
     const ids = T.ids(); T.pip(T.card(w), "R", 2); eq("2 PTO", T.pto(), "01/04 01/05 01/06 01/07 01/08 01/11 01/12 01/13 01/14 01/15"); is("2", ny, NY5); is("2", w, { off: 10, when: "Jan 6 - Jan 15", pto: 8, R: 2 });
-    is("2", mlk, { off: 3, when: "Jan 16 - Jan 18", pto: 0, on: true }); eq("2 MLK: back chevrons", T.pipsN(T.card(mlk), "L"), 0); band("2", ny, { title: "January Break", off: 18, when: "Jan 1 - Jan 18", pto: 10, ratio: "1.8", n: 3 }); eq("2 MLK is in that band", T.band(mlk).n, 3); kept("2", ids); inv("2");
+    is("2", mlk, { off: 3, when: "Jan 16 - Jan 18", pto: 0, on: true }); eq("2 MLK: back chevrons", T.pipsN(T.card(mlk), "L"), 0); band("2", ny, { title: "January Break", off: 18, when: "Jan 1 - Jan 18", pto: 10, boost: "50", n: 3 }); eq("2 MLK is in that band", T.band(mlk).n, 3); kept("2", ids); inv("2");
     return F; },
   "P7 (PTO-199) Auto-plan from P5: every strategy has 01/07 and 01/08 on offer and leaves the user's days": () => {
     for (const k of ["bal", "long", "week", "ext"]) { T.reset(); promote(); T.pip(T.card(ny), "R", 1); const g = T.card(w); T.auto(k);
@@ -96,12 +96,12 @@ const CASES = {
     const built = () => segments().filter(x => x.p.some(autoTag)).map(x => x.p.filter(autoTag).length);
     const run = (k, n, want) => { set(n); T.auto(k); eq(`${k}, ${n} days`, T.pto(), want); inv(`${k} ${n}`); for (const b of T.stranded()) F.push(`${k} ${n}: ${b}`); };
     run("long", 10, "01/06 01/15 02/12 05/12 05/28 07/02 11/12 11/26 12/23 12/30");
-    run("week", 10, "01/06 05/12 06/01 06/02 06/03 06/04 12/27 12/28 12/29 12/30");
+    run("week", 10, "01/04 01/05 01/06 01/07 01/08 05/12 12/27 12/28 12/29 12/30");   // PTO-410 (chat 116): the week that holds his own day; 06/01-06/04 before
     run("bal", 10, "01/06 05/12 05/28 07/02 11/12 11/26 12/27 12/28 12/29 12/30");
     run("ext", 10, "01/06 05/12 12/20 12/21 12/22 12/23 12/27 12/28 12/29 12/30");
     run("ext", 15, "01/06 05/12 11/08 11/09 11/10 11/12 11/15 11/16 11/17 11/18 11/19 11/22 11/23 11/24 11/26");
-    run("week", 15, "01/04 01/05 01/06 01/07 01/08 05/12 06/01 06/02 06/03 06/04 11/26 12/27 12/28 12/29 12/30");
-    run("bal", 15, "01/06 01/15 02/12 05/12 06/01 06/02 06/03 06/04 07/02 11/12 11/26 12/27 12/28 12/29 12/30");
+    run("week", 15, "01/04 01/05 01/06 01/07 01/08 05/10 05/11 05/12 05/13 05/14 11/26 12/27 12/28 12/29 12/30");
+    run("bal", 15, "01/04 01/05 01/06 01/07 01/08 02/12 05/12 05/28 07/02 11/12 11/26 12/27 12/28 12/29 12/30");
     run("long", 15, "01/06 01/15 02/12 04/09 05/12 05/28 06/17 07/02 08/06 09/03 10/08 11/12 11/26 12/23 12/30");
     for (const n of built()) if (n > 2) F.push(`Long weekends, 15 days: a break made with ${n} PTO days, more than two`);
     // Tuesday a day off (Lief, chat 48): the Friday after a Thursday holiday is on offer alone, as its card shows it (U11); a week is 7 days or more
@@ -109,8 +109,15 @@ const CASES = {
       T.auto(k); inv(`Tuesday off, ${k} ${n}`); for (const b of T.stranded(lone)) F.push(`Tuesday off, ${k} ${n}: ${b}`); };
     tue("long", 15); for (const day of ["11/12/2027", "11/26/2027"]) { if (!AUTOCANDS.some(c => c.days.length === 1 && c.days[0] === d(day))) F.push(`Tuesday off: ${day} is not on offer by itself`); if (!autoTag(d(day))) F.push(`Tuesday off, Long weekends, 15 days: ${day} is not taken`); }
     tue("week", 15); eq("Tuesday off, Weeks, 15 days: the days off of each break", segments().map(x => x.b - x.a + 1).join(" "), "9 9 9 9 10");
-    tue("bal", 15); eq("Tuesday off, Balanced, 15 days: its weeks", segments().filter(x => x.p.length > 2).map(x => T.md(x.a).slice(0, 5) + "-" + T.md(x.b).slice(0, 5)).join(" "), "05/22-06/01 11/20-11/30");   // PTO-285 (chat 62): 01/01-01/10 before
+    tue("bal", 15); eq("Tuesday off, Balanced, 15 days: its weeks", segments().filter(x => x.p.length > 2).map(x => T.md(x.a).slice(0, 5) + "-" + T.md(x.b).slice(0, 5)).join(" "), "06/12-06/22 11/20-11/30");   // PTO-410 (chat 116); 05/22-06/01 at PTO-285, 01/01-01/10 before
     tue("ext", 15); eq("Tuesday off, Extended, 15 days: three weeks, nine days, two long weekends", segments().map(x => `${x.b - x.a + 1}/${x.p.length}`).sort().join(" "), "23/10 5/1 5/1 9/3");   // PTO-286 (chat 62, four chevrons); 10/3 23/11 5/1 at PTO-285, 10/3 23/10 5/1 5/1 before
+    return F; },
+  "P11 (PTO-410, PTO-614) the days a PTO day adds decide: the days after Veterans Day and Thanksgiving first, no plain week while a holiday week is open; the boost reads them": () => {
+    const set = (off, n) => { T.reset(); YF.sug = new Set([2027]); paintYearPills(); T.weekOff(off); S.bal[2027].grant = n; ptoChanged(); }, WK = ["Sat", "Sun"], fig = () => [...document.querySelectorAll("#sumpd .n")].map(e => e.textContent).join(" ");
+    for (const k of ["bal", "long", "week", "ext"]) { set(WK, 2); T.auto(k); eq(`${k}, 2 days`, T.pto(), "11/12 11/26"); eq(`${k}, 2 days, the box`, fig(), "8 2 100%"); is(`${k}, 2 days`, d("11/26/2027"), { off: 4, pto: 1, boost: "100" }); }
+    set(WK, 10); T.auto("long"); eq("Weekends, 10 days", T.pto(), "01/04 01/15 02/12 05/28 07/02 10/08 11/12 11/26 12/23 12/30"); eq("Weekends, 10 days, the box", fig(), "40 10 20%"); band("Weekends, 10 days", mlk, { off: 4, pto: 1, boost: "0" }); inv("Weekends, 10 days");
+    for (const n of [25, 30, 35, 45]) { set(WK, n); T.auto("week"); for (const x of segments()) if (x.b - x.a > 5) { let hol = false; for (let i = x.a; i <= x.b; i++) if (bankAt(i)) hol = true; if (!hol) F.push(`Weeks, ${n} days: the week ${T.md(x.a)} holds no holiday`); } inv(`Weeks, ${n} days`); }
+    set(["Sat", "Sun", "Tue"], 10); T.auto("long"); eq("Tuesday off, Weekends, 10 days", T.pto(), "01/04 02/08 03/22 05/03 06/21 08/09 09/27 11/12 11/26 12/27"); eq("Tuesday off, the box", fig(), "43 10 100%"); inv("Tuesday off, Weekends, 10 days");
     return F; },
   "N1 (M7) a chevron day clicked off": () => {
     T.reset(); T.pip(T.card(ny), "R", 1); eq("chevron, PTO", T.pto(), "01/04 01/05 01/06 01/07 01/08"); is("chevron", ny, TEN); inv("chevron");
@@ -128,8 +135,8 @@ const CASES = {
   "N4 (D8, D10, A3) Hand days, a band and its title (Lief's sequence of 11/28/2026)": () => {
     const D = x => d(x + "/2027"), hc = () => T.card(D("01/05")); T.reset(); T.click(D("01/05")); eq("01/05", T.head(hc()), "January Break"); T.click(D("01/07")); eq("01/07, cards", T.cards().filter(g => g[0] === "h").length, 2);
     T.click(D("01/06")); eq("01/06, one card", T.cards().filter(g => g[0] === "h").length, 1); eq("01/06, PTO Requests", T.requests(), "3");
-    T.click(D("01/04")); is("01/04", D("01/05"), { off: 4, when: "Jan 4 - Jan 7", pto: 4, ratio: "1", on: true }); eq("01/04, the Hand card's title", T.head(hc()), "January Break"); is("01/04", ny, NY0); band("01/04", ny, { title: "New Year's + January Break", off: 7, when: "Jan 1 - Jan 7", pto: 4, n: 2 }); inv("01/04");
-    T.pip(hc(), "R", 2); eq("to MLK, PTO", T.pto(), "01/04 01/05 01/06 01/07 01/08 01/11 01/12 01/13 01/14 01/15"); is("to MLK", D("01/05"), { off: 12, when: "Jan 4 - Jan 15", pto: 10, ratio: "1.2", on: true }); is("to MLK", ny, NY0); is("to MLK", mlk, { off: 3, when: "Jan 16 - Jan 18", pto: 0 }); band("to MLK", ny, { title: "January Break", off: 18, when: "Jan 1 - Jan 18", pto: 10, n: 3 }); inv("to MLK");
+    T.click(D("01/04")); is("01/04", D("01/05"), { off: 4, when: "Jan 4 - Jan 7", pto: 4, boost: "0", on: true }); eq("01/04, the Hand card's title", T.head(hc()), "January Break"); is("01/04", ny, NY0); band("01/04", ny, { title: "New Year's + January Break", off: 7, when: "Jan 1 - Jan 7", pto: 4, n: 2 }); inv("01/04");
+    T.pip(hc(), "R", 2); eq("to MLK, PTO", T.pto(), "01/04 01/05 01/06 01/07 01/08 01/11 01/12 01/13 01/14 01/15"); is("to MLK", D("01/05"), { off: 12, when: "Jan 4 - Jan 15", pto: 10, boost: "0", on: true }); is("to MLK", ny, NY0); is("to MLK", mlk, { off: 3, when: "Jan 16 - Jan 18", pto: 0 }); band("to MLK", ny, { title: "January Break", off: 18, when: "Jan 1 - Jan 18", pto: 10, n: 3 }); inv("to MLK");
     let ids = T.ids(); T.centre(T.card(mlk)); eq("MLK's centre, PTO", T.pto(), "01/04 01/05 01/06 01/07 01/08 01/11 01/12 01/13 01/14 01/15"); kept("MLK's centre", ids); inv("MLK's centre");
     T.centre(hc()); eq("the Hand card's centre, PTO", T.pto(), ""); eq("the Hand card's centre, PTO Requests", T.requests(), ""); eq("the Hand card is gone", T.cards().filter(g => g[0] === "h").length, 0); is("then New Year's", ny, NY0); band("then New Year's", ny, null); eq("then MLK", T.head(T.card(mlk)), "MLK Break"); band("then MLK", mlk, null); inv("the Hand card's centre");
     return F; },
@@ -155,7 +162,7 @@ const CASES = {
     inv("");
     return F; },
   "N7 (E7) a US holiday through Off, On Calendar and On Planner; the centre; the calendar": () => {
-    T.reset(); const h = BANK.find(x => x.i === mlk), key = "b" + h.id, M1 = { off: 3, when: "Jan 16 - Jan 18", pto: 1, ratio: "3", on: true, rest: false };
+    T.reset(); const h = BANK.find(x => x.i === mlk), key = "b" + h.id, M1 = { off: 3, when: "Jan 16 - Jan 18", pto: 1, boost: "0", on: true, rest: false };
     const step = () => { if (!document.querySelector(`#tree .sel-list .row[data-k="${key}"]`)) $("cat-us-hol").click(); const b = () => document.querySelector(`#tree .sel-list .row[data-k="${key}"]`); b().click(); };
     const word = () => { const b = document.querySelector(`#tree .sel-list .row[data-k="${key}"]`); return b ? b.querySelector(".stw").textContent : null; };   // PTO-382: the row's hover text is its tags; the state is the word
     eq("start", word() || "Holiday", "Holiday"); step(); eq("Off", word(), "Off"); eq("Off, a workday", isWork(mlk), true); step(); eq("On Calendar", word(), "Calendar"); eq("On Calendar, PTO", T.pto(), "");
@@ -193,7 +200,7 @@ const CASES = {
     go(); T.pip(T.card(D("01/13")), "R", 1); eq("the last card's forward chevron, PTO", T.pto(), "01/05 01/06 01/08 01/11 01/13 01/14 01/15"); inv("last");
     return F; },
   "N13 (D6) either card can buy the days between two cards, and only the buyer releases them": () => {
-    T.reset(); const id = T.remind(w, "Birthday"); T.remPto(id); T.pip(T.card(w), "L", 1); eq("chevron, PTO", T.pto(), "01/04 01/05 01/06"); is("chevron", w, { off: 3, when: "Jan 4 - Jan 6", pto: 3, ratio: "1", L: 1 }); is("chevron", ny, NY0);
+    T.reset(); const id = T.remind(w, "Birthday"); T.remPto(id); T.pip(T.card(w), "L", 1); eq("chevron, PTO", T.pto(), "01/04 01/05 01/06"); is("chevron", w, { off: 3, when: "Jan 4 - Jan 6", pto: 3, boost: "0", L: 1 }); is("chevron", ny, NY0);
     eq("chevron, New Year's forward chevrons", T.pipsN(T.card(ny), "R"), 0); band("chevron", ny, B6); inv("chevron");
     T.centre(T.card(ny)); eq("New Year's centre, PTO", T.pto(), "01/04 01/05 01/06"); inv("New Year's centre");
     T.centre(T.card(w)); eq("the Birthday card's centre, PTO", T.pto(), ""); inv("the Birthday card's centre");
@@ -227,7 +234,7 @@ const CASES = {
   "H5 (PTO-420, PTO-421) a part day's row: its outline, and the box of the break it touches": () => {
     T.reset(); S.hrs.on = true; const i = d("01/19/2027"), k = d("02/01/2027"), rows = () => [...document.querySelectorAll(".partrow")].map(r => [+r.dataset.i, !!r.closest(".sugrun"), r.classList.contains("over")].join(" ")); PART.set(i, { h: 4, keep: false }); ptoChanged();
     eq("touching MLK, no PTO", rows(), [`${i} false false`]); T.pip(T.card(mlk), "R", 1); eq("in MLK's break", rows(), [`${i} true false`]); T.click(d("01/29/2027")); PART.set(k, { h: 3, keep: false }); ptoChanged();
-    eq("beside a break of one day", rows(), [`${i} true false`, `${k} true false`]); eq("the box's figures", [...document.querySelectorAll(".sugrun .runh span")].pop().textContent.split(" · ").slice(2), ["1 PTO day + 3 hours", "2.2×"]);
+    eq("beside a break of one day", rows(), [`${i} true false`, `${k} true false`]); eq("the box's figures", [...document.querySelectorAll(".sugrun .runh span")].pop().textContent.split(" · ").slice(2), ["1 PTO day + 3 hours", "0%"]);
     for (const x of ["06/01", "06/02", "06/03", "06/04", "06/07"]) T.click(d(x + "/2027")); eq("over the balance", rows(), [`${i} true true`, `${k} true true`]); return F; },
   "Y1 (PTO-340, PTO-460) Prorate PTO: a year's figure typed, what is left of the year from the first day of a Custom Range, all of it after; whole days in Days; not offered and not counted with accruals; a starting date alone changes no figure": () => {
     T.reset(); const typ = (y, k, v) => { const x = PIN_IN.find(r => r.y === y && r.k === k).inp; x.value = v; x.dispatchEvent(new Event("input")); }, tick = on => { $("pro-c").checked = on; $("pro-c").dispatchEvent(new Event("change")); }, B = y => balance()[y], box = (y, k) => PIN_IN.find(r => r.y === y && r.k === k).inp.value;
@@ -375,7 +382,7 @@ const CASES = {
       $("scn-copy").click(); eq("Cancel", [SCN.arm, $("pr-s").textContent, SCN.list[2].data], [false, "", null]); $("scn-copy").click(); tab(2).click(); eq("copied, and shown", [SCN.cur, [...SCN.on].join(), JSON.stringify(snapshot()) === was, SCN.arm], [2, "2", true, false]);
       eq("a default name of old takes the new one, a typed name stays", ["Plan 2", "Option B", "Option C", "Trip"].map(n => { const L = SCN.list[1], h = L.name; scnTake(L, { ...L, name: n }); const q = scnName(1); L.name = h; return q; }), ["Cal B", "Cal B", "Option C", "Trip"]); }
     { scnShow(0); const cr = () => { S.start = { d: "2027-02-01", e: null }; startSync(); viewYears(rngFrom()); renderStart(); ptoChanged(); filtersChanged(); }; cr(); scnKeep(); scnShow(1); cr(); scnKeep(); scnShow(0); scnFlip(1); TL.view = "3"; tlSync(); await fr(); v.scrollLeft = 1500; await fr(); const at = () => Math.round(TL.X(d("09/15/2027")) - v.scrollLeft), x = at();
-      TL.mx = null; TL.r = d("09/15/2027"); tlPick(1); await fr(); await fr(); await fr(); eq("PTO-610: a day taken in the other Cal, with a Custom Range, leaves the days in place", [SCN.cur, PTO.has(d("09/15/2027")), at() - x, $("h-calc").textContent], [1, true, 0, "Maxxed Out"]);
+      TL.mx = null; TL.r = d("09/15/2027"); tlPick(1); await fr(); await fr(); await fr(); eq("PTO-610: a day taken in the other Cal, with a Custom Range, leaves the days in place", [SCN.cur, PTO.has(d("09/15/2027")), at() - x, $("h-calc").textContent], [1, true, 0, "PTO Boost"]);
       scnShow(1); const c = $("calcdef"); c.click(); c.click(); eq("PTO-608: Reset All keeps the dates shown", [ST === d("02/01/2027"), PTO.size, [...YS].join()], [true, 0, rngFrom().join()]); for (const k of [1, 0]) { scnShow(k); S.start = { d: null, e: null }; startSync(); T.reset(); scnKeep(); } }
     { scnShow(1); T.click(d("02/12/2027")); scnKeep(); scnShow(2); SCN.list[2].name = "Trip"; T.click(d("03/03/2027")); scnKeep(); scnFlip(1); const n0 = [...YS].join(); $("menu-rall").click(); eq("PTO-613: Reset All Plans asks, naming those in use", [$("rallwin").open, $("rall-in").textContent], [true, "In use now: Cal B, Trip."]); $("rall-no").click(); eq("Cancel changes nothing", [$("rallwin").open, SCN.list.filter(L => L.data).length], [false, 2]);
       $("menu-rall").click(); $("rall-ok").click(); scnKeep(); eq("all four cleared, on screen and in storage, the dates kept", [PTO.size, SCN.list.some(L => L.data || L.name), JSON.parse(localStorage.getItem(SCN_KEY)).list.some(L => L.data || L.name), SCN.cur, [...SCN.on].join(), [...YS].join() === n0, $("rallwin").open], [0, false, false, 0, "0", true, false]); }
@@ -448,7 +455,7 @@ const CASES = {
     return F; },
   "F3 (PTO-493, PTO-492) Print's PDF fallback: the HR request, the event plan and the plan picture each make a PDF; the planner's details read the plan": async () => {
     const got = [], was = blobSave; blobSave = (filename, data, type) => got.push({ filename, type, head: new TextDecoder().decode(new Uint8Array(data).slice(0, 5)) });
-    try { T.reset(); T.click(d("05/28/2027")); eq("the planner's details", planLines().slice(0, 3), ["My PTO plan", "", "1 PTO day used: 4 days off in 1 break (4x per PTO day)"]);
+    try { T.reset(); T.click(d("05/28/2027")); eq("the planner's details", planLines().slice(0, 3), ["My PTO plan", "", "1 PTO day used: 4 days off in 1 break (0% boost)"]);
       const c = planCanvas([2027]); eq("the plan picture draws", !!c && c.width > 0 && c.height > 0, true);
       for (const k of ["hr", "me", "cal"]) { got.length = 0; await printPdf(k); eq(`${k}: a PDF`, got.map(g => [/\.pdf$/.test(g.filename), g.type, g.head]), [[true, "application/pdf", "%PDF-"]]); } }
     finally { blobSave = was; T.reset(); }

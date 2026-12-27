@@ -1518,7 +1518,7 @@ new ResizeObserver(calFit).observe($("year"));
 function paintCmp(MP) { const h = $("cmph"); if (!MP) { if (!h.hidden) { h.hidden = true; h.innerHTML = ""; h._v = ""; } return; }
   const figs = MP.map(D => { const q = [...D.yrs.values()][0] || { pto: 0, off: 0, n: 0, rem: 0 }, nm = esc(D.name), u = D.hrs ? "PTO hours" : "PTO days";
     return `<div class="fig" style="--lc:var(--pl${D.k})"><button type="button" class="fn" data-solo="${D.k}" title="Show ${nm} alone, to change it">${nm}</button><span class="sh${q.rem < 0 ? " ov" : ""}">${D.show(Math.abs(q.rem))} ${q.rem < 0 ? "short" : "remaining"}</span>`
-      + `<div class="mx"><span><em>${D.show(q.pto)}</em> ${u}</span><span><em>${q.off}</em> days off</span><span><em>${q.n}</em> ${q.n === 1 ? "break" : "breaks"}</span><span><em>${mult(q.off, q.pto) || "0×"}</em> per day</span></div></div>`; }).join("");
+      + `<div class="mx"><span><em>${D.show(q.pto)}</em> ${u}</span><span><em>${q.off}</em> days off</span><span><em>${q.n}</em> ${q.n === 1 ? "break" : "breaks"}</span><span><em>${boost(q.add, q.pto) || "0%"}</em> boost</span></div></div>`; }).join("");
   const v = `<div class="figs" style="--n:${MP.length}">${figs}</div>`; if (h._v !== v) { h._v = v; h.innerHTML = v; } h.hidden = false; }
 $("cmph").addEventListener("click", ev => { const s = ev.target.closest("[data-solo]"); if (s) scnShow(+s.dataset.solo); });
 // The hover on a day while several plans are on: the day, then a line a plan (what it has used and has left that day), a plan short in red
@@ -1964,7 +1964,7 @@ function renderSugs() {
         if (x) { const h = document.createElement("div"), t = document.createElement("b"), f = document.createElement("span"), o = document.createElement("i"); h.className = "runh";
           t.textContent = brkTitle(x); o.textContent = `${plural(x.b - x.a + 1, "day")} off`; band.setAttribute("aria-label", brkTitle(x));
           const un = (held.get(G.a) || []).filter(open), hrs = un.reduce((n, i) => n + PART.get(i).h, 0), cost = x.p.length + un.reduce((n, i) => n + dayFrac(i), 0);   // PTO-421: hours not filled are listed and paid for, and are no day off
-          f.append(o, ` · ${rng(x.a, x.b, i => dh(i, y))} · ${plural(x.p.length, "PTO day")}${hrs ? ` + ${hrTxt(hrs)}` : ""}${x.p.length ? " · " + mult(x.b - x.a + 1, cost) : ""}`); h.append(t, f); band.appendChild(h); }
+          f.append(o, ` · ${rng(x.a, x.b, i => dh(i, y))} · ${plural(x.p.length, "PTO day")}${hrs ? ` + ${hrTxt(hrs)}` : ""}${x.p.length ? " · " + boost(addDays(x.a, x.b), cost) : ""}`); h.append(t, f); band.appendChild(h); }
         el.appendChild(band); }
       into = band; } else band = null;
     for (const i of above.get(G) || []) into.appendChild(partRow(i, y));
@@ -2004,8 +2004,11 @@ function cardX(G, hd) {
 //   A5  the centre of a holiday card with no days of its own to release does nothing.
 // Hovering or focusing a chevron previews it in the centre and on the calendar and spends nothing. Nothing is blocked
 // (PTO-058): a step the year's balance cannot cover is dimmed and says why, and can still be taken.
-// PTO-015 (Lief, chat 29): days off per PTO day, plain division, as a reference figure.
-const mult = (off, pto) => pto ? (off / pto).toFixed(1).replace(/\.0$/, "") + "×" : "";
+// The boost (PTO-410, PTO-614, Lief, chat 116; the days off per PTO day, "4×", until v2.1.48, PTO-015): how far the days off that PTO adds go past the PTO days
+// used, in percent. A break's PTO adds its length less the longest run already off inside it: a Friday beside a weekend and a Thursday holiday adds 2 for 1, 100%.
+// Never below 0: hours paid for that take no whole day add no day off.
+const addDays = (a, b, has = k => PTO.has(k)) => { let m = 0, r = 0; for (let k = a; k <= b; k++) { r = has(k) || !(regOff(k) || PRE.has(k)) ? 0 : r + 1; if (r > m) m = r; } return b - a + 1 - m; };
+const boost = (add, pto) => pto ? Math.max(0, Math.round((add / pto - 1) * 100)) + "%" : "";
 function sugCard(G, B) {
   const of = G.key, lad = G.lad, on = !G.rest, has = G.p.length > 0, lv = G.lv, held = { L: G.L, R: G.R };
   const card = document.createElement("div"); card.setAttribute("role", "group"); card.setAttribute("aria-label", G.label);
@@ -2022,7 +2025,7 @@ function sugCard(G, B) {
     let a = G.at, z = G.to; for (const k of M) { if (k < a) a = k; if (k > z) z = k; }
     { let k = a - 1; while (k >= MINI && regOff(k) && !other(k)) k--; if (!(k >= MINI && other(k))) a = k + 1; }
     while (z + 1 <= MAXI && regOff(z + 1) && !other(z + 1)) z++;
-    return { a, z, total: z - a + 1, n: M.size }; };
+    return { a, z, total: z - a + 1, n: M.size, add: addDays(a, z, k => M.has(k)) }; };
   const now = fig(G.rest ? G.own : [], []);
   // What the year's balance makes of a step: only the days it would add, crediting the days it hands back.
   const cost = w => { const sy = pyOf(w.add.length ? w.add[0] : G.day), left = B[sy]?.left ?? 0;
@@ -2052,7 +2055,7 @@ function sugCard(G, B) {
     const firsts = pips.filter(x => x.n === 1).map(x => cost(want(x.side, 1))), short = !w && on && !has && firsts.length > 0 && firsts.every(x => x.over);
     const restOver = G.rest && cost({ add: G.own.filter(k => !PTO.has(k)), gone: [] }).over;
     card.className = "sug" + (on ? " on" : " rest") + ((c ? c.over : overNow || restOver) ? " over" : "") + (short ? " short" : "") + (prev ? " pv" : "");
-    tTotal.textContent = `${plural(f.total, "day")} off`; tWhen.textContent = rng(f.a, f.z, monDay);   /* PTO-206; PTO-310 (Lief, chat 68): the centre carries no year, the hover keeps it */ tCost.textContent = plural(f.n, "PTO day") + (f.n ? " · " + mult(f.total, f.n) : "");
+    tTotal.textContent = `${plural(f.total, "day")} off`; tWhen.textContent = rng(f.a, f.z, monDay);   /* PTO-206; PTO-310 (Lief, chat 68): the centre carries no year, the hover keeps it */ tCost.textContent = plural(f.n, "PTO day") + (f.n ? " · " + boost(f.add, f.n) : "");
     { let nP = 0; for (let k = f.a; k <= f.z; k++) if (PRE.has(k)) nP++; tPre.textContent = nP ? `includes ${plural(nP, "pre-approved day")}` : ""; }
     mid.setAttribute("aria-pressed", on);
     tAuto.textContent = on && !prev && G.p.some(autoTag) ? "Auto" : "";
@@ -2185,16 +2188,18 @@ function autoRoom(F) {
 }
 // What decides a plan, in this order (PTO-201, Lief, chat 48), and the sums keep the order: the PTO days it uses (AUTO_USE each);
 // the breaks of the strategy's shape (AUTO_SHAPE a break, not a PTO day: a costly break earns no more than a cheap one); the days
-// off it adds (AUTO_OFF each: a break's length, less the breaks with PTO it joins, so the total is his days off per PTO day);
+// off it adds (AUTO_OFF each: a break's length, less the longest run already off inside it; PTO-410, Lief, chats 110 and 116, v2.1.49), less AUTO_WK for each
+// PTO day of a break as long as a week, so a plain week for 5 days never goes before a holiday week for 4;
 // the holiday order of settings.tsv (AUTO_HOL times the holiday's place from the end, a break, and twice that for a break of the
-// strategy's shape, so a week goes to Christmas or Thanksgiving before a long weekend does); a break built on an Event or Reminder day
+// strategy's shape, so a week goes to Christmas or Thanksgiving before a long weekend does); the longer break (AUTO_LEN a day off: the Friday after
+// Thanksgiving before the Wednesday that joins it to a Tuesday off); a break built on an Event or Reminder day
 // (AUTO_ON); then the spread preference (AUTO_GAP at most, a close pair). AUTO_MUST holds a break chosen in a first pass.
 // Long weekends: breaks made with auto_long_pto days or fewer. Weeks: breaks in the week band of days off; what is left goes to long
 // weekends. Extended: three-week breaks, then two-week, then one-week (whole Monday-to-Friday weeks, up to the cap of auto_band_ext), then long weekends.
 // Balanced: weeks with about half the days, then long weekends. (v0.7.61: the weeks are time-balanced, and Extended is capped.)
 // PTO-463: the carried days Auto Maxxer is to use by their date: those still unused, no more than the workdays left to take them on. None with 12/31 (they are in the days that keep), once the date has gone by, or while the year is over its balance.
 const autoSeek = (y, left, unused) => { const b = balance()[y]; if (b.day === null || b.end || left < 0 || !(unused > 0)) return 0; let n = 0; for (let i = Math.max(0, pyA(y)); i <= b.day && n < unused; i++) if (isWork(i) && !isPast(i) && (!PTO.has(i) || autoTag(i))) n += addCost(i); return RN(Math.min(unused, n)); };
-const AUTO_USE = 1e8, AUTO_SHAPE = 1e6, AUTO_OFF = 1e3, AUTO_HOL = 5, AUTO_ON = 0.5, AUTO_GAP = 0.03, AUTO_BAL = 3000, AUTO_COST = 1e5, AUTO_MUST = 1e11;
+const AUTO_USE = 1e8, AUTO_SHAPE = 1e6, AUTO_OFF = 1e3, AUTO_HOL = 5, AUTO_ON = 0.5, AUTO_GAP = 0.03, AUTO_BAL = 3000, AUTO_COST = 1e5, AUTO_MUST = 1e11, AUTO_WK = 3e3, AUTO_LEN = 0.2;
 function autoPlan() {
   const was = { rows: holdRows() };
   autoDrop(); preBuild(); holdSync();
@@ -2218,8 +2223,8 @@ function autoPlan() {
     const y0 = pyOf(days[0]), y1 = pyOf(days[days.length - 1]), c0 = days.filter(k => pyOf(k) === y0).length;
     if (!budget[y0] || (y1 !== y0 && !budget[y1])) return;
     seen.add(id);
-    let gain = total, hol = 0, near = 0;
-    for (const x of segs) if (x.a <= end && x.b >= start) gain -= x.b - x.a + 1;
+    let hol = 0, near = 0, run = 0, was = 0; for (let k = start; k <= end; k++) { run = isOff(k) ? run + 1 : 0; if (run > was) was = run; }
+    const gain = total - was;
     for (let k = start; k <= end; k++) { const h = bankAt(k); if (h) hol = Math.max(hol, holRank[String(h.of ?? h.id).replace(/\d+$/, "")] || 0); }
     for (const x of fixed) { if (x.a <= end && x.b >= start) continue; const d = x.b < start ? start - x.b - 1 : x.a - end - 1; if (d < M.gap) near += (1 - Math.max(0, d) / M.gap) ** 2; }
     cands.push({ a: start, b: end, v: 0, y0, c0, y1, c1: days.length - c0, days, g, key, total, lo: glo, gain, hol, on, near });   // glo: the card's first day (the chevron side, U4)
@@ -2259,7 +2264,7 @@ function autoPlan() {
   for (const c of cands) for (const [y, k] of [[c.y0, "b0"], [c.y1, "b1"]]) c[k] = B[y].day === null ? 0 : c.days.filter(d => pyOf(d) === y && d <= B[y].day).length;   // its days on or before the date, in each year
   const run = (c, y, before) => { const f = F[y] || 0, n = y === c.y0 ? c.c0 : c.c1, by = y === c.y0 ? c.b0 : c.b1; return !f || n === by || before + by >= f ? before + n : RN(f + n - by); };
   const solve = (list, bud, shape, must, wk, use = true, all = true) => { must = must || [];
-    for (const c of list) c.v = (use ? AUTO_USE * c.days.length + (shape(c) ? AUTO_SHAPE : 0) : (shape(c) ? AUTO_USE : 0) - AUTO_COST * c.days.length) + AUTO_OFF * c.gain + AUTO_HOL * c.hol * (shape(c) ? 2 : 1) + (c.on ? AUTO_ON : 0) - AUTO_GAP * c.near + (must.includes(c) ? AUTO_MUST : 0);
+    for (const c of list) c.v = (use ? AUTO_USE * c.days.length + (shape(c) ? AUTO_SHAPE : 0) : (shape(c) ? AUTO_USE : 0) - AUTO_COST * c.days.length) + AUTO_OFF * c.gain - (c.total >= wlo ? AUTO_WK * c.days.length : 0) + AUTO_HOL * c.hol * (shape(c) ? 2 : 1) + AUTO_LEN * c.total + (c.on ? AUTO_ON : 0) - AUTO_GAP * c.near + (must.includes(c) ? AUTO_MUST : 0);
     return autoSolve(list, bud, { gap: M.gap, gapW: AUTO_GAP, ok, run: all ? run : null, wk: wk || null, wkW: AUTO_BAL }); };
   const choose = budget => { let picks;
   if (A.k === "long") picks = solve(cands, budget, isLong);
@@ -2405,6 +2410,7 @@ const brkPrune = () => { const st = new Set(segments().map(x => x.a)); for (cons
 // PTO-204: the summary and both texts cover the year shown. A break is in it when it holds a PTO day of that year.
 const inShown = i => YF.sug.has(yearOf(i));
 const shownBreaks = () => segments().filter(x => x.p.some(inShown));
+const BOOST_SAYS = "The days off your PTO adds, past the PTO days used: 10 PTO days that add 14 days off are a 40% boost";
 function renderSum() {
   const sum = $("sumline"), pd = $("sumpd");   // PTO-320 (Lief, chat 68): the same summary in PTO Days
   syncTitles(segments()); const bl = shownBreaks();
@@ -2414,10 +2420,10 @@ function renderSum() {
   const warn = [...over.map(y => `${plural(nd(-B2[y].left), "PTO day")} over your ${pyName(y)} balance`), ...(nAhead ? [`${plural(nAhead, "PTO day")} ${nAhead === 1 ? "is" : "are"} ahead of accrual`] : [])];
   const rest = bl.length
     ? stat(offDays, "day", " off") + stat(bl.length, "Break")
-      + `<span class="st" title="Days off per PTO day"><span class="n">${mult(offDays, nPto)}</span><span class="l">per PTO day</span></span>`
+      + `<span class="st" title="${BOOST_SAYS}"><span class="n">${boost(bl.reduce((s, x) => s + addDays(x.a, x.b), 0), nPto)}</span><span class="l">Boost</span></span>`
     : `<span class="sub">Pick workdays on the Calendar or use Auto Maxxer. Totals shown here.</span>`;   // PTO-335 (Lief, chat 77); his words, chat 94
   const wl = bl.length ? warn.map(x => `<span class="sub warn">${x}</span>`).join("") : "";
-  sum.innerHTML = (bl.length ? stat(nPto, "PTO day", " used") : "") + rest + wl; pd.innerHTML = rest;   // PTO-417 (Lief, chat 88): in Maxxed Out the warning is a tip (the line was cut off); the Print window, which scrolls, keeps its line
+  sum.innerHTML = (bl.length ? stat(nPto, "PTO day", " used") : "") + rest + wl; pd.innerHTML = rest;   // PTO-417 (Lief, chat 88): in PTO Boost the warning is a tip (the line was cut off); the Print window, which scrolls, keeps its line
   if (warn.length) { pd.dataset.tip = warn.join(". ") + "."; pd.tabIndex = 0; pd.setAttribute("role", "note"); pd.setAttribute("aria-label", pd.dataset.tip); } else { delete pd.dataset.tip; pd.removeAttribute("tabindex"); pd.removeAttribute("role"); pd.removeAttribute("aria-label"); }   // PTO-336 (Lief, chat 79): N PTO days used in the Print window's box, not in PTO Days (Used there)
   sum.classList.toggle("over", over.length > 0 || nAhead > 0); pd.classList.toggle("over", sum.classList.contains("over"));
   $("req-print-me").disabled = !bl.length;   // PTO-587: no Copy here
@@ -2450,13 +2456,12 @@ const toast = m => { ($("reqwin").open ? reqMsg : toast0)(m); };
 const toast0 = m => { $("toast").textContent = m; clearTimeout(toast.t); toast.t = setTimeout(() => $("toast").textContent = "", 4000); };
 // PTO-137: the second text, for the person planning. Each break with its title, full dates, what it costs and
 // buys, the holidays, reminders and mandated days inside it, and every PTO day on its own line; then one balance
-// line per year. Plain ASCII ("->", "2.3x") so it survives a paste anywhere and the PDF fallback's built-in font.
+// line per year. Plain ASCII ("->", "40% boost") so it survives a paste anywhere and the PDF fallback's built-in font.
 const fullDay = i => { const d = dateOf(i); return `${DFULL[d.getDay()]}, ${MNAMES[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`; };
-const multTxt = (off, pto) => mult(off, pto).replace("×", "x");
 function planLines() {
   const bl = shownBreaks(); if (!bl.length) return [];
   const B = balance(), AH = accrual().ahead, acc = S.pin.mode === "accrued", off = bl.reduce((n, x) => n + (x.b - x.a + 1), 0), nP = nd(ptoDays().filter(inShown).reduce((n, i) => n + dayFrac(i), 0));
-  const lines = ["My PTO plan", "", `${plural(nP, "PTO day")} used: ${plural(off, "day")} off in ${plural(bl.length, "break")} (${multTxt(off, nP)} per PTO day)`];
+  const lines = ["My PTO plan", "", `${plural(nP, "PTO day")} used: ${plural(off, "day")} off in ${plural(bl.length, "break")} (${boost(bl.reduce((n, x) => n + addDays(x.a, x.b), 0), nP)} boost)`];
   for (const q of pyOn().filter(usedIn)) { const y = pyName(q);
     const over = B[q].left < 0 ? `${plural(nd(-B[q].left), "PTO day")} over your ${y} balance` : "", part = proPart(q);
     const head = `${y} PTO${part ? ", from " + proLong() : ""}`, pre = B[q].pre ? `, ${nd(B[q].pre)} pre-approved` : "";
@@ -2475,7 +2480,7 @@ function planLines() {
   for (const x of bl) {
     while (alone.length && alone[0].a < x.a) preOut(alone.shift());
     const n = x.b - x.a + 1;
-    lines.push(brkTitle(x), x.a === x.b ? fullDay(x.a) : `${fullDay(x.a)} to ${fullDay(x.b)}`, `${plural(x.p.length, "PTO day")} -> ${plural(n, "day")} off (${multTxt(n, x.p.length)})`);
+    lines.push(brkTitle(x), x.a === x.b ? fullDay(x.a) : `${fullDay(x.a)} to ${fullDay(x.b)}`, `${plural(x.p.length, "PTO day")} -> ${plural(n, "day")} off (${boost(addDays(x.a, x.b), x.p.length)} boost)`);
     for (let k = x.a; k <= x.b; k++) { const h = bankAt(k); if (h) lines.push(`${bankLabel(h)}: ${fullDay(k)}`); if (OFFEV.has(k)) lines.push(`${OFFEV.get(k).n}: ${fullDay(k)}`); }
     for (let k = x.a; k <= x.b; k++) for (const e of at(k)) if (e.pers) lines.push(`${e.n}: ${fullDay(k)}`);
     for (let k = x.a; k <= x.b; k++) { if (!MAND.has(k)) continue; let j = k; while (j < x.b && MAND.has(j + 1) && MAND.get(j + 1) === MAND.get(k)) j++;
@@ -2532,14 +2537,14 @@ function tlData(y, z = y, fl = showI()) {   // what one plan shows from year y t
   const over = i => (PTO.has(i) || PART.has(i)) && (AC.at.get(i)?.v ?? 0) < -1e-6, names = x => { const o = []; for (let i = x.a; i <= x.b; i++) { const h = bankAt(i), n = h ? holShort(BANK_BY_ID[h.of].name) : OFFEV.has(i) ? impName(OFFEV.get(i).n) : ""; if (n && !o.includes(n)) o.push(n); } return o; };
   const brk = segments().filter(x => x.b >= y0 && x.p.some(i => yearOf(i) >= y && yearOf(i) <= z)).map(x => { const hs = names(x), t = brkTitle(x).replace(/ Break$/, "");   // a break titled by its month for want of room (D8) reads its holidays here (Lief, chat 90)
     const ti = hs.length && !BRKNAME.get(x.a)?.user && t === monthSpan(x) ? hs.join(" + ") : t, mon = ti.split(" + ").some(p => p.split("-").every(q => MNAMES.includes(q)));   // a title that holds a month says Break (PTO-445, Lief, chat 93)
-    return { ...x, n: x.b - x.a + 1, c: x.p.reduce((n, i) => n + dayCost(i), 0), od: x.p.filter(over), over: x.p.some(over), hs, title: mon ? ti + " Break" : ti }; });
+    return { ...x, n: x.b - x.a + 1, add: addDays(x.a, x.b), c: x.p.reduce((n, i) => n + dayCost(i), 0), od: x.p.filter(over), over: x.p.some(over), hs, title: mon ? ti + " Break" : ti }; });
   const free = []; for (let i = y0; i < y1; i++) if (holAt(i) && !brk.some(x => i >= x.a && i <= x.b)) { const [a, b] = streakAround(i); if (b - a > 1 && !free.some(x => x.a === a)) free.push({ a, b, n: b - a + 1 }); }   // a holiday's own long weekend, with no PTO in it
   const cls = new Map(), fr = new Map(), pm = new Map(), cum = new Map(), ov = new Set(), hm = S.hrs.on ? dayLen() : 1, BL = balance(); let n = 0;
   for (let i = y0; i < y1; i++) { cls.set(i, PTO.has(i) ? "p" : PRE.has(i) ? "e" : holAt(i) ? "h" : MAND.has(i) ? "l" : dayOff(i) ? "o" : "w"); if (PTO.has(i)) fr.set(i, 1); else if (PART.has(i)) fr.set(i, PART.get(i).h / lenOf(i));
     if (over(i)) ov.add(i); if (brk.some(x => i >= x.a && i <= x.b)) n++; cum.set(i, n); { const k = moKey(i); pm.set(k, (pm.get(k) || 0) + dayFrac(i)); } }   // cum: days off in breaks so far
   // the figures of each year: the pane shows those of the year the reading line stands in
   // (PTO-460: the PTO year, where PTO renews on another day than 01/01)
-  const yrs = new Map(); for (const k of S.renew ? pyLive().filter(k => pyA(k) < y1 && pyB(k) > y0) : YEARS.filter(k => k >= y && k <= z)) { const ub = BL[k], ut = loseSays(ub), bs = brk.filter(x => x.p.some(i => pyOf(i) === k)); yrs.set(k, { y: k, nm: pyName(k), a: pyA(k), rem: ub.rem, used: RN(ub.used + ub.pre), tot: RN(ub.rem + ub.used + ub.pre), n: bs.length, off: bs.reduce((n, x) => n + x.n, 0), free: free.filter(x => pyOf(x.a) === k).length, pto: nd(ptoDays().filter(i => pyOf(i) === k).reduce((n, i) => n + dayFrac(i), 0)),
+  const yrs = new Map(); for (const k of S.renew ? pyLive().filter(k => pyA(k) < y1 && pyB(k) > y0) : YEARS.filter(k => k >= y && k <= z)) { const ub = BL[k], ut = loseSays(ub), bs = brk.filter(x => x.p.some(i => pyOf(i) === k)); yrs.set(k, { y: k, nm: pyName(k), a: pyA(k), rem: ub.rem, used: RN(ub.used + ub.pre), tot: RN(ub.rem + ub.used + ub.pre), n: bs.length, off: bs.reduce((n, x) => n + x.n, 0), add: bs.reduce((n, x) => n + x.add, 0), free: free.filter(x => pyOf(x.a) === k).length, pto: nd(ptoDays().filter(i => pyOf(i) === k).reduce((n, i) => n + dayFrac(i), 0)),
     ub: ut && ub.day >= y0 && ub.day < y1 ? { i: ub.day, t: ut, s: loseAmt(ub), tip: `${useSays(k, ub)}. PTO on or before that day uses the carryover first.` } : null }); }
   return { y, z, y0, y1, brk, free, over: i => ov.has(i), yrs, cls, fr, pm, cum, hrs: S.hrs.on, show: v => numShow(v * hm), ubs: [...yrs.values()].map(q => q.ub).filter(Boolean),
     part: [...PART.keys()].filter(i => !PTO.has(i) && i >= y0 && i < y1).map(i => [i, hrTxt(PART.get(i).h)]), marks: tlMarks(y0, y1), sel: i => brk.some(x => i >= x.a && i <= x.b), AC }; }
@@ -2587,19 +2592,19 @@ function tlTrack(D, W, X, top, hill, rowsUp, foot) {   // one plan's line and it
     if (TL.dn && w >= 11) cells += `<text class="tldw ${D.fr.has(i) && c === "w" ? "w" : c}${q}" x="${X(i) + P / 2}" y="${base + 4.5 + (TL_LINE - 1) / 2}">${w >= 24 ? DSH[dowOf(i)] : DSH[dowOf(i)][0]}</text>`; }   // PTO-537 (Lief, chat 106): the day's short name, at Month or closer
   const hills = [...D.free, ...D.brk].map(x => `<g class="tlhill${isPast(x.b) ? " past" : ""}">${tlBars(D, Math.max(x.a, TL.a), Math.min(x.b, TL.b), X, gap, base, hill, !x.p)}</g>`).join("") + D.part.map(([i]) => `<g class="tlhill">${tlBars(D, i, i, X, gap, base, hill, false)}</g>`).join("");   // PTO-542 (Lief, chat 106): no hover text on the bars; the line's tags and the pane's head say it
   const up = tlPlace(tlUps(D, X), W, rowsUp, TL_NUM).list.map(q => { const x = q.b, y = base - hill - 8 - TL_ROW * q.row - TL_LAB;
-    return `<li class="tlfl tlb${x.over ? " over" : ""}${isPast(x.b) ? " past" : ""}${q.r ? " rt" : ""}${q.w < q.full - 1 ? " nd" : ""}" style="left:${q.l}px;top:${y}px;width:${q.w}px;--st:${base - hill - y - TL_LAB}px"><div class="bx" title="${esc(`${x.title}: ${plural(x.n, "day")} off, ${q.sub}, ${plural(x.p.length, "PTO day")}, ${mult(x.n, x.p.length)} per PTO day${q.f.tip}`)}"><span class="t">${esc(x.title)}</span><span class="w">${esc(q.sub)}</span></div></li>`; }).join("");
+    return `<li class="tlfl tlb${x.over ? " over" : ""}${isPast(x.b) ? " past" : ""}${q.r ? " rt" : ""}${q.w < q.full - 1 ? " nd" : ""}" style="left:${q.l}px;top:${y}px;width:${q.w}px;--st:${base - hill - y - TL_LAB}px"><div class="bx" title="${esc(`${x.title}: ${plural(x.n, "day")} off, ${q.sub}, ${plural(x.p.length, "PTO day")}, ${boost(x.add, x.p.length)} boost${q.f.tip}`)}"><span class="t">${esc(x.title)}</span><span class="w">${esc(q.sub)}</span></div></li>`; }).join("");
   return { svg: hills + cells, up, base, h: base + 4 + TL_LINE + foot }; }
 const tlMin = () => $("tl-view").clientWidth / Math.min(366, TL.b - TL.a + 1), tl3 = () => $("tl-view").clientWidth / 92, tlMo = () => $("tl-view").clientWidth / 31, tlMax = () => $("tl-view").clientWidth / 7;   // PTO-527 (Lief, chat 104): a week the closest (a month until v2.1.h); the whole year; a quarter, the Quarter pill (3 Months, two on a phone, until v2.0.57; PTO-485); one month, the closest (PTO-484, Lief, chat 97; three months until v2.0.56)
 const tlSt = (n, w, c = "") => `<span class="st ${c}"><span class="n">${n}</span><span class="l">${w}</span></span>`;
 // The Plan subheader (PTO-440, Lief, chat 93; his order at v2.0.40, 'Total' gone at v2.0.41): PTO Available (Available, plus Carryover while it is on, as PTO Balance's row shows them), PTO Used and PTO Remaining for
-// the year, so Total less Used is Remaining, as in PTO Balance; Remaining is shaded yellow below 0; then Breaks. The days off, the ratio and the long weekends are in its hover. While several plans are on
+// the year, so Total less Used is Remaining, as in PTO Balance; Remaining is shaded yellow below 0; then Breaks. The days off, the boost and the long weekends are in its hover. While several plans are on
 // the name is a button: that plan alone.
 const tlLeft = (D, i) => D.AC.at.get(i)?.v ?? 0;
 // PTO-459 (Lief, chat 94): each figure says its unit, Days or Hours ('PTO' until v2.0.45), so the reader knows which is on screen
 const tlU = (D, v) => (D.hrs ? "Hour" : "Day") + (v === "1" ? "" : "s");
 const tlYr = (D, i) => { const l = [...D.yrs.values()]; return l.findLast(q => q.a <= i) || l[0]; };   // the year whose figures a day reads
 const tlFig = (D, i = D.y0) => { const q = tlYr(D, i), a = D.show(q.tot), b = D.show(q.used), c = D.show(q.rem), n = q.n; return (D.yrs.size > 1 ? `<span class="st yy"><span class="n">${q.nm}</span></span>` : "") + tlSt(a, `${tlU(D, a)} Available`) + tlSt(b, `${tlU(D, b)} Used`) + tlSt(c, `${tlU(D, c)} Remaining`, q.rem < 0 ? "ov" : "") + tlSt(n, n === 1 ? "Break" : "Breaks"); };
-const tlTip = (D, i) => { const q = tlYr(D, i); return `${q.nm}: ${plural(q.off, "day")} off in breaks${q.pto ? `, ${mult(q.off, q.pto)} per PTO day` : ""}; ${plural(q.free, "long weekend")} with no PTO. Available less Used is Remaining, as in PTO Balance.`; };
+const tlTip = (D, i) => { const q = tlYr(D, i); return `${q.nm}: ${plural(q.off, "day")} off in breaks${q.pto ? `, ${boost(q.add, q.pto)} boost` : ""}; ${plural(q.free, "long weekend")} with no PTO. Available less Used is Remaining, as in PTO Balance.`; };
 const tlFy = i => TL.Ds.map(D => tlYr(D, i).y).join();
 const tlBand = (D, j, many, vw) => { const tip = tlTip(D, TL.r);
   return `<div class="tlp"${j ? "" : ' id="tl-p"'} style="width:${vw}px;top:0">` + (many ? `<button type="button" class="nm" title="Show ${esc(D.name)} alone, to change it">${esc(D.name)}</button>` : `<span class="nm">${esc(D.name)}</span>`) + `<div class="tls"${j ? "" : ' id="tl-sum"'} title="${esc(tip)}">`
@@ -2898,7 +2903,7 @@ const ymd = i => { const d = dateOf(i); return `${d.getFullYear()}${String(d.get
 const mdy = i => { const d = dateOf(i); return `${String(d.getMonth() + 1).padStart(2, "0")}/${String(d.getDate()).padStart(2, "0")}/${d.getFullYear()}`; };
 const ascii = t => t.replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[\u2013\u2014]/g, "-").replace(/\u00b7/g, "-").replace(/\u2026/g, "...").normalize("NFKD").replace(/[^\x20-\x7e\n]/g, "");
 function calEvents() { return [...PART.keys()].filter(i => !PTO.has(i) && inShown(i)).map(i => { const h = hrTxt(PART.get(i).h); return { t: `PTO, ${h}`, a: i, b: i, d: `${h} of PTO`, c: `${h} of PTO`, part: true }; }).concat(shownBreaks().map(x => { const n = x.b - x.a + 1;
-  const s = `${plural(x.p.length, "PTO day")} -> ${plural(n, "day")} off (${multTxt(n, x.p.length)})`, ds = x.p.slice().sort((p, q) => p - q).map(fullDay);
+  const s = `${plural(x.p.length, "PTO day")} -> ${plural(n, "day")} off (${boost(addDays(x.a, x.b), x.p.length)} boost)`, ds = x.p.slice().sort((p, q) => p - q).map(fullDay);
   return { t: brkTitle(x), a: x.a, b: x.b, d: [s, "PTO days:", ...ds].join("\n"), c: ascii(`${s}. PTO days: ${ds.join("; ")}`) }; })).sort((p, q) => p.a - q.a); }   // c: one line for the CSVs
 function calFile(kind) {
   const ev = calEvents(), yrs = [...YF.sug].sort().join("-");
@@ -2992,7 +2997,7 @@ function planCanvas(ys, o = {}) {
   let y = P + 30;
   txt(pgName, P, y, `700 30px ${FD}`, v("--ink")); txt(scnName(SCN.cur), W - P, y, `600 18px ${FB}`, v("--muted"), "right");   // PTO-543 (chat 110): the page's months and the plan's name; PTO Maxxer and ptomaxxer.com left the page
   y += 40;
-  if (!big) { const stats = [[nPto, nPto === 1 ? "PTO day used" : "PTO days used"], [offDays, offDays === 1 ? "day off" : "days off"], [bl.length, bl.length === 1 ? "break" : "breaks"], [mult(offDays, nPto), "per PTO day"]];
+  if (!big) { const stats = [[nPto, nPto === 1 ? "PTO day used" : "PTO days used"], [offDays, offDays === 1 ? "day off" : "days off"], [bl.length, bl.length === 1 ? "break" : "breaks"], [boost(bl.reduce((n, x) => n + addDays(x.a, x.b), 0), nPto), "boost"]];
     let x = P; for (const [n, l] of stats) { txt(String(n), x, y, `600 24px ${FM}`, v("--ink")); x += g.measureText(String(n)).width + 8; txt(l, x, y, `500 15px ${FB}`, v("--muted")); x += g.measureText(l).width + 28; }
     y += 30; }
   let x = P; for (const [k, l] of lg) { swatch(k, x, y - 13, 18, 16); txt(l, x + 26, y, `500 13px ${FB}`, v("--muted")); x += 26 + g.measureText(l).width + 24; }
@@ -3081,7 +3086,7 @@ function docItems() {
     for (let k = x.a; k <= x.b; k++) { if (!MAND.has(k)) continue; let j = k; while (j < x.b && MAND.has(j + 1) && MAND.get(j + 1) === MAND.get(k)) j++; an.push({ k: "leave", t: `${MAND.get(k)} · ${k === j ? sd(k) : sd(k) + " – " + sd(j)}` }); k = j; }
     for (let k = x.a; k <= x.b; k++) if (PRE.has(k)) an.push({ k: "pre", t: `${preName(preRuns().find(r => r.days.includes(k)))} · ${sd(k)}` });
     const nA = x.p.filter(k => AH.has(k)).length; if (nA) an.push({ k: "ovr", t: `${plural(nA, "PTO day")} ${nA === 1 ? "is" : "are"} ahead of accrual` });
-    return { a: x.a, b: x.b, t: brkTitle(x), an, p: x.p, n, edge: "streak", fig: [[String(x.p.length), x.p.length === 1 ? " PTO day → " : " PTO days → "], [String(n), " days off · "], [mult(n, x.p.length), ""]] }; });
+    return { a: x.a, b: x.b, t: brkTitle(x), an, p: x.p, n, edge: "streak", fig: [[String(x.p.length), x.p.length === 1 ? " PTO day → " : " PTO days → "], [String(n), " days off · "], [boost(addDays(x.a, x.b), x.p.length), " boost"]], add: addDays(x.a, x.b) }; });
   return items.concat(alone).sort((p, q) => p.a - q.a);
 }
 function docPages() {
@@ -3120,7 +3125,7 @@ function docPages() {
     txt(`${pg.y} PTO Plan`, PX, 48 + 27, `700 34px ${FD}`, v("--ink")); g.fillStyle = v("--ink"); g.fillRect(PX, 48 + 34 + 14, X1 - PX, 2);
     let y = 48 + 34 + 14 + 2;
     if (pg.first) { const yi = byYear.get(pg.y).filter(it => it.edge === "streak"), nP = nd(yi.reduce((s, it) => s + it.p.reduce((n, i) => n + dayFrac(i), 0), 0)), nO = yi.reduce((s, it) => s + it.n, 0);
-      const figs = [[String(nP), nP === 1 ? "PTO day used" : "PTO days used"], [String(nO), "days off"], [String(yi.length), yi.length === 1 ? "break" : "breaks"], [mult(nO, nP), "per PTO day"]];
+      const figs = [[String(nP), nP === 1 ? "PTO day used" : "PTO days used"], [String(nO), "days off"], [String(yi.length), yi.length === 1 ? "break" : "breaks"], [boost(yi.reduce((s, it) => s + it.add, 0), nP), "boost"]];
       const ws = figs.map(([n, l]) => Math.max(tw(n, `600 30px ${FM}`), tw(l, `500 11px ${FB}`))), gap = (X1 - PX - ws.reduce((a, b) => a + b, 0)) / 3;
       let x = PX; figs.forEach(([n, l], k) => { const al = k === 3 ? "right" : "left", xx = k === 3 ? X1 : x; txt(n, xx, y + 14 + 25, `600 30px ${FM}`, v("--ink"), al); txt(l, xx, y + 14 + 30 + 13, `500 11px ${FB}`, v("--muted"), al); x += ws[k] + gap; });
       y += 74; g.fillStyle = v("--line"); g.fillRect(PX, y, X1 - PX, 1); y += 16;
@@ -3855,7 +3860,7 @@ $("pr-pl").addEventListener("click", ev => {
   if (SCN.on.size === 1 && k === SCN.cur) scnRename(k); else scnFlip(k);
 });
 $("scn-copy").addEventListener("click", () => scnArm(!SCN.arm));
-// PTO-393 (Lief, chat 84): Reset All on Maxxed Out' title line puts every value in the tool back as the page opens: the plan
+// PTO-393 (Lief, chat 84): Reset All on PTO Boost's title line puts every value in the tool back as the page opens: the plan
 // showing takes the defaults. The dates the calendar shows stay as they are, a Custom Range too (PTO-608, Lief, chat 115; the first year
 // until v2.1.45), as do the other plans and the theme. A second press confirms, as PTO Days' Reset; only one of the Resets is armed at a time.
 $("calcdef").addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); const c = ev.currentTarget;
