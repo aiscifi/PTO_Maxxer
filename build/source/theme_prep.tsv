@@ -12,6 +12,6 @@ nave	https://photos.smugmug.com/photos/i-vcCFr83/0/K5ks94Qh2ncFN4pb7NvFBn8LsBB7G
 kandinsky	https://www.artic.edu/iiif/2/a45e5f55-d02b-ce98-8bab-3af549684f58/full/3000,/0/default.jpg	130 130 2870 2070	0.75	0.14	#f7f0ef	1800	62	900	38	full		yes	130 130 1423 2070
 vesuvius	https://openaccess-cdn.clevelandart.org/1949.541/1949.541_print.jpg	10 10 3390 2384	0.75	0.211	#161313	1800	62	900	40	full		yes	247 10 1830 2384
 nightlights	https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001637/GSFC_20171208_Archive_e001637~orig.jpg		0.8	auto	#0b0b0c	1800	62	900	40	full		yes	1008 0 1728 1080
-lightning	https://s3.amazonaws.com/s3-east-testmedia-noaa.woc.noaa.gov/dam/Photos/legacy/pl23_nssl0010.jpg	0 0 1808 1205	0.8	auto	#07080d	1800	62	900	40	full		yes	217 0 1020 1205
+lightning	https://s3.amazonaws.com/s3-east-testmedia-noaa.woc.noaa.gov/dam/Photos/legacy/pl23_nssl0010.jpg	0 0 1808 1205	0.8	auto	#07080d	1800	62	2400	70	full		yes	217 0 1020 1205
 aresix	https://images-assets.nasa.gov/image/KSC-2009-5857/KSC-2009-5857~orig.jpg		0.8	auto	#0a0a0c	1800	62	900	40	full		yes	720 0 2059 2008
 nightcity	docs/data-sources/themes/stocksnap-H01L2BILXC.jpg		0.8	auto	#0b0e14	1800	62	2400	70	full		yes	640 0 1785 1717

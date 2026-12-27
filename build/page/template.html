@@ -101,9 +101,9 @@ button, input, select { font: inherit; color: inherit; }
 #reqwin[data-show] { width: min(720px, calc(100vw - 32px)); } #reqwin[data-show] .win-b { grid-template-columns: minmax(0, 1fr); }   /* one section, one column */
 #reqwin[data-show="hr"] section:not([data-s="hr"]), #reqwin[data-show="me"] section:not([data-s="me"]), #reqwin[data-show="cal"] section:not([data-s="cal"]) { display: none; }
 .rqimg img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; } .rqimg img + img { margin-top: 12px; }   /* PTO-375: Buy me a Coffee and its Ko-fi mark on one line */
-/* PTO-375 (Lief, chat 79): the text opens beside the menu, to its left, on the menu's surface; below it on a narrow screen */
+/* PTO-375 (Lief, chat 79): the text opens beside the menu, to its left, on the menu's surface; over it on a narrow screen */
 .mpane { position: absolute; top: -1px; right: calc(100% + 8px); width: min(480px, calc(100vw - 260px)); max-height: calc(100vh - 80px); overflow-y: auto; padding: 4px 16px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 8px 24px rgba(0,0,0,.14); }
-@media (max-width: 760px) { .mpane { top: calc(100% + 6px); right: -1px; width: calc(100vw - 24px); max-height: calc(100dvh - 370px); } }
+@media (max-width: 760px) { .mpane { right: -1px; width: calc(100vw - 24px); } }   /* PTO-628: over the menu; below it, its end ran off the screen, where nothing scrolls to it */
 .mpane[hidden] { display: none; }
 .mpane h3 { font-family: var(--f-body); font-size: 17px; font-weight: 700; text-transform: none; letter-spacing: 0; color: var(--ink); margin: 16px 0 6px; }
 .mpane h3:first-child { margin-top: 8px; }
@@ -948,6 +948,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .more summary { cursor: pointer; font-size: 12px; color: var(--focus); }
 /* PTO-025: Contact & Privacy, reading text in a menu window: body size in ink, the window's small caps headings */
 .pol p, .pol li { font-size: 13px; line-height: 1.5; color: var(--ink); margin: 0 0 8px; } .pol ul { margin: 0 0 8px; padding-left: 18px; }
+.plan h4 { font-size: 13px; font-weight: 700; color: var(--ink); margin: 12px 0 4px; } .plan li { margin-bottom: 3px; }   /* PTO-628 */
 .pol h3:not(:first-child) { margin-top: 16px; } .pol a { color: var(--focus); }
 /* PTO-370 (Lief, chat 79): About in titled sections; headings in the panel title's bold (row 1), 17px, ink */
 .sources { font-size: 12px; color: var(--muted); max-width: 100ch; margin-top: 16px; }
@@ -1468,7 +1469,7 @@ body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.
         <button type="button" role="menuitem" id="menu-priv" data-href="https://ptomaxxer.com/privacy" title="The privacy policy">Privacy</button>   <!-- PTO-025 (Lief, chat 70): Privacy Policy until v0.8.64 -->
         <div class="msep" role="separator"></div>
         <button type="button" role="menuitem" id="menu-theme" aria-expanded="false" aria-controls="menu-theme-p">Themes<small id="theme-v">Default</small></button>   <!-- PTO-312 (Lief, chat 103): the theme, chosen in a pane beside the menu as Privacy and About; many themes may come -->
-        <button type="button" role="menuitem" id="menu-plan" aria-disabled="true" title="Coming soon">Planned Features</button>   <!-- PTO-517 (Lief, chat 102): greyed and shut until he vets the list (#menu-plan-p, kept below) -->
+        <button type="button" role="menuitem" id="menu-plan" aria-expanded="false" aria-controls="menu-plan-p">Planned Features</button>   <!-- PTO-517, PTO-628 (Lief, 12/27/2026): a pane beside the menu, as Themes -->
         <div class="msep" role="separator"></div>
         <button type="button" role="menuitem" id="menu-tip" data-href="https://ko-fi.com/ptomaxxer" title="Buy me a coffee on Ko-fi (opens a new tab)">Buy me a Coffee<small>Ko-fi <svg class="i ext" aria-hidden="true"><use href="#i-ext"/></svg></small></button>   <!-- PTO-045 (Lief, chat 79): a plain link to Ko-fi; PTO-375: renamed, the new-tab mark -->
         </div>
@@ -1479,28 +1480,54 @@ body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.
         <div class="thg" id="theme-g" role="radiogroup" aria-label="Themes"></div>
         <p class="thd" id="theme-src"></p>   <!-- PTO-532 (Lief, chat 105): where the pictures load from -->
         </div>
-        <div class="mpane pol plan" id="menu-plan-p" hidden>   <!-- PTO-517: the open 2.x rows a visitor would notice, in plain words; Lief reviews and votes on them. Not yet built. -->
-    <h3>Planned Features</h3>
-    <p>Ideas for coming versions, not yet built. Their order is not set.</p>
-    <ul>
-      <li data-row="PTO-035">Birthdays, anniversaries and remembrances, each with its own look on the calendar</li>
-      <li data-row="PTO-299">Help in the menu, with a guided walkthrough</li>
-      <li data-row="PTO-150">A plan PDF laid out with boxes and drawings</li>
-      <li data-row="PTO-312">Calendar themes, with a month view like a printed wall calendar</li>
-      <li data-row="PTO-429">Planning from the Timeline</li>
-      <li data-row="PTO-435">Marking an event or reminder as important</li>
-      <li data-row="PTO-342">Check a trip: type its first and last day to see its PTO cost and days off</li>
-      <li data-row="PTO-432">Several plans on the calendar at once</li>
-      <li data-row="PTO-034">Install PTO Maxxer as an app on a phone</li>
-      <li data-row="PTO-216 PTO-521">Icons for reminders, such as a cake for a birthday</li>
-      <li data-row="PTO-039">Breaks built around the events you choose</li>
-      <li data-row="PTO-520">Handwriting to text in the input fields</li>
-      <li data-row="PTO-373">Download all event data</li>
-      <li data-row="PTO-123 PTO-398">Holidays of other countries, Canada and Mexico first</li>
-      <li data-row="PTO-049">Other languages</li>
-      <li data-row="PTO-036">A link that shares a plan</li>
-      <li data-row="PTO-343 PTO-353">Planning with friends and family</li>
-    </ul>
+        <div class="mpane pol plan" id="menu-plan-p" hidden>   <!-- PTO-628 (Lief, 12/27/2026: 'Approved. Add Data upkeep'): the open 2.x rows a visitor would notice, in plain words, by group; an li leaves when its row is built -->
+        <h3>Planned Features</h3>
+        <p>Ideas for coming versions. Their order is not set.</p>
+        <h4>Smarter Planning</h4>
+        <ul>
+          <li data-row="PTO-039">Breaks built around the events you choose</li>
+          <li data-row="PTO-342">A trip checker: type its dates to see the PTO cost and the days off</li>
+          <li data-row="PTO-573">Random holidays to plan a break around</li>
+        </ul>
+        <h4>Planning Together</h4>
+        <ul>
+          <li data-row="PTO-607">The breaks several calendars share, and the ones within reach</li>
+          <li data-row="PTO-605">Auto Maxxer for several calendars at once</li>
+          <li data-row="PTO-036">A link that shares a plan</li>
+          <li data-row="PTO-353">Planning live with friends and family</li>
+        </ul>
+        <h4>Make It Yours</h4>
+        <ul>
+          <li data-row="PTO-216 PTO-521">Icons for your reminders, such as a cake for a birthday</li>
+          <li data-row="PTO-576">More picture themes</li>
+        </ul>
+        <h4>More to Plan Around</h4>
+        <ul>
+          <li data-row="PTO-352">Major arts awards</li>
+          <li data-row="PTO-226 PTO-544">More space events, and extreme tides</li>
+          <li data-row="PTO-313">Events grouped by culture</li>
+          <li data-row="PTO-182">More about each day</li>
+          <li data-row="PTO-214">A way to send in a correction</li>
+          <li data-row="PTO-373">A download of the event data</li>
+        </ul>
+        <h4>Beyond the US</h4>
+        <ul>
+          <li data-row="PTO-123 PTO-398">Holidays in Canada and Mexico, then other countries</li>
+          <li data-row="PTO-049">Other languages</li>
+          <li data-row="PTO-065 PTO-077">Local date formats and first day of the week</li>
+        </ul>
+        <h4>Easier to Use</h4>
+        <ul>
+          <li data-row="PTO-299">Help, with a guided walkthrough</li>
+          <li data-row="PTO-034">PTO Maxxer as an app on your phone</li>
+          <li data-row="PTO-520">Handwriting to text</li>
+        </ul>
+        <h4>Keeping the Data Current</h4>
+        <ul>
+          <li data-row="PTO-363 PTO-364 PTO-365 PTO-367">A source link for every event</li>
+          <li data-row="PTO-366 PTO-368">Scheduled checks of dates that move, each state&rsquo;s days off and broken links</li>
+          <li data-row="PTO-257">A new year of events added every year</li>
+        </ul>
         </div>
       </div>
     </div></div>
