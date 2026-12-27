@@ -3127,12 +3127,15 @@ const calFileOf = async () => { if (PRN.span === 12) { const b = await planImage
   const d = await calPdf(); return d && { name: calStem() + ".pdf", data: d, type: "application/pdf" }; };
 $("req-save-cal").addEventListener("click", async () => { const f = await calFileOf(); if (!f) { reqMsg(noBreaks()); return; }
   offer(f.name, f.data, `Saved ${f.name}.`, f.type); });
-// The share sheet where the device has one for files (phones, Windows and macOS browsers); hidden where it has not.
-{ let ok = false; try { ok = !!(navigator.canShare && navigator.canShare({ files: [new File([""], "t.png", { type: "image/png" })] })); } catch (e) {}
-  $("req-share-cal").hidden = !ok;
-  $("req-share-cal").addEventListener("click", async () => { const f = await calFileOf(); if (!f) { reqMsg(noBreaks()); return; }
-    const file = new File([f.data], f.name, { type: f.type });
-    try { if (navigator.canShare && !navigator.canShare({ files: [file] })) throw { name: "NotAllowedError" }; await navigator.share({ files: [file], title: "My PTO plan" }); } catch (e) { if (e && e.name !== "AbortError") reqMsg("Sharing isn't available here. Use Save."); } }); }
+// PTO-047 (Lief, 12/27/2026): Share on phones and tablets alone, where it opens the device's own share menu; a computer has Save (a link to share
+// waits for PTO-036). The file takes seconds to draw, and a browser may then refuse the share as no longer asked for: the file is kept and the next tap sends it.
+{ let ok = false, kept = null; try { ok = matchMedia("(hover: none) and (pointer: coarse)").matches && !!(navigator.canShare && navigator.canShare({ files: [new File([""], "t.png", { type: "image/png" })] })); } catch (e) {}
+  const b = $("req-share-cal"); b.hidden = !ok;
+  b.addEventListener("click", async () => { let file = kept; kept = null; const again = !!file;
+    if (!file) { b.disabled = true; reqMsg("Preparing your calendar\u2026"); let f = null; try { f = await calFileOf(); } finally { b.disabled = false; } if (!f) { reqMsg(noBreaks()); return; } file = new File([f.data], f.name, { type: f.type }); }
+    try { if (!navigator.canShare({ files: [file] })) throw { name: "TypeError" }; await navigator.share({ files: [file], title: "My PTO plan" }); reqMsg(""); }
+    catch (e) { if (e && e.name === "AbortError") reqMsg(""); else if (e && e.name === "NotAllowedError" && !again) { kept = file; reqMsg("Ready. Tap Share again."); } else reqMsg("Sharing isn't available here. Use Save."); } });
+  new MutationObserver(() => kept = null).observe($("req-cal"), { childList: true }); }   // the window redrawn: another plan or span
 // PTO-150 (Lief, chat 111, mockup C2): the Detailed Plan prints as pages of Letter: "<year> PTO Plan" on every page of a year, a year starting a new page;
 // under the title on a year's first page its figures (PTO days used, days off, breaks, per PTO day; spread across the width) and the year's ribbon of breaks;
 // then the breaks down a timeline, a month's label once, each break a card with its dates, what it holds, its figures and its weeks drawn as the calendar draws them.
@@ -3431,7 +3434,7 @@ $("theme-g").addEventListener("click", ev => { const b = ev.target.closest("butt
   // PTO-047 (Lief, chat 83): Print opens its three entries under it, in the list; a keyboard lands on the first
 
   // PTO-374 (Lief, chat 79): Contact & Privacy and About open under their entry; one at a time; the entry keeps the focus and closes it
-  const PANES = ["menu-theme"];   /* PTO-561 (Lief, chat 107): Privacy and About are pages (panes until v2.1.q) */   // PTO-312: Theme   // PTO-517: Planned Features ("menu-plan") joins when Lief has vetted its list
+  const PANES = ["menu-theme", "menu-plan"];   /* PTO-561 (Lief, chat 107): Privacy and About are pages (panes until v2.1.q) */   // PTO-312: Theme   // PTO-628: Planned Features
   const pane = (id, on) => { const b = $(id), p = $(id + "-p"); p.hidden = !on; b.setAttribute("aria-expanded", on); };
   const panesShut = () => PANES.forEach(id => pane(id, false));
   const shut = focus => { if (M.hidden) return; M.hidden = true; B.setAttribute("aria-expanded", "false"); panesShut(); if (focus) B.focus(); };

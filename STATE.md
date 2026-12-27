@@ -7,7 +7,9 @@ Only what `tools/pto orient` cannot show: the order of page work, holds, the art
 
 One at a time in `build/page/`; `orient` shows which row is in progress.
 
-1. PTO-628: the Planned Features list, once he approves the draft in its decisions file. The menu entry stays shut until then.
+1. PTO-576: seven new picture themes he chose (12/27/2026) and sharper Images for ten old ones, once this workspace may reach the museums' and
+   his photo site's hosts. Lightning is done (v2.1.58).
+2. PTO-607: shared breaks of several Cals, on the branch `pto-607`; it joins the page only after his review.
 
 PTO-626, 620 and 622 (v2.1.56) and PTO-410 with the Bar look he chose (v2.1.57) are built and wait on his check. PTO-299 (Help) follows
 PTO-410.
@@ -16,7 +18,7 @@ PTO-410.
 
 - Chat 101 of the original project: paused until he says go, which depends on progress here.
 - Promotion (2.3P posts, press, notes): the site is not ready for general promotion. The tagline is approved.
-- PTO-607 (several Cals): a proposal and mockup wait on his review. PTO-576: titles and picture choices wait on him.
+- A deploy: v2.1.55 to v2.1.58 wait on his check first, unless he says to deploy now.
 - PTO-356 to 360 (monetization) wait for 3.0.
 
 ## The artifact
