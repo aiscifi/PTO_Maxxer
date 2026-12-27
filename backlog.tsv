@@ -4,9 +4,10 @@ PTO-410	Planner	2.1	13	Open	v2_3_features	Auto Maxxer: a Reset; picking a strate
 PTO-576	UX	2.1		Open	v2_3_features	Theme queue: Lief's eight photographs (his, CC0) for processing, titles to come; eleven candidates from the theme categories for his pick (docs/theme-queue.tsv)							
 PTO-579	UX	2.1		Open	v2_3_features	Themes: Jacksonville removed; Lief's four photographs as light themes; four links checked (StockSnap night city CC0, waiting on its full file; Duk Ling, Statue of Liberty, Beekman declined on license); portrait pictures for the portrait year view and print (proposed)							
 PTO-615	Planner	2.1		Open	v2_3_features	PTO Balance: a carryover entered as 3 days read as 3 hours; not reproduced				Lief, chat 116; his screenshot	G6 Interaction		
-PTO-620	UX	2.1		Open	v2_3_features	PTO Maxxer cards: a filter (Holidays, Auto Maxxer, Important) over the cards				Lief, chat 117			
-PTO-622	UX	2.1		Open	v2_3_features	PTO Balance: Prorate PTO is a pill, not a checkbox; no dotted underline under Prorate PTO and Fiscal Start; both in capitals as the box's other labels				Lief, chat 117			
+PTO-620	UX	2.1		Built	v2_3_features	PTO Maxxer cards: a filter (Holidays, Auto Maxxer, Important) over the cards				Lief, chat 117			
+PTO-622	UX	2.1		Built	v2_3_features	PTO Balance: Prorate PTO is a pill, not a checkbox; no dotted underline under Prorate PTO and Fiscal Start; both in capitals as the box's other labels				Lief, chat 117			
 PTO-626	UX	2.1		Open	v2_3_features	Settings row redesign: three zones (Your PTO, Auto Maxxer, Your Plan), joined bars and plain text in place of pills, submenus that show their value, breaks as solid shapes, themes that are colors only (proposed, mockup only)				Lief, chat 118			
+PTO-627	Maintenance	2.1		Built	v2_3_features	Session files cut: CLAUDE.md to what the code does not show, STATE.md to holds and gaps; the Built status; pto orient shows the labels and what waits on his check				Lief, chat 120; continues PTO-222			
 PTO-034	Release	2.2		Open	v2_3_features	PWA / TWA packaging	Low-Med	Medium	R7	Native rewrite not warranted	G8 Platform	Medium	Low-Med
 PTO-216	UX	2.2		Open	v2_3_features	Personal Reminders: a preloaded set of custom icons to choose from when adding a reminder day (cake for a birthday, heart for an anniversary, and the like)				Lief, chat 50	G6 Interaction	Low-Med	Low-Med
 PTO-342	Planner	2.2		Open	v2_3_features	Check a trip: a typed first and last day, its PTO cost and days off, one click to take it; with PTO-212				Chat 75 project review (docs/reviews/project-review-1.0.md), F4. Lief, chat 75: added. Lief, chat 83: depends on PTO-212 and PTO-213 (right click and long press)	G6 Interaction	Med-High	Low-Med
@@ -22,7 +23,7 @@ PTO-513	Release	2.3P		Open	v2_3_features	Thank-you notes: find the owners of sim
 PTO-514	Release	2.3P		Open	v2_3_features	Social media: accounts and posts on TikTok, Instagram, Facebook, X, Mastodon and others worth it; influencers on employee support and wellness	Medium	Medium		Lief, chat 100: soon			
 PTO-515	Release	2.3P		Open	v2_3_features	Press, second list: outlets friendlier to workers (CNN and others) and employee-focused organizations	Medium	Low		Lief, chat 100: soon			
 PTO-516	Release	2.3P		Open	v2_3_features	Competitor search terms: what drives search traffic to the similar sites, and whether any buy paid search	Low	Low		Lief, chat 100			
-PTO-624	Release	2.3P		Open	v2_3_features	Tagline and search text for the employee: a PTO planner built for employees, not HR				Lief, chat 117			
+PTO-624	Release	2.3P		Built	v2_3_features	Tagline and search text for the employee: a PTO planner built for employees, not HR				Lief, chat 117			
 PTO-039	Planner	2.4		Open	v2_3_features	Event-aware breaks (build around chosen categories)	Med-High	Medium	C13c	Only idea that uses the 10k observance layer.	G2 Planner model	Medium	Med-High
 PTO-520	UX	2.4		Open	v2_3_features	Handwriting to text in the input fields: reminders, breaks and other free-text fields	Low	High		Lief, chat 100: 2.4 or later			
 PTO-521	UX	2.4		Open	v2_3_features	Icons and emoji: a catalog of free icons matched to hand-entered text (a cake for a birthday)	Low	Medium		Lief, chat 100: 2.4 or later			

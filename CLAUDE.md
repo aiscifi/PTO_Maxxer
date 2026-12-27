@@ -1,83 +1,65 @@
-# PTO Maxxer: session instructions
+# PTO Maxxer
 
-The only instruction file. It loads by itself when the clone is registered. A rule for Claude lives here or in a skill and
-nowhere else: `STATE.md` holds state, `README.md` describes the repository for a reader, `docs/` is reference. A rule is added
-here only on Lief's word, and a rule he reverses is deleted, not amended beside the old one. `pto check` caps this file at 100
-lines. The record is this repository (`aiscifi/PTO_Maxxer`, private, branch `main`): git is the memory, and no fact about the
-project lives only in a chat.
+A free PTO planner that runs entirely in the browser (ptomaxxer.com). Lief directs it; Claude builds it. This repository
+(`aiscifi/PTO_Maxxer`, public, branch `main`) is the record, so nothing about the project may live only in a chat. Where a
+memory file disagrees with it, the repository wins.
 
 ## Open
 
-1. `git clone https://github.com/aiscifi/pto_maxxer /home/claude/pto_maxxer`, then `register_repo_root`. If the clone came
-   shallow, `git fetch --depth=5000 origin main` (`pto report` reads the whole history).
-2. `python3 tools/pto install`; `git config user.name Lief`; `git config user.email lief@pto-maxxer.invalid`.
-3. `python3 tools/pto orient`, then read `STATE.md`. That is the whole open.
-4. The project memory files are Lief's standing direction, not a decision log. Where memory and the repository differ, the
-   repository wins and the memory line is corrected.
+```
+git clone https://github.com/aiscifi/pto_maxxer /home/claude/pto_maxxer     # then register_repo_root
+git fetch --depth=5000 origin main                                          # if shallow; pto report reads all history
+python3 tools/pto install; git config user.name Lief; git config user.email lief@pto-maxxer.invalid
+python3 tools/pto orient                                                    # then read STATE.md
+```
 
-If `add_repo` or the clone is refused, stop and tell Lief. Never work from the project docs or from his disk:
-`Downloads\PTO_Maxxer` is a read-only mirror and a session never touches it.
+If the repository cannot be attached, stop and tell Lief. `Downloads\PTO_Maxxer` on his computer is a mirror that an hourly
+task overwrites, so nothing is done there.
 
-## Read only when the work needs it
+## Where to look
 
-| Before | Read |
-|---|---|
-| changing how PTO days, cards, events, reminders or Auto-plan behave | `docs/pto-rules.md`, the one behavior file |
-| asking Lief anything about a row, or reversing something in it | that row's `decisions/PTO-NNN.md` |
-| changing or testing the page | `docs/page-notes.md` |
-| drawing or restyling anything, a mockup included | `docs/patterns.md` and `docs/ux-invariants.md` |
-| moving the page to a new year | `docs/rollover.md` |
-| adding or changing a theme | `docs/themes.md` |
-| harvesting data from the web, or running agents | `docs/data-sources/harvest-notes.md` |
-| a commit the hooks refuse | `README.md`, "The rules git enforces" |
+These are long. Search them for the part in hand; do not read them whole.
 
-## Lief's standing rules
+- `docs/pto-rules.md`: how PTO days, cards, events, reminders and Auto Maxxer behave. The authority on behavior.
+- `docs/patterns.md`, `docs/ux-invariants.md`: every control on the page and its look.
+- `docs/page-notes.md`: names in the code and page-test notes, by version.
+- `decisions/PTO-NNN.md`: why a row is as it is. Check it before asking Lief about the row or reversing it.
+- `docs/themes.md`, `docs/rollover.md`, `docs/data-sources/harvest-notes.md`: themes, a new year, web harvests.
 
-- Core PTO functions first. New features wait until the core is final. Remove nothing already built unless he asks.
-- All data lives in tables (`build/source/`). An exception is named in `docs/data-debt.md` with its reason.
-- Nothing leaves the browser: scenarios and the theme are kept in localStorage and nothing is sent anywhere.
-- A rule Lief set is not a bug. When behavior looks wrong but matches a recorded decision, report it and offer the reversal.
-- Auto-plan and the card functions are final for shipping. Do not propose changes to them; act only on what he reports:
-  reproduce it (cards: real mouse clicks and hover), check it against `docs/pto-rules.md` (cards: section 8), state the
-  rule and what would change, and build on his word.
-- The generated test sweep is not run or proposed before the public release; run it only when he asks. PTO-145: do not ask.
+## What Lief decides
 
-## Work
+- Design, scope and anything he put on hold are his: propose, then build on his word. "Analyze" or "comment" means build nothing.
+- Everything else is Claude's. Take the most reversible default, finish, and list the assumptions at the end. Do not stop for a
+  permission, a procedural question, a settled point or a fact a web search finds.
+- Behavior that matches a recorded decision is not a bug. Report it and offer the reversal.
+- The card functions are final: change them on his report, not on Claude's initiative. Nothing built is removed unless he asks.
+- Other work worth doing is listed at the end of the report, not done.
 
-- A row first: `pto new`. A decision or reversal: `pto log`. Status or version: `pto set`. `backlog.tsv` is never edited by hand.
-- `git pull --rebase origin main` before every commit and `git push origin main` right after. Never force, never `--no-verify`.
-  Other chats work in this repository at the same time: pull before editing `CLAUDE.md` or `STATE.md`, change only your lines.
-  The cloud clone does not outlive the session: a commit that is not pushed is lost.
-- Commit subjects: `PTO-NNN add:`, `update:` or `remove:` changes `build/` and carries that row's `decisions/` file;
-  `PTO-NNN record:` changes the record and not `build/`; `chore:` is tools and reference docs only.
-- A decision Lief makes in a chat is committed in that chat.
-- A commit runs the engine, Auto-plan and named page tests (seconds). That is the testing, with real clicks for what was built.
-- A visual change starts from `docs/patterns.md`: reuse a pattern and keep its selected look and scale; if none fits, say why
-  and add the pattern in the same commit. Screenshot it in light and dark and check it against `docs/ux-invariants.md`.
-- Measure before agreeing or disagreeing with a reported defect, and read the record before the code.
-- Do the simple thing to the file in front of you, and write less into the record.
+## Constraints that the code does not show
 
-## Who decides
+- Nothing a visitor enters leaves the browser. That is the product's promise and the privacy page states it.
+- Data lives in tables (`build/source/`), so a new year or a correction needs no code. Exceptions: `docs/data-debt.md`.
+- Work goes to `main`: pull with rebase before a commit, push right after, never force. The cloud clone dies with the session, so
+  unpushed work is lost.
+- One thread at a time changes the page (`build/page/`) or publishes, because nearly every change meets in the same two files and
+  one label sequence. Promotion, data, research and mockups can run beside it.
+- The hooks enforce the commit format and run the tests. Fix what they refuse; do not bypass them. Rows change only through
+  `tools/pto` (`new`, `set`, `log`). A row that is live and waiting on his check is `Built`; it is `Done` when he closes it.
+- The commit's tests, plus real clicks on what changed, are enough. Do not re-run what passed. The generated sweep takes about
+  an hour and runs only when he asks.
+- A visual change reuses a pattern from `docs/patterns.md`, or adds the new one there, and is looked at in light and dark before
+  he sees it.
 
-Permissions never wait on Lief; decisions do. Never ask him for a folder, a permission or a procedural confirmation: take the
-most reversible default, carry on, and list the assumptions in the report. Design, scope and anything he said to hold are his:
-propose, and build on his word. A settled point is not put to him again. A fact a basic web search finds is found and
-reported, not asked. When an instruction has more than one reading, state the reading taken in one line before building. If he
-is away, write the question into `STATE.md`, publish what can be shown, and move to the next row in his order.
+## Publish, deploy, close
+
+- "Build" and "implement" include publishing to the preview artifact (skill `pto-publish`).
+- "Deploy" changes the public site and happens only when he says deploy (skill `pto-deploy`).
+- A thread closes only when he says so (skill `pto-close`). A finished build is not a close, and a report does not mention a next
+  chat.
+- `STATE.md` changes only when a hold, the artifact or a known gap changes, not after a publish.
+- A skill the session does not list is read from `.claude/skills/`.
 
 ## Reports
 
-- Terse: deltas and results, no preamble. "Candid", not "honest". US spelling, US dates, imperial units, never blended.
-- Mechanical changes are batched and reported one line each; a judgment call is shown as a rendered result.
-- A build report gives the label, what changed and the assumptions made. It says nothing of a next chat.
-- When the chat's context is getting heavy, say so in one line with the symptom. He decides whether to close.
-
-## Publish and close
-
-- "Build" and "implement" mean publish too: code, commit, publish, ledger line, push (skill `pto-publish`). Verified but
-  unpublished is not done. After every publish, bring `STATE.md` level, push, and stop there.
-- "Publish" updates the preview artifact; "deploy" updates ptomaxxer.com, only on Lief's word (skill `pto-deploy`).
-- Close only when Lief's message says to close, end or wrap up the chat, or to write state (skill `pto-close`). A finished
-  build, a publish, or having no task pending is not a close.
-
-If a skill is not listed in the session, read its file in `.claude/skills/` and follow it.
+Lead with the result: the label, what changed, the assumptions, what still feels rough and what could not be checked. Show a
+judgment call as a rendered picture. US spelling, dates and units. If a thread's context is wearing out, say so in one line.

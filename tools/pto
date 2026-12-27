@@ -32,13 +32,14 @@ STATE = os.path.join(ROOT, "STATE.md")
 OUT = os.path.join(ROOT, "out", "pto-planner-backlog.xlsx")
 LEDGER = os.path.join(ROOT, "publishes.tsv")
 LEDGER_HEAD = "label\tcommit\tartifact\tdate"
+STATE_MAX = 4000   # bytes; a line cap let two lines grow to 6 KB (PTO-627)
 
 COLS = ["ID", "Category", "Version", "Order", "Status", "Tab", "Item",
         "Usefulness", "Effort", "Legacy ID", "Note", "Group", "Prelim Value", "Prelim Effort"]
 # Before chat 78 the table had no Group or Prelim columns; a file with that header still reads, the new columns empty.
 LEGACY_COLS = COLS[:11]
 CATS = ["UX", "Planner", "Calendar", "Export", "Release", "Maintenance", "Research"]
-STATUSES = ["Open", "In progress", "Done", "Rejected", "Merged"]
+STATUSES = ["Open", "In progress", "Built", "Done", "Rejected", "Merged"]   # Built: published, waiting on Lief's check (PTO-627)
 FINISHED = ["Done", "Rejected", "Merged"]
 TABS = ["v2_3_features", "v3", "closed"]
 FUTURE_TAB = "v2_3_features"   # the V2 sheet of the workbook; Lief, chat 104: no Backlog tab, V3 rows on their own, Done and Rejected on Closed
@@ -213,13 +214,15 @@ def check_errors(rows=None):
             if name.startswith("PTO-") and name.endswith(".md") and name[:-3] not in seen:
                 errs.append("decisions/%s has no row in backlog.tsv" % name)
     # PTO-222 (Lief, chat 54): one instruction file, kept short, so the instruction files cannot drift apart again.
-    for name, cap in (("CLAUDE.md", 100), ("STATE.md", 60)):
-        path = os.path.join(ROOT, name)
-        if os.path.exists(path):
-            with open(path, encoding="utf-8") as f:
-                n = sum(1 for _ in f)
-            if n > cap:
-                errs.append("%s has %d lines, over its cap of %d: cut it, do not add a second file" % (name, n, cap))
+    path = os.path.join(ROOT, "CLAUDE.md")
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            n = sum(1 for _ in f)
+        if n > 100:
+            errs.append("CLAUDE.md has %d lines, over its cap of 100: cut it, do not add a second file" % n)
+    if os.path.exists(STATE) and os.path.getsize(STATE) > STATE_MAX:
+        errs.append("STATE.md is %d bytes, over its cap of %d: it holds only what pto orient cannot show; "
+                    "finished work belongs in decisions/" % (os.path.getsize(STATE), STATE_MAX))
     if os.path.exists(os.path.join(ROOT, "docs", "working-agreement.md")):
         errs.append("docs/working-agreement.md is back: a rule for a session lives in CLAUDE.md or a skill only")
     # PTO-487: the page in site/ is the one deploys.tsv last recorded, so a push to main cannot put an unrecorded page live.
@@ -419,6 +422,17 @@ def latest_tag():
     return pubs[-1] if pubs else None
 
 
+def next_label(version):
+    """The label the next publish of a version takes: .a to .z, then numbers (v2.1.z, v2.1.27). 2.3P shares v2.3.x (PTO-507)."""
+    stem = "v" + version.rstrip("RP") + "."
+    last = [p[0][len(stem):] for p in publishes() if TAG_RE.match(p[0]) and p[0].startswith(stem)]
+    if not last:
+        return stem + "a"
+    if last[-1].isdigit():
+        return stem + str(int(last[-1]) + 1)
+    return stem + ("27" if last[-1] == "z" else chr(ord(last[-1]) + 1))
+
+
 def changes(since=None):
     """Feature history from commit subjects: (date, publish, id, type, subject)."""
     rng = [(publish_sha(since) or since) + "..HEAD"] if since else []
@@ -452,13 +466,22 @@ def cmd_orient(a):
     if hooks != "tools/hooks":   # PTO-247: without them git accepts any commit
         print("HOOKS NOT INSTALLED (core.hooksPath is %s): run python3 tools/pto install" % (hooks or "unset"))
     print("record: %s" % ("consistent" if not errs else "%d FAULT(S) - run pto check" % len(errs)))
-    print("last publish: %s" % (tag or "none"))
+    dep = deploy_last()
+    print("live on the artifact: %s" % (tag or "none"))
+    print("deployed to ptomaxxer.com: %s" % (dep[0] if dep else "none"))
+    series = ([tag.rsplit(".", 1)[0][1:]] if tag else []) + sorted({r["Version"] for r in rows if r["Version"].endswith("P")
+                                                                   and r["Status"] not in FINISHED}, key=ver_key)
+    print("next label: %s" % ", ".join("%s (%s)" % (next_label(v), v) for v in series))
     print("working tree: %s" % ("clean" if not dirty else "%d uncommitted path(s)" % len(dirty)))
     for l in dirty[:15]:
         print("   " + l)
     opened = [r for r in rows if r["Status"] not in FINISHED]
     print("rows: %d total, %d open, %d on the closed tab"
           % (len(rows), len(opened), len([r for r in rows if r["Tab"] == "closed"])))
+    built = [r for r in opened if r["Status"] == "Built"]
+    print("live, waiting on Lief's check: %s" % ("none" if not built else ""))
+    for r in built:
+        print("   %-8s %-5s %s" % (r["ID"], r["Version"], r["Item"]))
     print("current version: %s" % (cur or "none"))
     for r in rows:
         if r["Version"] == cur and r["Tab"] == "backlog":
