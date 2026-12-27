@@ -1,0 +1,67 @@
+/* PTO-410: four looks for Auto Maxxer's thermometers. Each hangs on html[data-th=...]; with none set the box is as v2.1.55 has it. */
+#thbar{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:8px 16px;background:var(--ink);color:var(--bg);font:500 13px/1.3 var(--f-body)}
+#thbar span{opacity:.75;margin-right:6px}#thbar button{border:0;background:none;color:inherit;padding:6px 10px;min-height:32px;border-radius:5px;cursor:pointer;font:600 13px var(--f-body)}
+#thbar button:hover{background:color-mix(in srgb,var(--bg) 18%,transparent)}#thbar button[aria-pressed=true]{background:var(--bg);color:var(--ink)}#thbar button:focus-visible{outline:2px solid var(--bg);outline-offset:-3px}
+@media print{#thbar{display:none}}
+/* The controls of Your Schedule and Company Holidays as Lief approved them (mockups/pto-626-concept-2/c.css, part 3), so that the box is judged beside them */
+.strip .pkgs:not(.calcp){gap:0;border:1px solid var(--field);border-radius:var(--r);overflow:hidden;flex-wrap:nowrap}
+.strip .pkgs:not(.calcp) label{border:0;border-radius:0;background:none;height:28px;color:var(--muted);font-weight:600;flex:1 1 auto}.strip .pkgs:not(.calcp) label+input+label{border-left:1px solid var(--line)}
+.strip .pkgs:not(.calcp) input:checked+label{background:var(--pick);color:var(--ink);font-weight:700}
+.strip .week{gap:0;border:1px solid var(--field);border-radius:var(--r);overflow:hidden}
+.strip .week button{border:0;border-radius:0;outline-offset:-2px;background:none;height:28px}.strip .week button+button{border-left:1px solid var(--line)}
+.strip .week button[aria-pressed=false]{background:none;color:var(--ink)}.strip .week button[aria-pressed=true]{background:repeating-linear-gradient(135deg,var(--off) 0 5px,var(--off-hatch) 5px 7px)}
+
+/* Shared: no outlined tube, no ring round the thumb, no lines through the track */
+html[data-th]{--fluid:var(--streak)}
+html[data-th] .aunt::before{border:0}html[data-th] .thl{font-weight:500}
+html[data-th] #aureset{border-color:transparent;font-family:var(--f-body)}html[data-th] #aureset.go{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+
+/* 1. Line: a hairline track, a colored run, one plain knob */
+html[data-th=line] .ths,html[data-th=line] .thn{gap:5px}html[data-th=line] .ths{margin-top:4px}
+html[data-th=line] .aunt{height:14px}html[data-th=line] .aunk{display:none}
+html[data-th=line] .aunt::before,html[data-th=line] .ywf{top:5px;height:4px;border-radius:2px}
+html[data-th=line] .aunt::before{background:linear-gradient(to right,var(--fluid) calc(8px + (100% - 16px)*var(--fr,1)),var(--pick) 0)}
+html[data-th=line] .aunt.yrt::before{background:var(--pick);z-index:0}html[data-th=line] .ywf i{background:var(--fluid)}
+html[data-th=line] .aunt input[type=range]{height:14px}html[data-th=line] .aunt input::-webkit-slider-runnable-track{height:14px}
+html[data-th=line] .aunt input::-webkit-slider-thumb{width:16px;height:14px;border:0;box-shadow:none;background:radial-gradient(circle at 50% 50%,var(--ink) 6.5px,transparent 7px)}
+html[data-th=line] .aunt input::-moz-range-thumb{width:16px;height:14px;border:0;box-shadow:none;background:radial-gradient(circle at 50% 50%,var(--ink) 6.5px,transparent 7px)}
+html[data-th=line] .ywh{top:0;width:14px;height:14px;margin-left:-7px;border:0;box-shadow:none}
+
+/* 2. Bar: the name and the setting are inside one solid bar, as a break carries its length */
+html[data-th=bar] .ths,html[data-th=bar] .thn{gap:4px}html[data-th=bar] .ths{margin-top:4px}
+html[data-th=bar] .thr{line-height:26px;font-size:12.5px;align-items:center}html[data-th=bar] .thr>*{grid-row:1}
+html[data-th=bar] :is(.thl,.thv){position:relative;z-index:3;pointer-events:none;color:var(--ink)}html[data-th=bar] .thl{padding-left:12px;grid-column:1}html[data-th=bar] .thv{padding-right:12px;grid-column:2}
+html[data-th=bar] .aunt{height:26px;grid-column:1/-1}html[data-th=bar] .aunk{display:none}
+html[data-th=bar] .aunt::before,html[data-th=bar] .ywf{top:0;height:26px;border-radius:7px}
+html[data-th=bar]{--fluid:color-mix(in srgb,var(--streak) 42%,var(--surface))}
+html[data-th=bar] .aunt::before{background:linear-gradient(to right,var(--fluid) calc(16px + (100% - 16px)*var(--fr,1)),var(--pick) 0)}
+html[data-th=bar] .aunt.yrt::before{background:var(--pick);z-index:0}html[data-th=bar] .ywf i{background:var(--fluid);margin-inline:-8px}
+html[data-th=bar] .aunt input[type=range]{height:26px}html[data-th=bar] .aunt input::-webkit-slider-runnable-track{height:26px}
+html[data-th=bar] .aunt input::-webkit-slider-thumb{width:16px;height:26px;border:0;border-radius:0;box-shadow:none;background:none}
+html[data-th=bar] .aunt input::-moz-range-thumb{width:16px;height:26px;border:0;border-radius:0;box-shadow:none;background:none}
+html[data-th=bar] .aunt input[type=range]:focus-visible{border-radius:7px}
+html[data-th=bar] .ywh{top:0;width:16px;height:26px;border:0;border-radius:4px;box-shadow:none;background:none}
+html[data-th=bar] .aunt:hover::before,html[data-th=bar] .aunt:hover .ywf i{filter:brightness(1.12)}
+
+/* 3. Cells: each control is drawn as what it sets: longer and longer breaks, the twelve months, the days themselves */
+.cz{display:none}html[data-th=cells] .cz{display:flex;gap:2px;position:absolute;inset:0;pointer-events:none}
+html[data-th=cells] .ths,html[data-th=cells] .thn{gap:4px}html[data-th=cells] .ths{margin-top:4px}
+html[data-th=cells] .aunt{height:14px;cursor:pointer}html[data-th=cells] :is(.aunk,.ywf){display:none}html[data-th=cells] .aunt::before{display:none}
+html[data-th=cells] .aunt input{opacity:0;pointer-events:none}html[data-th=cells] .aunt:has(input:focus-visible),html[data-th=cells] .aunt:has(.ywh:focus-visible){outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
+.cz i{flex:var(--g,1) 1 0;min-width:0;border-radius:3px;background:var(--pick);color:var(--muted);font:600 10.5px/14px var(--f-body);text-align:center;font-style:normal}
+.cz i.on{background:var(--fluid);color:var(--surface);font-weight:700}.cz.fine{gap:1px!important}.cz.fine i{border-radius:1.5px}
+html[data-th=cells] .yrt{margin-inline:-8px}html[data-th=cells] .yrt .cz{inset:0 8px;gap:0}.yrt .cz i{border-radius:0}.yrt .cz i:first-child{border-radius:4px 0 0 4px}.yrt .cz i:last-child{border-radius:0 4px 4px 0}.yrt .cz i.a{border-radius:4px 0 0 4px}.yrt .cz i.z{border-radius:0 4px 4px 0}.yrt .cz i.a.z{border-radius:4px}
+html[data-th=cells] .ywh{opacity:0}
+
+/* 4. Thermometer: the thing itself: a bulb, a glass tube, the level and the scale under it */
+html[data-th=bulb]{--fluid:light-dark(#D2452F,#FF7A5C)}html[data-th=bulb][data-theme=dark]{--fluid:#FF7A5C}html[data-th=bulb][data-theme=light]{--fluid:#CF4530}
+html[data-th=bulb] .ths,html[data-th=bulb] .thn{gap:1px}html[data-th=bulb] .ths{margin-top:4px}html[data-th=bulb] .aunt{height:17px}
+html[data-th=bulb] .aunt::before,html[data-th=bulb] .ywf{top:3px;height:8px;border-radius:4px}
+html[data-th=bulb] .aunt::before{background:linear-gradient(to right,var(--fluid) calc(8px + (100% - 16px)*var(--fr,1)),var(--pick) 0)}
+html[data-th=bulb] .aunt:not(.yrt)::after{content:"";position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;background:var(--fluid);pointer-events:none}
+html[data-th=bulb] .aunt.yrt::before{background:var(--pick);z-index:0}html[data-th=bulb] .ywf i{background:var(--fluid)}
+html[data-th=bulb] .aunk{top:13px;height:4px}html[data-th=bulb] .aunk i{height:4px;background:var(--field)}
+html[data-th=bulb] .aunt input[type=range]{height:14px}html[data-th=bulb] .aunt input::-webkit-slider-runnable-track{height:14px}
+html[data-th=bulb] .aunt input::-webkit-slider-thumb{width:16px;height:14px;border:0;box-shadow:none;border-radius:0;background:linear-gradient(var(--ink),var(--ink)) 50% 50%/3px 14px no-repeat}
+html[data-th=bulb] .aunt input::-moz-range-thumb{width:16px;height:14px;border:0;box-shadow:none;border-radius:0;background:linear-gradient(var(--ink),var(--ink)) 50% 50%/3px 14px no-repeat}
+html[data-th=bulb] .ywh{top:0;width:16px;height:14px;border:0;border-radius:0;box-shadow:none;background:linear-gradient(var(--ink),var(--ink)) 50% 50%/3px 14px no-repeat}
