@@ -360,7 +360,6 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .bkf { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 24px; font: 400 13px/18px var(--f-body); color: var(--muted); } .bkt { min-width: 0; } .bkt > :not(:empty) ~ :not(:empty)::before { content: "\00b7"; margin: 0 5px; font-weight: 400; color: var(--muted); } .bkt span { white-space: nowrap; }
 .aut { color: var(--ink); font-weight: 700; } .bkt > :is(.hol, .frm):not(:empty) { color: var(--ink); }
 /* where a break comes from (Lief, 12/27/2026): one Auto Maxxer placed stands on a ground of its own with a bolt, here and on its days; one that is there for a company holiday has the holiday's square */
-.bk.auto .pip.dim:not(.lit):not(.pv):not(:hover) { --fill: color-mix(in srgb, var(--ink) 16%, var(--surface)); }
 .bk.auto { margin: 6px 0; padding: 9px 8px 11px; border: 0; border-radius: 8px; background: color-mix(in srgb, var(--focus) 15%, var(--surface)); } .bk:has(+ .bk.auto) { border-bottom: 0; }
 .aut:not(:empty)::after, .hol:not(:empty)::after { content: ""; display: inline-block; margin-left: 5px; } .aut::after { width: 9px; height: 12px; vertical-align: -2px; background: currentColor; -webkit-mask: var(--bolt) center / contain no-repeat; mask: var(--bolt) center / contain no-repeat; } .hol::after { width: 9px; height: 9px; border-radius: 2px; background: var(--c-legal); } .bk.over .bkc { color: var(--ink); font-weight: 600; }
 .bkr { flex: none; width: 24px; height: 24px; margin: -3px -4px -3px 0; padding: 0; border: 0; border-radius: 4px; background: none; font: 500 19px/22px var(--f-body); color: var(--muted); cursor: pointer; } .bkr:hover { color: var(--ink); background: var(--pick); } @media (pointer: coarse) { .bkr { width: 40px; height: 40px; margin: -11px -10px -11px 0; } }
@@ -390,7 +389,7 @@ div[data-lastpass-root], div[data-lastpass-icon-root] { display: none !important
    --edge, where set, is an outline round it (the break on offer, keyboard focus), drawn by showing
    ::after, the same shape inset. The left strip is the right strip mirrored. */
 .pips { --w: 30px; --n: 8px; --lap: 5px; }
-.pip { --fill: color-mix(in srgb, var(--streak) 20%, var(--surface)); position: relative; width: var(--w); margin: 0 0 0 calc(-1 * var(--lap)); padding: 0; border: none; background: none; cursor: pointer;
+.pip { --fill: color-mix(in srgb, var(--streak) 36%, var(--surface)); position: relative; width: var(--w); margin: 0 0 0 calc(-1 * var(--lap)); padding: 0; border: none; background: none; cursor: pointer;
   clip-path: polygon(0 0, calc(100% - var(--n)) 0, 100% 50%, calc(100% - var(--n)) 100%, 0 100%, var(--n) 50%); }
 .pips .pip:first-child { margin-left: 0; }
 .pip[data-n="1"] { clip-path: polygon(0 0, calc(100% - var(--n)) 0, 100% 50%, calc(100% - var(--n)) 100%, 0 100%); }
@@ -400,14 +399,14 @@ div[data-lastpass-root], div[data-lastpass-icon-root] { display: none !important
 .pip::after { display: none; inset: 2px 4px 2px 2px; background: var(--fill);
   clip-path: polygon(0 0, calc(100% - var(--n)) 0, 100% 50%, calc(100% - var(--n)) 100%, 0 100%, var(--n) 50%); }
 .pip[data-n="1"]::after { clip-path: polygon(0 0, calc(100% - var(--n)) 0, 100% 50%, calc(100% - var(--n)) 100%, 0 100%); }
-.pip:hover { --fill: color-mix(in srgb, var(--streak) 50%, var(--surface)); }
+.pip:hover { --fill: color-mix(in srgb, var(--streak) 60%, var(--surface)); }
 .pip:focus-visible::after { display: block; }
-.pip.pv, .pip.pv:hover { --fill: color-mix(in srgb, var(--streak) 50%, var(--surface)); }
+.pip.pv, .pip.pv:hover { --fill: color-mix(in srgb, var(--streak) 60%, var(--surface)); }
 .pip.lit, .pip.lit:hover { --fill: var(--streak); }
 .pip.lit:hover { --fill: color-mix(in srgb, var(--streak) 78%, var(--ink)); }
 .pip:focus-visible { outline: none; --edge: var(--focus); }   /* the outline would be clipped away with the shape */
-/* PTO-203, PTO-626: three looks. Available: a light tint of the break's color (the base). More than the balance covers: gray, and yellow under the pointer; still a control (PTO-058). No step here: nothing. */
-.pip.dim:not(.lit) { --fill: var(--off-hatch); } .pip.dim:not(.lit):hover, .pip.dim.pv:not(.lit) { --fill: color-mix(in srgb, var(--ovr) 65%, var(--surface)); }
+/* PTO-203, PTO-626: three looks. Available: a light tint of the break's color (the base). More than the balance covers: one gray on every card, seen on Auto Maxxer's ground as on the pane, and yellow under the pointer; still a control (PTO-058). No step here: nothing. */
+.pip.dim:not(.lit) { --fill: color-mix(in srgb, var(--ink) 20%, var(--surface)); } .pip.dim:not(.lit):hover, .pip.dim.pv:not(.lit) { --fill: color-mix(in srgb, var(--ovr) 65%, var(--surface)); }
 .pip.none { visibility: hidden; }   /* no step exists here: another break, or the edge of the calendar */
 @media (pointer: coarse), (max-width: 900px) { .bkd { grid-auto-rows: 40px; } .bkd.m { grid-auto-rows: 38px; } }   /* a day and a chevron are a finger's size */
 

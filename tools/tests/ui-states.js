@@ -11,6 +11,7 @@ module.exports = [
   ["planned", "*", [go("bal")]],
   ["card-pointed-auto", "a", [go("bal"), { hover: ".bk.auto .bkf >> nth=1" }]],
   ["card-pointed", "a", [go("bal"), { hover: ".bk:not(.auto) .bkf >> nth=0" }]],
+  ["chevrons", "a", [go("bal"), () => { for (const k of [6, 4]) document.querySelectorAll(".bk.auto")[k].querySelector(".bkr").click(); }, { hover: ".bk:not(.auto) .pip:not(.dim):not(.none) >> nth=0" }]],
   ["one-day", "*", [() => T.click(T.day("04/15/2027"))]],
   ["over", "*", [() => { for (const d of [5, 6, 7, 8]) T.click(T.day(`04/0${d}/2027`)); S.bal[2027].grant = 3; ptoChanged(); }]],
   ["important", "a", [go("week"), "#imp-sw"]],
