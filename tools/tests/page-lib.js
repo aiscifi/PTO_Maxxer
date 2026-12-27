@@ -194,4 +194,4 @@ async function open(opts = {}) {
   };
   return { browser, newPage, close: () => browser.close() };
 }
-module.exports = { open, assemble, install, top };
+module.exports = { open, assemble, install, top, findPlaywright, findChrome };

@@ -272,7 +272,7 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .week button[aria-pressed="true"] { color: var(--muted); background: repeating-linear-gradient(135deg, var(--off) 0 5px, var(--off-hatch) 5px 7px); }
 /* PTO-012: the second week, the schedule pills and the swap control. Six pill columns are laid
    out now so the pills still to come (2-2-3, 4/4, 24/48, 48/96) take their place without moving these. */
-.week.week2 { margin-top: 6px; }
+.week.week2 { margin-top: 4px; } .week:has(+ .week2:not([hidden])) { margin-top: 5px; }
 .ph .phr { margin-left: auto; align-self: center; }   /* PTO-274, PTO-275: a panel's own small controls at the right of its title line */
 .week[hidden] { display: none; }   /* PTO-274: the second week shows only on a two-week schedule; nothing is held for it */
 /* PTO-274: Other Shifts, a fold drawn as a hairline with its name in the middle; closed on load, muted while closed */
@@ -354,7 +354,7 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .bkh { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; } .bkh b:not(:empty)::before { content: " \2013\a0"; } .bkh b { font-weight: 700; white-space: nowrap; }
 .ttl { border: 0; background: none; padding: 0; margin: 0; font: 600 14px/19px var(--f-body); color: var(--ink); text-align: left; cursor: pointer; overflow-wrap: anywhere; } .ttl:hover { color: var(--focus); }   /* PTO-619 */
 .bkf { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 24px; font: 400 13px/18px var(--f-body); color: var(--muted); } .bkt { min-width: 0; } .bkt > :not(:empty) ~ :not(:empty)::before { content: "\00b7"; margin: 0 5px; font-weight: 400; color: var(--muted); } .bkt span { white-space: nowrap; }
-.aut { color: var(--ink); font-weight: 700; } .bkt > .hol:not(:empty) { color: var(--ink); }
+.aut { color: var(--ink); font-weight: 700; } .bkt > :is(.hol, .frm):not(:empty) { color: var(--ink); }
 /* where a break comes from (Lief, 12/27/2026): one Auto Maxxer placed stands on a ground of its own with a bolt, here and on its days; one that is there for a company holiday has the holiday's square */
 .bk.auto .pip.dim:not(.lit):not(.pv):not(:hover) { --fill: color-mix(in srgb, var(--ink) 16%, var(--surface)); }
 .bk.auto { margin: 6px 0; padding: 9px 8px 11px; border: 0; border-radius: 8px; background: color-mix(in srgb, var(--focus) 15%, var(--surface)); } .bk:has(+ .bk.auto) { border-bottom: 0; }
@@ -1023,7 +1023,7 @@ body.basic .desk { --lcol: 0px; grid-template-columns: minmax(0, 1fr); grid-temp
 /* PTO-341 (Lief, chat 94): Year, twelve small months on one screen in the calendar's marks (PTO ink fill, holiday blue, hatched day off, the green break stripe, the over-balance yellow,
    an event's or a reminder's dot). The months take 4 columns, 3 or 2 as the pane narrows; the cells' height is set so the twelve fit the pane (yrDraw), 18px at least, then it scrolls.
    A day's click is the calendar's; a month's name opens the calendar on that month. The head is the Timeline's: year pills, the plan's name, its four figures (PTO-440). */
-@media screen { body.yron .main { position: relative; overflow: hidden; padding: 0 4px 0 0; scrollbar-gutter: stable; } body.yron .main > :not(#yrsec):not(#keyfab):not(#czw) { display: none; } }
+@media screen { body.yron .main { position: relative; overflow: hidden; padding: 0 4px 0 0; scrollbar-gutter: stable; } body.yron .main > :not(#yrsec):not(#keyfab):not(#czw):not(#cal-pl) { display: none; } }
 /* PTO-312 (Lief, chat 103): Month, the months in one column as a printed wall calendar (body.mon1; Basic opens on it): each month as wide as lets a whole month fit the
    pane's height (--mow, moFit), its days 4:3, the month's name at 30px in the display font with its year in the data font; they scroll as Months does. The span is
    chosen with the calendar's zoom, - and + at the pane's upper right (#calz; Lief, chat 104, in place of 1 | 2 | 12 and 1m | 2m) */
@@ -1080,7 +1080,7 @@ body:not(.art) #art-b { display: none; }
 .thp .thg button:hover { background: var(--pick); } .thp .thg button[aria-checked="true"] { background: var(--pick); box-shadow: inset 0 0 0 2px var(--ink); font-weight: 700; }
 .thp .thg button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .thp .thg i { display: block; align-self: stretch; height: 68px; margin-bottom: 3px; border-radius: 4px; border: 1px solid var(--line); background: #fbf8f1 center / cover no-repeat; }
-.thp .thg .thm { grid-column: 1 / -1; margin: 2px 0 -4px; cursor: default; color: var(--muted); } .thp .thg i.th0.dk { background: #0e121a; } .thp .thg i.thc { display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; gap: 2px; box-sizing: border-box; padding: 0 9px; background: linear-gradient(var(--streak), var(--streak)) center / calc(100% - 14px) 26px no-repeat var(--bg); border-color: var(--line); } .thc b { height: 22px; border-radius: 3px; } .thc .h { background: var(--c-legal); } .thc .p { background: var(--pto); }   /* PTO-541: Default dark, the dark page's ground */   /* PTO-535: Light and Dark, row 5's hairline as a label, not a fold */
+.thp .thg .thm { grid-column: 1 / -1; margin: 2px 0 -4px; cursor: default; color: var(--muted); } .thp .thg i.th0 { --bg: #F2F4F7; --line: #D7DCE5; --streak: #1E7B4E; --c-legal: #41689C; --pto: #131A2B; } .thp .thg i.th0.dk { --bg: #0E121A; --line: #2A3344; --streak: #52CF8E; --c-legal: #8DB0E6; --pto: #E7EBF3; } .thp .thg i.thc { display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; gap: 2px; box-sizing: border-box; padding: 0 9px; background: linear-gradient(var(--streak), var(--streak)) center / calc(100% - 14px) 26px no-repeat var(--bg); border-color: var(--line); } .thc b { height: 22px; border-radius: 3px; } .thc .h { background: var(--c-legal); } .thc .p { background: var(--pto); }   /* PTO-541: Default dark, the dark page's ground */   /* PTO-535: Light and Dark, row 5's hairline as a label, not a fold */
 .thp .thg small { font-family: var(--f-data); font-size: 10px; font-weight: 500; color: var(--muted); } .thp .thd { color: var(--muted); }
 /* PTO-341 (Lief, chat 94): Months | Year and the Legend float in Year too, at the pane's lower right; the months leave them a band of their own (yrDraw), so no day is under them */
 @media screen { body.yron #keyfab { position: absolute; right: 4px; bottom: 12px; margin: 0; } }   /* the same spot as on the months: the pane keeps its scroll bar's room and 4px, so the buttons do not move between the two (4px apart until v2.0.45) */ .yr .yrv { padding-bottom: 56px; }
@@ -1211,7 +1211,7 @@ body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.
    1px ring outside it, its foot square; the drop hangs from the box's foot, 1px wider each side, with no top line (placeDrops()). */
 .strip > .panel:has(details[open] > .drop) { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
 .strip details[open] > .drop { border: 2px solid var(--focus); border-top: 0; border-radius: 0 0 var(--r) var(--r); }
-.strip .oshift .drop .spills { margin-top: 4px; } .strip #spills { grid-template-columns: repeat(auto-fit, minmax(50px, 1fr)); }   /* five shifts, on two rows in a narrow box */
+.strip .oshift .drop .spills { margin-top: 4px; } .strip #spills { grid-template-columns: repeat(auto-fit, minmax(max(48px, 26%), 1fr)); }   /* five shifts, on two rows in a narrow box */
 .strip .lfold .drop label:first-of-type { border-top: none; }
 #sumpd { cursor: default; } #sumpd:hover { border-color: var(--line); } #sumpd.over, #sumpd.over:hover { border-color: var(--ovr-ed); box-shadow: inset 0 0 0 2px var(--ovr); cursor: help; } #sumpd:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }   /* PTO-414; PTO-417 (Lief, chat 88): the warning is a tip, so the outline at full strength is the cue at rest */
 #legal label.stday { outline: 1px solid var(--c-legal); outline-offset: -1px; border-radius: var(--r); }   /* PTO-413 (Lief, chat 87): a state's own day in the Holiday List, outlined, ticked or not, while the state is chosen */
@@ -1262,8 +1262,8 @@ body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.
 .strip #legal { display: flex; flex-direction: column; }
 .strip .divlab { margin-top: 8px; } .strip .ph .pht { white-space: nowrap; } .strip .lfold > .divlab { white-space: nowrap; }
 /* PTO-466: where three folds do not fit on their line, "Off" and "Other" go (foldFit); On stays */
-.folds3.nar0 .ot { display: none; } .strip.mea .fn:empty::after { content: " On"; } .strip:is(.n1, .n2, .n3) .divlab { font-size: 10px; letter-spacing: 0; } .strip:is(.n1, .n2, .n3) .divlab > span { gap: 4px; }
-.strip:is(.n2, .n3) .folds3 .lw { display: none; } .strip.n3 .folds3 .fs.on::after, .strip.n3.mea .folds3 .fs::after { content: none; } @media (min-width: 1200px) and (max-width: 1299px) { body:not(.basic) .strip > .panel { padding-inline: 10px; } }   /* PTO-471 */
+.folds3.nar0 .ot { display: none; } .strip.mea:not(.now) .fn:empty::after { content: " On"; } .strip:is(.n1, .n3) .divlab { font-size: 10px; letter-spacing: 0; } .strip:is(.n1, .n3) .divlab > span { gap: 4px; }
+.folds3.ab .lw { display: none; } .strip.n3 .folds3 .fs.on::after, .strip.n3.mea .folds3 .fs::after { content: none; } @media (min-width: 1200px) and (max-width: 1299px) { body:not(.basic) .strip > .panel { padding-inline: 10px; } }   /* PTO-471 */
 .strip .lone > .drop { min-width: 0; }
 .strip .lfold:first-child > .divlab, .strip .lfold + .lfold > .divlab { margin-top: 6px; }
 .strip .divlab > span { display: inline-flex; align-items: center; gap: 7px; }
@@ -1327,7 +1327,7 @@ body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.
 .strip .sdef:not([data-arm], #aureset) { margin-right: -6px; padding-inline: 6px; border-color: transparent; background: none; font: 500 12px/1.3 var(--f-body); } .strip .sdef:not([data-arm], #aureset):hover { background: var(--pick); }
 .strip #sumpd { background: none; border-color: transparent; } .strip .calcp button { border: 0; background: none; font-size: 13px; color: var(--focus); } .strip .calcp button:hover { background: var(--pick); color: var(--focus); }
 .strip :is(.folds3, #legal) .divlab { margin-top: 4px; font-size: 12px; font-weight: 600; letter-spacing: 0; text-transform: none; } .strip :is(.folds3, #legal) .divlab .fs, .strip #legal .divlab { color: var(--focus); } .strip .fs .fn { font-weight: 700; color: var(--ink); }
-.strip:is(.n1, .n2, .n3) .divlab { font-size: 11px; }
+.strip:is(.n1, .n3) .divlab { font-size: 11px; }
 .strip #p-legal .pkgs { margin-bottom: 6px; } .strip #p-legal .stbox { margin-block: 0; } .strip #p-legal #legal { margin-bottom: 0; } .strip #p-legal #legal .divlab { margin-top: 3px; }
 [data-pal] :is(.toast, .tag.str) { color: var(--ink); }   /* a color theme's break color is a ground, not a text color */
 /* PTO-386 (Lief, chat 85): the state list's preview: the days the state hovered or arrowed to adds, beside the states (above them on a phone) */
@@ -1365,6 +1365,25 @@ body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.
 .mast .mreg #ctry { height: 38px; border: 1px solid var(--field); border-radius: var(--r); }
 .mast .cmpb, .mast .mnav { border-color: var(--field); }
 .mast .nbtn + .nbtn { border-left-color: var(--field); }
+/* PTO-629: the settings row's boxes on the same lines: a button at the right ends where the box's content ends, a foot of words stands level with the other boxes' */
+.strip #calcdef:not([data-arm]) { text-align: right; } .strip #aureset:not(.go) { margin-right: -6px; padding-inline: 6px; min-width: 0; } .strip #aureset:not(.go):hover { background: var(--pick); }
+.strip #sumpd { padding-inline: 0; } .strip #p-calc > .calcp { margin-top: auto; justify-content: space-between; } .strip .calcp button { flex: none; min-height: 0; height: 17px; padding-block: 0; line-height: 17px; position: relative; top: 2px; margin-inline: -4px; font-size: 12px; font-weight: 600; }
+:is(.plist .rep, .plist .ptoadd, .mlist .ptoadd, .node .clr, .node .st, #cat-sel) { font-family: var(--f-body); }   /* words on a button take the page's face; the data face is for figures */
+.legal input[type="checkbox"] { cursor: pointer; } .legal label.before input { cursor: default; }
+.lg.str.free { background: color-mix(in srgb, var(--streak) 26%, var(--surface)); border-color: color-mix(in srgb, var(--streak) 45%, var(--surface)); }
+body.xp .lbl .ln { hyphens: auto; }   /* a long word breaks at a syllable, with its hyphen */
+@media (max-width: 699px) { .rngb .rl { display: inline; } }
+@media (max-width: 900px) { .main { overflow-anchor: none; } #cal-pl { scroll-snap-align: start; scroll-margin-top: 12px; } #year .month.zc > h3 { min-height: 34px; box-sizing: border-box; } .month .day.ctx .mon { position: absolute; right: 4px; bottom: 3px; } }   /* the Cals over the first month are in view on opening; the zoom stands clear of the weekdays; Dec 31 has room for its month */
+@media screen and (min-width: 901px) { body:not(.tlon):not(.yron) .main { margin-left: -3px; } }   /* the months' left edge under the row's over them */
+@media screen and (max-width: 900px) { body.mon1:not(.yron) .czw { width: min(100%, var(--mow, 100%)); margin-inline: auto; } }   /* the zoom in the month's corner, where the month is narrower than the pane */
+.padd { position: relative; } #pers-go { display: none; position: absolute; right: 2px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; padding: 0; border: 0; background: var(--surface); color: var(--focus); font-size: 13px; cursor: pointer; } #pers-form:has(#pers-date:not(:placeholder-shown)) #pers-go { display: block; } #pers-form:has(#pers-date:not(:placeholder-shown)) #pers-name { padding-right: 28px; }   /* Blackout's add mark, once a date is typed */
+body.basic:not(.multi) #yr-nm { display: none; } body.basic:not(.multi) .yr .tlh .tls { margin-left: 0; } .thp .thg i.thc.th0 { background-color: var(--bg); }   /* Basic has one plan and does not name it */
+:root[data-pal] .day:is(.pto, .legal) .pbag { color: currentColor; }   /* a color theme's gold may be dark: on a filled day the bag takes the figure's color */
+@media (max-width: 900px) { body.yron #cal-pl { margin: 6px 12px 0; } body.yron:not(.basic) .czw { top: 48px; } .yr .tlh .tls { margin-left: 0; flex: 1 0 100%; } }   /* the Cals stand over the Year view too */
+@media (max-width: 500px) { .yd { font-size: 10px; } .yd.mk::before { top: 1px; right: 1px; width: 4px; height: 4px; } }
+@media (pointer: coarse) { .win-x, .strip .stclr { min-width: 32px; min-height: 32px; } .strip .mgrp:not(.c4) .mstep { flex-basis: 24px; }
+  .strip .fs, #pro-c { position: relative; } :is(.strip .fs, #pro-c, .strip .calcp button)::before { content: ""; position: absolute; inset: -8px -6px; } .sdots button { min-width: 24px; min-height: 24px; } .strip .mlist .mdel { min-width: 28px; min-height: 28px; } 
+  .plist :is(.pd, .pn, .x) { min-height: 28px; } .plist .x { min-width: 28px; } #detail .evs .stw, #tree .evs .stw { min-height: 25px; } }
 </style>
 </head>
 <body>
@@ -1435,7 +1454,7 @@ body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.
   <header class="mast">
     <div class="brand"><h1 id="title"><a href="/" id="title-a" title="Reload the page">PTO Maxxer</a></h1>
       <!-- PTO-434 (Lief, chat 94): Basic and Advanced. The page opens in Basic; the choice is kept in this browser. Basic shows the plan's core: PTO Balance with Auto Maxxer under it, the days not worked, the holiday list, PTO Boost and the calendar of the window's first year -->
-      <div class="vtog mtog" id="mtog" role="group" aria-label="Mode"><button type="button" id="md-b" data-w="Basic" aria-pressed="true" title="The plan's core on one screen: your PTO, Auto Maxxer, your days off, holidays and the calendar">Basic</button><button type="button" id="md-a" data-w="Advanced" aria-pressed="false" title="Everything: carryover, accruals, hours, other shifts, states, events, reminders, the Timeline and Compare"><span>Advanced</span><span class="advn" id="adv-n" role="status" hidden>Settings In Use</span></button></div>   <!-- PTO-312 (Lief, chat 103): Basic's calendar span, beside the mode -->
+      <div class="vtog mtog" id="mtog" role="group" aria-label="Mode"><button type="button" id="md-b" data-w="Basic" aria-pressed="true" title="The plan's core on one screen: your PTO, Auto Maxxer, your days off, holidays and the calendar">Basic</button><button type="button" id="md-a" data-w="Advanced" aria-pressed="false" title="Everything: carryover, accruals, hours, shifts, states, events, reminders, the Timeline and four Cals"><span>Advanced</span><span class="advn" id="adv-n" role="status" hidden>Settings In Use</span></button></div>   <!-- PTO-312 (Lief, chat 103): Basic's calendar span, beside the mode -->
       </div>   <!-- PTO-346 (chat 73): no version label on the page -->
     <!-- PTO-388 (Lief, chat 84): Country in the header; the state field left it for Employer Holidays at PTO-415 -->
     <div class="mreg" id="mreg">
@@ -1546,7 +1565,7 @@ body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.
   <div class="strip" id="strip" role="region" aria-label="Your PTO settings">
       <!-- PTO-303 (Lief, chat 66): its accrual fold is PTO Accruals in Advanced. PTO-371 (Lief, chat 82): PTO Days heads the Basic tab -->
       <details class="panel" id="p-days" open>
-        <summary><h2 class="ph"><span class="pht" data-tip="How much PTO do you have? Enter the days or hours you have available. Open Carryover for days carried over from last year, Accruals if PTO is only available the more days you work, and Hours to count in hours"><span id="h-days">PTO Balance</span></span><span class="sctl phr"><button type="button" class="sdef" id="pdef" title="Reset PTO Days: clear every PTO day on the calendar, and put Available, Carryover and Days to Use back as the page opens">Reset</button></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht" data-tip="How much PTO do you have? Enter the days or hours you have available. Open Carryover for days carried over from last year, Accruals if PTO is only available the more days you work, and Hours to count in hours"><span id="h-days">PTO Balance</span></span><span class="sctl phr"><button type="button" class="sdef" id="pdef" title="Reset PTO Balance: clear every PTO day on the calendar, and put Available, Carryover and Days to Use back as the page opens">Reset</button></span></h2></summary>
         <div class="meter" id="meter" role="group" aria-label="PTO balance"></div>
         <!-- PTO-442 (Lief, chat 93): three folds on one line, each with its state in its label: a carryover or a pay cycle turns the first two on, the Hours label is its own switch (one fold, Carryover | Accruals, from v2.0.28 to v2.0.35) -->
         <div class="folds3">
@@ -1598,7 +1617,7 @@ body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.
         <!-- PTO-466 (Lief, chat 95): Blackout and Reminders, out of the left pane's Advanced tab, are folds beside Other Shifts, as PTO Balance's three are -->
         <div class="folds3">
         <details class="oshift" id="oshift">
-          <summary class="divlab" title="Click to show or hide the other shifts"><span class="fs" id="osh-l">Other Shifts</span></summary>
+          <summary class="divlab" title="Click to show or hide Shifts: schedules that repeat every two weeks or in a rotation"><span class="fs" id="osh-l">Shifts</span></summary>
         <div class="drop"><div class="spills" id="spills" role="group" aria-label="Schedule type">
           <button type="button" id="sp-980" title="Two weeks that repeat: every other Friday off">9/80</button>
           <button type="button" id="sp-223" title="Two weeks that repeat: 2 on, 2 off, 3 on, 2 off, 2 on, 3 off">2-2-3</button>
@@ -1623,8 +1642,9 @@ body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.
           <summary class="divlab" title="Click to show or hide Reminders: your own dates, birthdays and anniversaries. Click PTO on one to take the day"><span class="fs" id="ref-l">Reminders</span></summary>
         <div class="drop" id="p-pers">
           <form class="padd" id="pers-form" data-default="Personal reminder" autocomplete="off">
-            <span class="pdate"><input type="text" id="pers-date" inputmode="numeric" placeholder="mm/dd/yy" maxlength="10" title="Press Enter to add" aria-label="Date, mm/dd/yy" aria-describedby="pers-err" autocomplete="off" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other"><button type="submit" id="pers-go" hidden>Add</button></span>
+            <span class="pdate"><input type="text" id="pers-date" inputmode="numeric" placeholder="mm/dd/yy" maxlength="10" title="Press Enter to add" aria-label="Date, mm/dd/yy" aria-describedby="pers-err" autocomplete="off" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other"></span>
             <input type="text" id="pers-name" maxlength="60" data-words="Birthday|Anniversary" placeholder="B-day/Anniv (optional)" aria-label="What it is (optional)" autocomplete="off" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other">
+            <button type="submit" class="mgo" id="pers-go" title="Press Enter to add" aria-label="Add this reminder">&#9166;</button>
           </form>
           <p class="perr" id="pers-err" role="status"></p>
           <ul class="plist" id="pers-list"></ul>
@@ -1721,7 +1741,7 @@ body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.
       <!-- PTO-312 (Lief, chat 104): the calendar's zoom, - and + as the Timeline's, at the pane's upper right: Month, Months and Year (Month and Months in Basic) -->
       <div id="cal-pl"></div>
       <div class="cmph" id="cmph" hidden></div>   <!-- PTO-592 (Lief, chat 113): with several Cals on, their figures above the calendar -->
-      <div class="czw" id="czw"><div class="zbox calz" id="calz" role="group" aria-label="Calendar zoom"><button type="button" id="cz-out" aria-label="Zoom out" title="More months at once: Month, 2 months, 3 months, Year">&minus;</button><button type="button" id="cz-in" aria-label="Zoom in" title="Fewer months, larger: Year, 3 months, 2 months, Month">+</button></div></div>
+      <div class="czw" id="czw"><div class="zbox calz" id="calz" role="group" aria-label="Calendar zoom"><button type="button" id="cz-out" aria-label="Zoom out" title="More months at once: Month, 2 months, 3 months, 12 months">&minus;</button><button type="button" id="cz-in" aria-label="Zoom in" title="Fewer months, larger: 12 months, 3 months, 2 months, Month">+</button></div></div>
       <div class="year" id="year"></div>
       <!-- PTO-324 (Lief, chat 69): the Calendar Legend on demand. A Legend button (Key until v0.8.63) rides the calendar's lower right; it opens the legend above it. -->
       <div class="keyfab" id="keyfab">
@@ -1732,11 +1752,12 @@ body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.
             <span><i class="lg pto"></i>PTO</span>
             <span id="lg-part" hidden><i class="lg part"></i>Part-day PTO</span>
             <span id="lg-useby" hidden><i class="lg ubk">3 expire</i>Last day for carryover, some not used</span>
-            <span><i class="lg pre"></i>Pre-approved</span>
-            <span><i class="lg leave"></i>Leave/Shutdown</span>
+            <span><i class="lg pre"></i>Pre-approved PTO</span>
+            <span><i class="lg leave"></i>Blackout</span>
             <span><i class="lg legal"></i>Holiday</span>
+            <span><i class="lg pers"></i>Reminder</span>
             <span><i class="lg str"></i>Break</span>
-            <span><i class="lg pers"></i>Reminders</span>
+            <span><i class="lg str free"></i>Break, No PTO</span>
             <span id="lg-pay"><span class="pbag"><svg class="i" aria-hidden="true"><use href="#i-moneybag"/></svg></span>Payday</span>
           </div>
         </div>

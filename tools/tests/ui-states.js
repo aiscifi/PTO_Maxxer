@@ -1,0 +1,47 @@
+// PTO-629: the screens a page change is judged on. Used by ui.js (the rules a machine can hold) and by node tools/tests/look.js (the pictures a reviewer
+// who did not build the change looks at). A new control, window or state of the page is added here in the commit that builds it.
+// Each state: [name, where, run]. where: "b" Basic, "a" Advanced, "*" both. run is a function run in the page (T is page-lib's), or a list of steps:
+// a function runs in the page, a string is clicked, { hover }, { right }, { type: [selector, text] }, { wait } act as a user.
+"use strict";
+const go = k => new Function(`T.auto(${JSON.stringify(k)})`);
+const open = id => new Function(`const d = document.getElementById(${JSON.stringify(id)}); if (!d.open) d.querySelector("summary").click();`);
+const years = n => new Function(`rngPick(YEARS.slice(0, ${n}))`);
+module.exports = [
+  ["empty", "*", []],
+  ["planned", "*", [go("bal")]],
+  ["one-day", "*", [() => T.click(T.day("04/15/2027"))]],
+  ["over", "*", [() => { for (const d of [5, 6, 7, 8]) T.click(T.day(`04/0${d}/2027`)); S.bal[2027].grant = 3; ptoChanged(); }]],
+  ["important", "a", [go("week"), "#imp-sw"]],
+  ["years-3", "a", [years(3), go("bal")]],
+  ["year-menu", "a", ["#rng-b"]],
+  ["custom-range", "a", [() => { startSet("2027-07-01", null, null); }, open("pro-row")]],
+  ["carryover", "a", [open("cof")]],
+  ["accruals", "a", [open("accf"), "#pc-biweekly"]],
+  ["hours", "a", [open("hrf"), "#hr-on", go("bal")]],
+  ["shifts", "a", [() => document.getElementById("p-sched").scrollIntoView({ inline: "start" }), open("oshift"), "#sp-980"]],
+  ["blackout", "a", [() => document.getElementById("p-sched").scrollIntoView({ inline: "start" }), open("bof"), "#mp-teacher"]],
+  ["reminders", "a", [() => { T.remind(T.day("05/12/2027"), "Birthday"); T.remind(T.day("09/21/2027"), "Anniversary"); document.getElementById("p-sched").scrollIntoView({ inline: "start" }); }, open("ref")]],
+  ["holidays", "*", [() => document.getElementById("p-legal").scrollIntoView({ inline: "start" }), () => document.querySelector("#legal summary").click()]],
+  ["state", "a", [() => { stSet("US-TX"); schedChanged(); document.getElementById("p-legal").scrollIntoView({ inline: "start" }); }, () => document.querySelector("#legal summary").click()]],
+  ["events", "a", ['#ltabs [data-t="events"]']],
+  ["catalog", "a", ['#ltabs [data-t="events"]', open("p-cats"), () => document.querySelector("#tree .node button, #tree-top button")?.click()]],
+  ["search", "a", ['#ltabs [data-t="events"]', { wait: 400 }, { type: ["#q", "moon"] }]],
+  ["search-none", "a", ['#ltabs [data-t="events"]', { wait: 400 }, { type: ["#q", "zzqq"] }]],
+  ["timeline", "a", [go("week"), "#vw-tl"]],
+  ["timeline-near", "a", [go("week"), "#vw-tl", "#tl-in", "#tl-in"]],
+  ["months-3", "*", [go("bal"), () => setSpan("3")]],
+  ["year", "*", [go("bal"), () => setSpan("y")]],
+  ["month", "*", [go("bal"), () => setSpan("1")]],
+  ["compare", "a", [go("bal"), () => scnShow(1), go("long"), () => scnFlip(0)]],
+  ["copy-to", "a", [go("bal"), "#scn-copy"]],
+  ["legend", "*", ["#key-b"]],
+  ["day-menu", "*", [{ right: '#year .day[data-i]:not(.ctx):not(.off):not(.legal) >> nth=20' }]],
+  ["menu", "*", ["#menu-b", "#menu-print"]],
+  ["themes", "*", ["#menu-b", "#menu-theme"]],
+  ["features", "*", ["#menu-b", "#menu-plan"]],
+  ["hr-request", "*", [go("bal"), "#calc-hr"]],
+  ["detailed-plan", "*", [go("bal"), "#calc-me"]],
+  ["print-calendar", "*", [go("bal"), () => openReq("cal")]],
+  ["export", "*", ["#menu-b", "#menu-exp"]],
+  ["reset-all", "*", ["#menu-b", "#menu-rall"]],
+];
