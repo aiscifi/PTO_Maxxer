@@ -231,10 +231,15 @@ body.cmany .day { overflow: visible; }
 body.cmany .day .lbl { overflow: hidden; } body.cmany .day .lbl .ln { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; -webkit-line-clamp: unset; max-height: none; }
 body.cmany .pchip { display: none !important; }
 body.cmany #year .month .mm { display: none; }
-/* A day is the same size with one plan or several (Lief, chat 114): calFit() sizes the lines to it (--ln, --lg, --lb on #year) and says how many names clear a day's highest line
-   (data-f1 to -f4: 0, 1 or 2, by .ln1 to .ln4); the hover names every event */
-body.xp.cmany .day.pln .lbl :is(.ln:nth-child(n+3), .more) { display: none; }
-body.cmany #year[data-f1="0"] .day.ln1 .lbl, body.cmany #year[data-f1="1"] .day.ln1 .lbl .ln + .ln, body.cmany #year[data-f2="0"] .day.ln2 .lbl, body.cmany #year[data-f2="1"] .day.ln2 .lbl .ln + .ln, body.cmany #year[data-f3="0"] .day.ln3 .lbl, body.cmany #year[data-f3="1"] .day.ln3 .lbl .ln + .ln, body.cmany #year[data-f4="0"] .day.ln4 .lbl, body.cmany #year[data-f4="1"] .day.ln4 .lbl .ln + .ln { display: none; }
+/* PTO-607: the marks at a day's foot while several Cals are on: a tag in a Cal's color where it spends PTO, a short outline where it is off and another Cal works */
+.mks { display: none; } body.cmany .mks { display: flex; position: absolute; left: 5px; bottom: 5px; gap: 3px; z-index: 2; pointer-events: none; }
+.mks i { box-sizing: border-box; width: 14px; height: 6px; align-self: center; border: 1.5px solid var(--lc); border-radius: 3px; } .mks .p { width: auto; height: auto; padding: 2px 4px; border: 0; background: color-mix(in srgb, var(--lc) 84%, var(--ink)); color: var(--surface); font: 700 10px/1 var(--f-body); }
+body.mk3 .mks .p { width: 14px; height: 8px; padding: 0; font-size: 0; }
+/* its list, in the left pane's place */
+.shr h3 { margin: 14px 0 2px; font: 700 15px/20px var(--f-body); color: var(--ink); } .shr h3:first-child { margin-top: 2px; } .shr .note { margin: 0 0 8px; }
+.shw { display: flex; flex-wrap: wrap; gap: 2px 14px; font: 400 13px/18px var(--f-body); color: var(--ink); } .shw span::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 2px; background: var(--lc); } .shw em { font-style: normal; font-weight: 600; color: var(--warn); }
+.shr .bk { padding-left: 12px; box-shadow: inset 4px 0 0 var(--streak); border-radius: 0; } .shr .bk.fr { box-shadow: inset 4px 0 0 color-mix(in srgb, var(--streak) 40%, var(--surface)); } .shr .bk.of { box-shadow: inset 4px 0 0 var(--line); }
+body.shon #p-max > :is(.plh, .sugscroll) { display: none; } body.shon #p-max > .shr { opacity: 1; }
 #hovtip.cal { max-width: none; white-space: pre; } #hovtip.cal .sh { color: var(--warn); }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; min-width: 0; }
 .panel > h2, .ph { font-size: 15px; font-weight: 700; display: flex; justify-content: flex-start; align-items: baseline; gap: 8px; position: relative; }
@@ -592,18 +597,17 @@ body.mo2 #year { grid-template-columns: repeat(auto-fill, minmax(min(100%, max(v
 .clines { display: contents; }
 .clines i { position: absolute; z-index: 3; pointer-events: none; }
 .brkl { left: 0; right: 0; bottom: 0; height: 4px; background: var(--streak); border-radius: 0 0 4px 4px; }   /* not --focus: blue read as a Federal holiday */
-/* PTO-626 (Lief, 12/27/2026): on screen a break is one solid shape behind its days, its length in it; its plain days are clear, its PTO days and holidays keep their fills. Light where it uses no PTO. Several plans on the calendar keep their lines */
+/* PTO-626 (Lief, 12/27/2026): on screen a break is one solid shape behind its days, its length in it; its plain days are clear, its PTO days and holidays keep their fills. Light where it uses no PTO. With several plans on, the breaks they share are drawn the same way (PTO-607); the selector keeps the weight these rules had over .clines i */
 @media screen {
-  body:not(.cmany) .brkl { z-index: -1; height: auto; inset: -2px; border-radius: 10px; background: var(--streak); } body:not(.cmany) .brkl.cl { border-top-left-radius: 0; border-bottom-left-radius: 0; } body:not(.cmany) .brkl.cr { border-top-right-radius: 0; border-bottom-right-radius: 0; }
-  body:not(.cmany) .day.str { clip-path: none; } body:not(.cmany) .day.str:not(.pto, .legal, .pre, .leave, .part) { background: none !important; border-color: transparent; }
-  body:not(.cmany) .day.str:not(.pto, .legal, .pre, .leave, .part) :is(.n, .lbl, .ics, .pchip, .mon, .top, .pbag) { color: var(--onb); } body:not(.cmany) .day.str:not(.pto, .legal, .pre, .leave, .part) .pchip { background: none; }
+  body:is(.cmany, :not(.cmany)) .brkl { z-index: -1; height: auto; inset: -2px; border-radius: 10px; background: var(--streak); } body:is(.cmany, :not(.cmany)) .brkl.cl { border-top-left-radius: 0; border-bottom-left-radius: 0; } body:is(.cmany, :not(.cmany)) .brkl.cr { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+  body:is(.cmany, :not(.cmany)) .day.str { clip-path: none; } body:is(.cmany, :not(.cmany)) .day.str:not(.pto, .legal, .pre, .leave, .part) { background: none !important; border-color: transparent; }
+  body:is(.cmany, :not(.cmany)) .day.str:not(.pto, .legal, .pre, .leave, .part) :is(.n, .lbl, .ics, .pchip, .mon, .top, .pbag) { color: var(--onb); } body:is(.cmany, :not(.cmany)) .day.str:not(.pto, .legal, .pre, .leave, .part) .pchip { background: none; }
   .brkl[data-n]::after { content: attr(data-n); position: absolute; right: calc(var(--lx, 0) * 100% + 8px); bottom: 5px; font: 700 12px/14px var(--f-body); color: var(--onb); }
-  body:not(.cmany) .brkl.free { background: color-mix(in srgb, var(--streak) 26%, var(--surface)); outline: 1px solid color-mix(in srgb, var(--streak) 45%, var(--surface)); outline-offset: -1px; }
-  .brkl.free::after, body:not(.cmany) .day.str.free:not(.pto, .legal, .pre, .leave, .part) :is(.n, .lbl, .ics, .pchip, .mon, .top, .pbag) { color: var(--ink); }
+  body:is(.cmany, :not(.cmany)) .brkl.free { background: color-mix(in srgb, var(--streak) 26%, var(--surface)); outline: 1px solid color-mix(in srgb, var(--streak) 45%, var(--surface)); outline-offset: -1px; }
+  .brkl.free::after, body:is(.cmany, :not(.cmany)) .day.str.free:not(.pto, .legal, .pre, .leave, .part) :is(.n, .lbl, .ics, .pchip, .mon, .top, .pbag) { color: var(--ink); }
   .lg.str { background: var(--streak); border-color: var(--streak); }
 }
 @media screen and (max-width: 900px) { .brkl[data-n]::after { display: none; } }
-.planl { left: 4px; right: 4px; bottom: calc(var(--lb) + var(--x) * (var(--ln) + var(--lg))); height: var(--ln); background: var(--lc); border-radius: 3px; }
 .clines .hlb { --o: 2px; inset: calc(-1 * var(--o)); border: 0 solid var(--sel); } .hlb.t { border-top-width: 2px !important; } .hlb.b { border-bottom-width: 2px !important; } .hlb.l { border-left-width: 2px !important; } .hlb.r { border-right-width: 2px !important; } .hlb.t.l { border-top-left-radius: 6px; } .hlb.t.r { border-top-right-radius: 6px; } .hlb.b.l { border-bottom-left-radius: 6px; } .hlb.b.r { border-bottom-right-radius: 6px; } body.mon1 .hlb { --o: 3px; } .yd.hl { outline: 2px solid var(--sel); outline-offset: -1px; z-index: 1; }   /* PTO-619 (Lief, chat 117): the break whose title was clicked, in the selection amber: one line round all its days, outside them, so the green line stays whole inside it (a box a week's row, under the day's ring and the green line, at v2.1.51) */
 .clines .bef { opacity: .45; filter: grayscale(1); }
 .day.cand { outline: 2px dashed var(--streak); outline-offset: -3px; }
@@ -982,12 +986,12 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 @media screen and (min-width: 901px) {
   .left[data-tab="max"] { overflow: hidden; padding-bottom: 0; scrollbar-gutter: auto; padding-right: 8px; }
   .left[data-tab="max"] #p-max { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
-  .sugscroll { flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; margin-right: -6px; padding: 0 2px 32px 0; }
+  .sugscroll, .shr { flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; margin-right: -6px; padding: 0 2px 32px 0; }
 }
 @media screen and (max-width: 900px) {
   .pane[data-p="max"] { overflow: hidden; padding-bottom: 0; }
   #p-max { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
-  .sugscroll { flex: 1 1 auto; overflow-y: auto; overscroll-behavior-y: contain; padding-bottom: 40px; }
+  .sugscroll, .shr { flex: 1 1 auto; overflow-y: auto; overscroll-behavior-y: contain; padding-bottom: 40px; }
 }
 /* PTO-434 (Lief, chat 94): Basic and Advanced. The toggle sits after the title in the header's two-part look; the notice is a quiet text button beside it while settings made in Advanced still apply.
    Basic hides the view toggle, Compare, PTO Balance's three folds, Other Shifts, the state field, the calendar's head bar and the whole left pane: the calendar takes the row's width.
@@ -1165,7 +1169,7 @@ button.nm { padding: 0; border: none; background: none; color: var(--ink); text-
 .prz { flex: none; margin-left: auto; } body.tlon .prz .calz, body:not(.tlon) .prz .tlz { display: none; }
 @container (max-width: 960px) { .prd { order: 9; flex: 1 0 100%; height: 22px; margin-left: 0; } } @container (max-width: 720px) { .prw > .prp { order: 5; flex: 1 0 100%; } }
 /* PTO-433: several plans on, the settings row and the left pane are off; a hover on them says why */
-body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.multi #p-max > :not(#views) { opacity: .4; }   /* PTO-483: not the Events tab */
+body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.multi #p-max > :not(#views, #shr) { opacity: .4; }   /* PTO-483: not the Events tab */
 .multin { padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); font-size: 13px; line-height: 1.4; } .multin { display: none; }
 @media screen and (max-width: 900px) { body.multi .strip, body.multi #sdots { display: none; } .multin.mph:not([hidden]) { display: block; margin: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); } }
 @media (max-width: 900px) { .tlh { padding: 8px 12px; gap: 8px; } .tldn { order: 9; flex: 1 0 100%; } .tlh .ypills { gap: 4px; } .tlh .ypills button { padding-inline: 9px; } }
@@ -1679,6 +1683,7 @@ body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.
         <div class="views" id="views"><div class="vtog" id="vtog" role="radiogroup" aria-label="View"><button type="button" role="radio" id="vw-cal" data-w="Calendar" aria-checked="true" title="Show the calendar">Calendar</button><button type="button" role="radio" id="vw-tl" data-w="Timeline" aria-checked="false" title="Show the year in one line: your breaks, the holidays and your totals">Timeline</button></div></div>
         <div class="plh"><span id="au-says"></span><button type="button" class="swl" id="imp-sw" role="switch" aria-checked="false" title="List the breaks that are there only for an important date, such as Easter or Mother&rsquo;s Day">Important Dates<i></i></button></div>   <!-- PTO-626 (Lief, 12/27/2026): off when the page opens; three filter pills (PTO-620) until v2.1.55 -->
         <div class="sugscroll" id="sugscroll"></div>   <!-- the year folds (p-sug<year>), made by the script -->
+        <div class="shr" id="shr" hidden></div>   <!-- PTO-607: with several Cals on the calendar, the breaks they share and those within reach -->
       </div>
       </div>
 

@@ -882,3 +882,5 @@ Storage: `SCN_KEY` is `pto-planner.plans.v2`, with no year in it. In memory a pl
 **v2.1.57 (PTO-410).** The thermometers are CSS bars: `--fr` (0 to 1) on `.aunt` draws the fill, `.nil` leaves it out at 0 days, `--fk` is the strength of the break color in it. The range thumb and `.ywh` are 16px wide and not drawn, so the mapping of a press to a value is as it was. `aunTicks` and `.aunk` are gone.
 
 **v2.1.58 (PTO-628, PTO-047).** `#menu-plan` is in `PANES`; each `li` of `#menu-plan-p` carries its rows in `data-row` and leaves the list when they are built. `#req-share-cal` shows only where the pointer is coarse with no hover and `canShare` takes a file; a share the browser refuses as no longer asked for (`NotAllowedError`) keeps the file in `kept`, and the next tap sends it.
+
+**PTO-607 (branch `pto-607`, not published).** `shOff`, `shRuns`, `shOffers` and `shMarks` read the plans `tlPlans` gives (`CAL_MP`); `paintShr` draws `#shr` in the left pane, and `shTake` puts each Cal on the page in turn, changes it and keeps it, as `tlPick` does. `offDays`, `calFit` and `.planl` are gone. `freeBrk` reads every Cal while `CAL_MP` is set.

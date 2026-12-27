@@ -106,7 +106,8 @@ One cell, many marks. Each mark has one meaning and one place (UX invariant 3).
 | Red inset ring | PTO ahead of accrual | `.day.ahead` |
 | Money bag, and a one-line band across the middle | Payday, and the balance on it | `.pbag`, `.pchip` |
 | Icons, then dots, in the top row after the date and the money bag (the dots stood at the foot of the day until v2.1.41, PTO-592); name lines under it | Events on the day | `.ics`, `.dots`, `.lbl` |
-| A solid line a plan, in the plans' order, 3px over the day's bottom edge, in the plan's color (`--pl0` to `--pl3`); one piece across the days wherever that plan's own green line would run. 7px with 5px between; in Month up to 11px with 7px, as the day grows; thinner where they would reach the date (four plans in the small cells about 6px with 4px), and a name gives way to a line that would cross it (`calFit()`). The day is the same size with one plan or several (PTO-592, v2.1.42) | Several plans on the calendar; a day PTO in every plan takes the PTO fill, a payday keeps its bag without the balance, the last day to use the carryover its red ring | `.planl` in `.clines`, `calLines()`, `body.cmany` |
+| A tag in a Cal's color with PTO in it (10px bold; with three or four Cals a plain 14px bar), or a 14px outline where that Cal is off and another works, at the day's bottom left. The breaks all share take the break's solid shape (PTO-607; a line a plan until then, PTO-592) | Several plans on the calendar | `.mks`, `body.cmany`, `body.mk3`, `shMarks()` |
+| A break's card without its strip: title, length, dates, Take or Remove, then a line of the Cals with their PTO in it, each after its color; a 4px edge in the break's color, light with no PTO, gray for one within reach | The left pane with several plans on the calendar | `.shr`, `.shw`, `paintShr()` |
 
 The bottom of the cell is reserved for the break marks, every icon and dot is in its top row. The middle is the payday band.
 

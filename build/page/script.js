@@ -1459,7 +1459,7 @@ function cell(i, num, ghost) {
 // PTO-347 (Lief, chat 76): every change still walks all the cells, but a cell's class and its four parts (names, icons, dots, the
 // streak figure, the payday chip) are written only when their text differs from what was last written there (btn._c, _l, _i, _d, _b,
 // _p), so the browser lays out the cells that changed and not the year. Nothing else writes to a cell.
-const freeBrk = (a, b) => !range(a, b).some(k => PTO.has(k) || PRE.has(k));   // PTO-626: a holiday weekend or a run of days off that uses no PTO
+const freeBrk = (a, b) => CAL_MP ? !range(a, b).some(k => CAL_MP.some(D => "pe".includes(D.cls.get(k) ?? "w"))) : !range(a, b).some(k => PTO.has(k) || PRE.has(k));   // PTO-626: a holiday weekend or a run of days off that uses no PTO
 function refreshYear() {
   const streakFirst = new Map(), inStreak = new Set(), free = new Set();
   for (let i = MINI; i <= MAXI; ) {
@@ -1471,8 +1471,9 @@ function refreshYear() {
   const AC = accrual(), BU = balance(), UB = new Map(pyLive().filter(y => BU[y].day !== null && BU[y].exp > 0).map(y => [BU[y].day, BU[y]]));   // PTO-095: paydays, and when accrued the PTO days ahead of accrual; PTO-038: the last day to use the carryover
   const FL = floorI();
   // PTO-592 (Lief, chats 113, 114): several plans on the calendar. MP: each plan's days (tlPlans), and where its own break line would run (offDays); no green line then
-  const MP = CAL_MP = calMany() ? tlPlans(Math.min(...YS), Math.max(...YS)) : null, LN = MP && MP.map(offDays);
-  if (MP) { inStreak.clear(); streakFirst.clear(); }
+  const MP = CAL_MP = calMany() ? tlPlans(Math.min(...YS), Math.max(...YS)) : null;
+  if (MP) { inStreak.clear(); streakFirst.clear(); free.clear(); for (const x of shRuns(MP)) for (let k = x.a; k <= x.b; k++) { inStreak.add(k); if (!x.pto) free.add(k); } }   // PTO-607: the breaks all of them share
+  document.body.classList.toggle("mk3", !!MP && MP.length > 2);
   for (const [i, btn] of [...CELLS, ...GHOST]) {
     const bk = holAt(i), cls = i >= FL && !(EN !== null && i > EN) ? ["day"] : ST !== null ? ["day", "bef"] : ["day", i < FL - dowOf(FL) ? "gonew" : "gone"], pd = AC.pay.get(i), pv = pd ? pd.v : undefined, ah = AC.ahead.has(i), ub = UB.get(i);
     if (pd) cls.push("pay"); if (ub) cls.push("useby"); if (ub && ub.lost) cls.push("lose"); if (ah) cls.push("ahead");
@@ -1488,9 +1489,11 @@ function refreshYear() {
     if (bk) cls.push("legal"); else if (dayOff(i)) cls.push("off"); if (!bk && MAND.has(i)) cls.push("leave");
     if (PTO.has(i)) cls.push("pto"); else if (pt) cls.push("part"); if (PRE.has(i)) cls.push("pre"); if (inStreak.has(i)) cls.push("str"); if (inStreak.has(i) && free.has(i)) cls.push("free");
     if (at(i).some(e => e.pers)) cls.push("pers");
-    if (MP) { for (const c of ["pto", "part", "pre", "ahead", "useby", "lose"]) { const k = cls.indexOf(c); if (k >= 0) cls.splice(k, 1); }   // PTO-592: what belongs to one plan
-      if (MP.every(D => D.cls.get(i) === "p")) cls.push("pto"); else if (MP.every(D => D.cls.get(i) === "e")) cls.push("pre");   // PTO in every plan is filled as on one calendar
-      if (MP.some(D => D.AC.ahead.has(i))) cls.push("ahead"); const lost = MP.some(D => D.ubs.some(q => q.i === i)); if (ub || lost) cls.push("useby"); if (lost) cls.push("lose"); { const t = LN.findIndex(l => l.has(i)); if (t >= 0) cls.push("pln", "ln" + (MP.length - t)); } }
+    if (MP) { for (const c of ["pto", "part", "pre", "ahead", "useby", "lose", "legal", "off", "leave"]) { const k = cls.indexOf(c); if (k >= 0) cls.splice(k, 1); }   // PTO-592: what belongs to one plan
+      // PTO-607: a day is drawn as off where every Cal shown is off; where only some are, it stays plain and the marks say whose it is
+      const K = MP.map(D => D.cls.get(i) ?? "w"), all = c => K.every(k => k === c); if (all("p")) cls.push("pto"); else if (all("e")) cls.push("pre"); else if (all("h")) cls.push("legal"); else if (all("l")) cls.push("leave"); else if (K.every(k => k !== "w")) cls.push("off");
+      if (MP.some(D => D.AC.ahead.has(i))) cls.push("ahead"); const lost = MP.some(D => D.ubs.some(q => q.i === i)); if (ub || lost) cls.push("useby"); if (lost) cls.push("lose"); }
+    { const v = MP ? shMarks(MP, i) : ""; if (v) cls.push("mkd"); if (btn._m !== v) { btn._m = v; let e = btn.querySelector(".mks"); if (!e) { e = document.createElement("span"); e.className = "mks"; btn.append(e); } e.innerHTML = v; } }
     if (candDays.has(i)) cls.push("cand"); if (selDay === i && !(HLB && i >= HLB[0] && i <= HLB[1])) cls.push("sel");   // PTO-619: one amber mark at a time: the outlined break stands for its day
      if (i === TODAY_I) cls.push("today");   // PTO-332 (Lief, chat 77): option A
     if (!YS.has(yearOf(i))) cls.push("ctx", "yx"); if (SELD.has(i)) cls.push("msel");   // PTO-212: in the selection   // PTO-502 (Lief, chat 102): a lead-in or lead-out day of a year not shown is greyed again (lost at v1.0.d)
@@ -1509,19 +1512,15 @@ function refreshYear() {
   }
   MONTHS.forEach((M, x) => { let n = 0; for (let d = 0; d < M.len; d++) n += dayFrac(M.start + d); const mm = $("mm" + x); if (mm) mm.textContent = n ? `${nd(n)} PTO` : ""; });
   $("lg-useby").hidden = ![...UB.values()].some(b => b.lost > 0); $("lg-part").hidden = !PART.size && !S.hrs.on;
-  calLines(inStreak, MP, LN); paintCmp(MP); rowDay(); selRows();
+  calLines(inStreak); paintCmp(MP); paintShr(MP); rowDay(); selRows();
 }
-// The days a plan has off in a run of three or more, where its break line runs on its own: its breaks, a holiday's long weekend, and any other such run
-function offDays(D) { const o = new Set(), add = (a, b) => { for (let k = a; k <= b; k++) o.add(k); }; let a = null; for (const x of [...D.brk, ...D.free]) add(x.a, x.b);
-  for (const [i, c] of [...D.cls, [null, "w"]]) if (c !== "w") a ??= i; else if (a !== null) { const z = i === null ? Math.max(...D.cls.keys()) : i - 1; if (z - a > 1) add(a, z); a = null; } return o; }
-// PTO-592 (Lief, chat 114): the lines under the days: the green break line with one plan on, a line a plan with several. Each is one piece from the first to the last of its days in a week's row, laid over
-// the month's grid (its cells and the gaps between them), so nothing cuts it from day to day. --k: the days it spans; --x: the plan's place from the bottom
-function calLines(green, MP, LN) { const FL = floorI(), SI = showI(), day = i => CELLS.has(i) || GHOST.has(i), bef = i => ST !== null && (i < FL || (EN !== null && i > EN)), sets = [[green, "brkl", ""],  ...(MP || []).map((D, x) => [LN[x], "planl", `--lc:var(--pl${D.k});--x:${MP.length - 1 - x};`])];
+// The break shapes under the days, laid over the month's grid (its cells and the gaps between them), so nothing cuts one from day to day; with several plans on, the breaks they share (PTO-607). --k: the days a piece spans
+function calLines(green) { const FL = floorI(), SI = showI(), day = i => CELLS.has(i) || GHOST.has(i), bef = i => ST !== null && (i < FL || (EN !== null && i > EN)), sets = [[green, "brkl", ""]];
   MONTHS.forEach((M, x) => { const g = $("m" + x).querySelector(".grid"), w0 = M.start - dowOf(M.start), end = M.start + M.len, cut = Math.max(0, SI < end ? Math.floor((SI - dowOf(SI) - w0) / 7) : 0); let v = "";
     const from = M.m === 0 && dowOf(M.start) ? M.start - 1 : M.start, to = M.m === 11 && dowOf(end) ? end : end - 1;   // the greyed day at a year's end stands in the row too
     // PTO-626 (Lief, 12/27/2026): a break is one solid shape (the green line until v2.1.55; a printed page keeps the line). Its ends are square where it runs on into another week or month (cl, cr); its last
     // plain day in the month carries its length (data-n, at --lx from the piece's right end), a day with no name on it first; a break that uses no PTO is drawn light (free)
-    const lab = new Map(), solid = (a, i) => { let [x, y] = [a, i]; while (green.has(x - 1)) x--; while (green.has(y + 1)) y++; if (!lab.has(x)) { let b = null; for (let k = Math.max(x, from); k <= Math.min(y, to); k++) { const e = CELLS.get(k); if (e && !e.matches(".pto, .legal, .pre, .leave, .part, .ctx, .bef") && (b === null || !e._l || CELLS.get(b)._l)) b = k; } lab.set(x, b); }
+    const lab = new Map(), solid = (a, i) => { let [x, y] = [a, i]; while (green.has(x - 1)) x--; while (green.has(y + 1)) y++; if (!lab.has(x)) { let b = null; for (let k = Math.max(x, from); k <= Math.min(y, to); k++) { const e = CELLS.get(k); if (e && !e.matches(".pto, .legal, .pre, .leave, .part, .ctx, .bef, .mkd") && (b === null || !e._l || CELLS.get(b)._l)) b = k; } lab.set(x, b); }
       const b = lab.get(x), at = b !== null && b >= a && b <= i; return [`${x < a ? " cl" : ""}${y > i ? " cr" : ""}${freeBrk(x, y) ? " free" : ""}`, at ? ` data-n="${plural(y - x + 1, "day")}"` : "", at ? `--lx:${((i - b) / (i - a + 1)).toFixed(4)};` : ""]; };
     for (const [on, c, st] of sets) for (let i = from; i <= to; i++) { if (!on.has(i) || !day(i) || (ST === null && i < FL)) continue; const a = i; while (i < to && dowOf(i) !== 6 && on.has(i + 1) && day(i + 1) && bef(i + 1) === bef(a)) i++;
       const k = i - a + 1, d = dowOf(a) + 1, [q, n, lx] = c === "brkl" ? solid(a, i) : ["", "", ""]; v += `<i class="${c}${q}${bef(a) ? " bef" : ""}"${n} style="${st}${lx}--k:${k};grid-area:${Math.floor((a - w0) / 7) + 1 - cut}/${d}/span 1/span ${k}"></i>`; }
@@ -1529,14 +1528,7 @@ function calLines(green, MP, LN) { const FL = floorI(), SI = showI(), day = i =>
     const hb = i => HLB && i >= HLB[0] && i <= HLB[1] && i >= from && i <= to && day(i);
     if (HLB) for (let i = Math.max(from, HLB[0]); i <= Math.min(to, HLB[1]); i++) { if (!hb(i)) continue; const d = dowOf(i), up = hb(i - 7), dn = hb(i + 7), lf = d > 0 && hb(i - 1), rt = d < 6 && hb(i + 1);
       v += `<i class="hlb${up ? "" : " t"}${dn ? "" : " b"}${lf ? "" : " l"}${rt ? "" : " r"}" style="grid-area:${Math.floor((i - w0) / 7) + 1 - cut}/${d + 1}/span 1/span 1"></i>`; }
-    if (g._ln !== v) { g._ln = v; let e = g.querySelector(":scope > .clines"); if (!e) { e = document.createElement("div"); e.className = "clines"; e.setAttribute("aria-hidden", "true"); g.append(e); } e.innerHTML = v; } }); calFit(); }
-// The lines' size, from the day's: 7px with 5px between, in Month up to 11px and 7px as the day grows; thinner where they would reach the date. Then the names that clear a day's highest line
-function calFit() { if (!CAL_MP) return; const c = [...CELLS.values()].find(b => b.offsetHeight > 0 && !b.classList.contains("gone")); if (!c) return;
-  const y = $("year"), N = CAL_MP.length, H = c.offsetHeight, t = c.querySelector(".top"), room = H - 3 - t.offsetTop - t.offsetHeight, lb = room < 45 ? 2 : 3, cl = (lo, v, hi) => Math.max(lo, Math.min(v, hi)); let w = 7, g = 5;
-  if (moOn()) { w = cl(7, (H - 50) * .17, 11); g = cl(5, (H - 50) * .11, 7); } const f = Math.min(1, (room - lb) / (N * w + (N - 1) * g)); w *= f; g *= f;
-  for (const [k, v] of [["--ln", w], ["--lg", g], ["--lb", lb]]) y.style.setProperty(k, v.toFixed(2) + "px");
-  for (let h = 1; h <= 4; h++) y.dataset["f" + h] = cl(0, Math.floor((room - lb - h * w - (h - 1) * g - 3) / 14.2), 2); }
-new ResizeObserver(calFit).observe($("year"));
+    if (g._ln !== v) { g._ln = v; let e = g.querySelector(":scope > .clines"); if (!e) { e = document.createElement("div"); e.className = "clines"; e.setAttribute("aria-hidden", "true"); g.append(e); } e.innerHTML = v; } }); }
 // The plans shown, a chip each (on or off; the last one on stays), and each plan's figures for the first year shown: its name shows it alone
 function paintCmp(MP) { const h = $("cmph"); if (!MP) { if (!h.hidden) { h.hidden = true; h.innerHTML = ""; h._v = ""; } return; }
   const figs = MP.map(D => { const q = [...D.yrs.values()][0] || { pto: 0, off: 0, n: 0, rem: 0 }, nm = esc(D.name), u = D.hrs ? "PTO hours" : "PTO days";
@@ -1544,6 +1536,42 @@ function paintCmp(MP) { const h = $("cmph"); if (!MP) { if (!h.hidden) { h.hidde
       + `<div class="mx"><span><em>${D.show(q.pto)}</em> ${u}</span><span><em>${q.off}</em> days off</span><span><em>${q.n}</em> ${q.n === 1 ? "break" : "breaks"}</span><span><em>${boost(q.add, q.pto) || "0%"}</em> boost</span></div></div>`; }).join("");
   const v = `<div class="figs" style="--n:${MP.length}">${figs}</div>`; if (h._v !== v) { h._v = v; h.innerHTML = v; } h.hidden = false; }
 $("cmph").addEventListener("click", ev => { const s = ev.target.closest("[data-solo]"); if (s) scnShow(+s.dataset.solo); });
+// ---------- PTO-607 (Lief, 12/27/2026): off together ----------
+// With several Cals on the calendar, a day is shared when every Cal shown is off, whatever its reason (its schedule, a holiday, a shutdown, PTO). Three shared days or more in a row are a shared break.
+const shOff = (MP, i) => MP.every(D => (D.cls.get(i) ?? "w") !== "w");
+function shRuns(MP) { const o = [], y0 = Math.min(...MP.map(D => D.y0)), y1 = Math.max(...MP.map(D => D.y1));
+  for (let i = y0; i < y1; i++) { if (!shOff(MP, i)) continue; const a = i; while (i + 1 < y1 && shOff(MP, i + 1)) i++; if (i - a > 1) o.push({ a, b: i, n: i - a + 1, pto: range(a, i).some(k => MP.some(D => "pe".includes(D.cls.get(k)))) }); }
+  return o; }
+// A day's marks, in the Cals' order: a tag where a Cal spends PTO; a short outline where a Cal is off and another works
+function shMarks(MP, i) { const all = shOff(MP, i), K = MP.map(D => D.cls.get(i) ?? "w"); if (K.every(k => k === "p")) return "";
+  return MP.map((D, x) => K[x] === "p" ? `<i class="p" style="--lc:var(--pl${D.k})">PTO</i>` : !all && K[x] !== "w" ? `<i style="--lc:var(--pl${D.k})"></i>` : "").join(""); }
+// Breaks within reach: a stretch of up to five days that joins or lengthens shared days off, each Cal paying PTO only for the days it works. The worth: the days it adds for the PTO it takes, over all the Cals. One a month, the best first
+const SH_MAX = 5, SH_LIST = 6;
+function shOffers(MP) { const y0 = Math.max(floorI(), ...MP.map(D => D.y0)), y1 = Math.min(...MP.map(D => D.y1)), off = i => i >= y0 && i < y1 && shOff(MP, i), can = i => i >= y0 && i < y1 && !isPast(i) && YF.sug.has(yearOf(i)), C = [];
+  for (let a = y0; a < y1; a++) { if (off(a) || !can(a)) continue;
+    for (let b = a; b < a + SH_MAX && can(b); b++) { if (off(b) || !(off(a - 1) || off(b + 1))) continue; let l = a, r = b; while (off(l - 1)) l--; while (off(r + 1)) r++; if (r - l < 2) continue;
+      const cost = MP.map(D => range(a, b).filter(i => D.cls.get(i) === "w")), sum = cost.reduce((n, c) => n + c.length, 0), was = Math.max(0, ...shSplit(MP, l, r)), short = MP.map((D, x) => { const q = D.yrs.get(yearOf(a)); return q ? Math.max(0, cost[x].length - Math.max(0, q.rem / (D.hrs ? dayLen() : 1))) : 0; });
+      const hol = range(l, r).some(i => MP.some(D => D.cls.get(i) === "h")); C.push({ a: l, b: r, n: r - l + 1, cost, sum, short, over: short.some(v => v > 0), w: (r - l + 1 - was) / sum + (hol ? .25 : 0) }); } }
+  C.sort((p, q) => p.over - q.over || q.w - p.w || q.n - p.n || p.a - q.a); const got = [], mo = new Set();
+  for (const c of C) { if (got.length >= SH_LIST) break; const m = moKey(c.a); if (mo.has(m) || got.some(g => c.a <= g.b + 1 && c.b >= g.a - 1)) continue; mo.add(m); got.push(c); }
+  return got.sort((p, q) => p.a - q.a); }
+const shSplit = (MP, a, b) => { const o = []; let n = 0; for (let i = a; i <= b; i++) if (shOff(MP, i)) n++; else { o.push(n); n = 0; } o.push(n); return o; };
+const shName = (MP, x) => { const h = [...new Set(range(x.a, x.b).map(i => bankAt(i)).filter(Boolean).map(b => holShort(BANK_BY_ID[b.of].name)))]; return (h.length && h.length < 3 ? h.join(" + ") : monthSpan(x)) + " Break"; };
+function paintShr(MP) { const h = $("shr"); document.body.classList.toggle("shon", !!MP); if (!MP) { if (!h.hidden) { h.hidden = true; h.replaceChildren(); } return; }
+  const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt !== undefined) e.textContent = txt; return e; }, top = h.scrollTop, mine = x => YF.sug.has(yearOf(x.a)) || YF.sug.has(yearOf(x.b)), R = shRuns(MP).filter(mine), O = shOffers(MP);
+  const card = (x, offer) => { const c = el("div", "bk" + (offer ? " of" : x.pto ? "" : " fr")), hd = el("div", "bkh"), f = el("div", "bkf"), nm = shName(MP, x), who = el("div", "shw"), D = range(x.a, x.b); c.setAttribute("role", "group"); c.setAttribute("aria-label", nm);
+    hd.append(cardTo(nm, () => hlTo(x.a, x.b, x.a)), el("b", "", plural(x.n, "day"))); f.append(el("span", "bkt", rng(x.a, x.b, monDay)));
+    const days = MP.map((q, k) => offer ? x.cost[k] : D.filter(i => q.cls.get(i) === "p"));
+    if (offer || (x.pto && days.some(l => l.some(i => !isPast(i))))) { const b = el("button", "bkr", offer ? "Take" : "Remove"); b.type = "button"; b.title = offer ? "Use PTO for these days in every Cal shown" : "Give back the PTO of these days in every Cal shown"; b.setAttribute("aria-label", `${b.textContent}: ${nm}, ${rng(x.a, x.b, monDay)}`); b.addEventListener("click", () => shTake(MP, days, offer)); f.append(b); }
+    MP.forEach((q, k) => { const n = days[k].length, s = el("span", "", `${q.name}: ${n ? plural(n, "PTO day") : "no PTO"}`); s.style.setProperty("--lc", `var(--pl${q.k})`); if (offer && x.short[k] > 0) s.append(el("em", "", ` (${nd(x.short[k])} short)`)); who.append(s); });
+    c.append(hd, f, who); return c; };
+  const none = t => el("p", "note", t), sum = R.reduce((n, x) => n + x.n, 0);
+  h.replaceChildren(el("h3", "", "Off Together"), none(R.length ? `${plural(R.length, "break")}, ${plural(sum, "day")}` : "These Cals share no break of three days or more yet."), ...R.map(x => card(x, false)),
+    el("h3", "", "Within Reach"), none(O.length ? "Days that would join or lengthen a shared break" : "No more days would join a shared break."), ...O.map(x => card(x, true))); h.hidden = false; h.scrollTop = top; }
+// Take or give back the days in each Cal: each is put on the page, changed and kept, as a click on its track in the Timeline does (tlPick), and the page returns to the one it was on
+function shTake(MP, days, take) { scnKeep(); const at = SCN.cur, on = new Set(SCN.on), go = k => { if (k !== SCN.cur) scnGo(k); };
+  try { MP.forEach((D, x) => { const l = days[x].filter(i => !isPast(i)); if (!l.length) return; go(D.k); for (const i of l) if (take) { if (isWork(i) && !PTO.has(i)) put(i, claimOf(i) || { k: "h" }); } else if (PTO.has(i)) { const p = PART.get(i); if (p) p.keep = false; letGo(i); } ptoChanged(); scnKeep(); }); }
+  finally { go(at); SCN.on = on; scnKeep(); refreshYear(); $("shr").querySelector(".ttl")?.focus({ preventScroll: true }); } }
 // The hover on a day while several plans are on: the day, then a line a plan (what it has used and has left that day), a plan short in red
 function calTip(i) { const MP = CAL_MP; if (!MP) return null; const ev = at(i).filter(visible), allP = MP.every(D => D.cls.get(i) === "p"), some = MP.filter(D => D.cls.get(i) === "p");
   const head = [dy(i), allP ? `PTO in all ${MP.length} Cals` : some.length ? `PTO in ${some.map(D => D.name).join(", ")}` : "", MP.some(D => D.AC.pay.has(i)) ? "Payday" : "", CELLS.get(i)?.classList.contains("useby") ? "Last day to use your carryover" : "", ...ev.slice(0, 6).map(e => "• " + e.n)].filter(Boolean);
@@ -3891,8 +3919,8 @@ const scnMany = () => SCN.on.size > 1 && (TLON || !YRON);   // PTO-592 (Lief, ch
 function scnMulti() {
   if (YRON && SCN.on.size > 1) setYr(false);   // PTO-597 (Lief, chat 114): 12 months is for one option; several take the months as they were
   const m = scnMany(), was = document.body.classList.contains("multi"), t = `${["", "", "Two", "Three", "Four"][SCN.on.size] || ""} Cals are on, so what belongs to one Cal is off here. Select a Cal\u2019s name ${TLON ? "in the Timeline" : "above the months"} to show it alone.`;
-  document.body.classList.toggle("multi", m); for (const e of [...$("strip").children, ...$("lpane").querySelectorAll(":scope > .skip, :scope > .pane[data-p='max'] > :not(#p-max), #p-max > :not(#views)")]) e.inert = m;   // PTO-470: the views stay live, the way out of the Timeline. PTO-483 (Lief, chat 97): so does the Events tab; a step there is the plan the page works on
-  $("multi-p").hidden = !m; $("multi-p").textContent = m ? t : ""; for (const id of ["strip", "p-max"]) if (m) $(id).title = t; else $(id).removeAttribute("title");   // PTO-597 (Lief, chat 114): the left pane says it on a hover, as the settings row (a box over its cards until v2.1.43)
+  document.body.classList.toggle("multi", m); for (const e of [...$("strip").children, ...$("lpane").querySelectorAll(":scope > .skip, :scope > .pane[data-p='max'] > :not(#p-max), #p-max > :not(#views, #shr)")]) e.inert = m;   // PTO-470: the views stay live, the way out of the Timeline. PTO-483 (Lief, chat 97): so does the Events tab; a step there is the plan the page works on
+  $("multi-p").hidden = !m; $("multi-p").textContent = m ? t : ""; for (const id of ["strip", "p-max"]) if (m && (id === "strip" || !calMany())) $(id).title = t; else $(id).removeAttribute("title");   // PTO-597 (Lief, chat 114): the left pane says it on a hover, as the settings row (a box over its cards until v2.1.43)
   
   { const c = $("scn-copy"), two = SCN.on.size > 1; c.disabled = two; c.title = two ? "Copy works with one Cal on" : `Copy ${scnName(SCN.cur)} into another Cal`; }
   if (was && !m) ptoChanged();   // the cards are drawn again on the plan the page works on
