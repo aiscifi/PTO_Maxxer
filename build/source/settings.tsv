@@ -13,7 +13,8 @@ default_week_off	Sat,Sun
 supermoon_pct	90
 # PTO-012: an unbroken run of mandated days longer than this many days is a long break: no break counts it, no PTO Maxxer card crosses it, and a day inside it anchors no card.
 mandated_long_days	7
-# PTO-022, PTO-201: Auto-plan's spread preference. Two picked breaks closer than auto_gap_days lose score, less the farther apart they are. Since v0.7.60 it is the last
+# PTO-410 (12/27/2026): auto_gap_days is now the time balance of weeks over a whole year (U10) and the first guess of the even spread, which follows from the plan's own breaks.
+# PTO-022, PTO-201: Auto-plan's spread preference until v2.1.54. Two picked breaks closer than auto_gap_days lose score, less the farther apart they are. Since v0.7.60 it is the last
 # tie-break (after days used, the strategy's shape, days off, the holiday order and a break built on the user's own day); auto_gap_weight is kept and no longer read.
 auto_gap_days	60
 auto_gap_weight	6
