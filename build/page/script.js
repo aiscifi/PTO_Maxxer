@@ -1541,7 +1541,7 @@ new ResizeObserver(calFit).observe($("year"));
 function paintCmp(MP) { const h = $("cmph"); if (!MP) { if (!h.hidden) { h.hidden = true; h.innerHTML = ""; h._v = ""; } return; }
   const figs = MP.map(D => { const q = [...D.yrs.values()][0] || { pto: 0, off: 0, n: 0, rem: 0 }, nm = esc(D.name), u = D.hrs ? "PTO hours" : "PTO days";
     return `<div class="fig" style="--lc:var(--pl${D.k})"><button type="button" class="fn" data-solo="${D.k}" title="Show ${nm} alone, to change it">${nm}</button><span class="sh${q.rem < 0 ? " ov" : ""}">${D.show(Math.abs(q.rem))} ${q.rem < 0 ? "short" : "remaining"}</span>`
-      + `<div class="mx"><span><em>${D.show(q.pto)}</em> ${u}</span><span><em>${q.off}</em> days off</span><span><em>${q.n}</em> ${q.n === 1 ? "break" : "breaks"}</span><span><em>${boost(q.add, q.pto) || "0%"}</em> boost</span></div></div>`; }).join("");
+      + `<div class="mx"><span><em>${D.show(q.pto)}</em> ${u}</span><span><em>${q.off}</em> ${q.off === 1 ? "day off" : "days off"}</span><span><em>${q.n}</em> ${q.n === 1 ? "break" : "breaks"}</span><span><em>${boost(q.add, q.pto) || "0%"}</em> boost</span></div></div>`; }).join("");
   const v = `<div class="figs" style="--n:${MP.length}">${figs}</div>`; if (h._v !== v) { h._v = v; h.innerHTML = v; } h.hidden = false; }
 $("cmph").addEventListener("click", ev => { const s = ev.target.closest("[data-solo]"); if (s) scnShow(+s.dataset.solo); });
 // The hover on a day while several plans are on: the day, then a line a plan (what it has used and has left that day), a plan short in red
@@ -1957,7 +1957,7 @@ function holdSync() {
 let IMP = false; const GIVEN = new Set();   // GIVEN: the days given back in a card that carry an event or a reminder: those have a card at rest of their own (D4) and no place in AWAY
 const cardMine = G => { if (G.p.length || G.key[0] === "p" || G.away || G.own.some(i => GIVEN.has(i))) return true; if (G.key[0] !== "k") return false;
   const D = range(G.at, G.to); return D.some(holAt) || D.some(i => at(i).some(e => e.pers)) || !D.some(i => at(i).some(e => !e.bank && e.tier === T_MAJOR && visible(e))); };
-function renderImp(n) { const b = $("imp-sw"), k = [...HOLD.keys()].filter(i => autoTag(i) && YF.sug.has(yearOf(i))).length; b.setAttribute("aria-checked", IMP); b.firstChild.textContent = `Important Dates${n ? ` (${n})` : ""}`; $("au-says").innerHTML = k ? `<i class="aud"></i>Auto Maxxer added ${plural(k, "day")}` : ""; }
+function renderImp(n) { const b = $("imp-sw"), k = [...HOLD.keys()].filter(i => autoTag(i) && YF.sug.has(yearOf(i))).length; b.setAttribute("aria-checked", IMP); b.firstChild.textContent = `Important Dates${n ? ` (${n})` : ""}`; const t = $("au-says"); t.textContent = k ? `Auto Maxxer (${k})` : ""; t.title = k ? `Auto Maxxer placed ${plural(k, "PTO day")}: the breaks on a tinted ground, each day with a bolt` : ""; }
 $("imp-sw").addEventListener("click", () => { IMP = !IMP; renderSugs(); });
 let sugFocus = null, sugQuiet = null;
 const sugPast = G => Math.max(G.b ?? G.to, G.to) < floorI() || (EN !== null && Math.min(G.a ?? G.at, G.at) > EN);
@@ -2002,18 +2002,19 @@ function breakCard(x, segs, B, y) {
   const D = range(x.a, x.b), own = new Map(); for (const G of x.G) if (G.rest) for (const i of G.own) own.set(i, G);
   const S1 = segs.filter(s => s.b >= x.a && s.a <= x.b), act = x.G.filter(G => !G.rest), runs = [...new Map(act.map(G => [G.a, [G.a, G.b]])).values()], p = D.filter(i => PTO.has(i)), nA = p.filter(autoTag).length, un = (x.part || []).filter(i => !PTO.has(i));
   const away = new Set([...own.keys()].filter(i => own.get(i).away)), name = S1.length === 1 && (!away.size || BRKNAME.get(S1[0].a)?.user) ? brkTitle(S1[0]) : S1.length || (act.length && away.size) ? runTitle({ a: x.a, b: x.b, own: away }) : act.length ? act[0].label : x.G[0].label.replace(/ · .*/, "");
-  const over = p.some(i => (B[pyOf(i)]?.left ?? 0) < 0), days = runs.length ? `${runs.map(([a, b]) => b - a + 1).join(" + ")} days` : "", one = runs.length === 1 ? runs[0] : [x.a, x.b];
-  const card = el("div", "bk" + (p.length ? "" : act.length ? " fr" : " rest") + (over ? " over" : "")); card.setAttribute("role", "group"); card.setAttribute("aria-label", name);
-  const h = el("div", "bkh"), n1 = el("b", "", days); h.append(cardTo(name, () => hlTo(x.a, x.b, x.G[0].day)), n1);
+  const over = p.some(i => (B[pyOf(i)]?.left ?? 0) < 0), days = runs.length === 1 ? plural(runs[0][1] - runs[0][0] + 1, "day") : runs.length ? `${runs.map(([a, b]) => b - a + 1).join(" + ")} days` : "", one = runs.length === 1 ? runs[0] : [x.a, x.b];
+  const card = el("div", "bk" + (p.length ? "" : act.length ? " fr" : " rest") + (over ? " over" : "") + (nA ? " auto" : "")); card.setAttribute("role", "group"); card.setAttribute("aria-label", name);
+  const h = el("div", "bkh"), hn = cardTo(name, () => hlTo(x.a, x.b, x.G[0].day)), n1 = el("b", "", days); hn.append(n1); h.append(hn);   // the length ends the title, and wraps with it
   const hrs = un.reduce((n, i) => n + PART.get(i).h, 0), pre = D.filter(i => PRE.has(i)).length;   // PTO-421: hours not filled are listed and paid for, and are no day off
-  const cost = p.length ? plural(p.length, "PTO day") + (hrs ? ` + ${hrTxt(hrs)}` : "") : act.length ? "" : "Not taken";
-  const f = el("div", "bkf"), t = el("span", "bkt"), tw = el("span", "", rng(...one, monDay)), tc = el("span", "bkc", cost), ta = el("span", "aut", !nA ? "" : nA === p.length ? "Auto" : `${nA} Auto`), tp = el("span", "", pre ? `${pre} pre-approved` : "");
+  const cost = p.length ? plural(p.length, "PTO day") + (hrs ? ` + ${hrTxt(hrs)}` : "") : act.length ? pre ? "" : "No PTO" : "Not taken", hol = !p.length && act.length && D.some(holAt);   // hol: there without a choice of the user's
+  const f = el("div", "bkf"), t = el("span", "bkt"), tw = el("span", "", rng(...one, monDay)), tc = el("span", "bkc", cost), ta = el("span", "aut", !nA ? "" : nA === p.length ? "Auto Maxxer" : `${nA} by Auto Maxxer`), th = el("span", "hol", hol ? "Company Holiday" : ""), tp = el("span", "", pre ? `${pre} pre-approved` : "");
   if (p.length) n1.title = `${boost(runs.reduce((n, [a, b]) => n + addDays(a, b), 0), p.length + un.reduce((n, i) => n + dayFrac(i), 0))} boost`;
-  if (nA) ta.title = `Auto Maxxer placed ${nA === p.length ? "every PTO day" : `${nA} of the ${p.length} PTO days`} of this break: the days with a dot`;
-  t.append(tw, tc, tp, ta); f.append(t);
+  if (nA) ta.title = `Auto Maxxer placed ${nA === p.length ? "every PTO day" : `${nA} of the ${p.length} PTO days`} of this break: the days with a bolt`;
+  if (hol) th.title = "Here by default: a holiday you are off for already. The arrows add PTO to it";
+  t.append(tw, tc, tp, ta, th); f.append(t);
   { const give = p.filter(i => !isPast(i)), rest = [...own.values()], x1 = !p.length && rest.length ? rest.map(cardX).find(Boolean) : null;
-    if (give.length || x1) { const r = el("button", "bkr", "Remove"); r.type = "button"; r.title = give.length ? "Take this break out of your plan" : x1.what; r.setAttribute("aria-label", `${r.title}: ${name}`);
-      r.addEventListener("click", () => { if (!give.length && !rest.some(G => G.away)) return x1.go(); for (const i of give) { const q = PART.get(i); if (q) q.keep = false; letGo(i); } AWAY = AWAY.filter(g => !rest.some(G => G.away === g)); for (const i of D) GIVEN.delete(i); candDays = new Set(); const at = [...document.querySelectorAll(".sugs .bk")].indexOf(card); ptoChanged(); scnKeep(); const l = document.querySelectorAll(".sugs .bk"); l[Math.min(at, l.length - 1)]?.querySelector(".ttl").focus({ preventScroll: true }); }); f.append(r); } }
+    if (give.length || x1) { const r = el("button", "bkr", "\u00d7"); r.type = "button"; r.title = give.length ? "Take this break out of your plan" : x1.what; r.setAttribute("aria-label", `${r.title}: ${name}`);
+      r.addEventListener("click", () => { if (!give.length && !rest.some(G => G.away)) return x1.go(); for (const i of give) { const q = PART.get(i); if (q) q.keep = false; letGo(i); } AWAY = AWAY.filter(g => !rest.some(G => G.away === g)); for (const i of D) GIVEN.delete(i); candDays = new Set(); const at = [...document.querySelectorAll(".sugs .bk")].indexOf(card); ptoChanged(); scnKeep(); const l = document.querySelectorAll(".sugs .bk"); l[Math.min(at, l.length - 1)]?.querySelector(".ttl").focus({ preventScroll: true }); }); h.append(r); } }
   // The strip. Up to nine days in one row with their numbers; up to twelve, smaller; more, in rows
   const w = el("div", "bkb"), d = el("div", "bkd" + (D.length > 9 ? " m" : "")); d.style.setProperty("--c", D.length > 12 ? Math.ceil(D.length / Math.ceil(D.length / 12)) : D.length);
   for (const i of D) { const G = own.get(i), P = PTO.has(i), can = (P || !!G) && !isPast(i), au = P && autoTag(i), c = el(can ? "button" : "span", P ? "p" + (au ? " au" : "") : G ? "o" : PRE.has(i) ? "a" : holAt(i) ? "h" : "", String(dateOf(i).getDate()));
@@ -2360,10 +2361,10 @@ function buildAuto() {
   // PTO-410: the strategy's thermometer, from the shortest breaks to the longest
   const sr = $("au-s"); sr.max = AUTO_SL.length - 1;
   sr.addEventListener("input", () => { const k = AUTO_SL[+sr.value]; if (k === S.auto.s) return; S.auto.s = k; if (S.auto.k) S.auto.k = k; autoLive(); });
-  buildFrame();
+  buildFrame(); new ResizeObserver(autoFit).observe($("au-th")); document.fonts?.ready.then(autoFit);
   // PTO-291 (Lief, chat 63): a slider a year from 0 to All (every day Auto-plan could use that year), whole days, one length whatever the count
   for (const y of PYS) { const row = document.createElement("div"); row.className = "thr"; row.id = "au-nl" + y;
-    row.innerHTML = `<span class="thl" id="au-nh${y}"></span><span class="thv" id="au-nt${y}"></span><div class="aunt"><input type="range" id="au-n${y}" min="0" step="1"></div>`; n.appendChild(row);
+    row.innerHTML = `<span class="thl" id="au-nh${y}"></span><span class="thv" id="au-nt${y}"></span><div class="aunt"><input type="range" id="au-n${y}" min="0" step="1"><i class="auh"></i></div>`; n.appendChild(row);
     const ri = $("au-n" + y); ri.addEventListener("input", () => { S.auto.n[y] = +ri.value >= +ri.max ? null : +ri.value; autoLive(); }); }
 }
 // PTO-410: a thermometer moved while a plan is on makes the plan again, a moment after the last step; with no plan it waits for Generate
@@ -2375,37 +2376,46 @@ const AUTO_SL = ["long", "bal", "week", "ext"];
 const mon3 = m => MNAMES[m].slice(0, 3), frameSay = w => w[1] === 12 ? "All Year" : `${mon3(w[0])} \u2013 ${mon3((w[0] + w[1] - 1) % 12)}`;
 function frameSet(m, n) { n = Math.max(AUTO_MIN, Math.min(12, n)); m = n === 12 ? 0 : ((m % 12) + 12) % 12; if (m === S.auto.w[0] && n === S.auto.w[1]) return; S.auto.w = [m, n]; autoLive(); }
 function buildFrame() { const bar = $("au-w"), ends = [$("au-wa"), $("au-wb")]; let d = null;
-  const at = ev => { const q = bar.getBoundingClientRect(); return (ev.clientX - q.left - 8) / (q.width - 16) * 12; };
-  bar.addEventListener("pointerdown", ev => { if (ev.button) return; ev.preventDefault(); let [m, n] = S.auto.w; const x = at(ev), L = m, R = m + n > 12 ? m + n - 12 : m + n, dl = Math.abs(x - L), dr = Math.abs(x - R), px = 12 / (bar.clientWidth - 16);
+  const at = ev => { const q = bar.getBoundingClientRect(); return (ev.clientX - q.left - 7) / (q.width - 14) * 12; };
+  bar.addEventListener("pointerdown", ev => { if (ev.button) return; ev.preventDefault(); let [m, n] = S.auto.w; const x = at(ev), L = m, R = m + n > 12 ? m + n - 12 : m + n, dl = Math.abs(x - L), dr = Math.abs(x - R), px = 12 / (bar.clientWidth - 14);
     let k = Math.min(dl, dr) <= 11 * px ? (dl < dr ? 0 : 1) : 2;
     if (k === 2 && n < 12 && ((Math.floor(x) - m) % 12 + 12) % 12 >= n) { frameSet(Math.round(x - n / 2), n); [m, n] = S.auto.w; }   // a press outside it brings it there
-    d = { k, x, m, n }; bar.setPointerCapture(ev.pointerId); bar.classList.toggle("mv", k === 2); ends[k === 1 ? 1 : 0].focus({ preventScroll: true }); bar.classList.add("byp"); });
+    d = { k, x, m, n }; bar.setPointerCapture(ev.pointerId); ends[k === 1 ? 1 : 0].focus({ preventScroll: true }); bar.classList.add("byp"); });
   bar.addEventListener("pointermove", ev => { if (!d) return; const q = Math.round(at(ev) - d.x);
     if (d.k === 2) { if (d.n < 12) frameSet(d.m + q, d.n); } else if (d.k === 1) frameSet(d.m, d.n + q); else { const n = Math.max(AUTO_MIN, Math.min(12, d.n - q)); frameSet(d.m + d.n - n, n); } });
   bar.addEventListener("focusout", () => bar.classList.remove("byp"));   // .byp: taken by the pointer, so no focus ring until a key is pressed
-  for (const t of ["pointerup", "pointercancel"]) bar.addEventListener(t, () => { d = null; bar.classList.remove("mv"); });
+  for (const t of ["pointerup", "pointercancel"]) bar.addEventListener(t, () => { d = null; });
   // Keys: the arrows move the end in hand, with Shift the whole timeframe; Home is the whole year again
   ends.forEach((e, k) => e.addEventListener("keydown", ev => { bar.classList.remove("byp"); const q = /^Arrow(Right|Up)$/.test(ev.key) ? 1 : /^Arrow(Left|Down)$/.test(ev.key) ? -1 : 0, [m, n] = S.auto.w; if (ev.key === "Home") { ev.preventDefault(); return frameSet(0, 12); } if (!q) return; ev.preventDefault();
     if (ev.shiftKey) { if (n < 12) frameSet(m + q, n); } else if (k) frameSet(m, n + q); else if (n - q >= AUTO_MIN && n - q <= 12) frameSet(m + q, n - q); }));
 }
-function frameShow() { const [m, n] = S.auto.w, e = m + n, wrap = e > 12, R = wrap ? e - 12 : e, pos = f => `calc(8px + (100% - 16px) * ${f / 12})`, bar = $("au-w"), F = $("au-wf").children;
+function frameShow() { const [m, n] = S.auto.w, e = m + n, wrap = e > 12, R = wrap ? e - 12 : e, pos = f => `calc(7px + (100% - 14px) * ${f / 12})`, bar = $("au-w"), F = $("au-wf").children;
   $("au-wv").textContent = frameSay(S.auto.w); $("au-wa").style.left = pos(m); $("au-wb").style.left = pos(R);
   F[0].style.left = m ? pos(m) : 0; F[0].style.right = wrap || e === 12 ? 0 : pos(12 - e); F[1].hidden = !wrap; F[1].style.left = 0; F[1].style.right = pos(12 - R);
-  bar.title = n === 12 ? "Drag either end to favor part of the year" : "Drag the middle to move it, an end to resize it";
+  bar.title = n === 12 ? "Drag either handle to favor part of the year" : "Drag a handle to resize it, or the middle to move it";
   [["au-wa", "First month", m], ["au-wb", "Last month", (e - 1) % 12]].forEach(([id, w, v]) => { const x = $(id); x.setAttribute("aria-label", `Timeframe: ${w.toLowerCase()}`); x.setAttribute("aria-valuenow", v + 1); x.setAttribute("aria-valuetext", MNAMES[v]); }); }
 // All, for the slider: the days left in the year with Auto-plan's own days given back, as Auto-plan counts them when it runs
 const aunMax = y => { const b = balance()[y], mine = [...HOLD.keys()].filter(i => autoTag(i) && pyOf(i) === y), by = byDay(b, y, mine, goneCost), left = netWith(b, -sumOf(mine, goneCost), -by); return Math.max(0, Math.floor(left + autoSeek(y, left, b.exp - b.by + by) + 1e-6)); };
+// The words of a thermometer stand clear of its handles: the name in the first gap between them that holds it, the setting in the last, 20px from the bar's ends and,
+// where that is too tight, 8px. With no room for both the setting stands alone
+function autoFit() { for (const r of document.querySelectorAll("#au-th .thr:not([hidden])")) { const W = r.clientWidth, l = r.querySelector(".thl"), v = r.querySelector(".thv"); if (!W) continue;
+    const h = [...r.querySelectorAll(".ywh, .auh")].map(x => x.offsetLeft + 7).sort((p, q) => p - q), E = [0, ...h, W], lw = l.offsetWidth, vw = v.offsetWidth, last = E.length - 2; let at = null;
+    const gaps = (end, by) => E.slice(1).map((b, i) => [i ? E[i] + by : end, i === last ? W - end : b - by]).map(([a, b]) => [Math.max(a, end), Math.min(b, W - end)]);
+    for (const G of [gaps(20, 11), gaps(8, 9)]) for (let i = 0; i <= last && !at; i++) for (let j = last; j >= i && !at; j--) { const a = G[i][0], z = G[j][1] - vw; if (a + lw <= G[i][1] && z >= G[j][0] && (i < j || a + lw + 6 <= z)) at = [a, z]; }
+    for (const G of [gaps(20, 11), gaps(6, 8)]) for (let j = last; j >= 0 && !at; j--) if (G[j][1] - vw >= G[j][0]) at = [null, G[j][1] - vw];
+    const both = at && at[0] !== null; l.style.visibility = both ? "" : "hidden"; l.style.left = (both ? at[0] : 20) + "px"; v.style.left = (at ? at[1] : W - 20 - vw) + "px"; } }
 function renderAuto() {
   const has = autoHas(), A = S.auto, name = AUTO_K.find(x => x[0] === A.s)[1];   // PTO-278: a pill shows picked, and Reset is live, only while Auto-plan days are in the plan
   for (const b of $("au-strat").children) { const on = has && b.dataset.k === A.k; b.setAttribute("aria-pressed", on); b.title = b.dataset.t + (on ? ". Click again to remove the days Auto-plan placed" : ". Click to plan"); }
-  const sr = $("au-s"), at = AUTO_SL.indexOf(A.s); sr.value = at; sr.parentNode.style.setProperty("--fr", at / (AUTO_SL.length - 1)); sr.title = $("au-strat").querySelector(`[data-k="${A.s}"]`).dataset.t; sr.setAttribute("aria-valuetext", name); $("au-sv").textContent = name;
+  const sr = $("au-s"), at = AUTO_SL.indexOf(A.s); sr.value = at; sr.parentNode.style.setProperty("--fr", at / (AUTO_SL.length - 1)); sr.title = $("au-strat").querySelector(`[data-k="${A.s}"]`).dataset.t; sr.setAttribute("aria-valuetext", name); $("au-sv").textContent = name; sr.title = `Drag left for shorter breaks, right for longer. ${name}: ${sr.title}`;
   frameShow();
   const live = pyOn(); let can = false;
   for (const y of PYS) { const on = live.includes(y); $("au-nl" + y).hidden = !on; if (!on) continue;
     const ri = $("au-n" + y), mx = aunMax(y), n = A.n[y], v = n === null ? mx : Math.min(n, mx); ri.max = mx; ri.disabled = mx === 0; ri.value = v; if (v) can = true;
     ri.parentNode.style.setProperty("--fr", mx ? v / mx : 0); ri.parentNode.classList.toggle("nil", !v); $("au-nl" + y).classList.toggle("off", ri.disabled);
     $("au-nh" + y).textContent = live.length > 1 ? `Days in ${pyName(y)}` : "Days to Use"; $("au-nt" + y).textContent = !mx ? "None Left" : !v ? "None" : v === mx ? `All ${bal(mx)}` : `${bal(v)} of ${bal(mx)}`;
-    ri.title = n === null ? `All the days left in ${pyName(y)}` : `${bal(v)} of ${balAmt(mx)} in ${pyName(y)}`; ri.setAttribute("aria-label", `PTO days for Auto Maxxer to use in ${pyName(y)}`); ri.setAttribute("aria-valuetext", v === mx ? "All" : balAmt(v)); }
+    ri.title = `Drag to set how many PTO days Auto Maxxer may use. ${n === null ? `Now all the days left in ${pyName(y)}` : `Now ${bal(v)} of ${balAmt(mx)} in ${pyName(y)}`}`; ri.setAttribute("aria-label", `PTO days for Auto Maxxer to use in ${pyName(y)}`); ri.setAttribute("aria-valuetext", v === mx ? "All" : balAmt(v)); }
+  autoFit();
   const b = $("aureset"), more = AUTOSEEN.l.length > 0; b.textContent = has ? "Reset" : "Generate"; b.classList.toggle("go", !has); b.disabled = !has && !can;
   b.title = has ? "Remove the PTO days Auto Maxxer placed. Yours stay. Generate then gives another version" : !can ? "No PTO days to place" : more ? `Place your PTO days another way: ${name}` : `Place your PTO days: ${name}`;
 }
@@ -3154,7 +3164,7 @@ function docItems() {
     for (let k = x.a; k <= x.b; k++) { if (!MAND.has(k)) continue; let j = k; while (j < x.b && MAND.has(j + 1) && MAND.get(j + 1) === MAND.get(k)) j++; an.push({ k: "leave", t: `${MAND.get(k)} · ${k === j ? sd(k) : sd(k) + " – " + sd(j)}` }); k = j; }
     for (let k = x.a; k <= x.b; k++) if (PRE.has(k)) an.push({ k: "pre", t: `${preName(preRuns().find(r => r.days.includes(k)))} · ${sd(k)}` });
     const nA = x.p.filter(k => AH.has(k)).length; if (nA) an.push({ k: "ovr", t: `${plural(nA, "PTO day")} ${nA === 1 ? "is" : "are"} ahead of accrual` });
-    return { a: x.a, b: x.b, t: brkTitle(x), an, p: x.p, n, edge: "streak", fig: [[String(x.p.length), x.p.length === 1 ? " PTO day → " : " PTO days → "], [String(n), " days off · "], [boost(addDays(x.a, x.b), x.p.length), " boost"]], add: addDays(x.a, x.b) }; });
+    return { a: x.a, b: x.b, t: brkTitle(x), an, p: x.p, n, edge: "streak", fig: [[String(x.p.length), x.p.length === 1 ? " PTO day → " : " PTO days → "], [String(n), n === 1 ? " day off · " : " days off · "], [boost(addDays(x.a, x.b), x.p.length), " boost"]], add: addDays(x.a, x.b) }; });
   return items.concat(alone).sort((p, q) => p.a - q.a);
 }
 function docPages() {
@@ -3193,7 +3203,7 @@ function docPages() {
     txt(`${pg.y} PTO Plan`, PX, 48 + 27, `700 34px ${FD}`, v("--ink")); g.fillStyle = v("--ink"); g.fillRect(PX, 48 + 34 + 14, X1 - PX, 2);
     let y = 48 + 34 + 14 + 2;
     if (pg.first) { const yi = byYear.get(pg.y).filter(it => it.edge === "streak"), nP = nd(yi.reduce((s, it) => s + it.p.reduce((n, i) => n + dayFrac(i), 0), 0)), nO = yi.reduce((s, it) => s + it.n, 0);
-      const figs = [[String(nP), nP === 1 ? "PTO day used" : "PTO days used"], [String(nO), "days off"], [String(yi.length), yi.length === 1 ? "break" : "breaks"], [boost(yi.reduce((s, it) => s + it.add, 0), nP), "boost"]];
+      const figs = [[String(nP), nP === 1 ? "PTO day used" : "PTO days used"], [String(nO), nO === 1 ? "day off" : "days off"], [String(yi.length), yi.length === 1 ? "break" : "breaks"], [boost(yi.reduce((s, it) => s + it.add, 0), nP), "boost"]];
       const ws = figs.map(([n, l]) => Math.max(tw(n, `600 30px ${FM}`), tw(l, `500 11px ${FB}`))), gap = (X1 - PX - ws.reduce((a, b) => a + b, 0)) / 3;
       let x = PX; figs.forEach(([n, l], k) => { const al = k === 3 ? "right" : "left", xx = k === 3 ? X1 : x; txt(n, xx, y + 14 + 25, `600 30px ${FM}`, v("--ink"), al); txt(l, xx, y + 14 + 30 + 13, `500 11px ${FB}`, v("--muted"), al); x += ws[k] + gap; });
       y += 74; g.fillStyle = v("--line"); g.fillRect(PX, y, X1 - PX, 1); y += 16;

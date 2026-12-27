@@ -349,13 +349,17 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .pht { flex: 1 1 auto; }
 @media (max-width: 900px) { .sugs { max-height: none; overflow: visible; padding-right: 0; } }   /* PTO-424: the phone's rule above came before .sugs and lost to it, so the list scrolled inside the pane and cut the box's left edge */
 /* PTO-626 (Lief, 12/27/2026): one card a break, drawn as the calendar draws it: a strip of its days on the break's color, the chevrons at its two ends (patterns row 41). A card with no PTO is light;
-   a day given back is an outline in its place; a dot marks a day Auto Maxxer placed. No box round a card: a hairline between two. (A box a card in three lines, and a band round a break of several, until v2.1.55) */
-.bk { padding: 11px 0 13px; border-bottom: 1px solid var(--line); border-radius: 4px; } .bk:last-child { border-bottom: 0; }
-.bkh { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; } .bkh b { flex: none; font: 700 14px/19px var(--f-body); color: var(--ink); }
+   a day given back is an outline in its place; a bolt marks a day Auto Maxxer placed. No box round a card: a hairline between two. (A box a card in three lines, and a band round a break of several, until v2.1.55) */
+.bk { padding: 11px 0 13px; border-bottom: 1px solid var(--line); } .bk:last-child { border-bottom: 0; }
+.bkh { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; } .bkh b:not(:empty)::before { content: " \2013\a0"; } .bkh b { font-weight: 700; white-space: nowrap; }
 .ttl { border: 0; background: none; padding: 0; margin: 0; font: 600 14px/19px var(--f-body); color: var(--ink); text-align: left; cursor: pointer; overflow-wrap: anywhere; } .ttl:hover { color: var(--focus); }   /* PTO-619 */
 .bkf { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 24px; font: 400 13px/18px var(--f-body); color: var(--muted); } .bkt { min-width: 0; } .bkt > :not(:empty) ~ :not(:empty)::before { content: "\00b7"; margin: 0 5px; font-weight: 400; color: var(--muted); } .bkt span { white-space: nowrap; }
-.aut { color: var(--ink); font-weight: 600; } .bk.over .bkc { color: var(--ink); font-weight: 600; }
-.bkr { flex: none; padding: 5px 0 5px 6px; border: 0; border-radius: 4px; background: none; font: 600 13px/1 var(--f-body); color: var(--focus); cursor: pointer; } .bkr:hover { color: var(--ink); }
+.aut { color: var(--ink); font-weight: 700; } .bkt > .hol:not(:empty) { color: var(--ink); }
+/* where a break comes from (Lief, 12/27/2026): one Auto Maxxer placed stands on a ground of its own with a bolt, here and on its days; one that is there for a company holiday has the holiday's square */
+.bk.auto .pip.dim:not(.lit):not(.pv):not(:hover) { --fill: color-mix(in srgb, var(--ink) 16%, var(--surface)); }
+.bk.auto { margin: 6px 0; padding: 9px 8px 11px; border: 0; border-radius: 8px; background: color-mix(in srgb, var(--focus) 15%, var(--surface)); } .bk:has(+ .bk.auto) { border-bottom: 0; }
+.aut:not(:empty)::after, .hol:not(:empty)::after { content: ""; display: inline-block; margin-left: 5px; } .aut::after { width: 9px; height: 12px; vertical-align: -2px; background: currentColor; -webkit-mask: var(--bolt) center / contain no-repeat; mask: var(--bolt) center / contain no-repeat; } .hol::after { width: 9px; height: 9px; border-radius: 2px; background: var(--c-legal); } .bk.over .bkc { color: var(--ink); font-weight: 600; }
+.bkr { flex: none; width: 24px; height: 24px; margin: -3px -4px -3px 0; padding: 0; border: 0; border-radius: 4px; background: none; font: 500 19px/22px var(--f-body); color: var(--muted); cursor: pointer; } .bkr:hover { color: var(--ink); background: var(--pick); } @media (pointer: coarse) { .bkr { width: 40px; height: 40px; margin: -11px -10px -11px 0; } }
 .bkb { display: grid; grid-template-columns: 64px minmax(0, 1fr) 64px; margin-top: 5px; } .bkb .pips { --w: 19px; --n: 6px; --lap: 4px; } .bkb .pips:first-child { justify-content: flex-end; }
 .bkd { display: grid; grid-template-columns: repeat(var(--c), minmax(0, 1fr)); grid-auto-rows: 32px; gap: 2px; margin: 0 3px; padding: 2px; border-radius: 7px; background: var(--streak); min-width: 0; }
 .bkd > * { display: grid; place-items: center; position: relative; min-width: 0; padding: 0; border: 0; border-radius: 5px; box-sizing: border-box; background: none; color: var(--onb); font: 600 12.5px/1 var(--f-body); font-variant-numeric: tabular-nums; }
@@ -364,7 +368,7 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .bkd > .h { background: var(--c-legal); color: var(--legal-ink) !important; } .bkd > .a { background: color-mix(in srgb, var(--pre) 38%, var(--surface)); color: var(--ink) !important; box-shadow: inset 0 0 0 2px var(--pre); }
 .bkd > .p { background: var(--pto); color: var(--pto-ink); } .bkd > .o { background: var(--surface); color: var(--muted) !important; border: 1.5px dashed var(--field); } .bkd > button { cursor: pointer; } .bkd > .p:is(button):hover { background: color-mix(in srgb, var(--pto) 80%, var(--surface)); } .bkd > .o:hover { border-color: var(--ink); color: var(--ink) !important; }
 .bk.over .bkd > .p { background: var(--ovr); color: var(--ovr-on); } .bkd > :focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; z-index: 1; }
-.bkd > .au::after, .aud { content: ""; display: block; width: 4px; height: 4px; border-radius: 50%; background: currentColor; } .bkd > .au::after { position: absolute; bottom: 4px; left: calc(50% - 2px); }
+.bk { --bolt: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 12'%3E%3Cpath d='M5.6 0 0 7h3.6L2.8 12 9 4.6H5.2z'/%3E%3C/svg%3E"); } .bkd > .au::after { content: ""; position: absolute; left: calc(50% - 3px); bottom: 2px; width: 6px; height: 8px; background: currentColor; -webkit-mask: var(--bolt) center / contain no-repeat; mask: var(--bolt) center / contain no-repeat; }
 .bk.pv .bkf .bkt { color: var(--ink); } .bk > .partrow { margin-top: 8px; }
 /* PTO-117: a card's steps: up to four chevrons a side of its strip. Dots in v0.4.b, bars in v0.4.c, chevrons since v0.4.d (below). Filled = PTO taken; grey = more than the balance covers. */
 /* PTO-145 (v0.7.54): the LastPass browser extension adds a root to the page (body > div[data-lastpass-root]); its layer has been
@@ -803,25 +807,28 @@ body:not(.xp) .day.part .ics, body:not(.xp) .day.part .pbag { display: none; }
 .acr-rates { flex-wrap: wrap; } .acr-rates[hidden] { display: none; } .acr-rates .prt { flex: 1 0 100%; } .acr-rates .prb { display: flex; gap: 28px; }   /* PTO-288: the note under the boxes; more room between the years */ .acr-rates label { display: inline-flex; align-items: center; gap: 8px; } .acr-rates label[hidden] { display: none; }
 /* PTO-022, PTO-021: Auto-plan, under the year pills. Label over pills (rows 4 and 12), a text entry (27), a button (18), a status line (36), a text button (23). */
 /* PTO-410 (Lief, 12/27/2026: '2 Bar'): Auto Maxxer's thermometers: one solid bar each, 26px, with its name at the left and what it is set to at the right inside it.
-   Filled to its value; the edge of the fill is the handle. The timeframe's (.yrt) is filled between its two ends. The slider's thumb and the two ends are 16px wide and
-   not drawn; the fill runs 8px past their middle, so an end of the fill never reaches zero width. */
-.ths, .thn { display: grid; gap: 4px; } .ths { margin-top: 4px; --fk: 42%; --fluid: color-mix(in srgb, var(--streak) var(--fk), var(--surface)); } .thr { display: grid; grid-template-columns: auto 1fr; font-size: 12.5px; line-height: 26px; } .thr[hidden] { display: none; }
-.thr > * { grid-row: 1; } .thr .aunt { grid-column: 1 / -1; } .thl, .thv { position: relative; z-index: 3; pointer-events: none; color: var(--ink); white-space: nowrap; }
-.thl { grid-column: 1; padding-left: 12px; font-weight: 500; } .thv { grid-column: 2; justify-self: end; padding-right: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+   Filled to its value, with a handle on the edge of the fill (.auh; the timeframe's two, .ywh): a 14px knob with two arrows, flush with the bar's end at either limit.
+   The words are placed by autoFit, clear of the handles (Lief, 12/27/2026: slimmer, 5px apart, handles that show, one cursor). */
+.ths, .thn { display: grid; gap: 5px; } .ths { margin-top: 5px; --fk: 42%; --fluid: color-mix(in srgb, var(--streak) var(--fk), var(--surface)); --auh: 22px; } .thr { position: relative; height: var(--auh); font-size: 12.5px; line-height: var(--auh); } .thr[hidden] { display: none; }
+.thl, .thv { position: absolute; left: 20px; top: 0; z-index: 3; pointer-events: none; color: var(--ink); white-space: nowrap; } .thl { font-weight: 500; } .thv { font-weight: 700; font-variant-numeric: tabular-nums; }
+@media (pointer: coarse) { .ths { --auh: 26px; } }
 /* a color theme's light break color is a pastel, so it fills at full strength: at 42% it is as light as the track */
 [data-pal] .ths { --fk: 95%; } [data-pal][data-theme="dark"] .ths { --fk: 42%; } @media (prefers-color-scheme: dark) { [data-pal]:not([data-theme="light"]) .ths { --fk: 42%; } }
 body.basic .ths { display: none; } body:not(.basic) #amx-b #au-strat { display: none; }
 #aureset { min-width: 72px; text-align: center; font: 500 12px/1.3 var(--f-body); border-color: transparent; background: none; } #aureset:hover { background: var(--pick); } #aureset:disabled { opacity: .45; cursor: default; }
 #aureset.go { color: var(--surface); background: var(--ink); border-color: var(--ink); font-weight: 700; } #aureset.go:hover:not(:disabled) { background: color-mix(in srgb, var(--ink) 86%, var(--surface)); }
-.aunt { position: relative; height: 26px; border-radius: 7px; overflow: hidden; background: linear-gradient(to right, var(--fluid) calc(16px + (100% - 16px) * var(--fr, 1)), var(--pick) 0); }
-.aunt:hover { --fluid: color-mix(in srgb, var(--streak) calc(var(--fk) + 5%), var(--surface)); } .aunt:not(.byp):has(:focus-visible) { outline: 2px solid var(--focus); outline-offset: 1px; } .thr.off { opacity: .45; }
-.aunt.nil { background: var(--pick); } @media (forced-colors: active) { .ywf i { background: Highlight; } }
-.aunt.yrt { background: var(--pick); touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; } .yrt.mv { cursor: grabbing; }
-.ywf i { position: absolute; top: 0; bottom: 0; margin-inline: -8px; background: var(--fluid); } .ywf i[hidden] { display: none; }
-.ywh { position: absolute; z-index: 2; top: 0; width: 16px; height: 26px; margin-left: -8px; cursor: ew-resize; outline: none; } .yrt:not(.byp) .ywh:focus-visible { box-shadow: inset 0 -3px var(--focus); }   /* which of the two ends the arrow keys move */
-.aunt input[type=range] { -webkit-appearance: none; appearance: none; position: absolute; inset: 0; width: 100%; height: 26px; margin: 0; background: none; cursor: ew-resize; outline: none; } .aunt input[type=range]:disabled { cursor: default; }
-.aunt input[type=range]::-webkit-slider-runnable-track { height: 26px; background: none; } .aunt input[type=range]::-moz-range-track { height: 26px; background: none; }
-.aunt input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 26px; border: 0; background: none; box-shadow: none; } .aunt input[type=range]::-moz-range-thumb { width: 16px; height: 26px; border: 0; background: none; box-shadow: none; }
+.aunt { position: relative; height: var(--auh); border-radius: 7px; cursor: ew-resize; background: linear-gradient(to right, var(--fluid) calc(7px + (100% - 14px) * var(--fr, 1)), var(--pick) 0); }
+.aunt:hover { --fluid: color-mix(in srgb, var(--streak) calc(var(--fk) + 5%), var(--surface)); } .aunt:not(.byp):has(:focus-visible) { outline: 2px solid var(--focus); outline-offset: 1px; } .thr.off { opacity: .45; } .thr.off .aunt { cursor: default; } .thr.off .auh { display: none; }
+@media (forced-colors: active) { .ywf i { background: Highlight; } }
+.aunt.yrt { background: var(--pick); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.ywf { position: absolute; inset: 0; border-radius: 7px; overflow: hidden; } .ywf i { position: absolute; top: 0; bottom: 0; background: var(--fluid); } .ywf i[hidden] { display: none; }
+.auh, .ywh { position: absolute; z-index: 2; top: 0; width: 14px; height: 100%; margin-left: -7px; box-sizing: border-box; border-radius: 7px; background: var(--ink); outline: none; } .auh { left: calc(7px + (100% - 14px) * var(--fr, 1)); pointer-events: none; }
+:is(.auh, .ywh)::after { content: ""; position: absolute; inset: 0; background: var(--surface); -webkit-mask: var(--lr) center / 10px 8px no-repeat; mask: var(--lr) center / 10px 8px no-repeat; }
+.ths { --lr: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 8'%3E%3Cpath d='M3.6 1 1 4l2.6 3M6.4 1 9 4 6.4 7' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.yrt:not(.byp) .ywh:focus-visible { background: var(--focus); }   /* which of the two handles the arrow keys move */
+.aunt input[type=range] { -webkit-appearance: none; appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; background: none; cursor: inherit; outline: none; }
+.aunt input[type=range]::-webkit-slider-runnable-track { height: var(--auh); background: none; } .aunt input[type=range]::-moz-range-track { height: var(--auh); background: none; }
+.aunt input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: var(--auh); border: 0; background: none; box-shadow: none; } .aunt input[type=range]::-moz-range-thumb { width: 14px; height: var(--auh); border: 0; background: none; box-shadow: none; }
 .sugfold > summary[hidden] { display: none; } .sugfold > .sugs { margin-top: 6px; }
 /* PTO-315 (Lief, chat 68): the year dividers of PTO Maxxer in the calendar year break's color and data font (.yrule), at 18px and a 3px rule */
 .sugfold > .divlab { font-family: var(--f-data); font-size: 18px; font-weight: 800; letter-spacing: .1em; color: var(--c-legal); }
@@ -974,8 +981,8 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
    the cards scroll in #sugscroll, whose scroll bar starts under the views row */
 .pmax { min-width: 0; } .sugscroll { min-height: 0; }
 /* PTO-626 (Lief, 12/27/2026): the line over the cards: what Auto Maxxer added, and the switch that lists important dates (patterns row 48); it holds still over them */
-.plh { flex: none; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0 12px; min-height: 32px; margin: 0 0 2px; font: 500 13px/18px var(--f-body); color: var(--muted); } .plh .aud { display: inline-block; margin-right: 6px; vertical-align: 2px; }
-.swl { display: flex; align-items: center; gap: 8px; margin-left: auto; padding: 4px 0; border: 0; border-radius: 4px; background: none; font: 600 13px/18px var(--f-body); color: var(--ink); cursor: pointer; }
+.plh { flex: none; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0 12px; min-height: 32px; margin: 0 0 2px; font: 500 13px/18px var(--f-body); color: var(--muted); } #au-says { font-weight: 600; color: var(--ink); }
+.swl { display: flex; align-items: center; gap: 8px; margin-left: auto; padding: 4px 0; border: 0; border-radius: 4px; background: none; font: 600 13px/18px var(--f-body); color: var(--muted); cursor: pointer; } .swl[aria-checked="true"] { color: var(--ink); }
 .swl > i, .swt { flex: none; position: relative; display: block; box-sizing: border-box; width: 36px; height: 20px; padding: 0; border: 0; border-radius: 10px; background: var(--field); cursor: pointer; } :is(.swl > i, .swt)::after { content: ""; position: absolute; left: 3px; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--surface); transition: left .12s; }
 :is(.swl[aria-checked="true"] > i, .swt[aria-checked="true"]) { background: var(--focus); } :is(.swl[aria-checked="true"] > i, .swt[aria-checked="true"])::after { left: 19px; } :is(.swl, .swt):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { :is(.swl > i, .swt)::after { transition: none; } }
@@ -1646,7 +1653,7 @@ body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.
         <div class="amxb" id="amx-b"><div class="ypills au4" id="au-strat" role="group" aria-label="Strategy"></div>   <!-- Basic -->
           <!-- PTO-410 (Lief, 12/27/2026): Advanced: three thermometers in place of the strategy pills and the Days to Use fold (PTO-465) -->
           <div class="ths" id="au-th">
-            <div class="thr"><span class="thl">Strategy</span><span class="thv" id="au-sv"></span><div class="aunt"><input type="range" id="au-s" min="0" step="1" aria-label="Strategy, from the shortest breaks to the longest"></div></div>
+            <div class="thr"><span class="thl">Strategy</span><span class="thv" id="au-sv"></span><div class="aunt"><input type="range" id="au-s" min="0" step="1" aria-label="Strategy, from the shortest breaks to the longest"><i class="auh"></i></div></div>
             <div class="thr"><span class="thl">Timeframe</span><span class="thv" id="au-wv"></span><div class="aunt yrt" id="au-w" role="group" aria-label="Timeframe"><div class="ywf" id="au-wf"><i></i><i></i></div><span class="ywh" id="au-wa" role="slider" tabindex="0" aria-valuemin="1" aria-valuemax="12"></span><span class="ywh" id="au-wb" role="slider" tabindex="0" aria-valuemin="1" aria-valuemax="12"></span></div></div>
             <div class="thn" id="au-ns"></div>
           </div>
