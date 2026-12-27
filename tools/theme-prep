@@ -4,6 +4,7 @@
   tools/theme-prep prep <id>     fetch the source named in theme_prep.tsv, write build/source/theme-<id>.webp (the faded picture),
                                  theme-<id>-full.webp (Artwork, full strength) and theme-<id>-thumb.webp (the Theme tile)
   tools/theme-prep portrait <id> the portrait picture alone (pcrop, pimg; PTO-579), the other files left as they are
+  tools/theme-prep full <id>     Image's picture alone, at full_width, the other files left as they are (rebuild no included)
   tools/theme-prep derive <id> [--write]   print (or write into the row) the color columns for themes.tsv, worked out from the row's paper by the mode's reference
                                  (light: Hiroshige's row; dark: the page's dark palette), to paste and then adjust by eye
   tools/theme-prep thumb [id]    remake the tile's thumbnail (200px, from the saved picture or print), one theme or all
@@ -14,7 +15,8 @@
 theme_prep.tsv, one row a theme:
   source     the address of the image (a museum's or NASA's own copy, its license read from the source), or a file in the repository
              (a path from its top, for a picture Lief attached: PTO-582)
-  crop       x0 y0 x1 y1 in the source's pixels, or empty for the whole image
+  crop       x0 y0 x1 y1 in the source's pixels, or empty for the whole image; two boxes of one height with ; between them are set side by
+             side (Iznik: its two tiles without the gray gap between them)
   sat        color kept, 0 to 1 (0.75: a quarter less saturated)
   fade       the picture's share over the paper, 0 to 1, or "auto": the share that makes the picture as strong as Hiroshige's
              (its 1st-percentile darkness from the paper, light; its 99th-percentile brightness, dark)
@@ -142,6 +144,40 @@ def fade_share(P, T, base, paper):
     return round((lo + hi) / 2, 3)
 
 
+def cropped(whole, spec):
+    if not spec.strip():
+        return whole
+    from PIL import Image
+    parts = [whole.crop(tuple(int(v) for v in b.split())) for b in spec.split(';')]
+    out = Image.new('RGB', (sum(p.width for p in parts), parts[0].height))
+    x = 0
+    for p in parts:
+        out.paste(p, (x, 0))
+        x += p.width
+    return out
+
+
+def save_full(P, T, src):
+    from PIL import Image
+    fw = min(int(P['full_width']), src.width)   # PTO-580: never wider than the source
+    out = os.path.join(SRC, T['full'])
+    if T['full'].endswith('.jpg'):   # PTO-580 (Lief, chat 112): a photograph's print as a JPEG: the source's own bytes when it needs no cut or
+        if fw == src.width and not P['crop'].strip() and fetch(P['source']).lower().endswith(('.jpg', '.jpeg')):   # scaling, as the photo site serves it
+            import shutil
+            shutil.copyfile(fetch(P['source']), out)
+        else:
+            src.resize((fw, round(fw * src.height / src.width)), Image.LANCZOS).save(out, 'JPEG', quality=int(P['full_q']), optimize=False, progressive=True)
+    else:
+        src.resize((fw, round(fw * src.height / src.width)), Image.LANCZOS).save(out, 'WEBP', quality=int(P['full_q']), method=6)
+
+
+def full(tid):
+    P, T = row('theme_prep.tsv', tid), row('themes.tsv', tid)
+    src = cropped(load(fetch(P['source'])), '' if P['rebuild'] == 'no' else P['crop'])   # Hiroshige's print is its whole sheet; its crop is the picture's
+    save_full(P, T, src)
+    print(f"{T['full']:32} {os.path.getsize(os.path.join(SRC, T['full'])) // 1024} KB  {min(int(P['full_width']), src.width)}px")
+
+
 def prep(tid, only_portrait=False):
     from PIL import Image, ImageEnhance
     P, T = row('theme_prep.tsv', tid), row('themes.tsv', tid)
@@ -155,9 +191,7 @@ def prep(tid, only_portrait=False):
         print('(picture and print kept: rebuild no)')
         return
     whole = load(fetch(P['source']))
-    src = whole
-    if P['crop'].strip():
-        src = whole.crop(tuple(int(v) for v in P['crop'].split()))
+    src = cropped(whole, P['crop'])
     paper = hexrgb(P['paper'])
     w = int(P['width'])
     base = ImageEnhance.Color(src).enhance(float(P['sat'])).resize((w, round(w * src.height / src.width)), Image.LANCZOS)
@@ -170,16 +204,7 @@ def prep(tid, only_portrait=False):
     img.save(os.path.join(SRC, T['img']), 'WEBP', quality=int(P['q']), method=6)
     if P.get('pcrop', '').strip() and T.get('pimg'):
         portrait(P, T, whole, w, share)
-    fw = min(int(P['full_width']), src.width)   # PTO-580: never wider than the source
-    out = os.path.join(SRC, T['full'])
-    if T['full'].endswith('.jpg'):   # PTO-580 (Lief, chat 112): a photograph's print as a JPEG: the source's own bytes when it needs no cut or
-        if fw == src.width and not P['crop'].strip() and fetch(P['source']).lower().endswith(('.jpg', '.jpeg')):   # scaling, as the photo site serves it
-            import shutil
-            shutil.copyfile(fetch(P['source']), out)
-        else:
-            src.resize((fw, round(fw * src.height / src.width)), Image.LANCZOS).save(out, 'JPEG', quality=int(P['full_q']), optimize=False, progressive=True)
-    else:
-        src.resize((fw, round(fw * src.height / src.width)), Image.LANCZOS).save(out, 'WEBP', quality=int(P['full_q']), method=6)
+    save_full(P, T, src)
     thumb(tid)
     for k in ('img', 'full', 'pimg'):
         if not T.get(k) or not os.path.exists(os.path.join(SRC, T[k])):
@@ -294,10 +319,12 @@ def check(only=None, quiet=False):
 
 if __name__ == '__main__':
     a = sys.argv[1:]
-    if not a or a[0] not in ('prep', 'portrait', 'derive', 'check', 'thumb'):
+    if not a or a[0] not in ('prep', 'portrait', 'full', 'derive', 'check', 'thumb'):
         sys.exit(__doc__)
     if a[0] in ('prep', 'portrait'):
         prep(a[1], a[0] == 'portrait')
+    elif a[0] == 'full':
+        full(a[1])
     elif a[0] == 'thumb':
         for t in ([a[1]] if len(a) > 1 else [r['id'] for r in rows('themes.tsv')]):
             thumb(t)
