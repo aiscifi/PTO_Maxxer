@@ -10,7 +10,8 @@ One at a time in `build/page/`; `orient` shows which row is in progress.
 1. PTO-626, with 620 and 622: the design work. From the chat 118 mockup he wants the enlarged view of what is selected and the
    color themes; the rest did not impress him. Whether pills should stand for five kinds of control is open, so the pill entries in
    `docs/patterns.md` describe the page and do not settle that work.
-2. PTO-628: the Planned Features list, once he approves the draft in its decisions file. The menu entry stays shut until then.
+2. PTO-410: the thermometers' new look, which Lief chose 12/27/2026 (`mockups/pto-410-looks/`, look 2, Bar).
+3. PTO-628: the Planned Features list, once he approves the draft in its decisions file. The menu entry stays shut until then.
 
 PTO-299 (Help) follows PTO-410, live since v2.1.55 and waiting on his check.
 
