@@ -132,6 +132,13 @@ const CASES = {
     T.load(T.save()); is("reload", w, null); inv("reload");
     T.click(w); eq("calendar, PTO", T.pto(), "01/06"); is("calendar", w, ONE); inv("calendar");
     return F; },
+  "N2b (A9, A10; PTO-618, PTO-619) a centre moves the selected day, one it releases included; a title outlines its break and changes no day": () => {
+    const ttl = i => T.cardEl(T.card(i)).previousElementSibling.querySelector(".ttl"), hl = () => HLB && HLB.map(T.md);
+    T.reset(); T.click(d("01/06/2027")); T.click(d("03/10/2027")); T.centre(T.card(d("01/06/2027"))); eq("a Hand card's centre", [PTO.has(d("01/06/2027")), T.md(selDay)], [false, "01/06/2027"]);
+    T.centre(T.card(d("05/31/2027"))); eq("a holiday's centre", T.md(selDay), "05/31/2027");
+    T.pip(T.card(d("05/31/2027")), "R", 1); const n = PTO.size; ttl(d("05/31/2027")).click(); eq("a title", [hl(), T.md(selDay), PTO.size - n, document.querySelectorAll(".hlb").length > 0], [["05/29/2027", "06/06/2027"], "05/31/2027", 0, true]);
+    ttl(d("05/31/2027")).click(); eq("again", hl(), null); ttl(d("05/31/2027")).click(); document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); eq("Escape", hl(), null);
+    ttl(d("05/31/2027")).click(); T.click(d("08/11/2027")); eq("a day pressed", hl(), null); return F; },
   "N3 (K7) Reset clears every PTO day and its card": () => {
     T.reset(); T.click(w); T.centre(T.card(w)); T.click(d("02/03/2027")); T.clear(); eq("PTO", T.pto(), ""); is("", w, null); is("", d("02/03/2027"), null); inv("");
     return F; },
@@ -386,7 +393,7 @@ const CASES = {
       eq("a default name of old takes the new one, a typed name stays", ["Plan 2", "Option B", "Option C", "Trip"].map(n => { const L = SCN.list[1], h = L.name; scnTake(L, { ...L, name: n }); const q = scnName(1); L.name = h; return q; }), ["Cal B", "Cal B", "Option C", "Trip"]); }
     { scnShow(0); const cr = () => { S.start = { d: "2027-02-01", e: null }; startSync(); viewYears(rngFrom()); renderStart(); ptoChanged(); filtersChanged(); }; cr(); scnKeep(); scnShow(1); cr(); scnKeep(); scnShow(0); scnFlip(1); TL.view = "3"; tlSync(); await fr(); v.scrollLeft = 1500; await fr(); const at = () => Math.round(TL.X(d("09/15/2027")) - v.scrollLeft), x = at();
       TL.mx = null; TL.r = d("09/15/2027"); tlPick(1); await fr(); await fr(); await fr(); eq("PTO-610: a day taken in the other Cal, with a Custom Range, leaves the days in place", [SCN.cur, PTO.has(d("09/15/2027")), at() - x, $("h-calc").textContent], [1, true, 0, "PTO Boost"]);
-      scnShow(1); const c = $("calcdef"); c.click(); c.click(); eq("PTO-608: Reset All keeps the dates shown", [ST === d("02/01/2027"), PTO.size, [...YS].join()], [true, 0, rngFrom().join()]); for (const k of [1, 0]) { scnShow(k); S.start = { d: null, e: null }; startSync(); T.reset(); scnKeep(); } }
+      scnShow(1); const c = $("calcdef"); c.click(); c.click(); eq("PTO-608: Reset Plan keeps the dates shown", [ST === d("02/01/2027"), PTO.size, [...YS].join()], [true, 0, rngFrom().join()]); for (const k of [1, 0]) { scnShow(k); S.start = { d: null, e: null }; startSync(); T.reset(); scnKeep(); } }
     { scnShow(1); T.click(d("02/12/2027")); scnKeep(); scnShow(2); SCN.list[2].name = "Trip"; T.click(d("03/03/2027")); scnKeep(); scnFlip(1); const n0 = [...YS].join(); $("menu-rall").click(); eq("PTO-613: Reset All Plans asks, naming those in use", [$("rallwin").open, $("rall-in").textContent], [true, "In use now: Cal B, Trip."]); $("rall-no").click(); eq("Cancel changes nothing", [$("rallwin").open, SCN.list.filter(L => L.data).length], [false, 2]);
       $("menu-rall").click(); $("rall-ok").click(); scnKeep(); eq("all four cleared, on screen and in storage, the dates kept", [PTO.size, SCN.list.some(L => L.data || L.name), JSON.parse(localStorage.getItem(SCN_KEY)).list.some(L => L.data || L.name), SCN.cur, [...SCN.on].join(), [...YS].join() === n0, $("rallwin").open], [0, false, false, 0, "0", true, false]); }
     $("vw-cal").click(); for (const k of [3, 2, 1, 0]) { scnShow(k); T.reset(); scnKeep(); } return F; },
