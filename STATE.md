@@ -9,7 +9,7 @@ One at a time in `build/page/`; `orient` shows which row is in progress.
 
 1. PTO-607: shared breaks of several Cals, on the branch `pto-607`; it joins the page only after his review.
 
-PTO-620 (v2.1.56), 622 (v2.1.61), 626 (his seven visual changes validated), 629 (v2.1.64) and 410 (v2.1.78) wait on his check. PTO-299 (Help) follows
+PTO-620 (v2.1.56), 622 (v2.1.61), 626 (his seven visual changes validated) and 629 (v2.1.64) wait on his check. PTO-299 (Help) follows
 PTO-410.
 
 ## Held on his word
