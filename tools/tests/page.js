@@ -137,12 +137,12 @@ const CASES = {
     key("au-wa", "ArrowRight"); eq("its start", S.auto.w, [1, 11]); for (let i = 0; i < 12; i++) key("au-wb", "ArrowLeft"); eq("three months at least", [S.auto.w, $("au-wv").textContent], [[1, 3], "Feb \u2013 Apr"]); key("au-wa", "ArrowLeft", true); key("au-wa", "ArrowLeft", true); eq("over the year's end", [S.auto.w, $("au-wv").textContent], [[11, 3], "Dec \u2013 Feb"]);
     const sv = T.save(); T.load(sv); eq("saved and read", [S.auto.w, S.auto.s], [[11, 3], "bal"]); eq("Basic names it", advUsed(), ["Auto Maxxer's timeframe"]); for (const w of [[1, 2], [12, 4], "x", null]) { T.load({ ...sv, auto: { ...sv.auto, w } }); eq(`read: ${JSON.stringify(w)}`, S.auto.w, [0, 12]); }
     T.reset(); return F; },
-  "AM3 (PTO-410, U7) five strategies, Balanced in the center; 2 Weeks makes no break past 16 days, 2+ Weeks makes one where the days allow; a plan saved with Extended opens on 2+ Weeks": () => {
-    T.reset(); eq("the order", [...$("au-strat").children].map(b => b.textContent), ["Weekends", "Weeks", "Balanced", "2 Weeks", "2+ Weeks"]); eq("it opens in the center", [$("au-sv").textContent, +$("au-s").value * 2], ["Balanced", +$("au-s").max]);
+  "AM3 (PTO-410, U7) five strategies, Balanced in the center; 2 Weeks makes no break past 16 days, Extended makes one where the days allow; a saved plan opens on its strategy": () => {
+    T.reset(); eq("the order", [...$("au-strat").children].map(b => b.textContent), ["Weekends", "Weeks", "Balanced", "2 Weeks", "Extended"]); eq("it opens in the center", [$("au-sv").textContent, +$("au-s").value * 2], ["Balanced", +$("au-s").max]);
     const top = (k, n) => { T.reset(); YF.sug = new Set([2027]); paintYearPills(); S.bal[2027].grant = n; ptoChanged(); T.auto(k); eq(`${k}, ${n}: days used`, PTO.size, n); inv(`${k} ${n}`); return Math.max(...segments().filter(x => x.p.some(autoTag)).map(x => x.b - x.a + 1)); };
     for (const n of [8, 10, 12, 15, 20]) eq(`2 Weeks, ${n} days`, top("two", n), 16);
-    eq("2+ Weeks, 10, 12, 15 and 20 days", [10, 12, 15, 20].map(n => top("ext", n)), [18, 20, 23, 23]);
-    const old = T.save(), was = T.pto(); T.reset(); T.load(old); eq("saved", [S.auto.s, $("au-sv").textContent, T.pto()], ["ext", "2+ Weeks", was]); return F; },
+    eq("Extended, 10, 12, 15 and 20 days", [10, 12, 15, 20].map(n => top("ext", n)), [18, 20, 23, 23]);
+    const old = T.save(), was = T.pto(); T.reset(); T.load(old); eq("saved", [S.auto.s, $("au-sv").textContent, T.pto()], ["ext", "Extended", was]); return F; },
   "N1 (M7) a chevron day clicked off": () => {
     T.reset(); T.pip(T.card(ny), "R", 1); eq("chevron, PTO", T.pto(), "01/04 01/05 01/06 01/07 01/08"); is("chevron", ny, TEN); inv("chevron");
     T.click(w); eq("click, PTO", T.pto(), "01/04 01/05 01/07 01/08"); is("click", ny, NY5); is("click", d("01/07/2027"), FOUR); is("click", w, null); inv("click");

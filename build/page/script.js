@@ -2174,7 +2174,7 @@ function autoSolve(cands, budget, o) {
   return out;
 }
 // <<< AUTOPLAN
-const AUTO_K = [["long", "Weekends"], ["week", "Weeks"], ["bal", "Balanced"], ["two", "2 Weeks"], ["ext", "2+ Weeks"]];   // the strategies, shortest breaks first and Balanced in the center (PTO-410, Lief, 12/28/2026); Weekends: PTO-290 (Lief, chat 63)
+const AUTO_K = [["long", "Weekends"], ["week", "Weeks"], ["bal", "Balanced"], ["two", "2 Weeks"], ["ext", "Extended"]];   // the strategies, shortest breaks first and Balanced in the center (PTO-410, Lief, 12/28/2026); Weekends: PTO-290 (Lief, chat 63)
 // U1: every Auto-tagged day goes: a long weekend, and a chevron Auto-plan took. What the user took stays.
 function autoDrop() { for (const i of [...HOLD.keys()]) if (autoTag(i)) letGo(i); }
 // I8: Undo ("Remove Auto-plan's days") puts back the days as they stood before the last run, while nothing has changed
@@ -2219,8 +2219,8 @@ function autoRoom(F) {
 // (PTO-410, 12/27/2026; until v2.1.54 one after the other, the spread last); a break built on an Event or Reminder day (AUTO_ON). A PTO day outside the timeframe loses
 // AUTO_OUT, and AUTO_FAR more for each month farther, and its break does not count as the strategy's shape. AUTO_MUST holds a break chosen in a first pass.
 // Long weekends: breaks made with auto_long_pto days or fewer. Weeks: breaks in the week band of days off; what is left goes to long
-// weekends. 2+ Weeks (Extended until v2.1.75): three-week breaks, then two-week, then one-week (whole Monday-to-Friday weeks, up to the cap of auto_band_ext), then long weekends. 2 Weeks: the same from two weeks down, up to the cap of auto_band_two.
-// Balanced: weeks with about half the days, then long weekends. (v0.7.61: the weeks are time-balanced, and 2+ Weeks is capped.)
+// weekends. Extended (2+ Weeks in v2.1.76): three-week breaks, then two-week, then one-week (whole Monday-to-Friday weeks, up to the cap of auto_band_ext), then long weekends. 2 Weeks: the same from two weeks down, up to the cap of auto_band_two.
+// Balanced: weeks with about half the days, then long weekends. (v0.7.61: the weeks are time-balanced, and Extended is capped.)
 // PTO-463: the carried days Auto Maxxer is to use by their date: those still unused, no more than the workdays left to take them on. None with 12/31 (they are in the days that keep), once the date has gone by, or while the year is over its balance.
 const autoSeek = (y, left, unused) => { const b = balance()[y]; if (b.day === null || b.end || left < 0 || !(unused > 0)) return 0; let n = 0; for (let i = Math.max(0, pyA(y)); i <= b.day && n < unused; i++) if (isWork(i) && !isPast(i) && (!PTO.has(i) || autoTag(i))) n += addCost(i); return RN(Math.min(unused, n)); };
 const AUTO_USE = 1e8, AUTO_SHAPE = 1e6, AUTO_OFF = 1e3, AUTO_HOL = 30, AUTO_ON = 0.5, AUTO_GAP = 500, AUTO_BAL = 3000, AUTO_COST = 1e5, AUTO_MUST = 1e11, AUTO_WK = 3e3, AUTO_LEN = 100,
@@ -2290,7 +2290,7 @@ function autoPlan(next) { clearTimeout(AUTOT);
   const isLong = c => c.days.length <= M.longPto, isWeek = c => c.total >= wlo && (!whi || c.total <= whi);
   // One pass. `shape`: the shape that is counted. `must`: what earlier passes chose. `wk`: the breaks that are time-balanced among
   // themselves (U10). `use`: every day is used (AUTO_USE a day); without it the pass counts its shape first and then spends the
-  // fewest PTO days (AUTO_USE a break of the shape, AUTO_COST a day), which is how 2 Weeks and 2+ Weeks buy theirs (U7).
+  // fewest PTO days (AUTO_USE a break of the shape, AUTO_COST a day), which is how 2 Weeks and Extended buy theirs (U7).
   let ok = null, F = seek;   // F: what the plan in hand is to use of the carried days by their date
   for (const c of cands) for (const [y, k] of [[c.y0, "b0"], [c.y1, "b1"]]) c[k] = B[y].day === null ? 0 : c.days.filter(d => pyOf(d) === y && d <= B[y].day).length;   // its days on or before the date, in each year
   const run = (c, y, before) => { const f = F[y] || 0, n = y === c.y0 ? c.c0 : c.c1, by = y === c.y0 ? c.b0 : c.b1; return !f || n === by || before + by >= f ? before + n : RN(f + n - by); };
@@ -2309,7 +2309,7 @@ function autoPlan(next) { clearTimeout(AUTOT);
     const size = new Map(cands.map(c => [c, !cap || c.total <= cap ? Math.min(full(c), top) : 0])), long = c => size.get(c) > 0;
     let must = [];
     for (let n = top; n >= 1; n--) { must = solve(cands.filter(c => c.inn && size.get(c) === n || must.includes(c)), budget, c => size.get(c) === n, must, long, false);
-      // 2+ Weeks in a year whose days make no break of three weeks: the longest one past two weeks, so that it is not the plan of 2 Weeks (PTO-410, 12/28/2026)
+      // Extended in a year whose days make no break of three weeks: the longest one past two weeks, so that it is not the plan of 2 Weeks (PTO-410, 12/28/2026)
       if (A.k === "ext" && n === top) for (let t = cap; t > M.bands.two[1]; t--) { const past = cands.filter(c => c.total === t && size.get(c) > 0 && c.inn && !must.some(m => m.y0 === c.y0 || m.y1 === c.y0)); if (past.length) must = solve([...past, ...must], budget, c => past.includes(c), must, long, false); } }
     picks = solve(cands, budget, isLong, must);
   } else {   // Balanced: weeks with about half the days of each year, then long weekends with the rest

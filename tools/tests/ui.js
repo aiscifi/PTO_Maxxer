@@ -18,7 +18,7 @@ function rules() {
     if (e.matches(".st, .fig > *, .figs span, .ph, .bkh, .bkm, button, p, li, h1, h2, h3, h4, label, summary, small, td, th") || !e.children.length) said.add(one(e.innerText)); }
   for (const t of said) if (t.length < 400 && (P1.test(t.replace(NOT, "")) || PN.test(t.replace(NOT, "")))) bad("plural", t.slice(0, 90));
   // R2 a name the page no longer uses
-  const OLD = /\b(Employer Holidays?|PTO Days(?= (?:Reset|boxes|panel|:))|Reset PTO Days|Special PTO|Leave\/Shutdown|Mandated|Auto-plan|Your Maxxer|PTO Results|Compare\b|PTO Request Details|My Plan|Specific Date|Option [A-D]|Personal Reminder\b)/;
+  const OLD = /\b(Employer Holidays?|PTO Days(?= (?:Reset|boxes|panel|:))|Reset PTO Days|Special PTO|Leave\/Shutdown|Mandated|Auto-plan|Your Maxxer|PTO Results|Compare\b|PTO Request Details|My Plan|Specific Date|Option [A-D]|2\+ Weeks|Personal Reminder\b)/;
   for (const t of said) { const m = t.match(OLD); if (m) bad("old name", `${m[0]}: ${t.slice(0, 90)}`); }
   // R3 titles, labels and buttons in title case
   const SM = /^(a|an|and|as|at|by|for|in|of|on|or|per|the|to|with|me|from|your)$/, tt = all.filter(e => e.matches("h1, h2, h3, h4, .pht, .fs, .mh, .thl, .st .l, .menu [role^=menuitem], .legend > span, .ltabs button, button, .swl, label") && !e.closest("#year, #detail, #tree, #tree-top, .bk, #legal, #results, .sources, #tlsec, #yrsec, [role=listbox], #scn, .prc, #pk-m"));
