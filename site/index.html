@@ -800,11 +800,15 @@ body:not(.xp) .day.part .ics, body:not(.xp) .day.part .pbag { display: none; }
 .hrpop .hbox { display: flex; width: 104px; height: 32px; border: 1px solid var(--line); border-radius: var(--r); } .hrpop .hbox input { flex: 1 1 0; min-width: 0; border: none; background: none; text-align: center; color: var(--ink); font-family: var(--f-body); font-size: 14px; font-weight: 700; } .hrpop .mstep { flex-basis: 30px; font-size: 15px; }
 .hrpop .hbs { display: flex; flex-wrap: wrap; gap: 6px; } .hrpop .sdef { padding: 6px 10px; } .hrpop #hr-use { flex: 1 0 100%; border-color: var(--ink); background: var(--pick); color: var(--ink); } .hrpop .sdef:disabled { opacity: .45; cursor: default; } .hrpop #hr-all, .hrpop #hr-none { flex: 1 1 0; }
 @media (pointer: coarse) { .hrpop { width: 264px; } .hrpop .sdef { padding: 10px; } .hrpop .hbox { height: 40px; width: 128px; } .hrpop .mstep { flex-basis: 40px; } }
-@media print { .hrpop, .sumpop { display: none; } }
+@media print { .hrpop, .sumpop, .sumbrk { display: none; } }
 /* PTO-614 (Lief, 12/27/2026): the breaks behind PTO Boost, a row a length; the Hours window's surface */
 .sumpop { position: fixed; z-index: 60; box-sizing: border-box; max-width: calc(100vw - 16px); max-height: calc(100vh - 16px); overflow-y: auto; padding: 8px 14px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); outline: 2px solid var(--focus); outline-offset: -1px; border-radius: var(--r); box-shadow: 0 8px 24px rgba(0,0,0,.14); } .sumpop[hidden] { display: none; }
 .sumpop table { width: 100%; border-collapse: collapse; font: 400 14px/20px var(--f-body); font-variant-numeric: tabular-nums; } .sumpop :is(th, td) { padding: 4px 0 4px 12px; text-align: right; white-space: nowrap; } .sumpop :is(th, td):first-child { padding-left: 0; text-align: left; }
 .sumpop thead th { vertical-align: bottom; line-height: 14px; font-size: 12px; font-weight: 600; color: var(--muted); } .sumpop tbody th { font-weight: 600; } .sumpop tfoot :is(th, td) { border-top: 1px solid var(--line); font-weight: 700; } .sumpop p { width: 0; min-width: 100%; margin: 6px 0 4px; font: 600 13px/18px var(--f-body); }
+/* PTO-640 (Lief, 12/28/2026): a row's breaks, beside the table */
+.sumpop tbody button { display: block; width: 100%; margin: -4px 0; padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .sumpop tbody tr:has(button) { cursor: pointer; } .sumpop tbody tr.on > * { background: var(--pick); } .sumpop tbody tr.on > :first-child { box-shadow: -6px 0 0 var(--pick); } .sumpop tbody tr.on > :last-child { box-shadow: 6px 0 0 var(--pick); }
+.sumbrk { position: fixed; z-index: 61; box-sizing: border-box; max-width: calc(100vw - 16px); max-height: calc(100vh - 16px); overflow-y: auto; padding: 8px 12px; background: var(--surface); color: var(--ink); border: 1px solid var(--field); border-radius: var(--r); box-shadow: 0 8px 24px rgba(0,0,0,.14); } .sumbrk[hidden] { display: none; }
+.sumbrk table { width: 100%; border-collapse: collapse; font: 400 13px/16px var(--f-body); font-variant-numeric: tabular-nums; } .sumbrk td { padding: 4px 0; vertical-align: top; } .sumbrk td:first-child { font-weight: 600; } .sumbrk td + td { padding-left: 14px; text-align: right; white-space: nowrap; }
 /* PTO-151: leave/shutdown days carry the pre-approved mark in a violet of their own */
 .lg.leave, .day.leave { background: color-mix(in srgb, var(--leave) 30%, var(--surface)); border: 2px solid var(--leave); --bw: 2px; } .day.leave .n { color: var(--ink); }
 /* PTO-151: search heads the Events tab; the page's notes are a panel there */
@@ -1070,7 +1074,7 @@ body.art { background: var(--bg); --fiber: url("data:image/svg+xml,%3Csvg%20xmln
 body.art .panel { background-color: var(--panel); background-image: var(--fiber); }    /* the settings boxes and the Planner's cards on the theme's paper */
 /* PTO-312 (Lief, chat 104): the theme's paper also under the Planner's view row, the settings drops, the windows, the menu and its panes, the Event Catalog's head and sticky rows,
    and the floating lists and tips; pills and entry boxes keep their fill (PTO-529) */
-body.art :is(.views, .strip details[open] > .drop, .strip .tabft .folds3 > details[open] > .drop, .win, .menu, .mpane, .rmenu, .clist, .results, .keypop, #hovtip, .optbar, .ltabs, .hrpop, .sumpop, .namepop, #p-cats > summary, .tree-fix, .node.open, .multin) { background-color: var(--panel); background-image: var(--fiber); }
+body.art :is(.views, .strip details[open] > .drop, .strip .tabft .folds3 > details[open] > .drop, .win, .menu, .mpane, .rmenu, .clist, .results, .keypop, #hovtip, .optbar, .ltabs, .hrpop, .sumpop, .sumbrk, .namepop, #p-cats > summary, .tree-fix, .node.open, .multin) { background-color: var(--panel); background-image: var(--fiber); }
 /* PTO-584 (Lief, chat 112): the picture behind the whole page, on a layer fixed to the window (the calendar's pane alone until v2.1.31); the pane is clear,
    the settings boxes let it through (a_panel, 72%); the menu, windows and floating lists keep their paper */
 body.art::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--paper) var(--art) var(--artpos, center) / cover no-repeat; }
@@ -1844,6 +1848,7 @@ body.basic:not(.multi) #yr-nm { display: none; } body.basic:not(.multi) .yr .tlh
   <button type="button" role="menuitem" data-s="sel" id="ds-sel">Select Days</button>
 </div>
 <div class="sumpop" id="sumpop" role="region" aria-label="The breaks behind PTO Boost" hidden><table id="sumpop-t"></table><p id="sumpop-w" hidden></p></div>   <!-- PTO-614 (Lief, 12/27/2026) -->
+<div class="sumbrk" id="sumbrk" role="tooltip" hidden></div>   <!-- PTO-640 (Lief, 12/28/2026) -->
 <div class="hrpop" id="hrpop" role="dialog" aria-labelledby="hr-day" hidden>
   <div class="hd" id="hr-day"></div>
   <div class="hn"><span class="hbox"><button type="button" class="mstep" id="hr-dn" aria-label="A quarter hour less">&minus;</button><input type="text" id="hr-n" inputmode="decimal" maxlength="5" autocomplete="off" aria-label="Hours of PTO" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other"><button type="button" class="mstep" id="hr-up" aria-label="A quarter hour more">+</button></span><span id="hr-of"></span></div>
@@ -1911,7 +1916,7 @@ const META={"years": [2027, 2028, 2029], "leadIn": {"i": -1, "name": "New Year's
 // PTO-009: three scenarios and the theme are kept in this browser's localStorage. Nothing leaves the browser.
 // Several years in a row (META.years); day numbers count from Jan 1 of the first. Lead-in day before, lead-out days after: view only.
 // PTO-205: the publish label, written in by build/scripts/assemble.py from PTO_LABEL (tools/publish-prep). A build without one, the page test included, reads "dev".
-const BUILD_RAW = "v2.1.87", BUILD = BUILD_RAW[0] === "/" ? "dev" : BUILD_RAW;   // PTO-346: not shown on the page; publish-prep and tools/deploy check the label here
+const BUILD_RAW = "v2.1.88", BUILD = BUILD_RAW[0] === "/" ? "dev" : BUILD_RAW;   // PTO-346: not shown on the page; publish-prep and tools/deploy check the label here
 const YEARS = META.years, YEAR = YEARS[0], YLAST = YEARS[YEARS.length - 1];
 // PTO-451 (Lief, chat 95): no field here is a login or a card. Each carries the marks LastPass, 1Password, Bitwarden and Dashlane read as "leave alone" (the template's fields carry them in the markup)
 function noFill(i) { i.autocomplete = "off"; i.setAttribute("data-lpignore", "true"); i.setAttribute("data-1p-ignore", ""); i.setAttribute("data-bwignore", ""); i.setAttribute("data-form-type", "other"); return i; }
@@ -3104,7 +3109,7 @@ const usReset = () => { const inOff = US_HID.has("in"); US_HID.clear(); if (inOf
 const usNone = () => { US_CAL.clear(); for (const h of BANK) { S.bank[h.id] = false; US_HID.add(h.id); } bankSync(); };   // PTO-384: not the lead-in
 // PTO-388 (Lief, chat 84): the settings row. Its boxes do not fold. Other Shifts and each year's holidays drop under their box, one at a
 // time, fixed so the box's scrolling does not cut them: placeDrops() sets each box's --dt, --dl, --dw and --dh. Escape or a click
-// outside closes the open one; a sideways scroll of the row or a resize places it again.
+// outside the submenu closes the open one; a sideways scroll of the row or a resize places it again.
 function placeDrops() {   // PTO-395 (Lief, chat 87): a drop hangs from its box's foot, 1px wider each side, inside one blue outline with it
   let tabPath = null;
   for (const b of $("strip").children) { const r = b.getBoundingClientRect(), t = r.bottom - 1;
@@ -3129,7 +3134,8 @@ function tabDraw(t) { let g = $("tabo"); if (!g) { g = document.createElementNS(
 { const ST_ = $("strip"), openDrops = () => [...ST_.querySelectorAll(".oshift[open], .lfold[open]")];
   for (const sm of ST_.querySelectorAll(":scope > .panel > summary")) sm.addEventListener("click", ev => ev.preventDefault());
   ST_.addEventListener("toggle", ev => { const d = ev.target; if (!d.matches?.(".oshift, .lfold")) return; if (d.open) for (const o of openDrops()) if (o !== d) o.open = false; placeDrops(); }, true);   // a close too: the tab's outline goes
-  document.addEventListener("pointerdown", ev => { for (const o of openDrops()) if (!o.closest(".panel").contains(ev.target)) o.open = false; });   // PTO-391, PTO-399 (Lief, chats 84, 87): work in a drop's own box keeps it open
+  // PTO-641 (Lief, 12/28/2026): a press anywhere but in the submenu closes it, its own box too (work in the box kept it open from PTO-391, PTO-399 until v2.1.87). What was typed is taken first; a press on another submenu's label leaves the swap to the toggle above
+  document.addEventListener("pointerdown", ev => { for (const o of openDrops()) { if (o.contains(ev.target) || o.closest(".panel").contains(ev.target.closest?.(".oshift > summary, .lfold > summary"))) continue; if (o.contains(document.activeElement)) document.activeElement.blur(); o.open = false; LOPEN.clear(); } });   // LOPEN at once: a redraw by the same press may come before the toggle
   document.addEventListener("keydown", ev => { if (ev.key !== "Escape") return; const o = openDrops(); if (!o.length) return; for (const d of o) { d.open = false; d.querySelector("summary").focus(); } });
   ST_.addEventListener("scroll", placeDrops, { passive: true, capture: true });   // a box's own scroll too
   addEventListener("resize", () => { placeDrops(); foldFit(); }); placeDrops(); }
@@ -4433,20 +4439,41 @@ function renderSum() {
   $("req-print-me").disabled = !bl.length;   // PTO-587: no Copy here
 }
 // PTO-614 (Lief, 12/27/2026: "2 x 9 day weeks - 133% boost, 17 x 4 day long weekends - 100% boost"): a press on the value shows the breaks behind it, a row a length, the longest first; the last row is the box's own
+const SUMBRK = { rows: [], yr: false, at: null, t: 0 };   // PTO-640: the breaks of each row, whether their dates name the year, the row whose breaks are listed
 function sumPopFill(bl = shownBreaks(), warn = $("sumpd").dataset.tip ? [$("sumpd").dataset.tip.replace(/\.$/, "")] : []) {
   const by = new Map(); for (const x of bl) { const n = offOf([x]); if (!by.has(n)) by.set(n, []); by.get(n).push(x); }
+  SUMBRK.at = null; $("sumbrk").hidden = true;
   const tr = (name, v) => `<tr><th scope="row">${name}</th>${v.map(x => `<td>${x}</td>`).join("")}</tr>`, row = (name, l, pto) => tr(name, [pto, offOf(l), boost(offOf(l), pto)]);   // the boost is the two figures before it, divided (Lief, 12/28/2026)
   const part = l => ptoOf(ptoDays().filter(i => l.some(x => i >= x.a && i <= x.b))), rows = [...by].sort((p, q) => q[0] - p[0]), nPart = nd(ptoOf(ptoDays()) - ptoOf(ptoDays().filter(i => PTO.has(i))));   // a part day is PTO that is in no break
-  $("sumpop-t").innerHTML = `<thead><tr><th scope="col">Breaks</th><th scope="col">PTO <br>Used</th><th scope="col">Days <br>Off</th><th scope="col">Boost</th></tr></thead><tbody>${rows.map(([n, l]) => row(`${l.length} \u00d7 ${n}-day`, l, part(l))).join("")}${nPart ? row("Part Days", [], nPart) : ""}</tbody>`
+  $("sumpop-t").innerHTML = `<thead><tr><th scope="col">Breaks</th><th scope="col">PTO <br>Used</th><th scope="col">Days <br>Off</th><th scope="col">Boost</th></tr></thead><tbody>${rows.map(([n, l]) => row(`<button type="button" aria-describedby="sumbrk">${l.length} \u00d7 ${n}-day</button>`, l, part(l))).join("")}${nPart ? row("Part Days", [], nPart) : ""}</tbody>`
     + (rows.length > 1 || nPart ? `<tfoot>${row(plural(bl.length, "Break"), bl, ptoOf(ptoDays()))}</tfoot>` : "");
+  SUMBRK.rows = rows.map(q => q[1]); SUMBRK.yr = new Set(bl.flatMap(x => [yearOf(x.a), yearOf(x.b)])).size > 1;
   $("sumpop-w").textContent = warn.length ? warn.join(". ") + "." : ""; $("sumpop-w").hidden = !warn.length; sumPopAt(); }
-function sumPopShut() { $("sumpop").hidden = true; $("sumpd").setAttribute("aria-expanded", "false"); }
+function sumPopShut() { sumBrk(null); $("sumpop").hidden = true; $("sumpd").setAttribute("aria-expanded", "false"); }
 function sumPopAt() { const w = $("sumpop"); if (w.hidden) return; const r = $("sumpd").getBoundingClientRect(), box = $("p-calc").getBoundingClientRect(); w.style.minWidth = Math.min(box.width, innerWidth - 16) + "px"; const W = w.offsetWidth, H = w.offsetHeight;   // as wide as its box, or as its figures need
-  w.style.left = Math.max(8, Math.min(box.right - W, innerWidth - W - 8)) + "px"; w.style.top = Math.max(8, r.bottom + 6 + H > innerHeight - 8 ? r.top - H - 6 : r.bottom + 6) + "px"; }
+  w.style.left = Math.max(8, Math.min(box.right - W, innerWidth - W - 8)) + "px"; w.style.top = Math.max(8, r.bottom + 6 + H > innerHeight - 8 ? r.top - H - 6 : r.bottom + 6) + "px"; sumBrkAt(); }
+// PTO-640 (Lief, 12/28/2026): a row of the table under the pointer, in focus or tapped lists its breaks in a second, small window: the name and dates alone
+const brkDates = (x, yr) => !yr ? rng(x.a, x.b, monDay) : yearOf(x.a) === yearOf(x.b) ? `${rng(x.a, x.b, monDay)}, ${yearOf(x.b)}` : rng(x.a, x.b, i => `${monDay(i)}, ${yearOf(i)}`);
+function sumBrk(tr) { clearTimeout(SUMBRK.t); if (tr === SUMBRK.at) return; SUMBRK.at?.classList.remove("on"); SUMBRK.at = tr; const w = $("sumbrk"), l = tr && SUMBRK.rows[tr.sectionRowIndex]; w.hidden = !l; if (!l) return;
+  tr.classList.add("on"); w.innerHTML = `<table><tbody>${l.map(x => `<tr><td>${esc(brkTitle(x))}</td><td>${brkDates(x, SUMBRK.yr)}</td></tr>`).join("")}</tbody></table>`; w.scrollTop = 0; sumBrkAt(); }
+function sumBrkAt() { const w = $("sumbrk"); if (w.hidden || !SUMBRK.at) return; w.style.width = ""; const p = $("sumpop").getBoundingClientRect(), r = SUMBRK.at.getBoundingClientRect(), G = 6, fits = p.left - G - w.offsetWidth >= 8 || p.right + G + w.offsetWidth <= innerWidth - 8; if (!fits) w.style.width = p.width + "px";   // under the table: its width, and touching it
+  const W = w.offsetWidth, H = w.offsetHeight, beside = p.left - G - W >= 8 ? p.left - G - W : p.right + G + W <= innerWidth - 8 ? p.right + G : null;
+  // beside the table where there is room, level with its row; else under the table, over it, or under the row or over it: never on the row
+  const top = beside !== null ? Math.min(r.top - 5, innerHeight - H - 8) : [p.bottom, p.top - H, r.bottom + 2, r.top - H - 2].find(y => y >= 8 && y + H <= innerHeight - 8) ?? r.bottom + 2;
+  w.style.left = (beside ?? Math.max(8, p.right - W)) + "px"; w.style.top = Math.max(8, top) + "px"; }
+{ const P = $("sumpop"), W = $("sumbrk"), D = $("sumpd"), rowOf = t => { const r = t.closest?.("#sumpop-t tbody tr"); return r?.querySelector("button") ? r : null; }, later = ev => { if (ev.pointerType !== "mouse") return; clearTimeout(SUMBRK.t); SUMBRK.t = setTimeout(() => sumBrk(null), 200); };   // time to cross into the list, which scrolls when it is long
+  P.addEventListener("pointerover", ev => { if (ev.pointerType !== "mouse") return; const r = rowOf(ev.target); if (r) sumBrk(r); else later(ev); });
+  P.addEventListener("pointerleave", later); W.addEventListener("pointerenter", () => clearTimeout(SUMBRK.t)); W.addEventListener("pointerleave", later);
+  P.addEventListener("click", ev => { const r = rowOf(ev.target); if (ev.pointerType === "touch" || ev.pointerType === "pen") sumBrk(r === SUMBRK.at ? null : r); });
+  P.addEventListener("focusin", ev => { if (ev.target.matches("button:focus-visible")) sumBrk(rowOf(ev.target)); });
+  // the table stands last in the page: Tab goes from the value into its rows, and from the last row to what follows the value
+  D.addEventListener("keydown", ev => { if (ev.key === "Tab" && !ev.shiftKey && !P.hidden) { ev.preventDefault(); P.querySelector("button").focus(); } });
+  P.addEventListener("keydown", ev => { if (ev.key !== "Tab") return; const b = [...P.querySelectorAll("button")], i = b.indexOf(ev.target); if (ev.shiftKey ? i === 0 : i === b.length - 1) { sumBrk(null); D.focus(); if (ev.shiftKey) ev.preventDefault(); } });
+  for (const e of [D, P]) e.addEventListener("focusout", ev => { const t = ev.relatedTarget; if (t && t !== D && !P.contains(t) && !W.contains(t)) sumPopShut(); }); }
 $("sumpd").addEventListener("click", () => { const w = $("sumpop"); if (!w.hidden) return sumPopShut(); w.hidden = false; $("sumpd").setAttribute("aria-expanded", "true"); sumPopFill(); });
-document.addEventListener("pointerdown", ev => { if (!$("sumpop").contains(ev.target) && !$("sumpd").contains(ev.target)) sumPopShut(); }, true);
-document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !$("sumpop").hidden) { ev.preventDefault(); ev.stopPropagation(); sumPopShut(); } }, true);
-$("sumpd").addEventListener("blur", ev => { if (ev.relatedTarget) sumPopShut(); }); addEventListener("scroll", sumPopAt, true); addEventListener("resize", sumPopAt);
+document.addEventListener("pointerdown", ev => { if (!["sumpop", "sumbrk", "sumpd"].some(i => $(i).contains(ev.target))) sumPopShut(); }, true);
+document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !$("sumpop").hidden) { ev.preventDefault(); ev.stopPropagation(); if ($("sumpop").contains(document.activeElement)) $("sumpd").focus(); sumPopShut(); } }, true);
+addEventListener("scroll", sumPopAt, true); addEventListener("resize", sumPopAt);
 const DFULL = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 // PTO-050: the hours after a date: every day's in Hours; in Days a part day's only, with its share of the day
 const dayNote = i => PART.has(i) && !PTO.has(i) ? `: ${hrTxt(PART.get(i).h)}${S.hrs.on ? "" : ` (${nd(dayFrac(i))} day)`}` : S.hrs.on ? `: ${hrTxt(lenOf(i))}` : "";
