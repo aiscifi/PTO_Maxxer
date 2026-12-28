@@ -1,0 +1,16 @@
+#!/bin/sh
+# PTO-629 (Lief, 12/27/2026): whether a page change may be checked by its own parts alone. Used by tools/tests/run (a commit) and tools/publish-prep.
+#   PTO_STATES=boost-open,boost-over PTO_CASES=FT3 git commit ...     and   PTO_STATES=... tools/publish-prep <label>
+# PTO_STATES: the states of ui-states.js the change shows in. PTO_CASES: the named cases of page.js it touches, by a part of their name, or none.
+# Without PTO_STATES, or where the change is not small, everything runs. tools/deploy runs everything on a label not live before.
+# Small: at most 60 lines added and removed in build/page, and nothing in the data, the build, or the checks' own machinery.
+# Usage: small <git diff arguments>, e.g. small --cached. Exit 0: small, and prints the states to open (the page empty and planned always among them). Exit 1: run everything.
+MAX=60
+[ -n "$PTO_STATES" ] || exit 1
+top="$(cd "$(dirname "$0")/../.." && pwd)"
+files="$(git -C "$top" diff --name-only "$@")" || exit 1
+big="$(echo "$files" | grep -E '^(build/(source|scripts|static|vendor)/|build/build\.sh$|tools/(publish-prep|deploy)$|tools/hooks/|tools/tests/)' | grep -vE '^tools/tests/(page\.js|ui-states\.js)$' | head -1)"
+[ -z "$big" ] || { echo "checks: $big changed, so everything runs" >&2; exit 1; }
+n="$(git -C "$top" diff --numstat "$@" -- build/page | awk '{ n += $1 + $2 } END { print n + 0 }')"
+[ "$n" -le "$MAX" ] || { echo "checks: $n lines of the page changed (small is $MAX or fewer), so everything runs" >&2; exit 1; }
+echo "empty,planned,$PTO_STATES"

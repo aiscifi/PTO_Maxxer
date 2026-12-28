@@ -13,7 +13,7 @@ names the next label. Promotion rows (2.3P) publish as `v2.3.x`.
 2. `sh tools/publish-prep <label>`. It builds with the label written into the page, writes `/home/claude/pto_publish/index.html`,
    restores the tree and prints the sha256. If it stops because the build changed tracked files (new event ids), commit them
    and run it again.
-   It first runs every rule of `docs/ui-review.md` (about two minutes).
+   It first runs every rule of `docs/ui-review.md` (about two minutes); for a small change, `PTO_STATES=<states>` before it runs those alone.
 3. A visual change has passed the review of `docs/ui-review.md`, step 2, by someone who did not build it, and its findings are
    fixed or answered in the row's record. If not, do that before publishing.
 4. `get_artifact` with the slug in `STATE.md`: note the live version id and the `read` value. `list_files`. Then

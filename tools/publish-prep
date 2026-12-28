@@ -12,8 +12,9 @@ out="${PTO_OUT:-/home/claude/pto_publish}"
 case "$out" in ""|/|"$top"|"$top"/*) echo "publish-prep: PTO_OUT must be a folder outside the clone" >&2; exit 1 ;; esac
 if cut -f1 "$top/publishes.tsv" | grep -qx "$label"; then echo "publish-prep: $label is already in publishes.tsv" >&2; exit 1; fi
 if [ -n "$(git -C "$top" status --porcelain)" ]; then echo "publish-prep: the working tree is not clean; commit first" >&2; exit 1; fi
-# PTO-629: every state at four widths, light and dark, before anything is built
-node "$top/tools/tests/ui.js" || { echo "publish-prep: the page breaks a rule of look or wording; fix it first" >&2; exit 1; }
+# PTO-629: every state at four widths, light and dark, before anything is built; for a small change since the last publish, only the states named in PTO_STATES (tools/tests/small)
+if st="$(sh "$top/tools/tests/small" "$(tail -1 "$top/publishes.tsv" | cut -f2)" HEAD)"; then echo "checks: a small change since the last publish, only the states $st"; set -- --only "$st"; else set --; fi
+node "$top/tools/tests/ui.js" "$@" || { echo "publish-prep: the page breaks a rule of look or wording; fix it first" >&2; exit 1; }
 (cd "$top/build" && PTO_LABEL="$label" bash build.sh)
 grep -q "BUILD_RAW = \"$label\"" "$top/build/pto-planner.html" || { echo "publish-prep: the label is not in the built page" >&2; exit 1; }
 rm -rf "$out" && mkdir -p "$out" && cp "$top/build/pto-planner.html" "$out/index.html"

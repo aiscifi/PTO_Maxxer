@@ -78,6 +78,7 @@ Hooks in `tools/hooks` refuse a commit that breaks any of these. They are not ad
    or `tools/tests/`. It reads the frozen 2027-2028 data block `tools/tests/data-2027-2028.js` (PTO-252; `PTO_DATA=source`
    builds the block from `build/source` instead). The page test needs node, playwright and Chrome, which the cloud workspace has. The generated sweep is
    `tools/tests/run --page` for a sample and `--full` for all of it; no commit runs it.
+   A small page change may name the states and cases it touches and run only those (`docs/ui-review.md`); a deploy runs them all.
    A commit that changes the page also runs ESLint on `script.js` (`tools/tests/eslint.config.mjs`, under a second; PTO-495).
    A commit that changes `build/source` or `build/scripts` also loads the page once on the tables as built and checks the
    Federal schedule against the statute (`tools/tests/data-pass.js`, seconds; PTO-494).

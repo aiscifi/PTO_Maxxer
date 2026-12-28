@@ -10,6 +10,13 @@ uses; title case; words cut or broken; a control covered or past the edge; the p
 contrast; the settings boxes' alignment, their feet included; small targets; the typeface on buttons; one name for a submenu at every width.
 
 - A commit runs it at 1440 and 390 px in light, with the page tests. `tools/publish-prep` runs all of it: four widths, and dark.
+- **A small change** may name what it touches and run only that (PTO-629; Lief, 12/27/2026):
+  `PTO_STATES=boost-open,boost-over PTO_CASES=FT3 git commit ...`, then `PTO_STATES=boost-open,boost-over sh tools/publish-prep <label>`.
+  `PTO_STATES` are names in `ui-states.js`: every state the change can be seen in; the page empty and planned are always added.
+  `PTO_CASES` are parts of case names in `page.js`, or `none`. Small is 60 changed lines of `build/page` or fewer, and nothing in the
+  data, the build or the checks themselves; past that everything runs whatever is named (`tools/tests/small`). A change to shared CSS
+  or to a function many controls use is not small, however short: name nothing. The picture review below stays, on those states.
+- `tools/deploy` runs everything on a label that was not live before. To undo the short path, delete `tools/tests/small`.
 - By hand on the part in work: `node tools/tests/ui.js --only planned,shifts --at 1200`.
 - **A new control, window or state goes into `ui-states.js` in the commit that builds it.** What is not listed there is not checked.
 - A kind of fault that Lief or a reviewer finds, and that a rule can hold, becomes a rule. A renamed thing goes into its list of old names.

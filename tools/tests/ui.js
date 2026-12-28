@@ -69,7 +69,9 @@ function rules() {
 }
 
 (async () => {
-  const t0 = Date.now(), only = opt("--only")?.split(","), at = (opt("--at") || "1440,1200,1024,390").split(",").map(Number), L = await launch({ script: opt("--script") }), found = new Map(), jobs = [];
+  const t0 = Date.now(), only = opt("--only")?.split(","), at = (opt("--at") || "1440,1200,1024,390").split(",").map(Number), miss = (only || []).filter(n => !STATES.some(s => s[0] === n));
+  if (miss.length) { console.error(`ui test: no state is named ${miss.join(", ")} (ui-states.js)`); process.exit(1); }
+  const L = await launch({ script: opt("--script") }), found = new Map(), jobs = [];
   for (const st of STATES) { if (only && !only.includes(st[0])) continue;
     for (const basic of st[1] === "a" ? [false] : st[1] === "b" ? [true] : [true, false]) for (const w of at) for (const dark of w === at[0] && !av.includes("--light") ? [false, true] : [false]) jobs.push(async () => { const where = `${st[0]}, ${basic ? "Basic" : "Advanced"}, ${w}px${dark ? ", dark" : ""}`; let p;
       try { p = await L.show(st, { w, dark, basic }); const r = await p.evaluate(`(${rules.toString()})()`); for (const [k, t] of [...r.out, ...p.errors.map(e => ["script error", e])]) { const key = k + "\t" + t; if (!found.has(key)) found.set(key, []); found.get(key).push(where); }

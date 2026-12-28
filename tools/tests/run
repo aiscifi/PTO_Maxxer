@@ -7,7 +7,9 @@
 #   PTO-629  ui.js: every state of the page, on a desktop and a phone, against the rules of look and wording
 #   PTO-494  data-pass.js: the page on the tables as built, when they change
 # A commit that changes the page, its data or the tests runs the named cases of the page test (seconds). Nothing else runs on a commit.
+# A small page change may name what it touches, and then only that is checked: PTO_STATES, PTO_CASES (tools/tests/small).
 # The generated sweep is not part of a commit, a publish or any automation (Lief, chats 45 and 46): run it only when he asks.
+#   tools/tests/run --all    the named cases and every state at four widths, light and dark: what tools/deploy runs
 #   tools/tests/run --page   the named cases and a sample of the sweep
 #   tools/tests/run --full   the named cases and the whole sweep, about an hour
 top="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -16,6 +18,7 @@ script="${PTO_SCRIPT:-$top/build/page/script.js}"
 node "$top/tools/tests/engine.js" "$script" "$top/tools/tests/fixtures.json" || exit 1
 node "$top/tools/tests/autoplan.js" "$script" || exit 1
 case "$1" in
+  --all) node "$top/tools/tests/page.js" --named --script "$script" && exec node "$top/tools/tests/ui.js" --script "$script"; exit 1 ;;
   --full) exec node "$top/tools/tests/page.js" --full --script "$script" ;;
   --page) exec node "$top/tools/tests/page.js" --script "$script" ;;
 esac
@@ -30,8 +33,14 @@ if git -C "$top" diff --cached --name-only 2>/dev/null | grep -qE '^(build/page/
     node "$top/tools/tests/data-pass.js" --script "$script" || exit 1
   fi
   # PTO-629: the look and the words, on every state of ui-states.js, beside the named cases: plurals, names, title case, cut words, cursors, contrast, alignment (docs/ui-review.md)
-  log="$(mktemp)"; node "$top/tools/tests/ui.js" --at 1440,390 --light --script "$script" >"$log" 2>&1 & ui=$!
-  node "$top/tools/tests/page.js" --named --script "$script"; a=$?
+  if st="$(sh "$top/tools/tests/small" --cached)"; then
+    [ -n "$PTO_CASES" ] || { echo "tools/tests/run: name the cases the change touches in PTO_CASES, or none" >&2; exit 1; }
+    echo "checks: a small change, only the states $st and the cases $PTO_CASES"; set -- --only "$st"
+  else st=""; set --; fi
+  log="$(mktemp)"; node "$top/tools/tests/ui.js" --at 1440,390 --light "$@" --script "$script" >"$log" 2>&1 & ui=$!
+  if [ -z "$st" ]; then node "$top/tools/tests/page.js" --named --script "$script"; a=$?
+  elif [ "$PTO_CASES" = none ]; then a=0
+  else node "$top/tools/tests/page.js" --named --only "$PTO_CASES" --script "$script"; a=$?; fi
   wait "$ui"; b=$?; cat "$log"; rm -f "$log"
   [ "$a" -eq 0 ] && [ "$b" -eq 0 ]; exit
 fi
