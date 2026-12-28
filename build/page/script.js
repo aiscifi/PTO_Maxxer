@@ -2504,7 +2504,8 @@ const brkPrune = () => { const st = new Set(segments().map(x => x.a)); for (cons
 // PTO-204: the summary and both texts cover the year shown. A break is in it when it holds a PTO day of that year.
 const inShown = i => YF.sug.has(yearOf(i));
 const shownBreaks = () => segments().filter(x => x.p.some(inShown));
-const offOf = l => l.reduce((s, x) => s + (x.b - x.a + 1), 0);   // the days off of some breaks
+// PTO-614 (Lief, 12/28/2026): a total counts the dates shown alone, in Days Off as in PTO Used: with one year shown nothing from January 1 of the next year on, and nothing outside a Custom Range
+const offIn = (l, ok) => l.reduce((s, x) => { for (let i = x.a; i <= x.b; i++) if (ok(i)) s++; return s; }, 0), offOf = l => offIn(l, i => inShown(i) && !outR(i));   // the days off of some breaks
 const ptoOf = days => nd(days.filter(inShown).reduce((n, i) => n + dayFrac(i), 0));
 function renderSum() {
   const sum = $("sumline"), pd = $("sumpd");   // PTO-320 (Lief, chat 68): the same summary in PTO Days
@@ -2522,7 +2523,7 @@ function renderSum() {
 }
 // PTO-614 (Lief, 12/27/2026: "2 x 9 day weeks - 133% boost, 17 x 4 day long weekends - 100% boost"): a press on the value shows the breaks behind it, a row a length, the longest first; the last row is the box's own
 function sumPopFill(bl = shownBreaks(), warn = $("sumpd").dataset.tip ? [$("sumpd").dataset.tip.replace(/\.$/, "")] : []) {
-  const by = new Map(); for (const x of bl) { const n = x.b - x.a + 1; if (!by.has(n)) by.set(n, []); by.get(n).push(x); }
+  const by = new Map(); for (const x of bl) { const n = offOf([x]); if (!by.has(n)) by.set(n, []); by.get(n).push(x); }
   const tr = (name, v) => `<tr><th scope="row">${name}</th>${v.map(x => `<td>${x}</td>`).join("")}</tr>`, row = (name, l, pto) => tr(name, [pto, offOf(l), boost(offOf(l), pto)]);   // the boost is the two figures before it, divided (Lief, 12/28/2026)
   const part = l => ptoOf(ptoDays().filter(i => l.some(x => i >= x.a && i <= x.b))), rows = [...by].sort((p, q) => q[0] - p[0]), nPart = nd(ptoOf(ptoDays()) - ptoOf(ptoDays().filter(i => PTO.has(i))));   // a part day is PTO that is in no break
   $("sumpop-t").innerHTML = `<thead><tr><th scope="col">Breaks</th><th scope="col">PTO <br>Used</th><th scope="col">Days <br>Off</th><th scope="col">Boost</th></tr></thead><tbody>${rows.map(([n, l]) => row(`${l.length} \u00d7 ${n}-day`, l, part(l))).join("")}${nPart ? row("Part Days", [], nPart) : ""}</tbody>`
@@ -2567,8 +2568,8 @@ const toast0 = m => { $("toast").textContent = m; clearTimeout(toast.t); toast.t
 const fullDay = i => { const d = dateOf(i); return `${DFULL[d.getDay()]}, ${MNAMES[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`; };
 function planLines() {
   const bl = shownBreaks(); if (!bl.length) return [];
-  const B = balance(), AH = accrual().ahead, acc = S.pin.mode === "accrued", off = bl.reduce((n, x) => n + (x.b - x.a + 1), 0), nP = nd(ptoDays().filter(inShown).reduce((n, i) => n + dayFrac(i), 0));
-  const lines = ["My PTO plan", "", `${plural(nP, "PTO day")} used: ${plural(off, "day")} off in ${plural(bl.length, "break")} (${boost(bl.reduce((n, x) => n + (x.b - x.a + 1), 0), nP)} boost)`];
+  const B = balance(), AH = accrual().ahead, acc = S.pin.mode === "accrued", off = offOf(bl), nP = nd(ptoDays().filter(inShown).reduce((n, i) => n + dayFrac(i), 0));
+  const lines = ["My PTO plan", "", `${plural(nP, "PTO day")} used: ${plural(off, "day")} off in ${plural(bl.length, "break")} (${boost(off, nP)} boost)`];
   for (const q of pyOn().filter(usedIn)) { const y = pyName(q);
     const over = B[q].left < 0 ? `${plural(nd(-B[q].left), "PTO day")} over your ${y} balance` : "", part = proPart(q);
     const head = `${y} PTO${part ? ", from " + proLong() : ""}`, pre = B[q].pre ? `, ${nd(B[q].pre)} pre-approved` : "";
@@ -2651,7 +2652,7 @@ function tlData(y, z = y, fl = showI()) {   // what one plan shows from year y t
     if (over(i)) ov.add(i); if (brk.some(x => i >= x.a && i <= x.b)) n++; cum.set(i, n); { const k = moKey(i); pm.set(k, (pm.get(k) || 0) + dayFrac(i)); } }   // cum: days off in breaks so far
   // the figures of each year: the pane shows those of the year the reading line stands in
   // (PTO-460: the PTO year, where PTO renews on another day than 01/01)
-  const yrs = new Map(); for (const k of S.renew ? pyLive().filter(k => pyA(k) < y1 && pyB(k) > y0) : YEARS.filter(k => k >= y && k <= z)) { const ub = BL[k], ut = loseSays(ub), bs = brk.filter(x => x.p.some(i => pyOf(i) === k)); yrs.set(k, { y: k, nm: pyName(k), a: pyA(k), rem: ub.rem, used: RN(ub.used + ub.pre), tot: RN(ub.rem + ub.used + ub.pre), n: bs.length, off: bs.reduce((n, x) => n + x.n, 0), free: free.filter(x => pyOf(x.a) === k).length, pto: nd(ptoDays().filter(i => pyOf(i) === k).reduce((n, i) => n + dayFrac(i), 0)),
+  const yrs = new Map(); for (const k of S.renew ? pyLive().filter(k => pyA(k) < y1 && pyB(k) > y0) : YEARS.filter(k => k >= y && k <= z)) { const ub = BL[k], ut = loseSays(ub), bs = brk.filter(x => x.p.some(i => pyOf(i) === k)); yrs.set(k, { y: k, nm: pyName(k), a: pyA(k), rem: ub.rem, used: RN(ub.used + ub.pre), tot: RN(ub.rem + ub.used + ub.pre), n: bs.length, off: offIn(bs, i => pyOf(i) === k && !outR(i)), free: free.filter(x => pyOf(x.a) === k).length, pto: nd(ptoDays().filter(i => pyOf(i) === k).reduce((n, i) => n + dayFrac(i), 0)),
     ub: ut && ub.day >= y0 && ub.day < y1 ? { i: ub.day, t: ut, s: loseAmt(ub), tip: `${useSays(k, ub)}. PTO on or before that day uses the carryover first.` } : null }); }
   return { y, z, y0, y1, brk, free, over: i => ov.has(i), yrs, cls, fr, pm, cum, hrs: S.hrs.on, show: v => numShow(v * hm), ubs: [...yrs.values()].map(q => q.ub).filter(Boolean),
     part: [...PART.keys()].filter(i => !PTO.has(i) && i >= y0 && i < y1).map(i => [i, hrTxt(PART.get(i).h)]), marks: tlMarks(y0, y1), sel: i => brk.some(x => i >= x.a && i <= x.b), AC }; }
@@ -3063,7 +3064,7 @@ function planCanvas(ys, o = {}) {
   const big = span < 12, land = prnLand(span), W = land ? 1600 : 1200, P = 28, G = 40, CW = { 1: 156, 2: 104, 3: 68, 12: 48 }[span], MT = big ? 34 : 28, MD = big ? 26 : 22, MW = CW * 7, X0 = (W - (big ? span * MW + (span - 1) * G : 3 * MW + 2 * G)) / 2;
   const brk = new Map(); for (const x of bl) for (let k = x.a; k <= x.b; k++) brk.set(k, x);
   const inYs = i => ys.includes(dateOf(i).getFullYear()), onPg = i => big ? i >= pa && i <= pb : inYs(i);
-  const nPto = nd(ptoDays().filter(i => inShown(i) && inYs(i)).reduce((n, i) => n + dayFrac(i), 0)), offDays = bl.reduce((n, x) => n + (x.b - x.a + 1), 0);
+  const nPto = nd(ptoDays().filter(i => inShown(i) && inYs(i)).reduce((n, i) => n + dayFrac(i), 0)), offDays = offIn(shownBreaks(), i => inShown(i) && !outR(i) && inYs(i));   // the page's own dates, as its PTO
   const md = i => { const d = dateOf(i); return `${MNAMES[d.getMonth()].slice(0, 3)} ${d.getDate()}`; };
   const rows = Math.ceil(bl.length / 2), listH = bl.length ? 12 + 40 + rows * 46 : 0;
   const asp = land ? 11 / 8.5 : 8.5 / 11, CH = big ? Math.max({ 1: 170, 2: 96, 3: 84 }[span], Math.min(Math.round(1.3 * CW), Math.floor((W / asp - (P + 106) - 24 - listH - P - MT - MD) / 6))) : 36, MH = MT + MD + 6 * CH;   // below 12 the days grow down the sheet, to 1.3 times their width
@@ -3105,7 +3106,7 @@ function planCanvas(ys, o = {}) {
   let y = P + 30;
   txt(pgName, P, y, `700 30px ${FD}`, v("--ink")); if (!BASIC || SCN.on.size > 1) txt(scnName(SCN.cur), W - P, y, `600 18px ${FB}`, v("--muted"), "right");   // PTO-543 (chat 110): the page's months and the plan's name; PTO Maxxer and ptomaxxer.com left the page
   y += 40;
-  if (!big) { const stats = [[nPto, nPto === 1 ? "PTO day used" : "PTO days used"], [offDays, offDays === 1 ? "day off" : "days off"], [bl.length, bl.length === 1 ? "break" : "breaks"], [boost(bl.reduce((n, x) => n + (x.b - x.a + 1), 0), nPto), "boost"]];
+  if (!big) { const stats = [[nPto, nPto === 1 ? "PTO day used" : "PTO days used"], [offDays, offDays === 1 ? "day off" : "days off"], [bl.length, bl.length === 1 ? "break" : "breaks"], [boost(offDays, nPto), "boost"]];
     let x = P; for (const [n, l] of stats) { txt(String(n), x, y, `600 24px ${FM}`, v("--ink")); x += g.measureText(String(n)).width + 8; txt(l, x, y, `500 15px ${FB}`, v("--muted")); x += g.measureText(l).width + 28; }
     y += 30; }
   let x = P; for (const [k, l] of lg) { swatch(k, x, y - 13, 18, 16); txt(l, x + 26, y, `500 13px ${FB}`, v("--muted")); x += 26 + g.measureText(l).width + 24; }
@@ -3235,8 +3236,8 @@ function docPages() {
     g.fillStyle = "#fff"; g.fillRect(0, 0, W, H);
     txt(`${pg.y} PTO Plan`, PX, 48 + 27, `700 34px ${FD}`, v("--ink")); g.fillStyle = v("--ink"); g.fillRect(PX, 48 + 34 + 14, X1 - PX, 2);
     let y = 48 + 34 + 14 + 2;
-    if (pg.first) { const yi = byYear.get(pg.y).filter(it => it.edge === "streak"), nP = nd(yi.reduce((s, it) => s + it.p.reduce((n, i) => n + dayFrac(i), 0), 0)), nO = yi.reduce((s, it) => s + it.n, 0);
-      const figs = [[String(nP), nP === 1 ? "PTO day used" : "PTO days used"], [String(nO), nO === 1 ? "day off" : "days off"], [String(yi.length), yi.length === 1 ? "break" : "breaks"], [boost(yi.reduce((s, it) => s + it.n, 0), nP), "boost"]];
+    if (pg.first) { const yi = byYear.get(pg.y).filter(it => it.edge === "streak"), nP = nd(yi.reduce((s, it) => s + it.p.filter(inShown).reduce((n, i) => n + dayFrac(i), 0), 0)), nO = offOf(yi);
+      const figs = [[String(nP), nP === 1 ? "PTO day used" : "PTO days used"], [String(nO), nO === 1 ? "day off" : "days off"], [String(yi.length), yi.length === 1 ? "break" : "breaks"], [boost(nO, nP), "boost"]];
       const ws = figs.map(([n, l]) => Math.max(tw(n, `600 30px ${FM}`), tw(l, `500 11px ${FB}`))), gap = (X1 - PX - ws.reduce((a, b) => a + b, 0)) / 3;
       let x = PX; figs.forEach(([n, l], k) => { const al = k === 3 ? "right" : "left", xx = k === 3 ? X1 : x; txt(n, xx, y + 14 + 25, `600 30px ${FM}`, v("--ink"), al); txt(l, xx, y + 14 + 30 + 13, `500 11px ${FB}`, v("--muted"), al); x += ws[k] + gap; });
       y += 74; g.fillStyle = v("--line"); g.fillRect(PX, y, X1 - PX, 1); y += 16;
@@ -3871,7 +3872,7 @@ function scnTake(L, s) {
   if (!s || typeof s !== "object") return;
   L.name = typeof s.name === "string" && s.name.trim() && !SCN_WAS[SCN.list.indexOf(L)].includes(s.name.trim()) ? s.name.trim().slice(0, 16) : null;   // PTO-597: a default name of old, kept as typed, takes the new default
   L.data = s.data && typeof s.data === "object" ? s.data : null;
-  L.sum = L.data && s.sum && Number.isFinite(s.sum.pto) && Number.isInteger(s.sum.off) ? { pto: s.sum.pto, off: s.sum.off, y: s.sum.y && typeof s.sum.y === "object" ? s.sum.y : null, b: Array.isArray(s.sum.b) ? s.sum.b : null } : null;
+  L.sum = L.data && s.sum && Number.isFinite(s.sum.pto) && Number.isInteger(s.sum.off) ? { pto: s.sum.pto, off: s.sum.off, y: s.sum.y && typeof s.sum.y === "object" ? s.sum.y : null, b: Array.isArray(s.sum.b) ? s.sum.b : null, c: Array.isArray(s.sum.c) ? s.sum.c : null } : null;
 }
 // A tab writes only when its own part changed (the plan on screen, its name, which plan shows, the theme), so a tab that
 // only redrew another tab's change never writes it back.
@@ -3911,12 +3912,14 @@ function planSum() {
   ptoDays().forEach(i => { const v = y[yearOf(i)]; if (v) v[0] = RN(v[0] + dayFrac(i)); });
   for (const x of segments()) for (let i = x.a; i <= x.b; i++) if (y[yearOf(i)]) y[yearOf(i)][1]++;
   const b = segments().map(x => [x.b - x.a + 1, ...new Set(x.p.map(yearOf))]);   // PTO-334 U1: each break, whole, with the years of its PTO days
-  return { pto: nd(ptoDays().reduce((n, i) => n + dayFrac(i), 0)), off: segments().reduce((s, x) => s + (x.b - x.a + 1), 0), y, b };
+  const c = segments().map(x => { const o = {}; for (let i = x.a; i <= x.b; i++) if (!outR(i)) o[yearOf(i)] = (o[yearOf(i)] || 0) + 1; return [[...new Set(x.p.map(yearOf))], o]; });   // PTO-614: each break, the years of its PTO and its days off in each year
+  return { pto: nd(ptoDays().reduce((n, i) => n + dayFrac(i), 0)), off: segments().reduce((s, x) => s + (x.b - x.a + 1), 0), y, b, c };
 }
-// PTO-334 (Lief, chat 77; review U1): the tab's days off are the summary's: a break counts whole when it holds a PTO day of a
-// year shown (renderSum). A plan saved before v1.0.e has no b and keeps the per-year days off until it is next saved.
+// PTO-334 (Lief, chat 77; review U1): the tab's days off are the summary's: a break counts when it holds a PTO day of a year shown, by its days in the
+// years shown (PTO-614; whole until v2.1.79). A plan saved before that has no c and keeps its older figure until it is next saved.
 const sumShown = S => { if (!S.y) return S; let pto = 0, off = 0; for (const k of YF.sug) { const v = S.y[k]; if (Array.isArray(v)) { pto += +v[0] || 0; off += v[1] | 0; } }
-  if (S.b) off = S.b.reduce((t, x) => t + (Array.isArray(x) && x.slice(1).some(k => YF.sug.has(k)) ? x[0] | 0 : 0), 0);
+  if (S.c) off = S.c.reduce((t, x) => { if (Array.isArray(x) && Array.isArray(x[0]) && x[0].some(k => YF.sug.has(k))) for (const k of YF.sug) t += x[1]?.[k] | 0; return t; }, 0);
+  else if (S.b) off = S.b.reduce((t, x) => t + (Array.isArray(x) && x.slice(1).some(k => YF.sug.has(k)) ? x[0] | 0 : 0), 0);
   return { pto: nd(pto), off }; };
 // PTO-433 (Lief, chats 91 and 92): the plans are a multi-select. SCN.on holds those that are on, never none; SCN.cur is the one of them the page works on: the calendar shows it.
 // While several are on the Timeline stacks them (tlDraw), and what belongs to one plan is off: the settings row and the left pane (scnMulti).

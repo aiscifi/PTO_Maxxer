@@ -17,6 +17,7 @@ module.exports = [
   ["one-day", "*", [() => T.click(T.day("04/15/2027"))]],
   ["over", "*", [() => { for (const d of [5, 6, 7, 8]) T.click(T.day(`04/0${d}/2027`)); S.bal[2027].grant = 3; ptoChanged(); }]],
   ["boost-open", "*", [go("bal"), "#sumpd"]],
+  ["boost-new-year", "a", [() => { for (const x of ["12/27/2027", "12/28/2027", "12/29/2027", "12/30/2027", "01/03/2028", "01/04/2028"]) PTO.add(T.day(x)); T.click(T.day("02/12/2027")); }, "#sumpd"]],   // PTO-614: a break over New Year, one year shown
   ["boost-over", "a", [() => { for (const d of [5, 6, 7, 8]) T.click(T.day(`04/0${d}/2027`)); T.click(T.day("02/12/2027")); S.bal[2027].grant = 3; ptoChanged(); }, "#sumpd"]],
   ["auto-and-hand", "a", [go("long"), () => { const l = [...PTO].sort((a, b) => a - b).slice(0, 3); for (const i of [...l, ...l]) T.click(i); }]],
   ["cards-every-kind", "a", [go("bal"), () => { for (const k of [6, 5, 4]) document.querySelectorAll(".bk.auto")[k].querySelector(".bkr").click(); T.click(T.day("02/11/2027")); T.click(T.day("03/10/2027")); T.remind(T.day("02/03/2027"), "Birthday"); T.remind(T.day("01/23/2027"), "Anniversary"); S.mand.list = [{ name: "Plant Closed", a: "2027-04-05", b: "2027-04-07" }]; schedChanged(); }]],
