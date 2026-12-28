@@ -2054,7 +2054,7 @@ function cardX(G) { const kind = G.key[0];
 // used, in percent. A break's PTO adds its length less the longest run already off inside it: a Friday beside a weekend and a Thursday holiday adds 2 for 1, 100%.
 // Never below 0: hours paid for that take no whole day add no day off.
 const addDays = (a, b, has = k => PTO.has(k)) => { let m = 0, r = 0; for (let k = a; k <= b; k++) { r = has(k) || !(regOff(k) || PRE.has(k)) ? 0 : r + 1; if (r > m) m = r; } return b - a + 1 - m; };
-const boost = (off, pto) => pto ? Math.round(off / pto * 100) + "%" : "";   // PTO-614 (Lief, 12/28/2026): the days off in a row, over the PTO days used
+const boost = (off, pto) => pto ? Math.round(off * 100 / pto) + "%" : "";   // PTO-614 (Lief, 12/28/2026): the days off in a row, over the PTO days used
 const takeBack = G => ({ k: "h", a: !!(G.away && G.away.a && S.auto.k) });   // PTO-623: a day Auto Maxxer had placed is its own again while its strategy is on
 function cardSteps(G, B, tell) {
   const of = G.key, lad = G.lad, on = !G.rest, has = G.p.length > 0, lv = G.lv, held = { L: G.L, R: G.R };
@@ -2523,9 +2523,9 @@ function renderSum() {
 // PTO-614 (Lief, 12/27/2026: "2 x 9 day weeks - 133% boost, 17 x 4 day long weekends - 100% boost"): a press on the value shows the breaks behind it, a row a length, the longest first; the last row is the box's own
 function sumPopFill(bl = shownBreaks(), warn = $("sumpd").dataset.tip ? [$("sumpd").dataset.tip.replace(/\.$/, "")] : []) {
   const by = new Map(); for (const x of bl) { const n = x.b - x.a + 1; if (!by.has(n)) by.set(n, []); by.get(n).push(x); }
-  const tr = (name, v) => `<tr><th scope="row">${name}</th>${v.map(x => `<td>${x}</td>`).join("")}</tr>`, row = (name, l, pto) => tr(name, [pto, boost(offOf(l), pto)]);
+  const tr = (name, v) => `<tr><th scope="row">${name}</th>${v.map(x => `<td>${x}</td>`).join("")}</tr>`, row = (name, l, pto) => tr(name, [pto, offOf(l), boost(offOf(l), pto)]);   // the boost is the two figures before it, divided (Lief, 12/28/2026)
   const part = l => ptoOf(ptoDays().filter(i => l.some(x => i >= x.a && i <= x.b))), rows = [...by].sort((p, q) => q[0] - p[0]), nPart = nd(ptoOf(ptoDays()) - ptoOf(ptoDays().filter(i => PTO.has(i))));   // a part day is PTO that is in no break
-  $("sumpop-t").innerHTML = `<thead><tr><th scope="col">Breaks</th><th scope="col">PTO Used</th><th scope="col">Boost</th></tr></thead><tbody>${rows.map(([n, l]) => row(`${l.length} \u00d7 ${n}-day`, l, part(l))).join("")}${nPart ? row("Part Days", [], nPart) : ""}</tbody>`
+  $("sumpop-t").innerHTML = `<thead><tr><th scope="col">Breaks</th><th scope="col">PTO <br>Used</th><th scope="col">Days <br>Off</th><th scope="col">Boost</th></tr></thead><tbody>${rows.map(([n, l]) => row(`${l.length} \u00d7 ${n}-day`, l, part(l))).join("")}${nPart ? row("Part Days", [], nPart) : ""}</tbody>`
     + (rows.length > 1 || nPart ? `<tfoot>${row(plural(bl.length, "Break"), bl, ptoOf(ptoDays()))}</tfoot>` : "");
   $("sumpop-w").textContent = warn.length ? warn.join(". ") + "." : ""; $("sumpop-w").hidden = !warn.length; sumPopAt(); }
 function sumPopShut() { $("sumpop").hidden = true; $("sumpd").setAttribute("aria-expanded", "false"); }
