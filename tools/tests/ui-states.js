@@ -25,6 +25,13 @@ module.exports = [
   ["years-3", "a", [years(3), go("bal")]],
   ["year-menu", "a", ["#rng-b"]],
   ["custom-range", "a", [() => { startSet("2027-07-01", null, null); }, open("pro-row")]],
+  ["prorated", "a", [() => { startSet("2027-07-15", null, "2027-12-31"); document.getElementById("pro-c").click(); T.click(T.day("08/04/2027")); }]],   // PTO-622: Remaining marked as prorated
+  ["prorated-years", "a", [() => { startSet("2027-07-15", null, "2028-12-31"); document.getElementById("pro-c").click(); }, open("pro-row")]],
+  ["prorated-over", "a", [() => { startSet("2027-11-01", null, "2027-12-31"); S.bal[2027].grant = 6; document.getElementById("pro-c").click(); for (const d of [8, 9, 10]) T.click(T.day(`11/${String(d).padStart(2, "0")}/2027`)); }]],
+  ["fiscal-accruals", "a", [() => { startSet("2027-01-01", null, "2027-12-31"); S.renew = { m: 7, d: 1 }; S.bal[2026].grant = 20; ptoChanged(); }, open("accf"), "#pc-semi"]],   // PTO-634
+  ["fiscal-accruals-year", "a", [() => { startSet("2027-01-01", null, "2027-12-31"); S.renew = { m: 7, d: 1 }; document.getElementById("pc-semi").click(); }, open("pro-row")]],
+  ["christmas-observed", "a", [() => { S.bank["xmas-o"] = true; schedChanged(); document.getElementById("p-legal").scrollIntoView({ inline: "start" }); }, () => document.querySelector("#legal summary").click()]],   // PTO-636
+  ["reminder-bad-date", "a", [() => document.getElementById("p-sched").scrollIntoView({ inline: "start" }), open("ref"), { type: ["#pers-date", "02/30"] }, () => document.getElementById("pers-form").requestSubmit()]],   // PTO-635
   ["range-reset", "*", [() => { startSet("2027-02-01", null, "2027-11-30"); for (let k = 0; k < 2; k++) document.getElementById("calcdef").click(); }]],   // PTO-630: the Year box back on its first choice, no Settings In Use; pressed from here, as a pointer left on Reset Plan shows its hover box
   ["carryover", "a", [open("cof")]],
   ["accruals", "a", [open("accf"), "#pc-biweekly"]],

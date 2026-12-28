@@ -920,3 +920,5 @@ Storage: `SCN_KEY` is `pto-planner.plans.v2`, with no year in it. In memory a pl
 **v2.1.82 (PTO-614).** No percent sign is in `--f-data`: `.cmph .fig em`, the totals on the calendar picture (`planImage`) and the totals and breaks of the Detailed Plan's pages are in `--f-body`, the whole row of figures with the sign. Canvas text is not seen by rule R13 of `ui.js`.
 
 **v2.1.83 (PTO-626).** `breakCard`: `remP` is a card that is a reminder's with PTO on it (HOLD `r`, or `c` beside it, no `h`). `cardMine` no longer lists a break held by Blackout alone; page tests (`IMP`) still read those cards. `.bk.own`, tokens `--b-rem`, `--b-own`, `--bk`; `.bk.blk` and `.bkw .off` are gone.
+
+**v2.1.84 (PTO-622, PTO-634, PTO-635, PTO-636).** `S.renew` reads null only without a Custom Range; `S.pro` still also while accrued. `#pro-w` is Prorate's row in PTO Year, hidden while accrued. `PRT` is the prorated mark, `.v.prt` its figure. `mdOn(input)` puts the slash in an mm/dd field (Use by, Fiscal Start, `#pers-date`); `persValid` is gone, `useParse` reads all three.

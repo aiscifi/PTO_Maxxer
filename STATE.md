@@ -25,8 +25,7 @@ PTO-299 (Help) follows once Lief's list of 12/28/2026 is final (PTO-622, 634, 63
 ## Known gaps
 
 1. Company Holidays by state (`state_closings.tsv`) is a small model's reading of one page, checked for 2027; 2028 and 2029 are
-   computed. A state day with no event on its date shows no name in Day details. Dec 24, 2027 reads
-   "Christmas Day (observed)" where it is Christmas Eve.
+   computed. A state day with no event on its date shows no name in Day details.
 2. 2029: 81 sports dates are projected, four meteor peaks computed, the Carolinas' Christmas days by pattern, Teaching breaks
    stand-ins. The next rollover is 01/01/2028 (`docs/rollover.md`).
 3. `ui.js` checks how every state looks and reads, not what it does. No test covers the behavior of: Artwork, state days, the Events
@@ -34,5 +33,5 @@ PTO-299 (Help) follows once Lief's list of 12/28/2026 is final (PTO-622, 634, 63
 4. `layout.md`, `public-release.md`, `build.md`, `data-tables.md`, `what-it-is.md` and `competitors.md` in `docs/` date
    from chat 13; correct one when it is next touched. `data-tables.md` lists neither the `auto_*` settings nor the `holiday` rows of
    `icons.tsv`.
-5. Accrual on a fiscal year is counted by calendar year. The second icon on 10/11/2027 is cut at the edge, left on his word.
+5. The second icon on 10/11/2027 is cut at the edge, left on his word.
 6. No notice tells a visitor when the browser refuses storage; plans then last until the page closes (PTO-490, rejected).
