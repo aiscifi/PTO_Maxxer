@@ -33,7 +33,10 @@ auto_band_long	3,5
 # v0.7.62 (Lief, chat 48): a week is 7 days off or more, so it holds every weekday on any schedule (it was 6). auto_ext_weeks: Extended buys breaks of this many
 # whole Monday-to-Friday weeks first, then one fewer, down to one.
 auto_ext_weeks	3
+# PTO-410 (Lief, 12/28/2026): 2 Weeks buys the same way, from two whole weeks down, and no break longer than a Saturday to the Sunday two weeks on.
+auto_two_weeks	2
 auto_band_week	7,11
+auto_band_two	14,16
 auto_band_ext	12,23
 # PTO-155 (chat 34): the event structure. home_country: its tag on an event makes the event national; national_tops: sections whose events are
 # read as national. place_lists: lists that show an event's states beside its name. tier_from_N: the source category whose events are read as tier N; tier_list_N: the list every event of tier N is also in
