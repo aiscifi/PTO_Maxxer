@@ -2218,9 +2218,10 @@ function autoRoom(F) {
 // strategy's shape, so a week goes to Christmas or Thanksgiving before a long weekend does); these three weigh against each other
 // (PTO-410, 12/27/2026; until v2.1.54 one after the other, the spread last); a break built on an Event or Reminder day (AUTO_ON). A PTO day outside the timeframe loses
 // AUTO_OUT, and AUTO_FAR more for each month farther, and its break does not count as the strategy's shape. AUTO_MUST holds a break chosen in a first pass.
-// Long weekends: breaks made with auto_long_pto days or fewer. Weeks: breaks in the week band of days off; what is left goes to long
-// weekends. Extended (2+ Weeks in v2.1.76): three-week breaks, then two-week, then one-week (whole Monday-to-Friday weeks, up to the cap of auto_band_ext), then long weekends. 2 Weeks: the same from two weeks down, up to the cap of auto_band_two.
-// Balanced: weeks with about half the days, then long weekends. (v0.7.61: the weeks are time-balanced, and Extended is capped.)
+// The strategies' breaks are bands of days off (settings.tsv; Lief, 12/28/2026): Weekends, Weeks, 2 Weeks, Extended. Weekends: its band. Weeks: its band, and what is left goes to long
+// weekends. 2 Weeks: two whole Monday-to-Friday weeks, then any other break of its band, then weeks, then long weekends. Extended: three whole weeks, or the longest of its band where the
+// days make none, then as 2 Weeks.
+// Balanced: weeks with about half the days, then long weekends. (v0.7.61: the weeks are time-balanced.)
 // PTO-463: the carried days Auto Maxxer is to use by their date: those still unused, no more than the workdays left to take them on. None with 12/31 (they are in the days that keep), once the date has gone by, or while the year is over its balance.
 const autoSeek = (y, left, unused) => { const b = balance()[y]; if (b.day === null || b.end || left < 0 || !(unused > 0)) return 0; let n = 0; for (let i = Math.max(0, pyA(y)); i <= b.day && n < unused; i++) if (isWork(i) && !isPast(i) && (!PTO.has(i) || autoTag(i))) n += addCost(i); return RN(Math.min(unused, n)); };
 const AUTO_USE = 1e8, AUTO_SHAPE = 1e6, AUTO_OFF = 1e3, AUTO_HOL = 30, AUTO_ON = 0.5, AUTO_GAP = 500, AUTO_BAL = 3000, AUTO_COST = 1e5, AUTO_MUST = 1e11, AUTO_WK = 3e3, AUTO_LEN = 100,
@@ -2228,7 +2229,7 @@ const AUTO_USE = 1e8, AUTO_SHAPE = 1e6, AUTO_OFF = 1e3, AUTO_HOL = 30, AUTO_ON =
 function autoPlan(next) { clearTimeout(AUTOT);
   const was = { rows: holdRows() };
   autoDrop(); preBuild(); holdSync();
-  const A = S.auto, M = META.auto, B = balance(), live = pyOn(), YRS = pys(), [wlo, whi] = M.bands.week, budget = {};
+  const A = S.auto, M = META.auto, B = balance(), live = pyOn(), YRS = pys(), wlo = M.bands.week[0], budget = {};
   // PTO-463 (Lief, chat 95): the days a year has are its carried days still to use by their date (seek) and the days that keep (keep). Days to Use is set for each year (PTO-290)
   const seek = {}, keep = {};
   for (const y of YRS) { const on = live.includes(y), n = A.n[y] ?? Infinity, u = on ? autoSeek(y, B[y].left, B[y].exp - B[y].by) : 0;
@@ -2287,7 +2288,7 @@ function autoPlan(next) { clearTimeout(AUTOT);
     i = b;
   }
   AUTOCANDS = cands;
-  const isLong = c => c.days.length <= M.longPto, isWeek = c => c.total >= wlo && (!whi || c.total <= whi);
+  const inBand = (c, k) => { const [lo, hi] = M.bands[k]; return c.total >= lo && (!hi || c.total <= hi); }, isLong = c => inBand(c, "long"), isWeek = c => inBand(c, "week");
   // One pass. `shape`: the shape that is counted. `must`: what earlier passes chose. `wk`: the breaks that are time-balanced among
   // themselves (U10). `use`: every day is used (AUTO_USE a day); without it the pass counts its shape first and then spends the
   // fewest PTO days (AUTO_USE a break of the shape, AUTO_COST a day), which is how 2 Weeks and Extended buy theirs (U7).
@@ -2304,13 +2305,16 @@ function autoPlan(next) { clearTimeout(AUTOT);
   const choose = budget => { let picks;
   if (A.k === "long") picks = solve(cands, budget, isLong);
   else if (A.k === "week") picks = solve(cands, budget, isWeek, null, isWeek);
-  else if (A.k === "ext" || A.k === "two") {   // U7: as many three-week breaks as the days allow (2 Weeks starts at two-week ones), then two-week, then one-week, then long weekends
-    const cap = M.bands[A.k][1], top = A.k === "two" ? M.twoWeeks : M.extWeeks, full = c => { let n = 0; for (let k = c.a; k + 4 <= c.b; k++) if (dateOf(k).getDay() === 1) n++; return n; };   // the whole Monday-to-Friday weeks inside the break
-    const size = new Map(cands.map(c => [c, !cap || c.total <= cap ? Math.min(full(c), top) : 0])), long = c => size.get(c) > 0;
-    let must = [];
-    for (let n = top; n >= 1; n--) { must = solve(cands.filter(c => c.inn && size.get(c) === n || must.includes(c)), budget, c => size.get(c) === n, must, long, false);
-      // Extended in a year whose days make no break of three weeks: the longest one past two weeks, so that it is not the plan of 2 Weeks (PTO-410, 12/28/2026)
-      if (A.k === "ext" && n === top) for (let t = cap; t > M.bands.two[1]; t--) { const past = cands.filter(c => c.total === t && size.get(c) > 0 && c.inn && !must.some(m => m.y0 === c.y0 || m.y1 === c.y0)); if (past.length) must = solve([...past, ...must], budget, c => past.includes(c), must, long, false); } }
+  else if (A.k === "ext" || A.k === "two") {   // U7: the longest breaks first
+    const full = c => { let n = 0; for (let k = c.a; k + 4 <= c.b; k++) if (dateOf(k).getDay() === 1) n++; return n; };   // the whole Monday-to-Friday weeks inside the break
+    const long = c => c.total >= wlo, isTwo = c => inBand(c, "two"), isExt = c => inBand(c, "ext"); let must = [];
+    const buy = l => { const on = new Set(l.filter(c => c.inn)); if (on.size) must = solve(cands.filter(c => on.has(c) || must.includes(c)), budget, c => on.has(c), must, long, false); };   // as many of them as the days allow, for the fewest days
+    if (A.k === "ext") { buy(cands.filter(c => isExt(c) && full(c) >= M.extWeeks));
+      // a year whose days make no break of three weeks: the longest one of Extended's band, so that it is not the plan of 2 Weeks (PTO-410, 12/28/2026)
+      // (a later version takes any of the band: the longest ones are too few to give one not shown yet)
+      if (reuse) buy(cands.filter(c => isExt(c) && !must.some(m => m.y0 === c.y0 || m.y1 === c.y0)));
+      else for (const t of [...new Set(cands.filter(isExt).map(c => c.total))].sort((x, y) => y - x)) buy(cands.filter(c => c.total === t && !must.some(m => m.y0 === c.y0 || m.y1 === c.y0))); }
+    buy(cands.filter(c => isTwo(c) && full(c) >= M.twoWeeks)); buy(cands.filter(isTwo)); buy(cands.filter(isWeek));   // two whole weeks before a shorter break of the band
     picks = solve(cands, budget, isLong, must);
   } else {   // Balanced: weeks with about half the days of each year, then long weekends with the rest
     const half = {}; for (const y of YRS) { const n = Math.floor(budget[y] + 1e-6); half[y] = Math.min(n, Math.round(n / 2 / M.balWeek) * M.balWeek); }
@@ -2362,8 +2366,9 @@ function autoPlan(next) { clearTimeout(AUTOT);
 function buildAuto() {
   const st = $("au-strat"), n = $("au-ns");
   for (const [k, label] of AUTO_K) { const b = document.createElement("button"); b.type = "button"; b.dataset.k = k; b.textContent = label;
-    const M = META.auto, [lo, hi] = M.bands.week; b.title = k === "bal" ? "About half your days in weeks, the rest in long weekends" : k === "long" ? `Breaks made with ${M.longPto === 1 ? "one PTO day" : "1 to " + M.longPto + " PTO days"}, at the holidays first`
-      : k === "week" ? `Prefers breaks of ${lo} to ${hi} days off; days left over go to long weekends` : k === "two" ? "Two-week breaks first, then one week; days left over go to long weekends" : "Breaks of three weeks first, or as close as your days allow; days left over go to shorter breaks";
+    const [lo, hi] = META.auto.bands[k] || [], rest = "; days left over go to long weekends";   // the bands of days off, settings.tsv (PTO-410, Lief, 12/28/2026)
+    b.title = k === "bal" ? "About half your days in weeks, the rest in long weekends" : k === "long" ? `Breaks of ${lo} to ${hi} days off, at the holidays first` : k === "week" ? `Breaks of ${lo} to ${hi} days off first${rest}`
+      : k === "two" ? `Breaks of ${lo} to ${hi} days off first, then weeks${rest}` : `Breaks of ${lo} or more days off first, then shorter ones${rest}`;
     b.dataset.t = b.title; b.addEventListener("click", ev => { const p = ev.currentTarget; p.blur();
       if (p.getAttribute("aria-pressed") === "true") { autoUndo(); return; }   // PTO-284 (Lief, chat 62): deselecting the picked pill is Reset
       autoGo(k); }); st.appendChild(b); }   // PTO-278 (Lief, chat 61): a pill runs Auto-plan
