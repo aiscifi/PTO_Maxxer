@@ -1709,7 +1709,7 @@ body.basic:not(.multi) #yr-nm { display: none; } body.basic:not(.multi) .yr .tlh
       </details>
       <!-- PTO-388 (Lief, chat 84): out of PTO Days into a box of its own; each figure's label under it -->
       <details class="panel" id="p-calc" open>
-        <summary><h2 class="ph"><span class="pht" data-tip="The days off in the breaks your PTO joins, over the PTO days used: 10 PTO days in breaks of 34 days off are a 340% boost. Press the figure to see the breaks behind it. HR Request and Detailed Plan open the plan to copy or print."><span id="h-calc">PTO Boost</span></span><span class="sctl phr"><button type="button" class="sdef" id="calcdef" title="Reset Plan: put every value of this Cal back to its default (the dates shown, the other Cals and the theme stay)">Reset Plan</button></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht" data-tip="The days off in the breaks your PTO joins, over the PTO days used: 10 PTO days in breaks of 34 days off are a 340% boost. Press the figure to see the breaks behind it. HR Request and Detailed Plan open the plan to copy or print."><span id="h-calc">PTO Boost</span></span><span class="sctl phr"><button type="button" class="sdef" id="calcdef" title="Reset Plan: put every value of this Cal back to its default (the dates shown too; the other Cals and the theme stay)">Reset Plan</button></span></h2></summary>
         <button type="button" class="sumline sumbtn" id="sumpd" aria-haspopup="true" aria-expanded="false" aria-controls="sumpop"></button>   <!-- PTO-320 (Lief, chat 68): the summary of PTO Request Details. PTO-614 (Lief, 12/28/2026): one value, and a press shows the breaks behind it (#sumpop); not clickable from PTO-414 (chat 87) until v2.1.67. The pills open Detailed Plan (Event Plan until v2.0.37) and HR Request (a click opened Event Plan until v2.0.q) -->
         <div class="pkgs calcp" role="group" aria-label="Print"><button type="button" id="calc-hr" aria-haspopup="dialog" title="The request to send HR, to copy or print">HR Request</button><button type="button" id="calc-me" aria-haspopup="dialog" title="Each break: its dates, its PTO days and its events, to copy or print">Detailed Plan</button></div>   <!-- PTO-400 (Lief, chat 87): out of the Print menu -->
       </details>
@@ -1842,9 +1842,9 @@ body.basic:not(.multi) #yr-nm { display: none; } body.basic:not(.multi) .yr .tlh
 <dialog class="win wn" id="rallwin" aria-labelledby="rallwin-h" aria-describedby="rall-t">
   <div class="win-h"><h2 id="rallwin-h">Reset All Plans</h2><button class="win-x" type="button" aria-label="Close">×</button></div>
   <div class="win-b" id="rall-t">
-        <p class="opens">All four plans go back to their defaults: PTO days, settings, holidays, events, reminders and names.</p>
+        <p class="opens">All four plans go back to their defaults: PTO days, settings, holidays, events, reminders, names and the dates shown.</p>
         <p class="opens"><b id="rall-in"></b></p>
-        <p class="opens">The dates shown and the theme stay. This cannot be undone. To keep a copy, choose Save in the menu first.</p>
+        <p class="opens">The theme stays. This cannot be undone. To keep a copy, choose Save in the menu first.</p>
   </div>
   <div class="win-f rallf"><button type="button" class="btn" id="rall-no" autofocus>Cancel</button><button type="button" class="btn warn" id="rall-ok">Reset All Plans</button></div>
 </dialog>

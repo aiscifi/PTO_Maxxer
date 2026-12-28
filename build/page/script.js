@@ -1576,7 +1576,7 @@ function dayPick(i, gh) { selDay = i; HLB = null; tlCand();   // a day pressed, 
 // by a quiet notice beside the toggle (advUsed). Basic shows the window's first year alone: the years Calendar View had are put back on leaving it (BAS). Auto Maxxer's strategies
 // move into a box of their own in the settings row (#p-amx, #amx-b) and back; their day count is not shown, all days unless Advanced set another. The left pane, the Timeline, Year and Compare are Advanced.
 const MODE_KEY = "pto-planner.mode.v1"; let BASIC = false; const BAS = { ys: null, yf: null };
-const ADV = [["week2", "Shifts"], ["rot", "Shifts"], ["carry", "Carryover"], ["useBy", "Carryover"], ["pin", "Accruals"], ["hrs", "Hours"], ["part", "Hours"], ["hunit", "Hours"], ["start", "Year"], ["pro", "Prorate PTO"], ["hand", "Carryover"], ["renew", "PTO renewal date"],
+const ADV = [["week2", "Shifts"], ["rot", "Shifts"], ["carry", "Carryover"], ["useBy", "Carryover"], ["pin", "Accruals"], ["hrs", "Hours"], ["part", "Hours"], ["hunit", "Hours"], ["start", "Custom Range"], ["pro", "Prorate PTO"], ["hand", "Carryover"], ["renew", "PTO renewal date"],
   ["mand", "Blackout"], ["pre", "Pre-approved PTO"], ["pers", "Reminders"], ["cal.st", "State holidays"], ["cal.sd", "State holidays"], ["cal.leaf", "Events"], ["cal.ev", "Events"], ["cal.uh", "Events"], ["cal.uc", "Events"], ["auto.n", "Auto Maxxer's day count"], ["auto.w", "Auto Maxxer's timeframe"], ["away", "Released cards"]];
 function advUsed() { if (!SCN_DEFAULT) return []; const d = JSON.parse(SCN_DEFAULT), n = snapshot(), at = (o, k) => k.split(".").reduce((v, q) => v == null ? v : v[q], o), out = [];
   for (const [k, w] of ADV) if (JSON.stringify(at(n, k) ?? null) !== JSON.stringify(at(d, k) ?? null) && !out.includes(w)) out.push(w); return out; }
@@ -3971,14 +3971,16 @@ $("pr-pl").addEventListener("click", ev => {
 });
 $("scn-copy").addEventListener("click", () => scnArm(!SCN.arm));
 // PTO-393 (Lief, chat 84), PTO-617 (Lief, chat 117): Reset Plan (Reset All until v2.1.50) on PTO Boost's title line puts every value in the tool back as the page opens: the plan
-// showing takes the defaults. The dates the calendar shows stay as they are, a Custom Range too (PTO-608, Lief, chat 115; the first year
-// until v2.1.45), as do the other plans and the theme. A second press confirms, as PTO Days' Reset; only one of the Resets is armed at a time.
+// showing takes the defaults. PTO-630 (Lief, 12/28/2026): the Year box goes back to its first choice too, a Custom Range with it, in Basic and in Advanced (kept from v2.1.46
+// to v2.1.74, PTO-608). The other plans and the theme stay. A second press confirms, as PTO Days' Reset; only one of the Resets is armed at a time.
 $("calcdef").addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); const c = ev.currentTarget;
   if (!c.dataset.arm) { disarmSugClr(); c.dataset.arm = 1; c.textContent = "Confirm"; c.setAttribute("aria-label", "Confirm putting every value back to its default"); c.t = setTimeout(disarmSugClr, 6000); return; }
-  disarmSugClr(); const start = { ...S.start }; SCN.list[SCN.cur].data = null; SCN.list[SCN.cur].name = null; applyScenario(start.d ? { ...JSON.parse(SCN_DEFAULT), start } : null, true); scnKeep(); });
-// PTO-613 (Lief, chat 115): Reset All Plans (the menu, after its window): the four plans as the page opens, names too, the first one on alone. The dates shown stay, as with Reset Plan (PTO-608), and the theme
-function scnResetAll() { clearTimeout(scnT); if (SCN.arm) scnArm(false); const start = { ...S.start }; SCN.list.forEach(L => { L.name = L.data = L.sum = null; }); SCN.cur = 0; SCN.on = new Set([0]); TL.stay = TLON;
-  applyScenario(start.d ? { ...JSON.parse(SCN_DEFAULT), start } : null, true); const L = SCN.list[0], d = snapshot(); if (JSON.stringify(d) !== SCN_DEFAULT) { L.data = d; L.sum = planSum(); }
+  disarmSugClr(); SCN.list[SCN.cur].data = null; SCN.list[SCN.cur].name = null; scnClear(); scnKeep(); });
+// The plan on screen as the page opens, on its first year; the view keeps its place where the dates shown do not change. BAS: the years Advanced had are not brought back
+function scnClear() { const y = Y0(), same = ST === null && YS.size === 1 && YS.has(y); YS.clear(); YS.add(y); if (BAS.ys) { BAS.ys = [y]; for (const k in BAS.yf) BAS.yf[k] = [y]; }
+  TL.stay = TLON && same; applyScenario(null, true); rngKeep(); if (!same) calTop(); }
+// PTO-613 (Lief, chat 115): Reset All Plans (the menu, after its window): the four plans as the page opens, names too, the first one on alone, and the Year box with them, as with Reset Plan (PTO-630). The theme stays
+function scnResetAll() { clearTimeout(scnT); if (SCN.arm) scnArm(false); SCN.list.forEach(L => { L.name = L.data = L.sum = null; }); SCN.cur = 0; SCN.on = new Set([0]); scnClear();
   scnMulti(); SCN.last = scnMine(); try { localStorage.setItem(SCN_KEY, scnSerial()); } catch (e) {} }   // not scnWrite: it would take the other plans back from storage
 document.addEventListener("click", ev => { if (SCN.arm && !ev.target.closest("#pr-pl")) scnArm(false); });
 document.addEventListener("keydown", ev => { if (ev.key === "Escape") { if (SCN.arm) scnArm(false); } });

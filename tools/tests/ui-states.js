@@ -22,6 +22,7 @@ module.exports = [
   ["years-3", "a", [years(3), go("bal")]],
   ["year-menu", "a", ["#rng-b"]],
   ["custom-range", "a", [() => { startSet("2027-07-01", null, null); }, open("pro-row")]],
+  ["range-reset", "*", [() => { startSet("2027-02-01", null, "2027-11-30"); for (let k = 0; k < 2; k++) document.getElementById("calcdef").click(); }]],   // PTO-630: the Year box back on its first choice, no Settings In Use; pressed from here, as a pointer left on Reset Plan shows its hover box
   ["carryover", "a", [open("cof")]],
   ["accruals", "a", [open("accf"), "#pc-biweekly"]],
   ["hours", "a", [open("hrf"), "#hr-on", go("bal")]],

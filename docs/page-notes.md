@@ -889,6 +889,8 @@ Storage: `SCN_KEY` is `pto-planner.plans.v2`, with no year in it. In memory a pl
 
 **v2.1.65 (PTO-626).** The click that shows a break on the calendar is on the card (`breakCard`), not on `.ttl`; a control added to a card is a `button`, `input`, `select`, `label` or `a`, or it would do both. `ui-states.js` can `{ hover }` (`ui-lib.js`; skipped on a phone).
 
+**v2.1.75 (PTO-630).** `scnClear()` is what both Resets run: the defaults, the Year box on `Y0()` (`RNG_KEY` too) and the years kept for Advanced (`BAS`); the view moves only where the dates shown change. `start` in `ADV` reads Custom Range.
+
 **v2.1.74 (PTO-626).** `#optbar` keeps to one line (50px) from 901px up, down to a pane of 420px: container queries at 960, 860 (the `em` "Cal " goes), 800, 700, 620 (a renamed Cal by its `data-l`; above it a long name, `.calw.nmd`, gives way), 560 (no day) and 470. `dayHead()` writes `#tl-date`, the year in an `em`. While Copy to waits (`body.arming`), `#pr-s` floats under the row up to 960px.
 
 **v2.1.72 (PTO-626).** The two tabs are drawn as `.prv .vtog` (180px wide; the box's width since v2.1.73); they stay `role="tab"` with `aria-selected`, since they switch panes. The Cal row's height until v2.1.74: 50px at 1440, 80px from 1200 to 1366, 120px at 1024 and 1100.
