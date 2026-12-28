@@ -9,7 +9,7 @@ One at a time in `build/page/`; `orient` shows which row is in progress.
 
 1. PTO-607: shared breaks of several Cals, on the branch `pto-607`; it joins the page only after his review.
 
-PTO-299 (Help) follows once Lief's list of 12/28/2026 is final (PTO-622, 634, 635, 636 and the theme images).
+PTO-299 (Help) follows once Lief's list of 12/28/2026 is final (PTO-637 to 639).
 
 ## Held on his word
 
