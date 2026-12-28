@@ -1058,6 +1058,9 @@ body.art :is(.views, .strip details[open] > .drop, .strip .tabft .folds3 > detai
    the settings boxes let it through (a_panel, 72%); the menu, windows and floating lists keep their paper */
 body.art::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--paper) var(--art) var(--artpos, center) / cover no-repeat; }
 body.art .main { background: transparent; }
+body.art .bk { background-color: color-mix(in srgb, var(--surface) var(--a-panel, 72%), transparent); }   /* PTO-637 (Lief, 12/28/2026): the Planner's cards let the picture through as the settings boxes do, so it reads as one picture across the window */
+@media (min-width: 901px) { body.art :is(.optbar, .ltabs) { background-color: color-mix(in srgb, var(--panel) var(--a-panel, 72%), transparent); } }   /* and the two rows over the panes; on a phone they stand over what scrolls */
+body.art #p-cats { background-color: var(--panel); } body.art .pane > .search[data-g="events"] { background-color: var(--panel); box-shadow: 0 -8px 0 0 var(--panel); }   /* what is pinned in Events needs whole paper, so its box has it too and no patch shows */
 body.art .panel { background-color: color-mix(in srgb, var(--panel) var(--a-panel, 72%), transparent); }
 /* PTO-579 (Lief, chat 112): a theme's portrait picture (themes.tsv pimg, pposition) while the window is taller than wide (phones, a tall window); without one, the landscape picture cropped */
 body.art.artp::before { background-image: var(--artp); background-position: var(--artpp, center); }
@@ -1077,16 +1080,16 @@ body.art #tlsec, body.art #tl-view, body.art .tlmh { background: transparent; } 
 @media screen { body.yron .czw { position: absolute; top: 8px; right: 4px; } body.yron #yrsec .tlh { padding-right: 92px; } } @media (max-width: 900px) { body.basic .czw { display: none; } }
 @media print { .czw { display: none; } }
 #year .month.zc h3 { padding-right: 78px; }   /* PTO-565 (Lief, chat 107): the month under the zoom - + (top right) moves its count clear of the buttons; it showed between them */
-/* PTO-528 (Lief, chat 104): Artwork, left of the Legend while a theme shows: the print at full strength (themes.tsv full), fixed over the calendar's pane at its size
-   (artOpen sets the box from .main), contained on the theme's paper, its title and credit under it; a click, Esc, the close button or a scroll shuts it */
+/* PTO-528 (Lief, chat 104): Image, left of the Legend while a theme shows: the print at full strength (themes.tsv full), its title and credit on a band at the foot;
+   a click, Esc or the close button shuts it. PTO-637 (Lief, 12/28/2026): over the whole window, header and settings boxes included (over the calendar's pane until v2.1.83) */
 body:not(.art) #art-b { display: none; }
-/* PTO-568 (Lief, chat 109, option a): Artwork fades the print up to full strength over the calendar pane, in its place and framing,
-   and a click or Esc fades it back (1s each way, none under reduced motion). A panel over the pane, the whole print inside it, until v2.1.w */
-.artv { position: fixed; z-index: 50; overflow: hidden; background: var(--paper); opacity: 0; transition: opacity 1s ease; cursor: zoom-out; } .artv.on { opacity: 1; } .artv[hidden] { display: none; }
+/* PTO-568 (Lief, chat 109, option a), PTO-637: it fades up in 1.6s once the print has loaded, and back in 1s; none under reduced motion */
+#art-b[aria-busy="true"] { cursor: progress; }
+.artv { position: fixed; inset: 0; z-index: 210; overflow: hidden; background: var(--paper); opacity: 0; transition: opacity 1s ease; cursor: zoom-out; } .artv.on { opacity: 1; transition-duration: 1.6s; } .artv[hidden] { display: none; }
 @media (prefers-reduced-motion: reduce) { .artv { transition: none; } }
-/* PTO-581 (Lief, chat 112): Image shows the whole print across the pane's width, scrolling inside it when the print is taller than the pane (centered when shorter); the scroll stays in the box */
-.artsc { position: absolute; inset: 0; overflow: auto; overscroll-behavior: contain; display: flex; flex-direction: column; } .artsc img { display: block; flex: none; width: 100%; height: auto; margin: auto 0; padding-bottom: 36px; box-sizing: content-box; } .artc { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 8px 48px 8px 14px; font-size: 13px; color: var(--muted); background: color-mix(in srgb, var(--panel) 85%, transparent); } .artc b { color: var(--ink); margin-right: 8px; }
-.artx { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; padding: 0; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font-size: 18px; line-height: 1; cursor: pointer; }
+/* PTO-637: the print covers the window whatever the shape of either (artFit sets its size), and what runs past an edge is a scroll away (PTO-581: the whole print can be seen) */
+.artsc { position: absolute; inset: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: none; } .artsc::-webkit-scrollbar { display: none; } .artsc img { display: block; max-width: none; } .artc { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 8px 14px calc(8px + env(safe-area-inset-bottom)); font-size: 13px; color: var(--muted); background: color-mix(in srgb, var(--panel) 92%, transparent); } .artc b { color: var(--ink); margin-right: 8px; }
+.artx { position: absolute; top: calc(12px + env(safe-area-inset-top)); right: 12px; width: 36px; height: 36px; padding: 0; border: 1.5px solid var(--surface); border-radius: 999px; background: var(--ink); color: var(--surface); font-size: 18px; line-height: 1; cursor: pointer; }
 @media print { .artv { display: none; } }
 .thp .thg { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px; margin: 8px 0 10px; }
 .thp .thg button { display: flex; flex-direction: column; gap: 3px; text-align: left; padding: 6px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--ink); font: 500 13px var(--f-body); cursor: pointer; }
@@ -1765,8 +1768,6 @@ body.basic:not(.multi) #yr-nm { display: none; } body.basic:not(.multi) .yr .tlh
     <!-- PTO-597 (Lief, chat 114): the Cal row, over the calendar and the Timeline (Advanced, from 901px; rowPlace() fills it, and moves the Cals to #cal-pl or #tl-pl elsewhere) -->
     <div class="optbar" id="optbar" role="group" aria-label="View and Cals"><div class="prw"><div class="prv" id="pr-v"></div><div class="prp" id="pr-w"><div class="prp" id="pr-pl" role="group" aria-label="Cals shown"><button type="button" class="prc" id="scn-copy"><span class="sw-a">Copy<em> to…</em></span><span class="sw-b" aria-hidden="true">Cancel</span></button><span class="prs" id="pr-s" role="status"></span></div></div><div class="prd" id="pr-d"></div><div class="prz" id="pr-z"></div></div></div>
     <main class="main">
-      <!-- PTO-528 (Lief, chat 104): the theme's print at full strength over the calendar's pane, at the pane's size -->
-      <div class="artv" id="artv" role="dialog" aria-label="Image" hidden><div class="artsc" id="artv-s"><img id="artv-i" alt=""></div><p class="artc"><b id="artv-t"></b><span id="artv-c"></span></p><button type="button" class="artx" id="artv-x" aria-label="Close the artwork" title="Close (Esc)">&times;</button></div>
       <!-- PTO-312 (Lief, chat 104): the calendar's zoom, - and + as the Timeline's, at the pane's upper right: Month, Months and Year (Month and Months in Basic) -->
       <div id="cal-pl"></div>
       <div class="cmph" id="cmph" hidden></div>   <!-- PTO-592 (Lief, chat 113): with several Cals on, their figures above the calendar -->
@@ -1879,6 +1880,8 @@ body.basic:not(.multi) #yr-nm { display: none; } body.basic:not(.multi) .yr .tlh
   </div>
 </dialog>
 <!-- PTO-048 (Lief, chat 90): the year as a line that scrolls sideways (pattern 46) -->
+<!-- PTO-528, PTO-637: the theme's print at full strength, over the whole window -->
+<div class="artv" id="artv" role="dialog" aria-modal="true" aria-label="Image" hidden><div class="artsc" id="artv-s"><img id="artv-i" alt=""></div><p class="artc"><b id="artv-t"></b><span id="artv-c"></span></p><button type="button" class="artx" id="artv-x" aria-label="Close the image" title="Close (Esc)">&times;</button></div>
 <!-- PTO-032 (chat 73): jsPDF (build/vendor; 4.2.1 since PTO-492, chat 99, 2.5.1 before), inert text until a PDF is made (loadPdfLib). -->
 <script type="text/plain" id="lib-jspdf">/*JSPDF*/</script>
 <script>

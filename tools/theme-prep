@@ -7,6 +7,7 @@
   tools/theme-prep full <id>     Image's picture alone, at full_width, the other files left as they are (rebuild no included)
   tools/theme-prep derive <id> [--write]   print (or write into the row) the color columns for themes.tsv, worked out from the row's paper by the mode's reference
                                  (light: Hiroshige's row; dark: the page's dark palette), to paste and then adjust by eye
+  tools/theme-prep panel [id]    how much paper the settings boxes and cards keep over the picture (a_panel), one theme or all (PTO-637)
   tools/theme-prep thumb [id]    remake the tile's thumbnail (200px, from the saved picture or print), one theme or all
   tools/theme-prep check [id]    contrast of every theme's text on its paper (fails under 4.5:1, WCAG AA) and of its text on
                                  the faded picture and of muted text on a settings box over it (PTO-584) (reported, not failed: a judgment
@@ -173,7 +174,7 @@ def save_full(P, T, src):
 
 def full(tid):
     P, T = row('theme_prep.tsv', tid), row('themes.tsv', tid)
-    src = cropped(load(fetch(P['source'])), '' if P['rebuild'] == 'no' else P['crop'])   # Hiroshige's print is its whole sheet; its crop is the picture's
+    src = cropped(load(fetch(P['source'])), P['crop'])   # PTO-637: Hiroshige's too, so its sheet's margin does not show at the edge of the screen
     save_full(P, T, src)
     print(f"{T['full']:32} {os.path.getsize(os.path.join(SRC, T['full'])) // 1024} KB  {min(int(P['full_width']), src.width)}px")
 
@@ -317,14 +318,48 @@ def check(only=None, quiet=False):
     return errs
 
 
+PANEL_MIN, PANEL_TEXT = 50, 4.6
+
+
+def panel(tid):
+    """PTO-637 (Lief, 12/28/2026: every theme's picture is full screen): a_panel, the least paper (50% or more) a settings box or a Planner card
+    may have while muted text on it stays at 4.6:1 over the worst spot of the picture, landscape or portrait"""
+    import numpy as np
+    from PIL import Image
+    T = row('themes.tsv', tid)
+    muted, worst = hexrgb(T['muted'] or PAGE_MUTED[T['mode']]), []
+    for k in ('img', 'pimg'):
+        if T.get(k):
+            a = np.asarray(Image.open(os.path.join(SRC, T[k])).convert('RGB').resize((400, 260))).reshape(-1, 3)[::7]
+            L = [lum(tuple(p)) for p in a]
+            worst.append(tuple(float(v) for v in a[int(np.argmin(L) if T['mode'] == 'light' else np.argmax(L))]))
+    grounds = [hexrgb(T['panel']), hexrgb(T['surface'])]
+    ap = next(n for n in range(PANEL_MIN, 101) if n == 100 or min(contrast(muted, tuple(n / 100 * c + (1 - n / 100) * w for c, w in zip(g, q))) for g in grounds for q in worst) >= PANEL_TEXT)
+    path = os.path.join(SRC, 'themes.tsv')
+    with open(path, encoding='utf-8', newline='') as f:
+        lines = f.read().split('\n')
+    col = lines[0].split('\t').index('a_panel')
+    for i, line in enumerate(lines):
+        c = line.split('\t')
+        if c[0] == tid:
+            c[col] = f'{ap}%'
+            lines[i] = '\t'.join(c)
+    with open(path, 'w', encoding='utf-8', newline='') as f:
+        f.write('\n'.join(lines))
+    print(f'{tid:12} a_panel {ap}%')
+
+
 if __name__ == '__main__':
     a = sys.argv[1:]
-    if not a or a[0] not in ('prep', 'portrait', 'full', 'derive', 'check', 'thumb'):
+    if not a or a[0] not in ('prep', 'portrait', 'full', 'derive', 'check', 'thumb', 'panel'):
         sys.exit(__doc__)
     if a[0] in ('prep', 'portrait'):
         prep(a[1], a[0] == 'portrait')
     elif a[0] == 'full':
         full(a[1])
+    elif a[0] == 'panel':
+        for t in ([a[1]] if len(a) > 1 else [r['id'] for r in rows('themes.tsv')]):
+            panel(t)
     elif a[0] == 'thumb':
         for t in ([a[1]] if len(a) > 1 else [r['id'] for r in rows('themes.tsv')]):
             thumb(t)

@@ -922,3 +922,5 @@ Storage: `SCN_KEY` is `pto-planner.plans.v2`, with no year in it. In memory a pl
 **v2.1.83 (PTO-626).** `breakCard`: `remP` is a card that is a reminder's with PTO on it (HOLD `r`, or `c` beside it, no `h`). `cardMine` no longer lists a break held by Blackout alone; page tests (`IMP`) still read those cards. `.bk.own`, tokens `--b-rem`, `--b-own`, `--bk`; `.bk.blk` and `.bkw .off` are gone.
 
 **v2.1.84 (PTO-622, PTO-634, PTO-635, PTO-636).** `S.renew` reads null only without a Custom Range; `S.pro` still also while accrued. `#pro-w` is Prorate's row in PTO Year, hidden while accrued. `PRT` is the prorated mark, `.v.prt` its figure. `mdOn(input)` puts the slash in an mm/dd field (Use by, Fiscal Start, `#pers-date`); `persValid` is gone, `useParse` reads all three.
+
+**v2.1.85 (PTO-637).** `#artv` is a child of the body, over everything (z-index 210). `artOpen` waits for the print (`decode`; `#art-b` is `aria-busy` meanwhile), then `artFit` sizes `#artv-i` to cover the window at the theme's position. `ui.js` takes `#artv.on` as the top layer, as an open dialog; the state is `image`.

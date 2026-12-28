@@ -3449,16 +3449,27 @@ addEventListener("resize", artTall);
 function setArt(id, keep = true) { ART.t = (META.themes || []).find(t => t.id === id) || null; ART.pal = !ART.t && PALS.some(p => p.id === id) ? id : null; ART.id = ART.t || ART.pal ? id : null;
   if (ART.t && (ART.t.mode === "dark") !== isDark()) { ROOT.dataset.theme = ART.t.mode; paintTheme(); }
   paintArt(); if (keep) try { localStorage.setItem(ART_KEY, ART.id || ""); } catch (e) {} }
-// PTO-528 (Lief, chat 104): Artwork: the theme's print at full strength, fixed over the calendar's pane at its size; shut by a click, Esc, the close button, a scroll, or the theme going
-function artOpen() { if (!artOn() || !ART.t.full) return; const m = document.querySelector(".main"), q = m.getBoundingClientRect(), v = $("artv");   // PTO-568 (Lief, chat 109): the print at full strength (the full file), faded up in the background's framing
-  clearTimeout(artOpen.t); Object.assign(v.style, { left: q.left + "px", top: q.top + "px", width: q.width + "px", height: q.height + "px", borderRadius: getComputedStyle(m).borderRadius });
-  const im = $("artv-i"); if (im.dataset.id !== ART.t.id) { im.src = THEME_DIR + ART.t.full; im.dataset.id = ART.t.id; } $("artv-s").scrollTop = 0; $("artv-t").textContent = ART.t.title || ART.t.caption; $("artv-c").textContent = `${ART.t.credit}. ${ART.t.license}.`;
-  v.hidden = false; void v.offsetWidth; v.classList.add("on"); $("art-b").setAttribute("aria-expanded", "true"); $("artv-x").focus(); }
-function artShut() { const v = $("artv"); if (v.hidden || !v.classList.contains("on")) return; v.classList.remove("on"); $("art-b").setAttribute("aria-expanded", "false");
+// PTO-528 (Lief, chat 104): Image: the theme's print at full strength; shut by a click, Esc, the close button, or the theme going
+// PTO-637 (Lief, 12/28/2026): over the whole window. The print is sized to cover it, opens at the theme's position, and scrolls to the rest; the fade starts when the print has loaded
+function artFit() { const im = $("artv-i"), s = $("artv-s"), W = s.clientWidth, H = s.clientHeight; if (!im.naturalWidth || !ART.t) return;
+  const k = Math.max(W / im.naturalWidth, H / im.naturalHeight), w = Math.ceil(im.naturalWidth * k), h = Math.ceil(im.naturalHeight * k);
+  im.style.width = w + "px"; im.style.height = h + "px";
+  const [x, y] = ((H > W && ART.t.pposition) || ART.t.position || "center").split(" ").map(v => v === "center" ? .5 : parseFloat(v) / 100); s.scrollLeft = (w - W) * x; s.scrollTop = (h - H) * (y ?? .5); }
+function artOpen() { if (!artOn() || !ART.t.full) return; const v = $("artv"), im = $("artv-i"), b = $("art-b"), id = ART.t.id, n = artOpen.n = (artOpen.n || 0) + 1;
+  clearTimeout(artOpen.t); if (im.dataset.id !== id) { im.src = THEME_DIR + ART.t.full; im.dataset.id = id; }
+  $("artv-t").textContent = ART.t.title || ART.t.caption; $("artv-c").textContent = `${ART.t.credit}. ${ART.t.license}.`; b.setAttribute("aria-busy", "true");
+  im.decode().catch(() => {}).then(() => { if (n !== artOpen.n) return; b.removeAttribute("aria-busy");
+    if (!artOn() || ART.t.id !== id) return; if (!im.naturalWidth) { delete im.dataset.id; return; }   // it did not load: the next click asks again
+    v.hidden = false; artFit(); void v.offsetWidth; v.classList.add("on"); b.setAttribute("aria-expanded", "true"); $("artv-x").focus({ preventScroll: true }); }); }
+function artShut() { const v = $("artv"); artOpen.n = (artOpen.n || 0) + 1; $("art-b").removeAttribute("aria-busy"); if (v.hidden || !v.classList.contains("on")) return; v.classList.remove("on"); $("art-b").setAttribute("aria-expanded", "false");
+  if (v.contains(document.activeElement) || document.activeElement === document.body) $("art-b").focus({ preventScroll: true });
   clearTimeout(artOpen.t); artOpen.t = setTimeout(() => { if (!v.classList.contains("on")) v.hidden = true; }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1000); }
 $("art-b").addEventListener("click", artOpen); $("artv").addEventListener("click", artShut);
-document.addEventListener("keydown", ev => { if (ev.key === "Escape" && $("artv").classList.contains("on")) { ev.preventDefault(); artShut(); $("art-b").focus(); } });
-addEventListener("scroll", artShut, { passive: true }); addEventListener("resize", artShut);
+document.addEventListener("keydown", ev => { if (!$("artv").classList.contains("on")) return;
+  if (ev.key === "Escape") { ev.preventDefault(); artShut(); } else if (ev.key === "Tab") { ev.preventDefault(); $("artv-x").focus(); }
+  else if (/^Arrow/.test(ev.key)) { ev.preventDefault(); const d = { Left: [-80, 0], Right: [80, 0], Up: [0, -80], Down: [0, 80] }[ev.key.slice(5)]; $("artv-s").scrollBy(...d); } });
+$("artv-s").addEventListener("wheel", ev => { const s = $("artv-s"); if (s.scrollHeight <= s.clientHeight && s.scrollWidth > s.clientWidth && ev.deltaY) { ev.preventDefault(); s.scrollLeft += ev.deltaY; } }, { passive: false });   // a print wider than the window: the wheel moves it sideways
+addEventListener("resize", () => { if ($("artv").classList.contains("on")) artFit(); });
 // PTO-312 (Lief, chat 104): a tile is the name alone, no second line. PTO-535 (Lief, chat 105): the themes under Light and Dark. PTO-541 (chat 105): each opens
 // with its Default (no theme, that mode), offered always; choosing it clears the theme and sets the mode
 const thTile = t => `<button type="button" role="radio" data-id="${esc(t.id)}" aria-checked="false"><i style="background-image:url('${t.thumb}')"></i>${esc(t.name)}</button>`;
