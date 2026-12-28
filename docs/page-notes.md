@@ -906,3 +906,5 @@ Storage: `SCN_KEY` is `pto-planner.plans.v2`, with no year in it. In memory a pl
 **v2.1.67 (PTO-626).** `.bkw` is a card's band: its `b` has `.aut` only where Auto Maxxer placed a day; `.free`, `.blk` and `.rem` on `.bk` set `--band`. `renderImp(l)` takes the breaks the switch would add. `cardSeek(g)` brings a card into view with the outline (`tlCard` and the switch). `--fk`, the share of the break color in Auto Maxxer's green, is on `:root`. The knobs' travel is 11px in from each end of a bar (`frameShow`, `at`, `.auh`, the range's 22px thumb).
 
 **v2.1.76 (PTO-410).** `AUTO_K` is the order of the strategies, for the pills and the thermometer (`AUTO_SL` follows it). Keys kept with a plan: `long`, `week`, `bal`, `two` (new), `ext` (2+ Weeks; Extended until v2.1.75), so an older plan opens on the same strategy. `META.auto.twoWeeks` and `bands.two` come from settings.tsv.
+
+**v2.1.77 (PTO-410).** The label of `ext` is Extended again; 2+ Weeks is in the old names of `ui.js`.
