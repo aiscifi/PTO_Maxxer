@@ -777,8 +777,8 @@ body:not(.xp) .day.part .ics, body:not(.xp) .day.part .pbag { display: none; }
 @media print { .hrpop, .sumpop { display: none; } }
 /* PTO-614 (Lief, 12/27/2026): the breaks behind PTO Boost, a row a length; the Hours window's surface */
 .sumpop { position: fixed; z-index: 60; box-sizing: border-box; max-width: calc(100vw - 16px); max-height: calc(100vh - 16px); overflow-y: auto; padding: 8px 12px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 8px 24px rgba(0,0,0,.14); } .sumpop[hidden] { display: none; }
-.sumpop table { width: 100%; border-collapse: collapse; font: 400 13px/18px var(--f-body); font-variant-numeric: tabular-nums; } .sumpop :is(th, td) { padding: 4px 0 4px 10px; text-align: right; white-space: nowrap; } .sumpop :is(th, td):first-child { padding-left: 0; text-align: left; }
-.sumpop thead th { font-size: 12px; font-weight: 600; color: var(--muted); } .sumpop tbody th { font-weight: 600; } .sumpop tfoot :is(th, td) { border-top: 1px solid var(--line); font-weight: 700; } .sumpop p { width: 0; min-width: 100%; margin: 6px 0 4px; font: 400 12px/16px var(--f-body); color: var(--muted); } .sumpop #sumpop-w { font-size: 13px; font-weight: 600; color: var(--ink); }
+.sumpop thead th:not(:first-child, :last-child) { max-width: 46px; white-space: normal; } .sumpop table { width: 100%; border-collapse: collapse; font: 400 13px/18px var(--f-body); font-variant-numeric: tabular-nums; } .sumpop :is(th, td) { padding: 4px 0 4px 7px; text-align: right; white-space: nowrap; } .sumpop :is(th, td):first-child { padding-left: 0; text-align: left; }
+.sumpop thead th { vertical-align: bottom; line-height: 14px; font-size: 12px; font-weight: 600; color: var(--muted); } .sumpop tbody th { font-weight: 600; } .sumpop tfoot :is(th, td) { border-top: 1px solid var(--line); font-weight: 700; } .sumpop p { width: 0; min-width: 100%; margin: 6px 0 4px; font: 600 13px/18px var(--f-body); }
 /* PTO-151: leave/shutdown days carry the pre-approved mark in a violet of their own */
 .lg.leave, .day.leave { background: color-mix(in srgb, var(--leave) 30%, var(--surface)); border: 2px solid var(--leave); --bw: 2px; } .day.leave .n { color: var(--ink); }
 /* PTO-151: search heads the Events tab; the page's notes are a panel there */
@@ -1193,9 +1193,9 @@ body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.
 .strip .pkgs { margin-top: 8px; } .strip .calcp { margin: 8px 0 0; }   /* PTO-400: the pills' foot level with the folds' */
 .strip #legal { max-height: none; overflow: visible; padding-right: 0; margin-top: 0; }
 /* PTO Boost: three figures across, each label under its figure */
-.strip #sumpd { margin-top: 8px; min-height: 0; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 2px 6px; padding: 6px 4px; text-align: center; }   /* PTO-395: 4px at the sides (8px until v2.0.l): the group outline takes 20px; the note keeps two lines from 1420px */
+.strip #sumpd { margin-top: 8px; min-height: 0; grid-template-columns: repeat(5, auto); justify-content: space-between; gap: 2px 3px; padding: 6px 4px; text-align: center; }   /* PTO-395: 4px at the sides (8px until v2.0.l): the group outline takes 20px; the note keeps two lines from 1420px */
 .strip #sumpd .st { flex-direction: column; align-items: center; gap: 0; }
-.strip #sumpd .n { font-size: 20px; } .strip #sumpd .l { font-size: 12px; line-height: 1.2; white-space: normal; max-width: 40px; }
+.strip #sumpd .n { font-size: 18px; } .strip #sumpd .l { font-size: 12px; line-height: 1.2; white-space: normal; max-width: 40px; }
 .strip #sumpd .sub { text-align: left; }
 .strip #sumpd .sub:only-child { grid-column: 1 / -1; }
 @media (max-width: 1199px) {
@@ -1258,7 +1258,7 @@ body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.
    every box, and a second week fills the space above Other Shifts without a scroll. No chevron on a fold's divider (Lief, chat 109,
    PTO-575: down while closed and up while open until v2.1.w). */
 :root { --pdw: 384px; }   /* PTO-390 (Lief, chat 85): PTO Days opens at the left pane's opening width and keeps it when the pane is dragged */
-@media (min-width: 1200px) { .strip { grid-template-columns: repeat(5, minmax(0, 1fr)); } } @media (min-width: 1200px) and (max-width: 1419px) { .strip #sumpd .sub:only-child { font-size: 11px; line-height: 1.3; } }   /* PTO-468 (Lief, chat 96): five boxes, one width, in Advanced as in Basic */
+@media (min-width: 1200px) { .strip { grid-template-columns: repeat(5, minmax(0, 1fr)); } } @media (min-width: 1200px) and (max-width: 1419px) { .strip #sumpd .sub:only-child, .strip #sumpd .l { font-size: 11px; } .strip #sumpd .sub:only-child { line-height: 1.3; } }   /* PTO-468 (Lief, chat 96): five boxes, one width, in Advanced as in Basic */
 @media (max-width: 1199px) { .strip { grid-template-columns: repeat(5, min(320px, calc(100vw - 56px))); } }
 .strip > .panel[open] { display: flex; flex-direction: column; } .strip > .panel[open]::details-content { display: contents; }
 .strip #p-sched > #oshift, .strip #p-legal > #legal { margin-top: auto; }
@@ -1686,7 +1686,7 @@ body.basic:not(.multi) #yr-nm { display: none; } body.basic:not(.multi) .yr .tlh
       </details>
       <!-- PTO-388 (Lief, chat 84): out of PTO Days into a box of its own; each figure's label under it -->
       <details class="panel" id="p-calc" open>
-        <summary><h2 class="ph"><span class="pht" data-tip="Your plan's totals. Press the figures to see the breaks behind them. Boost is the days off your PTO adds, past the PTO days used: 10 PTO days that add 14 days off are a 40% boost. HR Request and Detailed Plan open the plan to copy or print."><span id="h-calc">PTO Boost</span></span><span class="sctl phr"><button type="button" class="sdef" id="calcdef" title="Reset Plan: put every value of this Cal back to its default (the dates shown, the other Cals and the theme stay)">Reset Plan</button></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht" data-tip="Your plan's totals. Press the figures to see the breaks behind them. Boost is the days gained over the PTO days used: 10 PTO days that gain 4 more days off are a 40% boost. HR Request and Detailed Plan open the plan to copy or print."><span id="h-calc">PTO Boost</span></span><span class="sctl phr"><button type="button" class="sdef" id="calcdef" title="Reset Plan: put every value of this Cal back to its default (the dates shown, the other Cals and the theme stay)">Reset Plan</button></span></h2></summary>
         <button type="button" class="sumline sumbtn" id="sumpd" aria-haspopup="true" aria-expanded="false" aria-controls="sumpop"></button>   <!-- PTO-320 (Lief, chat 68): the summary of PTO Request Details. PTO-614 (Lief, 12/27/2026): four figures, and a press shows the breaks behind them (#sumpop); not clickable from PTO-414 (chat 87) until v2.1.67. The pills open Detailed Plan (Event Plan until v2.0.37) and HR Request (a click opened Event Plan until v2.0.q) -->
         <div class="pkgs calcp" role="group" aria-label="Print"><button type="button" id="calc-hr" aria-haspopup="dialog" title="The request to send HR, to copy or print">HR Request</button><button type="button" id="calc-me" aria-haspopup="dialog" title="Each break: its dates, its PTO days and its events, to copy or print">Detailed Plan</button></div>   <!-- PTO-400 (Lief, chat 87): out of the Print menu -->
       </details>
@@ -1801,7 +1801,7 @@ body.basic:not(.multi) #yr-nm { display: none; } body.basic:not(.multi) .yr .tlh
   <button type="button" role="menuitem" data-s="hrs" id="ds-hrs">Hours&hellip;</button>
   <button type="button" role="menuitem" data-s="sel" id="ds-sel">Select Days</button>
 </div>
-<div class="sumpop" id="sumpop" role="region" aria-label="The breaks behind PTO Boost" hidden><table id="sumpop-t"></table><p>Added includes the PTO days. Off also counts the days already off.</p><p id="sumpop-w" hidden></p></div>   <!-- PTO-614 (Lief, 12/27/2026) -->
+<div class="sumpop" id="sumpop" role="region" aria-label="The breaks behind PTO Boost" hidden><table id="sumpop-t"></table><p id="sumpop-w" hidden></p></div>   <!-- PTO-614 (Lief, 12/27/2026) -->
 <div class="hrpop" id="hrpop" role="dialog" aria-labelledby="hr-day" hidden>
   <div class="hd" id="hr-day"></div>
   <div class="hn"><span class="hbox"><button type="button" class="mstep" id="hr-dn" aria-label="A quarter hour less">&minus;</button><input type="text" id="hr-n" inputmode="decimal" maxlength="5" autocomplete="off" aria-label="Hours of PTO" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other"><button type="button" class="mstep" id="hr-up" aria-label="A quarter hour more">+</button></span><span id="hr-of"></span></div>

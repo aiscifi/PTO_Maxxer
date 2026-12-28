@@ -889,6 +889,8 @@ Storage: `SCN_KEY` is `pto-planner.plans.v2`, with no year in it. In memory a pl
 
 **v2.1.65 (PTO-626).** The click that shows a break on the calendar is on the card (`breakCard`), not on `.ttl`; a control added to a card is a `button`, `input`, `select`, `label` or `a`, or it would do both. `ui-states.js` can `{ hover }` (`ui-lib.js`; skipped on a phone).
 
+**v2.1.69 (PTO-614).** `sumFigs(l, pto)` gives a row's figures, for the box and `#sumpop`: used, gained, already off, off, boost. A part day is in no break: its row reads 0.5, −0.5, 0, 0, so the totals still add up.
+
 **v2.1.68 (PTO-626, PTO-614, PTO-410).** `IMP` has no control any more: only the page tests set it, to read every card. `cardMine` counts a turned-off holiday (`e.bank`, tier On Planner, no `holAt`) as an important date. `autoSays()` writes the count in Auto Maxxer's title. `aunHeld(y)` gives [Auto Maxxer's days, the user's] of a PTO year; Days to Use reads "2 Auto, 17 Yours" when nothing but Auto Maxxer's own days could still be used and the user has days of their own. `#sumpop` is filled by `sumPopFill`, also from `renderSum` while open. UI states: boost-open, boost-over, auto-and-hand.
 
 **v2.1.67 (PTO-626).** `.bkw` is a card's band: its `b` has `.aut` only where Auto Maxxer placed a day; `.free`, `.blk` and `.rem` on `.bk` set `--band`. `renderImp(l)` takes the breaks the switch would add. `cardSeek(g)` brings a card into view with the outline (`tlCard` and the switch). `--fk`, the share of the break color in Auto Maxxer's green, is on `:root`. The knobs' travel is 11px in from each end of a bar (`frameShow`, `at`, `.auh`, the range's 22px thumb).
