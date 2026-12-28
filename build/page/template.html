@@ -555,7 +555,7 @@ div[data-lastpass-root], div[data-lastpass-icon-root] { display: none !important
 .keyfab .cmpb { box-shadow: 0 2px 8px rgba(0,0,0,.18); background: var(--ink); border-color: var(--ink); color: var(--bg); }   /* PTO-084 (Lief, chat 69): ink fill, to be seen over the calendar */
 .keyfab .cmpb:hover, .keyfab .cmpb[aria-expanded="true"] { background: color-mix(in srgb, var(--ink) 85%, var(--bg)); color: var(--bg); }
 .keypop { padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 8px 24px rgba(0,0,0,.14); }
-.keypop[hidden] { display: none; }
+.keypop[hidden] { display: none; } .keyfab:has(.keypop:not([hidden])) { z-index: 22; }   /* PTO-299: over the zoom */
 .keypop .kh { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
 .keypop .legend { display: grid; grid-template-columns: auto auto; gap: 8px 18px; font-size: 13px; }
 @media print { .keyfab { display: none; } }
@@ -975,6 +975,18 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .more summary { cursor: pointer; font-size: 12px; color: var(--focus); }
 /* PTO-025: Contact & Privacy, reading text in a menu window: body size in ink, the window's small caps headings */
 .pol p, .pol li { font-size: 13px; line-height: 1.5; color: var(--ink); margin: 0 0 8px; } .pol ul { margin: 0 0 8px; padding-left: 18px; }
+/* PTO-299 (Lief, 12/28/2026): Help's topics in the menu's pane; Other Marks, the Legend's fold for the marks that are not fills. .ms and .fg: the word for a mouse, the word for a finger */
+.fg { display: none; } @media (pointer: coarse) { .ms { display: none; } .fg { display: inline; } }
+.hlp details { border-top: 1px solid var(--line); } .hlp details:last-of-type { border-bottom: 1px solid var(--line); } .hlp h3 { margin-bottom: 10px; }
+:is(.hlp, .lmk) summary { display: flex; justify-content: space-between; align-items: center; cursor: pointer; list-style: none; font-weight: 700; color: var(--ink); } :is(.hlp, .lmk) summary::-webkit-details-marker { display: none; }
+.hlp summary { min-height: 38px; font-size: 14px; } .lmk summary { min-height: 24px; font-size: 13px; }
+:is(.hlp, .lmk) summary::after { content: ""; flex: none; width: 7px; height: 7px; margin: -4px 4px 0 10px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); } :is(.hlp, .lmk) details[open] > summary::after, .lmk[open] > summary::after { margin-top: 4px; transform: rotate(225deg); }
+.hlp details > div { padding-bottom: 6px; } .hlp :is(p, li) { font-size: 14px; line-height: 1.45; } .hlp :is(ul, ol) { margin: 0 0 6px; padding-left: 20px; } .hlp li { margin-bottom: 4px; } .hlp p { margin-bottom: 6px; } .hlp .hlf { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+.menu .hlp .hll { display: inline; padding: 0; font: inherit; font-weight: 600; color: var(--focus); } .hlp .hlf a { font-weight: 600; text-decoration: none; } .menu .hlp .hll:hover, .hlp .hlf a:hover { background: none; text-decoration: underline; } .menu .hlp .hll:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.keypop { width: min(330px, calc(100vw - 32px)); box-sizing: border-box; overflow-y: auto; } .lmk { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
+.lmk dl { display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 8px 10px; align-items: center; margin: 8px 0 0; font-size: 13px; line-height: 1.3; color: var(--muted); } .lmk dt { display: flex; justify-content: center; } .lmk dd { margin: 0; } body.basic .lmk .adv { display: none; }
+.lmk .m1 { padding: 1px 8px; background: var(--pick); color: var(--ink); font: 600 10px var(--f-data); white-space: nowrap; } .lmk .m2 { font-weight: 700; color: var(--ink); } .lmk .m3 { width: 18px; height: 18px; border: 2px solid var(--sel); border-radius: 4px; } .lmk dt .i { width: 15px; height: 15px; color: var(--c-common); }
+.lmk .m4 { width: 11px; height: 15px; background: var(--ink); clip-path: polygon(62% 0, 0 58%, 40% 58%, 31% 100%, 100% 38%, 58% 38%); } .lmk .m5 { display: flex; gap: 3px; } .lmk .m5 i { width: 13px; height: 22px; background: color-mix(in srgb, var(--streak) 36%, var(--surface)); clip-path: polygon(0 0, 60% 0, 100% 50%, 60% 100%, 0 100%, 40% 50%); } .lmk .m5 i + i { background: color-mix(in srgb, var(--ink) 20%, var(--surface)); }
 .plan h4 { font-size: 13px; font-weight: 700; color: var(--ink); margin: 12px 0 4px; } .plan li { margin-bottom: 3px; }   /* PTO-628 */
 .pol h3:not(:first-child) { margin-top: 16px; } .pol a { color: var(--focus); }
 /* PTO-370 (Lief, chat 79): About in titled sections; headings in the panel title's bold (row 1), 17px, ink */
@@ -1524,7 +1536,9 @@ body.basic:not(.multi) #yr-nm { display: none; } body.basic:not(.multi) .yr .tlh
         </div>
         <button type="button" role="menuitem" id="menu-exp" aria-haspopup="dialog" title="Your breaks as a calendar file">Export</button>
         <button type="button" role="menuitem" id="menu-rall" aria-haspopup="dialog" title="Put all four plans back to their defaults; a window asks first">Reset All Plans</button>   <!-- PTO-613 (Lief, chat 115) -->
-        <!-- PTO-563 (Lief, chat 107): four groups: the plan; the site's pages; Theme and Planned Features; Ko-fi last. Help (PTO-299) will be a group after the first. One list until v2.1.s -->
+        <!-- PTO-563 (Lief, chat 107): four groups: the plan; the site's pages; Theme and Planned Features; Ko-fi last. Help (PTO-299) is a group of its own after the first. One list until v2.1.s -->
+        <div class="msep" role="separator"></div>
+        <button type="button" role="menuitem" id="menu-help" aria-expanded="false" aria-controls="menu-help-p">Help</button>   <!-- PTO-299 (Lief, 12/28/2026): a pane beside the menu, as Themes -->
         <div class="msep" role="separator"></div>
         <button type="button" role="menuitem" id="menu-blog" data-href="https://ptomaxxer.com/blog" title="The PTO Maxxer blog">Blog</button><button type="button" role="menuitem" id="menu-faq" data-href="https://ptomaxxer.com/faq" title="Questions and answers about PTO Maxxer">FAQ</button>   <!-- PTO-507 (Lief, chat 101): the blog at ptomaxxer.com/blog, below Buy me a Coffee; same tab on the site (plans are kept after every change), a new tab only inside a frame -->
         <button type="button" role="menuitem" id="menu-about" data-href="https://ptomaxxer.com/about" title="About PTO Maxxer: license, credits, contact, sources">About<small id="about-ver"></small></button>   <!-- PTO-561 (Lief, chat 107): About and Privacy open their pages, as Blog and FAQ (panes under their entries until v2.1.q) -->   <!-- PTO-326 (Lief, chat 71): Sources and Notes moved inside -->
@@ -1534,6 +1548,18 @@ body.basic:not(.multi) #yr-nm { display: none; } body.basic:not(.multi) .yr .tlh
         <button type="button" role="menuitem" id="menu-plan" aria-expanded="false" aria-controls="menu-plan-p">Planned Features</button>   <!-- PTO-517, PTO-628 (Lief, 12/27/2026): a pane beside the menu, as Themes -->
         <div class="msep" role="separator"></div>
         <button type="button" role="menuitem" id="menu-tip" data-href="https://ko-fi.com/ptomaxxer" title="Buy me a coffee on Ko-fi (opens a new tab)">Buy me a Coffee<small>Ko-fi <svg class="i ext" aria-hidden="true"><use href="#i-ext"/></svg></small></button>   <!-- PTO-045 (Lief, chat 79): a plain link to Ko-fi; PTO-375: renamed, the new-tab mark -->
+        </div>
+        <div class="mpane pol hlp" id="menu-help-p" hidden>   <!-- PTO-299 (Lief, 12/28/2026): eight topics, one open at a time. Check them when a control they name changes -->
+        <h3>Help</h3>
+        <details name="help"><summary>The Idea</summary><div><p>A PTO day next to a weekend or a holiday gives you a longer break. PTO Maxxer finds those days and shows what each break costs.</p></div></details>
+        <details name="help"><summary>Make a Plan</summary><div><ol><li><b>PTO Balance:</b> enter the PTO days you have for the year.</li><li><b>Your Schedule:</b> <span class="ms">click</span><span class="fg">tap</span> the days you don&rsquo;t work.</li><li><b>Company Holidays:</b> pick the set closest to your employer&rsquo;s, then open the year&rsquo;s list, such as 2027 Holidays, to turn single days on or off.</li><li><b>Auto Maxxer:</b> pick a strategy, from Weekends to Extended, and your PTO days are placed for you.</li></ol></div></details>
+        <details name="help"><summary>Change It by Hand</summary><div><ul><li><span class="ms">Click</span><span class="fg">Tap</span> a workday to use PTO on it. <span class="ms">Click</span><span class="fg">Tap</span> it again to give it back.</li><li><span class="ms">Right-click</span><span class="fg">Press and hold</span> a day to add a reminder, or to mark a company holiday or a blackout date.</li><li>Want another plan? <span class="ms">Click</span><span class="fg">Tap</span> Regenerate in Auto Maxxer. The days you picked yourself stay.</li></ul></div></details>
+        <details name="help"><summary>PTO Boost</summary><div><p>How far your PTO goes: 10 PTO days in breaks of 32 days off are a 320% boost. <span class="ms">Click</span><span class="fg">Tap</span> the figure to see the breaks behind it.</p></div></details>
+        <details name="help"><summary>What Advanced Adds</summary><div><ul><li><b>Carryover, Accruals, Hours:</b> days from last year, PTO earned each payday, PTO counted in hours.</li><li><b>Shifts:</b> 9/80, 4/4 and other rotations.</li><li><b>Blackout:</b> days off your employer sets, such as a plant shutdown.</li><li><b>Reminders:</b> birthdays and other dates of your own.</li><li><b>Cal A to Cal D:</b> four plans to compare, or one for each person.</li><li><b>Timeline and Events:</b> the year on one line, and a search for any day.</li></ul></div></details>
+        <details name="help"><summary>Planner Cards</summary><div><p>In Advanced, each card is one break.</p><ul><li>An arrow adds the next workdays to that end of the break. A gray arrow needs more PTO than you have left.</li><li><span class="ms">Click</span><span class="fg">Tap</span> a PTO day in the card to give it back.</li><li>The &times; gives back all of the break&rsquo;s PTO.</li></ul></div></details>
+        <details name="help"><summary>Send, Print, Save</summary><div><ul><li><b>HR Request</b>, in PTO Boost, is text to copy or print. PTO Maxxer doesn&rsquo;t send it.</li><li><b>Export</b>, in the menu, makes a file of your breaks for your own calendar.</li><li>Your plans stay in this browser. <b>Save</b> keeps a copy in a file, and <b>Open</b> brings it back, here or on another device.</li></ul></div></details>
+        <details name="help"><summary>Start Over</summary><div><ul><li><b>Reset</b> on a box clears that box. On PTO Balance it clears your PTO days too. On Auto Maxxer, in Advanced, it takes back only the days it placed. In Basic, <span class="ms">click</span><span class="fg">tap</span> the picked strategy again for that.</li><li><b>Reset Plan</b> clears the plan you are on.</li><li><b>Reset All Plans</b>, in the menu, clears all four.</li></ul><p>There is no undo. Save first if you may want the plan back.</p></div></details>
+        <p class="hlf">The <button type="button" class="hll" id="help-key">Calendar Legend</button> shows what the marks mean. More questions? See the <button type="button" class="hll" id="help-faq">FAQ</button>, or write to <a href="mailto:ptomaxxer@gmail.com">ptomaxxer@gmail.com</a>.</p>
         </div>
         <div class="mpane pol thp" id="menu-theme-p" hidden>   <!-- PTO-312: one tile a theme (themes.tsv), None first; the chosen one in the selected look -->
         <h3>Themes</h3>
@@ -1579,7 +1605,6 @@ body.basic:not(.multi) #yr-nm { display: none; } body.basic:not(.multi) .yr .tlh
         </ul>
         <h4>Easier to Use</h4>
         <ul>
-          <li data-row="PTO-299">Help, with a guided walkthrough</li>
           <li data-row="PTO-034">PTO Maxxer as an app on your phone</li>
           <li data-row="PTO-520">Handwriting to text</li>
         </ul>
@@ -1795,6 +1820,7 @@ body.basic:not(.multi) #yr-nm { display: none; } body.basic:not(.multi) .yr .tlh
             <span><i class="lg str free"></i>Break, No PTO</span>
             <span id="lg-pay"><span class="pbag"><svg class="i" aria-hidden="true"><use href="#i-moneybag"/></svg></span>Payday</span>
           </div>
+          <details class="lmk" id="lmk"><summary>Other Marks</summary><dl><dt><span class="m1">8 left</span></dt><dd>PTO days you have left on that payday</dd><dt><span class="m2">4 days</span></dt><dd>How long the break is</dd><dt><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg></dt><dd>An event, such as Valentine&rsquo;s Day or a full moon</dd><dt><span class="m3"></span></dt><dd>The selected day</dd><dt class="adv"><span class="m4"></span></dt><dd class="adv">Placed by Auto Maxxer</dd><dt class="adv"><span class="m5"><i></i><i></i></span></dt><dd class="adv">Adds workdays to a break; a gray arrow needs more PTO than you have left</dd></dl></details>   <!-- PTO-299 (Lief, 12/28/2026) -->
         </div>
         <div class="kfr"><button class="cmpb" id="art-b" type="button" aria-haspopup="dialog" aria-controls="artv" title="The theme's whole picture at full strength; click it or press Esc to close">Image</button><button class="cmpb" id="key-b" type="button" aria-expanded="false" aria-controls="keypop" title="Calendar Legend">Legend</button></div>
       </div>

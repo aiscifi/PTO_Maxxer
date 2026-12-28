@@ -65,6 +65,9 @@ module.exports = [
   ["menu", "*", ["#menu-b", "#menu-print"]],
   ["themes", "*", ["#menu-b", "#menu-theme"]],
   ["image", "*", [go("bal"), () => setArt("dancers"), "#art-b", { wait: 400 }]],   // PTO-637: a theme's print over the whole window
+  ["help", "*", ["#menu-b", "#menu-help", "#menu-help-p summary >> nth=1"]],   // PTO-299
+  ["help-text", "*", ["#menu-b", "#menu-help", () => document.querySelectorAll("#menu-help-p details").forEach(d => { d.removeAttribute("name"); d.open = true; })]],
+  ["legend-marks", "*", [go("bal"), "#menu-b", "#menu-help", "#help-key"]],
   ["features", "*", ["#menu-b", "#menu-plan"]],
   ["hr-request", "*", [go("bal"), "#calc-hr"]],
   ["detailed-plan", "*", [go("bal"), "#calc-me"]],
