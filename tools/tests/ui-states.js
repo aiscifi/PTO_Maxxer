@@ -15,6 +15,8 @@ module.exports = [
   ["one-day", "*", [() => T.click(T.day("04/15/2027"))]],
   ["over", "*", [() => { for (const d of [5, 6, 7, 8]) T.click(T.day(`04/0${d}/2027`)); S.bal[2027].grant = 3; ptoChanged(); }]],
   ["important", "a", [go("week"), "#imp-sw"]],
+  ["cards-every-kind", "a", [go("bal"), () => { for (const k of [6, 5, 4]) document.querySelectorAll(".bk.auto")[k].querySelector(".bkr").click(); T.click(T.day("02/11/2027")); T.click(T.day("03/10/2027")); T.remind(T.day("02/03/2027"), "Birthday"); T.remind(T.day("01/23/2027"), "Anniversary"); S.mand.list = [{ name: "Plant Closed", a: "2027-04-05", b: "2027-04-07" }]; schedChanged(); }, "#imp-sw", () => { document.querySelector(".bk.seek")?.classList.remove("seek"); $("sugscroll").scrollTop = 0; }]],
+  ["list-end", "a", [go("bal"), () => { goPane("max"); $("sugscroll").scrollTop = 1e5; }]],
   ["years-3", "a", [years(3), go("bal")]],
   ["year-menu", "a", ["#rng-b"]],
   ["custom-range", "a", [() => { startSet("2027-07-01", null, null); }, open("pro-row")]],
