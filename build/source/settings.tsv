@@ -22,22 +22,18 @@ auto_gap_weight	6
 auto_summer_months	6,7,8
 auto_summer_pct	150
 # PTO-201 (Lief, chat 48). auto_holiday_order: the holidays a tie between equal plans goes to, first group first (ids of bank_holidays.tsv without the year).
-# auto_long_pto: a long weekend is a break Auto-plan makes with this many PTO days or fewer, whatever its length (PTO-196). auto_bal_week_pto: Balanced puts
+# auto_bal_week_pto: Balanced puts
 # about half the days in weeks: half the days, rounded to a multiple of this (the PTO days of a week beside a holiday).
 auto_holiday_order	xmas,thx;vet,mem;ind,ny;pres,mlk;jun,ipd
-auto_long_pto	2
 auto_bal_week_pto	4
-# PTO-021: strategy bands by days off in the break (first and last length; 0 is no limit). auto_band_long is not read since v0.7.60 (auto_long_pto).
-# auto_band_ext ends at 23 since v0.7.61 (Lief, chat 48: Extended is capped at three full weeks, a Saturday to the Sunday three weeks on).
-auto_band_long	3,5
-# v0.7.62 (Lief, chat 48): a week is 7 days off or more, so it holds every weekday on any schedule (it was 6). auto_ext_weeks: Extended buys breaks of this many
-# whole Monday-to-Friday weeks first, then one fewer, down to one.
-auto_ext_weeks	3
-# PTO-410 (Lief, 12/28/2026): 2 Weeks buys the same way, from two whole weeks down, and no break longer than a Saturday to the Sunday two weeks on.
-auto_two_weeks	2
+# PTO-021, PTO-410: the strategies by days off in the break, first and last length (0: no limit). Lief, 12/28/2026: "3-6, 7-11, 12-16, 17 or more", so every length from 3 days is one strategy's.
+auto_band_long	3,6
 auto_band_week	7,11
-auto_band_two	14,16
-auto_band_ext	12,23
+auto_band_two	12,16
+auto_band_ext	17,0
+# Within a band the breaks with this many whole Monday-to-Friday weeks are bought first.
+auto_two_weeks	2
+auto_ext_weeks	3
 # PTO-155 (chat 34): the event structure. home_country: its tag on an event makes the event national; national_tops: sections whose events are
 # read as national. place_lists: lists that show an event's states beside its name. tier_from_N: the source category whose events are read as tier N; tier_list_N: the list every event of tier N is also in
 # (PTO-172, Lief, chat 36: tiers are 1 to 5, named by tier_name_N; 1 is the federal and employer holidays, 5 the default). tier_unlisted: top categories whose events are not put in their tier's list; one that belongs there has a curation list row (the Super Bowl). count_buckets: the upper bounds of the count ranges shown in Show on calendar.

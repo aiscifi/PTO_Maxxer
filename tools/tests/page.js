@@ -110,7 +110,7 @@ const CASES = {
     tue("long", 15); for (const day of ["11/12/2027", "11/26/2027"]) { if (!AUTOCANDS.some(c => c.days.length === 1 && c.days[0] === d(day))) F.push(`Tuesday off: ${day} is not on offer by itself`); if (!autoTag(d(day))) F.push(`Tuesday off, Long weekends, 15 days: ${day} is not taken`); }
     tue("week", 15); eq("Tuesday off, Weeks, 15 days: the days off of each break", segments().map(x => x.b - x.a + 1).join(" "), "9 9 9 9 10");
     tue("bal", 15); eq("Tuesday off, Balanced, 15 days: its weeks", segments().filter(x => x.p.length > 2).map(x => T.md(x.a).slice(0, 5) + "-" + T.md(x.b).slice(0, 5)).join(" "), "06/12-06/22 11/20-11/30");   // PTO-410 (chat 116); 05/22-06/01 at PTO-285, 01/01-01/10 before
-    tue("ext", 15); eq("Tuesday off, Extended, 15 days: three weeks, nine days, two long weekends", segments().map(x => `${x.b - x.a + 1}/${x.p.length}`).sort().join(" "), "23/10 5/1 5/1 9/3");   // PTO-286 (chat 62, four chevrons); 10/3 23/11 5/1 at PTO-285, 10/3 23/10 5/1 5/1 before
+    tue("ext", 15); eq("Tuesday off, Extended, 15 days: three weeks, then a break of the 2 Weeks band", segments().map(x => `${x.b - x.a + 1}/${x.p.length}`).sort().join(" "), "12/5 23/10");   // PTO-410 (12/28/2026): the bands; 23/10 5/1 5/1 9/3 before. PTO-286 (chat 62, four chevrons); 10/3 23/11 5/1 at PTO-285, 10/3 23/10 5/1 5/1 before
     return F; },
   "FL1 (PTO-616) a box of PTO Balance that loses its focus leaves the fold labels in place, so a press on one is a click": () => {
     T.reset(); const x = PIN_IN.find(r => r.y === 2027 && r.k === "carry").inp, l = ["cof-l", "acf-l", "hrf-l"].map($); x.value = "3"; x.dispatchEvent(new Event("input")); const was = l.map(e => e.firstChild); x.dispatchEvent(new Event("blur"));
@@ -137,9 +137,10 @@ const CASES = {
     key("au-wa", "ArrowRight"); eq("its start", S.auto.w, [1, 11]); for (let i = 0; i < 12; i++) key("au-wb", "ArrowLeft"); eq("three months at least", [S.auto.w, $("au-wv").textContent], [[1, 3], "Feb \u2013 Apr"]); key("au-wa", "ArrowLeft", true); key("au-wa", "ArrowLeft", true); eq("over the year's end", [S.auto.w, $("au-wv").textContent], [[11, 3], "Dec \u2013 Feb"]);
     const sv = T.save(); T.load(sv); eq("saved and read", [S.auto.w, S.auto.s], [[11, 3], "bal"]); eq("Basic names it", advUsed(), ["Auto Maxxer's timeframe"]); for (const w of [[1, 2], [12, 4], "x", null]) { T.load({ ...sv, auto: { ...sv.auto, w } }); eq(`read: ${JSON.stringify(w)}`, S.auto.w, [0, 12]); }
     T.reset(); return F; },
-  "AM3 (PTO-410, U7) five strategies, Balanced in the center; 2 Weeks makes no break past 16 days, Extended makes one where the days allow; a saved plan opens on its strategy": () => {
+  "AM3 (PTO-410, U7) five strategies, Balanced in the center; their bands meet; 2 Weeks makes no break past 16 days, Extended makes one where the days allow; a saved plan opens on its strategy": () => {
     T.reset(); eq("the order", [...$("au-strat").children].map(b => b.textContent), ["Weekends", "Weeks", "Balanced", "2 Weeks", "Extended"]); eq("it opens in the center", [$("au-sv").textContent, +$("au-s").value * 2], ["Balanced", +$("au-s").max]);
     const top = (k, n) => { T.reset(); YF.sug = new Set([2027]); paintYearPills(); S.bal[2027].grant = n; ptoChanged(); T.auto(k); eq(`${k}, ${n}: days used`, PTO.size, n); inv(`${k} ${n}`); return Math.max(...segments().filter(x => x.p.some(autoTag)).map(x => x.b - x.a + 1)); };
+    const B = ["long", "week", "two", "ext"].map(k => META.auto.bands[k]); eq("no length from 3 days up is left out", [B[0][0], B[3][1], B.slice(1).every((b, i) => b[0] === B[i][1] + 1)], [3, 0, true]);
     for (const n of [8, 10, 12, 15, 20]) eq(`2 Weeks, ${n} days`, top("two", n), 16);
     eq("Extended, 10, 12, 15 and 20 days", [10, 12, 15, 20].map(n => top("ext", n)), [18, 20, 23, 23]);
     const old = T.save(), was = T.pto(); T.reset(); T.load(old); eq("saved", [S.auto.s, $("au-sv").textContent, T.pto()], ["ext", "Extended", was]); return F; },

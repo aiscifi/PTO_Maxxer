@@ -908,3 +908,5 @@ Storage: `SCN_KEY` is `pto-planner.plans.v2`, with no year in it. In memory a pl
 **v2.1.76 (PTO-410).** `AUTO_K` is the order of the strategies, for the pills and the thermometer (`AUTO_SL` follows it). Keys kept with a plan: `long`, `week`, `bal`, `two` (new), `ext` (2+ Weeks; Extended until v2.1.75), so an older plan opens on the same strategy. `META.auto.twoWeeks` and `bands.two` come from settings.tsv.
 
 **v2.1.77 (PTO-410).** The label of `ext` is Extended again; 2+ Weeks is in the old names of `ui.js`.
+
+**v2.1.78 (PTO-410).** The strategies are the bands `META.auto.bands` (days off; 0 is no limit), read by `inBand` and by the hovers. `auto_long_pto` is gone: a long weekend is a break of the `long` band. `buy(list)` in `autoPlan` takes as many of a list as the days allow and keeps what earlier ones took.
