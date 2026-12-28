@@ -466,8 +466,11 @@ const disarmSugClr = () => { for (const id of ["pdef", "calcdef", "sdef", "hdef"
 // PTO-474 (Lief, chat 96): the Resets of Your Schedule and Company Holidays ask too (Auto Maxxer's until v2.1.54). The first press reads Confirm, the second does it
 const askReset = (id, what, go) => $(id).addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); const c = ev.currentTarget, armed = !!c.dataset.arm; disarmSugClr(); if (armed) return go();
   c.dataset.arm = 1; c.textContent = "Confirm"; c.setAttribute("aria-label", `Confirm resetting ${what}`); c.t = setTimeout(disarmSugClr, 6000); });
-// PTO-410 (Lief, 12/27/2026): Auto Maxxer's one pill. Generate places the days and the pill reads Reset; Reset takes them away at once, for the next Generate gives another version
-$("aureset").addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); disarmSugClr(); if (autoHas()) { AWAY = AWAY.filter(g => !g.a); autoUndo(); } else autoGo(S.auto.s); });
+// PTO-645 (Lief, 12/28/2026): Regenerate takes Auto Maxxer's days away and places another version; one press for what took Reset and Generate (PTO-410) until v2.1.88. Before there is a plan it is greyed
+// in Basic, where a strategy's pill makes one, and reads Generate in Advanced, where Balanced is already set. Reset, beside it, takes the days away alone: Advanced has no pill to press again for that (PTO-284)
+const autoOff = () => { AWAY = AWAY.filter(g => !g.a); autoUndo(); };
+$("aureset").addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); disarmSugClr(); if (autoHas()) autoOff(); autoGo(S.auto.s); });
+$("auclr").addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); disarmSugClr(); autoOff(); });
 // PTO-546, PTO-500 (Lief, chat 107): PTO Maxxer has no Reset; PTO Balance's Reset (#pdef) clears the PTO days (one per year at v2.1.p, one in the views row until then)
 // PTO-318 (Lief, chat 68): PTO Days has its Reset again (gone since PTO-306): Days and Carryover, and a starting date's two figures, back to not entered.
 // PTO-349 (Lief, chat 76): it also clears the calendar: every PTO day still to come, in every year, as if clicked (K7), Auto-plan's with
@@ -1593,7 +1596,7 @@ function setMode(basic, keep = true) { const B = document.body.classList;
     else { if (BAS.ys && ST === null) { viewYears(BAS.ys); for (const k in BAS.yf) { YF[k].clear(); BAS.yf[k].forEach(y => YF[k].add(y)); } viewChanged(); } BAS.ys = BAS.yf = null; if (YR.want) setYr(true); }
     B.toggle("basic", basic); if (basic) { const two = czW() >= 2 * (parseFloat(getComputedStyle($("year")).getPropertyValue("--mw")) || 418) + 14; MO.on = !two; if (two) MO.n = 2; }   // PTO-547 (Lief, chat 106): Basic opens on two months where two fit side by side, else on Month
     paintPanes(); paintVtog(); if (NARROW.matches) { goPane("cal", true); if (ST === null) requestAnimationFrame(() => { if (document.querySelector(".main").scrollTop < 80) calTop(); }); } requestAnimationFrame(sdots); }
-  paintMode(); if (keep) try { localStorage.setItem(MODE_KEY, basic ? "basic" : "adv"); } catch (e) {} }
+  renderAuto(); paintMode(); if (keep) try { localStorage.setItem(MODE_KEY, basic ? "basic" : "adv"); } catch (e) {} }
 // PTO-434 (Lief, chat 94): the dots under the settings row while it scrolls sideways: one a box shown, the box whose left edge is nearest the row's own filled; a press brings its box in
 function sdots() { const st = $("strip"), e = $("sdots"), bx = [...st.children].filter(b => b.offsetParent !== null), on = st.scrollWidth > st.clientWidth + 2; e.hidden = !on; if (!on) return;
   const pad = parseFloat(getComputedStyle(st).paddingLeft) || 0, k = bx.reduce((m, b, j) => Math.abs(b.offsetLeft - pad - st.scrollLeft) < Math.abs(bx[m].offsetLeft - pad - st.scrollLeft) ? j : m, 0), at = st.scrollLeft + st.clientWidth >= st.scrollWidth - 2 ? bx.length - 1 : k;
@@ -1964,8 +1967,6 @@ function holdSync() {
 let IMP = false; const GIVEN = new Set();   // GIVEN: the days given back in a card that carry an event or a reminder: those have a card at rest of their own (D4) and no place in AWAY
 const cardMine = G => { if (G.p.length || G.key[0] === "p" || G.away || G.own.some(i => GIVEN.has(i))) return true; if (G.key[0] !== "k") return false;
   const D = range(G.at, G.to); return D.some(holAt) || D.some(i => at(i).some(e => e.pers)); };   // a holiday the user has turned off is an On Planner event like any other
-function autoSays() { const k = [...HOLD.keys()].filter(i => autoTag(i) && YF.sug.has(yearOf(i))).length, t = $("au-says");
-  t.textContent = k ? ` (${k})` : ""; t.title = k ? `Auto Maxxer placed ${plural(k, "PTO day")}: the Planner's cards with a bolt, and each day with one` : ""; }
 let sugFocus = null, sugQuiet = null;
 const sugPast = G => Math.max(G.b ?? G.to, G.to) < floorI() || (EN !== null && Math.min(G.a ?? G.at, G.at) > EN);
 // PTO-626 (Lief, 12/27/2026), D10: one card a break, in date order. The card is the break as the calendar draws it: a strip of its days, the chevrons at its two ends. A break that holds
@@ -1992,7 +1993,7 @@ function renderSugs() {
     const ya = clampY(yearOf(x.a)), yz = clampY(yearOf(x.b)), y = x.G.length < 2 ? cardYear(x.G[0]) : shown(ya) ? ya : shown(yz) ? yz : cardYear(x.G[0]); if (!YF.sug.has(y)) continue;   // PTO-106: only the years shown; a card not listed keeps what it holds
     rowsTo(y, x.a); listed[y] = 1; $("sugs" + y).append(breakCard(x, segs, B, y)); }
   for (const y of YEARS) { if (shown(y)) rowsTo(y, Infinity); if (!listed[y]) $("sugs" + y).innerHTML = `<p class="note">No breaks or holidays in ${y}.</p>`; }
-  autoSays(); $("sugscroll").scrollTop = top;
+  $("sugscroll").scrollTop = top;
   if (sugFocus) { const [g, side, n] = sugFocus; sugFocus = null; const p = [...document.querySelectorAll(".sugs .pip")].find(p => p.dataset.g === g && p.dataset.side === side && p.dataset.n === n);
     if (p && !p.disabled) { if (sugQuiet) sugQuiet[3] = p; p.focus({ preventScroll: true }); } else { sugQuiet = null; CARDS.get(g)?.el.querySelector(".ttl").focus({ preventScroll: true }); } }   // v0.7.52: the chevron clicked is gone after the redraw (C7), so nothing is left to keep quiet
   else if (actD) document.querySelector(`.sugs button[data-i="${actD}"]`)?.focus({ preventScroll: true });   // the day pressed keeps the focus
@@ -2348,7 +2349,7 @@ function autoPlan(next) { clearTimeout(AUTOT);
       n = m; even = Math.max(1, room / m); weekGap = M.gap * Math.min(1, A.w[1] / 12); ps = whole1(); }
     return ps; };
   const idOf = ps => ps.flatMap(c => c.days).sort((x, y) => x - y).join(), gainOf = ps => ps.reduce((t, c) => t + c.gain, 0), sizeOf = ps => ps.reduce((t, c) => t + c.days.length, 0), offOf = ps => ps.reduce((t, c) => t + c.total, 0);
-  // The versions (Lief, 12/27/2026): the first is the best plan. Generate after a Reset, with nothing else changed, gives one not shown yet: the days already shown
+  // The versions (Lief, 12/27/2026): the first is the best plan. Regenerate, or a plan after a Reset, with nothing else changed, gives one not shown yet: the days already shown
   // lose score, and of the plans that add at most AUTO_LOSS fewer days off than the best, the one that shares least with those shown is taken. With none left it starts over.
   const sig = JSON.stringify([A.k, A.w, budget, cands.map(c => c.days)]); if (!next || (AUTOSEEN.sig && AUTOSEEN.sig !== sig)) AUTOSEEN = { sig, l: [] }; AUTOSEEN.sig = sig;
   const best = () => { const ps = settle(0); AUTOSEEN.top = { id: idOf(ps), gain: gainOf(ps), off: offOf(ps), n: sizeOf(ps), even, weekGap }; return ps; };
@@ -2369,7 +2370,7 @@ function autoPlan(next) { clearTimeout(AUTOT);
 }
 function buildAuto() {
   const st = $("au-strat"), n = $("au-ns");
-  for (const [k, label] of AUTO_K) { const b = document.createElement("button"); b.type = "button"; b.dataset.k = k; b.textContent = label;
+  for (const [k, label] of [...AUTO_K].sort((p, q) => (q[0] === "bal") - (p[0] === "bal"))) { const b = document.createElement("button"); b.type = "button"; b.dataset.k = k; b.textContent = label;   // PTO-643 (Lief, 12/28/2026): in Basic Balanced is first, the rest shortest first
     const [lo, hi] = META.auto.bands[k] || [], rest = "; days left over go to long weekends";   // the bands of days off, settings.tsv (PTO-410, Lief, 12/28/2026)
     b.title = k === "bal" ? "About half your days in weeks, the rest in long weekends" : k === "long" ? `Breaks of ${lo} to ${hi} days off, at the holidays first` : k === "week" ? `Breaks of ${lo} to ${hi} days off first${rest}`
       : k === "two" ? `Breaks of ${lo} to ${hi} days off first, then weeks${rest}` : `Breaks of ${lo} or more days off first, then shorter ones${rest}`;
@@ -2378,14 +2379,14 @@ function buildAuto() {
       autoGo(k); }); st.appendChild(b); }   // PTO-278 (Lief, chat 61): a pill runs Auto-plan
   // PTO-410: the strategy's thermometer, from the shortest breaks to the longest
   const sr = $("au-s"); sr.max = AUTO_SL.length - 1;
-  sr.addEventListener("input", () => { const k = AUTO_SL[+sr.value]; if (k === S.auto.s) return; S.auto.s = k; if (S.auto.k) S.auto.k = k; autoLive(); });
+  sr.addEventListener("input", () => { const k = AUTO_SL[+sr.value]; if (k === S.auto.s) return; S.auto.s = k; if (S.auto.k || !$("aureset").disabled) S.auto.k = k; autoLive(); });   // PTO-645: a strategy picked makes a plan, as a pill of Basic does
   buildFrame(); new ResizeObserver(autoFit).observe($("au-th")); document.fonts?.ready.then(autoFit);
   // PTO-291 (Lief, chat 63): a slider a year from 0 to All (every day Auto-plan could use that year), whole days, one length whatever the count
   for (const y of PYS) { const row = document.createElement("div"); row.className = "thr"; row.id = "au-nl" + y;
     row.innerHTML = `<span class="thl" id="au-nh${y}"></span><span class="thv" id="au-nt${y}"></span><div class="aunt"><input type="range" id="au-n${y}" min="0" step="1"><i class="auh"></i></div>`; n.appendChild(row);
     const ri = $("au-n" + y); ri.addEventListener("input", () => { S.auto.n[y] = +ri.value >= +ri.max ? null : +ri.value; autoLive(); }); }
 }
-// PTO-410: a thermometer moved while a plan is on makes the plan again, a moment after the last step; with no plan it waits for Generate
+// PTO-410: a thermometer moved while a plan is on makes the plan again, a moment after the last step; with no plan the Timeframe and the days wait for one
 function autoLive() { renderAuto(); scnKeep(); clearTimeout(AUTOT); if (S.auto.k) AUTOT = setTimeout(() => { if (S.auto.k) { autoPlan(false); scnKeep(); } }, 40); }
 const autoGo = k => { S.auto.s = S.auto.k = k; autoPlan(true); scnKeep(); }, autoHas = () => [...HOLD.keys()].some(autoTag);
 const AUTO_SL = AUTO_K.map(x => x[0]);
@@ -2436,8 +2437,8 @@ function renderAuto() {
     $("au-nh" + y).textContent = live.length > 1 ? `Days in ${pyName(y)}` : "Days to Use"; $("au-nt" + y).textContent = !mx ? "None Left" : !v ? "None" : v === mx ? own && au && au >= mx ? `${bal(au)} Auto, ${bal(own)} Yours` : `All ${bal(mx)}` : `${bal(v)} of ${bal(mx)}`;
     ri.title = `Drag to set how many PTO days Auto Maxxer may use. ${n === null ? `Now all the days left in ${pyName(y)}${own ? `, past the ${bal(own)} you placed yourself` : ""}` : `Now ${bal(v)} of ${balAmt(mx)} in ${pyName(y)}`}`; ri.setAttribute("aria-label", `PTO days for Auto Maxxer to use in ${pyName(y)}`); ri.setAttribute("aria-valuetext", v === mx ? "All" : balAmt(v)); }
   autoFit();
-  const b = $("aureset"), more = AUTOSEEN.l.length > 0; b.textContent = has ? "Reset" : "Generate"; b.classList.toggle("go", !has); b.disabled = !has && !can;
-  b.title = has ? "Remove the PTO days Auto Maxxer placed. Yours stay. Generate then gives another version" : !can ? "No PTO days to place" : more ? `Place your PTO days another way: ${name}` : `Place your PTO days: ${name}`;
+  const b = $("aureset"), more = AUTOSEEN.l.length > 0, gen = !has && !BASIC; b.textContent = gen ? "Generate" : "Regenerate"; b.classList.toggle("go", gen); b.disabled = !has && (BASIC || !can); $("auclr").hidden = !has || BASIC;
+  b.title = has ? `Place your PTO days another way: ${name}. The days you picked stay` : !can ? "No PTO days to place" : BASIC ? "Pick a strategy first. This then gives another version of it" : more ? `Place your PTO days another way: ${name}` : `Place your PTO days: ${name}`;
 }
 
 // ---------- PTO segments + request ----------

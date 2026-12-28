@@ -1288,7 +1288,7 @@ body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.
    every box, and a second week fills the space above Other Shifts without a scroll. No chevron on a fold's divider (Lief, chat 109,
    PTO-575: down while closed and up while open until v2.1.w). */
 :root { --pdw: 384px; }   /* PTO-390 (Lief, chat 85): PTO Days opens at the left pane's opening width and keeps it when the pane is dragged */
-@media (min-width: 1200px) { .strip { grid-template-columns: repeat(5, minmax(0, 1fr)); } } @media (min-width: 1200px) and (max-width: 1419px) { .sumpop { padding-inline: 10px; } .strip #sumpd .sub:only-child { font-size: 11px; line-height: 1.3; } }   /* PTO-468 (Lief, chat 96): five boxes, one width, in Advanced as in Basic */
+@media (min-width: 1200px) { .strip { grid-template-columns: repeat(5, minmax(0, 1fr)); } } @media (min-width: 1200px) and (max-width: 1419px) { .sumpop { padding-inline: 10px; } #p-amx .sctl { gap: 0; } .strip #p-amx :is(#auclr, #aureset):not(.go) { padding-inline: 4px; margin-right: 0; font-size: 11px; } .strip #p-amx #aureset:not(.go) { margin-right: -4px; } #amx-b #au-strat button { font-size: 11px; } #aureset.go { padding-block: 3px; } #h-amx { white-space: nowrap; } .strip #sumpd .sub:only-child { font-size: 11px; line-height: 1.3; } }   /* PTO-468 (Lief, chat 96): five boxes, one width, in Advanced as in Basic */
 @media (max-width: 1199px) { .strip { grid-template-columns: repeat(5, min(320px, calc(100vw - 56px))); } }
 .strip > .panel[open] { display: flex; flex-direction: column; } .strip > .panel[open]::details-content { display: contents; }
 .strip #p-sched > #oshift, .strip #p-legal > #legal { margin-top: auto; }
@@ -1704,7 +1704,7 @@ body.basic:not(.multi) #yr-nm { display: none; } body.basic:not(.multi) .yr .tlh
 
       <!-- PTO-434 (Lief, chat 94): Auto Maxxer is a box of its own in the settings row, right of Company Holidays: its strategies, all days used; in Advanced too since PTO-465 -->
       <details class="panel" id="p-amx" open>
-        <summary><h2 class="ph"><span class="pht" data-tip="Generate places your PTO days for you. Reset takes them away, and Generate then gives another version."><span id="h-amx">Auto Maxxer<span id="au-says"></span></span></span><span class="sctl phr"><button type="button" class="sdef go" id="aureset">Generate</button></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht" data-tip="Places your PTO days for you by the strategy you pick. Regenerate gives another version of it. The days it placed carry a bolt."><span id="h-amx">Auto Maxxer</span></span><span class="sctl phr"><button type="button" class="sdef" id="auclr" title="Remove the PTO days Auto Maxxer placed. Yours stay" hidden>Reset</button><button type="button" class="sdef go" id="aureset">Generate</button></span></h2></summary>
         <div class="amxb" id="amx-b"><div class="ypills au4" id="au-strat" role="group" aria-label="Strategy"></div>   <!-- Basic -->
           <!-- PTO-410 (Lief, 12/27/2026): Advanced: three thermometers in place of the strategy pills and the Days to Use fold (PTO-465) -->
           <div class="ths" id="au-th">
