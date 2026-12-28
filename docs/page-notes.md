@@ -889,6 +889,8 @@ Storage: `SCN_KEY` is `pto-planner.plans.v2`, with no year in it. In memory a pl
 
 **v2.1.65 (PTO-626).** The click that shows a break on the calendar is on the card (`breakCard`), not on `.ttl`; a control added to a card is a `button`, `input`, `select`, `label` or `a`, or it would do both. `ui-states.js` can `{ hover }` (`ui-lib.js`; skipped on a phone).
 
+**v2.1.71 (PTO-626).** From 901px the tab's `.pane` has the edge and scrolls, not `.left`; `.left` and `.center` share the two rows of `.desk` by subgrid (`body.optrow`), so `#ltabs` is as tall as `#optbar` with no script, also where it wraps. A test of the Events tab's scroll reads `.pane[data-p="events"]`. In the calendar `.main` starts 3px higher, the room for a hovered month's outline.
+
 **v2.1.70 (PTO-614).** `boost(off, pto)` takes the days off, not the days added; `offOf(l)` sums them. `addDays` is Auto Maxxer's alone (its `add`). `sumFigs` and `sumStat` are gone.
 
 **v2.1.69 (PTO-614).** `sumFigs(l, pto)` gives a row's figures, for the box and `#sumpop`: used, gained, already off, off, boost. A part day is in no break: its row reads 0.5, −0.5, 0, 0, so the totals still add up.

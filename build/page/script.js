@@ -974,12 +974,13 @@ const PANES = ["max", "cal", "events"];   // PTO-388 (Lief, chat 84): Planner, C
 let goPane = () => {};
 { const LEFT = $("lpane"), TABS = [...$("ltabs").children], FIRST = {}, top = {}, DESK = document.querySelector(".desk");
   let aim = null, aimT = 0, raf = 0;
+  const at = t => LEFT.querySelector(`.pane[data-p="${t}"]`) || LEFT;   // from 901px the tab's pane scrolls, under the tabs' own box (PTO-626)
   const setTab = (t, focus) => {
     const from = LEFT.dataset.tab; if (from === t) return;
-    top[from] = LEFT.scrollTop; LEFT.dataset.tab = t;
+    top[from] = at(from).scrollTop; LEFT.dataset.tab = t;
     TABS.forEach(b => { const on = b.dataset.t === t; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
     if (FIRST[t]) { $(FIRST[t]).open = true; delete FIRST[t]; }
-    fixTops(); LEFT.scrollTop = top[t] || 0;
+    fixTops(); if (!NARROW.matches) at(t).scrollTop = top[t] || 0;   // on a phone each pane keeps its own place
   };
   const slide = (t, smooth) => { const x = PANES.indexOf(t); if (x < 0 || Math.abs(DESK.scrollLeft - x * DESK.clientWidth) < 2) return;
     aim = t; clearTimeout(aimT); aimT = setTimeout(() => { aim = null; }, 900);
@@ -1218,8 +1219,8 @@ function tabDraw(t) { let g = $("tabo"); if (!g) { g = document.createElementNS(
   ST_.addEventListener("scroll", placeDrops, { passive: true, capture: true });   // a box's own scroll too
   addEventListener("resize", () => { placeDrops(); foldFit(); }); placeDrops(); }
 // The fixed header of the Events tab: each piece sticks just under the one above it.
-// The search bar sits under the tabs, then the Event Catalog's title and the lists' head (tree-fix) when it is open (PTO-327).
-function fixTops() { let top = NARROW.matches ? 0 : $("ltabs").offsetHeight;   // PTO-114: on a phone the tabs sit above the pane
+// The search bar is first, then the Event Catalog's title and the lists' head (tree-fix) when it is open (PTO-327).
+function fixTops() { let top = 0;   // the tabs sit above the pane that scrolls: on a phone since PTO-114, everywhere since PTO-626
   for (const n of [document.querySelector('.pane > .search[data-g="events"]'), document.querySelector("#p-cats > summary"), $("tree-fix")]) { if (!n || !n.offsetHeight) continue; n.style.top = top + "px"; top += n.offsetHeight; }
   // An open category row, and the open subcategory under it, hold their place below the divider while their list scrolls, so
   // they cannot read as members of Current List (Lief, chat 38). One row per level is open, so at most three stack.
