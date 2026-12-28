@@ -1955,14 +1955,12 @@ function holdSync() {
 }
 // ---------- PTO-620, PTO-626 (Lief, 12/27/2026): what the Planner lists ----------
 // Every break of the plan, every holiday, and the user's own days: his reminders, the days he gave back in a card (AWAY, GIVEN). A break that is there only for an important date (an On Planner
-// event) shows while the Important Dates switch is on; it is off when the page opens, and only a press on it turns it on. (Three filter pills, Holidays, Auto Maxxer and Important, from v2.1.50 to v2.1.55.)
+// event) is not listed: the calendar and Events show those (a switch turned them on until v2.1.67; filter pills from v2.1.50 to v2.1.55). IMP: only the page tests set it, to read every card.
 let IMP = false; const GIVEN = new Set();   // GIVEN: the days given back in a card that carry an event or a reminder: those have a card at rest of their own (D4) and no place in AWAY
 const cardMine = G => { if (G.p.length || G.key[0] === "p" || G.away || G.own.some(i => GIVEN.has(i))) return true; if (G.key[0] !== "k") return false;
-  const D = range(G.at, G.to); return D.some(holAt) || D.some(i => at(i).some(e => e.pers)) || !D.some(i => at(i).some(e => !e.bank && e.tier === T_MAJOR && visible(e))); };
-// The switch ends the list and names what it would add; a press on it brings the first of them into view. l: their names, a: the first one's day
-function renderImp(l) { const b = $("imp-sw"), k = [...HOLD.keys()].filter(i => autoTag(i) && YF.sug.has(yearOf(i))).length; b.setAttribute("aria-checked", IMP); b.firstChild.textContent = `Important Dates (${l.length})`; $("imp-p").hidden = !l.length; $("imp-n").textContent = l.map(x => x.n).join(", "); IMPAT = l.length ? l[0].g : null;
-  const t = $("au-says"); t.textContent = k ? ` (${k})` : ""; t.title = k ? `Auto Maxxer placed ${plural(k, "PTO day")}: the Planner's cards with a bolt, and each day with one` : ""; }
-let IMPAT = null; $("imp-sw").addEventListener("click", () => { IMP = !IMP; renderSugs(); if (IMP) cardSeek(IMPAT); });
+  const D = range(G.at, G.to); return D.some(holAt) || D.some(i => at(i).some(e => e.pers)) || !D.some(i => at(i).some(e => e.tier === T_MAJOR && visible(e))); };   // a holiday the user has turned off is an On Planner event like any other
+function autoSays() { const k = [...HOLD.keys()].filter(i => autoTag(i) && YF.sug.has(yearOf(i))).length, t = $("au-says");
+  t.textContent = k ? ` (${k})` : ""; t.title = k ? `Auto Maxxer placed ${plural(k, "PTO day")}: the Planner's cards with a bolt, and each day with one` : ""; }
 let sugFocus = null, sugQuiet = null;
 const sugPast = G => Math.max(G.b ?? G.to, G.to) < floorI() || (EN !== null && Math.min(G.a ?? G.at, G.at) > EN);
 // PTO-626 (Lief, 12/27/2026), D10: one card a break, in date order. The card is the break as the calendar draws it: a strip of its days, the chevrons at its two ends. A break that holds
@@ -1973,12 +1971,11 @@ function renderSugs() {
   // PTO-272: each year's cards in its own panel, PTO Maxxer - <year>; the panel's title carries the year and its starting date
   const B = balance(), live = liveYears(), listed = {}, act = document.activeElement?.closest?.(".bk") ? document.activeElement : null, actD = act?.dataset.i, top = $("sugscroll").scrollTop; CARDS.clear();
   for (const y of YEARS) { $("sugs" + y).innerHTML = ""; $("p-sug" + y).hidden = !YF.sug.has(y) || !live.includes(y); $("h-sug" + y).textContent = `${y}${yearFrom(y)}`; }
-  const shown = y => YF.sug.has(y) && live.includes(y), clampY = y => Math.min(Math.max(y, YEARS[0]), YEARS[YEARS.length - 1]), segs = segments(), imp = [];
+  const shown = y => YF.sug.has(y) && live.includes(y), clampY = y => Math.min(Math.max(y, YEARS[0]), YEARS[YEARS.length - 1]), segs = segments();
   // The breaks: the cards of one break together, and a day at rest with the break it touches
   const by = new Map(); for (const G of SUGS) { if (sugPast(G)) continue; const k = G.rest ? "r" + G.key : G.a; if (!by.has(k)) by.set(k, { a: G.a, b: G.b, G: [] }); const x = by.get(k); x.G.push(G);
     if (G.rest) { x.a = G.own[0]; x.b = G.own[G.own.length - 1]; while (x.a > MINI && isOff(x.a - 1)) x.a--; while (x.b < MAXI && isOff(x.b + 1)) x.b++; } }
-  const list = []; for (const x of [...by.values()].sort((p, q) => p.a - q.a || p.b - q.b)) { const mine = x.G.some(cardMine);
-    if (!mine) { if (shown(clampY(cardYear(x.G[0])))) imp.push({ g: x.G[0].key, n: x.G[0].label.replace(/ Break$/, "") }); if (!IMP) continue; }
+  const list = []; for (const x of [...by.values()].sort((p, q) => p.a - q.a || p.b - q.b)) { if (!IMP && !x.G.some(cardMine)) continue;
     const z = list[list.length - 1]; if (z && x.a <= z.b + 1 && (z.G.some(G => G.rest) || x.G.some(G => G.rest))) { z.b = Math.max(z.b, x.b); z.G.push(...x.G.filter(G => !z.G.includes(G))); } else list.push(x); }
   // PTO-050 (Lief, chat 88): "it does join a break chronologically". A part day that touches a break stands as a row under that break's card (the earlier break when it touches two); any other stands between the cards by its date
   const parts = [...PART.keys()].filter(i => !isPast(i)).sort((p, q) => p - q), gone = new Set(), open = i => PART.has(i) && !PTO.has(i), meets = (i, st) => { let k = i + st; while (open(k)) k += st; return isOff(k) ? k : null; };
@@ -1990,7 +1987,7 @@ function renderSugs() {
     const ya = clampY(yearOf(x.a)), yz = clampY(yearOf(x.b)), y = x.G.length < 2 ? cardYear(x.G[0]) : shown(ya) ? ya : shown(yz) ? yz : cardYear(x.G[0]); if (!YF.sug.has(y)) continue;   // PTO-106: only the years shown; a card not listed keeps what it holds
     rowsTo(y, x.a); listed[y] = 1; $("sugs" + y).append(breakCard(x, segs, B, y)); }
   for (const y of YEARS) { if (shown(y)) rowsTo(y, Infinity); if (!listed[y]) $("sugs" + y).innerHTML = `<p class="note">No breaks or holidays in ${y}.</p>`; }
-  renderImp(imp); $("sugscroll").scrollTop = top;
+  autoSays(); $("sugscroll").scrollTop = top;
   if (sugFocus) { const [g, side, n] = sugFocus; sugFocus = null; const p = [...document.querySelectorAll(".sugs .pip")].find(p => p.dataset.g === g && p.dataset.side === side && p.dataset.n === n);
     if (p && !p.disabled) { if (sugQuiet) sugQuiet[3] = p; p.focus({ preventScroll: true }); } else { sugQuiet = null; CARDS.get(g)?.el.querySelector(".ttl").focus({ preventScroll: true }); } }   // v0.7.52: the chevron clicked is gone after the redraw (C7), so nothing is left to keep quiet
   else if (actD) document.querySelector(`.sugs button[data-i="${actD}"]`)?.focus({ preventScroll: true });   // the day pressed keeps the focus
@@ -2405,6 +2402,8 @@ function frameShow() { const [m, n] = S.auto.w, e = m + n, wrap = e > 12, R = wr
   bar.title = n === 12 ? "Drag either handle to favor part of the year" : "Drag a handle to resize it, or the middle to move it";
   [["au-wa", "First month", m], ["au-wb", "Last month", (e - 1) % 12]].forEach(([id, w, v]) => { const x = $(id); x.setAttribute("aria-label", `Timeframe: ${w.toLowerCase()}`); x.setAttribute("aria-valuenow", v + 1); x.setAttribute("aria-valuetext", MNAMES[v]); }); }
 // All, for the slider: the days left in the year with Auto-plan's own days given back, as Auto-plan counts them when it runs
+// What the plan of a PTO year holds: the days Auto Maxxer placed, and the user's own
+const aunHeld = y => { const d = ptoDays().filter(i => pyOf(i) === y); return [sumOf(d.filter(autoTag), dayCost), sumOf(d.filter(i => !autoTag(i)), dayCost)]; };
 const aunMax = y => { const b = balance()[y], mine = [...HOLD.keys()].filter(i => autoTag(i) && pyOf(i) === y), by = byDay(b, y, mine, goneCost), left = netWith(b, -sumOf(mine, goneCost), -by); return Math.max(0, Math.floor(left + autoSeek(y, left, b.exp - b.by + by) + 1e-6)); };
 // The words of a thermometer stand clear of its handles: the name in the first gap between them that holds it, the setting in the last, 18px from the bar's ends and,
 // where that is too tight, 9px. With no room for both the setting stands alone
@@ -2421,10 +2420,10 @@ function renderAuto() {
   frameShow();
   const live = pyOn(); let can = false;
   for (const y of PYS) { const on = live.includes(y); $("au-nl" + y).hidden = !on; if (!on) continue;
-    const ri = $("au-n" + y), mx = aunMax(y), n = A.n[y], v = n === null ? mx : Math.min(n, mx); ri.max = mx; ri.disabled = mx === 0; ri.value = v; if (v) can = true;
+    const ri = $("au-n" + y), mx = aunMax(y), n = A.n[y], [au, own] = aunHeld(y), v = n === null ? mx : Math.min(n, mx); ri.max = mx; ri.disabled = mx === 0; ri.value = v; if (v) can = true;
     ri.parentNode.style.setProperty("--fr", mx ? v / mx : 0); ri.parentNode.classList.toggle("nil", !v); $("au-nl" + y).classList.toggle("off", ri.disabled);
-    $("au-nh" + y).textContent = live.length > 1 ? `Days in ${pyName(y)}` : "Days to Use"; $("au-nt" + y).textContent = !mx ? "None Left" : !v ? "None" : v === mx ? `All ${bal(mx)}` : `${bal(v)} of ${bal(mx)}`;
-    ri.title = `Drag to set how many PTO days Auto Maxxer may use. ${n === null ? `Now all the days left in ${pyName(y)}` : `Now ${bal(v)} of ${balAmt(mx)} in ${pyName(y)}`}`; ri.setAttribute("aria-label", `PTO days for Auto Maxxer to use in ${pyName(y)}`); ri.setAttribute("aria-valuetext", v === mx ? "All" : balAmt(v)); }
+    $("au-nh" + y).textContent = live.length > 1 ? `Days in ${pyName(y)}` : "Days to Use"; $("au-nt" + y).textContent = !mx ? "None Left" : !v ? "None" : v === mx ? own && au && au >= mx ? `${bal(au)} Auto, ${bal(own)} Yours` : `All ${bal(mx)}` : `${bal(v)} of ${bal(mx)}`;
+    ri.title = `Drag to set how many PTO days Auto Maxxer may use. ${n === null ? `Now all the days left in ${pyName(y)}${own ? `, past the ${bal(own)} you placed yourself` : ""}` : `Now ${bal(v)} of ${balAmt(mx)} in ${pyName(y)}`}`; ri.setAttribute("aria-label", `PTO days for Auto Maxxer to use in ${pyName(y)}`); ri.setAttribute("aria-valuetext", v === mx ? "All" : balAmt(v)); }
   autoFit();
   const b = $("aureset"), more = AUTOSEEN.l.length > 0; b.textContent = has ? "Reset" : "Generate"; b.classList.toggle("go", !has); b.disabled = !has && !can;
   b.title = has ? "Remove the PTO days Auto Maxxer placed. Yours stay. Generate then gives another version" : !can ? "No PTO days to place" : more ? `Place your PTO days another way: ${name}` : `Place your PTO days: ${name}`;
@@ -2498,24 +2497,38 @@ const brkPrune = () => { const st = new Set(segments().map(x => x.a)); for (cons
 // PTO-204: the summary and both texts cover the year shown. A break is in it when it holds a PTO day of that year.
 const inShown = i => YF.sug.has(yearOf(i));
 const shownBreaks = () => segments().filter(x => x.p.some(inShown));
-const BOOST_SAYS = "The days off your PTO adds, past the PTO days used: 10 PTO days that add 14 days off are a 40% boost";
+// PTO-614 (Lief, 12/27/2026: "19, 38, 77, 100%"): the figures read in the order they are worked out: the PTO days used, the days off they add, all the days off of the breaks, the boost
+const sumStat = (n, w, cap) => `<span class="st"><span class="n">${n}</span><span class="l">${n === 1 ? w : w + "s"}${cap || ""}</span></span>`;
+const ptoOf = days => nd(days.filter(inShown).reduce((n, i) => n + dayFrac(i), 0));
 function renderSum() {
   const sum = $("sumline"), pd = $("sumpd");   // PTO-320 (Lief, chat 68): the same summary in PTO Days
   syncTitles(segments()); const bl = shownBreaks();
-  const offDays = bl.reduce((s, x) => s + (x.b - x.a + 1), 0);
-  const stat = (n, w, cap) => `<span class="st"><span class="n">${n}</span><span class="l">${n === 1 ? w : w + "s"}${cap || ""}</span></span>`;
-  const B2 = balance(), over = pyOn().filter(y => B2[y].left < 0), AH = accrual().ahead, nAhead = [...AH].filter(inShown).length, nPto = nd(ptoDays().filter(inShown).reduce((n, i) => n + dayFrac(i), 0));
+  const B2 = balance(), over = pyOn().filter(y => B2[y].left < 0), AH = accrual().ahead, nAhead = [...AH].filter(inShown).length, nPto = ptoOf(ptoDays());
   const warn = [...over.map(y => `${plural(nd(-B2[y].left), "PTO day")} over your ${pyName(y)} balance`), ...(nAhead ? [`${plural(nAhead, "PTO day")} ${nAhead === 1 ? "is" : "are"} ahead of accrual`] : [])];
-  const rest = bl.length
-    ? stat(offDays, "Day", " Off") + stat(bl.length, "Break")
-      + `<span class="st" title="${BOOST_SAYS}"><span class="n">${boost(bl.reduce((s, x) => s + addDays(x.a, x.b), 0), nPto)}</span><span class="l">Boost</span></span>`
+  const add = bl.reduce((s, x) => s + addDays(x.a, x.b), 0), off = bl.reduce((s, x) => s + (x.b - x.a + 1), 0);
+  const rest = bl.length ? `<span class="st"><span class="n">${nPto}</span><span class="l">PTO Used</span></span>` + sumStat(add, "Day", " Added") + sumStat(off, "Day", " Off") + `<span class="st"><span class="n">${boost(add, nPto)}</span><span class="l">Boost</span></span>`
     : `<span class="sub">Pick workdays on the Calendar or use Auto Maxxer. Totals shown here.</span>`;   // PTO-335 (Lief, chat 77); his words, chat 94
-  const wl = bl.length ? warn.map(x => `<span class="sub warn">${x}</span>`).join("") : "";
-  sum.innerHTML = (bl.length ? stat(nPto, "PTO Day", " Used") : "") + rest + wl; pd.innerHTML = rest;   // PTO-417 (Lief, chat 88): in PTO Boost the warning is a tip (the line was cut off); the Print window, which scrolls, keeps its line
-  if (warn.length) { pd.dataset.tip = warn.join(". ") + "."; pd.tabIndex = 0; pd.setAttribute("role", "note"); pd.setAttribute("aria-label", pd.dataset.tip); } else { delete pd.dataset.tip; pd.removeAttribute("tabindex"); pd.removeAttribute("role"); pd.removeAttribute("aria-label"); }   // PTO-336 (Lief, chat 79): N PTO days used in the Print window's box, not in PTO Days (Used there)
+  sum.innerHTML = rest + (bl.length ? warn.map(x => `<span class="sub warn">${x}</span>`).join("") : ""); pd.innerHTML = rest;   // PTO-417 (Lief, chat 88): in PTO Boost the warning is a tip (the line was cut off); the Print window, which scrolls, keeps its line
+  pd.disabled = !bl.length; if (warn.length && bl.length) { pd.dataset.tip = warn.join(". ") + "."; pd.removeAttribute("title"); } else { delete pd.dataset.tip; pd.title = bl.length ? "See the breaks behind these figures" : ""; }
   sum.classList.toggle("over", over.length > 0 || nAhead > 0); pd.classList.toggle("over", sum.classList.contains("over"));
+  if (!$("sumpop").hidden) { if (bl.length) sumPopFill(bl, warn); else sumPopShut(); }
   $("req-print-me").disabled = !bl.length;   // PTO-587: no Copy here
 }
+// PTO-614 (Lief, 12/27/2026: "2 x 9 day weeks - 133% boost, 17 x 4 day long weekends - 100% boost"): a press on the figures shows the breaks behind them, a row a length, the longest first; the last row is the box's own
+function sumPopFill(bl = shownBreaks(), warn = $("sumpd").dataset.tip ? [$("sumpd").dataset.tip.replace(/\.$/, "")] : []) {
+  const by = new Map(); for (const x of bl) { const n = x.b - x.a + 1; if (!by.has(n)) by.set(n, []); by.get(n).push(x); }
+  const row = (name, l, pto, tag = "td") => { const add = l.reduce((s, x) => s + addDays(x.a, x.b), 0); return `<tr><th scope="row">${name}</th>${[pto, add, l.reduce((s, x) => s + (x.b - x.a + 1), 0), boost(add, pto)].map(v => `<${tag}>${v}</${tag}>`).join("")}</tr>`; };
+  const part = l => ptoOf(ptoDays().filter(i => l.some(x => i >= x.a && i <= x.b))), rows = [...by].sort((p, q) => q[0] - p[0]);
+  $("sumpop-t").innerHTML = `<thead><tr><th scope="col">Breaks</th><th scope="col">PTO</th><th scope="col">Added</th><th scope="col">Off</th><th scope="col">Boost</th></tr></thead><tbody>${rows.map(([n, l]) => row(`${l.length} \u00d7 ${n}-day`, l, part(l))).join("")}</tbody>`
+    + (rows.length > 1 ? `<tfoot>${row(plural(bl.length, "break"), bl, ptoOf(ptoDays()))}</tfoot>` : "");
+  $("sumpop-w").textContent = warn.length ? warn.join(". ") + "." : ""; $("sumpop-w").hidden = !warn.length; sumPopAt(); }
+function sumPopShut() { $("sumpop").hidden = true; $("sumpd").setAttribute("aria-expanded", "false"); }
+function sumPopAt() { const w = $("sumpop"); if (w.hidden) return; const r = $("sumpd").getBoundingClientRect(), box = $("p-calc").getBoundingClientRect(); w.style.minWidth = Math.min(box.width, innerWidth - 16) + "px"; const W = w.offsetWidth, H = w.offsetHeight;   // as wide as its box, or as its figures need
+  w.style.left = Math.max(8, Math.min(box.right - W, innerWidth - W - 8)) + "px"; w.style.top = Math.max(8, r.bottom + 6 + H > innerHeight - 8 ? r.top - H - 6 : r.bottom + 6) + "px"; }
+$("sumpd").addEventListener("click", () => { const w = $("sumpop"); if (!w.hidden) return sumPopShut(); w.hidden = false; $("sumpd").setAttribute("aria-expanded", "true"); sumPopFill(); });
+document.addEventListener("pointerdown", ev => { if (!$("sumpop").contains(ev.target) && !$("sumpd").contains(ev.target)) sumPopShut(); }, true);
+document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !$("sumpop").hidden) { ev.preventDefault(); ev.stopPropagation(); sumPopShut(); } }, true);
+$("sumpd").addEventListener("blur", ev => { if (ev.relatedTarget) sumPopShut(); }); addEventListener("scroll", sumPopAt, true); addEventListener("resize", sumPopAt);
 const DFULL = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 // PTO-050: the hours after a date: every day's in Hours; in Days a part day's only, with its share of the day
 const dayNote = i => PART.has(i) && !PTO.has(i) ? `: ${hrTxt(PART.get(i).h)}${S.hrs.on ? "" : ` (${nd(dayFrac(i))} day)`}` : S.hrs.on ? `: ${hrTxt(lenOf(i))}` : "";
@@ -4067,7 +4080,7 @@ if (NARROW.matches) goPane("cal", true);   // PTO-348 (Lief, chat 76): a phone o
       tip.replaceChildren(...el.dataset.tip.split("_").map((t, k) => { if (!(k % 2)) return t; const u = document.createElement("u"); u.textContent = t; return u; })); tip.hidden = false;   // PTO-396 (Lief, chat 87): _word_ is underlined
       const w = tip.offsetWidth, x = Math.max(8, Math.min(r.left, innerWidth - w - 8)); tip.style.left = x + "px"; tip.style.top = r.bottom + 6 + "px"; }, wait); };
     el.addEventListener("pointerenter", ev => { if (ev.pointerType !== "touch") show(250); }); el.addEventListener("pointerleave", ev => { if (ev.pointerType !== "touch") hide(); });
-    if (el.id === "sumpd") { el.addEventListener("click", () => show(0)); el.addEventListener("focus", () => { if (el.matches(":focus-visible")) show(0); }); el.addEventListener("blur", hide); } }   // PTO-417: a press or the keyboard shows the warning too
+    if (el.id === "sumpd") { el.addEventListener("click", hide); el.addEventListener("focus", () => { if (el.matches(":focus-visible")) show(0); }); el.addEventListener("blur", hide); } }   // PTO-417: the keyboard shows the warning too; a press opens the breaks behind the figures, which carry it (PTO-614)
   addEventListener("scroll", hide, true); addEventListener("pointerdown", hide, true);
   // PTO-592 (Lief, chat 113): a day's hover while several plans are on the calendar, in this tip so a plan short can read red
   let cur = null; const calHide = () => { cur = null; clearTimeout(tm); tip.hidden = true; tip.classList.remove("cal"); };

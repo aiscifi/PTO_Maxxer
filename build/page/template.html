@@ -774,7 +774,11 @@ body:not(.xp) .day.part .ics, body:not(.xp) .day.part .pbag { display: none; }
 .hrpop .hbox { display: flex; width: 104px; height: 32px; border: 1px solid var(--line); border-radius: var(--r); } .hrpop .hbox input { flex: 1 1 0; min-width: 0; border: none; background: none; text-align: center; color: var(--ink); font-family: var(--f-body); font-size: 14px; font-weight: 700; } .hrpop .mstep { flex-basis: 30px; font-size: 15px; }
 .hrpop .hbs { display: flex; flex-wrap: wrap; gap: 6px; } .hrpop .sdef { padding: 6px 10px; } .hrpop #hr-use { flex: 1 0 100%; border-color: var(--ink); background: var(--pick); color: var(--ink); } .hrpop .sdef:disabled { opacity: .45; cursor: default; } .hrpop #hr-all, .hrpop #hr-none { flex: 1 1 0; }
 @media (pointer: coarse) { .hrpop { width: 264px; } .hrpop .sdef { padding: 10px; } .hrpop .hbox { height: 40px; width: 128px; } .hrpop .mstep { flex-basis: 40px; } }
-@media print { .hrpop { display: none; } }
+@media print { .hrpop, .sumpop { display: none; } }
+/* PTO-614 (Lief, 12/27/2026): the breaks behind PTO Boost, a row a length; the Hours window's surface */
+.sumpop { position: fixed; z-index: 60; box-sizing: border-box; max-width: calc(100vw - 16px); max-height: calc(100vh - 16px); overflow-y: auto; padding: 8px 12px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 8px 24px rgba(0,0,0,.14); } .sumpop[hidden] { display: none; }
+.sumpop table { width: 100%; border-collapse: collapse; font: 400 13px/18px var(--f-body); font-variant-numeric: tabular-nums; } .sumpop :is(th, td) { padding: 4px 0 4px 10px; text-align: right; white-space: nowrap; } .sumpop :is(th, td):first-child { padding-left: 0; text-align: left; }
+.sumpop thead th { font-size: 12px; font-weight: 600; color: var(--muted); } .sumpop tbody th { font-weight: 600; } .sumpop tfoot :is(th, td) { border-top: 1px solid var(--line); font-weight: 700; } .sumpop p { width: 0; min-width: 100%; margin: 6px 0 4px; font: 400 12px/16px var(--f-body); color: var(--muted); } .sumpop #sumpop-w { font-size: 13px; font-weight: 600; color: var(--ink); }
 /* PTO-151: leave/shutdown days carry the pre-approved mark in a violet of their own */
 .lg.leave, .day.leave { background: color-mix(in srgb, var(--leave) 30%, var(--surface)); border: 2px solid var(--leave); --bw: 2px; } .day.leave .n { color: var(--ink); }
 /* PTO-151: search heads the Events tab; the page's notes are a panel there */
@@ -983,12 +987,9 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 /* PTO-551, PTO-558 (Lief, chat 107): the Planner tab: no box round the cards (#p-max was a panel); the tabs and the views row hold still and
    the cards scroll in #sugscroll, whose scroll bar starts under the views row */
 .pmax { min-width: 0; } .sugscroll { min-height: 0; }
-/* PTO-626 (Lief, 12/27/2026: "how much real estate the Important Dates and Auto Maxxer filters take up"): nothing stands over the cards. The switch that lists the breaks of important dates ends the list, with their names; Auto Maxxer's count is in the title of its own box (patterns row 41) */
-.plh { margin: 12px 0 0; padding: 6px 9px 0; border-top: 1px solid var(--line); } .plh p { margin: 0; font: 400 13px/18px var(--f-body); color: var(--muted); }
-.swl { display: flex; align-items: center; gap: 8px; padding: 4px 0; border: 0; border-radius: 4px; background: none; font: 600 13px/18px var(--f-body); color: var(--muted); cursor: pointer; } .swl[aria-checked="true"] { color: var(--ink); }
-.swl > i, .swt { flex: none; position: relative; display: block; box-sizing: border-box; width: 36px; height: 20px; padding: 0; border: 0; border-radius: 10px; background: var(--field); cursor: pointer; } :is(.swl > i, .swt)::after { content: ""; position: absolute; left: 3px; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--surface); transition: left .12s; }
-:is(.swl[aria-checked="true"] > i, .swt[aria-checked="true"]) { background: var(--focus); } :is(.swl[aria-checked="true"] > i, .swt[aria-checked="true"])::after { left: 19px; } :is(.swl, .swt):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) { :is(.swl > i, .swt)::after { transition: none; } }
+.swt { flex: none; position: relative; display: block; box-sizing: border-box; width: 36px; height: 20px; padding: 0; border: 0; border-radius: 10px; background: var(--field); cursor: pointer; } .swt::after { content: ""; position: absolute; left: 3px; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--surface); transition: left .12s; }
+.swt[aria-checked="true"] { background: var(--focus); } .swt[aria-checked="true"]::after { left: 19px; } .swt:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .swt::after { transition: none; } }
 @media screen and (min-width: 901px) {
   .left[data-tab="max"] { overflow: hidden; padding-bottom: 0; scrollbar-gutter: auto; padding-right: 8px; }
   .left[data-tab="max"] #p-max { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
@@ -1043,7 +1044,7 @@ body.art { background: var(--bg); --fiber: url("data:image/svg+xml,%3Csvg%20xmln
 body.art .panel { background-color: var(--panel); background-image: var(--fiber); }    /* the settings boxes and the Planner's cards on the theme's paper */
 /* PTO-312 (Lief, chat 104): the theme's paper also under the Planner's view row, the settings drops, the windows, the menu and its panes, the Event Catalog's head and sticky rows,
    and the floating lists and tips; pills and entry boxes keep their fill (PTO-529) */
-body.art :is(.views, .strip details[open] > .drop, .strip .tabft .folds3 > details[open] > .drop, .win, .menu, .mpane, .rmenu, .clist, .results, .keypop, #hovtip, .optbar, .hrpop, .namepop, #p-cats > summary, .tree-fix, .node.open, .multin) { background-color: var(--panel); background-image: var(--fiber); }
+body.art :is(.views, .strip details[open] > .drop, .strip .tabft .folds3 > details[open] > .drop, .win, .menu, .mpane, .rmenu, .clist, .results, .keypop, #hovtip, .optbar, .hrpop, .sumpop, .namepop, #p-cats > summary, .tree-fix, .node.open, .multin) { background-color: var(--panel); background-image: var(--fiber); }
 /* PTO-584 (Lief, chat 112): the picture behind the whole page, on a layer fixed to the window (the calendar's pane alone until v2.1.31); the pane is clear,
    the settings boxes let it through (a_panel, 72%); the menu, windows and floating lists keep their paper */
 body.art::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--paper) var(--art) var(--artpos, center) / cover no-repeat; }
@@ -1192,9 +1193,9 @@ body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.
 .strip .pkgs { margin-top: 8px; } .strip .calcp { margin: 8px 0 0; }   /* PTO-400: the pills' foot level with the folds' */
 .strip #legal { max-height: none; overflow: visible; padding-right: 0; margin-top: 0; }
 /* PTO Boost: three figures across, each label under its figure */
-.strip #sumpd { margin-top: 8px; min-height: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px 8px; padding: 6px 4px; text-align: center; }   /* PTO-395: 4px at the sides (8px until v2.0.l): the group outline takes 20px; the note keeps two lines from 1420px */
+.strip #sumpd { margin-top: 8px; min-height: 0; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 2px 6px; padding: 6px 4px; text-align: center; }   /* PTO-395: 4px at the sides (8px until v2.0.l): the group outline takes 20px; the note keeps two lines from 1420px */
 .strip #sumpd .st { flex-direction: column; align-items: center; gap: 0; }
-.strip #sumpd .l { font-size: 12px; line-height: 1.2; }
+.strip #sumpd .n { font-size: 20px; } .strip #sumpd .l { font-size: 12px; line-height: 1.2; white-space: normal; max-width: 40px; }
 .strip #sumpd .sub { text-align: left; }
 .strip #sumpd .sub:only-child { grid-column: 1 / -1; }
 @media (max-width: 1199px) {
@@ -1215,7 +1216,7 @@ body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.
 .strip details[open] > .drop { border: 2px solid var(--focus); border-top: 0; border-radius: 0 0 var(--r) var(--r); }
 .strip .oshift .drop .spills { margin-top: 4px; } .strip #spills { grid-template-columns: repeat(auto-fit, minmax(max(48px, 26%), 1fr)); }   /* five shifts, on two rows in a narrow box */
 .strip .lfold .drop label:first-of-type { border-top: none; }
-#sumpd { cursor: default; } #sumpd:hover { border-color: var(--line); } #sumpd.over, #sumpd.over:hover { border-color: var(--ovr-ed); box-shadow: inset 0 0 0 2px var(--ovr); cursor: help; } #sumpd:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }   /* PTO-414; PTO-417 (Lief, chat 88): the warning is a tip, so the outline at full strength is the cue at rest */
+.strip #sumpd:not(:disabled):hover { border-color: var(--ink); } .strip #sumpd:not(:disabled):hover, .strip #sumpd[aria-expanded="true"] { background: var(--pick); } #sumpd:disabled { cursor: default; } .strip #sumpd.over, .strip #sumpd.over:hover { border-color: var(--ovr-ed); box-shadow: inset 0 0 0 2px var(--ovr); } #sumpd:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }   /* PTO-414; PTO-417 (Lief, chat 88): the warning is a tip, so the outline at full strength is the cue at rest */
 #legal label.stday { outline: 1px solid var(--c-legal); outline-offset: -1px; border-radius: var(--r); }   /* PTO-413 (Lief, chat 87): a state's own day in the Holiday List, outlined, ticked or not, while the state is chosen */
 .sttag { display: inline-block; margin-right: 6px; padding: 0 4px; border: 1px solid var(--line); border-radius: 4px; font-size: 10px; font-weight: 700; line-height: 15px; color: var(--muted); }   /* PTO-386: a row the state added */
 /* PTO-389 (Lief, chats 84 and 85): PTO Days' four boxes are one width, 6px apart, in the settings row's one pill look (below); the
@@ -1327,7 +1328,7 @@ body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.
 #p-days .meter .mgrp .cell.big .v.over { justify-self: center; align-self: center; padding: 1px 7px; border-radius: 4px; background: var(--ovr); }
 #p-days.yrs .meter .mgrp .cell.entry input { font-size: 13px; } #p-days.yrs .meter .mgrp .cell:not(.entry) .v { font-size: 15px; } .yrs .meter .mstep { flex-basis: 14px; }
 .strip .sdef:not([data-arm], #aureset) { margin-right: -6px; padding-inline: 6px; border-color: transparent; background: none; font: 500 12px/1.3 var(--f-body); } .strip .sdef:not([data-arm], #aureset):hover { background: var(--pick); }
-.strip #sumpd { background: none; border-color: transparent; } .strip .calcp button { border: 0; background: none; font-size: 13px; color: var(--focus); } .strip .calcp button:hover { background: var(--pick); color: var(--focus); }
+.strip #sumpd { background: none; } .strip #sumpd:disabled { border-color: transparent; } .strip .calcp button { border: 0; background: none; font-size: 13px; color: var(--focus); } .strip .calcp button:hover { background: var(--pick); color: var(--focus); }
 .strip :is(.folds3, #legal) .divlab { margin-top: 4px; font-size: 12px; font-weight: 600; letter-spacing: 0; text-transform: none; } .strip :is(.folds3, #legal) .divlab .fs, .strip #legal .divlab { color: var(--focus); } .strip .fs .fn { font-weight: 700; color: var(--ink); }
 .strip:is(.n1, .n3) .divlab { font-size: 11px; }
 .strip #p-legal .pkgs { margin-bottom: 6px; } .strip #p-legal .stbox { margin-block: 0; } .strip #p-legal #legal { margin-bottom: 0; } .strip #p-legal #legal .divlab { margin-top: 3px; }
@@ -1369,7 +1370,7 @@ body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.
 .mast .nbtn + .nbtn { border-left-color: var(--field); }
 /* PTO-629: the settings row's boxes on the same lines: a button at the right ends where the box's content ends, a foot of words stands level with the other boxes' */
 .strip #calcdef:not([data-arm]) { text-align: right; } .strip #aureset:not(.go) { margin-right: -6px; padding-inline: 6px; min-width: 0; } .strip #aureset:not(.go):hover { background: var(--pick); }
-.strip #sumpd { padding-inline: 0; } .strip #p-calc > .calcp { margin-top: auto; justify-content: space-between; } .strip .calcp button { flex: none; min-height: 0; height: 17px; padding-block: 0; line-height: 17px; position: relative; top: 0; margin-inline: -4px; font-size: 12px; font-weight: 600; }
+.strip #sumpd { padding-inline: 5px; margin-inline: -4px; width: auto; } .strip #p-calc > .calcp { margin-top: auto; justify-content: space-between; } .strip .calcp button { flex: none; min-height: 0; height: 17px; padding-block: 0; line-height: 17px; position: relative; top: 0; margin-inline: -4px; font-size: 12px; font-weight: 600; }
 :is(.plist .rep, .plist .ptoadd, .mlist .ptoadd, .node .clr, .node .st, #cat-sel) { font-family: var(--f-body); }   /* words on a button take the page's face; the data face is for figures */
 .legal input[type="checkbox"] { cursor: pointer; } .legal label.before input { cursor: default; }
 .lg.str.free { background: color-mix(in srgb, var(--streak) 26%, var(--surface)); border-color: color-mix(in srgb, var(--streak) 45%, var(--surface)); }
@@ -1685,8 +1686,8 @@ body.basic:not(.multi) #yr-nm { display: none; } body.basic:not(.multi) .yr .tlh
       </details>
       <!-- PTO-388 (Lief, chat 84): out of PTO Days into a box of its own; each figure's label under it -->
       <details class="panel" id="p-calc" open>
-        <summary><h2 class="ph"><span class="pht" data-tip="Your plan's totals. Boost is the days off your PTO adds, past the PTO days used: 10 PTO days that add 14 days off are a 40% boost. HR Request and Detailed Plan open the plan to copy or print."><span id="h-calc">PTO Boost</span></span><span class="sctl phr"><button type="button" class="sdef" id="calcdef" title="Reset Plan: put every value of this Cal back to its default (the dates shown, the other Cals and the theme stay)">Reset Plan</button></span></h2></summary>
-        <div class="sumline sumbtn" id="sumpd"></div>   <!-- PTO-320 (Lief, chat 68): the summary of PTO Request Details. PTO-414 (Lief, chat 87): not clickable; the pills open Detailed Plan (Event Plan until v2.0.37) and HR Request (a click opened Event Plan until v2.0.q) -->
+        <summary><h2 class="ph"><span class="pht" data-tip="Your plan's totals. Press the figures to see the breaks behind them. Boost is the days off your PTO adds, past the PTO days used: 10 PTO days that add 14 days off are a 40% boost. HR Request and Detailed Plan open the plan to copy or print."><span id="h-calc">PTO Boost</span></span><span class="sctl phr"><button type="button" class="sdef" id="calcdef" title="Reset Plan: put every value of this Cal back to its default (the dates shown, the other Cals and the theme stay)">Reset Plan</button></span></h2></summary>
+        <button type="button" class="sumline sumbtn" id="sumpd" aria-haspopup="true" aria-expanded="false" aria-controls="sumpop"></button>   <!-- PTO-320 (Lief, chat 68): the summary of PTO Request Details. PTO-614 (Lief, 12/27/2026): four figures, and a press shows the breaks behind them (#sumpop); not clickable from PTO-414 (chat 87) until v2.1.67. The pills open Detailed Plan (Event Plan until v2.0.37) and HR Request (a click opened Event Plan until v2.0.q) -->
         <div class="pkgs calcp" role="group" aria-label="Print"><button type="button" id="calc-hr" aria-haspopup="dialog" title="The request to send HR, to copy or print">HR Request</button><button type="button" id="calc-me" aria-haspopup="dialog" title="Each break: its dates, its PTO days and its events, to copy or print">Detailed Plan</button></div>   <!-- PTO-400 (Lief, chat 87): out of the Print menu -->
       </details>
   </div>
@@ -1708,7 +1709,6 @@ body.basic:not(.multi) #yr-nm { display: none; } body.basic:not(.multi) .yr .tlh
         <!-- PTO-470 (Lief, chat 96): what the calendar's pane shows: Calendar or Timeline (in the header until v2.0.52) -->
         <div class="views" id="views"><div class="vtog" id="vtog" role="radiogroup" aria-label="View"><button type="button" role="radio" id="vw-cal" data-w="Calendar" aria-checked="true" title="Show the calendar">Calendar</button><button type="button" role="radio" id="vw-tl" data-w="Timeline" aria-checked="false" title="Show the year in one line: your breaks, the holidays and your totals">Timeline</button></div></div>
         <div class="sugscroll" id="sugscroll">   <!-- the year folds (p-sug<year>), made by the script -->
-          <div class="plh" id="imp-p"><button type="button" class="swl" id="imp-sw" role="switch" aria-checked="false" title="List the breaks that are there only for an important date, such as Easter or Mother&rsquo;s Day">Important Dates<i></i></button><p id="imp-n"></p></div>   <!-- PTO-626 (Lief, 12/27/2026): off when the page opens; at the end of the list since v2.1.67, over it until then -->
         </div>
       </div>
       </div>
@@ -1801,6 +1801,7 @@ body.basic:not(.multi) #yr-nm { display: none; } body.basic:not(.multi) .yr .tlh
   <button type="button" role="menuitem" data-s="hrs" id="ds-hrs">Hours&hellip;</button>
   <button type="button" role="menuitem" data-s="sel" id="ds-sel">Select Days</button>
 </div>
+<div class="sumpop" id="sumpop" role="region" aria-label="The breaks behind PTO Boost" hidden><table id="sumpop-t"></table><p>Added includes the PTO days. Off also counts the days already off.</p><p id="sumpop-w" hidden></p></div>   <!-- PTO-614 (Lief, 12/27/2026) -->
 <div class="hrpop" id="hrpop" role="dialog" aria-labelledby="hr-day" hidden>
   <div class="hd" id="hr-day"></div>
   <div class="hn"><span class="hbox"><button type="button" class="mstep" id="hr-dn" aria-label="A quarter hour less">&minus;</button><input type="text" id="hr-n" inputmode="decimal" maxlength="5" autocomplete="off" aria-label="Hours of PTO" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other"><button type="button" class="mstep" id="hr-up" aria-label="A quarter hour more">+</button></span><span id="hr-of"></span></div>
