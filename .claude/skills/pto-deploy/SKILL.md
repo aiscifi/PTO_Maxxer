@@ -8,7 +8,7 @@ description: Deploy a published PTO Maxxer page to ptomaxxer.com and verify it. 
 a label already published and checked on the artifact. Cloudflare serves the Worker `pto-maxxer` (`wrangler.jsonc`, static
 assets in `site/`) and deploys on a push to main that changes `site/*` or `wrangler.jsonc`.
 
-1. The working tree is clean. `tools/deploy <label>` runs all the checks on that label (about four minutes; not on one that was live before), rebuilds that label's commit (from PTO-330 the typefaces and jsPDF as files of the host), writes `site/index.html`, adds the line to
+1. The working tree is clean. `tools/deploy <label>` rebuilds that label's commit (from PTO-330 the typefaces and jsPDF as files of the host), writes `site/index.html`, adds the line to
    `deploys.tsv`, stages both and prints the sha256.
 2. Commit `chore: deploy <label>`, `git pull --rebase origin main`, `git push origin main`.
 3. Verify once Cloudflare's build is done (a minute or two): `https://ptomaxxer.com/` serves the printed sha256, the

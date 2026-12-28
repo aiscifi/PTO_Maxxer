@@ -14,9 +14,6 @@ commit="$(awk -F'\t' -v l="$label" '$1==l {print $2}' "$top/publishes.tsv")"
 [ -z "$(git -C "$top" status --porcelain)" ] || { echo "deploy: the working tree is not clean; commit first" >&2; exit 1; }
 tmp="$(mktemp -d)"; trap 'git -C "$top" worktree remove --force "$tmp" >/dev/null 2>&1 || rm -rf "$tmp"' EXIT
 git -C "$top" worktree add -q --detach "$tmp" "$commit"
-# PTO-629: a small change is published on part of the checks, so all of them run here on what goes live. A label that has been live before (a rollback) skips them.
-if cut -f1 "$top/deploys.tsv" 2>/dev/null | grep -qxF "$label"; then echo "deploy: $label has been live before, so it is not checked again"
-else { node "$tmp/tools/tests/page.js" --named --script "$tmp/build/page/script.js" && node "$tmp/tools/tests/ui.js" --script "$tmp/build/page/script.js"; } || { echo "deploy: the checks failed; nothing was changed" >&2; exit 1; }; fi
 (cd "$tmp/build" && PTO_SITE=1 PTO_LABEL="$label" bash build.sh >/dev/null)
 grep -q "BUILD_RAW = \"$label\"" "$tmp/build/pto-planner.html" || { echo "deploy: the label is not in the built page" >&2; exit 1; }
 cp "$tmp/build/pto-planner.html" "$top/site/index.html"

@@ -6,10 +6,10 @@
 #   PTO-495  eslint on script.js (tools/tests/eslint.config.mjs), with the page cases
 #   PTO-629  ui.js: every state of the page, on a desktop and a phone, against the rules of look and wording
 #   PTO-494  data-pass.js: the page on the tables as built, when they change
-# A commit that changes the page, its data or the tests runs the named cases of the page test (seconds). Nothing else runs on a commit.
-# A small page change may name what it touches, and then only that is checked: PTO_STATES, PTO_CASES (tools/tests/small).
+# A page change runs only what it names (Lief, 12/27/2026: "Stop running the full check"): PTO_STATES, the states of ui-states.js it can be seen in, and PTO_CASES,
+# parts of the names of the cases in page.js it touches. The page empty and planned are always opened. Nothing runs the whole set on its own:
 # The generated sweep is not part of a commit, a publish or any automation (Lief, chats 45 and 46): run it only when he asks.
-#   tools/tests/run --all    the named cases and every state at four widths, light and dark: what tools/deploy runs
+#   tools/tests/run --all    the named cases and every state at four widths, light and dark (about four minutes), by hand, only when he asks
 #   tools/tests/run --page   the named cases and a sample of the sweep
 #   tools/tests/run --full   the named cases and the whole sweep, about an hour
 top="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -22,8 +22,6 @@ case "$1" in
   --full) exec node "$top/tools/tests/page.js" --full --script "$script" ;;
   --page) exec node "$top/tools/tests/page.js" --script "$script" ;;
 esac
-# Lief, chat 45 (11/27/2026): while the card functions are being iterated a commit runs the named cases only (seconds).
-# The sweep is run by hand (--page for a sample, --full for all of it) when he asks for it, not on each change.
 if git -C "$top" diff --cached --name-only 2>/dev/null | grep -qE '^(build/page/|build/source/|build/scripts/|tools/tests/)'; then
   # PTO-495 (chat 99): the linter, under a second; eslint is in the cloud workspace
   command -v eslint >/dev/null 2>&1 || { echo "tools/tests/run: eslint is not installed, the linter cannot run" >&2; exit 1; }
@@ -32,15 +30,10 @@ if git -C "$top" diff --cached --name-only 2>/dev/null | grep -qE '^(build/page/
   if git -C "$top" diff --cached --name-only 2>/dev/null | grep -qE '^(build/source/|build/scripts/)'; then
     node "$top/tools/tests/data-pass.js" --script "$script" || exit 1
   fi
-  # PTO-629: the look and the words, on every state of ui-states.js, beside the named cases: plurals, names, title case, cut words, cursors, contrast, alignment (docs/ui-review.md)
-  if st="$(sh "$top/tools/tests/small" --cached)"; then
-    [ -n "$PTO_CASES" ] || { echo "tools/tests/run: name the cases the change touches in PTO_CASES, or none" >&2; exit 1; }
-    echo "checks: a small change, only the states $st and the cases $PTO_CASES"; set -- --only "$st"
-  else st=""; set --; fi
-  log="$(mktemp)"; node "$top/tools/tests/ui.js" --at 1440,390 --light "$@" --script "$script" >"$log" 2>&1 & ui=$!
-  if [ -z "$st" ]; then node "$top/tools/tests/page.js" --named --script "$script"; a=$?
-  elif [ "$PTO_CASES" = none ]; then a=0
-  else node "$top/tools/tests/page.js" --named --only "$PTO_CASES" --script "$script"; a=$?; fi
+  # PTO-629: the look and the words of the states named, beside the cases named: plurals, names, title case, cut words, cursors, contrast, alignment (docs/ui-review.md)
+  st="empty,planned${PTO_STATES:+,$PTO_STATES}"; [ -n "$PTO_STATES" ] && [ -n "$PTO_CASES" ] || echo "checks: name what the change touches in PTO_STATES and PTO_CASES; without them only the page empty and planned is opened"
+  log="$(mktemp)"; node "$top/tools/tests/ui.js" --at 1440,390 --light --only "$st" --script "$script" >"$log" 2>&1 & ui=$!
+  a=0; case "$PTO_CASES" in ""|none) ;; *) node "$top/tools/tests/page.js" --named --only "$PTO_CASES" --script "$script"; a=$? ;; esac
   wait "$ui"; b=$?; cat "$log"; rm -f "$log"
   [ "$a" -eq 0 ] && [ "$b" -eq 0 ]; exit
 fi

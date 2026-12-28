@@ -73,12 +73,12 @@ Hooks in `tools/hooks` refuse a commit that breaks any of these. They are not ad
    file for every row whose first line matches the row, plain ASCII, sorted. It also holds the instruction files to their
    shape: `CLAUDE.md` at most 100 lines, `STATE.md` at most 4,000 bytes, and no `docs/working-agreement.md`. It fails when the sha256 of
    `site/index.html` is not the last line of `deploys.tsv` (PTO-487).
-7. **If `tools/tests/run` exists it must pass.** It runs the engine and Auto-plan tests on every commit, and the named cases of the
+7. **If `tools/tests/run` exists it must pass.** It runs the engine and Auto-plan tests on every commit, and the cases named in `PTO_CASES` of the
    headless page test (`tools/tests/page.js`, PTO-195; seconds) when the commit changes `build/page/`, `build/source/`, `build/scripts/`
    or `tools/tests/`. It reads the frozen 2027-2028 data block `tools/tests/data-2027-2028.js` (PTO-252; `PTO_DATA=source`
    builds the block from `build/source` instead). The page test needs node, playwright and Chrome, which the cloud workspace has. The generated sweep is
    `tools/tests/run --page` for a sample and `--full` for all of it; no commit runs it.
-   A small page change may name the states and cases it touches and run only those (`docs/ui-review.md`); a deploy runs them all.
+   A page change names the states and cases it touches and runs only those (`docs/ui-review.md`); the whole set is `--all`, by hand.
    A commit that changes the page also runs ESLint on `script.js` (`tools/tests/eslint.config.mjs`, under a second; PTO-495).
    A commit that changes `build/source` or `build/scripts` also loads the page once on the tables as built and checks the
    Federal schedule against the statute (`tools/tests/data-pass.js`, seconds; PTO-494).

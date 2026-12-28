@@ -1,4 +1,4 @@
-// PTO-629: what a rule can hold of the page's look and words, on every state of ui-states.js. A commit that touches build/page runs it at two widths, in light; publish-prep runs all of it.
+// PTO-629: what a rule can hold of the page's look and words, on every state of ui-states.js. A commit runs it on the states the change names, at two widths, in light; publish-prep on the same at four widths and in dark.
 //   node tools/tests/ui.js [--only a,b] [--at 1440,1200,1024,390] [--light] [--script file]
 // It cannot say whether a screen reads well: that is the visual review, docs/ui-review.md.
 "use strict";

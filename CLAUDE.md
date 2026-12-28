@@ -51,8 +51,9 @@ These are long. Search them for the part in hand; do not read them whole.
 - The hooks enforce the commit format and run the tests. Fix what they refuse; do not bypass them.
 - The commit's tests, plus real clicks on what changed, are enough. The generated sweep takes about an hour and runs only when he
   asks.
-- A small page change (60 lines or fewer) may run only the checks it names (Lief, 12/27/2026): `PTO_STATES=<states> PTO_CASES=<cases or
-  none>` before the commit, `PTO_STATES` before `tools/publish-prep`; see `docs/ui-review.md`. Otherwise, and for a deploy, all run.
+- Checks are targeted: name what a page change touches, `PTO_STATES=<states> PTO_CASES=<cases or none>`, before the commit and
+  `tools/publish-prep` (`docs/ui-review.md`). The full set (`tools/tests/run --all`) runs only when Lief asks (12/27/2026: "Stop running
+  the full check"), not for a publish or a deploy.
 - A visual change is checked against `docs/patterns.md`, which is updated with it.
 - **Finding small flaws is not Lief's work.** Before he is asked to look, a page change passes both steps of `docs/ui-review.md`: the
   rules (`tools/tests/ui.js`, run by the commit), and a review of its rendered pictures, light, dark and phone, by a new subagent that did
