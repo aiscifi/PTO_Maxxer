@@ -504,7 +504,11 @@ div[data-lastpass-root], div[data-lastpass-icon-root] { display: none !important
 @media (min-width: 901px) {
   /* PTO-142: the tabs of both side panes and the calendar's toolbar are one bar: the same height (--bar) and the same 2px line under it, so the line runs level across the three panes. */
   .detail:empty::before { content: "Select a day on the calendar to see its details."; font-size: 13px; color: var(--muted); }
-  .ltabs { position: static; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); } .ltabs button { margin-bottom: -1px; }   /* PTO-626: a box; the selected tab's underline lies on its edge */
+  /* PTO-626 (Lief, 12/28/2026): the tabs' box holds the two buttons as the Cal row holds Calendar | Timeline: the same place in the box, size, line, fill and type (.prv .vtog), no underline */
+  .ltabs { position: static; grid-auto-columns: 90px; align-content: start; padding: 8px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+  .ltabs button { box-sizing: border-box; height: 32px; margin: 0; padding: 0 4px; border: 1px solid var(--field); background: var(--surface); font-family: inherit; font-size: 13px; font-weight: 600; }
+  .ltabs button:first-child { border-right: 0; border-radius: var(--r) 0 0 var(--r); } .ltabs button:last-child { border-radius: 0 var(--r) var(--r) 0; }
+  .ltabs button[aria-selected="true"] { border-color: var(--field); background: var(--pick); font-weight: 700; }
   .pane { display: flex; flex-direction: column; gap: 14px; }
   .pane > .search[data-g="events"] { box-shadow: 0 -8px 0 0 var(--bg); }   /* hides what scrolls in the pane's 8px over the pinned search */
   .ltabs [data-t="cal"], .left[data-tab="max"] > .pane:not([data-p="max"]), .left[data-tab="events"] > .pane:not([data-p="events"]) { display: none; }
