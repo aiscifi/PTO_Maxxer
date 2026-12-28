@@ -2497,16 +2497,18 @@ const brkPrune = () => { const st = new Set(segments().map(x => x.a)); for (cons
 // PTO-204: the summary and both texts cover the year shown. A break is in it when it holds a PTO day of that year.
 const inShown = i => YF.sug.has(yearOf(i));
 const shownBreaks = () => segments().filter(x => x.p.some(inShown));
-// PTO-614 (Lief, 12/27/2026: "19, 38, 77, 100%"): the figures read in the order they are worked out: the PTO days used, the days off they add, all the days off of the breaks, the boost
-const sumStat = (n, w, cap) => `<span class="st"><span class="n">${n}</span><span class="l">${n === 1 ? w : w + "s"}${cap || ""}</span></span>`;
+// PTO-614 (Lief, 12/27/2026: "The math in the main display and the detail rows does not add up"): PTO used + days gained + already off = days off, in the box and in every row. Gained is what
+// the PTO adds past itself (addDays less the PTO used), so the boost is gained over used.
+const sumStat = (n, l) => `<span class="st"><span class="n">${n}</span><span class="l">${l}</span></span>`, minus = v => String(v).replace("-", "\u2212");
+// l: breaks, pto: the PTO days they count -> [used, gained, already off, off, boost]
+const sumFigs = (l, pto) => { const add = l.reduce((s, x) => s + addDays(x.a, x.b), 0), off = l.reduce((s, x) => s + (x.b - x.a + 1), 0); return [pto, minus(nd(add - pto)), off - add, off, boost(add, pto)]; };
 const ptoOf = days => nd(days.filter(inShown).reduce((n, i) => n + dayFrac(i), 0));
 function renderSum() {
   const sum = $("sumline"), pd = $("sumpd");   // PTO-320 (Lief, chat 68): the same summary in PTO Days
   syncTitles(segments()); const bl = shownBreaks();
   const B2 = balance(), over = pyOn().filter(y => B2[y].left < 0), AH = accrual().ahead, nAhead = [...AH].filter(inShown).length, nPto = ptoOf(ptoDays());
   const warn = [...over.map(y => `${plural(nd(-B2[y].left), "PTO day")} over your ${pyName(y)} balance`), ...(nAhead ? [`${plural(nAhead, "PTO day")} ${nAhead === 1 ? "is" : "are"} ahead of accrual`] : [])];
-  const add = bl.reduce((s, x) => s + addDays(x.a, x.b), 0), off = bl.reduce((s, x) => s + (x.b - x.a + 1), 0);
-  const rest = bl.length ? `<span class="st"><span class="n">${nPto}</span><span class="l">PTO Used</span></span>` + sumStat(add, "Day", " Added") + sumStat(off, "Day", " Off") + `<span class="st"><span class="n">${boost(add, nPto)}</span><span class="l">Boost</span></span>`
+  const rest = bl.length ? sumFigs(bl, nPto).map((v, i) => sumStat(v, ["PTO Used", `Day${v === "1" ? "" : "s"} Gained`, "Already Off", `Day${v === 1 ? "" : "s"} Off`, "Boost"][i])).join("")
     : `<span class="sub">Pick workdays on the Calendar or use Auto Maxxer. Totals shown here.</span>`;   // PTO-335 (Lief, chat 77); his words, chat 94
   sum.innerHTML = rest + (bl.length ? warn.map(x => `<span class="sub warn">${x}</span>`).join("") : ""); pd.innerHTML = rest;   // PTO-417 (Lief, chat 88): in PTO Boost the warning is a tip (the line was cut off); the Print window, which scrolls, keeps its line
   pd.disabled = !bl.length; if (warn.length && bl.length) { pd.dataset.tip = warn.join(". ") + "."; pd.removeAttribute("title"); } else { delete pd.dataset.tip; pd.title = bl.length ? "See the breaks behind these figures" : ""; }
@@ -2517,10 +2519,10 @@ function renderSum() {
 // PTO-614 (Lief, 12/27/2026: "2 x 9 day weeks - 133% boost, 17 x 4 day long weekends - 100% boost"): a press on the figures shows the breaks behind them, a row a length, the longest first; the last row is the box's own
 function sumPopFill(bl = shownBreaks(), warn = $("sumpd").dataset.tip ? [$("sumpd").dataset.tip.replace(/\.$/, "")] : []) {
   const by = new Map(); for (const x of bl) { const n = x.b - x.a + 1; if (!by.has(n)) by.set(n, []); by.get(n).push(x); }
-  const row = (name, l, pto, tag = "td") => { const add = l.reduce((s, x) => s + addDays(x.a, x.b), 0); return `<tr><th scope="row">${name}</th>${[pto, add, l.reduce((s, x) => s + (x.b - x.a + 1), 0), boost(add, pto)].map(v => `<${tag}>${v}</${tag}>`).join("")}</tr>`; };
-  const part = l => ptoOf(ptoDays().filter(i => l.some(x => i >= x.a && i <= x.b))), rows = [...by].sort((p, q) => q[0] - p[0]);
-  $("sumpop-t").innerHTML = `<thead><tr><th scope="col">Breaks</th><th scope="col">PTO</th><th scope="col">Added</th><th scope="col">Off</th><th scope="col">Boost</th></tr></thead><tbody>${rows.map(([n, l]) => row(`${l.length} \u00d7 ${n}-day`, l, part(l))).join("")}</tbody>`
-    + (rows.length > 1 ? `<tfoot>${row(plural(bl.length, "break"), bl, ptoOf(ptoDays()))}</tfoot>` : "");
+  const tr = (name, v) => `<tr><th scope="row">${name}</th>${v.map(x => `<td>${x}</td>`).join("")}</tr>`, row = (name, l, pto) => tr(name, sumFigs(l, pto));
+  const part = l => ptoOf(ptoDays().filter(i => l.some(x => i >= x.a && i <= x.b))), rows = [...by].sort((p, q) => q[0] - p[0]), nPart = nd(ptoOf(ptoDays()) - ptoOf(ptoDays().filter(i => PTO.has(i))));   // a part day is PTO that is in no break
+  $("sumpop-t").innerHTML = `<thead><tr><th scope="col">Breaks</th><th scope="col">PTO Used</th><th scope="col">Days Gained</th><th scope="col">Already Off</th><th scope="col">Days Off</th><th scope="col">Boost</th></tr></thead><tbody>${rows.map(([n, l]) => row(`${l.length} \u00d7 ${n}-day`, l, part(l))).join("")}${nPart ? row("Part days", [], nPart) : ""}</tbody>`
+    + (rows.length > 1 || nPart ? `<tfoot>${row(plural(bl.length, "break"), bl, ptoOf(ptoDays()))}</tfoot>` : "");
   $("sumpop-w").textContent = warn.length ? warn.join(". ") + "." : ""; $("sumpop-w").hidden = !warn.length; sumPopAt(); }
 function sumPopShut() { $("sumpop").hidden = true; $("sumpd").setAttribute("aria-expanded", "false"); }
 function sumPopAt() { const w = $("sumpop"); if (w.hidden) return; const r = $("sumpd").getBoundingClientRect(), box = $("p-calc").getBoundingClientRect(); w.style.minWidth = Math.min(box.width, innerWidth - 16) + "px"; const W = w.offsetWidth, H = w.offsetHeight;   // as wide as its box, or as its figures need
