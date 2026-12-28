@@ -3107,7 +3107,7 @@ function planCanvas(ys, o = {}) {
   txt(pgName, P, y, `700 30px ${FD}`, v("--ink")); if (!BASIC || SCN.on.size > 1) txt(scnName(SCN.cur), W - P, y, `600 18px ${FB}`, v("--muted"), "right");   // PTO-543 (chat 110): the page's months and the plan's name; PTO Maxxer and ptomaxxer.com left the page
   y += 40;
   if (!big) { const stats = [[nPto, nPto === 1 ? "PTO day used" : "PTO days used"], [offDays, offDays === 1 ? "day off" : "days off"], [bl.length, bl.length === 1 ? "break" : "breaks"], [boost(offDays, nPto), "boost"]];
-    let x = P; for (const [n, l] of stats) { txt(String(n), x, y, `600 24px ${FM}`, v("--ink")); x += g.measureText(String(n)).width + 8; txt(l, x, y, `500 15px ${FB}`, v("--muted")); x += g.measureText(l).width + 28; }
+    let x = P; for (const [n, l] of stats) { txt(String(n), x, y, `700 24px ${FB}`, v("--ink")); x += g.measureText(String(n)).width + 8; txt(l, x, y, `500 15px ${FB}`, v("--muted")); x += g.measureText(l).width + 28; }
     y += 30; }
   let x = P; for (const [k, l] of lg) { swatch(k, x, y - 13, 18, 16); txt(l, x + 26, y, `500 13px ${FB}`, v("--muted")); x += 26 + g.measureText(l).width + 24; }
   y += 28;
@@ -3238,8 +3238,8 @@ function docPages() {
     let y = 48 + 34 + 14 + 2;
     if (pg.first) { const yi = byYear.get(pg.y).filter(it => it.edge === "streak"), nP = nd(yi.reduce((s, it) => s + it.p.filter(inShown).reduce((n, i) => n + dayFrac(i), 0), 0)), nO = offOf(yi);
       const figs = [[String(nP), nP === 1 ? "PTO day used" : "PTO days used"], [String(nO), nO === 1 ? "day off" : "days off"], [String(yi.length), yi.length === 1 ? "break" : "breaks"], [boost(nO, nP), "boost"]];
-      const ws = figs.map(([n, l]) => Math.max(tw(n, `600 30px ${FM}`), tw(l, `500 11px ${FB}`))), gap = (X1 - PX - ws.reduce((a, b) => a + b, 0)) / 3;
-      let x = PX; figs.forEach(([n, l], k) => { const al = k === 3 ? "right" : "left", xx = k === 3 ? X1 : x; txt(n, xx, y + 14 + 25, `600 30px ${FM}`, v("--ink"), al); txt(l, xx, y + 14 + 30 + 13, `500 11px ${FB}`, v("--muted"), al); x += ws[k] + gap; });
+      const ws = figs.map(([n, l]) => Math.max(tw(n, `700 30px ${FB}`), tw(l, `500 11px ${FB}`))), gap = (X1 - PX - ws.reduce((a, b) => a + b, 0)) / 3;
+      let x = PX; figs.forEach(([n, l], k) => { const al = k === 3 ? "right" : "left", xx = k === 3 ? X1 : x; txt(n, xx, y + 14 + 25, `700 30px ${FB}`, v("--ink"), al); txt(l, xx, y + 14 + 30 + 13, `500 11px ${FB}`, v("--muted"), al); x += ws[k] + gap; });
       y += 74; g.fillStyle = v("--line"); g.fillRect(PX, y, X1 - PX, 1); y += 16;
       const y0 = dayIndex(pg.y, 0, 1), y1 = dayIndex(pg.y, 11, 31), N = y1 - y0 + 1, px = i => PX + (X1 - PX) * Math.max(0, Math.min(N, i - y0)) / N;
       g.fillRect(PX, y + 18, X1 - PX, 1);
@@ -3267,7 +3267,7 @@ function docPages() {
         txt(fit(a.t, `400 10.5px ${FB}`, tW - 13), tx + 13, ty, `400 10.5px ${FB}`, v("--ink")); }
       ty += 19;
       if (typeof it.fig === "string") txt(fit(it.fig, `400 10.5px ${FB}`, tW), tx, ty, `400 10.5px ${FB}`, v("--muted"));
-      else { let fx = tx; for (const [b, l] of it.fig) { fx += txt(b, fx, ty, `600 12px ${FM}`, v("--ink")); fx += txt(l, fx, ty, `400 10.5px ${FB}`, v("--muted")); } }
+      else { let fx = tx; for (const [b, l] of it.fig) { fx += txt(b, fx, ty, `600 12px ${FB}`, v("--ink")); fx += txt(l, fx, ty, `400 10.5px ${FB}`, v("--muted")); } }
       const cx = X1 - 14 - CALW, cy = y + 10; DOW2.forEach((d, k) => txt(d, cx + k * 25 + 11, cy + 8, `500 7.5px ${FM}`, v("--muted"), "center"));
       const s0 = mon0(it.a), nW = weeks(it);
       for (let k = 0; k < nW * 7; k++) { const i = s0 + k, inb = i >= it.a && i <= it.b, col = k % 7, row = Math.floor(k / 7), x = cx + col * 25, yy = cy + 12 + row * 23;
