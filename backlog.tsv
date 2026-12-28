@@ -1,10 +1,8 @@
 ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note	Group	Prelim Value	Prelim Effort
 PTO-299	UX	2.1	9	Open	v2_3_features	Help Menu: a help function in the menu, holding the guided walkthrough and the help text (yet to be written); with the 0.8 external review's E1 (one stated first step on an empty plan) and E6 (what the marks mean) (PTO-501)				Lief, chat 65. Bears on PTO-056 (guided first-run path; chat 10: no pop-ups, cues in the left pane)	G7 Onboarding, accessibility and look	Medium	Medium
-PTO-622	UX	2.1		Built	v2_3_features	PTO Balance: Prorate PTO is a pill, not a checkbox; no dotted underline under Prorate PTO and Fiscal Start; both in capitals as the box's other labels				Lief, chat 117			
-PTO-634	Planner	2.1		Built	v2_3_features	Accruals with a Fiscal Start: PTO accrues by the fiscal year, not the calendar year				Lief, 12/28/2026			
-PTO-635	UX	2.1		Built	v2_3_features	Reminders: the date field takes a month and day, no year				Lief, 12/28/2026			
-PTO-636	Calendar	2.1		Built	v2_3_features	December 24, 2027 reads Christmas (observed)				Lief, 12/28/2026			
 PTO-637	UX	2.1		Built	v2_3_features	Themes: every theme's picture fills the whole window, and Image shows it over the whole window with a slightly longer fade in; Danger Noodle and Sheep credited with place and year				Lief, 12/28/2026	G7 Onboarding, accessibility and look		
+PTO-638	UX	2.1		In progress	v2_3_features	Custom Range: the mouse wheel over the range calendar moves its months				Lief, 12/28/2026			
+PTO-639	UX	2.1		In progress	v2_3_features	Reset on PTO Balance and on Your Schedule clears the box's submenus too				Lief, 12/28/2026			
 PTO-034	Release	2.2		Open	v2_3_features	PWA / TWA packaging	Low-Med	Medium	R7	Native rewrite not warranted	G8 Platform	Medium	Low-Med
 PTO-216	UX	2.2		Open	v2_3_features	Personal Reminders: a preloaded set of custom icons to choose from when adding a reminder day (cake for a birthday, heart for an anniversary, and the like)				Lief, chat 50	G6 Interaction	Low-Med	Low-Med
 PTO-342	Planner	2.2		Open	v2_3_features	Check a trip: a typed first and last day, its PTO cost and days off, one click to take it; with PTO-212				Chat 75 project review (docs/reviews/project-review-1.0.md), F4. Lief, chat 75: added. Lief, chat 83: depends on PTO-212 and PTO-213 (right click and long press)	G6 Interaction	Med-High	Low-Med
@@ -618,12 +616,16 @@ PTO-618	Planner	2.1		Done	closed	PTO Maxxer cards: a click on a card's center al
 PTO-619	Planner	2.1		Done	closed	PTO Maxxer cards: a click on a card's title centers the calendar on its break and highlights the break				Lief, chat 117			
 PTO-620	UX	2.1		Rejected	closed	PTO Maxxer cards: a filter (Holidays, Auto Maxxer, Important) over the cards				Lief, chat 117			
 PTO-621	Calendar	2.1		Done	closed	Events: Dia de los Muertos (with its accent) on 11/01 and 11/02, On Calendar; the search finds a name typed without its accents				Lief, chat 117			
+PTO-622	UX	2.1		Done	closed	PTO Balance: Prorate PTO is a pill, not a checkbox; no dotted underline under Prorate PTO and Fiscal Start; both in capitals as the box's other labels				Lief, chat 117			
 PTO-623	Planner	2.1		Done	closed	PTO Maxxer cards: a card of days taken by hand or by Auto Maxxer vanishes when its center releases them; keep it, or show where it went (proposed)				Lief, chat 117			
 PTO-626	UX	2.1		Done	closed	Settings row redesign: three zones (Your PTO, Auto Maxxer, Your Plan), joined bars and plain text in place of pills, submenus that show their value, breaks as solid shapes, themes that are colors only (proposed, mockup only)				Lief, chat 118			
 PTO-627	Maintenance	2.1		Done	closed	Session files cut: CLAUDE.md to what the code does not show, STATE.md to holds and gaps; the Built status; pto orient shows the labels and what waits on his check				Lief, chat 120; continues PTO-222			
 PTO-628	UX	2.1		Done	closed	Planned Features: the menu list regrouped from the open backlog, for Lief's review, then the menu entry opened				Lief, project thread 12/27/2026; continues PTO-517			
 PTO-629	UX	2.1		Done	closed	Consistency review: every screen, menu and message read as a first-time visitor would (plurals, titles, counts, on/off states, cursors, controls that do not show their use), the faults fixed, and a check for each kind that a test can hold							
 PTO-630	UX	2.1		Done	closed	Reset Plan and Reset All Plans clear the Custom Range and the Year box too, in Basic and Advanced, so Settings In Use goes with them				Lief, project thread 12/28/2026			
+PTO-634	Planner	2.1		Done	closed	Accruals with a Fiscal Start: PTO accrues by the fiscal year, not the calendar year				Lief, 12/28/2026			
+PTO-635	UX	2.1		Done	closed	Reminders: the date field takes a month and day, no year				Lief, 12/28/2026			
+PTO-636	Calendar	2.1		Done	closed	December 24, 2027 reads Christmas (observed)				Lief, 12/28/2026			
 PTO-432	Calendar	2.2		Merged	closed	The calendar shows several plans at the same time				Merged into PTO-596 (Lief, chat 114)	G3 Sharing and output		
 PTO-507	Release	2.3P		Done	closed	Blog: a Blog entry in the menu and a /blog section on ptomaxxer.com that holds the content pages (PTO-503 first)	High	Medium		Lief, chat 100: 'Add a Blog to the menu.'			
 PTO-512	Release	2.3P		Done	closed	Blog: an introductory post on the genesis of PTO Maxxer that graciously acknowledges the similar sites	High	Low		Lief, chat 100: now			
