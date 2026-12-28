@@ -32,7 +32,7 @@ function rules() {
   for (const e of ctl) { const r = e.getBoundingClientRect(); if (r.width < 2 || r.bottom <= 0 || r.top >= innerHeight) continue; const box = e.closest(".strip, .results, .sugscroll, .main, .pane, .left, .tlv, .menu, .mpane, .win-b, .desk"), q = box ? box.getBoundingClientRect() : { left: 0, right: innerWidth, top: 0, bottom: innerHeight };
     if (!box && (r.left < -1 || r.right > innerWidth + 1)) bad("past the edge", id(e));
     const x = r.left + r.width / 2, y = r.top + r.height / 2; if (x < q.left || x > q.right || y < q.top || y > q.bottom || x > innerWidth || y > innerHeight) continue;
-    const h = document.elementFromPoint(x, y); if (h && h !== e && !e.contains(h) && !h.contains(e) && !h.closest(".calz, .drop, .menu, .mpane, .keyfab, .hovtip, .rmenu, .results, .clist, #hrpop, #sumpop, .moved") && !h.closest("label")?.contains(e)) bad("covered", `${id(e)} by ${id(h)}`); }
+    const h = document.elementFromPoint(x, y); if (h && h !== e && !e.contains(h) && !h.contains(e) && !h.closest(".calz, .drop, .menu, .mpane, .keyfab, .hovtip, .rmenu, .results, .clist, #hrpop, #sumpop, #sumbrk, .moved") && !h.closest("label")?.contains(e)) bad("covered", `${id(e)} by ${id(h)}`); }
   if (document.documentElement.scrollWidth > innerWidth + 1) bad("past the edge", `the page scrolls sideways by ${document.documentElement.scrollWidth - innerWidth}px`);
   // R6 the pointer
   for (const e of ctl) { const c = getComputedStyle(e).cursor, off = e.disabled || e.getAttribute("aria-disabled") === "true"; if (e.closest("[data-off]") || e.matches("#strip > .panel > summary, .day.ctx, .day.bef") || getComputedStyle(e).pointerEvents === "none") continue;

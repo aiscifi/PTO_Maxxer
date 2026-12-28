@@ -928,3 +928,5 @@ Storage: `SCN_KEY` is `pto-planner.plans.v2`, with no year in it. In memory a pl
 **v2.1.86 (PTO-638, PTO-639).** The wheel listener is on `.rpk` (the range picker), not passive: 80px of `deltaY` is a month, `pkTo` holds the ends, the page behind never moves. `sdef` empties `PERS`, `S.mand`, `SXD`, `PRE` and `PRENAME` before `schedDefault()`; `pdef` puts `S.pin`, `S.pro` and `S.renew` back.
 
 **v2.1.87 (PTO-637).** `artShut` hides `#artv` at once; only the fade in is a transition. A saved theme id that `themes.tsv` no longer holds (Danger Noodle, `noodle`) opens on Default.
+
+**v2.1.88 (PTO-640, PTO-641).** `#sumbrk` is a row's breaks: `sumBrk(tr)` shows them, `sumBrk(null)` hides them, `sumBrkAt` places them, `SUMBRK` holds the rows of the last `sumPopFill`. A mouse has 200ms to cross into the list; touch toggles by `click`. `#sumpop` is last in the page, so Tab is led from `#sumpd` into its rows and back out. A submenu closes on a `pointerdown` outside its own `details`, its box included; the focused field is blurred first so that its value is taken, and `LOPEN` is emptied at once, since the same press may redraw Company Holidays before `toggle` fires.
