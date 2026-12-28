@@ -930,3 +930,5 @@ Storage: `SCN_KEY` is `pto-planner.plans.v2`, with no year in it. In memory a pl
 **v2.1.87 (PTO-637).** `artShut` hides `#artv` at once; only the fade in is a transition. A saved theme id that `themes.tsv` no longer holds (Danger Noodle, `noodle`) opens on Default.
 
 **v2.1.88 (PTO-640, PTO-641).** `#sumbrk` is a row's breaks: `sumBrk(tr)` shows them, `sumBrk(null)` hides them, `sumBrkAt` places them, `SUMBRK` holds the rows of the last `sumPopFill`. A mouse has 200ms to cross into the list; touch toggles by `click`. `#sumpop` is last in the page, so Tab is led from `#sumpd` into its rows and back out. A submenu closes on a `pointerdown` outside its own `details`, its box included; the focused field is blurred first so that its value is taken, and `LOPEN` is emptied at once, since the same press may redraw Company Holidays before `toggle` fires.
+
+**v2.1.89 (PTO-643 to PTO-645).** `#aureset` is Generate or Regenerate, `#auclr` is Reset (Advanced, with a plan), `autoOff` takes Auto Maxxer's days away. `setMode` calls `renderAuto`, since the button differs by mode. The Strategy range sets `S.auto.k` with no plan too. `autoSays` and `#au-says` are gone.
