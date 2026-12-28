@@ -769,7 +769,7 @@ body:not(.xp) .day.part .ics, body:not(.xp) .day.part .pbag { display: none; }
 /* PTO-038 (Lief, chats 91 and 92): carryover not used by its date is red: its figures in PTO Balance (Carryover, and Used in the fold), the day on the calendar, the line to the day on the Timeline */
 .sro { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* PTO-038 (Lief, chat 93): a red clock before the figure, which keeps its place and its ink; the label names the date */
-.strip .mgrp .cell .v { position: relative; } .clk { position: absolute; right: calc(100% + 5px); top: 50%; width: 13px; height: 13px; margin-top: -6.5px; color: var(--warn); } .mgrp .mh.by { color: var(--ink); } .strip .mgrp .cell .v .of { font-weight: 400; color: var(--muted); }
+.strip .mgrp .cell .v { position: relative; } .clk { position: absolute; right: calc(100% + 5px); top: 50%; width: 13px; height: 13px; margin-top: -6.5px; color: var(--warn); } .mgrp .mh.by { color: var(--ink); } .strip .mgrp .cell .v.prt:not(.over), .v.prt .clk { color: var(--focus); } .strip .mgrp .cell .v .of { font-weight: 400; color: var(--muted); }
 /* the hours of one day: the menu's surface (pattern 42) at the cell */
 /* PTO-212 (Lief, chat 102): Day Status is the Menu's surface (pattern 42) beside the day, fixed as the hours window is; the day's status in the selected fill */
 .dsmenu { position: fixed; top: 0; left: 0; right: auto; z-index: 61; min-width: 180px; }
@@ -1342,7 +1342,7 @@ body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.
 #p-days #hrg { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto 28px auto; } #p-days #hrg.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } #p-days #hrg .cell { grid-row: 2; } #p-days #hrg .mh:not([hidden]) { grid-row: 3; grid-column: auto; display: block; font-size: 10px; } #p-days #hrg .mh::after { content: none; } #p-days #hrg .mstep { display: block; }   /* PTO-472 (Lief, chat 96): with two years or more the fold took the years' columns, and the hours box lay over the toggle */
 #hrg .mh { letter-spacing: 0; } #hrg:not(.c2) .ontog button { font-size: 11px; } #hrg:not(.c2) .mh { white-space: normal; }
 /* PTO-622 (Lief, 12/27/2026): PTO Year, the fourth submenu of PTO Balance while a Custom Range is on and nothing accrues: Fiscal Start and the Prorate switch, a line each (a row of the box, which made every box taller, from PTO-460 to v2.1.55) */
-.pyr { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; padding: 6px 0; font: 600 13px/18px var(--f-body); color: var(--ink); } .pyr + .pyr { border-top: 1px solid var(--line); } .pyr > span:has(+ .swt[aria-checked="false"]) { color: var(--muted); } .pyr small { display: block; font-size: 12px; font-weight: 400; line-height: 16px; color: var(--muted); }
+.pyr { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; padding: 6px 0; font: 600 13px/18px var(--f-body); color: var(--ink); } .pyr[hidden] { display: none; } .pyr + .pyr { border-top: 1px solid var(--line); } .pyr > span:has(+ .swt[aria-checked="false"]) { color: var(--muted); } .pyr small { display: block; font-size: 12px; font-weight: 400; line-height: 16px; color: var(--muted); }
 .pyr input { flex: none; width: 74px; height: 32px; box-sizing: border-box; border: 1px solid var(--field); border-radius: var(--r); background: var(--surface); text-align: center; font: 600 14px var(--f-body); color: var(--ink); } .pyr input[aria-invalid="true"] { border-color: var(--warn); }
 /* PTO-626 (Lief, 12/27/2026): a look for each job. One of several: a joined bar. Which days: a week of joined days. A figure: no box. An action: words. A submenu: its name, in the action color. On or off: a switch */
 .strip .pkgs:not(.calcp) { flex: none; flex-wrap: nowrap; gap: 0; border: 1px solid var(--field); border-radius: var(--r); overflow: hidden; } .strip .pkgs:not(.calcp) label { flex: 1 1 auto; min-height: 28px; border: 0; border-radius: 0; background: none; font-weight: 600; color: var(--muted); } .strip .pkgs:not(.calcp) label ~ label { border-left: 1px solid var(--line); } .strip .pkgs:not(.calcp) label:hover { background: var(--bg); color: var(--ink); }
@@ -1382,7 +1382,7 @@ body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.
 #st-in::placeholder, #en-in::placeholder, #rn-in::placeholder, #pers-date::placeholder, #pers-name::placeholder, .mlist .mrow input::placeholder { font-weight: 400; color: var(--muted); }
 #st-in[aria-invalid="true"], #en-in[aria-invalid="true"], #rn-in[aria-invalid="true"], #pers-date[aria-invalid="true"], .mlist .mrow input[aria-invalid="true"] { border-color: var(--warn); }
 #st-in, #en-in, #rn-in { width: calc(9ch + 12px); padding: 0 4px; text-align: center; }
-#pers-date { width: calc(8ch + 18px); padding-left: 8px; padding-right: 4px; } #pers-name { padding-left: 9px; padding-right: 9px; }
+#pers-date { width: calc(5ch + 20px); padding-left: 8px; padding-right: 4px; } #pers-name { padding-left: 9px; padding-right: 9px; }
 
 .mlist .mrow .mname { padding-left: 7px; padding-right: 7px; } .mlist .mrow :is(.mdate, .mnum) { width: calc(8ch + 12px); padding-left: 2px; padding-right: 2px; }
 #p-special .mpills { margin-top: 2px; } #p-special .mlist { margin-top: 10px; } #p-pers .padd { margin-top: 2px; }
@@ -1430,6 +1430,7 @@ body.basic:not(.multi) #yr-nm { display: none; } body.basic:not(.multi) .yr .tlh
 <symbol id="i-leaf" viewBox="0 0 16 16"><use href="#i-autumn"/></symbol>
 <symbol id="i-winter" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M8 1.5v13M2.4 4.75l11.2 6.5M2.4 11.25l11.2-6.5"/><path d="M6.3 2.6L8 4l1.7-1.4M6.3 13.4L8 12l1.7 1.4"/></g></symbol>
 <symbol id="i-clock" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M8 4.5V8l2.3 1.6"/></g></symbol>
+<symbol id="i-part" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></symbol>
 <symbol id="i-heart" viewBox="0 0 16 16"><path d="M8 13.5S2 9.8 2 5.9A3 3 0 0 1 8 4.6a3 3 0 0 1 6 1.3c0 3.9-6 7.6-6 7.6z" fill="currentColor"/></symbol>
 <symbol id="i-shamrock" viewBox="0 0 16 16"><g fill="currentColor"><circle cx="8" cy="4.6" r="2.6"/><circle cx="4.9" cy="8.4" r="2.6"/><circle cx="11.1" cy="8.4" r="2.6"/></g><path d="M8 9v5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
 <symbol id="i-football" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M2.4 13.6c-.9-3.6.3-7 2.6-9.1s5.300-3 8.600-2.100c.9 3.600-.3 7-2.600 9.100s-5.300 3-8.600 2.100z" stroke-width="1.4"/><path d="M5.900 10.100l4.200-4.200M6.700 7.700l1.600 1.600M8 6.400L9.600 8" stroke-width="1.200"/></g></symbol>
@@ -1633,7 +1634,7 @@ body.basic:not(.multi) #yr-nm { display: none; } body.basic:not(.multi) .yr .tlh
           <summary class="divlab" title="Click to show or hide your PTO year"><span class="fs" id="pyf-l"><span>PTO Year</span></span></summary>
         <div class="drop">
           <div class="pyr"><label for="rn-in" data-tip="For a company whose PTO follows a fiscal year. Type the day that year starts, such as 07/01: your PTO renews on it. Leave 01/01 for a calendar year.">Fiscal Start<small>The day your PTO renews</small></label><input type="text" id="rn-in" maxlength="5" placeholder="mm/dd" inputmode="numeric" autocomplete="off" aria-label="Fiscal start: the month and day your PTO year begins" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other"></div>
-          <div class="pyr"><span id="pro-l">Prorate PTO<small id="pro-s"></small></span><button type="button" class="swt" id="pro-c" role="switch" aria-checked="false" aria-labelledby="pro-l" data-tip=""></button></div>
+          <div class="pyr" id="pro-w"><span id="pro-l">Prorate PTO<small id="pro-s"></small></span><button type="button" class="swt" id="pro-c" role="switch" aria-checked="false" aria-labelledby="pro-l" data-tip=""></button></div>
         </div>
         </details>
         </div>
@@ -1670,7 +1671,7 @@ body.basic:not(.multi) #yr-nm { display: none; } body.basic:not(.multi) .yr .tlh
           <summary class="divlab" title="Click to show or hide Reminders: your own dates, birthdays and anniversaries. Click PTO on one to take the day"><span class="fs" id="ref-l">Reminders</span></summary>
         <div class="drop" id="p-pers">
           <form class="padd" id="pers-form" data-default="Personal reminder" autocomplete="off">
-            <span class="pdate"><input type="text" id="pers-date" inputmode="numeric" placeholder="mm/dd/yy" maxlength="10" title="Press Enter to add" aria-label="Date, mm/dd/yy" aria-describedby="pers-err" autocomplete="off" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other"></span>
+            <span class="pdate"><input type="text" id="pers-date" inputmode="numeric" placeholder="mm/dd" maxlength="5" title="Press Enter to add" aria-label="Date, mm/dd" aria-describedby="pers-err" autocomplete="off" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other"></span>
             <input type="text" id="pers-name" maxlength="60" data-words="Birthday|Anniversary" placeholder="B-day/Anniv (optional)" aria-label="What it is (optional)" autocomplete="off" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other">
             <button type="submit" class="mgo" id="pers-go" title="Press Enter to add" aria-label="Add this reminder">&#9166;</button>
           </form>

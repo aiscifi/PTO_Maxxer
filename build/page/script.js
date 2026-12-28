@@ -274,9 +274,10 @@ const TODAY_I = (() => { const n = new Date(); return dayIndex(n.getFullYear(), 
 let ST = null, EN = null;
 const outR = i => (ST !== null && i < ST) || (EN !== null && i > EN);
 const isPast = i => i < TODAY_I || outR(i);
-// PTO-460 (Lief, chat 96): Prorate PTO and PTO renews on are offered with a Custom Range alone, so they count only while one is on, and not with accruals, which bring PTO by the payday; PYK keeps what was set for the next one
+// PTO-460 (Lief, chat 96): Prorate PTO and Fiscal Start are offered with a Custom Range alone, so they count only while one is on; PYK keeps what was set for the next one. Accruals bring PTO by the payday,
+// so nothing is prorated with them; they run by the PTO year, so Fiscal Start counts (PTO-634, Lief, 12/28/2026; not with accruals until v2.1.83)
 const PYK = { pro: null, renew: null };
-for (const k of ["pro", "renew"]) Object.defineProperty(S, k, { get: () => ST === null || S.pin.mode === "accrued" ? null : PYK[k], set: v => { PYK[k] = v; } });
+for (const k of ["pro", "renew"]) Object.defineProperty(S, k, { get: () => ST === null || (k === "pro" && S.pin.mode === "accrued") ? null : PYK[k], set: v => { PYK[k] = v; } });
 const floorI = () => ST !== null ? Math.max(ST, TODAY_I) : TODAY_I;   // PTO-460 (Lief, chat 95): the first day that can be planned: today, or the starting date
 // PTO-460 (Lief, chat 96): with a Future date the whole year it is in is drawn, the days before it greyed; without one nothing before today is
 const showI = () => ST !== null ? Math.min(dayIndex(yearOf(ST), 0, 1), floorI()) : TODAY_I;
@@ -436,14 +437,16 @@ function buildMeter() {
     if (!r || r.inp.disabled) return; const v = parseFloat(r.inp.value) || 0; r.inp.value = numShow(Math.min(balMax(), Math.max(0, Math.round((v + +b.dataset.d) * 100) / 100)));
     r.inp.dispatchEvent(new Event("input")); renderInputs(); scnKeep(); });
 }
-const CLK = `<svg class="i clk" aria-hidden="true"><use href="#i-clock"/></svg>`;
+const CLK = `<svg class="i clk" aria-hidden="true"><use href="#i-clock"/></svg>`, PRT = `<svg class="i clk" role="img" aria-label="Prorated"><use href="#i-part"/></svg>`;
 function renderMeter() {
   const B = balance(), live = pyOn(), many = live.length > 1; $("p-days").classList.toggle("yrs", many); $("strip").style.setProperty("--rows", Math.max(1, live.length)); $("p-days").style.setProperty("--yw", S.renew ? "52px" : "36px"); const anyC = live.some(y => carryOf(y) > 0);   // PTO-260 (Lief, chat 95): a row a year, led by its year, the words once under the last; the settings row is as tall as they need
   for (const y of PYS) $("mg" + y).classList.toggle("gone", !live.includes(y));
   for (const y of live) { const b = B[y]; for (const e of [$("mg" + y), $("cg" + y)]) e.classList.toggle("last", y === live[live.length - 1]); $("myr" + y).textContent = pyName(y); $("myr" + y).hidden = !many;   // PTO-184; PTO-272: in the PTO Days panel, a group per year shown
     $("myr" + y).title = `PTO for ${S.renew ? idxShow(pyA(y)) + " to " + idxShow(pyB(y) - 1) : y}. Type Available in its box, Carryover in the line below.`;
     $("used" + y).textContent = bal(b.used + b.pre);   // PTO-153: pre-approved days count as selected
-    $("used" + y).parentNode.title = b.pre ? `${balAmt(b.used)} in this request and ${balAmt(b.pre)} pre-approved` : ""; $("left" + y).textContent = bal(b.rem); $("left" + y).classList.toggle("over", b.left < 0);
+    $("used" + y).parentNode.title = b.pre ? `${balAmt(b.used)} in this request and ${balAmt(b.pre)} pre-approved` : ""; $("left" + y).classList.toggle("over", b.left < 0);
+    // PTO-622 (Lief, 12/28/2026): Remaining says when it comes from a prorated year: a half-filled circle before the figure, both in the switch's blue; the hover gives the share
+    const pr = proPart(y); $("left" + y).innerHTML = (pr ? PRT : "") + bal(b.rem); $("left" + y).classList.toggle("prt", pr); $("left" + y).parentNode.title = pr ? `Prorated: ${balAmt(grantOf(y))} of ${bal(balIn(y, "grant"))}, from ${idxShow(proI())}` : "";
     // PTO-038 (Lief, chat 91): a Carryover typed in the fold shows in the row, to read only, so Available + Carryover - Used = Remaining. What has expired, or cannot pay for later PTO, is out of it as it is out of Remaining.
     const c = carryOf(y), n = RN(c - (b.gross - b.rem)), on = many ? anyC : c > 0; $("mg" + y).classList.toggle("c4", on); $("cryl" + y).hidden = $("cryb" + y).hidden = !on;
     // Carryover not used by its date (Lief, chat 93): a red clock before the figure here and in the fold's Used, and the label names the date; the hover says why (a red figure from v2.0.32 to v2.0.35)
@@ -545,7 +548,9 @@ const useSays = (y, b) => b.day < TODAY_I ? `${balAmt(b.exp - b.lost)} of ${bal(
 // PTO-038 (Lief, chat 91): what the notice of unused carryover reads; "" while there is none. b: a year of balance()
 const loseAmt = b => b.day === null || !(b.exp > 0) || !(b.lost > 0) ? "" : `${bal(b.lost)} carryover ${S.hrs.on ? "hour" : "day"}${bal(b.lost) === "1" ? "" : "s"} ${b.day < TODAY_I ? "expired" : bal(b.lost) === "1" ? "expires" : "expire"}`;
 const loseSays = b => { const t = loseAmt(b); return t && `${t} ${monDay(b.day)}`; };
-for (const y of PYS) { const i = $("ub-in" + y); i.addEventListener("input", ev => { const del = (ev.inputType || "").startsWith("delete"); if (!del && /^\d{2}$/.test(i.value)) i.value += "/"; else if (!del && /^\d{3,4}$/.test(i.value)) i.value = i.value.slice(0, 2) + "/" + i.value.slice(2); });
+// mm/dd as it is typed: Use by, Fiscal Start and a reminder's date
+const mdOn = i => i.addEventListener("input", ev => { const del = (ev.inputType || "").startsWith("delete"); if (!del && /^\d{2}$/.test(i.value)) i.value += "/"; else if (!del && /^\d{3,4}$/.test(i.value)) i.value = i.value.slice(0, 2) + "/" + i.value.slice(2); });
+for (const y of PYS) { const i = $("ub-in" + y); mdOn(i);
   i.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); i.blur(); } }); i.addEventListener("focus", () => i.select()); i.addEventListener("mouseup", e => e.preventDefault());
   i.addEventListener("change", () => { const u = useParse(i.value.replace(/\/$/, "")); if (u === undefined) { i.setAttribute("aria-invalid", "true"); i.title = "Enter a month and day as mm/dd"; return; } S.useBy = u && !useIsDef(u) ? u : null; i.removeAttribute("aria-invalid"); ptoChanged(); scnKeep(); });
   i.addEventListener("blur", () => { if (!i.hasAttribute("aria-invalid")) renderUse(); }); }
@@ -587,7 +592,7 @@ function renderInputs() {
   const fixed = S.pin.cad === "monthly" || S.pin.cad === "semi";   // the pay cycle sets these paydays, so the date is shown and not entered
   const pi = $("acr-first");
   pi.readOnly = fixed; pi.tabIndex = fixed ? -1 : 0;
-  if (act !== pi || fixed) { pi.value = idxShow(fixed ? ([...payDays(YEAR), ...payDays(YEAR + 1), ...payDays(YLAST)].find(p => p >= floorI()) ?? payDays(YEAR)[0]) : payNext()); pi.removeAttribute("aria-invalid");
+  if (act !== pi || fixed) { pi.value = idxShow(fixed ? (pys().flatMap(payDays).find(p => p >= floorI()) ?? payDays(YEAR)[0]) : payNext()); pi.removeAttribute("aria-invalid");
     pi.title = fixed ? "Set by the pay cycle" : S.pin.pay ? "Your next payday, counted from the one you entered. Clear the box to go back to Fridays from the first of the year." : "Fridays, from the first of the year. Type any payday to come to change it."; }
   const RR = Object.fromEntries(live.map(y => [y, payRun(y)])), rate = (y, n = RR[y].s) => n ? grantOf(y) / n : 0;
   $("acr-raterow").hidden = false; for (const y of PYS) $("acr-ratel" + y).hidden = !live.includes(y);
@@ -1312,8 +1317,6 @@ const MODES = ["off", "rec", ...YEARS.slice(1)];
 const oneMode = y => y === YEAR ? "off" : y, modeYear = m => m === "off" ? YEAR : m;
 const modeAria = m => m === "rec" ? "Recurring, every year" : `Recurring off, this reminder is in ${modeYear(m)} only`;
 const persShown = p => p.mode === "rec" || YF.sug.has(modeYear(p.mode));
-function persValid(v) { const r = v.match(/^(\d{2})\/(\d{2})(?:\/(\d{2})?)?$/); if (!r) return null; const m = +r[1], d = +r[2], y = r[3] ? 2000 + +r[3] : null;   // PTO-473: mm/dd/yy; without a year, its next date shown
-  return m >= 1 && m <= 12 && d >= 1 && d <= new Date(y ?? 2000, m, 0).getDate() ? { m, d, y } : null; }   // 2000: Feb 29 allowed
 const occur = p => (p.mode === "rec" ? YEARS : p.mode === "off" ? [YEAR] : [p.mode]).map(y => dayIndex(y, p.m - 1, Math.min(p.d, new Date(y, p.m, 0).getDate())));
 function place(p) { p.ev = occur(p).map(i => { const e = { n: p.name, path: "personal", top: "personal", p: 1, src: { tag: "" }, pers: p.id };
   const day = at(i); let k = 0; while (k < day.length && day[k].bank) k++; day.splice(k, 0, e); return [i, e]; }); }
@@ -1379,14 +1382,12 @@ const persErr = (msg, el) => { $("pers-err").textContent = msg; if (el) { el.set
     nm.value = w; nm.setSelectionRange(v.length, w.length); };
   nm.addEventListener("input", ev => { if (ev.inputType === "insertText" && !ev.isComposing) fill(); });
   nm.addEventListener("compositionend", () => setTimeout(fill, 0)); }
-maskOn($("pers-date")); $("pers-date").addEventListener("input", ev => { ev.target.removeAttribute("aria-invalid"); $("pers-err").textContent = ""; });
+mdOn($("pers-date")); $("pers-date").addEventListener("input", ev => { ev.target.removeAttribute("aria-invalid"); $("pers-err").textContent = ""; });
 $("pers-form").addEventListener("submit", ev => {
-  ev.preventDefault(); const d = $("pers-date"), nm = $("pers-name"), v = persValid(d.value);
-  if (!d.value) return persErr("Type a date first, like 03/12/27.", d);
-  if (!v) return persErr(`${d.value} isn't a date. Use mm/dd/yy, like 03/12/27.`, d);
-  const y = v.y ?? persY(v.m, v.d);
-  if (!YEARS.includes(y)) return persErr(`The calendar runs ${idxShow(0)} to ${idxShow(NDAYS - 1)}.`, d);
-  if (!YS.has(y)) return persErr(`${y} is not shown. Add it in Year first.`, d);
+  ev.preventDefault(); const d = $("pers-date"), nm = $("pers-name"), v = useParse(d.value);   // PTO-635 (Lief, 12/28/2026): a month and day, no year; the reminder takes its next date shown (mm/dd/yy since PTO-473)
+  if (!d.value) return persErr("Type a date first, like 03/12.", d);
+  if (!v) return persErr(`${d.value} isn't a date. Try one like 03/12.`, d);
+  const y = persY(v.m, v.d);
   if (PERS.some(p => p.m === v.m && p.d === v.d && (p.mode === "rec" || p.mode === oneMode(y)))) return persErr(`${mmdd(v.m, v.d)} is already in your list.`, d);
   { const i = dayIndex(y, v.m - 1, v.d); if (i < floorI()) return persErr(`${d.value} has gone by in the dates shown.`, d); if (isPast(i)) return persErr(`${d.value} is after the last day of your range.`, d); }
   const typed = nm.value.trim();
@@ -3537,12 +3538,12 @@ function startUnask() { if (!startPend) return; startPend = null; pkOpen(); rend
 $("st-ok").addEventListener("click", ev => { ev.stopPropagation(); const p = startPend; startPend = null; if (p) { startSet(p.iso, p.y, p.e); rngShut(true); } });
 document.addEventListener("click", ev => { if (startPend && Date.now() - startPend.t > 400 && !ev.target.closest("#st-ask")) startUnask(); });   // not the click that left the date field
 // PTO-340 (Lief, chat 95): Prorate PTO, and the day PTO renews, under the ranges. The menu stays open: the line under the box says what it comes to
-function renderPro() { const c = $("pro-c"), y = proY(), r = $("rn-in"), f = $("pro-row"), off = ST === null || isAcc(); c.setAttribute("aria-checked", !!S.pro); if (f.hidden !== off) { f.hidden = off; if (off) f.open = false; foldFit(); }
+function renderPro() { const c = $("pro-c"), y = proY(), r = $("rn-in"), f = $("pro-row"), off = ST === null; $("pro-w").hidden = isAcc(); c.setAttribute("aria-checked", !!S.pro); if (f.hidden !== off) { f.hidden = off; if (off) f.open = false; foldFit(); }
   $("pro-s").textContent = S.pro && y !== null ? `${balAmt(grantOf(y))} of ${bal(balIn(y, "grant"))} in ${pyName(y)}` : "A part-year share of Available";
   c.dataset.tip = "For PTO that starts part way through the year. Available is a whole year\u2019s PTO; the year your range starts in gets the share that is left of it." + (y === null ? "" : ` Now ${balAmt(grantOf(y))} of ${bal(balIn(y, "grant"))}, from ${idxShow(proI())}.`);
   if (document.activeElement !== r) { r.value = useShow(renewAt()); r.removeAttribute("aria-invalid"); r.title = ""; } }
 $("pro-c").addEventListener("click", () => { S.pro = S.pro ? null : isoOf(Math.max(0, TODAY_I)); ptoChanged(); });   // PTO-622 (Lief, 12/27/2026): a switch in PTO Year, a submenu of PTO Balance; a pill in a row of the box from v2.1.51
-{ const i = $("rn-in"); i.addEventListener("input", ev => { const del = (ev.inputType || "").startsWith("delete"); if (!del && /^\d{2}$/.test(i.value)) i.value += "/"; else if (!del && /^\d{3,4}$/.test(i.value)) i.value = i.value.slice(0, 2) + "/" + i.value.slice(2); });
+{ const i = $("rn-in"); mdOn(i);
   i.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); i.blur(); } }); i.addEventListener("focus", () => i.select()); i.addEventListener("mouseup", e => e.preventDefault());
   i.addEventListener("change", () => { const u = useParse(i.value.replace(/\/$/, "")); if (u === undefined) { i.setAttribute("aria-invalid", "true"); i.title = "Enter a month and day as mm/dd"; return; } S.renew = u && !(u.m === 1 && u.d === 1) ? u : null; i.removeAttribute("aria-invalid"); ptoChanged(); });
   i.addEventListener("blur", () => { if (!i.hasAttribute("aria-invalid")) renderPro(); }); }
@@ -3838,7 +3839,7 @@ function scnApply(d) {   // the state alone, nothing drawn: tlPlans reads the ot
     const kOk = k => AUTO_K.some(x => x[0] === k) ? k : null, w = a.w;
     S.auto = { k: kOk(a.k), s: kOk(a.s) || kOk(a.k) || "bal", w: Array.isArray(w) && Number.isInteger(w[0]) && w[0] >= 0 && w[0] < 12 && Number.isInteger(w[1]) && w[1] >= AUTO_MIN && w[1] < 12 ? [w[0], w[1]] : [...AUTO_ALL], n: Object.fromEntries(PYS.map(y => [y, okN(Number.isInteger(a.n) ? a.n : obj(a.n)[y])])) }; }
   for (const r of arr(d.pers)) {
-    if (!r || !persValid(mmdd(r.m, r.d)) || PERS.some(p => p.m === r.m && p.d === r.d)) continue;
+    if (!r || !useParse(mmdd(r.m, r.d)) || PERS.some(p => p.m === r.m && p.d === r.d)) continue;
     const p = { id: +r.id || ++persSeq, m: r.m, d: r.d, name: fileName(r.name, 60) || $("pers-form").dataset.default, named: !!r.named,
       mode: MODES.includes(r.mode) ? r.mode : MODES[0], ev: [] };
     persSeq = Math.max(persSeq, p.id); place(p); PERS.push(p);

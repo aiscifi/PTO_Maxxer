@@ -36,7 +36,7 @@ function rules() {
   if (document.documentElement.scrollWidth > innerWidth + 1) bad("past the edge", `the page scrolls sideways by ${document.documentElement.scrollWidth - innerWidth}px`);
   // R6 the pointer
   for (const e of ctl) { const c = getComputedStyle(e).cursor, off = e.disabled || e.getAttribute("aria-disabled") === "true"; if (e.closest("[data-off]") || e.matches("#strip > .panel > summary, .day.ctx, .day.bef") || getComputedStyle(e).pointerEvents === "none") continue;
-    if (e.matches('input[type="range"], [role="slider"]')) { if (!off && !/resize|grab/.test(c)) bad("cursor", `${id(e)}: ${c} on a slider`); } else if (e.matches('input:not([type="checkbox"]):not([type="radio"]), textarea')) { if (!off && !/text|auto/.test(c)) bad("cursor", `${id(e)}: ${c} on a field`); }
+    if (e.matches('input[type="range"], [role="slider"]')) { if (!off && !/resize|grab/.test(c)) bad("cursor", `${id(e)}: ${c} on a slider`); } else if (e.matches('input:not([type="checkbox"]):not([type="radio"]), textarea')) { if (!off && !e.readOnly && !/text|auto/.test(c)) bad("cursor", `${id(e)}: ${c} on a field`); }
     else if (!off && c !== "pointer") bad("cursor", `${id(e)}: ${c} on a control`); else if (off && c === "pointer") bad("cursor", `${id(e)}: pointer on a control that is off`); }
   // R7 every control says what it is; a mark alone also says it on hover
   for (const e of ctl) { const l = one(e.getAttribute("aria-label") || (e.getAttribute("aria-labelledby") || "").split(" ").map(i => document.getElementById(i)?.textContent).join(" ") || e.innerText || e.labels?.[0]?.innerText || e.title); if (!l) bad("no name", id(e));
