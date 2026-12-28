@@ -60,7 +60,7 @@ module.exports = [
   ["day-menu", "*", [{ right: '#year .day[data-i]:not(.ctx):not(.off):not(.legal) >> nth=20' }]],
   ["menu", "*", ["#menu-b", "#menu-print"]],
   ["themes", "*", ["#menu-b", "#menu-theme"]],
-  ["image", "*", [go("bal"), () => setArt("noodle"), "#art-b", { wait: 400 }]],   // PTO-637: a theme's print over the whole window
+  ["image", "*", [go("bal"), () => setArt("dancers"), "#art-b", { wait: 400 }]],   // PTO-637: a theme's print over the whole window
   ["features", "*", ["#menu-b", "#menu-plan"]],
   ["hr-request", "*", [go("bal"), "#calc-hr"]],
   ["detailed-plan", "*", [go("bal"), "#calc-me"]],

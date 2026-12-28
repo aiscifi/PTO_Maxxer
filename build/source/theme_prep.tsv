@@ -16,7 +16,6 @@ lightning	https://s3.amazonaws.com/s3-east-testmedia-noaa.woc.noaa.gov/dam/Photo
 aresix	https://images-assets.nasa.gov/image/KSC-2009-5857/KSC-2009-5857~orig.jpg		0.8	auto	#0a0a0c	1800	62	2400	62	full		yes	720 0 2059 2008
 nightcity	docs/data-sources/themes/stocksnap-H01L2BILXC.jpg		0.8	auto	#0b0e14	1800	62	2400	70	full		yes	640 0 1785 1717
 dancers	https://photos.smugmug.com/BestOf/i-Wwgdg7q/0/KkwSnJJRVqLtJjfGvtHzfvw3ckRGWqvsSJnTFwv5K/X3/image1-Edit-Edit-X3%5B1%5D-X3.jpg		0.8	0.12	#f1f1f1	1800	62	2400	92	full		yes	500 0 1016 774
-noodle	https://photos.smugmug.com/photos/i-wHs8dnd/1/NVvQV6mTtpZgDsbvQr9t9Z9gkzDHL6KsNKm8zSKSv/X3/i-wHs8dnd-X3.jpg		0.8	0.124	#f1f1ef	1800	62	2400	92	full		yes	540 0 1140 900
 sheep	https://photos.smugmug.com/BestOf/i-fP88ngr/0/Ng9LGs6gnBPRNqxchVgvDVkr47GDnJ86sZdwJVbPH/X3/9N2A6976-X3.jpg		0.8	0.139	#f5f2ea	1800	62	2400	92	full		yes	510 0 1282 1158
 mitsunobu	https://openaccess-cdn.clevelandart.org/1948.128.2/1948.128.2_print.jpg	85 75 3310 1535	0.8	auto	#f7f2e6	1800	62	2400	62	full		yes	1000 75 1973 1535
 iznik	https://www.artic.edu/iiif/2/1c9220b6-de61-1e98-3ea7-cf2efae93340/full/3000,/0/default.jpg	330 285 1475 1720;1525 285 2660 1720	0.8	auto	#eff4f4	1800	62	2400	62	full		yes	1690 285 2647 1720

@@ -3458,14 +3458,14 @@ function artFit() { const im = $("artv-i"), s = $("artv-s"), W = s.clientWidth, 
   im.style.width = w + "px"; im.style.height = h + "px";
   const [x, y] = ((H > W && ART.t.pposition) || ART.t.position || "center").split(" ").map(v => v === "center" ? .5 : parseFloat(v) / 100); s.scrollLeft = (w - W) * x; s.scrollTop = (h - H) * (y ?? .5); }
 function artOpen() { if (!artOn() || !ART.t.full) return; const v = $("artv"), im = $("artv-i"), b = $("art-b"), id = ART.t.id, n = artOpen.n = (artOpen.n || 0) + 1;
-  clearTimeout(artOpen.t); if (im.dataset.id !== id) { im.src = THEME_DIR + ART.t.full; im.dataset.id = id; }
+  if (im.dataset.id !== id) { im.src = THEME_DIR + ART.t.full; im.dataset.id = id; }
   $("artv-t").textContent = ART.t.title || ART.t.caption; $("artv-c").textContent = `${ART.t.credit}. ${ART.t.license}.`; b.setAttribute("aria-busy", "true");
   im.decode().catch(() => {}).then(() => { if (n !== artOpen.n) return; b.removeAttribute("aria-busy");
     if (!artOn() || ART.t.id !== id) return; if (!im.naturalWidth) { delete im.dataset.id; return; }   // it did not load: the next click asks again
     v.hidden = false; artFit(); void v.offsetWidth; v.classList.add("on"); b.setAttribute("aria-expanded", "true"); $("artv-x").focus({ preventScroll: true }); }); }
 function artShut() { const v = $("artv"); artOpen.n = (artOpen.n || 0) + 1; $("art-b").removeAttribute("aria-busy"); if (v.hidden || !v.classList.contains("on")) return; v.classList.remove("on"); $("art-b").setAttribute("aria-expanded", "false");
   if (v.contains(document.activeElement) || document.activeElement === document.body) $("art-b").focus({ preventScroll: true });
-  clearTimeout(artOpen.t); artOpen.t = setTimeout(() => { if (!v.classList.contains("on")) v.hidden = true; }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1000); }
+  v.hidden = true; }
 $("art-b").addEventListener("click", artOpen); $("artv").addEventListener("click", artShut);
 document.addEventListener("keydown", ev => { if (!$("artv").classList.contains("on")) return;
   if (ev.key === "Escape") { ev.preventDefault(); artShut(); } else if (ev.key === "Tab") { ev.preventDefault(); $("artv-x").focus(); }
