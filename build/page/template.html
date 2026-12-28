@@ -220,7 +220,7 @@ body.lc .gutter::after { background: var(--streak); } body.lc .phandle { border-
 .cmph { margin: 0 0 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel, var(--surface)); }
 .cmph[hidden] { display: none; }
 .cmph .figs { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 8px; }
-body.mon1 .cmph .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+body.mon1 .cmph .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); } body.mon1 .cmph .fig .mx { flex-direction: column; }   /* a figure a line: two boxes side by side leave no room for even pairs */
 @media (max-width: 900px) { #cmph .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); } #cmph .fig { padding: 6px 8px; } #cmph .fig .fn { max-width: 100%; } #cmph .fig .sh { position: static; display: block; margin-bottom: 3px; } }   /* four across ran over each other on a phone */
 .cmph .fig { position: relative; min-width: 0; border: 1px solid var(--line); border-top: 3px solid var(--lc); border-radius: var(--r); padding: 6px 10px; font-size: 12px; color: var(--muted); }
 .cmph .fig .fn { display: block; max-width: calc(100% - 90px); padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 700; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; margin-bottom: 3px; }
@@ -229,7 +229,7 @@ body.mon1 .cmph .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .cmph .fig .sh.ov { color: var(--warn); }
 .cmph .fig .mx { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; }   /* the four figures spread across the box; two lines where it is narrow */
 .cmph .fig .mx span { white-space: nowrap; }
-.cmph .fig em { font-style: normal; color: var(--ink); font-weight: 700; font-size: 14px; font-family: var(--f-data); }
+.cmph .fig em { font-style: normal; color: var(--ink); font-weight: 700; font-size: 14px; }
 body.cmany .day { overflow: visible; }
 body.cmany .day .lbl { overflow: hidden; } body.cmany .day .lbl .ln { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; -webkit-line-clamp: unset; max-height: none; }
 body.cmany .pchip { display: none !important; }

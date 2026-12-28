@@ -916,3 +916,5 @@ Storage: `SCN_KEY` is `pto-planner.plans.v2`, with no year in it. In memory a pl
 **v2.1.78 (PTO-410).** The strategies are the bands `META.auto.bands` (days off; 0 is no limit), read by `inBand` and by the hovers. `auto_long_pto` is gone: a long weekend is a break of the `long` band. `buy(list)` in `autoPlan` takes as many of a list as the days allow and keeps what earlier ones took.
 
 **v2.1.81 (PTO-614, PTO-629).** The hero value (`.sumline .n`) is in `--f-body`; IBM Plex Mono's percent sign has a broken bar at 44px. `.sumpop` has a 2px `--focus` outline at -1px, flush with the outline of the box over it. The band of a Company Holiday card has no `.off`.
+
+**v2.1.82 (PTO-614).** No percent sign is in `--f-data`: `.cmph .fig em`, the totals on the calendar picture (`planImage`) and the totals and breaks of the Detailed Plan's pages are in `--f-body`, the whole row of figures with the sign. Canvas text is not seen by rule R13 of `ui.js`.
