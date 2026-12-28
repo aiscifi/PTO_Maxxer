@@ -472,12 +472,14 @@ $("aureset").addEventListener("click", ev => { ev.preventDefault(); ev.stopPropa
 // PTO-318 (Lief, chat 68): PTO Days has its Reset again (gone since PTO-306): Days and Carryover, and a starting date's two figures, back to not entered.
 // PTO-349 (Lief, chat 76): it also clears the calendar: every PTO day still to come, in every year, as if clicked (K7), Auto-plan's with
 // them and Days to Use back to All (Auto Maxxer's own Reset, #aureset, is gone). A second press confirms, as PTO Maxxer's Reset. Days
-// already past and Blackout Dates stay.
+// already past stay, and so does Your Schedule, Blackout included.
 $("pdef").addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); const c = ev.currentTarget;
-  if (!c.dataset.arm) { disarmSugClr(); c.dataset.arm = 1; c.textContent = "Confirm"; c.setAttribute("aria-label", "Confirm resetting PTO Balance and clearing every PTO day on the calendar"); c.t = setTimeout(disarmSugClr, 6000); return; }
+  if (!c.dataset.arm) { disarmSugClr(); c.dataset.arm = 1; c.textContent = "Confirm"; c.setAttribute("aria-label", "Confirm resetting PTO Balance, with its Carryover, Accruals, Hours and PTO Year, and clearing every PTO day on the calendar"); c.t = setTimeout(disarmSugClr, 6000); return; }
   disarmSugClr(); autoDrop(); AWAY = []; AUTOUNDO = null; S.auto.k = null; for (const y of PYS) S.auto.n[y] = null;
   ptoDays().filter(i => !isPast(i)).forEach(unclick); brkPrune(); selDay = null; S.hrs = { on: false, len: null, short: null }; S.useBy = null;
-  for (const y of PYS) S.bal[y] = { grant: null, carry: null }; S.hand = { v: null, H: false }; ptoChanged(); scnKeep(); });
+  for (const y of PYS) S.bal[y] = { grant: null, carry: null }; S.hand = { v: null, H: false };
+  S.pin = { mode: "granted", cad: "semi", pay: null }; S.pro = S.renew = null;   // PTO-639 (Lief, 12/28/2026): every submenu of the box: Accruals and PTO Year with Carryover and Hours
+  ptoChanged(); scnKeep(); });
 document.addEventListener("click", () => disarmSugClr()); document.addEventListener("keydown", ev => { if (ev.key === "Escape") disarmSugClr(); });
 
 // ---------- PTO Days boxes and the Accruals fold (PTO-095; the PTO Inputs panel until PTO-281) ----------
@@ -760,7 +762,7 @@ function buildPkg() {
 // PTO-338: a pill is on while a row it filled in is in the list. (PTO-130's Custom pill and its blank row are gone: the entry row is not in the list.)
 function mandNorm() { S.mand.k = MSETS.find(k => S.mand.list.some(r => r.t === k)) || null; }
 function schedChanged() { mandNorm(); mandBuild(); prune(); renderSchedule(); baseChanged(); }
-function schedDefault() { S.weekOff = DAYNAMES.map(d => META.defaults.weekOff.includes(d)); S.week2 = null; S.rot = null; schedChanged(); }   // PTO-149: Leave/Shutdown lives in Blackout Dates and is not this Reset's to clear
+function schedDefault() { S.weekOff = DAYNAMES.map(d => META.defaults.weekOff.includes(d)); S.week2 = null; S.rot = null; schedChanged(); }
 function pickSched(k) {
   // A rotation starts with tomorrow as the first day on; a first day on already chosen is kept from pill to pill.
   if (ROT[k]) { S.rot = { k, start: S.rot ? S.rot.start : TODAY_I + 1 }; schedChanged(); return; }
@@ -3590,6 +3592,10 @@ function pkPlace() { const M = $("rng"), n = innerWidth < 800 ? 1 : 2, c = M.cla
   G.addEventListener("pointerover", ev => { const b = day(ev), h = b ? +b.dataset.i : null; if (h !== PK.h) { PK.h = h; pkPaint(); } }); G.addEventListener("pointerleave", () => { if (PK.h !== null) { PK.h = null; pkPaint(); } });
   G.addEventListener("keydown", ev => { const b = day(ev); if (!b) return; const i = +b.dataset.i, d = dateOf(i), st = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7, PageUp: -new Date(d.getFullYear(), d.getMonth(), 0).getDate(), PageDown: new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate() }[ev.key]; if (!st) return;
     ev.preventDefault(); PK.f = Math.max(pkMin(), Math.min(NDAYS - 1, i + st)); PK.h = PK.f; const m = pkMo(PK.f); if (m < PK.m) pkTo(m); else if (m >= PK.m + PK.n) pkTo(m - PK.n + 1); pkBuild(); G.querySelector('[tabindex="0"]').focus(); });
+  // PTO-638 (Lief, 12/28/2026): the wheel over the picker moves its months, one a notch (a trackpad's small steps are added up); the page behind stays, at the first and the last month too
+  let roll = 0; G.closest(".rpk").addEventListener("wheel", ev => { if (ev.ctrlKey || ev.shiftKey || Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) return; ev.preventDefault();
+    const by = ev.deltaY * (ev.deltaMode ? 40 : 1); roll = roll * by < 0 ? by : roll + by; if (Math.abs(roll) < 80) return; const was = PK.m; pkTo(PK.m + Math.sign(roll)); roll = 0; if (PK.m === was) return;
+    const foc = G.contains(document.activeElement); PK.h = null; pkBuild(); if (foc) G.querySelector('[tabindex="0"]').focus({ preventScroll: true }); }, { passive: false });
   $("pk-nav").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; pkTo(PK.m + +b.dataset.d); pkBuild(); });
   const A = $("st-in"), B = $("en-in"), bad = (i, m) => { i.setAttribute("aria-invalid", "true"); i.title = m; $("pk-t").textContent = m; return null; };
   const rd = i => { const iso = mandParse(i.value.trim()), k = iso ? startIdx(iso) : null; return k === null || k < TODAY_I ? bad(i, `Enter a date from ${idxShow(pkMin())} to ${idxShow(NDAYS - 1)}`) : k; };
@@ -4085,7 +4091,10 @@ function scnInit() {
 for (const k of ["980", ...Object.keys(ROT)]) $("sp-" + k).addEventListener("click", () => pickSched($("sp-" + k).getAttribute("aria-pressed") === "true" ? "week" : k));
 for (const k of MSETS) $("mp-" + k).addEventListener("click", ev => mandClick(k, ev));
 document.addEventListener("click", disarmMand);
-askReset("sdef", "Your Schedule", schedDefault);
+// PTO-639 (Lief, 12/28/2026): Your Schedule's Reset clears its submenus too: Shifts, Blackout (its pre-approved PTO, and rows begun but not added) and Reminders, each with the PTO on its day (E8)
+askReset("sdef", "Your Schedule, with its Shifts, Blackout and Reminders", () => { for (const p of [...PERS]) { for (const [i] of p.ev) persLet(p, i); unplace(p); } PERS.length = 0;
+  $("pers-date").value = $("pers-name").value = $("pers-err").textContent = ""; $("pers-date").removeAttribute("aria-invalid");
+  S.mand = { k: null, list: [], kept: {} }; Object.assign(SXD, { name: "", a: "", b: "", pto: false, lv: false }); PRE.clear(); PRENAME.clear(); preErr(""); schedDefault(); filtersChanged(); scnKeep(); });
 // PTO-288 (Lief, chat 63): PTO Days Reset, the Your Schedule Reset's look and behavior: Days and Carryover (and a starting date's two figures) back to
 // "not entered", Accrual Mode Off, the pay cycle and first payday as the page opens. The starting date itself is Calendar View's.
 // PTO-306 (Lief, chat 66): PTO Days and PTO Accruals have no Reset (PTO-288 drew one; PTO-303 split it in two).
