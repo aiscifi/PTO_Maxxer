@@ -889,6 +889,8 @@ Storage: `SCN_KEY` is `pto-planner.plans.v2`, with no year in it. In memory a pl
 
 **v2.1.65 (PTO-626).** The click that shows a break on the calendar is on the card (`breakCard`), not on `.ttl`; a control added to a card is a `button`, `input`, `select`, `label` or `a`, or it would do both. `ui-states.js` can `{ hover }` (`ui-lib.js`; skipped on a phone).
 
+**v2.1.80 (PTO-614).** `offIn(l, ok)` counts the days of breaks that pass `ok`; `offOf(l)` those shown (`inShown`, not `outR`). `planSum().c` holds each break's days off by year, read by `sumShown`; a plan saved before has none and reads `b` until it is next saved.
+
 **v2.1.79 (PTO-614).** `#sumpop` has Days Off, `offOf(l)`, before Boost; two-line heads keep the panel to its box. `boost()` multiplies before it divides, so an exact half rounds up (51/40 read 127%).
 
 **v2.1.75 (PTO-630).** `scnClear()` is what both Resets run: the defaults, the Year box on `Y0()` (`RNG_KEY` too) and the years kept for Advanced (`BAS`); the view moves only where the dates shown change. `start` in `ADV` reads Custom Range.
