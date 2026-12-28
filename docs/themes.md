@@ -30,7 +30,7 @@ A picture theme is data: one row of `build/source/themes.tsv`, one row of `build
 ## Color themes (PTO-626, Lief, 12/27/2026)
 
 A theme can be colors alone: Sunset (Daylight in the mockup), Pool and Park. Each is two rows of `build/source/colors.tsv`, light and
-dark, a column a token of the page (`onb` is the text on the break color). Unlike a picture theme it sets the PTO, holiday and break
+dark, a column a token of the page (`onb` is the text on the break color; `b_rem` and `b_own`, at the share `bk`, the bands of a reminder's card and of the user's own, picked to stand apart from `streak` and `c_legal`). Unlike a picture theme it sets the PTO, holiday and break
 colors too, and holds when the mode is switched. The script writes them as `:root[data-pal=...]` rules, and the choice is kept under the
 same key as a picture theme's, so only one is on. `tools/tests/data-pass.js` checks every row's text at 4.5:1. The break color is a
 ground, not a text color: text in it takes `--ink` under a color theme.

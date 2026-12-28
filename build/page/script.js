@@ -1956,10 +1956,10 @@ function holdSync() {
 }
 // ---------- PTO-620, PTO-626 (Lief, 12/27/2026): what the Planner lists ----------
 // Every break of the plan, every holiday, and the user's own days: his reminders, the days he gave back in a card (AWAY, GIVEN). A break that is there only for an important date (an On Planner
-// event) is not listed: the calendar and Events show those (a switch turned them on until v2.1.67; filter pills from v2.1.50 to v2.1.55). IMP: only the page tests set it, to read every card.
+// event), or only for Blackout (Lief, 12/28/2026: "it was not shown in the Planner (I don't think it should)"), is not listed: the calendar and Events show those (a switch turned them on until v2.1.67; filter pills from v2.1.50 to v2.1.55). IMP: only the page tests set it, to read every card.
 let IMP = false; const GIVEN = new Set();   // GIVEN: the days given back in a card that carry an event or a reminder: those have a card at rest of their own (D4) and no place in AWAY
 const cardMine = G => { if (G.p.length || G.key[0] === "p" || G.away || G.own.some(i => GIVEN.has(i))) return true; if (G.key[0] !== "k") return false;
-  const D = range(G.at, G.to); return D.some(holAt) || D.some(i => at(i).some(e => e.pers)) || !D.some(i => at(i).some(e => e.tier === T_MAJOR && visible(e))); };   // a holiday the user has turned off is an On Planner event like any other
+  const D = range(G.at, G.to); return D.some(holAt) || D.some(i => at(i).some(e => e.pers)); };   // a holiday the user has turned off is an On Planner event like any other
 function autoSays() { const k = [...HOLD.keys()].filter(i => autoTag(i) && YF.sug.has(yearOf(i))).length, t = $("au-says");
   t.textContent = k ? ` (${k})` : ""; t.title = k ? `Auto Maxxer placed ${plural(k, "PTO day")}: the Planner's cards with a bolt, and each day with one` : ""; }
 let sugFocus = null, sugQuiet = null;
@@ -2009,15 +2009,15 @@ function breakCard(x, segs, B, y) {
   card.addEventListener("click", ev => { if (!ev.target.closest("button:not(.ttl), input, select, label, a") && getSelection().isCollapsed) hlTo(x.a, x.b, x.G[0].day); });
   const h = el("div", "bkh"), hn = cardTo(name), n1 = el("b", "", days); hn.append(n1); h.append(hn);   // the length ends the title, and wraps with it
   const hrs = un.reduce((n, i) => n + PART.get(i).h, 0), pre = D.filter(i => PRE.has(i)).length;   // PTO-421: hours not filled are listed and paid for, and are no day off
-  const cost = p.length ? plural(p.length, "PTO day") + (hrs ? ` + ${hrTxt(hrs)}` : "") : act.length ? pre ? "" : "No PTO" : "Not taken", hol = !p.length && act.length && D.some(holAt) && !D.some(blkAt), src = p.length || !act.length || hol ? "" : D.some(blkAt) ? "Blackout" : x.G.some(cardMine) ? "" : "Important Date";   // hol: there without a choice of the user's
+  const cost = p.length ? plural(p.length, "PTO day") + (hrs ? ` + ${hrTxt(hrs)}` : "") : act.length ? pre ? "" : "No PTO" : "Not taken", hol = !p.length && act.length && D.some(holAt), src = p.length || !act.length || hol || x.G.some(cardMine) ? "" : "Important Date";   // hol: there without a choice of the user's
   const f = el("div", "bkf"), t = el("span", "bkt"), tw = el("span", "", rng(...one, monDay)), tc = el("span", "bkc", cost), tp = el("span", "", pre ? `${pre} pre-approved` : "");
   if (p.length) n1.title = `${boost(runs.reduce((n, [a, b]) => n + b - a + 1, 0), p.length + un.reduce((n, i) => n + dayFrac(i), 0))} boost`;
-  // The band: who put the card there and why. Off already (a holiday, Blackout, an important date on days off), added by Auto Maxxer, or the user's own
-  const pers = D.some(i => at(i).some(e => e.pers)), [bw, bx, bt] = nA ? [nA === p.length ? "Added by Auto Maxxer" : `${nA} of ${p.length} PTO Days by Auto Maxxer`, "", `Auto Maxxer placed ${nA === p.length ? "every PTO day" : `${nA} of the ${p.length} PTO days`} of this break: the days with a bolt`]
-    : p.length ? ["Added by You", "", "You placed the PTO days of this break"] : hol ? ["Company Holiday", "", "Here by default: a holiday you are off for already. The arrows add PTO to it"]
-    : src === "Blackout" ? ["Blackout", "Already Off", "Here because of Blackout, in Your Schedule. The arrows add PTO to it"] : src ? ["Important Date", "Already Off", "Here for an important date. The arrows add PTO to it"]
-    : pers ? ["Your Reminder", act.length ? "Already Off" : "", "Here for your reminder. The arrows add PTO to it"] : act.length ? ["Added by You", "", "Here for a day you picked"] : ["Not Taken", "", "Days you gave back. Click one to use PTO on it again"];
-  const w0 = el("div", "bkw"), wb = el("b", nA ? "aut" : "", bw); w0.title = bt; w0.append(wb); if (bx) w0.append(el("span", "off", bx)); const kd = { "Company Holiday": "free", Blackout: "blk", "Your Reminder": "rem" }[bw]; if (kd) card.classList.add(kd);
+  // The band: who put the card there and why: a holiday, a reminder, Auto Maxxer, or the user. A reminder's card stays the reminder's with PTO on its day or by the arrows, and is the user's once a day is taken by hand
+  const pers = D.some(i => at(i).some(e => e.pers)), kOf = i => HOLD.get(i)?.k, remP = pers && p.every(i => kOf(i) === "r" || kOf(i) === "c") && (p.some(i => kOf(i) === "r") || !D.some(holAt)), [bw, bt] = nA ? [nA === p.length ? "Added by Auto Maxxer" : `${nA} of ${p.length} PTO Days by Auto Maxxer`, `Auto Maxxer placed ${nA === p.length ? "every PTO day" : `${nA} of the ${p.length} PTO days`} of this break: the days with a bolt`]
+    : p.length ? remP ? ["Your Reminder", `Here for your reminder, with ${plural(p.length, "PTO day")}`] : ["Added by You", "You placed the PTO days of this break"] : hol ? ["Company Holiday", "Here by default: a holiday you are off for already. The arrows add PTO to it"]
+    : src ? ["Important Date", "Here for an important date. The arrows add PTO to it"]
+    : pers ? ["Your Reminder", "Here for your reminder. The arrows add PTO to it"] : act.length ? ["Added by You", "Here for a day you picked"] : ["Not Taken", "Days you gave back. Click one to use PTO on it again"];
+  const w0 = el("div", "bkw"), wb = el("b", nA ? "aut" : "", bw); w0.title = bt; w0.append(wb); const kd = { "Company Holiday": "free", "Your Reminder": "rem", "Added by You": "own" }[bw]; if (kd) card.classList.add(kd);
   t.append(tw, tc, tp); f.append(t);
   { const give = p.filter(i => !isPast(i)), rest = [...own.values()], x1 = !p.length && rest.length ? rest.map(cardX).find(Boolean) : null;
     if (give.length || x1) { const r = el("button", "bkr", "\u00d7"); r.type = "button"; r.title = give.length ? "Take this break out of your plan" : x1.what; r.setAttribute("aria-label", `${r.title}: ${name}`);

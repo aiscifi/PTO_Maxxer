@@ -918,3 +918,5 @@ Storage: `SCN_KEY` is `pto-planner.plans.v2`, with no year in it. In memory a pl
 **v2.1.81 (PTO-614, PTO-629).** The hero value (`.sumline .n`) is in `--f-body`; IBM Plex Mono's percent sign has a broken bar at 44px. `.sumpop` has a 2px `--focus` outline at -1px, flush with the outline of the box over it. The band of a Company Holiday card has no `.off`.
 
 **v2.1.82 (PTO-614).** No percent sign is in `--f-data`: `.cmph .fig em`, the totals on the calendar picture (`planImage`) and the totals and breaks of the Detailed Plan's pages are in `--f-body`, the whole row of figures with the sign. Canvas text is not seen by rule R13 of `ui.js`.
+
+**v2.1.83 (PTO-626).** `breakCard`: `remP` is a card that is a reminder's with PTO on it (HOLD `r`, or `c` beside it, no `h`). `cardMine` no longer lists a break held by Blackout alone; page tests (`IMP`) still read those cards. `.bk.own`, tokens `--b-rem`, `--b-own`, `--bk`; `.bk.blk` and `.bkw .off` are gone.

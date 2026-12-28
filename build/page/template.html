@@ -33,7 +33,7 @@
   --bg: #F2F4F7; --surface: #FFFFFF; --ink: #131A2B; --muted: #5A6377; --line: #D7DCE5;
   --off: #D9DFE9; --off-hatch: #C9D0DC; --field: #858D9F; --entry: #FFF6D6; --entry-line: #8A6D1F;   /* PTO-236 (Lief, chat 66): its own bronze, not the selection amber; 4.5:1 on the fill (2.4:1 before) */
   --pto: #131A2B; --pto-ink: #FFFFFF; --pre: #0B7A75; --leave: #6B46C1; --streak: #1E7B4E; --warn: #B4231B; --ovr: #FFD21F; --ovr-on: #131A2B; --ovr-ed: #131A2B; --unsel: #C26A12; --focus: #2F5DA8; --sel: #9E7800; --onb: #FFFFFF;
-  --c-legal: #41689C; --legal-ink: #FFFFFF; --c-personal: #C2366F; --c-usobs: #2F5DA8; --c-relig: #7A4FB5; --c-un: #0A88B5; --c-celeb: #C26A12;
+  --c-legal: #41689C; --legal-ink: #FFFFFF; --c-personal: #C2366F; --b-rem: #C2366F; --b-own: #D9740B; --bk: 40%; --c-usobs: #2F5DA8; --c-relig: #7A4FB5; --c-un: #0A88B5; --c-celeb: #C26A12;
   --c-months: #6F7890; --c-common: #4A3F8F; --c-world: #1B7F7A; --c-aware: #A33A5B; --c-region: #8A6A00; --c-sport: #A0522D;
   --f-display: "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif;
   --f-body: "Public Sans", "Segoe UI", system-ui, sans-serif;
@@ -49,14 +49,14 @@
   --pl0: #B794F6; --pl1: #4FD1E8; --pl2: #F6A15B; --pl3: #7F95FF;
   --off: #252E3F; --off-hatch: #2F3A4F; --field: #646E86; --entry: #2E2711; --entry-line: #A88B4A;
   --pto: #E7EBF3; --pto-ink: #0E121A; --pre: #4FD1C5; --leave: #B9A2FF; --streak: #52CF8E; --warn: #FF6B5E; --ovr: #FFD21F; --ovr-on: #131A2B; --ovr-ed: #FFF3B8; --unsel: #F0A04B; --focus: #7FA7EE; --sel: #E2B52C; --onb: #08160E;
-  --c-legal: #8DB0E6; --legal-ink: #0E121A; --c-personal: #F07BA6; --c-usobs: #6E9BEA; --c-relig: #AE8BE6; --c-un: #3BBDE6; --c-celeb: #F0A04B;
+  --c-legal: #8DB0E6; --legal-ink: #0E121A; --c-personal: #F07BA6; --b-rem: #D63C7E; --b-own: #C8690A; --bk: 66%; --c-usobs: #6E9BEA; --c-relig: #AE8BE6; --c-un: #3BBDE6; --c-celeb: #F0A04B;
   --c-months: #98A1B4; --c-common: #A79BEA; --c-world: #43C2BB; --c-aware: #E78AA8; --c-region: #E2B93B; --c-sport: #E39A6E; color-scheme: dark } }
 :root[data-theme="dark"] {
   --bg: #0E121A; --surface: #161C27; --ink: #E7EBF3; --muted: #9AA3B6; --line: #2A3344;
   --pl0: #B794F6; --pl1: #4FD1E8; --pl2: #F6A15B; --pl3: #7F95FF;
   --off: #252E3F; --off-hatch: #2F3A4F; --field: #646E86; --entry: #2E2711; --entry-line: #A88B4A;
   --pto: #E7EBF3; --pto-ink: #0E121A; --pre: #4FD1C5; --leave: #B9A2FF; --streak: #52CF8E; --warn: #FF6B5E; --ovr: #FFD21F; --ovr-on: #131A2B; --ovr-ed: #FFF3B8; --unsel: #F0A04B; --focus: #7FA7EE; --sel: #E2B52C; --onb: #08160E;
-  --c-legal: #8DB0E6; --legal-ink: #0E121A; --c-personal: #F07BA6; --c-usobs: #6E9BEA; --c-relig: #AE8BE6; --c-un: #3BBDE6; --c-celeb: #F0A04B;
+  --c-legal: #8DB0E6; --legal-ink: #0E121A; --c-personal: #F07BA6; --b-rem: #D63C7E; --b-own: #C8690A; --bk: 66%; --c-usobs: #6E9BEA; --c-relig: #AE8BE6; --c-un: #3BBDE6; --c-celeb: #F0A04B;
   --c-months: #98A1B4; --c-common: #A79BEA; --c-world: #43C2BB; --c-aware: #E78AA8; --c-region: #E2B93B; --c-sport: #E39A6E; color-scheme: dark }
 
 * { box-sizing: border-box; }
@@ -355,9 +355,9 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
    a day given back is an outline in its place; a bolt marks a day Auto Maxxer placed. (A hairline between two cards and no box from v2.1.56 to v2.1.66) */
 .bk { --band: var(--pick); padding: 0 0 11px; border: 1px solid color-mix(in srgb, var(--band) 60%, var(--field)); border-radius: 8px; background: var(--surface); cursor: pointer; } .bk > :not(.bkw) { margin-inline: 8px; }
 /* the band at the head of a card says who put it there and why, in the color of what it is on the calendar (Lief, 12/27/2026: "not immediately obvious as to what and why", and cards that "just float"): green with a bolt, as Auto Maxxer's
-   own bars, for a break it added; the holiday's color for one that is off already, a reminder's and Blackout's own; gray for the rest: the user's days, an important date */
-.bk.auto { --band: color-mix(in srgb, var(--streak) var(--fk), var(--surface)); } .bk.free { --band: color-mix(in srgb, var(--c-legal) 26%, var(--surface)); } .bk.rem { --band: color-mix(in srgb, var(--c-personal) 22%, var(--surface)); } .bk.blk { --band: color-mix(in srgb, var(--leave) 22%, var(--surface)); }
-.bkw { display: flex; align-items: center; gap: 6px; min-height: 26px; padding: 0 8px; border-radius: 7px 7px 0 0; background: var(--band); font: 500 12.5px/18px var(--f-body); color: var(--ink); } .bkw b { font-weight: 700; } .bkw .off { margin-left: auto; } .bkw .off + .bkr { margin-left: 0; } .bkw .bkr { margin: 0 -5px 0 auto; color: var(--ink); }
+   own bars, for a break it added; the holiday's color for one that is off already, a reminder's pink; orange for the user's own days (Lief, 12/28/2026); gray for the rest: an important date, days given back */
+.bk.auto { --band: color-mix(in srgb, var(--streak) var(--fk), var(--surface)); } .bk.free { --band: color-mix(in srgb, var(--c-legal) 26%, var(--surface)); } .bk.rem { --band: color-mix(in srgb, var(--b-rem) var(--bk), var(--surface)); } .bk.own { --band: color-mix(in srgb, var(--b-own) var(--bk), var(--surface)); }
+.bkw { display: flex; align-items: center; gap: 6px; min-height: 26px; padding: 0 8px; border-radius: 7px 7px 0 0; background: var(--band); font: 500 12.5px/18px var(--f-body); color: var(--ink); } .bkw b { font-weight: 700; } .bkw .bkr { margin: 0 -5px 0 auto; color: var(--ink); }
 .bkw > .aut::before { content: ""; display: inline-block; width: 9px; height: 12px; margin-right: 6px; vertical-align: -1.5px; background: currentColor; -webkit-mask: var(--bolt) center / contain no-repeat; mask: var(--bolt) center / contain no-repeat; }
 /* PTO-626 (Lief, 12/27/2026): the card under the pointer is outlined, "so that the user knows where they are in the list"; the one the keyboard is in, while the pointer is not on the list; the one a click on the calendar found (.seek).
    Drawn over the card's own line, so nothing moves and the scroller cuts nothing */
