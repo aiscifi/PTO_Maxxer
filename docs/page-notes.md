@@ -926,3 +926,5 @@ Storage: `SCN_KEY` is `pto-planner.plans.v2`, with no year in it. In memory a pl
 **v2.1.85 (PTO-637).** `#artv` is a child of the body, over everything (z-index 210). `artOpen` waits for the print (`decode`; `#art-b` is `aria-busy` meanwhile), then `artFit` sizes `#artv-i` to cover the window at the theme's position. `ui.js` takes `#artv.on` as the top layer, as an open dialog; the state is `image`.
 
 **v2.1.86 (PTO-638, PTO-639).** The wheel listener is on `.rpk` (the range picker), not passive: 80px of `deltaY` is a month, `pkTo` holds the ends, the page behind never moves. `sdef` empties `PERS`, `S.mand`, `SXD`, `PRE` and `PRENAME` before `schedDefault()`; `pdef` puts `S.pin`, `S.pro` and `S.renew` back.
+
+**v2.1.87 (PTO-637).** `artShut` hides `#artv` at once; only the fade in is a transition. A saved theme id that `themes.tsv` no longer holds (Danger Noodle, `noodle`) opens on Default.
