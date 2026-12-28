@@ -12,7 +12,8 @@ A picture theme is data: one row of `build/source/themes.tsv`, one row of `build
 - How much each day lets the picture through: `a_day` (plain days, 12%), `a_hol` (holidays, 80%), `a_pto` (PTO, 84%), `a_off` and
   `a_hatch` (the day-off hatch, 55% and 75%), `a_tlp` (the Timeline's figures line, 70%). Empty takes the default in brackets.
 - `fiber`: the paper's noise. Empty is Hiroshige's washi; `none`; or four numbers, the noise's red, green, blue and opacity.
-- `a_panel` (PTO-584, chat 112): how much of a settings box's paper covers the picture (72%); the picture is behind the whole page
+- `a_panel` (PTO-584, chat 112): how much of its paper a settings box, a Planner card and the two rows over the panes keep over the picture (72% where empty). PTO-637: `theme-prep panel
+  [id]` sets it, one rule for all: the least paper, 50% or more, at which muted text stays at 4.6:1 over the picture's worst spot. The picture is behind the whole page
   (from v2.1.32), so the boxes let it through. `theme-prep check` reports muted text on a box over the picture's worst spot.
 - `img` (the faded picture, behind the whole page on a layer fixed to the window (PTO-584; the calendar's pane and the Timeline until v2.1.31), `position` as CSS background-position) and `full` (the
   print, for Artwork) are files beside the page, loaded only when chosen (`full` only when Artwork opens): `themes/` beside the
@@ -20,7 +21,8 @@ A picture theme is data: one row of `build/source/themes.tsv`, one row of `build
 - `pimg` and `pposition` (PTO-579, chat 112): an optional portrait picture (`theme-<id>-p.webp`, cut at `theme_prep.tsv`'s `pcrop`, a
   2:3 box chosen by eye, faded as the picture) and its position. The page takes it while the window is taller than wide (phones, a tall
   window; PTO-584) and on a printed page taller than wide; a theme without one crops the landscape picture.
-- Image (PTO-581; Artwork until v2.1.29) shows `full` whole across the pane's width, scrolling inside the pane when it is taller.
+- Image (PTO-637, Lief, 12/28/2026; over the calendar's pane until v2.1.84) shows `full` over the whole window: sized to cover it, opening at `position` (`pposition` in a
+  tall window), the rest a scroll away. So `full` has no margin of its sheet or frame.
 - `caption` is a short title (PTO-539), shown under each month's name in Month; it should not pass about 125% of the width of the
   heading "December 2027" (about 29 capitals; the page cuts it with an ellipsis at 130%). `title` is the full title, in bold on Artwork.
   `credit`, `source` and `license` are Artwork's line and About's Theme Licenses fold (closed at first).
@@ -53,6 +55,7 @@ ground, not a text color: text in it takes `--ink` under a color theme.
    portrait picture.
 3. `tools/theme-prep prep <id>`: fetches, crops, fades to Hiroshige's strength (fade `auto`: the same contrast between the paper
    and the picture's 1st-percentile darkness, or 99th-percentile brightness in dark), writes the three files and reports sizes.
+   Afterwards, once step 4 has set the colors: `tools/theme-prep panel <id>` (PTO-637).
 4. `tools/theme-prep derive <id> --write`: the colors, from the paper by the mode's reference (light: Hiroshige's row; dark: the
    page's dark palette), keeping each token's lightness step from the paper.
 5. `tools/theme-prep check <id>`: text on paper, panel and surface at 4.5:1 or more (`pto check` refuses a commit under it); text

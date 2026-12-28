@@ -9,7 +9,7 @@ const av = process.argv.slice(2), opt = k => { const i = av.indexOf(k); return i
 function rules() {
   const out = [], bad = (r, t) => out.push([r, t]), vis = e => e.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) && e.getClientRects().length > 0, one = s => (s || "").replace(/\s+/g, " ").trim();
   const id = e => e.id ? "#" + e.id : e.tagName.toLowerCase() + (typeof e.className === "string" && e.className ? "." + e.className.trim().split(/\s+/).join(".") : "") + (e.parentElement?.closest("[id]") ? " in #" + e.parentElement.closest("[id]").id : "");
-  const top = document.querySelector("dialog[open]") || document.body, all = [...top.querySelectorAll("*")].filter(e => !e.closest("svg, script, style, .sprite, [inert]") && vis(e));
+  const top = document.querySelector("dialog[open], #artv.on") || document.body, all = [...top.querySelectorAll("*")].filter(e => !e.closest("svg, script, style, .sprite, [inert]") && vis(e));
   const ctl = all.filter(e => e.matches('button, a[href], input, select, textarea, summary, [role="slider"], [role="switch"]') && !e.closest(".skip"));
   // R1 singular and plural, in what is read, hovered or spoken
   const W = "day|break|hour|holiday|event|date|year|month|week|weekend|plan|reminder|workday", P1 = new RegExp(`(^|[^\\d.,/:-])1 (?:(?:PTO|long|pre-approved|part|carryover) )?(?:${W})s\\b(?!')`, "i"), PN = new RegExp(`(^|[^\\d.,/:-])(?:0|[2-9]|\\d{2,}|\\d+\\.\\d+) (?:(?:PTO|long|pre-approved|part|carryover) )?(?:${W})\\b(?!-)`, "i");

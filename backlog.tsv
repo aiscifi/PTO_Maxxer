@@ -4,7 +4,7 @@ PTO-622	UX	2.1		Built	v2_3_features	PTO Balance: Prorate PTO is a pill, not a ch
 PTO-634	Planner	2.1		Built	v2_3_features	Accruals with a Fiscal Start: PTO accrues by the fiscal year, not the calendar year				Lief, 12/28/2026			
 PTO-635	UX	2.1		Built	v2_3_features	Reminders: the date field takes a month and day, no year				Lief, 12/28/2026			
 PTO-636	Calendar	2.1		Built	v2_3_features	December 24, 2027 reads Christmas (observed)				Lief, 12/28/2026			
-PTO-637	UX	2.1		In progress	v2_3_features	Themes: every theme's picture fills the whole window, and Image shows it over the whole window with a slightly longer fade in; Danger Noodle and Sheep credited with place and year				Lief, 12/28/2026	G7 Onboarding, accessibility and look		
+PTO-637	UX	2.1		Built	v2_3_features	Themes: every theme's picture fills the whole window, and Image shows it over the whole window with a slightly longer fade in; Danger Noodle and Sheep credited with place and year				Lief, 12/28/2026	G7 Onboarding, accessibility and look		
 PTO-034	Release	2.2		Open	v2_3_features	PWA / TWA packaging	Low-Med	Medium	R7	Native rewrite not warranted	G8 Platform	Medium	Low-Med
 PTO-216	UX	2.2		Open	v2_3_features	Personal Reminders: a preloaded set of custom icons to choose from when adding a reminder day (cake for a birthday, heart for an anniversary, and the like)				Lief, chat 50	G6 Interaction	Low-Med	Low-Med
 PTO-342	Planner	2.2		Open	v2_3_features	Check a trip: a typed first and last day, its PTO cost and days off, one click to take it; with PTO-212				Chat 75 project review (docs/reviews/project-review-1.0.md), F4. Lief, chat 75: added. Lief, chat 83: depends on PTO-212 and PTO-213 (right click and long press)	G6 Interaction	Med-High	Low-Med
