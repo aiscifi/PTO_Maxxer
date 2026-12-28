@@ -1,5 +1,5 @@
 ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note	Group	Prelim Value	Prelim Effort
-PTO-299	UX	2.1	9	In progress	v2_3_features	Help Menu: a help function in the menu, holding the help text; with the 0.8 external review's E6 (what the marks mean) in the Legend (PTO-501). The guided walkthrough and E1's first step were dropped (Lief, 12/28/2026)				Lief, chat 65. Bears on PTO-056 (guided first-run path; chat 10: no pop-ups, cues in the left pane)	G7 Onboarding, accessibility and look	Medium	Medium
+PTO-299	UX	2.1	9	Built	v2_3_features	Help Menu: a help function in the menu, holding the help text; with the 0.8 external review's E6 (what the marks mean) in the Legend (PTO-501). The guided walkthrough and E1's first step were dropped (Lief, 12/28/2026)				Lief, chat 65. Bears on PTO-056 (guided first-run path; chat 10: no pop-ups, cues in the left pane)	G7 Onboarding, accessibility and look	Medium	Medium
 PTO-643	UX	2.1		Built	v2_3_features	Auto Maxxer in Basic: Balanced at the top left of the strategies							
 PTO-644	UX	2.1		Built	v2_3_features	Auto Maxxer's header without its count in parentheses							
 PTO-645	UX	2.1		Built	v2_3_features	Auto Maxxer's button: Regenerate in place of Generate and Reset, greyed out until there is a plan							

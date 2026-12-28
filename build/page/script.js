@@ -3538,6 +3538,90 @@ $("theme-g").addEventListener("click", ev => { const b = ev.target.closest("butt
   M.addEventListener("focusout", ev => { if (ev.relatedTarget && !$("mnav").contains(ev.relatedTarget)) shut(false); });
   document.addEventListener("pointerdown", ev => { if (!$("mnav").contains(ev.target)) shut(false); });
 }
+// PTO-299 (Lief, 12/28/2026): Help's search, under the ? beside the menu. It opens as the field alone. What is typed lists the page's own names for things (rollover finds
+// Carryover); one shows its answer, and Take Me There closes Help, opens the control and outlines it. The questions and the topics are Help's in the menu. Nothing typed leaves the page.
+// HELPS: name; the other words it is found by; answer ({c} click or tap, {r} right-click or press and hold); where: the element to outline, after opening what holds it; adv: Advanced only
+{ const fold = (id, sel) => { const d = $(id); if (!d.open) d.querySelector("summary").click(); return d.querySelector(sel || ".drop"); }, menuTo = id => { if ($("menu").hidden) $("menu-b").click(); return $(id); };
+  const yearTo = re => { if ($("rng").hidden) $("rng-b").click(); return re ? [...$("rng-l").children].find(e => re.test(e.textContent)) : $("rng-l"); };
+  const calTo = () => { if (YRON) yrOff(); if (TLON) setView(false); if (NARROW.matches) goPane("cal"); };
+  const HELPS = [
+    { n: "PTO Balance", x: "available used remaining vacation days budget allotment allowance how many left total sick", a: "Available is the PTO you have for the year. Used and Remaining follow your plan.", go: () => $("p-days") },
+    { n: "Carryover", x: "rollover roll over carry last year unused leftover expire expires deadline lose use by", a: "Enter the days from last year and their Use by date. PTO up to that date uses them first, and a red clock marks any that would expire.", adv: 1, go: () => fold("cof") },
+    { n: "Accruals", x: "accrue accrued earn earned payday paycheck paid semi-monthly biweekly bi-weekly weekly monthly rate", a: "Pick how often you are paid and your first payday. Days planned before you have earned them are flagged.", adv: 1, go: () => fold("accf") },
+    { n: "Hours", x: "half partial part hourly afternoon morning appointment", a: "Counts PTO in hours. With it on, {r} a workday and choose Hours to take part of the day.", adv: 1, go: () => fold("hrf") },
+    { n: "PTO Year", x: "fiscal start financial renew renews anniversary july october prorate prorated new job hire", a: "For PTO that renews on a day other than January 1, or a year you join partway. It appears in PTO Balance once Custom Range is on in Year.", adv: 1, go: () => $("pro-row").hidden ? yearTo(/Custom Range/) : fold("pro-row") },
+    { n: "Your Schedule", x: "work workdays week weekend weekends days off part-time part time four-day", a: "{C} the days you don\u2019t work.", go: () => $("p-sched") },
+    { n: "Shifts", x: "9/80 2-2-3 4/4 24/48 48/96 rotation rotating pattern compressed every other friday nurse fire firefighter ems panama pitman swap", a: "Pick the pattern you work. On a 9/80 or 2-2-3, the arrows beside Reset swap the two weeks. On the others, {c} your first day on.", adv: 1, go: () => fold("oshift") },
+    { n: "Blackout", x: "shutdown closure closed plant manufacturing school break teacher teaching spring leave furlough maternity approved booked mandatory", a: "Breaks your employer sets, such as a plant shutdown. They count as time off and cost no PTO. For PTO that is already approved, enter its dates and {c} PTO.", adv: 1, go: () => fold("bof") },
+    { n: "Reminders", x: "reminder birthday anniversary personal date wedding event", a: "Type the month and day of a birthday or another date of yours. {C} PTO on it to take the day off.", adv: 1, go: () => fold("ref") },
+    { n: "Company Holidays", x: "holiday federal bank core paid employer floating day off list observed", a: "Pick the set closest to your employer\u2019s, then open the year\u2019s list to turn single days on or off. To add another day, {r} it on the calendar and choose Company Holiday.", go: () => $("p-legal") },
+    { n: "State / Province", x: "states regional local texas california", a: "Type your state to add its holidays. Clear it to take them out.", adv: 1, go: () => $("stbox") },
+    { n: "Auto Maxxer", x: "automatic autoplan auto-plan plan planner suggest optimize best make vacation trip bolt lightning", a: "Pick a strategy, and your PTO days are placed for you. In Advanced, {c} Generate after it. The days it placed carry a bolt.", go: () => $("p-amx") },
+    { n: "Strategy", x: "balanced weekends long weekend extended weeks two one strategies style", a: "How long Auto Maxxer makes your breaks, from long weekends to extended breaks.", go: () => BASIC ? $("au-strat") : $("au-s").closest(".thr") },
+    { n: "Timeframe", x: "months season summer winter only certain between period", a: "Drag its two ends to keep Auto Maxxer to certain months. It holds three months or more.", adv: 1, go: () => $("au-w").closest(".thr") },
+    { n: "Days to Use", x: "hold back save reserve keep emergency limit fewer sick", a: "Drag it to the number of days Auto Maxxer may place. The rest stay in Remaining.", adv: 1, go: () => $("au-ns") },
+    { n: "Regenerate", x: "generate another different new version shuffle again redo retry", a: "Gives another version of Auto Maxxer\u2019s plan. The days you picked yourself stay.", go: () => $("aureset") },
+    { n: "PTO Boost", x: "percent percentage ratio score total days off efficiency", a: "How far your PTO goes: 10 PTO days in breaks of 32 days off are a 320% boost. {C} the figure to see the breaks behind it.", go: () => $("p-calc") },
+    { n: "HR Request", x: "send email boss manager submit approval request", a: "Your days as text to copy or print. PTO Maxxer doesn\u2019t send it.", go: () => $("calc-hr") },
+    { n: "Detailed Plan", x: "breaks list summary print pdf events", a: "Each break with its dates, its PTO days and its events, to copy or print.", go: () => $("calc-me") },
+    { n: "Reset Plan", x: "start over clear delete erase undo remove", a: "Clears the plan you are on. There is no undo, so save first if you may want it back.", go: () => $("calcdef") },
+    { n: "Year", x: "custom range dates next multi-year two three years start end", a: "The dates shown: this year, next year, up to three years, or a Custom Range you type.", adv: 1, go: () => yearTo() },
+    { n: "Country", x: "canada united states international region", a: "Only the United States is available now.", go: () => $("ctbox") },
+    { n: "Basic and Advanced", x: "mode simple features settings more hidden", a: "Basic keeps the plan\u2019s core on one screen. Advanced adds Carryover, Accruals, Hours, Shifts, Blackout, Reminders, the Timeline, Events and four Cals.", go: () => $("mtog") },
+    { n: "Planner Cards", x: "arrow arrows chevron extend break longer shorter remove", a: "Each card is one break. An arrow adds the next workdays to that end; {c} a PTO day to give it back.", adv: 1, go: () => { goPane("max"); return document.querySelector("#sugscroll .bk"); } },
+    { n: "Events", x: "find search day observance festival diwali moon sports", a: "Find any day by name, and put it on your calendar.", adv: 1, go: () => { goPane("events"); return $("q").closest(".search"); } },
+    { n: "Calendar", x: "month day pick add use pto manual hand edit change vacation company holiday", a: "{C} a workday to use PTO on it, and again to give it back. {R} a day for more, such as a reminder or a company holiday.", go: () => { calTo(); return document.querySelector("#year .month") || $("year"); } },
+    { n: "Timeline", x: "line year glance overview view", a: "The year on one line: your breaks, the holidays and your totals.", adv: 1, go: () => { if (!TLON) setView(true); if (NARROW.matches) goPane("cal"); return $("vtog").getClientRects().length ? $("vtog") : $("tlsec"); } },
+    { n: "Cal A to Cal D", x: "cals scenario scenarios compare family spouse partner wife husband friend share rename together several", a: "Four plans, to compare or to give one to each person. {C} a Cal\u2019s name again to rename it, and turn on several to see them together.", adv: 1, go: () => { calTo(); return $("pr-pl"); } },
+    { n: "Copy to", x: "compare duplicate what if two plans", a: "Puts this plan in another Cal, where you can change it and compare the two.", adv: 1, go: () => { calTo(); return $("scn-copy"); } },
+    { n: "Calendar Legend", x: "key colors icons symbols marks mean meaning clock bolt green gray", a: "Names every color, icon and mark.", go: () => { calTo(); $("lmk").open = true; if ($("keypop").hidden) $("key-b").click(); return $("keypop"); } },
+    { n: "Save", x: "backup file transfer move device computer phone keep", a: "Keeps your plans in a file. Open brings them back, here or on another device.", go: () => menuTo("menu-save") },
+    { n: "Open", x: "restore load import file device", a: "Brings back plans you saved to a file. They replace the plans here.", go: () => menuTo("menu-open") },
+    { n: "Print", x: "pdf paper", a: "Prints the detailed plan, or the calendar with 1, 2, 3 or 12 months a page.", go: () => { menuTo(); if ($("menu-print-s").hidden) $("menu-print").click(); return $("menu-print"); } },
+    { n: "Export", x: "google outlook apple ical ics sync calendar file download iphone", a: "Makes a file of your breaks that Google Calendar, Outlook and Apple Calendar can open.", go: () => menuTo("menu-exp") },
+    { n: "Reset All Plans", x: "start over clear delete erase everything", a: "Puts all four plans back to their defaults. A window asks first, and there is no undo.", go: () => menuTo("menu-rall") },
+    { n: "Themes", x: "theme colors background picture look art", a: "Colors for the whole page, or a faded picture behind it.", go: () => { menuTo(); if ($("menu-theme-p").hidden) $("menu-theme").click(); return $("menu-theme-p"); } },
+    { n: "Light and Dark", x: "mode night color brightness", a: "Switches the page between light and dark.", go: () => $("theme") },
+    { n: "Privacy", x: "private data secure security account tracking cookies", a: "What you enter stays in this browser.", go: () => menuTo("menu-priv") },
+  ];
+  const B = $("hs-b"), F = $("hs"), I = $("hs-q"), L = $("hs-l"), A = $("hs-a"), X = $("hs-x");
+  const say = t => { const m = { C: ["Click", "Tap"], c: ["click", "tap"], R: ["Right-click", "Press and hold"], r: ["right-click", "press and hold"] }; return esc(t.replace(/\{([CcRr])\}/g, (q, k) => m[k][matchMedia("(pointer: coarse)").matches ? 1 : 0])); };
+  // The index: the words of the name, the other words, the answer. A typed word finds one it begins or, from five letters, one a slip away
+  const STOP = new Set("how do does i my me a an the to is are can of in on for with and or it what where when you your need want would like add".split(" "));
+  const words = t => t.toLowerCase().replace(/[\u2019']/g, "").match(/[a-z0-9]+(?:[/-][a-z0-9]+)*/g) || [];
+  for (const h of HELPS) h.w = [[words(h.n), 6], [words(h.x), 4], [words(h.a.replace(/\{.\}/g, "")), 1]];
+  const near = (a, b) => { if (Math.abs(a.length - b.length) > 1 || a[0] !== b[0]) return false; let i = 0; while (i < a.length && a[i] === b[i]) i++; const s = a.slice(i), t = b.slice(i); return s.slice(1) === t.slice(1) || s.slice(1) === t || s === t.slice(1) || (s[0] === t[1] && s[1] === t[0] && s.slice(2) === t.slice(2)); };
+  const find = v => { const all = words(v), some = all.filter(x => !STOP.has(x)), q = some.length ? some : all.slice(-1); if (!q.length) return [];
+    const one = (h, x) => Math.max(0, ...h.w.flatMap(([l, n]) => l.map(y => y === x ? n * 1.5 : y.startsWith(x) ? n : x.length > 4 && near(x, y) ? n * 0.6 : 0)));
+    const r = HELPS.map(h => { const s = q.map(x => one(h, x)); return { h, n: s.filter(Boolean).length, s: s.reduce((a, b) => a + b, 0) + (h.n.toLowerCase().startsWith(v.trim().toLowerCase()) ? 6 : 0) }; }).filter(o => o.n), most = Math.max(...r.map(o => o.n)), l = r.filter(o => o.n === most), top = Math.max(...l.map(o => o.s));
+    return l.filter(o => o.s >= top * 0.3).sort((a, b) => b.s - a.s).slice(0, 7).map(o => o.h); };
+  let hits = [], sel = 0, lit = null, at = null, back = false;
+  const room = () => { const v = window.visualViewport; F.style.maxHeight = (v ? v.height + v.offsetTop : innerHeight) - B.getBoundingClientRect().bottom - 16 + "px"; };   // above a phone's keyboard
+  const dark = () => { if (!lit) return; lit.classList.remove("hslit"); if (lit.dataset.hst) { lit.removeAttribute("tabindex"); delete lit.dataset.hst; } lit = null; };
+  const shut = focus => { if (F.hidden) return; F.hidden = true; B.setAttribute("aria-expanded", "false"); if (focus) B.focus(); };
+  const label = h => h.n === "Regenerate" ? $("aureset").textContent : h.n === "Copy to" ? "Copy to\u2026" : h.n;   // as the page reads now
+  const mark = () => { L.querySelectorAll(".hsr").forEach((b, i) => { b.setAttribute("aria-selected", i === sel); if (i === sel) b.scrollIntoView({ block: "nearest" }); }); if (hits.length) I.setAttribute("aria-activedescendant", "hs-o" + sel); else I.removeAttribute("aria-activedescendant"); };
+  const list = () => { const v = I.value.trim(); A.hidden = true; X.hidden = !I.value; hits = v ? find(v) : []; sel = 0; L.hidden = !v; I.setAttribute("aria-expanded", hits.length > 0);
+    L.innerHTML = hits.length ? hits.map((h, i) => `<button type="button" class="hsr" role="option" id="hs-o${i}" tabindex="-1" data-i="${i}">${esc(label(h))}</button>`).join("") : `<p class="hsn">Nothing in Help for \u201c${esc(v)}\u201d.</p><button type="button" class="hsg" id="hs-ev">Search Events for \u201c${esc(v)}\u201d</button>`;
+    $("hs-s").textContent = !v ? "" : hits.length ? `${hits.length} result${hits.length === 1 ? "" : "s"}` : "No results"; mark(); };
+  const answer = h => { L.hidden = true; A.hidden = false; I.setAttribute("aria-expanded", "false"); I.removeAttribute("aria-activedescendant"); A.innerHTML = `<h3>${esc(label(h))}</h3><p>${say(h.a)}</p>${h.adv && BASIC ? '<p class="hsm">This is in Advanced, so the page switches to it.</p>' : ""}<button type="button" class="hsg" data-go="${esc(h.n)}">Take Me There</button>`; A.querySelector(".hsg").focus(); };
+  const open = () => { dark(); back = false; if (!$("menu").hidden) $("menu-b").click(); F.hidden = false; B.setAttribute("aria-expanded", "true"); I.value = ""; list(); room(); I.focus(); };
+  // The control, opened, in view and outlined. The keyboard goes to it, and Escape comes back to the ?; the outline ends at the next press
+  const take = n => { const h = HELPS.find(o => o.n === n); shut(false); dark(); if (h.adv && BASIC) $("md-a").click();
+    setTimeout(() => { const e = h.go(); if (!e) return; const box = e.closest(".strip > .panel"); if (box) $("strip").scrollLeft += box.getBoundingClientRect().left - $("strip").getBoundingClientRect().left - 1; else if (!e.closest("#mnav, #rng, #keypop, .mast")) e.scrollIntoView({ block: "nearest" });
+      lit = at = e; back = true; e.classList.add("hslit"); if (!e.matches("button, input, [tabindex]")) { e.tabIndex = -1; e.dataset.hst = "1"; } e.focus({ preventScroll: true }); }, 60); };
+  B.addEventListener("click", () => F.hidden ? open() : shut(true)); I.addEventListener("input", list); X.addEventListener("click", () => { I.value = ""; list(); I.focus(); });
+  F.addEventListener("keydown", ev => { if (ev.key === "Escape") { ev.preventDefault(); ev.stopPropagation(); if (A.hidden) shut(true); else { list(); I.focus(); } }
+    else if (ev.target === I && !L.hidden && hits.length && /^(ArrowDown|ArrowUp|Enter)$/.test(ev.key)) { ev.preventDefault(); if (ev.key === "Enter") answer(hits[sel]); else { sel = (sel + (ev.key === "ArrowDown" ? 1 : hits.length - 1)) % hits.length; mark(); } } });
+  F.addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; if (b.dataset.i) answer(hits[+b.dataset.i]); else if (b.dataset.go) take(b.dataset.go);
+    else if (b.id === "hs-ev") { const v = I.value.trim(); take("Events"); setTimeout(() => { $("q").value = v; $("q").focus(); $("q").dispatchEvent(new Event("input", { bubbles: true })); }, 90); } });
+  F.addEventListener("focusout", ev => { if (ev.relatedTarget && !F.contains(ev.relatedTarget) && ev.relatedTarget !== B) shut(false); });
+  $("menu-help-p").addEventListener("click", ev => { const b = ev.target.closest("[data-go]"); if (b) { $("menu-b").click(); take(b.dataset.go); } });
+  document.addEventListener("pointerdown", ev => { if (!F.contains(ev.target) && !B.contains(ev.target)) shut(false); if (back && !at.contains(ev.target)) back = false; dark(); }, true);
+  addEventListener("keydown", ev => { if (ev.key === "Escape" && back) { back = false; dark(); setTimeout(() => B.focus()); }   // after whatever Escape closes
+    else if (ev.key === "?" && !ev.target.closest?.("input, textarea, [contenteditable]") && !document.querySelector("dialog[open]") && !$("artv").classList.contains("on")) { ev.preventDefault(); if (F.hidden) open(); } }, true);
+  addEventListener("resize", () => { if (!F.hidden) room(); }); window.visualViewport?.addEventListener("resize", () => { if (!F.hidden) room(); });
+}
 // PTO-324: the Key button opens and closes the Calendar Legend; Escape, or a click or tap outside it, closes it.
 { const B = $("key-b"), K = $("keypop");
   const fit = () => { if (!K.hidden) K.style.maxHeight = Math.max(160, document.querySelector(".main").clientHeight - 74) + "px"; };   // PTO-299: with Other Marks open it scrolls rather than run over the tabs of a phone
