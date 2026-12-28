@@ -2310,7 +2310,7 @@ function autoPlan(next) { clearTimeout(AUTOT);
     let must = [];
     for (let n = top; n >= 1; n--) { must = solve(cands.filter(c => c.inn && size.get(c) === n || must.includes(c)), budget, c => size.get(c) === n, must, long, false);
       // 2+ Weeks in a year whose days make no break of three weeks: the longest one past two weeks, so that it is not the plan of 2 Weeks (PTO-410, 12/28/2026)
-      if (A.k === "ext" && n === top) { const past = c => c.total > M.bands.two[1] && size.get(c) > 0 && c.inn && !must.some(m => m.y0 === c.y0 || m.y1 === c.y0); must = solve(cands.filter(c => past(c) || must.includes(c)), budget, past, must, long); } }
+      if (A.k === "ext" && n === top) for (let t = cap; t > M.bands.two[1]; t--) { const past = cands.filter(c => c.total === t && size.get(c) > 0 && c.inn && !must.some(m => m.y0 === c.y0 || m.y1 === c.y0)); if (past.length) must = solve([...past, ...must], budget, c => past.includes(c), must, long, false); } }
     picks = solve(cands, budget, isLong, must);
   } else {   // Balanced: weeks with about half the days of each year, then long weekends with the rest
     const half = {}; for (const y of YRS) { const n = Math.floor(budget[y] + 1e-6); half[y] = Math.min(n, Math.round(n / 2 / M.balWeek) * M.balWeek); }
