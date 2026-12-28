@@ -3515,7 +3515,7 @@ $("theme-g").addEventListener("click", ev => { const b = ev.target.closest("butt
   // PTO-047 (Lief, chat 83): Print opens its three entries under it, in the list; a keyboard lands on the first
 
   // PTO-374 (Lief, chat 79): Contact & Privacy and About open under their entry; one at a time; the entry keeps the focus and closes it
-  const PANES = ["menu-theme", "menu-plan"];   /* PTO-561 (Lief, chat 107): Privacy and About are pages (panes until v2.1.q) */   // PTO-312: Theme   // PTO-628: Planned Features
+  const PANES = ["menu-help", "menu-theme", "menu-plan"];   /* PTO-561 (Lief, chat 107): Privacy and About are pages (panes until v2.1.q) */   // PTO-312: Theme   // PTO-628: Planned Features
   const pane = (id, on) => { const b = $(id), p = $(id + "-p"); p.hidden = !on; b.setAttribute("aria-expanded", on); };
   const panesShut = () => PANES.forEach(id => pane(id, false));
   const shut = focus => { if (M.hidden) return; M.hidden = true; B.setAttribute("aria-expanded", "false"); panesShut(); if (focus) B.focus(); };
@@ -3523,6 +3523,9 @@ $("theme-g").addEventListener("click", ev => { const b = ev.target.closest("butt
   const open = (first = true) => { if (first) { panesShut(); $("menu-print-s").hidden = true; $("menu-print").setAttribute("aria-expanded", "false"); /* PTO-543: the Print submenu shut */ } M.hidden = false; B.setAttribute("aria-expanded", "true"); if (first) items()[0].focus(); };
   const show = id => { const on = $(id + "-p").hidden; panesShut(); if (on) pane(id, true); $(id).focus(); };
   PANES.forEach(id => $(id).addEventListener("click", () => show(id)));
+  // PTO-299 (Lief, 12/28/2026): Help's last line: the Legend with Other Marks open, on the calendar; the FAQ as its entry opens it
+  $("help-key").addEventListener("click", () => { shut(false); if (YRON) yrOff(); if (TLON) setView(false); if (NARROW.matches) goPane("cal"); $("lmk").open = true; if ($("keypop").hidden) $("key-b").click(); $("key-b").focus(); });
+  $("help-faq").addEventListener("click", () => $("menu-faq").click());
   // PTO-561 (Lief, chat 107): /privacy and /contact are the site's own pages; the menu no longer opens at Privacy or About from the address (PTO-025, until v2.1.q)
   B.addEventListener("click", () => M.hidden ? open() : shut(false));
   M.addEventListener("keydown", ev => { const l = items(), i = l.indexOf(document.activeElement);
@@ -3537,7 +3540,8 @@ $("theme-g").addEventListener("click", ev => { const b = ev.target.closest("butt
 }
 // PTO-324: the Key button opens and closes the Calendar Legend; Escape, or a click or tap outside it, closes it.
 { const B = $("key-b"), K = $("keypop");
-  const set = on => { K.hidden = !on; B.setAttribute("aria-expanded", on); };
+  const fit = () => { if (!K.hidden) K.style.maxHeight = Math.max(160, document.querySelector(".main").clientHeight - 74) + "px"; };   // PTO-299: with Other Marks open it scrolls rather than run over the tabs of a phone
+  const set = on => { K.hidden = !on; B.setAttribute("aria-expanded", on); fit(); }; addEventListener("resize", fit);
   B.addEventListener("click", () => set(K.hidden));
   B.addEventListener("keydown", ev => { if (ev.key === "Escape" && !K.hidden) { ev.preventDefault(); set(false); } });
   document.addEventListener("pointerdown", ev => { if (!K.hidden && !$("keyfab").contains(ev.target)) set(false); });
