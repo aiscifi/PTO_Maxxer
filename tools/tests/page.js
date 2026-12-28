@@ -10,7 +10,7 @@
 // one setup in every QUICK_STEP; --full runs all of it.
 "use strict";
 const { open } = require("./page-lib.js");
-const args = process.argv.slice(2), FULL = args.includes("--full"), only = args.includes("--only") ? args[args.indexOf("--only") + 1] : null;
+const args = process.argv.slice(2), FULL = args.includes("--full"), only = args.includes("--only") ? args[args.indexOf("--only") + 1].split(",") : null, named = n => !only || only.some(k => n.includes(k));   // --only a,b: the cases whose name holds a or b
 const script = args.includes("--script") ? args[args.indexOf("--script") + 1] : null, QUICK_STEP = args.includes("--step") ? +args[args.indexOf("--step") + 1] : 31, PAGES = 2;   // --step N: one setup in every N, a wider sample than a commit runs
 
 // ---------- the cases (docs/pto-rules.md, section 8) ----------
@@ -605,11 +605,12 @@ function runSpec(spec) {
 }
 
 (async () => {
+  if (only && args.includes("--named")) { const all = [...Object.keys(PINNED), ...Object.keys(CASES)], miss = only.filter(k => !k || !all.some(n => n.includes(k))); if (miss.length) throw new Error(`no case is named ${miss.join(", ") || "(empty)"}`); }
   const t0 = Date.now(), H = await open({ script }), fails = [], why = {}; let checks = 0, ran = 0, skipped = 0;
   const p0 = await H.newPage();
-  for (const [name, fn] of Object.entries(PINNED)) { if (only && !name.includes(only)) continue; ran++;
+  for (const [name, fn] of Object.entries(PINNED)) { if (!named(name)) continue; ran++;
     const F = await p0.evaluate(`(${fn.toString()})()`); checks++; for (const f of F) fails.push(`${name}\n      ${f}`); }
-  for (const [name, fn] of Object.entries(CASES)) { if (only && !name.includes(only)) continue; ran++;
+  for (const [name, fn] of Object.entries(CASES)) { if (!named(name)) continue; ran++;
     const F = await p0.evaluate(`(${fn.toString()})()`); checks++; for (const f of F) fails.push(`${name}\n      ${f}`); }
   // I10 through the browser's own storage: write the plan, reload the page, read it back.
   if (!only) { ran++; checks++; await p0.evaluate(() => { T.reset(); const d = T.day, W = T.ev("World Day of War Orphans"); T.toTier(W.id, d("01/06/2027"), 2); T.pip(T.card(d("01/01/2027")), "R", 1); T.click(d("02/03/2027")); T.click(d("02/10/2027")); T.centre(T.card(d("02/10/2027"))); const id = T.remind(d("08/11/2027"), "R"); T.remPto(id); T.auto("long"); scnKeep(); window.name = T.full(); });
@@ -672,7 +673,7 @@ function runSpec(spec) {
       return F; }, ly)) fails.push(f);
     for (const p of [p1, p2]) { for (const e of p.errors) if (!/Failed to load resource/.test(e)) fails.push("PTO-241 page error: " + e); await p.close(); } }
   const pinned = ran;
-  let list = specs(); if (!FULL) list = list.filter((_, k) => k % QUICK_STEP === 0); if (only) list = list.filter(s => s.name.includes(only)); if (args.includes("--named")) list = [];
+  let list = specs(); if (!FULL) list = list.filter((_, k) => k % QUICK_STEP === 0); if (only) list = list.filter(s => named(s.name)); if (args.includes("--named")) list = [];
   const pages = [p0]; while (pages.length < PAGES) pages.push(await H.newPage());
   await Promise.all(pages.map(p => p.evaluate(`window.runSpec = ${runSpec.toString()}`)));
   let next = 0;
