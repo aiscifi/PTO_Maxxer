@@ -924,3 +924,5 @@ Storage: `SCN_KEY` is `pto-planner.plans.v2`, with no year in it. In memory a pl
 **v2.1.84 (PTO-622, PTO-634, PTO-635, PTO-636).** `S.renew` reads null only without a Custom Range; `S.pro` still also while accrued. `#pro-w` is Prorate's row in PTO Year, hidden while accrued. `PRT` is the prorated mark, `.v.prt` its figure. `mdOn(input)` puts the slash in an mm/dd field (Use by, Fiscal Start, `#pers-date`); `persValid` is gone, `useParse` reads all three.
 
 **v2.1.85 (PTO-637).** `#artv` is a child of the body, over everything (z-index 210). `artOpen` waits for the print (`decode`; `#art-b` is `aria-busy` meanwhile), then `artFit` sizes `#artv-i` to cover the window at the theme's position. `ui.js` takes `#artv.on` as the top layer, as an open dialog; the state is `image`.
+
+**v2.1.86 (PTO-638, PTO-639).** The wheel listener is on `.rpk` (the range picker), not passive: 80px of `deltaY` is a month, `pkTo` holds the ends, the page behind never moves. `sdef` empties `PERS`, `S.mand`, `SXD`, `PRE` and `PRENAME` before `schedDefault()`; `pdef` puts `S.pin`, `S.pro` and `S.renew` back.
