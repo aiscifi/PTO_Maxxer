@@ -44,6 +44,7 @@ module.exports = [
   ["month", "*", [go("bal"), () => setSpan("1")]],
   ["compare", "a", [go("bal"), () => scnShow(1), go("long"), () => scnFlip(0)]],
   ["copy-to", "a", [go("bal"), "#scn-copy"]],
+  ["cals-named", "a", [go("bal"), () => { SCN.list[0].name = "Beach Summer"; SCN.list[1].name = "Family Reunion"; SCN.list[2].name = "Ski"; rowPlans(); }]],   // PTO-626: names give way so that the row keeps to one line
   ["legend", "*", ["#key-b"]],
   ["day-menu", "*", [{ right: '#year .day[data-i]:not(.ctx):not(.off):not(.legal) >> nth=20' }]],
   ["menu", "*", ["#menu-b", "#menu-print"]],
