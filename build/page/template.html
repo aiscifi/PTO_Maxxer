@@ -1160,19 +1160,19 @@ button.dn { padding: 0; border: none; background: none; color: var(--ink); font-
 .tltag b { font-weight: 600; font-variant-numeric: tabular-nums; } .tltag.ov b:last-child { padding: 0 3px; border-radius: 3px; background: var(--ovr); color: var(--ovr-on); } .tlv.onbar .tltag { opacity: 0; }
 button.nm { padding: 0; border: none; background: none; color: var(--ink); text-align: left; cursor: pointer; } @media (hover: hover) { button.nm:hover { text-decoration: underline; text-underline-offset: 3px; } } .tlp .n { text-align: right; }
 @container (max-width: 720px) { .tlp { padding: 4px 12px; column-gap: 12px; } .tls { column-gap: 12px; } .tls .st { gap: 4px; } }
-/* PTO-597 (Lief, chat 114): the Cal row. It stands outside the pane that scrolls, so it holds still. Under 960px the day takes a line of its own; its height does not change with what it says */
+/* PTO-597 (Lief, chat 114): the Cal row. It stands outside the pane that scrolls, so it holds still. One line at every width since v2.1.74 (PTO-626): what does not fit is said shorter, step by step, below */
 .optbar { display: none; }
 @media screen and (min-width: 901px) {
   body.optrow .center { grid-area: main; display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); grid-template-rows: subgrid; min-width: 0; min-height: 0; } body.optrow .center > .main { grid-area: 2 / 1; min-height: 0; }
   body.optrow .optbar { display: block; flex: none; container-type: inline-size; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
   body.optrow :is(#views, #czw, #tlsec > .tlh, #cal-pl) { display: none; } body.optrow #year .month.zc h3 { padding-right: 0; } body.optrow.yron #yrsec .tlh { padding-right: 14px; }
 }
-.prw { display: flex; align-items: center; flex-wrap: wrap; gap: 8px clamp(16px, 3.2cqw, 40px); padding: 8px 14px; }
+.prw { display: flex; align-items: center; gap: 8px clamp(16px, 3.2cqw, 40px); padding: 8px 14px; }
 .prv .vtog { display: grid; grid-template-columns: 1fr 1fr; width: 180px; height: 32px; } .prv .vtog button { padding: 0 4px; font-size: 13px; }
 /* The Cals (Cal A to Cal D, Lief, chat 115): on or off; the only one on wears the pencil in its swatch's place, a press renames it (PTO-600), the field over the chip. Copy to after them (PTO-604) */
 .prp { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; } .calw { position: relative; display: flex; min-width: 0; }
 .calw button, .prc { box-sizing: border-box; height: 32px; padding: 0 8px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--muted); font: 600 13px var(--f-body); cursor: pointer; } .calw button { display: inline-flex; align-items: center; gap: 6px; max-width: 11em; }
-.calw button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .calw button[aria-pressed="true"] { background: var(--pick); color: var(--ink); font-weight: 700; } .calw button:hover, .prc:hover:not(:disabled) { color: var(--ink); }
+.calw em, .prc em { font-style: normal; } .calw button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .calw button[aria-pressed="true"] { background: var(--pick); color: var(--ink); font-weight: 700; } .calw button:hover, .prc:hover:not(:disabled) { color: var(--ink); }
 .calw s { flex: none; width: 11px; height: 11px; border-radius: 3px; background: var(--lc); text-decoration: none; } .calw [aria-pressed="false"] s { background: none; box-shadow: inset 0 0 0 1.5px var(--lc); }
 .calw .i { flex: none; display: none; width: 13px; height: 13px; margin: 0 -1px; } .calw .one .i { display: block; } .calw .one s { display: none; } .calw .tgt { color: var(--ink); box-shadow: inset 0 0 0 2px var(--focus); }
 .calw .sname { position: absolute; z-index: 5; left: 0; top: 0; box-sizing: border-box; width: 12em; height: 32px; padding: 0 8px; border: 1px solid var(--focus); border-radius: var(--r); background: var(--surface); color: var(--ink); font: 700 13px var(--f-body); }
@@ -1182,7 +1182,22 @@ button.nm { padding: 0; border: none; background: none; color: var(--ink); text-
 @media (max-width: 900px) { .prp { gap: 4px; } .calw button, .prc { padding: 0 7px; font-size: 12px; } .prc { margin-left: 0; } .prp .prs { flex: 1 0 100%; } }
 .prd { flex: 1 1 0; min-width: 0; height: 32px; margin-left: clamp(16px, 3.2cqw, 40px);   /* PTO-603 (Lief, chat 114): twice the gap of the row before the date */ display: flex; align-items: center; gap: 14px; overflow: hidden; } .prd .tldt { flex: none; min-width: 6.4em; white-space: nowrap; } .prd .tlx:empty { display: none; }
 .prz { flex: none; margin-left: auto; } body.tlon .prz .calz, body:not(.tlon) .prz .tlz { display: none; }
-@container (max-width: 960px) { .prd { order: 9; flex: 1 0 100%; height: 22px; margin-left: 0; } } @container (max-width: 720px) { .prw > .prp { order: 5; flex: 1 0 100%; } }
+/* PTO-626 (Lief, 12/28/2026): no empty space under the buttons: the row keeps to one line of 50px down to the pane's least width (420px). Narrower gaps; then the Cals by their letter;
+   then Copy, and the day's events by their icons; then no day (the day's cell and Day Details say it). Long names of Cals give way first */
+.optbar :is(.prv, .prz) { flex: none; } .optbar .prp { flex-wrap: nowrap; min-width: 0; } .optbar .calw { flex: none; } .optbar .calw.nmd { flex: 0 1 auto; min-width: 48px; } .optbar .calw button { min-width: 0; width: 100%; } .optbar .prc { flex: none; } .optbar .prd { min-width: 96px; } .optbar .tldt { flex: none; } .tldt em { font-style: normal; }
+@container (min-width: 700.01px) { .optbar .prd:has(.tldt em) { min-width: 138px; } } @container (max-width: 700px) { .optbar .tldt em { display: none; } }
+/* what Copy to says (which Cals hold a plan it would replace) is always read whole: where the row has no room for it, on a line that floats under the row */
+@container (max-width: 960px) { .optbar .prs:not(:empty) { position: absolute; z-index: 1; left: var(--c0); top: calc(100% + 6px); max-width: calc(100% - var(--c0) - 8px); box-sizing: border-box; padding: 8px 10px; border: 1px solid var(--ink); border-radius: var(--r); background: var(--surface); white-space: normal; box-shadow: 0 4px 12px rgb(0 0 0 / .18); } }
+@media screen and (min-width: 901px) { body.arming .optbar { position: relative; z-index: 22; } }
+@container (max-width: 960px) { .optbar .prw { gap: 16px; --c0: 210px; } .optbar .prd { margin-left: 8px; } }
+@container (max-width: 860px) { .optbar .calw em { display: none; } }
+@container (max-width: 800px) { .optbar .prw { gap: 10px; padding: 8px; --c0: 154px; } .optbar .prv .vtog { width: 136px; } .optbar .prp { gap: 4px; } .optbar .calw button, .optbar .prc { padding: 0 6px; } .optbar .prc { margin-left: 0; } .optbar .prc em { display: none; }
+  .optbar .prd { margin-left: 4px; gap: 8px; } }
+@container (max-width: 700px) { .optbar .prd .tldt { min-width: 0; } .optbar .prd .tldn { flex-wrap: wrap; gap: 8px; } .optbar .prd .dn { flex: none; height: 20px; gap: 0; } .optbar .prd .dn .t { width: 0; } }
+@container (max-width: 620px) { .optbar .calw span[data-l] { font-size: 0; } .optbar .calw span[data-l]::after { content: attr(data-l); font-size: 13px; } .optbar .calw.nmd { flex: none; min-width: 0; }   /* a renamed Cal by its letter too: cut to one letter its name would read as another's */
+  .optbar .prv .vtog { width: 128px; } .optbar .prv .vtog button { font-size: 12px; } .optbar .prz button { width: 28px; } }
+@container (max-width: 560px) { .optbar .prd { min-width: 0; margin-left: 0; } .optbar .prd > :not(.prs) { display: none; } }
+@container (max-width: 470px) { .optbar .prw { gap: 6px; padding: 8px 6px; --c0: 140px; } .optbar .prp { gap: 3px; } .optbar .calw button, .optbar .prc { padding: 0 4px; } .optbar .prz button { width: 27px; } }
 /* PTO-433: several plans on, the settings row and the left pane are off; a hover on them says why */
 body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.multi #p-max > :not(#views) { opacity: .4; }   /* PTO-483: not the Events tab */
 .multin { padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); font-size: 13px; line-height: 1.4; } .multin { display: none; }
@@ -1747,7 +1762,7 @@ body.basic:not(.multi) #yr-nm { display: none; } body.basic:not(.multi) .yr .tlh
 
     <div class="center">
     <!-- PTO-597 (Lief, chat 114): the Cal row, over the calendar and the Timeline (Advanced, from 901px; rowPlace() fills it, and moves the Cals to #cal-pl or #tl-pl elsewhere) -->
-    <div class="optbar" id="optbar" role="group" aria-label="View and Cals"><div class="prw"><div class="prv" id="pr-v"></div><div class="prp" id="pr-w"><div class="prp" id="pr-pl" role="group" aria-label="Cals shown"><button type="button" class="prc" id="scn-copy"><span class="sw-a">Copy to…</span><span class="sw-b" aria-hidden="true">Cancel</span></button><span class="prs" id="pr-s" role="status"></span></div></div><div class="prd" id="pr-d"></div><div class="prz" id="pr-z"></div></div></div>
+    <div class="optbar" id="optbar" role="group" aria-label="View and Cals"><div class="prw"><div class="prv" id="pr-v"></div><div class="prp" id="pr-w"><div class="prp" id="pr-pl" role="group" aria-label="Cals shown"><button type="button" class="prc" id="scn-copy"><span class="sw-a">Copy<em> to…</em></span><span class="sw-b" aria-hidden="true">Cancel</span></button><span class="prs" id="pr-s" role="status"></span></div></div><div class="prd" id="pr-d"></div><div class="prz" id="pr-z"></div></div></div>
     <main class="main">
       <!-- PTO-528 (Lief, chat 104): the theme's print at full strength over the calendar's pane, at the pane's size -->
       <div class="artv" id="artv" role="dialog" aria-label="Image" hidden><div class="artsc" id="artv-s"><img id="artv-i" alt=""></div><p class="artc"><b id="artv-t"></b><span id="artv-c"></span></p><button type="button" class="artx" id="artv-x" aria-label="Close the artwork" title="Close (Esc)">&times;</button></div>
