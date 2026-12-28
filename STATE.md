@@ -7,9 +7,7 @@ Only what `tools/pto orient` cannot show: the order of page work, holds, the art
 
 One at a time in `build/page/`; `orient` shows which row is in progress.
 
-1. PTO-607: shared breaks of several Cals, on the branch `pto-607`; it joins the page only after his review.
-
-PTO-299 (Help) follows once Lief's list of 12/28/2026 is final (PTO-637 to 645).
+1. PTO-607: shared breaks of several Cals, on the branch `pto-607`; its concept is approved, and it joins the page only after his UI/UX review in v2.2.
 
 ## Held on his word
 

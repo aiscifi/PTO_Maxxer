@@ -1,5 +1,4 @@
 ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note	Group	Prelim Value	Prelim Effort
-PTO-299	UX	2.1	9	Built	v2_3_features	Help Menu: a help function in the menu, holding the help text; with the 0.8 external review's E6 (what the marks mean) in the Legend (PTO-501). The guided walkthrough and E1's first step were dropped (Lief, 12/28/2026)				Lief, chat 65. Bears on PTO-056 (guided first-run path; chat 10: no pop-ups, cues in the left pane)	G7 Onboarding, accessibility and look	Medium	Medium
 PTO-643	UX	2.1		Built	v2_3_features	Auto Maxxer in Basic: Balanced at the top left of the strategies							
 PTO-644	UX	2.1		Built	v2_3_features	Auto Maxxer's header without its count in parentheses							
 PTO-645	UX	2.1		Built	v2_3_features	Auto Maxxer's button: Regenerate in place of Generate and Reset, greyed out until there is a plan							
@@ -513,6 +512,7 @@ PTO-212	UX	2.1	5	Done	closed	Modifier and right-click actions in all interfaces,
 PTO-213	UX	2.1	6	Done	closed	The mobile counterpart of the modifier-click actions: long press and the like				Lief, chat 49; follows the modifier-click row	G6 Interaction	Medium	Medium
 PTO-239	UX	2.1	7	Done	closed	Cut-off event names in Day Details and the Event Catalog: show the full name on a long press (after PTO-213)				Lief, chat 71: option 4, a long press, after PTO-213's long press on phones	G6 Interaction	Low-Med	Low
 PTO-429	UX	2.1	8	Done	closed	PTO-048D: plan from the Timeline: pick new dates, Auto Maxxer's controls, Day details with the outside links for a holiday or a date, and the like (evaluate)				Lief, chat 90: an optional addition to PTO-048, for evaluation	G3 Sharing and output		
+PTO-299	UX	2.1	9	Done	closed	Help Menu: a help function in the menu, holding the help text; with the 0.8 external review's E6 (what the marks mean) in the Legend (PTO-501). The guided walkthrough and E1's first step were dropped (Lief, 12/28/2026)				Lief, chat 65. Bears on PTO-056 (guided first-run path; chat 10: no pop-ups, cues in the left pane)	G7 Onboarding, accessibility and look	Medium	Medium
 PTO-150	Export	2.1	10	Done	closed	My plan PDF as a formatted plan with boxes and drawings	Medium	High		Lief, chat 30	G3 Sharing and output	Medium	Medium
 PTO-312	UX	2.1	11	Done	closed	Calendar themes, with a one-month view that looks like a printed wall calendar				Lief, chat 68	G7 Onboarding, accessibility and look	Low	Low-Med
 PTO-500	UX	2.1	12	Done	closed	PTO Maxxer's own Reset removed, which overlaps PTO Days Reset (offered at PTO-349, chat 77)							
