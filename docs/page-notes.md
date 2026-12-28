@@ -914,3 +914,5 @@ Storage: `SCN_KEY` is `pto-planner.plans.v2`, with no year in it. In memory a pl
 **v2.1.77 (PTO-410).** The label of `ext` is Extended again; 2+ Weeks is in the old names of `ui.js`.
 
 **v2.1.78 (PTO-410).** The strategies are the bands `META.auto.bands` (days off; 0 is no limit), read by `inBand` and by the hovers. `auto_long_pto` is gone: a long weekend is a break of the `long` band. `buy(list)` in `autoPlan` takes as many of a list as the days allow and keeps what earlier ones took.
+
+**v2.1.81 (PTO-614, PTO-629).** The hero value (`.sumline .n`) is in `--f-body`; IBM Plex Mono's percent sign has a broken bar at 44px. `.sumpop` has a 2px `--focus` outline at -1px, flush with the outline of the box over it. The band of a Company Holiday card has no `.off`.

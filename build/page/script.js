@@ -2014,7 +2014,7 @@ function breakCard(x, segs, B, y) {
   if (p.length) n1.title = `${boost(runs.reduce((n, [a, b]) => n + b - a + 1, 0), p.length + un.reduce((n, i) => n + dayFrac(i), 0))} boost`;
   // The band: who put the card there and why. Off already (a holiday, Blackout, an important date on days off), added by Auto Maxxer, or the user's own
   const pers = D.some(i => at(i).some(e => e.pers)), [bw, bx, bt] = nA ? [nA === p.length ? "Added by Auto Maxxer" : `${nA} of ${p.length} PTO Days by Auto Maxxer`, "", `Auto Maxxer placed ${nA === p.length ? "every PTO day" : `${nA} of the ${p.length} PTO days`} of this break: the days with a bolt`]
-    : p.length ? ["Added by You", "", "You placed the PTO days of this break"] : hol ? ["Company Holiday", "Already Off", "Here by default: a holiday you are off for already. The arrows add PTO to it"]
+    : p.length ? ["Added by You", "", "You placed the PTO days of this break"] : hol ? ["Company Holiday", "", "Here by default: a holiday you are off for already. The arrows add PTO to it"]
     : src === "Blackout" ? ["Blackout", "Already Off", "Here because of Blackout, in Your Schedule. The arrows add PTO to it"] : src ? ["Important Date", "Already Off", "Here for an important date. The arrows add PTO to it"]
     : pers ? ["Your Reminder", act.length ? "Already Off" : "", "Here for your reminder. The arrows add PTO to it"] : act.length ? ["Added by You", "", "Here for a day you picked"] : ["Not Taken", "", "Days you gave back. Click one to use PTO on it again"];
   const w0 = el("div", "bkw"), wb = el("b", nA ? "aut" : "", bw); w0.title = bt; w0.append(wb); if (bx) w0.append(el("span", "off", bx)); const kd = { "Company Holiday": "free", Blackout: "blk", "Your Reminder": "rem" }[bw]; if (kd) card.classList.add(kd);
