@@ -80,14 +80,14 @@ const CASES = {
     is("2", mlk, { off: 3, when: "Jan 16 - Jan 18", pto: 0, on: true }); eq("2 MLK: back chevrons", T.pipsN(T.card(mlk), "L"), 0); band("2", ny, { title: "January Break", off: 18, when: "Jan 1 - Jan 18", pto: 10, boost: "180", n: 3 }); eq("2 MLK is in that band", T.band(mlk).n, 3); kept("2", ids); inv("2");
     return F; },
   "P7 (PTO-199) Auto-plan from P5: every strategy has 01/07 and 01/08 on offer and leaves the user's days": () => {
-    for (const k of ["bal", "long", "week", "ext"]) { T.reset(); promote(); T.pip(T.card(ny), "R", 1); const g = T.card(w); T.auto(k);
+    for (const k of ["bal", "long", "week", "two", "ext"]) { T.reset(); promote(); T.pip(T.card(ny), "R", 1); const g = T.card(w); T.auto(k);
       if (!AUTOCANDS.some(c => c.g === g && c.days.map(T.md).join(",") === "01/07/2027,01/08/2027")) F.push(`${k}: 01/07 and 01/08 are not on offer as the first forward chevron of the event's card`);
       eq(k + ": the user's days", [d("01/04/2027"), d("01/05/2027"), w].map(T.holder), ["c", "c", "e:" + W.id]);
       for (const c of AUTOCANDS) if (new Set(c.days).size !== c.days.length) { F.push(`${k}: an offer lists a day twice (${c.days.map(T.md)})`); break; }
       inv(k); for (const b of T.stranded()) F.push(k + ": " + b); }
     return F; },
   "P8 (PTO-201) a reminder day: its chevrons are on offer, and its day is unchanged whatever the plan": () => {
-    for (const day of ["01/06/2027", "08/11/2027", "10/20/2027"]) for (const k of ["bal", "long", "week", "ext"]) { T.reset(); const i = d(day), id = T.remind(i, "Birthday"); T.remPto(id); T.auto(k);
+    for (const day of ["01/06/2027", "08/11/2027", "10/20/2027"]) for (const k of ["bal", "long", "week", "two", "ext"]) { T.reset(); const i = d(day), id = T.remind(i, "Birthday"); T.remPto(id); T.auto(k);
       if (!AUTOCANDS.some(c => c.g && c.a <= i && c.b >= i)) F.push(`${k}, reminder on ${day}: no chevron of the reminder's card is on offer`);
       eq(`${k}, reminder on ${day}: its day`, T.holder(i), "r:" + id); inv(`${k} ${day}`); for (const s of T.stranded()) F.push(`${k} ${day}: ${s}`); }
     return F; },
@@ -117,7 +117,7 @@ const CASES = {
     eq("the labels stay", l.map((e, i) => e.firstChild === was[i]), [true, true, true]); eq("Carryover reads On", l[0].textContent, "Carryover On"); return F; },
   "P11 (PTO-410, PTO-614) the days a PTO day adds decide: the days after Veterans Day and Thanksgiving first, no plain week while a holiday week is open; the boost reads them": () => {
     const set = (off, n) => { T.reset(); YF.sug = new Set([2027]); paintYearPills(); T.weekOff(off); S.bal[2027].grant = n; ptoChanged(); }, WK = ["Sat", "Sun"], fig = () => [...document.querySelectorAll("#sumpd .n")].map(e => e.textContent).join(" ");
-    for (const k of ["bal", "long", "week", "ext"]) { set(WK, 2); T.auto(k); eq(`${k}, 2 days`, T.pto(), "11/12 11/26"); eq(`${k}, 2 days, the box`, fig(), "400%"); is(`${k}, 2 days`, d("11/26/2027"), { off: 4, pto: 1, boost: "400" }); }
+    for (const k of ["bal", "long", "week", "two", "ext"]) { set(WK, 2); T.auto(k); eq(`${k}, 2 days`, T.pto(), "11/12 11/26"); eq(`${k}, 2 days, the box`, fig(), "400%"); is(`${k}, 2 days`, d("11/26/2027"), { off: 4, pto: 1, boost: "400" }); }
     set(WK, 10); T.auto("long"); eq("Weekends, 10 days", T.pto(), "01/04 02/12 03/26 05/28 07/02 09/03 10/08 11/12 11/26 12/23"); eq("Weekends, 10 days, the box", fig(), "390%"); band("Weekends, 10 days", d("02/15/2027"), { off: 4, pto: 1, boost: "400" }); inv("Weekends, 10 days");
     for (const n of [25, 30, 35, 45]) { set(WK, n); T.auto("week"); const wk = segments().filter(x => x.b - x.a > 5).map(x => ({ x, hol: range(x.a, x.b).some(i => bankAt(i)) })), four = wk.filter(w => w.hol && w.x.p.length === 4).length;   // ten holiday weeks for 4 days in the year; New Year's costs 5, as a plain one does
       for (const w of wk) if (!w.hol && four < 10) F.push(`Weeks, ${n} days: the week ${T.md(w.x.a)} holds no holiday`); inv(`Weeks, ${n} days`); }
@@ -127,16 +127,22 @@ const CASES = {
     const b = $("aureset"), set = (k, n) => { T.reset(); YF.sug = new Set([2027]); paintYearPills(); S.bal[2027].grant = n; S.auto.s = k; ptoChanged(); }, added = () => { const has = [...PTO], ks = segments(); return ks.reduce((t, x) => { let run = 0, m = 0; for (let i = x.a; i <= x.b; i++) { run = has.includes(i) ? 0 : run + 1; m = Math.max(m, run); } return t + x.b - x.a + 1 - m; }, 0); };
     set("bal", 10); eq("at rest", [b.textContent, b.disabled, PTO.size], ["Generate", false, 0]); T.click(d("08/11/2027"));
     b.click(); eq("generated", [b.textContent, PTO.size, S.auto.k], ["Reset", 10, "bal"]); b.click(); eq("Reset leaves the user's day", [b.textContent, T.pto(), S.auto.s], ["Generate", "08/11", "bal"]);
-    for (const k of ["long", "bal", "week", "ext"]) { set(k, 10); const seen = new Set(); let top = 0; for (let v = 0; v < 5; v++) { b.click(); const p = T.pto(), a = added(); if (!v) top = a; if (seen.has(p)) F.push(`${k}: version ${v + 1} was shown before`); seen.add(p); eq(`${k}, version ${v + 1}: days`, PTO.size, 10); if (a < top - 2) F.push(`${k}, version ${v + 1}: adds ${a} days off, the first ${top}`); inv(`${k} ${v + 1}`); b.click(); }
+    for (const k of ["long", "week", "bal", "two", "ext"]) { set(k, 10); const seen = new Set(); let top = 0; for (let v = 0; v < 5; v++) { b.click(); const p = T.pto(), a = added(); if (!v) top = a; if (seen.has(p)) F.push(`${k}: version ${v + 1} was shown before`); seen.add(p); eq(`${k}, version ${v + 1}: days`, PTO.size, 10); if (a < top - 2) F.push(`${k}, version ${v + 1}: adds ${a} days off, the first ${top}`); inv(`${k} ${v + 1}`); b.click(); }
       S.auto.n[2027] = 9; b.click(); const p9 = T.pto(); b.click(); S.auto.n[2027] = null; b.click(); eq(`${k}: a changed setting starts again at the best plan`, [p9.split(" ").length, seen.has(T.pto())], [9, true]); }
     set("long", 10); b.click(); const v1 = T.pto(); T.load(T.save()); b.click(); b.click(); eq("after a reload too", T.pto() !== v1, true); set("bal", 0); eq("nothing to place", b.disabled, true); return F; },
   "AM2 (PTO-410) the timeframe: every strategy keeps to its months, over the year's end too; three months at least; kept with the plan": () => {
     const set = (k, n, w) => { T.reset(); YF.sug = new Set([2027]); paintYearPills(); S.bal[2027].grant = n; S.auto.s = k; S.auto.w = w; ptoChanged(); }, mo = () => [...new Set([...PTO].map(i => dateOf(i).getMonth()))];
-    for (const w of [[5, 3], [11, 3], [3, 6]]) for (const n of [10, 15]) for (const k of ["long", "bal", "week", "ext"]) { set(k, n, w); $("aureset").click(); const out = mo().filter(m => !autoIn(w)(m)); eq(`${k}, ${n} days, ${frameSay(w)}`, [PTO.size, out], [n, []]); inv(`${k} ${n} ${w}`); for (const x of T.stranded()) F.push(`${k} ${n} ${w}: ${x}`); }
+    for (const w of [[5, 3], [11, 3], [3, 6]]) for (const n of [10, 15]) for (const k of ["long", "week", "bal", "two", "ext"]) { set(k, n, w); $("aureset").click(); const out = mo().filter(m => !autoIn(w)(m)); eq(`${k}, ${n} days, ${frameSay(w)}`, [PTO.size, out], [n, []]); inv(`${k} ${n} ${w}`); for (const x of T.stranded()) F.push(`${k} ${n} ${w}: ${x}`); }
     set("bal", 10, [0, 12]); eq("the whole year", $("au-wv").textContent, "All Year"); const key = (id, k, shiftKey) => $(id).dispatchEvent(new KeyboardEvent("keydown", { key: k, shiftKey, bubbles: true }));
     key("au-wa", "ArrowRight"); eq("its start", S.auto.w, [1, 11]); for (let i = 0; i < 12; i++) key("au-wb", "ArrowLeft"); eq("three months at least", [S.auto.w, $("au-wv").textContent], [[1, 3], "Feb \u2013 Apr"]); key("au-wa", "ArrowLeft", true); key("au-wa", "ArrowLeft", true); eq("over the year's end", [S.auto.w, $("au-wv").textContent], [[11, 3], "Dec \u2013 Feb"]);
     const sv = T.save(); T.load(sv); eq("saved and read", [S.auto.w, S.auto.s], [[11, 3], "bal"]); eq("Basic names it", advUsed(), ["Auto Maxxer's timeframe"]); for (const w of [[1, 2], [12, 4], "x", null]) { T.load({ ...sv, auto: { ...sv.auto, w } }); eq(`read: ${JSON.stringify(w)}`, S.auto.w, [0, 12]); }
     T.reset(); return F; },
+  "AM3 (PTO-410, U7) five strategies, Balanced in the center; 2 Weeks makes no break past 16 days, 2+ Weeks makes one where the days allow; a plan saved with Extended opens on 2+ Weeks": () => {
+    T.reset(); eq("the order", [...$("au-strat").children].map(b => b.textContent), ["Weekends", "Weeks", "Balanced", "2 Weeks", "2+ Weeks"]); eq("it opens in the center", [$("au-sv").textContent, +$("au-s").value * 2], ["Balanced", +$("au-s").max]);
+    const top = (k, n) => { T.reset(); YF.sug = new Set([2027]); paintYearPills(); S.bal[2027].grant = n; ptoChanged(); T.auto(k); eq(`${k}, ${n}: days used`, PTO.size, n); inv(`${k} ${n}`); return Math.max(...segments().filter(x => x.p.some(autoTag)).map(x => x.b - x.a + 1)); };
+    for (const n of [8, 10, 12, 15, 20]) eq(`2 Weeks, ${n} days`, top("two", n), 16);
+    eq("2+ Weeks, 10, 12, 15 and 20 days", [10, 12, 15, 20].map(n => top("ext", n)), [18, 20, 23, 23]);
+    const old = T.save(), was = T.pto(); T.reset(); T.load(old); eq("saved", [S.auto.s, $("au-sv").textContent, T.pto()], ["ext", "2+ Weeks", was]); return F; },
   "N1 (M7) a chevron day clicked off": () => {
     T.reset(); T.pip(T.card(ny), "R", 1); eq("chevron, PTO", T.pto(), "01/04 01/05 01/06 01/07 01/08"); is("chevron", ny, TEN); inv("chevron");
     T.click(w); eq("click, PTO", T.pto(), "01/04 01/05 01/07 01/08"); is("click", ny, NY5); is("click", d("01/07/2027"), FOUR); is("click", w, null); inv("click");
@@ -314,7 +320,7 @@ const CASES = {
     for (const x of ["06/30/2027", "07/01/2027", "07/02/2027"]) T.click(d(x)); eq("each day in its PTO year", [2026, 2027, 2028].map(y => B(y).left), [9, 8, 10]); typ(2026, "grant", "4"); eq("the next years follow", [2026, 2027, 2028].map(y => B(y).left), [3, 2, 4]); typ(2027, "grant", "12"); eq("until typed", [2026, 2027, 2028].map(y => B(y).left), [3, 10, 12]);
     typ(2027, "carry", "2"); $("ub-in2027").value = "09/30"; $("ub-in2027").dispatchEvent(new Event("change")); eq("a use-by date inside the PTO year", [T.md(B(2027).day), T.md(B(2026).day ?? 0)], ["09/30/2027", "01/01/2027"]); S.useBy = null; typ(2027, "carry", "");
     $("pc-semi").click(); eq("accrued: the fiscal start is not counted", [S.renew, rows()], [null, ["2027", "2028"]]); $("pc-semi").click();
-    for (const k of ["bal", "long", "week", "ext"]) { T.auto(k); eq("Auto Maxxer, " + k, [2026, 2027, 2028].map(y => B(y).left >= 0), [true, true, true]); } T.auto("bal"); eq("the days of two PTO years used", [B(2026).left, B(2027).left], [0, 0]);
+    for (const k of ["bal", "long", "week", "two", "ext"]) { T.auto(k); eq("Auto Maxxer, " + k, [2026, 2027, 2028].map(y => B(y).left >= 0), [true, true, true]); } T.auto("bal"); eq("the days of two PTO years used", [B(2026).left, B(2027).left], [0, 0]);
     startSet("2027-01-01", null, "2027-12-31"); eq("one year shown: the PTO years it touches", rows(), ["2026\u201327", "2027\u201328"]); const l0 = B(2027).left, sv = JSON.parse(JSON.stringify(snapshot())); applyScenario(sv); eq("saved and read", [S.renew, S.bal[2026].grant, B(2027).left], [{ m: 7, d: 1 }, 4, l0]); on(""); eq("cleared", [S.renew, rows()], [null, ["2027"]]); T.reset(); return F; },
   "Y3 (PTO-254) plans are kept by calendar date: read back alike, taken from the older kind, and from a window of other years": () => {
     T.reset(); viewYears(YEARS); viewChanged(); for (const x of ["03/03/2027", "02/02/2028"]) T.click(d(x)); scnKeep(); const o = JSON.parse(localStorage.getItem(SCN_KEY)); eq("dates in storage", [o.v, o.list[0].data.pto, o.list[0].data.hold.map(r => r[0])], [2, ["2027-03-03", "2028-02-02"], ["2027-03-03", "2028-02-02"]]);
@@ -368,7 +374,7 @@ const CASES = {
     T.click(d("04/19/2027")); eq("the eleventh is over", [b().left, rem(), over()], [-1, "-1", true]); T.click(d("03/30/2027")); eq("one more before the date does not help", b().left, -1); T.click(d("04/19/2027"));
     const sv = JSON.parse(JSON.stringify(snapshot())); applyScenario(sv); eq("saved and read", [S.useBy, b().left], [{ m: 3, d: 31 }, 0]); by(""); eq("cleared: as without a date", [S.useBy, b().left, "useBy" in snapshot()], [null, 2, false]);
     by("13/40"); eq("no such date is not taken", [S.useBy, document.getElementById("ub-in2027").getAttribute("aria-invalid")], [null, "true"]);
-    T.reset(); typ("carry", "5"); by("03/31"); for (const k of ["bal", "long", "week", "ext"]) { T.auto(k); eq("PTO-463: Auto Maxxer uses the carried days by the date and all the rest, " + k, [b().used, b().left, b().lost, b().by >= 5, aunMax(2027)], [15, 0, 0, true, 15]); } eq("no yellow card", document.querySelectorAll(".sug.on.over").length, 0); document.getElementById("pdef").click(); document.getElementById("pdef").click(); eq("PTO Balance's Reset", S.useBy, null);
+    T.reset(); typ("carry", "5"); by("03/31"); for (const k of ["bal", "long", "week", "two", "ext"]) { T.auto(k); eq("PTO-463: Auto Maxxer uses the carried days by the date and all the rest, " + k, [b().used, b().left, b().lost, b().by >= 5, aunMax(2027)], [15, 0, 0, true, 15]); } eq("no yellow card", document.querySelectorAll(".sug.on.over").length, 0); document.getElementById("pdef").click(); document.getElementById("pdef").click(); eq("PTO Balance's Reset", S.useBy, null);
     return F; },
   "L2 (PTO-038, PTO-442) Carryover, Accruals and Hours are folds whose labels say what is on: a carryover above 0 turns the first on, a pay cycle the second, and the Off / On toggle in its fold the third; Use by is 12/31 until typed and takes nothing from the year; the balance row adds up; the page opens in Days": () => {
     T.reset(); const $ = id => document.getElementById(id), typ = v => { const x = PIN_IN.find(r => r.y === 2027 && r.k === "carry").inp; x.value = v; x.dispatchEvent(new Event("input")); }, lab = ["cof-l", "acf-l", "hrf-l"], line = () => [lab.map(k => $(k).textContent).join("|"), lab.filter(k => $(k).classList.contains("on")).length];
@@ -600,7 +606,7 @@ function runSpec(spec) {
     // e. Auto-plan: each strategy from the setup (I7, I8), twice, then Undo
     { T.load(B0); const sigU = sig(), base = mds(ptoSet());
       const plain = () => mds([...PTO].filter(i => !autoTag(i)));
-      for (const k of ["bal", "long", "week", "ext"]) { T.load(B0); T.auto(k); const tag = "Auto-plan " + k; inv(tag); strand(tag); ck(plain() === base, `${tag}: I8, a day that is not Auto-plan's changed: ${plain()} against ${base}`);
+      for (const k of ["bal", "long", "week", "two", "ext"]) { T.load(B0); T.auto(k); const tag = "Auto-plan " + k; inv(tag); strand(tag); ck(plain() === base, `${tag}: I8, a day that is not Auto-plan's changed: ${plain()} against ${base}`);
         const s1 = sig(); T.auto(k); ck(sig() === s1, `${tag}: I8, a second run gives another plan`);
         if (k === "week") { const s = T.full(); T.load(T.save()); ck(T.full() === s, `${tag}: I9, save and reload changed the plan`); }
         if (T.undo()) { ck(sig() === sigU, `${tag}, Undo: I8, the page is not as it was before Auto-plan`); inv(tag + ", Undo"); } } }

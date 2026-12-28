@@ -75,8 +75,8 @@ meta = {
     'defaults': {'grant': int(SET['default_grant']), 'carry': int(SET['default_carryover']), 'useBy': SET['default_use_by'], 'mandLong': int(SET['mandated_long_days']),
                  'weekOff': SET['default_week_off'].split(',')},
     'auto': {'gap': int(SET['auto_gap_days']), 'gapW': float(SET['auto_gap_weight']), 'summer': [int(m) for m in SET['auto_summer_months'].split(',')], 'summerPct': int(SET['auto_summer_pct']),
-             'bands': {k: [int(v) for v in SET['auto_band_' + k].split(',')] for k in ('long', 'week', 'ext')},
-             'hol': [g.split(',') for g in SET['auto_holiday_order'].split(';')], 'longPto': int(SET['auto_long_pto']), 'balWeek': int(SET['auto_bal_week_pto']), 'extWeeks': int(SET['auto_ext_weeks'])},
+             'bands': {k: [int(v) for v in SET['auto_band_' + k].split(',')] for k in ('long', 'week', 'two', 'ext')},
+             'hol': [g.split(',') for g in SET['auto_holiday_order'].split(';')], 'longPto': int(SET['auto_long_pto']), 'balWeek': int(SET['auto_bal_week_pto']), 'extWeeks': int(SET['auto_ext_weeks']), 'twoWeeks': int(SET['auto_two_weeks'])},
     'bank': [{'id': b['id'], 'i': doy(b['date']), 'name': b['name'], 'def': b['default'] == 'on', 'obs': bool(b['observed_of']), **({'al': b['aliases']} if b.get('aliases') else {}), **({'sol': 1} if 'solemn' in (b.get('marks') or '') else {})}
              for b in BANK],
     'cats': [{'id': c['id'], 'name': c['name'], 'c': c['color']} for c in tsv('categories.tsv')],

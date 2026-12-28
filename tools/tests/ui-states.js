@@ -9,6 +9,8 @@ const years = n => new Function(`rngPick(YEARS.slice(0, ${n}))`);
 module.exports = [
   ["empty", "*", []],
   ["planned", "*", [go("bal")]],
+  ["strategy-two", "*", [go("two"), () => document.getElementById("p-amx").scrollIntoView({ inline: "start" })]],   // PTO-410: the strategies past Balanced
+  ["strategy-ext", "*", [go("ext"), () => document.getElementById("p-amx").scrollIntoView({ inline: "start" })]],
   ["card-pointed-auto", "a", [go("bal"), { hover: ".bk.auto .bkf >> nth=1" }]],
   ["card-pointed", "a", [go("bal"), { hover: ".bk:not(.auto) .bkf >> nth=0" }]],
   ["chevrons", "a", [go("bal"), () => { for (const k of [6, 4]) document.querySelectorAll(".bk.auto")[k].querySelector(".bkr").click(); }, { hover: ".bk:not(.auto) .pip:not(.dim):not(.none) >> nth=0" }]],
