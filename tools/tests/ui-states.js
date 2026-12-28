@@ -67,6 +67,11 @@ module.exports = [
   ["image", "*", [go("bal"), () => setArt("dancers"), "#art-b", { wait: 400 }]],   // PTO-637: a theme's print over the whole window
   ["help", "*", ["#menu-b", "#menu-help", "#menu-help-p summary >> nth=1"]],   // PTO-299
   ["help-text", "*", ["#menu-b", "#menu-help", () => document.querySelectorAll("#menu-help-p details").forEach(d => { d.removeAttribute("name"); d.open = true; })]],
+  ["search", "*", ["#hs-b"]],   // PTO-299: Help's search
+  ["search-hits", "*", ["#hs-b", { type: ["#hs-q", "day"] }]],
+  ["search-answer", "*", ["#hs-b", { type: ["#hs-q", "rollover"] }, "#hs-o0"]],
+  ["search-none", "*", ["#hs-b", { type: ["#hs-q", "zebra"] }]],
+  ["search-there", "a", ["#hs-b", { type: ["#hs-q", "rollover"] }, "#hs-o0", "#hs-a .hsg", { wait: 200 }]],
   ["legend-marks", "*", [go("bal"), "#menu-b", "#menu-help", "#help-key"]],
   ["features", "*", ["#menu-b", "#menu-plan"]],
   ["hr-request", "*", [go("bal"), "#calc-hr"]],
