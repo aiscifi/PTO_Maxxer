@@ -467,7 +467,7 @@ const disarmSugClr = () => { for (const id of ["pdef", "calcdef", "sdef", "hdef"
 const askReset = (id, what, go) => $(id).addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); const c = ev.currentTarget, armed = !!c.dataset.arm; disarmSugClr(); if (armed) return go();
   c.dataset.arm = 1; c.textContent = "Confirm"; c.setAttribute("aria-label", `Confirm resetting ${what}`); c.t = setTimeout(disarmSugClr, 6000); });
 // PTO-645 (Lief, 12/28/2026): Regenerate takes Auto Maxxer's days away and places another version; one press for what took Reset and Generate (PTO-410) until v2.1.88. Before there is a plan it is greyed
-// in Basic, where a strategy's pill makes one, and reads Generate in Advanced, where Balanced is already set. Reset, beside it, takes the days away alone: Advanced has no pill to press again for that (PTO-284)
+// in Basic, where a strategy's pill makes one, and reads Generate in Advanced, where Balanced is already set. Reset, at the far right as in the other boxes and greyed with no plan (Lief, 12/28/2026), takes the days away alone, in Basic as in Advanced
 const autoOff = () => { AWAY = AWAY.filter(g => !g.a); autoUndo(); };
 $("aureset").addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); disarmSugClr(); if (autoHas()) autoOff(); autoGo(S.auto.s); });
 $("auclr").addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); disarmSugClr(); autoOff(); });
@@ -2437,7 +2437,7 @@ function renderAuto() {
     $("au-nh" + y).textContent = live.length > 1 ? `Days in ${pyName(y)}` : "Days to Use"; $("au-nt" + y).textContent = !mx ? "None Left" : !v ? "None" : v === mx ? own && au && au >= mx ? `${bal(au)} Auto, ${bal(own)} Yours` : `All ${bal(mx)}` : `${bal(v)} of ${bal(mx)}`;
     ri.title = `Drag to set how many PTO days Auto Maxxer may use. ${n === null ? `Now all the days left in ${pyName(y)}${own ? `, past the ${bal(own)} you placed yourself` : ""}` : `Now ${bal(v)} of ${balAmt(mx)} in ${pyName(y)}`}`; ri.setAttribute("aria-label", `PTO days for Auto Maxxer to use in ${pyName(y)}`); ri.setAttribute("aria-valuetext", v === mx ? "All" : balAmt(v)); }
   autoFit();
-  const b = $("aureset"), more = AUTOSEEN.l.length > 0, gen = !has && !BASIC; b.textContent = gen ? "Generate" : "Regenerate"; b.classList.toggle("go", gen); b.disabled = !has && (BASIC || !can); $("auclr").hidden = !has || BASIC;
+  const b = $("aureset"), more = AUTOSEEN.l.length > 0, gen = !has && !BASIC; b.textContent = gen ? "Generate" : "Regenerate"; b.classList.toggle("go", gen); b.disabled = !has && (BASIC || !can); $("auclr").disabled = !has; $("auclr").title = has ? "Remove the PTO days Auto Maxxer placed. Yours stay" : "Auto Maxxer has placed no days";
   b.title = has ? `Place your PTO days another way: ${name}. The days you picked stay` : !can ? "No PTO days to place" : BASIC ? "Pick a strategy first. This then gives another version of it" : more ? `Place your PTO days another way: ${name}` : `Place your PTO days: ${name}`;
 }
 
@@ -3602,7 +3602,7 @@ $("theme-g").addEventListener("click", ev => { const b = ev.target.closest("butt
   const label = h => h.n === "Regenerate" ? $("aureset").textContent : h.n === "Copy to" ? "Copy to\u2026" : h.n;   // as the page reads now
   const mark = () => { L.querySelectorAll(".hsr").forEach((b, i) => { b.setAttribute("aria-selected", i === sel); if (i === sel) b.scrollIntoView({ block: "nearest" }); }); if (hits.length) I.setAttribute("aria-activedescendant", "hs-o" + sel); else I.removeAttribute("aria-activedescendant"); };
   const list = () => { const v = I.value.trim(); A.hidden = true; X.hidden = !I.value; hits = v ? find(v) : []; sel = 0; L.hidden = !v; I.setAttribute("aria-expanded", hits.length > 0);
-    L.innerHTML = hits.length ? hits.map((h, i) => `<button type="button" class="hsr" role="option" id="hs-o${i}" tabindex="-1" data-i="${i}">${esc(label(h))}</button>`).join("") : `<p class="hsn">Nothing in Help for \u201c${esc(v)}\u201d.</p><button type="button" class="hsg" id="hs-ev">Search Events for \u201c${esc(v)}\u201d</button>`;
+    L.innerHTML = hits.length ? hits.map((h, i) => `<button type="button" class="hsr" role="option" id="hs-o${i}" tabindex="-1" data-i="${i}">${esc(label(h))}</button>`).join("") : `<p class="hsn">Nothing in Help for \u201c${esc(v)}\u201d.</p>`;
     $("hs-s").textContent = !v ? "" : hits.length ? `${hits.length} result${hits.length === 1 ? "" : "s"}` : "No results"; mark(); };
   const answer = h => { L.hidden = true; A.hidden = false; I.setAttribute("aria-expanded", "false"); I.removeAttribute("aria-activedescendant"); A.innerHTML = `<h3>${esc(label(h))}</h3><p>${say(h.a)}</p>${h.adv && BASIC ? '<p class="hsm">This is in Advanced, so the page switches to it.</p>' : ""}<button type="button" class="hsg" data-go="${esc(h.n)}">Take Me There</button>`; A.querySelector(".hsg").focus(); };
   const open = () => { dark(); back = false; if (!$("menu").hidden) $("menu-b").click(); F.hidden = false; B.setAttribute("aria-expanded", "true"); I.value = ""; list(); room(); I.focus(); };
@@ -3613,13 +3613,11 @@ $("theme-g").addEventListener("click", ev => { const b = ev.target.closest("butt
   B.addEventListener("click", () => F.hidden ? open() : shut(true)); I.addEventListener("input", list); X.addEventListener("click", () => { I.value = ""; list(); I.focus(); });
   F.addEventListener("keydown", ev => { if (ev.key === "Escape") { ev.preventDefault(); ev.stopPropagation(); if (A.hidden) shut(true); else { list(); I.focus(); } }
     else if (ev.target === I && !L.hidden && hits.length && /^(ArrowDown|ArrowUp|Enter)$/.test(ev.key)) { ev.preventDefault(); if (ev.key === "Enter") answer(hits[sel]); else { sel = (sel + (ev.key === "ArrowDown" ? 1 : hits.length - 1)) % hits.length; mark(); } } });
-  F.addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; if (b.dataset.i) answer(hits[+b.dataset.i]); else if (b.dataset.go) take(b.dataset.go);
-    else if (b.id === "hs-ev") { const v = I.value.trim(); take("Events"); setTimeout(() => { $("q").value = v; $("q").focus(); $("q").dispatchEvent(new Event("input", { bubbles: true })); }, 90); } });
+  F.addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; if (b.dataset.i) answer(hits[+b.dataset.i]); else if (b.dataset.go) take(b.dataset.go); });
   F.addEventListener("focusout", ev => { if (ev.relatedTarget && !F.contains(ev.relatedTarget) && ev.relatedTarget !== B) shut(false); });
   $("menu-help-p").addEventListener("click", ev => { const b = ev.target.closest("[data-go]"); if (b) { $("menu-b").click(); take(b.dataset.go); } });
   document.addEventListener("pointerdown", ev => { if (!F.contains(ev.target) && !B.contains(ev.target)) shut(false); if (back && !at.contains(ev.target)) back = false; dark(); }, true);
-  addEventListener("keydown", ev => { if (ev.key === "Escape" && back) { back = false; dark(); setTimeout(() => B.focus()); }   // after whatever Escape closes
-    else if (ev.key === "?" && !ev.target.closest?.("input, textarea, [contenteditable]") && !document.querySelector("dialog[open]") && !$("artv").classList.contains("on")) { ev.preventDefault(); if (F.hidden) open(); } }, true);
+  addEventListener("keydown", ev => { if (ev.key === "Escape" && back) { back = false; dark(); setTimeout(() => B.focus()); } }, true);   // after whatever Escape closes
   addEventListener("resize", () => { if (!F.hidden) room(); }); window.visualViewport?.addEventListener("resize", () => { if (!F.hidden) room(); });
 }
 // PTO-324: the Key button opens and closes the Calendar Legend; Escape, or a click or tap outside it, closes it.
