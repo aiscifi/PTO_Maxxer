@@ -210,9 +210,10 @@ body.lc .gutter::after { background: var(--streak); } body.lc .phandle { border-
   body:not(.tlon):not(.yron) #year .month:is(:hover, :has(:focus-visible)) { border-color: var(--focus); box-shadow: inset 0 0 0 1px var(--focus); }
 }   /* PTO-551 (Lief, chat 107): the left pane and the calendar/Timeline pane take the header boxes' outline while the pointer is over them or the focus is in them */
 .pht[data-tip] { cursor: help; }
-#hovtip { position: fixed; z-index: 60; max-width: 300px; padding: 8px 10px; font-size: 13px; font-weight: 400; line-height: 1.4; color: var(--ink);
-  background: var(--surface); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,.14); pointer-events: none; }
+#hovtip { position: fixed; z-index: 300; max-width: 300px; padding: 8px 10px; font-size: 13px; font-weight: 400; line-height: 1.4; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--field); border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,.14); pointer-events: none; width: max-content; white-space: pre-line; overflow-wrap: break-word; }   /* PTO-642: every hover text; tipPlace() keeps it clear of the controls */
 #hovtip[hidden] { display: none; }
+.tipped { outline: 2px solid var(--focus) !important; } .day.tipped { outline-color: var(--ink) !important; outline-offset: -2px !important; box-shadow: inset 0 0 0 3px var(--surface) !important; }   /* the control whose hover text stands off from it; on a day in two tones, to show on every fill */
 /* PTO-592 (Lief, chats 113, 114, Option A): several plans on the calendar. A solid line a plan under the days, in the plans' order, wherever that plan's own break line would
    run, and no green break line or month's PTO count; a day that is PTO in every plan is filled as on one calendar. The calendar holds no plan's balance:
    a payday keeps its bag, the last day to use the carryover its red ring. Above it, the plans shown (a chip turns one on or off) and each plan's figures, its days short or
@@ -1665,7 +1666,7 @@ body.basic:not(.multi) #yr-nm { display: none; } body.basic:not(.multi) .yr .tlh
   <div class="strip" id="strip" role="region" aria-label="Your PTO settings">
       <!-- PTO-303 (Lief, chat 66): its accrual fold is PTO Accruals in Advanced. PTO-371 (Lief, chat 82): PTO Days heads the Basic tab -->
       <details class="panel" id="p-days" open>
-        <summary><h2 class="ph"><span class="pht" data-tip="How much PTO do you have? Enter the days or hours you have available. Open Carryover for days carried over from last year, Accruals if PTO is only available the more days you work, and Hours to count in hours"><span id="h-days">PTO Balance</span></span><span class="sctl phr"><button type="button" class="sdef" id="pdef" title="Reset PTO Balance: clear every PTO day on the calendar, and put Available, Days to Use, Carryover, Accruals, Hours and PTO Year back as the page opens">Reset</button></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht" data-tipb="How much PTO do you have? Enter the days you have available" data-tip="How much PTO do you have? Enter the days or hours you have available. Open Carryover for days carried over from last year, Accruals if PTO is only available the more days you work, and Hours to count in hours"><span id="h-days">PTO Balance</span></span><span class="sctl phr"><button type="button" class="sdef" id="pdef" title="Reset PTO Balance: clear every PTO day on the calendar, and put Available, Days to Use, Carryover, Accruals, Hours and PTO Year back as the page opens">Reset</button></span></h2></summary>
         <div class="meter" id="meter" role="group" aria-label="PTO balance"></div>
         <!-- PTO-442 (Lief, chat 93): three folds on one line, each with its state in its label: a carryover or a pay cycle turns the first two on, the Hours label is its own switch (one fold, Carryover | Accruals, from v2.0.28 to v2.0.35) -->
         <div class="folds3">
@@ -1755,7 +1756,7 @@ body.basic:not(.multi) #yr-nm { display: none; } body.basic:not(.multi) .yr .tlh
 
       <!-- PTO-290 (Lief, chat 63): Employer Holidays after Your Schedule; each year's list and Your State are folds -->
       <details class="panel" id="p-legal" open>
-        <summary><h2 class="ph"><span class="pht" data-tip="Which paid holidays does your employer provide? Select your Country above and your State below for region-specific days. Open the year's Holidays to select or deselect individual days"><span id="h-legal">Company Holidays</span></span><span class="sctl phr"><button type="button" class="sdef" id="hdef" title="Put Company Holidays back to Federal with no state, as the page opens">Reset</button></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht" data-tipb="Which paid holidays does your employer provide?" data-tip="Which paid holidays does your employer provide? Select your Country above and your State below for region-specific days. Open the year's Holidays to select or deselect individual days"><span id="h-legal">Company Holidays</span></span><span class="sctl phr"><button type="button" class="sdef" id="hdef" title="Put Company Holidays back to Federal with no state, as the page opens">Reset</button></span></h2></summary>
         <div class="pkgs" id="hpkg" role="group" aria-label="Company holiday package"></div>
         <!-- PTO-415 (Lief, chat 88): the state field, in the header until v2.0.r, where the state's pill stood -->
         <div class="stbox" id="stbox" title="State specific holidays: type or pick your state to add its own days; clear it to take them out">
