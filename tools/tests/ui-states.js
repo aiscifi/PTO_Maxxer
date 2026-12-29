@@ -45,6 +45,10 @@ module.exports = [
   ["blackout-named", "*", [() => { S.mand.list = [{ name: "Family Trip", a: "2027-02-08", b: "2027-02-12" }, { name: "Plant Closed", a: "2027-03-01", b: "2027-03-03" }]; schedChanged(); T.click(T.day("03/04/2027")); }]],
   ["shifts", "a", [() => document.getElementById("p-sched").scrollIntoView({ inline: "start" }), open("oshift"), "#sp-980"]],
   ["blackout", "a", [() => document.getElementById("p-sched").scrollIntoView({ inline: "start" }), open("bof"), "#mp-teacher"]],
+  ["blackout-working", "a", [() => { S.mand.list = [{ name: "Year-End Close", a: "2027-01-11", b: "2027-01-22", w: true }, { name: "Plant Closed", a: "2027-02-08", b: "2027-02-10" }]; schedChanged(); document.getElementById("p-sched").scrollIntoView({ inline: "start" }); }, open("bof"), "#bo-work"]],   // PTO-646: Off or Working, No PTO
+  ["blackout-working-legend", "*", [() => { S.mand.list = [{ name: "Year-End Close", a: "2027-01-11", b: "2027-01-22", w: true }, { name: "Plant Closed", a: "2027-02-08", b: "2027-02-10" }]; schedChanged(); T.remind(T.day("01/13/2027"), "Birthday"); }, go("bal"), "#key-b"]],
+  ["blackout-working-timeline", "a", [() => { S.mand.list = [{ name: "Year-End Close", a: "2027-01-11", b: "2027-01-22", w: true }, { name: "Plant Closed", a: "2027-02-08", b: "2027-02-10" }]; schedChanged(); }, go("bal"), "#vw-tl", "#tl-in"]],
+  ["blackout-working-year", "a", [() => { S.mand.list = [{ name: "Year-End Close", a: "2027-01-11", b: "2027-01-22", w: true }, { name: "Plant Closed", a: "2027-02-08", b: "2027-02-10" }]; schedChanged(); }, go("bal"), () => setSpan("y")]],
   ["reminders", "a", [() => { T.remind(T.day("05/12/2027"), "Birthday"); T.remind(T.day("09/21/2027"), "Anniversary"); document.getElementById("p-sched").scrollIntoView({ inline: "start" }); }, open("ref")]],
   ["holidays", "*", [() => document.getElementById("p-legal").scrollIntoView({ inline: "start" }), () => document.querySelector("#legal summary").click()]],
   ["state", "a", [() => { stSet("US-TX"); schedChanged(); document.getElementById("p-legal").scrollIntoView({ inline: "start" }); }, () => document.querySelector("#legal summary").click()]],
