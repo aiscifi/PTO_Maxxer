@@ -58,6 +58,14 @@ module.exports = [
   ["year", "*", [go("bal"), () => setSpan("y")]],
   ["month", "*", [go("bal"), () => setSpan("1")]],
   ["compare", "a", [go("bal"), () => scnShow(1), go("long"), () => scnFlip(0)]],
+  // PTO-607: several Cals on the calendar: the same workdays, a Monday to Thursday one beside it, one short of days, four, and the list's end
+  ["cals-shared", "a", [go("bal"), () => { scnShow(1); T.weekOff(["Sat", "Sun", "Fri"]); S.bal[2027].grant = 14; T.auto("bal", 10); }, () => scnFlip(0)]],
+  ["cals-reach", "a", [go("bal"), () => { scnShow(1); T.weekOff(["Sat", "Sun", "Fri"]); S.bal[2027].grant = 14; T.auto("bal", 10); }, () => scnFlip(0), () => { goPane("max"); document.querySelectorAll("#shr .bk.of")[3].scrollIntoView({ block: "center" }); }]],
+  ["cals-pane", "a", [go("bal"), () => { scnShow(1); T.weekOff(["Sat", "Sun", "Fri"]); S.bal[2027].grant = 14; T.auto("bal", 10); }, () => scnFlip(0), () => goPane("max")]],
+  ["cals-legend", "a", [go("bal"), () => { scnShow(1); T.weekOff(["Sat", "Sun", "Fri"]); T.auto("two", 10); }, () => scnFlip(0), "#key-b"]],
+  ["cals-four", "a", [go("bal"), () => scnShow(1), go("long"), () => { scnShow(2); T.weekOff(["Sat", "Sun", "Fri"]); T.auto("two", 6); }, () => scnShow(3), go("ext"), () => { scnFlip(0); scnFlip(1); scnFlip(2); SCN.list[1].name = "Family Reunion"; rowPlans(); refreshYear(); goPane("max"); }]],
+  ["cals-four-legend", "a", [go("bal"), () => scnShow(1), go("long"), () => scnShow(2), go("ext"), () => { scnFlip(0); scnFlip(1); }, "#key-b"]],
+  ["cals-can-take", "a", [() => scnShow(1), () => scnFlip(0), () => { goPane("max"); document.querySelectorAll("#shr .bk.of")[1].scrollIntoView({ block: "center" }); }]],
   ["copy-to", "a", [go("bal"), "#scn-copy"]],
   ["cals-named", "a", [go("bal"), () => { SCN.list[0].name = "Beach Summer"; SCN.list[1].name = "Family Reunion"; SCN.list[2].name = "Ski"; rowPlans(); }]],   // PTO-626: names give way so that the row keeps to one line
   ["legend", "*", ["#key-b"]],
