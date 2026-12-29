@@ -144,7 +144,7 @@ python3 tools/pto install        # once per clone
 ```
 
 Fields: Category is UX, Planner, Calendar, Export, Release, Maintenance or Research. Status is
-Open, In progress, Built (live, waiting on Lief's check), Done, Rejected or Merged. Version is N.N, N.NR for the remediation rows of N.N (Lief, chat 98; they sort after N.N), or `-` for a row never scheduled.
+Open, In progress, Built (live, waiting on Lief's check), Done, Rejected or Merged. Version is N.N, N.N and a capital letter for a set of rows inside N.N (2.2A, 2.2F; they sort after N.N, by letter; R is remediation, P is promotion), or `-` for a row never scheduled.
 Order is Lief's order of work inside a version (`pto set PTO-016 order=1`; `order=` clears it); rows sort by it,
 then by ID.
 Tab is `v2_3_features` (the workbook's V2 sheet), `v3` or `closed` (Lief, chat 104; the Backlog tab is gone). An open row at 3.0
