@@ -4228,21 +4228,49 @@ prune(); buildYear(); viewYears(rngLoad()); buildPkg(); buildInputs(); buildAuto
 scnInit();
 { let m = null; try { m = localStorage.getItem(MODE_KEY); } catch (e) {} setMode(m !== "adv", false); requestAnimationFrame(sdots); }   // PTO-434 (Lief, chat 94): Basic on a first visit, then the mode last picked here
 if (NARROW.matches) goPane("cal", true);   // PTO-348 (Lief, chat 76): a phone opens on the Calendar pane (on PTO Maxxer until v1.0.b, PTO-114); from 901px the page opens on PTO Maxxer as before
-// PTO-396 (Lief, chat 87): the cascade is gone. A hover on a box's title shows what to do there: one tip, fixed (the settings row's
-// boxes scroll and would cut it), under the title, after 250ms; it goes when the pointer leaves the title.
+// PTO-642 (Lief, 12/28/2026): every hover text of the page is drawn here, in #hovtip, so that one rule places it: it stands clear of the controls. The browser
+// draws a title at the pointer, on whatever is there, and takes no direction; so a title is held back while the pointer is on its element and put back after.
+// The place: beside the control where that covers no control; else beside its box (TIPBOX), at the nearest side, where it covers none of the box's own. Only a day where
+// that is over 200px away (a day in the middle of one large month) may it cover some of the box, as few as it can.
+// PTO-396 (Lief, chat 87): a box's title says what to do there, after 250ms (400 for the rest); a press, a key, a scroll or leaving hides it.
+const TIPBOX = ".menu, .mpane, .rmenu, .win, [role=dialog], .sumpop, .hrpop, .clist, .strip > .panel, .bk, .month, .yrm, .panel, .optbar, .ltabs, .mast";
+const TIPCTL = "button, input, select, textarea, a[href], summary, [role=switch], [role=slider], label.st, .pkgs label, .yd";
+function tipPlace(el, w, h, at) {   // where a tip of w by h stands for el, the pointer at `at`: { x, y, d: how far off }
+  const G = 6, M = 8, R = q => q.getBoundingClientRect(), e0 = R(el), near1 = (a, b, v) => b - a > 320 && v !== undefined ? [Math.max(a, v - 20), Math.min(b, v + 20)] : [a, b], [rl, rr] = near1(e0.left, e0.right, at?.x), [rt, rb] = near1(e0.top, e0.bottom, at?.y);
+  const r = { left: rl, right: rr, top: rt, bottom: rb };   // of a wide or a tall element, the part by the pointer
+  const bx = el.closest(TIPBOX), W = innerWidth, H = innerHeight;
+  const ctl = []; for (const c of document.querySelectorAll(TIPCTL)) { const q = R(c); if (!q.width || q.bottom <= 0 || q.top >= H || q.right <= 0 || q.left >= W) continue;
+    ctl.push([q, c === el || !!bx && c.closest(TIPBOX) === bx, c]); }
+  const seen = new Map(), shown = (q, c) => { if (!seen.has(c)) { const t = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2); seen.set(c, !!t && (c === t || c.contains(t) || t.contains(c))); } return seen.get(c); };   // not under a menu or scrolled out of its pane
+  let box = null; if (bx && bx !== el) { const q = [bx, ...bx.querySelectorAll(".drop")].map(R).filter(q => q.width); box = { left: Math.min(...q.map(q => q.left)), right: Math.max(...q.map(q => q.right)), top: Math.min(...q.map(q => q.top)), bottom: Math.max(...q.map(q => q.bottom)) }; }   // a box with its open submenu
+  const cl = (v, m) => Math.max(M, Math.min(v, m)), fit = (x, y) => x >= M && y >= M && x + w <= W - M && y + h <= H - M;
+  const near = q => [[cl(q.left, W - w - M), q.bottom + G], [cl(q.right - w, W - w - M), q.bottom + G], [cl(q.left, W - w - M), q.top - G - h], [cl(q.right - w, W - w - M), q.top - G - h],
+    [q.right + G, cl(q.top, H - h - M)], [q.left - G - w, cl(q.top, H - h - M)]];
+  const cost = ([x, y]) => { let own = 0, all = 0; for (const [q, mine, c] of ctl) { const o = Math.max(0, Math.min(x + w, q.right) - Math.max(x, q.left)) * Math.max(0, Math.min(y + h, q.bottom) - Math.max(y, q.top)); if (o > 0 && shown(q, c)) { all += o; if (mine) own += o; } }
+    const dx = Math.max(0, x - r.right, r.left - x - w), dy = Math.max(0, y - r.bottom, r.top - y - h); const g = Math.hypot(dx, dy); return [own, all, g + (y >= r.bottom ? 0 : 100), g]; };   // under is the usual side: another has to be 100px nearer
+  const at1 = near(r).filter(([x, y], k) => fit(x, y) && !(k > 3 && box && (k === 4 ? x < box.right && x + w > box.right : x < box.left && x + w > box.left))), free = at1.find(p => !cost(p)[1]);   // not across the edge of its box
+  if (free) return { x: free[0], y: free[1], d: cost(free)[3] };
+  // beside the box, level with the control: under it, over it, at its right, at its left
+  const at2 = box ? [[cl(r.left, W - w - M), box.bottom + G], [cl(r.left, W - w - M), box.top - G - h], [box.right + G, cl(r.top, H - h - M)], [box.left - G - w, cl(r.top, H - h - M)]].filter(p => fit(...p)) : [];
+  let best = null, bc = Infinity, bd = 0; for (const p of [...at2, ...at1]) { const [own, all, d, g] = cost(p), c = (own && (el.matches(".day") ? 20000 : 200000)) + own * .2 + all * .3 + d * 100; if (c < bc) { bc = c; best = p; bd = g; } }
+  return best ? { x: best[0], y: best[1], d: bd } : { x: cl(r.left, W - w - M), y: cl(r.bottom + G, H - h - M) }; }
 { const tip = document.createElement("div"); tip.id = "hovtip"; tip.setAttribute("role", "tooltip"); tip.hidden = true; document.body.appendChild(tip);
-  let tm = 0;
-  const hide = () => { clearTimeout(tm); tip.hidden = true; };
-  for (const el of document.querySelectorAll(".pht[data-tip], .prow [data-tip], #sumpd")) {
-    const show = wait => { clearTimeout(tm); if (!el.dataset.tip) return; tm = setTimeout(() => { const r = el.getBoundingClientRect();
-      tip.replaceChildren(...el.dataset.tip.split("_").map((t, k) => { if (!(k % 2)) return t; const u = document.createElement("u"); u.textContent = t; return u; })); tip.hidden = false;   // PTO-396 (Lief, chat 87): _word_ is underlined
-      const w = tip.offsetWidth, x = Math.max(8, Math.min(r.left, innerWidth - w - 8)); tip.style.left = x + "px"; tip.style.top = r.bottom + 6 + "px"; }, wait); };
-    el.addEventListener("pointerenter", ev => { if (ev.pointerType !== "touch") show(250); }); el.addEventListener("pointerleave", ev => { if (ev.pointerType !== "touch") hide(); });
-    if (el.id === "sumpd") { el.addEventListener("click", hide); el.addEventListener("focus", () => { if (el.matches(":focus-visible")) show(0); }); el.addEventListener("blur", hide); } }   // PTO-417: the keyboard shows the warning too; a press opens the breaks behind the figures, which carry it (PTO-614)
-  addEventListener("scroll", hide, true); addEventListener("pointerdown", hide, true);
-  // PTO-592 (Lief, chat 113): a day's hover while several plans are on the calendar, in this tip so a plan short can read red
-  let cur = null; const calHide = () => { cur = null; clearTimeout(tm); tip.hidden = true; tip.classList.remove("cal"); };
-  $("year").addEventListener("pointerover", ev => { if (ev.pointerType === "touch") return; const b = ev.target.closest?.(".day"); if (!b || !CAL_MP || b._ghost) { if (cur) calHide(); return; } if (b === cur) return; cur = b; clearTimeout(tm);
-    tm = setTimeout(() => { const t = calTip(+b.dataset.i); if (!t || cur !== b) return; tip.className = "cal"; tip.replaceChildren(t.head.join("\n"), ...t.rows.map(r => { const s = document.createElement("span"); s.textContent = "\n" + r.t; if (r.sh) s.className = "sh"; return s; }));
-      tip.hidden = false; const r = b.getBoundingClientRect(), w = tip.offsetWidth, hh = tip.offsetHeight; tip.style.left = Math.max(8, Math.min(r.left + r.width * .5, innerWidth - w - 8)) + "px"; tip.style.top = (r.bottom + 6 + hh > innerHeight - 8 ? Math.max(8, r.top - hh - 6) : r.bottom + 6) + "px"; }, 400); });
-  $("year").addEventListener("pointerleave", () => { if (cur) calHide(); }); }
+  let tm = 0, cur = null, held = null, still = false, at;   // cur: the element under the pointer that has a hover; held: its title, while it is kept from the browser; still: pressed, so nothing more until the pointer leaves it
+  const hide = () => { clearTimeout(tm); tm = 0; tip.hidden = true; document.querySelector(".tipped")?.classList.remove("tipped"); };
+  const watch = new MutationObserver(() => { if (cur && cur.getAttribute("title")) { hold(); if (!tip.hidden) draw(cur); } else if (cur && held !== null && !cur.hasAttribute("title")) { held = null; hide(); } });   // the page writes a new title, or takes it away, under the pointer
+  const hold = () => { held = cur.getAttribute("title"); if (held) cur.setAttribute("title", ""); else held = null; };
+  const drop = () => { hide(); watch.disconnect(); if (cur && held !== null && cur.getAttribute("title") === "") cur.setAttribute("title", held); cur = held = null; still = false; };
+  const many = el => CAL_MP && el.matches("#year .day") && !el._ghost;
+  const draw = el => { const t = many(el) ? calTip(+el.dataset.i) : null, own = BASIC && el.dataset.tipb || el.dataset.tip; tip.className = t ? "cal" : ""; if (!t && !own && !held) return hide();
+    if (t) tip.replaceChildren(t.head.join("\n"), ...t.rows.map(r => { const s = document.createElement("span"); s.textContent = "\n" + r.t; if (r.sh) s.className = "sh"; return s; }));   // PTO-592 (Lief, chat 113): a plan short reads red
+    else if (own) tip.replaceChildren(...own.split("_").map((x, k) => { if (!(k % 2)) return x; const u = document.createElement("u"); u.textContent = x; return u; }));   // PTO-396 (Lief, chat 87): _word_ is underlined
+    else tip.textContent = held.trim();
+    document.querySelector(".tipped")?.classList.remove("tipped"); tip.style.left = tip.style.top = "0px"; tip.hidden = false; const p = tipPlace(el, tip.offsetWidth, tip.offsetHeight, at); tip.style.left = p.x + "px"; tip.style.top = p.y + "px"; if (p.d > 8 && el.offsetWidth < 320 && !el.matches(".pht, .yd")) el.classList.add("tipped"); };   // a control whose text stands off from it is outlined while it shows
+  const arm = wait => { const el = cur; clearTimeout(tm); tm = setTimeout(() => { if (cur === el && !still && el.isConnected) draw(el); }, wait); };
+  const take = (el, wait) => { if (el === cur) return; drop(); if (!el) return; cur = el; hold(); watch.observe(el, { attributes: true, attributeFilter: ["title"] }); arm(wait); };
+  const of = t => { const e = t?.closest?.("[title], [data-tip], #year .day"); return e && !(e.ariaHasPopup && e.ariaExpanded === "true") && (e.dataset.tip || e.title || e === cur || many(e)) ? e : null; };
+  addEventListener("pointerover", ev => { if (ev.pointerType === "touch") return; const e = of(ev.target); take(e, e?.dataset.tip ? 250 : 400); }, true);
+  addEventListener("pointermove", ev => { at = { x: ev.clientX, y: ev.clientY }; if (cur && !tm && !still && tip.hidden && ev.pointerType !== "touch") arm(400); }, { capture: true, passive: true });
+  document.documentElement.addEventListener("pointerleave", drop);
+  for (const k of ["pointerdown", "keydown"]) addEventListener(k, () => { hide(); still = true; }, true); addEventListener("scroll", hide, true);
+  $("sumpd").addEventListener("focus", () => { if ($("sumpd").matches(":focus-visible") && $("sumpd").dataset.tip) { still = false; draw($("sumpd")); } }); $("sumpd").addEventListener("blur", hide); }   // PTO-417: the keyboard shows the warning too

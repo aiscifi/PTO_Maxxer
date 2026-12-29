@@ -14,7 +14,7 @@ function rules() {
   // R1 singular and plural, in what is read, hovered or spoken
   const W = "day|break|hour|holiday|event|date|year|month|week|weekend|plan|reminder|workday", P1 = new RegExp(`(^|[^\\d.,/:-])1 (?:(?:PTO|long|pre-approved|part|carryover) )?(?:${W})s\\b(?!')`, "i"), PN = new RegExp(`(^|[^\\d.,/:-])(?:0|[2-9]|\\d{2,}|\\d+\\.\\d+) (?:(?:PTO|long|pre-approved|part|carryover) )?(?:${W})\\b(?!-)`, "i");
   const NOT = /\b(?:Blink 182|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d+) /g;   // a name, a date before a word
-  const said = new Set(); for (const e of all) { for (const a of ["title", "aria-label", "data-tip", "placeholder"]) if (e.getAttribute(a)) said.add(one(e.getAttribute(a)));
+  const said = new Set(); for (const e of all) { for (const a of ["title", "aria-label", "data-tip", "data-tipb", "placeholder"]) if (e.getAttribute(a)) said.add(one(e.getAttribute(a)));
     if (e.matches(".st, .fig > *, .figs span, .ph, .bkh, .bkm, button, p, li, h1, h2, h3, h4, label, summary, small, td, th") || !e.children.length) said.add(one(e.innerText)); }
   for (const t of said) if (t.length < 400 && (P1.test(t.replace(NOT, "")) || PN.test(t.replace(NOT, "")))) bad("plural", t.slice(0, 90));
   // R2 a name the page no longer uses
@@ -40,7 +40,7 @@ function rules() {
     else if (!off && c !== "pointer") bad("cursor", `${id(e)}: ${c} on a control`); else if (off && c === "pointer") bad("cursor", `${id(e)}: pointer on a control that is off`); }
   // R7 every control says what it is; a mark alone also says it on hover
   for (const e of ctl) { const l = one(e.getAttribute("aria-label") || (e.getAttribute("aria-labelledby") || "").split(" ").map(i => document.getElementById(i)?.textContent).join(" ") || e.innerText || e.labels?.[0]?.innerText || e.title); if (!l) bad("no name", id(e));
-    else if (e.matches("button") && !/[A-Za-z0-9]/.test(e.innerText) && !e.title && !e.dataset.tip && !e.matches(".mstep, .swt, .win-x, .sdots button, [role=switch]")) bad("no hover", `${id(e)}: ${l}`); }
+    else if (e.matches("button") && !/[A-Za-z0-9]/.test(e.innerText) && !e.hasAttribute("title") && !e.dataset.tip && !e.matches(".mstep, .swt, .win-x, .sdots button, [role=switch]")) bad("no hover", `${id(e)}: ${l}`); }
   // R8 contrast, where the ground is a plain color
   const rgb = c => { const m = c.match(/^rgba?\(([^)]+)\)/); if (m) { const v = m[1].split(/[ ,/]+/).map(Number); return [v[0], v[1], v[2], v[3] ?? 1]; } const s = c.match(/^color\(srgb ([^)]+)\)/); if (s) { const v = s[1].split(/[ /]+/).map(Number); return [v[0] * 255, v[1] * 255, v[2] * 255, v[3] ?? 1]; } return null; };
   const mix = (a, b) => [0, 1, 2].map(i => a[i] * a[3] + b[i] * (1 - a[3])).concat(1), lum = c => { const f = v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; return .2126 * f(c[0]) + .7152 * f(c[1]) + .0722 * f(c[2]); };
@@ -67,6 +67,12 @@ function rules() {
   for (const e of ctl) if (e.matches("button") && /[a-z]{3}/i.test(e.innerText) && /Mono/.test(getComputedStyle(e).fontFamily) && !e.closest("#year, #yrsec, #tlsec, .bkd")) bad("typeface", `${id(e)}: ${one(e.innerText).slice(0, 30)}`);
   // R12 a submenu has one name, at every width (Carry only where PTO Year makes four in the box)
   for (const e of document.querySelectorAll("#strip .fs")) if (vis(e) && !(e.closest(".folds3")?.querySelector("#pro-row:not([hidden])") && /^Carry( On)?$/.test(one(e.innerText))) && !/^(Carryover|Accruals|Hours|PTO Year|Shifts|Blackout|Reminders|\d{4}( Holidays)?)( On)?$/.test(one(e.innerText))) bad("name", one(e.innerText));
+  // R14 a hover text stands clear of its control and of the controls of the same box (PTO-642); a day of one large month may cover some of its month
+  if (matchMedia("(pointer: fine)").matches) { const tip = document.getElementById("hovtip"), was = [tip.hidden, tip.textContent, tip.style.left, tip.style.top], kinds = new Set(), C = ctl.map(c => [c, c.getBoundingClientRect(), c.closest(TIPBOX)]).filter(([c, q]) => { const t = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2); return t && (c === t || c.contains(t)); });
+    for (const e of all) { const t = e.dataset.tip || e.title; if (!t || e.matches(".day, .yd")) continue; const bx = e.closest(TIPBOX), k = id(e) + (bx?.id || bx?.className || ""); if (kinds.has(k)) continue; const r = e.getBoundingClientRect(), h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); if (!h || !e.contains(h)) continue; kinds.add(k);
+      tip.textContent = t; tip.style.left = tip.style.top = "0px"; tip.hidden = false; const w = tip.offsetWidth, v = tip.offsetHeight; tip.hidden = true; const o = tipPlace(e, w, v);
+      for (const [c, q, b] of C) if ((c === e || (bx && b === bx)) && Math.min(o.x + w, q.right) - Math.max(o.x, q.left) > 1 && Math.min(o.y + v, q.bottom) - Math.max(o.y, q.top) > 1) { bad("hover text over a control", `${id(e)} covers ${id(c)}`); break; } }
+    [tip.hidden, tip.textContent, tip.style.left, tip.style.top] = was; }
   return { out };
 }
 

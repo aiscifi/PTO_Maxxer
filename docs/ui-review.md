@@ -5,9 +5,9 @@ plural mismatches and inconsistent titles". So a page change passes both steps b
 
 ## 1. The rules (`tools/tests/ui.js`)
 
-Every state in `tools/tests/ui-states.js` is opened in Chrome and held to 13 rules: singular and plural; a name the page no longer
+Every state in `tools/tests/ui-states.js` is opened in Chrome and held to 14 rules: singular and plural; a name the page no longer
 uses; title case; words cut or broken; a control covered or past the edge; the pointer; a control without a name or a hover;
-contrast; the settings boxes' alignment, their feet included; small targets; the typeface on buttons and on percent signs; one name for a submenu at every width.
+contrast; the settings boxes' alignment, their feet included; small targets; the typeface on buttons and on percent signs; one name for a submenu at every width; a hover text over a control of its own box.
 
 - **Only what the change touches is checked** (PTO-629; Lief, 12/27/2026: "Stop running the full check ... The time delay is unproductive"):
   `PTO_STATES=boost-open,boost-over PTO_CASES=FT3 git commit ...`, then `PTO_STATES=boost-open,boost-over sh tools/publish-prep <label>`.
