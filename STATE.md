@@ -10,7 +10,7 @@ coordinator's, not his:
 
 1. PTO-646: Blackout lines that are worked.
 2. PTO-642: the fixes from the hover text review.
-3. PTO-607 with PTO-605: shared breaks of several Cals, on the branch `pto-607`; its concept is approved, and it joins the page only
+3. PTO-607 with PTO-605: shared breaks of several Cals, on the branch `pto-607-v2`; its concept is approved, and it joins the page only
    after his UI/UX review.
 
 PTO-633 is a review first: nothing is built before he has seen it.
