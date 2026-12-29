@@ -246,9 +246,13 @@ const mandOk = r => { const a = mandIdx(r.a), b = mandIdx(r.b); return a !== nul
 // card reaches into or across one, and a holiday or reminder inside one anchors no card. A short one
 // (a shutdown week, a spring break) is ordinary days off. MANDLONG holds the days of the long ones.
 const MAND = new Map(), MANDLONG = new Set();
+// PTO-646 (Lief, 12/28/2026): a Blackout row is Off, as above, or Working, No PTO (r.w): its workdays stay workdays, so PTO accrues on them and no break holds or
+// crosses them, and no PTO of any kind goes there. WRK holds the dates of those rows; its days off by the schedule or a holiday stay days off, and an Off row over the same dates wins (wrkAt).
+const WRK = new Map(), mandOff = r => !r.w && mandOk(r), wrkAt = i => WRK.has(i) && !dayOff(i);
 function mandBuild() {
-  MAND.clear(); MANDLONG.clear();
-  for (const r of S.mand.list) if (mandOk(r)) for (let i = mandIdx(r.a), hi = mandIdx(r.b); i <= hi; i++) if (!MAND.has(i)) MAND.set(i, r.name);
+  MAND.clear(); MANDLONG.clear(); WRK.clear();
+  for (const r of S.mand.list) if (r.w && mandOk(r)) for (let i = mandIdx(r.a), hi = mandIdx(r.b); i <= hi; i++) if (!WRK.has(i)) WRK.set(i, r.name);
+  for (const r of S.mand.list) if (mandOff(r)) for (let i = mandIdx(r.a), hi = mandIdx(r.b); i <= hi; i++) if (!MAND.has(i)) MAND.set(i, r.name);
   for (const i of MAND.keys()) { if (MAND.has(i - 1)) continue; let j = i; while (MAND.has(j + 1)) j++;
     if (j - i + 1 > META.defaults.mandLong) for (let k = i; k <= j; k++) MANDLONG.add(k); }
 }
@@ -281,14 +285,14 @@ for (const k of ["pro", "renew"]) Object.defineProperty(S, k, { get: () => ST ==
 const floorI = () => ST !== null ? Math.max(ST, TODAY_I) : TODAY_I;   // PTO-460 (Lief, chat 95): the first day that can be planned: today, or the starting date
 // PTO-460 (Lief, chat 96): with a Future date the whole year it is in is drawn, the days before it greyed; without one nothing before today is
 const showI = () => ST !== null ? Math.min(dayIndex(yearOf(ST), 0, 1), floorI()) : TODAY_I;
-const isWork = i => inRange(i) && !isPast(i) && !dayOff(i) && !PRE.has(i);
+const isWork = i => inRange(i) && !isPast(i) && !dayOff(i) && !PRE.has(i) && !WRK.has(i);   // a workday that can take PTO
 const MINI = META.leadIn.i, MAXI = NDAYS + LEADOUT - 1;
 function runAround(i, offFn) { let a = i, b = i; while (a - 1 >= MINI && offFn(a - 1)) a--; while (b + 1 <= MAXI && offFn(b + 1)) b++; return [a, b]; }
 const streakAround = i => runAround(i, isOff);
 // A part day goes when its day stops being a workday, is pre-approved or falls before the start; one that reaches the whole day is a whole PTO day.
-function partPrune() { for (const [i, p] of [...PART]) { if (!inRange(i) || dayOff(i) || PRE.has(i) || outR(i)) PART.delete(i);
+function partPrune() { for (const [i, p] of [...PART]) { if (!inRange(i) || dayOff(i) || PRE.has(i) || WRK.has(i) || outR(i)) PART.delete(i);
   else if (p.h >= lenOf(i)) { PART.delete(i); if (!PTO.has(i)) put(i, claimOf(i) || { k: "h" }); } } }
-function prune() { for (const set of [PTO, PRE]) for (const i of [...set]) if (!inRange(i) || dayOff(i) || outR(i)) set.delete(i); for (const i of PRE) PTO.delete(i); partPrune(); for (const i of [...HOLD.keys()]) if (!PTO.has(i)) HOLD.delete(i); }   // H6: a day that becomes a day off stops being PTO and has no holder
+function prune() { for (const set of [PTO, PRE]) for (const i of [...set]) if (!inRange(i) || dayOff(i) || WRK.has(i) || outR(i)) set.delete(i); for (const i of PRE) PTO.delete(i); partPrune(); for (const i of [...HOLD.keys()]) if (!PTO.has(i)) HOLD.delete(i); }   // H6: a day that becomes a day off stops being PTO and has no holder
 // PTO-164: the US Holidays row shows every federal holiday on its own date, on or off in Employer Holidays (a holiday the
 // employer does not give is a labeled day, not a day off). An observed alternate, and an employer day that is not a federal
 // holiday (Day after Thanksgiving, Christmas Eve, New Year's Eve), shows only while it is on in Employer Holidays.
@@ -784,7 +788,7 @@ const MSETS = ["leave", "teacher", "manu"], MNAME = { leave: "Leave", teacher: "
 // PTO-477 (Lief, chat 97): Leave is the third of the one-of-three pills and works as the other two (his word, v2.0.59). Its set has no preset dates: on, the entry
 // row is named Leave and each break added there while it is on is Leave's (t: "leave"); it is on from the press, before any break is added (SXD.lv, in memory).
 const mandOn = k => S.mand.list.some(r => r.t === k) || (k === "leave" && SXD.lv);
-const mandSig = l => JSON.stringify(l.map(r => [r.a, r.b, r.name]).sort()), mandChanged = k => mandSig(S.mand.list.filter(r => r.t === k)) !== mandSig(mandPreset(k));   // PTO-462: the set is no longer the standard one
+const mandSig = l => JSON.stringify(l.map(r => [r.a, r.b, r.name, !!r.w]).sort()), mandChanged = k => mandSig(S.mand.list.filter(r => r.t === k)) !== mandSig(mandPreset(k));   // PTO-462: the set is no longer the standard one
 const disarmMand = () => { for (const k of MSETS) { const b = $("mp-" + k); if (!b.dataset.arm) continue; delete b.dataset.arm; b.removeAttribute("aria-label"); clearTimeout(b.t); } };
 function mandClick(k, ev) {
   ev.stopPropagation();
@@ -798,7 +802,7 @@ function mandClick(k, ev) {
   if (on) { S.mand.list = S.mand.list.filter(r => r.t !== k); if (k === "leave") lvOff(); }
   else { for (const o of MSETS) if (o !== k && S.mand.list.some(r => r.t === o)) kept[o] = S.mand.list.filter(r => r.t === o);
     lvOff(); S.mand.list = [...S.mand.list.filter(r => !r.t), ...(kept[k] || mandPreset(k))].slice(0, MAND_MAX);
-    if (k === "leave") { SXD.lv = true; SXD.name = LEAVE; SXD.pto = false; sxFocus = SXD.a ? "bo-b" : "bo-a"; } }
+    if (k === "leave") { SXD.lv = true; SXD.name = LEAVE; SXD.pto = SXD.w = false; sxFocus = SXD.a ? "bo-b" : "bo-a"; } }
   delete kept[k];
   schedChanged();
 }
@@ -808,7 +812,7 @@ const MAND_MAX = 24;
 // PTO on is a run of pre-approved days (PRE, PTO-132: the workdays of the range; its name is PRENAME). PTO off is a leave or a
 // shutdown (S.mand.list, PTO-012). The PTO pill moves a row from one to the other. The last row is the entry row (SXD, in
 // memory only): Enter, or its button, adds it and leaves a new empty row.
-const SXD = { name: "", a: "", b: "", pto: false, lv: false };   // PTO off until pressed (Lief, chat 96)
+const SXD = { name: "", a: "", b: "", pto: false, w: false, lv: false };   // PTO off until pressed (Lief, chat 96)
 let sxFocus = "";
 function renderMand() { for (const k of MSETS) $("mp-" + k).setAttribute("aria-pressed", mandOn(k)); }
 const LEAVE = "Leave";
@@ -1366,6 +1370,7 @@ function persPtoBtn(p) {
   const occ = persDays(p), w = persWork(p), on = persOn(p);
   let tip;
   if (!w.length) tip = occ.every(i => !inRange(i) || isPast(i)) ? "Outside the dates shown, or already past"
+    : occ.some(wrkAt) ? "Blackout has you working that day, with no PTO"
     : "Not a workday: a weekend, a regular day off or a Federal holiday";
   else { tip = (on ? "Remove " : "Create ") + plural(w.length, "PTO day") + ": " + w.map(dy).join(", ")
     + (w.length < occ.length ? " (its other dates aren't workdays)" : "");
@@ -1494,7 +1499,7 @@ function refreshYear() {
     const ubNote = ub ? `\nLast day to use your carryover: ${ub.lost ? `${balAmt(ub.lost)} of ${bal(ub.exp)} not used` : "all used"}` : "";   // PTO-038
     const pt = PART.get(i), ptNote = !pt ? "" : PTO.has(i) ? `\nPTO: ${hrTxt(pt.h)} and ${hrTxt(lenOf(i) - pt.h)} of fill` : `\n${nd(pt.h)} of ${hrTxt(lenOf(i))} PTO`;   // PTO-050
     { const v = pt && !PTO.has(i) ? `${nd(pt.h)}h` : ""; if (btn._h !== v) { btn._h = v; if (v) btn.dataset.h = v; else delete btn.dataset.h; } }
-    if (bk) cls.push("legal"); else if (dayOff(i)) cls.push("off"); if (!bk && MAND.has(i)) cls.push("leave");
+    if (bk) cls.push("legal"); else if (dayOff(i)) cls.push("off"); if (!bk && MAND.has(i)) cls.push("leave"); const wk = wrkAt(i); if (wk) cls.push("wrk");
     if (PTO.has(i)) { cls.push("pto"); if (!MP && !ah && as && as.v < -1e-6) cls.push("ov"); } else if (pt) cls.push("part");   // PTO-629: past the balance on that day, as on the Year view and the Timeline
     if (PRE.has(i)) cls.push("pre"); if (inStreak.has(i)) cls.push("str"); if (inStreak.has(i) && free.has(i)) cls.push("free");
     if (at(i).some(e => e.pers)) cls.push("pers");
@@ -1511,14 +1516,14 @@ function refreshYear() {
     { const v = [...new Set(ev.map(iconFor).filter(Boolean))].slice(0, 2).map(svgIcon).join(""); if (btn._i !== v) { btn._i = v; btn._ics.innerHTML = v; } }
     { const v = tops.slice(0, 5).map(t => `<i style="--c:var(${TOPC[t]})"></i>`).join(""); if (btn._d !== v) { btn._d = v; btn._dots.innerHTML = v; } }
     { const v = streakFirst.has(i) ? streakFirst.get(i) + "d" : ""; if (btn._b !== v) { btn._b = v; btn.children[2].textContent = v; } }
-    const state = PTO.has(i) ? "PTO" : pt ? "part-day PTO" : PRE.has(i) ? "pre-approved PTO" : bk ? "Holiday" : MAND.has(i) ? "Blackout" : dayOff(i) ? "day off" : "workday";
+    const state = PTO.has(i) ? "PTO" : pt ? "part-day PTO" : PRE.has(i) ? "pre-approved PTO" : bk ? "Holiday" : MAND.has(i) ? "Blackout" : dayOff(i) ? "day off" : wk ? "working, no PTO" : "workday";
     const nm = btn._ghost || btn.querySelector(".mon") ? `${dateOf(i).getDate()} ${MSH[dateOf(i).getMonth()]} ${yearOf(i)}` : dy(i);   // PTO-023 (A6): a greyed day reads "31 DEC": its name leads the same way
     btn.setAttribute("aria-label", `${nm}, ${state}${ev.length ? `, ${ev.length} on calendar` : ""}${(ptNote + ubNote + acNote).replace(/\n/g, ", ")}`);
     btn.setAttribute("aria-pressed", PTO.has(i));
-    if (MP) btn.removeAttribute("title"); else btn.title = `${dy(i)}${ptNote}${ubNote}${as && !btn._ghost ? asNote : acNote}${ev.length ? "\n" + ev.slice(0, 6).map(e => "• " + e.n).join("\n") + (ev.length > 6 ? `\n+${ev.length - 6} more` : "") : ""}`;
+    if (MP) btn.removeAttribute("title"); else btn.title = `${dy(i)}${wk ? "\nBlackout: working, no PTO" : ""}${ptNote}${ubNote}${as && !btn._ghost ? asNote : acNote}${ev.length ? "\n" + ev.slice(0, 6).map(e => "• " + e.n).join("\n") + (ev.length > 6 ? `\n+${ev.length - 6} more` : "") : ""}`;
   }
   MONTHS.forEach((M, x) => { let n = 0; for (let d = 0; d < M.len; d++) n += dayFrac(M.start + d); const mm = $("mm" + x); if (mm) mm.textContent = n ? `${nd(n)} PTO` : ""; });
-  $("lg-useby").hidden = ![...UB.values()].some(b => b.lost > 0); $("lg-ov").hidden = !document.querySelector("#year .day.ov"); $("lg-part").hidden = !PART.size && !S.hrs.on;
+  $("lg-useby").hidden = ![...UB.values()].some(b => b.lost > 0); $("lg-ov").hidden = !document.querySelector("#year .day.ov"); $("lg-wrk").hidden = ![...WRK.keys()].some(wrkAt); $("lg-part").hidden = !PART.size && !S.hrs.on;
   calLines(inStreak, MP, LN); paintCmp(MP); rowDay(); selRows();
 }
 // The days a plan has off in a run of three or more, where its break line runs on its own: its breaks, a holiday's long weekend, and any other such run
@@ -1642,7 +1647,7 @@ $("hr-use").addEventListener("click", () => { const v = hrVal(); if (v !== null)
 // Ctrl+click (Cmd+click on a Mac, where Ctrl+click is the right click) puts a day in the selection or takes it out, under the same limits, and
 // changes nothing; with Shift it adds the run. Alt does nothing. A right click, or a press and hold on a phone, on a day of the calendar or the
 // Timeline opens Day Status: for the selection when the day is in it, else for that day. On a phone Select Days makes a tap select.
-const pickable = i => inRange(i) && i >= floorI() && !isPast(i) && YS.has(yearOf(i)), blkAt = i => MAND.has(i) || PRE.has(i);
+const pickable = i => inRange(i) && i >= floorI() && !isPast(i) && YS.has(yearOf(i)), blkAt = i => MAND.has(i) || PRE.has(i) || wrkAt(i);
 function runOf(a, b) { const out = [], st = a <= b ? 1 : -1; for (let i = a; ; i += st) { if (!pickable(i) || blkAt(i)) break; out.push(i); if (i === b) break; } return out; }
 function shiftPick(i) { if (!pickable(i)) return; const work = runOf(LASTI, i).filter(isWork);
   const take = isWork(i) ? !PTO.has(i) : work.some(k => !PTO.has(k));
@@ -1656,7 +1661,7 @@ const dsOf = i => PTO.has(i) || PART.has(i) ? "pto" : blkAt(i) ? "blk" : holAt(i
 const bankOn = i => BANK.find(h => h.i === i);   // the US holiday dated i, on or not
 function dsOpen(i, r, touch) { const m = $("dsmenu"), days = SELD.has(i) ? [...SELD].sort((a, b) => a - b) : [i]; DS.i = i; DS.days = days; hrPopShut();
   const st = new Set(days.map(dsOf)), can = { pto: days.some(isWork), hol: days.some(k => !blkAt(k) && (isWork(k) || bankOn(k))), rem: true, blk: true, clr: true };
-  const why = { pto: "No workday here to take", hol: "No workday here to make a holiday" };
+  const why = { pto: days.some(wrkAt) ? "Blackout allows no PTO here" : "No workday here to take", hol: "No workday here to make a holiday" };
   for (const b of m.querySelectorAll("[data-s]")) { const k = b.dataset.s;
     if (k in can) { b.setAttribute("aria-checked", st.size === 1 && st.has(k)); if (can[k]) { b.removeAttribute("aria-disabled"); b.title = ""; } else { b.setAttribute("aria-disabled", "true"); b.title = why[k]; } } }
   const hrs = days.length === 1 && hrAble(CELLS.get(i)); $("ds-hrs").hidden = !hrs; $("ds-sel").hidden = !touch; $("ds-sel").textContent = SELMODE ? "Done Selecting" : "Select Days"; $("ds-sep").hidden = !hrs && !touch;
@@ -1779,7 +1784,7 @@ function ladderFor(A) {
   const held = i => !!A.held && i !== A.keep && A.held.has(i);
   const isW = i => isWork(i) && !held(i), rOff = i => regOff(i) || held(i);
   const rFwd = i => { let b = i; while (isW(b + 1)) b++; return b; }, rBack = i => { let a = i; while (isW(a - 1)) a--; return a; };
-  const lone = (i, step) => isW(i) && !isW(i + step) && !loneBySched(i);
+  const lone = (i, step) => isW(i) && !isW(i + step) && !wrkAt(i + step) && !loneBySched(i);   // PTO-646: a workday beside one worked in Blackout is not alone
   const offBack = i => { while (i - 1 >= MINI && rOff(i - 1)) i--; return i; };
   const offFwd = i => { while (i + 1 <= MAXI && rOff(i + 1)) i++; return i; };
   // PTO-012: a wall is a day that is neither a workday nor a day off a break can hold -- a day of a
@@ -1850,7 +1855,7 @@ const offBlock = d => { let lo = d, hi = d; while (lo - 1 >= MINI && regOff(lo -
 // The days off that anchor a card (D3). Maxxer Days are added by the caller.
 function anchorDays() { const s = new Set();
   for (const h of [...BANK.filter(x => S.bank[x.id]), ...[...OFFEV.keys()].map(i => ({ i }))]) if (h.i >= MINI && h.i <= MAXI && !MANDLONG.has(h.i) && regOff(h.i)) s.add(h.i);
-  for (const r of [...S.mand.list.filter(mandOk).map(r => ({ a: mandIdx(r.a), b: mandIdx(r.b) })), ...preRuns().map(r => ({ a: r.a, b: r.b }))]) {
+  for (const r of [...S.mand.list.filter(mandOff).map(r => ({ a: mandIdx(r.a), b: mandIdx(r.b) })), ...preRuns().map(r => ({ a: r.a, b: r.b }))]) {
     if (r.b - r.a + 1 > META.defaults.mandLong || r.a < MINI || r.b > MAXI || isPast(r.b) || !regOff(r.a)) continue; s.add(r.a); }
   for (const p of PERS) for (const [i] of p.ev) if (inRange(i) && !isPast(i) && !MANDLONG.has(i) && regOff(i)) s.add(i);
   for (let i = MINI; i <= MAXI; i++) { if (!inRange(i) || isPast(i) || MANDLONG.has(i) || !regOff(i)) continue;
@@ -1918,7 +1923,7 @@ function computeSugs() {
   for (const c of brk.values()) {
     const p = all.filter(k => k >= c.a && k <= c.b).sort((x, y) => x - y), held = new Set(all.filter(k => k < c.a || k > c.b));
     const ladA = ladderFor({ block: [c.lo, c.hi], keep: null, held, bare: true });
-    if (!p.length && !ladA.L.length && !ladA.R.length) continue;   // nothing to show: the past, or the edge of the calendar
+    if (!p.length && !ladA.L.length && !ladA.R.length && !(!isPast(c.hi) && (wrkAt(c.lo - 1) || wrkAt(c.hi + 1)))) continue;   // nothing to show: the past, or the edge of the calendar. PTO-646: a holiday shut in by days worked in Blackout keeps its card, with no arrows
     BRKS.push({ key: "k:" + c.lo, day: c.day, lo: c.lo, hi: c.hi, lad: ladA, lv: [litLevel(ladA.L, p.filter(k => k < c.lo)), litLevel(ladA.R, p.filter(k => k > c.hi))] });
     const us = unitsOf(c, anc);
     for (const u of us) {   // PTO-209: each card has its own ladder, from its own anchor to its first stop; every other card's PTO day is a stop (C4)
@@ -2282,7 +2287,7 @@ function autoPlan(next) { clearTimeout(AUTOT);
       const days = [...range(i - nb, i - 1), ...range(b + 1, b + na)]; if (!days.every(freeW) || days.some(k => away.has(k))) continue;
       const add = new Set(days), off = k => add.has(k) || isOff(k); let s = days[0], e = days[days.length - 1];
       while (s - 1 >= MINI && off(s - 1)) s--; while (e + 1 <= MAXI && off(e + 1)) e++;
-      if ([[s - 1, -1], [e + 1, 1]].some(([w, st]) => freeW(w) && !freeW(w + st) && !loneBySched(w))) continue;   // one workday left alone
+      if ([[s - 1, -1], [e + 1, 1]].some(([w, st]) => freeW(w) && !freeW(w + st) && !wrkAt(w + st) && !loneBySched(w))) continue;   // one workday left alone
       out.push({ days, n: days.length, total: e - s + 1, s }); }
     return out.sort((p, q) => q.total - p.total || p.n - q.n || p.s - q.s || p.days[0] - q.days[0]); };
   for (let i = 0; i < NDAYS; i++) {
@@ -2608,7 +2613,7 @@ function planLines() {
   // the breaks; one inside a break is already named there.
   const out = x => !bl.some(q => x.a <= q.b && x.b >= q.a);
   const alone = [...preRuns().filter(out).map(r => ({ a: r.a, b: r.b, t: preName(r), l: `${plural(r.days.length, "day")}, pre-approved: not part of this request` })),
-    ...S.mand.list.filter(mandOk).map(r => ({ a: mandIdx(r.a), b: mandIdx(r.b), t: r.name })).filter(out).map(r => ({ ...r, l: `${plural(r.b - r.a + 1, "day")} off, blackout dates: no PTO used` })),
+    ...S.mand.list.filter(mandOff).map(r => ({ a: mandIdx(r.a), b: mandIdx(r.b), t: r.name })).filter(out).map(r => ({ ...r, l: `${plural(r.b - r.a + 1, "day")} off, blackout dates: no PTO used` })),
     ...[...PART.keys()].filter(i => !PTO.has(i)).map(i => ({ a: i, b: i, t: "Part-day PTO", l: `${hrTxt(PART.get(i).h)} of PTO` }))].filter(r => inShown(r.a)).sort((p, q) => p.a - q.a);
   const preOut = r => lines.push(r.t, r.a === r.b ? fullDay(r.a) : `${fullDay(r.a)} to ${fullDay(r.b)}`, r.l, "");
   for (const x of bl) {
@@ -2663,24 +2668,25 @@ function tlMarks(y0, y1) {
         if (!off && !holAt(i) && !o.m && !(e.bank && [-3, -2, -1, 1, 2, 3].some(k => { const b = bankAt(i + k); return b && b.of === BANK_BY_ID[e.bank].of; }))) o.m = "ev"; } }   // a holiday given on another day is marked there
     if (PART.has(i) && !PTO.has(i)) add(i, "part", `Part-day PTO, ${hrTxt(PART.get(i).h)}`, null); }
   const run = (a, b, cls, n) => { for (let i = Math.max(a, y0); i <= b && i < y1; i++) add(i, cls, n, null); };
-  for (const r of preRuns()) run(r.a, r.b, "pre", preName(r)); for (const r of S.mand.list.filter(mandOk)) run(mandIdx(r.a), mandIdx(r.b), "leave", r.name);
+  for (const r of preRuns()) run(r.a, r.b, "pre", preName(r)); for (const r of S.mand.list.filter(mandOff)) run(mandIdx(r.a), mandIdx(r.b), "leave", r.name);
+  for (const [i, n] of WRK) if (wrkAt(i)) add(i, "leave", n, null);
   return M; }
 function tlData(y, z = y, fl = showI()) {   // what one plan shows from year y to year z (PTO-460, Lief, chat 95: the whole range, from today or the starting date; a year alone until v2.0.50)
   const y1 = dayIndex(z + 1, 0, 1), y0 = Math.min(y1 - 1, Math.max(dayIndex(y, 0, 1), fl)), AC = accrual(); syncTitles(segments());
   // the exact days the plan is past what it has: the balance on that day, accruals and an expired carryover counted, is below zero
   const over = i => (PTO.has(i) || PART.has(i)) && (AC.at.get(i)?.v ?? 0) < -1e-6, names = x => { const o = []; for (let i = x.a; i <= x.b; i++) { const h = bankAt(i), n = h ? holShort(BANK_BY_ID[h.of].name) : OFFEV.has(i) ? impName(OFFEV.get(i).n) : ""; if (n && !o.includes(n)) o.push(n); } return o; };
-  const brk = segments().filter(x => x.b >= y0 && x.p.some(i => yearOf(i) >= y && yearOf(i) <= z)).map(x => { const hs = names(x), b0 = brkTitle(x), t = S.mand.list.some(r => r.name && b0.endsWith(r.name)) ? b0 : b0.replace(/ Break$/, "");   // a break titled by its month for want of room (D8) reads its holidays here (Lief, chat 90)
+  const brk = segments().filter(x => x.b >= y0 && x.p.some(i => yearOf(i) >= y && yearOf(i) <= z)).map(x => { const hs = names(x), b0 = brkTitle(x), t = S.mand.list.some(r => !r.w && r.name && b0.endsWith(r.name)) ? b0 : b0.replace(/ Break$/, "");   // a break titled by its month for want of room (D8) reads its holidays here (Lief, chat 90)
     const ti = hs.length && !BRKNAME.get(x.a)?.user && t === monthSpan(x) ? hs.join(" + ") : t, mon = ti.split(" + ").some(p => p.split("-").every(q => MNAMES.includes(q)));   // a title that holds a month says Break (PTO-445, Lief, chat 93)
     return { ...x, n: x.b - x.a + 1, c: x.p.reduce((n, i) => n + dayCost(i), 0), od: x.p.filter(over), over: x.p.some(over), hs, title: mon ? ti + " Break" : ti }; });
   const free = []; for (let i = y0; i < y1; i++) if (holAt(i) && !brk.some(x => i >= x.a && i <= x.b)) { const [a, b] = streakAround(i); if (b - a > 1 && !free.some(x => x.a === a)) free.push({ a, b, n: b - a + 1 }); }   // a holiday's own long weekend, with no PTO in it
-  const cls = new Map(), fr = new Map(), pm = new Map(), cum = new Map(), ov = new Set(), hm = S.hrs.on ? dayLen() : 1, BL = balance(); let n = 0;
-  for (let i = y0; i < y1; i++) { cls.set(i, PTO.has(i) ? "p" : PRE.has(i) ? "e" : holAt(i) ? "h" : MAND.has(i) ? "l" : dayOff(i) ? "o" : "w"); if (PTO.has(i)) fr.set(i, 1); else if (PART.has(i)) fr.set(i, PART.get(i).h / lenOf(i));
+  const cls = new Map(), wk = new Set(), fr = new Map(), pm = new Map(), cum = new Map(), ov = new Set(), hm = S.hrs.on ? dayLen() : 1, BL = balance(); let n = 0;
+  for (let i = y0; i < y1; i++) { cls.set(i, PTO.has(i) ? "p" : PRE.has(i) ? "e" : holAt(i) ? "h" : MAND.has(i) ? "l" : dayOff(i) ? "o" : "w"); if (wrkAt(i)) wk.add(i); if (PTO.has(i)) fr.set(i, 1); else if (PART.has(i)) fr.set(i, PART.get(i).h / lenOf(i));
     if (over(i)) ov.add(i); if (brk.some(x => i >= x.a && i <= x.b)) n++; cum.set(i, n); { const k = moKey(i); pm.set(k, (pm.get(k) || 0) + dayFrac(i)); } }   // cum: days off in breaks so far
   // the figures of each year: the pane shows those of the year the reading line stands in
   // (PTO-460: the PTO year, where PTO renews on another day than 01/01)
   const yrs = new Map(); for (const k of S.renew ? pyLive().filter(k => pyA(k) < y1 && pyB(k) > y0) : YEARS.filter(k => k >= y && k <= z)) { const ub = BL[k], ut = loseSays(ub), bs = brk.filter(x => x.p.some(i => pyOf(i) === k)); yrs.set(k, { y: k, nm: pyName(k), a: pyA(k), rem: ub.rem, used: RN(ub.used + ub.pre), tot: RN(ub.rem + ub.used + ub.pre), n: bs.length, off: offIn(bs, i => pyOf(i) === k && !outR(i)), free: free.filter(x => pyOf(x.a) === k).length, pto: nd(ptoDays().filter(i => pyOf(i) === k).reduce((n, i) => n + dayFrac(i), 0)),
     ub: ut && ub.day >= y0 && ub.day < y1 ? { i: ub.day, t: ut, s: loseAmt(ub), tip: `${useSays(k, ub)}. PTO on or before that day uses the carryover first.` } : null }); }
-  return { y, z, y0, y1, brk, free, over: i => ov.has(i), yrs, cls, fr, pm, cum, hrs: S.hrs.on, show: v => numShow(v * hm), ubs: [...yrs.values()].map(q => q.ub).filter(Boolean),
+  return { y, z, y0, y1, brk, free, over: i => ov.has(i), yrs, cls, wk, fr, pm, cum, hrs: S.hrs.on, show: v => numShow(v * hm), ubs: [...yrs.values()].map(q => q.ub).filter(Boolean),
     part: [...PART.keys()].filter(i => !PTO.has(i) && i >= y0 && i < y1).map(i => [i, hrTxt(PART.get(i).h)]), marks: tlMarks(y0, y1), sel: i => brk.some(x => i >= x.a && i <= x.b), AC }; }
 const moKey = i => { const d = dateOf(i); return d.getFullYear() * 12 + d.getMonth(); };
 // PTO-040 (Lief, chat 92): the plans the Timeline shows, each as tlData gives it: the one the page works on, with the others that are on beside it. Another plan's state is put in
@@ -2720,7 +2726,7 @@ const tlUps = (D, X) => D.brk.map(x => { const sub = tlSpan(x.a, x.b); return { 
 function tlTrack(D, W, X, top, hill, rowsUp, foot) {   // one plan's line and its breaks over it; returns the parts and the height it takes
   const P = TL.P, base = top + rowsUp * TL_ROW + 8 + hill, gap = P > 6 ? 1.5 : P > 2.5 ? .6 : .2;
   let cells = ""; for (let i = TL.a; i <= TL.b; i++) { const c = D.cls.get(i), q = (c === "p" && D.over(i) ? " v" : "") + (isPast(i) ? " past" : ""), w = P - 2 * gap, r = P > 6 ? 2 : 1;
-    cells += `<rect class="tlday ${c}${c === "h" && !D.sel(i) ? " un" : ""}${q}" x="${X(i) + gap}" y="${base + 4.5}" width="${w}" height="${TL_LINE - 1}" rx="${r}"/>`;
+    cells += `<rect class="tlday ${c}${D.wk.has(i) ? " k" : ""}${c === "h" && !D.sel(i) ? " un" : ""}${q}" x="${X(i) + gap}" y="${base + 4.5}" width="${w}" height="${TL_LINE - 1}" rx="${r}"/>`;
     { const m = D.marks.get(i)?.m; if (m) cells += `<rect class="tlday m ${m}${D.sel(i) ? "" : " un"}${q}" x="${X(i) + gap}" y="${base + 4.5}" width="${w}" height="${TL_LINE / 2 - 1}" rx="${r}"/>`; }   // a holiday in a break is blue, one outside every break orange (Lief, chat 92)
     if (c === "w" && D.fr.has(i)) cells += `<rect class="tlday p${q}" x="${X(i) + gap}" y="${base + 4 + TL_LINE / 2}" width="${w}" height="${TL_LINE / 2 - .5}" rx="${r}"/>`;
     if (TL.dn && w >= 11) cells += `<text class="tldw ${D.fr.has(i) && c === "w" ? "w" : c}${q}" x="${X(i) + P / 2}" y="${base + 4.5 + (TL_LINE - 1) / 2}">${w >= 24 ? DSH[dowOf(i)] : DSH[dowOf(i)][0]}</text>`; }   // PTO-537 (Lief, chat 106): the day's short name, at Month or closer
@@ -2745,7 +2751,7 @@ const tlBand = (D, j, many, vw) => { const tip = tlTip(D, TL.r);
     + tlFig(D, TL.r) + `</div></div>`; };
 // beside the selector line, at its foot over the day's kind (PTO-601, Lief, chat 115; at its top from PTO-454 until v2.1.44): the length of the break the day is in, and the PTO left that day (PTO-440)
 // PTO-538 (Lief, chat 106): a second line names what the day is for that plan, and a reminder on it
-const tlKind = (D, i) => { const c = D.cls.get(i); return ({ p: "PTO", e: "Pre-approved PTO", h: "Holiday", l: "Blackout", o: "Day Off" }[c] || (D.fr.has(i) ? "Part-day PTO" : "Work Day")) + (D.marks.get(i)?.l.some(x => x.cls === "pers") ? " · Reminder" : ""); };
+const tlKind = (D, i) => { const c = D.cls.get(i); return ({ p: "PTO", e: "Pre-approved PTO", h: "Holiday", l: "Blackout", o: "Day Off" }[c] || (D.wk.has(i) ? "Working, No PTO" : D.fr.has(i) ? "Part-day PTO" : "Work Day")) + (D.marks.get(i)?.l.some(x => x.cls === "pers") ? " · Reminder" : ""); };
 const tlTag = (D, i) => { const x = D.brk.find(x => i >= x.a && i <= x.b), l = tlLeft(D, i), n = D.show(l); return (x ? `<b>${x.n}</b> Day Break · ` : "") + `<b>${n}</b> PTO ${D.hrs ? "Hour" : "Day"}${+n === 1 ? "" : "s"} Left`; };
 // the figures of several plans stand in columns: each part takes the width of its widest
 function tlEven(c) { const all = q => [...c.querySelectorAll(".tlp")].map(p => p.querySelector(q)).filter(Boolean), even = es => { const w = Math.max(0, ...es.map(e => e.getBoundingClientRect().width)); for (const e of es) e.style.minWidth = Math.ceil(w) + "px"; };
@@ -2872,10 +2878,10 @@ function yrDraw() { const ly = tlYears(); if (!ly.includes(YR.y)) YR.y = tlYear(
   // the months fill the pane: 4 columns, 3 or 2 as it narrows; the cells as high as lets the twelve fit, 18px at least (then the pane scrolls), 40px at most
   const w = v.clientWidth - 28, cols = w >= 760 ? 4 : w >= 470 ? 3 : 2, ms = [...Array(12).keys()].filter(m => dayIndex(y, m + 1, 1) > D.y0), rows = Math.ceil(ms.length / cols), h = v.clientHeight - 58,   /* 56px under the months for the floaters (PTO-341) */ ch = Math.max(18, Math.min(40, Math.floor((h - rows * (23 + 16) - (rows - 1) * 12) / (rows * 6)) - 2));
   c.style.setProperty("--yc", cols); c.style.setProperty("--ych", ch + "px");
-  const what = i => { const k = D.cls.get(i), l = [k === "p" ? (D.over(i) ? "PTO, past your balance" : "PTO") : k === "e" ? "Pre-approved PTO" : k === "l" ? "Blackout" : k === "o" ? "Day off" : k === "w" && D.fr.has(i) ? "Part-day PTO" : ""];
+  const what = i => { const k = D.cls.get(i), l = [k === "p" ? (D.over(i) ? "PTO, past your balance" : "PTO") : k === "e" ? "Pre-approved PTO" : k === "l" ? "Blackout" : k === "o" ? "Day off" : D.wk.has(i) ? "Working, No PTO" : k === "w" && D.fr.has(i) ? "Part-day PTO" : ""];
     for (const x of D.marks.get(i)?.l || []) if (!l.includes(x.n)) l.push(x.n); const b = D.brk.find(x => i >= x.a && i <= x.b); if (b) l.push(b.title); return l.filter(Boolean).join(" · "); };
   let o = ""; for (const mm of ms) { const a = dayIndex(y, mm, 1), b = dayIndex(y, mm + 1, 1); let g = DAYNAMES.map(d => `<b>${d[0]}</b>`).join("") + "<span></span>".repeat(D.y0 > a + 6 - dowOf(a) && D.y0 < b ? 0 : dowOf(a));
-    for (let i = D.y0 > a + 6 - dowOf(a) && D.y0 < b ? D.y0 - dowOf(D.y0) : a; i < b; i++) { if (i < D.y0) { g += "<span></span>"; continue; } const k = D.cls.get(i), cl = { p: "pto", e: "pre", h: "legal", l: "leave", o: "off", w: D.fr.has(i) ? "part" : "" }[k], m = D.marks.get(i)?.m, t = what(i), d = dateOf(i);
+    for (let i = D.y0 > a + 6 - dowOf(a) && D.y0 < b ? D.y0 - dowOf(D.y0) : a; i < b; i++) { if (i < D.y0) { g += "<span></span>"; continue; } const k = D.cls.get(i), cl = { p: "pto", e: "pre", h: "legal", l: "leave", o: "off", w: D.wk.has(i) ? "wrk" : D.fr.has(i) ? "part" : "" }[k], m = D.marks.get(i)?.m, t = what(i), d = dateOf(i);
       g += `<i class="yd ${cl}${(k === "p" || D.fr.has(i)) && D.over(i) ? " ov" : ""}${D.sel(i) ? " str" : ""}${m ? " mk " + m : ""}${isPast(i) ? " past" : ""}${i === TODAY_I ? " today" : ""}${i === YR.f ? " kf" : ""}${HLB && i >= HLB[0] && i <= HLB[1] ? " hl" : ""}" data-i="${i}" title="${esc(`${DAYNAMES[d.getDay()]}, ${monDay(i)}${t ? ": " + t : ""}`)}">${d.getDate()}</i>`; }
     o += `<section class="yrm" aria-label="${MNAMES[mm]} ${y}"><button type="button" class="yrmt" data-m="${mm}" title="Show ${MNAMES[mm]} on the calendar">${MNAMES[mm]}</button><div class="yrg">${g}</div></section>`; }
   c.innerHTML = o; }
@@ -3111,11 +3117,11 @@ function planCanvas(ys, o = {}) {
   const rr = (x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); };
   const txt = (t, x, y, font, col, al = "left") => { g.font = font; g.fillStyle = col; g.textAlign = al; g.fillText(t, x, y); };
   function swatch(k, sx, sy, w, h, cell = false) {
-    const fl = col => cell ? fade(col, k === "work" ? A?.day : k === "pto" ? A?.pto : k === "legal" ? A?.hol : A?.mk) : col;
+    const fl = col => cell ? fade(col, k === "work" || k === "wrk" ? A?.day : k === "pto" ? A?.pto : k === "legal" ? A?.hol : A?.mk) : col;
     if (k === "str") { g.fillStyle = v("--surface"); rr(sx, sy, w, h, 4); g.fill(); g.strokeStyle = v("--line"); g.lineWidth = 1; g.stroke(); g.fillStyle = v("--streak"); rr(sx, sy + h - 4, w, 4, [0, 0, 4, 4]); g.fill(); return; }
-    g.fillStyle = k === "off" ? hatch : fl({ pto: v("--pto"), part: mix(v("--pto"), v("--surface"), .16), legal: v("--c-legal"), pre: mix(v("--pre"), v("--surface"), .38), leave: mix(v("--leave"), v("--surface"), .3), work: v("--surface") }[k]); rr(sx, sy, w, h, 4); g.fill();
-    g.strokeStyle = { pto: v("--pto"), part: v("--pto"), legal: v("--c-legal"), off: v("--off-hatch"), pre: v("--pre"), leave: v("--leave"), work: v("--line") }[k];
-    g.lineWidth = k === "pre" || k === "leave" || k === "part" ? 2 : 1; rr(sx + .5, sy + .5, w - 1, h - 1, 4); g.stroke();
+    g.fillStyle = k === "off" ? hatch : fl({ pto: v("--pto"), part: mix(v("--pto"), v("--surface"), .16), legal: v("--c-legal"), pre: mix(v("--pre"), v("--surface"), .38), leave: mix(v("--leave"), v("--surface"), .3), work: v("--surface"), wrk: v("--surface") }[k]); rr(sx, sy, w, h, 4); g.fill();
+    g.strokeStyle = { pto: v("--pto"), part: v("--pto"), legal: v("--c-legal"), off: v("--off-hatch"), pre: v("--pre"), leave: v("--leave"), wrk: v("--leave"), work: v("--line") }[k]; if (k === "wrk") g.setLineDash([4, 3]);
+    g.lineWidth = k === "pre" || k === "leave" || k === "wrk" || k === "part" ? 2 : 1; rr(sx + .5, sy + .5, w - 1, h - 1, 4); g.stroke(); g.setLineDash([]);
   }
   g.fillStyle = img ? v("--paper") || v("--surface") : v("--surface"); g.fillRect(0, 0, WC, HC);
   const port = img && o.pimg && HC > WC, pic = port ? o.pimg : img;   // PTO-579: a page taller than wide takes the portrait picture, when the theme has one
@@ -3127,7 +3133,7 @@ function planCanvas(ys, o = {}) {
   const pgName = big ? (span === 1 ? `${MNAMES[m0]} ${yr0}` : `${MNAMES[m0]} – ${MNAMES[m0 + span - 1]} ${yr0}`) : `${ys.join(" and ")} PTO Calendar`;
   const lg = [["pto", "PTO"], ["legal", "Holiday"], ["off", "Day Off"]];
   if ([...PART.keys()].some(i => !PTO.has(i) && inShown(i) && onPg(i))) lg.splice(1, 0, ["part", "Part-Day PTO"]);
-  if ([...PRE].some(i => inShown(i) && onPg(i))) lg.push(["pre", "Pre-approved PTO"]); if ([...MAND].some(i => inShown(i) && onPg(i))) lg.push(["leave", "Blackout"]); lg.push(["str", "Break"]);
+  if ([...PRE].some(i => inShown(i) && onPg(i))) lg.push(["pre", "Pre-approved PTO"]); if ([...MAND.keys()].some(i => inShown(i) && onPg(i))) lg.push(["leave", "Blackout"]); if ([...WRK.keys()].some(i => wrkAt(i) && inShown(i) && onPg(i))) lg.push(["wrk", "Working, No PTO"]); lg.push(["str", "Break"]);
   band(0, P + 40 + (big ? 0 : 34) + 30 + 14);
   let y = P + 30;
   txt(pgName, P, y, `700 30px ${FD}`, v("--ink")); if (!BASIC || SCN.on.size > 1) txt(scnName(SCN.cur), W - P, y, `600 18px ${FB}`, v("--muted"), "right");   // PTO-543 (chat 110): the page's months and the plan's name; PTO Maxxer and ptomaxxer.com left the page
@@ -3144,7 +3150,7 @@ function planCanvas(ys, o = {}) {
     const first = dayIndex(yr, m, 1), n = new Date(yr, m + 1, 0).getDate(), lead = dowOf(first);
     for (let d = 0; d < n; d++) {
       const i = first + d, col = (lead + d) % 7, row = Math.floor((lead + d) / 7), cx = mx + col * CW, cy = my + MT + MD + row * CH, w = CW - 4, h = CH - 4;
-      const k = PTO.has(i) ? "pto" : PART.has(i) ? "part" : PRE.has(i) ? "pre" : holAt(i) ? "legal" : MAND.has(i) ? "leave" : dayOff(i) ? "off" : "work";
+      const k = PTO.has(i) ? "pto" : PART.has(i) ? "part" : PRE.has(i) ? "pre" : holAt(i) ? "legal" : MAND.has(i) ? "leave" : dayOff(i) ? "off" : wrkAt(i) ? "wrk" : "work";
       swatch(k, cx, cy, w, h, true);
       const ink = k === "pto" ? v("--pto-ink") : k === "legal" ? v("--legal-ink") : k === "off" ? v("--muted") : v("--ink");
       txt(String(d + 1), cx + (big ? 8 : 5), cy + fN + (big ? 6 : 2), `${k === "pto" || k === "legal" ? 700 : 500} ${fN}px ${FM}`, ink); if (k === "part") txt(`${nd(PART.get(i).h)}h`, cx + w - 4, cy + (big ? fN + 6 : 26), `600 ${big ? 12 : 10}px ${FM}`, ink, "right");
@@ -3216,7 +3222,7 @@ function docItems() {
   const AH = accrual().ahead, sdow = i => DAYNAMES[dowOf(i)].slice(0, 3), sd = i => { const d = dateOf(i); return `${sdow(i)} ${MNAMES[d.getMonth()].slice(0, 3)} ${d.getDate()}`; };
   const out = x => !bl.some(q => x.a <= q.b && x.b >= q.a);
   const alone = [...preRuns().filter(out).map(r => ({ a: r.a, b: r.b, t: preName(r), fig: `${plural(r.days.length, "day")}, pre-approved: not part of this request`, edge: "pre" })),
-    ...S.mand.list.filter(mandOk).map(r => ({ a: mandIdx(r.a), b: mandIdx(r.b), t: r.name })).filter(out).map(r => ({ ...r, fig: `${plural(r.b - r.a + 1, "day")} off, blackout dates: no PTO used`, edge: "leave" })),
+    ...S.mand.list.filter(mandOff).map(r => ({ a: mandIdx(r.a), b: mandIdx(r.b), t: r.name })).filter(out).map(r => ({ ...r, fig: `${plural(r.b - r.a + 1, "day")} off, blackout dates: no PTO used`, edge: "leave" })),
     ...[...PART.keys()].filter(i => !PTO.has(i)).map(i => ({ a: i, b: i, t: "Part-day PTO", fig: `${hrTxt(PART.get(i).h)} of PTO`, edge: "pto" }))].filter(r => inShown(r.a)).map(r => ({ ...r, an: [], p: [] }));
   const items = bl.map(x => { const an = [], n = x.b - x.a + 1;
     for (let k = x.a; k <= x.b; k++) { const h = bankAt(k); if (h) an.push({ k: "legal", t: `${bankLabel(h)} · ${sd(k)}` }); if (OFFEV.has(k)) an.push({ k: "legal", t: `${OFFEV.get(k).n} · ${sd(k)}` });
@@ -3552,7 +3558,7 @@ $("theme-g").addEventListener("click", ev => { const b = ev.target.closest("butt
     { n: "PTO Year", x: "fiscal start financial renew renews anniversary july october prorate prorated new job hire", a: "For PTO that renews on a day other than January 1, or a year you join partway. It appears in PTO Balance once Custom Range is on in Year.", adv: 1, go: () => $("pro-row").hidden ? yearTo(/Custom Range/) : fold("pro-row") },
     { n: "Your Schedule", x: "work workdays week weekend weekends days off part-time part time four-day", a: "{C} the days you don\u2019t work.", go: () => $("p-sched") },
     { n: "Shifts", x: "9/80 2-2-3 4/4 24/48 48/96 rotation rotating pattern compressed every other friday nurse fire firefighter ems panama pitman swap", a: "Pick the pattern you work. On a 9/80 or 2-2-3, the arrows beside Reset swap the two weeks. On the others, {c} your first day on.", adv: 1, go: () => fold("oshift") },
-    { n: "Blackout", x: "shutdown closure closed plant manufacturing school break teacher teaching spring leave furlough maternity approved booked mandatory", a: "Breaks your employer sets, such as a plant shutdown. They count as time off and cost no PTO. For PTO that is already approved, enter its dates and {c} PTO.", adv: 1, go: () => fold("bof") },
+    { n: "Blackout", x: "shutdown closure closed plant manufacturing school break teacher teaching spring leave furlough maternity approved booked mandatory busy season working", a: "Dates your employer sets. Off, such as a plant shutdown: they count as time off and cost no PTO; for PTO that is already approved, {c} PTO. Working, No PTO, such as a busy season: you work, PTO accrues, and none can be used.", adv: 1, go: () => fold("bof") },
     { n: "Reminders", x: "reminder birthday anniversary personal date wedding event", a: "Type the month and day of a birthday or another date of yours. {C} PTO on it to take the day off.", adv: 1, go: () => fold("ref") },
     { n: "Company Holidays", x: "holiday federal bank core paid employer floating day off list observed", a: "Pick the set closest to your employer\u2019s, then open the year\u2019s list to turn single days on or off. To add another day, {r} it on the calendar and choose Company Holiday.", go: () => $("p-legal") },
     { n: "State / Province", x: "states regional local texas california", a: "Type your state to add its holidays. Clear it to take them out.", adv: 1, go: () => $("stbox") },
@@ -3740,8 +3746,8 @@ function preDays(a, b, own) {
   if (ia < floorI()) return { err: before(), f: "a" };
   if (EN !== null && ib > EN) return { err: `Nothing after the last day of your range, ${idxShow(EN)}.`, f: ia > EN ? "a" : "b" };
   if (ib - ia > 184) return { err: "A range can cover six months at most.", f: "b" };
-  const days = []; for (let k = ia; k <= ib; k++) if (!dayOff(k) && (!PRE.has(k) || (own && own.has(k)))) days.push(k);
-  if (!days.length) return { err: ia === ib && PRE.has(ia) ? "That day is already entered." : "No workdays there: non-workdays, holidays, or days already entered.", f: "a" };
+  const days = []; for (let k = ia; k <= ib; k++) if (!dayOff(k) && !WRK.has(k) && (!PRE.has(k) || (own && own.has(k)))) days.push(k);
+  if (!days.length) return { err: ia === ib && PRE.has(ia) ? "That day is already entered." : range(ia, ib).some(wrkAt) ? "Blackout has you working then, with no PTO." : "No workdays there: non-workdays, holidays, or days already entered.", f: "a" };
   return { days };
 }
 function renderPre() { const bo = S.mand.list.length > 0 || PRE.size > 0; foldSay($("bof-l"), "Blackout", bo); renderMand();
@@ -3756,9 +3762,15 @@ function renderPre() { const bo = S.mand.list.length > 0 || PRE.size > 0; foldSa
     return i; };
   const pill = (on, what) => { const b = document.createElement("button"); b.type = "button"; b.className = "ptoadd" + (on ? " on" : ""); b.textContent = "PTO"; b.setAttribute("aria-pressed", on);
     b.title = on ? "Uses PTO days. Click for time off that costs no PTO" : "Costs no PTO. Click to count its workdays as PTO"; b.setAttribute("aria-label", `${what}: ${on ? "uses PTO days" : "costs no PTO"}. Change`); return b; };
+  // PTO-646: Off or Working, No PTO, one box in two halves (PTO-464). set(w) is called where the half pressed is not the one in use. Working takes no PTO, so the PTO pill is greyed.
+  const kind = (w, what, P, set) => { const g = document.createElement("span"); g.className = "ontog"; g.setAttribute("role", "group"); g.setAttribute("aria-label", `${what}: are you off or working`);
+    for (const [v, t, tip] of [[false, "Off", "You are off on these dates, and they can be part of a break"], [true, "Working, No PTO", "You work on these dates: PTO accrues as usual, but neither you nor Auto Maxxer can use it on them"]]) {
+      const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.title = tip; b.setAttribute("aria-pressed", v === w); b.addEventListener("click", () => { if (v !== w) set(v); }); g.append(b); }
+    if (w) { P.disabled = true; P.title = "No PTO can be used on dates you work in Blackout"; P.setAttribute("aria-label", `${what}: no PTO can be used`); } return g; };
+  const wName = (n, w) => w && n === "Break" ? "Blackout" : !w && n === "Blackout" ? "Break" : n;   // a row with no name of its own
   const bad = (inp, m) => { inp.setAttribute("aria-invalid", "true"); preErr(m); };
   for (const x of rows) {
-    const r = x.r, row = document.createElement("div"); row.className = "mrow" + (x.pto ? " pre" : "");
+    const r = x.r, row = document.createElement("div"); row.className = "mrow" + (x.pto ? " pre" : r.w ? " wrk" : ""); let K;
     const nm = field("mname", "Name of the break", x.name, "Break"), A = field("mdate", `${x.name}: first day, mm/dd/yy`, x.pto ? idxShow(r.a) : mandShow(r.a)), B = field("mdate", `${x.name}: last day, mm/dd/yy`, x.pto ? idxShow(r.b) : mandShow(r.b));
     const P = pill(x.pto, x.name), del = document.createElement("button"); del.type = "button"; del.className = "mdel"; del.textContent = "\u00d7"; del.title = "Remove this break"; del.setAttribute("aria-label", `Remove ${x.name}`);
     for (const i of [nm, A, B]) i.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); i.blur(); } });
@@ -3770,12 +3782,14 @@ function renderPre() { const bo = S.mand.list.length > 0 || PRE.size > 0; foldSa
         const name = PRENAME.get(r.a); PRENAME.delete(r.a); r.days.forEach(k => PRE.delete(k)); res.days.forEach(k => { PRE.add(k); unput(k); }); if (name) PRENAME.set(res.days[0], name);
         preErr(""); ptoChanged(); };
       A.addEventListener("change", redate); B.addEventListener("change", redate);
-      P.addEventListener("click", () => { if (S.mand.list.length >= MAND_MAX) return preErr(`${MAND_MAX} breaks that cost no PTO at most.`);
-        const name = (PRENAME.get(r.a) || "Break").slice(0, 24); PRENAME.delete(r.a); r.days.forEach(k => PRE.delete(k));
-        S.mand.list.push({ name, a: isoOf(r.a), b: isoOf(r.b) }); preErr(""); schedChanged(); });
+      const toMand = w => { if (S.mand.list.length >= MAND_MAX) return preErr(`${MAND_MAX} breaks that cost no PTO at most.`);
+        const name = wName((PRENAME.get(r.a) || "Break").slice(0, 24), w); PRENAME.delete(r.a); r.days.forEach(k => PRE.delete(k));
+        S.mand.list.push({ name, a: isoOf(r.a), b: isoOf(r.b), ...(w ? { w } : {}) }); preErr(""); schedChanged(); };
+      P.addEventListener("click", () => toMand(false));
       del.addEventListener("click", () => { r.days.forEach(k => PRE.delete(k)); preErr(""); ptoChanged(); });
+      K = kind(false, x.name, P, () => toMand(true));
     } else {
-      nm.addEventListener("change", () => { r.name = nm.value.trim() || "Break"; schedChanged(); });
+      nm.addEventListener("change", () => { r.name = nm.value.trim() || wName("Break", r.w); schedChanged(); });
       for (const [key, inp] of [["a", A], ["b", B]]) inp.addEventListener("change", () => { const v = inp.value.trim();   // not a date, or a first day after the last: outlined, left as typed and not applied
         const iso = v ? mandParse(v) : "", o = key === "a" ? "b" : "a", oi = key === "a" ? B : A, ov = oi.value.trim(), oiso = ov ? mandParse(ov) : "", held = oiso === null ? r[o] : oiso, other = mandIdx(held), me = iso ? mandIdx(iso) : null;   // PTO-462: the other day as it stands in its field, so a break moved later, first day first, is taken once both are typed
         if (iso === null) return bad(inp, "Enter a date as mm/dd/yy."); if (me !== null && other !== null && (key === "a" ? me > other : me < other)) return bad(inp, "The first day must be on or before the last day.");
@@ -3786,12 +3800,13 @@ function renderPre() { const bo = S.mand.list.length > 0 || PRE.size > 0; foldSa
         if (res.err) { S.mand.list.splice(at, 0, r); mandBuild(); return preErr(res.err); }
         res.days.forEach(k => { PRE.add(k); unput(k); }); if (r.name && r.name !== "Break") PRENAME.set(res.days[0], r.name); preErr(""); schedChanged(); });
       del.addEventListener("click", () => { S.mand.list.splice(S.mand.list.indexOf(r), 1); preErr(""); schedChanged(); });
+      K = kind(!!r.w, x.name, P, w => { if (w) r.w = true; else delete r.w; r.name = wName(r.name, w); preErr(""); schedChanged(); });
     }
-    row.append(nm, A, B, P, del); el.appendChild(row);
+    row.append(nm, A, B, P, del, K); el.appendChild(row);
   }
   // The entry row. What is typed is kept in SXD across redraws; nothing is added until Enter or the button.
-  { const row = document.createElement("div"); row.className = "mrow new" + (SXD.pto ? " pre" : "");
-    const nm = field("mname", "Name of a new break", SXD.name, "Break name"), A = field("mdate", "First day of a new break, mm/dd/yy", SXD.a), B = field("mdate", "Last day of a new break, mm/dd/yy, or empty for one day", SXD.b);
+  { const row = document.createElement("div"); row.className = "mrow new" + (SXD.pto ? " pre" : SXD.w ? " wrk" : "");
+    const nm = field("mname", "Name of a new break", SXD.name, SXD.w ? "Blackout name" : "Break name"), A = field("mdate", "First day of a new break, mm/dd/yy", SXD.a), B = field("mdate", "Last day of a new break, mm/dd/yy, or empty for one day", SXD.b);
     const P = pill(SXD.pto, "A new break"), go = document.createElement("button"); go.type = "button"; go.className = "mdel mgo"; go.textContent = "\u23ce"; go.title = "Press Enter to add"; go.setAttribute("aria-label", "Add this break");
     nm.id = "bo-name"; A.id = "bo-a"; B.id = "bo-b"; P.id = "bo-pto"; go.id = "bo-go";
     const add = () => { const va = A.value.trim(), vb = B.value.trim(), name = nm.value.trim(); if (!va && !vb) return;
@@ -3803,15 +3818,16 @@ function renderPre() { const bo = S.mand.list.length > 0 || PRE.size > 0; foldSa
       else { if (!a) return fail("Enter the first day as mm/dd/yy.", "a"); if (!b) return fail("Enter the last day as mm/dd/yy, or leave it empty for a single day.", "b");
         if (mandIdx(b) < mandIdx(a)) return fail("The last day is before the first.", "b"); if (mandIdx(a) < floorI()) return fail(before(), "a");
         if (S.mand.list.length >= MAND_MAX) return fail(`${MAND_MAX} breaks that cost no PTO at most.`, "a");
-        S.mand.list.push({ name: name || "Break", a, b, ...(SXD.lv ? { t: "leave" } : {}) }); first = mandIdx(a); }
-      const pto = SXD.pto; SXD.name = SXD.lv ? LEAVE : ""; SXD.a = SXD.b = ""; SXD.pto = false; sxFocus = "bo-name"; preErr("");
+        S.mand.list.push({ name: name || wName("Break", SXD.w), a, b, ...(SXD.lv ? { t: "leave" } : {}), ...(SXD.w ? { w: true } : {}) }); first = mandIdx(a); }
+      const pto = SXD.pto; SXD.name = SXD.lv ? LEAVE : ""; SXD.a = SXD.b = ""; SXD.pto = SXD.w = false; sxFocus = "bo-name"; preErr("");
       if (pto) ptoChanged(); else schedChanged();
       if (CELLS.get(first)) see(CELLS.get(first), { block: "center", behavior: "smooth" }); };
     for (const [k, i] of [["name", nm], ["a", A], ["b", B]]) { i.addEventListener("input", () => { SXD[k] = i.value; if ($("pre-err").textContent) { preErr(""); for (const j of [A, B]) j.removeAttribute("aria-invalid"); } });
       i.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); add(); } }); }
     P.addEventListener("click", () => { SXD.pto = !SXD.pto; sxFocus = "bo-pto"; renderPre(); });
     go.addEventListener("click", add);
-    row.append(nm, A, B, P, go); el.appendChild(row); }
+    const K = kind(SXD.w, "A new break", P, w => { SXD.w = w; SXD.pto = false; sxFocus = w ? "bo-work" : "bo-off"; renderPre(); }); K.children[0].id = "bo-off"; K.children[1].id = "bo-work";
+    row.append(nm, A, B, P, go, K); el.appendChild(row); }
   if (sxFocus) { const f = $(sxFocus); sxFocus = ""; if (f && f.offsetParent !== null) f.focus({ preventScroll: true }); }
 }
 
@@ -3837,7 +3853,7 @@ const SCN_NAMES = ["Cal A", "Cal B", "Cal C", "Cal D"], SCN_WAS = [["Plan 1", "O
 const SCN = { cur: 0, on: new Set([0]), arm: false, last: "", list: SCN_NAMES.map(() => ({ name: null, data: null, sum: null })) }; CAL_OK = true;
 let SCN_DEFAULT = "";
 const scnName = k => SCN.list[k].name || SCN_NAMES[k];
-const mandRow = r => ({ name: r.name, a: r.a, b: r.b, ...(r.t ? { t: r.t } : {}) });
+const mandRow = r => ({ name: r.name, a: r.a, b: r.b, ...(r.t ? { t: r.t } : {}), ...(r.w ? { w: true } : {}) });
 const hKeys = () => PYS.flatMap(y => ["grant", "carry"].filter(k => S.bal[y][k + "H"]).map(k => k + y));   // PTO-050: the figures typed in hours
 function snapshot() {
   return { years: YEARS.slice(), weekOff: S.weekOff.map(Boolean), week2: S.week2 ? S.week2.map(Boolean) : null,
@@ -3902,7 +3918,7 @@ function scnApply(d) {   // the state alone, nothing drawn: tlPlans reads the ot
   const md = obj(d.mand), day = v => typeof v === "string" && mandIdx(v) !== null ? v : "";
   // PTO-338: a row with neither day is dropped (the blank row of v1.0.a and before); in a file of that time a Teacher or Manufacturer list was all the pill's
   const pills = ["teacher", "manu"], mrows = arr(md.list).filter(r => r && typeof r === "object"), old = pills.includes(md.k) && !mrows.some(r => pills.includes(r.t)) ? md.k : null;
-  const mread = (l, tag) => l.slice(0, MAND_MAX).map(r => { const t = tag(r); return { name: String(r.name || "Break").slice(0, 24), a: day(r.a), b: day(r.b), ...(t ? { t } : {}) }; }).filter(r => r.a || r.b);
+  const mread = (l, tag) => l.slice(0, MAND_MAX).map(r => { const t = tag(r); return { name: String(r.name || "Break").slice(0, 24), a: day(r.a), b: day(r.b), ...(t ? { t } : {}), ...(r.w === true ? { w: true } : {}) }; }).filter(r => r.a || r.b);
   S.mand = { k: null, list: mread(mrows, r => MSETS.includes(r.t) ? r.t : old), kept: {} }; SXD.lv = false;
   for (const k of MSETS) { const l = mread(arr(obj(md.kept)[k]).filter(r => r && typeof r === "object"), () => k); if (l.length && !S.mand.list.some(r => r.t === k)) S.mand.kept[k] = l; }   // PTO-411
   mandNorm();
@@ -4203,7 +4219,7 @@ document.addEventListener("click", disarmMand);
 // PTO-639 (Lief, 12/28/2026): Your Schedule's Reset clears its submenus too: Shifts, Blackout (its pre-approved PTO, and rows begun but not added) and Reminders, each with the PTO on its day (E8)
 askReset("sdef", "Your Schedule, with its Shifts, Blackout and Reminders", () => { for (const p of [...PERS]) { for (const [i] of p.ev) persLet(p, i); unplace(p); } PERS.length = 0;
   $("pers-date").value = $("pers-name").value = $("pers-err").textContent = ""; $("pers-date").removeAttribute("aria-invalid");
-  S.mand = { k: null, list: [], kept: {} }; Object.assign(SXD, { name: "", a: "", b: "", pto: false, lv: false }); PRE.clear(); PRENAME.clear(); preErr(""); schedDefault(); filtersChanged(); scnKeep(); });
+  S.mand = { k: null, list: [], kept: {} }; Object.assign(SXD, { name: "", a: "", b: "", pto: false, w: false, lv: false }); PRE.clear(); PRENAME.clear(); preErr(""); schedDefault(); filtersChanged(); scnKeep(); });
 // PTO-288 (Lief, chat 63): PTO Days Reset, the Your Schedule Reset's look and behavior: Days and Carryover (and a starting date's two figures) back to
 // "not entered", Accrual Mode Off, the pay cycle and first payday as the page opens. The starting date itself is Calendar View's.
 // PTO-306 (Lief, chat 66): PTO Days and PTO Accruals have no Reset (PTO-288 drew one; PTO-303 split it in two).

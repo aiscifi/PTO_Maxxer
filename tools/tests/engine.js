@@ -40,14 +40,15 @@ function world(off, off2, cycle, first, long) {
   const schedOff = i => cycle ? !!cyc(i) : (par(i) ? off2Dow : offDow).includes(dowOf(i));
   const L0 = long ? idx(long[0]) : 1, L1 = long ? idx(long[1]) : 0, inLong = i => i >= L0 && i <= L1;
   const regOff = i => (schedOff(i) || H.has(i)) && !inLong(i);
+  const wrkAt = () => false;
   const loneBySched = i => !schedOff(i) && schedOff(i - 1) && schedOff(i + 1);
   const inRange = i => i >= 0 && i < NDAYS, isPast = () => false;
   const isWork = i => inRange(i) && !isPast(i) && !regOff(i) && !inLong(i);
   const range = (x, y) => Array.from({ length: y - x + 1 }, (_, k) => x + k);
   const runAround = (i, f) => { let p = i, q = i; while (p - 1 >= MINI && f(p - 1)) p--; while (q + 1 <= MAXI && f(q + 1)) q++; return [p, q]; };
   // eval in a function scope does not leak const, so the engine returns what the test needs
-  const E = new Function("isWork", "regOff", "inRange", "isPast", "runAround", "range", "MINI", "MAXI", "NDAYS", "loneBySched",
-    engine + "\nreturn { ladderFor, breakAt };")(isWork, regOff, inRange, isPast, runAround, range, MINI, MAXI, NDAYS, loneBySched);
+  const E = new Function("isWork", "regOff", "inRange", "isPast", "runAround", "range", "MINI", "MAXI", "NDAYS", "loneBySched", "wrkAt",
+    engine + "\nreturn { ladderFor, breakAt };")(isWork, regOff, inRange, isPast, runAround, range, MINI, MAXI, NDAYS, loneBySched, wrkAt);
   const free = i => E.ladderFor({ block: runAround(i, regOff), keep: null });
   const holiday = free, reminder = i => isWork(i) ? E.ladderFor({ block: null, keep: i }) : free(i);
   return { holiday, reminder, breakAt: E.breakAt, isWork, loneBySched, inLong };
