@@ -46,7 +46,7 @@ FUTURE_TAB = "v2_3_features"   # the V2 sheet of the workbook; Lief, chat 104: n
 NOTE_MAX = 200
 ID_PAT = r"PTO-(?:\d{3}|X\d{2})"
 ID_RE = re.compile("^" + ID_PAT + "$")
-VER_RE = re.compile(r"^(\d+\.\d+[RP]?|-)$")   # N.N; N.NR is the remediation set of N.N (Lief, chat 98), worked after it and before the next; N.NP is promotion, worked in parallel (Lief, chat 100)
+VER_RE = re.compile(r"^(\d+\.\d+[A-Z]?|-)$")   # N.N, or N.N and a letter: a set of rows inside N.N, sorted by letter (Lief's worksheet, 12/28/2026: 2.2A, 2.2F, 2.2Q, 2.2Z). R is remediation (Lief, chat 98), P is promotion, worked in parallel (Lief, chat 100)
 TAG_RE = re.compile(r"^v\d+\.\d+\.[a-z0-9]+$")
 SUBJECT_RE = re.compile(
     r"^(?P<ids>" + ID_PAT + r"(?:," + ID_PAT + r")*) "
@@ -101,11 +101,12 @@ def load():
 
 
 def ver_key(v):
-    """Version order; '-' (never scheduled) sorts last."""
+    """Version order: N.N, then its lettered sets by letter; '-' (never scheduled) sorts last."""
     if v == "-":
         return (999, 0, 0)
-    major, minor = v.rstrip("RP").split(".")
-    return (int(major), int(minor), 1 if v.endswith("R") else 2 if v.endswith("P") else 0)
+    letter = v[-1] if v[-1].isalpha() else ""
+    major, minor = v.rstrip(letter or None).split(".")
+    return (int(major), int(minor), ord(letter) - 64 if letter else 0)
 
 
 def sort_key(r):
@@ -185,7 +186,7 @@ def check_errors(rows=None):
         if r["Tab"] not in TABS:
             errs.append("%s: Tab '%s' not in %s" % (where, r["Tab"], TABS))
         if not VER_RE.match(r["Version"]):
-            errs.append("%s: Version '%s' is not N.N or N.NR (or - for never scheduled)" % (where, r["Version"]))
+            errs.append("%s: Version '%s' is not N.N or N.N and a capital letter (or - for never scheduled)" % (where, r["Version"]))
         if not r["Item"]:
             errs.append("%s: Item is empty" % where)
         if len(r["Note"]) > NOTE_MAX:
@@ -286,7 +287,7 @@ def cmd_new(a):
     if a.cat not in CATS:
         die("--cat must be one of %s" % CATS)
     if not VER_RE.match(a.ver):
-        die("--ver must look like 0.4 (or 2.0R)")
+        die("--ver must look like 0.4 (or 2.2A)")
     r = {"ID": pid, "Category": a.cat, "Version": a.ver, "Order": "", "Status": "Open",
          "Tab": "backlog", "Item": clean(a.item, "item"),
          "Usefulness": clean(a.use, "usefulness"), "Effort": clean(a.effort, "effort"),
@@ -330,7 +331,7 @@ def cmd_set(a):
         r["Tab"] = home_tab(r)
     # PTO-247: the row is checked before anything is written, so a bad value never reaches backlog.tsv
     bad = [m for m, ok in (("Status '%s' not in %s" % (r["Status"], STATUSES), r["Status"] in STATUSES),
-                           ("Version '%s' is not N.N, N.NR or N.NP (or -)" % r["Version"], bool(VER_RE.match(r["Version"]))),
+                           ("Version '%s' is not N.N or N.N and a capital letter (or -)" % r["Version"], bool(VER_RE.match(r["Version"]))),
                            ("Category '%s' not in %s" % (r["Category"], CATS), r["Category"] in CATS),
                            ("Tab '%s' not in %s" % (r["Tab"], TABS), r["Tab"] in TABS),
                            ("Item is empty", bool(r["Item"])),
@@ -423,8 +424,8 @@ def latest_tag():
 
 
 def next_label(version):
-    """The label the next publish of a version takes: .a to .z, then numbers (v2.1.z, v2.1.27). 2.3P shares v2.3.x (PTO-507)."""
-    stem = "v" + version.rstrip("RP") + "."
+    """The label the next publish of a version takes: .a to .z, then numbers (v2.1.z, v2.1.27). A lettered set shares its version's labels: 2.4P takes v2.4.x (PTO-507), 2.2A v2.2.x."""
+    stem = "v%d.%d." % ver_key(version)[:2]
     last = [p[0][len(stem):] for p in publishes() if TAG_RE.match(p[0]) and p[0].startswith(stem)]
     if not last:
         return stem + "a"

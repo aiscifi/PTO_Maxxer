@@ -6,7 +6,7 @@ description: Publish the PTO Maxxer page to its Claude artifact and record the p
 
 The label carries the backlog version being worked (Lief, chats 28 and 38): `v0.7.56`, then `v0.7.57`. A new version starts at
 `.a` and runs to `.z` (`v0.8.a` ... `v0.8.z`), then counts as a number (`v0.8.27`). Never `.aa` or `.z.1`. `pto orient`
-names the next label. Promotion rows (2.3P) publish as `v2.3.x`.
+names the next label. A lettered set shares its version's labels: 2.2A publishes as `v2.2.x`, promotion (2.4P) as `v2.4.x`.
 
 1. Everything is committed and the working tree is clean. A feature commit carries `build/` and its `decisions/PTO-NNN.md`, and
    sets its row to `Built` (`pto set PTO-NNN status=Built`): live, waiting on Lief's check.
