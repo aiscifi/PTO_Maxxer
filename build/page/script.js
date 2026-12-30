@@ -467,7 +467,7 @@ $("sugscroll").prepend(...YEARS.map(y => { const d = document.createElement("det
 // PTO-275, PTO-291 (Lief, chat 63): PTO Maxxer's Reset clears every PTO day of the years shown as if clicked (K7), Auto-plan's
 // included; a confirm click (PTO-279). With nothing to clear it does nothing. PTO-315 (Lief, chat 68) gave Auto Maxxer a Reset of its own
 // for Days to Use; PTO-349 (Lief, chat 76) moved that to PTO Days' Reset. The picked pill clicked again still removes Auto-plan's days (PTO-284).
-const disarmSugClr = () => { for (const id of ["pdef", "calcdef", "sdef", "hdef"]) { const c = $(id); if (c.dataset.arm) { delete c.dataset.arm; c.textContent = id === "calcdef" ? "Reset Plan" : "Reset"; c.removeAttribute("aria-label"); clearTimeout(c.t); } } };
+const disarmSugClr = () => { for (const id of ["pdef", "calcdef", "sdef", "hdef", "dd-def"]) { const c = $(id); if (c.dataset.arm) { delete c.dataset.arm; c.textContent = id === "calcdef" ? "Reset Plan" : "Reset"; c.removeAttribute("aria-label"); clearTimeout(c.t); } } };
 // PTO-474 (Lief, chat 96): the Resets of Your Schedule and Company Holidays ask too (Auto Maxxer's until v2.1.54). The first press reads Confirm, the second does it
 const askReset = (id, what, go) => $(id).addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); const c = ev.currentTarget, armed = !!c.dataset.arm; disarmSugClr(); if (armed) return go();
   c.dataset.arm = 1; c.textContent = "Confirm"; c.setAttribute("aria-label", `Confirm resetting ${what}`); c.t = setTimeout(disarmSugClr, 6000); });
@@ -1023,6 +1023,17 @@ let goPane = () => {};
 
 // PTO-267 (Lief, chat 58): no right pane. Day details is a panel of the Events tab. PTO-296: Plans and PTO Requests are the menu's Save and Export windows.
 // A click on the calendar does not switch tabs; a search result or a row of the Events lists opens Day details beside it.
+// PTO-676 (Lief, 12/30/2026: "a reset button is needed in the Day Details section to change it back to the defaults for that day"): every event of the open day goes back to the state the page
+// loads it with, a US holiday to the set chosen in Company Holidays, an Important day of the user's own away. An event of several dates is one event, so all its dates go back. PTO stays,
+// an event's too, which is then the user's own day; so do reminders and Blackout. Clear, in the right-click menu, is for those.
+const ddOff = i => at(i).filter(e => e.pers ? false : e instanceof Ent ? isOwn(e) ? e.tier < T_OFF : EVS.has(e.id) : e.edge ? US_HID.has(e.edge) : !!e.bank && BANK.some(x => x.of === BANK_BY_ID[e.bank].of && (!!S.bank[x.id] !== !!INBANK[x.id] || US_HID.has(x.id) || US_CAL.has(x.id) || US_IMP.has(x.id))));
+function ddDefPaint() { const b = $("dd-def"); b.hidden = selDay === null; const l = selDay === null ? [] : ddOff(selDay); b.disabled = !l.length; if (b.disabled && b.dataset.arm) disarmSugClr();
+  b.title = l.length ? `Puts ${l.length === 1 ? "one event" : l.length + " events"} of this day back to default, on every date. PTO stays` : "Every event of this day is at its default"; }
+function ddReset(i) { const ids = new Set(); let bank = false;
+  for (const e of ddOff(i)) { if (e instanceof Ent) { ids.add(e.id); setEv(e, isOwn(e) ? T_OFF : e.t0); } else if (e.edge) { US_HID.delete(e.edge); bank = true; }
+    else for (const x of BANK) if (x.of === BANK_BY_ID[e.bank].of) { ids.add("b" + x.id); S.bank[x.id] = !!INBANK[x.id]; US_HID.delete(x.id); US_CAL.delete(x.id); US_IMP.delete(x.id); bank = true; } }
+  for (const [k, h] of HOLD) if (h.k === "e" && ids.has(h.id)) HOLD.set(k, { k: "h", a: h.a });
+  if (bank) { cycDrop(null); bankSync(); } DDO = null; treeDone(); }
 const showDetail = () => { $("p-detail").open = true; };
 // PTO-482 (Lief, chat 97): Day details steps a day back or forward. The day is the calendar's selected day, brought into view there, or under the
 // Timeline's reading line; nothing is taken or given back. It stops at the first and last day the calendar draws.
@@ -1030,6 +1041,8 @@ const ddOk = i => CELLS.has(i) && YS.has(yearOf(i)) && i >= showI() && !outR(i);
 function ddPaint() { const i = selDay; $("dd-prev").disabled = i === null || !ddOk(i - 1); $("dd-next").disabled = i === null || !ddOk(i + 1); $("dd-prev").hidden = $("dd-next").hidden = i === null; }
 function ddStep(d) { if (selDay === null || !ddOk(selDay + d)) return; selDay += d; refreshYear(); renderDetail(); renderSum(); if (YRON) yrSync(); see(CELLS.get(selDay), { block: "nearest", behavior: "smooth" }); }
 for (const [id, d] of [["dd-prev", -1], ["dd-next", 1]]) $(id).addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); ddStep(d); });   // inside the summary: no fold
+
+askReset("dd-def", "this day's events", () => { ddReset(selDay); if ($("dd-def").disabled) $("detail").closest("details").querySelector("summary").focus({ preventScroll: true }); });
 
 // ---------- Show on calendar (PTO-177, Lief, chat 38). A category or subcategory row opens and closes on a click and never
 // changes a state; while open it carries Reset. The events under it are listed in the Days in your selection style, and a click
@@ -1536,7 +1549,7 @@ function refreshYear() {
     const nm = btn._ghost || btn.querySelector(".mon") ? `${dateOf(i).getDate()} ${MSH[dateOf(i).getMonth()]} ${yearOf(i)}` : dy(i);   // PTO-023 (A6): a greyed day reads "31 DEC": its name leads the same way
     btn.setAttribute("aria-label", `${nm}, ${state}${ev.length ? `, ${ev.length} on calendar` : ""}${(ptNote + ubNote + acNote).replace(/\n/g, ", ")}`);
     btn.setAttribute("aria-pressed", PTO.has(i));
-    if (MP) btn.removeAttribute("title"); else btn.title = `${dy(i)}${wk ? "\nBlackout: At Work" : ""}${ptNote}${ubNote}${as && !btn._ghost ? asNote : acNote}${ev.length ? "\n" + ev.slice(0, 6).map(e => "• " + e.n).join("\n") + (ev.length > 6 ? `\n+${ev.length - 6} more` : "") : ""}`;
+    if (MP) btn.removeAttribute("title"); else btn.title = `${dy(i)}${wk ? "\nBlackout: At Work" : ""}${ptNote}${ubNote}${as && !btn._ghost ? asNote : acNote}${ev.length ? "\n" + ev.slice(0, 6).map(e => "• " + e.n).join("\n") : ""}`;   // the rest is behind "…more" (PTO-670)
   }
   MONTHS.forEach((M, x) => { let n = 0; for (let d = 0; d < M.len; d++) n += dayFrac(M.start + d); const mm = $("mm" + x); if (mm) mm.textContent = n ? `${nd(n)} PTO` : ""; });
   $("lg-useby").hidden = ![...UB.values()].some(b => b.lost > 0); $("lg-ov").hidden = !document.querySelector("#year .day.ov"); $("lg-pre").hidden = !PRE.size; $("lg-wrk").hidden = ![...WRK.keys()].some(wrkAt); $("lg-part").hidden = !PART.size && !S.hrs.on;
@@ -1834,17 +1847,18 @@ const SKY = new Set(["sky/Seasons and Sky"]);   // the astronomical leaves, for 
 // place; they are taken again the next time a day opens.
 let DDO = null;
 const ddKey = e => keyOf(e) || "n" + e.n;
+// PTO-143 (Lief, chat 29): the days in categories not shown on the calendar are listed in full, no click, with
+// the astronomical and religious ones first and Fun & novelty last; the other categories keep their order.
+const evRank = e => SKY.has(e.path) ? 0 : e.top === "relig" ? 1 : e.top === "celeb" ? 99 : 2 + TOP.findIndex(t => t.id === e.top);
+function dayEvs(i) { const all = at(i).filter(e => !e.bank || bankShown(e.bank));   // what a day holds: on the calendar, and not (PTO-670: the hover text lists the same)
+  return { all, vis: all.filter(visible), hid: all.filter(e => !visible(e)).map((e, x) => [evRank(e), x, e]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(r => r[2]) }; }
 function renderDetail() {
   const el = $("detail");
   ddPaint(); rowDay();
-  if (selDay === null) { DDO = null; el.innerHTML = ""; $("detail-date").textContent = ""; return; }   // no stale day once nothing is selected
+  if (selDay === null) { DDO = null; el.innerHTML = ""; $("detail-date").textContent = ""; ddDefPaint(); return; }   // no stale day once nothing is selected
   const i = selDay;
   $("detail-date").textContent = dy(i);   // PTO-305 (Lief, chat 66): the date on the title line, right justified; the status pills are gone
-  const all = at(i).filter(e => !e.bank || bankShown(e.bank));
-  // PTO-143 (Lief, chat 29): the days in categories not shown on the calendar are listed in full, no click, with
-  // the astronomical and religious ones first and Fun & novelty last; the other categories keep their order.
-  const rank = e => SKY.has(e.path) ? 0 : e.top === "relig" ? 1 : e.top === "celeb" ? 99 : 2 + TOP.findIndex(t => t.id === e.top);
-  let vis = all.filter(visible), hid = all.filter(e => !visible(e)).map((e, x) => [rank(e), x, e]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(r => r[2]);
+  let { all, vis, hid } = dayEvs(i); ddDefPaint();
   if (!DDO || DDO.i !== i) DDO = { i, vis: new Set(vis.map(ddKey)), ord: new Map(vis.concat(hid).map((e, x) => [ddKey(e), x])) };
   else { const o = e => DDO.ord.has(ddKey(e)) ? DDO.ord.get(ddKey(e)) : 1e9, by = (a, b) => o(a) - o(b);
     vis = all.filter(e => DDO.vis.has(ddKey(e))).sort(by); hid = all.filter(e => !DDO.vis.has(ddKey(e))).sort(by); }
@@ -3068,10 +3082,10 @@ function yrDraw() { const ly = tlYears(); if (!ly.includes(YR.y)) YR.y = tlYear(
   const w = v.clientWidth - 28, cols = w >= 760 ? 4 : w >= 470 ? 3 : 2, ms = [...Array(12).keys()].filter(m => dayIndex(y, m + 1, 1) > D.y0), rows = Math.ceil(ms.length / cols), h = v.clientHeight - 58,   /* 56px under the months for the floaters (PTO-341) */ ch = Math.max(18, Math.min(40, Math.floor((h - rows * (23 + 16) - (rows - 1) * 12) / (rows * 6)) - 2));
   c.style.setProperty("--yc", cols); c.style.setProperty("--ych", ch + "px");
   const what = i => { const k = D.cls.get(i), l = [k === "p" ? (D.over(i) ? "PTO, past your balance" : "PTO") : k === "e" ? "Pre-approved PTO" : k === "l" ? "Blackout, Off Work" : k === "o" ? "Day off" : D.wk.has(i) ? "Blackout, At Work" : k === "w" && D.fr.has(i) ? "Part-day PTO" : ""];
-    for (const x of D.marks.get(i)?.l || []) if (!l.includes(x.n)) l.push(x.n); const b = D.brk.find(x => i >= x.a && i <= x.b); if (b) l.push(b.title); return l.filter(Boolean).join(" · "); };
+    for (const x of D.marks.get(i)?.l || []) if (!l.includes(x.n)) l.push(x.n); const b = D.brk.find(x => i >= x.a && i <= x.b); if (b) l.push(b.title); return l.filter(Boolean).join(" · "); }, says = i => (D.marks.get(i)?.l || []).filter(x => x.cls === "hol" || x.cls === "pers").length;
   let o = ""; for (const mm of ms) { const a = dayIndex(y, mm, 1), b = dayIndex(y, mm + 1, 1); let g = DAYNAMES.map(d => `<b>${d[0]}</b>`).join("") + "<span></span>".repeat(D.y0 > a + 6 - dowOf(a) && D.y0 < b ? 0 : dowOf(a));
     for (let i = D.y0 > a + 6 - dowOf(a) && D.y0 < b ? D.y0 - dowOf(D.y0) : a; i < b; i++) { if (i < D.y0) { g += "<span></span>"; continue; } const k = D.cls.get(i), cl = { p: "pto", e: "pre", h: "legal", l: "leave", o: "off", w: D.wk.has(i) ? "wrk" : D.fr.has(i) ? "part" : "" }[k], m = D.marks.get(i)?.m, t = what(i), d = dateOf(i);
-      g += `<i class="yd ${cl}${(k === "p" || D.fr.has(i)) && D.over(i) ? " ov" : ""}${D.sel(i) ? " str" : ""}${m ? " mk " + m : ""}${isPast(i) ? " past" : ""}${i === TODAY_I ? " today" : ""}${i === YR.f ? " kf" : ""}${HLB && i >= HLB[0] && i <= HLB[1] ? " hl" : ""}${inSel(i) || (i === selDay && !SELD.size && GRP.size < 2 && !HLB) ? " msel" : ""}" data-i="${i}" title="${esc(`${DAYNAMES[d.getDay()]}, ${monDay(i)}${t ? ": " + t : ""}`)}">${d.getDate()}</i>`; }
+      g += `<i class="yd ${cl}${(k === "p" || D.fr.has(i)) && D.over(i) ? " ov" : ""}${D.sel(i) ? " str" : ""}${m ? " mk " + m : ""}${isPast(i) ? " past" : ""}${i === TODAY_I ? " today" : ""}${i === YR.f ? " kf" : ""}${HLB && i >= HLB[0] && i <= HLB[1] ? " hl" : ""}${inSel(i) || (i === selDay && !SELD.size && GRP.size < 2 && !HLB) ? " msel" : ""}" data-i="${i}" data-n="${says(i)}" title="${esc(`${DAYNAMES[d.getDay()]}, ${monDay(i)}${t ? ": " + t : ""}`)}">${d.getDate()}</i>`; }
     o += `<section class="yrm" aria-label="${MNAMES[mm]} ${y}"><button type="button" class="yrmt" data-m="${mm}" title="Show ${MNAMES[mm]} on the calendar">${MNAMES[mm]}</button><div class="yrg">${g}</div></section>`; }
   c.innerHTML = o; }
 const yrPick = i => { if (SELD.size) SELD.clear(); dayPick(i, !YS.has(yearOf(i))); if (pickable(i)) LASTI = i; yrSync(); };
@@ -3133,7 +3147,7 @@ new MutationObserver(() => requestAnimationFrame(czMark)).observe($("year"), { c
     ev.preventDefault(); pend = { k: (pend?.k || 1) * Math.exp(-ev.deltaY * (ev.deltaMode ? 32 : 1) * (ev.ctrlKey ? .01 : .0018)), x: px(ev) }; if (!TL.hold && !onBar(ev)) { TL.hold = { d: (v.scrollLeft + pend.x) / TL.P, x: ev.clientX, y: ev.clientY }; TL.r = Math.min(TL.y1 - 1, Math.max(TL.y0, TL.a + Math.floor(TL.hold.d))); } TL.mx = null; TL.swipe = false; if (!pend.q) { pend.q = 1; requestAnimationFrame(() => { const p = pend; pend = null; if (p && TLON) tlZoom(p.k, p.x, TL.hold ? Math.floor(TL.hold.d) + .5 : undefined); }); } }, { passive: false });   // PTO-552 (Lief, chat 106): the zoom holds the middle of the line's day under the pointer, where the line stands (the point under it until v2.1.n)
   // a mouse drags the year along, sideways only (PTO-599, Lief, chat 114); the line follows the mouse
   v.addEventListener("pointerdown", ev => { if (ev.pointerType !== "mouse" || ev.button || !v.classList.contains("pan") || onBar(ev)) return; drag = { x: ev.clientX, s: v.scrollLeft, y: ev.clientY }; v.setPointerCapture(ev.pointerId); });
-  v.addEventListener("pointermove", ev => { if (ev.pointerType !== "mouse") return; if (TL.hold && Math.hypot(ev.clientX - TL.hold.x, ev.clientY - TL.hold.y) <= 3) return; TL.hold = null; TL.swipe = false; const bar = !drag && onBar(ev); v.classList.toggle("onbar", bar); if (bar) { TL.mx = null; return; } TL.mx = px(ev); if (drag && (drag.on || Math.hypot(ev.clientX - drag.x, ev.clientY - drag.y) > 4)) { drag.on = true; v.classList.add("grab"); v.scrollLeft = drag.s - (ev.clientX - drag.x); } tlRead(); });
+  v.addEventListener("pointermove", ev => { if (ev.pointerType !== "mouse") return; if (tipKeep(ev)) return; if (TL.hold && Math.hypot(ev.clientX - TL.hold.x, ev.clientY - TL.hold.y) <= 3) return; TL.hold = null; TL.swipe = false; const bar = !drag && onBar(ev); v.classList.toggle("onbar", bar); if (bar) { TL.mx = null; return; } TL.mx = px(ev); if (drag && (drag.on || Math.hypot(ev.clientX - drag.x, ev.clientY - drag.y) > 4)) { drag.on = true; v.classList.add("grab"); v.scrollLeft = drag.s - (ev.clientX - drag.x); } tlRead(); });
   let slid = false; const up = () => { slid = !!(drag && drag.on); drag = null; v.classList.remove("grab"); }; v.addEventListener("pointerup", up); v.addEventListener("pointercancel", up); v.addEventListener("pointerleave", () => { TL.mx = null; TL.hold = null; v.classList.remove("onbar"); });
   // two fingers zoom; one swipes (the browser's own scroll); a tap puts the line on a day
   const gap = e => Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY), mid = e => (e.touches[0].clientX + e.touches[1].clientX) / 2 - v.getBoundingClientRect().left;
@@ -4439,23 +4453,71 @@ function tipPlace(el, w, h, at) {   // where a tip of w by h stands for el, the 
   const ctl = [...document.querySelectorAll(TIPCTL)].filter(c => c !== el && !c.contains(el)).map(c => [R(c), c]).filter(([q]) => q.width && q.right > r.left - w - G && q.left < r.right + w + G && q.bottom > r.top - h - G && q.top < r.bottom + h + G);
   const bx = el.closest(TIPBOX); let best = null, bc = Infinity; for (const [x, y, side] of out) { let c = [0, 800, 3000][side] + 12 * Math.max(0, r.left - x - (side === 2 ? w : 0)) + 40 * Math.hypot(Math.max(0, x - p.x, p.x - x - w), Math.max(0, y - p.y, p.y - y - h)); for (const [q, e] of ctl) { const o = Math.max(0, Math.min(x + w, q.right) - Math.max(x, q.left)) * Math.max(0, Math.min(y + h, q.bottom) - Math.max(y, q.top)); if (o > 0 && shown(q, e)) c += bx?.contains(e) ? 3 * o : o; } if (c < bc) { bc = c; best = [x, y]; } }
   return best; }
+// PTO-670 (Lief, 12/30/2026: "a ...more line that can be clicked to expand"): a day's text, on the calendar, on the 12 months and at the Timeline's line, ends in "…N more", N the day's events it does not name.
+// A press on it opens the rest of Day details in place, to read only. The line alone catches the pointer: a click on the rest of the text still reaches the day under it. So that the line can be reached, the
+// text stays while the pointer moves over it, and goes TIPREST after it stands still there. Open, it goes on Escape, the x, a press elsewhere (a touch there does nothing else) and TIPAWAY after the pointer has left it.
+const TIPREST = 300, TIPAWAY = 400, TIPTAP = 600; let tipKeep = () => false;   // tipKeep(ev): the Timeline's line stays on its day while the pointer goes to the text
 { const tip = document.createElement("div"); tip.id = "hovtip"; tip.setAttribute("role", "tooltip"); tip.hidden = true; document.body.appendChild(tip);
-  let tm = 0, cur = null, held = null, still = false, at;   // cur: the element under the pointer that has a hover; held: its title, while it is kept from the browser; still: pressed, so nothing more until the pointer leaves it
-  const hide = () => { clearTimeout(tm); tm = 0; tip.hidden = true; };
-  const watch = new MutationObserver(() => { if (cur && cur.getAttribute("title")) { hold(); if (!tip.hidden) draw(cur); } else if (cur && held !== null && !cur.hasAttribute("title")) { held = null; hide(); } });   // the page writes a new title, or takes it away, under the pointer
+  let tm = 0, cur = null, held = null, still = false, at, by = "mouse", key = false;   // cur: the element under the pointer that has a hover; held: its title, while it is kept from the browser; still: pressed, so nothing more until the pointer leaves it; by: mouse, key or touch
+  let day = null, open = false, rest = 0, away = 0, from = null, up = false, was = false, eat = false, tap = 0, pr = null;   // pr: where the mouse was pressed, so that a page drawn again under a still mouse shows nothing; day: { i, n } while the text has its line; from: where the pointer last was on the day; up: the text stands above its day; was: the pointer has been in the open text; eat: a touch that only closed it
+  const TLV = $("tl-view"), hide = () => { clearTimeout(tm); clearTimeout(rest); clearTimeout(away); clearTimeout(tap); tm = rest = away = tap = 0; tip.hidden = true; if (open) { open = false; tip.className = ""; tip.setAttribute("role", "tooltip"); tip.removeAttribute("aria-label"); tip.removeAttribute("tabindex"); } day = null; };
+  const watch = new MutationObserver(() => { if (open) { if (cur?.getAttribute("title")) hold(); return; } if (cur && cur.getAttribute("title")) { hold(); if (!tip.hidden) draw(cur); } else if (cur && held !== null && !cur.hasAttribute("title")) { held = null; hide(); } });   // the page writes a new title, or takes it away, under the pointer
   const hold = () => { held = cur.getAttribute("title"); if (held) cur.setAttribute("title", ""); else held = null; };
   const drop = () => { hide(); watch.disconnect(); if (cur && held !== null && cur.getAttribute("title") === "") cur.setAttribute("title", held); cur = held = null; still = false; };
   const many = el => CAL_MP && el.matches("#year .day") && !el._ghost;
-  const draw = el => { const t = many(el) ? calTip(+el.dataset.i) : null, own = el.dataset.tip; tip.className = t ? "cal" : ""; if (!t && !own && !held) return hide();
-    if (t) tip.replaceChildren(t.head.join("\n"), ...t.rows.map(r => { const s = document.createElement("span"); s.textContent = "\n" + r.t; if (r.sh) s.className = "sh"; return s; }));   // PTO-592 (Lief, chat 113): a plan short reads red
+  const dayIn = el => { const tl = el === TLV, i = tl ? TL.r : el.matches("#year .day, .yd") ? +el.dataset.i : null; if (i === null) return null; const { all, vis } = dayEvs(i);
+    return { i, n: Math.max(0, all.length - (tl ? new Set(TL.Ds.flatMap(D => (D.marks.get(i)?.l || []).filter(x => x.cls === "hol" || x.cls === "pers").map(x => x.n))).size : el.dataset.n ? +el.dataset.n : Math.min(6, vis.length))) }; };
+  const sayRow = r => { const s = document.createElement("span"); s.textContent = "\n" + r.t; if (r.sh) s.className = "sh"; return s; };   // PTO-592 (Lief, chat 113): a plan short reads red
+  const draw = el => { const t = many(el) ? calTip(+el.dataset.i) : null, own = el.dataset.tip, d = own ? null : dayIn(el); tip.className = t ? "cal" : ""; if (!t && !own && !held && !d?.n) return hide();
+    if (t) tip.replaceChildren(t.head.join("\n"), ...t.rows.map(sayRow));
     else if (own) tip.replaceChildren(...own.split("_").map((x, k) => { if (!(k % 2)) return x; const u = document.createElement("u"); u.textContent = x; return u; }));   // PTO-396 (Lief, chat 87): _word_ is underlined
-    else tip.textContent = held.trim();
-    tip.style.left = tip.style.top = "0px"; tip.hidden = false; const [x, y] = tipPlace(el, tip.offsetWidth, tip.offsetHeight, at); tip.style.left = x + "px"; tip.style.top = y + "px"; };
-  const arm = wait => { const el = cur; clearTimeout(tm); tm = setTimeout(() => { if (cur === el && !still && el.isConnected) draw(el); }, wait); };
-  const take = (el, wait) => { if (el === cur) return; drop(); if (!el) return; cur = el; hold(); watch.observe(el, { attributes: true, attributeFilter: ["title"] }); arm(wait); };
-  const of = t => { const e = t?.closest?.("[title], [data-tip], #year .day"); return e && !(e.ariaHasPopup && e.ariaExpanded === "true") && (e.dataset.tip || e.getAttribute("title") || e === cur || many(e)) ? e : null; };
-  addEventListener("pointerover", ev => { if (ev.pointerType === "touch") return; const e = of(ev.target); take(e, e?.dataset.tip ? 250 : 400); }, true);
-  addEventListener("pointermove", ev => { at = { x: ev.clientX, y: ev.clientY }; if (cur && !tm && !still && tip.hidden && ev.pointerType !== "touch") arm(400); }, { capture: true, passive: true });
-  document.documentElement.addEventListener("pointerleave", drop);
-  for (const k of ["pointerdown", "keydown"]) addEventListener(k, () => { hide(); still = true; }, true); addEventListener("scroll", () => { hide(); if (cur && !still) arm(400); }, true);   // and it is back when the scroll ends with the pointer on it
+    else tip.textContent = (held || "").trim();
+    day = d?.n ? d : null; if (day) { const b = document.createElement("button"); b.type = "button"; b.className = "tmore"; b.tabIndex = -1; b.textContent = `…${d.n} more${by === "key" ? " (M)" : ""}`; b.setAttribute("aria-label", `${d.n} more events on ${dy(d.i)}`); if (tip.childNodes.length && tip.textContent) tip.append("\n"); tip.append(b); }
+    tip.style.left = tip.style.top = "0px"; tip.hidden = false; const w = tip.offsetWidth, h = tip.offsetHeight; let x, y;
+    if (el === TLV) { const r = TLV.getBoundingClientRect(), m = by !== "key" && at && at.y >= r.top && at.y <= r.bottom, X = r.left + TL.X(TL.r) + TL.P / 2 - TLV.scrollLeft, Y = m ? at.y : r.top + r.height / 2; from = m ? { ...at } : { x: X, y: Y };   // beside the line, a little under the pointer
+      x = X + 12 + w <= innerWidth - 8 ? X + 12 : X - 12 - w; y = Math.min(Y + 14, innerHeight - h - 8); }
+    else { from = at && { ...at }; [x, y] = tipPlace(el, w, h, at); }
+    up = el !== TLV && y < el.getBoundingClientRect().top; tip.style.left = x + "px"; tip.style.top = y + "px"; };
+  const arm = wait => { const el = cur; clearTimeout(tm); tm = setTimeout(() => { tm = 0; if (cur === el && !still && el.isConnected) draw(el); }, wait); };
+  const take = (el, wait, b = "mouse") => { if (el === cur) return; drop(); if (!el) return; by = b; cur = el; still = b === "mouse" && !!pr; hold(); watch.observe(el, { attributes: true, attributeFilter: ["title"] }); arm(wait); };
+  const of = t => { const e = t?.closest?.("[title], [data-tip], #year .day"); if (!e || !(e.dataset.tip || e.getAttribute("title") || e === cur || many(e))) return TLON && t?.closest?.("#tl-view section[data-k]") && !t.closest(".tlp, button") ? TLV : null; return e.ariaHasPopup && e.ariaExpanded === "true" ? null : e; };
+  const inside = (q, pad) => { if (!q) return false; const r = tip.getBoundingClientRect(); return q.x >= r.left - pad && q.x <= r.right + pad && q.y >= r.top - pad && q.y <= r.bottom + pad; };
+  const toward = q => { if (!from) return false; const r = tip.getBoundingClientRect(), P = TIPGAP + 4, dx = q.x - from.x, dy = q.y - from.y; let a = 1, b = Infinity;   // on the way from the day to the text: straight on from there, the text is met
+    for (const [d, f, lo, hi] of [[dx, from.x, r.left - P, r.right + P], [dy, from.y, r.top - P, r.bottom + P]]) { if (Math.abs(d) < .01) { if (f < lo || f > hi) return false; continue; } const u = (lo - f) / d, v = (hi - f) / d; a = Math.max(a, Math.min(u, v)); b = Math.min(b, Math.max(u, v)); } return a <= b; };
+  const near = q => !tip.hidden && !!day && by === "mouse" && (inside(q, TIPGAP + 4) || toward(q)), under = () => { const e = at && document.elementFromPoint(at.x, at.y); return e && !tip.contains(e) ? of(e) : null; };
+  const go = wait => { drop(); const u = under(); if (u === TLV) { TL.mx = at.x - TLV.getBoundingClientRect().left; tlRead(); } take(u, wait); };   // on to what the pointer stands on, the Timeline's line too
+  const kindOf = () => { if (cur === TLV && TL.Ds.length > 1) return TL.Ds.map(D => ({ t: D.name + ": " + tlKind(D, day.i) })); const t = many(cur) ? calTip(day.i) : null; if (t) return [...t.head.slice(1).filter(x => !x.startsWith("• ")).map(x => ({ t: x })), ...t.rows];
+    const D = tlData(yearOf(day.i)), b = D.brk.find(x => day.i >= x.a && day.i <= x.b), c = CELLS.get(day.i), note = ((cur === c ? held : c?.getAttribute("title")) || "").split("\n").slice(1).filter(x => x && !x.startsWith("• ") && !x.startsWith("Blackout"));   // the same facts from every view: the kind of day, its break, the balance on it
+    return [tlKind(D, day.i), b && `Break: ${b.title}`, ...note].filter(Boolean).map(x => ({ t: x })); };
+  // the rest, in place: the day, what the plan says of it, its events as Day details lists them, with the outside page of each
+  const more = focus => { if (!day) return; clearTimeout(tm); clearTimeout(rest); const { i } = day, { vis, hid } = dayEvs(i), r = tip.getBoundingClientRect(), k = kindOf(), touch = by === "touch"; open = true; was = by === "mouse" && inside(at, 2);
+    const li = e => { const ic = iconFor(e), l = linkOf(e); return `<li class="t${visible(e) ? dispTier(e) : 4}"><span class="sw" style="--c:var(${TOPC[e.top]})"></span><span class="ic">${ic ? svgIcon(ic) : ""}</span><span class="en">${esc(e.n)}</span>${l ? extLink(l, e.n).replace(/ title="[^"]*"/, "") : `<span class="ext"></span>`}</li>`; };
+    tip.className = "open" + (touch ? " tch" : ""); tip.setAttribute("role", "dialog"); tip.setAttribute("aria-label", `Events on ${dy(i)}`); tip.tabIndex = -1;
+    tip.innerHTML = `<div class="th"><b>${esc(dayTitle(i, true))}</b><button type="button" class="tx" aria-label="Close">×</button></div>${k.length ? `<p class="tk">${k.map(x => `<span${x.sh ? ` class="sh"` : ""}>${esc(x.t)}</span>`).join("")}</p>` : ""}${vis.length ? `<ul class="evs">${vis.map(li).join("")}</ul>` : ""}${hid.length ? `<h4 class="more-h">Not on Calendar</h4><ul class="evs">${hid.map(li).join("")}</ul>` : ""}`;
+    const w = tip.offsetWidth, h = tip.offsetHeight, cl = (v, z) => Math.max(8, Math.min(v, z - 8)); tip.style.left = cl(r.left, innerWidth - w) + "px"; tip.style.top = cl(up ? r.bottom - h : r.top, innerHeight - h) + "px"; tip.scrollTop = 0; if (focus) tip.focus({ preventScroll: true }); };
+  const shut = back => { const e = cur, i = day?.i, inn = tip.contains(document.activeElement); drop(); if (back && inn) (e === TLV ? TLV : e.matches(".yd") ? $("yr-v") : CELLS.get(i) || e).focus({ preventScroll: true }); still = true; };
+  tip.addEventListener("mousedown", ev => { if (ev.target.closest("button")) ev.preventDefault(); });
+  tip.addEventListener("click", ev => { ev.stopPropagation(); if (ev.target.closest(".tmore")) more(false); else if (ev.target.closest(".tx")) shut(true); });
+  tip.addEventListener("focusout", ev => { if (open && ev.relatedTarget && !tip.contains(ev.relatedTarget)) drop(); });
+  tipKeep = ev => TLON && cur === TLV && !tip.hidden && (open || near({ x: ev.clientX, y: ev.clientY }));
+  addEventListener("pointerover", ev => { if (ev.pointerType === "touch" || open || tip.contains(ev.target) || near({ x: ev.clientX, y: ev.clientY })) return; const e = of(ev.target); if (!e && by === "key" && cur) return; take(e, e?.dataset.tip ? 250 : 400); }, true);
+  addEventListener("pointermove", ev => { at = { x: ev.clientX, y: ev.clientY }; if (ev.pointerType === "touch") return; if (pr && Math.hypot(at.x - pr.x, at.y - pr.y) > 3) pr = null;
+    if (open) { const on = inside(at, 2); if (on) { was = true; clearTimeout(away); away = 0; } else if (was && !away) away = setTimeout(go, TIPAWAY, 400); return; }
+    clearTimeout(rest); rest = 0; if (tip.contains(ev.target)) return;
+    if (cur && cur !== TLV && by === "mouse" && cur.contains(ev.target)) from = { ...at };
+    if (near(at)) { if (cur === TLV || !cur.contains(ev.target)) rest = setTimeout(go, TIPREST, 400 - TIPREST); return; }
+    if (cur === TLV && by !== "key") { if (still === true) still = TL.r; else if (still !== false && still !== TL.r) still = false; if (still === false) { hide(); arm(400); } return; }   // the line has moved: the text is the next day's
+    if (cur && !tm && !still && tip.hidden) arm(400); }, { capture: true, passive: true });
+  document.documentElement.addEventListener("pointerleave", ev => { if (!open && ev.pointerType !== "touch") drop(); });   // a finger lifted leaves the page before its click comes
+  addEventListener("pointerdown", ev => { key = false; eat = false; if (tip.contains(ev.target)) return; if (open && ev.pointerType === "touch") { eat = true; ev.stopPropagation(); return drop(); } pr = ev.pointerType === "touch" ? null : { x: ev.clientX, y: ev.clientY }; hide(); still = true; }, true);
+  addEventListener("click", ev => { if (eat) { eat = false; ev.preventDefault(); ev.stopPropagation(); return; }
+    if (ev.pointerType !== "touch") return; const c = ev.target.closest?.("#year .day, .yd"), tl = !c && TLON && of(ev.target) === TLV; if (!c && !tl) return; clearTimeout(tap); at = { x: ev.clientX, y: ev.clientY };   // a phone has no hover: a day's text comes once a tap is not followed by another
+    tap = setTimeout(() => { if (SELMODE || !$("dsmenu").hidden || !$("hrpop").hidden) return; const e = tl ? TLV : c.isConnected ? c : $("yr-c").querySelector(`.yd[data-i="${c.dataset.i}"]`); if (!e || !e.getClientRects().length) return; drop(); take(e, 0, "touch"); }, TIPTAP); }, true);
+  addEventListener("keydown", ev => { key = true; if (open) { if (ev.key === "Escape" || (ev.key.toLowerCase() === "m" && !ev.ctrlKey && !ev.metaKey && !ev.altKey)) { ev.preventDefault(); ev.stopPropagation(); return shut(true); } if (tip.contains(document.activeElement) || /^(Control|Shift|Alt|Meta)$/.test(ev.key)) return; }
+    const t = ev.target, e = ev.key.toLowerCase() === "m" && !ev.ctrlKey && !ev.metaKey && !ev.altKey && (t.closest?.("#year .day") || (t === TLV ? TLV : t === $("yr-v") ? $("yr-c").querySelector(".yd.kf") : null));
+    hide(); still = true; if (!e) return; ev.preventDefault(); drop(); take(e, 0, "key"); clearTimeout(tm); tm = 0; day = dayIn(e); if (!day.n && !dayEvs(day.i).all.length) { day = null; return; } draw(e); day ||= dayIn(e); if (tip.hidden) { tip.hidden = false; [tip.style.left, tip.style.top] = [e.getBoundingClientRect().left + "px", e.getBoundingClientRect().bottom + "px"]; } more(true); }, true);   // M: the day's events
+  document.addEventListener("focusin", ev => { if (key && ev.target.matches?.("#year .day")) { drop(); take(ev.target, 400, "key"); } });
+  document.addEventListener("focusout", ev => { if (by === "key" && !open && cur) drop(); });
+  addEventListener("keydown", ev => { if (open || !/^(Arrow|Page|Home|End)/.test(ev.key)) return; const e = ev.target === TLV ? TLV : ev.target === $("yr-v") ? $("yr-c").querySelector(".yd.kf") : null; if (e) { drop(); take(e, 400, "key"); } });
+  addEventListener("scroll", ev => { if (tip.contains(ev.target)) return; hide(); if (cur && !still) arm(400); }, true);   // and it is back when the scroll ends with the pointer on it
   $("sumpd").addEventListener("focus", () => { if ($("sumpd").matches(":focus-visible") && $("sumpd").dataset.tip) { still = false; draw($("sumpd")); } }); $("sumpd").addEventListener("blur", hide); }   // PTO-417: the keyboard shows the warning too

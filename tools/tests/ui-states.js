@@ -22,6 +22,14 @@ module.exports = [
   ["tip-card", "a", [go("bal"), { hover: ".bk.auto .p >> nth=0" }, { wait: 450 }]],
   ["tip-day", "*", [go("bal"), { hover: "#year .day.legal >> nth=2" }, { wait: 100 }, { hover: "#year .day.legal >> nth=2" }, { wait: 450 }]],
   ["tip-year", "*", [go("bal"), () => setSpan("y"), { hover: ".yd.pto >> nth=0" }, { wait: 450 }]],
+  // PTO-670: a day's events opened from its hover text, by the key M, on the calendar, the 12 months and the Timeline
+  ["day-more", "*", [go("bal"), () => { CELLS.get(T.day("05/12/2027")).focus(); see(CELLS.get(T.day("05/12/2027")), { block: "center" }); }, { wait: 100 }, () => document.activeElement.dispatchEvent(new KeyboardEvent("keydown", { key: "m", bubbles: true })), { wait: 100 }]],
+  ["day-more-year", "a", [go("bal"), () => setSpan("y"), { wait: 100 }, () => { YR.f = T.day("02/14/2027"); yrDraw(); const v = document.getElementById("yr-v"); v.focus({ preventScroll: true }); v.dispatchEvent(new KeyboardEvent("keydown", { key: "m", bubbles: true })); }, { wait: 100 }]],
+  ["day-more-timeline", "a", [go("bal"), () => setView(true), { wait: 200 }, () => { const v = document.getElementById("tl-view"); v.focus({ preventScroll: true }); TL.r = T.day("02/16/2027"); tlRead(); v.dispatchEvent(new KeyboardEvent("keydown", { key: "m", bubbles: true })); }, { wait: 100 }]],
+  ["tip-timeline", "a", [go("bal"), () => setView(true), { wait: 200 }, { hover: "#tl-view" }, { wait: 500 }]],
+  // PTO-676: Day details' Reset, with an event of the day changed, and asking
+  ["day-reset", "a", [() => { const i = T.day("05/12/2027"), e = at(i).find(e => e instanceof Ent && !NO_MAJOR.has(topOf(e.home))); T.toTier(e.id, i, 2); selDay = i; DDO = null; goPane("events", true); renderDetail(); document.getElementById("dd-def").scrollIntoView({ block: "center" }); }]],
+  ["day-reset-ask", "a", [() => { const i = T.day("05/12/2027"), e = at(i).find(e => e instanceof Ent && !NO_MAJOR.has(topOf(e.home))); T.toTier(e.id, i, 2); selDay = i; DDO = null; goPane("events", true); renderDetail(); document.getElementById("dd-def").scrollIntoView({ block: "center" }); document.getElementById("dd-def").click(); }]],
   ["tip-menu", "*", ["#menu-b", { hover: "#menu-exp" }, { wait: 450 }]],
   ["tip-drop", "a", [open("accf"), { hover: "#pc-semi" }, { wait: 450 }]],
   ["one-day", "*", [() => T.click(T.day("04/15/2027"))]],
