@@ -1705,7 +1705,7 @@ const impEvs = i => at(i).filter(e => !e.pers && visible(e) && (e.bank ? bankSta
 const impCan = i => impEvs(i).length > 0 || !holAt(i);   // PTO-655: any day but a holiday, which names its break already
 const impAt = i => impEvs(i).some(e => (e.bank ? bankState(e.bank) : e.tier) === T_MAJOR);
 const bankOn = i => BANK.find(h => h.i === i);   // the US holiday dated i, on or not
-function dsOpen(i, r, touch) { const m = $("dsmenu"), days = SELD.has(i) ? [...SELD].sort((a, b) => a - b) : [i]; DS.i = i; DS.days = days; DS.r = new DOMRect(r.left, r.top, (r.right ?? r.left) - r.left, r.bottom - r.top); hrPopShut();
+function dsOpen(i, r, touch) { const m = $("dsmenu"), days = SELD.has(i) ? [...SELD].sort((a, b) => a - b) : [i]; DS.i = i; DS.days = days; hrPopShut();
   const st = new Set(days.map(dsOf)), can = { pto: days.some(isWork), hol: days.some(k => !blkAt(k) && (isWork(k) || bankOn(k))), rem: true, imp: days.some(impCan), blk: true, clr: true };
   const why = { pto: days.some(wrkAt) ? "Blackout allows no PTO here" : "No workday here to take", hol: "No workday here to make a holiday", imp: "A holiday already names its break" };
   for (const b of m.querySelectorAll("[data-s]")) { const k = b.dataset.s;
@@ -1744,14 +1744,15 @@ function dsApply(k, days, work) { days = days.filter(pickable); let pers = false
   SELD.clear(); SELMODE = false; SELA = null;
   if (tree) { offBuild(); evSync(); } schedChanged(); if (pers) { renderPersonal(); filtersChanged(); } if (tree) renderTree(); scnKeep(); }
 // The name of a day made Important that shows no event (PTO-655), asked for at once; left empty it reads Important Day. Several days take one name
-const impNamed = ds => ({ key: "im" + ds[0], kind: OWN_N, when: rng(ds[0], ds[ds.length - 1], monDay), value: IMPD.get(ds[0]) || "", placeholder: OWN_N, max: 60, save: n => { for (const d of ds) impNameSet(d, n); renderTree(); ptoChanged(); scnKeep(); } });
-function impAsk(ds) { const c = CELLS.get(ds[0]); globalThis.nameFor?.(impNamed(ds), DS.r, () => c?.focus({ preventScroll: true })); }
+const impNamed = ds => ({ key: "im" + ds[0], kind: OWN_N, when: nmWhen(ds[0], ds[ds.length - 1]), value: IMPD.get(ds[0]) || "", placeholder: OWN_N, max: 60, save: n => { for (const d of ds) impNameSet(d, n); renderTree(); ptoChanged(); scnKeep(); } });
+const impRun = i => { const n = IMPD.get(i), same = k => impOwn(k) && IMPD.get(k) === n; let a = i, b = i; while (same(a - 1)) a--; while (same(b + 1)) b++; return range(a, b); };   // side by side under one name, they are named as one
+const dsBack = i => () => (TLON ? $("tl-view") : YRON ? $("yr-v") : CELLS.get(i))?.focus({ preventScroll: true });
 $("dsmenu").addEventListener("click", ev => { const b = ev.target.closest("[data-s]"); if (!b || b.getAttribute("aria-disabled") === "true") return; const k = b.dataset.s === "imp" && b.getAttribute("aria-checked") === "true" ? "unimp" : b.dataset.s, i = DS.i, days = DS.days;
   if (k === "hrs") { dsShut(false); return hrPopOpen(i, HR_HELD); }
-  if (k === "nm") { const x = DS.nm[+b.dataset.j]; dsShut(false); return nameFor(x, DS.at, () => (TLON ? $("tl-view") : YRON ? $("yr-v") : CELLS.get(i))?.focus({ preventScroll: true })); }
+  if (k === "nm") { const x = DS.nm[+b.dataset.j]; dsShut(false); return nameFor(x, DS.at, dsBack(i)); }
   if (k === "sel") { SELMODE = !SELMODE; if (SELMODE) SELD.add(i); else SELD.clear(); dsShut(false); return selDraw(); }
   const ask = k === "imp" ? days.filter(d => pickable(d) && impCan(d) && !impEvs(d).length) : [];
-  dsShut(true); selDay = i; HLB = null; dsApply(k, days); if (ask.length) impAsk(ask); SELA = i; LASTI = i; BR = null; });
+  dsShut(true); selDay = i; HLB = null; dsApply(k, days); SELA = i; LASTI = i; BR = null; if (ask.length) nameFor(impNamed(ask), DS.at, dsBack(i)); });
 $("dsmenu").addEventListener("keydown", ev => { const l = [...$("dsmenu").querySelectorAll("[data-s]")].filter(b => !b.hidden), x = l.indexOf(document.activeElement);
   if (ev.key === "Escape") { ev.preventDefault(); ev.stopPropagation(); dsShut(true); }
   else if (ev.key === "ArrowDown" || ev.key === "ArrowUp") { ev.preventDefault(); l[(x + (ev.key === "ArrowDown" ? 1 : l.length - 1)) % l.length].focus(); } });
@@ -1781,9 +1782,9 @@ const nmPers = (p, i) => ({ key: "p" + p.id, kind: "Reminder", when: monDay(i), 
 const nmBlk = r => ({ key: "b" + r.a + r.b, kind: "Blackout", when: nmWhen(mandIdx(r.a), mandIdx(r.b)), value: ["Break", "Blackout"].includes(r.name) ? "" : r.name, placeholder: "Blackout", max: 24,
   save: v => { r.name = v || "Blackout"; schedChanged(); scnKeep(); } });
 const nmPre = r => ({ key: "r" + r.a, kind: "Pre-approved PTO", when: nmWhen(r.a, r.b), value: PRENAME.get(r.a) || "", placeholder: PRE_T, max: 40, save: v => { if (v) PRENAME.set(r.a, v); else PRENAME.delete(r.a); ptoChanged(); scnKeep(); } });
-function namesAt(i) { const out = [], p = persAt(i), x = segments().find(s => i >= s.a && i <= s.b), r = S.mand.list.find(r => mandOk(r) && i >= mandIdx(r.a) && i <= mandIdx(r.b)), q = PRE.has(i) && preRuns().find(r => r.days.includes(i));
-  const b = x && nmBreak([x]); if (b && !(p && !b.value && cardTitle(x).full === (p.named ? p.name : "Reminder"))) out.push(b);   // a break that goes by its reminder's name alone has one name to change
-  if (p) out.push(nmPers(p, i)); if (r) out.push(nmBlk(r)); if (q) out.push(nmPre(q)); return out; }
+function namesAt(i) { const out = [], p = persAt(i), o = impOwn(i), x = segments().find(s => i >= s.a && i <= s.b), r = S.mand.list.find(r => mandOk(r) && i >= mandIdx(r.a) && i <= mandIdx(r.b)), q = PRE.has(i) && preRuns().find(r => r.days.includes(i));
+  const b = x && nmBreak([x]); if (b && !(p && !b.value && cardTitle(x).full === (p.named ? p.name : "Reminder")) && !(o && !b.value && cardTitle(x).full === o.n)) out.push(b);   // a break that goes by its reminder's name alone, or its Important Day's, has one name to change
+  if (p) out.push(nmPers(p, i)); if (o) out.push(impNamed(impRun(i))); if (r) out.push(nmBlk(r)); if (q) out.push(nmPre(q)); return out; }
 const nameFor = (x, at, back) => nameEdit({ at, title: `Rename ${x.kind}, ${x.when}`, value: x.value, placeholder: x.placeholder, max: x.max, save: x.save, back });
 // A card's pencil, in the space after the title, so that nothing moves: there while the card is pointed at or in focus, always on a touch screen. A right click on the card is the same
 function namePen(card, w, x, name) { const b = document.createElement("button"), go = () => nameFor(x, w.querySelector(".ttl"), () => { const c = [...document.querySelectorAll(".sugs .bk")].find(c => c.dataset.a === card.dataset.a); (c?.querySelector(".pen") || c?.querySelector(".ttl"))?.focus({ preventScroll: true }); });
@@ -2113,7 +2114,7 @@ function pfLines() { const out = Object.assign([], { imps: 0 }), cards = [...doc
 function pfLine(x) { const c = document.createElement("div"), w = document.createElement("div"), t = cardTo(x.n), when = x.a === x.b ? `${DAYNAMES[dateOf(x.a).getDay()].slice(0, 3)}, ${monDay(x.a)}` : rng(x.a, x.b, monDay), word = x.k === "imp" ? "Important" : "Blackout";
   c.className = "bk slim " + x.k; c.dataset.a = x.a; c.dataset.b = x.b; c.setAttribute("role", "group"); c.setAttribute("aria-label", `${x.n}, ${when}, ${word}`); w.className = "bkw"; t.title = `${x.n}, ${when}`;
   { const s = document.createElement("span"); s.textContent = x.n; t.replaceChildren(s); } for (const [k, v] of [["bkn", when], ["bks", word]]) { const s = document.createElement("span"); s.className = k; s.textContent = v; w.append(s); } w.prepend(t); c.append(w);
-  if (x.r) namePen(c, w, nmBlk(x.r), x.n);
+  if (x.r) namePen(c, w, nmBlk(x.r), x.n); else if (x.k === "imp" && impOwn(x.a)?.n === x.n) namePen(c, w, impNamed(impRun(x.a)), x.n);
   c.addEventListener("click", () => { if (getSelection().isCollapsed) hlTo(x.a, x.b, x.a); }); return c; }
 function pfPaint() { document.querySelectorAll(".sugs :is(.slim, .pfnote)").forEach(e => e.remove());
   const cards = [...document.querySelectorAll(".sugs > .bk, .sugs > .partrow")], n = Object.fromEntries(PFK.map(([k]) => [k, 0])), view = [SCN.cur, ...YF.sug, floorI(), EN].join(), now = new Set(), keys = c => c.dataset.a === undefined ? ["part" + c.textContent] : range(+c.dataset.a, +c.dataset.b).flatMap(i => [PTO.has(i) && "p" + i, holAt(i) && "h" + i, at(i).some(e => e.pers) && "r" + i].filter(Boolean));

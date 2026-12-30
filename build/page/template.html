@@ -680,7 +680,7 @@ body.mo2 #year { grid-template-columns: repeat(auto-fill, minmax(min(100%, max(v
   body.xp .lbl .ln { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 11px; line-height: 1.2; overflow-wrap: anywhere; }
   body.xp .lbl .ln + .ln { -webkit-line-clamp: 1; }
   body.xp .month { container: mo / inline-size; }   /* PTO-434 (Lief, chat 94): a month narrower than 600px (three across) keeps a cell's first name, two lines at most, so no name is cut mid-line */
-  @container mo (max-width: 600px) { body.xp .lbl .ln + .ln { display: none; } body.xp .day:has(.mon) .lbl .ln { -webkit-line-clamp: 1; } }   /* a day of the next or last month carries its month's name on a line of its own: one line of name */
+  @container mo (max-width: 600px) { body.xp .lbl .ln { letter-spacing: -.25px; } body.xp .lbl .ln + .ln { display: none; } body.xp .day:has(.mon) .lbl .ln { -webkit-line-clamp: 1; } }   /* a day of the next or last month carries its month's name on a line of its own: one line of name */
   body.xp .lbl .more { font-weight: 700; font-size: 10px; color: var(--focus); }
   body.xp .day.legal .lbl .more, body.xp .day.pto .lbl .more { color: inherit; }
 }
