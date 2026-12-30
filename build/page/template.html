@@ -511,7 +511,7 @@ div[data-lastpass-root], div[data-lastpass-icon-root] { display: none !important
   .ltabs button[aria-selected="true"] { border-color: var(--field); background: var(--pick); font-weight: 700; }
   .pane { display: flex; flex-direction: column; gap: 14px; }
   .pane > .search[data-g="events"] { box-shadow: 0 -8px 0 0 var(--bg); }   /* hides what scrolls in the pane's 8px over the pinned search */
-  .ltabs [data-t="cal"], .left[data-tab="max"] > .pane:not([data-p="max"]), .left[data-tab="events"] > .pane:not([data-p="events"]) { display: none; }
+  .ltabs [data-t="cal"], .left:not([data-tab="events"]) > .pane:not([data-p="max"]), .left[data-tab="events"] > .pane:not([data-p="events"]) { display: none; }
   #legal, .sugs, .sel-list { max-height: none; overflow: visible; padding-right: 0; }
   .sel-list h4 { top: 37px; }   /* under the tabs, which are the pane's sticky head now */
   /* PTO-321 (Lief, chat 68): PTO Days stays at the top of the PTO Maxxer tab; Auto Maxxer and PTO Maxxer scroll under it */
@@ -733,12 +733,12 @@ body.mo2 #year { grid-template-columns: repeat(auto-fill, minmax(min(100%, max(v
 .lg.pers { background: var(--surface); border: 2px solid var(--c-personal); }
 /* PTO-095: accrual (the Accruals fold in PTO Days since PTO-281), and paydays on the calendar */
 /* PTO-020, PTO-132: the Starting Date panel, and the balance on that date in PTO Days */
-/* PTO-338 (Lief, chat 76): Blackout Dates (Special PTO until v1.0.a). A line a break: name, first day, last day, x, then Not Working or Working */
+/* PTO-338 (Lief, chat 76): Blackout Dates (Special PTO until v1.0.a). A line a break: name, first day, last day, Off Work or At Work, x */
 .mlist { margin-top: 4px; } .mlist .mrow { flex-wrap: wrap; row-gap: 4px; margin-top: 10px; } .mlist .mrow .mname { flex: 1 0 100%; }   /* PTO-473 (Lief, chat 96): the name has a line of its own, its dates under it */
 .mlist .mrow { border: 1px solid var(--leave); border-radius: var(--r); padding: 6px; }   /* PTO-473 (Lief, chat 96): an outline holds a break's fields together (a line at the left until v2.0.54) */ .mlist .mrow.pre { border-color: var(--pre); } .mlist .mrow.wrk { border-style: dashed; }
-.mlist .ontog { display: flex; flex: 1 0 100%; box-sizing: border-box; height: 28px; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; } .mlist .ontog button { white-space: nowrap; }   /* PTO-646: Not Working or Working: row 12's box in two equal halves (PTO-464), under the dates */
-#pre-err.note { color: var(--ink); } .mlist .mpto { margin-left: auto; align-self: center; font-size: 12px; line-height: 28px; font-weight: 700; color: var(--ink); white-space: nowrap; } .mlist .mdel, .mlist .mgo { margin-left: auto; } .mlist .mpto + .mdel { margin-left: 0; }
-.mlist .mdel { flex: none; width: 28px; padding: 2px 0; text-align: center; } .mlist .mgo { flex: none; width: 28px; padding: 0; border: 0; background: none; font: 700 12px/28px var(--f-body); color: var(--focus); cursor: pointer; } .mlist .mgo:hover:not(:disabled) { text-decoration: underline; } .mlist .mgo:disabled { color: var(--muted); cursor: not-allowed; }
+.mlist .mkind { flex: 1 1 0; min-width: 0; box-sizing: border-box; height: 28px; padding: 0; border: 1px solid var(--leave); border-radius: var(--r); background: color-mix(in srgb, var(--leave) 30%, var(--surface)); color: var(--ink); font: 600 12px/1 var(--f-body); white-space: nowrap; cursor: pointer; } .mlist .mkind.wrk { border-style: dashed; background: var(--surface); } .mlist .mkind.pre { border-color: var(--pre); background: color-mix(in srgb, var(--pre) 38%, var(--surface)); } .mlist .mkind:hover { border-color: var(--ink); }   /* PTO-646: Off Work or At Work, in the day's look on the calendar: filled is off, dashed is worked */
+#pre-err.note { color: var(--ink); }
+.mlist .mdel { flex: none; width: 26px; padding: 2px 0; text-align: center; } .mlist .mgo { flex: none; width: 26px; padding: 0; border: 0; background: none; font: 700 12px/28px var(--f-body); color: var(--focus); cursor: pointer; } .mlist .mgo:hover:not(:disabled) { text-decoration: underline; } .mlist .mgo:disabled { color: var(--muted); cursor: not-allowed; }
 /* PTO-050 (Lief, chat 88): a part day: the pre-approved day's mark in the PTO ink, its hours where PTO reads; and its row in PTO Maxxer */
 .lg.part, .day.part { background: color-mix(in srgb, var(--pto) 16%, var(--surface)); border: 2px solid var(--pto); --bw: 2px; } .day.part .n { color: var(--ink); }
 .day.part::after { content: attr(data-h); position: absolute; right: 3px; top: 3px; font-family: var(--f-data); font-size: 9px; font-weight: 700; color: var(--ink); }
@@ -997,7 +997,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .hsg { min-height: 28px; padding: 0; border: none; background: none; color: var(--focus); font-size: 14px; font-weight: 600; cursor: pointer; } .hsg:hover { text-decoration: underline; } #hs-l .hsg { margin: 0 10px 6px; text-align: left; }
 .hslit { outline: 3px solid var(--focus) !important; outline-offset: 2px; border-radius: 6px; } .drop.hslit { outline: none !important; box-shadow: 0 0 0 1px var(--focus), inset 1px -1px 0 0 var(--focus), inset -1px 0 0 0 var(--focus) !important; clip-path: inset(0 -3px -3px -3px); } body:has(.drop.hslit) #tabo path { stroke-width: 4px; }   /* a submenu: its own blue edge, heavier */
 .keypop { width: min(340px, calc(100vw - 32px)); box-sizing: border-box; overflow-y: auto; } .lmk { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
-.lmk dl { display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 8px 10px; align-items: center; margin: 8px 0 0; font-size: 13px; line-height: 1.3; color: var(--muted); } .lmk dt { display: flex; justify-content: center; } .lmk dd { margin: 0; } body.basic .lmk .adv { display: none; }
+.lmk dl { display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 8px 10px; align-items: center; margin: 8px 0 0; font-size: 13px; line-height: 1.3; color: var(--muted); } .lmk dt { display: flex; justify-content: center; } .lmk dd { margin: 0; } body.basic .lmk .adv { display: none; } @media (max-width: 900px) { .lmk dl { row-gap: 4px; } .keypop .legend { row-gap: 4px; } }   /* open by default (Lief, 12/30/2026): the whole key fits a phone */
 .lmk .m1 { padding: 1px 8px; background: var(--pick); color: var(--ink); font: 600 10px var(--f-data); white-space: nowrap; } .lmk .m2 { font-weight: 700; color: var(--ink); } .lmk .m3 { width: 18px; height: 18px; border: 2px solid var(--sel); border-radius: 4px; } .lmk dt .i { width: 15px; height: 15px; color: var(--c-common); }
 .lmk .m4 { width: 11px; height: 15px; background: var(--ink); clip-path: polygon(62% 0, 0 58%, 40% 58%, 31% 100%, 100% 38%, 58% 38%); } .lmk .m5 { display: flex; gap: 3px; } .lmk .m5 i { width: 13px; height: 22px; background: color-mix(in srgb, var(--streak) 36%, var(--surface)); clip-path: polygon(0 0, 60% 0, 100% 50%, 60% 100%, 0 100%, 40% 50%); } .lmk .m5 i + i { background: color-mix(in srgb, var(--ink) 20%, var(--surface)); }
 .plan h4 { font-size: 13px; font-weight: 700; color: var(--ink); margin: 12px 0 4px; } .plan li { margin-bottom: 3px; }   /* PTO-628 */
@@ -1416,7 +1416,7 @@ body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.
 #st-in, #en-in, #rn-in { width: calc(9ch + 12px); padding: 0 4px; text-align: center; }
 #pers-date { width: calc(5ch + 20px); padding-left: 8px; padding-right: 4px; } #pers-name { padding-left: 9px; padding-right: 9px; }
 
-.mlist .mrow .mname { padding-left: 7px; padding-right: 7px; } .mlist .mrow :is(.mdate, .mnum) { width: calc(8ch + 12px); padding-left: 2px; padding-right: 2px; }
+.mlist .mrow .mname { padding-left: 7px; padding-right: 7px; } .mlist .mrow :is(.mdate, .mnum) { width: calc(8ch + 4px); padding-left: 0; padding-right: 0; }
 #p-special .mpills { margin-top: 2px; } #p-special .mlist { margin-top: 10px; } #p-pers .padd { margin-top: 2px; }
 /* PTO-406 (Lief, chat 87): the masthead's controls one height (38px, the icon pair's) and one outline (1px --field, radius --r): Country,
    Compare and the icon pair. Was 33px fields in --field at 4px beside 38px buttons in --line at 6px. */
@@ -1588,7 +1588,7 @@ body.basic:not(.multi) #yr-nm { display: none; } body.basic:not(.multi) .yr .tlh
         <details name="help"><summary>Plan the year I start a job</summary><div><p>Choose Custom Range in Year and type your first day. Then turn on Prorate PTO in PTO Year.</p><p><button type="button" class="hll" data-go="Year">Take Me There</button></p></div></details>
         <details name="help"><summary>Set up a 9/80 or a rotating shift</summary><div><p>Pick the pattern in Shifts. On a 9/80 or 2-2-3, the arrows beside Reset swap the two weeks. On the others, <span class="ms">click</span><span class="fg">tap</span> your first day on.</p><p><button type="button" class="hll" data-go="Shifts">Take Me There</button></p></div></details>
         <details name="help"><summary>Add a plant shutdown or a school break</summary><div><p>In Blackout, enter its dates. It counts as time off and costs no PTO.</p><p><button type="button" class="hll" data-go="Blackout">Take Me There</button></p></div></details>
-        <details name="help"><summary>Block dates when no PTO is allowed</summary><div><p>In Blackout, enter the dates and <span class="ms">click</span><span class="fg">tap</span> Working. You work and accrue PTO as usual, and Auto Maxxer plans around them.</p><p><button type="button" class="hll" data-go="Blackout">Take Me There</button></p></div></details>
+        <details name="help"><summary>Block dates when no PTO is allowed</summary><div><p>In Blackout, enter the dates and <span class="ms">click</span><span class="fg">tap</span> Off Work, so that it reads At Work. You work and accrue PTO as usual, and Auto Maxxer plans around them.</p><p><button type="button" class="hll" data-go="Blackout">Take Me There</button></p></div></details>
         <details name="help"><summary>Enter PTO that is already approved</summary><div><p><span class="ms">Click</span><span class="fg">Tap</span> each day on the Calendar. The days come off your balance, and Auto Maxxer leaves them alone. HR Request lists them with your other PTO.</p><p><button type="button" class="hll" data-go="Calendar">Take Me There</button></p></div></details>
         <details name="help"><summary>Mark a day my company gives off</summary><div><p><span class="ms">Right-click</span><span class="fg">Press and hold</span> the day on the calendar and choose Company Holiday.</p><p><button type="button" class="hll" data-go="Calendar">Take Me There</button></p></div></details>
         <details name="help"><summary>Add my state&rsquo;s holidays</summary><div><p>Type your state under Company Holidays. Clear it to take them out.</p><p><button type="button" class="hll" data-go="State / Province">Take Me There</button></p></div></details>
@@ -1853,15 +1853,15 @@ body.basic:not(.multi) #yr-nm { display: none; } body.basic:not(.multi) .yr .tlh
             <span id="lg-part" hidden><i class="lg part"></i>Part-Day PTO</span>
             <span id="lg-useby" hidden><i class="lg ubk">3 expire</i>Last day for carryover, some not used</span>
             <span id="lg-pre" hidden><i class="lg pre"></i>Pre-approved PTO</span>
-            <span><i class="lg leave"></i>Blackout, Not Working</span>
-            <span id="lg-wrk" hidden><i class="lg wrk"></i>Blackout, Working</span>
+            <span><i class="lg leave"></i>Blackout, Off Work</span>
+            <span id="lg-wrk" hidden><i class="lg wrk"></i>Blackout, At Work</span>
             <span><i class="lg legal"></i>Holiday</span>
             <span><i class="lg pers"></i>Reminder</span>
             <span><i class="lg str"></i>Break</span>
             <span><i class="lg str free"></i>Break, No PTO</span>
             <span id="lg-pay"><span class="pbag"><svg class="i" aria-hidden="true"><use href="#i-moneybag"/></svg></span>Payday</span>
           </div>
-          <details class="lmk" id="lmk"><summary>Other Marks</summary><dl><dt><span class="m1">8 left</span></dt><dd>PTO days you have left on that payday</dd><dt><span class="m2">4 days</span></dt><dd>How long the break is</dd><dt><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg></dt><dd>An event, such as Valentine&rsquo;s Day or a full moon</dd><dt><span class="m3"></span></dt><dd>The selected day</dd><dt class="adv"><span class="m4"></span></dt><dd class="adv">Placed by Auto Maxxer</dd><dt class="adv"><span class="m5"><i></i><i></i></span></dt><dd class="adv">Adds workdays to a break; a gray arrow needs more PTO than you have left</dd></dl></details>   <!-- PTO-299 (Lief, 12/28/2026) -->
+          <details class="lmk" id="lmk" open><summary>Other Marks</summary><dl><dt><span class="m1">8 left</span></dt><dd>PTO days you have left on that payday</dd><dt><span class="m2">4 days</span></dt><dd>How long the break is</dd><dt><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg></dt><dd>An event, such as Valentine&rsquo;s Day or a full moon</dd><dt><span class="m3"></span></dt><dd>The selected day</dd><dt class="adv"><span class="m4"></span></dt><dd class="adv">Placed by Auto Maxxer</dd><dt class="adv"><span class="m5"><i></i><i></i></span></dt><dd class="adv">Adds workdays to a break; a gray arrow needs more PTO than you have left</dd></dl></details>   <!-- PTO-299 (Lief, 12/28/2026) -->
         </div>
         <div class="kfr"><button class="cmpb" id="art-b" type="button" aria-haspopup="dialog" aria-controls="artv" title="The theme's whole picture at full strength; click it or press Esc to close">Image</button><button class="cmpb" id="key-b" type="button" aria-expanded="false" aria-controls="keypop" title="Calendar Legend">Legend</button></div>
       </div>

@@ -246,8 +246,8 @@ const mandOk = r => { const a = mandIdx(r.a), b = mandIdx(r.b); return a !== nul
 // card reaches into or across one, and a holiday or reminder inside one anchors no card. A short one
 // (a shutdown week, a spring break) is ordinary days off. MANDLONG holds the days of the long ones.
 const MAND = new Map(), MANDLONG = new Set();
-// PTO-646 (Lief, 12/28/2026): a Blackout row is Not Working, as above, or Working (r.w): its workdays stay workdays, so PTO accrues on them and no break holds or
-// crosses them, and no PTO of any kind goes there. WRK holds the dates of those rows; its days off by the schedule or a holiday stay days off, and a Not Working row over the same dates wins (wrkAt).
+// PTO-646 (Lief, 12/28/2026): a Blackout row is Off Work, as above, or At Work (r.w; Not Working and Working until v2.2.f): its workdays stay workdays, so PTO accrues on them and no break holds or
+// crosses them, and no PTO of any kind goes there. WRK holds the dates of those rows; its days off by the schedule or a holiday stay days off, and an Off Work row over the same dates wins (wrkAt).
 const WRK = new Map(), mandOff = r => !r.w && mandOk(r), wrkAt = i => WRK.has(i) && !dayOff(i);
 function mandBuild() {
   MAND.clear(); MANDLONG.clear(); WRK.clear();
@@ -610,7 +610,7 @@ function renderInputs() {
     ri.title = `${S.hrs.on ? "Hours" : "Days"} earned on each payday in ${pyName(y)}. Type your own rate to change it`; }
   // PTO-443 (Lief, chat 93): the words beside a rate that Blackout Dates raise
   { const un = S.hrs.on ? dayLen() : 1, r3 = v => Math.round(v * un * 1000) / 1000;
-    for (const y of live) { const m = $("acr-sus" + y); m.hidden = !RR[y].off; m.textContent = RR[y].off ? "Blackout accrues no PTO" : ""; m.title = RR[y].off ? `No PTO accrues on the ${plural(RR[y].off, "workday")} of your Blackout in ${pyName(y)} marked Not Working, so the other paydays bring ${r3(rate(y))} each in place of ${r3(rate(y, RR[y].n))} and the year still brings all of it. A pay period partly blacked out brings its share.` : ""; } }
+    for (const y of live) { const m = $("acr-sus" + y); m.hidden = !RR[y].off; m.textContent = RR[y].off ? "Blackout accrues no PTO" : ""; m.title = RR[y].off ? `No PTO accrues on the ${plural(RR[y].off, "workday")} of your Blackout in ${pyName(y)} marked Off Work, so the other paydays bring ${r3(rate(y))} each in place of ${r3(rate(y, RR[y].n))} and the year still brings all of it. A pay period partly blacked out brings its share.` : ""; } }
 }
 
 // ---------- schedule + bank holidays ----------
@@ -990,6 +990,7 @@ let goPane = () => {};
   let aim = null, aimT = 0, raf = 0;
   const at = t => LEFT.querySelector(`.pane[data-p="${t}"]`) || LEFT;   // from 901px the tab's pane scrolls, under the tabs' own box (PTO-626)
   const setTab = (t, focus) => {
+    if (t === "cal" && !NARROW.matches) t = "max";   // a wide window has no Calendar pane
     const from = LEFT.dataset.tab; if (from === t) return;
     top[from] = at(from).scrollTop; LEFT.dataset.tab = t;
     TABS.forEach(b => { const on = b.dataset.t === t; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
@@ -1002,11 +1003,13 @@ let goPane = () => {};
   const pick = (t, focus) => { setTab(t, focus); if (NARROW.matches) slide(t, true); };
   goPane = (t, now) => { setTab(t); if (NARROW.matches) slide(t, !now); };
   DESK.addEventListener("scroll", () => { if (!NARROW.matches) return; cancelAnimationFrame(raf); raf = requestAnimationFrame(() => {
-    const t = PANES[Math.round(DESK.scrollLeft / DESK.clientWidth)];
+    if (!NARROW.matches) return; const t = PANES[Math.round(DESK.scrollLeft / DESK.clientWidth)];
     if (aim) { if (t === aim) aim = null; return; }
     if (t) setTab(t); }); }, { passive: true });
-  addEventListener("resize", () => { if (NARROW.matches) slide(LEFT.dataset.tab, false); });
-  NARROW.addEventListener("change", () => { if (NARROW.matches) slide(LEFT.dataset.tab, false); else if (LEFT.dataset.tab === "cal") setTab("max"); });   // PTO-388: the page's first tab
+  // From narrow to wide, Calendar gives way to the page's first tab (PTO-388). On both events: Chrome sends no "change" where a script has read NARROW.matches after the new width and before
+  // its own report, as the resize handlers here do when the page is in a frame that its host widens (the preview's side panel to full screen; Lief, 12/30/2026: Planner and Events both showed)
+  const fit = () => { if (NARROW.matches) slide(LEFT.dataset.tab, false); else if (LEFT.dataset.tab === "cal") setTab("max"); };
+  addEventListener("resize", fit); NARROW.addEventListener("change", fit);
   const shown = () => TABS.filter(b => getComputedStyle(b).display !== "none");
   TABS.forEach(b => {
     b.addEventListener("click", () => pick(b.dataset.t));
@@ -1088,7 +1091,7 @@ function catRow(level, key, label, color, lit, onReset, all, sc) {
     finally { BULK = false; } });
   return r;
 }
-const ST_WORD = (t, e) => t === 1 ? "Holiday" : t === T_MAJOR ? e && evHeld(e) ? "PTO" : "Important" : t === T_ON ? "Calendar" : "Off";   // PTO-633: Important, an On Planner event with no PTO on it: it names the break it is in. The states, his words (PTO-376, Lief, chat 80; the third reads PTO since PTO-594, chat 113; Planner from PTO-479, chat 97)
+const ST_WORD = (t, e) => t === 1 ? "Holiday" : t === T_MAJOR ? e && evHeld(e) ? "Planner" : "Important" : t === T_ON ? "Calendar" : "Off";   // PTO-633: Important, an On Planner event with no PTO on it: it names the break it is in. The states, his words (PTO-376, Lief, chat 80; the word at Major with PTO is Planner again, Lief, 12/30/2026; PTO from PTO-594, chat 113; Planner from PTO-479, chat 97)
 const setEv = (e, v) => { if (!BULK) cycDrop(e); if (STD.size) stDrop(e.id); v === e.t0 ? EVS.delete(e.id) : EVS.set(e.id, v); };   // a change by hand: see cycDrop
 
 // Lief, chat 38: stepping an event to Major requests PTO on each of its dates that is a workday; leaving Major (a step, None,
@@ -1126,7 +1129,7 @@ const evHeld = e => { const id = e instanceof Ent ? e.id : e.bank ? "b" + e.bank
 // Off, Calendar, Off: no Maxxer, no Holiday. The day is the one open in Day details, which is also the marked row's day in a list.
 const holHeld = (i, e) => i !== null && (!!bankAt(i) || (OFFEV.has(i) && OFFEV.get(i).id !== e.id));
 // PTO-382: the day is the row's own in the Event Catalog, the open day in Day details.
-const stepsOf = (e, at = selDay) => NO_MAJOR.has(topOf(e.home)) || holHeld(at, e) ? "Off, Calendar" : "Off, Calendar, Important, PTO, Holiday";
+const stepsOf = (e, at = selDay) => NO_MAJOR.has(topOf(e.home)) || holHeld(at, e) ? "Off, Calendar" : "Off, Calendar, Important, Planner, Holiday";
 function stepEv(e, days, at = selDay) { const t = e.tier, major = !NO_MAJOR.has(topOf(e.home)) && !holHeld(at, e);
   if (t === T_MAJOR && evAtRest(e.id)) { let n = 0; for (const i of DAYS_OF.get(e.id) || []) if (days(i) && anchorTake(i, "e", e.id)) n++; if (n) return T_MAJOR; }   // E5: On Planner with no PTO day reads On Calendar; the next step takes the day
   const v = t >= T_OFF ? T_ON : t === T_ON ? (major ? T_MAJOR : T_OFF) : t === T_MAJOR && major ? T_OFFICIAL : T_OFF;
@@ -1169,7 +1172,7 @@ function evList(el, level, key, rows0, empty, stf) {
     if (cut && x++ === cut) { html += `<hr class="cut">`; if (!bar) { html += stBar(); bar = true; } }
     // PTO-382 (Lief, chat 80): a row as a Day details row: the icon in a slot of its own before the text, the state pill, the
     // new-tab mark right of it; a click anywhere on the row steps it (the mark opens its page) and moves the calendar to the day.
-    const cur = selDay === i && CUR === keyOf(e), ic = iconFor(e), l = linkOf(e), steps = e instanceof Ent ? stepsOf(e, i) : "Off, Calendar, Important, PTO, Holiday";
+    const cur = selDay === i && CUR === keyOf(e), ic = iconFor(e), l = linkOf(e), steps = e instanceof Ent ? stepsOf(e, i) : "Off, Calendar, Important, Planner, Holiday";
     // PTO-382 (Lief, chat 81): the date without its year (chat 82: no color dot); the hover text is the row's tags only (place, source, solemn).
     const tg = [e.plF || placeOf(e), e.src && e.src.tag, e.solemn ? "Solemn day" : ""].filter(Boolean).join(" \u00b7 ");
     html += `<div class="row t${t}${cur ? " cur" : ""}" data-i="${i}" data-k="${keyOf(e)}"${tg ? ` title="${esc(tg)}"` : ""}><span class="ic">${ic ? svgIcon(ic) : ""}</span><span class="dt">${monDay(i)}</span><span class="en">${esc(e.n)}</span>${solTag(e)}${srcOnly(e)}<button type="button" class="stw" title="Click to step: ${steps}">${ST_WORD(t, e)}</button>${l ? extLink(l, e.n) : `<span class="ext"></span>`}</div>`;
@@ -1513,11 +1516,11 @@ function refreshYear() {
     { const v = [...new Set(ev.map(iconFor).filter(Boolean))].slice(0, 2).map(svgIcon).join(""); if (btn._i !== v) { btn._i = v; btn._ics.innerHTML = v; } }
     { const v = tops.slice(0, 5).map(t => `<i style="--c:var(${TOPC[t]})"></i>`).join(""); if (btn._d !== v) { btn._d = v; btn._dots.innerHTML = v; } }
     { const v = streakFirst.has(i) ? streakFirst.get(i) + "d" : ""; if (btn._b !== v) { btn._b = v; btn.children[2].textContent = v; } }
-    const state = PTO.has(i) ? "PTO" : pt ? "part-day PTO" : PRE.has(i) ? "pre-approved PTO" : bk ? "Holiday" : MAND.has(i) ? "Blackout, not working" : dayOff(i) ? "day off" : wk ? "Blackout, working" : "workday";
+    const state = PTO.has(i) ? "PTO" : pt ? "part-day PTO" : PRE.has(i) ? "pre-approved PTO" : bk ? "Holiday" : MAND.has(i) ? "Blackout, off work" : dayOff(i) ? "day off" : wk ? "Blackout, at work" : "workday";
     const nm = btn._ghost || btn.querySelector(".mon") ? `${dateOf(i).getDate()} ${MSH[dateOf(i).getMonth()]} ${yearOf(i)}` : dy(i);   // PTO-023 (A6): a greyed day reads "31 DEC": its name leads the same way
     btn.setAttribute("aria-label", `${nm}, ${state}${ev.length ? `, ${ev.length} on calendar` : ""}${(ptNote + ubNote + acNote).replace(/\n/g, ", ")}`);
     btn.setAttribute("aria-pressed", PTO.has(i));
-    if (MP) btn.removeAttribute("title"); else btn.title = `${dy(i)}${wk ? "\nBlackout: Working" : ""}${ptNote}${ubNote}${as && !btn._ghost ? asNote : acNote}${ev.length ? "\n" + ev.slice(0, 6).map(e => "• " + e.n).join("\n") + (ev.length > 6 ? `\n+${ev.length - 6} more` : "") : ""}`;
+    if (MP) btn.removeAttribute("title"); else btn.title = `${dy(i)}${wk ? "\nBlackout: At Work" : ""}${ptNote}${ubNote}${as && !btn._ghost ? asNote : acNote}${ev.length ? "\n" + ev.slice(0, 6).map(e => "• " + e.n).join("\n") + (ev.length > 6 ? `\n+${ev.length - 6} more` : "") : ""}`;
   }
   MONTHS.forEach((M, x) => { let n = 0; for (let d = 0; d < M.len; d++) n += dayFrac(M.start + d); const mm = $("mm" + x); if (mm) mm.textContent = n ? `${nd(n)} PTO` : ""; });
   $("lg-useby").hidden = ![...UB.values()].some(b => b.lost > 0); $("lg-ov").hidden = !document.querySelector("#year .day.ov"); $("lg-pre").hidden = !PRE.size; $("lg-wrk").hidden = ![...WRK.keys()].some(wrkAt); $("lg-part").hidden = !PART.size && !S.hrs.on;
@@ -2762,7 +2765,7 @@ const tlBand = (D, j, many, vw) => { const tip = tlTip(D, TL.r);
     + tlFig(D, TL.r) + `</div></div>`; };
 // beside the selector line, at its foot over the day's kind (PTO-601, Lief, chat 115; at its top from PTO-454 until v2.1.44): the length of the break the day is in, and the PTO left that day (PTO-440)
 // PTO-538 (Lief, chat 106): a second line names what the day is for that plan, and a reminder on it
-const tlKind = (D, i) => { const c = D.cls.get(i); return ({ p: "PTO", e: "Pre-approved PTO", h: "Holiday", l: "Blackout, Not Working", o: "Day Off" }[c] || (D.wk.has(i) ? "Blackout, Working" : D.fr.has(i) ? "Part-day PTO" : "Work Day")) + (D.marks.get(i)?.l.some(x => x.cls === "pers") ? " · Reminder" : ""); };
+const tlKind = (D, i) => { const c = D.cls.get(i); return ({ p: "PTO", e: "Pre-approved PTO", h: "Holiday", l: "Blackout, Off Work", o: "Day Off" }[c] || (D.wk.has(i) ? "Blackout, At Work" : D.fr.has(i) ? "Part-day PTO" : "Work Day")) + (D.marks.get(i)?.l.some(x => x.cls === "pers") ? " · Reminder" : ""); };
 const tlTag = (D, i) => { const x = D.brk.find(x => i >= x.a && i <= x.b), l = tlLeft(D, i), n = D.show(l); return (x ? `<b>${x.n}</b> Day Break · ` : "") + `<b>${n}</b> PTO ${D.hrs ? "Hour" : "Day"}${+n === 1 ? "" : "s"} Left`; };
 // the figures of several plans stand in columns: each part takes the width of its widest
 function tlEven(c) { const all = q => [...c.querySelectorAll(".tlp")].map(p => p.querySelector(q)).filter(Boolean), even = es => { const w = Math.max(0, ...es.map(e => e.getBoundingClientRect().width)); for (const e of es) e.style.minWidth = Math.ceil(w) + "px"; };
@@ -2889,7 +2892,7 @@ function yrDraw() { const ly = tlYears(); if (!ly.includes(YR.y)) YR.y = tlYear(
   // the months fill the pane: 4 columns, 3 or 2 as it narrows; the cells as high as lets the twelve fit, 18px at least (then the pane scrolls), 40px at most
   const w = v.clientWidth - 28, cols = w >= 760 ? 4 : w >= 470 ? 3 : 2, ms = [...Array(12).keys()].filter(m => dayIndex(y, m + 1, 1) > D.y0), rows = Math.ceil(ms.length / cols), h = v.clientHeight - 58,   /* 56px under the months for the floaters (PTO-341) */ ch = Math.max(18, Math.min(40, Math.floor((h - rows * (23 + 16) - (rows - 1) * 12) / (rows * 6)) - 2));
   c.style.setProperty("--yc", cols); c.style.setProperty("--ych", ch + "px");
-  const what = i => { const k = D.cls.get(i), l = [k === "p" ? (D.over(i) ? "PTO, past your balance" : "PTO") : k === "e" ? "Pre-approved PTO" : k === "l" ? "Blackout, Not Working" : k === "o" ? "Day off" : D.wk.has(i) ? "Blackout, Working" : k === "w" && D.fr.has(i) ? "Part-day PTO" : ""];
+  const what = i => { const k = D.cls.get(i), l = [k === "p" ? (D.over(i) ? "PTO, past your balance" : "PTO") : k === "e" ? "Pre-approved PTO" : k === "l" ? "Blackout, Off Work" : k === "o" ? "Day off" : D.wk.has(i) ? "Blackout, At Work" : k === "w" && D.fr.has(i) ? "Part-day PTO" : ""];
     for (const x of D.marks.get(i)?.l || []) if (!l.includes(x.n)) l.push(x.n); const b = D.brk.find(x => i >= x.a && i <= x.b); if (b) l.push(b.title); return l.filter(Boolean).join(" · "); };
   let o = ""; for (const mm of ms) { const a = dayIndex(y, mm, 1), b = dayIndex(y, mm + 1, 1); let g = DAYNAMES.map(d => `<b>${d[0]}</b>`).join("") + "<span></span>".repeat(D.y0 > a + 6 - dowOf(a) && D.y0 < b ? 0 : dowOf(a));
     for (let i = D.y0 > a + 6 - dowOf(a) && D.y0 < b ? D.y0 - dowOf(D.y0) : a; i < b; i++) { if (i < D.y0) { g += "<span></span>"; continue; } const k = D.cls.get(i), cl = { p: "pto", e: "pre", h: "legal", l: "leave", o: "off", w: D.wk.has(i) ? "wrk" : D.fr.has(i) ? "part" : "" }[k], m = D.marks.get(i)?.m, t = what(i), d = dateOf(i);
@@ -3144,7 +3147,7 @@ function planCanvas(ys, o = {}) {
   const pgName = big ? (span === 1 ? `${MNAMES[m0]} ${yr0}` : `${MNAMES[m0]} – ${MNAMES[m0 + span - 1]} ${yr0}`) : `${ys.join(" and ")} PTO Calendar`;
   const lg = [["pto", "PTO"], ["legal", "Holiday"], ["off", "Day Off"]];
   if ([...PART.keys()].some(i => !PTO.has(i) && inShown(i) && onPg(i))) lg.splice(1, 0, ["part", "Part-Day PTO"]);
-  if ([...PRE].some(i => inShown(i) && onPg(i))) lg.push(["pre", "Pre-approved PTO"]); if ([...MAND.keys()].some(i => inShown(i) && onPg(i))) lg.push(["leave", "Blackout, Not Working"]); if ([...WRK.keys()].some(i => wrkAt(i) && inShown(i) && onPg(i))) lg.push(["wrk", "Blackout, Working"]); lg.push(["str", "Break"]);
+  if ([...PRE].some(i => inShown(i) && onPg(i))) lg.push(["pre", "Pre-approved PTO"]); if ([...MAND.keys()].some(i => inShown(i) && onPg(i))) lg.push(["leave", "Blackout, Off Work"]); if ([...WRK.keys()].some(i => wrkAt(i) && inShown(i) && onPg(i))) lg.push(["wrk", "Blackout, At Work"]); lg.push(["str", "Break"]);
   band(0, P + 40 + (big ? 0 : 34) + 30 + 14);
   let y = P + 30;
   txt(pgName, P, y, `700 30px ${FD}`, v("--ink")); if (!BASIC || SCN.on.size > 1) txt(scnName(SCN.cur), W - P, y, `600 18px ${FB}`, v("--muted"), "right");   // PTO-543 (chat 110): the page's months and the plan's name; PTO Maxxer and ptomaxxer.com left the page
@@ -3411,7 +3414,7 @@ function paintPanes() {
   b.addEventListener("click", () => { document.body.classList.toggle("lc"); paintPanes(); });
   for (const e of ["pointerdown", "dblclick", "keydown"]) b.addEventListener(e, ev => ev.stopPropagation());   // the handle sits in the resize gutter
 }
-WIDE.addEventListener("change", paintPanes);
+WIDE.addEventListener("change", paintPanes); { let was = WIDE.matches; addEventListener("resize", () => { if (was !== WIDE.matches) { was = WIDE.matches; paintPanes(); } }); }   // as fit(), over the tabs: "change" alone can be missed
 
 // ---------- adjustable column widths (gutters; in memory only, double-click resets) ----------
 const ROOT = document.documentElement, LIM = { "--lw": [378, 520] }, MIN_CENTER = 420;   // PTO-286: 324 until v0.8.r
@@ -3569,7 +3572,7 @@ $("theme-g").addEventListener("click", ev => { const b = ev.target.closest("butt
     { n: "PTO Year", x: "fiscal start financial renew renews anniversary july october prorate prorated new job hire", a: "For PTO that renews on a day other than January 1, or a year you join partway. It appears in PTO Balance once Custom Range is on in Year.", adv: 1, go: () => $("pro-row").hidden ? yearTo(/Custom Range/) : fold("pro-row") },
     { n: "Your Schedule", x: "work workdays week weekend weekends days off part-time part time four-day", a: "{C} the days you don\u2019t work.", go: () => $("p-sched") },
     { n: "Shifts", x: "9/80 2-2-3 4/4 24/48 48/96 rotation rotating pattern compressed every other friday nurse fire firefighter ems panama pitman swap", a: "Pick the pattern you work. On a 9/80 or 2-2-3, the arrows beside Reset swap the two weeks. On the others, {c} your first day on.", adv: 1, go: () => fold("oshift") },
-    { n: "Blackout", x: "shutdown closure closed plant manufacturing school break teacher teaching spring leave furlough maternity mandatory busy season working", a: "Dates your employer sets. Not Working, such as a plant shutdown, counts as time off and costs no PTO. Working, such as a busy season, allows no PTO, and yours still accrues.", adv: 1, go: () => fold("bof") },
+    { n: "Blackout", x: "shutdown closure closed plant manufacturing school break teacher teaching spring leave furlough maternity mandatory busy season working", a: "Dates your employer sets. Off Work, such as a plant shutdown, counts as time off and costs no PTO. At Work, such as a busy season, allows no PTO, and yours still accrues.", adv: 1, go: () => fold("bof") },
     { n: "Reminders", x: "reminder birthday anniversary personal date wedding event", a: "Type the month and day of a birthday or another date of yours. {C} PTO on it to take the day off.", adv: 1, go: () => fold("ref") },
     { n: "Company Holidays", x: "holiday federal bank core paid employer floating day off list observed", a: "Pick the set closest to your employer\u2019s, then open the year\u2019s list to turn single days on or off. To add another day, {r} it on the calendar and choose Company Holiday.", go: () => $("p-legal") },
     { n: "State / Province", x: "states regional local texas california", a: "Type your state to add its holidays. Clear it to take them out.", adv: 1, go: () => $("stbox") },
@@ -3771,16 +3774,15 @@ function renderPre() { const bo = S.mand.list.length > 0 || PRE.size > 0; foldSa
   const field = (cls, label, val, ph) => { const i = noFill(document.createElement("input")); i.type = "text"; i.className = cls; i.setAttribute("aria-label", label); i.value = val;
     if (cls === "mname") { i.maxLength = 24; i.placeholder = ph; } else { i.maxLength = 10; i.placeholder = "mm/dd/yy"; i.inputMode = "numeric"; maskOn(i); }   // the slashes go in as you type (Lief, chat 30)
     return i; };
-  // PTO-646 (Lief, 12/30/2026: "a company can't force a worker to take PTO for a blackout, drop the PTO option"): a line is Not Working or Working, one box in two equal halves (PTO-464); set(w) is
-  // called where the half pressed is not the one in use. A line saved with PTO on before v2.2.e keeps its days in PRE and on the balance: it says how many, neither half is on, and pressing one gives them back.
-  const kind = (w, what, set) => { const g = document.createElement("span"); g.className = "ontog"; g.setAttribute("role", "group"); g.setAttribute("aria-label", `${what}: are you working`);
-    for (const [v, t, tip] of [[false, "Not Working", "You are off on these dates, and they can be part of a break"], [true, "Working", "You work on these dates, and no PTO can be used on them"]]) {
-      const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.title = w === null ? tip + ". Gives back their PTO" : tip; b.setAttribute("aria-pressed", v === w); b.addEventListener("click", () => { if (v !== w) set(v); }); g.append(b); }
-    return g; };
+  // PTO-646 (Lief, 12/30/2026: "Add the Working/Not Working button in between the date input fields and add button. Make it a toggle with Not Working as default. A new label is needed"): one button that
+  // reads Off Work or At Work, and a press steps it to the other. A line saved with PTO on before v2.2.e keeps its days in PRE and on the balance: its button says how many (n), and a press gives them back.
+  const kind = (w, what, set, n) => { const b = document.createElement("button"), at = n ? `${n} PTO` : w ? "At Work" : "Off Work"; b.type = "button"; b.className = "mkind" + (n ? " pre" : w ? " wrk" : ""); b.textContent = at;
+    b.title = n ? `${plural(n, "PTO day")} on your balance, from an earlier version. Click to give them back` : w ? "You work on these dates, with no PTO allowed. Click for Off Work" : "You are off, at no cost in PTO. Click for At Work";
+    b.setAttribute("aria-label", `${what}: ${at}. Change to ${n || w ? "Off Work" : "At Work"}`); b.addEventListener("click", () => set(!n && !w)); return b; };
   const wName = (n, w) => w && n === "Break" ? "Blackout" : !w && n === "Blackout" ? "Break" : n;   // a row with no name of its own
   const bad = (inp, m) => { inp.setAttribute("aria-invalid", "true"); preErr(m); };
   for (const x of rows) {
-    const r = x.r, row = document.createElement("div"); row.className = "mrow" + (x.pto ? " pre" : r.w ? " wrk" : ""); let K, P = "";
+    const r = x.r, row = document.createElement("div"); row.className = "mrow" + (x.pto ? " pre" : r.w ? " wrk" : ""); let K; const at = "bo-k" + x.a;
     const nm = field("mname", "Name of the break", x.name, "Break"), A = field("mdate", `${x.name}: first day, mm/dd/yy`, x.pto ? idxShow(r.a) : mandShow(r.a)), B = field("mdate", `${x.name}: last day, mm/dd/yy`, x.pto ? idxShow(r.b) : mandShow(r.b));
     const del = document.createElement("button"); del.type = "button"; del.className = "mdel"; del.textContent = "\u00d7"; del.title = "Remove this break"; del.setAttribute("aria-label", `Remove ${x.name}`);
     for (const i of [nm, A, B]) i.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); i.blur(); } });
@@ -3794,10 +3796,9 @@ function renderPre() { const bo = S.mand.list.length > 0 || PRE.size > 0; foldSa
       A.addEventListener("change", redate); B.addEventListener("change", redate);
       const toMand = w => { if (S.mand.list.length >= MAND_MAX) return preErr(`${MAND_MAX} lines at most.`);
         const name = wName((PRENAME.get(r.a) || "Break").slice(0, 24), w); PRENAME.delete(r.a); r.days.forEach(k => PRE.delete(k));
-        S.mand.list.push({ name, a: isoOf(r.a), b: isoOf(r.b), ...(w ? { w } : {}) }); preErr(`${plural(r.days.length, "PTO day")} back on your balance.`, true); schedChanged(); };   // the balance never changes without a word
+        S.mand.list.push({ name, a: isoOf(r.a), b: isoOf(r.b), ...(w ? { w } : {}) }); preErr(`${plural(r.days.length, "PTO day")} back on your balance.`, true); sxFocus = at; schedChanged(); };   // the balance never changes without a word
       del.addEventListener("click", () => { r.days.forEach(k => PRE.delete(k)); preErr(""); ptoChanged(); });
-      P = document.createElement("span"); P.className = "mpto"; P.textContent = `${r.days.length} PTO`; P.title = `${plural(r.days.length, "PTO day")} from an earlier version of this plan, on your balance`;
-      K = kind(null, x.name, toMand);
+      K = kind(false, x.name, toMand, r.days.length);
     } else {
       nm.addEventListener("change", () => { r.name = nm.value.trim() || wName("Break", r.w); schedChanged(); });
       for (const [key, inp] of [["a", A], ["b", B]]) inp.addEventListener("change", () => { const v = inp.value.trim();   // not a date, or a first day after the last: outlined, left as typed and not applied
@@ -3805,9 +3806,9 @@ function renderPre() { const bo = S.mand.list.length > 0 || PRE.size > 0; foldSa
         if (iso === null) return bad(inp, "Enter a date as mm/dd/yy."); if (me !== null && other !== null && (key === "a" ? me > other : me < other)) return bad(inp, "The first day must be on or before the last day.");
         r[key] = iso; r[o] = held; preErr(""); schedChanged(); });
       del.addEventListener("click", () => { S.mand.list.splice(S.mand.list.indexOf(r), 1); preErr(""); schedChanged(); });
-      K = kind(!!r.w, x.name, w => { if (w) r.w = true; else delete r.w; r.name = wName(r.name, w); preErr(""); schedChanged(); });
+      K = kind(!!r.w, x.name, w => { if (w) r.w = true; else delete r.w; r.name = wName(r.name, w); preErr(""); sxFocus = at; schedChanged(); });
     }
-    row.append(nm, A, B, P, del, K); el.appendChild(row);
+    K.id = at; row.append(nm, A, B, K, del); el.appendChild(row);
   }
   // The entry row. What is typed is kept in SXD across redraws; nothing is added until Enter or the button.
   { const row = document.createElement("div"); row.className = "mrow new" + (SXD.w ? " wrk" : "");
@@ -3829,8 +3830,8 @@ function renderPre() { const bo = S.mand.list.length > 0 || PRE.size > 0; foldSa
     for (const [k, i] of [["name", nm], ["a", A], ["b", B]]) { i.addEventListener("input", () => { SXD[k] = i.value; ready(); if ($("pre-err").textContent) { preErr(""); for (const j of [A, B]) j.removeAttribute("aria-invalid"); } });
       i.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); add(); } }); }
     go.addEventListener("click", add);
-    const K = kind(SXD.w, "A new break", w => { SXD.w = w; sxFocus = w ? "bo-work" : "bo-off"; renderPre(); }); K.children[0].id = "bo-off"; K.children[1].id = "bo-work";
-    row.append(nm, A, B, go, K); el.appendChild(row); }
+    const K = kind(SXD.w, "A new break", w => { SXD.w = w; sxFocus = "bo-kind"; renderPre(); }); K.id = "bo-kind";
+    row.append(nm, A, B, K, go); el.appendChild(row); }
   if (sxFocus) { const f = $(sxFocus); sxFocus = ""; if (f && f.offsetParent !== null) f.focus({ preventScroll: true }); }
 }
 
