@@ -7,6 +7,8 @@ PTO-647	UX	2.2A		Open	v2_3_features	Planner filters: show or hide cards by kind 
 PTO-650	UX	2.2A		Built	v2_3_features	Calendar Legend: Other Marks open by default				Lief, 12/30/2026; v2.2.g			
 PTO-651	UX	2.2A		Open	v2_3_features	Planner cards: 15px between cards, and more space between the days, the PTO days and the source in the header				Lief, 12/30/2026; mockup shown, not built			
 PTO-652	UX	2.2A		Open	v2_3_features	Planner cards: the month over the date in the graphic, the date's size unchanged, and a month divider that does not narrow the 1st				Lief, 12/30/2026; mockup shown, not built			
+PTO-654	Planner	2.2A		In progress	v2_3_features	Ctrl+click: separate days join one selection, the day clicked first included, on the calendar, 12 months and the Timeline							
+PTO-655	Planner	2.2A		In progress	v2_3_features	Right-click menu on a day: Important, as the Important step in Events, on the calendar and the Timeline							
 PTO-039	Planner	2.2F		Open	v2_3_features	Event-aware breaks (build around chosen categories)	Med-High	Medium	C13c	Only idea that uses the 10k observance layer.	G2 Planner model	Medium	Med-High
 PTO-173	Calendar	2.2F		Open	v2_3_features	Iconography for each subcategory, enabling promotion from Tier 4 to Tier 3	Medium	Medium		Lief, chat 36 close	G5 Event catalog content	Low-Med	Medium
 PTO-216	UX	2.2F		Open	v2_3_features	Personal Reminders: a preloaded set of custom icons to choose from when adding a reminder day (cake for a birthday, heart for an anniversary, and the like)				Lief, chat 50	G6 Interaction	Low-Med	Low-Med
