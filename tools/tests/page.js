@@ -558,6 +558,19 @@ const CASES = {
     dsApply("rem", [d("05/05/2027")]); eq("Reminder Only", [dsOf(d("05/05/2027")), PTO.has(d("05/05/2027"))], ["rem", false]);
     for (const x of ["04/07/2027", "05/05/2027", "03/17/2027"]) dsApply("clr", [d(x)]); eq("Clear", [dsOf(d("04/07/2027")), dsOf(d("05/05/2027")), dsOf(d("03/17/2027")), CO.size], ["clr", "clr", "clr", 2]);
     CO.clear(); offBuild(); T.reset(); return F; },
+  "K10 (PTO-654) a click then Ctrl+clicks select separate days, the clicked one first; only they are outlined; Year does the same; Escape and Clear forget it": () => {
+    T.reset(); const ctl = MACK ? { metaKey: true } : { ctrlKey: true }, c = (s, o) => CELLS.get(d(s)).dispatchEvent(new MouseEvent("click", { bubbles: true, ...o })), md = l => [...l].sort((a, b) => a - b).map(T.md).join(" "), amber = () => md([...CELLS].filter(([, b]) => b.matches(".sel, .msel")).map(x => x[0]));
+    c("03/02/2027"); c("03/09/2027", ctl); c("03/18/2027", ctl); eq("three days", [md(SELD), md(PTO)], ["03/02/2027 03/09/2027 03/18/2027", "03/02/2027"]);
+    c("03/02/2027", ctl); eq("out again, and its outline", [md(SELD), amber()], ["03/09/2027 03/18/2027", "03/09/2027 03/18/2027"]);
+    c("03/09/2027", ctl); c("03/18/2027", ctl); c("03/24/2027", ctl); eq("the first day comes in once", md(SELD), "03/24/2027");
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" })); c("03/25/2027", ctl); eq("Escape forgets", md(SELD), "03/25/2027");
+    T.reset(); SELD.clear(); yrClick(d("04/06/2027"), {}); yrClick(d("04/15/2027"), ctl); eq("Year", [md(SELD), md(PTO)], ["04/06/2027 04/15/2027", "04/06/2027"]); SELD.clear(); T.reset(); return F; },
+  "K11 (PTO-655) Important in Day Status is Events' Important: no PTO, the break is named for it; Clear puts it back on the calendar; off where no event is shown": () => {
+    T.reset(); const i = d("02/10/2027"), word = () => ST_WORD(dispTier(impEvs(i)[0]), impEvs(i)[0]), op = k => { dsOpen(k, { left: 0, right: 0, top: 0, bottom: 0 }); const b = document.querySelector('#dsmenu [data-s="imp"]'), r = [b.getAttribute("aria-checked"), b.getAttribute("aria-disabled")]; dsShut(); return r; };
+    eq("on the calendar", [word(), ...op(i)], ["Calendar", "false", null]); T.click(i); dsApply("imp", [i]); eq("Important", [word(), PTO.has(i), ...op(i)], ["Important", false, "true", null]);
+    T.click(d("02/11/2027")); T.click(d("02/12/2027")); T.click(i); T.click(i); eq("it names its break", [...runNames({ a: i, b: d("02/15/2027") }).mine], ["Ash Wednesday"]);
+    dsApply("clr", [i]); eq("Clear", [word(), ...op(i)], ["Calendar", "false", null]); eq("no event shown; a holiday", [op(d("03/03/2027"))[1], op(d("01/18/2027"))[1]], ["true", "true"]);
+    const v = d("02/15/2027"); dsApply("clr", [v]); eq("a US holiday cleared", dsOf(v), "clr"); dsApply("imp", [v]); eq("and made Important", [dsOf(v), isWork(v)], ["imp", true]); T.reset(); return F; },
   "R1 (PTO-194) the reminder's label completes Birthday and Anniversary as a letter is typed, not on a deletion": () => {
     const nm = document.getElementById("pers-name"), type = t => { const v = nm.value.slice(0, nm.selectionStart) + t; nm.value = v; nm.setSelectionRange(v.length, v.length); nm.dispatchEvent(new InputEvent("input", { inputType: "insertText", data: t })); }, got = () => [nm.value, nm.selectionStart, nm.selectionEnd];
     nm.value = ""; type("b"); eq("b fills Birthday, the rest selected", got(), ["Birthday", 1, 8]);

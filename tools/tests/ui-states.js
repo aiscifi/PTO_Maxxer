@@ -80,6 +80,8 @@ module.exports = [
   ["copy-to", "a", [go("bal"), "#scn-copy"]],
   ["cals-named", "a", [go("bal"), () => { SCN.list[0].name = "Beach Summer"; SCN.list[1].name = "Family Reunion"; SCN.list[2].name = "Ski"; rowPlans(); }]],   // PTO-626: names give way so that the row keeps to one line
   ["legend", "*", ["#key-b"]],
+  ["day-selection", "*", [() => { T.click(T.day("02/10/2027")); for (const x of ["02/16/2027", "02/25/2027"]) selFlip(T.day(x)); }, { right: '#year .day.msel >> nth=1' }]],   // PTO-654, PTO-655: separate days, and their menu
+  ["year-selection", "a", [() => setSpan("y"), () => { T.click(T.day("02/10/2027")); for (const x of ["04/15/2027", "08/25/2027"]) selFlip(T.day(x)); }, { right: '#yr-c .yd.msel >> nth=1' }]],
   ["day-menu", "*", [{ right: '#year .day[data-i]:not(.ctx):not(.off):not(.legal) >> nth=20' }]],
   ["menu", "*", ["#menu-b", "#menu-print"]],
   ["themes", "*", ["#menu-b", "#menu-theme"]],
