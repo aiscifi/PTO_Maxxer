@@ -3,7 +3,6 @@ PTO-605	Planner	2.2A		Open	v2_3_features	Auto Maxxer for several Cals at once, c
 PTO-607	Planner	2.2A		Open	v2_3_features	Several Cals on: on the days where the Cals shown align, the PTO Maxxer functions work, if possible				Lief, chat 115; recorded, not built	G2 Planner model		
 PTO-633	UX	2.2A		Built	v2_3_features	Important Dates: review what the function is for and where it shows (Events, the calendar, PTO Maxxer)				Lief, 12/28/2026; version suggested by Claude			
 PTO-655	Planner	2.2A		Built	v2_3_features	Right-click menu on a day: Important, as the Important step in Events, on the calendar and the Timeline							
-PTO-657	UX	2.2A		Built	v2_3_features	A reminder with no name of its own reads Reminder on its card, the Timeline and in lists, not Personal Reminder							
 PTO-039	Planner	2.2F		Open	v2_3_features	Event-aware breaks (build around chosen categories)	Med-High	Medium	C13c	Only idea that uses the 10k observance layer.	G2 Planner model	Medium	Med-High
 PTO-173	Calendar	2.2F		Open	v2_3_features	Iconography for each subcategory, enabling promotion from Tier 4 to Tier 3	Medium	Medium		Lief, chat 36 close	G5 Event catalog content	Low-Med	Medium
 PTO-216	UX	2.2F		Open	v2_3_features	Personal Reminders: a preloaded set of custom icons to choose from when adding a reminder day (cake for a birthday, heart for an anniversary, and the like)				Lief, chat 50	G6 Interaction	Low-Med	Low-Med
@@ -645,6 +644,7 @@ PTO-651	UX	2.2A		Done	closed	Planner cards: 15px between cards, and more space b
 PTO-652	UX	2.2A		Done	closed	Planner cards: the month over the date in the graphic, the date's size unchanged, and a month divider that does not narrow the 1st				Lief, 12/30/2026: approved, with the curved tabs			
 PTO-654	Planner	2.2A		Done	closed	Ctrl+click: separate days join one selection, the day clicked first included, on the calendar, 12 months and the Timeline							
 PTO-656	Planner	2.2A		Done	closed	Ctrl+click gives a day the current day's state: PTO as a left click, else its reminder, Blackout, Important or holiday; from an open day it selects							
+PTO-657	UX	2.2A		Done	closed	A reminder with no name of its own reads Reminder on its card, the Timeline and in lists, not Personal Reminder							
 PTO-507	Release	2.3P		Done	closed	Blog: a Blog entry in the menu and a /blog section on ptomaxxer.com that holds the content pages (PTO-503 first)	High	Medium		Lief, chat 100: 'Add a Blog to the menu.'			
 PTO-512	Release	2.3P		Done	closed	Blog: an introductory post on the genesis of PTO Maxxer that graciously acknowledges the similar sites	High	Low		Lief, chat 100: now			
 PTO-562	Release	2.3P		Done	closed	Blog and FAQ layout for readers and search: a blog index of post boxes (cards) or a list; the FAQ as its own page or inside a Help / quick reference (PTO-299)				Lief, chat 107	G7 Onboarding, accessibility and look		
