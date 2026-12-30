@@ -13,6 +13,7 @@ PTO-673	Planner	2.2A		Built	v2_3_features	A click on an important day's line in 
 PTO-674	Planner	2.2A		Built	v2_3_features	Two of the same reminder dates, Blackout dates and important dates join together				Lief, 12/30/2026; complaint or request not known yet			
 PTO-675	UX	2.2A		Open	v2_3_features	Planner cards: no frame round the list; the cards widen to the frame's footprint, as the months do in the Calendar view							
 PTO-676	UX	2.2A		Open	v2_3_features	Day Details: a Reset that puts the events of that day back to their defaults							
+PTO-677	Planner	2.2A		Open	v2_3_features	An x that removes a Blackout from its line in the Planner, as on a reminder and an important day				Coordinator's choice, 12/30/2026			
 PTO-039	Planner	2.2F		Open	v2_3_features	Event-aware breaks (build around chosen categories)	Med-High	Medium	C13c	Only idea that uses the 10k observance layer.	G2 Planner model	Medium	Med-High
 PTO-173	Calendar	2.2F		Open	v2_3_features	Iconography for each subcategory, enabling promotion from Tier 4 to Tier 3	Medium	Medium		Lief, chat 36 close	G5 Event catalog content	Low-Med	Medium
 PTO-216	UX	2.2F		Open	v2_3_features	Personal Reminders: a preloaded set of custom icons to choose from when adding a reminder day (cake for a birthday, heart for an anniversary, and the like)				Lief, chat 50	G6 Interaction	Low-Med	Low-Med

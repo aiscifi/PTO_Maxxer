@@ -334,7 +334,7 @@ v2.2.n (PTO-658, PTO-659; Lief, 12/30/2026): one new pattern, the **name window*
 
 v2.2.o (PTO-633, PTO-655; Lief, 12/30/2026): no new pattern. An Important day of the user's own is the slim line of any important date, with the card pencil and, from v2.2.p (PTO-661), a reminder card's × (`.bkr`); the name window opens as soon as such a day is made. Names in a small cell (three or more months across) are set .25px tighter, so "Important" and "Full moon" stay whole.
 
-v2.2.q (PTO-662 to PTO-667; Lief, 12/30/2026): no new pattern. A slim line has the figures of a card's header, its date before them ("Break, Jan 5, 0 Days, No PTO, Reminder"), and is what a reminder with no PTO is, in its pink, with a card's pencil and x. Its figures stand 10px apart (13px on a card), for the date takes room from the name.
+v2.2.q (PTO-662 to PTO-667; Lief, 12/30/2026): no new pattern. A slim line has the figures of a card's header, its date before them ("Break, Jan 5, 0 Days, No PTO, Reminder"), and is what a reminder with no PTO is, in its pink, with a card's pencil and x; a Blackout line has them too (PTO-677). Its figures stand 10px apart (13px on a card), for the date takes room from the name; where the name would still be cut, the date and figures go on a second row under it, and the kind and the x stay at its right (PTO-677).
 
 PTO-668 (Lief, 12/30/2026): the pencil is the one way to rename. In Day details it stands in the link's column (`.evs .ren`, 11px in a 24px target), always shown, for a reminder and an Important day of the user's own, which have no link. A card's title under the pointer is underlined in its own color, for blue on a reminder's pink was 3.5:1.
 
