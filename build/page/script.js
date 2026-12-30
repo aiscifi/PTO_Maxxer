@@ -2559,7 +2559,7 @@ const blkName = i => { const n = (MAND.get(i) || "").trim(); return !n || n === 
 function runNames(x) {
   const hol = [], oth = [], blk = [], mon = [], mine = new Set(), add = (l, n) => { if (!hol.includes(n) && !oth.includes(n)) l.push(n); }; let hand = null;
   for (let k = x.a; k <= x.b; k++) { const b = blkName(k), h = bankAt(k); if (h) add(hol, holShort(BANK_BY_ID[h.of].name)); if (b && !blk.includes(b)) blk.push(b);
-    for (const e of at(k)) { if (e.pers) { const p = PERS.find(q => q.id === e.pers); if (p) { const n = p.named ? p.name : "Personal Reminder"; add(oth, n); mine.add(n); } }
+    for (const e of at(k)) { if (e.pers) { const p = PERS.find(q => q.id === e.pers); if (p) { const n = p.named ? p.name : "Reminder"; add(oth, n); mine.add(n); } }
       else if (e.tier <= T_NAMES && visible(e)) add(e.tier === 1 ? hol : oth, e.bank ? holShort(BANK_BY_ID[BANK_BY_ID[e.bank].of].name) : impName(e.n)), e instanceof Ent && EVS.has(e.id) && mine.add(impName(e.n)); }
     const hd = HOLD.get(k); if ((hd && hd.k === "h") || x.own?.has(k)) {   // own: the days given back that a Planner card still shows, so its name stays
        let near = hand !== null; if (near) for (let j = hand + 1; j < k; j++) if (!regOff(j)) { near = false; break; }   // v0.7.54: a run of Hand days is a name too, the month of its first day
@@ -2747,7 +2747,7 @@ function tlMarks(y0, y1) {
   const M = new Map(), add = (i, cls, n, ic) => { if (i < y0 || i >= y1) return; const o = M.get(i) || { l: [], m: "" }; if (!o.l.some(x => x.n === n)) o.l.push({ cls, n, ic }); M.set(i, o); return o; }, name = id => holShort(BANK_BY_ID[BANK_BY_ID[id].of].name);
   for (let i = y0; i < y1; i++) { const h = bankAt(i); if (h) add(i, "hol", name(h.id) + (h.obs ? ", observed" : ""), bankIconOf(h.id));
     for (const e of at(i)) { if (!visible(e)) continue;
-      if (e.pers) { const p = PERS.find(q => q.id === e.pers); add(i, "pers", p && p.named ? p.name : "Personal Reminder", null).m = "pers"; }
+      if (e.pers) { const p = PERS.find(q => q.id === e.pers); add(i, "pers", p && p.named ? p.name : "Reminder", null).m = "pers"; }
       else if (e.tier <= T_NAMES && !(e.bank && h && BANK_BY_ID[e.bank].of === h.of)) { const off = OFFEV.has(i) && OFFEV.get(i).n === e.n, o = add(i, "hol", e.bank ? name(e.bank) : impName(e.n), iconFor(e));
         if (!off && !holAt(i) && !o.m && !(e.bank && [-3, -2, -1, 1, 2, 3].some(k => { const b = bankAt(i + k); return b && b.of === BANK_BY_ID[e.bank].of; }))) o.m = "ev"; } }   // a holiday given on another day is marked there
     if (PART.has(i) && !PTO.has(i)) add(i, "part", `Part-day PTO, ${hrTxt(PART.get(i).h)}`, null); }
@@ -4060,7 +4060,7 @@ function scnApply(d) {   // the state alone, nothing drawn: tlPlans reads the ot
     S.auto = { k: kOk(a.k), s: kOk(a.s) || kOk(a.k) || "bal", w: Array.isArray(w) && Number.isInteger(w[0]) && w[0] >= 0 && w[0] < 12 && Number.isInteger(w[1]) && w[1] >= AUTO_MIN && w[1] < 12 ? [w[0], w[1]] : [...AUTO_ALL], n: Object.fromEntries(PYS.map(y => [y, okN(Number.isInteger(a.n) ? a.n : obj(a.n)[y])])) }; }
   for (const r of arr(d.pers)) {
     if (!r || !useParse(mmdd(r.m, r.d)) || PERS.some(p => p.m === r.m && p.d === r.d)) continue;
-    const p = { id: +r.id || ++persSeq, m: r.m, d: r.d, name: fileName(r.name, 60) || $("pers-form").dataset.default, named: !!r.named,
+    const p = { id: +r.id || ++persSeq, m: r.m, d: r.d, name: (r.named && fileName(r.name, 60)) || $("pers-form").dataset.default, named: !!r.named,
       mode: MODES.includes(r.mode) ? r.mode : MODES[0], ev: [] };
     persSeq = Math.max(persSeq, p.id); place(p); PERS.push(p);
   }
