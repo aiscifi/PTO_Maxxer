@@ -202,7 +202,7 @@ body.lc .gutter::after { background: var(--streak); } body.lc .phandle { border-
    a hover on its title shows #hovtip, what to do there (the menu's surface, 13px) */
 .strip > .panel:is(:hover, :has(:focus-visible)) { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }   /* PTO-551 (Lief, chat 107): the outline follows the pointer and leaves with it; keyboard focus inside shows it too (:focus-within kept it after a click until v2.1.s) */
 @media screen and (min-width: 901px) {
-  :is(.pane:not(:has(.bk:is(:hover, :has(:focus-visible)))), body:is(.tlon, .yron) .main):is(:hover, :has(:focus-visible)) { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }   /* a card of the Planner takes the outline from its pane, as a month does from the calendar (PTO-626) */
+  :is(.pane:not(:has(.sugscroll:hover .bk, .bk :focus-visible)), body:is(.tlon, .yron) .main):is(:hover, :has(:focus-visible)) { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }   /* a card of the Planner takes the outline from its pane, as a month does from the calendar (PTO-626); anywhere over the list of cards, so the two do not take turns as it scrolls (Lief, 12/30/2026) */
   /* PTO-551 (Lief, chat 107, option b): in the calendar the pane has no edge and the month under the pointer takes the outline, drawn inside it so
      the pane's edge does not clip it; the months fill the pane's old edge and padding and stand level with the left pane. The Timeline and the Year
      keep the pane's edge and outline */
@@ -348,7 +348,7 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .evs a { color: var(--focus); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
 .evs a:hover { text-decoration-thickness: 2px; }
 /* suggestions */
-.sugs { display: flex; flex-direction: column; gap: 15px; margin-top: 8px; max-height: 520px; overflow-y: auto; padding-right: 4px; scrollbar-gutter: stable; }
+.sugs { --cgap: 15px; display: flex; flex-direction: column; gap: var(--cgap); margin-top: 8px; max-height: 520px; overflow-y: auto; padding-right: 4px; scrollbar-gutter: stable; }
 .pht { flex: 1 1 auto; }
 @media (max-width: 900px) { .sugs { max-height: none; overflow: visible; padding-right: 0; } }   /* PTO-424: the phone's rule above came before .sugs and lost to it, so the list scrolled inside the pane and cut the box's left edge */
 /* PTO-626 (Lief, 12/27/2026): one card a break, drawn as the calendar draws it: a strip of its days on the break's color, the chevrons at its two ends (patterns row 41). A card with no PTO is light;
@@ -361,8 +361,10 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .bkw > .aut::before { content: ""; display: inline-block; width: 9px; height: 12px; margin-right: 4px; vertical-align: -1.5px; background: currentColor; -webkit-mask: var(--bolt) center / contain no-repeat; mask: var(--bolt) center / contain no-repeat; }
 /* PTO-626 (Lief, 12/27/2026): the card under the pointer is outlined, "so that the user knows where they are in the list"; the one the keyboard is in, while the pointer is not on the list; the one a click on the calendar found (.seek).
    Drawn over the card's own line, so nothing moves and the scroller cuts nothing */
-.bk.seek, .sugscroll:not(:hover) .bk:has(:focus-visible) { outline: 2px solid var(--focus); outline-offset: -1px; }
-@media (hover: hover) { .bk:hover { outline: 2px solid var(--focus); outline-offset: -1px; } }
+.bk.seek, .sugscroll:not(:hover) .bk:has(:focus-visible) { outline: 2px solid var(--focus); outline-offset: -2px; }
+@media (hover: hover) { .bk:hover { outline: 2px solid var(--focus); outline-offset: -2px; }   /* inside the card's edge: 1px outside it, the list cut it at the left and over the first card (until v2.2.p) */
+  .bk { position: relative; } .bk:has(~ .bk:not([hidden]))::before { content: ""; position: absolute; top: 100%; left: 0; right: 0; height: calc(var(--cgap) + 2px); }   /* Lief, 12/30/2026: the space under a card is that card's, so the outline goes from card to card as the list scrolls and never out between two */
+}
 .ttl { border: 0; background: none; padding: 0; margin: 0; flex: 1 1 0; display: flex; gap: 4px; min-width: 0; min-height: 24px; align-items: center; font: 700 12.5px/18px var(--f-body); color: var(--ink); text-align: left; cursor: pointer; } .ttl span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ttl i { flex: none; font-style: normal; } .ttl:hover { color: var(--focus); } @media (pointer: coarse) { .ttl { padding-block: 3px; margin-block: -3px; } }   /* PTO-619 */
 .bk.over .bkc { color: var(--ink); font-weight: 600; }
 .bkr { flex: none; width: 24px; height: 24px; margin: 0; padding: 0; border: 0; border-radius: 4px; background: none; font: 500 19px/22px var(--f-body); color: var(--muted); cursor: pointer; } .bkr:hover { color: var(--ink); background: var(--pick); } @media (pointer: coarse) { .bkw { min-height: 32px; } .bkw .bkr { width: 40px; height: 40px; margin: -4px -8px -4px -8px; } }

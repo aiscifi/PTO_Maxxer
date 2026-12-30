@@ -5,7 +5,7 @@ plural mismatches and inconsistent titles". So a page change passes both steps b
 
 ## 1. The rules (`tools/tests/ui.js`)
 
-Every state in `tools/tests/ui-states.js` is opened in Chrome and held to 15 rules: singular and plural; a name the page no longer
+Every state in `tools/tests/ui-states.js` is opened in Chrome and held to 16 rules: singular and plural; a name the page no longer
 uses; title case; words cut or broken; a control covered or past the edge; the pointer; a control without a name or a hover;
 contrast; the settings boxes' alignment, their feet included; small targets; the typeface on buttons and on percent signs; one name for a submenu at every width; a hover text far from the pointer, over its control or long;
 one tab at the left, its own pane under it. The last is also checked on every run with the page in a frame that is narrowed and widened (about 5 seconds):
