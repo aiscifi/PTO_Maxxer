@@ -17,6 +17,7 @@ PTO-633 is a review first: nothing is built before he has seen it.
 
 ## Held on his word
 
+- PTO-607 and PTO-605 (shared breaks, Auto Maxxer for several Cals): no build or merge until his comments arrive (12/29/2026).
 - Chat 101 of the original project: paused until he says go, which depends on progress here.
 - Promotion (2.4P posts, press, notes): the site is not ready for general promotion. The tagline is approved.
 - PTO-356 to 360 (monetization) wait for 3.0.
