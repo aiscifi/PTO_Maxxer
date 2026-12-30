@@ -7,7 +7,6 @@ PTO-658	UX	2.2A		Built	v2_3_features	Rename a break, a Reminder or a Blackout da
 PTO-659	UX	2.2A		Built	v2_3_features	Blackout: the entry row's Name field reads New Blackout Name							
 PTO-660	UX	2.2A		Built	v2_3_features	Basic opens the calendar at 3, 2 or 1 months, as many as fit the screen's width, never at 12							
 PTO-661	Planner	2.2A		Built	v2_3_features	An x that removes the user's own Important day, on its line in the Planner, as on a reminder's card				Coordinator's choice, 12/30/2026			
-PTO-675	UX	2.2A		Built	v2_3_features	Planner cards: no frame round the list; the cards widen to the frame's footprint, as the months do in the Calendar view							
 PTO-677	Planner	2.2A		Built	v2_3_features	An x that removes a Blackout from its line in the Planner, as on a reminder and an important day				Coordinator's choice, 12/30/2026			
 PTO-678	UX	2.2A		Built	v2_3_features	PTO Boost's list of breaks: the total stands first, and lists every break in date order under the pointer							
 PTO-679	UX	2.2A		Built	v2_3_features	Planner filters in a new order: Holidays, Added by You, Added by Auto Maxxer, a line, Reminders, Blackout, Important Dates							
@@ -666,6 +665,7 @@ PTO-671	UX	2.2A		Done	closed	Planner cards: the blue outline of the card under t
 PTO-672	UX	2.2A		Done	closed	Planner cards: the blue outline no longer flickers between the cards and the pane as the list scrolls							
 PTO-673	Planner	2.2A		Done	closed	A click on an important day's line in the Planner, on a free workday, takes PTO on it and makes its card				Lief, 12/30/2026			
 PTO-674	Planner	2.2A		Done	closed	Two of the same reminder dates, Blackout dates and important dates join together				Lief, 12/30/2026; complaint or request not known yet			
+PTO-675	UX	2.2A		Done	closed	Planner cards: no frame round the list; the cards widen to the frame's footprint, as the months do in the Calendar view							
 PTO-676	UX	2.2A		Done	closed	Day Details: a Reset that puts the events of that day back to their defaults							
 PTO-507	Release	2.3P		Done	closed	Blog: a Blog entry in the menu and a /blog section on ptomaxxer.com that holds the content pages (PTO-503 first)	High	Medium		Lief, chat 100: 'Add a Blog to the menu.'			
 PTO-512	Release	2.3P		Done	closed	Blog: an introductory post on the genesis of PTO Maxxer that graciously acknowledges the similar sites	High	Low		Lief, chat 100: now			
