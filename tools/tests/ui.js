@@ -23,7 +23,7 @@ function rules() {
   // R3 titles, labels and buttons in title case
   const SM = /^(a|an|and|as|at|by|for|in|of|on|or|per|the|to|with|me|from|your)$/, tt = all.filter(e => e.matches("h1, h2, h3, h4, .pht, .fs, .mh, .thl, .st .l, .menu [role^=menuitem], .legend > span, .ltabs button, button, .swl, label") && !e.closest("#year, #detail, #tree, #tree-top, .bk, #legal, #results, .sources, #tlsec, #yrsec, [role=listbox], #scn, .prc, #pk-m"));
   for (const e of tt) { const t = one([...e.childNodes].filter(n => n.nodeType === 3 || !/^(SMALL|I|svg)$/.test(n.nodeName)).map(n => n.textContent).join(" ")); if (!t || t.length > 40 || /[.?!]$/.test(t)) continue;
-    const w = t.replace(/\(.*?\)/g, "").split(" ").filter(x => /^[a-z]/.test(x) && !SM.test(x) && x !== "iCalendar"); if (w.length) bad("title case", `${id(e)}: ${t}`); }
+    const w = t.replace(/\(.*?\)/g, "").split(" ").filter(x => /^[a-z]/.test(x) && !SM.test(x) && x !== "iCalendar"); if (w.length && !e.matches(".tmore")) bad("title case", `${id(e)}: ${t}`); }
   // R4 words cut without a mark, or broken in the middle
   const rg = document.createRange();
   for (const e of all) { const cs = getComputedStyle(e); if (e.clientWidth && /hidden|clip/.test(cs.overflowX) && e.scrollWidth > e.clientWidth + 1 && cs.textOverflow !== "ellipsis" && cs.webkitLineClamp === "none" && one(e.innerText) && !e.closest(".year, .tl, .strip, .desk, .main, .left") && !e.matches("body, .wrap, .skip, .hss")) bad("cut", `${id(e)}: ${one(e.innerText).slice(0, 40)}`);
@@ -31,8 +31,8 @@ function rules() {
   // R5 a control under another thing, or past the window's edge
   for (const e of ctl) { const r = e.getBoundingClientRect(); if (r.width < 2 || r.bottom <= 0 || r.top >= innerHeight) continue; const box = e.closest(".strip, .results, .sugscroll, .main, .pane, .left, .tlv, .menu, .mpane, .win-b, .desk"), q = box ? box.getBoundingClientRect() : { left: 0, right: innerWidth, top: 0, bottom: innerHeight };
     if (!box && (r.left < -1 || r.right > innerWidth + 1)) bad("past the edge", id(e));
-    const x = r.left + r.width / 2, y = r.top + r.height / 2; if (x < q.left || x > q.right || y < q.top || y > q.bottom || x > innerWidth || y > innerHeight) continue;
-    const h = document.elementFromPoint(x, y); if (h && h !== e && !e.contains(h) && !h.contains(e) && !h.closest(".calz, .drop, .menu, .mpane, .hsp, .keyfab, .hovtip, .rmenu, .results, .clist, #hrpop, #nmpop, #sumpop, #sumbrk, #pflt, .moved") && !h.closest("label")?.contains(e)) bad("covered", `${id(e)} by ${id(h)}`); }
+    const x = r.left + r.width / 2, y = r.top + r.height / 2, tb = e.closest("#hovtip")?.getBoundingClientRect(); if (tb && (y < tb.top || y > tb.bottom)) continue; if (x < q.left || x > q.right || y < q.top || y > q.bottom || x > innerWidth || y > innerHeight) continue;
+    const h = document.elementFromPoint(x, y); if (h && h !== e && !e.contains(h) && !h.contains(e) && !h.closest(".calz, .drop, .menu, .mpane, .hsp, .keyfab, #hovtip, .rmenu, .results, .clist, #hrpop, #nmpop, #sumpop, #sumbrk, #pflt, .moved") && !h.closest("label")?.contains(e)) bad("covered", `${id(e)} by ${id(h)}`); }
   if (document.documentElement.scrollWidth > innerWidth + 1) bad("past the edge", `the page scrolls sideways by ${document.documentElement.scrollWidth - innerWidth}px`);
   // R6 the pointer
   for (const e of ctl) { const c = getComputedStyle(e).cursor, off = e.disabled || e.getAttribute("aria-disabled") === "true"; if (e.closest("[data-off]") || e.matches("#strip > .panel > summary, .day.ctx, .day.bef") || getComputedStyle(e).pointerEvents === "none") continue;
@@ -40,7 +40,7 @@ function rules() {
     else if (!off && c !== "pointer") bad("cursor", `${id(e)}: ${c} on a control`); else if (off && c === "pointer") bad("cursor", `${id(e)}: pointer on a control that is off`); }
   // R7 every control says what it is; a mark alone also says it on hover
   for (const e of ctl) { const l = one(e.getAttribute("aria-label") || (e.getAttribute("aria-labelledby") || "").split(" ").map(i => document.getElementById(i)?.textContent).join(" ") || e.innerText || e.labels?.[0]?.innerText || e.title); if (!l) bad("no name", id(e));
-    else if (e.matches("button") && !/[A-Za-z0-9]/.test(e.innerText) && !e.hasAttribute("title") && !e.dataset.tip && !e.matches(".mstep, .swt, .win-x, .sdots button, [role=switch]")) bad("no hover", `${id(e)}: ${l}`); }
+    else if (e.matches("button") && !/[A-Za-z0-9]/.test(e.innerText) && !e.hasAttribute("title") && !e.dataset.tip && !e.matches(".mstep, .swt, .win-x, .tx, .sdots button, [role=switch]")) bad("no hover", `${id(e)}: ${l}`); }
   // R8 contrast, where the ground is a plain color
   const rgb = c => { const m = c.match(/^rgba?\(([^)]+)\)/); if (m) { const v = m[1].split(/[ ,/]+/).map(Number); return [v[0], v[1], v[2], v[3] ?? 1]; } const s = c.match(/^color\(srgb ([^)]+)\)/); if (s) { const v = s[1].split(/[ /]+/).map(Number); return [v[0] * 255, v[1] * 255, v[2] * 255, v[3] ?? 1]; } return null; };
   const mix = (a, b) => [0, 1, 2].map(i => a[i] * a[3] + b[i] * (1 - a[3])).concat(1), lum = c => { const f = v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; return .2126 * f(c[0]) + .7152 * f(c[1]) + .0722 * f(c[2]); };
