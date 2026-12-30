@@ -964,7 +964,7 @@ function viewChanged() {
 // view by scrolling its own pane up or down; the native scrollIntoView would also slide the row to that pane. From 901px it is the native call.
 const NARROW = matchMedia("(max-width: 900px)");
 let TLON = false;   // PTO-048 (Lief, chat 91): the Timeline stands in the calendar's place (setView)
-const MO = { on: false, n: 3 }; const moOn = () => MO.on && !TLON && !YRON;   // PTO-312 (Lief, chat 103): Month is the span
+const MO = { on: false, n: 3, fit: false, top: null, w: 0 }; const moOn = () => MO.on && !TLON && !YRON;   // PTO-312 (Lief, chat 103): Month is the span
 let YRON = false; const YR = { y: null, f: null, q: 0, top: null, want: false };   // PTO-341 (Lief, chat 94): Year stands in the calendar's place (setYr)
 let CAL_OK = false, CAL_ON = false, CAL_MP = null; const calMany = () => CAL_OK && SCN.on.size > 1 && !TLON && !YRON;   // PTO-592 (Lief, chat 113): several plans on the calendar; CAL_OK once the plans are read
 function see(el, o = {}) {
@@ -1600,10 +1600,10 @@ function paintMode() { $("md-b").setAttribute("aria-pressed", BASIC); $("md-a").
   e.hidden = !u.length; e.title = u.length ? `Set in Advanced and still applied here: ${u.join(", ")}.` : ""; $("mtog").classList.toggle("used", u.length > 0); }   // PTO-585: the Advanced half yellow, Settings In Use under it
 function setMode(basic, keep = true) { const B = document.body.classList;
   if (basic !== BASIC) { BASIC = basic;
-    if (basic) { if (TLON) setView(false); if (YRON) { setYr(false); YR.want = true; } // PTO-312 (Lief, chat 103): Basic opens on Month; on two months where they fit (PTO-547, below)
+    if (basic) { if (TLON) setView(false); if (YRON) { setYr(false); YR.want = true; } // PTO-312 (Lief, chat 103): Basic opens on Month; on 2 or 3 where they fit (PTO-547, PTO-660: moSpan)
       if (ST === null) { BAS.ys = [...YS]; BAS.yf = Object.fromEntries(Object.entries(YF).map(([k, v]) => [k, [...v]])); const y0 = Y0(); if (!(YS.size === 1 && YS.has(y0) && Object.values(YF).every(v => v.size === 1 && v.has(y0)))) { viewYears([y0]); viewChanged(); } } }
     else { if (BAS.ys && ST === null) { viewYears(BAS.ys); for (const k in BAS.yf) { YF[k].clear(); BAS.yf[k].forEach(y => YF[k].add(y)); } viewChanged(); } BAS.ys = BAS.yf = null; if (YR.want) setYr(true); }
-    B.toggle("basic", basic); if (basic) { const two = czW() >= 2 * (parseFloat(getComputedStyle($("year")).getPropertyValue("--mw")) || 418) + 14; MO.on = !two; if (two) MO.n = 2; }   // PTO-547 (Lief, chat 106): Basic opens on two months where two fit side by side, else on Month
+    B.toggle("basic", basic); MO.fit = basic; if (basic) moSpan();   // PTO-547 (Lief, chat 106), PTO-660: Basic opens on the months that fit
     paintPanes(); paintVtog(); if (NARROW.matches) { goPane("cal", true); if (ST === null) requestAnimationFrame(() => { if (document.querySelector(".main").scrollTop < 80) calTop(); }); } requestAnimationFrame(sdots); }
   renderAuto(); paintMode(); if (keep) try { localStorage.setItem(MODE_KEY, basic ? "basic" : "adv"); } catch (e) {} }
 // PTO-434 (Lief, chat 94): the dots under the settings row while it scrolls sideways: one a box shown, the box whose left edge is nearest the row's own filled; a press brings its box in
@@ -2998,12 +2998,18 @@ new ResizeObserver(() => { if (YRON) yrSync(); }).observe($("yr-v"));
 const goPane0 = () => { if (NARROW.matches) goPane("cal"); };
 // PTO-312 (Lief, chat 103): Month, the months in one column as a printed wall calendar, each as wide as lets a whole month fit the pane's height, its days 4:3;
 // they scroll as Months does (body.mon1). Basic opens on it; the calendar's zoom (#calz) reaches it.
-function setSpan(v) { MO.on = v === "1"; if (v === "2" || v === "3") MO.n = +v; if (v === "y") return setYr(true); if (YRON) setYr(false); else { YR.want = false; paintVtog(); } }
+// PTO-660 (Lief, 12/30/2026): Basic opens on as many whole months as fit side by side in the pane, 3, 2 or 1, never 12 (two at most from PTO-547). MO.fit: it goes on following the pane's
+// width, since a page can open narrow and be widened, until the zoom is used; the mode picked again fits again
+function moSpan() { const mw = parseFloat(getComputedStyle($("year")).getPropertyValue("--mw")) || 418, n = Math.max(1, Math.min(3, Math.floor((czW() + 14) / (mw + 14)))), was = MO.on ? 1 : MO.n; MO.on = n === 1; if (n > 1) MO.n = n; return n !== was; }
+// the month at the top of the pane stays there through a new fit; it is noted while the pane scrolls, since the new width has moved the months by the time it is known here
+function moRefit() { const m = document.querySelector(".main"), k = m.scrollTop > 40 ? MO.top : null; if (!moSpan()) return; moPaint(); if (m.scrollTop <= 40) m.scrollTop = 0; else if (k?.isConnected) m.scrollTop += k.getBoundingClientRect().top - m.getBoundingClientRect().top - 8; }
+document.querySelector(".main").addEventListener("scroll", ev => { const m = ev.target; if (!MO.fit || YRON || TLON || m.clientWidth !== MO.w) return; const t = m.getBoundingClientRect().top + 60; MO.top = [...$("year").querySelectorAll(".month")].find(e => e.getBoundingClientRect().bottom > t) || null; }, { passive: true });
+function setSpan(v) { MO.fit = false; MO.on = v === "1"; if (v === "2" || v === "3") MO.n = +v; if (v === "y") return setYr(true); if (YRON) setYr(false); else { YR.want = false; paintVtog(); } }
 function moPaint() { document.body.classList.toggle("mon1", moOn()); document.body.classList.toggle("mo2", !MO.on && MO.n === 2); if (moOn()) moFit(); }
 // six weeks of 4:3 days, the month's title and the weekdays fit the pane: the month's width from the pane's height, the pane's width at most
 function moFit() { capFit(); const m = document.querySelector(".main"), cs = getComputedStyle(m), h = m.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 104 - (NARROW.matches ? 0 : 38);   /* 38: the room around the month, not on a phone (chat 104) */
   $("year").style.setProperty("--mow", Math.max(320, Math.floor(h / 6 * 4 / 3 * 7 + 24 + 20)) + "px"); $("czw").style.setProperty("--mow", $("year").style.getPropertyValue("--mow")); }
-new ResizeObserver(() => { if (moOn()) moFit(); czPaint(); }).observe(document.querySelector(".main"));
+new ResizeObserver(() => { if (MO.fit && !YRON && !TLON && czW() > 0) moRefit(); if (moOn()) moFit(); czPaint(); MO.w = document.querySelector(".main").clientWidth; }).observe(document.querySelector(".main"));
 // PTO-539 (Lief, chat 105): a theme's caption under the month is cut, with an ellipsis, past about 25% more than the width of the heading "December 2027" (130%, so his
 // example, Merian's "Convolvulus and Metamorphosis" at 125.2%, shows whole); themes.tsv's captions are short enough not to be cut
 function capFit() { const t = document.querySelector("#year .month .mt"); if (!t) return; const c = t.cloneNode(false); c.innerHTML = `${MNAMES[11]} <span class="my">2027</span>`;
