@@ -23,7 +23,7 @@ its tier. Numbers are the values in `events.tsv`, `curation.tsv` and the page (`
 | Calendar: name and icon in the cell | Yes | Yes | Yes | No |
 | Counts as a day off (streaks, balance, engine) | Yes | No | No | No |
 | Days in your selection | Listed, bold | Listed, bold | Listed, regular | Not listed |
-| Day details | Main list, "Holiday" | Main list, "PTO" where PTO is used on it, else "Important" (PTO-633) | Main list, "Calendar" | Under "Not on calendar", "Off" |
+| Day details | Main list, "Holiday" | Main list, "Planner" where PTO is used on it, else "Important" (PTO-633) | Main list, "Calendar" | Under "Not on calendar", "Off" |
 | Show on calendar event row look | Bold, outlined (no underline, v0.7.w: it read as a link) | Bold | Regular | Faint, hollow swatch |
 | PTO Maxxer card | In the card of its block of days off | On a regular day off: in the card of its block of days off. On a workday: always; active while the day is PTO, at rest while it is not (section 2, D4) | None | None |
 | Names a card and a break | Yes, first | Yes, after Official | No | No |
@@ -51,7 +51,7 @@ Rules that sit beside the table:
    window is label only.
 
 **Words on the page (PTO-376, Lief, chat 80).** Day details, the marked row and the list hover text name the four states Holiday
-(Official), Important (Major with no PTO on it, since v2.2.f, PTO-633: it names the break it is in), PTO (Major with PTO on it; "PTO" since v2.1.37, PTO-594, Lief, chat 113; "Planner" from v2.0.55, PTO-479; "Maxxer" before), Calendar (On calendar) and Off. The record and the code keep "Official" and "Major".
+(Official), Important (Major with no PTO on it, since v2.2.f, PTO-633: it names the break it is in), Planner (Major with PTO on it; "Planner" again since v2.2.g, Lief, 12/30/2026; "PTO" from v2.1.37, PTO-594; "Planner" from v2.0.55, PTO-479; "Maxxer" before), Calendar (On calendar) and Off. The record and the code keep "Official" and "Major".
 
 **Day details holds its order (PTO-376, Lief, chat 80).** The order of a day's rows and which of them sit under "Not on calendar" (a
 rule above it) are taken when the day opens; a step changes a row's pill and nothing moves (ux-invariants 4). They are taken again the
@@ -88,11 +88,11 @@ Every day in the window is exactly one of these. Kinds 1 to 6 are "days off".
 | 1 | Schedule day off | Your Schedule | No |
 | 2 | Holiday | A US holiday that is on in Employer Holidays | No |
 | 3 | Official event day | An event stepped to Official (first day of each run) | No |
-| 4 | Leave/Shutdown | Blackout, a row set to Not Working | No |
+| 4 | Leave/Shutdown | Blackout, a row set to Off Work | No |
 | 5 | Pre-approved | Only from a plan saved before v2.2.e, when a Blackout row had a PTO pill | Yes |
 | 6 | PTO day | A Maxxer Day or a chevron day (section 2) | Yes |
 | 7 | Workday | None of the above | - |
-| 8 | Workday, no PTO | Blackout, a row set to Working | No PTO can go there |
+| 8 | Workday, no PTO | Blackout, a row set to At Work | No PTO can go there |
 
 Past days and days before the starting date are outside every rule: nothing is placed on them. **The calendar, the Timeline and Year begin today, or on the starting date where that is later, and no field takes a date before it** (PTO-460, Lief, chat 95); the Range in the header says which years follow, this year and the next two at most. A range that holds this year begins today. PTO taken earlier in the year still counts in PTO Balance, except before the day Prorate PTO starts from (section 7c). A PTO day that has passed stays in the plan
 and in Selected: a click, a break's x and Reset leave it; the HR request lists today and later only; a PTO Maxxer card whose
@@ -243,15 +243,15 @@ Cases L1 to L3 and A1 of `tools/tests/page.js` pin these. **A click on the Timel
 | Y4 | **Fiscal Start** (PTO renews on until v2.0.54), beside Prorate PTO, offered and counted while a Custom Range is on, 01/01 by default. **With accruals too** (PTO-634, Lief, 12/28/2026: "Remediate the accrual flaw"; not until v2.1.83): the PTO year's amount is spread over its own paydays, and accrual begins again on its first day, not on 01/01. It is the day the PTO year of a company on a fiscal year begins. A PTO year runs from that day to the day before the next and is named by both years ("2026–27"); each day's PTO draws on the PTO year it is in. PTO Balance has a row for each PTO year the range touches, the one already running on 01/01 of the page's first year included. Days to Use, Auto Maxxer, the Timeline's figures and both texts go by the PTO year. Use by is the PTO year's last day until another is typed. With 01/01 nothing differs from the calendar year. |
 | Y5 | **Plans are kept by calendar date** (PTO-254). When the page's years change, the plans, reminders and theme come over; the days of a year that has gone are dropped, a new year is empty, and a year that followed the one before it keeps its figure. One line says so once. Open takes a plans file that shares a year with the page. |
 
-**Blackout: Not Working or Working** (PTO-646, Lief, 12/28 and 12/30/2026). Each row is one or the other; Not Working is the default and is kind 4. On the workdays of a Working row the user works:
+**Blackout: Off Work or At Work** (PTO-646, Lief, 12/28 and 12/30/2026; Not Working and Working until v2.2.f). Each row is one or the other, stepped by one button; Off Work is the default and is kind 4. On the workdays of an At Work row the user works:
 
-- No PTO goes there, whole, part-day or pre-approved, by a click, Day Status, a reminder, an event, an arrow or Auto Maxxer. PTO already there is given back when the row is set, as it is for Not Working.
-- PTO accrues as usual (L8 is about Not Working rows only).
+- No PTO goes there, whole, part-day or pre-approved, by a click, Day Status, a reminder, an event, an arrow or Auto Maxxer. PTO already there is given back when the row is set, as it is for Off Work.
+- PTO accrues as usual (L8 is about Off Work rows only).
 - They are no days off: no break holds or crosses them. A workday beside one is not a lone workday, so nothing buys it for that reason.
-- Weekends, days off by the schedule and holidays inside the dates stay days off; a holiday shut in on both sides keeps its card, with no arrows. Where a Not Working row covers the same day, Not Working wins.
-- Day Status makes a Not Working row, and Clear cuts a row of either kind. K9 and K10 treat the days as any Blackout day. The request texts leave Working rows out, since nobody is away.
+- Weekends, days off by the schedule and holidays inside the dates stay days off; a holiday shut in on both sides keeps its card, with no arrows. Where an Off Work row covers the same day, Off Work wins.
+- Day Status makes an Off Work row, and Clear cuts a row of either kind. K9 and K10 treat the days as any Blackout day. The request texts leave At Work rows out, since nobody is away.
 
-Blackout takes no PTO (PTO-646, Lief, 12/30/2026: "Since a company can't force a worker to take PTO for a blackout, drop the PTO option from this section"). PTO that is already approved is entered on the Calendar like any other: Auto Maxxer keeps the days picked by hand, and HR Request lists them. A row that a plan saved with PTO on before v2.2.e is not changed when it opens: its days stay pre-approved (kind 5) and on the balance, the row says how many, and neither half is on. Pressing a half makes it that kind and gives the PTO back; its name, dates and x work as before.
+Blackout takes no PTO (PTO-646, Lief, 12/30/2026: "Since a company can't force a worker to take PTO for a blackout, drop the PTO option from this section"). PTO that is already approved is entered on the Calendar like any other: Auto Maxxer keeps the days picked by hand, and HR Request lists them. A row that a plan saved with PTO on before v2.2.e is not changed when it opens: its days stay pre-approved (kind 5) and on the balance, its button says how many (5 PTO). Pressing it makes the row Off Work and gives the PTO back; its name, dates and x work as before.
 
 Cases Y1 to Y3 of `tools/tests/page.js` pin these.
 

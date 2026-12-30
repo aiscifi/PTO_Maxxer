@@ -37,7 +37,16 @@ async function launch(o = {}) {
   const sheet = async (files, to, cols) => { const p = await browser.newPage({ viewport: { width: 1920, height: 100 } });
     await p.setContent(`<body style="margin:0;background:#fff;display:grid;grid-template-columns:repeat(${cols},1fr);gap:8px;font:14px sans-serif">${files.map(f => `<figure style="margin:0"><figcaption>${path.basename(f, ".png")}</figcaption><img style="width:100%;border:1px solid #999;box-sizing:border-box" src="data:image/png;base64,${fs.readFileSync(f).toString("base64")}"></figure>`).join("")}`);
     await p.screenshot({ path: to, fullPage: true }); await p.close(); };
-  return { show, sheet, close: () => browser.close() };
+  // Lief, 12/30/2026: the page in a frame that its host widens and narrows, as the preview's side panel does going to full screen. No state shows it: each opens at its own width.
+  // Returns, after each new width, the width, the tabs selected and the panes shown at the left. The host reads the frame's size at once, as a real one does: then Chrome sends no matchMedia "change"
+  const framed = async (widths, tab = "") => { const ctx = await browser.newContext({ viewport: { width: 1800, height: 900 } }), h = await ctx.newPage(), out = [];
+    await h.route("**/*", r => { const p = new URL(r.request().url()).pathname; return p === "/host" ? r.fulfill({ contentType: "text/html", body: `<body style="margin:0"><iframe id="f" src="/" style="border:0;height:900px;width:${widths[0]}px"></iframe>` }) : p === "/" ? r.fulfill({ contentType: "text/html; charset=utf-8", body }) : r.fulfill({ status: 404, body: "" }); });
+    await h.goto(HOST + "host"); const f = h.frames()[1]; await f.waitForFunction(() => typeof SUGS !== "undefined" && SCN_DEFAULT !== ""); await f.evaluate(() => setMode(false, false));
+    for (const w of widths) { await h.evaluate(w => { const e = document.getElementById("f"); e.style.width = w + "px"; e.offsetWidth; }, w); await h.waitForTimeout(400);
+      out.push(await f.evaluate(() => { const on = q => [...document.querySelectorAll(q)].filter(e => e.getClientRects().length); return { w: innerWidth, tabs: on('#ltabs [aria-selected="true"]').map(e => e.dataset.t), panes: on(".left > .pane").map(e => e.dataset.p) }; }));
+      if (tab) await f.evaluate(t => document.querySelector(`#ltabs [data-t="${t}"]`).click(), tab); }
+    await ctx.close(); return out; };
+  return { show, sheet, framed, close: () => browser.close() };
 }
 // Runs jobs a few at a time
 async function pool(jobs, n = 4) { let k = 0; await Promise.all(Array.from({ length: n }, async () => { while (k < jobs.length) await jobs[k++](); })); }

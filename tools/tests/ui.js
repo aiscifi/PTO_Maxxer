@@ -13,12 +13,12 @@ function rules() {
   const ctl = all.filter(e => e.matches('button, a[href], input, select, textarea, summary, [role="slider"], [role="switch"]') && !e.closest(".skip"));
   // R1 singular and plural, in what is read, hovered or spoken
   const W = "day|break|hour|holiday|event|date|year|month|week|weekend|plan|reminder|workday", P1 = new RegExp(`(^|[^\\d.,/:-])1 (?:(?:PTO|long|pre-approved|part|carryover) )?(?:${W})s\\b(?!')`, "i"), PN = new RegExp(`(^|[^\\d.,/:-])(?:0|[2-9]|\\d{2,}|\\d+\\.\\d+) (?:(?:PTO|long|pre-approved|part|carryover) )?(?:${W})\\b(?!-)`, "i");
-  const NOT = /\b(?:Blink 182|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d+) /g;   // a name, a date before a word
+  const NOT = /\b(?:Blink 182|\d+ Pre-approved(?= Holiday)|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d+) /g;   // a name, a date before a word
   const said = new Set(); for (const e of all) { for (const a of ["title", "aria-label", "data-tip", "placeholder"]) if (e.getAttribute(a)) said.add(one(e.getAttribute(a)));
     if (e.matches(".st, .fig > *, .figs span, .ph, .bkw, button, p, li, h1, h2, h3, h4, label, summary, small, td, th") || !e.children.length) said.add(one(e.innerText)); }
   for (const t of said) if (t.length < 400 && (P1.test(t.replace(NOT, "")) || PN.test(t.replace(NOT, "")))) bad("plural", t.slice(0, 90));
   // R2 a name the page no longer uses
-  const OLD = /\b(Employer Holidays?|PTO Days(?= (?:Reset|boxes|panel|:))|Reset PTO Days|Special PTO|Leave\/Shutdown|Mandated|Auto-plan|Your Maxxer|PTO Results|Compare\b|PTO Request Details|My Plan|Specific Date|Option [A-D]|2\+ Weeks|Personal Reminder\b)/;
+  const OLD = /\b(Employer Holidays?|PTO Days(?= (?:Reset|boxes|panel|:))|Reset PTO Days|Special PTO|Leave\/Shutdown|Mandated|Auto-plan|Your Maxxer|PTO Results|Compare\b|PTO Request Details|My Plan|Specific Date|Not Working|Option [A-D]|2\+ Weeks|Personal Reminder\b)/;
   for (const t of said) { const m = t.match(OLD); if (m) bad("old name", `${m[0]}: ${t.slice(0, 90)}`); }
   // R3 titles, labels and buttons in title case
   const SM = /^(a|an|and|as|at|by|for|in|of|on|or|per|the|to|with|me|from|your)$/, tt = all.filter(e => e.matches("h1, h2, h3, h4, .pht, .fs, .mh, .thl, .st .l, .menu [role^=menuitem], .legend > span, .ltabs button, button, .swl, label") && !e.closest("#year, #detail, #tree, #tree-top, .bk, #legal, #results, .sources, #tlsec, #yrsec, [role=listbox], #scn, .prc, #pk-m"));
@@ -76,6 +76,8 @@ function rules() {
         if (far > (e.matches("[role=menuitem]") ? 140 : 100)) { bad("hover text far off", `${id(e)}: ${Math.round(far)}px from the pointer`); break; } if (far < 1) { bad("hover text over the pointer", id(e)); break; }
         if (r.width < 180 && r.height < 180 && gap(r, ...box) < 1) { bad("hover text over its control", id(e)); break; } if (x < 0 || y < 0 || x + w > innerWidth || y + v > innerHeight) { bad("hover text past the edge", id(e)); break; } } }
     [tip.hidden, tip.textContent, tip.style.left, tip.style.top] = was; }
+  // R15 the left pane is one tab's (after a change of width: below)
+  { const p = [...document.querySelectorAll(".left > .pane")].filter(vis).map(e => e.dataset.p), t = document.querySelector('#ltabs [aria-selected="true"]')?.dataset.t; if (innerWidth > 900 && p.length && (p.length > 1 || p[0] !== t)) bad("left pane", `${t} is selected and ${p.join(", ")} shown`); }
   return { out };
 }
 
@@ -88,6 +90,8 @@ function rules() {
       try { p = await L.show(st, { w, dark, basic }); const r = await p.evaluate(`(${rules.toString()})()`); for (const [k, t] of [...r.out, ...p.errors.map(e => ["script error", e])]) { const key = k + "\t" + t; if (!found.has(key)) found.set(key, []); found.get(key).push(where); }
         await p.context().close(); }
       catch (e) { found.set(`state\t${where}: ${e.message.split("\n")[0]}`, [where]); } }); }
+  // R15 the left pane is one tab's, at every width and after every change of width (Lief, 12/30/2026: Planner and Events side by side, neither tab selected)
+  for (const tab of ["", "events"]) jobs.push(async () => { for (const s of await L.framed([800, 1800, 560, 1800], tab)) if (s.tabs.length !== 1 || (s.w > 900 && (s.panes.length !== 1 || s.panes[0] !== s.tabs[0]))) found.set(`left pane\tafter a change of width to ${s.w}: tabs selected: ${s.tabs.join(", ") || "none"}; shown: ${s.panes.join(", ")}`, ["the page in a frame"]); });
   await pool(jobs); await L.close();
   const rows = [...found].map(([k, w]) => { const [r, t] = k.split("\t"); return [r, t, w]; }).sort((a, b) => a[0].localeCompare(b[0]));
   for (const [r, t, w] of rows) console.error(`ui: ${r}: ${t}   [${w[0]}${w.length > 1 ? ` and ${w.length - 1} more` : ""}]`);
