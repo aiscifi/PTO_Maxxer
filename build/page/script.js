@@ -1442,7 +1442,7 @@ let HLB = null; const hlOff = () => { if (HLB) { HLB = null; refreshYear(); tlCa
 function hlTo(a, b, i) { const same = HLB && HLB[0] === a && HLB[1] === b; HLB = same ? null : [a, b]; if (!same) selDay = i; refreshYear(); renderDetail(); renderSum(); tlCand(); yrSync(); if (!same) calTo(hlMid(a, b)); }
 document.addEventListener("keydown", ev => { if (ev.key === "Escape") hlOff(); });
 // PTO-212, PTO-213 (Lief, chat 102): the selection (Ctrl+click, Cmd+click on a Mac, Select Days on a phone), the day a Shift+click runs from, and Day Status
-const MACK = /Mac|iP(hone|ad|od)/.test(navigator.platform || navigator.userAgent), SELD = new Set(), DS = { i: null, days: [] }; let LASTI = null, SELA = null, SELMODE = false;
+const MACK = /Mac|iP(hone|ad|od)/.test(navigator.platform || navigator.userAgent), SELD = new Set(), DS = { i: null, days: [] }; let LASTI = null, SELA = null, BR = null, SELMODE = false;
 const CELLS = new Map();
 const GHOST = new Map();   // PTO-204: the last day of the year before and the first of the year after, drawn greyed at the ends of a year; view only
 function buildYear() {
@@ -1570,13 +1570,13 @@ $("year").addEventListener("click", ev => {
   const i = +b.dataset.i, gh = !!b._ghost || !YS.has(yearOf(i));   // PTO-204: a greyed day of another year is view only
   if (ev.altKey) return;   // PTO-212 (Lief, chat 102): Alt (Option) does nothing
   if (calMany()) return dayPick(i, gh);   // PTO-592
-  if (SELMODE || (MACK ? ev.metaKey : ev.ctrlKey)) return gh ? undefined : selFlip(i, ev.shiftKey);   // PTO-212, PTO-213: Ctrl (Cmd on a Mac), or a tap in Select Days, selects
+  if (SELMODE || (MACK ? ev.metaKey : ev.ctrlKey)) return gh ? undefined : ctrlPick(i, ev.shiftKey);   // PTO-212, PTO-213: Ctrl (Cmd on a Mac), or a tap in Select Days, selects
   if (!gh && ev.shiftKey && LASTI !== null) return shiftPick(i);
   if (SELD.size) { SELD.clear(); tlCand(); }   // a plain click leaves the selection
   dayPick(i, gh); if (!gh) LASTI = i;
 });
 $("year").addEventListener("mousedown", ev => { if (ev.shiftKey || ev.ctrlKey || ev.metaKey) ev.preventDefault(); });   // no text is selected across the days
-function dayPick(i, gh) { selDay = i; HLB = null; SELA = gh ? null : i; tlCand();   // a day pressed, on the calendar or on the Timeline (PTO-438)
+function dayPick(i, gh) { selDay = i; HLB = null; SELA = gh ? null : i; BR = null; tlCand();   // a day pressed, on the calendar or on the Timeline (PTO-438)
   if (calMany()) { refreshYear(); renderDetail(); return; }   // PTO-592: with several plans on the calendar a day is only selected; a plan's name shows it alone, to change it
   if (isWork(i) && !gh) { if (PTO.has(i)) unclick(i); else { put(i, claimOf(i) || { k: "h" }); const p = PART.get(i); if (p) p.keep = true; } }   // PTO-050: a click fills a part day, the next clears the day. K1 to K6. D2: a click on the workday of a reminder or an On Planner event takes that day as its own
   if (!gh && (isWork(i) || PTO.has(i))) ptoChanged();
@@ -1652,13 +1652,37 @@ function runOf(a, b) { const out = [], st = a <= b ? 1 : -1; for (let i = a; ; i
 function shiftPick(i) { if (!pickable(i)) return; const work = runOf(LASTI, i).filter(isWork);
   const take = isWork(i) ? !PTO.has(i) : work.some(k => !PTO.has(k));
   for (const k of work) if (take && !PTO.has(k)) { put(k, claimOf(k) || { k: "h" }); const p = PART.get(k); if (p) p.keep = true; } else if (!take && PTO.has(k)) unclick(k);
-  SELD.clear(); selDay = i; LASTI = i; SELA = null; ptoChanged(); }
+  SELD.clear(); selDay = i; LASTI = i; SELA = PTO.has(i) ? i : null; BR = null; ptoChanged(); }
 // PTO-654 (Lief, 12/30/2026): the day clicked just before (SELA, outlined) is the selection's first, as in a file list; while a selection is on, its days alone are outlined
 const selDraw = () => { refreshYear(); tlCand(); yrSync(); };
 function selFlip(i, run) { if (!pickable(i)) return;
   if (!run && !SELD.size && SELA !== null && SELA !== i && pickable(SELA) && !blkAt(SELA)) SELD.add(SELA); SELA = null;
   if (run && LASTI !== null) for (const k of runOf(LASTI, i)) SELD.add(k); else if (SELD.has(i)) SELD.delete(i); else if (!blkAt(i)) SELD.add(i);
   LASTI = i; selDraw(); }
+// PTO-656 (Lief, 12/30/2026): Ctrl+click gives a day the state of the current day, the one last clicked or set from Day Status (SELA): PTO as a plain click does, else its reminder, Blackout (Off Work or
+// At Work), Important or holiday. An open day, or none (the page just opened, Escape), selects. BR holds that state while Ctrl+clicks follow, as long as its first day (a) has it; did: how to take back a day it set
+function ctrlPick(i, run) { if (!pickable(i)) return;
+  if (SELMODE || SELD.size) return selFlip(i, run);
+  if (BR && dsOf(BR.a) !== BR.k) BR = null;
+  if (!BR && SELA !== null && pickable(SELA) && dsOf(SELA) !== "clr") BR = { a: SELA, k: dsOf(SELA), w: !!wrkAt(SELA), did: new Map() };
+  const b = BR; if (!b) return selFlip(i, run);
+  if (b.k === "pto") { if (run && LASTI !== null) shiftPick(i); else dayPick(i, false); }
+  else { const days = []; if (run && LASTI !== null) for (let k = LASTI, st = i < LASTI ? -1 : 1; ; k += st) { if (!pickable(k) || (k !== LASTI && blkAt(k) && b.k !== "blk")) break; days.push(k); if (k === i) break; } else days.push(i);
+    selDay = i; HLB = null; if (!run && b.did.has(i) && brHas(b.k, i)) brUndo(b, i); else brSet(b, days.filter(k => !brHas(b.k, k))); }
+  BR = b; LASTI = i; SELA = i; selDraw(); }
+const brHas = (k, i) => k === "rem" ? !!persAt(i) : k === "blk" ? !!blkAt(i) : k === "hol" ? !!holAt(i) : impAt(i);
+function brSet(b, days) { const can = days.filter(i => b.k !== "hol" || isWork(i) || (bankOn(i) && !blkAt(i))).filter(i => b.k !== "imp" || impEvs(i).length); if (!can.length) return ptoChanged();
+  for (const i of can) { const h = bankOn(i); b.did.set(i, { h: HOLD.get(i), p: PART.get(i), t: impEvs(i).filter(e => !e.bank).map(e => [e, e.tier]), c: !!h && US_CAL.has(h.id), x: !!h && US_HID.has(h.id) }); }
+  dsApply(b.k, can, b.w); }
+function brUndo(b, i) { const u = b.did.get(i), h = bankOn(i); b.did.delete(i);
+  if (b.k === "rem") persDrop(persAt(i)); if (b.k === "blk") blkCut(i);
+  if (b.k === "hol" && !CO.delete(i) && h) S.bank[h.id] = INBANK[h.id] = false;
+  if (b.k === "imp") for (const [e, t] of u.t) if (e.tier !== t) setEv(e, t);
+  if (h && (b.k === "hol" || b.k === "imp")) { if (u.c) US_CAL.add(h.id); if (u.x) US_HID.add(h.id); cycDrop(null); syncPkg(); }
+  offBuild(); mandBuild(); if (isWork(i)) { if (u.h && !PTO.has(i)) put(i, u.h); if (u.p) PART.set(i, u.p); }
+  schedChanged(); renderTree(); scnKeep(); }
+const blkCut = i => { S.mand.list = S.mand.list.flatMap(r => { if (!mandOk(r) || i < mandIdx(r.a) || i > mandIdx(r.b)) return [r]; const o = [];
+  if (i > mandIdx(r.a)) o.push({ ...r, b: isoOf(i - 1) }); if (i < mandIdx(r.b)) o.push({ ...r, a: isoOf(i + 1) }); return o; }); };
 const persAt = i => PERS.find(p => p.ev.some(([k]) => k === i));
 const dsOf = i => PTO.has(i) || PART.has(i) ? "pto" : blkAt(i) ? "blk" : holAt(i) ? "hol" : persAt(i) ? "rem" : impAt(i) ? "imp" : "clr";
 // PTO-655 (Lief, 12/30/2026): Important in Day Status is the Important step of Events (PTO-633), for the events the day shows that have that step; a US holiday the user unticked is one
@@ -1677,7 +1701,7 @@ function dsOpen(i, r, touch) { const m = $("dsmenu"), days = SELD.has(i) ? [...S
 function dsShut(back) { const m = $("dsmenu"); if (m.hidden) return; m.hidden = true; const c = CELLS.get(DS.i); DS.i = null; if (back && c) c.focus({ preventScroll: true }); }
 // One status for every day given. Each day takes only what it can: PTO a workday, a Company Holiday a workday or a US holiday's date, Blackout
 // runs of the days given (days off inside them included), a reminder any day. Clear takes off what Day Status can put on.
-function dsApply(k, days) { days = days.filter(pickable); let pers = false, tree = false;
+function dsApply(k, days, work) { days = days.filter(pickable); let pers = false, tree = false;
   const drop = i => { if (PTO.has(i)) unclick(i); PART.delete(i); };
   if (k === "pto") for (const i of days) { if (isWork(i) && !PTO.has(i)) { put(i, claimOf(i) || { k: "h" }); const p = PART.get(i); if (p) p.keep = true; } }
   if (k === "rem") for (const i of days) { drop(i); if (!persAt(i)) { const d = dateOf(i), p = { id: ++persSeq, m: d.getMonth() + 1, d: d.getDate(), name: $("pers-form").dataset.default, named: false, mode: oneMode(yearOf(i)), ev: [] };
@@ -1686,26 +1710,27 @@ function dsApply(k, days) { days = days.filter(pickable); let pers = false, tree
   if (k === "hol") { for (const i of days) { if (blkAt(i)) continue; const h = bankOn(i); if (h) { if (!S.bank[h.id]) { S.bank[h.id] = INBANK[h.id] = true; US_HID.delete(h.id); US_CAL.delete(h.id); tree = true; } } else if (isWork(i)) CO.add(i); }
     if (tree) { cycDrop(null); syncPkg(); } offBuild(); }
   if (k === "blk") { const ds = days.filter(i => !blkAt(i)); let r = null; const runs = []; for (const i of ds) { if (r && i === r.b + 1) r.b = i; else runs.push(r = { a: i, b: i }); }
-    for (const x of runs) { if (S.mand.list.length >= MAND_MAX) break; S.mand.list.push({ name: "Blackout", a: isoOf(x.a), b: isoOf(x.b) }); } }
+    for (const x of runs) { const q = work !== undefined && S.mand.list.find(r => mandOk(r) && r.name === "Blackout" && !r.t && !!r.w === work && (mandIdx(r.b) === x.a - 1 || mandIdx(r.a) === x.b + 1));   // PTO-656: a day beside a plain Blackout row joins it
+      if (q) { if (mandIdx(q.b) < x.a) q.b = isoOf(x.b); else q.a = isoOf(x.a); continue; }
+      if (S.mand.list.length >= MAND_MAX) break; S.mand.list.push({ name: "Blackout", a: isoOf(x.a), b: isoOf(x.b), ...(work ? { w: true } : {}) }); } }
   if (k === "clr") for (const i of days) { drop(i); const p = persAt(i); if (p) { persDrop(p); pers = true; }
     if (CO.delete(i)) offBuild(); const h = bankOn(i); if (h && S.bank[h.id]) { S.bank[h.id] = INBANK[h.id] = false; cycDrop(null); syncPkg(); tree = true; }
     if (h && bankState(h.id) === T_MAJOR) { US_CAL.add(h.id); cycDrop(null); tree = true; }
     if (STD.delete(i)) { offBuild(); tree = true; } const e = OFFEV.get(i); if (e && !e.co && EVS.get(e.id) === T_OFFICIAL) { setEv(e, T_ON); offBuild(); tree = true; }
     for (const x of impEvs(i)) if (!x.bank && x.tier === T_MAJOR) { setEv(x, T_ON); tree = true; }   // PTO-655: an important date goes back to Calendar
-    PRE.delete(i); S.mand.list = S.mand.list.flatMap(r => { if (!mandOk(r) || i < mandIdx(r.a) || i > mandIdx(r.b)) return [r]; const o = [];
-      if (i > mandIdx(r.a)) o.push({ ...r, b: isoOf(i - 1) }); if (i < mandIdx(r.b)) o.push({ ...r, a: isoOf(i + 1) }); return o; }); }
+    PRE.delete(i); blkCut(i); }
   SELD.clear(); SELMODE = false; SELA = null;
   if (tree) { offBuild(); evSync(); } schedChanged(); if (pers) { renderPersonal(); filtersChanged(); } if (tree) renderTree(); scnKeep(); }
 $("dsmenu").addEventListener("click", ev => { const b = ev.target.closest("[data-s]"); if (!b || b.getAttribute("aria-disabled") === "true") return; const k = b.dataset.s, i = DS.i, days = DS.days;
   if (k === "hrs") { dsShut(false); return hrPopOpen(i, HR_HELD); }
   if (k === "sel") { SELMODE = !SELMODE; if (SELMODE) SELD.add(i); else SELD.clear(); dsShut(false); return selDraw(); }
-  dsShut(true); dsApply(k, days); });
+  dsShut(true); selDay = i; HLB = null; dsApply(k, days); SELA = i; LASTI = i; BR = null; });
 $("dsmenu").addEventListener("keydown", ev => { const l = [...$("dsmenu").querySelectorAll("[data-s]")].filter(b => !b.hidden), x = l.indexOf(document.activeElement);
   if (ev.key === "Escape") { ev.preventDefault(); ev.stopPropagation(); dsShut(true); }
   else if (ev.key === "ArrowDown" || ev.key === "ArrowUp") { ev.preventDefault(); l[(x + (ev.key === "ArrowDown" ? 1 : l.length - 1)) % l.length].focus(); } });
 document.addEventListener("pointerdown", ev => { if (!$("dsmenu").contains(ev.target)) dsShut(false); }, true);
 addEventListener("scroll", ev => { if (!$("dsmenu").contains(ev.target)) dsShut(false); }, true);
-document.addEventListener("keydown", ev => { if (ev.key === "Escape" && $("dsmenu").hidden && (SELD.size || SELMODE || SELA !== null)) { SELD.clear(); SELMODE = false; SELA = null; selDraw(); } });   // Escape leaves the selection
+document.addEventListener("keydown", ev => { if (ev.key === "Escape" && $("dsmenu").hidden && (SELD.size || SELMODE || SELA !== null)) { SELD.clear(); SELMODE = false; SELA = BR = null; selDraw(); } });   // Escape leaves the selection
 // PTO-239 (Lief, chat 71: option 4; chat 102): a press and hold on a name that is cut off in Day details or the Event Catalog shows it whole above it,
 // until the next press or a scroll; the click that ends the hold does not step the event. PTO-177's one-line cut stands.
 { const pop = $("namepop"); let tm = 0, at = null, held = false; const off = () => { clearTimeout(tm); tm = 0; }, shut = () => { pop.hidden = true; };
@@ -2905,12 +2930,12 @@ function yrDraw() { const ly = tlYears(); if (!ly.includes(YR.y)) YR.y = tlYear(
     for (const x of D.marks.get(i)?.l || []) if (!l.includes(x.n)) l.push(x.n); const b = D.brk.find(x => i >= x.a && i <= x.b); if (b) l.push(b.title); return l.filter(Boolean).join(" · "); };
   let o = ""; for (const mm of ms) { const a = dayIndex(y, mm, 1), b = dayIndex(y, mm + 1, 1); let g = DAYNAMES.map(d => `<b>${d[0]}</b>`).join("") + "<span></span>".repeat(D.y0 > a + 6 - dowOf(a) && D.y0 < b ? 0 : dowOf(a));
     for (let i = D.y0 > a + 6 - dowOf(a) && D.y0 < b ? D.y0 - dowOf(D.y0) : a; i < b; i++) { if (i < D.y0) { g += "<span></span>"; continue; } const k = D.cls.get(i), cl = { p: "pto", e: "pre", h: "legal", l: "leave", o: "off", w: D.wk.has(i) ? "wrk" : D.fr.has(i) ? "part" : "" }[k], m = D.marks.get(i)?.m, t = what(i), d = dateOf(i);
-      g += `<i class="yd ${cl}${(k === "p" || D.fr.has(i)) && D.over(i) ? " ov" : ""}${D.sel(i) ? " str" : ""}${m ? " mk " + m : ""}${isPast(i) ? " past" : ""}${i === TODAY_I ? " today" : ""}${i === YR.f ? " kf" : ""}${HLB && i >= HLB[0] && i <= HLB[1] ? " hl" : ""}${SELD.has(i) ? " msel" : ""}" data-i="${i}" title="${esc(`${DAYNAMES[d.getDay()]}, ${monDay(i)}${t ? ": " + t : ""}`)}">${d.getDate()}</i>`; }
+      g += `<i class="yd ${cl}${(k === "p" || D.fr.has(i)) && D.over(i) ? " ov" : ""}${D.sel(i) ? " str" : ""}${m ? " mk " + m : ""}${isPast(i) ? " past" : ""}${i === TODAY_I ? " today" : ""}${i === YR.f ? " kf" : ""}${HLB && i >= HLB[0] && i <= HLB[1] ? " hl" : ""}${SELD.has(i) || (i === selDay && !SELD.size && !HLB) ? " msel" : ""}" data-i="${i}" title="${esc(`${DAYNAMES[d.getDay()]}, ${monDay(i)}${t ? ": " + t : ""}`)}">${d.getDate()}</i>`; }
     o += `<section class="yrm" aria-label="${MNAMES[mm]} ${y}"><button type="button" class="yrmt" data-m="${mm}" title="Show ${MNAMES[mm]} on the calendar">${MNAMES[mm]}</button><div class="yrg">${g}</div></section>`; }
   c.innerHTML = o; }
 const yrPick = i => { if (SELD.size) SELD.clear(); dayPick(i, !YS.has(yearOf(i))); if (pickable(i)) LASTI = i; yrSync(); };
 // PTO-654: Ctrl, Shift and the right click act on Year's days as on the calendar's (every click there took PTO, or gave it back, until v2.2.g)
-function yrClick(i, ev) { if (ev.altKey) return; if (SELMODE || (MACK ? ev.metaKey : ev.ctrlKey)) return selFlip(i, ev.shiftKey); if (ev.shiftKey && LASTI !== null) return shiftPick(i); yrPick(i); }
+function yrClick(i, ev) { if (ev.altKey) return; if (SELMODE || (MACK ? ev.metaKey : ev.ctrlKey)) return ctrlPick(i, ev.shiftKey); if (ev.shiftKey && LASTI !== null) return shiftPick(i); yrPick(i); }
 $("yr-c").addEventListener("mousedown", ev => { if (ev.shiftKey || ev.ctrlKey || ev.metaKey) ev.preventDefault(); });
 $("yr-c").addEventListener("contextmenu", ev => { const b = ev.target.closest(".yd"); if (!b || !pickable(+b.dataset.i)) return; ev.preventDefault(); dsOpen(+b.dataset.i, b.getBoundingClientRect(), ev.pointerType === "touch"); });
 // PTO-312 (Lief, chat 104): the calendar's zoom, - and + at the pane's upper right: Month, Months, Year (Month and Months in Basic); + is closer, - wider, each off at its end
@@ -2974,7 +2999,7 @@ new MutationObserver(() => requestAnimationFrame(czMark)).observe($("year"), { c
     if (ev.pointerType === "touch") { TL.swipe = false; const x = v.scrollLeft + px(ev); TL.r = Math.min(TL.y1 - 1, Math.max(TL.y0, TL.a + Math.floor(x / TL.P))); tlRead(); }   // PTO-557 (Lief, chat 106): a tap takes the day tapped (a first tap only moved the line there until v2.1.p)
     if (ev.altKey) return;   // PTO-212 (Lief, chat 102): Alt does nothing; Shift and Ctrl (Cmd on a Mac) act on the Timeline's day as on the calendar's
     const mk = MACK ? ev.metaKey : ev.ctrlKey, k = se ? +se.dataset.k : SCN.cur;
-    if (TL.r !== null && pickable(TL.r) && (mk || (ev.shiftKey && LASTI !== null))) { if (k !== SCN.cur) { scnKeep(); scnGo(k); } return mk ? selFlip(TL.r, ev.shiftKey) : shiftPick(TL.r); }
+    if (TL.r !== null && pickable(TL.r) && (mk || (ev.shiftKey && LASTI !== null))) { if (k !== SCN.cur) { scnKeep(); scnGo(k); } return mk ? ctrlPick(TL.r, ev.shiftKey) : shiftPick(TL.r); }
     if (SELD.size) SELD.clear(); tlPick(se ? +se.dataset.k : undefined); if (TL.r !== null && pickable(TL.r)) LASTI = TL.r; });
   v.addEventListener("mousedown", ev => { if (ev.shiftKey || ev.ctrlKey || ev.metaKey) ev.preventDefault(); });
   // PTO-212 (Lief, chat 102): a right click (a press and hold on a phone) on a day of the Timeline opens Day Status there, the line put on that day
@@ -4019,7 +4044,7 @@ function startOld(sd, num, hu) {
   S.bal[y] = had - gr * past >= 0 ? { grant: r2(gr), carry: r2(had - gr * past) } : { grant: r2(had + to), carry: null };
 }
 function applyScenario(d, stay) {   // stay: the view keeps its place (a start date is brought into view otherwise)
-  GIVEN.clear(); scnApply(d); AUTOUNDO = null;
+  GIVEN.clear(); scnApply(d); AUTOUNDO = null; SELA = BR = null;
   candDays = new Set();
   viewYears(ST !== null ? rngFrom() : [...YS]); selDay = homeDay(); PGL.clear(); KEEP.clear(); prune(); renderStart(); renderSchedule(); ptoChanged(); filtersChanged(); if (!stay) requestAnimationFrame(startShow);
 }
