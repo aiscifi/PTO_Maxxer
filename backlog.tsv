@@ -13,8 +13,8 @@ PTO-664	Planner	2.2A		Built	v2_3_features	Important Dates counts six and shows s
 PTO-665	Planner	2.2A		Built	v2_3_features	Only Important Dates starts off in the Planner's list				Lief, 12/30/2026			
 PTO-666	Planner	2.2A		Built	v2_3_features	The hover text of Important Dates lists the names of its dates				Lief, 12/30/2026			
 PTO-667	Calendar	2.2A		Built	v2_3_features	New Year's Eve shows as a Company Holiday and is not in the Company Holidays list				Lief, 12/30/2026			
-PTO-668	UX	2.2A		Open	v2_3_features	Rename leaves the right click everywhere; the pencil is the one way to rename							
-PTO-669	Planner	2.2A		Open	v2_3_features	Clear on several days picked by Ctrl+click or Shift+click clears every state on them but Holidays, with a confirm that says what goes							
+PTO-668	UX	2.2A		In progress	v2_3_features	Rename leaves the right click everywhere; the pencil is the one way to rename							
+PTO-669	Planner	2.2A		In progress	v2_3_features	Clear on several days picked by Ctrl+click or Shift+click clears every state on them but Holidays, with a confirm that says what goes							
 PTO-670	UX	2.2A		Open	v2_3_features	Day Details in real time: the day under the pointer, the keyboard or a tap, while viewing the calendar or the Timeline (mockups first)							
 PTO-671	UX	2.2A		Built	v2_3_features	Planner cards: the blue outline of the card under the pointer is as thick on the left as on its other sides							
 PTO-672	UX	2.2A		Built	v2_3_features	Planner cards: the blue outline no longer flickers between the cards and the pane as the list scrolls							

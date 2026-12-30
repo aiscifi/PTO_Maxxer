@@ -1716,15 +1716,14 @@ function dsOpen(i, r, touch) { const m = $("dsmenu"), days = inSel(i) ? selAll()
   const why = { pto: days.some(wrkAt) ? "Blackout allows no PTO here" : "No workday here to take", hol: "No workday here to make a holiday", imp: "A holiday already names its break", clr: "Nothing to clear here. Holidays stay" };
   for (const b of m.querySelectorAll("[data-s]")) { const k = b.dataset.s;
     if (k in can) { b.setAttribute("aria-checked", k === "imp" ? days.every(impAt) : st.size === 1 && st.has(k)); if (can[k]) { b.removeAttribute("aria-disabled"); b.title = k === "imp" ? IMP_TIP : ""; } else { b.setAttribute("aria-disabled", "true"); b.title = why[k]; } } }
-  // PTO-658: an entry for each thing on the day that has a name of the user's to change; for several days, what they have in common
   DS.at = new DOMRect(r.left, r.top, r.right - r.left, r.bottom - r.top);
   const hrs = days.length === 1 && !YRON && hrAble(CELLS.get(i)); $("ds-hrs").hidden = !hrs; $("ds-sel").hidden = !touch; $("ds-sel").textContent = SELMODE ? "Done Selecting" : "Select Days"; $("ds-sep").hidden = !hrs && !touch;
-  m.hidden = false; dsPlace(r);
+  m.hidden = false; dsPlace(r);   // the room for Clear's note is kept from the start, so that Confirm comes where Clear was pressed
   (m.querySelector('[aria-checked="true"]') || m.querySelector("[data-s]:not([aria-disabled])"))?.focus({ preventScroll: true }); }
-function dsPlace(r) { const m = $("dsmenu"), W = m.offsetWidth, H = m.offsetHeight;
-  m.style.left = Math.max(8, Math.min(r.left, innerWidth - W - 8)) + "px"; m.style.top = Math.max(8, r.bottom + 6 + H > innerHeight - 8 ? r.top - H - 6 : r.bottom + 6) + "px"; }
+function dsPlace(r) { const m = $("dsmenu"), W = m.offsetWidth, H = m.offsetHeight, n = $("ds-note"); n.textContent = DS.days.length > 1 ? clrSays(DS.days) : ""; n.hidden = !n.textContent; const F = m.offsetHeight; n.hidden = true; n.textContent = "";
+  m.style.left = Math.max(8, Math.min(r.left, innerWidth - W - 8)) + "px"; m.style.top = Math.max(8, r.bottom + 6 + F > innerHeight - 8 ? Math.min(r.top - H - 6, innerHeight - 8 - F) : r.bottom + 6) + "px"; }
 // PTO-669: Clear for several days asks first, as the Resets do (Confirm), and says under it what goes. Holidays stay, of any kind; for one day Clear takes a holiday too, without asking
-function dsArm(on) { const b = $("dsmenu").querySelector('[data-s="clr"]'), n = $("ds-note"); if (on) b.dataset.arm = 1; else delete b.dataset.arm; b.textContent = on ? "Confirm" : "Clear"; n.textContent = on ? clrSays(DS.days) : ""; n.hidden = !on; if (on) { b.setAttribute("aria-label", "Confirm clearing"); dsPlace(DS.at); } else b.removeAttribute("aria-label"); }
+function dsArm(on) { const b = $("dsmenu").querySelector('[data-s="clr"]'), n = $("ds-note"); if (on) b.dataset.arm = 1; else delete b.dataset.arm; b.textContent = on ? "Confirm" : "Clear"; n.textContent = on ? clrSays(DS.days) : ""; n.hidden = !on; if (on) { b.setAttribute("aria-label", "Confirm clearing"); } else b.removeAttribute("aria-label"); }
 function clrSays(days) { const has = new Set(days), out = i => !has.has(i), c = (n, a, b = a + "s") => n ? [`${n} ${n === 1 ? a : b}`] : [], and = l => l.length > 1 ? `${l.slice(0, -1).join(", ")} and ${l[l.length - 1]}` : l[0];
   const rem = [...new Set(days.map(persAt).filter(Boolean))], blk = days.filter(blkAt), imp = [...new Set(days.flatMap(i => impEvs(i).filter(e => (e.bank ? bankState(e.bank) : e.tier) === T_MAJOR)))];
   const l = [...c(days.filter(i => PTO.has(i) || PART.has(i)).length, "PTO day"), ...c(rem.length, "reminder"), ...c(blk.length, "blackout date"), ...c(imp.length, "important date")]; if (!l.length) return "";
