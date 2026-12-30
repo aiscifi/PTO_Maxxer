@@ -995,7 +995,7 @@ let goPane = () => {};
     top[from] = at(from).scrollTop; LEFT.dataset.tab = t;
     TABS.forEach(b => { const on = b.dataset.t === t; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
     if (FIRST[t]) { $(FIRST[t]).open = true; delete FIRST[t]; }
-    fixTops(); if (!NARROW.matches) at(t).scrollTop = top[t] || 0;   // on a phone each pane keeps its own place
+    pfShut(); pfTab(); fixTops(); if (!NARROW.matches) at(t).scrollTop = top[t] || 0;   // on a phone each pane keeps its own place
   };
   const slide = (t, smooth) => { const x = PANES.indexOf(t); if (x < 0 || Math.abs(DESK.scrollLeft - x * DESK.clientWidth) < 2) return;
     aim = t; clearTimeout(aimT); aimT = setTimeout(() => { aim = null; }, 900);
@@ -1012,8 +1012,8 @@ let goPane = () => {};
   addEventListener("resize", fit); NARROW.addEventListener("change", fit);
   const shown = () => TABS.filter(b => getComputedStyle(b).display !== "none");
   TABS.forEach(b => {
-    b.addEventListener("click", () => pick(b.dataset.t));
-    b.addEventListener("keydown", ev => { const d = { ArrowLeft: -1, ArrowRight: 1 }[ev.key]; if (!d) return;
+    b.addEventListener("click", () => { if (b.dataset.t === "max" && LEFT.dataset.tab === "max") return pfTog(); pfShut(); pick(b.dataset.t); });   // PTO-647: the selected Planner tab opens its filters
+    b.addEventListener("keydown", ev => { if (ev.key === "ArrowDown" && b.dataset.t === "max" && LEFT.dataset.tab === "max") { ev.preventDefault(); if ($("pflt").hidden) pfTog(); $("pflt").querySelector("button").focus(); return; } const d = { ArrowLeft: -1, ArrowRight: 1 }[ev.key]; if (!d) return;
       ev.preventDefault(); const v = shown(), x = v.indexOf(b); pick(v[(x + d + v.length) % v.length].dataset.t, true); });
   });
 }
@@ -2005,11 +2005,46 @@ function renderSugs() {
     const ya = clampY(yearOf(x.a)), yz = clampY(yearOf(x.b)), y = x.G.length < 2 ? cardYear(x.G[0]) : shown(ya) ? ya : shown(yz) ? yz : cardYear(x.G[0]); if (!YF.sug.has(y)) continue;   // PTO-106: only the years shown; a card not listed keeps what it holds
     rowsTo(y, x.a); listed[y] = 1; $("sugs" + y).append(breakCard(x, segs, B, y)); }
   for (const y of YEARS) { if (shown(y)) rowsTo(y, Infinity); if (!listed[y]) $("sugs" + y).innerHTML = `<p class="note">No breaks or holidays in ${y}.</p>`; }
-  $("sugscroll").scrollTop = top; ttlFit();
+  pfPaint(); $("sugscroll").scrollTop = top; ttlFit();
   if (sugFocus) { const [g, side, n] = sugFocus; sugFocus = null; const p = [...document.querySelectorAll(".sugs .pip")].find(p => p.dataset.g === g && p.dataset.side === side && p.dataset.n === n);
     if (p && !p.disabled) { if (sugQuiet) sugQuiet[3] = p; p.focus({ preventScroll: true }); } else { sugQuiet = null; CARDS.get(g)?.el.querySelector(".ttl").focus({ preventScroll: true }); } }   // v0.7.52: the chevron clicked is gone after the redraw (C7), so nothing is left to keep quiet
   else if (actD) document.querySelector(`.sugs button[data-i="${actD}"]`)?.focus({ preventScroll: true });   // the day pressed keeps the focus
 }
+// ---------- PTO-647 (Lief, 12/30/2026): the Planner's filters, a menu on the selected Planner tab. Rule A14 ----------
+// They change what this list shows and nothing else. A card has one kind, its band's; it is hidden, not left out, so the rules read every card. Important dates and Blackout have no card:
+// a line each (.bk.slim) for those outside every card shown, off as the page loads. Nothing is stored.
+const PFK = [["free", "Holidays, No PTO"], ["own", "Added by You"], ["auto", "Added by Auto Maxxer"], ["rem", "Reminders"], ["imp", "Important Dates"], ["blk", "Blackout"]];
+const PF = { on: { free: true, own: true, auto: true, rem: true, imp: false, blk: false }, had: null, view: "" };
+const pfKind = c => ["auto", "rem", "free", "imp", "blk"].find(k => c.classList.contains(k)) || "own";
+// The lines: { k, n: its name, a, b }, for the years the list shows, clipped to the days shown
+function pfLines() { const out = [], cards = [...document.querySelectorAll(".sugs .bk:not(.slim, [hidden])")].map(c => [+c.dataset.a, +c.dataset.b]), lo = Math.max(MINI, floorI()), hi = Math.min(MAXI, EN ?? MAXI), live = liveYears();
+  const add = (k, n, a, b) => { a = Math.max(a, lo); b = Math.min(b, hi); if (a > b || !YF.sug.has(yearOf(a)) || !live.includes(yearOf(a))) return; for (let i = a; i <= b; i++) if (!cards.some(([x, y]) => i >= x && i <= y)) { out.push({ k, n, a, b }); return; } };
+  const run = new Map(); for (let i = lo; i <= hi; i++) for (const e of at(i)) if (!e.pers && e.tier === T_MAJOR && visible(e)) { const n = e.bank ? holShort(BANK_BY_ID[BANK_BY_ID[e.bank].of].name) : impName(e.n), r = run.get(n); if (r && r.b === i - 1) r.b = i; else { const q = { n, a: i, b: i }; if (r) add("imp", r.n, r.a, r.b); run.set(n, q); } }
+  for (const r of run.values()) add("imp", r.n, r.a, r.b);
+  for (const r of S.mand.list) if (mandOk(r)) add("blk", r.name && r.name !== "Break" ? r.name : "Blackout", mandIdx(r.a), mandIdx(r.b));
+  return out.sort((p, q) => p.a - q.a || p.b - q.b); }
+function pfLine(x) { const c = document.createElement("div"), w = document.createElement("div"), t = cardTo(x.n), when = x.a === x.b ? `${DAYNAMES[dateOf(x.a).getDay()].slice(0, 3)}, ${monDay(x.a)}` : rng(x.a, x.b, monDay), word = x.k === "imp" ? "Important" : "Blackout";
+  c.className = "bk slim " + x.k; c.dataset.a = x.a; c.dataset.b = x.b; c.setAttribute("role", "group"); c.setAttribute("aria-label", `${x.n}, ${when}, ${word}`); w.className = "bkw"; t.title = `${x.n}, ${when}`;
+  { const s = document.createElement("span"); s.textContent = x.n; t.replaceChildren(s); } for (const [k, v] of [["bkn", when], ["bks", word]]) { const s = document.createElement("span"); s.className = k; s.textContent = v; w.append(s); } w.prepend(t); c.append(w);
+  c.addEventListener("click", () => { if (getSelection().isCollapsed) hlTo(x.a, x.b, x.a); }); return c; }
+function pfPaint() { document.querySelectorAll(".sugs :is(.slim, .pfnote)").forEach(e => e.remove());
+  const cards = [...document.querySelectorAll(".sugs > .bk, .sugs > .partrow")], n = Object.fromEntries(PFK.map(([k]) => [k, 0])), view = [SCN.cur, ...YF.sug, floorI(), EN].join(), now = new Set(), keys = c => c.dataset.a === undefined ? ["part" + c.textContent] : range(+c.dataset.a, +c.dataset.b).flatMap(i => [PTO.has(i) && "p" + i, holAt(i) && "h" + i, at(i).some(e => e.pers) && "r" + i].filter(Boolean));
+  for (const c of cards) { const k = pfKind(c); n[k]++; for (const q of keys(c)) { now.add(q); if (PF.had && PF.view === view && !PF.had.has(q)) PF.on[k] = true; } }   // what the user has just added is never hidden
+  PF.had = now; PF.view = view; for (const c of cards) c.hidden = !PF.on[pfKind(c)];
+  const lines = pfLines(); for (const x of lines) { n[x.k]++; if (!PF.on[x.k]) continue; const box = $("sugs" + yearOf(x.a)); if (!box) continue; box.querySelector(":scope > .note")?.remove(); box.insertBefore(pfLine(x), [...box.children].find(c => +c.dataset.a > x.a) || null); }
+  for (const box of document.querySelectorAll(".sugs")) if (box.children.length && [...box.children].every(c => c.hidden)) { const p = document.createElement("p"); p.className = "note pfnote"; p.textContent = "Everything in this list is hidden. Press Planner above to choose what shows."; box.append(p); }
+  PF.n = n; for (const b of $("pflt").querySelectorAll("button")) { const k = b.dataset.k; b.setAttribute("aria-checked", PF.on[k]); b.querySelector("em").textContent = n[k]; }
+  pfTab(); }
+function pfTab() { const b = $("ltabs").querySelector('[data-t="max"]'), on = $("lpane").dataset.tab === "max", n = PF.n || {}, all = PFK.reduce((t, [k], j) => t + (j < 4 || PF.on[k] ? n[k] || 0 : 0), 0), seen = PFK.reduce((t, [k]) => t + (PF.on[k] ? n[k] || 0 : 0), 0), cut = PFK.slice(0, 4).some(([k]) => !PF.on[k] && n[k]);
+  $("pf-n").textContent = cut ? ` ${seen} of ${all}` : ""; b.title = on ? "Choose what this list shows" : "Show the Planner"; if (on) b.setAttribute("aria-haspopup", "true"); else b.removeAttribute("aria-haspopup"); }
+function pfShut(back) { const w = $("pflt"); if (w.hidden) return; w.hidden = true; const b = $("ltabs").querySelector('[data-t="max"]'); b.setAttribute("aria-expanded", "false"); if (back) b.focus(); }
+function pfTog() { const w = $("pflt"), b = $("ltabs").querySelector('[data-t="max"]'); if (!w.hidden) return pfShut(); w.hidden = false; b.setAttribute("aria-expanded", "true"); const r = b.getBoundingClientRect(); w.style.left = Math.max(8, Math.min(r.left, innerWidth - w.offsetWidth - 8)) + "px"; w.style.top = r.bottom + 5 + "px"; if (b.matches(":focus-visible")) w.querySelector("button").focus(); }
+{ const w = $("pflt"); w.innerHTML = `<h3 id="pf-h">Show in This List</h3>` + PFK.map(([k, l]) => `<button type="button" role="switch" data-k="${k}" class="${k}"><u></u><b>${l}</b><em></em><i class="swt"></i></button>`).join("");
+  w.addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; PF.on[b.dataset.k] = !PF.on[b.dataset.k]; pfPaint(); ttlFit(); });
+  w.addEventListener("keydown", ev => { const d = { ArrowDown: 1, ArrowUp: -1 }[ev.key], l = [...w.querySelectorAll("button")]; if (ev.key === "Tab" && document.activeElement === l[ev.shiftKey ? 0 : l.length - 1]) { pfShut(true); if (ev.shiftKey) ev.preventDefault(); return; } if (!d) return; ev.preventDefault(); l[(l.indexOf(document.activeElement) + d + l.length) % l.length].focus(); });
+  document.addEventListener("pointerdown", ev => { if (!w.contains(ev.target) && !ev.target.closest?.('#ltabs [data-t="max"]')) pfShut(); }, true);
+  document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !w.hidden) { ev.preventDefault(); ev.stopPropagation(); pfShut(true); } }, true);
+  document.addEventListener("focusin", ev => { if (!w.contains(ev.target) && !ev.target.closest('#ltabs [data-t="max"]')) pfShut(); }); addEventListener("resize", () => pfShut()); }
 // A day in a card pressed (A3, A4; Lief, 12/27/2026: "clicking one of the days does not remove the card"): a PTO day is given back and stays as an outline, an outlined day is taken. The hours of a part day stay.
 function cardDay(i, G) { selDay = i; HLB = null; candDays = new Set();
   if (PTO.has(i)) { const a = autoTag(i), c = claimOf(i), p = PART.get(i); if (p) p.keep = false; letGo(i); if (c) GIVEN.add(i); else if (!p) AWAY.push({ d: [i], a }); }
@@ -2039,7 +2074,7 @@ function breakCard(x, segs, B, y) {
   w0.append(hn, n1, tc, wb); card.setAttribute("aria-label", `${name}, ${when}, ${[days, cost, bw].filter(Boolean).join(", ")}`); const kd = { "Company Holiday": "free", "Your Reminder": "rem", "Added by You": "own" }[bw]; if (kd) card.classList.add(kd);
   { const give = p.filter(i => !isPast(i)), rest = [...own.values()], x1 = !p.length && rest.length ? rest.map(cardX).find(Boolean) : null;
     if (give.length || x1) { const r = el("button", "bkr", "\u00d7"); r.type = "button"; r.title = give.length ? "Take this break out of your plan" : x1.what; r.setAttribute("aria-label", `${r.title}: ${name}`);
-      r.addEventListener("click", () => { if (!give.length && !rest.some(G => G.away)) return x1.go(); for (const i of give) { const q = PART.get(i); if (q) q.keep = false; letGo(i); } AWAY = AWAY.filter(g => !rest.some(G => G.away === g)); for (const i of D) GIVEN.delete(i); candDays = new Set(); const at = [...document.querySelectorAll(".sugs .bk")].indexOf(card); ptoChanged(); scnKeep(); const l = document.querySelectorAll(".sugs .bk"); l[Math.min(at, l.length - 1)]?.querySelector(".ttl").focus({ preventScroll: true }); }); w0.append(r); } }
+      r.addEventListener("click", () => { if (!give.length && !rest.some(G => G.away)) return x1.go(); for (const i of give) { const q = PART.get(i); if (q) q.keep = false; letGo(i); } AWAY = AWAY.filter(g => !rest.some(G => G.away === g)); for (const i of D) GIVEN.delete(i); candDays = new Set(); const at = [...document.querySelectorAll(".sugs .bk:not([hidden])")].indexOf(card); ptoChanged(); scnKeep(); const l = document.querySelectorAll(".sugs .bk:not([hidden])"); l[Math.min(at, l.length - 1)]?.querySelector(".ttl").focus({ preventScroll: true }); }); w0.append(r); } }
   // The strip. Up to nine days in one row with their numbers; up to twelve, smaller; more, in rows
   const w = el("div", "bkb"), d = el("div", "bkd" + (D.length > 9 ? " m" : "")); d.style.setProperty("--c", D.length > 12 ? Math.ceil(D.length / Math.ceil(D.length / 12)) : D.length);
   const cols = +d.style.getPropertyValue("--c"); if (cols > 10) d.classList.add("x");   // x: the narrowest days, whose month is set a little smaller
@@ -2053,6 +2088,7 @@ function breakCard(x, segs, B, y) {
   const say = w => { if (!w) { tc.textContent = cost; n1.textContent = days; card.classList.remove("pv"); return; }
     const add = new Set(w.add), out = new Set(w.gone), off = k => add.has(k) || (isOff(k) && !out.has(k)), at0 = w.add.length ? w.add[0] : (w.side === "L" ? act[0] : act[act.length - 1])?.at ?? x.a, [a, b] = runAround(at0, off), n = range(a, b).filter(k => add.has(k) || (PTO.has(k) && !out.has(k))).length;
     tc.textContent = plural(n, "PTO Day"); n1.textContent = plural(b - a + 1, "Day"); card.classList.add("pv"); };
+  card.dataset.a = x.a; card.dataset.b = x.b;
   const M = x.G.map(G => cardSteps(G, B, say)); x.G.forEach((G, k) => CARDS.set(G.key, { el: card, m: M[k] }));
   w.append(M[0].L, d, M[M.length - 1].R); card.append(w0, w); for (const i of x.part || []) card.append(partRow(i, y));
   return card; }
@@ -2859,7 +2895,7 @@ function tlCard(g) { if (document.body.classList.contains("lc")) { document.body
   const c = CARDS.get(g)?.el; if (!c) return;
   for (const f of [$("p-max"), c.closest("details")]) if (f && f.tagName === "DETAILS") f.open = true;
   cardSeek(g); c.querySelector(".ttl").focus({ preventScroll: true }); }
-function cardSeek(g) { const c = CARDS.get(g)?.el; if (!c) return; c.scrollIntoView({ block: "center", behavior: "smooth" }); c.classList.remove("seek"); void c.offsetWidth; c.classList.add("seek"); clearTimeout(c.seekT); c.seekT = setTimeout(() => c.classList.remove("seek"), 1800); }
+function cardSeek(g) { const c = CARDS.get(g)?.el; if (!c) return; if (c.hidden) { PF.on[pfKind(c)] = true; pfPaint(); } c.scrollIntoView({ block: "center", behavior: "smooth" }); c.classList.remove("seek"); void c.offsetWidth; c.classList.add("seek"); clearTimeout(c.seekT); c.seekT = setTimeout(() => c.classList.remove("seek"), 1800); }
 const tlTo = i => { const v = $("tl-view"); v.scrollLeft = TL.X(i) + TL.P / 2 - v.clientWidth / 2; };
 // Zoom: k times closer (or a view, "3" or "y"), the day at px (from the view's left edge) keeping its place; dy: that day, where it is not the one now at px (TL.hold)
 function tlZoom(k, px, dy) { const v = $("tl-view"), at = px ?? (TL.r !== null && TL.X(TL.r) >= v.scrollLeft && TL.X(TL.r) <= v.scrollLeft + v.clientWidth ? TL.X(TL.r) - v.scrollLeft : v.clientWidth / 2), day = dy ?? (v.scrollLeft + at) / TL.P, was = TL.P;
@@ -3601,7 +3637,7 @@ $("theme-g").addEventListener("click", ev => { const b = ev.target.closest("butt
     { n: "Year", x: "custom range dates next multi-year two three years start end", a: "The dates shown: this year, next year, up to three years, or a Custom Range you type.", adv: 1, go: () => yearTo() },
     { n: "Country", x: "canada united states international region", a: "Only the United States is available now.", go: () => $("ctbox") },
     { n: "Basic and Advanced", x: "mode simple features settings more hidden", a: "Basic keeps the plan\u2019s core on one screen. Advanced adds Carryover, Accruals, Hours, Shifts, Blackout, Reminders, the Timeline, Events and four Cals.", go: () => $("mtog") },
-    { n: "Planner Cards", x: "arrow arrows chevron extend break longer shorter remove", a: "Each card is one break. An arrow adds the next workdays to that end; {c} a PTO day to give it back.", adv: 1, go: () => { goPane("max"); return document.querySelector("#sugscroll .bk"); } },
+    { n: "Planner Cards", x: "arrow arrows chevron extend break longer shorter remove filter filters show hide list", a: "Each card is one break. An arrow adds the next workdays to that end; {c} a PTO day to give it back. {C} the Planner tab again to choose which cards show.", adv: 1, go: () => { goPane("max"); return document.querySelector("#sugscroll .bk"); } },
     { n: "Events", x: "find search day observance festival diwali moon sports", a: "Find any day by name, and put it on your calendar.", adv: 1, go: () => { goPane("events"); return $("q").closest(".search"); } },
     { n: "Calendar", x: "month day pick add use pto manual hand edit change vacation company holiday approved booked", a: "{C} a workday to use PTO on it, and again to give it back. {R} a day for more, such as a reminder or a company holiday.", go: () => { calTo(); return document.querySelector("#year .month") || $("year"); } },
     { n: "Timeline", x: "line year glance overview view", a: "The year on one line: your breaks, the holidays and your totals.", adv: 1, go: () => { if (!TLON) setView(true); if (NARROW.matches) goPane("cal"); return $("vtog").getClientRects().length ? $("vtog") : $("tlsec"); } },

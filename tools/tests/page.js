@@ -222,6 +222,13 @@ const CASES = {
       T.toTier(ev("Father's Day", dad).id, dad, 4); eq("taken off", nm(jun), "Juneteenth");
       T.reset(); IMP = false; T.click(may); eq("arrows past Mother's Day", T.pipsN(T.card(may), "R") > 1, true); eq("a break with no name", nm(may), "May Break"); T.auto("bal"); eq("names, no month", [d("02/15/2027"), d("12/28/2027")].map(i => /January|February|December|Break|Eve/.test(T.cardEl(T.card(i)).getAttribute("aria-label").replace(/, [A-Z][a-z]{2} \d.*/, ""))), [false, false]); inv("named"); }
     finally { IMP = true; T.reset(); } return F; },
+  "PF1 (PTO-647, A14) the Planner's filters change the list alone; a card has one kind; what is added is never hidden": () => {
+    const tab = document.querySelector('#ltabs [data-t="max"]'), mn = $("pflt"), sw = k => mn.querySelector("." + k).click(), seen = () => [...document.querySelectorAll(".sugs .bk")].filter(c => !c.hidden).map(pfKind), only = k => seen().filter(x => x === k).length, was = { ...PF.on };
+    try { T.reset(); IMP = false; goPane("max", true); T.auto("bal"); T.remind(d("05/12/2027"), "Birthday"); T.click(d("03/10/2027")); const plan = T.pto(), all = seen().length; eq("as it loads", [only("imp"), only("blk"), tab.querySelector("#pf-n").textContent], [0, 0, ""]);
+      tab.click(); eq("the tab opens it", [mn.hidden, tab.getAttribute("aria-expanded")], [false, "true"]); const n = PF.n; eq("the counts add up to the cards", n.free + n.own + n.auto + n.rem, all);
+      sw("free"); eq("Holidays off", [only("free"), seen().length, T.pto() === plan], [0, all - n.free, true]); sw("imp"); eq("Important Dates on: a line each, in date order", [only("imp"), PF.n.imp > 0], [PF.n.imp, true]); { const l = [...document.querySelectorAll(".sugs .bk")].map(c => +c.dataset.a); eq("in date order", l, l.slice().sort((a, b) => a - b)); }
+      document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); eq("Escape shuts it", mn.hidden, true); sw("own"); eq("Added by You off", only("own"), 0); T.click(d("08/18/2027")); eq("a day taken turns it on", [PF.on.own, only("own")], [true, 2]); sw("own"); T.click(d("08/18/2027")); eq("a day given back does not", PF.on.own, false); inv("filtered"); }
+    finally { Object.assign(PF.on, was); IMP = true; T.reset(); } return F; },
   "N3 (K7) Reset clears every PTO day and its card": () => {
     T.reset(); T.click(w); T.centre(T.card(w)); T.click(d("02/03/2027")); T.clear(); eq("PTO", T.pto(), ""); is("", w, null); is("", d("02/03/2027"), null); inv("");
     return F; },
