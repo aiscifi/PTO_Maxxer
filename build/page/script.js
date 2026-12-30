@@ -3807,7 +3807,8 @@ function renderPre() { const bo = S.mand.list.length > 0 || PRE.size > 0; foldSa
   // The entry row. What is typed is kept in SXD across redraws; nothing is added until Enter or the button.
   { const row = document.createElement("div"); row.className = "mrow new" + (SXD.pto ? " pre" : SXD.w ? " wrk" : "");
     const nm = field("mname", "Name of a new break", SXD.name, SXD.w ? "Blackout name" : "Break name"), A = field("mdate", "First day of a new break, mm/dd/yy", SXD.a), B = field("mdate", "Last day of a new break, mm/dd/yy, or empty for one day", SXD.b);
-    const P = pill(SXD.pto, "A new break"), go = document.createElement("button"); go.type = "button"; go.className = "mdel mgo"; go.textContent = "\u23ce"; go.title = "Press Enter to add"; go.setAttribute("aria-label", "Add this break");
+    const P = pill(SXD.pto, "A new break"), go = document.createElement("button"); go.type = "button"; go.className = "mgo"; go.textContent = "Add"; go.setAttribute("aria-label", "Add this break");   // PTO-646 (Lief, 12/30/2026): the Enter symbol is gone; Add stands in its place, greyed until a first day is typed, for a mouse and for a phone, whose number pad has no Enter
+    const ready = () => { go.disabled = !SXD.a.trim(); go.title = go.disabled ? "Type a first day. One day needs no last day" : "Or press Enter"; }; ready();
     nm.id = "bo-name"; A.id = "bo-a"; B.id = "bo-b"; P.id = "bo-pto"; go.id = "bo-go";
     const add = () => { const va = A.value.trim(), vb = B.value.trim(), name = nm.value.trim(); if (!va && !vb) return;
       const a = mandParse(va), b = vb ? mandParse(vb) : a, fail = (m, f) => bad(f === "b" ? B : A, m);
@@ -3822,7 +3823,7 @@ function renderPre() { const bo = S.mand.list.length > 0 || PRE.size > 0; foldSa
       const pto = SXD.pto; SXD.name = SXD.lv ? LEAVE : ""; SXD.a = SXD.b = ""; SXD.pto = SXD.w = false; sxFocus = "bo-name"; preErr("");
       if (pto) ptoChanged(); else schedChanged();
       if (CELLS.get(first)) see(CELLS.get(first), { block: "center", behavior: "smooth" }); };
-    for (const [k, i] of [["name", nm], ["a", A], ["b", B]]) { i.addEventListener("input", () => { SXD[k] = i.value; if ($("pre-err").textContent) { preErr(""); for (const j of [A, B]) j.removeAttribute("aria-invalid"); } });
+    for (const [k, i] of [["name", nm], ["a", A], ["b", B]]) { i.addEventListener("input", () => { SXD[k] = i.value; ready(); if ($("pre-err").textContent) { preErr(""); for (const j of [A, B]) j.removeAttribute("aria-invalid"); } });
       i.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); add(); } }); }
     P.addEventListener("click", () => { SXD.pto = !SXD.pto; sxFocus = "bo-pto"; renderPre(); });
     go.addEventListener("click", add);

@@ -54,6 +54,8 @@ module.exports = [
   ["shifts", "a", [() => document.getElementById("p-sched").scrollIntoView({ inline: "start" }), open("oshift"), "#sp-980"]],
   ["blackout", "a", [() => document.getElementById("p-sched").scrollIntoView({ inline: "start" }), open("bof"), "#mp-teacher"]],
   ["blackout-working", "a", [() => { S.mand.list = [{ name: "Year-End Close", a: "2027-01-11", b: "2027-01-22", w: true }, { name: "Plant Closed", a: "2027-02-08", b: "2027-02-10" }]; schedChanged(); document.getElementById("p-sched").scrollIntoView({ inline: "start" }); }, open("bof"), "#bo-work"]],   // PTO-646: Off or Working, No PTO
+  ["blackout-add", "a", [() => document.getElementById("p-sched").scrollIntoView({ inline: "start" }), open("bof"), { type: ["#bo-a", "02/08/27"] }]],   // PTO-646: Add once a first day is typed
+  ["blackout-entry", "a", [() => document.getElementById("p-sched").scrollIntoView({ inline: "start" }), open("bof")]],
   ["blackout-working-legend", "*", [() => { S.mand.list = [{ name: "Year-End Close", a: "2027-01-11", b: "2027-01-22", w: true }, { name: "Plant Closed", a: "2027-02-08", b: "2027-02-10" }]; schedChanged(); T.remind(T.day("01/13/2027"), "Birthday"); }, go("bal"), "#key-b"]],
   ["blackout-working-timeline", "a", [() => { S.mand.list = [{ name: "Year-End Close", a: "2027-01-11", b: "2027-01-22", w: true }, { name: "Plant Closed", a: "2027-02-08", b: "2027-02-10" }]; schedChanged(); }, go("bal"), "#vw-tl", "#tl-in"]],
   ["blackout-working-year", "a", [() => { S.mand.list = [{ name: "Year-End Close", a: "2027-01-11", b: "2027-01-22", w: true }, { name: "Plant Closed", a: "2027-02-08", b: "2027-02-10" }]; schedChanged(); }, go("bal"), () => setSpan("y")]],
