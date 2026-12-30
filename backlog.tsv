@@ -7,7 +7,7 @@ PTO-658	UX	2.2A		Built	v2_3_features	Rename a break, a Reminder or a Blackout da
 PTO-659	UX	2.2A		Built	v2_3_features	Blackout: the entry row's Name field reads New Blackout Name							
 PTO-660	UX	2.2A		Built	v2_3_features	Basic opens the calendar at 3, 2 or 1 months, as many as fit the screen's width, never at 12							
 PTO-661	Planner	2.2A		Built	v2_3_features	An x that removes the user's own Important day, on its line in the Planner, as on a reminder's card				Coordinator's choice, 12/30/2026			
-PTO-669	Planner	2.2A		In progress	v2_3_features	Clear on several days picked by Ctrl+click or Shift+click clears every state on them but Holidays, with a confirm that says what goes							
+PTO-669	Planner	2.2A		Built	v2_3_features	Clear on several days picked by Ctrl+click or Shift+click clears every state on them but Holidays, with a confirm that says what goes							
 PTO-670	UX	2.2A		Open	v2_3_features	Day Details in real time: the day under the pointer, the keyboard or a tap, while viewing the calendar or the Timeline (mockups first)							
 PTO-673	Planner	2.2A		Open	v2_3_features	A click on an important day's line in the Planner, on a free workday, takes PTO on it and makes its card				Lief, 12/30/2026			
 PTO-674	Planner	2.2A		Open	v2_3_features	Two of the same reminder dates, Blackout dates and important dates join together				Lief, 12/30/2026; complaint or request not known yet			
