@@ -202,7 +202,7 @@ body.lc .gutter::after { background: var(--streak); } body.lc .phandle { border-
    a hover on its title shows #hovtip, what to do there (the menu's surface, 13px) */
 .strip > .panel:is(:hover, :has(:focus-visible)) { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }   /* PTO-551 (Lief, chat 107): the outline follows the pointer and leaves with it; keyboard focus inside shows it too (:focus-within kept it after a click until v2.1.s) */
 @media screen and (min-width: 901px) {
-  :is(.pane:not(:has(.sugscroll:hover .bk, .bk :focus-visible)), body:is(.tlon, .yron) .main):is(:hover, :has(:focus-visible)) { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }   /* a card of the Planner takes the outline from its pane, as a month does from the calendar (PTO-626); anywhere over the list of cards, so the two do not take turns as it scrolls (Lief, 12/30/2026) */
+  :is(.pane[data-p="events"], body:is(.tlon, .yron) .main):is(:hover, :has(:focus-visible)) { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }   /* not the Planner's: its cards take the outline, as the months do in the calendar (PTO-626), and stand in no frame (Lief, 12/30/2026) */
   /* PTO-551 (Lief, chat 107, option b): in the calendar the pane has no edge and the month under the pointer takes the outline, drawn inside it so
      the pane's edge does not clip it; the months fill the pane's old edge and padding and stand level with the left pane. The Timeline and the Year
      keep the pane's edge and outline */
@@ -1041,9 +1041,10 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .swt[aria-checked="true"] { background: var(--focus); } .swt[aria-checked="true"]::after { left: 19px; } .swt:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .swt::after { transition: none; } }
 @media screen and (min-width: 901px) {
-  .pane[data-p="max"] { overflow: hidden; padding-bottom: 0; scrollbar-gutter: auto; padding-right: 8px; }
-  #p-max { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
-  .sugscroll { flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; margin-right: -6px; padding: 0 2px 32px 0; }
+  /* Lief, 12/30/2026: no frame round the cards; they fill its footprint, level with the tabs' box and the months, as the months do in the calendar. The scroll bar stands in the space beside them */
+  .pane[data-p="max"] { overflow: visible; padding: 0; border: 0; border-radius: 0; scrollbar-gutter: auto; }
+  #p-max { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; container-type: inline-size; }
+  .sugscroll { flex: 1 1 auto; overflow: hidden auto; overscroll-behavior: contain; scrollbar-gutter: stable; margin-right: -8px; padding: 0 0 32px; } .sugfold { width: 100cqw; } .sugfold > summary:focus-visible { outline-offset: -2px; } .pfnote { padding: 8px 9px 0; }
 }
 @media screen and (max-width: 900px) {
   .pane[data-p="max"] { overflow: hidden; padding-bottom: 0; }
