@@ -3,8 +3,10 @@ PTO-605	Planner	2.2A		Open	v2_3_features	Auto Maxxer for several Cals at once, c
 PTO-607	Planner	2.2A		Open	v2_3_features	Several Cals on: on the days where the Cals shown align, the PTO Maxxer functions work, if possible				Lief, chat 115; recorded, not built	G2 Planner model		
 PTO-633	UX	2.2A		Built	v2_3_features	Important Dates: review what the function is for and where it shows (Events, the calendar, PTO Maxxer)				Lief, 12/28/2026; version suggested by Claude			
 PTO-642	UX	2.2A		Built	v2_3_features	Hover text: a visual review of every hover text, so that none covers the controls it describes							
-PTO-646	Planner	2.2A		Built	v2_3_features	Blackout: each line is Off (as today) or Working, No PTO: the dates are worked, and PTO and Auto Maxxer cannot use them							
 PTO-647	UX	2.2A		Open	v2_3_features	Planner filters: show or hide cards by kind (holidays, added by you, important dates, Auto Maxxer, Blackout, reminders), taking no height				Lief, 12/30/2026; three options proposed			
+PTO-650	UX	2.2A		Built	v2_3_features	Calendar Legend: Other Marks open by default				Lief, 12/30/2026; v2.2.g			
+PTO-651	UX	2.2A		Open	v2_3_features	Planner cards: 15px between cards, and more space between the days, the PTO days and the source in the header				Lief, 12/30/2026; mockup shown, not built			
+PTO-652	UX	2.2A		Open	v2_3_features	Planner cards: the month over the date in the graphic, the date's size unchanged, and a month divider that does not narrow the 1st				Lief, 12/30/2026; mockup shown, not built			
 PTO-039	Planner	2.2F		Open	v2_3_features	Event-aware breaks (build around chosen categories)	Med-High	Medium	C13c	Only idea that uses the 10k observance layer.	G2 Planner model	Medium	Med-High
 PTO-173	Calendar	2.2F		Open	v2_3_features	Iconography for each subcategory, enabling promotion from Tier 4 to Tier 3	Medium	Medium		Lief, chat 36 close	G5 Event catalog content	Low-Med	Medium
 PTO-216	UX	2.2F		Open	v2_3_features	Personal Reminders: a preloaded set of custom icons to choose from when adding a reminder day (cake for a birthday, heart for an anniversary, and the like)				Lief, chat 50	G6 Interaction	Low-Med	Low-Med
@@ -36,6 +38,7 @@ PTO-373	Export	2.3		Open	v2_3_features	Download all event data
 PTO-499	Calendar	2.3		Open	v2_3_features	Other events with several dates a year (PTO-383's record): moon-like events, monthly one-state events (Buddy Check Day, Buddy Check 22) and 64 events whose states keep different dates, each split by date or by state, or dropped							
 PTO-508	Release	2.3		Open	v2_3_features	Best-dates pages, continued: refined, and widened to spiritual, sports and astronomy dates and others as chosen	Medium	Medium		Lief, chat 100: ongoing from PTO-503, fully refined in 2.6			
 PTO-544	Calendar	2.3		Open	v2_3_features	Extreme tide events (King Tides and the like) for the US and Canada in the events table, shown by the user's location where one is given, as any other event				Lief, chat 106 (PTO-522 claim 3)			
+PTO-653	UX	2.3		Open	v2_3_features	A third mode beside Basic and Advanced for the features of several Cals				Proposed, not decided; the version is Claude's suggestion			
 PTO-031	Release	2.4P		Open	v2_3_features	SEO package (robots, sitemap, JSON-LD, static FAQ, llms.txt)	High if published	Medium	R3	What AI engines can read and quote			
 PTO-503	Release	2.4P		Open	v2_3_features	Best-days-to-take-off pages: static HTML plans for 2027 and 2028 generated from Auto-plan (Federal, Bank first; each state later), linking to the planner	High	Medium		Awareness plan, chat 100; scope (Federal+Bank or all states) is Lief's call			
 PTO-504	Release	2.4P		Open	v2_3_features	Launch posts: Show HN, a dev.to post, AlternativeTo, Product Hunt, Reddit where allowed; drafted by Claude, posted by Lief	High	Low		Awareness plan, chat 100; launch as soon as possible			
@@ -635,6 +638,9 @@ PTO-645	UX	2.1		Done	closed	Auto Maxxer's button: Regenerate in place of Generat
 PTO-342	Planner	2.2		Rejected	closed	Check a trip: a typed first and last day, its PTO cost and days off, one click to take it; with PTO-212				Chat 75 project review (docs/reviews/project-review-1.0.md), F4. Lief, chat 75: added. Lief, chat 83: depends on PTO-212 and PTO-213 (right click and long press)	G6 Interaction	Med-High	Low-Med
 PTO-432	Calendar	2.2		Merged	closed	The calendar shows several plans at the same time				Merged into PTO-596 (Lief, chat 114)	G3 Sharing and output		
 PTO-615	Planner	2.2		Rejected	closed	PTO Balance: a carryover entered as 3 days read as 3 hours; not reproduced				Lief, chat 116; his screenshot	G6 Interaction		
+PTO-646	Planner	2.2A		Done	closed	Blackout: each line is Off (as today) or Working, No PTO: the dates are worked, and PTO and Auto Maxxer cannot use them							
+PTO-648	UX	2.2A		Done	closed	Planner and Events shown side by side with neither tab selected, after a narrow window or panel is widened				Lief, 12/30/2026; v2.2.g			
+PTO-649	UX	2.2A		Done	closed	Events: the status of an event with PTO on it reads Planner again, not PTO				Lief, 12/30/2026; reverses PTO-594; v2.2.g			
 PTO-507	Release	2.3P		Done	closed	Blog: a Blog entry in the menu and a /blog section on ptomaxxer.com that holds the content pages (PTO-503 first)	High	Medium		Lief, chat 100: 'Add a Blog to the menu.'			
 PTO-512	Release	2.3P		Done	closed	Blog: an introductory post on the genesis of PTO Maxxer that graciously acknowledges the similar sites	High	Low		Lief, chat 100: now			
 PTO-562	Release	2.3P		Done	closed	Blog and FAQ layout for readers and search: a blog index of post boxes (cards) or a list; the FAQ as its own page or inside a Help / quick reference (PTO-299)				Lief, chat 107	G7 Onboarding, accessibility and look		

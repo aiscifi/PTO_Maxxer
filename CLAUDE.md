@@ -39,6 +39,8 @@ These are long. Search them for the part in hand; do not read them whole.
   `Built`, or back to `Open`, releases it. Data, research, promotion and mockups run beside it.
 - Pull with rebase before a commit, push right after, never force. An unpushed commit is lost with the thread's machine.
   `Downloads\PTO_Maxxer` on Lief's computer is a mirror that an hourly task overwrites: do nothing there.
+- Each new ask from Lief gets a row of its own when it arrives, however small, not a note inside another row; the reply names its number,
+  and says when the row is closed.
 - Rows change only through `tools/pto`. If `backlog.tsv` conflicts, take the remote's copy and run your `pto` commands again.
   `Built` is live and waiting on his check; `Done` is his to give.
 - After rows change, run `tools/pto report` and copy `out/pto-planner-backlog.xlsx` to the project files, `backlog/`.
