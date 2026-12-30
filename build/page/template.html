@@ -210,10 +210,9 @@ body.lc .gutter::after { background: var(--streak); } body.lc .phandle { border-
   body:not(.tlon):not(.yron) #year .month:is(:hover, :has(:focus-visible)) { border-color: var(--focus); box-shadow: inset 0 0 0 1px var(--focus); }
 }   /* PTO-551 (Lief, chat 107): the left pane and the calendar/Timeline pane take the header boxes' outline while the pointer is over them or the focus is in them */
 .pht[data-tip] { cursor: help; }
-#hovtip { position: fixed; z-index: 300; max-width: 300px; padding: 8px 10px; font-size: 13px; font-weight: 400; line-height: 1.4; color: var(--ink);
-  background: var(--surface); border: 1px solid var(--field); border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,.14); pointer-events: none; width: max-content; white-space: pre-line; overflow-wrap: break-word; }   /* PTO-642: every hover text; tipPlace() keeps it clear of the controls */
+#hovtip { position: fixed; z-index: 300; max-width: 260px; padding: 5px 9px; font-size: 13px; font-weight: 400; line-height: 1.35; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--field); border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,.14); pointer-events: none; width: max-content; white-space: pre-line; overflow-wrap: break-word; }   /* PTO-642: every hover text; tipPlace() stands it against what is pointed at */
 #hovtip[hidden] { display: none; }
-.tipped { outline: 2px solid var(--focus) !important; } .day.tipped { outline-color: var(--ink) !important; outline-offset: -2px !important; box-shadow: inset 0 0 0 3px var(--surface) !important; }   /* the control whose hover text stands off from it; on a day in two tones, to show on every fill */
 /* PTO-592 (Lief, chats 113, 114, Option A): several plans on the calendar. A solid line a plan under the days, in the plans' order, wherever that plan's own break line would
    run, and no green break line or month's PTO count; a day that is PTO in every plan is filled as on one calendar. The calendar holds no plan's balance:
    a payday keeps its bag, the last day to use the carryover its red ring. Above it, the plans shown (a chip turns one on or off) and each plan's figures, its days short or
@@ -1516,7 +1515,7 @@ body.basic:not(.multi) #yr-nm { display: none; } body.basic:not(.multi) .yr .tlh
   <header class="mast">
     <div class="brand"><h1 id="title"><a href="/" id="title-a" title="Reload the page">PTO Maxxer</a></h1>
       <!-- PTO-434 (Lief, chat 94): Basic and Advanced. The page opens in Basic; the choice is kept in this browser. Basic shows the plan's core: PTO Balance with Auto Maxxer under it, the days not worked, the holiday list, PTO Boost and the calendar of the window's first year -->
-      <div class="vtog mtog" id="mtog" role="group" aria-label="Mode"><button type="button" id="md-b" data-w="Basic" aria-pressed="true" title="The plan's core on one screen: your PTO, Auto Maxxer, your days off, holidays and the calendar">Basic</button><button type="button" id="md-a" data-w="Advanced" aria-pressed="false" title="Everything: carryover, accruals, hours, shifts, states, events, reminders, the Timeline and four Cals"><span>Advanced</span><span class="advn" id="adv-n" role="status" hidden>Settings In Use</span></button></div>   <!-- PTO-312 (Lief, chat 103): Basic's calendar span, beside the mode -->
+      <div class="vtog mtog" id="mtog" role="group" aria-label="Mode"><button type="button" id="md-b" data-w="Basic" aria-pressed="true" title="Only what most plans need, on one screen">Basic</button><button type="button" id="md-a" data-w="Advanced" aria-pressed="false" title="Every setting, the Timeline, events and four Cals"><span>Advanced</span><span class="advn" id="adv-n" role="status" hidden>Settings In Use</span></button></div>   <!-- PTO-312 (Lief, chat 103): Basic's calendar span, beside the mode -->
       </div>   <!-- PTO-346 (chat 73): no version label on the page -->
     <!-- PTO-388 (Lief, chat 84): Country in the header; the state field left it for Employer Holidays at PTO-415 -->
     <div class="mreg" id="mreg">
@@ -1666,26 +1665,26 @@ body.basic:not(.multi) #yr-nm { display: none; } body.basic:not(.multi) .yr .tlh
   <div class="strip" id="strip" role="region" aria-label="Your PTO settings">
       <!-- PTO-303 (Lief, chat 66): its accrual fold is PTO Accruals in Advanced. PTO-371 (Lief, chat 82): PTO Days heads the Basic tab -->
       <details class="panel" id="p-days" open>
-        <summary><h2 class="ph"><span class="pht" data-tipb="How much PTO do you have? Enter the days you have available" data-tip="How much PTO do you have? Enter the days or hours you have available. Open Carryover for days carried over from last year, Accruals if PTO is only available the more days you work, and Hours to count in hours"><span id="h-days">PTO Balance</span></span><span class="sctl phr"><button type="button" class="sdef" id="pdef" title="Reset PTO Balance: clear every PTO day on the calendar, and put Available, Days to Use, Carryover, Accruals, Hours and PTO Year back as the page opens">Reset</button></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht" data-tip="How much PTO do you have? Enter the days you have available"><span id="h-days">PTO Balance</span></span><span class="sctl phr"><button type="button" class="sdef" id="pdef" title="Clears every PTO day and sets PTO Balance back to its defaults">Reset</button></span></h2></summary>
         <div class="meter" id="meter" role="group" aria-label="PTO balance"></div>
         <!-- PTO-442 (Lief, chat 93): three folds on one line, each with its state in its label: a carryover or a pay cycle turns the first two on, the Hours label is its own switch (one fold, Carryover | Accruals, from v2.0.28 to v2.0.35) -->
         <div class="folds3">
         <details class="oshift" id="cof">
-          <summary class="divlab" title="Click to show or hide Carryover"><span class="fs" id="cof-l">Carryover</span></summary>
+          <summary class="divlab" title="PTO left over from last year"><span class="fs" id="cof-l">Carryover</span></summary>
         <div class="drop">
           <!-- PTO-038 (Lief, chat 91): Carryover, Use by and Used in one row, a row a year shown (buildMeter) -->
           <div class="carryg" id="carryg"></div>
         </div>
         </details>
         <details class="oshift" id="accf">
-          <summary class="divlab" title="Click to show or hide Accruals"><span class="fs" id="acf-l">Accruals</span></summary>
+          <summary class="divlab" title="For PTO you earn on each payday"><span class="fs" id="acf-l">Accruals</span></summary>
         <div class="drop">
           <div id="acr-acc">
             <div class="spills acr-cad" role="group" aria-label="Accrual and how often you are paid">
-              <button type="button" id="pc-semi" title="Paid on the 15th and the last day of each month, or the business day before a weekend or Federal holiday">Semi-monthly</button>
+              <button type="button" id="pc-semi" title="The 15th and the last day of the month, or the business day before a weekend or holiday">Semi-monthly</button>
               <button type="button" id="pc-biweekly" title="Paid every two weeks">Bi-weekly</button>
               <button type="button" id="pc-weekly" title="Paid every week">Weekly</button>
-              <button type="button" id="pc-monthly" title="Paid on the last day of each month, or the business day before a weekend or Federal holiday">Monthly</button>
+              <button type="button" id="pc-monthly" title="The last day of the month, or the business day before a weekend or holiday">Monthly</button>
             </div>
             <label class="mrow acr-first" id="acr-firstrow"><span class="pl">First Payday</span><input type="text" class="mdate" id="acr-first" maxlength="10" placeholder="mm/dd/yy" inputmode="numeric" autocomplete="off" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other"></label>
             <div class="mrow acr-first acr-rates" id="acr-raterow" hidden><span class="prb" id="acr-rates"></span><span class="prt" id="acr-rateu">Days Accrued per Payday</span></div>
@@ -1694,31 +1693,31 @@ body.basic:not(.multi) #yr-nm { display: none; } body.basic:not(.multi) .yr .tlh
         </details>
         <!-- PTO-050 (Lief, chat 88): Days or Hours; the hours of a workday, and on a 9/80 those of its short day -->
         <details class="oshift" id="hrf">
-          <summary class="divlab" title="Click to show or hide Hours"><span class="fs" id="hrf-l">Hours</span></summary>
+          <summary class="divlab" title="Count PTO in hours, not days"><span class="fs" id="hrf-l">Hours</span></summary>
         <div class="drop">
           <!-- PTO-464 (Lief, chat 95): the toggle left of the hours of a day, laid out as the Carryover row -->
           <div class="carryg"><div class="mgrp" id="hrg" role="group" aria-label="Hours"><span class="mh" aria-hidden="true"></span><span class="mh">Working Hours/Day</span><span class="mh" id="hr-shortn" hidden>Friday</span>
-            <span class="cell ontog" role="group" aria-label="Count PTO in"><button type="button" id="hr-on" aria-pressed="false" title="Count PTO in hours. Right-click a workday (press and hold on a phone) to use part of it">Hours</button><button type="button" id="hr-off" aria-pressed="true" title="Count PTO in days">Days</button></span><span class="cell entry"><button type="button" class="mstep dn" data-h="len" data-d="-0.5" aria-label="Half an hour less, Working Hours/Day">&minus;</button><input type="text" id="hr-len" inputmode="decimal" maxlength="5" autocomplete="off" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other" aria-label="Working Hours/Day"><button type="button" class="mstep up" data-h="len" data-d="0.5" aria-label="Half an hour more, Working Hours/Day">+</button></span><span class="cell entry" id="hr-shortl" hidden><button type="button" class="mstep dn" data-h="short" data-d="-0.5" aria-label="Half an hour less, Hours on the short day">&minus;</button><input type="text" id="hr-short" inputmode="decimal" maxlength="5" autocomplete="off" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other" aria-label="Hours on the short day"><button type="button" class="mstep up" data-h="short" data-d="0.5" aria-label="Half an hour more, Hours on the short day">+</button></span></div></div>
+            <span class="cell ontog" role="group" aria-label="Count PTO in"><button type="button" id="hr-on" aria-pressed="false" title="Count PTO in hours. Right-click a workday to use part of it">Hours</button><button type="button" id="hr-off" aria-pressed="true" title="Count PTO in days">Days</button></span><span class="cell entry"><button type="button" class="mstep dn" data-h="len" data-d="-0.5" aria-label="Half an hour less, Working Hours/Day">&minus;</button><input type="text" id="hr-len" inputmode="decimal" maxlength="5" autocomplete="off" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other" aria-label="Working Hours/Day"><button type="button" class="mstep up" data-h="len" data-d="0.5" aria-label="Half an hour more, Working Hours/Day">+</button></span><span class="cell entry" id="hr-shortl" hidden><button type="button" class="mstep dn" data-h="short" data-d="-0.5" aria-label="Half an hour less, Hours on the short day">&minus;</button><input type="text" id="hr-short" inputmode="decimal" maxlength="5" autocomplete="off" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other" aria-label="Hours on the short day"><button type="button" class="mstep up" data-h="short" data-d="0.5" aria-label="Half an hour more, Hours on the short day">+</button></span></div></div>
         </div>
         </details>
         <!-- PTO-622 (Lief, 12/27/2026): offered while a Custom Range is on (a row of the box until v2.1.55) -->
         <details class="oshift" id="pro-row" hidden>
-          <summary class="divlab" title="Click to show or hide your PTO year"><span class="fs" id="pyf-l"><span>PTO Year</span></span></summary>
+          <summary class="divlab" title="For a fiscal year, or a year you join partway"><span class="fs" id="pyf-l"><span>PTO Year</span></span></summary>
         <div class="drop">
-          <div class="pyr"><label for="rn-in" data-tip="For a company whose PTO follows a fiscal year. Type the day that year starts, such as 07/01: your PTO renews on it. Leave 01/01 for a calendar year.">Fiscal Start<small>The day your PTO renews</small></label><input type="text" id="rn-in" maxlength="5" placeholder="mm/dd" inputmode="numeric" autocomplete="off" aria-label="Fiscal start: the month and day your PTO year begins" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other"></div>
+          <div class="pyr"><label for="rn-in" data-tip="For a fiscal year: the day your PTO renews, such as 07/01">Fiscal Start<small>The day your PTO renews</small></label><input type="text" id="rn-in" maxlength="5" placeholder="mm/dd" inputmode="numeric" autocomplete="off" aria-label="Fiscal start: the month and day your PTO year begins" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other"></div>
           <div class="pyr" id="pro-w"><span id="pro-l">Prorate PTO<small id="pro-s"></small></span><button type="button" class="swt" id="pro-c" role="switch" aria-checked="false" aria-labelledby="pro-l" data-tip=""></button></div>
         </div>
         </details>
         </div>
         </details>
       <details class="panel" id="p-sched" open>
-        <summary><h2 class="ph"><span class="pht" data-tip="Select the days you _don't_ work"><span id="h-sched">Your Schedule</span></span><span class="sctl phr"><button type="button" class="swapwk" id="swapwk" title="Swap the two weeks" aria-label="Swap the two weeks">&#8645;</button><button type="button" class="sdef" id="sdef" title="Reset Your Schedule: put the days and Shifts back as the page opens, and clear every Blackout break and reminder">Reset</button></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht" data-tip="Select the days you _don't_ work"><span id="h-sched">Your Schedule</span></span><span class="sctl phr"><button type="button" class="swapwk" id="swapwk" title="Swap the two weeks" aria-label="Swap the two weeks">&#8645;</button><button type="button" class="sdef" id="sdef" title="Resets your workdays and Shifts, and clears Blackout and Reminders">Reset</button></span></h2></summary>
         <div class="week" id="week"></div>
         <div class="week week2" id="week2" hidden></div>
         <!-- PTO-466 (Lief, chat 95): Blackout and Reminders, out of the left pane's Advanced tab, are folds beside Other Shifts, as PTO Balance's three are -->
         <div class="folds3">
         <details class="oshift" id="oshift">
-          <summary class="divlab" title="Click to show or hide Shifts: schedules that repeat every two weeks or in a rotation"><span class="fs" id="osh-l">Shifts</span></summary>
+          <summary class="divlab" title="Schedules that repeat every two weeks or in a rotation"><span class="fs" id="osh-l">Shifts</span></summary>
         <div class="drop"><div class="spills" id="spills" role="group" aria-label="Schedule type">
           <button type="button" id="sp-980" title="Two weeks that repeat: every other Friday off">9/80</button>
           <button type="button" id="sp-223" title="Two weeks that repeat: 2 on, 2 off, 3 on, 2 off, 2 on, 3 off">2-2-3</button>
@@ -1728,19 +1727,19 @@ body.basic:not(.multi) #yr-nm { display: none; } body.basic:not(.multi) .yr .tlh
         </div></div>
         </details>
         <details class="oshift" id="bof">
-          <summary class="divlab" title="Click to show or hide Blackout: dates your employer sets. Off, like a school break or a plant shutdown, or Working, when no PTO is allowed"><span class="fs" id="bof-l">Blackout</span></summary>
+          <summary class="divlab" title="Dates your employer sets: a shutdown, or days when no PTO is allowed"><span class="fs" id="bof-l">Blackout</span></summary>
         <div class="drop" id="p-special">
           <div class="mpills" role="group" aria-label="Fill in a set of breaks">
-            <button type="button" class="swap" id="mp-leave" title="Add your leave: each break added while this is on is named Leave and is Leave's. Click again to remove them"><span class="sw-a">Leave</span><span class="sw-b" aria-hidden="true">Confirm</span></button>   <!-- PTO-477 (Lief, chat 97): first, one of three as Teaching and Manufacturing -->
-            <button type="button" class="swap" id="mp-teacher" title="Fill in a school year's breaks, then edit the dates. Click again to remove them"><span class="sw-a">Teaching</span><span class="sw-b" aria-hidden="true">Confirm</span></button>
-            <button type="button" class="swap" id="mp-manu" title="Fill in plant shutdowns, then edit the dates. Click again to remove them"><span class="sw-a">Manufacturing</span><span class="sw-b" aria-hidden="true">Confirm</span></button>
+            <button type="button" class="swap" id="mp-leave" title="Each break you add is named Leave. Click again to remove them"><span class="sw-a">Leave</span><span class="sw-b" aria-hidden="true">Confirm</span></button>   <!-- PTO-477 (Lief, chat 97): first, one of three as Teaching and Manufacturing -->
+            <button type="button" class="swap" id="mp-teacher" title="Fills in a school year’s breaks. Click again to remove them"><span class="sw-a">Teaching</span><span class="sw-b" aria-hidden="true">Confirm</span></button>
+            <button type="button" class="swap" id="mp-manu" title="Fills in plant shutdowns. Click again to remove them"><span class="sw-a">Manufacturing</span><span class="sw-b" aria-hidden="true">Confirm</span></button>
           </div>
           <div class="mlist" id="mand-list"></div>
           <p class="perr" id="pre-err" role="status"></p>
         </div>
         </details>
         <details class="oshift" id="ref">
-          <summary class="divlab" title="Click to show or hide Reminders: your own dates, birthdays and anniversaries. Click PTO on one to take the day"><span class="fs" id="ref-l">Reminders</span></summary>
+          <summary class="divlab" title="Birthdays, anniversaries and other dates of your own"><span class="fs" id="ref-l">Reminders</span></summary>
         <div class="drop" id="p-pers">
           <form class="padd" id="pers-form" data-default="Personal reminder" autocomplete="off">
             <span class="pdate"><input type="text" id="pers-date" inputmode="numeric" placeholder="mm/dd" maxlength="5" title="Press Enter to add" aria-label="Date, mm/dd" aria-describedby="pers-err" autocomplete="off" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other"></span>
@@ -1756,10 +1755,10 @@ body.basic:not(.multi) #yr-nm { display: none; } body.basic:not(.multi) .yr .tlh
 
       <!-- PTO-290 (Lief, chat 63): Employer Holidays after Your Schedule; each year's list and Your State are folds -->
       <details class="panel" id="p-legal" open>
-        <summary><h2 class="ph"><span class="pht" data-tipb="Which paid holidays does your employer provide?" data-tip="Which paid holidays does your employer provide? Select your Country above and your State below for region-specific days. Open the year's Holidays to select or deselect individual days"><span id="h-legal">Company Holidays</span></span><span class="sctl phr"><button type="button" class="sdef" id="hdef" title="Put Company Holidays back to Federal with no state, as the page opens">Reset</button></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht" data-tip="Which paid holidays does your employer provide?"><span id="h-legal">Company Holidays</span></span><span class="sctl phr"><button type="button" class="sdef" id="hdef" title="Put Company Holidays back to Federal with no state, as the page opens">Reset</button></span></h2></summary>
         <div class="pkgs" id="hpkg" role="group" aria-label="Company holiday package"></div>
         <!-- PTO-415 (Lief, chat 88): the state field, in the header until v2.0.r, where the state's pill stood -->
-        <div class="stbox" id="stbox" title="State specific holidays: type or pick your state to add its own days; clear it to take them out">
+        <div class="stbox" id="stbox" title="Adds your state’s own holidays. Clear it to take them out">
           <span class="stin"><input type="text" id="usst-in" role="combobox" aria-expanded="false" aria-controls="st-list" aria-autocomplete="list" placeholder="State / Province (optional)" aria-label="Your state, optional: type or pick" autocomplete="off" spellcheck="false" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other"><button type="button" class="mdel stclr" id="usst-clr" title="Clear the field" aria-label="Clear the state field">&times;</button></span>
           <div class="clist" id="st-list" role="listbox" aria-label="States" hidden></div>
         </div>
@@ -1769,7 +1768,7 @@ body.basic:not(.multi) #yr-nm { display: none; } body.basic:not(.multi) .yr .tlh
 
       <!-- PTO-434 (Lief, chat 94): Auto Maxxer is a box of its own in the settings row, right of Company Holidays: its strategies, all days used; in Advanced too since PTO-465 -->
       <details class="panel" id="p-amx" open>
-        <summary><h2 class="ph"><span class="pht" data-tip="Places your PTO days for you by the strategy you pick. Regenerate gives another version of it. The days it placed carry a bolt."><span id="h-amx">Auto Maxxer</span></span><span class="sctl phr"><button type="button" class="sdef go" id="aureset">Generate</button><button type="button" class="sdef" id="auclr" disabled>Reset</button></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht" data-tip="Places your PTO days by the strategy you pick. A bolt marks them"><span id="h-amx">Auto Maxxer</span></span><span class="sctl phr"><button type="button" class="sdef go" id="aureset">Generate</button><button type="button" class="sdef" id="auclr" disabled>Reset</button></span></h2></summary>
         <div class="amxb" id="amx-b"><div class="ypills au4" id="au-strat" role="group" aria-label="Strategy"></div>   <!-- Basic -->
           <!-- PTO-410 (Lief, 12/27/2026): Advanced: three thermometers in place of the strategy pills and the Days to Use fold (PTO-465) -->
           <div class="ths" id="au-th">
@@ -1782,7 +1781,7 @@ body.basic:not(.multi) #yr-nm { display: none; } body.basic:not(.multi) .yr .tlh
       </details>
       <!-- PTO-388 (Lief, chat 84): out of PTO Days into a box of its own; each figure's label under it -->
       <details class="panel" id="p-calc" open>
-        <summary><h2 class="ph"><span class="pht" data-tip="The days off in the breaks your PTO joins, over the PTO days used: 10 PTO days in breaks of 32 days off are a 320% boost. Press the figure to see the breaks behind it. HR Request and Detailed Plan open the plan to copy or print."><span id="h-calc">PTO Boost</span></span><span class="sctl phr"><button type="button" class="sdef" id="calcdef" title="Reset Plan: put every value of this Cal back to its default (the dates shown too; the other Cals and the theme stay)">Reset Plan</button></span></h2></summary>
+        <summary><h2 class="ph"><span class="pht" data-tip="Days off over the PTO days they cost: 32 days off for 10 PTO days is 320%"><span id="h-calc">PTO Boost</span></span><span class="sctl phr"><button type="button" class="sdef" id="calcdef" title="Puts everything in this Cal back to its default. Other Cals stay">Reset Plan</button></span></h2></summary>
         <button type="button" class="sumline sumbtn" id="sumpd" aria-haspopup="true" aria-expanded="false" aria-controls="sumpop"></button>   <!-- PTO-320 (Lief, chat 68): the summary of PTO Request Details. PTO-614 (Lief, 12/28/2026): one value, and a press shows the breaks behind it (#sumpop); not clickable from PTO-414 (chat 87) until v2.1.67. The pills open Detailed Plan (Event Plan until v2.0.37) and HR Request (a click opened Event Plan until v2.0.q) -->
         <div class="pkgs calcp" role="group" aria-label="Print"><button type="button" id="calc-hr" aria-haspopup="dialog" title="The request to send HR, to copy or print">HR Request</button><button type="button" id="calc-me" aria-haspopup="dialog" title="Each break: its dates, its PTO days and its events, to copy or print">Detailed Plan</button></div>   <!-- PTO-400 (Lief, chat 87): out of the Print menu -->
       </details>
