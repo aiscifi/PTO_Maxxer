@@ -92,6 +92,13 @@ function rules() {
       catch (e) { found.set(`state\t${where}: ${e.message.split("\n")[0]}`, [where]); } }); }
   // R15 the left pane is one tab's, at every width and after every change of width (Lief, 12/30/2026: Planner and Events side by side, neither tab selected)
   for (const tab of ["", "events"]) jobs.push(async () => { for (const s of await L.framed([800, 1800, 560, 1800], tab)) if (s.tabs.length !== 1 || (s.w > 900 && (s.panes.length !== 1 || s.panes[0] !== s.tabs[0]))) found.set(`left pane\tafter a change of width to ${s.w}: tabs selected: ${s.tabs.join(", ") || "none"}; shown: ${s.panes.join(", ")}`, ["the page in a frame"]); });
+  // R16 one card is outlined as the list scrolls under a still pointer: never none or two, never the pane in turn with it, and none of the outline cut by the list (Lief, 12/30/2026)
+  jobs.push(async () => { const p = await L.show(STATES.find(s => s[0] === "planned"), { w: 1440 }), b = await p.locator(".bk").first().boundingBox(); await p.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await p.waitForTimeout(100);
+    for (let i = 0; i < 40; i++) { const t = await p.evaluate(() => { const on = [...document.querySelectorAll(".bk")].filter(e => getComputedStyle(e).outlineStyle !== "none"), pane = getComputedStyle(document.querySelector('.pane[data-p="max"]')).boxShadow !== "none", sc = document.getElementById("sugscroll").getBoundingClientRect();
+        if (on.length !== 1 || pane) return `${on.length} cards outlined${pane ? ", and the pane" : ""}`; const c = getComputedStyle(on[0]), o = parseFloat(c.outlineOffset) + parseFloat(c.outlineWidth); return on[0].getBoundingClientRect().left - o < sc.left - .01 ? "the list cuts the outline at the left" : ""; });
+      if (t) { found.set("card outline\t" + t, [`the Planner scrolled ${i * 9}px`]); break; } await p.mouse.wheel(0, 9); await p.waitForTimeout(110); }
+    const e = await p.evaluate(() => document.querySelector(".left").getBoundingClientRect().left); await p.mouse.move(e + 4, b.y + 200); await p.waitForTimeout(100); if (await p.evaluate(() => getComputedStyle(document.querySelector('.pane[data-p="max"]')).boxShadow === "none")) found.set("card outline\tthe pane has none with the pointer at its edge", ["the Planner"]);
+    await p.context().close(); });
   await pool(jobs); await L.close();
   const rows = [...found].map(([k, w]) => { const [r, t] = k.split("\t"); return [r, t, w]; }).sort((a, b) => a[0].localeCompare(b[0]));
   for (const [r, t, w] of rows) console.error(`ui: ${r}: ${t}   [${w[0]}${w.length > 1 ? ` and ${w.length - 1} more` : ""}]`);
