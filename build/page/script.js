@@ -160,6 +160,7 @@ const LEAF = new Map(), EVS = new Map(), T_ON = 3, T_OFF = 4;
 // one day; Blackout Dates covers more). Such a day is a day off, as a holiday that is on in Employer Holidays is. OFFKEPT: the holder of PTO placed
 // by hand on such a day, put back when the event leaves Official. US_CAL: the federal holidays at On Calendar (labelled workdays).
 const T_OFFICIAL = 1, OFFEV = new Map(), OFFKEPT = new Map(), US_CAL = new Set();
+const US_IMP = new Set();   // PTO-633: the unticked US holidays the user made Important. Any other unticked one names its break, with the filter off too, and has no line in the Planner
 // PTO-185 (Lief, chats 53 and 54): STD holds the days off of the state chosen in Employer Holidays that are ticked there, day -> event.
 // A state gives a day off on a date, not on every date an event has (Family Day is 11/26 in Nevada and 08/29 in Tennessee), so this
 // is kept by day; the entry of that day reads Official, and OFFEV takes the day as it takes an Official event's (offBuild).
@@ -662,7 +663,7 @@ function syncPkg() { const k = pillOf(); S.pkg = pkgOf();
 // the pill that is on turns it off, and off is None: no holiday ticked. None has no pill (PTO-392's pill and the All / None
 // click-through of v2.0.g to v2.0.i are gone); it stays a row of packages.tsv.
 function bankTake(m) { const own = stKept(); STNEW = new Set([...own].filter(id => !m[id])); Object.assign(S.bank, m); for (const id of own) S.bank[id] = true;   // PTO-418: STD and the state's holiday rows stay
-  Object.assign(INBANK, S.bank); cycDrop(null); US_HID.clear(); US_CAL.clear(); offBuild(); prune(); renderSchedule(); baseChanged(); renderTree(); }
+  Object.assign(INBANK, S.bank); cycDrop(null); US_HID.clear(); US_CAL.clear(); US_IMP.clear(); offBuild(); prune(); renderSchedule(); baseChanged(); renderTree(); }
 const pkgNone = () => bankTake(pkgMap(PKGS.find(x => x.k === "none")));
 // PTO-185: the schedules. The state's own is taken by the state field under them (PTO-415; a pill named for the state until v2.0.r).
 function drawPkg() { const st = ST_BY[S.st], si = $("usst-in"), fid = $("hpkg").contains(document.activeElement) ? document.activeElement.id : null;   // PTO-023 (A2): the focus survives the redraw
@@ -687,7 +688,7 @@ function stHtml0(st, own) {
 // The state chosen, or none (""). PTO-444 (Lief, chat 93): a state adds its own days to what Company Holidays holds and takes none away; a change of state, or the x, takes out what it added.
 // (Until v2.0.35 a state's whole schedule took the package's place: a plan kept with one, which no package describes, goes back to Federal.)
 function stSet(code) { if (code === S.st) return; const old = pkgOf() === "st" && !pillOf(); STD.clear(); for (const id of STNEW) S.bank[id] = INBANK[id] = false; STNEW.clear(); SADD = false; S.st = code;
-  if (old) { Object.assign(S.bank, PKG0()); Object.assign(INBANK, S.bank); US_HID.clear(); US_CAL.clear(); }
+  if (old) { Object.assign(S.bank, PKG0()); Object.assign(INBANK, S.bank); US_HID.clear(); US_CAL.clear(); US_IMP.clear(); }
   cycDrop(null); offBuild(); prune(); renderSchedule(); baseChanged(); renderTree(); }
 // after a plan is read: the rows its state ticked are its own rows that the package does not hold
 function stRead() { SADD = !!S.st && stOwn(); const k = pillOf(), m = k ? pkgMap(PKGS.find(x => x.k === k)) : {}; STNEW = new Set([...stKept()].filter(id => !m[id])); }
@@ -761,7 +762,7 @@ function buildPkg() {
     si.disabled = !us; $("stbox").classList.toggle("off", !us); });
   // PTO-291 (Lief, chat 63): Employer Holidays Reset, the Your Schedule Reset's look: Federal, no state, every row as Federal has it
   askReset("hdef", "Company Holidays", () => { si.value = ""; STD.clear(); CO.clear(); STNEW.clear(); SADD = false; S.st = ""; Object.assign(S.bank, PKG0()); Object.assign(INBANK, S.bank);
-    cycDrop(null); US_HID.clear(); US_CAL.clear(); offBuild(); prune(); renderSchedule(); baseChanged(); renderTree(); });
+    cycDrop(null); US_HID.clear(); US_CAL.clear(); US_IMP.clear(); offBuild(); prune(); renderSchedule(); baseChanged(); renderTree(); });
   S.st = ""; Object.assign(S.bank, pkgMap(PKGS[0])); Object.assign(INBANK, S.bank);   // Federal is the default schedule; no state
 }
 // PTO-012: Your Schedule. Weekly shows one row. 9/80 shows two: the top row is always the week
@@ -1059,14 +1060,14 @@ let BULK = false, LASTROW = null, CUR = null, CURD = null;   // CURD: the day CU
 // A change by hand ends what a pill set on every row that covers it: those rows read Custom (or whatever they now hold).
 const cycDrop = e => { for (const [k, c] of CYC) if (e ? c.ids.has(e.id) : c.bank) CYC.delete(k); };
 const isCustom = sc => sc.evs.some(e => EVS.has(e.id)) || (!!sc.bank && (US_HID.size > 0 || US_CAL.size > 0 || BANK.some(h => !!S.bank[h.id] !== !!INBANK[h.id])));
-const takeSnap = () => ({ ev: new Map(EVS), bank: { ...S.bank }, uh: new Set(US_HID), uc: new Set(US_CAL),
+const takeSnap = () => ({ ev: new Map(EVS), bank: { ...S.bank }, uh: new Set(US_HID), uc: new Set(US_CAL), ui: new Set(US_IMP),
   he: [...HOLD].filter(x => x[1].k === "e").map(([i, h]) => [i, h.id]) });
 function putSnap(sc, s) { const ids = new Set();
   for (const e of sc.evs) { ids.add(e.id); s.ev.has(e.id) ? EVS.set(e.id, s.ev.get(e.id)) : EVS.delete(e.id); }
   // An event that is On Planner again takes back the PTO day its promotion held (or its card, given back from the centre).
   const back = ok => { for (const [i, id] of s.he) if (ok(id) && majLive(id) && isWork(i)) put(i, { k: "e", id }); };
   back(id => ids.has(id));
-  if (sc.bank) { for (const h of BANK) S.bank[h.id] = !!s.bank[h.id]; US_HID.clear(); for (const k of s.uh) US_HID.add(k); US_CAL.clear(); for (const k of s.uc) US_CAL.add(k); bankSync();
+  if (sc.bank) { for (const h of BANK) S.bank[h.id] = !!s.bank[h.id]; US_HID.clear(); for (const k of s.uh) US_HID.add(k); US_CAL.clear(); US_IMP.clear(); for (const k of s.uc) US_CAL.add(k); for (const k of s.ui) US_IMP.add(k); bankSync();
     back(id => typeof id === "string"); } }
 function catRow(level, key, label, color, lit, onReset, all, sc) {
   const r = document.createElement("div"), open = OPEN.has(key); r.className = `node l${level}${lit ? "" : " s-off"}${LASTROW === key ? " last" : ""}`; if (color) r.style.setProperty("--c", `var(${color})`);
@@ -1205,15 +1206,15 @@ function stepKey(k, at) { if (k[0] !== "e") cycDrop(null);
   if (st === 2 && evAtRest("b" + id)) { const i = bankDay(id); if (i !== null && inYears(i + OFF) && anchorTake(i, "e", "b" + id)) { bankSync(); return false; } }   // E5: On Planner with no PTO day reads On Calendar; the next step takes the day
   if (st === 1) for (const x of grp) { S.bank[x.id] = false; US_HID.add(x.id); US_CAL.delete(x.id); }
   else if (st === 4 && !h.obs && FED11.includes(h.id.replace(/\d+$/, ""))) { US_HID.delete(id); US_CAL.add(id); }   // On Calendar: labelled, a workday, no PTO
-  else if (st === T_ON) { US_CAL.delete(id); impShow(); }   // Important, as an event (PTO-633)
+  else if (st === T_ON) { US_CAL.delete(id); US_IMP.add(id); impShow(); }   // Important, as an event (PTO-633)
   else for (const x of grp) { US_HID.delete(x.id); US_CAL.delete(x.id); if (x.id === id || fed[x.id]) S.bank[x.id] = true; }
   bankSync(); return bankState(id) === 4;
 }
 function PKG0() { return pkgMap(PKGS[0]); }   // Federal, the set the page loads with
 function bankSync() { prune(); renderSchedule(); syncPkg(); }   // Employer Holidays follows a change made in Events
-const usReset = () => { const inOff = US_HID.has("in"); US_HID.clear(); if (inOff) US_HID.add("in"); US_CAL.clear();   // PTO-384: the lead-in is not US Holidays', its pill leaves it
+const usReset = () => { const inOff = US_HID.has("in"); US_HID.clear(); if (inOff) US_HID.add("in"); US_CAL.clear(); US_IMP.clear();   // PTO-384: the lead-in is not US Holidays', its pill leaves it
   for (const h of BANK) S.bank[h.id] = !!INBANK[h.id]; bankSync(); };   // back to the set made in Inputs (Lief, chat 39)
-const usNone = () => { US_CAL.clear(); for (const h of BANK) { S.bank[h.id] = false; US_HID.add(h.id); } bankSync(); };   // PTO-384: not the lead-in
+const usNone = () => { US_CAL.clear(); US_IMP.clear(); for (const h of BANK) { S.bank[h.id] = false; US_HID.add(h.id); } bankSync(); };   // PTO-384: not the lead-in
 // PTO-388 (Lief, chat 84): the settings row. Its boxes do not fold. Other Shifts and each year's holidays drop under their box, one at a
 // time, fixed so the box's scrolling does not cut them: placeDrops() sets each box's --dt, --dl, --dw and --dh. Escape or a click
 // outside the submenu closes the open one; a sideways scroll of the row or a resize places it again.
@@ -1725,8 +1726,8 @@ function dsApply(k, days, work) { days = days.filter(pickable); let pers = false
   if (k === "rem") for (const i of days) { drop(i); if (!persAt(i)) { const d = dateOf(i), p = { id: ++persSeq, m: d.getMonth() + 1, d: d.getDate(), name: $("pers-form").dataset.default, named: false, mode: oneMode(yearOf(i)), ev: [] };
     place(p); PERS.push(p); PERS.sort((a, b) => a.m - b.m || a.d - b.d); pers = true; } }
   if (k === "imp") { impShow(); for (const i of days) if (impCan(i) && !impEvs(i).length) { const e = impDay(i); if (work) impNameSet(i, work); setEv(e, T_ON); } }
-  if (k === "imp") for (const i of days) for (const e of impEvs(i)) { if (e.bank) { if (US_CAL.delete(e.bank)) cycDrop(null); } else if (e.tier !== T_MAJOR) setEv(e, T_MAJOR); tree = true; }   // PTO-633 (Lief, 12/30/2026): PTO on the day stays, and is the date's (D2)
-  if (k === "unimp") { const ids = new Set(); for (const i of days) for (const e of impEvs(i)) { if (e.bank) { ids.add("b" + e.bank); US_CAL.add(e.bank); cycDrop(null); } else if (e.tier === T_MAJOR) { ids.add(e.id); setEv(e, isOwn(e) ? T_OFF : T_ON); } tree = true; }
+  if (k === "imp") for (const i of days) for (const e of impEvs(i)) { if (e.bank) { US_IMP.add(e.bank); if (US_CAL.delete(e.bank)) cycDrop(null); } else if (e.tier !== T_MAJOR) setEv(e, T_MAJOR); tree = true; }   // PTO-633 (Lief, 12/30/2026): PTO on the day stays, and is the date's (D2)
+  if (k === "unimp") { const ids = new Set(); for (const i of days) for (const e of impEvs(i)) { if (e.bank) { ids.add("b" + e.bank); US_CAL.add(e.bank); US_IMP.delete(e.bank); cycDrop(null); } else if (e.tier === T_MAJOR) { ids.add(e.id); setEv(e, isOwn(e) ? T_OFF : T_ON); } tree = true; }
     for (const [i, h] of HOLD) if (h.k === "e" && ids.has(h.id)) HOLD.set(i, { k: "h", a: h.a }); }   // Important pressed again: back to Calendar, the PTO stays
   if (k === "hol") { for (const i of days) { if (blkAt(i)) continue; const h = bankOn(i); if (h) { if (!S.bank[h.id]) { S.bank[h.id] = INBANK[h.id] = true; US_HID.delete(h.id); US_CAL.delete(h.id); tree = true; } } else if (isWork(i)) CO.add(i); }
     if (tree) { cycDrop(null); syncPkg(); } offBuild(); }
@@ -2105,7 +2106,7 @@ const pfKind = c => ["auto", "rem", "free", "imp", "blk"].find(k => c.classList.
 // The lines: { k, n: its name, a, b }, for the years the list shows, clipped to the days shown
 function pfLines() { const out = Object.assign([], { imps: 0 }), cards = [...document.querySelectorAll(".sugs .bk:not(.slim, [hidden])")].map(c => [+c.dataset.a, +c.dataset.b]), lo = Math.max(MINI, floorI()), hi = Math.min(MAXI, EN ?? MAXI), live = liveYears();
   const add = (k, n, a, b, r) => { a = Math.max(a, lo); b = Math.min(b, hi); if (a > b || !YF.sug.has(yearOf(a)) || !live.includes(yearOf(a))) return; if (k === "imp" && !range(a, b).some(i => PTO.has(i))) out.imps++; for (let i = a; i <= b; i++) if (!cards.some(([x, y]) => i >= x && i <= y)) { out.push({ k, n, a, b, r }); return; } };
-  const run = new Map(); for (let i = lo; i <= hi; i++) for (const e of at(i)) if (!e.pers && e.tier === T_MAJOR && visible(e)) { const n = e.bank ? holShort(BANK_BY_ID[BANK_BY_ID[e.bank].of].name) : impName(e.n), r = run.get(n); if (r && r.b === i - 1) r.b = i; else { const q = { n, a: i, b: i }; if (r) add("imp", r.n, r.a, r.b); run.set(n, q); } }
+  const run = new Map(); for (let i = lo; i <= hi; i++) for (const e of at(i)) if (!e.pers && e.tier === T_MAJOR && visible(e) && (!e.bank || US_IMP.has(e.bank))) { const n = e.bank ? holShort(BANK_BY_ID[BANK_BY_ID[e.bank].of].name) : impName(e.n), r = run.get(n); if (r && r.b === i - 1) r.b = i; else { const q = { n, a: i, b: i }; if (r) add("imp", r.n, r.a, r.b); run.set(n, q); } }
   for (const r of run.values()) add("imp", r.n, r.a, r.b);
   for (const r of S.mand.list) if (mandOk(r)) add("blk", r.name && r.name !== "Break" ? r.name : "Blackout", mandIdx(r.a), mandIdx(r.b), r);
   return out.sort((p, q) => p.a - q.a || p.b - q.b); }
@@ -2624,7 +2625,7 @@ function runNames(x, card) {
   const hol = [], oth = [], blk = [], mon = [], mine = new Set(), add = (l, n) => { if (!hol.includes(n) && !oth.includes(n)) l.push(n); }; let hand = null;
   for (let k = x.a; k <= x.b; k++) { const b = blkName(k), h = bankAt(k); if (h) add(hol, holShort(BANK_BY_ID[h.of].name)); if (b && !blk.includes(b)) blk.push(b);
     for (const e of at(k)) { if (e.pers) { const p = PERS.find(q => q.id === e.pers); if (p) { const n = p.named ? p.name : "Reminder"; add(oth, n); mine.add(n); } }
-      else if (e.tier <= T_NAMES && visible(e) && !(card && !PF.on.imp && e.tier === T_MAJOR && !PTO.has(k) && !PART.has(k))) add(e.tier === 1 ? hol : oth, e.bank ? holShort(BANK_BY_ID[BANK_BY_ID[e.bank].of].name) : impName(e.n)), e instanceof Ent && EVS.has(e.id) && mine.add(impName(e.n)); }
+      else if (e.tier <= T_NAMES && visible(e) && !(card && !e.bank && !PF.on.imp && e.tier === T_MAJOR && !PTO.has(k) && !PART.has(k))) add(e.tier === 1 ? hol : oth, e.bank ? holShort(BANK_BY_ID[BANK_BY_ID[e.bank].of].name) : impName(e.n)), e instanceof Ent && EVS.has(e.id) && mine.add(impName(e.n)); }
     const hd = HOLD.get(k); if ((hd && hd.k === "h") || x.own?.has(k)) {   // own: the days given back that a Planner card still shows, so its name stays
        let near = hand !== null; if (near) for (let j = hand + 1; j < k; j++) if (!regOff(j)) { near = false; break; }   // v0.7.54: a run of Hand days is a name too, the month of its first day
       if (!near) { const m = MNAMES[dateOf(k).getMonth()]; add(oth, m); mon.push(m); } hand = k; } }
@@ -4014,7 +4015,7 @@ function snapshot() {
     pin: { mode: S.pin.mode, cad: S.pin.cad, pay: S.pin.pay },
     start: { d: S.start.d, ...(S.start.e ? { e: S.start.e } : {}) }, ...(PYK.pro ? { pro: PYK.pro } : {}), ...(S.hand.v !== null ? { hand: { ...S.hand } } : {}), ...(PYK.renew ? { renew: { ...PYK.renew } } : {}),   // PTO-460
     pre: [...PRE].sort((a, b) => a - b), prename: [...PRENAME],
-    cal: { leaf: [...LEAF], ev: [...EVS].filter(([id]) => id < OWN0), ...(IMPD.size ? { im: [...IMPD].filter(([i]) => impOwn(i)).sort((a, b) => a[0] - b[0]).map(([i, n]) => [i, n, impOwn(i).tier]) } : {}), uh: [...US_HID], uc: [...US_CAL], ib: BANK.filter(h => INBANK[h.id]).map(h => h.id), st: S.st, sd: [...STD], ...(CO.size ? { co: [...CO].sort((a, b) => a - b) } : {}) },
+    cal: { leaf: [...LEAF], ev: [...EVS].filter(([id]) => id < OWN0), ...(IMPD.size ? { im: [...IMPD].filter(([i]) => impOwn(i)).sort((a, b) => a[0] - b[0]).map(([i, n]) => [i, n, impOwn(i).tier]) } : {}), uh: [...US_HID], uc: [...US_CAL], ...(US_IMP.size ? { ui: [...US_IMP] } : {}), ib: BANK.filter(h => INBANK[h.id]).map(h => h.id), st: S.st, sd: [...STD], ...(CO.size ? { co: [...CO].sort((a, b) => a - b) } : {}) },
     pto: [...PTO].sort((a, b) => a - b),
     pers: PERS.map(p => ({ id: p.id, m: p.m, d: p.d, name: p.name, named: !!p.named, mode: p.mode })),
     brk: [...BRKNAME].map(([k, r]) => [k, { name: r.name, days: (r.days || []).slice(), user: !!r.user, pers: !!r.pers }]),
@@ -4097,7 +4098,7 @@ function scnApply(d) {   // the state alone, nothing drawn: tlPlans reads the ot
   for (const r of arr(cal.ev)) if (Array.isArray(r) && BY_ID.has(r[0]) && (okT(r[1]) || r[1] === T_OFFICIAL) && (r[1] > T_MAJOR || !NO_MAJOR.has(topOf(BY_ID.get(r[0]).home)))) EVS.set(r[0], r[1]);
   for (const r of arr(cal.im)) if (Array.isArray(r) && Number.isInteger(r[0]) && inRange(r[0])) { impNameSet(r[0], typeof r[1] === "string" ? r[1].slice(0, 60) : ""); EVS.set(OWN0 + r[0], [T_OFFICIAL, T_MAJOR, T_ON].includes(r[2]) ? r[2] : T_MAJOR); }   // PTO-655
   US_HID.clear(); for (const k of arr(cal.uh)) if (k === "in" || BANK_BY_ID[k]) US_HID.add(k);
-  US_CAL.clear(); for (const k of arr(cal.uc)) if (BANK_BY_ID[k] && !US_HID.has(k)) US_CAL.add(k);
+  US_CAL.clear(); US_IMP.clear(); for (const k of arr(cal.uc)) if (BANK_BY_ID[k] && !US_HID.has(k)) US_CAL.add(k); for (const k of arr(cal.ui)) if (BANK_BY_ID[k]) US_IMP.add(k);
   CYC.clear(); for (const h of BANK) INBANK[h.id] = Array.isArray(cal.ib) ? cal.ib.includes(h.id) : !!S.bank[h.id];   // a plan kept before PTO-178: the set as saved
   if (LEAF.size) { const was = [...BY_ID.values()].map(e => [e, e.tier]); LEAF.clear(); for (const [e, t] of was) t === e.t0 ? EVS.delete(e.id) : EVS.set(e.id, t); }   // PTO-177: a subcategory no longer holds a state
   S.st = typeof cal.st === "string" && ST_BY[cal.st] ? cal.st : ""; STD.clear();   // PTO-185: the state, and its days that are ticked
