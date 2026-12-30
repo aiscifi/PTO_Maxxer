@@ -336,6 +336,6 @@ v2.2.o (PTO-633, PTO-655; Lief, 12/30/2026): no new pattern. An Important day of
 
 v2.2.q (PTO-662 to PTO-667; Lief, 12/30/2026): no new pattern. A slim line has the figures of a card's header, its date before them ("Break, Jan 5, 0 Days, No PTO, Reminder"), and is what a reminder with no PTO is, in its pink, with a card's pencil and x. Its figures stand 10px apart (13px on a card), for the date takes room from the name.
 
-PTO-668 (Lief, 12/30/2026): the pencil is the one way to rename. In Day details it stands in the link's column (`.evs .ren`, 11px in a 24px target), always shown, for a reminder and an Important day of the user's own, which have no link.
+PTO-668 (Lief, 12/30/2026): the pencil is the one way to rename. In Day details it stands in the link's column (`.evs .ren`, 11px in a 24px target), always shown, for a reminder and an Important day of the user's own, which have no link. A card's title under the pointer is underlined in its own color, for blue on a reminder's pink was 3.5:1.
 
-PTO-669 (Lief, 12/30/2026): no new pattern. Clear in Day Status for several days asks as the Resets do: it reads **Confirm** in `--warn`, bold, with what goes under it (`.ds-note`, 12px muted, 210px at most); the menu keeps its width. Days set together by Shift+click or Ctrl+click all have the selection's amber outline.
+PTO-669 (Lief, 12/30/2026): no new pattern. Clear in Day Status for several days asks as the Resets do: it reads **Confirm** in `--warn`, bold, with what goes under it (`.ds-note`, 12px muted); the menu keeps its width and its place, so Confirm is where Clear was. Days set together by Shift+click or Ctrl+click all have the selection's amber outline.
