@@ -15,7 +15,7 @@ function rules() {
   const W = "day|break|hour|holiday|event|date|year|month|week|weekend|plan|reminder|workday", P1 = new RegExp(`(^|[^\\d.,/:-])1 (?:(?:PTO|long|pre-approved|part|carryover) )?(?:${W})s\\b(?!')`, "i"), PN = new RegExp(`(^|[^\\d.,/:-])(?:0|[2-9]|\\d{2,}|\\d+\\.\\d+) (?:(?:PTO|long|pre-approved|part|carryover) )?(?:${W})\\b(?!-)`, "i");
   const NOT = /\b(?:Blink 182|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d+) /g;   // a name, a date before a word
   const said = new Set(); for (const e of all) { for (const a of ["title", "aria-label", "data-tip", "placeholder"]) if (e.getAttribute(a)) said.add(one(e.getAttribute(a)));
-    if (e.matches(".st, .fig > *, .figs span, .ph, .bkh, .bkm, button, p, li, h1, h2, h3, h4, label, summary, small, td, th") || !e.children.length) said.add(one(e.innerText)); }
+    if (e.matches(".st, .fig > *, .figs span, .ph, .bkw, button, p, li, h1, h2, h3, h4, label, summary, small, td, th") || !e.children.length) said.add(one(e.innerText)); }
   for (const t of said) if (t.length < 400 && (P1.test(t.replace(NOT, "")) || PN.test(t.replace(NOT, "")))) bad("plural", t.slice(0, 90));
   // R2 a name the page no longer uses
   const OLD = /\b(Employer Holidays?|PTO Days(?= (?:Reset|boxes|panel|:))|Reset PTO Days|Special PTO|Leave\/Shutdown|Mandated|Auto-plan|Your Maxxer|PTO Results|Compare\b|PTO Request Details|My Plan|Specific Date|Option [A-D]|2\+ Weeks|Personal Reminder\b)/;
@@ -70,7 +70,7 @@ function rules() {
   // R14 a hover text stands against what is pointed at, never over it, near the pointer wherever it is on it, and is short (PTO-642)
   if (matchMedia("(pointer: fine)").matches) { const tip = document.getElementById("hovtip"), was = [tip.hidden, tip.textContent, tip.style.left, tip.style.top], kinds = new Map();
     for (const e of all) { const t = e.dataset.tip || e.title; if (!t) continue; const k = id(e).replace(/\d+/g, ""), n = kinds.get(k) || 0; if (n > 2) continue; const r = e.getBoundingClientRect(), h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); if (!h || !e.contains(h)) continue; kinds.set(k, n + 1);
-      if (t.length > 95 && !e.matches(".day, .tlb *, .pip, .bkf *")) bad("long hover text", `${id(e)}: ${t.length} letters`);   // a day's events and a break's dates may be longer
+      if (t.length > 95 && !e.matches(".day, .tlb *, .pip, .bkw *")) bad("long hover text", `${id(e)}: ${t.length} letters`);   // a day's events and a break's dates may be longer
       tip.textContent = t; tip.style.left = tip.style.top = "0px"; tip.hidden = false; const w = tip.offsetWidth, v = tip.offsetHeight; tip.hidden = true;
       for (const [fx, fy] of [[.5, .5], [.05, .1], [.95, .9]]) { const at = { x: r.left + r.width * fx, y: r.top + r.height * fy }; if (at.x < 0 || at.y < 0 || at.x > innerWidth || at.y > innerHeight) continue; const [x, y] = tipPlace(e, w, v, at), gap = (q, l, tp, rr, b) => Math.hypot(Math.max(0, l - (q.left + q.width), q.left - rr), Math.max(0, tp - (q.top + q.height), q.top - b)), box = [x, y, x + w, y + v], far = gap({ left: at.x, top: at.y, width: 0, height: 0 }, ...box);
         if (far > (e.matches("[role=menuitem]") ? 140 : 100)) { bad("hover text far off", `${id(e)}: ${Math.round(far)}px from the pointer`); break; } if (far < 1) { bad("hover text over the pointer", id(e)); break; }

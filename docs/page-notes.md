@@ -946,3 +946,5 @@ Storage: `SCN_KEY` is `pto-planner.plans.v2`, with no year in it. In memory a pl
 **v2.2.c (PTO-646).** `#bo-go` reads Add and is disabled until `SXD.a` holds something (`ready()` in `renderPre`).
 
 **v2.2.e (PTO-646).** `SXD.pto`, `pill()` and `#bo-pto` are gone. `PRE` and `PRENAME` fill only from a saved plan (`scnApply`); in a test, `T.pre(a, b)` puts days there. `kind(w, what, set)` takes `null` for a row of `PRE`, so neither half is pressed. `#lg-pre` shows while `PRE` holds a day.
+
+**v2.2.f (PTO-633).** `runNames(x)` finds the names, `runTitle` (D8) and `cardTitle` (A13, the Planner's cards) word them; `ttlFit()` swaps two names that do not fit for `data-short`. In a card: `.ttl` (its first child is the name), `.bkn` days, `.bkc` PTO, `.bks` source (`.l` long, `.s` short); `.bkh`, `.bkf`, `.bkt` are gone. `.bkd .mo` is a month, `.hm` its day, so a day's number is the cell's last child. `anchorDays` holds no event on a regular day off. `ST_WORD(t, e)` takes the event: Important or PTO by `evHeld(e)`. `evLost` changes no state. In a test, `T.toTier(id, i, 2)` steps through Important to PTO.
