@@ -91,6 +91,16 @@ module.exports = [
   ["ctrl-states", "a", [() => { const go = (k, l) => { dsApply(k, [T.day(l[0])]); SELA = T.day(l[0]); BR = null; for (const x of l.slice(1)) ctrlPick(T.day(x)); }; go("rem", ["01/06/2027", "01/13/2027", "01/27/2027"]); go("blk", ["02/03/2027", "02/18/2027", "02/23/2027"]); go("hol", ["01/11/2027", "01/21/2027"]); T.click(T.day("02/09/2027")); ctrlPick(T.day("02/24/2027")); }]],   // PTO-656
   ["ctrl-states-year", "a", [() => setSpan("y"), () => { dsApply("blk", [T.day("03/03/2027")]); SELA = T.day("03/03/2027"); for (const x of ["04/15/2027", "08/25/2027"]) ctrlPick(T.day(x)); }]],
   ["day-menu", "*", [{ right: '#year .day[data-i]:not(.ctx):not(.off):not(.legal) >> nth=20' }]],
+  // PTO-658: renaming, from a card, a day's menu and the Timeline, and what a new name looks like
+  ["rename-pencil", "a", [go("bal"), () => goPane("max", true), { hover: ".bk.auto .bkc >> nth=1" }]],
+  ["rename-card", "a", [go("bal"), { right: ".bk.auto .bkc >> nth=1" }]],
+  ["rename-menu", "*", [() => { T.click(T.day("02/10/2027")); T.remind(T.day("02/10/2027"), "Birthday"); const x = segments().find(s => s.a <= T.day("02/10/2027") && s.b >= T.day("02/10/2027")); nmBreak([x]).save("Ski Trip"); }, { wait: 500 }, () => CELLS.get(T.day("02/10/2027")).scrollIntoView({ block: "center" }), { wait: 100 }, () => dsOpen(T.day("02/10/2027"), CELLS.get(T.day("02/10/2027")).getBoundingClientRect())]],
+  ["rename-day", "*", [() => { T.click(T.day("02/10/2027")); const c = CELLS.get(T.day("02/10/2027")); c.scrollIntoView({ block: "center" }); dsOpen(T.day("02/10/2027"), c.getBoundingClientRect()); document.querySelector('#dsmenu [data-s="nm"]').click(); }]],
+  ["rename-blackout", "a", [() => { S.mand.list = [{ name: "Blackout", a: "2027-04-05", b: "2027-04-07" }]; schedChanged(); }, "#vw-tl", "#tl-in", () => { const i = T.day("04/06/2027"); tlTo(i); nameFor(namesAt(i)[0], new DOMRect(innerWidth / 2, 500, 1, 1)); }]],
+  ["rename-reminder", "a", [() => { T.remind(T.day("05/12/2027"), "Birthday"); goPane("max", true); const c = document.querySelector(".sugs .bk.rem"); c.scrollIntoView({ block: "center" }); c.querySelector(".pen").click(); }]],
+  ["renamed", "a", [() => { T.click(T.day("03/23/2027")); T.click(T.day("03/24/2027")); T.remind(T.day("05/12/2027"), "Birthday"); S.mand.list = [{ name: "Blackout", a: "2027-04-05", b: "2027-04-07" }]; schedChanged(); PF.on.blk = true;
+    for (const [d, n] of [["03/23/2027", "Ski Trip With the Cousins"], ["05/12/2027", "Mom\u2019s Birthday"], ["04/05/2027", "Plant Closed"]]) namesAt(T.day(d))[0].save(n); goPane("max", true); }]],
+  ["renamed-timeline", "a", [() => { T.click(T.day("02/10/2027")); namesAt(T.day("02/10/2027"))[0].save("Spring Break"); }, "#vw-tl", "#tl-in", () => tlTo(T.day("02/10/2027"))]],
   ["menu", "*", ["#menu-b", "#menu-print"]],
   ["themes", "*", ["#menu-b", "#menu-theme"]],
   ["image", "*", [go("bal"), () => setArt("dancers"), "#art-b", { wait: 400 }]],   // PTO-637: a theme's print over the whole window

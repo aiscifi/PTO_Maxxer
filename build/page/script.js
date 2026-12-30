@@ -1698,7 +1698,10 @@ function dsOpen(i, r, touch) { const m = $("dsmenu"), days = SELD.has(i) ? [...S
   const why = { pto: days.some(wrkAt) ? "Blackout allows no PTO here" : "No workday here to take", hol: "No workday here to make a holiday", imp: days.every(holAt) ? "A holiday already names its break" : "No event shown on this day. Add a Reminder, or turn one on in Events" };
   for (const b of m.querySelectorAll("[data-s]")) { const k = b.dataset.s;
     if (k in can) { b.setAttribute("aria-checked", k === "imp" ? days.every(impAt) : st.size === 1 && st.has(k)); if (can[k]) { b.removeAttribute("aria-disabled"); b.title = k === "imp" ? IMP_TIP : ""; } else { b.setAttribute("aria-disabled", "true"); b.title = why[k]; } } }
-  const hrs = days.length === 1 && !YRON && hrAble(CELLS.get(i)); $("ds-hrs").hidden = !hrs; $("ds-sel").hidden = !touch; $("ds-sel").textContent = SELMODE ? "Done Selecting" : "Select Days"; $("ds-sep").hidden = !hrs && !touch;
+  // PTO-658: an entry for each thing on the day that has a name of the user's to change; for several days, what they have in common
+  DS.at = new DOMRect(r.left, r.top, r.right - r.left, r.bottom - r.top); DS.nm = namesAt(i).filter(x => days.every(k => k === i || namesAt(k).some(y => y.key === x.key)));
+  m.querySelectorAll('[data-s="nm"]').forEach(b => b.remove()); for (const [j, x] of DS.nm.entries()) { const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "menuitem"); b.dataset.s = "nm"; b.dataset.j = j; b.textContent = `Rename ${x.kind}\u2026`; $("ds-hrs").before(b); }
+  const hrs = days.length === 1 && !YRON && hrAble(CELLS.get(i)); $("ds-hrs").hidden = !hrs; $("ds-sel").hidden = !touch; $("ds-sel").textContent = SELMODE ? "Done Selecting" : "Select Days"; $("ds-sep").hidden = !hrs && !touch && !DS.nm.length;
   m.hidden = false; const W = m.offsetWidth, H = m.offsetHeight;
   m.style.left = Math.max(8, Math.min(r.left, innerWidth - W - 8)) + "px"; m.style.top = Math.max(8, r.bottom + 6 + H > innerHeight - 8 ? r.top - H - 6 : r.bottom + 6) + "px";
   (m.querySelector('[aria-checked="true"]') || m.querySelector("[data-s]:not([aria-disabled])"))?.focus({ preventScroll: true }); }
@@ -1729,6 +1732,7 @@ function dsApply(k, days, work) { days = days.filter(pickable); let pers = false
   if (tree) { offBuild(); evSync(); } schedChanged(); if (pers) { renderPersonal(); filtersChanged(); } if (tree) renderTree(); scnKeep(); }
 $("dsmenu").addEventListener("click", ev => { const b = ev.target.closest("[data-s]"); if (!b || b.getAttribute("aria-disabled") === "true") return; const k = b.dataset.s === "imp" && b.getAttribute("aria-checked") === "true" ? "unimp" : b.dataset.s, i = DS.i, days = DS.days;
   if (k === "hrs") { dsShut(false); return hrPopOpen(i, HR_HELD); }
+  if (k === "nm") { const x = DS.nm[+b.dataset.j]; dsShut(false); return nameFor(x, DS.at, () => (TLON ? $("tl-view") : YRON ? $("yr-v") : CELLS.get(i))?.focus({ preventScroll: true })); }
   if (k === "sel") { SELMODE = !SELMODE; if (SELMODE) SELD.add(i); else SELD.clear(); dsShut(false); return selDraw(); }
   dsShut(true); selDay = i; HLB = null; dsApply(k, days); SELA = i; LASTI = i; BR = null; });
 $("dsmenu").addEventListener("keydown", ev => { const l = [...$("dsmenu").querySelectorAll("[data-s]")].filter(b => !b.hidden), x = l.indexOf(document.activeElement);
@@ -1737,6 +1741,37 @@ $("dsmenu").addEventListener("keydown", ev => { const l = [...$("dsmenu").queryS
 document.addEventListener("pointerdown", ev => { if (!$("dsmenu").contains(ev.target)) dsShut(false); }, true);
 addEventListener("scroll", ev => { if (!$("dsmenu").contains(ev.target)) dsShut(false); }, true);
 document.addEventListener("keydown", ev => { if (ev.key === "Escape" && $("dsmenu").hidden && (SELD.size || SELMODE || SELA !== null)) { SELD.clear(); SELMODE = false; SELA = BR = null; selDraw(); } });   // Escape leaves the selection
+// ---------- PTO-658 (Lief, 12/30/2026): renaming a break, a reminder or a Blackout date, from the calendar, the Timeline or its card ----------
+// One small window for every name (nameEdit), which knows nothing of what it names. Rename in Day Status opens it at the day; the pencil of a card, or a right click on the card, at its title. Rule K12.
+// at: an element or a DOMRect; value: the name of its own, or ""; placeholder: the name it has without one, which stands in the field, selected, until there is one; save(name): "" puts that one back; back(): where the focus goes after a key
+const NMED = { o: null, at: null };
+function nameEdit(o) { nameShut(true); const w = $("nmpop"), n = $("nm-in"); NMED.o = o; NMED.at = o.at instanceof Element ? o.at.getBoundingClientRect() : o.at;
+  $("nm-h").textContent = o.title; n.value = o.value || o.placeholder || ""; n.placeholder = o.placeholder || ""; n.maxLength = o.max || 60; w.hidden = false;
+  const r = NMED.at, W = w.offsetWidth, H = w.offsetHeight; w.style.left = Math.max(8, Math.min(r.left, innerWidth - W - 8)) + "px"; w.style.top = Math.max(8, r.bottom + 6 + H > innerHeight - 8 ? r.top - H - 6 : r.bottom + 6) + "px";
+  n.focus({ preventScroll: true }); n.select(); }
+function nameShut(keep, key) { const o = NMED.o; if (!o) return; NMED.o = null; let v = $("nm-in").value.trim(); if (v === o.placeholder) v = ""; $("nmpop").hidden = true;
+  if (keep && v !== (o.value || "")) o.save(v); if (key) o.back?.(); }
+$("nmpop").addEventListener("keydown", ev => { if (ev.isComposing) return; if (ev.key === "Enter" || ev.key === "Tab" || ev.key === "Escape") { ev.preventDefault(); ev.stopPropagation(); nameShut(ev.key !== "Escape", true); } });
+$("nm-in").addEventListener("blur", () => { if (document.hasFocus()) nameShut(true); });
+document.addEventListener("pointerdown", ev => { if (!$("nmpop").contains(ev.target)) nameShut(true); }, true);
+addEventListener("wheel", ev => { if (!$("nmpop").contains(ev.target)) nameShut(true); }, { passive: true }); addEventListener("resize", () => { if (!NARROW.matches) nameShut(true); });   // a phone's keyboard changes the window's height
+// What can be renamed on day i: { key, kind, when, value, placeholder, max, save }. A new kind of named day joins here, and the menu has its entry
+const nmWhen = (a, b) => a === b ? monDay(a) : rng(a, b, monDay);
+const nmBreak = l => { const x = l[0], z = l[l.length - 1], rec = l.map(s => BRKNAME.get(s.a)).find(q => q?.user); return { key: "k" + x.a, kind: "Break", when: nmWhen(x.a, z.b), value: rec ? rec.name : "", placeholder: cardTitle(x).t, max: 60,
+  save: v => { for (const s of l) { const q = BRKNAME.get(s.a); if (q) { q.user = !!v; q.name = v || runTitle(s); } } ptoChanged(); scnKeep(); } }; };
+const nmPers = (p, i) => ({ key: "p" + p.id, kind: "Reminder", when: monDay(i), value: p.named ? p.name : "", placeholder: $("pers-form").dataset.default, max: 60,
+  save: v => { p.name = v || $("pers-form").dataset.default; p.named = !!v; for (const [, e] of p.ev) e.n = p.name; filtersChanged(); scnKeep(); } });
+const nmBlk = r => ({ key: "b" + r.a + r.b, kind: "Blackout", when: nmWhen(mandIdx(r.a), mandIdx(r.b)), value: ["Break", "Blackout"].includes(r.name) ? "" : r.name, placeholder: "Blackout", max: 24,
+  save: v => { r.name = v || "Blackout"; schedChanged(); scnKeep(); } });
+const nmPre = r => ({ key: "r" + r.a, kind: "Pre-approved PTO", when: nmWhen(r.a, r.b), value: PRENAME.get(r.a) || "", placeholder: PRE_T, max: 40, save: v => { if (v) PRENAME.set(r.a, v); else PRENAME.delete(r.a); ptoChanged(); scnKeep(); } });
+function namesAt(i) { const out = [], p = persAt(i), x = segments().find(s => i >= s.a && i <= s.b), r = S.mand.list.find(r => mandOk(r) && i >= mandIdx(r.a) && i <= mandIdx(r.b)), q = PRE.has(i) && preRuns().find(r => r.days.includes(i));
+  const b = x && nmBreak([x]); if (b && !(p && !b.value && cardTitle(x).full === (p.named ? p.name : "Reminder"))) out.push(b);   // a break that goes by its reminder's name alone has one name to change
+  if (p) out.push(nmPers(p, i)); if (r) out.push(nmBlk(r)); if (q) out.push(nmPre(q)); return out; }
+const nameFor = (x, at, back) => nameEdit({ at, title: `Rename ${x.kind}, ${x.when}`, value: x.value, placeholder: x.placeholder, max: x.max, save: x.save, back });
+// A card's pencil, in the space after the title, so that nothing moves: there while the card is pointed at or in focus, always on a touch screen. A right click on the card is the same
+function namePen(card, w, x, name) { const b = document.createElement("button"), go = () => nameFor(x, w.querySelector(".ttl"), () => { const c = [...document.querySelectorAll(".sugs .bk")].find(c => c.dataset.a === card.dataset.a); (c?.querySelector(".pen") || c?.querySelector(".ttl"))?.focus({ preventScroll: true }); });
+  b.type = "button"; b.className = "pen"; b.title = "Rename"; b.setAttribute("aria-label", `Rename ${name}`); b.innerHTML = '<svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg>'; b.addEventListener("click", ev => { ev.stopPropagation(); go(); });
+  w.querySelector(".ttl").after(b); card.addEventListener("contextmenu", ev => { ev.preventDefault(); go(); }); }
 // PTO-239 (Lief, chat 71: option 4; chat 102): a press and hold on a name that is cut off in Day details or the Event Catalog shows it whole above it,
 // until the next press or a scroll; the click that ends the hold does not step the event. PTO-177's one-line cut stands.
 { const pop = $("namepop"); let tm = 0, at = null, held = false; const off = () => { clearTimeout(tm); tm = 0; }, shut = () => { pop.hidden = true; };
@@ -2049,14 +2084,15 @@ const PF = { on: { free: true, own: true, auto: true, rem: true, imp: false, blk
 const pfKind = c => ["auto", "rem", "free", "imp", "blk"].find(k => c.classList.contains(k)) || "own";
 // The lines: { k, n: its name, a, b }, for the years the list shows, clipped to the days shown
 function pfLines() { const out = [], cards = [...document.querySelectorAll(".sugs .bk:not(.slim, [hidden])")].map(c => [+c.dataset.a, +c.dataset.b]), lo = Math.max(MINI, floorI()), hi = Math.min(MAXI, EN ?? MAXI), live = liveYears();
-  const add = (k, n, a, b) => { a = Math.max(a, lo); b = Math.min(b, hi); if (a > b || !YF.sug.has(yearOf(a)) || !live.includes(yearOf(a))) return; for (let i = a; i <= b; i++) if (!cards.some(([x, y]) => i >= x && i <= y)) { out.push({ k, n, a, b }); return; } };
+  const add = (k, n, a, b, r) => { a = Math.max(a, lo); b = Math.min(b, hi); if (a > b || !YF.sug.has(yearOf(a)) || !live.includes(yearOf(a))) return; for (let i = a; i <= b; i++) if (!cards.some(([x, y]) => i >= x && i <= y)) { out.push({ k, n, a, b, r }); return; } };
   const run = new Map(); for (let i = lo; i <= hi; i++) for (const e of at(i)) if (!e.pers && e.tier === T_MAJOR && visible(e)) { const n = e.bank ? holShort(BANK_BY_ID[BANK_BY_ID[e.bank].of].name) : impName(e.n), r = run.get(n); if (r && r.b === i - 1) r.b = i; else { const q = { n, a: i, b: i }; if (r) add("imp", r.n, r.a, r.b); run.set(n, q); } }
   for (const r of run.values()) add("imp", r.n, r.a, r.b);
-  for (const r of S.mand.list) if (mandOk(r)) add("blk", r.name && r.name !== "Break" ? r.name : "Blackout", mandIdx(r.a), mandIdx(r.b));
+  for (const r of S.mand.list) if (mandOk(r)) add("blk", r.name && r.name !== "Break" ? r.name : "Blackout", mandIdx(r.a), mandIdx(r.b), r);
   return out.sort((p, q) => p.a - q.a || p.b - q.b); }
 function pfLine(x) { const c = document.createElement("div"), w = document.createElement("div"), t = cardTo(x.n), when = x.a === x.b ? `${DAYNAMES[dateOf(x.a).getDay()].slice(0, 3)}, ${monDay(x.a)}` : rng(x.a, x.b, monDay), word = x.k === "imp" ? "Important" : "Blackout";
   c.className = "bk slim " + x.k; c.dataset.a = x.a; c.dataset.b = x.b; c.setAttribute("role", "group"); c.setAttribute("aria-label", `${x.n}, ${when}, ${word}`); w.className = "bkw"; t.title = `${x.n}, ${when}`;
   { const s = document.createElement("span"); s.textContent = x.n; t.replaceChildren(s); } for (const [k, v] of [["bkn", when], ["bks", word]]) { const s = document.createElement("span"); s.className = k; s.textContent = v; w.append(s); } w.prepend(t); c.append(w);
+  if (x.r) namePen(c, w, nmBlk(x.r), x.n);
   c.addEventListener("click", () => { if (getSelection().isCollapsed) hlTo(x.a, x.b, x.a); }); return c; }
 function pfPaint() { document.querySelectorAll(".sugs :is(.slim, .pfnote)").forEach(e => e.remove());
   const cards = [...document.querySelectorAll(".sugs > .bk, .sugs > .partrow")], n = Object.fromEntries(PFK.map(([k]) => [k, 0])), view = [SCN.cur, ...YF.sug, floorI(), EN].join(), now = new Set(), keys = c => c.dataset.a === undefined ? ["part" + c.textContent] : range(+c.dataset.a, +c.dataset.b).flatMap(i => [PTO.has(i) && "p" + i, holAt(i) && "h" + i, at(i).some(e => e.pers) && "r" + i].filter(Boolean));
@@ -2086,7 +2122,7 @@ function breakCard(x, segs, B, y) {
   const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt !== undefined) e.textContent = txt; return e; };
   const D = range(x.a, x.b), own = new Map(); for (const G of x.G) if (G.rest) for (const i of G.own) own.set(i, G);
   const S1 = segs.filter(s => s.b >= x.a && s.a <= x.b), act = x.G.filter(G => !G.rest), runs = [...new Map(act.map(G => [G.a, [G.a, G.b]])).values()], p = D.filter(i => PTO.has(i)), nA = p.filter(autoTag).length, un = (x.part || []).filter(i => !PTO.has(i));
-  const away = new Set([...own.keys()].filter(i => own.get(i).away)), typed = S1.length === 1 && BRKNAME.get(S1[0].a)?.user ? brkTitle(S1[0]) : "", nm = typed ? { t: typed, more: 0, full: typed } : cardTitle({ a: x.a, b: x.b, own: away }), name = nm.full;
+  const away = new Set([...own.keys()].filter(i => own.get(i).away)), typed = S1.map(s => BRKNAME.get(s.a)).find(q => q?.user)?.name || "", nm = typed ? { t: typed, more: 0, full: typed } : cardTitle({ a: x.a, b: x.b, own: away }), name = nm.full;
   const AT = p.length ? accrual().at : null, past = i => PTO.has(i) && (AT?.get(i)?.v ?? 0) < -1e-6, days = runs.length === 1 ? plural(runs[0][1] - runs[0][0] + 1, "Day") : runs.length ? `${runs.map(([a, b]) => b - a + 1).join(" + ")} Days` : "", one = runs.length === 1 ? runs[0] : [x.a, x.b];
   const card = el("div", "bk" + (p.length ? "" : act.length ? " fr" : " rest") + (nA ? " auto" : "")); card.setAttribute("role", "group");
   card.addEventListener("click", ev => { if (!ev.target.closest("button:not(.ttl), input, select, label, a") && getSelection().isCollapsed) hlTo(x.a, x.b, x.G[0].day); });
@@ -2102,7 +2138,9 @@ function breakCard(x, segs, B, y) {
     : src ? ["Important Date", "Here for an important date. The arrows add PTO to it"]
     : pers ? ["Your Reminder", "Here for your reminder. The arrows add PTO to it"] : act.length ? ["Added by You", "Here for a day you picked"] : ["Not Taken", "Days you gave back. Click one to use PTO on it again"];
   const w0 = el("div", "bkw"), wb = el("span", "bks" + (nA ? " aut" : "")); wb.title = `${bw}. ${bt}`; wb.append(el("span", "l", bw), el("span", "s", nA ? nA === p.length ? "Auto" : `${nA} of ${p.length}` : { "Company Holiday": "Holiday", "Your Reminder": "Reminder", "Added by You": "By You", "Important Date": "Important" }[bw] || bw));   // l: where the pane has room; s: where it has not
-  w0.append(hn, n1, tc, wb); card.setAttribute("aria-label", `${name}, ${when}, ${[days, cost, bw].filter(Boolean).join(", ")}`); const kd = { "Company Holiday": "free", "Your Reminder": "rem", "Added by You": "own" }[bw]; if (kd) card.classList.add(kd);
+  w0.append(hn, n1, tc, wb);
+  { const i = D.find(persAt), one = i !== undefined && D.every(k => !persAt(k) || persAt(k) === persAt(i)), x1 = bw === "Your Reminder" && one && !typed ? nmPers(persAt(i), i) : S1.length ? nmBreak(S1) : null; if (x1) namePen(card, w0, x1, name); }   // PTO-658: a reminder's card names the reminder, any other with PTO its break; a holiday keeps its name
+  card.setAttribute("aria-label", `${name}, ${when}, ${[days, cost, bw].filter(Boolean).join(", ")}`); const kd = { "Company Holiday": "free", "Your Reminder": "rem", "Added by You": "own" }[bw]; if (kd) card.classList.add(kd);
   { const give = p.filter(i => !isPast(i)), rest = [...own.values()], x1 = !p.length && rest.length ? rest.map(cardX).find(Boolean) : null;
     if (give.length || x1) { const r = el("button", "bkr", "\u00d7"); r.type = "button"; r.title = give.length ? "Take this break out of your plan" : x1.what; r.setAttribute("aria-label", `${r.title}: ${name}`);
       r.addEventListener("click", () => { if (!give.length && !rest.some(G => G.away)) return x1.go(); for (const i of give) { const q = PART.get(i); if (q) q.keep = false; letGo(i); } AWAY = AWAY.filter(g => !rest.some(G => G.away === g)); for (const i of D) GIVEN.delete(i); candDays = new Set(); const at = [...document.querySelectorAll(".sugs .bk:not([hidden])")].indexOf(card); ptoChanged(); scnKeep(); const l = document.querySelectorAll(".sugs .bk:not([hidden])"); l[Math.min(at, l.length - 1)]?.querySelector(".ttl").focus({ preventScroll: true }); }); w0.append(r); } }
@@ -2586,13 +2624,13 @@ function cardTitle(x) { const { hol, oth, blk, mon, mine } = runNames(x), o = ot
 function ttlFit() { const R = document.createRange(), cut = [...document.querySelectorAll(".sugs .ttl > span[data-short]")].filter(e => { R.selectNodeContents(e); return e.clientWidth && R.getBoundingClientRect().width > e.getBoundingClientRect().width + .05; }); for (const e of cut) { e.textContent = e.dataset.short; e.nextSibling?.remove(); delete e.dataset.short; } }
 const newTitle = x => ({ name: runTitle(x), pers: false });
 function syncTitles(bl) {
-  const keep = new Map(), used = new Set();
+  const keep = new Map(), used = new Set(), own = [...BRKNAME.values()].filter(r => r.user).map(r => [r.name, r.days]);
   for (const x of bl) {
     let rec = BRKNAME.get(x.a);
     if (rec && used.has(rec)) rec = null;
     // a break that grew or shrank is the same break: match it by any shared PTO day
     if (!rec) for (const [k, r] of BRKNAME) { if (used.has(r) || k === x.a) continue; if (r.days.some(d => x.p.includes(d))) { rec = r; break; } }
-    if (!rec) rec = newTitle(x);
+    if (!rec) { rec = newTitle(x); const o = own.find(([, l]) => l.some(d => x.p.includes(d))); if (o) { rec.name = o[0]; rec.user = true; } }   // PTO-658: a break split in two keeps the user's name on both parts
     else if (!rec.user) { rec.name = runTitle(x); rec.pers = false; }   // v0.7.50: every run is renamed as it merges or splits; only a name the user typed stays
     used.add(rec); rec.days = x.p.slice(); keep.set(x.a, rec);
   }
@@ -2765,8 +2803,8 @@ function tlData(y, z = y, fl = showI()) {   // what one plan shows from year y t
   const y1 = dayIndex(z + 1, 0, 1), y0 = Math.min(y1 - 1, Math.max(dayIndex(y, 0, 1), fl)), AC = accrual(); syncTitles(segments());
   // the exact days the plan is past what it has: the balance on that day, accruals and an expired carryover counted, is below zero
   const over = i => (PTO.has(i) || PART.has(i)) && (AC.at.get(i)?.v ?? 0) < -1e-6, names = x => { const o = []; for (let i = x.a; i <= x.b; i++) { const h = bankAt(i), n = h ? holShort(BANK_BY_ID[h.of].name) : OFFEV.has(i) ? impName(OFFEV.get(i).n) : ""; if (n && !o.includes(n)) o.push(n); } return o; };
-  const brk = segments().filter(x => x.b >= y0 && x.p.some(i => yearOf(i) >= y && yearOf(i) <= z)).map(x => { const hs = names(x), b0 = brkTitle(x), t = S.mand.list.some(r => !r.w && r.name && b0.endsWith(r.name)) ? b0 : b0.replace(/ Break$/, "");   // a break titled by its month for want of room (D8) reads its holidays here (Lief, chat 90)
-    const ti = hs.length && !BRKNAME.get(x.a)?.user && t === monthSpan(x) ? hs.join(" + ") : t, mon = ti.split(" + ").some(p => p.split("-").every(q => MNAMES.includes(q)));   // a title that holds a month says Break (PTO-445, Lief, chat 93)
+  const brk = segments().filter(x => x.b >= y0 && x.p.some(i => yearOf(i) >= y && yearOf(i) <= z)).map(x => { const hs = names(x), b0 = brkTitle(x), mine = !!BRKNAME.get(x.a)?.user, t = mine || S.mand.list.some(r => !r.w && r.name && b0.endsWith(r.name)) ? b0 : b0.replace(/ Break$/, "");   // a break titled by its month for want of room (D8) reads its holidays here (Lief, chat 90)
+    const ti = hs.length && !mine && t === monthSpan(x) ? hs.join(" + ") : t, mon = !mine && ti.split(" + ").some(p => p.split("-").every(q => MNAMES.includes(q)));   // a title that holds a month says Break (PTO-445, Lief, chat 93)
     return { ...x, n: x.b - x.a + 1, c: x.p.reduce((n, i) => n + dayCost(i), 0), od: x.p.filter(over), over: x.p.some(over), hs, title: mon ? ti + " Break" : ti }; });
   const free = []; for (let i = y0; i < y1; i++) if (holAt(i) && !brk.some(x => i >= x.a && i <= x.b)) { const [a, b] = streakAround(i); if (b - a > 1 && !free.some(x => x.a === a)) free.push({ a, b, n: b - a + 1 }); }   // a holiday's own long weekend, with no PTO in it
   const cls = new Map(), wk = new Set(), fr = new Map(), pm = new Map(), cum = new Map(), ov = new Set(), hm = S.hrs.on ? dayLen() : 1, BL = balance(); let n = 0;
@@ -3675,6 +3713,7 @@ $("theme-g").addEventListener("click", ev => { const b = ev.target.closest("butt
     { n: "Country", x: "canada united states international region", a: "Only the United States is available now.", go: () => $("ctbox") },
     { n: "Basic and Advanced", x: "mode simple features settings more hidden", a: "Basic keeps the plan\u2019s core on one screen. Advanced adds Carryover, Accruals, Hours, Shifts, Blackout, Reminders, the Timeline, Events and four Cals.", go: () => $("mtog") },
     { n: "Planner Cards", x: "arrow arrows chevron extend break longer shorter remove filter filters show hide list", a: "Each card is one break. An arrow adds the next workdays to that end; {c} a PTO day to give it back. {C} the Planner tab again to choose which cards show.", adv: 1, go: () => { goPane("max"); return document.querySelector("#sugscroll .bk"); } },
+    { n: "Rename", x: "name title change edit break reminder blackout label call", a: "{R} a day on the calendar or the Timeline and choose Rename, or use the pencil on a card. Clear the name to get the first one back.", adv: 1, go: () => { goPane("max"); return document.querySelector("#sugscroll .bk:has(.pen)") || document.querySelector("#sugscroll .bk"); } },
     { n: "Events", x: "find search day observance festival diwali moon sports", a: "Find any day by name, and put it on your calendar.", adv: 1, go: () => { goPane("events"); return $("q").closest(".search"); } },
     { n: "Important Dates", x: "important date name names title break religious religion faith holiday jewish christian islamic hindu canada mexico country group", a: "An Important date names the break it falls in. It uses no PTO and adds no card. Set one in Events, or a whole group with the button beside its name; or {r} its day.", adv: 1, go: () => { goPane("events"); $("p-cats").open = true; if (!OPEN.has("relig")) $("cat-relig").click(); return $("cat-relig").closest(".node"); } },
     { n: "Calendar", x: "month day pick add use pto manual hand edit change vacation company holiday approved booked", a: "{C} a workday to use PTO on it, and again to give it back. {R} a day for more, such as a reminder or a company holiday.", go: () => { calTo(); return document.querySelector("#year .month") || $("year"); } },
@@ -3899,7 +3938,7 @@ function renderPre() { const bo = S.mand.list.length > 0 || PRE.size > 0; foldSa
   }
   // The entry row. What is typed is kept in SXD across redraws; nothing is added until Enter or the button.
   { const row = document.createElement("div"); row.className = "mrow new" + (SXD.w ? " wrk" : "");
-    const nm = field("mname", "Name of a new break", SXD.name, "Blackout name"), A = field("mdate", "First day of a new break, mm/dd/yy", SXD.a), B = field("mdate", "Last day of a new break, mm/dd/yy, or empty for one day", SXD.b);
+    const nm = field("mname", "Name of a new break", SXD.name, "New Blackout Name"), A = field("mdate", "First day of a new break, mm/dd/yy", SXD.a), B = field("mdate", "Last day of a new break, mm/dd/yy, or empty for one day", SXD.b);
     const go = document.createElement("button"); go.type = "button"; go.className = "mgo"; go.textContent = "Add"; go.setAttribute("aria-label", "Add this break");   // PTO-646 (Lief, 12/30/2026): the Enter symbol is gone; Add stands in its place, greyed until a first day is typed, for a mouse and for a phone, whose number pad has no Enter
     const ready = () => { go.disabled = !SXD.a.trim(); go.title = go.disabled ? "Type a first day. One day needs no last day" : "Or press Enter"; }; ready();
     nm.id = "bo-name"; A.id = "bo-a"; B.id = "bo-b"; go.id = "bo-go";
