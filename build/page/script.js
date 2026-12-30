@@ -2128,7 +2128,7 @@ function renderSugs() {
 // ---------- PTO-647 (Lief, 12/30/2026): the Planner's filters, a menu on the selected Planner tab. Rule A14 ----------
 // They change what this list shows and nothing else. A card has one kind, its band's; it is hidden, not left out, so the rules read every card. Important dates and Blackout have no card:
 // a line each (.bk.slim) for those outside every card shown, off as the page loads. Nothing is stored.
-const PFK = [["free", "Holidays, No PTO"], ["own", "Added by You"], ["auto", "Added by Auto Maxxer"], ["rem", "Reminders"], ["imp", "Important Dates"], ["blk", "Blackout"]];
+const PFK = [["free", "Holidays"], ["own", "Added by You"], ["auto", "Added by Auto Maxxer"], ["rem", "Reminders"], ["blk", "Blackout"], ["imp", "Important Dates"]];   // PTO-679: Lief's order, 12/30/2026
 // Important Dates (PTO-633; Lief, 12/30/2026: names "shown in maxxer cards with Important days toggled off"): off, no card has the name of one, but for a date with PTO on it, which is why the break is there. It comes on when the
 // user makes a date Important (impShow), and with a plan that holds such a date, until the user has set the switch by hand (hand).
 const impShow = () => { PF.on.imp = true; };
@@ -2734,16 +2734,16 @@ function renderSum() {
   if (!$("sumpop").hidden) { if (bl.length) sumPopFill(bl, warn); else sumPopShut(); }
   $("req-print-me").disabled = !bl.length;   // PTO-587: no Copy here
 }
-// PTO-614 (Lief, 12/27/2026: "2 x 9 day weeks - 133% boost, 17 x 4 day long weekends - 100% boost"): a press on the value shows the breaks behind it, a row a length, the longest first; the last row is the box's own
+// PTO-614 (Lief, 12/27/2026: "2 x 9 day weeks - 133% boost, 17 x 4 day long weekends - 100% boost"): a press on the value shows the breaks behind it, the box's own figures first (PTO-678), then a row a length, the longest first
 const SUMBRK = { rows: [], yr: false, at: null, t: 0 };   // PTO-640: the breaks of each row, whether their dates name the year, the row whose breaks are listed
 function sumPopFill(bl = shownBreaks(), warn = $("sumpd").dataset.tip ? [$("sumpd").dataset.tip.replace(/\.$/, "")] : []) {
   const by = new Map(); for (const x of bl) { const n = offOf([x]); if (!by.has(n)) by.set(n, []); by.get(n).push(x); }
   SUMBRK.at = null; $("sumbrk").hidden = true;
-  const tr = (name, v) => `<tr><th scope="row">${name}</th>${v.map(x => `<td>${x}</td>`).join("")}</tr>`, row = (name, l, pto) => tr(name, [pto, offOf(l), boost(offOf(l), pto)]);   // the boost is the two figures before it, divided (Lief, 12/28/2026)
   const part = l => ptoOf(ptoDays().filter(i => l.some(x => i >= x.a && i <= x.b))), rows = [...by].sort((p, q) => q[0] - p[0]), nPart = nd(ptoOf(ptoDays()) - ptoOf(ptoDays().filter(i => PTO.has(i))));   // a part day is PTO that is in no break
-  $("sumpop-t").innerHTML = `<thead><tr><th scope="col">Breaks</th><th scope="col">PTO <br>Used</th><th scope="col">Days <br>Off</th><th scope="col">Boost</th></tr></thead><tbody>${rows.map(([n, l]) => row(`<button type="button" aria-describedby="sumbrk">${l.length} \u00d7 ${n}-day</button>`, l, part(l))).join("")}${nPart ? row("Part Days", [], nPart) : ""}</tbody>`
-    + (rows.length > 1 || nPart ? `<tfoot>${row(plural(bl.length, "Break"), bl, ptoOf(ptoDays()))}</tfoot>` : "");
-  SUMBRK.rows = rows.map(q => q[1]); SUMBRK.yr = new Set(bl.flatMap(x => [yearOf(x.a), yearOf(x.b)])).size > 1;
+  const tr = (name, v, k) => `<tr${k ? ` class="${k}"` : ""}><th scope="row">${name}</th>${v.map(x => `<td>${x}</td>`).join("")}</tr>`, row = (name, l, pto, k) => tr(name, [pto, offOf(l), boost(offOf(l), pto)], k), btn = t => `<button type="button" aria-describedby="sumbrk">${t}</button>`, tot = rows.length > 1 || nPart;   // the boost is the two figures before it, divided (Lief, 12/28/2026)
+  $("sumpop-t").innerHTML = `<thead><tr><th scope="col">Breaks</th><th scope="col">PTO <br>Used</th><th scope="col">Days <br>Off</th><th scope="col">Boost</th></tr></thead><tbody>${tot ? row(btn(plural(bl.length, "Break")), bl, ptoOf(ptoDays()), "tot") : ""}${rows.map(([n, l]) => row(btn(`${l.length} \u00d7 ${n}-day`), l, part(l))).join("")}${nPart ? row("Part Days", [], nPart) : ""}</tbody>`;
+  SUMBRK.rows = [...(tot ? [[...bl].sort((p, q) => p.a - q.a)] : []), ...rows.map(q => q[1])];   // PTO-678 (Lief, 12/30/2026): the total lists every break, by date
+  SUMBRK.yr = new Set(bl.flatMap(x => [yearOf(x.a), yearOf(x.b)])).size > 1;
   $("sumpop-w").textContent = warn.length ? warn.join(". ") + "." : ""; $("sumpop-w").hidden = !warn.length; sumPopAt(); }
 function sumPopShut() { sumBrk(null); $("sumpop").hidden = true; $("sumpd").setAttribute("aria-expanded", "false"); }
 function sumPopAt() { const w = $("sumpop"); if (w.hidden) return; const r = $("sumpd").getBoundingClientRect(), box = $("p-calc").getBoundingClientRect(); w.style.minWidth = Math.min(box.width, innerWidth - 16) + "px"; const W = w.offsetWidth, H = w.offsetHeight;   // as wide as its box, or as its figures need
