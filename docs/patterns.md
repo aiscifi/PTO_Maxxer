@@ -327,3 +327,5 @@ v2.2.j (PTO-647; Lief, 12/30/2026): one new pattern, the **filter menu on a tab*
 v2.2.k (PTO-656; Lief, 12/30/2026): no new pattern. After a Day Status entry the day it was opened on is the outlined one, since Ctrl+click takes its state from there. In 12 months the current day has the calendar's amber outline too (it had none), one amber mark at a time.
 
 v2.2.l (PTO-633; Lief, 12/30/2026): no new pattern. The group pill in Events (`.node .clr`) has one more word, **Important**, after All. In Day Status, Important is a check of its own: it can be filled beside PTO Day. Wherever Important is named, its hover text says "Names the break it falls in" (`IMP_TIP`).
+
+v2.2.m (PTO-660; Lief, 12/30/2026): no new pattern. Basic opens on 3, 2 or 1 months, as many whole ones as fit side by side (3 from 1,282px of pane, 2 from 850px), never 12. It follows the window's width until the zoom is used; 12 months stays one of the zoom's steps.
