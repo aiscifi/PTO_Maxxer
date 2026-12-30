@@ -206,7 +206,7 @@ for (const [i, ei, dpl, sub, soft] of DT) { const v = EVT[ei], home = PATHS[v[2]
     pl, plF, plS: pl ? "" : placeLabel(v, soft || null), solemn: !!v[9], sts: tg.length ? tg.map(t => t[0]) : NONE })); }
 for (const h of BANK) at(h.i).unshift({ n: bankLabel(h), path: "bank", top: "bank", p: 1, get tier() { const of = BANK_BY_ID[this.bank].of; return BANK.some(x => x.of === of && S.bank[x.id]) ? 1 : US_CAL.has(this.bank) ? T_ON : 2; }   /* outside the set: Major (Lief, chat 37) */, src: { tag: "" }, bank: h.id, al: h.al ? h.al.split("|") : null, solemn: !!h.sol });
 // New Year's Day after the window belongs to the US Holidays list of the nearest year (Lief, chat 38); the day before it is on no list (PTO-384, chat 82).
-at(META.leadIn.i).push({ n: META.leadIn.name, path: "bank", top: "bank", p: 1, edge: "in", get tier() { return US_HID.has("in") ? T_OFF : 2; }, src: { tag: "" } });
+at(META.leadIn.i).push({ n: META.leadIn.name, path: "bank", top: "bank", p: 1, edge: "in", get tier() { return US_HID.has("in") ? T_OFF : T_ON; }   /* a label alone: it names no break (PTO-633) */, src: { tag: "" } });
 if (LEADOUT > 0 && !at(NDAYS).some(e => e.bank)) at(NDAYS).unshift({ n: "New Year's Day", path: "bank", top: "bank", p: 1, edge: "out", get tier() { return US_HID.has("out") ? T_OFF : 2; }, src: { tag: "" } });
 // One representative entry per event, by list and by id: the tree reads states from these.
 const EV_OF = new Map(), BY_ID = new Map();
@@ -2103,8 +2103,8 @@ const impPlan = () => { if (!PF.hand) PF.on.imp = [...EVS].some(([id, v]) => v =
 const PF = { on: { free: true, own: true, auto: true, rem: true, imp: false, blk: false }, had: null, view: "" };
 const pfKind = c => ["auto", "rem", "free", "imp", "blk"].find(k => c.classList.contains(k)) || "own";
 // The lines: { k, n: its name, a, b }, for the years the list shows, clipped to the days shown
-function pfLines() { const out = [], cards = [...document.querySelectorAll(".sugs .bk:not(.slim, [hidden])")].map(c => [+c.dataset.a, +c.dataset.b]), lo = Math.max(MINI, floorI()), hi = Math.min(MAXI, EN ?? MAXI), live = liveYears();
-  const add = (k, n, a, b, r) => { a = Math.max(a, lo); b = Math.min(b, hi); if (a > b || !YF.sug.has(yearOf(a)) || !live.includes(yearOf(a))) return; for (let i = a; i <= b; i++) if (!cards.some(([x, y]) => i >= x && i <= y)) { out.push({ k, n, a, b, r }); return; } };
+function pfLines() { const out = Object.assign([], { imps: 0 }), cards = [...document.querySelectorAll(".sugs .bk:not(.slim, [hidden])")].map(c => [+c.dataset.a, +c.dataset.b]), lo = Math.max(MINI, floorI()), hi = Math.min(MAXI, EN ?? MAXI), live = liveYears();
+  const add = (k, n, a, b, r) => { a = Math.max(a, lo); b = Math.min(b, hi); if (a > b || !YF.sug.has(yearOf(a)) || !live.includes(yearOf(a))) return; if (k === "imp" && !range(a, b).some(i => PTO.has(i))) out.imps++; for (let i = a; i <= b; i++) if (!cards.some(([x, y]) => i >= x && i <= y)) { out.push({ k, n, a, b, r }); return; } };
   const run = new Map(); for (let i = lo; i <= hi; i++) for (const e of at(i)) if (!e.pers && e.tier === T_MAJOR && visible(e)) { const n = e.bank ? holShort(BANK_BY_ID[BANK_BY_ID[e.bank].of].name) : impName(e.n), r = run.get(n); if (r && r.b === i - 1) r.b = i; else { const q = { n, a: i, b: i }; if (r) add("imp", r.n, r.a, r.b); run.set(n, q); } }
   for (const r of run.values()) add("imp", r.n, r.a, r.b);
   for (const r of S.mand.list) if (mandOk(r)) add("blk", r.name && r.name !== "Break" ? r.name : "Blackout", mandIdx(r.a), mandIdx(r.b), r);
@@ -2120,7 +2120,7 @@ function pfPaint() { document.querySelectorAll(".sugs :is(.slim, .pfnote)").forE
   PF.had = now; PF.view = view; for (const c of cards) c.hidden = !PF.on[pfKind(c)];
   const lines = pfLines(); for (const x of lines) { n[x.k]++; if (!PF.on[x.k]) continue; const box = $("sugs" + yearOf(x.a)); if (!box) continue; box.querySelector(":scope > .note")?.remove(); box.insertBefore(pfLine(x), [...box.children].find(c => +c.dataset.a > x.a) || null); }
   for (const box of document.querySelectorAll(".sugs")) if (box.children.length && [...box.children].every(c => c.hidden)) { const p = document.createElement("p"); p.className = "note pfnote"; p.textContent = "Everything in this list is hidden. Press Planner above to choose what shows."; box.append(p); }
-  PF.n = n; for (const b of $("pflt").querySelectorAll("button")) { const k = b.dataset.k; b.setAttribute("aria-checked", PF.on[k]); b.querySelector("em").textContent = n[k]; }
+  PF.n = n; for (const b of $("pflt").querySelectorAll("button")) { const k = b.dataset.k; b.setAttribute("aria-checked", PF.on[k]); b.querySelector("em").textContent = k === "imp" ? lines.imps : n[k]; }   // Important Dates counts the dates, as Events does: those that only add a name to a card too
   pfTab(); }
 function pfTab() { const b = $("ltabs").querySelector('[data-t="max"]'), on = $("lpane").dataset.tab === "max", n = PF.n || {}, all = PFK.reduce((t, [k], j) => t + (j < 4 || PF.on[k] ? n[k] || 0 : 0), 0), seen = PFK.reduce((t, [k]) => t + (PF.on[k] ? n[k] || 0 : 0), 0), cut = PFK.slice(0, 4).some(([k]) => !PF.on[k] && n[k]);
   $("pf-n").textContent = cut ? ` ${seen} of ${all}` : ""; b.title = on ? "Choose what this list shows" : "Show the Planner"; if (on) b.setAttribute("aria-haspopup", "true"); else b.removeAttribute("aria-haspopup"); }
