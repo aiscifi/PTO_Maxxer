@@ -2042,12 +2042,12 @@ function breakCard(x, segs, B, y) {
       r.addEventListener("click", () => { if (!give.length && !rest.some(G => G.away)) return x1.go(); for (const i of give) { const q = PART.get(i); if (q) q.keep = false; letGo(i); } AWAY = AWAY.filter(g => !rest.some(G => G.away === g)); for (const i of D) GIVEN.delete(i); candDays = new Set(); const at = [...document.querySelectorAll(".sugs .bk")].indexOf(card); ptoChanged(); scnKeep(); const l = document.querySelectorAll(".sugs .bk"); l[Math.min(at, l.length - 1)]?.querySelector(".ttl").focus({ preventScroll: true }); }); w0.append(r); } }
   // The strip. Up to nine days in one row with their numbers; up to twelve, smaller; more, in rows
   const w = el("div", "bkb"), d = el("div", "bkd" + (D.length > 9 ? " m" : "")); d.style.setProperty("--c", D.length > 12 ? Math.ceil(D.length / Math.ceil(D.length / 12)) : D.length);
-  const cols = +d.style.getPropertyValue("--c"); if (cols < 5) d.classList.add("w");   // w: the month stands before the number; else over it, three letters up to nine days, one letter past that
+  const cols = +d.style.getPropertyValue("--c"); if (cols > 10) d.classList.add("x");   // x: the narrowest days, whose month is set a little smaller
   for (const i of D) { const G = own.get(i), P = PTO.has(i), can = (P || !!G) && !isPast(i), au = P && autoTag(i), c = el(can ? "button" : "span", P ? "p" + (au ? " au" : "") + (past(i) ? " v" : "") : G ? "o" : PRE.has(i) ? "a" : holAt(i) ? "h" : MAND.has(i) ? "b" : "", String(dateOf(i).getDate()));
     c.title = `${monDay(i)}: ${P ? `PTO${past(i) ? ", past your balance" : ""}${au ? ", placed by Auto Maxxer" : ""}${can ? ". Click to give it back" : ""}` : G ? "not taken. Click to use PTO" : PRE.has(i) ? "pre-approved PTO" : holAt(i) ? "holiday" : MAND.has(i) ? "Blackout" : "day off"}`;
     if (can) { c.type = "button"; c.dataset.i = i; c.setAttribute("aria-label", c.title); c.setAttribute("aria-pressed", P); c.addEventListener("click", () => cardDay(i, G)); }
-    // PTO-633 (Lief, 12/29/2026): the month is in the strip, on its first day and on the first day of each month after, which a line sets off
-    const first = dateOf(i).getDate() === 1; if (i === D[0] || first) { const m = MNAMES[dateOf(i).getMonth()], e = el("i", "mo", m.slice(0, cols > 9 ? 1 : 3)); e.setAttribute("aria-hidden", "true"); c.prepend(e); c.classList.add("hm"); if (first && (i - D[0]) % cols) c.classList.add("m1"); }
+    // PTO-633, PTO-652 (Lief, 12/29 and 12/30/2026): the month is in the strip, on a tab over its first day and over the first day of each month after
+    if (i === D[0] || dateOf(i).getDate() === 1) { const m = MNAMES[dateOf(i).getMonth()], e = el("i", "mo", m.slice(0, 3)); e.setAttribute("aria-hidden", "true"); c.prepend(e); c.classList.add("hm"); }
     d.append(c); }
   // A step pointed at says what the break becomes
   const say = w => { if (!w) { tc.textContent = cost; n1.textContent = days; card.classList.remove("pv"); return; }
@@ -2516,7 +2516,7 @@ function cardTitle(x) { const { hol, oth, blk, mon, mine } = runNames(x), o = ot
   const own = new Set([...PERS.map(p => p.name), ...blk]), cut = n => own.has(n) ? n : n.replace(/(?:['\u2019]s|(s)['\u2019])? Day$/, (m, q) => q || /^['\u2019]s/.test(m) ? "s" : "");
   return { t: l.length > 1 ? l.slice(0, 2).map(cut).join(" + ") : l[0], more: Math.max(0, l.length - 2), full: l.join(", "), short: l.length > 1 ? `${l[0]} +${l.length - 1}` : "" }; }
 // Two names that do not fit the card give way to the first and the count of the others: a name is not cut in the middle where that helps
-function ttlFit() { const cut = [...document.querySelectorAll(".sugs .ttl > span[data-short]")].filter(e => e.clientWidth && e.scrollWidth > e.clientWidth); for (const e of cut) { e.textContent = e.dataset.short; e.nextSibling?.remove(); delete e.dataset.short; } }
+function ttlFit() { const R = document.createRange(), cut = [...document.querySelectorAll(".sugs .ttl > span[data-short]")].filter(e => { R.selectNodeContents(e); return e.clientWidth && R.getBoundingClientRect().width > e.getBoundingClientRect().width + .05; }); for (const e of cut) { e.textContent = e.dataset.short; e.nextSibling?.remove(); delete e.dataset.short; } }
 const newTitle = x => ({ name: runTitle(x), pers: false });
 function syncTitles(bl) {
   const keep = new Map(), used = new Set();

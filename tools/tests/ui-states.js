@@ -36,6 +36,7 @@ module.exports = [
   ["cards-months", "a", [() => { for (const x of ["06/21", "06/22", "06/23", "06/24", "06/25", "06/28", "06/29", "06/30", "07/01", "07/02", "08/27", "08/30", "08/31", "09/01", "09/02", "09/03", "11/01", "10/29"]) T.click(T.day(x + "/2027")); T.remind(T.day("06/23/2027"), "Reunion"); S.mand.list = [{ name: "Plant Closed", a: "2027-02-16", b: "2027-02-18" }]; schedChanged(); T.click(T.day("02/19/2027")); goPane("max"); $("sugscroll").scrollTop = 0; }]],   // PTO-633: the months in a card's strip, where one turns, two rows of days, Blackout days
   ["important", "a", ['#ltabs [data-t="events"]', () => { selDay = T.day("05/09/2027"); renderDetail(); }]],   // PTO-633: an important date in Day Details
   ["event-planner", "a", ['#ltabs [data-t="events"]', () => { const i = T.day("05/12/2027"), e = at(i).find(e => e instanceof Ent && !NO_MAJOR.has(topOf(e.home))) || at(i)[0]; T.toTier(e.id, i, 2); selDay = i; renderDetail(); }]],   // PTO-633: an event with PTO on it reads Planner
+  ["cards-long", "a", [() => { for (const [m, a, b] of [[1, 11, 15], [1, 19, 22], [1, 25, 29], [2, 1, 5], [2, 8, 12], [4, 26, 30], [5, 3, 7], [10, 28, 29]]) for (let k = a; k <= b; k++) T.click(T.day(`${String(m).padStart(2, "0")}/${String(k).padStart(2, "0")}/2027`)); goPane("max"); }]],   // PTO-652: long breaks across a month, PTO past the balance
   ["list-end", "a", [go("bal"), () => { goPane("max"); $("sugscroll").scrollTop = 1e5; }]],
   ["years-3", "a", [years(3), go("bal")]],
   ["year-menu", "a", ["#rng-b"]],
