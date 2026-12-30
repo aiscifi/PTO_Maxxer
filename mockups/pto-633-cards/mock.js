@@ -3,8 +3,9 @@ const { launch } = require("../../tools/tests/ui-lib.js");
 const css = `.sugs { gap: 15px !important; } .bkw { gap: 13px !important; } .bkw .bkr { margin-left: -8px !important; }
 .bkd { grid-auto-rows: 38px !important; } .bkd > .hm { padding: 0 !important; overflow: hidden; } .bkd > .hm.au { padding: 0 !important; }
 .bkd > .m1 { margin-left: 0 !important; } .bkd > .m1::before { content: none !important; }
-.bkd .mo { position: absolute !important; top: 0; left: 0; right: 0; height: 11px; font: 700 9px/11px var(--f-body) !important; letter-spacing: .02em !important; text-align: center; background: var(--bg); color: var(--ink); }
-.bkd.m .mo { font-size: 8.5px !important; }`;
+.bkd .mo { position: absolute !important; top: 0 !important; left: 0; right: 0; height: 11px; font: 700 9px/11px var(--f-body) !important; letter-spacing: .02em !important; text-align: center; background: var(--bg); color: var(--ink); }
+.bkd.m .mo { font-size: 8.5px !important; }
+.bkd.m > .hm { border-radius: 5px 5px 3px 3px !important; } .bkd .mo { border-radius: 5px 5px 0 0; }`;
 const set = () => { for (const r of [[1, 11, 15], [1, 19, 22], [1, 25, 29], [2, 1, 5], [2, 8, 12]]) for (let k = r[1]; k <= r[2]; k++) T.click(T.day(`${String(r[0]).padStart(2, "0")}/${String(k).padStart(2, "0")}/2027`));
   T.click(T.day("10/29/2027")); T.click(T.day("11/01/2027")); T.click(T.day("07/02/2027")); goPane("max"); };
 (async () => { const L = await launch(), W = 384;
