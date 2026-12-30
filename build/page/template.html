@@ -1041,10 +1041,10 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .swt[aria-checked="true"] { background: var(--focus); } .swt[aria-checked="true"]::after { left: 19px; } .swt:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .swt::after { transition: none; } }
 @media screen and (min-width: 901px) {
-  /* Lief, 12/30/2026: no frame round the cards; they fill its footprint, level with the tabs' box and the months, as the months do in the calendar. The scroll bar stands in the space beside them */
+  /* Lief, 12/30/2026: no frame round the cards; they fill its footprint, level with the tabs' box and the months, as the months do in the calendar. The last 9px are the scroll bar's, as beside the months, clear of the pane's handle */
   .pane[data-p="max"] { overflow: visible; padding: 0; border: 0; border-radius: 0; scrollbar-gutter: auto; }
   #p-max { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; container-type: inline-size; }
-  .sugscroll { flex: 1 1 auto; overflow: hidden auto; overscroll-behavior: contain; scrollbar-gutter: stable; margin-right: -8px; padding: 0 0 32px; } .sugfold { width: 100cqw; } .sugfold > summary:focus-visible { outline-offset: -2px; } .pfnote { padding: 8px 9px 0; }
+  .sugscroll { flex: 1 1 auto; overflow: hidden auto; overscroll-behavior: contain; scrollbar-gutter: stable; padding: 0 0 32px; } .sugfold { width: calc(100cqw - 9px); } .sugfold > summary:focus-visible { outline-offset: -2px; } .pfnote { padding: 8px 9px 0; }
 }
 @media screen and (max-width: 900px) {
   .pane[data-p="max"] { overflow: hidden; padding-bottom: 0; }
