@@ -1052,7 +1052,7 @@ function selRows() { const rows = rowsOf(visible); VC.textContent = rows.length.
 // PTO-178 (Lief, chat 39, after testing v0.7.32): a row's title only opens and closes it. An open row carries one pill at the
 // right that reads the row's state -- Default, All, None, Custom -- and a click steps to the next. A change by hand under the
 // row makes it Custom; stepping away from Custom keeps those selections, and the Custom step brings them back.
-// all: { on: everything under the row is on, noAll: no All step, run(on) }; null leaves Default (and Custom) only.
+// all: { on: everything under the row is on, noAll: no All step, run(on), imp: every event is Important or more, maj(): make them so }; null leaves Default (and Custom) only.
 // sc: what the row covers -- { evs, bank: the US Holidays too, def: the Default tooltip }.
 const CYC = new Map();   // row key -> { mode: what the pill set, snap: the Custom selections it left, ids, bank }. In memory only
 let BULK = false, LASTROW = null, CUR = null, CURD = null;   // CURD: the day CUR was marked on (PTO-181)   // LASTROW: the row last clicked keeps an outline, a breadcrumb back. CUR: the item row that is marked; a click on it steps it
@@ -1070,10 +1070,10 @@ function putSnap(sc, s) { const ids = new Set();
     back(id => typeof id === "string"); } }
 function catRow(level, key, label, color, lit, onReset, all, sc) {
   const r = document.createElement("div"), open = OPEN.has(key); r.className = `node l${level}${lit ? "" : " s-off"}${LASTROW === key ? " last" : ""}`; if (color) r.style.setProperty("--c", `var(${color})`);
-  const c = CYC.get(key), mode = c ? c.mode : !isCustom(sc) ? "Default" : all && !all.noAll && all.on && all.eq !== false ? "All" : !lit ? "None" : "Custom";
-  const steps = ["Default", ...(!all ? [] : all.noAll ? ["None"] : ["All", "None"]), ...(mode === "Custom" || (c && c.snap) ? ["Custom"] : [])], next = steps[(steps.indexOf(mode) + 1) % steps.length], nm = esc(label);
-  const tip = `${mode === "Default" ? "As it loads" : mode === "All" ? "Everything on the calendar" : mode === "None" ? "Nothing on the calendar" : "Your own selections"}. Click for ${next}: `
-    + (next === "All" ? `everything under ${nm} on the calendar` : next === "None" ? `everything under ${nm} off the calendar` : next === "Default" ? (sc.def || `everything under ${nm} back as it loads`) : `your own selections under ${nm} again`);
+  const c = CYC.get(key), mode = c ? c.mode : !isCustom(sc) ? "Default" : all && all.imp ? "Important" : all && !all.noAll && all.on && all.eq !== false ? "All" : !lit ? "None" : "Custom";
+  const steps = ["Default", ...(!all ? [] : all.noAll ? ["None"] : ["All", ...(all.maj ? ["Important"] : []), "None"]), ...(mode === "Custom" || (c && c.snap) ? ["Custom"] : [])], next = steps[(steps.indexOf(mode) + 1) % steps.length], nm = esc(label);
+  const tip = `${mode === "Default" ? "As it loads" : mode === "All" ? "Everything on the calendar" : mode === "Important" ? "Every date names its break" : mode === "None" ? "Nothing on the calendar" : "Your own selections"}. Click for ${next}: `
+    + (next === "All" ? `everything under ${nm} on the calendar` : next === "Important" ? `every date under ${nm} names its break` : next === "None" ? `everything under ${nm} off the calendar` : next === "Default" ? (sc.def || `everything under ${nm} back as it loads`) : `your own selections under ${nm} again`);
   r.innerHTML = `<button type="button" class="st" id="${level === 0 ? "cat-" + key : idOf(key)}" aria-expanded="${open}" title="${open ? "Click to close" : "Click to list what it holds"}">${level === 0 ? `<span class="sw"></span>` : ""}<span class="nm">${esc(label)}</span></button>`
     + (open || sc.always ? `<button type="button" class="clr" data-act="${mode}" title="${tip}">${mode}</button>` : "");
   // One row open per level (Lief, chat 38): opening a row closes its siblings and everything under them.
@@ -1087,11 +1087,13 @@ function catRow(level, key, label, color, lit, onReset, all, sc) {
     for (const [k, o] of [...CYC]) if (k !== key && ((sc.bank && o.bank) || [...o.ids].some(id => ids.has(id)))) CYC.delete(k);
     CYC.set(key, { mode: next, snap, ids, bank: !!sc.bank });
     BULK = true;
-    try { if (next === "Default") onReset(); else if (next === "Custom") { putSnap(sc, snap); treeDone(); } else { all.run(next === "All"); treeDone(); } }
+    try { if (next === "Default") onReset(); else if (next === "Custom") { putSnap(sc, snap); treeDone(); } else if (next === "Important") { all.maj(); treeDone(); } else { all.run(next === "All"); treeDone(); } }
     finally { BULK = false; } });
   return r;
 }
+const IMP_TIP = "Names the break it falls in. Uses no PTO";   // PTO-633 (Lief, 12/30/2026): what Important is for, in the words of every hover text
 const ST_WORD = (t, e) => t === 1 ? "Holiday" : t === T_MAJOR ? e && evHeld(e) ? "Planner" : "Important" : t === T_ON ? "Calendar" : "Off";   // PTO-633: Important, an On Planner event with no PTO on it: it names the break it is in. The states, his words (PTO-376, Lief, chat 80; the word at Major with PTO is Planner again, Lief, 12/30/2026; PTO from PTO-594, chat 113; Planner from PTO-479, chat 97)
+const stTip = (w, steps) => w === "Important" ? "Names the break it falls in. Click for the next step" : `Click to step: ${steps}`;
 const setEv = (e, v) => { if (!BULK) cycDrop(e); if (STD.size) stDrop(e.id); v === e.t0 ? EVS.delete(e.id) : EVS.set(e.id, v); };   // a change by hand: see cycDrop
 
 // Lief, chat 38: stepping an event to Major requests PTO on each of its dates that is a workday; leaving Major (a step, None,
@@ -1151,7 +1153,9 @@ function unclick(i) { PART.delete(i); if (!PTO.has(i)) return; const h = HOLD.ge
 // All puts what is Off on the calendar and leaves a Major event Major; None takes everything off.
 // eq (PTO-243): the row holds what its All step sets, every event as it loads or, where it loads Off, On Calendar; a change by hand that
 // leaves everything on but differs from that reads Custom (pto-rules section 0, rule 2).
-const allOf = evs => ({ on: evs.length > 0 && evs.every(e => e.tier < T_OFF), eq: evs.every(e => e.tier === (e.t0 < T_OFF ? e.t0 : T_ON)), run: on => { for (const e of evs) if (on ? e.tier >= T_OFF : e.tier < T_OFF) setEv(e, on ? T_ON : T_OFF); } });
+const allOf = evs => ({ on: evs.length > 0 && evs.every(e => e.tier < T_OFF), eq: evs.every(e => e.tier === (e.t0 < T_OFF ? e.t0 : T_ON)), run: on => { for (const e of evs) if (on ? e.tier >= T_OFF : e.tier < T_OFF) setEv(e, on ? T_ON : T_OFF); },
+  // PTO-633 (Lief, 12/30/2026): the whole group Important, for dates of one's own faith or country; an event that is a Holiday stays one. Not for Observance Months, which stop at Calendar
+  ...(evs.length && !evs.some(e => NO_MAJOR.has(topOf(e.home))) ? { imp: evs.every(e => e.tier <= T_MAJOR), maj: () => { for (const e of evs) if (e.tier > T_MAJOR) setEv(e, T_MAJOR); } } : {}) });
 // PTO-186, PTO-189 (Lief, chat 40): one line a row, date then name, no dot, no category, no month headings; and what is on the
 // calendar comes first, above a thin rule. TOPSET holds that first group as it stood when the list was opened, so a row does not
 // jump when its state changes (ux-invariants 4); it is rebuilt the next time the list opens. Current List ("sel") is all on.
@@ -1175,7 +1179,7 @@ function evList(el, level, key, rows0, empty, stf) {
     const cur = selDay === i && CUR === keyOf(e), ic = iconFor(e), l = linkOf(e), steps = e instanceof Ent ? stepsOf(e, i) : "Off, Calendar, Important, Planner, Holiday";
     // PTO-382 (Lief, chat 81): the date without its year (chat 82: no color dot); the hover text is the row's tags only (place, source, solemn).
     const tg = [e.plF || placeOf(e), e.src && e.src.tag, e.solemn ? "Solemn day" : ""].filter(Boolean).join(" \u00b7 ");
-    html += `<div class="row t${t}${cur ? " cur" : ""}" data-i="${i}" data-k="${keyOf(e)}"${tg ? ` title="${esc(tg)}"` : ""}><span class="ic">${ic ? svgIcon(ic) : ""}</span><span class="dt">${monDay(i)}</span><span class="en">${esc(e.n)}</span>${solTag(e)}${srcOnly(e)}<button type="button" class="stw" title="Click to step: ${steps}">${ST_WORD(t, e)}</button>${l ? extLink(l, e.n) : `<span class="ext"></span>`}</div>`;
+    html += `<div class="row t${t}${cur ? " cur" : ""}" data-i="${i}" data-k="${keyOf(e)}"${tg ? ` title="${esc(tg)}"` : ""}><span class="ic">${ic ? svgIcon(ic) : ""}</span><span class="dt">${monDay(i)}</span><span class="en">${esc(e.n)}</span>${solTag(e)}${srcOnly(e)}<button type="button" class="stw" title="${stTip(ST_WORD(t, e), steps)}">${ST_WORD(t, e)}</button>${l ? extLink(l, e.n) : `<span class="ext"></span>`}</div>`;
   }
   if (!bar && rows.length <= lim) html += `<hr class="cut">` + stBar();
   if (stf && SF.size && rows.length === cut) html += `<p class="note">No days for the states selected, in the years selected.</p>`;
@@ -1679,7 +1683,7 @@ function brUndo(b, i) { const u = b.did.get(i), h = bankOn(i); b.did.delete(i);
   if (b.k === "hol" && !CO.delete(i) && h) S.bank[h.id] = INBANK[h.id] = false;
   if (b.k === "imp") for (const [e, t] of u.t) if (e.tier !== t) setEv(e, t);
   if (h && (b.k === "hol" || b.k === "imp")) { if (u.c) US_CAL.add(h.id); if (u.x) US_HID.add(h.id); cycDrop(null); syncPkg(); }
-  offBuild(); mandBuild(); if (isWork(i)) { if (u.h && !PTO.has(i)) put(i, u.h); if (u.p) PART.set(i, u.p); }
+  offBuild(); mandBuild(); if (isWork(i)) { if (u.h) put(i, u.h); if (u.p) PART.set(i, u.p); }
   schedChanged(); renderTree(); scnKeep(); }
 const blkCut = i => { S.mand.list = S.mand.list.flatMap(r => { if (!mandOk(r) || i < mandIdx(r.a) || i > mandIdx(r.b)) return [r]; const o = [];
   if (i > mandIdx(r.a)) o.push({ ...r, b: isoOf(i - 1) }); if (i < mandIdx(r.b)) o.push({ ...r, a: isoOf(i + 1) }); return o; }); };
@@ -1693,7 +1697,7 @@ function dsOpen(i, r, touch) { const m = $("dsmenu"), days = SELD.has(i) ? [...S
   const st = new Set(days.map(dsOf)), can = { pto: days.some(isWork), hol: days.some(k => !blkAt(k) && (isWork(k) || bankOn(k))), rem: true, imp: days.some(k => impEvs(k).length), blk: true, clr: true };
   const why = { pto: days.some(wrkAt) ? "Blackout allows no PTO here" : "No workday here to take", hol: "No workday here to make a holiday", imp: days.every(holAt) ? "A holiday already names its break" : "No event shown on this day. Add a Reminder, or turn one on in Events" };
   for (const b of m.querySelectorAll("[data-s]")) { const k = b.dataset.s;
-    if (k in can) { b.setAttribute("aria-checked", k === "imp" ? days.every(d => impAt(d) && !PTO.has(d) && !PART.has(d)) : st.size === 1 && st.has(k)); if (can[k]) { b.removeAttribute("aria-disabled"); b.title = ""; } else { b.setAttribute("aria-disabled", "true"); b.title = why[k]; } } }
+    if (k in can) { b.setAttribute("aria-checked", k === "imp" ? days.every(impAt) : st.size === 1 && st.has(k)); if (can[k]) { b.removeAttribute("aria-disabled"); b.title = k === "imp" ? IMP_TIP : ""; } else { b.setAttribute("aria-disabled", "true"); b.title = why[k]; } } }
   const hrs = days.length === 1 && !YRON && hrAble(CELLS.get(i)); $("ds-hrs").hidden = !hrs; $("ds-sel").hidden = !touch; $("ds-sel").textContent = SELMODE ? "Done Selecting" : "Select Days"; $("ds-sep").hidden = !hrs && !touch;
   m.hidden = false; const W = m.offsetWidth, H = m.offsetHeight;
   m.style.left = Math.max(8, Math.min(r.left, innerWidth - W - 8)) + "px"; m.style.top = Math.max(8, r.bottom + 6 + H > innerHeight - 8 ? r.top - H - 6 : r.bottom + 6) + "px";
@@ -1706,7 +1710,9 @@ function dsApply(k, days, work) { days = days.filter(pickable); let pers = false
   if (k === "pto") for (const i of days) { if (isWork(i) && !PTO.has(i)) { put(i, claimOf(i) || { k: "h" }); const p = PART.get(i); if (p) p.keep = true; } }
   if (k === "rem") for (const i of days) { drop(i); if (!persAt(i)) { const d = dateOf(i), p = { id: ++persSeq, m: d.getMonth() + 1, d: d.getDate(), name: $("pers-form").dataset.default, named: false, mode: oneMode(yearOf(i)), ev: [] };
     place(p); PERS.push(p); PERS.sort((a, b) => a.m - b.m || a.d - b.d); pers = true; } }
-  if (k === "imp") for (const i of days) { const l = impEvs(i); if (l.length) drop(i); for (const e of l) { if (e.bank) { if (US_CAL.delete(e.bank)) cycDrop(null); } else if (e.tier !== T_MAJOR) setEv(e, T_MAJOR); tree = true; } }
+  if (k === "imp") for (const i of days) for (const e of impEvs(i)) { if (e.bank) { if (US_CAL.delete(e.bank)) cycDrop(null); } else if (e.tier !== T_MAJOR) setEv(e, T_MAJOR); tree = true; }   // PTO-633 (Lief, 12/30/2026): PTO on the day stays, and is the date's (D2)
+  if (k === "unimp") { const ids = new Set(); for (const i of days) for (const e of impEvs(i)) { if (e.bank) { ids.add("b" + e.bank); US_CAL.add(e.bank); cycDrop(null); } else if (e.tier === T_MAJOR) { ids.add(e.id); setEv(e, T_ON); } tree = true; }
+    for (const [i, h] of HOLD) if (h.k === "e" && ids.has(h.id)) HOLD.set(i, { k: "h", a: h.a }); }   // Important pressed again: back to Calendar, the PTO stays
   if (k === "hol") { for (const i of days) { if (blkAt(i)) continue; const h = bankOn(i); if (h) { if (!S.bank[h.id]) { S.bank[h.id] = INBANK[h.id] = true; US_HID.delete(h.id); US_CAL.delete(h.id); tree = true; } } else if (isWork(i)) CO.add(i); }
     if (tree) { cycDrop(null); syncPkg(); } offBuild(); }
   if (k === "blk") { const ds = days.filter(i => !blkAt(i)); let r = null; const runs = []; for (const i of ds) { if (r && i === r.b + 1) r.b = i; else runs.push(r = { a: i, b: i }); }
@@ -1721,7 +1727,7 @@ function dsApply(k, days, work) { days = days.filter(pickable); let pers = false
     PRE.delete(i); blkCut(i); }
   SELD.clear(); SELMODE = false; SELA = null;
   if (tree) { offBuild(); evSync(); } schedChanged(); if (pers) { renderPersonal(); filtersChanged(); } if (tree) renderTree(); scnKeep(); }
-$("dsmenu").addEventListener("click", ev => { const b = ev.target.closest("[data-s]"); if (!b || b.getAttribute("aria-disabled") === "true") return; const k = b.dataset.s, i = DS.i, days = DS.days;
+$("dsmenu").addEventListener("click", ev => { const b = ev.target.closest("[data-s]"); if (!b || b.getAttribute("aria-disabled") === "true") return; const k = b.dataset.s === "imp" && b.getAttribute("aria-checked") === "true" ? "unimp" : b.dataset.s, i = DS.i, days = DS.days;
   if (k === "hrs") { dsShut(false); return hrPopOpen(i, HR_HELD); }
   if (k === "sel") { SELMODE = !SELMODE; if (SELMODE) SELD.add(i); else SELD.clear(); dsShut(false); return selDraw(); }
   dsShut(true); selDay = i; HLB = null; dsApply(k, days); SELA = i; LASTI = i; BR = null; });
@@ -1779,7 +1785,7 @@ function renderDetail() {
   const stw = e => ST_WORD(visible(e) ? dispTier(e) : T_OFF, e);
   const tip = e => [e.plF || placeOf(e), e.al ? "Also listed as: " + e.al.join("; ") : ""].filter(Boolean).join(". ");   // PTO-382: the state or region tag left the row for its hover text
   const li = (e, x) => { const ic = iconFor(e), l = linkOf(e), can = e instanceof Ent, mk = CUR !== null && CURD === i && keyOf(e) === CUR;   // PTO-181: the row marked in an Events list
-    return `<li class="t${visible(e) ? dispTier(e) : e.tier ?? 3}${can ? " step" : ""}${mk ? " cur" : ""}"${can ? ` data-ev="${e.id}"` : ""}${tip(e) ? ` title="${esc(tip(e))}"` : ""}><span class="sw" style="--c:var(${TOPC[e.top]})"></span><span class="ic">${ic ? svgIcon(ic) : ""}</span><span class="en"><span class="nm">${esc(e.n)}</span>${srcOnly(e)}${solTag(e)}</span>${e.pers ? "<span></span>" : can ? `<button type="button" class="stw" title="Click to step: ${stepsOf(e)}">${stw(e)}</button>` : `<span class="stw">${stw(e)}</span>`}${l ? extLink(l, e.n) : `<span class="ext"></span>`}</li>`; };   // PTO-381: the mark in a column of its own, right of the pill
+    return `<li class="t${visible(e) ? dispTier(e) : e.tier ?? 3}${can ? " step" : ""}${mk ? " cur" : ""}"${can ? ` data-ev="${e.id}"` : ""}${tip(e) ? ` title="${esc(tip(e))}"` : ""}><span class="sw" style="--c:var(${TOPC[e.top]})"></span><span class="ic">${ic ? svgIcon(ic) : ""}</span><span class="en"><span class="nm">${esc(e.n)}</span>${srcOnly(e)}${solTag(e)}</span>${e.pers ? "<span></span>" : can ? `<button type="button" class="stw" title="${stTip(stw(e), stepsOf(e))}">${stw(e)}</button>` : `<span class="stw">${stw(e)}</span>`}${l ? extLink(l, e.n) : `<span class="ext"></span>`}</li>`; };   // PTO-381: the mark in a column of its own, right of the pill
   el.innerHTML = `${vis.length || hid.length ? "" : `<p class="pnote">No events on this day.</p>`}${vis.length ? `<ul class="evs">${vis.map(li).join("")}</ul>` : ""}
     ${hid.length ? `${vis.length ? `<hr class="more-cut">` : ""}<h4 class="more-h">Not on Calendar</h4><ul class="evs">${hid.map(li).join("")}</ul>` : ""}`;
   // PTO-174 (Lief, chat 37), PTO-190: a click steps one event: Off, On calendar, Major, Official, Off.
@@ -2064,7 +2070,7 @@ function pfTab() { const b = $("ltabs").querySelector('[data-t="max"]'), on = $(
   $("pf-n").textContent = cut ? ` ${seen} of ${all}` : ""; b.title = on ? "Choose what this list shows" : "Show the Planner"; if (on) b.setAttribute("aria-haspopup", "true"); else b.removeAttribute("aria-haspopup"); }
 function pfShut(back) { const w = $("pflt"); if (w.hidden) return; w.hidden = true; const b = $("ltabs").querySelector('[data-t="max"]'); b.setAttribute("aria-expanded", "false"); if (back) b.focus(); }
 function pfTog() { const w = $("pflt"), b = $("ltabs").querySelector('[data-t="max"]'); if (!w.hidden) return pfShut(); w.hidden = false; b.setAttribute("aria-expanded", "true"); const r = b.getBoundingClientRect(); w.style.left = Math.max(8, Math.min(r.left, innerWidth - w.offsetWidth - 8)) + "px"; w.style.top = r.bottom + 5 + "px"; if (b.matches(":focus-visible")) w.querySelector("button").focus(); }
-{ const w = $("pflt"); w.innerHTML = `<h3 id="pf-h">Show in This List</h3>` + PFK.map(([k, l]) => `<button type="button" role="switch" data-k="${k}" class="${k}"><u></u><b>${l}</b><em></em><i class="swt"></i></button>`).join("");
+{ const w = $("pflt"); w.innerHTML = `<h3 id="pf-h">Show in This List</h3>` + PFK.map(([k, l]) => `<button type="button" role="switch" data-k="${k}" class="${k}"${k === "imp" ? ` title="${IMP_TIP}"` : ""}><u></u><b>${l}</b><em></em><i class="swt"></i></button>`).join("");
   w.addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; PF.on[b.dataset.k] = !PF.on[b.dataset.k]; pfPaint(); ttlFit(); });
   w.addEventListener("keydown", ev => { const d = { ArrowDown: 1, ArrowUp: -1 }[ev.key], l = [...w.querySelectorAll("button")]; if (ev.key === "Tab" && document.activeElement === l[ev.shiftKey ? 0 : l.length - 1]) { pfShut(true); if (ev.shiftKey) ev.preventDefault(); return; } if (!d) return; ev.preventDefault(); l[(l.indexOf(document.activeElement) + d + l.length) % l.length].focus(); });
   document.addEventListener("pointerdown", ev => { if (!w.contains(ev.target) && !ev.target.closest?.('#ltabs [data-t="max"]')) pfShut(); }, true);
@@ -3664,6 +3670,7 @@ $("theme-g").addEventListener("click", ev => { const b = ev.target.closest("butt
     { n: "Basic and Advanced", x: "mode simple features settings more hidden", a: "Basic keeps the plan\u2019s core on one screen. Advanced adds Carryover, Accruals, Hours, Shifts, Blackout, Reminders, the Timeline, Events and four Cals.", go: () => $("mtog") },
     { n: "Planner Cards", x: "arrow arrows chevron extend break longer shorter remove filter filters show hide list", a: "Each card is one break. An arrow adds the next workdays to that end; {c} a PTO day to give it back. {C} the Planner tab again to choose which cards show.", adv: 1, go: () => { goPane("max"); return document.querySelector("#sugscroll .bk"); } },
     { n: "Events", x: "find search day observance festival diwali moon sports", a: "Find any day by name, and put it on your calendar.", adv: 1, go: () => { goPane("events"); return $("q").closest(".search"); } },
+    { n: "Important Dates", x: "important date name names title break religious religion faith holiday jewish christian islamic hindu canada mexico country group", a: "An Important date names the break it falls in. It uses no PTO and adds no card. Set one in Events, or a whole group with the button beside its name; or {r} its day.", adv: 1, go: () => { goPane("events"); $("p-cats").open = true; if (!OPEN.has("relig")) $("cat-relig").click(); return $("cat-relig").closest(".node"); } },
     { n: "Calendar", x: "month day pick add use pto manual hand edit change vacation company holiday approved booked", a: "{C} a workday to use PTO on it, and again to give it back. {R} a day for more, such as a reminder or a company holiday.", go: () => { calTo(); return document.querySelector("#year .month") || $("year"); } },
     { n: "Timeline", x: "line year glance overview view", a: "The year on one line: your breaks, the holidays and your totals.", adv: 1, go: () => { if (!TLON) setView(true); if (NARROW.matches) goPane("cal"); return $("vtog").getClientRects().length ? $("vtog") : $("tlsec"); } },
     { n: "Cal A to Cal D", x: "cals scenario scenarios compare family spouse partner wife husband friend share rename together several", a: "Four plans, to compare or to give one to each person. {C} a Cal\u2019s name again to rename it, and turn on several to see them together.", adv: 1, go: () => { calTo(); return $("pr-pl"); } },
