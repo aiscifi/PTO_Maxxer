@@ -13,8 +13,8 @@ module.exports = [
   ["auto-planned", "*", [go("bal"), () => document.getElementById("p-amx").scrollIntoView({ inline: "start" })]],
   ["strategy-two", "*", [go("two"), () => document.getElementById("p-amx").scrollIntoView({ inline: "start" })]],   // PTO-410: the strategies past Balanced
   ["strategy-ext", "*", [go("ext"), () => document.getElementById("p-amx").scrollIntoView({ inline: "start" })]],
-  ["card-pointed-auto", "a", [go("bal"), { hover: ".bk.auto .bkf >> nth=1" }]],
-  ["card-pointed", "a", [go("bal"), { hover: ".bk:not(.auto) .bkf >> nth=0" }]],
+  ["card-pointed-auto", "a", [go("bal"), { hover: ".bk.auto .bkc >> nth=1" }]],
+  ["card-pointed", "a", [go("bal"), { hover: ".bk:not(.auto) .bkc >> nth=0" }]],
   ["chevrons", "a", [go("bal"), () => { for (const k of [6, 4]) document.querySelectorAll(".bk.auto")[k].querySelector(".bkr").click(); }, { hover: ".bk:not(.auto) .pip:not(.dim):not(.none) >> nth=0" }]],
   // PTO-642: the hover texts, by the kind of box they stand beside
   ["tip-box", "*", [go("bal"), { hover: "#p-days .pht" }, { wait: 450 }]],
@@ -33,6 +33,8 @@ module.exports = [
   ["boost-over", "a", [() => { for (const d of [5, 6, 7, 8]) T.click(T.day(`04/0${d}/2027`)); T.click(T.day("02/12/2027")); S.bal[2027].grant = 3; ptoChanged(); }, "#sumpd"]],
   ["auto-and-hand", "a", [go("long"), () => { const l = [...PTO].sort((a, b) => a - b).slice(0, 3); for (const i of [...l, ...l]) T.click(i); }]],
   ["cards-every-kind", "a", [go("bal"), () => { for (const k of [6, 5, 4]) document.querySelectorAll(".bk.auto")[k].querySelector(".bkr").click(); T.click(T.day("02/11/2027")); T.click(T.day("03/10/2027")); T.remind(T.day("02/03/2027"), "Birthday"); T.remind(T.day("01/23/2027"), "Anniversary"); T.remind(T.day("01/27/2027"), "Graduation"); T.click(T.day("01/27/2027")); S.mand.list = [{ name: "Plant Closed", a: "2027-04-05", b: "2027-04-07" }]; schedChanged(); }]],
+  ["cards-months", "a", [() => { for (const x of ["06/21", "06/22", "06/23", "06/24", "06/25", "06/28", "06/29", "06/30", "07/01", "07/02", "08/27", "08/30", "08/31", "09/01", "09/02", "09/03", "11/01", "10/29"]) T.click(T.day(x + "/2027")); T.remind(T.day("06/23/2027"), "Reunion"); S.mand.list = [{ name: "Plant Closed", a: "2027-02-16", b: "2027-02-18" }]; schedChanged(); T.click(T.day("02/19/2027")); goPane("max"); $("sugscroll").scrollTop = 0; }]],   // PTO-633: the months in a card's strip, where one turns, two rows of days, Blackout days
+  ["important", "a", ['#ltabs [data-t="events"]', () => { selDay = T.day("05/09/2027"); renderDetail(); }]],   // PTO-633: an important date in Day Details
   ["list-end", "a", [go("bal"), () => { goPane("max"); $("sugscroll").scrollTop = 1e5; }]],
   ["years-3", "a", [years(3), go("bal")]],
   ["year-menu", "a", ["#rng-b"]],

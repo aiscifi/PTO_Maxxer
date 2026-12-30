@@ -1088,7 +1088,7 @@ function catRow(level, key, label, color, lit, onReset, all, sc) {
     finally { BULK = false; } });
   return r;
 }
-const ST_WORD = t => t === 1 ? "Holiday" : t === T_MAJOR ? "PTO" : t === T_ON ? "Calendar" : "Off";   // the four states, his words (PTO-376, Lief, chat 80; the third reads PTO since PTO-594, chat 113; Planner from PTO-479, chat 97)
+const ST_WORD = (t, e) => t === 1 ? "Holiday" : t === T_MAJOR ? e && evHeld(e) ? "PTO" : "Important" : t === T_ON ? "Calendar" : "Off";   // PTO-633: Important, an On Planner event with no PTO on it: it names the break it is in. The states, his words (PTO-376, Lief, chat 80; the third reads PTO since PTO-594, chat 113; Planner from PTO-479, chat 97)
 const setEv = (e, v) => { if (!BULK) cycDrop(e); if (STD.size) stDrop(e.id); v === e.t0 ? EVS.delete(e.id) : EVS.set(e.id, v); };   // a change by hand: see cycDrop
 
 // Lief, chat 38: stepping an event to Major requests PTO on each of its dates that is a workday; leaving Major (a step, None,
@@ -1119,28 +1119,26 @@ function anchorTake(i, k, id) { if (!inRange(i) || isPast(i) || !isWork(i)) retu
 // PTO-255 (Lief, chats 56 and 57): only the workdays count, so Christmas Eve and New Year's Eve follow the Employer Holidays items that make them days off.
 const liveDays = id => (typeof id === "string" ? [bankDay(id.slice(1))] : DAYS_OF.get(id) || []).filter(i => i !== null && inRange(i) && !isPast(i));
 const evAtRest = id => { const d = liveDays(id).filter(isWork); return d.length > 0 && d.every(i => !PTO.has(i)); };
-const dispTier = e => { const t = e.tier ?? T_ON; if (t !== T_MAJOR) return t; const id = e instanceof Ent ? e.id : e.bank ? "b" + e.bank : null; return id !== null && evAtRest(id) ? T_ON : t; };
+const dispTier = e => e.tier ?? T_ON;
+const evHeld = e => { const id = e instanceof Ent ? e.id : e.bank ? "b" + e.bank : null; return id !== null && liveDays(id).some(i => PTO.has(i)); };   // PTO-633: PTO is used on a day of it
 // The steps (PTO-190): Off, On Calendar, On Planner, Official, Off. Observance months stop at On Calendar: no card, no Official (Lief, chat 41).
 // PTO-376 (Lief, chat 80): on a day that is already a holiday (a US holiday that is on, or another event at Holiday), an event steps
 // Off, Calendar, Off: no Maxxer, no Holiday. The day is the one open in Day details, which is also the marked row's day in a list.
 const holHeld = (i, e) => i !== null && (!!bankAt(i) || (OFFEV.has(i) && OFFEV.get(i).id !== e.id));
 // PTO-382: the day is the row's own in the Event Catalog, the open day in Day details.
-const stepsOf = (e, at = selDay) => NO_MAJOR.has(topOf(e.home)) || holHeld(at, e) ? "Off, Calendar" : "Off, Calendar, PTO, Holiday";
+const stepsOf = (e, at = selDay) => NO_MAJOR.has(topOf(e.home)) || holHeld(at, e) ? "Off, Calendar" : "Off, Calendar, Important, PTO, Holiday";
 function stepEv(e, days, at = selDay) { const t = e.tier, major = !NO_MAJOR.has(topOf(e.home)) && !holHeld(at, e);
   if (t === T_MAJOR && evAtRest(e.id)) { let n = 0; for (const i of DAYS_OF.get(e.id) || []) if (days(i) && anchorTake(i, "e", e.id)) n++; if (n) return T_MAJOR; }   // E5: On Planner with no PTO day reads On Calendar; the next step takes the day
   const v = t >= T_OFF ? T_ON : t === T_ON ? (major ? T_MAJOR : T_OFF) : t === T_MAJOR && major ? T_OFFICIAL : T_OFF;
-  setEv(e, v);
-  if (v === T_MAJOR) for (const i of DAYS_OF.get(e.id) || []) if (days(i)) anchorTake(i, "e", e.id);   // E1
-  return v; }
+  setEv(e, v); return v; }   // PTO-633: Calendar steps to Important, which takes no PTO; the step after it does (E1, above)
 // E4: an event that is no longer On Planner lets its PTO days go.
 function evSync() { let n = 0; for (const [i, h] of [...HOLD]) if (h.k === "e" && !majLive(h.id)) { n++; unput(i); } return n; }
 // K5 (Lief, chat 38): when the PTO day of an On Planner event is clicked away on the calendar, or cleared by Reset or a PTO
 // Requests card, and the event holds no other day, it steps down to On Calendar. Not from its card's centre (A3): that releases
 // the day and nothing else. E5: a US holiday at On Planner does the same (US_CAL).
 let TREE_DIRTY = false;
-function evLost(id) { for (const h of HOLD.values()) if (h.k === "e" && h.id === id) return;
-  if (typeof id === "string") { const b = id.slice(1); if (BANK_BY_ID[b] && bankState(b) === 2) { cycDrop(null); US_CAL.add(b); TREE_DIRTY = true; } }
-  else { const e = BY_ID.get(id); if (e && e.tier === T_MAJOR) { setEv(e, T_ON); TREE_DIRTY = true; } } }
+// PTO-633: it stays Important now, with no card, so what the user chose is not lost with a click or a Reset (On Calendar until v2.2.d).
+function evLost() { TREE_DIRTY = true; }
 // K2 to K6: one PTO day clicked away. K6: an Auto-tagged day takes the tag off the rest of its break (a break changed by hand is
 // the user's). K3 and K6 need nothing here: holdSync settles what the card still holds, and a reminder's card goes with its day.
 function unclick(i) { PART.delete(i); if (!PTO.has(i)) return; const h = HOLD.get(i);
@@ -1171,10 +1169,10 @@ function evList(el, level, key, rows0, empty, stf) {
     if (cut && x++ === cut) { html += `<hr class="cut">`; if (!bar) { html += stBar(); bar = true; } }
     // PTO-382 (Lief, chat 80): a row as a Day details row: the icon in a slot of its own before the text, the state pill, the
     // new-tab mark right of it; a click anywhere on the row steps it (the mark opens its page) and moves the calendar to the day.
-    const cur = selDay === i && CUR === keyOf(e), ic = iconFor(e), l = linkOf(e), steps = e instanceof Ent ? stepsOf(e, i) : "Off, Calendar, PTO, Holiday";
+    const cur = selDay === i && CUR === keyOf(e), ic = iconFor(e), l = linkOf(e), steps = e instanceof Ent ? stepsOf(e, i) : "Off, Calendar, Important, PTO, Holiday";
     // PTO-382 (Lief, chat 81): the date without its year (chat 82: no color dot); the hover text is the row's tags only (place, source, solemn).
     const tg = [e.plF || placeOf(e), e.src && e.src.tag, e.solemn ? "Solemn day" : ""].filter(Boolean).join(" \u00b7 ");
-    html += `<div class="row t${t}${cur ? " cur" : ""}" data-i="${i}" data-k="${keyOf(e)}"${tg ? ` title="${esc(tg)}"` : ""}><span class="ic">${ic ? svgIcon(ic) : ""}</span><span class="dt">${monDay(i)}</span><span class="en">${esc(e.n)}</span>${solTag(e)}${srcOnly(e)}<button type="button" class="stw" title="Click to step: ${steps}">${ST_WORD(t)}</button>${l ? extLink(l, e.n) : `<span class="ext"></span>`}</div>`;
+    html += `<div class="row t${t}${cur ? " cur" : ""}" data-i="${i}" data-k="${keyOf(e)}"${tg ? ` title="${esc(tg)}"` : ""}><span class="ic">${ic ? svgIcon(ic) : ""}</span><span class="dt">${monDay(i)}</span><span class="en">${esc(e.n)}</span>${solTag(e)}${srcOnly(e)}<button type="button" class="stw" title="Click to step: ${steps}">${ST_WORD(t, e)}</button>${l ? extLink(l, e.n) : `<span class="ext"></span>`}</div>`;
   }
   if (!bar && rows.length <= lim) html += `<hr class="cut">` + stBar();
   if (stf && SF.size && rows.length === cut) html += `<p class="note">No days for the states selected, in the years selected.</p>`;
@@ -1191,8 +1189,7 @@ function stepKey(k, at) { if (k[0] !== "e") cycDrop(null);
   if (st === 2 && evAtRest("b" + id)) { const i = bankDay(id); if (i !== null && inYears(i + OFF) && anchorTake(i, "e", "b" + id)) { bankSync(); return false; } }   // E5: On Planner with no PTO day reads On Calendar; the next step takes the day
   if (st === 1) for (const x of grp) { S.bank[x.id] = false; US_HID.add(x.id); US_CAL.delete(x.id); }
   else if (st === 4 && !h.obs && FED11.includes(h.id.replace(/\d+$/, ""))) { US_HID.delete(id); US_CAL.add(id); }   // On Calendar: labelled, a workday, no PTO
-  else if (st === T_ON) { US_CAL.delete(id);
-    const i = bankDay(id); if (i !== null && inYears(i + OFF)) anchorTake(i, "e", "b" + id); }   // as an event does on its step to Major
+  else if (st === T_ON) US_CAL.delete(id);   // Important, as an event (PTO-633)
   else for (const x of grp) { US_HID.delete(x.id); US_CAL.delete(x.id); if (x.id === id || fed[x.id]) S.bank[x.id] = true; }
   bankSync(); return bankState(id) === 4;
 }
@@ -1742,7 +1739,7 @@ function renderDetail() {
   else { const o = e => DDO.ord.has(ddKey(e)) ? DDO.ord.get(ddKey(e)) : 1e9, by = (a, b) => o(a) - o(b);
     vis = all.filter(e => DDO.vis.has(ddKey(e))).sort(by); hid = all.filter(e => !DDO.vis.has(ddKey(e))).sort(by); }
   // One link per item: the name itself (links.tsv). Opens in a new tab.
-  const stw = e => ST_WORD(visible(e) ? dispTier(e) : T_OFF);
+  const stw = e => ST_WORD(visible(e) ? dispTier(e) : T_OFF, e);
   const tip = e => [e.plF || placeOf(e), e.al ? "Also listed as: " + e.al.join("; ") : ""].filter(Boolean).join(". ");   // PTO-382: the state or region tag left the row for its hover text
   const li = (e, x) => { const ic = iconFor(e), l = linkOf(e), can = e instanceof Ent, mk = CUR !== null && CURD === i && keyOf(e) === CUR;   // PTO-181: the row marked in an Events list
     return `<li class="t${visible(e) ? dispTier(e) : e.tier ?? 3}${can ? " step" : ""}${mk ? " cur" : ""}"${can ? ` data-ev="${e.id}"` : ""}${tip(e) ? ` title="${esc(tip(e))}"` : ""}><span class="sw" style="--c:var(${TOPC[e.top]})"></span><span class="ic">${ic ? svgIcon(ic) : ""}</span><span class="en"><span class="nm">${esc(e.n)}</span>${srcOnly(e)}${solTag(e)}</span>${e.pers ? "<span></span>" : can ? `<button type="button" class="stw" title="Click to step: ${stepsOf(e)}">${stw(e)}</button>` : `<span class="stw">${stw(e)}</span>`}${l ? extLink(l, e.n) : `<span class="ext"></span>`}</li>`; };   // PTO-381: the mark in a column of its own, right of the pill
@@ -1858,9 +1855,7 @@ function anchorDays() { const s = new Set();
   for (const r of [...S.mand.list.filter(mandOff).map(r => ({ a: mandIdx(r.a), b: mandIdx(r.b) })), ...preRuns().map(r => ({ a: r.a, b: r.b }))]) {
     if (r.b - r.a + 1 > META.defaults.mandLong || r.a < MINI || r.b > MAXI || isPast(r.b) || !regOff(r.a)) continue; s.add(r.a); }
   for (const p of PERS) for (const [i] of p.ev) if (inRange(i) && !isPast(i) && !MANDLONG.has(i) && regOff(i)) s.add(i);
-  for (let i = MINI; i <= MAXI; i++) { if (!inRange(i) || isPast(i) || MANDLONG.has(i) || !regOff(i)) continue;
-    for (const e of at(i)) if (!(e.bank && e.tier === 1) && !e.pers && e.tier <= T_MAJOR && visible(e)) { s.add(i); break; } }
-  return s; }
+  return s; }   // PTO-633 (Lief, 12/29/2026): an important date on a day off is no anchor: it has no card, so no arrow stops at it. It names the break it is in (runNames)
 // How far a side is lit (C5): the first chevron whose days cover what the card holds beyond the centre on that side.
 const litLevel = (rungs, days) => { if (!days.length) return 0; for (let n = 0; n < rungs.length; n++) if (days.every(k => rungs[n].days.includes(k))) return n + 1; return rungs.length; };
 const cardYear = G => Math.min(Math.max(yearOf(G.day), YEARS[0]), YEARS[YEARS.length - 1]);
@@ -1998,7 +1993,7 @@ function renderSugs() {
     const ya = clampY(yearOf(x.a)), yz = clampY(yearOf(x.b)), y = x.G.length < 2 ? cardYear(x.G[0]) : shown(ya) ? ya : shown(yz) ? yz : cardYear(x.G[0]); if (!YF.sug.has(y)) continue;   // PTO-106: only the years shown; a card not listed keeps what it holds
     rowsTo(y, x.a); listed[y] = 1; $("sugs" + y).append(breakCard(x, segs, B, y)); }
   for (const y of YEARS) { if (shown(y)) rowsTo(y, Infinity); if (!listed[y]) $("sugs" + y).innerHTML = `<p class="note">No breaks or holidays in ${y}.</p>`; }
-  $("sugscroll").scrollTop = top;
+  $("sugscroll").scrollTop = top; ttlFit();
   if (sugFocus) { const [g, side, n] = sugFocus; sugFocus = null; const p = [...document.querySelectorAll(".sugs .pip")].find(p => p.dataset.g === g && p.dataset.side === side && p.dataset.n === n);
     if (p && !p.disabled) { if (sugQuiet) sugQuiet[3] = p; p.focus({ preventScroll: true }); } else { sugQuiet = null; CARDS.get(g)?.el.querySelector(".ttl").focus({ preventScroll: true }); } }   // v0.7.52: the chevron clicked is gone after the redraw (C7), so nothing is left to keep quiet
   else if (actD) document.querySelector(`.sugs button[data-i="${actD}"]`)?.focus({ preventScroll: true });   // the day pressed keeps the focus
@@ -2013,36 +2008,41 @@ function breakCard(x, segs, B, y) {
   const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt !== undefined) e.textContent = txt; return e; };
   const D = range(x.a, x.b), own = new Map(); for (const G of x.G) if (G.rest) for (const i of G.own) own.set(i, G);
   const S1 = segs.filter(s => s.b >= x.a && s.a <= x.b), act = x.G.filter(G => !G.rest), runs = [...new Map(act.map(G => [G.a, [G.a, G.b]])).values()], p = D.filter(i => PTO.has(i)), nA = p.filter(autoTag).length, un = (x.part || []).filter(i => !PTO.has(i));
-  const away = new Set([...own.keys()].filter(i => own.get(i).away)), name = S1.length === 1 && (!away.size || BRKNAME.get(S1[0].a)?.user) ? brkTitle(S1[0]) : S1.length || (act.length && away.size) ? runTitle({ a: x.a, b: x.b, own: away }) : act.length ? act[0].label : x.G[0].label.replace(/ · .*/, "");
-  const AT = p.length ? accrual().at : null, past = i => PTO.has(i) && (AT?.get(i)?.v ?? 0) < -1e-6, days = runs.length === 1 ? plural(runs[0][1] - runs[0][0] + 1, "day") : runs.length ? `${runs.map(([a, b]) => b - a + 1).join(" + ")} days` : "", one = runs.length === 1 ? runs[0] : [x.a, x.b];
-  const card = el("div", "bk" + (p.length ? "" : act.length ? " fr" : " rest") + (nA ? " auto" : "")); card.setAttribute("role", "group"); card.setAttribute("aria-label", name);
+  const away = new Set([...own.keys()].filter(i => own.get(i).away)), typed = S1.length === 1 && BRKNAME.get(S1[0].a)?.user ? brkTitle(S1[0]) : "", nm = typed ? { t: typed, more: 0, full: typed } : cardTitle({ a: x.a, b: x.b, own: away }), name = nm.full;
+  const AT = p.length ? accrual().at : null, past = i => PTO.has(i) && (AT?.get(i)?.v ?? 0) < -1e-6, days = runs.length === 1 ? plural(runs[0][1] - runs[0][0] + 1, "Day") : runs.length ? `${runs.map(([a, b]) => b - a + 1).join(" + ")} Days` : "", one = runs.length === 1 ? runs[0] : [x.a, x.b];
+  const card = el("div", "bk" + (p.length ? "" : act.length ? " fr" : " rest") + (nA ? " auto" : "")); card.setAttribute("role", "group");
   card.addEventListener("click", ev => { if (!ev.target.closest("button:not(.ttl), input, select, label, a") && getSelection().isCollapsed) hlTo(x.a, x.b, x.G[0].day); });
-  const h = el("div", "bkh"), hn = cardTo(name), n1 = el("b", "", days); hn.append(n1); h.append(hn);   // the length ends the title, and wraps with it
   const hrs = un.reduce((n, i) => n + PART.get(i).h, 0), pre = D.filter(i => PRE.has(i)).length;   // PTO-421: hours not filled are listed and paid for, and are no day off
-  const cost = p.length ? plural(p.length, "PTO day") + (hrs ? ` + ${hrTxt(hrs)}` : "") : act.length ? pre ? "" : "No PTO" : "Not taken", hol = !p.length && act.length && D.some(holAt), src = p.length || !act.length || hol || x.G.some(cardMine) ? "" : "Important Date";   // hol: there without a choice of the user's
-  const f = el("div", "bkf"), t = el("span", "bkt"), tw = el("span", "", rng(...one, monDay)), tc = el("span", "bkc", cost), tp = el("span", "", pre ? `${pre} pre-approved` : "");
+  const cost = p.length ? plural(p.length, "PTO Day") + (hrs ? ` + ${hrTxt(hrs).replace("hour", "Hour")}` : "") : pre ? `${pre} Pre-approved` : away.size ? "" : "No PTO", hol = !p.length && act.length && D.some(holAt), src = p.length || !act.length || hol || x.G.some(cardMine) ? "" : "Important Date";   // hol: there without a choice of the user's
+  const when = rng(...one, monDay), hn = cardTo(nm.t), n1 = el("span", "bkn", days), tc = el("span", "bkc", cost);
+  if (nm.more) hn.append(el("i", "", `+${nm.more}`)); { const sp = el("span", "", nm.t); if (nm.short) sp.dataset.short = nm.short; hn.firstChild.replaceWith(sp); }
+  hn.title = `${name}, ${when}${p.length && pre ? `, ${pre} pre-approved` : ""}`; hn.setAttribute("aria-label", `${nm.t}, ${when}`);   // the dates have no row of their own since PTO-633: a screen reader has them here and on the card
   if (p.length) n1.title = `${boost(runs.reduce((n, [a, b]) => n + b - a + 1, 0), p.length + un.reduce((n, i) => n + dayFrac(i), 0))} boost`;
   // The band: who put the card there and why: a holiday, a reminder, Auto Maxxer, or the user. A reminder's card stays the reminder's with PTO on its day or by the arrows, and is the user's once a day is taken by hand
   const pers = D.some(i => at(i).some(e => e.pers)), kOf = i => HOLD.get(i)?.k, remP = pers && p.every(i => kOf(i) === "r" || kOf(i) === "c") && (p.some(i => kOf(i) === "r") || !D.some(holAt)), [bw, bt] = nA ? [nA === p.length ? "Added by Auto Maxxer" : `${nA} of ${p.length} PTO Days by Auto Maxxer`, `Auto Maxxer placed ${nA === p.length ? "every PTO day" : `${nA} of the ${p.length} PTO days`} of this break: the days with a bolt`]
     : p.length ? remP ? ["Your Reminder", `Here for your reminder, with ${plural(p.length, "PTO day")}`] : ["Added by You", "You placed the PTO days of this break"] : hol ? ["Company Holiday", "A holiday you are off for already. The arrows add PTO to it"]
     : src ? ["Important Date", "Here for an important date. The arrows add PTO to it"]
     : pers ? ["Your Reminder", "Here for your reminder. The arrows add PTO to it"] : act.length ? ["Added by You", "Here for a day you picked"] : ["Not Taken", "Days you gave back. Click one to use PTO on it again"];
-  const w0 = el("div", "bkw"), wb = el("b", nA ? "aut" : "", bw); w0.title = bt; w0.append(wb); const kd = { "Company Holiday": "free", "Your Reminder": "rem", "Added by You": "own" }[bw]; if (kd) card.classList.add(kd);
-  t.append(tw, tc, tp); f.append(t);
+  const w0 = el("div", "bkw"), wb = el("span", "bks" + (nA ? " aut" : "")); wb.title = `${bw}. ${bt}`; wb.append(el("span", "l", bw), el("span", "s", nA ? nA === p.length ? "Auto" : `${nA} of ${p.length}` : { "Company Holiday": "Holiday", "Your Reminder": "Reminder", "Added by You": "By You", "Important Date": "Important" }[bw] || bw));   // l: where the pane has room; s: where it has not
+  w0.append(hn, n1, tc, wb); card.setAttribute("aria-label", `${name}, ${when}, ${[days, cost, bw].filter(Boolean).join(", ")}`); const kd = { "Company Holiday": "free", "Your Reminder": "rem", "Added by You": "own" }[bw]; if (kd) card.classList.add(kd);
   { const give = p.filter(i => !isPast(i)), rest = [...own.values()], x1 = !p.length && rest.length ? rest.map(cardX).find(Boolean) : null;
     if (give.length || x1) { const r = el("button", "bkr", "\u00d7"); r.type = "button"; r.title = give.length ? "Take this break out of your plan" : x1.what; r.setAttribute("aria-label", `${r.title}: ${name}`);
       r.addEventListener("click", () => { if (!give.length && !rest.some(G => G.away)) return x1.go(); for (const i of give) { const q = PART.get(i); if (q) q.keep = false; letGo(i); } AWAY = AWAY.filter(g => !rest.some(G => G.away === g)); for (const i of D) GIVEN.delete(i); candDays = new Set(); const at = [...document.querySelectorAll(".sugs .bk")].indexOf(card); ptoChanged(); scnKeep(); const l = document.querySelectorAll(".sugs .bk"); l[Math.min(at, l.length - 1)]?.querySelector(".ttl").focus({ preventScroll: true }); }); w0.append(r); } }
   // The strip. Up to nine days in one row with their numbers; up to twelve, smaller; more, in rows
   const w = el("div", "bkb"), d = el("div", "bkd" + (D.length > 9 ? " m" : "")); d.style.setProperty("--c", D.length > 12 ? Math.ceil(D.length / Math.ceil(D.length / 12)) : D.length);
-  for (const i of D) { const G = own.get(i), P = PTO.has(i), can = (P || !!G) && !isPast(i), au = P && autoTag(i), c = el(can ? "button" : "span", P ? "p" + (au ? " au" : "") + (past(i) ? " v" : "") : G ? "o" : PRE.has(i) ? "a" : holAt(i) ? "h" : "", String(dateOf(i).getDate()));
-    c.title = `${monDay(i)}: ${P ? `PTO${past(i) ? ", past your balance" : ""}${au ? ", placed by Auto Maxxer" : ""}${can ? ". Click to give it back" : ""}` : G ? "not taken. Click to use PTO" : PRE.has(i) ? "pre-approved PTO" : holAt(i) ? "holiday" : "day off"}`;
-    if (can) { c.type = "button"; c.dataset.i = i; c.setAttribute("aria-label", c.title); c.setAttribute("aria-pressed", P); c.addEventListener("click", () => cardDay(i, G)); } d.append(c); }
+  const cols = +d.style.getPropertyValue("--c"); if (cols < 5) d.classList.add("w");   // w: the month stands before the number; else over it, three letters up to nine days, one letter past that
+  for (const i of D) { const G = own.get(i), P = PTO.has(i), can = (P || !!G) && !isPast(i), au = P && autoTag(i), c = el(can ? "button" : "span", P ? "p" + (au ? " au" : "") + (past(i) ? " v" : "") : G ? "o" : PRE.has(i) ? "a" : holAt(i) ? "h" : MAND.has(i) ? "b" : "", String(dateOf(i).getDate()));
+    c.title = `${monDay(i)}: ${P ? `PTO${past(i) ? ", past your balance" : ""}${au ? ", placed by Auto Maxxer" : ""}${can ? ". Click to give it back" : ""}` : G ? "not taken. Click to use PTO" : PRE.has(i) ? "pre-approved PTO" : holAt(i) ? "holiday" : MAND.has(i) ? "Blackout" : "day off"}`;
+    if (can) { c.type = "button"; c.dataset.i = i; c.setAttribute("aria-label", c.title); c.setAttribute("aria-pressed", P); c.addEventListener("click", () => cardDay(i, G)); }
+    // PTO-633 (Lief, 12/29/2026): the month is in the strip, on its first day and on the first day of each month after, which a line sets off
+    const first = dateOf(i).getDate() === 1; if (i === D[0] || first) { const m = MNAMES[dateOf(i).getMonth()], e = el("i", "mo", m.slice(0, cols > 9 ? 1 : 3)); e.setAttribute("aria-hidden", "true"); c.prepend(e); c.classList.add("hm"); if (first && (i - D[0]) % cols) c.classList.add("m1"); }
+    d.append(c); }
   // A step pointed at says what the break becomes
-  const say = w => { if (!w) { tw.textContent = rng(...one, monDay); tc.textContent = cost; n1.textContent = days; card.classList.remove("pv"); return; }
+  const say = w => { if (!w) { tc.textContent = cost; n1.textContent = days; card.classList.remove("pv"); return; }
     const add = new Set(w.add), out = new Set(w.gone), off = k => add.has(k) || (isOff(k) && !out.has(k)), at0 = w.add.length ? w.add[0] : (w.side === "L" ? act[0] : act[act.length - 1])?.at ?? x.a, [a, b] = runAround(at0, off), n = range(a, b).filter(k => add.has(k) || (PTO.has(k) && !out.has(k))).length;
-    tw.textContent = rng(a, b, monDay); tc.textContent = plural(n, "PTO day"); n1.textContent = plural(b - a + 1, "day"); card.classList.add("pv"); };
+    tc.textContent = plural(n, "PTO Day"); n1.textContent = plural(b - a + 1, "Day"); card.classList.add("pv"); };
   const M = x.G.map(G => cardSteps(G, B, say)); x.G.forEach((G, k) => CARDS.set(G.key, { el: card, m: M[k] }));
-  w.append(M[0].L, d, M[M.length - 1].R); card.append(w0, h, f, w); for (const i of x.part || []) card.append(partRow(i, y));
+  w.append(M[0].L, d, M[M.length - 1].R); card.append(w0, w); for (const i of x.part || []) card.append(partRow(i, y));
   return card; }
 // PTO-619 (Lief, chat 117), A10: a card's title, and a box's, is a button that brings its break to the middle of the calendar and outlines it. It changes nothing else.
 // The press is the card's (Lief, 12/27/2026): anywhere on it but its other controls does the same; text just selected by dragging is no press
@@ -2054,7 +2054,7 @@ function cardX(G) { const kind = G.key[0];
   if (G.away) return { what: "Remove this card", go() {} };
   if (kind === "p") { const p = PERS.find(x => x.id === +G.key.split(":")[1]); return p ? { what: `Remove the reminder ${p.name}`, go: () => persDrop(p) } : null; }
   const c = kind === "e" ? claimOf(G.day) : null; if (!c || c.k !== "e") return null;
-  return { what: "Take this event from Planner to Calendar", go: () => { if (typeof c.id === "string") { cycDrop(null); US_CAL.add(c.id.slice(1)); } else { const e = BY_ID.get(c.id); if (e) setEv(e, T_ON); } treeDone(); } }; }   // PTO-336 (Lief, chat 79): one name per state
+  return { what: "Remove this card", go: () => { GIVEN.delete(G.day); ptoChanged(); scnKeep(); } }; }   // PTO-336 (Lief, chat 79): one name per state
 // THE STEPS OF A CARD (PTO-117, PTO-195). Four chevrons a side (three until PTO-286). Rules in docs/pto-rules.md, section 4:
 //   A1  a chevron that is not lit takes every chevron up to it on its side; on a card at rest, the card's own days too.
 //   A2  the outermost lit chevron steps its side down one.
@@ -2483,17 +2483,28 @@ const monthSpan = x => { const a = MNAMES[dateOf(x.a).getMonth()], b = MNAMES[da
 // A run that merges or splits is named again.
 // PTO-629: a Blackout break that has a name of its own keeps it, as written: alone, or after one other name ("Presidents' Day + Spring Break"); no month beside it.
 const blkName = i => { const n = (MAND.get(i) || "").trim(); return !n || n === "Blackout" || n === LEAVE ? "" : n; };
-function runTitle(x) {
-  const hol = [], oth = [], blk = [], mon = [], add = (l, n) => { if (!hol.includes(n) && !oth.includes(n)) l.push(n); }; let hand = null;
+function runNames(x) {
+  const hol = [], oth = [], blk = [], mon = [], mine = new Set(), add = (l, n) => { if (!hol.includes(n) && !oth.includes(n)) l.push(n); }; let hand = null;
   for (let k = x.a; k <= x.b; k++) { const b = blkName(k), h = bankAt(k); if (h) add(hol, holShort(BANK_BY_ID[h.of].name)); if (b && !blk.includes(b)) blk.push(b);
-    for (const e of at(k)) { if (e.pers) { const p = PERS.find(q => q.id === e.pers); if (p) add(oth, p.named ? p.name : "Personal Reminder"); }
-      else if (e.tier <= T_NAMES && visible(e)) add(e.tier === 1 ? hol : oth, e.bank ? holShort(BANK_BY_ID[BANK_BY_ID[e.bank].of].name) : impName(e.n)); }
+    for (const e of at(k)) { if (e.pers) { const p = PERS.find(q => q.id === e.pers); if (p) { const n = p.named ? p.name : "Personal Reminder"; add(oth, n); mine.add(n); } }
+      else if (e.tier <= T_NAMES && visible(e)) add(e.tier === 1 ? hol : oth, e.bank ? holShort(BANK_BY_ID[BANK_BY_ID[e.bank].of].name) : impName(e.n)), e instanceof Ent && EVS.has(e.id) && mine.add(impName(e.n)); }
     const hd = HOLD.get(k); if ((hd && hd.k === "h") || x.own?.has(k)) {   // own: the days given back that a Planner card still shows, so its name stays
        let near = hand !== null; if (near) for (let j = hand + 1; j < k; j++) if (!regOff(j)) { near = false; break; }   // v0.7.54: a run of Hand days is a name too, the month of its first day
       if (!near) { const m = MNAMES[dateOf(k).getMonth()]; add(oth, m); mon.push(m); } hand = k; } }
+  return { hol, oth, blk, mon, mine }; }
+function runTitle(x) { const { hol, oth, blk, mon } = runNames(x);
   if (blk.length) { const o = [...hol, ...oth.filter(n => !mon.includes(n))]; return (o.length + blk.length > 2 ? blk : [...o, ...blk]).slice(0, 2).join(" + "); }
   const names = [...hol, ...oth];
   return (names.length > 2 ? monthSpan(x) : names.length ? names.join(" + ") : MNAMES[dateOf(x.a).getMonth()]) + " Break"; }
+// PTO-633 (Lief, 12/29/2026): the name on a Planner card, in one line with its figures. The names of the days it holds, holidays first, then the reminders and important dates the user chose, then the default ones; no month beside a
+// name, and an eve gives way to its day. Two names lose their "Day" ("Presidents + Valentines"); past two, the count of the others. Only a break with no name is its month, and says Break.
+// Returns { t: what shows, more: how many more names, full: every name }
+function cardTitle(x) { const { hol, oth, blk, mon, mine } = runNames(x), o = oth.filter(n => !mon.includes(n)), all = [...hol, ...o.filter(n => mine.has(n)), ...o.filter(n => !mine.has(n)), ...blk], l = all.filter(n => !all.some(o => n === o + " Eve"));
+  if (!l.length) { const t = (mon.length > 1 ? monthSpan(x) : mon[0] || MNAMES[dateOf(x.a).getMonth()]) + " Break"; return { t, more: 0, full: t }; }
+  const own = new Set([...PERS.map(p => p.name), ...blk]), cut = n => own.has(n) ? n : n.replace(/(?:['\u2019]s|(s)['\u2019])? Day$/, (m, q) => q || /^['\u2019]s/.test(m) ? "s" : "");
+  return { t: l.length > 1 ? l.slice(0, 2).map(cut).join(" + ") : l[0], more: Math.max(0, l.length - 2), full: l.join(", "), short: l.length > 1 ? `${l[0]} +${l.length - 1}` : "" }; }
+// Two names that do not fit the card give way to the first and the count of the others: a name is not cut in the middle where that helps
+function ttlFit() { const cut = [...document.querySelectorAll(".sugs .ttl > span[data-short]")].filter(e => e.clientWidth && e.scrollWidth > e.clientWidth); for (const e of cut) { e.textContent = e.dataset.short; e.nextSibling?.remove(); delete e.dataset.short; } }
 const newTitle = x => ({ name: runTitle(x), pers: false });
 function syncTitles(bl) {
   const keep = new Map(), used = new Set();
@@ -3800,7 +3811,7 @@ function renderPre() { const bo = S.mand.list.length > 0 || PRE.size > 0; foldSa
   }
   // The entry row. What is typed is kept in SXD across redraws; nothing is added until Enter or the button.
   { const row = document.createElement("div"); row.className = "mrow new" + (SXD.w ? " wrk" : "");
-    const nm = field("mname", "Name of a new break", SXD.name, SXD.w ? "Blackout name" : "Break name"), A = field("mdate", "First day of a new break, mm/dd/yy", SXD.a), B = field("mdate", "Last day of a new break, mm/dd/yy, or empty for one day", SXD.b);
+    const nm = field("mname", "Name of a new break", SXD.name, "Blackout name"), A = field("mdate", "First day of a new break, mm/dd/yy", SXD.a), B = field("mdate", "Last day of a new break, mm/dd/yy, or empty for one day", SXD.b);
     const go = document.createElement("button"); go.type = "button"; go.className = "mgo"; go.textContent = "Add"; go.setAttribute("aria-label", "Add this break");   // PTO-646 (Lief, 12/30/2026): the Enter symbol is gone; Add stands in its place, greyed until a first day is typed, for a mouse and for a phone, whose number pad has no Enter
     const ready = () => { go.disabled = !SXD.a.trim(); go.title = go.disabled ? "Type a first day. One day needs no last day" : "Or press Enter"; }; ready();
     nm.id = "bo-name"; A.id = "bo-a"; B.id = "bo-b"; go.id = "bo-go";

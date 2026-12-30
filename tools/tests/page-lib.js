@@ -88,7 +88,7 @@ function install() {
   T.ev = name => [...BY_ID.values()].find(e => e.n === name) || [...BY_ID.values()].find(e => e.n.startsWith(name));
   // One step of an event from its Day details row, the way a user clicks it.
   T.stepAt = (id, i) => { selDay = i; renderDetail(); const li = document.querySelector(`#detail li.step[data-ev="${id}"]`); if (!li) return false; li.querySelector("button.stw").click(); return true; };
-  T.toTier = (id, i, tier) => { for (let n = 0; n < 5 && BY_ID.get(id).tier !== tier; n++) if (!T.stepAt(id, i)) return false; return BY_ID.get(id).tier === tier; };
+  T.toTier = (id, i, tier) => { for (let n = 0; n < 5 && BY_ID.get(id).tier !== tier; n++) if (!T.stepAt(id, i)) return false; if (tier === 2 && isWork(i) && !PTO.has(i)) T.stepAt(id, i); return BY_ID.get(id).tier === tier; };   // PTO-633: past Important, to PTO
   // An event on day i that loads Off, can be stepped through On Planner and Official, and is a one-day event.
   T.evOn = (i, skip) => at(i).find(e => e instanceof Ent && e.t0 >= 4 && !NO_MAJOR.has(topOf(e.home)) && (DAYS_OF.get(e.id) || []).every((k, x, a) => !a.includes(k - 1) && !a.includes(k + 1)) && !(skip || []).includes(e.id)) || null;
   T.remind = (i, name) => { const d = dateOf(i), ys = [...YS]; YS.clear(); YS.add(yearOf(i)); $("pers-date").value = `${pad(d.getMonth() + 1)}/${pad(d.getDate())}`; $("pers-name").value = name || "Test"; $("pers-form").requestSubmit(); YS.clear(); ys.forEach(y => YS.add(y));   // PTO-204: a reminder is made in the year shown
@@ -141,7 +141,7 @@ function install() {
         if (SUGS.some(H => !H.rest && H.a === G.a && T.cardEl(H.key) && T.cardEl(H.key) !== el)) bad.push(`I2: ${G.label} and another card of its break are apart`); } }
     // I3, D10: each card on screen against the calendar as drawn: its strip holds every day of its breaks and the days given back, its figures are the days off and the PTO days of the breaks
     for (const el of document.querySelectorAll(".sugs .bk")) { const L = SUGS.filter(G => T.cardEl(G.key) === el), act = L.filter(G => !G.rest), nm = el.querySelector(".ttl").firstChild.textContent, cells = [...el.querySelectorAll(".bkd > *")], runs = [...new Set(act.map(G => G.a))].map(a => T.drawnBreak(a)), n = runs.reduce((t, d) => t + d.pto, 0);
-      if (act.length && el.querySelector(".bkh b").textContent !== runs.map(d => d.total).join(" + ") + (runs.length === 1 && runs[0].total === 1 ? " day" : " days")) bad.push(`I3: ${nm} reads ${el.querySelector(".bkh b").textContent}; the calendar shows ${runs.map(d => d.total)}`);
+      if (act.length && el.querySelector(".bkn").textContent !== runs.map(d => d.total).join(" + ") + (runs.length === 1 && runs[0].total === 1 ? " Day" : " Days")) bad.push(`I3: ${nm} reads ${el.querySelector(".bkn").textContent}; the calendar shows ${runs.map(d => d.total)}`);
       if (cells.filter(c => c.classList.contains("p")).length !== n || (n && parseInt(el.querySelector(".bkc").textContent, 10) !== n)) bad.push(`I3: ${nm} reads ${el.querySelector(".bkc").textContent}, its strip has ${cells.filter(c => c.classList.contains("p")).length}; the calendar shows ${n} PTO`);
       const given = L.filter(G => G.rest).flatMap(G => G.own).length; if (cells.filter(c => c.classList.contains("o")).length !== given) bad.push(`I4: ${nm}: ${given} days not taken, not all outlined`); }
     for (const G of SUGS) { const r = T.band(G.at); if (!r || G.rest) continue; const d = T.drawnBreak(G.p.length ? G.p[0] : G.at), b = d.pto ? pct(d.total, d.pto) : "";
