@@ -86,6 +86,8 @@ module.exports = [
   ["legend", "*", ["#key-b"]],
   ["day-selection", "*", [() => { T.click(T.day("02/10/2027")); for (const x of ["02/16/2027", "02/25/2027"]) selFlip(T.day(x)); }, { right: '#year .day.msel >> nth=1' }]],   // PTO-654, PTO-655: separate days, and their menu
   ["year-selection", "a", [() => setSpan("y"), () => { T.click(T.day("02/10/2027")); for (const x of ["04/15/2027", "08/25/2027"]) selFlip(T.day(x)); }, { right: '#yr-c .yd.msel >> nth=1' }]],
+  ["ctrl-states", "a", [() => { const go = (k, l) => { dsApply(k, [T.day(l[0])]); SELA = T.day(l[0]); BR = null; for (const x of l.slice(1)) ctrlPick(T.day(x)); }; go("rem", ["01/06/2027", "01/13/2027", "01/27/2027"]); for (const p of PERS) { p.name = "Birthday"; p.named = true; } filtersChanged(); go("blk", ["02/03/2027", "02/18/2027", "02/23/2027"]); go("hol", ["01/11/2027", "01/21/2027"]); T.click(T.day("02/09/2027")); ctrlPick(T.day("02/24/2027")); }]],   // PTO-656
+  ["ctrl-states-year", "a", [() => setSpan("y"), () => { dsApply("blk", [T.day("03/03/2027")]); SELA = T.day("03/03/2027"); for (const x of ["04/15/2027", "08/25/2027"]) ctrlPick(T.day(x)); }]],
   ["day-menu", "*", [{ right: '#year .day[data-i]:not(.ctx):not(.off):not(.legal) >> nth=20' }]],
   ["menu", "*", ["#menu-b", "#menu-print"]],
   ["themes", "*", ["#menu-b", "#menu-theme"]],
