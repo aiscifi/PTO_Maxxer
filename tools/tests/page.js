@@ -565,13 +565,19 @@ const CASES = {
     dsApply("rem", [d("05/05/2027")]); eq("Reminder Only", [dsOf(d("05/05/2027")), PTO.has(d("05/05/2027"))], ["rem", false]);
     for (const x of ["04/07/2027", "05/05/2027", "03/17/2027"]) dsApply("clr", [d(x)]); eq("Clear", [dsOf(d("04/07/2027")), dsOf(d("05/05/2027")), dsOf(d("03/17/2027")), CO.size], ["clr", "clr", "clr", 2]);
     CO.clear(); offBuild(); T.reset(); return F; },
-  "K10 (PTO-654) a click then Ctrl+clicks select separate days, the clicked one first; only they are outlined; Year does the same; Escape and Clear forget it": () => {
-    T.reset(); const ctl = MACK ? { metaKey: true } : { ctrlKey: true }, c = (s, o) => CELLS.get(d(s)).dispatchEvent(new MouseEvent("click", { bubbles: true, ...o })), md = l => [...l].sort((a, b) => a - b).map(T.md).join(" "), amber = () => md([...CELLS].filter(([, b]) => b.matches(".sel, .msel")).map(x => x[0]));
-    c("03/02/2027"); c("03/09/2027", ctl); c("03/18/2027", ctl); eq("three days", [md(SELD), md(PTO)], ["03/02/2027 03/09/2027 03/18/2027", "03/02/2027"]);
-    c("03/02/2027", ctl); eq("out again, and its outline", [md(SELD), amber()], ["03/09/2027 03/18/2027", "03/09/2027 03/18/2027"]);
-    c("03/09/2027", ctl); c("03/18/2027", ctl); c("03/24/2027", ctl); eq("the first day comes in once", md(SELD), "03/24/2027");
-    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" })); c("03/25/2027", ctl); eq("Escape forgets", md(SELD), "03/25/2027");
-    T.reset(); SELD.clear(); yrClick(d("04/06/2027"), {}); yrClick(d("04/15/2027"), ctl); eq("Year", [md(SELD), md(PTO)], ["04/06/2027 04/15/2027", "04/06/2027"]); SELD.clear(); T.reset(); return F; },
+  "K10 (PTO-654, PTO-656) Ctrl+click gives the current day's state, a second one takes it back; from an open day it selects, that day first; Year does the same": () => {
+    T.reset(); const ctl = MACK ? { metaKey: true } : { ctrlKey: true }, c = (s, o) => CELLS.get(d(s)).dispatchEvent(new MouseEvent("click", { bubbles: true, ...o })), md = l => [...l].sort((a, b) => a - b).map(T.md).join(" "), amber = () => md([...CELLS].filter(([, b]) => b.matches(".sel, .msel")).map(x => x[0])), esc = () => document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+    const set = (k, s, s2) => { T.reset(); esc(); dsOpen(d(s), { left: 0, right: 0, top: 0, bottom: 0 }); document.querySelector(`#dsmenu [data-s="${k}"]`).click(); c(s2, ctl); return [dsOf(d(s)), dsOf(d(s2)), SELD.size]; };
+    SELA = null; c("03/09/2027", ctl); eq("no day clicked yet: it selects", [md(SELD), PTO.size], ["03/09/2027", 0]); esc();
+    c("03/02/2027"); c("03/09/2027", ctl); c("03/18/2027", ctl); eq("PTO follows", [md(PTO), SELD.size, amber()], ["03/02/2027 03/09/2027 03/18/2027", 0, "03/18/2027"]);
+    c("03/18/2027", ctl); c("03/24/2027", ctl); eq("back, and on", md(PTO), "03/02/2027 03/09/2027 03/24/2027");
+    c("03/02/2027"); c("03/10/2027", ctl); c("03/19/2027", ctl); eq("from an open day it selects", [md(SELD), amber(), md(PTO)], ["03/02/2027 03/10/2027 03/19/2027", "03/02/2027 03/10/2027 03/19/2027", "03/09/2027 03/24/2027"]);
+    c("03/02/2027", ctl); eq("out again", [md(SELD), amber()], ["03/10/2027 03/19/2027", "03/10/2027 03/19/2027"]); esc();
+    for (const k of ["rem", "blk", "hol"]) { eq(k, set(k, "03/03/2027", "03/11/2027"), [k, k, 0]); T.click(d("03/17/2027")); SELA = d("03/03/2027"); c("03/17/2027", ctl); eq(k + " over PTO", [dsOf(d("03/17/2027")), PTO.has(d("03/17/2027"))], [k, false]); c("03/17/2027", ctl); eq(k + " back gives the PTO back", dsOf(d("03/17/2027")), "pto"); }
+    eq("important", set("imp", "02/10/2027", "02/09/2027"), ["imp", "imp", 0]); c("02/09/2027", ctl); c("03/03/2027", ctl); eq("back to Calendar; no event, no change", [dsOf(d("02/09/2027")), dsOf(d("03/03/2027"))], ["clr", "clr"]);
+    set("rem", "03/03/2027", "03/11/2027"); set("blk", "03/11/2027", "03/12/2027"); eq("Blackout side by side is one row", [S.mand.list.length, S.mand.list[0].b], [1, "2027-03-12"]);
+    T.reset(); S.mand.list = [{ name: "Close", a: "2027-03-08", b: "2027-03-08", w: true }]; schedChanged(); c("03/08/2027"); c("03/16/2027", ctl); eq("At Work follows as At Work", [!!wrkAt(d("03/16/2027")), S.mand.list.length], [true, 2]);
+    T.reset(); esc(); yrClick(d("04/06/2027"), {}); yrClick(d("04/15/2027"), ctl); eq("Year", [md(PTO), SELD.size], ["04/06/2027 04/15/2027", 0]); esc(); T.reset(); return F; },
   "K11 (PTO-655) Important in Day Status is Events' Important: no PTO, the break is named for it; Clear puts it back on the calendar; off where no event is shown": () => {
     T.reset(); const i = d("02/10/2027"), word = () => ST_WORD(dispTier(impEvs(i)[0]), impEvs(i)[0]), op = k => { dsOpen(k, { left: 0, right: 0, top: 0, bottom: 0 }); const b = document.querySelector('#dsmenu [data-s="imp"]'), r = [b.getAttribute("aria-checked"), b.getAttribute("aria-disabled")]; dsShut(); return r; };
     eq("on the calendar", [word(), ...op(i)], ["Calendar", "false", null]); T.click(i); dsApply("imp", [i]); eq("Important", [word(), PTO.has(i), ...op(i)], ["Important", false, "true", null]);
