@@ -1659,23 +1659,26 @@ $("hr-use").addEventListener("click", () => { const v = hrVal(); if (v !== null)
 
 // ---------- PTO-212, PTO-213 (Lief, chat 102): Shift and Ctrl clicks, the selection, and Day Status ----------
 // Shift+click: every workday from the day last clicked to this one takes the state the clicked day takes (K1 to K6; D2 takes a reminder's or an
-// On Planner event's day as its own); days off are crossed and keep theirs; the run stops before a Blackout day. The cards follow the usual rules.
+// On Planner event's day as its own); days off are crossed and keep theirs; PTO stops before a Blackout day, the days picked do not (PTO-669). The cards follow the usual rules.
 // Ctrl+click (Cmd+click on a Mac, where Ctrl+click is the right click) puts a day in the selection or takes it out, under the same limits, and
 // changes nothing; with Shift it adds the run. Alt does nothing. A right click, or a press and hold on a phone, on a day of the calendar or the
 // Timeline opens Day Status: for the selection when the day is in it, else for that day. On a phone Select Days makes a tap select.
 const pickable = i => inRange(i) && i >= floorI() && !isPast(i) && YS.has(yearOf(i)), blkAt = i => MAND.has(i) || PRE.has(i) || wrkAt(i);
-function runOf(a, b) { const out = [], st = a <= b ? 1 : -1; for (let i = a; ; i += st) { if (!pickable(i) || blkAt(i)) break; out.push(i); if (i === b) break; } return out; }
-function shiftPick(i) { if (!pickable(i)) return; const run = runOf(LASTI, i), work = run.filter(isWork);
+function runOf(a, b, all) { const out = [], st = a <= b ? 1 : -1; for (let i = a; ; i += st) { if (!pickable(i) || (!all && blkAt(i))) break; out.push(i); if (i === b) break; } return out; }
+// all: Blackout days too, for picking. PTO-669 (Lief, 12/30/2026: "three adjoining blackout dates ... unable to select all three with a shift click"): from a Blackout day Shift+click only picks, and that day stays the start
+function shiftPick(i) { if (!pickable(i)) return; const all = runOf(LASTI, i, true);
+  if (blkAt(LASTI)) { SELD.clear(); selDay = i; HLB = SELA = BR = null; GRP = new Set(all); selDraw(); renderDetail(); return; }
+  const run = runOf(LASTI, i), work = run.filter(isWork);
   const take = isWork(i) ? !PTO.has(i) : work.some(k => !PTO.has(k));
   for (const k of work) if (take && !PTO.has(k)) { put(k, claimOf(k) || { k: "h" }); const p = PART.get(k); if (p) p.keep = true; } else if (!take && PTO.has(k)) unclick(k);
-  SELD.clear(); selDay = i; LASTI = i; SELA = PTO.has(i) ? i : null; BR = null; GRP = new Set(run); ptoChanged(); }
+  SELD.clear(); selDay = i; LASTI = i; SELA = PTO.has(i) ? i : null; BR = null; GRP = new Set(all); ptoChanged(); }
 // PTO-654 (Lief, 12/30/2026): the day clicked just before (SELA, outlined) is the selection's first, as in a file list; while a selection is on, its days alone are outlined
 // PTO-669 (Lief, 12/30/2026): GRP holds the days the last Shift+click or Ctrl+clicks set, or a Day Status entry set together. Two or more are outlined as a selection, and a right click on one of them is for all
 const inSel = i => SELD.has(i) || (GRP.size > 1 && GRP.has(i)), selAll = () => [...(SELD.size ? SELD : GRP.size > 1 ? GRP : [])].filter(pickable).sort((a, b) => a - b);
 const selDraw = () => { refreshYear(); tlCand(); yrSync(); };
 function selFlip(i, run) { if (!pickable(i)) return;
   if (!run && !SELD.size && SELA !== null && SELA !== i && pickable(SELA) && !blkAt(SELA)) SELD.add(SELA); SELA = null; if (GRP.size > 1) for (const k of GRP) SELD.add(k); GRP = new Set();
-  if (run && LASTI !== null) for (const k of runOf(LASTI, i)) SELD.add(k); else if (SELD.has(i)) SELD.delete(i); else SELD.add(i);
+  if (run && LASTI !== null) for (const k of runOf(LASTI, i, true)) SELD.add(k); else if (SELD.has(i)) SELD.delete(i); else SELD.add(i);
   LASTI = i; selDraw(); }
 // PTO-656 (Lief, 12/30/2026): Ctrl+click gives a day the state of the current day, the one last clicked or set from Day Status (SELA): PTO as a plain click does, else its reminder, Blackout (Off Work or
 // At Work), Important or holiday. An open day, or none (the page just opened, Escape), selects. BR holds that state while Ctrl+clicks follow, as long as its first day (a) has it; did: how to take back a day it set
