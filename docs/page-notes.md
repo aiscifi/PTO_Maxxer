@@ -944,3 +944,5 @@ Storage: `SCN_KEY` is `pto-planner.plans.v2`, with no year in it. In memory a pl
 **v2.2.b, v2.2.d (PTO-642).** Write a hover text as `title` (or `data-tip`) as before: the page draws it in `#hovtip`, placed by `tipPlace(el, w, h, at)`. While the pointer is on the element its `title` is `""` and the text is held; it is put back on leaving, and a new `title` set meanwhile is taken up. So read a title in a test with the pointer elsewhere. `TIPCTL` lists what counts as a control, `TIPBOX` the boxes. `ui.js` R14 checks, for every hover text of a state and three places of the pointer, the distance, the overlap, the window's edge and the length; the states `tip-*` show them.
 
 **v2.2.c (PTO-646).** `#bo-go` reads Add and is disabled until `SXD.a` holds something (`ready()` in `renderPre`).
+
+**v2.2.e (PTO-646).** `SXD.pto`, `pill()` and `#bo-pto` are gone. `PRE` and `PRENAME` fill only from a saved plan (`scnApply`); in a test, `T.pre(a, b)` puts days there. `kind(w, what, set)` takes `null` for a row of `PRE`, so neither half is pressed. `#lg-pre` shows while `PRE` holds a day.
