@@ -2,13 +2,7 @@ ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note	Group
 PTO-605	Planner	2.2A		Open	v2_3_features	Auto Maxxer for several Cals at once, chosen from the left pane or within the Timeline				Lief, chat 115: its own item, out of PTO-596 (was PTO-439)	G2 Planner model		
 PTO-607	Planner	2.2A		Open	v2_3_features	Several Cals on: on the days where the Cals shown align, the PTO Maxxer functions work, if possible				Lief, chat 115; recorded, not built	G2 Planner model		
 PTO-633	UX	2.2A		Built	v2_3_features	Important Dates: review what the function is for and where it shows (Events, the calendar, PTO Maxxer)				Lief, 12/28/2026; version suggested by Claude			
-PTO-642	UX	2.2A		Built	v2_3_features	Hover text: a visual review of every hover text, so that none covers the controls it describes							
-PTO-647	UX	2.2A		Built	v2_3_features	Planner filters: show or hide cards by kind (holidays, added by you, important dates, Auto Maxxer, Blackout, reminders), taking no height				Lief, 12/30/2026; three options proposed			
-PTO-651	UX	2.2A		Built	v2_3_features	Planner cards: 15px between cards, and more space between the days, the PTO days and the source in the header				Lief, 12/30/2026: approved			
-PTO-652	UX	2.2A		Built	v2_3_features	Planner cards: the month over the date in the graphic, the date's size unchanged, and a month divider that does not narrow the 1st				Lief, 12/30/2026: approved, with the curved tabs			
-PTO-654	Planner	2.2A		Built	v2_3_features	Ctrl+click: separate days join one selection, the day clicked first included, on the calendar, 12 months and the Timeline							
 PTO-655	Planner	2.2A		Built	v2_3_features	Right-click menu on a day: Important, as the Important step in Events, on the calendar and the Timeline							
-PTO-656	Planner	2.2A		Built	v2_3_features	Ctrl+click gives a day the current day's state: PTO as a left click, else its reminder, Blackout, Important or holiday; from an open day it selects							
 PTO-657	UX	2.2A		Built	v2_3_features	A reminder with no name of its own reads Reminder on its card, the Timeline and in lists, not Personal Reminder							
 PTO-039	Planner	2.2F		Open	v2_3_features	Event-aware breaks (build around chosen categories)	Med-High	Medium	C13c	Only idea that uses the 10k observance layer.	G2 Planner model	Medium	Med-High
 PTO-173	Calendar	2.2F		Open	v2_3_features	Iconography for each subcategory, enabling promotion from Tier 4 to Tier 3	Medium	Medium		Lief, chat 36 close	G5 Event catalog content	Low-Med	Medium
@@ -641,10 +635,16 @@ PTO-645	UX	2.1		Done	closed	Auto Maxxer's button: Regenerate in place of Generat
 PTO-342	Planner	2.2		Rejected	closed	Check a trip: a typed first and last day, its PTO cost and days off, one click to take it; with PTO-212				Chat 75 project review (docs/reviews/project-review-1.0.md), F4. Lief, chat 75: added. Lief, chat 83: depends on PTO-212 and PTO-213 (right click and long press)	G6 Interaction	Med-High	Low-Med
 PTO-432	Calendar	2.2		Merged	closed	The calendar shows several plans at the same time				Merged into PTO-596 (Lief, chat 114)	G3 Sharing and output		
 PTO-615	Planner	2.2		Rejected	closed	PTO Balance: a carryover entered as 3 days read as 3 hours; not reproduced				Lief, chat 116; his screenshot	G6 Interaction		
+PTO-642	UX	2.2A		Done	closed	Hover text: a visual review of every hover text, so that none covers the controls it describes							
 PTO-646	Planner	2.2A		Done	closed	Blackout: each line is Off (as today) or Working, No PTO: the dates are worked, and PTO and Auto Maxxer cannot use them							
+PTO-647	UX	2.2A		Done	closed	Planner filters: show or hide cards by kind (holidays, added by you, important dates, Auto Maxxer, Blackout, reminders), taking no height				Lief, 12/30/2026; three options proposed			
 PTO-648	UX	2.2A		Done	closed	Planner and Events shown side by side with neither tab selected, after a narrow window or panel is widened				Lief, 12/30/2026; v2.2.g			
 PTO-649	UX	2.2A		Done	closed	Events: the status of an event with PTO on it reads Planner again, not PTO				Lief, 12/30/2026; reverses PTO-594; v2.2.g			
 PTO-650	UX	2.2A		Done	closed	Calendar Legend: Other Marks open by default				Lief, 12/30/2026; v2.2.g			
+PTO-651	UX	2.2A		Done	closed	Planner cards: 15px between cards, and more space between the days, the PTO days and the source in the header				Lief, 12/30/2026: approved			
+PTO-652	UX	2.2A		Done	closed	Planner cards: the month over the date in the graphic, the date's size unchanged, and a month divider that does not narrow the 1st				Lief, 12/30/2026: approved, with the curved tabs			
+PTO-654	Planner	2.2A		Done	closed	Ctrl+click: separate days join one selection, the day clicked first included, on the calendar, 12 months and the Timeline							
+PTO-656	Planner	2.2A		Done	closed	Ctrl+click gives a day the current day's state: PTO as a left click, else its reminder, Blackout, Important or holiday; from an open day it selects							
 PTO-507	Release	2.3P		Done	closed	Blog: a Blog entry in the menu and a /blog section on ptomaxxer.com that holds the content pages (PTO-503 first)	High	Medium		Lief, chat 100: 'Add a Blog to the menu.'			
 PTO-512	Release	2.3P		Done	closed	Blog: an introductory post on the genesis of PTO Maxxer that graciously acknowledges the similar sites	High	Low		Lief, chat 100: now			
 PTO-562	Release	2.3P		Done	closed	Blog and FAQ layout for readers and search: a blog index of post boxes (cards) or a list; the FAQ as its own page or inside a Help / quick reference (PTO-299)				Lief, chat 107	G7 Onboarding, accessibility and look		
