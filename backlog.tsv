@@ -7,16 +7,12 @@ PTO-658	UX	2.2A		Built	v2_3_features	Rename a break, a Reminder or a Blackout da
 PTO-659	UX	2.2A		Built	v2_3_features	Blackout: the entry row's Name field reads New Blackout Name							
 PTO-660	UX	2.2A		Built	v2_3_features	Basic opens the calendar at 3, 2 or 1 months, as many as fit the screen's width, never at 12							
 PTO-661	Planner	2.2A		Built	v2_3_features	An x that removes the user's own Important day, on its line in the Planner, as on a reminder's card				Coordinator's choice, 12/30/2026			
-PTO-662	Planner	2.2A		Built	v2_3_features	Card header for Reminder, Blackout and Important: the kind once, on the right; days and PTO as on other cards; Break when there is no title				Lief, 12/30/2026			
-PTO-663	Planner	2.2A		Built	v2_3_features	A reminder without PTO is one line, as Blackout and Important; PTO on it makes the card				Lief, 12/30/2026			
-PTO-664	Planner	2.2A		Built	v2_3_features	Important Dates counts six and shows six: + Eve in the names of the Christmas and New Year's breaks				Lief, 12/30/2026			
-PTO-665	Planner	2.2A		Built	v2_3_features	Only Important Dates starts off in the Planner's list				Lief, 12/30/2026			
-PTO-666	Planner	2.2A		Built	v2_3_features	The hover text of Important Dates lists the names of its dates				Lief, 12/30/2026			
-PTO-667	Calendar	2.2A		Built	v2_3_features	New Year's Eve shows as a Company Holiday and is not in the Company Holidays list				Lief, 12/30/2026			
 PTO-669	Planner	2.2A		In progress	v2_3_features	Clear on several days picked by Ctrl+click or Shift+click clears every state on them but Holidays, with a confirm that says what goes							
 PTO-670	UX	2.2A		Open	v2_3_features	Day Details in real time: the day under the pointer, the keyboard or a tap, while viewing the calendar or the Timeline (mockups first)							
 PTO-671	UX	2.2A		Built	v2_3_features	Planner cards: the blue outline of the card under the pointer is as thick on the left as on its other sides							
 PTO-672	UX	2.2A		Built	v2_3_features	Planner cards: the blue outline no longer flickers between the cards and the pane as the list scrolls							
+PTO-673	Planner	2.2A		Open	v2_3_features	A click on an important day's line in the Planner, on a free workday, takes PTO on it and makes its card				Lief, 12/30/2026			
+PTO-674	Planner	2.2A		Open	v2_3_features	Two of the same reminder dates, Blackout dates and important dates join together				Lief, 12/30/2026; complaint or request not known yet			
 PTO-039	Planner	2.2F		Open	v2_3_features	Event-aware breaks (build around chosen categories)	Med-High	Medium	C13c	Only idea that uses the 10k observance layer.	G2 Planner model	Medium	Med-High
 PTO-173	Calendar	2.2F		Open	v2_3_features	Iconography for each subcategory, enabling promotion from Tier 4 to Tier 3	Medium	Medium		Lief, chat 36 close	G5 Event catalog content	Low-Med	Medium
 PTO-216	UX	2.2F		Open	v2_3_features	Personal Reminders: a preloaded set of custom icons to choose from when adding a reminder day (cake for a birthday, heart for an anniversary, and the like)				Lief, chat 50	G6 Interaction	Low-Med	Low-Med
@@ -659,6 +655,12 @@ PTO-652	UX	2.2A		Done	closed	Planner cards: the month over the date in the graph
 PTO-654	Planner	2.2A		Done	closed	Ctrl+click: separate days join one selection, the day clicked first included, on the calendar, 12 months and the Timeline							
 PTO-656	Planner	2.2A		Done	closed	Ctrl+click gives a day the current day's state: PTO as a left click, else its reminder, Blackout, Important or holiday; from an open day it selects							
 PTO-657	UX	2.2A		Done	closed	A reminder with no name of its own reads Reminder on its card, the Timeline and in lists, not Personal Reminder							
+PTO-662	Planner	2.2A		Done	closed	Card header for Reminder, Blackout and Important: the kind once, on the right; days and PTO as on other cards; Break when there is no title				Lief, 12/30/2026			
+PTO-663	Planner	2.2A		Done	closed	A reminder without PTO is one line, as Blackout and Important; PTO on it makes the card				Lief, 12/30/2026			
+PTO-664	Planner	2.2A		Done	closed	Important Dates counts six and shows six: + Eve in the names of the Christmas and New Year's breaks				Lief, 12/30/2026			
+PTO-665	Planner	2.2A		Done	closed	Only Important Dates starts off in the Planner's list				Lief, 12/30/2026			
+PTO-666	Planner	2.2A		Done	closed	The hover text of Important Dates lists the names of its dates				Lief, 12/30/2026			
+PTO-667	Calendar	2.2A		Done	closed	New Year's Eve shows as a Company Holiday and is not in the Company Holidays list				Lief, 12/30/2026			
 PTO-668	UX	2.2A		Done	closed	Rename leaves the right click everywhere; the pencil is the one way to rename							
 PTO-507	Release	2.3P		Done	closed	Blog: a Blog entry in the menu and a /blog section on ptomaxxer.com that holds the content pages (PTO-503 first)	High	Medium		Lief, chat 100: 'Add a Blog to the menu.'			
 PTO-512	Release	2.3P		Done	closed	Blog: an introductory post on the genesis of PTO Maxxer that graciously acknowledges the similar sites	High	Low		Lief, chat 100: now			
