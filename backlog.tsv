@@ -4,8 +4,8 @@ PTO-607	Planner	2.2A		Open	v2_3_features	Several Cals on: on the days where the 
 PTO-633	UX	2.2A		Built	v2_3_features	Important Dates: review what the function is for and where it shows (Events, the calendar, PTO Maxxer)				Lief, 12/28/2026; version suggested by Claude			
 PTO-642	UX	2.2A		Built	v2_3_features	Hover text: a visual review of every hover text, so that none covers the controls it describes							
 PTO-647	UX	2.2A		Open	v2_3_features	Planner filters: show or hide cards by kind (holidays, added by you, important dates, Auto Maxxer, Blackout, reminders), taking no height				Lief, 12/30/2026; three options proposed			
-PTO-651	UX	2.2A		Built	v2_3_features	Planner cards: 15px between cards, and more space between the days, the PTO days and the source in the header				Lief, 12/30/2026; mockup shown, not built			
-PTO-652	UX	2.2A		Built	v2_3_features	Planner cards: the month over the date in the graphic, the date's size unchanged, and a month divider that does not narrow the 1st				Lief, 12/30/2026; mockup shown, not built			
+PTO-651	UX	2.2A		Built	v2_3_features	Planner cards: 15px between cards, and more space between the days, the PTO days and the source in the header				Lief, 12/30/2026: approved			
+PTO-652	UX	2.2A		Built	v2_3_features	Planner cards: the month over the date in the graphic, the date's size unchanged, and a month divider that does not narrow the 1st				Lief, 12/30/2026: approved, with the curved tabs			
 PTO-654	Planner	2.2A		Built	v2_3_features	Ctrl+click: separate days join one selection, the day clicked first included, on the calendar, 12 months and the Timeline							
 PTO-655	Planner	2.2A		Built	v2_3_features	Right-click menu on a day: Important, as the Important step in Events, on the calendar and the Timeline							
 PTO-656	Planner	2.2A		Open	v2_3_features	Ctrl+click gives a day the current day's state: PTO as a left click, else its reminder, Blackout, Important or holiday; from an open day it selects							
