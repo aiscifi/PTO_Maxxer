@@ -91,6 +91,8 @@ function install() {
   T.toTier = (id, i, tier) => { for (let n = 0; n < 5 && BY_ID.get(id).tier !== tier; n++) if (!T.stepAt(id, i)) return false; if (tier === 2 && isWork(i) && !PTO.has(i)) T.stepAt(id, i); return BY_ID.get(id).tier === tier; };   // PTO-633: past Important, to PTO
   // An event on day i that loads Off, can be stepped through On Planner and Official, and is a one-day event.
   T.evOn = (i, skip) => at(i).find(e => e instanceof Ent && e.t0 >= 4 && !NO_MAJOR.has(topOf(e.home)) && (DAYS_OF.get(e.id) || []).every((k, x, a) => !a.includes(k - 1) && !a.includes(k + 1)) && !(skip || []).includes(e.id)) || null;
+  // The names a day holds, as the pencils give them: its break, reminder, Important day and Blackout date
+  T.names = i => { const p = persAt(i), o = impOwn(i), x = segments().find(s => i >= s.a && i <= s.b), r = S.mand.list.find(r => mandOk(r) && i >= mandIdx(r.a) && i <= mandIdx(r.b)); return [x && nmBreak([x]), p && nmPers(p, i), o && impNamed(impRun(i)), r && nmBlk(r)].filter(Boolean); };
   T.remind = (i, name) => { const d = dateOf(i), ys = [...YS]; YS.clear(); YS.add(yearOf(i)); $("pers-date").value = `${pad(d.getMonth() + 1)}/${pad(d.getDate())}`; $("pers-name").value = name || "Test"; $("pers-form").requestSubmit(); YS.clear(); ys.forEach(y => YS.add(y));   // PTO-204: a reminder is made in the year shown
     const p = PERS.find(p => p.m === d.getMonth() + 1 && p.d === d.getDate()); if (!p) return null;
     return p.ev.some(([k]) => k === i) ? p.id : null; };

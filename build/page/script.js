@@ -1458,7 +1458,7 @@ let HLB = null; const hlOff = () => { if (HLB) { HLB = null; refreshYear(); tlCa
 function hlTo(a, b, i) { const same = HLB && HLB[0] === a && HLB[1] === b; HLB = same ? null : [a, b]; if (!same) selDay = i; refreshYear(); renderDetail(); renderSum(); tlCand(); yrSync(); if (!same) calTo(hlMid(a, b)); }
 document.addEventListener("keydown", ev => { if (ev.key === "Escape") hlOff(); });
 // PTO-212, PTO-213 (Lief, chat 102): the selection (Ctrl+click, Cmd+click on a Mac, Select Days on a phone), the day a Shift+click runs from, and Day Status
-const MACK = /Mac|iP(hone|ad|od)/.test(navigator.platform || navigator.userAgent), SELD = new Set(), DS = { i: null, days: [] }; let LASTI = null, SELA = null, BR = null, SELMODE = false;
+const MACK = /Mac|iP(hone|ad|od)/.test(navigator.platform || navigator.userAgent), SELD = new Set(), DS = { i: null, days: [] }; let LASTI = null, SELA = null, BR = null, GRP = new Set(), SELMODE = false;
 const CELLS = new Map();
 const GHOST = new Map();   // PTO-204: the last day of the year before and the first of the year after, drawn greyed at the ends of a year; view only
 function buildYear() {
@@ -1522,9 +1522,9 @@ function refreshYear() {
     if (MP) { for (const c of ["pto", "part", "pre", "ahead", "useby", "lose"]) { const k = cls.indexOf(c); if (k >= 0) cls.splice(k, 1); }   // PTO-592: what belongs to one plan
       if (MP.every(D => D.cls.get(i) === "p")) cls.push("pto"); else if (MP.every(D => D.cls.get(i) === "e")) cls.push("pre");   // PTO in every plan is filled as on one calendar
       if (MP.some(D => D.AC.ahead.has(i))) cls.push("ahead"); const lost = MP.some(D => D.ubs.some(q => q.i === i)); if (ub || lost) cls.push("useby"); if (lost) cls.push("lose"); { const t = LN.findIndex(l => l.has(i)); if (t >= 0) cls.push("pln", "ln" + (MP.length - t)); } }
-    if (candDays.has(i)) cls.push("cand"); if (selDay === i && !SELD.size && !(HLB && i >= HLB[0] && i <= HLB[1])) cls.push("sel");   // PTO-619: one amber mark at a time: the outlined break stands for its day
+    if (candDays.has(i)) cls.push("cand"); if (selDay === i && !SELD.size && GRP.size < 2 && !(HLB && i >= HLB[0] && i <= HLB[1])) cls.push("sel");   // PTO-619: one amber mark at a time: the outlined break stands for its day
      if (i === TODAY_I) cls.push("today");   // PTO-332 (Lief, chat 77): option A
-    if (!YS.has(yearOf(i))) cls.push("ctx", "yx"); if (SELD.has(i)) cls.push("msel");   // PTO-212: in the selection   // PTO-502 (Lief, chat 102): a lead-in or lead-out day of a year not shown is greyed again (lost at v1.0.d)
+    if (!YS.has(yearOf(i))) cls.push("ctx", "yx"); if (inSel(i)) cls.push("msel");   // PTO-212: in the selection   // PTO-502 (Lief, chat 102): a lead-in or lead-out day of a year not shown is greyed again (lost at v1.0.d)
     { const v = cls.join(" "); if (btn._c !== v) { btn._c = v; btn.className = v; } }
     if (i === TODAY_I && !btn._t) { btn._t = 1; btn.setAttribute("aria-current", "date"); }   // PTO-332: today, also by name
     const ev = at(i).filter(visible), tops = [...new Set(ev.filter(e => !iconFor(e) && !e.bank).map(e => e.top))];  // the cell fill already shows a holiday
@@ -1592,7 +1592,7 @@ $("year").addEventListener("click", ev => {
   dayPick(i, gh); if (!gh) LASTI = i;
 });
 $("year").addEventListener("mousedown", ev => { if (ev.shiftKey || ev.ctrlKey || ev.metaKey) ev.preventDefault(); });   // no text is selected across the days
-function dayPick(i, gh) { selDay = i; HLB = null; SELA = gh ? null : i; BR = null; tlCand();   // a day pressed, on the calendar or on the Timeline (PTO-438)
+function dayPick(i, gh) { selDay = i; HLB = null; SELA = gh ? null : i; BR = null; GRP = new Set(); tlCand();   // a day pressed, on the calendar or on the Timeline (PTO-438)
   if (calMany()) { refreshYear(); renderDetail(); return; }   // PTO-592: with several plans on the calendar a day is only selected; a plan's name shows it alone, to change it
   if (isWork(i) && !gh) { if (PTO.has(i)) unclick(i); else { put(i, claimOf(i) || { k: "h" }); const p = PART.get(i); if (p) p.keep = true; } }   // PTO-050: a click fills a part day, the next clears the day. K1 to K6. D2: a click on the workday of a reminder or an On Planner event takes that day as its own
   if (!gh && (isWork(i) || PTO.has(i))) ptoChanged();
@@ -1665,15 +1665,17 @@ $("hr-use").addEventListener("click", () => { const v = hrVal(); if (v !== null)
 // Timeline opens Day Status: for the selection when the day is in it, else for that day. On a phone Select Days makes a tap select.
 const pickable = i => inRange(i) && i >= floorI() && !isPast(i) && YS.has(yearOf(i)), blkAt = i => MAND.has(i) || PRE.has(i) || wrkAt(i);
 function runOf(a, b) { const out = [], st = a <= b ? 1 : -1; for (let i = a; ; i += st) { if (!pickable(i) || blkAt(i)) break; out.push(i); if (i === b) break; } return out; }
-function shiftPick(i) { if (!pickable(i)) return; const work = runOf(LASTI, i).filter(isWork);
+function shiftPick(i) { if (!pickable(i)) return; const run = runOf(LASTI, i), work = run.filter(isWork);
   const take = isWork(i) ? !PTO.has(i) : work.some(k => !PTO.has(k));
   for (const k of work) if (take && !PTO.has(k)) { put(k, claimOf(k) || { k: "h" }); const p = PART.get(k); if (p) p.keep = true; } else if (!take && PTO.has(k)) unclick(k);
-  SELD.clear(); selDay = i; LASTI = i; SELA = PTO.has(i) ? i : null; BR = null; ptoChanged(); }
+  SELD.clear(); selDay = i; LASTI = i; SELA = PTO.has(i) ? i : null; BR = null; GRP = new Set(run); ptoChanged(); }
 // PTO-654 (Lief, 12/30/2026): the day clicked just before (SELA, outlined) is the selection's first, as in a file list; while a selection is on, its days alone are outlined
+// PTO-669 (Lief, 12/30/2026): GRP holds the days the last Shift+click or Ctrl+clicks set, or a Day Status entry set together. Two or more are outlined as a selection, and a right click on one of them is for all
+const inSel = i => SELD.has(i) || (GRP.size > 1 && GRP.has(i)), selAll = () => [...(SELD.size ? SELD : GRP.size > 1 ? GRP : [])].filter(pickable).sort((a, b) => a - b);
 const selDraw = () => { refreshYear(); tlCand(); yrSync(); };
 function selFlip(i, run) { if (!pickable(i)) return;
-  if (!run && !SELD.size && SELA !== null && SELA !== i && pickable(SELA) && !blkAt(SELA)) SELD.add(SELA); SELA = null;
-  if (run && LASTI !== null) for (const k of runOf(LASTI, i)) SELD.add(k); else if (SELD.has(i)) SELD.delete(i); else if (!blkAt(i)) SELD.add(i);
+  if (!run && !SELD.size && SELA !== null && SELA !== i && pickable(SELA) && !blkAt(SELA)) SELD.add(SELA); SELA = null; if (GRP.size > 1) for (const k of GRP) SELD.add(k); GRP = new Set();
+  if (run && LASTI !== null) for (const k of runOf(LASTI, i)) SELD.add(k); else if (SELD.has(i)) SELD.delete(i); else SELD.add(i);
   LASTI = i; selDraw(); }
 // PTO-656 (Lief, 12/30/2026): Ctrl+click gives a day the state of the current day, the one last clicked or set from Day Status (SELA): PTO as a plain click does, else its reminder, Blackout (Off Work or
 // At Work), Important or holiday. An open day, or none (the page just opened, Escape), selects. BR holds that state while Ctrl+clicks follow, as long as its first day (a) has it; did: how to take back a day it set
@@ -1682,10 +1684,12 @@ function ctrlPick(i, run) { if (!pickable(i)) return;
   if (BR && dsOf(BR.a) !== BR.k) BR = null;
   if (!BR && SELA !== null && pickable(SELA) && dsOf(SELA) !== "clr") BR = { a: SELA, k: dsOf(SELA), w: !!wrkAt(SELA), did: new Map() };
   const b = BR; if (!b) return selFlip(i, run);
+  const g = GRP.has(SELA) ? new Set(GRP) : new Set([SELA]), from = LASTI, got = k => b.k === "pto" ? PTO.has(k) || PART.has(k) : brHas(b.k, k);
   if (b.k === "pto") { if (run && LASTI !== null) shiftPick(i); else dayPick(i, false); }
   else { const days = []; if (run && LASTI !== null) for (let k = LASTI, st = i < LASTI ? -1 : 1; ; k += st) { if (!pickable(k) || (k !== LASTI && blkAt(k) && b.k !== "blk")) break; days.push(k); if (k === i) break; } else days.push(i);
     selDay = i; HLB = null; if (!run && b.did.has(i) && brHas(b.k, i)) brUndo(b, i); else brSet(b, days.filter(k => !brHas(b.k, k))); }
-  BR = b; LASTI = i; SELA = i; selDraw(); }
+  if (run && from !== null) for (const k of range(Math.min(from, i), Math.max(from, i))) { if (got(k)) g.add(k); } else if (got(i)) g.add(i); else g.delete(i);
+  GRP = g; BR = b; LASTI = i; SELA = i; selDraw(); }
 const brHas = (k, i) => k === "rem" ? !!persAt(i) : k === "blk" ? !!blkAt(i) : k === "hol" ? !!holAt(i) : impAt(i);
 function brSet(b, days) { const can = days.filter(i => b.k !== "hol" || isWork(i) || (bankOn(i) && !blkAt(i))).filter(i => b.k !== "imp" || impCan(i)); if (!can.length) return ptoChanged();
   for (const i of can) { const h = bankOn(i); b.did.set(i, { h: HOLD.get(i), p: PART.get(i), t: impEvs(i).filter(e => !e.bank).map(e => [e, e.tier]), c: !!h && US_CAL.has(h.id), x: !!h && US_HID.has(h.id) }); }
@@ -1707,18 +1711,25 @@ const impEvs = i => at(i).filter(e => !e.pers && visible(e) && (e.bank ? bankSta
 const impCan = i => impEvs(i).length > 0 || !holAt(i);   // PTO-655: any day but a holiday, which names its break already
 const impAt = i => impEvs(i).some(e => (e.bank ? bankState(e.bank) : e.tier) === T_MAJOR);
 const bankOn = i => BANK.find(h => h.i === i);   // the US holiday dated i, on or not
-function dsOpen(i, r, touch) { const m = $("dsmenu"), days = SELD.has(i) ? [...SELD].sort((a, b) => a - b) : [i]; DS.i = i; DS.days = days; hrPopShut();
-  const st = new Set(days.map(dsOf)), can = { pto: days.some(isWork), hol: days.some(k => !blkAt(k) && (isWork(k) || bankOn(k))), rem: true, imp: days.some(impCan), blk: true, clr: true };
-  const why = { pto: days.some(wrkAt) ? "Blackout allows no PTO here" : "No workday here to take", hol: "No workday here to make a holiday", imp: "A holiday already names its break" };
+function dsOpen(i, r, touch) { const m = $("dsmenu"), days = inSel(i) ? selAll() : [i]; DS.i = i; dsArm(false); DS.days = days; hrPopShut();
+  const st = new Set(days.map(dsOf)), can = { pto: days.some(isWork), hol: days.some(k => !blkAt(k) && (isWork(k) || bankOn(k))), rem: true, imp: days.some(impCan), blk: true, clr: days.length < 2 || !!clrSays(days) };
+  const why = { pto: days.some(wrkAt) ? "Blackout allows no PTO here" : "No workday here to take", hol: "No workday here to make a holiday", imp: "A holiday already names its break", clr: "Nothing to clear here. Holidays stay" };
   for (const b of m.querySelectorAll("[data-s]")) { const k = b.dataset.s;
     if (k in can) { b.setAttribute("aria-checked", k === "imp" ? days.every(impAt) : st.size === 1 && st.has(k)); if (can[k]) { b.removeAttribute("aria-disabled"); b.title = k === "imp" ? IMP_TIP : ""; } else { b.setAttribute("aria-disabled", "true"); b.title = why[k]; } } }
   // PTO-658: an entry for each thing on the day that has a name of the user's to change; for several days, what they have in common
-  DS.at = new DOMRect(r.left, r.top, r.right - r.left, r.bottom - r.top); DS.nm = namesAt(i).filter(x => days.every(k => k === i || namesAt(k).some(y => y.key === x.key)));
-  m.querySelectorAll('[data-s="nm"]').forEach(b => b.remove()); for (const [j, x] of DS.nm.entries()) { const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "menuitem"); b.dataset.s = "nm"; b.dataset.j = j; b.textContent = `Rename ${x.kind}\u2026`; $("ds-hrs").before(b); }
-  const hrs = days.length === 1 && !YRON && hrAble(CELLS.get(i)); $("ds-hrs").hidden = !hrs; $("ds-sel").hidden = !touch; $("ds-sel").textContent = SELMODE ? "Done Selecting" : "Select Days"; $("ds-sep").hidden = !hrs && !touch && !DS.nm.length;
-  m.hidden = false; const W = m.offsetWidth, H = m.offsetHeight;
-  m.style.left = Math.max(8, Math.min(r.left, innerWidth - W - 8)) + "px"; m.style.top = Math.max(8, r.bottom + 6 + H > innerHeight - 8 ? r.top - H - 6 : r.bottom + 6) + "px";
+  DS.at = new DOMRect(r.left, r.top, r.right - r.left, r.bottom - r.top);
+  const hrs = days.length === 1 && !YRON && hrAble(CELLS.get(i)); $("ds-hrs").hidden = !hrs; $("ds-sel").hidden = !touch; $("ds-sel").textContent = SELMODE ? "Done Selecting" : "Select Days"; $("ds-sep").hidden = !hrs && !touch;
+  m.hidden = false; dsPlace(r);
   (m.querySelector('[aria-checked="true"]') || m.querySelector("[data-s]:not([aria-disabled])"))?.focus({ preventScroll: true }); }
+function dsPlace(r) { const m = $("dsmenu"), W = m.offsetWidth, H = m.offsetHeight;
+  m.style.left = Math.max(8, Math.min(r.left, innerWidth - W - 8)) + "px"; m.style.top = Math.max(8, r.bottom + 6 + H > innerHeight - 8 ? r.top - H - 6 : r.bottom + 6) + "px"; }
+// PTO-669: Clear for several days asks first, as the Resets do (Confirm), and says under it what goes. Holidays stay, of any kind; for one day Clear takes a holiday too, without asking
+function dsArm(on) { const b = $("dsmenu").querySelector('[data-s="clr"]'), n = $("ds-note"); if (on) b.dataset.arm = 1; else delete b.dataset.arm; b.textContent = on ? "Confirm" : "Clear"; n.textContent = on ? clrSays(DS.days) : ""; n.hidden = !on; if (on) { b.setAttribute("aria-label", "Confirm clearing"); dsPlace(DS.at); } else b.removeAttribute("aria-label"); }
+function clrSays(days) { const has = new Set(days), out = i => !has.has(i), c = (n, a, b = a + "s") => n ? [`${n} ${n === 1 ? a : b}`] : [], and = l => l.length > 1 ? `${l.slice(0, -1).join(", ")} and ${l[l.length - 1]}` : l[0];
+  const rem = [...new Set(days.map(persAt).filter(Boolean))], blk = days.filter(blkAt), imp = [...new Set(days.flatMap(i => impEvs(i).filter(e => (e.bank ? bankState(e.bank) : e.tier) === T_MAJOR)))];
+  const l = [...c(days.filter(i => PTO.has(i) || PART.has(i)).length, "PTO day"), ...c(rem.length, "reminder"), ...c(blk.length, "blackout date"), ...c(imp.length, "important date")]; if (!l.length) return "";
+  const far = [...rem.filter(p => p.ev.some(([k]) => out(k) && !isPast(k))).map(p => p.named ? p.name : "Reminder"), ...imp.filter(e => e instanceof Ent && liveDays(e.id).some(out)).map(e => impName(e.n))];
+  return `Clears ${and(l)}.${far.length ? ` ${and(far.length > 3 ? [...far.slice(0, 2), `${far.length - 2} more`] : far)} ${far.length > 1 ? "go from all their dates" : "goes from all its dates"}.` : ""}${days.some(holAt) ? " Holidays stay." : ""}`; }
 function dsShut(back) { const m = $("dsmenu"); if (m.hidden) return; m.hidden = true; const c = CELLS.get(DS.i); DS.i = null; if (back && c) c.focus({ preventScroll: true }); }
 // One status for every day given. Each day takes only what it can: PTO a workday, a Company Holiday a workday or a US holiday's date, Blackout
 // runs of the days given (days off inside them included), a reminder any day. Clear takes off what Day Status can put on.
@@ -1737,10 +1748,12 @@ function dsApply(k, days, work) { days = days.filter(pickable); let pers = false
     for (const x of runs) { const q = work !== undefined && S.mand.list.find(r => mandOk(r) && r.name === "Blackout" && !r.t && !!r.w === work && (mandIdx(r.b) === x.a - 1 || mandIdx(r.a) === x.b + 1));   // PTO-656: a day beside a plain Blackout row joins it
       if (q) { if (mandIdx(q.b) < x.a) q.b = isoOf(x.b); else q.a = isoOf(x.a); continue; }
       if (S.mand.list.length >= MAND_MAX) break; S.mand.list.push({ name: "Blackout", a: isoOf(x.a), b: isoOf(x.b), ...(work ? { w: true } : {}) }); } }
+  const all = k === "clr" && days.length > 1;   // the holidays stay
+  if (all) { const ids = new Set(days.flatMap(i => impEvs(i).map(e => e.bank ? "b" + e.bank : e.id))); for (const [i, h] of HOLD) if (h.k === "e" && ids.has(h.id) && !days.includes(i)) HOLD.set(i, { k: "h", a: h.a }); }   // PTO on another date of an important date stays
   if (k === "clr") for (const i of days) { drop(i); const p = persAt(i); if (p) { persDrop(p); pers = true; }
-    if (CO.delete(i)) offBuild(); const h = bankOn(i); if (h && S.bank[h.id]) { S.bank[h.id] = INBANK[h.id] = false; cycDrop(null); syncPkg(); tree = true; }
+    if (!all && CO.delete(i)) offBuild(); const h = bankOn(i); if (!all && h && S.bank[h.id]) { S.bank[h.id] = INBANK[h.id] = false; cycDrop(null); syncPkg(); tree = true; }
     if (h && bankState(h.id) === T_MAJOR) { US_CAL.add(h.id); cycDrop(null); tree = true; }
-    if (STD.delete(i)) { offBuild(); tree = true; } const e = OFFEV.get(i); if (e && !e.co && EVS.get(e.id) === T_OFFICIAL) { setEv(e, T_ON); offBuild(); tree = true; }
+    if (!all && STD.delete(i)) { offBuild(); tree = true; } const e = OFFEV.get(i); if (!all && e && !e.co && EVS.get(e.id) === T_OFFICIAL) { setEv(e, T_ON); offBuild(); tree = true; }
     for (const x of impEvs(i)) if (!x.bank && x.tier === T_MAJOR) { setEv(x, isOwn(x) ? T_OFF : T_ON); tree = true; }   // PTO-655: an important date goes back to Calendar
     PRE.delete(i); blkCut(i); }
   SELD.clear(); SELMODE = false; SELA = null;
@@ -1751,18 +1764,18 @@ const impRun = i => { const n = IMPD.get(i), same = k => impOwn(k) && IMPD.get(k
 const dsBack = i => () => (TLON ? $("tl-view") : YRON ? $("yr-v") : CELLS.get(i))?.focus({ preventScroll: true });
 $("dsmenu").addEventListener("click", ev => { const b = ev.target.closest("[data-s]"); if (!b || b.getAttribute("aria-disabled") === "true") return; const k = b.dataset.s === "imp" && b.getAttribute("aria-checked") === "true" ? "unimp" : b.dataset.s, i = DS.i, days = DS.days;
   if (k === "hrs") { dsShut(false); return hrPopOpen(i, HR_HELD); }
-  if (k === "nm") { const x = DS.nm[+b.dataset.j]; dsShut(false); return nameFor(x, DS.at, dsBack(i)); }
-  if (k === "sel") { SELMODE = !SELMODE; if (SELMODE) SELD.add(i); else SELD.clear(); dsShut(false); return selDraw(); }
+  if (k === "sel") { SELMODE = !SELMODE; if (SELMODE) { for (const d of days) SELD.add(d); GRP = new Set(); } else SELD.clear(); dsShut(false); return selDraw(); }
   const ask = k === "imp" ? days.filter(d => pickable(d) && impCan(d) && !impEvs(d).length) : [];
-  dsShut(true); selDay = i; HLB = null; dsApply(k, days); SELA = i; LASTI = i; BR = null; if (ask.length) nameFor(impNamed(ask), DS.at, dsBack(i)); });
+  if (k === "clr" && days.length > 1 && !b.dataset.arm) return dsArm(true);
+  dsShut(true); selDay = i; HLB = null; GRP = new Set(days.length > 1 && k !== "clr" ? days : []); dsApply(k, days); SELA = i; LASTI = i; BR = null; if (ask.length) nameFor(impNamed(ask), DS.at, dsBack(i)); });
 $("dsmenu").addEventListener("keydown", ev => { const l = [...$("dsmenu").querySelectorAll("[data-s]")].filter(b => !b.hidden), x = l.indexOf(document.activeElement);
   if (ev.key === "Escape") { ev.preventDefault(); ev.stopPropagation(); dsShut(true); }
   else if (ev.key === "ArrowDown" || ev.key === "ArrowUp") { ev.preventDefault(); l[(x + (ev.key === "ArrowDown" ? 1 : l.length - 1)) % l.length].focus(); } });
 document.addEventListener("pointerdown", ev => { if (!$("dsmenu").contains(ev.target)) dsShut(false); }, true);
 addEventListener("scroll", ev => { if (!$("dsmenu").contains(ev.target)) dsShut(false); }, true);
-document.addEventListener("keydown", ev => { if (ev.key === "Escape" && $("dsmenu").hidden && (SELD.size || SELMODE || SELA !== null)) { SELD.clear(); SELMODE = false; SELA = BR = null; selDraw(); } });   // Escape leaves the selection
-// ---------- PTO-658 (Lief, 12/30/2026): renaming a break, a reminder or a Blackout date, from the calendar, the Timeline or its card ----------
-// One small window for every name (nameEdit), which knows nothing of what it names. Rename in Day Status opens it at the day; the pencil of a card, or a right click on the card, at its title. Rule K12.
+document.addEventListener("keydown", ev => { if (ev.key === "Escape" && $("dsmenu").hidden && (SELD.size || SELMODE || SELA !== null || GRP.size)) { SELD.clear(); SELMODE = false; SELA = BR = null; GRP = new Set(); selDraw(); } });   // Escape leaves the selection
+// ---------- PTO-658 (Lief, 12/30/2026): renaming a break, a reminder or a Blackout date, by the pencil ----------
+// One small window for every name (nameEdit), which knows nothing of what it names. The pencil opens it at the name; no right click does (PTO-668, Lief, 12/30/2026: "Remove it everywhere"). Rule K12.
 // at: an element or a DOMRect; value: the name of its own, or ""; placeholder: the name it has without one, which stands in the field, selected, until there is one; save(name): "" puts that one back; back(): where the focus goes after a key
 const NMED = { o: null, at: null };
 function nameEdit(o) { nameShut(true); const w = $("nmpop"), n = $("nm-in"); NMED.o = o; NMED.at = o.at instanceof Element ? o.at.getBoundingClientRect() : o.at;
@@ -1775,7 +1788,7 @@ $("nmpop").addEventListener("keydown", ev => { if (ev.isComposing) return; if (e
 $("nm-in").addEventListener("blur", () => { if (document.hasFocus()) nameShut(true); });
 document.addEventListener("pointerdown", ev => { if (!$("nmpop").contains(ev.target)) nameShut(true); }, true);
 addEventListener("wheel", ev => { if (!$("nmpop").contains(ev.target)) nameShut(true); }, { passive: true }); addEventListener("resize", () => { if (!NARROW.matches) nameShut(true); });   // a phone's keyboard changes the window's height
-// What can be renamed on day i: { key, kind, when, value, placeholder, max, save }. A new kind of named day joins here, and the menu has its entry
+// What can be renamed: { key, kind, when, value, placeholder, max, save }. A new kind of named day joins here, and gets a pencil
 const nmWhen = (a, b) => a === b ? monDay(a) : rng(a, b, monDay);
 const nmBreak = l => { const x = l[0], z = l[l.length - 1], rec = l.map(s => BRKNAME.get(s.a)).find(q => q?.user); return { key: "k" + x.a, kind: "Break", when: nmWhen(x.a, z.b), value: rec ? rec.name : "", placeholder: cardTitle(x).t, max: 60,
   save: v => { for (const s of l) { const q = BRKNAME.get(s.a); if (q) { q.user = !!v; q.name = v || runTitle(s); } } ptoChanged(); scnKeep(); } }; };
@@ -1783,15 +1796,12 @@ const nmPers = (p, i) => ({ key: "p" + p.id, kind: "Reminder", when: monDay(i), 
   save: v => { p.name = v || $("pers-form").dataset.default; p.named = !!v; for (const [, e] of p.ev) e.n = p.name; filtersChanged(); scnKeep(); } });
 const nmBlk = r => ({ key: "b" + r.a + r.b, kind: "Blackout", when: nmWhen(mandIdx(r.a), mandIdx(r.b)), value: ["Break", "Blackout"].includes(r.name) ? "" : r.name, placeholder: "Blackout", max: 24,
   save: v => { r.name = v || "Blackout"; schedChanged(); scnKeep(); } });
-const nmPre = r => ({ key: "r" + r.a, kind: "Pre-approved PTO", when: nmWhen(r.a, r.b), value: PRENAME.get(r.a) || "", placeholder: PRE_T, max: 40, save: v => { if (v) PRENAME.set(r.a, v); else PRENAME.delete(r.a); ptoChanged(); scnKeep(); } });
-function namesAt(i) { const out = [], p = persAt(i), o = impOwn(i), x = segments().find(s => i >= s.a && i <= s.b), r = S.mand.list.find(r => mandOk(r) && i >= mandIdx(r.a) && i <= mandIdx(r.b)), q = PRE.has(i) && preRuns().find(r => r.days.includes(i));
-  const b = x && nmBreak([x]); if (b && !(p && !b.value && p.named && cardTitle(x).full === p.name) && !(o && !b.value && cardTitle(x).full === o.n)) out.push(b);   // a break that goes by its reminder's name alone, or its Important Day's, has one name to change
-  if (p) out.push(nmPers(p, i)); if (o) out.push(impNamed(impRun(i))); if (r) out.push(nmBlk(r)); if (q) out.push(nmPre(q)); return out; }
 const nameFor = (x, at, back) => nameEdit({ at, title: `Rename ${x.kind}, ${x.when}`, value: x.value, placeholder: x.placeholder, max: x.max, save: x.save, back });
-// A card's pencil, in the space after the title, so that nothing moves: there while the card is pointed at or in focus, always on a touch screen. A right click on the card is the same
+// A card's pencil, in the space after the title, so that nothing moves: there while the card is pointed at or in focus, always on a touch screen.
+const PENCIL = '<svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg>';
 function namePen(card, w, x, name) { const b = document.createElement("button"), go = () => nameFor(x, w.querySelector(".ttl"), () => { const c = [...document.querySelectorAll(".sugs .bk")].find(c => c.dataset.a === card.dataset.a); (c?.querySelector(".pen") || c?.querySelector(".ttl"))?.focus({ preventScroll: true }); });
-  b.type = "button"; b.className = "pen"; b.title = "Rename"; b.setAttribute("aria-label", `Rename ${name}`); b.innerHTML = '<svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg>'; b.addEventListener("click", ev => { ev.stopPropagation(); go(); });
-  w.querySelector(".ttl").after(b); card.addEventListener("contextmenu", ev => { ev.preventDefault(); go(); }); }
+  b.type = "button"; b.className = "pen"; b.title = "Rename"; b.setAttribute("aria-label", `Rename ${name}`); b.innerHTML = PENCIL; b.addEventListener("click", ev => { ev.stopPropagation(); go(); });
+  w.querySelector(".ttl").after(b); }
 // PTO-239 (Lief, chat 71: option 4; chat 102): a press and hold on a name that is cut off in Day details or the Event Catalog shows it whole above it,
 // until the next press or a scroll; the click that ends the hold does not step the event. PTO-177's one-line cut stands.
 { const pop = $("namepop"); let tm = 0, at = null, held = false; const off = () => { clearTimeout(tm); tm = 0; }, shut = () => { pop.hidden = true; };
@@ -1840,14 +1850,16 @@ function renderDetail() {
   const stw = e => ST_WORD(visible(e) ? dispTier(e) : T_OFF, e);
   const tip = e => [e.plF || placeOf(e), e.al ? "Also listed as: " + e.al.join("; ") : ""].filter(Boolean).join(". ");   // PTO-382: the state or region tag left the row for its hover text
   const li = (e, x) => { const ic = iconFor(e), l = linkOf(e), can = e instanceof Ent, mk = CUR !== null && CURD === i && keyOf(e) === CUR;   // PTO-181: the row marked in an Events list
-    return `<li class="t${visible(e) ? dispTier(e) : e.tier ?? 3}${can ? " step" : ""}${mk ? " cur" : ""}"${can ? ` data-ev="${e.id}"` : ""}${tip(e) ? ` title="${esc(tip(e))}"` : ""}><span class="sw" style="--c:var(${TOPC[e.top]})"></span><span class="ic">${ic ? svgIcon(ic) : ""}</span><span class="en"><span class="nm">${esc(e.n)}</span>${srcOnly(e)}${solTag(e)}</span>${e.pers ? "<span></span>" : can ? `<button type="button" class="stw" title="${stTip(stw(e), stepsOf(e))}">${stw(e)}</button>` : `<span class="stw">${stw(e)}</span>`}${l ? extLink(l, e.n) : `<span class="ext"></span>`}</li>`; };   // PTO-381: the mark in a column of its own, right of the pill
+    return `<li class="t${visible(e) ? dispTier(e) : e.tier ?? 3}${can ? " step" : ""}${mk ? " cur" : ""}"${can ? ` data-ev="${e.id}"` : ""}${tip(e) ? ` title="${esc(tip(e))}"` : ""}><span class="sw" style="--c:var(${TOPC[e.top]})"></span><span class="ic">${ic ? svgIcon(ic) : ""}</span><span class="en"><span class="nm">${esc(e.n)}</span>${srcOnly(e)}${solTag(e)}</span>${e.pers ? "<span></span>" : can ? `<button type="button" class="stw" title="${stTip(stw(e), stepsOf(e))}">${stw(e)}</button>` : `<span class="stw">${stw(e)}</span>`}${l ? extLink(l, e.n) : e.pers || can && isOwn(e) ? `<button type="button" class="ext ren" data-ren="${e.pers ? "p" : "i"}" title="Rename" aria-label="Rename ${esc(e.n)}">${PENCIL}</button>` : `<span class="ext"></span>`}</li>`; };   // PTO-381: the mark in a column of its own, right of the pill
   el.innerHTML = `${vis.length || hid.length ? "" : `<p class="pnote">No events on this day.</p>`}${vis.length ? `<ul class="evs">${vis.map(li).join("")}</ul>` : ""}
     ${hid.length ? `${vis.length ? `<hr class="more-cut">` : ""}<h4 class="more-h">Not on Calendar</h4><ul class="evs">${hid.map(li).join("")}</ul>` : ""}`;
   // PTO-174 (Lief, chat 37), PTO-190: a click steps one event: Off, On calendar, Major, Official, Off.
   // PTO-381 (Lief, chat 80; was PTO-261 option 1): a click anywhere on the row steps it, the pill included; the new-tab mark after
   // the name is the one place that opens the outside page, and it does not step.
-  el.querySelectorAll("li.step").forEach(r => r.addEventListener("click", ev => { if (ev.target.closest("a")) return;
+  el.querySelectorAll("li.step").forEach(r => r.addEventListener("click", ev => { if (ev.target.closest("a, .ren")) return;
     stepEv(BY_ID.get(+r.dataset.ev), i => i === selDay); treeDone(); }));
+  // PTO-668: a reminder and an Important day of the user's own are named here too, whatever the Planner's filter hides or a break covers
+  el.querySelectorAll(".ren").forEach((b, x) => b.addEventListener("click", () => nameFor(b.dataset.ren === "p" ? nmPers(persAt(i), i) : impNamed(impRun(i)), b.closest("li"), () => $("detail").querySelectorAll(".ren")[x]?.focus({ preventScroll: true }))));
 }
 
 // ---------- suggestions: ONE engine (PTO-104), an ADDITIVE TWO-SIDED LADDER (PTO-117) ----------
@@ -2948,7 +2960,7 @@ function tlDraw(still) {
 // PTO-553 (Lief, chat 106): a month's name stands in the middle of the part of its month in view (at its left until v2.1.n)
 function tlMoC() { const v = $("tl-view"), a = v.scrollLeft, z = a + v.clientWidth; for (const e of $("tl-c").querySelectorAll(".tlmn")) { const l = e.offsetLeft, r = l + e.offsetWidth, pl = Math.max(0, Math.min(r, a) - l) + "px", pr = Math.max(0, r - Math.max(l, z)) + "px"; if (e.style.paddingLeft !== pl) e.style.paddingLeft = pl; if (e.style.paddingRight !== pr) e.style.paddingRight = pr; } }
 // PTO-437 (Lief, chat 95): the days a PTO Maxxer card offers under the pointer (candDays) are outlined on the plan's line as they are on the calendar; days side by side share one outline, 5px wide at least
-function tlCand() { if (!TLON || !TL.X) return; for (const [q, set] of [[".tlcand", candDays], [".tlsel", new Set([...SELD, ...(HLB ? range(...HLB) : [])])]]) {   // PTO-212: the selection drawn as the candidates are
+function tlCand() { if (!TLON || !TL.X) return; for (const [q, set] of [[".tlcand", candDays], [".tlsel", new Set([...selAll(), ...(HLB ? range(...HLB) : [])])]]) {   // PTO-212: the selection drawn as the candidates are
   const g = document.querySelector(`#tl-c section[data-k="${SCN.cur}"] ${q}`); if (!g) continue; const y = +g.dataset.y, l = [...set].filter(i => i >= TL.a && i <= TL.b).sort((a, b) => a - b), R = [];
   for (const i of l) R.length && R[R.length - 1][1] === i - 1 ? R[R.length - 1][1] = i : R.push([i, i]);
   g.innerHTML = R.map(([a, b]) => { const w = Math.max(5, (b - a + 1) * TL.P), x = (TL.X(a) + TL.X(b + 1) - w) / 2; return `<rect x="${x}" y="${y - 3}" width="${w}" height="${TL_LINE + 6}" rx="3"/>`; }).join(""); } }
@@ -3045,7 +3057,7 @@ function yrDraw() { const ly = tlYears(); if (!ly.includes(YR.y)) YR.y = tlYear(
     for (const x of D.marks.get(i)?.l || []) if (!l.includes(x.n)) l.push(x.n); const b = D.brk.find(x => i >= x.a && i <= x.b); if (b) l.push(b.title); return l.filter(Boolean).join(" · "); };
   let o = ""; for (const mm of ms) { const a = dayIndex(y, mm, 1), b = dayIndex(y, mm + 1, 1); let g = DAYNAMES.map(d => `<b>${d[0]}</b>`).join("") + "<span></span>".repeat(D.y0 > a + 6 - dowOf(a) && D.y0 < b ? 0 : dowOf(a));
     for (let i = D.y0 > a + 6 - dowOf(a) && D.y0 < b ? D.y0 - dowOf(D.y0) : a; i < b; i++) { if (i < D.y0) { g += "<span></span>"; continue; } const k = D.cls.get(i), cl = { p: "pto", e: "pre", h: "legal", l: "leave", o: "off", w: D.wk.has(i) ? "wrk" : D.fr.has(i) ? "part" : "" }[k], m = D.marks.get(i)?.m, t = what(i), d = dateOf(i);
-      g += `<i class="yd ${cl}${(k === "p" || D.fr.has(i)) && D.over(i) ? " ov" : ""}${D.sel(i) ? " str" : ""}${m ? " mk " + m : ""}${isPast(i) ? " past" : ""}${i === TODAY_I ? " today" : ""}${i === YR.f ? " kf" : ""}${HLB && i >= HLB[0] && i <= HLB[1] ? " hl" : ""}${SELD.has(i) || (i === selDay && !SELD.size && !HLB) ? " msel" : ""}" data-i="${i}" title="${esc(`${DAYNAMES[d.getDay()]}, ${monDay(i)}${t ? ": " + t : ""}`)}">${d.getDate()}</i>`; }
+      g += `<i class="yd ${cl}${(k === "p" || D.fr.has(i)) && D.over(i) ? " ov" : ""}${D.sel(i) ? " str" : ""}${m ? " mk " + m : ""}${isPast(i) ? " past" : ""}${i === TODAY_I ? " today" : ""}${i === YR.f ? " kf" : ""}${HLB && i >= HLB[0] && i <= HLB[1] ? " hl" : ""}${inSel(i) || (i === selDay && !SELD.size && GRP.size < 2 && !HLB) ? " msel" : ""}" data-i="${i}" title="${esc(`${DAYNAMES[d.getDay()]}, ${monDay(i)}${t ? ": " + t : ""}`)}">${d.getDate()}</i>`; }
     o += `<section class="yrm" aria-label="${MNAMES[mm]} ${y}"><button type="button" class="yrmt" data-m="${mm}" title="Show ${MNAMES[mm]} on the calendar">${MNAMES[mm]}</button><div class="yrg">${g}</div></section>`; }
   c.innerHTML = o; }
 const yrPick = i => { if (SELD.size) SELD.clear(); dayPick(i, !YS.has(yearOf(i))); if (pickable(i)) LASTI = i; yrSync(); };
@@ -3748,7 +3760,7 @@ $("theme-g").addEventListener("click", ev => { const b = ev.target.closest("butt
     { n: "Country", x: "canada united states international region", a: "Only the United States is available now.", go: () => $("ctbox") },
     { n: "Basic and Advanced", x: "mode simple features settings more hidden", a: "Basic keeps the plan\u2019s core on one screen. Advanced adds Carryover, Accruals, Hours, Shifts, Blackout, Reminders, the Timeline, Events and four Cals.", go: () => $("mtog") },
     { n: "Planner Cards", x: "arrow arrows chevron extend break longer shorter remove filter filters show hide list", a: "Each card is one break. An arrow adds the next workdays to that end; {c} a PTO day to give it back. {C} the Planner tab again to choose which cards show.", adv: 1, go: () => { goPane("max"); return document.querySelector("#sugscroll .bk"); } },
-    { n: "Rename", x: "name title change edit break reminder blackout label call", a: "{R} a day on the calendar or the Timeline and choose Rename, or use the pencil on a card. Clear the name to get the first one back.", adv: 1, go: () => { goPane("max"); return document.querySelector("#sugscroll .bk:has(.pen)") || document.querySelector("#sugscroll .bk"); } },
+    { n: "Rename", x: "name title change edit break reminder blackout label call", a: "Use the pencil beside the name, on its card in the Planner. Day Details has one too for a reminder or an Important Day of your own. Clear the name to get the first one back.", adv: 1, go: () => { goPane("max"); return document.querySelector("#sugscroll .bk:has(.pen)") || document.querySelector("#sugscroll .bk"); } },
     { n: "Events", x: "find search day observance festival diwali moon sports", a: "Find any day by name, and put it on your calendar.", adv: 1, go: () => { goPane("events"); return $("q").closest(".search"); } },
     { n: "Important Dates", x: "important date name names title break religious religion faith holiday jewish christian islamic hindu canada mexico country group", a: "An Important date names the break it falls in. It uses no PTO and adds no card. Set one in Events, or a whole group with the button beside its name; or {r} its day.", adv: 1, go: () => { goPane("events"); $("p-cats").open = true; if (!OPEN.has("relig")) $("cat-relig").click(); return $("cat-relig").closest(".node"); } },
     { n: "Calendar", x: "month day pick add use pto manual hand edit change vacation company holiday approved booked", a: "{C} a workday to use PTO on it, and again to give it back. {R} a day for more, such as a reminder or a company holiday.", go: () => { calTo(); return document.querySelector("#year .month") || $("year"); } },
@@ -4168,7 +4180,7 @@ function startOld(sd, num, hu) {
   S.bal[y] = had - gr * past >= 0 ? { grant: r2(gr), carry: r2(had - gr * past) } : { grant: r2(had + to), carry: null };
 }
 function applyScenario(d, stay) {   // stay: the view keeps its place (a start date is brought into view otherwise)
-  GIVEN.clear(); scnApply(d); impPlan(); AUTOUNDO = null; SELA = BR = null;
+  GIVEN.clear(); scnApply(d); impPlan(); AUTOUNDO = null; SELA = BR = null; GRP = new Set();
   candDays = new Set();
   viewYears(ST !== null ? rngFrom() : [...YS]); selDay = homeDay(); PGL.clear(); KEEP.clear(); prune(); renderStart(); renderSchedule(); ptoChanged(); filtersChanged(); if (!stay) requestAnimationFrame(startShow);
 }
