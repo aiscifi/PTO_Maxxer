@@ -446,7 +446,7 @@ function renderMeter() {
   const B = balance(), live = pyOn(), many = live.length > 1; $("p-days").classList.toggle("yrs", many); $("strip").style.setProperty("--rows", Math.max(1, live.length)); $("p-days").style.setProperty("--yw", S.renew ? "52px" : "36px"); const anyC = live.some(y => carryOf(y) > 0);   // PTO-260 (Lief, chat 95): a row a year, led by its year, the words once under the last; the settings row is as tall as they need
   for (const y of PYS) $("mg" + y).classList.toggle("gone", !live.includes(y));
   for (const y of live) { const b = B[y]; for (const e of [$("mg" + y), $("cg" + y)]) e.classList.toggle("last", y === live[live.length - 1]); $("myr" + y).textContent = pyName(y); $("myr" + y).hidden = !many;   // PTO-184; PTO-272: in the PTO Days panel, a group per year shown
-    $("myr" + y).title = `PTO for ${S.renew ? idxShow(pyA(y)) + " to " + idxShow(pyB(y) - 1) : y}. Type Available in its box, Carryover in the line below.`;
+    $("myr" + y).title = `PTO for ${S.renew ? idxShow(pyA(y)) + " to " + idxShow(pyB(y) - 1) : y}`;
     $("used" + y).textContent = bal(b.used + b.pre);   // PTO-153: pre-approved days count as selected
     $("used" + y).parentNode.title = b.pre ? `${balAmt(b.used)} in this request and ${balAmt(b.pre)} pre-approved` : ""; $("left" + y).classList.toggle("over", b.left < 0);
     // PTO-622 (Lief, 12/28/2026): Remaining says when it comes from a prorated year: a half-filled circle before the figure, both in the switch's blue; the hover gives the share
@@ -579,7 +579,7 @@ function foldFit() { if (foldFit.q) return; foldFit.q = requestAnimationFrame(()
   st.classList.remove("mea", "now"); if (document.querySelector(".folds3 > details[open]")) placeDrops(); }); }
 function renderUse() { const B = balance(), ys = pyOn(), act = document.activeElement, co = carryOn(), acc = S.pin.mode === "accrued";
   for (const y of PYS) { const i = $("ub-in" + y); $("cg" + y).hidden = !ys.includes(y); if (act !== i) { i.value = useShow(useBy()); i.removeAttribute("aria-invalid"); }
-    i.title = "The last day to use your carryover, the same date each year. PTO on or before it uses the carryover first. Clear the box to go back to " + useShow(useDef()) + "."; }
+    i.title = "The last day to use your carryover, each year. Clear it for " + useShow(useDef()) + "."; }
   for (const y of ys) { const b = B[y], c = carryOf(y); $("cyr" + y).hidden = ys.length < 2; $("cyr" + y).textContent = pyName(y); $("cg" + y).children[1].textContent = inHand(y) ? "In Hand" : "Carryover";
     const dt = b.day !== null && b.exp > 0; $("cu" + y).innerHTML = (loseAmt(b) ? CLK : "") + bal(dt ? RN(b.exp - b.lost) : Math.min(c, RN(b.used + b.pre))) + (c > 0 ? ` <span class="of">of ${bal(c)}</span>` : "");   // PTO draws on the carryover first
     $("cub" + y).title = dt ? `${y} carryover: ${useSays(y, b)}` : `PTO uses the ${y} carryover first`; }
@@ -607,7 +607,7 @@ function renderInputs() {
   $("acr-raterow").hidden = false; for (const y of PYS) $("acr-ratel" + y).hidden = !live.includes(y);
   for (const y of live) { const ri = $(rateId(y)); $("acr-rl" + y).textContent = `${pyName(y)} Rate`; if (act === ri) continue;
     ri.value = String(Math.round(rate(y) * (S.hrs.on ? dayLen() : 1) * 1000) / 1000); ri.removeAttribute("aria-invalid"); ri.setAttribute("aria-label", `Accrual rate for ${pyName(y)}, ${S.hrs.on ? "hours" : "days"} on each payday` + (RR[y].off ? ", higher because none accrues in Blackout" : ""));
-    ri.title = `${S.hrs.on ? "Hours" : "Days"} earned on each payday in ${pyName(y)}, worked out from Available above. Type your own rate to set them.`; }
+    ri.title = `${S.hrs.on ? "Hours" : "Days"} earned on each payday in ${pyName(y)}. Type your own rate to change it`; }
   // PTO-443 (Lief, chat 93): the words beside a rate that Blackout Dates raise
   { const un = S.hrs.on ? dayLen() : 1, r3 = v => Math.round(v * un * 1000) / 1000;
     for (const y of live) { const m = $("acr-sus" + y); m.hidden = !RR[y].off; m.textContent = RR[y].off ? "Blackout accrues no PTO" : ""; m.title = RR[y].off ? `No PTO accrues on the ${plural(RR[y].off, "workday")} of your Blackout in ${pyName(y)} that use no PTO, so the other paydays bring ${r3(rate(y))} each in place of ${r3(rate(y, RR[y].n))} and the year still brings all of it. A pay period partly blacked out brings its share.` : ""; } }
@@ -851,7 +851,7 @@ function renderSchedule() {
   let lastY = null, cur = null;
   // PTO-290 (Lief, chat 63): each year's list is a fold, as Other Shifts, closed until opened; it stays as left across redraws
   const head = y => { if (y !== lastY) { const f = document.createElement("details"), s = document.createElement("summary"), t = document.createElement("span");
-    f.className = "fold lfold"; f.open = LOPEN.has(y); s.className = "divlab"; s.title = `Click to show or hide the ${y} holidays`; t.className = "fs"; t.id = "hl-l" + y;   // PTO-291 (Lief, chat 63); PTO-403 (Lief, chat 87): Holiday List (Holidays until v2.0.o); Holidays again, [year] Holidays [status], from PTO-468 (Lief, chat 96)
+    f.className = "fold lfold"; f.open = LOPEN.has(y); s.className = "divlab"; s.title = `The ${y} holidays you are off for. Open it to change single days`; t.className = "fs"; t.id = "hl-l" + y;   // PTO-291 (Lief, chat 63); PTO-403 (Lief, chat 87): Holiday List (Holidays until v2.0.o); Holidays again, [year] Holidays [status], from PTO-468 (Lief, chat 96)
     const dp = document.createElement("div"); dp.className = "drop";   // PTO-388 (Lief, chat 84): the rows drop under the Employer Holidays box
     s.append(t); f.append(s, dp); f.addEventListener("toggle", () => { if (f.open) { LOPEN.add(y); if (lg.classList.contains("folds3")) for (const o of lg.children) if (o !== f && o.open) o.open = false; } else LOPEN.delete(y); }); lg.appendChild(f); cur = dp; lastY = y; } };
   // PTO-190 (Lief, chat 40): an event made Official is listed here with the holidays, in date order. Unticking it steps it down
@@ -2024,7 +2024,7 @@ function breakCard(x, segs, B, y) {
   if (p.length) n1.title = `${boost(runs.reduce((n, [a, b]) => n + b - a + 1, 0), p.length + un.reduce((n, i) => n + dayFrac(i), 0))} boost`;
   // The band: who put the card there and why: a holiday, a reminder, Auto Maxxer, or the user. A reminder's card stays the reminder's with PTO on its day or by the arrows, and is the user's once a day is taken by hand
   const pers = D.some(i => at(i).some(e => e.pers)), kOf = i => HOLD.get(i)?.k, remP = pers && p.every(i => kOf(i) === "r" || kOf(i) === "c") && (p.some(i => kOf(i) === "r") || !D.some(holAt)), [bw, bt] = nA ? [nA === p.length ? "Added by Auto Maxxer" : `${nA} of ${p.length} PTO Days by Auto Maxxer`, `Auto Maxxer placed ${nA === p.length ? "every PTO day" : `${nA} of the ${p.length} PTO days`} of this break: the days with a bolt`]
-    : p.length ? remP ? ["Your Reminder", `Here for your reminder, with ${plural(p.length, "PTO day")}`] : ["Added by You", "You placed the PTO days of this break"] : hol ? ["Company Holiday", "Here by default: a holiday you are off for already. The arrows add PTO to it"]
+    : p.length ? remP ? ["Your Reminder", `Here for your reminder, with ${plural(p.length, "PTO day")}`] : ["Added by You", "You placed the PTO days of this break"] : hol ? ["Company Holiday", "A holiday you are off for already. The arrows add PTO to it"]
     : src ? ["Important Date", "Here for an important date. The arrows add PTO to it"]
     : pers ? ["Your Reminder", "Here for your reminder. The arrows add PTO to it"] : act.length ? ["Added by You", "Here for a day you picked"] : ["Not Taken", "Days you gave back. Click one to use PTO on it again"];
   const w0 = el("div", "bkw"), wb = el("b", nA ? "aut" : "", bw); w0.title = bt; w0.append(wb); const kd = { "Company Holiday": "free", "Your Reminder": "rem", "Added by You": "own" }[bw]; if (kd) card.classList.add(kd);
@@ -2376,9 +2376,9 @@ function autoPlan(next) { clearTimeout(AUTOT);
 function buildAuto() {
   const st = $("au-strat"), n = $("au-ns");
   for (const [k, label] of [...AUTO_K].sort((p, q) => (q[0] === "bal") - (p[0] === "bal"))) { const b = document.createElement("button"); b.type = "button"; b.dataset.k = k; b.textContent = label;   // PTO-643 (Lief, 12/28/2026): in Basic Balanced is first, the rest shortest first
-    const [lo, hi] = META.auto.bands[k] || [], rest = "; days left over go to long weekends";   // the bands of days off, settings.tsv (PTO-410, Lief, 12/28/2026)
+    const [lo, hi] = META.auto.bands[k] || [], rest = ", then long weekends";   // the bands of days off, settings.tsv (PTO-410, Lief, 12/28/2026)
     b.title = k === "bal" ? "About half your days in weeks, the rest in long weekends" : k === "long" ? `Breaks of ${lo} to ${hi} days off, at the holidays first` : k === "week" ? `Breaks of ${lo} to ${hi} days off first${rest}`
-      : k === "two" ? `Breaks of ${lo} to ${hi} days off first, then weeks${rest}` : `Breaks of ${lo} or more days off first, then shorter ones${rest}`;
+      : k === "two" ? `Breaks of ${lo} to ${hi} days off first, then weeks and long weekends` : `Breaks of ${lo} or more days off first, then shorter ones`;
     b.dataset.t = b.title; b.addEventListener("click", ev => { const p = ev.currentTarget; p.blur();
       if (p.getAttribute("aria-pressed") === "true") { autoUndo(); return; }   // PTO-284 (Lief, chat 62): deselecting the picked pill is Reset
       autoGo(k); }); st.appendChild(b); }   // PTO-278 (Lief, chat 61): a pill runs Auto-plan
@@ -2432,15 +2432,15 @@ function autoFit() { for (const r of document.querySelectorAll("#au-th .thr:not(
     const both = at && at[0] !== null; l.style.visibility = both ? "" : "hidden"; l.style.left = (both ? at[0] : 18) + "px"; v.style.left = (at ? at[1] : W - 18 - vw) + "px"; } }
 function renderAuto() {
   const has = autoHas(), A = S.auto, name = AUTO_K.find(x => x[0] === A.s)[1];   // PTO-278: a pill shows picked, and Reset is live, only while Auto-plan days are in the plan
-  for (const b of $("au-strat").children) { const on = has && b.dataset.k === A.k; b.setAttribute("aria-pressed", on); b.title = b.dataset.t + (on ? ". Click again to remove the days Auto Maxxer placed" : ". Click to plan"); }
-  const sr = $("au-s"), at = AUTO_SL.indexOf(A.s); sr.value = at; sr.parentNode.style.setProperty("--fr", at / (AUTO_SL.length - 1)); sr.title = $("au-strat").querySelector(`[data-k="${A.s}"]`).dataset.t; sr.setAttribute("aria-valuetext", name); $("au-sv").textContent = name; sr.title = `Drag left for shorter breaks, right for longer. ${name}: ${sr.title}`;
+  for (const b of $("au-strat").children) { const on = has && b.dataset.k === A.k; b.setAttribute("aria-pressed", on); b.title = b.dataset.t + (on ? ". Click again to remove its days" : ". Click to plan"); }
+  const sr = $("au-s"), at = AUTO_SL.indexOf(A.s); sr.value = at; sr.parentNode.style.setProperty("--fr", at / (AUTO_SL.length - 1)); sr.title = $("au-strat").querySelector(`[data-k="${A.s}"]`).dataset.t; sr.setAttribute("aria-valuetext", name); $("au-sv").textContent = name; sr.title = `${name}: ${sr.title}`;
   frameShow();
   const live = pyOn(); let can = false;
   for (const y of PYS) { const on = live.includes(y); $("au-nl" + y).hidden = !on; if (!on) continue;
     const ri = $("au-n" + y), mx = aunMax(y), n = A.n[y], [au, own] = aunHeld(y), v = n === null ? mx : Math.min(n, mx); ri.max = mx; ri.disabled = mx === 0; ri.value = v; if (v) can = true;
     ri.parentNode.style.setProperty("--fr", mx ? v / mx : 0); ri.parentNode.classList.toggle("nil", !v); $("au-nl" + y).classList.toggle("off", ri.disabled);
     $("au-nh" + y).textContent = live.length > 1 ? `Days in ${pyName(y)}` : "Days to Use"; $("au-nt" + y).textContent = !mx ? "None Left" : !v ? "None" : v === mx ? own && au && au >= mx ? `${bal(au)} Auto, ${bal(own)} Yours` : `All ${bal(mx)}` : `${bal(v)} of ${bal(mx)}`;
-    ri.title = `Drag to set how many PTO days Auto Maxxer may use. ${n === null ? `Now all the days left in ${pyName(y)}${own ? `, past the ${bal(own)} you placed yourself` : ""}` : `Now ${bal(v)} of ${balAmt(mx)} in ${pyName(y)}`}`; ri.setAttribute("aria-label", `PTO days for Auto Maxxer to use in ${pyName(y)}`); ri.setAttribute("aria-valuetext", v === mx ? "All" : balAmt(v)); }
+    ri.title = `PTO days Auto Maxxer may use. ${n === null ? `Now all the days left in ${pyName(y)}${own ? `, past the ${bal(own)} you placed yourself` : ""}` : `Now ${bal(v)} of ${balAmt(mx)} in ${pyName(y)}`}`; ri.setAttribute("aria-label", `PTO days for Auto Maxxer to use in ${pyName(y)}`); ri.setAttribute("aria-valuetext", v === mx ? "All" : balAmt(v)); }
   autoFit();
   const b = $("aureset"), more = AUTOSEEN.l.length > 0, gen = !has && !BASIC; b.textContent = gen ? "Generate" : "Regenerate"; b.classList.toggle("go", gen); b.disabled = !has && (BASIC || !can); $("auclr").disabled = !has; $("auclr").title = has ? "Remove the PTO days Auto Maxxer placed. Yours stay" : "Auto Maxxer has placed no days";
   b.title = has ? `Place your PTO days another way: ${name}. The days you picked stay` : !can ? "No PTO days to place" : BASIC ? "Pick a strategy first. This then gives another version of it" : more ? `Place your PTO days another way: ${name}` : `Place your PTO days: ${name}`;
@@ -2744,7 +2744,7 @@ const tlLeft = (D, i) => D.AC.at.get(i)?.v ?? 0;
 const tlU = (D, v) => (D.hrs ? "Hour" : "Day") + (v === "1" ? "" : "s");
 const tlYr = (D, i) => { const l = [...D.yrs.values()]; return l.findLast(q => q.a <= i) || l[0]; };   // the year whose figures a day reads
 const tlFig = (D, i = D.y0) => { const q = tlYr(D, i), a = D.show(q.tot), b = D.show(q.used), c = D.show(q.rem), n = q.n; return (D.yrs.size > 1 ? `<span class="st yy"><span class="n">${q.nm}</span></span>` : "") + tlSt(a, `${tlU(D, a)} Available`) + tlSt(b, `${tlU(D, b)} Used`) + tlSt(c, `${tlU(D, c)} Remaining`, q.rem < 0 ? "ov" : "") + tlSt(n, n === 1 ? "Break" : "Breaks"); };
-const tlTip = (D, i) => { const q = tlYr(D, i); return `${q.nm}: ${plural(q.off, "day")} off in breaks${q.pto ? `, ${boost(q.off, q.pto)} boost` : ""}; ${plural(q.free, "long weekend")} with no PTO. Available less Used is Remaining, as in PTO Balance.`; };
+const tlTip = (D, i) => { const q = tlYr(D, i); return `${q.nm}: ${plural(q.off, "day")} off in breaks${q.pto ? `, ${boost(q.off, q.pto)} boost` : ""}; ${plural(q.free, "long weekend")} with no PTO`; };
 const tlFy = i => TL.Ds.map(D => tlYr(D, i).y).join();
 const tlBand = (D, j, many, vw) => { const tip = tlTip(D, TL.r);
   return `<div class="tlp"${j ? "" : ' id="tl-p"'} style="width:${vw}px;top:0">` + (many ? `<button type="button" class="nm" title="Show ${esc(D.name)} alone, to change it">${esc(D.name)}</button>` : `<span class="nm">${esc(D.name)}</span>`) + `<div class="tls"${j ? "" : ' id="tl-sum"'} title="${esc(tip)}">`
@@ -3668,7 +3668,7 @@ document.addEventListener("click", ev => { if (startPend && Date.now() - startPe
 // PTO-340 (Lief, chat 95): Prorate PTO, and the day PTO renews, under the ranges. The menu stays open: the line under the box says what it comes to
 function renderPro() { const c = $("pro-c"), y = proY(), r = $("rn-in"), f = $("pro-row"), off = ST === null; $("pro-w").hidden = isAcc(); c.setAttribute("aria-checked", !!S.pro); if (f.hidden !== off) { f.hidden = off; if (off) f.open = false; foldFit(); }
   $("pro-s").textContent = S.pro && y !== null ? `${balAmt(grantOf(y))} of ${bal(balIn(y, "grant"))} in ${pyName(y)}` : "A part-year share of Available";
-  c.dataset.tip = "For PTO that starts part way through the year. Available is a whole year\u2019s PTO; the year your range starts in gets the share that is left of it." + (y === null ? "" : ` Now ${balAmt(grantOf(y))} of ${bal(balIn(y, "grant"))}, from ${idxShow(proI())}.`);
+  c.dataset.tip = "For a year you join partway: you get that part of a full year\u2019s PTO." + (y === null ? "" : ` Now ${balAmt(grantOf(y))} of ${bal(balIn(y, "grant"))}, from ${idxShow(proI())}.`);
   if (document.activeElement !== r) { r.value = useShow(renewAt()); r.removeAttribute("aria-invalid"); r.title = ""; } }
 $("pro-c").addEventListener("click", () => { S.pro = S.pro ? null : isoOf(Math.max(0, TODAY_I)); ptoChanged(); });   // PTO-622 (Lief, 12/27/2026): a switch in PTO Year, a submenu of PTO Balance; a pill in a row of the box from v2.1.51
 { const i = $("rn-in"); mdOn(i);
@@ -3764,7 +3764,7 @@ function renderPre() { const bo = S.mand.list.length > 0 || PRE.size > 0; foldSa
     b.title = on ? "Uses PTO days. Click for time off that costs no PTO" : "Costs no PTO. Click to count its workdays as PTO"; b.setAttribute("aria-label", `${what}: ${on ? "uses PTO days" : "costs no PTO"}. Change`); return b; };
   // PTO-646: Off or Working, No PTO, one box in two halves (PTO-464). set(w) is called where the half pressed is not the one in use. Working takes no PTO, so the PTO pill is greyed.
   const kind = (w, what, P, set) => { const g = document.createElement("span"); g.className = "ontog"; g.setAttribute("role", "group"); g.setAttribute("aria-label", `${what}: are you off or working`);
-    for (const [v, t, tip] of [[false, "Off", "You are off on these dates, and they can be part of a break"], [true, "Working, No PTO", "You work on these dates: PTO accrues as usual, but neither you nor Auto Maxxer can use it on them"]]) {
+    for (const [v, t, tip] of [[false, "Off", "You are off on these dates, and they can be part of a break"], [true, "Working, No PTO", "You work on these dates, and no PTO can be used on them"]]) {
       const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.title = tip; b.setAttribute("aria-pressed", v === w); b.addEventListener("click", () => { if (v !== w) set(v); }); g.append(b); }
     if (w) { P.disabled = true; P.title = "No PTO can be used on dates you work in Blackout"; P.setAttribute("aria-label", `${what}: no PTO can be used`); } return g; };
   const wName = (n, w) => w && n === "Break" ? "Blackout" : !w && n === "Blackout" ? "Break" : n;   // a row with no name of its own
@@ -4080,7 +4080,7 @@ const scnMany = () => SCN.on.size > 1 && (TLON || !YRON);   // PTO-592 (Lief, ch
 
 function scnMulti() {
   if (YRON && SCN.on.size > 1) setYr(false);   // PTO-597 (Lief, chat 114): 12 months is for one option; several take the months as they were
-  const m = scnMany(), was = document.body.classList.contains("multi"), t = `${["", "", "Two", "Three", "Four"][SCN.on.size] || ""} Cals are on, so what belongs to one Cal is off here. Select a Cal\u2019s name ${TLON ? "in the Timeline" : "above the months"} to show it alone.`;
+  const m = scnMany(), was = document.body.classList.contains("multi"), t = `Off while ${["", "", "two", "three", "four"][SCN.on.size] || ""} Cals are on. Select a Cal\u2019s name ${TLON ? "in the Timeline" : "above the months"} to show it alone.`;
   document.body.classList.toggle("multi", m); for (const e of [...$("strip").children, ...$("lpane").querySelectorAll(":scope > .skip, :scope > .pane[data-p='max'] > :not(#p-max), #p-max > :not(#views)")]) e.inert = m;   // PTO-470: the views stay live, the way out of the Timeline. PTO-483 (Lief, chat 97): so does the Events tab; a step there is the plan the page works on
   $("multi-p").hidden = !m; $("multi-p").textContent = m ? t : ""; for (const id of ["strip", "p-max"]) if (m) $(id).title = t; else $(id).removeAttribute("title");   // PTO-597 (Lief, chat 114): the left pane says it on a hover, as the settings row (a box over its cards until v2.1.43)
   
@@ -4229,49 +4229,42 @@ prune(); buildYear(); viewYears(rngLoad()); buildPkg(); buildInputs(); buildAuto
 scnInit();
 { let m = null; try { m = localStorage.getItem(MODE_KEY); } catch (e) {} setMode(m !== "adv", false); requestAnimationFrame(sdots); }   // PTO-434 (Lief, chat 94): Basic on a first visit, then the mode last picked here
 if (NARROW.matches) goPane("cal", true);   // PTO-348 (Lief, chat 76): a phone opens on the Calendar pane (on PTO Maxxer until v1.0.b, PTO-114); from 901px the page opens on PTO Maxxer as before
-// PTO-642 (Lief, 12/28/2026): every hover text of the page is drawn here, in #hovtip, so that one rule places it: it stands clear of the controls. The browser
-// draws a title at the pointer, on whatever is there, and takes no direction; so a title is held back while the pointer is on its element and put back after.
-// The place: beside the control where that covers no control; else beside its box (TIPBOX), at the nearest side, where it covers none of the box's own. Only a day where
-// that is over 200px away (a day in the middle of one large month) may it cover some of the box, as few as it can.
-// PTO-396 (Lief, chat 87): a box's title says what to do there, after 250ms (400 for the rest); a press, a key, a scroll or leaving hides it.
-const TIPBOX = ".menu, .mpane, .rmenu, .win, [role=dialog], .sumpop, .hrpop, .clist, .strip > .panel, .bk, .month, .yrm, .panel, .optbar, .ltabs, .mast";
-const TIPCTL = "button, input, select, textarea, a[href], summary, [role=switch], [role=slider], label.st, .pkgs label, .yd";
-function tipPlace(el, w, h, at) {   // where a tip of w by h stands for el, the pointer at `at`: { x, y, d: how far off }
-  const G = 6, M = 8, R = q => q.getBoundingClientRect(), e0 = R(el), near1 = (a, b, v) => b - a > 320 && v !== undefined ? [Math.max(a, v - 20), Math.min(b, v + 20)] : [a, b], [rl, rr] = near1(e0.left, e0.right, at?.x), [rt, rb] = near1(e0.top, e0.bottom, at?.y);
-  const r = { left: rl, right: rr, top: rt, bottom: rb };   // of a wide or a tall element, the part by the pointer
-  const bx = el.closest(TIPBOX), W = innerWidth, H = innerHeight;
-  const ctl = []; for (const c of document.querySelectorAll(TIPCTL)) { const q = R(c); if (!q.width || q.bottom <= 0 || q.top >= H || q.right <= 0 || q.left >= W) continue;
-    ctl.push([q, c === el || !!bx && c.closest(TIPBOX) === bx, c]); }
+// PTO-642 (Lief, 12/28 and 12/29/2026): every hover text of the page is drawn here, in #hovtip, so that one rule places it. The browser draws a title at the pointer, on
+// whatever is there, and takes no direction; so a title is held back while the pointer is on its element and put back after.
+// The rule: it touches what is pointed at (TIPGAP away), never lies over it, and is never further than TIPFAR from the pointer. Of the places that do so it takes the one that
+// covers the least of the other controls, those of its own box (TIPBOX) counted three times, under before over before beside. The pointer passes through it to what it covers, and it goes at once.
+// PTO-396 (Lief, chat 87): a box's title says what to do there, after 250ms (400 for the rest); a press, a key (Escape too), a scroll or leaving hides it.
+const TIPCTL = "button, input, select, textarea, a[href], summary, [role=switch], [role=slider], label.st, .pkgs label, .yd", TIPGAP = 6, TIPFAR = 90, TIPBOX = ".menu, .mpane, .rmenu, .win, [role=dialog], .sumpop, .hrpop, .strip > .panel, .bk, .panel, .optbar, .ltabs, .mast";
+function tipPlace(el, w, h, at) {   // where a tip of w by h stands for el, the pointer at `at`: [x, y]
+  const G = TIPGAP, M = 8, W = innerWidth, H = innerHeight, R = q => q.getBoundingClientRect(), r = R(el), cl = (v, a, b) => Math.max(a, Math.min(v, b)), p = at && at.x >= r.left && at.x <= r.right && at.y >= r.top && at.y <= r.bottom ? at : { x: (r.left + r.right) / 2, y: (r.top + r.bottom) / 2 };   // the keyboard has no pointer: the middle
+  const far = el.matches("[role=menuitem]") ? 130 : TIPFAR;   // a menu's row has its text beside the menu, so the next row stays in sight
+  const xs = [r.left, p.x - w / 2, r.right - w].map(x => cl(x, p.x - w + 12, p.x - 12)).map(x => cl(x, M, W - w - M)), ys = [r.top, p.y - h / 2, r.bottom - h].map(y => cl(y, p.y - h + 8, p.y - 8)).map(y => cl(y, M, H - h - M)), out = [];   // along the element, but always beside the pointer
+  if (r.bottom - p.y <= TIPFAR && r.bottom + G + h <= H - M) for (const x of xs) out.push([x, r.bottom + G, 0]);
+  if (p.y - r.top <= TIPFAR && r.top - G - h >= M) for (const x of xs) out.push([x, r.top - G - h, 1]);
+  if (r.right - p.x <= far && r.right + G + w <= W - M) for (const y of ys) out.push([r.right + G, y, 2]);
+  if (p.x - r.left <= far && r.left - G - w >= M) for (const y of ys) out.push([r.left - G - w, y, 2]);
+  if (!out.length) return [cl(p.x + 4, M, W - w - M), p.y + 20 + h <= H - M ? p.y + 20 : Math.max(M, p.y - 12 - h)];   // something larger than TIPFAR every way: by the pointer
   const seen = new Map(), shown = (q, c) => { if (!seen.has(c)) { const t = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2); seen.set(c, !!t && (c === t || c.contains(t) || t.contains(c))); } return seen.get(c); };   // not under a menu or scrolled out of its pane
-  let box = null; if (bx && bx !== el) { const q = [bx, ...bx.querySelectorAll(".drop")].map(R).filter(q => q.width); box = { left: Math.min(...q.map(q => q.left)), right: Math.max(...q.map(q => q.right)), top: Math.min(...q.map(q => q.top)), bottom: Math.max(...q.map(q => q.bottom)) }; }   // a box with its open submenu
-  const cl = (v, m) => Math.max(M, Math.min(v, m)), fit = (x, y) => x >= M && y >= M && x + w <= W - M && y + h <= H - M;
-  const near = q => [[cl(q.left, W - w - M), q.bottom + G], [cl(q.right - w, W - w - M), q.bottom + G], [cl(q.left, W - w - M), q.top - G - h], [cl(q.right - w, W - w - M), q.top - G - h],
-    [q.right + G, cl(q.top, H - h - M)], [q.left - G - w, cl(q.top, H - h - M)]];
-  const cost = ([x, y]) => { let own = 0, all = 0; for (const [q, mine, c] of ctl) { const o = Math.max(0, Math.min(x + w, q.right) - Math.max(x, q.left)) * Math.max(0, Math.min(y + h, q.bottom) - Math.max(y, q.top)); if (o > 0 && shown(q, c)) { all += o; if (mine) own += o; } }
-    const dx = Math.max(0, x - r.right, r.left - x - w), dy = Math.max(0, y - r.bottom, r.top - y - h); const g = Math.hypot(dx, dy); return [own, all, g + (y >= r.bottom ? 0 : 100), g]; };   // under is the usual side: another has to be 100px nearer
-  const at1 = near(r).filter(([x, y], k) => fit(x, y) && !(k > 3 && box && (k === 4 ? x < box.right && x + w > box.right : x < box.left && x + w > box.left))), free = at1.find(p => !cost(p)[1]);   // not across the edge of its box
-  if (free) return { x: free[0], y: free[1], d: cost(free)[3] };
-  // beside the box, level with the control: under it, over it, at its right, at its left
-  const at2 = box ? [[cl(r.left, W - w - M), box.bottom + G], [cl(r.left, W - w - M), box.top - G - h], [box.right + G, cl(r.top, H - h - M)], [box.left - G - w, cl(r.top, H - h - M)]].filter(p => fit(...p)) : [];
-  let best = null, bc = Infinity, bd = 0; for (const p of [...at2, ...at1]) { const [own, all, d, g] = cost(p), c = (own && (el.matches(".day") ? 20000 : 200000)) + own * .2 + all * .3 + d * 100; if (c < bc) { bc = c; best = p; bd = g; } }
-  return best ? { x: best[0], y: best[1], d: bd } : { x: cl(r.left, W - w - M), y: cl(r.bottom + G, H - h - M) }; }
+  const ctl = [...document.querySelectorAll(TIPCTL)].filter(c => c !== el && !c.contains(el)).map(c => [R(c), c]).filter(([q]) => q.width && q.right > r.left - w - G && q.left < r.right + w + G && q.bottom > r.top - h - G && q.top < r.bottom + h + G);
+  const bx = el.closest(TIPBOX); let best = null, bc = Infinity; for (const [x, y, side] of out) { let c = [0, 800, 3000][side] + 12 * Math.max(0, r.left - x - (side === 2 ? w : 0)) + 40 * Math.hypot(Math.max(0, x - p.x, p.x - x - w), Math.max(0, y - p.y, p.y - y - h)); for (const [q, e] of ctl) { const o = Math.max(0, Math.min(x + w, q.right) - Math.max(x, q.left)) * Math.max(0, Math.min(y + h, q.bottom) - Math.max(y, q.top)); if (o > 0 && shown(q, e)) c += bx?.contains(e) ? 3 * o : o; } if (c < bc) { bc = c; best = [x, y]; } }
+  return best; }
 { const tip = document.createElement("div"); tip.id = "hovtip"; tip.setAttribute("role", "tooltip"); tip.hidden = true; document.body.appendChild(tip);
   let tm = 0, cur = null, held = null, still = false, at;   // cur: the element under the pointer that has a hover; held: its title, while it is kept from the browser; still: pressed, so nothing more until the pointer leaves it
-  const hide = () => { clearTimeout(tm); tm = 0; tip.hidden = true; document.querySelector(".tipped")?.classList.remove("tipped"); };
+  const hide = () => { clearTimeout(tm); tm = 0; tip.hidden = true; };
   const watch = new MutationObserver(() => { if (cur && cur.getAttribute("title")) { hold(); if (!tip.hidden) draw(cur); } else if (cur && held !== null && !cur.hasAttribute("title")) { held = null; hide(); } });   // the page writes a new title, or takes it away, under the pointer
   const hold = () => { held = cur.getAttribute("title"); if (held) cur.setAttribute("title", ""); else held = null; };
   const drop = () => { hide(); watch.disconnect(); if (cur && held !== null && cur.getAttribute("title") === "") cur.setAttribute("title", held); cur = held = null; still = false; };
   const many = el => CAL_MP && el.matches("#year .day") && !el._ghost;
-  const draw = el => { const t = many(el) ? calTip(+el.dataset.i) : null, own = BASIC && el.dataset.tipb || el.dataset.tip; tip.className = t ? "cal" : ""; if (!t && !own && !held) return hide();
+  const draw = el => { const t = many(el) ? calTip(+el.dataset.i) : null, own = el.dataset.tip; tip.className = t ? "cal" : ""; if (!t && !own && !held) return hide();
     if (t) tip.replaceChildren(t.head.join("\n"), ...t.rows.map(r => { const s = document.createElement("span"); s.textContent = "\n" + r.t; if (r.sh) s.className = "sh"; return s; }));   // PTO-592 (Lief, chat 113): a plan short reads red
     else if (own) tip.replaceChildren(...own.split("_").map((x, k) => { if (!(k % 2)) return x; const u = document.createElement("u"); u.textContent = x; return u; }));   // PTO-396 (Lief, chat 87): _word_ is underlined
     else tip.textContent = held.trim();
-    document.querySelector(".tipped")?.classList.remove("tipped"); tip.style.left = tip.style.top = "0px"; tip.hidden = false; const p = tipPlace(el, tip.offsetWidth, tip.offsetHeight, at); tip.style.left = p.x + "px"; tip.style.top = p.y + "px"; if (p.d > 8 && el.offsetWidth < 320 && !el.matches(".pht, .yd")) el.classList.add("tipped"); };   // a control whose text stands off from it is outlined while it shows
+    tip.style.left = tip.style.top = "0px"; tip.hidden = false; const [x, y] = tipPlace(el, tip.offsetWidth, tip.offsetHeight, at); tip.style.left = x + "px"; tip.style.top = y + "px"; };
   const arm = wait => { const el = cur; clearTimeout(tm); tm = setTimeout(() => { if (cur === el && !still && el.isConnected) draw(el); }, wait); };
   const take = (el, wait) => { if (el === cur) return; drop(); if (!el) return; cur = el; hold(); watch.observe(el, { attributes: true, attributeFilter: ["title"] }); arm(wait); };
-  const of = t => { const e = t?.closest?.("[title], [data-tip], #year .day"); return e && !(e.ariaHasPopup && e.ariaExpanded === "true") && (e.dataset.tip || e.title || e === cur || many(e)) ? e : null; };
+  const of = t => { const e = t?.closest?.("[title], [data-tip], #year .day"); return e && !(e.ariaHasPopup && e.ariaExpanded === "true") && (e.dataset.tip || e.getAttribute("title") || e === cur || many(e)) ? e : null; };
   addEventListener("pointerover", ev => { if (ev.pointerType === "touch") return; const e = of(ev.target); take(e, e?.dataset.tip ? 250 : 400); }, true);
   addEventListener("pointermove", ev => { at = { x: ev.clientX, y: ev.clientY }; if (cur && !tm && !still && tip.hidden && ev.pointerType !== "touch") arm(400); }, { capture: true, passive: true });
   document.documentElement.addEventListener("pointerleave", drop);
-  for (const k of ["pointerdown", "keydown"]) addEventListener(k, () => { hide(); still = true; }, true); addEventListener("scroll", hide, true);
+  for (const k of ["pointerdown", "keydown"]) addEventListener(k, () => { hide(); still = true; }, true); addEventListener("scroll", () => { hide(); if (cur && !still) arm(400); }, true);   // and it is back when the scroll ends with the pointer on it
   $("sumpd").addEventListener("focus", () => { if ($("sumpd").matches(":focus-visible") && $("sumpd").dataset.tip) { still = false; draw($("sumpd")); } }); $("sumpd").addEventListener("blur", hide); }   // PTO-417: the keyboard shows the warning too
