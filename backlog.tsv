@@ -3,8 +3,8 @@ PTO-605	Planner	2.2A		Open	v2_3_features	Auto Maxxer for several Cals at once, c
 PTO-607	Planner	2.2A		Open	v2_3_features	Several Cals on: on the days where the Cals shown align, the PTO Maxxer functions work, if possible				Lief, chat 115; recorded, not built	G2 Planner model		
 PTO-633	UX	2.2A		Built	v2_3_features	Important Dates: review what the function is for and where it shows (Events, the calendar, PTO Maxxer)				Lief, 12/28/2026; version suggested by Claude			
 PTO-655	Planner	2.2A		Built	v2_3_features	Right-click menu on a day: Important, as the Important step in Events, on the calendar and the Timeline							
-PTO-658	UX	2.2A		Open	v2_3_features	Rename a break, a Reminder or a Blackout date from the calendar, the Timeline or its Maxxer card, one way in all three; the name shows on the card and in the submenus							
-PTO-659	UX	2.2A		Open	v2_3_features	Blackout: the entry row's Name field reads New Blackout Name							
+PTO-658	UX	2.2A		In progress	v2_3_features	Rename a break, a Reminder or a Blackout date from the calendar, the Timeline or its Maxxer card, one way in all three; the name shows on the card and in the submenus							
+PTO-659	UX	2.2A		In progress	v2_3_features	Blackout: the entry row's Name field reads New Blackout Name							
 PTO-660	UX	2.2A		Built	v2_3_features	Basic opens the calendar at 3, 2 or 1 months, as many as fit the screen's width, never at 12							
 PTO-039	Planner	2.2F		Open	v2_3_features	Event-aware breaks (build around chosen categories)	Med-High	Medium	C13c	Only idea that uses the 10k observance layer.	G2 Planner model	Medium	Med-High
 PTO-173	Calendar	2.2F		Open	v2_3_features	Iconography for each subcategory, enabling promotion from Tier 4 to Tier 3	Medium	Medium		Lief, chat 36 close	G5 Event catalog content	Low-Med	Medium
