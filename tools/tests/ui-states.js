@@ -93,6 +93,9 @@ module.exports = [
   ["day-menu", "*", [{ right: '#year .day[data-i]:not(.ctx):not(.off):not(.legal) >> nth=20' }]],
   // PTO-658: renaming, from a card, a day's menu and the Timeline, and what a new name looks like
   ["important-own", "*", [() => { const i = T.day("03/30/2027"), c = CELLS.get(i); goPane("cal", true); c.scrollIntoView({ block: "center" }); dsOpen(i, c.getBoundingClientRect()); document.querySelector('#dsmenu [data-s="imp"]').click(); }]],   // PTO-655: a day with no event made Important, its name asked for
+  ["lines", "a", [() => { T.remind(T.day("01/05/2027"), "Birthday"); dsApply("rem", [T.day("01/26/2027")]); dsApply("imp", [T.day("02/03/2027")]); S.mand.list = [{ name: "Blackout", a: "2027-02-08", b: "2027-02-10" }, { name: "Inventory Weekend", a: "2027-02-22", b: "2027-02-26", w: true }]; schedChanged(); T.click(T.day("01/05/2027")); goPane("max", true); }]],   // PTO-662, PTO-663: every kind of line, and a reminder's card
+  ["lines-end", "a", [() => { T.remind(T.day("12/16/2027"), "Birthday"); S.mand.list = [{ name: "Holiday Shutdown", a: "2027-11-29", b: "2027-12-03" }]; schedChanged(); goPane("max", true); $("pflt").querySelector(".imp").click(); $("sugscroll").scrollTop = 1e5; }]],   // PTO-664: Christmas + Eve
+  ["holiday-list", "a", [() => { LOPEN.add(2027); renderSchedule(); $("legal").scrollIntoView({ inline: "center", block: "nearest" }); }]],   // PTO-667
   ["important-line", "a", [() => { const i = T.day("03/30/2027"); dsApply("imp", [i]); impNamed([i]).save("Trip Eve"); goPane("max", true); document.querySelector(".sugs .slim[data-a='" + i + "']").scrollIntoView({ block: "center" }); }, { hover: ".sugs .slim.imp >> nth=1" }]],
   ["rename-pencil", "a", [go("bal"), () => goPane("max", true), { hover: ".bk.auto .bkc >> nth=1" }]],
   ["rename-card", "a", [go("bal"), { right: ".bk.auto .bkc >> nth=1" }]],

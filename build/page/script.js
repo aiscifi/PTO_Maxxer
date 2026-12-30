@@ -649,7 +649,9 @@ const pillOf = () => { const own = new Set(BANK.filter(stRow).map(h => h.id)), f
 const stAll = () => { if (!SADD || !stOwn()) return false; const f = stFree(); return f.every(d => STD.get(d.i) === d.e.id) && BANK.every(h => S.bank[h.id] || !stRow(h)); };
 // A year's Holiday List is Custom where its days are not those of a package (Lief, chat 93): a holiday ticked or unticked by hand, or an event made a holiday in Events. The state's own days, ticked or not, leave it
 // Default. Where no package fits the whole list, each year is read against the one that fits best.
-function listOwn(y) { const own = new Set(BANK.filter(stRow).map(h => h.id)), rows = BANK.filter(h => !own.has(h.id)), inY = h => yearOf(BANK_BY_ID[h.of].i) === y;
+// PTO-667 (Lief, 12/30/2026: New Year's Eve "is not listed on the Company Holiday list"): a holiday is listed in the year its date falls in, so New Year's Day 2028, observed on Dec 31, 2027, is on the 2027 list; under its own year only where that list is not shown
+const legY = h => { const y = yearOf(h.i); return YEARS.includes(y) && YF.legal.has(y) ? y : yearOf(BANK_BY_ID[h.of].i); };
+function listOwn(y) { const own = new Set(BANK.filter(stRow).map(h => h.id)), rows = BANK.filter(h => !own.has(h.id)), inY = h => legY(h) === y;
   if ([...OFFEV.keys()].some(i => yearOf(i) === y && !STD.has(i))) return true; if (pillOf()) return false;
   const d = PKG_MATCH.map(k => { const m = pkgMap(PKGS.find(x => x.k === k)); return rows.filter(h => !!S.bank[h.id] !== !!m[h.id]); }).sort((a, b) => a.length - b.length)[0]; return d.some(inY); }
 // Ticking a row by hand can land on a state no package describes. Nothing is then shown as chosen,
@@ -871,14 +873,14 @@ function renderSchedule() {
       if (!o.on) { cycDrop(o.e); STD.set(o.i, o.e.id); } else if (STD.get(o.i) === o.e.id) { cycDrop(o.e); STD.delete(o.i); } else setEv(o.e, NO_MAJOR.has(topOf(o.e.home)) ? T_ON : T_MAJOR); treeDone(); });
     cur.appendChild(l); };
   for (const h of BANK) {
-    const y = yearOf(BANK_BY_ID[h.of].i); if (!YEARS.includes(y)) continue;   // lead-out holidays stay on, unlisted
+    const y = legY(h); if (!YEARS.includes(y)) continue;   // lead-out holidays stay on, unlisted
     if (!YF.legal.has(y)) continue;   // PTO-106: only the years picked on the pills are listed; the rest stay as set
     while (offs.length && (offs[0].y < y || (offs[0].y === y && offs[0].i < h.i))) putOff(offs.shift());
     head(y);
     const l = document.createElement("label");
     const gone = isPast(h.i); if (gone) l.className = "before";   // PTO-020: listed, greyed and not for changing before the starting date
     if (yearOf(h.i) !== y) cur.parentNode.classList.add("yr");   // PTO-294: a date in the other year carries its year, and the fold's dates widen as the Events lists' do
-    l.innerHTML = `<input type="checkbox" id="bk-${h.id}" ${S.bank[h.id] ? "checked" : ""}${gone ? " disabled" : ""}><span class="d">${monDay(h.i)}${yearOf(h.i) !== y ? ", " + yearOf(h.i) : ""}</span><span>${tag && stm[h.id] && !fdm[h.id] ? tag : ""}${esc(bankLabel(h))}</span>`; if (tag && stm[h.id] && !fdm[h.id]) l.classList.add("stday");
+    l.innerHTML = `<input type="checkbox" id="bk-${h.id}" ${S.bank[h.id] ? "checked" : ""}${gone ? " disabled" : ""}><span class="d">${monDay(h.i)}${yearOf(h.i) !== y ? ", " + yearOf(h.i) : ""}</span><span>${tag && stm[h.id] && !fdm[h.id] ? tag : ""}${esc(yearOf(h.i) < yearOf(BANK_BY_ID[h.of].i) ? bankLabel(h).replace(" (", ` ${yearOf(BANK_BY_ID[h.of].i)} (`) : bankLabel(h))}</span>`; if (tag && stm[h.id] && !fdm[h.id]) l.classList.add("stday");
     l.querySelector("input").addEventListener("change", ev => { S.bank[h.id] = INBANK[h.id] = ev.target.checked; cycDrop(null); if (ev.target.checked) { US_HID.delete(h.id); US_CAL.delete(h.id); } prune(); syncPkg(); baseChanged(); renderTree(); });
     cur.appendChild(l);
   }
@@ -1783,7 +1785,7 @@ const nmBlk = r => ({ key: "b" + r.a + r.b, kind: "Blackout", when: nmWhen(mandI
   save: v => { r.name = v || "Blackout"; schedChanged(); scnKeep(); } });
 const nmPre = r => ({ key: "r" + r.a, kind: "Pre-approved PTO", when: nmWhen(r.a, r.b), value: PRENAME.get(r.a) || "", placeholder: PRE_T, max: 40, save: v => { if (v) PRENAME.set(r.a, v); else PRENAME.delete(r.a); ptoChanged(); scnKeep(); } });
 function namesAt(i) { const out = [], p = persAt(i), o = impOwn(i), x = segments().find(s => i >= s.a && i <= s.b), r = S.mand.list.find(r => mandOk(r) && i >= mandIdx(r.a) && i <= mandIdx(r.b)), q = PRE.has(i) && preRuns().find(r => r.days.includes(i));
-  const b = x && nmBreak([x]); if (b && !(p && !b.value && cardTitle(x).full === (p.named ? p.name : "Reminder")) && !(o && !b.value && cardTitle(x).full === o.n)) out.push(b);   // a break that goes by its reminder's name alone, or its Important Day's, has one name to change
+  const b = x && nmBreak([x]); if (b && !(p && !b.value && p.named && cardTitle(x).full === p.name) && !(o && !b.value && cardTitle(x).full === o.n)) out.push(b);   // a break that goes by its reminder's name alone, or its Important Day's, has one name to change
   if (p) out.push(nmPers(p, i)); if (o) out.push(impNamed(impRun(i))); if (r) out.push(nmBlk(r)); if (q) out.push(nmPre(q)); return out; }
 const nameFor = (x, at, back) => nameEdit({ at, title: `Rename ${x.kind}, ${x.when}`, value: x.value, placeholder: x.placeholder, max: x.max, save: x.save, back });
 // A card's pencil, in the space after the title, so that nothing moves: there while the card is pointed at or in focus, always on a touch screen. A right click on the card is the same
@@ -2061,8 +2063,9 @@ function holdSync() {
 // Every break of the plan, every holiday, and the user's own days: his reminders, the days he gave back in a card (AWAY, GIVEN). A break that is there only for an important date (an On Planner
 // event), or only for Blackout (Lief, 12/28/2026: "it was not shown in the Planner (I don't think it should)"), is not listed: the calendar and Events show those (a switch turned them on until v2.1.67; filter pills from v2.1.50 to v2.1.55). IMP: only the page tests set it, to read every card.
 let IMP = false; const GIVEN = new Set();   // GIVEN: the days given back in a card that carry an event or a reminder: those have a card at rest of their own (D4) and no place in AWAY
-const cardMine = G => { if (G.p.length || G.key[0] === "p" || G.away || G.own.some(i => GIVEN.has(i))) return true; if (G.key[0] !== "k") return false;
-  const D = range(G.at, G.to); return D.some(holAt) || D.some(i => at(i).some(e => e.pers)); };   // a holiday the user has turned off is an On Planner event like any other
+// PTO-663 (Lief, 12/30/2026): a reminder with no PTO has no card: it is a line (pfLines), as Blackout and an important date are
+const cardMine = G => { if (G.p.length || G.away || G.own.some(i => GIVEN.has(i))) return true; if (G.key[0] !== "k") return false;
+  const D = range(G.at, G.to); return D.some(holAt); };   // a holiday the user has turned off is an On Planner event like any other
 let sugFocus = null, sugQuiet = null;
 const sugPast = G => Math.max(G.b ?? G.to, G.to) < floorI() || (EN !== null && Math.min(G.a ?? G.at, G.at) > EN);
 // PTO-626 (Lief, 12/27/2026), D10: one card a break, in date order. The card is the break as the calendar draws it: a strip of its days, the chevrons at its two ends. A break that holds
@@ -2101,32 +2104,39 @@ const PFK = [["free", "Holidays, No PTO"], ["own", "Added by You"], ["auto", "Ad
 // Important Dates (PTO-633; Lief, 12/30/2026: names "shown in maxxer cards with Important days toggled off"): off, no card has the name of one, but for a date with PTO on it, which is why the break is there. It comes on when the
 // user makes a date Important (impShow), and with a plan that holds such a date, until the user has set the switch by hand (hand).
 const impShow = () => { PF.on.imp = true; };
+// PTO-666 (Lief, 12/30/2026): the switch's hover text is the names of its dates, as many as a hover text holds (95 letters)
+const impList = l => { let t = "", k = 0; for (; k < l.length; k++) { const u = t ? `${t}, ${l[k]}` : l[k]; if (u.length > (k === l.length - 1 ? 95 : 84)) break; t = u; } return !l.length ? IMP_TIP : k < l.length ? `${t || l[k++].slice(0, 80)}, +${l.length - k} more` : t; };
 const impPlan = () => { if (!PF.hand) PF.on.imp = [...EVS].some(([id, v]) => v === T_MAJOR && BY_ID.get(id)?.t0 !== T_MAJOR); };
-const PF = { on: { free: true, own: true, auto: true, rem: true, imp: false, blk: false }, had: null, view: "" };
+const PF = { on: { free: true, own: true, auto: true, rem: true, imp: false, blk: true }, had: null, lines: null, view: "" };
 const pfKind = c => ["auto", "rem", "free", "imp", "blk"].find(k => c.classList.contains(k)) || "own";
 // The lines: { k, n: its name, a, b }, for the years the list shows, clipped to the days shown
-function pfLines() { const out = Object.assign([], { imps: 0 }), cards = [...document.querySelectorAll(".sugs .bk:not(.slim, [hidden])")].map(c => [+c.dataset.a, +c.dataset.b]), lo = Math.max(MINI, floorI()), hi = Math.min(MAXI, EN ?? MAXI), live = liveYears();
-  const add = (k, n, a, b, r) => { a = Math.max(a, lo); b = Math.min(b, hi); if (a > b || !YF.sug.has(yearOf(a)) || !live.includes(yearOf(a))) return; if (k === "imp" && !range(a, b).some(i => PTO.has(i))) out.imps++; for (let i = a; i <= b; i++) if (!cards.some(([x, y]) => i >= x && i <= y)) { out.push({ k, n, a, b, r }); return; } };
+function pfLines() { const out = Object.assign([], { imps: 0, names: new Set() }), cards = [...document.querySelectorAll(".sugs .bk:not(.slim, [hidden])")].map(c => [+c.dataset.a, +c.dataset.b]), lo = Math.max(MINI, floorI()), hi = Math.min(MAXI, EN ?? MAXI), live = liveYears();
+  const add = (k, n, a, b, r) => { a = Math.max(a, lo); b = Math.min(b, hi); if (a > b || !YF.sug.has(yearOf(a)) || !live.includes(yearOf(a))) return; if (k === "imp" && !range(a, b).some(i => PTO.has(i))) { out.imps++; out.names.add(n); } for (let i = a; i <= b; i++) if (!cards.some(([x, y]) => i >= x && i <= y)) { out.push({ k, n, a, b, r }); return; } };
   const run = new Map(); for (let i = lo; i <= hi; i++) for (const e of at(i)) if (!e.pers && e.tier === T_MAJOR && visible(e) && (!e.bank || US_IMP.has(e.bank))) { const n = e.bank ? holShort(BANK_BY_ID[BANK_BY_ID[e.bank].of].name) : impName(e.n), r = run.get(n); if (r && r.b === i - 1) r.b = i; else { const q = { n, a: i, b: i }; if (r) add("imp", r.n, r.a, r.b); run.set(n, q); } }
   for (const r of run.values()) add("imp", r.n, r.a, r.b);
-  for (const r of S.mand.list) if (mandOk(r)) add("blk", r.name && r.name !== "Break" ? r.name : "Blackout", mandIdx(r.a), mandIdx(r.b), r);
+  for (const r of S.mand.list) if (mandOk(r)) add("blk", nmBlk(r).value || "Break", mandIdx(r.a), mandIdx(r.b), r);
+  for (let i = lo; i <= hi; i++) { const p = persAt(i); if (p) add("rem", p.named ? p.name : "Break", i, i, p); }
   return out.sort((p, q) => p.a - q.a || p.b - q.b); }
-function pfLine(x) { const c = document.createElement("div"), w = document.createElement("div"), t = cardTo(x.n), when = x.a === x.b ? `${DAYNAMES[dateOf(x.a).getDay()].slice(0, 3)}, ${monDay(x.a)}` : rng(x.a, x.b, monDay), word = x.k === "imp" ? "Important" : "Blackout";
-  c.className = "bk slim " + x.k; c.dataset.a = x.a; c.dataset.b = x.b; c.setAttribute("role", "group"); c.setAttribute("aria-label", `${x.n}, ${when}, ${word}`); w.className = "bkw"; t.title = `${x.n}, ${when}`;
-  { const s = document.createElement("span"); s.textContent = x.n; t.replaceChildren(s); } for (const [k, v] of [["bkn", when], ["bks", word]]) { const s = document.createElement("span"); s.className = k; s.textContent = v; w.append(s); } w.prepend(t); c.append(w);
-  if (x.r) namePen(c, w, nmBlk(x.r), x.n); else if (x.k === "imp" && impOwn(x.a)?.n === x.n) { namePen(c, w, impNamed(impRun(x.a)), x.n);
-    const r = document.createElement("button"); r.type = "button"; r.className = "bkr"; r.textContent = "\u00d7"; r.title = `Remove the Important day ${x.n}`; r.setAttribute("aria-label", r.title);   // PTO-661: as a reminder's card has; the days it names go together
-    r.addEventListener("click", ev => { ev.stopPropagation(); const q = () => [...document.querySelectorAll(".sugs .bk:not([hidden])")], at = q().indexOf(c); for (const i of range(x.a, x.b)) { const e = impOwn(i); if (e?.n === x.n) setEv(e, T_OFF); } renderTree(); ptoChanged(); scnKeep(); const l = q(); l[Math.min(at, l.length - 1)]?.querySelector(".ttl").focus({ preventScroll: true }); }); w.append(r); }
+const offBy = (i, st) => { let n = 0; for (let k = i + st; k >= MINI && k <= MAXI && isOff(k); k += st) n++; return n; };   // the days off that go on from day i: a line counts the whole stretch, as a card and the calendar do
+function pfLine(x) { const c = document.createElement("div"), w = document.createElement("div"), t = cardTo(x.n), when = x.a !== x.b && dateOf(x.a).getMonth() === dateOf(x.b).getMonth() ? `${monDay(x.a)}\u2013${dateOf(x.b).getDate()}` : rng(x.a, x.b, monDay).replace(" \u2013 ", "\u2013"), word = { imp: "Important", blk: "Blackout", rem: "Reminder" }[x.k], D = range(x.a, x.b), pre = D.filter(i => PRE.has(i)).length,
+    run = D.filter(isOff), days = plural(run.length ? range(run[0], run[run.length - 1]).filter(isOff).length + offBy(run[0], -1) + offBy(run[run.length - 1], 1) : 0, "Day"), cost = pre ? `${pre} Pre-approved` : "No PTO", own = x.k === "imp" && impOwn(x.a), nm = own && !IMPD.get(x.a) && own.n === x.n ? "Break" : x.n;   // PTO-662 (Lief, 12/30/2026): the figures of any card, its date first, for a line has no strip; with no name of the user's, "just the word 'Break'"
+  c.className = "bk slim " + x.k; c.dataset.a = x.a; c.dataset.b = x.b; c.setAttribute("role", "group"); c.setAttribute("aria-label", `${nm}, ${when}, ${days}, ${cost}, ${word}`); w.className = "bkw"; t.title = `${nm}, ${DAYNAMES[dateOf(x.a).getDay()].slice(0, 3)}, ${when}`;
+  { const s = document.createElement("span"); s.textContent = nm; t.replaceChildren(s); } for (const [k, v] of [["bkn", when], ["bkn", days], ["bkc", cost], ["bks", word]]) { const s = document.createElement("span"); s.className = k; s.textContent = v; w.append(s); } w.prepend(t); c.append(w);
+  const own1 = own && own.n === x.n, rec = x.k === "blk" ? nmBlk(x.r) : x.k === "rem" ? nmPers(x.r, x.a) : own1 ? impNamed(impRun(x.a)) : null; if (rec) namePen(c, w, rec, nm);
+  if (own1 || x.k === "rem") { const b = document.createElement("button"); b.type = "button"; b.className = "bkr"; b.textContent = "\u00d7"; b.title = own1 ? `Remove the Important day ${x.n}` : `Remove the reminder ${x.r.name}`; b.setAttribute("aria-label", b.title);   // PTO-661: as a reminder's card has; the days the line names go together
+    b.addEventListener("click", ev => { ev.stopPropagation(); const q = () => [...document.querySelectorAll(".sugs .bk:not([hidden])")], at = q().indexOf(c); if (!own1) persDrop(x.r); else { for (const i of D) { const e = impOwn(i); if (e?.n === x.n) setEv(e, T_OFF); } renderTree(); ptoChanged(); } scnKeep(); const l = q(); l[Math.min(at, l.length - 1)]?.querySelector(".ttl").focus({ preventScroll: true }); }); w.append(b); }
   c.addEventListener("click", () => { if (getSelection().isCollapsed) hlTo(x.a, x.b, x.a); }); return c; }
 function pfPaint() { document.querySelectorAll(".sugs :is(.slim, .pfnote)").forEach(e => e.remove());
   const cards = [...document.querySelectorAll(".sugs > .bk, .sugs > .partrow")], n = Object.fromEntries(PFK.map(([k]) => [k, 0])), view = [SCN.cur, ...YF.sug, floorI(), EN].join(), now = new Set(), keys = c => c.dataset.a === undefined ? ["part" + c.textContent] : range(+c.dataset.a, +c.dataset.b).flatMap(i => [PTO.has(i) && "p" + i, holAt(i) && "h" + i, at(i).some(e => e.pers) && "r" + i].filter(Boolean));
   for (const c of cards) { const k = pfKind(c); n[k]++; for (const q of keys(c)) { now.add(q); if (PF.had && PF.view === view && !PF.had.has(q)) PF.on[k] = true; } }   // what the user has just added is never hidden
-  PF.had = now; PF.view = view; for (const c of cards) c.hidden = !PF.on[pfKind(c)];
-  const lines = pfLines(); for (const x of lines) { n[x.k]++; if (!PF.on[x.k]) continue; const box = $("sugs" + yearOf(x.a)); if (!box) continue; box.querySelector(":scope > .note")?.remove(); box.insertBefore(pfLine(x), [...box.children].find(c => +c.dataset.a > x.a) || null); }
+  const same = PF.had && PF.view === view; PF.had = now; PF.view = view; for (const c of cards) c.hidden = !PF.on[pfKind(c)];
+  const lines = pfLines(), lk = new Set(lines.filter(x => x.k !== "imp").map(x => x.k + x.a + "-" + x.b)); if (same) for (const x of lines) if (x.k !== "imp" && !PF.lines.has(x.k + x.a + "-" + x.b) && (x.k !== "rem" || !PF.day.has(x.a))) PF.on[x.k] = true;
+  PF.lines = lk; PF.day = new Set(cards.flatMap(c => c.dataset.a === undefined ? [] : range(+c.dataset.a, +c.dataset.b)));   // day: a reminder whose card has gone is not new
+  for (const x of lines) { n[x.k]++; if (!PF.on[x.k]) continue; const box = $("sugs" + yearOf(x.a)); if (!box) continue; box.querySelector(":scope > .note")?.remove(); box.insertBefore(pfLine(x), [...box.children].find(c => +c.dataset.a > x.a) || null); }
   for (const box of document.querySelectorAll(".sugs")) if (box.children.length && [...box.children].every(c => c.hidden)) { const p = document.createElement("p"); p.className = "note pfnote"; p.textContent = "Everything in this list is hidden. Press Planner above to choose what shows."; box.append(p); }
-  PF.n = n; for (const b of $("pflt").querySelectorAll("button")) { const k = b.dataset.k; b.setAttribute("aria-checked", PF.on[k]); b.querySelector("em").textContent = k === "imp" ? lines.imps : n[k]; }   // Important Dates counts the dates, as Events does: those that only add a name to a card too
+  PF.n = n; for (const b of $("pflt").querySelectorAll("button")) { const k = b.dataset.k; b.setAttribute("aria-checked", PF.on[k]); b.querySelector("em").textContent = k === "imp" ? lines.imps : n[k]; if (k === "imp") b.title = impList([...lines.names]); }   // Important Dates counts the dates, as Events does: those that only add a name to a card too
   pfTab(); }
-function pfTab() { const b = $("ltabs").querySelector('[data-t="max"]'), on = $("lpane").dataset.tab === "max", n = PF.n || {}, all = PFK.reduce((t, [k], j) => t + (j < 4 || PF.on[k] ? n[k] || 0 : 0), 0), seen = PFK.reduce((t, [k]) => t + (PF.on[k] ? n[k] || 0 : 0), 0), cut = PFK.slice(0, 4).some(([k]) => !PF.on[k] && n[k]);
+function pfTab() { const b = $("ltabs").querySelector('[data-t="max"]'), on = $("lpane").dataset.tab === "max", n = PF.n || {}, all = PFK.reduce((t, [k]) => t + (k !== "imp" || PF.on[k] ? n[k] || 0 : 0), 0), seen = PFK.reduce((t, [k]) => t + (PF.on[k] ? n[k] || 0 : 0), 0), cut = PFK.some(([k]) => k !== "imp" && !PF.on[k] && n[k]);
   $("pf-n").textContent = cut ? ` ${seen} of ${all}` : ""; b.title = on ? "Choose what this list shows" : "Show the Planner"; if (on) b.setAttribute("aria-haspopup", "true"); else b.removeAttribute("aria-haspopup"); }
 function pfShut(back) { const w = $("pflt"); if (w.hidden) return; w.hidden = true; const b = $("ltabs").querySelector('[data-t="max"]'); b.setAttribute("aria-expanded", "false"); if (back) b.focus(); }
 function pfTog() { const w = $("pflt"), b = $("ltabs").querySelector('[data-t="max"]'); if (!w.hidden) return pfShut(); w.hidden = false; b.setAttribute("aria-expanded", "true"); const r = b.getBoundingClientRect(); w.style.left = Math.max(8, Math.min(r.left, innerWidth - w.offsetWidth - 8)) + "px"; w.style.top = r.bottom + 5 + "px"; if (b.matches(":focus-visible")) w.querySelector("button").focus(); }
@@ -2147,7 +2157,7 @@ function breakCard(x, segs, B, y) {
   const D = range(x.a, x.b), own = new Map(); for (const G of x.G) if (G.rest) for (const i of G.own) own.set(i, G);
   const S1 = segs.filter(s => s.b >= x.a && s.a <= x.b), act = x.G.filter(G => !G.rest), runs = [...new Map(act.map(G => [G.a, [G.a, G.b]])).values()], p = D.filter(i => PTO.has(i)), nA = p.filter(autoTag).length, un = (x.part || []).filter(i => !PTO.has(i));
   const away = new Set([...own.keys()].filter(i => own.get(i).away)), typed = S1.map(s => BRKNAME.get(s.a)).find(q => q?.user)?.name || "", nm = typed ? { t: typed, more: 0, full: typed } : cardTitle({ a: x.a, b: x.b, own: away }), name = nm.full;
-  const AT = p.length ? accrual().at : null, past = i => PTO.has(i) && (AT?.get(i)?.v ?? 0) < -1e-6, days = runs.length === 1 ? plural(runs[0][1] - runs[0][0] + 1, "Day") : runs.length ? `${runs.map(([a, b]) => b - a + 1).join(" + ")} Days` : "", one = runs.length === 1 ? runs[0] : [x.a, x.b];
+  const AT = p.length ? accrual().at : null, past = i => PTO.has(i) && (AT?.get(i)?.v ?? 0) < -1e-6, days = runs.length === 1 ? plural(runs[0][1] - runs[0][0] + 1, "Day") : runs.length ? `${runs.map(([a, b]) => b - a + 1).join(" + ")} Days` : act.length ? "0 Days" : "", one = runs.length === 1 ? runs[0] : [x.a, x.b];
   const card = el("div", "bk" + (p.length ? "" : act.length ? " fr" : " rest") + (nA ? " auto" : "")); card.setAttribute("role", "group");
   card.addEventListener("click", ev => { if (!ev.target.closest("button:not(.ttl), input, select, label, a") && getSelection().isCollapsed) hlTo(x.a, x.b, x.G[0].day); });
   const hrs = un.reduce((n, i) => n + PART.get(i).h, 0), pre = D.filter(i => PRE.has(i)).length;   // PTO-421: hours not filled are listed and paid for, and are no day off
@@ -2627,7 +2637,8 @@ const blkName = i => { const n = (MAND.get(i) || "").trim(); return !n || n === 
 function runNames(x, card) {
   const hol = [], oth = [], blk = [], mon = [], mine = new Set(), add = (l, n) => { if (!hol.includes(n) && !oth.includes(n)) l.push(n); }; let hand = null;
   for (let k = x.a; k <= x.b; k++) { const b = blkName(k), h = bankAt(k); if (h) add(hol, holShort(BANK_BY_ID[h.of].name)); if (b && !blk.includes(b)) blk.push(b);
-    for (const e of at(k)) { if (e.pers) { const p = PERS.find(q => q.id === e.pers); if (p) { const n = p.named ? p.name : "Reminder"; add(oth, n); mine.add(n); } }
+    for (const e of at(k)) { if (e.pers) { const p = PERS.find(q => q.id === e.pers); if (p?.named) { add(oth, p.name); mine.add(p.name); } }   // PTO-662: one with no name gives none, and the break goes by its month as any the user makes
+      else if (isOwn(e) && !IMPD.get(k)) continue;
       else if (e.tier <= T_NAMES && visible(e) && !(card && !e.bank && !PF.on.imp && e.tier === T_MAJOR && !PTO.has(k) && !PART.has(k))) add(e.tier === 1 ? hol : oth, e.bank ? holShort(BANK_BY_ID[BANK_BY_ID[e.bank].of].name) : impName(e.n)), e instanceof Ent && EVS.has(e.id) && mine.add(impName(e.n)); }
     const hd = HOLD.get(k); if ((hd && hd.k === "h") || x.own?.has(k)) {   // own: the days given back that a Planner card still shows, so its name stays
        let near = hand !== null; if (near) for (let j = hand + 1; j < k; j++) if (!regOff(j)) { near = false; break; }   // v0.7.54: a run of Hand days is a name too, the month of its first day
@@ -2640,10 +2651,10 @@ function runTitle(x) { const { hol, oth, blk, mon } = runNames(x);
 // PTO-633 (Lief, 12/29/2026): the name on a Planner card, in one line with its figures. The names of the days it holds, holidays first, then the reminders and important dates the user chose, then the default ones; no month beside a
 // name, and an eve gives way to its day. Two names lose their "Day" ("Presidents + Valentines"); past two, the count of the others. Only a break with no name is its month, and says Break.
 // Returns { t: what shows, more: how many more names, full: every name }
-function cardTitle(x) { const { hol, oth, blk, mon, mine } = runNames(x, true), o = oth.filter(n => !mon.includes(n)), all = [...hol, ...o.filter(n => mine.has(n)), ...o.filter(n => !mine.has(n)), ...blk], l = all.filter(n => !all.some(o => n === o + " Eve"));
+function cardTitle(x) { const { hol, oth, blk, mon, mine } = runNames(x, true), o = oth.filter(n => !mon.includes(n)), all = [...hol, ...o.filter(n => mine.has(n)), ...o.filter(n => !mine.has(n)), ...blk], l = all.filter(n => !all.some(o => n === o + " Eve")), eve = PF.on.imp && l.length < all.length;   // PTO-664 (Lief, 12/30/2026): with Important Dates on, the eve it counts shows: "Christmas + Eve", or in the count of the others
   if (!l.length) { const t = (mon.length > 1 ? monthSpan(x) : mon[0] || MNAMES[dateOf(x.a).getMonth()]) + " Break"; return { t, more: 0, full: t }; }
   const own = new Set([...PERS.map(p => p.name), ...IMPD.values(), OWN_N, ...blk]), cut = n => own.has(n) ? n : n.replace(/(?:['\u2019]s|(s)['\u2019])? Day$/, (m, q) => q || /^['\u2019]s/.test(m) ? "s" : "");
-  return { t: l.length > 1 ? l.slice(0, 2).map(cut).join(" + ") : l[0], more: Math.max(0, l.length - 2), full: l.join(", "), short: l.length > 1 ? `${l[0]} +${l.length - 1}` : "" }; }
+  const n = eve ? all.length : l.length; return { t: l.length > 1 ? l.slice(0, 2).map(cut).join(" + ") : eve ? `${l[0]} + Eve` : l[0], more: Math.max(0, l.length > 1 ? n - 2 : 0), full: (eve ? all : l).join(", "), short: n > 1 ? `${l[0]} +${n - 1}` : "" }; }
 // Two names that do not fit the card give way to the first and the count of the others: a name is not cut in the middle where that helps
 function ttlFit() { const R = document.createRange(), cut = [...document.querySelectorAll(".sugs .ttl > span[data-short]")].filter(e => { R.selectNodeContents(e); return e.clientWidth && R.getBoundingClientRect().width > e.getBoundingClientRect().width + .05; }); for (const e of cut) { e.textContent = e.dataset.short; e.nextSibling?.remove(); delete e.dataset.short; } }
 const newTitle = x => ({ name: runTitle(x), pers: false });
