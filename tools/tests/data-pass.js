@@ -34,7 +34,7 @@ function fed(y) {
       if (isDark() !== (t.mode === "dark")) o.f.push(`the page did not turn ${t.mode}`);
       for (const k of ["paper", "panel", "surface", "muted"]) if (B.style.getPropertyValue("--" + k) !== t[k]) o.f.push(`--${k} is not ${t[k]}`);
       if (B.style.getPropertyValue("--art") !== `url("${THEME_DIR}${t.img}")`) o.f.push("--art does not name its picture in THEME_DIR");
-      if (/^data:/.test(t.img) || /^data:/.test(t.full) || !/^data:image\/webp;base64,/.test(t.thumb)) o.f.push("the picture or print is in the page, or the thumbnail is not");
+      if ([t.img, t.full, t.thumb].some(f => /^data:/.test(f))) o.f.push("the picture, print or thumbnail is in the page");   // PTO-692: the thumbnail is a file too
       o.credit = t.credit;   // PTO-561: About is the site page now; its credit is checked below, in the page pages.py writes
       $("theme").click(); if (B.classList.contains("art")) o.f.push("still shown in the other mode"); if ($("theme-dk").hidden) o.f.push("no note in the other mode"); $("theme").click();
       out.push(o); }

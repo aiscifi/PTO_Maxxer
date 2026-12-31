@@ -2803,6 +2803,12 @@ const toast0 = m => { $("toast").textContent = m; clearTimeout(toast.t); toast.t
 // buys, the holidays, reminders and mandated days inside it, and every PTO day on its own line; then one balance
 // line per year. Plain ASCII ("->", "40% boost") so it survives a paste anywhere and the PDF fallback's built-in font.
 const fullDay = i => { const d = dateOf(i); return `${DFULL[d.getDay()]}, ${MNAMES[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`; };
+// PTO-692: what the request names beside its breaks, once for the text (planLines) and the PDF (docItems): pre-approved PTO, Blackout dates off and part days
+// that touch no break. l: its line of text; edge: its card's edge in the PDF.
+function aloneRuns(bl) { const out = x => !bl.some(q => x.a <= q.b && x.b >= q.a);
+  return [...preRuns().filter(out).map(r => ({ a: r.a, b: r.b, t: preName(r), l: `${plural(r.days.length, "day")}, pre-approved: not part of this request`, edge: "pre" })),
+    ...S.mand.list.filter(mandOff).map(r => ({ a: mandIdx(r.a), b: mandIdx(r.b), t: r.name })).filter(out).map(r => ({ ...r, l: `${plural(r.b - r.a + 1, "day")} off, blackout dates: no PTO used`, edge: "leave" })),
+    ...[...PART.keys()].filter(i => !PTO.has(i)).map(i => ({ a: i, b: i, t: "Part-day PTO", l: `${hrTxt(PART.get(i).h)} of PTO`, edge: "pto" }))].filter(r => inShown(r.a)); }
 function planLines() {
   const bl = shownBreaks(); if (!bl.length) return [];
   const B = balance(), AH = accrual().ahead, acc = S.pin.mode === "accrued", off = offOf(bl), nP = nd(ptoDays().filter(inShown).reduce((n, i) => n + dayFrac(i), 0));
@@ -2817,10 +2823,7 @@ function planLines() {
   lines.push("");
   // PTO-020 step 3, PTO-149: pre-approved PTO and leave/shutdown that touch no break are listed in date order among
   // the breaks; one inside a break is already named there.
-  const out = x => !bl.some(q => x.a <= q.b && x.b >= q.a);
-  const alone = [...preRuns().filter(out).map(r => ({ a: r.a, b: r.b, t: preName(r), l: `${plural(r.days.length, "day")}, pre-approved: not part of this request` })),
-    ...S.mand.list.filter(mandOff).map(r => ({ a: mandIdx(r.a), b: mandIdx(r.b), t: r.name })).filter(out).map(r => ({ ...r, l: `${plural(r.b - r.a + 1, "day")} off, blackout dates: no PTO used` })),
-    ...[...PART.keys()].filter(i => !PTO.has(i)).map(i => ({ a: i, b: i, t: "Part-day PTO", l: `${hrTxt(PART.get(i).h)} of PTO` }))].filter(r => inShown(r.a)).sort((p, q) => p.a - q.a);
+  const alone = aloneRuns(bl).sort((p, q) => p.a - q.a);
   const preOut = r => lines.push(r.t, r.a === r.b ? fullDay(r.a) : `${fullDay(r.a)} to ${fullDay(r.b)}`, r.l, "");
   for (const x of bl) {
     while (alone.length && alone[0].a < x.a) preOut(alone.shift());
@@ -3301,13 +3304,16 @@ function artImage(port = false) { const f = ART.t && (port ? ART.t.pimg : ART.t.
   return ARTIMG[src] = new Promise(ok => { const im = new Image(); im.onerror = () => ok(null);
     im.onload = () => { try { const t = document.createElement("canvas").getContext("2d"); t.drawImage(im, 0, 0, 1, 1); t.getImageData(0, 0, 1, 1); ok(im); } catch (e) { ok(null); } };   // a picture the browser will not let the page read back is left out
     im.src = src; }); }
+// PTO-692: the plan picture (planCanvas) and the PDF (docPages) read the page's tokens and make the hatching of a day off the same way, once
+const tokensOf = names => { const cs = getComputedStyle(document.body); return Object.fromEntries(names.map(n => [n, cs.getPropertyValue(n).trim()])); };
+function hatchOf(g, fill, line) { const t = document.createElement("canvas"); t.width = t.height = 7; const h = t.getContext("2d"); h.fillStyle = fill; h.fillRect(0, 0, 7, 7); h.strokeStyle = line; h.lineWidth = 2;
+  for (const q of [-7, 0, 7]) { h.beginPath(); h.moveTo(q, 0); h.lineTo(q + 7, 7); h.stroke(); } return g.createPattern(t, "repeat"); }
 function planCanvas(ys, o = {}) {
   const span = o.span || 12, m0 = span === 12 ? 0 : o.m0 || 0, ms = Array.from({ length: span }, (_, k) => m0 + k), yr0 = ys[0];
   const pa = dayIndex(yr0, m0, 1), pb = dayIndex(yr0, m0 + span - 1, new Date(yr0, m0 + span, 0).getDate());   // a page of fewer than 12 months: its first and last day
   const yrBl = shownBreaks().filter(x => ys.includes(dateOf(x.a).getFullYear())); if (!yrBl.length) return null;
   const bl = span === 12 ? yrBl : shownBreaks().filter(x => x.b >= pa && x.a <= pb), img = o.img || null;
-  const tok = {}, NAMES = ["--f-display", "--f-body", "--f-data", "--surface", "--paper", "--ink", "--muted", "--line", "--off", "--off-hatch", "--pto", "--pto-ink", "--c-legal", "--legal-ink", "--pre", "--leave", "--streak", "--a-day", "--a-hol", "--a-pto", "--a-off", "--a-hatch"];
-  { const cs = getComputedStyle(document.body); for (const n of NAMES) tok[n] = cs.getPropertyValue(n).trim(); }   // PTO-543, PTO-583: the page's own tokens, in its mode (light tokens where no picture showed, through v2.1.29)
+  const tok = tokensOf(["--f-display", "--f-body", "--f-data", "--surface", "--paper", "--ink", "--muted", "--line", "--off", "--off-hatch", "--pto", "--pto-ink", "--c-legal", "--legal-ink", "--pre", "--leave", "--streak", "--a-day", "--a-hol", "--a-pto", "--a-off", "--a-hatch"]);   // PTO-543, PTO-583: the page's own tokens, in its mode (light tokens where no picture showed, through v2.1.29)
   const v = n => tok[n], FD = v("--f-display") || "sans-serif", FB = v("--f-body") || "sans-serif", FM = v("--f-data") || "monospace";
   // PTO-543 (Lief, chat 110): every page fills its sheet: Month and 12 Months portrait, 2 and 3 Months landscape with the months side by side; no title or address on the page
   const big = span < 12, land = prnLand(span), W = land ? 1600 : 1200, P = 28, G = 40, CW = { 1: 156, 2: 104, 3: 68, 12: 48 }[span], MT = big ? 34 : 28, MD = big ? 26 : 22, MW = CW * 7, X0 = (W - (big ? span * MW + (span - 1) * G : 3 * MW + 2 * G)) / 2;
@@ -3328,9 +3334,7 @@ function planCanvas(ys, o = {}) {
   const pct = (n, d) => { const m = /([\d.]+)%/.exec(v(n) || ""); return m ? m[1] / 100 : d; };
   const A = img ? { day: pct("--a-day", .12), hol: pct("--a-hol", .8), pto: pct("--a-pto", .84), off: pct("--a-off", .55), hatch: pct("--a-hatch", .75), mk: .84 } : null;   // the screen's body.art mixes
   const fade = (col, a) => A ? `rgba(${rgb(col).join(",")},${a})` : col;
-  const hatch = (() => { const t = document.createElement("canvas"); t.width = t.height = 7; const h = t.getContext("2d");
-    h.fillStyle = fade(v("--off"), A?.off); h.fillRect(0, 0, 7, 7); h.strokeStyle = fade(v("--off-hatch"), A?.hatch); h.lineWidth = 2;
-    for (const q of [-7, 0, 7]) { h.beginPath(); h.moveTo(q, 0); h.lineTo(q + 7, 7); h.stroke(); } return g.createPattern(t, "repeat"); })();
+  const hatch = hatchOf(g, fade(v("--off"), A?.off), fade(v("--off-hatch"), A?.hatch));
   const rr = (x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); };
   const txt = (t, x, y, font, col, al = "left") => { g.font = font; g.fillStyle = col; g.textAlign = al; g.fillText(t, x, y); };
   function swatch(k, sx, sy, w, h, cell = false) {
@@ -3437,10 +3441,7 @@ const DOC = { W: 816, H: 1056, S: 2.5 };
 function docItems() {
   const bl = shownBreaks(); if (!bl.length) return [];
   const AH = accrual().ahead, sdow = i => DAYNAMES[dowOf(i)].slice(0, 3), sd = i => { const d = dateOf(i); return `${sdow(i)} ${MNAMES[d.getMonth()].slice(0, 3)} ${d.getDate()}`; };
-  const out = x => !bl.some(q => x.a <= q.b && x.b >= q.a);
-  const alone = [...preRuns().filter(out).map(r => ({ a: r.a, b: r.b, t: preName(r), fig: `${plural(r.days.length, "day")}, pre-approved: not part of this request`, edge: "pre" })),
-    ...S.mand.list.filter(mandOff).map(r => ({ a: mandIdx(r.a), b: mandIdx(r.b), t: r.name })).filter(out).map(r => ({ ...r, fig: `${plural(r.b - r.a + 1, "day")} off, blackout dates: no PTO used`, edge: "leave" })),
-    ...[...PART.keys()].filter(i => !PTO.has(i)).map(i => ({ a: i, b: i, t: "Part-day PTO", fig: `${hrTxt(PART.get(i).h)} of PTO`, edge: "pto" }))].filter(r => inShown(r.a)).map(r => ({ ...r, an: [], p: [] }));
+  const alone = aloneRuns(bl).map(r => ({ ...r, fig: r.l, an: [], p: [] }));
   const items = bl.map(x => { const an = [], n = x.b - x.a + 1;
     for (let k = x.a; k <= x.b; k++) { const h = bankAt(k); if (h) an.push({ k: "legal", t: `${bankLabel(h)} · ${sd(k)}` }); if (OFFEV.has(k)) an.push({ k: "legal", t: `${OFFEV.get(k).n} · ${sd(k)}` });
       for (const e of at(k)) if (isRem(e)) an.push({ k: "pers", t: `${e.n} · ${sd(k)}` }); }
@@ -3452,9 +3453,9 @@ function docItems() {
 }
 function docPages() {
   const items = docItems(); if (!items.length) return [];
-  const { W, H, S: SC } = DOC, tok = {}, NAMES = ["--f-display", "--f-body", "--f-data", "--ink", "--muted", "--line", "--off", "--off-hatch", "--pto", "--pto-ink", "--c-legal", "--legal-ink", "--c-personal", "--pre", "--leave", "--streak", "--ovr"];
+  const { W, H, S: SC } = DOC, NAMES = ["--f-display", "--f-body", "--f-data", "--ink", "--muted", "--line", "--off", "--off-hatch", "--pto", "--pto-ink", "--c-legal", "--legal-ink", "--c-personal", "--pre", "--leave", "--streak", "--ovr"]; let tok;
   { const root = document.documentElement, was = root.dataset.theme; root.dataset.theme = "light"; const b = document.body, keep = b.getAttribute("style"); b.removeAttribute("style");   // the light tokens, then the theme back before a frame is drawn
-    const cs = getComputedStyle(b); for (const n of NAMES) tok[n] = cs.getPropertyValue(n).trim();
+    tok = tokensOf(NAMES);
     if (keep !== null) b.setAttribute("style", keep); if (was === undefined) delete root.dataset.theme; else root.dataset.theme = was; }
   const v = n => tok[n], FD = v("--f-display") || "sans-serif", FB = v("--f-body") || "sans-serif", FM = v("--f-data") || "monospace";
   const PX = 53, X1 = W - PX, IX = PX + 64, CALW = 7 * 22 + 6 * 3, KEYT = H - 37 - 9 - 13, LIM = KEYT - 12;
@@ -3478,8 +3479,7 @@ function docPages() {
     const c = document.createElement("canvas"); c.width = W * SC; c.height = H * SC; const g = c.getContext("2d"); g.scale(SC, SC); g.textBaseline = "alphabetic";
     const txt = (t, x, y, f, col, al = "left") => { g.font = f; g.fillStyle = col; g.textAlign = al; g.fillText(t, x, y); return g.measureText(t).width; };
     const rr = (x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); };
-    const hatch = (() => { const t = document.createElement("canvas"); t.width = t.height = 7; const h = t.getContext("2d"); h.fillStyle = v("--off"); h.fillRect(0, 0, 7, 7); h.strokeStyle = v("--off-hatch"); h.lineWidth = 2;
-      for (const q of [-7, 0, 7]) { h.beginPath(); h.moveTo(q, 0); h.lineTo(q + 7, 7); h.stroke(); } return g.createPattern(t, "repeat"); })();
+    const hatch = hatchOf(g, v("--off"), v("--off-hatch"));
     const cell = (k, x, y, w, h) => { g.fillStyle = k === "off" ? hatch : k === "pto" ? v("--pto") : k === "legal" ? v("--c-legal") : k === "pre" ? v("--pre") : k === "leave" ? v("--leave") : "#fff"; rr(x, y, w, h, 3); g.fill();
       if (k === "work" || k === "e") { g.strokeStyle = k === "e" ? "#EDF0F4" : v("--line"); g.lineWidth = 1; rr(x + .5, y + .5, w - 1, h - 1, 3); g.stroke(); } };
     g.fillStyle = "#fff"; g.fillRect(0, 0, W, H);
@@ -3668,7 +3668,7 @@ addEventListener("pageshow", ev => { if (!ev.persisted) return; let t = null; tr
 // page's (a light theme in light, a dark one in dark); in the other mode the choice is kept and nothing shows. A column left empty keeps the page's value: the colors, the
 // paper's fiber ("none", or four numbers, the color and opacity of the noise) and how much of each day lets the picture through (a_day ... a_tlp, CSS percentages).
 // The picture and the print are files in THEME_DIR (assemble.py: themes/ beside the artifact's page, /themes/ on ptomaxxer.com), loaded only when the theme is chosen
-// (the print only when Artwork opens); the tile's thumbnail is in the page.
+// (the print only when Artwork opens). PTO-692 (Lief, 12/31/2026): the tile's thumbnail is a file there too, which the browser asks for when the Theme pane first shows.
 const THEME_DIR = "themes/";
 const PALS = META.colors || [], palVars = p => Object.entries(p).filter(([k]) => !["id", "name", "mode"].includes(k)).map(([k, v]) => `--${k.replace(/_/g, "-")}:${v}`).join(";");
 document.head.append(Object.assign(document.createElement("style"), { textContent: PALS.map(p => { const q = `[data-pal="${p.id}"]`, v = palVars(p); return p.mode === "light" ? `:root${q}{${v}}` : `:root${q}[data-theme="dark"]{${v}}@media (prefers-color-scheme:dark){:root${q}:not([data-theme="light"]){${v}}}`; }).join("") }));
@@ -3720,14 +3720,14 @@ $("artv-s").addEventListener("wheel", ev => { const s = $("artv-s"); if (s.scrol
 addEventListener("resize", () => { if ($("artv").classList.contains("on")) artFit(); });
 // PTO-312 (Lief, chat 104): a tile is the name alone, no second line. PTO-535 (Lief, chat 105): the themes under Light and Dark. PTO-541 (chat 105): each opens
 // with its Default (no theme, that mode), offered always; choosing it clears the theme and sets the mode
-const thTile = t => `<button type="button" role="radio" data-id="${esc(t.id)}" aria-checked="false"><i style="background-image:url('${t.thumb}')"></i>${esc(t.name)}</button>`;
+const thTile = t => `<button type="button" role="radio" data-id="${esc(t.id)}" aria-checked="false"><i style="background-image:url('${THEME_DIR}${esc(t.thumb)}')"></i>${esc(t.name)}</button>`;
 // a color theme's tile: its own calendar in small, a break with a holiday and a PTO day in it
 const palTile = p => `<button type="button" role="radio" data-id="${esc(p.id)}" data-m="${p.mode}" aria-checked="false"><i class="thc" style="${palVars(p)}"><b></b><b class="h"></b><b></b><b></b><b class="p"></b></i>${esc(p.name)}</button>`;
 $("theme-g").innerHTML = ["light", "dark"].map(m => `<div class="divlab thm" role="presentation"><span>${m === "light" ? "Light" : "Dark"}</span></div>`
   + `<button type="button" role="radio" data-id="" data-m="${m}" aria-checked="false"><i class="thc th0${m === "dark" ? " dk" : ""}"><b></b><b class="h"></b><b></b><b></b><b class="p"></b></i>Default</button>`
   + PALS.filter(p => p.mode === m).map(palTile).join("") + (META.themes || []).filter(t => t.mode === m).map(thTile).join("")).join("");
 // PTO-532 (Lief, chat 105): where the pictures come from, said in the pane
-$("theme-src").textContent = `A theme\u2019s picture loads from ${location.host || "this page\u2019s folder"} only when you choose it; the previews are part of the page. Nothing is sent.`;
+$("theme-src").textContent = `A theme\u2019s picture loads from ${location.host || "this page\u2019s folder"} only when you choose it, and the previews when this pane opens. Nothing is sent.`;
 $("theme-g").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; setArt(b.dataset.id || null);
   if (b.dataset.m && (b.dataset.m === "dark") !== isDark()) $("theme").click(); });
 { let a = null; try { a = localStorage.getItem(ART_KEY); } catch (e) {} setArt(a, false); }
@@ -4133,13 +4133,11 @@ function scnApply(d) {   // the state alone, nothing drawn: tlPlans reads the ot
   mandNorm();
   mandBuild();
   for (const h of BANK) S.bank[h.id] = h.id in bank ? !!bank[h.id] : def.bank[h.id];
-  // PTO-095. A scenario kept before the PTO Inputs panel has no pin: its whole-day grants are read as
-  // entered, except a first year on the default and a later year equal to the one before, which are "not entered".
+  // PTO-692 (Lief, 12/31/2026): the readers of plans older than v0.8.71, the first version on ptomaxxer.com, are gone: a plan with no pin (PTO-095), with `major`, with no `hold`
+  // (pto, cal.mp, autod, pick), a hold row of kind "a", and one Days to Use figure for every year. No version since has written them.
   const carry = obj(d.carry), pn = obj(d.pin), num = v => typeof v === "number" && v >= 0 && v <= 8784 ? v : null;
   S.bal[YEAR - 1] = { grant: num(grant[YEAR - 1]), carry: num(carry[YEAR - 1]) };
-  if (d.pin) for (const y of YEARS) S.bal[y] = { grant: num(grant[y]), carry: num(carry[y]) };
-  else { const gs = YEARS.map(y => { const g = parseInt(grant[y], 10); return g >= 0 ? g : null; });
-    YEARS.forEach((y, x) => { S.bal[y] = { grant: gs[x] === (x ? gs[x - 1] : META.defaults.grant) ? null : gs[x], carry: null }; }); }
+  for (const y of YEARS) S.bal[y] = { grant: num(grant[y]), carry: num(carry[y]) };
   S.pin = { mode: pn.mode === "accrued" ? "accrued" : "granted", cad: PAYCAD.includes(pn.cad) ? pn.cad : "semi",
     pay: typeof pn.pay === "string" && mandIdx(pn.pay) !== null ? pn.pay : null };
   const sd = obj(d.start); S.start = { d: typeof sd.d === "string" && startIdx(sd.d) !== null ? sd.d : null, e: typeof sd.e === "string" ? sd.e : null }; startSync();
@@ -4155,7 +4153,6 @@ function scnApply(d) {   // the state alone, nothing drawn: tlPlans reads the ot
   if (Array.isArray(cal.im)) { let n = arr(d.pers).reduce((m, r) => Math.max(m, +r?.id || 0), 0); const co = [...arr(cal.co)], pers = [...arr(d.pers)];
     for (const r of cal.im) if (Array.isArray(r) && Number.isInteger(r[0]) && inRange(r[0])) { const t = dateOf(r[0]), y = yearOf(r[0]); imD.add(r[0]); if (r[2] === T_OFFICIAL) co.push(r[0]); else pers.push({ id: ++n, m: t.getMonth() + 1, d: t.getDate(), name: typeof r[1] === "string" ? r[1].slice(0, 60) : "", named: !!r[1], mode: oneMode(y) }); }
     cal.co = co; d = { ...d, pers }; }
-  for (const p of arr(d.major).map(leafCI)) if (p) LEAF.set(p, T_REM);   // plans saved before chat 37
   for (const r of arr(cal.leaf)) if (Array.isArray(r) && leafCI(r[0]) && okT(r[1])) LEAF.set(leafCI(r[0]), r[1]);
   for (const r of arr(cal.ev)) if (Array.isArray(r) && BY_ID.has(r[0]) && (okT(r[1]) || r[1] === T_OFFICIAL) && (r[1] >= T_REM || !NO_MAJOR.has(topOf(BY_ID.get(r[0]).home)))) setT(r[0], r[1] === T_REM && NO_MAJOR.has(topOf(BY_ID.get(r[0]).home)) ? T_ON : r[1]);
   US_HID.clear(); for (const k of arr(cal.uh)) if (k === "in" || BANK_BY_ID[k]) US_HID.add(k);
@@ -4169,30 +4166,18 @@ function scnApply(d) {   // the state alone, nothing drawn: tlPlans reads the ot
   offBuild(true);   // PTO-190: the days the Official events make days off
   PRE.clear(); for (const i of arr(d.pre)) if (Number.isInteger(i) && inRange(i)) PRE.add(i);
   PRENAME.clear(); for (const e of arr(d.prename)) if (Array.isArray(e) && Number.isInteger(e[0]) && typeof e[1] === "string") PRENAME.set(e[0], e[1].slice(0, 40));
-  // PTO-195: the PTO days and their kinds. Rows kept by v0.7.47 carry a card id, an adopted mark and a remembered holder: all
-  // ignored (k "a" was an Auto-plan long weekend: a Hand day with the Auto tag now). `given` is no longer read: a day given
-  // back from a card's centre is a card at rest by what its day carries. A plan kept before v0.7.47 has no `hold`: its days
-  // are read from pto, cal.mp, autod and pick. holdSync then settles whatever no longer fits.
+  // PTO-195: the PTO days and their kinds, from `hold`. holdSync then settles whatever no longer fits.
   PTO.clear(); HOLD.clear();
   { const okE = id => BY_ID.has(id) || (typeof id === "string" && !!BANK_BY_ID[id.slice(1)]), okD = i => Number.isInteger(i) && inRange(i) && !PRE.has(i);
-    if (Array.isArray(d.hold)) {
-      for (const r of d.hold) { if (!Array.isArray(r) || !okD(r[0])) continue; const k = r[1], a = !!r[3]; if (k === "e" && imD.has(r[0])) { put(r[0], { k: "h", a }); continue; }   // PTO-633: holdSync gives it to its reminder
-        if (k === "h" || k === "a") put(r[0], { k: "h", a: a || k === "a" }); else if (k === "c") put(r[0], { k: "c", a, s: r[4] === "L" || r[4] === "R" ? r[4] : undefined });   // no side kept (a plan of v0.7.48 to v0.7.56): holdSync gives it one (N9)
-        else if ((k === "e" && okE(r[2])) || (k === "r" && Number.isInteger(r[2]))) put(r[0], { k, id: r[2], a }); }
-      // v0.7.54: d.rest (Hand days at rest, v0.7.48 to v0.7.53) is no longer read
-    } else {
-      for (const i of arr(d.pto)) if (okD(i)) put(i, { k: "h" });
-      for (const r of arr(cal.mp)) if (Array.isArray(r) && okD(r[0]) && okE(r[1]) && PTO.has(r[0])) HOLD.set(r[0], { k: "e", id: r[1] });
-      for (const i of arr(d.autod)) if (HOLD.get(i)?.k === "h") HOLD.set(i, { k: "h", a: true });
-      for (const e of arr(d.pick)) if (Array.isArray(e)) { const own = /^(?:p:\d+:|e:)(\d+)$/.exec(String(e[0]));
-        for (const s of String(e[1]).split(",")) { const i = +s, h = HOLD.get(i); if (h && h.k === "h" && !(own && +own[1] === i)) HOLD.set(i, { k: "c", a: !!h.a }); } }
-    } }
+    for (const r of arr(d.hold)) { if (!Array.isArray(r) || !okD(r[0])) continue; const k = r[1], a = !!r[3]; if (k === "e" && imD.has(r[0])) { put(r[0], { k: "h", a }); continue; }   // PTO-633: holdSync gives it to its reminder
+        if (k === "h") put(r[0], { k: "h", a }); else if (k === "c") put(r[0], { k: "c", a, s: r[4] === "L" || r[4] === "R" ? r[4] : undefined });   // no side kept (a plan of v0.7.48 to v0.7.56): holdSync gives it one (N9)
+        else if ((k === "e" && okE(r[2])) || (k === "r" && Number.isInteger(r[2]))) put(r[0], { k, id: r[2], a }); } }
   { const m = new Map(); for (const r of arr(d.away)) if (Array.isArray(r) && Number.isInteger(r[0]) && inRange(r[0])) { if (!m.has(r[1])) m.set(r[1], { d: [], a: !!r[2] }); m.get(r[1]).d.push(r[0]); } AWAY = [...m.values()]; for (const g of AWAY) g.d.sort((x, y) => x - y); }   // PTO-623
   PART.clear(); for (const r of arr(d.part)) if (Array.isArray(r) && Number.isInteger(r[0]) && inRange(r[0]) && typeof r[1] === "number" && r[1] > 0 && r[1] < 24) PART.set(r[0], { h: r[1], keep: !!r[2] });
-  { const a = obj(d.auto); const okN = v => Number.isInteger(v) && v >= 0 && v <= 366 ? v : null;   // PTO-290: one figure for each year; an older scenario's single figure goes to every year
+  { const a = obj(d.auto); const okN = v => Number.isInteger(v) && v >= 0 && v <= 366 ? v : null;   // PTO-290: one figure for each year
     clearTimeout(AUTOT); AUTOSEEN = { sig: null, l: [] };
     const kOk = k => AUTO_K.some(x => x[0] === k) ? k : null, w = a.w;
-    S.auto = { k: kOk(a.k), s: kOk(a.s) || kOk(a.k) || "bal", w: Array.isArray(w) && Number.isInteger(w[0]) && w[0] >= 0 && w[0] < 12 && Number.isInteger(w[1]) && w[1] >= AUTO_MIN && w[1] < 12 ? [w[0], w[1]] : [...AUTO_ALL], n: Object.fromEntries(PYS.map(y => [y, okN(Number.isInteger(a.n) ? a.n : obj(a.n)[y])])) }; }
+    S.auto = { k: kOk(a.k), s: kOk(a.s) || kOk(a.k) || "bal", w: Array.isArray(w) && Number.isInteger(w[0]) && w[0] >= 0 && w[0] < 12 && Number.isInteger(w[1]) && w[1] >= AUTO_MIN && w[1] < 12 ? [w[0], w[1]] : [...AUTO_ALL], n: Object.fromEntries(PYS.map(y => [y, okN(obj(a.n)[y])])) }; }
   for (const r of arr(d.pers)) {
     if (!r || !useParse(mmdd(r.m, r.d)) || PERS.some(p => p.m === r.m && p.d === r.d)) continue;
     const p = { id: +r.id || ++persSeq, m: r.m, d: r.d, name: (r.named && fileName(r.name, 60)) || $("pers-form").dataset.default, named: !!r.named,

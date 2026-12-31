@@ -114,9 +114,9 @@ def closings():
 meta['closings'] = closings()
 # PTO-312 (Lief, chat 103): themes.tsv, a faded picture behind the calendar and the Timeline and the page's neutral colors warmed to it.
 # PTO-532 (Lief, chat 105): the picture (img) and the print (full) are files beside the page, loaded only when the theme is chosen
-# (assemble.py copies them to build/themes/); only the tile's thumbnail travels inside the page. An empty column keeps the page's own value.
+# (assemble.py copies them to build/themes/), and from PTO-692 the tile's thumbnail with them: nothing of a theme's pictures travels inside the page. An empty column keeps the page's own value.
 import base64
-meta['themes'] = [{**{k: v for k, v in r.items() if v != ''}, 'thumb': 'data:image/webp;base64,' + base64.b64encode(open(r['thumb'], 'rb').read()).decode()} for r in tsv('themes.tsv')]
+meta['themes'] = [{k: v for k, v in r.items() if v != ''} for r in tsv('themes.tsv')]   # PTO-692: the tile's thumbnail is a file too
 # PTO-626 (Lief, 12/27/2026): colors.tsv, the themes that are colors alone: a light and a dark row each, a column a token of the page (docs/themes.md).
 meta['colors'] = tsv('colors.tsv')
 # PTO-261 (Lief, chat 77): About's Attributions, the sites whose pages attest an event (provenance.tsv: live, a URL, not an
