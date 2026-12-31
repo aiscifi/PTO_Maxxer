@@ -1,5 +1,5 @@
 @echo off
-rem Keeps Lief's offline copy (this folder) level with GitHub. See README.md, "The offline mirror".
+rem Keeps the offline copy (this folder) level with GitHub. See docs/repository.md, "The offline mirror".
 rem   mirror.cmd install   (or a double-click) copy this file and hidden.vbs to %LOCALAPPDATA%\PTO_Maxxer_mirror, point the
 rem                        hourly Windows task at those copies and run one visible fetch (sign in once if asked)
 rem   mirror.cmd pull      what the task runs: fast-forward only, never prompts, never overwrites local edits

@@ -121,8 +121,8 @@ attachments; the link and the og-image are enough.
 > Some 2027 numbers, for 10 PTO days on the long-weekends plan: a federal calendar gives 40 days off in breaks, a bank
 > calendar 39, and a federal 9/80 schedule 44. Happy to run any scenario you'd like.
 >
-> Lief [last name]
-> Seaside, Oregon
+> [name]
+> [town, state]
 > ptomaxxer@gmail.com
 
 ### Axios (first, this week)
@@ -144,7 +144,7 @@ Axios ran its 2026 PTO-planning piece on 12/23/2025. Send to the reporter of las
 >
 > I can run any scenario you want for the story.
 >
-> Lief [last name], Seaside, Oregon, ptomaxxer@gmail.com
+> [name], [town, state], ptomaxxer@gmail.com
 
 ### Who to send it to
 
@@ -158,6 +158,6 @@ Find each reporter's address on the outlet's author page or contact page; do not
 | Fox Television Stations digital desk | Ran "How to get 51 days off in 2027" across Fox 5 NY, Fox 9, Fox 2 (11/24/2026) | This week |
 | SmarterTravel | Ran "How to Use Your PTO Strategically to Maximize Days Off in 2027" (12/2026) | Early January |
 | Allwork.Space | Republished the Fortune piece; future-of-work beat | Early January |
-| Daily Astorian / Seaside Signal | Local maker story | Any time |
+| Local newspapers | Local maker story | Any time |
 | HR trade press (SHRM, HR Dive) | The employer-schedule and accrual angle | January |
 | USA Today, The Washington Post, Forbes, The Points Guy | Rank on Bing for "maximize pto" with 2027 pieces (USA Today 11/23/2026, The Washington Post 12/09/2026) | Second wave, January |

@@ -5,8 +5,8 @@ and 'Record these comments as part of the "marketing" go-live.'
 
 ## Done
 
-- Google Search Console: domain property ptomaxxer.com, verified 12/22/2026 (owner aiscifi@gmail.com; verified through the
-  domain name provider), sitemap read the same day: 2 pages, Success. Search data appears after Google starts showing the site.
+- Google Search Console: domain property ptomaxxer.com, verified 12/22/2026 (through the domain
+  name provider), sitemap read the same day: 2 pages, Success. Search data appears after Google starts showing the site.
 - Bing Webmaster Tools: set up and linked to Google Search Console by Lief.
 - robots.txt allows every crawler; Cloudflare adds no AI-training block (measured 12/22/2026). Policy approved (PTO-031).
 - workers.dev addresses off since chat 73 (`wrangler.jsonc`), answering 404.
