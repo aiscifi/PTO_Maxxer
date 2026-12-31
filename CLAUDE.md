@@ -8,7 +8,7 @@ would need is pushed here, and it wins over project memory where the two disagre
 
 ```
 git fetch --unshallow origin main        # if the clone is shallow; pto report reads all history
-python3 tools/pto install; git config user.name Lief; git config user.email lief@pto-maxxer.invalid
+python3 tools/pto install                # the hooks, and Lief's name and GitHub address on every commit
 python3 tools/pto orient                 # labels, open rows, what is in progress; then read STATE.md
 ```
 
