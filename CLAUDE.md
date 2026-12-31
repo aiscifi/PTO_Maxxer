@@ -38,7 +38,7 @@ These are long. Search them for the part in hand; do not read them whole.
   To take the page, pull, see that `orient` shows no page row in progress, set your row to `In progress` and push. Setting it to
   `Built`, or back to `Open`, releases it. Data, research, promotion and mockups run beside it.
 - Pull with rebase before a commit, push right after, never force. An unpushed commit is lost with the thread's machine.
-  `Downloads\PTO_Maxxer` on Lief's computer is a mirror that an hourly task overwrites: do nothing there.
+  The owner's offline mirror is overwritten by an hourly task: never commit, push or delete there.
 - History was rewritten on 12/30/2026 so that commits carry Lief's GitHub address (PTO-689): every commit ID changed. An older clone is
   cloned afresh, never merged, rebased or pushed. `docs/old-commit-ids.tsv` gives the new ID for one cited in an older note.
 - Each new ask from Lief gets a row of its own when it arrives, however small, not a note inside another row; the reply names its number,
