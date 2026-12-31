@@ -21,7 +21,7 @@ async function launch(o = {}) {
     await page.route("**/*", r => { const u = new URL(r.request().url()); if (u.host !== "pto.test") return r.abort(); if (u.pathname === "/") return r.fulfill({ contentType: "text/html; charset=utf-8", body });
       const f = u.pathname.startsWith("/fonts/") ? path.join(B, "vendor", u.pathname) : path.join(B, "source", path.basename(u.pathname)); return fs.existsSync(f) ? r.fulfill({ path: f }) : r.fulfill({ status: 404, body: "" }); });
     await page.clock.setFixedTime(new Date(NOW)); await page.goto(HOST); await page.waitForFunction(() => typeof SUGS !== "undefined" && SCN_DEFAULT !== "");
-    await page.evaluate(`(${install.toString()})(); IMP = false; renderSugs(); setMode(${basic}, false);`); if (theme) await page.evaluate(t => setArt(t), theme);
+    await page.evaluate(`(${install.toString()})(); EVERY = false; renderSugs(); setMode(${basic}, false);`); if (theme) await page.evaluate(t => setArt(t), theme);
     for (const s of steps) {
       if (typeof s === "function") await page.evaluate(`(${s.toString()})()`);
       else if (typeof s === "string") await page.locator(s).first().click();
