@@ -116,7 +116,7 @@ Work in a scratch copy first. Build after each numbered group; the expected resu
 4. `months_years.tsv`: an Advent row for the new year (Advent Sunday is the fourth Sunday before Christmas; 2029: 12-02).
    `added.tsv`, `sports.tsv`, `sky.tsv`: the new year's rows. `mandated.tsv`: three Teacher rows and two Manufacturer rows
    (the Manufacturer rule is in the file's header).
-5. Each `on` row of `state_days_added.tsv` and `state_closings.tsv`: add the new year's date. The `wording` column of the
+5. Each `on` row of `state_days_added.tsv` and `state_closings.tsv`: add the new year's date. A state's closing that falls on another day than its event's own (a Saturday taken on Friday) needs its row in `state_days_added.tsv` too (PTO-707): the data pass names each one that is missing. The `wording` column of the
    first gives the rule; `on_rows.py` computes it and checks the rule against the dates already there. Even-year rows
    (Return Day, Susan B. Anthony Day) get none in an odd year. Lithuanian Day (CT) has no rule on file.
 6. Run in chat 95; the earlier years came out identical. Regenerate the three JSON files in a copy of

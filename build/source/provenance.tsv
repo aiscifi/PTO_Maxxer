@@ -6954,3 +6954,5 @@ E06936	Foundation Day (substitute day)	world	live	government	JP		date-holidays (
 E06937	Showa Day (substitute day)	world	live	government	JP		date-holidays (national)	data set	C	C	no		
 E06938	Buddha's Birthday (substitute day)	world	live	government	KR		date-holidays (national)	data set	C	C	no		
 E06939	Children's Day (substitute day)	world	live	government	KR		date-holidays (national)	data set	C	C	no		
+E06940	Christmas Day (observed)	state	live	government	State: SC		state_closings.tsv	statute	A	A	no		
+E06941	Christmas Holiday	state	live	government	State: NC		state_closings.tsv	statute	A	A	no		

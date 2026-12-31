@@ -992,3 +992,11 @@ typed reminder, or an event or US holiday at `T_REM`; `remEvs(i)`, `remAny(i)`, 
 
 `openDay()` is `TODAY_I` where the calendar shows it (a cell, or a gray one, of a month that is not hidden, and not outside a Custom Range), else null. The load, `viewChanged`, `startSet` and `applyScenario` set
 `selDay` to it. `homeDay()` still says where the calendar opens. The page tests' clock stands before the first day, so there no day is selected; the case "PTO-691 today" opens the page on five dates.
+
+## Observed dates by package, and a state's events (v2.2.40)
+
+- **PTO-706.** `sched` marks Federal and Bank. `OBSC`: the rows are dated by the schedule, as `S.pk` is such a package; `bankPlace` sets it, and `bankTake`, the Reset and `scnApply` call that. `ONDAY` is always the schedule's; `pkgMap`
+  reads it only for a marked package. `OBSM`: a date moves, so a package of the other kind cannot be the one that fits by hand (`pillOf`).
+- **PTO-707.** Every day a state's offices close is tied to an event with the state's tag (`state_days_added.tsv`, tags on Election Day - President), Company Holidays rows and the Confederate days (dropped, Lief, chat 34) apart.
+  The data pass checks it. A kept tick (`cal.sd`) is read by its date alone, since the event it is tied to can change.
+- **PTO-709.** `plKey`: what the search reads for places. A national event is found by a state's name only where State and Local lists it.

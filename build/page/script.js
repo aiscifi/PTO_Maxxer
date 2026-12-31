@@ -66,10 +66,13 @@ const PKG_MATCH = PKGS.map(p => p.k);
 // schedule has the person at work that day, else the Observed one. The Observed day is the nearest workday of the schedule, before a Saturday's holiday (h.def off) and after a Sunday's
 // (on, the Fed's own rule and part of every package; the other is OPM's, in the packages marked opm). bankPlace dates the rows, so with Saturday and Sunday off they stand as in the table.
 const OBS = new Map(BANK.filter(h => h.obs).map(h => [h.of, { o: h, h: BANK.find(x => x.id === h.of), i: h.i }])), ONDAY = new Set();   // ONDAY: the holidays kept on their own date
+// PTO-706 (Lief, 12/31/2026: "Calculate the date for Federal and Bank"): only the packages marked sched follow the schedule. Core and All, and a list of no package, keep the published dates, the Saturday-and-Sunday ones.
+// OBSC: the rows are dated by the schedule, for the package last on (S.pk) is such a one; OBSM: the schedule dates one of them apart from the table. A state's schedule (stPk, no k) goes with the rows as they are
+let OBSC = true, OBSM = false; const pkSched = pk => pk.k ? !!pk.sched : OBSC;
 const pkgMap = pk => Object.fromEntries(BANK.map(h => {
   if (pk.force && pk.force.includes(h.id)) return [h.id, true];
   if (!pk.set.includes(baseId(h))) return [h.id, false];
-  const q = OBS.get(h.of), away = !!q && !ONDAY.has(h.of) && (q.o.def || !!pk.opm || !!pk.every); return [h.id, h.obs ? away : !away]; }));
+  const q = OBS.get(h.of), away = !!q && !(ONDAY.has(h.of) && pkSched(pk)) && (q.o.def || !!pk.opm || !!pk.every); return [h.id, h.obs ? away : !away]; }));
 // The packages as they were until v2.2.35, for the plans kept then: every Sunday holiday was ticked with its Observed day, and the schedule played no part
 const pkgWas = pk => Object.fromEntries(BANK.map(h => { const q = OBS.get(h.of); return [h.id, !!pk.every || (pk.set.includes(baseId(h)) && (h.obs ? h.def || !!pk.opm : !(q && !q.o.def && pk.opm)))]; }));
 const bankLabel = h => h.obs ? `${h.name} (observed)` : h.name;
@@ -235,9 +238,9 @@ skyPlace();
 
 // ---------- day status ----------
 // PTO-706: the Observed rows dated by the schedule. True where a row or the day a holiday is given on changed
-function bankPlace() { let ch = false;
+function bankPlace() { let ch = false; { const p = PKGS.find(p => p.k === S.pk), c = !p || !!p.sched; if (c !== OBSC) { OBSC = c; ch = true; } } OBSM = false;
   for (const [id, q] of OBS) { const on = !schedOff(q.h.i), st = q.o.def ? 1 : -1; let i = q.h.i + st; while (Math.abs(i - q.h.i) < 7 && schedOff(i)) i += st;
-    const to = on || schedOff(i) ? q.i : i; if (on !== ONDAY.has(id)) { ch = true; if (on) ONDAY.add(id); else ONDAY.delete(id); }
+    const cal = on || schedOff(i) ? q.i : i, to = OBSC ? cal : q.i; if (on || cal !== q.i) OBSM = true; if (on !== ONDAY.has(id)) { ch = true; if (on) ONDAY.add(id); else ONDAY.delete(id); }
     if (to !== q.o.i) { const e = at(q.o.i).find(e => e.bank === q.o.id); if (e && evMove(e, q.o.i, to)) { q.o.i = to; ch = true; } } }
   if (ch) allSync(); return ch; }
 // The rows follow the package they were ticked by: the one that fits best (every row, where a pill is on). was: that package's rows before the change. A holiday ticked in another way than
@@ -670,7 +673,7 @@ function pkgOf() { if (stOwn()) { const m = stMap(), f = stFree(); if (STD.size 
 // other row is as the package has it. An exact match comes first; the state field is on while all of the state's own days are ticked.
 const stRow = h => SADD && stOwn() && !FED11.includes(baseId(h)) && !!stMap()[h.id];   // a holiday row of the state's own, as the list's preview shows it (PTO-444: no Federal holiday, a Saturday one the state does not move included)
 const stKept = () => new Set(BANK.filter(h => S.bank[h.id] && stRow(h)).map(h => h.id));
-const pillOf = () => { const own = new Set(BANK.filter(stRow).map(h => h.id)), fit = loose => [...(S.pk ? [S.pk] : []), ...PKG_MATCH].find(k => { const m = pkgMap(PKGS.find(x => x.k === k)); return BANK.every(h => !!S.bank[h.id] === !!m[h.id] || (loose && own.has(h.id) && S.bank[h.id])); }) || "";
+const pillOf = () => { const own = new Set(BANK.filter(stRow).map(h => h.id)), fit = loose => [...(S.pk ? [S.pk] : []), ...PKG_MATCH].find(k => { const p = PKGS.find(x => x.k === k), m = pkgMap(p); return (!OBSM || pkSched(p) === OBSC) && BANK.every(h => !!S.bank[h.id] === !!m[h.id] || (loose && own.has(h.id) && S.bank[h.id])); }) || "";
   return fit(false) || (SADD && stOwn() ? fit(true) : ""); };
 const stAll = () => { if (!SADD || !stOwn()) return false; const f = stFree(); return f.every(d => STD.get(d.i) === d.e.id) && BANK.every(h => S.bank[h.id] || !stRow(h)); };
 // A year's Holiday List is Custom where its days are not those of a package (Lief, chat 93): a holiday ticked or unticked by hand, or an event made a holiday in Events. The state's own days, ticked or not, leave it
@@ -690,7 +693,7 @@ function syncPkg() { const k = pillOf(); if (k) S.pk = k; S.pkg = pkgOf();   // 
 // PTO-397 (Lief, chat 85): each pill is on or off. A click on a pill that is off turns it on (one at a time, as before); a click on
 // the pill that is on turns it off, and off is None: no holiday ticked. None has no pill (PTO-392's pill and the All / None
 // click-through of v2.0.g to v2.0.i are gone); it stays a row of packages.tsv.
-function bankTake(m) { const own = stKept(); STNEW = new Set([...own].filter(id => !m[id])); Object.assign(S.bank, m); for (const id of own) S.bank[id] = true;   // PTO-418: STD and the state's holiday rows stay
+function bankTake(m) { bankPlace(); const own = stKept(); STNEW = new Set([...own].filter(id => !m[id])); Object.assign(S.bank, m); for (const id of own) S.bank[id] = true;   // PTO-418: STD and the state's holiday rows stay
   Object.assign(INBANK, S.bank); cycDrop(null); US_HID.clear(); US_CAL.clear(); offBuild(); prune(); renderSchedule(); baseChanged(); renderTree(); }
 const pkgNone = () => { S.pk = "none"; bankTake(pkgMap(PKGS.find(x => x.k === "none"))); };
 // PTO-185: the schedules. The state's own is taken by the state field under them (PTO-415; a pill named for the state until v2.0.r).
@@ -789,7 +792,7 @@ function buildPkg() {
   combo(ci, $("ctry-list"), CTRYS, () => ({ v: CTRY, name: cname() }), x => { CTRY = x.v; const us = CTRY === "US"; if (!us && S.st) stClear();
     si.disabled = !us; $("stbox").classList.toggle("off", !us); });
   // PTO-291 (Lief, chat 63): Employer Holidays Reset, the Your Schedule Reset's look: Federal, no state, every row as Federal has it
-  askReset("hdef", "Company Holidays", () => { si.value = ""; STD.clear(); CO.clear(); STNEW.clear(); SADD = false; S.st = ""; skyPlace(); S.pk = PKGS[0].k; Object.assign(S.bank, PKG0()); Object.assign(INBANK, S.bank);
+  askReset("hdef", "Company Holidays", () => { si.value = ""; STD.clear(); CO.clear(); STNEW.clear(); SADD = false; S.st = ""; skyPlace(); S.pk = PKGS[0].k; bankPlace(); Object.assign(S.bank, PKG0()); Object.assign(INBANK, S.bank);
     cycDrop(null); US_HID.clear(); US_CAL.clear(); offBuild(); prune(); renderSchedule(); baseChanged(); renderTree(); });
   S.st = ""; S.pk = PKGS[0].k; Object.assign(S.bank, pkgMap(PKGS[0])); Object.assign(INBANK, S.bank);   // Federal is the default schedule; no state
 }
@@ -1211,16 +1214,16 @@ function topFirst(key, rows) { if (key === "sel") return [rows, 0];
   if (!TOPSET.has(key)) TOPSET.set(key, new Set(rows.filter(r => (visible(r[1]) ? r[1].tier ?? T_ON : T_OFF) < T_OFF).map(r => keyOf(r[1]))));
   const top = TOPSET.get(key), a = rows.filter(r => top.has(keyOf(r[1]))), b = rows.filter(r => !top.has(keyOf(r[1])));
   return [a.concat(b), a.length && b.length ? a.length : 0]; }
-// PTO-185 (Lief, chat 53): stf, the State and local list: a filter by state under the rule, for what is below it. The field fills in
+// PTO-185 (Lief, chat 53): stf, the State and local list: a filter by state (over the list, and for all of it, from v2.2.40). The field fills in
 // as he types and Enter takes the state; each state taken is a pill, and a click on it lets it go.
 const stBar = () => `<div class="stf"><input type="text" id="stf-in" placeholder="Filter by state" aria-label="Filter by state: type a state and press Enter" ${NOFILL} spellcheck="false">${STATES.filter(s => SF.has(s.k)).map(s => `<button type="button" class="stp" data-st="${s.k}" aria-pressed="true" title="Stop filtering by ${esc(s.name)}">${esc(s.name)} \u00d7</button>`).join("")}</div>`;
 function evList(el, level, key, rows0, empty, stf) {
   const box = document.createElement("div"); box.className = `sel-list in-tree l${level}`; box.dataset.key = key;
-  let [rows, cut] = topFirst(key, rows0), html = "", x = 0, bar = !stf; const lim = PGL.get(key) || SEL_PAGE;
-  if (stf) { const top = TOPSET.get(key); cut = rows.filter(r => top.has(keyOf(r[1]))).length; if (SF.size) rows = rows.filter((r, n) => n < cut || r[1].sts.some(k => SF.has(k))); if (!cut) { html = stBar(); bar = true; } }
+  let [rows, cut] = topFirst(key, rows0), html = "", x = 0; const lim = PGL.get(key) || SEL_PAGE;
+  if (stf) { const top = TOPSET.get(key); if (SF.size) rows = rows.filter(r => r[1].sts.some(k => SF.has(k))); cut = rows.filter(r => top.has(keyOf(r[1]))).length; html = stBar(); }   // PTO-709: the field is over the whole list and filters all of it
   for (const [i, e] of rows.slice(0, lim)) {
     const t = visible(e) ? dispTier(e) : T_OFF;
-    if (cut && x++ === cut) { html += `<hr class="cut">`; if (!bar) { html += stBar(); bar = true; } }
+    if (cut && x++ === cut) { html += `<hr class="cut">`; }
     // PTO-382 (Lief, chat 80): a row as a Day details row: the icon in a slot of its own before the text, the state pill, the
     // new-tab mark right of it; a click anywhere on the row steps it (the mark opens its page) and moves the calendar to the day.
     const cur = selDay === i && CUR === keyOf(e), ic = iconFor(e), l = linkOf(e), steps = e instanceof Ent ? stepsOf(e, i) : STEPS;
@@ -1228,8 +1231,7 @@ function evList(el, level, key, rows0, empty, stf) {
     const tg = [e.plF || placeOf(e), e.src && e.src.tag, e.solemn ? "Solemn day" : ""].filter(Boolean).join(" \u00b7 ");
     html += `<div class="row t${t}${cur ? " cur" : ""}" data-i="${i}" data-k="${keyOf(e)}"${tg ? ` title="${esc(tg)}"` : ""}><span class="ic">${ic ? svgIcon(ic) : ""}</span><span class="dt">${monDay(i)}</span><span class="en">${esc(e.n)}</span>${solTag(e)}${srcOnly(e)}<button type="button" class="stw" title="${stTip(steps)}">${ST_WORD(t, e)}</button>${l ? extLink(l, e.n) : `<span class="ext"></span>`}</div>`;
   }
-  if (!bar && rows.length <= lim) html += `<hr class="cut">` + stBar();
-  if (stf && SF.size && rows.length === cut) html += `<p class="note">No days for the states selected, in the years selected.</p>`;
+  if (stf && SF.size && !rows.length) html += `<p class="note">No days for the states selected, in the years selected.</p>`;
   else if (!rows.length) html += `<p class="note">${empty || "Nothing in the years selected."}</p>`;
   if (rows.length > lim) html += `<button type="button" class="more-btn">Show ${Math.min(SEL_PAGE, rows.length - lim)} more of ${(rows.length - lim).toLocaleString()}</button>`;
   box.innerHTML = html; el.appendChild(box);
@@ -3588,7 +3590,9 @@ async function docPdf() { const { jsPDF } = await loadPdfLib(), doc = new jsPDF(
   return doc.output("arraybuffer"); }
 // ---------- search ----------
 const unacc = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "");   // PTO-621 (Lief, chat 117): "dia" finds "Día"
-const ALL = []; BYDAY.forEach((day, k) => day.forEach(e => ALL.push({ i: k - OFF, e, k: unacc((e.n + " " + (e.al || []).join(" ") + " " + (e.plF || e.plS || placeOf(e))).toLowerCase()) })));
+// PTO-709 (Lief, 12/31/2026: "search for Louisiana and have it show all the events tied to that state, excluding the national events"): a state's name finds a national event only where State and Local lists it; a tag that names a city is found by its state too
+const plKey = e => !(e instanceof Ent) ? placeOf(e) : e.plS && !e.ps.some(p => META.placeLists.includes(p)) ? "" : [e.plF || e.plS || placeOf(e), ...e.sts.map(k => PLACES[k][1])].join(" ");
+const ALL = []; BYDAY.forEach((day, k) => day.forEach(e => ALL.push({ i: k - OFF, e, k: unacc((e.n + " " + (e.al || []).join(" ") + " " + plKey(e)).toLowerCase()) })));
 function allSync() { const on = new Map(); BYDAY.forEach((day, k) => { for (const e of day) on.set(e, k - OFF); }); for (const x of ALL) x.i = on.get(x.e) ?? x.i; ALL.sort((a, b) => a.i - b.i); }   // after a holiday's Observed day or a celestial event moved
 // PTO-378 (Lief, chat 80): where the results hold a national event and state observances of the same name (or of a name
 // search_groups.tsv puts under it), the national dates
@@ -4171,7 +4175,7 @@ function scnApply(d) {   // the state alone, nothing drawn: tlPlans reads the ot
   S.mand = { k: null, list: mread(mrows, r => MSETS.includes(r.t) ? r.t : old), kept: {} }; SXD.lv = false;
   for (const k of MSETS) { const l = mread(arr(obj(md.kept)[k]).filter(r => r && typeof r === "object"), () => k); if (l.length && !S.mand.list.some(r => r.t === k)) S.mand.kept[k] = l; }   // PTO-411
   mandNorm();
-  mandBuild(); bankPlace();
+  mandBuild();
   for (const h of BANK) S.bank[h.id] = h.id in bank ? !!bank[h.id] : def.bank[h.id];
   // PTO-692 (Lief, 12/31/2026): the readers of plans older than v0.8.71, the first version on ptomaxxer.com, are gone: a plan with no pin (PTO-095), with `major`, with no `hold`
   // (pto, cal.mp, autod, pick), a hold row of kind "a", and one Days to Use figure for every year. No version since has written them.
@@ -4201,8 +4205,8 @@ function scnApply(d) {   // the state alone, nothing drawn: tlPlans reads the ot
   if (LEAF.size) { const was = [...BY_ID.values()].map(e => [e, e.tier]); LEAF.clear(); for (const [e, t] of was) t === e.t0 ? EVS.delete(e.id) : EVS.set(e.id, t); }   // PTO-177: a subcategory no longer holds a state
   S.st = typeof cal.st === "string" && ST_BY[cal.st] ? cal.st : ""; STD.clear();   // PTO-185: the state, and its days that are ticked
   skyPlace();
-  S.pk = PKG_MATCH.includes(d.hol) ? d.hol : ""; if (typeof d.hol !== "string") bankFollow(pkgNear(pkgWas, S.bank), S.bank, INBANK);   // PTO-706: a plan kept by v2.2.35 or before
-  if (S.st) for (const r of arr(cal.sd)) if (Array.isArray(r)) { const q = stFree().find(d => d.i === r[0] && (d.e.id === r[1] || /^s\d+$/.test(r[1]))); if (q) STD.set(r[0], q.e.id); }
+  S.pk = PKG_MATCH.includes(d.hol) ? d.hol : ""; { const was = typeof d.hol !== "string" ? pkgNear(pkgWas, S.bank) : null; if (was) S.pk = was.pk.k || ""; bankPlace(); if (was) bankFollow(was, S.bank, INBANK); }   // PTO-706: a plan kept by v2.2.35 or before
+  if (S.st) for (const r of arr(cal.sd)) if (Array.isArray(r)) { const q = stFree().find(d => d.i === r[0]); if (q) STD.set(r[0], q.e.id); }
   CO.clear(); for (const i of arr(cal.co)) if (Number.isInteger(i) && inRange(i)) CO.add(i);   // PTO-212
   stRead();
   offBuild(true);   // PTO-190: the days the Official events make days off

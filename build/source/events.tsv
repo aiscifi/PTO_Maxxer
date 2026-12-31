@@ -6941,3 +6941,5 @@ E06936	world|JP|Foundation Day (substitute day)	Foundation Day (substitute day)	
 E06937	world|JP|Showa Day (substitute day)	Showa Day (substitute day)	world/Asia-Pacific/Japan	observance	abroad	4	world		yes
 E06938	world|KR|Buddha's Birthday (substitute day)	Buddha's Birthday (substitute day)	world/Asia-Pacific/South Korea	observance	abroad	4	world		yes
 E06939	world|KR|Children's Day (substitute day)	Children's Day (substitute day)	world/Asia-Pacific/South Korea	observance	abroad	4	world		yes
+E06940	region|US|christmas day (observed)	Christmas Day (observed)	region/US	observance	state	4	state		yes
+E06941	region|US|christmas holiday	Christmas Holiday	region/US	observance	state	4	state		yes

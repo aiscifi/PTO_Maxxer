@@ -88,7 +88,7 @@ meta = {
     'short': {r['name']: r['short'] for r in tsv('short_names.tsv')},
     'placeLists': SET['place_lists'].split('|'),
     'extra': [{'k': r['id'], 'name': r['name'], 'rule': [r['rule'].split()[0]] + [int(x) for x in r['rule'].split()[1:]]} for r in tsv('employer_days.tsv')],   # PTO-170
-    'pkgs': [{'k': r['id'], 'name': r['name'], 'set': r['days'].split(','), **({'opm': True} if r['opm'] == 'yes' else {}), **({'every': True} if r['every'] == 'yes' else {})} for r in tsv('packages.tsv')],
+    'pkgs': [{'k': r['id'], 'name': r['name'], 'set': r['days'].split(','), **({'opm': True} if r['opm'] == 'yes' else {}), **({'every': True} if r['every'] == 'yes' else {}), **({'sched': True} if r['sched'] == 'yes' else {})} for r in tsv('packages.tsv')],
     'noMajorTops': SET['no_major_tops'].split(','),   # PTO-139, chat 37
     'countries': [{'code': r['code'], 'name': r['name']} for r in tsv('countries.tsv')],   # PTO-386 (chat 85): the Country field's list, after the United States
 }

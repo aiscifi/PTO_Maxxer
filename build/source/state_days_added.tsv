@@ -78,3 +78,14 @@ Utah Fallen Heroes Days	nth 8 5 2 0	day	UT		state	second Friday and Saturday in 
 Utah Fallen Heroes Days	nth 8 5 2 1	day	UT		state	second Friday and Saturday in August	63G-1-401(10)
 Washington's Birthday observed	date 12 24	day	GA	GA	state	December 24 (if Wednesday, observed Friday December 26)	
 Wyoming Cowboy and Cowgirl Legacy Week	on 2027-09-12 2028-09-10 2029-09-09	week	WY		state	Sunday of third calendar week of September	Wyo. Stat. s. 8-4-113(a)
+Christmas Holiday	on 2027-12-27 2028-12-26 2029-12-24	day	NC	NC	state	The state's Christmas closing (PTO-707)	state_closings.tsv
+Christmas Holiday	on 2028-12-27 2029-12-26	day	NC	NC	state	The state's Christmas closing (PTO-707)	state_closings.tsv
+Christmas Day (observed)	on 2027-12-27	day	SC	SC	state	The Monday after, where December 25 is a Saturday (PTO-707)	state_closings.tsv
+Day after Christmas	on 2027-12-28	day	SC	SC	state	Tuesday, where Christmas is observed on Monday (PTO-707)	state_closings.tsv
+Emancipation Day	on 2028-04-17	day	DC	DC	state	Observed on Monday, where April 16 is a Sunday (PTO-707)	state_closings.tsv
+Lincoln's Birthday	on 2028-02-11	day	CT IL MO	CT IL MO	state	Observed on Friday, where February 12 is a Saturday (PTO-707)	state_closings.tsv
+Pioneer Day	on 2027-07-23	day	UT	UT	state	Observed on Friday, where July 24 is a Saturday (PTO-707)	state_closings.tsv
+Primary Election Day	on 2028-05-09	day	WV	WV	state	Second Tuesday in May of an even year (PTO-707)	state_closings.tsv
+Truman Day	on 2027-05-07	day	MO	MO	state	Observed on Friday, where May 8 is a Saturday (PTO-707)	state_closings.tsv
+Washington's Birthday	date 12 24	day	IN	IN	state	Observed December 24 (PTO-707)	state_closings.tsv
+West Virginia Day	on 2027-06-21	day	WV	WV	state	Observed on Monday, where June 20 is a Sunday (PTO-707)	state_closings.tsv

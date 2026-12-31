@@ -49,6 +49,15 @@ function fed(y) {
   for (const o of th) for (const f of o.f) F.push(`theme ${o.id}: ${f}`);
   { const ab = require("path").join(__dirname, "../../build/static/about.html"), fs = require("fs"), esc = x => x.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;");
     if (fs.existsSync(ab)) { const a = fs.readFileSync(ab, "utf8"); for (const o of th) if (o.credit && !a.includes(esc(o.credit))) F.push(`theme ${o.id}: /about does not credit it`); } }   // PTO-561 (chat 107): build/build.sh writes it
+  // PTO-707 (Lief, 12/31/2026): every day a state's offices close has its event, tied to the state or a national one; a Company Holidays row stands for itself, and no event is rooted in the Confederacy (Lief, chat 34)
+  for (const f of await p.evaluate(() => STATES.flatMap(s => (ST_DAYS.get(s.k) || []).filter(d => !BANK.some(h => h.i === d.i) && !/Confederate|Jefferson Davis/.test(d.n) && !(d.e instanceof Ent && d.e.sts.includes(s.k))).map(d => `${s.name}: ${d.n}, ${isoOf(d.i)}, has no event of the state's (state_days_added.tsv)`)))) F.push(f);
+  // PTO-709 (Lief, 12/31/2026): State and Local filtered by Louisiana, and the search for it, show what is tied to the state: Mardi Gras, and no national event such as Good Friday
+  for (const f of await p.evaluate(() => { const F = [], P = META.placeLists[0], la = ST_BY["US-LA"].k; OPEN.clear(); OPEN.add("usobs"); OPEN.add(P); SF.add(la); PGL.set(P, 1e4); renderTree();
+    const names = [...document.querySelectorAll("#tree .stf ~ .row .en")].map(e => e.textContent), want = rowsOf(e => e instanceof Ent && e.ps.includes(P) && e.sts.includes(la)).map(r => r[1].n); SF.clear(); OPEN.clear(); PGL.clear(); renderTree();
+    if (names.length < 10 || names.slice().sort().join() !== want.sort().join()) F.push(`State and Local filtered by Louisiana lists ${names.length} rows, ${want.length} are tied to it`);
+    $("q").value = "Louisiana"; $("q").dispatchEvent(new Event("input")); const found = HITS.map(h => h.e.n); $("q").value = ""; $("results").hidden = true;
+    for (const [w, l] of [["the filter", names], ["the search", found]]) { if (!l.some(n => n.startsWith("Mardi Gras"))) F.push(`${w} for Louisiana lacks Mardi Gras`); if (l.includes("Good Friday")) F.push(`${w} for Louisiana holds Good Friday`); }
+    return F; })) F.push(f);
   for (const e of p.errors) F.push("page error: " + e);
   await H.close();
   const s = `${((Date.now() - t0) / 1000).toFixed(0)}s`;

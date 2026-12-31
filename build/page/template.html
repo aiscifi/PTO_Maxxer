@@ -1457,7 +1457,7 @@ body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.
 /* PTO-629: the settings row's boxes on the same lines: a button at the right ends where the box's content ends, a foot of words stands level with the other boxes' */
 .strip #calcdef:not([data-arm]) { text-align: right; }
 .strip #sumpd { padding-inline: 0; } .strip #p-calc > .calcp { margin-top: auto; justify-content: space-between; } .strip .calcp button { flex: none; min-height: 0; height: 17px; padding-block: 0; line-height: 17px; position: relative; top: 0; margin-inline: -4px; font-size: 12px; font-weight: 600; }
-:is(.plist .rep, .plist .ptoadd, .node .clr, .node .st, .node.sel-row .st) { font-family: var(--f-body); }   /* words on a button take the page's face; the data face is for figures */
+:is(.plist .rep, .plist .ptoadd, .node .clr, .node .st, .node.sel-row .st, .sel-list.in-tree .stf .stp) { font-family: var(--f-body); }   /* words on a button take the page's face; the data face is for figures */
 .legal input[type="checkbox"] { cursor: pointer; } .legal label.before input { cursor: default; }
 .lg.str.free { background: color-mix(in srgb, var(--streak) 26%, var(--surface)); border-color: color-mix(in srgb, var(--streak) 45%, var(--surface)); }
 body.xp .lbl .ln { hyphens: manual; }   /* PTO-691: lblFit() gives a word wider than the day its soft hyphens; every other word stays whole */

@@ -4,7 +4,7 @@
 #   rescope (to: general, national, state, abroad), rename (to: new name), drop, tag (to: place code; value: day_off=yes|optional, city=),
 #   date (to: YYYY-MM-DD, the event's own date that year; value also=yes: beside its others), unalias (to: one alias, or * for all of them), mark (to: solemn; a day of remembrance or mourning, shown with a ribbon icon after the name; says nothing of the tier), undate (to: YYYY-MM-DD, a date the event no longer keeps), untag (to: a place code the event no longer has; a date kept only there goes too). rename value alias=no: the old name is not kept.
 #   tier (to: 2 Major: known nationally, most households take part; 3 Important: known nationally, many take part by choice; 4 Common: known nationally, some take part or the day is only noted;
-#   5 All others: not widely known, the default; 1 is Official / Employer, the federal holidays, which are not events, so no row may set it. Renumbered from 0 to 4 at PTO-172), list (to: a category the event is also listed in; its home stays `category`). A national event is never also listed in State & Local (PTO-709; events.py leaves such a row out).
+#   5 All others: not widely known, the default; 1 is Official / Employer, the federal holidays, which are not events, so no row may set it. Renumbered from 0 to 4 at PTO-172), list (to: a category the event is also listed in; its home stays `category`). State & Local: a national event is also listed there only where Lief says so (PTO-709, 12/31/2026: 12 are, and not the holidays kept everywhere, Good Friday, Easter, Christmas Eve and the like).
 #   rescope national tags the event with the home country; scope itself is computed from the place tags.
 # event: an id from events.tsv, or cat:<category> for every event the sources read into that category. name: for reading; the build checks it.
 n	action	event	name	to	value	decided	note
@@ -95,6 +95,14 @@ n	action	event	name	to	value	decided	note
 86	rescope	E03864	Election Day (state & local elections)	national		Lief, chat 34	a US national day, now homed in US observances
 87	merge	E04067	Election Day	E03864		Lief, chat 34	the same day; the five states that keep it as a day off become tags
 88	merge	E04073	General Election Day	E03863		Lief, chat 34	the same day; Hawaii keeps it as a day off
+89	list	E03889	Mardi Gras	usobs/State & Local		Lief, chat 34	also in State & local: a state keeps it as a day off or observes it
+90	list	E04543	Lincoln's Birthday	usobs/State & Local		Lief, chat 34	also in State & local: a state keeps it as a day off or observes it
+92	list	E02076	National Farm Workers Day	usobs/State & Local		Lief, chat 34	also in State & local: a state keeps it as a day off or observes it
+93	list	E04497	Arbor Day	usobs/State & Local		Lief, chat 34	also in State & local: a state keeps it as a day off or observes it
+94	list	E04545	Malcolm X Day	usobs/State & Local		Lief, chat 34	also in State & local: a state keeps it as a day off or observes it
+96	list	E04090	Susan B. Anthony Day	usobs/State & Local		Lief, chat 34	also in State & local: a state keeps it as a day off or observes it
+97	list	E04521	Emancipation Day	usobs/State & Local		Lief, chat 34	also in State & local: a state keeps it as a day off or observes it
+99	list	E03863	Election Day (presidential election)	usobs/State & Local		Lief, chat 34	also in State & local: a state keeps it as a day off or observes it
 100	list	E04085	Primary Election Day	usobs/State & Local		Lief, chat 34	also in State & local: a state keeps it as a day off or observes it
 101	move	E03854	Boss's Day	common/Popular days		Lief, chat 34	Popular and More popular days are one list, Popular days
 102	move	E03855	Boxing Day	common/Popular days		Lief, chat 34	Popular and More popular days are one list, Popular days
@@ -490,8 +498,10 @@ n	action	event	name	to	value	decided	note
 498	tag	E03891	New Year's Eve	US-WV	day_off=yes	PTO-219, chat 52 (rule: Lief, chat 50)	the state gives the day off (PTO-157 harvest)
 499	tag	E04571	Patriots' Day	US-WI	day_off=yes	PTO-219, chat 52 (rule: Lief, chat 50)	the state gives the day off (PTO-157 harvest)
 500	tag	E04090	Susan B. Anthony Day	US-CA	day_off=yes	PTO-219, chat 52 (rule: Lief, chat 50)	the state gives the day off (PTO-157 harvest)
+501	list	E03858	Constitution Day	usobs/State & Local		PTO-219, chat 52 (rule: Lief, chat 50)	a day with state day-off tags is also listed there (chat 34)
 502	tag	E03858	Constitution Day	US-WI	day_off=yes	PTO-219, chat 52 (rule: Lief, chat 50)	the state gives the day off (PTO-157 harvest)
 503	rescope	E01786	National Children’s Day	national		PTO-219, chat 52 (rule: Lief, chat 50)	its states are the states that give the day off, not its place
+504	list	E01786	National Children’s Day	usobs/State & Local		PTO-219, chat 52 (rule: Lief, chat 50)	a day with state day-off tags is also listed there (chat 34)
 505	tag	E01786	National Children’s Day	US-IL	day_off=yes	PTO-219, chat 52 (rule: Lief, chat 50)	the state gives the day off (PTO-157 harvest)
 506	tag	E04065	Day after Christmas	US-OK	day_off=yes	PTO-219, chat 52 (rule: Lief, chat 50)	the state gives the day off (PTO-157 harvest)
 507	tag	E03889	Mardi Gras (Fat Tuesday)	US-AL	day_off=yes	PTO-219, chat 52 (rule: Lief, chat 50)	the state gives the day off (PTO-157 harvest)
@@ -504,7 +514,9 @@ n	action	event	name	to	value	decided	note
 516	rescope	E04210	Rosh Hashanah	national		PTO-219, chat 52 (rule: Lief, chat 50)	its states are the states that give the day off, not its place
 518	tag	E04210	Rosh Hashanah	US-TX	day_off=yes	PTO-219, chat 52 (rule: Lief, chat 50)	the state gives the day off (PTO-157 harvest)
 519	rescope	E04097	All Saints' Day	national		PTO-219, chat 52 (rule: Lief, chat 50)	its states are the states that give the day off, not its place
+520	list	E04097	All Saints' Day	usobs/State & Local		PTO-219, chat 52 (rule: Lief, chat 50)	a day with state day-off tags is also listed there (chat 34)
 521	tag	E04097	All Saints' Day	US-LA	day_off=yes	PTO-219, chat 52 (rule: Lief, chat 50)	the state gives the day off (PTO-157 harvest)
+522	list	E04496	American Indian Heritage Day	usobs/State & Local		PTO-219, chat 52 (rule: Lief, chat 50)	a day with state day-off tags is also listed there (chat 34)
 523	tag	E04496	American Indian Heritage Day	US-MD	day_off=yes	PTO-219, chat 52 (rule: Lief, chat 50)	the state gives the day off (PTO-157 harvest)
 524	list	E00020	Battle of New Orleans	usobs/State & Local		PTO-219, chat 52 (rule: Lief, chat 50)	a day with state day-off tags is also listed there (chat 34)
 525	tag	E00020	Battle of New Orleans	US-LA	day_off=yes	PTO-219, chat 52 (rule: Lief, chat 50)	the state gives the day off (PTO-157 harvest)
@@ -1912,3 +1924,15 @@ n	action	event	name	to	value	decided	note
 1928	date	E04113	Día de los Muertos (Day of the Dead)	2028-11-02	also=yes	Lief, chat 117 (PTO-621)	its second day (Smithsonian: Nov. 1 and Nov. 2)
 1929	date	E04113	Día de los Muertos (Day of the Dead)	2029-11-02	also=yes	Lief, chat 117 (PTO-621)	its second day (Smithsonian: Nov. 1 and Nov. 2)
 1930	tier	E06881	Full moon (Flower & Super)	3		Lief, 12/31/2026 (PTO-696)	as every other full moon: On Calendar by default
+1931	tag	E03863	Election Day - President	US-DE	day_off=yes	Lief, 12/31/2026 (PTO-707)	the state's offices close on the general election day of 2028 (state_closings.tsv)
+1932	tag	E03863	Election Day - President	US-IL	day_off=yes	Lief, 12/31/2026 (PTO-707)	the state's offices close on the general election day of 2028 (state_closings.tsv)
+1933	tag	E03863	Election Day - President	US-IN	day_off=yes	Lief, 12/31/2026 (PTO-707)	the state's offices close on the general election day of 2028 (state_closings.tsv)
+1934	tag	E03863	Election Day - President	US-LA	day_off=yes	Lief, 12/31/2026 (PTO-707)	the state's offices close on the general election day of 2028 (state_closings.tsv)
+1935	tag	E03863	Election Day - President	US-MD	day_off=yes	Lief, 12/31/2026 (PTO-707)	the state's offices close on the general election day of 2028 (state_closings.tsv)
+1936	tag	E03863	Election Day - President	US-MI	day_off=yes	Lief, 12/31/2026 (PTO-707)	the state's offices close on the general election day of 2028 (state_closings.tsv)
+1937	tag	E03863	Election Day - President	US-MT	day_off=yes	Lief, 12/31/2026 (PTO-707)	the state's offices close on the general election day of 2028 (state_closings.tsv)
+1938	tag	E03863	Election Day - President	US-NJ	day_off=yes	Lief, 12/31/2026 (PTO-707)	the state's offices close on the general election day of 2028 (state_closings.tsv)
+1939	tag	E03863	Election Day - President	US-NY	day_off=yes	Lief, 12/31/2026 (PTO-707)	the state's offices close on the general election day of 2028 (state_closings.tsv)
+1940	tag	E03863	Election Day - President	US-RI	day_off=yes	Lief, 12/31/2026 (PTO-707)	the state's offices close on the general election day of 2028 (state_closings.tsv)
+1941	tag	E03863	Election Day - President	US-VA	day_off=yes	Lief, 12/31/2026 (PTO-707)	the state's offices close on the general election day of 2028 (state_closings.tsv)
+1942	tag	E03863	Election Day - President	US-WV	day_off=yes	Lief, 12/31/2026 (PTO-707)	the state's offices close on the general election day of 2028 (state_closings.tsv)
