@@ -2,7 +2,7 @@ ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note	Group
 PTO-605	Planner	2.2A		Open	v2_3_features	Auto Maxxer for several Cals at once, chosen from the left pane or within the Timeline				Lief, chat 115: its own item, out of PTO-596 (was PTO-439)	G2 Planner model		
 PTO-607	Planner	2.2A		Open	v2_3_features	Several Cals on: on the days where the Cals shown align, the PTO Maxxer functions work, if possible				Lief, chat 115; recorded, not built	G2 Planner model		
 PTO-691	UX	2.2A		Built	v2_3_features	Review of the Basic and Advanced screens with Unslop and a second tool of its kind: suggestions as dark mockups				Asked by Lief 12/31/2026; mockups only			
-PTO-692	Maintenance	2.2A		Open	v2_3_features	Code review of 12/31/2026: fix its findings (theme thumbnails as files, old plan readers, shared drawing code, leftovers)							
+PTO-692	Maintenance	2.2A		In progress	v2_3_features	Code review of 12/31/2026: fix its findings (theme thumbnails as files, old plan readers, shared drawing code, leftovers)							
 PTO-695	Calendar	2.2A		Built	v2_3_features	Today's number shows when today is a gray day before the first month (12/31/2026)				Lief, 12/31/2026, from the site critique			
 PTO-696	Calendar	2.2A		Built	v2_3_features	Full moon of 5/27/2029 is on the calendar (Flower & Super)				Lief, 12/31/2026, from the site critique			
 PTO-697	Calendar	2.2A		Built	v2_3_features	Basic calendar labels split inside a word				Lief, 12/31/2026, from the site critique			
