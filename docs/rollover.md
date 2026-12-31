@@ -126,7 +126,7 @@ Work in a scratch copy first. Build after each numbered group; the expected resu
    NODE_PATH=<npm dir>/node_modules node ../scripts/gen.js        # -> world.json
    NODE_PATH=<npm dir>/node_modules node ../scripts/regional.js   # -> regional.json
    pip install ephem==4.2.1
-   python3 ../scripts/astro.py                                    # -> astro.json
+   python3 ../scripts/astro.py                                    # -> astro.json; give sky.tsv its utc times (PTO-703)
    ```
    Without this the new year has no abroad holidays, no moon phases and no seasons.
 

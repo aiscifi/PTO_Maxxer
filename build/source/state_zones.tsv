@@ -1,0 +1,18 @@
+# PTO-703 (Lief, 12/31/2026): celestial events (astro.json, and sky.tsv where a time is given) stand on their UTC date. With a state here chosen in Company Holidays they stand on that
+# state's own date. A state in Eastern or Central time is not listed: UTC stays. A state in two zones has the zone of its capital.
+state	zone
+AK	America/Anchorage
+AZ	America/Phoenix
+CA	America/Los_Angeles
+CO	America/Denver
+HI	Pacific/Honolulu
+ID	America/Boise
+MT	America/Denver
+NM	America/Denver
+NV	America/Los_Angeles
+OR	America/Los_Angeles
+PR	America/Puerto_Rico
+UT	America/Denver
+VI	America/Puerto_Rico
+WA	America/Los_Angeles
+WY	America/Denver

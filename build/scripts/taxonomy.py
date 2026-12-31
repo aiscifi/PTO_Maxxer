@@ -1,7 +1,7 @@
 """Give every day a category path and write data2.js for the page.
 Data: names.tsv (exact names), rules.tsv (keyword rules), drop.txt, countries.tsv, subdivisions.tsv, categories.tsv,
 bank_holidays.tsv, sources.tsv, settings.tsv, dedup.tsv. No data lives in this file.
-Day numbers count from Jan 1 of the first page year. astro.json keeps each event's Pacific time; the page shows the date only.
+Day numbers count from Jan 1 of the first page year. astro.json gives each event's Pacific date, which its id is made with, and its UTC time (meta sky, PTO-703).
 Same-day duplicates are merged (dedup.py); a kept row carries the merged names as a sixth element."""
 import json, datetime, sys, os
 from collections import Counter
@@ -32,7 +32,7 @@ def path_for(n, c, fixed=None):
     return R.route(STAGE_FOR_CLASS.get(c, 'serious'), n, c), n
 
 rows = []  # [doy, name, path, popular, src]
-for d, n, _time in D['astro']:
+for d, n, _time, _utc in D['astro']:
     rows.append([doy(d), n, R.route('astro', n), 1, SRC.index('astro')])
 for e in D['entries']:
     if e['n'].lower() in DROP: continue
@@ -112,6 +112,10 @@ def closings():
             c['add'].append([r['name'], days])
     return out
 meta['closings'] = closings()
+# PTO-703: the celestial events whose time is known: [day in the tables, name, minutes from the first page day at 0:00 UTC], and the states whose own date is used
+utcmin = lambda s: int((datetime.datetime.strptime(s, '%Y-%m-%dT%H:%MZ') - datetime.datetime(YEARS[0], 1, 1)).total_seconds() // 60)
+meta['sky'] = [[doy(d), n, utcmin(u)] for d, n, _t, u in D['astro']] + [[doy(r['date']), r['name'], utcmin(r['utc'])] for r in tsv('sky.tsv') if r['utc']]
+meta['zones'] = {'US-' + r['state']: r['zone'] for r in tsv('state_zones.tsv')}
 # PTO-312 (Lief, chat 103): themes.tsv, a faded picture behind the calendar and the Timeline and the page's neutral colors warmed to it.
 # PTO-532 (Lief, chat 105): the picture (img) and the print (full) are files beside the page, loaded only when the theme is chosen
 # (assemble.py copies them to build/themes/); only the tile's thumbnail travels inside the page. An empty column keeps the page's own value.

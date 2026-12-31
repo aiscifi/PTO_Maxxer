@@ -465,7 +465,7 @@ unfiltered; a three-state day reads Multi-state with the names in the tooltip; t
 
 **v0.7.72 (chat 54, PTO-221, PTO-185).** `state_closings.tsv` -> `META.closings` (`taxonomy.py`, `closings()`: `{ place: { open, sat, add: [[name, [days]]] } }`,
 weekend shifts applied). `ST_DAYS` is built from it: `{ i, n, e }`, `e` the event on the day (the state's own sharing a word of the name, else one
-of the same name) or a stand-in `{ id: "s" + day, n }` where no event sits there (a shifted date, Alabama's two days). `stMap` is `pkgMap` over the
+of the same name) or a stand-in `{ id: "s" + day, n }` where no event sits there (a shifted date, Alabama's two days). Since PTO-707 a stand-in that is ticked is an entry of `BYDAY` too (`sd`, put there and taken out by `offBuild`), so its name shows; it is in no Events list. `stMap` is `pkgMap` over the
 federal set less `open`, `opm` from `sat`, plus the `BANK` rows on added days. `Ent.sto` is gone. `STPREV` holds Employer Holidays as it stood when
 the state's schedule was taken; a second click on `label.st` puts it back. A row in `#legal` reads the table's name. Page checks (real clicks, light
 and dark): every state's schedule dumped and read against the page's 2027 dates; Wisconsin unticks Presidents' Day, Juneteenth, Indigenous Peoples'
@@ -978,3 +978,12 @@ typed reminder, or an event or US holiday at `T_REM`; `remEvs(i)`, `remAny(i)`, 
 `persEvs` (the Reminders list) draw; `evRemOff` is their x. `EVERY` (was `IMP`) makes `renderSugs` draw every card, for the page tests. An old plan is read in `scnApply`: `cal.im` becomes typed reminders, `cal.ui` is not read. `clrTo(e)`: where Clear and an x put an event. `PF.drawn`: the Reminders filter the card names were made with; `pfPaint` draws the cards again where it has changed. `PF.rems`: the days with a Reminder, to see a new one.
 
 **PTO-682, PTO-683.** `#aureset` is Reset alone (`#auclr` is gone): it clears `S.auto` to its defaults, `autoOff()`, and forgets `AUTOSEEN`; `autoPlain()` is true with nothing to reset. A press on a shape is `autoGo(k)`, after `autoUndo()` where its plan is on, so days given back (`AWAY`) stay out. `AUTO_SH` holds the blocks of each shape (px). `#au-strat`'s buttons follow `AUTO_K` and have no text: their name is `aria-label`; `aria-pressed` is the strategy set (`S.auto.s`), a plan or none; whether a plan is on is `autoHas()`. `renderAuto` gives `#au-strat` the class `pkgs` in Basic and `aunt` in Advanced, and the hover to `#au-sk` or to each shape. `autoName()` writes `#au-nm`, Basic's line, from `AUTOAT`, the shape pointed at. `#au-s`, `#au-sv` and `AUTO_SL` are gone. `T.undo` in the page tests calls `autoUndo()`.
+
+## Days that move (v2.2.36)
+
+- **Holidays (PTO-706, PTO-701).** `OBS` pairs a holiday with its Observed row. `bankPlace` dates the Observed rows by the schedule (`schedOff`) and fills `ONDAY`, the holidays kept on their own date; `pkgMap` reads it.
+  `schedChanged` and `scnApply` call it. `bankFollow` moves the ticks with it, a holiday at a time, where they are as the package had them (`pkgNear`). `S.pk` is the package last on, kept in a plan as `hol`; a plan
+  without `hol` is one of v2.2.35 or before and is read by `pkgWas`. Paydays keep the bank's own dates (`BANKDAYS`).
+- **Celestial events (PTO-703).** `astro.json` (computed) and `sky.tsv` (`utc`, where known) give the moment; `state_zones.tsv` the states with a date of their own. `skyPlace` puts the events on the day, on load and when
+  the state changes. The id of an event is made with its Pacific date, which never changes. Meteor showers keep the night in their name. Other countries: PTO-704.
+- `evMove` moves an entry, `allSync` brings the search's list along.

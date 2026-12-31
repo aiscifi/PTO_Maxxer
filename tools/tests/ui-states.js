@@ -65,7 +65,11 @@ module.exports = [
   ["prorated-over", "a", [() => { startSet("2027-11-01", null, "2027-12-31"); S.bal[2027].grant = 6; document.getElementById("pro-c").click(); for (const d of [8, 9, 10]) T.click(T.day(`11/${String(d).padStart(2, "0")}/2027`)); }]],
   ["fiscal-accruals", "a", [() => { startSet("2027-01-01", null, "2027-12-31"); S.renew = { m: 7, d: 1 }; S.bal[2026].grant = 20; ptoChanged(); }, open("accf"), "#pc-semi"]],   // PTO-634
   ["fiscal-accruals-year", "a", [() => { startSet("2027-01-01", null, "2027-12-31"); S.renew = { m: 7, d: 1 }; document.getElementById("pc-semi").click(); }, open("pro-row")]],
-  ["christmas-observed", "a", [() => { S.bank["xmas-o"] = true; schedChanged(); document.getElementById("p-legal").scrollIntoView({ inline: "start" }); }, () => document.querySelector("#legal summary").click()]],   // PTO-636
+  ["christmas-observed", "a", [() => document.getElementById("p-legal").scrollIntoView({ inline: "start" }), () => document.querySelector("#legal summary").click()]],   // PTO-636; the Federal schedule has it since PTO-706
+  ["saturday-worker", "a", [() => { for (const k of [6, 1]) document.getElementById("wk-" + k).click(); document.getElementById("p-legal").scrollIntoView({ inline: "start" }); }, () => document.querySelector("#legal summary").click()]],   // PTO-706
+  ["state-day-named", "a", [() => { stSet("US-MO"); SADD = true; for (const x of stFree()) STD.set(x.i, x.e.id); offBuild(); selDay = T.day("05/07/2027"); baseChanged(); see(CELLS.get(selDay), { block: "center" }); }, () => CARDS.get(SUGS.find(G => G.at === T.day("05/07/2027")).key).el.scrollIntoView({ block: "center" })]],   // PTO-707
+  ["arrow-back", "a", [go("bal"), { hover: ".pip.back >> nth=0" }, { wait: 450 }]],   // PTO-702
+  ["reminder-lines", "a", [() => { for (const [x, n] of [["05/12/2027", "Birthday"], ["05/15/2027", "Party"]]) T.remind(T.day(x), n); document.querySelectorAll(".sugs .slim")[1].scrollIntoView({ block: "center" }); }]],   // PTO-698
   ["reminder-bad-date", "a", [() => document.getElementById("p-sched").scrollIntoView({ inline: "start" }), open("ref"), { type: ["#pers-date", "02/30"] }, () => document.getElementById("pers-form").requestSubmit()]],   // PTO-635
   ["range-reset", "*", [() => { startSet("2027-02-01", null, "2027-11-30"); for (let k = 0; k < 2; k++) document.getElementById("calcdef").click(); }]],   // PTO-630: the Year box back on its first choice, no Settings In Use; pressed from here, as a pointer left on Reset Plan shows its hover box
   ["carryover", "a", [open("cof")]],
