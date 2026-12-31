@@ -42,7 +42,7 @@ const NOW = "2026-11-26T12:00:00", URL = "http://pto.test/";
 // Everything below this line runs inside the page.
 function install() {
   const T = window.T = {};
-  IMP = true;   // PTO-626: the cases read every card; the Important Dates switch has its own case
+  EVERY = true;   // PTO-626: the cases read every card, one that is there only for a Reminder of Events too
   if (typeof setMode === "function") setMode(false, false);   // PTO-434: the cases run in Advanced, where every control is on screen; Basic has its own case
   const pad = n => String(n).padStart(2, "0");
   T.day = s => { const [m, d, y] = s.split("/").map(Number); return dayIndex(y, m - 1, d); };
@@ -88,11 +88,11 @@ function install() {
   T.ev = name => [...BY_ID.values()].find(e => e.n === name) || [...BY_ID.values()].find(e => e.n.startsWith(name));
   // One step of an event from its Day details row, the way a user clicks it.
   T.stepAt = (id, i) => { selDay = i; renderDetail(); const li = document.querySelector(`#detail li.step[data-ev="${id}"]`); if (!li) return false; li.querySelector("button.stw").click(); return true; };
-  T.toTier = (id, i, tier) => { for (let n = 0; n < 5 && BY_ID.get(id).tier !== tier; n++) if (!T.stepAt(id, i)) return false; if (tier === 2 && isWork(i) && !PTO.has(i)) T.stepAt(id, i); return BY_ID.get(id).tier === tier; };   // PTO-633: past Important, to PTO
+  T.toTier = (id, i, tier) => { for (let n = 0; n < 5 && BY_ID.get(id).tier !== tier; n++) if (!T.stepAt(id, i)) return false; if (tier === 2 && isWork(i) && !PTO.has(i)) T.stepAt(id, i); return BY_ID.get(id).tier === tier; };   // PTO-633: past Reminder, to PTO
   // An event on day i that loads Off, can be stepped through On Planner and Official, and is a one-day event.
   T.evOn = (i, skip) => at(i).find(e => e instanceof Ent && e.t0 >= 4 && !NO_MAJOR.has(topOf(e.home)) && (DAYS_OF.get(e.id) || []).every((k, x, a) => !a.includes(k - 1) && !a.includes(k + 1)) && !(skip || []).includes(e.id)) || null;
-  // The names a day holds, as the pencils give them: its break, reminder, Important day and Blackout date
-  T.names = i => { const p = persAt(i), o = impOwn(i), x = segments().find(s => i >= s.a && i <= s.b), r = S.mand.list.find(r => mandOk(r) && i >= mandIdx(r.a) && i <= mandIdx(r.b)); return [x && nmBreak([x]), p && nmPers(p, i), o && impNamed(impRun(i)), r && nmBlk(r)].filter(Boolean); };
+  // The names a day holds, as the pencils give them: its break, reminder and Blackout date
+  T.names = i => { const p = persAt(i), x = segments().find(s => i >= s.a && i <= s.b), r = S.mand.list.find(r => mandOk(r) && i >= mandIdx(r.a) && i <= mandIdx(r.b)); return [x && nmBreak([x]), p && nmPers(p, i), r && nmBlk(r)].filter(Boolean); };
   T.remind = (i, name) => { const d = dateOf(i), ys = [...YS]; YS.clear(); YS.add(yearOf(i)); $("pers-date").value = `${pad(d.getMonth() + 1)}/${pad(d.getDate())}`; $("pers-name").value = name || "Test"; $("pers-form").requestSubmit(); YS.clear(); ys.forEach(y => YS.add(y));   // PTO-204: a reminder is made in the year shown
     const p = PERS.find(p => p.m === d.getMonth() + 1 && p.d === d.getDate()); if (!p) return null;
     return p.ev.some(([k]) => k === i) ? p.id : null; };
@@ -100,7 +100,7 @@ function install() {
   T.remOn = id => document.querySelector(`#pers-list .ptoadd[data-id="${id}"]`).getAttribute("aria-pressed") === "true";
   T.pre = (a, b) => { const res = preDays(isoOf(a), isoOf(b ?? a)); if (res.err) { preErr(res.err); return; } res.days.forEach(k => { PRE.add(k); unput(k); }); ptoChanged(); };   // PTO-646: pre-approved days come only from a saved plan
   T.auto = (k, n) => { for (const y of YEARS) { const inp = $("au-n" + y); inp.value = n == null ? inp.max : String(n); inp.dispatchEvent(new Event("input", { bubbles: true })); } document.querySelector(`#au-strat button[data-k="${k}"]`).click(); };   // PTO-319: no result line to return   // PTO-278: the pill runs it
-  T.undo = () => { const p = document.querySelector('#au-strat button[aria-pressed="true"]'); if (!p) return false; p.click(); return true; };   // PTO-284: the picked pill, clicked again, is Reset
+  T.undo = () => { if (!autoHas()) return false; autoUndo(); return true; };   // PTO-683: the plan taken away, the settings left
   T.clear = () => { const c = $("pdef"); c.click(); if (!c.dataset.arm) return false; c.click(); return true; };   // K7: PTO Balance's Reset, armed then confirmed (PTO-546, PTO-500: PTO Maxxer has no Reset since v2.1.q)
   T.sched = k => $("sp-" + k).click();
   T.weekOff = names => { S.weekOff = DAYNAMES.map(d => names.includes(d)); S.week2 = null; S.rot = null; schedChanged(); };   // the day buttons toggle one day each; this sets the row
