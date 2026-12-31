@@ -1,20 +1,12 @@
 ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note	Group	Prelim Value	Prelim Effort
 PTO-605	Planner	2.2A		Open	v2_3_features	Auto Maxxer for several Cals at once, chosen from the left pane or within the Timeline				Lief, chat 115: its own item, out of PTO-596 (was PTO-439)	G2 Planner model		
 PTO-607	Planner	2.2A		Open	v2_3_features	Several Cals on: on the days where the Cals shown align, the PTO Maxxer functions work, if possible				Lief, chat 115; recorded, not built	G2 Planner model		
-PTO-691	UX	2.2A		Built	v2_3_features	Review of the Basic and Advanced screens with Unslop and a second tool of its kind: suggestions as dark mockups				Asked by Lief 12/31/2026; mockups only			
+PTO-691	UX	2.2A		In progress	v2_3_features	Review of the Basic and Advanced screens with Unslop and a second tool of its kind: suggestions as dark mockups				Asked by Lief 12/31/2026; mockups only			
 PTO-692	Maintenance	2.2A		Built	v2_3_features	Code review of 12/31/2026: fix its findings (theme thumbnails as files, old plan readers, shared drawing code, leftovers)							
-PTO-695	Calendar	2.2A		Built	v2_3_features	Today's number shows when today is a gray day before the first month (12/31/2026)				Lief, 12/31/2026, from the site critique			
-PTO-696	Calendar	2.2A		Built	v2_3_features	Full moon of 5/27/2029 is on the calendar (Flower & Super)				Lief, 12/31/2026, from the site critique			
-PTO-697	Calendar	2.2A		Built	v2_3_features	Basic calendar labels split inside a word				Lief, 12/31/2026, from the site critique			
-PTO-698	Planner	2.2A		Built	v2_3_features	Reminder lines read 0 Days: no day count where there is none				Lief, 12/31/2026, from the site critique			
 PTO-700	Planner	2.2A		Open	v2_3_features	After an arrow joins two breaks the card shows the next step's figures while the pointer rests on the new arrow				Lief, 12/31/2026, from the site critique			
-PTO-701	Planner	2.2A		Built	v2_3_features	Independence Day 2027 is ticked once in Company Holidays, not on 7/4 and 7/5				Lief, 12/31/2026, from the site critique			
-PTO-702	Planner	2.2A		Built	v2_3_features	Arrows that give days back look and read apart from arrows that add them				Lief, 12/31/2026, from the site critique			
-PTO-703	Calendar	2.2A		Built	v2_3_features	Celestial events on their UTC date, or on the date of the chosen state's time zone				Lief, 12/31/2026, from the site critique			
-PTO-705	UX	2.2A		Built	v2_3_features	Screen readers hear one date style on every day				Lief, 12/31/2026, from the site critique			
 PTO-706	Planner	2.2A		Built	v2_3_features	Observed holidays follow Your Schedule: a holiday moves only from a day the person does not work, to a day they do				Lief, 12/31/2026, from the site critique			
 PTO-707	Planner	2.2A		Built	v2_3_features	A state's holidays carry their own names on the Planner card, the calendar and Day Details				Lief, 12/31/2026, from the site critique			
-PTO-708	Planner	2.2A		Built	v2_3_features	Arrow hover text gives the figures of the whole break the click makes				Lief, 12/31/2026, from the site critique			
+PTO-709	Calendar	2.2A		Open	v2_3_features	National events are not listed a second time in State and Local (Lunar New Year, Good Friday, Easter and the others)				Lief, 12/31/2026	v2_3_features		
 PTO-039	Planner	2.2F		Open	v2_3_features	Event-aware breaks (build around chosen categories)	Med-High	Medium	C13c	Only idea that uses the 10k observance layer.	G2 Planner model	Medium	Med-High
 PTO-173	Calendar	2.2F		Open	v2_3_features	Iconography for each subcategory, enabling promotion from Tier 4 to Tier 3	Medium	Medium		Lief, chat 36 close	G5 Event catalog content	Low-Med	Medium
 PTO-216	UX	2.2F		Open	v2_3_features	Personal Reminders: a preloaded set of custom icons to choose from when adding a reminder day (cake for a birthday, heart for an anniversary, and the like)				Lief, chat 50	G6 Interaction	Low-Med	Low-Med
@@ -25,6 +17,7 @@ PTO-520	UX	2.2Q		Open	v2_3_features	Handwriting to text in the input fields: rem
 PTO-034	Release	2.2Z		Open	v2_3_features	PWA / TWA packaging	Low-Med	Medium	R7	Native rewrite not warranted	G8 Platform	Medium	Low-Med
 PTO-631	Release	2.2Z		Open	v2_3_features	Safari and Firefox: test the page in both				Lief, 12/28/2026			
 PTO-632	UX	2.2Z		Open	v2_3_features	Mobile: a full review of the page on a phone, and the fixes it calls for				Lief, 12/28/2026			
+PTO-693	Maintenance	2.2Z		Open	v2_3_features	Split the page script by job (engine, calendar, Auto Maxxer, files in and out, Timeline, themes); the build joins the parts into the one page							
 PTO-043	Calendar	2.3		Open	v2_3_features	Calendar-display features (local table, more sources, per-holiday pages)	Low now; per-holiday pages a later search asset	High	C18		G5 Event catalog content	Low	High
 PTO-122	Calendar	2.3		Open	v2_3_features	Event provenance: origin search (done), license column (held), attribution list by source in Sources and Notes (PTO-156 merged), calendarr terms and DATA-SOURCES.md (PTO-026 merged)	High	High		Added by Lief, chat 20. Umbrella for the 0.7 data effort: re-source every entry independently of calendarr.	G5 Event catalog content	High	High
 PTO-182	Calendar	2.3		Open	v2_3_features	Day details: a link in the name for more events, and a short summary of the marked day shown between the item and the not-on-calendar list	Medium	High		Lief, chat 40; version not set; text only where no copyright issue	G5 Event catalog content	Medium	Med-High
@@ -47,7 +40,6 @@ PTO-499	Calendar	2.3		Open	v2_3_features	Other events with several dates a year 
 PTO-508	Release	2.3		Open	v2_3_features	Best-dates pages, continued: refined, and widened to spiritual, sports and astronomy dates and others as chosen	Medium	Medium		Lief, chat 100: ongoing from PTO-503, fully refined in 2.6			
 PTO-544	Calendar	2.3		Open	v2_3_features	Extreme tide events (King Tides and the like) for the US and Canada in the events table, shown by the user's location where one is given, as any other event				Lief, chat 106 (PTO-522 claim 3)			
 PTO-653	UX	2.3		Open	v2_3_features	A third mode beside Basic and Advanced for the features of several Cals				Proposed, not decided; the version is Claude's suggestion			
-PTO-693	Maintenance	2.3		Open	v2_3_features	Split the page script by job (engine, calendar, Auto Maxxer, files in and out, Timeline, themes); the build joins the parts into the one page							
 PTO-694	Maintenance	2.3		Open	v2_3_features	Mockups older than the current major version: keep them in the public repository (38 MB) or move them to the project's files							
 PTO-704	Calendar	2.3		Open	v2_3_features	Celestial events on the date of the chosen country's, or its region's, time zone (British Columbia, for one)				Lief, 12/31/2026, from the site critique			
 PTO-031	Release	2.4P		Open	v2_3_features	SEO package (robots, sitemap, JSON-LD, static FAQ, llms.txt)	High if published	Medium	R3	What AI engines can read and quote			
@@ -695,7 +687,16 @@ PTO-687	UX	2.2A		Done	closed	A Maxxer card's title is not underlined under the p
 PTO-688	UX	2.2A		Done	closed	A long name in the Planner is cut with an ellipsis on one row, never a second row							
 PTO-689	Maintenance	2.2A		Done	closed	Commits carry Lief's GitHub address, so GitHub lists him as a contributor							
 PTO-690	Release	2.2A		Done	closed	The GitHub front page rewritten for human readers; personal information out of the public text	High	Low		Asked by Lief 12/31/2026			
+PTO-695	Calendar	2.2A		Done	closed	Today's number shows when today is a gray day before the first month (12/31/2026)				Lief, 12/31/2026, from the site critique	closed		
+PTO-696	Calendar	2.2A		Done	closed	Full moon of 5/27/2029 is on the calendar (Flower & Super)				Lief, 12/31/2026, from the site critique	closed		
+PTO-697	Calendar	2.2A		Done	closed	Basic calendar labels split inside a word				Lief, 12/31/2026, from the site critique	closed		
+PTO-698	Planner	2.2A		Done	closed	Reminder lines read 0 Days: no day count where there is none				Lief, 12/31/2026, from the site critique	closed		
 PTO-699	UX	2.2A		Rejected	closed	One break has three names: Planner, Timeline, Detailed Plan				Lief, 12/31/2026, from the site critique			
+PTO-701	Planner	2.2A		Done	closed	Independence Day 2027 is ticked once in Company Holidays, not on 7/4 and 7/5				Lief, 12/31/2026, from the site critique	closed		
+PTO-702	Planner	2.2A		Done	closed	Arrows that give days back look and read apart from arrows that add them				Lief, 12/31/2026, from the site critique	closed		
+PTO-703	Calendar	2.2A		Done	closed	Celestial events on their UTC date, or on the date of the chosen state's time zone				Lief, 12/31/2026, from the site critique	closed		
+PTO-705	UX	2.2A		Done	closed	Screen readers hear one date style on every day				Lief, 12/31/2026, from the site critique	closed		
+PTO-708	Planner	2.2A		Done	closed	Arrow hover text gives the figures of the whole break the click makes				Lief, 12/31/2026, from the site critique	closed		
 PTO-507	Release	2.3P		Done	closed	Blog: a Blog entry in the menu and a /blog section on ptomaxxer.com that holds the content pages (PTO-503 first)	High	Medium		Lief, chat 100: 'Add a Blog to the menu.'			
 PTO-512	Release	2.3P		Done	closed	Blog: an introductory post on the genesis of PTO Maxxer that graciously acknowledges the similar sites	High	Low		Lief, chat 100: now			
 PTO-562	Release	2.3P		Done	closed	Blog and FAQ layout for readers and search: a blog index of post boxes (cards) or a list; the FAQ as its own page or inside a Help / quick reference (PTO-299)				Lief, chat 107	G7 Onboarding, accessibility and look		
