@@ -6,6 +6,8 @@ PTO-677	Planner	2.2A		Built	v2_3_features	An x that removes a Blackout from its 
 PTO-678	UX	2.2A		Built	v2_3_features	PTO Boost's list of breaks: the total stands first, and lists every break in date order under the pointer							
 PTO-680	UX	2.2A		Built	v2_3_features	No scroll bar beside the Planner's cards and the calendar							
 PTO-681	Planner	2.2A		Built	v2_3_features	Clear in the right-click menu also takes back what was promoted in Events							
+PTO-682	UX	2.2A		Open	v2_3_features	Auto Maxxer: another control in place of the Strategy thermometer, in the same space, not pills, the same in Basic and Advanced (Advanced adds Timeframe and Days to Use)					Auto Maxxer		
+PTO-683	UX	2.2A		Open	v2_3_features	Auto Maxxer: Generate / Regenerate and Reset become one control					Auto Maxxer		
 PTO-039	Planner	2.2F		Open	v2_3_features	Event-aware breaks (build around chosen categories)	Med-High	Medium	C13c	Only idea that uses the 10k observance layer.	G2 Planner model	Medium	Med-High
 PTO-173	Calendar	2.2F		Open	v2_3_features	Iconography for each subcategory, enabling promotion from Tier 4 to Tier 3	Medium	Medium		Lief, chat 36 close	G5 Event catalog content	Low-Med	Medium
 PTO-216	UX	2.2F		Open	v2_3_features	Personal Reminders: a preloaded set of custom icons to choose from when adding a reminder day (cake for a birthday, heart for an anniversary, and the like)				Lief, chat 50	G6 Interaction	Low-Med	Low-Med
