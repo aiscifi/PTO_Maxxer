@@ -1,11 +1,9 @@
 ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note	Group	Prelim Value	Prelim Effort
 PTO-605	Planner	2.2A		Open	v2_3_features	Auto Maxxer for several Cals at once, chosen from the left pane or within the Timeline				Lief, chat 115: its own item, out of PTO-596 (was PTO-439)	G2 Planner model		
 PTO-607	Planner	2.2A		Open	v2_3_features	Several Cals on: on the days where the Cals shown align, the PTO Maxxer functions work, if possible				Lief, chat 115; recorded, not built	G2 Planner model		
-PTO-692	Maintenance	2.2A		Built	v2_3_features	Code review of 12/31/2026: fix its findings (theme thumbnails as files, old plan readers, shared drawing code, leftovers)							
-PTO-700	Planner	2.2A		Open	v2_3_features	After an arrow joins two breaks the card shows the next step's figures while the pointer rests on the new arrow				Lief, 12/31/2026, from the site critique			
-PTO-706	Planner	2.2A		Built	v2_3_features	Observed holidays follow Your Schedule: a holiday moves only from a day the person does not work, to a day they do				Lief, 12/31/2026, from the site critique			
-PTO-707	Planner	2.2A		Built	v2_3_features	A state's holidays carry their own names on the Planner card, the calendar and Day Details				Lief, 12/31/2026, from the site critique			
-PTO-709	Calendar	2.2A		Built	v2_3_features	National events are not listed a second time in State and Local (Lunar New Year, Good Friday, Easter and the others)				Lief, 12/31/2026	v2_3_features		
+PTO-706	Planner	2.2A		In progress	v2_3_features	Observed holidays follow Your Schedule: a holiday moves only from a day the person does not work, to a day they do				Lief, 12/31/2026, from the site critique			
+PTO-707	Planner	2.2A		In progress	v2_3_features	A state's holidays carry their own names on the Planner card, the calendar and Day Details				Lief, 12/31/2026, from the site critique			
+PTO-709	Calendar	2.2A		In progress	v2_3_features	National events are not listed a second time in State and Local (Lunar New Year, Good Friday, Easter and the others)				Lief, 12/31/2026	v2_3_features		
 PTO-039	Planner	2.2F		Open	v2_3_features	Event-aware breaks (build around chosen categories)	Med-High	Medium	C13c	Only idea that uses the 10k observance layer.	G2 Planner model	Medium	Med-High
 PTO-173	Calendar	2.2F		Open	v2_3_features	Iconography for each subcategory, enabling promotion from Tier 4 to Tier 3	Medium	Medium		Lief, chat 36 close	G5 Event catalog content	Low-Med	Medium
 PTO-216	UX	2.2F		Open	v2_3_features	Personal Reminders: a preloaded set of custom icons to choose from when adding a reminder day (cake for a birthday, heart for an anniversary, and the like)				Lief, chat 50	G6 Interaction	Low-Med	Low-Med
@@ -686,11 +684,13 @@ PTO-688	UX	2.2A		Done	closed	A long name in the Planner is cut with an ellipsis 
 PTO-689	Maintenance	2.2A		Done	closed	Commits carry Lief's GitHub address, so GitHub lists him as a contributor							
 PTO-690	Release	2.2A		Done	closed	The GitHub front page rewritten for human readers; personal information out of the public text	High	Low		Asked by Lief 12/31/2026			
 PTO-691	UX	2.2A		Done	closed	Review of the Basic and Advanced screens with Unslop and a second tool of its kind: suggestions as dark mockups				Asked by Lief 12/31/2026; mockups only	closed		
+PTO-692	Maintenance	2.2A		Done	closed	Code review of 12/31/2026: fix its findings (theme thumbnails as files, old plan readers, shared drawing code, leftovers)					closed		
 PTO-695	Calendar	2.2A		Done	closed	Today's number shows when today is a gray day before the first month (12/31/2026)				Lief, 12/31/2026, from the site critique	closed		
 PTO-696	Calendar	2.2A		Done	closed	Full moon of 5/27/2029 is on the calendar (Flower & Super)				Lief, 12/31/2026, from the site critique	closed		
 PTO-697	Calendar	2.2A		Done	closed	Basic calendar labels split inside a word				Lief, 12/31/2026, from the site critique	closed		
 PTO-698	Planner	2.2A		Done	closed	Reminder lines read 0 Days: no day count where there is none				Lief, 12/31/2026, from the site critique	closed		
 PTO-699	UX	2.2A		Rejected	closed	One break has three names: Planner, Timeline, Detailed Plan				Lief, 12/31/2026, from the site critique			
+PTO-700	Planner	2.2A		Rejected	closed	After an arrow joins two breaks the card shows the next step's figures while the pointer rests on the new arrow				Lief, 12/31/2026, from the site critique	closed		
 PTO-701	Planner	2.2A		Done	closed	Independence Day 2027 is ticked once in Company Holidays, not on 7/4 and 7/5				Lief, 12/31/2026, from the site critique	closed		
 PTO-702	Planner	2.2A		Done	closed	Arrows that give days back look and read apart from arrows that add them				Lief, 12/31/2026, from the site critique	closed		
 PTO-703	Calendar	2.2A		Done	closed	Celestial events on their UTC date, or on the date of the chosen state's time zone				Lief, 12/31/2026, from the site critique	closed		
