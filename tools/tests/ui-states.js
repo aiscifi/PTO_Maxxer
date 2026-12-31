@@ -11,6 +11,9 @@ module.exports = [
   ["planned", "*", [go("bal")]],
   ["auto-first", "*", [() => document.getElementById("p-amx").scrollIntoView({ inline: "start" })]],   // PTO-645: Auto Maxxer's box before and after a plan
   ["auto-planned", "*", [go("bal"), () => document.getElementById("p-amx").scrollIntoView({ inline: "start" })]],
+  ["auto-reset", "*", [go("bal"), "#aureset", () => document.getElementById("p-amx").scrollIntoView({ inline: "start" })]],   // PTO-683: Regenerate
+  ["strategy-long", "*", [go("long"), () => document.getElementById("p-amx").scrollIntoView({ inline: "start" })]],   // PTO-682: the break shapes
+  ["tip-shape", "*", [() => document.getElementById("p-amx").scrollIntoView({ inline: "start" }), { hover: '#au-strat [data-k="week"]' }, { wait: 450 }]],
   ["strategy-two", "*", [go("two"), () => document.getElementById("p-amx").scrollIntoView({ inline: "start" })]],   // PTO-410: the strategies past Balanced
   ["strategy-ext", "*", [go("ext"), () => document.getElementById("p-amx").scrollIntoView({ inline: "start" })]],
   ["card-pointed-auto", "a", [go("bal"), { hover: ".bk.auto .bkc >> nth=1" }]],
