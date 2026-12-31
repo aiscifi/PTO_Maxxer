@@ -987,3 +987,8 @@ typed reminder, or an event or US holiday at `T_REM`; `remEvs(i)`, `remAny(i)`, 
 - **Celestial events (PTO-703).** `astro.json` (computed) and `sky.tsv` (`utc`, where known) give the moment; `state_zones.tsv` the states with a date of their own. `skyPlace` puts the events on the day, on load and when
   the state changes. The id of an event is made with its Pacific date, which never changes. Meteor showers keep the night in their name. Other countries: PTO-704.
 - `evMove` moves an entry, `allSync` brings the search's list along.
+
+## The day selected at the start (v2.2.39)
+
+`openDay()` is `TODAY_I` where the calendar shows it (a cell, or a gray one, of a month that is not hidden, and not outside a Custom Range), else null. The load, `viewChanged`, `startSet` and `applyScenario` set
+`selDay` to it. `homeDay()` still says where the calendar opens. The page tests' clock stands before the first day, so there no day is selected; the case "PTO-691 today" opens the page on five dates.

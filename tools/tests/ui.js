@@ -13,7 +13,7 @@ function rules() {
   const ctl = all.filter(e => e.matches('button, a[href], input, select, textarea, summary, [role="slider"], [role="switch"]') && !e.closest(".skip"));
   // R1 singular and plural, in what is read, hovered or spoken
   const W = "day|break|hour|holiday|event|date|year|month|week|weekend|plan|reminder|workday", P1 = new RegExp(`(^|[^\\d.,/:-])1 (?:(?:PTO|long|pre-approved|part|carryover) )?(?:${W})s\\b(?!')`, "i"), PN = new RegExp(`(^|[^\\d.,/:-])(?:0|[2-9]|\\d{2,}|\\d+\\.\\d+) (?:(?:PTO|long|pre-approved|part|carryover) )?(?:${W})\\b(?!-)`, "i");
-  const NOT = /\b(?:Blink 182|\d+ Pre-approved(?= Holiday)|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d+) /g;   // a name, a date before a word
+  const NOT = /\b(?:Blink 182|Buddy Check 22|\d+ Pre-approved(?= Holiday)|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d+) /g;   // a name, a date before a word
   const said = new Set(); for (const e of all) { for (const a of ["title", "aria-label", "data-tip", "placeholder"]) if (e.getAttribute(a)) said.add(one(e.getAttribute(a)));
     if (e.matches(".st, .fig > *, .figs span, .ph, .bkw, button, p, li, h1, h2, h3, h4, label, summary, small, td, th") || !e.children.length) said.add(one(e.innerText)); }
   for (const t of said) if (t.length < 400 && (P1.test(t.replace(NOT, "")) || PN.test(t.replace(NOT, "")))) bad("plural", t.slice(0, 90));

@@ -160,11 +160,12 @@ def curate(B, year_doy, path='curation.tsv', years=None, registry='events.tsv'):
 
 def page_data(B, place_name, src_index, year_of):
     """PATHS, PLACES, EVT (one row per event), DT (one row per date), in the page's day order.
-    An event is in its home category, in every list a curation row names, and in the list of its tier."""
+    An event is in its home category, in every list a curation row names, and in the list of its tier. PTO-709 (Lief, 12/31/2026): State & Local
+    (place_lists) holds state and local events only; a national event a state gives a day off for keeps the state's tag and is not listed there too."""
     live = [e for e in B.values() if e.dates]
     for e in live:
         t = None if e.cat.split('/')[0] in CFG.get('tier_list_except', ()) else CFG['tier_lists'].get(e.tier)   # PTO-162: a sporting event's tier does not list it in Popular days
-        e.all_lists = [l for l in e.lists + ([t] if t else []) if l != e.cat]
+        e.all_lists = [l for l in e.lists + ([t] if t else []) if l != e.cat and not (l in CFG['place_lists'] and e.scope == 'national')]
         e.all_lists = sorted(set(e.all_lists), key=e.all_lists.index)
     paths = sorted({e.cat for e in live} | {l for e in live for l in e.all_lists}); P = {p: i for i, p in enumerate(paths)}
     used = sorted({p for e in live for p in e.places}); PL = {p: i for i, p in enumerate(used)}

@@ -808,7 +808,7 @@ function runSpec(spec) {
 }
 
 (async () => {
-  if (only && args.includes("--named")) { const all = [...Object.keys(PINNED), ...Object.keys(CASES)], miss = only.filter(k => !k || !all.some(n => n.includes(k))); if (miss.length) throw new Error(`no case is named ${miss.join(", ") || "(empty)"}`); }
+  if (only && args.includes("--named")) { const all = [...Object.keys(PINNED), ...Object.keys(CASES), "PTO-691 today"], miss = only.filter(k => !k || !all.some(n => n.includes(k))); if (miss.length) throw new Error(`no case is named ${miss.join(", ") || "(empty)"}`); }
   const t0 = Date.now(), H = await open({ script }), fails = [], why = {}; let checks = 0, ran = 0, skipped = 0;
   const p0 = await H.newPage();
   for (const [name, fn] of Object.entries(PINNED)) { if (!named(name)) continue; ran++;
@@ -819,6 +819,11 @@ function runSpec(spec) {
   if (!only) { ran++; checks++; await p0.evaluate(() => { T.reset(); const d = T.day, W = T.ev("World Day of War Orphans"); T.toTier(W.id, d("01/06/2027"), 2); T.pip(T.card(d("01/01/2027")), "R", 1); T.click(d("02/03/2027")); T.click(d("02/10/2027")); T.centre(T.card(d("02/10/2027"))); const id = T.remind(d("08/11/2027"), "R"); T.remPto(id); T.auto("long"); scnKeep(); window.name = T.full(); });
     const was = await p0.evaluate(() => window.name); await p0.reload(); await p0.waitForFunction(() => typeof SCN_DEFAULT !== "undefined" && SCN_DEFAULT !== ""); await p0.evaluate(`(${require("./page-lib.js").install.toString()})()`);
     const now = await p0.evaluate(() => T.full()); if (now !== was) fails.push("I9: the plan read back from the browser's storage after a reload is not the plan that was written"); await p0.evaluate(() => T.reset()); }
+  // PTO-691 (Lief, 12/31/2026: "The day to start should be whatever today is"): today is selected at load, after a change of years, after a starting date is taken off and after Reset; no day where today is not on the calendar.
+  if (!only || only.some(k => "PTO-691 today".includes(k))) { ran++; checks++; const T0 = [["2026-12-31", "2026-12-31", null], ["2027-01-01", "2027-01-01", null], ["2027-06-10", "2027-06-10", null], ["2027-12-31", "2027-12-31", "2027-12-31"], ["2026-12-30", null, null]];
+    for (const [now, load, next] of T0) { const p = await H.newPage(null, now + "T12:00:00"), got = await p.evaluate(() => { const o = [], s = () => o.push(selDay === null ? null : isoOf(selDay)); s(); rngPick([2028]); s(); rngPick([2027]); s(); startSet("2027-09-10"); startSet(null, 2027); s();
+        selDay = 200; $("calcdef").click(); $("calcdef").click(); s(); return o; }); await p.close();
+      const want = [load, next, load, load, load]; if (JSON.stringify(got) !== JSON.stringify(want)) fails.push(`PTO-691 today: opened on ${now}, the day selected at load, on 2028, on 2027, with a starting date taken off and after Reset is ${got.join(", ")}; ${want.join(", ")} expected`); } }
   // PTO-460: opened on 06/10/2027. The calendar, the Timeline and Year begin today; a plan made in the spring still counts what it used; no date before today is taken; a range picked is kept.
   if (!only) { ran++; checks++; const p = await H.newPage(null, "2027-06-10T12:00:00"); const r = await p.evaluate(async () => { const F = [], eq = (t, g, w) => T.eq(F, t, g, w), d = T.day, $ = id => document.getElementById(id), fr = () => new Promise(r => setTimeout(r, 120)), t = d("06/10/2027"), first = () => [...document.querySelectorAll(".month:not([hidden])")][0].id, pick = k => { $("rng-b").click(); $("rng-l").querySelector(`[data-k="${k}"]`).click(); };
       eq("the calendar", [first(), CELLS.get(t - 1).classList.contains("gone"), CELLS.get(t).classList.contains("gone"), $("rng-v").textContent, floorI()], ["m5", true, false, "Today – Dec 2027", t]);

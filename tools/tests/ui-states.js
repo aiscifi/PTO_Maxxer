@@ -92,6 +92,7 @@ module.exports = [
   ["holidays", "*", [() => document.getElementById("p-legal").scrollIntoView({ inline: "start" }), () => document.querySelector("#legal summary").click()]],
   ["state", "a", [() => { stSet("US-TX"); schedChanged(); document.getElementById("p-legal").scrollIntoView({ inline: "start" }); }, () => document.querySelector("#legal summary").click()]],
   ["events", "a", ['#ltabs [data-t="events"]']],
+  ["state-local", "a", ['#ltabs [data-t="events"]', open("p-cats"), "#cat-usobs", () => [...document.querySelectorAll("#tree .node button.st")].find(b => b.textContent.trim() === "State and Local").click()]],   // PTO-709: only state and local events
   ["catalog", "a", ['#ltabs [data-t="events"]', open("p-cats"), () => document.querySelector("#tree .node button, #tree-top button")?.click()]],
   ["search", "a", ['#ltabs [data-t="events"]', { wait: 400 }, { type: ["#q", "moon"] }]],
   ["search-none", "a", ['#ltabs [data-t="events"]', { wait: 400 }, { type: ["#q", "zzqq"] }]],

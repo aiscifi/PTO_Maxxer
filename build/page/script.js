@@ -982,11 +982,13 @@ for (const id of ["skip-top", "skip-lp"]) $(id).addEventListener("click", ev => 
   if (NARROW.matches) goPane("cal");   // phones: the calendar has its own pane
   if (TLON) return $("tl-view").focus({ preventScroll: true });
   const c = rove(); if (c) { c.focus({ preventScroll: true }); see(c, { block: "center" }); } });
-// PTO-306 (Lief, chat 66): the calendar opens on January 1 of the first year shown, or on the starting date, and move
-// there when Calendar View changes. PTO-691 (Lief, 12/31/2026): no day is selected then; Day Details waits for one.
+// PTO-306 (Lief, chat 66): the calendar opens on January 1 of the first year shown, or on the starting date, and moves
+// there when Calendar View changes. PTO-691 (Lief, 12/31/2026: "The day to start should be whatever today is"): today is selected then, a gray day at the end of a year too;
+// where today is not on the calendar (another year, or a range that starts later) no day is, and Day Details waits for one.
 const homeDay = () => Math.max(floorI(), startIdx(`${Math.min(...YS)}-01-01`));
+const openDay = () => !outR(TODAY_I) && [CELLS, GHOST].some(m => { const b = m.get(TODAY_I); return b && !b.closest(".month").hidden; }) ? TODAY_I : null;
 function viewChanged() {
-  selDay = null;
+  selDay = openDay();
   PGL.clear(); KEEP.clear(); renderStart(); renderSchedule(); renderTree(); ptoChanged(); scnMulti(); calTop();
 }
 // PTO-114: below 901px each tab is a pane of the sideways row .desk, and the calendar is the pane .main. A day or a month is brought into
@@ -3903,7 +3905,7 @@ const isoOf = i => { const d = dateOf(i); return `${d.getFullYear()}-${String(d.
 function startSync() { ST = S.start.d ? startIdx(S.start.d) : null; if (ST === null) S.start.d = S.start.e = null; EN = S.start.e ? startIdx(S.start.e) : null; if (EN === null || EN < ST) { EN = null; S.start.e = null; } }
 function startSet(iso, y, e = null) {
   S.start.d = iso; S.start.e = e; startSync();
-  viewYears(ST !== null ? rngFrom() : y != null ? [].concat(y) : [...YS]); if (ST === null) rngKeep(); selDay = null; PGL.clear(); KEEP.clear();
+  viewYears(ST !== null ? rngFrom() : y != null ? [].concat(y) : [...YS]); if (ST === null) rngKeep(); selDay = openDay(); PGL.clear(); KEEP.clear();
   prune(); renderStart(); renderSchedule(); renderTree(); baseChanged(); if (ST !== null) startShow(); else calTop();
 }
 const rngFrom = () => { const a = startYear(), b = EN !== null ? yearOf(EN) : Math.max(a, ...YS); return YEARS.filter(y => y >= a && y <= b); };   // PTO-460: from a date on, the last year shown stays
@@ -4242,7 +4244,7 @@ function startOld(sd, num, hu) {
 function applyScenario(d, stay) {   // stay: the view keeps its place (a start date is brought into view otherwise)
   GIVEN.clear(); scnApply(d); AUTOUNDO = null; SELA = BR = null; GRP = new Set();
   candDays = new Set();
-  viewYears(ST !== null ? rngFrom() : [...YS]); selDay = null; PGL.clear(); KEEP.clear(); prune(); renderStart(); renderSchedule(); ptoChanged(); filtersChanged(); if (!stay) requestAnimationFrame(startShow);
+  viewYears(ST !== null ? rngFrom() : [...YS]); selDay = openDay(); PGL.clear(); KEEP.clear(); prune(); renderStart(); renderSchedule(); ptoChanged(); filtersChanged(); if (!stay) requestAnimationFrame(startShow);
 }
 const scnSerial = () => JSON.stringify({ v: 2, years: YEARS, cur: SCN.cur, on: [...SCN.on].sort(), theme: ROOT.dataset.theme || null, list: SCN.list.map(L => ({ ...L, data: scnOut(L.data) })) });
 const scnAt = o => { SCN.cur = Number.isInteger(o.cur) && SCN.list[o.cur] ? o.cur : 0; SCN.on = new Set([SCN.cur, ...(Array.isArray(o.on) ? o.on.filter(k => Number.isInteger(k) && SCN.list[k]) : [])]); };   // which plan is worked on, and which are on
@@ -4462,7 +4464,7 @@ askReset("sdef", "Your Schedule, with its Shifts, Blackout and Reminders", () =>
 // "not entered", Accrual Mode Off, the pay cycle and first payday as the page opens. The starting date itself is Calendar View's.
 // PTO-306 (Lief, chat 66): PTO Days and PTO Accruals have no Reset (PTO-288 drew one; PTO-303 split it in two).
 $("swapwk").addEventListener("click", () => { if (S.week2) { [S.weekOff, S.week2] = [S.week2, S.weekOff]; schedChanged(); } });
-prune(); buildYear(); viewYears(rngLoad()); buildPkg(); buildInputs(); buildAuto(); renderStart(); renderSchedule(); renderPersonal(); renderTree(); rowPlace(); rove(CELLS.get(homeDay())); ptoChanged();
+prune(); buildYear(); viewYears(rngLoad()); buildPkg(); buildInputs(); buildAuto(); renderStart(); renderSchedule(); renderPersonal(); renderTree(); rowPlace(); selDay = openDay(); rove(CELLS.get(selDay ?? homeDay())); ptoChanged();
 scnInit();
 { let m = null; try { m = localStorage.getItem(MODE_KEY); } catch (e) {} setMode(m !== "adv", false); requestAnimationFrame(sdots); }   // PTO-434 (Lief, chat 94): Basic on a first visit, then the mode last picked here
 if (NARROW.matches) goPane("cal", true);   // PTO-348 (Lief, chat 76): a phone opens on the Calendar pane (on PTO Maxxer until v1.0.b, PTO-114); from 901px the page opens on PTO Maxxer as before
