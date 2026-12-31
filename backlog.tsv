@@ -2,8 +2,8 @@ ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note	Group
 PTO-605	Planner	2.2A		Open	v2_3_features	Auto Maxxer for several Cals at once, chosen from the left pane or within the Timeline				Lief, chat 115: its own item, out of PTO-596 (was PTO-439)	G2 Planner model		
 PTO-607	Planner	2.2A		Open	v2_3_features	Several Cals on: on the days where the Cals shown align, the PTO Maxxer functions work, if possible				Lief, chat 115; recorded, not built	G2 Planner model		
 PTO-633	UX	2.2A		Built	v2_3_features	Important Dates: review what the function is for and where it shows (Events, the calendar, PTO Maxxer)				Lief, 12/28/2026; version suggested by Claude			
-PTO-682	UX	2.2A		In progress	v2_3_features	Auto Maxxer: another control in place of the Strategy thermometer, in the same space, not pills, the same in Basic and Advanced (Advanced adds Timeframe and Days to Use)					Auto Maxxer		
-PTO-683	UX	2.2A		In progress	v2_3_features	Auto Maxxer: Generate / Regenerate and Reset become one control					Auto Maxxer		
+PTO-682	UX	2.2A		Built	v2_3_features	Auto Maxxer: another control in place of the Strategy thermometer, in the same space, not pills, the same in Basic and Advanced (Advanced adds Timeframe and Days to Use)					Auto Maxxer		
+PTO-683	UX	2.2A		Built	v2_3_features	Auto Maxxer: Generate / Regenerate and Reset become one control					Auto Maxxer		
 PTO-039	Planner	2.2F		Open	v2_3_features	Event-aware breaks (build around chosen categories)	Med-High	Medium	C13c	Only idea that uses the 10k observance layer.	G2 Planner model	Medium	Med-High
 PTO-173	Calendar	2.2F		Open	v2_3_features	Iconography for each subcategory, enabling promotion from Tier 4 to Tier 3	Medium	Medium		Lief, chat 36 close	G5 Event catalog content	Low-Med	Medium
 PTO-216	UX	2.2F		Open	v2_3_features	Personal Reminders: a preloaded set of custom icons to choose from when adding a reminder day (cake for a birthday, heart for an anniversary, and the like)				Lief, chat 50	G6 Interaction	Low-Med	Low-Med
