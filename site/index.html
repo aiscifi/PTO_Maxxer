@@ -871,9 +871,9 @@ body:not(.xp) .day.part .ics, body:not(.xp) .day.part .pbag { display: none; }
 /* PTO-410 (Lief, 12/27/2026: '2 Bar'): Auto Maxxer's thermometers: one solid bar each, 26px, with its name at the left and what it is set to at the right inside it.
    Filled to its value, with a handle on the edge of the fill (.auh; the timeframe's two, .ywh): an 18px round knob, white in an ink ring, 2px from the bar's end at either limit.
    The words are placed by autoFit, clear of the handles (Lief, 12/27/2026: slimmer, 5px apart, handles that show, one cursor). */
-.ths, .thn { display: grid; gap: 5px; } .ths { margin-top: 5px; --fluid: color-mix(in srgb, var(--streak) var(--fk), var(--surface)); --auh: 22px; } .thr { position: relative; height: var(--auh); font-size: 12.5px; line-height: var(--auh); } .thr[hidden] { display: none; }
+.ths, .thn { display: grid; gap: 5px; } .ths { margin-top: 5px; } .amxb { --fluid: color-mix(in srgb, var(--streak) var(--fk), var(--surface)); --auh: 22px; } .thr { position: relative; height: var(--auh); font-size: 12.5px; line-height: var(--auh); } .thr[hidden] { display: none; }
 .thl, .thv { position: absolute; left: 20px; top: 0; z-index: 3; pointer-events: none; color: var(--ink); white-space: nowrap; } .thl { font-weight: 500; } .thv { font-weight: 700; font-variant-numeric: tabular-nums; }
-@media (pointer: coarse) { .ths { --auh: 26px; } }
+@media (pointer: coarse) { .amxb { --auh: 26px; } .ths, .thn { gap: 4px; } .ths { margin-top: 4px; } }
 /* a color theme's light break color is a pastel, so it fills at full strength: at 42% it is as light as the track */
 :root { --fk: 42%; } [data-pal] { --fk: 95%; } [data-pal][data-theme="dark"] { --fk: 42%; } @media (prefers-color-scheme: dark) { [data-pal]:not([data-theme="light"]) { --fk: 42%; } }
 body.basic .ths { display: none; }
@@ -1086,14 +1086,20 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 #mtog.used #md-a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; line-height: 1; background: color-mix(in srgb, var(--ovr) 35%, var(--surface)); color: var(--ink); } #mtog.used #md-a:hover { box-shadow: inset 0 0 0 1px var(--ovr-ed); }
 #reqwin [data-s="me"] .sumline { display: none; }   /* PTO-586 (Lief, chat 111): no summary over the Detailed Plan's pages */
 .advn { font-size: 9px; font-weight: 600; line-height: 1; letter-spacing: .01em; color: var(--ink); white-space: nowrap; }
-/* PTO-682 (Lief, 12/30/2026): the strategies as break shapes in one bar, the thermometers' track (--pick, radius 11px, their height); a block is as high as the bars' text; the name of the one planned under it */
-#p-amx > summary { min-height: 26px; } .ausk { margin-top: 5px; } #au-strat { display: grid; grid-template-columns: repeat(5, 1fr); height: var(--auh, 22px); padding: 0 6px; border-radius: 13px; background: var(--pick); }
-#au-strat button { height: 100%; padding: 0; display: grid; place-items: center; border: 0; border-radius: 11px; background: none; cursor: pointer; } #au-strat button:disabled { opacity: .45; cursor: default; }
-#au-strat span { display: flex; gap: 2px; } #au-strat i { height: 12px; border-radius: 2px; background: var(--muted); } #au-strat button:hover:not(:disabled) i { background: var(--ink); } #au-strat button[aria-pressed="true"]:not(:disabled) i { background: var(--streak); }
-#au-strat button:focus-visible { outline: 2px solid var(--focus); outline-offset: -1px; } @media (forced-colors: active) { #au-strat i { background: ButtonText; forced-color-adjust: none; } #au-strat button[aria-pressed="true"] i { background: Highlight; } }
-#au-nm { display: block; font-size: 12.5px; line-height: 16px; font-weight: 700; color: var(--ink); text-align: center; white-space: nowrap; } #au-nm span { font-weight: 500; } #au-nm.none { font-weight: 500; color: var(--muted); }
-body.basic .ausk { margin-top: calc(23px - var(--auh, 22px) / 2); } body.basic #au-nm { margin-top: 8px; } body:not(.basic) .ausk { margin-top: 3px; } body:not(.basic) .ausk ~ .ths { margin-top: 3px; }
-@media (pointer: coarse) { .ausk { --auh: 26px; } body:not(.basic) .strip { --sh: calc(153px + 31px * (var(--rows, 1) - 1)); } }   /* a finger's bars are taller, and in Advanced there are three */
+/* PTO-682 (Lief, 12/30/2026): the strategies as break shapes. Basic: the joined bar of Company Holidays (.pkgs), equal parts as Your Schedule's days, the name of the shape pointed at, or else picked, under it */
+#p-amx > summary { min-height: 26px; flex: none; } #au-strat button { font: inherit; } #au-strat span { display: flex; align-items: center; gap: 2px; } #au-strat i { height: 12px; border-radius: 2px; background: currentColor; }
+.strip #au-strat.pkgs button { flex: 1 1 0; cursor: pointer; } .strip #au-strat.pkgs button:disabled { opacity: .45; cursor: default; }
+#au-nm { display: block; margin-top: 8px; font-size: 12.5px; line-height: 16px; font-weight: 700; color: var(--ink); text-align: center; white-space: nowrap; } #au-nm span { font-weight: 500; } #au-nm.none { font-weight: 500; color: var(--muted); } body:not(.basic) #au-nm { display: none; }
+/* Advanced: the thermometers' bar (.aunt), green all along (Lief, 12/30/2026); the shape pointed at stands in their handle's ring, the picked one on a quiet ground */
+/* 8px: its top level with the joined bars of the other boxes (Lief, 12/30/2026) */
+.ausk .aunt { display: flex; margin-top: 8px; padding: 0 2px; background: var(--fluid); }
+.ausk .aunt button { position: relative; flex: 2 1 auto; height: 100%; padding: 0; display: grid; place-items: center; border: 0; background: none; color: var(--ink); outline: none; cursor: pointer; } .ausk .aunt button:first-child { flex-grow: 1; justify-items: start; } .ausk .aunt button:last-child { flex-grow: 1; justify-items: end; }   /* even gaps, the first and the last at the bar's ends */
+.ausk .aunt:has(button:disabled) { opacity: .45; } .ausk .aunt button:disabled { opacity: 1; cursor: default; } .ausk .aunt i { height: 10px; } .ausk .aunt span { position: relative; z-index: 1; box-sizing: border-box; height: 18px; padding: 0 5px; border: 2px solid transparent; border-radius: 9px; }
+.ausk .aunt button[aria-pressed="true"] span { background: color-mix(in srgb, var(--surface) 50%, transparent); } @media (hover: hover) { .ausk .aunt button:hover:not(:disabled) span { border-color: var(--ink); background: var(--surface); } }
+.ausk .aunt button:focus-visible span { outline: 2px solid var(--focus); outline-offset: 0; border-radius: 9px; }
+.ausk .aunt b { display: none; } #au-strat.pkgs b { display: none; }
+@media (pointer: coarse) { .ausk .aunt button[aria-pressed="true"] span { height: 22px; border-radius: 11px; padding: 0 8px; } .ausk .aunt button[aria-pressed="true"] b { display: block; margin-left: 4px; font-size: 12.5px; line-height: 18px; font-weight: 700; } }   /* a finger has no hover: the picked shape has its name beside it, as the other two say their setting */
+@media (forced-colors: active) { #au-strat i { forced-color-adjust: none; background: ButtonText; } #au-strat button[aria-pressed="true"] i { background: Highlight; } }
 @media (min-width: 1200px) { body.basic .strip { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 @media (max-width: 1199px) { body.basic .strip { grid-template-columns: min(var(--pdw), calc(100vw - 56px)); grid-auto-columns: min(300px, calc(100vw - 56px)); } }
 /* PTO-434 (Lief, chat 94): the dots under a settings row that scrolls sideways (under 1200px), one a box, the box in view filled; a press goes to its box */
@@ -1420,8 +1426,8 @@ body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.
 .pyr { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; padding: 6px 0; font: 600 13px/18px var(--f-body); color: var(--ink); } .pyr[hidden] { display: none; } .pyr + .pyr { border-top: 1px solid var(--line); } .pyr > span:has(+ .swt[aria-checked="false"]) { color: var(--muted); } .pyr small { display: block; font-size: 12px; font-weight: 400; line-height: 16px; color: var(--muted); }
 .pyr input { flex: none; width: 74px; height: 32px; box-sizing: border-box; border: 1px solid var(--field); border-radius: var(--r); background: var(--surface); text-align: center; font: 600 14px var(--f-body); color: var(--ink); } .pyr input[aria-invalid="true"] { border-color: var(--warn); }
 /* PTO-626 (Lief, 12/27/2026): a look for each job. One of several: a joined bar. Which days: a week of joined days. A figure: no box. An action: words. A submenu: its name, in the action color. On or off: a switch */
-.strip .pkgs:not(.calcp) { flex: none; flex-wrap: nowrap; gap: 0; border: 1px solid var(--field); border-radius: var(--r); overflow: hidden; } .strip .pkgs:not(.calcp) label { flex: 1 1 auto; min-height: 28px; border: 0; border-radius: 0; background: none; font-weight: 600; color: var(--muted); } .strip .pkgs:not(.calcp) label ~ label { border-left: 1px solid var(--line); } .strip .pkgs:not(.calcp) label:hover { background: var(--bg); color: var(--ink); }
-.strip .pkgs:not(.calcp) input:checked + label { background: var(--pick); color: var(--ink); font-weight: 700; } .strip .pkgs:not(.calcp) input:focus-visible + label { outline-offset: -2px; }
+.strip .pkgs:not(.calcp) { flex: none; flex-wrap: nowrap; gap: 0; border: 1px solid var(--field); border-radius: var(--r); overflow: hidden; } .strip .pkgs:not(.calcp) :is(label, button) { flex: 1 1 auto; min-height: 28px; border: 0; border-radius: 0; background: none; font-weight: 600; color: var(--muted); } .strip .pkgs:not(.calcp) :is(label ~ label, button ~ button) { border-left: 1px solid var(--line); } .strip .pkgs:not(.calcp) :is(label, button:not(:disabled)):hover { background: var(--bg); color: var(--ink); }
+.strip .pkgs:not(.calcp) :is(input:checked + label, button[aria-pressed="true"]) { background: var(--pick); color: var(--ink); font-weight: 700; } .strip .pkgs:not(.calcp) input:focus-visible + label { outline-offset: -2px; } .strip .pkgs:not(.calcp) button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
 #p-days .meter .mgrp .cell:not(.entry) { background: none; border-color: transparent; } #p-days .meter .mgrp .cell:not(.entry) .v { font-size: 17px; } #p-days .meter .mgrp .cell.entry { border-color: var(--field); } #p-days .meter .mgrp .cell.entry input { font-size: 15px; }
 #p-days .meter .mgrp .cell.big .v.over { justify-self: center; align-self: center; padding: 1px 7px; border-radius: 4px; background: var(--ovr); }
 #p-days.yrs .meter .mgrp .cell.entry input { font-size: 13px; } #p-days.yrs .meter .mgrp .cell:not(.entry) .v { font-size: 15px; } .yrs .meter .mstep { flex-basis: 14px; }
@@ -1815,7 +1821,7 @@ body.basic:not(.multi) #yr-nm { display: none; } body.basic:not(.multi) .yr .tlh
       <!-- PTO-434 (Lief, chat 94): Auto Maxxer is a box of its own in the settings row, right of Company Holidays: its strategies, all days used; in Advanced too since PTO-465 -->
       <details class="panel" id="p-amx" open>
         <summary><h2 class="ph"><span class="pht" data-tip="Places your PTO days by the strategy you pick"><span id="h-amx">Auto Maxxer</span></span><span class="sctl phr"><button type="button" class="sdef" id="aureset" disabled>Reset</button></span></h2></summary>
-        <div class="amxb" id="amx-b"><div class="ausk" id="au-sk"><div id="au-strat" role="group" aria-label="Strategy"></div><b id="au-nm" aria-live="polite"></b></div>   <!-- PTO-682 -->
+        <div class="amxb" id="amx-b"><div class="ausk" id="au-sk"><div id="au-strat" role="group" aria-label="Strategy"></div><b id="au-nm"></b></div>   <!-- PTO-682 -->
           <!-- PTO-410 (Lief, 12/27/2026): Advanced: thermometers for the Timeframe and Days to Use (PTO-465); the strategy's until v2.2.28 -->
           <div class="ths" id="au-th">
             <div class="thr"><span class="thl">Timeframe</span><span class="thv" id="au-wv"></span><div class="aunt yrt" id="au-w" role="group" aria-label="Timeframe"><div class="ywf" id="au-wf"><i></i><i></i></div><span class="ywh" id="au-wa" role="slider" tabindex="0" aria-valuemin="1" aria-valuemax="12"></span><span class="ywh" id="au-wb" role="slider" tabindex="0" aria-valuemin="1" aria-valuemax="12"></span></div></div>
@@ -2015,7 +2021,7 @@ const META={"years": [2027, 2028, 2029], "leadIn": {"i": -1, "name": "New Year's
 // PTO-009: three scenarios and the theme are kept in this browser's localStorage. Nothing leaves the browser.
 // Several years in a row (META.years); day numbers count from Jan 1 of the first. Lead-in day before, lead-out days after: view only.
 // PTO-205: the publish label, written in by build/scripts/assemble.py from PTO_LABEL (tools/publish-prep). A build without one, the page test included, reads "dev".
-const BUILD_RAW = "v2.2.31", BUILD = BUILD_RAW[0] === "/" ? "dev" : BUILD_RAW;   // PTO-346: not shown on the page; publish-prep and tools/deploy check the label here
+const BUILD_RAW = "v2.2.34", BUILD = BUILD_RAW[0] === "/" ? "dev" : BUILD_RAW;   // PTO-346: not shown on the page; publish-prep and tools/deploy check the label here
 const YEARS = META.years, YEAR = YEARS[0], YLAST = YEARS[YEARS.length - 1];
 // PTO-451 (Lief, chat 95): no field here is a login or a card. Each carries the marks LastPass, 1Password, Bitwarden and Dashlane read as "leave alone" (the template's fields carry them in the markup)
 function noFill(i) { i.autocomplete = "off"; i.setAttribute("data-lpignore", "true"); i.setAttribute("data-1p-ignore", ""); i.setAttribute("data-bwignore", ""); i.setAttribute("data-form-type", "other"); return i; }
@@ -2489,7 +2495,7 @@ const askReset = (id, what, go) => $(id).addEventListener("click", ev => { ev.pr
 // generate or regenerate a plan": Reset takes away the days Auto Maxxer placed and puts its strategy, Timeframe and Days to Use back; the plans shown are forgotten, so a shape starts at its best plan again.
 // The user's own days stay. Generate and Regenerate were its labels, or a button beside it, from v2.1.55 (PTO-410) to v2.2.30
 const autoOff = () => { AWAY = AWAY.filter(g => !g.a); autoUndo(); };
-const autoPlain = () => !autoHas() && !S.auto.k && S.auto.w[1] === 12 && Object.values(S.auto.n).every(n => n === null);   // nothing for its Reset to do
+const autoPlain = () => !autoHas() && !S.auto.k && S.auto.s === "bal" && S.auto.w[1] === 12 && Object.values(S.auto.n).every(n => n === null);   // nothing for its Reset to do
 $("aureset").addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); disarmSugClr(); S.auto.s = "bal"; S.auto.w = [0, 12]; for (const y in S.auto.n) S.auto.n[y] = null; autoOff(); AUTOSEEN = { sig: null, l: [] }; renderAuto(); });
 // PTO-546, PTO-500 (Lief, chat 107): PTO Maxxer has no Reset; PTO Balance's Reset (#pdef) clears the PTO days (one per year at v2.1.p, one in the views row until then)
 // PTO-318 (Lief, chat 68): PTO Days has its Reset again (gone since PTO-306): Days and Carryover, and a starting date's two figures, back to not entered.
@@ -4573,16 +4579,22 @@ function autoPlan(next) { clearTimeout(AUTOT);
   AUTOUNDO = { rows: was.rows, sig: holdSig() };
   if (picks.length && next && AUTOSEEN.l.length === 1) see(CELLS.get(picks[0].days[0]), { block: "center", behavior: "smooth" });
 }
+let AUTOAT = null;   // the shape pointed at
+function autoName() { const nm = $("au-nm"), b = $("au-strat").querySelector(`[data-k="${AUTOAT || S.auto.s}"]`), sub = document.createElement("span"), no = b.disabled; nm.classList.toggle("none", no); if (no) { nm.textContent = "No PTO days to place"; return; }
+  sub.textContent = `(${b.dataset.d})`; nm.replaceChildren(AUTO_K.find(x => x[0] === b.dataset.k)[1] + " ", sub); }
 function buildAuto() {
   const st = $("au-strat"), n = $("au-ns");
-  // PTO-682 (Lief, 12/30/2026: 'I like the Break Shapes option'): each strategy drawn as the breaks it makes, shortest first, the picked one in the break color; its name beside them in Advanced, under them
-  // in Basic with what it makes. A thermometer in Advanced (PTO-410) and pills in Basic until v2.2.28. AUTO_SH: the blocks of a shape, in px
-  for (const [k, label] of AUTO_K) { const b = document.createElement("button"); b.type = "button"; b.dataset.k = k; b.setAttribute("aria-label", label);
-    b.innerHTML = `<span>${AUTO_SH[k].map(w => `<i style="width:${w}px"></i>`).join("")}</span>`;
+  // PTO-682 (Lief, 12/30/2026): each strategy drawn as the breaks it makes, shortest first. Basic: the joined bar of Company Holidays, the name of the shape pointed at or picked under it.
+  // Advanced: the thermometers' bar, green all along; a shape is pressed, there is nothing to drag. AUTO_SH: the blocks of a shape, in px
+  for (const [k, label] of AUTO_K) { const b = document.createElement("button"); b.type = "button"; b.dataset.k = k;
     const [lo, hi] = META.auto.bands[k] || [];   // the bands of days off, settings.tsv (PTO-410, Lief, 12/28/2026)
-    b.dataset.d = k === "bal" ? "Mixed length breaks" : k === "ext" ? `${lo}+ days` : `${lo}\u2013${hi} days`; b.dataset.t = `${label} (${b.dataset.d})`;   // the days off of its breaks, after its name (Lief, 12/30/2026)
-    b.addEventListener("click", () => { if (autoHas() && S.auto.k === k) autoUndo(); autoGo(k); });   // days the user gave back stay out (PTO-623); the one whose plan is on gives another version (PTO-683); until v2.2.30 it took the plan away (PTO-284)
-    st.appendChild(b); }
+    b.dataset.d = k === "bal" ? "Mixed length breaks" : k === "ext" ? `${lo}+ days` : `${lo}\u2013${hi} days`; b.setAttribute("aria-label", `${label} (${b.dataset.d})`);   // the days off of its breaks, after its name (Lief, 12/30/2026)
+    b.innerHTML = `<span>${AUTO_SH[k].map(w => `<i style="width:${w}px"></i>`).join("")}<b>${label}</b></span>`; st.appendChild(b); }
+  // Days the user gave back stay out (PTO-623); the one whose plan is on gives another version (PTO-683)
+  st.addEventListener("click", ev => { const k = ev.target.closest("button")?.dataset.k; if (!k) return; if (autoHas() && S.auto.k === k) autoUndo(); autoGo(k); });
+  // Basic's line: the shape under the pointer, or the one the keyboard is on
+  st.addEventListener("pointerover", ev => { if (ev.pointerType !== "touch") { AUTOAT = ev.target.closest("button")?.dataset.k || null; autoName(); } }); st.addEventListener("pointerleave", () => { AUTOAT = null; autoName(); });
+  st.addEventListener("focusin", ev => { if (ev.target.matches(":focus-visible")) { AUTOAT = ev.target.dataset.k; autoName(); } }); st.addEventListener("focusout", () => { AUTOAT = null; autoName(); });
   buildFrame(); new ResizeObserver(autoFit).observe($("au-th")); document.fonts?.ready.then(autoFit);
   // PTO-291 (Lief, chat 63): a slider a year from 0 to All (every day Auto-plan could use that year), whole days, one length whatever the count
   for (const y of PYS) { const row = document.createElement("div"); row.className = "thr"; row.id = "au-nl" + y;
@@ -4628,7 +4640,7 @@ function autoFit() { for (const r of document.querySelectorAll("#au-th .thr:not(
     for (const G of [gaps(18, 13), gaps(8, 11)]) for (let j = last; j >= 0 && !at; j--) if (G[j][1] - vw >= G[j][0]) at = [null, G[j][1] - vw];
     const both = at && at[0] !== null; l.style.visibility = both ? "" : "hidden"; l.style.left = (both ? at[0] : 18) + "px"; v.style.left = (at ? at[1] : W - 18 - vw) + "px"; } }
 function renderAuto() {
-  const has = autoHas(), A = S.auto, name = AUTO_K.find(x => x[0] === A.s)[1];   // PTO-278: a pill shows picked, and Reset is live, only while Auto-plan days are in the plan
+  const has = autoHas(), A = S.auto, st = $("au-strat");
   frameShow();
   const live = pyOn(); let can = false;
   for (const y of PYS) { const on = live.includes(y); $("au-nl" + y).hidden = !on; if (!on) continue;
@@ -4637,8 +4649,10 @@ function renderAuto() {
     $("au-nh" + y).textContent = live.length > 1 ? `Days in ${pyName(y)}` : "Days to Use"; $("au-nt" + y).textContent = !mx ? "None Left" : !v ? "None" : v === mx ? own && au && au >= mx ? `${bal(au)} Auto, ${bal(own)} Yours` : `All ${bal(mx)}` : `${bal(v)} of ${bal(mx)}`;
     ri.title = `PTO days Auto Maxxer may use. ${n === null ? `Now all the days left in ${pyName(y)}${own ? `, past the ${bal(own)} you placed yourself` : ""}` : `Now ${bal(v)} of ${balAmt(mx)} in ${pyName(y)}`}`; ri.setAttribute("aria-label", `PTO days for Auto Maxxer to use in ${pyName(y)}`); ri.setAttribute("aria-valuetext", v === mx ? "All" : balAmt(v)); }
   autoFit();
-  let lit = null; for (const b of $("au-strat").children) { const on = has && b.dataset.k === A.k; if (on) lit = b; b.setAttribute("aria-pressed", on); b.disabled = !has && !can; b.title = b.dataset.t + (on ? ". Click for another plan" : ""); }   // none is lit before a plan
-  const nm = $("au-nm"), sub = document.createElement("span"); nm.classList.toggle("none", !lit); nm.replaceChildren(lit ? name + " " : has || can ? "Pick a shape to plan" : "No PTO days to place"); if (lit) { sub.textContent = `(${lit.dataset.d})`; nm.append(sub); }
+  // The strategy set is lit, a plan or none; it opens on Balanced (Lief, 12/30/2026). The hover: Basic's one sentence stands under the line (it is the title of both), Advanced's is each shape's
+  st.className = BASIC ? "pkgs" : "aunt"; if (BASIC) $("au-sk").title = "Click a shape to create a plan."; else $("au-sk").removeAttribute("title");
+  for (const b of st.children) { b.setAttribute("aria-pressed", b.dataset.k === A.s); b.disabled = !has && !can; if (BASIC) b.removeAttribute("title"); else b.title = b.getAttribute("aria-label") + (b.disabled ? "" : " - Click again to respawn"); }
+  autoName();
   const b = $("aureset"); b.disabled = autoPlain(); b.title = b.disabled ? "Auto Maxxer is at its defaults" : "Remove the PTO days Auto Maxxer placed, and put its settings back. Yours stay";
 }
 
@@ -6463,7 +6477,8 @@ function tipPlace(el, w, h, at) {   // where a tip of w by h stands for el, the 
   if (!out.length) return [cl(p.x + 4, M, W - w - M), p.y + 20 + h <= H - M ? p.y + 20 : Math.max(M, p.y - 12 - h)];   // something larger than TIPFAR every way: by the pointer
   const seen = new Map(), shown = (q, c) => { if (!seen.has(c)) { const t = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2); seen.set(c, !!t && (c === t || c.contains(t) || t.contains(c))); } return seen.get(c); };   // not under a menu or scrolled out of its pane
   const ctl = [...document.querySelectorAll(TIPCTL)].filter(c => c !== el && !c.contains(el)).map(c => [R(c), c]).filter(([q]) => q.width && q.right > r.left - w - G && q.left < r.right + w + G && q.bottom > r.top - h - G && q.top < r.bottom + h + G);
-  const bx = el.closest(TIPBOX); let best = null, bc = Infinity; for (const [x, y, side] of out) { let c = [0, 800, 3000][side] + 12 * Math.max(0, r.left - x - (side === 2 ? w : 0)) + 40 * Math.hypot(Math.max(0, x - p.x, p.x - x - w), Math.max(0, y - p.y, p.y - y - h)); for (const [q, e] of ctl) { const o = Math.max(0, Math.min(x + w, q.right) - Math.max(x, q.left)) * Math.max(0, Math.min(y + h, q.bottom) - Math.max(y, q.top)); if (o > 0 && shown(q, e)) c += bx?.contains(e) ? 3 * o : o; } if (c < bc) { bc = c; best = [x, y]; } }
+  const bx = el.closest(TIPBOX), au = el.closest("#au-strat.aunt");   // over the strategy's thermometer rather than on the bars under it, so its box's title counts for nothing, and its other shapes stay in sight (PTO-682)
+  let best = null, bc = Infinity; for (const [x, y, side] of out) { let c = [0, 800, 3000][side] + 12 * Math.max(0, r.left - x - (side === 2 ? w : 0)) + 40 * Math.hypot(Math.max(0, x - p.x, p.x - x - w), Math.max(0, y - p.y, p.y - y - h)); for (const [q, e] of ctl) { if (au && e.matches("summary")) continue; const o = Math.max(0, Math.min(x + w, q.right) - Math.max(x, q.left)) * Math.max(0, Math.min(y + h, q.bottom) - Math.max(y, q.top)); if (o > 0 && shown(q, e)) c += au && au.contains(e) ? 9 * o : bx?.contains(e) ? 3 * o : o; } if (c < bc) { bc = c; best = [x, y]; } }
   return best; }
 // PTO-670 (Lief, 12/30/2026: "a ...more line that can be clicked to expand"): a day's text, on the calendar, on the 12 months and at the Timeline's line, ends in "…N more", N the day's events it does not name.
 // A press on it opens the rest of Day details in place, to read only. The line alone catches the pointer: a click on the rest of the text still reaches the day under it. So that the line can be reached, the
