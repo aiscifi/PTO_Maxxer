@@ -12,7 +12,7 @@ and the git hooks in tools/hooks refuse a commit that breaks its rules.
   pto close-version 0.3           move that version's finished rows to the closed tab
   pto report [--since LABEL]      write out/pto-planner-backlog.xlsx; list changes
   pto tag v0.3.m [--artifact ID]  record a publish in publishes.tsv and commit it (clean tree, passing check)
-  pto install                     point git at tools/hooks and set repo config
+  pto install                     point git at tools/hooks, set Lief's name and address and the repo config
   pto verify-commit MSGFILE       used by the commit-msg hook
 """
 import argparse
@@ -675,6 +675,8 @@ def cmd_install(a):
     git("config", "core.hooksPath", "tools/hooks")
     git("config", "core.autocrlf", "false")
     git("config", "core.filemode", "false")
+    git("config", "user.name", "Lief")   # PTO-689: GitHub credits a commit by its address; this one is his account's (aiscifi)
+    git("config", "user.email", "265662727+aiscifi@users.noreply.github.com")
     print("hooks installed (core.hooksPath = tools/hooks)")
 
 
