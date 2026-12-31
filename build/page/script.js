@@ -1726,6 +1726,11 @@ const dsOf = i => PTO.has(i) || PART.has(i) ? "pto" : blkAt(i) ? "blk" : holAt(i
 const impEvs = i => at(i).filter(e => !e.pers && visible(e) && (e.bank ? bankState(e.bank) > 1 : e instanceof Ent && !NO_MAJOR.has(topOf(e.home)) && !holHeld(i, e)));
 const impCan = i => impEvs(i).length > 0 || !holAt(i);   // PTO-655: any day but a holiday, which names its break already
 const impAt = i => impEvs(i).some(e => (e.bank ? bankState(e.bank) : e.tier) === T_MAJOR);
+// PTO-681 (Lief, 12/30/2026: Clear "should remove any items that were promoted from the events section"): what Clear takes back of the day's events: each that stands above
+// where it loads, or above Calendar where it loads Important. It goes to clrTo. A state's own day (STD) is a holiday, and an Important date under a holiday names nothing: both stay
+const clrTo = e => Math.max(T_ON, e.t0);
+const clrEvs = i => at(i).filter(e => e.bank ? bankState(e.bank) === T_MAJOR : e instanceof Ent && !e.pers && e.tier < clrTo(e) && STD.get(i) !== e.id && !(e.tier === T_MAJOR && e.t0 === T_MAJOR && holHeld(i, e)));
+const clrHol = i => holAt(i) && !(OFFEV.has(i) && !bankAt(i) && clrEvs(i).some(e => e.id === OFFEV.get(i).id));   // a holiday that Clear for several days leaves: any but an event set to Holiday
 const bankOn = i => BANK.find(h => h.i === i);   // the US holiday dated i, on or not
 function dsOpen(i, r, touch) { const m = $("dsmenu"), days = inSel(i) ? selAll() : [i]; DS.i = i; dsArm(false); DS.days = days; hrPopShut();
   const st = new Set(days.map(dsOf)), can = { pto: days.some(isWork), hol: days.some(k => !blkAt(k) && (isWork(k) || bankOn(k))), rem: true, imp: days.some(impCan), blk: true, clr: days.length < 2 || !!clrSays(days) };
@@ -1738,13 +1743,13 @@ function dsOpen(i, r, touch) { const m = $("dsmenu"), days = inSel(i) ? selAll()
   (m.querySelector('[aria-checked="true"]') || m.querySelector("[data-s]:not([aria-disabled])"))?.focus({ preventScroll: true }); }
 function dsPlace(r) { const m = $("dsmenu"), W = m.offsetWidth, H = m.offsetHeight, n = $("ds-note"); n.textContent = DS.days.length > 1 ? clrSays(DS.days) : ""; n.hidden = !n.textContent; const F = m.offsetHeight; n.hidden = true; n.textContent = "";
   m.style.left = Math.max(8, Math.min(r.left, innerWidth - W - 8)) + "px"; m.style.top = Math.max(8, r.bottom + 6 + F > innerHeight - 8 ? Math.min(r.top - H - 6, innerHeight - 8 - F) : r.bottom + 6) + "px"; }
-// PTO-669: Clear for several days asks first, as the Resets do (Confirm), and says under it what goes. Holidays stay, of any kind; for one day Clear takes a holiday too, without asking
+// PTO-669: Clear for several days asks first, as the Resets do (Confirm), and says under it what goes. Holidays stay, of any kind but an event set to Holiday (PTO-681); for one day Clear takes a holiday too, without asking
 function dsArm(on) { const b = $("dsmenu").querySelector('[data-s="clr"]'), n = $("ds-note"); if (on) b.dataset.arm = 1; else delete b.dataset.arm; b.textContent = on ? "Confirm" : "Clear"; n.textContent = on ? clrSays(DS.days) : ""; n.hidden = !on; if (on) { b.setAttribute("aria-label", "Confirm clearing"); } else b.removeAttribute("aria-label"); }
 function clrSays(days) { const has = new Set(days), out = i => !has.has(i), c = (n, a, b = a + "s") => n ? [`${n} ${n === 1 ? a : b}`] : [], and = l => l.length > 1 ? `${l.slice(0, -1).join(", ")} and ${l[l.length - 1]}` : l[0];
-  const rem = [...new Set(days.map(persAt).filter(Boolean))], blk = days.filter(blkAt), imp = [...new Set(days.flatMap(i => impEvs(i).filter(e => (e.bank ? bankState(e.bank) : e.tier) === T_MAJOR)))];
-  const l = [...c(days.filter(i => PTO.has(i) || PART.has(i)).length, "PTO day"), ...c(rem.length, "reminder"), ...c(blk.length, "blackout date"), ...c(imp.length, "important date")]; if (!l.length) return "";
-  const far = [...rem.filter(p => p.ev.some(([k]) => out(k) && !isPast(k))).map(p => p.named ? p.name : "Reminder"), ...imp.filter(e => e instanceof Ent && liveDays(e.id).some(out)).map(e => impName(e.n))];
-  return `Clears ${and(l)}.${far.length ? ` ${and(far.length > 3 ? [...far.slice(0, 2), `${far.length - 2} more`] : far)} ${far.length > 1 ? "go from all their dates" : "goes from all its dates"}.` : ""}${days.some(holAt) ? " Holidays stay." : ""}`; }
+  const rem = [...new Set(days.map(persAt).filter(Boolean))], blk = days.filter(blkAt), evs = [...new Map(days.flatMap(clrEvs).map(e => [e.bank ? "b" + e.bank : e.id, e])).values()], n = t => evs.filter(e => (e.bank ? T_MAJOR : e.tier) === t).length;
+  const l = [...c(days.filter(i => PTO.has(i) || PART.has(i)).length, "PTO day"), ...c(rem.length, "reminder"), ...c(blk.length, "blackout date"), ...c(n(T_MAJOR), "important date"), ...c(n(T_OFFICIAL), "event set to Holiday", "events set to Holiday"), ...c(n(T_ON), "event you added", "events you added")]; if (!l.length) return "";
+  const far = [...rem.filter(p => p.ev.some(([k]) => out(k) && !isPast(k))).map(p => p.named ? p.name : "Reminder"), ...evs.filter(e => e instanceof Ent && liveDays(e.id).some(d => out(d) && YS.has(yearOf(d)))).map(e => impName(e.n))];
+  return `Clears ${and(l)}.${far.length ? ` ${and(far.length > 3 ? [...far.slice(0, 2), `${far.length - 2} more`] : far)} ${far.length > 1 ? "go from all their dates" : "goes from all its dates"}.` : ""}${days.some(clrHol) ? n(T_OFFICIAL) ? " Other holidays stay." : " Holidays stay." : ""}`; }
 function dsShut(back) { const m = $("dsmenu"); if (m.hidden) return; m.hidden = true; const c = CELLS.get(DS.i); DS.i = null; if (back && c) c.focus({ preventScroll: true }); }
 // One status for every day given. Each day takes only what it can: PTO a workday, a Company Holiday a workday or a US holiday's date, Blackout
 // runs of the days given (days off inside them included), a reminder any day. Clear takes off what Day Status can put on.
@@ -1764,12 +1769,11 @@ function dsApply(k, days, work) { days = days.filter(pickable); let pers = false
       if (q) { if (mandIdx(q.b) < x.a) q.b = isoOf(x.b); else q.a = isoOf(x.a); continue; }
       if (S.mand.list.length >= MAND_MAX) break; S.mand.list.push({ name: "Blackout", a: isoOf(x.a), b: isoOf(x.b), ...(work ? { w: true } : {}) }); } }
   const all = k === "clr" && days.length > 1;   // the holidays stay
-  if (all) { const ids = new Set(days.flatMap(i => impEvs(i).map(e => e.bank ? "b" + e.bank : e.id))); for (const [i, h] of HOLD) if (h.k === "e" && ids.has(h.id) && !days.includes(i)) HOLD.set(i, { k: "h", a: h.a }); }   // PTO on another date of an important date stays
   if (k === "clr") for (const i of days) { drop(i); const p = persAt(i); if (p) { persDrop(p); pers = true; }
     if (!all && CO.delete(i)) offBuild(); const h = bankOn(i); if (!all && h && S.bank[h.id]) { S.bank[h.id] = INBANK[h.id] = false; cycDrop(null); syncPkg(); tree = true; }
     if (h && bankState(h.id) === T_MAJOR) { US_CAL.add(h.id); cycDrop(null); tree = true; }
-    if (!all && STD.delete(i)) { offBuild(); tree = true; } const e = OFFEV.get(i); if (!all && e && !e.co && EVS.get(e.id) === T_OFFICIAL) { setEv(e, T_ON); offBuild(); tree = true; }
-    for (const x of impEvs(i)) if (!x.bank && x.tier === T_MAJOR) { setEv(x, isOwn(x) ? T_OFF : T_ON); tree = true; }   // PTO-655: an important date goes back to Calendar
+    if (!all && STD.delete(i)) { offBuild(); tree = true; }
+    for (const x of clrEvs(i)) if (!x.bank) { for (const [d, h] of HOLD) if (h.k === "e" && h.id === x.id) HOLD.set(d, { k: "h", a: h.a }); setEv(x, clrTo(x)); offBuild(); tree = true; }   // PTO-681: on every date of it; PTO on its other dates stays, the user's own
     PRE.delete(i); blkCut(i); }
   SELD.clear(); SELMODE = false; SELA = null;
   if (tree) { offBuild(); evSync(); } schedChanged(); if (pers) { renderPersonal(); filtersChanged(); } if (tree) renderTree(); scnKeep(); }
