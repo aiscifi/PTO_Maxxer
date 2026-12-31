@@ -39,6 +39,8 @@ These are long. Search them for the part in hand; do not read them whole.
   `Built`, or back to `Open`, releases it. Data, research, promotion and mockups run beside it.
 - Pull with rebase before a commit, push right after, never force. An unpushed commit is lost with the thread's machine.
   `Downloads\PTO_Maxxer` on Lief's computer is a mirror that an hourly task overwrites: do nothing there.
+- History was rewritten on 12/30/2026 so that commits carry Lief's GitHub address (PTO-689): every commit ID changed. An older clone is
+  cloned afresh, never merged, rebased or pushed. `docs/old-commit-ids.tsv` gives the new ID for one cited in an older note.
 - Each new ask from Lief gets a row of its own when it arrives, however small, not a note inside another row; the reply names its number,
   and says when the row is closed.
 - Rows change only through `tools/pto`. If `backlog.tsv` conflicts, take the remote's copy and run your `pto` commands again.
