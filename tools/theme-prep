@@ -223,8 +223,8 @@ def portrait(P, T, whole, w, share):
     faded(pb, hexrgb(P['paper']), share).save(os.path.join(SRC, T['pimg']), 'WEBP', quality=int(P['q']), method=6)
 
 
-# PTO-577 (Lief, chat 108: keep the page's weight down): the tile is 68px tall in the Theme pane, so its thumbnail, written into the
-# page, is 200px wide (about twice the tile's width, for sharp screens) at WebP quality 62; made from the saved picture or print
+# PTO-577 (Lief, chat 108: keep the page's weight down): the tile is 68px tall in the Theme pane, so its thumbnail (a file beside the page from PTO-692; before, written into the
+# page) is 200px wide (about twice the tile's width, for sharp screens) at WebP quality 62; made from the saved picture or print
 THUMB_W, THUMB_Q = 200, 62
 
 

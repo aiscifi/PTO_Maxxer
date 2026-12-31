@@ -476,7 +476,7 @@ div[data-lastpass-root], div[data-lastpass-icon-root] { display: none !important
 .sel-list.in-tree .row a.ext .i { width: 12px; height: 12px; margin: 0; color: inherit; vertical-align: -1px; }
 .sel-list.in-tree .dt { flex: none; width: 46px; white-space: nowrap; } .sel-list.in-tree.yr .dt { width: 88px; }
 .sel-list.in-tree .en { flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sel-list.in-tree .src { flex: none; max-width: 7em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }   /* PTO-220: a long label is cut, not the name; its hover title has it whole */ .sel-list.in-tree .ri { margin-left: auto; } .sel-list.in-tree .chg { margin-left: auto; flex: none; width: 106px; box-sizing: border-box; text-align: center; white-space: nowrap; } .sel-list.in-tree .chg + .ri { margin-left: 0; }   /* the chip is one size and sits against the icons */
+.sel-list.in-tree .src { flex: none; max-width: 7em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }   /* PTO-220: a long label is cut, not the name; its hover title has it whole */ .sel-list.in-tree .ri { margin-left: auto; } .sel-list.in-tree .chg + .ri { margin-left: 0; }   /* the chip is one size and sits against the icons */
 .sel-list.in-tree hr.cut { border: 0; border-top: 1px solid var(--line); margin: 5px 4px; width: auto; align-self: stretch; }
 .sel-list.in-tree h4 { position: static; z-index: auto; margin: 6px 0 2px; }   /* z-index auto: as a flex item the heading painted over the third pinned row (found at PTO-183) */ .sel-list.in-tree .note { margin: 2px 0; }
 .sel-list .t4 .en, .sel-list .t4 .dt { color: var(--muted); } .sel-list .t4 .sw { background: none; border: 1.500px solid var(--muted); } .sel-list .t4 .i { opacity: .45; }   /* Off: faint */
@@ -485,7 +485,6 @@ div[data-lastpass-root], div[data-lastpass-icon-root] { display: none !important
 .sel-list .l2 { grid-column: 2; display: flex; gap: 8px; align-items: baseline; min-width: 0; }   /* line 2: date, then category (Lief, chat 34) */
 .sel-list .leaf { font-size: 11px; color: var(--muted); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sel-list .l2 .dt { flex: none; white-space: nowrap; }   /* the date never wraps; a long category gives way */
-.sel-list .chg { margin-left: auto; flex: none; font-family: var(--f-data); font-size: 11px; font-weight: 600; color: var(--ink); border: 1px solid var(--ink); border-radius: 999px; padding: 0 7px; background: var(--surface); }   /* the marked row: its state, and the hint that the next click changes it (Lief, chat 38) */
 /* PTO-165 (Lief, chat 35): the tier reads from the name. Federal (0) and tier 1 bold and underlined, a federal row outlined too (Lief, 11/22: more recognizable than tier 1); tier 2 semibold; tier 3 regular; untiered muted. */
 .sel-list .t1 .en, .sel-list.in-tree .row.t1 .stw, .sel-list.in-tree .row.t2 .stw { font-weight: 700; } .sel-list.in-tree .row.t4 { color: var(--muted); }   /* no underline: it read as a link (Lief, chat 38) */ .sel-list .t2 .en { font-weight: 700; }
 .sel-list button.t1 { box-shadow: inset 0 0 0 1px var(--muted); }
@@ -786,7 +785,7 @@ body:not(.xp) .day.part .ics, body:not(.xp) .day.part .pbag { display: none; }
 .dsmenu { position: fixed; top: 0; left: 0; right: auto; z-index: 61; min-width: 180px; }
 .dsmenu button[aria-checked="true"] { background: var(--pick); } .dsmenu .ds-sep { border-top: 1px solid var(--line); margin: 4px 0; } .dsmenu [hidden] { display: none; } .dsmenu button[data-arm] { color: var(--warn); font-weight: 700; } .dsmenu .ds-note { width: 0; min-width: 100%; box-sizing: border-box; margin: 0; padding: 2px 10px 8px; font-size: 12px; line-height: 1.4; color: var(--muted); }
 /* PTO-212: a day in the selection (Ctrl+click, Cmd+click on a Mac, or Select Days on a phone): the selection amber, inside the day's edge */
-.day.msel { outline: 2px solid var(--sel); outline-offset: -2px; } #year.shsel .day { user-select: none; -webkit-user-select: none; }
+.day.msel { outline: 2px solid var(--sel); outline-offset: -2px; }
 .namepop { position: fixed; z-index: 62; max-width: min(320px, calc(100vw - 16px)); padding: 6px 10px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 8px 24px rgba(0,0,0,.14); font-size: 13px; line-height: 1.35; }   /* PTO-239: the Menu's surface (pattern 42) */
 .namepop[hidden] { display: none; }
 .hrpop { position: fixed; z-index: 60; box-sizing: border-box; width: 232px; padding: 12px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 8px 24px rgba(0,0,0,.14); }
@@ -844,7 +843,6 @@ body:not(.xp) .day.part .ics, body:not(.xp) .day.part .pbag { display: none; }
 .legal label.before { opacity: .45; cursor: default; }
 .acr-cad { grid-template-columns: 1fr 1fr; margin-top: 4px; }   /* PTO-472 (Lief, chat 96): two by two, as Auto Maxxer's; four across ran out of their pills */ .acr-cad[hidden] { display: none; }
 #acr-acc .acr-cad button[aria-pressed="true"] { background: var(--streak); border-color: var(--streak); color: var(--surface); box-shadow: none; }   /* PTO-314 (Lief, chat 68): the pay cycle is the switch; the one picked is green, accrual on */
-.acr-h { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; }
 .acr-first { gap: 8px; font-size: 12px; margin-top: 8px; } #acr-firstrow { margin-top: 16px; }   /* PTO-289 (Lief, chat 63): more room under the pay-cycle pills */
 .acr-first .pl { flex: none; width: 76px; font-family: var(--f-body); }   /* PTO-289: one label column, so the 2027 Rate box stands under the First payday box */
 .mrow[hidden] { display: none; }
@@ -1371,7 +1369,7 @@ body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.
 .ypills button { box-sizing: border-box; height: 28px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--muted); font: 600 12px var(--f-body); box-shadow: none; }
 .ypills button:hover { background: var(--bg); color: var(--ink); }
 .ypills button[aria-pressed="true"] { background: var(--pick); border-color: var(--line); color: var(--ink); font-weight: 700; box-shadow: none; }
-:is(.sdef, .plist .rep, .plist .ptoadd, .sel-list.in-tree .stf .stp, .node .st, .node .clr, .sel-list .chg, .sel-list.in-tree .row, .tag, .evs li) { border-radius: var(--r); }
+:is(.sdef, .plist .rep, .plist .ptoadd, .sel-list.in-tree .stf .stp, .node .st, .node .clr, .sel-list.in-tree .row, .tag, .evs li) { border-radius: var(--r); }
 /* PTO-575 (Lief, chat 109): no lines either side of a lone fold's name (the year's holidays, Days to Use); the name stays centered */
 .strip #legal .lfold > .divlab{ justify-content: center; } .strip #legal:not(.folds3) .lfold > .divlab { justify-content: flex-start; }   /* PTO-691: level with the first link of the other boxes */ .strip #legal .lfold > .divlab::before, .strip #legal .lfold > .divlab::after { display: none; }
 #acr-acc.off .acr-first { opacity: .55; }   /* PTO-390: shown while accrual is off, muted */
@@ -1459,7 +1457,7 @@ body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.
 /* PTO-629: the settings row's boxes on the same lines: a button at the right ends where the box's content ends, a foot of words stands level with the other boxes' */
 .strip #calcdef:not([data-arm]) { text-align: right; }
 .strip #sumpd { padding-inline: 0; } .strip #p-calc > .calcp { margin-top: auto; justify-content: space-between; } .strip .calcp button { flex: none; min-height: 0; height: 17px; padding-block: 0; line-height: 17px; position: relative; top: 0; margin-inline: -4px; font-size: 12px; font-weight: 600; }
-:is(.plist .rep, .plist .ptoadd, .node .clr, .node .st, #cat-sel) { font-family: var(--f-body); }   /* words on a button take the page's face; the data face is for figures */
+:is(.plist .rep, .plist .ptoadd, .node .clr, .node .st) { font-family: var(--f-body); }   /* words on a button take the page's face; the data face is for figures */
 .legal input[type="checkbox"] { cursor: pointer; } .legal label.before input { cursor: default; }
 .lg.str.free { background: color-mix(in srgb, var(--streak) 26%, var(--surface)); border-color: color-mix(in srgb, var(--streak) 45%, var(--surface)); }
 body.xp .lbl .ln { hyphens: manual; }   /* PTO-691: lblFit() gives a word wider than the day its soft hyphens; every other word stays whole */

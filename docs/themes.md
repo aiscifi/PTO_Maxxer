@@ -17,7 +17,7 @@ A picture theme is data: one row of `build/source/themes.tsv`, one row of `build
   (from v2.1.32), so the boxes let it through. `theme-prep check` reports muted text on a box over the picture's worst spot.
 - `img` (the faded picture, behind the whole page on a layer fixed to the window (PTO-584; the calendar's pane and the Timeline until v2.1.31), `position` as CSS background-position) and `full` (the
   print, for Artwork) are files beside the page, loaded only when chosen (`full` only when Artwork opens): `themes/` beside the
-  artifact's page, `/themes/` on ptomaxxer.com. `thumb` (the tile) is written into the page. The Theme pane names the host.
+  artifact's page, `/themes/` on ptomaxxer.com. `thumb` (the tile) is a file there too (PTO-692; until v2.2.35 it was written into the page), asked for when the Theme pane first shows. The Theme pane names the host.
 - `pimg` and `pposition` (PTO-579, chat 112): an optional portrait picture (`theme-<id>-p.webp`, cut at `theme_prep.tsv`'s `pcrop`, a
   2:3 box chosen by eye, faded as the picture) and its position. The page takes it while the window is taller than wide (phones, a tall
   window; PTO-584) and on a printed page taller than wide; a theme without one crops the landscape picture.
