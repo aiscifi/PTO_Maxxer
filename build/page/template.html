@@ -187,7 +187,7 @@ body.lc .gutter::after { background: var(--streak); } body.lc .phandle { border-
   .wrap { height: 100%; display: flex; flex-direction: column; padding-block: 14px 0; }
   .mast { flex: none; }
   .desk { flex: 1 1 auto; min-height: 0; align-items: stretch; margin-top: 14px; }
-  .pane, .main { overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+  .pane, .main { overflow-y: auto; overscroll-behavior: contain; } .pane { scrollbar-gutter: stable; }
   /* PTO-395 (Lief, chat 86, look B): one group outline in --muted round the settings row, the left pane and the calendar; the panes
      scroll inside theirs, so the outline stays put. 12px under the panes so their outlines close. */
   .wrap { padding-bottom: 12px; }
@@ -514,7 +514,6 @@ div[data-lastpass-root], div[data-lastpass-icon-root] { display: none !important
   /* PTO-142: the tabs of both side panes and the calendar's toolbar are one bar: the same height (--bar) and the same 2px line under it, so the line runs level across the three panes. */
   .detail:empty::before { content: "Select a day on the calendar to see its details."; font-size: 13px; color: var(--muted); }
   /* PTO-626 (Lief, 12/28/2026): the tabs' box holds the two buttons as the Cal row holds Calendar | Timeline: level with them, the same height, line, fill and type (.prv .vtog), no underline; they share the box's width, 8px in, as the cards under them */
-  .ltabs, .left > .pane[data-p="events"] { margin-right: 9px; }   /* PTO-675 (Lief, 12/30/2026): the tabs' box ends with the Planner's cards, not with their scroll bar; the Events frame under it too, so that nothing moves from tab to tab */
   .ltabs { position: static; align-content: start; padding: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
   .ltabs button { box-sizing: border-box; height: 32px; margin: 0; padding: 0 4px; border: 1px solid var(--field); background: var(--surface); font-family: inherit; font-size: 13px; font-weight: 600; }
   .ltabs button:first-child { border-right: 0; border-radius: var(--r) 0 0 var(--r); } .ltabs button:last-child { border-radius: 0 var(--r) var(--r) 0; }
@@ -532,16 +531,15 @@ div[data-lastpass-root], div[data-lastpass-icon-root] { display: none !important
      (Firefox) takes its own thin bar. Setting scrollbar-width where ::-webkit exists would switch
      the 6px rules off, hence the two @supports blocks. */
   @supports selector(::-webkit-scrollbar) {
-    .pane::-webkit-scrollbar, .main::-webkit-scrollbar, .center::-webkit-scrollbar, .sugscroll::-webkit-scrollbar { width: 6px; }
-    .sugscroll::-webkit-scrollbar-track { background: transparent; } .sugscroll::-webkit-scrollbar-thumb { background: transparent; border-radius: 999px; } .sugscroll:hover::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--muted) 55%, transparent); }
-    .pane::-webkit-scrollbar-track, .main::-webkit-scrollbar-track, .center::-webkit-scrollbar-track { background: transparent; }
-    .pane::-webkit-scrollbar-track, .main::-webkit-scrollbar-track, .sugscroll::-webkit-scrollbar-track { margin-block: 10px; }   /* Lief, chat 107: the bar starts and ends clear of the pane's corners */
-    .main::-webkit-scrollbar-thumb, .center::-webkit-scrollbar-thumb, .pane:hover::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--muted) 55%, transparent); border-radius: 999px; }
+    .pane::-webkit-scrollbar, .center::-webkit-scrollbar { width: 6px; }
+    .pane::-webkit-scrollbar-track, .center::-webkit-scrollbar-track { background: transparent; }
+    .pane::-webkit-scrollbar-track { margin-block: 10px; }   /* Lief, chat 107: the bar starts and ends clear of the pane's corners */
+    .center::-webkit-scrollbar-thumb, .pane:hover::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--muted) 55%, transparent); border-radius: 999px; }
     .pane::-webkit-scrollbar-thumb { background: transparent; border-radius: 999px; }
   }
   @supports not selector(::-webkit-scrollbar) {
-    .pane, .main, .center { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--muted) 55%, transparent) transparent; }
-    .pane:not(:hover), .sugscroll:not(:hover) { scrollbar-color: transparent transparent; } .sugscroll { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--muted) 55%, transparent) transparent; }
+    .pane, .center { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--muted) 55%, transparent) transparent; }
+    .pane:not(:hover) { scrollbar-color: transparent transparent; }
   }
 }
 
@@ -809,7 +807,7 @@ body:not(.xp) .day.part .ics, body:not(.xp) .day.part .pbag { display: none; }
 .bk.two .bkw { flex-wrap: wrap; row-gap: 0; padding-bottom: 4px; } .bk.two .ttl { flex: 1 1 0; } .bk.two .ttl:has(+ .pen) { flex: 0 1 auto; max-width: calc(100% - 130px); } .bk.two .bks { order: 1; margin-left: auto; } .bk.two .bkr { order: 2; } .bk.two .bkw::after { content: ""; order: 3; flex-basis: 100%; height: 0; } .bk.two :is(.bkn, .bkc) { order: 4; margin-left: 0 !important; }   /* PTO-677 */ .bk.blk { --band: color-mix(in srgb, var(--leave) 30%, var(--surface)); }
 .sumpop { position: fixed; z-index: 60; box-sizing: border-box; max-width: calc(100vw - 16px); max-height: calc(100vh - 16px); overflow-y: auto; padding: 8px 14px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); outline: 2px solid var(--focus); outline-offset: -1px; border-radius: var(--r); box-shadow: 0 8px 24px rgba(0,0,0,.14); } .sumpop[hidden] { display: none; }
 .sumpop table { width: 100%; border-collapse: collapse; font: 400 14px/20px var(--f-body); font-variant-numeric: tabular-nums; } .sumpop :is(th, td) { padding: 4px 0 4px 12px; text-align: right; white-space: nowrap; } .sumpop :is(th, td):first-child { padding-left: 0; text-align: left; }
-.sumpop thead th { vertical-align: bottom; line-height: 14px; font-size: 12px; font-weight: 600; color: var(--muted); } .sumpop tbody th { font-weight: 600; } .sumpop .tot :is(th, td) { border-bottom: 1px solid var(--line); font-weight: 700; } .sumpop p { width: 0; min-width: 100%; margin: 6px 0 4px; font: 600 13px/18px var(--f-body); }
+.sumpop thead th { vertical-align: bottom; line-height: 14px; font-size: 12px; font-weight: 600; color: var(--muted); } .sumpop tbody th { font-weight: 600; } .sumpop .tot :is(th, td) { border-bottom: 2px solid var(--ink); font-weight: 700; } .sumpop .tot + tr > * { padding-top: 6px; } .sumpop p { width: 0; min-width: 100%; margin: 6px 0 4px; font: 600 13px/18px var(--f-body); }
 /* PTO-640 (Lief, 12/28/2026): a row's breaks, beside the table */
 .sumpop tbody button { display: block; width: 100%; margin: -4px 0; padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .sumpop tbody tr:has(button) { cursor: pointer; } .sumpop tbody tr.on > * { background: var(--pick); } .sumpop tbody tr.on > :first-child { box-shadow: -6px 0 0 var(--pick); } .sumpop tbody tr.on > :last-child { box-shadow: 6px 0 0 var(--pick); }
 .sumbrk { position: fixed; z-index: 61; box-sizing: border-box; max-width: calc(100vw - 16px); max-height: calc(100vh - 16px); overflow-y: auto; padding: 8px 12px; background: var(--surface); color: var(--ink); border: 1px solid var(--field); border-radius: var(--r); box-shadow: 0 8px 24px rgba(0,0,0,.14); } .sumbrk[hidden] { display: none; }
@@ -1035,7 +1033,7 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
    Months stand at the pane's foot (PTO-478, Lief, chat 97; at its top until v2.0.55); each plan has its own line of figures (.tlp: the year's totals, then those of the day the reading line stands on) over its track.
    The day itself is in the pane's head, one for every plan (PTO-048, Lief, chat 92). */
 .tl { display: flex; flex-direction: column; height: 100%; min-height: 0; }
-@media screen { body.tlon .main { overflow: hidden; padding: 0; scrollbar-gutter: auto; } body.tlon .main > :not(#tlsec) { display: none; } }
+@media screen { body.tlon .main { overflow: hidden; padding: 0; } body.tlon .main > :not(#tlsec) { display: none; } }
 @media print { #tlsec, #yrsec, .vtog { display: none !important; } }
 /* PTO-341 (Lief, chat 94): the floaters stand 12px over the pane's foot in both spans: the sticky bottom of -20px is measured inside the pane's 32px foot padding (14px until v2.0.45, which put them 34px higher on the months than in Year). The calendar's span, Months | Year, floats beside the Legend button in the header toggle's two-part look, Advanced only */
 .kfr { display: flex; align-items: center; gap: 8px; } 
@@ -1050,11 +1048,13 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .swt[aria-checked="true"] { background: var(--focus); } .swt[aria-checked="true"]::after { left: 19px; } .swt:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .swt::after { transition: none; } }
 @media screen and (min-width: 901px) {
-  /* Lief, 12/30/2026: no frame round the cards; they fill its footprint, level with the tabs' box and the months, as the months do in the calendar. The last 9px are the scroll bar's, as beside the months, clear of the pane's handle */
+  /* Lief, 12/30/2026: no frame round the cards; they fill its footprint, level with the tabs' box and the months, as the months do in the calendar */
   .pane[data-p="max"] { overflow: visible; padding: 0; border: 0; border-radius: 0; scrollbar-gutter: auto; }
   #p-max { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; container-type: inline-size; }
-  .sugscroll { flex: 1 1 auto; overflow: hidden auto; overscroll-behavior: contain; scrollbar-gutter: stable; padding: 0 0 32px; } .sugfold { width: calc(100cqw - 9px); } .sugfold > summary:focus-visible { outline-offset: -2px; } .pfnote { padding: 8px 9px 0; }
+  .sugscroll { flex: 1 1 auto; overflow: hidden auto; overscroll-behavior: contain; padding: 0 0 32px; } .sugfold > summary:focus-visible { outline-offset: -2px; } .pfnote { padding: 8px 9px 0; }
 }
+/* PTO-680 (Lief, 12/30/2026): no scroll bar beside the cards, the months or the 12 months, at any width: they scroll by wheel, touch and keys, and the card or month cut at the foot says there is more */
+@media screen { .sugscroll, .main, .yrv { scrollbar-width: none; } :is(.sugscroll, .main, .yrv)::-webkit-scrollbar { display: none; } }
 @media screen and (max-width: 900px) {
   .pane[data-p="max"] { overflow: hidden; padding-bottom: 0; }
   #p-max { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
@@ -1087,7 +1087,7 @@ body.basic .desk { --lcol: 0px; grid-template-columns: minmax(0, 1fr); grid-temp
 /* PTO-341 (Lief, chat 94): Year, twelve small months on one screen in the calendar's marks (PTO ink fill, holiday blue, hatched day off, the green break stripe, the over-balance yellow,
    an event's or a reminder's dot). The months take 4 columns, 3 or 2 as the pane narrows; the cells' height is set so the twelve fit the pane (yrDraw), 18px at least, then it scrolls.
    A day's click is the calendar's; a month's name opens the calendar on that month. The head is the Timeline's: year pills, the plan's name, its four figures (PTO-440). */
-@media screen { body.yron .main { position: relative; overflow: hidden; padding: 0 4px 0 0; scrollbar-gutter: stable; } body.yron .main > :not(#yrsec):not(#keyfab):not(#czw):not(#cal-pl) { display: none; } }
+@media screen { body.yron .main { position: relative; overflow: hidden; padding: 0; } body.yron .main > :not(#yrsec):not(#keyfab):not(#czw):not(#cal-pl) { display: none; } }
 /* PTO-312 (Lief, chat 103): Month, the months in one column as a printed wall calendar (body.mon1; Basic opens on it): each month as wide as lets a whole month fit the
    pane's height (--mow, moFit), its days 4:3, the month's name at 30px in the display font with its year in the data font; they scroll as Months does. The span is
    chosen with the calendar's zoom, - and + at the pane's upper right (#calz; Lief, chat 104, in place of 1 | 2 | 12 and 1m | 2m) */
@@ -1150,7 +1150,7 @@ body:not(.art) #art-b { display: none; }
 .thp .thg .thm { grid-column: 1 / -1; margin: 2px 0 -4px; cursor: default; color: var(--muted); } .thp .thg i.th0 { --bg: #F2F4F7; --line: #D7DCE5; --streak: #1E7B4E; --c-legal: #41689C; --pto: #131A2B; } .thp .thg i.th0.dk { --bg: #0E121A; --line: #2A3344; --streak: #52CF8E; --c-legal: #8DB0E6; --pto: #E7EBF3; } .thp .thg i.thc { display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; gap: 2px; box-sizing: border-box; padding: 0 9px; background: linear-gradient(var(--streak), var(--streak)) center / calc(100% - 14px) 26px no-repeat var(--bg); border-color: var(--line); } .thc b { height: 22px; border-radius: 3px; } .thc .h { background: var(--c-legal); } .thc .p { background: var(--pto); }   /* PTO-541: Default dark, the dark page's ground */   /* PTO-535: Light and Dark, row 5's hairline as a label, not a fold */
 .thp .thg small { font-family: var(--f-data); font-size: 10px; font-weight: 500; color: var(--muted); } .thp .thd { color: var(--muted); }
 /* PTO-341 (Lief, chat 94): Months | Year and the Legend float in Year too, at the pane's lower right; the months leave them a band of their own (yrDraw), so no day is under them */
-@media screen { body.yron #keyfab { position: absolute; right: 4px; bottom: 12px; margin: 0; } }   /* the same spot as on the months: the pane keeps its scroll bar's room and 4px, so the buttons do not move between the two (4px apart until v2.0.45) */ .yr .yrv { padding-bottom: 56px; }
+@media screen { body.yron #keyfab { position: absolute; right: 4px; bottom: 12px; margin: 0; } } @media screen and (min-width: 901px) { .keyfab { margin-right: 10px; } body.yron #keyfab { right: 9px; } body.yron .czw { right: -1px; } }   /* 10px in from the calendar's edge in both, so the buttons do not move between the months and the year */ .yr .yrv { padding-bottom: 56px; }
 .yrv { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 2px 14px 14px; outline: none; } .yrv:focus-visible { box-shadow: inset 0 0 0 2px var(--focus); }
 .yrc { display: grid; grid-template-columns: repeat(var(--yc, 4), minmax(0, 1fr)); gap: 12px 20px; }
 .yrm { min-width: 0; } .yrmt { display: block; padding: 0 0 6px; margin-bottom: -2px; border: none; background: none; font: 700 15px/1.2 var(--f-display); color: var(--ink); text-align: left; cursor: pointer; }
@@ -1456,7 +1456,7 @@ body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.
 body.xp .lbl .ln { hyphens: auto; }   /* a long word breaks at a syllable, with its hyphen */
 @media (max-width: 699px) { .rngb .rl { display: inline; } }
 @media (max-width: 900px) { .main { overflow-anchor: none; } #cal-pl { scroll-snap-align: start; scroll-margin-top: 12px; } #year .month.zc > h3 { min-height: 34px; box-sizing: border-box; } .month .day.ctx .mon { position: absolute; right: 4px; bottom: 3px; } }   /* the Cals over the first month are in view on opening; the zoom stands clear of the weekdays; Dec 31 has room for its month */
-@media screen and (min-width: 901px) { body:not(.tlon):not(.yron) .main { margin-left: -3px; } body.optrow:not(.tlon):not(.yron) .main { margin-top: -3px; } }   /* the months' left edge under the row's over them, and their top level with the Planner's pane (PTO-626) */
+@media screen and (min-width: 901px) { body:not(.tlon):not(.yron) .main { margin-inline: -3px; } body.optrow:not(.tlon):not(.yron) .main { margin-top: -3px; } }   /* the months' two edges under the row's over them (the right one since PTO-680), and their top level with the Planner's pane (PTO-626) */
 @media screen and (max-width: 900px) { body.mon1:not(.yron) .czw { width: min(100%, var(--mow, 100%)); margin-inline: auto; } }   /* the zoom in the month's corner, where the month is narrower than the pane */
 .padd { position: relative; } #pers-go { display: none; position: absolute; right: 2px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; padding: 0; border: 0; background: var(--surface); color: var(--focus); font-size: 13px; cursor: pointer; } #pers-form:has(#pers-date:not(:placeholder-shown)) #pers-go { display: block; } #pers-form:has(#pers-date:not(:placeholder-shown)) #pers-name { padding-right: 28px; }   /* Blackout's add mark, once a date is typed */
 body.basic:not(.multi) #yr-nm { display: none; } body.basic:not(.multi) .yr .tlh .tls { margin-left: 0; } .thp .thg i.thc.th0 { background-color: var(--bg); }   /* Basic has one plan and does not name it */
