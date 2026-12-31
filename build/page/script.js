@@ -2567,17 +2567,13 @@ function autoName() { const nm = $("au-nm"), b = $("au-strat").querySelector(`[d
 function buildAuto() {
   const st = $("au-strat"), n = $("au-ns");
   // PTO-682 (Lief, 12/30/2026): each strategy drawn as the breaks it makes, shortest first. Basic: the joined bar of Company Holidays, the name of the shape pointed at or picked under it.
-  // Advanced: a thermometer, its handle round the picked shape, that a drag moves as it does the other two. AUTO_SH: the blocks of a shape, in px
+  // Advanced: the thermometers' bar, green all along; a shape is pressed, there is nothing to drag. AUTO_SH: the blocks of a shape, in px
   for (const [k, label] of AUTO_K) { const b = document.createElement("button"); b.type = "button"; b.dataset.k = k;
     const [lo, hi] = META.auto.bands[k] || [];   // the bands of days off, settings.tsv (PTO-410, Lief, 12/28/2026)
     b.dataset.d = k === "bal" ? "Mixed length breaks" : k === "ext" ? `${lo}+ days` : `${lo}\u2013${hi} days`; b.setAttribute("aria-label", `${label} (${b.dataset.d})`);   // the days off of its breaks, after its name (Lief, 12/30/2026)
     b.innerHTML = `<span>${AUTO_SH[k].map(w => `<i style="width:${w}px"></i>`).join("")}<b>${label}</b></span>`; st.appendChild(b); }
   // Days the user gave back stay out (PTO-623); the one whose plan is on gives another version (PTO-683)
-  const press = k => { if (autoHas() && S.auto.k === k) autoUndo(); autoGo(k); }, at = ev => [...st.children].find(b => !b.disabled && ev.clientX < b.getBoundingClientRect().right) || st.lastChild; let drag = null, moved = false;
-  st.addEventListener("click", ev => { const b = ev.target.closest("button"); if (b && !moved) press(b.dataset.k); moved = false; });
-  st.addEventListener("pointerdown", ev => { moved = false; drag = !BASIC && !ev.button ? at(ev).dataset.k : null; });
-  st.addEventListener("pointermove", ev => { if (!drag || at(ev).disabled) return; const k = at(ev).dataset.k; if (k === drag) return; drag = k; moved = true; if (!st.hasPointerCapture(ev.pointerId)) st.setPointerCapture(ev.pointerId); press(k); });
-  for (const t of ["pointerup", "pointercancel"]) st.addEventListener(t, () => { drag = null; });
+  st.addEventListener("click", ev => { const k = ev.target.closest("button")?.dataset.k; if (!k) return; if (autoHas() && S.auto.k === k) autoUndo(); autoGo(k); });
   // Basic's line: the shape under the pointer, or the one the keyboard is on
   st.addEventListener("pointerover", ev => { if (ev.pointerType !== "touch") { AUTOAT = ev.target.closest("button")?.dataset.k || null; autoName(); } }); st.addEventListener("pointerleave", () => { AUTOAT = null; autoName(); });
   st.addEventListener("focusin", ev => { if (ev.target.matches(":focus-visible")) { AUTOAT = ev.target.dataset.k; autoName(); } }); st.addEventListener("focusout", () => { AUTOAT = null; autoName(); });
@@ -2636,7 +2632,7 @@ function renderAuto() {
     ri.title = `PTO days Auto Maxxer may use. ${n === null ? `Now all the days left in ${pyName(y)}${own ? `, past the ${bal(own)} you placed yourself` : ""}` : `Now ${bal(v)} of ${balAmt(mx)} in ${pyName(y)}`}`; ri.setAttribute("aria-label", `PTO days for Auto Maxxer to use in ${pyName(y)}`); ri.setAttribute("aria-valuetext", v === mx ? "All" : balAmt(v)); }
   autoFit();
   // The strategy set is lit, a plan or none; it opens on Balanced (Lief, 12/30/2026). The hover: Basic's one sentence stands under the line (it is the title of both), Advanced's is each shape's
-  st.className = BASIC ? "pkgs" : "aunt"; if (BASIC) $("au-sk").title = "Choose a shape to create a plan - Click again to respawn"; else $("au-sk").removeAttribute("title");
+  st.className = BASIC ? "pkgs" : "aunt"; if (BASIC) $("au-sk").title = "Click a shape to create a plan."; else $("au-sk").removeAttribute("title");
   for (const b of st.children) { b.setAttribute("aria-pressed", b.dataset.k === A.s); b.disabled = !has && !can; if (BASIC) b.removeAttribute("title"); else b.title = b.getAttribute("aria-label") + (b.disabled ? "" : " - Click again to respawn"); }
   autoName();
   const b = $("aureset"); b.disabled = autoPlain(); b.title = b.disabled ? "Auto Maxxer is at its defaults" : "Remove the PTO days Auto Maxxer placed, and put its settings back. Yours stay";
