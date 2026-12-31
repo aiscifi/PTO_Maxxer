@@ -959,11 +959,11 @@ for (const id of ["skip-top", "skip-lp"]) $(id).addEventListener("click", ev => 
   if (NARROW.matches) goPane("cal");   // phones: the calendar has its own pane
   if (TLON) return $("tl-view").focus({ preventScroll: true });
   const c = rove(); if (c) { c.focus({ preventScroll: true }); see(c, { block: "center" }); } });
-// PTO-306 (Lief, chat 66): the calendar and Day details open on January 1 of the first year shown, or on the starting date, and move
-// there when Calendar View changes.
+// PTO-306 (Lief, chat 66): the calendar opens on January 1 of the first year shown, or on the starting date, and move
+// there when Calendar View changes. PTO-691 (Lief, 12/31/2026): no day is selected then; Day Details waits for one.
 const homeDay = () => Math.max(floorI(), startIdx(`${Math.min(...YS)}-01-01`));
 function viewChanged() {
-  selDay = homeDay();
+  selDay = null;
   PGL.clear(); KEEP.clear(); renderStart(); renderSchedule(); renderTree(); ptoChanged(); scnMulti(); calTop();
 }
 // PTO-114: below 901px each tab is a pane of the sideways row .desk, and the calendar is the pane .main. A day or a month is brought into
@@ -1505,6 +1505,14 @@ function cell(i, num, ghost) {
 // PTO-347 (Lief, chat 76): every change still walks all the cells, but a cell's class and its four parts (names, icons, dots, the
 // streak figure, the payday chip) are written only when their text differs from what was last written there (btn._c, _l, _i, _d, _b,
 // _p), so the browser lays out the cells that changed and not the year. Nothing else writes to a cell.
+// PTO-691 (Lief, 12/31/2026): a name on a day keeps whole words. Only a word wider than the day is broken, at a syllable and with its hyphen: soft hyphens go in before a consonant (or a pair said
+// as one) and its vowel, three letters or more from both ends. LFIT: the width the names were last fitted to, 0 where a name has changed
+const LONGW = /[A-Za-z]{8}/, SYL = /([a-z]{3})(?<![bcdfgkpt](?=[rl]))(?=(?:[bcdfgkpt][rl]|[cpstw]h|st|[bcdfghjklmnpqrstvwxz])[aeiouy][a-z])/gi; let LFIT = 0, LCTX = null;
+const syl = w => w.replace(SYL, (m, a, at) => w.length - at - 3 < 3 ? m : m + "\u00ad");
+function lblFit() { const L = [...$("year").querySelectorAll(".ln.lw")], c = L.find(e => e.clientWidth); if (!c || c.clientWidth === LFIT) return; const w = LFIT = c.clientWidth, st = getComputedStyle(c), ls = parseFloat(st.letterSpacing) || 0;
+  LCTX ??= document.createElement("canvas").getContext("2d"); LCTX.font = `${st.fontWeight} ${st.fontSize} ${st.fontFamily}`;
+  for (const e of L) { const t = e.textContent.replaceAll("\u00ad", ""), v = t.replace(/\S+/g, x => LCTX.measureText(x).width + ls * x.length > w ? syl(x) : x); if (v !== e.textContent) e.textContent = v; } }
+new ResizeObserver(lblFit).observe($("year")); document.fonts?.ready.then(() => { LFIT = 0; lblFit(); });
 const freeBrk = (a, b) => !range(a, b).some(k => PTO.has(k) || PRE.has(k));   // PTO-626: a holiday weekend or a run of days off that uses no PTO
 function refreshYear() {
   const streakFirst = new Map(), inStreak = new Set(), free = new Set();
@@ -1544,7 +1552,7 @@ function refreshYear() {
     { const v = cls.join(" "); if (btn._c !== v) { btn._c = v; btn.className = v; } }
     if (i === TODAY_I && !btn._t) { btn._t = 1; btn.setAttribute("aria-current", "date"); }   // PTO-332: today, also by name
     const ev = at(i).filter(visible), tops = [...new Set(ev.filter(e => !iconFor(e) && !e.bank).map(e => e.top))];  // the cell fill already shows a holiday
-    { const v = ev.slice(0, 3).map(e => `<span class="ln">${esc(e.n)}</span>`).join("") + (ev.length > 3 ? `<span class="more">+${ev.length - 3} more</span>` : ""); if (btn._l !== v) { btn._l = v; btn.children[1].innerHTML = v; } }
+    { const v = ev.slice(0, 3).map(e => `<span class="ln${LONGW.test(e.n) ? " lw" : ""}">${esc(e.n)}</span>`).join("") + (ev.length > 3 ? `<span class="more">+${ev.length - 3} more</span>` : ""); if (btn._l !== v) { btn._l = v; btn.children[1].innerHTML = v; LFIT = 0; } }
     { const v = [...new Set(ev.map(iconFor).filter(Boolean))].slice(0, 2).map(svgIcon).join(""); if (btn._i !== v) { btn._i = v; btn._ics.innerHTML = v; } }
     { const v = tops.slice(0, 5).map(t => `<i style="--c:var(${TOPC[t]})"></i>`).join(""); if (btn._d !== v) { btn._d = v; btn._dots.innerHTML = v; } }
     { const v = streakFirst.has(i) ? streakFirst.get(i) + "d" : ""; if (btn._b !== v) { btn._b = v; btn.children[2].textContent = v; } }
@@ -1556,7 +1564,7 @@ function refreshYear() {
   }
   MONTHS.forEach((M, x) => { let n = 0; for (let d = 0; d < M.len; d++) n += dayFrac(M.start + d); const mm = $("mm" + x); if (mm) mm.textContent = n ? `${nd(n)} PTO` : ""; });
   $("lg-useby").hidden = ![...UB.values()].some(b => b.lost > 0); $("lg-ov").hidden = !document.querySelector("#year .day.ov"); $("lg-pre").hidden = !PRE.size; $("lg-wrk").hidden = ![...WRK.keys()].some(wrkAt); $("lg-part").hidden = !PART.size && !S.hrs.on;
-  calLines(inStreak, MP, LN); paintCmp(MP); rowDay(); selRows();
+  calLines(inStreak, MP, LN); lblFit(); paintCmp(MP); rowDay(); selRows();
 }
 // The days a plan has off in a run of three or more, where its break line runs on its own: its breaks, a holiday's long weekend, and any other such run
 function offDays(D) { const o = new Set(), add = (a, b) => { for (let k = a; k <= b; k++) o.add(k); }; let a = null; for (const x of [...D.brk, ...D.free]) add(x.a, x.b);
@@ -3117,7 +3125,7 @@ const goPane0 = () => { if (NARROW.matches) goPane("cal"); };
 // they scroll as Months does (body.mon1). Basic opens on it; the calendar's zoom (#calz) reaches it.
 // PTO-660 (Lief, 12/30/2026): Basic opens on as many whole months as fit side by side in the pane, 3, 2 or 1, never 12 (two at most from PTO-547). MO.fit: it goes on following the pane's
 // width, since a page can open narrow and be widened, until the zoom is used; the mode picked again fits again
-function moSpan() { const mw = parseFloat(getComputedStyle($("year")).getPropertyValue("--mw")) || 418, n = Math.max(1, Math.min(3, Math.floor((czW() + 14) / (mw + 14)))), was = MO.on ? 1 : MO.n; MO.on = n === 1; if (n > 1) MO.n = n; return n !== was; }
+function moSpan() { const mw = parseFloat(getComputedStyle($("year")).getPropertyValue("--mw")) || 418, n = Math.max(1, Math.min(3, Math.floor((czW() + 12) / (mw + 12)))), was = MO.on ? 1 : MO.n; MO.on = n === 1; if (n > 1) MO.n = n; return n !== was; }
 // the month at the top of the pane stays there through a new fit; it is noted while the pane scrolls, since the new width has moved the months by the time it is known here
 function moRefit() { const m = document.querySelector(".main"), k = m.scrollTop > 40 ? MO.top : null; if (!moSpan()) return; moPaint(); if (m.scrollTop <= 40) m.scrollTop = 0; else if (k?.isConnected) m.scrollTop += k.getBoundingClientRect().top - m.getBoundingClientRect().top - 8; }
 document.querySelector(".main").addEventListener("scroll", ev => { const m = ev.target; if (!MO.fit || YRON || TLON || m.clientWidth !== MO.w) return; const t = m.getBoundingClientRect().top + 60; MO.top = [...$("year").querySelectorAll(".month")].find(e => e.getBoundingClientRect().bottom > t) || null; }, { passive: true });
@@ -3865,7 +3873,7 @@ const isoOf = i => { const d = dateOf(i); return `${d.getFullYear()}-${String(d.
 function startSync() { ST = S.start.d ? startIdx(S.start.d) : null; if (ST === null) S.start.d = S.start.e = null; EN = S.start.e ? startIdx(S.start.e) : null; if (EN === null || EN < ST) { EN = null; S.start.e = null; } }
 function startSet(iso, y, e = null) {
   S.start.d = iso; S.start.e = e; startSync();
-  viewYears(ST !== null ? rngFrom() : y != null ? [].concat(y) : [...YS]); if (ST === null) rngKeep(); selDay = homeDay(); PGL.clear(); KEEP.clear();   // PTO-306: Day details on it
+  viewYears(ST !== null ? rngFrom() : y != null ? [].concat(y) : [...YS]); if (ST === null) rngKeep(); selDay = null; PGL.clear(); KEEP.clear();   // PTO-306: Day details on it
   prune(); renderStart(); renderSchedule(); renderTree(); baseChanged(); if (ST !== null) startShow(); else calTop();
 }
 const rngFrom = () => { const a = startYear(), b = EN !== null ? yearOf(EN) : Math.max(a, ...YS); return YEARS.filter(y => y >= a && y <= b); };   // PTO-460: from a date on, the last year shown stays
@@ -4217,7 +4225,7 @@ function startOld(sd, num, hu) {
 function applyScenario(d, stay) {   // stay: the view keeps its place (a start date is brought into view otherwise)
   GIVEN.clear(); scnApply(d); AUTOUNDO = null; SELA = BR = null; GRP = new Set();
   candDays = new Set();
-  viewYears(ST !== null ? rngFrom() : [...YS]); selDay = homeDay(); PGL.clear(); KEEP.clear(); prune(); renderStart(); renderSchedule(); ptoChanged(); filtersChanged(); if (!stay) requestAnimationFrame(startShow);
+  viewYears(ST !== null ? rngFrom() : [...YS]); selDay = null; PGL.clear(); KEEP.clear(); prune(); renderStart(); renderSchedule(); ptoChanged(); filtersChanged(); if (!stay) requestAnimationFrame(startShow);
 }
 const scnSerial = () => JSON.stringify({ v: 2, years: YEARS, cur: SCN.cur, on: [...SCN.on].sort(), theme: ROOT.dataset.theme || null, list: SCN.list.map(L => ({ ...L, data: scnOut(L.data) })) });
 const scnAt = o => { SCN.cur = Number.isInteger(o.cur) && SCN.list[o.cur] ? o.cur : 0; SCN.on = new Set([SCN.cur, ...(Array.isArray(o.on) ? o.on.filter(k => Number.isInteger(k) && SCN.list[k]) : [])]); };   // which plan is worked on, and which are on
@@ -4437,7 +4445,7 @@ askReset("sdef", "Your Schedule, with its Shifts, Blackout and Reminders", () =>
 // "not entered", Accrual Mode Off, the pay cycle and first payday as the page opens. The starting date itself is Calendar View's.
 // PTO-306 (Lief, chat 66): PTO Days and PTO Accruals have no Reset (PTO-288 drew one; PTO-303 split it in two).
 $("swapwk").addEventListener("click", () => { if (S.week2) { [S.weekOff, S.week2] = [S.week2, S.weekOff]; schedChanged(); } });
-prune(); buildYear(); viewYears(rngLoad()); buildPkg(); buildInputs(); buildAuto(); renderStart(); renderSchedule(); renderPersonal(); renderTree(); selDay = homeDay(); rowPlace(); rove(CELLS.get(selDay)); ptoChanged();
+prune(); buildYear(); viewYears(rngLoad()); buildPkg(); buildInputs(); buildAuto(); renderStart(); renderSchedule(); renderPersonal(); renderTree(); rowPlace(); rove(CELLS.get(homeDay())); ptoChanged();
 scnInit();
 { let m = null; try { m = localStorage.getItem(MODE_KEY); } catch (e) {} setMode(m !== "adv", false); requestAnimationFrame(sdots); }   // PTO-434 (Lief, chat 94): Basic on a first visit, then the mode last picked here
 if (NARROW.matches) goPane("cal", true);   // PTO-348 (Lief, chat 76): a phone opens on the Calendar pane (on PTO Maxxer until v1.0.b, PTO-114); from 901px the page opens on PTO Maxxer as before
