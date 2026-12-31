@@ -13,8 +13,6 @@ coordinator's, not his:
 3. PTO-607 with PTO-605: shared breaks of several Cals, on the branch `pto-607-v2`; its concept is approved, and it joins the page only
    after his UI/UX review.
 
-PTO-633 is a review first: nothing is built before he has seen it.
-
 ## Held on his word
 
 - PTO-607 and PTO-605 (shared breaks, Auto Maxxer for several Cals): no build or merge until his comments arrive (12/29/2026).
