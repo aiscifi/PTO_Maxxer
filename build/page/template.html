@@ -856,7 +856,7 @@ body:not(.xp) .day.part .ics, body:not(.xp) .day.part .pbag { display: none; }
    The words are placed by autoFit, clear of the handles (Lief, 12/27/2026: slimmer, 5px apart, handles that show, one cursor). */
 .ths, .thn { display: grid; gap: 5px; } .ths { margin-top: 5px; } .amxb { --fluid: color-mix(in srgb, var(--streak) var(--fk), var(--surface)); --auh: 22px; } .thr { position: relative; height: var(--auh); font-size: 12.5px; line-height: var(--auh); } .thr[hidden] { display: none; }
 .thl, .thv { position: absolute; left: 20px; top: 0; z-index: 3; pointer-events: none; color: var(--ink); white-space: nowrap; } .thl { font-weight: 500; } .thv { font-weight: 700; font-variant-numeric: tabular-nums; }
-@media (pointer: coarse) { .amxb { --auh: 26px; } }
+@media (pointer: coarse) { .amxb { --auh: 26px; } .ths, .thn { gap: 4px; } .ths { margin-top: 4px; } }
 /* a color theme's light break color is a pastel, so it fills at full strength: at 42% it is as light as the track */
 :root { --fk: 42%; } [data-pal] { --fk: 95%; } [data-pal][data-theme="dark"] { --fk: 42%; } @media (prefers-color-scheme: dark) { [data-pal]:not([data-theme="light"]) { --fk: 42%; } }
 body.basic .ths { display: none; }
@@ -1070,11 +1070,12 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 #reqwin [data-s="me"] .sumline { display: none; }   /* PTO-586 (Lief, chat 111): no summary over the Detailed Plan's pages */
 .advn { font-size: 9px; font-weight: 600; line-height: 1; letter-spacing: .01em; color: var(--ink); white-space: nowrap; }
 /* PTO-682 (Lief, 12/30/2026): the strategies as break shapes. Basic: the joined bar of Company Holidays (.pkgs), equal parts as Your Schedule's days, the name of the shape pointed at, or else picked, under it */
-#p-amx > summary { min-height: 26px; } #au-strat button { font: inherit; } #au-strat span { display: flex; align-items: center; gap: 2px; } #au-strat i { height: 12px; border-radius: 2px; background: currentColor; }
+#p-amx > summary { min-height: 26px; flex: none; } #au-strat button { font: inherit; } #au-strat span { display: flex; align-items: center; gap: 2px; } #au-strat i { height: 12px; border-radius: 2px; background: currentColor; }
 .strip #au-strat.pkgs button { flex: 1 1 0; cursor: pointer; } .strip #au-strat.pkgs button:disabled { opacity: .45; cursor: default; }
 #au-nm { display: block; margin-top: 8px; font-size: 12.5px; line-height: 16px; font-weight: 700; color: var(--ink); text-align: center; white-space: nowrap; } #au-nm span { font-weight: 500; } #au-nm.none { font-weight: 500; color: var(--muted); } body:not(.basic) #au-nm { display: none; }
 /* Advanced: the thermometers' bar (.aunt), green all along (Lief, 12/30/2026); the shape pointed at stands in their handle's ring, the picked one on a quiet ground */
-.ausk .aunt { display: flex; margin-top: 5px; padding: 0 2px; background: var(--fluid); }
+/* 8px: its top level with the joined bars of the other boxes (Lief, 12/30/2026) */
+.ausk .aunt { display: flex; margin-top: 8px; padding: 0 2px; background: var(--fluid); }
 .ausk .aunt button { position: relative; flex: 2 1 auto; height: 100%; padding: 0; display: grid; place-items: center; border: 0; background: none; color: var(--ink); outline: none; cursor: pointer; } .ausk .aunt button:first-child { flex-grow: 1; justify-items: start; } .ausk .aunt button:last-child { flex-grow: 1; justify-items: end; }   /* even gaps, the first and the last at the bar's ends */
 .ausk .aunt:has(button:disabled) { opacity: .45; } .ausk .aunt button:disabled { opacity: 1; cursor: default; } .ausk .aunt i { height: 10px; } .ausk .aunt span { position: relative; z-index: 1; box-sizing: border-box; height: 18px; padding: 0 5px; border: 2px solid transparent; border-radius: 9px; }
 .ausk .aunt button[aria-pressed="true"] span { background: color-mix(in srgb, var(--surface) 50%, transparent); } @media (hover: hover) { .ausk .aunt button:hover:not(:disabled) span { border-color: var(--ink); background: var(--surface); } }
