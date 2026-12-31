@@ -35,6 +35,8 @@ PTO-499	Calendar	2.3		Open	v2_3_features	Other events with several dates a year 
 PTO-508	Release	2.3		Open	v2_3_features	Best-dates pages, continued: refined, and widened to spiritual, sports and astronomy dates and others as chosen	Medium	Medium		Lief, chat 100: ongoing from PTO-503, fully refined in 2.6			
 PTO-544	Calendar	2.3		Open	v2_3_features	Extreme tide events (King Tides and the like) for the US and Canada in the events table, shown by the user's location where one is given, as any other event				Lief, chat 106 (PTO-522 claim 3)			
 PTO-653	UX	2.3		Open	v2_3_features	A third mode beside Basic and Advanced for the features of several Cals				Proposed, not decided; the version is Claude's suggestion			
+PTO-693	Maintenance	2.3		Open	v2_3_features	Split the page script by job (engine, calendar, Auto Maxxer, files in and out, Timeline, themes); the build joins the parts into the one page							
+PTO-694	Maintenance	2.3		Open	v2_3_features	Mockups older than the current major version: keep them in the public repository (38 MB) or move them to the project's files							
 PTO-031	Release	2.4P		Open	v2_3_features	SEO package (robots, sitemap, JSON-LD, static FAQ, llms.txt)	High if published	Medium	R3	What AI engines can read and quote			
 PTO-503	Release	2.4P		Open	v2_3_features	Best-days-to-take-off pages: static HTML plans for 2027 and 2028 generated from Auto-plan (Federal, Bank first; each state later), linking to the planner	High	Medium		Awareness plan, chat 100; scope (Federal+Bank or all states) is Lief's call			
 PTO-504	Release	2.4P		Open	v2_3_features	Launch posts: Show HN, a dev.to post, AlternativeTo, Product Hunt, Reddit where allowed; drafted by Claude, posted by Lief	High	Low		Awareness plan, chat 100; launch as soon as possible			

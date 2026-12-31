@@ -73,9 +73,9 @@ Three faults stop a rollover as the repository stood on 11/30/2026. Fix them und
 | `events.tsv` | nothing by hand: the build rewrites it, and marks the events that left `live no` (146 in the dry run) | - |
 
 Alike every year, no edit: `un_days.txt`, `employer_days.tsv` and `packages.tsv` (the employer days and schedules, by rule),
-`state_days.tsv`, `state_generic.tsv`, and the classification tables (`names.tsv`, `rules.tsv`, `patterns.tsv`,
+`state_days.tsv`, and the classification tables (`names.tsv`, `rules.tsv`, `patterns.tsv`,
 `first_names.txt`, `categories.tsv`, `dedup.tsv`, `drop.txt`, `countries.tsv`, `subdivisions.tsv`, `regions.tsv`,
-`short_names.tsv`, `important.tsv`, `astro_names.tsv`). `months.tsv` also, with one catch: its Advent row is named for
+`short_names.tsv`, `astro_names.tsv`). `months.tsv` also, with one catch: its Advent row is named for
 2027's dates, and each year's own name comes from `months_years.tsv`.
 
 Outside the tables: `build/page/template.html` carries one calendarr link per year (search `observances-20`).
