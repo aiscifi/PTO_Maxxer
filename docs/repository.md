@@ -21,7 +21,7 @@ no fact about the project should exist only in a chat.
 | `publishes.tsv` | one line per publish: label, commit, artifact version id, date. Replaces git tags | `tools/pto tag` only |
 | `LICENSE` | PolyForm Noncommercial 1.0.0, the code (PTO-506) | - |
 | `LICENSE-DATA.md` | CC BY-NC 4.0, the event text and data, with the sources' own licenses kept (PTO-506) | edit |
-| `mockups/` | standalone design mockups for review; never part of the page or the build | edit |
+| `mockups/` | standalone design mockups for review; never part of the page or the build. Those from before v2.2 are in the project files: `mockups/README.md` | edit |
 | `STATE.md` | what `pto orient` cannot show: the order of page work, holds, the artifact's address, known gaps. No rules, no history (PTO-627) | edit, when one of those changes |
 | `CLAUDE.md` | the one instruction file: the start, where to look, what the owner decides, parallel threads, constraints, publish and deploy, reports. Loaded by itself in every session | edit, by the project's coordinator or a thread it asks (12/27/2026) |
 | `.claude/skills/` | `pto-publish`, `pto-deploy` and `pto-close`: the steps of each | edit |
