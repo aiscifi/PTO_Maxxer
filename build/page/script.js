@@ -477,7 +477,7 @@ const askReset = (id, what, go) => $(id).addEventListener("click", ev => { ev.pr
 // generate or regenerate a plan": Reset takes away the days Auto Maxxer placed and puts its strategy, Timeframe and Days to Use back; the plans shown are forgotten, so a shape starts at its best plan again.
 // The user's own days stay. Generate and Regenerate were its labels, or a button beside it, from v2.1.55 (PTO-410) to v2.2.30
 const autoOff = () => { AWAY = AWAY.filter(g => !g.a); autoUndo(); };
-const autoPlain = () => !autoHas() && !S.auto.k && S.auto.w[1] === 12 && Object.values(S.auto.n).every(n => n === null);   // nothing for its Reset to do
+const autoPlain = () => !autoHas() && !S.auto.k && S.auto.s === "bal" && S.auto.w[1] === 12 && Object.values(S.auto.n).every(n => n === null);   // nothing for its Reset to do
 $("aureset").addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); disarmSugClr(); S.auto.s = "bal"; S.auto.w = [0, 12]; for (const y in S.auto.n) S.auto.n[y] = null; autoOff(); AUTOSEEN = { sig: null, l: [] }; renderAuto(); });
 // PTO-546, PTO-500 (Lief, chat 107): PTO Maxxer has no Reset; PTO Balance's Reset (#pdef) clears the PTO days (one per year at v2.1.p, one in the views row until then)
 // PTO-318 (Lief, chat 68): PTO Days has its Reset again (gone since PTO-306): Days and Carryover, and a starting date's two figures, back to not entered.
@@ -2561,16 +2561,26 @@ function autoPlan(next) { clearTimeout(AUTOT);
   AUTOUNDO = { rows: was.rows, sig: holdSig() };
   if (picks.length && next && AUTOSEEN.l.length === 1) see(CELLS.get(picks[0].days[0]), { block: "center", behavior: "smooth" });
 }
+let AUTOAT = null;   // the shape pointed at
+function autoName() { const nm = $("au-nm"), b = $("au-strat").querySelector(`[data-k="${AUTOAT || S.auto.s}"]`), sub = document.createElement("span"), no = b.disabled; nm.classList.toggle("none", no); if (no) { nm.textContent = "No PTO days to place"; return; }
+  sub.textContent = `(${b.dataset.d})`; nm.replaceChildren(AUTO_K.find(x => x[0] === b.dataset.k)[1] + " ", sub); }
 function buildAuto() {
   const st = $("au-strat"), n = $("au-ns");
-  // PTO-682 (Lief, 12/30/2026: 'I like the Break Shapes option'): each strategy drawn as the breaks it makes, shortest first, the picked one in the break color; its name beside them in Advanced, under them
-  // in Basic with what it makes. A thermometer in Advanced (PTO-410) and pills in Basic until v2.2.28. AUTO_SH: the blocks of a shape, in px
-  for (const [k, label] of AUTO_K) { const b = document.createElement("button"); b.type = "button"; b.dataset.k = k; b.setAttribute("aria-label", label);
-    b.innerHTML = `<span>${AUTO_SH[k].map(w => `<i style="width:${w}px"></i>`).join("")}</span>`;
+  // PTO-682 (Lief, 12/30/2026): each strategy drawn as the breaks it makes, shortest first. Basic: the joined bar of Company Holidays, the name of the shape pointed at or picked under it.
+  // Advanced: a thermometer, its handle round the picked shape, that a drag moves as it does the other two. AUTO_SH: the blocks of a shape, in px
+  for (const [k, label] of AUTO_K) { const b = document.createElement("button"); b.type = "button"; b.dataset.k = k;
     const [lo, hi] = META.auto.bands[k] || [];   // the bands of days off, settings.tsv (PTO-410, Lief, 12/28/2026)
-    b.dataset.d = k === "bal" ? "Mixed length breaks" : k === "ext" ? `${lo}+ days` : `${lo}\u2013${hi} days`; b.dataset.t = `${label} (${b.dataset.d})`;   // the days off of its breaks, after its name (Lief, 12/30/2026)
-    b.addEventListener("click", () => { if (autoHas() && S.auto.k === k) autoUndo(); autoGo(k); });   // days the user gave back stay out (PTO-623); the one whose plan is on gives another version (PTO-683); until v2.2.30 it took the plan away (PTO-284)
-    st.appendChild(b); }
+    b.dataset.d = k === "bal" ? "Mixed length breaks" : k === "ext" ? `${lo}+ days` : `${lo}\u2013${hi} days`; b.setAttribute("aria-label", `${label} (${b.dataset.d})`);   // the days off of its breaks, after its name (Lief, 12/30/2026)
+    b.innerHTML = `<span>${AUTO_SH[k].map(w => `<i style="width:${w}px"></i>`).join("")}<b>${label}</b></span>`; st.appendChild(b); }
+  // Days the user gave back stay out (PTO-623); the one whose plan is on gives another version (PTO-683)
+  const press = k => { if (autoHas() && S.auto.k === k) autoUndo(); autoGo(k); }, at = ev => [...st.children].find(b => !b.disabled && ev.clientX < b.getBoundingClientRect().right) || st.lastChild; let drag = null, moved = false;
+  st.addEventListener("click", ev => { const b = ev.target.closest("button"); if (b && !moved) press(b.dataset.k); moved = false; });
+  st.addEventListener("pointerdown", ev => { moved = false; drag = !BASIC && !ev.button ? at(ev).dataset.k : null; });
+  st.addEventListener("pointermove", ev => { if (!drag || at(ev).disabled) return; const k = at(ev).dataset.k; if (k === drag) return; drag = k; moved = true; if (!st.hasPointerCapture(ev.pointerId)) st.setPointerCapture(ev.pointerId); press(k); });
+  for (const t of ["pointerup", "pointercancel"]) st.addEventListener(t, () => { drag = null; });
+  // Basic's line: the shape under the pointer, or the one the keyboard is on
+  st.addEventListener("pointerover", ev => { if (ev.pointerType !== "touch") { AUTOAT = ev.target.closest("button")?.dataset.k || null; autoName(); } }); st.addEventListener("pointerleave", () => { AUTOAT = null; autoName(); });
+  st.addEventListener("focusin", ev => { if (ev.target.matches(":focus-visible")) { AUTOAT = ev.target.dataset.k; autoName(); } }); st.addEventListener("focusout", () => { AUTOAT = null; autoName(); });
   buildFrame(); new ResizeObserver(autoFit).observe($("au-th")); document.fonts?.ready.then(autoFit);
   // PTO-291 (Lief, chat 63): a slider a year from 0 to All (every day Auto-plan could use that year), whole days, one length whatever the count
   for (const y of PYS) { const row = document.createElement("div"); row.className = "thr"; row.id = "au-nl" + y;
@@ -2616,7 +2626,7 @@ function autoFit() { for (const r of document.querySelectorAll("#au-th .thr:not(
     for (const G of [gaps(18, 13), gaps(8, 11)]) for (let j = last; j >= 0 && !at; j--) if (G[j][1] - vw >= G[j][0]) at = [null, G[j][1] - vw];
     const both = at && at[0] !== null; l.style.visibility = both ? "" : "hidden"; l.style.left = (both ? at[0] : 18) + "px"; v.style.left = (at ? at[1] : W - 18 - vw) + "px"; } }
 function renderAuto() {
-  const has = autoHas(), A = S.auto, name = AUTO_K.find(x => x[0] === A.s)[1];   // PTO-278: a pill shows picked, and Reset is live, only while Auto-plan days are in the plan
+  const has = autoHas(), A = S.auto, st = $("au-strat");
   frameShow();
   const live = pyOn(); let can = false;
   for (const y of PYS) { const on = live.includes(y); $("au-nl" + y).hidden = !on; if (!on) continue;
@@ -2625,8 +2635,10 @@ function renderAuto() {
     $("au-nh" + y).textContent = live.length > 1 ? `Days in ${pyName(y)}` : "Days to Use"; $("au-nt" + y).textContent = !mx ? "None Left" : !v ? "None" : v === mx ? own && au && au >= mx ? `${bal(au)} Auto, ${bal(own)} Yours` : `All ${bal(mx)}` : `${bal(v)} of ${bal(mx)}`;
     ri.title = `PTO days Auto Maxxer may use. ${n === null ? `Now all the days left in ${pyName(y)}${own ? `, past the ${bal(own)} you placed yourself` : ""}` : `Now ${bal(v)} of ${balAmt(mx)} in ${pyName(y)}`}`; ri.setAttribute("aria-label", `PTO days for Auto Maxxer to use in ${pyName(y)}`); ri.setAttribute("aria-valuetext", v === mx ? "All" : balAmt(v)); }
   autoFit();
-  let lit = null; for (const b of $("au-strat").children) { const on = has && b.dataset.k === A.k; if (on) lit = b; b.setAttribute("aria-pressed", on); b.disabled = !has && !can; b.title = b.dataset.t + (on ? ". Click for another plan" : ""); }   // none is lit before a plan
-  const nm = $("au-nm"), sub = document.createElement("span"); nm.classList.toggle("none", !lit); nm.replaceChildren(lit ? name + " " : has || can ? "Pick a shape to plan" : "No PTO days to place"); if (lit) { sub.textContent = `(${lit.dataset.d})`; nm.append(sub); }
+  // The strategy set is lit, a plan or none; it opens on Balanced (Lief, 12/30/2026). The hover: Basic's one sentence stands under the line (it is the title of both), Advanced's is each shape's
+  st.className = BASIC ? "pkgs" : "aunt"; if (BASIC) $("au-sk").title = "Choose a shape to create a plan - Click again to respawn"; else $("au-sk").removeAttribute("title");
+  for (const b of st.children) { b.setAttribute("aria-pressed", b.dataset.k === A.s); b.disabled = !has && !can; if (BASIC) b.removeAttribute("title"); else b.title = b.getAttribute("aria-label") + (b.disabled ? "" : " - Click again to respawn"); }
+  autoName();
   const b = $("aureset"); b.disabled = autoPlain(); b.title = b.disabled ? "Auto Maxxer is at its defaults" : "Remove the PTO days Auto Maxxer placed, and put its settings back. Yours stay";
 }
 
@@ -4451,7 +4463,8 @@ function tipPlace(el, w, h, at) {   // where a tip of w by h stands for el, the 
   if (!out.length) return [cl(p.x + 4, M, W - w - M), p.y + 20 + h <= H - M ? p.y + 20 : Math.max(M, p.y - 12 - h)];   // something larger than TIPFAR every way: by the pointer
   const seen = new Map(), shown = (q, c) => { if (!seen.has(c)) { const t = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2); seen.set(c, !!t && (c === t || c.contains(t) || t.contains(c))); } return seen.get(c); };   // not under a menu or scrolled out of its pane
   const ctl = [...document.querySelectorAll(TIPCTL)].filter(c => c !== el && !c.contains(el)).map(c => [R(c), c]).filter(([q]) => q.width && q.right > r.left - w - G && q.left < r.right + w + G && q.bottom > r.top - h - G && q.top < r.bottom + h + G);
-  const bx = el.closest(TIPBOX); let best = null, bc = Infinity; for (const [x, y, side] of out) { let c = [0, 800, 3000][side] + 12 * Math.max(0, r.left - x - (side === 2 ? w : 0)) + 40 * Math.hypot(Math.max(0, x - p.x, p.x - x - w), Math.max(0, y - p.y, p.y - y - h)); for (const [q, e] of ctl) { const o = Math.max(0, Math.min(x + w, q.right) - Math.max(x, q.left)) * Math.max(0, Math.min(y + h, q.bottom) - Math.max(y, q.top)); if (o > 0 && shown(q, e)) c += bx?.contains(e) ? 3 * o : o; } if (c < bc) { bc = c; best = [x, y]; } }
+  const bx = el.closest(TIPBOX), au = el.closest("#au-strat.aunt");   // over the strategy's thermometer rather than on the bars under it, so its box's title counts for nothing, and its other shapes stay in sight (PTO-682)
+  let best = null, bc = Infinity; for (const [x, y, side] of out) { let c = [0, 800, 3000][side] + 12 * Math.max(0, r.left - x - (side === 2 ? w : 0)) + 40 * Math.hypot(Math.max(0, x - p.x, p.x - x - w), Math.max(0, y - p.y, p.y - y - h)); for (const [q, e] of ctl) { if (au && e.matches("summary")) continue; const o = Math.max(0, Math.min(x + w, q.right) - Math.max(x, q.left)) * Math.max(0, Math.min(y + h, q.bottom) - Math.max(y, q.top)); if (o > 0 && shown(q, e)) c += au && au.contains(e) ? 9 * o : bx?.contains(e) ? 3 * o : o; } if (c < bc) { bc = c; best = [x, y]; } }
   return best; }
 // PTO-670 (Lief, 12/30/2026: "a ...more line that can be clicked to expand"): a day's text, on the calendar, on the 12 months and at the Timeline's line, ends in "…N more", N the day's events it does not name.
 // A press on it opens the rest of Day details in place, to read only. The line alone catches the pointer: a click on the rest of the text still reaches the day under it. So that the line can be reached, the
