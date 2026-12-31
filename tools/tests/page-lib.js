@@ -100,7 +100,7 @@ function install() {
   T.remOn = id => document.querySelector(`#pers-list .ptoadd[data-id="${id}"]`).getAttribute("aria-pressed") === "true";
   T.pre = (a, b) => { const res = preDays(isoOf(a), isoOf(b ?? a)); if (res.err) { preErr(res.err); return; } res.days.forEach(k => { PRE.add(k); unput(k); }); ptoChanged(); };   // PTO-646: pre-approved days come only from a saved plan
   T.auto = (k, n) => { for (const y of YEARS) { const inp = $("au-n" + y); inp.value = n == null ? inp.max : String(n); inp.dispatchEvent(new Event("input", { bubbles: true })); } document.querySelector(`#au-strat button[data-k="${k}"]`).click(); };   // PTO-319: no result line to return   // PTO-278: the pill runs it
-  T.undo = () => { const p = document.querySelector('#au-strat button[aria-pressed="true"]'); if (!p) return false; p.click(); return true; };   // PTO-284: the picked pill, clicked again, is Reset
+  T.undo = () => { const p = document.querySelector('#au-strat button[aria-pressed="true"]'); if (!p || !autoHas()) return false; p.click(); return true; };   // PTO-284: the picked pill, clicked again, is Reset
   T.clear = () => { const c = $("pdef"); c.click(); if (!c.dataset.arm) return false; c.click(); return true; };   // K7: PTO Balance's Reset, armed then confirmed (PTO-546, PTO-500: PTO Maxxer has no Reset since v2.1.q)
   T.sched = k => $("sp-" + k).click();
   T.weekOff = names => { S.weekOff = DAYNAMES.map(d => names.includes(d)); S.week2 = null; S.rot = null; schedChanged(); };   // the day buttons toggle one day each; this sets the row
