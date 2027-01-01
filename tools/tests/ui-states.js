@@ -124,7 +124,7 @@ module.exports = [
   ["cals-cards", "c", [...two, () => goPane("max"), () => { document.querySelector("#shr .bk.auto .bkd button").click(); }, "#ltabs [data-t=\"max\"]"]],   // PTO-718
   ["cals-cards-years", "c", [years(2), ...two, () => goPane("max")]],
   ["cals-filter", "c", [...two, () => goPane("max"), "#pcal-b"]],   // PTO-718
-  ["cals-filter-cut", "c", [...four, () => goPane("max"), "#pcal-b", '#pcal [data-k="1"]', '#pcal [data-k="3"]', () => { PF.on.free = false; paintMany(SHDS); }]],
+  ["cals-filter-cut", "c", [...four, () => goPane("max"), () => { PF.on.free = false; paintMany(SHDS); }, "#pcal-b", '#pcal [data-k="1"]', '#pcal [data-k="3"]']],
   ["cals-filter-none", "c", [...two, () => goPane("max"), () => { PCOFF.add(0).add(1); paintMany(SHDS); }]],
   ["cals-varies", "c", [...two, () => { scnShow(0); S.auto.w = [5, 6]; S.auto.n[2027] = 4; renderAuto(); scnKeep(); scnFlip(1); }]],
   ["cals-legend", "c", [...two, shared, "#key-b"]],
