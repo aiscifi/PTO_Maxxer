@@ -4,9 +4,7 @@ PTO-605	Planner	2.2A		Built	v2_3_features	Auto Maxxer for several Cals at once, 
 PTO-607	Planner	2.2A		Built	v2_3_features	Several Cals on: on the days where the Cals shown align, the PTO Maxxer functions work, if possible				Lief, chat 115; recorded, not built	G2 Planner model		
 PTO-653	UX	2.2A		Built	v2_3_features	Compare: a third mode above Advanced for everything that takes several Cals				Name and scope by Lief, 12/31/2026: Compare			
 PTO-714	Export	2.2A		Open	v2_3_features	Share is context aware: it offers the item open in the window in use				After PTO-036. Lief, 12/31/2026: do not build yet	G3 Sharing and output		
-PTO-718	Planner	2.2A		Built	v2_3_features	Compare: the Planner lists the cards of every Cal that is on, with a calendar icon at the right of its title that picks the Cals listed (a trial: he expects to take it out after testing)					G2 Planner model		
-PTO-719	UX	2.2A		Built	v2_3_features	Auto Maxxer's strategy bar in Advanced and Compare: clear with an outline, as in Basic, not green							
-PTO-720	Calendar	2.2A		Built	v2_3_features	Timeline on a phone: it scrolls up and down while several Cals are on							
+PTO-718	Planner	2.2A		In progress	v2_3_features	Compare: the Planner lists the cards of every Cal that is on, with a calendar icon at the right of its title that picks the Cals listed					G2 Planner model		
 PTO-721	UX	2.2A		Built	v2_3_features	First visit: the outline of the next box to use glows, from Available to Your Schedule, Company Holidays, Auto Maxxer's shapes and PTO Boost							
 PTO-216	UX	2.2F		Built	v2_3_features	Personal Reminders: a preloaded set of custom icons to choose from when adding a reminder day (cake for a birthday, heart for an anniversary, and the like)				Lief, chat 50	G6 Interaction	Low-Med	Low-Med
 PTO-521	UX	2.2F		Built	v2_3_features	Icons and emoji: a catalog of free icons matched to hand-entered text (a cake for a birthday)	Low	Medium		Lief, chat 100: 2.4 or later			
@@ -15,6 +13,7 @@ PTO-034	Release	2.2Z		Open	v2_3_features	PWA / TWA packaging	Low-Med	Medium	R7	N
 PTO-631	Release	2.2Z		Open	v2_3_features	Safari and Firefox: test the page in both				Lief, 12/28/2026			
 PTO-632	UX	2.2Z		Open	v2_3_features	Mobile: a full review of the page on a phone, and the fixes it calls for				Lief, 12/28/2026			
 PTO-693	Maintenance	2.2Z		Open	v2_3_features	Split the page script by job (engine, calendar, Auto Maxxer, files in and out, Timeline, themes); the build joins the parts into the one page							
+PTO-720	Calendar	2.2Z		Built	v2_3_features	Timeline on a phone: it scrolls up and down while several Cals are on							
 PTO-043	Calendar	2.3		Open	v2_3_features	Calendar-display features (local table, more sources, per-holiday pages)	Low now; per-holiday pages a later search asset	High	C18		G5 Event catalog content	Low	High
 PTO-122	Calendar	2.3		Open	v2_3_features	Event provenance: origin search (done), license column (held), attribution list by source in Sources and Notes (PTO-156 merged), calendarr terms and DATA-SOURCES.md (PTO-026 merged)	High	High		Added by Lief, chat 20. Umbrella for the 0.7 data effort: re-source every entry independently of calendarr.	G5 Event catalog content	High	High
 PTO-182	Calendar	2.3		Open	v2_3_features	Day details: a link in the name for more events, and a short summary of the marked day shown between the item and the not-on-calendar list	Medium	High		Lief, chat 40; version not set; text only where no copyright issue	G5 Event catalog content	Medium	Med-High
@@ -705,6 +704,7 @@ PTO-713	UX	2.2A		Done	closed	Start Here: a cue on PTO Balance's Available field 
 PTO-715	Planner	2.2A		Done	closed	Planner: the day count on a Blackout line is the days it covers, At Work or Off Work, however long							
 PTO-716	Planner	2.2A		Done	closed	Planner: an Off Work Blackout shows shaded on its card, not outlined							
 PTO-717	UX	2.2A		Done	closed	Menu: the reset reads Reset All Settings in Basic, Reset All in Advanced and Reset All Plans in Compare							
+PTO-719	UX	2.2A		Done	closed	Auto Maxxer's strategy bar in Advanced and Compare: clear with an outline, as in Basic, not green							
 PTO-039	Planner	2.2F		Rejected	closed	Event-aware breaks (build around chosen categories)	Med-High	Medium	C13c	Only idea that uses the 10k observance layer.	G2 Planner model	Medium	Med-High
 PTO-173	Calendar	2.2F		Rejected	closed	Iconography for each subcategory, enabling promotion from Tier 4 to Tier 3	Medium	Medium		Lief, chat 36 close	G5 Event catalog content	Low-Med	Medium
 PTO-520	UX	2.2F		Rejected	closed	Handwriting to text in the input fields: reminders, breaks and other free-text fields	Low	High		Moved by Lief, 12/31/2026			
