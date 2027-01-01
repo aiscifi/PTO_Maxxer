@@ -4,6 +4,9 @@ PTO-605	Planner	2.2A		Open	v2_3_features	Auto Maxxer for several Cals at once, c
 PTO-607	Planner	2.2A		Open	v2_3_features	Several Cals on: on the days where the Cals shown align, the PTO Maxxer functions work, if possible				Lief, chat 115; recorded, not built	G2 Planner model		
 PTO-653	UX	2.2A		Open	v2_3_features	A third mode beside Basic and Advanced for the features of several Cals				Version by Lief, 12/31/2026; its name and scope are proposed, not decided			
 PTO-714	Export	2.2A		Open	v2_3_features	Share is context aware: it offers the item open in the window in use				After PTO-036. Lief, 12/31/2026: do not build yet	G3 Sharing and output		
+PTO-715	Planner	2.2A		In progress	v2_3_features	Planner: the day count on a Blackout line is the days it covers, At Work or Off Work, however long							
+PTO-716	Planner	2.2A		In progress	v2_3_features	Planner: an Off Work Blackout shows shaded on its card, not outlined							
+PTO-717	UX	2.2A		In progress	v2_3_features	Menu: the reset reads Reset All Settings in Basic, Reset All in Advanced and Reset All Plans in Compare							
 PTO-039	Planner	2.2F		Open	v2_3_features	Event-aware breaks (build around chosen categories)	Med-High	Medium	C13c	Only idea that uses the 10k observance layer.	G2 Planner model	Medium	Med-High
 PTO-173	Calendar	2.2F		Open	v2_3_features	Iconography for each subcategory, enabling promotion from Tier 4 to Tier 3	Medium	Medium		Lief, chat 36 close	G5 Event catalog content	Low-Med	Medium
 PTO-216	UX	2.2F		Open	v2_3_features	Personal Reminders: a preloaded set of custom icons to choose from when adding a reminder day (cake for a birthday, heart for an anniversary, and the like)				Lief, chat 50	G6 Interaction	Low-Med	Low-Med
