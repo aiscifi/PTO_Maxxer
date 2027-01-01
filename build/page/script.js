@@ -1,6 +1,7 @@
 /*DATA*/
 // All data (days, categories, bank holidays, defaults) comes from META / PATHS / PLACES / EVT / DT, generated from build/source tables.
-// PTO-009: three scenarios and the theme are kept in this browser's localStorage. Nothing leaves the browser.
+// PTO-009: the plans and the theme are kept in this browser's localStorage. Nothing leaves the browser unless the user shares it (PTO-036).
+let SHV = null;   // PTO-036: the shared plan on screen, opened from a link; while it is on, nothing is kept (scnKeep, scnWrite, rngKeep) and no day can be changed (pickable)
 // Several years in a row (META.years); day numbers count from Jan 1 of the first. Lead-in day before, lead-out days after: view only.
 // PTO-205: the publish label, written in by build/scripts/assemble.py from PTO_LABEL (tools/publish-prep). A build without one, the page test included, reads "dev".
 const BUILD_RAW = "/*LABEL*/", BUILD = BUILD_RAW[0] === "/" ? "dev" : BUILD_RAW;   // PTO-346: not shown on the page; publish-prep and tools/deploy check the label here
@@ -936,7 +937,7 @@ const YF = { legal: new Set([YEAR]), sug: new Set([YEAR]), sel: new Set([YEAR]) 
 const RNG_KEY = "pto-planner.range.v1", Y0 = () => Math.min(YLAST, Math.max(YEAR, dateOf(TODAY_I).getFullYear())), RSETS = [["This Year", 0, 0], ["Next Year", 1, 1], ["This Year + Next", 0, 1], ["Three Years", 0, 2]];
 const rngYears = (a, b) => YEARS.filter(y => y >= Y0() + a && y <= Y0() + b), rngSays = (a, b) => { const p = Y0() + a, q = Y0() + b; return a === 0 && TODAY_I > dayIndex(p, 0, 1) ? `Today – Dec ${q}` : p === q ? `${p}` : `${p} – ${q}`; };
 const rngAt = () => ST !== null ? -1 : RSETS.findIndex(([, a, b]) => YS.size === b - a + 1 && Math.min(...YS) === Y0() + a && Math.max(...YS) === Y0() + b);
-function rngKeep() { try { localStorage.setItem(RNG_KEY, JSON.stringify([Math.min(...YS) - Y0(), Math.max(...YS) - Y0()])); } catch (e) {} }
+function rngKeep() { if (SHV) return; try { localStorage.setItem(RNG_KEY, JSON.stringify([Math.min(...YS) - Y0(), Math.max(...YS) - Y0()])); } catch (e) {} }
 function rngLoad() { try { const [a, b] = JSON.parse(localStorage.getItem(RNG_KEY)); const l = a >= 0 && b >= a && b <= 2 ? rngYears(a, b) : []; if (l.length) return l; } catch (e) {} return [Y0()]; }
 function paintYearPills() { const at = rngAt(); if (!$("rng-l").childElementCount) $("rng-l").innerHTML = RSETS.map(([n, a, b], k) => b > YLAST - Y0() ? "" : `<button type="button" role="radio" data-k="${k}">${n}<small>${rngSays(a, b)}</small></button>`).join("") + `<button type="button" role="radio" data-k="c" title="Any first and last day, from today on">Custom Range<small id="rng-c"></small></button>`;
   for (const b of $("rng-l").children) { const on = b.dataset.k === "c" ? ST !== null : +b.dataset.k === at; b.setAttribute("aria-checked", on); b.tabIndex = on || (at < 0 && b === $("rng-l").firstChild) ? 0 : -1; }
@@ -1788,7 +1789,7 @@ $("hr-use").addEventListener("click", () => { const v = hrVal(); if (v !== null)
 // Ctrl+click (Cmd+click on a Mac, where Ctrl+click is the right click) puts a day in the selection or takes it out, under the same limits, and
 // changes nothing; with Shift it adds the run. Alt does nothing. A right click, or a press and hold on a phone, on a day of the calendar or the
 // Timeline opens Day Status: for the selection when the day is in it, else for that day. On a phone Select Days makes a tap select.
-const pickable = i => inRange(i) && i >= floorI() && !isPast(i) && YS.has(yearOf(i)), blkAt = i => MAND.has(i) || PRE.has(i) || wrkAt(i);
+const pickable = i => !SHV && inRange(i) && i >= floorI() && !isPast(i) && YS.has(yearOf(i)), blkAt = i => MAND.has(i) || PRE.has(i) || wrkAt(i);
 function runOf(a, b, all) { const out = [], st = a <= b ? 1 : -1; for (let i = a; ; i += st) { if (!pickable(i) || (!all && blkAt(i))) break; out.push(i); if (i === b) break; } return out; }
 // all: Blackout days too, for picking. PTO-669 (Lief, 12/30/2026: "three adjoining blackout dates ... unable to select all three with a shift click"): from a Blackout day Shift+click only picks, and that day stays the start
 function shiftPick(i) { if (!pickable(i)) return; const all = runOf(LASTI, i, true);
@@ -2939,7 +2940,7 @@ function requestLines() {
   lines.push("", "Thank you,");
   return lines;
 }
-const toast = m => { ($("reqwin").open ? reqMsg : toast0)(m); };
+const toast = m => { ($("shwin").open ? shareSay : $("reqwin").open ? reqMsg : toast0)(m); };
 const toast0 = m => { $("toast").textContent = m; clearTimeout(toast.t); toast.t = setTimeout(() => $("toast").textContent = "", 4000); };
 // PTO-137: the second text, for the person planning. Each break with its title, full dates, what it costs and
 // buys, the holidays, reminders and mandated days inside it, and every PTO day on its own line; then one balance
@@ -3408,9 +3409,9 @@ const ascii = t => t.replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, 
 function calEvents() { return [...PART.keys()].filter(i => !PTO.has(i) && inShown(i)).map(i => { const h = hrTxt(PART.get(i).h); return { t: `PTO, ${h}`, a: i, b: i, d: `${h} of PTO`, c: `${h} of PTO`, part: true }; }).concat(shownBreaks().map(x => { const n = x.b - x.a + 1;
   const s = `${plural(x.p.length, "PTO day")} -> ${plural(n, "day")} off (${boost((x.b - x.a + 1), x.p.length)} boost)`, ds = x.p.slice().sort((p, q) => p - q).map(fullDay);
   return { t: brkTitle(x), a: x.a, b: x.b, d: [s, "PTO days:", ...ds].join("\n"), c: ascii(`${s}. PTO days: ${ds.join("; ")}`) }; })).sort((p, q) => p.a - q.a); }   // c: one line for the CSVs
-function calFile(kind) {
-  const ev = calEvents(), yrs = [...YF.sug].sort().join("-");
-  if (!ev.length) { toast(`No breaks in ${[...YF.sug].sort().join(" and ")} to export.`); return; }
+function calFile(kind) { const f = calMake(kind); if (!f) { toast(`No breaks in ${[...YF.sug].sort().join(" and ")} to export.`); return; } offer(f.name, f.data, f.done, f.type); }
+function calMake(kind) {   // the file, or null where no break is shown; Share takes it too (PTO-036)
+  const ev = calEvents(), yrs = [...YF.sug].sort().join("-"); if (!ev.length) return null;
   // PTO-489: a cell that starts with =, +, -, @, a tab or a return is read by Excel and Sheets as a formula; a ' first keeps it text
   const csv = rows => rows.map(r => r.map(v => (/^[=+\-@\t\r]/.test(v) ? "'" + v : v)).map(v => /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v).join(",")).join("\r\n") + "\r\n";
   let name, data, type = "text/csv";
@@ -3429,7 +3430,7 @@ function calFile(kind) {
     data = csv([["Subject", "Start Date", "Start Time", "End Date", "End Time", "All Day Event", "Description", "Private"],
       ...ev.map(e => [ascii(e.t), mdy(e.a), "", mdy(e.b), "", "True", e.c, "True"])]);
   }
-  offer(name, new TextEncoder().encode(data).buffer, `Saved ${name}: ${[plural(ev.filter(e => !e.part).length, "break"), ev.some(e => e.part) ? plural(ev.filter(e => e.part).length, "part day") : ""].filter(Boolean).join(" and ")}.`, type);
+  return { name, type, data: new TextEncoder().encode(data).buffer, done: `Saved ${name}: ${[plural(ev.filter(e => !e.part).length, "break"), ev.some(e => e.part) ? plural(ev.filter(e => e.part).length, "part day") : ""].filter(Boolean).join(" and ")}.` };
 }
 for (const [id, k] of [["cal-ics", "ics"], ["cal-gcsv", "gcsv"]]) $(id).addEventListener("click", () => calFile(k));
 // PTO-047 (Lief, chat 83): the plan as a picture, Print > Calendar. The breaks the summary covers (YF.sug, invariant 18), twelve
@@ -3685,8 +3686,8 @@ async function fillDoc() { const box = $("req-me-img"), tk = fillDoc.n = (fillDo
   const cs = docPages();
   for (const [k, c] of cs.entries()) { const b = await new Promise(ok => c.toBlob(ok, "image/png")); if (tk !== fillDoc.n) return; if (!b) continue;
     const im = new Image(); im.src = URL.createObjectURL(b); im.alt = `Detailed Plan, page ${k + 1} of ${cs.length}`; box.append(im); } }
-async function docPdf() { const { jsPDF } = await loadPdfLib(), doc = new jsPDF({ unit: "pt", format: "letter" }); try { await document.fonts.ready; } catch (e) {}
-  const cs = docPages(); if (!cs.length) return null;
+async function docPdf(draw = docPages) { const { jsPDF } = await loadPdfLib(), doc = new jsPDF({ unit: "pt", format: "letter" }); try { await document.fonts.ready; } catch (e) {}
+  const cs = draw(); if (!cs.length) return null;
   cs.forEach((c, n) => { if (n) doc.addPage(); doc.addImage(c, "PNG", 0, 0, 612, 792, undefined, "FAST"); });   // the whole sheet
   return doc.output("arraybuffer"); }
 // ---------- search ----------
@@ -3949,11 +3950,12 @@ $("theme-g").addEventListener("click", ev => { const b = ev.target.closest("butt
     { n: "Save", x: "backup file transfer move device computer phone keep", a: "Keeps your plans in a file. Open brings them back, here or on another device.", go: () => menuTo("menu-save") },
     { n: "Open", x: "restore load import file device", a: "Brings back plans you saved to a file. They replace the plans here.", go: () => menuTo("menu-open") },
     { n: "Print", x: "pdf paper", a: "Prints the detailed plan, or the calendar with 1, 2, 3 or 12 months a page.", go: () => { menuTo(); if ($("menu-print-s").hidden) $("menu-print").click(); return $("menu-print"); } },
+    { n: "Share", x: "send link url friend family text message email post social picture pdf copy", a: "Sends the website, a link that opens your plan, or your plan as a PDF, a picture, a calendar file or a request to HR.", go: () => $("share-b") },
     { n: "Export", x: "google outlook apple ical ics sync calendar file download iphone", a: "Makes a file of your breaks that Google Calendar, Outlook and Apple Calendar can open.", go: () => menuTo("menu-exp") },
     { n: "Reset All", x: "start over clear delete erase everything settings plans", a: "Puts everything back to its default. A window asks first and says what goes and what stays. There is no undo.", go: () => menuTo("menu-rall") },
     { n: "Themes", x: "theme colors background picture look art", a: "Colors for the whole page, or a faded picture behind it.", go: () => { menuTo(); if ($("menu-theme-p").hidden) $("menu-theme").click(); return $("menu-theme-p"); } },
     { n: "Light and Dark", x: "mode night color brightness", a: "Switches the page between light and dark.", go: () => $("theme") },
-    { n: "Privacy", x: "private data secure security account tracking cookies", a: "What you enter stays in this browser.", go: () => menuTo("menu-priv") },
+    { n: "Privacy", x: "private data secure security account tracking cookies", a: "What you enter stays in this browser unless you share it.", go: () => menuTo("menu-priv") },
   ];
   const B = $("hs-b"), F = $("hs"), I = $("hs-q"), L = $("hs-l"), A = $("hs-a"), X = $("hs-x");
   const say = t => { const m = { C: ["Click", "Tap"], c: ["click", "tap"], R: ["Right-click", "Press and hold"], r: ["right-click", "press and hold"] }; return esc(t.replace(/\{([CcRr])\}/g, (q, k) => m[k][matchMedia("(pointer: coarse)").matches ? 1 : 0])); };
@@ -4372,7 +4374,7 @@ function scnTake(L, s) {
 // A tab writes only when its own part changed (the plan on screen, its name, which plan shows, the theme), so a tab that
 // only redrew another tab's change never writes it back.
 const scnMine = () => JSON.stringify([SCN.cur, [...SCN.on].sort(), SCN.list[SCN.cur], ROOT.dataset.theme || null]);
-function scnWrite(nk) {   // nk: a plan renamed here, which need not be the one on screen: its name is this tab's
+function scnWrite(nk) { if (SHV) return;   // nk: a plan renamed here, which need not be the one on screen: its name is this tab's
   if (nk === undefined && scnMine() === SCN.last) return;
   const o = scnStored(), nm = nk === undefined ? null : SCN.list[nk].name; if (o) SCN.list.forEach((L, k) => { if (k !== SCN.cur) scnTake(L, o.list[k]); }); if (nk !== undefined) SCN.list[nk].name = nm;
   SCN.last = scnMine();
@@ -4380,7 +4382,7 @@ function scnWrite(nk) {   // nk: a plan renamed here, which need not be the one 
 }
 // Fold what is on screen into the current scenario, then write. A scenario identical to the
 // defaults is stored as nothing at all, which is what "Empty" on its tab means.
-function scnKeep() {
+function scnKeep() { if (SHV) return;
   const L = SCN.list[SCN.cur], d = snapshot(), empty = JSON.stringify(d) === SCN_DEFAULT;
   L.data = empty ? null : d;
   L.sum = empty ? null : planSum();
@@ -4432,7 +4434,7 @@ const scnMany = () => SCN.on.size > 1 && (TLON || !YRON);   // PTO-592 (Lief, ch
 function scnMulti() {
   if (YRON && SCN.on.size > 1) setYr(false);   // PTO-597 (Lief, chat 114): 12 months is for one option; several take the months as they were
   const m = scnMany(), was = document.body.classList.contains("multi"), t = `${["", "", "Two", "Three", "Four"][SCN.on.size] || ""} Cals are on. Select a Cal\u2019s name ${TLON ? "in the Timeline" : "in the figures above the months"} to change its settings.`;
-  document.body.classList.toggle("multi", m); for (const e of [...[...$("strip").children].filter(e => e.id !== "p-amx"), ...$("lpane").querySelectorAll(":scope > .skip, :scope > .pane[data-p='max'] > :not(#p-max), #p-max > :not(#views, #shr)")]) e.inert = m;   // PTO-470: the views stay live, the way out of the Timeline. PTO-483 (Lief, chat 97): so does the Events tab; a step there is the plan the page works on. PTO-605: and Auto Maxxer
+  document.body.classList.toggle("multi", m); for (const e of [...[...$("strip").children].filter(e => SHV || e.id !== "p-amx"), ...$("lpane").querySelectorAll(":scope > .skip, :scope > .pane[data-p='max'] > :not(#p-max), #p-max > :not(#views, #shr)")]) e.inert = m || !!SHV;   // PTO-470: the views stay live, the way out of the Timeline. PTO-483 (Lief, chat 97): so does the Events tab; a step there is the plan the page works on. PTO-605: and Auto Maxxer
   $("multi-p").hidden = !m; $("multi-p").textContent = m ? t : ""; if (m) { $("strip").title = t; $("p-amx").title = ""; } else for (const id of ["strip", "p-amx"]) $(id).removeAttribute("title");   // PTO-597 (Lief, chat 114): said on a hover. p-amx: none of its own, so that the row's is not shown over it
   if (!m) { SHON = false; AMSEEN.clear(); if (SHDS) { paintMany(null); autoMany(); } } else { pfShut(); if (!was) { const r = $("strip"), b = $("p-amx"); if (b.offsetLeft + b.offsetWidth > r.scrollLeft + r.clientWidth) r.scrollLeft = b.offsetLeft + b.offsetWidth - r.clientWidth + 16; } }
   { const c = $("scn-copy"), two = SCN.on.size > 1; c.disabled = two; c.title = two ? "Copy works with one Cal on" : `Copy ${scnName(SCN.cur)} into another Cal`; }
@@ -4550,6 +4552,7 @@ window.addEventListener("storage", ev => {
   const o = scnStored(); if (!o) return;
   const L = SCN.list[SCN.cur], was = JSON.stringify(L.data);
   SCN.list.forEach((M, k) => scnTake(M, o.list[k]));
+  if (SHV) { shareBar(); return; }   // PTO-036: the other tab's plans are taken, and the shared plan stays on screen
   if (JSON.stringify(L.data) !== was) { clearTimeout(scnT); try { applyScenario(L.data); } catch (e) { applyScenario(null); }
     const d = snapshot(), empty = JSON.stringify(d) === SCN_DEFAULT;   // what is drawn, folded without a write
     L.data = empty ? null : d; L.sum = empty ? null : planSum(); }
@@ -4564,6 +4567,108 @@ function scnInit() {
   if (SCN.list[SCN.cur].data) { try { applyScenario(SCN.list[SCN.cur].data); } catch (e) { applyScenario(null); } }
   SCN.last = scnMine(); scnMulti();
 }
+
+// ---------- Share (PTO-036; Lief, 12/31/2026) ----------
+// One button, one window: what to share, what the other person will see, then Copy, Save or the device's own share menu. No server: a plan travels in the link, after the #, a part that a
+// browser sends to no website. Names the user typed stay out unless the box is ticked. The format of the link, v 1, must be read for as long as links live: a change takes a new number.
+const SHARE_AT = "https://ptomaxxer.com/", SHARE_MAX = 16000, SHARE_TXT = 100000, SHARE_KEYS = ["week2", "rot", "mand", "hol", "carry", "pin", "start", "pro", "hand", "renew", "pre", "prename", "pers", "away", "hrs", "part", "hunit", "useBy", "auto"];
+const shareName = k => SCN.list[k].name || "", sharePlan = k => k === SCN.cur ? snapshot() : SCN.list[k].data || JSON.parse(SCN_DEFAULT), blkNamed = n => !!n && n !== "Blackout" && n !== "Break";
+// The names a plan holds that are not the page's own: the Cal's, the breaks', the reminders', Blackout's and pre-approved PTO's
+function shareNames(k) { const d = sharePlan(k); return [...new Set([shareName(k), ...d.brk.filter(r => r[1].user).map(r => r[1].name), ...d.pers.filter(p => p.named).map(p => p.name), ...d.mand.list.map(r => r.name).filter(blkNamed), ...d.prename.map(r => r[1])].filter(Boolean))]; }
+// A plan as it is shared: without what is not on screen (the other Blackout lists), and without the names unless they are wanted
+function shareOf(k, names) { const d = JSON.parse(JSON.stringify(sharePlan(k))); delete d.mand.kept; if (names) return d;
+  d.brk = []; d.prename = []; d.pers = d.pers.map(p => ({ ...p, name: "", named: false })); d.mand.list = d.mand.list.map(r => ({ a: r.a, b: r.b, name: "Blackout", ...(r.w ? { w: true } : {}) })); return d; }
+// Runs draw with the plan as it is shared in place of the one on screen, at once and with nothing drawn on the page, as tlPlans reads the other plans; the page's own plan is then put back
+function shareAs(k, names, draw) { if (k === SCN.cur && names) return draw();
+  const d = snapshot(), cur = SCN.cur, L = SCN.list[k], n = L.name, want = shareOf(k, names); try { SCN.cur = k; if (!names) L.name = null; tlSettle(want); return draw(); } finally { L.name = n; SCN.cur = cur; tlSettle(d); renderPersonal(); renderSchedule(); ptoChanged(); } }
+const shareZip = async (bytes, S, max = Infinity) => { const rd = new Blob([bytes]).stream().pipeThrough(S).getReader(), out = []; let n = 0; for (;;) { const { done, value } = await rd.read(); if (done) break; n += value.length; if (n > max) { rd.cancel().catch(() => {}); throw new Error("too long"); } out.push(value); } return new Uint8Array(await new Blob(out).arrayBuffer()); };
+// The link: what differs from a new plan, with the schedule, the holidays and the days a year always in it, so that a later change of the defaults moves no plan already sent. A day is the days since
+// the one before it of its kind, counted from 01/01 of the page's first year; PTO days come from `hold` alone.
+async function shareLink(k, names) { const d = shareOf(k, names), def = JSON.parse(SCN_DEFAULT), same = (a, b) => JSON.stringify(a) === JSON.stringify(b), on = BANK.filter(h => d.bank[h.id]).map(h => h.id), G = new Map();
+  for (const r of d.hold) { const q = JSON.stringify(r.slice(1)), g = G.get(q) || { l: [], at: 0 }; g.l.push(r[0] - g.at); g.at = r[0]; G.set(q, g); }
+  const o = { v: 1, y: [YEAR, YEARS.length], w: d.weekOff.map(Number).join(""), b: on, g: Object.entries(d.grant).filter(r => r[1] !== null), h: [...G].map(([q, g]) => [JSON.parse(q), g.l]) };
+  for (const q of SHARE_KEYS) if (d[q] !== undefined && !same(d[q], def[q])) o[q] = d[q];
+  const c = Object.fromEntries(Object.entries(d.cal).filter(([q, v]) => q === "ib" ? !same(v, on) : !same(v, def.cal[q]))); if (Object.keys(c).length) o.cal = c;
+  const u = d.brk.filter(r => r[1].user).map(r => [r[0], r[1].name]); if (u.length) o.brk = u; if (names && shareName(k)) o.n = shareName(k);
+  return SHARE_AT + "#p=" + btoa(String.fromCharCode(...await shareZip(new TextEncoder().encode(JSON.stringify(o)), new CompressionStream("deflate-raw")))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+// A link is anyone's text. It is read as data: its length is held, before and after it is unpacked; only the fields named here are taken; and scnIn and scnApply then check every value, as they do a
+// plans file's. Anything else is an error, and the page stays as it was.
+async function shareRead(t) { if (t.length > SHARE_MAX || !/^[\w-]+$/.test(t)) throw new Error("not a plan");
+  const o = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(await shareZip(Uint8Array.from(atob(t.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0)), new DecompressionStream("deflate-raw"), SHARE_TXT)));
+  const int = Number.isInteger, day = i => int(i) && Math.abs(i) < 4000, y = o && o.y; if (!o || o.v !== 1 || !Array.isArray(y) || !int(y[0]) || y[0] < 2020 || y[0] > 2100 || !int(y[1]) || y[1] < 1 || y[1] > 5) throw new Error("not a plan");
+  const arr = Array.isArray, years = Array.from({ length: y[1] }, (_, k) => y[0] + k), d = {}; if (!years.some(k => YEARS.includes(k))) return { old: true, years };
+  for (const q of SHARE_KEYS) if (Object.hasOwn(o, q)) d[q] = o[q];
+  if (!/^[01]{7}$/.test(o.w) || !arr(o.b) || !arr(o.g) || !arr(o.h)) throw new Error("not a plan");
+  d.weekOff = [...o.w].map(c => c === "1"); d.bank = Object.fromEntries(BANK.map(h => [h.id, o.b.includes(h.id)])); d.grant = Object.fromEntries(o.g.filter(r => arr(r) && int(+r[0]) && typeof r[1] === "number").map(r => [+r[0], r[1]]));
+  d.cal = { ...JSON.parse(SCN_DEFAULT).cal }; delete d.cal.ib; if (o.cal && typeof o.cal === "object") for (const q of ["leaf", "ev", "uh", "uc", "ib", "st", "sd", "co"]) if (Object.hasOwn(o.cal, q)) d.cal[q] = o.cal[q];
+  d.brk = (arr(o.brk) ? o.brk : []).filter(r => arr(r) && day(r[0]) && typeof r[1] === "string").map(([i, name]) => [i, { name, days: [], user: true }]);
+  d.hold = o.h.flatMap(g => { let i = 0; return arr(g) && arr(g[0]) && arr(g[1]) ? g[1].map(x => [i += day(x) ? x : 9999, ...g[0]]).filter(r => day(r[0])) : []; });
+  return { d: scnIn({ v: 1, years, list: [{ data: d }] }).list[0].data, n: fileName(typeof o.n === "string" ? o.n : "", 16) }; }
+
+// The window. SHW: the item chosen, the Cal, whether the names go, the link as last made, and a file that waits for a second press
+const SHW = { it: "web", k: 0, names: false, url: "", n: 0, kept: null }, shareSay = m => { const e = $("sh-msg"); e.textContent = m; clearTimeout(shareSay.t); shareSay.t = setTimeout(() => e.textContent = "", 6000); };
+const SHARES = {
+  web: { see: () => ["The address of the website. Your plan stays in this browser."], copy: "Copy Link", title: "PTO Maxxer" },
+  link: { see: () => ["Your PTO days, PTO Balance, schedule, holidays and events, and the dates of your reminders and Blackout.", "Anyone who has the link can open it, and you can\u2019t take it back."], names: true, copy: "Copy Link", title: "My PTO plan" },
+  doc: { see: () => ["Your breaks with their dates, PTO days, holidays and events."], names: true, brk: true, save: "Save PDF", title: "My PTO plan",
+    make: (k, names) => docPdf(() => shareAs(k, names, docPages)).then(d => d && { name: `PTO Maxxer Detailed Plan ${shareYrs()}.pdf`, data: d, type: "application/pdf" }) },
+  pic: { see: () => [`Your calendar for ${shownYears().join(" and ")}, with your totals, PTO days, holidays and breaks.`], names: true, brk: true, save: "Save Picture", title: "My PTO plan",
+    make: async (k, names) => { try { await document.fonts.ready; } catch (e) {} const o = { img: await artImage(), pimg: await artImage(true) }, c = shareAs(k, names, () => planCanvas(shownYears(), o)), b = c && await new Promise(ok => c.toBlob(ok, "image/png")); return b && { name: `PTO Maxxer ${shareYrs()}.png`, data: await b.arrayBuffer(), type: "image/png" }; } },
+  ics: { see: () => ["Your breaks, each with its PTO days, to add to a calendar."], names: true, brk: true, save: "Save File", title: "My PTO plan", make: async (k, names) => shareAs(k, names, () => calMake("ics")) },
+  hr: { see: () => ["Your PTO days from today on, and your PTO Balance. This is the text:"], brk: true, copy: "Copy Text", title: "PTO request" } };
+const shareYrs = () => shownYears().join("-"), shareText = () => shareAs(SHW.k, true, requestLines).join("\n"), shareCan = x => { try { return !!navigator.share && (!x || !navigator.canShare || navigator.canShare(x)); } catch (e) { return false; } };
+// The typed names that the item chosen would show: a picture and a calendar file name breaks, and no reminder on its own
+function shareSeen() { const all = shareNames(SHW.k), pic = SHW.it === "pic"; if (!pic && SHW.it !== "ics" || !all.length) return all;
+  const t = shareAs(SHW.k, true, () => calEvents().map(e => pic ? e.t : e.t + e.d).join("\n")) + (pic ? "\n" + shareName(SHW.k) : ""); return all.filter(n => t.includes(n)); }
+function sharePaint() { const X = SHARES[SHW.it], nm = X.names ? shareSeen() : [], hr = SHW.it === "hr", txt = hr ? shareText() : "", none = hr ? !txt : X.brk && !shareAs(SHW.k, true, () => shownBreaks().length), P = $("sh-see"), tk = ++SHW.n; SHW.kept = null; SHW.url = SHW.it === "web" ? SHARE_AT : "";
+  P.replaceChildren(...(none ? [hr ? "No PTO days from today on in the year shown." : `No PTO days picked in ${shownYears().join(" and ")} yet. Pick some first.`] : X.see()).map(t => { const p = document.createElement("p"); p.textContent = t; return p; }));
+  const ks = CMP ? SCN.list.map((L, k) => k).filter(k => SCN.list[k].data || k === SCN.cur) : []; $("sh-ck").hidden = ks.length < 2 || SHW.it === "web";
+  for (const b of $("sh-cal").children) b.setAttribute("aria-pressed", +b.dataset.k === SHW.k);
+  if (!$("sh-cal").childElementCount) $("sh-cal").replaceChildren(...ks.map(k => { const b = document.createElement("button"); b.type = "button"; b.dataset.k = k; b.textContent = b.title = b.dataset.w = scnName(k); b.setAttribute("aria-pressed", k === SHW.k); b.addEventListener("click", () => { SHW.k = k; $("sh-msg").textContent = ""; sharePaint(); }); return b; }));
+  $("sh-hr").hidden = !hr || none; $("sh-hr").textContent = txt; $("sh-url").hidden = !X.copy || hr; $("sh-url").textContent = SHW.url.replace(/\/$/, "");
+  $("sh-nm").hidden = !nm.length || none; $("sh-nmt").textContent = (SHW.names ? "Shown: " : "Left out: ") + nm.slice(0, 4).join(", ") + (nm.length > 4 ? ` and ${nm.length - 4} more` : "") + "."; $("sh-nmc").checked = SHW.names;
+  const a = $("sh-do"), b = $("sh-go"), type = { doc: ["a.pdf", "application/pdf"], pic: ["a.png", "image/png"], ics: ["a.ics", "text/calendar"] }[SHW.it]; a.textContent = X.copy || X.save; b.hidden = !shareCan(type && { files: [new File(["x"], type[0], { type: type[1] })] }); a.classList.toggle("pri", b.hidden); a.disabled = b.disabled = none || SHW.it === "link";
+  if (SHW.it === "link") shareLink(SHW.k, SHW.names).then(u => { if (tk !== SHW.n) return; SHW.url = u; $("sh-url").textContent = u; a.disabled = b.disabled = false; }, () => { if (tk === SHW.n) $("sh-url").textContent = "This browser can\u2019t make the link. Share the Detailed Plan instead."; }); }
+function shareOpenWin() { if (SHV) return; scnKeep(); Object.assign(SHW, { it: "web", k: SCN.cur, names: false }); for (const r of document.querySelectorAll('#shwin [name="sh"]')) r.checked = r.value === "web"; $("sh-msg").textContent = ""; $("sh-cal").replaceChildren(); sharePaint(); $("shwin").showModal(); }
+async function shareFile(b) { const X = SHARES[SHW.it], tk = SHW.n; if (SHW.kept) return SHW.kept; $("sh-do").disabled = $("sh-go").disabled = true; shareSay("Preparing\u2026"); let f = null;
+  try { await new Promise(r => setTimeout(r, 30)); f = await X.make(SHW.k, SHW.names); } catch (e) {} if (tk !== SHW.n) return null; $("sh-do").disabled = $("sh-go").disabled = false; if (!f) shareSay("That couldn\u2019t be made here. Please try again."); else { shareSay(""); SHW.kept = f; } return f; }
+{ const W = $("shwin"), B = $("share-b"); if (/Mac|iPhone|iPad|iPod/.test(navigator.platform || "")) B.querySelector("use").setAttribute("href", "#i-share-a");   // the device's own sign, whatever its browser: Apple's box and arrow, the three joined dots elsewhere (Lief, 12/31/2026)
+  B.addEventListener("click", shareOpenWin); W.querySelector(".win-x").addEventListener("click", () => W.close()); W.addEventListener("click", ev => { if (ev.target === W) W.close(); }); W.addEventListener("close", () => { SHW.n++; SHW.kept = null; B.focus(); });
+  W.addEventListener("change", ev => { if (ev.target.name === "sh") SHW.it = ev.target.value; else if (ev.target.id === "sh-nmc") SHW.names = ev.target.checked; else return; $("sh-msg").textContent = ""; sharePaint(); });
+  $("sh-do").addEventListener("click", async () => { const X = SHARES[SHW.it]; if (X.save) { const f = await shareFile(); if (f) offer(f.name, f.data, `Saved ${f.name}.`, f.type); return; }
+    const hr = SHW.it === "hr", t = hr ? $("sh-hr").textContent : SHW.url, by = () => { const r = document.createRange(), g = getSelection(); r.selectNodeContents($(hr ? "sh-hr" : "sh-url")); g.removeAllRanges(); g.addRange(r); shareSay("Selected. Press Ctrl+C (or Cmd+C) to copy."); };
+    try { navigator.clipboard.writeText(t).then(() => shareSay(hr ? "Text copied." : "Link copied."), by); } catch (e) { by(); } });
+  $("sh-go").addEventListener("click", async () => { const X = SHARES[SHW.it], had = !!SHW.kept; let x = { title: X.title };
+    if (X.make) { const f = await shareFile(); if (!f) return; x.files = [new File([f.data], f.name, { type: f.type })]; } else if (SHW.it === "hr") x.text = $("sh-hr").textContent; else x.url = SHW.url;
+    try { await navigator.share(x); shareSay(""); } catch (e) { if (e && e.name === "AbortError") shareSay(""); else if (X.make && !had && e && e.name === "NotAllowedError") shareSay("Ready. Press Share again."); else shareSay(`Sharing isn\u2019t available here. Use ${$("sh-do").textContent}.`); } }); }   // a file takes a moment to draw, and a browser may then no longer take the press as asked for (PTO-047)
+
+// Opening a link. The plan is shown, not kept: SHV holds it, and what the page had is put back by shareLeave. Nothing of the visitor's own is written until a button of the bar is pressed.
+const shareHash = () => { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }, shareDays = d => [...new Set([...d.hold.map(r => r[0]), ...d.pre].map(yearOf))].filter(y => YEARS.includes(y)).sort();
+function shareShow(r) { const back = SHV ? SHV.back : { on: [...SCN.on], ys: [...YS], yf: Object.fromEntries(Object.entries(YF).map(([k, v]) => [k, [...v]])), m: CMP ? "cmp" : BASIC ? "basic" : "adv" }; if (!SHV) { clearTimeout(scnT); scnKeep(); }
+  for (const w of document.querySelectorAll("dialog[open]")) w.close();
+  SHV = { ...r, back }; SCN.on = new Set([SCN.cur]);
+  try { applyScenario(r.d); SHV.d = snapshot(); const ys = shareDays(SHV.d); if (BASIC && ys.some(y => y !== Y0())) setMode("adv", false); if (ST === null) { viewYears(ys.length ? YEARS.filter(y => y >= ys[0] && y <= ys[ys.length - 1]) : [Y0()]); viewChanged(); } }   // as the page took it: that is what is kept. Basic shows one year alone
+  catch (e) { shareLeave(); throw e; }
+  document.body.classList.add("viewing"); scnMulti(); shareBar(); }
+function shareLeave(d) { const { back } = SHV; SHV = null; document.body.classList.remove("viewing"); shareHash(); SCN.on = new Set(back.on);
+  if (d) SCN.list[SCN.cur].data = d; else { if (BASIC !== (back.m === "basic")) setMode(back.m, false); viewYears(back.ys); for (const k in back.yf) { YF[k].clear(); back.yf[k].forEach(y => YF[k].add(y)); } }
+  try { applyScenario(SCN.list[SCN.cur].data); } catch (e) { applyScenario(null); } scnMulti(); shareBar(); if (d) scnKeep(); }
+function shareTo(k) { const { d, n } = SHV, L = SCN.list[k]; shareLeave(); L.data = d; L.name = n || "Shared"; L.sum = null; const own = SCN.cur === k ? [0, 1, 2, 3].find(j => j !== k && SCN.list[j].data) ?? 0 : SCN.cur;
+  scnGo(k); scnKeep(); AMOFF.add(k);   // Auto Maxxer leaves someone else's plan as it came, until its switch is turned on
+  if (!CMP) { CMPAT = { cur: own, on: [own, k] }; setMode("cmp"); } else { SCN.on = new Set([own, k]); scnGo(own); modeKeep(); } scnKeep(); scnWrite(k); tlSync(); if (!TLON) refreshYear(); }
+function shareBar(say, full) { const e = $("shbar"), put = (b, s, l) => { $("shb-t").textContent = b; $("shb-s").textContent = s; $("shb-b").replaceChildren(...l.map(([t, f, pri]) => { const q = document.createElement("button"); q.type = "button"; q.className = "btn" + (pri ? " pri" : ""); q.textContent = t; q.addEventListener("click", ev => { ev.stopPropagation(); f(); }); return q; })); e.hidden = false; };
+  for (const id of ["menu-save", "menu-open", "menu-rall", "share-b"]) $(id).disabled = !!SHV; for (const b of $("pr-pl").parentElement.querySelectorAll("button")) b.inert = !!SHV; for (const q of ["md-b", "md-a", "md-c"]) $(q).disabled = !!SHV && (CMP || q === "md-c");   // Compare shows the Cals, so the bar is the way there and back
+  if (say) return put(say[0], say[1], [["OK", () => { e.hidden = true; }]]); if (!SHV) { e.hidden = true; return; }
+  const mine = SCN.list.some(L => L.data), free = SCN.list.findIndex(L => !L.data);
+  if (full) return put("All four Cals are in use.", "The shared plan takes the place of the one you choose.", [...SCN.list.map((L, k) => [`Replace ${scnName(k)}`, () => shareTo(k)]), ["Cancel", () => shareBar()]]);
+  if (mine) put("You\u2019re viewing a shared plan.", "Your own plan hasn\u2019t changed. You can put this one beside it.", [["Back to Your Plan", () => shareLeave()], ["Compare with Yours", () => free < 0 ? shareBar(null, true) : shareTo(free), true]]);
+  else put("You\u2019re viewing a shared plan.", "Keep it to make changes, or start with an empty calendar.", [["Start Your Own", () => shareLeave()], ["Keep This Plan", () => shareLeave(SHV.d), true]]); }
+async function shareOpen() { const m = /^#p=(.*)$/s.exec(location.hash), tk = shareOpen.n = (shareOpen.n || 0) + 1; if (!m) return; let r = null; try { r = await shareRead(m[1]); } catch (e) {} if (tk !== shareOpen.n) return;
+  const bad = why => { if (SHV) shareLeave(); shareHash(); shareBar(why); };
+  if (r && r.old) return bad(["That plan\u2019s dates have passed.", `It is for ${yrSpan(r.years)}, which this calendar no longer shows.`]);
+  try { if (!r) throw 0; shareShow(r); } catch (e) { bad(["That link didn\u2019t open.", "It is incomplete or damaged. Ask for it again. Nothing here has changed."]); } }
+addEventListener("hashchange", shareOpen);
+for (const t of ["click", "dblclick", "contextmenu"]) addEventListener(t, ev => { if (SHV && ev.target.closest?.("#year .day, .yd, #tl-view")) { ev.stopPropagation(); ev.preventDefault(); } }, true);   // a day of a shared plan is read, not changed
 
 // a click on a shift takes it, a click on the one that is on goes back to the weekly days (Lief, chat 93; a Weekly pill until v2.0.36)
 for (const k of ["980", ...Object.keys(ROT)]) $("sp-" + k).addEventListener("click", () => pickSched($("sp-" + k).getAttribute("aria-pressed") === "true" ? "week" : k));
@@ -4580,6 +4685,7 @@ $("swapwk").addEventListener("click", () => { if (S.week2) { [S.weekOff, S.week2
 prune(); buildYear(); viewYears(rngLoad()); buildPkg(); buildInputs(); buildAuto(); renderStart(); renderSchedule(); renderPersonal(); renderTree(); rowPlace(); selDay = openDay(); rove(CELLS.get(selDay ?? homeDay())); ptoChanged();
 scnInit();
 modeInit(); requestAnimationFrame(sdots);   // PTO-434 (Lief, chat 94): Basic on a first visit, then the mode last picked here
+shareOpen();   // PTO-036: a link that carries a plan
 if (NARROW.matches) goPane("cal", true);   // PTO-348 (Lief, chat 76): a phone opens on the Calendar pane (on PTO Maxxer until v1.0.b, PTO-114); from 901px the page opens on PTO Maxxer as before
 // PTO-642 (Lief, 12/28 and 12/29/2026): every hover text of the page is drawn here, in #hovtip, so that one rule places it. The browser draws a title at the pointer, on
 // whatever is there, and takes no direction; so a title is held back while the pointer is on its element and put back after.

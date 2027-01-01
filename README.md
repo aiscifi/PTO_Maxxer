@@ -36,7 +36,7 @@ The [FAQ](https://ptomaxxer.com/faq) answers the common questions.
 
 ## Good to know
 
-- **Privacy:** your plan stays in your browser. There are no cookies, analytics or ads, and nothing you enter is sent anywhere.
+- **Privacy:** your plan stays in your browser. There are no cookies, analytics or ads, and nothing you enter is sent anywhere unless you share it.
   See the [privacy policy](https://ptomaxxer.com/privacy).
 - **Cost:** it is free and will stay free. The only income is an optional [Buy me a Coffee](https://ko-fi.com/ptomaxxer) link.
 - **Coverage:** United States holiday schedules, 2027 through 2029. Some 2029 event dates are estimates or not yet published.

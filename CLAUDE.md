@@ -50,7 +50,7 @@ These are long. Search them for the part in hand; do not read them whole.
 
 ## Constraints that the code does not show
 
-- Nothing a visitor enters leaves the browser. That is the product's promise and the privacy page states it.
+- Nothing a visitor enters leaves the browser unless they share it (PTO-036). That is the product's promise and the privacy page states it.
 - Data lives in tables (`build/source/`), so a new year or a correction needs no code. Exceptions: `docs/data-debt.md`.
 - The hooks enforce the commit format and run the tests. Fix what they refuse; do not bypass them.
 - The commit's tests, plus real clicks on what changed, are enough. The generated sweep takes about an hour and runs only when he

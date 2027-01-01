@@ -1013,3 +1013,7 @@ typed reminder, or an event or US holiday at `T_REM`; `remEvs(i)`, `remAny(i)`, 
   A drag on a thermometer paints the box (`amLive`) and reaches the Cals at its end (`amFlush`). About 0.1 s a press with one Cal, 0.5 s with two, 0.75 s with four.
 - **PTO-607.** `SHON`: shown. `shOff`, `shRuns`, `shOffers`, `shMarks` read the plans `tlPlans` gives (`CAL_MP`, or `SHDS` in the Timeline); `paintMany` draws `#shr`, `shCards` its cards, `shTake` takes and gives back. The branch `pto-607-v2` is the first version, superseded.
 - **Tests.** A state for Compare is `"c"` in `ui-states.js`; `T.opened` in `page-lib.js` is the mode and Cals as the page opened. Cases C1 (with ten plans kept from before), C2, C3.
+
+## Share (v2.2.46)
+
+PTO-036: `shareLink` writes a plan link, `shareRead` reads one, `shareShow`, `shareLeave` and `shareTo` show, leave and keep it; `SHV` is not null while a shared plan is on screen, and `rngKeep`, `scnKeep` and `scnWrite` then store nothing. `node tools/tests/share.js` (half a minute) checks the round trip, names left out, that viewing stores nothing, and damaged and hostile links: run it by hand when Share, `snapshot` or `scnApply` changes. `shareTo` enters Compare through `CMPAT` and adds the Cal to `AMOFF`. CSS classes are `.sv*`; `.sh*` are Compare's. The link's format `v: 1` is read for as long as links live.
