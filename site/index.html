@@ -217,11 +217,12 @@ body.lc .gutter::after { background: var(--streak); } body.lc .phandle { border-
 }
 /* PTO-396 (Lief, chat 87): a box the pointer is over, or that holds the focus, takes the 2px --focus outline of PTO-395's open drop;
    a hover on its title shows #hovtip, what to do there (the menu's surface, 13px) */
-/* PTO-713 (Lief, 12/31/2026: "2px Yellow Outline that consumes the field outline and one px around it. No Label."): on a page as it first opens, Available is where to start. The box has no outline of its own then,
-   nor while a figure in it is being typed: one outline at a time. The focus outline of such a field takes the same place, in blue (2px off the field until v2.2.41). */
+/* PTO-713 (Lief, 12/31/2026: "2px Yellow Outline that consumes the field outline and one px around it. No Label."; then "Keep the Yellow outline on all the time in all modes."): the first year's Available is where to start.
+   The box has no outline of its own (an outline round an outline), nor do the other figures' boxes while typed in. Yellow stays while Available is typed in: the focus is a line just inside it; - and + show their own. */
 :root { --cue: #B88A00; } :root[data-theme="dark"] { --cue: #FFD21F; } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --cue: #FFD21F; } }
-#p-days.cue .meter .mgrp:not(.gone) .cell.entry:not(:focus-within, .mgrp:not(.gone) ~ .mgrp *) { outline: 2px solid var(--cue); outline-offset: -1px; }
-.strip > .panel:not(.cue, :has(.meter .cell.entry:focus-within)):is(:hover, :has(:focus-visible)) { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }   /* PTO-551 (Lief, chat 107): the outline follows the pointer and leaves with it; keyboard focus inside shows it too (:focus-within kept it after a click until v2.1.s) */
+#p-days .meter .mgrp:not(.gone) .cell.entry:not(.mgrp:not(.gone) ~ .mgrp *) { outline: 2px solid var(--cue); outline-offset: -1px; }
+#p-days .meter .mgrp:not(.gone) .cell.entry:not(.mgrp:not(.gone) ~ .mgrp *):has(input:focus) { box-shadow: inset 0 0 0 2px var(--focus); }
+.strip > .panel:not(#p-days):is(:hover, :has(:focus-visible)) { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }   /* PTO-551 (Lief, chat 107): the outline follows the pointer and leaves with it; keyboard focus inside shows it too (:focus-within kept it after a click until v2.1.s) */
 @media screen and (min-width: 901px) {
   :is(.pane[data-p="events"], body:is(.tlon, .yron) .main):is(:hover, :has(:focus-visible)) { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }   /* not the Planner's: its cards take the outline, as the months do in the calendar (PTO-626), and stand in no frame (Lief, 12/30/2026) */
   /* PTO-551 (Lief, chat 107, option b): in the calendar the pane has no edge and the month under the pointer takes the outline, drawn inside it so
@@ -2032,7 +2033,7 @@ const META={"years": [2027, 2028, 2029], "leadIn": {"i": -1, "name": "New Year's
 // PTO-009: three scenarios and the theme are kept in this browser's localStorage. Nothing leaves the browser.
 // Several years in a row (META.years); day numbers count from Jan 1 of the first. Lead-in day before, lead-out days after: view only.
 // PTO-205: the publish label, written in by build/scripts/assemble.py from PTO_LABEL (tools/publish-prep). A build without one, the page test included, reads "dev".
-const BUILD_RAW = "v2.2.43", BUILD = BUILD_RAW[0] === "/" ? "dev" : BUILD_RAW;   // PTO-346: not shown on the page; publish-prep and tools/deploy check the label here
+const BUILD_RAW = "v2.2.44", BUILD = BUILD_RAW[0] === "/" ? "dev" : BUILD_RAW;   // PTO-346: not shown on the page; publish-prep and tools/deploy check the label here
 const YEARS = META.years, YEAR = YEARS[0], YLAST = YEARS[YEARS.length - 1];
 // PTO-451 (Lief, chat 95): no field here is a login or a card. Each carries the marks LastPass, 1Password, Bitwarden and Dashlane read as "leave alone" (the template's fields carry them in the markup)
 function noFill(i) { i.autocomplete = "off"; i.setAttribute("data-lpignore", "true"); i.setAttribute("data-1p-ignore", ""); i.setAttribute("data-bwignore", ""); i.setAttribute("data-form-type", "other"); return i; }
@@ -6361,7 +6362,6 @@ function scnFlip(k) {   // a plan on or off; the last one on stays
 const scnMany = () => SCN.on.size > 1 && (TLON || !YRON);   // PTO-592 (Lief, chat 113): the calendar shows several plans too; Year shows the one the page works on
 
 function scnMulti() {
-  $("p-days").classList.toggle("cue", SCN.list.every(L => !L.data));   // PTO-713 (Lief, 12/31/2026): where to start, until anything in any plan is changed
   if (YRON && SCN.on.size > 1) setYr(false);   // PTO-597 (Lief, chat 114): 12 months is for one option; several take the months as they were
   const m = scnMany(), was = document.body.classList.contains("multi"), t = `Off while ${["", "", "two", "three", "four"][SCN.on.size] || ""} Cals are on. Select a Cal\u2019s name ${TLON ? "in the Timeline" : "above the months"} to show it alone.`;
   document.body.classList.toggle("multi", m); for (const e of [...$("strip").children, ...$("lpane").querySelectorAll(":scope > .skip, :scope > .pane[data-p='max'] > :not(#p-max), #p-max > :not(#views)")]) e.inert = m;   // PTO-470: the views stay live, the way out of the Timeline. PTO-483 (Lief, chat 97): so does the Events tab; a step there is the plan the page works on
