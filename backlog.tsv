@@ -4,6 +4,10 @@ PTO-353	Planner	2.2A		Open	v2_3_features	Plan with friends: several people colla
 PTO-605	Planner	2.2A		Open	v2_3_features	Auto Maxxer for several Cals at once, chosen from the left pane or within the Timeline				Lief, chat 115: its own item, out of PTO-596 (was PTO-439)	G2 Planner model		
 PTO-607	Planner	2.2A		Open	v2_3_features	Several Cals on: on the days where the Cals shown align, the PTO Maxxer functions work, if possible				Lief, chat 115; recorded, not built	G2 Planner model		
 PTO-653	UX	2.2A		Open	v2_3_features	A third mode beside Basic and Advanced for the features of several Cals				Version by Lief, 12/31/2026; its name and scope are proposed, not decided			
+PTO-710	UX	2.2A		In progress	v2_3_features	PTO Balance: more space between the values and the words under them							
+PTO-711	UX	2.2A		In progress	v2_3_features	Blackout: one row an entry with an x at its right, no blank entry until Add Blackout is pressed, and a focus outline that touches nothing beside it							
+PTO-712	UX	2.2A		In progress	v2_3_features	Planner: the 2028 and 2029 dividers larger and yellow							
+PTO-713	UX	2.2A		Open	v2_3_features	Start Here: a cue on PTO Balance's Available field for a new visitor, and no outline round an outline							
 PTO-039	Planner	2.2F		Open	v2_3_features	Event-aware breaks (build around chosen categories)	Med-High	Medium	C13c	Only idea that uses the 10k observance layer.	G2 Planner model	Medium	Med-High
 PTO-173	Calendar	2.2F		Open	v2_3_features	Iconography for each subcategory, enabling promotion from Tier 4 to Tier 3	Medium	Medium		Lief, chat 36 close	G5 Event catalog content	Low-Med	Medium
 PTO-216	UX	2.2F		Open	v2_3_features	Personal Reminders: a preloaded set of custom icons to choose from when adding a reminder day (cake for a birthday, heart for an anniversary, and the like)				Lief, chat 50	G6 Interaction	Low-Med	Low-Med
