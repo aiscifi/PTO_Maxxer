@@ -4332,7 +4332,6 @@ function scnFlip(k) {   // a plan on or off; the last one on stays
 const scnMany = () => SCN.on.size > 1 && (TLON || !YRON);   // PTO-592 (Lief, chat 113): the calendar shows several plans too; Year shows the one the page works on
 
 function scnMulti() {
-  $("p-days").classList.toggle("cue", SCN.list.every(L => !L.data));   // PTO-713 (Lief, 12/31/2026): where to start, until anything in any plan is changed
   if (YRON && SCN.on.size > 1) setYr(false);   // PTO-597 (Lief, chat 114): 12 months is for one option; several take the months as they were
   const m = scnMany(), was = document.body.classList.contains("multi"), t = `Off while ${["", "", "two", "three", "four"][SCN.on.size] || ""} Cals are on. Select a Cal\u2019s name ${TLON ? "in the Timeline" : "above the months"} to show it alone.`;
   document.body.classList.toggle("multi", m); for (const e of [...$("strip").children, ...$("lpane").querySelectorAll(":scope > .skip, :scope > .pane[data-p='max'] > :not(#p-max), #p-max > :not(#views)")]) e.inert = m;   // PTO-470: the views stay live, the way out of the Timeline. PTO-483 (Lief, chat 97): so does the Events tab; a step there is the plan the page works on

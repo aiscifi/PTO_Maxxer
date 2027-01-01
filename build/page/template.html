@@ -200,11 +200,12 @@ body.lc .gutter::after { background: var(--streak); } body.lc .phandle { border-
 }
 /* PTO-396 (Lief, chat 87): a box the pointer is over, or that holds the focus, takes the 2px --focus outline of PTO-395's open drop;
    a hover on its title shows #hovtip, what to do there (the menu's surface, 13px) */
-/* PTO-713 (Lief, 12/31/2026: "2px Yellow Outline that consumes the field outline and one px around it. No Label."): on a page as it first opens, Available is where to start. The box has no outline of its own then,
-   nor while a figure in it is being typed: one outline at a time. The focus outline of such a field takes the same place, in blue (2px off the field until v2.2.41). */
+/* PTO-713 (Lief, 12/31/2026: "2px Yellow Outline that consumes the field outline and one px around it. No Label."; then "Keep the Yellow outline on all the time in all modes."): the first year's Available is where to start.
+   The box has no outline of its own (an outline round an outline), nor do the other figures' boxes while typed in. Yellow stays while Available is typed in: the focus is a line just inside it; - and + show their own. */
 :root { --cue: #B88A00; } :root[data-theme="dark"] { --cue: #FFD21F; } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --cue: #FFD21F; } }
-#p-days.cue .meter .mgrp:not(.gone) .cell.entry:not(:focus-within, .mgrp:not(.gone) ~ .mgrp *) { outline: 2px solid var(--cue); outline-offset: -1px; }
-.strip > .panel:not(.cue, :has(.meter .cell.entry:focus-within)):is(:hover, :has(:focus-visible)) { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }   /* PTO-551 (Lief, chat 107): the outline follows the pointer and leaves with it; keyboard focus inside shows it too (:focus-within kept it after a click until v2.1.s) */
+#p-days .meter .mgrp:not(.gone) .cell.entry:not(.mgrp:not(.gone) ~ .mgrp *) { outline: 2px solid var(--cue); outline-offset: -1px; }
+#p-days .meter .mgrp:not(.gone) .cell.entry:not(.mgrp:not(.gone) ~ .mgrp *):has(input:focus) { box-shadow: inset 0 0 0 2px var(--focus); }
+.strip > .panel:not(#p-days):is(:hover, :has(:focus-visible)) { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }   /* PTO-551 (Lief, chat 107): the outline follows the pointer and leaves with it; keyboard focus inside shows it too (:focus-within kept it after a click until v2.1.s) */
 @media screen and (min-width: 901px) {
   :is(.pane[data-p="events"], body:is(.tlon, .yron) .main):is(:hover, :has(:focus-visible)) { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }   /* not the Planner's: its cards take the outline, as the months do in the calendar (PTO-626), and stand in no frame (Lief, 12/30/2026) */
   /* PTO-551 (Lief, chat 107, option b): in the calendar the pane has no edge and the month under the pointer takes the outline, drawn inside it so
