@@ -153,4 +153,12 @@ module.exports = [
   ["print-calendar", "*", [go("bal"), () => openReq("cal")]],
   ["export", "*", ["#menu-b", "#menu-exp"]],
   ["reset-all", "*", ["#menu-b", "#menu-rall"]],
+  // PTO-036: Share, each thing it offers, and a plan opened from a link: with none of one's own, with one, with every Cal in use, and a link that is damaged
+  ["share", "*", [go("bal"), "#share-b"]],
+  ["share-none", "b", ["#share-b", '#shwin [value="doc"]']],
+  ...["link", "pic", "hr"].map(k => [`share-${k}`, "*", [go("bal"), () => { T.remind(T.day("05/12/2027"), "Dana\u2019s Birthday"); T.names(T.day("05/12/2027"))[0]?.save("Trip with Dana"); const b = shownBreaks()[1]; T.names(b.p[0])[0].save("Ski Trip"); }, "#share-b", `#shwin [value="${k}"]`, { wait: 300 }]]),
+  ["shared-first", "*", [go("bal"), async () => { const h = (await shareLink(SCN.cur, true)).split("#")[1]; applyScenario(null); SCN.list[SCN.cur].data = null; scnWrite(); location.hash = h; }, { wait: 500 }]],
+  ["shared-mine", "*", [go("bal"), async () => { const h = (await shareLink(SCN.cur, true)).split("#")[1]; scnKeep(); location.hash = h; }, { wait: 500 }]],
+  ["shared-full", "a", [go("bal"), async () => { const h = (await shareLink(SCN.cur, true)).split("#")[1]; scnKeep(); for (const L of SCN.list) L.data ||= JSON.parse(JSON.stringify(SCN.list[SCN.cur].data)); location.hash = h; }, { wait: 500 }, () => [...document.querySelectorAll("#shb-b button")].pop().click()]],
+  ["shared-bad", "*", [() => { location.hash = "p=damaged"; }, { wait: 300 }]],
 ];
