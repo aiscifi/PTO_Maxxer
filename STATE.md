@@ -3,20 +3,19 @@
 Only what `tools/pto orient` cannot show: the order of page work, holds, the artifact's address and known gaps. Finished work is in
 `decisions/` and git. `pto check` caps this file at 4,000 bytes.
 
-## Order of page work (12/29/2026)
+## Order of page work (01/01/2027)
 
 One at a time in `build/page/`; `orient` shows which row is in progress. Lief: "Start with 2.2A". The order inside it is the
 coordinator's, not his:
 
-1. PTO-646: Blackout lines that are worked.
-2. PTO-642: the fixes from the hover text review.
-3. PTO-653 with PTO-605 and PTO-607 (Compare): built for his review on the preview; not deployed.
-4. PTO-036: Share, on the branch `pto-036-share`.
+1. PTO-653 with PTO-605 and PTO-607 (Compare), and PTO-718 to PTO-720 from his first review of it: on the preview for his testing; not deployed.
+2. PTO-036 (Share): on the preview, his comments still to come; not deployed. PTO-714 follows it.
 
 ## Held on his word
 
 - Chat 101 of the original project: paused until he says go, which depends on progress here.
 - Promotion (2.4P posts, press, notes): the site is not ready for general promotion. The tagline is approved.
+- PTO-573 (Random Holidays): "Hold for now" (01/01/2027).
 - PTO-356 to 360 (monetization) wait for 3.0.
 
 ## The artifact
