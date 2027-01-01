@@ -120,8 +120,7 @@ module.exports = [
   ["cals-reach", "c", [...two, shared, () => { goPane("max"); document.querySelectorAll("#shr .bk.of")[2].scrollIntoView({ block: "center" }); }]],
   ["cals-pane", "c", [...two, shared, () => goPane("max")]],
   ["cals-pane-rest", "c", [...two, () => goPane("max")]],
-  ["cals-kept", "c", [...two, () => goPane("max"), '.ams[data-fk="a1"]']],
-  ["cals-kept-all", "c", [...two, () => goPane("max"), '.ams[data-fk="a1"]', '.ams[data-fk="a0"]', () => goPane("cal")]],
+  ["cals-kept", "c", [...two, () => { AMOFF.add(1); SCN.list[1].name = "Shared Plan"; refreshYear(); goPane("max"); }]],   // a friend's plan, which Auto Maxxer leaves
   ["cals-varies", "c", [...two, () => { scnShow(0); S.auto.w = [5, 6]; S.auto.n[2027] = 4; renderAuto(); scnKeep(); scnFlip(1); }]],
   ["cals-legend", "c", [...two, shared, "#key-b"]],
   ["cals-none", "c", [() => scnFlip(1), shared, () => goPane("max")]],
@@ -132,7 +131,7 @@ module.exports = [
   ["cals-years", "c", [years(2), ...two, shared]],
   ["cals-timeline", "c", [...two, "#vw-tl", { wait: 300 }]],
   ["cals-timeline-shared", "c", [...two, shared, () => setView(true), { wait: 300 }, () => document.querySelectorAll("#shr .ttl")[3].click(), { wait: 100 }]],
-  ["cals-timeline-four", "c", [...four, () => { AMOFF.add(2); }, () => setView(true), { wait: 300 }]],
+  ["cals-timeline-four", "c", [...four, () => setView(true), { wait: 300 }]],
   ["copy-to", "c", [go("bal"), "#scn-copy"]],
   ["cals-named", "c", [go("bal"), () => { SCN.list[0].name = "Beach Summer"; SCN.list[1].name = "Family Reunion"; SCN.list[2].name = "Ski"; rowPlans(); }]],   // PTO-626: names give way so that the row keeps to one line
   ["legend", "*", ["#key-b"]],

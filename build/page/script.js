@@ -1647,11 +1647,11 @@ function shOffers(MP) { const y0 = Math.max(floorI(), ...MP.map(D => D.y0)), y1 
   return got.sort((p, q) => p.a - q.a); }
 const shSplit = (MP, a, b) => { const o = []; let n = 0; for (let i = a; i <= b; i++) if (shOff(MP, i)) n++; else { o.push(n); n = 0; } o.push(n); return o; };
 const shName = (MP, x) => { const h = [...new Set(range(x.a, x.b).map(i => bankAt(i)).filter(Boolean).map(b => holShort(BANK_BY_ID[b.of].name)))]; return (h.length && h.length < 3 ? h.join(" + ") : monthSpan(x)); };
-// The left pane while several Cals are on, in the Planner's place: which Cals Auto Maxxer plans (PTO-605), then the shared breaks. Ds null: one Cal, so none of it
+// The left pane while several Cals are on, in the Planner's place: the shared breaks. Ds null: one Cal, so none of it
 function paintMany(Ds) { const h = $("shr"); SHDS = Ds; if (!Ds) { if (!h.hidden) { h.hidden = true; h.replaceChildren(); } return; }
   const f = h.contains(document.activeElement) ? document.activeElement.dataset.fk : null, top = h.scrollTop, b = document.createElement("button"); b.type = "button"; b.className = "shb"; b.dataset.fk = "sh"; b.textContent = SHON ? "Hide Shared Breaks" : "Find Shared Breaks"; b.setAttribute("aria-pressed", SHON); b.title = SHON ? "Show each Cal\u2019s own breaks again" : "Show the days off these Cals have in common, and the breaks within reach";
   b.addEventListener("click", () => { SHON = !SHON; HLB = null; if (!SHON) $("shr").scrollTop = 0; if (TLON) { tlCand(); paintMany(SHDS); } else refreshYear(); });
-  const q = document.createElement("p"); q.className = "note"; q.textContent = `Select a Cal\u2019s name ${TLON ? "in the Timeline" : "in the figures above the months"} to see its own breaks.`; h.replaceChildren(amBox(Ds), b, ...(SHON ? shCards(Ds) : [q])); h.hidden = false; h.scrollTop = top; if (f) (h.querySelector(`[data-fk="${f}"]`) || h.querySelector('[data-fk="sh"]')).focus({ preventScroll: true }); autoMany(); }
+  const q = document.createElement("p"); q.className = "note"; q.textContent = `Select a Cal\u2019s name ${TLON ? "in the Timeline" : "in the figures above the months"} to see its own breaks.`; const kept = Ds.filter(D => amKept(D.k)).map(D => D.name), say = document.createElement("p"); say.className = "note"; say.textContent = `Auto Maxxer leaves ${andList(kept)} as ${kept.length > 1 ? "they" : "it"} came.`; h.replaceChildren(b, ...(kept.length ? [say] : []), ...(SHON ? shCards(Ds) : [q])); h.hidden = false; h.scrollTop = top; if (f) (h.querySelector(`[data-fk="${f}"]`) || h.querySelector('[data-fk="sh"]')).focus({ preventScroll: true }); autoMany(); }
 function shCards(MP) { const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt !== undefined) e.textContent = txt; return e; }, mine = x => YF.sug.has(yearOf(x.a)) || YF.sug.has(yearOf(x.b)), R = shRuns(MP).filter(mine), O = shOffers(MP);
   // A card as the Planner's (PTO-626): its band says whose PTO the break takes; then a row a Cal: its name, its own strip of the days, its PTO days
   const card = (x, offer) => { const D = range(x.a, x.b), days = MP.map((q, k) => offer ? x.cost[k] : D.filter(i => q.cls.get(i) === "p")), pay = MP.filter((q, k) => days[k].length), nm = shName(MP, x), give = !offer && days.some(l => l.some(i => !isPast(i)));
@@ -1726,7 +1726,7 @@ function paintMore() { for (const e of document.querySelectorAll("#menu-rall, #r
 const cmpSay = t => { const e = $("cmp-say"); clearTimeout(cmpSay.t); e.textContent = t; e.hidden = !t; if (t) cmpSay.t = setTimeout(() => cmpSay(""), 6000); };   // leaving Compare while it showed another Cal: what is on screen now, and where the other went (PTO-653); nothing is lost, so nothing asks
 function paintMode() { paintMore(); $("md-b").setAttribute("aria-pressed", BASIC); $("md-a").setAttribute("aria-pressed", !BASIC && !CMP); $("md-c").setAttribute("aria-pressed", CMP); const u = BASIC ? advUsed() : [], e = $("adv-n");
   e.hidden = !u.length; e.title = u.length ? `Set in Advanced and still applied here: ${u.join(", ")}.` : ""; $("mtog").classList.toggle("used", u.length > 0); }   // PTO-585: the Advanced half yellow, Settings In Use under it
-const modeKeep = () => { try { localStorage.setItem(MODE_KEY, JSON.stringify({ m: CMP ? "cmp" : BASIC ? "basic" : "adv", ...CMPAT, off: [...AMOFF] })); } catch (e) {} };
+const modeKeep = () => { try { localStorage.setItem(MODE_KEY, JSON.stringify({ m: CMP ? "cmp" : BASIC ? "basic" : "adv", ...CMPAT, kept: [...AMOFF] })); } catch (e) {} };
 function setMode(m, keep = true) { const B = document.body.classList, basic = m === "basic", cmp = m === "cmp";
   if (CMP && !cmp) { amFlush(); if (SCN.arm) scnArm(false); const at = { cur: SCN.cur, on: [...SCN.on] }, l = [...new Set([at.cur, ...at.on])].filter(Boolean).sort().map(scnName); scnShow(0); CMPAT = at; CMP = false; cmpSay(l.length ? `Showing ${scnName(0)}. ${andList(l)} ${l.length > 1 ? "are" : "is"} kept in Compare.` : ""); B.remove("cmp"); }
   if (basic !== BASIC) { BASIC = basic;
@@ -1740,7 +1740,7 @@ function setMode(m, keep = true) { const B = document.body.classList, basic = m 
 // The mode as the page opens. Plans kept before Compare was built (no MODE_KEY yet) open in it where the page showed another Cal or several, or where Advanced had plans in the other Cals, so all of them are in reach at once
 function modeInit() { const read = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, isK = k => Number.isInteger(k) && !!SCN.list[k], l = v => Array.isArray(v) ? v.filter(isK) : []; let o = null; try { o = JSON.parse(read(MODE_KEY)); } catch (e) {}
   const many = SCN.on.size > 1 || SCN.cur !== 0, old = read(MODE_OLD) === "adv" ? "adv" : "basic"; if (!o || !["basic", "adv", "cmp"].includes(o.m)) o = null;
-  if (o) { for (const k of l(o.off)) AMOFF.add(k); if (o.m !== "cmp" && isK(o.cur)) CMPAT = { cur: o.cur, on: l(o.on) }; }
+  if (o) { for (const k of l(o.kept)) AMOFF.add(k); if (o.m !== "cmp" && isK(o.cur)) CMPAT = { cur: o.cur, on: l(o.on) }; }
   const m = o ? o.m : many || (old === "adv" && moreCals().length) ? "cmp" : old;
   if (m !== "cmp" && many) { CMPAT = { cur: SCN.cur, on: [...SCN.on] }; scnShow(0); }   // another tab left them on
   setMode(m, false); }
@@ -2678,24 +2678,19 @@ function autoPlan(next) { clearTimeout(AUTOT);
 }
 // ---------- PTO-605 (Lief, 12/31/2026): Auto Maxxer for several Cals, in Compare ----------
 // "Auto-Maxxer should always place according to the current ruleset": each Cal is planned as if it were alone, by its own schedule, holidays and PTO; the shared breaks play no part. What is pressed or moved in
-// Auto Maxxer's box is done in each Cal shown, one after the other, but for those switched off (AMOFF), which are kept as they are. AMSEEN: the versions each Cal has shown, as AUTOSEEN; AMP: a slider's setting
+// Auto Maxxer's box is done in each Cal shown, one after the other (Lief, 01/01/2027: it follows the Cals that are on; a switch a Cal until v2.2.46). AMOFF: a friend's plan, opened from a link and kept as a Cal (PTO-036), which is left as it came while several Cals are on. AMSEEN: the versions each Cal has shown, as AUTOSEEN; AMP: a slider's setting
 // not yet planned with, since a plan for each Cal is made a moment after the last step
 const AMOFF = new Set(), AMSEEN = new Map(); let QUIET = false, AMP = { w: null, n: {} }, AMT = 0;
 function eachCal(ks, fn) { if (!ks.length) return; const at = SCN.cur, m = document.querySelector(".main"), y = m.scrollTop, go = k => { if (k !== SCN.cur) scnGo(k, true); }; scnKeep(); QUIET = true;   // QUIET: the calendar is drawn once, at the end
   try { for (const k of ks) { go(k); fn(k); scnKeep(); } } finally { go(at); scnKeep(); QUIET = false; selDay = null; if (TLON) tlSync(); else { refreshYear(); m.scrollTop = y; } } }
-const amEach = fn => eachCal([...SCN.on].sort().filter(k => !AMOFF.has(k)), k => { AUTOSEEN = AMSEEN.get(k) || { sig: null, l: [] }; fn(k); AMSEEN.set(k, AUTOSEEN); });
+const amEach = fn => eachCal([...SCN.on].sort().filter(k => !amKept(k)), k => { AUTOSEEN = AMSEEN.get(k) || { sig: null, l: [] }; fn(k); AMSEEN.set(k, AUTOSEEN); });
 const amRead = () => ({ s: S.auto.s, w: [...S.auto.w], n: { ...S.auto.n }, has: autoHas(), plain: autoPlain(), mx: Object.fromEntries(pyOn().map(y => [y, aunMax(y)])) });   // what autoMany and amBox say of a Cal
 const amLive = () => { autoMany(); clearTimeout(AMT); AMT = setTimeout(amFlush, 300); };
 function amFlush() { if (!AMT) return; clearTimeout(AMT); AMT = 0; const p = AMP; AMP = { w: null, n: {} }; if (!scnMany()) return;
   amEach(() => { if (p.w) S.auto.w = [...p.w]; for (const y of pyOn()) if (y in p.n) S.auto.n[y] = p.n[y] === null || p.n[y] >= aunMax(y) ? null : p.n[y]; if (S.auto.k) autoPlan(false); }); }
-function amFlip(k) { amFlush(); if (!AMOFF.delete(k)) AMOFF.add(k); modeKeep(); if (TLON) tlSync(); paintMany(SHDS); }
-const amSays = (D, off) => off ? `Auto Maxxer leaves ${D.name} as it is. Click to plan it too` : `Auto Maxxer plans ${D.name}, by its own settings and PTO. Click to keep it as it is`;
-function amBox(Ds) { const e = document.createElement("div"); e.className = "amp"; e.setAttribute("role", "group"); e.setAttribute("aria-labelledby", "amp-h");
-  e.innerHTML = `<b id="amp-h">Auto Maxxer Plans</b>` + Ds.map(D => { const off = AMOFF.has(D.k), ys = Object.keys(D.am.mx), t = ys.reduce((n, y) => n + D.am.mx[y], 0), v = ys.reduce((n, y) => n + Math.min(D.am.n[y] ?? Infinity, D.am.mx[y]), 0);
-    return `<button type="button" role="switch" class="ams" data-fk="a${D.k}" aria-checked="${!off}" title="${esc(amSays(D, off))}" style="--lc:var(--pl${D.k})"><u></u><span>${esc(D.name)}</span><em>${off ? "Kept As It Is" : !t ? "No Days Left" : v === t ? `All ${plural(t, "Day")}` : `${v} of ${plural(t, "Day")}`}</em><i class="swt"></i></button>`; }).join("");
-  e.querySelectorAll(".ams").forEach((b, j) => b.addEventListener("click", () => amFlip(Ds[j].k))); return e; }
 // Auto Maxxer's box while several Cals are on: a setting they share shows as it is, one they do not reads Varies
-function autoMany() { if (!SHDS) { $("amx-b").inert = false; return; } const L = SHDS.filter(D => !AMOFF.has(D.k)).map(D => D.am), same = f => L.length > 0 && L.every(a => String(f(a)) === String(f(L[0]))), w = AMP.w || (same(a => a.w) ? L[0].w : null);
+const amKept = k => AMOFF.has(k) && !!SCN.list[k].data;
+function autoMany() { if (!SHDS) { $("amx-b").inert = false; return; } const L = SHDS.filter(D => !amKept(D.k)).map(D => D.am), same = f => L.length > 0 && L.every(a => String(f(a)) === String(f(L[0]))), w = AMP.w || (same(a => a.w) ? L[0].w : null);
   $("amx-b").inert = !L.length; frameShow(w || AUTO_ALL); if (!w && L.length) $("au-wv").textContent = "Varies"; let can = false;
   for (const y of PYS) { const C = L.filter(a => y in a.mx), row = $("au-nl" + y); row.hidden = !C.length; if (!C.length) continue;
     const ri = $("au-n" + y), mx = Math.max(...C.map(a => a.mx[y])), of = a => Math.min(a.n[y] ?? Infinity, a.mx[y]), set = y in AMP.n, v = set ? AMP.n[y] ?? mx : Math.max(...C.map(of)), one = set || C.every(a => of(a) === Math.min(v, a.mx[y])); if (v) can = true;
@@ -2709,7 +2704,7 @@ function autoName() { const nm = $("au-nm"), b = $("au-strat").querySelector(`[d
 function buildAuto() {
   const st = $("au-strat"), n = $("au-ns");
   // PTO-682 (Lief, 12/30/2026): each strategy drawn as the breaks it makes, shortest first. Basic: the joined bar of Company Holidays, the name of the shape pointed at or picked under it.
-  // Advanced: the thermometers' bar, green all along; a shape is pressed, there is nothing to drag. AUTO_SH: the blocks of a shape, in px
+  // Advanced: the thermometers' bar, clear in an outline (PTO-719; green until v2.2.46); a shape is pressed, there is nothing to drag. AUTO_SH: the blocks of a shape, in px
   for (const [k, label] of AUTO_K) { const b = document.createElement("button"); b.type = "button"; b.dataset.k = k;
     const [lo, hi] = META.auto.bands[k] || [];   // the bands of days off, settings.tsv (PTO-410, Lief, 12/28/2026)
     b.dataset.d = k === "bal" ? "Mixed length breaks" : k === "ext" ? `${lo}+ days` : `${lo}\u2013${hi} days`; b.setAttribute("aria-label", `${label} (${b.dataset.d})`);   // the days off of its breaks, after its name (Lief, 12/30/2026)
@@ -2732,7 +2727,7 @@ const autoGo = k => { S.auto.s = S.auto.k = k; autoPlan(true); scnKeep(); }, aut
 // moves it, and past either edge it goes on at the other, so winter is one piece. S.auto.w: its first month and how many; all twelve is the whole year.
 const mon3 = m => MNAMES[m].slice(0, 3), frameSay = w => w[1] === 12 ? "All Year" : `${mon3(w[0])} \u2013 ${mon3((w[0] + w[1] - 1) % 12)}`;
 function frameSet(m, n) { n = Math.max(AUTO_MIN, Math.min(12, n)); m = n === 12 ? 0 : ((m % 12) + 12) % 12; const w = frameNow(); if (m === w[0] && n === w[1]) return; if (scnMany()) { AMP.w = [m, n]; return amLive(); } S.auto.w = [m, n]; autoLive(); }
-const frameNow = () => !scnMany() ? S.auto.w : AMP.w || ($("au-wv").textContent === "Varies" ? AUTO_ALL : SHDS?.find(D => !AMOFF.has(D.k))?.am.w || AUTO_ALL);   // the timeframe on screen
+const frameNow = () => !scnMany() ? S.auto.w : AMP.w || ($("au-wv").textContent === "Varies" ? AUTO_ALL : SHDS?.find(D => !amKept(D.k))?.am.w || AUTO_ALL);   // the timeframe on screen
 function buildFrame() { const bar = $("au-w"), ends = [$("au-wa"), $("au-wb")]; let d = null;
   const at = ev => { const q = bar.getBoundingClientRect(); return (ev.clientX - q.left - 11) / (q.width - 22) * 12; };
   bar.addEventListener("pointerdown", ev => { if (ev.button) return; ev.preventDefault(); let [m, n] = frameNow(); const x = at(ev), L = m, R = m + n > 12 ? m + n - 12 : m + n, dl = Math.abs(x - L), dr = Math.abs(x - R), px = 12 / (bar.clientWidth - 22);
@@ -3099,8 +3094,8 @@ const tlYr = (D, i) => { const l = [...D.yrs.values()]; return l.findLast(q => q
 const tlFig = (D, i = D.y0) => { const q = tlYr(D, i), a = D.show(q.tot), b = D.show(q.used), c = D.show(q.rem), n = q.n; return (D.yrs.size > 1 ? `<span class="st yy"><span class="n">${q.nm}</span></span>` : "") + tlSt(a, `${tlU(D, a)} Available`) + tlSt(b, `${tlU(D, b)} Used`) + tlSt(c, `${tlU(D, c)} Remaining`, q.rem < 0 ? "ov" : "") + tlSt(n, n === 1 ? "Break" : "Breaks"); };
 const tlTip = (D, i) => { const q = tlYr(D, i); return `${q.nm}: ${plural(q.off, "day")} off in breaks${q.pto ? `, ${boost(q.off, q.pto)} boost` : ""}; ${plural(q.free, "long weekend")} with no PTO`; };
 const tlFy = i => TL.Ds.map(D => tlYr(D, i).y).join();
-const tlBand = (D, j, many, vw) => { const tip = tlTip(D, TL.r), off = AMOFF.has(D.k);
-  return `<div class="tlp"${j ? "" : ' id="tl-p"'} style="width:${vw}px;top:0">` + (many ? `<button type="button" class="nm" title="Show ${esc(D.name)} alone, to change it">${esc(D.name)}</button>` : CMP ? `<span class="nm">${esc(D.name)}</span>` : "") + (many && !NARROW.matches ? `<button type="button" role="switch" class="ampt" data-am="${D.k}" aria-checked="${!off}" title="${esc(amSays(D, off))}">Auto Maxxer<i class="swt"></i><em>${off ? "Kept As It Is" : ""}</em></button>` : "") + `<div class="tls"${j ? "" : ' id="tl-sum"'} title="${esc(tip)}">`
+const tlBand = (D, j, many, vw) => { const tip = tlTip(D, TL.r);
+  return `<div class="tlp"${j ? "" : ' id="tl-p"'} style="width:${vw}px;top:0">` + (many ? `<button type="button" class="nm" title="Show ${esc(D.name)} alone, to change it">${esc(D.name)}</button>` : CMP ? `<span class="nm">${esc(D.name)}</span>` : "") + `<div class="tls"${j ? "" : ' id="tl-sum"'} title="${esc(tip)}">`
     + tlFig(D, TL.r) + `</div></div>`; };
 // beside the selector line, at its foot over the day's kind (PTO-601, Lief, chat 115; at its top from PTO-454 until v2.1.44): the length of the break the day is in, and the PTO left that day (PTO-440)
 // PTO-538 (Lief, chat 106): a second line names what the day is for that plan, and a reminder on it
@@ -3108,7 +3103,7 @@ const tlKind = (D, i) => { const c = D.cls.get(i); return ({ p: "PTO", e: "Pre-a
 const tlTag = (D, i) => { const x = D.brk.find(x => i >= x.a && i <= x.b), l = tlLeft(D, i), n = D.show(l); return (x ? `<b>${x.n}</b> Day Break · ` : "") + `<b>${n}</b> PTO ${D.hrs ? "Hour" : "Day"}${+n === 1 ? "" : "s"} Left`; };
 // the figures of several plans stand in columns: each part takes the width of its widest
 function tlEven(c) { const all = q => [...c.querySelectorAll(".tlp")].map(p => p.querySelector(q)).filter(Boolean), even = es => { const w = Math.max(0, ...es.map(e => e.getBoundingClientRect().width)); for (const e of es) e.style.minWidth = Math.ceil(w) + "px"; };
-  if (c.parentNode.clientWidth <= 640) return; even(all(".nm")); even(all(".ampt")); for (let n = 1; n <= 4; n++) { even(all(`.st:nth-child(${n}) .n`)); even(all(`.st:nth-child(${n})`)); } even(all(".tls")); }
+  if (c.parentNode.clientWidth <= 640) return; even(all(".nm")); for (let n = 1; n <= 4; n++) { even(all(`.st:nth-child(${n}) .n`)); even(all(`.st:nth-child(${n})`)); } even(all(".tls")); }
 function tlDraw(still) {
   const v = $("tl-view"), Ds = TL.Ds = tlPlans(TL.y, TL.z), D = TL.D = Ds.find(x => x.k === SCN.cur), many = Ds.length > 1, { y, y0, y1 } = D; TL.y0 = y0; TL.y1 = y1; TL.a = y0; TL.b = y1 - 1; if (TL.r === null || TL.r < y0 || TL.r >= y1) TL.r = y0; TL.fy = tlFy(TL.r);   // the range alone, edge to edge: a break that runs over its end is cut there, its label keeps its dates (Lief, chat 92)
   const lo = tlMin(), hi = Math.max(lo, tlMax()); TL.P = TL.view === "y" ? lo : TL.view === "w" ? hi : TL.view === "m" ? Math.min(hi, Math.max(lo, tlMo())) : TL.view === "3" ? Math.min(hi, Math.max(lo, tl3())) : Math.min(hi, Math.max(lo, TL.P)); const P = TL.P, X = TL.X = i => (i - TL.a) * P, W = X(TL.b + 1); TL.dn = P >= Math.min(hi, Math.max(lo, tlMo())) / 1.02;   // PTO-537: day names and week lines at Month or closer
@@ -3131,7 +3126,7 @@ function tlDraw(still) {
   c.innerHTML = `<div aria-hidden="true">${mo}</div><svg class="tldf" width="0" height="0" aria-hidden="true"><defs>${g("tl-gp", 1, .72)}${g("tl-go", .95, .6)}${g("tl-gf", .52, .33)}${g("tl-gh", .55, .3)}${g("tl-ge", .6, .3)}${g("tl-gl", .6, .3)}</defs></svg>`
     + Ds.map((d, j) => `<section data-k="${d.k}" aria-label="${esc(d.name)}" style="height:${trs[j].h}px">${bands[j]}<svg width="${W}" height="${trs[j].h}" aria-hidden="true">${trs[j].svg}${us(d, trs[j])}<g class="tlcand" data-y="${trs[j].base + 4}"></g><g class="tlsel" data-y="${trs[j].base + 4}"></g></svg><i class="tldot" style="top:${trs[j].base + 4 + TL_LINE / 2 - 5}px"></i><div class="tltag" style="top:${trs[j].base - 25}px"></div><div class="tltag tlk" style="top:${trs[j].base - 11}px"></div><ol aria-label="Breaks">${trs[j].up}</ol><ul class="sro" aria-label="Holidays, events and reminders">${[...d.marks].sort((p, q) => p[0] - q[0]).map(([i, o]) => `<li>${monDay(i)}: ${esc(o.l.map(x => x.n).join(", "))}</li>`).join("")}</ul></section>`).join("") + `<div class="tlmh" aria-hidden="true" style="height:${TL_MO}px">${mh}</div><div class="tlnow" id="tl-now"></div>`;   // PTO-478 (Lief, chat 97): the months' names at the pane's foot
   paintMany(many ? Ds : null); tlMoC(); if (many) tlEven(c); TL.tg = [...c.querySelectorAll(".tltag:not(.tlk)")]; TL.tk = [...c.querySelectorAll(".tlk")]; c.style.setProperty("--hp", `${P / 2}px`); tlCand();
-  { const tall = v.clientHeight - TL_PB < H - 1; v.classList.toggle("tall", tall); v.classList.toggle("pan", W > v.clientWidth + 1); if (tall && phone) v.scrollTop = v.scrollHeight; }   // PTO-557 (Lief, chat 106): on a phone the Timeline does not move up and down; too tall, it shows its foot (the days and months)
+  { const tall = v.clientHeight - TL_PB < H - 1; v.classList.toggle("tall", tall); v.classList.toggle("pan", W > v.clientWidth + 1); if (tall && phone && !many) v.scrollTop = v.scrollHeight; }   // PTO-557 (Lief, chat 106): on a phone the Timeline does not move up and down; too tall, it shows its foot (the days and months). With several Cals it moves (PTO-720, Lief, 01/01/2027), or the first ones were out of reach
   const its = c.querySelectorAll(".tlb, .tlhill"); TL.io?.disconnect(); if (still) { for (const e of its) e.classList.add("in"); return; }
   TL.io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add("in"); TL.io.unobserve(e.target); } }, { root: v, rootMargin: "200% -24px 200% 400px" }); for (const e of its) TL.io.observe(e);
 }
@@ -3305,8 +3300,8 @@ new MutationObserver(() => requestAnimationFrame(czMark)).observe($("year"), { c
   v.addEventListener("touchmove", ev => { if (!pin || ev.touches.length !== 2) return; ev.preventDefault(); const d = gap(ev), x = mid(ev); if (Math.abs(d / pin.d - 1) < .015) return; const k = d / pin.d; pin.d = d; tlZoom(k, x); }, { passive: false });
   v.addEventListener("touchend", ev => { if (ev.touches.length < 2) pin = null; }); v.addEventListener("gesturestart", ev => ev.preventDefault());
   // a click takes the day under the line; a tap puts the line on a day, and a tap on the line takes that day. Not after a drag, nor on the months, a plan's line of figures or the bars.
-  v.addEventListener("click", ev => { const was = slid, nm = ev.target.closest?.("button.nm, button.ampt"), el = nm || document.elementFromPoint(ev.clientX, ev.clientY), se = el?.closest("section[data-k]"); slid = false; if (was || !el) return;
-    { const a = el.closest("button.ampt"); if (a) return amFlip(+a.dataset.am); } if (el.closest("button.nm")) return scnShow(+se.dataset.k); if (onBar(ev) || !se || el.closest(".tlp")) { if (se || onBar(ev) || TL.Ds.length > 1 || el.closest(".tlmh")) return; }
+  v.addEventListener("click", ev => { const was = slid, nm = ev.target.closest?.("button.nm"), el = nm || document.elementFromPoint(ev.clientX, ev.clientY), se = el?.closest("section[data-k]"); slid = false; if (was || !el) return;
+    if (el.closest("button.nm")) return scnShow(+se.dataset.k); if (onBar(ev) || !se || el.closest(".tlp")) { if (se || onBar(ev) || TL.Ds.length > 1 || el.closest(".tlmh")) return; }
     if (ev.pointerType === "touch") { TL.swipe = false; const x = v.scrollLeft + px(ev); TL.r = Math.min(TL.y1 - 1, Math.max(TL.y0, TL.a + Math.floor(x / TL.P))); tlRead(); }   // PTO-557 (Lief, chat 106): a tap takes the day tapped (a first tap only moved the line there until v2.1.p)
     if (ev.altKey) return;   // PTO-212 (Lief, chat 102): Alt does nothing; Shift and Ctrl (Cmd on a Mac) act on the Timeline's day as on the calendar's
     const mk = MACK ? ev.metaKey : ev.ctrlKey, k = se ? +se.dataset.k : SCN.cur;
@@ -4451,7 +4446,7 @@ function scnArm(on) {
 }
 function scnCopyTo(k) {
   scnKeep(); const A = SCN.list[SCN.cur], data = A.data ? JSON.parse(JSON.stringify(A.data)) : null;
-  scnArm(false); SCN.cur = k; SCN.on = new Set([k]);   // PTO-240: plan k becomes the plan on screen before it is written, so the write keeps the copy
+  scnArm(false); SCN.cur = k; SCN.on = new Set([k]); AMOFF.delete(k);   // PTO-240: plan k becomes the plan on screen before it is written, so the write keeps the copy
   try { applyScenario(data); } catch (e) { applyScenario(null); }
   scnKeep();   // PTO-308 (Lief, chat 66): no message; the plan on screen says it
 }
@@ -4482,7 +4477,7 @@ $("scn-copy").addEventListener("click", () => scnArm(!SCN.arm));
 $("calcdef").addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); const c = ev.currentTarget;
   if (!c.dataset.arm) { disarmSugClr(); c.dataset.arm = 1; c.textContent = "Confirm"; c.setAttribute("aria-label", "Confirm putting every value back to its default"); c.t = setTimeout(disarmSugClr, 6000); return; }
   disarmSugClr(); planReset(); });
-function planReset() { SCN.list[SCN.cur].data = null; SCN.list[SCN.cur].name = null; scnClear(); scnKeep(); }
+function planReset() { AMOFF.delete(SCN.cur); SCN.list[SCN.cur].data = null; SCN.list[SCN.cur].name = null; scnClear(); scnKeep(); }
 // The plan on screen as the page opens, on its first year; the view keeps its place where the dates shown do not change. BAS: the years Advanced had are not brought back
 function scnClear() { const y = Y0(), same = ST === null && YS.size === 1 && YS.has(y); YS.clear(); YS.add(y); if (BAS.ys) { BAS.ys = [y]; for (const k in BAS.yf) BAS.yf[k] = [y]; }
   TL.stay = TLON && same; for (const k in PF.on) PF.on[k] = true; applyScenario(null, true); rngKeep(); if (!same) calTop(); }
@@ -4654,7 +4649,7 @@ function shareLeave(d) { const { back } = SHV; SHV = null; document.body.classLi
   if (d) SCN.list[SCN.cur].data = d; else { if (BASIC !== (back.m === "basic")) setMode(back.m, false); viewYears(back.ys); for (const k in back.yf) { YF[k].clear(); back.yf[k].forEach(y => YF[k].add(y)); } }
   try { applyScenario(SCN.list[SCN.cur].data); } catch (e) { applyScenario(null); } scnMulti(); shareBar(); if (d) scnKeep(); }
 function shareTo(k) { const { d, n } = SHV, L = SCN.list[k]; shareLeave(); L.data = d; L.name = n || "Shared Plan"; L.sum = null; const own = SCN.cur === k ? [0, 1, 2, 3].find(j => j !== k && SCN.list[j].data) ?? 0 : SCN.cur;
-  scnGo(k); scnKeep(); AMOFF.add(k);   // Auto Maxxer leaves someone else's plan as it came, until its switch is turned on
+  scnGo(k); scnKeep(); AMOFF.add(k);   // Auto Maxxer leaves someone else's plan as it came while several Cals are on
   if (!CMP) { CMPAT = { cur: own, on: [own, k] }; setMode("cmp"); } else { SCN.on = new Set([own, k]); scnGo(own); modeKeep(); } scnKeep(); scnWrite(k); tlSync(); if (!TLON) refreshYear(); }
 function shareBar(say, full) { const e = $("shbar"), put = (b, s, l) => { $("shb-t").textContent = b; $("shb-s").textContent = s; $("shb-b").replaceChildren(...l.map(([t, f, pri]) => { const q = document.createElement("button"); q.type = "button"; q.className = "btn" + (pri ? " pri" : ""); q.textContent = t; q.addEventListener("click", ev => { ev.stopPropagation(); f(); }); return q; })); e.hidden = false; };
   for (const id of ["menu-save", "menu-open", "menu-rall", "share-b"]) $(id).disabled = !!SHV; for (const b of $("pr-pl").parentElement.querySelectorAll("button")) b.inert = !!SHV; for (const q of ["md-b", "md-a", "md-c"]) $(q).disabled = !!SHV && (CMP || q === "md-c");   // Compare shows the Cals, so the bar is the way there and back
