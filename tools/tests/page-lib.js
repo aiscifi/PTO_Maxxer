@@ -43,7 +43,8 @@ const NOW = "2026-11-26T12:00:00", URL = "http://pto.test/";
 function install() {
   const T = window.T = {};
   EVERY = true;   // PTO-626: the cases read every card, one that is there only for a Reminder of Events too
-  if (typeof setMode === "function") setMode(false, false);   // PTO-434: the cases run in Advanced, where every control is on screen; Basic has its own case
+  if (typeof CMP === "boolean") T.opened = [CMP ? "cmp" : BASIC ? "basic" : "adv", SCN.cur, [...SCN.on].sort().join(), SCN.list.map((L, k) => L.data ? scnName(k) + L.data.pto.length : "-").join(), PTO.size, $("cmp-n").hidden ? "" : $("cmp-n").textContent];   // PTO-653: as the page opened
+  if (typeof setMode === "function") setMode("adv", false);   // PTO-434: the cases run in Advanced, where every control is on screen; Basic has its own case
   const pad = n => String(n).padStart(2, "0");
   T.day = s => { const [m, d, y] = s.split("/").map(Number); return dayIndex(y, m - 1, d); };
   T.md = i => { const d = dateOf(i); return `${pad(d.getMonth() + 1)}/${pad(d.getDate())}/${d.getFullYear()}`; };

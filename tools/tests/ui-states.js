@@ -1,11 +1,13 @@
 // PTO-629: the screens a page change is judged on. Used by ui.js (the rules a machine can hold) and by node tools/tests/look.js (the pictures a reviewer
 // who did not build the change looks at). A new control, window or state of the page is added here in the commit that builds it.
-// Each state: [name, where, run]. where: "b" Basic, "a" Advanced, "*" both. run is a function run in the page (T is page-lib's), or a list of steps:
+// Each state: [name, where, run]. where: "b" Basic, "a" Advanced, "*" both, "c" Compare (PTO-653). run is a function run in the page (T is page-lib's), or a list of steps:
 // a function runs in the page, a string is clicked, { hover }, { right }, { type: [selector, text] }, { wait } act as a user.
 "use strict";
 const go = k => new Function(`T.auto(${JSON.stringify(k)})`);
 const open = id => new Function(`const d = document.getElementById(${JSON.stringify(id)}); if (!d.open) d.querySelector("summary").click();`);
 const years = n => new Function(`rngPick(YEARS.slice(0, ${n}))`);
+const two = [go("bal"), () => { scnShow(1); T.weekOff(["Sat", "Sun", "Fri"]); S.bal[2027].grant = 14; T.auto("bal", 14); }, () => scnFlip(0), () => { selDay = null; refreshYear(); }], shared = () => document.querySelector(".shb").click();
+const four = [go("bal"), () => scnShow(1), go("long"), () => { scnShow(2); T.weekOff(["Sat", "Sun", "Fri"]); T.auto("two", 6); }, () => scnShow(3), go("ext"), () => { scnFlip(0); scnFlip(1); scnFlip(2); SCN.list[1].name = "Family Reunion"; rowPlans(); refreshYear(); }];
 module.exports = [
   ["empty", "*", []],
   ["planned", "*", [go("bal")]],
@@ -105,9 +107,34 @@ module.exports = [
   ["months-3", "*", [go("bal"), () => setSpan("3")]],
   ["year", "*", [go("bal"), () => setSpan("y")]],
   ["month", "*", [go("bal"), () => setSpan("1")]],
-  ["compare", "a", [go("bal"), () => scnShow(1), go("long"), () => scnFlip(0)]],
-  ["copy-to", "a", [go("bal"), "#scn-copy"]],
-  ["cals-named", "a", [go("bal"), () => { SCN.list[0].name = "Beach Summer"; SCN.list[1].name = "Family Reunion"; SCN.list[2].name = "Ski"; rowPlans(); }]],   // PTO-626: names give way so that the row keeps to one line
+  // PTO-653, PTO-605, PTO-607: Compare. two: Cal B with Fridays off too, both planned; four: one on its own holidays and one with no PTO left
+  ["compare", "c", [go("bal"), () => scnShow(1), go("long"), () => scnFlip(0)]],
+  ["compare-one", "c", [go("bal")]],
+  ["compare-held", "*", [go("bal"), () => { for (const k of [1, 2]) { SCN.list[k].data = snapshot(); SCN.list[k].sum = planSum(); } scnMulti(); }]],   // the note under Compare while other Cals hold plans
+  ["compare-held-used", "b", [go("bal"), () => { T.remind(T.day("05/12/2027"), "Birthday"); SCN.list[1].data = snapshot(); scnMulti(); }]],
+  ["compare-left", "*", [() => { window.LEFT = BASIC ? "basic" : "adv"; setMode("cmp"); }, ...two, () => { scnShow(1); setMode(window.LEFT); }]],   // the line that says where the other Cal went
+  ["reset-all-held", "*", [go("bal"), () => { for (const k of [1, 2]) { SCN.list[k].data = snapshot(); SCN.list[k].sum = planSum(); } scnMulti(); }, "#menu-b", "#menu-rall"]],   // what a Reset leaves
+  ["reset-all-compare", "c", [...two, "#menu-b", "#menu-rall"]],
+  ["cals-two", "c", two],
+  ["cals-shared", "c", [...two, shared]],
+  ["cals-reach", "c", [...two, shared, () => { goPane("max"); document.querySelectorAll("#shr .bk.of")[2].scrollIntoView({ block: "center" }); }]],
+  ["cals-pane", "c", [...two, shared, () => goPane("max")]],
+  ["cals-pane-rest", "c", [...two, () => goPane("max")]],
+  ["cals-kept", "c", [...two, () => goPane("max"), '.ams[data-fk="a1"]']],
+  ["cals-kept-all", "c", [...two, () => goPane("max"), '.ams[data-fk="a1"]', '.ams[data-fk="a0"]', () => goPane("cal")]],
+  ["cals-varies", "c", [...two, () => { scnShow(0); S.auto.w = [5, 6]; S.auto.n[2027] = 4; renderAuto(); scnKeep(); scnFlip(1); }]],
+  ["cals-legend", "c", [...two, shared, "#key-b"]],
+  ["cals-none", "c", [() => scnFlip(1), shared, () => goPane("max")]],
+  ["cals-four", "c", [...four, () => goPane("max")]],
+  ["cals-four-shared", "c", [...four, shared, () => goPane("cal")]],
+  ["cals-four-pane", "c", [...four, shared, () => goPane("max")]],
+  ["cals-month", "c", [...two, shared, () => setSpan("1")]],
+  ["cals-years", "c", [years(2), ...two, shared]],
+  ["cals-timeline", "c", [...two, "#vw-tl", { wait: 300 }]],
+  ["cals-timeline-shared", "c", [...two, shared, () => setView(true), { wait: 300 }, () => document.querySelectorAll("#shr .ttl")[3].click(), { wait: 100 }]],
+  ["cals-timeline-four", "c", [...four, () => { AMOFF.add(2); }, () => setView(true), { wait: 300 }]],
+  ["copy-to", "c", [go("bal"), "#scn-copy"]],
+  ["cals-named", "c", [go("bal"), () => { SCN.list[0].name = "Beach Summer"; SCN.list[1].name = "Family Reunion"; SCN.list[2].name = "Ski"; rowPlans(); }]],   // PTO-626: names give way so that the row keeps to one line
   ["legend", "*", ["#key-b"]],
   ["day-selection", "*", [() => { T.click(T.day("02/10/2027")); for (const x of ["02/16/2027", "02/25/2027"]) selFlip(T.day(x)); }, { right: '#year .day.msel >> nth=1' }]],   // PTO-654, PTO-655: separate days, and their menu
   ["year-selection", "a", [() => setSpan("y"), () => { T.click(T.day("02/10/2027")); for (const x of ["04/15/2027", "08/25/2027"]) selFlip(T.day(x)); }, { right: '#yr-c .yd.msel >> nth=1' }]],
