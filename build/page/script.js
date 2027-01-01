@@ -4429,12 +4429,14 @@ function scnWrite(nk) { if (SHV) return;   // nk: a plan renamed here, which nee
   SCN.last = scnMine();
   try { localStorage.setItem(SCN_KEY, scnSerial()); } catch (e) {}
 }
+let cueOff = () => {};   // PTO-721: set once the page is drawn, on a first visit
 // Fold what is on screen into the current scenario, then write. A scenario identical to the
 // defaults is stored as nothing at all, which is what "Empty" on its tab means.
 function scnKeep() { if (SHV) return;
   const L = SCN.list[SCN.cur], d = snapshot(), empty = JSON.stringify(d) === SCN_DEFAULT;
   L.data = empty ? null : d;
   L.sum = empty ? null : planSum();
+  if (!empty) cueOff();   // PTO-721: the plan has an input
   scnWrite(); scnMulti();
 }
 // One line, once, where the calendar's years are not those the plans were last kept with; a press or the next opening ends it
@@ -4737,15 +4739,25 @@ modeInit(); requestAnimationFrame(sdots);   // PTO-434 (Lief, chat 94): Basic on
 shareOpen();   // PTO-036: a link that carries a plan
 // PTO-721 (Lief, 01/01/2027): on a first visit the outline of the next box to use glows: Available, then the days of Your Schedule, the holiday set, Auto Maxxer's shapes, and PTO Boost, where it stays until that is
 // pressed. Any press on a box's choices counts, and using a later box moves the glow past it. A press in the calendar ends it, except at PTO Boost. Nothing is stored for it: a first visit is one with no plans kept,
-// and no shared plan in the address. It never scrolls the page or moves the focus.
+// and no shared plan in the address. Available's outline (data-cue) goes at the first input of any kind; one made outside the boxes, such as a card's, moves the glow on from Available. It never moves the focus or scrolls
+// the page; where the settings row scrolls sideways (a phone), the row slides to the next box once nothing has been pressed or typed for GLOWT, no submenu is open, and the user has not moved the row.
+const GLOWT = 1500;
 { const G = [["days", '[id^="mcg"] button, #acr-acc button', '[id^="mcg"] input, #acr-acc input'], ["week", "#week button, #week2 button, #spills button"], ["hpkg", "#hpkg :is(input, label, button), #st-list *", "#usst-in"], ["strat", "#au-strat button"], ["boost", "#sumpd"]];
-  let at = 0; const to = n => { at = n; if (G[n]) ROOT.dataset.glow = G[n][0]; else delete ROOT.dataset.glow; }, link = u => /#p=/.test(u);
+  const BOX = { week: "p-sched", hpkg: "p-legal", strat: "p-amx", boost: "p-calc" }, st = $("strip"); let at = G.length, tm = 0;
+  const slide = () => { tm = 0; const b = BOX[ROOT.dataset.glow]; if (!b || st.scrollWidth <= st.clientWidth + 2) return; if (st.querySelector("details[open] details[open]")) return wait();
+    const r = $(b).getBoundingClientRect(), s = st.getBoundingClientRect(); if (r.left >= s.left - 2 && r.right <= s.right + 2) return;
+    st.scrollTo({ left: st.scrollLeft + r.left - s.left, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
+  const wait = () => { clearTimeout(tm); tm = setTimeout(slide, GLOWT); }, still = () => { clearTimeout(tm); tm = 0; };
+  const to = n => { if (n === at) return; at = n; still(); if (G[n]) { ROOT.dataset.glow = G[n][0]; if (n) wait(); } else delete ROOT.dataset.glow; }, link = u => /#p=/.test(u);
   let was = true; try { was = Object.keys(localStorage).some(k => k === SCN_KEY || k.startsWith(SCN_OLD)); } catch (e) { was = false; }
-  if (!was && !link(location.hash)) { to(0);
-    const on = ev => { const e = ev.target; if (!G[at] || !e.closest) return; const k = G.findIndex(g => { const q = g[ev.type === "input" ? 2 : 1]; return q && ev.type !== "contextmenu" && ev.type !== "keydown" && e.closest(q); });
-      if (k >= at) to(k + 1); else if (at < G.length - 1 && ev.type !== "input" && e.closest(".main") && (ev.type !== "keydown" || ev.key === "Enter" || ev.key === " ")) to(G.length); };
+  if (!was && !link(location.hash)) { to(0); ROOT.dataset.cue = "";
+    cueOff = () => { if (!("cue" in ROOT.dataset)) return; delete ROOT.dataset.cue; if (at === 0) to(1); };
+    const on = ev => { const e = ev.target; if (tm && ev.type !== "contextmenu") e.closest?.("#sdots") ? still() : wait(); if (!G[at] || !e.closest) return; const k = G.findIndex(g => { const q = g[ev.type === "input" ? 2 : 1]; return q && ev.type !== "contextmenu" && ev.type !== "keydown" && e.closest(q); });
+      if (k >= at) to(k + 1); else if (at < G.length - 1 && ev.type !== "input" && e.closest(".main, #calz") && (ev.type !== "keydown" || ev.key === "Enter" || ev.key === " ")) to(G.length);
+      if (k >= 0 || ev.type === "input") cueOff(); };
     for (const t of ["click", "input", "contextmenu", "keydown"]) addEventListener(t, on, true);
-    addEventListener("hashchange", ev => { if (link(ev.newURL)) to(G.length); });   // the address as it was asked for: shareOpen may have cleared it by now
+    for (const t of ["touchmove", "wheel"]) st.addEventListener(t, still, { passive: true });
+    addEventListener("hashchange", ev => { if (link(ev.newURL)) { to(G.length); cueOff(); } });   // the address as it was asked for: shareOpen may have cleared it by now
   } }
 if (NARROW.matches) goPane("cal", true);   // PTO-348 (Lief, chat 76): a phone opens on the Calendar pane (on PTO Maxxer until v1.0.b, PTO-114); from 901px the page opens on PTO Maxxer as before
 // PTO-642 (Lief, 12/28 and 12/29/2026): every hover text of the page is drawn here, in #hovtip, so that one rule places it. The browser draws a title at the pointer, on

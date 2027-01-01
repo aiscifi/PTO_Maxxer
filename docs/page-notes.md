@@ -1025,6 +1025,6 @@ PTO-036: `shareLink` writes a plan link, `shareRead` reads one, `shareShow`, `sh
 
 ## The first visit's glow (PTO-721)
 
-`data-glow` on the root names the box (`days`, `week`, `hpkg`, `strat`, `boost`); the block after `shareOpen()` sets it and the style does the rest. Nothing is stored: it starts only where no plans are kept (`SCN_KEY`, `SCN_OLD`) and
+`data-cue` on the root is Available's yellow outline, until `cueOff` (the first input: a box's choice, a typed character, or a plan that `scnKeep` finds changed). `data-glow` on the root names the box (`days`, `week`, `hpkg`, `strat`, `boost`); the block after `shareOpen()` sets it and the style does the rest. Nothing is stored: it starts only where no plans are kept (`SCN_KEY`, `SCN_OLD`) and
 the address holds no plan. A switch of light or dark keeps plans, so the next visit has no glow. `node tools/tests/glow.js` checks the order and what ends it: run it by hand.
 - **PTO-718, names.** `namePen` leaves what can be renamed on the card (`_nm`); `pcName` opens the field beside the copy and saves through `pcAs`, which puts the Cal on the page and takes the card's own `_nm`, never the copy's: that one's `save` holds another moment's state.

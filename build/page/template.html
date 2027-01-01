@@ -201,16 +201,17 @@ body.lc .gutter::after { background: var(--streak); } body.lc .phandle { border-
 /* PTO-396 (Lief, chat 87): a box the pointer is over, or that holds the focus, takes the 2px --focus outline of PTO-395's open drop;
    a hover on its title shows #hovtip, what to do there (the menu's surface, 13px) */
 /* PTO-713 (Lief, 12/31/2026: "2px Yellow Outline that consumes the field outline and one px around it. No Label."; then "Keep the Yellow outline on all the time in all modes."): the first year's Available is where to start.
-   The box has no outline of its own (an outline round an outline), nor do the other figures' boxes while typed in. Yellow stays while Available is typed in: the focus is a line just inside it; - and + show their own. */
+   From v2.2.51 (PTO-721; Lief, 01/01/2027: "After a user modifies the PTO Balance available value - or makes any other input, remove the yellow outline"): on a first visit, until the first input (data-cue on the root).
+   The box has no outline of its own (an outline round an outline), nor do the other figures' boxes while typed in. Yellow stays while Available holds the focus: the focus is a line just inside it; - and + show their own. Without the yellow, Available is a field as any other. */
 :root { --cue: #B88A00; } :root[data-theme="dark"] { --cue: #FFD21F; } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --cue: #FFD21F; } }
-#p-days .meter .mgrp:not(.gone) .cell.entry:not(.mgrp:not(.gone) ~ .mgrp *) { outline: 2px solid var(--cue); outline-offset: -1px; }
-#p-days .meter .mgrp:not(.gone) .cell.entry:not(.mgrp:not(.gone) ~ .mgrp *):has(input:focus) { --gi: inset 0 0 0 2px var(--focus); box-shadow: var(--gi); }
+:root[data-cue] #p-days .meter .mgrp:not(.gone) .cell.entry:not(.mgrp:not(.gone) ~ .mgrp *) { outline: 2px solid var(--cue); outline-offset: -1px; box-shadow: var(--gi, none); }
+:root[data-cue] #p-days .meter .mgrp:not(.gone) .cell.entry:not(.mgrp:not(.gone) ~ .mgrp *):has(input:focus) { --gi: inset 0 0 0 2px var(--focus); }
 /* PTO-721 (Lief, 01/01/2027): on a first visit one box at a time glows, in the order the page is used (data-glow on the root, set by the script): Available, the days, the holiday set, the break shapes, PTO Boost.
-   The yellow outline of Available stays when its glow goes; the others have theirs only while they glow. A slow swell, never off; steady where the device asks for less motion. --gi keeps the focus line inside Available */
+   Each has the yellow outline only while it glows. A slow swell, never off; steady where the device asks for less motion. --gi keeps the focus line inside Available */
 :root { --glow: #FFC400; } :root[data-theme="dark"] { --glow: #FFD21F; }   /* brighter than --cue in light, where the gold reads as a shadow */
 @keyframes glow { from { box-shadow: var(--gi, 0 0 #0000), 0 0 4px 1px color-mix(in srgb, var(--glow) 55%, transparent); } to { box-shadow: var(--gi, 0 0 #0000), 0 0 8px 3px var(--glow); } }
 [data-glow="week"] #week, [data-glow="hpkg"] #hpkg, [data-glow="strat"] #au-strat, [data-glow="boost"] #sumpd:not(:focus-visible) { outline: 2px solid var(--cue); outline-offset: -1px; }
-:root[data-glow="days"] #p-days .meter .mgrp:not(.gone) .cell.entry:not(.mgrp:not(.gone) ~ .mgrp *), [data-glow="week"] #week, [data-glow="hpkg"] #hpkg, [data-glow="strat"] #au-strat, [data-glow="boost"] #sumpd { box-shadow: var(--gi, 0 0 #0000), 0 0 7px 2px var(--glow); animation: glow 1.4s ease-in-out infinite alternate; }
+:root[data-cue][data-glow="days"] #p-days .meter .mgrp:not(.gone) .cell.entry:not(.mgrp:not(.gone) ~ .mgrp *), [data-glow="week"] #week, [data-glow="hpkg"] #hpkg, [data-glow="strat"] #au-strat, [data-glow="boost"] #sumpd { box-shadow: var(--gi, 0 0 #0000), 0 0 7px 2px var(--glow); animation: glow 1.4s ease-in-out infinite alternate; }
 @media (prefers-reduced-motion: reduce) { [data-glow] * { animation: none !important; } }
 .strip > .panel:not(#p-days):is(:hover, :has(:focus-visible)) { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }   /* PTO-551 (Lief, chat 107): the outline follows the pointer and leaves with it; keyboard focus inside shows it too (:focus-within kept it after a click until v2.1.s) */
 @media screen and (min-width: 901px) {
