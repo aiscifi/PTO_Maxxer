@@ -121,6 +121,8 @@ module.exports = [
   ["cals-pane", "c", [...two, shared, () => goPane("max")]],
   ["cals-pane-rest", "c", [...two, () => goPane("max")]],
   ["cals-kept", "c", [...two, () => { AMOFF.add(1); SCN.list[1].name = "Shared Plan"; refreshYear(); goPane("max"); }]],   // a friend's plan, which Auto Maxxer leaves
+  ["cals-cards", "c", [...two, () => goPane("max"), () => { document.querySelector("#shr .bk.auto .bkd button").click(); }, "#ltabs [data-t=\"max\"]"]],   // PTO-718
+  ["cals-cards-years", "c", [years(2), ...two, () => goPane("max")]],
   ["cals-varies", "c", [...two, () => { scnShow(0); S.auto.w = [5, 6]; S.auto.n[2027] = 4; renderAuto(); scnKeep(); scnFlip(1); }]],
   ["cals-legend", "c", [...two, shared, "#key-b"]],
   ["cals-none", "c", [() => scnFlip(1), shared, () => goPane("max")]],

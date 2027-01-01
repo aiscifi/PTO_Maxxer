@@ -1017,3 +1017,5 @@ typed reminder, or an event or US holiday at `T_REM`; `remEvs(i)`, `remAny(i)`, 
 ## Share (v2.2.46)
 
 PTO-036: `shareLink` writes a plan link, `shareRead` reads one, `shareShow`, `shareLeave` and `shareTo` show, leave and keep it; `SHV` is not null while a shared plan is on screen, and `rngKeep`, `scnKeep` and `scnWrite` then store nothing. `node tools/tests/share.js` (half a minute) checks the round trip, names left out, that viewing stores nothing, and damaged and hostile links: run it by hand when Share, `snapshot` or `scnApply` changes. `shareTo` enters Compare through `CMPAT` and adds the Cal to `AMOFF`. CSS classes are `.sv*`; `.sh*` are Compare's. The link's format `v: 1` is read for as long as links live.
+- **PTO-718 (a trial, in two commits that revert one by one: the filter, then the cards).** `pcList(Ds)` gives the cards of the Cals that are on: each is a copy of what `renderSugs` draws for that Cal, kept in `PCC` until its plan, the years or the filters change.
+  `pcDo` finds the card a copy came from, with its Cal on the page (`eachCal`), and clicks the same button. `body.mcl`: the cards show, not the shared breaks.
