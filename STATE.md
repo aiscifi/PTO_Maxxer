@@ -10,12 +10,11 @@ coordinator's, not his:
 
 1. PTO-646: Blackout lines that are worked.
 2. PTO-642: the fixes from the hover text review.
-3. PTO-607 with PTO-605: shared breaks of several Cals, on the branch `pto-607-v2`; its concept is approved, and it joins the page only
-   after his UI/UX review.
+3. PTO-653 with PTO-605 and PTO-607 (Compare): built for his review on the preview; not deployed.
+4. PTO-036: Share, on the branch `pto-036-share`.
 
 ## Held on his word
 
-- PTO-607 and PTO-605 (shared breaks, Auto Maxxer for several Cals): no build or merge until his comments arrive (12/29/2026).
 - Chat 101 of the original project: paused until he says go, which depends on progress here.
 - Promotion (2.4P posts, press, notes): the site is not ready for general promotion. The tagline is approved.
 - PTO-356 to 360 (monetization) wait for 3.0.
