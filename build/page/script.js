@@ -830,11 +830,11 @@ function mandClick(k, ev) {
   if (on && !armed && mandChanged(k)) { b.dataset.arm = 1; b.setAttribute("aria-label", `Confirm removing the ${MNAME[k]} breaks and your changes to them`); b.t = setTimeout(disarmMand, 6000); return; }
   // PTO-411 (Lief, chats 87 and 88): the pills are one of a kind. A press on another pill takes this set's rows out and keeps them as they
   // stand (S.mand.kept), so a press back brings the user's own dates; a confirmed clear forgets them.
-  const kept = S.mand.kept, lvOff = () => { SXD.lv = false; if (SXD.name.trim() === LEAVE) SXD.name = ""; };
+  const kept = S.mand.kept, lvOff = () => { SXD.lv = false; if (SXD.name.trim() === LEAVE) SXD.name = ""; if (sxBlank()) SXD.open = false; };
   if (on) { S.mand.list = S.mand.list.filter(r => r.t !== k); if (k === "leave") lvOff(); }
   else { for (const o of MSETS) if (o !== k && S.mand.list.some(r => r.t === o)) kept[o] = S.mand.list.filter(r => r.t === o);
     lvOff(); S.mand.list = [...S.mand.list.filter(r => !r.t), ...(kept[k] || mandPreset(k))].slice(0, MAND_MAX);
-    if (k === "leave") { SXD.lv = true; SXD.name = LEAVE; SXD.w = false; sxFocus = SXD.a ? "bo-b" : "bo-a"; } }
+    if (k === "leave" && !kept[k]) { Object.assign(SXD, { open: true, lv: true, name: LEAVE, w: false }); sxFocus = SXD.a ? "bo-b" : "bo-a"; } }   // it has no dates to fill in, so its entry opens (PTO-711)
   delete kept[k];
   schedChanged();
 }
@@ -842,10 +842,11 @@ const MAND_MAX = 24;
 // ---------- PTO-338 (Lief, chat 76): Blackout Dates (Special PTO, PTO-149, until v1.0.a) ----------
 // One list, drawn by renderPre. A row is a break that is already set: its name, first day, last day, whether the user works, and an x.
 // A row is a leave or a shutdown, or dates that are worked (S.mand.list, PTO-012, PTO-646). A run of pre-approved days (PRE, PTO-132; its
-// name is PRENAME) is listed too, from a plan of v2.2.d or before; none can be added. The last row is the entry row (SXD, in
-// memory only): Enter, or its button, adds it and leaves a new empty row.
-const SXD = { name: "", a: "", b: "", w: false, lv: false };
-let sxFocus = "";
+// name is PRENAME) is listed too, from a plan of v2.2.d or before; none can be added. PTO-711 (Lief, 12/31/2026: a second entry that "just sits there and waits
+// isn't satisfying"): Add Blackout stands under the rows and opens a new entry in its place (SXD, in memory only); Enter or Add keeps it, its x or Escape drops it, and the button is back.
+const SXD = { name: "", a: "", b: "", w: false, lv: false, open: false };
+const SXNONE = { name: "", a: "", b: "", w: false, lv: false, open: false }, sxBlank = () => !SXD.a.trim() && !SXD.b.trim() && ["", LEAVE].includes(SXD.name.trim());
+let sxFocus = "", sxKey = true;   // sxKey: the control to focus was pressed by the keyboard, so it shows its outline; after a mouse it does not
 function renderMand() { for (const k of MSETS) $("mp-" + k).setAttribute("aria-pressed", mandOn(k)); }
 const LEAVE = "Leave";
 const LOPEN = new Set();   // PTO-290: the Employer Holidays year folds open
@@ -4027,7 +4028,7 @@ function renderPre() { const bo = S.mand.list.length > 0 || PRE.size > 0; foldSa
   // reads Off Work or At Work, and a press steps it to the other. A line saved with PTO on before v2.2.e keeps its days in PRE and on the balance: its button says how many (n), and a press gives them back.
   const kind = (w, what, set, n) => { const b = document.createElement("button"), at = n ? `${n} PTO` : w ? "At Work" : "Off Work"; b.type = "button"; b.className = "mkind" + (n ? " pre" : w ? " wrk" : ""); b.textContent = at;
     b.title = n ? `${plural(n, "PTO day")} on your balance, from an earlier version. Click to give them back` : w ? "You work on these dates, with no PTO allowed. Click for Off Work" : "You are off, at no cost in PTO. Click for At Work";
-    b.setAttribute("aria-label", `${what}: ${at}. Change to ${n || w ? "Off Work" : "At Work"}`); b.addEventListener("click", () => set(!n && !w)); return b; };
+    b.setAttribute("aria-label", `${what}: ${at}. Change to ${n || w ? "Off Work" : "At Work"}`); b.addEventListener("click", ev => { sxKey = !ev.detail; set(!n && !w); }); return b; };
   const wName = (n, w) => w && n === "Break" ? "Blackout" : !w && n === "Blackout" ? "Break" : n;   // a row with no name of its own
   const bad = (inp, m) => { inp.setAttribute("aria-invalid", "true"); preErr(m); };
   for (const x of rows) {
@@ -4046,7 +4047,7 @@ function renderPre() { const bo = S.mand.list.length > 0 || PRE.size > 0; foldSa
       const toMand = w => { if (S.mand.list.length >= MAND_MAX) return preErr(`${MAND_MAX} lines at most.`);
         const name = wName((PRENAME.get(r.a) || "Break").slice(0, 24), w); PRENAME.delete(r.a); r.days.forEach(k => PRE.delete(k));
         S.mand.list.push({ name, a: isoOf(r.a), b: isoOf(r.b), ...(w ? { w } : {}) }); preErr(`${plural(r.days.length, "PTO day")} back on your balance.`, true); sxFocus = at; schedChanged(); };   // the balance never changes without a word
-      del.addEventListener("click", () => { r.days.forEach(k => PRE.delete(k)); preErr(""); ptoChanged(); });
+      del.addEventListener("click", ev => { r.days.forEach(k => PRE.delete(k)); preErr(""); sxFocus = "bo-new"; sxKey = !ev.detail; ptoChanged(); });
       K = kind(false, x.name, toMand, r.days.length);
     } else {
       nm.addEventListener("change", () => { r.name = nm.value.trim() || wName("Break", r.w); schedChanged(); });
@@ -4054,34 +4055,40 @@ function renderPre() { const bo = S.mand.list.length > 0 || PRE.size > 0; foldSa
         const iso = v ? mandParse(v) : "", o = key === "a" ? "b" : "a", oi = key === "a" ? B : A, ov = oi.value.trim(), oiso = ov ? mandParse(ov) : "", held = oiso === null ? r[o] : oiso, other = mandIdx(held), me = iso ? mandIdx(iso) : null;   // PTO-462: the other day as it stands in its field, so a break moved later, first day first, is taken once both are typed
         if (iso === null) return bad(inp, "Enter a date as mm/dd/yy."); if (me !== null && other !== null && (key === "a" ? me > other : me < other)) return bad(inp, "The first day must be on or before the last day.");
         r[key] = iso; r[o] = held; preErr(""); schedChanged(); });
-      del.addEventListener("click", () => { S.mand.list.splice(S.mand.list.indexOf(r), 1); preErr(""); schedChanged(); });
+      del.addEventListener("click", ev => { S.mand.list.splice(S.mand.list.indexOf(r), 1); preErr(""); sxFocus = "bo-new"; sxKey = !ev.detail; schedChanged(); });
       K = kind(!!r.w, x.name, w => { if (w) r.w = true; else delete r.w; r.name = wName(r.name, w); preErr(""); sxFocus = at; schedChanged(); });
     }
-    K.id = at; row.append(nm, A, B, K, del); el.appendChild(row);
+    K.id = at; row.append(nm, del, A, B, K); el.appendChild(row);
   }
-  // The entry row. What is typed is kept in SXD across redraws; nothing is added until Enter or the button.
-  { const row = document.createElement("div"); row.className = "mrow new" + (SXD.w ? " wrk" : "");
-    const nm = field("mname", "Name of a new break", SXD.name, "New Blackout Name"), A = field("mdate", "First day of a new break, mm/dd/yy", SXD.a), B = field("mdate", "Last day of a new break, mm/dd/yy, or empty for one day", SXD.b);
-    const go = document.createElement("button"); go.type = "button"; go.className = "mgo"; go.textContent = "Add"; go.setAttribute("aria-label", "Add this break");   // PTO-646 (Lief, 12/30/2026): the Enter symbol is gone; Add stands in its place, greyed until a first day is typed, for a mouse and for a phone, whose number pad has no Enter
+  // Add Blackout, or the new entry it opened. What is typed is kept in SXD across redraws; nothing is added until Enter or Add.
+  if (!SXD.open) { const b = document.createElement("button"); b.type = "button"; b.id = "bo-new"; b.className = "mnew"; b.textContent = "+ Add Blackout"; b.setAttribute("aria-label", "Add Blackout"); b.title = "Opens a new entry: a name, its dates, and Off Work or At Work";
+    b.addEventListener("click", () => { if (S.mand.list.length >= MAND_MAX) return preErr(`${MAND_MAX} lines at most.`); preErr(""); SXD.open = true; if (!SXD.name && mandOn("leave")) { SXD.lv = true; SXD.name = LEAVE; } sxFocus = SXD.lv ? "bo-a" : "bo-name"; renderPre(); });
+    el.appendChild(b); }
+  else { const row = document.createElement("div"); row.className = "mrow new"; row.setAttribute("role", "group"); row.setAttribute("aria-label", "New Blackout");
+    const nm = field("mname", "Name of a new break", SXD.name, "Name (optional)"), A = field("mdate", "First day of a new break, mm/dd/yy", SXD.a), B = field("mdate", "Last day of a new break, mm/dd/yy, or empty for one day", SXD.b);
+    const go = document.createElement("button"), x = document.createElement("button"); go.type = x.type = "button"; go.className = "mgo"; go.textContent = "Add"; go.setAttribute("aria-label", "Add this break");   // a button as well as Enter: a phone's number pad has no Enter (PTO-646)
+    x.className = "mdel"; x.textContent = "\u00d7"; x.title = "Close without adding"; x.setAttribute("aria-label", "Close without adding");
     const ready = () => { go.disabled = !SXD.a.trim(); go.title = go.disabled ? "Type a first day. One day needs no last day" : "Or press Enter"; }; ready();
-    nm.id = "bo-name"; A.id = "bo-a"; B.id = "bo-b"; go.id = "bo-go";
-    const add = () => { const va = A.value.trim(), vb = B.value.trim(), name = nm.value.trim(); if (!va && !vb) return;
+    nm.id = "bo-name"; A.id = "bo-a"; B.id = "bo-b"; go.id = "bo-go"; x.id = "bo-x";
+    const shut = key => { Object.assign(SXD, SXNONE); preErr(""); sxFocus = "bo-new"; sxKey = key; renderPre(); };
+    const add = key => { const va = A.value.trim(), vb = B.value.trim(), name = nm.value.trim(); if (!va && !vb) return;
       const a = mandParse(va), b = vb ? mandParse(vb) : a, fail = (m, f) => bad(f === "b" ? B : A, m);
       for (const i of [A, B]) i.removeAttribute("aria-invalid");
-      let first;
-      { if (!a) return fail("Enter the first day as mm/dd/yy.", "a"); if (!b) return fail("Enter the last day as mm/dd/yy, or leave it empty for a single day.", "b");
-        if (mandIdx(b) < mandIdx(a)) return fail("The last day is before the first.", "b"); if (mandIdx(a) < floorI()) return fail(before(), "a");
-        if (S.mand.list.length >= MAND_MAX) return fail(`${MAND_MAX} lines at most.`, "a");
-        S.mand.list.push({ name: name || wName("Break", SXD.w), a, b, ...(SXD.lv ? { t: "leave" } : {}), ...(SXD.w ? { w: true } : {}) }); first = mandIdx(a); }
-      SXD.name = SXD.lv ? LEAVE : ""; SXD.a = SXD.b = ""; SXD.w = false; sxFocus = "bo-name"; preErr("");
+      if (!a) return fail("Enter the first day as mm/dd/yy.", "a"); if (!b) return fail("Enter the last day as mm/dd/yy, or leave it empty for a single day.", "b");
+      if (mandIdx(b) < mandIdx(a)) return fail("The last day is before the first.", "b"); if (mandIdx(a) < floorI()) return fail(before(), "a");
+      if (S.mand.list.length >= MAND_MAX) return fail(`${MAND_MAX} lines at most.`, "a");
+      S.mand.list.push({ name: name || wName("Break", SXD.w), a, b, ...(SXD.lv ? { t: "leave" } : {}), ...(SXD.w ? { w: true } : {}) }); const first = mandIdx(a);
+      Object.assign(SXD, SXNONE); sxFocus = "bo-new"; sxKey = key; preErr("");
       schedChanged();
       if (CELLS.get(first)) see(CELLS.get(first), { block: "center", behavior: "smooth" }); };
     for (const [k, i] of [["name", nm], ["a", A], ["b", B]]) { i.addEventListener("input", () => { SXD[k] = i.value; ready(); if ($("pre-err").textContent) { preErr(""); for (const j of [A, B]) j.removeAttribute("aria-invalid"); } });
-      i.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); add(); } }); }
-    go.addEventListener("click", add);
+      i.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); add(true); } }); }
+    row.addEventListener("keydown", e => { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); shut(true); } });   // the entry first, then the fold
+    go.addEventListener("click", ev => add(!ev.detail)); x.addEventListener("click", ev => shut(!ev.detail));
     const K = kind(SXD.w, "A new break", w => { SXD.w = w; sxFocus = "bo-kind"; renderPre(); }); K.id = "bo-kind";
-    row.append(nm, A, B, K, go); el.appendChild(row); }
-  if (sxFocus) { const f = $(sxFocus); sxFocus = ""; if (f && f.offsetParent !== null) f.focus({ preventScroll: true }); }
+    row.append(nm, x, A, B, K, go); el.appendChild(row); }
+  if (sxFocus) { const f = $(sxFocus), key = sxKey; sxFocus = ""; sxKey = true; if (f && f.offsetParent !== null) { if (!key) { f.classList.add("byp"); for (const e of ["keydown", "blur"]) f.addEventListener(e, () => f.classList.remove("byp"), { once: true }); }
+    f.focus({ preventScroll: true }); (f.closest(".mrow") || f).scrollIntoView({ block: "nearest" }); } }
 }
 
 // ---------- wiring ----------
@@ -4172,7 +4179,7 @@ function scnApply(d) {   // the state alone, nothing drawn: tlPlans reads the ot
   // PTO-338: a row with neither day is dropped (the blank row of v1.0.a and before); in a file of that time a Teacher or Manufacturer list was all the pill's
   const pills = ["teacher", "manu"], mrows = arr(md.list).filter(r => r && typeof r === "object"), old = pills.includes(md.k) && !mrows.some(r => pills.includes(r.t)) ? md.k : null;
   const mread = (l, tag) => l.slice(0, MAND_MAX).map(r => { const t = tag(r); return { name: String(r.name || "Break").slice(0, 24), a: day(r.a), b: day(r.b), ...(t ? { t } : {}), ...(r.w === true ? { w: true } : {}) }; }).filter(r => r.a || r.b);
-  S.mand = { k: null, list: mread(mrows, r => MSETS.includes(r.t) ? r.t : old), kept: {} }; SXD.lv = false;
+  S.mand = { k: null, list: mread(mrows, r => MSETS.includes(r.t) ? r.t : old), kept: {} }; SXD.lv = false; if (sxBlank()) Object.assign(SXD, SXNONE);
   for (const k of MSETS) { const l = mread(arr(obj(md.kept)[k]).filter(r => r && typeof r === "object"), () => k); if (l.length && !S.mand.list.some(r => r.t === k)) S.mand.kept[k] = l; }   // PTO-411
   mandNorm();
   mandBuild();
@@ -4463,7 +4470,7 @@ document.addEventListener("click", disarmMand);
 // PTO-639 (Lief, 12/28/2026): Your Schedule's Reset clears its submenus too: Shifts, Blackout (its pre-approved PTO, and rows begun but not added) and Reminders, each with the PTO on its day (E8)
 askReset("sdef", "Your Schedule, with its Shifts, Blackout and Reminders", () => { for (const p of [...PERS]) { for (const [i] of p.ev) persLet(p, i); unplace(p); } PERS.length = 0;
   $("pers-date").value = $("pers-name").value = $("pers-err").textContent = ""; $("pers-date").removeAttribute("aria-invalid");
-  S.mand = { k: null, list: [], kept: {} }; Object.assign(SXD, { name: "", a: "", b: "", w: false, lv: false }); PRE.clear(); PRENAME.clear(); preErr(""); schedDefault(); filtersChanged(); scnKeep(); });
+  S.mand = { k: null, list: [], kept: {} }; Object.assign(SXD, SXNONE); PRE.clear(); PRENAME.clear(); preErr(""); schedDefault(); filtersChanged(); scnKeep(); });
 // PTO-288 (Lief, chat 63): PTO Days Reset, the Your Schedule Reset's look and behavior: Days and Carryover (and a starting date's two figures) back to
 // "not entered", Accrual Mode Off, the pay cycle and first payday as the page opens. The starting date itself is Calendar View's.
 // PTO-306 (Lief, chat 66): PTO Days and PTO Accruals have no Reset (PTO-288 drew one; PTO-303 split it in two).

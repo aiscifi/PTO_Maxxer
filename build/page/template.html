@@ -742,11 +742,16 @@ body.mo2 #year { grid-template-columns: repeat(auto-fill, minmax(min(100%, max(v
 /* PTO-095: accrual (the Accruals fold in PTO Days since PTO-281), and paydays on the calendar */
 /* PTO-020, PTO-132: the Starting Date panel, and the balance on that date in PTO Days */
 /* PTO-338 (Lief, chat 76): Blackout Dates (Special PTO until v1.0.a). A line a break: name, first day, last day, Off Work or At Work, x */
-.mlist { margin-top: 4px; } .mlist .mrow { flex-wrap: wrap; row-gap: 4px; margin-top: 10px; } .mlist .mrow .mname { flex: 1 0 100%; }   /* PTO-473 (Lief, chat 96): the name has a line of its own, its dates under it */
-.mlist .mrow { border: 1px solid var(--leave); border-radius: var(--r); padding: 6px; }   /* PTO-473 (Lief, chat 96): an outline holds a break's fields together (a line at the left until v2.0.54) */ .mlist .mrow.pre { border-color: var(--pre); } .mlist .mrow.wrk { border-style: dashed; }
-.mlist .mkind { flex: 1 1 0; min-width: 0; box-sizing: border-box; height: 28px; padding: 0; border: 1px solid var(--leave); border-radius: var(--r); background: color-mix(in srgb, var(--leave) 30%, var(--surface)); color: var(--ink); font: 600 12px/1 var(--f-body); white-space: nowrap; cursor: pointer; } .mlist .mkind.wrk { border-style: dashed; background: var(--surface); } .mlist .mkind.pre { border-color: var(--pre); background: color-mix(in srgb, var(--pre) 38%, var(--surface)); } .mlist .mkind:hover { border-color: var(--ink); }   /* PTO-646: Off Work or At Work, in the day's look on the calendar: filled is off, dashed is worked */
+.mlist { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+/* PTO-711 (Lief, 12/31/2026): an entry is two rows in one outline (PTO-473): its name with x at the top right, then its dates and Off Work or At Work. 6px between any two, and each focus outline
+   stands inside its own control, so it touches nothing beside it; after a mouse there is none (.byp). A new entry has a gray outline, a saved one Blackout's. */
+.mlist .mrow { display: grid; grid-template-columns: calc(8ch + 8px) calc(8ch + 8px) minmax(0, 1fr) 28px; gap: 6px; margin: 0; padding: 6px; border: 1px solid var(--leave); border-radius: var(--r); font-size: 12px; } .mlist .mrow.pre { border-color: var(--pre); } .mlist .mrow.wrk { border-style: dashed; } .mlist .mrow.new { border-color: var(--field); }
+.mlist .mrow .mname { grid-column: 1 / 4; } .mlist .mrow .mkind { grid-column: 3 / 5; } .mlist .mrow .mgo { grid-column: 1 / -1; }
+.mlist .mkind { min-width: 0; box-sizing: border-box; height: 28px; padding: 0; border: 1px solid var(--leave); border-radius: var(--r); background: color-mix(in srgb, var(--leave) 30%, var(--surface)); color: var(--ink); font: 600 12px/1 var(--f-body); white-space: nowrap; cursor: pointer; } .mlist .mkind.wrk { border-style: dashed; background: var(--surface); } .mlist .mkind.pre { border-color: var(--pre); background: color-mix(in srgb, var(--pre) 38%, var(--surface)); } .mlist .mkind:hover { border-color: var(--ink); }   /* PTO-646: Off Work or At Work, in the day's look on the calendar: filled is off, dashed is worked */
 #pre-err.note { color: var(--ink); }
-.mlist .mdel { flex: none; width: 26px; padding: 2px 0; text-align: center; } .mlist .mgo { flex: none; width: 26px; padding: 0; border: 0; background: none; font: 700 12px/28px var(--f-body); color: var(--focus); cursor: pointer; } .mlist .mgo:hover:not(:disabled) { text-decoration: underline; } .mlist .mgo:disabled { color: var(--muted); cursor: not-allowed; }
+.mlist .mdel { width: 28px; height: 28px; padding: 0; border-radius: var(--r); font-size: 17px; text-align: center; } .mlist .mdel:hover { background: var(--pick); color: var(--ink); }
+.mlist :is(.mgo, .mnew) { height: 28px; padding: 0 10px; border: 1px solid var(--field); border-radius: var(--r); background: var(--surface); color: var(--focus); font: 700 12px/1 var(--f-body); cursor: pointer; } .mlist :is(.mgo, .mnew):hover:not(:disabled) { background: var(--pick); color: var(--ink); } .mlist .mgo:disabled { border-color: var(--line); color: var(--muted); cursor: not-allowed; }
+.mlist :is(input, button):focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; } .mlist .byp:focus-visible { outline: none; }
 /* PTO-050 (Lief, chat 88): a part day: the pre-approved day's mark in the PTO ink, its hours where PTO reads; and its row in PTO Maxxer */
 .lg.part, .day.part { background: color-mix(in srgb, var(--pto) 16%, var(--surface)); border: 2px solid var(--pto); --bw: 2px; } .day.part .n { color: var(--ink); }
 .day.part::after { content: attr(data-h); position: absolute; right: 3px; top: 3px; font-family: var(--f-data); font-size: 9px; font-weight: 700; color: var(--ink); }
@@ -868,10 +873,11 @@ body.basic .ths { display: none; }
 .aunt input[type=range] { -webkit-appearance: none; appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; background: none; cursor: inherit; outline: none; }
 .aunt input[type=range]::-webkit-slider-runnable-track { height: var(--auh); background: none; } .aunt input[type=range]::-moz-range-track { height: var(--auh); background: none; }
 .aunt input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: var(--auh); border: 0; background: none; box-shadow: none; } .aunt input[type=range]::-moz-range-thumb { width: 22px; height: var(--auh); border: 0; background: none; box-shadow: none; }
-.sugfold > summary[hidden] { display: none; } .sugfold > .sugs { margin-top: 6px; } @media screen and (min-width: 901px) { .sugfold > summary[hidden] ~ .sugs { margin-top: 0; } }   /* PTO-626: the first card as far under the pane's top as the Events search */
-/* PTO-315 (Lief, chat 68): the year dividers of PTO Maxxer in the calendar year break's color and data font (.yrule), at 18px and a 3px rule */
-.sugfold > .divlab { font-family: var(--f-data); font-size: 18px; font-weight: 800; letter-spacing: .1em; color: var(--c-legal); }
-.sugfold > .divlab::before, .sugfold > .divlab::after { border-top: 3px solid var(--c-legal); border-radius: 2px; }
+.sugfold > summary[hidden] { display: none; } .sugfold > .sugs { margin-top: 10px; } @media screen and (min-width: 901px) { .sugfold > summary[hidden] ~ .sugs { margin-top: 0; } }   /* PTO-626: the first card as far under the pane's top as the Events search */
+/* PTO-315, PTO-712 (Lief, 12/31/2026: larger, and "Color it Yellow for good visibility"): the Planner's year dividers, in the data font at 26px with a 5px rule (18px, 3px and the holiday blue until v2.2.40). --yrc: yellow on a dark page; a deep gold on a light one, where yellow cannot be read */
+:root { --yrc: #946F00; } :root[data-theme="dark"] { --yrc: #FFD21F; } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --yrc: #FFD21F; } }
+.sugfold > .divlab { font-family: var(--f-data); font-size: 26px; font-weight: 800; letter-spacing: .1em; line-height: 1.2; color: var(--yrc); }
+.sugfold > .divlab::before, .sugfold > .divlab::after { border-top: 5px solid var(--yrc); border-radius: 3px; }
 .sugfold:not([open]) > .divlab { color: var(--muted); } .sugfold:not([open]) > .divlab::before, .sugfold:not([open]) > .divlab::after { border-top-color: var(--line); }
 .pchip { display: none; position: absolute; left: 0; right: 0; top: 17px; font: 600 10.5px/13px var(--f-body); font-variant-numeric: tabular-nums; text-align: center; white-space: nowrap; background: color-mix(in srgb, var(--pto) 14%, var(--surface)); color: var(--ink); }
 .day.pay .pchip { display: block; }
@@ -1312,7 +1318,7 @@ body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.
 .strip .mgrp .cell { grid-row: 2; box-sizing: border-box; height: 28px; padding: 0; }
 .strip .mgrp .cell.entry { flex-direction: row; align-items: stretch; gap: 0; }
 .strip .mgrp .cell.entry input { flex: 1 1 0; width: auto; cursor: text; }
-.strip .mgrp .mh { grid-row: 3; align-self: start; margin-top: 1px; font-size: 11.5px; font-weight: 500; line-height: 15px; letter-spacing: 0; text-transform: none; }
+.strip .mgrp .mh { grid-row: 3; align-self: start; margin-top: 6px; /* PTO-710 (Lief, 12/31/2026): 1px until v2.2.40, where the focus outline met the words */ font-size: 11.5px; font-weight: 500; line-height: 15px; letter-spacing: 0; text-transform: none; }
 .mstep { flex: 0 0 18px; padding: 0; border: none; border-radius: var(--r); background: none; color: var(--muted);
   font-family: var(--f-body); font-size: 13px; font-weight: 700; line-height: 1; cursor: pointer; }
 .mstep:hover { color: var(--ink); background: var(--bg); } .mstep:disabled { opacity: .45; cursor: default; background: none; color: var(--muted); }
@@ -1447,7 +1453,7 @@ body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.
 #st-in, #en-in, #rn-in { width: calc(9ch + 12px); padding: 0 4px; text-align: center; }
 #pers-date { width: calc(5ch + 20px); padding-left: 8px; padding-right: 4px; } #pers-name { padding-left: 9px; padding-right: 9px; }
 
-.mlist .mrow .mname { padding-left: 7px; padding-right: 7px; } .mlist .mrow :is(.mdate, .mnum) { width: calc(8ch + 4px); padding-left: 0; padding-right: 0; }
+.mlist .mrow .mname { padding-left: 7px; padding-right: 7px; } .mlist .mrow .mdate { width: auto; padding-left: 0; padding-right: 0; }
 #p-special .mpills { margin-top: 2px; } #p-special .mlist { margin-top: 10px; } #p-pers .padd { margin-top: 2px; }
 /* PTO-406 (Lief, chat 87): the masthead's controls one height (38px, the icon pair's) and one outline (1px --field, radius --r): Country,
    Compare and the icon pair. Was 33px fields in --field at 4px beside 38px buttons in --line at 6px. */
@@ -1476,7 +1482,7 @@ body.basic:not(.multi) #yr-nm { display: none; } body.basic:not(.multi) .yr .tlh
 :root[data-pal] .day.sel:is(.pto, .legal) { --ring: inset 0 0 0 2px var(--surface), 0 0 0 2px var(--sel); }   /* a color theme's ring may be as dark as the day: a light line inside it */
 @media (max-width: 900px) { body.mon1 .day .pchip { top: 19px; } }   /* clear of the 15px figure */
 @media (pointer: coarse) { .win-x, .strip .stclr { min-width: 32px; min-height: 32px; } .strip .mgrp:not(.c4) .mstep { flex-basis: 24px; }
-  .strip .fs, #pro-c { position: relative; } :is(.strip .fs, #pro-c, .strip .calcp button)::before { content: ""; position: absolute; inset: -8px -6px; } .sdots button { min-width: 24px; min-height: 24px; } .strip .mlist .mdel { min-width: 28px; min-height: 28px; } 
+  .strip .fs, #pro-c { position: relative; } :is(.strip .fs, #pro-c, .strip .calcp button)::before { content: ""; position: absolute; inset: -8px -6px; } .sdots button { min-width: 24px; min-height: 24px; } 
   .plist :is(.pd, .pn, .x) { min-height: 28px; } .plist .x { min-width: 28px; } #detail .evs .stw, #tree .evs .stw { min-height: 25px; } }
 </style>
 </head>

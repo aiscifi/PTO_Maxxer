@@ -1000,3 +1000,5 @@ typed reminder, or an event or US holiday at `T_REM`; `remEvs(i)`, `remAny(i)`, 
 - **PTO-707.** Every day a state's offices close is tied to an event with the state's tag (`state_days_added.tsv`, tags on Election Day - President), Company Holidays rows and the Confederate days (dropped, Lief, chat 34) apart.
   The data pass checks it. A kept tick (`cal.sd`) is read by its date alone, since the event it is tied to can change.
 - **PTO-709.** `plKey`: what the search reads for places. A national event is found by a state's name only where State and Local lists it.
+- **PTO-711.** `SXD.open`: the new entry is drawn; `SXNONE` empties it, `sxBlank()` is one with nothing typed. `#bo-new` is Add Blackout, `#bo-x` the new entry's x; `#bo-name`, `#bo-a`, `#bo-b`, `#bo-kind` and `#bo-go` exist only while it is open.
+  `sxFocus` names the control to focus after a redraw, `sxKey` false after a mouse (class `byp`, no outline). Leave opens the entry, named Leave, unless it brings back breaks it kept.

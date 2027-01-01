@@ -58,6 +58,7 @@ module.exports = [
   ["filtered-none", "a", [() => { goPane("max", true); for (const k in PF.on) PF.on[k] = false; pfPaint(); }]],
   ["list-end", "a", [go("bal"), () => { goPane("max"); $("sugscroll").scrollTop = 1e5; }]],
   ["years-3", "a", [years(3), go("bal")]],
+  ["years-divider", "a", [years(3), () => { goPane("max", true); document.querySelector("#p-sug2028 > summary").scrollIntoView({ block: "center" }); }]],   // PTO-712: the Planner at a year's divider
   ["year-menu", "a", ["#rng-b"]],
   ["custom-range", "a", [() => { startSet("2027-07-01", null, null); }, open("pro-row")]],
   ["prorated", "a", [() => { startSet("2027-07-15", null, "2027-12-31"); document.getElementById("pro-c").click(); T.click(T.day("08/04/2027")); }]],   // PTO-622: Remaining marked as prorated
@@ -80,10 +81,11 @@ module.exports = [
   ["blackout-named", "*", [() => { S.mand.list = [{ name: "Family Trip", a: "2027-02-08", b: "2027-02-12" }, { name: "Plant Closed", a: "2027-03-01", b: "2027-03-03" }]; schedChanged(); T.click(T.day("03/04/2027")); }]],
   ["shifts", "a", [() => document.getElementById("p-sched").scrollIntoView({ inline: "start" }), open("oshift"), "#sp-980"]],
   ["blackout", "a", [() => document.getElementById("p-sched").scrollIntoView({ inline: "start" }), open("bof"), "#mp-teacher"]],
-  ["blackout-working", "a", [() => { S.mand.list = [{ name: "Year-End Close", a: "2027-01-11", b: "2027-01-22", w: true }, { name: "Plant Closed", a: "2027-02-08", b: "2027-02-10" }]; schedChanged(); document.getElementById("p-sched").scrollIntoView({ inline: "start" }); }, open("bof"), "#bo-kind"]],   // PTO-646: Off Work or At Work
+  ["blackout-working", "a", [() => { S.mand.list = [{ name: "Year-End Close", a: "2027-01-11", b: "2027-01-22", w: true }, { name: "Plant Closed", a: "2027-02-08", b: "2027-02-10" }]; schedChanged(); document.getElementById("p-sched").scrollIntoView({ inline: "start" }); }, open("bof"), "#bo-new", "#bo-kind"]],   // PTO-646: Off Work or At Work
   ["blackout-saved-pto", "a", [() => { T.pre(T.day("02/08/2027"), T.day("02/12/2027")); S.mand.list = [{ name: "Year-End Close", a: "2027-01-11", b: "2027-01-22", w: true }]; schedChanged(); document.getElementById("p-sched").scrollIntoView({ inline: "start" }); }, open("bof")]],   // PTO-646: a line saved with PTO on before v2.2.e
   ["blackout-saved-back", "a", [() => { T.pre(T.day("02/08/2027"), T.day("02/12/2027")); document.getElementById("p-sched").scrollIntoView({ inline: "start" }); }, open("bof"), () => document.querySelector("#mand-list .mkind").click()]],
-  ["blackout-add", "a", [() => document.getElementById("p-sched").scrollIntoView({ inline: "start" }), open("bof"), { type: ["#bo-a", "02/08/27"] }]],   // PTO-646: Add once a first day is typed
+  ["blackout-new", "a", [() => { S.mand.list = [{ name: "Surgery", a: "2027-07-05", b: "2027-10-01" }]; schedChanged(); document.getElementById("p-sched").scrollIntoView({ inline: "start" }); }, open("bof"), "#bo-new"]],   // PTO-711: a new entry, open under a saved one
+  ["blackout-add", "a", [() => document.getElementById("p-sched").scrollIntoView({ inline: "start" }), open("bof"), "#bo-new", { type: ["#bo-a", "02/08/27"] }]],   // PTO-646: Add once a first day is typed
   ["blackout-entry", "a", [() => document.getElementById("p-sched").scrollIntoView({ inline: "start" }), open("bof")]],
   ["blackout-working-legend", "*", [() => { S.mand.list = [{ name: "Year-End Close", a: "2027-01-11", b: "2027-01-22", w: true }, { name: "Plant Closed", a: "2027-02-08", b: "2027-02-10" }]; schedChanged(); T.remind(T.day("01/13/2027"), "Birthday"); }, go("bal"), "#key-b"]],
   ["blackout-working-timeline", "a", [() => { S.mand.list = [{ name: "Year-End Close", a: "2027-01-11", b: "2027-01-22", w: true }, { name: "Plant Closed", a: "2027-02-08", b: "2027-02-10" }]; schedChanged(); }, go("bal"), "#vw-tl", "#tl-in"]],
