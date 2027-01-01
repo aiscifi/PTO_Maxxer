@@ -1003,3 +1003,4 @@ typed reminder, or an event or US holiday at `T_REM`; `remEvs(i)`, `remAny(i)`, 
 - **PTO-711.** `SXD.open`: the new entry is drawn; `SXNONE` empties it, `sxBlank()` is one with nothing typed. `#bo-new` is Add Blackout, `#bo-x` the new entry's x; `#bo-name`, `#bo-a`, `#bo-b`, `#bo-kind` and `#bo-go` exist only while it is open.
   `sxFocus` names the control to focus after a redraw, `sxKey` false after a mouse (class `byp`, no outline). Leave opens the entry, named Leave, unless it brings back breaks it kept.
 - **PTO-713.** `scnMulti` sets `.cue` on `#p-days` (every `SCN.list` entry's `data` is null). **PTO-711.** `LEAVE` is "Personal Leave"; rows saved as "Leave" keep that name, and `blkName` treats both as no name of the user's.
+- **PTO-715, PTO-716.** `pfLine`: a Blackout line counts by `dayOff` (`offBy` takes the test), not `isOff`, which leaves out MANDLONG; class `ow` is an Off Work line. **PTO-717.** `rallSay()`, painted by `paintMode`.
