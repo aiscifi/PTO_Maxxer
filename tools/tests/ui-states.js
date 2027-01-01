@@ -11,7 +11,7 @@ const four = [go("bal"), () => scnShow(1), go("long"), () => { scnShow(2); T.wee
 module.exports = [
   ["empty", "*", []],
   ["planned", "*", [go("bal")]],
-  // PTO-721: a first visit's glow, a box at a time; "empty" shows it on Available
+  // PTO-721: a first visit's glow, a box at a time; "empty" shows it on Available, with the yellow outline that the first input ends
   ["glow-typed", "b", [() => document.querySelector('.mgrp:not(.gone) [id^="mcg"] input').focus()]],
   ["glow-week", "*", ['.mgrp:not(.gone) [id^="mcg"] .up']],
   ["glow-hpkg", "*", ["#week button >> nth=0"]],
