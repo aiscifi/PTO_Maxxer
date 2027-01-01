@@ -1023,7 +1023,7 @@ const calTop = () => ST !== null ? startShow() : NARROW.matches && !YRON && !TLO
 // tab slides the row to its pane; a swipe that settles on a pane selects its tab. From 901px Calendar is hidden and the pane shows one group.
 const PANES = ["max", "cal", "events"];   // PTO-388 (Lief, chat 84): Planner, Calendar, Events (Advanced last until PTO-466)
 let goPane = () => {};
-{ const LEFT = $("lpane"), TABS = [...$("ltabs").children], FIRST = {}, top = {}, DESK = document.querySelector(".desk");
+{ const LEFT = $("lpane"), TABS = [...$("ltabs").querySelectorAll("[role=tab]")], FIRST = {}, top = {}, DESK = document.querySelector(".desk");
   let aim = null, aimT = 0, raf = 0;
   const at = t => LEFT.querySelector(`.pane[data-p="${t}"]`) || LEFT;   // from 901px the tab's pane scrolls, under the tabs' own box (PTO-626)
   const setTab = (t, focus) => {
@@ -1032,7 +1032,7 @@ let goPane = () => {};
     top[from] = at(from).scrollTop; LEFT.dataset.tab = t;
     TABS.forEach(b => { const on = b.dataset.t === t; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
     if (FIRST[t]) { $(FIRST[t]).open = true; delete FIRST[t]; }
-    pfShut(); pfTab(); fixTops(); if (!NARROW.matches) at(t).scrollTop = top[t] || 0;   // on a phone each pane keeps its own place
+    pfShut(); pcalShut(); pfTab(); fixTops(); if (!NARROW.matches) at(t).scrollTop = top[t] || 0;   // on a phone each pane keeps its own place
   };
   const slide = (t, smooth) => { const x = PANES.indexOf(t); if (x < 0 || Math.abs(DESK.scrollLeft - x * DESK.clientWidth) < 2) return;
     aim = t; clearTimeout(aimT); aimT = setTimeout(() => { aim = null; }, 900);
@@ -1648,7 +1648,7 @@ function shOffers(MP) { const y0 = Math.max(floorI(), ...MP.map(D => D.y0)), y1 
 const shSplit = (MP, a, b) => { const o = []; let n = 0; for (let i = a; i <= b; i++) if (shOff(MP, i)) n++; else { o.push(n); n = 0; } o.push(n); return o; };
 const shName = (MP, x) => { const h = [...new Set(range(x.a, x.b).map(i => bankAt(i)).filter(Boolean).map(b => holShort(BANK_BY_ID[b.of].name)))]; return (h.length && h.length < 3 ? h.join(" + ") : monthSpan(x)); };
 // The left pane while several Cals are on, in the Planner's place: the shared breaks. Ds null: one Cal, so none of it
-function paintMany(Ds) { const h = $("shr"); SHDS = Ds; if (!Ds) { if (!h.hidden) { h.hidden = true; h.replaceChildren(); } return; }
+function paintMany(Ds) { const h = $("shr"); SHDS = Ds; pcalTidy(); if (!Ds) { if (!h.hidden) { h.hidden = true; h.replaceChildren(); } return; }
   const f = h.contains(document.activeElement) ? document.activeElement.dataset.fk : null, top = h.scrollTop, b = document.createElement("button"); b.type = "button"; b.className = "shb"; b.dataset.fk = "sh"; b.textContent = SHON ? "Hide Shared Breaks" : "Find Shared Breaks"; b.setAttribute("aria-pressed", SHON); b.title = SHON ? "Show each Cal\u2019s own breaks again" : "Show the days off these Cals have in common, and the breaks within reach";
   b.addEventListener("click", () => { SHON = !SHON; HLB = null; if (!SHON) $("shr").scrollTop = 0; if (TLON) { tlCand(); paintMany(SHDS); } else refreshYear(); });
   document.body.classList.toggle("mcl", !SHON); const L = SHON ? null : pcList(Ds), kept = Ds.filter(D => amKept(D.k)).map(D => D.name), say = document.createElement("p"); say.className = "note"; say.textContent = `Auto Maxxer leaves ${andList(kept)} as ${kept.length > 1 ? "they" : "it"} came.`; h.replaceChildren(b, ...(kept.length ? [say] : []), ...(SHON ? shCards(Ds) : L)); if (L) ttlFit(); h.hidden = false; h.scrollTop = top; if (f) (h.querySelector(`[data-fk="${f}"]`) || h.querySelector('[data-fk="sh"]')).focus({ preventScroll: true }); autoMany(); }
@@ -1662,10 +1662,23 @@ function pcList(Ds) { const key = k => [scnName(k), ...YF.sug, floorI(), EN, TLO
   if (miss.length) { const d = snapshot(), on = { ...PF.on }, { had, view, lines, rems } = PF, keep = () => { Object.assign(PF.on, on); Object.assign(PF, { had: null, view: "", rems: rems || new Set() }); }, far = miss.filter(k => k !== SCN.cur);
     try { for (const k of far) { tlSettle(SCN.list[k].data); keep(); PCC.set(k, { key: key(k), ...pcRead(k) }); } } finally { if (far.length) tlSettle(d); }
     keep(); PCC.set(SCN.cur, { key: key(SCN.cur), ...pcRead(SCN.cur) }); Object.assign(PF, { had, view, lines, rems }); }
-  const C = Ds.map(D => PCC.get(D.k)), l = C.flatMap(c => c.l).sort((p, q) => p.a - q.a || p.k - q.k), ys = [...new Set(l.map(x => x.y))].sort(), out = [];
+  const C = Ds.filter(D => !PCOFF.has(D.k)).map(D => PCC.get(D.k)), l = C.flatMap(c => c.l).sort((p, q) => p.a - q.a || p.k - q.k), ys = [...new Set(l.map(x => x.y))].sort(), out = [];
   PF.n = Object.fromEntries(PFK.map(([k]) => [k, C.reduce((n, c) => n + c.n[k], 0)])); [...$("pflt").querySelectorAll("em")].forEach((e, j) => { e.textContent = C.reduce((n, c) => n + c.em[j], 0); }); pfTab();
   for (const y of ys) { if (ys.length > 1) { const h = document.createElement("h3"); h.textContent = y; out.push(h); } out.push(...l.filter(x => x.y === y).map(x => x.e)); }
-  if (!out.length) { const p = document.createElement("p"); p.className = "note"; p.textContent = C.some(c => Object.values(c.n).some(Boolean)) ? "Everything in this list is hidden. Press Planner above to choose what shows." : "No breaks or holidays in these Cals."; out.push(p); } return out; }
+  if (!out.length) { const p = document.createElement("p"); p.className = "note"; p.textContent = !C.length ? "The cards of every Cal are hidden. Press the calendar icon above to choose whose are listed." : C.some(c => Object.values(c.n).some(Boolean)) ? "Everything in this list is hidden. Press Planner above to choose what shows." : "No breaks or holidays in these Cals."; out.push(p); } return out; }
+// PTO-718: the calendar icon at the right of the Planner tab. Which of the Cals that are on have their cards listed; nothing else follows it. PCOFF: the ones left out, until they are turned off
+const PCOFF = new Set();
+function pcalTidy() { for (const k of PCOFF) if (!SCN.on.has(k)) PCOFF.delete(k); if (!SHDS || SHON) pcalShut(); $("pcal-b").classList.toggle("cut", PCOFF.size > 0); }
+function pcalDraw() { const w = $("pcal"), at = w.contains(document.activeElement) ? document.activeElement.dataset.k : null, h = document.createElement("h3"); h.id = "pcal-h"; h.textContent = "List Cards From";
+  w.replaceChildren(h, ...SHDS.map(D => { const b = document.createElement("button"); b.type = "button"; b.dataset.k = D.k; b.setAttribute("role", "switch"); b.setAttribute("aria-checked", !PCOFF.has(D.k)); b.innerHTML = '<u></u><b></b><em></em><i class="swt"></i>';
+    b.querySelector("u").style.background = `var(--pl${D.k})`; b.querySelector("b").textContent = scnName(D.k); b.querySelector("em").textContent = PCC.get(D.k).l.length; return b; })); if (at !== null) w.querySelector(`[data-k="${at}"]`)?.focus(); }
+function pcalShut(back) { const w = $("pcal"), b = $("pcal-b"); if (w.hidden) return; w.hidden = true; b.setAttribute("aria-expanded", "false"); if (back) b.focus(); }
+{ const w = $("pcal"), b = $("pcal-b"), out = ev => { if (!w.contains(ev.target) && !b.contains(ev.target)) pcalShut(); };
+  b.addEventListener("click", () => { if (!w.hidden) return pcalShut(); if (!SHDS || SHON) return; pcalDraw(); w.hidden = false; b.setAttribute("aria-expanded", "true"); const r = b.getBoundingClientRect(), t = b.previousElementSibling.getBoundingClientRect(); w.style.left = Math.max(8, Math.min(t.left, innerWidth - w.offsetWidth - 8)) + "px"; w.style.top = r.bottom + 5 + "px"; if (b.matches(":focus-visible")) w.querySelector("button").focus(); });
+  w.addEventListener("click", ev => { const q = ev.target.closest("button"); if (!q) return; const k = +q.dataset.k; if (!PCOFF.delete(k)) PCOFF.add(k); paintMany(SHDS); pcalDraw(); });
+  w.addEventListener("keydown", ev => { const d = { ArrowDown: 1, ArrowUp: -1 }[ev.key], l = [...w.querySelectorAll("button")]; if (ev.key === "Tab") { ev.preventDefault(); return pcalShut(true); } if (!d) return; ev.preventDefault(); l[(l.indexOf(document.activeElement) + d + l.length) % l.length].focus(); });
+  document.addEventListener("pointerdown", out, true); document.addEventListener("focusin", out); addEventListener("resize", () => pcalShut());
+  document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !w.hidden) { ev.preventDefault(); ev.stopPropagation(); pcalShut(true); } }, true); }
 function pcDo(c, b) { const sig = c._sig; eachCal([+c.dataset.k], () => { renderSugs(); const o = pcOwn()[+c.dataset.x]; if (o && pcSig(o) === sig) o.querySelectorAll("button")[+b.dataset.j].click(); }); }
 $("shr").addEventListener("click", ev => { const c = ev.target.closest(".bk[data-k]"), b = ev.target.closest("button"); if (!c) return; if (b && !b.matches(".ttl")) return pcDo(c, b); if (getSelection().isCollapsed) hlTo(+c.dataset.a, +c.dataset.b, +c.dataset.a); });
 function shCards(MP) { const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt !== undefined) e.textContent = txt; return e; }, mine = x => YF.sug.has(yearOf(x.a)) || YF.sug.has(yearOf(x.b)), R = shRuns(MP).filter(mine), O = shOffers(MP);

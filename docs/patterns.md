@@ -375,3 +375,5 @@ PTO-036 (Share, 12/31/2026): two new patterns. **Share window** (`#shwin`): a Wi
 PTO-719 (Lief, 01/01/2027): no new pattern. **Auto Maxxer's strategy bar** in Advanced and Compare is clear in a 1px `--field` outline, as Basic's joined bar; the picked shape stands on a `--pick` pill (`--surface` on a green bar from 12/30/2026). Timeframe and Days to Use keep their green fill, which shows an amount. PTO-720: on a phone the Timeline scrolls up and down while several Cals are on, each Cal's head held at the top while its track is in view and the months at the foot.
 
 PTO-718 (Lief, 01/01/2027; a trial): no new pattern. With several Cals on the left pane has Find Shared Breaks, then the Planner's own cards (row 41) of every Cal, a 10px square in the Cal's color (`.cq`) before each name; no pencil.
+
+PTO-718, the filter: a calendar icon (`.pcal-b`, 14px, 34px wide) at the right of the Planner tab, the funnel's counterpart, filled while a Cal is left out. It opens the funnel's menu (`.pflt`), a switch for each Cal. The count beside "Planner" gives way to it.
