@@ -187,7 +187,7 @@ module.exports = [
   ["shared-first", "*", [go("bal"), async () => { const h = (await shareLink(SCN.cur, true)).split("#")[1]; applyScenario(null); SCN.list[SCN.cur].data = null; scnWrite(); location.hash = h; }, { wait: 500 }]],
   ["shared-mine", "*", [go("bal"), async () => { const h = (await shareLink(SCN.cur, true)).split("#")[1]; scnKeep(); location.hash = h; }, { wait: 500 }]],
   ["shared-full", "a", [go("bal"), async () => { const h = (await shareLink(SCN.cur, true)).split("#")[1]; scnKeep(); for (const L of SCN.list) L.data ||= JSON.parse(JSON.stringify(SCN.list[SCN.cur].data)); location.hash = h; }, { wait: 500 }, () => [...document.querySelectorAll("#shb-b button")].pop().click()]],
-  ["share-cals", "c", [...two, () => { SCN.list[1].name = "Grandma and Pa"; }, "#share-b", '#shwin [value="link"]', { wait: 300 }, '#sh-cal [data-k="1"]', { wait: 300 }]],
+  ["share-cals", "c", [...two, () => { SCN.list[1].name = "Grandma and Pa"; }, "#share-b", '#shwin [value="link"]', { wait: 300 }, '#sh-cal [data-k="1"]', { wait: 300 }, "#sh-nmc", { wait: 200 }]],
   ["shared-compare", "c", [...two, async () => { const h = (await shareLink(SCN.cur, true)).split("#")[1]; location.hash = h; }, { wait: 500 }]],
   ["shared-beside", "b", [go("bal"), async () => { const h = (await shareLink(SCN.cur, true)).split("#")[1]; scnKeep(); location.hash = h; }, { wait: 500 }, () => [...document.querySelectorAll("#shb-b button")].pop().click(), { wait: 300 }]],
   ["shared-bad", "*", [() => { location.hash = "p=damaged"; }, { wait: 300 }]],

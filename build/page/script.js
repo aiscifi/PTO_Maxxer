@@ -4653,7 +4653,7 @@ function shareShow(r) { const back = SHV ? SHV.back : { on: [...SCN.on], ys: [..
 function shareLeave(d) { const { back } = SHV; SHV = null; document.body.classList.remove("viewing"); shareHash(); SCN.on = new Set(back.on);
   if (d) SCN.list[SCN.cur].data = d; else { if (BASIC !== (back.m === "basic")) setMode(back.m, false); viewYears(back.ys); for (const k in back.yf) { YF[k].clear(); back.yf[k].forEach(y => YF[k].add(y)); } }
   try { applyScenario(SCN.list[SCN.cur].data); } catch (e) { applyScenario(null); } scnMulti(); shareBar(); if (d) scnKeep(); }
-function shareTo(k) { const { d, n } = SHV, L = SCN.list[k]; shareLeave(); L.data = d; L.name = n || "Shared"; L.sum = null; const own = SCN.cur === k ? [0, 1, 2, 3].find(j => j !== k && SCN.list[j].data) ?? 0 : SCN.cur;
+function shareTo(k) { const { d, n } = SHV, L = SCN.list[k]; shareLeave(); L.data = d; L.name = n || "Shared Plan"; L.sum = null; const own = SCN.cur === k ? [0, 1, 2, 3].find(j => j !== k && SCN.list[j].data) ?? 0 : SCN.cur;
   scnGo(k); scnKeep(); AMOFF.add(k);   // Auto Maxxer leaves someone else's plan as it came, until its switch is turned on
   if (!CMP) { CMPAT = { cur: own, on: [own, k] }; setMode("cmp"); } else { SCN.on = new Set([own, k]); scnGo(own); modeKeep(); } scnKeep(); scnWrite(k); tlSync(); if (!TLON) refreshYear(); }
 function shareBar(say, full) { const e = $("shbar"), put = (b, s, l) => { $("shb-t").textContent = b; $("shb-s").textContent = s; $("shb-b").replaceChildren(...l.map(([t, f, pri]) => { const q = document.createElement("button"); q.type = "button"; q.className = "btn" + (pri ? " pri" : ""); q.textContent = t; q.addEventListener("click", ev => { ev.stopPropagation(); f(); }); return q; })); e.hidden = false; };
