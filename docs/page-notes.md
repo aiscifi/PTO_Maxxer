@@ -1017,7 +1017,7 @@ typed reminder, or an event or US holiday at `T_REM`; `remEvs(i)`, `remAny(i)`, 
 ## Share (v2.2.46)
 
 PTO-036: `shareLink` writes a plan link, `shareRead` reads one, `shareShow`, `shareLeave` and `shareTo` show, leave and keep it; `SHV` is not null while a shared plan is on screen, and `rngKeep`, `scnKeep` and `scnWrite` then store nothing. `node tools/tests/share.js` (half a minute) checks the round trip, names left out, that viewing stores nothing, and damaged and hostile links: run it by hand when Share, `snapshot` or `scnApply` changes. `shareTo` enters Compare through `CMPAT` and adds the Cal to `AMOFF`. CSS classes are `.sv*`; `.sh*` are Compare's. The link's format `v: 1` is read for as long as links live.
-- **PTO-718 (a trial, in two commits that revert one by one: the filter, then the cards).** `pcList(Ds)` gives the cards of the Cals that are on: each is a copy of what `renderSugs` draws for that Cal, kept in `PCC` until its plan, the years or the filters change.
+- **PTO-718.** `pcList(Ds)` gives the cards of the Cals that are on: each is a copy of what `renderSugs` draws for that Cal, kept in `PCC` until its plan, the years or the filters change.
   `pcDo` finds the card a copy came from, with its Cal on the page (`eachCal`), and clicks the same button. `body.mcl`: the cards show, not the shared breaks.
 - **PTO-718, the filter.** `PCOFF` holds the Cals left out; `pcalTidy` drops one that is turned off. `#pcal-b` is in the tablist's grid, over the Planner tab, so `TABS` takes `[role=tab]` only.
 - **PTO-216, PTO-521.** `META.remIcons` (`reminder_icons.tsv`, in the order tried; the row with no id is taken out of the name first). `remMatch(name)` gives an id or ""; `remIcon(p)` is `p.ic` if chosen ("" is No Icon), else the match; `p.ic` is saved only when chosen. `ricOpen(o)` is the chooser, `RIC.ic` the icon chosen in the entry field. `icoOf(e)` draws an event's icon. The frozen test data carries a copy of the rows.
@@ -1027,3 +1027,4 @@ PTO-036: `shareLink` writes a plan link, `shareRead` reads one, `shareShow`, `sh
 
 `data-glow` on the root names the box (`days`, `week`, `hpkg`, `strat`, `boost`); the block after `shareOpen()` sets it and the style does the rest. Nothing is stored: it starts only where no plans are kept (`SCN_KEY`, `SCN_OLD`) and
 the address holds no plan. A switch of light or dark keeps plans, so the next visit has no glow. `node tools/tests/glow.js` checks the order and what ends it: run it by hand.
+- **PTO-718, names.** `namePen` leaves what can be renamed on the card (`_nm`); `pcName` opens the field beside the copy and saves through `pcAs`, which puts the Cal on the page and takes the card's own `_nm`, never the copy's: that one's `save` holds another moment's state.

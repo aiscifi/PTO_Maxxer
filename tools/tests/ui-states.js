@@ -129,6 +129,8 @@ module.exports = [
   ["cals-kept", "c", [...two, () => { AMOFF.add(1); SCN.list[1].name = "Shared Plan"; refreshYear(); goPane("max"); }]],   // a friend's plan, which Auto Maxxer leaves
   ["cals-cards", "c", [...two, () => goPane("max"), () => { document.querySelector("#shr .bk.auto .bkd button").click(); }, "#ltabs [data-t=\"max\"]"]],   // PTO-718
   ["cals-cards-years", "c", [years(2), ...two, () => goPane("max")]],
+  ["cals-rename", "c", [...two, () => goPane("max"), "#shr .bk.auto .pen"]],
+  ["cals-names", "c", [...four, () => { SCN.list[0].name = "Beach Summer 2027"; SCN.list[2].name = "Grandparents Visiting"; rowPlans(); refreshYear(); goPane("max"); }]],
   ["cals-filter", "c", [...two, () => goPane("max"), "#pcal-b"]],   // PTO-718
   ["cals-filter-cut", "c", [...four, () => goPane("max"), () => { PF.on.free = false; paintMany(SHDS); }, "#pcal-b", '#pcal [data-k="1"]', '#pcal [data-k="3"]']],
   ["cals-filter-none", "c", [...two, () => goPane("max"), () => { PCOFF.add(0).add(1); paintMany(SHDS); }]],
