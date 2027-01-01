@@ -8,8 +8,8 @@ PTO-718	Planner	2.2A		Built	v2_3_features	Compare: the Planner lists the cards o
 PTO-719	UX	2.2A		Built	v2_3_features	Auto Maxxer's strategy bar in Advanced and Compare: clear with an outline, as in Basic, not green							
 PTO-720	Calendar	2.2A		Built	v2_3_features	Timeline on a phone: it scrolls up and down while several Cals are on							
 PTO-721	UX	2.2A		Open	v2_3_features	First visit: the outline of the next box to use glows, from Available to Your Schedule, Company Holidays, Auto Maxxer's shapes and PTO Boost							
-PTO-216	UX	2.2F		In progress	v2_3_features	Personal Reminders: a preloaded set of custom icons to choose from when adding a reminder day (cake for a birthday, heart for an anniversary, and the like)				Lief, chat 50	G6 Interaction	Low-Med	Low-Med
-PTO-521	UX	2.2F		In progress	v2_3_features	Icons and emoji: a catalog of free icons matched to hand-entered text (a cake for a birthday)	Low	Medium		Lief, chat 100: 2.4 or later			
+PTO-216	UX	2.2F		Built	v2_3_features	Personal Reminders: a preloaded set of custom icons to choose from when adding a reminder day (cake for a birthday, heart for an anniversary, and the like)				Lief, chat 50	G6 Interaction	Low-Med	Low-Med
+PTO-521	UX	2.2F		Built	v2_3_features	Icons and emoji: a catalog of free icons matched to hand-entered text (a cake for a birthday)	Low	Medium		Lief, chat 100: 2.4 or later			
 PTO-573	Planner	2.2F		Open	v2_3_features	Random Holidays: ten random non-novelty suggestions from the event catalog, from different categories; pick one and see the events near it in place and time, then build a PTO plan around the chosen items; also user-directed (a place, such as Tennessee: what happens where and when in it and nearby states)				Lief, chat 109: new v2.2 feature	G2 Planner model		
 PTO-034	Release	2.2Z		Open	v2_3_features	PWA / TWA packaging	Low-Med	Medium	R7	Native rewrite not warranted	G8 Platform	Medium	Low-Med
 PTO-631	Release	2.2Z		Open	v2_3_features	Safari and Firefox: test the page in both				Lief, 12/28/2026			

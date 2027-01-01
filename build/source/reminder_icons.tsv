@@ -1,0 +1,17 @@
+# The icons of Reminders (PTO-216, PTO-521), in the order they are tried: the first row with a word in the typed name gives its icon, and the user can choose another. The same rows are the set to choose from.
+# icon: a symbol id in page/template.html (#i-…). label: its name in the chooser. place: its place in the chooser. words: whole words or phrases, | between; # stands for any number; a plural s is understood; case, accents and punctuation don't matter.
+# The row with no icon lists phrases that are taken out of the name before it is read.
+icon	label	place	words
+			memorial day|memorial hospital|memorial stadium|tax due date|rent due date|payment due date|bill due date
+r-lily	Lily	5	in memory|in loving memory|memory of|remembering|remembrance|memorial|passed away|passed on|passing|celebration of life|funeral|burial|yahrzeit|death|died
+r-cake	Cake	1	birthday|bday|b day|turns #|turning #
+r-toast	Champagne Glasses	2	anniversary|anniv|anniversaries
+r-rings	Rings	6	wedding|engagement|bridal|elopement
+r-cap	Graduation Cap	8	graduation|graduates|commencement
+r-paw	Paw	3	gotcha day|pet|vet|veterinarian|puppy|puppies|dog|cat|kitten
+r-home	House with Heart	4	adoption|adopt|adopted|family day
+r-bottle	Baby Bottle	7	baby|babies|due date|shower
+r-doctor	Stethoscope	10	doctor|dr|dentist|dental|surgery|checkup|check up|physical|orthodontist
+r-ticket	Ticket	11	concert|show|game|festival
+r-box	Box	12	moving|move|closing date|closing day
+r-plane	Plane	9	trip|flight|vacation|cruise

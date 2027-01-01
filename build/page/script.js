@@ -85,7 +85,13 @@ const ICON_PREFIX = META.icons.filter(r => r.match === "prefix");
 // PTO-090: the holiday-to-icon map is the holiday rows of icons.tsv.
 const BANK_ICON = Object.fromEntries(META.icons.filter(r => r.match === "holiday").map(r => [r.text, r.icon]));
 const bankIconOf = id => BANK_ICON[String(BANK_BY_ID[id]?.of ?? "").replace(/\d+$/, "")] || null;
-const iconFor = e => e.bank ? bankIconOf(e.bank)
+// PTO-216, PTO-521 (Lief, 01/01/2027): a Reminder's icon is the first of META.remIcons (reminder_icons.tsv) with a word in its name, unless the user chose one (p.ic: a symbol id, or "" for none)
+const unacc = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "");   // PTO-621 (Lief, chat 117): "dia" finds "Día"
+const remWords = t => " " + unacc(t.toLowerCase()).replace(/['\u2019]/g, "").replace(/[^a-z0-9]+/g, " ").trim() + " ";
+const REMIC = META.remIcons.map(([id, label, at, w]) => ({ id, label, at, re: new RegExp(` (?:${w.split("|").map(x => x.replace("#", "\\d+")).join("|")})s? `, "g") })), REMSET = REMIC.filter(r => r.id);
+const remMatch = t => { let w = remWords(t); for (const r of REMIC) if (!r.id) w = w.replace(r.re, "  "); return REMSET.find(r => w.search(r.re) >= 0)?.id || ""; };
+const remIcon = p => p.ic ?? remMatch(p.named ? p.name : "");
+const iconFor = e => e.pers ? remIcon(PERS.find(p => p.id === e.pers) || { ic: "" }) || null : e.bank ? bankIconOf(e.bank)
   : ICON_EXACT.get(e.n) || ICON_PREFIX.find(r => e.n.startsWith(r.text))?.icon || null;
 const svgIcon = id => `<svg class="i" aria-hidden="true"><use href="#i-${id}"/></svg>`;
 // PTO-261: About's Attributions (META.attr) are drawn on the site's /about page (build/scripts/pages.py) since v2.1.q (PTO-561)
@@ -220,6 +226,7 @@ for (const day of BYDAY) for (const e of day) if (e instanceof Ent && !BY_ID.has
 const POP = [...BY_ID.values()].filter(e => e.t0 < T_OFF);
 const NO_MAJOR = new Set(META.noMajorTops);
 const placeOf = e => e.pl || (e.top === "world" ? leafName(e.path) : "");   // plS (states that keep a national day as a day off) is data for search only: no label (Lief, chat 38)
+const icoOf = e => { const ic = iconFor(e); return !ic ? "" : e.pers ? svgIcon(ic).replace('"i"', '"i rp"') : svgIcon(ic); };   // PTO-216: a typed reminder's icon is in the color of reminders
 const solTag = e => e.solemn ? ` <span class="sol" role="img" aria-label="Solemn day" title="A solemn day">${svgIcon("ribbon")}</span>` : "";
 const chipTag = e => (placeOf(e) ? ` <span class="src${placeOf(e).includes(",") ? " pl" : ""}" title="${esc(e.plF || placeOf(e))}">${esc(placeOf(e))}</span>` : "") + (e.src && e.src.tag ? ` <span class="src">${esc(e.src.tag)}</span>` : "");
 const srcTag = e => chipTag(e) + solTag(e);
@@ -1285,7 +1292,7 @@ function tabDraw(t) { let g = $("tabo"); if (!g) { g = document.createElementNS(
   for (const sm of ST_.querySelectorAll(":scope > .panel > summary")) sm.addEventListener("click", ev => ev.preventDefault());
   ST_.addEventListener("toggle", ev => { const d = ev.target; if (!d.matches?.(".oshift, .lfold")) return; if (d.open) for (const o of openDrops()) if (o !== d) o.open = false; placeDrops(); }, true);   // a close too: the tab's outline goes
   // PTO-641 (Lief, 12/28/2026): a press anywhere but in the submenu closes it, its own box too (work in the box kept it open from PTO-391, PTO-399 until v2.1.87). What was typed is taken first; a press on another submenu's label leaves the swap to the toggle above
-  document.addEventListener("pointerdown", ev => { for (const o of openDrops()) { if (o.contains(ev.target) || o.closest(".panel").contains(ev.target.closest?.(".oshift > summary, .lfold > summary"))) continue; if (o.contains(document.activeElement)) document.activeElement.blur(); o.open = false; LOPEN.clear(); } });   // LOPEN at once: a redraw by the same press may come before the toggle
+  document.addEventListener("pointerdown", ev => { if (ev.target.closest?.("#ricpop")) return; for (const o of openDrops()) { if (o.contains(ev.target) || o.closest(".panel").contains(ev.target.closest?.(".oshift > summary, .lfold > summary"))) continue; if (o.contains(document.activeElement)) document.activeElement.blur(); o.open = false; LOPEN.clear(); } });   // LOPEN at once: a redraw by the same press may come before the toggle
   document.addEventListener("keydown", ev => { if (ev.key !== "Escape") return; const o = openDrops(); if (!o.length) return; for (const d of o) { d.open = false; d.querySelector("summary").focus(); } });
   ST_.addEventListener("scroll", placeDrops, { passive: true, capture: true });   // a box's own scroll too
   addEventListener("resize", () => { placeDrops(); foldFit(); }); placeDrops(); }
@@ -1444,10 +1451,24 @@ function persEvClick(b, p) { const w = persWork(p), hid = e => e.bank ? "b" + e.
   if (b.classList.contains("x")) { for (const [, e] of p.ev) if (e.bank) US_CAL.add(e.bank); return evRemOff(p.e); }
   if (b.classList.contains("ptoadd")) { if (!w.length) return; const on = persOn(p); for (const [i, e] of p.ev) if (w.includes(i)) on ? persLet(p, i) : anchorTake(i, "e", hid(e)); selDay = w[0]; TREE_DIRTY = true; ptoChanged(); scnKeep(); $("pers-list").querySelector(`.ptoadd[data-id="${p.id}"]`)?.focus(); return see(CELLS.get(w[0]), { block: "center", behavior: "smooth" }); }
   selDay = p.ev[0][0]; refreshYear(); renderDetail(); showDetail(); see(CELLS.get(selDay), { block: "center", behavior: "smooth" }); }
+const ricDraw = id => id ? svgIcon(id) : "<s></s>", ricName = id => REMSET.find(r => r.id === id)?.label || "none";
+// PTO-216: the chooser, one small window for the field and the list. Choosing the icon the name gives anyway stores nothing, so a later name is matched again
+const RIC = { o: null, ic: undefined };   // o: the open chooser, { at, name, now, save, back }; ic: the icon chosen in the field, before the reminder is added
+function ricField() { const id = RIC.ic ?? remMatch($("pers-name").value), b = $("pers-ic"); b.innerHTML = ricDraw(id); b.title = "Choose an icon"; b.setAttribute("aria-label", `Icon: ${ricName(id)}. Change`); }
+function ricOpen(o) { const w = $("ricpop"), r = o.at.getBoundingClientRect(); RIC.o = o; $("ric-h").textContent = o.name ? `Icon for ${o.name}` : "Icon for the Reminder";
+  w.querySelector(".rics").innerHTML = [...REMSET].sort((a, b) => a.at - b.at).map(x => `<button type="button" data-ic="${x.id}" title="${x.label}" aria-label="${x.label}">${svgIcon(x.id)}</button>`).join("");
+  for (const b of w.querySelectorAll("[data-ic]")) b.setAttribute("aria-pressed", b.dataset.ic === o.now); w.hidden = false;
+  w.style.left = Math.max(8, Math.min(r.left, innerWidth - w.offsetWidth - 8)) + "px"; w.style.top = Math.max(8, r.bottom + 6 + w.offsetHeight > innerHeight - 8 ? r.top - w.offsetHeight - 6 : r.bottom + 6) + "px"; w.querySelector('[aria-pressed="true"]').focus({ preventScroll: true }); }
+function ricShut(key) { const o = RIC.o; if (!o) return; RIC.o = null; $("ricpop").hidden = true; if (key) o.back(); }
+$("ricpop").addEventListener("click", ev => { const b = ev.target.closest("[data-ic]"), o = RIC.o; if (!b || !o) return; const id = b.dataset.ic; o.save(id === remMatch(o.name) ? undefined : id); ricShut(true); });
+$("ricpop").addEventListener("keydown", ev => { if (ev.key === "Escape") { ev.preventDefault(); ev.stopPropagation(); return ricShut(true); } const l = [...ev.currentTarget.querySelectorAll("button")], k = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 6, ArrowUp: -6, Tab: ev.shiftKey ? -1 : 1 }[ev.key]; if (!k) return;
+  ev.preventDefault(); const i = l.indexOf(document.activeElement), j = i + k; l[ev.key === "Tab" ? (j + l.length) % l.length : Math.max(0, Math.min(l.length - 1, j))].focus(); });
+document.addEventListener("pointerdown", ev => { if (!$("ricpop").contains(ev.target)) ricShut(); }, true); addEventListener("wheel", ev => { if (!$("ricpop").contains(ev.target)) ricShut(); }, { passive: true }); addEventListener("resize", () => ricShut());
+$("pers-ic").addEventListener("click", ev => { const nm = $("pers-name").value.trim(); ricOpen({ at: ev.currentTarget, name: nm, now: RIC.ic ?? remMatch(nm), save: v => { RIC.ic = v; ricField(); }, back: () => $("pers-ic").focus() }); });
 function renderPersonal() { foldSay($("ref-l"), `Remind<span class="lw">ers</span>`, PERS.length > 0 || [...EVS.values()].includes(T_REM));
   const l = [...PERS.filter(persShown), ...persEvs()].sort((a, b) => a.m - b.m || a.d - b.d); let n = 0; const more = l.filter(p => p.e).length - PERS_EV;
   $("pers-list").innerHTML = l.filter(p => !p.e || ++n <= PERS_EV).map(p => {   // PTO-497 (Lief, chat 99): no Clear pill (PTO-097, chat 19, until v2.0.61)
-    return `<li><div class="pl1"><button type="button" class="pd" data-id="${p.id}" title="Show on the calendar">${MSH[p.m - 1]} ${p.d}</button><button type="button" class="pn" data-id="${p.id}" title="${esc(p.name)}">${esc(p.name)}</button><button type="button" class="x" data-id="${p.id}" aria-label="Remove ${esc(p.name)}" title="Remove">×</button></div>`
+    return `<li><div class="pl1"><button type="button" class="pd" data-id="${p.id}" title="Show on the calendar">${MSH[p.m - 1]} ${p.d}</button>${p.e ? `<span class="ric">${ricDraw(iconFor(p.ev[0][1]))}</span>` : `<button type="button" class="ric" data-id="${p.id}" aria-haspopup="dialog" title="Choose an icon" aria-label="Icon of ${esc(p.name)}: ${ricName(remIcon(p))}. Change">${ricDraw(remIcon(p))}</button>`}<button type="button" class="pn" data-id="${p.id}" title="${esc(p.name)}">${esc(p.name)}</button><button type="button" class="x" data-id="${p.id}" aria-label="Remove ${esc(p.name)}" title="Remove">×</button></div>`
       + (p.e && !persWork(p).length ? "" : `<div class="pl2">${persPtoBtn(p)}${p.e ? "" : `<button type="button" class="rep${p.mode === "rec" ? " yr" : ""}" data-id="${p.id}" aria-label="${esc(modeAria(p.mode))}. Change" title="Click to change">Recurring</button>`}</div>`) + `</li>`; }).join("") + (more > 0 ? `<li class="note">${more.toLocaleString()} more in Events</li>` : "");
 
 }
@@ -1459,7 +1480,7 @@ const persErr = (msg, el) => { $("pers-err").textContent = msg; if (el) { el.set
     const w = W.find(w => w.length > v.length && w.toLowerCase().startsWith(v.toLowerCase())); if (!w) return;
     nm.value = w; nm.setSelectionRange(v.length, w.length); };
   nm.addEventListener("input", ev => { if (ev.inputType === "insertText" && !ev.isComposing) fill(); });
-  nm.addEventListener("compositionend", () => setTimeout(fill, 0)); }
+  nm.addEventListener("compositionend", () => setTimeout(() => { fill(); ricField(); }, 0)); nm.addEventListener("input", ricField); ricField(); }
 mdOn($("pers-date")); $("pers-date").addEventListener("input", ev => { ev.target.removeAttribute("aria-invalid"); $("pers-err").textContent = ""; });
 $("pers-form").addEventListener("submit", ev => {
   ev.preventDefault(); const d = $("pers-date"), nm = $("pers-name"), v = useParse(d.value);   // PTO-635 (Lief, 12/28/2026): a month and day, no year; the reminder takes its next date shown (mm/dd/yy since PTO-473)
@@ -1469,9 +1490,9 @@ $("pers-form").addEventListener("submit", ev => {
   if (PERS.some(p => p.m === v.m && p.d === v.d && (p.mode === "rec" || p.mode === oneMode(y)))) return persErr(`${mmdd(v.m, v.d)} is already in your list.`, d);
   { const i = dayIndex(y, v.m - 1, v.d); if (i < floorI()) return persErr(`${d.value} has gone by in the dates shown.`, d); if (isPast(i)) return persErr(`${d.value} is after the last day of your range.`, d); }
   const typed = nm.value.trim();
-  const p = { id: ++persSeq, m: v.m, d: v.d, name: typed || $("pers-form").dataset.default, named: !!typed, mode: oneMode(y), ev: [] };
+  const p = { id: ++persSeq, m: v.m, d: v.d, name: typed || $("pers-form").dataset.default, named: !!typed, mode: oneMode(y), ev: [], ic: RIC.ic };
   place(p); PERS.push(p); for (const [i] of p.ev) if (PTO.has(i)) anchorTake(i, "r", p.id);   /* D2: a day already PTO is the reminder's now */ PERS.sort((a, b) => a.m - b.m || a.d - b.d);
-  d.removeAttribute("aria-invalid"); $("pers-err").textContent = ""; d.value = ""; nm.value = "";
+  d.removeAttribute("aria-invalid"); $("pers-err").textContent = ""; d.value = ""; nm.value = ""; RIC.ic = undefined; ricField();
   renderPersonal(); filtersChanged(); d.focus();          // not selDay: the day keeps its pink ring and gains no blue outline
   see(CELLS.get(p.ev[0][0]), { block: "center", behavior: "smooth" });   // centre it, as clicking a break does
 });
@@ -1480,6 +1501,7 @@ $("pers-list").addEventListener("click", ev => {
   const p = PERS.find(x => x.id === +b.dataset.id); if (!p) return;
   // Lief, chat 10: a PTO day created from a reminder should not outlive the reminder.
   if (b.classList.contains("x")) { persDrop(p); return; }
+  if (b.classList.contains("ric")) return ricOpen({ at: b, name: p.named ? p.name : "", now: remIcon(p), save: v => { p.ic = v; renderPersonal(); filtersChanged(); scnKeep(); }, back: () => $("pers-list").querySelector(`.ric[data-id="${p.id}"]`)?.focus() });
   if (b.classList.contains("ptoadd")) { const w = persWork(p); if (!w.length) return;
     const on = persOn(p);
     // A bridge picked from this reminder's own PTO Maxxer group exists because of the anchor day, so
@@ -1593,7 +1615,7 @@ function refreshYear() { if (QUIET) return;
     if (i === TODAY_I && !btn._t) { btn._t = 1; btn.setAttribute("aria-current", "date"); }   // PTO-332: today, also by name
     const ev = at(i).filter(visible), tops = [...new Set(ev.filter(e => !iconFor(e) && !e.bank && e.sd === undefined).map(e => e.top))];  // the cell fill already shows a holiday
     { const v = ev.slice(0, 3).map(e => `<span class="ln${LONGW.test(e.n) ? " lw" : ""}">${esc(e.n)}</span>`).join("") + (ev.length > 3 ? `<span class="more">+${ev.length - 3} more</span>` : ""); if (btn._l !== v) { btn._l = v; btn.children[1].innerHTML = v; LFIT = 0; } }
-    { const v = [...new Set(ev.map(iconFor).filter(Boolean))].slice(0, 2).map(svgIcon).join(""); if (btn._i !== v) { btn._i = v; btn._ics.innerHTML = v; } }
+    { const v = [...new Set(ev.map(e => iconFor(e) && icoOf(e)).filter(Boolean))].slice(0, 2).join(""); if (btn._i !== v) { btn._i = v; btn._ics.innerHTML = v; } }
     { const v = tops.slice(0, 5).map(t => `<i style="--c:var(${TOPC[t]})"></i>`).join(""); if (btn._d !== v) { btn._d = v; btn._dots.innerHTML = v; } }
     { const v = streakFirst.has(i) ? streakFirst.get(i) + "d" : ""; if (btn._b !== v) { btn._b = v; btn.children[2].textContent = v; } }
     const state = PTO.has(i) ? "PTO" : pt ? "part-day PTO" : PRE.has(i) ? "pre-approved PTO" : bk ? "Holiday" : MAND.has(i) ? "Blackout, off work" : dayOff(i) ? "day off" : wk ? "Blackout, at work" : "workday";
@@ -1999,8 +2021,8 @@ function renderDetail() {
   // One link per item: the name itself (links.tsv). Opens in a new tab.
   const stw = e => ST_WORD(visible(e) ? dispTier(e) : T_OFF, e);
   const tip = e => [e.plF || placeOf(e), e.al ? "Also listed as: " + e.al.join("; ") : ""].filter(Boolean).join(". ");   // PTO-382: the state or region tag left the row for its hover text
-  const li = (e, x) => { const ic = iconFor(e), l = linkOf(e), can = e instanceof Ent, mk = CUR !== null && CURD === i && keyOf(e) === CUR;   // PTO-181: the row marked in an Events list
-    return `<li class="t${visible(e) ? dispTier(e) : e.tier ?? T_ON}${can ? " step" : ""}${mk ? " cur" : ""}"${can ? ` data-ev="${e.id}"` : ""}${tip(e) ? ` title="${esc(tip(e))}"` : ""}><span class="sw" style="--c:var(${TOPC[e.top]})"></span><span class="ic">${ic ? svgIcon(ic) : ""}</span><span class="en"><span class="nm">${esc(e.n)}</span>${srcOnly(e)}${solTag(e)}</span>${e.pers ? "<span></span>" : can ? `<button type="button" class="stw" title="${stTip(stepsOf(e))}">${stw(e)}</button>` : `<span class="stw">${stw(e)}</span>`}${l ? extLink(l, e.n) : e.pers ? `<button type="button" class="ext ren" title="Rename" aria-label="Rename ${esc(e.n)}">${PENCIL}</button>` : `<span class="ext"></span>`}</li>`; };   // PTO-381: the mark in a column of its own, right of the pill
+  const li = (e, x) => { const l = linkOf(e), can = e instanceof Ent, mk = CUR !== null && CURD === i && keyOf(e) === CUR;   // PTO-181: the row marked in an Events list
+    return `<li class="t${visible(e) ? dispTier(e) : e.tier ?? T_ON}${can ? " step" : ""}${mk ? " cur" : ""}"${can ? ` data-ev="${e.id}"` : ""}${tip(e) ? ` title="${esc(tip(e))}"` : ""}><span class="sw" style="--c:var(${TOPC[e.top]})"></span><span class="ic">${icoOf(e)}</span><span class="en"><span class="nm">${esc(e.n)}</span>${srcOnly(e)}${solTag(e)}</span>${e.pers ? "<span></span>" : can ? `<button type="button" class="stw" title="${stTip(stepsOf(e))}">${stw(e)}</button>` : `<span class="stw">${stw(e)}</span>`}${l ? extLink(l, e.n) : e.pers ? `<button type="button" class="ext ren" title="Rename" aria-label="Rename ${esc(e.n)}">${PENCIL}</button>` : `<span class="ext"></span>`}</li>`; };   // PTO-381: the mark in a column of its own, right of the pill
   el.innerHTML = `${vis.length || hid.length ? "" : `<p class="pnote">No events on this day.</p>`}${vis.length ? `<ul class="evs">${vis.map(li).join("")}</ul>` : ""}
     ${hid.length ? `${vis.length ? `<hr class="more-cut">` : ""}<h4 class="more-h">Not on Calendar</h4><ul class="evs">${hid.map(li).join("")}</ul>` : ""}`;
   // PTO-174 (Lief, chat 37), PTO-190: a click steps one event: Off, On calendar, Major, Official, Off.
@@ -3039,7 +3061,7 @@ function tlMarks(y0, y1) {
   const M = new Map(), add = (i, cls, n, ic) => { if (i < y0 || i >= y1) return; const o = M.get(i) || { l: [], m: "" }; if (!o.l.some(x => x.n === n)) o.l.push({ cls, n, ic }); M.set(i, o); return o; }, name = id => holShort(BANK_BY_ID[BANK_BY_ID[id].of].name);
   for (let i = y0; i < y1; i++) { const h = bankAt(i); if (h) add(i, "hol", name(h.id) + (h.obs ? ", observed" : ""), bankIconOf(h.id));
     for (const e of at(i)) { if (!visible(e)) continue;
-      if (e.pers) { const p = PERS.find(q => q.id === e.pers); add(i, "pers", p && p.named ? p.name : "Reminder", null).m = "pers"; }
+      if (e.pers) { const p = PERS.find(q => q.id === e.pers); add(i, "pers", p && p.named ? p.name : "Reminder", iconFor(e)).m = "pers"; }
       else if (e.edge !== "in" && isRem(e)) add(i, "pers", e.bank ? name(e.bank) : evName(e.n), iconFor(e)).m = "pers";
       else if (e.tier === 1 && !(e.bank && h && BANK_BY_ID[e.bank].of === h.of)) { const off = OFFEV.has(i) && OFFEV.get(i).n === e.n, o = add(i, "hol", e.bank ? name(e.bank) : evName(e.n), iconFor(e));
         if (!off && !holAt(i) && !o.m && !(e.bank && [-3, -2, -1, 1, 2, 3].some(k => { const b = bankAt(i + k); return b && b.of === BANK_BY_ID[e.bank].of; }))) o.m = "ev"; } }   // a holiday given on another day is marked there
@@ -3715,7 +3737,6 @@ async function docPdf(draw = docPages) { const { jsPDF } = await loadPdfLib(), d
   cs.forEach((c, n) => { if (n) doc.addPage(); doc.addImage(c, "PNG", 0, 0, 612, 792, undefined, "FAST"); });   // the whole sheet
   return doc.output("arraybuffer"); }
 // ---------- search ----------
-const unacc = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "");   // PTO-621 (Lief, chat 117): "dia" finds "Día"
 // PTO-709 (Lief, 12/31/2026: "search for Louisiana and have it show all the events tied to that state, excluding the national events"): a state's name finds a national event only where State and Local lists it; a tag that names a city is found by its state too
 const plKey = e => !(e instanceof Ent) ? placeOf(e) : e.plS && !e.ps.some(p => META.placeLists.includes(p)) ? "" : [e.plF || e.plS || placeOf(e), ...e.sts.map(k => PLACES[k][1])].join(" ");
 const ALL = []; BYDAY.forEach((day, k) => day.forEach(e => ALL.push({ i: k - OFF, e, k: unacc((e.n + " " + (e.al || []).join(" ") + " " + plKey(e)).toLowerCase()) })));
@@ -4253,7 +4274,7 @@ function snapshot() {
     pre: [...PRE].sort((a, b) => a - b), prename: [...PRENAME],
     cal: { leaf: [...LEAF], ev: [...EVS], uh: [...US_HID], uc: [...US_CAL], ib: BANK.filter(h => INBANK[h.id]).map(h => h.id), st: S.st, sd: [...STD], ...(CO.size ? { co: [...CO].sort((a, b) => a - b) } : {}) },
     pto: [...PTO].sort((a, b) => a - b),
-    pers: PERS.map(p => ({ id: p.id, m: p.m, d: p.d, name: p.name, named: !!p.named, mode: p.mode })),
+    pers: PERS.map(p => ({ id: p.id, m: p.m, d: p.d, name: p.name, named: !!p.named, mode: p.mode, ...(p.ic === undefined ? {} : { ic: p.ic }) })),
     brk: [...BRKNAME].map(([k, r]) => [k, { name: r.name, days: (r.days || []).slice(), user: !!r.user, pers: !!r.pers }]),
     hold: holdRows(),   // PTO-195: each PTO day and its kind
     ...(AWAY.length ? { away: AWAY.flatMap((g, n) => g.d.map(i => [i, n, g.a ? 1 : 0])) } : {}),   // PTO-623
@@ -4361,7 +4382,7 @@ function scnApply(d) {   // the state alone, nothing drawn: tlPlans reads the ot
   for (const r of arr(d.pers)) {
     if (!r || !useParse(mmdd(r.m, r.d)) || PERS.some(p => p.m === r.m && p.d === r.d)) continue;
     const p = { id: +r.id || ++persSeq, m: r.m, d: r.d, name: (r.named && fileName(r.name, 60)) || $("pers-form").dataset.default, named: !!r.named,
-      mode: MODES.includes(r.mode) ? r.mode : MODES[0], ev: [] };
+      mode: MODES.includes(r.mode) ? r.mode : MODES[0], ev: [], ic: r.ic === "" || REMSET.some(x => x.id === r.ic) ? r.ic : undefined };
     persSeq = Math.max(persSeq, p.id); place(p); PERS.push(p);
   }
   PERS.sort((a, b) => a.m - b.m || a.d - b.d);
@@ -4601,7 +4622,7 @@ const shareName = k => SCN.list[k].name || "", sharePlan = k => k === SCN.cur ? 
 function shareNames(k) { const d = sharePlan(k); return [...new Set([shareName(k), ...d.brk.filter(r => r[1].user).map(r => r[1].name), ...d.pers.filter(p => p.named).map(p => p.name), ...d.mand.list.map(r => r.name).filter(blkNamed), ...d.prename.map(r => r[1])].filter(Boolean))]; }
 // A plan as it is shared: without what is not on screen (the other Blackout lists), and without the names unless they are wanted
 function shareOf(k, names) { const d = JSON.parse(JSON.stringify(sharePlan(k))); delete d.mand.kept; if (names) return d;
-  d.brk = []; d.prename = []; d.pers = d.pers.map(p => ({ ...p, name: "", named: false })); d.mand.list = d.mand.list.map(r => ({ a: r.a, b: r.b, name: "Blackout", ...(r.w ? { w: true } : {}) })); return d; }
+  d.brk = []; d.prename = []; d.pers = d.pers.map(p => ({ id: p.id, m: p.m, d: p.d, name: "", named: false, mode: p.mode })); d.mand.list = d.mand.list.map(r => ({ a: r.a, b: r.b, name: "Blackout", ...(r.w ? { w: true } : {}) })); return d; }
 // Runs draw with the plan as it is shared in place of the one on screen, at once and with nothing drawn on the page, as tlPlans reads the other plans; the page's own plan is then put back
 function shareAs(k, names, draw) { if (k === SCN.cur && names) return draw();
   const d = snapshot(), cur = SCN.cur, L = SCN.list[k], n = L.name, want = shareOf(k, names); try { SCN.cur = k; if (!names) L.name = null; tlSettle(want); return draw(); } finally { L.name = n; SCN.cur = cur; tlSettle(d); renderPersonal(); renderSchedule(); ptoChanged(); } }

@@ -377,3 +377,5 @@ PTO-719 (Lief, 01/01/2027): no new pattern. **Auto Maxxer's strategy bar** in Ad
 PTO-718 (Lief, 01/01/2027; a trial): no new pattern. With several Cals on the left pane has Find Shared Breaks, then the Planner's own cards (row 41) of every Cal, a 10px square in the Cal's color (`.cq`) before each name; no pencil.
 
 PTO-718, the filter: a calendar icon (`.pcal-b`, 14px, 34px wide) at the right of the Planner tab, the funnel's counterpart, filled while a Cal is left out. It opens the funnel's menu (`.pflt`), a switch for each Cal. The count beside "Planner" gives way to it.
+
+PTO-216, PTO-521 (01/01/2027): one new pattern, the **icon chooser**. An icon button (`.ric`, 24px, 28px beside the entry field; `--field` border; the glyph in the reminders' pink, or the pink dot where there is none) opens a small window of the name window's make (`#ricpop`, 264px): six across, two rows, 20px glyphs, the chosen one on `--pick` with a focus border, and No Icon across the foot. A reminder from Events shows its icon there with no border, as it can't be changed. On the calendar a typed reminder's icon is pink on a plain day (`.rp`) and takes the cell's ink on a filled one.
