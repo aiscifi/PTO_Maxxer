@@ -517,8 +517,8 @@ const CASES = {
     T.reset(); const $ = id => document.getElementById(id), lit = () => ["leave", "teacher", "manu"].map(k => $("mp-" + k).getAttribute("aria-pressed")[0]).join(""), lv = () => S.mand.list.filter(r => r.t === "leave").length;
     $("mp-manu").click(); const m = lit(); $("mp-leave").click(); const l = [lit(), $("bo-name").value];
     $("bo-a").value = "03/01/27"; $("bo-a").dispatchEvent(new Event("input")); $("bo-a").dispatchEvent(new KeyboardEvent("keydown", { key: "Enter" })); const added = lv();
-    $("mp-teacher").click(); const t = [lit(), lv()]; $("mp-leave").click(); const back = [lit(), lv()]; $("mp-leave").click(); $("mp-leave").click(); const off = [lit(), lv()];
-    eq("Manufacturing, Leave, a break, Teaching, Leave back, Leave off", [m, ...l, added, ...t, ...back, ...off], ["fft", "tff", "Leave", 1, "ftf", 0, "tff", 1, "fff", 0]);
+    $("mp-teacher").click(); const t = [lit(), lv()]; $("mp-leave").click(); const back = [lit(), lv()]; $("mp-leave").click(); $("mp-leave").click(); const off = [lit(), lv()]; $("bo-new").click(); $("bo-name").value = "Surgery"; $("bo-name").dispatchEvent(new Event("input")); $("mp-leave").click(); eq("a typed name stays", $("bo-name").value, "Surgery"); $("mp-leave").click();
+    eq("Manufacturing, Leave, a break, Teaching, Leave back, Leave off", [m, ...l, added, ...t, ...back, ...off], ["fft", "tff", "Personal Leave", 1, "ftf", 0, "tff", 1, "fff", 0]);
     S.mand.list = []; S.mand.kept = {}; Object.assign(SXD, SXNONE); schedChanged(); T.reset(); return F; },
   "B1 (PTO-434) Basic: one year, no left pane, Auto Maxxer in PTO Balance, the notice for Advanced settings, the choice kept; Advanced puts the years back": async () => {
     T.reset(); const $ = id => document.getElementById(id), fr = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))), seen = id => !!$(id) && getComputedStyle($(id)).display !== "none" && $(id).offsetParent !== null;

@@ -119,7 +119,7 @@ button, input, select { font: inherit; color: inherit; }
 .cell.entry label { color: var(--ink); }
 .cell.entry input { width: 3.2ch; font-family: var(--f-data); font-size: 30px; font-weight: 600; line-height: 1.1; border: none; background: transparent; padding: 0; -moz-appearance: textfield; appearance: textfield; }
 .cell.entry input::-webkit-inner-spin-button, .cell.entry input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
-.cell.entry:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }   /* PTO-023 (A12): the page focus ring; a 35% bronze glow until v0.8.64 */
+.cell.entry:focus-within { outline: 2px solid var(--focus); outline-offset: -1px; }   /* PTO-023 (A12): the page focus ring; a 35% bronze glow until v0.8.64 */
 .cell.entry input:focus, .cell.entry input:focus-visible { outline: none; } /* the box itself shows focus; the inner ring looked like a second box */
 .cell .v { font-family: var(--f-data); font-size: 30px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .cell.big { background: var(--ink); border-color: var(--ink); }
@@ -200,7 +200,11 @@ body.lc .gutter::after { background: var(--streak); } body.lc .phandle { border-
 }
 /* PTO-396 (Lief, chat 87): a box the pointer is over, or that holds the focus, takes the 2px --focus outline of PTO-395's open drop;
    a hover on its title shows #hovtip, what to do there (the menu's surface, 13px) */
-.strip > .panel:is(:hover, :has(:focus-visible)) { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }   /* PTO-551 (Lief, chat 107): the outline follows the pointer and leaves with it; keyboard focus inside shows it too (:focus-within kept it after a click until v2.1.s) */
+/* PTO-713 (Lief, 12/31/2026: "2px Yellow Outline that consumes the field outline and one px around it. No Label."): on a page as it first opens, Available is where to start. The box has no outline of its own then,
+   nor while a figure in it is being typed: one outline at a time. The focus outline of such a field takes the same place, in blue (2px off the field until v2.2.41). */
+:root { --cue: #B88A00; } :root[data-theme="dark"] { --cue: #FFD21F; } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --cue: #FFD21F; } }
+#p-days.cue .meter .mgrp:not(.gone) .cell.entry:not(:focus-within, .mgrp:not(.gone) ~ .mgrp *) { outline: 2px solid var(--cue); outline-offset: -1px; }
+.strip > .panel:not(.cue, :has(.meter .cell.entry:focus-within)):is(:hover, :has(:focus-visible)) { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }   /* PTO-551 (Lief, chat 107): the outline follows the pointer and leaves with it; keyboard focus inside shows it too (:focus-within kept it after a click until v2.1.s) */
 @media screen and (min-width: 901px) {
   :is(.pane[data-p="events"], body:is(.tlon, .yron) .main):is(:hover, :has(:focus-visible)) { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }   /* not the Planner's: its cards take the outline, as the months do in the calendar (PTO-626), and stand in no frame (Lief, 12/30/2026) */
   /* PTO-551 (Lief, chat 107, option b): in the calendar the pane has no edge and the month under the pointer takes the outline, drawn inside it so
@@ -1772,7 +1776,7 @@ body.basic:not(.multi) #yr-nm { display: none; } body.basic:not(.multi) .yr .tlh
           <summary class="divlab" title="Dates your employer sets: a shutdown, or days when no PTO is allowed"><span class="fs" id="bof-l">Blackout</span></summary>
         <div class="drop" id="p-special">
           <div class="mpills" role="group" aria-label="Fill in a set of breaks">
-            <button type="button" class="swap" id="mp-leave" title="Each break you add is named Leave. Click again to remove them"><span class="sw-a">Leave</span><span class="sw-b" aria-hidden="true">Confirm</span></button>   <!-- PTO-477 (Lief, chat 97): first, one of three as Teaching and Manufacturing -->
+            <button type="button" class="swap" id="mp-leave" title="Each break you add is named Personal Leave. Click again to remove them"><span class="sw-a">Leave</span><span class="sw-b" aria-hidden="true">Confirm</span></button>   <!-- PTO-477 (Lief, chat 97): first, one of three as Teaching and Manufacturing -->
             <button type="button" class="swap" id="mp-teacher" title="Fills in a school year’s breaks. Click again to remove them"><span class="sw-a">Teaching</span><span class="sw-b" aria-hidden="true">Confirm</span></button>
             <button type="button" class="swap" id="mp-manu" title="Fills in plant shutdowns. Click again to remove them"><span class="sw-a">Manufacturing</span><span class="sw-b" aria-hidden="true">Confirm</span></button>
           </div>

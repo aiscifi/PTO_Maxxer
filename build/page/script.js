@@ -818,7 +818,7 @@ function pickSched(k) {
 const mandPreset = k => META.mandated.filter(m => m.set === k).map(m => ({ name: m.name, a: m.a, b: m.b, t: k }));
 const MSETS = ["leave", "teacher", "manu"], MNAME = { leave: "Leave", teacher: "Teaching", manu: "Manufacturing" };
 // PTO-477 (Lief, chat 97): Leave is the third of the one-of-three pills and works as the other two (his word, v2.0.59). Its set has no preset dates: on, the entry
-// row is named Leave and each break added there while it is on is Leave's (t: "leave"); it is on from the press, before any break is added (SXD.lv, in memory).
+// row is named Personal Leave and each break added there while it is on is Leave's (t: "leave"); it is on from the press, before any break is added (SXD.lv, in memory).
 const mandOn = k => S.mand.list.some(r => r.t === k) || (k === "leave" && SXD.lv);
 const mandSig = l => JSON.stringify(l.map(r => [r.a, r.b, r.name, !!r.w]).sort()), mandChanged = k => mandSig(S.mand.list.filter(r => r.t === k)) !== mandSig(mandPreset(k));   // PTO-462: the set is no longer the standard one
 const disarmMand = () => { for (const k of MSETS) { const b = $("mp-" + k); if (!b.dataset.arm) continue; delete b.dataset.arm; b.removeAttribute("aria-label"); clearTimeout(b.t); } };
@@ -834,7 +834,7 @@ function mandClick(k, ev) {
   if (on) { S.mand.list = S.mand.list.filter(r => r.t !== k); if (k === "leave") lvOff(); }
   else { for (const o of MSETS) if (o !== k && S.mand.list.some(r => r.t === o)) kept[o] = S.mand.list.filter(r => r.t === o);
     lvOff(); S.mand.list = [...S.mand.list.filter(r => !r.t), ...(kept[k] || mandPreset(k))].slice(0, MAND_MAX);
-    if (k === "leave" && !kept[k]) { Object.assign(SXD, { open: true, lv: true, name: LEAVE, w: false }); sxFocus = SXD.a ? "bo-b" : "bo-a"; } }   // it has no dates to fill in, so its entry opens (PTO-711)
+    if (k === "leave" && !kept[k]) { Object.assign(SXD, { open: true, lv: true, name: SXD.name.trim() || LEAVE, w: false }); sxFocus = SXD.a ? "bo-b" : "bo-a"; } }   // it has no dates to fill in, so its entry opens (PTO-711)
   delete kept[k];
   schedChanged();
 }
@@ -848,7 +848,7 @@ const SXD = { name: "", a: "", b: "", w: false, lv: false, open: false };
 const SXNONE = { name: "", a: "", b: "", w: false, lv: false, open: false }, sxBlank = () => !SXD.a.trim() && !SXD.b.trim() && ["", LEAVE].includes(SXD.name.trim());
 let sxFocus = "", sxKey = true;   // sxKey: the control to focus was pressed by the keyboard, so it shows its outline; after a mouse it does not
 function renderMand() { for (const k of MSETS) $("mp-" + k).setAttribute("aria-pressed", mandOn(k)); }
-const LEAVE = "Leave";
+const LEAVE = "Personal Leave";   // PTO-711 (Lief, 12/31/2026); "Leave" until v2.2.41, still the name on breaks saved then
 const LOPEN = new Set();   // PTO-290: the Employer Holidays year folds open
 function renderSchedule() {
   renderMand();
@@ -2716,7 +2716,7 @@ const monthSpan = x => { const a = MNAMES[dateOf(x.a).getMonth()], b = MNAMES[da
 // "New Year's + January"). Three or more: the month.
 // A run that merges or splits is named again.
 // PTO-629: a Blackout break that has a name of its own keeps it, as written: alone, or after one other name ("Presidents' Day + Spring Break"); no month beside it.
-const blkName = i => { const n = (MAND.get(i) || "").trim(); return !n || n === "Blackout" || n === LEAVE ? "" : n; };
+const blkName = i => { const n = (MAND.get(i) || "").trim(); return !n || n === "Blackout" || n === "Leave" || n === LEAVE ? "" : n; };
 // PTO-633 (Lief, 12/30/2026): a Reminder, default, picked in Events or typed, names the break its day is in. With Reminders off in the Planner's filter a card has the name only where PTO is used on the day (or was, on a day given back that the card still shows)
 function runNames(x, card) {
   const held = k => !card || PF.on.rem || PTO.has(k) || PART.has(k) || GIVEN.has(k) || !!x.own?.has(k) || !!x.p?.includes(k);
@@ -4329,6 +4329,7 @@ function scnFlip(k) {   // a plan on or off; the last one on stays
 const scnMany = () => SCN.on.size > 1 && (TLON || !YRON);   // PTO-592 (Lief, chat 113): the calendar shows several plans too; Year shows the one the page works on
 
 function scnMulti() {
+  $("p-days").classList.toggle("cue", SCN.list.every(L => !L.data));   // PTO-713 (Lief, 12/31/2026): where to start, until anything in any plan is changed
   if (YRON && SCN.on.size > 1) setYr(false);   // PTO-597 (Lief, chat 114): 12 months is for one option; several take the months as they were
   const m = scnMany(), was = document.body.classList.contains("multi"), t = `Off while ${["", "", "two", "three", "four"][SCN.on.size] || ""} Cals are on. Select a Cal\u2019s name ${TLON ? "in the Timeline" : "above the months"} to show it alone.`;
   document.body.classList.toggle("multi", m); for (const e of [...$("strip").children, ...$("lpane").querySelectorAll(":scope > .skip, :scope > .pane[data-p='max'] > :not(#p-max), #p-max > :not(#views)")]) e.inert = m;   // PTO-470: the views stay live, the way out of the Timeline. PTO-483 (Lief, chat 97): so does the Events tab; a step there is the plan the page works on

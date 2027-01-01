@@ -1002,3 +1002,4 @@ typed reminder, or an event or US holiday at `T_REM`; `remEvs(i)`, `remAny(i)`, 
 - **PTO-709.** `plKey`: what the search reads for places. A national event is found by a state's name only where State and Local lists it.
 - **PTO-711.** `SXD.open`: the new entry is drawn; `SXNONE` empties it, `sxBlank()` is one with nothing typed. `#bo-new` is Add Blackout, `#bo-x` the new entry's x; `#bo-name`, `#bo-a`, `#bo-b`, `#bo-kind` and `#bo-go` exist only while it is open.
   `sxFocus` names the control to focus after a redraw, `sxKey` false after a mouse (class `byp`, no outline). Leave opens the entry, named Leave, unless it brings back breaks it kept.
+- **PTO-713.** `scnMulti` sets `.cue` on `#p-days` (every `SCN.list` entry's `data` is null). **PTO-711.** `LEAVE` is "Personal Leave"; rows saved as "Leave" keep that name, and `blkName` treats both as no name of the user's.
