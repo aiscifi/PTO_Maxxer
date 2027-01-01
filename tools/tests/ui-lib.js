@@ -15,13 +15,13 @@ async function launch(o = {}) {
   const pw = findPlaywright(); if (!pw) throw new Error("playwright is not installed (npm i -g playwright)");
   const exe = findChrome(), body = html(o.script), browser = await pw.chromium.launch({ ...(exe ? { executablePath: exe } : {}), args: ["--no-sandbox"] });
   // One page in one state. w, h: the window; dark: the mode; theme: a theme's id; a window under 700px wide is a phone, with a finger
-  const show = async ([name, , steps], { w = 1440, h = 900, dark = false, theme = "", basic = false } = {}) => {
+  const show = async ([name, , steps], { w = 1440, h = 900, dark = false, theme = "", mode = "adv" } = {}) => {
     const phone = w < 700, ctx = await browser.newContext({ viewport: { width: w, height: phone ? 844 : h }, reducedMotion: "reduce", colorScheme: dark ? "dark" : "light", hasTouch: phone, isMobile: phone });
     const page = await ctx.newPage(); page.errors = []; page.on("pageerror", e => page.errors.push(`${name}: ${e.message}`)); page.setDefaultTimeout(4000);
     await page.route("**/*", r => { const u = new URL(r.request().url()); if (u.host !== "pto.test") return r.abort(); if (u.pathname === "/") return r.fulfill({ contentType: "text/html; charset=utf-8", body });
       const f = u.pathname.startsWith("/fonts/") ? path.join(B, "vendor", u.pathname) : path.join(B, "source", path.basename(u.pathname)); return fs.existsSync(f) ? r.fulfill({ path: f }) : r.fulfill({ status: 404, body: "" }); });
     await page.clock.setFixedTime(new Date(NOW)); await page.goto(HOST); await page.waitForFunction(() => typeof SUGS !== "undefined" && SCN_DEFAULT !== "");
-    await page.evaluate(`(${install.toString()})(); EVERY = false; renderSugs(); setMode(${basic}, false);`); if (theme) await page.evaluate(t => setArt(t), theme);
+    await page.evaluate(`(${install.toString()})(); EVERY = false; renderSugs(); setMode("${mode}", false);`); if (theme) await page.evaluate(t => setArt(t), theme);
     for (const s of steps) {
       if (typeof s === "function") await page.evaluate(`(${s.toString()})()`);
       else if (typeof s === "string") await page.locator(s).first().click();
@@ -41,7 +41,7 @@ async function launch(o = {}) {
   // Returns, after each new width, the width, the tabs selected and the panes shown at the left. The host reads the frame's size at once, as a real one does: then Chrome sends no matchMedia "change"
   const framed = async (widths, tab = "") => { const ctx = await browser.newContext({ viewport: { width: 1800, height: 900 } }), h = await ctx.newPage(), out = [];
     await h.route("**/*", r => { const p = new URL(r.request().url()).pathname; return p === "/host" ? r.fulfill({ contentType: "text/html", body: `<body style="margin:0"><iframe id="f" src="/" style="border:0;height:900px;width:${widths[0]}px"></iframe>` }) : p === "/" ? r.fulfill({ contentType: "text/html; charset=utf-8", body }) : r.fulfill({ status: 404, body: "" }); });
-    await h.goto(HOST + "host"); const f = h.frames()[1]; await f.waitForFunction(() => typeof SUGS !== "undefined" && SCN_DEFAULT !== ""); await f.evaluate(() => setMode(false, false));
+    await h.goto(HOST + "host"); const f = h.frames()[1]; await f.waitForFunction(() => typeof SUGS !== "undefined" && SCN_DEFAULT !== ""); await f.evaluate(() => setMode("adv", false));
     for (const w of widths) { await h.evaluate(w => { const e = document.getElementById("f"); e.style.width = w + "px"; e.offsetWidth; }, w); await h.waitForTimeout(400);
       out.push(await f.evaluate(() => { const on = q => [...document.querySelectorAll(q)].filter(e => e.getClientRects().length); return { w: innerWidth, tabs: on('#ltabs [aria-selected="true"]').map(e => e.dataset.t), panes: on(".left > .pane").map(e => e.dataset.p) }; }));
       if (tab) await f.evaluate(t => document.querySelector(`#ltabs [data-t="${t}"]`).click(), tab); }
@@ -50,4 +50,6 @@ async function launch(o = {}) {
 }
 // Runs jobs a few at a time
 async function pool(jobs, n = 4) { let k = 0; await Promise.all(Array.from({ length: n }, async () => { while (k < jobs.length) await jobs[k++](); })); }
-module.exports = { STATES, launch, pool };
+// The modes a state opens in: Basic, Advanced, Compare (PTO-653), or the first two
+const MODES = { b: ["basic"], a: ["adv"], c: ["cmp"], "*": ["basic", "adv"] };
+module.exports = { STATES, MODES, launch, pool };

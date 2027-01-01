@@ -1004,3 +1004,12 @@ typed reminder, or an event or US holiday at `T_REM`; `remEvs(i)`, `remAny(i)`, 
   `sxFocus` names the control to focus after a redraw, `sxKey` false after a mouse (class `byp`, no outline). Leave opens the entry, named Leave, unless it brings back breaks it kept.
 - **PTO-713.** The yellow outline on Available is CSS alone (template.html, `--cue`), always on from v2.2.44. **PTO-711.** `LEAVE` is "Personal Leave"; rows saved as "Leave" keep that name, and `blkName` treats both as no name of the user's.
 - **PTO-715, PTO-716.** `pfLine`: a Blackout line counts by `dayOff` (`offBy` takes the test), not `isOff`, which leaves out MANDLONG; class `ow` is an Off Work line. **PTO-717.** `rallSay()`, painted by `paintMode`.
+
+## Compare (v2.2.45)
+
+- **PTO-653.** `setMode("basic" | "adv" | "cmp", keep)`; `BASIC`, `CMP`, body class `cmp`. `MODE_KEY` (v2) keeps `{ m, cur, on, off }`, `MODE_OLD` is the mode alone until then. `CMPAT` is `{ cur, on }`, the Cals Compare had on, while another mode shows:
+  to enter it on given Cals, set `CMPAT` and call `setMode("cmp")`. `modeInit` opens plans kept before. `moreCals`, `stayNote`, `paintMore`, `rallSay`, `calcSay`, `cmpSay` are the words. A plan file's format is unchanged.
+- **PTO-605.** `autoMany` paints the box for several Cals; `eachCal(ks, f)` puts each Cal on the page in turn with the drawing held (`QUIET`), runs `f` and keeps it. `AMOFF`: the Cals switched off. A `tlPlans` entry has `.am` (`amRead`).
+  A drag on a thermometer paints the box (`amLive`) and reaches the Cals at its end (`amFlush`). About 0.1 s a press with one Cal, 0.5 s with two, 0.75 s with four.
+- **PTO-607.** `SHON`: shown. `shOff`, `shRuns`, `shOffers`, `shMarks` read the plans `tlPlans` gives (`CAL_MP`, or `SHDS` in the Timeline); `paintMany` draws `#shr`, `shCards` its cards, `shTake` takes and gives back. The branch `pto-607-v2` is the first version, superseded.
+- **Tests.** A state for Compare is `"c"` in `ui-states.js`; `T.opened` in `page-lib.js` is the mode and Cals as the page opened. Cases C1 (with ten plans kept from before), C2, C3.

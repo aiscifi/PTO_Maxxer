@@ -2,7 +2,7 @@
 //   node tools/tests/ui.js [--only a,b] [--at 1440,1200,1024,390] [--light] [--script file]
 // It cannot say whether a screen reads well: that is the visual review, docs/ui-review.md.
 "use strict";
-const { STATES, launch, pool } = require("./ui-lib.js");
+const { STATES, MODES, launch, pool } = require("./ui-lib.js");
 const av = process.argv.slice(2), opt = k => { const i = av.indexOf(k); return i < 0 ? null : av[i + 1]; };
 
 // Runs inside the page; returns [rule, what] pairs.
@@ -18,7 +18,7 @@ function rules() {
     if (e.matches(".st, .fig > *, .figs span, .ph, .bkw, button, p, li, h1, h2, h3, h4, label, summary, small, td, th") || !e.children.length) said.add(one(e.innerText)); }
   for (const t of said) if (t.length < 400 && (P1.test(t.replace(NOT, "")) || PN.test(t.replace(NOT, "")))) bad("plural", t.slice(0, 90));
   // R2 a name the page no longer uses
-  const OLD = /\b(Employer Holidays?|PTO Days(?= (?:Reset|boxes|panel|:))|Reset PTO Days|Special PTO|Leave\/Shutdown|Mandated|Auto-plan|Your Maxxer|PTO Results|Compare\b|PTO Request Details|My Plan|Specific Date|Not Working|Option [A-D]|2\+ Weeks|Personal Reminder\b)/;
+  const OLD = /\b(Employer Holidays?|PTO Days(?= (?:Reset|boxes|panel|:))|Reset PTO Days|Special PTO|Leave\/Shutdown|Mandated|Auto-plan|Your Maxxer|PTO Results|PTO Request Details|My Plan|Specific Date|Not Working|Option [A-D]|2\+ Weeks|Personal Reminder\b)/;
   for (const t of said) { const m = t.match(OLD); if (m) bad("old name", `${m[0]}: ${t.slice(0, 90)}`); }
   // R3 titles, labels and buttons in title case
   const SM = /^(a|an|and|as|at|by|for|in|of|on|or|per|the|to|with|me|from|your)$/, tt = all.filter(e => e.matches("h1, h2, h3, h4, .pht, .fs, .mh, .thl, .st .l, .menu [role^=menuitem], .legend > span, .ltabs button, button, .swl, label") && !e.closest("#year, #detail, #tree, #tree-top, .bk, #legal, #results, .sources, #tlsec, #yrsec, [role=listbox], #scn, .prc, #pk-m"));
@@ -32,7 +32,7 @@ function rules() {
   for (const e of ctl) { const r = e.getBoundingClientRect(); if (r.width < 2 || r.bottom <= 0 || r.top >= innerHeight) continue; const box = e.closest(".strip, .results, .sugscroll, .main, .pane, .left, .tlv, .menu, .mpane, .win-b, .desk"), q = box ? box.getBoundingClientRect() : { left: 0, right: innerWidth, top: 0, bottom: innerHeight };
     if (!box && (r.left < -1 || r.right > innerWidth + 1)) bad("past the edge", id(e));
     const x = r.left + r.width / 2, y = r.top + r.height / 2, tb = e.closest("#hovtip")?.getBoundingClientRect(); if (tb && (y < tb.top || y > tb.bottom)) continue; if (x < q.left || x > q.right || y < q.top || y > q.bottom || x > innerWidth || y > innerHeight) continue;
-    const h = document.elementFromPoint(x, y); if (h && h !== e && !e.contains(h) && !h.contains(e) && !h.closest(".calz, .drop, .menu, .mpane, .hsp, .keyfab, #hovtip, .rmenu, .results, .clist, #hrpop, #nmpop, #sumpop, #sumbrk, #pflt, .moved") && !h.closest("label")?.contains(e)) bad("covered", `${id(e)} by ${id(h)}`); }
+    const h = document.elementFromPoint(x, y); if (h && h !== e && !e.contains(h) && !h.contains(e) && !h.closest(".calz, .drop, .menu, .mpane, .hsp, .keyfab, #hovtip, .rmenu, .results, .clist, #hrpop, #nmpop, #sumpop, #sumbrk, #pflt, .moved, .cmpsay") && !h.closest("label")?.contains(e)) bad("covered", `${id(e)} by ${id(h)}`); }
   if (document.documentElement.scrollWidth > innerWidth + 1) bad("past the edge", `the page scrolls sideways by ${document.documentElement.scrollWidth - innerWidth}px`);
   // R6 the pointer
   for (const e of ctl) { const c = getComputedStyle(e).cursor, off = e.disabled || e.getAttribute("aria-disabled") === "true"; if (e.closest("[data-off]") || e.matches("#strip > .panel > summary, .day.ctx, .day.bef") || getComputedStyle(e).pointerEvents === "none") continue;
@@ -60,7 +60,7 @@ function rules() {
   // R10 a finger's target: 24px
   const near = (e, r) => { const x = r.left + r.width / 2, y = r.top + r.height / 2; return ctl.some(q => { if (q === e || q.contains(e) || e.contains(q)) return false; const s = q.getBoundingClientRect(); return s.left < x + 11.5 && s.right > x - 11.5 && s.top < y + 11.5 && s.bottom > y - 11.5; }); };   // too small only where another control is within the 24px round it (WCAG 2.5.8). A card's chevrons and days are 19px wide and 38px tall or more, as approved (PTO-626)
   if (matchMedia("(pointer: coarse)").matches) for (const e of ctl) { let r = e.getBoundingClientRect(); for (const q of [e, e.querySelector(".fs")]) if (q) { const c = getComputedStyle(q, "::before"); if (c.position === "absolute" && c.content === '""' && parseFloat(c.top) < 0) r = new DOMRect(r.x + parseFloat(c.left), r.y + parseFloat(c.top), r.width - 2 * parseFloat(c.left), r.height - 2 * parseFloat(c.top)); }   // a wider area to press, drawn as ::before
-    if ((r.width < 23.5 || r.height < 23.5) && !e.matches('input[type="checkbox"]') && !e.closest("p, .day, .yd, .sources, .bkb") && near(e, r)) bad("small target", `${id(e)}: ${Math.round(r.width)} by ${Math.round(r.height)}px`); }
+    if ((r.width < 23.5 || r.height < 23.5) && !e.matches('input[type="checkbox"]') && !e.closest("p, .day, .yd, .sources, .bkb, .ywh") && near(e, r)) bad("small target", `${id(e)}: ${Math.round(r.width)} by ${Math.round(r.height)}px`); }
   // R13 a percent sign is not in the figures' typeface, whose sign has a broken bar (Lief, 12/28/2026)
   for (const e of all) if ([...e.childNodes].some(n => n.nodeType === 3 && n.data.includes("%")) && /Mono/.test(getComputedStyle(e).fontFamily)) bad("percent sign", `${id(e)}: ${one(e.innerText).slice(0, 30)}`);
   // R11 one look for words on buttons: the page's typeface, not the figures'
@@ -86,8 +86,8 @@ function rules() {
   if (miss.length) { console.error(`ui test: no state is named ${miss.join(", ")} (ui-states.js)`); process.exit(1); }
   const L = await launch({ script: opt("--script") }), found = new Map(), jobs = [];
   for (const st of STATES) { if (only && !only.includes(st[0])) continue;
-    for (const basic of st[1] === "a" ? [false] : st[1] === "b" ? [true] : [true, false]) for (const w of at) for (const dark of w === at[0] && !av.includes("--light") ? [false, true] : [false]) jobs.push(async () => { const where = `${st[0]}, ${basic ? "Basic" : "Advanced"}, ${w}px${dark ? ", dark" : ""}`; let p;
-      try { p = await L.show(st, { w, dark, basic }); const r = await p.evaluate(`(${rules.toString()})()`); for (const [k, t] of [...r.out, ...p.errors.map(e => ["script error", e])]) { const key = k + "\t" + t; if (!found.has(key)) found.set(key, []); found.get(key).push(where); }
+    for (const mode of MODES[st[1]]) for (const w of at) for (const dark of w === at[0] && !av.includes("--light") ? [false, true] : [false]) jobs.push(async () => { const where = `${st[0]}, ${{ basic: "Basic", adv: "Advanced", cmp: "Compare" }[mode]}, ${w}px${dark ? ", dark" : ""}`; let p;
+      try { p = await L.show(st, { w, dark, mode }); const r = await p.evaluate(`(${rules.toString()})()`); for (const [k, t] of [...r.out, ...p.errors.map(e => ["script error", e])]) { const key = k + "\t" + t; if (!found.has(key)) found.set(key, []); found.get(key).push(where); }
         await p.context().close(); }
       catch (e) { found.set(`state\t${where}: ${e.message.split("\n")[0]}`, [where]); } }); }
   // R15 the left pane is one tab's, at every width and after every change of width (Lief, 12/30/2026: Planner and Events side by side, neither tab selected)
