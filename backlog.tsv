@@ -1,8 +1,8 @@
 ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note	Group	Prelim Value	Prelim Effort
 PTO-036	Export	2.2A		Open	v2_3_features	Share link encoding the plan, with social icons (Facebook, Twitter, Instagram, TikTok, Share, and the like)	Medium	Medium	C14c	Also unlocks plan comparison.	G3 Sharing and output	Medium	Medium
-PTO-605	Planner	2.2A		Open	v2_3_features	Auto Maxxer for several Cals at once, chosen from the left pane or within the Timeline				Lief, chat 115: its own item, out of PTO-596 (was PTO-439)	G2 Planner model		
-PTO-607	Planner	2.2A		Open	v2_3_features	Several Cals on: on the days where the Cals shown align, the PTO Maxxer functions work, if possible				Lief, chat 115; recorded, not built	G2 Planner model		
-PTO-653	UX	2.2A		Open	v2_3_features	A third mode beside Basic and Advanced for the features of several Cals				Version by Lief, 12/31/2026; its name and scope are proposed, not decided			
+PTO-605	Planner	2.2A		In progress	v2_3_features	Auto Maxxer for several Cals at once, chosen from the left pane or within the Timeline				Lief, chat 115: its own item, out of PTO-596 (was PTO-439)	G2 Planner model		
+PTO-607	Planner	2.2A		In progress	v2_3_features	Several Cals on: on the days where the Cals shown align, the PTO Maxxer functions work, if possible				Lief, chat 115; recorded, not built	G2 Planner model		
+PTO-653	UX	2.2A		In progress	v2_3_features	Compare: a third mode above Advanced for everything that takes several Cals				Name and scope by Lief, 12/31/2026: Compare			
 PTO-714	Export	2.2A		Open	v2_3_features	Share is context aware: it offers the item open in the window in use				After PTO-036. Lief, 12/31/2026: do not build yet	G3 Sharing and output		
 PTO-716	Planner	2.2A		Built	v2_3_features	Planner: an Off Work Blackout shows shaded on its card, not outlined							
 PTO-717	UX	2.2A		Built	v2_3_features	Menu: the reset reads Reset All Settings in Basic, Reset All in Advanced and Reset All Plans in Compare							
