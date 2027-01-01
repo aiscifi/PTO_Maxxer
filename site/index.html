@@ -136,7 +136,7 @@ button, input, select { font: inherit; color: inherit; }
 .cell.entry label { color: var(--ink); }
 .cell.entry input { width: 3.2ch; font-family: var(--f-data); font-size: 30px; font-weight: 600; line-height: 1.1; border: none; background: transparent; padding: 0; -moz-appearance: textfield; appearance: textfield; }
 .cell.entry input::-webkit-inner-spin-button, .cell.entry input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
-.cell.entry:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }   /* PTO-023 (A12): the page focus ring; a 35% bronze glow until v0.8.64 */
+.cell.entry:focus-within { outline: 2px solid var(--focus); outline-offset: -1px; }   /* PTO-023 (A12): the page focus ring; a 35% bronze glow until v0.8.64 */
 .cell.entry input:focus, .cell.entry input:focus-visible { outline: none; } /* the box itself shows focus; the inner ring looked like a second box */
 .cell .v { font-family: var(--f-data); font-size: 30px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .cell.big { background: var(--ink); border-color: var(--ink); }
@@ -217,7 +217,11 @@ body.lc .gutter::after { background: var(--streak); } body.lc .phandle { border-
 }
 /* PTO-396 (Lief, chat 87): a box the pointer is over, or that holds the focus, takes the 2px --focus outline of PTO-395's open drop;
    a hover on its title shows #hovtip, what to do there (the menu's surface, 13px) */
-.strip > .panel:is(:hover, :has(:focus-visible)) { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }   /* PTO-551 (Lief, chat 107): the outline follows the pointer and leaves with it; keyboard focus inside shows it too (:focus-within kept it after a click until v2.1.s) */
+/* PTO-713 (Lief, 12/31/2026: "2px Yellow Outline that consumes the field outline and one px around it. No Label."): on a page as it first opens, Available is where to start. The box has no outline of its own then,
+   nor while a figure in it is being typed: one outline at a time. The focus outline of such a field takes the same place, in blue (2px off the field until v2.2.41). */
+:root { --cue: #B88A00; } :root[data-theme="dark"] { --cue: #FFD21F; } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --cue: #FFD21F; } }
+#p-days.cue .meter .mgrp:not(.gone) .cell.entry:not(:focus-within, .mgrp:not(.gone) ~ .mgrp *) { outline: 2px solid var(--cue); outline-offset: -1px; }
+.strip > .panel:not(.cue, :has(.meter .cell.entry:focus-within)):is(:hover, :has(:focus-visible)) { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }   /* PTO-551 (Lief, chat 107): the outline follows the pointer and leaves with it; keyboard focus inside shows it too (:focus-within kept it after a click until v2.1.s) */
 @media screen and (min-width: 901px) {
   :is(.pane[data-p="events"], body:is(.tlon, .yron) .main):is(:hover, :has(:focus-visible)) { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }   /* not the Planner's: its cards take the outline, as the months do in the calendar (PTO-626), and stand in no frame (Lief, 12/30/2026) */
   /* PTO-551 (Lief, chat 107, option b): in the calendar the pane has no edge and the month under the pointer takes the outline, drawn inside it so
@@ -759,11 +763,16 @@ body.mo2 #year { grid-template-columns: repeat(auto-fill, minmax(min(100%, max(v
 /* PTO-095: accrual (the Accruals fold in PTO Days since PTO-281), and paydays on the calendar */
 /* PTO-020, PTO-132: the Starting Date panel, and the balance on that date in PTO Days */
 /* PTO-338 (Lief, chat 76): Blackout Dates (Special PTO until v1.0.a). A line a break: name, first day, last day, Off Work or At Work, x */
-.mlist { margin-top: 4px; } .mlist .mrow { flex-wrap: wrap; row-gap: 4px; margin-top: 10px; } .mlist .mrow .mname { flex: 1 0 100%; }   /* PTO-473 (Lief, chat 96): the name has a line of its own, its dates under it */
-.mlist .mrow { border: 1px solid var(--leave); border-radius: var(--r); padding: 6px; }   /* PTO-473 (Lief, chat 96): an outline holds a break's fields together (a line at the left until v2.0.54) */ .mlist .mrow.pre { border-color: var(--pre); } .mlist .mrow.wrk { border-style: dashed; }
-.mlist .mkind { flex: 1 1 0; min-width: 0; box-sizing: border-box; height: 28px; padding: 0; border: 1px solid var(--leave); border-radius: var(--r); background: color-mix(in srgb, var(--leave) 30%, var(--surface)); color: var(--ink); font: 600 12px/1 var(--f-body); white-space: nowrap; cursor: pointer; } .mlist .mkind.wrk { border-style: dashed; background: var(--surface); } .mlist .mkind.pre { border-color: var(--pre); background: color-mix(in srgb, var(--pre) 38%, var(--surface)); } .mlist .mkind:hover { border-color: var(--ink); }   /* PTO-646: Off Work or At Work, in the day's look on the calendar: filled is off, dashed is worked */
+.mlist { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+/* PTO-711 (Lief, 12/31/2026): an entry is two rows in one outline (PTO-473): its name with x at the top right, then its dates and Off Work or At Work. 6px between any two, and each focus outline
+   stands inside its own control, so it touches nothing beside it; after a mouse there is none (.byp). A new entry has a gray outline, a saved one Blackout's. */
+.mlist .mrow { display: grid; grid-template-columns: calc(8ch + 8px) calc(8ch + 8px) minmax(0, 1fr) 28px; gap: 6px; margin: 0; padding: 6px; border: 1px solid var(--leave); border-radius: var(--r); font-size: 12px; } .mlist .mrow.pre { border-color: var(--pre); } .mlist .mrow.wrk { border-style: dashed; } .mlist .mrow.new { border-color: var(--field); }
+.mlist .mrow .mname { grid-column: 1 / 4; } .mlist .mrow .mkind { grid-column: 3 / 5; } .mlist .mrow .mgo { grid-column: 1 / -1; }
+.mlist .mkind { min-width: 0; box-sizing: border-box; height: 28px; padding: 0; border: 1px solid var(--leave); border-radius: var(--r); background: color-mix(in srgb, var(--leave) 30%, var(--surface)); color: var(--ink); font: 600 12px/1 var(--f-body); white-space: nowrap; cursor: pointer; } .mlist .mkind.wrk { border-style: dashed; background: var(--surface); } .mlist .mkind.pre { border-color: var(--pre); background: color-mix(in srgb, var(--pre) 38%, var(--surface)); } .mlist .mkind:hover { border-color: var(--ink); }   /* PTO-646: Off Work or At Work, in the day's look on the calendar: filled is off, dashed is worked */
 #pre-err.note { color: var(--ink); }
-.mlist .mdel { flex: none; width: 26px; padding: 2px 0; text-align: center; } .mlist .mgo { flex: none; width: 26px; padding: 0; border: 0; background: none; font: 700 12px/28px var(--f-body); color: var(--focus); cursor: pointer; } .mlist .mgo:hover:not(:disabled) { text-decoration: underline; } .mlist .mgo:disabled { color: var(--muted); cursor: not-allowed; }
+.mlist .mdel { width: 28px; height: 28px; padding: 0; border-radius: var(--r); font-size: 17px; text-align: center; } .mlist .mdel:hover { background: var(--pick); color: var(--ink); }
+.mlist :is(.mgo, .mnew) { height: 28px; padding: 0 10px; border: 1px solid var(--field); border-radius: var(--r); background: var(--surface); color: var(--focus); font: 700 12px/1 var(--f-body); cursor: pointer; } .mlist :is(.mgo, .mnew):hover:not(:disabled) { background: var(--pick); color: var(--ink); } .mlist .mgo:disabled { border-color: var(--line); color: var(--muted); cursor: not-allowed; }
+.mlist :is(input, button):focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; } .mlist .byp:focus-visible { outline: none; }
 /* PTO-050 (Lief, chat 88): a part day: the pre-approved day's mark in the PTO ink, its hours where PTO reads; and its row in PTO Maxxer */
 .lg.part, .day.part { background: color-mix(in srgb, var(--pto) 16%, var(--surface)); border: 2px solid var(--pto); --bw: 2px; } .day.part .n { color: var(--ink); }
 .day.part::after { content: attr(data-h); position: absolute; right: 3px; top: 3px; font-family: var(--f-data); font-size: 9px; font-weight: 700; color: var(--ink); }
@@ -885,10 +894,11 @@ body.basic .ths { display: none; }
 .aunt input[type=range] { -webkit-appearance: none; appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; background: none; cursor: inherit; outline: none; }
 .aunt input[type=range]::-webkit-slider-runnable-track { height: var(--auh); background: none; } .aunt input[type=range]::-moz-range-track { height: var(--auh); background: none; }
 .aunt input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: var(--auh); border: 0; background: none; box-shadow: none; } .aunt input[type=range]::-moz-range-thumb { width: 22px; height: var(--auh); border: 0; background: none; box-shadow: none; }
-.sugfold > summary[hidden] { display: none; } .sugfold > .sugs { margin-top: 6px; } @media screen and (min-width: 901px) { .sugfold > summary[hidden] ~ .sugs { margin-top: 0; } }   /* PTO-626: the first card as far under the pane's top as the Events search */
-/* PTO-315 (Lief, chat 68): the year dividers of PTO Maxxer in the calendar year break's color and data font (.yrule), at 18px and a 3px rule */
-.sugfold > .divlab { font-family: var(--f-data); font-size: 18px; font-weight: 800; letter-spacing: .1em; color: var(--c-legal); }
-.sugfold > .divlab::before, .sugfold > .divlab::after { border-top: 3px solid var(--c-legal); border-radius: 2px; }
+.sugfold > summary[hidden] { display: none; } .sugfold > .sugs { margin-top: 10px; } @media screen and (min-width: 901px) { .sugfold > summary[hidden] ~ .sugs { margin-top: 0; } }   /* PTO-626: the first card as far under the pane's top as the Events search */
+/* PTO-315, PTO-712 (Lief, 12/31/2026: larger, and "Color it Yellow for good visibility"): the Planner's year dividers, in the data font at 26px with a 5px rule (18px, 3px and the holiday blue until v2.2.40). --yrc: yellow on a dark page; a deep gold on a light one, where yellow cannot be read */
+:root { --yrc: #946F00; } :root[data-theme="dark"] { --yrc: #FFD21F; } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --yrc: #FFD21F; } }
+.sugfold > .divlab { font-family: var(--f-data); font-size: 26px; font-weight: 800; letter-spacing: .1em; line-height: 1.2; color: var(--yrc); }
+.sugfold > .divlab::before, .sugfold > .divlab::after { border-top: 5px solid var(--yrc); border-radius: 3px; }
 .sugfold:not([open]) > .divlab { color: var(--muted); } .sugfold:not([open]) > .divlab::before, .sugfold:not([open]) > .divlab::after { border-top-color: var(--line); }
 .pchip { display: none; position: absolute; left: 0; right: 0; top: 17px; font: 600 10.5px/13px var(--f-body); font-variant-numeric: tabular-nums; text-align: center; white-space: nowrap; background: color-mix(in srgb, var(--pto) 14%, var(--surface)); color: var(--ink); }
 .day.pay .pchip { display: block; }
@@ -1329,7 +1339,7 @@ body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.
 .strip .mgrp .cell { grid-row: 2; box-sizing: border-box; height: 28px; padding: 0; }
 .strip .mgrp .cell.entry { flex-direction: row; align-items: stretch; gap: 0; }
 .strip .mgrp .cell.entry input { flex: 1 1 0; width: auto; cursor: text; }
-.strip .mgrp .mh { grid-row: 3; align-self: start; margin-top: 1px; font-size: 11.5px; font-weight: 500; line-height: 15px; letter-spacing: 0; text-transform: none; }
+.strip .mgrp .mh { grid-row: 3; align-self: start; margin-top: 6px; /* PTO-710 (Lief, 12/31/2026): 1px until v2.2.40, where the focus outline met the words */ font-size: 11.5px; font-weight: 500; line-height: 15px; letter-spacing: 0; text-transform: none; }
 .mstep { flex: 0 0 18px; padding: 0; border: none; border-radius: var(--r); background: none; color: var(--muted);
   font-family: var(--f-body); font-size: 13px; font-weight: 700; line-height: 1; cursor: pointer; }
 .mstep:hover { color: var(--ink); background: var(--bg); } .mstep:disabled { opacity: .45; cursor: default; background: none; color: var(--muted); }
@@ -1464,7 +1474,7 @@ body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.
 #st-in, #en-in, #rn-in { width: calc(9ch + 12px); padding: 0 4px; text-align: center; }
 #pers-date { width: calc(5ch + 20px); padding-left: 8px; padding-right: 4px; } #pers-name { padding-left: 9px; padding-right: 9px; }
 
-.mlist .mrow .mname { padding-left: 7px; padding-right: 7px; } .mlist .mrow :is(.mdate, .mnum) { width: calc(8ch + 4px); padding-left: 0; padding-right: 0; }
+.mlist .mrow .mname { padding-left: 7px; padding-right: 7px; } .mlist .mrow .mdate { width: auto; padding-left: 0; padding-right: 0; }
 #p-special .mpills { margin-top: 2px; } #p-special .mlist { margin-top: 10px; } #p-pers .padd { margin-top: 2px; }
 /* PTO-406 (Lief, chat 87): the masthead's controls one height (38px, the icon pair's) and one outline (1px --field, radius --r): Country,
    Compare and the icon pair. Was 33px fields in --field at 4px beside 38px buttons in --line at 6px. */
@@ -1493,7 +1503,7 @@ body.basic:not(.multi) #yr-nm { display: none; } body.basic:not(.multi) .yr .tlh
 :root[data-pal] .day.sel:is(.pto, .legal) { --ring: inset 0 0 0 2px var(--surface), 0 0 0 2px var(--sel); }   /* a color theme's ring may be as dark as the day: a light line inside it */
 @media (max-width: 900px) { body.mon1 .day .pchip { top: 19px; } }   /* clear of the 15px figure */
 @media (pointer: coarse) { .win-x, .strip .stclr { min-width: 32px; min-height: 32px; } .strip .mgrp:not(.c4) .mstep { flex-basis: 24px; }
-  .strip .fs, #pro-c { position: relative; } :is(.strip .fs, #pro-c, .strip .calcp button)::before { content: ""; position: absolute; inset: -8px -6px; } .sdots button { min-width: 24px; min-height: 24px; } .strip .mlist .mdel { min-width: 28px; min-height: 28px; } 
+  .strip .fs, #pro-c { position: relative; } :is(.strip .fs, #pro-c, .strip .calcp button)::before { content: ""; position: absolute; inset: -8px -6px; } .sdots button { min-width: 24px; min-height: 24px; } 
   .plist :is(.pd, .pn, .x) { min-height: 28px; } .plist .x { min-width: 28px; } #detail .evs .stw, #tree .evs .stw { min-height: 25px; } }
 </style>
 </head>
@@ -1783,7 +1793,7 @@ body.basic:not(.multi) #yr-nm { display: none; } body.basic:not(.multi) .yr .tlh
           <summary class="divlab" title="Dates your employer sets: a shutdown, or days when no PTO is allowed"><span class="fs" id="bof-l">Blackout</span></summary>
         <div class="drop" id="p-special">
           <div class="mpills" role="group" aria-label="Fill in a set of breaks">
-            <button type="button" class="swap" id="mp-leave" title="Each break you add is named Leave. Click again to remove them"><span class="sw-a">Leave</span><span class="sw-b" aria-hidden="true">Confirm</span></button>   <!-- PTO-477 (Lief, chat 97): first, one of three as Teaching and Manufacturing -->
+            <button type="button" class="swap" id="mp-leave" title="Each break you add is named Personal Leave. Click again to remove them"><span class="sw-a">Leave</span><span class="sw-b" aria-hidden="true">Confirm</span></button>   <!-- PTO-477 (Lief, chat 97): first, one of three as Teaching and Manufacturing -->
             <button type="button" class="swap" id="mp-teacher" title="Fills in a school year’s breaks. Click again to remove them"><span class="sw-a">Teaching</span><span class="sw-b" aria-hidden="true">Confirm</span></button>
             <button type="button" class="swap" id="mp-manu" title="Fills in plant shutdowns. Click again to remove them"><span class="sw-a">Manufacturing</span><span class="sw-b" aria-hidden="true">Confirm</span></button>
           </div>
@@ -2022,7 +2032,7 @@ const META={"years": [2027, 2028, 2029], "leadIn": {"i": -1, "name": "New Year's
 // PTO-009: three scenarios and the theme are kept in this browser's localStorage. Nothing leaves the browser.
 // Several years in a row (META.years); day numbers count from Jan 1 of the first. Lead-in day before, lead-out days after: view only.
 // PTO-205: the publish label, written in by build/scripts/assemble.py from PTO_LABEL (tools/publish-prep). A build without one, the page test included, reads "dev".
-const BUILD_RAW = "v2.2.40", BUILD = BUILD_RAW[0] === "/" ? "dev" : BUILD_RAW;   // PTO-346: not shown on the page; publish-prep and tools/deploy check the label here
+const BUILD_RAW = "v2.2.42", BUILD = BUILD_RAW[0] === "/" ? "dev" : BUILD_RAW;   // PTO-346: not shown on the page; publish-prep and tools/deploy check the label here
 const YEARS = META.years, YEAR = YEARS[0], YLAST = YEARS[YEARS.length - 1];
 // PTO-451 (Lief, chat 95): no field here is a login or a card. Each carries the marks LastPass, 1Password, Bitwarden and Dashlane read as "leave alone" (the template's fields carry them in the markup)
 function noFill(i) { i.autocomplete = "off"; i.setAttribute("data-lpignore", "true"); i.setAttribute("data-1p-ignore", ""); i.setAttribute("data-bwignore", ""); i.setAttribute("data-form-type", "other"); return i; }
@@ -2837,7 +2847,7 @@ function pickSched(k) {
 const mandPreset = k => META.mandated.filter(m => m.set === k).map(m => ({ name: m.name, a: m.a, b: m.b, t: k }));
 const MSETS = ["leave", "teacher", "manu"], MNAME = { leave: "Leave", teacher: "Teaching", manu: "Manufacturing" };
 // PTO-477 (Lief, chat 97): Leave is the third of the one-of-three pills and works as the other two (his word, v2.0.59). Its set has no preset dates: on, the entry
-// row is named Leave and each break added there while it is on is Leave's (t: "leave"); it is on from the press, before any break is added (SXD.lv, in memory).
+// row is named Personal Leave and each break added there while it is on is Leave's (t: "leave"); it is on from the press, before any break is added (SXD.lv, in memory).
 const mandOn = k => S.mand.list.some(r => r.t === k) || (k === "leave" && SXD.lv);
 const mandSig = l => JSON.stringify(l.map(r => [r.a, r.b, r.name, !!r.w]).sort()), mandChanged = k => mandSig(S.mand.list.filter(r => r.t === k)) !== mandSig(mandPreset(k));   // PTO-462: the set is no longer the standard one
 const disarmMand = () => { for (const k of MSETS) { const b = $("mp-" + k); if (!b.dataset.arm) continue; delete b.dataset.arm; b.removeAttribute("aria-label"); clearTimeout(b.t); } };
@@ -2849,11 +2859,11 @@ function mandClick(k, ev) {
   if (on && !armed && mandChanged(k)) { b.dataset.arm = 1; b.setAttribute("aria-label", `Confirm removing the ${MNAME[k]} breaks and your changes to them`); b.t = setTimeout(disarmMand, 6000); return; }
   // PTO-411 (Lief, chats 87 and 88): the pills are one of a kind. A press on another pill takes this set's rows out and keeps them as they
   // stand (S.mand.kept), so a press back brings the user's own dates; a confirmed clear forgets them.
-  const kept = S.mand.kept, lvOff = () => { SXD.lv = false; if (SXD.name.trim() === LEAVE) SXD.name = ""; };
+  const kept = S.mand.kept, lvOff = () => { SXD.lv = false; if (SXD.name.trim() === LEAVE) SXD.name = ""; if (sxBlank()) SXD.open = false; };
   if (on) { S.mand.list = S.mand.list.filter(r => r.t !== k); if (k === "leave") lvOff(); }
   else { for (const o of MSETS) if (o !== k && S.mand.list.some(r => r.t === o)) kept[o] = S.mand.list.filter(r => r.t === o);
     lvOff(); S.mand.list = [...S.mand.list.filter(r => !r.t), ...(kept[k] || mandPreset(k))].slice(0, MAND_MAX);
-    if (k === "leave") { SXD.lv = true; SXD.name = LEAVE; SXD.w = false; sxFocus = SXD.a ? "bo-b" : "bo-a"; } }
+    if (k === "leave" && !kept[k]) { Object.assign(SXD, { open: true, lv: true, name: SXD.name.trim() || LEAVE, w: false }); sxFocus = SXD.a ? "bo-b" : "bo-a"; } }   // it has no dates to fill in, so its entry opens (PTO-711)
   delete kept[k];
   schedChanged();
 }
@@ -2861,12 +2871,13 @@ const MAND_MAX = 24;
 // ---------- PTO-338 (Lief, chat 76): Blackout Dates (Special PTO, PTO-149, until v1.0.a) ----------
 // One list, drawn by renderPre. A row is a break that is already set: its name, first day, last day, whether the user works, and an x.
 // A row is a leave or a shutdown, or dates that are worked (S.mand.list, PTO-012, PTO-646). A run of pre-approved days (PRE, PTO-132; its
-// name is PRENAME) is listed too, from a plan of v2.2.d or before; none can be added. The last row is the entry row (SXD, in
-// memory only): Enter, or its button, adds it and leaves a new empty row.
-const SXD = { name: "", a: "", b: "", w: false, lv: false };
-let sxFocus = "";
+// name is PRENAME) is listed too, from a plan of v2.2.d or before; none can be added. PTO-711 (Lief, 12/31/2026: a second entry that "just sits there and waits
+// isn't satisfying"): Add Blackout stands under the rows and opens a new entry in its place (SXD, in memory only); Enter or Add keeps it, its x or Escape drops it, and the button is back.
+const SXD = { name: "", a: "", b: "", w: false, lv: false, open: false };
+const SXNONE = { name: "", a: "", b: "", w: false, lv: false, open: false }, sxBlank = () => !SXD.a.trim() && !SXD.b.trim() && ["", LEAVE].includes(SXD.name.trim());
+let sxFocus = "", sxKey = true;   // sxKey: the control to focus was pressed by the keyboard, so it shows its outline; after a mouse it does not
 function renderMand() { for (const k of MSETS) $("mp-" + k).setAttribute("aria-pressed", mandOn(k)); }
-const LEAVE = "Leave";
+const LEAVE = "Personal Leave";   // PTO-711 (Lief, 12/31/2026); "Leave" until v2.2.41, still the name on breaks saved then
 const LOPEN = new Set();   // PTO-290: the Employer Holidays year folds open
 function renderSchedule() {
   renderMand();
@@ -4734,7 +4745,7 @@ const monthSpan = x => { const a = MNAMES[dateOf(x.a).getMonth()], b = MNAMES[da
 // "New Year's + January"). Three or more: the month.
 // A run that merges or splits is named again.
 // PTO-629: a Blackout break that has a name of its own keeps it, as written: alone, or after one other name ("Presidents' Day + Spring Break"); no month beside it.
-const blkName = i => { const n = (MAND.get(i) || "").trim(); return !n || n === "Blackout" || n === LEAVE ? "" : n; };
+const blkName = i => { const n = (MAND.get(i) || "").trim(); return !n || n === "Blackout" || n === "Leave" || n === LEAVE ? "" : n; };
 // PTO-633 (Lief, 12/30/2026): a Reminder, default, picked in Events or typed, names the break its day is in. With Reminders off in the Planner's filter a card has the name only where PTO is used on the day (or was, on a day given back that the card still shows)
 function runNames(x, card) {
   const held = k => !card || PF.on.rem || PTO.has(k) || PART.has(k) || GIVEN.has(k) || !!x.own?.has(k) || !!x.p?.includes(k);
@@ -6046,7 +6057,7 @@ function renderPre() { const bo = S.mand.list.length > 0 || PRE.size > 0; foldSa
   // reads Off Work or At Work, and a press steps it to the other. A line saved with PTO on before v2.2.e keeps its days in PRE and on the balance: its button says how many (n), and a press gives them back.
   const kind = (w, what, set, n) => { const b = document.createElement("button"), at = n ? `${n} PTO` : w ? "At Work" : "Off Work"; b.type = "button"; b.className = "mkind" + (n ? " pre" : w ? " wrk" : ""); b.textContent = at;
     b.title = n ? `${plural(n, "PTO day")} on your balance, from an earlier version. Click to give them back` : w ? "You work on these dates, with no PTO allowed. Click for Off Work" : "You are off, at no cost in PTO. Click for At Work";
-    b.setAttribute("aria-label", `${what}: ${at}. Change to ${n || w ? "Off Work" : "At Work"}`); b.addEventListener("click", () => set(!n && !w)); return b; };
+    b.setAttribute("aria-label", `${what}: ${at}. Change to ${n || w ? "Off Work" : "At Work"}`); b.addEventListener("click", ev => { sxKey = !ev.detail; set(!n && !w); }); return b; };
   const wName = (n, w) => w && n === "Break" ? "Blackout" : !w && n === "Blackout" ? "Break" : n;   // a row with no name of its own
   const bad = (inp, m) => { inp.setAttribute("aria-invalid", "true"); preErr(m); };
   for (const x of rows) {
@@ -6065,7 +6076,7 @@ function renderPre() { const bo = S.mand.list.length > 0 || PRE.size > 0; foldSa
       const toMand = w => { if (S.mand.list.length >= MAND_MAX) return preErr(`${MAND_MAX} lines at most.`);
         const name = wName((PRENAME.get(r.a) || "Break").slice(0, 24), w); PRENAME.delete(r.a); r.days.forEach(k => PRE.delete(k));
         S.mand.list.push({ name, a: isoOf(r.a), b: isoOf(r.b), ...(w ? { w } : {}) }); preErr(`${plural(r.days.length, "PTO day")} back on your balance.`, true); sxFocus = at; schedChanged(); };   // the balance never changes without a word
-      del.addEventListener("click", () => { r.days.forEach(k => PRE.delete(k)); preErr(""); ptoChanged(); });
+      del.addEventListener("click", ev => { r.days.forEach(k => PRE.delete(k)); preErr(""); sxFocus = "bo-new"; sxKey = !ev.detail; ptoChanged(); });
       K = kind(false, x.name, toMand, r.days.length);
     } else {
       nm.addEventListener("change", () => { r.name = nm.value.trim() || wName("Break", r.w); schedChanged(); });
@@ -6073,34 +6084,40 @@ function renderPre() { const bo = S.mand.list.length > 0 || PRE.size > 0; foldSa
         const iso = v ? mandParse(v) : "", o = key === "a" ? "b" : "a", oi = key === "a" ? B : A, ov = oi.value.trim(), oiso = ov ? mandParse(ov) : "", held = oiso === null ? r[o] : oiso, other = mandIdx(held), me = iso ? mandIdx(iso) : null;   // PTO-462: the other day as it stands in its field, so a break moved later, first day first, is taken once both are typed
         if (iso === null) return bad(inp, "Enter a date as mm/dd/yy."); if (me !== null && other !== null && (key === "a" ? me > other : me < other)) return bad(inp, "The first day must be on or before the last day.");
         r[key] = iso; r[o] = held; preErr(""); schedChanged(); });
-      del.addEventListener("click", () => { S.mand.list.splice(S.mand.list.indexOf(r), 1); preErr(""); schedChanged(); });
+      del.addEventListener("click", ev => { S.mand.list.splice(S.mand.list.indexOf(r), 1); preErr(""); sxFocus = "bo-new"; sxKey = !ev.detail; schedChanged(); });
       K = kind(!!r.w, x.name, w => { if (w) r.w = true; else delete r.w; r.name = wName(r.name, w); preErr(""); sxFocus = at; schedChanged(); });
     }
-    K.id = at; row.append(nm, A, B, K, del); el.appendChild(row);
+    K.id = at; row.append(nm, del, A, B, K); el.appendChild(row);
   }
-  // The entry row. What is typed is kept in SXD across redraws; nothing is added until Enter or the button.
-  { const row = document.createElement("div"); row.className = "mrow new" + (SXD.w ? " wrk" : "");
-    const nm = field("mname", "Name of a new break", SXD.name, "New Blackout Name"), A = field("mdate", "First day of a new break, mm/dd/yy", SXD.a), B = field("mdate", "Last day of a new break, mm/dd/yy, or empty for one day", SXD.b);
-    const go = document.createElement("button"); go.type = "button"; go.className = "mgo"; go.textContent = "Add"; go.setAttribute("aria-label", "Add this break");   // PTO-646 (Lief, 12/30/2026): the Enter symbol is gone; Add stands in its place, greyed until a first day is typed, for a mouse and for a phone, whose number pad has no Enter
+  // Add Blackout, or the new entry it opened. What is typed is kept in SXD across redraws; nothing is added until Enter or Add.
+  if (!SXD.open) { const b = document.createElement("button"); b.type = "button"; b.id = "bo-new"; b.className = "mnew"; b.textContent = "+ Add Blackout"; b.setAttribute("aria-label", "Add Blackout"); b.title = "Opens a new entry: a name, its dates, and Off Work or At Work";
+    b.addEventListener("click", () => { if (S.mand.list.length >= MAND_MAX) return preErr(`${MAND_MAX} lines at most.`); preErr(""); SXD.open = true; if (!SXD.name && mandOn("leave")) { SXD.lv = true; SXD.name = LEAVE; } sxFocus = SXD.lv ? "bo-a" : "bo-name"; renderPre(); });
+    el.appendChild(b); }
+  else { const row = document.createElement("div"); row.className = "mrow new"; row.setAttribute("role", "group"); row.setAttribute("aria-label", "New Blackout");
+    const nm = field("mname", "Name of a new break", SXD.name, "Name (optional)"), A = field("mdate", "First day of a new break, mm/dd/yy", SXD.a), B = field("mdate", "Last day of a new break, mm/dd/yy, or empty for one day", SXD.b);
+    const go = document.createElement("button"), x = document.createElement("button"); go.type = x.type = "button"; go.className = "mgo"; go.textContent = "Add"; go.setAttribute("aria-label", "Add this break");   // a button as well as Enter: a phone's number pad has no Enter (PTO-646)
+    x.className = "mdel"; x.textContent = "\u00d7"; x.title = "Close without adding"; x.setAttribute("aria-label", "Close without adding");
     const ready = () => { go.disabled = !SXD.a.trim(); go.title = go.disabled ? "Type a first day. One day needs no last day" : "Or press Enter"; }; ready();
-    nm.id = "bo-name"; A.id = "bo-a"; B.id = "bo-b"; go.id = "bo-go";
-    const add = () => { const va = A.value.trim(), vb = B.value.trim(), name = nm.value.trim(); if (!va && !vb) return;
+    nm.id = "bo-name"; A.id = "bo-a"; B.id = "bo-b"; go.id = "bo-go"; x.id = "bo-x";
+    const shut = key => { Object.assign(SXD, SXNONE); preErr(""); sxFocus = "bo-new"; sxKey = key; renderPre(); };
+    const add = key => { const va = A.value.trim(), vb = B.value.trim(), name = nm.value.trim(); if (!va && !vb) return;
       const a = mandParse(va), b = vb ? mandParse(vb) : a, fail = (m, f) => bad(f === "b" ? B : A, m);
       for (const i of [A, B]) i.removeAttribute("aria-invalid");
-      let first;
-      { if (!a) return fail("Enter the first day as mm/dd/yy.", "a"); if (!b) return fail("Enter the last day as mm/dd/yy, or leave it empty for a single day.", "b");
-        if (mandIdx(b) < mandIdx(a)) return fail("The last day is before the first.", "b"); if (mandIdx(a) < floorI()) return fail(before(), "a");
-        if (S.mand.list.length >= MAND_MAX) return fail(`${MAND_MAX} lines at most.`, "a");
-        S.mand.list.push({ name: name || wName("Break", SXD.w), a, b, ...(SXD.lv ? { t: "leave" } : {}), ...(SXD.w ? { w: true } : {}) }); first = mandIdx(a); }
-      SXD.name = SXD.lv ? LEAVE : ""; SXD.a = SXD.b = ""; SXD.w = false; sxFocus = "bo-name"; preErr("");
+      if (!a) return fail("Enter the first day as mm/dd/yy.", "a"); if (!b) return fail("Enter the last day as mm/dd/yy, or leave it empty for a single day.", "b");
+      if (mandIdx(b) < mandIdx(a)) return fail("The last day is before the first.", "b"); if (mandIdx(a) < floorI()) return fail(before(), "a");
+      if (S.mand.list.length >= MAND_MAX) return fail(`${MAND_MAX} lines at most.`, "a");
+      S.mand.list.push({ name: name || wName("Break", SXD.w), a, b, ...(SXD.lv ? { t: "leave" } : {}), ...(SXD.w ? { w: true } : {}) }); const first = mandIdx(a);
+      Object.assign(SXD, SXNONE); sxFocus = "bo-new"; sxKey = key; preErr("");
       schedChanged();
       if (CELLS.get(first)) see(CELLS.get(first), { block: "center", behavior: "smooth" }); };
     for (const [k, i] of [["name", nm], ["a", A], ["b", B]]) { i.addEventListener("input", () => { SXD[k] = i.value; ready(); if ($("pre-err").textContent) { preErr(""); for (const j of [A, B]) j.removeAttribute("aria-invalid"); } });
-      i.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); add(); } }); }
-    go.addEventListener("click", add);
+      i.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); add(true); } }); }
+    row.addEventListener("keydown", e => { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); shut(true); } });   // the entry first, then the fold
+    go.addEventListener("click", ev => add(!ev.detail)); x.addEventListener("click", ev => shut(!ev.detail));
     const K = kind(SXD.w, "A new break", w => { SXD.w = w; sxFocus = "bo-kind"; renderPre(); }); K.id = "bo-kind";
-    row.append(nm, A, B, K, go); el.appendChild(row); }
-  if (sxFocus) { const f = $(sxFocus); sxFocus = ""; if (f && f.offsetParent !== null) f.focus({ preventScroll: true }); }
+    row.append(nm, x, A, B, K, go); el.appendChild(row); }
+  if (sxFocus) { const f = $(sxFocus), key = sxKey; sxFocus = ""; sxKey = true; if (f && f.offsetParent !== null) { if (!key) { f.classList.add("byp"); for (const e of ["keydown", "blur"]) f.addEventListener(e, () => f.classList.remove("byp"), { once: true }); }
+    f.focus({ preventScroll: true }); (f.closest(".mrow") || f).scrollIntoView({ block: "nearest" }); } }
 }
 
 // ---------- wiring ----------
@@ -6191,7 +6208,7 @@ function scnApply(d) {   // the state alone, nothing drawn: tlPlans reads the ot
   // PTO-338: a row with neither day is dropped (the blank row of v1.0.a and before); in a file of that time a Teacher or Manufacturer list was all the pill's
   const pills = ["teacher", "manu"], mrows = arr(md.list).filter(r => r && typeof r === "object"), old = pills.includes(md.k) && !mrows.some(r => pills.includes(r.t)) ? md.k : null;
   const mread = (l, tag) => l.slice(0, MAND_MAX).map(r => { const t = tag(r); return { name: String(r.name || "Break").slice(0, 24), a: day(r.a), b: day(r.b), ...(t ? { t } : {}), ...(r.w === true ? { w: true } : {}) }; }).filter(r => r.a || r.b);
-  S.mand = { k: null, list: mread(mrows, r => MSETS.includes(r.t) ? r.t : old), kept: {} }; SXD.lv = false;
+  S.mand = { k: null, list: mread(mrows, r => MSETS.includes(r.t) ? r.t : old), kept: {} }; SXD.lv = false; if (sxBlank()) Object.assign(SXD, SXNONE);
   for (const k of MSETS) { const l = mread(arr(obj(md.kept)[k]).filter(r => r && typeof r === "object"), () => k); if (l.length && !S.mand.list.some(r => r.t === k)) S.mand.kept[k] = l; }   // PTO-411
   mandNorm();
   mandBuild();
@@ -6341,6 +6358,7 @@ function scnFlip(k) {   // a plan on or off; the last one on stays
 const scnMany = () => SCN.on.size > 1 && (TLON || !YRON);   // PTO-592 (Lief, chat 113): the calendar shows several plans too; Year shows the one the page works on
 
 function scnMulti() {
+  $("p-days").classList.toggle("cue", SCN.list.every(L => !L.data));   // PTO-713 (Lief, 12/31/2026): where to start, until anything in any plan is changed
   if (YRON && SCN.on.size > 1) setYr(false);   // PTO-597 (Lief, chat 114): 12 months is for one option; several take the months as they were
   const m = scnMany(), was = document.body.classList.contains("multi"), t = `Off while ${["", "", "two", "three", "four"][SCN.on.size] || ""} Cals are on. Select a Cal\u2019s name ${TLON ? "in the Timeline" : "above the months"} to show it alone.`;
   document.body.classList.toggle("multi", m); for (const e of [...$("strip").children, ...$("lpane").querySelectorAll(":scope > .skip, :scope > .pane[data-p='max'] > :not(#p-max), #p-max > :not(#views)")]) e.inert = m;   // PTO-470: the views stay live, the way out of the Timeline. PTO-483 (Lief, chat 97): so does the Events tab; a step there is the plan the page works on
@@ -6482,7 +6500,7 @@ document.addEventListener("click", disarmMand);
 // PTO-639 (Lief, 12/28/2026): Your Schedule's Reset clears its submenus too: Shifts, Blackout (its pre-approved PTO, and rows begun but not added) and Reminders, each with the PTO on its day (E8)
 askReset("sdef", "Your Schedule, with its Shifts, Blackout and Reminders", () => { for (const p of [...PERS]) { for (const [i] of p.ev) persLet(p, i); unplace(p); } PERS.length = 0;
   $("pers-date").value = $("pers-name").value = $("pers-err").textContent = ""; $("pers-date").removeAttribute("aria-invalid");
-  S.mand = { k: null, list: [], kept: {} }; Object.assign(SXD, { name: "", a: "", b: "", w: false, lv: false }); PRE.clear(); PRENAME.clear(); preErr(""); schedDefault(); filtersChanged(); scnKeep(); });
+  S.mand = { k: null, list: [], kept: {} }; Object.assign(SXD, SXNONE); PRE.clear(); PRENAME.clear(); preErr(""); schedDefault(); filtersChanged(); scnKeep(); });
 // PTO-288 (Lief, chat 63): PTO Days Reset, the Your Schedule Reset's look and behavior: Days and Carryover (and a starting date's two figures) back to
 // "not entered", Accrual Mode Off, the pay cycle and first payday as the page opens. The starting date itself is Calendar View's.
 // PTO-306 (Lief, chat 66): PTO Days and PTO Accruals have no Reset (PTO-288 drew one; PTO-303 split it in two).
