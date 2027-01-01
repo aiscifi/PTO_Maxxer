@@ -4731,6 +4731,18 @@ prune(); buildYear(); viewYears(rngLoad()); buildPkg(); buildInputs(); buildAuto
 scnInit();
 modeInit(); requestAnimationFrame(sdots);   // PTO-434 (Lief, chat 94): Basic on a first visit, then the mode last picked here
 shareOpen();   // PTO-036: a link that carries a plan
+// PTO-721 (Lief, 01/01/2027): on a first visit the outline of the next box to use glows: Available, then the days of Your Schedule, the holiday set, Auto Maxxer's shapes, and PTO Boost, where it stays until that is
+// pressed. Any press on a box's choices counts, and using a later box moves the glow past it. A press in the calendar ends it, except at PTO Boost. Nothing is stored for it: a first visit is one with no plans kept,
+// and no shared plan in the address. It never scrolls the page or moves the focus.
+{ const G = [["days", '[id^="mcg"] button, #acr-acc button', '[id^="mcg"] input, #acr-acc input'], ["week", "#week button, #week2 button, #spills button"], ["hpkg", "#hpkg :is(input, label, button), #st-list *", "#usst-in"], ["strat", "#au-strat button"], ["boost", "#sumpd"]];
+  let at = 0; const to = n => { at = n; if (G[n]) ROOT.dataset.glow = G[n][0]; else delete ROOT.dataset.glow; }, link = u => /#p=/.test(u);
+  let was = true; try { was = Object.keys(localStorage).some(k => k === SCN_KEY || k.startsWith(SCN_OLD)); } catch (e) { was = false; }
+  if (!was && !link(location.hash)) { to(0);
+    const on = ev => { const e = ev.target; if (!G[at] || !e.closest) return; const k = G.findIndex(g => { const q = g[ev.type === "input" ? 2 : 1]; return q && ev.type !== "contextmenu" && ev.type !== "keydown" && e.closest(q); });
+      if (k >= at) to(k + 1); else if (at < G.length - 1 && ev.type !== "input" && e.closest(".main") && (ev.type !== "keydown" || ev.key === "Enter" || ev.key === " ")) to(G.length); };
+    for (const t of ["click", "input", "contextmenu", "keydown"]) addEventListener(t, on, true);
+    addEventListener("hashchange", ev => { if (link(ev.newURL)) to(G.length); });   // the address as it was asked for: shareOpen may have cleared it by now
+  } }
 if (NARROW.matches) goPane("cal", true);   // PTO-348 (Lief, chat 76): a phone opens on the Calendar pane (on PTO Maxxer until v1.0.b, PTO-114); from 901px the page opens on PTO Maxxer as before
 // PTO-642 (Lief, 12/28 and 12/29/2026): every hover text of the page is drawn here, in #hovtip, so that one rule places it. The browser draws a title at the pointer, on
 // whatever is there, and takes no direction; so a title is held back while the pointer is on its element and put back after.

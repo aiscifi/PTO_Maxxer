@@ -1021,3 +1021,9 @@ PTO-036: `shareLink` writes a plan link, `shareRead` reads one, `shareShow`, `sh
   `pcDo` finds the card a copy came from, with its Cal on the page (`eachCal`), and clicks the same button. `body.mcl`: the cards show, not the shared breaks.
 - **PTO-718, the filter.** `PCOFF` holds the Cals left out; `pcalTidy` drops one that is turned off. `#pcal-b` is in the tablist's grid, over the Planner tab, so `TABS` takes `[role=tab]` only.
 - **PTO-216, PTO-521.** `META.remIcons` (`reminder_icons.tsv`, in the order tried; the row with no id is taken out of the name first). `remMatch(name)` gives an id or ""; `remIcon(p)` is `p.ic` if chosen ("" is No Icon), else the match; `p.ic` is saved only when chosen. `ricOpen(o)` is the chooser, `RIC.ic` the icon chosen in the entry field. `icoOf(e)` draws an event's icon. The frozen test data carries a copy of the rows.
+
+
+## The first visit's glow (PTO-721)
+
+`data-glow` on the root names the box (`days`, `week`, `hpkg`, `strat`, `boost`); the block after `shareOpen()` sets it and the style does the rest. Nothing is stored: it starts only where no plans are kept (`SCN_KEY`, `SCN_OLD`) and
+the address holds no plan. A switch of light or dark keeps plans, so the next visit has no glow. `node tools/tests/glow.js` checks the order and what ends it: run it by hand.
