@@ -40,7 +40,7 @@ function rules() {
     else if (!off && c !== "pointer") bad("cursor", `${id(e)}: ${c} on a control`); else if (off && c === "pointer") bad("cursor", `${id(e)}: pointer on a control that is off`); }
   // R7 every control says what it is; a mark alone also says it on hover
   for (const e of ctl) { const l = one(e.getAttribute("aria-label") || (e.getAttribute("aria-labelledby") || "").split(" ").map(i => document.getElementById(i)?.textContent).join(" ") || e.innerText || e.labels?.[0]?.innerText || e.title); if (!l) bad("no name", id(e));
-    else if (e.matches("button") && !/[A-Za-z0-9]/.test(e.innerText) && !e.closest("[title]") && !e.dataset.tip && !e.matches(".mstep, .swt, .win-x, .tx, .sdots button, [role=switch]")) bad("no hover", `${id(e)}: ${l}`); }
+    else if (e.matches("button") && !/[A-Za-z0-9]/.test(e.innerText) && !e.closest("[title]") && !e.dataset.tip && !e.matches(".mstep, .swt, .win-x, .tx, .sdots button, [role=switch], .basic #au-strat button")) bad("no hover", `${id(e)}: ${l}`); }   // the shapes in Basic: their name is the line under the bar, and Lief took the hover off (PTO-725)
   // R8 contrast, where the ground is a plain color
   const rgb = c => { const m = c.match(/^rgba?\(([^)]+)\)/); if (m) { const v = m[1].split(/[ ,/]+/).map(Number); return [v[0], v[1], v[2], v[3] ?? 1]; } const s = c.match(/^color\(srgb ([^)]+)\)/); if (s) { const v = s[1].split(/[ /]+/).map(Number); return [v[0] * 255, v[1] * 255, v[2] * 255, v[3] ?? 1]; } return null; };
   const mix = (a, b) => [0, 1, 2].map(i => a[i] * a[3] + b[i] * (1 - a[3])).concat(1), lum = c => { const f = v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; return .2126 * f(c[0]) + .7152 * f(c[1]) + .0722 * f(c[2]); };

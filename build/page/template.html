@@ -613,8 +613,8 @@ body.mo2 #year { grid-template-columns: repeat(auto-fill, minmax(min(100%, max(v
 .day { position: relative; aspect-ratio: 1 / 1; max-width: 100%; border-radius: 4px; border: 1px solid var(--line); background: var(--surface); padding: 3px 4px; text-align: left; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; overflow: hidden; min-width: 0; }
 .day:hover { border-color: var(--ink); }
 .day .n { white-space: nowrap; font-family: var(--f-data); font-size: 12px; font-weight: 600; line-height: 1; }
-/* PTO-332 (Lief, chat 77, option A): today's date in an ink disc; on a PTO or holiday fill, a surface disc */
-.day.today .n { display: inline-grid; place-items: center; min-width: 20px; height: 20px; margin: -4px 0 -4px -3px; padding: 0 3px; border-radius: 10px; background: var(--ink); color: var(--surface); font-weight: 700; }
+/* PTO-332 (Lief, chat 77, option A): today's date in an ink disc; on a PTO or holiday fill, a surface disc. PTO-722: small enough to stand whole inside the day's edge, over the payday band */
+.day.today .n { display: inline-grid; place-items: center; position: relative; z-index: 1; box-sizing: border-box; width: 18px; height: 18px; margin: -2px 0 -4px -2px; border-radius: 50%; font-size: 12px; letter-spacing: -.04em; background: var(--ink); color: var(--surface); font-weight: 700; }
 .day.pto.today .n, .day.legal.today .n { background: var(--surface); color: var(--ink); }
 .day.off { background: repeating-linear-gradient(135deg, var(--off) 0 5px, var(--off-hatch) 5px 7px); border-color: var(--off-hatch); }
 .day.off .n { color: var(--muted); }
@@ -880,21 +880,22 @@ body:not(.xp) .day.part .ics, body:not(.xp) .day.part .pbag { display: none; }
 .acr-rates { flex-wrap: wrap; } .acr-rates[hidden] { display: none; } .acr-rates .prt { flex: 1 0 100%; } .acr-rates .prb { display: flex; gap: 28px; }   /* PTO-288: the note under the boxes; more room between the years */ .acr-rates label { display: inline-flex; align-items: center; gap: 8px; } .acr-rates label[hidden] { display: none; }
 /* PTO-022, PTO-021: Auto-plan, under the year pills. Label over pills (rows 4 and 12), a text entry (27), a button (18), a status line (36), a text button (23). */
 /* PTO-410 (Lief, 12/27/2026: '2 Bar'): Auto Maxxer's thermometers: one solid bar each, 26px, with its name at the left and what it is set to at the right inside it.
-   Filled to its value, with a handle on the edge of the fill (.auh; the timeframe's two, .ywh): an 18px round knob, white in an ink ring, 2px from the bar's end at either limit.
+   Filled to its value, with a handle on the edge of the fill (.auh; the timeframe's two, .ywh): an upright grip, 10 by 18px, --surface in an ink ring (a round knob until v2.2.49).
+   The bars have the corners and the outline of the other boxes' joined bars (PTO-723, Lief, 01/01/2027).
    The words are placed by autoFit, clear of the handles (Lief, 12/27/2026: slimmer, 5px apart, handles that show, one cursor). */
-.ths, .thn { display: grid; gap: 5px; } .ths { margin-top: 5px; } .amxb { --fluid: color-mix(in srgb, var(--streak) var(--fk), var(--surface)); --auh: 22px; } .thr { position: relative; height: var(--auh); font-size: 12.5px; line-height: var(--auh); } .thr[hidden] { display: none; }
+.ths, .thn { display: grid; gap: 5px; } .ths { margin-top: 5px; } .amxb { --fluid: color-mix(in srgb, var(--streak) var(--fk), var(--surface)); --auh: 24px; } .thr { position: relative; height: var(--auh); font-size: 12.5px; line-height: var(--auh); } .thr[hidden] { display: none; }
 .thl, .thv { position: absolute; left: 20px; top: 0; z-index: 3; pointer-events: none; color: var(--ink); white-space: nowrap; } .thl { font-weight: 500; } .thv { font-weight: 700; font-variant-numeric: tabular-nums; }
 @media (pointer: coarse) { .amxb { --auh: 26px; } .ths, .thn { gap: 4px; } .ths { margin-top: 4px; } }
 /* a color theme's light break color is a pastel, so it fills at full strength: at 42% it is as light as the track */
 :root { --fk: 42%; } [data-pal] { --fk: 95%; } [data-pal][data-theme="dark"] { --fk: 42%; } @media (prefers-color-scheme: dark) { [data-pal]:not([data-theme="light"]) { --fk: 42%; } }
 body.basic .ths { display: none; }
-.aunt { position: relative; height: var(--auh); border-radius: 11px; cursor: ew-resize; background: linear-gradient(to right, var(--fluid) calc(11px + (100% - 22px) * var(--fr, 1) + max(0px, (var(--fr, 1) - .99) * 1100px)), var(--pick) 0); }   /* at its most the fill goes past the handle to the bar's end, as All Year does */
+.aunt { position: relative; height: var(--auh); box-sizing: border-box; border-radius: var(--r); cursor: ew-resize; background: linear-gradient(to right, var(--fluid) calc(11px + (100% - 22px) * var(--fr, 1) + max(0px, (var(--fr, 1) - .99) * 1100px)), transparent 0); } .aunt::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--field); border-radius: inherit; pointer-events: none; }   /* at its most the fill goes past the handle to the bar's end, as All Year does */
 .aunt:hover { --fluid: color-mix(in srgb, var(--streak) calc(var(--fk) + 5%), var(--surface)); } .aunt:not(.byp):has(:focus-visible) { outline: 2px solid var(--focus); outline-offset: 1px; } .thr.off { opacity: .45; } .thr.off .aunt { cursor: default; } .thr.off .auh { display: none; }
 @media (forced-colors: active) { .ywf i { background: Highlight; } }
-.aunt.yrt { background: var(--pick); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-.ywf { position: absolute; inset: 0; border-radius: 11px; overflow: hidden; } .ywf i { position: absolute; top: 0; bottom: 0; background: var(--fluid); } .ywf i[hidden] { display: none; }
-.auh, .ywh { position: absolute; z-index: 2; top: calc(50% - 9px); width: 18px; height: 18px; margin-left: -9px; box-sizing: border-box; border: 2px solid var(--ink); border-radius: 50%; background: var(--surface); outline: none; } .auh { left: calc(11px + (100% - 22px) * var(--fr, 1)); pointer-events: none; }
-.yrt:not(.byp) .ywh:focus-visible { border-color: var(--focus); background: var(--focus); }   /* which of the two handles the arrow keys move */
+.aunt.yrt { background: none; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.ywf { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; } .ywf i { position: absolute; top: 0; bottom: 0; background: var(--fluid); } .ywf i[hidden] { display: none; }
+.auh, .ywh { position: absolute; z-index: 2; top: calc(50% - 9px); width: 18px; height: 18px; margin-left: -9px; outline: none; } :is(.auh, .ywh)::before { content: ""; position: absolute; inset: 0 4px; box-sizing: border-box; border: 2px solid var(--ink); border-radius: 4px; background: var(--surface); } .auh { left: calc(11px + (100% - 22px) * var(--fr, 1)); pointer-events: none; }
+.yrt:not(.byp) .ywh:focus-visible::before { border-color: var(--focus); background: var(--focus); }   /* which of the two handles the arrow keys move */
 .aunt input[type=range] { -webkit-appearance: none; appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; background: none; cursor: inherit; outline: none; }
 .aunt input[type=range]::-webkit-slider-runnable-track { height: var(--auh); background: none; } .aunt input[type=range]::-moz-range-track { height: var(--auh); background: none; }
 .aunt input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: var(--auh); border: 0; background: none; box-shadow: none; } .aunt input[type=range]::-moz-range-thumb { width: 22px; height: var(--auh); border: 0; background: none; box-shadow: none; }
@@ -1101,18 +1102,13 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
 .advn { font-size: 9px; font-weight: 600; line-height: 1; letter-spacing: .01em; color: var(--ink); white-space: nowrap; }
 /* PTO-682 (Lief, 12/30/2026): the strategies as break shapes. Basic: the joined bar of Company Holidays (.pkgs), equal parts as Your Schedule's days, the name of the shape pointed at, or else picked, under it */
 #p-amx > summary { min-height: 26px; flex: none; } #au-strat button { font: inherit; } #au-strat span { display: flex; align-items: center; gap: 2px; } #au-strat i { height: 12px; border-radius: 2px; background: currentColor; }
-.strip #au-strat.pkgs button { flex: 1 1 0; cursor: pointer; } .strip #au-strat.pkgs button:disabled { opacity: .45; cursor: default; }
+.strip #au-strat.pkgs button { display: flex; align-items: center; justify-content: center; flex: 1 1 0; cursor: pointer; } .strip #au-strat.pkgs button:disabled { opacity: .45; cursor: default; }
 #au-nm { display: block; margin-top: 8px; font-size: 12.5px; line-height: 16px; font-weight: 700; color: var(--ink); text-align: center; white-space: nowrap; } #au-nm span { font-weight: 500; } #au-nm.none { font-weight: 500; color: var(--muted); } body:not(.basic) #au-nm { display: none; }
-/* Advanced: the thermometers' bar (.aunt), clear in an outline as in Basic (PTO-719, Lief, 01/01/2027; green all along from 12/30/2026); the shape pointed at stands in their handle's ring, the picked one on a quiet ground */
-/* 8px: its top level with the joined bars of the other boxes (Lief, 12/30/2026) */
-.ausk .aunt { display: flex; margin-top: 8px; padding: 0 2px; box-sizing: border-box; border: 1px solid var(--field); background: none; }
-.ausk .aunt button { position: relative; flex: 2 1 auto; height: 100%; padding: 0; display: grid; place-items: center; border: 0; background: none; color: var(--ink); outline: none; cursor: pointer; } .ausk .aunt button:first-child { flex-grow: 1; justify-items: start; } .ausk .aunt button:last-child { flex-grow: 1; justify-items: end; }   /* even gaps, the first and the last at the bar's ends */
-.ausk .aunt:has(button:disabled) { opacity: .45; } .ausk .aunt button:disabled { opacity: 1; cursor: default; } .ausk .aunt i { height: 10px; } .ausk .aunt span { position: relative; z-index: 1; box-sizing: border-box; height: 18px; padding: 0 5px; border: 2px solid transparent; border-radius: 9px; }
-.ausk .aunt button[aria-pressed="true"] span { background: var(--pick); } @media (hover: hover) { .ausk .aunt button:hover:not(:disabled) span { border-color: var(--ink); background: var(--surface); } }
-.ausk .aunt button:focus-visible span { outline: 2px solid var(--focus); outline-offset: 0; border-radius: 9px; }
-.ausk .aunt b { display: none; } #au-strat.pkgs b { display: none; }
-@media (pointer: coarse) { .ausk .aunt button[aria-pressed="true"] span { height: 22px; border-radius: 11px; padding: 0 8px; } .ausk .aunt button[aria-pressed="true"] b { display: block; margin-left: 4px; font-size: 12.5px; line-height: 18px; font-weight: 700; } }   /* a finger has no hover: the picked shape has its name beside it, as the other two say their setting */
-@media (forced-colors: active) { #au-strat i { forced-color-adjust: none; background: ButtonText; } #au-strat button[aria-pressed="true"] i { background: Highlight; } }
+/* PTO-723, PTO-724 (Lief, 01/01/2027): one joined bar in every mode, as tall in Advanced as the bars under it. No shape is lit at rest: only the one under the pointer */
+body:not(.basic) .strip #au-strat.pkgs { height: var(--auh); box-sizing: border-box; } body:not(.basic) .strip #au-strat.pkgs button { height: 100%; min-height: 0; padding-block: 0; }
+.strip #au-strat.pkgs button[aria-pressed="true"] { background: none; color: var(--muted); } @media (hover: hover) { .strip #au-strat.pkgs button:hover:not(:disabled) { background: var(--pick); color: var(--ink); } }
+#au-strat b { display: none; } @media (pointer: coarse) { body:not(.basic) .strip #au-strat.pkgs button[aria-pressed="true"] { flex: 0 0 auto; padding-inline: 8px; } body:not(.basic) #au-strat button[aria-pressed="true"] b { display: block; margin-left: 4px; font-size: 12.5px; font-weight: 600; } }   /* a finger has no hover: the name of the shape in use stands beside it, as the other bars say their setting */
+@media (forced-colors: active) { #au-strat i { forced-color-adjust: none; background: ButtonText; } #au-strat button:hover i { background: Highlight; } }
 @media (min-width: 1200px) { body.basic .strip { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 @media (max-width: 1199px) { body.basic .strip { grid-template-columns: min(var(--pdw), calc(100vw - 56px)); grid-auto-columns: min(300px, calc(100vw - 56px)); } }
 /* PTO-434 (Lief, chat 94): the dots under a settings row that scrolls sideways (under 1200px), one a box, the box in view filled; a press goes to its box */
@@ -1134,7 +1130,7 @@ body.mon1 .main { scroll-snap-type: y proximity; } body.mon1 #year { grid-templa
 body.mon1 #year .month > h3 { flex-wrap: wrap; align-items: baseline; margin-bottom: 12px; } body.mon1 #year .mt { font-family: var(--f-display); font-size: 30px; font-weight: 700; line-height: 1; letter-spacing: -.01em; }
 body.mon1 #year .my { font-family: var(--f-data); font-size: 18px; font-weight: 600; color: var(--muted); margin-left: 6px; }
 body.mon1 #year .grid { gap: 4px; } body.mon1 #year .dow div { font-size: 0; } body.mon1 #year .dow div::after { content: attr(data-d); font-size: 11px; letter-spacing: .1em; }
-body.mon1 #year .day, body.mon1 #year .empty-day { aspect-ratio: 4 / 3; min-height: 0; max-height: none; } body.mon1 #year .day .n { font-size: 15px; }
+body.mon1 #year .day, body.mon1 #year .empty-day { aspect-ratio: 4 / 3; min-height: 0; max-height: none; } body.mon1 #year .day .n { font-size: 15px; } body.mon1 #year .day.today .n { width: 20px; height: 20px; margin-bottom: -3px; font-size: 13px; }
 body.art.mon1 #year .month > h3::after { content: var(--artcap); flex-basis: 100%; box-sizing: border-box; padding-right: max(0px, calc(100% - var(--capw, 100%))); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; margin-top: 4px; font: 500 12px var(--f-body); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }   /* the theme's caption, Month only */
 /* PTO-312 (Lief, chat 103): a theme (themes.tsv; body.art in the theme's own mode, kept in this browser; PTO-532: data only, the amounts below are its a_* columns' defaults). Its colors are set on the body; its picture, faded in the file, stands still
    behind the calendar's pane and the Timeline while they scroll; the months lose their cards and the days let the picture through (PTO and holidays at 84% and 80%, the

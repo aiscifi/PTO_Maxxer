@@ -1028,3 +1028,8 @@ PTO-036: `shareLink` writes a plan link, `shareRead` reads one, `shareShow`, `sh
 `data-cue` on the root is Available's yellow outline, until `cueOff` (the first input: a box's choice, a typed character, or a plan that `scnKeep` finds changed). `data-glow` on the root names the box (`days`, `week`, `hpkg`, `strat`, `boost`); the block after `shareOpen()` sets it and the style does the rest. Nothing is stored: it starts only where no plans are kept (`SCN_KEY`, `SCN_OLD`) and
 the address holds no plan. A switch of light or dark keeps plans, so the next visit has no glow. `node tools/tests/glow.js` checks the order and what ends it: run it by hand.
 - **PTO-718, names.** `namePen` leaves what can be renamed on the card (`_nm`); `pcName` opens the field beside the copy and saves through `pcAs`, which puts the Cal on the page and takes the card's own `_nm`, never the copy's: that one's `save` holds another moment's state.
+
+## A reminder's card opened from its line (PTO-726)
+
+`PEEK` holds the days of the reminder whose card is open with no PTO; `cardMine` and `pfLines` read it as they read `GIVEN`, and nothing stores it. `peekTo` opens, `peekShut` closes. The listener on `window` reads the click before the
+page does and closes after it (`setTimeout`), since closing draws the list again. `PEEKHL` is the outline that came with the card, taken off with it.
