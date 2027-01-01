@@ -741,14 +741,16 @@ body.mk3 .mks .p { width: 14px; height: 8px; padding: 0; font-size: 0; } @media 
 .plist { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }   /* v0.4.h: no cap and no inner scroll; the box is as wide as the entry fields */
 .plist li { flex: 0 0 auto; display: flex; flex-direction: column; gap: 6px; padding: 6px 6px 7px 8px; font-size: 13px; border: 1px solid var(--line); border-left: 3px solid var(--c-personal); border-radius: 4px; background: var(--surface); }
 .plist li:hover { border-color: var(--ink); border-left-color: var(--c-personal); }
-.plist .pl1 { display: grid; grid-template-columns: auto 24px minmax(0, 1fr) 22px; gap: 4px; align-items: center; }
+.plist .pl1 { display: grid; grid-template-columns: 24px auto minmax(0, 1fr) 22px; gap: 4px; align-items: center; }
 .plist .pl2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-items: center; }
 .plist .pl2 > button { padding: 4px 7px; min-width: 0; }   /* spread across the box; the one pill size (PTO-136) */
 .plist .pd, .plist .pn { border: none; background: none; padding: 0; text-align: left; cursor: pointer; color: inherit; }
 .plist .pd, .plist .pn { font-family: inherit; font-size: 15px; font-weight: 600; }   /* v0.4.h: date and name in one style */
 .plist .pd { color: var(--muted); min-width: 51px; }   /* the widest date, so that the icons stand in a column */
 .plist .pn { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.plist .pd:hover, .plist .pn:hover { color: var(--focus); text-decoration: underline; }
+.plist .pd:hover, .plist .pn:hover { color: var(--focus); }
+/* PTO-216 (Lief, 01/01/2027): the card's pencil after a typed reminder's name. It takes no room until the row is pointed at or in focus; on a touch screen it is always there */
+.plist .pnw { display: flex; align-items: center; min-width: 0; margin-left: 3px; } .plist .pnw .pn { flex: 0 1 auto; min-width: 0; } .plist .ren { flex: none; width: 22px; height: 24px; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--ink); cursor: pointer; line-height: 0; } .plist .ren svg { width: 11px; height: 11px; } .plist .ren:hover { color: var(--focus); } @media (hover: hover) { .plist li:not(:hover, :focus-within) .ren { width: 0; opacity: 0; } } @media (pointer: coarse) { .plist .ren { width: 28px; height: 28px; } .plist .ren svg { width: 14px; height: 14px; } }
 .plist .x { border: none; background: none; color: var(--muted); font-size: 15px; line-height: 1; cursor: pointer; border-radius: 4px; padding: 2px 0; }
 .plist .x:hover { background: var(--off); color: var(--ink); }
 /* Clear puts both pills back to rest. v0.4.h: always drawn live; with nothing to clear a click does nothing. */
@@ -819,9 +821,9 @@ body:not(.xp) .day.part .ics, body:not(.xp) .day.part .pbag { display: none; }
 .pen { flex: none; position: relative; z-index: 1; width: 24px; height: 24px; margin: 0 -19px 0 -18px; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--ink); cursor: pointer; line-height: 0; } .pen svg { width: 11px; height: 11px; } .pen:hover { color: var(--focus); } .ttl:has(+ .pen) { flex: 0 1 auto; } .pen + .bkn:not(:empty), .pen + .bkn:empty + .bkc { margin-left: auto; } @media (hover: hover) { .bk:not(:hover, :focus-within) .pen { opacity: 0; } } @media (pointer: coarse) { .pen { width: 40px; height: 40px; margin: -4px -19px -4px -23px; } .pen svg { width: 14px; height: 14px; } }   /* PTO-658 */
 /* PTO-216: a reminder's icon is a small button, in the list and beside the name as it is typed; a dot is a reminder with none, as on the calendar */
 .ric { display: inline-grid; place-items: center; box-sizing: border-box; width: 24px; height: 24px; padding: 0; border: 1px solid var(--field); border-radius: var(--r); background: var(--surface); color: var(--c-personal); cursor: pointer; } button.ric:hover { border-color: var(--ink); } button.ric:focus-visible, .ricpop button:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
-.ric .i { width: 15px; height: 15px; } .ric s { width: 8px; height: 8px; border-radius: 50%; background: var(--c-personal); } span.ric { border-color: transparent; color: var(--c-common); } #pers-ic { width: 28px; height: 28px; }
+.ric .i { width: 15px; height: 15px; } .ric s { width: 8px; height: 8px; border-radius: 50%; background: var(--c-personal); } span.ric { border-color: transparent; color: var(--c-common); } #pers-ic { width: 28px; height: 28px; border-color: var(--line); } #pers-ic:hover { border-color: var(--ink); }
 .day:not(.pto, .legal, .str, .leave, .pre, .part) .ics .rp, .evs .ic .rp { color: var(--c-personal); }
-.ricpop { width: 264px; border-color: var(--field); } .ricpop[hidden] { display: none; } .ricpop .hd { margin: 0 0 8px; } .rics { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; } .ricpop button { box-sizing: border-box; height: 36px; padding: 0; border: 1px solid transparent; border-radius: var(--r); background: none; color: var(--ink); font: 600 13px var(--f-body); cursor: pointer; } .rics button { display: grid; place-items: center; } .rics .i { width: 20px; height: 20px; } .ricpop .rno { width: 100%; margin-top: 4px; border-color: var(--line); } .ricpop button:hover { border-color: var(--ink); } .ricpop [aria-pressed="true"] { background: var(--pick); border-color: var(--focus); } @media (pointer: coarse) { .ricpop button { height: 42px; } .plist .ric { width: 28px; height: 28px; } .plist .pl1 { grid-template-columns: auto 28px minmax(0, 1fr) 28px; } }
+.ricpop { width: 264px; border-color: var(--field); } .ricpop[hidden] { display: none; } .ricpop .hd { margin: 0 0 8px; } .rics { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; } .ricpop button { box-sizing: border-box; height: 36px; padding: 0; border: 1px solid transparent; border-radius: var(--r); background: none; color: var(--ink); font: 600 13px var(--f-body); cursor: pointer; } .rics button { display: grid; place-items: center; } .rics .i { width: 20px; height: 20px; } .ricpop button:hover { border-color: var(--ink); } .ricpop [aria-pressed="true"] { background: var(--pick); border-color: var(--focus); } @media (pointer: coarse) { .ricpop button { height: 42px; } .plist .ric { width: 28px; height: 28px; } .plist .pl1 { grid-template-columns: 28px auto minmax(0, 1fr) 28px; } }
 @media print { .hrpop, .sumpop, .sumbrk, .pflt { display: none; } }
 /* PTO-614 (Lief, 12/27/2026): the breaks behind PTO Boost, a row a length; the Hours window's surface */
 .pflt { position: fixed; z-index: 60; box-sizing: border-box; width: 300px; max-width: calc(100vw - 16px); max-height: calc(100vh - 16px); overflow-y: auto; padding: 10px 0 6px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); outline: 2px solid var(--focus); outline-offset: -1px; border-radius: var(--r); box-shadow: 0 8px 24px rgba(0,0,0,.14); } .pflt[hidden] { display: none; }   /* PTO-647 */
@@ -1846,8 +1848,8 @@ body:not(.cmp) #yr-nm { display: none; } body:not(.cmp) .yr .tlh .tls { margin-l
           <summary class="divlab" title="Dates you want to see: your own, and those set to Reminder in Events"><span class="fs" id="ref-l">Reminders</span></summary>
         <div class="drop" id="p-pers">
           <form class="padd" id="pers-form" data-default="Reminder" autocomplete="off">
+            <button type="button" class="ric" id="pers-ic" tabindex="-1" aria-haspopup="dialog"></button>   <!-- PTO-216, PTO-521: the icon the name gives, or the one chosen; Tab starts at the date -->
             <span class="pdate"><input type="text" id="pers-date" inputmode="numeric" placeholder="mm/dd" maxlength="5" title="Press Enter to add" aria-label="Date, mm/dd" aria-describedby="pers-err" autocomplete="off" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other"></span>
-            <button type="button" class="ric" id="pers-ic" aria-haspopup="dialog"></button>   <!-- PTO-216, PTO-521: the icon the name gives, or the one chosen -->
             <input type="text" id="pers-name" maxlength="60" data-words="Birthday|Anniversary" placeholder="B-day/Anniv (optional)" aria-label="What it is (optional)" autocomplete="off" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other">
             <button type="submit" class="mgo" id="pers-go" title="Press Enter to add" aria-label="Add this reminder">&#9166;</button>
           </form>
@@ -2011,7 +2013,7 @@ body:not(.cmp) #yr-nm { display: none; } body:not(.cmp) .yr .tlh .tls { margin-l
 <div class="sumpop" id="sumpop" role="region" aria-label="The breaks behind PTO Boost" hidden><table id="sumpop-t"></table><p id="sumpop-w" hidden></p></div>   <!-- PTO-614 (Lief, 12/27/2026) -->
 <div class="sumbrk" id="sumbrk" role="tooltip" hidden></div>   <!-- PTO-640 (Lief, 12/28/2026) -->
 <div class="hrpop ricpop" id="ricpop" role="dialog" aria-labelledby="ric-h" hidden>   <!-- PTO-216: the icon of a reminder -->
-  <h3 class="hd" id="ric-h"></h3><div class="rics"></div><button type="button" class="rno" data-ic="">No Icon</button>
+  <h3 class="hd" id="ric-h"></h3><div class="rics"></div>
 </div>
 <div class="hrpop nmpop" id="nmpop" role="dialog" aria-labelledby="nm-h" hidden>   <!-- PTO-658: the name of a break, a reminder or a Blackout date -->
   <label class="hd" id="nm-h" for="nm-in"></label><input type="text" id="nm-in" enterkeyhint="done" autocomplete="off" spellcheck="false" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other">

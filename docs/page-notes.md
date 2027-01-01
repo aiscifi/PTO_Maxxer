@@ -1020,7 +1020,7 @@ PTO-036: `shareLink` writes a plan link, `shareRead` reads one, `shareShow`, `sh
 - **PTO-718 (a trial, in two commits that revert one by one: the filter, then the cards).** `pcList(Ds)` gives the cards of the Cals that are on: each is a copy of what `renderSugs` draws for that Cal, kept in `PCC` until its plan, the years or the filters change.
   `pcDo` finds the card a copy came from, with its Cal on the page (`eachCal`), and clicks the same button. `body.mcl`: the cards show, not the shared breaks.
 - **PTO-718, the filter.** `PCOFF` holds the Cals left out; `pcalTidy` drops one that is turned off. `#pcal-b` is in the tablist's grid, over the Planner tab, so `TABS` takes `[role=tab]` only.
-- **PTO-216, PTO-521.** `META.remIcons` (`reminder_icons.tsv`, in the order tried; the row with no id is taken out of the name first). `remMatch(name)` gives an id or ""; `remIcon(p)` is `p.ic` if chosen ("" is No Icon), else the match; `p.ic` is saved only when chosen. `ricOpen(o)` is the chooser, `RIC.ic` the icon chosen in the entry field. `icoOf(e)` draws an event's icon. The frozen test data carries a copy of the rows.
+- **PTO-216, PTO-521.** `META.remIcons` (`reminder_icons.tsv`, in the order tried; the row with no id is taken out of the name first). `remMatch(name)` gives an id or ""; `remIcon(p)` is `p.ic` if chosen ("" is No Icon), else the match; `p.ic` is saved only when chosen. `ricOpen(o)` is the chooser, `RIC.ic` the icon chosen in the entry field, `RIC.out` the chooser that the present press closes. `icoOf(e)` draws an event's icon. The frozen test data carries a copy of the rows.
 
 
 ## The first visit's glow (PTO-721)
