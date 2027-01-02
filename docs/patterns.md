@@ -358,6 +358,8 @@ PTO-723 to PTO-725 (Lief, 01/01/2027) change the Break shapes: **one form in eve
 
 PTO-722 (Lief, 01/01/2027): **today's disc** is 18px with the number at 12px (20px and 13px in a one-month calendar and on a phone), 2px inside the day's edge, so nothing cuts it; it stands over the payday band.
 
+PTO-726 (Lief, 01/01/2027, option C): **a reminder's day not taken**, in a card's strip: the 2px `--c-personal` ring it has on the calendar, `--ink` number, "Use PTO" under it at 9.5px where the strip has five days or fewer (`.o.rm`, `.up`), a light pink ground under the pointer. A day given back that is no reminder's keeps the dashed outline. Under the strip of a card opened from its line, one centered 12px line (`.bkq`).
+
 PTO-686 to PTO-688 (Lief, 12/30/2026): the Planner tab's funnel; **no underline and no other color on a card's title under the pointer** (PTO-668's underline is gone); **a name that does not fit ends in an ellipsis on the one row**, on a card and on a line, with the whole name in its hover text, and the figures never move. By touch a line's figures stand 9px apart (13px on a card), so that Father's Day is whole on a 390px phone.
 
 v2.2.36 (PTO-706 to PTO-705; Lief, 12/31/2026): no new pattern. A slim line has no day count where no day off is in it ("0 Days" from v2.2.q). A lit arrow under the pointer empties to a bright outline, for it gives days back; one that is not lit fills. Today's number on a gray day has its month in the corner, as on a phone.
