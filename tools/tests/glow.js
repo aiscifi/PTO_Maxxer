@@ -5,11 +5,11 @@ const AV = '.mgrp:not(.gone) [id^="mcg"]', typed = { fill: [`${AV} input`, "15"]
 // [name, mode, width, the boxes expected to glow, from the opening on, the steps]
 const field = `${AV} input`, off = "#h-calc";   // off: PTO Boost's title, bare ground outside every control
 const W = { wait: 2300 };   // longer than GLOWT
-const RUNS = [   // Lief, 01/02/2027: it guides. Two seconds after a control was last used the next one glows; nothing outside the boxes moves or ends it
+const RUNS = [   // Lief, 01/02/2027: it guides. A second and a half after a control was last used the next one glows; nothing outside the boxes moves or ends it
   ["used, then left alone: on to the next", "basic", 1440, "days days week week hpkg hpkg strat strat boost boost -", [plus, W, wk, W, bank, W, shape, W, W, boost]],
   ["the same in Advanced", "adv", 1440, "days days week week hpkg hpkg strat strat boost -", [plus, W, wk, W, bank, W, shape, W, boost]],
   ["the same on a phone", "basic", 390, "days days week week hpkg hpkg strat strat boost -", [plus, W, wk, W, bank, W, shape, W, boost]],
-  ["in use it stays", "basic", 1440, "days days days days days week", [plus, { wait: 1200 }, plus, { wait: 1200 }, W]],
+  ["in use it stays", "basic", 1440, "days days days days days week", [plus, { wait: 900 }, plus, { wait: 900 }, W]],
   ["presses outside the boxes do nothing", "adv", 1440, "days days days days days days days", [off, "#h-days", "#cz-out", "#cz-in", day, W]],
   ["a press outside does not hurry it", "basic", 1440, "days days days week", [plus, day, W]],
   ["a right-click and a key on the calendar do nothing", "basic", 1440, "days days days", [{ right: day }, { key: [day, "Enter"] }]],
@@ -48,7 +48,7 @@ const RUNS = [   // Lief, 01/02/2027: it guides. Two seconds after a control was
   const near = (p, id) => p.evaluate(id => { const r = document.getElementById(id).getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth; }, id);
   const slide = async (name, steps, id, want) => { const p = await L.show([name, "*", []], { w: 390, mode: "adv" }); try { for (const s of steps) typeof s === "number" ? await p.waitForTimeout(s) : typeof s === "function" ? await p.evaluate(s) : s.fill ? await p.locator(s.fill[0]).first().fill(s.fill[1]) : await p.locator(s).first().click();
     if (await near(p, id) !== want) bad.push(`${name}: ${id} ${want ? "is not" : "is"} in view`); } catch (e) { bad.push(`${name}: ${e.message.split("\n")[0]}`); } await p.context().close(); };
-  const SL = [["not while Available is in use", [plus, 1200], "p-sched", false], ["after it", [plus, 3000], "p-sched", true], ["to PTO Boost", [shape, 3200], "p-calc", true], ["not with Shifts open", ["#oshift > summary", "#sp-44", 2600], "p-legal", false], ["not where a dot has moved the row", [plus, "#sdots button >> nth=3", 3000], "p-sched", false]];
+  const SL = [["not while Available is in use", [plus, 900], "p-sched", false], ["after it", [plus, 3000], "p-sched", true], ["to PTO Boost", [shape, 3200], "p-calc", true], ["not with Shifts open", ["#oshift > summary", "#sp-44", 2600], "p-legal", false], ["not where a dot has moved the row", [plus, "#sdots button >> nth=3", 3000], "p-sched", false]];
   await pool(SL.map(x => () => slide("a phone: " + x[0], ...x.slice(1))), 5);
   await L.close(); if (bad.length) { console.error(`glow test: ${bad.length} FAILED\n  - ` + bad.join("\n  - ")); process.exit(1); } console.log(`glow test: ${RUNS.length + SL.length} runs pass`);
 })();
