@@ -390,3 +390,5 @@ PTO-216 (Lief, 01/01/2027): the card's pencil (row 41's `.pen`) after a typed re
 PTO-216 (Lief, 01/01/2027): a Blackout line in the Planner has no date on it, as a card's header has none; a Reminder's line keeps its own.
 
 PTO-727 (Lief, 01/01/2027): a control that waits on something the user can change is dimmed to 60% (`aria-disabled`, so that it still takes the press), its hover text says what it waits for, and a press says so in the line at the foot of the page (`.cmpsay`, six seconds). Small words under a mode's name (`.advn`) are yellow, `--cuet`: the cue's yellow in dark, a dark gold in light.
+
+PTO-728 (Lief, 01/01/2027; a trial): the glow of PTO-721 on each of the four Cal buttons, the first time in Compare, in place of any other.

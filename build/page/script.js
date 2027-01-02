@@ -1675,8 +1675,8 @@ const shName = (MP, x) => { const h = [...new Set(range(x.a, x.b).map(i => bankA
 // The left pane while several Cals are on, in the Planner's place: the shared breaks. Ds null: one Cal, so none of it
 function paintMany(Ds) { const h = $("shr"); SHDS = Ds; pcalTidy(); if (!Ds) { if (!h.hidden) { h.hidden = true; h.replaceChildren(); } return; }
   const f = h.contains(document.activeElement) ? document.activeElement.dataset.fk : null, top = h.scrollTop, b = document.createElement("button"); b.type = "button"; b.className = "shb"; b.dataset.fk = "sh"; b.textContent = SHON ? "Hide Shared Breaks" : "Find Shared Breaks"; b.setAttribute("aria-pressed", SHON); b.title = SHON ? "Show each Cal\u2019s own breaks again" : "Show the days off these Cals have in common, and the breaks within reach";
-  b.addEventListener("click", () => { SHON = !SHON; HLB = null; if (!SHON) $("shr").scrollTop = 0; if (TLON) { tlCand(); paintMany(SHDS); } else refreshYear(); });
-  document.body.classList.toggle("mcl", !SHON); const L = SHON ? null : pcList(Ds), kept = Ds.filter(D => amKept(D.k)).map(D => D.name), say = document.createElement("p"); say.className = "note"; say.textContent = `Auto Maxxer does not change ${andList(kept)}.`; h.replaceChildren(b, ...(kept.length ? [say] : []), ...(SHON ? shCards(Ds) : [pcKey(Ds.filter(D => !PCOFF.has(D.k))), ...L])); if (L) ttlFit(); h.hidden = false; h.scrollTop = top; if (f) (h.querySelector(`[data-fk="${f}"]`) || h.querySelector('[data-fk="sh"]')).focus({ preventScroll: true }); autoMany(); }
+  b.addEventListener("click", () => { cFirst(false); SHON = !SHON; HLB = null; if (!SHON) $("shr").scrollTop = 0; if (TLON) { tlCand(); paintMany(SHDS); } else refreshYear(); });
+  document.body.classList.toggle("mcl", !SHON && !CFIRST); const L = SHON ? null : CFIRST ? [Object.assign(document.createElement("p"), { className: "note", textContent: "See the days off these Cals share." })] : pcList(Ds), kept = Ds.filter(D => amKept(D.k)).map(D => D.name), say = document.createElement("p"); say.className = "note"; say.textContent = `Auto Maxxer does not change ${andList(kept)}.`; h.replaceChildren(b, ...(kept.length ? [say] : []), ...(SHON ? shCards(Ds) : CFIRST ? L : [pcKey(Ds.filter(D => !PCOFF.has(D.k))), ...L])); if (L) ttlFit(); h.hidden = false; h.scrollTop = top; if (f) (h.querySelector(`[data-fk="${f}"]`) || h.querySelector('[data-fk="sh"]')).focus({ preventScroll: true }); autoMany(); }
 // PTO-718 (Lief, 01/01/2027): with several Cals on the Planner lists the cards of each, in date order, a square in the Cal's color before the name. Each Cal's state is put in place unseen, as tlPlans does, its own
 // list drawn (renderSugs) and copied. A press on a copy's button is done on the card it was copied from, with its Cal on the page (pcDo), so a card does what it does with one Cal on; the pencil opens beside the copy, and the name is kept in its Cal (pcName)
 const PCC = new Map(), pcOwn = () => YEARS.filter(y => !$("p-sug" + y).hidden).flatMap(y => [...$("sugs" + y).querySelectorAll(":scope > :is(.bk, .partrow)")]), pcSig = e => [e.className, e.dataset.a, e.dataset.b, e.textContent].join();
@@ -1791,9 +1791,13 @@ for (const id of ["menu-rall", "calcdef"]) $(id).addEventListener("click", ev =>
 function cmpSay(t, on = null) { const e = $("cmp-say"); clearTimeout(cmpSay.t); cmpSay.on = on; e.textContent = t; e.hidden = !t; if (t) cmpSay.t = setTimeout(() => cmpSay(""), 6000); }   // why a control waits, said on a press for as long as on() holds (PTO-727): Basic and Advanced while several Cals are on, the Resets outside Compare on another Cal than Cal A
 function paintMode() { paintMore(); $("md-b").setAttribute("aria-pressed", BASIC); $("md-a").setAttribute("aria-pressed", !BASIC && !CMP); $("md-c").setAttribute("aria-pressed", CMP); const u = BASIC ? advUsed() : [], e = $("adv-n");
   e.hidden = !u.length; e.title = u.length ? `Set in Advanced and still applied here: ${u.join(", ")}.` : ""; $("mtog").classList.toggle("used", u.length > 0); }   // PTO-585: the Advanced half yellow, Settings In Use under it
-const modeKeep = () => { try { localStorage.setItem(MODE_KEY, JSON.stringify({ m: CMP ? "cmp" : BASIC ? "basic" : "adv", kept: [...AMOFF] })); } catch (e) {} };
+// PTO-728 (Lief, 01/01/2027; a trial): the first time in Compare the four Cals have the yellow guide and the Planner lists no cards, until a second Cal is on and Find Shared Breaks is pressed.
+// It ends there, or when Compare is left. CSEEN: it is over, kept with the mode; a browser that has used Compare, or has plans in several Cals, has seen it
+let CFIRST = false, CSEEN = false;
+function cFirst(on) { if (on === CFIRST) return; CFIRST = on; if (!on) CSEEN = true; document.body.classList.toggle("cfirst", on); pfShut(); if (SHDS) paintMany(SHDS); modeKeep(); }
+const modeKeep = () => { try { localStorage.setItem(MODE_KEY, JSON.stringify({ m: CMP ? "cmp" : BASIC ? "basic" : "adv", kept: [...AMOFF], seen: CSEEN })); } catch (e) {} };
 function setMode(m, keep = true) { const B = document.body.classList, basic = m === "basic", cmp = m === "cmp";
-  if (CMP && !cmp) { amFlush(); if (SCN.arm) scnArm(false); scnShow(SCN.cur); CMP = false; B.remove("cmp"); }
+  if (CMP && !cmp) { amFlush(); if (SCN.arm) scnArm(false); scnShow(SCN.cur); CMP = false; B.remove("cmp"); cFirst(false); }
   if (basic !== BASIC) { BASIC = basic;
     if (basic) { if (TLON) setView(false); if (YRON) { setYr(false); YR.want = true; } // PTO-312 (Lief, chat 103): Basic opens on Month; on 2 or 3 where they fit (PTO-547, PTO-660: moSpan)
       if (ST === null) { BAS.ys = [...YS]; BAS.yf = Object.fromEntries(Object.entries(YF).map(([k, v]) => [k, [...v]])); const y0 = Y0(); if (!(YS.size === 1 && YS.has(y0) && Object.values(YF).every(v => v.size === 1 && v.has(y0)))) { viewYears([y0]); viewChanged(); } } }
@@ -1806,14 +1810,15 @@ function setMode(m, keep = true) { const B = document.body.classList, basic = m 
 function modeInit() { const read = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, isK = k => Number.isInteger(k) && !!SCN.list[k], l = v => Array.isArray(v) ? v.filter(isK) : []; let o = null; try { o = JSON.parse(read(MODE_KEY)); } catch (e) {}
   const many = SCN.on.size > 1 || SCN.cur !== 0, old = read(MODE_OLD) === "adv" ? "adv" : "basic"; if (!o || !["basic", "adv", "cmp"].includes(o.m)) o = null;
   if (o) for (const k of l(o.kept)) AMOFF.add(k);
-  setMode(SCN.on.size > 1 ? "cmp" : o ? o.m : many || (old === "adv" && moreCals().length) ? "cmp" : old, false); }   // several on are Compare's, whatever mode another tab kept
+  CSEEN = many || moreCals().length > 0 || (!!o && (!!o.seen || (o.m === "cmp" && !("seen" in o))));
+  setMode(SCN.on.size > 1 ? "cmp" : o ? o.m : many || (old === "adv" && moreCals().length) ? "cmp" : old, false); if (CMP && !CSEEN) cFirst(true); }   // several on are Compare's, whatever mode another tab kept
 // PTO-434 (Lief, chat 94): the dots under the settings row while it scrolls sideways: one a box shown, the box whose left edge is nearest the row's own filled; a press brings its box in
 function sdots() { const st = $("strip"), e = $("sdots"), bx = [...st.children].filter(b => b.offsetParent !== null), on = st.scrollWidth > st.clientWidth + 2; e.hidden = !on; if (!on) return;
   const pad = parseFloat(getComputedStyle(st).paddingLeft) || 0, k = bx.reduce((m, b, j) => Math.abs(b.offsetLeft - pad - st.scrollLeft) < Math.abs(bx[m].offsetLeft - pad - st.scrollLeft) ? j : m, 0), at = st.scrollLeft + st.clientWidth >= st.scrollWidth - 2 ? bx.length - 1 : k;
   if (e.childElementCount !== bx.length) e.innerHTML = bx.map(b => `<button type="button" aria-label="${esc(b.querySelector("h2")?.textContent.trim() || "Box")}"></button>`).join("");
   [...e.children].forEach((d, j) => { d.setAttribute("aria-current", j === at); d.onclick = () => st.scrollTo({ left: bx[j].offsetLeft - pad, behavior: "smooth" }); }); }
 $("strip").addEventListener("scroll", () => requestAnimationFrame(sdots), { passive: true }); addEventListener("resize", () => requestAnimationFrame(sdots));
-for (const [id, m] of [["md-b", "basic"], ["md-a", "adv"], ["md-c", "cmp"]]) $(id).addEventListener("click", ev => { const w = ev.currentTarget.dataset.w; if (m !== "cmp" && modeHeld()) return cmpSay(`${w} works with one Cal. Turn off the others first.`, modeHeld); setMode(m); });
+for (const [id, m] of [["md-b", "basic"], ["md-a", "adv"], ["md-c", "cmp"]]) $(id).addEventListener("click", ev => { const w = ev.currentTarget.dataset.w; if (m !== "cmp" && modeHeld()) return cmpSay(`${w} works with one Cal. Turn off the others first.`, modeHeld); setMode(m); if (CMP && !CSEEN) cFirst(true); });
 
 // ---------- PTO-050 (Lief, chat 88): part days ----------
 // In Hours, a right click on a workday from today on (the menu key, or a press and hold on a phone) opens the hours of that day: a count
@@ -2359,7 +2364,7 @@ function pfPaint() { document.querySelectorAll(".sugs :is(.slim, .pfnote)").forE
 function pfTab() { const b = $("ltabs").querySelector('[data-t="max"]'), on = $("lpane").dataset.tab === "max", n = PF.n || {}, all = PFK.reduce((t, [k]) => t + (n[k] || 0), 0), seen = PFK.reduce((t, [k]) => t + (PF.on[k] ? n[k] || 0 : 0), 0), cut = PFK.some(([k]) => !PF.on[k] && n[k]);
   $("pf-n").textContent = cut ? ` ${seen} of ${all}` : ""; b.title = on ? "Choose what this list shows" : "Show the Planner"; if (on) b.setAttribute("aria-haspopup", "true"); else b.removeAttribute("aria-haspopup"); }
 function pfShut(back) { const w = $("pflt"); if (w.hidden) return; w.hidden = true; const b = $("ltabs").querySelector('[data-t="max"]'); b.setAttribute("aria-expanded", "false"); if (back) b.focus(); }
-function pfTog() { if (SHDS && SHON) return; const w = $("pflt"), b = $("ltabs").querySelector('[data-t="max"]'); if (!w.hidden) return pfShut(); w.hidden = false; b.setAttribute("aria-expanded", "true"); const r = b.getBoundingClientRect(); w.style.left = Math.max(8, Math.min(r.left, innerWidth - w.offsetWidth - 8)) + "px"; w.style.top = r.bottom + 5 + "px"; if (b.matches(":focus-visible")) w.querySelector("button").focus(); }
+function pfTog() { if (CFIRST || (SHDS && SHON)) return; const w = $("pflt"), b = $("ltabs").querySelector('[data-t="max"]'); if (!w.hidden) return pfShut(); w.hidden = false; b.setAttribute("aria-expanded", "true"); const r = b.getBoundingClientRect(); w.style.left = Math.max(8, Math.min(r.left, innerWidth - w.offsetWidth - 8)) + "px"; w.style.top = r.bottom + 5 + "px"; if (b.matches(":focus-visible")) w.querySelector("button").focus(); }
 { const w = $("pflt"); w.innerHTML = `<h3 id="pf-h">Show in This List</h3>` + PFK.map(([k, l]) => `<button type="button" role="switch" data-k="${k}" class="${k}"><u></u><b>${l}</b><em></em><i class="swt"></i></button>`).join("");
   w.addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; PF.on[b.dataset.k] = !PF.on[b.dataset.k]; if (SHDS) { paintMany(SHDS); for (const q of w.querySelectorAll("button")) q.setAttribute("aria-checked", PF.on[q.dataset.k]); return; } if (b.dataset.k === "rem") return renderSugs(); pfPaint(); ttlFit(); });   // Reminders: the names in the cards change too
   w.addEventListener("keydown", ev => { const d = { ArrowDown: 1, ArrowUp: -1 }[ev.key], l = [...w.querySelectorAll("button")]; if (ev.key === "Tab" && document.activeElement === l[ev.shiftKey ? 0 : l.length - 1]) { pfShut(true); if (ev.shiftKey) ev.preventDefault(); return; } if (!d) return; ev.preventDefault(); l[(l.indexOf(document.activeElement) + d + l.length) % l.length].focus(); });
@@ -4594,7 +4599,7 @@ let openPend = null;
 function openUnask() { openPend = null; $("open-ask").hidden = true; }
 function openTake(o, name) {
   clearTimeout(scnT); SCN.list.forEach((L, k) => { L.name = null; L.data = null; L.sum = null; scnTake(L, o.list[k]); });
-  scnAt(o); AMOFF.clear();
+  scnAt(o); AMOFF.clear(); if (moreCals().length) CSEEN = true;
   if (o.theme === "dark" || o.theme === "light") { modeTo(o.theme); }
   try { applyScenario(SCN.list[SCN.cur].data); } catch (e) { applyScenario(null); }
   SCN.last = scnMine(); try { localStorage.setItem(SCN_KEY, scnSerial()); } catch (e) {}   // not scnWrite: it would take the other plans back from storage
@@ -4720,7 +4725,7 @@ function shareLeave(d) { const { back } = SHV; SHV = null; document.body.classLi
   try { applyScenario(SCN.list[SCN.cur].data); } catch (e) { applyScenario(null); } scnMulti(); shareBar(); if (d) scnKeep(); }
 function shareTo(k) { const { d, n } = SHV, L = SCN.list[k]; shareLeave(); L.data = d; L.name = n || "Shared Plan"; L.sum = null; const own = SCN.cur === k ? [0, 1, 2, 3].find(j => j !== k && SCN.list[j].data) ?? 0 : SCN.cur;
   scnGo(k); scnKeep(); AMOFF.add(k);   // Auto Maxxer leaves someone else's plan as it came while several Cals are on
-  SCN.on = new Set([own, k]); scnGo(own); if (CMP) modeKeep(); else setMode("cmp"); scnKeep(); scnWrite(k); tlSync(); if (!TLON) refreshYear(); }
+  SCN.on = new Set([own, k]); scnGo(own); if (CMP) modeKeep(); else { setMode("cmp"); if (!CSEEN) cFirst(true); } scnKeep(); scnWrite(k); tlSync(); if (!TLON) refreshYear(); }
 function shareBar(say, full) { const e = $("shbar"), put = (b, s, l) => { $("shb-t").textContent = b; $("shb-s").textContent = s; $("shb-b").replaceChildren(...l.map(([t, f, pri]) => { const q = document.createElement("button"); q.type = "button"; q.className = "btn" + (pri ? " pri" : ""); q.textContent = t; q.addEventListener("click", ev => { ev.stopPropagation(); f(); }); return q; })); e.hidden = false; };
   for (const id of ["menu-save", "menu-open", "menu-rall", "share-b"]) $(id).disabled = !!SHV; for (const b of $("pr-pl").parentElement.querySelectorAll("button")) b.inert = !!SHV; for (const q of ["md-b", "md-a", "md-c"]) $(q).disabled = !!SHV && (CMP || q === "md-c");   // Compare shows the Cals, so the bar is the way there and back
   if (say) return put(say[0], say[1], [["OK", () => { e.hidden = true; }]]); if (!SHV) { e.hidden = true; return; }

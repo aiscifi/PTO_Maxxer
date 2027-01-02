@@ -1292,6 +1292,10 @@ button.dn { padding: 0; border: none; background: none; color: var(--ink); font-
 @container (max-width: 470px) { .optbar .prw { gap: 6px; padding: 8px 6px; --c0: 140px; } .optbar .prp { gap: 3px; } .optbar .calw button, .optbar .prc { padding: 0 4px; } .optbar .prz button { width: 27px; } }
 /* PTO-433: several plans on, the settings row and the left pane are off; a hover on them says why */
 body.multi .strip > .panel, body.multi .pane[data-p="max"] > :not(#p-max), body.multi #p-max > :not(#views, #shr) { opacity: .4; } body.multi #p-max > .sugscroll { display: none; } body.multi .strip > #p-amx { opacity: 1; } #amx-b[inert] { opacity: .4; } body.multi:not(.mcl) .ltabs [data-t="max"] :is(.flt, #pf-n) { display: none; }   /* PTO-483: not the Events tab */
+/* PTO-728: the first time in Compare */
+.cfirst-n, .cfirst-n .narw { display: none; } @media (max-width: 900px) { .cfirst-n .narw { display: inline; } } body.cfirst:not(.multi) .cfirst-n { display: block; margin: 0; } body.cfirst:not(.multi) #p-max > .sugscroll, body.cfirst .ltabs [data-t="max"] :is(.flt, #pf-n) { display: none; }
+body.cfirst:not(.multi, .arming) .calw button { outline: 2px solid var(--cue); outline-offset: -1px; box-shadow: 0 0 7px 2px var(--glow); animation: glow 1.4s ease-in-out infinite alternate; } @media (prefers-reduced-motion: reduce) { .calw button { animation: none !important; } }
+[data-glow] body.cfirst :is(#week, #hpkg, #au-strat, #sumpd, #p-days .cell.entry) { outline: none !important; box-shadow: none !important; animation: none !important; }   /* one guide at a time */
 /* PTO-605, PTO-607: the left pane while several Cals are on */
 .shr { display: flex; flex-direction: column; gap: 15px; min-height: 0; scrollbar-width: none; } .shr::-webkit-scrollbar { display: none; } .shr[hidden] { display: none; } .shr > * { flex: none; }
 .shr { --cgap: 15px; } .shr:not(:hover) .bk:has(:focus-visible) { outline: 2px solid var(--focus); outline-offset: -2px; } .bkw > .cq, .partrow > .cq { flex: none; width: 10px; height: 10px; margin-right: -6px; border-radius: 2px; }   /* PTO-718: whose card it is */
@@ -1909,6 +1913,7 @@ body:not(.cmp) #yr-nm { display: none; } body:not(.cmp) .yr .tlh .tls { margin-l
       <div class="pmax" id="p-max">   <!-- PTO-551, PTO-558 (Lief, chat 107): no box round the cards; the views row stays put and only the cards scroll (#sugscroll). A panel (details) until v2.1.q -->
         <!-- PTO-470 (Lief, chat 96): what the calendar's pane shows: Calendar or Timeline (in the header until v2.0.52) -->
         <div class="views" id="views"><div class="vtog" id="vtog" role="radiogroup" aria-label="View"><button type="button" role="radio" id="vw-cal" data-w="Calendar" aria-checked="true" title="Show the calendar">Calendar</button><button type="button" role="radio" id="vw-tl" data-w="Timeline" aria-checked="false" title="Show the year in one line: your breaks, the holidays and your totals">Timeline</button></div></div>
+        <p class="note cfirst-n">Turn on a second Cal<span class="narw">, on the Calendar tab,</span> to compare. Then press Find Shared Breaks to see the days off they share.</p>   <!-- PTO-728 -->
         <div class="sugscroll" id="sugscroll">   <!-- the year folds (p-sug<year>), made by the script -->
         </div>
         <div class="shr" id="shr" hidden></div>   <!-- PTO-605, PTO-607: in the cards' place while several Cals are on: the breaks they share -->
