@@ -1033,3 +1033,8 @@ the address holds no plan. A switch of light or dark keeps plans, so the next vi
 
 `PEEK` holds the days of the reminder whose card is open with no PTO; `cardMine` and `pfLines` read it as they read `GIVEN`, and nothing stores it. `peekTo` opens, `peekShut` closes. The listener on `window` reads the click before the
 page does and closes after it (`setTimeout`), since closing draws the list again. `PEEKHL` is the outline that came with the card, taken off with it.
+
+## Bank and a state's own days (PTO-729)
+
+`STWH` holds the dates Bank took out (`cal.sw` in a plan). `stBank()`, called first in `bankTake`, takes them out or puts them back by `S.pk`, so `S.pk` is set before `bankTake`. `ofBank()`: Bank is the package and a state with days of its own is added.
+`why()` in `renderSchedule` grays the rows; `stSee()` opens the year's list at the reason. Page tests' frozen data has no `none` package, so Bank turned off is checked by hand.
