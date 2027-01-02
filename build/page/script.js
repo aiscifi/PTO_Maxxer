@@ -500,7 +500,7 @@ $("sugscroll").prepend(...YEARS.map(y => { const d = document.createElement("det
 // PTO-275, PTO-291 (Lief, chat 63): PTO Maxxer's Reset clears every PTO day of the years shown as if clicked (K7), Auto-plan's
 // included; a confirm click (PTO-279). With nothing to clear it does nothing. PTO-315 (Lief, chat 68) gave Auto Maxxer a Reset of its own
 // for Days to Use; PTO-349 (Lief, chat 76) moved that to PTO Days' Reset. The picked pill clicked again still removes Auto-plan's days (PTO-284).
-const calcSay = () => `Reset ${scnName(SCN.cur)} settings`;   // PTO-727 (Lief, 01/02/2027: "Reset Cal [N] settings", for any Cal while one is on); Reset Plan in Compare and Reset All elsewhere until v2.2.59
+const calcSay = () => BASIC ? "Reset Settings" : `Reset ${scnName(SCN.cur)} settings`;   // Basic names no Cal (PTO-742, Lief, 01/02/2027).   // PTO-727 (Lief, 01/02/2027: "Reset Cal [N] settings", for any Cal while one is on); Reset Plan in Compare and Reset All elsewhere until v2.2.59
 const rallSay = () => CMP ? "Reset All Calendars" : BASIC ? "Reset All Settings" : "Reset All";   // PTO-717 (Lief, 12/31/2026): the menu's reset and its window
 const disarmSugClr = () => { for (const id of ["pdef", "calcdef", "sdef", "hdef", "dd-def"]) { const c = $(id); if (c.dataset.arm) { delete c.dataset.arm; c.style.minWidth = ""; c.textContent = id === "calcdef" ? calcSay() : "Reset"; c.removeAttribute("aria-label"); clearTimeout(c.t); } } };
 // PTO-474 (Lief, chat 96): the Resets of Your Schedule and Company Holidays ask too (Auto Maxxer's until v2.1.54). The first press reads Confirm, the second does it
@@ -524,6 +524,9 @@ $("pdef").addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagat
   for (const y of PYS) S.bal[y] = { grant: null, carry: null }; S.hand = { v: null, H: false };
   S.pin = { mode: "granted", cad: "semi", pay: null }; S.pro = S.renew = null;   // PTO-639 (Lief, 12/28/2026): every submenu of the box: Accruals and PTO Year with Carryover and Hours
   ptoChanged(); scnKeep(); });
+// PTO-747 (Lief, 01/02/2027): a box, a pane or a month keeps its outline for the focus inside it only while the keyboard moves the focus (data-kb on the root). The browser also counts a focus as the keyboard's when the
+// window is come back to, or after a key such as Shift or Print Screen, and then the outline of the box last clicked stayed with the mouse elsewhere
+addEventListener("keydown", ev => { if (/^(Tab|Arrow|Home|End|Page)/.test(ev.key)) ROOT.dataset.kb = ""; }, true); addEventListener("pointerdown", () => { delete ROOT.dataset.kb; }, true);
 document.addEventListener("click", () => disarmSugClr()); document.addEventListener("keydown", ev => { if (ev.key === "Escape") disarmSugClr(); });
 
 // ---------- PTO Days boxes and the Accruals fold (PTO-095; the PTO Inputs panel until PTO-281) ----------
@@ -1336,7 +1339,7 @@ addEventListener("resize", fixTops); $("p-cats").addEventListener("toggle", fixT
   { const w = $("openwin"); w.querySelector(".win-x").addEventListener("click", () => w.close());   // PTO-604: Open's question and messages (in the Compare window until v2.1.44)
     w.addEventListener("click", ev => { if (ev.target === w) w.close(); }); w.addEventListener("close", () => $("menu-b").focus()); }
   menu("menu-rall", win("rallwin"), () => { scnKeep(); const l = SCN.list.map((L, k) => L.data ? scnName(k) : "").filter(Boolean), st = stayNote();
-    $("rall-what").textContent = CMP ? "Reset all settings for all calendars to their defaults. This clears PTO days, holidays, events, reminders, Blackout dates, names and the dates shown." : `Everything${calNow() ? ` in ${calNow()}` : ""} goes back to its default: PTO days, settings, holidays, events, reminders, Blackout dates${SCN.list[SCN.cur].name ? ", its name" : ""} and the dates shown.`;
+    $("rall-what").textContent = CMP ? "Reset all settings for all calendars to their defaults. This clears PTO days, holidays, events, reminders, Blackout dates, names and the dates shown." : `Everything${!BASIC && calNow() ? ` in ${calNow()}` : ""} goes back to its default: PTO days, settings, holidays, events, reminders, Blackout dates${!BASIC && SCN.list[SCN.cur].name ? ", its name" : ""} and the dates shown.`;
     $("rall-in").textContent = [CMP && l.length ? `In use now: ${l.join(", ")}.` : (CMP ? l.length : SCN.list[SCN.cur].data || SCN.list[SCN.cur].name) ? "" : "Nothing has been changed yet.", st && st + "."].filter(Boolean).join(" "); $("rall-in").parentNode.hidden = !$("rall-in").textContent; });
   $("rall-no").addEventListener("click", () => $("rallwin").close()); $("rall-ok").addEventListener("click", () => { $("rallwin").close(); CMP ? scnResetAll() : planReset(); });
 }
@@ -1798,11 +1801,11 @@ const ADV = [["week2", "Shifts"], ["rot", "Shifts"], ["carry", "Carryover"], ["u
 function advUsed() { if (!SCN_DEFAULT) return []; const d = JSON.parse(SCN_DEFAULT), n = snapshot(), at = (o, k) => k.split(".").reduce((v, q) => v == null ? v : v[q], o), out = [];
   for (const [k, w] of ADV) if (JSON.stringify(at(n, k) ?? null) !== JSON.stringify(at(d, k) ?? null) && !out.includes(w)) out.push(w); return out; }
 const moreCals = () => SCN.list.map((L, k) => k !== SCN.cur && (L.data || L.name) ? scnName(k) : "").filter(Boolean), andList = l => l.length > 1 ? `${l.slice(0, -1).join(", ")} and ${l[l.length - 1]}` : l[0] || "";
-const stayNote = () => { const l = CMP ? [] : moreCals(); return l.length ? `${andList(l)}, in Compare, ${l.length > 1 ? "stay as they are" : "stays as it is"}` : ""; };   // a Reset outside Compare is the shown Cal's
+const stayNote = () => { const l = CMP || BASIC ? [] : moreCals(); return l.length ? `${andList(l)}, in Compare, ${l.length > 1 ? "stay as they are" : "stays as it is"}` : ""; };   // a Reset outside Compare is the shown Cal's
 const calNow = () => !CMP && !SHV && (SCN.cur || moreCals().length) ? scnName(SCN.cur) : "", calNamed = () => CMP || !SHV && SCN.cur > 0;   // the Cal shown outside Compare, once there is more than one to tell apart; calNamed: pages, files and the Timeline say which Cal they are of
 const modeHeld = () => CMP && SCN.on.size > 1;
 const CALGOES = "PTO days, settings, holidays, events, reminders, Blackout dates, its name and the dates shown";   // what planReset clears
-function paintMore() { for (const e of document.querySelectorAll("#menu-rall, #rallwin-h, #rall-ok, .rallnm")) e.textContent = rallSay(); { const m = $("menu-rall"); m.title = `Put ${CMP ? "all four Cals back to their defaults" : calNow() ? `${calNow()} back to its default` : "everything back to its default"}; a window asks first`; } const c = $("calcdef"), now = calNow(), held = modeHeld(), q = $("cmp-n"); if (!c.dataset.arm) c.textContent = calcSay(); c.title = held ? "Works with one Cal. Turn off the others first" : `Puts all of ${scnName(SCN.cur)} back to its defaults, its plan too. Other Cals stay`; if (held) c.setAttribute("aria-disabled", "true"); else c.removeAttribute("aria-disabled");
+function paintMore() { for (const e of document.querySelectorAll("#menu-rall, #rallwin-h, #rall-ok, .rallnm")) e.textContent = rallSay(); { const m = $("menu-rall"); m.title = `Put ${CMP ? "all four Cals back to their defaults" : !BASIC && calNow() ? `${calNow()} back to its default` : "everything back to its default"}; a window asks first`; } const c = $("calcdef"), now = calNow(), held = modeHeld(), q = $("cmp-n"); if (!c.dataset.arm) c.textContent = calcSay(); c.title = held ? "Works with one Cal. Turn off the others first" : BASIC ? "Puts every setting back to its default, and clears your PTO days" : `Puts all of ${scnName(SCN.cur)} back to its defaults, its plan too. Other Cals stay`; if (held) c.setAttribute("aria-disabled", "true"); else c.removeAttribute("aria-disabled");
   for (const e of document.querySelectorAll(".calcnm")) e.textContent = calcSay();
   q.hidden = !now; q.textContent = now; $("mtog").classList.toggle("more", !!now); $("md-c").title = now ? `Working on ${now}. Compare has all four Cals` : "Everything in Advanced, with up to four Cals side by side";
   for (const [id, t] of [["md-b", "Only what most plans need, on one screen"], ["md-a", "Every setting, the Timeline, and events"]]) { const b = $(id); if (held) b.setAttribute("aria-disabled", "true"); else b.removeAttribute("aria-disabled"); b.title = held ? `${b.dataset.w} works with one Cal. Turn off the others first` : t; } 
@@ -2609,6 +2612,19 @@ let AUTOSEEN = { sig: null, l: [] };   // PTO-410: the versions shown since the 
 const AUTO_ALL = [0, 12], AUTO_MIN = 3, autoIn = w => m => (m - w[0] + 12) % 12 < w[1];   // the timeframe: its first month and how many; it can run over the year's end
 let AUTOT = 0, AUTOUNDO = null, AUTOCANDS = [];   /* exported AUTOCANDS */   // the page test reads the offers
 const holdSig = () => JSON.stringify([holdRows(), [...PART].map(([i, p]) => [i, p.h, p.keep])]);
+// PTO-748 (Lief, 01/02/2027: "A visual warning should be implemented to alert the user to this condition"): what Auto Maxxer's plan leaves out because of its timeframe, a sentence each, for the Cal showing; none with no plan
+// or all year. The carried days that will expire are read from the balance, so they are right for a plan opened again and go as soon as the user takes them. AUTOSHORT: the days that did not fit, by the plan they were counted for
+const AUTOSHORT = new Map(), fitSig = () => JSON.stringify([holdSig(), S.auto.k, S.auto.w, S.auto.n]);
+function autoWarn() { const A = S.auto, out = []; if (!A.k || A.w[1] === 12) return out;
+  const B = balance(), mIn = autoIn(A.w), live = pyOn(), short = AUTOSHORT.get(fitSig()) || {}, tf = BASIC ? "the Timeframe set in Advanced" : "your Timeframe", th = BASIC ? " there" : "";
+  for (const y of live) { const b = B[y], at = live.length > 1 ? `In ${pyName(y)}, ` : "", n = A.n[y];
+    if (b.day !== null && !b.end && b.day >= TODAY_I && b.lost > 0) { let inn = 0, free = 0, off = 0;   // workdays by the date: in the timeframe, those of them still free, and the free ones outside it
+      for (let i = Math.max(0, pyA(y)); i <= b.day; i++) if (isWork(i) && !isPast(i)) { const w = mIn(dateOf(i).getMonth()); if (w) inn++; if (!PTO.has(i)) w ? free++ : off++; }
+      if (off && !(free && n !== null && aunHeld(y)[0] >= n)) { const one = bal(b.lost) === "1"; out.push(`${at}${loseAmt(b)} ${monDay(b.day)}, ${inn ? `and ${tf} has too few days before then` : `before ${tf} starts`}. Start it earlier${th} to use ${one ? "it" : "them"}.`); } }
+    if (short[y]) out.push(`${at}${balAmt(short[y])} of PTO ${bal(short[y]) === "1" ? "doesn\u2019t" : "don\u2019t"} fit in ${tf}. Widen it${th} to place ${bal(short[y]) === "1" ? "it" : "them"}.`); }
+  return out; }
+// The line under the settings row that says it, in every mode and on a phone; the Timeframe's bar takes the same yellow edge. Closed with its x, it stays away until it has something else to say
+function warnShow(l) { const e = $("au-warn"), t = l.join("\n"); if (t !== warnShow.t) { warnShow.t = t; warnShow.shut = false; $("au-warnt").replaceChildren(...l.map(x => { const p = document.createElement("p"); p.textContent = x; return p; })); } e.hidden = !t || !!warnShow.shut; $("au-w").classList.toggle("wn", !!t); }
 function holdLoad(rows) { PTO.clear(); HOLD.clear();
   for (const r of rows) if (isWork(r[0])) put(r[0], { k: r[1], id: r[2] ?? undefined, a: !!r[3], s: r[4] ?? undefined }); }
 function autoUndo() { clearTimeout(AUTOT); const mine = [...HOLD.keys()].filter(autoTag).sort((a, b) => a - b).join(); if (mine && !AUTOSEEN.l.length) AUTOSEEN.l.push(mine);   // a plan that came with the page counts as shown
@@ -2616,8 +2632,8 @@ function autoUndo() { clearTimeout(AUTOT); const mine = [...HOLD.keys()].filter(
   AUTOUNDO = null; S.auto.k = null; ptoChanged(); scnKeep(); }   // PTO-278: Reset says nothing and leaves no pill picked; since PTO-284 the picked pill, clicked again, is Reset
 // On Accrued: what each day has in hand and has used before Auto-plan adds anything, and for each day the least
 // room any later hand-placed day of its year has. A pick must leave every day it takes, and every such later day, at zero or above.
-// F (PTO-463): year -> the carried days a plan is to use by their date. Where it is 0 the ones unused today are out of the room after the date, as before;
-// else they stay in it, and what the plan takes counts as F at least from the day after.
+// F (PTO-463): year -> the carried days a plan is to use by their date. They stay in the room after the date, and what the plan takes counts as F at least from the day after;
+// the rest of the ones unused today are out of it.
 function autoRoom(F) {
   if (S.pin.mode !== "accrued") return null;
   const room = new Map(), after = new Map(), aftBy = new Map(), BL = balance();   // aftBy: the least room of the later hand-placed days on or before the date
@@ -2625,7 +2641,7 @@ function autoRoom(F) {
     const R = payRun(y), n = R.s, g = grantOf(y), c = carryOf(y);
     const a = y === proY() ? proI() : pyA(y), b = pyB(y); let k = 0, u = 0;
     for (let i = a; i < b; i++) { if (R.cum.has(i)) k = R.cum.get(i); u += dayCost(i);
-      room.set(i, c + (n ? hq(g * k / n) : 0) - u - (BL[y].day !== null && i > BL[y].day && !F[y] ? BL[y].lost : 0)); }   // PTO-038
+      room.set(i, c + (n ? hq(g * k / n) : 0) - u - (BL[y].day !== null && i > BL[y].day ? RN(BL[y].lost - (F[y] || 0)) : 0)); }   // PTO-038; PTO-748: the carried days beyond F go unused, so they pay for nothing later
     let m = Infinity, m1 = Infinity; for (let i = b - 1; i >= a; i--) { after.set(i, m); aftBy.set(i, m1); if (!PTO.has(i) && !PART.has(i)) continue;
       const by = F[y] && i <= BL[y].day; if (RB(room.get(i) - (F[y] && !by ? F[y] : 0)) >= 0) by ? m1 = Math.min(m1, room.get(i)) : m = Math.min(m, room.get(i)); }
   }
@@ -2642,16 +2658,16 @@ function autoRoom(F) {
 // the longer break (AUTO_LEN a day off) and the even spread (AUTO_GAP at most, a pair that stands closer than the plan's breaks would, spaced evenly in the timeframe) against
 // the holiday order of settings.tsv (AUTO_HOL times the holiday's place from the end, a break, and twice that for a break of the
 // strategy's shape, so a week goes to Christmas or Thanksgiving before a long weekend does); these three weigh against each other
-// (PTO-410, 12/27/2026; until v2.1.54 one after the other, the spread last); a break built on an Event or Reminder day (AUTO_ON). A PTO day outside the timeframe loses
-// AUTO_OUT, and AUTO_FAR more for each month farther, and its break does not count as the strategy's shape. AUTO_MUST holds a break chosen in a first pass.
+// (PTO-410, 12/27/2026; until v2.1.54 one after the other, the spread last); a break built on an Event or Reminder day (AUTO_ON). No PTO day is placed
+// outside the timeframe (PTO-748, Lief, 01/02/2027; until v2.2.62 those that did not fit went to the nearest months, and carried days to wherever they had not expired). AUTO_MUST holds a break chosen in a first pass.
 // The strategies' breaks are bands of days off (settings.tsv; Lief, 12/28/2026): Weekends, Weeks, 2 Weeks, Extended. Weekends: its band. Weeks: its band, and what is left goes to long
 // weekends. 2 Weeks: two whole Monday-to-Friday weeks, then any other break of its band, then weeks, then long weekends. Extended: three whole weeks, or the longest of its band where the
 // days make none, then as 2 Weeks.
 // Balanced: weeks with about half the days, then long weekends. (v0.7.61: the weeks are time-balanced.)
-// PTO-463: the carried days Auto Maxxer is to use by their date: those still unused, no more than the workdays left to take them on. None with 12/31 (they are in the days that keep), once the date has gone by, or while the year is over its balance.
-const autoSeek = (y, left, unused) => { const b = balance()[y]; if (b.day === null || b.end || left < 0 || !(unused > 0)) return 0; let n = 0; for (let i = Math.max(0, pyA(y)); i <= b.day && n < unused; i++) if (isWork(i) && !isPast(i) && (!PTO.has(i) || autoTag(i))) n += addCost(i); return RN(Math.min(unused, n)); };
+// PTO-463: the carried days Auto Maxxer is to use by their date: those still unused, no more than the workdays left in the timeframe to take them on (PTO-748). None with 12/31 (they are in the days that keep), once the date has gone by, or while the year is over its balance.
+const autoSeek = (y, left, unused) => { const b = balance()[y]; if (b.day === null || b.end || left < 0 || !(unused > 0)) return 0; const inW = autoIn(S.auto.w); let n = 0; for (let i = Math.max(0, pyA(y)); i <= b.day && n < unused; i++) if (isWork(i) && inW(dateOf(i).getMonth()) && !isPast(i) && (!PTO.has(i) || autoTag(i))) n += addCost(i); return RN(Math.min(unused, n)); };
 const AUTO_USE = 1e8, AUTO_SHAPE = 1e6, AUTO_OFF = 1e3, AUTO_HOL = 30, AUTO_ON = 0.5, AUTO_GAP = 500, AUTO_BAL = 3000, AUTO_COST = 1e5, AUTO_MUST = 1e11, AUTO_WK = 3e3, AUTO_LEN = 100,
-  AUTO_OUT = 5000, AUTO_FAR = 1000, AUTO_LOSS = 2, AUTO_VARY = [250, 500, 900, 1600], AUTO_KEEP = 400;
+  AUTO_LOSS = 2, AUTO_VARY = [250, 500, 900, 1600], AUTO_KEEP = 400;
 function autoPlan(next) { clearTimeout(AUTOT);
   const was = { rows: holdRows() };
   autoDrop(); preBuild(); holdSync();
@@ -2661,13 +2677,10 @@ function autoPlan(next) { clearTimeout(AUTOT);
   for (const y of YRS) { const on = live.includes(y), n = A.n[y] ?? Infinity, u = on ? autoSeek(y, B[y].left, B[y].exp - B[y].by) : 0;
     budget[y] = on ? Math.max(0, Math.min(B[y].left + u, n)) : 0; keep[y] = on ? Math.max(0, Math.min(B[y].left, n)) : 0; seek[y] = Math.min(u, budget[y]); }
   const away = new Set(AWAY.flatMap(g => g.d)), segs = segments(), fixed = segs.filter(x => x.p.some(k => !isAnchor(k)));
-  // PTO-410 (Lief, 12/27/2026): the timeframe. A day's distance from it is in months, to the nearest month of it among the years planned; a break is in it when
-  // no more than half its PTO days are outside. room: its days still to come, which the breaks share evenly.
-  const inW = autoIn(A.w), mon = i => yearOf(i) * 12 + dateOf(i).getMonth(), mons = new Set(); let room = 0;
-  for (let i = 0; i < NDAYS; i++) if (live.includes(pyOf(i)) && !isPast(i) && inW(dateOf(i).getMonth())) { room++; mons.add(mon(i)); }
-  const farOf = m => mons.size ? Math.min(...[...mons].map(x => Math.abs(x - m))) : 0;
-  const place = days => { let out = 0, n = 0; for (const i of days) { const f = farOf(mon(i)); if (f) { n++; out += AUTO_OUT + AUTO_FAR * (f - 1); } } return { out, inn: n * 2 <= days.length }; };
-  const cands = [], seen = new Set(), holRank = {}; M.hol.forEach((grp, r) => grp.forEach(id => { holRank[id] = M.hol.length - r; }));
+  // PTO-410 (Lief, 12/27/2026): the timeframe. room: its days still to come, which the breaks share evenly. wide: every break on offer; cands: those with all their PTO days in it
+  const mIn = autoIn(A.w), inW = i => mIn(dateOf(i).getMonth()); let room = 0;
+  for (let i = 0; i < NDAYS; i++) if (live.includes(pyOf(i)) && !isPast(i) && inW(i)) room++;
+  const wide = [], seen = new Set(), holRank = {}; M.hol.forEach((grp, r) => grp.forEach(id => { holRank[id] = M.hol.length - r; }));
   // One break on offer: the PTO days it adds, and the card whose step it is (none for a long weekend). Its first and last day
   // off are those of the whole break it makes, whoever holds the other PTO days in it.
   const offer = (days, g, key, glo) => {
@@ -2685,7 +2698,7 @@ function autoPlan(next) { clearTimeout(AUTOT);
     const gain = total - was;
     for (let k = start; k <= end; k++) { const h = bankAt(k); if (h) hol = Math.max(hol, holRank[String(h.of ?? h.id).replace(/\d+$/, "")] || 0); }
     for (const x of fixed) { if (x.a <= end && x.b >= start) continue; const d = x.b < start ? start - x.b - 1 : x.a - end - 1; near.push(Math.max(0, d)); }
-    cands.push({ a: start, b: end, v: 0, y0, c0, y1, c1: days.length - c0, days, g, key, total, lo: glo, gain, hol, on, near, ...place(days) });   // glo: the card's first day (the chevron side, U4)
+    wide.push({ a: start, b: end, v: 0, y0, c0, y1, c1: days.length - c0, days, g, key, total, lo: glo, gain, hol, on, near });   // glo: the card's first day (the chevron side, U4)
   };
   // U2 (M9): the chevrons of every card that is not at rest, from where the card stands outward. Hand days are Maxxer Days:
   // Auto-plan builds on them. U3: a card at rest is not used.
@@ -2713,19 +2726,19 @@ function autoPlan(next) { clearTimeout(AUTOT);
       if (opts.length) { offer(opts[0].days, null, null); if (opts[0].n > 1) { const one = opts.find(o => o.n === 1); if (one) offer(one.days, null, null); } } }
     i = b;
   }
-  AUTOCANDS = cands;
+  let cands = wide.filter(c => c.days.every(inW)); AUTOCANDS = cands;
   const inBand = (c, k) => { const [lo, hi] = M.bands[k]; return c.total >= lo && (!hi || c.total <= hi); }, isLong = c => inBand(c, "long"), isWeek = c => inBand(c, "week");
   // One pass. `shape`: the shape that is counted. `must`: what earlier passes chose. `wk`: the breaks that are time-balanced among
   // themselves (U10). `use`: every day is used (AUTO_USE a day); without it the pass counts its shape first and then spends the
   // fewest PTO days (AUTO_USE a break of the shape, AUTO_COST a day), which is how 2 Weeks and Extended buy theirs (U7).
   let ok = null, F = seek;   // F: what the plan in hand is to use of the carried days by their date
-  for (const c of cands) for (const [y, k] of [[c.y0, "b0"], [c.y1, "b1"]]) c[k] = B[y].day === null ? 0 : c.days.filter(d => pyOf(d) === y && d <= B[y].day).length;   // its days on or before the date, in each year
+  for (const c of wide) for (const [y, k] of [[c.y0, "b0"], [c.y1, "b1"]]) c[k] = B[y].day === null ? 0 : c.days.filter(d => pyOf(d) === y && d <= B[y].day).length;   // its days on or before the date, in each year
   const run = (c, y, before) => { const f = F[y] || 0, n = y === c.y0 ? c.c0 : c.c1, by = y === c.y0 ? c.b0 : c.b1; return !f || n === by || before + by >= f ? before + n : RN(f + n - by); };
   // even: the days between two breaks when the plan's breaks stand evenly in the timeframe. reuse: what a PTO day loses for each version already shown that holds it
   let even = M.gap, weekGap = M.gap, reuse = 0;
   const used = new Map(), sq = d => d < even ? (1 - d / even) ** 2 : 0;
   const solve = (list, bud, shape, must, wk, use = true, all = true) => { must = must || [];
-    for (const c of list) c.v = (use ? AUTO_USE * c.days.length + (shape(c) && c.inn ? AUTO_SHAPE : 0) : (shape(c) ? AUTO_USE : 0) - AUTO_COST * c.days.length) + AUTO_OFF * c.gain - (c.total >= wlo ? AUTO_WK * c.days.length : 0) - c.out + AUTO_HOL * c.hol * (shape(c) ? 2 : 1) + (reuse ? AUTO_KEEP : AUTO_LEN) * c.total + (c.on ? AUTO_ON : 0)
+    for (const c of list) c.v = (use ? AUTO_USE * c.days.length + (shape(c) ? AUTO_SHAPE : 0) : (shape(c) ? AUTO_USE : 0) - AUTO_COST * c.days.length) + AUTO_OFF * c.gain - (c.total >= wlo ? AUTO_WK * c.days.length : 0) + AUTO_HOL * c.hol * (shape(c) ? 2 : 1) + (reuse ? AUTO_KEEP : AUTO_LEN) * c.total + (c.on ? AUTO_ON : 0)
       - AUTO_GAP * c.near.reduce((t, d) => t + sq(d), 0) - (reuse ? reuse * (use ? 1 : AUTO_COST / AUTO_OFF) * c.days.reduce((t, k) => t + (used.get(k) || 0), 0) : 0) + (must.includes(c) ? AUTO_MUST : 0);
     return autoSolve(list, bud, { gap: even, gapW: AUTO_GAP, ok, run: all ? run : null, wk: wk || null, wkW: AUTO_BAL, wkGap: weekGap }); };
   const choose = budget => { let picks;
@@ -2734,7 +2747,7 @@ function autoPlan(next) { clearTimeout(AUTOT);
   else if (A.k === "ext" || A.k === "two") {   // U7: the longest breaks first
     const full = c => { let n = 0; for (let k = c.a; k + 4 <= c.b; k++) if (dateOf(k).getDay() === 1) n++; return n; };   // the whole Monday-to-Friday weeks inside the break
     const long = c => c.total >= wlo, isTwo = c => inBand(c, "two"), isExt = c => inBand(c, "ext"); let must = [];
-    const buy = l => { const on = new Set(l.filter(c => c.inn)); if (on.size) must = solve(cands.filter(c => on.has(c) || must.includes(c)), budget, c => on.has(c), must, long, false); };   // as many of them as the days allow, for the fewest days
+    const buy = l => { const on = new Set(l); if (on.size) must = solve(cands.filter(c => on.has(c) || must.includes(c)), budget, c => on.has(c), must, long, false); };   // as many of them as the days allow, for the fewest days
     if (A.k === "ext") { buy(cands.filter(c => isExt(c) && full(c) >= M.extWeeks));
       // a year whose days make no break of three weeks: the longest one of Extended's band, so that it is not the plan of 2 Weeks (PTO-410, 12/28/2026)
       // (a later version takes any of the band: the longest ones are too few to give one not shown yet)
@@ -2744,7 +2757,7 @@ function autoPlan(next) { clearTimeout(AUTOT);
     picks = solve(cands, budget, isLong, must);
   } else {   // Balanced: weeks with about half the days of each year, then long weekends with the rest
     const half = {}; for (const y of YRS) { const n = Math.floor(budget[y] + 1e-6); half[y] = Math.min(n, Math.round(n / 2 / M.balWeek) * M.balWeek); }
-    picks = solve(cands, budget, isLong, solve(cands.filter(c => c.inn && isWeek(c)), half, isWeek, null, isWeek, true, false));   // half is the weeks' own share: the carried days are the whole plan's
+    picks = solve(cands, budget, isLong, solve(cands.filter(isWeek), half, isWeek, null, isWeek, true, false));   // half is the weeks' own share: the carried days are the whole plan's
   }
   return picks; };
   // PTO-050 (Lief, chat 88): breaks are ranked and counted in whole days, as before. A part day costs only its fill (and a 9/80's short day its
@@ -2766,7 +2779,7 @@ function autoPlan(next) { clearTimeout(AUTOT);
   // How far apart the breaks can stand follows from how many there are, so a plan is made, its breaks are counted and it is made again
   const settle = r => { reuse = r; if (r) { even = AUTOSEEN.top.even; weekGap = AUTOSEEN.top.weekGap; return whole1(); }   // a version stands as far apart as the first
     even = weekGap = M.gap; let ps = whole1(), n = -1;
-    for (let t = 0; t < 2; t++) { const own = fixed.filter(x => x.p.some(k => inW(dateOf(k).getMonth()))).length, m = ps.filter(c => c.inn).length + own; if (m === n || !m) break;
+    for (let t = 0; t < 2; t++) { const own = fixed.filter(x => x.p.some(inW)).length, m = ps.length + own; if (m === n || !m) break;
       n = m; even = Math.max(1, room / m); weekGap = M.gap * Math.min(1, A.w[1] / 12); ps = whole1(); }
     return ps; };
   const idOf = ps => ps.flatMap(c => c.days).sort((x, y) => x - y).join(), gainOf = ps => ps.reduce((t, c) => t + c.gain, 0), sizeOf = ps => ps.reduce((t, c) => t + c.days.length, 0), offOf = ps => ps.reduce((t, c) => t + c.total, 0);
@@ -2783,8 +2796,12 @@ function autoPlan(next) { clearTimeout(AUTOT);
     picks = hit ? hit.ps : null; if (!hit) AUTOSEEN.l = []; }
   picks = picks || best();
   if (picks.length) AUTOSEEN.l.push(idOf(picks));
+  // PTO-748: the days the timeframe has no room for: what the same choice places without it, less what it placed. Asked only where days are left over
+  const short = {}; if (wide.length > cands.length && YRS.some(y => count(picks, y) < Math.floor(budget[y] + 1e-6))) { const sum = (ps, y) => sumOf(ps.flatMap(c => c.days).filter(k => pyOf(k) === y), addCost), own = new Map(YRS.map(y => [y, sum(picks, y)]));
+    cands = wide; const ps = plan(budget, seek); for (const y of YRS) { const n = RN(sum(ps, y) - own.get(y)); if (n > 0) short[y] = n; } }
   // U4: a chevron Auto-plan takes is chevron days with the Auto tag; a long weekend is Hand days with the Auto tag, and so has a card.
   for (const c of picks) c.days.forEach(k => put(k, c.g ? { k: "c", a: true, s: k < c.lo ? "L" : "R" } : { k: "h", a: true }));
+  AUTOSHORT.clear(); AUTOSHORT.set(fitSig(), short);
   selDay = null; candDays = new Set(); ptoChanged();
   AUTOUNDO = { rows: was.rows, sig: holdSig() };
   if (picks.length && next && AUTOSEEN.l.length === 1) see(CELLS.get(picks[0].days[0]), { block: "center", behavior: "smooth" });
@@ -2798,13 +2815,13 @@ function eachCal(ks, fn) { if (!ks.length) return; const at = SCN.cur, m = docum
   try { for (const k of ks) { go(k); fn(k); scnKeep(); } } finally { go(at); scnKeep(); QUIET = false; selDay = null; if (TLON) tlSync(); else { refreshYear(); m.scrollTop = y; } } }
 const amEach = fn => eachCal([...SCN.on].sort().filter(k => !amKept(k)), k => { AUTOSEEN = AMSEEN.get(k) || { sig: null, l: [] }; fn(k); AMSEEN.set(k, AUTOSEEN); });
 const aunName = (y, hr) => { const u = hr ? "Hours" : "Days"; return pyOn().length > 1 ? `${u} in ${pyName(y)}` : `${u} to Use`; };   // PTO-741 (Lief, 01/02/2027): the bar says Hours while PTO is counted in hours
-const amRead = () => ({ hr: S.hrs.on, s: S.auto.s, w: [...S.auto.w], n: { ...S.auto.n }, has: autoHas(), plain: autoPlain(), mx: Object.fromEntries(pyOn().map(y => [y, aunMax(y)])) });   // what autoMany and amBox say of a Cal
+const amRead = () => ({ hr: S.hrs.on, s: S.auto.s, w: [...S.auto.w], n: { ...S.auto.n }, has: autoHas(), plain: autoPlain(), warn: autoWarn(), mx: Object.fromEntries(pyOn().map(y => [y, aunMax(y)])) });   // what autoMany and amBox say of a Cal
 const amLive = () => { autoMany(); clearTimeout(AMT); AMT = setTimeout(amFlush, 300); };
 function amFlush() { if (!AMT) return; clearTimeout(AMT); AMT = 0; const p = AMP; AMP = { w: null, n: {} }; if (!scnMany()) return;
   amEach(() => { if (p.w) S.auto.w = [...p.w]; for (const y of pyOn()) if (y in p.n) S.auto.n[y] = p.n[y] === null || p.n[y] >= aunMax(y) ? null : p.n[y]; if (S.auto.k) autoPlan(false); }); }
 // Auto Maxxer's box while several Cals are on: a setting they share shows as it is, one they do not reads Varies
 const amKept = k => AMOFF.has(k) && !!SCN.list[k].data;
-function autoMany() { if (!SHDS) { $("amx-b").inert = false; return; } const L = SHDS.filter(D => !amKept(D.k)).map(D => D.am), same = f => L.length > 0 && L.every(a => String(f(a)) === String(f(L[0]))), w = AMP.w || (same(a => a.w) ? L[0].w : null);
+function autoMany() { if (!SHDS) { $("amx-b").inert = false; return; } warnShow(SHDS.filter(D => !amKept(D.k)).flatMap(D => D.am.warn.map(t => `${D.name}: ${t}`))); const L = SHDS.filter(D => !amKept(D.k)).map(D => D.am), same = f => L.length > 0 && L.every(a => String(f(a)) === String(f(L[0]))), w = AMP.w || (same(a => a.w) ? L[0].w : null);
   $("amx-b").inert = !L.length; frameShow(w || AUTO_ALL); if (!w && L.length) $("au-wv").textContent = "Varies"; let can = false;
   for (const y of PYS) { const C = L.filter(a => y in a.mx), row = $("au-nl" + y); row.hidden = !C.length; if (!C.length) continue;
     const ri = $("au-n" + y), mx = Math.max(...C.map(a => a.mx[y])), of = a => Math.min(a.n[y] ?? Infinity, a.mx[y]), set = y in AMP.n, v = set ? AMP.n[y] ?? mx : Math.max(...C.map(of)), one = set || C.every(a => of(a) === Math.min(v, a.mx[y])); if (v) can = true;
@@ -2813,6 +2830,7 @@ function autoMany() { if (!SHDS) { $("amx-b").inert = false; return; } const L =
     const t = !mx ? "None Left" : !one ? "Varies" : !v ? "None" : v === mx ? hr ? "All Hours" : "All Days" : `Up to ${n} Each`; $("au-nh" + y).textContent = aunName(y, hr); $("au-nt" + y).textContent = t; ri.setAttribute("aria-label", `PTO ${u} for Auto Maxxer to use in ${pyName(y)}`); ri.title = `PTO ${u} Auto Maxxer may use in each Cal. ${!one ? "Now each Cal has its own number" : v === mx ? `Now all the ${u} each has left` : `Now up to ${n} in each`}`; ri.setAttribute("aria-valuetext", t); }
   autoFit(); for (const b of $("au-strat").children) { b.setAttribute("aria-pressed", same(a => a.s) && L[0].s === b.dataset.k); b.disabled = !L.some(a => a.has) && !can; b.title = b.getAttribute("aria-label") + (b.disabled ? "" : " - Plans each Cal shown. Click again to respawn"); }
   const r = $("aureset"); r.disabled = L.every(a => a.plain); r.title = r.disabled ? "Auto Maxxer is at its defaults" : "Remove the PTO days Auto Maxxer placed in these Cals, and put its settings back. Yours stay"; }
+$("au-warnx").addEventListener("click", () => { warnShow.shut = true; $("au-warn").hidden = true; });
 let AUTOAT = null;   // the shape pointed at
 function autoName() { const nm = $("au-nm"), b = $("au-strat").querySelector(`[data-k="${AUTOAT || S.auto.s}"]`), sub = document.createElement("span"), no = b.disabled; nm.classList.toggle("none", no); if (no) { nm.textContent = `No PTO ${S.hrs.on ? "hours" : "days"} to place`; return; }
   sub.textContent = `(${b.dataset.d})`; nm.replaceChildren(AUTO_K.find(x => x[0] === b.dataset.k)[1] + " ", sub); }
@@ -2883,7 +2901,7 @@ function renderAuto() { if (SHDS && scnMany()) return autoMany();
     ri.parentNode.style.setProperty("--fr", mx ? v / mx : 0); ri.parentNode.classList.toggle("nil", !v); $("au-nl" + y).classList.toggle("off", ri.disabled);
     const u = S.hrs.on ? "hours" : "days"; $("au-nh" + y).textContent = aunName(y, S.hrs.on); $("au-nt" + y).textContent = !mx ? "None Left" : !v ? "None" : v === mx ? own && au && au >= mx ? `${bal(au)} Auto, ${bal(own)} Yours` : `All ${bal(mx)}` : `${bal(v)} of ${bal(mx)}`;
     ri.title = `PTO ${u} Auto Maxxer may use. ${n === null ? `Now all the ${u} left in ${pyName(y)}${own ? `, past the ${bal(own)} you placed yourself` : ""}` : `Now ${bal(v)} of ${balAmt(mx)} in ${pyName(y)}`}`; ri.setAttribute("aria-label", `PTO ${u} for Auto Maxxer to use in ${pyName(y)}`); ri.setAttribute("aria-valuetext", v === mx ? "All" : balAmt(v)); }
-  autoFit();
+  autoFit(); if (!QUIET) warnShow(autoWarn());
   // The strategy set is lit, a plan or none; it opens on Balanced (Lief, 12/30/2026). The hover: Basic's one sentence stands under the line (it is the title of both), Advanced's is each shape's
   st.className = "pkgs";
   for (const b of st.children) { b.setAttribute("aria-pressed", b.dataset.k === A.s); b.disabled = !has && !can; if (BASIC) b.removeAttribute("title"); else b.title = b.getAttribute("aria-label") + (b.disabled ? "" : " - Click again to respawn"); }
@@ -3022,7 +3040,7 @@ function sumBrkAt() { const w = $("sumbrk"); if (w.hidden || !SUMBRK.at) return;
   D.addEventListener("keydown", ev => { if (ev.key === "Tab" && !ev.shiftKey && !P.hidden) { ev.preventDefault(); P.querySelector("button").focus(); } });
   P.addEventListener("keydown", ev => { if (ev.key !== "Tab") return; const b = [...P.querySelectorAll("button")], i = b.indexOf(ev.target); if (ev.shiftKey ? i === 0 : i === b.length - 1) { sumBrk(null); D.focus(); if (ev.shiftKey) ev.preventDefault(); } });
   for (const e of [D, P]) e.addEventListener("focusout", ev => { const t = ev.relatedTarget; if (t && t !== D && !P.contains(t) && !W.contains(t)) sumPopShut(); }); }
-$("sumpd").addEventListener("click", () => { const w = $("sumpop"); if (!w.hidden) return sumPopShut(); w.hidden = false; $("sumpd").setAttribute("aria-expanded", "true"); sumPopFill(); });
+$("sumpd").addEventListener("click", ev => { if (ev.detail) $("sumpd").blur(); const w = $("sumpop"); if (!w.hidden) return sumPopShut(); w.hidden = false; $("sumpd").setAttribute("aria-expanded", "true"); sumPopFill(); });
 document.addEventListener("pointerdown", ev => { if (!["sumpop", "sumbrk", "sumpd"].some(i => $(i).contains(ev.target))) sumPopShut(); }, true);
 document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !$("sumpop").hidden) { ev.preventDefault(); ev.stopPropagation(); if ($("sumpop").contains(document.activeElement)) $("sumpd").focus(); sumPopShut(); } }, true);
 addEventListener("scroll", sumPopAt, true); addEventListener("resize", sumPopAt);
@@ -3458,7 +3476,7 @@ for (const k of Object.keys(SECT)) {
     window.removeEventListener("beforeprint", mark);
     if (fired) return;
     window.removeEventListener("afterprint", printOff); printOff();
-    b.disabled = true; b.textContent = "Preparing…"; await printPdf(k); b.disabled = false; b.textContent = "Print";
+    b.disabled = true; b.textContent = k === "me" ? GENSAY : "Preparing…"; await painted(); await printPdf(k); b.disabled = false; b.textContent = "Print";
   });
 }
 // backing out: Escape, or a click anywhere else
@@ -3790,12 +3808,15 @@ function docPages() {
     return c; });
 }
 // The window's pages of the Detailed Plan, as the calendar's; Print and the PDF use the same pages
-async function fillDoc() { const box = $("req-me-img"), tk = fillDoc.n = (fillDoc.n || 0) + 1;
+// PTO-744 (Lief, 01/02/2027): drawing them holds the page for seconds, so the window opens first and says so. painted: once what was just put on the page is on the screen (a hidden tab draws nothing, so no longer than 200ms)
+const painted = () => new Promise(ok => { const t = setTimeout(ok, 200); requestAnimationFrame(() => setTimeout(() => { clearTimeout(t); ok(); }, 20)); }), GENSAY = "Generating Plan\u2026";
+async function fillDoc() { const box = $("req-me-img"), tk = fillDoc.n = (fillDoc.n || 0) + 1, b = $("req-print-me"), say = (t, busy) => { const e = $("req-me-say"); e.textContent = t; e.hidden = !t; e.classList.toggle("busy", busy); b.disabled = !!t; };
   for (const im of box.querySelectorAll("img")) URL.revokeObjectURL(im.src); box.textContent = "";
-  try { await document.fonts.ready; } catch (e) {} if (tk !== fillDoc.n) return;
-  const cs = docPages();
+  say(GENSAY, true); await painted(); try { await document.fonts.ready; } catch (e) {} if (tk !== fillDoc.n || !$("reqwin").open) return;
+  let cs; try { cs = docPages(); } catch (e) { return say("The plan couldn\u2019t be made here. Close this and try again.", false); }
   for (const [k, c] of cs.entries()) { const b = await new Promise(ok => c.toBlob(ok, "image/png")); if (tk !== fillDoc.n) return; if (!b) continue;
-    const im = new Image(); im.src = URL.createObjectURL(b); im.alt = `Detailed Plan, page ${k + 1} of ${cs.length}`; box.append(im); } }
+    const im = new Image(); im.src = URL.createObjectURL(b); im.alt = `Detailed Plan, page ${k + 1} of ${cs.length}`; box.append(im); }
+  say("", false); }
 async function docPdf(draw = docPages) { const { jsPDF } = await loadPdfLib(), doc = new jsPDF({ unit: "pt", format: "letter" }); try { await document.fonts.ready; } catch (e) {}
   const cs = draw(); if (!cs.length) return null;
   cs.forEach((c, n) => { if (n) doc.addPage(); doc.addImage(c, "PNG", 0, 0, 612, 792, undefined, "FAST"); });   // the whole sheet
@@ -4036,13 +4057,13 @@ $("theme-g").addEventListener("click", ev => { const b = ev.target.closest("butt
     { n: "State / Province", x: "states regional local texas california", a: "Type your state to add its holidays. Clear it to take them out.", adv: 1, go: () => $("stbox") },
     { n: "Auto Maxxer", x: "automatic autoplan auto-plan plan planner suggest optimize best make vacation trip bolt lightning generate", a: "{C} the shape of the breaks you like, and your PTO days are placed for you. {C} it again for another plan.", go: () => $("p-amx") },
     { n: "Strategy", x: "balanced weekends long weekend extended weeks two one strategies style", a: "How long Auto Maxxer makes your breaks, from long weekends to extended breaks. Each shape shows the breaks it makes.", go: () => $("au-sk") },
-    { n: "Timeframe", x: "months season summer winter only certain between period", a: "Drag its two ends to keep Auto Maxxer to certain months. It holds three months or more.", adv: 1, go: () => $("au-w").closest(".thr") },
+    { n: "Timeframe", x: "months season summer winter only certain between period", a: "Drag its two ends to keep Auto Maxxer to certain months. It holds three months or more, and no PTO goes outside it.", adv: 1, go: () => $("au-w").closest(".thr") },
     { n: "Days to Use", x: "hold back save reserve keep emergency limit fewer sick hours", a: "Drag it to the number of days Auto Maxxer may place. The rest stay in Remaining. With Hours on it reads Hours to Use.", adv: 1, go: () => $("au-ns") },
     { n: "Another Plan", x: "regenerate generate different new version shuffle again redo retry", a: "{C} the same shape again in Auto Maxxer. The days you picked yourself stay.", go: () => $("au-sk") },
     { n: "PTO Boost", x: "percent percentage ratio score total days off efficiency", a: "How far your PTO goes: 10 PTO days in breaks of 32 days off are a 320% boost. {C} the figure to see the breaks behind it.", go: () => $("p-calc") },
     { n: "HR Request", x: "send email boss manager submit approval request", a: "Your days as text to copy or print. PTO Maxxer doesn\u2019t send it.", go: () => $("calc-hr") },
     { n: "Detailed Plan", x: "breaks list summary print pdf events", a: "Each break with its dates, its PTO days and its events, to copy or print.", go: () => $("calc-me") },
-    { n: "Reset Cal Settings", x: "reset plan all start over clear delete erase undo remove", a: "In PTO Boost: puts the Cal on screen back to its defaults. The other Cals stay. It works while one Cal is on. There is no undo, so save first if you may want the plan back.", go: () => $("calcdef") },
+    { n: "Reset Cal Settings", x: "reset plan all start over clear delete erase undo remove", get a() { return BASIC ? "In PTO Boost: puts everything back to its default. There is no undo, so save first if you may want it back." : "In PTO Boost: puts the Cal on screen back to its defaults. The other Cals stay. It works while one Cal is on. There is no undo, so save first if you may want the plan back."; }, go: () => $("calcdef") },
     { n: "Year", x: "custom range dates next multi-year two three years start end", a: "The dates shown: this year, next year, up to three years, or a Custom Range you type.", adv: 1, go: () => yearTo() },
     { n: "Country", x: "canada united states international region", a: "Only the United States is available now.", go: () => $("ctbox") },
     { n: "Basic, Advanced and Compare", x: "mode simple features settings more hidden", a: "Basic keeps the plan\u2019s core on one screen. Advanced adds Carryover, Accruals, Hours, Shifts, Blackout, Reminders, the Timeline and Events. Compare adds up to four Cals side by side.", go: () => $("mtog") },
@@ -4595,7 +4616,7 @@ $("scn-copy").addEventListener("click", () => scnArm(!SCN.arm));
 // showing takes the defaults. PTO-630 (Lief, 12/28/2026): the Year box goes back to its first choice too, a Custom Range with it, in Basic and in Advanced (kept from v2.1.46
 // to v2.1.74, PTO-608). The other plans and the theme stay. A second press confirms, as PTO Days' Reset; only one of the Resets is armed at a time.
 $("calcdef").addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); const c = ev.currentTarget;
-  if (!c.dataset.arm) { disarmSugClr(); c.style.minWidth = c.offsetWidth + "px"; c.dataset.arm = 1; c.textContent = "Confirm"; c.setAttribute("aria-label", `Confirm putting ${scnName(SCN.cur)} back to its defaults: ${CALGOES}`); c.t = setTimeout(disarmSugClr, 6000); return; }
+  if (!c.dataset.arm) { disarmSugClr(); c.style.minWidth = c.offsetWidth + "px"; c.dataset.arm = 1; c.textContent = "Confirm"; c.setAttribute("aria-label", BASIC ? `Confirm putting everything back to its default: ${CALGOES.replace(", its name", "")}` : `Confirm putting ${scnName(SCN.cur)} back to its defaults: ${CALGOES}`); c.t = setTimeout(disarmSugClr, 6000); return; }
   disarmSugClr(); planReset(); });
 function planReset() { AMOFF.delete(SCN.cur); SCN.list[SCN.cur].data = null; SCN.list[SCN.cur].name = null; scnClear(); scnKeep(); }
 // The plan on screen as the page opens, on its first year; the view keeps its place where the dates shown do not change. BAS: the years Advanced had are not brought back
@@ -4721,11 +4742,11 @@ async function shareRead(t) { if (t.length > SHARE_MAX || !/^[\w-]+$/.test(t)) t
   return { d: scnIn({ v: 1, years, list: [{ data: d }] }).list[0].data, n: fileName(typeof o.n === "string" ? o.n : "", 16) }; }
 
 // The window. SHW: the item chosen, the Cal, whether the names go, the link as last made, and a file that waits for a second press
-const SHW = { it: "web", k: 0, names: false, url: "", n: 0, kept: null }, shareSay = m => { const e = $("sh-msg"); e.textContent = m; clearTimeout(shareSay.t); shareSay.t = setTimeout(() => e.textContent = "", 6000); };
+const SHW = { it: "web", k: 0, names: false, url: "", n: 0, kept: null }, shareSay = (m, stay) => { const e = $("sh-msg"); e.textContent = m; clearTimeout(shareSay.t); if (!stay) shareSay.t = setTimeout(() => e.textContent = "", 6000); };
 const SHARES = {
   web: { see: () => ["The address of the website. Your plan stays in this browser."], copy: "Copy Link", title: "PTO Maxxer" },
-  link: { see: () => ["Your PTO days, PTO Balance, schedule, holidays and events, and the dates of your reminders and Blackout.", "Anyone who has the link can open it, and you can\u2019t take it back."], names: true, copy: "Copy Link", title: "My PTO plan" },
-  doc: { see: () => ["Your breaks with their dates, PTO days, holidays and events."], names: true, brk: true, save: "Save PDF", title: "My PTO plan",
+  link: { see: () => ["Your PTO days, PTO Balance, schedule, holidays and events, and the dates of your reminders and Blackout.", "Anyone who has the link can open it."], names: true, copy: "Copy Link", title: "My PTO plan" },
+  doc: { see: () => ["Your breaks, with dates, PTO days, holidays, and events."], names: true, brk: true, save: "Save PDF", title: "My PTO plan",
     make: (k, names) => docPdf(() => shareAs(k, names, docPages)).then(d => d && { name: `PTO Maxxer Detailed Plan ${shareYrs()}.pdf`, data: d, type: "application/pdf" }) },
   pic: { see: () => [`Your calendar for ${shownYears().join(" and ")}, with your totals, PTO days, holidays and breaks.`], names: true, brk: true, save: "Save Picture", title: "My PTO plan",
     make: async (k, names) => { try { await document.fonts.ready; } catch (e) {} const o = { img: await artImage(), pimg: await artImage(true) }, c = shareAs(k, names, () => planCanvas(shownYears(), o)), b = c && await new Promise(ok => c.toBlob(ok, "image/png")); return b && { name: `PTO Maxxer ${shareYrs()}.png`, data: await b.arrayBuffer(), type: "image/png" }; } },
@@ -4745,8 +4766,8 @@ function sharePaint() { const X = SHARES[SHW.it], nm = X.names ? shareSeen() : [
   const a = $("sh-do"), b = $("sh-go"), type = { doc: ["a.pdf", "application/pdf"], pic: ["a.png", "image/png"], ics: ["a.ics", "text/calendar"] }[SHW.it]; a.textContent = X.copy || X.save; b.hidden = !shareCan(type && { files: [new File(["x"], type[0], { type: type[1] })] }); a.classList.toggle("pri", b.hidden); a.disabled = b.disabled = none || SHW.it === "link";
   if (SHW.it === "link") shareLink(SHW.k, SHW.names).then(u => { if (tk !== SHW.n) return; SHW.url = u; $("sh-url").textContent = u; a.disabled = b.disabled = false; }, () => { if (tk === SHW.n) $("sh-url").textContent = "This browser can\u2019t make the link. Share the Detailed Plan instead."; }); }
 function shareOpenWin() { if (SHV) return; scnKeep(); Object.assign(SHW, { it: "web", k: SCN.cur, names: false }); for (const r of document.querySelectorAll('#shwin [name="sh"]')) r.checked = r.value === "web"; $("sh-msg").textContent = ""; $("sh-cal").replaceChildren(); sharePaint(); $("shwin").showModal(); }
-async function shareFile(b) { const X = SHARES[SHW.it], tk = SHW.n; if (SHW.kept) return SHW.kept; $("sh-do").disabled = $("sh-go").disabled = true; shareSay("Preparing\u2026"); let f = null;
-  try { await new Promise(r => setTimeout(r, 30)); f = await X.make(SHW.k, SHW.names); } catch (e) {} if (tk !== SHW.n) return null; $("sh-do").disabled = $("sh-go").disabled = false; if (!f) shareSay("That couldn\u2019t be made here. Please try again."); else { shareSay(""); SHW.kept = f; } return f; }
+async function shareFile(b) { const X = SHARES[SHW.it], tk = SHW.n; if (SHW.kept) return SHW.kept; $("sh-do").disabled = $("sh-go").disabled = true; shareSay(SHW.it === "doc" ? GENSAY : "Preparing\u2026", true); let f = null;
+  try { await painted(); f = await X.make(SHW.k, SHW.names); } catch (e) {} if (tk !== SHW.n) return null; $("sh-do").disabled = $("sh-go").disabled = false; if (!f) shareSay("That couldn\u2019t be made here. Please try again."); else { shareSay(""); SHW.kept = f; } return f; }
 { const W = $("shwin"), B = $("share-b"); if (/Mac|iPhone|iPad|iPod/.test(navigator.platform || "")) B.querySelector("use").setAttribute("href", "#i-share-a");   // the device's own sign, whatever its browser: Apple's box and arrow, the three joined dots elsewhere (Lief, 12/31/2026)
   B.addEventListener("click", shareOpenWin); W.querySelector(".win-x").addEventListener("click", () => W.close()); W.addEventListener("click", ev => { if (ev.target === W) W.close(); }); W.addEventListener("close", () => { SHW.n++; SHW.kept = null; B.focus(); });
   W.addEventListener("change", ev => { if (ev.target.name === "sh") SHW.it = ev.target.value; else if (ev.target.id === "sh-nmc") SHW.names = ev.target.checked; else return; $("sh-msg").textContent = ""; sharePaint(); });

@@ -20,6 +20,8 @@ module.exports = [
   ["auto-first", "*", [() => document.getElementById("p-amx").scrollIntoView({ inline: "start" })]],   // PTO-645: Auto Maxxer's box before and after a plan
   ["auto-planned", "*", [go("bal"), () => document.getElementById("p-amx").scrollIntoView({ inline: "start" })]],
   ["auto-reset", "*", [go("bal"), "#aureset", () => document.getElementById("p-amx").scrollIntoView({ inline: "start" })]],   // PTO-683
+  ...[["auto-carry", 16, [6, 6]], ["auto-short", 30, [6, 3]]].map(([n, g, w]) => [n, "*", [new Function(`T.weekOff(["Sat", "Sun", "Tue"]); S.bal[2027] = { grant: ${g}, carry: 3 }; S.useBy = { m: 3, d: 31 }; S.auto.w = [${w}]; ptoChanged(); document.getElementById("p-amx").scrollIntoView({ inline: "start" });`), '#au-strat [data-k="bal"]']]),   // PTO-748: what the Timeframe leaves out
+  ["cals-carry", "c", [...two, () => { SCN.list[1].name = "Family Reunion"; for (const k of [0, 1]) { scnShow(k); S.bal[2027].carry = 3; S.useBy = { m: 3, d: 31 }; S.auto.w = [6, 6]; ptoChanged(); scnKeep(); } scnFlip(0); }, '#au-strat [data-k="bal"]', { wait: 400 }]],
   ["auto-none", "*", [() => { S.bal[YEAR].grant = 0; ptoChanged(); document.getElementById("p-amx").scrollIntoView({ inline: "start" }); }]],   // PTO-682: no days to place
   ["strategy-long", "*", [go("long"), () => document.getElementById("p-amx").scrollIntoView({ inline: "start" })]],   // PTO-682: the break shapes
   ["tip-shape", "*", [() => document.getElementById("p-amx").scrollIntoView({ inline: "start" }), { hover: '#au-strat [data-k="week"]' }, { wait: 450 }]],
@@ -210,14 +212,15 @@ module.exports = [
   ["legend-marks", "*", [go("bal"), "#menu-b", "#menu-help", "#help-key"]],
   ["features", "*", ["#menu-b", "#menu-plan"]],
   ["hr-request", "*", [go("bal"), "#calc-hr"]],
-  ["detailed-plan", "*", [go("bal"), "#calc-me"]],
+  ["detailed-plan", "*", [go("bal"), "#calc-me", { wait: 1200 }]],
+  ["detailed-plan-wait", "*", [go("bal"), () => { document.getElementById("calc-me").click(); fillDoc.n++; }]],   // PTO-744: held as it stands while the pages are drawn
   ["print-calendar", "*", [go("bal"), () => openReq("cal")]],
   ["export", "*", ["#menu-b", "#menu-exp"]],
   ["reset-all", "*", ["#menu-b", "#menu-rall"]],
   // PTO-036: Share, each thing it offers, and a plan opened from a link: with none of one's own, with one, with every Cal in use, and a link that is damaged
   ["share", "*", [go("bal"), "#share-b"]],
   ["share-none", "b", ["#share-b", '#shwin [value="doc"]']],
-  ...["link", "pic", "hr"].map(k => [`share-${k}`, "*", [go("bal"), () => { T.remind(T.day("05/12/2027"), "Dana\u2019s Birthday"); T.names(T.day("05/12/2027"))[0]?.save("Trip with Dana"); const b = shownBreaks()[1]; T.names(b.p[0])[0].save("Ski Trip"); }, "#share-b", `#shwin [value="${k}"]`, { wait: 300 }]]),
+  ...["link", "doc", "pic", "hr"].map(k => [`share-${k}`, "*", [go("bal"), () => { T.remind(T.day("05/12/2027"), "Dana\u2019s Birthday"); T.names(T.day("05/12/2027"))[0]?.save("Trip with Dana"); const b = shownBreaks()[1]; T.names(b.p[0])[0].save("Ski Trip"); }, "#share-b", `#shwin [value="${k}"]`, { wait: 300 }]]),
   ["shared-first", "*", [go("bal"), async () => { const h = (await shareLink(SCN.cur, true)).split("#")[1]; applyScenario(null); SCN.list[SCN.cur].data = null; scnWrite(); location.hash = h; }, { wait: 500 }]],
   ["shared-mine", "*", [go("bal"), async () => { const h = (await shareLink(SCN.cur, true)).split("#")[1]; scnKeep(); location.hash = h; }, { wait: 500 }]],
   ["shared-full", "a", [go("bal"), async () => { const h = (await shareLink(SCN.cur, true)).split("#")[1]; scnKeep(); for (const L of SCN.list) L.data ||= JSON.parse(JSON.stringify(SCN.list[SCN.cur].data)); location.hash = h; }, { wait: 500 }, () => [...document.querySelectorAll("#shb-b button")].pop().click()]],
