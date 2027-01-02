@@ -1094,22 +1094,12 @@ body:not(.xp) .day.pay .ics { display: none; } body:not(.xp) .day.pto.pay::after
    Basic hides the view toggle, Compare, PTO Balance's three folds, Other Shifts, the state field, the calendar's head bar and the whole left pane: the calendar takes the row's width.
    In Basic, PTO Balance is split: the balance above, Auto Maxxer's strategies below a line, all days used. On a phone Basic is the calendar alone. */
 .brand { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; min-width: 0; } .vtog.mtog { height: 32px; display: grid; grid-template-columns: repeat(3, minmax(92px, 1fr)); align-items: stretch; align-self: center; box-sizing: border-box; margin: 0; } .mtog button { padding: 0 12px; font-size: 13px; }   /* equal parts, the width of the longest word (unequal at v2.0.42) */
-<<<<<<< ours
-/* PTO-585 (Lief, chat 111): settings made in Advanced and still applied in Basic fill the Advanced half yellow (the over-balance chip's colors, chat 94), and Settings In Use stands under it,
-   out of the flow so nothing moves; "Advanced settings in use" was a chip beside the toggle until v2.1.33 */
-/* PTO-585, chat 111 second pass: Settings In Use inside the Advanced half, under the word; the yellow faded to 35% so it does not shout (under the toggle at full yellow, v2.1.33) */
-#mtog.more #md-c { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; line-height: 1; } [data-glow] body.multi .strip > .panel:not(#p-amx) * { outline: none !important; box-shadow: none !important; animation: none !important; } #cmp-n { box-sizing: border-box; width: 0; min-width: 100%; padding: 0 3px; text-align: center; overflow: hidden; text-overflow: ellipsis; line-height: 11px; } .mtog button[aria-disabled="true"], #menu-rall[aria-disabled="true"], #calcdef[aria-disabled="true"] { color: var(--muted); opacity: .6; cursor: default; }   /* PTO-727 */
-#mtog.used #md-a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; line-height: 1; background: color-mix(in srgb, var(--ovr) 35%, var(--surface)); color: var(--ink); } #mtog.used #md-a:hover { box-shadow: inset 0 0 0 1px var(--ovr-ed); }
-#reqwin [data-s="me"] .sumline { display: none; }   /* PTO-586 (Lief, chat 111): no summary over the Detailed Plan's pages */
-.advn { font-size: 9px; font-weight: 600; line-height: 1; letter-spacing: .01em; color: var(--cuet); white-space: nowrap; }
-=======
 /* PTO-585 (Lief, chat 111): while settings made in Advanced still apply in Basic, the Advanced part says Settings In Use under the word. PTO-730 (Lief, 01/01/2027: the yellow fill "makes it seem as though that is the mode selected"):
    the part keeps the look of any mode that is not chosen, and the line alone is yellow: --cuet, which can be read on white in light */
-#mtog.more #md-c { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; line-height: 1; }
+#mtog.more #md-c { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; line-height: 1; } [data-glow] body.multi .strip > .panel:not(#p-amx) * { outline: none !important; box-shadow: none !important; animation: none !important; } #cmp-n { box-sizing: border-box; width: 0; min-width: 100%; padding: 0 3px; text-align: center; overflow: hidden; text-overflow: ellipsis; line-height: 11px; } .mtog button[aria-disabled="true"], #menu-rall[aria-disabled="true"], #calcdef[aria-disabled="true"] { color: var(--muted); opacity: .6; cursor: default; }   /* PTO-727 */
 #mtog.used #md-a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; line-height: 1; }
 #reqwin [data-s="me"] .sumline { display: none; }   /* PTO-586 (Lief, chat 111): no summary over the Detailed Plan's pages */
-.advn { font-size: 9px; font-weight: 600; line-height: 1; letter-spacing: .01em; color: var(--cuet, #7A5900); white-space: nowrap; }
->>>>>>> theirs
+.advn { font-size: 9px; font-weight: 600; line-height: 1; letter-spacing: .01em; color: var(--cuet); white-space: nowrap; }
 /* PTO-682 (Lief, 12/30/2026): the strategies as break shapes. Basic: the joined bar of Company Holidays (.pkgs), equal parts as Your Schedule's days, the name of the shape pointed at, or else picked, under it */
 #p-amx > summary { min-height: 26px; flex: none; } #au-strat button { font: inherit; } #au-strat span { display: flex; align-items: center; gap: 2px; } #au-strat i { height: 12px; border-radius: 2px; background: currentColor; }
 .strip #au-strat.pkgs button { display: flex; align-items: center; justify-content: center; flex: 1 1 0; cursor: pointer; } .strip #au-strat.pkgs button:disabled { opacity: .45; cursor: default; }
