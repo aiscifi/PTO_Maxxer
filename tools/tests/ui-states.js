@@ -101,6 +101,8 @@ module.exports = [
   ["blackout-working-year", "a", [() => { S.mand.list = [{ name: "Year-End Close", a: "2027-01-11", b: "2027-01-22", w: true }, { name: "Plant Closed", a: "2027-02-08", b: "2027-02-10" }]; schedChanged(); }, go("bal"), () => setSpan("y")]],
   ["reminders", "a", [() => { T.remind(T.day("05/12/2027"), "Birthday"); T.remind(T.day("09/21/2027"), "Anniversary"); document.getElementById("p-sched").scrollIntoView({ inline: "start" }); }, open("ref")]],
   ["holidays", "*", [() => document.getElementById("p-legal").scrollIntoView({ inline: "start" }), () => document.querySelector("#legal summary").click()]],
+  ["state-bank", "*", [() => { stSet("US-LA"); SADD = true; for (const x of stFree()) STD.set(x.i, x.e.id); offBuild(); document.getElementById("p-legal").scrollIntoView({ inline: "start" }); }, 'label[for="pk-bank"]']],   // PTO-727
+  ["state-bank-preview", "a", [() => { document.getElementById("p-legal").scrollIntoView({ inline: "start" }); }, 'label[for="pk-bank"]', () => { const i = document.getElementById("usst-in"); i.focus(); i.value = "Louisiana"; i.dispatchEvent(new Event("input")); }]],
   ["state", "a", [() => { stSet("US-TX"); schedChanged(); document.getElementById("p-legal").scrollIntoView({ inline: "start" }); }, () => document.querySelector("#legal summary").click()]],
   ["events", "a", ['#ltabs [data-t="events"]']],
   ["state-local", "a", ['#ltabs [data-t="events"]', open("p-cats"), "#cat-usobs", () => [...document.querySelectorAll("#tree .node button.st")].find(b => b.textContent.trim() === "State and Local").click()]],   // PTO-709: only state and local events

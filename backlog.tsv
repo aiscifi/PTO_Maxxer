@@ -11,6 +11,8 @@ PTO-723	UX	2.2A		Built	v2_3_features	Auto Maxxer's bars (strategy, Timeframe, Da
 PTO-724	UX	2.2A		Built	v2_3_features	Auto Maxxer's strategy bar: nothing is highlighted at rest, only the shape under the pointer							
 PTO-725	UX	2.2A		Built	v2_3_features	Auto Maxxer: the hover text 'Click a shape to create a plan' goes							
 PTO-726	Planner	2.2A		Built	v2_3_features	A click on a reminder's title in the Planner moves the calendar to it and opens its card with no PTO taken; clicking away without taking PTO puts the line back							
+PTO-727	UX	2.2A		In progress	v2_3_features	Bank holidays leave out a state's own days: they stay in the list, grayed, with the reason, and a click adds one anyway							
+PTO-728	UX	2.2A		In progress	v2_3_features	Advanced keeps the normal mode colors; only its Settings In Use line turns yellow							
 PTO-216	UX	2.2F		Built	v2_3_features	Personal Reminders: a preloaded set of custom icons to choose from when adding a reminder day (cake for a birthday, heart for an anniversary, and the like)				Lief, chat 50	G6 Interaction	Low-Med	Low-Med
 PTO-521	UX	2.2F		Built	v2_3_features	Icons and emoji: a catalog of free icons matched to hand-entered text (a cake for a birthday)	Low	Medium		Lief, chat 100: 2.4 or later			
 PTO-573	Planner	2.2F		Open	v2_3_features	Random Holidays: ten random non-novelty suggestions from the event catalog, from different categories; pick one and see the events near it in place and time, then build a PTO plan around the chosen items; also user-directed (a place, such as Tennessee: what happens where and when in it and nearby states)				Lief, chat 109: new v2.2 feature	G2 Planner model		
