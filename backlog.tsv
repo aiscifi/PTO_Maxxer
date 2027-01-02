@@ -5,7 +5,7 @@ PTO-607	Planner	2.2A		Built	v2_3_features	Several Cals on: on the days where the
 PTO-653	UX	2.2A		Built	v2_3_features	Compare: a third mode above Advanced for everything that takes several Cals				Name and scope by Lief, 12/31/2026: Compare			
 PTO-714	Export	2.2A		Open	v2_3_features	Share is context aware: it offers the item open in the window in use				After PTO-036. Lief, 12/31/2026: do not build yet	G3 Sharing and output		
 PTO-721	UX	2.2A		Built	v2_3_features	First visit: the outline of the next box to use glows, from Available to Your Schedule, Company Holidays, Auto Maxxer's shapes and PTO Boost							
-PTO-726	Planner	2.2A		In progress	v2_3_features	A click on a reminder's title in the Planner moves the calendar to it and opens its card with no PTO taken; clicking away without taking PTO puts the line back							
+PTO-726	Planner	2.2A		Built	v2_3_features	A click on a reminder's title in the Planner moves the calendar to it and opens its card with no PTO taken; clicking away without taking PTO puts the line back							
 PTO-727	UX	2.2A		Built	v2_3_features	Leaving Compare: Advanced and Basic keep the one Cal that is on, named in yellow under Compare; they can't be chosen while several are on							
 PTO-728	UX	2.2A		Built	v2_3_features	First time in Compare: no PTO Maxxer cards until a second Cal is on and Find Shared Breaks is pressed, and a yellow guide around the four Cals							
 PTO-729	UX	2.2A		Built	v2_3_features	Bank holidays leave out a state's own days: they stay in the list, grayed, with the reason, and a click adds one anyway							

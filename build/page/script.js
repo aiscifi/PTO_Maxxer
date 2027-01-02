@@ -2418,11 +2418,12 @@ function breakCard(x, segs, B, y) {
   // The strip. Up to nine days in one row with their numbers; up to twelve, smaller; more, in rows
   const w = el("div", "bkb"), d = el("div", "bkd" + (D.length > 9 ? " m" : "")); d.style.setProperty("--c", D.length > 12 ? Math.ceil(D.length / Math.ceil(D.length / 12)) : D.length);
   const cols = +d.style.getPropertyValue("--c"); if (cols > 10) d.classList.add("x");   // x: the narrowest days, whose month is set a little smaller
-  for (const i of D) { const G = own.get(i), P = PTO.has(i), can = (P || !!G) && !isPast(i), au = P && autoTag(i), c = el(can ? "button" : "span", P ? "p" + (au ? " au" : "") + (past(i) ? " v" : "") : G ? "o" : PRE.has(i) ? "a" : holAt(i) ? "h" : MAND.has(i) ? "b" : "", String(dateOf(i).getDate()));
+  for (const i of D) { const G = own.get(i), P = PTO.has(i), can = (P || !!G) && !isPast(i), au = P && autoTag(i), c = el(can ? "button" : "span", P ? "p" + (au ? " au" : "") + (past(i) ? " v" : "") : G ? G.away ? "o" : "o rm" : PRE.has(i) ? "a" : holAt(i) ? "h" : MAND.has(i) ? "b" : "", String(dateOf(i).getDate()));
     c.title = `${monDay(i)}: ${P ? `PTO${past(i) ? ", past your balance" : ""}${au ? ", placed by Auto Maxxer" : ""}${can ? ". Click to give it back" : ""}` : G ? "not taken. Click to use PTO" : PRE.has(i) ? "pre-approved PTO" : holAt(i) ? "holiday" : MAND.has(i) ? "Blackout" : "day off"}`;
     if (can) { c.type = "button"; c.dataset.i = i; c.setAttribute("aria-label", c.title); c.setAttribute("aria-pressed", P); c.addEventListener("click", () => cardDay(i, G)); }
     // PTO-633, PTO-652 (Lief, 12/29 and 12/30/2026): the month is in the strip, on a tab over its first day and over the first day of each month after
     if (i === D[0] || dateOf(i).getDate() === 1) { const m = MNAMES[dateOf(i).getMonth()], e = el("i", "mo", m.slice(0, 3)); e.setAttribute("aria-hidden", "true"); c.prepend(e); c.classList.add("hm"); }
+    if (G && !G.away && can && cols < 6) { const u = el("i", "up", "Use PTO"); u.setAttribute("aria-hidden", "true"); c.append(u); }   // PTO-726 (Lief, 01/01/2027: option C): a reminder's own day, still a workday; the words where a day is wide enough for them
     d.append(c); }
   // A step pointed at says what the break becomes
   const say = w => { if (!w) { tc.textContent = cost; n1.textContent = days; card.classList.remove("pv"); return; }
@@ -2430,7 +2431,10 @@ function breakCard(x, segs, B, y) {
     tc.textContent = n ? plural(n, "PTO Day") : "No PTO"; n1.textContent = plural(b - a + 1, "Day"); card.classList.add("pv"); };
   card.dataset.a = x.a; card.dataset.b = x.b;
   const M = x.G.map(G => cardSteps(G, B, say)); x.G.forEach((G, k) => CARDS.set(G.key, { el: card, m: M[k] }));
-  w.append(M[0].L, d, M[M.length - 1].R); card.append(w0, w); for (const i of x.part || []) card.append(partRow(i, y));
+  w.append(M[0].L, d, M[M.length - 1].R); card.append(w0, w);
+  // PTO-726: opened from its line, what its day makes of the break, by the user's own days off
+  { const ask = D.filter(i => PEEK.has(i) && own.has(i)); if (ask.length) { const [a, b] = runAround(ask[0], k => isOff(k) || ask.includes(k)), n = ask.length, q = el("p", "bkq"); q.append(el("b", "", b - a + 1 === n ? `Taking ${n > 1 ? "these days" : "this day"} off uses ${plural(n, "PTO day")}.` : `${n}${p.length ? " more" : ""} PTO ${n > 1 ? "days make" : "day makes"} this ${plural(b - a + 1, "day")} off.`), ` Click away to leave ${n > 1 ? "them" : "it"}.`); card.append(q); } }
+  for (const i of x.part || []) card.append(partRow(i, y));
   return card; }
 // PTO-619 (Lief, chat 117), A10: a card's title, and a box's, is a button that brings its break to the middle of the calendar and outlines it. It changes nothing else.
 // The press is the card's (Lief, 12/27/2026): anywhere on it but its other controls does the same; text just selected by dragging is no press
