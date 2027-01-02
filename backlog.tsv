@@ -1,5 +1,4 @@
 ID	Category	Version	Order	Status	Tab	Item	Usefulness	Effort	Legacy ID	Note	Group	Prelim Value	Prelim Effort
-PTO-036	Export	2.2A		In progress	v2_3_features	Share link encoding the plan, with social icons (Facebook, Twitter, Instagram, TikTok, Share, and the like)	Medium	Medium	C14c	Also unlocks plan comparison.	G3 Sharing and output	Medium	Medium
 PTO-605	Planner	2.2A		Built	v2_3_features	Auto Maxxer for several Cals at once, chosen from the left pane or within the Timeline				Lief, chat 115: its own item, out of PTO-596 (was PTO-439)	G2 Planner model		
 PTO-607	Planner	2.2A		Built	v2_3_features	Several Cals on: on the days where the Cals shown align, the PTO Maxxer functions work, if possible				Lief, chat 115; recorded, not built	G2 Planner model		
 PTO-653	UX	2.2A		Built	v2_3_features	Compare: a third mode above Advanced for everything that takes several Cals				Name and scope by Lief, 12/31/2026: Compare			
@@ -639,6 +638,7 @@ PTO-645	UX	2.1		Done	closed	Auto Maxxer's button: Regenerate in place of Generat
 PTO-342	Planner	2.2		Rejected	closed	Check a trip: a typed first and last day, its PTO cost and days off, one click to take it; with PTO-212				Chat 75 project review (docs/reviews/project-review-1.0.md), F4. Lief, chat 75: added. Lief, chat 83: depends on PTO-212 and PTO-213 (right click and long press)	G6 Interaction	Med-High	Low-Med
 PTO-432	Calendar	2.2		Merged	closed	The calendar shows several plans at the same time				Merged into PTO-596 (Lief, chat 114)	G3 Sharing and output		
 PTO-615	Planner	2.2		Rejected	closed	PTO Balance: a carryover entered as 3 days read as 3 hours; not reproduced				Lief, chat 116; his screenshot	G6 Interaction		
+PTO-036	Export	2.2A		Done	closed	Share link encoding the plan, with social icons (Facebook, Twitter, Instagram, TikTok, Share, and the like)	Medium	Medium	C14c	Also unlocks plan comparison.	G3 Sharing and output	Medium	Medium
 PTO-353	Planner	2.2A		Merged	closed	Plan with friends: several people collaborate on one PTO plan in real time				Merged into PTO-036; closed by Lief, 12/31/2026. No server, no real time	G3 Sharing and output	Medium	High
 PTO-633	UX	2.2A		Done	closed	Important Dates: review what the function is for and where it shows (Events, the calendar, PTO Maxxer)				Lief, 12/28/2026; version suggested by Claude			
 PTO-642	UX	2.2A		Done	closed	Hover text: a visual review of every hover text, so that none covers the controls it describes							
