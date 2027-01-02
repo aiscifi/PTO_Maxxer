@@ -1021,13 +1021,14 @@ PTO-036: `shareLink` writes a plan link, `shareRead` reads one, `shareShow`, `sh
   `pcDo` finds the card a copy came from, with its Cal on the page (`eachCal`), and clicks the same button. `body.mcl`: the cards show, not the shared breaks.
 - **PTO-718, the filter.** `PCOFF` holds the Cals left out; `pcalTidy` drops one that is turned off. `#pcal-b` is in the tablist's grid, over the Planner tab, so `TABS` takes `[role=tab]` only.
 - **PTO-216, PTO-521.** `META.remIcons` (`reminder_icons.tsv`, in the order tried; the row with no id is taken out of the name first). `remMatch(name)` gives an id or ""; `remIcon(p)` is `p.ic` if chosen ("" is No Icon), else the match; `p.ic` is saved only when chosen. `ricOpen(o)` is the chooser, `RIC.ic` the icon chosen in the entry field, `RIC.out` the chooser that the present press closes. `icoOf(e)` draws an event's icon. The frozen test data carries a copy of the rows.
+- **PTO-733, 737, 721, 741 (v2.2.61).** `persCheck(text, own)` reads a typed reminder date, for the entry row and the pencil's window; `persMove(p, v)` moves it. `nameEdit` takes `date: { value, check, save }`. `blkParse(text, from, roll)`, `blkShow(iso)` and `blkFmt()` are Blackout's dates. The glow counts a click as use only if `snapshot()` differs after it, so a control that changes a setting must do so at once, in its own click, input or change. `aunName(y, hours)` names Auto Maxxer's last thermometer.
 
 
 ## The first visit's glow (PTO-721)
 
 `data-glow` on the root names the box (`days`, `week`, `hpkg`, `strat`, `boost`); the block after `shareOpen()` sets it and the style does the rest. Nothing is stored: it starts only where no plans are kept (`SCN_KEY`, `SCN_OLD`) and
 the address holds no plan. A switch of light or dark keeps plans, so the next visit has no glow. `node tools/tests/glow.js` checks the order and what ends it: run it by hand.
-Since v2.2.60: `arm()` starts the pause (`GLOWT`) after each use, `next()` moves on unless `busy()` (a submenu open, or the field in hand with nothing typed), `use()` reads presses in the boxes and nothing else; a `MutationObserver` on `#sumpd` sees a plan come or go, from wherever.
+Since v2.2.60: `arm()` starts the pause (`GLOWT`) after each use, `next()` moves on unless `busy()` (a submenu open), `press()` compares the plan before and after a click and calls `use()` where a setting changed (v2.2.61); a `MutationObserver` on `#sumpd` sees a plan come or go, from wherever.
 - **PTO-718, names.** `namePen` leaves what can be renamed on the card (`_nm`); `pcName` opens the field beside the copy and saves through `pcAs`, which puts the Cal on the page and takes the card's own `_nm`, never the copy's: that one's `save` holds another moment's state.
 
 ## A reminder's card opened from its line (PTO-726)
