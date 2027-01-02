@@ -312,7 +312,7 @@ details.panel > summary:focus-visible { outline: 2px solid var(--focus); outline
 .sctl { display: flex; align-items: center; gap: 6px; }
 .sdef { border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-family: var(--f-data); font-size: 11px; font-weight: 600; border-radius: 999px; padding: 4px 10px; cursor: pointer; }
 .sdef:hover { border-color: var(--ink); color: var(--ink); }
-#calcdef { max-width: 24ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #calcdef[aria-disabled] { opacity: .6; cursor: default; }   /* PTO-727: a long Cal name is cut; it keeps its width while it reads Confirm (invariant 4, set by the script) */
+#calcdef { max-width: 24ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #calcdef[aria-disabled] { opacity: .6; cursor: default; } .strip #p-calc .pht > span { white-space: nowrap; } .strip #p-calc .ph { gap: 2px; } .strip #p-calc .pht { flex: 1 0 auto; } .strip #p-calc .phr { flex: 0 1 auto; min-width: 0; } .strip #calcdef { min-width: 0; flex: 0 1 auto; } .strip #calcdef:not([data-arm]) { padding-left: 2px; }   /* PTO-727: a long Cal name is cut; it keeps its width while it reads Confirm (invariant 4, set by the script) */
 .spills { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1fr 1fr 1fr; gap: 5px; margin-top: 10px; }
 /* PTO-233 (Lief, chat 68, option A): every choice pill rests in the 1px ink outline chat 41 gave the year pills, so it reads as
    selectable; hover adds the --pick tint and ink text. */
