@@ -3,13 +3,14 @@
 Only what `tools/pto orient` cannot show: the order of page work, holds, the artifact's address and known gaps. Finished work is in
 `decisions/` and git. `pto check` caps this file at 4,000 bytes.
 
-## Order of page work (01/01/2027)
+## Order of page work (01/02/2027)
 
 One at a time in `build/page/`; `orient` shows which row is in progress. Lief: "Start with 2.2A". The order inside it is the
 coordinator's, not his:
 
-1. PTO-653 with PTO-605 and PTO-607 (Compare), and PTO-718 to PTO-720 from his first review of it: on the preview for his testing; not deployed.
-2. PTO-036 (Share): on the preview, his comments still to come; not deployed. PTO-714 follows it.
+1. Compare (PTO-653, 605, 607, 727, 728) and Share (PTO-036) are live from v2.2.60. His comments on PTO-728 and a new UI change are
+   to come in a new prompt (01/02/2027).
+2. PTO-714 (context-aware Share): a row only, not to be built until he says.
 
 ## Held on his word
 
