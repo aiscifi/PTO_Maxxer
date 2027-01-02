@@ -6,8 +6,12 @@ PTO-714	Export	2.2A		Open	v2_3_features	Share is context aware: it offers the it
 PTO-726	Planner	2.2A		Built	v2_3_features	A click on a reminder's title in the Planner moves the calendar to it and opens its card with no PTO taken; clicking away without taking PTO puts the line back							
 PTO-728	UX	2.2A		Built	v2_3_features	First time in Compare: no PTO Maxxer cards until a second Cal is on and Find Shared Breaks is pressed, and a yellow guide around the four Cals							
 PTO-740	Planner	2.2A		Open	v2_3_features	PTO Maxxer cards: the days shown in green on both the card and the calendar are duplicative; mockups of alternatives, among them the day in the center alone with the chevrons							
-PTO-742	UX	2.2A		Built	v2_3_features	The menu's own reset in Basic and Advanced works for Cals B to D too, on the Cal showing							
-PTO-743	Planner	2.2A		Built	v2_3_features	A Blackout with no name shows its dates on its Planner line							
+PTO-742	UX	2.2A		In progress	v2_3_features	The menu's own reset in Basic and Advanced works for Cals B to D too, on the Cal showing							
+PTO-744	Export	2.2A		In progress	v2_3_features	Detailed Plan: a message such as Generating Plan shows while its PDF is prepared							
+PTO-745	Export	2.2A		In progress	v2_3_features	Share, Your Plan: its second line reads Anyone who has the link can open it.							
+PTO-746	Export	2.2A		In progress	v2_3_features	Share, Detailed Plan: its line reads Your breaks, with dates, PTO days, holidays, and events.							
+PTO-747	UX	2.2A		In progress	v2_3_features	PTO Boost: no blue outline on the value, and none that stays on a box after the mouse has left it							
+PTO-748	Planner	2.2A		In progress	v2_3_features	Auto Maxxer keeps to its Timeframe and warns when carryover expires before it starts							
 PTO-573	Planner	2.2F		Open	v2_3_features	Random Holidays: ten random non-novelty suggestions from the event catalog, from different categories; pick one and see the events near it in place and time, then build a PTO plan around the chosen items; also user-directed (a place, such as Tennessee: what happens where and when in it and nearby states)				Lief, chat 109: new v2.2 feature	G2 Planner model		
 PTO-034	Release	2.2Z		Open	v2_3_features	PWA / TWA packaging	Low-Med	Medium	R7	Native rewrite not warranted	G8 Platform	Medium	Low-Med
 PTO-631	Release	2.2Z		Open	v2_3_features	Safari and Firefox: test the page in both				Lief, 12/28/2026			
@@ -725,6 +729,7 @@ PTO-737	UX	2.2A		Done	closed	Blackout asks for a year only while more than one y
 PTO-738	UX	2.2A		Done	closed	The Reminder input box has no Enter symbol							
 PTO-739	UX	2.2A		Done	closed	The 2027 Holidays header in Company Holidays is centered							
 PTO-741	UX	2.2A		Done	closed	Auto Maxxer's bar reads Hours to Use while PTO is counted in hours							
+PTO-743	Planner	2.2A		Done	closed	A Blackout with no name shows its dates on its Planner line							
 PTO-039	Planner	2.2F		Rejected	closed	Event-aware breaks (build around chosen categories)	Med-High	Medium	C13c	Only idea that uses the 10k observance layer.	G2 Planner model	Medium	Med-High
 PTO-173	Calendar	2.2F		Rejected	closed	Iconography for each subcategory, enabling promotion from Tier 4 to Tier 3	Medium	Medium		Lief, chat 36 close	G5 Event catalog content	Low-Med	Medium
 PTO-216	UX	2.2F		Done	closed	Personal Reminders: a preloaded set of custom icons to choose from when adding a reminder day (cake for a birthday, heart for an anniversary, and the like)				Lief, chat 50	G6 Interaction	Low-Med	Low-Med
