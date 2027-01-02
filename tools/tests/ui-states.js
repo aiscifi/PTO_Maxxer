@@ -21,7 +21,7 @@ module.exports = [
   ["auto-planned", "*", [go("bal"), () => document.getElementById("p-amx").scrollIntoView({ inline: "start" })]],
   ["auto-reset", "*", [go("bal"), "#aureset", () => document.getElementById("p-amx").scrollIntoView({ inline: "start" })]],   // PTO-683
   ...[["auto-carry", 16, [6, 6]], ["auto-short", 30, [6, 3]]].map(([n, g, w]) => [n, "*", [new Function(`T.weekOff(["Sat", "Sun", "Tue"]); S.bal[2027] = { grant: ${g}, carry: 3 }; S.useBy = { m: 3, d: 31 }; S.auto.w = [${w}]; ptoChanged(); document.getElementById("p-amx").scrollIntoView({ inline: "start" });`), '#au-strat [data-k="bal"]']]),   // PTO-748: what the Timeframe leaves out
-  ["cals-carry", "c", [...two, () => { SCN.list[1].name = "Family Reunion"; for (const k of [0, 1]) { scnShow(k); S.bal[2027].carry = 3; S.useBy = { m: 3, d: 31 }; S.auto.w = [6, 6]; ptoChanged(); scnKeep(); } scnFlip(0); }, '#au-strat [data-k="bal"]', { wait: 400 }]],
+  ["cals-carry", "c", [...two, () => { SCN.list[1].name = "Dana"; for (const k of [0, 1]) { scnShow(k); S.bal[2027].carry = 3; S.useBy = { m: 3, d: 31 }; S.auto.w = [6, 6]; ptoChanged(); scnKeep(); } scnFlip(0); }, '#au-strat [data-k="bal"]', { wait: 400 }]],
   ["auto-none", "*", [() => { S.bal[YEAR].grant = 0; ptoChanged(); document.getElementById("p-amx").scrollIntoView({ inline: "start" }); }]],   // PTO-682: no days to place
   ["strategy-long", "*", [go("long"), () => document.getElementById("p-amx").scrollIntoView({ inline: "start" })]],   // PTO-682: the break shapes
   ["tip-shape", "*", [() => document.getElementById("p-amx").scrollIntoView({ inline: "start" }), { hover: '#au-strat [data-k="week"]' }, { wait: 450 }]],
