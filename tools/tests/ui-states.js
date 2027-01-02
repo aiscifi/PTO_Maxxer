@@ -120,6 +120,10 @@ module.exports = [
   ["compare-held-used", "b", [go("bal"), () => { T.remind(T.day("05/12/2027"), "Birthday"); SCN.list[1].data = snapshot(); scnMulti(); }]],
   ["compare-left", "*", [() => { window.LEFT = BASIC ? "basic" : "adv"; setMode("cmp"); }, ...two, () => { scnShow(1); setMode(window.LEFT); }]],   // the line that says where the other Cal went
   ["reset-all-held", "*", [go("bal"), () => { for (const k of [1, 2]) { SCN.list[k].data = snapshot(); SCN.list[k].sum = planSum(); } scnMulti(); }, "#menu-b", "#menu-rall"]],   // what a Reset leaves
+  ["cals-held", "c", [...two, () => $("md-a").click()]],   // PTO-727
+  ["cal-b-advanced", "c", [go("bal"), () => scnShow(1), go("long"), "#md-a"]],
+  ["cal-b-basic", "c", [go("bal"), () => { SCN.list[1].name = "Grandparents Too"; scnShow(1); }, go("long"), "#md-b"]],
+  ["cal-b-reset", "c", [() => scnShow(1), go("long"), "#md-a", "#menu-b", () => $("menu-rall").click()]],
   ["reset-all-compare", "c", [...two, "#menu-b", "#menu-rall"]],
   ["cals-two", "c", two],
   ["cals-shared", "c", [...two, shared]],

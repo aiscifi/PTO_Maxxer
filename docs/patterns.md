@@ -388,3 +388,5 @@ PTO-721 (Lief, 01/01/2027): one new pattern, the **glow**: the 2px `--cue` outli
 PTO-216 (Lief, 01/01/2027): the card's pencil (row 41's `.pen`) after a typed reminder's name in the list (`.plist .ren`, 22px): there while the row is pointed at or in focus, always on a touch screen. The date and the name show the day on the calendar, in the focus color under the pointer, with no underline.
 
 PTO-216 (Lief, 01/01/2027): a Blackout line in the Planner has no date on it, as a card's header has none; a Reminder's line keeps its own.
+
+PTO-727 (Lief, 01/01/2027): a control that waits on something the user can change is dimmed to half (`aria-disabled`, so that it still takes the press), its hover text says what it waits for, and a press says so in the line at the foot of the page (`.cmpsay`, six seconds). Small words under a mode's name (`.advn`) are yellow, `--cuet`: the cue's yellow in dark, a dark gold in light.

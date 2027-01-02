@@ -1033,3 +1033,4 @@ the address holds no plan. A switch of light or dark keeps plans, so the next vi
 
 `PEEK` holds the days of the reminder whose card is open with no PTO; `cardMine` and `pfLines` read it as they read `GIVEN`, and nothing stores it. `peekTo` opens, `peekShut` closes. The listener on `window` reads the click before the
 page does and closes after it (`setTimeout`), since closing draws the list again. `PEEKHL` is the outline that came with the card, taken off with it.
+- **PTO-727.** `CMPAT` is gone: `SCN.cur` is the same Cal in every mode, and several on are always in Compare (`modeInit`, `setMode`). `calNow()` is the name under Compare, `calNamed()` whether pages and files name the Cal, `modeHeld()` and `resetHeld()` what waits; `cmpSay(t, on)` shows why while `on()` holds. Playwright's click waits for ever on `aria-disabled`: press such a button with `.click()` in the page.

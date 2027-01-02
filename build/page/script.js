@@ -1323,8 +1323,8 @@ addEventListener("resize", fixTops); $("p-cats").addEventListener("toggle", fixT
   { const w = $("openwin"); w.querySelector(".win-x").addEventListener("click", () => w.close());   // PTO-604: Open's question and messages (in the Compare window until v2.1.44)
     w.addEventListener("click", ev => { if (ev.target === w) w.close(); }); w.addEventListener("close", () => $("menu-b").focus()); }
   menu("menu-rall", win("rallwin"), () => { scnKeep(); const l = SCN.list.map((L, k) => L.data ? scnName(k) : "").filter(Boolean), st = stayNote();
-    $("rall-what").textContent = `${CMP ? "All four Cals go back to their defaults" : "Everything goes back to its default"}: PTO days, settings, holidays, events, reminders, Blackout dates${CMP ? ", names" : ""} and the dates shown.`;
-    $("rall-in").textContent = [CMP && l.length ? `In use now: ${l.join(", ")}.` : (CMP ? l.length : SCN.list[0].data || SCN.list[0].name) ? "" : "Nothing has been changed yet.", st && st + "."].filter(Boolean).join(" "); $("rall-in").parentNode.hidden = !$("rall-in").textContent; });
+    $("rall-what").textContent = `${CMP ? "All four Cals go back to their defaults" : `Everything${calNow() ? ` in ${calNow()}` : ""} goes back to its default`}: PTO days, settings, holidays, events, reminders, Blackout dates${CMP ? ", names" : ""} and the dates shown.`;
+    $("rall-in").textContent = [CMP && l.length ? `In use now: ${l.join(", ")}.` : (CMP ? l.length : SCN.list[SCN.cur].data || SCN.list[SCN.cur].name) ? "" : "Nothing has been changed yet.", st && st + "."].filter(Boolean).join(" "); $("rall-in").parentNode.hidden = !$("rall-in").textContent; });
   $("rall-no").addEventListener("click", () => $("rallwin").close()); $("rall-ok").addEventListener("click", () => { $("rallwin").close(); CMP ? scnResetAll() : planReset(); });
 }
 function renderTree() {
@@ -1771,44 +1771,49 @@ function dayPick(i, gh) { selDay = i; HLB = null; SELA = gh ? null : i; BR = nul
 // by a quiet notice beside the toggle (advUsed). Basic shows the window's first year alone: the years Calendar View had are put back on leaving it (BAS). Auto Maxxer's strategies
 // move into a box of their own in the settings row (#p-amx, #amx-b) and back; their day count is not shown, all days unless Advanced set another. The left pane, the Timeline and Year are Advanced.
 // PTO-653 (Lief, 12/31/2026): Compare is Advanced with everything that takes more than one Cal: the Cal buttons, several Cals at once, Reset Plan and Reset All Plans, Auto Maxxer for
-// several (PTO-605) and the shared breaks (PTO-607). Basic and Advanced always show Cal A. CMPAT: the Cals Compare had on, while another mode shows. MODE_KEY keeps { m, cur, on, off }; MODE_OLD, the mode alone until Compare
-const MODE_KEY = "pto-planner.mode.v2", MODE_OLD = "pto-planner.mode.v1"; let BASIC = false, CMP = false, CMPAT = null; const BAS = { ys: null, yf: null };
+// several (PTO-605) and the shared breaks (PTO-607). PTO-727 (Lief, 01/01/2027): Basic and Advanced keep the one Cal that is on, whichever it is, and its name stands in yellow under Compare; while
+// several are on neither can be chosen (modeHeld). So several Cals on are always in Compare. MODE_KEY keeps { m, kept }; MODE_OLD, the mode alone until Compare
+const MODE_KEY = "pto-planner.mode.v2", MODE_OLD = "pto-planner.mode.v1"; let BASIC = false, CMP = false; const BAS = { ys: null, yf: null };
 const ADV = [["week2", "Shifts"], ["rot", "Shifts"], ["carry", "Carryover"], ["useBy", "Carryover"], ["pin", "Accruals"], ["hrs", "Hours"], ["part", "Hours"], ["hunit", "Hours"], ["start", "Custom Range"], ["pro", "Prorate PTO"], ["hand", "Carryover"], ["renew", "PTO renewal date"],
   ["mand", "Blackout"], ["pre", "Pre-approved PTO"], ["pers", "Reminders"], ["cal.st", "State holidays"], ["cal.sd", "State holidays"], ["cal.leaf", "Events"], ["cal.ev", "Events"], ["cal.uh", "Events"], ["auto.n", "Auto Maxxer's day count"], ["auto.w", "Auto Maxxer's timeframe"], ["away", "Released cards"]];
 function advUsed() { if (!SCN_DEFAULT) return []; const d = JSON.parse(SCN_DEFAULT), n = snapshot(), at = (o, k) => k.split(".").reduce((v, q) => v == null ? v : v[q], o), out = [];
   for (const [k, w] of ADV) if (JSON.stringify(at(n, k) ?? null) !== JSON.stringify(at(d, k) ?? null) && !out.includes(w)) out.push(w); return out; }
-const moreCals = () => SCN.list.map((L, k) => k && (L.data || L.name) ? scnName(k) : "").filter(Boolean), andList = l => l.length > 1 ? `${l.slice(0, -1).join(", ")} and ${l[l.length - 1]}` : l[0] || "";
-const stayNote = () => { const l = CMP ? [] : moreCals(); return l.length ? `${andList(l)}, in Compare, ${l.length > 1 ? "stay as they are" : "stays as it is"}` : ""; };   // a Reset outside Compare is Cal A's
-function paintMore() { for (const e of document.querySelectorAll("#menu-rall, #rallwin-h, #rall-ok, .rallnm")) e.textContent = rallSay(); { const m = $("menu-rall"); m.title = `Put ${CMP ? "all four plans back to their defaults" : "everything back to its default"}; a window asks first`; } const c = $("calcdef"), l = CMP ? [] : moreCals(), q = $("cmp-n"), st = stayNote(); if (!c.dataset.arm) c.textContent = calcSay(); c.title = CMP ? "Puts everything in this Cal back to its default. Other Cals stay" : "Puts everything back to its default" + (st ? `. ${st}` : "");
-  q.hidden = !l.length; q.textContent = `${l.length} More Cal${l.length === 1 ? "" : "s"}`; $("mtog").classList.toggle("more", l.length > 0); $("md-c").title = l.length ? `${andList(l)} ${l.length > 1 ? "are" : "is"} kept in Compare` : "Everything in Advanced, with up to four Cals side by side"; }
-const cmpSay = t => { const e = $("cmp-say"); clearTimeout(cmpSay.t); e.textContent = t; e.hidden = !t; if (t) cmpSay.t = setTimeout(() => cmpSay(""), 6000); };   // leaving Compare while it showed another Cal: what is on screen now, and where the other went (PTO-653); nothing is lost, so nothing asks
+const moreCals = () => SCN.list.map((L, k) => k !== SCN.cur && (L.data || L.name) ? scnName(k) : "").filter(Boolean), andList = l => l.length > 1 ? `${l.slice(0, -1).join(", ")} and ${l[l.length - 1]}` : l[0] || "";
+const stayNote = () => { const l = CMP ? [] : moreCals(); return l.length ? `${andList(l)}, in Compare, ${l.length > 1 ? "stay as they are" : "stays as it is"}` : ""; };   // a Reset outside Compare is the shown Cal's
+const calNow = () => !CMP && !SHV && (SCN.cur || moreCals().length) ? scnName(SCN.cur) : "", calNamed = () => CMP || !SHV && SCN.cur > 0;   // the Cal shown outside Compare, once there is more than one to tell apart; calNamed: pages, files and the Timeline say which Cal they are of
+const modeHeld = () => CMP && SCN.on.size > 1, resetHeld = () => !CMP && !SHV && SCN.cur > 0, heldSay = () => `Reset is off here while ${scnName(SCN.cur)} is showing. Compare has Reset Plan for it.`;   // Lief, 01/01/2027: "Reset should be disabled", so that outside Compare it is Cal A's alone
+function paintMore() { for (const e of document.querySelectorAll("#menu-rall, #rallwin-h, #rall-ok, .rallnm")) e.textContent = rallSay(); { const m = $("menu-rall"); m.title = `Put ${CMP ? "all four plans back to their defaults" : calNow() ? `${calNow()} back to its default` : "everything back to its default"}; a window asks first`; } const c = $("calcdef"), now = calNow(), held = modeHeld(), q = $("cmp-n"), st = stayNote(); if (!c.dataset.arm) c.textContent = calcSay(); c.title = CMP ? "Puts everything in this Cal back to its default. Other Cals stay" : `Puts everything${now ? ` in ${now}` : ""} back to its default` + (st ? `. ${st}` : "");
+  q.hidden = !now; q.textContent = now; $("mtog").classList.toggle("more", !!now); $("md-c").title = now ? `Showing ${now}. Compare has all four Cals` : "Everything in Advanced, with up to four Cals side by side";
+  for (const [id, t] of [["md-b", "Only what most plans need, on one screen"], ["md-a", "Every setting, the Timeline, and events"]]) { const b = $(id); if (held) b.setAttribute("aria-disabled", "true"); else b.removeAttribute("aria-disabled"); b.title = held ? `${b.dataset.w} works with one Cal. Turn off the others first` : t; } 
+  for (const e of [$("menu-rall"), c]) if (resetHeld()) { e.setAttribute("aria-disabled", "true"); e.title = heldSay(); } else e.removeAttribute("aria-disabled");
+  if (cmpSay.on && !cmpSay.on()) cmpSay(""); }
+for (const id of ["menu-rall", "calcdef"]) $(id).addEventListener("click", ev => { if (!resetHeld()) return; ev.preventDefault(); ev.stopImmediatePropagation(); cmpSay(heldSay(), resetHeld); }, true);   // before their own listeners: a press says why
+function cmpSay(t, on = null) { const e = $("cmp-say"); clearTimeout(cmpSay.t); cmpSay.on = on; e.textContent = t; e.hidden = !t; if (t) cmpSay.t = setTimeout(() => cmpSay(""), 6000); }   // why a control waits, said on a press for as long as on() holds (PTO-727): Basic and Advanced while several Cals are on, the Resets outside Compare on another Cal than Cal A
 function paintMode() { paintMore(); $("md-b").setAttribute("aria-pressed", BASIC); $("md-a").setAttribute("aria-pressed", !BASIC && !CMP); $("md-c").setAttribute("aria-pressed", CMP); const u = BASIC ? advUsed() : [], e = $("adv-n");
   e.hidden = !u.length; e.title = u.length ? `Set in Advanced and still applied here: ${u.join(", ")}.` : ""; $("mtog").classList.toggle("used", u.length > 0); }   // PTO-585: the Advanced half yellow, Settings In Use under it
-const modeKeep = () => { try { localStorage.setItem(MODE_KEY, JSON.stringify({ m: CMP ? "cmp" : BASIC ? "basic" : "adv", ...CMPAT, kept: [...AMOFF] })); } catch (e) {} };
+const modeKeep = () => { try { localStorage.setItem(MODE_KEY, JSON.stringify({ m: CMP ? "cmp" : BASIC ? "basic" : "adv", kept: [...AMOFF] })); } catch (e) {} };
 function setMode(m, keep = true) { const B = document.body.classList, basic = m === "basic", cmp = m === "cmp";
-  if (CMP && !cmp) { amFlush(); if (SCN.arm) scnArm(false); const at = { cur: SCN.cur, on: [...SCN.on] }, l = [...new Set([at.cur, ...at.on])].filter(Boolean).sort().map(scnName); scnShow(0); CMPAT = at; CMP = false; cmpSay(l.length ? `Showing ${scnName(0)}. ${andList(l)} ${l.length > 1 ? "are" : "is"} kept in Compare.` : ""); B.remove("cmp"); }
+  if (CMP && !cmp) { amFlush(); if (SCN.arm) scnArm(false); scnShow(SCN.cur); CMP = false; B.remove("cmp"); }
   if (basic !== BASIC) { BASIC = basic;
     if (basic) { if (TLON) setView(false); if (YRON) { setYr(false); YR.want = true; } // PTO-312 (Lief, chat 103): Basic opens on Month; on 2 or 3 where they fit (PTO-547, PTO-660: moSpan)
       if (ST === null) { BAS.ys = [...YS]; BAS.yf = Object.fromEntries(Object.entries(YF).map(([k, v]) => [k, [...v]])); const y0 = Y0(); if (!(YS.size === 1 && YS.has(y0) && Object.values(YF).every(v => v.size === 1 && v.has(y0)))) { viewYears([y0]); viewChanged(); } } }
     else { if (BAS.ys && ST === null) { viewYears(BAS.ys); for (const k in BAS.yf) { YF[k].clear(); BAS.yf[k].forEach(y => YF[k].add(y)); } viewChanged(); } BAS.ys = BAS.yf = null; if (YR.want) setYr(true); }
     B.toggle("basic", basic); MO.fit = basic; if (basic) moSpan();   // PTO-547 (Lief, chat 106), PTO-660: Basic opens on the months that fit
     paintPanes(); paintVtog(); if (NARROW.matches) { goPane("cal", true); if (ST === null) requestAnimationFrame(() => { if (document.querySelector(".main").scrollTop < 80) calTop(); }); } requestAnimationFrame(sdots); }
-  if (cmp && !CMP) { cmpSay(""); CMP = true; B.add("cmp"); const at = CMPAT; CMPAT = null; if (at && (at.cur || at.on.length > 1)) { scnKeep(); SCN.on = new Set([at.cur, ...at.on]); if (at.cur !== SCN.cur) scnGo(at.cur); scnKeep(); if (!TLON) refreshYear(); } }
+  if (cmp && !CMP) { CMP = true; B.add("cmp"); }
   rowPlace(); renderAuto(); paintMode(); tlSync(); if (keep) modeKeep(); }
 // The mode as the page opens. Plans kept before Compare was built (no MODE_KEY yet) open in it where the page showed another Cal or several, or where Advanced had plans in the other Cals, so all of them are in reach at once
 function modeInit() { const read = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, isK = k => Number.isInteger(k) && !!SCN.list[k], l = v => Array.isArray(v) ? v.filter(isK) : []; let o = null; try { o = JSON.parse(read(MODE_KEY)); } catch (e) {}
   const many = SCN.on.size > 1 || SCN.cur !== 0, old = read(MODE_OLD) === "adv" ? "adv" : "basic"; if (!o || !["basic", "adv", "cmp"].includes(o.m)) o = null;
-  if (o) { for (const k of l(o.kept)) AMOFF.add(k); if (o.m !== "cmp" && isK(o.cur)) CMPAT = { cur: o.cur, on: l(o.on) }; }
-  const m = o ? o.m : many || (old === "adv" && moreCals().length) ? "cmp" : old;
-  if (m !== "cmp" && many) { CMPAT = { cur: SCN.cur, on: [...SCN.on] }; scnShow(0); }   // another tab left them on
-  setMode(m, false); }
+  if (o) for (const k of l(o.kept)) AMOFF.add(k);
+  setMode(SCN.on.size > 1 ? "cmp" : o ? o.m : many || (old === "adv" && moreCals().length) ? "cmp" : old, false); }   // several on are Compare's, whatever mode another tab kept
 // PTO-434 (Lief, chat 94): the dots under the settings row while it scrolls sideways: one a box shown, the box whose left edge is nearest the row's own filled; a press brings its box in
 function sdots() { const st = $("strip"), e = $("sdots"), bx = [...st.children].filter(b => b.offsetParent !== null), on = st.scrollWidth > st.clientWidth + 2; e.hidden = !on; if (!on) return;
   const pad = parseFloat(getComputedStyle(st).paddingLeft) || 0, k = bx.reduce((m, b, j) => Math.abs(b.offsetLeft - pad - st.scrollLeft) < Math.abs(bx[m].offsetLeft - pad - st.scrollLeft) ? j : m, 0), at = st.scrollLeft + st.clientWidth >= st.scrollWidth - 2 ? bx.length - 1 : k;
   if (e.childElementCount !== bx.length) e.innerHTML = bx.map(b => `<button type="button" aria-label="${esc(b.querySelector("h2")?.textContent.trim() || "Box")}"></button>`).join("");
   [...e.children].forEach((d, j) => { d.setAttribute("aria-current", j === at); d.onclick = () => st.scrollTo({ left: bx[j].offsetLeft - pad, behavior: "smooth" }); }); }
 $("strip").addEventListener("scroll", () => requestAnimationFrame(sdots), { passive: true }); addEventListener("resize", () => requestAnimationFrame(sdots));
-for (const [id, m] of [["md-b", "basic"], ["md-a", "adv"], ["md-c", "cmp"]]) $(id).addEventListener("click", () => setMode(m));
+for (const [id, m] of [["md-b", "basic"], ["md-a", "adv"], ["md-c", "cmp"]]) $(id).addEventListener("click", ev => { const w = ev.currentTarget.dataset.w; if (m !== "cmp" && modeHeld()) return cmpSay(`${w} works with one Cal. Turn off the others first.`, modeHeld); setMode(m); });
 
 // ---------- PTO-050 (Lief, chat 88): part days ----------
 // In Hours, a right click on a workday from today on (the menu key, or a press and hold on a phone) opens the hours of that day: a count
@@ -3161,7 +3166,7 @@ const tlFig = (D, i = D.y0) => { const q = tlYr(D, i), a = D.show(q.tot), b = D.
 const tlTip = (D, i) => { const q = tlYr(D, i); return `${q.nm}: ${plural(q.off, "day")} off in breaks${q.pto ? `, ${boost(q.off, q.pto)} boost` : ""}; ${plural(q.free, "long weekend")} with no PTO`; };
 const tlFy = i => TL.Ds.map(D => tlYr(D, i).y).join();
 const tlBand = (D, j, many, vw) => { const tip = tlTip(D, TL.r);
-  return `<div class="tlp"${j ? "" : ' id="tl-p"'} style="width:${vw}px;top:0">` + (many ? `<button type="button" class="nm" title="Show ${esc(D.name)} alone, to change it">${esc(D.name)}</button>` : CMP ? `<span class="nm">${esc(D.name)}</span>` : "") + `<div class="tls"${j ? "" : ' id="tl-sum"'} title="${esc(tip)}">`
+  return `<div class="tlp"${j ? "" : ' id="tl-p"'} style="width:${vw}px;top:0">` + (many ? `<button type="button" class="nm" title="Show ${esc(D.name)} alone, to change it">${esc(D.name)}</button>` : calNamed() ? `<span class="nm">${esc(D.name)}</span>` : "") + `<div class="tls"${j ? "" : ' id="tl-sum"'} title="${esc(tip)}">`
     + tlFig(D, TL.r) + `</div></div>`; };
 // beside the selector line, at its foot over the day's kind (PTO-601, Lief, chat 115; at its top from PTO-454 until v2.1.44): the length of the break the day is in, and the PTO left that day (PTO-440)
 // PTO-538 (Lief, chat 106): a second line names what the day is for that plan, and a reminder on it
@@ -3561,7 +3566,7 @@ function planCanvas(ys, o = {}) {
   if ([...PRE].some(i => inShown(i) && onPg(i))) lg.push(["pre", "Pre-approved PTO"]); if ([...MAND.keys()].some(i => inShown(i) && onPg(i))) lg.push(["leave", "Blackout, Off Work"]); if ([...WRK.keys()].some(i => wrkAt(i) && inShown(i) && onPg(i))) lg.push(["wrk", "Blackout, At Work"]); lg.push(["str", "Break"]);
   band(0, P + 40 + (big ? 0 : 34) + 30 + 14);
   let y = P + 30;
-  txt(pgName, P, y, `700 30px ${FD}`, v("--ink")); if (CMP) txt(scnName(SCN.cur), W - P, y, `600 18px ${FB}`, v("--muted"), "right");   // PTO-543 (chat 110): the page's months and the plan's name; PTO Maxxer and ptomaxxer.com left the page
+  txt(pgName, P, y, `700 30px ${FD}`, v("--ink")); if (calNamed()) txt(scnName(SCN.cur), W - P, y, `600 18px ${FB}`, v("--muted"), "right");   // PTO-543 (chat 110): the page's months and the plan's name; PTO Maxxer and ptomaxxer.com left the page
   y += 40;
   if (!big) { const stats = [[nPto, nPto === 1 ? "PTO day used" : "PTO days used"], [offDays, offDays === 1 ? "day off" : "days off"], [bl.length, bl.length === 1 ? "break" : "breaks"], [boost(offDays, nPto), "boost"]];
     let x = P; for (const [n, l] of stats) { txt(String(n), x, y, `700 24px ${FB}`, v("--ink")); x += g.measureText(String(n)).width + 8; txt(l, x, y, `500 15px ${FB}`, v("--muted")); x += g.measureText(l).width + 28; }
@@ -3604,7 +3609,7 @@ const printPages = () => shownYears().filter(yr => shownBreaks().some(x => dateO
   .flatMap(yr => PRN.span === 12 ? [{ ys: [yr] }] : Array.from({ length: 12 / PRN.span }, (_, k) => ({ ys: [yr], span: PRN.span, m0: k * PRN.span })));
 async function planImage(ys = shownYears(), o = {}) { try { await document.fonts.ready; } catch (e) {}
   const c = planCanvas(ys, { ...o, img: await artImage(), pimg: await artImage(true) }); return c ? new Promise(ok => c.toBlob(b => ok(b), "image/png")) : null; }
-const calStem = () => `PTO Maxxer ${CMP ? scnName(SCN.cur) + " " : ""}${shownYears().join("-")}${PRN.span === 12 ? "" : " " + SPAN_LBL[PRN.span]}`.replace(/[^\p{L}\p{N} ._-]/gu, "").replace(/ {2,}/g, " ");
+const calStem = () => `PTO Maxxer ${calNamed() ? scnName(SCN.cur) + " " : ""}${shownYears().join("-")}${PRN.span === 12 ? "" : " " + SPAN_LBL[PRN.span]}`.replace(/[^\p{L}\p{N} ._-]/gu, "").replace(/ {2,}/g, " ");
 const imgName = () => calStem() + ".png";
 const noBreaks = () => `No breaks in ${shownYears().join(" and ")} to show.`;
 // PTO-543: every page of the span, one to a sheet of Letter, to its edges (the Print button's PDF, and Save and Share below 12 months)
@@ -3622,7 +3627,7 @@ async function fillCal() { const box = $("req-cal"), tk = fillCal.n = (fillCal.n
   for (const id of ["req-save-cal", "req-share-cal", "req-print-cal"]) $(id).disabled = !any;
   if (!any) { const q = document.createElement("pre"); q.textContent = noBreaks(); box.append(q); return; }
   for (const p of pg) { const b = await planImage(p.ys, p); if (tk !== fillCal.n) return; if (!b) continue; const im = new Image(); im.src = URL.createObjectURL(b);
-    im.alt = `${CMP ? `Calendar of ${scnName(SCN.cur)}` : "Calendar"}, ${p.span ? (p.span === 1 ? MNAMES[p.m0] : `${MNAMES[p.m0]} to ${MNAMES[p.m0 + p.span - 1]}`) + " " : ""}${p.ys[0]}: its PTO days, holidays and breaks`; box.append(im); } }
+    im.alt = `${calNamed() ? `Calendar of ${scnName(SCN.cur)}` : "Calendar"}, ${p.span ? (p.span === 1 ? MNAMES[p.m0] : `${MNAMES[p.m0]} to ${MNAMES[p.m0 + p.span - 1]}`) + " " : ""}${p.ys[0]}: its PTO days, holidays and breaks`; box.append(im); } }
 // Save and Share: the picture at 12 months; below it, the pages as one PDF
 const calFileOf = async () => { if (PRN.span === 12) { const b = await planImage(); return b && { name: imgName(), data: await b.arrayBuffer(), type: "image/png" }; }
   const d = await calPdf(); return d && { name: calStem() + ".pdf", data: d, type: "application/pdf" }; };
@@ -3737,7 +3742,7 @@ function docPages() {
       else if (k === "rem") { g.strokeStyle = v("--c-personal"); g.lineWidth = 2; rr(kx + 1, ky - 9, 8, 8, 2); g.stroke(); kx += 15; }
       else { cell(k, kx, ky - 10, 10, 10); kx += 15; }
       kx += txt(l, kx, ky, `500 9.5px ${FB}`, v("--muted")) + 16; }
-    txt(`${CMP ? scnName(SCN.cur) + " ·" : "Page"} ${pn + 1} of ${pages.length}`, X1, ky, `500 9.5px ${FM}`, v("--muted"), "right");
+    txt(`${calNamed() ? scnName(SCN.cur) + " ·" : "Page"} ${pn + 1} of ${pages.length}`, X1, ky, `500 9.5px ${FM}`, v("--muted"), "right");
     return c; });
 }
 // The window's pages of the Detailed Plan, as the calendar's; Print and the PDF use the same pages
@@ -3993,7 +3998,7 @@ $("theme-g").addEventListener("click", ev => { const b = ev.target.closest("butt
     { n: "PTO Boost", x: "percent percentage ratio score total days off efficiency", a: "How far your PTO goes: 10 PTO days in breaks of 32 days off are a 320% boost. {C} the figure to see the breaks behind it.", go: () => $("p-calc") },
     { n: "HR Request", x: "send email boss manager submit approval request", a: "Your days as text to copy or print. PTO Maxxer doesn\u2019t send it.", go: () => $("calc-hr") },
     { n: "Detailed Plan", x: "breaks list summary print pdf events", a: "Each break with its dates, its PTO days and its events, to copy or print.", go: () => $("calc-me") },
-    { n: "Reset Plan", x: "reset all start over clear delete erase undo remove", a: "In PTO Boost: clears the plan on screen. In Compare that is the Cal you are on, and the other Cals stay. There is no undo, so save first if you may want it back.", go: () => $("calcdef") },
+    { n: "Reset Plan", x: "reset all start over clear delete erase undo remove", a: "In PTO Boost: clears the plan on screen. In Compare that is the Cal you are on, and the other Cals stay. There is no undo, so save first if you may want it back. Outside Compare it works on Cal A alone.", go: () => $("calcdef") },
     { n: "Year", x: "custom range dates next multi-year two three years start end", a: "The dates shown: this year, next year, up to three years, or a Custom Range you type.", adv: 1, go: () => yearTo() },
     { n: "Country", x: "canada united states international region", a: "Only the United States is available now.", go: () => $("ctbox") },
     { n: "Basic, Advanced and Compare", x: "mode simple features settings more hidden", a: "Basic keeps the plan\u2019s core on one screen. Advanced adds Carryover, Accruals, Hours, Shifts, Blackout, Reminders, the Timeline and Events. Compare adds up to four Cals side by side.", go: () => $("mtog") },
@@ -4547,7 +4552,7 @@ function planReset() { AMOFF.delete(SCN.cur); SCN.list[SCN.cur].data = null; SCN
 function scnClear() { const y = Y0(), same = ST === null && YS.size === 1 && YS.has(y); YS.clear(); YS.add(y); if (BAS.ys) { BAS.ys = [y]; for (const k in BAS.yf) BAS.yf[k] = [y]; }
   TL.stay = TLON && same; for (const k in PF.on) PF.on[k] = true; applyScenario(null, true); rngKeep(); if (!same) calTop(); }
 // PTO-613 (Lief, chat 115): Reset All Plans (the menu, after its window): the four plans as the page opens, names too, the first one on alone, and the Year box with them, as with Reset Plan (PTO-630). The theme stays
-function scnResetAll() { clearTimeout(scnT); if (SCN.arm) scnArm(false); SCN.list.forEach(L => { L.name = L.data = L.sum = null; }); SCN.cur = 0; SCN.on = new Set([0]); AMOFF.clear(); CMPAT = null; scnClear();
+function scnResetAll() { clearTimeout(scnT); if (SCN.arm) scnArm(false); SCN.list.forEach(L => { L.name = L.data = L.sum = null; }); SCN.cur = 0; SCN.on = new Set([0]); AMOFF.clear(); scnClear();
   scnMulti(); SCN.last = scnMine(); try { localStorage.setItem(SCN_KEY, scnSerial()); } catch (e) {} }   // not scnWrite: it would take the other plans back from storage
 document.addEventListener("click", ev => { if (SCN.arm && !ev.target.closest("#pr-pl")) scnArm(false); });
 document.addEventListener("keydown", ev => { if (ev.key === "Escape") { if (SCN.arm) scnArm(false); } });
@@ -4589,11 +4594,11 @@ let openPend = null;
 function openUnask() { openPend = null; $("open-ask").hidden = true; }
 function openTake(o, name) {
   clearTimeout(scnT); SCN.list.forEach((L, k) => { L.name = null; L.data = null; L.sum = null; scnTake(L, o.list[k]); });
-  scnAt(o); CMPAT = null; AMOFF.clear();
+  scnAt(o); AMOFF.clear();
   if (o.theme === "dark" || o.theme === "light") { modeTo(o.theme); }
   try { applyScenario(SCN.list[SCN.cur].data); } catch (e) { applyScenario(null); }
   SCN.last = scnMine(); try { localStorage.setItem(SCN_KEY, scnSerial()); } catch (e) {}   // not scnWrite: it would take the other plans back from storage
-  { const gone = o.years.filter(y => !YEARS.includes(y)); if (SCN.on.size > 1 || SCN.cur) setMode("cmp"); else { scnMulti(); modeKeep(); } const l = CMP ? [] : moreCals(); openSay(`Opened ${name}.` + (l.length ? ` ${andList(l)} ${l.length > 1 ? "are" : "is"} in Compare.` : "") + (gone.length ? ` What was in ${yrSpan(gone)} is not on this calendar.` : "")); }
+  { const gone = o.years.filter(y => !YEARS.includes(y)); if (SCN.on.size > 1) setMode("cmp"); else { scnMulti(); modeKeep(); } const l = CMP ? [] : moreCals(); openSay(`Opened ${name}.` + (l.length ? ` ${andList(l)} ${l.length > 1 ? "are" : "is"} in Compare.` : "") + (gone.length ? ` What was in ${yrSpan(gone)} is not on this calendar.` : "")); }
 }
 $("open-ok").addEventListener("click", ev => { ev.stopPropagation(); const p = openPend; openUnask(); if (p) openTake(p.o, p.name); });
 document.addEventListener("click", ev => { if (openPend && Date.now() - openPend.t > 400 && !ev.target.closest("#open-ask")) $("openwin").close(); });
@@ -4715,7 +4720,7 @@ function shareLeave(d) { const { back } = SHV; SHV = null; document.body.classLi
   try { applyScenario(SCN.list[SCN.cur].data); } catch (e) { applyScenario(null); } scnMulti(); shareBar(); if (d) scnKeep(); }
 function shareTo(k) { const { d, n } = SHV, L = SCN.list[k]; shareLeave(); L.data = d; L.name = n || "Shared Plan"; L.sum = null; const own = SCN.cur === k ? [0, 1, 2, 3].find(j => j !== k && SCN.list[j].data) ?? 0 : SCN.cur;
   scnGo(k); scnKeep(); AMOFF.add(k);   // Auto Maxxer leaves someone else's plan as it came while several Cals are on
-  if (!CMP) { CMPAT = { cur: own, on: [own, k] }; setMode("cmp"); } else { SCN.on = new Set([own, k]); scnGo(own); modeKeep(); } scnKeep(); scnWrite(k); tlSync(); if (!TLON) refreshYear(); }
+  SCN.on = new Set([own, k]); scnGo(own); if (CMP) modeKeep(); else setMode("cmp"); scnKeep(); scnWrite(k); tlSync(); if (!TLON) refreshYear(); }
 function shareBar(say, full) { const e = $("shbar"), put = (b, s, l) => { $("shb-t").textContent = b; $("shb-s").textContent = s; $("shb-b").replaceChildren(...l.map(([t, f, pri]) => { const q = document.createElement("button"); q.type = "button"; q.className = "btn" + (pri ? " pri" : ""); q.textContent = t; q.addEventListener("click", ev => { ev.stopPropagation(); f(); }); return q; })); e.hidden = false; };
   for (const id of ["menu-save", "menu-open", "menu-rall", "share-b"]) $(id).disabled = !!SHV; for (const b of $("pr-pl").parentElement.querySelectorAll("button")) b.inert = !!SHV; for (const q of ["md-b", "md-a", "md-c"]) $(q).disabled = !!SHV && (CMP || q === "md-c");   // Compare shows the Cals, so the bar is the way there and back
   if (say) return put(say[0], say[1], [["OK", () => { e.hidden = true; }]]); if (!SHV) { e.hidden = true; return; }
