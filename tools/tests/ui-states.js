@@ -13,10 +13,10 @@ module.exports = [
   ["planned", "*", [go("bal")]],
   // PTO-721: a first visit's glow, a box at a time; "empty" shows it on Available
   ["glow-typed", "b", [() => document.querySelector('.mgrp:not(.gone) [id^="mcg"] input').focus()]],
-  ["glow-week", "*", ['.mgrp:not(.gone) [id^="mcg"] .up', "#h-days"]],
-  ["glow-hpkg", "*", ["#week button >> nth=0", "#h-sched"]],
-  ["glow-strat", "*", ["#hpkg label >> nth=1", "#h-legal"]],
-  ["glow-boost", "*", ['#au-strat [data-k="week"]', "#h-amx"]],
+  ["glow-week", "*", ['.mgrp:not(.gone) [id^="mcg"] .up', { wait: 2200 }]],
+  ["glow-hpkg", "*", ["#week button >> nth=0", { wait: 2200 }]],
+  ["glow-strat", "*", ["#hpkg label >> nth=1", { wait: 2200 }]],
+  ["glow-boost", "*", ['#au-strat [data-k="week"]', { wait: 2200 }]],
   ["auto-first", "*", [() => document.getElementById("p-amx").scrollIntoView({ inline: "start" })]],   // PTO-645: Auto Maxxer's box before and after a plan
   ["auto-planned", "*", [go("bal"), () => document.getElementById("p-amx").scrollIntoView({ inline: "start" })]],
   ["auto-reset", "*", [go("bal"), "#aureset", () => document.getElementById("p-amx").scrollIntoView({ inline: "start" })]],   // PTO-683
@@ -80,7 +80,8 @@ module.exports = [
   ["arrow-back", "a", [go("bal"), { hover: ".pip.back >> nth=0" }, { wait: 450 }]],   // PTO-702
   ["reminder-lines", "a", [() => { for (const [x, n] of [["05/12/2027", "Birthday"], ["05/15/2027", "Party"]]) T.remind(T.day(x), n); document.querySelectorAll(".sugs .slim")[1].scrollIntoView({ block: "center" }); }]],   // PTO-698
   ["reminder-bad-date", "a", [() => document.getElementById("p-sched").scrollIntoView({ inline: "start" }), open("ref"), { type: ["#pers-date", "02/30"] }, () => document.getElementById("pers-form").requestSubmit()]],   // PTO-635
-  ["range-reset", "*", [() => { startSet("2027-02-01", null, "2027-11-30"); for (let k = 0; k < 2; k++) document.getElementById("calcdef").click(); }]],   // PTO-630: the Year box back on its first choice, no Settings In Use; pressed from here, as a pointer left on Reset Plan shows its hover box
+  ["reset-armed", "*", [go("bal"), () => document.getElementById("p-calc").scrollIntoView({ inline: "start" }), "#calcdef"]],   // PTO-727
+  ["range-reset", "*", [() => { startSet("2027-02-01", null, "2027-11-30"); for (let k = 0; k < 2; k++) document.getElementById("calcdef").click(); }]],   // PTO-630: the Year box back on its first choice, no Settings In Use; pressed from here, as a pointer left on it shows its hover box
   ["carryover", "a", [open("cof")]],
   ["accruals", "a", [open("accf"), "#pc-biweekly"]],
   ["hours", "a", [open("hrf"), "#hr-on", go("bal")]],
@@ -175,6 +176,7 @@ module.exports = [
   ["lines", "a", [() => { T.remind(T.day("01/05/2027"), "Birthday"); dsApply("rem", [T.day("01/26/2027")]); dsApply("rem", [T.day("02/02/2027")]); S.mand.list = [{ name: "Blackout", a: "2027-02-08", b: "2027-02-10" }, { name: "Inventory Weekend", a: "2027-02-22", b: "2027-02-26", w: true }]; schedChanged(); T.click(T.day("01/05/2027")); goPane("max", true); }]],   // PTO-662, PTO-663: every kind of line, and a reminder's card
   ["line-open", "*", [() => { T.remind(T.day("05/12/2027"), "Birthday"); goPane("max", true); document.querySelector(`.sugs .slim[data-a="${T.day("05/12/2027")}"] .ttl`).click(); }]],   // PTO-726: a reminder's card opened from its line, nothing taken
   ["line-open-holiday", "a", [() => { [...document.querySelectorAll("#hpkg label")].find(e => /Bank/.test(e.textContent)).click(); goPane("max", true); document.querySelector(`.sugs .slim[data-a="${T.day("12/24/2027")}"] .ttl`).click(); }]],   // PTO-726: a reminder joined to a holiday, its day not taken
+  ["line-taken-holiday", "a", [() => { [...document.querySelectorAll("#hpkg label")].find(e => /Bank/.test(e.textContent)).click(); goPane("max", true); const i = T.day("12/24/2027"); document.querySelector(`.sugs .slim[data-a="${i}"] .ttl`).click(); document.querySelector(`.sugs [data-i="${i}"]`).click(); }, { hover: ".sugs .bk.rem:not(.slim) .bkr" }, { wait: 450 }]],   // PTO-726: taken, its pink x pointed at
   ["line-open-long", "a", [() => { T.remind(T.day("05/24/2027"), "Birthday"); goPane("max", true); document.querySelector(`.sugs .slim[data-a="${T.day("05/24/2027")}"] .ttl`).click(); }]],   // PTO-726: a reminder alone that would make a long weekend
   ["lines-joined", "a", [() => { for (const x of ["01/05", "01/06"]) T.remind(T.day(x + "/2027"), "Site Visit"); dsApply("rem", [T.day("01/12/2027"), T.day("01/13/2027")]); S.mand.list = ["2027-01-26", "2027-01-27", "2027-01-28"].map(x => ({ name: "Plant Closed", a: x, b: x })); schedChanged(); goPane("max", true); }]],   // PTO-674
   ["lines-end", "a", [() => { T.remind(T.day("12/16/2027"), "Birthday"); S.mand.list = [{ name: "Holiday Shutdown", a: "2027-11-29", b: "2027-12-03" }]; schedChanged(); goPane("max", true); $("pflt").querySelector(".imp").click(); $("sugscroll").scrollTop = 1e5; }]],   // PTO-664: Christmas + Eve

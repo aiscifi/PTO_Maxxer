@@ -2,7 +2,7 @@
 "use strict";
 const fs = require("fs"), path = require("path");
 const { install, top, findPlaywright, findChrome } = require("./page-lib.js");
-const STATES = require("./ui-states.js"), B = path.join(top, "build"), HOST = "http://pto.test/", NOW = "2026-12-27T12:00:00";
+const STATES = require("./ui-states.js"), B = path.join(top, "build"), HOST = "http://pto.test/", NOW = process.env.PTO_NOW || "2026-12-27T12:00:00";
 
 function html(script) {
   const rd = f => fs.readFileSync(path.join(B, f), "utf8"), faces = [];

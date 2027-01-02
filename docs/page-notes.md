@@ -1027,17 +1027,23 @@ PTO-036: `shareLink` writes a plan link, `shareRead` reads one, `shareShow`, `sh
 
 `data-glow` on the root names the box (`days`, `week`, `hpkg`, `strat`, `boost`); the block after `shareOpen()` sets it and the style does the rest. Nothing is stored: it starts only where no plans are kept (`SCN_KEY`, `SCN_OLD`) and
 the address holds no plan. A switch of light or dark keeps plans, so the next visit has no glow. `node tools/tests/glow.js` checks the order and what ends it: run it by hand.
+Since v2.2.60: `arm()` starts the pause (`GLOWT`) after each use, `next()` moves on unless `busy()` (a submenu open, or the field in hand with nothing typed), `use()` reads presses in the boxes and nothing else; a `MutationObserver` on `#sumpd` sees a plan come or go, from wherever.
 - **PTO-718, names.** `namePen` leaves what can be renamed on the card (`_nm`); `pcName` opens the field beside the copy and saves through `pcAs`, which puts the Cal on the page and takes the card's own `_nm`, never the copy's: that one's `save` holds another moment's state.
 
 ## A reminder's card opened from its line (PTO-726)
 
 `PEEK` holds the days of the reminder whose card is open with no PTO; `cardMine` and `pfLines` read it as they read `GIVEN`, and nothing stores it. `peekTo` opens, `peekShut` closes. The listener on `window` reads the click before the
-page does and closes after it (`setTimeout`), since closing draws the list again. `PEEKHL` is the outline that came with the card, taken off with it.
-- **PTO-727.** `CMPAT` is gone: `SCN.cur` is the same Cal in every mode, and several on are always in Compare (`modeInit`, `setMode`). `calNow()` is the name under Compare, `calNamed()` whether pages and files name the Cal, `modeHeld()` and `resetHeld()` what waits; `cmpSay(t, on)` shows why while `on()` holds. Playwright's click waits for ever on `aria-disabled`: press such a button with `.click()` in the page.
+page does and closes after it (`setTimeout`), since closing draws the list again. `PEEKHL` is the outline that came with the card, taken off with it. In `breakCard`, `hols` names the break's holidays, `rmd` its Reminder days, and `det` (the text of Detach) says that the x parts the two.
+- **PTO-727.** `CMPAT` is gone: `SCN.cur` is the same Cal in every mode, and several on are always in Compare (`modeInit`, `setMode`). `calNow()` is the name under Compare, `calNamed()` whether pages and files name the Cal, `modeHeld()` and `resetHeld()` what waits; `cmpSay(t, on)` shows why while `on()` holds. Playwright's click waits for ever on `aria-disabled`: press such a button with `.click()` in the page. Since v2.2.60 `resetHeld()` is the menu's alone; PTO Boost's reset (`calcSay()`, `.calcnm`) waits on `modeHeld()`.
 - **PTO-728 (a trial, in a commit of its own that reverts alone).** `CFIRST`: the first time in Compare, `body.cfirst`; `CSEEN`, kept as `seen` in MODE_KEY, that it is over. `cFirst(on)` starts and ends it; only a press of Compare, a shared plan put beside one's own, or a reload in the middle starts it, so `setMode("cmp")` alone (the tests) does not.
 
 
 ## Bank and a state's own days (PTO-729)
 
 `STWH` holds the dates Bank took out (`cal.sw` in a plan). `stBank()`, called first in `bankTake`, takes them out or puts them back by `S.pk`, so `S.pk` is set before `bankTake`. `ofBank()`: Bank is the package and a state with days of its own is added.
-`why()` in `renderSchedule` grays the rows; `stSee()` opens the year's list at the reason. Page tests' frozen data has no `none` package, so Bank turned off is checked by hand.
+`why()` in `renderSchedule` grays the rows; `stSee()` opens the year's list at the state's first day. Page tests' frozen data has no `none` package, so Bank turned off is checked by hand.
+
+## The year from January 1 (PTO-731) and today's disc (PTO-732)
+
+`showI()` is January 1 of the year of `floorI()`, always; `floorI()` stays the first day that can be planned. `.gone`, `.gonew` and `.month.cut` went: a day before `floorI()` is `.bef`. `moToday()` is today's month, where `calTop()` brings the calendar; the
+Timeline opens on `floorI()`. To see the page on another day: `PTO_NOW=2027-06-15T12:00:00 node tools/tests/look.js ...`. Today's number was set by the day's kind (`.str`, `.off`, `.ctx`, `.part`, `.leave`, `.pre` rules after the disc's), white on white in a break.

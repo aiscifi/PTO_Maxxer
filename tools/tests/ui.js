@@ -22,7 +22,7 @@ function rules() {
   for (const t of said) { const m = t.match(OLD); if (m) bad("old name", `${m[0]}: ${t.slice(0, 90)}`); }
   // R3 titles, labels and buttons in title case
   const SM = /^(a|an|and|as|at|by|for|in|of|on|or|per|the|to|with|me|from|your)$/, tt = all.filter(e => e.matches("h1, h2, h3, h4, .pht, .fs, .mh, .thl, .st .l, .menu [role^=menuitem], .legend > span, .ltabs button, button, .swl, label") && !e.closest("#year, #detail, #tree, #tree-top, .bk, #legal, #results, .sources, #tlsec, #yrsec, [role=listbox], #scn, .prc, #pk-m"));
-  for (const e of tt) { const t = one([...e.childNodes].filter(n => n.nodeType === 3 || !/^(SMALL|I|svg)$/.test(n.nodeName)).map(n => n.textContent).join(" ")); if (!t || t.length > 40 || /[.?!]$/.test(t)) continue;
+  for (const e of tt) { const t = one([...e.childNodes].filter(n => n.nodeType === 3 || !/^(SMALL|I|svg)$/.test(n.nodeName)).map(n => n.textContent).join(" ")); if (!t || t.length > 40 || /[.?!]$/.test(t) || /^(PTO Boost )?Reset .+ settings$/.test(t)) continue;   // PTO-727: "settings" in lower case is Lief's wording, 01/02/2027
     const w = t.replace(/\(.*?\)/g, "").split(" ").filter(x => /^[a-z]/.test(x) && !SM.test(x) && x !== "iCalendar"); if (w.length && !e.matches(".tmore")) bad("title case", `${id(e)}: ${t}`); }
   // R4 words cut without a mark, or broken in the middle; a break at a soft hyphen (PTO-691) is meant
   const rg = document.createRange();
